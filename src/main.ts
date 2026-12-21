@@ -1,4 +1,4 @@
-// 《转生剑与魔法异世界》入口 — 原生 Canvas 2D，逻辑分辨率 480×270 整数倍放大
+// 《像素尽头》（Pixel's End）入口 — 原生 Canvas 2D，逻辑分辨率 480×270
 import { loadAssets } from './assets';
 import { H, W } from './config';
 import { Game } from './game';

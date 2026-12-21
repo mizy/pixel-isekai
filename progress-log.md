@@ -206,3 +206,9 @@
 - 触屏/手柄未支持；8px 小字号在 2× 缩放下仍偏小（本轮未扩大整体字号以免破坏布局，关键引导已改用箭头/浮层/脉冲标记）。
 - 预览服务器由 `pnpm preview --port 5184` 启动（后台进程 `20261220T105243810Z-6828cf`，pid 21312），仅用于验证；未执行任何 kill/停止操作。`dist/` 已于 21:20 重建，产物哈希未变。
 - 下一步（按建议优先级）：localStorage 存档与「继续游戏」→ 地牢内部/Boss 与下一章 → 行囊交互与读卷轴返回行囊 → 操作说明留白与 toast 层级 → M 键全屏地图/阶段 3 传送 → 移动端触控与字号优化 → 更多音效变体与区域 BGM。
+
+## 2026-12-21 更名《像素尽头》（Pixel's End）
+
+- 正式游戏名由《转生剑与魔法异世界 / Pixel Isekai》改为《像素尽头 / Pixel's End》：短、好记，呼应「画面右缘 = 未加载区域」的设定钩子。
+- 改动：`src/config.ts` TITLE、`src/ui.ts` 标题画面英文副标、`index.html` title/description、`src/main.ts` 注释、`README.md`、`game-spec.md`、`assumptions.md`、`world-bible.md`。
+- 仓库名、在线地址 `https://mizy.github.io/pixel-isekai/`、包名 `pixel-isekai` 保持不变，避免已有链接失效。

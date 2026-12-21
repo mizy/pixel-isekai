@@ -581,7 +581,7 @@ export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: 
   ctx.fillStyle = blink ? '#fff3b0' : '#f0c75a';
   ctx.fillRect(W / 2 - 178, ty + 16, 4, 4);
   ctx.fillRect(W / 2 + 174, ty + 16, 4, 4);
-  drawText(ctx, '— P I X E L   I S E K A I —', W / 2, 74, 9, COLOR.cyan, 'center', 700);
+  drawText(ctx, "— P I X E L ' S   E N D —", W / 2, 74, 9, COLOR.cyan, 'center', 700);
   drawText(ctx, '转生到剑与魔法的异世界，却困在一枚像素里', W / 2, 90, 11, '#e7e3f5', 'center', 600);
   drawText(ctx, '画面右缘 = 未加载区域 · 480×270', W / 2, 106, 8, 'rgba(169,176,204,0.9)', 'center', 500);
 

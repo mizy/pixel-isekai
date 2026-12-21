@@ -1,6 +1,8 @@
-# 转生剑与魔法异世界 · Pixel Isekai（v0.3）
+# 像素尽头 · Pixel's End（v0.3）
 
 原生 Canvas 2D + TypeScript + Vite 的俯视角像素开放世界小游戏：主角转生到剑与魔法异世界，却困在一幅 480×270 的像素画卷里。
+
+> 原代号 `Pixel Isekai` / 旧名《转生剑与魔法异世界》，v0.3 起正式更名为《像素尽头》（Pixel's End）；仓库名与在线地址沿用 `pixel-isekai` 不变。
 
 - 在线玩：<https://mizy.github.io/pixel-isekai/>（GitHub Pages，推送 `main` 自动构建部署）
 - 源码：<https://github.com/mizy/pixel-isekai>

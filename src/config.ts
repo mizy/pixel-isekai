@@ -3,7 +3,7 @@ export const H = 270;
 export const TILE = 16;
 export const MAP_TILES = 96;
 export const WORLD = MAP_TILES * TILE;
-export const TITLE = '转生剑与魔法异世界';
+export const TITLE = '像素尽头';
 export const VERSION = 'v0.3';
 
 export const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
