@@ -2,6 +2,8 @@
 // 运行：node scripts/generate-assets.mjs
 // 输出：public/assets/sprites/*.png, public/assets/ui/*.png, public/assets/tiles/tileset.png
 //       以及 .shots/preview-*.png 放大预览用于逐帧检查。
+// 注意：只写 public/assets/{sprites,ui,tiles} 与 src/asset-meta.json；不触碰 public/assets/ai/
+//       （豆包生成的角色/环境 AI 成品，由 scripts/ai-art/* 管线维护，pnpm assets 不会冲掉 AI 美术）。
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';

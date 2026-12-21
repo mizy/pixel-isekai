@@ -1,7 +1,8 @@
 // 剑与魔法异世界 · 王都边境「晨星镇」世界生成与静态预渲染
-import { MAP_TILES, TILE, WORLD } from './config';
+import { H, MAP_TILES, TILE, W, WORLD } from './config';
 import { STRONGHOLDS } from './strongholds';
 import type { Building, Interactable, Lamp, MonsterSpawn, NpcSpawn, Stall, TileKind, WorldProp } from './types';
+import type { EnvAssets, EnvSprite } from './assets';
 
 export const T = {
   GRASS: 0,
@@ -53,7 +54,8 @@ export interface World {
   npcSpawns: NpcSpawn[];
   monsterSpawns: MonsterSpawn[];
   playerSpawn: { x: number; y: number };
-  staticCanvas: HTMLCanvasElement;
+  /** 绘制可见的 HD 静态世界分块（逻辑坐标；内部 3× 预渲染缓存） */
+  drawStatic: (ctx: CanvasRenderingContext2D, camX: number, camY: number) => void;
   miniCanvas: HTMLCanvasElement;
   portal: { x: number; y: number };
   tower: { x: number; y: number };
@@ -63,7 +65,7 @@ export interface World {
   tileKindAt: (tx: number, tz: number) => TileKind;
 }
 
-export function createWorld(tileset: HTMLImageElement): World {
+export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = null): World {
   const ground = new Uint8Array(NS * NS).fill(T.GRASS);
   const solid = new Uint8Array(NS * NS);
   const lamps: Lamp[] = [];
@@ -510,9 +512,9 @@ export function createWorld(tileset: HTMLImageElement): World {
 
   // ---------- 12. NPC 与魔物出生点 ----------
   const npcSpawns: NpcSpawn[] = [
-    { id: 'mira', name: '接待员·米拉', sprite: 'merchant', portrait: 8, tx: 26, tz: 38, wander: false, range: 0, speed: 0 },
+    { id: 'mira', name: '接待员·米拉', sprite: 'mira', portrait: 8, tx: 26, tz: 38, wander: false, range: 0, speed: 0 },
     { id: 'roland', name: '卫兵·罗兰', sprite: 'guard', portrait: 2, tx: 35, tz: 37, wander: false, range: 0, speed: 0 },
-    { id: 'balo', name: '行商·巴洛', sprite: 'merchant', portrait: 9, tx: 33.4, tz: 38.4, wander: false, range: 0, speed: 0 },
+    { id: 'balo', name: '行商·巴洛', sprite: 'balo', portrait: 9, tx: 33.4, tz: 38.4, wander: false, range: 0, speed: 0 },
     { id: 'geln', name: '铁匠·格伦', sprite: 'villager', portrait: 1, tx: 52.4, tz: 34.6, wander: false, range: 0, speed: 0 },
     { id: 'rosa', name: '老板娘·罗莎', sprite: 'innkeeper', portrait: 5, tx: 55.4, tz: 60.6, wander: false, range: 0, speed: 0 },
     { id: 'luna', name: '学徒法师·露娜', sprite: 'mage', portrait: 4, tx: 30, tz: 60.6, wander: false, range: 0, speed: 0 },
@@ -520,7 +522,7 @@ export function createWorld(tileset: HTMLImageElement): World {
     { id: 'aila', name: '觉醒者·艾拉', sprite: 'awakened', portrait: 6, tx: 15.5, tz: 17.2, wander: false, range: 0, speed: 0 },
     { id: 'ranger', name: '巡林客·芬', sprite: 'guard', portrait: 2, tx: 78, tz: 40, wander: false, range: 0, speed: 0 },
     { id: 'tom', name: '镇民·托姆', sprite: 'villager', portrait: 1, tx: 40.5, tz: 39.5, wander: true, range: 52, speed: 18 },
-    { id: 'lily', name: '杂货商·莉莉', sprite: 'merchant', portrait: 10, tx: 41, tz: 46.8, wander: true, range: 44, speed: 17 },
+    { id: 'lily', name: '杂货商·莉莉', sprite: 'lily', portrait: 10, tx: 41, tz: 46.8, wander: true, range: 44, speed: 17 },
     { id: 'pip', name: '酒客·老皮', sprite: 'innkeeper', portrait: 5, tx: 48.5, tz: 61.8, wander: true, range: 40, speed: 16 },
     { id: 'nico', name: '采药少女·妮可', sprite: 'villager', portrait: 1, tx: 20.5, tz: 70.5, wander: true, range: 28, speed: 16 },
     { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 2, tx: 39, tz: 23, wander: true, range: 46, speed: 19 },
@@ -586,116 +588,217 @@ export function createWorld(tileset: HTMLImageElement): World {
   // 4 处据点墨锚：清空周边树木/断柱/栅栏，保证守卫与玩家都能靠近
   for (const sh of STRONGHOLDS) ensureOpen(sh.tx, sh.tz, 2.4);
 
-  // ---------- 13. 静态世界预渲染 ----------
-  const staticCanvas = document.createElement('canvas');
-  staticCanvas.width = WORLD;
-  staticCanvas.height = WORLD;
-  const ctx = staticCanvas.getContext('2d')!;
-  ctx.imageSmoothingEnabled = false;
+  // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
+  // 单张 4608×4608 世界画布会在移动端爆内存；改为 16×16 瓦片分块（768×768 HD 缓冲，最多缓存 12 块）。
+  const CHUNK_TILES = 16;
+  const CHUNK_PX = CHUNK_TILES * TILE;
+  const CHUNK_HD = 3;
+  const WORLD_CHUNKS = Math.ceil(NS / CHUNK_TILES);
+  const MAX_CHUNK_CACHE = 12;
+  const chunkCache = new Map<string, HTMLCanvasElement>();
+  const tileSrcPx = Math.max(1, Math.round((tileset.naturalWidth || 128) / 8));
+  const envHd = env?.hdScale ?? 3;
 
-  // 地面贴图
-  for (let tz = 0; tz < NS; tz++) {
-    for (let tx = 0; tx < NS; tx++) {
-      const t = ground[tz * NS + tx]!;
-      // 草地随机变体
-      let tt = t;
-      if (t === T.GRASS) {
-        const h = hash2(tx * 29, tz * 31);
-        if (h < 0.12) tt = T.GRASS_TUFT;
-        else if (h < 0.17) tt = T.GRASS_FLOWER;
-      } else if (t === T.COBBLE) {
-        if (hash2(tx * 7, tz * 19) < 0.24) tt = T.COBBLE_DARK;
-      } else if (t === T.DIRT) {
-        if (hash2(tx * 17, tz * 3) < 0.2) tt = T.DIRT_DARK;
-      } else if (t === T.WATER_DEEP) {
-        if (hash2(tx * 5, tz * 13) < 0.2) tt = T.WATER;
-      }
-      const sx = (tt % 8) * TILE;
-      const sy = Math.floor(tt / 8) * TILE;
-      ctx.drawImage(tileset, sx, sy, TILE, TILE, tx * TILE, tz * TILE, TILE, TILE);
-    }
-  }
+  // AI 环境美术只替换外观：按原建筑顺序把 house 序号映射到 env.houses（占地/门位/碰撞不变）
+  const houseIndexByBuilding = new Map<Building, number>();
+  let houseCounter = 0;
+  for (const b of buildings) if (b.kind === 'house') houseIndexByBuilding.set(b, houseCounter++);
 
-  // 水岸白边 + 未加载格子的故障像素
-  for (let tz = 0; tz < NS; tz++) {
-    for (let tx = 0; tx < NS; tx++) {
-      const t = ground[tz * NS + tx]!;
-      const px = tx * TILE;
-      const py = tz * TILE;
-      if (t === T.WATER || t === T.WATER_DEEP) {
-        // 北侧岸线高光
-        const up = tz > 0 ? ground[(tz - 1) * NS + tx]! : t;
-        if (up !== T.WATER && up !== T.WATER_DEEP && up !== T.BRIDGE) {
-          ctx.fillStyle = 'rgba(160,220,255,0.45)';
-          ctx.fillRect(px, py, TILE, 1);
-        }
-      } else if (t === T.RUNE) {
-        const pulse = hash2(tx, tz);
-        ctx.fillStyle = `rgba(127,231,255,${0.12 + pulse * 0.15})`;
-        ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6);
-      } else if (t === T.VOID_A || t === T.VOID_B || t === T.VOID_EDGE) {
-        const h = hash2(tx * 41, tz * 37);
-        if (h < 0.22) {
-          ctx.fillStyle = h < 0.08 ? '#ff5fd2' : h < 0.15 ? '#7fe7ff' : '#3b3560';
-          ctx.fillRect(px + Math.floor(h * 100) % 12 + 2, py + Math.floor(h * 57) % 12 + 2, 2, 2);
-        }
-        // 与可通行世界交界处画一条故障边缘
-        const nearWalk = [
-          [tx + 1, tz], [tx - 1, tz], [tx, tz + 1], [tx, tz - 1],
-        ].some(([nx, nz]) => {
-          if (nx < 0 || nz < 0 || nx >= NS || nz >= NS) return false;
-          const ng = ground[nz * NS + nx]!;
-          return ng !== T.VOID_A && ng !== T.VOID_B && ng !== T.VOID_EDGE;
-        });
-        if (nearWalk) {
-          ctx.fillStyle = 'rgba(255,95,210,0.75)';
-          ctx.fillRect(px + 2, py + 7, 4, 1);
-          ctx.fillStyle = 'rgba(127,231,255,0.65)';
-          ctx.fillRect(px + 9, py + 10, 4, 1);
-        }
-      }
-    }
-  }
-
-  // 广场中央十字纹饰（外圈）
-  {
-    const cx = 616, cy = 680;
-    ctx.strokeStyle = 'rgba(127,231,255,0.18)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(cx - 92, cy - 92, 184, 184);
-    ctx.strokeStyle = 'rgba(240,199,90,0.2)';
-    ctx.strokeRect(cx - 76, cy - 76, 152, 152);
-  }
-
-  // 绘制所有建筑 / 摊位 / 道具 / 灯杆（按 y 排序保证遮挡）
-  type DrawJob = { y: number; draw: () => void };
+  // 所有静态对象：带世界坐标包围盒，供分块裁剪；按脚底 y 排序保证遮挡
+  type DrawJob = { x0: number; x1: number; y0: number; y1: number; y: number; draw: (c: CanvasRenderingContext2D) => void };
   const jobs: DrawJob[] = [];
-  for (const b of buildings) jobs.push({ y: (b.tz + b.th) * TILE, draw: () => drawBuilding(ctx, b) });
-  for (const s of stalls) jobs.push({ y: (s.tz + 2) * TILE, draw: () => drawStall(ctx, s) });
-  for (const p of props) jobs.push({ y: p.y, draw: () => drawProp(ctx, p) });
-
+  for (const b of buildings) {
+    const x = b.tx * TILE, y = b.tz * TILE;
+    const aiSprite = b.kind === 'house'
+      ? env?.houses?.[(houseIndexByBuilding.get(b) ?? 0) % Math.max(1, env.houses.length)]
+      : env?.buildings?.[b.kind];
+    const sw = aiSprite && aiSprite.img.naturalWidth ? aiSprite.img.naturalWidth / envHd : b.tw * TILE;
+    const sh = aiSprite && aiSprite.img.naturalHeight ? aiSprite.img.naturalHeight / envHd : b.th * TILE + 40;
+    const ax = x + (aiSprite?.ox ?? 0), ay = y + (aiSprite?.oy ?? 0);
+    jobs.push({
+      x0: Math.min(x, ax), x1: Math.max(x + b.tw * TILE, ax + sw),
+      y0: Math.min(y, ay), y1: Math.max(y + b.th * TILE, ay + sh),
+      y: (b.tz + b.th) * TILE,
+      draw: (c) => drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0),
+    });
+  }
+  stalls.forEach((s, si) => {
+    const sp = env?.stalls?.[si];
+    const spr = sp?.img;
+    const x = s.tx * TILE, y = s.tz * TILE;
+    const sw = spr && spr.naturalWidth ? spr.naturalWidth / envHd : 48;
+    const sh = spr && spr.naturalHeight ? spr.naturalHeight / envHd : 40;
+    jobs.push({
+      x0: x + (sp?.ox ?? 0), x1: x + (sp?.ox ?? 0) + sw,
+      y0: y + (sp?.oy ?? 0), y1: y + (sp?.oy ?? 0) + sh,
+      y: (s.tz + 2) * TILE,
+      draw: (c) => drawStall(c, s, sp),
+    });
+  });
+  for (const p of props) {
+    const aiList = env?.props?.[p.kind];
+    const spr = aiList?.length ? aiList[Math.abs(envPropVariant(p)) % aiList.length] : null;
+    const sw = spr?.img?.naturalWidth ? spr.img.naturalWidth / envHd : 72;
+    const sh = spr?.img?.naturalHeight ? spr.img.naturalHeight / envHd : 72;
+    jobs.push({
+      x0: p.x + (spr?.ox ?? 0) - 8, x1: p.x + (spr?.ox ?? 0) + sw + 8,
+      y0: p.y + (spr?.oy ?? 0) - 12, y1: p.y + (spr?.oy ?? 0) + sh + 12,
+      y: p.y,
+      draw: (c) => drawProp(c, p, env),
+    });
+  }
   // 灯杆（静态部分，光晕由动态渲染叠加）
   for (const l of lamps) {
-    if (l.kind === 'lamp') {
-      jobs.push({ y: l.y + 8, draw: () => drawLampPole(ctx, l.x, l.y) });
-    }
+    if (l.kind !== 'lamp') continue;
+    const s = env?.lamp;
+    const sw = s?.img?.naturalWidth ? s.img.naturalWidth / envHd : 20;
+    const sh = s?.img?.naturalHeight ? s.img.naturalHeight / envHd : 34;
+    jobs.push({
+      x0: l.x + (s?.ox ?? -10) - 8, x1: l.x + (s?.ox ?? -10) + sw + 8,
+      y0: l.y + (s?.oy ?? -30) - 8, y1: l.y + (s?.oy ?? -30) + sh + 8,
+      y: l.y + 8,
+      draw: (c) => {
+        if (s) drawEnvSprite(c, s, l.x, l.y, envHd);
+        else drawLampPole(c, l.x, l.y);
+      },
+    });
   }
   // 传送门光柱（静态底座）
   {
     const px = tileToWorld(63);
     const py = tileToWorld(29);
-    jobs.push({ y: py, draw: () => drawPortalBase(ctx, px, py) });
+    const s = env?.portal;
+    const sw = s?.img?.naturalWidth ? s.img.naturalWidth / envHd : 64;
+    const sh = s?.img?.naturalHeight ? s.img.naturalHeight / envHd : 44;
+    jobs.push({
+      x0: px + (s?.ox ?? -32), x1: px + (s?.ox ?? -32) + sw,
+      y0: py + (s?.oy ?? -22), y1: py + (s?.oy ?? -22) + sh,
+      y: py,
+      draw: (c) => {
+        if (s) drawEnvSprite(c, s, px, py, envHd);
+        else drawPortalBase(c, px, py);
+      },
+    });
   }
   jobs.sort((a, b) => a.y - b.y);
-  for (const j of jobs) j.draw();
 
-  // 顶部轻微暗角——静态世界边缘压暗
-  const vg = ctx.createLinearGradient(0, 0, 0, WORLD);
-  vg.addColorStop(0, 'rgba(5,6,18,0)');
-  vg.addColorStop(0.5, 'rgba(5,6,18,0)');
-  vg.addColorStop(1, 'rgba(5,6,18,0)');
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, WORLD, WORLD);
+  const paintChunk = (cx: number, cz: number): HTMLCanvasElement => {
+    const cvs = document.createElement('canvas');
+    cvs.width = CHUNK_PX * CHUNK_HD;
+    cvs.height = CHUNK_PX * CHUNK_HD;
+    const c = cvs.getContext('2d')!;
+    c.imageSmoothingEnabled = false;
+    c.setTransform(CHUNK_HD, 0, 0, CHUNK_HD, 0, 0);
+    const wx = cx * CHUNK_PX, wy = cz * CHUNK_PX;
+    c.save();
+    c.beginPath();
+    c.rect(wx, wy, CHUNK_PX, CHUNK_PX);
+    c.clip();
+    c.translate(-wx, -wy);
+    const tx0 = cx * CHUNK_TILES, tz0 = cz * CHUNK_TILES;
+    const tx1 = Math.min(NS, tx0 + CHUNK_TILES), tz1 = Math.min(NS, tz0 + CHUNK_TILES);
+    // 地面贴图（HD 48×48 → 逻辑 16×16，3× 下 1:1）
+    for (let tz = tz0; tz < tz1; tz++) {
+      for (let tx = tx0; tx < tx1; tx++) {
+        const t = ground[tz * NS + tx]!;
+        let tt = t;
+        if (t === T.GRASS) {
+          const h = hash2(tx * 29, tz * 31);
+          if (h < 0.12) tt = T.GRASS_TUFT;
+          else if (h < 0.17) tt = T.GRASS_FLOWER;
+        } else if (t === T.COBBLE) {
+          if (hash2(tx * 7, tz * 19) < 0.24) tt = T.COBBLE_DARK;
+        } else if (t === T.DIRT) {
+          if (hash2(tx * 17, tz * 3) < 0.2) tt = T.DIRT_DARK;
+        } else if (t === T.WATER_DEEP) {
+          if (hash2(tx * 5, tz * 13) < 0.2) tt = T.WATER;
+        }
+        const sx = (tt % 8) * tileSrcPx;
+        const sy = Math.floor(tt / 8) * tileSrcPx;
+        c.drawImage(tileset, sx, sy, tileSrcPx, tileSrcPx, tx * TILE, tz * TILE, TILE, TILE);
+      }
+    }
+    // 水岸白边 + 未加载格子的故障像素 + 符文微光
+    for (let tz = tz0; tz < tz1; tz++) {
+      for (let tx = tx0; tx < tx1; tx++) {
+        const t = ground[tz * NS + tx]!;
+        const px = tx * TILE;
+        const py = tz * TILE;
+        if (t === T.WATER || t === T.WATER_DEEP) {
+          const up = tz > 0 ? ground[(tz - 1) * NS + tx]! : t;
+          if (up !== T.WATER && up !== T.WATER_DEEP && up !== T.BRIDGE) {
+            c.fillStyle = 'rgba(160,220,255,0.45)';
+            c.fillRect(px, py, TILE, 1);
+          }
+        } else if (t === T.RUNE) {
+          const pulse = hash2(tx, tz);
+          c.fillStyle = `rgba(127,231,255,${0.12 + pulse * 0.15})`;
+          c.fillRect(px + 3, py + 3, TILE - 6, TILE - 6);
+        } else if (t === T.VOID_A || t === T.VOID_B || t === T.VOID_EDGE) {
+          const h = hash2(tx * 41, tz * 37);
+          if (h < 0.22) {
+            c.fillStyle = h < 0.08 ? '#ff5fd2' : h < 0.15 ? '#7fe7ff' : '#3b3560';
+            c.fillRect(px + Math.floor(h * 100) % 12 + 2, py + Math.floor(h * 57) % 12 + 2, 2, 2);
+          }
+          const nearWalk = [
+            [tx + 1, tz], [tx - 1, tz], [tx, tz + 1], [tx, tz - 1],
+          ].some(([nx, nz]) => {
+            if (nx < 0 || nz < 0 || nx >= NS || nz >= NS) return false;
+            const ng = ground[nz * NS + nx]!;
+            return ng !== T.VOID_A && ng !== T.VOID_B && ng !== T.VOID_EDGE;
+          });
+          if (nearWalk) {
+            c.fillStyle = 'rgba(255,95,210,0.75)';
+            c.fillRect(px + 2, py + 7, 4, 1);
+            c.fillStyle = 'rgba(127,231,255,0.65)';
+            c.fillRect(px + 9, py + 10, 4, 1);
+          }
+        }
+      }
+    }
+    // 广场中央十字纹饰（外圈）——只落在包含它的分块里
+    if (wx <= 616 + 96 && wx + CHUNK_PX >= 616 - 96 && wy <= 680 + 96 && wy + CHUNK_PX >= 680 - 96) {
+      c.strokeStyle = 'rgba(127,231,255,0.18)';
+      c.lineWidth = 2;
+      c.strokeRect(616 - 92, 680 - 92, 184, 184);
+      c.strokeStyle = 'rgba(240,199,90,0.2)';
+      c.strokeRect(616 - 76, 680 - 76, 152, 152);
+    }
+    // 建筑 / 摊位 / 道具 / 灯杆 / 传送门（按 y 排序；只画与本块相交的）
+    for (const j of jobs) {
+      if (j.x1 < wx || j.x0 > wx + CHUNK_PX || j.y1 < wy || j.y0 > wy + CHUNK_PX) continue;
+      j.draw(c);
+    }
+    c.restore();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    return cvs;
+  };
+
+  const drawStatic = (ctx: CanvasRenderingContext2D, camX: number, camY: number): void => {
+    const cx0 = Math.max(0, Math.floor(camX / CHUNK_PX));
+    const cx1 = Math.min(WORLD_CHUNKS - 1, Math.floor((camX + W - 1) / CHUNK_PX));
+    const cz0 = Math.max(0, Math.floor(camY / CHUNK_PX));
+    const cz1 = Math.min(WORLD_CHUNKS - 1, Math.floor((camY + H - 1) / CHUNK_PX));
+    ctx.imageSmoothingEnabled = false;
+    for (let cz = cz0; cz <= cz1; cz++) {
+      for (let cx = cx0; cx <= cx1; cx++) {
+        const key = `${cx},${cz}`;
+        let cv = chunkCache.get(key);
+        if (cv) {
+          chunkCache.delete(key);
+          chunkCache.set(key, cv);
+        } else {
+          cv = paintChunk(cx, cz);
+          chunkCache.set(key, cv);
+          if (chunkCache.size > MAX_CHUNK_CACHE) {
+            const oldest = chunkCache.keys().next().value as string | undefined;
+            if (oldest !== undefined) chunkCache.delete(oldest);
+          }
+        }
+        ctx.drawImage(cv, 0, 0, cv.width, cv.height, cx * CHUNK_PX - camX, cz * CHUNK_PX - camY, CHUNK_PX, CHUNK_PX);
+      }
+    }
+  };
 
   // ---------- 14. 小地图 ----------
   const miniCanvas = document.createElement('canvas');
@@ -788,7 +891,7 @@ export function createWorld(tileset: HTMLImageElement): World {
     npcSpawns,
     monsterSpawns,
     playerSpawn,
-    staticCanvas,
+    drawStatic,
     miniCanvas,
     portal: { x: tileToWorld(63), y: tileToWorld(29) },
     tower: { x: towerCx, y: 50 * TILE - 34 },
@@ -801,7 +904,36 @@ export function createWorld(tileset: HTMLImageElement): World {
 
 // ======================= 静态绘制辅助 =======================
 
-function drawBuilding(ctx: CanvasRenderingContext2D, b: Building): void {
+/**
+ * 绘制 AI 环境精灵：env.json 的 ox/oy 为逻辑像素锚点；图片是 3× HD 像素，
+ * 按 naturalWidth / hdScale 还原逻辑尺寸（在 3× ctx 变换下 1:1 输出）。
+ */
+function drawEnvSprite(ctx: CanvasRenderingContext2D, s: EnvSprite, x: number, y: number, hdScale = 3): void {
+  const sw = s.img.naturalWidth || s.img.width;
+  const sh = s.img.naturalHeight || s.img.height;
+  const w = sw / hdScale;
+  const h = sh / hdScale;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(s.img, 0, 0, sw, sh, Math.round(x + s.ox), Math.round(y + s.oy), w, h);
+}
+
+/** AI 场景道具变体选择：树按位置确定性取 3 种之一，其余按 p.variant */
+function envPropVariant(p: WorldProp): number {
+  if (p.kind === 'tree') {
+    return Math.floor(hash2(Math.round(p.x), Math.round(p.y * 3)) * 3);
+  }
+  return p.variant ?? 0;
+}
+
+function drawBuilding(ctx: CanvasRenderingContext2D, b: Building, env: EnvAssets | null = null, houseIndex = 0): void {
+  // AI 环境美术优先：只换皮（贴合原占地，门位/碰撞保持程序化数据）
+  const aiSprite = b.kind === 'house'
+    ? env?.houses?.[houseIndex % Math.max(1, env.houses.length)]
+    : env?.buildings?.[b.kind];
+  if (aiSprite) {
+    drawEnvSprite(ctx, aiSprite, b.tx * TILE, b.tz * TILE, env?.hdScale ?? 3);
+    return;
+  }
   if (b.kind === 'tower') {
     drawTower(ctx, b);
     return;
@@ -1186,9 +1318,13 @@ function drawDungeon(ctx: CanvasRenderingContext2D, b: Building): void {
   ctx.fillRect(cx - 18, baseY - 2, 36, 1);
 }
 
-function drawStall(ctx: CanvasRenderingContext2D, s: Stall): void {
+function drawStall(ctx: CanvasRenderingContext2D, s: Stall, aiSprite?: EnvSprite | null): void {
   const x = s.tx * TILE;
   const y = s.tz * TILE;
+  if (aiSprite) {
+    drawEnvSprite(ctx, aiSprite, x, y);
+    return;
+  }
   const w = 48;
   const h = 32;
   ctx.fillStyle = 'rgba(4,6,16,0.36)';
@@ -1233,9 +1369,17 @@ function drawStall(ctx: CanvasRenderingContext2D, s: Stall): void {
   }
 }
 
-function drawProp(ctx: CanvasRenderingContext2D, p: WorldProp): void {
+function drawProp(ctx: CanvasRenderingContext2D, p: WorldProp, env: EnvAssets | null = null): void {
   const x = Math.round(p.x);
   const y = Math.round(p.y);
+  const aiList = env?.props?.[p.kind];
+  if (aiList && aiList.length) {
+    const aiSprite = aiList[Math.abs(envPropVariant(p)) % aiList.length];
+    if (aiSprite) {
+      drawEnvSprite(ctx, aiSprite, x, y);
+      return;
+    }
+  }
   switch (p.kind) {
     case 'tree': {
       const r = p.r ?? 8;

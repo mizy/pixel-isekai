@@ -1,15 +1,23 @@
 {
   "name": "pixel-isekai",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5183",
     "assets": "node scripts/generate-assets.mjs",
+    "ai-art:generate": "node scripts/ai-art/generate.mjs",
+    "ai-art:build": "node scripts/ai-art/build.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 5183",
     "typecheck": "tsc --noEmit",
-    "playtest": "node scripts/playtest.mjs"
+    "playtest": "node scripts/playtest.mjs",
+    "ai-env:generate": "node scripts/ai-art/env-generate.mjs",
+    "ai-env:build": "node scripts/ai-art/env-build.mjs",
+    "ai-env:verify": "node scripts/ai-art/verify-env-shots.mjs",
+    "ai-art:extra": "node scripts/ai-art/generate-extra.mjs",
+    "ai-art:scene": "node scripts/ai-art/build-scene-portraits.mjs",
+    "ai:hd:verify": "node scripts/ai-art/verify-hd-shots.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.2",

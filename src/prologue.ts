@@ -230,38 +230,38 @@ export class PrologueScene {
       const t = this.nearest();
       if (t) {
         const label = touch ? `点击 / 交互：${t.label}` : `[E] ${t.label}`;
-        ctx.font = FONT_STACK.font(9, 700);
-        const tw = ctx.measureText(label).width + 16;
+        ctx.font = FONT_STACK.font(10, 700);
+        const tw = ctx.measureText(label).width + 20;
         const lx = Math.max(6, Math.min(W - tw - 6, t.x - tw / 2));
-        const ly = (t.id === 'window' ? 142 : t.id === 'phone' ? 136 : 74) + Math.round(Math.sin(this.time * 4) * 1.5);
-        ctx.fillStyle = 'rgba(10,11,26,0.86)';
-        ctx.fillRect(Math.round(lx), ly, Math.round(tw), 15);
+        const ly = (t.id === 'window' ? 142 : t.id === 'phone' ? 136 : 70) + Math.round(Math.sin(this.time * 4) * 1.5);
+        ctx.fillStyle = 'rgba(10,11,26,0.88)';
+        ctx.fillRect(Math.round(lx), ly, Math.round(tw), 19);
         ctx.fillStyle = 'rgba(240,199,90,0.75)';
         ctx.fillRect(Math.round(lx), ly, Math.round(tw), 1);
-        ctx.fillRect(Math.round(lx), ly + 14, Math.round(tw), 1);
-        drawText(ctx, label, lx + tw / 2, ly + 3, 9, '#fff2c0', 'center', 700, false);
+        ctx.fillRect(Math.round(lx), ly + 18, Math.round(tw), 1);
+        drawText(ctx, label, lx + tw / 2, ly + 4, 10, '#fff2c0', 'center', 700, false);
       }
     }
     // 跳过按钮
     drawPanel(ctx, a.panel, SKIP_RECT.x, SKIP_RECT.y, SKIP_RECT.w, SKIP_RECT.h, 0.92);
-    drawText(ctx, touch ? '跳过序章 ▶' : '跳过序章 (S)', SKIP_RECT.x + SKIP_RECT.w / 2, SKIP_RECT.y + 6, 8, COLOR.gold, 'center', 700, false);
+    drawText(ctx, touch ? '跳过序章 ▶' : '跳过序章 (S)', SKIP_RECT.x + SKIP_RECT.w / 2, SKIP_RECT.y + 5, 10, COLOR.gold, 'center', 700, false);
     // 章节角标
     if (this.introT <= 0) {
-      drawText(ctx, '第一幕 · 现代｜《没画完的稿》', 8, 8, 8, 'rgba(230,235,255,0.88)', 'left', 700);
+      drawText(ctx, '第一幕 · 现代｜《没画完的稿》', 8, 8, 10, 'rgba(236,240,255,0.94)', 'left', 700);
     }
     // 底部提示条
     if (!this.dlg && this.introT <= 0) {
-      ctx.fillStyle = 'rgba(8,9,22,0.82)';
-      ctx.fillRect(0, 250, W, 20);
+      ctx.fillStyle = 'rgba(8,9,22,0.86)';
+      ctx.fillRect(0, 246, W, 24);
       ctx.fillStyle = 'rgba(240,199,90,0.35)';
-      ctx.fillRect(0, 250, W, 1);
+      ctx.fillRect(0, 246, W, 1);
       drawText(
         ctx,
-        touch ? '摇杆左右走动 · 点击物件或「交互」键 · 右上角「跳过序章」' : 'A / D 或 ←/→ 走动 · E / 空格 交互（点击物件亦可）· S 或右上角 跳过序章',
+        touch ? '摇杆左右走动 · 点击物件或「交互」· 右上角「跳过序章」' : 'A / D 或 ←/→ 走动 · E / 空格 交互（点击物件亦可）· S 跳过序章',
         8,
-        256,
-        8,
-        '#e9edff',
+        253,
+        10,
+        '#eef1ff',
         'left',
         600
       );
@@ -274,13 +274,13 @@ export class PrologueScene {
       ctx.fillStyle = `rgba(5,6,16,${(0.82 * p).toFixed(3)})`;
       ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = p;
-      drawText(ctx, '第 一 幕 · 现 代', W / 2, 78, 15, COLOR.cyan, 'center', 700);
-      drawText(ctx, '《没画完的稿》', W / 2, 102, 26, '#ffe89a', 'center', 800);
-      drawText(ctx, '凌晨两点 · 出租屋 · 一稿未完成的像素画', W / 2, 142, 10, '#e7e3f5', 'center', 600);
+      drawText(ctx, '第 一 幕 · 现 代', W / 2, 76, 16, COLOR.cyan, 'center', 700);
+      drawText(ctx, '《没画完的稿》', W / 2, 100, 28, '#ffe89a', 'center', 800);
+      drawText(ctx, '凌晨两点 · 出租屋 · 一稿未完成的像素画', W / 2, 140, 11, '#f0ecfa', 'center', 600);
       ctx.fillStyle = 'rgba(240,199,90,0.4)';
       ctx.fillRect(W / 2 - 90, 160, 180, 1);
       const pulse = 0.6 + 0.4 * Math.sin(this.time * 4);
-      drawText(ctx, touch ? '点击屏幕开始 · 右上角可跳过序章' : '任意键开始 · S 可跳过序章', W / 2, 172, 9, `rgba(200,230,255,${pulse.toFixed(2)})`, 'center', 600);
+      drawText(ctx, touch ? '点击屏幕开始 · 右上角可跳过序章' : '任意键开始 · S 可跳过序章', W / 2, 172, 10, `rgba(214,238,255,${pulse.toFixed(2)})`, 'center', 600);
       ctx.globalAlpha = 1;
     }
   }
@@ -570,7 +570,7 @@ export class PrologueScene {
     ctx.fillRect(284, 40, 28, 16);
     ctx.fillStyle = '#2f2a52';
     ctx.fillRect(285, 41, 26, 14);
-    drawText(ctx, '02:07', 298, 44, 8, '#ffb0b0', 'center', 700, false);
+    drawText(ctx, '02:07', 298, 44, 10, '#ffc0c0', 'center', 700, false);
 
     // 台灯
     ctx.fillStyle = '#3b3550';
@@ -675,27 +675,27 @@ export class PrologueScene {
   private renderDialogue(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean): void {
     const d = this.dlg!;
     const line = d.lines[d.index]!;
-    const x = 20;
-    const y = 190;
-    const w = 440;
-    const h = 66;
+    const x = 12;
+    const y = 174;
+    const w = 456;
+    const h = 90;
     drawPanel(ctx, a.panel, x, y, w, h);
-    drawText(ctx, line.speaker, x + 16, y + 7, 10, COLOR.gold, 'left', 700);
+    drawText(ctx, line.speaker, x + 16, y + 8, 12, COLOR.gold, 'left', 700);
     const visible = line.text.slice(0, Math.floor(d.charT * 36));
-    const lines = wrapText(ctx, line.text, w - 32, 11, 600);
-    let ly = y + 22;
+    const lines = wrapText(ctx, line.text, w - 32, 12, 600);
+    let ly = y + 26;
     let remaining = visible.length;
-    for (const l of lines.slice(0, 3)) {
+    for (const l of lines.slice(0, 4)) {
       const show = l.slice(0, Math.max(0, remaining));
       remaining -= l.length;
-      drawText(ctx, show, x + 16, ly, 11, COLOR.text, 'left', 600);
-      ly += 14;
+      drawText(ctx, show, x + 16, ly, 12, COLOR.text, 'left', 600);
+      ly += 15;
     }
     const done = visible.length >= line.text.length;
     if (done && Math.floor(this.time * 3) % 2 === 0) {
-      drawText(ctx, '▼', x + w - 20, y + h - 16, 10, COLOR.gold, 'center', 700);
+      drawText(ctx, '▼', x + w - 18, y + h - 20, 12, COLOR.gold, 'center', 700);
     }
-    drawText(ctx, touch ? '点击屏幕 / 交互键 继续' : 'E / 空格 / 点击 继续', x + w - 12, y + 7, 8, COLOR.textDim, 'right', 500, false);
+    drawText(ctx, touch ? '点击屏幕 / 交互键 继续' : 'E / 空格 / 点击 继续', x + w - 12, y + 9, 10, COLOR.textDim, 'right', 500, false);
   }
 
   private renderTransition(ctx: CanvasRenderingContext2D): void {
@@ -731,10 +731,10 @@ export class PrologueScene {
       ctx.fillText('480×270', W / 2, 88 + (flick ? -2 : 0));
       ctx.restore();
       if (Math.floor(t * 9) % 2 === 0) {
-        drawText(ctx, 'C A N V A S   ·   4 8 0 × 2 7 0', W / 2, 140, 10, '#7fe7ff', 'center', 700);
-        drawText(ctx, '第 一 页   /   晨 星 镇', W / 2, 156, 9, '#ff7ad9', 'center', 700);
+        drawText(ctx, 'C A N V A S   ·   4 8 0 × 2 7 0', W / 2, 140, 11, '#7fe7ff', 'center', 700);
+        drawText(ctx, '第 一 页   /   晨 星 镇', W / 2, 156, 10, '#ff7ad9', 'center', 700);
       }
-      drawText(ctx, this.transSkipped ? '（已跳过序章）' : '画布正在把你吸进去……', W / 2, 184, 9, 'rgba(230,235,255,0.85)', 'center', 600);
+      drawText(ctx, this.transSkipped ? '（已跳过序章）' : '画布正在把你吸进去……', W / 2, 184, 10, 'rgba(236,240,255,0.9)', 'center', 600);
     }
     if (p > 0.58) {
       drawFade(ctx, Math.min(1, (p - 0.58) / 0.3), '#04050c');

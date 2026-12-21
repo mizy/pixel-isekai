@@ -4,7 +4,7 @@ export const TILE = 16;
 export const MAP_TILES = 96;
 export const WORLD = MAP_TILES * TILE;
 export const TITLE = '像素尽头';
-export const VERSION = 'v1.0.0';
+export const VERSION = 'v1.1.0';
 
 export const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 
@@ -13,8 +13,8 @@ export const FONT_STACK = {
 };
 
 export const COLOR = {
-  text: '#f2f0e6',
-  textDim: '#a9b0cc',
+  text: '#f5f3ea',
+  textDim: '#c6cce8',
   gold: '#f0c75a',
   goldDim: '#b8903f',
   cyan: '#7fe7ff',
@@ -42,3 +42,6 @@ export const SPRITE_W = 24;
 export const SPRITE_H = 32;
 export const SPRITE_FEET_Y = 28;
 export const ACTION_FRAMES: Record<string, number> = { walk: 0, idle: 4, attack: 6, cast: 10, hurt: 14 };
+/** 高清资产源倍率：精灵帧 72×96 / 瓦片 48×48 / 环境建筑均按 3× 逻辑尺寸存储 */
+export const HD_ASSET_SCALE = 3;
+export const PORTRAIT_HD_SIZE = 512;

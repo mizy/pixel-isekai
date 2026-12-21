@@ -1,4 +1,6 @@
 // 《像素尽头》（Pixel's End）入口 — 原生 Canvas 2D，逻辑分辨率 480×270
+// 渲染升级：canvas backing 按「CSS 显示尺寸 × devicePixelRatio」动态设置（上限 6× / 2880×1620），
+// ctx.setTransform(scale,…) 后所有玩法/UI 仍用 480×270 逻辑坐标绘制，文字在最终物理像素上原生栅格化。
 import { loadAssets } from './assets';
 import { H, W } from './config';
 import { Game } from './game';
@@ -7,13 +9,11 @@ import { mountTouchControls, type TouchButtonId } from './touch';
 
 const app = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
-canvas.width = W;
-canvas.height = H;
 canvas.id = 'game-canvas';
 app.appendChild(canvas);
 
 const ctx = canvas.getContext('2d')!;
-ctx.imageSmoothingEnabled = false;
+document.body.dataset.gameMode = 'title';
 
 const input = new Input();
 input.attach(canvas, W, H);
@@ -22,6 +22,10 @@ input.attach(canvas, W, H);
 const isTouchDevice =
   window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints ?? 0) > 0 || 'ontouchstart' in window;
 input.touchMode = isTouchDevice;
+
+const MAX_RENDER_SCALE = 6; // ≤ 2880×1620 backing，防止爆内存
+let currentScale = 3;
+let game: Game | null = null;
 
 function fitCanvas(): void {
   const vw = window.innerWidth;
@@ -40,9 +44,28 @@ function fitCanvas(): void {
     }
   }
   const raw = Math.min(availW / W, availH / H);
-  const scale = isTouchDevice ? raw : Math.max(1, Math.floor(raw));
-  canvas.style.width = `${Math.floor(W * scale)}px`;
-  canvas.style.height = `${Math.floor(H * scale)}px`;
+  const cssScale = isTouchDevice ? raw : Math.max(1, Math.floor(raw));
+  const cssW = Math.max(1, Math.floor(W * cssScale));
+  const cssH = Math.max(1, Math.floor(H * cssScale));
+  canvas.style.width = `${cssW}px`;
+  canvas.style.height = `${cssH}px`;
+
+  // 物理像素 backing：CSS 尺寸 × DPR；上限 6× / 2880 宽
+  const dpr = window.devicePixelRatio || 1;
+  const physW = cssW * dpr;
+  const physH = cssH * dpr;
+  const scale = Math.max(0.5, Math.min(MAX_RENDER_SCALE, physW / W, physH / H));
+  const bw = Math.max(W, Math.round(W * scale));
+  const bh = Math.max(H, Math.round(H * scale));
+  if (canvas.width !== bw || canvas.height !== bh) {
+    canvas.width = bw;
+    canvas.height = bh;
+  }
+  currentScale = bw / W;
+  ctx.setTransform(currentScale, 0, 0, bh / H, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  game?.setRenderScale(currentScale);
+  if (game) game.render();
 }
 window.addEventListener('resize', fitCanvas);
 window.addEventListener('orientationchange', () => window.setTimeout(fitCanvas, 120));
@@ -67,7 +90,6 @@ if (isTouchDevice) {
   document.body.appendChild(controls);
 }
 
-let game: Game | null = null;
 let last = performance.now();
 let acc = 0;
 const STEP = 1 / 60;
@@ -81,6 +103,8 @@ document.addEventListener('visibilitychange', () => {
 
 function frame(now: number): void {
   if (!game) return;
+  // 供 CSS 判断是否隐藏会遮挡弹窗的触屏摇杆/按键（play / pause / title 保留）
+  if (document.body.dataset.gameMode !== game.mode) document.body.dataset.gameMode = game.mode;
   const elapsed = Math.min(0.1, (now - last) / 1000);
   last = now;
   acc += elapsed;
@@ -98,6 +122,7 @@ function frame(now: number): void {
 loadAssets()
   .then((assets) => {
     game = new Game(assets, ctx);
+    game.setRenderScale(currentScale);
     game.attachInput(input);
     (window as unknown as { __pixelIsekai?: unknown }).__pixelIsekai = {
       game,
@@ -107,18 +132,22 @@ loadAssets()
     // 首次用户手势解锁 WebAudio（浏览器自动播放策略）
     window.addEventListener('keydown', () => game?.unlockAudio());
     window.addEventListener('pointerdown', () => game?.unlockAudio());
+    fitCanvas();
+    document.body.dataset.gameMode = game.mode;
     document.body.dataset.ready = '1';
     requestAnimationFrame(frame);
   })
   .catch((err: unknown) => {
     console.error(err);
+    ctx.setTransform(currentScale, 0, 0, currentScale, 0, 0);
+    ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = '#0b0c18';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#f0c75a';
     ctx.font = '600 14px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('素材加载失败，请刷新重试', W / 2, H / 2 - 8);
-    ctx.fillStyle = '#a9b0cc';
+    ctx.fillStyle = '#c6cce8';
     ctx.font = '500 10px sans-serif';
     ctx.fillText(String(err), W / 2, H / 2 + 12);
   });

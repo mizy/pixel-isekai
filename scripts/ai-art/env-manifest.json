@@ -1,0 +1,832 @@
+{
+  "schema": "pixel-isekai.ai-env-manifest.v2-hd",
+  "hd": {
+    "scale": 3,
+    "tileSize": 48,
+    "sampling": "raw 2048→area average→50% mirror for seamless tiles→≤64 color quantization; buildings/props HD textures & parts composited on 3× pixel buffer"
+  },
+  "model": "Doubao web · Seedream 5.0 Flash",
+  "fallbackModel": "CodeBuddy ImageGen (only when Doubao refuses the same prompt)",
+  "generatedDate": "2026-12-21",
+  "rawDir": ".verify/ai-env/raw",
+  "outDir": "public/assets/ai/env",
+  "runtimeManifest": "public/assets/ai/env/env.json",
+  "tileset": {
+    "file": "public/assets/ai/env/tileset.png",
+    "size": [
+      384,
+      192
+    ],
+    "tileSize": 48,
+    "sha256": "2b1827ba8e52cb955cd997834e6e34cd0f2262a816f8d546cf852a8043f8aa2c",
+    "palette": [
+      "#0d1127",
+      "#30271c",
+      "#091c33",
+      "#043057",
+      "#1c1636",
+      "#27304b",
+      "#344a23",
+      "#344139",
+      "#425b27",
+      "#053e66",
+      "#2d3e5a",
+      "#354765",
+      "#41526e",
+      "#475b78",
+      "#447890",
+      "#46a1b0",
+      "#563924",
+      "#555933",
+      "#536a2b",
+      "#6f4828",
+      "#885b2c",
+      "#93532a",
+      "#916f2b",
+      "#9f7c30",
+      "#435156",
+      "#545780",
+      "#4b5074",
+      "#4c617f",
+      "#53626b",
+      "#436883",
+      "#506584",
+      "#546a8a",
+      "#6b5849",
+      "#5b5e8a",
+      "#616491",
+      "#647630",
+      "#727857",
+      "#5a7091",
+      "#666999",
+      "#9b6130",
+      "#ab7239",
+      "#af666f",
+      "#a36b35",
+      "#6e71a2",
+      "#b27a3e",
+      "#7d8d3f",
+      "#989d76",
+      "#ae8a38",
+      "#c19d46",
+      "#d6b178",
+      "#deba7e",
+      "#45899f",
+      "#4db6c1",
+      "#53afdd",
+      "#59b5e1",
+      "#63789b",
+      "#63bce4",
+      "#6bc2e9",
+      "#72c7eb",
+      "#e2bf86",
+      "#7aceef",
+      "#d2cbba",
+      "#87d6f4",
+      "#e6c58e"
+    ],
+    "tileSources": {
+      "0": {
+        "sheet": "grass",
+        "cell": 0,
+        "mirrored": true
+      },
+      "1": {
+        "sheet": "grass",
+        "cell": 1,
+        "mirrored": true
+      },
+      "2": {
+        "sheet": "grass",
+        "cell": 2,
+        "mirrored": true
+      },
+      "3": {
+        "sheet": "grass",
+        "cell": 3,
+        "mirrored": true
+      },
+      "4": {
+        "sheet": "ground",
+        "cell": 0,
+        "mirrored": true
+      },
+      "5": {
+        "sheet": "ground",
+        "cell": 1,
+        "mirrored": true
+      },
+      "6": {
+        "sheet": "stone",
+        "cell": 0,
+        "mirrored": true
+      },
+      "7": {
+        "sheet": "stone",
+        "cell": 1,
+        "mirrored": true
+      },
+      "8": {
+        "sheet": "stone",
+        "cell": 2,
+        "mirrored": true
+      },
+      "9": {
+        "sheet": "stone",
+        "cell": 3,
+        "mirrored": true
+      },
+      "10": {
+        "sheet": "water",
+        "cell": 0,
+        "mirrored": true
+      },
+      "11": {
+        "sheet": "water",
+        "cell": 1,
+        "mirrored": true
+      },
+      "12": {
+        "sheet": "water",
+        "cell": 2,
+        "mirrored": true
+      },
+      "13": {
+        "sheet": "ground",
+        "cell": 2,
+        "mirrored": true
+      },
+      "14": {
+        "sheet": "ground",
+        "cell": 3,
+        "mirrored": true
+      },
+      "15": {
+        "sheet": "ground",
+        "cell": 4,
+        "mirrored": true
+      },
+      "16": {
+        "sheet": "stone",
+        "cell": 4,
+        "mirrored": true
+      },
+      "17": {
+        "sheet": "ground",
+        "cell": 5,
+        "mirrored": true
+      },
+      "18": {
+        "sheet": "water",
+        "cell": 3,
+        "mirrored": false
+      },
+      "19": {
+        "sheet": "water",
+        "cell": 4,
+        "mirrored": false
+      },
+      "20": {
+        "sheet": "grass",
+        "cell": 5,
+        "mirrored": true
+      },
+      "21": {
+        "sheet": "grass",
+        "cell": 4,
+        "mirrored": true
+      },
+      "22": {
+        "sheet": "stone",
+        "cell": 5,
+        "mirrored": true
+      },
+      "23": {
+        "sheet": "water",
+        "cell": 5,
+        "mirrored": false
+      }
+    }
+  },
+  "title": {
+    "source": ".verify/ai-env/raw/title-panorama.png",
+    "rawSize": [
+      2848,
+      1600
+    ],
+    "crop": [
+      2,
+      0,
+      2844,
+      1600
+    ],
+    "outSize": [
+      1440,
+      810
+    ],
+    "scale": 3,
+    "palette": 160,
+    "sha256": "72ba688b6ac291f9393c6b563066b953cb537eeff99caaa979cd728a727bacd0",
+    "file": "public/assets/ai/env/title.png"
+  },
+  "buildings": {
+    "guild": {
+      "file": "buildings/guild.png",
+      "size": [
+        576,
+        630
+      ],
+      "offset": [
+        0,
+        -26
+      ],
+      "palette": 64,
+      "sourceParts": [
+        "roof_blue",
+        "plaster",
+        "door_double",
+        "chimney",
+        "window_warm",
+        "window_warm",
+        "window_warm",
+        "window_warm",
+        "shield+banner"
+      ]
+    },
+    "smithy": {
+      "file": "buildings/smithy.png",
+      "size": [
+        432,
+        534
+      ],
+      "offset": [
+        0,
+        -26
+      ],
+      "palette": 63,
+      "sourceParts": [
+        "roof_red",
+        "stoneblocks",
+        "door_wood",
+        "chimney",
+        "window_warm",
+        "window_warm",
+        "sign_anvil"
+      ]
+    },
+    "tavern": {
+      "file": "buildings/tavern.png",
+      "size": [
+        528,
+        534
+      ],
+      "offset": [
+        0,
+        -26
+      ],
+      "palette": 63,
+      "sourceParts": [
+        "roof_wood",
+        "plaster",
+        "door_double",
+        "chimney",
+        "window_warm",
+        "window_warm",
+        "window_warm",
+        "sign_deer+lantern"
+      ]
+    },
+    "tower": {
+      "file": "buildings/tower.png",
+      "size": [
+        288,
+        732
+      ],
+      "offset": [
+        0,
+        -108
+      ],
+      "palette": 62,
+      "sourceParts": [
+        "stonewall",
+        "roof_purple",
+        "window_warm",
+        "window_dark",
+        "door_wood",
+        "crystal"
+      ]
+    },
+    "dungeon": {
+      "file": "buildings/dungeon.png",
+      "size": [
+        336,
+        324
+      ],
+      "offset": [
+        0,
+        -8
+      ],
+      "palette": 63,
+      "sourceParts": [
+        "stoneblocks",
+        "dungeon_arch"
+      ]
+    },
+    "house_0": {
+      "file": "buildings/house_0.png",
+      "size": [
+        336,
+        420
+      ],
+      "offset": [
+        0,
+        -20
+      ],
+      "palette": 62,
+      "roof": "roof_purple",
+      "wall": "plaster"
+    },
+    "house_1": {
+      "file": "buildings/house_1.png",
+      "size": [
+        336,
+        420
+      ],
+      "offset": [
+        0,
+        -20
+      ],
+      "palette": 64,
+      "roof": "roof_teal",
+      "wall": "plaster"
+    },
+    "house_2": {
+      "file": "buildings/house_2.png",
+      "size": [
+        336,
+        372
+      ],
+      "offset": [
+        0,
+        -20
+      ],
+      "palette": 63,
+      "roof": "roof_blue",
+      "wall": "plaster"
+    },
+    "house_3": {
+      "file": "buildings/house_3.png",
+      "size": [
+        336,
+        420
+      ],
+      "offset": [
+        0,
+        -20
+      ],
+      "palette": 63,
+      "roof": "roof_red",
+      "wall": "plaster"
+    },
+    "house_4": {
+      "file": "buildings/house_4.png",
+      "size": [
+        336,
+        372
+      ],
+      "offset": [
+        0,
+        -20
+      ],
+      "palette": 64,
+      "roof": "roof_purple",
+      "wall": "plaster"
+    },
+    "house_5": {
+      "file": "buildings/house_5.png",
+      "size": [
+        288,
+        372
+      ],
+      "offset": [
+        0,
+        -20
+      ],
+      "palette": 64,
+      "roof": "roof_teal",
+      "wall": "plaster"
+    }
+  },
+  "props": {
+    "tree": [
+      {
+        "file": "props/tree_0.png",
+        "size": [
+          102,
+          126
+        ],
+        "offset": [
+          -17,
+          -39
+        ]
+      },
+      {
+        "file": "props/tree_1.png",
+        "size": [
+          78,
+          138
+        ],
+        "offset": [
+          -13,
+          -43
+        ]
+      },
+      {
+        "file": "props/tree_2.png",
+        "size": [
+          78,
+          108
+        ],
+        "offset": [
+          -13,
+          -33
+        ]
+      }
+    ],
+    "pillar": [
+      {
+        "file": "props/pillar_0.png",
+        "size": [
+          60,
+          102
+        ],
+        "offset": [
+          -10,
+          -31
+        ]
+      },
+      {
+        "file": "props/pillar_1.png",
+        "size": [
+          60,
+          102
+        ],
+        "offset": [
+          -10,
+          -31
+        ]
+      },
+      {
+        "file": "props/pillar_2.png",
+        "size": [
+          60,
+          102
+        ],
+        "offset": [
+          -10,
+          -31
+        ]
+      },
+      {
+        "file": "props/pillar_3.png",
+        "size": [
+          60,
+          126
+        ],
+        "offset": [
+          -10,
+          -39
+        ]
+      }
+    ],
+    "fence": [
+      {
+        "file": "props/fence.png",
+        "size": [
+          96,
+          48
+        ],
+        "offset": [
+          -8,
+          -13
+        ]
+      }
+    ],
+    "barrel": [
+      {
+        "file": "props/barrel.png",
+        "size": [
+          48,
+          54
+        ],
+        "offset": [
+          -8,
+          -16
+        ]
+      }
+    ],
+    "crate": [
+      {
+        "file": "props/crate.png",
+        "size": [
+          48,
+          54
+        ],
+        "offset": [
+          -8,
+          -16
+        ]
+      }
+    ],
+    "anvil": [
+      {
+        "file": "props/anvil.png",
+        "size": [
+          72,
+          60
+        ],
+        "offset": [
+          -12,
+          -17
+        ]
+      }
+    ],
+    "sign": [
+      {
+        "file": "props/sign.png",
+        "size": [
+          66,
+          66
+        ],
+        "offset": [
+          -11,
+          -19
+        ]
+      }
+    ],
+    "well": [
+      {
+        "file": "props/well.png",
+        "size": [
+          84,
+          108
+        ],
+        "offset": [
+          -14,
+          -33
+        ]
+      }
+    ],
+    "grave": [
+      {
+        "file": "props/grave.png",
+        "size": [
+          66,
+          96
+        ],
+        "offset": [
+          -11,
+          -29
+        ]
+      }
+    ],
+    "stall_0": {
+      "file": "props/stall_0.png",
+      "size": [
+        144,
+        108
+      ],
+      "offset": [
+        0,
+        -3
+      ],
+      "color": "#c94a4a",
+      "palette": 48
+    },
+    "stall_1": {
+      "file": "props/stall_1.png",
+      "size": [
+        144,
+        108
+      ],
+      "offset": [
+        0,
+        -3
+      ],
+      "color": "#3f68b8",
+      "palette": 48
+    },
+    "stall_2": {
+      "file": "props/stall_2.png",
+      "size": [
+        144,
+        108
+      ],
+      "offset": [
+        0,
+        -3
+      ],
+      "color": "#4a8f52",
+      "palette": 48
+    },
+    "stall_3": {
+      "file": "props/stall_3.png",
+      "size": [
+        144,
+        108
+      ],
+      "offset": [
+        0,
+        -3
+      ],
+      "color": "#c99a3f",
+      "palette": 48
+    },
+    "fountain": {
+      "file": "props/fountain.png",
+      "size": [
+        168,
+        192
+      ],
+      "offset": [
+        -28,
+        -56
+      ],
+      "palette": 48
+    },
+    "board": {
+      "file": "props/board.png",
+      "size": [
+        84,
+        108
+      ],
+      "offset": [
+        -14,
+        -33
+      ],
+      "palette": 7
+    },
+    "portal": {
+      "file": "props/portal.png",
+      "size": [
+        192,
+        120
+      ],
+      "offset": [
+        -32,
+        -22
+      ],
+      "palette": 48
+    },
+    "lamp": {
+      "file": "props/lamp.png",
+      "size": [
+        48,
+        84
+      ],
+      "offset": [
+        -8,
+        -17
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "concept-world",
+      "kind": "concept",
+      "source": ".verify/ai-env/raw/concept-world.png",
+      "exists": true,
+      "sha256": "45921f0261ecb6f9b457c3d32e4fb1943aa076ae6b88ec5daac9e0d6de5352f8",
+      "bytes": 6697031,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:06:45.473Z",
+      "prompt": "16-bit pixel art RPG world map overview, square 1:1 image, top-down bird's-eye view of a complete square fantasy frontier world, no text, no letters, no numbers, no labels, no grid lines, no legend, no compass, no UI, no watermark, no border frame. A lush green valley world framed on all four sides by a two-tile-wide ring of unloaded checkerboard glitch pixels (very dark navy and purple checker tiles with sparse magenta and cyan glitch pixels, fading inward into a narrow dark violet stone edge). Macro layout, approximately: a small frontier town sits slightly left of center around 40% from the left and 42% from the top, with clustered blue, purple, teal and warm brown rooftops around a grey cobblestone plaza with a tiny cyan crystal fountain and tiny striped market awnings; an east-west dirt road crosses the whole map at about 44% from the top, and a north-south stone road crosses at about 40% from the left, meeting in the town plaza; a blue-roofed guild hall sits left of the town at about 27% from the left and 29% from the top; a red-brown smithy at about 55% from the left and 27% from the top; a warm brown tavern below the plaza at about 55% from the left and 58% from the top; a tall purple wizard tower with a cyan crystal spire at about 28% from the left and 56% from the top; an old purple-grey ruin of broken columns and a glowing runestone in the upper-left at about 15% from the left and 14% from the top; a circular glowing cyan-and-magenta astral portal on a round stone dais in the upper-right at about 66% from the left and 30% from the top; a dense dark green forest covers the whole eastern third from 70% to 93% from the left, with the east road cutting through it to a rocky hill with a stone dungeon arch at about 86% from the left and 38% from the top; a blue oval pond in the lower-right around 62% from the left and 74% from the top, and a winding blue river running across the lower part of the map around 84% to 90% from the top with a small wooden plank bridge at about 40% from the left; a small fenced herb garden with neat green crop rows in the lower-left at about 19% from the left and 69% from the top; scattered clumps of round trees, bushes, rocks and flowers everywhere on grass. Dusk-to-night palette of deep blue, purple, cyan and warm amber lamp glow, chunky hard-edged pixels, crisp clean pixel blocks, no anti-aliasing, 16-bit SNES / GBA era top-down JRPG world map style, rich detail but readable at small size, single cohesive illustration, no modern buildings, no cars, no neon city, no roads with lane markings, no text."
+    },
+    {
+      "id": "title-panorama",
+      "kind": "title",
+      "source": ".verify/ai-env/raw/title-panorama.png",
+      "exists": true,
+      "sha256": "8468d3581facf5cd8bc4f2619321a10a932f82e1eedd78cf6238d96ff82f5327",
+      "bytes": 4835968,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:07:46.060Z",
+      "prompt": "16-bit pixel art RPG title screen key visual, wide 16:9 widescreen landscape composition, a breathtaking night-time panoramic vista of a fantasy frontier town called Morning Star Town on the edge of an unfinished painting. Left third: the town on a low hill, a large guild hall with a royal-blue slate roof, a golden shield emblem and warm glowing windows, a tall slender wizard tower with a deep purple conical slate roof and a glowing cyan crystal spire, warm timber-framed houses with glowing amber windows, and a cobblestone plaza with a small blue-water fountain and a glowing cyan crystal sword at its center. Middle: dark rolling hills and a dense dark green forest, a winding dirt road with a few warm street lamps. Right third: the town and forest break apart and dissolve into dark navy and purple checkerboard tiles of unloaded pixels with sparse magenta and cyan glitch pixels, suggesting the right edge of a painting that was never finished. Deep blue and violet night sky with scattered stars and a pale full moon in the upper right, soft teal and purple glow near the horizon, tiny glowing fireflies. The upper center sky is calm, dark and uncluttered; the middle band is simple low-contrast dark landscape; the bottom edge is a dark grassy foreground hill silhouette. No characters, no people, no creatures, no text, no letters, no logo, no UI, no watermark, no frame, no modern buildings, no cars, no neon city. Side-view scenic panorama with a slight top-down tilt, chunky hard-edged pixels, crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of deep navy, violet, teal, mossy green and warm amber, 16-bit SNES / GBA era JRPG title screen background style."
+    },
+    {
+      "id": "tiles-grass",
+      "kind": "tileset-sheet",
+      "source": ".verify/ai-env/raw/tiles-grass.png",
+      "exists": true,
+      "sha256": "75458c2984337b111f4c642f73724840c35d1607367994c55eb365ab442761c9",
+      "bytes": 8157788,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:09:33.095Z",
+      "prompt": "16-bit pixel art RPG top-down terrain tileset texture sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no gaps, no text, no symbols, no watermark, no UI. Every cell is one seamless tileable top-down ground texture that fills its cell edge to edge. Row 1 left to right: (1) lush fantasy meadow grass, deep emerald green with small darker clumps; (2) meadow grass with a few short grass tufts, slightly lighter blades; (3) meadow grass dotted with tiny white and pale yellow wildflowers; (4) dark forest floor, deep mossy green-brown soil scattered with fallen leaves, twigs and small roots. Row 2 left to right: (5) lush patch of clustered small wildflowers (white, pink, yellow, blue) on dark green grass; (6) golden wheat field with rows of ripe wheat stalks; (7) clover-rich deep green grass with scattered dark clover leaves; (8) mossy shaded forest grass with small mushrooms and pine needles. Top-down orthographic view, painted as chunky hard-edged pixel art with crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of mossy emerald, deep forest green, muted earth brown and tiny white, pink, yellow and blue flower accents, dusk-night fantasy RPG palette, no modern elements, no text."
+    },
+    {
+      "id": "tiles-ground",
+      "kind": "tileset-sheet",
+      "source": ".verify/ai-env/raw/tiles-ground.png",
+      "exists": true,
+      "sha256": "5247aeb2efb9b8236d1fe893b8039c6bc3be27623750278b07a03bbb9c9e2292",
+      "bytes": 7208584,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:10:31.844Z",
+      "prompt": "16-bit pixel art RPG top-down terrain tileset texture sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no gaps, no text, no symbols, no watermark, no UI. Every cell is one seamless tileable top-down ground texture that fills its cell edge to edge. Row 1 left to right: (1) packed warm brown dirt road with small pebbles and wheel-worn streaks; (2) darker damp trodden dirt with tiny stones; (3) pale beige riverside sand with fine grain and tiny pebbles; (4) dark rich tilled herb-garden soil with neat furrows. Row 2 left to right: (5) tilled soil rows with rows of small green herb sprouts with tiny glowing pale tips; (6) weathered warm brown wooden plank floor, planks running horizontally with dark seams and nail heads; (7) sandy dirt with scattered pebbles; (8) dark rich soil with tiny green seedling sprouts. Top-down orthographic view, painted as chunky hard-edged pixel art with crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of warm earth brown, dark soil, pale sand, weathered wood and soft green sprouts, dusk-night fantasy RPG palette, no modern elements, no text."
+    },
+    {
+      "id": "tiles-stone",
+      "kind": "tileset-sheet",
+      "source": ".verify/ai-env/raw/tiles-stone.png",
+      "exists": true,
+      "sha256": "0e9c38b899d59b9eb515a9dbb47c983b83ef2143665a4f94f9d644a504739647",
+      "bytes": 6422369,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:11:32.320Z",
+      "prompt": "16-bit pixel art RPG top-down terrain tileset texture sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no gaps, no text, no symbols, no watermark, no UI. Every cell is one seamless tileable top-down stone ground texture that fills its cell edge to edge. Row 1 left to right: (1) grey-blue cobblestone plaza paving, irregular rounded stones; (2) darker grey-blue cobblestone paving variant with deeper shadowed gaps; (3) blue-grey laid stone brick paving, regular rectangular bricks; (4) darker blue-grey stone brick paving variant. Row 2 left to right: (5) ancient purple-grey ruined stone slab floor, cracked tiles with moss in the cracks; (6) arcane rune floor tile, grey-blue stone with a glowing cyan circular rune ring and small golden accents; (7) weathered stone brick with pink-grey tint and moss; (8) cracked ancient stone slab with faint purple rune marks. Top-down orthographic view, painted as chunky hard-edged pixel art with crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of blue-grey, slate, purple-grey, moss green, cyan glow and small gold accents, dusk-night fantasy RPG palette, no modern elements, no text."
+    },
+    {
+      "id": "tiles-water",
+      "kind": "tileset-sheet",
+      "source": ".verify/ai-env/raw/tiles-water.png",
+      "exists": true,
+      "sha256": "130549b7880b83b5b5f74faadc220582952f9d12d7099324d6ba1468e4533a82",
+      "bytes": 4459473,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:12:29.950Z",
+      "prompt": "16-bit pixel art RPG top-down terrain tileset texture sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no gaps, no text, no symbols, no watermark, no UI. Every cell is one seamless tileable top-down ground or void texture that fills its cell edge to edge. Row 1 left to right: (1) shallow clear blue water surface with gentle ripple highlights; (2) deep dark blue-teal water with faint ripples; (3) warm brown wooden plank bridge deck, planks horizontal with dark seams and iron nails; (4) unloaded void tile A: near-black navy big-pixel checkerboard with a few small magenta glitch pixels. Row 2 left to right: (5) unloaded void tile B: dark violet-black big-pixel checkerboard with a few cyan and magenta glitch pixels; (6) unloaded void edge tile: dark purple-black diagonal checker pattern with thin lighter violet border lines and a couple of cyan and magenta glitch pixels; (7) shimmering blue water surface with white sparkle highlights; (8) deep abyss water with faint cyan glow. Top-down orthographic view, painted as chunky hard-edged pixel art with crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of deep blue, teal, warm brown wood, near-black navy, dark violet, magenta and cyan glitch accents, dusk-night fantasy RPG palette, no modern elements, no text."
+    },
+    {
+      "id": "textures",
+      "kind": "texture-sheet",
+      "source": ".verify/ai-env/raw/textures.png",
+      "exists": true,
+      "sha256": "40aa04a4f06ca181133f5211425291ef6699ce017e71099627b5ce91b0ab7019",
+      "bytes": 6724248,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:13:26.512Z",
+      "prompt": "16-bit pixel art RPG building material texture sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no gaps, no text, no symbols, no watermark, no UI. Every cell is one seamless tileable flat building surface texture that fills its cell edge to edge. Row 1 left to right: (1) blue slate roof tiles, overlapping scalloped shingles, deep royal blue with lighter blue highlights; (2) terracotta red-brown clay roof tiles, overlapping rounded tiles, warm russet-red with orange highlights; (3) warm brown wooden shingle roof, staggered wooden shingles, honey-brown; (4) deep purple slate roof tiles, overlapping diamond shingles, dark violet with lavender highlights. Row 2 left to right: (5) dark teal-green slate roof tiles, overlapping shingles, deep teal with sea-green highlights; (6) weathered blue-grey stone brick wall, rough mortar lines and chipped edges; (7) medieval cream plaster wall with dark brown timber framing beams; (8) weathered grey stone blocks, large rough blocks with dark mossy seams. Painted as chunky hard-edged pixel art with crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of royal blue, russet red, honey brown, violet, teal, cream plaster, blue-grey stone and warm brown timber, dusk-night fantasy RPG palette, top-down material swatches, no perspective, no shadows, no objects, no text."
+    },
+    {
+      "id": "parts-town",
+      "kind": "parts-sheet",
+      "source": ".verify/ai-env/raw/parts-town.png",
+      "exists": true,
+      "sha256": "4efaf28619d31b6eeec6b15e2d903609d6228c961e99dfd425aad1406fa765ff",
+      "bytes": 2699785,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:14:22.011Z",
+      "prompt": "16-bit pixel art RPG top-down three-quarter view building parts sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, each cell contains exactly one isolated object centered in its cell with even margins, fully visible, no part cut off, no borders, no grid lines, no text, no labels, no watermark, no UI. Row 1 left to right: (1) arched wooden fantasy door with iron hinges and a gold ring handle, brown wood; (2) wide double wooden tavern door with iron bands and small brass studs; (3) cottage window with warm glowing amber panes, wooden cross frame and carved sill; (4) dark unlit cottage window with dim blue glass and wooden frame. Row 2 left to right: (5) hanging wooden shop sign board with a dark iron anvil symbol on it, no text; (6) hanging wooden tavern sign board with a golden crescent moon and a brown stag head silhouette with antlers, no text; (7) market awning cloth with alternating cream white and neutral light grey stripes and a scalloped lower fringe, flat front view, designed to be recolored; (8) wooden barrel with iron hoops. Top-down three-quarter view, consistent top-left lighting, chunky hard-edged pixels, bold dark outline around every object, crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of warm brown wood, iron grey, royal blue, amber glow and cream, dusk-night fantasy RPG palette. Solid flat magenta background (exact #FF00FF), one uniform flat background color filling every cell with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse, no extra objects, no characters, no modern objects."
+    },
+    {
+      "id": "parts-town2",
+      "kind": "parts-sheet",
+      "source": ".verify/ai-env/raw/parts-town2.png",
+      "exists": true,
+      "sha256": "47127fda9a9c6aff92b9cf7ba28aff9e803f8efd32e62c1a03887bb6160d01f4",
+      "bytes": 3409315,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:15:19.696Z",
+      "prompt": "16-bit pixel art RPG top-down three-quarter view town props sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, each cell contains exactly one isolated object centered in its cell with even margins, fully visible, no part cut off, no borders, no grid lines, no text, no labels, no watermark, no UI. Row 1 left to right: (1) wooden crate with iron corner brackets; (2) iron blacksmith anvil with a polished silver face; (3) heraldic shield emblem, royal blue with bright gold trim and a small silver sword symbol, front view; (4) hanging blue banner flag with gold trim and a small golden star emblem, front view. Row 2 left to right: (5) stone chimney stack built from grey bricks; (6) wooden market stall counter with plank front, small shelf and cream cloth, no awning, front three-quarter view; (7) small wooden handcart with two wheels; (8) hanging iron lantern with warm glowing yellow glass. Top-down three-quarter view, consistent top-left lighting, chunky hard-edged pixels, bold dark outline around every object, crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of warm brown wood, iron grey, royal blue, gold and amber glow, dusk-night fantasy RPG palette. Solid flat magenta background (exact #FF00FF), one uniform flat background color filling every cell with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse, no extra objects, no characters, no modern objects."
+    },
+    {
+      "id": "parts-nature",
+      "kind": "parts-sheet",
+      "source": ".verify/ai-env/raw/parts-nature.png",
+      "exists": true,
+      "sha256": "7fd55164c806bf0693060f465abac088820100fe6a7df1be0440fedbe848d7be",
+      "bytes": 3827012,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:16:13.588Z",
+      "prompt": "16-bit pixel art RPG top-down three-quarter view nature props sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, each cell contains exactly one isolated object centered in its cell with even margins, fully visible, no part cut off, no borders, no grid lines, no text, no labels, no watermark, no UI. Row 1 left to right: (1) round lush green oak tree with full leafy canopy and a sturdy brown trunk, full tree visible from canopy top to trunk base; (2) tall dark green evergreen pine tree with layered branches, full tree visible; (3) small slender green tree with bright leaves and a thin brown trunk, full tree visible; (4) small leafy green bush with a few tiny red berries. Row 2 left to right: (5) wooden fence segment with two vertical posts and two horizontal rails; (6) blank wooden signpost with a post and two small arrow boards, no text; (7) moss-covered grey boulder; (8) street lamp post, dark iron pole with a warm glowing amber lantern on top. Top-down three-quarter view, consistent top-left lighting, chunky hard-edged pixels, bold dark outline around every object, crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of deep forest green, moss green, warm wood brown, iron grey and amber lamp glow, dusk-night fantasy RPG palette. Solid flat magenta background (exact #FF00FF), one uniform flat background color filling every cell with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse, no extra objects, no characters, no modern objects, no purple objects."
+    },
+    {
+      "id": "parts-arcane",
+      "kind": "parts-sheet",
+      "source": ".verify/ai-env/raw/parts-arcane.png",
+      "exists": true,
+      "sha256": "7d9ea30d5e83f82ba77b24370f2c09984085a904eec12e0084adfeeae70550b4",
+      "bytes": 4673925,
+      "provider": "doubao",
+      "fallbackFromDoubao": false,
+      "generatedAt": "2026-12-21T14:17:13.055Z",
+      "prompt": "16-bit pixel art RPG top-down three-quarter view arcane ruins props sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, each cell contains exactly one isolated object centered in its cell with even margins, fully visible, no part cut off, no borders, no grid lines, no text, no labels, no watermark, no UI. Row 1 left to right: (1) broken ancient stone pillar, purple-grey weathered stone with a cracked top; (2) standing ancient runestone stele, purple-grey stone slab with a glowing cyan rune symbol, no text; (3) round stone well with a wooden roof frame and rope bucket; (4) tall stone portal pillar topped with a glowing cyan crystal, ancient grey-purple stone. Row 2 left to right: (5) floating glowing cyan crystal cluster, faceted shards; (6) round tiered stone fountain basin filled with blue water, top-down three-quarter view, no center statue; (7) ancient dungeon entrance stone arch with a dark doorway, carved stone blocks, two small orange torches and faint violet runes; (8) ornate fantasy sword with a glowing cyan crystal blade and a gold hilt, point up. Top-down three-quarter view, consistent top-left lighting, chunky hard-edged pixels, bold dark outline around every object, crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of slate grey, purple-grey stone, royal blue water, cyan glow, gold and warm orange flame, dusk-night fantasy RPG palette. Solid flat chroma green background (exact #00FF00), one uniform flat background color filling every cell with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse, no extra objects, no characters, no modern objects, no green objects."
+    }
+  ],
+  "buildScript": "scripts/ai-art/env-build.mjs",
+  "kit": "scripts/ai-art/env-kit.json",
+  "generateScript": "scripts/ai-art/env-generate.mjs",
+  "config": "scripts/ai-art/env.json",
+  "warnings": []
+}

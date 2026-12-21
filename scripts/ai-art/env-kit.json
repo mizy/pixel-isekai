@@ -1,0 +1,552 @@
+{
+  "schema": "pixel-isekai.ai-env-kit.v1",
+  "tileSize": 16,
+  "tileOrder": [
+    "grass",
+    "grassTuft",
+    "grassFlower",
+    "forestFloor",
+    "dirt",
+    "dirtDark",
+    "cobble",
+    "cobbleDark",
+    "stone",
+    "stoneDark",
+    "water",
+    "waterDeep",
+    "bridge",
+    "sand",
+    "herbSoil",
+    "herbCrop",
+    "ruinFloor",
+    "woodFloor",
+    "voidA",
+    "voidB",
+    "cropWheat",
+    "flowers",
+    "rune",
+    "voidEdge"
+  ],
+  "tiles": {
+    "grass": [
+      0,
+      1,
+      2,
+      3,
+      21,
+      20,
+      null,
+      null
+    ],
+    "ground": [
+      4,
+      5,
+      13,
+      14,
+      15,
+      17,
+      null,
+      null
+    ],
+    "stone": [
+      6,
+      7,
+      8,
+      9,
+      16,
+      22,
+      null,
+      null
+    ],
+    "water": [
+      10,
+      11,
+      12,
+      18,
+      19,
+      23,
+      null,
+      null
+    ]
+  },
+  "noMirrorTiles": [
+    18,
+    19,
+    23
+  ],
+  "tilePaletteMax": 64,
+  "textures": {
+    "size": 32,
+    "paletteMax": 40,
+    "order": [
+      "roof_blue",
+      "roof_red",
+      "roof_wood",
+      "roof_purple",
+      "roof_teal",
+      "stonewall",
+      "plaster",
+      "stoneblocks"
+    ]
+  },
+  "parts": {
+    "parts-town": [
+      {
+        "name": "door_wood",
+        "w": 16,
+        "h": 20
+      },
+      {
+        "name": "door_double",
+        "w": 26,
+        "h": 20
+      },
+      {
+        "name": "window_warm",
+        "w": 15,
+        "h": 13
+      },
+      {
+        "name": "window_dark",
+        "w": 15,
+        "h": 13
+      },
+      {
+        "name": "sign_anvil",
+        "w": 22,
+        "h": 20
+      },
+      {
+        "name": "sign_deer",
+        "w": 22,
+        "h": 20
+      },
+      {
+        "name": "awning",
+        "w": 48,
+        "h": 16
+      },
+      {
+        "name": "barrel",
+        "w": 16,
+        "h": 18
+      }
+    ],
+    "parts-town2": [
+      {
+        "name": "crate",
+        "w": 16,
+        "h": 18
+      },
+      {
+        "name": "anvil",
+        "w": 24,
+        "h": 20
+      },
+      {
+        "name": "shield",
+        "w": 22,
+        "h": 26
+      },
+      {
+        "name": "banner",
+        "w": 14,
+        "h": 24
+      },
+      {
+        "name": "chimney",
+        "w": 14,
+        "h": 20
+      },
+      {
+        "name": "stall_counter",
+        "w": 46,
+        "h": 18
+      },
+      {
+        "name": "handcart",
+        "w": 26,
+        "h": 20
+      },
+      {
+        "name": "lantern",
+        "w": 12,
+        "h": 18
+      }
+    ],
+    "parts-nature": [
+      {
+        "name": "tree_oak",
+        "w": 34,
+        "h": 42
+      },
+      {
+        "name": "tree_pine",
+        "w": 26,
+        "h": 46
+      },
+      {
+        "name": "tree_small",
+        "w": 26,
+        "h": 36
+      },
+      {
+        "name": "bush",
+        "w": 22,
+        "h": 18
+      },
+      {
+        "name": "fence",
+        "w": 32,
+        "h": 16
+      },
+      {
+        "name": "signpost",
+        "w": 22,
+        "h": 22
+      },
+      {
+        "name": "boulder",
+        "w": 24,
+        "h": 18
+      },
+      {
+        "name": "lamp",
+        "w": 16,
+        "h": 28
+      }
+    ],
+    "parts-arcane": [
+      {
+        "name": "pillar",
+        "w": 20,
+        "h": 34
+      },
+      {
+        "name": "stele",
+        "w": 22,
+        "h": 32
+      },
+      {
+        "name": "well",
+        "w": 28,
+        "h": 36
+      },
+      {
+        "name": "portal_pillar",
+        "w": 20,
+        "h": 42
+      },
+      {
+        "name": "crystal",
+        "w": 16,
+        "h": 22
+      },
+      {
+        "name": "fountain_basin",
+        "w": 48,
+        "h": 28
+      },
+      {
+        "name": "dungeon_arch",
+        "w": 56,
+        "h": 64
+      },
+      {
+        "name": "crystal_sword",
+        "w": 14,
+        "h": 36
+      }
+    ]
+  },
+  "partPaletteMax": 64,
+  "buildings": {
+    "guild": {
+      "w": 192,
+      "h": 176,
+      "padTop": 26,
+      "padBottom": 8,
+      "frontH": 24,
+      "roof": "roof_blue",
+      "wall": "plaster",
+      "foundation": "stonewall",
+      "door": "door_double",
+      "windows": [
+        "window_warm",
+        "window_warm",
+        "window_warm",
+        "window_warm"
+      ],
+      "decor": "guild"
+    },
+    "smithy": {
+      "w": 144,
+      "h": 144,
+      "padTop": 26,
+      "padBottom": 8,
+      "frontH": 24,
+      "roof": "roof_red",
+      "wall": "stoneblocks",
+      "foundation": "stoneblocks",
+      "door": "door_wood",
+      "windows": [
+        "window_warm",
+        "window_warm"
+      ],
+      "decor": "smithy"
+    },
+    "tavern": {
+      "w": 176,
+      "h": 144,
+      "padTop": 26,
+      "padBottom": 8,
+      "frontH": 24,
+      "roof": "roof_wood",
+      "wall": "plaster",
+      "foundation": "stonewall",
+      "door": "door_double",
+      "windows": [
+        "window_warm",
+        "window_warm",
+        "window_warm"
+      ],
+      "decor": "tavern"
+    },
+    "houses": [
+      {
+        "w": 112,
+        "h": 112,
+        "padTop": 20,
+        "padBottom": 8,
+        "frontH": 24,
+        "roof": "roof_purple",
+        "wall": "plaster",
+        "foundation": "stonewall",
+        "door": "door_wood",
+        "windows": [
+          "window_warm",
+          "window_dark"
+        ],
+        "decor": "house",
+        "accent": "#8be88f"
+      },
+      {
+        "w": 112,
+        "h": 112,
+        "padTop": 20,
+        "padBottom": 8,
+        "frontH": 24,
+        "roof": "roof_teal",
+        "wall": "plaster",
+        "foundation": "stonewall",
+        "door": "door_wood",
+        "windows": [
+          "window_warm",
+          "window_dark"
+        ],
+        "decor": "house",
+        "accent": "#f0c75a"
+      },
+      {
+        "w": 112,
+        "h": 96,
+        "padTop": 20,
+        "padBottom": 8,
+        "frontH": 24,
+        "roof": "roof_blue",
+        "wall": "plaster",
+        "foundation": "stonewall",
+        "door": "door_wood",
+        "windows": [
+          "window_warm",
+          "window_warm"
+        ],
+        "decor": "house",
+        "accent": "#ffb066"
+      },
+      {
+        "w": 112,
+        "h": 112,
+        "padTop": 20,
+        "padBottom": 8,
+        "frontH": 24,
+        "roof": "roof_red",
+        "wall": "plaster",
+        "foundation": "stonewall",
+        "door": "door_wood",
+        "windows": [
+          "window_warm",
+          "window_dark"
+        ],
+        "decor": "house",
+        "accent": "#8be88f"
+      },
+      {
+        "w": 112,
+        "h": 96,
+        "padTop": 20,
+        "padBottom": 8,
+        "frontH": 24,
+        "roof": "roof_purple",
+        "wall": "plaster",
+        "foundation": "stonewall",
+        "door": "door_wood",
+        "windows": [
+          "window_dark",
+          "window_warm"
+        ],
+        "decor": "house",
+        "accent": "#f0c75a"
+      },
+      {
+        "w": 96,
+        "h": 96,
+        "padTop": 20,
+        "padBottom": 8,
+        "frontH": 24,
+        "roof": "roof_teal",
+        "wall": "plaster",
+        "foundation": "stonewall",
+        "door": "door_wood",
+        "windows": [
+          "window_warm",
+          "window_dark"
+        ],
+        "decor": "house",
+        "accent": "#ffb066"
+      }
+    ],
+    "tower": {
+      "w": 96,
+      "h": 128,
+      "padTop": 108,
+      "padBottom": 8
+    },
+    "dungeon": {
+      "w": 112,
+      "h": 96,
+      "padTop": 8,
+      "padBottom": 4
+    }
+  },
+  "stallColors": [
+    "#c94a4a",
+    "#3f68b8",
+    "#4a8f52",
+    "#c99a3f"
+  ],
+  "propDirect": {
+    "tree": [
+      {
+        "part": "tree_oak",
+        "ox": -17,
+        "oy": -39
+      },
+      {
+        "part": "tree_pine",
+        "ox": -13,
+        "oy": -43
+      },
+      {
+        "part": "tree_small",
+        "ox": -13,
+        "oy": -33
+      }
+    ],
+    "pillar": [
+      {
+        "part": "pillar",
+        "ox": -10,
+        "oy": -31
+      },
+      {
+        "part": "pillar",
+        "ox": -10,
+        "oy": -31
+      },
+      {
+        "part": "pillar",
+        "ox": -10,
+        "oy": -31
+      },
+      {
+        "part": "portal_pillar",
+        "ox": -10,
+        "oy": -39
+      }
+    ],
+    "fence": [
+      {
+        "part": "fence",
+        "ox": -8,
+        "oy": -13
+      }
+    ],
+    "barrel": [
+      {
+        "part": "barrel",
+        "ox": -8,
+        "oy": -16
+      }
+    ],
+    "crate": [
+      {
+        "part": "crate",
+        "ox": -8,
+        "oy": -16
+      }
+    ],
+    "anvil": [
+      {
+        "part": "anvil",
+        "ox": -12,
+        "oy": -17
+      }
+    ],
+    "sign": [
+      {
+        "part": "signpost",
+        "ox": -11,
+        "oy": -19
+      }
+    ],
+    "well": [
+      {
+        "part": "well",
+        "ox": -14,
+        "oy": -33
+      }
+    ],
+    "grave": [
+      {
+        "part": "stele",
+        "ox": -11,
+        "oy": -29
+      }
+    ]
+  },
+  "propSpriteColors": {
+    "board_wood": "#8a6238",
+    "board_dark": "#3a2418",
+    "paper": "#e9dcc0",
+    "paper_line": "#7a6a52",
+    "ink_red": "#d63a4c",
+    "gold": "#f0c75a",
+    "stone": "#7a819e",
+    "stone_dark": "#4c5370",
+    "stone_light": "#a8b0cc",
+    "cyan": "#7fe7ff",
+    "cyan_pale": "#e8fdff",
+    "violet": "#a06bff",
+    "magenta": "#ff5fd2",
+    "wood": "#5b3c22",
+    "wood_light": "#8a6238",
+    "wood_dark": "#3a2418",
+    "water": "#2a5f9c",
+    "water_light": "#4f9fdc",
+    "shadow": "#040610",
+    "outline": "#0b0a14"
+  },
+  "propPaletteMax": 48,
+  "spritePaletteMax": 64
+}

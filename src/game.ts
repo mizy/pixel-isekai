@@ -215,8 +215,11 @@ export class Game {
   interactables: Interactable[] = [];
 
   dialogue: DialogueState | null = null;
-  panelTab: 0 | 1 | 2 = 0;
+  /** 行囊页签：0 背包 / 1 技能 / 2 装备 / 3 角色（高清立绘 + 属性摘要） */
+  panelTab: 0 | 1 | 2 | 3 = 0;
   pauseSel = 0;
+  /** 当前 canvas backing / 逻辑坐标倍率（由 main.ts 按 CSS 显示尺寸 × DPR 动态设置） */
+  renderScale = 3;
   pauseConfirm: number | null = null;
   shopNpc = '';
   shopMsg = '';
@@ -270,6 +273,8 @@ export class Game {
   inDungeon = false;
   dungeon: DungeonState | null = null;
   deathInDungeon = false;
+  /** 仅验收截图用的镜头锁定（null = 正常跟随玩家） */
+  private debugCamPos: { x: number; y: number } | null = null;
 
   /** 靠近时显示名称浮层的关键地点（H1：建筑/区域可读） */
   private readonly landmarks: Landmark[] = [
@@ -289,7 +294,7 @@ export class Game {
   constructor(assets: Assets, ctx: CanvasRenderingContext2D) {
     this.assets = assets;
     this.ctx = ctx;
-    this.world = createWorld(assets.tileset);
+    this.world = createWorld(assets.tileset, assets.env);
     this.player = this.makePlayer();
     this.resetRun();
   }
@@ -1185,7 +1190,7 @@ export class Game {
         this.updatePause();
         break;
       case 'help':
-        if (this.pressed('escape') || this.pressed('enter') || this.pressed('space')) {
+        if (this.pressed('escape') || this.pressed('enter') || this.pressed('space') || this.input.takeClick()) {
           this.audio.play('menu');
           this.mode = 'pause';
         }
@@ -1224,21 +1229,26 @@ export class Game {
   private updatePanel(dt: number): void {
     void dt;
     const click = this.input.takeClick();
-    // 鼠标 / 触屏点击：页签 / 技能行 / 面板外关闭（与 ui.drawInventoryPanel 布局一致）
+    const A = UI.INV_UI;
+    const { px, py, pw, ph } = A;
+    // 鼠标 / 触屏点击：页签 / 技能行 / 面板外关闭（与 ui.drawInventoryPanel 布局共用 INV_UI）
     if (click) {
-      const px = 58;
-      const py = 20;
-      if (click.x < px || click.x > px + 364 || click.y < py || click.y > py + 230) {
+      if (click.x < px || click.x > px + pw || click.y < py || click.y > py + ph) {
         this.mode = 'play';
         this.audio.play('menu');
         return;
       }
-      const tabY = py + 34;
-      if (click.y >= tabY && click.y <= tabY + 20) {
-        for (let i = 0; i < 3; i++) {
-          const tx = px + 22 + i * 108;
-          if (click.x >= tx && click.x <= tx + 100) {
-            this.panelTab = i as 0 | 1 | 2;
+      // 触屏 / 鼠标：右上角「关闭」按钮
+      if (click.x >= A.px + A.pw - 82 && click.x <= A.px + A.pw - 10 && click.y >= A.py && click.y <= A.py + 26) {
+        this.mode = 'play';
+        this.audio.play('menu');
+        return;
+      }
+      if (click.y >= A.tabY && click.y <= A.tabY + A.tabH) {
+        for (let i = 0; i < A.tabCount; i++) {
+          const tx = A.tabX + i * A.tabStep;
+          if (click.x >= tx && click.x <= tx + A.tabW) {
+            this.panelTab = i as 0 | 1 | 2 | 3;
             this.skillSel = 0;
             this.audio.play('menu');
             return;
@@ -1246,16 +1256,19 @@ export class Game {
         }
       }
       if (this.panelTab === 1) {
-        const cx = px + 20;
-        const baseY = py + 62 - 3;
         for (let i = 0; i < 5; i++) {
-          const iy = baseY + i * 27;
-          if (click.x >= cx && click.x <= cx + 324 && click.y >= iy && click.y <= iy + 25) {
+          const iy = A.cy + i * A.skillStep;
+          if (click.x >= A.cx && click.x <= A.cx + A.cw && click.y >= iy && click.y <= iy + A.skillH) {
             this.skillSel = i;
             this.tryUpgradeSkill(i);
             return;
           }
         }
+      }
+      // 背包页：点击旧卷轴提示条直接阅读（触屏无 R 键）
+      if (this.panelTab === 0 && this.items.scroll > 0 && click.x >= A.cx && click.x <= A.cx + A.cw && click.y >= 218 && click.y <= 242) {
+        this.openScrollReader();
+        return;
       }
       return;
     }
@@ -1276,13 +1289,18 @@ export class Game {
       this.panelTab = 2;
       this.audio.play('menu');
     }
+    if (this.pressed('4')) {
+      this.panelTab = 3;
+      this.skillSel = 0;
+      this.audio.play('menu');
+    }
     if (this.pressed('q') || this.pressed('arrowleft')) {
-      this.panelTab = ((this.panelTab + 2) % 3) as 0 | 1 | 2;
+      this.panelTab = ((this.panelTab + 3) % 4) as 0 | 1 | 2 | 3;
       this.skillSel = 0;
       this.audio.play('menu');
     }
     if (this.pressed('e') || this.pressed('arrowright')) {
-      this.panelTab = ((this.panelTab + 1) % 3) as 0 | 1 | 2;
+      this.panelTab = ((this.panelTab + 1) % 4) as 0 | 1 | 2 | 3;
       this.skillSel = 0;
       this.audio.play('menu');
     }
@@ -1298,28 +1316,31 @@ export class Game {
       if (this.pressed('enter') || this.pressed('space')) this.tryUpgradeSkill(this.skillSel);
     }
     // 阅读旧卷轴（第三幕起：写着落墨与第 0 笔的线索）
-    if (this.pressed('r') && this.panelTab === 0 && this.items.scroll > 0) {
-      this.mode = 'play';
-      this.audio.play('scroll');
-      const ended = this.flags.endingSeen || this.flags.epilogue;
-      this.openDialogue(
-        ended
-          ? [
-              { speaker: '旧卷轴', portrait: 12, text: '旧卷轴翻到背面，墨迹在月光下缓缓浮现：' },
-              { speaker: '旧卷轴', portrait: 12, text: '「第 0 笔：把它画完。」' },
-              { speaker: '旧卷轴', portrait: 12, text: '（第一页已经定稿。下一页的坐标：NEXT CANVAS: ? / 480×270 / UNTITLED）' },
-            ]
-          : [
-              { speaker: '旧卷轴', portrait: 12, text: '卷轴上的字迹在月光下缓缓浮现：' },
-              { speaker: '旧卷轴', portrait: 12, text: '「先去墨锚落墨定稿，占下两处据点，守过一夜擦除潮；地牢深处的封印自会松开。」' },
-              { speaker: '旧卷轴', portrait: 12, text: '（背面似乎还有一行字，被墨迹盖住了。）' },
-            ],
-        () => {
-          this.audio.play('scroll');
-          this.addToast(ended ? '旧卷轴背面：第 0 笔 · 把它画完。' : '旧卷轴已阅毕：先去墨锚落墨定稿', COLOR.cyan);
-        }
-      );
-    }
+    if (this.pressed('r') && this.panelTab === 0 && this.items.scroll > 0) this.openScrollReader();
+  }
+
+  /** 展开旧卷轴对话（键盘 R / 触屏点击背包页提示条均可触发） */
+  private openScrollReader(): void {
+    this.mode = 'play';
+    this.audio.play('scroll');
+    const ended = this.flags.endingSeen || this.flags.epilogue;
+    this.openDialogue(
+      ended
+        ? [
+            { speaker: '旧卷轴', portrait: 12, text: '旧卷轴翻到背面，墨迹在月光下缓缓浮现：' },
+            { speaker: '旧卷轴', portrait: 12, text: '「第 0 笔：把它画完。」' },
+            { speaker: '旧卷轴', portrait: 12, text: '（第一页已经定稿。下一页的坐标：NEXT CANVAS: ? / 480×270 / UNTITLED）' },
+          ]
+        : [
+            { speaker: '旧卷轴', portrait: 12, text: '卷轴上的字迹在月光下缓缓浮现：' },
+            { speaker: '旧卷轴', portrait: 12, text: '「先去墨锚落墨定稿，占下两处据点，守过一夜擦除潮；地牢深处的封印自会松开。」' },
+            { speaker: '旧卷轴', portrait: 12, text: '（背面似乎还有一行字，被墨迹盖住了。）' },
+          ],
+      () => {
+        this.audio.play('scroll');
+        this.addToast(ended ? '旧卷轴背面：第 0 笔 · 把它画完。' : '旧卷轴已阅毕：先去墨锚落墨定稿', COLOR.cyan);
+      }
+    );
   }
 
   private skillUnlocked(key: SkillKey): boolean {
@@ -1648,21 +1669,23 @@ export class Game {
   }
 
   private updateShop(): void {
-    // 触屏 / 鼠标：直接点商品行交易，点面板外关闭（布局与 ui.drawShopPanel 对齐）
+    // 触屏 / 鼠标：直接点商品行交易，点面板外关闭（布局与 ui.drawShopPanel 共用 SHOP_UI）
     const click = this.input.takeClick();
+    const S = UI.SHOP_UI;
     if (click) {
-      const relY = click.y - 94;
-      if (click.x >= 110 && click.x <= 370 && relY >= 0) {
-        const row = Math.floor(relY / 24);
-        if (row >= 0 && row <= 3 && relY - row * 24 <= 21) {
-          if (row === 0) this.buyPotion();
-          else if (row === 1) this.sellItem('gel', SELL_PRICES.gel);
-          else if (row === 2) this.sellItem('ear', SELL_PRICES.ear);
-          else this.sellItem('herb', SELL_PRICES.herb);
-          return;
+      if (click.x >= S.px + 14 && click.x <= S.px + S.pw - 14) {
+        for (let row = 0; row < 4; row++) {
+          const iy = S.rowY0 + row * S.rowStep;
+          if (click.y >= iy && click.y <= iy + S.rowH) {
+            if (row === 0) this.buyPotion();
+            else if (row === 1) this.sellItem('gel', SELL_PRICES.gel);
+            else if (row === 2) this.sellItem('ear', SELL_PRICES.ear);
+            else this.sellItem('herb', SELL_PRICES.herb);
+            return;
+          }
         }
       }
-      if (click.x < 92 || click.x > 388 || click.y < 44 || click.y > 228) {
+      if (click.x < S.px || click.x > S.px + S.pw || click.y < S.py || click.y > S.py + S.ph) {
         this.mode = 'play';
         this.audio.play('menu');
         return;
@@ -2086,11 +2109,16 @@ export class Game {
 
     // 相机
     const p = this.player;
-    const targetCamX = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
-    const targetCamY = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
-    const k = 1 - Math.exp(-dt * 8);
-    this.cam.x += (targetCamX - this.cam.x) * k;
-    this.cam.y += (targetCamY - this.cam.y) * k;
+    const targetCamX = this.debugCamPos ? this.debugCamPos.x : Math.max(0, Math.min(WORLD - W, p.x - W / 2));
+    const targetCamY = this.debugCamPos ? this.debugCamPos.y : Math.max(0, Math.min(WORLD - H, p.y - H / 2));
+    if (this.debugCamPos) {
+      this.cam.x = targetCamX;
+      this.cam.y = targetCamY;
+    } else {
+      const k = 1 - Math.exp(-dt * 8);
+      this.cam.x += (targetCamX - this.cam.x) * k;
+      this.cam.y += (targetCamY - this.cam.y) * k;
+    }
   }
 
   private updateDungeonPlay(dt: number): void {
@@ -4314,7 +4342,7 @@ export class Game {
     const readHint =
       this.panelTab === 0 && this.items.scroll > 0
         ? this.input.touchMode
-          ? '旧卷轴：按「挥剑」键展开阅读（无消耗）'
+          ? '旧卷轴：点击此提示条展开阅读（无消耗）'
           : '旧卷轴：按 R 展开阅读（第 0 笔的线索 · 无消耗）'
         : this.panelTab === 0
           ? '行商可买卖药水与素材 · 墨用于落墨定稿与加固墨锚'
@@ -4340,12 +4368,32 @@ export class Game {
       skillSel: this.skillSel,
       skillMsg: this.panelMsg,
       touch: this.input.touchMode,
+      hero: {
+        level: p.level,
+        hp: Math.ceil(p.hp),
+        maxHp: p.maxHp,
+        mp: Math.floor(p.mp),
+        maxMp: p.maxMp,
+        swordDmg: this.swordDamage(),
+        fireDmg: this.fireballDamage(),
+        kills: this.quest.totalKills,
+        ink: this.items.ink,
+        captured: this.capturedStrongholds().length,
+        skillPoints: this.skillPoints,
+        fullbody: this.assets.heroFullbody,
+      },
     };
+  }
+
+  /** 主画布 backing 改变时由 main.ts 调用：逻辑坐标仍 480×270，文字按物理像素原生栅格化 */
+  setRenderScale(scale: number): void {
+    this.renderScale = Math.max(1, Math.min(6, scale));
   }
 
   // ---------- 渲染 ----------
   render(): void {
     const ctx = this.ctx;
+    ctx.setTransform(this.renderScale, 0, 0, this.renderScale, 0, 0);
     ctx.imageSmoothingEnabled = false;
     if (this.mode === 'title') {
       UI.drawTitleScreen(ctx, this.assets, this.time, this.input.touchMode, this.titleView());
@@ -4382,8 +4430,8 @@ export class Game {
     const camX = Math.round(this.cam.x);
     const camY = Math.round(this.cam.y);
 
-    // 静态世界
-    ctx.drawImage(this.world.staticCanvas, camX, camY, W, H, 0, 0, W, H);
+    // 静态世界（3× HD 分块预渲染，按需绘制可见块）
+    this.world.drawStatic(ctx, camX, camY);
     this.renderWaterSparkle(ctx, camX, camY);
     this.renderHerbMarkers(ctx, camX, camY);
     this.renderStrongholdAnchors(ctx, camX, camY);
@@ -4417,7 +4465,7 @@ export class Game {
         drawModernInset(ctx, 100, 54, 280, 128, this.time);
         UI.drawGlitch(ctx, 0.45, this.time * 2);
       }
-      UI.drawDialogue(ctx, this.assets, this.dialogue, this.time);
+      UI.drawDialogue(ctx, this.assets, this.dialogue, this.time, this.input.touchMode);
     }
     if (this.mode === 'panel') UI.drawInventoryPanel(ctx, this.assets, this.buildInventory(), this.time);
     if (this.mode === 'shop') UI.drawShopPanel(ctx, this.assets, this.buildShopView(), this.time);
@@ -4613,7 +4661,7 @@ export class Game {
     };
     drawDungeonHud(ctx, this.assets, hud, this.time);
     UI.drawToasts(ctx, this.toasts);
-    if (this.mode === 'dialogue' && this.dialogue) UI.drawDialogue(ctx, this.assets, this.dialogue, this.time);
+    if (this.mode === 'dialogue' && this.dialogue) UI.drawDialogue(ctx, this.assets, this.dialogue, this.time, this.input.touchMode);
     if (this.mode === 'panel') UI.drawInventoryPanel(ctx, this.assets, this.buildInventory(), this.time);
     if (this.mode === 'pause') this.renderPause(ctx);
     if (this.mode === 'help') UI.drawHelpOverlay(ctx, this.assets, this.input.touchMode);
@@ -4703,7 +4751,7 @@ export class Game {
       if (Math.hypot(p.x - pos.x, p.y - pos.y) < 78) {
         const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
         const label = `${def.name}${cap ? ` 稳定 ${st.stability}/${maxStab}${lv2 ? ' · 加固' : ''}` : ' · 未落墨'}`;
-        UI.drawText(ctx, label, sx, sy - (activeTide ? 76 : 60), 8, cap ? '#dff6ff' : '#ffe0b0', 'center', 700);
+        UI.drawText(ctx, label, sx, sy - (activeTide ? 76 : 60), 10, cap ? '#dff6ff' : '#ffe0b0', 'center', 700);
       }
     }
   }
@@ -4764,19 +4812,19 @@ export class Game {
     if (!th) return;
     const sx = Math.round(this.player.x - camX);
     const sy = Math.round(this.player.y - camY - 64);
-    const tw = Math.min(240, UI.textWidth(ctx, th.text, 9, 700) + 20);
+    const tw = Math.min(320, UI.textWidth(ctx, th.text, 10, 700) + 24);
     const x = Math.max(8, Math.min(W - tw - 8, Math.round(sx - tw / 2)));
     const y = Math.max(114, sy);
     const a = Math.min(1, th.t / 0.4);
     ctx.globalAlpha = a;
-    ctx.fillStyle = 'rgba(10,11,26,0.88)';
-    ctx.fillRect(x, y, tw, 19);
-    ctx.fillStyle = 'rgba(192,214,255,0.75)';
+    ctx.fillStyle = 'rgba(10,11,26,0.9)';
+    ctx.fillRect(x, y, tw, 22);
+    ctx.fillStyle = 'rgba(192,214,255,0.8)';
     ctx.fillRect(x, y, tw, 1);
-    ctx.fillRect(x, y + 18, tw, 1);
-    ctx.fillStyle = 'rgba(10,11,26,0.88)';
-    ctx.fillRect(sx - 2, y + 19, 5, 4);
-    UI.drawText(ctx, th.text, x + tw / 2, y + 5, 9, '#dff3ff', 'center', 700, false);
+    ctx.fillRect(x, y + 21, tw, 1);
+    ctx.fillStyle = 'rgba(10,11,26,0.9)';
+    ctx.fillRect(sx - 2, y + 22, 5, 4);
+    UI.drawText(ctx, th.text, x + tw / 2, y + 6, 10, '#e6f5ff', 'center', 700, false);
     ctx.globalAlpha = 1;
   }
 
@@ -4819,14 +4867,14 @@ export class Game {
     const sx = Math.round(best.x - camX);
     const sy = Math.round(best.y - camY - 54 + Math.sin(this.time * 2.5) * 1.5);
     if (sx < -80 || sx > W + 80 || sy < 60 || sy > H - 50) return;
-    const tw = UI.textWidth(ctx, best.name, 8, 700) + 12;
+    const tw = UI.textWidth(ctx, best.name, 10, 700) + 16;
     const lx = Math.round(sx - tw / 2);
-    ctx.fillStyle = 'rgba(10,11,26,0.82)';
-    ctx.fillRect(lx, sy, tw, 14);
-    ctx.fillStyle = 'rgba(240,199,90,0.7)';
+    ctx.fillStyle = 'rgba(10,11,26,0.86)';
+    ctx.fillRect(lx, sy, tw, 17);
+    ctx.fillStyle = 'rgba(240,199,90,0.75)';
     ctx.fillRect(lx, sy, tw, 1);
-    ctx.fillRect(lx, sy + 13, tw, 1);
-    UI.drawText(ctx, best.name, sx, sy + 3, 8, '#fff2c0', 'center', 700, false);
+    ctx.fillRect(lx, sy + 16, tw, 1);
+    UI.drawText(ctx, best.name, sx, sy + 3, 10, '#fff2c0', 'center', 700, false);
   }
 
   private renderWaterSparkle(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
@@ -4955,10 +5003,10 @@ export class Game {
       ctx.fillRect(sx - 5, my, 10, 12);
       ctx.fillStyle = '#3a2a10';
       ctx.fillRect(sx - 4, my + 1, 8, 10);
-      UI.drawText(ctx, mark === '!' ? '!' : mark, sx, my + 1, 9, mark === '!' ? '#ffe89a' : '#ffc4cc', 'center', 800, false);
+      UI.drawText(ctx, mark === '!' ? '!' : mark, sx, my + 1, 10, mark === '!' ? '#ffe89a' : '#ffc4cc', 'center', 800, false);
     }
     if (near && !n.wander) {
-      UI.drawText(ctx, n.name, sx, sy - 42, 8, '#f4f2e8', 'center', 700);
+      UI.drawText(ctx, n.name, sx, sy - 46, 10, '#f7f5ec', 'center', 700);
     }
   }
 
@@ -5076,7 +5124,7 @@ export class Game {
     for (const f of this.floaters) {
       const a = Math.max(0, Math.min(1, f.life / 0.4));
       ctx.globalAlpha = a;
-      UI.drawText(ctx, f.text, f.x - camX, f.y - camY, 9, f.color, 'center', 700);
+      UI.drawText(ctx, f.text, f.x - camX, f.y - camY, 10, f.color, 'center', 700);
       ctx.globalAlpha = 1;
     }
   }
@@ -5147,7 +5195,7 @@ export class Game {
       const px = this.world.portal.x - camX;
       const py = this.world.portal.y - camY - 52;
       if (px > -120 && py > -20 && px < W + 120 && py < H + 20) {
-        UI.drawText(ctx, 'NEXT CANVAS: ? / 480×270 / UNTITLED', px, py, 8, '#9be6ff', 'center', 700);
+        UI.drawText(ctx, 'NEXT CANVAS: ? / 480×270 / UNTITLED', px, py, 10, '#9be6ff', 'center', 700);
       }
     }
     // 萤火虫（夜里从森林/草地飘出）
@@ -5175,6 +5223,15 @@ export class Game {
     this.cam.x = Math.max(0, Math.min(WORLD - W, this.player.x - W / 2));
     this.cam.y = Math.max(0, Math.min(WORLD - H, this.player.y - H / 2));
   }
+  /** 仅验收截图用：锁定镜头位置（不改变玩家/碰撞/玩法）；debugCameraClear 解除 */
+  debugCamera(x: number, y: number): void {
+    this.debugCamPos = { x: Math.max(0, Math.min(WORLD - W, x)), y: Math.max(0, Math.min(WORLD - H, y)) };
+    this.cam.x = this.debugCamPos.x;
+    this.cam.y = this.debugCamPos.y;
+  }
+  debugCameraClear(): void {
+    this.debugCamPos = null;
+  }
   debugTalk(id: string): void {
     const npc = this.npcs.find((n) => n.id === id);
     if (npc) {
@@ -5189,7 +5246,7 @@ export class Game {
       this.interact(it);
     }
   }
-  debugPanel(tab: 0 | 1 | 2): void {
+  debugPanel(tab: 0 | 1 | 2 | 3): void {
     this.panelTab = tab;
     this.mode = 'panel';
   }

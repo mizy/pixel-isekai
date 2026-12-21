@@ -1,6 +1,6 @@
-# 像素尽头 · Pixel's End（v1.0 · 第一页 · 定稿）
+# 像素尽头 · Pixel's End（v1.1 · 第一页 · 定稿 · 高清美术）
 
-原生 Canvas 2D + TypeScript + Vite 的俯视角像素开放世界小游戏：深夜赶稿的画师被自己未画完的像素画吸了进去，在只有 480×270 枚像素的晨星镇醒来。从**第一幕 · 现代《没画完的稿》**一路走到**腐朽地牢的哥布林王**与**世界边缘的「第 0 笔」终章**——有头有尾、通关后仍可长期占点守夜的完整 v1.0。
+原生 Canvas 2D + TypeScript + Vite 的俯视角像素开放世界小游戏：深夜赶稿的画师被自己未画完的像素画吸了进去，在只有 480×270 枚逻辑像素的晨星镇醒来（**2026-12-21 高清升级**：逻辑坐标仍 480×270，但 canvas backing 按 CSS 显示尺寸 × DPR 原生渲染，1440×810 / 1920×1080 / DPR2 上限 2880×1620；角色精灵 72×96/帧、地形 48×48、HD 对话头像 512、主角全身立绘与 10–12px 原生清晰中文；见 §素材）。从**第一幕 · 现代《没画完的稿》**一路走到**腐朽地牢的哥布林王**与**世界边缘的「第 0 笔」终章**——有头有尾、通关后仍可长期占点守夜的完整 v1.0。
 
 > 原代号 `Pixel Isekai`；仓库名与在线地址沿用 `pixel-isekai` 不变。
 
@@ -49,7 +49,7 @@ pnpm build && pnpm preview
 | **L** | **像素改写**（6 MP，冷却 6s，艾拉后解锁）：像素屏障 4s 挡下一次伤害 + 定身周围小怪 + 清除附近敌方弹道 |
 | E / 空格 | 交互、对话推进、采集月光草、落墨/查看墨锚、进入地牢、离开地牢石阶 |
 | H | 喝回复药水（+40 HP） |
-| B / Tab | 冒险者行囊（背包 / 技能 / 装备）：1/2/3 或 Q/E 切页；**技能页 W/S 选择、Enter 加点、也可点击技能行**；背包页 R 读旧卷轴 |
+| B / Tab | 冒险者行囊（**1 背包 / 2 技能 / 3 装备 / 4 角色**）：1–4 或 Q/E 切换四页签；**技能页 W/S 选择、Enter 加点、也可点击技能行**；背包页 R 或点击提示条读旧卷轴；角色页显示高清全身立绘 + 觉醒度/生命/魔力/挥剑·火球/技能点/装备槽摘要；右上角可点「关闭」 |
 | ↑↓ / W S、Enter | 标题菜单、存档槽位、墨锚面板、通关画面选择与确认（均已支持鼠标点击） |
 | 1 / 2 / 3 / 4 | 行商交易：买回复药水（10 金币）/ 卖凝胶（+4）/ 卖哥布林耳（+6）/ 卖月光草（+5）；墨锚面板：1 落墨或加固 / 2 修补或离开 / 3 补给 |
 | Esc / P | 暂停菜单（继续 / 操作说明 / 音效开关 / 返回标题确认——进度自动保存） |
@@ -70,6 +70,8 @@ pnpm build && pnpm preview
 | 右上「行囊」「暂停」 | 打开/关闭行囊 / 暂停菜单 |
 | 点击画布 | 标题菜单、存档槽位与按钮、序章物件与对话、锚点选项、通关画面按钮均可直接点 |
 
+> 触屏弹窗模式（对话 / 行囊 / 帮助 / 交易 / 锚点 / 槽位 / 终章）会自动隐藏会遮住内容的摇杆与攻击键，全部改为画布点击热区：轻点推进对话、点页签/技能行、右上角「关闭」、点背包提示条读卷轴、轻点帮助返回、点交易/锚点行、点面板外离开、点槽位与终章按钮；暂停与标题仍保留摇杆/按键。
+
 > 任务指引：金色方向箭头 + 距离（格）指向当前目标（米拉 → 魔物 → 地牢 → 艾拉 → 未占墨锚 → 守夜据点 → 地牢深处 → 世界边缘）；小地图金色标记常亮脉冲（据点青/紫点、夜潮红点）；靠近关键地点显示名称浮层。音效/BGM 由 WebAudio 实时合成，可在暂停菜单开关。
 
 ## 存档（localStorage，3 个槽位）
@@ -82,7 +84,15 @@ pnpm build && pnpm preview
 ## 脚本
 
 ```bash
-pnpm assets      # 重新生成全部程序化像素素材（public/assets + .shots/preview-*.png）
+pnpm assets             # 重新生成程序化像素素材（不触碰 public/assets/ai/，AI 角色/环境成品不会丢）
+pnpm ai-art:generate    # 串行调用豆包 Seedream 5.0 Flash 重新生成角色源图（需 CAH 豆包链路；拒图时同 prompt 兜底 CodeBuddy）
+node scripts/ai-art/generate-extra.mjs   # 串行生成立绘等 extras（hero-fullbody）
+pnpm ai-art:build       # 色键/切片/量化，重建 3× 精灵表(1152×384) + portraits(40 表) + portraits-hd/512 + hero-fullbody + 联系表 + manifest
+node scripts/ai-art/build-scene-portraits.mjs  # 生成旧卷轴/世界边缘 512 场景头像
+node scripts/ai-art/verify-hd-shots.mjs http://localhost:5184  # HD 验收：.shots/hd-*.png + hd-compare + hd-style-sample + .verify/hd-report.json
+pnpm ai-env:generate    # 串行生成环境源图：世界概念稿、标题全景、地形表、材质表、部件表（11 张，原始大图只留 .verify）
+pnpm ai-env:build       # 3× HD：地形 48×48 镜像无缝→tileset 384×192；标题 1440×810；HD 纹理/部件拼装建筑与道具 → public/assets/ai/env/（env.json 带 hdScale:3，逻辑锚点不变）
+pnpm ai-env:verify      # node scripts/ai-art/verify-env-shots.mjs http://localhost:5184（环境实机截图 + 1536×1536 全图）
 pnpm typecheck
 pnpm build
 pnpm preview --port 5184 --strictPort   # 另开终端
@@ -95,20 +105,26 @@ pnpm playtest    # node scripts/playtest.mjs http://localhost:5184（Chrome head
 
 - `game-spec.md` — v1.0 玩法与 UI 规格、验收标准
 - `world-bible.md` — 世界观：地理、势力、魔法、墨锚与夜潮、五幕主线、「落入画布」规则（含现代序章例外）
-- `asset-manifest.md` — 素材来源/许可证/生成方式/运行时程序化绘制清单
+- `asset-manifest.md` — 素材来源/许可证/生成方式/运行时程序化绘制清单（§0 为 2026-12-21 AI 角色美术与 disclosure）
+- `scripts/ai-art/README.md` — AI 美术管线：角色（提示词/生成/色键切片/校验）与环境（概念稿/瓦块镜像无缝/部件拼装配方/复跑）说明
 - `task-plan.md` — 轮次计划与状态
 - `progress-log.md` — 每轮改动、验证命令与结果、截图清单、已知限制
 - `assumptions.md` — 假设与决策
 
 ## 素材
 
-全部像素美术（9 张精灵表、16 头像（4×4 格）、16 图标、24 格地块、9-slice 面板）均由 `scripts/generate-assets.mjs` 原创程序化绘制，无第三方素材；v1.0 新增的擦除团、哥布林王、墨锚、地牢内部、现代房间/数位板等全部为运行时程序化像素绘制（不落盘、无新增依赖）。音效与 BGM 由 `src/audio.ts` 以 WebAudio 实时合成，无外部音频文件。
+- **角色像素美术（2026-12-21 高清 3× 重制）**：主角与 8 位重要 NPC（米拉/巴洛/莉莉/格伦/罗兰/露娜/罗莎/艾拉）的精灵表、512×512 高清对话头像与主角 404×1024 全身立绘由**豆包（Seedream 5.0 Flash）**生成，再由 `scripts/ai-art/build.mjs` 从 2048 原图重新采样：HSV 色键、去溢色/去噪、网格对齐校验、面积均值降到 **72×96/帧（sheet 1152×384，脚底基线 y=84）**、**≤32 色量化**；头像按完整头肩 bbox 入 512 方图（不裁脸），输出 `public/assets/ai/sprites/`、`public/assets/ai/portraits-hd/<id>.png`、`public/assets/ai/hero-fullbody.png`；旧 40×40 `ai/portraits.png` 仅作小图标/缺图回退。对话头像以 80×80 逻辑像素（3× 下 240×240 物理像素）显示，行囊「4 角色」页展示全身立绘与属性/装备摘要。另有程序化 512 场景徽记 `portraits-hd/scene-12.png`（旧卷轴）与 `scene-13.png`（世界边缘），对话不再使用 40×40 小表；提示词/来源/原始文件 hash/最终文件见 `scripts/ai-art/characters.json`、`scripts/ai-art/manifest.json` 与 `scripts/ai-art/README.md`（AI disclosure：角色图由 AI 生成，原始 2048px 大图不入库，放 `.verify/ai-art/raw/`）。`src/assets.ts` 优先加载 AI 版本，`pnpm assets` 只重画程序化回退，不会冲掉 AI 成品。
+- **环境像素美术（2026-12-21 高清 3× 化）**：标题 1440×810 夜景全景、24 格 48×48 地形 tileset（384×192，索引语义不变）、11 栋建筑（公会/铁匠铺/酒馆/魔法塔/6 民居/地牢入口）、4 个集市摊位与树/断柱/栅栏/木桶/木箱/铁砧/招牌/水井/石碑/喷泉/告示板/魔法灯/传送门等道具由**豆包（Seedream 5.0 Flash）**生成地形表/材质表/部件表（11 张源图），再由 `scripts/ai-art/env-build.mjs` 按 `scripts/ai-art/env-kit.json` 配方做镜像无缝、HSV 色键、裁切缩放、调色板量化与部件拼装，输出到 `public/assets/ai/env/`（建筑/道具为逻辑尺寸 ×3 的 HD PNG；`env.json` 带 `hdScale:3` 与逻辑锚点；`src/world.ts` 改为 16×16 瓦片分块 HD 预渲染缓存，逻辑占地/碰撞/门位/地图数据不变）；提示词/来源/原始 hash/成品见 `scripts/ai-art/env.json`、`scripts/ai-art/env-manifest.json` 与 `scripts/ai-art/README.md`（AI disclosure：环境图由 AI 生成并拼装，原始大图不入库，放 `.verify/ai-env/raw/`）。`src/assets.ts` 优先加载 AI tileset/环境清单/标题图，`src/world.ts` 仅替换静态贴图（占地/碰撞/门位/小地图数据不变），`pnpm assets` 不会冲掉 AI 环境成品。验收联系表 `.shots/ai-env-contact-sheet.png`，世界全图 `.shots/ai-env-world-overview.png`，实机图 `.shots/ai-env-*.png`。
+- **高清渲染与字体**：`src/main.ts` 按 CSS 显示尺寸 × `devicePixelRatio` 动态设置 canvas backing（上限 6× / 2880×1620；1440×810→3×、1920×1080→4×、触屏 844×390 DPR2→1358×764），`ctx.setTransform(scale,…)` 后全部玩法/UI 仍用 480×270 逻辑坐标；CSS 移除 `image-rendering: pixelated`，文字在物理像素上原生抗锯齿栅格化。正文/对话/提示/按钮/行囊属性提升到 10–12px（标题 15–34px），深色面板文字提亮；长句自动换行。像素美术 drawImage 关闭平滑（3× 源 1:1 或最近邻整数倍），对话头像/全身立绘用高质量缩放保留插画笔画。
+- **其余美术**：程序化回退精灵表（merchant / slime / goblin，仍 24×32/帧，由 ctx 3× 最近邻放大）、16 格头像底表（保留索引 3/7/11–15 回退）、图标、程序化回退 tileset/建筑/道具、9-slice 面板由 `scripts/generate-assets.mjs` 与源码原创程序化绘制；擦除团、哥布林王、墨锚、地牢内部、现代房间/数位板、运行时特效（夜间暗幕/灯晕/水面闪光/传送门旋涡/故障边缘/萤火）与 UI 装饰为运行时程序化像素绘制（不落盘、无新增依赖）。音效与 BGM 由 `src/audio.ts` 以 WebAudio 实时合成，无外部音频文件。无第三方下载素材。
 
 ## 已知限制
 
 - 运行环境需支持 localStorage 与 WebAudio（无痕模式/隐私设置可能禁用存档；此时游戏仍可玩，导入/导出会给出提示）。
 - 「下一页」只做预告与钩子，没有第二张地图；后日谈为同一张地图上的自由循环（占点/守夜/刷怪/重打 Boss）。
-- 行囊内物品仍不可直接点击使用（药水用 H，旧卷轴用 R）；装备为固定 4 槽真实加成，不可切换。
+- 行囊内物品仍不可直接点击使用（药水用 H；旧卷轴可 R 或点击背包页提示条）；装备为固定 4 槽真实加成，不可切换。
 - 无手柄支持；音频主观听感与触屏手感未在真机上评估（headless 仅验证控件与事件入口）。
+- AI 角色美术的攻击/施法列仍由行走帧 + 前冲位移 / 前方光球衍生（未单独生成 action sheet）；敌人 goblin/slime 与哥布林王仍为程序化 24×32 回退表（由 ctx 3× 最近邻放大，观感较 HD 角色略粗，留待环境/敌人统一任务）；主角立绘当前仅主角 1 张（米拉/艾拉等 NPC 高清立绘为后续可选）。重新生成角色需要 `.verify/ai-art/raw/` 原始图或重新跑豆包链路（原始大图不入库）。
+- AI 环境美术：48×48 无缝用中心 24×24 镜像实现，局部仍有轻微四向对称；建筑/道具由统一 HD 纹理/部件库拼装（非逐栋整图），结构轮廓仍按逻辑像素网格（3px 块）；腐朽地牢**内部**、现代序章与敌人仍程序化旧分辨率。非 3 的整数倍 backing（如 DPR1 的 4× 屏、触屏约 2.83×）对像素美术采用最近邻缩放，像素大小略不均匀但保持硬边；6× 上限下大屏不再继续提高清晰度。重新生成/重拼需要 `.verify/ai-env/raw/` 原始图或重跑豆包链路（原始大图不入库）。
 - 夜潮为每夜 4 个固定时段（21/23/01/03 时）轮到一处已占据点；多据点同时受袭不会发生。
 - 更多细节与未覆盖项见 `progress-log.md`。

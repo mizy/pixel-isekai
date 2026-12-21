@@ -1,5 +1,5 @@
 export type Dir = 'down' | 'up' | 'left' | 'right';
-export type SpriteName = 'hero' | 'villager' | 'guard' | 'merchant' | 'mage' | 'innkeeper' | 'awakened' | 'slime' | 'goblin';
+export type SpriteName = 'hero' | 'villager' | 'guard' | 'merchant' | 'mage' | 'innkeeper' | 'awakened' | 'mira' | 'balo' | 'lily' | 'slime' | 'goblin';
 
 export interface AnimState {
   x: number;

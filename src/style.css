@@ -32,8 +32,7 @@ body {
 
 #app canvas {
   display: block;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  image-rendering: auto;
   background: #05060d;
   box-shadow: 0 0 0 2px #0c0e1e, 0 0 0 4px #2a2f52, 0 18px 60px rgba(0, 0, 0, 0.75);
   cursor: default;
@@ -185,4 +184,15 @@ body.touch {
 
 .tbtn.mini.pause {
   right: 0;
+}
+
+/* 触屏：弹窗 / 面板全部支持点击热区，隐藏会遮挡头像与文字的摇杆/攻击键 */
+body.touch[data-game-mode="dialogue"] #touch-controls,
+body.touch[data-game-mode="panel"] #touch-controls,
+body.touch[data-game-mode="help"] #touch-controls,
+body.touch[data-game-mode="shop"] #touch-controls,
+body.touch[data-game-mode="anchor"] #touch-controls,
+body.touch[data-game-mode="slots"] #touch-controls,
+body.touch[data-game-mode="ending"] #touch-controls {
+  display: none;
 }
