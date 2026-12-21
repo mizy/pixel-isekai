@@ -313,6 +313,14 @@ try {
   s = await state();
   check('entered Dawnstar after prologue', s.mode === 'play' && s.prologue === null && s.flags.rewriteUnlocked === false, { mode: s.mode, prologue: s.prologue });
   check('prologue watched flag saved', s.quest.stage === 0 && (await page.evaluate(() => { const d = JSON.parse(window.localStorage.getItem('pixel-isekai-save-slot-0')); return d.prologueSeen === true && d.prologueMode === 'watched'; })), null);
+  // 回归检查：静态世界分块必须有像素（防 HD 分块裁剪把地图画空）
+  const groundRendered = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game; const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d');
+    x.imageSmoothingEnabled = false; g.world.drawStatic(x, Math.round(g.cam.x), Math.round(g.cam.y));
+    const d = x.getImageData(0, 0, 480, 270).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+    return { n, total: 480 * 270 };
+  });
+  check('ground static rendered (map chunks not blank)', groundRendered.n > groundRendered.total * 0.5, groundRendered);
   await sleep(500);
   await shot('dawnstar');
   await step('prologue-watched');

@@ -691,10 +691,13 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     c.setTransform(CHUNK_HD, 0, 0, CHUNK_HD, 0, 0);
     const wx = cx * CHUNK_PX, wy = cz * CHUNK_PX;
     c.save();
+    // 先平移到世界原点再 cliр：clip 路径同样受 CHUNK_HD 变换影响，
+    // 若先 rect(wx,wy,…) 再 translate，块 (cx+cz>0) 的裁剪区会被放大到画布外，
+    // 整块空白（v1.1 地图看不到地面的回归）。
+    c.translate(-wx, -wy);
     c.beginPath();
     c.rect(wx, wy, CHUNK_PX, CHUNK_PX);
     c.clip();
-    c.translate(-wx, -wy);
     const tx0 = cx * CHUNK_TILES, tz0 = cz * CHUNK_TILES;
     const tx1 = Math.min(NS, tx0 + CHUNK_TILES), tz1 = Math.min(NS, tz0 + CHUNK_TILES);
     // 地面贴图（HD 48×48 → 逻辑 16×16，3× 下 1:1）
