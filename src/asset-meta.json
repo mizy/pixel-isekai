@@ -1,0 +1,48 @@
+{
+  "frameW": 24,
+  "frameH": 32,
+  "cols": 16,
+  "rows": 4,
+  "rowOrder": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "col": {
+    "walk": 0,
+    "idle": 4,
+    "attack": 6,
+    "cast": 10,
+    "hurt": 14
+  },
+  "tile": {
+    "grass": 0,
+    "grassTuft": 1,
+    "grassFlower": 2,
+    "forestFloor": 3,
+    "dirt": 4,
+    "dirtDark": 5,
+    "cobble": 6,
+    "cobbleDark": 7,
+    "stone": 8,
+    "stoneDark": 9,
+    "water": 10,
+    "waterDeep": 11,
+    "bridge": 12,
+    "sand": 13,
+    "herbSoil": 14,
+    "herbCrop": 15,
+    "ruinFloor": 16,
+    "woodFloor": 17,
+    "voidA": 18,
+    "voidB": 19,
+    "cropWheat": 20,
+    "flowers": 21,
+    "rune": 22,
+    "voidEdge": 23
+  },
+  "tileSize": 16,
+  "portrait": 40,
+  "icon": 16
+}

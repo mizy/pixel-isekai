@@ -1,0 +1,41 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #05060d;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 40%, #12152c 0%, #080a16 55%, #04050b 100%);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #05060d;
+  box-shadow: 0 0 0 2px #0c0e1e, 0 0 0 4px #2a2f52, 0 18px 60px rgba(0, 0, 0, 0.75);
+  cursor: default;
+  touch-action: none;
+}
