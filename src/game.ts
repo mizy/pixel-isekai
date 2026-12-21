@@ -3,6 +3,7 @@ import { drawEntitySprite, type Assets } from './assets';
 import { AudioEngine } from './audio';
 import { COLOR, DIR_VEC, H, TILE, W, WORLD } from './config';
 import type { Input } from './input';
+import type { TouchButtonId } from './touch';
 import type {
   DialogueLine,
   DialogueState,
@@ -340,6 +341,34 @@ export class Game {
     this.audio.unlock();
   }
 
+  /** 触屏按键 → 当前界面下对应的逻辑按键（触屏模式下菜单/战斗/交易共用一套虚拟按键） */
+  touchKeys(id: TouchButtonId): string[] {
+    switch (id) {
+      case 'attack':
+        if (this.mode === 'play') return ['j'];
+        if (this.mode === 'shop') return ['1'];
+        if (this.mode === 'panel') return ['r'];
+        return ['enter'];
+      case 'cast':
+        if (this.mode === 'play') return ['k'];
+        if (this.mode === 'shop') return ['2'];
+        return ['enter'];
+      case 'interact':
+        if (this.mode === 'shop') return ['escape'];
+        if (this.mode === 'panel') return ['e'];
+        return ['e', 'enter'];
+      case 'potion':
+        if (this.mode === 'play') return ['h'];
+        if (this.mode === 'shop') return ['3'];
+        return [];
+      case 'bag':
+        if (this.mode === 'play' || this.mode === 'panel') return ['b'];
+        return ['escape'];
+      case 'pause':
+        return ['escape'];
+    }
+  }
+
   // ---------- 主更新 ----------
   update(dt: number): void {
     this.time += dt;
@@ -493,6 +522,26 @@ export class Game {
   }
 
   private updateShop(): void {
+    // 触屏 / 鼠标：直接点商品行交易，点面板外关闭（布局与 ui.drawShopPanel 对齐）
+    const click = this.input.takeClick();
+    if (click) {
+      const relY = click.y - 94;
+      if (click.x >= 110 && click.x <= 370 && relY >= 0) {
+        const row = Math.floor(relY / 24);
+        if (row >= 0 && row <= 3 && relY - row * 24 <= 21) {
+          if (row === 0) this.buyPotion();
+          else if (row === 1) this.sellItem('gel', SELL_PRICES.gel);
+          else if (row === 2) this.sellItem('ear', SELL_PRICES.ear);
+          else this.sellItem('herb', SELL_PRICES.herb);
+          return;
+        }
+      }
+      if (click.x < 92 || click.x > 388 || click.y < 44 || click.y > 228) {
+        this.mode = 'play';
+        this.audio.play('menu');
+        return;
+      }
+    }
     if (this.pressed('escape') || this.pressed('p') || this.pressed('e')) {
       this.mode = 'play';
       this.audio.play('menu');
@@ -636,6 +685,8 @@ export class Game {
   // ---------- 探索 / 战斗 ----------
   private updatePlay(dt: number): void {
     this.updateWorldAmbient(dt);
+    // 丢弃探索态里的画布点击，避免之后打开对话/交易时被误当成一次点击
+    this.input.takeClick();
     // L6：放慢昼夜循环到 14 秒 / 游戏小时（约 5.6 分钟一天），避免主线几乎全程在夜里
     this.hours = (this.hours + dt / 14) % 24;
     const p = this.player;
@@ -721,13 +772,20 @@ export class Game {
     if (this.down('s') || this.down('arrowdown')) my += 1;
     if (this.down('a') || this.down('arrowleft')) mx -= 1;
     if (this.down('d') || this.down('arrowright')) mx += 1;
+    // 触屏摇杆：模拟量覆盖方向键，推到底等同疾行
+    const axis = this.input.axis();
+    if (axis.mag > 0) {
+      mx = axis.x;
+      my = axis.y;
+    }
     p.moving = mx !== 0 || my !== 0;
     if (p.moving) {
       const len = Math.hypot(mx, my);
+      const analog = Math.min(1, len);
       mx /= len;
       my /= len;
-      const sprint = this.down('shift');
-      let speed = (sprint ? 116 : 74) * (1 + BOOTS_SPEED_BONUS);
+      const sprint = this.down('shift') || this.input.isSprinting();
+      let speed = (sprint ? 116 : 74) * (1 + BOOTS_SPEED_BONUS) * analog;
       if (p.attackT > 0) speed *= 0.55;
       this.world.moveWithCollision(p, mx * speed * dt, my * speed * dt, 5);
       p.animT += dt * (sprint ? 1.45 : 1);
@@ -1687,7 +1745,7 @@ export class Game {
       playerY: p.y,
       worldSize: WORLD,
       markers,
-      showKeybar: this.mode === 'play',
+      showKeybar: this.mode === 'play' && !this.input.touchMode,
       keybarAlpha: Math.min(1, this.hintBarT / 0.5),
       // 主线完成横幅展示期间让出画面中心，横幅结束后再出现方向指引
       guide: this.mode === 'play' && this.bannerT <= 0.1 ? this.buildGuide() : null,
@@ -1697,9 +1755,10 @@ export class Game {
   private currentPrompt(): string | null {
     const it = this.findInteractable();
     if (!it) return null;
-    if (it.kind === 'npc') return `[E] 与 ${it.label} 交谈`;
-    if (it.kind === 'herb') return `[E] 采集 ${it.label}`;
-    return `[E] 调查 ${it.label}`;
+    const tag = this.input.touchMode ? '' : '[E] ';
+    if (it.kind === 'npc') return `${tag}与 ${it.label} 交谈`;
+    if (it.kind === 'herb') return `${tag}采集 ${it.label}`;
+    return `${tag}调查 ${it.label}`;
   }
 
   private buildInventory(): InventoryView {
@@ -1743,7 +1802,9 @@ export class Game {
       ],
       readHint:
         this.panelTab === 0 && this.items.scroll > 0
-          ? '旧卷轴：按 R 展开阅读（下一章预告 / 无消耗）'
+          ? this.input.touchMode
+            ? '旧卷轴：按「挥剑」键展开阅读（下一章预告 / 无消耗）'
+            : '旧卷轴：按 R 展开阅读（下一章预告 / 无消耗）'
           : this.panelTab === 0
             ? '行商巴洛与杂货商莉莉可买卖药水与魔物素材'
             : null,
@@ -1755,7 +1816,7 @@ export class Game {
     const ctx = this.ctx;
     ctx.imageSmoothingEnabled = false;
     if (this.mode === 'title') {
-      UI.drawTitleScreen(ctx, this.assets, this.time);
+      UI.drawTitleScreen(ctx, this.assets, this.time, this.input.touchMode);
       return;
     }
     const camX = Math.round(this.cam.x);
@@ -1796,10 +1857,11 @@ export class Game {
         regionName: this.regionName(),
         audioOn: this.audio.isEnabled,
         confirm: this.pauseConfirm,
+        touch: this.input.touchMode,
       };
       UI.drawPauseMenu(ctx, this.assets, pause, this.time);
     }
-    if (this.mode === 'help') UI.drawHelpOverlay(ctx, this.assets);
+    if (this.mode === 'help') UI.drawHelpOverlay(ctx, this.assets, this.input.touchMode);
     if (this.mode === 'dead') UI.drawDeadOverlay(ctx, this.assets, this.deathT);
     if (this.fadeIn > 0) UI.drawFade(ctx, Math.min(1, this.fadeIn));
   }
@@ -1819,6 +1881,7 @@ export class Game {
       ear: this.items.ear,
       herb: this.items.herb,
       msg: this.shopMsg,
+      touch: this.input.touchMode,
     };
   }
 

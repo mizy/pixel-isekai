@@ -3,6 +3,7 @@ import { loadAssets } from './assets';
 import { H, W } from './config';
 import { Game } from './game';
 import { Input } from './input';
+import { mountTouchControls, type TouchButtonId } from './touch';
 
 const app = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
@@ -14,16 +15,57 @@ app.appendChild(canvas);
 const ctx = canvas.getContext('2d')!;
 ctx.imageSmoothingEnabled = false;
 
-function fitCanvas(): void {
-  const scale = Math.max(1, Math.floor(Math.min(window.innerWidth / W, window.innerHeight / H)));
-  canvas.style.width = `${W * scale}px`;
-  canvas.style.height = `${H * scale}px`;
-}
-window.addEventListener('resize', fitCanvas);
-fitCanvas();
-
 const input = new Input();
 input.attach(canvas, W, H);
+
+// 触屏设备（手机/平板）：启用虚拟摇杆与按键，画布允许非整数缩放以铺满屏幕
+const isTouchDevice =
+  window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints ?? 0) > 0 || 'ontouchstart' in window;
+input.touchMode = isTouchDevice;
+
+function fitCanvas(): void {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const portrait = vh > vw;
+  document.body.classList.toggle('portrait', portrait);
+  let availW = vw;
+  let availH = vh;
+  if (isTouchDevice) {
+    if (portrait) {
+      // 竖屏：底部留出摇杆/按键区，画布居中在上方
+      availH = Math.max(160, vh - 200);
+    } else {
+      availW = vw - 8;
+      availH = vh - 8;
+    }
+  }
+  const raw = Math.min(availW / W, availH / H);
+  const scale = isTouchDevice ? raw : Math.max(1, Math.floor(raw));
+  canvas.style.width = `${Math.floor(W * scale)}px`;
+  canvas.style.height = `${Math.floor(H * scale)}px`;
+}
+window.addEventListener('resize', fitCanvas);
+window.addEventListener('orientationchange', () => window.setTimeout(fitCanvas, 120));
+fitCanvas();
+
+const heldTouchKeys = new Map<TouchButtonId, string[]>();
+if (isTouchDevice) {
+  document.body.classList.add('touch');
+  document.addEventListener('contextmenu', (ev) => ev.preventDefault());
+  const controls = mountTouchControls({
+    onDown: (id) => {
+      const keys = game?.touchKeys(id) ?? [];
+      heldTouchKeys.set(id, keys);
+      if (keys.length) input.pressVirtual(...keys);
+    },
+    onUp: (id) => {
+      const keys = heldTouchKeys.get(id) ?? [];
+      if (keys.length) input.releaseVirtual(...keys);
+    },
+    onAxis: (x, y) => input.setAxis(x, y),
+  });
+  document.body.appendChild(controls);
+}
 
 let game: Game | null = null;
 let last = performance.now();

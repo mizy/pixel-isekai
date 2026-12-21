@@ -65,6 +65,8 @@ export interface PauseView {
   audioOn: boolean;
   /** null = 正常暂停菜单；0 = 取消，1 = 确认返回标题 */
   confirm: number | null;
+  /** 触屏模式：底部提示改为摇杆/按键文案 */
+  touch?: boolean;
 }
 
 export interface ShopView {
@@ -76,6 +78,8 @@ export interface ShopView {
   ear: number;
   herb: number;
   msg: string;
+  /** 触屏模式：隐藏数字键标记，提示改为点击行交易 */
+  touch?: boolean;
 }
 
 export interface BannerView {
@@ -451,7 +455,7 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
 }
 
 // ---------- 标题界面 ----------
-export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: number): void {
+export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: number, touch = false): void {
   // 像素风天空色带
   const bands = ['#080a1c', '#0d1028', '#121535', '#191b42', '#231f4d', '#2f2557', '#3d2b5c', '#4d315e', '#5e3a5e', '#71455c'];
   for (let i = 0; i < bands.length; i++) {
@@ -592,12 +596,26 @@ export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: 
   ctx.strokeRect(bx + 3.5, by + 3.5, bw - 7, bh - 7);
   drawText(ctx, '开始冒险', bx + bw / 2, by + 9, 13, '#fff6d8', 'center', 800);
   const pulse = 0.65 + 0.35 * Math.sin(time * 4);
-  drawText(ctx, '按 Enter / 点击屏幕 开始', W / 2, by + bh + 12, 9, `rgba(200,230,255,${pulse.toFixed(2)})`, 'center', 600);
+  drawText(
+    ctx,
+    touch ? '点击「挥剑」或屏幕 开始' : '按 Enter / 点击屏幕 开始',
+    W / 2,
+    by + bh + 12,
+    9,
+    `rgba(200,230,255,${pulse.toFixed(2)})`,
+    'center',
+    600
+  );
 
   // 操作说明条
   drawPanel(ctx, a.panel, 74, 198, 280, 44, 0.94);
-  drawText(ctx, 'WASD / 方向键 移动    Shift 疾行', 214, 206, 9, COLOR.text, 'center', 600);
-  drawText(ctx, 'J 挥剑  K 火球  H 药水  E 交互  B 行囊  Esc 暂停', 214, 221, 9, COLOR.textDim, 'center', 600);
+  if (touch) {
+    drawText(ctx, '左下摇杆移动 · 推到底疾行', 214, 206, 9, COLOR.text, 'center', 600);
+    drawText(ctx, '右下按键：挥剑 火球 交互 药水 行囊 暂停', 214, 221, 9, COLOR.textDim, 'center', 600);
+  } else {
+    drawText(ctx, 'WASD / 方向键 移动    Shift 疾行', 214, 206, 9, COLOR.text, 'center', 600);
+    drawText(ctx, 'J 挥剑  K 火球  H 药水  E 交互  B 行囊  Esc 暂停', 214, 221, 9, COLOR.textDim, 'center', 600);
+  }
 
   // 右上角徽标 / 底部版本
   drawText(ctx, '原创程序化像素 · Canvas 2D', 8, 254, 8, 'rgba(190,200,230,0.7)', 'left', 500);
@@ -767,7 +785,16 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
     }
     drawText(ctx, options[i]!, W / 2, oy + 5, 11, sel ? '#fff6d8' : COLOR.textDim, 'center', sel ? 700 : 500);
   }
-  drawText(ctx, 'W / S 选择 · Enter 确认 · Esc 继续', W / 2, py + ph - 16, 8, COLOR.textDim, 'center', 500);
+  drawText(
+    ctx,
+    view.touch ? '摇杆上下选择 · 挥剑确认 · 暂停返回' : 'W / S 选择 · Enter 确认 · Esc 继续',
+    W / 2,
+    py + ph - 16,
+    8,
+    COLOR.textDim,
+    'center',
+    500
+  );
 
   // 返回标题二次确认
   if (view.confirm !== null) {
@@ -796,7 +823,7 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
   }
 }
 
-export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets): void {
+export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch = false): void {
   ctx.fillStyle = 'rgba(5,7,18,0.8)';
   ctx.fillRect(0, 0, W, H);
   const px = 84;
@@ -805,22 +832,33 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets): void 
   const ph = 190;
   drawPanel(ctx, a.panel, px, py, pw, ph);
   drawText(ctx, '操作说明', W / 2, py + 10, 14, COLOR.gold, 'center', 800);
-  const rows: [string, string][] = [
-    ['WASD / 方向键', '在晨星镇与野外移动'],
-    ['Shift', '疾行（旅人靴再 +10%）'],
-    ['J', '挥剑攻击前方魔物'],
-    ['K', '火球术（消耗 4 魔力）'],
-    ['E / 空格', '交谈、调查、采集、推进对话；行商处打开交易'],
-    ['H', '饮用回复药水（+40 生命）'],
-    ['B / Tab', '打开行囊（R 可阅读旧卷轴）'],
-    ['Esc / P', '暂停菜单（音效开关 / 返回标题确认）'],
-  ];
+  const rows: [string, string][] = touch
+    ? [
+        ['左下摇杆', '移动；推到底疾行（旅人靴再 +10%）'],
+        ['挥剑', '攻击前方魔物；行囊中可阅读旧卷轴'],
+        ['火球', '火球术（消耗 4 魔力）'],
+        ['交互', '交谈、调查、采集、推进对话；行商处交易'],
+        ['药水', '饮用回复药水（+40 生命）'],
+        ['行囊', '打开 / 关闭行囊'],
+        ['暂停', '暂停菜单（音效开关 / 返回标题确认）'],
+        ['摇杆左右', '行囊 / 交易界面切换页签'],
+      ]
+    : [
+        ['WASD / 方向键', '在晨星镇与野外移动'],
+        ['Shift', '疾行（旅人靴再 +10%）'],
+        ['J', '挥剑攻击前方魔物'],
+        ['K', '火球术（消耗 4 魔力）'],
+        ['E / 空格', '交谈、调查、采集、推进对话；行商处打开交易'],
+        ['H', '饮用回复药水（+40 生命）'],
+        ['B / Tab', '打开行囊（R 可阅读旧卷轴）'],
+        ['Esc / P', '暂停菜单（音效开关 / 返回标题确认）'],
+      ];
   rows.forEach(([k, v], i) => {
     const y = py + 34 + i * 14;
     drawText(ctx, k, px + 20, y, 9, COLOR.cyan, 'left', 700);
     drawText(ctx, v, px + 122, y, 9, COLOR.text, 'left', 500);
   });
-  drawText(ctx, '按 Esc / Enter 返回', W / 2, py + ph - 18, 8, COLOR.textDim, 'center', 500);
+  drawText(ctx, touch ? '按「交互」或「暂停」返回' : '按 Esc / Enter 返回', W / 2, py + ph - 18, 8, COLOR.textDim, 'center', 500);
 }
 
 // ---------- 行商交易面板 ----------
@@ -847,13 +885,13 @@ export function drawShopPanel(ctx: CanvasRenderingContext2D, a: Assets, view: Sh
   rows.forEach((r, i) => {
     const iy = py + 50 + i * 24;
     drawInnerBox(ctx, px + 18, iy, pw - 36, 21, 0.55);
-    drawText(ctx, `[${r.key}]`, px + 24, iy + 6, 9, COLOR.cyan, 'left', 700);
-    drawIcon(ctx, a.icons, r.icon, px + 46, iy + 2);
+    if (!view.touch) drawText(ctx, `[${r.key}]`, px + 24, iy + 6, 9, COLOR.cyan, 'left', 700);
+    drawIcon(ctx, a.icons, r.icon, view.touch ? px + 26 : px + 46, iy + 2);
     drawText(ctx, r.label, px + 68, iy + 6, 9, COLOR.text, 'left', 700);
     drawText(ctx, `现有 ×${counts[i]}`, px + pw - 72, iy + 6, 8, COLOR.textDim, 'right', 500);
     drawText(ctx, r.price, px + pw - 24, iy + 6, 9, COLOR.gold, 'right', 700);
   });
-  const msg = view.msg || '按 1 买药水 · 2/3/4 出售素材 · E / Esc 离开';
+  const msg = view.msg || (view.touch ? '点商品行交易 · 按「交互」或「暂停」离开' : '按 1 买药水 · 2/3/4 出售素材 · E / Esc 离开');
   drawText(ctx, msg, W / 2, py + ph - 20, 8, view.msg ? '#fff2b0' : COLOR.textDim, 'center', view.msg ? 700 : 500);
   void time;
 }
