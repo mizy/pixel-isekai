@@ -83,3 +83,15 @@
 - 玩家试玩 #1（优化前）证据：`.shots/player1-*.png`（197 张）与 `.shots/player1-*` 报告脚本（见 `progress-log.md` Round 4 输入）。
 - 玩家复验（优化后）证据：`.shots/player2-*.png`（81 张，含 crop/zoom/hires）与 `.shots/player2-report.json`、`.shots/player2-followup-report.json`、`.shots/player2-*.mjs` 脚本（见 `progress-log.md` Round 6）。
 - 历史原型截图 `v01.png` / `v01-moved.png` 保留作对照；`.shots/99-failure.png` 为 19:00 旧运行残留（后续运行未再生成失败截图）。
+
+## 10. v1.0 新增运行时程序化美术（无新增文件）
+
+> v1.0 没有新增或修改任何 `public/assets/` 图片、没有修改 `scripts/generate-assets.mjs`、没有引入外部素材或依赖；以下美术全部在 480×270 画布上实时程序化绘制（原创、项目所有）。
+
+- **现代序章**（`src/prologue.ts`）：出租屋整体场景（墙纸/木地板/地毯/窗外城市夜景与楼群亮窗/月亮/床/床头柜/手机与通知气泡/书桌/显示器与屏幕里的像素画/键盘鼠标/书架/时钟 02:07/台灯与暖光/暗角）、现代主角（卫衣/乱发/拖鞋/行走）、章节卡、480×270 故障转场、终章闪回插图（暖灯、窗与城市、显示器里的画、数位板与手、故障扫线）。
+- **腐朽地牢内部**（`src/dungeon.ts`）：32×20 格（512×320）静态预渲染——石板地面/砖缝/裂纹/青苔/墙体迎光边/岩壁噪点/王座台阶/符文圈/石拱/铁链/石柱/骸骨与瓦罐/壁挂火把/入口石阶；13 个动态火把/魔光光源与暗幕。
+- **魔物**（`src/assets.ts` `drawMonsterSprite`）：擦除团（白灰橡皮块 + 品红/青故障拖尾 + 墨迹碎屑 + 定身星星）；哥布林王（哥布林精灵 2× 放大 + 猩红披风 + 金冠 + 红眼怒光 + 蓄力闪红 + 神位定身星星）。
+- **墨锚与据点**（`src/game.ts`）：石座/立柱/墨滴（未落墨灰暗、已落墨墨蓝发光 + 纸页光点、2 级金环）、夜潮红圈与「!」警示、魔物 17s 重生逐块拼合动画、复活像素拼合、主角心声气泡、定稿后喷泉金色光点。
+- **UI**（`src/ui.ts`、`src/ui-extra.ts`）：程序化墨滴道具图标、觉醒牌、HUD 地盘面板（3 行红色夜潮警）、标题二级菜单、行囊技能页（等级点/技能点/选择框/可加点提示）、存档槽位面板与确认框、墨锚面板、地牢 HUD（区域/房间、Boss 血条与 66%/33% 阶段刻度）、通关画面定稿小景/统计/制作名单/按钮。
+- **触屏**（`src/touch.ts`、`src/style.css`）：仅新增 CSS 圆形按钮「改写」（第 7 键），无美术文件。
+- **v1.0 验证产物**（`.shots/` 与 `.verify/` 均在 `.gitignore`）：`.shots/v1-01..51-*.png`、`.shots/playtest-v1-report.json`、`.shots/v1-touch-title.png`、`.shots/v1-touch-play.png`、`.verify/exported-save-slot1.json`、`.verify/playtest-run.log`。v0.3 的 `02-title.png` 等历史截图与 `playtest-report.json` 保留作对照（新脚本输出改为 `v1-*` 前缀与 `playtest-v1-report.json`）。

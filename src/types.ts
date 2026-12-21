@@ -41,7 +41,9 @@ export interface Npc extends AnimState {
   speed: number;
 }
 
-export type MonsterKind = 'slime' | 'goblin';
+export type MonsterKind = 'slime' | 'goblin' | 'eraser' | 'goblin_king';
+export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
+export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 
 export interface MonsterSpawn {
   kind: MonsterKind;
@@ -66,9 +68,28 @@ export interface Monster extends AnimState {
   idleT: number;
   targetX: number;
   targetY: number;
+  /** 角色：普通魔物 / 据点守卫 / 夜潮擦除团 / 地牢 / Boss 本体 / Boss 召唤 */
+  role?: MonsterRole;
+  /** 关联的据点 id（守卫 / 擦除团） */
+  strongholdId?: string;
+  /** 被「像素改写」定身的剩余时间 */
+  stunT?: number;
+  /** 击杀时额外掉落的墨 */
+  inkDrop?: number;
+  /** Boss 专用状态 */
+  bossPhase?: number;
+  bossActT?: number;
+  bossTelegraph?: number;
+  bossMove?: BossMove;
+  bossChargeT?: number;
+  bossChargeX?: number;
+  bossChargeY?: number;
+  bossActive?: boolean;
+  bossSummoned?: { p2: boolean; p3: boolean };
+  bossHitPlayer?: boolean;
 }
 
-export type InteractKind = 'npc' | 'object' | 'herb';
+export type InteractKind = 'npc' | 'object' | 'herb' | 'anchor';
 
 export interface Interactable {
   id: string;
@@ -80,6 +101,7 @@ export interface Interactable {
   npcIndex?: number;
   herbActive?: boolean;
   herbTimer?: number;
+  strongholdId?: string;
 }
 
 export interface Toast {
@@ -101,14 +123,19 @@ export interface DialogueState {
   onDone?: () => void;
 }
 
+export type PickupKind = 'coin' | 'herb' | 'gel' | 'ear' | 'ink';
+
 export interface Pickup {
   x: number;
   y: number;
-  kind: 'coin' | 'herb' | 'gel' | 'ear';
+  kind: PickupKind;
   amount: number;
   life: number;
   bob: number;
 }
+
+export type ProjectileOwner = 'player' | 'enemy';
+export type ProjectileKind = 'fireball' | 'orb';
 
 export interface Projectile {
   x: number;
@@ -117,6 +144,9 @@ export interface Projectile {
   vy: number;
   life: number;
   trail: number;
+  owner?: ProjectileOwner;
+  dmg?: number;
+  kind?: ProjectileKind;
 }
 
 export interface Particle {

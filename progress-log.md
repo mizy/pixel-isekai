@@ -212,3 +212,72 @@
 - 正式游戏名由《转生剑与魔法异世界 / Pixel Isekai》改为《像素尽头 / Pixel's End》：短、好记，呼应「画面右缘 = 未加载区域」的设定钩子。
 - 改动：`src/config.ts` TITLE、`src/ui.ts` 标题画面英文副标、`index.html` title/description、`src/main.ts` 注释、`README.md`、`game-spec.md`、`assumptions.md`、`world-bible.md`。
 - 仓库名、在线地址 `https://mizy.github.io/pixel-isekai/`、包名 `pixel-isekai` 保持不变，避免已有链接失效。
+
+## 2026-12-21 · v1.0 Round 8 — 五幕主线、觉醒/据点/夜潮、地牢 Boss、终章与存档（完成）
+
+### 改动文件
+
+| 文件 | 改动 |
+|---|---|
+| `src/strongholds.ts`（新增） | 4 处墨锚据点定义（camp/pond/ruins/gate，位置/守卫/说明）、落墨 8 墨、加固 20 金币 + 4 墨、修补 10 金币、稳定度上限 3/5、产出间隔 2 游戏小时与数量、夜潮时段 `[21,23,1,3]`、60 秒窗口、压制半径 118px |
+| `src/save.ts`（新增） | SaveData v1（含序章标记、阶段、觉醒度/经验/技能点/技能、装备、背包、金币/墨、据点/稳定度/锚点等级/产出计时、夜潮、天数时间、Boss/通关/后日谈、坐标、事件 flags）；`normalizeSave` 容错规范化、`parseSaveJson`、3 槽位读写/删除/最近槽位、摘要与时长格式化 |
+| `src/prologue.ts`（新增） | 第一幕 · 现代《没画完的稿》：出租屋房间（窗/床/手机/书桌/屏幕里的像素画/台灯/时钟/城市夜景）、可走动现代主角、手机/窗/画布 3 处交互（可点击物件）、画布自绘一笔 + 蓝斗篷小人移动、触碰屏幕 → 480×270 故障转场、开场章节卡、跳过按钮；导出 `drawModernInset` 供终章闪回 |
+| `src/dungeon.ts`（新增） | 地牢内部 32×20 格（512×320）：入口大厅/囚牢回廊/王座石室 + 两段石廊；程序化石板/墙体/火把/铁链/骸骨/石柱/符文圈/王座台阶/石阶；13 个动态火光；碰撞查询；7 只小怪出生点与 Boss 位 |
+| `src/ui-extra.ts`（新增） | `drawSlotsPanel`（新游戏/存档管理、槽位卡、摘要、读取/删除、导出/导入/返回、二次确认）、`drawAnchorPanel`（落墨/加固/修补/补给、稳定度点、守卫状态）、`drawEndingScreen`（第 0 笔标题、定稿小景、通关统计、NEXT CANVAS、制作名单、双按钮）、`drawDungeonHud`（Boss 血条三阶段刻度/区域房间/提示/按键条）、`drawDungeonDeadOverlay` |
+| `src/types.ts` | MonsterKind 增加 eraser/goblin_king；Monster 增加 role/strongholdId/stunT/inkDrop/Boss 状态；InteractKind 增加 anchor；PickupKind 增加 ink；Projectile 增加 owner/dmg/kind |
+| `src/assets.ts` | 新增 `drawMonsterSprite`：史莱姆/哥布林走精灵表（夜光轮廓），擦除团（白灰橡皮 + 品红/青故障拖尾）与哥布林王（哥布林 2× + 猩红披风 + 金冠 + 蓄力闪红）运行时程序化绘制；定身星星 |
+| `src/game.ts` | 状态机新增 prologue/slots/anchor/ending；标题菜单（继续/新游戏/存档管理）、槽位面板与二次确认、导出下载/导入文件校验、自动保存（关键事件 + 9s 定时）、返回标题保留进度；序章流程与存档标记；9 阶段主线 + 新指引目标；觉醒度=等级、升级 +1 技能点、5 技能加点（真实生效）、L 像素改写（屏障/定身/清弹道/Boss 打断）；墨资源；墨锚面板与落墨/加固/修补/补给；据点压制/产出/失守重占；夜潮调度/擦除团 AI/守夜结算/离线不结算；地牢进出/小怪/Boss 三阶段 AI/调亡复活/重复挑战；第一页定稿演出、终章闪回与通关画面、后日谈；首次击杀 17s 逐块拼合刷新 + 主角心声 + 镇民 toast；首次死亡心声；12 位 NPC 分阶段/后日谈台词；HUD 地盘面板/据点与夜潮小地图标记/墨锚渲染/拼合与复活特效/心声气泡/定稿后喷泉金光/传送门 NEXT CANVAS 字样；地牢渲染与 Boss 预警；`debug*` 测试入口 |
+| `src/ui.ts` | 标题二级菜单（继续游戏/新游戏/存档管理 + 子说明）、副标题改为「掉进一幅没画完的画，成了画里的墨」、说明条更新；HUD 觉醒牌 + 地盘面板（据点/墨/守夜/夜潮倒计时/稳定度，红警）；小地图/任务追踪；底栏含 L 改写；行囊技能页 5 技能（选择框/等级点/技能点/加点提示/锁定原因）、背包 8 项（程序化墨滴图标）、提示行；操作说明 10 行（键盘/触屏两版）；暂停确认文案改为「当前进度已自动保存」；新增 `drawBar`/`drawInkIcon`/`drawItemIcon` 导出与 `TITLE_UI/SLOTS_UI/ANCHOR_UI/ENDING_UI` 热区常量 |
+| `src/world.ts` | 对 4 处墨锚 `ensureOpen(2.4)`，清空周边树木/断柱/栅栏并解除碰撞，保证守卫与玩家可达 |
+| `src/main.ts` | `pagehide` / `beforeunload` / `visibilitychange(hidden)` 自动存档 |
+| `src/touch.ts`、`src/style.css` | 新增第 7 个触屏按钮「改写」（`rewrite`，控件容器 190→214px），原有 6 键与摇杆不变 |
+| `src/config.ts` | `VERSION = 'v1.0.0'` |
+| `package.json`、`index.html` | version `1.0.0`；description 更新为 v1.0 |
+| `scripts/playtest.mjs` | 重写为 v1.0 全流程试玩（见 Round 10） |
+
+### 关键设计 / 数值
+- 主线：0 米拉 → 1 清剿 3 只（+20 金币 +10 墨）→ 2 地牢入口 → 3 艾拉（旧卷轴/6 墨/1 技能点/解锁像素改写）→ 4 落墨 ≥2 处（首次 +1 技能点）→ 5 守住 1 次夜潮 → 6 击败哥布林王（门控：≥2 据点 + ≥1 守夜）→ 7 世界边缘终章 → 8 后日谈。
+- 墨：史莱姆 1 / 哥布林 2 / 守卫 3 / 擦除团 1 / 委托 10 / 艾拉 6 / 守夜 2–4 / Boss 20；消耗：落墨 8、加固 4（+20 金币）。产出每 2 游戏小时：1 级 +2 墨 +4 金币 / 2 级 +4 墨 +6 金币。
+- 技能：基础斩击/火球/星辉护体/疾风步/像素改写各 0–3 级；像素改写 6 MP、冷却 6s、屏障 4s、定身 2.2s（Boss 0.9s + 打断）。
+- 夜潮：每夜 21/23/01/03 时轮换一处已占据点，60 秒，3 只（加固 2 只）擦除团；每波最多 -1 稳定度；守住恢复 +1/回满并奖励；结算时稳定度归零才判失守（可重占；不丢觉醒度/装备/主线）。
+- Boss：260 HP、第 1/2/3 阶段（>66% / ≤66% / ≤33%）、重砸 15–18、弹幕 8×8–12、亲卫 20HP、冲锋 14；奖励 +60 金币 +20 墨 +2 药水 +王冠。
+- 存档：3 槽位 JSON v1，关键事件 + 9s 定时 + 切后台自动保存；地牢内存档记录入口坐标；进行中的夜潮保存剩余时间/波次（读档重建擦除团，不结算离线时间）。
+
+### 实施中发现并修正的问题（全部为真实执行发现）
+1. 编辑脚本时混入多余分隔行导致 `tsc` 报 TS1185/TS1005 → 清理。
+2. `gainExp` 误写 `p.skillPoints`（应为 `this.skillPoints`）、`capturedStrongholds() === 0`（应为 `.length`）、`drawText` 未加 `UI.`、`prologue.ts` 重复 `fy` 变量、`save.ts` 未使用导入 → `pnpm typecheck` 全部修复。
+3. 夜潮擦除团初始 `attackCd=0` 会在 2 秒内啃到墨锚并可能在稳定度 1 时瞬判失守 → 初始攻击延迟 3.4s，并把「归零失守」推迟到夜潮结算（守住可恢复）。
+4. 通关画面制作名单与按钮轻微重叠（2px）→ 文字上移、按钮 `btnY 222→226`，截图复核正常。
+
+## 2026-12-21 · v1.0 Round 9–10 — 试玩脚本、迭代修复与验证（完成）
+
+### 试玩脚本（`scripts/playtest.mjs`，重写）
+- 真实键鼠：标题菜单点击、槽位面板 Enter、序章走动/交互/点击物件/跳过、米拉对话、J 挥剑、K 火球、B/Tab 行囊、1/2/3 切页、W/S+Enter 加点、L 像素改写、E 落墨/进入地牢、1/2/3 锚点面板、暂停与操作说明与音效开关、返回标题确认、商店 1/2、H 药水、E 采药、存档槽位点击/键盘、导出 JSON 下载、删除二次确认、终章裂隙、通关画面 Enter、后日谈对话、触屏上下文点击。
+- 测试辅助（仅跑图/构造场景）：`debugWarp`、`debugSetDayHour`、`debugSetPlayerHp`、`debugBossHp`、`debugTideNow/debugResolveTide`、`debugTalk/debugObject`、地牢内直接放置玩家；缩短首个魔物重生为 1.35s 以观察拼合动画。
+- 脚本迭代中修正的用例问题（非游戏缺陷）：`attackLoop` 越杀超过 1 只 → 新增 `attackOne`；火球弹道在 160ms 内已命中导致计数为 0 → 改验 MP + 目标掉血；技能页默认已选中第 0 行，去掉多余的 W；像素改写 MP 阈值考虑自然恢复（-5）；暂停确认同时支持 A/D 后测试用 D 切换；`state().slots` 是 SlotsView 需取 `.slots[1]`；触屏上下文与桌面页同浏览器争用导致 `goto` 超时 → 先关闭桌面页再开触屏上下文。
+
+### 实际执行的验证（2026-12-21）
+- `pnpm typecheck` → 退出 0，0 error。
+- `pnpm build` → 退出 0；`dist/index.html 1.13 kB`、`dist/assets/index--YzdIipk.css 2.82 kB`、`dist/assets/index-gdWllbPE.js 232.72 kB（gzip 81.63 kB）`。
+- `node scripts/playtest.mjs http://localhost:5184`（复用已有 5184 预览服务，未 kill 任何进程）→ 退出 0；`failed=null`；**98 项检查全部 ok**；`consoleErrors=[]`；`pageErrors=[]`；51 张截图；报告 `.shots/playtest-v1-report.json`。
+  - 步骤：title → new-game-prologue → prologue-watched → after-mira → after-grind → after-dungeon-entrance → after-aila → skill-allocated → rewrite-tested → strongholds-captured → reloaded → tide-defended → tide-fail-path → dungeon-cleared-partly → boss-defeated → old-features → export-download → slot-io → epilogue → final；另含触屏上下文检查。
+  - 关键状态（报告 `finalSaveSummary`）：`prologueSeen=true, prologueMode='watched', stage=8, epilogue=true, endingSeen=true, bossDefeated=true, firstPageFinalized=true, captured=[pond,camp], anchorLevel 2, skills.slash=1, 守夜成功 1 / 失守 1, 墨/金币/王冠/玩家坐标均入档`。
+  - 导出样例：`.verify/exported-save-slot1.json`（真实下载事件）。
+- 独立触屏检查（`.verify/touch-check.mjs`，844×390 DSF2 hasTouch）：加载 799ms；`touchMode=true`；7 个按钮（bag/pause/attack/cast/rewrite/interact/potion）；摇杆存在；`touchKeys('rewrite')=['l']`；点击 新游戏 → 槽位「开始」→ 序章 → 点击右上角跳过 → `mode=play, prologueMode='skipped'`；错误 0。截图 `.shots/v1-touch-title.png`、`.shots/v1-touch-play.png`。
+- 补充验证（`.verify/extra-check.mjs`，真实页面流程 + 少量 debug 构造）：**首次死亡** `damagePlayer(50)` → `mode='dead'` → 2s 后在喷泉旁 `(616,728)` 满血复活、`firstDeathSeen=true`、心声「一格一格……我又拼回来了。」、`reviveFxT=1.3→0.42`（截图 `v1-52/53-first-death-*.png`）；**夜潮离线不结算**：落墨月影池塘岸并触发夜潮（59.1s、3 擦除团、稳定度 3）→ 保存 → 关闭页面 3.5s → 重新打开「继续游戏」→ 夜潮仍 active、剩余 58.4s（离线 3.5s 未计入，仅关闭前/重开后的在线时间）、3 只擦除团重建、稳定度仍 3；继续在线 5s 后剩余 53.3s（计时继续）并出现一次墨锚受损（稳定度 2）（截图 `v1-54-tide-resumed.png`）；`deathOk=true, offlineOk=true, errors=[]`。
+- `pnpm run lint` → 未配置（`ERR_PNPM_NO_SCRIPT Missing script: lint`，N/A）。
+
+### 截图目视复核（`.shots/v1-*.png`）
+- 标题（无存档/有存档）、槽位选择、存档管理、导入失败/成功、删除确认、序章房间/画布/转场巨字、晨星镇 HUD（地盘面板）、米拉对话、战斗、拼合/心声、火球、艾拉、技能页（加点前后）、像素改写屏障、墨锚面板（未落墨/已占领/加固/补给）、两据点横幅、夜潮警示与守住、地牢入口/战斗、Boss 血条/阶段 2/3/定稿、行囊背包（含墨/王冠）/装备、商店、暂停/操作说明/确认、终章闪回插图、通关画面、后日谈、传送门 NEXT CANVAS、触屏标题/游戏。
+- 确认：无面板越界或文字被裁切；通关画面排版已修正；夜潮 HUD 红色提示与红圈警示清晰；无现代都市元素进入像素世界（现代画面仅在序章与终章闪回插图）。
+
+## v1.0 最终已知限制（如实记录）
+
+- 30–60 分钟通关时长按系统节奏估算 + 脚本化实测流程推演，未做真人计时；Boss/夜潮数值保守，可能对熟练玩家偏轻松。
+- 自动试玩大量使用 `debugWarp`/时钟/血量辅助，真实长距离跑图体感（阶段 3→4、跨图守夜）未由真人从头到尾计时；夜潮失败路径用逻辑注入（`debugTideNow` + `debugResolveTide(false)`）验证，未让 60 秒自然超时。
+- 离线不结算已通过「保存 → 关页 3.5s → 重开继续」验证（剩余 59.1s→58.4s，离线时间未计入、擦除团重建、稳定度不变）；未等待完整 60 秒夜潮自然超时，失败路径仍以逻辑注入（`debugResolveTide(false)`）验证。
+- 触屏仅验证控件挂载、点击标题/槽位/跳过与 `touchKeys` 映射；真机手感、竖屏布局与多点触控未评估。
+- 音频仅验证基础播放/开关（headless 无法评价听感）；无手柄；无多语言；无云存档。
+- 「下一页」仅预告钩子；后日谈为同一地图上的自由循环，无新地图/新装备。
+- 行囊物品仍不可点击使用（H 药水 / R 卷轴）；装备固定 4 槽。
+- 本次仅修改仓库内文件并运行验证；未 commit/push，未停止/重启任何常驻进程（复用 5184 预览服务）。

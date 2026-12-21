@@ -93,7 +93,7 @@ body.touch {
   position: absolute;
   right: max(14px, env(safe-area-inset-right));
   bottom: max(14px, env(safe-area-inset-bottom));
-  width: 190px;
+  width: 214px;
   height: 196px;
   pointer-events: none;
 }
@@ -141,6 +141,17 @@ body.touch {
   width: 54px;
   height: 54px;
   border-color: rgba(127, 231, 255, 0.65);
+}
+
+/* 像素改写（L）：第三幕解锁的新主动技 */
+.tbtn.l {
+  right: 150px;
+  bottom: 98px;
+  width: 50px;
+  height: 50px;
+  font-size: 13px;
+  border-color: rgba(201, 184, 255, 0.7);
+  background: rgba(36, 30, 74, 0.66);
 }
 
 .tbtn.e {

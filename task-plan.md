@@ -1,85 +1,57 @@
 # 任务计划（task-plan）
 
-## 轮次规划与状态
+## 状态总览（v1.0 已交付）
 
-### Round 0 — 现状核对（完成）
-- 阅读 `src/main.ts`（715 行原型）、`src/style.css`、`index.html`、`package.json`、`tsconfig.json`。
-- 结论：原型为程序生成「城市街区」俯视角地图，含**路面中线虚线 / 街区人行道**等现代都市残留；仅 DOM 标题文字，无 UI 面板、无角色精灵表、无 NPC 对话、无任务/战斗、无文档。
-- 读取技能文档：`ai-game-development/SKILL.md`、`TREE.md`、`assets-2d`、`presentation-audio`、`qa-release`、`cah-image-generation`。
+- 轮次 0–7（v0.2/v0.3）：素材管线、世界/UI/玩法、视觉修复、审查清单优化、回归与玩家复验、更名《像素尽头》——均已完成（历史记录见 `progress-log.md`）。
+- 轮次 8–12（v1.0）：五幕主线、现代序章、觉醒/技能/像素改写、墨与 4 据点/夜潮、地牢内部与哥布林王、终章/通关画面/后日谈、3 槽位存档与导入导出、触屏补全、全流程无头试玩与文档——已完成并通过验证。
+- 未提交/未推送（按要求）；仓库保持工作区修改状态。
 
-### Round 1 — 素材管线与像素资产（完成）
-目标：产出透明背景、帧对齐、风格统一的精灵表 / 头像 / 图标 / 9-slice 面板 / tileset。
-- 编写 `scripts/generate-assets.mjs`（纯 Node PNG 编码 + 参数化角色绘制）。
-- 产出 9 张 24×32×16 帧精灵表、8 头像（Round 4 扩充为 16 头像）、16 图标、24 格 tileset、24×24 9-slice 面板、`src/asset-meta.json`。
-- 逐帧放大检查预览图（预览见 `.shots/preview-*.png`）。
-- 验证：脚本退出码 0；无外部素材。
+### Round 0–7 — v0.2 / v0.3 基线（完成，摘要）
+- 程序化素材（9 精灵表 / 16 头像 / 16 图标 / 24 地块 / 9-slice 面板）、96×96 晨星镇地图、14 NPC、战斗/任务/行囊/暂停/交易/音效/BGM、任务指引、触屏摇杆 6 键、更名《像素尽头》。
+- 详见 `progress-log.md` Round 0–7 与 "2026-12-21 更名"。
 
-### Round 2 — 世界重构、UI、玩法（完成）
-目标：移除现代元素 → 剑与魔法异世界小镇+野外；完整像素 UI；可交互 NPC/物件；战斗/任务/行囊/暂停/标题；昼夜与「困在像素世界」表现。
-- 新增 `src/config.ts`、`src/types.ts`、`src/input.ts`、`src/assets.ts`、`src/world.ts`、`src/ui.ts`、`src/game.ts`，重写 `src/main.ts`、`src/style.css`、`index.html`。
-- 世界：96×96 格（1536×1536 px）→ 晨星镇（广场/公会/铁匠铺/酒馆/魔法塔/民居/药草园/集市/喷泉/告示板）、传送门、东部森林、腐朽地牢入口、西北遗迹、月影池塘、月影河与木桥、世界边缘未加载格。
-- UI：HUD（等级/HP/MP/EXP、小地图、任务追踪、提示、Toast、交互提示）、头像对话框、标题界面、行囊三页签、暂停、操作说明、死亡遮罩、故障特效。
-- 玩法：4 向行走+待机+攻击+施法动画、J 挥剑、K 火球、E 交互、H 药水、B 面板、Esc 暂停、主线 4 段、14 NPC、17 魔物、3 月光草、商店/酒馆/喷泉恢复、升级、掉落。
-- 验证：`pnpm typecheck`、`pnpm build` 通过；首轮无头试玩（`scripts/playtest.mjs`）全流程通过，仅发现 favicon 404 与若干视觉问题。
+### Round 8 — v1.0 架构与剧情主线（完成）
+- 新增模块：`src/strongholds.ts`（4 据点/墨锚/夜潮常量）、`src/save.ts`（SaveData/规范化/3 槽位/摘要）、`src/prologue.ts`（现代序章场景 + 终章闪回插图）、`src/dungeon.ts`（地牢内部数据与程序化预渲染）、`src/ui-extra.ts`（存档槽位、墨锚面板、通关画面、地牢 HUD/死亡遮罩）。
+- `src/types.ts`：魔物种类扩展（eraser/goblin_king）、角色/据点/定身/Boss 状态字段、墨拾取、敌方弹道。
+- `src/assets.ts`：`drawMonsterSprite`（擦除团与哥布林王运行时程序化绘制 + 定身星星）。
+- `src/game.ts`：状态机扩展（prologue/slots/anchor/ending）、序章与存档流、9 阶段主线、觉醒度/技能点/5 技能、像素改写（L）、墨、据点/夜潮/产出、地牢内部/Boss、终章/通关/后日谈、NPC 分阶段与后日谈台词、HUD 地盘面板、渲染扩展、调试入口。
+- `src/ui.ts`：标题菜单、HUD 地盘面板/觉醒牌、行囊技能页（5 技能/加点/技能点）、操作说明 10 行、暂停确认自动保存文案；`src/world.ts`：墨锚周边 `ensureOpen`；`src/main.ts`：pagehide/visibilitychange/beforeunload 自动存档；`src/touch.ts` + `src/style.css`：第 7 键「改写」；`src/config.ts`：v1.0.0。
 
-### Round 3 — 视觉修复与回归（完成）
-修复项：
-1. 任务追踪面板高度 76→96，进度行不再溢出。
-2. 标题界面：月亮移到右上空隙不压标题；主角/史莱姆移出操作条遮挡区；版本号避开未加载边缘。
-3. 遗迹：扩大遗迹石板范围；艾拉站位移入遗迹中心。
-4. 地牢：清空入口前树木、提高石拱/符文亮度、增加紫色幽光与更大火把光晕；整体夜色遮罩 0.56→0.50。
-5. 挥剑弧光加粗增亮；近战命中扇形略微放宽。
-6. 行囊装备页行距压缩，属性栏与底部提示不再拥挤。
-7. `index.html` 增加内联 SVG favicon，消除 404。
-8. 试玩脚本增强：面朝目标再攻击、火球命中数值校验、采药、药水、升级验证。
-- 验证：见 `progress-log.md` 最终结果。
+### Round 9 — 平衡与体验调整（完成）
+- 落墨定稿 8 墨；委托 +20 金币 +10 墨；艾拉 +6 墨 +1 技能点 +旧卷轴 +像素改写；首次落墨 +1 技能点；产出每 2 游戏小时（1 级 +2 墨 +4 金币 / 2 级 +4 墨 +6 金币）；守夜奖励 +2 墨 +5 金币（加固 +4/+8）。
+- 夜潮 60 秒、1 级 3 只擦除团（加固后 2 只）、每波最多 -1 稳定度；擦除团初始攻击延迟 3.4s，避免远距离玩家被瞬间判负；稳定度归零在夜潮结算时判失守。
+- Boss 260HP 三阶段（重砸 15/18、弹幕 8/12 发、亲卫 20HP、冲锋 14）；地牢 7 只小怪、34% 掉药水；击败 +60 金币 +20 墨 +2 药水 +王冠。
+- 通关画面排版调整（制作名单不再与按钮重叠）。
 
-### Round 4 — 审查清单优化（optimize，完成）
-输入：`player_trial` #1 报告 + `review` 优先级清单（H1、M1–M8、L1–L10）。
-- **H1/M6**：阶段 0-4 全目标 + 屏幕内/边缘金色方向箭头与距离 + 小地图常亮脉冲点 + 关键地点名称浮层 + 区域名切换；开局提示与任务文案明确方向。
-- **M1**：新增 `src/audio.ts`（WebAudio 程序化 8-bit 音效 + 循环 BGM，开关持久化）；暂停菜单加音效开关。
-- **M2/L5**：底部按键条仅探索态绘制（深色底条 + 淡出/按键重现）。
-- **M3**：火球/挥剑冷却飘字 + 输入缓冲。
-- **M4**：巴洛/莉莉交易面板（买药水/卖素材）+ 旧卷轴按 R 阅读 + 空承诺台词修正 + Lv.2 被动「星辉护体」。
-- **M5**：返回标题二次确认（默认取消）。
-- **M7**：裂隙按阶段门控 + 主线完成横幅 + 首次终章一次性。
-- **M8/L10**：装备 4 槽真实生效并与 HUD/属性栏一致；背包只显示已拥有物品；完成态「累计击杀」。
-- **L1**：头像表 8→16（米拉/巴洛/莉莉独立配色；地牢/石碑/裂隙/公会/池塘专属头像）。
-- **L2/L3/L4/L6/L7/L9**：区域名、标题未加载说明 + H 药水、夜间魔物轮廓光、14s/小时、对话后 2s 免战、Esc 仅补全本句。
-- 验证：`pnpm assets`、`pnpm typecheck`、`pnpm build`、`node scripts/playtest.mjs http://localhost:5184` 全通过；详见 `progress-log.md` Round 4。
+### Round 10 — 验证（完成）
+- `pnpm typecheck`：0 error。
+- `pnpm build`：通过（vite 6.4.6；`dist/assets/index-*.js` ≈ 232.7 kB / gzip ≈ 81.6 kB；CSS 2.82 kB）。
+- `node scripts/playtest.mjs http://localhost:5184`（复用已有 5184 预览服务）：exit 0，`failed=null`，**98 项检查全部通过**，`consoleErrors=[]`，`pageErrors=[]`；覆盖序章→晨星镇→米拉→首次拼合刷新→委托→地牢入口→艾拉→技能加点→像素改写/屏障→2 据点落墨→存档 reload 继续→夜潮守住 + 失败路径→修补/加固/补给→地牢小怪→Boss 三阶段与击败→第一页定稿→旧功能抽查→导出/非法导入/合法导入/删除二次确认/读取→终章闪回→通关画面→后日谈→reload 保留→触屏 7 键与跳过序章。报告 `.shots/playtest-v1-report.json`，截图 `.shots/v1-01..51-*.png`。
+- 独立触屏检查（`.verify/touch-check.mjs`，844×390 DSF2 hasTouch）：加载 ~0.8s，7 键（含 rewrite→['l']）、摇杆、`touchMode=true`；点击 新游戏 → 槽位开始 → 序章 → 点击右上角跳过 → 进入晨星镇（`prologueMode='skipped'`）。截图 `.shots/v1-touch-title.png`、`.shots/v1-touch-play.png`。
+- 补充检查（`.verify/extra-check.mjs`）：首次死亡 2s 后喷泉旁满血拼合复活（`firstDeathSeen=true` + 心声 + 复活动画）；夜潮进行中保存 → 关页 3.5s → 重开继续：夜潮未离线结算（59.1s→58.4s）、擦除团重建、稳定度不变、在线后继续计时。`deathOk=true, offlineOk=true, errors=[]`；截图 `.shots/v1-52..54-*.png`。
+- `pnpm run lint`：未配置（N/A）。
 
-### Round 5 — 回归验证（verify，完成）
-- `pnpm typecheck` 通过（0 error）；lint 未配置（无脚本/配置，N/A）；`pnpm build` 通过（`dist/assets/index-Pw23EILu.js` 104.70 kB / gzip 38.70 kB）。
-- `node scripts/playtest.mjs http://localhost:5184` 退出 0：`failed=null`、`consoleErrors=[]`、`pageErrors=[]`，28 步全部到达；目视复核 20:56–20:57 重生成的截图。
-- 结论 APPROVED（无阻断/高严重度遗留）；记录 4 项非阻塞观察（见 `progress-log.md` Round 5）。
+### Round 11 — 文档与资产清单（完成）
+- 更新 `README.md`、`game-spec.md`、`world-bible.md`、`assumptions.md`、`task-plan.md`、`progress-log.md`、`asset-manifest.md`、`index.html` description、`package.json` version → `1.0.0`。
+- 未新增图片/音频/依赖；`pnpm assets` 可确定性重生成既有素材。
 
-### Round 6 — 普通玩家复验（player_replay，完成）
-- 独立 headless Chrome（1280×720，DSF=1）新上下文，只依据 README 与游戏内提示；typecheck/build（输出到 `.shots/player2-dist`，与 `dist` 哈希一致）/仓库 playtest 全部通过；`consoleErrors=[]`、`pageErrors=[]`、`requestFailures=[]`。
-- 逐项核对 H1、M1–M8、L1–L10：无阻断、无高严重度遗留，结论 APPROVED；新增 4 项低优先级观察（操作说明 E 行留白、读卷轴后自动关闭行囊、无存档/无内部场景/无触屏手柄、阶段 3 约 71 格跑图）。
-- 证据：`.shots/player2-*.png`（81 张）、`.shots/player2-report.json`、`.shots/player2-followup-report.json`。
-
-### Round 7 — 交付收尾与文档更新（完成）
-- 修复 `game-spec.md` §5 残留合并标记与旧版重复段落；同步 §4 挥剑伤害 6、§5.4 可调查物件 13；`world-bible.md` 魔力恢复（基础 1.6 + 护符 0.4 = 2.0/s）；`README.md` 头像 16 格与音频说明；`asset-manifest.md` 补充玩家截图/报告路径；`task-plan.md` 与 `progress-log.md` 增补 Round 5–7。
-- 本节点重跑验证：`pnpm typecheck`（exit 0）、`pnpm build`（exit 0）、`node scripts/playtest.mjs http://localhost:5184`（exit 0，`failed=null`，`consoleErrors=[]`，`pageErrors=[]`，28 步）；lint N/A。
-- 写入范围仅限 `/Users/mizy/projects/pixel-isekai`；未提交/push；未重启/停止 CAH daemon 或任何常驻进程；题材硬约束通过。
-
-## 验收门（每轮）
+## 验收门（v1.0）
 
 | 门 | 命令 | 通过标准 |
 |---|---|---|
-| 素材 | `node scripts/generate-assets.mjs` | 退出 0；文件齐全；预览无错位 |
+| 素材 | `pnpm assets` | 退出 0；既有 9 精灵表/16 头像/16 图标/24 地块/面板齐全 |
 | 类型 | `pnpm typecheck` | 0 error |
 | 构建 | `pnpm build` | dist 生成成功 |
-| 冷启动试玩 | `node scripts/playtest.mjs http://localhost:5184` | `failed=null`，consoleErrors=[]，pageErrors=[]；主线 0→4；战斗/火球/采药/药水/升级/面板/暂停/裂隙有状态证据 |
-| 截图 | `.shots/*.png` | 关键界面可读、不遮挡、无现代元素 |
+| 全流程试玩 | `pnpm playtest`（或 `node scripts/playtest.mjs http://localhost:5184`） | `failed=null`；全部检查 true；`consoleErrors=[]`；`pageErrors=[]`；`.shots/playtest-v1-report.json` 生成 |
+| 截图 | `.shots/v1-*.png` | 序章/转场/晨星镇/对话/技能/屏障/墨锚/夜潮/地牢/Boss/定稿/终章/通关/后日谈/槽位/触屏可读、无遮挡、无越界 |
+| 存档 | 试玩内 | reload 后可继续；导入非法 JSON 有提示不崩；删除二次确认；导出下载成功 |
+| 题材 | 人工检查 + 检索 | 像素世界无现代都市元素；现代词仅限现代序章与终章闪回（world-bible §1.1） |
 
-## 后续待办（非本轮，来自 Round 5/6 剩余观察）
+## 后续待办（非 v1.0 范围）
 
-1. 地牢内部场景与 Boss（哥布林王 / 巨龙传说线）；传送门目的地/下一章内容。
-2. 存档/读档（localStorage）与「返回标题」保留进度选项（当前仅二次确认）。
-3. 触屏虚拟摇杆与手柄支持。
-4. 迷你地图全屏展开（M 键）与更多支线委托；阶段 3 长距离跑图（约 71 格）的传送/地图方案。
-5. 行囊物品使用/装备切换交互；阅读旧卷轴后返回行囊（当前读完直接回到探索）。
-6. 操作说明 E 行右侧留白（加 8–12px 内边距或缩短文案）。
-7. 扩大 8px 小字号 / 更多音效变体与区域 BGM；真实听感与音频主观评价（headless 无法验证）。
-8. 补测未覆盖项：巴洛交易、凝胶/哥布林耳实际售卖（复验仅验证空库存提示）、其余 NPC 逐一对白、触屏/窗口缩放。
+1. 「下一页」第二张地图与后续章节（当前仅 NEXT CANVAS 预告钩子）。
+2. 更多 Boss 招式/精英怪与装备词条、可切换装备；行囊物品直接点击使用。
+3. 多据点同时受袭、据点间快速传送、全屏地图（M 键）。
+4. 手柄支持；音频主观打磨（区域 BGM/更多音效变体）；真机触屏手感与竖屏细节复测。
+5. 云存档/多设备同步；更多语言。
+6. 真人 30–60 分钟节奏复验与数值微调；后日谈更多支线与彩蛋。

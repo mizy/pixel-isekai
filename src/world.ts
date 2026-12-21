@@ -1,5 +1,6 @@
 // 剑与魔法异世界 · 王都边境「晨星镇」世界生成与静态预渲染
 import { MAP_TILES, TILE, WORLD } from './config';
+import { STRONGHOLDS } from './strongholds';
 import type { Building, Interactable, Lamp, MonsterSpawn, NpcSpawn, Stall, TileKind, WorldProp } from './types';
 
 export const T = {
@@ -582,6 +583,8 @@ export function createWorld(tileset: HTMLImageElement): World {
   for (const s of npcSpawns) ensureOpen(s.tx, s.tz, 1.2);
   for (const m of monsterSpawns) ensureOpen(m.tx, m.tz, 1.4);
   for (const o of objectInteractables) ensureOpen(o.x / TILE, o.y / TILE, 1.5);
+  // 4 处据点墨锚：清空周边树木/断柱/栅栏，保证守卫与玩家都能靠近
+  for (const sh of STRONGHOLDS) ensureOpen(sh.tx, sh.tz, 2.4);
 
   // ---------- 13. 静态世界预渲染 ----------
   const staticCanvas = document.createElement('canvas');

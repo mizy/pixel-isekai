@@ -47,16 +47,153 @@ export interface HudData {
   showKeybar: boolean;
   keybarAlpha: number;
   guide: QuestGuide | null;
+  /** 第三幕：墨 / 已占据点 / 夜潮提示 */
+  ink: number;
+  captured: number;
+  strongholdTotal: number;
+  territoryLine: string;
+  tideLine: string;
+  tideAlert: boolean;
+  strongholdLine: string;
+  /** 是否在触屏模式（底栏 / 提示文案用） */
+  touch?: boolean;
+}
+
+export interface InventorySkillRow {
+  name: string;
+  icon: number;
+  cost: string;
+  desc: string;
+  locked?: boolean;
+  rank: number;
+  maxRank: number;
+  /** 当前可加点（技能点足够、已解锁、未满级） */
+  canUpgrade?: boolean;
 }
 
 export interface InventoryView {
   tab: number;
   items: { name: string; icon: number; count: number; desc: string }[];
-  skills: { name: string; icon: number; cost: string; desc: string; locked?: boolean }[];
+  skills: InventorySkillRow[];
   equips: { slot: string; name: string; icon: number; desc: string; equipped?: boolean }[];
   stats: { label: string; value: string }[];
   readHint: string | null;
+  skillPoints: number;
+  skillSel: number;
+  skillMsg: string | null;
+  touch?: boolean;
 }
+
+export interface TitleMenuItem {
+  label: string;
+  sub?: string;
+  disabled?: boolean;
+}
+
+export interface TitleMenuView {
+  sel: number;
+  items: TitleMenuItem[];
+}
+
+export interface SlotsView {
+  mode: 'new' | 'manage';
+  slots: { summary: string | null }[];
+  sel: number;
+  /** 二次确认：kind=delete 删除；overwrite 覆盖并开始 */
+  confirm: { kind: 'delete' | 'overwrite'; slot: number; sel: number } | null;
+  msg: string;
+  touch: boolean;
+}
+
+export interface AnchorView {
+  name: string;
+  blurb: string;
+  captured: boolean;
+  ink: number;
+  guardsLeft: number;
+  guardTotal: number;
+  cost: number;
+  stability: number;
+  maxStability: number;
+  anchorLevel: number;
+  canUpgrade: boolean;
+  canRepair: boolean;
+  supplyWaitSec: number;
+  rows: { key: string; label: string; cost: string; disabled: boolean }[];
+  msg: string;
+  touch: boolean;
+}
+
+export interface EndingView {
+  level: number;
+  captured: number;
+  totalKills: number;
+  tidesDefended: number;
+  tidesFailed: number;
+  playTime: string;
+  sel: number;
+  touch: boolean;
+}
+
+export interface DungeonHudView {
+  hp: number;
+  maxHp: number;
+  mp: number;
+  maxMp: number;
+  exp: number;
+  expNext: number;
+  level: number;
+  regionName: string;
+  roomName: string;
+  prompt: string | null;
+  showKeybar: boolean;
+  keybarAlpha: number;
+  boss: { name: string; hp: number; maxHp: number; phase: number } | null;
+  touch: boolean;
+}
+
+/** 标题菜单与存档面板的点击热区（game.ts 的点击判定共用同一组常量） */
+export const TITLE_UI = { x: 140, y: 112, w: 200, h: 24, gap: 3 } as const;
+export const SLOTS_UI = {
+  px: 48,
+  py: 22,
+  pw: 384,
+  ph: 226,
+  cardX: 62,
+  cardY0: 56,
+  cardStep: 38,
+  cardW: 356,
+  cardH: 32,
+  mainBtnX: 312,
+  delBtnX: 372,
+  mainBtnW: 56,
+  delBtnW: 40,
+  btnH: 20,
+  btnOffY: 6,
+  footX: [70, 186, 302],
+  footY: 196,
+  footW: 108,
+  footH: 24,
+  confirmW: 264,
+  confirmH: 108,
+  confirmBtnX: 20,
+  confirmBtnW: 108,
+  confirmBtnY: 58,
+  confirmBtnH: 22,
+  confirmBtnGap: 8,
+} as const;
+export const ANCHOR_UI = {
+  px: 100,
+  py: 44,
+  pw: 280,
+  ph: 182,
+  rowX: 116,
+  rowY0: 124,
+  rowStep: 26,
+  rowW: 248,
+  rowH: 22,
+} as const;
+export const ENDING_UI = { btnY: 226, btnH: 24, btnW: 132, btnGap: 14 } as const;
 
 export interface PauseView {
   sel: number;
@@ -185,7 +322,7 @@ export function textWidth(ctx: CanvasRenderingContext2D, str: string, size: numb
 }
 
 // ---------- 进度条 ----------
-function drawBar(
+export function drawBar(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -220,13 +357,49 @@ function drawBar(
   drawText(ctx, label, x + 4, y + Math.max(0, Math.floor((h - 9) / 2) - 1), 8, '#ffffff', 'left', 700);
 }
 
+/** 程序化绘制的「墨」图标（16x16，无独立素材文件） */
+export function drawInkIcon(ctx: CanvasRenderingContext2D, x: number, y: number, scale = 1): void {
+  const s = scale;
+  x = Math.round(x);
+  y = Math.round(y);
+  // 底
+  ctx.fillStyle = '#141628';
+  ctx.fillRect(x, y, 16 * s, 16 * s);
+  ctx.fillStyle = '#2b2f52';
+  ctx.fillRect(x, y, 16 * s, 1 * s);
+  ctx.fillStyle = '#0c0d1a';
+  ctx.fillRect(x, y + 15 * s, 16 * s, 1 * s);
+  // 墨滴（深靛 + 蓝紫高光）
+  ctx.fillStyle = '#1b1f4a';
+  ctx.fillRect(x + 6 * s, y + 2 * s, 4 * s, 3 * s);
+  ctx.fillRect(x + 4 * s, y + 5 * s, 8 * s, 3 * s);
+  ctx.fillRect(x + 3 * s, y + 8 * s, 10 * s, 5 * s);
+  ctx.fillRect(x + 5 * s, y + 13 * s, 6 * s, 1 * s);
+  ctx.fillStyle = '#3b47a0';
+  ctx.fillRect(x + 5 * s, y + 6 * s, 4 * s, 2 * s);
+  ctx.fillRect(x + 4 * s, y + 8 * s, 5 * s, 3 * s);
+  ctx.fillStyle = '#7a6cff';
+  ctx.fillRect(x + 5 * s, y + 6 * s, 2 * s, 2 * s);
+  ctx.fillRect(x + 4 * s, y + 9 * s, 2 * s, 2 * s);
+  ctx.fillStyle = '#dff6ff';
+  ctx.fillRect(x + 5 * s, y + 6 * s, 1 * s, 1 * s);
+  ctx.fillStyle = '#ff7ad9';
+  ctx.fillRect(x + 11 * s, y + 11 * s, 2 * s, 2 * s);
+  ctx.fillRect(x + 2 * s, y + 12 * s, 1 * s, 1 * s);
+}
+
+export function drawItemIcon(ctx: CanvasRenderingContext2D, icons: HTMLImageElement, index: number, x: number, y: number): void {
+  if (index === 100) drawInkIcon(ctx, x, y);
+  else drawIcon(ctx, icons, index, x, y);
+}
+
 // ---------- HUD ----------
 export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time: number): void {
   // 状态面板（左上）
   drawPanel(ctx, a.panel, 6, 6, 162, 60);
-  // 等级牌
+  // 等级牌（等级 = 觉醒度）
   drawInnerBox(ctx, 13, 13, 28, 34, 0.5);
-  drawText(ctx, 'Lv', 27, 15, 8, COLOR.gold, 'center', 700);
+  drawText(ctx, '觉醒', 27, 15, 8, COLOR.gold, 'center', 700);
   drawText(ctx, String(d.level), 27, 27, 15, '#ffffff', 'center', 800);
   // 生命 / 魔力 / 经验
   drawIcon(ctx, a.icons, 0, 46, 11);
@@ -235,6 +408,21 @@ export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, ti
   drawBar(ctx, 64, 26, 96, 10, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`, 10);
   drawIcon(ctx, a.icons, 2, 47, 39);
   drawBar(ctx, 64, 40, 96, 7, d.exp / d.expNext, '#ffe89a', '#d09a3a', `EXP ${d.exp}/${d.expNext}`);
+
+  // 地盘面板（左上，状态面板下方）：已占据点 / 墨 / 下一夜潮 / 稳定度
+  drawPanel(ctx, a.panel, 6, 70, 162, 38);
+  ctx.fillStyle = d.tideAlert ? '#ff6b6b' : '#3b47a0';
+  ctx.fillRect(13, 79, 5, 5);
+  ctx.fillStyle = d.tideAlert ? '#ffd0d0' : '#9fa8ff';
+  ctx.fillRect(14, 80, 2, 2);
+  drawText(ctx, d.territoryLine, 23, 76, 8, COLOR.gold, 'left', 700, false);
+  if (d.tideAlert) {
+    const blink = Math.floor(time * 4) % 2 === 0;
+    ctx.fillStyle = blink ? 'rgba(255,107,107,0.22)' : 'rgba(255,107,107,0.08)';
+    ctx.fillRect(10, 86, 154, 10);
+  }
+  drawText(ctx, d.tideLine, 12, 87, 8, d.tideAlert ? '#ffb3b3' : COLOR.text, 'left', d.tideAlert ? 700 : 500, false);
+  drawText(ctx, d.strongholdLine, 12, 98, 8, COLOR.textDim, 'left', 500, false);
 
   // 小地图（右上）
   drawPanel(ctx, a.panel, 370, 6, 104, 124);
@@ -316,8 +504,10 @@ export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, ti
     ctx.fillRect(0, 250, W, 1);
     drawText(
       ctx,
-      'WASD 移动 · Shift 疾行 · J 挥剑 · K 火球 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
-      8,
+      d.touch
+        ? '摇杆移动 · 挥剑 J · 火球 K · 改写 L · 药水 H · 交互 E · 行囊 B · 暂停 Esc'
+        : 'WASD 移动 · Shift 疾行 · J 斩 K 火 L 改写 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
+      6,
       256,
       8,
       '#e9edff',
@@ -348,10 +538,10 @@ export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, tim
     }
     return;
   }
-  // 安全区：避开左上状态面板、右侧小地图/任务栏、底部交互提示与按键条
+  // 安全区：避开左上状态/地盘面板、右侧小地图/任务栏、底部交互提示与按键条
   const x0 = 18;
   const x1 = W - 122;
-  const y0 = 74;
+  const y0 = 114;
   const y1 = H - 78;
   const ex = Math.max(x0, Math.min(x1, g.sx));
   const ey = Math.max(y0, Math.min(y1, g.sy));
@@ -455,7 +645,7 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
 }
 
 // ---------- 标题界面 ----------
-export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: number, touch = false): void {
+export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: number, touch = false, menu?: TitleMenuView): void {
   // 像素风天空色带
   const bands = ['#080a1c', '#0d1028', '#121535', '#191b42', '#231f4d', '#2f2557', '#3d2b5c', '#4d315e', '#5e3a5e', '#71455c'];
   for (let i = 0; i < bands.length; i++) {
@@ -581,45 +771,45 @@ export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: 
   ctx.fillStyle = blink ? '#fff3b0' : '#f0c75a';
   ctx.fillRect(W / 2 - 178, ty + 16, 4, 4);
   ctx.fillRect(W / 2 + 174, ty + 16, 4, 4);
-  drawText(ctx, "— P I X E L ' S   E N D —", W / 2, 74, 9, COLOR.cyan, 'center', 700);
-  drawText(ctx, '转生到剑与魔法的异世界，却困在一枚像素里', W / 2, 90, 11, '#e7e3f5', 'center', 600);
-  drawText(ctx, '画面右缘 = 未加载区域 · 480×270', W / 2, 106, 8, 'rgba(169,176,204,0.9)', 'center', 500);
+  drawText(ctx, "— P I X E L ' S   E N D —", W / 2, 70, 9, COLOR.cyan, 'center', 700);
+  drawText(ctx, '掉进一幅没画完的画，成了画里的墨', W / 2, 84, 11, '#e7e3f5', 'center', 600);
+  drawText(ctx, '画面右缘 = 未加载区域 · 480×270', W / 2, 99, 8, 'rgba(169,176,204,0.9)', 'center', 500);
 
-  // 菜单按钮
-  const bx = W / 2 - 78;
-  const by = 122;
-  const bw = 156;
-  const bh = 30;
-  drawPanel(ctx, a.panel, bx, by, bw, bh);
-  ctx.strokeStyle = Math.floor(time * 2) % 2 === 0 ? COLOR.gold : '#8a6a3a';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(bx + 3.5, by + 3.5, bw - 7, bh - 7);
-  drawText(ctx, '开始冒险', bx + bw / 2, by + 9, 13, '#fff6d8', 'center', 800);
-  const pulse = 0.65 + 0.35 * Math.sin(time * 4);
-  drawText(
-    ctx,
-    touch ? '点击「挥剑」或屏幕 开始' : '按 Enter / 点击屏幕 开始',
-    W / 2,
-    by + bh + 12,
-    9,
-    `rgba(200,230,255,${pulse.toFixed(2)})`,
-    'center',
-    600
-  );
+  // 菜单（继续游戏 / 新游戏 / 存档管理，或单按钮开始）
+  const items = menu?.items?.length ? menu.items : [{ label: '开始冒险' }];
+  const sel = menu?.sel ?? 0;
+  for (let i = 0; i < items.length && i < 4; i++) {
+    const it = items[i]!;
+    const iy = TITLE_UI.y + i * (TITLE_UI.h + TITLE_UI.gap);
+    const active = sel === i && !it.disabled;
+    drawPanel(ctx, a.panel, TITLE_UI.x, iy, TITLE_UI.w, TITLE_UI.h, it.disabled ? 0.66 : 1);
+    if (active) {
+      ctx.strokeStyle = Math.floor(time * 2) % 2 === 0 ? COLOR.gold : '#8a6a3a';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(TITLE_UI.x + 3.5, iy + 3.5, TITLE_UI.w - 7, TITLE_UI.h - 7);
+      drawText(ctx, '▶', TITLE_UI.x + 10, iy + 7, 9, COLOR.gold, 'left', 700);
+    }
+    if (it.sub) {
+      drawText(ctx, it.label, W / 2, iy + 2, 10, it.disabled ? '#7c84a6' : active ? '#fff6d8' : '#d6d2c2', 'center', active ? 800 : 600);
+      drawText(ctx, it.sub, W / 2, iy + 14, 7, it.disabled ? 'rgba(140,150,185,0.75)' : 'rgba(200,210,240,0.85)', 'center', 500, false);
+    } else {
+      drawText(ctx, it.label, W / 2, iy + 6, 12, it.disabled ? '#7c84a6' : active ? '#fff6d8' : '#d6d2c2', 'center', active ? 800 : 600);
+    }
+  }
 
   // 操作说明条
-  drawPanel(ctx, a.panel, 74, 198, 280, 44, 0.94);
+  drawPanel(ctx, a.panel, 46, 198, 336, 44, 0.94);
   if (touch) {
-    drawText(ctx, '左下摇杆移动 · 推到底疾行', 214, 206, 9, COLOR.text, 'center', 600);
-    drawText(ctx, '右下按键：挥剑 火球 交互 药水 行囊 暂停', 214, 221, 9, COLOR.textDim, 'center', 600);
+    drawText(ctx, '左下摇杆移动（推到底疾行）· 右下按键战斗/交互/改写', 214, 205, 8, COLOR.text, 'center', 600);
+    drawText(ctx, '摇杆上下选择 · 挥剑确认 · 点击菜单与存档项', 214, 220, 8, COLOR.textDim, 'center', 600);
   } else {
-    drawText(ctx, 'WASD / 方向键 移动    Shift 疾行', 214, 206, 9, COLOR.text, 'center', 600);
-    drawText(ctx, 'J 挥剑  K 火球  H 药水  E 交互  B 行囊  Esc 暂停', 214, 221, 9, COLOR.textDim, 'center', 600);
+    drawText(ctx, 'WASD 移动 Shift 疾行 · J 斩 K 火球 L 改写 H 药水 E 交互', 214, 205, 8, COLOR.text, 'center', 600);
+    drawText(ctx, '↑↓ / W S 选择 · Enter 确认 · 点击可选 · B 行囊 Esc 暂停', 214, 220, 8, COLOR.textDim, 'center', 600);
   }
 
   // 右上角徽标 / 底部版本
-  drawText(ctx, '原创程序化像素 · Canvas 2D', 8, 254, 8, 'rgba(190,200,230,0.7)', 'left', 500);
-  drawText(ctx, `${VERSION} · 王都边境篇`, W - 42, 254, 8, 'rgba(190,200,230,0.7)', 'right', 500);
+  drawText(ctx, '原创程序化像素 · Canvas 2D · WebAudio', 8, 254, 8, 'rgba(190,200,230,0.7)', 'left', 500);
+  drawText(ctx, `${VERSION} · 第一页`, W - 46, 254, 8, 'rgba(190,200,230,0.7)', 'right', 500);
   // 萤火
   for (let i = 0; i < 26; i++) {
     const fx = (Math.sin(i * 17.3 + time * (0.3 + (i % 4) * 0.1)) * 0.5 + 0.5) * (W - 48);
@@ -688,7 +878,20 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
   const pw = 364;
   const ph = 230;
   drawPanel(ctx, a.panel, px, py, pw, ph);
-  drawText(ctx, '冒险者行囊', W / 2, py + 12, 14, COLOR.gold, 'center', 800);
+  drawText(ctx, '冒险者行囊', W / 2, py + 11, 14, COLOR.gold, 'center', 800);
+  // 技能点徽标（右上）
+  const spPulse = view.skillPoints > 0 ? 0.75 + 0.25 * Math.sin(time * 5) : 1;
+  drawText(
+    ctx,
+    `技能点 ×${view.skillPoints}`,
+    px + pw - 22,
+    py + 15,
+    9,
+    view.skillPoints > 0 ? `rgba(255,232,154,${spPulse.toFixed(2)})` : COLOR.textDim,
+    'right',
+    700,
+    false
+  );
   // 页签
   const tabs = ['1 背包', '2 技能', '3 装备'];
   for (let i = 0; i < 3; i++) {
@@ -708,34 +911,57 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
   const cx = px + 20;
   const cy = py + 62;
   if (view.tab === 0) {
-    // 背包：两列物品，只显示已拥有的物品（x0 材料不再占格）
+    // 背包：两列物品（最多 8 项），只显示已拥有的物品（x0 材料不再占格）
     if (view.items.length === 0) {
       drawText(ctx, '行囊里空空如也——去镇外收集素材吧。', W / 2, cy + 52, 9, COLOR.textDim, 'center', 500);
     }
-    view.items.forEach((it, i) => {
+    view.items.slice(0, 8).forEach((it, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const ix = cx + col * 166;
-      const iy = cy + row * 36;
-      drawInnerBox(ctx, ix, iy, 158, 32, 0.55);
-      drawIcon(ctx, a.icons, it.icon, ix + 6, iy + 8);
-      drawText(ctx, it.name, ix + 28, iy + 5, 10, COLOR.text, 'left', 700);
-      drawText(ctx, `×${it.count}`, ix + 152, iy + 5, 9, COLOR.gold, 'right', 700);
-      drawText(ctx, it.desc, ix + 28, iy + 18, 8, COLOR.textDim, 'left', 500, false);
+      const iy = cy + row * 32;
+      drawInnerBox(ctx, ix, iy, 158, 29, 0.55);
+      drawItemIcon(ctx, a.icons, it.icon, ix + 6, iy + 6);
+      drawText(ctx, it.name, ix + 28, iy + 4, 10, COLOR.text, 'left', 700);
+      drawText(ctx, `×${it.count}`, ix + 152, iy + 4, 9, COLOR.gold, 'right', 700);
+      drawText(ctx, it.desc, ix + 28, iy + 17, 7, COLOR.textDim, 'left', 500, false);
     });
     if (view.readHint) {
-      drawInnerBox(ctx, cx, 204, 324, 16, 0.5);
-      drawText(ctx, view.readHint, cx + 8, 208, 8, COLOR.cyan, 'left', 600, false);
+      drawInnerBox(ctx, cx, 211, 324, 16, 0.5);
+      drawText(ctx, view.readHint, cx + 8, 215, 8, COLOR.cyan, 'left', 600, false);
     }
   } else if (view.tab === 1) {
-    view.skills.forEach((sk, i) => {
-      const iy = cy + i * 34;
-      drawInnerBox(ctx, cx, iy, 324, 30, sk.locked ? 0.32 : 0.55);
-      drawIcon(ctx, a.icons, sk.icon, cx + 8, iy + 7);
-      drawText(ctx, sk.name, cx + 32, iy + 3, 10, sk.locked ? COLOR.textDim : COLOR.cyan, 'left', 700);
-      drawText(ctx, sk.cost, cx + 316, iy + 4, 8, sk.locked ? COLOR.textDim : COLOR.gold, 'right', 700);
-      drawText(ctx, sk.desc, cx + 32, iy + 16, 8, COLOR.textDim, 'left', 500, false);
+    // 技能页：5 个技能；W/S 或点击行选择；Enter / 点击行 加点
+    const baseY = cy - 3;
+    view.skills.slice(0, 5).forEach((sk, i) => {
+      const iy = baseY + i * 27;
+      const selected = view.skillSel === i;
+      drawInnerBox(ctx, cx, iy, 324, 25, sk.locked ? 0.32 : selected ? 0.72 : 0.5);
+      if (selected) {
+        ctx.strokeStyle = Math.floor(time * 3) % 2 === 0 ? COLOR.gold : '#b8903f';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx + 0.5, iy + 0.5, 323, 24);
+        drawText(ctx, '▶', cx + 1, iy + 5, 7, COLOR.gold, 'left', 700, false);
+      }
+      drawIcon(ctx, a.icons, sk.icon, cx + 12, iy + 4);
+      drawText(ctx, sk.name, cx + 34, iy + 1, 10, sk.locked ? COLOR.textDim : selected ? '#fff6d8' : COLOR.cyan, 'left', 700);
+      // 等级点（3 格）
+      const nameW = textWidth(ctx, sk.name, 10, 700);
+      for (let r = 0; r < sk.maxRank; r++) {
+        const pxr = cx + 40 + nameW + r * 9;
+        ctx.fillStyle = r < sk.rank ? COLOR.gold : 'rgba(80,88,130,0.9)';
+        ctx.fillRect(pxr, iy + 6, 6, 6);
+        ctx.fillStyle = r < sk.rank ? '#fff6c0' : 'rgba(30,34,60,0.9)';
+        ctx.fillRect(pxr, iy + 6, 6, 1);
+      }
+      drawText(ctx, sk.cost, cx + 316, iy + 2, 8, sk.locked ? COLOR.textDim : COLOR.gold, 'right', 700);
+      drawText(ctx, sk.desc, cx + 34, iy + 13, 8, sk.locked ? 'rgba(140,150,180,0.9)' : COLOR.textDim, 'left', 500, false);
+      if (selected && sk.canUpgrade) {
+        drawText(ctx, 'Enter 加点', cx + 316, iy + 13, 8, '#ffe89a', 'right', 700, false);
+      }
     });
+    const hintMsg = view.skillMsg || (view.skillPoints > 0 ? '选择技能按 Enter / 点击技能行 加点（技能点 ×升级与首次落墨获得）' : '技能点：提升觉醒度（升级）或首次落墨定稿获得');
+    drawText(ctx, hintMsg, W / 2, 216, 8, view.skillMsg ? '#fff2b0' : COLOR.textDim, 'center', 600, false);
   } else {
     view.equips.forEach((eq, i) => {
       const iy = cy + i * 27;
@@ -755,8 +981,15 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
       drawText(ctx, st.value, sx, sy + 14, 10, COLOR.text, 'left', 700, false);
     });
   }
-  drawText(ctx, 'Q / E 或 1 2 3 切换页签 · B / Esc 关闭 · H 使用回复药水', W / 2, py + ph - 12, 8, COLOR.textDim, 'center', 500);
-  void time;
+  const bottomHint =
+    view.tab === 1
+      ? view.touch
+        ? '点击技能行 / 摇杆上下选择 · 挥剑加点 · 交互切页 · 行囊关闭'
+        : 'W / S 或 ↑↓ 选技能 · Enter 加点 · Q / E 切页 · B / Esc 关闭'
+      : view.touch
+        ? '点击页签切换 · 交互切页 · 挥剑读卷轴 · 行囊 / 暂停关闭 · 药水=喝药'
+        : 'Q / E 或 1 2 3 切换页签 · B / Esc 关闭 · H 使用回复药水';
+  drawText(ctx, bottomHint, W / 2, py + ph - 12, 8, COLOR.textDim, 'center', 500);
 }
 
 // ---------- 暂停菜单 ----------
@@ -806,7 +1039,7 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
     const cy0 = H / 2 - ch / 2;
     drawPanel(ctx, a.panel, cx0, cy0, cw, ch);
     drawText(ctx, '返回标题？', W / 2, cy0 + 10, 13, COLOR.gold, 'center', 800);
-    drawText(ctx, '本轮进度（任务、背包、等级）将被放弃。', W / 2, cy0 + 32, 8, '#e7e3f5', 'center', 500);
+    drawText(ctx, '当前进度已自动保存，可从标题「继续游戏」。', W / 2, cy0 + 32, 8, '#e7e3f5', 'center', 500);
     const cops = ['取消', '确认返回'];
     for (let i = 0; i < 2; i++) {
       const oy = cy0 + 48 + i * 26;
@@ -824,41 +1057,54 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
 }
 
 export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch = false): void {
-  ctx.fillStyle = 'rgba(5,7,18,0.8)';
+  ctx.fillStyle = 'rgba(5,7,18,0.84)';
   ctx.fillRect(0, 0, W, H);
-  const px = 84;
-  const py = 38;
-  const pw = 312;
-  const ph = 190;
+  const px = 56;
+  const py = 24;
+  const pw = 368;
+  const ph = 222;
   drawPanel(ctx, a.panel, px, py, pw, ph);
-  drawText(ctx, '操作说明', W / 2, py + 10, 14, COLOR.gold, 'center', 800);
+  drawText(ctx, '操作说明', W / 2, py + 9, 14, COLOR.gold, 'center', 800);
   const rows: [string, string][] = touch
     ? [
         ['左下摇杆', '移动；推到底疾行（旅人靴再 +10%）'],
-        ['挥剑', '攻击前方魔物；行囊中可阅读旧卷轴'],
-        ['火球', '火球术（消耗 4 魔力）'],
-        ['交互', '交谈、调查、采集、推进对话；行商处交易'],
-        ['药水', '饮用回复药水（+40 生命）'],
-        ['行囊', '打开 / 关闭行囊'],
-        ['暂停', '暂停菜单（音效开关 / 返回标题确认）'],
-        ['摇杆左右', '行囊 / 交易界面切换页签'],
+        ['挥剑', '攻击前方；技能页加点；行囊中读旧卷轴'],
+        ['火球', '火球术（4 魔力）；交易面板卖出凝胶'],
+        ['改写', '像素改写（6 魔力）：屏障 + 定身周围小怪'],
+        ['交互', '交谈、调查、采集、落墨定稿、推进对话'],
+        ['药水', '回复药水（+40 生命）；交易面板卖哥布林耳'],
+        ['行囊', '打开 / 关闭行囊（背包 / 技能 / 装备）'],
+        ['暂停', '暂停菜单（操作说明 / 音效 / 返回标题）'],
+        ['摇杆上下', '技能页选技能；标题 / 存档 / 锚点面板选项'],
+        ['点击画布', '菜单、存档槽位、对话、交易、锚点均可点击'],
       ]
     : [
-        ['WASD / 方向键', '在晨星镇与野外移动'],
+        ['WASD / 方向键', '在晨星镇、野外与地牢内部移动'],
         ['Shift', '疾行（旅人靴再 +10%）'],
-        ['J', '挥剑攻击前方魔物'],
-        ['K', '火球术（消耗 4 魔力）'],
-        ['E / 空格', '交谈、调查、采集、推进对话；行商处打开交易'],
+        ['J / K', '挥剑攻击 / 火球术（消耗 4 魔力）'],
+        ['L', '像素改写（6 魔力）：像素屏障 + 定身周围小怪'],
+        ['E / 空格', '交谈、调查、采集、落墨、进地牢、推进对话'],
         ['H', '饮用回复药水（+40 生命）'],
-        ['B / Tab', '打开行囊（R 可阅读旧卷轴）'],
-        ['Esc / P', '暂停菜单（音效开关 / 返回标题确认）'],
+        ['B / Tab', '行囊（Q/E 或 1/2/3 切页；技能页 W/S 选、Enter 加点）'],
+        ['R', '行囊背包页：阅读旧卷轴（第 0 笔的线索）'],
+        ['1 2 3 4', '行商交易：买药水 / 卖凝胶 / 卖耳朵 / 卖月光草'],
+        ['Esc / P', '暂停（操作说明 / 音效 / 返回标题，进度自动保存）'],
       ];
   rows.forEach(([k, v], i) => {
-    const y = py + 34 + i * 14;
-    drawText(ctx, k, px + 20, y, 9, COLOR.cyan, 'left', 700);
-    drawText(ctx, v, px + 122, y, 9, COLOR.text, 'left', 500);
+    const y = py + 30 + i * 14;
+    drawText(ctx, k, px + 16, y, 8, COLOR.cyan, 'left', 700);
+    drawText(ctx, v, px + 112, y, 8, COLOR.text, 'left', 500);
   });
-  drawText(ctx, touch ? '按「交互」或「暂停」返回' : '按 Esc / Enter 返回', W / 2, py + ph - 18, 8, COLOR.textDim, 'center', 500);
+  drawText(
+    ctx,
+    touch ? '点击「交互」或「暂停」返回 · L 改写由右下「改写」键触发' : '按 Esc / Enter 返回 · 标题、存档与锚点面板均支持鼠标点击',
+    W / 2,
+    py + ph - 18,
+    8,
+    COLOR.textDim,
+    'center',
+    500
+  );
 }
 
 // ---------- 行商交易面板 ----------

@@ -1,5 +1,5 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
-export type TouchButtonId = 'attack' | 'cast' | 'interact' | 'potion' | 'bag' | 'pause';
+export type TouchButtonId = 'attack' | 'cast' | 'rewrite' | 'interact' | 'potion' | 'bag' | 'pause';
 
 export interface TouchHandlers {
   onDown(id: TouchButtonId): void;
@@ -12,6 +12,7 @@ const BUTTONS: { id: TouchButtonId; label: string; cls: string }[] = [
   { id: 'pause', label: '暂停', cls: 'mini pause' },
   { id: 'attack', label: '挥剑', cls: 'a' },
   { id: 'cast', label: '火球', cls: 'k' },
+  { id: 'rewrite', label: '改写', cls: 'l' },
   { id: 'interact', label: '交互', cls: 'e' },
   { id: 'potion', label: '药水', cls: 'h' },
 ];

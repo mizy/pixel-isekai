@@ -72,6 +72,13 @@ let last = performance.now();
 let acc = 0;
 const STEP = 1 / 60;
 
+// 切后台 / 关闭页面时立即自动存档（离线期间不结算夜潮，也不会受到惩罚）
+window.addEventListener('pagehide', () => game?.saveNow());
+window.addEventListener('beforeunload', () => game?.saveNow());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') game?.saveNow();
+});
+
 function frame(now: number): void {
   if (!game) return;
   const elapsed = Math.min(0.1, (now - last) / 1000);
