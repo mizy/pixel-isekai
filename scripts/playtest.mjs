@@ -555,6 +555,21 @@ try {
   check('3 kills → stage 4 + 委托尾款 +20 金币 +10 墨', s.quest.stage === 4 && s.quest.kills >= 3 && s.items.ink >= 10 && s.items.coin >= 20, { stage: s.quest.stage, kills: s.quest.kills, ink: s.items.ink, coin: s.items.coin });
   await step('after-grind');
 
+  // ================= v1.5：掉落以素材为主，少数怪才直接掉金币 =================
+  const dropRates = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return {
+      slime: g.debugDropRates('slime', 'normal', false),
+      goblin: g.debugDropRates('goblin', 'normal', false),
+      guard: g.debugDropRates('goblin', 'guard', false),
+      elite: g.debugDropRates('goblin', 'normal', true),
+      eraser: g.debugDropRates('eraser', 'tide', false),
+    };
+  });
+  check('drops: normal monsters mostly drop materials, rarely coins', dropRates.slime.avgMaterials > 0.9 && dropRates.slime.coinRate < 0.2 && dropRates.goblin.avgMaterials > 0.9 && dropRates.goblin.coinRate < 0.25, dropRates);
+  check('drops: guards/elites add materials & coin chance; erasers drop no coins', dropRates.guard.avgMaterials > dropRates.goblin.avgMaterials && dropRates.elite.coinRate > dropRates.goblin.coinRate && dropRates.elite.avgMaterials >= 2 && dropRates.eraser.avgMaterials === 0 && dropRates.eraser.coinRate === 0, dropRates);
+  await step('drop-rates');
+
   await warps(318, 158.6);
   await sleep(250);
   await press('e', 420);

@@ -346,3 +346,15 @@
   - `pnpm build`：通过（vite 6.4.6，19 modules，dist JS ≈ 285.65 kB / gzip 101.10 kB）。
   - `node scripts/playtest.mjs http://localhost:5184`：**151/151 检查通过**，exit 0，`consoleErrors=[]`、`pageErrors=[]`，70 张截图；新增 v1.4 检查：4 只精英怪、靠近自动发现 + 雾格、营地回血与一次性金币、宝箱一次奖励且不重复、墨锚传送子页与回镇落点；自动存档 / 导出 / v1 旧档导入 / 终章存档断言同步 v4 字段。报告 `.verify/v12-playtest-report.json`。
   - `pnpm run lint`：未配置（N/A）。
+
+## 2026-12-22 · v1.5 怪物掉落改为素材为主（金币改为少数掉落 + 素材售卖）
+
+- **掉落表集中**：新增 `src/drops.ts`（`rollMonsterDrops` 纯函数 + 传入 rng，便于试玩脚本固定种子统计）；`game.ts#killMonster` 不再每只怪固定掉金币，改为按表生成掉落物并散落到四周。
+- **普通怪**：史莱姆 90% 凝胶 ×1、35% 再掉 ×1、12% 月光草、8% 直接掉 2–4 金币；哥布林 90% 耳朵 ×1、30% 再掉 ×1、10% 月光草、12% 直接掉 3–6 金币。
+- **守卫 / 精英**：据点守卫额外必掉 1 份素材、20% 附带 2–5 金币；精英必掉 2–3 份素材、35% 掉 6–10 金币、25% 月光草。夜潮擦除团只掉墨不掉金币；Boss 奖励不变。
+- **素材换钱**：凝胶 +4 / 耳朵 +6 / 月光草 +5 继续在行商巴洛与莉莉处出售；清剿尾款、据点产出、发现点与 Boss 仍是主要金币来源。
+- **验证（2026-12-22 21:03 CST 实跑）**：
+  - `pnpm typecheck`：通过（tsc --noEmit，0 error）。
+  - `pnpm build`：通过（vite 6.4.6，20 modules，dist JS ≈ 286.24 kB / gzip 101.48 kB）。
+  - `node scripts/playtest.mjs http://localhost:5184`：**153/153 检查通过**，exit 0，`consoleErrors=[]`、`pageErrors=[]`，70 张截图；新增 `debugDropRates` 固定种子统计：普通怪素材 >0.9 份/只、金币率 <20%，守卫/精英素材与金币率更高，擦除团 0 金币。
+- **文档**：`README.md`（怪物掉落与行商经济）、`game-spec.md`、`world-bible.md`、`index.html`、`package.json` / `src/config.ts` → v1.5.0。

@@ -69,6 +69,7 @@ import type {
   TitleMenuView,
 } from './ui';
 import { drawAnchorPanel, drawDungeonDeadOverlay, drawDungeonHud, drawEndingScreen, drawSlotsPanel } from './ui-extra';
+import { rollMonsterDrops } from './drops';
 import { EXPLORE_CELL_TILES, EXPLORE_GRID, PLACES } from './places';
 import { POIS, POI_BY_ID, POI_TOTAL, type PoiDef, type PoiSave } from './pois';
 import { createWorld, drawPoiSprite, T, type World } from './world';
@@ -2936,15 +2937,13 @@ export class Game {
     this.gainExp(m.exp);
     this.addInk(m.inkDrop ?? (m.kind === 'slime' ? 1 : 2), m.x, m.y);
 
-    // 掉落（金币 / 素材 / 地牢药水）
-    const coinAmt = m.kind === 'slime' ? 2 + Math.floor(this.rng() * 4) : 4 + Math.floor(this.rng() * 5);
-    this.pickups.push({ x: m.x - 6, y: m.y, kind: 'coin', amount: coinAmt, life: 40, bob: this.rng() * 6 });
-    if (m.kind === 'slime') {
-      if (this.rng() < 0.75) this.pickups.push({ x: m.x + 7, y: m.y, kind: 'gel', amount: 1, life: 40, bob: this.rng() * 6 });
-      if (this.rng() < 0.16) this.pickups.push({ x: m.x, y: m.y + 6, kind: 'herb', amount: 1, life: 40, bob: this.rng() * 6 });
-    } else if (m.kind === 'goblin') {
-      if (this.rng() < 0.85) this.pickups.push({ x: m.x + 7, y: m.y, kind: 'ear', amount: 1, life: 40, bob: this.rng() * 6 });
-    }
+    // 掉落（v1.5）：以素材为主，少数怪才直接掉金币；素材可在行商处卖出换金币
+    const drops = rollMonsterDrops({ kind: m.kind, role, elite: m.elite === true }, this.rng);
+    const dropOffsets: [number, number][] = [[7, 0], [-7, 4], [0, -6], [0, 6]];
+    drops.forEach((d, i) => {
+      const [dx, dy] = dropOffsets[i % dropOffsets.length]!;
+      this.pickups.push({ x: m.x + dx, y: m.y + dy, kind: d.kind, amount: d.amount, life: 40, bob: this.rng() * 6 });
+    });
     if (inDungeon && this.rng() < 0.34) {
       this.items.potion++;
       this.addToast('拾得 回复药水 ×1', '#9af0a0');
@@ -5964,6 +5963,25 @@ export class Game {
   debugStart(): void {
     if (this.mode === 'title') this.startRun();
   }
+  /** 试玩脚本用：用固定种子统计掉落率（不改变当前游戏 rng） */
+  debugDropRates(kind: MonsterKind, role: MonsterRole = 'normal', elite = false, n = 400): { avgMaterials: number; coinRate: number; avgCoins: number } {
+    const rng = mulberry32(4242);
+    let materials = 0;
+    let coinDrops = 0;
+    let coins = 0;
+    for (let i = 0; i < n; i++) {
+      for (const d of rollMonsterDrops({ kind, role, elite }, rng)) {
+        if (d.kind === 'coin') {
+          coinDrops++;
+          coins += d.amount;
+        } else if (d.kind === 'gel' || d.kind === 'ear') {
+          materials += d.amount;
+        }
+      }
+    }
+    return { avgMaterials: materials / n, coinRate: coinDrops / n, avgCoins: coins / n };
+  }
+
   debugWarp(tx: number, tz: number): void {
     this.player.x = tx * TILE + 8;
     this.player.y = tz * TILE + 8;
