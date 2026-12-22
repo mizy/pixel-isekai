@@ -1,12 +1,14 @@
 # 素材清单（asset-manifest）
 
 > **来源分三类（2026-12-21 高清升级）**：
-> 1. **AI 生成角色美术**：9 位主角/重要 NPC 的 **3× 精灵表（72×96/帧，1152×384）**、**512×512 高清对话头像**与主角 **404×1024 全身立绘**由 **豆包网页版 · Seedream 5.0 Flash**（`pnpm doubao:image --new-chat`）生成，再经仓库内 `scripts/ai-art/build.mjs` 从 2048 原图重新采样：HSV 色键、去溢色/去噪、网格校验、面积均值缩放、≤32 色量化后落盘至 `public/assets/ai/`（详见 §0-HD 与 §0）。配置/提示词见 `scripts/ai-art/characters.json`，成品清单见 `scripts/ai-art/manifest.json`，流程说明见 `scripts/ai-art/README.md`。**AI disclosure：这部分角色图由 AI 生成**（非手绘、非程序化）；原始 2048px 生成图体积大，只留在 `.verify/ai-art/raw/`（`.gitignore`）不入库。
+> 1. **AI 生成角色美术**：9 位角色 + 现代装主角 hero-civil（共 10 张）的 **3× 精灵表（72×96/帧，1152×384）**、**512×512 高清对话头像**与主角 **404×1024 全身立绘**由 **豆包网页版 · Seedream 5.0 Flash**（`pnpm doubao:image --new-chat`）生成，再经仓库内 `scripts/ai-art/build.mjs` 从 2048 原图重新采样：HSV 色键、去溢色/去噪、网格校验、面积均值缩放、≤32 色量化后落盘至 `public/assets/ai/`（详见 §0-HD 与 §0）。配置/提示词见 `scripts/ai-art/characters.json`，成品清单见 `scripts/ai-art/manifest.json`，流程说明见 `scripts/ai-art/README.md`。**AI disclosure：这部分角色图由 AI 生成**（非手绘、非程序化）；原始 2048px 生成图体积大，只留在 `.verify/ai-art/raw/`（`.gitignore`）不入库。
 > 2. **AI 生成环境美术（2026-12-21，高清 3×）**：24 格 **48×48** 地形 tileset（384×192）、11 栋建筑（冒险者公会/铁匠铺/醉月鹿酒馆/星辉魔法塔/6 民居/腐朽地牢入口）、4 个集市摊位、12 类场景道具与 **1440×810** 标题全景（HD 建筑/道具为逻辑尺寸 ×3），由 **豆包网页版 · Seedream 5.0 Flash** 生成宏观概念稿/标题全景/地形表/材质表/部件表共 11 张源图，再由 `scripts/ai-art/env-build.mjs` 按 `scripts/ai-art/env-kit.json` 配方拼装（镜像无缝、HSV 色键、裁切缩放、调色板量化、部件合成）落盘至 `public/assets/ai/env/`。提示词与来源见 `scripts/ai-art/env.json`、`scripts/ai-art/env-manifest.json`，流程见 `scripts/ai-art/README.md`。**AI disclosure：这部分环境美术由 AI 生成并拼装**；原始图只留 `.verify/ai-env/raw/`（`.gitignore`）不入库。详见 §0B。
-> 3. **程序化原创美术**：9-slice 面板、图标、地块（16×16 回退）、旧 40×40 头像底表（仅小图标/缺图回退）、`portraits-hd/scene-12/13.png`（512 旧卷轴/世界边缘徽记）、史莱姆/哥布林精灵表（24×32 帧，3× 最近邻放大）、建筑/世界/标题背景（AI 缺图回退）、现代序章、地牢内部、擦除团/哥布林王、运行时特效与音频，仍由 `scripts/generate-assets.mjs` 与源码内 Canvas/WebAudio 程序化绘制/合成（无外部素材、无新增依赖）。
+> 3. **程序化原创美术**：9-slice 面板、图标、地块（16×16 回退）、旧 40×40 头像底表（仅小图标/缺图回退）、`portraits-hd/scene-12/13.png`（512 旧卷轴/世界边缘徽记）、史莱姆/哥布林精灵表（24×32 帧，3× 最近邻放大）、建筑/世界/标题背景（AI 缺图回退）、现代序章回退（key art 缺图回退）、地牢内部、擦除团/哥布林王、运行时特效与音频，仍由 `scripts/generate-assets.mjs` 与源码内 Canvas/WebAudio 程序化绘制/合成（无外部素材、无新增依赖）。
 >
 > 许可证随项目：可自由用于本项目及后续修改（Original / Project-owned；AI 生成部分按所用服务条款，项目不声称排他版权）。
 > 重新生成：`pnpm assets` 重画程序化素材（确定性，无网络）；`pnpm ai-art:build` 重切 AI 角色成品（读取 `.verify/ai-art/raw/`）；`pnpm ai-env:build` 重切/拼装 AI 环境成品（读取 `.verify/ai-env/raw/`）；`pnpm ai-art:generate` / `pnpm ai-env:generate` 串行重新生图（需 CAH 豆包链路）。**`pnpm assets` 不触碰 `public/assets/ai/`，不会冲掉 AI 角色/环境成品。**
+
+> **v1.2 新增（2026-12-22）**：第一幕现代幕 `public/assets/ai/modern/{keyart,phone,canvas,window}.png`（豆包 Seedream 5.0 Flash）与现代装主角 `sprites/hero-civil.png` / `portraits-hd/hero-civil.png`；原始图 `.verify/ai-modern/`、`.verify/ai-art/raw/hero-civil-*`，配置 `scripts/ai-art/modern.json`、`characters.json`（`hero-civil`），清单 `scripts/ai-art/modern-manifest.json`、`manifest.json`。详见文末 **§0-V12**。
 
 ## 0-HD. 高清渲染 / 资产 / 字体升级（2026-12-21 晚，当前生效口径）
 
@@ -196,3 +198,23 @@
 - **UI**（`src/ui.ts`、`src/ui-extra.ts`）：程序化墨滴道具图标、觉醒牌、HUD 地盘面板（3 行红色夜潮警）、标题二级菜单、行囊技能页（等级点/技能点/选择框/可加点提示）、存档槽位面板与确认框、墨锚面板、地牢 HUD（区域/房间、Boss 血条与 66%/33% 阶段刻度）、通关画面定稿小景/统计/制作名单/按钮。
 - **触屏**（`src/touch.ts`、`src/style.css`）：仅新增 CSS 圆形按钮「改写」（第 7 键），无美术文件。
 - **v1.0 验证产物**（`.shots/` 与 `.verify/` 均在 `.gitignore`）：`.shots/v1-01..51-*.png`、`.shots/playtest-v1-report.json`、`.shots/v1-touch-title.png`、`.shots/v1-touch-play.png`、`.verify/exported-save-slot1.json`、`.verify/playtest-run.log`。v0.3 的 `02-title.png` 等历史截图与 `playtest-report.json` 保留作对照（新脚本输出改为 `v1-*` 前缀与 `playtest-v1-report.json`）。
+
+
+## 0-V12. v1.2 新增素材（2026-12-22 · 现代幕 key art / 特写 / hero-civil）
+
+> **AI disclosure**：本节 `modern/*`、`sprites/hero-civil.png`、`portraits-hd/hero-civil.png` 均由**豆包网页版 · Seedream 5.0 Flash**（`pnpm doubao:image --new-chat`）生成，再经仓库脚本后处理（裁切/缩放/色键/量化）；提示词、来源与原始路径见 `scripts/ai-art/modern.json`、`scripts/ai-art/modern-manifest.json`、`scripts/ai-art/characters.json`（`hero-civil`）与 `scripts/ai-art/manifest.json`。原始大图（2848×1600 keyart、2048×2048 hero-civil 表/表情）只放 `.verify/ai-modern/` 与 `.verify/ai-art/raw/`（`.gitignore`），**不入库**。**`pnpm assets` 不写 `public/assets/ai/`，不会冲掉本节与旧 AI 成品。**
+
+| 文件 | 来源/生成 | 尺寸 / 规格 | sha256（前 16 位） | 说明 |
+|---|---|---|---|---|
+| `public/assets/ai/modern/keyart.png` | 豆包 Seedream 5.0 Flash（`.verify/ai-modern/raw-keyart.png` 2848×1600 → `modern-build.mjs` 缩到 1920×1080） | 1920×1080 PNG | `5005c2200e9e5448` | 第一幕《没画完的稿》高清出租画室：暖灯 vs 冷蓝雨夜、显示器里未完成像素画（晨星镇/星辉塔/蓝斗篷小人）、数位板/速写本/咖啡罐/泡面/缴费单/便签/亮屏手机、椅背灰橙冲锋衣；无文字/水印/logo |
+| `public/assets/ai/modern/phone.png` | 由 keyart 裁切（原始图 `{x:220,y:1030,w:380,h:380}`） | 512×512 PNG | `19f65da1c6708e72` | 床头手机消息特写（对话时右上 166×140 框显示） |
+| `public/assets/ai/modern/canvas.png` | 由 keyart 裁切（`{x:1980,y:250,w:840,h:880}`） | 611×640 PNG | `4fc1ecc6093b675c` | 屏幕里没画完的像素画（晨星镇/星辉塔/蓝斗篷小人）特写 |
+| `public/assets/ai/modern/window.png` | 由 keyart 裁切（`{x:120,y:0,w:1260,h:900}`） | 896×640 PNG | `e4b18e52db85c2c8` | 窗外雨夜城市与室内暖灯对比 |
+| `public/assets/ai/sprites/hero-civil.png` | 豆包 4×4 行走表 `.verify/ai-art/raw/hero-civil-walk.png` → `scripts/ai-art/build.mjs --only hero-civil`（HSV 绿底色键/校验/≤32 色量化，面积均值缩到 72×96/帧） | **1152×384**（16 列×4 行，72×96/帧，脚底基线 y=84） | `febc9e8688ae8b9b` | 现代装主角：灰橙拼色冲锋衣 + 深色卫衣 + 牛仔裤 + 灰白运动鞋；深蓝短发、**无发带、无剑** |
+| `public/assets/ai/portraits-hd/hero-civil.png` | 豆包 4×2 表情表 `.verify/ai-art/raw/hero-civil-faces.png` → `build.mjs --only hero-civil`（pick=1 smile，完整头肩入 512 方图，≤32 色） | **512×512** 透明 PNG | `564a509ab95954de` | 现代装主角高清对话头像（`PORTRAIT_ID_BY_INDEX[16]='hero-civil'`） |
+
+- 提示词（keyart 全文见 `scripts/ai-art/modern.json`）：精致二次元厚涂插画，16:9 横幅，现代都市深夜出租画室/卧室一角，暖黄台灯 vs 冷蓝雨夜城市；右侧木书桌亮屏显示器里是未画完的像素画（晨星镇红蓝屋顶/星辉塔/蓝斗篷小人）；数位板/数位笔/速写本/咖啡罐/泡面/缴费单/便签；左侧床头柜亮屏手机（聊天气泡）；大窗雨雾楼群与零星灯火；椅背灰橙拼色现代冲锋衣 + 灰色卫衣/牛仔裤；无人物正脸、无文字/水印/logo、安静疲惫又有一点温暖。
+- 提示词（hero-civil）：`16-bit pixel art RPG character sprite sheet … Same single character in every cell: a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, unarmed empty hands … Solid flat chroma green background (#00FF00) …`（表情表为 4×2 8 格；完整文本见 `scripts/ai-art/generate.mjs` 日志与 `characters.json`）。
+- 生成/后处理命令：`pnpm ai-modern:generate`（仅 keyart；额度耗尽会报错停止、不自动走付费 CodeBuddy）→ `pnpm ai-modern:build`；`node scripts/ai-art/generate.mjs --only hero-civil --asset walk|faces` → `pnpm ai-art:build -- --only hero-civil`。额度记录：2026-12-21 23:58 CST 仍提示当日免费额度用完；00:00 后恢复，keyart + hero-civil 两套表均成功生成，**未使用 CodeBuddy 兜底**。
+- 运行时：`src/assets.ts` 加载 `modern.{keyart,phone,canvas,window}`（缺失→程序化出租屋回退）、`heroCivil`（`ai/sprites/hero-civil.png`，缺失回退 `hero.png`）与 `portraits-hd/hero-civil.png`；`src/game.ts` 在 `equipment.cloak=true`（已买旧冒险装）前让地图小人、对话头像（索引 16）、行囊角色立绘都使用现代装，换装后切回 `hero.png`/`portraits-hd/hero.png`/`hero-fullbody.png`，并在装备页/背包记录「现代冲锋衣（已换下）」。
+- v1.2 新增/更新脚本：`scripts/ai-art/modern.json`、`modern-generate.mjs`、`modern-build.mjs`、`modern-manifest.json`；`characters.json` 新增 `hero-civil`；`manifest.json` 含 hero-civil 条目。

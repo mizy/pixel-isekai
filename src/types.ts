@@ -49,6 +49,10 @@ export interface MonsterSpawn {
   kind: MonsterKind;
   tx: number;
   tz: number;
+  /** 精英 / 头目（血量与伤害更高，掉落更多墨） */
+  elite?: boolean;
+  /** 覆盖默认名字（如「山贼头目」） */
+  name?: string;
 }
 
 export interface Monster extends AnimState {
@@ -72,6 +76,8 @@ export interface Monster extends AnimState {
   role?: MonsterRole;
   /** 关联的据点 id（守卫 / 擦除团） */
   strongholdId?: string;
+  /** 精英 / 头目标记（渲染名牌与血条颜色） */
+  elite?: boolean;
   /** 被「像素改写」定身的剩余时间 */
   stunT?: number;
   /** 击杀时额外掉落的墨 */

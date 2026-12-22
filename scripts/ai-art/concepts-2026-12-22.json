@@ -1,0 +1,52 @@
+{
+  "schema": "pixel-isekai.ai-concept-batch.v1",
+  "generatedDate": "2026-12-22",
+  "model": "Doubao web · Seedream 5.0 Flash",
+  "notes": "2026-12-22 下午第一批概念/素材原始图（仅 .verify/，不入库，尚未接入游戏）。风格参照 docs/art/style-key-v1-2026-12-22.png。",
+  "enemies": {
+    "config": "scripts/ai-art/enemies.json",
+    "generator": "scripts/ai-art/enemy-generate.mjs",
+    "items": {
+      "slime": ".verify/ai-enemy/raw/slime-walk.png",
+      "goblin": ".verify/ai-enemy/raw/goblin-walk.png",
+      "eraser": ".verify/ai-enemy/raw/eraser-walk.png",
+      "goblin_king": ".verify/ai-enemy/raw/goblin-king-walk.png"
+    }
+  },
+  "concepts": [
+    {
+      "id": "worldview-map",
+      "prompt": "《像素尽头》世界观大地图概念图，16:9 横幅，高空鸟瞰的史诗奇幻世界全景地图，高清像素艺术（HD pixel art）叠加电影感厚涂光影，画面要有真实辽阔的尺度感。黄昏转入夜色的广袤边疆：北方横亘连绵雪山，雪山更北侧的世界像一幅未画完的画——山体逐渐碎裂成深藏青与暗紫的大像素棋盘格、零星的品红与青色故障像素、悬浮的墨滴与纸页，最外缘淡出成草稿线。\n\n画面中景是大片起伏的丘陵、成片金色麦田和深绿原野，一条宽阔的河流从西北雪山蜿蜒流向东南，河畔有一座宁静的大湖。北方山脚、湖畔不远处有一座很小的边境村庄：只有十几栋红蓝紫棕屋顶的小屋、一栋蓝顶公会、一座深紫尖顶的星辉魔法塔（青色水晶尖顶发出星辉）、石板小广场和暖黄灯火，在整个世界中只占很小一块。一条长路从村庄穿过田野蜿蜒向南，一直通向远方一座庞大的王都——城墙环绕、塔楼密集、灯火成片、中央高耸着星辉大教堂的大城市，规模与村庄形成鲜明对比。\n\n画面右侧是浩瀚幽暗的东部森林，林海深处隐约有紫色魔光和嵌在岩丘里的古老石拱地牢入口；画面右下是远方海岸线、港口城镇、大片海湾与岛屿；画面左侧是断崖、古代遗迹和石柱阵。道路、河流、树林与城镇按真实地理比例疏朗排布，城镇之间隔着明显遥远的距离，大片空旷的原野、山脉与森林拉开尺度，不要把所有东西挤在村庄周围。\n\n风格：清晰的硬边像素块与干净轮廓、精细 HD 像素画，建筑与植被细节用像素簇表现；统一色板：深靛蓝、暗紫、青绿、苔藓绿、金色麦田、暖琥珀灯光与青色星辉，点缀品红/青色故障像素；云层与薄雾分层，有空气透视。不要真实照片、不要 3D 渲染、不要矢量平滑、不要模糊像素。画面中没有任何文字、字母、数字、地名标注、图例、指南针、UI、水印、logo、边框。",
+      "images": [
+        "/Users/mizy/projects/pixel-isekai/.verify/worldview-map/run1/doubao-result-1.png",
+        "/Users/mizy/projects/pixel-isekai/.verify/worldview-map/run1/doubao-result-2.png",
+        "/Users/mizy/projects/pixel-isekai/.verify/worldview-map/run1/doubao-result-3.png"
+      ],
+      "url": "https://www.doubao.com/chat/38461669271257858"
+    },
+    {
+      "id": "dungeon-interior",
+      "prompt": "《像素尽头》腐朽地牢内部环境概念图，16:9 横幅，高清像素艺术（HD pixel art）、略带俯视的 3/4 视角、带电影感光影，用于 2D 俯视角 RPG 地牢场景美术。幽深古老的地下石质地牢：灰蓝与紫灰的巨大石砖墙体和地面，湿润青苔与裂缝，石柱与拱门，铁链、铁笼、散落的白骨、破旧木箱、火把与摇曳的橙色火光，墙上和地面刻着发光的紫色符文与圆环。画面深处是王座石室——几级石阶通向古老的石王座，王座后弥漫紫色魔光与漂浮的墨色碎屑，地面画着巨大的紫色符文圈，周围立着带青色微光的石柱和缠着铁链的骷髅；通道深处有暗紫雾气，隐约可见囚牢栅栏和石廊。统一色板：深藏青、暗紫、灰蓝石色、苔藓绿、暖橙火把光、紫色魔光，点缀少量青色星辉与品红故障像素；清晰硬边像素块、干净轮廓、丰富但克制的细节，俯视角格局清晰。不要人物特写、不要界面、不要文字、字母、数字、水印、logo、边框、不要照片感、不要 3D 渲染、不要矢量平滑。",
+      "images": [
+        "/Users/mizy/projects/pixel-isekai/.verify/ai-dungeon/run1/doubao-result-1.png"
+      ],
+      "url": "https://www.doubao.com/chat/38461539097538306"
+    },
+    {
+      "id": "dungeon-tileset",
+      "prompt": "16-bit pixel art RPG dungeon tileset texture sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no gaps, no text, no symbols, no watermark, no UI. Every cell is one seamless tileable top-down dungeon texture that fills its cell edge to edge. Row 1 left to right: (1) dark blue-grey worn dungeon flagstone floor with cracks; (2) cracked mossy old dungeon stone floor with damp stains; (3) worn dark stone brick wall with moss in the mortar, front-facing slightly top-down; (4) ancient purple-grey carved dungeon wall with faint glowing violet rune lines. Row 2 left to right: (5) dungeon stone floor with a glowing violet rune circle in the center; (6) wet mossy stone floor with small puddles reflecting dim cyan light; (7) cracked stone stair steps from a top-down three-quarter view, descending into darkness; (8) dark abyss floor tile, near-black navy stone with swirling deep purple mist and sparse magenta and cyan glitch pixels. Top-down orthographic view, painted as chunky hard-edged pixel art with crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of deep navy, dark violet, blue-grey stone, moss green, violet glow, dim cyan and a few magenta glitch accents, dusk-night fantasy RPG dungeon palette, no characters, no modern elements, no text.",
+      "images": [
+        "/Users/mizy/projects/pixel-isekai/.verify/ai-dungeon/tiles/doubao-result-1.png"
+      ],
+      "url": "https://www.doubao.com/chat/38461389552398338"
+    },
+    {
+      "id": "fx-sheet",
+      "prompt": "16-bit pixel art RPG VFX sprite sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal square cells filling the whole image, perfectly aligned grid cells, each cell contains exactly one isolated glowing effect centered in its cell with generous empty margin, solid flat deep navy-black background #0b0c1a filling every cell with no gradient and no scenery, no borders, no grid lines, no text, no labels, no watermark, no UI. Row 1 left to right: (1) bright steel sword slash arc, crescent trail of white, pale cyan and warm gold sparks; (2) fireball explosion burst, round burst of orange, amber and pale yellow flame with a bright core and flying embers; (3) ink splash burst, deep blue-violet ink droplet splash with bright cyan highlights and tiny glassy droplets; (4) cyan starlight healing ring, ring of glowing cyan star sparkles rising upward with small cross-shaped glints. Row 2 left to right: (5) glowing violet-purple arcane rune circle seen from top-down, intricate geometric rings and glyph-like marks with magenta highlights; (6) digital erase glitch burst, jagged white-grey eraser dust and blocky magenta and cyan pixel squares scattering outward; (7) swirl of floating old parchment pages and blue ink droplets circling around a tiny glowing cyan star; (8) ink anchor pulse beam, vertical column of deep blue ink light with cyan core, small floating paper pages and orbiting ink droplets. Crisp chunky hard-edged pixels, clean silhouettes, bold dark indigo outline, no anti-aliasing blur, limited cohesive palette of deep navy, violet, cyan starlight, warm amber fire, pale steel, magenta glitch accents; high contrast readable at small sprite size, no characters, no background objects, no text.",
+      "images": [
+        "/Users/mizy/projects/pixel-isekai/.verify/ai-fx/run1/doubao-result-1.png"
+      ],
+      "url": "https://www.doubao.com/chat/38460828312661250"
+    }
+  ]
+}

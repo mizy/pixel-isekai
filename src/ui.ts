@@ -55,6 +55,11 @@ export interface HudData {
   tideLine: string;
   tideAlert: boolean;
   strongholdLine: string;
+  /** v1.4：探索雾格（24 行 × 24 位）与网格边长 */
+  exploredRows: number[];
+  exploreGrid: number;
+  /** v1.4：发现点 / 区域进度 */
+  discoveryLine: string;
   /** 是否在触屏模式（底栏 / 提示文案用） */
   touch?: boolean;
 }
@@ -96,6 +101,8 @@ export interface InventoryView {
     captured: number;
     skillPoints: number;
     fullbody: HTMLImageElement | null;
+    /** true = 已换上旧冒险装；false = 还穿着现代冲锋衣（角色页标题/立绘对应） */
+    outfit?: boolean;
   };
 }
 
@@ -199,14 +206,14 @@ export const SLOTS_UI = {
 } as const;
 export const ANCHOR_UI = {
   px: 96,
-  py: 34,
+  py: 20,
   pw: 288,
-  ph: 204,
+  ph: 232,
   rowX: 112,
-  rowY0: 128,
-  rowStep: 28,
+  rowY0: 124,
+  rowStep: 26,
   rowW: 256,
-  rowH: 24,
+  rowH: 23,
 } as const;
 export const ENDING_UI = { btnY: 228, btnH: 26, btnW: 136, btnGap: 16 } as const;
 /** 行囊 / 技能 / 装备 / 角色 四页签面板布局（点击热区与绘制共用） */
@@ -462,21 +469,35 @@ export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, ti
   drawText(ctx, d.strongholdLine, 12, 99, 10, COLOR.textDim, 'left', 500, false);
 
   // 小地图（右上）
-  drawPanel(ctx, a.panel, 342, 6, 132, 136);
+  drawPanel(ctx, a.panel, 342, 6, 132, 140);
   drawText(ctx, d.regionName, 349, 11, 11, COLOR.gold, 'left', 700);
   drawText(ctx, d.clockLabel, 467, 12, 10, COLOR.textDim, 'right', 600);
   const mx = 350;
-  const my = 28;
-  const ms = 110;
+  const my = 26;
+  const ms = 98;
   ctx.fillStyle = '#0a0b16';
   ctx.fillRect(mx - 1, my - 1, ms + 2, ms + 2);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(d.minimap, mx, my, ms, ms);
+  // v1.4：未探索的雾格压暗（每格 16 格 / 128m）
+  if (d.exploredRows && d.exploreGrid > 0) {
+    const cell = ms / d.exploreGrid;
+    ctx.fillStyle = 'rgba(7,8,20,0.8)';
+    for (let cz = 0; cz < d.exploreGrid; cz++) {
+      const row = d.exploredRows[cz] ?? 0;
+      for (let cx = 0; cx < d.exploreGrid; cx++) {
+        if ((row & (1 << cx)) === 0) {
+          ctx.fillRect(mx + Math.floor(cx * cell), my + Math.floor(cz * cell), Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+  }
   ctx.fillStyle = 'rgba(6,7,16,0.25)';
   for (let i = 0; i < ms; i += 10) {
     ctx.fillRect(mx + i, my, 1, ms);
     ctx.fillRect(mx, my + i, ms, 1);
   }
+  drawText(ctx, d.discoveryLine, 408, 129, 9, COLOR.textDim, 'center', 600, false);
   const sc = ms / d.worldSize;
   for (const m of d.markers) {
     const base = m.size ?? 3;
@@ -870,7 +891,7 @@ export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: 
   ctx.fillRect(W / 2 + 176, ty + 16, 4, 4);
   drawText(ctx, "— P I X E L ' S   E N D —", W / 2, 66, 10, COLOR.cyan, 'center', 700);
   drawText(ctx, '掉进一幅没画完的画，成了画里的墨', W / 2, 80, 12, '#f0ecfa', 'center', 600);
-  drawText(ctx, '画面右缘 = 未加载区域 · 480×270', W / 2, 96, 10, '#cfd5ee', 'center', 500);
+  drawText(ctx, '右缘 = 未加载区域 · 取景框 480×270 / 每页 96×96 格 · 4×4 页', W / 2, 96, 10, '#cfd5ee', 'center', 500);
 
   // 菜单（继续游戏 / 新游戏 / 存档管理，或单按钮开始）
   const items = menu?.items?.length ? menu.items : [{ label: '开始冒险' }];
@@ -1069,22 +1090,29 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
     const hintMsg = view.skillMsg || (view.skillPoints > 0 ? '选择技能按 Enter / 点击技能行 加点（技能点 ×升级与首次落墨获得）' : '技能点：提升觉醒度（升级）或首次落墨定稿获得');
     drawText(ctx, hintMsg, W / 2, cy + 5 * skillStep + 6, 10, view.skillMsg ? '#fff2b0' : COLOR.textDim, 'center', 600, false);
   } else if (view.tab === 2) {
-    // 装备页 + 属性汇总
-    view.equips.forEach((eq, i) => {
-      const iy = cy + i * 35;
-      drawInnerBox(ctx, cx, iy, cw, 32, 0.58);
-      drawIcon(ctx, a.icons, eq.icon, cx + 10, iy + 8);
-      drawText(ctx, eq.slot, cx + 34, iy + 10, 10, COLOR.gold, 'left', 700);
-      drawText(ctx, eq.name, cx + 72, iy + 3, 11, COLOR.text, 'left', 700);
-      if (eq.equipped !== false) drawText(ctx, '已装备', cx + cw - 10, iy + 4, 10, COLOR.cyan, 'right', 700);
-      drawText(ctx, eq.desc, cx + 72, iy + 17, 10, COLOR.textDim, 'left', 500, false);
+    // 装备页 + 属性汇总（5 行：4 个装备槽 + 当前/换下的着装记录；未购置的槽位显示来源/价格）
+    view.equips.slice(0, 5).forEach((eq, i) => {
+      const iy = cy + i * 29;
+      drawInnerBox(ctx, cx, iy, cw, 27, eq.equipped ? 0.62 : 0.44);
+      drawIcon(ctx, a.icons, eq.icon, cx + 10, iy + 6);
+      drawText(ctx, eq.slot, cx + 32, iy + 8, 10, COLOR.gold, 'left', 700);
+      drawText(ctx, eq.name, cx + 76, iy + 2, 11, eq.equipped ? COLOR.text : 'rgba(222,226,240,0.92)', 'left', 700);
+      const status = eq.equipped
+        ? '已装备'
+        : eq.slot === '已换下'
+          ? '收在行囊'
+          : eq.slot === '着装'
+            ? '在身上'
+            : '未持有';
+      drawText(ctx, status, cx + cw - 10, iy + 4, 10, eq.equipped ? COLOR.cyan : eq.slot === '已换下' || eq.slot === '着装' ? '#c9b8ff' : '#9aa2c4', 'right', 700);
+      drawText(ctx, eq.desc, cx + 76, iy + 15, 10, COLOR.textDim, 'left', 500, false);
     });
-    const sy = 202;
-    drawInnerBox(ctx, cx, sy, cw, 36, 0.58);
+    const sy = 204;
+    drawInnerBox(ctx, cx, sy, cw, 34, 0.58);
     view.stats.forEach((st, i) => {
-      const sx = cx + 10 + i * 96;
+      const sx = cx + 12 + i * 96;
       drawText(ctx, st.label, sx, sy + 3, 10, COLOR.textDim, 'left', 500, false);
-      drawText(ctx, st.value, sx, sy + 17, 12, COLOR.text, 'left', 700, false);
+      drawText(ctx, st.value, sx, sy + 16, 12, COLOR.text, 'left', 700, false);
     });
   } else {
     // 角色页：高清全身立绘 + 属性 / 装备槽摘要
@@ -1124,7 +1152,7 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
     } else {
       drawText(ctx, '立绘加载中', bx + bw / 2, by + bh / 2, 11, COLOR.textDim, 'center', 500);
     }
-    drawText(ctx, '主角 · 未完成稿', bx + bw / 2, by + bh + 3, 10, COLOR.gold, 'center', 700, false);
+    drawText(ctx, hero?.outfit === false ? '主角 · 现代冲锋衣' : '主角 · 旧冒险装', bx + bw / 2, by + bh + 3, 10, COLOR.gold, 'center', 700, false);
 
     const rx = 194;
     const rw = 238;
@@ -1158,7 +1186,8 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
       const ex = rx + col * 122;
       const ey = 196 + row * 23;
       drawIcon(ctx, a.icons, eq.icon, ex, ey - 1);
-      drawText(ctx, eq.name, ex + 20, ey + 1, 10, COLOR.text, 'left', 600, false);
+      const nm = eq.name.length > 9 ? `${eq.name.slice(0, 9)}…` : eq.name;
+      drawText(ctx, nm, ex + 20, ey + 1, 10, eq.equipped ? COLOR.text : '#8f98b8', 'left', 600, false);
     });
   }
 
@@ -1242,10 +1271,10 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
   drawText(ctx, '操作说明', W / 2, py + 8, 16, COLOR.gold, 'center', 800);
   const rows: [string, string][] = touch
     ? [
-        ['左下摇杆', '移动；推到底疾行（旅人靴再 +10%）'],
-        ['挥剑', '攻击前方；技能页加点；行囊中读旧卷轴'],
-        ['火球', '火球术（4 魔力）；交易面板卖出凝胶'],
-        ['改写', '像素改写（6 魔力）：屏障 + 定身周围小怪'],
+        ['左下摇杆', '移动；推到底疾行（旅人靴 +10%，后续奖励）'],
+        ['挥剑', 'J：先买学徒短剑才可攻击；技能页加点；读旧卷轴'],
+        ['火球', 'K：先跟露娜学火球术（4 魔力，未学不可放）'],
+        ['改写', '像素改写（艾拉后 · 6 魔力）：屏障 + 定身小怪'],
         ['交互', '交谈、调查、采集、落墨定稿、推进对话'],
         ['药水', '回复药水（+40 生命）；交易面板卖哥布林耳'],
         ['行囊', '打开 / 关闭行囊（背包 / 技能 / 装备 / 角色）'],
@@ -1255,9 +1284,9 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
       ]
     : [
         ['WASD / 方向键', '在晨星镇、野外与地牢内部移动'],
-        ['Shift', '疾行（旅人靴再 +10%）'],
-        ['J / K', '挥剑攻击 / 火球术（消耗 4 魔力）'],
-        ['L', '像素改写（6 魔力）：像素屏障 + 定身周围小怪'],
+        ['Shift', '疾行（旅人靴 +10%，后续奖励）'],
+        ['J / K', 'J 需先在格伦处买短剑 · K 需先跟露娜学火球'],
+        ['L', '像素改写（拜访艾拉后 · 6 魔力）：屏障 + 定身小怪'],
         ['E / 空格', '交谈、调查、采集、落墨、进地牢、推进对话'],
         ['H', '饮用回复药水（+40 生命）'],
         ['B / Tab', '行囊：Q/E 或 1–4 切页 · W/S 选技能 · Enter 加点'],
@@ -1337,7 +1366,7 @@ export function drawDeadOverlay(ctx: CanvasRenderingContext2D, a: Assets, t: num
   ctx.fillRect(0, 0, W, H);
   if (t > 0.25) {
     drawText(ctx, '像 素 崩 坏 …', W / 2, 104, 24, COLOR.red, 'center', 800);
-    drawText(ctx, '世界正在把你重置回晨星镇', W / 2, 142, 12, COLOR.text, 'center', 600);
+    drawText(ctx, '画面正把你一格一格拼回晨星镇（你不在重置名册里）', W / 2, 142, 11, COLOR.text, 'center', 600);
     drawPanel(ctx, a.panel, W / 2 - 68, 166, 136, 30);
     drawText(ctx, '请稍候 …', W / 2, 175, 11, COLOR.textDim, 'center', 600);
   }

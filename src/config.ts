@@ -1,10 +1,11 @@
 export const W = 480;
 export const H = 270;
 export const TILE = 16;
-export const MAP_TILES = 96;
+/** 每页 96 格；世界是画册摊开的 4×4 页 = 384×384 格（1 格 = 8m，约 3.07km 见方） */
+export const MAP_TILES = 384;
 export const WORLD = MAP_TILES * TILE;
 export const TITLE = '像素尽头';
-export const VERSION = 'v1.1.1';
+export const VERSION = 'v1.4.0';
 
 export const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 

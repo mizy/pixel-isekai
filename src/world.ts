@@ -1,6 +1,8 @@
 // 剑与魔法异世界 · 王都边境「晨星镇」世界生成与静态预渲染
 import { H, MAP_TILES, TILE, W, WORLD } from './config';
 import { STRONGHOLDS } from './strongholds';
+import { PLACES } from './places';
+import { POIS, type PoiKind } from './pois';
 import type { Building, Interactable, Lamp, MonsterSpawn, NpcSpawn, Stall, TileKind, WorldProp } from './types';
 import type { EnvAssets, EnvSprite } from './assets';
 
@@ -102,24 +104,26 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     objectInteractables.push({ id, kind: 'object', x: tileToWorld(tx), y: tileToWorld(tz), r, label });
   };
 
-  // ---------- 1. 世界边缘：未加载的像素格子 ----------
+  // ---------- 1. 世界边缘：未加载的像素格子（最外 4 格） ----------
   for (let z = 0; z < NS; z++) {
     for (let x = 0; x < NS; x++) {
       const edge = Math.min(x, z, NS - 1 - x, NS - 1 - z);
-      if (edge < 2) {
+      if (edge < 3) {
         setG(x, z, hash2(x, z) < 0.5 ? T.VOID_A : T.VOID_B);
         markSolid(x, z);
-      } else if (edge === 2) {
+      } else if (edge === 3) {
         setG(x, z, T.VOID_EDGE);
         markSolid(x, z);
       }
     }
   }
 
-  // ---------- 2. 水系：月影河 + 月影池塘 ----------
+  // ---------- 2. 水系：月影河（南）+ 月影湖（北）+ 西北溪流 ----------
+  const creekTiles: [number, number][] = [];
+  // 月影河（南侧边界，东西横贯）
   for (let x = 4; x < NS - 4; x++) {
-    const zc = 81 + Math.round(Math.sin(x * 0.17) * 2 + Math.sin(x * 0.06) * 1.2);
-    for (let dz = -3; dz <= 3; dz++) {
+    const zc = PLACES.river.tz - 4 + Math.round(Math.sin(x * 0.05) * 3 + Math.sin(x * 0.018) * 2);
+    for (let dz = -4; dz <= 4; dz++) {
       const z = zc + dz;
       if (Math.abs(dz) <= 1) {
         setG(x, z, T.WATER_DEEP);
@@ -127,16 +131,16 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       } else if (Math.abs(dz) === 2) {
         setG(x, z, T.WATER);
         markSolid(x, z);
-      } else {
-        if (getG(x, z) !== T.VOID_EDGE) setG(x, z, T.SAND);
+      } else if (getG(x, z) !== T.VOID_EDGE) {
+        setG(x, z, T.SAND);
       }
     }
   }
-  // 池塘（椭圆）
+  // 月影湖（椭圆，约 290m×180m）
   {
-    const cx = 60, cz = 71.5, rx = 7, rz = 3.6;
-    for (let z = 65; z <= 78; z++) {
-      for (let x = 50; x <= 70; x++) {
+    const { tx: cx, tz: cz, rx, rz } = PLACES.lake;
+    for (let z = Math.floor(cz - rz * 1.35); z <= Math.ceil(cz + rz * 1.35); z++) {
+      for (let x = Math.floor(cx - rx * 1.35); x <= Math.ceil(cx + rx * 1.35); x++) {
         const d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2;
         if (d < 0.62) {
           setG(x, z, T.WATER_DEEP);
@@ -151,110 +155,156 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       }
     }
   }
+  // 西北溪流（遗迹与镇之间的缓冲，小径上架桥）
+  {
+    const cx = PLACES.creek.tx;
+    for (let z = 20; z <= 134; z++) {
+      const xc = cx + Math.round(Math.sin(z * 0.11) * 4 + Math.sin(z * 0.04) * 2);
+      for (let dx = -2; dx <= 2; dx++) {
+        const x = xc + dx;
+        if (Math.abs(dx) <= 1) {
+          setG(x, z, T.WATER_DEEP);
+          markSolid(x, z);
+        } else {
+          setG(x, z, T.WATER);
+          markSolid(x, z);
+        }
+        creekTiles.push([x, z]);
+      }
+    }
+  }
 
   // ---------- 3. 森林地表 ----------
-  for (let z = 5; z < 79; z++) {
-    for (let x = 67; x < NS - 3; x++) {
-      if (getG(x, z) === T.GRASS && hash2(x * 3, z * 5) < 0.55) setG(x, z, T.FOREST);
+  {
+    const f = PLACES.forest;
+    for (let z = f.tz; z < f.tz + f.th; z++) {
+      for (let x = f.tx; x < f.tx + f.tw; x++) {
+        if (getG(x, z) === T.GRASS && hash2(x * 3, z * 5) < 0.55) setG(x, z, T.FOREST);
+      }
     }
-  }
-  for (let z = 4; z < 20; z++) {
-    for (let x = 40; x < 70; x++) {
-      if (getG(x, z) === T.GRASS && hash2(x * 7, z * 3) < 0.3) setG(x, z, T.FOREST);
+    // 西北丘陵疏林（遗迹与湖周围）
+    for (let z = 28; z < 124; z++) {
+      for (let x = 24; x < 156; x++) {
+        if (getG(x, z) === T.GRASS && hash2(x * 7, z * 3) < 0.2) setG(x, z, T.FOREST);
+      }
     }
   }
 
-  // ---------- 4. 道路：土路 + 石板路（无任何现代路面中线） ----------
-  // 东西主路
+  // ---------- 4. 道路：官道 + 南北主路 + 区域支路 ----------
+  // 东西官道（y 160..162；镇内石板，其余土路，向东穿过农田进入森林）
   for (let x = 4; x < NS - 4; x++) {
-    for (let z = 41; z <= 43; z++) {
+    for (let z = 160; z <= 162; z++) {
       if (getG(x, z) === T.WATER || getG(x, z) === T.WATER_DEEP) continue;
-      const inTown = x >= 11 && x <= 62;
+      const inTown = x >= 128 && x <= 190;
       setG(x, z, inTown ? T.COBBLE : T.DIRT);
     }
   }
-  // 南北主路
+  // 南北主路（x 158..160；镇内石板，其余土路，北通湖/遗迹方向，南通月影河桥）
   for (let z = 4; z < NS - 4; z++) {
-    for (let x = 37; x <= 39; x++) {
-      const cur = getG(x, z);
-      if (cur === T.WATER || cur === T.WATER_DEEP) continue;
-      const inTown = z >= 20 && z <= 64;
+    for (let x = 158; x <= 160; x++) {
+      if (getG(x, z) === T.WATER || getG(x, z) === T.WATER_DEEP) continue;
+      const inTown = z >= 131 && z <= 185;
       setG(x, z, inTown ? T.COBBLE : T.DIRT);
     }
   }
-  // 桥：跨河处铺木板
-  for (let x = 35; x <= 41; x++) {
-    for (let z = 76; z <= 88; z++) {
-      const cur = getG(x, z);
-      if (cur === T.WATER || cur === T.WATER_DEEP || cur === T.SAND) {
-        setG(x, z, T.BRIDGE);
-        clearSolid(x, z);
+  // 跨月影河木桥
+  {
+    let hasBridge = false;
+    for (let x = 153; x <= 165; x++) {
+      for (let z = 304; z <= 330; z++) {
+        const cur = getG(x, z);
+        if (cur === T.WATER || cur === T.WATER_DEEP || cur === T.SAND) {
+          setG(x, z, T.BRIDGE);
+          clearSolid(x, z);
+          hasBridge = true;
+        }
       }
     }
-  }
-  if (getG(35, 76) === T.BRIDGE) {
-    addLamp(tileToWorld(34), tileToWorld(76), 'lamp');
-    addLamp(tileToWorld(42), tileToWorld(76), 'lamp');
-  }
-
-  // 广场（晨星广场）
-  fillG(30, 35, 17, 14, T.COBBLE);
-  for (let x = 30; x <= 46; x++) {
-    setG(x, 35, T.COBBLE_DARK);
-    setG(x, 48, T.COBBLE_DARK);
-  }
-  for (let z = 35; z <= 48; z++) {
-    setG(30, z, T.COBBLE_DARK);
-    setG(46, z, T.COBBLE_DARK);
-  }
-  // 广场装饰石带
-  for (let x = 32; x <= 44; x++) {
-    if (getG(x, 38) === T.COBBLE) setG(x, 38, T.STONE_DARK);
-    if (getG(x, 45) === T.COBBLE) setG(x, 45, T.STONE_DARK);
-  }
-
-  // 支路（石板 / 土路）
-  fillG(22, 36, 8, 2, T.COBBLE); // 公会门前 → 广场
-  fillG(29, 36, 2, 2, T.COBBLE_DARK);
-  fillG(46, 33, 11, 3, T.COBBLE); // 广场 → 铁匠铺
-  fillG(51, 49, 3, 11, T.STONE); // 广场 → 酒馆
-  fillG(27, 49, 3, 11, T.STONE); // 广场 → 魔法塔
-  fillG(24, 66, 14, 2, T.DIRT); // 药草园 → 南北主路
-  fillG(62, 32, 3, 9, T.COBBLE); // 广场东 → 传送门
-  fillG(83, 39, 3, 3, T.DIRT); // 主路 → 地牢入口
-  fillG(18, 14, 20, 2, T.DIRT); // 遗迹 → 南北主路
-  fillG(4, 41, 8, 3, T.DIRT); // 东西主路向西延伸
-
-  // 花朵草地
-  for (let z = 46; z < 80; z++) {
-    for (let x = 4; x < 36; x++) {
-      if (getG(x, z) === T.GRASS) {
-        const h = hash2(x * 13, z * 7);
-        if (h < 0.07) setG(x, z, T.FLOWERS);
-        else if (h < 0.18) setG(x, z, T.GRASS_FLOWER);
-        else if (h < 0.3) setG(x, z, T.GRASS_TUFT);
-      }
+    if (hasBridge) {
+      addLamp(tileToWorld(152), tileToWorld(305), 'lamp');
+      addLamp(tileToWorld(166), tileToWorld(305), 'lamp');
     }
   }
-  for (let z = 22; z < 80; z++) {
-    for (let x = 40; x < 67; x++) {
-      if (getG(x, z) === T.GRASS) {
-        const h = hash2(x * 5, z * 11);
-        if (h < 0.06) setG(x, z, T.FLOWERS);
-        else if (h < 0.16) setG(x, z, T.GRASS_FLOWER);
-        else if (h < 0.28) setG(x, z, T.GRASS_TUFT);
+
+  // 晨星广场（x152..168 / y154..167）
+  fillG(152, 154, 17, 14, T.COBBLE);
+  for (let x = 152; x <= 168; x++) {
+    setG(x, 154, T.COBBLE_DARK);
+    setG(x, 167, T.COBBLE_DARK);
+  }
+  for (let z = 154; z <= 167; z++) {
+    setG(152, z, T.COBBLE_DARK);
+    setG(168, z, T.COBBLE_DARK);
+  }
+  for (let x = 154; x <= 166; x++) {
+    if (getG(x, 157) === T.COBBLE) setG(x, 157, T.STONE_DARK);
+    if (getG(x, 164) === T.COBBLE) setG(x, 164, T.STONE_DARK);
+  }
+
+  // 镇内支路（石板 / 土路）
+  fillG(149, 153, 10, 2, T.COBBLE); // 公会门前 → 广场
+  fillG(168, 151, 10, 3, T.COBBLE); // 广场 → 铁匠铺
+  fillG(170, 167, 3, 13, T.STONE); // 广场 → 酒馆
+  fillG(167, 179, 18, 2, T.STONE); // 酒馆 / 民居门前
+  fillG(145, 167, 3, 12, T.STONE); // 广场 → 魔法塔
+  fillG(142, 178, 8, 2, T.STONE); // 塔前
+  fillG(182, 143, 3, 18, T.COBBLE); // 传送门 → 东西官道
+  // 镇北山道 → 月影湖
+  fillG(161, 94, 27, 3, T.DIRT);
+  fillG(186, 70, 3, 25, T.DIRT);
+  // 镇东农田：田埂土路（与东西官道、南北田道分开）
+  fillG(219, 146, 5, 62, T.DIRT);
+  fillG(190, 174, 62, 3, T.DIRT);
+  fillG(190, 189, 62, 2, T.DIRT);
+  // 药草园 → 南北主路
+  fillG(150, 188, 9, 2, T.DIRT);
+  // 南北主路 → 森林营地（林道）
+  fillG(270, 162, 3, 39, T.DIRT);
+  // 农田地块（田埂与土路分开，麦田/菜畦相间）
+  {
+    const plots: [number, number, number, number][] = [
+      [194, 148, 25, 10],
+      [224, 148, 25, 10],
+      [194, 164, 25, 9],
+      [224, 164, 25, 9],
+      [194, 178, 25, 10],
+      [224, 178, 25, 10],
+      [194, 192, 25, 10],
+      [224, 192, 25, 10],
+    ];
+    for (const [x0, z0, w, h] of plots) {
+      for (let z = z0; z < z0 + h; z++) {
+        for (let x = x0; x < x0 + w; x++) {
+          const border = x === x0 || x === x0 + w - 1 || z === z0 || z === z0 + h - 1;
+          if (border) setG(x, z, T.DIRT_DARK);
+          else if ((z - z0) % 2 === 0) setG(x, z, T.CROP);
+          else setG(x, z, T.HERB_SOIL);
+        }
       }
     }
   }
 
   // ---------- 5. 西北遗迹 ----------
-  for (let z = 6; z <= 21; z++) {
-    for (let x = 5; x <= 22; x++) {
-      const d = ((x - 14) / 7.5) ** 2 + ((z - 13.5) / 6.5) ** 2;
-      if (d < 0.95 && hash2(x * 3, z * 9) < 0.9) setG(x, z, T.RUIN_FLOOR);
+  {
+    const { tx: cx, tz: cz, rx, rz } = PLACES.ruins;
+    for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+        const d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2;
+        if (d < 0.95 && hash2(x * 3, z * 9) < 0.9) setG(x, z, T.RUIN_FLOOR);
+      }
+    }
+    // 遗迹 → 南北主路的小径（跨溪处铺木板）
+    fillG(78, 70, 82, 2, T.DIRT);
+    fillG(72, 72, 8, 2, T.DIRT);
+  }
+  // 被小径覆盖的溪流格改铺木桥
+  for (const [x, z] of creekTiles) {
+    const cur = getG(x, z);
+    if (cur === T.DIRT || cur === T.COBBLE || cur === T.STONE) {
+      setG(x, z, T.BRIDGE);
+      clearSolid(x, z);
     }
   }
-  fillG(18, 14, 4, 2, T.DIRT);
 
   // ---------- 6. 建筑 ----------
   const addBuilding = (
@@ -279,47 +329,53 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     markSolid(tx, tz, tw, th);
   };
 
+  const G = PLACES.guild;
+  const S = PLACES.smithy;
+  const TV = PLACES.tavern;
+  const TW = PLACES.tower;
+  const DG = PLACES.dungeon;
   // 冒险者公会
-  addBuilding(18, 25, 12, 11, 'guild', '#3d568f', '#6c8cc8', '#273a63', '#8a8fa8', '#565b74', '#f0c75a');
+  addBuilding(G.tx, G.tz, G.tw, G.th, 'guild', '#3d568f', '#6c8cc8', '#273a63', '#8a8fa8', '#565b74', '#f0c75a');
   // 铁匠铺
-  addBuilding(48, 24, 9, 9, 'smithy', '#7a4634', '#a8664c', '#4f2a1e', '#6e6470', '#48414f', '#ff9a4a');
+  addBuilding(S.tx, S.tz, S.tw, S.th, 'smithy', '#7a4634', '#a8664c', '#4f2a1e', '#6e6470', '#48414f', '#ff9a4a');
   // 醉月鹿酒馆
-  addBuilding(47, 51, 11, 9, 'tavern', '#8a5a2e', '#bd8646', '#5a381c', '#c9b78f', '#8f7f60', '#e2513f');
+  addBuilding(TV.tx, TV.tz, TV.tw, TV.th, 'tavern', '#8a5a2e', '#bd8646', '#5a381c', '#c9b78f', '#8f7f60', '#e2513f');
   // 星辉魔法塔
-  addBuilding(24, 50, 6, 8, 'tower', '#4b3a8f', '#7f6ad0', '#2c2160', '#7d84a6', '#4d5370', '#7fe7ff');
-  // 民居
-  addBuilding(13, 44, 7, 7, 'house', '#6b3b5e', '#965a84', '#45243c', '#cbb994', '#93846a', '#8be88f');
-  addBuilding(10, 26, 7, 7, 'house', '#3f6250', '#63907a', '#2a4436', '#cbb994', '#93846a', '#f0c75a');
-  addBuilding(68, 34, 7, 6, 'house', '#3d4a7a', '#5f73ad', '#283254', '#cbb994', '#93846a', '#ff9a4a');
-  addBuilding(62, 50, 7, 7, 'house', '#7a4634', '#a8664c', '#4f2a1e', '#cbb994', '#93846a', '#8be88f');
-  addBuilding(60, 19, 7, 6, 'house', '#5f4a7a', '#8a72ad', '#3f3054', '#cbb994', '#93846a', '#f0c75a');
-  addBuilding(9, 52, 6, 6, 'house', '#4a5a6b', '#6f8499', '#303c49', '#cbb994', '#93846a', '#ff9a4a');
-  // 腐朽地牢入口（岩丘 + 石拱）
-  addBuilding(81, 33, 7, 6, 'dungeon', '#4a4f66', '#6b7190', '#2d3145', '#565b74', '#33374a', '#a06bff');
+  addBuilding(TW.tx, TW.tz, TW.tw, TW.th, 'tower', '#4b3a8f', '#7f6ad0', '#2c2160', '#7d84a6', '#4d5370', '#7fe7ff');
+  // 民居（六栋，绕镇分布）
+  addBuilding(132, 139, 7, 7, 'house', '#6b3b5e', '#965a84', '#45243c', '#cbb994', '#93846a', '#8be88f');
+  addBuilding(172, 133, 7, 7, 'house', '#3f6250', '#63907a', '#2a4436', '#cbb994', '#93846a', '#f0c75a');
+  addBuilding(162, 133, 7, 6, 'house', '#3d4a7a', '#5f73ad', '#283254', '#cbb994', '#93846a', '#ff9a4a');
+  addBuilding(130, 166, 7, 7, 'house', '#7a4634', '#a8664c', '#4f2a1e', '#cbb994', '#93846a', '#8be88f');
+  addBuilding(130, 175, 7, 7, 'house', '#5f4a7a', '#8a72ad', '#3f3054', '#cbb994', '#93846a', '#f0c75a');
+  addBuilding(180, 171, 6, 6, 'house', '#4a5a6b', '#6f8499', '#303c49', '#cbb994', '#93846a', '#ff9a4a');
+  // 腐朽地牢入口（岩丘 + 石拱，藏在东部森林深处）
+  addBuilding(DG.tx, DG.tz, DG.tw, DG.th, 'dungeon', '#4a4f66', '#6b7190', '#2d3145', '#565b74', '#33374a', '#a06bff');
 
   // 塔前符文圈
-  for (let z = 58; z <= 59; z++) for (let x = 26; x <= 28; x++) setG(x, z, T.RUNE);
+  for (let z = 180; z <= 181; z++) for (let x = 145; x <= 147; x++) setG(x, z, T.RUNE);
   // 传送门石台
   {
-    const cx = 63, cz = 29;
-    for (let z = 26; z <= 32; z++) {
-      for (let x = 60; x <= 66; x++) {
+    const cx = PLACES.portal.tx;
+    const cz = PLACES.portal.tz;
+    for (let z = cz - 3; z <= cz + 3; z++) {
+      for (let x = cx - 3; x <= cx + 3; x++) {
         const d = Math.hypot(x - cx, z - cz);
         if (d < 2.9) setG(x, z, d < 2.1 ? T.RUNE : T.STONE);
       }
     }
-    markSolid(61, 27);
-    markSolid(65, 27);
-    markSolid(61, 31);
-    markSolid(65, 31);
+    markSolid(cx - 2, cz - 2);
+    markSolid(cx + 2, cz - 2);
+    markSolid(cx - 2, cz + 2);
+    markSolid(cx + 2, cz + 2);
   }
 
   // ---------- 7. 集市摊位 ----------
   stalls.push(
-    { tx: 31, tz: 35, color: '#c94a4a', colorDark: '#8c2f2f' },
-    { tx: 43, tz: 35, color: '#3f68b8', colorDark: '#28437a' },
-    { tx: 43, tz: 46, color: '#4a8f52', colorDark: '#2f5d36' },
-    { tx: 31, tz: 46, color: '#c99a3f', colorDark: '#8c6a26' }
+    { tx: 153, tz: 154, color: '#c94a4a', colorDark: '#8c2f2f' },
+    { tx: 165, tz: 154, color: '#3f68b8', colorDark: '#28437a' },
+    { tx: 165, tz: 165, color: '#4a8f52', colorDark: '#2f5d36' },
+    { tx: 153, tz: 165, color: '#c99a3f', colorDark: '#8c6a26' }
   );
   for (const s of stalls) markSolid(s.tx, s.tz, 3, 2);
 
@@ -328,63 +384,62 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     props.push({ kind, x: tileToWorld(tx), y: tileToWorld(tz) + TILE / 2, ...extra });
   };
   // 广场喷泉（3x3 石台）
-  props.push({ kind: 'fountain', x: tileToWorld(38), y: tileToWorld(42), w: 48, h: 48 });
-  markSolid(37, 41, 3, 3);
+  props.push({ kind: 'fountain', x: tileToWorld(PLACES.fountain.tx), y: tileToWorld(PLACES.fountain.tz), w: 48, h: 48 });
+  markSolid(PLACES.fountain.tx - 1, PLACES.fountain.tz - 1, 3, 3);
   // 委托告示板
-  props.push({ kind: 'board', x: tileToWorld(33), y: tileToWorld(40) });
-  markSolid(33, 40);
+  props.push({ kind: 'board', x: tileToWorld(155), y: tileToWorld(158.5) });
+  markSolid(155, 158);
   // 水井（镇西草地）
-  props.push({ kind: 'well', x: tileToWorld(27), y: tileToWorld(44) });
-  markSolid(27, 44);
+  props.push({ kind: 'well', x: tileToWorld(150), y: tileToWorld(163) });
+  markSolid(150, 163);
   // 铁匠铺铁砧
-  props.push({ kind: 'anvil', x: tileToWorld(49.5), y: tileToWorld(34.6) });
-  // 酒馆门口木桶与长凳
-  addProp('barrel', 49, 60, { variant: 0 });
-  addProp('barrel', 50, 60.4, { variant: 1 });
-  addProp('crate', 57, 60, { variant: 0 });
-  addProp('crate', 58, 60.3, { variant: 1 });
-  addProp('barrel', 56, 50.7, { variant: 0 });
+  props.push({ kind: 'anvil', x: tileToWorld(172.5), y: tileToWorld(152.9) });
+  // 酒馆周边木桶与货箱
+  addProp('barrel', 170.8, 179.2, { variant: 0 });
+  addProp('barrel', 171.8, 179.5, { variant: 1 });
+  addProp('crate', 176.5, 179.2, { variant: 0 });
+  addProp('crate', 177.5, 179.5, { variant: 1 });
+  addProp('barrel', 176, 169.7, { variant: 0 });
   // 市场货箱
-  addProp('crate', 34, 35.6, { variant: 0 });
-  addProp('crate', 42, 35.7, { variant: 1 });
-  addProp('barrel', 42, 48.2, { variant: 0 });
-  addProp('barrel', 34.6, 48.3, { variant: 1 });
+  addProp('crate', 156, 154.6, { variant: 0 });
+  addProp('crate', 164, 154.7, { variant: 1 });
+  addProp('barrel', 164, 167.2, { variant: 0 });
+  addProp('barrel', 156.6, 167.3, { variant: 1 });
   // 公会门前木箱
-  addProp('crate', 20, 36.4, { variant: 0 });
+  addProp('crate', 148.5, 153.4, { variant: 0 });
   // 遗迹断柱
   const pillarTiles: [number, number][] = [
-    [9, 9], [12, 8], [16, 9], [19, 10], [8, 13], [11, 16], [17, 17], [20, 14], [13, 18], [18, 6],
+    [66, 66], [71, 63], [79, 62], [87, 65], [68, 73], [74, 77], [86, 77], [88, 71], [78, 78],
   ];
   for (const [tx, tz] of pillarTiles) {
     props.push({ kind: 'pillar', x: tileToWorld(tx), y: tileToWorld(tz) + 6, variant: Math.floor(hash2(tx, tz) * 3) });
     markSolid(tx, tz);
   }
   // 古代石碑
-  props.push({ kind: 'grave', x: tileToWorld(14), y: tileToWorld(13) + 6, variant: 2 });
-  markSolid(14, 13);
-  // 农田外围栅栏（药草园 x13..23 z62..72，东侧留门 z66..67）
+  props.push({ kind: 'grave', x: tileToWorld(PLACES.stele.tx), y: tileToWorld(PLACES.stele.tz) + 6, variant: 2 });
+  markSolid(PLACES.stele.tx, PLACES.stele.tz);
+  // 药草园围栏（x140..150 / y184..194，南侧留门，东侧通往土路）
   {
+    const gx = PLACES.herbGarden.tx;
+    const gz = PLACES.herbGarden.tz;
     const fence = (tx: number, tz: number): void => {
       props.push({ kind: 'fence', x: tileToWorld(tx), y: tileToWorld(tz), variant: Math.round(hash2(tx, tz) * 2) });
       markSolid(tx, tz);
     };
-    for (let x = 13; x <= 23; x++) {
-      fence(x, 62);
-      if (x < 18 || x > 19) fence(x, 72);
-      else {
-        // 南侧留个装饰门柱
-        if (x === 18) props.push({ kind: 'fence', x: tileToWorld(x), y: tileToWorld(72), variant: 2 });
-      }
+    for (let x = gx; x <= gx + 10; x++) {
+      fence(x, gz);
+      if (x < gx + 5 || x > gx + 6) fence(x, gz + 10);
+      else if (x === gx + 5) props.push({ kind: 'fence', x: tileToWorld(x), y: tileToWorld(gz + 10), variant: 2 });
     }
-    for (let z = 63; z <= 71; z++) {
-      fence(13, z);
-      if (z < 66 || z > 67) fence(23, z);
+    for (let z = gz + 1; z <= gz + 9; z++) {
+      fence(gx, z);
+      if (z < gz + 4 || z > gz + 5) fence(gx + 10, z);
     }
     // 园内药草田
-    for (let z = 63; z <= 71; z++) {
-      for (let x = 14; x <= 22; x++) {
-        if (z === 64 || z === 66 || z === 68 || z === 70) {
-          setG(x, z, x >= 15 && x <= 21 ? T.HERB_CROP : T.HERB_SOIL);
+    for (let z = gz + 1; z <= gz + 9; z++) {
+      for (let x = gx + 1; x <= gx + 9; x++) {
+        if (z === gz + 2 || z === gz + 4 || z === gz + 6 || z === gz + 8) {
+          setG(x, z, x >= gx + 2 && x <= gx + 8 ? T.HERB_CROP : T.HERB_SOIL);
         } else {
           setG(x, z, T.DIRT_DARK);
         }
@@ -392,23 +447,24 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     }
   }
   // 路牌
-  addProp('sign', 40, 40.4, { variant: 0 });
-  addProp('sign', 36, 47.2, { variant: 1 });
-  addProp('sign', 66, 40.4, { variant: 2 });
-  addProp('sign', 40, 70.6, { variant: 3 });
+  addProp('sign', 162, 168.6, { variant: 0 });
+  addProp('sign', 160.6, 128, { variant: 1 });
+  addProp('sign', 190.5, 163.2, { variant: 2 });
+  addProp('sign', 161.5, 210, { variant: 3 });
 
   // ---------- 9. 树木 ----------
   const isTreeAllowed = (tx: number, tz: number): boolean => {
     const g = getG(tx, tz);
     if (!(g === T.GRASS || g === T.FOREST || g === T.GRASS_TUFT || g === T.GRASS_FLOWER || g === T.FLOWERS)) return false;
     if (solid[tz * NS + tx] === 1) return false;
-    // 药草园周边 / 广场周边 / 废墟核心 / 传送门 / 地牢门前留空
-    if (tx >= 11 && tx <= 25 && tz >= 60 && tz <= 74) return false;
-    if (tx >= 28 && tx <= 49 && tz >= 33 && tz <= 50) return false;
-    if (tx >= 6 && tx <= 22 && tz >= 6 && tz <= 21) return false;
-    if (tx >= 58 && tx <= 68 && tz >= 24 && tz <= 34) return false;
-    if (tx >= 79 && tx <= 93 && tz >= 28 && tz <= 46) return false;
-    if (tx >= 35 && tx <= 43 && tz >= 73 && tz <= 90) return false;
+    // 镇区 / 农田+药草园 / 遗迹 / 湖岸 / 传送门 / 地牢 / 营地留空
+    if (tx >= 126 && tx <= 192 && tz >= 133 && tz <= 186) return false;
+    if (tx >= 137 && tx <= 253 && tz >= 146 && tz <= 207) return false;
+    if (((tx - PLACES.ruins.tx) / 17) ** 2 + ((tz - PLACES.ruins.tz) / 13) ** 2 < 1.0) return false;
+    if (((tx - PLACES.lake.tx) / 22) ** 2 + ((tz - PLACES.lake.tz) / 16) ** 2 < 1.2) return false;
+    if (tx >= 178 && tx <= 190 && tz >= 133 && tz <= 147) return false;
+    if (tx >= 309 && tx <= 327 && tz >= 144 && tz <= 164) return false;
+    if (Math.hypot(tx - PLACES.forestCamp.tx, tz - PLACES.forestCamp.tz) <= 5) return false;
     return true;
   };
   const addTree = (tx: number, tz: number): void => {
@@ -416,87 +472,88 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     props.push({ kind: 'tree', x: tileToWorld(tx) + Math.round((hash2(tx, tz) - 0.5) * 6), y: tileToWorld(tz) + 4, r });
     markSolid(tx, tz);
   };
-  // 东部森林
-  for (let z = 5; z < 80; z++) {
-    for (let x = 67; x < NS - 3; x++) {
-      if (hash2(x * 11, z * 17) < 0.2 && isTreeAllowed(x, z)) addTree(x, z);
-    }
-  }
-  // 北部与西部疏林
-  for (let z = 5; z < 80; z++) {
-    for (let x = 4; x < 67; x++) {
-      const h = hash2(x * 19, z * 23);
-      const north = z < 22 && x >= 22 && x < 67;
-      const west = x < 9 && z >= 22 && z < 80;
-      const townEdge = (x < 12 || x > 59 || z < 19 || (z > 50 && z < 62)) && x >= 4;
-      const p = north ? 0.14 : west ? 0.13 : townEdge ? 0.055 : 0;
-      if (h < p && isTreeAllowed(x, z)) addTree(x, z);
-    }
-  }
-  // 清理：若树占用了怪物出生点，则移除
-  const clearAround = (tx: number, tz: number, rad: number): void => {
-    props.forEach((p) => {
-      if (p.kind !== 'tree') return;
-      const ptx = Math.floor(p.x / TILE);
-      const ptz = Math.floor(p.y / TILE);
-      if (Math.hypot(ptx - tx, ptz - tz) <= rad && solid[ptz * NS + ptx] === 1) {
-        // 清理标记由后续统一处理（见下方 spawn 位置调整）
+  // 东部大森林
+  {
+    const f = PLACES.forest;
+    for (let z = f.tz; z < f.tz + f.th; z++) {
+      for (let x = f.tx; x < f.tx + f.tw; x++) {
+        if (hash2(x * 11, z * 17) < 0.14 && isTreeAllowed(x, z)) addTree(x, z);
       }
-    });
-  };
-  void clearAround;
+    }
+  }
+  // 西北丘陵疏林
+  for (let z = 28; z < 124; z++) {
+    for (let x = 24; x < 156; x++) {
+      if (hash2(x * 19, z * 23) < 0.1 && isTreeAllowed(x, z)) addTree(x, z);
+    }
+  }
+  // 南部原野零星树丛
+  for (let z = 210; z < 306; z++) {
+    for (let x = 20; x < 245; x++) {
+      if (hash2(x * 29, z * 31) < 0.035 && isTreeAllowed(x, z)) addTree(x, z);
+    }
+  }
 
   // ---------- 10. 魔法灯（夜晚发光） ----------
   const lampTile = (tx: number, tz: number, kind: Lamp['kind'] = 'lamp'): void => {
     addLamp(tileToWorld(tx), tileToWorld(tz) - 6, kind);
   };
   // 广场
-  for (const [x, z] of [[31, 37], [45, 37], [31, 47], [45, 47], [38, 38], [38, 46], [34, 41], [42, 41]] as [number, number][]) {
+  for (const [x, z] of [[153, 156], [167, 156], [153, 166], [167, 166], [160, 157], [160, 166], [156, 160], [164, 160]] as [number, number][]) {
     lampTile(x, z);
   }
-  // 街道
-  for (const x of [12, 20, 28, 34, 44, 58, 68, 74, 80]) lampTile(x, 44);
-  for (const z of [8, 16, 24, 32, 44, 52, 60, 70, 76]) lampTile(40, z);
+  // 官道 / 主路路灯
+  for (const x of [24, 48, 72, 96, 120, 134, 142, 148, 171, 178, 198, 220, 244, 260, 276, 292, 308, 324, 342, 360]) lampTile(x, 163);
+  for (const z of [24, 48, 104, 124, 188, 208, 232, 256, 280, 300, 340]) lampTile(161, z);
   // 地标门前
-  for (const [x, z] of [[21, 37], [28, 37], [50, 35], [55, 35], [50, 60], [56, 60], [25, 59], [30, 60], [11, 43], [19, 43], [15, 33], [22, 34], [67, 40], [72, 39], [61, 56], [70, 56], [66, 18], [59, 19], [8, 51], [16, 49]] as [number, number][]) {
+  for (const [x, z] of [[149, 154], [157, 154], [172, 152], [178, 152], [168, 180], [176, 180], [144, 179], [150, 179], [134, 147], [174, 141], [164, 140], [132, 174], [132, 183], [182, 178]] as [number, number][]) {
     lampTile(x, z);
   }
   // 传送门：魔法蓝灯 + 石柱
-  addLamp(tileToWorld(62), tileToWorld(28), 'magic', [120, 225, 255], 44, 1);
-  addLamp(tileToWorld(64), tileToWorld(30), 'magic', [255, 122, 217], 38, 0.9);
-  for (const [x, z] of [[61, 27], [65, 27], [61, 31], [65, 31]] as [number, number][]) {
+  addLamp(tileToWorld(183), tileToWorld(139), 'magic', [120, 225, 255], 44, 1);
+  addLamp(tileToWorld(185), tileToWorld(141), 'magic', [255, 122, 217], 38, 0.9);
+  for (const [x, z] of [[182, 138], [186, 138], [182, 142], [186, 142]] as [number, number][]) {
     props.push({ kind: 'pillar', x: tileToWorld(x), y: tileToWorld(z) + 6, variant: 3 });
   }
   // 地牢火把 + 拱门幽光
-  addLamp(tileToWorld(82), tileToWorld(38.4), 'torch', [255, 150, 86], 52, 1.05);
-  addLamp(tileToWorld(86), tileToWorld(38.4), 'torch', [255, 150, 86], 52, 1.05);
-  addLamp(tileToWorld(84), tileToWorld(37), 'magic', [170, 120, 255], 46, 0.8);
+  addLamp(tileToWorld(316), tileToWorld(157.4), 'torch', [255, 150, 86], 52, 1.05);
+  addLamp(tileToWorld(320), tileToWorld(157.4), 'torch', [255, 150, 86], 52, 1.05);
+  addLamp(tileToWorld(318), tileToWorld(156), 'magic', [170, 120, 255], 46, 0.8);
   // 遗迹魔法火盆
-  addLamp(tileToWorld(11), tileToWorld(14), 'magic', [140, 220, 255], 30, 0.8);
-  addLamp(tileToWorld(17), tileToWorld(13), 'magic', [200, 140, 255], 30, 0.8);
+  addLamp(tileToWorld(70), tileToWorld(66), 'magic', [140, 220, 255], 30, 0.8);
+  addLamp(tileToWorld(82), tileToWorld(68), 'magic', [200, 140, 255], 30, 0.8);
   // 塔顶魔光
-  const towerCx = tileToWorld(27) - 8;
-  const towerCy = 50 * TILE - 46;
+  const towerCx = tileToWorld(147) - 8;
+  const towerCy = 170 * TILE - 46;
   addLamp(towerCx, towerCy, 'magic', [150, 200, 255], 52, 0.9);
 
-  // 地块上会被道具占用的草坪，统一成可读的装饰地块
-
   // ---------- 11. 交互物件 ----------
-  addObj('fountain', 38, 42, 40, '晨星喷泉');
-  addObj('board', 33, 40, 24, '委托告示板');
-  addObj('guild_door', 23.2, 37.4, 20, '冒险者公会');
-  addObj('anvil', 49.5, 34.9, 22, '铁匠铺熔炉');
-  addObj('tavern_door', 52, 60.6, 20, '醉月鹿酒馆');
-  addObj('tower_door', 26.6, 58.6, 20, '星辉魔法塔');
-  addObj('portal', 63, 30.2, 30, '星界传送门');
-  addObj('dungeon', 84, 39.9, 26, '腐朽地牢入口');
-  addObj('stele', 14, 14.4, 24, '古代石碑');
-  addObj('pond', 60, 67.2, 26, '月影池塘');
-  addObj('edge_rift_w', 3.9, 46, 26, '世界边缘裂隙');
-  addObj('edge_rift_n', 38, 5.2, 26, '世界边缘裂隙');
-  addObj('herb_garden', 19, 66, 44, '药草园');
+  addObj('fountain', 160, 160, 40, '晨星喷泉');
+  addObj('board', 155, 158.5, 24, '委托告示板');
+  addObj('guild_door', 151.2, 154.4, 20, '冒险者公会');
+  addObj('anvil', 172.5, 152.9, 22, '铁匠铺熔炉');
+  addObj('tavern_door', 172.5, 179.6, 20, '醉月鹿酒馆');
+  addObj('tower_door', 146.6, 178.6, 20, '星辉魔法塔');
+  addObj('portal', 184, 141.2, 30, '星界传送门');
+  addObj('dungeon', 318, 157.9, 26, '腐朽地牢入口');
+  addObj('stele', 72, 69.4, 24, '古代石碑');
+  addObj('pond', 188, 68, 26, '月影池塘');
+  addObj('edge_rift_w', 5.5, 162, 26, '世界边缘裂隙');
+  addObj('edge_rift_n', 160, 5.5, 26, '世界边缘裂隙');
+  addObj('herb_garden', 145, 188, 44, '药草园');
+  // 沿路发现点（v1.4）：宝箱 / 营地 / 钓鱼点 / 断碑 / 迷路旅人（由 game.ts 动态绘制，支持开启状态）
+  for (const poi of POIS) {
+    objectInteractables.push({
+      id: `poi_${poi.id}`,
+      kind: 'object',
+      x: tileToWorld(poi.tx),
+      y: tileToWorld(poi.tz),
+      r: 26,
+      label: poi.name,
+    });
+  }
   // 可采集月光草
-  const herbSpots: [number, number][] = [[16, 64], [19, 66], [17, 68]];
+  const herbSpots: [number, number][] = [[143, 186], [146, 188], [144, 190]];
   herbSpots.forEach(([tx, tz], i) => {
     objectInteractables.push({
       id: `herb_${i}`,
@@ -512,42 +569,59 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
 
   // ---------- 12. NPC 与魔物出生点 ----------
   const npcSpawns: NpcSpawn[] = [
-    { id: 'mira', name: '接待员·米拉', sprite: 'mira', portrait: 8, tx: 26, tz: 38, wander: false, range: 0, speed: 0 },
-    { id: 'roland', name: '卫兵·罗兰', sprite: 'guard', portrait: 2, tx: 35, tz: 37, wander: false, range: 0, speed: 0 },
-    { id: 'balo', name: '行商·巴洛', sprite: 'balo', portrait: 9, tx: 33.4, tz: 38.4, wander: false, range: 0, speed: 0 },
-    { id: 'geln', name: '铁匠·格伦', sprite: 'villager', portrait: 1, tx: 52.4, tz: 34.6, wander: false, range: 0, speed: 0 },
-    { id: 'rosa', name: '老板娘·罗莎', sprite: 'innkeeper', portrait: 5, tx: 55.4, tz: 60.6, wander: false, range: 0, speed: 0 },
-    { id: 'luna', name: '学徒法师·露娜', sprite: 'mage', portrait: 4, tx: 30, tz: 60.6, wander: false, range: 0, speed: 0 },
-    { id: 'vera', name: '草药师·薇拉', sprite: 'villager', portrait: 1, tx: 25.6, tz: 68.6, wander: false, range: 0, speed: 0 },
-    { id: 'aila', name: '觉醒者·艾拉', sprite: 'awakened', portrait: 6, tx: 15.5, tz: 17.2, wander: false, range: 0, speed: 0 },
-    { id: 'ranger', name: '巡林客·芬', sprite: 'guard', portrait: 2, tx: 78, tz: 40, wander: false, range: 0, speed: 0 },
-    { id: 'tom', name: '镇民·托姆', sprite: 'villager', portrait: 1, tx: 40.5, tz: 39.5, wander: true, range: 52, speed: 18 },
-    { id: 'lily', name: '杂货商·莉莉', sprite: 'lily', portrait: 10, tx: 41, tz: 46.8, wander: true, range: 44, speed: 17 },
-    { id: 'pip', name: '酒客·老皮', sprite: 'innkeeper', portrait: 5, tx: 48.5, tz: 61.8, wander: true, range: 40, speed: 16 },
-    { id: 'nico', name: '采药少女·妮可', sprite: 'villager', portrait: 1, tx: 20.5, tz: 70.5, wander: true, range: 28, speed: 16 },
-    { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 2, tx: 39, tz: 23, wander: true, range: 46, speed: 19 },
+    { id: 'mira', name: '接待员·米拉', sprite: 'mira', portrait: 8, tx: 154, tz: 155.2, wander: false, range: 0, speed: 0 },
+    { id: 'roland', name: '卫兵·罗兰', sprite: 'guard', portrait: 2, tx: 161, tz: 155.5, wander: false, range: 0, speed: 0 },
+    { id: 'balo', name: '行商·巴洛', sprite: 'balo', portrait: 9, tx: 156.8, tz: 156.4, wander: false, range: 0, speed: 0 },
+    { id: 'geln', name: '铁匠·格伦', sprite: 'villager', portrait: 1, tx: 174.5, tz: 152.4, wander: false, range: 0, speed: 0 },
+    { id: 'rosa', name: '老板娘·罗莎', sprite: 'innkeeper', portrait: 5, tx: 175.8, tz: 179.6, wander: false, range: 0, speed: 0 },
+    { id: 'luna', name: '学徒法师·露娜', sprite: 'mage', portrait: 4, tx: 151, tz: 179.2, wander: false, range: 0, speed: 0 },
+    { id: 'vera', name: '草药师·薇拉', sprite: 'villager', portrait: 1, tx: 151.8, tz: 190.2, wander: false, range: 0, speed: 0 },
+    { id: 'aila', name: '觉醒者·艾拉', sprite: 'awakened', portrait: 6, tx: 74, tz: 71.7, wander: false, range: 0, speed: 0 },
+    { id: 'ranger', name: '巡林客·芬', sprite: 'guard', portrait: 2, tx: 272, tz: 197, wander: false, range: 0, speed: 0 },
+    { id: 'tom', name: '镇民·托姆', sprite: 'villager', portrait: 1, tx: 166, tz: 160.5, wander: true, range: 52, speed: 18 },
+    { id: 'lily', name: '杂货商·莉莉', sprite: 'lily', portrait: 10, tx: 163.5, tz: 164.5, wander: true, range: 44, speed: 17 },
+    { id: 'pip', name: '酒客·老皮', sprite: 'innkeeper', portrait: 5, tx: 170.8, tz: 181, wander: true, range: 40, speed: 16 },
+    { id: 'nico', name: '采药少女·妮可', sprite: 'villager', portrait: 1, tx: 147.5, tz: 192.5, wander: true, range: 28, speed: 16 },
+    { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 2, tx: 159.5, tz: 131, wander: true, range: 46, speed: 19 },
   ];
 
   const monsterSpawns: MonsterSpawn[] = [
-    // 史莱姆：池塘与森林外围
-    { kind: 'slime', tx: 55, tz: 66 },
-    { kind: 'slime', tx: 64, tz: 66 },
-    { kind: 'slime', tx: 69, tz: 70 },
-    { kind: 'slime', tx: 72, tz: 75 },
-    { kind: 'slime', tx: 75, tz: 63 },
-    { kind: 'slime', tx: 72, tz: 56 },
-    { kind: 'slime', tx: 71, tz: 49 },
-    { kind: 'slime', tx: 76, tz: 45.5 },
-    { kind: 'slime', tx: 66, tz: 59 },
-    // 哥布林：遗迹外围与地牢附近
-    { kind: 'goblin', tx: 12, tz: 21 },
-    { kind: 'goblin', tx: 19, tz: 21 },
-    { kind: 'goblin', tx: 22, tz: 17 },
-    { kind: 'goblin', tx: 79, tz: 44 },
-    { kind: 'goblin', tx: 86, tz: 41 },
-    { kind: 'goblin', tx: 77, tz: 36 },
-    { kind: 'goblin', tx: 75, tz: 32 },
-    { kind: 'goblin', tx: 83, tz: 46 },
+    // 史莱姆：近郊练习点（农田边）与月影湖岸、森林外围
+    { kind: 'slime', tx: 200, tz: 156 },
+    { kind: 'slime', tx: 212, tz: 170 },
+    { kind: 'slime', tx: 206, tz: 184 },
+    { kind: 'slime', tx: 230, tz: 170 },
+    { kind: 'slime', tx: 236, tz: 184 },
+    { kind: 'slime', tx: 180, tz: 76 },
+    { kind: 'slime', tx: 190, tz: 78 },
+    { kind: 'slime', tx: 202, tz: 76 },
+    { kind: 'slime', tx: 208, tz: 84 },
+    { kind: 'slime', tx: 184, tz: 88 },
+    { kind: 'slime', tx: 198, tz: 94 },
+    { kind: 'slime', tx: 256, tz: 150 },
+    { kind: 'slime', tx: 260, tz: 172 },
+    { kind: 'slime', tx: 254, tz: 194 },
+    { kind: 'slime', tx: 258, tz: 216 },
+    // 哥布林：西北遗迹外围与东部森林（地牢周边）
+    { kind: 'goblin', tx: 60, tz: 82 },
+    { kind: 'goblin', tx: 74, tz: 84 },
+    { kind: 'goblin', tx: 88, tz: 82 },
+    { kind: 'goblin', tx: 68, tz: 56 },
+    { kind: 'goblin', tx: 84, tz: 58 },
+    { kind: 'goblin', tx: 56, tz: 68 },
+    { kind: 'goblin', tx: 304, tz: 146 },
+    { kind: 'goblin', tx: 310, tz: 162 },
+    { kind: 'goblin', tx: 330, tz: 146 },
+    { kind: 'goblin', tx: 332, tz: 162 },
+    { kind: 'goblin', tx: 306, tz: 178 },
+    { kind: 'goblin', tx: 328, tz: 180 },
+    { kind: 'goblin', tx: 340, tz: 150 },
+    { kind: 'goblin', tx: 338, tz: 188 },
+    // 精英 / 头目（v1.4）：沿路小挑战，掉落更多墨
+    { kind: 'goblin', tx: 300, tz: 180, elite: true, name: '山贼头目' },
+    { kind: 'goblin', tx: 68, tz: 60, elite: true, name: '遗迹守卫' },
+    { kind: 'goblin', tx: 336, tz: 172, elite: true, name: '森林巨哥布林' },
+    { kind: 'slime', tx: 216, tz: 196, elite: true, name: '巨型史莱姆' },
   ];
 
   // 地牢入口前方清空树木（让石拱门在夜景里清晰可读）
@@ -556,7 +630,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     if (p.kind !== 'tree') continue;
     const ptx = Math.floor(p.x / TILE);
     const ptz = Math.floor(p.y / TILE);
-    if (ptx >= 78 && ptx <= 91 && ptz >= 30 && ptz <= 47) {
+    if (ptx >= PLACES.dungeon.tx - 3 && ptx <= PLACES.dungeon.tx + PLACES.dungeon.tw + 2 && ptz >= PLACES.dungeon.tz - 5 && ptz <= PLACES.dungeon.tz + PLACES.dungeon.th + 7) {
       clearSolid(ptx, ptz);
       props.splice(i, 1);
     }
@@ -665,8 +739,8 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   }
   // 传送门光柱（静态底座）
   {
-    const px = tileToWorld(63);
-    const py = tileToWorld(29);
+    const px = tileToWorld(PLACES.portal.tx);
+    const py = tileToWorld(PLACES.portal.tz);
     const s = env?.portal;
     const sw = s?.img?.naturalWidth ? s.img.naturalWidth / envHd : 64;
     const sh = s?.img?.naturalHeight ? s.img.naturalHeight / envHd : 44;
@@ -759,13 +833,17 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
         }
       }
     }
-    // 广场中央十字纹饰（外圈）——只落在包含它的分块里
-    if (wx <= 616 + 96 && wx + CHUNK_PX >= 616 - 96 && wy <= 680 + 96 && wy + CHUNK_PX >= 680 - 96) {
-      c.strokeStyle = 'rgba(127,231,255,0.18)';
-      c.lineWidth = 2;
-      c.strokeRect(616 - 92, 680 - 92, 184, 184);
-      c.strokeStyle = 'rgba(240,199,90,0.2)';
-      c.strokeRect(616 - 76, 680 - 76, 152, 152);
+    // 广场中央纹饰（外圈）——只落在包含它的分块里
+    {
+      const plazaCx = tileToWorld(PLACES.fountain.tx);
+      const plazaCy = tileToWorld(PLACES.fountain.tz);
+      if (wx <= plazaCx + 96 && wx + CHUNK_PX >= plazaCx - 96 && wy <= plazaCy + 96 && wy + CHUNK_PX >= plazaCy - 96) {
+        c.strokeStyle = 'rgba(127,231,255,0.18)';
+        c.lineWidth = 2;
+        c.strokeRect(plazaCx - 92, plazaCy - 92, 184, 184);
+        c.strokeStyle = 'rgba(240,199,90,0.2)';
+        c.strokeRect(plazaCx - 76, plazaCy - 76, 152, 152);
+      }
     }
     // 建筑 / 摊位 / 道具 / 灯杆 / 传送门（按 y 排序；只画与本块相交的）
     for (const j of jobs) {
@@ -881,7 +959,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   };
 
   // 玩家出生点：广场南侧，喷泉下方
-  const playerSpawn = { x: tileToWorld(38), y: tileToWorld(45) };
+  const playerSpawn = { x: tileToWorld(PLACES.spawn.tx), y: tileToWorld(PLACES.spawn.tz) };
 
   return {
     ground,
@@ -896,8 +974,8 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     playerSpawn,
     drawStatic,
     miniCanvas,
-    portal: { x: tileToWorld(63), y: tileToWorld(29) },
-    tower: { x: towerCx, y: 50 * TILE - 34 },
+    portal: { x: tileToWorld(PLACES.portal.tx), y: tileToWorld(PLACES.portal.tz) },
+    tower: { x: towerCx, y: 170 * TILE - 34 },
     isSolidAt,
     circleBlocked,
     moveWithCollision,
@@ -1637,6 +1715,159 @@ function drawProp(ctx: CanvasRenderingContext2D, p: WorldProp, env: EnvAssets | 
       ctx.fillRect(x - 6, y - 3, 4, 3);
       break;
     }
+  }
+}
+
+/** 沿路发现点的程序化精灵（动态绘制：宝箱开启后换外观、火堆随时间闪动） */
+export function drawPoiSprite(
+  ctx: CanvasRenderingContext2D,
+  kind: PoiKind,
+  x: number,
+  y: number,
+  opened: boolean,
+  time: number
+): void {
+  const px = Math.round(x);
+  const py = Math.round(y);
+  ctx.fillStyle = 'rgba(4,6,16,0.34)';
+  ctx.fillRect(px - 10, py + 1, 22, 4);
+  if (kind === 'chest') {
+    ctx.fillStyle = '#3a2418';
+    ctx.fillRect(px - 10, py - 12, 20, 13);
+    ctx.fillStyle = '#8a6238';
+    ctx.fillRect(px - 9, py - 11, 18, 11);
+    ctx.fillStyle = '#5c4028';
+    ctx.fillRect(px - 9, py - 6, 18, 2);
+    ctx.fillStyle = '#c9d2e8';
+    ctx.fillRect(px - 4, py - 11, 2, 11);
+    ctx.fillRect(px + 3, py - 11, 2, 11);
+    ctx.fillStyle = '#f0c75a';
+    ctx.fillRect(px - 2, py - 7, 4, 4);
+    if (!opened) {
+      ctx.fillStyle = '#4a3220';
+      ctx.fillRect(px - 11, py - 16, 22, 5);
+      ctx.fillStyle = '#a07044';
+      ctx.fillRect(px - 10, py - 15, 20, 2);
+      ctx.fillStyle = '#3f7a4f';
+      ctx.fillRect(px - 8, py - 18, 6, 3);
+      ctx.fillRect(px + 2, py - 17, 7, 3);
+      ctx.fillRect(px - 3, py - 20, 3, 5);
+      const glint = 0.5 + 0.5 * Math.sin(time * 3);
+      ctx.fillStyle = `rgba(255,232,154,${(0.35 + glint * 0.55).toFixed(2)})`;
+      ctx.fillRect(px + 6, py - 19, 2, 2);
+    } else {
+      ctx.fillStyle = '#2a1a10';
+      ctx.fillRect(px - 9, py - 12, 18, 5);
+      ctx.fillStyle = '#4a3220';
+      ctx.fillRect(px - 11, py - 20, 22, 4);
+      ctx.fillStyle = '#7a5634';
+      ctx.fillRect(px - 10, py - 19, 20, 2);
+      ctx.fillStyle = '#3f7a4f';
+      ctx.fillRect(px - 7, py - 16, 4, 3);
+      ctx.fillRect(px + 4, py - 15, 3, 3);
+    }
+    return;
+  }
+  if (kind === 'camp') {
+    // 帐篷
+    ctx.fillStyle = '#4a3a2e';
+    ctx.fillRect(px - 22, py - 14, 18, 14);
+    ctx.fillStyle = '#6e5a44';
+    ctx.beginPath();
+    ctx.moveTo(px - 13, py - 30);
+    ctx.lineTo(px - 4, py - 14);
+    ctx.lineTo(px - 22, py - 14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#2a1a10';
+    ctx.fillRect(px - 15, py - 17, 5, 17);
+    ctx.fillStyle = '#8a724f';
+    ctx.fillRect(px - 22, py - 14, 18, 2);
+    // 火塘
+    ctx.fillStyle = '#5a5f7c';
+    ctx.fillRect(px + 2, py - 3, 12, 3);
+    ctx.fillStyle = '#7a819e';
+    ctx.fillRect(px + 4, py - 5, 3, 2);
+    ctx.fillRect(px + 9, py - 5, 3, 2);
+    const f = Math.floor(time * 8) % 3;
+    ctx.fillStyle = 'rgba(255,154,74,0.22)';
+    ctx.fillRect(px + 1, py - 18, 14, 14);
+    ctx.fillStyle = '#ff9a4a';
+    ctx.fillRect(px + 5, py - 10 - f, 6, 7);
+    ctx.fillStyle = '#ffd45a';
+    ctx.fillRect(px + 7, py - 8 - f, 2, 4);
+    return;
+  }
+  if (kind === 'fishing') {
+    // 木桩 + 钓竿 + 鱼漂
+    ctx.fillStyle = '#4a3220';
+    ctx.fillRect(px - 12, py - 12, 4, 14);
+    ctx.fillStyle = '#8a6238';
+    ctx.fillRect(px - 11, py - 12, 2, 14);
+    ctx.fillStyle = '#6e5a44';
+    ctx.fillRect(px - 14, py - 22, 3, 12);
+    ctx.fillStyle = '#c9b78f';
+    ctx.fillRect(px - 13, py - 22, 2, 4);
+    ctx.fillStyle = 'rgba(230,240,255,0.75)';
+    ctx.fillRect(px - 12, py - 22, 1, 8);
+    ctx.fillRect(px - 6, py - 14, 1, 6);
+    const bob = Math.round(Math.sin(time * 3) * 1);
+    ctx.fillStyle = '#d63a4c';
+    ctx.fillRect(px - 7, py - 8 + bob, 3, 3);
+    ctx.fillStyle = '#f5f3ea';
+    ctx.fillRect(px - 7, py - 5 + bob, 3, 2);
+    return;
+  }
+  if (kind === 'stele') {
+    // 断碑：半截石碑 + 断口 + 发光符文
+    ctx.fillStyle = '#3a3550';
+    ctx.fillRect(px - 8, py - 16, 16, 17);
+    ctx.fillStyle = '#6a6490';
+    ctx.fillRect(px - 6, py - 14, 12, 14);
+    ctx.fillStyle = '#8a84b0';
+    ctx.fillRect(px - 6, py - 14, 3, 14);
+    ctx.fillStyle = '#4a4568';
+    ctx.fillRect(px + 1, py - 19, 5, 4);
+    ctx.fillRect(px - 7, py - 18, 4, 3);
+    const glow = 0.45 + 0.35 * Math.sin(time * 2.4);
+    ctx.fillStyle = `rgba(127,231,255,${glow.toFixed(2)})`;
+    ctx.fillRect(px - 2, py - 11, 4, 2);
+    ctx.fillRect(px - 1, py - 9, 2, 5);
+    ctx.fillRect(px - 3, py - 3, 6, 1);
+    ctx.fillStyle = '#3f6250';
+    ctx.fillRect(px - 6, py - 3, 4, 3);
+    return;
+  }
+  // traveler：背着行囊、戴破草帽的小人；未交谈时头顶浮着问号
+  ctx.fillStyle = '#3b4a6b';
+  ctx.fillRect(px - 5, py - 14, 10, 12);
+  ctx.fillStyle = '#5a6a92';
+  ctx.fillRect(px - 4, py - 13, 5, 9);
+  ctx.fillStyle = '#2a1a10';
+  ctx.fillRect(px - 5, py - 4, 4, 4);
+  ctx.fillRect(px + 2, py - 4, 4, 4);
+  ctx.fillStyle = '#e8c9a0';
+  ctx.fillRect(px - 4, py - 21, 8, 7);
+  ctx.fillStyle = '#2a1a10';
+  ctx.fillRect(px - 2, py - 18, 1, 2);
+  ctx.fillRect(px + 2, py - 18, 1, 2);
+  ctx.fillStyle = '#c9a53f';
+  ctx.fillRect(px - 8, py - 23, 16, 3);
+  ctx.fillStyle = '#e0bd58';
+  ctx.fillRect(px - 5, py - 27, 10, 4);
+  ctx.fillStyle = '#7a5634';
+  ctx.fillRect(px + 4, py - 15, 5, 9);
+  ctx.fillStyle = '#a07044';
+  ctx.fillRect(px + 5, py - 14, 3, 3);
+  if (!opened) {
+    const bob = Math.round(Math.sin(time * 3) * 2);
+    ctx.fillStyle = '#0b0c1a';
+    ctx.fillRect(px - 5, py - 40 + bob, 10, 12);
+    ctx.fillStyle = '#ffd45a';
+    ctx.fillRect(px - 4, py - 39 + bob, 8, 10);
+    ctx.fillStyle = '#3a2a10';
+    ctx.fillRect(px - 1, py - 37 + bob, 2, 4);
+    ctx.fillRect(px - 1, py - 31 + bob, 2, 2);
   }
 }
 

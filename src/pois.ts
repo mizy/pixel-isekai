@@ -1,0 +1,302 @@
+// 沿路发现点（v1.4）：不改变主线，只把 384×384 的镇外距离填上可探索的内容。
+// 坐标单位：格（1 格 = 8m）；与 world.ts 的交互物件、game.ts 的对话奖励、save.ts 的发现记录共用。
+export type PoiKind = 'chest' | 'camp' | 'fishing' | 'stele' | 'traveler';
+
+export interface PoiReward {
+  ink?: number;
+  coin?: number;
+  herb?: number;
+}
+
+export interface PoiDef {
+  id: string;
+  kind: PoiKind;
+  name: string;
+  /** 所在区域（仅用于提示文案） */
+  area: string;
+  tx: number;
+  tz: number;
+  /** 交互时的一句动词（"调查" / "打开" / "垂钓" 等） */
+  verb: string;
+  /** 交互对话（2–3 行） */
+  text: string[];
+  /** 已领取的一次性奖励 */
+  oneTimeReward?: PoiReward;
+  /** 可重复领取的奖励（配合 cooldownHours） */
+  repeatReward?: PoiReward;
+  /** 可重复交互的冷却（游戏小时） */
+  cooldownHours?: number;
+  /** 是否回满生命与魔力（野营地） */
+  heal?: boolean;
+  /** 一次性内容用完后 / 冷却中显示的短句 */
+  doneText: string;
+  /** 冷却中显示的短句 */
+  waitText?: string;
+}
+
+export const POIS: PoiDef[] = [
+  // ---------- 镇北山道 → 月影湖 ----------
+  {
+    id: 'camp_north',
+    kind: 'camp',
+    name: '山道野营地',
+    area: '镇北山道',
+    tx: 171,
+    tz: 99,
+    verb: '休整',
+    text: [
+      '山道旁有一处背风的营地：石头围成的火塘还温着，帐篷上落着几片没画完的叶子。',
+      '你在火塘边歇了歇脚。谁在这儿生过火？大概是赶路去月影湖的旅人。',
+    ],
+    heal: true,
+    cooldownHours: 2,
+    oneTimeReward: { coin: 2 },
+    doneText: '火塘已经凉了，你坐下来喘了口气。',
+    waitText: '刚歇过脚，火塘还没重新烧起来。',
+  },
+  {
+    id: 'stele_north',
+    kind: 'stele',
+    name: '断碑·北山道',
+    area: '镇北山道',
+    tx: 166,
+    tz: 122,
+    verb: '查看',
+    text: [
+      '半截石碑歪在草里，碑面被风雨磨平，只剩几个方块字还能认：「……向北，水声起。」',
+      '你伸手摸了摸碑面，指尖沾到一点没干透的墨。',
+    ],
+    oneTimeReward: { ink: 2 },
+    doneText: '碑上的字迹安安静静的，墨已经干了。',
+  },
+  {
+    id: 'traveler_north',
+    kind: 'traveler',
+    name: '迷路旅人',
+    area: '镇北山道',
+    tx: 182,
+    tz: 86,
+    verb: '交谈',
+    text: [
+      '一个背着行囊的旅人蹲在路边，正对着岔路发愁。',
+      '「往北是月影湖，往西过溪是遗迹——我绕了三圈又回来了。谢谢你分的干粮钱，这地图真该画清楚些。」',
+    ],
+    oneTimeReward: { coin: 4 },
+    doneText: '「顺着这条路走就到湖了，这回我记牢了。」',
+  },
+  {
+    id: 'fishing_lake',
+    kind: 'fishing',
+    name: '月影湖钓鱼点',
+    area: '月影湖',
+    tx: 202,
+    tz: 66,
+    verb: '垂钓',
+    text: [
+      '南岸的浅滩上搁着一截旧木栈桥，湖面浮着两轮月亮。',
+      '你甩下鱼线，水波一圈圈荡开。',
+    ],
+    repeatReward: { herb: 1 },
+    cooldownHours: 2,
+    oneTimeReward: { coin: 2 },
+    doneText: '湖面很平静，今天先钓到这儿。',
+    waitText: '鱼还没聚回来，过一会儿再来吧。',
+  },
+
+  // ---------- 镇西 → 溪流 → 西北遗迹 ----------
+  {
+    id: 'stele_west',
+    kind: 'stele',
+    name: '断碑·溪畔',
+    area: '西北溪畔',
+    tx: 132,
+    tz: 74,
+    verb: '查看',
+    text: [
+      '溪水边的断碑只剩半边，字迹被水汽泡得发胀：「……此溪为界，过桥者——」后半句断了。',
+      '你擦掉碑上的青苔，露出一小段发光的符文。',
+    ],
+    oneTimeReward: { ink: 2 },
+    doneText: '断碑立在溪边，符文已经暗下去了。',
+  },
+  {
+    id: 'fishing_creek',
+    kind: 'fishing',
+    name: '溪边钓鱼点',
+    area: '西北溪畔',
+    tx: 114,
+    tz: 82,
+    verb: '垂钓',
+    text: [
+      '溪水清得能看见底下的鹅卵石，一根木桩上还拴着半截鱼线。',
+      '你借了那根鱼线，在溪边坐了一会儿。',
+    ],
+    repeatReward: { herb: 1 },
+    cooldownHours: 2,
+    oneTimeReward: { coin: 2 },
+    doneText: '溪水哗哗地流，鱼线轻轻晃了一下。',
+    waitText: '溪里的鱼被你惊跑了，等一会儿再来。',
+  },
+  {
+    id: 'chest_west',
+    kind: 'chest',
+    name: '藤蔓宝箱·溪畔',
+    area: '西北溪畔',
+    tx: 104,
+    tz: 64,
+    verb: '打开',
+    text: [
+      '一只旧木箱半埋在溪边草丛里，箱盖缠满了青藤。',
+      '你拨开藤蔓，箱扣「咔」地弹开了。',
+    ],
+    oneTimeReward: { ink: 3, coin: 6 },
+    doneText: '木箱空了，只剩几根断掉的藤蔓。',
+  },
+  {
+    id: 'camp_west',
+    kind: 'camp',
+    name: '溪畔旧营地',
+    area: '西北溪畔',
+    tx: 96,
+    tz: 80,
+    verb: '休整',
+    text: [
+      '溪边有一处旧营地，木架塌了一半，火塘里积着雨水。',
+      '你在背风处坐下来，把鞋里的水倒干净。',
+    ],
+    heal: true,
+    cooldownHours: 2,
+    oneTimeReward: { coin: 2 },
+    doneText: '旧营地的木架在风里轻轻响。',
+    waitText: '刚在这里歇过，先把火塘晾一晾。',
+  },
+
+  // ---------- 东部森林 → 地牢林道 ----------
+  {
+    id: 'traveler_forest',
+    kind: 'traveler',
+    name: '迷路旅人',
+    area: '东部森林',
+    tx: 258,
+    tz: 168,
+    verb: '交谈',
+    text: [
+      '一个戴着破草帽的旅人在林缘打转，手里攥着画歪的地图。',
+      '「林子东边有个石拱门，我进去看了一眼就出来了……不对，是没敢进去。顺着官道往西走就能回镇子，别学我乱拐。」',
+    ],
+    oneTimeReward: { coin: 4 },
+    doneText: '「顺着官道往西，别拐进林子里。」',
+  },
+  {
+    id: 'stele_forest',
+    kind: 'stele',
+    name: '断碑·林道',
+    area: '东部森林',
+    tx: 284,
+    tz: 166,
+    verb: '查看',
+    text: [
+      '林道边的断碑爬满青苔，碑上刻着：「东行入林，勿听门后低语。」',
+      '碑脚压着一枚风干的墨滴，像是谁故意留下的记号。',
+    ],
+    oneTimeReward: { ink: 2 },
+    doneText: '断碑上的字被苔藓盖住了一半。',
+  },
+  {
+    id: 'chest_forest',
+    kind: 'chest',
+    name: '藤蔓宝箱·林间',
+    area: '东部森林',
+    tx: 292,
+    tz: 186,
+    verb: '打开',
+    text: [
+      '一棵老树根下卡着只木箱，箱盖上垂着几条发亮的藤蔓。',
+      '你扯断藤蔓，锁扣早就锈开了。',
+    ],
+    oneTimeReward: { ink: 3, coin: 6 },
+    doneText: '树根下只剩一只空木箱。',
+  },
+  {
+    id: 'camp_bandit',
+    kind: 'camp',
+    name: '山贼营地',
+    area: '东部森林',
+    tx: 300,
+    tz: 176,
+    verb: '搜刮',
+    text: [
+      '林间空地上搭着两顶破帐篷，火堆还没熄，地上散着几枚铜币。',
+      '「头儿」应该就在附近转悠——拿了东西就快走。',
+    ],
+    heal: true,
+    cooldownHours: 2,
+    oneTimeReward: { coin: 5 },
+    doneText: '火堆快熄了，帐篷里空无一人。',
+    waitText: '山贼营地已经被翻过一遍了，过会儿再来看看。',
+  },
+
+  // ---------- 南野 / 月影河畔 ----------
+  {
+    id: 'fishing_river',
+    kind: 'fishing',
+    name: '月影河钓鱼点',
+    area: '月影河畔',
+    tx: 146,
+    tz: 312,
+    verb: '垂钓',
+    text: [
+      '木桥下游的河湾水势平缓，岸边插着一根不知道谁留下的钓竿。',
+      '你握着钓竿等了一会儿，河面映着这一页的尽头。',
+    ],
+    repeatReward: { herb: 1 },
+    cooldownHours: 2,
+    oneTimeReward: { coin: 2 },
+    doneText: '河水慢慢流着，鱼漂一动不动。',
+    waitText: '鱼漂刚安静下来，再等等吧。',
+  },
+  {
+    id: 'camp_south',
+    kind: 'camp',
+    name: '河畔野营地',
+    area: '月影河畔',
+    tx: 176,
+    tz: 298,
+    verb: '休整',
+    text: [
+      '河边的草坡上有一处被踩平的营地，远处能听见桥板吱呀作响。',
+      '你在这里歇了歇脚，风吹过原野。',
+    ],
+    heal: true,
+    cooldownHours: 2,
+    oneTimeReward: { coin: 2 },
+    doneText: '草坡被风吹得沙沙响。',
+    waitText: '刚歇过脚，先在附近走走吧。',
+  },
+  {
+    id: 'chest_south',
+    kind: 'chest',
+    name: '旧木箱·南野',
+    area: '月影河畔',
+    tx: 148,
+    tz: 282,
+    verb: '打开',
+    text: [
+      '南边原野的灌木丛里露出一个箱角，锁上全是泥。',
+      '你擦干净锁眼，把箱子撬了开来。',
+    ],
+    oneTimeReward: { ink: 2, coin: 4 },
+    doneText: '灌木丛里只剩一只空木箱。',
+  },
+];
+
+export const POI_BY_ID: Record<string, PoiDef> = Object.fromEntries(POIS.map((p) => [p.id, p]));
+export const POI_TOTAL = POIS.length;
+
+export interface PoiSave {
+  found: boolean;
+  /** 一次性内容是否已领取（可重复交互点：首次奖励是否已拿） */
+  opened: boolean;
+  /** 可重复交互点的下次可用时间（绝对游戏小时） */
+  usedAbs: number;
+}

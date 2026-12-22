@@ -10,6 +10,32 @@
 > - 主角新增 `public/assets/ai/hero-fullbody.png`（404×1024 透明 PNG，≤32 色），行囊新增「4 角色」页展示立绘 + 属性/装备摘要。
 > - 采样：原图 → HSV 色键/去溢色/连通域去噪 → 面积均值缩小（质量优先）→ alpha 二值化 → median-cut + Lloyd k-means 限色（角色 ≤32 色；环境瓦片/部件/建筑 ≤64，标题 160，材质 40）→ 运行时 `imageSmoothingEnabled=false` 1:1 / 整数倍最近邻输出（对话头像/立绘按插画高质量缩放）。
 
+## A0. 第一幕现代幕 + 现代装主角 hero-civil（v1.2，2026-12-22）
+
+> 本节为 v1.2 新增；角色/环境旧管线（下方 A/B/C）保持不变。`pnpm assets` 只重画程序化回退，不写 `public/assets/ai/`。
+
+| 文件 | 作用 |
+|---|---|
+| `modern.json` | 第一幕现代幕 key art 的提示词、来源、裁切参数（phone/canvas/window）、`hero-civil` 说明与生成日期 |
+| `modern-generate.mjs`（`pnpm ai-modern:generate`） | 串行调用 `pnpm doubao:image --prompt … --out-dir … --new-chat`（execFile 参数数组）；原始图 `.verify/ai-modern/raw-keyart.png`（2848×1600，不入库）；额度耗尽立即报错停止，不自动走付费 CodeBuddy |
+| `modern-build.mjs`（`pnpm ai-modern:build`） | 用 macOS `sips` 将 keyart 缩到 **1920×1080**、按 `modern.json` 裁切 phone（512）/canvas（611×640）/window（896×640），输出 `public/assets/ai/modern/` 与 `scripts/ai-art/modern-manifest.json`（sha256/尺寸/提示词/来源） |
+| `generation-log.json`（`.verify/ai-modern/`） | 豆包生成日志（URL/耗时/字节/hash） |
+| `characters.json` → `hero-civil` | 现代装主角描述（深蓝短发、无发带、无剑；灰橙拼色冲锋衣 + 深色卫衣 + 牛仔裤 + 运动鞋；绿底）与 raw/walk/faces 路径；经 `generate.mjs --only hero-civil` 生成 2048 原图，再 `build.mjs --only hero-civil` 输出 `public/assets/ai/sprites/hero-civil.png`（1152×384，72×96/帧，≤32 色）与 `public/assets/ai/portraits-hd/hero-civil.png`（512×512） |
+
+- 提示词（keyart）：精致二次元厚涂插画，16:9 横幅，现代都市深夜出租画室/卧室一角，暖黄台灯 vs 冷蓝雨夜城市；右侧木书桌显示器里是未画完像素画（晨星镇红蓝屋顶/星辉塔/蓝斗篷小人），桌上有数位板/数位笔/速写本/咖啡罐/泡面/缴费单/便签；左侧床头柜亮屏手机（聊天气泡）；大窗雨雾城市零星灯火；椅背灰橙拼色现代冲锋衣 + 灰色卫衣/牛仔裤；无人物正脸、无文字/水印/logo/招牌，安静疲惫有一点温暖。（全文见 `modern.json`）
+- 裁切特写（不另耗生图额度）：phone `{x:220,y:1030,w:380,h:380}`；canvas `{x:1980,y:250,w:840,h:880}`；window `{x:120,y:0,w:1260,h:900}`（坐标基于 2848×1600 原始图）。
+- `hero-civil` 提示词：16-bit pixel art RPG sprite sheet 4×4 + 4×2 表情表；young modern freelance illustrator man、short messy dark navy-blue hair、**absolutely no headband / no hairband / no sword or weapon**、grey and orange color-block windbreaker with hood down over dark charcoal hoodie、blue denim jeans、grey-white sneakers；`#00FF00` 纯绿底；chibi ~2.5 头身、2–3px 深色描边、≤24 色。
+- 运行顺序（本机 CAH 豆包链路）：
+  ```bash
+  pnpm ai-modern:generate                 # 仅 keyart；额度不足会报错并停（已生成 raw 时跳过）
+  pnpm ai-modern:build                    # 1920×1080 + 3 张特写 + modern-manifest.json
+  node scripts/ai-art/generate.mjs --only hero-civil --asset walk
+  node scripts/ai-art/generate.mjs --only hero-civil --asset faces
+  node scripts/ai-art/build.mjs --only hero-civil
+  ```
+- 额度记录：2026-12-21 23:58 CST 探测时豆包提示「今日图片生成免费额度已用完」；2026-12-22 00:00 后额度恢复，成功生成 keyart + hero-civil walk/faces（均走豆包，无 CodeBuddy 兜底）。
+- 运行时切换：`src/assets.ts` 加载 `modern.{keyart,phone,canvas,window}`、`heroCivil`（及可选 `hero-civil-fullbody`）与 `portraits-hd/hero-civil.png`（对话头像索引 16）；`src/game.ts` 的 `heroSheet()/heroPortrait()` 按 `equipment.cloak` 切换现代/冒险装。`modern` 缺失时序章回退旧程序化出租屋；`heroCivil` 缺失时回退 `hero.png`。
+
 ## A. 角色美术（2026-12-21，高清重切）
 
 | 文件 | 作用 |

@@ -98,7 +98,7 @@ await page.evaluate(() => {
   const g = window.__pixelIsekai.game;
   g.debugClock(10);
   g.debugPlay();
-  g.debugWarp(53.2, 66.1);
+  g.debugWarp(198.5, 156);
   g.player.hp = g.player.maxHp;
   g.player.mp = g.player.maxMp;
   g.player.attackT = 0;

@@ -1,7 +1,7 @@
 {
   "name": "pixel-isekai",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5183",
@@ -17,7 +17,9 @@
     "ai-env:verify": "node scripts/ai-art/verify-env-shots.mjs",
     "ai-art:extra": "node scripts/ai-art/generate-extra.mjs",
     "ai-art:scene": "node scripts/ai-art/build-scene-portraits.mjs",
-    "ai:hd:verify": "node scripts/ai-art/verify-hd-shots.mjs"
+    "ai:hd:verify": "node scripts/ai-art/verify-hd-shots.mjs",
+    "ai-modern:generate": "node scripts/ai-art/modern-generate.mjs",
+    "ai-modern:build": "node scripts/ai-art/modern-build.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.2",

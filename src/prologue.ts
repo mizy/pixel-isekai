@@ -1,13 +1,12 @@
-// 第一幕 · 现代｜《没画完的稿》——独立可玩的现代像素小场景（出租屋画桌 / 屏幕 / 手机 / 窗）
-// 现代用词仅限本场景与终章裂隙闪回；进入像素世界后不使用现代词。
+// 第一幕 · 现代｜《没画完的稿》——独立可玩的现代小场景（租屋画桌 / 屏幕 / 手机 / 窗）
+// v1.2：以豆包高清 key art（public/assets/ai/modern/keyart.png）为底，叠热点描边与清晰文字；
+// 旧程序化出租屋保留为缺图回退。现代用词仅限本场景与终章裂隙闪回。
 import type { Assets } from './assets';
 import { COLOR, FONT_STACK, H, W } from './config';
 import type { Input } from './input';
 import { drawFade, drawGlitch, drawPanel, drawText, wrapText } from './ui';
 
 const FLOOR_Y = 218;
-const PX_MIN = 72;
-const PX_MAX = 420;
 export const SKIP_RECT = { x: 382, y: 8, w: 90, h: 20 } as const;
 
 interface Line {
@@ -20,18 +19,28 @@ interface MiniDialogue {
   charT: number;
   onDone?: () => void;
 }
-type TargetId = 'phone' | 'window' | 'canvas';
-interface Target {
+type TargetId = 'phone' | 'note' | 'window' | 'canvas';
+interface Hotspot {
   id: TargetId;
   label: string;
+  /** 逻辑坐标热区（对齐 key art 画面元素） */
   x: number;
-  r: number;
+  y: number;
+  w: number;
+  h: number;
+  /** 标签气泡位置 */
+  lx: number;
+  ly: number;
+  /** 对话时展示的特写（keyart 裁切） */
+  inset?: 'phone' | 'canvas';
 }
 
-const TARGETS: Target[] = [
-  { id: 'phone', label: '手机消息', x: 105, r: 40 },
-  { id: 'window', label: '窗外的夜色', x: 184, r: 40 },
-  { id: 'canvas', label: '画布 / 屏幕', x: 318, r: 48 },
+/** 现代 key art 上的四处可交互热点（顺序即 A/D 选择顺序） */
+export const HOTSPOTS: Hotspot[] = [
+  { id: 'phone', label: '手机消息', x: 44, y: 178, w: 50, h: 52, lx: 69, ly: 156, inset: 'phone' },
+  { id: 'note', label: '画桌便签', x: 396, y: 196, w: 70, h: 54, lx: 431, ly: 178 },
+  { id: 'window', label: '窗外的夜色', x: 24, y: 6, w: 196, h: 132, lx: 122, ly: 34 },
+  { id: 'canvas', label: '画布 / 屏幕', x: 338, y: 46, w: 136, h: 142, lx: 406, ly: 32, inset: 'canvas' },
 ];
 
 function inRect(x: number, y: number, r: { x: number; y: number; w: number; h: number }): boolean {
@@ -39,20 +48,24 @@ function inRect(x: number, y: number, r: { x: number; y: number; w: number; h: n
 }
 
 export class PrologueScene {
+  /** 兼容旧测试读数（现代场景不再走动） */
   x = 232;
   facing: 1 | -1 = 1;
   walkT = 0;
   moving = false;
   dlg: MiniDialogue | null = null;
   introT = 2.4;
-  visited = { phone: false, window: false, canvas: false };
+  visited = { phone: false, note: false, window: false, canvas: false };
   canvasBeat = 0;
   strokeT = 0;
   figureT = 0;
-  phase: 'explore' | 'transition' = 'explore';
+  sel = 0;
+  phase: 'explore' | 'recap' | 'transition' = 'explore';
   transT = 0;
   transDur = 2.8;
   transSkipped = false;
+  recapT = 0;
+  recapDur = 5.2;
   private time = 0;
   private finished = false;
 
@@ -60,30 +73,51 @@ export class PrologueScene {
     this.dlg = { lines, index: 0, charT: 0, onDone };
   }
 
+  /** 跳过序章：不直接硬切，先给一张简短「回放卡」补上关键信息 */
+  private startRecap(): void {
+    this.phase = 'recap';
+    this.recapT = 0;
+    this.dlg = null;
+  }
+
   private startTransition(skipped: boolean): void {
     this.phase = 'transition';
     this.transT = 0;
     this.transSkipped = skipped;
-    this.transDur = skipped ? 1.5 : 2.9;
+    this.transDur = skipped ? 1.6 : 2.9;
     this.dlg = null;
   }
 
   private interact(id: TargetId): void {
     this.facing = id === 'canvas' ? 1 : -1;
+    this.sel = Math.max(0, HOTSPOTS.findIndex((h) => h.id === id));
     if (id === 'phone') {
       this.visited.phone = true;
       this.open([
-        { speaker: '手机', text: '屏幕上亮着编辑的消息：「明早九点交稿。你说过这次一定把它画完，别再熬了。」' },
-        { speaker: '你', text: '……我答应过的。' },
-        { speaker: '你', text: '再补最后一笔就睡。真的，就一笔。' },
+        { speaker: '手机', text: '编辑：「这版再拖就只能换人了。明早 9 点前必须定稿，不然尾款结不了。」' },
+        { speaker: '手机', text: '下面还压着房东的提醒：「房租这周五前转。」和妈妈发来的一句：「钱够不够用？别老熬夜。」' },
+        { speaker: '你', text: '你回了四个字：「够用，别担心。」又补一句：「忙完就睡。」' },
+        { speaker: '你', text: '……再补最后一笔就睡。真的，就一笔。' },
+      ]);
+      return;
+    }
+    if (id === 'note') {
+      this.visited.note = true;
+      this.open([
+        { speaker: '画桌便签', text: '便签上写着：「明早 9:00 定稿。别再拖。」旁边压着这个月的账单和房租单。' },
+        { speaker: '画桌便签', text: '便签背面是你自己很久以前写的字，墨都淡了：「答应过自己的事，别赖。」' },
+        { speaker: '你', text: '从少年时起，这张草稿就一直压在桌角：晨星镇、星辉塔、蓝斗篷的小人。总差最后一笔。' },
+        { speaker: '你', text: '等这单结了，就把它画完。……每次都这么说。' },
       ]);
       return;
     }
     if (id === 'window') {
       this.visited.window = true;
       this.open([
-        { speaker: '窗外', text: '凌晨两点的城市还没睡。远处的高楼亮着零星的窗，像一格一格没关掉的像素。' },
+        { speaker: '窗外', text: '凌晨两点的城市还没睡。对面楼亮着零星几盏灯，像一格一格没关掉的像素。' },
+        { speaker: '窗外', text: '雨雾把远处的高楼糊成一片冷蓝，楼下偶尔有车灯划过。' },
         { speaker: '你', text: '画里的晨星镇，也会有这样的灯吗？' },
+        { speaker: '你', text: '……先不想那么远。九点。' },
       ]);
       return;
     }
@@ -91,12 +125,12 @@ export class PrologueScene {
     if (this.canvasBeat === 0) this.canvasBeat = 1;
     this.open(
       [
-        { speaker: '画布', text: '屏幕里是你画了一半的像素画：晨星镇的屋顶、远处的星辉塔，还有一个蓝斗篷的小人。' },
-        { speaker: '你', text: '就差最后一笔了……' },
+        { speaker: '画布', text: '屏幕里是你画了一半的像素草稿：晨星镇的屋顶、远处的星辉塔，还有一个蓝斗篷的小人。' },
+        { speaker: '你', text: '从少年时画到现在，永远停在这一笔之前。' },
         { speaker: '画布', text: '——画布忽然自己亮了一下。' },
-        { speaker: '画布', text: '一道不属于你的笔触从星辉塔顶滑落。画里的蓝斗篷小人，动了一下。' },
+        { speaker: '画布', text: '一道不属于你的墨，从星辉塔尖慢慢滑落。蓝斗篷的小人抬起头，动了一下。' },
         { speaker: '你', text: '……？' },
-        { speaker: '你', text: '（你下意识伸出手，碰向屏幕——）' },
+        { speaker: '你', text: '（你下意识伸出手，指尖碰上了屏幕——）' },
       ],
       () => {
         this.canvasBeat = 2;
@@ -119,13 +153,22 @@ export class PrologueScene {
       }
       return;
     }
+    // 跳过后的「回放卡」：补上关键信息，再进入转场（不会剧情断片）
+    if (this.phase === 'recap') {
+      this.recapT += dt;
+      if (!this.finished && (this.recapT >= this.recapDur || (this.recapT > 0.45 && (advanceKey || click)))) {
+        this.finished = true;
+        onFinish(true);
+      }
+      return;
+    }
     if (this.finished) return;
     if (this.canvasBeat === 1) this.strokeT += dt;
     if (this.canvasBeat >= 1) this.figureT += dt * (this.canvasBeat >= 2 ? 1 : 0.6);
 
-    // 跳过序章：S 键或点击右上角按钮（任何阶段都可用）
+    // 跳过序章：S 键或点击右上角按钮（任何阶段都可用）→ 回放卡 → 转场
     if (skipKey || (click && inRect(click.x, click.y, SKIP_RECT))) {
-      this.startTransition(true);
+      this.startRecap();
       return;
     }
 
@@ -158,106 +201,61 @@ export class PrologueScene {
       return;
     }
 
-    // 点击场景物件：直接走近并交互（触屏 / 鼠标懒人入口）
+    // A/D 或 ←/→ 选择热点；E / 空格 / Enter 或点击直接交互
+    if (input.wasPressed('a') || input.wasPressed('arrowleft')) {
+      this.sel = (this.sel + HOTSPOTS.length - 1) % HOTSPOTS.length;
+    }
+    if (input.wasPressed('d') || input.wasPressed('arrowright')) {
+      this.sel = (this.sel + 1) % HOTSPOTS.length;
+    }
     if (click) {
-      if (click.x >= 88 && click.x <= 126 && click.y >= 150 && click.y <= 210) {
-        this.x = 112;
-        this.interact('phone');
-        return;
-      }
-      if (click.x >= 120 && click.x <= 248 && click.y >= 30 && click.y <= 140) {
-        this.x = 184;
-        this.interact('window');
-        return;
-      }
-      if (click.x >= 264 && click.x <= 372 && click.y >= 80 && click.y <= 176) {
-        this.x = 312;
-        this.interact('canvas');
-        return;
-      }
-    }
-
-    // 走动：A/D、方向键、触屏摇杆
-    let mx = 0;
-    if (input.isDown('a') || input.isDown('arrowleft')) mx -= 1;
-    if (input.isDown('d') || input.isDown('arrowright')) mx += 1;
-    const axis = input.axis();
-    if (Math.abs(axis.x) > 0.05) mx = axis.x;
-    this.moving = Math.abs(mx) > 0.05;
-    if (this.moving) {
-      this.x = Math.max(PX_MIN, Math.min(PX_MAX, this.x + mx * 92 * dt));
-      this.facing = mx < 0 ? -1 : 1;
-      this.walkT += dt * Math.min(1, Math.abs(mx) + 0.3);
-    }
-
-    // 交互：E / 空格 / Enter，或触屏交互键（映射为 e）
-    if (advanceKey || input.wasPressed('j')) {
-      let best: Target | null = null;
-      let bestD = Infinity;
-      for (const t of TARGETS) {
-        const d = Math.abs(this.x - t.x);
-        if (d <= t.r && d < bestD) {
-          best = t;
-          bestD = d;
+      for (const hp of HOTSPOTS) {
+        if (inRect(click.x, click.y, hp)) {
+          this.interact(hp.id);
+          return;
         }
       }
-      if (best) this.interact(best.id);
+      return;
     }
-  }
-
-  nearest(): Target | null {
-    let best: Target | null = null;
-    let bestD = Infinity;
-    for (const t of TARGETS) {
-      const d = Math.abs(this.x - t.x);
-      if (d <= t.r && d < bestD) {
-        best = t;
-        bestD = d;
-      }
+    if (advanceKey) {
+      const hp = HOTSPOTS[this.sel];
+      if (hp) this.interact(hp.id);
     }
-    return best;
   }
 
   // ---------- 渲染 ----------
   render(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean): void {
-    this.renderRoom(ctx, a, touch);
+    const art = a.modern?.keyart ?? null;
+    if (art) this.renderModern(ctx, art);
+    else this.renderRoom(ctx, a, touch);
     if (this.phase === 'transition') {
       this.renderTransition(ctx);
       return;
     }
-    // 交互提示
-    if (!this.dlg && this.introT <= 0) {
-      const t = this.nearest();
-      if (t) {
-        const label = touch ? `点击 / 交互：${t.label}` : `[E] ${t.label}`;
-        ctx.font = FONT_STACK.font(10, 700);
-        const tw = ctx.measureText(label).width + 20;
-        const lx = Math.max(6, Math.min(W - tw - 6, t.x - tw / 2));
-        const ly = (t.id === 'window' ? 142 : t.id === 'phone' ? 136 : 70) + Math.round(Math.sin(this.time * 4) * 1.5);
-        ctx.fillStyle = 'rgba(10,11,26,0.88)';
-        ctx.fillRect(Math.round(lx), ly, Math.round(tw), 19);
-        ctx.fillStyle = 'rgba(240,199,90,0.75)';
-        ctx.fillRect(Math.round(lx), ly, Math.round(tw), 1);
-        ctx.fillRect(Math.round(lx), ly + 18, Math.round(tw), 1);
-        drawText(ctx, label, lx + tw / 2, ly + 4, 10, '#fff2c0', 'center', 700, false);
-      }
+    if (this.phase === 'recap') {
+      this.renderRecap(ctx, a, touch);
+      return;
     }
+    // 热点描边 + 标签（A/D 切换、点击或 E 交互）
+    if (!this.dlg && this.introT <= 0) this.renderHotspots(ctx, touch);
     // 跳过按钮
-    drawPanel(ctx, a.panel, SKIP_RECT.x, SKIP_RECT.y, SKIP_RECT.w, SKIP_RECT.h, 0.92);
+    drawPanel(ctx, a.panel, SKIP_RECT.x, SKIP_RECT.y, SKIP_RECT.w, SKIP_RECT.h, 0.94);
     drawText(ctx, touch ? '跳过序章 ▶' : '跳过序章 (S)', SKIP_RECT.x + SKIP_RECT.w / 2, SKIP_RECT.y + 5, 10, COLOR.gold, 'center', 700, false);
     // 章节角标
     if (this.introT <= 0) {
-      drawText(ctx, '第一幕 · 现代｜《没画完的稿》', 8, 8, 10, 'rgba(236,240,255,0.94)', 'left', 700);
+      ctx.fillStyle = 'rgba(8,9,22,0.72)';
+      ctx.fillRect(8, 8, 206, 20);
+      drawText(ctx, '第一幕 · 现代｜《没画完的稿》', 14, 13, 10, '#f2f4ff', 'left', 700, false);
     }
     // 底部提示条
     if (!this.dlg && this.introT <= 0) {
-      ctx.fillStyle = 'rgba(8,9,22,0.86)';
+      ctx.fillStyle = 'rgba(8,9,22,0.88)';
       ctx.fillRect(0, 246, W, 24);
       ctx.fillStyle = 'rgba(240,199,90,0.35)';
       ctx.fillRect(0, 246, W, 1);
       drawText(
         ctx,
-        touch ? '摇杆左右走动 · 点击物件或「交互」· 右上角「跳过序章」' : 'A / D 或 ←/→ 走动 · E / 空格 交互（点击物件亦可）· S 跳过序章',
+        touch ? '点击物件 · A/D 切换 · 交互键确认 · 右上角「跳过序章」' : 'A / D 或 ←/→ 选择 · E / 空格 / 点击 交互 · S 跳过序章',
         8,
         253,
         10,
@@ -266,12 +264,20 @@ export class PrologueScene {
         600
       );
     }
-    // 对话框
-    if (this.dlg) this.renderDialogue(ctx, a, touch);
+    // 对话 + 可选特写（手机消息 / 屏幕里的画）
+    if (this.dlg) {
+      const cur = this.dlg.lines[this.dlg.index]!;
+      const hp = HOTSPOTS.find((h) => (cur.speaker === '手机' && h.id === 'phone') || (cur.speaker === '画布' && h.id === 'canvas'));
+      if (hp?.inset && a.modern) {
+        const crop = hp.inset === 'phone' ? a.modern.phone : a.modern.canvas;
+        if (crop) this.renderCloseup(ctx, a, crop, hp.inset === 'phone' ? '手机消息' : '屏幕里没画完的画');
+      }
+      this.renderDialogue(ctx, a, touch);
+    }
     // 开场章节卡
     if (this.introT > 0) {
       const p = Math.min(1, (2.4 - this.introT) / 0.35) * Math.min(1, this.introT / 0.3);
-      ctx.fillStyle = `rgba(5,6,16,${(0.82 * p).toFixed(3)})`;
+      ctx.fillStyle = `rgba(5,6,16,${(0.8 * p).toFixed(3)})`;
       ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = p;
       drawText(ctx, '第 一 幕 · 现 代', W / 2, 76, 16, COLOR.cyan, 'center', 700);
@@ -283,6 +289,146 @@ export class PrologueScene {
       drawText(ctx, touch ? '点击屏幕开始 · 右上角可跳过序章' : '任意键开始 · S 可跳过序章', W / 2, 172, 10, `rgba(214,238,255,${pulse.toFixed(2)})`, 'center', 600);
       ctx.globalAlpha = 1;
     }
+  }
+
+  /** 高清 key art 铺满 480×270（高质量缩放，插画不用最近邻） */
+  private renderModern(ctx: CanvasRenderingContext2D, art: HTMLImageElement): void {
+    const nw = art.naturalWidth || 1920;
+    const nh = art.naturalHeight || 1080;
+    const scale = Math.max(W / nw, H / nh);
+    const dw = nw * scale;
+    const dh = nh * scale;
+    const prevSmooth = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(art, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.imageSmoothingEnabled = prevSmooth;
+    // 轻微暗角 + 上下暗幕，保证清晰文字与热点标签可读
+    const top = ctx.createLinearGradient(0, 0, 0, 40);
+    top.addColorStop(0, 'rgba(4,6,18,0.55)');
+    top.addColorStop(1, 'rgba(4,6,18,0)');
+    ctx.fillStyle = top;
+    ctx.fillRect(0, 0, W, 40);
+    const bot = ctx.createLinearGradient(0, 204, 0, H);
+    bot.addColorStop(0, 'rgba(4,6,18,0)');
+    bot.addColorStop(1, 'rgba(4,6,18,0.5)');
+    ctx.fillStyle = bot;
+    ctx.fillRect(0, 204, W, H - 204);
+    // 暖灯呼吸光（画中台灯位置，随夜色微微闪烁）
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const flick = 0.9 + 0.1 * Math.sin(this.time * 2.2);
+    const g = ctx.createRadialGradient(300, 54, 4, 300, 54, 96);
+    g.addColorStop(0, `rgba(255,196,110,${(0.14 * flick).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(255,196,110,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(200, 0, 200, 160);
+    ctx.restore();
+  }
+
+  /** 热点描边 + 铭牌（选中项高亮跳动；已查看 ✓；未看脉冲） */
+  private renderHotspots(ctx: CanvasRenderingContext2D, touch: boolean): void {
+    HOTSPOTS.forEach((hp, i) => {
+      const selected = i === this.sel;
+      const done = this.visited[hp.id];
+      const pulse = 0.55 + 0.45 * Math.sin(this.time * 4 + i * 1.3);
+      const col = selected ? '255,224,120' : done ? '150,200,220' : '127,231,255';
+      // 热点边框（双线，四角略突出）
+      ctx.strokeStyle = `rgba(${col},${(selected ? 0.9 : done ? 0.35 : 0.5 + 0.3 * pulse).toFixed(2)})`;
+      ctx.lineWidth = selected ? 2 : 1;
+      ctx.strokeRect(hp.x + 0.5, hp.y + 0.5, hp.w - 1, hp.h - 1);
+      ctx.strokeStyle = `rgba(${col},${(selected ? 0.5 : 0.22).toFixed(2)})`;
+      ctx.strokeRect(hp.x - 2.5, hp.y - 2.5, hp.w + 5, hp.h + 5);
+      // 角标菱形
+      const mx = hp.x + hp.w - 5;
+      const my = hp.y + 5;
+      ctx.fillStyle = `rgba(${col},${(selected ? 1 : 0.6 + 0.3 * pulse).toFixed(2)})`;
+      ctx.fillRect(mx - 2, my - 2, 4, 4);
+      // 铭牌
+      const label = `${selected && !touch ? '▶ ' : ''}${done ? '✓ ' : ''}${hp.label}`;
+      ctx.font = FONT_STACK.font(10, 700);
+      const tw = ctx.measureText(label).width + 16;
+      const lx = Math.max(4, Math.min(W - tw - 4, hp.lx - tw / 2));
+      const ly = Math.max(2, Math.min(H - 52, hp.ly));
+      ctx.fillStyle = selected ? 'rgba(34,26,10,0.92)' : 'rgba(10,11,26,0.86)';
+      ctx.fillRect(Math.round(lx), Math.round(ly), Math.round(tw), 17);
+      ctx.fillStyle = `rgba(${col},${selected ? 0.9 : 0.5})`;
+      ctx.fillRect(Math.round(lx), Math.round(ly), Math.round(tw), 1);
+      ctx.fillRect(Math.round(lx), Math.round(ly) + 16, Math.round(tw), 1);
+      drawText(ctx, label, lx + 8, ly + 3, 10, selected ? '#fff2c0' : '#e6ecff', 'left', 700, false);
+    });
+    // 当前选中物件的脉冲提示
+    const hp = HOTSPOTS[this.sel];
+    if (hp) {
+      const a = 0.25 + 0.2 * Math.sin(this.time * 5);
+      ctx.fillStyle = `rgba(255,224,120,${a.toFixed(2)})`;
+      ctx.fillRect(hp.x + 2, hp.y - 4, hp.w - 4, 2);
+      ctx.fillRect(hp.x + 2, hp.y + hp.h + 2, hp.w - 4, 2);
+    }
+  }
+
+  /** 对话期间的特写插图（手机消息 / 屏幕里的像素画） */
+  private renderCloseup(ctx: CanvasRenderingContext2D, a: Assets, img: HTMLImageElement, caption: string): void {
+    const x = 304;
+    const y = 26;
+    const w = 166;
+    const h = 140;
+    drawPanel(ctx, a.panel, x, y, w, h, 1);
+    const iw = img.naturalWidth || 1;
+    const ih = img.naturalHeight || 1;
+    const boxX = x + 6;
+    const boxY = y + 18;
+    const boxW = w - 12;
+    const boxH = h - 24;
+    const s = Math.min(boxW / iw, boxH / ih);
+    const dw = iw * s;
+    const dh = ih * s;
+    ctx.fillStyle = 'rgba(6,8,20,0.9)';
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, boxX + (boxW - dw) / 2, boxY + (boxH - dh) / 2, dw, dh);
+    ctx.imageSmoothingEnabled = false;
+    ctx.strokeStyle = 'rgba(240,199,90,0.7)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1);
+    drawText(ctx, caption, x + w / 2, y + 4, 10, COLOR.gold, 'center', 700, false);
+  }
+
+  /** 跳过序章后的简短回放卡（补回关键信息，不丢因果） */
+  private renderRecap(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean): void {
+    ctx.fillStyle = 'rgba(5,6,16,0.8)';
+    ctx.fillRect(0, 0, W, H);
+    const x = 54;
+    const y = 26;
+    const w = 372;
+    const h = 218;
+    drawPanel(ctx, a.panel, x, y, w, h);
+    drawText(ctx, '序 章 · 回 放 卡', W / 2, y + 8, 15, COLOR.gold, 'center', 800);
+    ctx.fillStyle = 'rgba(240,199,90,0.35)';
+    ctx.fillRect(x + 20, y + 30, w - 40, 1);
+    drawText(ctx, '《没画完的稿》——你只记得：', x + 18, y + 36, 11, COLOR.cyan, 'left', 700);
+    const lines = [
+      '凌晨两点的出租屋。编辑催你 9 点前定稿，房东催房租；妈妈问你钱够不够，你回：「够用，别担心。」',
+      '桌上是那幅从少年时画到现在的像素草稿：晨星镇、星辉塔、蓝斗篷的小人——总差最后一笔。',
+      '2:07，一滴不属于你的墨从星辉塔尖滑落，小人动了一下。你伸手碰向屏幕……',
+    ];
+    let ly = y + 56;
+    for (const text of lines) {
+      for (const l of wrapText(ctx, text, w - 36, 10, 600).slice(0, 3)) {
+        drawText(ctx, l, x + 18, ly, 10, COLOR.text, 'left', 600);
+        ly += 14;
+      }
+      ly += 3;
+    }
+    drawText(ctx, '（那幅画，之后会一直等你把它画完）', W / 2, y + h - 52, 10, '#ffe89a', 'center', 600);
+    // 进度条 + 继续提示
+    const p = Math.min(1, this.recapT / this.recapDur);
+    ctx.fillStyle = 'rgba(60,68,105,0.8)';
+    ctx.fillRect(x + 24, y + h - 16, w - 48, 3);
+    ctx.fillStyle = COLOR.gold;
+    ctx.fillRect(x + 24, y + h - 16, (w - 48) * p, 3);
+    drawText(ctx, touch ? '点击继续' : '任意键 / 点击继续', W / 2, y + h - 34, 10, COLOR.textDim, 'center', 500, false);
   }
 
   private renderRoom(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean): void {
@@ -714,7 +860,7 @@ export class PrologueScene {
       ctx.fillStyle = i % 3 === 0 ? 'rgba(255,95,210,0.7)' : i % 3 === 1 ? 'rgba(127,231,255,0.7)' : 'rgba(255,255,255,0.5)';
       ctx.fillRect(bx, by, 3 + (i % 4) * 3, 2 + (i % 2) * 2);
     }
-    // 480×270 字样闪现
+    // 480×270 是「取景框」：每页画布 96×96 格，世界是 4×4 页（384×384 格）
     const glitchOff = Math.floor(Math.sin(t * 47) * 4);
     const showBig = p < 0.72;
     if (showBig) {
@@ -724,17 +870,17 @@ export class PrologueScene {
       ctx.font = FONT_STACK.font(40, 900);
       const flick = Math.floor(t * 14) % 5 === 0;
       ctx.fillStyle = 'rgba(255,95,210,0.85)';
-      ctx.fillText('480×270', W / 2 + 3 + glitchOff, 88 + (flick ? 2 : 0));
+      ctx.fillText('480×270', W / 2 + 3 + glitchOff, 82 + (flick ? 2 : 0));
       ctx.fillStyle = 'rgba(127,231,255,0.85)';
-      ctx.fillText('480×270', W / 2 - 3 - glitchOff, 88);
+      ctx.fillText('480×270', W / 2 - 3 - glitchOff, 82);
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('480×270', W / 2, 88 + (flick ? -2 : 0));
+      ctx.fillText('480×270', W / 2, 82 + (flick ? -2 : 0));
       ctx.restore();
       if (Math.floor(t * 9) % 2 === 0) {
-        drawText(ctx, 'C A N V A S   ·   4 8 0 × 2 7 0', W / 2, 140, 11, '#7fe7ff', 'center', 700);
-        drawText(ctx, '第 一 页   /   晨 星 镇', W / 2, 156, 10, '#ff7ad9', 'center', 700);
+        drawText(ctx, '取 景 框   ·   第 一 页   ·   晨 星 镇', W / 2, 134, 11, '#7fe7ff', 'center', 700);
       }
-      drawText(ctx, this.transSkipped ? '（已跳过序章）' : '画布正在把你吸进去……', W / 2, 184, 10, 'rgba(236,240,255,0.9)', 'center', 600);
+      drawText(ctx, '取景框 480×270 · 每页 96×96 格 · 4×4 页 = 384×384 格', W / 2, 152, 10, '#ffd98a', 'center', 600);
+      drawText(ctx, this.transSkipped ? '（已跳过序章 · 回放卡已补全）' : '画布正在把你吸进去……', W / 2, 170, 10, 'rgba(236,240,255,0.9)', 'center', 600);
     }
     if (p > 0.58) {
       drawFade(ctx, Math.min(1, (p - 0.58) / 0.3), '#04050c');

@@ -44,8 +44,8 @@ export const STRONGHOLDS: StrongholdDef[] = [
   {
     id: 'camp',
     name: '森林营地',
-    tx: 74,
-    tz: 60,
+    tx: 272,
+    tz: 200,
     blurb: '巡林客歇脚的林间空地，适合作为深入东部森林的落脚点。',
     guardKind: 'goblin',
     guardCount: 2,
@@ -58,8 +58,8 @@ export const STRONGHOLDS: StrongholdDef[] = [
   {
     id: 'pond',
     name: '月影池塘岸',
-    tx: 56.5,
-    tz: 76.2,
+    tx: 188,
+    tz: 70,
     blurb: '能同时看见两轮月亮的南岸浅滩，夜里水汽会凝成墨色。',
     guardKind: 'slime',
     guardCount: 2,
@@ -72,8 +72,8 @@ export const STRONGHOLDS: StrongholdDef[] = [
   {
     id: 'ruins',
     name: '西北遗迹',
-    tx: 18,
-    tz: 15.4,
+    tx: 82,
+    tz: 76,
     blurb: '古代石碑旁的断柱之间，艾拉说这里的墨色最容易被唤醒。',
     guardKind: 'goblin',
     guardCount: 2,
@@ -86,8 +86,8 @@ export const STRONGHOLDS: StrongholdDef[] = [
   {
     id: 'gate',
     name: '腐朽地牢门前',
-    tx: 88.6,
-    tz: 40.8,
+    tx: 324.6,
+    tz: 159.6,
     blurb: '地牢石拱外的火把下，压住裂隙的第一枚钉子。',
     guardKind: 'goblin',
     guardCount: 2,

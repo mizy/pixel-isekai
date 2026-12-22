@@ -1,0 +1,90 @@
+{
+  "version": "1.2.0",
+  "generatedDate": "2026-12-22",
+  "model": "Doubao web · Seedream 5.0 Flash (pnpm doubao:image --new-chat)",
+  "note": "AI disclosure：现代幕 key art 由豆包 Seedream 5.0 Flash 生成；特写由 keyart 裁切；hero-civil 由豆包 4×4 行走表/4×2 表情表经 build.mjs 处理。原始大图不入库（.verify/ai-modern/、.verify/ai-art/raw/）。pnpm assets 不触碰 public/assets/ai/。",
+  "keyart": {
+    "source": ".verify/ai-modern/raw-keyart.png",
+    "output": "public/assets/ai/modern/keyart.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "rawSize": [
+      2848,
+      1600
+    ],
+    "sha256": "5005c2200e9e54486a1a8a4cb28843a2012fcd6b5055bfc54e603399f7aad625",
+    "prompt": "精致二次元厚涂插画，16:9 横幅，现代都市深夜出租画室/卧室的一角，绘本感电影构图，高细节但干净。画面：凌晨两点，暖黄色台灯与窗外冷蓝色城市夜景形成强对比；右侧木书桌上有一台亮着的显示器，屏幕里是一幅未画完的像素画——晨星镇的红蓝屋顶、远处的星辉塔、一个蓝斗篷的小人；桌上有数位板、数位笔、散落的速写本和铅笔、空咖啡罐和泡面杯、几张缴费单和便签；左侧床头柜上放着一部亮屏手机，屏幕上有几条聊天气泡；大窗户占画面左上，窗外是雨雾中的城市楼群与零星暖色灯火；椅背上搭着一件灰橙拼色的现代冲锋衣，旁边有灰色卫衣和牛仔裤；画面里没有人物正脸，只有椅子上搭着的衣服和画桌，氛围安静、疲惫、又有一点温暖，色彩温暖克制，光影丰富，线条干净，细节清晰可读，构图留出画面下方和上方的干净区域，不要任何文字、水印、logo、招牌、界面字符。"
+  },
+  "crops": {
+    "phone": {
+      "from": "keyart",
+      "crop": {
+        "x": 220,
+        "y": 1030,
+        "w": 380,
+        "h": 380
+      },
+      "output": "public/assets/ai/modern/phone.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "19f65da1c6708e7270e43e6c1fb44f7b390e330c6cd9d54808f6edd5997affc0",
+      "note": "手机消息特写：从 keyart 裁切（床头柜上亮屏手机）"
+    },
+    "canvas": {
+      "from": "keyart",
+      "crop": {
+        "x": 1980,
+        "y": 250,
+        "w": 840,
+        "h": 880
+      },
+      "output": "public/assets/ai/modern/canvas.png",
+      "size": [
+        611,
+        640
+      ],
+      "sha256": "4fc1ecc6093b675cdf79a6b531f9eae443a57c74213d9561ac8156afaba20d16",
+      "note": "屏幕里的未完成像素画（晨星镇/星辉塔/蓝斗篷小人）特写：从 keyart 裁切"
+    },
+    "window": {
+      "from": "keyart",
+      "crop": {
+        "x": 120,
+        "y": 0,
+        "w": 1260,
+        "h": 900
+      },
+      "output": "public/assets/ai/modern/window.png",
+      "size": [
+        896,
+        640
+      ],
+      "sha256": "e4b18e52db85c2c86e406b29dd11f55128c83616aa00e6a2ed3c8dd1f0202b25",
+      "note": "窗外雨夜城市与暖灯对比：从 keyart 裁切"
+    }
+  },
+  "heroCivil": {
+    "outputs": [
+      {
+        "file": "public/assets/ai/sprites/hero-civil.png",
+        "exists": true,
+        "sha256": "febc9e8688ae8b9b80c80fcf98292adda650b72805752877c1d10c294ea69d3c"
+      },
+      {
+        "file": "public/assets/ai/portraits-hd/hero-civil.png",
+        "exists": true,
+        "sha256": "564a509ab95954def02fd74cccb8ffb6a9957d8f45cd16eda2c7733966f60045"
+      }
+    ],
+    "raw": [
+      ".verify/ai-art/raw/hero-civil-walk.png",
+      ".verify/ai-art/raw/hero-civil-faces.png"
+    ],
+    "prompt": "16-bit pixel art RPG character sprite sheet, 4x4 grid, 16 walk frames + 4x2 expression sheet; young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband, no sword or weapon; grey and orange color-block windbreaker with hood down over dark charcoal hoodie, blue denim jeans, grey-white sneakers; solid flat chroma green #00FF00 background; chibi ~2.5 heads, bold 2-3px dark outline, <=24 colors.",
+    "note": "由 scripts/ai-art/generate.mjs --only hero-civil 生成，再经 scripts/ai-art/build.mjs --only hero-civil 切成 72×96/帧（1152×384）与 512×512 头像；不在 keyart 里露正脸，与现代冲锋衣主角一致。"
+  }
+}

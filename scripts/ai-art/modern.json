@@ -1,0 +1,48 @@
+{
+  "version": "1.2.0",
+  "generatedDate": "2026-12-22",
+  "model": "Doubao web · Seedream 5.0 Flash (pnpm doubao:image --new-chat)",
+  "rawDir": ".verify/ai-modern",
+  "outDir": "public/assets/ai/modern",
+  "notes": "第一幕现代幕高清美术 + 现代装主角 sprite/头像（hero-civil → public/assets/ai/sprites, portraits-hd）。原始大图不入库，放 .verify/ai-modern 与 .verify/ai-art/raw/。pnpm assets 不触碰 public/assets/ai/。",
+  "items": {
+    "keyart": {
+      "kind": "keyart",
+      "source": ".verify/ai-modern/raw-keyart.png",
+      "output": "keyart.png",
+      "size": [1920, 1080],
+      "prompt": "精致二次元厚涂插画，16:9 横幅，现代都市深夜出租画室/卧室的一角，绘本感电影构图，高细节但干净。画面：凌晨两点，暖黄色台灯与窗外冷蓝色城市夜景形成强对比；右侧木书桌上有一台亮着的显示器，屏幕里是一幅未画完的像素画——晨星镇的红蓝屋顶、远处的星辉塔、一个蓝斗篷的小人；桌上有数位板、数位笔、散落的速写本和铅笔、空咖啡罐和泡面杯、几张缴费单和便签；左侧床头柜上放着一部亮屏手机，屏幕上有几条聊天气泡；大窗户占画面左上，窗外是雨雾中的城市楼群与零星暖色灯火；椅背上搭着一件灰橙拼色的现代冲锋衣，旁边有灰色卫衣和牛仔裤；画面里没有人物正脸，只有椅子上搭着的衣服和画桌，氛围安静、疲惫、又有一点温暖，色彩温暖克制，光影丰富，线条干净，细节清晰可读，构图留出画面下方和上方的干净区域，不要任何文字、水印、logo、招牌、界面字符。"
+    },
+    "phone": {
+      "kind": "crop",
+      "from": "keyart",
+      "crop": { "x": 220, "y": 1030, "w": 380, "h": 380 },
+      "output": "phone.png",
+      "size": [512, 512],
+      "note": "手机消息特写：从 keyart 裁切（床头柜上亮屏手机）"
+    },
+    "canvas": {
+      "kind": "crop",
+      "from": "keyart",
+      "crop": { "x": 1980, "y": 250, "w": 840, "h": 880 },
+      "output": "canvas.png",
+      "size": [611, 640],
+      "note": "屏幕里的未完成像素画（晨星镇/星辉塔/蓝斗篷小人）特写：从 keyart 裁切"
+    },
+    "window": {
+      "kind": "crop",
+      "from": "keyart",
+      "crop": { "x": 120, "y": 0, "w": 1260, "h": 900 },
+      "output": "window.png",
+      "size": [896, 640],
+      "note": "窗外雨夜城市与暖灯对比：从 keyart 裁切"
+    },
+    "hero-civil": {
+      "kind": "character",
+      "raw": [".verify/ai-art/raw/hero-civil-walk.png", ".verify/ai-art/raw/hero-civil-faces.png"],
+      "output": ["public/assets/ai/sprites/hero-civil.png", "public/assets/ai/portraits-hd/hero-civil.png"],
+      "prompt": "16-bit pixel art RPG character sprite sheet, 4x4 grid, 16 walk frames + 4x2 expression sheet; young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband, no sword or weapon; grey and orange color-block windbreaker with hood down over dark charcoal hoodie, blue denim jeans, grey-white sneakers; solid flat chroma green #00FF00 background; chibi ~2.5 heads, bold 2-3px dark outline, <=24 colors.",
+      "note": "由 scripts/ai-art/generate.mjs --only hero-civil 生成，再经 scripts/ai-art/build.mjs --only hero-civil 切成 72×96/帧（1152×384）与 512×512 头像；不在 keyart 里露正脸，与现代冲锋衣主角一致。"
+    }
+  }
+}

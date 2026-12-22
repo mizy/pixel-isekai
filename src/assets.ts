@@ -38,9 +38,21 @@ export const PORTRAIT_ID_BY_INDEX: Record<number, string> = {
   // 非角色说话者（旧卷轴 / 世界边缘）：程序化高清像素徽记（512×512），不让对话回退 40×40 小表
   12: 'scene-12',
   13: 'scene-13',
+  // 16 = 主角现代装（冲锋衣）头像：买下冒险装前，主角对话/记录的说话者头像都用它
+  16: 'hero-civil',
 };
-export const PORTRAIT_HD_IDS = ['hero', 'mira', 'balo', 'lily', 'luna', 'rosa', 'aila', 'roland', 'geln'] as const;
+export const PORTRAIT_HD_IDS = ['hero', 'mira', 'balo', 'lily', 'luna', 'rosa', 'aila', 'roland', 'geln', 'hero-civil'] as const;
 export const PORTRAIT_HD_SCENE_IDS = ['scene-12', 'scene-13'] as const;
+
+/** 第一幕 · 现代《没画完的稿》高清美术（public/assets/ai/modern/，豆包 Seedream 5.0 Flash 生成） */
+export interface ModernAssets {
+  /** 1920×1080 现代画室 key art（可叠热点描边与清晰文字） */
+  keyart: HTMLImageElement | null;
+  /** 可选的手机消息特写 / 画中画特写（由 keyart 裁切或单独生成） */
+  phone: HTMLImageElement | null;
+  canvas: HTMLImageElement | null;
+  window: HTMLImageElement | null;
+}
 
 export interface Assets {
   sprites: Record<SpriteName, HTMLImageElement>;
@@ -50,11 +62,23 @@ export interface Assets {
   portraits: HTMLImageElement;
   /** 高清对话头像 512×512（按角色 id） */
   portraitsHd: Record<string, HTMLImageElement>;
-  /** 主角高清全身立绘（属性/角色页；缺失时隐藏） */
+  /** 主角高清全身立绘（冒险装；属性/角色页；缺失时隐藏） */
   heroFullbody: HTMLImageElement | null;
+  /** 主角现代装高清行走表（hero-civil.png，72×96/帧，1152×384）；缺失时回退冒险装表 */
+  heroCivil: HTMLImageElement | null;
+  /** 主角现代装全身立绘（可选）；缺失时回退 hero-fullbody */
+  heroCivilFullbody: HTMLImageElement | null;
+  /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
+  modern: ModernAssets | null;
   tileset: HTMLImageElement;
   /** AI 环境美术；缺省时世界/标题回退程序化绘制 */
   env: EnvAssets | null;
+}
+
+/** 主角当前着装对应的行走表：cloak=true（已买旧冒险装）→ 冒险者 hero.png；否则现代冲锋衣 hero-civil.png */
+export function heroSpriteImage(a: Assets, adventurerOutfit: boolean): HTMLImageElement {
+  if (!adventurerOutfit && a.heroCivil) return a.heroCivil;
+  return a.sprites.hero;
 }
 
 const SPRITE_NAMES: SpriteName[] = [
@@ -175,7 +199,7 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
 
 export async function loadAssets(): Promise<Assets> {
   const base = `${import.meta.env.BASE_URL}assets/`;
-  const [panel, icons, portraits, tileset, env, heroFullbody, ...rest] = await Promise.all([
+  const [panel, icons, portraits, tileset, env, heroFullbody, heroCivil, heroCivilFullbody, modernKeyart, modernPhone, modernCanvas, modernWindow, ...rest] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -185,6 +209,12 @@ export async function loadAssets(): Promise<Assets> {
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
     loadEnvAssets(base),
     loadOptional(`${base}ai/hero-fullbody.png`),
+    loadOptional(`${base}ai/sprites/hero-civil.png`),
+    loadOptional(`${base}ai/hero-civil-fullbody.png`),
+    loadOptional(`${base}ai/modern/keyart.png`),
+    loadOptional(`${base}ai/modern/phone.png`),
+    loadOptional(`${base}ai/modern/canvas.png`),
+    loadOptional(`${base}ai/modern/window.png`),
     ...SPRITE_NAMES.map((n) => loadFirst(SPRITE_CANDIDATES[n].map((p) => `${base}${p}`))),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
     ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
@@ -200,7 +230,10 @@ export async function loadAssets(): Promise<Assets> {
     const img = hdImgs[i];
     if (img) portraitsHd[id] = img;
   });
-  return { sprites, panel, icons, portraits, portraitsHd, heroFullbody, tileset, env };
+  const modern: ModernAssets | null = modernKeyart
+    ? { keyart: modernKeyart, phone: modernPhone, canvas: modernCanvas, window: modernWindow }
+    : null;
+  return { sprites, panel, icons, portraits, portraitsHd, heroFullbody, heroCivil, heroCivilFullbody, modern, tileset, env };
 }
 
 export interface SpriteDrawOpts {

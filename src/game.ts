@@ -1,5 +1,5 @@
 // 游戏核心：状态机、玩家、NPC、魔物、任务、据点/夜潮、地牢、序章、终章、存档、对话、交易与渲染调度
-import { drawEntitySprite, drawMonsterSprite, type Assets } from './assets';
+import { drawEntitySprite, drawMonsterSprite, heroSpriteImage, type Assets } from './assets';
 import { AudioEngine } from './audio';
 import { COLOR, DIR_VEC, H, TILE, W, WORLD } from './config';
 import { createDungeon, type DungeonData } from './dungeon';
@@ -14,6 +14,7 @@ import {
   normalizeSave,
   parseSaveJson,
   readSlot,
+  SAVE_VERSION,
   summarizeSave,
   writeSlot,
   type SaveData,
@@ -68,7 +69,9 @@ import type {
   TitleMenuView,
 } from './ui';
 import { drawAnchorPanel, drawDungeonDeadOverlay, drawDungeonHud, drawEndingScreen, drawSlotsPanel } from './ui-extra';
-import { createWorld, T, type World } from './world';
+import { EXPLORE_CELL_TILES, EXPLORE_GRID, PLACES } from './places';
+import { POIS, POI_BY_ID, POI_TOTAL, type PoiDef, type PoiSave } from './pois';
+import { createWorld, drawPoiSprite, T, type World } from './world';
 
 type Mode =
   | 'title'
@@ -105,6 +108,8 @@ interface DungeonState {
 }
 
 // 装备真实加成（目标：行囊/装备页描述、属性栏、HUD 与实战数值一致）
+// v1.2：新档 60 HP / 0 金币 / 现代冲锋衣；学徒短剑 +2 攻（12 金币，格伦）；旧冒险装 +10 HP（8 金币，莉莉）
+const BASE_HP = 60;
 const SWORD_BASE_DMG = 4;
 const SWORD_EQUIP_BONUS = 2;
 const CLOAK_HP_BONUS = 10;
@@ -112,13 +117,33 @@ const AMULET_MP_REGEN = 0.4;
 const BASE_MP_REGEN = 1.6;
 const BOOTS_SPEED_BONUS = 0.1;
 const POTION_PRICE = 10;
+const SWORD_PRICE = 12;
+const OUTFIT_PRICE = 8;
 const SELL_PRICES = { gel: 4, ear: 6, herb: 5 } as const;
 // 觉醒与技能
 const SKILL_MAX_RANK = 3;
 const REWRITE_MP_COST = 6;
 const REWRITE_CD = 6;
 const TIDE_WAVE_HP = 20;
-const RECAPTURE_STAGE = 4;
+/** 主线阶段（v1.2 · 11 阶段）：与 save.ts 的 STAGE_LABELS 一一对应 */
+const ST = {
+  WAKE: 0,
+  GEAR: 1,
+  REPORT: 2,
+  CLEAR: 3,
+  DUNGEON_DOOR: 4,
+  AILA: 5,
+  ANCHORS: 6,
+  WATCH: 7,
+  DUNGEON: 8,
+  FINALE: 9,
+  EPILOGUE: 10,
+} as const;
+/** 区域名（与 regionName() 的返回值一致，用于探索计数） */
+const REGION_NAMES = ['晨星镇', '农田', '药草园', '月影池塘', '西北遗迹', '星界传送门', '东部森林', '腐朽地牢', '月影河畔', '世界边缘', '镇外荒野'] as const;
+const MAX_STAGE = 10;
+const RECAPTURE_STAGE = ST.ANCHORS;
+const NEXT_CANVAS_LINE = 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED';
 // 技能索引
 export type SkillKey = 'slash' | 'fire' | 'ward' | 'step' | 'rewrite';
 const SKILL_KEYS: SkillKey[] = ['slash', 'fire', 'ward', 'step', 'rewrite'];
@@ -235,7 +260,9 @@ export class Game {
   private swingPending = false;
   private rng = mulberry32(99173);
 
-  items = { herb: 0, potion: 2, gel: 0, ear: 0, coin: 12, ink: 0, scroll: 0, crown: 0 };
+  items = { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 };
+  /** 装备/着装（真实加成）：sword 学徒短剑；cloak 旧冒险装（false = 还穿着现代冲锋衣） */
+  equipment = { sword: false, cloak: false, amulet: false, boots: false, crown: false };
   quest = { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
 
   // ---------- 第一幕 / 存档 ----------
@@ -263,9 +290,18 @@ export class Game {
   flags: SaveFlags = this.freshFlags();
   anchorId: StrongholdId | null = null;
   anchorMsg = '';
+  /** 墨锚面板内的传送子页（v1.4） */
+  anchorTeleport = false;
+  /** 沿路发现点状态（v1.4） */
+  poiFound: Record<string, PoiSave> = {};
+  /** 探索雾格（v1.4）：24 行 × 24 位 */
+  exploredRows: number[] = Array.from({ length: EXPLORE_GRID }, () => 0);
+  /** 已踏足的区域（v1.4） */
+  seenRegions: string[] = [];
+  private exploreT = 0;
   thought: { text: string; t: number } | null = null;
   reviveFxT = 0;
-  private dungeonReturnPos = { x: 84 * TILE + 8, y: 41.6 * TILE };
+  private dungeonReturnPos = { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE };
 
   // ---------- 终章 / 地牢 ----------
   endingSel = 0;
@@ -278,17 +314,17 @@ export class Game {
 
   /** 靠近时显示名称浮层的关键地点（H1：建筑/区域可读） */
   private readonly landmarks: Landmark[] = [
-    { name: '冒险者公会', x: 24 * TILE, y: 37.5 * TILE, r: 100 },
-    { name: '铁匠铺', x: 52.5 * TILE, y: 34.5 * TILE, r: 84 },
-    { name: '醉月鹿酒馆', x: 52.5 * TILE, y: 61 * TILE, r: 90 },
-    { name: '星辉魔法塔', x: 27 * TILE, y: 59 * TILE, r: 92 },
-    { name: '药草园', x: 18 * TILE, y: 67 * TILE, r: 112 },
-    { name: '月影池塘', x: 60 * TILE, y: 69 * TILE, r: 92 },
-    { name: '腐朽地牢', x: 84 * TILE, y: 40.5 * TILE, r: 100 },
-    { name: '西北遗迹', x: 14 * TILE, y: 15.5 * TILE, r: 112 },
-    { name: '星界传送门', x: 63 * TILE, y: 30.5 * TILE, r: 84 },
-    { name: '世界边缘 · 西', x: 4.6 * TILE, y: 46 * TILE, r: 74 },
-    { name: '世界边缘 · 北', x: 38 * TILE, y: 6.4 * TILE, r: 74 },
+    { name: '冒险者公会', x: 151.5 * TILE, y: 154.5 * TILE, r: 100 },
+    { name: '铁匠铺', x: 175.5 * TILE, y: 153 * TILE, r: 84 },
+    { name: '醉月鹿酒馆', x: 173.5 * TILE, y: 180 * TILE, r: 90 },
+    { name: '星辉魔法塔', x: 147 * TILE, y: 179 * TILE, r: 92 },
+    { name: '药草园', x: 145 * TILE, y: 189 * TILE, r: 112 },
+    { name: '月影池塘', x: 188 * TILE, y: 69.5 * TILE, r: 92 },
+    { name: '腐朽地牢', x: 318 * TILE, y: 158.5 * TILE, r: 100 },
+    { name: '西北遗迹', x: 76 * TILE, y: 73 * TILE, r: 112 },
+    { name: '星界传送门', x: 184 * TILE, y: 141.5 * TILE, r: 84 },
+    { name: '世界边缘 · 西', x: 6 * TILE, y: 162 * TILE, r: 74 },
+    { name: '世界边缘 · 北', x: 160 * TILE, y: 6 * TILE, r: 74 },
   ];
 
   constructor(assets: Assets, ctx: CanvasRenderingContext2D) {
@@ -299,8 +335,26 @@ export class Game {
     this.resetRun();
   }
 
+  /** 是否已换下现代冲锋衣（穿上旧冒险装） */
+  private adventurerOutfit(): boolean {
+    return this.equipment.cloak || this.flags.outfitBought;
+  }
+
+  /** 主角当前行走表：现代冲锋衣（hero-civil）或冒险装（hero） */
+  private heroSheet(): HTMLImageElement {
+    return heroSpriteImage(this.assets, this.adventurerOutfit());
+  }
+
+  private mpRegenRate(): number {
+    return BASE_MP_REGEN + (this.equipment.amulet ? AMULET_MP_REGEN : 0);
+  }
+
+  private maxHpAt(level: number): number {
+    return BASE_HP + (this.equipment.cloak ? CLOAK_HP_BONUS : 0) + Math.max(0, level - 1) * 15;
+  }
+
   private makePlayer(): PlayerState {
-    const maxHp = 100 + CLOAK_HP_BONUS;
+    const maxHp = this.maxHpAt(1);
     return {
       x: this.world.playerSpawn.x,
       y: this.world.playerSpawn.y,
@@ -349,11 +403,15 @@ export class Game {
       tidesDefended: 0,
       tidesFailed: 0,
       strongholdsLost: 0,
+      swordBought: false,
+      outfitBought: false,
+      fireLearned: false,
     };
   }
 
   resetRun(): void {
     this.rng = mulberry32(99173);
+    this.equipment = { sword: false, cloak: false, amulet: false, boots: false, crown: false };
     this.player = this.makePlayer();
     this.hours = 20;
     this.day = 1;
@@ -378,7 +436,7 @@ export class Game {
     this.glitchT = 0;
     this.deathT = 0;
     this.swingReset();
-    this.items = { herb: 0, potion: 2, gel: 0, ear: 0, coin: 12, ink: 0, scroll: 0, crown: 0 };
+    this.items = { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 };
     this.quest = { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
     this.prologueSeen = false;
     this.prologueMode = 'none';
@@ -394,6 +452,11 @@ export class Game {
     this.flags = this.freshFlags();
     this.anchorId = null;
     this.anchorMsg = '';
+    this.anchorTeleport = false;
+    this.poiFound = {};
+    this.exploredRows = Array.from({ length: EXPLORE_GRID }, () => 0);
+    this.seenRegions = [];
+    this.exploreT = 0;
     this.thought = null;
     this.reviveFxT = 0;
     this.endingSel = 0;
@@ -435,7 +498,10 @@ export class Game {
     this.monsters = [];
     for (const m of this.world.monsterSpawns) {
       const pos = this.openSpawnPos(m.tx, m.tz);
-      this.monsters.push(this.createMonster(m.kind, pos.x, pos.y, 'normal'));
+      const over: Partial<Monster> = {};
+      if (m.elite) over.elite = true;
+      if (m.name) over.name = m.name;
+      this.monsters.push(this.createMonster(m.kind, pos.x, pos.y, 'normal', over));
     }
     // 据点的守卫（清掉后才能落墨定稿）
     for (const def of STRONGHOLDS) {
@@ -544,6 +610,15 @@ export class Game {
       inkDrop: st.ink,
       ...over,
     };
+    if (over.elite) {
+      m.elite = true;
+      m.hp = Math.round(m.hp * 2.6);
+      m.maxHp = m.hp;
+      m.dmg = Math.round(m.dmg * 1.4);
+      m.exp = Math.round(m.exp * 3);
+      m.aggroR += 16;
+      m.inkDrop = (m.inkDrop ?? 1) + 3;
+    }
     if (over.hp !== undefined) {
       m.hp = over.hp;
       m.maxHp = over.maxHp ?? over.hp;
@@ -588,6 +663,7 @@ export class Game {
     this.audio.setMusic(true);
     this.addToast(`欢迎来到晨星镇，异乡人（${this.clockLabel()}）`, COLOR.gold);
     this.addToast('先往西北走，到蓝顶的冒险者公会找米拉（小地图金色标记 / 金色箭头）', COLOR.text);
+    this.addToast('你身上只有一件现代冲锋衣——没有剑、没有魔法、也没有金币', COLOR.textDim);
   }
 
   /** 由 main.ts 在首次按键/点击时调用，解锁 WebAudio（需用户手势） */
@@ -852,6 +928,7 @@ export class Game {
     this.audio.setMusic(true);
     this.addToast(`欢迎来到晨星镇，异乡人（${this.clockLabel()}）`, COLOR.gold);
     this.addToast('先往西北走，到蓝顶的冒险者公会找米拉（小地图金色标记 / 金色箭头）', COLOR.text);
+    this.addToast('你身上只有一件现代冲锋衣——没有剑、没有魔法、也没有金币', COLOR.textDim);
     this.audio.play('reset');
     this.saveNow();
   }
@@ -887,12 +964,13 @@ export class Game {
 
   private enterEpilogue(): void {
     this.flags.epilogue = true;
-    this.quest.stage = 8;
+    this.quest.stage = ST.EPILOGUE;
     this.mode = 'play';
     this.fadeIn = 1;
     this.hintBarT = 10;
     this.audio.play('quest');
-    this.addToast('后日谈 · 你留在了画里（可自由占点、守夜、刷怪）', COLOR.gold);
+    this.addToast('后日谈 · 你把这页继续养着（可自由占点、守夜、刷怪）', COLOR.gold);
+    this.addToast('第一页收笔了，可画布还在长——未钉住的边角夜里仍会起毛。', COLOR.cyan);
     this.addToast('镇民们说起明天时，好像多了点盼头。', COLOR.cyan);
     this.saveNow();
   }
@@ -925,7 +1003,7 @@ export class Game {
     const p = this.player;
     const pos = this.inDungeon ? this.dungeonReturnPos : { x: p.x, y: p.y };
     return {
-      version: 1,
+      version: SAVE_VERSION,
       savedAt: Date.now(),
       slot,
       playTime: this.playTime,
@@ -936,13 +1014,16 @@ export class Game {
       player: { x: pos.x, y: pos.y, dir: p.dir, level: p.level, exp: p.exp, hp: p.hp, mp: p.mp },
       skillPoints: this.skillPoints,
       skills: { ...this.skills },
-      equipment: { sword: true, cloak: true, amulet: true, boots: true, crown: this.flags.bossDefeated },
+      equipment: { ...this.equipment, crown: this.equipment.crown || this.flags.bossDefeated },
       items: { ...this.items },
       quest: { ...this.quest },
       strongholds: JSON.parse(JSON.stringify(this.strongholds)) as Record<StrongholdId, StrongholdSave>,
       tide: { ...this.tide },
       nextTideAbs: this.nextTideAbs,
       flags: { ...this.flags },
+      discoveries: JSON.parse(JSON.stringify(this.poiFound)) as Record<string, PoiSave>,
+      explored: [...this.exploredRows],
+      seenRegions: [...this.seenRegions],
     };
   }
 
@@ -959,11 +1040,13 @@ export class Game {
   applySave(data: SaveData): void {
     this.resetRun();
     this.activeSlot = data.slot;
+    this.equipment = { ...data.equipment };
+    this.flags = { ...data.flags };
     const p = this.player;
     p.level = data.player.level;
     p.exp = data.player.exp;
     p.expNext = 30 + p.level * 18;
-    p.maxHp = 100 + CLOAK_HP_BONUS + (p.level - 1) * 15;
+    p.maxHp = this.maxHpAt(p.level);
     p.maxMp = 30 + (p.level - 1) * 5;
     p.hp = Math.max(1, Math.min(p.maxHp, data.player.hp));
     p.mp = Math.max(0, Math.min(p.maxMp, data.player.mp));
@@ -986,7 +1069,12 @@ export class Game {
     this.strongholds = JSON.parse(JSON.stringify(data.strongholds)) as Record<StrongholdId, StrongholdSave>;
     this.tide = { ...data.tide };
     this.nextTideAbs = data.nextTideAbs;
-    this.flags = { ...data.flags };
+    this.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
+    this.exploredRows = Array.isArray(data.explored) && data.explored.length === EXPLORE_GRID
+      ? [...data.explored]
+      : Array.from({ length: EXPLORE_GRID }, () => 0);
+    this.seenRegions = Array.isArray(data.seenRegions) ? [...data.seenRegions] : [];
+    this.markExplored(true);
     this.applyStrongholdOccupation();
     if (this.tide.active && this.tide.strongholdId) {
       this.spawnTideWave(this.tide.strongholdId, this.tide.waveLeft, false);
@@ -1329,7 +1417,7 @@ export class Game {
         ? [
             { speaker: '旧卷轴', portrait: 12, text: '旧卷轴翻到背面，墨迹在月光下缓缓浮现：' },
             { speaker: '旧卷轴', portrait: 12, text: '「第 0 笔：把它画完。」' },
-            { speaker: '旧卷轴', portrait: 12, text: '（第一页已经定稿。下一页的坐标：NEXT CANVAS: ? / 480×270 / UNTITLED）' },
+            { speaker: '旧卷轴', portrait: 12, text: `（第一页已经收笔。下一页的坐标：${NEXT_CANVAS_LINE}）` },
           ]
         : [
             { speaker: '旧卷轴', portrait: 12, text: '卷轴上的字迹在月光下缓缓浮现：' },
@@ -1344,6 +1432,8 @@ export class Game {
   }
 
   private skillUnlocked(key: SkillKey): boolean {
+    if (key === 'slash') return this.equipment.sword;
+    if (key === 'fire') return this.flags.fireLearned;
     if (key === 'ward') return this.player.level >= 2;
     if (key === 'rewrite') return this.flags.rewriteUnlocked;
     return true;
@@ -1355,7 +1445,15 @@ export class Game {
     this.skillSel = index;
     const names: Record<SkillKey, string> = { slash: '基础斩击', fire: '火球术', ward: '星辉护体', step: '疾风步', rewrite: '像素改写' };
     if (!this.skillUnlocked(key)) {
-      this.setPanelMsg(key === 'ward' ? '星辉护体：觉醒度 Lv.2 后解锁（受击无敌 +0.25s / 点）' : '像素改写：在西北遗迹拜访艾拉后解锁');
+      const lockMsg =
+        key === 'slash'
+          ? '基础斩击：先去铁匠铺找格伦购置学徒短剑（12 金币）'
+          : key === 'fire'
+            ? '火球术：先去星辉魔法塔找露娜学（免费，先看星辉认不认你）'
+            : key === 'ward'
+              ? '星辉护体：觉醒度 Lv.2 后解锁（受击无敌 +0.25s / 点）'
+              : '像素改写：在西北遗迹拜访艾拉后解锁';
+      this.setPanelMsg(lockMsg);
       this.audio.play('menu');
       return false;
     }
@@ -1365,7 +1463,7 @@ export class Game {
       return false;
     }
     if (this.skillPoints <= 0) {
-      this.setPanelMsg('没有可用的技能点（升级觉醒度 / 首次落墨获得）');
+      this.setPanelMsg('没有可用的技能点（升级觉醒度 / 首次落墨 / 艾拉的馈赠获得）');
       this.audio.play('menu');
       return false;
     }
@@ -1397,9 +1495,23 @@ export class Game {
   private openAnchor(id: StrongholdId): void {
     this.anchorId = id;
     this.anchorMsg = '';
+    this.anchorTeleport = false;
     this.mode = 'anchor';
     this.player.moving = false;
     this.audio.play('dialog');
+  }
+
+  /** 墨锚传送目的地（v1.4）：晨星镇广场 + 其他已落墨据点 */
+  private teleportTargets(id: StrongholdId): { key: string; label: string; x: number; y: number }[] {
+    const out: { key: string; label: string; x: number; y: number }[] = [
+      { key: '1', label: '晨星镇广场', x: this.world.playerSpawn.x, y: this.world.playerSpawn.y },
+    ];
+    for (const d of STRONGHOLDS) {
+      if (d.id === id || !this.strongholds[d.id]?.captured) continue;
+      const pos = this.openSpawnPos(d.tx, d.tz + 1.6);
+      out.push({ key: String(out.length + 1), label: `墨锚·${d.name}`, x: pos.x, y: pos.y });
+    }
+    return out.slice(0, 4);
   }
 
   anchorView(): AnchorView {
@@ -1410,31 +1522,43 @@ export class Game {
     const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
     const captured = st.captured;
     const wait = this.supplyWait();
-    const rows = captured
-      ? [
-          {
-            key: '1',
-            label: st.anchorLevel >= 2 ? '加固墨锚（已满级）' : '加固墨锚',
-            cost: st.anchorLevel >= 2 ? '—' : `${FORTIFY_COST.coin} 金币 + ${FORTIFY_COST.ink} 墨`,
-            disabled: st.anchorLevel >= 2 || this.items.coin < FORTIFY_COST.coin || this.items.ink < FORTIFY_COST.ink,
-          },
-          {
-            key: '2',
-            label: '修补稳定度 +1',
-            cost: `${REPAIR_COST} 金币`,
-            disabled: st.stability >= maxStab || this.items.coin < REPAIR_COST,
-          },
-          {
-            key: '3',
-            label: '补给休整（回满生命与魔力）',
-            cost: wait > 0 ? `约 ${Math.ceil(wait * 14)} 秒` : '免费',
-            disabled: wait > 0,
-          },
-        ]
-      : [
-          { key: '1', label: '落墨定稿', cost: `墨 ×${INK_CAPTURE_COST}`, disabled: guardsLeft > 0 || this.items.ink < INK_CAPTURE_COST },
-          { key: '2', label: '离开', cost: 'Esc', disabled: false },
-        ];
+    let rows: AnchorView['rows'];
+    if (captured && this.anchorTeleport) {
+      rows = this.teleportTargets(id).map((t) => ({ key: t.key, label: t.label, cost: '免费', disabled: false }));
+      if (rows.length < 4) rows.push({ key: String(rows.length + 1), label: '返回', cost: 'Esc', disabled: false });
+    } else if (captured) {
+      rows = [
+        {
+          key: '1',
+          label: st.anchorLevel >= 2 ? '加固墨锚（已满级）' : '加固墨锚',
+          cost: st.anchorLevel >= 2 ? '—' : `${FORTIFY_COST.coin} 金币 + ${FORTIFY_COST.ink} 墨`,
+          disabled: st.anchorLevel >= 2 || this.items.coin < FORTIFY_COST.coin || this.items.ink < FORTIFY_COST.ink,
+        },
+        {
+          key: '2',
+          label: '修补稳定度 +1',
+          cost: `${REPAIR_COST} 金币`,
+          disabled: st.stability >= maxStab || this.items.coin < REPAIR_COST,
+        },
+        {
+          key: '3',
+          label: '补给休整（回满生命与魔力）',
+          cost: wait > 0 ? `约 ${Math.ceil(wait * 14)} 秒` : '免费',
+          disabled: wait > 0,
+        },
+        {
+          key: '4',
+          label: '墨锚传送（回镇 / 其他据点）',
+          cost: '免费',
+          disabled: false,
+        },
+      ];
+    } else {
+      rows = [
+        { key: '1', label: '落墨定稿', cost: `墨 ×${INK_CAPTURE_COST}`, disabled: guardsLeft > 0 || this.items.ink < INK_CAPTURE_COST },
+        { key: '2', label: '离开', cost: 'Esc', disabled: false },
+      ];
+    }
     return {
       name: def.name,
       blurb: def.blurb,
@@ -1450,7 +1574,7 @@ export class Game {
       canRepair: st.stability < maxStab,
       supplyWaitSec: wait * 14,
       rows,
-      msg: this.anchorMsg,
+      msg: this.anchorMsg || (this.anchorTeleport ? '选择传送目的地（免费）· Esc 返回' : ''),
       touch: this.input.touchMode,
     };
   }
@@ -1462,32 +1586,56 @@ export class Game {
       return;
     }
     if (this.pressed('escape') || this.pressed('e') || this.pressed('p')) {
+      if (this.anchorTeleport) {
+        this.anchorTeleport = false;
+        this.anchorMsg = '';
+        this.audio.play('menu');
+        return;
+      }
       this.mode = 'play';
       this.anchorMsg = '';
       this.audio.play('menu');
       return;
     }
-    if (this.pressed('1')) this.anchorPrimary(id);
+    const captured = this.strongholds[id]!.captured;
+    const targets = captured && this.anchorTeleport ? this.teleportTargets(id) : [];
+    if (this.anchorTeleport) {
+      for (let i = 0; i < targets.length; i++) {
+        if (this.pressed(String(i + 1))) {
+          this.doTeleport(targets[i]!);
+          return;
+        }
+      }
+      if (targets.length < 4 && this.pressed(String(targets.length + 1))) {
+        this.anchorTeleport = false;
+        this.anchorMsg = '';
+        this.audio.play('menu');
+        return;
+      }
+    } else if (this.pressed('1')) this.anchorPrimary(id);
     else if (this.pressed('2')) {
-      if (this.strongholds[id]!.captured) this.repairStronghold(id);
-      else this.mode = 'play';
+      if (captured) this.repairStronghold(id);
+      else {
+        this.mode = 'play';
+        this.anchorMsg = '';
+        this.audio.play('menu');
+        return;
+      }
     } else if (this.pressed('3')) this.anchorSupply(id);
+    else if (captured && this.pressed('4')) {
+      this.anchorTeleport = true;
+      this.anchorMsg = '';
+      this.audio.play('dialog');
+      return;
+    }
     const click = this.input.takeClick();
     if (!click) return;
     const A = UI.ANCHOR_UI;
-    const rowCount = this.strongholds[id]!.captured ? 3 : 2;
-    for (let i = 0; i < rowCount; i++) {
+    const rows = this.anchorView().rows;
+    for (let i = 0; i < rows.length; i++) {
       const ry = A.rowY0 + i * A.rowStep;
       if (click.x >= A.rowX && click.x <= A.rowX + A.rowW && click.y >= ry && click.y <= ry + A.rowH) {
-        if (i === 0) this.anchorPrimary(id);
-        else if (i === 1) {
-          if (this.strongholds[id]!.captured) this.repairStronghold(id);
-          else {
-            this.mode = 'play';
-            this.anchorMsg = '';
-            this.audio.play('menu');
-          }
-        } else this.anchorSupply(id);
+        this.anchorRowAction(id, i);
         return;
       }
     }
@@ -1496,6 +1644,54 @@ export class Game {
       this.anchorMsg = '';
       this.audio.play('menu');
     }
+  }
+
+  private anchorRowAction(id: StrongholdId, i: number): void {
+    const captured = this.strongholds[id]!.captured;
+    if (this.anchorTeleport) {
+      const targets = this.teleportTargets(id);
+      if (i < targets.length) {
+        this.doTeleport(targets[i]!);
+        return;
+      }
+      this.anchorTeleport = false;
+      this.anchorMsg = '';
+      this.audio.play('menu');
+      return;
+    }
+    if (i === 0) this.anchorPrimary(id);
+    else if (i === 1) {
+      if (captured) this.repairStronghold(id);
+      else {
+        this.mode = 'play';
+        this.anchorMsg = '';
+        this.audio.play('menu');
+      }
+    } else if (i === 2) this.anchorSupply(id);
+    else if (i === 3 && captured) {
+      this.anchorTeleport = true;
+      this.anchorMsg = '';
+      this.audio.play('dialog');
+    }
+  }
+
+  private doTeleport(t: { label: string; x: number; y: number }): void {
+    const p = this.player;
+    p.x = t.x;
+    p.y = t.y;
+    p.moving = false;
+    this.cam.x = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
+    this.cam.y = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
+    this.glitchT = 0.6;
+    this.burst(p.x, p.y - 10, '#7fe7ff', 22);
+    this.burst(p.x, p.y - 10, '#b9b2ff', 14);
+    this.addToast(`墨锚传送：抵达 ${t.label}`, COLOR.cyan);
+    this.audio.play('scroll');
+    this.anchorTeleport = false;
+    this.anchorMsg = '';
+    this.mode = 'play';
+    this.markExplored();
+    this.saveNow();
   }
 
   private anchorPrimary(id: StrongholdId): void {
@@ -1905,12 +2101,18 @@ export class Game {
   /** J 挥剑 / K 火球 / L 像素改写 的输入、冷却反馈与缓冲（主世界与地牢共用） */
   private handleCombatInputs(): void {
     const p = this.player;
+    // J：没买学徒短剑前不能攻击（现代画师手里没家伙）
     if (this.pressed('j')) {
-      if (p.attackCd <= 0) this.startSwing();
+      if (!this.equipment.sword) {
+        this.jBuffered = false;
+        this.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a');
+        this.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold);
+        this.audio.play('menu');
+      } else if (p.attackCd <= 0) this.startSwing();
       else if (p.attackCd <= 0.16) this.jBuffered = true;
       else this.addFloater(p.x, p.y - 36, '挥剑冷却中', '#c9d2e8');
     }
-    if (this.jBuffered && p.attackCd <= 0) {
+    if (this.jBuffered && this.equipment.sword && p.attackCd <= 0) {
       this.jBuffered = false;
       this.startSwing();
     }
@@ -1918,12 +2120,18 @@ export class Game {
       this.applySwordHit();
       this.swingPending = false;
     }
+    // K：没跟露娜学会火球术前不能施法
     if (this.pressed('k')) {
-      if (p.castCd <= 0) this.tryCastFireball();
+      if (!this.flags.fireLearned) {
+        this.kBuffered = false;
+        this.addFloater(p.x, p.y - 36, '不会魔法', '#c9b8ff');
+        this.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff');
+        this.audio.play('menu');
+      } else if (p.castCd <= 0) this.tryCastFireball();
       else if (p.castCd <= 0.18) this.kBuffered = true;
       else this.addFloater(p.x, p.y - 36, '火球冷却中', '#8fb6ff');
     }
-    if (this.kBuffered && p.castCd <= 0) {
+    if (this.kBuffered && this.flags.fireLearned && p.castCd <= 0) {
       this.kBuffered = false;
       this.tryCastFireball();
     }
@@ -2000,6 +2208,19 @@ export class Game {
     this.audio.play('fireball');
   }
 
+  /** 未登记的新人靠近世界边缘时，卫兵·罗兰会拦住并提醒先去找米拉（不是硬性空气墙） */
+  private guardWorldEdge(): void {
+    if (this.quest.stage !== ST.WAKE) return;
+    const p = this.player;
+    const margin = 7.2 * TILE;
+    const nearEdge = p.x < margin || p.y < margin || p.x > WORLD - margin || p.y > WORLD - margin || this.regionName() === '世界边缘';
+    if (!nearEdge) return;
+    p.x = Math.max(margin, Math.min(WORLD - margin, p.x));
+    p.y = Math.max(margin, Math.min(WORLD - margin, p.y));
+    this.addToast('卫兵·罗兰拦住你：「世界边缘不是新人该去的——先去西北边蓝顶的公会找米拉登记！」', COLOR.gold);
+    this.addToast('你退了回来。……这地方连边缘都像没画完。', COLOR.textDim);
+  }
+
   private movePlayer(dt: number): void {
     const p = this.player;
     let mx = 0;
@@ -2020,7 +2241,8 @@ export class Game {
     mx /= len;
     my /= len;
     const sprint = this.down('shift') || this.input.isSprinting();
-    let speed = (sprint ? 116 : 74) * (1 + BOOTS_SPEED_BONUS + this.stepBonus()) * analog;
+    const boots = this.equipment.boots ? BOOTS_SPEED_BONUS : 0;
+    let speed = (sprint ? 116 : 74) * (1 + boots + this.stepBonus()) * analog;
     if (p.attackT > 0) speed *= 0.55;
     this.activeCollision().moveWithCollision(p, mx * speed * dt, my * speed * dt, 5);
     p.animT += dt * (sprint ? 1.45 : 1);
@@ -2038,7 +2260,7 @@ export class Game {
     p.castT = Math.max(0, p.castT - dt);
     p.hurtT = Math.max(0, p.hurtT - dt);
     p.flashT = Math.max(0, p.flashT - dt);
-    p.mp = Math.min(p.maxMp, p.mp + dt * (BASE_MP_REGEN + AMULET_MP_REGEN));
+    p.mp = Math.min(p.maxMp, p.mp + dt * this.mpRegenRate());
     if (this.bannerT > 0) this.bannerT = Math.max(0, this.bannerT - dt);
     this.hintBarT = Math.max(0, this.hintBarT - dt);
     const anyKey =
@@ -2090,6 +2312,12 @@ export class Game {
     }
     this.handleCombatInputs();
     this.movePlayer(dt);
+    this.guardWorldEdge();
+    this.updateExploration(dt);
+    // 未置办齐行头就出镇：反复提醒回去补齐（不拦路，但与 J/K 拦截一致）
+    if ((this.quest.stage === ST.GEAR || this.quest.stage === ST.REPORT) && this.regionName() !== '晨星镇' && this.regionName() !== '世界边缘') {
+      this.addToast('还没置办齐行头——回晨星镇找格伦（短剑）/莉莉（旧冒险装）/露娜（火球）补齐，米拉才给清剿委托。', COLOR.gold);
+    }
 
     this.updateNpcs(dt);
     this.updateMonsters(dt);
@@ -2180,6 +2408,10 @@ export class Game {
 
   private tryCastFireball(): void {
     const p = this.player;
+    if (!this.flags.fireLearned) {
+      this.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff');
+      return;
+    }
     if (p.mp >= 4) {
       p.mp -= 4;
       p.castT = 0.36;
@@ -2191,6 +2423,7 @@ export class Game {
   }
 
   private swordDamage(): number {
+    if (!this.equipment.sword) return 0;
     return SWORD_BASE_DMG + SWORD_EQUIP_BONUS + Math.floor((this.player.level - 1) / 2) + this.skills.slash * 2;
   }
 
@@ -2738,15 +2971,15 @@ export class Game {
       if (left === 0) this.addToast(`「${STRONGHOLD_BY_ID[id].name}」的守卫已清除——去墨锚处落墨定稿`, COLOR.cyan);
     }
 
-    // 主线：清剿 3 只（仅主世界普通/守卫魔物计入）
-    if (!inDungeon && this.quest.stage === 1 && (role === 'normal' || role === 'guard')) {
+    // 主线：清剿 3 只（仅主世界普通/守卫魔物计入）——委托由米拉在阶段 3 正式派发
+    if (!inDungeon && this.quest.stage === ST.CLEAR && (role === 'normal' || role === 'guard')) {
       this.quest.kills++;
       if (this.quest.kills >= 3) {
-        this.quest.stage = 2;
+        this.quest.stage = ST.DUNGEON_DOOR;
         this.items.coin += 20;
         this.items.ink += 10;
-        this.addToast('委托报酬到账：+20 金币 +10 墨', COLOR.gold);
-        this.addToast('任务更新：去东南森林尽头调查腐朽地牢入口', COLOR.cyan);
+        this.addToast('清剿委托尾款结清：+20 金币 +10 墨', COLOR.gold);
+        this.addToast('任务更新：去东边森林深处调查腐朽地牢入口', COLOR.cyan);
         this.audio.play('quest');
         this.saveNow();
       } else {
@@ -2823,9 +3056,9 @@ export class Game {
     const def = STRONGHOLD_BY_ID[id];
     if (this.quest.stage < RECAPTURE_STAGE) {
       const text =
-        this.quest.stage < 3
+        this.quest.stage < ST.AILA
           ? '一枚沉睡的墨锚，石座上的纹路像没干透的墨。……先去西北遗迹找觉醒者·艾拉，问问它怎么用。'
-          : '墨锚在你靠近时亮了一下。可封印的用法还没完全解开——先去西北遗迹找艾拉。';
+          : '墨锚在你靠近时亮了一下。先把艾拉的话听完——落墨定稿得先知道怎么用。';
       this.say(`墨锚·${def.name}`, 12, [text]);
       return;
     }
@@ -2845,79 +3078,196 @@ export class Game {
     );
   }
 
+  /** 主角当前头像索引：现代装 16（hero-civil），冒险装 0（hero） */
+  private heroPortrait(): number {
+    return this.adventurerOutfit() ? 0 : 16;
+  }
+
+  private gearStatusLine(): string {
+    const parts = [
+      this.equipment.sword ? '短剑 ✓' : '短剑（格伦 12 金币）',
+      this.adventurerOutfit() ? '旧冒险装 ✓' : '旧冒险装（莉莉 8 金币）',
+      this.flags.fireLearned ? '火球 ✓' : '火球（露娜 · 免费）',
+    ];
+    return `置办进度：${parts.join(' · ')} · 金币 ${this.items.coin}`;
+  }
+
+  /** 格伦：花 12 金币买学徒短剑（真实扣款；买后 J 解锁） */
+  private buySwordFromGeln(): void {
+    if (this.equipment.sword) return;
+    if (this.items.coin < SWORD_PRICE) {
+      this.addToast(`金币不足：学徒短剑要 ${SWORD_PRICE} 金币（现有 ${this.items.coin}）。`, COLOR.gold);
+      this.audio.play('menu');
+      return;
+    }
+    this.items.coin -= SWORD_PRICE;
+    this.equipment.sword = true;
+    this.flags.swordBought = true;
+    const p = this.player;
+    this.burst(p.x, p.y - 14, '#ffe89a', 14);
+    this.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 挥剑已解锁`, COLOR.cyan);
+    this.addToast(`当前：挥斩伤害 ${this.swordDamage()} · 金币 ${this.items.coin}`, COLOR.text);
+    this.audio.play('trade');
+    this.reconcileProgress();
+    this.saveNow();
+  }
+
+  /** 莉莉：花 8 金币买旧冒险装（真实扣款；买后自动换上并切换行走表/头像/立绘） */
+  private buyOutfitFromLily(): void {
+    if (this.adventurerOutfit()) return;
+    if (this.items.coin < OUTFIT_PRICE) {
+      this.addToast(`金币不足：旧冒险装要 ${OUTFIT_PRICE} 金币（现有 ${this.items.coin}）。`, COLOR.gold);
+      this.audio.play('menu');
+      return;
+    }
+    this.items.coin -= OUTFIT_PRICE;
+    this.equipment.cloak = true;
+    this.flags.outfitBought = true;
+    const p = this.player;
+    p.maxHp = this.maxHpAt(p.level);
+    p.hp = Math.min(p.maxHp, p.hp + CLOAK_HP_BONUS);
+    this.burst(p.x, p.y - 14, '#7fe7ff', 16);
+    this.burst(p.x, p.y - 14, '#b9b2ff', 10);
+    this.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);
+    this.addToast('现代冲锋衣（已换下）收进了行囊底 · 地图小人/头像/立绘已切换', COLOR.text);
+    this.audio.play('trade');
+    this.audio.play('quest');
+    this.reconcileProgress();
+    this.saveNow();
+  }
+
   private openNpcDialogue(n: Npc): void {
     const ep = this.flags.epilogue;
+    const hero = this.heroPortrait();
     switch (n.id) {
       case 'mira': {
-        if (this.quest.stage === 0) {
+        if (this.quest.stage === ST.WAKE) {
           this.say(
             n.name,
             n.portrait,
             [
-              '欢迎来到晨星冒险者公会，异乡人。你身上……有股「不属于这个世界」的微光，像一滴漏进来的墨。',
-              '我是接待员米拉。想在这里活下去，先去清理镇外的魔物，证明你的剑不是摆设。',
-              '登记完成！这是你的冒险者木牌——虽然它只有几个像素大。',
+              '欢迎来到晨星冒险者公会。……嗯？你身上这层微光，像一滴漏进画里的墨。',
+              '我是米拉。登记就不收你钱了——可镇上不白给饭吃，想活下去得自己接委托。',
+              '这一单是清剿镇外魔物三只。我先给你预支 20 金币委托金；完不成，这笔账会挂在你名下。',
+              '还有，没剑没防身衣服别出镇。格伦的铁匠铺有把旧短剑，12 金币；莉莉的杂货摊有套旧冒险装，8 金币。',
+              '正好 20 金币，花完剩 0。别嫌少——米拉大姐见惯了两手空空的新人。剑、衣服、再学个火球，齐了再来找我。',
             ],
             () => {
-              this.quest.stage = 1;
-              this.addToast('任务更新：清剿镇外魔物（0/3）· 镇南池塘边有史莱姆', COLOR.cyan);
-              this.burst(n.x, n.y - 28, '#ffec9a', 10);
+              this.quest.stage = ST.GEAR;
+              this.items.coin += 20;
+              this.addToast('预支第一单委托金：+20 金币（学徒短剑 12 · 旧冒险装 8）', COLOR.gold);
+              this.addToast('任务更新：置办行头（短剑 / 旧冒险装 / 火球术）', COLOR.cyan);
+              this.burst(n.x, n.y - 28, '#ffec9a', 12);
               this.audio.play('quest');
               this.saveNow();
             }
           );
-        } else if (this.quest.stage === 1) {
+        } else if (this.quest.stage === ST.GEAR) {
+          const owed = (this.equipment.sword ? 0 : SWORD_PRICE) + (this.adventurerOutfit() ? 0 : OUTFIT_PRICE);
+          if (this.items.coin < owed) {
+            // 防死锁：新人把预支金花在别处（如买药水）时，米拉再垫一次缺口，绝不卡死在「无剑无衣无钱」
+            const gap = owed - this.items.coin;
+            this.say(
+              n.name,
+              n.portrait,
+              [
+                '……你脸上写着「钱花到别处了」。行吧，米拉大姐再替你垫一次，别声张。',
+                this.gearStatusLine(),
+                '格伦在铁匠铺（短剑 12 金币），莉莉在集市（旧冒险装 8 金币），露娜在星辉魔法塔前（火球免费，但要她看看星辉认不认你）。',
+              ],
+              () => {
+                this.items.coin += gap;
+                this.addToast(`米拉垫付缺口：+${gap} 金币（够买齐缺的剑和衣服了）`, COLOR.gold);
+                this.audio.play('coin');
+                this.saveNow();
+              }
+            );
+            return;
+          }
           this.say(n.name, n.portrait, [
-            '魔物在镇外游荡：往南到月影池塘边有史莱姆，往西北遗迹外有哥布林。',
-            '跟着金色箭头和小地图上的金色标记走就不会迷路。按 J 挥剑，按 K 放出火球。',
+            '别急着往镇外跑。先把手里家伙和身上行头置办齐：',
+            this.gearStatusLine(),
+            '格伦在铁匠铺（短剑 12 金币），莉莉在集市（旧冒险装 8 金币），露娜在星辉魔法塔前（火球免费，但要她看看星辉认不认你）。',
           ]);
-        } else if (this.quest.stage === 2) {
+        } else if (this.quest.stage === ST.REPORT) {
+          this.say(
+            n.name,
+            n.portrait,
+            [
+              '哟，行头齐了。剑、衣服、火球——看着总算像个能出门冒险的人了。',
+              '清剿委托：镇外魔物三只。镇南月影池塘边有史莱姆，西北遗迹外有哥布林。',
+              '这瓶回复药是试用品，按 H 喝，回 40 生命。记住，魔物倒下 17 秒会刷新，别贪刀。',
+            ],
+            () => {
+              this.items.potion += 1;
+              this.quest.stage = ST.CLEAR;
+              this.quest.kills = 0;
+              this.addToast('接到委托：清剿镇外魔物 0/3 · 回复药水试用品 ×1', COLOR.cyan);
+              this.addToast('按 H 喝药（+40 HP）· 魔物 17 秒后刷新，别贪刀', COLOR.textDim);
+              this.burst(n.x, n.y - 28, '#7fe7ff', 12);
+              this.audio.play('quest');
+              this.saveNow();
+            }
+          );
+        } else if (this.quest.stage === ST.CLEAR) {
           this.say(n.name, n.portrait, [
-            '干得漂亮！三只魔物的委托已经结清：+20 金币 +10 墨，墨已经放进你的行囊。',
+            `清剿委托还在：魔物 ${this.quest.kills}/3。J 挥剑，K 火球；别硬扛。`,
+            '药水用完了就回广场喷泉掬一捧水，或者去醉月鹿喝碗浓汤——都能回满。',
+          ]);
+        } else if (this.quest.stage === ST.DUNGEON_DOOR) {
+          this.say(n.name, n.portrait, [
+            '干得漂亮！清剿委托尾款已经结清：+20 金币 +10 墨，墨放进了你的行囊。',
             '东边森林尽头有个腐朽地牢入口，去调查一下吧——那里最近总传出奇怪的方块杂音。',
           ]);
-        } else if (this.quest.stage === 3) {
+        } else if (this.quest.stage === ST.AILA) {
           this.say(n.name, n.portrait, [
-            '艾拉在西北遗迹等你。她说世界是一幅画，而我们是画里的像素……最近镇上确实多了些「墨」。',
+            '艾拉在西北遗迹等你。她说世界是一页画，而我们是画里的像素……最近镇上确实多了些「墨」。',
             '去听听她怎么说吧。',
           ]);
-        } else if (this.quest.stage === 4) {
+        } else if (this.quest.stage === ST.ANCHORS) {
           this.say(n.name, n.portrait, [
             '艾拉说的墨锚，镇子周边一共有四枚：森林营地、月影池塘南岸、西北遗迹、腐朽地牢门前。',
             '清掉墨锚旁的守卫，再在墨锚处按 E 落墨定稿（每次消耗 8 墨）。先占下两处据点！',
             '墨不够就去清怪——魔物身上会凝出墨；已占据点也会定时产出。',
           ]);
-        } else if (this.quest.stage === 5) {
+        } else if (this.quest.stage === ST.WATCH) {
           this.say(n.name, n.portrait, [
             '入夜后 21、23、01、03 时，擦除潮会扑向已经落墨的据点。',
             '守在墨锚旁把擦除团清干净，稳定度就能恢复；没人守就会掉 1 点，掉光就失守。',
             '至少占下两处据点、守住一夜夜潮，地牢深处的封印才会松开。',
           ]);
-        } else if (this.quest.stage === 6) {
+        } else if (this.quest.stage === ST.DUNGEON) {
           this.say(n.name, n.portrait, [
-            '地牢深处的封印松动了。去东南森林尽头的腐朽地牢入口，推开石门。',
-            '哥布林王就在里面。多带几瓶药水；加固过的墨锚还能当补给点。',
+            '地牢深处的封印松动了。去东边森林深处的腐朽地牢入口，推开石门。',
+            '哥布林王吞了残稿和橡皮团，成了那层地牢的墨王。它倒下，残线松脱，四枚墨锚都会跟着共鸣。多带几瓶药水。',
           ]);
-        } else if (this.quest.stage === 7) {
+        } else if (this.quest.stage === ST.FINALE) {
           this.say(n.name, n.portrait, [
             '地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。',
           ]);
         } else {
           const lines = [
-            '画布没有合上，你也没有离开。晨星镇今晚的灯，比往常亮一点。',
-            '附近的墨锚随时可以落墨、加固；夜潮也还会来。想守就守，想歇就歇。',
+            '第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。',
+            '未钉住的边角夜里还会起毛，擦除团照样会来。想守就守，想歇就歇。',
           ];
-          if (ep) lines.push('……你听见了吗？镇上的钟，今天第一次走到了新的刻度。');
+          if (ep) lines.push('……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。');
           this.say(n.name, n.portrait, lines);
         }
         return;
       }
       case 'roland': {
         const lines: string[] = [];
-        if (this.quest.stage === 0) lines.push('站住——哦，是新来的。想在这座晨星镇落脚，先去西北边蓝顶的冒险者公会找米拉登记。');
-        lines.push('夜里魔法灯会亮起来，萤火从森林飘进来。可别走太远，世界边缘是还没加载的空白。');
+        if (this.quest.stage === ST.WAKE) {
+          lines.push('站住。……哦，是新来的。想在这座晨星镇落脚，先去西北边蓝顶的冒险者公会找米拉登记。');
+          lines.push('世界边缘不是你现在该去的——那地方连路都像没画完，掉进去可没人捞你。');
+        } else if (this.quest.stage === ST.GEAR) {
+          lines.push('置办行头？铁匠铺找格伦（短剑 12 金币），集市找杂货商莉莉（旧冒险装 8 金币），魔法去星辉塔前找露娜。');
+          lines.push('钱是米拉给你预支的吧？省着点花，别全买了酒。');
+        } else {
+          lines.push('夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。');
+        }
         lines.push('按 Shift 可以疾行；受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。');
-        if (this.quest.stage >= 4) lines.push('墨锚的守卫我见过，块头不大但成群。清完再落墨，别硬闯夜潮。');
+        if (this.quest.stage >= ST.ANCHORS) lines.push('墨锚的守卫我见过，块头不大但成群。清完再落墨，别硬闯夜潮。');
         if (ep) lines.push('昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。');
         this.say(n.name, n.portrait, lines);
         return;
@@ -2926,13 +3276,69 @@ export class Game {
         this.openShop('balo');
         return;
       case 'geln': {
+        if (this.quest.stage < ST.GEAR) {
+          this.say(n.name, n.portrait, [
+            '生面孔？先去西北边蓝顶的公会找米拉登记——没登记，我的铁不卖。',
+            '……还有，你身上那件衣服太扎眼了。晨星镇可没这种料子。',
+          ]);
+          return;
+        }
+        if (!this.equipment.sword) {
+          if (this.items.coin < SWORD_PRICE) {
+            this.say(n.name, n.portrait, [
+              `柜角那把学徒短剑，${SWORD_PRICE} 金币，少一个子儿都不行。`,
+              `你手里只有 ${this.items.coin} 金币——去公会找米拉问问，登记完她会预支新人第一单的委托金。`,
+            ]);
+            return;
+          }
+          this.say(
+            n.name,
+            n.portrait,
+            [
+              '哟，新来的。就穿这身冲锋衣想在晨星镇外走动？先别说魔物，荆棘都能给你划开。',
+              `柜角那把学徒短剑，剑刃有道裂，但顺手。${SWORD_PRICE} 金币，拿去。`,
+              '按 J 挥剑——别对着空气使劲，剑光只打你面朝的方向。手臂别僵，劲儿从腰上送出去。',
+            ],
+            () => this.buySwordFromGeln()
+          );
+          return;
+        }
         const lines = [
-          '我的锤子敲了三十年铁，最近却总敲出方方正正的裂纹。',
-          '你的剑还凑合。按 J 挥剑——记住，剑光只打到面朝的方向，别对着空气使劲。',
+          '剑还凑合吧？裂痕是炉火里带出来的，不耽误砍魔物。按 J 挥剑，冷却的时候别硬按。',
           '铁砧上的火星是炉火，不是魔法。魔法你得问塔前那个戴尖帽的露娜。',
         ];
-        if (this.quest.stage >= 4) lines.push('墨锚要加固？带 20 金币和 4 墨来找我打不了折——材料是实打实的。');
+        if (this.quest.stage >= ST.ANCHORS) lines.push('墨锚要加固？带 20 金币和 4 墨来找我打不了折——材料是实打实的。');
         this.say(n.name, n.portrait, lines);
+        return;
+      }
+      case 'lily': {
+        if (this.quest.stage < ST.GEAR) {
+          this.say(n.name, n.portrait, [
+            '新鲜面孔呀。……你这身冲锋衣，料子我都没见过。先去公会找米拉登记，回来再说买卖。',
+          ]);
+          return;
+        }
+        if (!this.adventurerOutfit()) {
+          if (this.items.coin < OUTFIT_PRICE) {
+            this.say(n.name, n.portrait, [
+              `旧冒险装一套 ${OUTFIT_PRICE} 金币：蓝斗篷、束腰衣、棕靴。……你只有 ${this.items.coin} 金币，不够哦。`,
+              '钱不够就去找米拉。她对新人有办法——就是嘴上不饶人。',
+            ]);
+            return;
+          }
+          this.say(
+            n.name,
+            n.portrait,
+            [
+              '你这一身太扎眼了。镇上人看见冲锋衣，比看见魔物还稀奇。',
+              `这套旧冒险装：蓝斗篷、束腰衣、棕靴，${OUTFIT_PRICE} 金币。虽然旧，至少夜里不把你当成一块没上色的布。`,
+              '（你数出 8 金币。莉莉把衣服塞进你怀里，顺手把冲锋衣叠好递回来。）',
+            ],
+            () => this.buyOutfitFromLily()
+          );
+          return;
+        }
+        this.openShop('lily');
         return;
       }
       case 'rosa': {
@@ -2952,8 +3358,38 @@ export class Game {
         return;
       }
       case 'luna': {
+        if (this.quest.stage < ST.GEAR) {
+          this.say(n.name, n.portrait, [
+            '想学魔法？先去找公会登记。星辉不认没名没姓的人。',
+            '……还有，你那件衣服亮得晃眼，是什么布料呀？',
+          ]);
+          return;
+        }
+        if (!this.flags.fireLearned) {
+          this.say(
+            n.name,
+            n.portrait,
+            [
+              '你是米拉说的那个新人？想学火球？不是谁都能放——先看看星辉认不认你。',
+              '（露娜用粉笔在石阶上画了个小符文圈，又递来一张星辉试纸）把手放上来，别紧张。',
+              '……咦，纸亮了。你身上那一点墨，居然让星辉应了。',
+              '听好：魔力是向世界借来的一小段光。按 K 把光扔出去，消耗 4 点魔力，命中是 7 点伤害。',
+              '别乱烧森林。还有——魔物死了 17 秒会刷新，别贪刀。魔力会自己慢慢回来。',
+            ],
+            () => {
+              this.flags.fireLearned = true;
+              this.player.mp = this.player.maxMp;
+              this.addToast('学会「火球术」（K · 4 MP · 7 伤害）', '#c9b8ff');
+              this.burst(n.x, n.y - 28, '#7fe7ff', 16);
+              this.audio.play('levelup');
+              this.reconcileProgress();
+              this.saveNow();
+            }
+          );
+          return;
+        }
         const lines = [
-          '老师说，魔法是向世界借来的一小段光。按 K 就能把这段光扔出去——消耗 4 点魔力哦。',
+          '老师说，魔法是向世界借来的一小段光。按 K 把这段光扔出去——消耗 4 点魔力哦。',
           '魔力会自己慢慢回来。至于世界边缘为什么是一格一格的……老师不让我说。',
           '如果你想知道「画布」的真相，去西北遗迹找艾拉，她是觉醒了的人。',
         ];
@@ -2972,20 +3408,23 @@ export class Game {
         return;
       }
       case 'aila': {
-        if (this.quest.stage === 3) {
+        if (this.quest.stage === ST.AILA) {
           this.say(
             n.name,
             n.portrait,
             [
-              '你终于来了。你能看见吧——天空的色带，树木的方格，还有世界边缘空白的地块。',
-              '我们被写在一幅只有 480×270 个像素的画卷里。每到夜里，住民与魔物都会「重置」：魔物刷新，镇民重复同样的话。',
-              '而你不一样。你是「掉进画里的墨」，不在重置的名册里，所以你能记住、能变强、能改写。',
+              '你来了。你能看见吧——天空的色带，树木的方格，还有世界边缘没加载的空白。',
+              '我们活在一页画里。你眼前这格取景框只有 480×270 枚像素；每页画布是 96×96 格，1536×1536 细像素。而这片乡野是画册摊开的 4×4 页——384×384 格，6144×6144 细像素。',
+              '每到夜里，画布会把住民与魔物「重置」：魔物刷新，镇民重复同样的话。',
+              '而你不一样。画布没有你的名册，把你当成一滴掉进来的墨——所以你不被重置，能记住、能改写，星辉也认你。',
               '把墨落在锚点上，就能把一方土地「定稿」。我感应到四枚墨锚：森林营地、月影池塘南岸、西北遗迹、腐朽地牢门前。',
-              '先占下两处据点，再守住一夜擦除潮。地牢深处的封印，需要两枚墨锚与一次守夜才能推开。',
-              '这枚旧卷轴和 6 滴墨交给你。升级会得到技能点——按 B 打开行囊「技能」页；新招式「像素改写」按 L 释放。',
+              '先占下两处据点，再守住一夜擦除潮。落墨会沿地脉渗进地牢封条，守过一夜，画布才认这一页定稿。',
+              '这枚旧卷轴和 6 滴墨交给你。卷轴是我落进来那天，从地牢封条和画布褶皱里掉出来的；背面有作者的口吻。',
+              '地牢深处的哥布林王吞了残稿和橡皮团，成了墨王。它倒下，残线松脱，四枚墨锚才会一起共鸣。',
+              '升级会得到技能点——按 B 打开行囊「技能」页；新招式「像素改写」按 L 释放。',
             ],
             () => {
-              this.quest.stage = 4;
+              this.quest.stage = ST.ANCHORS;
               this.items.scroll++;
               this.items.ink += 6;
               this.skillPoints += 1;
@@ -3000,27 +3439,27 @@ export class Game {
               this.saveNow();
             }
           );
-        } else if (this.quest.stage < 3) {
+        } else if (this.quest.stage < ST.AILA) {
           this.say(n.name, n.portrait, [
             '石碑上刻着：「世界之外还有世界，画布之外还有画布。」',
-            '……你还没准备好听下一句。先去帮晨星镇解决魔物的麻烦吧。',
+            '……你还没准备好听下一句。先去帮晨星镇把眼前的麻烦解决吧。',
           ]);
-        } else if (this.quest.stage <= 6) {
+        } else if (this.quest.stage <= ST.DUNGEON) {
           const lines: string[] = [];
-          if (this.quest.stage === 4) lines.push('墨锚已经醒了。清掉守卫，在墨锚处落墨定稿，先占下两处据点。');
-          if (this.quest.stage === 5) lines.push('擦除潮会在夜里扑向已落墨的据点。守住一次，稳定度就会恢复，地牢的封印也会松动。');
-          if (this.quest.stage === 6) lines.push('封印已经松开。哥布林王在腐朽地牢深处等你——它倒下的时候，你会听见画布外传来一声轻响。');
+          if (this.quest.stage === ST.ANCHORS) lines.push('墨锚已经醒了。清掉守卫，在墨锚处落墨定稿，先占下两处据点。');
+          if (this.quest.stage === ST.WATCH) lines.push('擦除潮会在夜里扑向已落墨的据点。守住一次，稳定度就会恢复，地牢的封印也会松动。');
+          if (this.quest.stage === ST.DUNGEON) lines.push('封印已经松开。哥布林王在腐朽地牢深处等你——它吞了残稿，它倒下，残线才会松脱。');
           lines.push(`当前：已占据点 ${this.capturedStrongholds()}/4 · 守夜成功 ${this.flags.tidesDefended} 次。`);
           this.say(n.name, n.portrait, lines);
-        } else if (this.quest.stage === 7) {
+        } else if (this.quest.stage === ST.FINALE) {
           this.say(n.name, n.portrait, [
             '你听见了吗？镇子今晚没有重置……画布在等最后一笔。',
-            '去西/北世界边缘的裂隙，把「第 0 笔」落下去。',
+            '去西/北世界边缘的裂隙，把「第 0 笔」落下去。一页收笔的那一笔，就是下一页的第 0 笔。',
           ]);
         } else {
           this.say(n.name, n.portrait, [
-            '画布没有合上。你留了下来——那就把下一页，慢慢画吧。',
-            ep ? '镇民们开始说一些「没被写过」的话。我想，那是好兆头。' : '裂隙之外没有新地图，只有还没被画出来的下一页。',
+            '第一页收笔了。你把这页继续养着——画布还在长，未钉住的边角夜里仍会起毛。',
+            ep ? '镇民们开始说一些「没被写过」的话。我想，那是好兆头。' : '也许那幅画只是想活，不是想困住谁。',
           ]);
         }
         return;
@@ -3030,23 +3469,20 @@ export class Game {
           '东边森林尽头就是腐朽地牢，里面的哥布林被紫色符文弄得格外狂躁。',
           '地牢上面的字？我看不懂，但每次抬头看，都像被什么东西盯着。',
         ];
-        if (this.quest.stage >= 4) lines.push('森林营地那枚墨锚就在我的巡林路线上。落墨之后，夜里会有擦除团过来——记得回来守。');
-        if (ep) lines.push('今天林子里多了一条我没走过的小径。我打算顺着它走到底看看。');
+        if (this.quest.stage >= ST.ANCHORS) lines.push('森林营地那枚墨锚就在我的巡林路线上。落墨之后，夜里会有擦除团过来——记得回来守。');
+        if (ep) lines.push('今天林子里多了一条我没走过的小路。我打算顺着它走到底看看。');
         this.say(n.name, n.portrait, lines);
         return;
       }
       case 'tom': {
         const lines = [
           '今天的魔法灯格外亮。听说灯芯里封着星星碎片。',
-          '你从哪儿来的？你的口音……像从画布外面来的。',
+          '你从哪儿来的？你说话的口音……像从画布外面来的。',
         ];
         if (ep) lines.push('我昨天说了句从没说过的话——好像没人给我写台词了。嘿，感觉不错。');
         this.say(n.name, n.portrait, lines);
         return;
       }
-      case 'lily':
-        this.openShop('lily');
-        return;
       case 'pip': {
         const lines = [
           '醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。',
@@ -3071,20 +3507,25 @@ export class Game {
       default:
         this.say(n.name, n.portrait, ['……（对方朝你点了点头）']);
     }
+    void hero;
   }
 
   private handleObject(target: Interactable): void {
+    if (target.id.startsWith('poi_')) {
+      this.handlePoi(target.id.slice(4));
+      return;
+    }
     switch (target.id) {
       case 'fountain':
         this.say(
           '晨星喷泉',
-          0,
+          this.heroPortrait(),
           [
             '晨星喷泉的泉水清澈见底，水面上映出的你却带着一圈细细的像素网格。',
             this.flags.firstPageFinalized
               ? '水晶剑上的光不再闪烁，而是稳稳地亮着，像是终于落定的一笔。'
               : '你掬起一捧泉水——生命与魔力都恢复了。',
-            '你掬起一捧泉水——生命与魔力都恢复了。',
+            '水波晃了一下，像有谁在画布另一头替你按了按笔尖。',
           ],
           () => {
             const p = this.player;
@@ -3096,16 +3537,16 @@ export class Game {
         );
         return;
       case 'board':
-        if (this.quest.stage >= 2) {
+        if (this.quest.stage >= ST.DUNGEON_DOOR) {
           this.say('委托告示板', 14, [
             '委托告示板：「清理镇外魔物 3 只，报酬 20 金币 + 10 墨」——已结清，署名处写着你的名字。',
-            this.quest.stage >= 4
+            this.quest.stage >= ST.ANCHORS
               ? '旁边贴着新告示：「墨锚落墨指南：清守卫 → 带 8 墨 → 落墨定稿；每夜 21/23/01/03 时提防擦除潮。」'
               : '下面还贴着一张歪歪扭扭的纸条：「世界边缘在掉色，请勿靠近。」',
           ]);
         } else {
           this.say('委托告示板', 14, [
-            '委托告示板：「清理镇外魔物 3 只，报酬 20 金币 + 10 墨」——署名是冒险者公会。',
+            '委托告示板：「清理镇外魔物 3 只，报酬 20 金币 + 10 墨」——署名是冒险者公会。新人可在米拉处预支委托金。',
             '下面还贴着一张歪歪扭扭的纸条：「世界边缘在掉色，请勿靠近。」',
           ]);
         }
@@ -3113,21 +3554,23 @@ export class Game {
       case 'guild_door':
         this.say('冒险者公会', 14, [
           '木门上挂着蓝金相间的公会徽记，门内传来翻动羊皮纸的声音。',
-          this.quest.stage === 0 ? '接待员米拉就在门前的石阶旁——过去和她打个招呼吧。' : '米拉在门外忙着登记，她总能一眼看出谁是刚来这个世界的人。',
+          this.quest.stage === ST.WAKE ? '接待员米拉就在门前的石阶旁——过去和她打个招呼吧。' : '米拉在门外忙着登记，她总能一眼看出谁是刚来这个世界的人。',
         ]);
         return;
       case 'anvil':
         this.say('铁匠铺熔炉', 1, [
           '铁匠铺的炉火劈啪作响，铁砧上还留着方方正正的锤印。',
-          '格伦擦了把汗：「新装备得等矿石凑齐，你先把这身旧行头用顺手吧。行商巴洛和杂货商莉莉那边倒是有现成的药水卖。」',
-          this.quest.stage >= 4 ? '「墨锚加固」在墨锚面板里就能做：20 金币 + 4 墨，稳定度上限 5、夜潮减弱，还带一个补给点。' : '铁砧上的火星落在石板上，烫出一个方方正正的小坑。',
+          this.equipment.sword
+            ? '格伦擦了把汗：「剑用得还顺手吧？护符、靴子那些好货得等后续委托的奖励。行商巴洛那有药水，莉莉那有旧冒险装。」'
+            : '格伦朝柜角努努嘴：「学徒短剑，12 金币。按 J 挥剑前，你总得先有把家伙。」',
+          this.quest.stage >= ST.ANCHORS ? '「墨锚加固」在墨锚面板里就能做：20 金币 + 4 墨，稳定度上限 5、夜潮减弱，还带一个补给点。' : '铁砧上的火星落在石板上，烫出一个方方正正的小坑。',
         ]);
         return;
       case 'tavern_door':
         this.say('醉月鹿酒馆', 5, ['门楣上挂着醉月鹿的木牌，暖黄的灯光从窗缝里漏出来。', '老板娘罗莎说，喝一碗蘑菇浓汤就能恢复全部生命与魔力。']);
         return;
       case 'tower_door':
-        this.say('星辉魔法塔', 4, ['星辉魔法塔的符文门泛着微光，门内传来书页翻动的声音。', '学徒法师露娜就在塔前的石阶旁，她愿意教你这个世界的魔法。']);
+        this.say('星辉魔法塔', 4, ['星辉魔法塔的符文门泛着微光，门内传来书页翻动的声音。', '学徒法师露娜就在塔前的石阶旁，她愿意教你火球——不过得先让她看看星辉认不认你。']);
         return;
       case 'portal':
         if (this.flags.endingSeen || this.flags.epilogue) {
@@ -3136,13 +3579,13 @@ export class Game {
             4,
             [
               '星界传送门的光幕上浮出一行清晰的方块字符：',
-              'NEXT CANVAS: ? / 480×270 / UNTITLED',
-              '……下一页还没有被画出来。但坐标已经留在了这里。',
+              NEXT_CANVAS_LINE,
+              '……下一页还没有被画出来，可这一页已经被你养着了。',
             ],
             () => {
               this.glitchT = 1.0;
               this.quest.portalUsed = true;
-              this.addToast('传送门低语：NEXT CANVAS: ? / 480×270 / UNTITLED', COLOR.cyan);
+              this.addToast(`传送门低语：${NEXT_CANVAS_LINE}`, COLOR.cyan);
             }
           );
         } else {
@@ -3151,19 +3594,20 @@ export class Game {
             4,
             [
               '星界传送门尚未激活——石台上的符文缺少「下一页世界」的坐标。',
-              '你伸手触碰光幕，眼前闪过一行方块字符：v1.0 / CANVAS / 480×270 / UNTITLED……',
+              '你伸手触碰光幕，眼前闪过一行方块字符：v1.2 / PAGE 01 / 96×96 GRID / UNTITLED……',
+              '取景框只有 480×270，可这一页画布远比框大。下一页，还没被画出来。',
             ],
             () => {
               this.glitchT = 1.2;
               this.quest.portalUsed = true;
-              this.addToast('传送门低语：第一页尚未定稿 · 480×270', COLOR.cyan);
+              this.addToast('传送门低语：第一页尚未收笔 · 96×96 格（1536×1536）', COLOR.cyan);
             }
           );
         }
         return;
       case 'dungeon': {
         const caps = this.capturedStrongholds().length;
-        if (this.quest.stage === 2) {
+        if (this.quest.stage === ST.DUNGEON_DOOR) {
           this.say(
             '腐朽地牢入口',
             11,
@@ -3173,28 +3617,28 @@ export class Game {
               '你记下了入口的位置——是时候去西北遗迹找那位「觉醒者」了。',
             ],
             () => {
-              this.quest.stage = 3;
+              this.quest.stage = ST.AILA;
               this.addToast('任务更新：去西北遗迹拜访觉醒者·艾拉', COLOR.cyan);
               this.burst(target.x, target.y - 20, '#b58cff', 14);
               this.audio.play('quest');
               this.saveNow();
             }
           );
-        } else if (this.quest.stage < 2) {
+        } else if (this.quest.stage < ST.DUNGEON_DOOR) {
           this.say('腐朽地牢入口', 11, [
             '地牢入口阴森森的，石拱上刻着「腐朽地牢」四个大字。',
-            '门口的哥布林咯咯笑着——先清理魔物，再去公会交差吧。',
+            '门口的哥布林咯咯笑着——先帮晨星镇把委托做完，再去公会问问吧。',
           ]);
-        } else if (this.quest.stage === 3) {
+        } else if (this.quest.stage === ST.AILA) {
           this.say('腐朽地牢入口', 11, [
             '石门的符文像被墨浸过一样发暗。',
             '门上的刻字：「两枚墨锚，一夜守夜，深处自开。」——先去西北遗迹找艾拉问清楚。',
           ]);
-        } else if (this.quest.stage === 4 || this.quest.stage === 5) {
+        } else if (this.quest.stage === ST.ANCHORS || this.quest.stage === ST.WATCH) {
           this.say('腐朽地牢入口', 11, [
             '石门上刻着：「需两枚落墨据点与一夜守夜，深处封印方开。」',
             `当前：已占据点 ${caps}/4（需 2）· 守夜成功 ${this.flags.tidesDefended} 次（需 1）。`,
-            this.quest.stage === 5
+            this.quest.stage === ST.WATCH
               ? '夜潮会在夜 21 / 23 / 01 / 03 时到来，守在墨锚旁清完擦除团即可。'
               : '先去落墨定稿，占下至少两处据点。',
           ]);
@@ -3208,10 +3652,10 @@ export class Game {
             '腐朽地牢入口',
             11,
             [
-              this.quest.stage === 6
+              this.quest.stage === ST.DUNGEON
                 ? '两枚墨锚的墨色在石门上流转，封印已经松开。'
                 : '石阶下又传来了锁链声——哥布林王似乎又一次聚起了身形（可再次挑战刷取墨与金币）。',
-              this.quest.stage === 6 ? '推开石门，腐朽地牢的深处就在脚下。' : '要再进去看看吗？',
+              this.quest.stage === ST.DUNGEON ? '推开石门，腐朽地牢的深处就在脚下。' : '要再进去看看吗？',
             ],
             () => {
               this.enterDungeon();
@@ -3223,7 +3667,8 @@ export class Game {
       case 'stele':
         this.say('古代石碑', 12, [
           '石碑上刻着古老的文字：「当勇者醒来，世界便以像素为砖，一格格铺开。」',
-          '石碑背面有一行新刻的小字：「世界限制：480×270。画布之外，是未加载的空白。」',
+          '石碑背面有一行新刻的小字：「取景框 480×270；每页画布 96×96 格（1536×1536 细像素），摊开是 4×4 页（6144×6144）。画布之外，是未加载的空白。」',
+          '碑脚还刻着一行：「每一页收笔的那一笔，就是下一页的第 0 笔。」',
           this.flags.endingSeen || this.flags.epilogue
             ? '石碑脚下多了一行还带着湿墨的小字：「第 0 笔：把它画完。」'
             : '石碑旁的墨色淡淡发亮，像在等谁落下第 0 笔。',
@@ -3238,19 +3683,19 @@ export class Game {
       case 'edge_rift_w':
       case 'edge_rift_n': {
         const caps = this.capturedStrongholds().length;
-        if (this.quest.stage < 3) {
+        if (this.quest.stage < ST.AILA) {
           this.say(
             '世界边缘',
             13,
             [
               '你的手指触到了世界的边缘——棋盘格像没加载完的画布一样闪烁。',
-              '……但现在还不是细看它的时候。先去帮晨星镇解决魔物的麻烦吧。',
+              '……但现在还不是细看它的时候。先去帮晨星镇把眼前的麻烦解决吧。',
             ],
             () => {
               this.glitchT = 0.6;
             }
           );
-        } else if (this.quest.stage === 3) {
+        } else if (this.quest.stage === ST.AILA) {
           this.say(
             '世界边缘',
             13,
@@ -3262,12 +3707,12 @@ export class Game {
               this.glitchT = 0.8;
             }
           );
-        } else if (this.quest.stage >= 8 || this.flags.epilogue) {
+        } else if (this.quest.stage >= ST.EPILOGUE || this.flags.epilogue) {
           this.say(
             '世界边缘',
             13,
             [
-              '裂隙安静地合着，像一本已经写完的书。',
+              '裂隙安静地合着，像一本已经写完、却被你留着继续翻看的书。',
               '棋盘格之外没有新的地图——只有「下一页」还没被画出来。',
               '你转身走回晨星镇。今晚的灯，还等着你去守。',
             ],
@@ -3275,8 +3720,8 @@ export class Game {
               this.glitchT = 0.35;
             }
           );
-        } else if (this.quest.stage === 7) {
-          // 终章：故障光里闪回现代房间一角 → 真相反转 → 通关画面
+        } else if (this.quest.stage === ST.FINALE) {
+          // 终章：故障光里闪回现代房间一角 → 真相 → 画桌前惊醒 → 通关画面
           this.cutsceneFlash = true;
           this.glitchT = 2.2;
           this.say(
@@ -3285,11 +3730,16 @@ export class Game {
             [
               '你的手指触到裂隙。那一瞬间，闪烁的棋盘格忽然拼成了一间熟悉的小屋——',
               '暖灯、数位板、还没画完的屏幕，还有一只停在画布前的手。',
-              '你终于想起来了：这不是异世界。这是你亲手画下、却搁在最后一笔之前的稿子。',
-              '晨星镇的一次次重置，不过是画停在结尾之前，一遍遍回到开头。',
-              '回去的办法，不是打赢谁——是给这幅画一个结局。',
+              '你终于想明白了：这不是什么异世界。这是你从少年时就画、却一直搁在最后一笔之前的稿子。',
+              '取景框只有 480×270，可每一页画布是 96×96 格；这 4×4 页摊开成 384×384 格的世界——他们不是被关在方格里的囚徒。是画想活，才把一滴墨从画外拽了进来。',
+              '晨星镇一次次回到开头，不过是画停在结局之前，一遍一遍回到第一格。',
+              '回去的办法，不是打赢谁——是给这幅画一个结局。每一页收笔的那一笔，就是下一页的第 0 笔。',
               '旧卷轴翻到背面，浮出一行墨迹：「第 0 笔：把它画完。」',
               '你抬起手，把那道缺席的线，落在了画布的尽头。',
+              '——天亮前，你猛地睁开眼。出租屋，早上 8:47。',
+              '屏幕上，晨星镇画完了：屋顶、星辉塔，还有那个蓝斗篷的小人。他朝你眨了下眼。',
+              '手机亮着，编辑发来一句：「稿过了。这次没拖。」',
+              '你摸了摸桌沿。这一页可以合上——也可以再翻开，继续把它养着。',
             ],
             () => {
               this.glitchT = 2.4;
@@ -3311,7 +3761,7 @@ export class Game {
             13,
             [
               '裂隙在你指尖下轻轻颤动，像一页等待翻动的书。',
-              `可第一页还没定稿：已占据点 ${caps}/4（需 2）· 守夜成功 ${this.flags.tidesDefended} 次（需 1）· 哥布林王${this.flags.bossDefeated ? '已击败' : '尚未击败'}。`,
+              `第一页还没收笔：已占据点 ${caps}/4（需 2）· 守夜成功 ${this.flags.tidesDefended} 次（需 1）· 哥布林王${this.flags.bossDefeated ? '已击败' : '尚未击败'}。`,
               '给这幅画一个结局——先去把该落的墨落完。',
             ],
             () => {
@@ -3325,7 +3775,7 @@ export class Game {
         this.say('药草园', 1, ['整齐的药草畦里种着月光草，夜里会发出柔和的青白色微光。', '走近一株月光草，按 E 采集它。采完后它会在约 24 秒后重新长出来。']);
         return;
       default:
-        this.say('调查', 0, ['这里似乎没有什么特别的东西。']);
+        this.say('调查', this.heroPortrait(), ['这里似乎没有什么特别的东西。']);
     }
   }
 
@@ -3618,29 +4068,37 @@ export class Game {
 
   reconcileProgress(silent = false): void {
     const caps = this.capturedStrongholds().length;
-    if (this.quest.stage === 4 && caps >= 2) {
-      this.quest.stage = 5;
+    // 阶段 1 置办行头：短剑 + 旧冒险装（已换上）+ 火球术齐备 → 回公会找米拉接委托
+    if (this.quest.stage === ST.GEAR && this.equipment.sword && this.adventurerOutfit() && this.flags.fireLearned) {
+      this.quest.stage = ST.REPORT;
+      if (!silent) {
+        this.addToast('行头齐了——回冒险者公会找米拉接「清剿魔物 3 只」委托', COLOR.cyan);
+        this.audio.play('quest');
+      }
+    }
+    if (this.quest.stage === ST.ANCHORS && caps >= 2) {
+      this.quest.stage = ST.WATCH;
       if (!silent) {
         this.addToast('任务更新：守住一次夜潮（夜 21 / 23 / 01 / 03 时）', COLOR.cyan);
         this.audio.play('quest');
       }
     }
-    if (this.quest.stage === 5 && this.flags.tidesDefended >= 1) {
-      this.quest.stage = 6;
+    if (this.quest.stage === ST.WATCH && this.flags.tidesDefended >= 1) {
+      this.quest.stage = ST.DUNGEON;
       if (!silent) {
         this.addToast('任务更新：地牢封印已松动——去森林尽头进入腐朽地牢深处', COLOR.cyan);
         this.audio.play('quest');
       }
     }
-    if (this.quest.stage === 6 && this.flags.bossDefeated) {
-      this.quest.stage = 7;
+    if (this.quest.stage === ST.DUNGEON && this.flags.bossDefeated) {
+      this.quest.stage = ST.FINALE;
     }
   }
 
   // ---------- 第四幕：腐朽地牢内部 / 哥布林王 ----------
   enterDungeon(): void {
     if (this.inDungeon) return;
-    this.dungeonReturnPos = { x: 84 * TILE + 8, y: 41.6 * TILE };
+    this.dungeonReturnPos = { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE };
     const data = createDungeon();
     this.dungeon = { data, monsters: [], boss: null, bossStarted: false, bossDefeatedHere: false, entered: false };
     this.inDungeon = true;
@@ -3785,7 +4243,7 @@ export class Game {
         d.entered = true;
         this.bannerT = 3.0;
         this.bannerTitle = '哥布林王';
-        this.bannerSub = '腐朽地牢的主人 · 击败它，让第一页定稿';
+        this.bannerSub = '腐朽地牢的主人 · 击败它，让镇子定稿（停掉每日重置）';
         this.addToast('哥布林王从王座上站了起来！', COLOR.red);
         this.audio.play('hurt');
       } else {
@@ -3989,17 +4447,17 @@ export class Game {
           '哥布林王轰然倒下。地牢深处的紫色符文，一块接一块地熄灭了。',
           '你听见画布外传来轻轻的一声——像是有人终于落下了一笔。',
           '同一时刻，晨星镇的灯不再闪烁，森林里的魔物也停在了原地，仿佛在等一个结局。',
-          '【第一页 · 定稿】镇子与森林，不再一遍遍回到开头。',
-          '去西/北尽头的世界边缘裂隙，给这幅画写下「第 0 笔」。',
+          '【镇子定稿 · 停掉重置】镇子与森林，不再一遍遍回到开头。',
+          '但第一页还没收笔——去世界边缘写下「第 0 笔」，给这一页一个结局，才好翻到下一页。',
         ],
         () => {
           this.flags.firstPageFinalized = true;
           this.exitDungeon(false);
-          this.quest.stage = 7;
+          this.quest.stage = ST.FINALE;
           this.bannerT = 4.2;
-          this.bannerTitle = '第一页定稿 · 去写下第 0 笔';
-          this.bannerSub = '去西/北世界边缘裂隙，给这幅画一个结局';
-          this.addToast('第一页 · 定稿！世界边缘的裂隙在等你（西 / 北尽头）', COLOR.gold);
+          this.bannerTitle = '镇子定稿 · 去写下第 0 笔';
+          this.bannerSub = '不再每天回到开头 · 第 0 笔会收笔这一页、翻到下一页';
+          this.addToast('镇子定稿！世界边缘的裂隙在等你（西 / 北尽头）', COLOR.gold);
           this.audio.play('quest');
           this.saveNow();
         }
@@ -4007,7 +4465,7 @@ export class Game {
     } else {
       this.items.coin += 20;
       this.items.ink += 5;
-      this.addToast('哥布林王再次倒下（第一页早已定稿）：+20 金币 +5 墨', COLOR.gold);
+      this.addToast('哥布林王再次倒下（镇子早已定稿）：+20 金币 +5 墨', COLOR.gold);
       this.saveNow();
     }
   }
@@ -4026,17 +4484,154 @@ export class Game {
     if (this.inDungeon) return '腐朽地牢';
     const tx = this.player.x / TILE;
     const tz = this.player.y / TILE;
-    if (tx <= 6.2 || tz <= 6.4 || tx >= 90.4 || tz >= 90.4) return '世界边缘';
-    if (tx >= 80 && tx <= 89.5 && tz >= 32 && tz <= 43.5) return '腐朽地牢';
-    if (tx <= 23.5 && tz <= 23) return '西北遗迹';
-    if (Math.hypot(tx - 63, tz - 29) < 5.5) return '星界传送门';
-    if (tx >= 51 && tx <= 70 && tz >= 63 && tz <= 79) return '月影池塘';
-    if (tx >= 12 && tx <= 24.5 && tz >= 61 && tz <= 73.5) return '药草园';
-    if (tx >= 11.5 && tx <= 63 && tz >= 19 && tz <= 70.5) return '晨星镇';
-    if (tx >= 64) return '东部森林';
-    if (tz >= 72) return '月影河畔';
-    if (tx <= 30 && tz <= 27) return '西北遗迹';
+    if (tx <= 6.5 || tz <= 6.5 || tx >= 377.5 || tz >= 377.5) return '世界边缘';
+    if (tx >= 309 && tx <= 327 && tz >= 144 && tz <= 164) return '腐朽地牢';
+    if (((tx - PLACES.ruins.tx) / 17) ** 2 + ((tz - PLACES.ruins.tz) / 13) ** 2 < 1.25) return '西北遗迹';
+    if (Math.hypot(tx - PLACES.portal.tx, tz - PLACES.portal.tz) < 5.5) return '星界传送门';
+    if (((tx - PLACES.lake.tx) / 22) ** 2 + ((tz - PLACES.lake.tz) / 16) ** 2 < 1.2) return '月影池塘';
+    if (tx >= 138 && tx <= 153 && tz >= 182 && tz <= 197) return '药草园';
+    if (tx >= 192 && tx <= 252 && tz >= 145 && tz <= 205) return '农田';
+    if (tx >= 126 && tx <= 190 && tz >= 130 && tz <= 184) return '晨星镇';
+    if (tx >= 250 && tx <= 352 && tz >= 86 && tz <= 280) return '东部森林';
+    if (tz >= 308) return '月影河畔';
     return '镇外荒野';
+  }
+
+  // ---------- v1.4 探索：沿路发现点 / 探索雾格 / 首次踏足区域 ----------
+  /** 把玩家所在及相邻的探索雾格点亮（每格 16 格 / 128m）；返回是否有新点亮 */
+  private markExplored(force = false): boolean {
+    const p = this.player;
+    const cx = Math.floor(p.x / TILE / EXPLORE_CELL_TILES);
+    const cz = Math.floor(p.y / TILE / EXPLORE_CELL_TILES);
+    let changed = false;
+    for (let dz = -1; dz <= 1; dz++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = cx + dx;
+        const nz = cz + dz;
+        if (nx < 0 || nz < 0 || nx >= EXPLORE_GRID || nz >= EXPLORE_GRID) continue;
+        const bit = 1 << nx;
+        if ((this.exploredRows[nz]! & bit) === 0) {
+          this.exploredRows[nz] = (this.exploredRows[nz] ?? 0) | bit;
+          changed = true;
+        }
+      }
+    }
+    if (force) changed = true;
+    return changed;
+  }
+
+  private foundPoiCount(): number {
+    let n = 0;
+    for (const def of POIS) if (this.poiFound[def.id]?.found) n++;
+    return n;
+  }
+
+  private poiState(id: string): PoiSave {
+    let st = this.poiFound[id];
+    if (!st) {
+      st = { found: false, opened: false, usedAbs: -999 };
+      this.poiFound[id] = st;
+    }
+    return st;
+  }
+
+  private discoverPoi(def: PoiDef): void {
+    const st = this.poiState(def.id);
+    if (st.found) return;
+    st.found = true;
+    const x = (def.tx + 0.5) * TILE;
+    const y = (def.tz + 0.5) * TILE;
+    const n = this.foundPoiCount();
+    this.addToast(`发现 · ${def.name}（${n}/${POI_TOTAL}）`, COLOR.gold);
+    this.addFloater(x, y - 32, '发现！', '#ffe89a');
+    this.burst(x, y - 8, '#ffe89a', 10);
+    this.audio.play('pickup');
+  }
+
+  private updateExploration(dt: number): void {
+    this.exploreT -= dt;
+    if (this.exploreT > 0) return;
+    this.exploreT = 0.22;
+    this.markExplored();
+    // 首次踏足区域
+    const region = this.regionName();
+    if (!this.seenRegions.includes(region)) {
+      this.seenRegions.push(region);
+      this.addToast(`首次踏足 · ${region}`, COLOR.cyan);
+      if (region !== '晨星镇') {
+        this.bannerT = 2.8;
+        this.bannerTitle = `首次踏足 · ${region}`;
+        this.bannerSub = `发现点 ${this.foundPoiCount()}/${POI_TOTAL} · 区域 ${this.seenRegions.length}/${REGION_NAMES.length}`;
+        this.audio.play('quest');
+      }
+      this.saveNow();
+    }
+    // 靠近沿路发现点即记录（不必先交互）
+    const p = this.player;
+    for (const def of POIS) {
+      const st = this.poiFound[def.id];
+      if (st?.found) continue;
+      const x = (def.tx + 0.5) * TILE;
+      const y = (def.tz + 0.5) * TILE;
+      if (Math.hypot(x - p.x, y - p.y) <= 76) this.discoverPoi(def);
+    }
+  }
+
+  private handlePoi(id: string): void {
+    const def = POI_BY_ID[id];
+    if (!def) return;
+    const st = this.poiState(id);
+    if (!st.found) this.discoverPoi(def);
+    const repeatable = (def.cooldownHours ?? 0) > 0;
+    if (!repeatable && st.opened) {
+      this.say(def.name, this.heroPortrait(), [def.doneText]);
+      return;
+    }
+    if (repeatable && this.absTime() < st.usedAbs) {
+      this.say(def.name, this.heroPortrait(), [def.waitText ?? def.doneText]);
+      return;
+    }
+    this.say(def.name, this.heroPortrait(), def.text, () => this.resolvePoi(def));
+  }
+
+  private resolvePoi(def: PoiDef): void {
+    const st = this.poiState(def.id);
+    const x = (def.tx + 0.5) * TILE;
+    const y = (def.tz + 0.5) * TILE;
+    const gained: string[] = [];
+    const grant = (r: { ink?: number; coin?: number; herb?: number }): void => {
+      if (r.ink) {
+        this.items.ink += r.ink;
+        gained.push(`墨 +${r.ink}`);
+      }
+      if (r.coin) {
+        this.items.coin += r.coin;
+        gained.push(`金币 +${r.coin}`);
+      }
+      if (r.herb) {
+        this.items.herb += r.herb;
+        gained.push(`月光草 +${r.herb}`);
+      }
+    };
+    if (!st.opened && def.oneTimeReward) grant(def.oneTimeReward);
+    if (def.repeatReward) grant(def.repeatReward);
+    if (def.heal) {
+      const p = this.player;
+      p.hp = p.maxHp;
+      p.mp = p.maxMp;
+      gained.push('生命与魔力回满');
+    }
+    st.opened = true;
+    if ((def.cooldownHours ?? 0) > 0) st.usedAbs = this.absTime() + (def.cooldownHours ?? 0);
+    if (gained.length) {
+      this.addToast(`${def.name}：${gained.join(' · ')}`, COLOR.gold);
+      this.addFloater(x, y - 28, '收获', '#ffe89a');
+      this.burst(x, y - 8, '#ffe89a', 14);
+      this.audio.play('pickup');
+    } else {
+      this.audio.play('menu');
+    }
+    this.saveNow();
   }
 
   private nearestAnchorPos(onlyUncaptured: boolean): { x: number; y: number; label: string } | null {
@@ -4060,12 +4655,23 @@ export class Game {
   private questTargetPos(): { x: number; y: number; label: string } | null {
     const p = this.player;
     const caps = this.capturedStrongholds();
+    const npcAt = (id: string, label: string): { x: number; y: number; label: string } | null => {
+      const n = this.npcs.find((nn) => nn.id === id);
+      return n ? { x: n.x, y: n.y, label } : null;
+    };
     switch (this.quest.stage) {
-      case 0: {
-        const mira = this.npcs.find((n) => n.id === 'mira');
-        return mira ? { x: mira.x, y: mira.y, label: '米拉' } : null;
+      case ST.WAKE:
+        return npcAt('mira', '米拉');
+      case ST.GEAR: {
+        // 缺什么指什么：剑 → 格伦；衣服 → 莉莉；火球 → 露娜；齐了 → 米拉
+        if (!this.equipment.sword) return npcAt('geln', '铁匠·格伦');
+        if (!this.adventurerOutfit()) return npcAt('lily', '杂货商·莉莉');
+        if (!this.flags.fireLearned) return npcAt('luna', '学徒·露娜');
+        return npcAt('mira', '米拉');
       }
-      case 1: {
+      case ST.REPORT:
+        return npcAt('mira', '米拉');
+      case ST.CLEAR: {
         let best: Monster | null = null;
         let bestD = Infinity;
         for (const m of this.monsters) {
@@ -4077,17 +4683,15 @@ export class Game {
           }
         }
         if (best) return { x: best.x, y: best.y, label: '魔物' };
-        return { x: 60 * TILE, y: 67 * TILE, label: '月影池塘' };
+        return { x: PLACES.pondShore.tx * TILE, y: PLACES.pondShore.tz * TILE, label: '月影池塘' };
       }
-      case 2:
-        return { x: 84 * TILE + 8, y: 39 * TILE + 8, label: '地牢' };
-      case 3: {
-        const aila = this.npcs.find((n) => n.id === 'aila');
-        return aila ? { x: aila.x, y: aila.y, label: '艾拉' } : null;
-      }
-      case 4:
+      case ST.DUNGEON_DOOR:
+        return { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8, label: '地牢入口' };
+      case ST.AILA:
+        return npcAt('aila', '艾拉');
+      case ST.ANCHORS:
         return this.nearestAnchorPos(true);
-      case 5: {
+      case ST.WATCH: {
         if (this.tide.active && this.tide.strongholdId) {
           const pos = strongholdAnchorPos(STRONGHOLD_BY_ID[this.tide.strongholdId]);
           return { ...pos, label: '守夜' };
@@ -4103,13 +4707,24 @@ export class Game {
         }
         return this.nearestAnchorPos(true);
       }
-      case 6: {
+      case ST.DUNGEON: {
         if (caps.length < 2) return this.nearestAnchorPos(true);
-        return { x: 84 * TILE + 8, y: 39 * TILE + 8, label: '地牢深处' };
+        if (this.flags.tidesDefended < 1) {
+          let pick: StrongholdId | null = null;
+          for (const id of caps) {
+            if (!pick || this.strongholds[id]!.lastTideAbs < this.strongholds[pick]!.lastTideAbs) pick = id;
+          }
+          if (pick) {
+            const pos = strongholdAnchorPos(STRONGHOLD_BY_ID[pick]);
+            return { ...pos, label: '守夜' };
+          }
+          return this.nearestAnchorPos(true);
+        }
+        return { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8, label: '地牢深处' };
       }
-      case 7: {
-        const west = { x: 4 * TILE, y: 46 * TILE };
-        const north = { x: 38 * TILE, y: 5.5 * TILE };
+      case ST.FINALE: {
+        const west = { x: PLACES.edgeWest.tx * TILE, y: PLACES.edgeWest.tz * TILE };
+        const north = { x: PLACES.edgeNorth.tx * TILE, y: PLACES.edgeNorth.tz * TILE };
         const pick = Math.hypot(west.x - p.x, west.y - p.y) <= Math.hypot(north.x - p.x, north.y - p.y) ? west : north;
         return { x: pick.x, y: pick.y, label: '世界边缘' };
       }
@@ -4121,20 +4736,60 @@ export class Game {
   private questView(): { title: string; lines: string[]; progress: string } {
     const s = this.quest.stage;
     const caps = this.capturedStrongholds().length;
-    if (s === 0) return { title: '醒来于像素之中', lines: ['去西北边蓝顶的冒险者公会找米拉登记。'], progress: '主线 0 / 7' };
-    if (s === 1) {
-      return { title: '醒来于像素之中', lines: ['清剿魔物：镇南池塘边有史莱姆。', '往西北遗迹外有哥布林。'], progress: `魔物 ${this.quest.kills}/3 · 主线 1 / 7` };
+    if (s === ST.WAKE) {
+      return {
+        title: '醒来于像素之中',
+        lines: ['去西北边蓝顶的冒险者公会找米拉登记。', '你身上只有现代冲锋衣：没剑、不会魔法，也没有金币。'],
+        progress: '主线 0 / 9',
+      };
     }
-    if (s === 2) return { title: '醒来于像素之中', lines: ['去东南方森林尽头，调查腐朽地牢入口。'], progress: '主线 2 / 7' };
-    if (s === 3) return { title: '醒来于像素之中', lines: ['去西北遗迹，拜访觉醒者·艾拉。'], progress: '主线 3 / 7' };
-    if (s === 4) {
+    if (s === ST.GEAR) {
+      const missing: string[] = [];
+      if (!this.equipment.sword) missing.push('短剑→格伦（12 金）');
+      if (!this.adventurerOutfit()) missing.push('旧装→莉莉（8 金）');
+      if (!this.flags.fireLearned) missing.push('火球→露娜（免费）');
+      return {
+        title: '置办行头',
+        lines: [missing.length ? `还缺：${missing.join(' · ')}` : '行头齐了——回公会找米拉。', this.gearStatusLine()],
+        progress: `主线 1 / 9 · 金币 ${this.items.coin}`,
+      };
+    }
+    if (s === ST.REPORT) {
+      return {
+        title: '接清剿委托',
+        lines: ['回冒险者公会找米拉，接「清剿魔物 3 只」。', '米拉会给你 1 瓶回复药试用品（按 H 喝）。'],
+        progress: '主线 2 / 9',
+      };
+    }
+    if (s === ST.CLEAR) {
+      return {
+        title: '清剿魔物',
+        lines: ['镇南月影池塘边有史莱姆；西北遗迹外有哥布林。', 'J 挥剑 · K 火球 · H 喝药；魔物 17 秒后刷新。'],
+        progress: `魔物 ${this.quest.kills}/3 · 主线 3 / 9`,
+      };
+    }
+    if (s === ST.DUNGEON_DOOR) {
+      return {
+        title: '调查腐朽地牢',
+        lines: ['去东边森林深处，调查腐朽地牢入口。'],
+        progress: '主线 4 / 9',
+      };
+    }
+    if (s === ST.AILA) {
+      return {
+        title: '拜访觉醒者',
+        lines: ['去西北遗迹，拜访觉醒者·艾拉。'],
+        progress: '主线 5 / 9',
+      };
+    }
+    if (s === ST.ANCHORS) {
       return {
         title: '落墨定稿',
         lines: [`清掉据点守卫，在墨锚处落墨（墨 ${this.items.ink}/${INK_CAPTURE_COST}）。`, `已占 ${caps}/4 · 需占至少 2 处据点。`],
-        progress: `据点 ${caps}/4 · 主线 4 / 7`,
+        progress: `据点 ${caps}/4 · 主线 6 / 9`,
       };
     }
-    if (s === 5) {
+    if (s === ST.WATCH) {
       let line1 = '夜里 21/23/01/03 时有擦除潮：守在墨锚旁清完擦除团。';
       if (this.tide.active && this.tide.strongholdId) {
         const def = STRONGHOLD_BY_ID[this.tide.strongholdId];
@@ -4143,33 +4798,40 @@ export class Game {
       return {
         title: '守夜',
         lines: [line1, `已占 ${caps}/4 · 守夜成功 ${this.flags.tidesDefended}/1（无人守则稳定 -1）。`],
-        progress: `据点 ${caps}/4 · 守夜成功 ${this.flags.tidesDefended}/1 · 5 / 7`,
+        progress: `据点 ${caps}/4 · 守夜 ${this.flags.tidesDefended}/1 · 7 / 9`,
       };
     }
-    if (s === 6) {
+    if (s === ST.DUNGEON) {
       if (caps < 2) {
         return {
           title: '地牢深处',
           lines: ['地牢封印需要 2 处已落墨据点——先去重新落墨。', `当前据点 ${caps}/4。`],
-          progress: `据点 ${caps}/4 · 主线 6 / 7`,
+          progress: `据点 ${caps}/4 · 主线 8 / 9`,
+        };
+      }
+      if (this.flags.tidesDefended < 1) {
+        return {
+          title: '地牢深处',
+          lines: ['封印还差一次守夜——夜里清完擦除团。', `已占 ${caps}/4 · 守夜成功 ${this.flags.tidesDefended}/1。`],
+          progress: `据点 ${caps}/4 · 主线 8 / 9`,
         };
       }
       return {
         title: '地牢深处',
         lines: ['去森林尽头的腐朽地牢入口，进入深处击败哥布林王。', `门控已满足：据点 ${caps}/4 · 守夜 ${this.flags.tidesDefended} 次。`],
-        progress: `据点 ${caps}/4 · 主线 6 / 7`,
+        progress: `据点 ${caps}/4 · 主线 8 / 9`,
       };
     }
-    if (s === 7) {
+    if (s === ST.FINALE) {
       return {
         title: '第 0 笔',
         lines: ['去西/北尽头的世界边缘裂隙，给这幅画写下第 0 笔。', '旧卷轴背面写着：「第 0 笔：把它画完。」'],
-        progress: '第一页已定稿 · 7 / 7',
+        progress: '第一页已收笔 · 9 / 9',
       };
     }
     return {
-      title: '后日谈 · 留在画里',
-      lines: ['自由占点、守夜、刷怪。镇民偶尔会说起画布外的传闻。', '「下一页」还在画布之外等着。'],
+      title: '后日谈 · 把这页继续养着',
+      lines: ['自由占点、守夜、刷怪。未钉住的边角夜里仍会起毛。', '「下一页」还在画布之外等着。'],
       progress: `已占 ${caps}/4 · 守夜成功 ${this.flags.tidesDefended} · 失守 ${this.flags.strongholdsLost}`,
     };
   }
@@ -4200,7 +4862,7 @@ export class Game {
     const target = this.questTargetPos();
     const markers: UI.UiMarker[] = [
       { x: this.world.portal.x, y: this.world.portal.y, color: '#7fe7ff', size: 2, blink: true },
-      { x: 84 * TILE + 8, y: 39 * TILE + 8, color: '#a06bff', size: 3 },
+      { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8, color: '#a06bff', size: 3 },
     ];
     for (const def of STRONGHOLDS) {
       const pos = strongholdAnchorPos(def);
@@ -4210,6 +4872,13 @@ export class Game {
     if (this.tide.active && this.tide.strongholdId) {
       const pos = strongholdAnchorPos(STRONGHOLD_BY_ID[this.tide.strongholdId]);
       markers.push({ x: pos.x, y: pos.y, color: '#ff5a6e', size: 4, blink: true });
+    }
+    // 已发现的沿路发现点（v1.4）：未领奖励金色、已领取灰紫
+    for (const def of POIS) {
+      const st = this.poiFound[def.id];
+      if (!st?.found) continue;
+      const done = st.opened && !((def.cooldownHours ?? 0) > 0);
+      markers.push({ x: (def.tx + 0.5) * TILE, y: (def.tz + 0.5) * TILE, color: done ? '#8a86a0' : '#ffd45a', size: 2 });
     }
     if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
     const prompt = this.mode === 'play' ? this.currentPrompt() : null;
@@ -4269,6 +4938,9 @@ export class Game {
       tideLine,
       tideAlert,
       strongholdLine,
+      exploredRows: this.exploredRows,
+      exploreGrid: EXPLORE_GRID,
+      discoveryLine: `发现 ${this.foundPoiCount()}/${POI_TOTAL} · 区域 ${this.seenRegions.length}/${REGION_NAMES.length}`,
       touch: this.input.touchMode,
     };
   }
@@ -4289,6 +4961,10 @@ export class Game {
       if (guards > 0) return `${tag}墨锚·${def.name}（守卫 ${guards}）`;
       return `${tag}落墨定稿·${def.name}（墨 ${this.items.ink}/${INK_CAPTURE_COST}）`;
     }
+    if (it.id.startsWith('poi_')) {
+      const def = POI_BY_ID[it.id.slice(4)];
+      return `${tag}${def?.verb ?? '调查'} ${it.label}`;
+    }
     return `${tag}调查 ${it.label}`;
   }
 
@@ -4300,10 +4976,12 @@ export class Game {
 
   private buildInventory(): InventoryView {
     const p = this.player;
+    const outfit = this.adventurerOutfit();
     const allItems = [
       { name: '回复药水', icon: 6, count: this.items.potion, desc: 'H 饮用 · 恢复 40 生命' },
-      { name: '金币', icon: 3, count: this.items.coin, desc: '通用货币 · 行商买药水' },
+      { name: '金币', icon: 3, count: this.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
       { name: '墨', icon: 100, count: this.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
+      ...(outfit ? [{ name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '灰橙拼色 · 收在行囊底' }] : []),
       { name: '月光草', icon: 7, count: this.items.herb, desc: '炼金材料 · 可卖给行商' },
       { name: '史莱姆凝胶', icon: 8, count: this.items.gel, desc: '魔物素材 · 可卖给行商' },
       { name: '哥布林耳', icon: 9, count: this.items.ear, desc: '魔物素材 · 可卖给莉莉' },
@@ -4313,8 +4991,20 @@ export class Game {
     const wardUnlocked = p.level >= 2;
     const wardBonus = (0.3 + this.skills.ward * 0.25).toFixed(2);
     const skills: InventoryView['skills'] = [
-      this.skillRow('slash', '基础斩击', 4, 'J · 无消耗', `${this.swordDamage()} 伤害（每点 +2 · 等级每 2 级 +1）`),
-      this.skillRow('fire', '火球术', 13, 'K · 4 MP', `命中 ${this.fireballDamage()} 伤害（每点 +2）`),
+      this.skillRow(
+        'slash',
+        '基础斩击',
+        4,
+        'J · 无消耗',
+        this.equipment.sword ? `${this.swordDamage()} 伤害（每点 +2 · 等级每 2 级 +1）` : '未持剑 · 先在格伦处购置学徒短剑（12 金币）'
+      ),
+      this.skillRow(
+        'fire',
+        '火球术',
+        13,
+        'K · 4 MP',
+        this.flags.fireLearned ? `命中 ${this.fireballDamage()} 伤害（每点 +2）` : '未学 · 去星辉魔法塔找露娜（免费）'
+      ),
       this.skillRow(
         'ward',
         '星辉护体',
@@ -4352,15 +5042,46 @@ export class Game {
       items: allItems.filter((it) => it.count > 0),
       skills,
       equips: [
-        { slot: '武器', name: '学徒短剑', icon: 4, desc: '挥剑伤害 +2（基础 4 → 6）· 剑身有一道像素裂痕', equipped: true },
-        { slot: '防具', name: '勇者斗篷', icon: 12, desc: '最大生命 +10（100 → 110）· 蓝色镶边', equipped: true },
-        { slot: '饰品', name: '星辉护符', icon: 13, desc: '魔力自然恢复 +0.4/秒（合计 2.0/秒）', equipped: true },
-        { slot: '靴子', name: '旅人靴', icon: 11, desc: '移动与疾行速度 +10% · 沾着晨星镇泥土的旧靴', equipped: true },
+        {
+          slot: '武器',
+          name: '学徒短剑',
+          icon: 4,
+          desc: this.equipment.sword ? '挥剑伤害 +2（基础 4 → 6）· 剑身有一道像素裂痕' : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
+          equipped: this.equipment.sword,
+        },
+        {
+          slot: '防具',
+          name: '旧冒险装（蓝斗篷+束腰衣+棕靴）',
+          icon: 12,
+          desc: this.equipment.cloak ? '生命上限 +10（60 → 70）· 蓝斗篷青镶边' : '未购置 · 杂货商莉莉 8 金币（换上后才不穿冲锋衣）',
+          equipped: this.equipment.cloak,
+        },
+        {
+          slot: '饰品',
+          name: '星辉护符',
+          icon: 13,
+          desc: this.equipment.amulet ? `魔力自然恢复 +0.4/秒（合计 ${this.mpRegenRate().toFixed(1)}/秒）` : '未获得 · 后续委托奖励',
+          equipped: this.equipment.amulet,
+        },
+        {
+          slot: '靴子',
+          name: '旅人靴',
+          icon: 11,
+          desc: this.equipment.boots ? '移动与疾行速度 +10%' : '未获得 · 后续委托奖励',
+          equipped: this.equipment.boots,
+        },
+        {
+          slot: outfit ? '已换下' : '着装',
+          name: outfit ? '现代冲锋衣（已换下）' : '现代冲锋衣（在身上）',
+          icon: 12,
+          desc: outfit ? '灰橙拼色冲锋衣 + 卫衣 + 牛仔裤 + 运动鞋 · 收在行囊底' : '灰橙拼色冲锋衣 · 还没换装',
+          equipped: false,
+        },
       ],
       stats: [
         { label: '觉醒度', value: `Lv.${p.level}` },
-        { label: '挥斩伤害', value: String(this.swordDamage()) },
-        { label: '魔力恢复', value: `${(BASE_MP_REGEN + AMULET_MP_REGEN).toFixed(1)} / 秒` },
+        { label: '挥斩伤害', value: this.equipment.sword ? String(this.swordDamage()) : '未持剑' },
+        { label: '魔力恢复', value: `${this.mpRegenRate().toFixed(1)} / 秒` },
         { label: '累计击杀', value: String(this.quest.totalKills) },
       ],
       readHint,
@@ -4380,7 +5101,10 @@ export class Game {
         ink: this.items.ink,
         captured: this.capturedStrongholds().length,
         skillPoints: this.skillPoints,
-        fullbody: this.assets.heroFullbody,
+        outfit,
+        fullbody: outfit
+          ? this.assets.heroFullbody ?? this.assets.heroCivilFullbody
+          : this.assets.heroCivilFullbody ?? this.assets.heroFullbody,
       },
     };
   }
@@ -4619,7 +5343,7 @@ export class Game {
     list.push({
       y: this.player.y,
       draw: () => {
-        drawEntitySprite(ctx, this.assets.sprites.hero, this.player, {
+        drawEntitySprite(ctx, this.heroSheet(), this.player, {
           time: this.time,
           camX,
           camY,
@@ -4831,8 +5555,8 @@ export class Game {
   /** 第一页定稿后：喷泉旁浮起金色光点（世界不再重置的兆头） */
   private renderFinaleOmen(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     if (!this.flags.firstPageFinalized) return;
-    const fx = 38 * TILE + 8 - camX;
-    const fy = 42 * TILE + 8 - camY;
+    const fx = PLACES.fountain.tx * TILE + 8 - camX;
+    const fy = PLACES.fountain.tz * TILE + 8 - camY;
     if (fx < -50 || fy < -50 || fx > W + 50 || fy > H + 50) return;
     const pulse = 0.6 + 0.4 * Math.sin(this.time * 2);
     ctx.save();
@@ -4863,7 +5587,7 @@ export class Game {
       }
     }
     if (!best) return;
-    if (best.name.startsWith('世界边缘') && this.quest.stage === 4) return;
+    if (best.name.startsWith('世界边缘') && this.quest.stage === ST.AILA) return;
     const sx = Math.round(best.x - camX);
     const sy = Math.round(best.y - camY - 54 + Math.sin(this.time * 2.5) * 1.5);
     if (sx < -80 || sx > W + 80 || sy < 60 || sy > H - 50) return;
@@ -4947,18 +5671,38 @@ export class Game {
             ctx.fillRect(sx - 1, sy - 1, 24, 5);
             ctx.fillStyle = '#4a1f26';
             ctx.fillRect(sx, sy, 22, 3);
-            ctx.fillStyle = m.role === 'guard' ? '#ffb066' : '#ff6b6b';
+            ctx.fillStyle = m.role === 'guard' ? '#ffb066' : m.elite ? '#ffd45a' : '#ff6b6b';
             ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 3);
             ctx.fillStyle = '#ffb3b3';
             ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 1);
           }
+          if (m.elite) {
+            const esx = Math.round(m.x - camX);
+            const esy = Math.round(m.y - camY) - (m.kind === 'eraser' ? 52 : 50) + Math.round(Math.sin(this.time * 3 + m.phase) * 1.5);
+            UI.drawText(ctx, m.name, esx, esy, 10, '#ffd45a', 'center', 700, false);
+          }
+        },
+      });
+    }
+    // 沿路发现点（v1.4）：动态绘制，宝箱/旅人随状态换外观
+    for (const def of POIS) {
+      const x = (def.tx + 0.5) * TILE;
+      const y = (def.tz + 0.5) * TILE;
+      if (x < camX - 90 || x > camX + W + 90 || y < camY - 90 || y > camY + H + 90) continue;
+      const opened = !!this.poiFound[def.id]?.opened;
+      list.push({
+        y,
+        draw: () => {
+          drawPoiSprite(ctx, def.kind, x, y + 8, opened, this.time);
+          const near = Math.hypot(x - this.player.x, y - this.player.y) < 56;
+          if (near) UI.drawText(ctx, def.name, Math.round(x - camX), Math.round(y - camY - 38), 10, '#fff2c0', 'center', 700, false);
         },
       });
     }
     list.push({
       y: this.player.y,
       draw: () => {
-        drawEntitySprite(ctx, this.assets.sprites.hero, this.player, {
+        drawEntitySprite(ctx, this.heroSheet(), this.player, {
           time: this.time,
           camX,
           camY,
@@ -4991,8 +5735,11 @@ export class Game {
     if (sx < -30 || sy < -50 || sx > W + 30 || sy > H + 50) return;
     const near = Math.hypot(n.x - this.player.x, n.y - this.player.y) < 38;
     let mark: string | null = null;
-    if (n.id === 'mira' && this.quest.stage === 0) mark = '!';
-    if (n.id === 'aila' && this.quest.stage === 3) mark = '!';
+    if (n.id === 'mira' && (this.quest.stage === ST.WAKE || this.quest.stage === ST.REPORT)) mark = '!';
+    if (n.id === 'aila' && this.quest.stage === ST.AILA) mark = '!';
+    if (n.id === 'geln' && this.quest.stage === ST.GEAR && !this.equipment.sword) mark = '!';
+    if (n.id === 'lily' && this.quest.stage === ST.GEAR && !this.adventurerOutfit()) mark = '!';
+    if (n.id === 'luna' && this.quest.stage === ST.GEAR && !this.flags.fireLearned) mark = '!';
     if (n.id === 'rosa' && this.player.hp < this.player.maxHp && !mark) mark = '…';
     if (mark) {
       const bob = Math.round(Math.sin(this.time * 3 + n.x) * 1.5);
@@ -5195,7 +5942,7 @@ export class Game {
       const px = this.world.portal.x - camX;
       const py = this.world.portal.y - camY - 52;
       if (px > -120 && py > -20 && px < W + 120 && py < H + 20) {
-        UI.drawText(ctx, 'NEXT CANVAS: ? / 480×270 / UNTITLED', px, py, 10, '#9be6ff', 'center', 700);
+        UI.drawText(ctx, NEXT_CANVAS_LINE, px, py, 10, '#9be6ff', 'center', 700);
       }
     }
     // 萤火虫（夜里从森林/草地飘出）
@@ -5258,7 +6005,7 @@ export class Game {
     this.hours = ((h % 24) + 24) % 24;
   }
   debugSetStage(stage: number): void {
-    this.quest.stage = Math.max(0, Math.min(8, stage));
+    this.quest.stage = Math.max(0, Math.min(MAX_STAGE, stage));
   }
   debugPlay(): void {
     this.mode = 'play';

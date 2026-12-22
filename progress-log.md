@@ -281,3 +281,68 @@
 - 「下一页」仅预告钩子；后日谈为同一地图上的自由循环，无新地图/新装备。
 - 行囊物品仍不可点击使用（H 药水 / R 卷轴）；装备固定 4 槽。
 - 本次仅修改仓库内文件并运行验证；未 commit/push，未停止/重启任何常驻进程（复用 5184 预览服务）。
+
+## 2026-12-22 · v1.2 — 第一幕现代幕重做 + 落镇置办行头 + 因果口径修订 + 存档 v2
+
+### 需求与改动
+- **第一幕 · 现代《没画完的稿》**：豆包 Seedream 5.0 Flash 生成 1920×1080 key art（凌晨两点出租画室：暖灯/冷蓝雨夜城市/显示器里没画完的像素草稿/数位板/速写本/咖啡罐/泡面/缴费单/便签/亮屏手机/椅背灰橙冲锋衣），sips 裁出 `phone.png`(512)/`canvas.png`(611×640)/`window.png`(896×640)。`src/prologue.ts` 改为高清插画 + 4 热点（手机消息/画桌便签/窗外/画布·屏幕）描边铭牌 + 手机·画布对话右上特写 + 清晰文字层；缺图仍回退旧程序化出租屋。保留 S / 右上角跳过，但改为先给**回放卡**（`phase='recap'`，补足 9 点定稿/房东/妈妈/「够用，别担心」/少年草稿/2:07 墨滴/伸手碰屏）再转场；开场/转场口径改为「取景框 480×270 · 整页画布 96×96 格（1536×1536）」。文案口语化：编辑催稿/尾款、房租、妈妈关心、便签背面「答应过自己的事，别赖」、少年草稿总差最后一笔。
+- **落镇与置办行头（新开局）**：新档只有现代冲锋衣（`hero-civil` 精灵/头像/立绘），HP 60、MP 30、0 金币、0 药水、无剑、不会魔法、无护符/靴。J/K 拦截提示（手里没家伙→格伦；不会魔法→露娜）；阶段 0 靠近世界边缘被罗兰劝回；镇民/卫兵/告示板/铁匠/魔法塔/杂货摊对话重写并给出人话因果（米拉不白给饭→预支第一单 20 金币→格伦短剑 12→莉莉旧冒险装 8 刚好花完 0；露娜用星辉试纸验出主角的墨）。阶段 1 买剑/衣服/学火球顺序自由；三样齐自动进入阶段 2 回米拉接「清剿魔物 3 只」并得 1 瓶回复药试用品；阶段 3 真实清剿 3 只后领尾款 +20 金币 +10 墨。米拉在预支金被乱花时再垫缺口，防死锁；未齐行头出镇反复提醒补齐。
+- **换装**：`equipment.cloak` 驱动 `adventurerOutfit()`；买下旧冒险装（-8）自动换上，地图行走表/对话头像/行囊角色立绘从 `hero-civil`（索引 16）切到 `hero`（索引 0），生命 60→70；背包与装备页记录「现代冲锋衣（已换下）」；装备页 5 行（4 槽 + 着装记录）并显示未购置来源/价格；护符/旅人靴新档不拥有（后续奖励占位），旧档保留。
+- **主线 11 阶段**（`ST`）：0 醒来 → 1 置办行头 → 2 接委托 → 3 清剿 → 4 地牢入口 → 5 艾拉 → 6 落墨 2 处 → 7 守夜 1 次 → 8 地牢 Boss → 9 第 0 笔 → 10 后日谈；`questTargetPos`/`questView`/HUD/NPC 标记/门控/地牢入口/世界边缘/调试与存档 clamp 全部同步。Eila/旧卷轴/石碑/传送门/终章补全因果口径：取景框 480×270 vs 整页 96×96 格；第 0 笔=每页收笔的那一笔；两层定稿（Boss=镇子定稿/停掉重置；第 0 笔=第一页收笔/翻页）；封条渗墨+守夜+墨王/四锚共鸣；后日谈仍有夜潮是因为画布还在长、未钉住边角起毛；旧卷轴来自封条/画布褶皱；掉进画里的墨；画想活。
+- **终章闭环**：裂隙闪回（数位板/手）→ 画想活 → 每页收笔=下一页第 0 笔 → 旧卷轴背面「第 0 笔：把它画完。」→ 在天亮前出租屋 **8:47** 惊醒、编辑消息「稿过了。这次没拖。」、画完的晨星镇与眨眼的蓝斗篷小人 → 通关画面（第一页收笔·翻页、NEXT CANVAS `? / 96×96 GRID · 1536×1536 / UNTITLED`、按钮「再翻开这页（留下）/ 合上这页（返回）」）→ 后日谈把这页继续养着。
+- **存档 v2**：`SAVE_VERSION=2`；新字段 `equipment` 实际状态、`flags.swordBought/outfitBought/fireLearned`；`normalizeSave` 自动迁移 v1.1 旧档（阶段映射 `[0,1,2,3,4,5,6,7,8]→[0,3,4,5,6,7,8,9,10]`、旧装备/火球语义保留并置三前置 true、不要求重购），`applySave` 重算 maxHp 并静默补推进；导出恒为 v2。3 槽位、导出/导入/删除二次确认照旧。
+- **美术管线**：新增 `scripts/ai-art/modern.json`、`modern-generate.mjs`（豆包串行 + 额度耗尽即停、不自动付费兜底）、`modern-build.mjs`（sips 裁切/缩放 + `modern-manifest.json`）；`characters.json` 增加 `hero-civil`（绿底、无发带无剑），`generate.mjs --only hero-civil --asset walk|faces` 生成 2048 原图，`build.mjs --only hero-civil` 输出 1152×384 精灵表（72×96/帧、32 色）与 512 头像；`package.json` 加 `ai-modern:generate/build`；`pnpm assets` 实测不改 `public/assets/ai/`（前后 sha256 全一致）。
+- **文档**：重写 `README.md`、`world-bible.md`、`game-spec.md`；`assumptions.md` 追加 33–42；`asset-manifest.md` 加 §0-V12；`scripts/ai-art/README.md` 加 A0；本日志；版本 `package.json`/`src/config.ts` = **1.2.0**。
+
+### 验证（2026-12-22 实跑）
+- `pnpm typecheck`：通过（tsc --noEmit，无错误）。
+- `pnpm build`：通过（vite 6.4.6，17 modules，dist JS ≈ 265.6 kB）。
+- `pnpm assets`：exit 0；运行前后 `public/assets/ai/**` 全文件 sha256 一致（AI 角色/环境/现代幕成品未被覆盖）。
+- `node scripts/playtest.mjs http://localhost:5184`：**142/142 检查通过**，exit 0，`consoleErrors=[]`、`pageErrors=[]`；67 张截图 `.shots/v12-*.png`；报告 `.shots/playtest-v12-report.json`、`.verify/v12-playtest-report.json`、`.verify/v12-exported-save-slot1.json`。
+  - 覆盖：标题→新游戏/槽位→现代幕 4 热点/特写/转场（watched）→落镇（现代装/0 金币/0 药水/无剑无魔法）→J/K 拦截→罗兰/世界边缘劝回→米拉预支 20→格伦买剑（J 解锁）→莉莉买衣（0 金币/换装/冲锋衣入包）→露娜学火球（K 解锁）→米拉委托+试用药→首次击杀+17 秒刷新→3 杀尾款→地牢入口→艾拉→技能点/像素改写→2 据点→reload→夜潮守住/失败/修补/加固/补给→地牢/哥布林王三阶段/镇子定稿→行囊/卷轴/商店/暂停/帮助/音效/药水/采药→导出/非法导入/v1 旧档迁移（含阶段 0–8 映射）/合法导入/删除/读取→终章（8:47 惊醒）/通关画面/后日谈→reload→触屏 844×390（7 键含改写、点击「开始」、跳过→回放卡→落镇→对话隐藏控件）。
+- 防死锁/逆序购买补充验证（`.verify/extra-v12.mjs`）：阶段 1 把 20 金币花光后找米拉 → 对话出现「米拉大姐再替你垫一次」并补回缺口 20；**先买旧冒险装（-8）再买学徒短剑（-12）** 的逆序路径通过（0 金币、cloak+sword 均 equipped、dmg 6、换装切 hero、之后学火球进阶段 2）；装备页正确列出 5 行记录；console/page errors 为空。
+- 豆包额度记录：2026-12-21 23:58 CST 调用 `pnpm doubao:image` 提示今日免费额度已用完；00:00 后恢复，成功生成 modern keyart（2848×1600，1 次）与 `hero-civil` walk/faces（各 1 次，2048×2048），**未使用 CodeBuddy 付费兜底**；phone/canvas/window 由 keyart 裁切，不另耗额度。原始图仅留 `.verify/`（不入库）。
+
+### 截图索引（节选）
+- 现代幕：`.shots/v12-03-prologue-phone.png`、`04-prologue-note`、`05-prologue-window`、`06-prologue-canvas`、`07-prologue-transition`、`65-touch-prologue-recap`。
+- 落镇/换装：`08-dawnstar-civil`、`10-mira-dialogue`、`11-geln-dialogue`、`12-before-outfit-civil`、`13-lily-dialogue`、`14-after-outfit-adventurer`、`15-equip-page`、`16-bag-page`、`17-luna-dialogue`、`18-mira-quest`、`19-first-combat`。
+- 中后期：`23-aila-dialogue`、`28-anchor-panel`、`33-tide-alert`、`39-boss`、`43-boss-defeated-dialogue`、`47-panel-equip`、`50-help`、`58-finale-flash`、`59-ending`、`60-epilogue`、`61-portal-next`、`63-touch-title`、`66-touch-town`、`67-touch-dialogue`。
+
+### 已知限制 / 未做项
+- `hero-civil` 只有行走/表情切出的 4×4 表（攻击/施法列仍由 `build.mjs` 从行走帧派生，与其他角色一致）；无独立现代装全身立绘（角色页换装前回退 `hero-fullbody`；当前已有 512 头像 + 行走表）。
+- 护符/旅人靴在新档仅为占位（未实现购买/奖励任务）；旧 v1 档保留其效果与 true 状态。
+- 现代特写由 keyart 裁切，phone 画面里的聊天气泡为插画细节而非真实可读文字，关键消息文案由对话/回放卡给出。
+- 历史验收脚本 `scripts/ai-art/verify-hd-shots.mjs` 仍按 v1.1 流程断言，未在 v1.2 复跑；本次以 `playtest-v12` 报告为准。
+
+## 2026-12-22 · v1.3 真实比例地图（4×4 页 / 384×384 格）
+
+- **尺度**：落实 `docs/design/world-scale-plan.md` 的真实比例口径：1 格 = 8m，`MAP_TILES` 96 → 384（`WORLD=6144`），一页 96×96 格、整张 4×4 页约 3.07km 见方；取景框 480×270 与第一页/翻页口径不变。
+- **坐标集中**：新增 `src/places.ts`（`PLACES`：镇/广场/公会/铁匠铺/酒馆/塔/传送门/地牢/月影湖/西北遗迹/药草园/农田/森林/营地/月影河/溪流/西·北裂隙）供 `world.ts`、`game.ts`、`strongholds.ts`、`save.ts` 共用。
+- **world.ts**：重写地面布局——最外 4 格 void；月影湖 (192,56) 椭圆水域；南侧月影河 (z≈316) + 木桥；西北溪流 (x≈118) + 木桥；东部大森林 250–350/90–270；镇内广场 (152..168,154..167)、公会/铁匠铺/酒馆/魔法塔/6 民居/4 摊位/喷泉/水井/告示板/灯杆重排；农田 194..248（8 块田 + 田道）；药草园 (140..150,184..194)；遗迹 (76,70) 断柱/石碑/火盆；传送门石台 (184,140)；地牢石拱 (315,151,7×6)；4 据点在 `strongholds.ts` 移至 camp(272,200)/pond(188,70)/ruins(82,76)/gate(324.6,159.6)；NPC 14 名与魔物刷新点随区域拉开（近郊练习点留在农田边）；小地图 384×384；分块预渲染机制沿用（24×24 块）。
+- **game.ts**：地牢返回点、landmarks、`regionName` 分区、`questTargetPos`（池塘/地牢/世界边缘）、HUD 地牢标记、终章喷泉光点、地牢门/世界边缘交互全部切到新坐标；迷雾/门控/守卫劝回沿用新边界 (tx/tz ≤ 8 或 ≥ 376)；地牢/终章台词里的方位改为「东边森林深处」，宇宙口径补充 4×4 页。
+- **存档 v3**：`SAVE_VERSION=3`；v1/v2 旧档坐标统一落到新晨星广场（其余进度保留）；player 坐标上限 383×16；默认出生点 (160,163)。
+- **文案**：`prologue.ts` 转场、`ui.ts` 标题提示改为「每页 96×96 格 · 4×4 页」；`game.ts` 艾拉/石碑/终章/卷轴/传送门旁白保留 96×96/1536×1536 并补充 384×384 / 6144×6144；NEXT CANVAS 仍为下一页 96×96 格。
+- **验收脚本**：`scripts/playtest.mjs` 的 ANCHORS、warp 坐标、存档版本断言同步 v1.3（`v12-` 截图前缀沿用）。
+- **文档**：`README.md`、`game-spec.md`、`world-bible.md`、`assumptions.md`、`progress-log.md`、`docs/design/world-scale-plan.md` 同步口径；`package.json` / `VERSION` → v1.3.0。
+- **验证（2026-12-22 18:53 CST 实跑）**：
+  - `pnpm typecheck`：通过（tsc --noEmit，0 error）。
+  - `pnpm build`：通过（vite 6.4.6，dist JS ≈ 268.74 kB / gzip 95.11 kB）。
+  - `node scripts/playtest.mjs http://localhost:5184`：**142/142 检查通过**，exit 0，`consoleErrors=[]`、`pageErrors=[]`，67 张截图（沿用 `v12-` 前缀）；报告 `.verify/v12-playtest-report.json` / `.shots/playtest-v12-report.json`（`version: v1.3.0`）。
+  - 地图探针（`.verify/scale-probe.mjs` / `scale-shots.mjs`）：`ground.length=147456`（384×384）、`miniCanvas=384×384`、玩家出生 (2568,2616)=(160,163 格中心)；公会/米拉、铁匠铺/格伦、酒馆、魔法塔/露娜、传送门、地牢入口、艾拉/遗迹、月影池塘墨锚、世界边缘裂隙、药草园 10 处交互提示与区域名逐一命中；小地图像素抽查：湖心 (192,56) 深水、广场 (160,160) 石板、农田 (200,150) 麦田色、遗迹/传送门/药草园/桥均落在新坐标。
+  - 存档迁移探针：v2 旧档 (616,728) → v3 新档落在 (2568,2616)（新晨星广场）；v3 坐标 (2000,2000) 保持原值。
+  - 历史 verify 脚本：`scripts/ai-art/verify-hd-shots.mjs` / `verify-shots.mjs` 仅同步了 warp 坐标，仍沿 v1.1 流程断言，未作为本次验收门；本次以 `pnpm typecheck`、`pnpm build`、`playtest` 为准。
+
+
+## 2026-12-22 · v1.4 第一页地图细节补满（沿路发现点 / 探索反馈 / 墨锚传送）
+
+- **沿路发现点（15 处）**：新增 `src/pois.ts`（`POIS / POI_BY_ID / POI_TOTAL`），镇北山道（山道野营地 / 断碑·北山道 / 迷路旅人）、月影湖钓鱼点、西北溪畔（断碑·溪畔 / 溪边钓鱼点 / 藤蔓宝箱·溪畔 / 溪畔旧营地）、东部森林（迷路旅人 / 断碑·林道 / 藤蔓宝箱·林间 / 山贼营地）、月影河畔（月影河钓鱼点 / 河畔野营地 / 旧木箱·南野）。`world.ts` 生成 `poi_<id>` 交互物件并 `ensureOpen` 清树；新增导出 `drawPoiSprite` 在 `game.ts` 深度排序中动态绘制（宝箱开合、旅人问号、火堆与鱼漂随时间动）。靠近 76px 自动记录发现（`发现 · 名称（n/15）`）；宝箱 / 断碑 / 旅人一次性奖励，营地回满 HP/MP + 首次金币，钓鱼点给月光草，营地与钓鱼点 2 游戏小时冷却。
+- **精英怪 4 只**：`MonsterSpawn` 增加 `elite/name`；`createMonster` 精英 ×2.6 HP / ×1.4 伤害 / ×3 经验 / 墨 +3；山贼头目 (300,180)、遗迹守卫 (68,60)、森林巨哥布林 (336,172)、巨型史莱姆 (216,196)；金色血条 + 名牌。
+- **探索反馈**：24×24 雾格（每格 16 格 / 128m），玩家周围 3×3 格点亮并存入 `explored`（24 个位掩码）；11 个区域首次踏足横幅（晨星镇除外）与 `seenRegions`；小地图压暗未探索格、底部显示 `发现 n/15 · 区域 m/11`，已发现点金 / 灰紫标记。
+- **墨锚传送**：已落墨墨锚面板第 4 行打开传送子页（晨星镇广场 + 其他已落墨墨锚，最多 4 行）；免费、落到 `openSpawnPos` 空地、镜头对齐、记录雾格并存档；`ANCHOR_UI` 调整为 4 行（`py=20, ph=232, rowY0=124, rowStep=26, rowH=23`），`drawAnchorPanel` 支持 4 行。
+- **存档 v4**：`SAVE_VERSION=4`；新增 `discoveries / explored / seenRegions`；v1–v3 旧档自动补空，v1/v2 坐标迁移沿用 v1.3 规则。
+- **文档**：新增 `docs/design/map-details-v1.4.md`；同步 `README.md`、`game-spec.md`、`world-bible.md`、`assumptions.md`（48–54）、`index.html` 描述；`package.json` / `src/config.ts` → v1.4.0。
+- **验证（2026-12-22 20:30 CST 实跑）**：
+  - `pnpm typecheck`：通过（tsc --noEmit，0 error）。
+  - `pnpm build`：通过（vite 6.4.6，19 modules，dist JS ≈ 285.65 kB / gzip 101.10 kB）。
+  - `node scripts/playtest.mjs http://localhost:5184`：**151/151 检查通过**，exit 0，`consoleErrors=[]`、`pageErrors=[]`，70 张截图；新增 v1.4 检查：4 只精英怪、靠近自动发现 + 雾格、营地回血与一次性金币、宝箱一次奖励且不重复、墨锚传送子页与回镇落点；自动存档 / 导出 / v1 旧档导入 / 终章存档断言同步 v4 字段。报告 `.verify/v12-playtest-report.json`。
+  - `pnpm run lint`：未配置（N/A）。

@@ -1,0 +1,43 @@
+{
+  "schema": "pixel-isekai.ai-enemy.v1",
+  "generatedDate": "2026-12-22",
+  "model": "Doubao web · Seedream 5.0 Flash",
+  "rawDir": ".verify/ai-enemy/raw",
+  "runsDir": ".verify/ai-enemy/runs",
+  "notes": "敌人高清美术第一批（史莱姆/哥布林/擦除团/哥布林王）的 4×4 原始 sprite sheet；原始大图只留 .verify/ai-enemy/，不入库。风格参照 docs/art/style-key-v1-2026-12-22.png（HD pixel art，深靛蓝描边，深靛蓝/暗紫/青绿/苔藓绿/暖琥珀，点缀品红/青色故障像素）。",
+  "promptTemplate": "16-bit pixel art RPG monster sprite sheet, square 1:1 image, 4 columns x 4 rows grid, 16 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no text, no letters, no numbers, no labels, no watermark, no logo, no UI. Same single creature in every cell: {desc}. Top-down three-quarter view, {proportion}, same face, features, costume and colors in all 16 frames, each figure centered in its cell with even margins, fully visible, no part cut off. Row 1 facing down toward the camera: 4-frame walk or bounce cycle. Row 2 facing left: 4-frame cycle. Row 3 facing right: 4-frame cycle. Row 4 facing up, back view: 4-frame cycle. Simple large color clusters, minimal tiny detail, bold 2-3px deep indigo dark outline, chunky hard-edged pixels, crisp clean pixel blocks, no anti-aliasing, limited cohesive palette of 16-24 colors, readable at small sprite size. Solid flat {bgLabel} background (exact {bgHex}), one uniform flat background color filling every cell with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse under the feet, no extra characters, no background objects, no scenery.",
+  "backgrounds": {
+    "magenta": { "label": "magenta", "hex": "#FF00FF" },
+    "green": { "label": "chroma green", "hex": "#00FF00" }
+  },
+  "items": {
+    "slime": {
+      "kind": "sheet",
+      "output": ".verify/ai-enemy/raw/slime-walk.png",
+      "bg": "magenta",
+      "proportion": "small round blob proportions, about 1 head tall, wider than tall",
+      "desc": "a round bouncy fantasy slime monster, glossy translucent teal-blue jelly body with a soft cyan highlight and a darker blue-teal underside, big cute dark oval eyes with tiny white glints, no limbs, wobbling bounce pose; palette of teal-blue, cyan highlight, deep indigo outline"
+    },
+    "goblin": {
+      "kind": "sheet",
+      "output": ".verify/ai-enemy/raw/goblin-walk.png",
+      "bg": "magenta",
+      "proportion": "chibi proportions about 2.5 heads tall, big head, small body",
+      "desc": "a small green-skinned goblin scout monster, mossy green skin, long pointed ears, glowing red eyes, a wide toothy grin, ragged warm-brown loincloth and a small leather strap, little fists, one tiny crude iron dagger at its belt; palette of mossy green, warm brown, rusty iron grey, glowing red eyes, deep indigo outline"
+    },
+    "eraser": {
+      "kind": "sheet",
+      "output": ".verify/ai-enemy/raw/eraser-walk.png",
+      "bg": "green",
+      "proportion": "small cube-shaped creature about 1.5 heads tall, wider than tall",
+      "desc": "a white-grey rubber eraser block monster, rectangular pale off-white eraser body with chipped corner bites, a faint dusty lavender-grey side, two dark navy eyes with bright magenta glowing pupils, stray magenta and cyan glitch pixels flickering off its edges and trailing behind it like digital static; palette of off-white, pale grey-lavender, deep navy eyes, magenta and cyan glitch accents, deep indigo outline; absolutely no green on the creature"
+    },
+    "goblin_king": {
+      "kind": "sheet",
+      "output": ".verify/ai-enemy/raw/goblin-king-walk.png",
+      "bg": "magenta",
+      "proportion": "chibi boss proportions about 3 heads tall, bulky broad shoulders, still cute and compact",
+      "desc": "the Goblin King, a big bulky green-skinned goblin boss monster, mossy green skin with a pale scar across one eye, glowing red eyes, a tall crooked old gold crown on his head, a crimson tattered cape with gold trim, one dark iron shoulder plate, a heavy crude spiked wooden club in one hand; palette of mossy green, crimson red, old gold, dark iron, warm brown, glowing red eyes, deep indigo outline"
+    }
+  }
+}

@@ -579,6 +579,57 @@
         "paletteSize": 32,
         "residualKeyPixels": 0
       }
+    },
+    "hero-civil": {
+      "name": "主角（现代冲锋衣）",
+      "nameEn": "Hero (modern windbreaker)",
+      "description": "a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, unarmed empty hands",
+      "sprite": "hero-civil",
+      "portraitIndex": 16,
+      "background": {
+        "key": "green",
+        "hex": "#00FF00"
+      },
+      "mirrorLeftFromRight": true,
+      "generatedDate": "2026-12-21",
+      "model": "Doubao web · Seedream 5.0 Flash",
+      "provider": "doubao",
+      "rawSources": {
+        "walk": {
+          "path": ".verify/ai-art/raw/hero-civil-walk.png",
+          "width": 2048,
+          "height": 2048,
+          "sha256": "4daa2fcfe4fc85e1e263b4b2a59584bf062dd10e1dfa7a2d705d2078df16902a"
+        },
+        "faces": {
+          "path": ".verify/ai-art/raw/hero-civil-faces.png",
+          "width": 2048,
+          "height": 2048,
+          "sha256": "dc8661aca1aa7da2acf6ffa61de7ed906b209f64d203fb5e7e896f712bc248dd"
+        }
+      },
+      "finalFiles": {
+        "sprite": "public/assets/ai/sprites/hero-civil.png",
+        "portraitHd": "public/assets/ai/portraits-hd/hero-civil.png",
+        "portraitLegacy": "public/assets/ai/portraits.png#16",
+        "sheetSize": "1152x384",
+        "frameSize": "72x96",
+        "frameCount": 64,
+        "paletteSize": 32,
+        "portraitHdSize": "512x512",
+        "portraitHdPaletteSize": 32
+      },
+      "prompts": {
+        "walk": "16-bit pixel art RPG character sprite sheet, square 1:1 image, 4 columns x 4 rows grid, 16 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no text, no watermark, no UI. Same single character in every cell: a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, unarmed empty hands. Top-down three-quarter view, chibi proportions about 2.5 heads tall, big head, small body, same face, hairstyle, costume and colors in all 16 frames, each figure centered in its cell with even margins, fully visible. Row 1 facing down toward the camera: 4-frame walk cycle. Row 2 facing left: 4-frame walk cycle. Row 3 facing right: 4-frame walk cycle. Row 4 facing up, back view: 4-frame walk cycle. Simple large color clusters, minimal detail, bold 2-3px dark outline, chunky hard-edged pixels, crisp clean pixel blocks, no anti-aliasing, limited palette of 16-24 colors, sprite readable at 24x32 pixels. Solid flat chroma green background (exact #00FF00), one uniform flat background color with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse under the feet, no extra characters, no background objects.",
+        "faces": "16-bit pixel art character portrait expression sheet, square 1:1 image, 4 columns x 2 rows grid, 8 equal cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no text, no labels, no watermark, no UI. Same single character in every cell: a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, unarmed empty hands. Head-and-shoulders bust portraits, chibi proportions, large expressive eyes, face centered in each cell with even margins, same face, hairstyle, hat, costume and colors in all 8 cells. Top row left to right: neutral, smile, grin, surprised. Bottom row left to right: worried, determined, hurt, angry. Simple large color clusters, minimal detail, bold 2-3px dark outline, chunky hard-edged pixels, crisp clean pixel blocks, no anti-aliasing, limited palette of 16-24 colors, readable at 40x40 pixels. Solid flat chroma green background (exact #00FF00), one uniform flat background color with no gradient and no vignette, no drop shadows, no floating heads cut off at the edge, no text labels, no extra characters."
+      },
+      "notes": null,
+      "qa": {
+        "walkCellsValid": true,
+        "facesChosenCell": 1,
+        "paletteSize": 32,
+        "residualKeyPixels": 0
+      }
     }
   }
 }

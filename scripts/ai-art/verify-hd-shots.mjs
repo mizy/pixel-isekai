@@ -93,14 +93,14 @@ await page.evaluate(() => {
   g.debugNewGame(0, true);
   g.fadeIn = 0;
   g.debugSetDayHour(1, 10);
-  g.debugWarp(38, 45);
+  g.debugWarp(160, 163);
 });
 await sleep(450);
 await shot(page, 'town-day');
 await page.evaluate(() => {
   const g = window.__pixelIsekai.game;
   g.debugSetDayHour(1, 22);
-  g.debugWarp(38, 43.5);
+  g.debugWarp(160, 161);
 });
 await sleep(350);
 await shot(page, 'night');
@@ -216,7 +216,7 @@ await page.evaluate(() => {
   const g = window.__pixelIsekai.game;
   g.debugPlay();
   g.debugSetStage(7);
-  g.debugWarp(3.9, 46);
+  g.debugWarp(5.8, 162);
 });
 await sleep(220);
 await shot(page, 'world-edge');
@@ -257,7 +257,7 @@ await page.evaluate(() => {
   g.debugNewGame(0, true);
   g.fadeIn = 0;
   g.debugSetDayHour(1, 10);
-  g.debugWarp(38, 45);
+  g.debugWarp(160, 163);
 });
 await sleep(350);
 await shot(page, '1920-town');
@@ -282,7 +282,7 @@ await page.evaluate(() => {
   g.debugNewGame(0, true);
   g.fadeIn = 0;
   g.debugSetDayHour(1, 10);
-  g.debugWarp(38, 45);
+  g.debugWarp(160, 163);
 });
 await sleep(350);
 await shot(page, 'touch-play');

@@ -298,6 +298,30 @@
         "desc": "Geln, a rugged reliable blacksmith man, short stubble beard, tousled brown hair, dark leather blacksmith apron over a gray-green shirt, heavy gloves, brown trousers and boots, holding a blacksmith hammer, warm forge glow",
         "negative": "No comical expression; sturdy dependable craftsman."
       }
+    },
+    {
+      "id": "hero-civil",
+      "name": "主角（现代冲锋衣）",
+      "nameEn": "Hero (modern windbreaker)",
+      "sprite": "hero-civil",
+      "portraitIndex": 16,
+      "description": "a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, unarmed empty hands",
+      "bg": "green",
+      "walk": {
+        "source": ".verify/ai-art/raw/hero-civil-walk.png",
+        "rows": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ]
+      },
+      "faces": {
+        "source": ".verify/ai-art/raw/hero-civil-faces.png",
+        "pick": 1
+      },
+      "mirror": true,
+      "paletteMax": 32
     }
   ],
   "sharedSprites": {
