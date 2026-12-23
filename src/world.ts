@@ -45,7 +45,26 @@ function tileToWorld(t: number): number {
   return t * TILE + TILE / 2;
 }
 
+export interface DepthLayer { y: number; draw: () => void }
+
+export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, sun: number): void {
+  x = Math.round(x);
+  y = Math.round(y);
+  const reach = Math.min(26, Math.round(r * 1.5));
+  ctx.fillStyle = 'rgba(18,21,48,.25)';
+  const steps = r > 10 ? 5 : 3;
+  for (let i = 0; i < steps; i++) {
+    const w = Math.round(r * (1 - i * .09));
+    ctx.fillRect(x - w + Math.round(sun * reach * (i + 1) / steps), y + 2 * i - 1, w * 2, 2);
+  }
+  ctx.fillStyle = 'rgba(8,12,31,.36)';
+  ctx.fillRect(x - r, y - 2, r * 2, 3);
+}
+
 export interface World {
+  drawMotion: (ctx: CanvasRenderingContext2D, camX: number, camY: number, time: number, low: boolean) => void;
+  scenery: (ctx: CanvasRenderingContext2D, camX: number, camY: number, sun: number, actors: { x: number; y: number }[]) => DepthLayer[];
+  readonly cachedChunks: number;
   ground: Uint8Array;
   solid: Uint8Array;
   lamps: Lamp[];
@@ -671,6 +690,13 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   const MAX_CHUNK_CACHE = 12;
   const chunkCache = new Map<string, HTMLCanvasElement>();
   const tileSrcPx = Math.max(1, Math.round((tileset.naturalWidth || 128) / 8));
+  // 在 2×2 草纹里错位取样，打散大面积草地上每格同位置的深色斑点。
+  const turf = document.createElement('canvas');
+  turf.width = turf.height = tileSrcPx * 2;
+  const turfCtx = turf.getContext('2d')!;
+  for (const x of [0, tileSrcPx]) for (const y of [0, tileSrcPx]) {
+    turfCtx.drawImage(tileset, 0, 0, tileSrcPx, tileSrcPx, x, y, tileSrcPx, tileSrcPx);
+  }
   const envHd = env?.hdScale ?? 3;
 
   // AI 环境美术只替换外观：按原建筑顺序把 house 序号映射到 env.houses（占地/门位/碰撞不变）
@@ -678,8 +704,8 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   let houseCounter = 0;
   for (const b of buildings) if (b.kind === 'house') houseIndexByBuilding.set(b, houseCounter++);
 
-  // 所有静态对象：带世界坐标包围盒，供分块裁剪；按脚底 y 排序保证遮挡
-  type DrawJob = { x0: number; x1: number; y0: number; y1: number; y: number; draw: (c: CanvasRenderingContext2D) => void };
+  // 静态物件与角色按脚底 y 共同排序
+  type DrawJob = { radius?: number; x0: number; x1: number; y0: number; y1: number; y: number; draw: (c: CanvasRenderingContext2D) => void };
   const jobs: DrawJob[] = [];
   for (const b of buildings) {
     const x = b.tx * TILE, y = b.tz * TILE;
@@ -692,7 +718,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     jobs.push({
       x0: Math.min(x, ax), x1: Math.max(x + b.tw * TILE, ax + sw),
       y0: Math.min(y, ay), y1: Math.max(y + b.th * TILE, ay + sh),
-      y: (b.tz + b.th) * TILE,
+      y: (b.tz + b.th) * TILE, radius: b.tw * TILE / 2,
       draw: (c) => drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0),
     });
   }
@@ -705,7 +731,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     jobs.push({
       x0: x + (sp?.ox ?? 0), x1: x + (sp?.ox ?? 0) + sw,
       y0: y + (sp?.oy ?? 0), y1: y + (sp?.oy ?? 0) + sh,
-      y: (s.tz + 2) * TILE,
+      y: (s.tz + 2) * TILE, radius: 19,
       draw: (c) => drawStall(c, s, sp),
     });
   });
@@ -715,9 +741,9 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     const sw = spr?.img?.naturalWidth ? spr.img.naturalWidth / envHd : 72;
     const sh = spr?.img?.naturalHeight ? spr.img.naturalHeight / envHd : 72;
     jobs.push({
-      x0: p.x + (spr?.ox ?? 0) - 8, x1: p.x + (spr?.ox ?? 0) + sw + 8,
-      y0: p.y + (spr?.oy ?? 0) - 12, y1: p.y + (spr?.oy ?? 0) + sh + 12,
-      y: p.y,
+      x0: p.x + (spr?.ox ?? -36) - 8, x1: p.x + (spr?.ox ?? -36) + sw + 8,
+      y0: p.y + (spr?.oy ?? -58) - 12, y1: p.y + (spr?.oy ?? -58) + sh + 12,
+      y: p.y, radius: p.kind === 'tree' ? 13 : 7,
       draw: (c) => drawProp(c, p, env),
     });
   }
@@ -754,7 +780,158 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       },
     });
   }
-  jobs.sort((a, b) => a.y - b.y);
+  // 每个对象只加入相交的块。横跨多块的屋顶在同一帧只画一次。
+  const buckets = new Map<number, DrawJob[]>();
+  for (const job of jobs) {
+    for (let z = Math.floor(job.y0 / CHUNK_PX); z <= Math.floor((job.y1 + 20) / CHUNK_PX); z++) {
+      for (let x = Math.floor((job.x0 - 28) / CHUNK_PX); x <= Math.floor((job.x1 + 28) / CHUNK_PX); x++) {
+        const key = z * WORLD_CHUNKS + x;
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key)!.push(job);
+      }
+    }
+  }
+  const scenery: World['scenery'] = (ctx, camX, camY, sun, actors) => {
+    const visible = new Set<DrawJob>();
+    for (let z = Math.floor(camY / CHUNK_PX); z <= Math.floor((camY + H - 1) / CHUNK_PX); z++) {
+      for (let x = Math.floor(camX / CHUNK_PX); x <= Math.floor((camX + W - 1) / CHUNK_PX); x++) {
+        for (const j of buckets.get(z * WORLD_CHUNKS + x) ?? []) {
+          if (j.x1 + 28 >= camX && j.x0 - 28 < camX + W && j.y1 + 20 >= camY && j.y0 < camY + H) visible.add(j);
+        }
+      }
+    }
+    const layers: DepthLayer[] = [];
+    for (const j of visible) {
+      const center = Math.round((j.x0 + j.x1) / 2);
+      const radius = j.radius ?? 6;
+      drawShadow(ctx, center - camX, j.y - camY, radius, sun);
+      const dim = actors.some(a => a.y < j.y && a.y >= j.y0 && Math.abs(a.x - center) <= radius + 8);
+      layers.push({ y: j.y, draw: () => {
+        ctx.save();
+        ctx.translate(-camX, -camY);
+        if (dim) ctx.globalAlpha = .48;
+        j.draw(ctx);
+        ctx.restore();
+      } });
+    }
+    return layers;
+  };
+
+  const water = (t: number) => t === T.WATER || t === T.WATER_DEEP;
+  const meadow = (t: number) => t <= T.FOREST || t === T.FLOWERS;
+  const road = (t: number) => t >= T.DIRT && t <= T.STONE_DARK;
+  const edges = [[0,-1], [1,0], [0,1], [-1,0]] as const;
+
+  // 在块内沿边向内描画，用世界邻格决定边界。相邻块不需要先绘制。
+  function paintDetail(c: CanvasRenderingContext2D, tx: number, tz: number, t: number): void {
+    const x = tx * TILE, y = tz * TILE;
+    const h = hash2(tx * 19, tz * 73);
+    const u = x + 3 + Math.floor(hash2(tx * 13, tz * 17) * 9), v = y + 3 + Math.floor(hash2(tx, tz) * 10);
+    const green = meadow(t);
+    const wet = water(t);
+    const sand = t === T.SAND;
+    if (!green && !wet && !sand && !road(t)) return;
+    if (green) {
+      // 苔斑聚散随地势变化，碎花和石砾避免整格重复。
+      const patch = Math.sin(tx * .65 + tz * .24) + Math.cos(tz * .81 - tx * .15);
+      c.fillStyle = patch > 0 ? 'rgba(180,206,73,.13)' : 'rgba(12,63,54,.18)';
+      c.fillRect(u - 5, v - 2, 9, 4);
+      c.fillRect(u - 2, v - 4, 7, 6);
+      if (h < .33 || patch > .9) {
+        c.fillStyle = '#274831';
+        c.fillRect(u - 3, v, 6, 1);
+        c.fillRect(u - 1, v - 2, 1, 2);
+        c.fillStyle = patch > 0 ? '#9db846' : '#658941';
+        c.fillRect(u - 2, v - 2, 1, 2);
+        c.fillRect(u + 1, v - 3, 1, 2);
+      }
+      if (h < .16 && patch > .2) {
+        c.fillStyle = h < .055 ? '#ffa58e' : '#ffdc7b';
+        c.fillRect(u - 3, v - 3, 2, 1);
+        c.fillRect(u + 1, v - 4, 2, 1);
+        c.fillStyle = '#fff5bf';
+        c.fillRect(u, v - 2, 1, 1);
+      }
+    }
+    if (!wet && h > (green ? .89 : .69)) {
+      c.fillStyle = green ? '#283d32' : sand ? '#bb8555' : 'rgba(36,29,31,.48)';
+      c.fillRect(u - 2, v, 5, 2);
+      c.fillRect(u + 3, v - 2, 2, 1);
+      c.fillStyle = sand ? '#ffe5ad' : green ? '#89a182' : 'rgba(246,222,177,.52)';
+      c.fillRect(u - 2, v - 1, 4, 1);
+      c.fillRect(u + 3, v - 3, 1, 1);
+    }
+    for (const [dx, dz] of edges) {
+      const other = getG(tx + dx, tz + dz);
+      const shore = wet && !water(other) && other !== T.BRIDGE;
+      const shallows = t === T.WATER_DEEP && other === T.WATER;
+      const verge = (road(t) || sand) && meadow(other);
+      const fringe = green && (road(other) || other === T.SAND);
+      const bank = sand && water(other);
+      if (!shore && !shallows && !verge && !fringe && !bank) continue;
+      for (let i = 0; i < TILE; i += 2) {
+        const d = 1 + Math.floor(hash2(tx * 17 + i + dz, tz * 23 + i + dx) * 4);
+        const strip = (offset: number, depth: number, color: string) => {
+          c.fillStyle = color;
+          const start = (dir: number) => dir < 0 ? offset : dir > 0 ? TILE - offset - depth : i;
+          c.fillRect(x + start(dx), y + start(dz), dx ? depth : 2, dz ? depth : 2);
+        };
+        if (shore) {
+          strip(0, d + 3, 'rgba(67,216,196,.52)');
+          strip(0, 2, '#439998');
+          strip(d, 1, d === 4 ? '#abf5ef' : '#e3ffe5');
+        } else if (shallows) {
+          strip(0, d + 5, 'rgba(68,157,202,.34)');
+          strip(0, d + 1, 'rgba(112,207,224,.48)');
+        } else if (bank) {
+          strip(0, d + 1, '#cf9864');
+          strip(d, 1, '#fbe6a8');
+        } else if (verge) {
+          strip(0, d + 1, 'rgba(74,62,30,.58)');
+          strip(0, d, '#51682f');
+          if (d >= 3) strip(d - 1, 1, '#8a993a');
+        } else {
+          strip(0, d, 'rgba(135,144,57,.35)');
+          if (d === 1) strip(0, 1, '#b9b25a');
+        }
+      }
+    }
+  }
+
+  const drawMotion: World['drawMotion'] = (ctx, camX, camY, time, low) => {
+    const phase = Math.floor(time * (low ? 3 : 8));
+    for (let tz = Math.max(0, Math.floor((camY - 4) / TILE)); tz <= Math.min(NS - 1, (camY + H + 4) / TILE); tz++) {
+      for (let tx = Math.max(0, Math.floor(camX / TILE)); tx <= Math.min(NS - 1, (camX + W) / TILE); tx++) {
+        const t = ground[tz * NS + tx]!;
+        const h = hash2(tx * 11, tz * 7);
+        const x = tx * TILE - camX, y = tz * TILE - camY;
+        if (water(t) && h < (low ? .18 : .65)) {
+          const wave = Math.sin(phase * .28 + tx * .7 + tz * 4);
+          const u = x + 4 + Math.round(wave * 3);
+          const v = y + 3 + Math.floor(h * 13);
+          ctx.fillStyle = t === T.WATER ? '#56aeda' : '#2078a5';
+          ctx.fillRect(u, v + 1, 7, 1);
+          ctx.fillStyle = wave > .75 ? '#ddffff' : 'rgba(157,234,251,.66)';
+          ctx.fillRect(u + 1, v, 3 + Math.round(wave * 2), 1);
+          ctx.fillRect(u + 6, v - 1, 2, 1);
+          if (wave > .93) ctx.fillRect(u + 3, v - 2, 1, 4);
+        } else if ((meadow(t) || t === T.SAND && water(getG(tx, tz - 1))) && h < (low ? .06 : .24)) {
+          const reed = t === T.SAND;
+          const wind = Math.round(Math.sin(phase * .38 + tx * .58 + tz * .28));
+          const u = x + 3 + Math.floor(h * 38), v = y + (reed ? 2 : 5 + (tz * 7 + tx) % 9);
+          for (let i = -1; i <= 1; i++) {
+            const len = (reed ? 6 : 3) - Math.abs(i);
+            ctx.fillStyle = reed ? '#5c7941' : '#385a2b';
+            ctx.fillRect(u + i * 2, v - len, 1, len);
+            ctx.fillStyle = reed ? '#d8ae57' : '#a9c554';
+            ctx.fillRect(u + i * 2 + wind, v - len - 1, 1, 2);
+          }
+        }
+      }
+    }
+  };
+
+
 
   const paintChunk = (cx: number, cz: number): HTMLCanvasElement => {
     const cvs = document.createElement('canvas');
@@ -778,36 +955,35 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     for (let tz = tz0; tz < tz1; tz++) {
       for (let tx = tx0; tx < tx1; tx++) {
         const t = ground[tz * NS + tx]!;
-        let tt = t;
-        if (t === T.GRASS) {
-          const h = hash2(tx * 29, tz * 31);
-          if (h < 0.12) tt = T.GRASS_TUFT;
-          else if (h < 0.17) tt = T.GRASS_FLOWER;
-        } else if (t === T.COBBLE) {
-          if (hash2(tx * 7, tz * 19) < 0.24) tt = T.COBBLE_DARK;
-        } else if (t === T.DIRT) {
-          if (hash2(tx * 17, tz * 3) < 0.2) tt = T.DIRT_DARK;
-        } else if (t === T.WATER_DEEP) {
-          if (hash2(tx * 5, tz * 13) < 0.2) tt = T.WATER;
-        }
+        const tt = meadow(t) ? T.GRASS : t === T.COBBLE_DARK ? T.COBBLE : t === T.DIRT_DARK ? T.DIRT : t;
         const sx = (tt % 8) * tileSrcPx;
         const sy = Math.floor(tt / 8) * tileSrcPx;
-        c.drawImage(tileset, sx, sy, tileSrcPx, tileSrcPx, tx * TILE, tz * TILE, TILE, TILE);
+        const px = tx * TILE, py = tz * TILE;
+        const h = hash2(tx * 29, tz * 31);
+        if (tt === T.GRASS) {
+          const u = Math.floor(h * tileSrcPx);
+          const v = Math.floor(hash2(tz * 17, tx * 7) * tileSrcPx);
+          c.drawImage(turf, u, v, tileSrcPx, tileSrcPx, px, py, TILE, TILE);
+        } else c.drawImage(tileset, sx, sy, tileSrcPx, tileSrcPx, px, py, TILE, TILE);
+        let variant: number = t;
+        if (t === T.GRASS && h < .25) variant = h < .13 ? T.GRASS_TUFT : T.GRASS_FLOWER;
+        if (t === T.COBBLE && h < .24) variant = T.COBBLE_DARK;
+        if (t === T.DIRT && h < .2) variant = T.DIRT_DARK;
+        if (variant !== tt) {
+          c.globalAlpha = variant === T.FOREST ? .42 : .31;
+          c.drawImage(tileset, variant % 8 * tileSrcPx, Math.floor(variant / 8) * tileSrcPx, tileSrcPx, tileSrcPx, px, py, TILE, TILE);
+          c.globalAlpha = 1;
+        }
+        paintDetail(c, tx, tz, t);
       }
     }
-    // 水岸白边 + 未加载格子的故障像素 + 符文微光
+    // 未加载格子的故障像素 + 符文微光
     for (let tz = tz0; tz < tz1; tz++) {
       for (let tx = tx0; tx < tx1; tx++) {
         const t = ground[tz * NS + tx]!;
         const px = tx * TILE;
         const py = tz * TILE;
-        if (t === T.WATER || t === T.WATER_DEEP) {
-          const up = tz > 0 ? ground[(tz - 1) * NS + tx]! : t;
-          if (up !== T.WATER && up !== T.WATER_DEEP && up !== T.BRIDGE) {
-            c.fillStyle = 'rgba(160,220,255,0.45)';
-            c.fillRect(px, py, TILE, 1);
-          }
-        } else if (t === T.RUNE) {
+        if (t === T.RUNE) {
           const pulse = hash2(tx, tz);
           c.fillStyle = `rgba(127,231,255,${0.12 + pulse * 0.15})`;
           c.fillRect(px + 3, py + 3, TILE - 6, TILE - 6);
@@ -845,11 +1021,6 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
         c.strokeRect(plazaCx - 76, plazaCy - 76, 152, 152);
       }
     }
-    // 建筑 / 摊位 / 道具 / 灯杆 / 传送门（按 y 排序；只画与本块相交的）
-    for (const j of jobs) {
-      if (j.x1 < wx || j.x0 > wx + CHUNK_PX || j.y1 < wy || j.y0 > wy + CHUNK_PX) continue;
-      j.draw(c);
-    }
     c.restore();
     c.setTransform(1, 0, 0, 1, 0, 0);
     return cvs;
@@ -860,6 +1031,13 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     const cx1 = Math.min(WORLD_CHUNKS - 1, Math.floor((camX + W - 1) / CHUNK_PX));
     const cz0 = Math.max(0, Math.floor(camY / CHUNK_PX));
     const cz1 = Math.min(WORLD_CHUNKS - 1, Math.floor((camY + H - 1) / CHUNK_PX));
+    // 非整数 DPR 缩放时，独立 drawImage 的亚像素边缘会透出底色。
+    // 先算相邻块共享的物理像素边界，再以整数矩形拼接。
+    const transform = ctx.getTransform();
+    const left = (cx: number) => Math.round((cx * CHUNK_PX - camX) * transform.a + transform.e);
+    const top = (cz: number) => Math.round((cz * CHUNK_PX - camY) * transform.d + transform.f);
+    ctx.save();
+    ctx.resetTransform();
     ctx.imageSmoothingEnabled = false;
     for (let cz = cz0; cz <= cz1; cz++) {
       for (let cx = cx0; cx <= cx1; cx++) {
@@ -876,9 +1054,11 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
             if (oldest !== undefined) chunkCache.delete(oldest);
           }
         }
-        ctx.drawImage(cv, 0, 0, cv.width, cv.height, cx * CHUNK_PX - camX, cz * CHUNK_PX - camY, CHUNK_PX, CHUNK_PX);
+        const x = left(cx), y = top(cz);
+        ctx.drawImage(cv, x, y, left(cx + 1) - x, top(cz + 1) - y);
       }
     }
+    ctx.restore();
   };
 
   // ---------- 14. 小地图 ----------
@@ -973,6 +1153,9 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     monsterSpawns,
     playerSpawn,
     drawStatic,
+    drawMotion,
+    scenery,
+    get cachedChunks() { return chunkCache.size; },
     miniCanvas,
     portal: { x: tileToWorld(PLACES.portal.tx), y: tileToWorld(PLACES.portal.tz) },
     tower: { x: towerCx, y: 170 * TILE - 34 },

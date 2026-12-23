@@ -1,4 +1,5 @@
 // 统一的像素 UI 层：全部绘制在 480×270 逻辑画布上，随画布整数放大。
+import { SELL_PRICES, POTION_PRICE } from './economy';
 import type { Assets } from './assets';
 import { drawEntitySprite, drawHdPortrait, drawIcon, drawPortrait, drawSpriteFrame, portraitHdImage } from './assets';
 import { COLOR, FONT_STACK, H, TITLE, VERSION, W } from './config';
@@ -48,6 +49,7 @@ export interface HudData {
   level: number;
   clockLabel: string;
   regionName: string;
+  sideGoal: string;
   questTitle: string;
   questLines: string[];
   questProgress: string;
@@ -247,10 +249,10 @@ export const ANCHOR_UI = {
   pw: 288,
   ph: 232,
   rowX: 112,
-  rowY0: 124,
-  rowStep: 26,
+  rowY0: 90,
+  rowStep: 23,
   rowW: 256,
-  rowH: 23,
+  rowH: 22,
 } as const;
 export const ENDING_UI = { btnY: 228, btnH: 26, btnW: 136, btnGap: 16 } as const;
 /** 行囊 / 技能 / 装备 / 角色 四页签面板布局（点击热区与绘制共用） */
@@ -608,6 +610,10 @@ function drawTouchHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time
   const qt = wrapText(ctx, d.questTitle, 86, 9, 600).slice(0, 1)[0] ?? d.questTitle;
   drawText(ctx, qt, 426, 106, 9, COLOR.cyan, 'center', 600, false);
 
+  if (d.sideGoal && !d.tideAlert) {
+    drawInnerBox(ctx, 164, 9, 160, 20, .75);
+    drawText(ctx, '渡口 · ' + d.sideGoal, 244, 13, 10, '#ffd494', 'center');
+  }
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
     const blink = Math.floor(time * 4) % 2 === 0;
@@ -653,7 +659,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, ti
   drawBar(ctx, 64, 40, 102, 10, d.exp / d.expNext, '#ffe89a', '#d09a3a', `EXP ${d.exp}/${d.expNext}`);
 
   // 地盘面板（左上，状态面板下方）：已占据点 / 墨 / 下一夜潮 / 稳定度
-  drawPanel(ctx, a.panel, 6, 68, 176, 42);
+  drawPanel(ctx, a.panel, 6, 68, 176, 46);
   ctx.fillStyle = d.tideAlert ? '#ff6b6b' : '#3b47a0';
   ctx.fillRect(12, 76, 6, 6);
   ctx.fillStyle = d.tideAlert ? '#ffd0d0' : '#9fa8ff';
@@ -695,6 +701,10 @@ export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, ti
     pgy += 11;
   }
 
+  if (d.sideGoal) {
+    drawInnerBox(ctx, 188, 10, 148, 22, .75);
+    drawText(ctx, '渡口 · ' + d.sideGoal, 262, 15, 10, '#ffd494', 'center');
+  }
   // v1.6：左下武器/连段 + 3 个主动技能槽
   if (d.weaponName) {
     const combo = d.comboActive && d.comboStage !== undefined ? ` · 连段 ${d.comboStage + 1}/3` : '';
@@ -1186,21 +1196,21 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
   }
 
   if (view.tab === 0) {
-    // 背包：两列物品（最多 8 项）
+    // 背包：两列物品
     if (view.items.length === 0) {
       drawText(ctx, '行囊里空空如也——去镇外收集素材吧。', W / 2, cy + 54, 11, COLOR.textDim, 'center', 500);
     }
-    view.items.slice(0, 8).forEach((it, i) => {
+    view.items.forEach((it, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const iw = 192;
       const ix = cx + col * 200;
-      const iy = cy + row * 38;
-      drawInnerBox(ctx, ix, iy, iw, 34, 0.58);
+      const iy = cy + row * 32;
+      drawInnerBox(ctx, ix, iy, iw, 30, 0.58);
       drawItemIcon(ctx, a.icons, it.icon, ix + 8, iy + 9);
       drawText(ctx, it.name, ix + 30, iy + 3, 11, COLOR.text, 'left', 700);
       drawText(ctx, `×${it.count}`, ix + iw - 8, iy + 4, 10, COLOR.gold, 'right', 700);
-      drawText(ctx, it.desc, ix + 30, iy + 18, 10, COLOR.textDim, 'left', 500, false);
+      drawText(ctx, it.desc, ix + 30, iy + 16, 10, COLOR.textDim, 'left', 500, false);
     });
     if (view.readHint) {
       drawInnerBox(ctx, cx, 218, cw, 24, 0.62);
@@ -1296,7 +1306,8 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
       drawIcon(ctx, a.icons, eq.icon, cx + 10, iy + 6);
       drawText(ctx, eq.slot, cx + 32, iy + 8, 10, COLOR.gold, 'left', 700);
       drawText(ctx, eq.name, cx + 76, iy + 2, 11, eq.equipped ? COLOR.text : 'rgba(222,226,240,0.92)', 'left', 700);
-      const status = eq.equipped
+      if (eq.slot === '武器' && eq.equipped) drawInnerBox(ctx, cx + cw - 62, iy, 62, 27, .85);
+      const status = eq.slot === '武器' && eq.equipped ? '换目标' : eq.equipped
         ? eq.slot === '时装'
           ? '着装'
           : '已装备'
@@ -1403,12 +1414,12 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
         : 'W / S 选技能 · Enter 加点 · 1 / 2 / 3 装备到槽位 · Q / E 切页 · B 关闭'
       : view.tab === 2
         ? view.touch
-          ? '点武器行购买/切换武器 · 点时装行切换外观 · 右上角「关闭」'
-          : 'W / S 选行 · Enter 购买/切换武器或时装 · Q / E 切页 · B 关闭'
+          ? '点武器行确认 · 换目标可预览 · 格伦熔炉可锻造强化'
+          : 'D 换目标 · W/S 选行 · Enter 确认 · 格伦熔炉可锻造强化'
         : view.touch
           ? '点击页签切换 · 点提示条读卷轴 · 右上角「关闭」'
           : 'Q / E 或 1–4 切换页签 · B / Esc 关闭 · H 使用回复药水';
-  drawText(ctx, bottomHint, W / 2, py + ph - 20, 10, COLOR.textDim, 'center', 500);
+  drawText(ctx, view.tab === 2 && view.skillMsg ? view.skillMsg : bottomHint, W / 2, py + ph - 20, 10, COLOR.textDim, 'center', 500);
 }
 
 // ---------- 暂停菜单 ----------
@@ -1532,10 +1543,10 @@ export function drawShopPanel(ctx: CanvasRenderingContext2D, a: Assets, view: Sh
   ctx.fillStyle = 'rgba(240,199,90,0.32)';
   ctx.fillRect(px + 16, py + 44, pw - 32, 1);
   const rows: { key: string; icon: number; label: string; price: string }[] = [
-    { key: '1', icon: 6, label: '购买 回复药水', price: '10 金币' },
-    { key: '2', icon: 8, label: '出售 史莱姆凝胶', price: '+4 金币' },
-    { key: '3', icon: 9, label: '出售 哥布林耳', price: '+6 金币' },
-    { key: '4', icon: 7, label: '出售 月光草', price: '+5 金币' },
+    { key: '1', icon: 6, label: '购买 回复药水', price: `${POTION_PRICE} 金币` },
+    { key: '2', icon: 8, label: '出售 史莱姆凝胶', price: `+${SELL_PRICES.gel} 金币` },
+    { key: '3', icon: 9, label: '出售 哥布林耳', price: `+${SELL_PRICES.ear} 金币` },
+    { key: '4', icon: 7, label: '出售 月光草', price: `+${SELL_PRICES.herb} 金币` },
   ];
   const counts = [view.potion, view.gel, view.ear, view.herb];
   rows.forEach((r, i) => {
@@ -1609,3 +1620,56 @@ export function drawFade(ctx: CanvasRenderingContext2D, alpha: number, color = '
 
 // 供 Game 使用：标题界面里的主角也复用精灵绘制（保留导入以免 tree-shake 报警）
 void drawEntitySprite;
+
+export const FORGE_UI = { x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const;
+export interface ForgeView {
+  labels: string[];
+  sel: number;
+  rows: { name: string; need: number; have: number; source: string }[];
+  tip: string;
+  details: string[];
+  error: string;
+  msg: string;
+  touch: boolean;
+}
+
+export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: ForgeView): void {
+  const f = FORGE_UI;
+  ctx.fillStyle = 'rgba(6,8,24,.76)';
+  ctx.fillRect(0, 0, W, H);
+  drawPanel(ctx, assets.panel, 20, 8, 440, 254);
+  drawText(ctx, '格伦的熔炉', f.x, 17, 15, COLOR.gold, 'left', 800);
+  drawText(ctx, v.touch ? '点配方预览，再点确认' : '1–7 / W S 预览 · Enter 确认', 250, 20, 10, COLOR.textDim, 'center', 600);
+  drawInnerBox(ctx, f.closeX, 12, 64, 26);
+  drawText(ctx, v.touch ? '关闭' : 'Esc 离开', f.closeX + 32, 19, 11, COLOR.text, 'center', 700);
+  v.labels.forEach((label, i) => {
+    const y = f.y + i * f.step;
+    drawInnerBox(ctx, f.x, y, f.w, 26, i === v.sel ? .95 : .45);
+    if (i === v.sel) {
+      ctx.fillStyle = COLOR.gold;
+      ctx.fillRect(f.x, y, 3, 26);
+    }
+    drawText(ctx, String(i + 1), f.x + 11, y + 6, 11, i >= 5 ? '#ddaaff' : COLOR.cyan);
+    drawText(ctx, label, f.x + 28, y + 6, 11, i === v.sel ? COLOR.gold : COLOR.text);
+  });
+  drawInnerBox(ctx, 188, 44, 258, 162, .6);
+  drawText(ctx, v.tip, 200, 51, 11, COLOR.gold);
+  v.details.forEach((line, i) => drawText(ctx, line, 200, 69 + 15 * i, 10, i ? COLOR.cyan : COLOR.text));
+  ctx.fillStyle = '#494969';
+  ctx.fillRect(200, 103, 234, 1);
+  drawText(ctx, '材料', 200, 110, 10, COLOR.textDim);
+  drawText(ctx, '持有 / 所需', 295, 110, 10, COLOR.textDim, 'center');
+  drawText(ctx, '来源', 356, 110, 10, COLOR.textDim);
+  v.rows.forEach((r, i) => {
+    const y = 128 + i * 18;
+    drawText(ctx, r.name, 200, y, 11, COLOR.text);
+    drawText(ctx, `${r.have} / ${r.need}`, 295, y, 11, r.have < r.need ? '#ff9480' : COLOR.green, 'center');
+    drawText(ctx, r.source, 356, y, 10, COLOR.textDim);
+  });
+  drawText(ctx, v.error || '材料齐全', 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
+  drawInnerBox(ctx, f.okX, f.okY, f.okW, 28, .85);
+  ctx.strokeStyle = v.error ? '#68667e' : COLOR.gold;
+  ctx.strokeRect(f.okX + .5, f.okY + .5, f.okW - 1, 27);
+  drawText(ctx, v.error ? '暂不可制作' : '确认 · ' + v.labels[v.sel], 320, 217, 12, v.error ? COLOR.textDim : COLOR.gold, 'center', 700);
+  drawText(ctx, v.msg || '锻造和强化后自动装备 · 离开预览不消耗材料', W / 2, 244, 10, v.msg ? COLOR.cyan : COLOR.textDim, 'center');
+}

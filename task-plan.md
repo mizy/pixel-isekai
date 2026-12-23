@@ -65,3 +65,11 @@
 - **豆包美术**：新增 `actions` 生成与切片管线，豆包实际生成 `hero-actions.png` / `hero-civil-actions.png`（4×4，288×384）并接入运行时；基础瓦片沿用既有豆包 env tileset。
 - **验证**：`pnpm typecheck` 0 error；`pnpm build` 通过；`node scripts/playtest.mjs` 全部通过（含 v1.6 连段/自动锁定/技能槽/武器/时装/存档迁移/触屏检查）；`node .verify/touch-check.mjs` 全部通过；截图 `.shots/v16-*.png`；报告 `.verify/v16-playtest-report.json`。
 - **文档**：`README.md`、`game-spec.md`、`progress-log.md`、`task-plan.md`、`asset-manifest.md`、`scripts/ai-art/README.md`、`index.html`、`package.json` / `src/config.ts` → v1.6.0。
+
+## v1.7.0 守住这一页
+
+- [x] 冻结 405e24d 同机 Chrome 基线、v5 导出及桌面/触控跨页路线。
+- [x] 熔炉制作、强化、材料修补、两条月影池塘支线结局、存档 v6。
+- [x] 共享地形过渡、遮挡、光照、风与水，检查跨页与低画质。
+- [x] typecheck、build、真实预览回归与更新/离线自检。不得出现负库存、重复奖励、混版缓存或空白地图。
+- [ ] 工作流后续独立 review、verify、e2e_verify、ui_accept 与 local-only 交付。保留退回修复，不发布。

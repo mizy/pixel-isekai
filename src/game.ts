@@ -8,6 +8,8 @@ import {
   heroSpriteImage,
   type Assets,
 } from './assets';
+import { quoteAction, RESOURCE, SELL_PRICES, SOURCE, type Action, type Economy } from './economy';
+import { advanceQuest, getQuestView, type QuestState } from './sidequest';
 import { AudioEngine } from './audio';
 import { COLOR, DIR_ROW, DIR_VEC, H, TILE, W, WORLD } from './config';
 import { createDungeon, type DungeonData } from './dungeon';
@@ -23,7 +25,7 @@ import {
   SKILL_SLOT_LABELS,
   type ActiveSkillId,
 } from './skills';
-import { DEFAULT_WEAPON_ID, WEAPON_BY_ID, WEAPONS, isWeaponId, type WeaponDef, type WeaponId } from './weapons';
+import { DEFAULT_WEAPON_ID, WEAPON_BY_ID, resolveWeaponStats, MAX_REFINE, WEAPONS, isWeaponId, type WeaponDef, type WeaponId } from './weapons';
 import type { TouchButtonId, TouchHudState, TouchSkillState } from './touch';
 import {
   capturedCount,
@@ -44,7 +46,6 @@ import {
 import {
   FORTIFY_COST,
   INK_CAPTURE_COST,
-  REPAIR_COST,
   STABILITY_MAX,
   STRONGHOLDS,
   STRONGHOLD_BY_ID,
@@ -91,7 +92,7 @@ import { drawAnchorPanel, drawDungeonDeadOverlay, drawDungeonHud, drawEndingScre
 import { rollMonsterDrops } from './drops';
 import { EXPLORE_CELL_TILES, EXPLORE_GRID, PLACES } from './places';
 import { POIS, POI_BY_ID, POI_TOTAL, type PoiDef, type PoiSave } from './pois';
-import { createWorld, drawPoiSprite, T, type World } from './world';
+import { createWorld, drawPoiSprite, drawShadow, type World } from './world';
 
 type Mode =
   | 'title'
@@ -103,6 +104,7 @@ type Mode =
   | 'pause'
   | 'help'
   | 'dead'
+  | 'forge'
   | 'shop'
   | 'anchor'
   | 'ending';
@@ -135,10 +137,17 @@ const CLOAK_HP_BONUS = 10;
 const AMULET_MP_REGEN = 0.4;
 const BASE_MP_REGEN = 1.6;
 const BOOTS_SPEED_BONUS = 0.1;
-const POTION_PRICE = 10;
-const SWORD_PRICE = 12;
+const SWORD_PRICE = WEAPON_BY_ID.apprentice_sword.price;
 const OUTFIT_PRICE = 8;
-const SELL_PRICES = { gel: 4, ear: 6, herb: 5 } as const;
+const RECIPES: { label: string; action: Action; tip: string }[] = [
+  { label: '炼制 · 回复药水', action: { kind: 'brew' }, tip: '恢复 40 生命 · 可重复炼制' },
+  { label: '锻造 · 铁剑', action: { kind: 'forge', id: 'iron_sword' }, tip: '重刃 · 击退强，第三击破阵' },
+  { label: '锻造 · 疾风双刃', action: { kind: 'forge', id: 'gale_dualblade' }, tip: '轻刃 · 连击快，暴击率高' },
+  { label: '强化 · 铁剑', action: { kind: 'upgrade', id: 'iron_sword' }, tip: '每级攻击 +2 · 上限 +2 级' },
+  { label: '强化 · 疾风双刃', action: { kind: 'upgrade', id: 'gale_dualblade' }, tip: '每级暴击 +8% · 上限 +2 级' },
+  { label: '渡口 · 引路灯', action: { kind: 'story', branch: 'light' }, tip: '救旅人，失去名字 · 获旅人靴与药水' },
+  { label: '渡口 · 刻名碑', action: { kind: 'story', branch: 'stone' }, tip: '留名字，渡口无灯 · 获星辉护符与墨' },
+];
 // 觉醒与技能
 const SKILL_MAX_RANK = 3;
 const REWRITE_CD = 6;
@@ -337,7 +346,15 @@ export class Game {
   pauseSel = 0;
   /** 当前 canvas backing / 逻辑坐标倍率（由 main.ts 按 CSS 显示尺寸 × DPR 动态设置） */
   renderScale = 3;
+  lowDetail = navigator.hardwareConcurrency <= 4 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    || new URLSearchParams(location.search).get('quality') === 'low';
   pauseConfirm: number | null = null;
+  levels: SaveData['levels'] = { iron_sword: 0, gale_dualblade: 0 };
+  side: QuestState = 'idle';
+  private forgeSel = 0;
+  private forgeMsg = '';
+  private alternateWeapon = false;
+  private saveFailed = false;
   shopNpc = '';
   shopMsg = '';
   bannerT = 0;
@@ -480,7 +497,7 @@ export class Game {
   /** 当前装备的武器定义（未持武器时返回 null） */
   private weaponDef(): WeaponDef | null {
     const id = this.equipment.weapon;
-    return id && isWeaponId(id) ? WEAPON_BY_ID[id] : null;
+    return id && isWeaponId(id) ? resolveWeaponStats(id, this.levels) : null;
   }
 
   private skillRank(id: ActiveSkillId): number {
@@ -566,6 +583,12 @@ export class Game {
     this.rng = mulberry32(99173);
     this.equipment = { sword: false, cloak: false, amulet: false, boots: false, crown: false, weapon: '', outfit: DEFAULT_OUTFIT_ID };
     this.ownedWeapons = [];
+    this.levels = { iron_sword: 0, gale_dualblade: 0 };
+    this.side = 'idle';
+    this.forgeSel = 0;
+    this.forgeMsg = '';
+    this.alternateWeapon = false;
+    this.saveFailed = false;
     this.skillSlots = [...DEFAULT_SKILL_SLOTS];
     this.player = this.makePlayer();
     this.hitstopT = 0;
@@ -1175,6 +1198,8 @@ export class Game {
       skills: { ...this.skills },
       equipment: { ...this.equipment, crown: this.equipment.crown || this.flags.bossDefeated },
       ownedWeapons: [...this.ownedWeapons],
+      levels: { ...this.levels },
+      side: this.side,
       skillSlots: [...this.skillSlots],
       items: { ...this.items },
       quest: { ...this.quest },
@@ -1188,14 +1213,14 @@ export class Game {
     };
   }
 
-  saveNow(): void {
-    if (this.activeSlot === null) return;
-    if (this.mode === 'title' || this.mode === 'slots') return;
+  saveNow(): boolean {
+    if (this.activeSlot === null || this.mode === 'title' || this.mode === 'slots') return false;
     try {
-      writeSlot(this.activeSlot, this.collectSave(this.activeSlot));
+      this.saveFailed = !writeSlot(this.activeSlot, this.collectSave(this.activeSlot));
     } catch {
-      /* localStorage 不可用时不影响游戏 */
+      this.saveFailed = true;
     }
+    return !this.saveFailed;
   }
 
   applySave(data: SaveData): void {
@@ -1203,6 +1228,8 @@ export class Game {
     this.activeSlot = data.slot;
     this.equipment = { ...data.equipment };
     this.ownedWeapons = [...data.ownedWeapons];
+    this.levels = { ...data.levels };
+    this.side = data.side;
     this.skillSlots = [...data.skillSlots];
     this.flags = { ...data.flags };
     const p = this.player;
@@ -1519,6 +1546,9 @@ export class Game {
           this.mode = 'pause';
         }
         break;
+      case 'forge':
+        this.updateForge();
+        break;
       case 'shop':
         this.updateShop();
         break;
@@ -1605,7 +1635,8 @@ export class Game {
           const iy = A.cy + i * 29;
           if (click.x >= A.cx && click.x <= A.cx + A.cw && click.y >= iy && click.y <= iy + 27) {
             this.skillSel = i;
-            if (i === 0) this.cycleWeapon();
+            if (i === 0 && click.x >= A.cx + A.cw - 62) this.alternateWeapon = !this.alternateWeapon;
+            else if (i === 0) this.cycleWeapon();
             else if (i === 1 || i === 4) this.cycleOutfit();
             else this.audio.play('menu');
             return;
@@ -1673,6 +1704,7 @@ export class Game {
       if (this.pressed('enter') || this.pressed('space')) this.tryUpgradeSkill(this.skillSel);
     }
     if (this.panelTab === 2) {
+      if (this.pressed('d')) this.alternateWeapon = !this.alternateWeapon;
       if (this.pressed('w') || this.pressed('arrowup')) this.skillSel = (this.skillSel + 4) % 5;
       if (this.pressed('s') || this.pressed('arrowdown')) this.skillSel = (this.skillSel + 1) % 5;
       if (this.pressed('enter') || this.pressed('space')) {
@@ -1766,42 +1798,30 @@ export class Game {
     return true;
   }
 
-  /** 装备页：购买/切换武器（学徒短剑 → 铁剑 → 疾风双刃） */
+  private nextWeapon(): WeaponDef {
+    const i = WEAPONS.findIndex(w => w.id === this.equipment.weapon);
+    return resolveWeaponStats(WEAPONS[(i + (this.alternateWeapon ? 2 : 1)) % WEAPONS.length]!.id, this.levels);
+  }
+
   cycleWeapon(): void {
-    if (!this.equipment.sword && this.ownedWeapons.length === 0) {
-      this.addToast('还没有武器——去铁匠铺找格伦买学徒短剑（12 金币）', COLOR.gold);
-      this.audio.play('menu');
+    if (!this.equipment.sword) {
+      this.addToast('去铁匠铺找格伦买学徒短剑（12 金币）', COLOR.gold);
       return;
     }
-    const cur = this.equipment.weapon;
-    const curIdx = cur ? WEAPONS.findIndex((w) => w.id === cur) : -1;
-    for (let step = 1; step <= WEAPONS.length; step++) {
-      const next = WEAPONS[(curIdx + step + WEAPONS.length) % WEAPONS.length]!;
-      if (this.ownedWeapons.includes(next.id)) {
-        this.equipment.weapon = next.id;
-        this.equipment.sword = true;
-        this.addToast(`已装备「${next.name}」· ${next.desc}`, next.color);
-        this.audio.play('trade');
-        this.saveNow();
-        return;
-      }
-      if (this.items.coin >= next.price) {
-        this.items.coin -= next.price;
-        this.ownedWeapons.push(next.id);
-        this.equipment.weapon = next.id;
-        this.equipment.sword = true;
-        this.flags.swordBought = true;
-        this.addToast(`购入并装备「${next.name}」（-${next.price} 金币）· ${next.desc}`, next.color);
-        this.burst(this.player.x, this.player.y - 14, next.accent, 12);
-        this.audio.play('trade');
-        this.reconcileProgress();
-        this.saveNow();
+    const next = this.nextWeapon();
+    if (this.ownedWeapons.includes(next.id)) {
+      this.equipment.weapon = next.id;
+      this.audio.play('trade');
+      this.saveNow();
+    } else if (next.id !== 'apprentice_sword') {
+      const msg = this.transact({ kind: 'buy', id: next.id });
+      if (this.equipment.weapon !== next.id) {
+        this.setPanelMsg(msg);
         return;
       }
     }
-    const nextMissing = WEAPONS.find((w) => !this.ownedWeapons.includes(w.id));
-    this.addToast(nextMissing ? `金币不足：${nextMissing.name} 需要 ${nextMissing.price} 金币（现有 ${this.items.coin}）` : '没有更多可切换的武器了', COLOR.gold);
-    this.audio.play('menu');
+    this.alternateWeapon = false;
+    this.setPanelMsg(`已装备 ${next.name}`);
   }
 
   /** 装备页：在已拥有的时装间切换（现代冲锋衣 ↔ 旧冒险装；外观/头像/立绘同步） */
@@ -1910,6 +1930,8 @@ export class Game {
     const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
     const captured = st.captured;
     const wait = this.supplyWait();
+    const goldRepair = quoteAction(this.economy(id), { kind: 'repair', material: false });
+    const patch = quoteAction(this.economy(id), { kind: 'repair', material: true });
     let rows: AnchorView['rows'];
     if (captured && this.anchorTeleport) {
       rows = this.teleportTargets(id).map((t) => ({ key: t.key, label: t.label, cost: '免费', disabled: false }));
@@ -1925,14 +1947,14 @@ export class Game {
         {
           key: '2',
           label: '修补稳定度 +1',
-          cost: `${REPAIR_COST} 金币`,
-          disabled: st.stability >= maxStab || this.items.coin < REPAIR_COST,
+          cost: `${goldRepair.cost.coin} 金币`,
+          disabled: !!goldRepair.error,
         },
         {
           key: '3',
           label: '补给休整（回满生命与魔力）',
-          cost: wait > 0 ? `约 ${Math.ceil(wait * 14)} 秒` : '免费',
-          disabled: wait > 0,
+          cost: st.anchorLevel < 2 ? '需加固' : wait > 0 ? `约 ${Math.ceil(wait * 14)} 秒` : '免费',
+          disabled: st.anchorLevel < 2 || wait > 0,
         },
         {
           key: '4',
@@ -1940,7 +1962,11 @@ export class Game {
           cost: '免费',
           disabled: false,
         },
+        { key: '5', label: '素材修补 +1', cost: `凝胶 ${patch.cost.gel} + 哥布林耳 ${patch.cost.ear}`, disabled: !!patch.error },
       ];
+      if (id === 'pond' && this.waitingForPond() && !this.tide.active) {
+        rows.push({ key: '6', label: '守至下一波夜潮', cost: '推进时钟', disabled: false });
+      }
     } else {
       rows = [
         { key: '1', label: '落墨定稿', cost: `墨 ×${INK_CAPTURE_COST}`, disabled: guardsLeft > 0 || this.items.ink < INK_CAPTURE_COST },
@@ -2000,7 +2026,9 @@ export class Game {
         this.audio.play('menu');
         return;
       }
-    } else if (this.pressed('1')) this.anchorPrimary(id);
+    } else if (captured && this.pressed('5')) this.repairStronghold(id, true);
+    else if (captured && this.pressed('6')) this.anchorRowAction(id, 5);
+    else if (this.pressed('1')) this.anchorPrimary(id);
     else if (this.pressed('2')) {
       if (captured) this.repairStronghold(id);
       else {
@@ -2047,7 +2075,14 @@ export class Game {
       this.audio.play('menu');
       return;
     }
-    if (i === 0) this.anchorPrimary(id);
+    if (i === 4 && captured) this.repairStronghold(id, true);
+    else if (i === 5 && captured && id === 'pond' && this.waitingForPond() && !this.tide.active) {
+      const next = this.nextTideAbsTime();
+      this.day = Math.floor(next / 24) + 1;
+      this.hours = next % 24;
+      this.mode = 'play';
+      this.startTide();
+    } else if (i === 0) this.anchorPrimary(id);
     else if (i === 1) {
       if (captured) this.repairStronghold(id);
       else {
@@ -2088,6 +2123,7 @@ export class Game {
   }
 
   private captureStronghold(id: StrongholdId): void {
+    if (this.strongholds[id].captured || this.quest.stage < RECAPTURE_STAGE) return;
     const def = STRONGHOLD_BY_ID[id];
     const st = this.strongholds[id]!;
     const guardsLeft = this.monsters.filter((m) => !m.dead && m.role === 'guard' && m.strongholdId === id).length;
@@ -2101,7 +2137,7 @@ export class Game {
       this.audio.play('menu');
       return;
     }
-    const firstEver = this.capturedStrongholds().length === 0;
+    const firstEver = this.flags.strongholdsLost === 0 && this.capturedStrongholds().length === 0;
     this.items.ink -= INK_CAPTURE_COST;
     st.captured = true;
     st.stability = STABILITY_MAX[st.anchorLevel as 1 | 2];
@@ -2151,24 +2187,8 @@ export class Game {
     this.saveNow();
   }
 
-  private repairStronghold(id: StrongholdId): void {
-    const st = this.strongholds[id]!;
-    const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
-    if (st.stability >= maxStab) {
-      this.anchorMsg = '稳定度已满，无需修补。';
-      this.audio.play('menu');
-      return;
-    }
-    if (this.items.coin < REPAIR_COST) {
-      this.anchorMsg = `金币不足：修补需要 ${REPAIR_COST} 金币`;
-      this.audio.play('menu');
-      return;
-    }
-    this.items.coin -= REPAIR_COST;
-    st.stability = Math.min(maxStab, st.stability + 1);
-    this.anchorMsg = `修补完成：稳定度 ${st.stability}/${maxStab}`;
-    this.audio.play('trade');
-    this.saveNow();
+  private repairStronghold(id: StrongholdId, material = false): void {
+    this.anchorMsg = this.transact({ kind: 'repair', material }, id);
   }
 
   private anchorSupply(id: StrongholdId): void {
@@ -2252,63 +2272,108 @@ export class Game {
     }
   }
 
+  private economy(anchorId?: StrongholdId): Economy {
+    const reserve = this.quest.stage === ST.GEAR
+      ? (this.equipment.sword ? 0 : SWORD_PRICE) + (this.hasAdventurerOutfit() ? 0 : OUTFIT_PRICE)
+      : 0;
+    return {
+      items: this.items, ownedWeapons: this.ownedWeapons, levels: this.levels, reserve,
+      stage: this.quest.stage, side: this.side, pondUnderAttack: this.tide.active && this.tide.strongholdId === 'pond',
+      anchor: anchorId ? this.strongholds[anchorId] : undefined,
+    };
+  }
+
+  private transact(action: Action, anchorId?: StrongholdId): string {
+    const { next, error, result } = quoteAction(this.economy(anchorId), action);
+    if (!next) {
+      this.audio.play('menu');
+      return error;
+    }
+    this.items = next.items;
+    this.levels = next.levels;
+    this.ownedWeapons = next.ownedWeapons;
+    this.side = next.side;
+    if (next.equip) this.equipment.weapon = next.equip;
+    if (anchorId && next.stability !== undefined) this.strongholds[anchorId].stability = next.stability;
+    this.audio.play('trade');
+    this.saveNow();
+    return result;
+  }
+
   private updateShop(): void {
-    // 触屏 / 鼠标：直接点商品行交易，点面板外关闭（布局与 ui.drawShopPanel 共用 SHOP_UI）
     const click = this.input.takeClick();
     const S = UI.SHOP_UI;
-    if (click) {
-      if (click.x >= S.px + 14 && click.x <= S.px + S.pw - 14) {
-        for (let row = 0; row < 4; row++) {
-          const iy = S.rowY0 + row * S.rowStep;
-          if (click.y >= iy && click.y <= iy + S.rowH) {
-            if (row === 0) this.buyPotion();
-            else if (row === 1) this.sellItem('gel', SELL_PRICES.gel);
-            else if (row === 2) this.sellItem('ear', SELL_PRICES.ear);
-            else this.sellItem('herb', SELL_PRICES.herb);
-            return;
-          }
-        }
-      }
-      if (click.x < S.px || click.x > S.px + S.pw || click.y < S.py || click.y > S.py + S.ph) {
-        this.mode = 'play';
-        this.audio.play('menu');
-        return;
-      }
-    }
-    if (this.pressed('escape') || this.pressed('p') || this.pressed('e')) {
+    if (this.pressed('escape') || this.pressed('p') || this.pressed('e') ||
+      (click && (click.x < S.px || click.x > S.px + S.pw || click.y < S.py || click.y > S.py + S.ph))) {
       this.mode = 'play';
       this.audio.play('menu');
       return;
     }
-    if (this.pressed('1')) this.buyPotion();
-    else if (this.pressed('2')) this.sellItem('gel', SELL_PRICES.gel);
-    else if (this.pressed('3')) this.sellItem('ear', SELL_PRICES.ear);
-    else if (this.pressed('4')) this.sellItem('herb', SELL_PRICES.herb);
+    const actions: Action[] = [{ kind: 'potion' }, { kind: 'sell', item: 'gel' }, { kind: 'sell', item: 'ear' }, { kind: 'sell', item: 'herb' }];
+    for (const [i, action] of actions.entries()) {
+      const y = S.rowY0 + i * S.rowStep;
+      if (this.pressed(String(i + 1)) || (click && click.x >= S.px + 14 && click.x <= S.px + S.pw - 14 && click.y >= y && click.y < y + S.rowH)) {
+        this.shopMsg = this.transact(action);
+        return;
+      }
+    }
   }
 
-  private buyPotion(): void {
-    if (this.items.coin < POTION_PRICE) {
-      this.shopMsg = `金币不足：回复药水需要 ${POTION_PRICE} 金币`;
+  private openForge(): void {
+    this.forgeSel = this.side === 'forge' ? 5 : 0;
+    this.forgeMsg = '';
+    this.mode = 'forge';
+    this.audio.play('menu');
+  }
+
+  private sideGoal(): string {
+    return getQuestView(this.side, this.quest.stage, this.strongholds.pond.captured);
+  }
+
+  private forgeView(): UI.ForgeView {
+    const { tip, action } = RECIPES[this.forgeSel]!;
+    const q = quoteAction(this.economy(), action);
+    const rows = (Object.keys(q.cost) as (keyof typeof RESOURCE)[]).map(key => ({
+      name: RESOURCE[key], need: q.cost[key]!, have: this.items[key], source: SOURCE[key],
+    }));
+    const compare = (w: WeaponDef | null) => w ? `${w.name}  攻+${w.atkBonus}  速×${w.speed}  暴${Math.round(w.crit * 100)}%` : '无武器';
+    const details = [compare(this.weaponDef())];
+    if ('id' in action) {
+      const levels = { ...this.levels };
+      if (action.kind === 'upgrade' && levels[action.id] < MAX_REFINE) levels[action.id]++;
+      details.push('→ ' + compare(resolveWeaponStats(action.id, levels)));
+    } else if (action.kind === 'story') {
+      details[0] = this.sideGoal() || '接到清剿后，找格伦';
+      details.push('名钉仅一枚 · 选择后不能改铸');
+    } else details.push(`药水库存 ${this.items.potion} → ${this.items.potion + 1}`);
+    return { labels: RECIPES.map(r => r.label), sel: this.forgeSel, rows, tip, details, error: q.error,
+      msg: this.forgeMsg, touch: this.input.touchMode };
+  }
+
+  private updateForge(): void {
+    const click = this.input.takeClick();
+    const f = UI.FORGE_UI;
+    const hit = (x: number, y: number, w: number, h: number) =>
+      click && click.x >= x && click.x < x + w && click.y >= y && click.y < y + h;
+    if (this.pressed('escape') || this.pressed('e') || hit(f.closeX, 12, 64, 26)) {
+      this.mode = 'play';
       this.audio.play('menu');
       return;
     }
-    this.items.coin -= POTION_PRICE;
-    this.items.potion++;
-    this.shopMsg = `买入 回复药水 ×1（-${POTION_PRICE} 金币，现有 ×${this.items.potion}）`;
-    this.audio.play('trade');
-  }
-
-  private sellItem(kind: 'gel' | 'ear' | 'herb', price: number): void {
-    const names = { gel: '史莱姆凝胶', ear: '哥布林耳', herb: '月光草' } as const;
-    if (this.items[kind] <= 0) {
-      this.shopMsg = `没有可出售的${names[kind]}`;
-      this.audio.play('menu');
-      return;
+    for (let i = 0; i < RECIPES.length; i++) {
+      if (this.pressed(String(i + 1)) || hit(f.x, f.y + i * f.step, f.w, f.step)) {
+        this.forgeSel = i;
+        this.forgeMsg = '';
+        return;
+      }
     }
-    this.items[kind]--;
-    this.items.coin += price;
-    this.shopMsg = `卖出 ${names[kind]} ×1（+${price} 金币，现有 ×${this.items[kind]}）`;
-    this.audio.play('trade');
+    const dir = this.pressed('w') || this.pressed('arrowup') ? -1 : this.pressed('s') || this.pressed('arrowdown') ? 1 : 0;
+    if (dir) {
+      this.forgeSel = (this.forgeSel + dir + RECIPES.length) % RECIPES.length;
+      this.forgeMsg = '';
+    } else if (this.pressed('enter') || hit(f.okX, f.okY, f.okW, 28)) {
+      this.forgeMsg = this.transact(RECIPES[this.forgeSel]!.action);
+    }
   }
 
   private updateDead(dt: number): void {
@@ -2378,7 +2443,7 @@ export class Game {
       if (this.thought.t <= 0) this.thought = null;
     }
     if (this.reviveFxT > 0) this.reviveFxT = Math.max(0, this.reviveFxT - dt);
-    if (this.mode === 'pause' || this.mode === 'help' || this.mode === 'panel' || this.mode === 'shop' || this.mode === 'anchor') return;
+    if (this.mode === 'pause' || this.mode === 'help' || this.mode === 'panel' || this.mode === 'forge' || this.mode === 'shop' || this.mode === 'anchor') return;
     this.toasts = this.toasts.filter((t) => {
       t.t -= dt;
       return t.t > 0;
@@ -3770,7 +3835,6 @@ export class Game {
     this.burst(m.x, m.y - 10, m.kind === 'slime' ? '#7fe7a0' : m.kind === 'eraser' ? '#d9dcf0' : '#b8d47a', 14);
     const inDungeon = this.inDungeon;
     const role = m.role ?? 'normal';
-    const p = this.player;
 
     if (role === 'tide') {
       m.respawnT = Infinity;
@@ -3781,6 +3845,12 @@ export class Game {
       return;
     }
 
+    const shore = strongholdAnchorPos(STRONGHOLD_BY_ID.pond);
+    const recovered = !inDungeon && this.side === 'hunt' && m.kind === 'slime' && Math.hypot(m.x - shore.x, m.y - shore.y) < 26 * TILE;
+    if (recovered) {
+      this.side = advanceQuest(this.side, 'slime', this.quest.stage);
+      this.addToast('拾回名钉上的最后一横 · 回镇东北熔炉选灯或碑', COLOR.gold);
+    }
     this.quest.totalKills++;
     this.addFloater(m.x, m.y - 44, `+${m.exp} EXP`, '#ffe89a');
     this.gainExp(m.exp);
@@ -3834,7 +3904,7 @@ export class Game {
         this.addToast(`清剿魔物 ${this.quest.kills}/3`, COLOR.text);
       }
     }
-    void p;
+    if (recovered) this.saveNow();
   }
 
   private damagePlayer(dmg: number, from: Monster | null): void {
@@ -4025,7 +4095,7 @@ export class Game {
             }
           );
         } else if (this.quest.stage === ST.GEAR) {
-          const owed = (this.equipment.sword ? 0 : SWORD_PRICE) + (this.hasAdventurerOutfit() ? 0 : OUTFIT_PRICE);
+          const owed = this.economy().reserve;
           if (this.items.coin < owed) {
             // 防死锁：新人把预支金花在别处（如买药水）时，米拉再垫一次缺口，绝不卡死在「无剑无衣无钱」
             const gap = owed - this.items.coin;
@@ -4038,7 +4108,7 @@ export class Game {
                 '格伦在铁匠铺（短剑 12 金币），莉莉在集市（旧冒险装 8 金币），露娜在星辉魔法塔前（火球免费，但要她看看星辉认不认你）。',
               ],
               () => {
-                this.items.coin += gap;
+                this.items.coin = Math.max(this.items.coin, owed);
                 this.addToast(`米拉垫付缺口：+${gap} 金币（够买齐缺的剑和衣服了）`, COLOR.gold);
                 this.audio.play('coin');
                 this.saveNow();
@@ -4057,11 +4127,12 @@ export class Game {
             n.portrait,
             [
               '哟，行头齐了。剑、衣服、火球——看着总算像个能出门冒险的人了。',
-              '清剿委托：镇外魔物三只。镇南月影池塘边有史莱姆，西北遗迹外有哥布林。',
+              '清剿委托：镇外魔物三只。镇北月影池塘边有史莱姆，西北遗迹外有哥布林。',
               '这瓶回复药是试用品，按 H 喝，回 40 生命。记住，魔物倒下 17 秒会刷新，别贪刀。',
             ],
             () => {
               this.items.potion += 1;
+              this.addToast('支线 · 回铁匠铺找格伦，听听渡口的旧事', COLOR.gold);
               this.quest.stage = ST.CLEAR;
               this.quest.kills = 0;
               this.addToast('接到委托：清剿镇外魔物 0/3 · 回复药水试用品 ×1', COLOR.cyan);
@@ -4165,12 +4236,25 @@ export class Game {
           );
           return;
         }
-        const lines = [
-          '剑还凑合吧？裂痕是炉火里带出来的，不耽误砍魔物。按 J 挥剑，冷却的时候别硬按。',
-          '铁砧上的火星是炉火，不是魔法。魔法你得问塔前那个戴尖帽的露娜。',
-        ];
-        if (this.quest.stage >= ST.ANCHORS) lines.push('墨锚要加固？带 20 金币和 4 墨来找我打不了折——材料是实打实的。');
-        this.say(n.name, n.portrait, lines);
+        if (this.quest.stage >= ST.CLEAR && this.side === 'idle') {
+          this.say(n.name, n.portrait, [
+            '你能帮我认一个字吗？我妹妹小芦在月影湖撑船。夜潮擦掉了船，今早她在账簿上的名字也少了一横。',
+            '每晚我还会多盛一碗汤。我怕明天起来，连这碗汤留给谁都想不起来。',
+            '镇北月影池塘南岸，墨锚北边两步。去水里找找她的名钉，再打倒岸边的史莱姆，把它吞下的笔画带回来。',
+            '我把熔炉借给你。那根钉子只够打一盏灯，或刻一块碑。锤子落下去，就改不了了。',
+          ], () => {
+            this.side = advanceQuest(this.side, 'accept', this.quest.stage);
+            this.saveNow();
+            this.openForge();
+          });
+          return;
+        }
+        const line = this.side === 'lit'
+          ? '昨夜有三个人跟着灯火回了镇。桌上多出来的那碗汤……就分给他们吧。我已经想不起她的名字了。'
+          : this.side === 'engraved'
+          ? '小芦。今天一睁眼，我还记得。夜里渡口黑，得赔上我这盏炉灯，送最后一个人回家。'
+          : this.sideGoal() || '先回公会接清剿。带着素材来，炉子随你用。';
+        this.say(n.name, n.portrait, [line, '凝胶能黏合剑胚。哥布林耳淬重刃，月光草淬双刃。瞧瞧炉子吧。'], () => this.openForge());
         return;
       }
       case 'lily': {
@@ -4420,6 +4504,7 @@ export class Game {
         ]);
         return;
       case 'anvil':
+        if (this.equipment.sword) return this.openForge();
         this.say('铁匠铺熔炉', 1, [
           '铁匠铺的炉火劈啪作响，铁砧上还留着方方正正的锤印。',
           this.equipment.sword
@@ -4537,6 +4622,20 @@ export class Game {
         ]);
         return;
       case 'pond':
+        if (this.side === 'shore') {
+          this.say('褪色的渡口', 15, [
+            '水底躺着一根名钉。钉面上只剩半个「芦」字。南边草丛里，一团黏液正透出细细的墨光。',
+            '「客满了，等我再划一趟！」声音在水上打了个旋。去池南击败一只史莱姆，抢回最后一横。',
+          ], () => {
+            this.side = advanceQuest(this.side, 'search', this.quest.stage);
+            this.saveNow();
+          });
+          return;
+        }
+        if (this.side === 'lit' || this.side === 'engraved') {
+          this.say('渡口', 15, [this.side === 'lit' ? '灯下又添了几双湿脚印。钉子上的字，一个也没留下。' : '「摆渡人小芦」。没有灯的夜里，石上的字仍映着月光。']);
+          return;
+        }
         this.say('月影池塘', 15, [
           '月影池塘的水面像一面碎掉的镜子，映出天上两轮月亮——其中一轮是方格状的。',
           '南岸的浅滩上有一枚墨锚，水边有史莱姆在蹦跶，似乎在守护着什么。',
@@ -4759,6 +4858,10 @@ export class Game {
     }
   }
 
+  private waitingForPond(): boolean {
+    return this.side === 'light' || this.side === 'stone';
+  }
+
   private startTide(): void {
     const ids = this.capturedStrongholds();
     if (!ids.length) return;
@@ -4767,7 +4870,7 @@ export class Game {
       if (Math.abs(d) > 0.01) return d;
       return this.strongholds[a]!.stability - this.strongholds[b]!.stability;
     });
-    const id = ids[0]!;
+    const id = this.waitingForPond() && ids.includes('pond') ? 'pond' : ids[0]!;
     const def = STRONGHOLD_BY_ID[id];
     const st = this.strongholds[id]!;
     const count = st.anchorLevel >= 2 ? 2 : 3;
@@ -4858,6 +4961,18 @@ export class Game {
     }
     if (defended) {
       this.flags.tidesDefended++;
+      if (id === 'pond' && this.waitingForPond()) {
+        this.side = advanceQuest(this.side, 'defendPond', this.quest.stage);
+        if (this.side === 'lit') {
+          this.equipment.boots = true;
+          this.items.potion += 3;
+          this.addToast('渡灯照亮归路 · 旅人靴（移速 +10%）与药水 ×3', COLOR.gold);
+        } else if (this.side === 'engraved') {
+          this.equipment.amulet = true;
+          this.items.ink += 8;
+          this.addToast('石碑记住小芦 · 星辉护符（回魔 +0.4）与墨 ×8', COLOR.gold);
+        }
+      }
       if (wasDamaged) st.stability = Math.min(maxStab, st.stability + 1);
       const reward = st.anchorLevel >= 2 ? { ink: 4, coin: 8 } : { ink: 2, coin: 5 };
       this.items.ink += reward.ink;
@@ -5610,7 +5725,7 @@ export class Game {
     if (s === ST.WAKE) {
       return {
         title: '醒来于像素之中',
-        lines: ['去西北边蓝顶的冒险者公会找米拉登记。', '你身上只有现代冲锋衣：没剑、不会魔法，也没有金币。'],
+        lines: ['去西北边蓝顶的冒险者公会找米拉登记。', '只穿着冲锋衣，没剑、没魔法、没金币。'],
         progress: '主线 0 / 9',
       };
     }
@@ -5621,7 +5736,7 @@ export class Game {
       if (!this.flags.fireLearned) missing.push('火球→露娜（免费）');
       return {
         title: '置办行头',
-        lines: [missing.length ? `还缺：${missing.join(' · ')}` : '行头齐了——回公会找米拉。', this.gearStatusLine()],
+        lines: missing.length ? [missing.slice(0, 2).join('\n'), missing[2] ?? ''] : ['行头齐了，回公会找米拉。'],
         progress: `主线 1 / 9 · 金币 ${this.items.coin}`,
       };
     }
@@ -5635,7 +5750,7 @@ export class Game {
     if (s === ST.CLEAR) {
       return {
         title: '清剿魔物',
-        lines: ['镇南月影池塘边有史莱姆；西北遗迹外有哥布林。', 'J 挥剑 · K 火球 · H 喝药；魔物 17 秒后刷新。'],
+        lines: ['镇北池塘有史莱姆，西北遗迹有哥布林。', 'J 挥剑 · K 火球 · H 喝药\n魔物 17 秒后刷新。'],
         progress: `魔物 ${this.quest.kills}/3 · 主线 3 / 9`,
       };
     }
@@ -5661,14 +5776,14 @@ export class Game {
       };
     }
     if (s === ST.WATCH) {
-      let line1 = '夜里 21/23/01/03 时有擦除潮：守在墨锚旁清完擦除团。';
+      let line1 = '夜潮 21/23/01/03 时\n守在墨锚旁清完擦除团。';
       if (this.tide.active && this.tide.strongholdId) {
         const def = STRONGHOLD_BY_ID[this.tide.strongholdId];
-        line1 = `夜潮来袭！去「${def.name}」墨锚旁守夜（${Math.ceil(this.tide.timeLeft)} 秒）。`;
+        line1 = `夜潮！去${def.name}\n守住墨锚（${Math.ceil(this.tide.timeLeft)} 秒）。`;
       }
       return {
         title: '守夜',
-        lines: [line1, `已占 ${caps}/4 · 守夜成功 ${this.flags.tidesDefended}/1（无人守则稳定 -1）。`],
+        lines: [line1, '无人守夜时稳定度 -1。'],
         progress: `据点 ${caps}/4 · 守夜 ${this.flags.tidesDefended}/1 · 7 / 9`,
       };
     }
@@ -5689,20 +5804,20 @@ export class Game {
       }
       return {
         title: '地牢深处',
-        lines: ['去森林尽头的腐朽地牢入口，进入深处击败哥布林王。', `门控已满足：据点 ${caps}/4 · 守夜 ${this.flags.tidesDefended} 次。`],
+        lines: ['去森林尽头的腐朽地牢，击败哥布林王。', `封印已解 · 守夜 ${this.flags.tidesDefended} 次。`],
         progress: `据点 ${caps}/4 · 主线 8 / 9`,
       };
     }
     if (s === ST.FINALE) {
       return {
         title: '第 0 笔',
-        lines: ['去西/北尽头的世界边缘裂隙，给这幅画写下第 0 笔。', '旧卷轴背面写着：「第 0 笔：把它画完。」'],
+        lines: ['去西或北边的世界裂隙，写下第 0 笔。', '旧卷轴背面写着「第 0 笔：把它画完。」'],
         progress: '第一页已收笔 · 9 / 9',
       };
     }
     return {
       title: '后日谈 · 把这页继续养着',
-      lines: ['自由占点、守夜、刷怪。未钉住的边角夜里仍会起毛。', '「下一页」还在画布之外等着。'],
+      lines: ['自由占点、守夜、刷怪。夜里仍有擦除潮。', '「下一页」还在画布之外等着。'],
       progress: `已占 ${caps}/4 · 守夜成功 ${this.flags.tidesDefended} · 失守 ${this.flags.strongholdsLost}`,
     };
   }
@@ -5751,6 +5866,11 @@ export class Game {
       const done = st.opened && !((def.cooldownHours ?? 0) > 0);
       markers.push({ x: (def.tx + 0.5) * TILE, y: (def.tz + 0.5) * TILE, color: done ? '#8a86a0' : '#ffd45a', size: 2 });
     }
+    if (this.side === 'shore' || this.side === 'hunt' || this.side === 'forge' || this.waitingForPond()) {
+      const goal = this.side === 'forge' ? 'anvil' : 'pond';
+      const point = this.interactables.find(it => it.id === goal);
+      if (point) markers.push({ x: point.x, y: point.y + (this.side === 'hunt' ? 8 * TILE : 0), color: '#ff9acb', size: 3, blink: true });
+    }
     if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
     const prompt = this.mode === 'play' ? this.currentPrompt() : null;
     const caps = this.capturedStrongholds();
@@ -5789,6 +5909,7 @@ export class Game {
       level: p.level,
       clockLabel: this.clockLabel(),
       regionName: this.regionName(),
+      sideGoal: this.side === 'lit' || this.side === 'engraved' ? '' : this.sideGoal(),
       questTitle: q.title,
       questLines: q.lines,
       questProgress: q.progress,
@@ -5851,6 +5972,7 @@ export class Game {
       if (guards > 0) return `${tag}墨锚·${def.name}（守卫 ${guards}）`;
       return `${tag}落墨定稿·${def.name}（墨 ${this.items.ink}/${INK_CAPTURE_COST}）`;
     }
+    if (it.id === 'pond' && this.side === 'shore') return tag + '寻找小芦的名钉';
     if (it.id.startsWith('poi_')) {
       const def = POI_BY_ID[it.id.slice(4)];
       return `${tag}${def?.verb ?? '调查'} ${it.label}`;
@@ -5895,9 +6017,9 @@ export class Game {
             ? { name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
             : { name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '灰橙拼色 · 可在装备页切换' }]
         : []),
-      { name: '月光草', icon: 7, count: this.items.herb, desc: '炼金材料 · 可卖给行商' },
-      { name: '史莱姆凝胶', icon: 8, count: this.items.gel, desc: '魔物素材 · 可卖给行商' },
-      { name: '哥布林耳', icon: 9, count: this.items.ear, desc: '魔物素材 · 可卖给莉莉' },
+      { name: '月光草', icon: 7, count: this.items.herb, desc: `药园 · 炼药、双刃或卖${SELL_PRICES.herb}金` },
+      { name: '史莱姆凝胶', icon: 8, count: this.items.gel, desc: `史莱姆 · 锻造、修锚或卖${SELL_PRICES.gel}金` },
+      { name: '哥布林耳', icon: 9, count: this.items.ear, desc: `哥布林 · 铁剑、修锚或卖${SELL_PRICES.ear}金` },
       { name: '旧卷轴', icon: 10, count: this.items.scroll, desc: '按 R 阅读 · 第 0 笔的线索' },
       { name: '哥布林王冠', icon: 14, count: this.items.crown, desc: '击败哥布林王的证明' },
     ];
@@ -5971,6 +6093,7 @@ export class Game {
         { kind: 'passive', equippedSlot: -1 }
       ),
     ];
+    const next = this.nextWeapon();
     const readHint =
       this.panelTab === 0 && this.items.scroll > 0
         ? this.input.touchMode
@@ -5986,10 +6109,10 @@ export class Game {
       equips: [
         {
           slot: '武器',
-          name: weapon ? weapon.name : '未持武器',
+          name: weapon ? `${weapon.name}  →  ${next.name} · ${this.ownedWeapons.includes(next.id) ? '切换' : next.price + ' 金购入'}` : '未持武器',
           icon: weapon?.icon ?? 4,
           desc: weapon
-            ? `${weapon.desc} · 攻速×${weapon.speed} · 暴击 ${Math.round(weapon.crit * 100)}%`
+            ? `攻 ${weapon.atkBonus}→${next.atkBonus}   速 ${weapon.speed}→${next.speed}   暴 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
             : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
           equipped: !!weapon,
         },
@@ -5997,21 +6120,21 @@ export class Game {
           slot: '时装',
           name: outfitDef.name,
           icon: 12,
-          desc: `${outfitDef.desc} · 已拥有：${['civil', ...(this.hasAdventurerOutfit() ? ['adventurer'] : [])].map((id) => OUTFIT_BY_ID[id as OutfitId].name).join(' / ')}`,
+          desc: outfitDef.desc,
           equipped: true,
         },
         {
           slot: '饰品',
           name: '星辉护符',
           icon: 13,
-          desc: this.equipment.amulet ? `魔力自然恢复 +0.4/秒（合计 ${this.mpRegenRate().toFixed(1)}/秒）` : '未获得 · 后续委托奖励',
+          desc: this.equipment.amulet ? `魔力自然恢复 +0.4/秒（合计 ${this.mpRegenRate().toFixed(1)}/秒）` : this.side === 'lit' ? '渡灯已点亮 · 此路未获护符' : '池岸支线 · 守住刻名碑',
           equipped: this.equipment.amulet,
         },
         {
           slot: '靴子',
           name: '旅人靴',
           icon: 11,
-          desc: this.equipment.boots ? '移动与疾行速度 +10%' : '未获得 · 后续委托奖励',
+          desc: this.equipment.boots ? '移动与疾行速度 +10%' : this.side === 'engraved' ? '石碑已刻名 · 此路未获旅人靴' : '池岸支线 · 守住引路灯',
           equipped: this.equipment.boots,
         },
         {
@@ -6062,6 +6185,15 @@ export class Game {
 
   // ---------- 渲染 ----------
   render(): void {
+    this.drawFrame();
+    if (this.saveFailed) {
+      this.ctx.fillStyle = '#521c36';
+      this.ctx.fillRect(116, 0, 248, 20);
+      UI.drawText(this.ctx, '保存失败 · 请检查存储空间，再离开游戏', W / 2, 4, 11, '#fff2ce', 'center', 700);
+    }
+  }
+
+  private drawFrame(): void {
     const ctx = this.ctx;
     ctx.setTransform(this.renderScale, 0, 0, this.renderScale, 0, 0);
     ctx.imageSmoothingEnabled = false;
@@ -6103,9 +6235,8 @@ export class Game {
 
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
     this.world.drawStatic(ctx, camX, camY);
-    this.renderWaterSparkle(ctx, camX, camY);
+    this.world.drawMotion(ctx, camX, camY, this.time, this.lowDetail);
     this.renderHerbMarkers(ctx, camX, camY);
-    this.renderStrongholdAnchors(ctx, camX, camY);
     this.renderDepthEntities(ctx, camX, camY);
     this.renderSlash(ctx, camX, camY);
     this.renderLockOn(ctx, camX, camY);
@@ -6141,6 +6272,7 @@ export class Game {
       UI.drawDialogue(ctx, this.assets, this.dialogue, this.time, this.input.touchMode);
     }
     if (this.mode === 'panel') UI.drawInventoryPanel(ctx, this.assets, this.buildInventory(), this.time);
+    if (this.mode === 'forge') UI.drawForge(ctx, this.assets, this.forgeView());
     if (this.mode === 'shop') UI.drawShopPanel(ctx, this.assets, this.buildShopView(), this.time);
     if (this.mode === 'anchor') drawAnchorPanel(ctx, this.assets, this.anchorView(), this.time);
     if (this.mode === 'pause') this.renderPause(ctx);
@@ -6365,6 +6497,7 @@ export class Game {
       const cap = st.captured;
       const lv2 = st.anchorLevel >= 2;
       const activeTide = this.tide.active && this.tide.strongholdId === def.id;
+      if (def.id === 'pond') this.drawFerry(ctx, sx, sy);
       ctx.fillStyle = 'rgba(4,6,16,0.4)';
       ctx.fillRect(sx - 14, sy + 1, 28, 6);
       ctx.fillStyle = '#3a3550';
@@ -6431,7 +6564,9 @@ export class Game {
         ctx.stroke();
         UI.drawText(ctx, '!', sx, sy - 58, 14, '#ff8a8a', 'center', 800);
       }
-      if (Math.hypot(p.x - pos.x, p.y - pos.y) < 78) {
+      if (Math.hypot(p.x - pos.x, p.y - pos.y) < 78 &&
+        !this.npcs.some(n => Math.abs(n.x - pos.x) < 70 && Math.abs(n.y - pos.y + 40) < 24) &&
+        !this.monsters.some(m => !m.dead && Math.abs(m.x - pos.x) < 70 && Math.abs(m.y - pos.y + 40) < 22)) {
         const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
         const label = `${def.name}${cap ? ` 稳定 ${st.stability}/${maxStab}${lv2 ? ' · 加固' : ''}` : ' · 未落墨'}`;
         UI.drawText(ctx, label, sx, sy - (activeTide ? 76 : 60), 10, cap ? '#dff6ff' : '#ffe0b0', 'center', 700);
@@ -6546,6 +6681,10 @@ export class Game {
       }
     }
     if (!best) return;
+    if (STRONGHOLDS.some(def => {
+      const pos = strongholdAnchorPos(def);
+      return Math.hypot(pos.x - p.x, pos.y - p.y) < 78;
+    })) return;
     if (best.name.startsWith('世界边缘') && this.quest.stage === ST.AILA) return;
     const sx = Math.round(best.x - camX);
     const sy = Math.round(best.y - camY - 54 + Math.sin(this.time * 2.5) * 1.5);
@@ -6560,24 +6699,87 @@ export class Game {
     UI.drawText(ctx, best.name, sx, sy + 3, 10, '#fff2c0', 'center', 700, false);
   }
 
-  private renderWaterSparkle(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
-    const NS = this.world.ground.length ** 0.5;
-    const tx0 = Math.max(0, Math.floor(camX / TILE));
-    const tx1 = Math.min(NS - 1, Math.floor((camX + W) / TILE));
-    const tz0 = Math.max(0, Math.floor(camY / TILE));
-    const tz1 = Math.min(NS - 1, Math.floor((camY + H) / TILE));
-    for (let tz = tz0; tz <= tz1; tz++) {
-      for (let tx = tx0; tx <= tx1; tx++) {
-        const g = this.world.ground[tz * NS + tx]!;
-        if (g !== T.WATER && g !== T.WATER_DEEP) continue;
-        const h = ((tx * 73 + tz * 37) % 97) / 97;
-        const ph = (this.time * 0.55 + h) % 1;
-        if (ph < 0.16) {
-          ctx.fillStyle = ph < 0.08 ? 'rgba(200,240,255,0.55)' : 'rgba(140,210,250,0.35)';
-          const sx = tx * TILE - camX + 3 + Math.floor(h * 9);
-          const sy = tz * TILE - camY + 3 + Math.floor(((h * 11) % 1) * 9);
-          ctx.fillRect(sx, sy, 4, 1);
-        }
+  private drawFerry(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+    if (this.side !== 'lit' && this.side !== 'engraved') return;
+    const light = this.side === 'lit';
+    const post = (dx: number, dy: number) => {
+      const u = x + dx, v = y + dy;
+      ctx.fillStyle = '#322536';
+      ctx.fillRect(u - 5, v - 2, 10, 4);
+      ctx.fillRect(u - 2, v - 26, 4, 26);
+      ctx.fillStyle = '#a96a43';
+      ctx.fillRect(u - 1, v - 24, 2, 23);
+      ctx.fillStyle = '#51283c';
+      ctx.fillRect(u - 5, v - 26, 10, 11);
+      ctx.fillRect(u - 7, v - 27, 14, 2);
+      ctx.fillRect(u - 4, v - 29, 8, 2);
+      ctx.fillStyle = '#f0783a';
+      ctx.fillRect(u - 4, v - 24, 8, 7);
+      ctx.fillStyle = '#ffef92';
+      ctx.fillRect(u - 2, v - 23, 4, 5);
+      ctx.fillRect(u - 5, v - 27, 9, 1);
+      ctx.fillStyle = '#dc5141';
+      ctx.fillRect(u + 2, v - 15, 1, 6);
+      ctx.fillRect(u + 3, v - 12, 1, 5);
+    };
+    if (light) {
+      post(-34, -12);
+      post(34, -12);
+      for (let i = 0; i < 5; i++) {
+        ctx.fillStyle = i % 2 ? '#ffd064' : '#dd8639';
+        ctx.fillRect(x + (i - 2) * 12 - 2, y - 20 + Math.abs(2 - i) * 2, 4, 2);
+      }
+    } else {
+      const u = x + 34, v = y - 12;
+      ctx.fillStyle = '#22283a';
+      ctx.fillRect(u - 13, v - 4, 26, 6);
+      ctx.fillRect(u - 10, v - 32, 20, 30);
+      ctx.fillRect(u - 7, v - 35, 14, 3);
+      ctx.fillStyle = '#79859c';
+      ctx.fillRect(u - 8, v - 30, 16, 26);
+      ctx.fillStyle = '#3d4967';
+      ctx.fillRect(u - 6, v - 29, 12, 24);
+      ctx.fillStyle = '#c0ebf9';
+      ctx.fillRect(u - 8, v - 32, 15, 2);
+      UI.drawText(ctx, '小', u, v - 28, 10, '#fff1b5', 'center');
+      UI.drawText(ctx, '芦', u, v - 17, 10, '#fff1b5', 'center');
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = i % 2 ? '#c89eea' : '#fffadd';
+        ctx.fillRect(u - 15 + 5 * i, v - 3 - i % 3, 3, 2);
+      }
+    }
+  }
+
+  private anchorLights(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+    const night = this.nightFactor;
+    const pulse = this.lowDetail ? 1 : 1 + .1 * Math.sin(this.time * 3);
+    const glow = (x: number, y: number, r: number, rgb: string, strength: number) => {
+      if (x < -r || y < -r || x > W + r || y > H + r) return;
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g.addColorStop(0, `rgba(${rgb},${strength * pulse})`);
+      g.addColorStop(.5, `rgba(${rgb},${strength * .34})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    };
+    for (const def of STRONGHOLDS) {
+      const st = this.strongholds[def.id];
+      const pos = strongholdAnchorPos(def);
+      const x = Math.round(pos.x - camX), y = Math.round(pos.y - camY);
+      const underAttack = this.tide.active && def.id === this.tide.strongholdId;
+      const hue = underAttack ? '255,46,76' : st.captured ? '64,182,255' : '142,83,188';
+      glow(x, y - 28, st.captured ? 58 : 34, hue, (.12 + night * .23) * (st.captured ? 1 : .62));
+      if (def.id !== 'pond') continue;
+      if (this.side === 'lit') {
+        for (const dx of [-34, 34]) glow(x + dx, y - 33, 50, '255,150,43', .2 + night * .6);
+      }
+      if (this.side === 'engraved') glow(x + 34, y - 29, 32, '134,133,248', .11 + night * .32);
+      if (this.side === 'shore') {
+        const u = x, v = y - 36 + Math.round(Math.sin(this.time * 3) * 2);
+        glow(u, v, 18, '255,202,88', .56);
+        ctx.fillStyle = '#ffd362';
+        ctx.fillRect(u - 4, v, 9, 1);
+        ctx.fillRect(u, v - 4, 1, 9);
       }
     }
   }
@@ -6598,9 +6800,16 @@ export class Game {
   }
 
   private renderDepthEntities(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
-    type Drawable = { y: number; draw: () => void };
-    const list: Drawable[] = [];
-    for (const n of this.npcs) {
+    const onScreen = (a: { x: number; y: number }) =>
+      a.x > camX - 54 && a.x < camX + W + 54 && a.y > camY - 40 && a.y < camY + H + 70;
+    const npcs = this.npcs.filter(onScreen);
+    const monsters = this.monsters.filter(m => !m.dead && onScreen(m));
+    const actors = [this.player, ...npcs, ...monsters];
+    const sun = Math.cos(this.hours * Math.PI / 12 + Math.PI / 2);
+    const list = this.world.scenery(ctx, camX, camY, sun, actors);
+    this.renderStrongholdAnchors(ctx, camX, camY);
+    for (const actor of actors) drawShadow(ctx, actor.x - camX, actor.y - camY, 6, sun);
+    for (const n of npcs) {
       list.push({
         y: n.y,
         draw: () => {
@@ -6617,8 +6826,7 @@ export class Game {
       });
     }
     const night = this.nightFactor;
-    for (const m of this.monsters) {
-      if (m.dead) continue;
+    for (const m of monsters) {
       list.push({
         y: m.y,
         draw: () => {
@@ -6699,6 +6907,7 @@ export class Game {
     if (n.id === 'mira' && (this.quest.stage === ST.WAKE || this.quest.stage === ST.REPORT)) mark = '!';
     if (n.id === 'aila' && this.quest.stage === ST.AILA) mark = '!';
     if (n.id === 'geln' && this.quest.stage === ST.GEAR && !this.equipment.sword) mark = '!';
+    if (n.id === 'geln' && this.quest.stage >= ST.CLEAR && this.side === 'idle') mark = '!';
     if (n.id === 'lily' && this.quest.stage === ST.GEAR && !this.hasAdventurerOutfit()) mark = '!';
     if (n.id === 'luna' && this.quest.stage === ST.GEAR && !this.flags.fireLearned) mark = '!';
     if (n.id === 'rosa' && this.player.hp < this.player.maxHp && !mark) mark = '…';
@@ -6713,7 +6922,7 @@ export class Game {
       ctx.fillRect(sx - 4, my + 1, 8, 10);
       UI.drawText(ctx, mark === '!' ? '!' : mark, sx, my + 1, 10, mark === '!' ? '#ffe89a' : '#ffc4cc', 'center', 800, false);
     }
-    if (near && !n.wander) {
+    if (near && !n.wander && !mark && this.player.y > n.y - 10) {
       UI.drawText(ctx, n.name, sx, sy - 46, 10, '#f7f5ec', 'center', 700);
     }
   }
@@ -6963,16 +7172,26 @@ export class Game {
 
   private renderNight(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     const night = this.nightFactor;
-    if (night > 0.02) {
-      ctx.fillStyle = `rgba(6,10,40,${(night * 0.5).toFixed(3)})`;
+    const dusk = Math.max(0, 1 - Math.abs(this.hours - 18.5) / 3);
+    const dawn = Math.max(0, 1 - Math.abs(this.hours - 6.5) / 2.5);
+    if (dusk || dawn) {
+      const warmth = ctx.createLinearGradient(0, 0, W, H);
+      warmth.addColorStop(0, `rgba(255,198,112,${.19 * dawn + .06 * dusk})`);
+      warmth.addColorStop(1, `rgba(255,112,73,${.06 * dawn + .22 * dusk})`);
+      ctx.fillStyle = warmth;
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (night > 0) {
+      ctx.fillStyle = `rgba(12,19,65,${night * .42})`;
       ctx.fillRect(0, 0, W, H);
     }
     // 加色光晕
     ctx.globalCompositeOperation = 'lighter';
+    this.anchorLights(ctx, camX, camY);
     const omen = this.flags.firstPageFinalized ? 0.12 : 0;
     for (const l of this.world.lamps) {
       const lx = l.x - camX;
-      const ly = l.y - camY;
+      const ly = l.y - camY - (l.kind === 'lamp' ? 22 : 0);
       if (lx < -l.r || ly < -l.r || lx > W + l.r || ly > H + l.r) continue;
       const base = l.kind === 'magic' || l.kind === 'torch' ? 0.42 : night;
       const strength = Math.max(night, base + omen) * l.intensity * (0.92 + 0.08 * Math.sin(this.time * 3 + l.x * 0.05));

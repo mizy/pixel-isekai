@@ -28,8 +28,8 @@ export const STABILITY_MAX = { 1: 3, 2: 5 } as const;
 /** 据点每次产出间隔（游戏小时）与数量 */
 export const YIELD_INTERVAL_HOURS = 2;
 export const YIELD_AMOUNT = {
-  1: { ink: 2, coin: 4 },
-  2: { ink: 4, coin: 6 },
+  1: { ink: 2, coin: 2 },
+  2: { ink: 4, coin: 3 },
 } as const;
 /** 夜潮时段（游戏内小时）：每夜 4 波，每 2 小时一波 */
 export const TIDE_HOURS = [21, 23, 1, 3] as const;

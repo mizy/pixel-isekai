@@ -96,3 +96,19 @@ export const DEFAULT_WEAPON_ID: WeaponId = 'apprentice_sword';
 export function isWeaponId(v: unknown): v is WeaponId {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(WEAPON_BY_ID, v);
 }
+
+export type ForgeWeapon = Exclude<WeaponId, 'apprentice_sword'>;
+export type WeaponLevels = Record<ForgeWeapon, number>;
+export const MAX_REFINE = 2;
+
+export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels): WeaponDef {
+  const base = WEAPON_BY_ID[id];
+  if (id === 'apprentice_sword' || !levels[id]) return base;
+  const level = levels[id];
+  return {
+    ...base,
+    name: `${base.name} +${level}`,
+    atkBonus: base.atkBonus + (id === 'iron_sword' ? 2 * level : 0),
+    crit: base.crit + (id === 'gale_dualblade' ? 0.08 * level : 0),
+  };
+}

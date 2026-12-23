@@ -39,7 +39,7 @@ function serviceWorkerPlugin(): Plugin {
       let sw = readFileSync(resolve(projectRoot, "src/sw.js"), "utf8");
       const replacements: Record<string, string> = {
         __PRECACHE_MANIFEST__: JSON.stringify(precache, null, 2),
-        __BUILD_VERSION__: Date.now().toString(36),
+        __BUILD_VERSION__: `${JSON.parse(readFileSync(join(projectRoot, "package.json"), "utf8")).version}-${Date.now().toString(36)}`,
       };
       for (const [token, value] of Object.entries(replacements)) {
         if (!sw.includes(token)) {

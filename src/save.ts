@@ -8,15 +8,17 @@ import type { OutfitId } from './outfits';
 import { DEFAULT_OUTFIT_ID, isOutfitId } from './outfits';
 import type { ActiveSkillId } from './skills';
 import { DEFAULT_SKILL_SLOTS, isActiveSkillId } from './skills';
-import type { WeaponId } from './weapons';
+import { normalizeQuest, type QuestState } from './sidequest';
+import { MAX_REFINE, type WeaponLevels, type WeaponId } from './weapons';
 import { DEFAULT_WEAPON_ID, isWeaponId } from './weapons';
 
 /**
+ * v6：武器强化与池塘支线。
  * v5（2026-12-23）：武器/时装/技能槽（equipment.weapon/outfit、ownedWeapons、skillSlots、新技能等级）。
  * v4（2026-12-22）：沿路发现点 / 探索雾格 / 首次踏足区域；v3 旧档缺省为空，不影响进度。
  * v3（2026-12-22）：真实比例 4×4 页世界（384×384 格）；v1/v2 旧档自动迁移，旧坐标落到新晨星广场。
  */
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 export const SLOT_COUNT = 3;
 const KEY_PREFIX = 'pixel-isekai-save-slot-';
 
@@ -101,6 +103,8 @@ export interface SaveData {
   };
   /** v1.6：已拥有的武器 id 列表 */
   ownedWeapons: WeaponId[];
+  levels: WeaponLevels;
+  side: QuestState;
   /** v1.6：3 个主动技能槽（默认火球 / 像素改写 / 跳斩） */
   skillSlots: ActiveSkillId[];
   items: { herb: number; potion: number; gel: number; ear: number; coin: number; ink: number; scroll: number; crown: number };
@@ -158,6 +162,8 @@ export function defaultSave(slot = 0): SaveData {
     // 新档：只有现代冲锋衣；无剑、无防具加成、无金币、无药水
     equipment: { sword: false, cloak: false, amulet: false, boots: false, crown: false, weapon: '', outfit: DEFAULT_OUTFIT_ID },
     ownedWeapons: [],
+    levels: { iron_sword: 0, gale_dualblade: 0 },
+    side: 'idle',
     skillSlots: [...DEFAULT_SKILL_SLOTS],
     items: { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 },
     quest: { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false },
@@ -216,7 +222,7 @@ function rec(v: unknown): Record<string, unknown> {
 /** 把任意输入规范化为合法 SaveData（缺失字段用默认值补齐） */
 export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (!isRecord(raw)) throw new Error('存档内容不是对象');
-  if (typeof raw.version !== 'number') throw new Error('缺少存档版本号');
+  if (typeof raw.version !== 'number' || !Number.isInteger(raw.version) || raw.version < 1) throw new Error('缺少存档版本号');
   if (raw.version > SAVE_VERSION) throw new Error(`存档版本过新（v${raw.version}），当前仅支持 v${SAVE_VERSION}`);
   /** v1.1 旧档：开局自带剑/斗篷/护符/靴与火球，且阶段为 0–8（0 登记 / 1 清剿 / 2 地牢 / 3 艾拉 / 4 落墨 / 5 守夜 / 6 Boss / 7 终章 / 8 后日谈） */
   const fromV1 = raw.version < 2;
@@ -267,12 +273,12 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (equippedSword && !ownedWeapons.includes(DEFAULT_WEAPON_ID)) ownedWeapons.unshift(DEFAULT_WEAPON_ID);
   const rawWeapon = eq.weapon;
   let weapon: WeaponId | '' = isWeaponId(rawWeapon) && ownedWeapons.includes(rawWeapon) ? rawWeapon : '';
-  if (!weapon && isWeaponId(rawWeapon) && !ownedWeapons.includes(rawWeapon)) {
+  if (raw.version < 6 && !weapon && isWeaponId(rawWeapon) && !ownedWeapons.includes(rawWeapon)) {
     // 手改/异常存档：保留已声明武器并补进持有表
     ownedWeapons.push(rawWeapon);
     weapon = rawWeapon;
   }
-  if (!weapon && equippedSword && ownedWeapons.includes(DEFAULT_WEAPON_ID)) weapon = DEFAULT_WEAPON_ID;
+  if (!weapon && ownedWeapons.length) weapon = ownedWeapons[0]!;
   const ownsAdventurer = equippedCloak || bool(f0.outfitBought, false);
   const rawOutfit = eq.outfit;
   let outfit: OutfitId = isOutfitId(rawOutfit) ? rawOutfit : ownsAdventurer ? 'adventurer' : DEFAULT_OUTFIT_ID;
@@ -320,6 +326,13 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     edgeTouched: int(q.edgeTouched, 0, 0, 99),
     portalUsed: bool(q.portalUsed, false),
   };
+  if (raw.version >= 6) {
+    const ranks = rec(raw.levels);
+    for (const id of ['iron_sword', 'gale_dualblade'] as const) {
+      if (ownedWeapons.includes(id)) d.levels[id] = int(ranks[id], 0, 0, MAX_REFINE);
+    }
+    d.side = normalizeQuest(raw.side, d.quest.stage);
+  }
   const sh = rec(raw.strongholds);
   d.strongholds = defaultStrongholds();
   for (const s of STRONGHOLDS) {

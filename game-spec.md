@@ -1,6 +1,6 @@
 # 《像素尽头》游戏规格（game-spec）
 
-> 版本 **v1.5.0 · 第一页：真实比例 4×4 页乡域 + 沿路细节 + 素材掉落** · 原生 Canvas 2D + TypeScript + Vite
+> 版本 **v1.7.0 · 守住这一页**，当前规则见 §12 和 README · 原生 Canvas 2D + TypeScript + Vite
 > 逻辑坐标 **480×270（取景框）**；每页画布 **96×96 格（1536×1536 细像素）**，整个世界是画册摊开的 **4×4 页 = 384×384 格（6144×6144 细像素）**，**1 格 = 8m**（约 3.07km 见方）。高清渲染：canvas backing = CSS 显示尺寸 × devicePixelRatio（上限 6×/2880×1620），`ctx.setTransform(scale,…)` 后玩法/UI 仍用 480×270 逻辑坐标，文字在物理像素原生抗锯齿。
 > v1.3 地图：`MAP_TILES=384`、`PLACES` 坐标表集中管理；晨星镇/农田/月影湖/东部森林/腐朽地牢/西北遗迹/传送门/森林营地按真实米制拉开；存档升级到 v3（v1/v2 旧坐标落到新晨星广场）。
 > v1.4 地图细节：`src/pois.ts` 15 处沿路发现点（宝箱 / 野营地 / 钓鱼点 / 断碑 / 迷路旅人）+ 4 只精英怪；小地图 24×24 探索雾格、11 区域首次踏足横幅、发现点进度；已落墨墨锚面板第 4 行定点传送（回镇 / 其他据点）；存档 v4 增加 `discoveries / explored / seenRegions`（旧档自动补空）。详见 `docs/design/map-details-v1.4.md`。
@@ -318,3 +318,12 @@ node .verify/touch-check.mjs  # 触屏 844×390 布局/技能键自检
 ### 11.6 豆包美术
 - 新增动作表生成：`characters.json` 的 `actionPromptTemplate` 与 `hero.actions` / `hero-civil.actions`；`generate.mjs --asset actions`；`build.mjs` 的 `buildActionSheet` 输出 `public/assets/ai/sprites/{hero,hero-civil}-actions.png`（4×4，288×384，72×96/帧，≤32 色；行=down/up/left/right，列=combo1/combo2/combo3/jump_slash）。
 - 运行时 `src/assets.ts` 加载两张动作表（缺失回退 16 列行走表），`drawHeroSprite` 按连段段数/跳斩选择列；`src/asset-meta.json` 增加 `actionSheet` 布局；`scripts/ai-art/manifest.json` 记录 actions 文件与提示词。基础瓦片继续使用既有豆包 env 管线 tileset（草地/土路/石板/水面/石墙材质等 24 格 + 建筑墙体部件）。
+
+## 12. v1.7.0 守住这一页
+
+沿用 0–10 主线。新增格伦与月影池塘的支线，熔炉支持可取消预览，交易按确认时的持有量重新校验。武器等级、分支和夜潮随当前槽位保存。四向地形过渡与场景投影在世界坐标计算，表现不得改变可通行区域。
+
+
+- 报价、成本和操作见 README 的「守住这一页」。按普通怪原掉率和素材卖价计算，史莱姆期望收入 5.84 金，哥布林 8.24 金，守卫另保底一份素材。保留这一掉率，压低每两小时被动金币至 2 / 3，主动守夜仍给 5 / 8。首次落墨技能点在失守后不重发。
+- v6 存档保留原键和 3 槽。新增 `levels`（铁剑、双刃各 0–2）和 `side`。状态依次为 idle、shore、hunt、forge，再二选一进入 light 或 stone，守住新一轮池岸夜潮后分别进入 lit 或 engraved。失守不重置选择。v1–v5 迁移不追溯发奖。
+- 触屏、键鼠共用熔炉与墨锚的绘制/点击坐标。低画质减少动态点缀，保留水岸、遮挡、局部光和剧情地标。

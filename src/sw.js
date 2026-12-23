@@ -18,15 +18,17 @@ async function precacheAll() {
     while (queue.length > 0) {
       const rel = queue.shift();
       const url = resolve(rel);
-      try {
-        const response = await fetch(new Request(url, { cache: "reload" }));
-        if (response.ok) await cache.put(url, response);
-      } catch (error) {
-        console.warn("[sw] precache skipped", rel, error);
-      }
+      const response = await fetch(new Request(url, { cache: "reload" }));
+      if (!response.ok) throw new Error(`precache ${rel}: HTTP ${response.status}`);
+      await cache.put(url, response);
     }
   };
-  await Promise.all(Array.from({ length: 4 }, () => worker()));
+  const results = await Promise.allSettled(Array.from({ length: 4 }, () => worker()));
+  const failure = results.find((r) => r.status === "rejected");
+  if (failure) {
+    await caches.delete(SHELL_CACHE);
+    throw failure.reason;
+  }
 }
 
 self.addEventListener("install", (event) => {
@@ -57,29 +59,20 @@ self.addEventListener("activate", (event) => {
 
 async function handleNavigate(request) {
   const shell = await caches.open(SHELL_CACHE);
-  try {
-    const response = await fetch(request);
-    if (response.ok) shell.put(resolve("./index.html"), response.clone()).catch(() => {});
-    return response;
-  } catch (error) {
-    // 忽略 Vary：GitHub Pages 会给静态文件加 Vary: Accept-Encoding，匹配不上会离线白屏。
-    const cached =
-      (await shell.match(resolve("./"), { ignoreVary: true })) ||
-      (await shell.match(resolve("./index.html"), { ignoreVary: true }));
-    if (cached) return cached;
-    throw error;
-  }
+  // HTML 与散列脚本始终来自同一轮完整安装。浏览器独立检查 sw.js 更新。
+  return (await shell.match(resolve("./index.html"), { ignoreVary: true })) ||
+    (await shell.match(resolve("./"), { ignoreVary: true })) || fetch(request);
 }
 
 async function handleAsset(request) {
   const shell = await caches.open(SHELL_CACHE);
   const cached = await shell.match(request, { ignoreVary: true });
   if (cached) return cached;
+  const runtime = await caches.open(RUNTIME_CACHE);
+  const hit = await runtime.match(request);
+  if (hit) return hit;
   const response = await fetch(request);
-  if (response.ok) {
-    const runtime = await caches.open(RUNTIME_CACHE);
-    runtime.put(request, response.clone()).catch(() => {});
-  }
+  if (response.ok) await runtime.put(request, response.clone()).catch(() => {});
   return response;
 }
 

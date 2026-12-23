@@ -190,8 +190,8 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
     );
     drawText(ctx, `墨 ×${view.ink}`, rowX + rowW - 4, py + 55, 10, '#d6d0ff', 'right', 700, false);
   }
-  // 选项行（最多 4 行：v1.4 起第 4 行为墨锚传送）
-  view.rows.slice(0, 4).forEach((row, i) => {
+  // 传送子页复用相同热区
+  view.rows.forEach((row, i) => {
     const ry = rowY0 + i * rowStep;
     drawInnerBox(ctx, rowX, ry, rowW, rowH, row.disabled ? 0.32 : 0.72);
     if (!row.disabled) {
@@ -203,7 +203,7 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
     drawText(ctx, row.label, rowX + (view.touch ? 18 : 30), ry + 6, 11, row.disabled ? COLOR.textDim : '#fff6d8', 'left', 700);
     drawText(ctx, row.cost, rowX + rowW - 8, ry + 7, 10, row.disabled ? 'rgba(170,180,210,0.9)' : COLOR.gold, 'right', 700);
   });
-  const msg = view.msg || (view.touch ? `点击选项 · 点面板外离开 · 挥剑=${view.captured ? '加固/落墨' : '落墨'} · 火球=修补` : '按 1–4 选择 · Esc / E 离开');
+  const msg = view.msg || (view.touch ? `点击选项 · 点面板外离开` : '按对应数字选择 · Esc / E 离开');
   wrapText(ctx, msg, pw - 20, 10, 600)
     .slice(0, 2)
     .forEach((line, i) => drawText(ctx, line, W / 2, py + ph - 24 + i * 11, 10, view.msg ? '#fff2b0' : COLOR.textDim, 'center', 600, false));
@@ -350,7 +350,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
   drawText(ctx, '第一页已收笔——镇子已定稿，不再一遍遍回到开头。', W / 2, 172, 10, '#f0ecfa', 'center', 600, false);
   drawText(ctx, '可以合上这一页；也可以再翻开它、留在画里，把这页继续养着。星界传送门亮起：', W / 2, 184, 10, '#f0ecfa', 'center', 600, false);
   drawText(ctx, 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED', W / 2, 196, 10, COLOR.cyan, 'center', 700);
-  drawText(ctx, '《像素尽头》v1.2 · 豆包 Seedream 5.0 Flash 美术 · Canvas 2D / WebAudio', W / 2, 210, 10, '#c6cde6', 'center', 500, false);
+  drawText(ctx, '《像素尽头》v1.7.0 · 豆包 Seedream 5.0 Flash 美术 · Canvas 2D / WebAudio', W / 2, 210, 10, '#c6cde6', 'center', 500, false);
 
   // 按钮（「继续留在画里」= 再翻开这页、继续养着它 → 后日谈）
   const labels = ['再翻开这页（留下）', '合上这页（返回）'];

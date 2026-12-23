@@ -220,3 +220,7 @@
 - 生成/后处理命令：`pnpm ai-modern:generate`（仅 keyart；额度耗尽会报错停止、不自动走付费 CodeBuddy）→ `pnpm ai-modern:build`；`node scripts/ai-art/generate.mjs --only hero-civil --asset walk|faces` → `pnpm ai-art:build -- --only hero-civil`。额度记录：2026-12-21 23:58 CST 仍提示当日免费额度用完；00:00 后恢复，keyart + hero-civil 两套表均成功生成，**未使用 CodeBuddy 兜底**。
 - 运行时：`src/assets.ts` 加载 `modern.{keyart,phone,canvas,window}`（缺失→程序化出租屋回退）、`heroCivil`（`ai/sprites/hero-civil.png`，缺失回退 `hero.png`）与 `portraits-hd/hero-civil.png`；`src/game.ts` 在 `equipment.cloak=true`（已买旧冒险装）前让地图小人、对话头像（索引 16）、行囊角色立绘都使用现代装，换装后切回 `hero.png`/`portraits-hd/hero.png`/`hero-fullbody.png`，并在装备页/背包记录「现代冲锋衣（已换下）」。
 - v1.2 新增/更新脚本：`scripts/ai-art/modern.json`、`modern-generate.mjs`、`modern-build.mjs`、`modern-manifest.json`；`characters.json` 新增 `hero-civil`；`manifest.json` 含 hero-civil 条目。
+
+## v1.7.0 守住这一页
+
+复用现有已记录的高清 tileset、角色、建筑和道具。岸线、草簇、路缘、投影、火光、引路灯和刻名碑均为本项目在 Canvas 2D 中用代码原创绘制，世界坐标对齐，近邻采样。无新增外部素材、模型调用或生成脚本。
