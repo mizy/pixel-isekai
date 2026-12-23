@@ -4,11 +4,19 @@ import { EXPLORE_GRID, PLACES } from './places';
 import { POI_BY_ID, type PoiSave } from './pois';
 import { STABILITY_MAX, STRONGHOLDS, TIDE_DURATION, type StrongholdId } from './strongholds';
 
+import type { OutfitId } from './outfits';
+import { DEFAULT_OUTFIT_ID, isOutfitId } from './outfits';
+import type { ActiveSkillId } from './skills';
+import { DEFAULT_SKILL_SLOTS, isActiveSkillId } from './skills';
+import type { WeaponId } from './weapons';
+import { DEFAULT_WEAPON_ID, isWeaponId } from './weapons';
+
 /**
+ * v5（2026-12-23）：武器/时装/技能槽（equipment.weapon/outfit、ownedWeapons、skillSlots、新技能等级）。
  * v4（2026-12-22）：沿路发现点 / 探索雾格 / 首次踏足区域；v3 旧档缺省为空，不影响进度。
  * v3（2026-12-22）：真实比例 4×4 页世界（384×384 格）；v1/v2 旧档自动迁移，旧坐标落到新晨星广场。
  */
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 export const SLOT_COUNT = 3;
 const KEY_PREFIX = 'pixel-isekai-save-slot-';
 
@@ -18,6 +26,11 @@ export interface SkillRanks {
   ward: number;
   step: number;
   rewrite: number;
+  /** v1.6 新增主动技能等级（旧档缺省 0） */
+  jumpSlash: number;
+  starlight: number;
+  gust: number;
+  crescent: number;
 }
 
 export interface StrongholdSave {
@@ -75,7 +88,21 @@ export interface SaveData {
   player: { x: number; y: number; dir: string; level: number; exp: number; hp: number; mp: number };
   skillPoints: number;
   skills: SkillRanks;
-  equipment: { sword: boolean; cloak: boolean; amulet: boolean; boots: boolean; crown: boolean };
+  equipment: {
+    sword: boolean;
+    cloak: boolean;
+    amulet: boolean;
+    boots: boolean;
+    crown: boolean;
+    /** v1.6：当前装备的武器 id（'' = 未持武器） */
+    weapon: WeaponId | '';
+    /** v1.6：当前穿着的时装 id（外观与地图小人/头像/立绘一致） */
+    outfit: OutfitId;
+  };
+  /** v1.6：已拥有的武器 id 列表 */
+  ownedWeapons: WeaponId[];
+  /** v1.6：3 个主动技能槽（默认火球 / 像素改写 / 跳斩） */
+  skillSlots: ActiveSkillId[];
   items: { herb: number; potion: number; gel: number; ear: number; coin: number; ink: number; scroll: number; crown: number };
   quest: { stage: number; kills: number; herbsPicked: number; totalKills: number; edgeTouched: number; portalUsed: boolean };
   strongholds: Record<StrongholdId, StrongholdSave>;
@@ -127,9 +154,11 @@ export function defaultSave(slot = 0): SaveData {
     hours: 20,
     player: { x: PLACES.spawn.tx * TILE + 8, y: PLACES.spawn.tz * TILE + 8, dir: 'down', level: 1, exp: 0, hp: 60, mp: 30 },
     skillPoints: 0,
-    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0 },
+    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0 },
     // 新档：只有现代冲锋衣；无剑、无防具加成、无金币、无药水
-    equipment: { sword: false, cloak: false, amulet: false, boots: false, crown: false },
+    equipment: { sword: false, cloak: false, amulet: false, boots: false, crown: false, weapon: '', outfit: DEFAULT_OUTFIT_ID },
+    ownedWeapons: [],
+    skillSlots: [...DEFAULT_SKILL_SLOTS],
     items: { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 },
     quest: { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false },
     strongholds: defaultStrongholds(),
@@ -221,19 +250,54 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     ward: int(sk.ward, 0, 0, 3),
     step: int(sk.step, 0, 0, 3),
     rewrite: int(sk.rewrite, 0, 0, 3),
+    jumpSlash: int(sk.jumpSlash, 0, 0, 3),
+    starlight: int(sk.starlight, 0, 0, 3),
+    gust: int(sk.gust, 0, 0, 3),
+    crescent: int(sk.crescent, 0, 0, 3),
   };
   const eq = rec(raw.equipment);
   const f0 = rec(raw.flags);
   // v1 旧档默认四件套为 true（旧版开局自带）；v2 新档默认只有现代冲锋衣
   const equippedSword = bool(eq.sword, fromV1);
   const equippedCloak = bool(eq.cloak, fromV1);
+  // v1.6：武器 / 时装 / 技能槽（v1–v4 旧档按已有装备推导，不丢进度）
+  const rawWeapons = Array.isArray(raw.ownedWeapons) ? raw.ownedWeapons : [];
+  const ownedWeapons: WeaponId[] = [];
+  for (const w of rawWeapons) if (isWeaponId(w) && !ownedWeapons.includes(w)) ownedWeapons.push(w);
+  if (equippedSword && !ownedWeapons.includes(DEFAULT_WEAPON_ID)) ownedWeapons.unshift(DEFAULT_WEAPON_ID);
+  const rawWeapon = eq.weapon;
+  let weapon: WeaponId | '' = isWeaponId(rawWeapon) && ownedWeapons.includes(rawWeapon) ? rawWeapon : '';
+  if (!weapon && isWeaponId(rawWeapon) && !ownedWeapons.includes(rawWeapon)) {
+    // 手改/异常存档：保留已声明武器并补进持有表
+    ownedWeapons.push(rawWeapon);
+    weapon = rawWeapon;
+  }
+  if (!weapon && equippedSword && ownedWeapons.includes(DEFAULT_WEAPON_ID)) weapon = DEFAULT_WEAPON_ID;
+  const ownsAdventurer = equippedCloak || bool(f0.outfitBought, false);
+  const rawOutfit = eq.outfit;
+  let outfit: OutfitId = isOutfitId(rawOutfit) ? rawOutfit : ownsAdventurer ? 'adventurer' : DEFAULT_OUTFIT_ID;
+  if (outfit === 'starlight') outfit = DEFAULT_OUTFIT_ID;
+  if (outfit === 'adventurer' && !ownsAdventurer) outfit = DEFAULT_OUTFIT_ID;
   d.equipment = {
-    sword: equippedSword,
-    cloak: equippedCloak,
+    sword: equippedSword || ownedWeapons.length > 0,
+    cloak: ownsAdventurer,
     amulet: bool(eq.amulet, fromV1),
     boots: bool(eq.boots, fromV1),
     crown: bool(eq.crown, false),
+    weapon,
+    outfit,
   };
+  d.ownedWeapons = ownedWeapons;
+  const rawSlots = Array.isArray(raw.skillSlots) ? raw.skillSlots : [];
+  const slots: ActiveSkillId[] = [];
+  for (const s of rawSlots) {
+    if (isActiveSkillId(s) && slots.length < 3) slots.push(s);
+  }
+  for (const s of DEFAULT_SKILL_SLOTS) {
+    if (slots.length >= 3) break;
+    slots.push(s);
+  }
+  d.skillSlots = slots;
   const it = rec(raw.items);
   d.items = {
     herb: int(it.herb, 0, 0, 9999),

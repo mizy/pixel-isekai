@@ -15,7 +15,18 @@ export type SfxName =
   | 'reset'
   | 'trade'
   | 'quest'
-  | 'scroll';
+  | 'scroll'
+  // v1.6 战斗手感：三段斩击 / 重击 / 暴击 / 跳斩 / 落地 / 护盾 / 疾冲 / 锁定
+  | 'swing1'
+  | 'swing2'
+  | 'swing3'
+  | 'heavy'
+  | 'crit'
+  | 'jump'
+  | 'land'
+  | 'shield'
+  | 'dash'
+  | 'lock';
 
 const STORE_KEY = 'pixel-isekai-audio';
 
@@ -230,6 +241,47 @@ export class AudioEngine {
         break;
       case 'reset':
         this.tone('triangle', 220, 0.35, 0.1, t, undefined, 660);
+        break;
+      case 'swing1':
+        this.hiss(0.1, 0.16, 'bandpass', 1800, 600, t);
+        this.tone('triangle', 620, 0.06, 0.045, t, undefined, 300);
+        break;
+      case 'swing2':
+        this.hiss(0.11, 0.19, 'bandpass', 2300, 700, t);
+        this.tone('triangle', 760, 0.07, 0.05, t, undefined, 360);
+        break;
+      case 'swing3':
+        this.hiss(0.2, 0.26, 'bandpass', 1600, 260, t);
+        this.tone('sawtooth', 340, 0.16, 0.07, t, undefined, 120);
+        break;
+      case 'heavy':
+        this.tone('square', 150, 0.14, 0.2, t, undefined, 55);
+        this.hiss(0.12, 0.2, 'lowpass', 1100, 180, t);
+        break;
+      case 'crit':
+        this.tone('square', 1040, 0.06, 0.09, t);
+        this.tone('square', 1560, 0.1, 0.07, t + 0.05);
+        this.hiss(0.08, 0.12, 'highpass', 2600, 4200, t);
+        break;
+      case 'jump':
+        this.tone('triangle', 300, 0.16, 0.09, t, undefined, 760);
+        this.hiss(0.14, 0.1, 'highpass', 900, 2200, t);
+        break;
+      case 'land':
+        this.tone('square', 120, 0.16, 0.18, t, undefined, 48);
+        this.hiss(0.18, 0.2, 'lowpass', 1200, 160, t);
+        break;
+      case 'shield':
+        this.tone('sine', 520, 0.18, 0.09, t, undefined, 1040);
+        this.tone('triangle', 780, 0.24, 0.07, t + 0.04, undefined, 1560);
+        break;
+      case 'dash':
+        this.hiss(0.16, 0.16, 'bandpass', 900, 3200, t);
+        this.tone('triangle', 880, 0.12, 0.05, t, undefined, 220);
+        break;
+      case 'lock':
+        this.tone('sine', 1320, 0.04, 0.035, t);
+        this.tone('sine', 1760, 0.05, 0.03, t + 0.04);
         break;
     }
   }

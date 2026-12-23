@@ -95,8 +95,11 @@ function generateOne(char, asset) {
     return;
   }
   const bg = config.backgrounds[char.bg];
-  const template = asset === 'walk' ? config.walkPromptTemplate : config.facePromptTemplate;
-  const prompt = fillPrompt(template, char.description, bg) + (assetCfg.promptExtra ? ` ${assetCfg.promptExtra}` : '');
+  const template =
+    asset === 'walk' ? config.walkPromptTemplate : asset === 'actions' ? config.actionPromptTemplate : config.facePromptTemplate;
+  if (!template) throw new Error(`missing prompt template for asset ${asset}`);
+  const prompt =
+    fillPrompt(template, assetCfg.description ?? char.description, bg) + (assetCfg.promptExtra ? ` ${assetCfg.promptExtra}` : '');
   const key = `${char.id}-${asset}`;
   const outDir = path.join(RUNS_DIR, key);
   fs.mkdirSync(outDir, { recursive: true });
@@ -350,7 +353,7 @@ if (style === 'anime') {
   process.exitCode = await runAnime();
 } else {
   const chars = config.characters.filter((c) => !only || only.includes(c.id));
-  const assets = assetOnly ? [assetOnly] : ['walk', 'faces'];
+  const assets = assetOnly ? [assetOnly] : ['walk', 'faces', 'actions'];
   console.log(`generating serially: ${chars.map((c) => c.id).join(',')} × [${assets.join(', ')}]`);
   for (const char of chars) {
     for (const asset of assets) {

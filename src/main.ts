@@ -5,7 +5,7 @@ import { loadAssets } from './assets';
 import { H, W } from './config';
 import { Game } from './game';
 import { Input } from './input';
-import { mountTouchControls, type TouchButtonId } from './touch';
+import { mountTouchControls, type TouchButtonId, type TouchControlHandle } from './touch';
 
 const app = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
@@ -72,10 +72,11 @@ window.addEventListener('orientationchange', () => window.setTimeout(fitCanvas, 
 fitCanvas();
 
 const heldTouchKeys = new Map<TouchButtonId, string[]>();
+let touchControls: TouchControlHandle | null = null;
 if (isTouchDevice) {
   document.body.classList.add('touch');
   document.addEventListener('contextmenu', (ev) => ev.preventDefault());
-  const controls = mountTouchControls({
+  touchControls = mountTouchControls({
     onDown: (id) => {
       const keys = game?.touchKeys(id) ?? [];
       heldTouchKeys.set(id, keys);
@@ -87,7 +88,7 @@ if (isTouchDevice) {
     },
     onAxis: (x, y) => input.setAxis(x, y),
   });
-  document.body.appendChild(controls);
+  document.body.appendChild(touchControls.root);
 }
 
 let last = performance.now();
@@ -115,9 +116,21 @@ function frame(now: number): void {
     steps++;
   }
   if (steps >= 5) acc = 0;
+  if (touchControls) touchControls.update(game.touchHudState());
   game.render();
   requestAnimationFrame(frame);
 }
+
+function registerServiceWorker(): void {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+      .catch((error) => console.warn("[pwa] service worker registration failed", error));
+  });
+}
+
+registerServiceWorker();
 
 loadAssets()
   .then((assets) => {

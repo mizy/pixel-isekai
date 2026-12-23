@@ -1,10 +1,30 @@
 // 游戏核心：状态机、玩家、NPC、魔物、任务、据点/夜潮、地牢、序章、终章、存档、对话、交易与渲染调度
-import { drawEntitySprite, drawMonsterSprite, heroSpriteImage, type Assets } from './assets';
+import {
+  drawActionFrame,
+  drawEntitySprite,
+  drawMonsterSprite,
+  heroActionImage,
+  heroFullbodyImage,
+  heroSpriteImage,
+  type Assets,
+} from './assets';
 import { AudioEngine } from './audio';
-import { COLOR, DIR_VEC, H, TILE, W, WORLD } from './config';
+import { COLOR, DIR_ROW, DIR_VEC, H, TILE, W, WORLD } from './config';
 import { createDungeon, type DungeonData } from './dungeon';
 import type { Input } from './input';
+import { DEFAULT_OUTFIT_ID, OUTFIT_BY_ID, isOutfitId, type OutfitId } from './outfits';
 import { drawModernInset, PrologueScene, SKIP_RECT } from './prologue';
+import {
+  ACTIVE_SKILL_BY_ID,
+  ACTIVE_SKILL_RANK_KEY,
+  ACTIVE_SKILLS,
+  DEFAULT_SKILL_SLOTS,
+  SKILL_SLOT_KEYS,
+  SKILL_SLOT_LABELS,
+  type ActiveSkillId,
+} from './skills';
+import { DEFAULT_WEAPON_ID, WEAPON_BY_ID, WEAPONS, isWeaponId, type WeaponDef, type WeaponId } from './weapons';
+import type { TouchButtonId, TouchHudState, TouchSkillState } from './touch';
 import {
   capturedCount,
   defaultSave,
@@ -38,7 +58,6 @@ import {
   type StrongholdDef,
   type StrongholdId,
 } from './strongholds';
-import type { TouchButtonId } from './touch';
 import type {
   BossMove,
   DialogueLine,
@@ -112,7 +131,6 @@ interface DungeonState {
 // v1.2：新档 60 HP / 0 金币 / 现代冲锋衣；学徒短剑 +2 攻（12 金币，格伦）；旧冒险装 +10 HP（8 金币，莉莉）
 const BASE_HP = 60;
 const SWORD_BASE_DMG = 4;
-const SWORD_EQUIP_BONUS = 2;
 const CLOAK_HP_BONUS = 10;
 const AMULET_MP_REGEN = 0.4;
 const BASE_MP_REGEN = 1.6;
@@ -123,7 +141,6 @@ const OUTFIT_PRICE = 8;
 const SELL_PRICES = { gel: 4, ear: 6, herb: 5 } as const;
 // 觉醒与技能
 const SKILL_MAX_RANK = 3;
-const REWRITE_MP_COST = 6;
 const REWRITE_CD = 6;
 const TIDE_WAVE_HP = 20;
 /** 主线阶段（v1.2 · 11 阶段）：与 save.ts 的 STAGE_LABELS 一一对应 */
@@ -145,9 +162,68 @@ const REGION_NAMES = ['晨星镇', '农田', '药草园', '月影池塘', '西�
 const MAX_STAGE = 10;
 const RECAPTURE_STAGE = ST.ANCHORS;
 const NEXT_CANVAS_LINE = 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED';
-// 技能索引
-export type SkillKey = 'slash' | 'fire' | 'ward' | 'step' | 'rewrite';
-const SKILL_KEYS: SkillKey[] = ['slash', 'fire', 'ward', 'step', 'rewrite'];
+// 技能索引（v1.6：基础斩击 + 6 个主动技能 + 2 个被动）
+export type SkillKey = 'slash' | 'fire' | 'ward' | 'step' | 'rewrite' | 'jumpSlash' | 'starlight' | 'gust' | 'crescent';
+const SKILL_KEYS: SkillKey[] = ['slash', 'fire', 'rewrite', 'jumpSlash', 'starlight', 'gust', 'crescent', 'ward', 'step'];
+
+/** 3 段普攻基础参数（会被武器 speed / comboScale / reach / knockback 修正） */
+const COMBO_BASE = [
+  { dur: 0.34, hitAt: 0.1, reach: 1.0, dmg: 1.0, kb: 5, heavy: false, dot: 0.05, sweep: 1.9, lunge: 4 },
+  { dur: 0.36, hitAt: 0.11, reach: 1.06, dmg: 1.15, kb: 6, heavy: false, dot: -0.15, sweep: 2.5, lunge: 6 },
+  { dur: 0.52, hitAt: 0.17, reach: 1.24, dmg: 1.7, kb: 15, heavy: true, dot: -0.5, sweep: 3.6, lunge: 10 },
+] as const;
+/** 连段窗口（秒）：上一段收招后仍可继续下一段 */
+const COMBO_WINDOW = 0.62;
+/** 普攻命中后可提前接下一段/技能的取消宽限（秒） */
+const COMBO_CANCEL_GRACE = 0.06;
+/** 自动锁定参数 */
+const LOCK_RANGE = 158;
+const LOCK_CANCEL_RANGE = 238;
+const LOCK_HOLD = 1.25;
+const LOCK_SWITCH_WEIGHT = 26;
+
+interface SlashArcFx {
+  x: number;
+  y: number;
+  angle: number;
+  radius: number;
+  sweep: number;
+  color: string;
+  accent: string;
+  t: number;
+  maxT: number;
+  kind: 'arc' | 'ring' | 'burst';
+}
+
+interface PendingSkill {
+  id: ActiveSkillId;
+  t: number;
+  windup: number;
+  recover: number;
+  target: Monster | null;
+}
+
+interface JumpState {
+  t: number;
+  total: number;
+  sx: number;
+  sy: number;
+  tx: number;
+  ty: number;
+  dmg: number;
+  radius: number;
+  color: string;
+  accent: string;
+}
+
+interface DashState {
+  t: number;
+  vx: number;
+  vy: number;
+  dmg: number;
+  color: string;
+  hit: Set<Monster>;
+}
 
 interface Landmark {
   name: string;
@@ -180,6 +256,21 @@ interface PlayerState {
   /** 像素改写冷却与屏障剩余时间 */
   rewriteCd: number;
   barrierT: number;
+  /** v1.6：3 段连击状态 */
+  attackStage: number;
+  attackHitDone: boolean;
+  attackDur: number;
+  attackHitAt: number;
+  attackElapsed: number;
+  comboNext: number;
+  comboT: number;
+  /** v1.6：每个主动技能独立冷却 */
+  skillCd: Record<ActiveSkillId, number>;
+  /** v1.6：星辉护体护盾剩余时间与可挡次数 */
+  starlightT: number;
+  starlightCharges: number;
+  /** v1.6：技能后摇剩余 */
+  recoverT: number;
 }
 
 function mulberry32(seed: number): () => number {
@@ -255,15 +346,37 @@ export class Game {
   /** 底部按键条剩余可见时间（秒）；任何操作键都会刷新 */
   hintBarT = 10;
   private jBuffered = false;
-  private kBuffered = false;
+  /** v1.6：战斗手感与自动锁定 */
+  private hitstopT = 0;
+  private shakeT = 0;
+  private shakeMag = 0;
+  private lockTarget: Monster | null = null;
+  private lockT = 0;
+  private pendingSkill: PendingSkill | null = null;
+  private jump: JumpState | null = null;
+  private dash: DashState | null = null;
+  private arcFx: SlashArcFx[] = [];
+  /** 调试/验收：累计连段命中次数 */
+  comboHits = 0;
 
   cam = { x: 0, y: 0 };
-  private swingPending = false;
   private rng = mulberry32(99173);
 
   items = { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 };
-  /** 装备/着装（真实加成）：sword 学徒短剑；cloak 旧冒险装（false = 还穿着现代冲锋衣） */
-  equipment = { sword: false, cloak: false, amulet: false, boots: false, crown: false };
+  /** 装备/着装（真实加成）：sword/cloak 旧字段保留；weapon/outfit 决定普攻表现与外观（v1.6） */
+  equipment: {
+    sword: boolean;
+    cloak: boolean;
+    amulet: boolean;
+    boots: boolean;
+    crown: boolean;
+    weapon: WeaponId | '';
+    outfit: OutfitId;
+  } = { sword: false, cloak: false, amulet: false, boots: false, crown: false, weapon: '', outfit: DEFAULT_OUTFIT_ID };
+  /** v1.6：已拥有的武器（学徒短剑/铁剑/疾风双刃） */
+  ownedWeapons: WeaponId[] = [];
+  /** v1.6：3 个主动技能槽（键位 K / L / U） */
+  skillSlots: ActiveSkillId[] = [...DEFAULT_SKILL_SLOTS];
   quest = { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
 
   // ---------- 第一幕 / 存档 ----------
@@ -280,7 +393,17 @@ export class Game {
   private importInput: HTMLInputElement | null = null;
 
   // ---------- 第三幕：觉醒 / 据点 / 夜潮 ----------
-  skills: Record<SkillKey, number> = { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0 };
+  skills: Record<SkillKey, number> = {
+    slash: 0,
+    fire: 0,
+    ward: 0,
+    step: 0,
+    rewrite: 0,
+    jumpSlash: 0,
+    starlight: 0,
+    gust: 0,
+    crescent: 0,
+  };
   skillPoints = 0;
   skillSel = 0;
   panelMsg: string | null = null;
@@ -336,14 +459,32 @@ export class Game {
     this.resetRun();
   }
 
-  /** 是否已换下现代冲锋衣（穿上旧冒险装） */
-  private adventurerOutfit(): boolean {
+  /** 是否已购置旧冒险装（拥有 +10 HP 的旧装备加成；与当前穿哪套时装无关） */
+  private hasAdventurerOutfit(): boolean {
     return this.equipment.cloak || this.flags.outfitBought;
   }
 
-  /** 主角当前行走表：现代冲锋衣（hero-civil）或冒险装（hero） */
+  /** 当前时装 id（地图小人 / 头像 / 立绘 / 装备页统一读取） */
+  private currentOutfit(): OutfitId {
+    const id = this.equipment.outfit;
+    if (id === 'adventurer' && !this.hasAdventurerOutfit()) return DEFAULT_OUTFIT_ID;
+    if (id === 'starlight') return DEFAULT_OUTFIT_ID;
+    return isOutfitId(id) ? id : DEFAULT_OUTFIT_ID;
+  }
+
+  /** 主角当前行走表：按 outfit 表切换（现代冲锋衣 hero-civil / 冒险装 hero） */
   private heroSheet(): HTMLImageElement {
-    return heroSpriteImage(this.assets, this.adventurerOutfit());
+    return heroSpriteImage(this.assets, this.currentOutfit());
+  }
+
+  /** 当前装备的武器定义（未持武器时返回 null） */
+  private weaponDef(): WeaponDef | null {
+    const id = this.equipment.weapon;
+    return id && isWeaponId(id) ? WEAPON_BY_ID[id] : null;
+  }
+
+  private skillRank(id: ActiveSkillId): number {
+    return this.skills[ACTIVE_SKILL_RANK_KEY[id]] ?? 0;
   }
 
   private mpRegenRate(): number {
@@ -351,7 +492,7 @@ export class Game {
   }
 
   private maxHpAt(level: number): number {
-    return BASE_HP + (this.equipment.cloak ? CLOAK_HP_BONUS : 0) + Math.max(0, level - 1) * 15;
+    return BASE_HP + (this.hasAdventurerOutfit() ? CLOAK_HP_BONUS : 0) + Math.max(0, level - 1) * 15;
   }
 
   private makePlayer(): PlayerState {
@@ -379,6 +520,17 @@ export class Game {
       castCd: 0,
       rewriteCd: 0,
       barrierT: 0,
+      attackStage: 0,
+      attackHitDone: true,
+      attackDur: 0,
+      attackHitAt: 0,
+      attackElapsed: 0,
+      comboNext: 0,
+      comboT: 0,
+      skillCd: { fire: 0, rewrite: 0, jump_slash: 0, starlight: 0, gust: 0, crescent: 0 },
+      starlightT: 0,
+      starlightCharges: 0,
+      recoverT: 0,
     };
   }
 
@@ -412,8 +564,20 @@ export class Game {
 
   resetRun(): void {
     this.rng = mulberry32(99173);
-    this.equipment = { sword: false, cloak: false, amulet: false, boots: false, crown: false };
+    this.equipment = { sword: false, cloak: false, amulet: false, boots: false, crown: false, weapon: '', outfit: DEFAULT_OUTFIT_ID };
+    this.ownedWeapons = [];
+    this.skillSlots = [...DEFAULT_SKILL_SLOTS];
     this.player = this.makePlayer();
+    this.hitstopT = 0;
+    this.shakeT = 0;
+    this.shakeMag = 0;
+    this.lockTarget = null;
+    this.lockT = 0;
+    this.pendingSkill = null;
+    this.jump = null;
+    this.dash = null;
+    this.arcFx = [];
+    this.comboHits = 0;
     this.hours = 20;
     this.day = 1;
     this.playTime = 0;
@@ -433,16 +597,14 @@ export class Game {
     this.bannerSub = '';
     this.hintBarT = 10;
     this.jBuffered = false;
-    this.kBuffered = false;
     this.glitchT = 0;
     this.deathT = 0;
-    this.swingReset();
     this.items = { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 };
     this.quest = { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
     this.prologueSeen = false;
     this.prologueMode = 'none';
     this.prologue = null;
-    this.skills = { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0 };
+    this.skills = { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0 };
     this.skillPoints = 0;
     this.skillSel = 0;
     this.panelMsg = null;
@@ -541,10 +703,6 @@ export class Game {
 
     this.cam.x = Math.max(0, Math.min(WORLD - W, this.player.x - W / 2));
     this.cam.y = Math.max(0, Math.min(WORLD - H, this.player.y - H / 2));
-  }
-
-  private swingReset(): void {
-    this.swingPending = false;
   }
 
   /** 在 (tx,tz) 附近找一个不被阻挡的落点（水/未加载格除外） */
@@ -1016,6 +1174,8 @@ export class Game {
       skillPoints: this.skillPoints,
       skills: { ...this.skills },
       equipment: { ...this.equipment, crown: this.equipment.crown || this.flags.bossDefeated },
+      ownedWeapons: [...this.ownedWeapons],
+      skillSlots: [...this.skillSlots],
       items: { ...this.items },
       quest: { ...this.quest },
       strongholds: JSON.parse(JSON.stringify(this.strongholds)) as Record<StrongholdId, StrongholdSave>,
@@ -1042,6 +1202,8 @@ export class Game {
     this.resetRun();
     this.activeSlot = data.slot;
     this.equipment = { ...data.equipment };
+    this.ownedWeapons = [...data.ownedWeapons];
+    this.skillSlots = [...data.skillSlots];
     this.flags = { ...data.flags };
     const p = this.player;
     p.level = data.player.level;
@@ -1200,10 +1362,11 @@ export class Game {
     return true;
   }
 
-  /** 触屏按键 → 当前界面下对应的逻辑按键（触屏模式下菜单/战斗/交易共用一套虚拟按键） */
+  /** 触屏按键 → 当前界面下对应的逻辑按键（v1.6：3 个技能键跟随当前技能槽 K/L/U） */
   touchKeys(id: TouchButtonId): string[] {
+    const skillKey = (i: 0 | 1 | 2): string => SKILL_SLOT_KEYS[i];
     if (this.mode === 'prologue') {
-      return id === 'attack' || id === 'cast' || id === 'interact' ? ['e'] : [];
+      return id === 'attack' || id === 'skill1' || id === 'skill2' || id === 'skill3' || id === 'interact' ? ['e'] : [];
     }
     if (this.mode === 'slots') {
       if (id === 'attack') return ['enter'];
@@ -1215,38 +1378,103 @@ export class Game {
       if (id === 'pause' || id === 'bag') return ['escape'];
       return [];
     }
+    if (this.mode === 'play' || this.mode === 'dead') {
+      switch (id) {
+        case 'attack':
+          return ['j'];
+        case 'skill1':
+          return [skillKey(0)];
+        case 'skill2':
+          return [skillKey(1)];
+        case 'skill3':
+          return [skillKey(2)];
+        case 'interact':
+          return ['e', 'enter'];
+        case 'potion':
+          return ['h'];
+        case 'bag':
+          return ['b'];
+        case 'pause':
+          return ['escape'];
+      }
+    }
     switch (id) {
       case 'attack':
-        if (this.mode === 'play') return ['j'];
         if (this.mode === 'shop') return ['1'];
-        if (this.mode === 'panel') return this.panelTab === 0 ? ['r'] : this.panelTab === 1 ? ['enter'] : [];
+        if (this.mode === 'panel') return this.panelTab === 0 ? ['r'] : ['enter'];
         if (this.mode === 'anchor') return ['1'];
         return ['enter'];
-      case 'cast':
-        if (this.mode === 'play') return ['k'];
+      case 'skill1':
         if (this.mode === 'shop') return ['2'];
         if (this.mode === 'panel') return ['q'];
         if (this.mode === 'anchor') return ['2'];
         return ['enter'];
+      case 'skill2':
+        if (this.mode === 'shop') return ['3'];
+        if (this.mode === 'panel') return ['e'];
+        if (this.mode === 'anchor') return ['4'];
+        return [];
+      case 'skill3':
+        if (this.mode === 'shop') return ['4'];
+        if (this.mode === 'panel') return ['1'];
+        return [];
       case 'interact':
         if (this.mode === 'shop' || this.mode === 'anchor') return ['escape'];
         if (this.mode === 'panel') return ['e'];
         return ['e', 'enter'];
       case 'potion':
-        if (this.mode === 'play') return ['h'];
         if (this.mode === 'shop') return ['3'];
         if (this.mode === 'anchor') return ['3'];
         return [];
-      case 'rewrite':
-        if (this.mode === 'play') return ['l'];
-        if (this.mode === 'shop') return ['4'];
-        return [];
       case 'bag':
-        if (this.mode === 'play' || this.mode === 'panel') return ['b'];
+        if (this.mode === 'panel') return ['b'];
         return ['escape'];
       case 'pause':
         return ['escape'];
     }
+    return [];
+  }
+
+  /** 主动技能冷却总时长（随技能等级缩短） */
+  skillCooldown(id: ActiveSkillId): number {
+    const def = ACTIVE_SKILL_BY_ID[id];
+    const rank = this.skillRank(id);
+    if (id === 'rewrite') return this.rewriteCdDur();
+    if (id === 'jump_slash') return Math.max(2.4, def.cooldown - rank * 0.5);
+    if (id === 'starlight') return Math.max(7, def.cooldown - rank * 1);
+    if (id === 'gust') return Math.max(1.8, def.cooldown - rank * 0.4);
+    if (id === 'crescent') return Math.max(3.2, def.cooldown - rank * 0.5);
+    return def.cooldown;
+  }
+
+  private skillCdOf(id: ActiveSkillId): number {
+    return this.player.skillCd[id] ?? 0;
+  }
+
+  /** 供 main.ts 刷新触屏按钮（技能名/图标/冷却/锁定态） */
+  touchHudState(): TouchHudState {
+    const skills = this.skillSlots.slice(0, 3).map((id) => {
+      const def = ACTIVE_SKILL_BY_ID[id];
+      const cd = this.skillCdOf(id);
+      const cdMax = this.skillCooldown(id);
+      const locked = !this.activeSkillUnlocked(id);
+      const st: TouchSkillState = {
+        label: def.short,
+        icon: def.icon,
+        cd,
+        cdMax,
+        locked,
+        ready: !locked && cd <= 0.01 && this.player.mp >= def.mp,
+      };
+      return st;
+    });
+    while (skills.length < 3) {
+      const def = ACTIVE_SKILL_BY_ID[this.skillSlots[skills.length] ?? 'fire'];
+      skills.push({ label: def.short, icon: def.icon, cd: 0, cdMax: 1, locked: true, ready: false });
+    }
+    const p = this.player;
+    const combo = p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1;
+    return { skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo };
   }
 
   // ---------- 主更新 ----------
@@ -1255,6 +1483,13 @@ export class Game {
     this.audio.updateMusic();
     const inRun = this.mode !== 'title' && this.mode !== 'slots' && this.mode !== 'prologue' && this.mode !== 'ending';
     if (inRun) this.playTime += dt;
+    // 命中顿帧：冻结战斗推进，但保留输入缓冲（不调用 endFrame，避免吞掉按键）
+    if (this.mode === 'play' && this.hitstopT > 0) {
+      this.hitstopT = Math.max(0, this.hitstopT - dt);
+      this.updateWorldAmbient(dt);
+      this.updateEffectsInMenus(dt);
+      return;
+    }
     switch (this.mode) {
       case 'title':
         this.updateTitle();
@@ -1345,11 +1580,34 @@ export class Game {
         }
       }
       if (this.panelTab === 1) {
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < SKILL_KEYS.length; i++) {
           const iy = A.cy + i * A.skillStep;
-          if (click.x >= A.cx && click.x <= A.cx + A.cw && click.y >= iy && click.y <= iy + A.skillH) {
+          if (click.x >= A.cx && click.x <= A.cx + A.skillListW && click.y >= iy && click.y <= iy + A.skillH) {
             this.skillSel = i;
-            this.tryUpgradeSkill(i);
+            this.audio.play('menu');
+            return;
+          }
+        }
+        for (let i = 0; i < 3; i++) {
+          const bx = A.detailX + i * A.slotBtnStep;
+          if (click.x >= bx && click.x <= bx + A.slotBtnW && click.y >= A.slotBtnY && click.y <= A.slotBtnY + A.slotBtnH) {
+            this.assignSkillSlot(this.skillSel, i);
+            return;
+          }
+        }
+        if (click.x >= A.detailX && click.x <= A.detailX + A.upgradeBtnW && click.y >= A.upgradeBtnY && click.y <= A.upgradeBtnY + A.upgradeBtnH) {
+          this.tryUpgradeSkill(this.skillSel);
+          return;
+        }
+      }
+      if (this.panelTab === 2) {
+        for (let i = 0; i < 5; i++) {
+          const iy = A.cy + i * 29;
+          if (click.x >= A.cx && click.x <= A.cx + A.cw && click.y >= iy && click.y <= iy + 27) {
+            this.skillSel = i;
+            if (i === 0) this.cycleWeapon();
+            else if (i === 1 || i === 4) this.cycleOutfit();
+            else this.audio.play('menu');
             return;
           }
         }
@@ -1366,22 +1624,31 @@ export class Game {
       this.audio.play('menu');
       return;
     }
-    if (this.pressed('1')) {
-      this.panelTab = 0;
-      this.audio.play('menu');
-    }
-    if (this.pressed('2')) {
-      this.panelTab = 1;
-      this.audio.play('menu');
-    }
-    if (this.pressed('3')) {
-      this.panelTab = 2;
-      this.audio.play('menu');
-    }
-    if (this.pressed('4')) {
-      this.panelTab = 3;
-      this.skillSel = 0;
-      this.audio.play('menu');
+    // 技能页：1/2/3 把选中技能装到槽位；其他页签 1–4 切页
+    if (this.panelTab === 1) {
+      for (let i = 0; i < 3; i++) {
+        if (this.pressed(String(i + 1))) this.assignSkillSlot(this.skillSel, i);
+      }
+    } else {
+      if (this.pressed('1')) {
+        this.panelTab = 0;
+        this.audio.play('menu');
+      }
+      if (this.pressed('2')) {
+        this.panelTab = 1;
+        this.skillSel = 0;
+        this.audio.play('menu');
+      }
+      if (this.pressed('3')) {
+        this.panelTab = 2;
+        this.skillSel = 0;
+        this.audio.play('menu');
+      }
+      if (this.pressed('4')) {
+        this.panelTab = 3;
+        this.skillSel = 0;
+        this.audio.play('menu');
+      }
     }
     if (this.pressed('q') || this.pressed('arrowleft')) {
       this.panelTab = ((this.panelTab + 3) % 4) as 0 | 1 | 2 | 3;
@@ -1394,15 +1661,24 @@ export class Game {
       this.audio.play('menu');
     }
     if (this.panelTab === 1) {
+      const n = SKILL_KEYS.length;
       if (this.pressed('w') || this.pressed('arrowup')) {
-        this.skillSel = (this.skillSel + 4) % 5;
+        this.skillSel = (this.skillSel + n - 1) % n;
         this.audio.play('menu');
       }
       if (this.pressed('s') || this.pressed('arrowdown')) {
-        this.skillSel = (this.skillSel + 1) % 5;
+        this.skillSel = (this.skillSel + 1) % n;
         this.audio.play('menu');
       }
       if (this.pressed('enter') || this.pressed('space')) this.tryUpgradeSkill(this.skillSel);
+    }
+    if (this.panelTab === 2) {
+      if (this.pressed('w') || this.pressed('arrowup')) this.skillSel = (this.skillSel + 4) % 5;
+      if (this.pressed('s') || this.pressed('arrowdown')) this.skillSel = (this.skillSel + 1) % 5;
+      if (this.pressed('enter') || this.pressed('space')) {
+        if (this.skillSel === 0) this.cycleWeapon();
+        else if (this.skillSel === 1 || this.skillSel === 4) this.cycleOutfit();
+      }
     }
     // 阅读旧卷轴（第三幕起：写着落墨与第 0 笔的线索）
     if (this.pressed('r') && this.panelTab === 0 && this.items.scroll > 0) this.openScrollReader();
@@ -1437,23 +1713,134 @@ export class Game {
     if (key === 'fire') return this.flags.fireLearned;
     if (key === 'ward') return this.player.level >= 2;
     if (key === 'rewrite') return this.flags.rewriteUnlocked;
+    if (key === 'jumpSlash') return this.equipment.sword;
+    if (key === 'starlight' || key === 'gust') return this.player.level >= 2;
+    if (key === 'crescent') return this.equipment.sword && this.player.level >= 2;
     return true;
+  }
+
+  /** 主动技能是否已解锁（按技能 id） */
+  private activeSkillUnlocked(id: ActiveSkillId): boolean {
+    return this.skillUnlocked(ACTIVE_SKILL_RANK_KEY[id]);
+  }
+
+  private skillNames(): Record<SkillKey, string> {
+    return {
+      slash: '基础斩击',
+      fire: '火球术',
+      rewrite: '像素改写',
+      jumpSlash: '跳斩',
+      starlight: '星辉护体',
+      gust: '疾风步',
+      crescent: '月牙斩',
+      ward: '星辉余韵（被动）',
+      step: '疾风步·轻身（被动）',
+    };
+  }
+
+  /** 把技能页当前选中的技能装到第 slotIndex 个槽位（重复则交换） */
+  assignSkillSlot(index: number, slotIndex: number): boolean {
+    const key = SKILL_KEYS[index];
+    if (!key || slotIndex < 0 || slotIndex > 2) return false;
+    this.skillSel = index;
+    const activeId = (Object.keys(ACTIVE_SKILL_RANK_KEY) as ActiveSkillId[]).find((id) => ACTIVE_SKILL_RANK_KEY[id] === key);
+    if (!activeId) {
+      this.setPanelMsg('基础斩击与被动技能固定在身上，不占主动技能槽');
+      this.audio.play('menu');
+      return false;
+    }
+    if (!this.skillUnlocked(key)) {
+      const def = ACTIVE_SKILL_BY_ID[activeId];
+      this.setPanelMsg(`「${def.name}」尚未解锁：${def.unlockHint}`);
+      this.audio.play('menu');
+      return false;
+    }
+    const prevSlot = this.skillSlots.indexOf(activeId);
+    const replaced = this.skillSlots[slotIndex]!;
+    this.skillSlots[slotIndex] = activeId;
+    if (prevSlot >= 0 && prevSlot !== slotIndex) this.skillSlots[prevSlot] = replaced;
+    this.setPanelMsg(`已把「${ACTIVE_SKILL_BY_ID[activeId].name}」装到槽 ${slotIndex + 1}（${SKILL_SLOT_LABELS[slotIndex]}）`);
+    this.addToast(`技能槽 ${slotIndex + 1}（${SKILL_SLOT_LABELS[slotIndex]}）→ ${ACTIVE_SKILL_BY_ID[activeId].name}`, ACTIVE_SKILL_BY_ID[activeId].color);
+    this.audio.play('menu');
+    this.saveNow();
+    return true;
+  }
+
+  /** 装备页：购买/切换武器（学徒短剑 → 铁剑 → 疾风双刃） */
+  cycleWeapon(): void {
+    if (!this.equipment.sword && this.ownedWeapons.length === 0) {
+      this.addToast('还没有武器——去铁匠铺找格伦买学徒短剑（12 金币）', COLOR.gold);
+      this.audio.play('menu');
+      return;
+    }
+    const cur = this.equipment.weapon;
+    const curIdx = cur ? WEAPONS.findIndex((w) => w.id === cur) : -1;
+    for (let step = 1; step <= WEAPONS.length; step++) {
+      const next = WEAPONS[(curIdx + step + WEAPONS.length) % WEAPONS.length]!;
+      if (this.ownedWeapons.includes(next.id)) {
+        this.equipment.weapon = next.id;
+        this.equipment.sword = true;
+        this.addToast(`已装备「${next.name}」· ${next.desc}`, next.color);
+        this.audio.play('trade');
+        this.saveNow();
+        return;
+      }
+      if (this.items.coin >= next.price) {
+        this.items.coin -= next.price;
+        this.ownedWeapons.push(next.id);
+        this.equipment.weapon = next.id;
+        this.equipment.sword = true;
+        this.flags.swordBought = true;
+        this.addToast(`购入并装备「${next.name}」（-${next.price} 金币）· ${next.desc}`, next.color);
+        this.burst(this.player.x, this.player.y - 14, next.accent, 12);
+        this.audio.play('trade');
+        this.reconcileProgress();
+        this.saveNow();
+        return;
+      }
+    }
+    const nextMissing = WEAPONS.find((w) => !this.ownedWeapons.includes(w.id));
+    this.addToast(nextMissing ? `金币不足：${nextMissing.name} 需要 ${nextMissing.price} 金币（现有 ${this.items.coin}）` : '没有更多可切换的武器了', COLOR.gold);
+    this.audio.play('menu');
+  }
+
+  /** 装备页：在已拥有的时装间切换（现代冲锋衣 ↔ 旧冒险装；外观/头像/立绘同步） */
+  cycleOutfit(): void {
+    const owned: OutfitId[] = ['civil'];
+    if (this.hasAdventurerOutfit()) owned.push('adventurer');
+    const cur = this.currentOutfit();
+    const idx = owned.indexOf(cur);
+    if (owned.length <= 1) {
+      this.addToast('还没有其他时装——去莉莉处买旧冒险装（8 金币）', COLOR.gold);
+      this.audio.play('menu');
+      return;
+    }
+    const next = owned[(idx + 1 + owned.length) % owned.length]!;
+    this.equipment.outfit = next;
+    const def = OUTFIT_BY_ID[next];
+    this.addToast(`已换装：${def.name} · 地图小人 / 头像 / 立绘已同步`, def.id === 'civil' ? COLOR.cyan : COLOR.gold);
+    this.burst(this.player.x, this.player.y - 14, def.id === 'civil' ? '#ffb066' : '#7fe7ff', 12);
+    this.audio.play('trade');
+    this.saveNow();
   }
 
   tryUpgradeSkill(index: number): boolean {
     const key = SKILL_KEYS[index];
     if (!key) return false;
     this.skillSel = index;
-    const names: Record<SkillKey, string> = { slash: '基础斩击', fire: '火球术', ward: '星辉护体', step: '疾风步', rewrite: '像素改写' };
+    const names = this.skillNames();
     if (!this.skillUnlocked(key)) {
+      const def = ACTIVE_SKILLS.find((s) => ACTIVE_SKILL_RANK_KEY[s.id] === key);
       const lockMsg =
         key === 'slash'
           ? '基础斩击：先去铁匠铺找格伦购置学徒短剑（12 金币）'
           : key === 'fire'
             ? '火球术：先去星辉魔法塔找露娜学（免费，先看星辉认不认你）'
-            : key === 'ward'
-              ? '星辉护体：觉醒度 Lv.2 后解锁（受击无敌 +0.25s / 点）'
-              : '像素改写：在西北遗迹拜访艾拉后解锁';
+            : def
+              ? `${def.name}：${def.unlockHint}`
+              : key === 'ward'
+                ? '星辉余韵：觉醒度 Lv.2 后解锁（受击无敌 +0.25s / 点）'
+                : '像素改写：在西北遗迹拜访艾拉后解锁';
       this.setPanelMsg(lockMsg);
       this.audio.play('menu');
       return false;
@@ -2011,6 +2398,12 @@ export class Game {
       p.vy += p.gravity * dt;
     }
     this.particles = this.particles.filter((p) => p.life > 0);
+    for (const a of this.arcFx) a.t -= dt;
+    this.arcFx = this.arcFx.filter((a) => a.t > 0);
+    if (this.shakeT > 0) {
+      this.shakeT = Math.max(0, this.shakeT - dt);
+      if (this.shakeT <= 0) this.shakeMag = 0;
+    }
     if (this.fadeIn > 0) this.fadeIn = Math.max(0, this.fadeIn - dt * 1.8);
     if (this.glitchT > 0) this.glitchT = Math.max(0, this.glitchT - dt * 1.1);
   }
@@ -2099,66 +2492,221 @@ export class Game {
     return Math.max(3, REWRITE_CD - this.skills.rewrite * 0.6);
   }
 
-  /** J 挥剑 / K 火球 / L 像素改写 的输入、冷却反馈与缓冲（主世界与地牢共用） */
-  private handleCombatInputs(): void {
-    const p = this.player;
-    // J：没买学徒短剑前不能攻击（现代画师手里没家伙）
-    if (this.pressed('j')) {
-      if (!this.equipment.sword) {
-        this.jBuffered = false;
-        this.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a');
-        this.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold);
-        this.audio.play('menu');
-      } else if (p.attackCd <= 0) this.startSwing();
-      else if (p.attackCd <= 0.16) this.jBuffered = true;
-      else this.addFloater(p.x, p.y - 36, '挥剑冷却中', '#c9d2e8');
-    }
-    if (this.jBuffered && this.equipment.sword && p.attackCd <= 0) {
-      this.jBuffered = false;
-      this.startSwing();
-    }
-    if (this.swingPending && p.attackT > 0 && p.attackT <= 0.27) {
-      this.applySwordHit();
-      this.swingPending = false;
-    }
-    // K：没跟露娜学会火球术前不能施法
-    if (this.pressed('k')) {
-      if (!this.flags.fireLearned) {
-        this.kBuffered = false;
-        this.addFloater(p.x, p.y - 36, '不会魔法', '#c9b8ff');
-        this.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff');
-        this.audio.play('menu');
-      } else if (p.castCd <= 0) this.tryCastFireball();
-      else if (p.castCd <= 0.18) this.kBuffered = true;
-      else this.addFloater(p.x, p.y - 36, '火球冷却中', '#8fb6ff');
-    }
-    if (this.kBuffered && this.flags.fireLearned && p.castCd <= 0) {
-      this.kBuffered = false;
-      this.tryCastFireball();
-    }
-    if (this.pressed('l')) this.tryRewrite();
+  // ---------- v1.6 战斗：自动锁定 / 3 段连击 / 3 技能槽 / 打击反馈 ----------
+
+  private addHitstop(sec: number, stagger = 0): void {
+    this.hitstopT = Math.max(this.hitstopT, Math.min(0.11, sec + stagger));
   }
 
-  /** 像素改写（L · 6 MP）：一格像素屏障挡下一次伤害 + 定身附近小怪 + 清除附近敌方弹道 */
-  private tryRewrite(): void {
+  private addShake(mag: number, sec: number): void {
+    this.shakeMag = Math.max(this.shakeMag, mag);
+    this.shakeT = Math.max(this.shakeT, sec);
+  }
+
+  private shakeOffset(): { x: number; y: number } {
+    if (this.shakeT <= 0 || this.shakeMag <= 0) return { x: 0, y: 0 };
+    const k = Math.min(1, this.shakeT * 12);
+    return {
+      x: Math.round(Math.sin(this.time * 91) * this.shakeMag * k),
+      y: Math.round(Math.cos(this.time * 73) * this.shakeMag * 0.7 * k),
+    };
+  }
+
+  private spawnSlashArc(
+    x: number,
+    y: number,
+    angle: number,
+    radius: number,
+    sweep: number,
+    color: string,
+    accent: string,
+    maxT: number,
+    kind: SlashArcFx['kind'] = 'arc'
+  ): void {
+    this.arcFx.push({ x, y, angle, radius, sweep, color, accent, t: maxT, maxT, kind });
+    if (this.arcFx.length > 18) this.arcFx.shift();
+  }
+
+  private monsterCenterY(m: Monster): number {
+    return m.y - (m.kind === 'goblin_king' ? 20 : 8);
+  }
+
+  /** 自动锁定：最近目标优先 + 当前目标滞回 + 1.25s 锁定时长，离远/死亡自动取消 */
+  private updateAutoLock(dt: number): void {
     const p = this.player;
-    if (!this.flags.rewriteUnlocked) {
-      this.addFloater(p.x, p.y - 36, '尚未领悟像素改写（找艾拉）', '#c9b8ff');
+    const monsters = this.activeMonsters();
+    if (this.lockTarget) {
+      const lt = this.lockTarget;
+      const d = Math.hypot(lt.x - p.x, this.monsterCenterY(lt) - (p.y - 10));
+      if (lt.dead || monsters.indexOf(lt) < 0 || d > LOCK_CANCEL_RANGE) {
+        this.lockTarget = null;
+        this.lockT = 0;
+      }
+    }
+    this.lockT = Math.max(0, this.lockT - dt);
+    if (this.lockTarget && this.lockT > 0) return;
+    let best: Monster | null = null;
+    let bestScore = Infinity;
+    const [fx, fy] = DIR_VEC[p.dir];
+    for (const m of monsters) {
+      if (m.dead) continue;
+      const dx = m.x - p.x;
+      const dy = this.monsterCenterY(m) - (p.y - 10);
+      const d = Math.hypot(dx, dy);
+      if (d > LOCK_RANGE) continue;
+      const dot = d > 0 ? (dx * fx + dy * fy) / d : 1;
+      let score = d;
+      if (m === this.lockTarget) score -= LOCK_SWITCH_WEIGHT;
+      if (dot > 0.35) score -= 10;
+      if (m.elite) score -= 6;
+      if (score < bestScore) {
+        bestScore = score;
+        best = m;
+      }
+    }
+    if (best && best !== this.lockTarget) {
+      this.lockTarget = best;
+      this.lockT = LOCK_HOLD;
+      this.audio.play('lock');
+    } else if (!best) {
+      this.lockTarget = null;
+    }
+  }
+
+  /** 当前瞄准向量：优先锁定目标（技能/普攻自动对准），无目标时按朝向 */
+  private aimVec(): { x: number; y: number; hasTarget: boolean } {
+    const p = this.player;
+    const t = this.lockTarget;
+    if (t && !t.dead) {
+      const dx = t.x - p.x;
+      const dy = this.monsterCenterY(t) - (p.y - 10);
+      const d = Math.hypot(dx, dy);
+      if (d > 0.01 && d < LOCK_CANCEL_RANGE + 40) return { x: dx / d, y: dy / d, hasTarget: true };
+    }
+    const [fx, fy] = DIR_VEC[p.dir];
+    return { x: fx, y: fy, hasTarget: false };
+  }
+
+  private faceLock(): void {
+    const t = this.lockTarget;
+    if (!t || t.dead) return;
+    const dx = t.x - this.player.x;
+    const dy = this.monsterCenterY(t) - (this.player.y - 10);
+    if (Math.hypot(dx, dy) < LOCK_CANCEL_RANGE + 40) this.player.dir = dirFromVec(dx, dy);
+  }
+
+  /** J 普攻 / K·L·U 技能槽输入（主世界与地牢共用；技能键跟随当前槽位） */
+  private handleCombatInputs(): void {
+    if (this.pressed('j')) this.pressAttack();
+    for (let i = 0; i < 3; i++) {
+      if (this.pressed(SKILL_SLOT_KEYS[i])) this.tryActiveSkill(this.skillSlots[i] ?? DEFAULT_SKILL_SLOTS[i]!, i);
+    }
+  }
+
+  private pressAttack(): void {
+    const p = this.player;
+    if (!this.equipment.sword || !this.weaponDef()) {
+      this.jBuffered = false;
+      this.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a');
+      this.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold);
       this.audio.play('menu');
       return;
     }
-    if (p.rewriteCd > 0) {
-      this.addFloater(p.x, p.y - 36, '像素改写冷却中', '#c9b8ff');
+    if (p.attackT > 0 || this.pendingSkill || this.jump || this.dash || p.recoverT > 0) {
+      // 连段/收招窗口内先缓冲，命中后立即接下一段（取消后摇）
+      this.jBuffered = true;
+      return;
+    }
+    if (p.attackCd > 0) {
+      if (p.attackCd <= 0.18) this.jBuffered = true;
+      else this.addFloater(p.x, p.y - 36, '挥剑冷却中', '#c9d2e8');
+      return;
+    }
+    this.startSwing();
+  }
+
+  /** 主动技能槽入口：校验解锁 / 冷却 / MP，普攻可取消接技能 */
+  private tryActiveSkill(id: ActiveSkillId, slot: number): void {
+    const p = this.player;
+    const def = ACTIVE_SKILL_BY_ID[id];
+    if (!def) return;
+    if (!this.activeSkillUnlocked(id)) {
+      if (id === 'fire') {
+        this.addFloater(p.x, p.y - 38, '不会魔法', '#c9b8ff');
+        this.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff');
+      } else if (id === 'rewrite') {
+        this.addFloater(p.x, p.y - 38, '尚未领悟像素改写（找艾拉）', '#c9b8ff');
+        this.addToast('像素改写：在西北遗迹拜访艾拉后解锁', '#c9b8ff');
+      } else {
+        this.addFloater(p.x, p.y - 38, `${def.name}未解锁`, '#ffd98a');
+        this.addToast(`${def.name}：${def.unlockHint}`, COLOR.gold);
+      }
       this.audio.play('menu');
       return;
     }
-    if (p.mp < REWRITE_MP_COST) {
+    if (this.pendingSkill || this.jump || this.dash) {
+      this.addFloater(p.x, p.y - 36, '动作中', '#c9d2e8');
+      return;
+    }
+    if (p.recoverT > 0) {
+      this.addFloater(p.x, p.y - 36, '收招中', '#c9d2e8');
+      return;
+    }
+    const cd = p.skillCd[id] ?? 0;
+    if (cd > 0) {
+      this.addFloater(p.x, p.y - 36, `${def.name}冷却 ${cd.toFixed(1)}s`, def.color);
+      this.audio.play('menu');
+      return;
+    }
+    if (p.mp < def.mp) {
       this.addFloater(p.x, p.y - 36, '魔力不足', '#8fb6ff');
       this.audio.play('menu');
       return;
     }
-    p.mp -= REWRITE_MP_COST;
-    p.rewriteCd = this.rewriteCdDur();
+    // 普攻取消接技能：清掉挥砍/后摇，立即进入技能前摇
+    if (p.attackT > 0) {
+      p.attackT = 0;
+      p.attackElapsed = 0;
+      p.attackHitDone = true;
+      this.jBuffered = false;
+    }
+    p.mp -= def.mp;
+    const cdDur = this.skillCooldown(id);
+    p.skillCd[id] = cdDur;
+    if (id === 'fire') p.castCd = cdDur;
+    if (id === 'rewrite') p.rewriteCd = cdDur;
+    this.faceLock();
+    this.pendingSkill = { id, t: def.windup, windup: def.windup, recover: def.recover, target: this.lockTarget };
+    if (id === 'fire' || id === 'rewrite') p.castT = 0.34;
+    void slot;
+  }
+
+  private executeSkill(id: ActiveSkillId, target: Monster | null): void {
+    switch (id) {
+      case 'fire':
+        this.castFireball();
+        break;
+      case 'rewrite':
+        this.executeRewrite();
+        break;
+      case 'jump_slash':
+        this.startJumpSlash(target);
+        break;
+      case 'starlight':
+        this.executeStarlight();
+        break;
+      case 'gust':
+        this.startGust();
+        break;
+      case 'crescent':
+        this.executeCrescent();
+        break;
+    }
+  }
+
+  /** 像素改写（6 MP）：一格像素屏障挡下一次伤害 + 定身附近小怪 + 清除附近敌方弹道 */
+  private executeRewrite(): void {
+    const p = this.player;
     p.barrierT = this.rewriteBarrierDur();
     const stun = this.rewriteStunDur();
     let stunned = 0;
@@ -2199,6 +2747,7 @@ export class Game {
         gravity: 0,
       });
     }
+    this.spawnSlashArc(p.x, p.y - 10, 0, 30, Math.PI * 2, '#c9b8ff', '#7fe7ff', 0.32, 'ring');
     this.addFloater(p.x, p.y - 44, '像素改写！', '#e0d4ff');
     this.addToast(
       `像素改写：屏障就绪${stunned > 0 ? ` · 定身 ${stunned} 个目标` : ''}${cleared > 0 ? ` · 清除 ${cleared} 发弹道` : ''}`,
@@ -2207,6 +2756,223 @@ export class Game {
     this.flags.rewriteTried = true;
     this.audio.play('scroll');
     this.audio.play('fireball');
+  }
+
+  /** 跳斩：短位移跃起 → 落地范围横斩（击退 + 踉跄 + 重顿帧） */
+  private startJumpSlash(target: Monster | null): void {
+    const p = this.player;
+    const def = this.weaponDef();
+    const rank = this.skillRank('jump_slash');
+    const aim = this.aimVec();
+    const maxDist = 58 + rank * 10;
+    let tx = p.x + aim.x * maxDist;
+    let ty = p.y + aim.y * maxDist;
+    const t = target && !target.dead ? target : this.lockTarget;
+    if (t && !t.dead) {
+      const d = Math.hypot(t.x - p.x, this.monsterCenterY(t) - (p.y - 10));
+      const land = Math.max(0, Math.min(maxDist, d - 20));
+      tx = p.x + aim.x * land;
+      ty = p.y + aim.y * land;
+    }
+    this.jump = {
+      t: 0.2,
+      total: 0.2,
+      sx: p.x,
+      sy: p.y,
+      tx,
+      ty,
+      dmg: Math.max(1, Math.round(10 + (def?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rank * 3)),
+      radius: 36 + rank * 4,
+      color: def?.color ?? '#ffd27a',
+      accent: def?.accent ?? '#7fe7ff',
+    };
+    p.invulnT = Math.max(p.invulnT, 0.45);
+    p.attackT = 0;
+    p.attackElapsed = 0;
+    p.attackHitDone = true;
+    this.audio.play('jump');
+    this.addFloater(p.x, p.y - 42, '跳斩！', this.jump.color);
+  }
+
+  private landJumpSlash(): void {
+    const p = this.player;
+    const j = this.jump;
+    if (!j) return;
+    this.jump = null;
+    const dx = j.tx - p.x;
+    const dy = j.ty - p.y;
+    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 6));
+    for (let i = 0; i < steps; i++) this.activeCollision().moveWithCollision(p, dx / steps, dy / steps, 5);
+    const cx = p.x;
+    const cy = p.y - 10;
+    let hits = 0;
+    for (const m of this.activeMonsters()) {
+      if (m.dead) continue;
+      const isBoss = m.kind === 'goblin_king';
+      const d = Math.hypot(m.x - cx, this.monsterCenterY(m) - cy);
+      if (d < j.radius + (isBoss ? 18 : 6)) {
+        this.damageMonster(m, j.dmg, 'skill', { kb: 12 + this.skillRank('jump_slash') * 2, stun: 0.45, heavy: true, color: j.color });
+        hits++;
+      }
+    }
+    this.spawnSlashArc(cx, cy, Math.atan2(dy, dx), j.radius + 8, Math.PI * 2, j.color, j.accent, 0.32, 'ring');
+    this.burst(cx, cy + 6, j.accent, hits > 0 ? 18 : 10);
+    this.addHitstop(hits > 0 ? 0.07 : 0.03, 0.008);
+    this.addShake(hits > 0 ? 5 : 2.5, 0.2);
+    this.audio.play('land');
+    this.player.recoverT = 0.16;
+  }
+
+  /** 星辉护体：护盾挡一次伤害 + 星辉震荡击退周围魔物 */
+  private executeStarlight(): void {
+    const p = this.player;
+    const rank = this.skillRank('starlight');
+    p.starlightT = 5 + rank * 0.8;
+    p.starlightCharges = 1 + (rank >= 2 ? 1 : 0);
+    const dmg = 6 + rank * 3 + Math.floor((p.level - 1) / 2);
+    const radius = 52 + rank * 5;
+    let hits = 0;
+    for (const m of this.activeMonsters()) {
+      if (m.dead) continue;
+      const isBoss = m.kind === 'goblin_king';
+      const d = Math.hypot(m.x - p.x, this.monsterCenterY(m) - (p.y - 10));
+      if (d < radius + (isBoss ? 16 : 0)) {
+        this.damageMonster(m, dmg, 'skill', { kb: 14, stun: 0.35, color: '#9be6ff' });
+        hits++;
+      }
+    }
+    this.spawnSlashArc(p.x, p.y - 10, 0, radius, Math.PI * 2, '#9be6ff', '#e8fbff', 0.36, 'ring');
+    this.burst(p.x, p.y - 14, '#9be6ff', 16);
+    this.addHitstop(0.03, 0);
+    this.addShake(3, 0.14);
+    this.addFloater(p.x, p.y - 44, '星辉护体！', '#bfeeff');
+    this.addToast(`星辉护体：护盾 ${p.starlightCharges} 层 · 震退 ${hits} 个目标`, '#9be6ff');
+    this.audio.play('shield');
+  }
+
+  /** 疾风步：向目标方向疾冲，穿过的魔物受击 */
+  private startGust(): void {
+    const p = this.player;
+    const rank = this.skillRank('gust');
+    const aim = this.aimVec();
+    const speed = 520 + rank * 30;
+    this.dash = {
+      t: 0.15 + rank * 0.01,
+      vx: aim.x * speed,
+      vy: aim.y * speed,
+      dmg: 5 + rank * 2 + Math.floor((p.level - 1) / 2),
+      color: '#a6ffd0',
+      hit: new Set<Monster>(),
+    };
+    p.invulnT = Math.max(p.invulnT, 0.36);
+    p.attackT = 0;
+    p.attackElapsed = 0;
+    p.attackHitDone = true;
+    this.audio.play('dash');
+  }
+
+  /** 月牙斩：大范围扇形斩击（范围剑技） */
+  private executeCrescent(): void {
+    const p = this.player;
+    const def = this.weaponDef();
+    const rank = this.skillRank('crescent');
+    const aim = this.aimVec();
+    const radius = 56 + rank * 6;
+    const dmg = Math.max(1, Math.round(11 + (def?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rank * 4));
+    const cx = p.x;
+    const cy = p.y - 10;
+    let hits = 0;
+    for (const m of this.activeMonsters()) {
+      if (m.dead) continue;
+      const dx = m.x - cx;
+      const dy = this.monsterCenterY(m) - cy;
+      const d = Math.hypot(dx, dy);
+      const dot = d > 0 ? (dx * aim.x + dy * aim.y) / d : 1;
+      const isBoss = m.kind === 'goblin_king';
+      if (d < radius + (isBoss ? 18 : 6) && (dot > -0.35 || d < 22)) {
+        this.damageMonster(m, dmg, 'skill', { kb: 16 * (def?.knockback ?? 1), stun: 0.5, heavy: true, color: '#bfe9ff' });
+        hits++;
+      }
+    }
+    this.spawnSlashArc(cx, cy, Math.atan2(aim.y, aim.x), radius, 3.6, '#bfe9ff', '#7fe7ff', 0.34, 'arc');
+    this.burst(cx + aim.x * 28, cy + aim.y * 24, '#dff6ff', hits > 0 ? 14 : 6);
+    this.addHitstop(hits > 0 ? 0.06 : 0.025, 0.006);
+    this.addShake(hits > 0 ? 4 : 1.5, 0.18);
+    this.audio.play('swing3');
+    if (hits > 0) this.audio.play('heavy');
+    this.addFloater(p.x, p.y - 44, '月牙斩！', '#dff6ff');
+  }
+
+  /** 每帧战斗推进：技能前摇判定/后摇、3 段连击判定与输入缓冲、跳斩/疾冲位移、自动锁定 */
+  private updateCombat(dt: number): void {
+    const p = this.player;
+    this.updateAutoLock(dt);
+
+    if (this.pendingSkill) {
+      const ps = this.pendingSkill;
+      ps.t -= dt;
+      if (ps.t <= 0) {
+        this.pendingSkill = null;
+        this.executeSkill(ps.id, ps.target);
+        p.recoverT = ps.recover;
+      }
+    }
+
+    if (this.jump) {
+      this.jump.t -= dt;
+      if (this.jump.t <= 0) this.landJumpSlash();
+    }
+
+    if (this.dash) {
+      const d = this.dash;
+      d.t -= dt;
+      this.activeCollision().moveWithCollision(p, d.vx * dt, d.vy * dt, 5);
+      for (const m of this.activeMonsters()) {
+        if (m.dead || d.hit.has(m)) continue;
+        const isBoss = m.kind === 'goblin_king';
+        if (Math.hypot(m.x - p.x, this.monsterCenterY(m) - (p.y - 10)) < (isBoss ? 34 : 24)) {
+          d.hit.add(m);
+          this.damageMonster(m, d.dmg, 'skill', { kb: 5, color: d.color });
+          this.burst(p.x, p.y - 12, d.color, 8);
+        }
+      }
+      if (this.rng() < 0.7) {
+        this.particles.push({
+          x: p.x + (this.rng() - 0.5) * 6,
+          y: p.y - 12 + (this.rng() - 0.5) * 8,
+          vx: -d.vx * 0.05,
+          vy: -d.vy * 0.05,
+          life: 0.22,
+          maxLife: 0.22,
+          color: d.color,
+          size: 3,
+          gravity: 0,
+        });
+      }
+      if (d.t <= 0) this.dash = null;
+    }
+
+    if (p.attackT > 0) {
+      p.attackElapsed += dt;
+      const def = this.weaponDef();
+      const base = COMBO_BASE[p.attackStage] ?? COMBO_BASE[0];
+      if (!p.attackHitDone && def) {
+        const [fx, fy] = DIR_VEC[p.dir];
+        const lunge = base.lunge * 8 * def.speed * dt;
+        this.activeCollision().moveWithCollision(p, fx * lunge, fy * lunge, 5);
+      }
+      if (!p.attackHitDone && p.attackElapsed >= p.attackHitAt) {
+        p.attackHitDone = true;
+        this.applySwordHit();
+      }
+      if (this.jBuffered && this.equipment.sword && p.attackHitDone && p.attackElapsed >= p.attackHitAt + COMBO_CANCEL_GRACE) {
+        this.jBuffered = false;
+        this.startSwing();
+      }
+    } else if (this.jBuffered && this.equipment.sword && p.attackCd <= 0 && p.recoverT <= 0 && !this.pendingSkill && !this.jump && !this.dash) {
+      this.jBuffered = false;
+      this.startSwing();
+    }
   }
 
   /** 未登记的新人靠近世界边缘时，卫兵·罗兰会拦住并提醒先去找米拉（不是硬性空气墙） */
@@ -2224,6 +2990,10 @@ export class Game {
 
   private movePlayer(dt: number): void {
     const p = this.player;
+    if (this.pendingSkill || this.jump || this.dash) {
+      p.moving = false;
+      return;
+    }
     let mx = 0;
     let my = 0;
     if (this.down('w') || this.down('arrowup')) my -= 1;
@@ -2254,18 +3024,33 @@ export class Game {
     const p = this.player;
     p.invulnT = Math.max(0, p.invulnT - dt);
     p.attackCd = Math.max(0, p.attackCd - dt);
-    p.castCd = Math.max(0, p.castCd - dt);
-    p.rewriteCd = Math.max(0, p.rewriteCd - dt);
+    for (const id of Object.keys(p.skillCd) as ActiveSkillId[]) {
+      p.skillCd[id] = Math.max(0, (p.skillCd[id] ?? 0) - dt);
+    }
+    p.rewriteCd = p.skillCd.rewrite;
+    p.castCd = p.skillCd.fire;
     p.barrierT = Math.max(0, p.barrierT - dt);
-    p.attackT = Math.max(0, p.attackT - dt);
+    if (p.attackT > 0) {
+      p.attackT = Math.max(0, p.attackT - dt);
+      if (p.attackT <= 0) p.attackHitDone = true;
+    }
     p.castT = Math.max(0, p.castT - dt);
     p.hurtT = Math.max(0, p.hurtT - dt);
     p.flashT = Math.max(0, p.flashT - dt);
+    p.recoverT = Math.max(0, p.recoverT - dt);
+    if (p.comboT > 0) {
+      p.comboT = Math.max(0, p.comboT - dt);
+      if (p.comboT <= 0) p.comboNext = 0;
+    }
+    if (p.starlightT > 0) {
+      p.starlightT = Math.max(0, p.starlightT - dt);
+      if (p.starlightT <= 0) p.starlightCharges = 0;
+    }
     p.mp = Math.min(p.maxMp, p.mp + dt * this.mpRegenRate());
     if (this.bannerT > 0) this.bannerT = Math.max(0, this.bannerT - dt);
     this.hintBarT = Math.max(0, this.hintBarT - dt);
     const anyKey =
-      this.pressed('j') || this.pressed('k') || this.pressed('l') || this.pressed('e') || this.pressed('space') || this.pressed('h') ||
+      this.pressed('j') || this.pressed('k') || this.pressed('l') || this.pressed('u') || this.pressed('e') || this.pressed('space') || this.pressed('h') ||
       this.pressed('b') || this.pressed('tab') || this.pressed('escape') || this.pressed('p') ||
       this.down('w') || this.down('s') || this.down('a') || this.down('d') ||
       this.down('arrowup') || this.down('arrowdown') || this.down('arrowleft') || this.down('arrowright') || this.down('shift');
@@ -2311,6 +3096,7 @@ export class Game {
         if (this.mode !== 'play') return;
       }
     }
+    this.updateCombat(dt);
     this.handleCombatInputs();
     this.movePlayer(dt);
     this.guardWorldEdge();
@@ -2379,6 +3165,7 @@ export class Game {
       this.exitDungeon(true);
       return;
     }
+    this.updateCombat(dt);
     this.handleCombatInputs();
     this.movePlayer(dt);
     this.updateDungeonMonsters(dt);
@@ -2399,33 +3186,35 @@ export class Game {
     return Math.hypot(this.player.x - this.dungeon.data.exit.x, this.player.y - this.dungeon.data.exit.y) < 26;
   }
 
+  /** 开始 3 段连击的当前段（第 3 段收招更重：长前摇/大范围/击退/踉跄） */
   private startSwing(): void {
     const p = this.player;
-    p.attackT = 0.36;
-    p.attackCd = 0.42;
-    this.swingPending = true;
-    this.audio.play('slash');
-  }
-
-  private tryCastFireball(): void {
-    const p = this.player;
-    if (!this.flags.fireLearned) {
-      this.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff');
-      return;
-    }
-    if (p.mp >= 4) {
-      p.mp -= 4;
-      p.castT = 0.36;
-      p.castCd = 0.55;
-      this.castFireball();
-    } else {
-      this.addFloater(p.x, p.y - 36, '魔力不足', '#8fb6ff');
-    }
+    const def = this.weaponDef();
+    if (!def) return;
+    const stage = Math.max(0, Math.min(2, p.comboNext));
+    const base = COMBO_BASE[stage]!;
+    p.attackStage = stage;
+    p.attackDur = base.dur / def.speed;
+    p.attackHitAt = base.hitAt / def.speed;
+    p.attackElapsed = 0;
+    p.attackT = p.attackDur;
+    p.attackHitDone = false;
+    p.attackCd = Math.max(0.16, p.attackDur * 0.9);
+    p.comboNext = (stage + 1) % 3;
+    p.comboT = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
+    p.recoverT = 0;
+    this.faceLock();
+    const aim = this.aimVec();
+    const angle = Math.atan2(aim.y, aim.x);
+    const radius = (stage === 2 ? 36 : 30) * base.reach * def.reach;
+    this.spawnSlashArc(p.x + aim.x * 8, p.y - 10 + aim.y * 6, angle, radius, base.sweep, def.color, def.accent, stage === 2 ? 0.3 : 0.2);
+    this.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
   }
 
   private swordDamage(): number {
-    if (!this.equipment.sword) return 0;
-    return SWORD_BASE_DMG + SWORD_EQUIP_BONUS + Math.floor((this.player.level - 1) / 2) + this.skills.slash * 2;
+    const def = this.weaponDef();
+    if (!this.equipment.sword || !def) return 0;
+    return SWORD_BASE_DMG + def.atkBonus + Math.floor((this.player.level - 1) / 2) + this.skills.slash * 2;
   }
 
   private fireballDamage(): number {
@@ -2776,6 +3565,20 @@ export class Game {
     const p = this.player;
     for (const pr of this.projectiles) {
       pr.life -= dt;
+      // 玩家火球轻微追踪自动锁定目标（避免朝向差一点打空）
+      if (pr.owner === 'player' && pr.target && !pr.target.dead) {
+        const ty = this.monsterCenterY(pr.target);
+        const dx = pr.target.x - pr.x;
+        const dy = ty - pr.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const sp = Math.hypot(pr.vx, pr.vy) || 1;
+        const blend = Math.min(1, dt * 7);
+        pr.vx += ((dx / d) * sp - pr.vx) * blend;
+        pr.vy += ((dy / d) * sp - pr.vy) * blend;
+        const nsp = Math.hypot(pr.vx, pr.vy) || 1;
+        pr.vx = (pr.vx / nsp) * sp;
+        pr.vy = (pr.vy / nsp) * sp;
+      }
       pr.x += pr.vx * dt;
       pr.y += pr.vy * dt;
       pr.trail -= dt;
@@ -2815,7 +3618,7 @@ export class Game {
           const my = m.y - (isBoss ? 20 : 8);
           const r = isBoss ? 24 : 14;
           if (Math.hypot(m.x - pr.x, my - pr.y) < r) {
-            this.damageMonster(m, this.fireballDamage(), 'fire');
+            this.damageMonster(m, this.fireballDamage(), 'fire', { crit: pr.crit === true, kb: 3 });
             hit = true;
             break;
           }
@@ -2831,78 +3634,124 @@ export class Game {
     this.projectiles = remain;
   }
 
+  /** 3 段普攻命中判定：围绕自动锁定目标/朝向扇形，第 3 段重击带击退与踉跄 */
   private applySwordHit(): void {
     const p = this.player;
-    const [fx, fy] = DIR_VEC[p.dir];
-    const dmg = this.swordDamage();
+    const def = this.weaponDef();
+    if (!def) return;
+    const stageIdx = Math.max(0, Math.min(2, p.attackStage));
+    const base = COMBO_BASE[stageIdx]!;
+    const aim = this.aimVec();
+    const fx = aim.x;
+    const fy = aim.y;
+    const baseDmg = this.swordDamage();
+    const critChance = def.crit + (stageIdx === 2 ? 0.08 : 0);
+    const isCrit = this.rng() < critChance;
+    let dmg = Math.max(1, Math.round(baseDmg * base.dmg * def.comboScale[stageIdx]!));
+    if (isCrit) dmg = Math.round(dmg * 1.5);
+    const range = (stageIdx === 2 ? 44 : 36) * base.reach * def.reach;
+    let hits = 0;
     for (const m of this.activeMonsters()) {
       if (m.dead) continue;
       const dx = m.x - p.x;
-      const isBoss = m.kind === 'goblin_king';
-      const dy = (isBoss ? m.y - 20 : m.y - 8) - (p.y - 10);
+      const dy = this.monsterCenterY(m) - (p.y - 10);
       const dist = Math.hypot(dx, dy);
       const dot = dist > 0 ? (dx * fx + dy * fy) / dist : 1;
-      const range = isBoss ? 48 : 34;
-      if (dist < range && (dot > -0.05 || dist < (isBoss ? 28 : 18))) {
-        this.damageMonster(m, dmg, 'sword');
+      const isBoss = m.kind === 'goblin_king';
+      const reach = range + (isBoss ? 14 : 0);
+      if (dist < reach && (dot > base.dot || dist < (isBoss ? 26 : 18))) {
+        this.damageMonster(m, dmg, 'sword', {
+          crit: isCrit,
+          kb: base.kb * def.knockback,
+          stun: stageIdx === 2 ? 0.45 : 0,
+          heavy: base.heavy,
+          color: def.accent,
+        });
+        hits++;
       }
     }
-    const cx = p.x + fx * 20;
-    const cy = p.y - 10 + fy * 16;
-    for (let i = 0; i < 3; i++) {
-      this.particles.push({
-        x: cx + (this.rng() - 0.5) * 10,
-        y: cy + (this.rng() - 0.5) * 10,
-        vx: fx * 26 + (this.rng() - 0.5) * 24,
-        vy: fy * 26 + (this.rng() - 0.5) * 24,
-        life: 0.18,
-        maxLife: 0.18,
-        color: '#dffcff',
-        size: 2,
-        gravity: 0,
-      });
+    const cx = p.x + fx * (range * 0.55);
+    const cy = p.y - 10 + fy * (range * 0.5);
+    if (hits > 0) {
+      this.comboHits++;
+      this.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger);
+      this.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09);
+      this.burst(cx, cy, isCrit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7);
+      if (stageIdx === 2) this.burst(cx, cy, '#ffffff', 6);
+    } else {
+      for (let i = 0; i < 3; i++) {
+        this.particles.push({
+          x: cx + (this.rng() - 0.5) * 10,
+          y: cy + (this.rng() - 0.5) * 10,
+          vx: fx * 26 + (this.rng() - 0.5) * 24,
+          vy: fy * 26 + (this.rng() - 0.5) * 24,
+          life: 0.18,
+          maxLife: 0.18,
+          color: def.color,
+          size: 2,
+          gravity: 0,
+        });
+      }
     }
   }
 
+  /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   private castFireball(): void {
     const p = this.player;
-    const [fx, fy] = DIR_VEC[p.dir];
-    const speed = 195;
+    const aim = this.aimVec();
+    const fx = aim.x;
+    const fy = aim.y;
+    const speed = 205;
+    const crit = this.rng() < 0.12;
     this.projectiles.push({
       x: p.x + fx * 16,
       y: p.y - 12 + fy * 12,
       vx: fx * speed,
       vy: fy * speed,
-      life: 1.05,
+      life: 1.15,
       trail: 0,
       owner: 'player',
       kind: 'fireball',
       dmg: this.fireballDamage(),
+      target: this.lockTarget && !this.lockTarget.dead ? this.lockTarget : undefined,
+      crit,
     });
     this.burst(p.x + fx * 14, p.y - 12 + fy * 12, '#7fe7ff', 6);
     this.audio.play('fireball');
   }
 
-  private damageMonster(m: Monster, dmg: number, source: 'sword' | 'fire'): void {
+  private damageMonster(
+    m: Monster,
+    dmg: number,
+    source: 'sword' | 'fire' | 'skill',
+    opts: { crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string } = {}
+  ): void {
     if (m.dead) return;
+    const crit = opts.crit === true;
     m.hp -= dmg;
-    m.hurtT = 0.22;
-    m.flashT = 0.14;
-    this.audio.play('hit');
+    m.hurtT = 0.24;
+    m.flashT = crit ? 0.2 : 0.16;
+    m.lastCrit = crit;
+    this.audio.play(crit ? 'crit' : opts.heavy ? 'heavy' : 'hit');
+    const color = crit ? '#ffe45c' : source === 'fire' ? '#ffb066' : source === 'skill' ? opts.color ?? '#dffcff' : '#ffffff';
     this.addFloater(
       m.x + (this.rng() - 0.5) * 8,
       m.y - (m.kind === 'goblin_king' ? 66 : 34),
-      `-${dmg}`,
-      source === 'fire' ? '#ffb066' : '#ffffff'
+      crit ? `-${dmg}!` : `-${dmg}`,
+      color,
+      { crit, scale: crit ? 1.3 : opts.heavy ? 1.15 : 1 }
     );
-    this.burst(m.x, m.y - 10, m.kind === 'slime' ? '#9af0a0' : m.kind === 'eraser' ? '#d9dcf0' : '#c0e08a', 5);
+    const hitColor = m.kind === 'slime' ? '#9af0a0' : m.kind === 'eraser' ? '#d9dcf0' : '#c0e08a';
+    this.burst(m.x, m.y - 10, hitColor, crit ? 10 : opts.heavy ? 9 : 5);
+    if (crit) this.burst(m.x, m.y - 14, '#fff3b0', 6);
     if (m.kind !== 'goblin_king') {
       const p = this.player;
       const dx = m.x - p.x;
       const dy = m.y - p.y;
       const d = Math.hypot(dx, dy) || 1;
-      const kb = m.role === 'tide' ? 4 : 7;
+      const kb = m.role === 'tide' ? Math.min(6, opts.kb ?? 4) : opts.kb ?? 7;
       this.activeCollision().moveWithCollision(m, (dx / d) * kb, (dy / d) * kb, 4.5);
+      if (opts.stun && opts.stun > 0) m.stunT = Math.max(m.stunT ?? 0, opts.stun);
     }
     if (m.hp <= 0) {
       if (m.role === 'boss') this.onBossDefeated(m);
@@ -3000,8 +3849,18 @@ export class Game {
       this.audio.play('explode');
       return;
     }
+    // v1.6 星辉护体（主动技能）：护盾层数挡下一次伤害
+    if (p.starlightT > 0 && p.starlightCharges > 0) {
+      p.starlightCharges--;
+      if (p.starlightCharges <= 0) p.starlightT = 0;
+      p.invulnT = Math.max(p.invulnT, 0.8);
+      this.addFloater(p.x, p.y - 38, '星辉护盾抵消！', '#9be6ff');
+      this.burst(p.x, p.y - 12, '#9be6ff', 14);
+      this.audio.play('shield');
+      return;
+    }
     p.hp = Math.max(0, p.hp - dmg);
-    // Lv.2 被动「星辉护体」+0.3s；星辉护体技能每点再 +0.25s
+    // Lv.2 被动「星辉余韵」+0.3s；每点再 +0.25s
     p.invulnT = (p.level >= 2 ? 1.25 : 0.95) + this.skills.ward * 0.25;
     p.hurtT = 0.26;
     p.flashT = 0.16;
@@ -3077,15 +3936,15 @@ export class Game {
     );
   }
 
-  /** 主角当前头像索引：现代装 16（hero-civil），冒险装 0（hero） */
+  /** 主角当前头像索引：按当前时装（outfits 表）统一映射（现代装 16 / 冒险装 0） */
   private heroPortrait(): number {
-    return this.adventurerOutfit() ? 0 : 16;
+    return OUTFIT_BY_ID[this.currentOutfit()].portrait;
   }
 
   private gearStatusLine(): string {
     const parts = [
       this.equipment.sword ? '短剑 ✓' : '短剑（格伦 12 金币）',
-      this.adventurerOutfit() ? '旧冒险装 ✓' : '旧冒险装（莉莉 8 金币）',
+      this.hasAdventurerOutfit() ? '旧冒险装 ✓' : '旧冒险装（莉莉 8 金币）',
       this.flags.fireLearned ? '火球 ✓' : '火球（露娜 · 免费）',
     ];
     return `置办进度：${parts.join(' · ')} · 金币 ${this.items.coin}`;
@@ -3101,10 +3960,13 @@ export class Game {
     }
     this.items.coin -= SWORD_PRICE;
     this.equipment.sword = true;
+    if (!this.ownedWeapons.includes(DEFAULT_WEAPON_ID)) this.ownedWeapons.push(DEFAULT_WEAPON_ID);
+    this.equipment.weapon = DEFAULT_WEAPON_ID;
     this.flags.swordBought = true;
     const p = this.player;
     this.burst(p.x, p.y - 14, '#ffe89a', 14);
-    this.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 挥剑已解锁`, COLOR.cyan);
+    this.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 三段连击已解锁`, COLOR.cyan);
+    this.addToast('技能槽 3（U）「跳斩」已解锁 · 更多武器可在行囊装备页点武器行购买/切换', '#ffd27a');
     this.addToast(`当前：挥斩伤害 ${this.swordDamage()} · 金币 ${this.items.coin}`, COLOR.text);
     this.audio.play('trade');
     this.reconcileProgress();
@@ -3113,7 +3975,7 @@ export class Game {
 
   /** 莉莉：花 8 金币买旧冒险装（真实扣款；买后自动换上并切换行走表/头像/立绘） */
   private buyOutfitFromLily(): void {
-    if (this.adventurerOutfit()) return;
+    if (this.hasAdventurerOutfit()) return;
     if (this.items.coin < OUTFIT_PRICE) {
       this.addToast(`金币不足：旧冒险装要 ${OUTFIT_PRICE} 金币（现有 ${this.items.coin}）。`, COLOR.gold);
       this.audio.play('menu');
@@ -3122,13 +3984,14 @@ export class Game {
     this.items.coin -= OUTFIT_PRICE;
     this.equipment.cloak = true;
     this.flags.outfitBought = true;
+    this.equipment.outfit = 'adventurer';
     const p = this.player;
     p.maxHp = this.maxHpAt(p.level);
     p.hp = Math.min(p.maxHp, p.hp + CLOAK_HP_BONUS);
     this.burst(p.x, p.y - 14, '#7fe7ff', 16);
     this.burst(p.x, p.y - 14, '#b9b2ff', 10);
     this.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);
-    this.addToast('现代冲锋衣（已换下）收进了行囊底 · 地图小人/头像/立绘已切换', COLOR.text);
+    this.addToast('现代冲锋衣已收进行囊 · 可在行囊装备页切换时装（小人/头像/立绘同步）', COLOR.text);
     this.audio.play('trade');
     this.audio.play('quest');
     this.reconcileProgress();
@@ -3162,7 +4025,7 @@ export class Game {
             }
           );
         } else if (this.quest.stage === ST.GEAR) {
-          const owed = (this.equipment.sword ? 0 : SWORD_PRICE) + (this.adventurerOutfit() ? 0 : OUTFIT_PRICE);
+          const owed = (this.equipment.sword ? 0 : SWORD_PRICE) + (this.hasAdventurerOutfit() ? 0 : OUTFIT_PRICE);
           if (this.items.coin < owed) {
             // 防死锁：新人把预支金花在别处（如买药水）时，米拉再垫一次缺口，绝不卡死在「无剑无衣无钱」
             const gap = owed - this.items.coin;
@@ -3317,7 +4180,7 @@ export class Game {
           ]);
           return;
         }
-        if (!this.adventurerOutfit()) {
+        if (!this.hasAdventurerOutfit()) {
           if (this.items.coin < OUTFIT_PRICE) {
             this.say(n.name, n.portrait, [
               `旧冒险装一套 ${OUTFIT_PRICE} 金币：蓝斗篷、束腰衣、棕靴。……你只有 ${this.items.coin} 金币，不够哦。`,
@@ -3786,8 +4649,17 @@ export class Game {
     if (this.toasts.length > 4) this.toasts.shift();
   }
 
-  addFloater(x: number, y: number, text: string, color: string): void {
-    this.floaters.push({ x, y, text, color, life: 0.9, maxLife: 0.9 });
+  addFloater(x: number, y: number, text: string, color: string, opts: { crit?: boolean; scale?: number } = {}): void {
+    this.floaters.push({
+      x,
+      y,
+      text,
+      color,
+      life: opts.crit ? 1.05 : 0.9,
+      maxLife: opts.crit ? 1.05 : 0.9,
+      crit: opts.crit,
+      scale: opts.scale,
+    });
     if (this.floaters.length > 24) this.floaters.shift();
   }
 
@@ -4068,7 +4940,7 @@ export class Game {
   reconcileProgress(silent = false): void {
     const caps = this.capturedStrongholds().length;
     // 阶段 1 置办行头：短剑 + 旧冒险装（已换上）+ 火球术齐备 → 回公会找米拉接委托
-    if (this.quest.stage === ST.GEAR && this.equipment.sword && this.adventurerOutfit() && this.flags.fireLearned) {
+    if (this.quest.stage === ST.GEAR && this.equipment.sword && this.hasAdventurerOutfit() && this.flags.fireLearned) {
       this.quest.stage = ST.REPORT;
       if (!silent) {
         this.addToast('行头齐了——回冒险者公会找米拉接「清剿魔物 3 只」委托', COLOR.cyan);
@@ -4664,7 +5536,7 @@ export class Game {
       case ST.GEAR: {
         // 缺什么指什么：剑 → 格伦；衣服 → 莉莉；火球 → 露娜；齐了 → 米拉
         if (!this.equipment.sword) return npcAt('geln', '铁匠·格伦');
-        if (!this.adventurerOutfit()) return npcAt('lily', '杂货商·莉莉');
+        if (!this.hasAdventurerOutfit()) return npcAt('lily', '杂货商·莉莉');
         if (!this.flags.fireLearned) return npcAt('luna', '学徒·露娜');
         return npcAt('mira', '米拉');
       }
@@ -4745,7 +5617,7 @@ export class Game {
     if (s === ST.GEAR) {
       const missing: string[] = [];
       if (!this.equipment.sword) missing.push('短剑→格伦（12 金）');
-      if (!this.adventurerOutfit()) missing.push('旧装→莉莉（8 金）');
+      if (!this.hasAdventurerOutfit()) missing.push('旧装→莉莉（8 金）');
       if (!this.flags.fireLearned) missing.push('火球→露娜（免费）');
       return {
         title: '置办行头',
@@ -4941,6 +5813,25 @@ export class Game {
       exploreGrid: EXPLORE_GRID,
       discoveryLine: `发现 ${this.foundPoiCount()}/${POI_TOTAL} · 区域 ${this.seenRegions.length}/${REGION_NAMES.length}`,
       touch: this.input.touchMode,
+      skillSlots: this.skillSlots.slice(0, 3).map((id, i) => {
+        const def = ACTIVE_SKILL_BY_ID[id];
+        return {
+          id,
+          key: SKILL_SLOT_LABELS[i] ?? String(i + 1),
+          name: def.name,
+          short: def.short,
+          icon: def.icon,
+          mp: def.mp,
+          cd: p.skillCd[id] ?? 0,
+          cdMax: this.skillCooldown(id),
+          locked: !this.activeSkillUnlocked(id),
+          color: def.color,
+        };
+      }),
+      weaponName: this.weaponDef()?.name ?? '未持武器',
+      comboStage: p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1,
+      comboActive: p.attackT > 0 || p.comboT > 0,
+      lockName: this.lockTarget && !this.lockTarget.dead ? this.lockTarget.name : null,
     };
   }
 
@@ -4967,20 +5858,43 @@ export class Game {
     return `${tag}调查 ${it.label}`;
   }
 
-  private skillRow(key: SkillKey, name: string, icon: number, cost: string, desc: string): InventoryView['skills'][number] {
+  private skillRow(
+    key: SkillKey,
+    name: string,
+    icon: number,
+    cost: string,
+    desc: string,
+    extra: { id?: string; kind?: 'basic' | 'active' | 'passive'; equippedSlot?: number } = {}
+  ): InventoryView['skills'][number] {
     const rank = this.skills[key];
     const locked = !this.skillUnlocked(key);
-    return { name, icon, cost, desc, locked, rank, maxRank: SKILL_MAX_RANK, canUpgrade: !locked && this.skillPoints > 0 && rank < SKILL_MAX_RANK };
+    return {
+      name,
+      icon,
+      cost,
+      desc,
+      locked,
+      rank,
+      maxRank: SKILL_MAX_RANK,
+      canUpgrade: !locked && this.skillPoints > 0 && rank < SKILL_MAX_RANK,
+      ...extra,
+    };
   }
 
   private buildInventory(): InventoryView {
     const p = this.player;
-    const outfit = this.adventurerOutfit();
+    const outfitId = this.currentOutfit();
+    const outfitDef = OUTFIT_BY_ID[outfitId];
+    const weapon = this.weaponDef();
     const allItems = [
       { name: '回复药水', icon: 6, count: this.items.potion, desc: 'H 饮用 · 恢复 40 生命' },
       { name: '金币', icon: 3, count: this.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
       { name: '墨', icon: 100, count: this.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
-      ...(outfit ? [{ name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '灰橙拼色 · 收在行囊底' }] : []),
+      ...(this.hasAdventurerOutfit()
+        ? [outfitId === 'civil'
+            ? { name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
+            : { name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '灰橙拼色 · 可在装备页切换' }]
+        : []),
       { name: '月光草', icon: 7, count: this.items.herb, desc: '炼金材料 · 可卖给行商' },
       { name: '史莱姆凝胶', icon: 8, count: this.items.gel, desc: '魔物素材 · 可卖给行商' },
       { name: '哥布林耳', icon: 9, count: this.items.ear, desc: '魔物素材 · 可卖给莉莉' },
@@ -4989,43 +5903,72 @@ export class Game {
     ];
     const wardUnlocked = p.level >= 2;
     const wardBonus = (0.3 + this.skills.ward * 0.25).toFixed(2);
+    const slotOf = (id: ActiveSkillId): number => this.skillSlots.indexOf(id);
+    const activeRow = (id: ActiveSkillId, desc: string): InventoryView['skills'][number] => {
+      const def = ACTIVE_SKILL_BY_ID[id];
+      const slot = slotOf(id);
+      const cost = slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
+      return this.skillRow(ACTIVE_SKILL_RANK_KEY[id], def.name, def.icon, cost, desc, {
+        id,
+        kind: 'active',
+        equippedSlot: slot,
+      });
+    };
+    const rankOf = (id: ActiveSkillId): number => this.skillRank(id);
     const skills: InventoryView['skills'] = [
       this.skillRow(
         'slash',
         '基础斩击',
         4,
-        'J · 无消耗',
-        this.equipment.sword ? `${this.swordDamage()} 伤害（每点 +2 · 等级每 2 级 +1）` : '未持剑 · 先在格伦处购置学徒短剑（12 金币）'
+        'J · 3 段连击',
+        this.equipment.sword && weapon
+          ? `${weapon.name} · 每段 ${this.swordDamage()} 基础伤害 · 第 3 段重击击退`
+          : '未持剑 · 先在格伦处购置学徒短剑（12 金币）',
+        { kind: 'basic', equippedSlot: -1 }
       ),
-      this.skillRow(
+      activeRow(
         'fire',
-        '火球术',
-        13,
-        'K · 4 MP',
-        this.flags.fireLearned ? `命中 ${this.fireballDamage()} 伤害（每点 +2）` : '未学 · 去星辉魔法塔找露娜（免费）'
+        this.flags.fireLearned
+          ? `命中 ${this.fireballDamage()} 伤害（每级 +2）· 自动追踪锁定目标 · 冷却 ${this.skillCooldown('fire').toFixed(1)}s`
+          : '未学 · 去星辉魔法塔找露娜（免费）'
+      ),
+      activeRow(
+        'rewrite',
+        this.flags.rewriteUnlocked
+          ? `屏障 ${this.rewriteBarrierDur().toFixed(1)}s 挡一次伤害 · 定身 ${this.rewriteStunDur().toFixed(1)}s · 冷却 ${this.skillCooldown('rewrite').toFixed(1)}s`
+          : '在西北遗迹拜访觉醒者·艾拉后解锁'
+      ),
+      activeRow(
+        'jump_slash',
+        `短位移跃斩 · 落地 ${10 + (weapon?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rankOf('jump_slash') * 3} 伤害 · 击退/踉跄 · 冷却 ${this.skillCooldown('jump_slash').toFixed(1)}s`
+      ),
+      activeRow(
+        'starlight',
+        `护盾 ${1 + (rankOf('starlight') >= 2 ? 1 : 0)} 层挡伤害 · 震退 ${6 + rankOf('starlight') * 3} 伤害 · 冷却 ${this.skillCooldown('starlight').toFixed(1)}s`
+      ),
+      activeRow(
+        'gust',
+        `向目标方向疾冲（无敌）· 路径 ${5 + rankOf('gust') * 2} 伤害 · 冷却 ${this.skillCooldown('gust').toFixed(1)}s`
+      ),
+      activeRow(
+        'crescent',
+        `扇形范围 ${56 + rankOf('crescent') * 6}px 重斩 · ${11 + (weapon?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rankOf('crescent') * 4} 伤害 · 冷却 ${this.skillCooldown('crescent').toFixed(1)}s`
       ),
       this.skillRow(
         'ward',
-        '星辉护体',
+        '星辉余韵',
         5,
         wardUnlocked ? '被动 · 已觉醒' : '觉醒 Lv.2 解锁',
-        wardUnlocked ? `受击无敌 +${wardBonus}s（每点 +0.25s）` : '觉醒度 Lv.2 解锁（受击无敌 +0.3s）'
+        wardUnlocked ? `受击无敌 +${wardBonus}s（每点 +0.25s）` : '觉醒度 Lv.2 解锁（受击无敌 +0.3s）',
+        { kind: 'passive', equippedSlot: -1 }
       ),
       this.skillRow(
         'step',
-        '疾风步',
+        '疾风步·轻身',
         11,
         'Shift · 无消耗',
-        `移动/疾行 +${Math.round((55 + this.skills.step * 6))}%（每点 +6%）`
-      ),
-      this.skillRow(
-        'rewrite',
-        '像素改写',
-        14,
-        this.flags.rewriteUnlocked ? `L · ${REWRITE_MP_COST} MP · 冷却 ${this.rewriteCdDur().toFixed(1)}s` : '拜访艾拉后解锁',
-        this.flags.rewriteUnlocked
-          ? `像素屏障 ${this.rewriteBarrierDur().toFixed(1)}s 挡一次伤害 · 定身 ${this.rewriteStunDur().toFixed(1)}s`
-          : '在西北遗迹拜访觉醒者·艾拉后解锁'
+        `移动/疾行 +${Math.round((55 + this.skills.step * 6))}%（每点 +6%）`,
+        { kind: 'passive', equippedSlot: -1 }
       ),
     ];
     const readHint =
@@ -5043,17 +5986,19 @@ export class Game {
       equips: [
         {
           slot: '武器',
-          name: '学徒短剑',
-          icon: 4,
-          desc: this.equipment.sword ? '挥剑伤害 +2（基础 4 → 6）· 剑身有一道像素裂痕' : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
-          equipped: this.equipment.sword,
+          name: weapon ? weapon.name : '未持武器',
+          icon: weapon?.icon ?? 4,
+          desc: weapon
+            ? `${weapon.desc} · 攻速×${weapon.speed} · 暴击 ${Math.round(weapon.crit * 100)}%`
+            : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
+          equipped: !!weapon,
         },
         {
-          slot: '防具',
-          name: '旧冒险装（蓝斗篷+束腰衣+棕靴）',
+          slot: '时装',
+          name: outfitDef.name,
           icon: 12,
-          desc: this.equipment.cloak ? '生命上限 +10（60 → 70）· 蓝斗篷青镶边' : '未购置 · 杂货商莉莉 8 金币（换上后才不穿冲锋衣）',
-          equipped: this.equipment.cloak,
+          desc: `${outfitDef.desc} · 已拥有：${['civil', ...(this.hasAdventurerOutfit() ? ['adventurer'] : [])].map((id) => OUTFIT_BY_ID[id as OutfitId].name).join(' / ')}`,
+          equipped: true,
         },
         {
           slot: '饰品',
@@ -5070,16 +6015,18 @@ export class Game {
           equipped: this.equipment.boots,
         },
         {
-          slot: outfit ? '已换下' : '着装',
-          name: outfit ? '现代冲锋衣（已换下）' : '现代冲锋衣（在身上）',
+          slot: outfitId === 'adventurer' ? '已换下' : this.hasAdventurerOutfit() ? '已收纳' : '未获得',
+          name: outfitId === 'adventurer' ? '现代冲锋衣（已换下）' : this.hasAdventurerOutfit() ? '旧冒险装（已收纳）' : '旧冒险装（未获得）',
           icon: 12,
-          desc: outfit ? '灰橙拼色冲锋衣 + 卫衣 + 牛仔裤 + 运动鞋 · 收在行囊底' : '灰橙拼色冲锋衣 · 还没换装',
+          desc: this.hasAdventurerOutfit()
+            ? '可在装备页切换时装（地图小人 / 头像 / 立绘同步）'
+            : '杂货商莉莉 8 金币（换上后可自由切换）',
           equipped: false,
         },
       ],
       stats: [
         { label: '觉醒度', value: `Lv.${p.level}` },
-        { label: '挥斩伤害', value: this.equipment.sword ? String(this.swordDamage()) : '未持剑' },
+        { label: '挥斩伤害', value: weapon ? String(this.swordDamage()) : '未持剑' },
         { label: '魔力恢复', value: `${this.mpRegenRate().toFixed(1)} / 秒` },
         { label: '累计击杀', value: String(this.quest.totalKills) },
       ],
@@ -5088,6 +6035,7 @@ export class Game {
       skillSel: this.skillSel,
       skillMsg: this.panelMsg,
       touch: this.input.touchMode,
+      skillSlots: [...this.skillSlots],
       hero: {
         level: p.level,
         hp: Math.ceil(p.hp),
@@ -5100,10 +6048,9 @@ export class Game {
         ink: this.items.ink,
         captured: this.capturedStrongholds().length,
         skillPoints: this.skillPoints,
-        outfit,
-        fullbody: outfit
-          ? this.assets.heroFullbody ?? this.assets.heroCivilFullbody
-          : this.assets.heroCivilFullbody ?? this.assets.heroFullbody,
+        outfit: outfitId !== 'civil',
+        outfitName: outfitDef.name,
+        fullbody: heroFullbodyImage(this.assets, outfitId),
       },
     };
   }
@@ -5150,8 +6097,9 @@ export class Game {
       this.renderDungeon(ctx);
       return;
     }
-    const camX = Math.round(this.cam.x);
-    const camY = Math.round(this.cam.y);
+    const shake = this.shakeOffset();
+    const camX = Math.round(this.cam.x + shake.x);
+    const camY = Math.round(this.cam.y + shake.y);
 
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
     this.world.drawStatic(ctx, camX, camY);
@@ -5159,6 +6107,8 @@ export class Game {
     this.renderHerbMarkers(ctx, camX, camY);
     this.renderStrongholdAnchors(ctx, camX, camY);
     this.renderDepthEntities(ctx, camX, camY);
+    this.renderSlash(ctx, camX, camY);
+    this.renderLockOn(ctx, camX, camY);
     this.renderRespawnFx(ctx, camX, camY);
     this.renderPickups(ctx, camX, camY);
     this.renderProjectiles(ctx, camX, camY);
@@ -5238,8 +6188,9 @@ export class Game {
       ctx.fillRect(0, 0, W, H);
       return;
     }
-    const camX = Math.round(this.cam.x);
-    const camY = Math.round(this.cam.y);
+    const shake = this.shakeOffset();
+    const camX = Math.round(this.cam.x + shake.x);
+    const camY = Math.round(this.cam.y + shake.y);
     ctx.drawImage(d.data.staticCanvas, camX, camY, W, H, 0, 0, W, H);
     ctx.fillStyle = 'rgba(4,6,18,0.34)';
     ctx.fillRect(0, 0, W, H);
@@ -5341,21 +6292,12 @@ export class Game {
     }
     list.push({
       y: this.player.y,
-      draw: () => {
-        drawEntitySprite(ctx, this.heroSheet(), this.player, {
-          time: this.time,
-          camX,
-          camY,
-          attackDuration: 0.36,
-          castDuration: 0.36,
-          hurtDuration: 0.26,
-          walkRate: 9,
-        });
-        this.renderSlash(ctx, camX, camY);
-      },
+      draw: () => this.drawHeroSprite(ctx, camX, camY),
     });
     list.sort((a, b) => a.y - b.y);
     for (const it of list) it.draw();
+    this.renderSlash(ctx, camX, camY);
+    this.renderLockOn(ctx, camX, camY);
     this.renderPickups(ctx, camX, camY);
     this.renderProjectiles(ctx, camX, camY);
     this.renderParticles(ctx, camX, camY);
@@ -5381,6 +6323,24 @@ export class Game {
       keybarAlpha: Math.min(1, this.hintBarT / 0.5),
       boss: boss ? { name: '哥布林王', hp: boss.hp, maxHp: boss.maxHp, phase: boss.bossPhase ?? 1 } : null,
       touch: this.input.touchMode,
+      skillSlots: this.skillSlots.slice(0, 3).map((id, i) => {
+        const def = ACTIVE_SKILL_BY_ID[id];
+        return {
+          id,
+          key: SKILL_SLOT_LABELS[i] ?? String(i + 1),
+          name: def.name,
+          short: def.short,
+          icon: def.icon,
+          mp: def.mp,
+          cd: this.player.skillCd[id] ?? 0,
+          cdMax: this.skillCooldown(id),
+          locked: !this.activeSkillUnlocked(id),
+          color: def.color,
+        };
+      }),
+      weaponName: this.weaponDef()?.name ?? '未持武器',
+      comboStage: this.player.attackT > 0 ? this.player.attackStage : this.player.comboT > 0 ? (this.player.comboNext + 2) % 3 : -1,
+      comboActive: this.player.attackT > 0 || this.player.comboT > 0,
     };
     drawDungeonHud(ctx, this.assets, hud, this.time);
     UI.drawToasts(ctx, this.toasts);
@@ -5701,16 +6661,7 @@ export class Game {
     list.push({
       y: this.player.y,
       draw: () => {
-        drawEntitySprite(ctx, this.heroSheet(), this.player, {
-          time: this.time,
-          camX,
-          camY,
-          attackDuration: 0.36,
-          castDuration: 0.36,
-          hurtDuration: 0.26,
-          walkRate: 9,
-        });
-        this.renderSlash(ctx, camX, camY);
+        this.drawHeroSprite(ctx, camX, camY);
         // 像素屏障（主世界同样可见）
         if (this.player.barrierT > 0) {
           const sx = Math.round(this.player.x - camX);
@@ -5721,6 +6672,17 @@ export class Game {
           ctx.setLineDash([5, 3]);
           ctx.strokeRect(sx - 15.5, sy - 43.5, 31, 45);
           ctx.setLineDash([]);
+        }
+        // 星辉护体：青色护盾环
+        if (this.player.starlightT > 0 && this.player.starlightCharges > 0) {
+          const sx = Math.round(this.player.x - camX);
+          const sy = Math.round(this.player.y - camY - 14);
+          const pulse = 0.55 + 0.35 * Math.sin(this.time * 8);
+          ctx.strokeStyle = `rgba(155,230,255,${pulse.toFixed(2)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, 19, 23, 0, 0, Math.PI * 2);
+          ctx.stroke();
         }
       },
     });
@@ -5737,7 +6699,7 @@ export class Game {
     if (n.id === 'mira' && (this.quest.stage === ST.WAKE || this.quest.stage === ST.REPORT)) mark = '!';
     if (n.id === 'aila' && this.quest.stage === ST.AILA) mark = '!';
     if (n.id === 'geln' && this.quest.stage === ST.GEAR && !this.equipment.sword) mark = '!';
-    if (n.id === 'lily' && this.quest.stage === ST.GEAR && !this.adventurerOutfit()) mark = '!';
+    if (n.id === 'lily' && this.quest.stage === ST.GEAR && !this.hasAdventurerOutfit()) mark = '!';
     if (n.id === 'luna' && this.quest.stage === ST.GEAR && !this.flags.fireLearned) mark = '!';
     if (n.id === 'rosa' && this.player.hp < this.player.maxHp && !mark) mark = '…';
     if (mark) {
@@ -5756,29 +6718,147 @@ export class Game {
     }
   }
 
+  /** 普攻/技能斩击弧光、落地环与星辉环（像素块采样，不依赖图片） */
   private renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
-    const p = this.player;
-    if (p.attackT <= 0) return;
-    const prog = 1 - p.attackT / 0.36;
-    if (prog < 0.18 || prog > 0.85) return;
-    const baseAng: Record<Dir, number> = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 };
-    const ang0 = baseAng[p.dir];
-    const sweep = -1.1 + prog * 2.2;
-    const cx = p.x - camX;
-    const cy = p.y - 10 - camY;
-    const alpha = Math.max(0.35, 1 - Math.abs(prog - 0.5) * 1.4);
-    for (let i = 0; i < 12; i++) {
-      const a = ang0 + sweep - 0.85 + (i / 11) * 1.7;
-      const r = 25 - (i % 2);
-      const x = Math.round(cx + Math.cos(a) * r);
-      const y = Math.round(cy + Math.sin(a) * r * 0.85);
-      ctx.fillStyle = `rgba(127,231,255,${(alpha * 0.85).toFixed(2)})`;
-      ctx.fillRect(x - 2, y - 2, 5, 5);
-      ctx.fillStyle = `rgba(236,254,255,${alpha.toFixed(2)})`;
-      ctx.fillRect(x - 1, y - 1, 3, 3);
-      ctx.fillStyle = `rgba(127,231,255,${(alpha * 0.5).toFixed(2)})`;
-      ctx.fillRect(Math.round(cx + Math.cos(a) * (r - 6)), Math.round(cy + Math.sin(a) * (r - 6) * 0.85), 2, 2);
+    for (const a of this.arcFx) {
+      const prog = Math.max(0, Math.min(1, 1 - a.t / a.maxT));
+      const alpha = Math.max(0, Math.min(1, 0.25 + (1 - prog) * 1.1));
+      const cx = a.x - camX;
+      const cy = a.y - camY;
+      ctx.globalAlpha = alpha;
+      if (a.kind === 'ring' || a.kind === 'burst') {
+        const rr = a.radius * (0.45 + 0.55 * Math.min(1, prog * 2.4));
+        ctx.strokeStyle = a.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rr, rr * 0.78, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = a.accent;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.max(2, rr - 4), Math.max(2, (rr - 4) * 0.78), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        const sweep = a.sweep;
+        const steps = Math.max(12, Math.round(sweep * 9));
+        const spin = a.angle - sweep / 2 + prog * sweep * 0.35;
+        for (let i = 0; i < steps; i++) {
+          const k = i / (steps - 1);
+          const ang = spin + k * sweep;
+          const bulge = 0.8 + 0.2 * Math.sin(k * Math.PI);
+          const rr = a.radius * bulge * (0.82 + 0.18 * prog);
+          const x = Math.round(cx + Math.cos(ang) * rr);
+          const y = Math.round(cy + Math.sin(ang) * rr * 0.8);
+          ctx.fillStyle = a.color;
+          ctx.fillRect(x - 2, y - 2, 5, 5);
+          ctx.fillStyle = a.accent;
+          ctx.fillRect(x - 1, y - 1, 3, 3);
+          const x2 = Math.round(cx + Math.cos(ang) * (rr - 7));
+          const y2 = Math.round(cy + Math.sin(ang) * (rr - 7) * 0.8);
+          ctx.fillStyle = a.color;
+          ctx.fillRect(x2, y2, 2, 2);
+        }
+      }
+      ctx.globalAlpha = 1;
     }
+  }
+
+  /** v1.6：有动作表时按普攻段数/跳斩列绘制；否则回退 16 列行走表 */
+  private drawHeroSprite(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+    const p = this.player;
+    const jump = this.jump;
+    const actionCol = jump ? 3 : p.attackT > 0 ? p.attackStage : -1;
+    const sheet = actionCol >= 0 ? heroActionImage(this.assets, this.currentOutfit()) : null;
+    if (sheet) {
+      const sx = Math.round(p.x - camX);
+      const sy = Math.round(p.y - camY);
+      ctx.fillStyle = 'rgba(4,6,16,0.42)';
+      ctx.fillRect(sx - 6, sy - 2, 12, 3);
+      ctx.fillRect(sx - 4, sy + 1, 8, 1);
+      const jumpY = jump ? -Math.sin(Math.max(0, Math.min(1, 1 - jump.t / jump.total)) * Math.PI) * 18 : 0;
+      const dir: Dir = this.dash ? dirFromVec(this.dash.vx, this.dash.vy) : p.dir;
+      const dx = sx - 12;
+      const dy = Math.round(sy - 28 + jumpY);
+      if (p.flashT > 0) {
+        const prev = ctx.filter;
+        ctx.filter = 'brightness(2.6) saturate(0.4)';
+        drawActionFrame(ctx, sheet, actionCol, DIR_ROW[dir], dx, dy);
+        ctx.filter = prev;
+      } else {
+        drawActionFrame(ctx, sheet, actionCol, DIR_ROW[dir], dx, dy);
+      }
+      return;
+    }
+    drawEntitySprite(ctx, this.heroSheet(), this.playerDrawState(), {
+      time: this.time,
+      camX,
+      camY,
+      attackDuration: this.jump ? 0.2 : 0.36,
+      castDuration: 0.36,
+      hurtDuration: 0.26,
+      walkRate: 9,
+    });
+  }
+
+  private playerDrawState(): PlayerState {
+    const p = this.player;
+    if (!this.jump && !this.dash) return p;
+    const copy: PlayerState = { ...p };
+    if (this.jump) {
+      const prog = Math.max(0, Math.min(1, 1 - this.jump.t / this.jump.total));
+      copy.y = p.y - Math.sin(prog * Math.PI) * 18;
+      copy.attackT = Math.max(0.001, this.jump.t);
+      copy.attackStage = 2;
+    }
+    if (this.dash) {
+      copy.dir = dirFromVec(this.dash.vx, this.dash.vy);
+      copy.attackT = Math.max(0.001, this.dash.t * 0.5);
+      copy.attackStage = 0;
+    }
+    return copy;
+  }
+
+  /** 自动锁定目标：金色准星 + 高亮血条 + 名称 */
+  private renderLockOn(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+    const t = this.lockTarget;
+    if (!t || t.dead) return;
+    const sx = Math.round(t.x - camX);
+    const sy = Math.round(this.monsterCenterY(t) - camY);
+    if (sx < -48 || sx > W + 48 || sy < -48 || sy > H + 48) return;
+    const pulse = 0.5 + 0.5 * Math.sin(this.time * 7);
+    const rr = t.kind === 'goblin_king' ? 26 : 15;
+    ctx.strokeStyle = `rgba(255,212,90,${(0.7 + 0.3 * pulse).toFixed(2)})`;
+    ctx.lineWidth = 2;
+    const L = 6;
+    for (const [ox, oy, dx, dy] of [
+      [-rr, -rr, 1, 1],
+      [rr, -rr, -1, 1],
+      [-rr, rr, 1, -1],
+      [rr, rr, -1, -1],
+    ] as [number, number, number, number][]) {
+      ctx.beginPath();
+      ctx.moveTo(sx + ox + dx * L, sy + oy);
+      ctx.lineTo(sx + ox, sy + oy);
+      ctx.lineTo(sx + ox, sy + oy + dy * L);
+      ctx.stroke();
+    }
+    ctx.fillStyle = `rgba(255,232,154,${(0.75 + 0.25 * pulse).toFixed(2)})`;
+    const ay = sy - rr - 14 - Math.round(pulse * 2);
+    ctx.fillRect(sx - 1, ay - 4, 3, 3);
+    ctx.fillRect(sx - 3, ay - 1, 7, 3);
+    ctx.fillRect(sx - 1, ay + 2, 3, 3);
+    const bw = t.kind === 'goblin_king' ? 44 : 28;
+    const bx = sx - Math.floor(bw / 2);
+    const by = sy - rr - 8;
+    ctx.fillStyle = 'rgba(8,9,20,0.88)';
+    ctx.fillRect(bx - 1, by - 1, bw + 2, 6);
+    ctx.fillStyle = '#4a1f26';
+    ctx.fillRect(bx, by, bw, 4);
+    ctx.fillStyle = '#ffd45a';
+    ctx.fillRect(bx, by, Math.round(bw * Math.max(0, Math.min(1, t.hp / t.maxHp))), 4);
+    ctx.fillStyle = '#fff6c0';
+    ctx.fillRect(bx, by, Math.round(bw * Math.max(0, Math.min(1, t.hp / t.maxHp))), 1);
+    UI.drawText(ctx, t.name, sx, by - 12, 9, '#ffe89a', 'center', 700, false);
   }
 
   private renderPickups(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
@@ -5870,7 +6950,13 @@ export class Game {
     for (const f of this.floaters) {
       const a = Math.max(0, Math.min(1, f.life / 0.4));
       ctx.globalAlpha = a;
-      UI.drawText(ctx, f.text, f.x - camX, f.y - camY, 10, f.color, 'center', 700);
+      const size = Math.round(10 * (f.scale ?? (f.crit ? 1.3 : 1)));
+      UI.drawText(ctx, f.text, f.x - camX, f.y - camY, size, f.color, 'center', f.crit ? 800 : 700);
+      if (f.crit) {
+        ctx.fillStyle = '#fff3b0';
+        ctx.fillRect(Math.round(f.x - camX) - 14, Math.round(f.y - camY) + 2, 3, 2);
+        ctx.fillRect(Math.round(f.x - camX) + 12, Math.round(f.y - camY) + 1, 2, 3);
+      }
       ctx.globalAlpha = 1;
     }
   }
@@ -6115,6 +7201,29 @@ export class Game {
   debugSetPlayerHp(hp: number, mp?: number): void {
     this.player.hp = Math.max(1, Math.min(this.player.maxHp, hp));
     if (mp !== undefined) this.player.mp = Math.max(0, Math.min(this.player.maxMp, mp));
+  }
+  /** v1.6 验收：直接授予/装备武器（不经过金币流程） */
+  debugGiveWeapon(id: WeaponId, equip = true): void {
+    if (!this.ownedWeapons.includes(id)) this.ownedWeapons.push(id);
+    this.equipment.sword = true;
+    this.flags.swordBought = true;
+    if (equip) this.equipment.weapon = id;
+  }
+  /** v1.6 验收：直接设置技能槽（0/1/2） */
+  debugSetSlot(slot: number, id: ActiveSkillId): void {
+    if (slot < 0 || slot > 2) return;
+    this.skillSlots[slot] = id;
+  }
+  /** v1.6 验收：在玩家面前生成一只测试魔物 */
+  debugSpawnMonster(kind: MonsterKind = 'goblin', dx = 30, dy = 0, hp = 40): Monster {
+    const m = this.createMonster(kind, this.player.x + dx, this.player.y + dy, 'normal', { hp });
+    if (this.inDungeon && this.dungeon) this.dungeon.monsters.push(m);
+    else this.monsters.push(m);
+    return m;
+  }
+  /** v1.6 验收：当前锁定目标名（无锁定返回 null） */
+  debugLockName(): string | null {
+    return this.lockTarget && !this.lockTarget.dead ? this.lockTarget.name : null;
   }
   debugSaveNow(): void {
     this.saveNow();

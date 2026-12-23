@@ -40,11 +40,11 @@ page.on('console', (m) => {
 });
 page.on('pageerror', (e) => pageErrors.push(String(e)));
 
-const report = { base: BASE, version: 'v1.4.0', steps: [], checks: [], consoleErrors, pageErrors };
+const report = { base: BASE, version: 'v1.6.0', steps: [], checks: [], consoleErrors, pageErrors };
 let shotNo = 0;
 const shot = async (name) => {
   shotNo++;
-  const file = `v12-${String(shotNo).padStart(2, '0')}-${name}.png`;
+  const file = `v16-${String(shotNo).padStart(2, '0')}-${name}.png`;
   await page.screenshot({ path: path.join(SHOTS, file) });
   return file;
 };
@@ -79,6 +79,16 @@ const state = async () =>
         castT: Number(g.player.castT.toFixed(2)),
       },
       equipment: { ...g.equipment },
+      ownedWeapons: [...g.ownedWeapons],
+      skillSlots: [...g.skillSlots],
+      comboHits: g.comboHits,
+      lockName: g.debugLockName ? g.debugLockName() : null,
+      skillCd: { ...g.player.skillCd },
+      attackStage: g.player.attackStage,
+      comboNext: g.player.comboNext,
+      starlightT: Number((g.player.starlightT ?? 0).toFixed(2)),
+      heroActionsLoaded: !!g.assets.heroActions,
+      heroCivilActionsLoaded: !!g.assets.heroCivilActions,
       heroSheet: g.assets.heroCivil && g.heroSheet() === g.assets.heroCivil ? 'civil' : 'hero',
       heroPortrait: g.heroPortrait(),
       quest: { ...g.quest },
@@ -193,7 +203,7 @@ const advancePrologue = async (max = 40) => {
     });
     if (info.mode !== 'prologue' || info.phase !== 'explore' || !info.dlg) return;
     await page.keyboard.press('e');
-    await sleep(120);
+    await sleep(160);
   }
 };
 
@@ -317,6 +327,12 @@ try {
   check('title menu (no save): 新游戏 / 存档管理', JSON.stringify(s.title.items.map((i) => i.label)) === JSON.stringify(['新游戏', '存档管理']), s.title.items);
   check('modern key art loaded 1920x1080 + crops', !!s.modern && s.modern.keyart && s.modern.keyart[0] === 1920 && s.modern.keyart[1] === 1080 && s.modern.phone && s.modern.canvas && s.modern.window, s.modern);
   check('hero-civil sprite + HD portrait loaded', s.heroCivilLoaded && s.heroSheet === 'civil' && s.heroPortrait === 16, { heroCivilLoaded: s.heroCivilLoaded, heroSheet: s.heroSheet, portrait: s.heroPortrait });
+  const actionAssets = await page.evaluate(() => {
+    const a = window.__pixelIsekai.assets;
+    const dim = (img) => (img ? [img.naturalWidth, img.naturalHeight] : null);
+    return { hero: dim(a.heroActions), civil: dim(a.heroCivilActions) };
+  });
+  check('v1.6 Doubao action sheets loaded (4×4, 288×384)', actionAssets.hero && actionAssets.hero[0] === 288 && actionAssets.hero[1] === 384 && actionAssets.civil && actionAssets.civil[0] === 288 && actionAssets.civil[1] === 384, actionAssets);
   await step('title');
 
   await logicalClick(240, 124);
@@ -327,10 +343,10 @@ try {
   await press('Enter', 600);
   s = await state();
   check('prologue starts (slot 1)', s.mode === 'prologue' && s.prologue && s.activeSlot === 0, { mode: s.mode, activeSlot: s.activeSlot });
-  check('v2 save created at prologue start (stage 0, no gear, 0 coin)', await page.evaluate(() => {
+  check('v5 save created at prologue start (stage 0, no gear, 0 coin, default slots)', await page.evaluate(() => {
     const raw = window.localStorage.getItem('pixel-isekai-save-slot-0');
     const d = raw ? JSON.parse(raw) : null;
-    return !!d && d.version === 4 && d.prologueSeen === false && d.quest.stage === 0 && d.items.coin === 0 && d.items.potion === 0 && d.equipment.sword === false && d.equipment.cloak === false && d.flags.swordBought === false && Array.isArray(d.explored) && d.explored.length === 24 && !!d.discoveries;
+    return !!d && d.version === 5 && d.prologueSeen === false && d.quest.stage === 0 && d.items.coin === 0 && d.items.potion === 0 && d.equipment.sword === false && d.equipment.cloak === false && d.equipment.weapon === '' && d.equipment.outfit === 'civil' && Array.isArray(d.ownedWeapons) && d.ownedWeapons.length === 0 && JSON.stringify(d.skillSlots) === JSON.stringify(['fire', 'rewrite', 'jump_slash']) && d.flags.swordBought === false && Array.isArray(d.explored) && d.explored.length === 24 && !!d.discoveries;
   }), null);
   await step('new-game-prologue');
 
@@ -374,7 +390,7 @@ try {
   check('landed in modern windbreaker, no sword / no magic / 0 coin / 0 potion', s.quest.stage === 0 && s.heroSheet === 'civil' && s.heroPortrait === 16 && s.equipment.sword === false && s.equipment.cloak === false && s.items.coin === 0 && s.items.potion === 0 && s.swordDmg === 0 && s.flags.fireLearned === false, { stage: s.quest.stage, eq: s.equipment, items: s.items, swordDmg: s.swordDmg, sheet: s.heroSheet, portrait: s.heroPortrait });
   check('prologue watched flag saved (v2)', await page.evaluate(() => {
     const d = JSON.parse(window.localStorage.getItem('pixel-isekai-save-slot-0'));
-    return d.version === 4 && d.prologueSeen === true && d.prologueMode === 'watched';
+    return d.version === 5 && d.prologueSeen === true && d.prologueMode === 'watched';
   }), null);
   const groundRendered = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
@@ -395,11 +411,11 @@ try {
   await step('prologue-watched');
 
   // ================= 落镇：J/K 拦截 → 罗兰 / 世界边缘 → 米拉登记 =================
-  await press('j', 90);
+  await press('j', 160);
   s = await state();
   check('J blocked before sword purchase (hint)', s.player.attackT === 0 && s.floaters.some((f) => f.includes('手里没家伙')), { attackT: s.player.attackT, floaters: s.floaters });
   await sleep(450);
-  await press('k', 90);
+  await press('k', 180);
   s = await state();
   check('K blocked before learning fireball (hint)', s.projectiles.length === 0 && s.floaters.some((f) => f.includes('不会魔法')), { projectiles: s.projectiles, floaters: s.floaters });
   await sleep(300);
@@ -454,7 +470,7 @@ try {
   s = await state();
   check('bought 学徒短剑: -12 coin, sword equipped, swordDmg 6', beforeSword.items.coin === 20 && s.equipment.sword === true && s.flags.swordBought === true && s.items.coin === 8 && s.swordDmg === 6, { coin: s.items.coin, eq: s.equipment, dmg: s.swordDmg, flag: s.flags.swordBought });
   check('still in modern windbreaker before buying outfit', s.heroSheet === 'civil' && s.heroPortrait === 16, { sheet: s.heroSheet, portrait: s.heroPortrait, eq: s.equipment });
-  await press('j', 80);
+  await press('j', 150);
   s = await state();
   check('J unlocked after sword purchase', s.player.attackT > 0, { attackT: s.player.attackT });
   await sleep(380);
@@ -505,7 +521,7 @@ try {
   s = await state();
   check('learned fireball → flag + stage 2 (go back to Mira)', s.flags.fireLearned === true && s.quest.stage === 2 && s.player.mp === 30, { fire: s.flags.fireLearned, stage: s.quest.stage, mp: s.player.mp });
   const mpBeforeK = s.player.mp;
-  await press('k', 90);
+  await press('k', 160);
   s = await state();
   check('K unlocked after learning fireball: cast + MP cost', s.player.castT > 0 && (s.player.mp < mpBeforeK - 2 || s.projectiles.some((p) => p.kind === 'fireball')), { castT: s.player.castT, mp: s.player.mp, mpBeforeK, projectiles: s.projectiles });
   await sleep(700);
@@ -554,6 +570,103 @@ try {
   s = await state();
   check('3 kills → stage 4 + 委托尾款 +20 金币 +10 墨', s.quest.stage === 4 && s.quest.kills >= 3 && s.items.ink >= 10 && s.items.coin >= 20, { stage: s.quest.stage, kills: s.quest.kills, ink: s.items.ink, coin: s.items.coin });
   await step('after-grind');
+
+  // ================= v1.6：自动锁定 / 3 段连击 / 跳斩 / 火球自动瞄准 =================
+  await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    window.__v16SavedMonsters = g.monsters;
+    window.__v16SavedPos = { x: g.player.x, y: g.player.y };
+    g.monsters = [];
+    g.debugWarp(200, 200);
+    g.player.dir = 'right';
+    g.player.level = Math.max(2, g.player.level);
+    g.player.maxMp = Math.max(60, g.player.maxMp);
+    g.player.mp = g.player.maxMp;
+    g.comboHits = 0;
+    g.debugSpawnMonster('goblin', 30, 0, 500);
+    const m2 = g.debugSpawnMonster('goblin', 58, 14, 500);
+    m2.name = '哥布林·乙';
+  });
+  await sleep(320);
+  s = await state();
+  check('v1.6 auto-lock picks nearest enemy', s.lockName === '哥布林', s.lockName);
+  await sleep(500);
+  const lock2 = (await state()).lockName;
+  check('v1.6 auto-lock stable (no jitter)', lock2 === '哥布林', lock2);
+  await shot('v16-lock');
+  const dummyHp0 = await page.evaluate(() => window.__pixelIsekai.game.monsters[0].hp);
+  for (let i = 0; i < 3; i++) await press('j', 200);
+  for (let i = 0; i < 18; i++) {
+    if ((await state()).comboHits >= 3) break;
+    await sleep(100);
+  }
+  const comboInfo = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const m = g.monsters[0];
+    return { hp: m.hp, hits: g.comboHits, stage: g.player.attackStage, next: g.player.comboNext, floaters: g.floaters.map((f) => f.text), actions: !!g.assets.heroActions, critFloater: g.floaters.some((f) => !!f.crit) };
+  });
+  check('v1.6 3-hit combo: 3 hits with stages, damage, action frames', comboInfo.hits >= 3 && comboInfo.hp < dummyHp0 - 20 && comboInfo.actions === true, { dummyHp0, ...comboInfo });
+  await shot('v16-combo-3hit');
+  const jumpBefore = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.player.mp = g.player.maxMp;
+    g.monsters[1].x = g.player.x + 420;
+    g.lockTarget = null;
+    g.lockT = 0;
+    return { mp: g.player.mp, hp: g.monsters[0].hp };
+  });
+  await press('u', 260);
+  for (let i = 0; i < 20; i++) {
+    if (!(await page.evaluate(() => !!window.__pixelIsekai.game.jump))) break;
+    await sleep(80);
+  }
+  await sleep(250);
+  const jumpInfo = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return { mp: g.player.mp, cd: g.player.skillCd.jump_slash, hp: g.monsters[0].hp, jump: !!g.jump };
+  });
+  check('v1.6 jump slash (U): 5 MP + cooldown + landing damage', jumpInfo.cd > 0 && jumpInfo.mp <= jumpBefore.mp - 3 && jumpInfo.hp < jumpBefore.hp && jumpInfo.jump === false, { jumpBefore, ...jumpInfo });
+  await shot('v16-jump-slash');
+  const fireBefore = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.player.mp = g.player.maxMp;
+    g.monsters[0].x = g.player.x + 88;
+    g.monsters[0].y = g.player.y;
+    g.monsters[1].x = g.player.x + 420;
+    g.lockTarget = null;
+    g.lockT = 0;
+    return { hp: g.monsters[0].hp, mp: g.player.mp };
+  });
+  for (let i = 0; i < 20; i++) {
+    const ready = await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      return !g.jump && !g.pendingSkill && !g.dash && g.player.recoverT <= 0;
+    });
+    if (ready) break;
+    await sleep(80);
+  }
+  await press('k', 250);
+  for (let i = 0; i < 18; i++) {
+    if ((await page.evaluate(() => window.__pixelIsekai.game.monsters[0].hp)) < fireBefore.hp) break;
+    await sleep(100);
+  }
+  const fireInfo = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return { hp: g.monsters[0].hp, cd: g.player.skillCd.fire, mp: g.player.mp };
+  });
+  check('v1.6 fireball (K) auto-aims locked target', fireInfo.cd > 0 && fireInfo.hp < fireBefore.hp && fireInfo.mp < fireBefore.mp - 1, { fireBefore, ...fireInfo });
+  await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.monsters = window.__v16SavedMonsters;
+    g.player.x = window.__v16SavedPos.x;
+    g.player.y = window.__v16SavedPos.y;
+    g.player.mp = g.player.maxMp;
+    g.projectiles = [];
+    g.lockTarget = null;
+    g.lockT = 0;
+  });
+  await sleep(150);
+  await step('v16-combat');
 
   // ================= v1.5：掉落以素材为主，少数怪才直接掉金币 =================
   const dropRates = await page.evaluate(() => {
@@ -611,7 +724,30 @@ try {
   check('skill point allocated to 基础斩击', s.skills.slash === 1 && s.skillPoints === spBefore - 1 && s.swordDmg === swBefore + 2, { skills: s.skills, spBefore, spAfter: s.skillPoints, swBefore, swAfter: s.swordDmg });
   await sleep(200);
   await shot('skills-panel-after');
+  // v1.6：技能页切换 3 个技能槽 + 技能升级数值生效
+  await page.evaluate(() => window.__pixelIsekai.game.debugGrantPoints(2));
+  for (let i = 0; i < 4; i++) await press('s', 140);
+  await press('3', 260);
+  s = await state();
+  check('v1.6 skill page assigns selected skill to slot 3 (U)', s.skillSlots[2] === 'starlight' && s.skillSlots.length === 3, s.skillSlots);
+  await shot('skills-panel-slot3');
+  await press('w', 140);
+  await press('3', 260);
+  s = await state();
+  check('v1.6 skill slot restored to 跳斩 (U)', s.skillSlots[2] === 'jump_slash', s.skillSlots);
+  const fireRankBefore = await page.evaluate(() => ({ rank: window.__pixelIsekai.game.skills.fire, dmg: window.__pixelIsekai.game.fireballDamage() }));
+  await press('w', 140);
+  await press('w', 140);
+  await press('Enter', 300);
+  const fireRankAfter = await page.evaluate(() => ({ rank: window.__pixelIsekai.game.skills.fire, dmg: window.__pixelIsekai.game.fireballDamage() }));
+  check('v1.6 skill upgrade raises fireball rank + damage', fireRankAfter.rank === fireRankBefore.rank + 1 && fireRankAfter.dmg === fireRankBefore.dmg + 2, { fireBefore: fireRankBefore, fireAfter: fireRankAfter });
   await press('b', 300);
+  const hudCheck = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const h = g.buildHud();
+    return { slots: (h.skillSlots ?? []).map((x) => `${x.key}:${x.name}`), weapon: h.weaponName, touch: h.touch, combo: h.comboActive };
+  });
+  check('v1.6 HUD exposes 3 skill slots (K/L/U) + weapon name', hudCheck.slots.length === 3 && hudCheck.slots[0] === 'K:火球术' && hudCheck.slots[1] === 'L:像素改写' && hudCheck.slots[2] === 'U:跳斩' && hudCheck.weapon === '学徒短剑' && hudCheck.touch === false, hudCheck);
 
   const rwT = await page.evaluate(nearestMonster, null);
   if (rwT) await warps(rwT.tx - 1.4, rwT.ty);
@@ -741,7 +877,7 @@ try {
 
   // ================= 存档：自动保存（v4）→ reload → 继续游戏 =================
   const savedBefore = await page.evaluate(() => JSON.parse(window.localStorage.getItem('pixel-isekai-save-slot-0')));
-  check('autosave v4 contains equipment/flags/gear state + exploration', savedBefore.version === 4 && savedBefore.equipment.sword === true && savedBefore.equipment.cloak === true && savedBefore.flags.swordBought === true && savedBefore.flags.outfitBought === true && savedBefore.flags.fireLearned === true && savedBefore.skills.slash === 1 && savedBefore.strongholds.pond.captured === true && savedBefore.explored.length === 24 && savedBefore.explored.some((r) => r !== 0) && savedBefore.discoveries.camp_north?.found === true && savedBefore.seenRegions.length >= 2, { v: savedBefore.version, eq: savedBefore.equipment, flags: { sword: savedBefore.flags.swordBought, outfit: savedBefore.flags.outfitBought, fire: savedBefore.flags.fireLearned }, slash: savedBefore.skills.slash, explored: savedBefore.explored.filter((r) => r !== 0).length, seen: savedBefore.seenRegions });
+  check('autosave v5 contains equipment/flags/gear state + weapons/slots + exploration', savedBefore.version === 5 && savedBefore.equipment.sword === true && savedBefore.equipment.cloak === true && savedBefore.equipment.weapon === 'apprentice_sword' && savedBefore.equipment.outfit === 'adventurer' && savedBefore.ownedWeapons.includes('apprentice_sword') && Array.isArray(savedBefore.skillSlots) && savedBefore.skillSlots.length === 3 && savedBefore.flags.swordBought === true && savedBefore.flags.outfitBought === true && savedBefore.flags.fireLearned === true && savedBefore.skills.slash === 1 && savedBefore.strongholds.pond.captured === true && savedBefore.explored.length === 24 && savedBefore.explored.some((r) => r !== 0) && savedBefore.discoveries.camp_north?.found === true && savedBefore.seenRegions.length >= 2, { v: savedBefore.version, eq: savedBefore.equipment, owned: savedBefore.ownedWeapons, slots: savedBefore.skillSlots, flags: { sword: savedBefore.flags.swordBought, outfit: savedBefore.flags.outfitBought, fire: savedBefore.flags.fireLearned }, slash: savedBefore.skills.slash, explored: savedBefore.explored.filter((r) => r !== 0).length, seen: savedBefore.seenRegions });
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('body[data-ready="1"]', { timeout: 20000 });
   await sleep(800);
@@ -951,6 +1087,40 @@ try {
   await shot('panel-role');
   await press('3', 300);
   await shot('panel-equip');
+  // v1.6：装备页购买/切换武器 + 时装切换（地图小人/头像/立绘一致）
+  const eqBefore = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return { coin: g.items.coin, owned: [...g.ownedWeapons], weapon: g.equipment.weapon, outfit: g.equipment.outfit, sword: g.equipment.sword };
+  });
+  await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.items.coin = Math.max(g.items.coin, 100);
+    g.skillSel = 0;
+  });
+  await press('Enter', 300);
+  s = await state();
+  check('v1.6 equipment page buys/equips 铁剑 (weapon stats apply)', s.equipment.weapon === 'iron_sword' && s.ownedWeapons.includes('iron_sword') && s.swordDmg > 6, { eq: s.equipment, owned: s.ownedWeapons, dmg: s.swordDmg });
+  await press('Enter', 300);
+  s = await state();
+  check('v1.6 equipment page buys/equips 疾风双刃', s.equipment.weapon === 'gale_dualblade' && s.ownedWeapons.includes('gale_dualblade'), { eq: s.equipment, owned: s.ownedWeapons });
+  await shot('v16-equip-weapons');
+  await press('s', 160);
+  await press('Enter', 300);
+  s = await state();
+  check('v1.6 outfit switch to civil syncs sprite + portrait', s.equipment.outfit === 'civil' && s.heroSheet === 'civil' && s.heroPortrait === 16, { outfit: s.equipment.outfit, sheet: s.heroSheet, portrait: s.heroPortrait });
+  await shot('v16-outfit-civil');
+  await press('Enter', 300);
+  s = await state();
+  check('v1.6 outfit switch back to adventurer syncs sprite + portrait', s.equipment.outfit === 'adventurer' && s.heroSheet === 'hero' && s.heroPortrait === 0, { outfit: s.equipment.outfit, sheet: s.heroSheet, portrait: s.heroPortrait });
+  await page.evaluate((b) => {
+    const g = window.__pixelIsekai.game;
+    g.items.coin = b.coin;
+    g.ownedWeapons = b.owned;
+    g.equipment.weapon = b.weapon;
+    g.equipment.outfit = b.outfit;
+    g.equipment.sword = b.sword;
+    g.saveNow();
+  }, eqBefore);
   await press('b', 280);
   await page.evaluate(() => window.__pixelIsekai.game.debugTalk('lily'));
   await sleep(300);
@@ -1021,7 +1191,7 @@ try {
   let downloadInfo = null;
   try {
     const [download] = await Promise.all([page.waitForEvent('download', { timeout: 2500 }), logicalClick(124, 208)]);
-    const outPath = path.join(VERIFY, 'v12-exported-save-slot1.json');
+    const outPath = path.join(VERIFY, 'v16-exported-save-slot1.json');
     await download.saveAs(outPath);
     downloadInfo = { name: download.suggestedFilename(), bytes: fs.statSync(outPath).size };
   } catch (err) {
@@ -1039,7 +1209,7 @@ try {
       return null;
     }
   });
-  check('exported JSON is save version 4 with gear/flags/exploration', !!exported && exported.version === 4 && exported.equipment.sword === true && exported.equipment.cloak === true && exported.flags.fireLearned === true && exported.flags.swordBought === true && Array.isArray(exported.explored) && exported.explored.length === 24 && !!exported.discoveries, exported && { v: exported.version, eq: exported.equipment, flags: exported.flags });
+  check('exported JSON is save version 5 with gear/flags/weapons/slots/exploration', !!exported && exported.version === 5 && exported.equipment.sword === true && exported.equipment.cloak === true && exported.equipment.weapon === 'apprentice_sword' && exported.equipment.outfit === 'adventurer' && Array.isArray(exported.ownedWeapons) && exported.ownedWeapons.includes('apprentice_sword') && Array.isArray(exported.skillSlots) && exported.skillSlots.length === 3 && exported.flags.fireLearned === true && exported.flags.swordBought === true && Array.isArray(exported.explored) && exported.explored.length === 24 && !!exported.discoveries, exported && { v: exported.version, eq: exported.equipment, owned: exported.ownedWeapons, slots: exported.skillSlots, flags: exported.flags });
 
   const badImport = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
@@ -1087,7 +1257,7 @@ try {
     }
     return { ok, msg: g.slotMsg, raw, stageMap };
   });
-  check('v1.1 save imports + migrates to v4 stage 6, flags & equipment kept', v1Import.ok && v1Import.raw.version === 4 && v1Import.raw.quest.stage === 6 && v1Import.raw.flags.swordBought === true && v1Import.raw.flags.outfitBought === true && v1Import.raw.flags.fireLearned === true && v1Import.raw.equipment.sword === true && v1Import.raw.equipment.cloak === true && v1Import.raw.items.coin === 45 && Array.isArray(v1Import.raw.explored) && v1Import.raw.explored.length === 24, { msg: v1Import.msg, v: v1Import.raw.version, stage: v1Import.raw.quest.stage, flags: v1Import.raw.flags, eq: v1Import.raw.equipment });
+  check('v1.1 save imports + migrates to v5 stage 6, flags/equipment kept + weapon/outfit/slots derived', v1Import.ok && v1Import.raw.version === 5 && v1Import.raw.quest.stage === 6 && v1Import.raw.flags.swordBought === true && v1Import.raw.flags.outfitBought === true && v1Import.raw.flags.fireLearned === true && v1Import.raw.equipment.sword === true && v1Import.raw.equipment.cloak === true && v1Import.raw.equipment.weapon === 'apprentice_sword' && v1Import.raw.equipment.outfit === 'adventurer' && Array.isArray(v1Import.raw.skillSlots) && v1Import.raw.skillSlots.length === 3 && v1Import.raw.items.coin === 45 && Array.isArray(v1Import.raw.explored) && v1Import.raw.explored.length === 24, { msg: v1Import.msg, v: v1Import.raw.version, stage: v1Import.raw.quest.stage, flags: v1Import.raw.flags, eq: v1Import.raw.equipment, slots: v1Import.raw.skillSlots });
   const mapOk = [0, 1, 2, 3, 5, 7, 8].every((old) => {
     const m = v1Import.stageMap[old];
     const want = { 0: 0, 1: 3, 2: 4, 3: 5, 5: 7, 7: 9, 8: 10 }[old];
@@ -1206,6 +1376,8 @@ try {
     skillPoints: finalSave.skillPoints,
     skills: finalSave.skills,
     equipment: finalSave.equipment,
+    ownedWeapons: finalSave.ownedWeapons,
+    skillSlots: finalSave.skillSlots,
     flags: finalSave.flags,
     items: finalSave.items,
     captured: Object.entries(finalSave.strongholds)
@@ -1217,7 +1389,7 @@ try {
     day: finalSave.day,
     hours: Number(finalSave.hours.toFixed(2)),
   };
-  check('final save v4 has all required fields', finalSave.version === 4 && finalSave.prologueSeen === true && finalSave.quest.stage === 10 && finalSave.flags.endingSeen === true && finalSave.flags.epilogue === true && finalSave.flags.swordBought === true && finalSave.flags.outfitBought === true && finalSave.flags.fireLearned === true && finalSave.equipment.sword === true && finalSave.equipment.cloak === true && finalSave.skills.slash === 1 && finalSave.player.level >= 2 && Array.isArray(finalSave.explored) && finalSave.explored.length === 24 && !!finalSave.discoveries && Array.isArray(finalSave.seenRegions) && finalSave.seenRegions.length >= 2, report.finalSaveSummary);
+  check('final save v5 has all required fields incl weapon/outfit/skillSlots', finalSave.version === 5 && finalSave.prologueSeen === true && finalSave.quest.stage === 10 && finalSave.flags.endingSeen === true && finalSave.flags.epilogue === true && finalSave.flags.swordBought === true && finalSave.flags.outfitBought === true && finalSave.flags.fireLearned === true && finalSave.equipment.sword === true && finalSave.equipment.cloak === true && finalSave.equipment.weapon === 'apprentice_sword' && finalSave.equipment.outfit === 'adventurer' && Array.isArray(finalSave.ownedWeapons) && finalSave.ownedWeapons.includes('apprentice_sword') && Array.isArray(finalSave.skillSlots) && finalSave.skillSlots.length === 3 && finalSave.skills.slash === 1 && finalSave.player.level >= 2 && Array.isArray(finalSave.explored) && finalSave.explored.length === 24 && !!finalSave.discoveries && Array.isArray(finalSave.seenRegions) && finalSave.seenRegions.length >= 2, report.finalSaveSummary);
   await shot('epilogue-continued');
   await step('final');
   report.finalState = await state();
@@ -1246,12 +1418,21 @@ try {
       buttons: Array.from(document.querySelectorAll('.tbtn')).map((b) => b.getAttribute('data-act')),
       joystick: !!document.getElementById('joystick'),
       touchClass: document.body.classList.contains('touch'),
-      touchKeysRewrite: (() => {
+      touchKeys: (() => {
         const m = g.mode;
         g.mode = 'play';
-        const k = g.touchKeys('rewrite');
+        const out = { s1: g.touchKeys('skill1'), s2: g.touchKeys('skill2'), s3: g.touchKeys('skill3'), attack: g.touchKeys('attack') };
         g.mode = m;
-        return k;
+        return out;
+      })(),
+      layout: (() => {
+        const rect = (sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+        };
+        return { attack: rect('.tbtn.a'), s1: rect('.tbtn.s1'), s2: rect('.tbtn.s2'), s3: rect('.tbtn.s3'), interact: rect('.tbtn.e'), potion: rect('.tbtn.h'), bag: rect('.tbtn.bag'), pause: rect('.tbtn.pause'), joy: rect('#joystick'), canvas: rect('#game-canvas') };
       })(),
       titleItems: g.titleView().items.map((i) => i.label),
       canvas: (() => {
@@ -1260,8 +1441,30 @@ try {
       })(),
     };
   });
-  await tpage.screenshot({ path: path.join(SHOTS, `v12-${String(++shotNo).padStart(2, '0')}-touch-title.png`) });
-  check('touch controls mounted incl. rewrite button (7 buttons)', touchInfo.touchMode === true && touchInfo.joystick === true && touchInfo.buttons.includes('rewrite') && touchInfo.buttons.length === 7 && touchInfo.touchKeysRewrite.includes('l'), touchInfo);
+  await tpage.screenshot({ path: path.join(SHOTS, `v16-${String(++shotNo).padStart(2, '0')}-touch-title.png`) });
+  check(
+    'touch controls mounted: 8 buttons incl 3 skill slots + attack/interact/potion/bag/pause',
+    touchInfo.touchMode === true &&
+      touchInfo.joystick === true &&
+      touchInfo.buttons.length === 8 &&
+      ['attack', 'skill1', 'skill2', 'skill3', 'interact', 'potion', 'bag', 'pause'].every((id) => touchInfo.buttons.includes(id)) &&
+      JSON.stringify(touchInfo.touchKeys.s1) === JSON.stringify(['k']) &&
+      JSON.stringify(touchInfo.touchKeys.s2) === JSON.stringify(['l']) &&
+      JSON.stringify(touchInfo.touchKeys.s3) === JSON.stringify(['u']),
+    touchInfo
+  );
+  const L = touchInfo.layout;
+  const overlap = (a, b) => !!a && !!b && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  check(
+    'touch layout: big attack bottom-right + 3 skills, bag top-left, pause top-right, no button overlap',
+    !!L.attack && L.attack.w >= 60 && L.attack.x > 700 && L.attack.y > 280 &&
+      !!L.s1 && !!L.s2 && !!L.s3 && [L.s1, L.s2, L.s3].every((b) => b && b.w >= 44) &&
+      !!L.bag && L.bag.x < 80 && L.bag.y < 60 &&
+      !!L.pause && L.pause.x > 740 && L.pause.y < 60 &&
+      !!L.joy && L.joy.x < 80 && L.joy.y > 260 &&
+      !overlap(L.attack, L.s1) && !overlap(L.attack, L.s2) && !overlap(L.attack, L.s3) && !overlap(L.potion, L.s2) && !overlap(L.potion, L.s3),
+    L
+  );
   report.touch = touchInfo;
   const tbox = await tpage.locator('#game-canvas').boundingBox();
   const tclick = async (lx, ly) => {
@@ -1270,7 +1473,7 @@ try {
   await tclick(240, 126);
   await sleep(400);
   check('touch slots panel opened', (await tpage.evaluate(() => window.__pixelIsekai.game.mode)) === 'slots', await tpage.evaluate(() => window.__pixelIsekai.game.mode));
-  await tpage.screenshot({ path: path.join(SHOTS, `v12-${String(++shotNo).padStart(2, '0')}-touch-slots.png`) });
+  await tpage.screenshot({ path: path.join(SHOTS, `v16-${String(++shotNo).padStart(2, '0')}-touch-slots.png`) });
   await tclick(348, 74);
   await sleep(700);
   check('touch prologue starts', (await tpage.evaluate(() => window.__pixelIsekai.game.mode)) === 'prologue', await tpage.evaluate(() => window.__pixelIsekai.game.mode));
@@ -1282,7 +1485,7 @@ try {
     return { mode: g.mode, phase: g.prologue?.phase, transSkipped: g.prologue?.transSkipped, visited: g.prologue?.visited };
   });
   check('touch skip → recap card (not abrupt cut)', tRecap.mode === 'prologue' && tRecap.phase === 'recap', tRecap);
-  await tpage.screenshot({ path: path.join(SHOTS, `v12-${String(++shotNo).padStart(2, '0')}-touch-prologue-recap.png`) });
+  await tpage.screenshot({ path: path.join(SHOTS, `v16-${String(++shotNo).padStart(2, '0')}-touch-prologue-recap.png`) });
   await tclick(240, 160);
   await sleep(2600);
   const tTown = await tpage.evaluate(() => {
@@ -1302,7 +1505,34 @@ try {
   });
   check('touch skip lands in Dawnstar: civil outfit, 0 coin, no sword/magic, skipped flag', tTown.mode === 'play' && tTown.stage === 0 && tTown.coin === 0 && tTown.sword === false && tTown.cloak === false && tTown.fire === false && tTown.sheet === 'civil' && tTown.prologueMode === 'skipped' && tTown.prologueSeen === true, tTown);
   await sleep(400);
-  await tpage.screenshot({ path: path.join(SHOTS, `v12-${String(++shotNo).padStart(2, '0')}-touch-town.png`) });
+  await tpage.screenshot({ path: path.join(SHOTS, `v16-${String(++shotNo).padStart(2, '0')}-touch-town.png`) });
+  // v1.6 触屏紧凑 HUD + 3 技能键实按：普攻/跳斩
+  const tHud = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const h = g.buildHud();
+    const th = g.touchHudState();
+    g.debugGiveWeapon('apprentice_sword');
+    g.player.level = 2;
+    g.player.maxMp = 60;
+    g.player.mp = 60;
+    g.monsters = [];
+    g.debugSpawnMonster('goblin', 30, 0, 300);
+    return { touch: h.touch, slots: (h.skillSlots ?? []).map((x) => `${x.key}:${x.name}`), th: th.skills.map((x) => x.label) };
+  });
+  check('touch compact HUD has 3 skill slots + touch state', tHud.touch === true && tHud.slots.length === 3 && tHud.slots[0] === 'K:火球术' && tHud.slots[1] === 'L:像素改写' && tHud.slots[2] === 'U:跳斩' && tHud.th.join(',') === '火球,改写,跳斩', tHud);
+  await sleep(450);
+  await tpage.locator('.tbtn.s3').tap();
+  for (let i = 0; i < 20; i++) {
+    if ((await tpage.evaluate(() => window.__pixelIsekai.game.player.skillCd.jump_slash)) > 0) break;
+    await sleep(100);
+  }
+  await sleep(250);
+  const tSkill = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return { cd: g.player.skillCd.jump_slash, mp: g.player.mp, lock: g.debugLockName(), mode: g.mode, btnText: document.querySelector('.tbtn.s3 .tlabel')?.textContent };
+  });
+  check('touch skill 3 (跳斩) triggers skill + cooldown + lock', tSkill.cd > 0 && tSkill.mp < 58 && tSkill.lock === '哥布林' && tSkill.btnText === '跳斩', tSkill);
+  await tpage.screenshot({ path: path.join(SHOTS, 'v16-touch-play.png') });
   await tpage.evaluate(() => window.__pixelIsekai.game.debugTalk('roland'));
   await sleep(350);
   const tDlg = await tpage.evaluate(() => {
@@ -1310,7 +1540,7 @@ try {
     return { mode: g.mode, dataset: document.body.dataset.gameMode, line: g.dialogue?.lines[0]?.text };
   });
   check('touch dialogue shows and hides touch controls via data-game-mode', tDlg.mode === 'dialogue' && tDlg.dataset === 'dialogue' && !!tDlg.line, tDlg);
-  await tpage.screenshot({ path: path.join(SHOTS, `v12-${String(++shotNo).padStart(2, '0')}-touch-dialogue.png`) });
+  await tpage.screenshot({ path: path.join(SHOTS, `v16-${String(++shotNo).padStart(2, '0')}-touch-dialogue.png`) });
   check('touch context console/page errors empty', tErrors.length === 0 && tConsole.length === 0, { tErrors, tConsole });
   await touchCtx.close();
 
@@ -1327,8 +1557,8 @@ try {
 report.consoleErrors = consoleErrors;
 report.pageErrors = pageErrors;
 await browser.close();
-fs.writeFileSync(path.join(VERIFY, 'v12-playtest-report.json'), JSON.stringify(report, null, 2));
-fs.writeFileSync(path.join(SHOTS, 'playtest-v12-report.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(path.join(VERIFY, 'v16-playtest-report.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(path.join(SHOTS, 'playtest-v16-report.json'), JSON.stringify(report, null, 2));
 console.log(
   JSON.stringify(
     {

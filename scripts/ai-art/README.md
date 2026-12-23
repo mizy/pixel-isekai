@@ -43,6 +43,7 @@
 | `characters.json` | 9 位角色的描述、背景色（品红/纯绿）、原始源图路径、表情格选择、HD 规格（`hd.scale=3`、帧 72×96、头像 512、立绘高 1024）、`extras` 立绘提示词；只含文本配置，不含大图 |
 | `generate.mjs` | 串行调用 `pnpm doubao:image --new-chat`（`execFile` 参数数组，不做 shell 拼接）；拒图时同一 prompt 立刻兜底 `pnpm codebuddy:image`；原始图复制到 `.verify/ai-art/raw/<id>-<asset>.png`，日志 `.verify/ai-art/generation-log.json` |
 | `generate-extra.mjs` | 串行生成 `extras`（主角全身立绘 `hero-fullbody` 等）→ `.verify/ai-art/raw/<id>.png`，日志 `.verify/ai-art/extra-generation-log.json`；沿用同一豆包/兜底规则 |
+| `--asset actions`（v1.6） | 用 `characters.json` 的 `actionPromptTemplate` 生成 4×4 动作表（行=down/up/left/right，列=普攻 1/2/3 段 + 跳斩）→ `.verify/ai-art/raw/{hero,hero-civil}-actions.png`；`build.mjs` 的 `buildActionSheet` 切片/量化输出 `public/assets/ai/sprites/{hero,hero-civil}-actions.png`（288×384，72×96/帧，≤32 色），并记录到 `manifest.json` / `build-report.json` |
 | `build-scene-portraits.mjs` | 生成非角色说话者（旧卷轴 12 / 世界边缘 13）的 512×512 高清像素徽记 `portraits-hd/scene-12.png`、`scene-13.png`（程序化，不调用 AI），避免对话回退 40×40 小表 |
 | `build.mjs` | 可复跑后处理：HSV chroma key → 清阴影/毛边 → 连通域去噪 → 边缘去溢色 → 4×4 / 4×2 切格校验 → **面积均值缩到 72×96 帧 / 512×512 头像**（不再裁脸，按完整 bbox 居中入方图）→ ≤32 色量化 → **1152×384 精灵表** + `portraits.png`（旧 40×40 表）+ `portraits-hd/*.png` + `hero-fullbody.png` → 联系表、`manifest.json`、`build-report.json` |
 | `verify-shots.mjs` | 旧版 2026-12-21 早间角色实机截图脚本（历史记录，仍可运行） |
@@ -89,6 +90,7 @@ node scripts/ai-art/verify-env-shots.mjs http://localhost:5184   # 历史环境�
 # 1) 生成（需要 CAH 仓库的豆包链路，串行、一次一个请求；已有 raw 默认跳过）
 node scripts/ai-art/generate.mjs                # 或 pnpm ai-art:generate
 node scripts/ai-art/generate-extra.mjs          # 立绘等 extras（hero-fullbody）
+node scripts/ai-art/generate.mjs --only hero,hero-civil --asset actions  # v1.6 动作表（豆包）
 # 2) 后处理（确定性、可重复跑）
 node scripts/ai-art/build.mjs                   # 或 pnpm ai-art:build（精灵表 3× + 512 头像 + 立绘）
 node scripts/ai-art/build-scene-portraits.mjs   # 场景头像 512（旧卷轴/世界边缘）

@@ -55,6 +55,10 @@
         "bg": "magenta",
         "desc": "The hero: a handsome, cool and kind young male adventurer, short fluffy layered dark navy-blue hair with natural messy strands, absolutely NO headband, NO hairband, NO forehead band or strap of any kind, hair only on his head, clear bright blue eyes, blue hooded cloak with bright cyan trim, dark belted adventurer tunic, brown leather boots, a short apprentice sword sheathed at his belt, a tiny ink bottle pendant hanging from his belt",
         "negative": "CRITICAL: the hero wears absolutely no headband, no hairband, no forehead band, no brow strap and no head wrap - only his natural short dark navy-blue hair."
+      },
+      "actions": {
+        "source": ".verify/ai-art/raw/hero-actions.png",
+        "description": "a young wandering hero with short dark navy-blue hair and a cyan headband, blue hooded cloak with bright cyan trim, dark belted tunic, brown boots, carrying a short apprentice sword"
       }
     },
     {
@@ -321,7 +325,11 @@
         "pick": 1
       },
       "mirror": true,
-      "paletteMax": 32
+      "paletteMax": 32,
+      "actions": {
+        "source": ".verify/ai-art/raw/hero-civil-actions.png",
+        "description": "a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, holding a short apprentice sword in the right hand"
+      }
     }
   ],
   "sharedSprites": {
@@ -471,5 +479,6 @@
         "geln-sprite"
       ]
     }
-  }
+  },
+  "actionPromptTemplate": "16-bit pixel art RPG character action sprite sheet, square 1:1 image, 4 columns x 4 rows grid, 16 equal square cells filling the whole image, perfectly aligned grid cells, no borders, no grid lines, no text, no labels, no watermark, no UI. Same single character in every cell: {desc}. Top-down three-quarter view, chibi proportions about 2.5 heads tall, big head, small body, same face, hairstyle, costume, sword and colors in all 16 frames, each figure centered in its cell with even margins, fully visible. Row 1 facing down toward the camera: combat actions. Row 2 facing up, back view: combat actions. Row 3 facing left: combat actions. Row 4 facing right: combat actions. Column 1 left to right: quick horizontal sword slash, light first combo hit. Column 2: wide backhand slash, second combo hit. Column 3: heavy overhead wide slash with strong follow-through, third combo finisher. Column 4: airborne jumping downward slash, sword raised, body mid-leap. Simple large color clusters, minimal detail, bold 2-3px dark outline, chunky hard-edged pixels, crisp clean pixel blocks, no anti-aliasing, limited palette of 16-24 colors, sprite readable at 24x32 pixels. Solid flat {bgLabel} background (exact {bgHex}), one uniform flat background color with no gradient and no vignette, no ground shadow, no cast shadow, no shadow ellipse under the feet, no extra characters, no background objects."
 }

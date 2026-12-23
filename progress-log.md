@@ -358,3 +358,24 @@
   - `pnpm build`：通过（vite 6.4.6，20 modules，dist JS ≈ 286.24 kB / gzip 101.48 kB）。
   - `node scripts/playtest.mjs http://localhost:5184`：**153/153 检查通过**，exit 0，`consoleErrors=[]`、`pageErrors=[]`，70 张截图；新增 `debugDropRates` 固定种子统计：普通怪素材 >0.9 份/只、金币率 <20%，守卫/精英素材与金币率更高，擦除团 0 金币。
 - **文档**：`README.md`（怪物掉落与行商经济）、`game-spec.md`、`world-bible.md`、`index.html`、`package.json` / `src/config.ts` → v1.5.0。
+
+## 2026-12-23 · v1.6 战斗动作重做 + 3 技能槽 + 自动锁定 + 移动端 UI + 豆包动作美术 + 武器/时装骨架
+
+- **3 段普攻连击（`src/game.ts`）**：`COMBO_BASE` 三段独立前摇/判定/后摇（时长 0.34/0.36/0.52s、命中 0.10/0.11/0.17s、范围 ×1.0/1.06/1.24、伤害倍率 ×1.0/1.15/1.7、击退 5/6/15），第 3 段重击带 0.45s 踉跄；连段窗口 0.62s、输入缓冲、命中后 0.06s 可取消后摇接下一段，技能可直接取消普攻后摇。武器 `speed/comboScale/reach/knockback/crit` 全部真实生效。
+- **打击爽感**：命中顿帧 hitstop（普通 0.036s / 重击 0.075s / 跳斩 0.07s，上限 0.11s）、屏幕震动、像素块采样斩击弧光/落地环/星辉环、命中火花与暴击星屑、受击闪白、击退、伤害数字（暴击金色 `-N!` 且放大）、WebAudio 合成新音效（swing1/2/3、heavy、crit、jump、land、shield、dash、lock）。`src/audio.ts` 无外部音频文件。
+- **自动锁定**：158px 内最近目标（当前目标 -26 滞回、朝向扇形 -10、精英 -6），1.25s 锁定时长防抖，>238px/死亡/离场自动取消；金色准星 + 高亮血条 + 名称；普攻/火球（轻微追踪）/跳斩/疾风步/月牙斩均对准锁定目标，无目标按朝向。
+- **3 主动技能槽（默认 槽1 K 火球 / 槽2 L 像素改写 / 槽3 U 跳斩）**：新增 `src/skills.ts` 技能库（火球术、像素改写、跳斩、星辉护体、疾风步、月牙斩），每技能有 MP/冷却/前摇/判定/后摇/图标/解锁与等级成长；技能点与解锁流程保留（火球=露娜、改写=艾拉、跳斩/月牙斩=持武器、星辉护体/疾风步=Lv.2）。行囊技能页改为 9 行（基础斩击 + 6 主动 + 2 被动）+ 右侧详情/等级/3 槽位按钮/加点按钮，支持 W/S 选择、Enter 加点、1/2/3 装备到槽位与触屏点击。HUD 桌面左下/触屏底部居中显示 3 技能槽（图标 + 键位 + MP + 冷却遮罩/锁定态）与武器/连段指示；地牢 HUD 同步。
+- **移动端 UI**：`src/touch.ts` 改为 8 键（右下大普攻 + 3 技能 + 交互/药水；左上「行囊」/右上「暂停」），DOM 按钮显示技能图标与冷却数字/遮罩；`src/style.css` 使用 `env(safe-area-inset-*)`，844×390 横屏（`max-height:430px`）与 320 高两档收缩，竖屏顶部「横屏游玩体验更佳」提示；`src/ui.ts` 触屏紧凑 HUD 只保留血/魔/经验条 + 小地图 + 任务一行 + 3 技能槽 + 夜潮警示，隐藏地盘/任务追踪大面板与按键条；弹窗模式继续隐藏控件。桌面键位不变。
+- **武器表（`src/weapons.ts`）**：学徒短剑（+2 攻 / 攻速 ×1.0 / 暴击 10%）、铁剑（+5 攻 / 攻速 ×0.86 / 击退 ×1.4 / 顿帧 +0.012 / 暴击 12% / 30 金币）、疾风双刃（+3 攻 / 攻速 ×1.28 / 暴击 22% / 24 金币）；装备页武器行点击/Enter 购买或切换，HUD/行囊/伤害数值同步。
+- **时装表（`src/outfits.ts`）**：`civil` 现代冲锋衣（hero-civil 表/头像 16）、`adventurer` 旧冒险装（hero 表/头像 0，+10 HP）、`starlight` 预留；装备页时装行/换下记录行点击/Enter 切换，地图小人、对话头像、角色页立绘、装备页文案一致。
+- **存档 v5（`src/save.ts`）**：`SAVE_VERSION=5`；新增 `equipment.weapon/outfit`、`ownedWeapons`、`skillSlots`、`skills.jumpSlash/starlight/gust/crescent`；v1–v4 自动迁移（已有剑 → apprentice_sword + ownedWeapons；cloak/outfitBought → adventurer；技能槽/新技能默认值），原有字段与阶段/据点/探索数据保留。
+- **豆包动作美术**：扩展 `scripts/ai-art/characters.json`（`actionPromptTemplate` + `hero/hero-civil.actions`）、`generate.mjs --asset actions`、`build.mjs`（`buildActionSheet`）。实际调用豆包 Seedream 5.0 Flash 成功生成 `hero-actions`（31.2s，4.62MB）与 `hero-civil-actions`（35.3s，4.79MB），切片输出 `public/assets/ai/sprites/hero-actions.png` 与 `hero-civil-actions.png`（4×4，288×384，72×96/帧，≤32 色；行 down/up/left/right，列 普攻1/2/3 + 跳斩），接入 `src/assets.ts`（`heroActionImage/drawActionFrame`）、`src/asset-meta.json#actionSheet`、`scripts/ai-art/manifest.json`；缺图自动回退 16 列行走表。基础瓦片继续使用既有豆包 env 管线产出的 24 格 tileset（草地/土路/石板/水面/石墙材质等），未在 v1.6 重新生成。
+- **文档/版本**：`README.md`、`game-spec.md`（§11 v1.6 补充）、`progress-log.md`、`task-plan.md`、`asset-manifest.md`、`world-bible.md`、`scripts/ai-art/README.md`、`index.html`；`package.json` / `src/config.ts` → **1.6.0 / v1.6.0**。
+- **验证（2026-12-23 CST 实跑）**：
+  - `pnpm typecheck`：通过（tsc --noEmit，0 error）。
+  - `pnpm build`：通过（vite 6.4.6，dist JS ≈ 321.53 kB / gzip 114.06 kB）。
+  - `node scripts/playtest.mjs http://localhost:5184`：**170/170 检查通过**，exit 0，`failed=null`，`consoleErrors=[]`、`pageErrors=[]`，76 张截图（`.shots/v16-*.png`）；报告 `.verify/v16-playtest-report.json`、`.shots/playtest-v16-report.json`、`.verify/v16-exported-save-slot1.json`。新增检查：动作表加载（288×384）、v5 新档默认字段、自动锁定命中/稳定不抖动、3 段连击命中与动作帧、跳斩 MP/冷却/落地伤害、火球自动瞄准、技能页槽位切换与火球升级数值、HUD 3 技能槽、装备页购买/切换铁剑与疾风双刃、时装切换（小人/头像同步）、v5 自动存档/导出/v1 旧档迁移/最终存档字段、触屏 8 键布局/紧凑 HUD/触屏跳斩。
+  - `node .verify/touch-check.mjs`（844×390 DPR2 hasTouch）：全部通过，8 按钮、技能键 K/L/U 映射、大普攻右下、行囊左上/暂停右上、摇杆左下、按钮不重叠、canvas 679×382、紧凑 HUD 3 槽、触屏跳斩触发；截图 `.shots/v16-touch-title.png`、`.shots/v16-touch-play.png`。
+  - 截图人工核查：`.shots/v16-desktop-combo.png`（连段/锁定/技能槽/武器名）、`.shots/v16-desktop-skills.png`（9 行技能页 + 槽位/加点）、`.shots/v16-desktop-equip3.png`（武器/时装）、`.shots/v16-touch-play.png`（844×390 紧凑 HUD + 8 键布局）、`.shots/v16-*-touch-*.png`。
+  - `pnpm run lint`：未配置（N/A）。
+- **已知限制**：动作表为每段单帧姿态（连续感由弧光/位移/顿帧/粒子/时序补足）；星辉旅装为预留项；基础瓦片沿用既有豆包 tileset；真机触屏手感未评估；未 commit/push。

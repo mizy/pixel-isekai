@@ -1,4 +1,5 @@
 import { ACTION_FRAMES, DIR_ROW, PORTRAIT_HD_SIZE, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from './config';
+import { OUTFIT_BY_ID, type OutfitId } from './outfits';
 import type { AnimState, Monster, SpriteName } from './types';
 
 export interface EnvSprite {
@@ -68,6 +69,9 @@ export interface Assets {
   heroCivil: HTMLImageElement | null;
   /** 主角现代装全身立绘（可选）；缺失时回退 hero-fullbody */
   heroCivilFullbody: HTMLImageElement | null;
+  /** v1.6：主角动作表（4×4，行=down/up/left/right，列=普攻1/2/3/跳斩；72×96/帧，288×384） */
+  heroActions: HTMLImageElement | null;
+  heroCivilActions: HTMLImageElement | null;
   /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
   modern: ModernAssets | null;
   tileset: HTMLImageElement;
@@ -75,10 +79,40 @@ export interface Assets {
   env: EnvAssets | null;
 }
 
-/** 主角当前着装对应的行走表：cloak=true（已买旧冒险装）→ 冒险者 hero.png；否则现代冲锋衣 hero-civil.png */
-export function heroSpriteImage(a: Assets, adventurerOutfit: boolean): HTMLImageElement {
-  if (!adventurerOutfit && a.heroCivil) return a.heroCivil;
+/** 主角当前时装对应的行走表（outfits.ts 统一映射）：现代冲锋衣 hero-civil.png，其余 hero.png */
+export function heroSpriteImage(a: Assets, outfit: OutfitId): HTMLImageElement {
+  const def = OUTFIT_BY_ID[outfit] ?? OUTFIT_BY_ID.civil;
+  if (def.sheet === 'hero-civil' && a.heroCivil) return a.heroCivil;
   return a.sprites.hero;
+}
+
+/** 主角当前时装对应的角色页全身立绘（缺失时回退另一套） */
+export function heroFullbodyImage(a: Assets, outfit: OutfitId): HTMLImageElement | null {
+  const def = OUTFIT_BY_ID[outfit] ?? OUTFIT_BY_ID.civil;
+  if (def.fullbody === 'hero-civil') return a.heroCivilFullbody ?? a.heroFullbody;
+  return a.heroFullbody ?? a.heroCivilFullbody;
+}
+
+/** 主角当前时装对应的动作表（v1.6；缺失时返回 null，由调用方回退 16 列行走表） */
+export function heroActionImage(a: Assets, outfit: OutfitId): HTMLImageElement | null {
+  const def = OUTFIT_BY_ID[outfit] ?? OUTFIT_BY_ID.civil;
+  if (def.sheet === 'hero-civil') return a.heroCivilActions ?? a.heroActions;
+  return a.heroActions ?? a.heroCivilActions;
+}
+
+/** 绘制动作表的一帧（4 列 × 4 行，逻辑 24×32） */
+export function drawActionFrame(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  col: number,
+  row: number,
+  dx: number,
+  dy: number
+): void {
+  const srcW = Math.max(1, Math.floor(img.naturalWidth / 4));
+  const srcH = Math.max(1, Math.floor(img.naturalHeight / 4));
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, (col % 4) * srcW, (row % 4) * srcH, srcW, srcH, dx, dy, SPRITE_W, SPRITE_H);
 }
 
 const SPRITE_NAMES: SpriteName[] = [
@@ -199,7 +233,9 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
 
 export async function loadAssets(): Promise<Assets> {
   const base = `${import.meta.env.BASE_URL}assets/`;
-  const [panel, icons, portraits, tileset, env, heroFullbody, heroCivil, heroCivilFullbody, modernKeyart, modernPhone, modernCanvas, modernWindow, ...rest] = await Promise.all([
+  // 现代装全身立绘暂未产出（public 里没有这张图；请求它会让浏览器吃 404 并打断加载网络），恒为 null → 回退 hero-fullbody
+  const heroCivilFullbody: HTMLImageElement | null = null;
+  const [panel, icons, portraits, tileset, env, heroFullbody, heroCivil, heroActions, heroCivilActions, modernKeyart, modernPhone, modernCanvas, modernWindow, ...rest] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -210,7 +246,8 @@ export async function loadAssets(): Promise<Assets> {
     loadEnvAssets(base),
     loadOptional(`${base}ai/hero-fullbody.png`),
     loadOptional(`${base}ai/sprites/hero-civil.png`),
-    loadOptional(`${base}ai/hero-civil-fullbody.png`),
+    loadOptional(`${base}ai/sprites/hero-actions.png`),
+    loadOptional(`${base}ai/sprites/hero-civil-actions.png`),
     loadOptional(`${base}ai/modern/keyart.png`),
     loadOptional(`${base}ai/modern/phone.png`),
     loadOptional(`${base}ai/modern/canvas.png`),
@@ -233,7 +270,21 @@ export async function loadAssets(): Promise<Assets> {
   const modern: ModernAssets | null = modernKeyart
     ? { keyart: modernKeyart, phone: modernPhone, canvas: modernCanvas, window: modernWindow }
     : null;
-  return { sprites, panel, icons, portraits, portraitsHd, heroFullbody, heroCivil, heroCivilFullbody, modern, tileset, env };
+  return {
+    sprites,
+    panel,
+    icons,
+    portraits,
+    portraitsHd,
+    heroFullbody,
+    heroCivil,
+    heroCivilFullbody,
+    heroActions,
+    heroCivilActions,
+    modern,
+    tileset,
+    env,
+  };
 }
 
 export interface SpriteDrawOpts {

@@ -80,6 +80,10 @@ export interface Monster extends AnimState {
   elite?: boolean;
   /** 被「像素改写」定身的剩余时间 */
   stunT?: number;
+  /** v1.6：重击踉跄/击倒（剩余时间，暂停行动） */
+  knockT?: number;
+  /** v1.6：最近一次受击是否暴击（用于受击特效） */
+  lastCrit?: boolean;
   /** 击杀时额外掉落的墨 */
   inkDrop?: number;
   /** Boss 专用状态 */
@@ -153,6 +157,10 @@ export interface Projectile {
   owner?: ProjectileOwner;
   dmg?: number;
   kind?: ProjectileKind;
+  /** v1.6：自动锁定目标（玩家火球轻微追踪） */
+  target?: Monster;
+  /** v1.6：玩家弹道暴击标记 */
+  crit?: boolean;
 }
 
 export interface Particle {
@@ -174,6 +182,9 @@ export interface FloatingText {
   color: string;
   life: number;
   maxLife: number;
+  /** v1.6：暴击/重击数字放大高亮 */
+  crit?: boolean;
+  scale?: number;
 }
 
 export interface Lamp {

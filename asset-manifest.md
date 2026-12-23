@@ -9,6 +9,8 @@
 > 重新生成：`pnpm assets` 重画程序化素材（确定性，无网络）；`pnpm ai-art:build` 重切 AI 角色成品（读取 `.verify/ai-art/raw/`）；`pnpm ai-env:build` 重切/拼装 AI 环境成品（读取 `.verify/ai-env/raw/`）；`pnpm ai-art:generate` / `pnpm ai-env:generate` 串行重新生图（需 CAH 豆包链路）。**`pnpm assets` 不触碰 `public/assets/ai/`，不会冲掉 AI 角色/环境成品。**
 
 > **v1.2 新增（2026-12-22）**：第一幕现代幕 `public/assets/ai/modern/{keyart,phone,canvas,window}.png`（豆包 Seedream 5.0 Flash）与现代装主角 `sprites/hero-civil.png` / `portraits-hd/hero-civil.png`；原始图 `.verify/ai-modern/`、`.verify/ai-art/raw/hero-civil-*`，配置 `scripts/ai-art/modern.json`、`characters.json`（`hero-civil`），清单 `scripts/ai-art/modern-manifest.json`、`manifest.json`。详见文末 **§0-V12**。
+>
+> **v1.6 新增（2026-12-23）**：主角动作表 `public/assets/ai/sprites/hero-actions.png` 与 `hero-civil-actions.png`（4×4，288×384，72×96/帧，≤32 色；行=down/up/left/right，列=普攻 1/2/3 段 + 跳斩），由豆包 Seedream 5.0 Flash 生成（`--asset actions`）并经 `build.mjs` 切片；原始 2048 图在 `.verify/ai-art/raw/{hero,hero-civil}-actions.png`（不入库）；配置见 `characters.json`（`actionPromptTemplate`/`actions`），清单见 `manifest.json`，布局见 `src/asset-meta.json#actionSheet`。**AI disclosure：动作表由 AI 生成**。基础瓦片（草地/土路/石板/水面/森林/遗迹/木地板 + 墙体/屋顶材质）继续使用 2026-12-21 豆包 env 管线产出的 `public/assets/ai/env/tileset.png`（24 格，384×192）。
 
 ## 0-HD. 高清渲染 / 资产 / 字体升级（2026-12-21 晚，当前生效口径）
 

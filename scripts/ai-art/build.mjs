@@ -833,6 +833,79 @@ function buildSpriteSheet(char, rawWalk, mode, fallbackHue) {
   };
 }
 
+// ---------------- v1.6 build action sheet（4×4：行=down/up/left/right，列=普攻1/普攻2/普攻3/跳斩） ----------------
+function buildActionSheet(char, raw, mode, fallbackHue) {
+  const bgHue = estimateBgHue(raw.data, raw.width, raw.height, mode, fallbackHue);
+  const { cells } = gridCells(raw, 4, 4);
+  const cellResults = cells.map((c, idx) => {
+    const keyed = keyCell(c.raw, c.w, c.h, mode, bgHue);
+    return { ...keyed, row: c.row, col: c.col, validation: validateWalkCell(keyed, idx) };
+  });
+  const invalid = cellResults.filter((c) => !c.validation.ok);
+  if (invalid.length > 0) {
+    const err = new Error(
+      `action grid validation failed (${invalid.length}/16 cells): ` +
+        invalid.map((v) => `r${v.row}c${v.col}[${v.validation.reasons.join(',')}]`).join('; ')
+    );
+    err.validation = { bgHue, cells: cellResults.map((c) => c.validation) };
+    throw err;
+  }
+  const maxW = Math.max(...cellResults.map((c) => c.bbox.w));
+  const maxH = Math.max(...cellResults.map((c) => c.bbox.h));
+  const scale = Math.min((22 * HD) / maxW, (28 * HD) / maxH);
+  const allFrames = [];
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const frame = downsampleFrame(cellResults[r * 4 + c], scale);
+      const opaque = countOpaque(frame);
+      if (opaque < 25 * HD * HD) throw new Error(`downsampled action frame r${r}c${c} too small (${opaque}px)`);
+      allFrames.push(frame);
+    }
+  }
+  const joined = new Uint8ClampedArray(FRAME_W * FRAME_H * 4 * allFrames.length);
+  allFrames.forEach((f, i) => joined.set(f, i * FRAME_W * FRAME_H * 4));
+  const freq = buildFreq(joined);
+  const k = char.paletteMax ?? 32;
+  let palette = quantize(freq, k);
+  palette = sanitizePalette(palette, mode, bgHue);
+  if (palette.length > k) palette = palette.slice(0, k);
+  mapPixelsToPalette(joined, palette);
+  allFrames.forEach((_, i) => {
+    const off = i * FRAME_W * FRAME_H * 4;
+    allFrames[i].set(joined.subarray(off, off + FRAME_W * FRAME_H * 4));
+  });
+  let residualKey = 0;
+  const cols = 4, rows = 4;
+  const sheet = new Uint8ClampedArray(FRAME_W * cols * FRAME_H * rows * 4);
+  allFrames.forEach((f, idx) => {
+    const row = Math.floor(idx / cols), col = idx % cols;
+    for (let y = 0; y < FRAME_H; y++) {
+      for (let x = 0; x < FRAME_W; x++) {
+        const si = (y * FRAME_W + x) * 4;
+        const di = ((row * FRAME_H + y) * (FRAME_W * cols) + col * FRAME_W + x) * 4;
+        sheet[di] = f[si]; sheet[di + 1] = f[si + 1]; sheet[di + 2] = f[si + 2]; sheet[di + 3] = f[si + 3];
+        if (f[si + 3] && f[si + 3] >= 128 && strongKeyLike(f[si], f[si + 1], f[si + 2], mode, bgHue)) residualKey++;
+      }
+    }
+  });
+  if (residualKey > 0) throw new Error(`residual key-colored pixels in action sheet: ${residualKey}`);
+  return {
+    sheet,
+    width: FRAME_W * cols,
+    height: FRAME_H * rows,
+    bgHue: +bgHue.toFixed(1),
+    palette: paletteHex(palette),
+    residualKey,
+    validation: {
+      cells: cellResults.map((c) => c.validation),
+      maxW,
+      maxH,
+      scale: +scale.toFixed(5),
+      layout: { rows: ['down', 'up', 'left', 'right'], cols: ['combo1', 'combo2', 'combo3', 'jump_slash'] },
+    },
+  };
+}
+
 // ---------------- build portraits (legacy 40 + HD 512) ----------------
 function quantizePortrait(data, w, h, char, mode, bgHue, k) {
   if (w <= 64) removeIsolated(data, w, h);
@@ -1169,6 +1242,38 @@ for (const char of chars) {
       sheetData: sprite.sheet,
       portraitInfo: { chosen: portrait.chosen },
     };
+    // v1.6：可选动作表（豆包生成后接入；缺失时游戏回退旧 16 列精灵表）
+    if (char.actions) {
+      const actSrc = path.resolve(ROOT, char.actions.source);
+      if (fs.existsSync(actSrc)) {
+        try {
+          const rawAct = await readImageData(actSrc);
+          const act = buildActionSheet(char, rawAct, mode, fallbackHue);
+          const actOut = path.join(OUT_SPRITES, `${char.sprite}-actions.png`);
+          writePng(actOut, act.width, act.height, act.sheet);
+          entry.actions = {
+            file: rel(actOut),
+            width: act.width,
+            height: act.height,
+            paletteSize: act.palette.length,
+            palette: act.palette,
+            bgHue: act.bgHue,
+            residualKey: act.residualKey,
+            validation: act.validation,
+            sha256: sha256File(actOut),
+          };
+          results[char.id].actions = true;
+          writePng(path.join(SHOTS, `ai-art-${char.id}-actions.png`), act.width, act.height, act.sheet);
+          console.log(`  -> ${rel(actOut)} ${act.width}x${act.height} (actions), palette ${act.palette.length}`);
+        } catch (err) {
+          entry.actionsError = err.message;
+          report.errors.push({ id: `${char.id}-actions`, error: err.message });
+          console.error(`[ERROR] ${char.id}-actions: ${err.message}`);
+        }
+      } else {
+        console.log(`[skip-actions] ${char.id}: missing ${rel(actSrc)}`);
+      }
+    }
     // 单独预览图（便于排查）：1152×384 精灵表 + 40×40 旧头像 + 512×512 HD 头像
     writePng(path.join(SHOTS, `ai-art-${char.id}-sheet.png`), sprite.width, sprite.height, sprite.sheet);
     writePng(path.join(SHOTS, `ai-art-${char.id}-portrait.png`), PORTRAIT, PORTRAIT, portrait.data);
@@ -1311,6 +1416,7 @@ for (const char of config.characters) {
   const entry = report.characters[char.id];
   const log = (genLog.runs || []).find((r) => r.character === char.id && r.asset === 'walk');
   const logFaces = (genLog.runs || []).find((r) => r.character === char.id && r.asset === 'faces');
+  const logActions = (genLog.runs || []).find((r) => r.character === char.id && r.asset === 'actions');
   if (!entry.sprite && !entry.portrait) {
     // 本次失败：保留旧 manifest 条目（若存在）
     continue;
@@ -1337,10 +1443,13 @@ for (const char of config.characters) {
       paletteSize: entry.sprite?.paletteSize ?? 0,
       portraitHdSize: entry.hdPortrait ? `${entry.hdPortrait.size[0]}x${entry.hdPortrait.size[1]}` : null,
       portraitHdPaletteSize: entry.hdPortrait?.paletteSize ?? 0,
+      actions: entry.actions?.file ?? null,
+      actionsSize: entry.actions ? `${entry.actions.width}x${entry.actions.height}` : null,
     },
     prompts: {
       walk: log?.prompt ?? char.walk?.promptRecorded ?? null,
       faces: logFaces?.prompt ?? char.faces?.promptRecorded ?? null,
+      actions: logActions?.prompt ?? null,
     },
     notes: char.walk?.regeneratedReason ?? char.walk?.status ?? null,
     qa: {

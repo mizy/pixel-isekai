@@ -1,5 +1,24 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
-export type TouchButtonId = 'attack' | 'cast' | 'rewrite' | 'interact' | 'potion' | 'bag' | 'pause';
+// v1.6：右下大普攻 + 3 个技能槽（对应 K/L/U）+ 交互/药水；左上「行囊」、右上「暂停」；适配安全区与横屏手机。
+export type TouchButtonId = 'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'bag' | 'pause';
+
+export interface TouchSkillState {
+  label: string;
+  icon: number;
+  /** 剩余冷却秒数 */
+  cd: number;
+  /** 冷却总时长（秒） */
+  cdMax: number;
+  locked: boolean;
+  /** 当前是否可释放（解锁 + 冷却结束 + MP 足够） */
+  ready: boolean;
+}
+
+export interface TouchHudState {
+  skills: [TouchSkillState, TouchSkillState, TouchSkillState];
+  /** 当前连段（0–2，-1 表示无连段） */
+  combo?: number;
+}
 
 export interface TouchHandlers {
   onDown(id: TouchButtonId): void;
@@ -7,24 +26,40 @@ export interface TouchHandlers {
   onAxis(x: number, y: number): void;
 }
 
+export interface TouchControlHandle {
+  root: HTMLElement;
+  /** 每帧由 main.ts 调用：刷新技能图标、冷却遮罩与锁定态 */
+  update(state: TouchHudState): void;
+}
+
+const ICON_SHEET = `${import.meta.env.BASE_URL}assets/ui/icons.png`;
+
 const BUTTONS: { id: TouchButtonId; label: string; cls: string }[] = [
   { id: 'bag', label: '行囊', cls: 'mini bag' },
   { id: 'pause', label: '暂停', cls: 'mini pause' },
-  { id: 'attack', label: '挥剑', cls: 'a' },
-  { id: 'cast', label: '火球', cls: 'k' },
-  { id: 'rewrite', label: '改写', cls: 'l' },
+  { id: 'attack', label: '普攻', cls: 'a' },
+  { id: 'skill1', label: '火球', cls: 's1' },
+  { id: 'skill2', label: '改写', cls: 's2' },
+  { id: 'skill3', label: '跳斩', cls: 's3' },
   { id: 'interact', label: '交互', cls: 'e' },
   { id: 'potion', label: '药水', cls: 'h' },
 ];
 
-/** 长按自动连击的按钮（挥剑） */
+/** 长按自动连击的按钮（普攻） */
 const REPEAT_IDS = new Set<TouchButtonId>(['attack']);
 const REPEAT_DELAY = 260;
 const REPEAT_INTERVAL = 190;
 
-export function mountTouchControls(h: TouchHandlers): HTMLElement {
+export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
   const root = document.createElement('div');
   root.id = 'touch-controls';
+  root.style.setProperty('--icons-url', `url("${ICON_SHEET}")`);
+
+  // 竖屏提示（CSS 仅在 body.portrait 且触屏时显示）
+  const rotate = document.createElement('div');
+  rotate.id = 'rotate-hint';
+  rotate.innerHTML = '<div class="rotate-icon">↻</div><div class="rotate-text">横屏游玩体验更佳</div>';
+  root.appendChild(rotate);
 
   // 摇杆
   const joy = document.createElement('div');
@@ -79,11 +114,22 @@ export function mountTouchControls(h: TouchHandlers): HTMLElement {
   // 按键
   const pad = document.createElement('div');
   pad.id = 'touch-buttons';
+  const skillEls: Partial<Record<TouchButtonId, { ico: HTMLDivElement; label: HTMLDivElement; cd: HTMLDivElement; btn: HTMLDivElement }>> = {};
   for (const def of BUTTONS) {
     const btn = document.createElement('div');
     btn.className = `tbtn ${def.cls}`;
-    btn.textContent = def.label;
     btn.dataset.act = def.id;
+    const ico = document.createElement('div');
+    ico.className = 'ico';
+    ico.style.display = 'none';
+    const label = document.createElement('div');
+    label.className = 'tlabel';
+    label.textContent = def.label;
+    const cd = document.createElement('div');
+    cd.className = 'cd';
+    btn.appendChild(ico);
+    btn.appendChild(label);
+    btn.appendChild(cd);
     let pointer: number | null = null;
     let repeatDelay: number | null = null;
     let repeatTimer: number | null = null;
@@ -124,8 +170,39 @@ export function mountTouchControls(h: TouchHandlers): HTMLElement {
     btn.addEventListener('pointerup', end);
     btn.addEventListener('pointercancel', end);
     btn.addEventListener('lostpointercapture', end);
+    if (def.id === 'skill1' || def.id === 'skill2' || def.id === 'skill3') {
+      skillEls[def.id] = { ico, label, cd, btn };
+    }
     pad.appendChild(btn);
   }
   root.appendChild(pad);
-  return root;
+
+  const updateSkill = (id: 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
+    const el = skillEls[id];
+    if (!el) return;
+    el.label.textContent = st.locked ? '未解锁' : st.label;
+    el.btn.classList.toggle('locked', st.locked);
+    el.btn.classList.toggle('ready', st.ready);
+    const cooling = !st.locked && st.cd > 0.05;
+    el.btn.classList.toggle('cooling', cooling);
+    el.cd.textContent = st.locked ? '锁' : cooling ? (st.cd >= 1 ? String(Math.ceil(st.cd)) : st.cd.toFixed(1)) : '';
+    if (st.icon >= 0) {
+      el.ico.style.display = 'block';
+      el.ico.style.backgroundPosition = `-${(st.icon % 8) * 24}px -${Math.floor(st.icon / 8) * 24}px`;
+    }
+    if (cooling) {
+      const p = Math.max(0, Math.min(1, st.cd / Math.max(0.01, st.cdMax)));
+      el.btn.style.setProperty('--cd', `${(p * 360).toFixed(0)}deg`);
+    } else {
+      el.btn.style.removeProperty('--cd');
+    }
+  };
+
+  const update = (state: TouchHudState): void => {
+    updateSkill('skill1', state.skills[0]);
+    updateSkill('skill2', state.skills[1]);
+    updateSkill('skill3', state.skills[2]);
+  };
+
+  return { root, update };
 }

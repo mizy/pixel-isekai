@@ -32,12 +32,11 @@
 |---|---|
 | WASD / 方向键 | 移动（8 方向） |
 | Shift | 疾行（旅人靴 +10% 仅旧档/后续奖励；疾风步每点 +6%） |
-| J | 挥剑（**需 equipment.sword**；未买提示「手里没家伙，先去铁匠铺找格伦」并拦截）：基础 4 + 短剑 2 + 等级每 2 级 +1 + 基础斩击每点 +2，冷却 0.42s |
-| K | 火球术（**需 flags.fireLearned**；未学提示「还没学过魔法，去星辉魔法塔找露娜」并拦截）：4 MP、7 伤 + 等级每 2 级 +1 + 火球技能每点 +2，冷却 0.55s |
-| L | 像素改写（6 MP，冷却 6s，艾拉后解锁）：屏障 4s 挡一次伤害 + 定身 68px 内小怪 2.2s + 清除 90px 敌方弹道；Boss 0.9s 定身并打断蓄力 |
+| J | **3 段普攻连击**（**需 equipment.sword**；未买提示「手里没家伙，先去铁匠铺找格伦」并拦截）：每段前摇/判定/后摇独立；伤害 = 基础 4 + 武器加成 + 等级每 2 级 +1 + 基础斩击每点 +2，再乘段倍率与武器连段倍率；连段窗口 0.62s + 输入缓冲，命中后可取消后摇接下一段/技能；第 3 段重击击退+踉跄 |
+| K / L / U | **3 个主动技能槽**（默认 槽1 K=火球术、槽2 L=像素改写、槽3 U=跳斩）：冷却与 MP 见 HUD；技能键跟随槽位；普攻可取消接技能；全部自动对准锁定目标。火球 4 MP（需 fireLearned）、像素改写 6 MP（需 rewriteUnlocked）、跳斩 5 MP（需持武器） |
 | E / 空格 | 交互、对话推进、采集、落墨/查看墨锚、进入地牢、离开地牢石阶 |
 | H | 喝回复药水（+40 HP） |
-| B / Tab | 行囊（1 背包 / 2 技能 / 3 装备 / 4 角色）：1–4 或 Q/E 切页；技能页 W/S 选、Enter 或点击行加点；背包页 R 或点击提示条读旧卷轴；装备页 4 槽 + 着装记录；角色页立绘随着装切换；右上角「关闭」 |
+| B / Tab | 行囊（1 背包 / 2 技能 / 3 装备 / 4 角色）：Q/E 或 1–4 切页（技能页内 1/2/3 改为装备到技能槽）；技能页 W/S 选、Enter 加点、1/2/3 装备到槽位；背包页 R 或点击提示条读旧卷轴；装备页 W/S 选行、Enter 或点击购买/切换武器或时装；角色页立绘随着装切换；右上角「关闭」 |
 | 1 / 2 / 3 / 4 | 行商：买药水 10 / 卖凝胶 +4 / 卖耳朵 +6 / 卖月光草 +5；墨锚面板：1 落墨或加固 / 2 修补或离开 / 3 补给 |
 | Esc / P | 暂停（继续 / 操作说明 / 音效开关 / 返回标题二次确认——先自动保存） |
 | 第一幕现代幕 | A/D 或 ←/→ 切换热点；E/空格/Enter 或点击热点交互；对话 E/空格/点击推进、Esc 补全本句；S 或右上角「跳过序章」→ 回放卡（点击/任意键继续）→ 转场 |
@@ -46,7 +45,7 @@
 | 对话中 Esc | 仅补全当前句，不跳过整段、不触发任务结算 |
 
 ### 4.2 触屏（检测到 coarse pointer / 触摸点自动显示）
-- 控件：左下摇杆、右下 7 键（挥剑 / 火球 / 改写 / 交互 / 药水 / 行囊 / 暂停）。
+- 控件（v1.6）：左下摇杆、右下大「普攻」+ 3 个技能键（跟随当前技能槽 K/L/U，带图标与冷却遮罩）+ 交互 / 药水；左上「行囊」、右上「暂停」；安全区 `env(safe-area-inset-*)`；844×390 横屏与竖屏提示。
 - 弹窗模式（dialogue/panel/help/shop/anchor/slots/ending）通过 `body[data-game-mode]` 自动隐藏会遮住内容的摇杆/攻击键，全部改为画布点击热区（含右上角行囊「关闭」、背包旧卷轴提示条、帮助轻点返回、交易/锚点行、面板外关闭、槽位与终章按钮）；第一幕点击热点与右上角「跳过序章」→ 回放卡（点击继续）。
 
 ## 5. 系统规格
@@ -165,8 +164,8 @@
 - 后日谈：自由占点、守夜、刷怪、重打 Boss；无强制任务指引；夜潮照旧。
 - 存档：`flags.endingSeen`（看过通关画面）、`flags.epilogue`（已选择留下）；`quest.stage=10`。
 
-### 5.10 存档、槽位与导出/导入（**版本 2**）
-- 3 槽位 `localStorage['pixel-isekai-save-slot-0..2']`，JSON，`version: 2`。
+### 5.10 存档、槽位与导出/导入（**版本 5**）
+- 3 槽位 `localStorage['pixel-isekai-save-slot-0..2']`，JSON，`version: 5`（v1–v4 旧档读入/导入自动迁移；见 §11）。
 - 自动保存时机：序章完成/跳过回放卡、主线阶段变化、购置/换装/学火球、升级、加点、落墨/加固/修补/补给、夜潮开始与结算、Boss 击败、终章、后日谈、暂停/返回标题、切后台/关闭页面、每 9 秒。
 - 保存字段：`version, savedAt, slot, playTime, prologueSeen, prologueMode, day, hours, player{x,y,dir,level,exp,hp,mp}, skillPoints, skills{slash,fire,ward,step,rewrite}, equipment{sword,cloak,amulet,boots,crown}, items{herb,potion,gel,ear,coin,ink,scroll,crown}, quest{stage,kills,herbsPicked,totalKills,edgeTouched,portalUsed}, strongholds{id:{captured,stability,anchorLevel,nextYieldAbs,lastTideAbs,supplyReadyAbs}}, tide{active,strongholdId,timeLeft,waveTotal,waveLeft,damaged}, nextTideAbs, flags{firstKill,firstRespawnSeen,firstDeathSeen,rewriteUnlocked,rewriteTried,bossDefeated,firstPageFinalized,endingSeen,epilogue,tidesDefended,tidesFailed,strongholdsLost,swordBought,outfitBought,fireLearned}`。
 - 新档默认：`prologueSeen=false`、`player.hp=60`、`items.coin=0, potion=0`、`equipment.*=false`、`flags.swordBought/outfitBought/fireLearned=false`、`quest.stage=0`。
@@ -216,7 +215,7 @@
 | 底部按键条 | (0,246) 480×24 | 10px；仅探索态；10s 淡出、按键重现 4s；触屏文案不同 |
 | 提示条 Toast | 底部居中，自 y=178 向上最多 4 条 | 10px；长句自动换行（最多 2 行×430px）不溢出 |
 | 对话框 | (8,174) 464×90 | 80×80 高清头像（`portraits-hd/<id>.png`，含 `hero-civil`（索引 16））+ 12px 名牌 + 12px 正文（>4 行降 11px×5 行）；终章叠 280×128 现代闪回插图 |
-| 行囊面板 | `INV_UI (24,4) 432×262` | 4 页签；背包 2 列 8 项；技能 5 行；装备 5 行（4 槽 + 着装记录）+ 属性栏；角色页立绘/属性/4 槽；右上角关闭 |
+| 行囊面板 | `INV_UI (24,4) 432×262` | 4 页签；背包 2 列 8 项；技能页左列 9 行（基础/6 主动/2 被动）+ 右侧详情/等级/3 槽按钮/加点按钮；装备 5 行（武器/时装/饰品/靴子/换下或收纳记录）+ 属性栏；角色页立绘/属性/4 槽；右上角关闭 |
 | 行商交易 | `SHOP_UI (70,38) 340×196` | 4 行（11px 名称/价格、10px 现有数）+ 结果提示；点击行交易、点面板外离开 |
 | 墨锚面板 | `ANCHOR_UI (96,34) 288×204` | 15px 名称、简介、状态、选项行（落墨/加固/修补/补给）；点击行与外点关闭 |
 | 暂停/帮助 | `PAUSE_UI / HELP_UI` | 4 选项 + 二次确认；帮助 10 行含 v1.2 前置（J 需短剑 / K 需学火球 / 旅人靴后续奖励） |
@@ -226,7 +225,7 @@
 | 地牢 HUD | 同位置 | 状态面板、区域/房间面板、Boss 血条 264×38（名称/阶段/血量/66%/33% 刻度）、交互提示、按键条、死亡遮罩 |
 | 通关画面 | 全屏 | 22px 标题、副标题「第一页·收笔·翻页」；收笔小景 176×104 + 说明；统计 206×108；两层定稿/再翻开说明；NEXT CANVAS 96×96 行；制作名单 v1.2；双按钮 136×26（y=228）+ 提示 y=258 |
 | 死亡遮罩 | 全屏 | 主世界「像素崩坏… 画面正把你一格一格拼回晨星镇（你不在重置名册里）」；地牢「墨迹溃散…」 |
-| 触屏控件 | DOM | 摇杆 + 7 键；`body[data-game-mode]` 在 dialogue/panel/help/shop/anchor/slots/ending 隐藏；play/pause/title/prologue 保留 |
+| 触屏控件 | DOM | 摇杆 + 8 键（大普攻 + 3 技能 + 交互/药水 + 行囊/暂停）；安全区定位；`body[data-game-mode]` 在 dialogue/panel/help/shop/anchor/slots/ending 隐藏；play/pause/title/prologue 保留；小屏紧凑 HUD（血/魔条 + 小地图 + 3 技能槽） |
 
 配色：面板底 `#1a1c33`，金 `#f0c75a` / `#d8b264`，青 `#7fe7ff`，品红 `#ff7ad9`，墨蓝 `#3b47a0` / `#b9b2ff`，文本 `#f5f3ea`，暗文 `#c6cce8`，红 `#ff6b6b`，绿 `#8be88f`。字体栈 `PingFang SC / Hiragino Sans GB / Microsoft YaHei / Noto Sans SC`；正文/提示/按钮 10–12px，标题 15–34px。
 
@@ -239,7 +238,7 @@
 - 不得跳过「置办行头」直接进入清剿；买衣服前后行走表/头像/立绘必须切换；冲锋衣（已换下）必须出现在背包与装备页。
 - 不得引用来源/许可不明的素材；角色/现代幕/环境 AI 图由豆包（Seedream 5.0 Flash）生成并经仓库内 `scripts/ai-art/*` 处理（AI disclosure 见 `asset-manifest.md` §0、`scripts/ai-art/modern-manifest.json`、`manifest.json`、`env-manifest.json`）。
 
-## 8. 验收正例（v1.2 由 `scripts/playtest.mjs` 实际验证）
+## 8. 验收正例（v1.2 基线 + v1.6 追加，由 `scripts/playtest.mjs` 实际验证）
 
 - 标题无存档菜单为「新游戏 / 存档管理」；v2 新档写入 `version:2, prologueSeen:false, stage:0, coin:0, potion:0, equipment.*=false`；现代 keyart 1920×1080 与三张特写加载；`hero-civil` 精灵表与头像加载（落镇现代装、头像索引 16）。
 - 第一幕：开场卡；4 热点 A/D 选择/点击/E 交互；手机（9 点/房东/够不够/够用）、便签（答应过自己/账单）、窗（像素）、画布（不属于你的墨/少年时/6 句）→ canvasBeat=1 → 转场（取景框/整页说明）→ 晨星镇阶段 0（现代冲锋衣、0 金币、0 药水、无剑、无魔法）。触屏上下文点击右上角跳过 → 回放卡（phase recap）→ 继续 → 落镇，`prologueMode='skipped'`。
@@ -255,8 +254,9 @@
 - 回归：行囊/旧卷轴 R/角色页（outfit=true）/装备页/莉莉行商买药水（-10）卖凝胶（+4）/暂停/帮助/音效开关/返回标题二次确认/采集月光草/药水 +40。
 - 存档管理：导出 JSON（v2 含装备/标志/金币）；非法 JSON 导入失败且槽位 2 仍空；构造 v1.1 旧档（自带四件套 + 火球 + 旧阶段 4）导入槽位 2 → 迁移为 v2、阶段 6、`swordBought/outfitBought/fireLearned=true`、装备保留、金币 45；旧阶段 0–8 映射 `[0,3,4,5,6,7,8,9,10]` 且不要求重购；读档运行（模式 play、阶段 6、冒险装、swordDmg≥7）；合法导入 v2 到槽位 2 摘要含「据点 2/4」；删除二次确认（默认取消 → 切换 → 确认清空）；读取槽位 1 回阶段 9。
 - 终章：裂隙 E → 对话含数位板/480×270/96×96、画想活、第 0 笔=下一页、8:47、稿过了；`cutsceneFlash` 激活；完成 → 通关画面（ending、endingSeen、edgeTouched=1）；Enter → 阶段 10 后日谈；托姆台词含「台词」；传送门含 `NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED`；旧卷轴背面含「第 0 笔：把它画完。」与 96×96 GRID；后日谈无强制指引、可再次触发夜潮；reload 继续 → 阶段 10/epilogue 保留；最终存档 v2 字段完整。
-- 触屏（844×390 DPR2 hasTouch）：控件挂载 7 键含 rewrite（映射 L）+ 摇杆 + `.touch` + canvas backing；点击新游戏 → 槽位「开始」→ 序章 → 点右上角跳过 → 回放卡（截图）→ 点继续 → 落镇阶段 0（现代装、0 金币、无剑/魔法、skipped 标记、data-game-mode=play，截图）；debugTalk('roland') → dialog 弹窗 `data-game-mode=dialogue` 且点击可推进；触屏 console/page errors 为空。
-- 全程 `consoleErrors=[]`、`pageErrors=[]`；`pnpm typecheck`、`pnpm build` 通过；截图 `.shots/v12-*.png`，报告 `.shots/playtest-v12-report.json` 与 `.verify/v12-playtest-report.json`。
+- 触屏（844×390 DPR2 hasTouch，v1.6）：控件挂载 8 键（大普攻 + 3 技能 + 交互/药水 + 行囊/暂停），技能键映射 K/L/U，安全区布局不重叠，紧凑 HUD 3 槽，点击跳斩触发技能；点击新游戏 → 槽位「开始」→ 序章 → 点右上角跳过 → 回放卡 → 点继续 → 落镇阶段 0（现代装、0 金币、无剑/魔法、skipped 标记）；debugTalk('roland') → dialog 弹窗 `data-game-mode=dialogue`；触屏 console/page errors 为空。
+- **v1.6 追加验收（170 项检查）**：动作表 `hero-actions/hero-civil-actions` 288×384 加载；自动锁定命中且 0.5s 不抖动；3 段连击 3 次命中（`comboHits>=3`）与动作帧；跳斩 U 扣 5 MP/冷却/落地伤害；火球 K 自动瞄准锁定目标；技能页把星辉护体装到槽 3 再恢复跳斩、火球升级 +2 伤；HUD 3 槽（K/L/U）+ 武器名；装备页买/切铁剑与疾风双刃、时装切换同步行走表与头像；v5 自动存档/导出/v1 旧档迁移（weapon/outfit/skillSlots 推导）/最终存档字段；触屏 8 键布局/紧凑 HUD/触屏跳斩。
+- 全程 `consoleErrors=[]`、`pageErrors=[]`；`pnpm typecheck`、`pnpm build` 通过；截图 `.shots/v16-*.png`，报告 `.shots/playtest-v16-report.json` 与 `.verify/v16-playtest-report.json`、`.verify/v16-exported-save-slot1.json`。
 
 ## 9. 非目标 / 已知边界
 
@@ -276,10 +276,45 @@ pnpm ai-modern:build         # 1920×1080 key art + phone/canvas/window 特写 +
 node scripts/ai-art/generate.mjs --only hero-civil --asset walk   # 现代装主角行走表（豆包）
 node scripts/ai-art/generate.mjs --only hero-civil --asset faces  # 现代装主角表情表（豆包）
 pnpm ai-art:build -- --only hero-civil  # 重切 hero-civil 精灵表/512 头像
+node scripts/ai-art/generate.mjs --only hero,hero-civil --asset actions  # v1.6 动作表（豆包）
+pnpm ai-art:build -- --only hero,hero-civil                              # 切片动作表
 pnpm ai-art:build / pnpm ai-env:build   # 历史角色/环境管线（读 .verify 原始图）
 pnpm typecheck
 pnpm build
 pnpm preview --port 5184 --strictPort   # 另开终端
 pnpm playtest               # node scripts/playtest.mjs http://localhost:5184（v1.2 全流程）
-# 证据：.shots/v12-*.png、.shots/playtest-v12-report.json、.verify/v12-playtest-report.json、.verify/v12-exported-save-slot1.json
+# 证据：.shots/v16-*.png、.shots/playtest-v16-report.json、.verify/v16-playtest-report.json、.verify/v16-exported-save-slot1.json
+node .verify/touch-check.mjs  # 触屏 844×390 布局/技能键自检
 ```
+
+## 11. v1.6 规格补充（2026-12-23）
+
+### 11.1 3 段普攻连击与手感
+- `COMBO_BASE` 三段：时长 0.34/0.36/0.52s（按武器 `speed` 缩放），命中时点 0.10/0.11/0.17s，范围 ×1.0/1.06/1.24，伤害倍率 ×1.0/1.15/1.7（再乘武器 `comboScale`），击退 5/6/15，第 3 段 `heavy` + 踉跄 0.45s。
+- 连段窗口 `COMBO_WINDOW=0.62s`；挥砍中按 J 进入输入缓冲，命中后 0.06s 即可接下一段并取消后摇；技能可直接取消普攻后摇。
+- 命中反馈：hitstop（普通 0.036s / 重击 0.075s / 跳斩落地 0.07s，上限 0.11s）、屏幕震动、斩击弧光（像素块采样）、命中火花/暴击星屑、受击闪白（`flashT`）、击退、伤害数字（暴击金色 `-N!` 且字号 ×1.3）、WebAudio 合成音效（swing1/2/3、heavy、crit、jump、land、shield、dash、lock）。
+- 暴击率 = 武器 `crit`（学徒 10% / 铁剑 12% / 疾风双刃 22%）+ 第 3 段 +8%，暴击伤害 ×1.5。
+
+### 11.2 自动锁定
+- 锁定范围 158px、取消范围 238px；候选 = 最近敌人，当前目标 -26 分滞回、朝向扇形内 -10、精英 -6；锁定保持 1.25s 后重评，避免群怪抖动；目标死亡/离开/不在当前场景自动取消。
+- 锁定目标渲染金色四角准星 + 顶部菱形标记 + 高亮血条 + 名称。普攻、火球（发射方向 + 轻微追踪）、跳斩、疾风步、月牙斩均围绕锁定目标；无目标时按朝向。
+
+### 11.3 3 技能槽与技能库
+- 默认 `skillSlots = ['fire','rewrite','jump_slash']` → K/L/U；行囊技能页 9 行（基础斩击 / 火球 / 像素改写 / 跳斩 / 星辉护体 / 疾风步 / 月牙斩 / 星辉余韵 / 疾风步·轻身）。
+- 技能页：W/S 选行、Enter 加点、1/2/3 把选中主动技能装到槽位（重复自动交换）；点击：点行选择、点槽位按钮装备、点加点按钮升级。
+- 主动技能：火球术（4 MP，0.55s，追踪，每级 +2 伤）、像素改写（6 MP，6s→每级 -0.6s，屏障/定身/清弹）、跳斩（5 MP，4.5s→每级 -0.5s，短位移+落地范围伤害+击退/踉跄，每级 +3 伤+4 半径）、星辉护体（8 MP，12s→每级 -1s，1 层护盾，2 级起 2 层，震退+每级 +3 伤）、疾风步（4 MP，3.2s→每级 -0.4s，无敌疾冲+路径伤害）、月牙斩（7 MP，5.5s→每级 -0.5s，大扇形重斩+重击退）。
+- 解锁：火球=fireLearned；改写=rewriteUnlocked；跳斩/月牙斩需持武器（月牙斩还需 Lv.2）；星辉护体/疾风步需 Lv.2。技能点来源与旧版一致。
+- HUD：左下（桌面）或底部居中（触屏）显示 3 技能槽（图标/键位/MP/冷却遮罩/锁定态）；武器名与连段 1/3–3/3 显示在桌面左下；地牢 HUD 同样显示。
+
+### 11.4 移动端 UI
+- 触屏紧凑 HUD：左上 Lv + HP/MP/EXP 紧凑条；右上小地图（80×80）+ 区域名 + 任务标题一行；夜潮时顶部中央警示；底部居中 3 技能槽；交互提示紧凑显示；隐藏地盘面板/任务追踪大面板/底部按键条。
+- 触屏控件：右下大普攻（68px@844×390）+ 3 技能键（48–50px）+ 交互/药水；左上「行囊」/右上「暂停」；摇杆 96px；`env(safe-area-inset-*)`；`max-height:430px` / `340px` 两档收缩；竖屏顶部「横屏游玩体验更佳」提示；弹窗模式隐藏控件。
+
+### 11.5 武器 / 时装 / 存档 v5
+- 武器表 `src/weapons.ts`：学徒短剑（+2 攻，攻速 ×1.0，暴击 10%）、铁剑（+5 攻，攻速 ×0.86，击退 ×1.4，顿帧 +0.012，暴击 12%，30 金币）、疾风双刃（+3 攻，攻速 ×1.28，击退 ×0.75，暴击 22%，24 金币）。装备页点武器行/Enter：已拥有则切换，未拥有且金币足够则购买并装备。
+- 时装表 `src/outfits.ts`：`civil`（现代冲锋衣，hero-civil 表/头像 16）、`adventurer`（旧冒险装，hero 表/头像 0，+10 HP）、`starlight`（预留不可获得）。装备页点时装行/换下记录行/Enter 在已拥有时装间切换，地图小人/头像/立绘/角色页同步。
+- 存档 v5 新字段：`equipment.weapon`（'' 或武器 id）、`equipment.outfit`、`ownedWeapons`、`skillSlots`、`skills.jumpSlash/starlight/gust/crescent`。v1–v4 迁移：`sword → apprentice_sword + ownedWeapons`、`cloak/outfitBought → adventurer`、技能槽默认、新技能等级 0；其余字段保持不变。
+
+### 11.6 豆包美术
+- 新增动作表生成：`characters.json` 的 `actionPromptTemplate` 与 `hero.actions` / `hero-civil.actions`；`generate.mjs --asset actions`；`build.mjs` 的 `buildActionSheet` 输出 `public/assets/ai/sprites/{hero,hero-civil}-actions.png`（4×4，288×384，72×96/帧，≤32 色；行=down/up/left/right，列=combo1/combo2/combo3/jump_slash）。
+- 运行时 `src/assets.ts` 加载两张动作表（缺失回退 16 列行走表），`drawHeroSprite` 按连段段数/跳斩选择列；`src/asset-meta.json` 增加 `actionSheet` 布局；`scripts/ai-art/manifest.json` 记录 actions 文件与提示词。基础瓦片继续使用既有豆包 env 管线 tileset（草地/土路/石板/水面/石墙材质等 24 格 + 建筑墙体部件）。

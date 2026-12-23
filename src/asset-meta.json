@@ -44,5 +44,30 @@
   },
   "tileSize": 16,
   "portrait": 40,
-  "icon": 16
+  "icon": 16,
+  "actionSheet": {
+    "cols": 4,
+    "rows": 4,
+    "rowOrder": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "col": {
+      "combo1": 0,
+      "combo2": 1,
+      "combo3": 2,
+      "jumpSlash": 3
+    },
+    "frameW": 24,
+    "frameH": 32,
+    "hdFrameW": 72,
+    "hdFrameH": 96,
+    "files": [
+      "public/assets/ai/sprites/hero-actions.png",
+      "public/assets/ai/sprites/hero-civil-actions.png"
+    ],
+    "source": "Doubao Seedream 5.0 Flash (2026-12-23)"
+  }
 }

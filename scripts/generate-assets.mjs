@@ -1505,6 +1505,6 @@ writePng(path.join(OUT_TILES, 'tileset.png'), tileset);
 }
 
 // 导出 tile 索引给引擎使用
-const meta = { frameW: FRAME_W, frameH: FRAME_H, cols: COLS, rows: ROWS, rowOrder: ROWS_ORDER, col: COL, tile: tileIdx, tileSize: TILE, portrait: PORTRAIT, icon: ICON };
+const meta = { frameW: FRAME_W, frameH: FRAME_H, cols: COLS, rows: ROWS, rowOrder: ROWS_ORDER, col: COL, tile: tileIdx, tileSize: TILE, portrait: PORTRAIT, icon: ICON, actionSheet: { cols: 4, rows: 4, rowOrder: ['down', 'up', 'left', 'right'], col: { combo1: 0, combo2: 1, combo3: 2, jumpSlash: 3 }, frameW: FRAME_W, frameH: FRAME_H, files: ['public/assets/ai/sprites/hero-actions.png', 'public/assets/ai/sprites/hero-civil-actions.png'] } };
 fs.writeFileSync(path.join(ROOT, 'src/asset-meta.json'), JSON.stringify(meta, null, 2) + '\n');
 console.log('assets generated:', Object.keys(sheets).length, 'sprite sheets, tileset', tileset.w + 'x' + tileset.h, ', portraits', portraitBuf.w + 'x' + portraitBuf.h, ', icons', icons.w + 'x' + icons.h);

@@ -7,6 +7,7 @@ import {
   drawBar,
   drawInnerBox,
   drawPanel,
+  drawSkillBar,
   drawText,
   ENDING_UI,
   SLOTS_UI,
@@ -383,6 +384,45 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
 
 // ---------- 地牢 HUD ----------
 export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: DungeonHudView, time: number): void {
+  if (d.touch) {
+    // 移动端紧凑地牢 HUD：血/魔条 + 房间一行 + Boss 血条 + 3 技能槽
+    drawPanel(ctx, a.panel, 6, 6, 150, 38);
+    drawInnerBox(ctx, 11, 10, 26, 28, 0.55);
+    drawText(ctx, 'Lv', 24, 12, 8, COLOR.gold, 'center', 700, false);
+    drawText(ctx, String(d.level), 24, 22, 12, '#ffffff', 'center', 800);
+    drawBar(ctx, 42, 10, 108, 11, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`);
+    drawBar(ctx, 42, 23, 108, 10, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`);
+    drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 8, 10, 10, COLOR.gold, 'right', 700);
+    if (d.boss) {
+      const bx = 72;
+      const by = 46;
+      const bw = 336;
+      drawPanel(ctx, a.panel, bx, by, bw, 34);
+      drawText(ctx, `${d.boss.name} · 第 ${d.boss.phase} 阶段`, bx + 10, by + 4, 10, '#ffd8bc', 'left', 700);
+      const ratio = Math.max(0, Math.min(1, d.boss.hp / d.boss.maxHp));
+      ctx.fillStyle = '#0b0c1a';
+      ctx.fillRect(bx + 9, by + 19, bw - 18, 10);
+      ctx.fillStyle = '#4a1f26';
+      ctx.fillRect(bx + 10, by + 20, bw - 20, 8);
+      ctx.fillStyle = '#ff6b6b';
+      ctx.fillRect(bx + 10, by + 20, Math.round((bw - 20) * ratio), 8);
+      ctx.fillStyle = '#ffb3b3';
+      ctx.fillRect(bx + 10, by + 20, Math.round((bw - 20) * ratio), 2);
+    }
+    if (d.prompt) {
+      const tw = textWidth(ctx, d.prompt, 10, 700);
+      const pw = Math.min(W - 20, tw + 24);
+      drawPanel(ctx, a.panel, W / 2 - pw / 2, 190, pw, 24);
+      drawText(ctx, d.prompt, W / 2, 197, 10, '#ffffff', 'center', 700);
+    }
+    if (d.comboActive && d.comboStage !== undefined) drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, 222, 9, '#ffe89a', 'center', 700);
+    if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
+    if (d.boss && Math.floor(time * 3) % 2 === 0) {
+      ctx.fillStyle = 'rgba(255,107,107,0.6)';
+      ctx.fillRect(0, 0, W, 2);
+    }
+    return;
+  }
   // 状态面板
   drawPanel(ctx, a.panel, 6, 6, 176, 60);
   drawInnerBox(ctx, 12, 12, 32, 38, 0.55);
@@ -423,6 +463,13 @@ export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: Dung
     ctx.fillRect(bx + 12 + Math.round((bw - 24) * 0.33), by + 22, 1, 9);
   }
 
+  // v1.6：左下武器/连段 + 3 技能槽
+  if (d.weaponName) {
+    const combo = d.comboActive && d.comboStage !== undefined ? ` · 连段 ${d.comboStage + 1}/3` : '';
+    drawText(ctx, `${d.weaponName}${combo}`, 9, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
+  }
+  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time);
+
   // 交互提示
   if (d.prompt) {
     const tw = textWidth(ctx, d.prompt, 11, 700);
@@ -442,8 +489,8 @@ export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: Dung
     drawText(
       ctx,
       d.touch
-        ? '摇杆移动 · 挥剑 · 火球 · 改写 · 药水 · 交互/出口 · 行囊 · 暂停'
-        : 'WASD 移动 · J 斩 K 火 L 改写 · H 药水 · E 交互/出口 · B 行囊 · Esc 暂停',
+        ? '摇杆移动 · 普攻 · 3 技能 · 药水 · 交互/出口 · 行囊 · 暂停'
+        : 'WASD 移动 · J 连段 / K·L·U 技能槽 · H 药水 · E 交互/出口 · B 行囊 · Esc 暂停',
       8,
       253,
       10,
