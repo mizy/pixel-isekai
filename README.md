@@ -36,14 +36,17 @@ pnpm build && pnpm preview   # 或 pnpm preview --port 5184 --strictPort
 - 引路灯照亮渡口，格伦忘了妹妹的名字。获得旅人靴（移速 +10%）和 3 瓶药水。
 - 刻名碑保住小芦的名字，夜里渡口没有引路灯。获得星辉护符（回魔 +0.4/秒）和 8 墨。
 
+**行囊容量**　每种素材和药水最多 9,999 份，金币和墨各 999,999，旧卷轴和王冠各 99。买卖、炼药等交易放不下时整笔取消，不扣材料或金币。掉落和免费奖励只收下剩余空间能装下的部分，提示会列出未收下的数量。溢出部分不补发，装备照常获得。例如带着 9,998 瓶药水守住引路灯，会获得旅人靴、收下 1 瓶，另外 2 瓶放不下。想拿全奖励请先留出空间。
+
 画面默认按硬件并发数和减少动态效果偏好降低部分波纹与草簇密度。可用 `?quality=low` 强制低画质。生产预览首次联网打开并等待离线资源装完，随后可离线继续。缓存按版本和构建标识隔离，资源下载失败时保留原版。
 
 ### 运行时接口
 
-- `src/economy.ts` 的 `quoteAction(snapshot, { kind: 'upgrade', id: 'iron_sword' })` 以快照计算成本和结果。失败时返回原因及 `next: null`。预览不写入，确认时 `Game` 重算并一次应用，再保存。只依赖公开装备、据点、支线规则及存档类型。每种操作固定单次用量，不接收客户端报价。
+- `src/economy.ts` 的 `quoteAction(snapshot, { kind: 'upgrade', id: 'iron_sword' })` 以快照计算成本和结果。每次返回独立的 `cost`，失败时返回原因及 `next: null`。预览不写入，确认时 `Game` 重算并一次应用，再保存。只依赖公开装备、据点、支线规则及据点存档类型。每种操作固定单次用量，不接收客户端报价。
+- `src/economy.ts` 提供 `Inventory`、`ITEM_LIMITS` 和纯校验 `validInventory(items)`。交易前后各项须为容量内的非负整数。游戏按该上限逐项结算奖励，存档模块用同一上限归一化旧档和导入数据。`writeSlot(slot, data)` 对越界库存返回 false，保留原槽位。
 - `src/weapons.ts` 的 `resolveWeaponStats(id, levels)` 供预览和实战共用。只依赖武器表。`src/sidequest.ts` 的 `advanceQuest(state, event, stage)` 仅推进合法步骤，`getQuestView` 返回下一目标。两者无 I/O。守夜胜利时由 `Game` 结算，终态读档不发奖。
 - `src/world.ts` 的 `drawStatic` 只缓存地面，最多 12 个 768×768 块。`drawMotion` 接收时间、画质和相机。`scenery` 绘制可见物件投影并返回按脚底排序所需的绘制项。世界仅依赖资源和地图定义，人物、剧情灯光与结算归 `Game`。
-- `normalizeSave(raw, slot)` 按白名单和持有关系限制新增字段，未来版本或无效格式报错。`Game.saveNow()` 返回是否实际写入，写失败持续显示警告，成功后清除。
+- `normalizeSave(raw, slot)` 按白名单和持有关系限制新增字段，未来版本或无效格式报错。`Game.saveNow()` 返回是否实际写入，写失败持续显示警告，成功后清除。`Game.backToTitle()` 写入成功后才清理地牢并切换标题。`src/ui.ts` 的 `drawPauseMenu` 读取 `PauseView.saveFailed` 显示取消与重试选项，写入和切换状态由 `Game` 负责。
 
 ## 主线流程（五幕 · 11 阶段，30–60 分钟）
 
@@ -118,6 +121,7 @@ pnpm build && pnpm preview   # 或 pnpm preview --port 5184 --strictPort
 
 ## 存档（localStorage，3 槽位，**v6**）
 
+- 若返回标题时显示「进度尚未保存」，请保留页面，检查浏览器存储空间，选择「重试保存并返回」或取消退出继续玩。刷新或关闭页面可能丢失上次成功保存之后的进度。
 - 自动保存：序章完成/跳过回放卡、主线阶段变化、购置/换装/学火球、加点、落墨/加固/修补/补给、夜潮开始与结算、Boss 击败、终章通关、后日谈、暂停/返回标题、切后台/关闭页面，以及每 9 秒定时。
 - v6 保存字段包括 `version: 6`、`levels`、`side`、`prologueSeen/prologueMode`、`items`、`equipment {sword,cloak,amulet,boots,crown, weapon, outfit}`、`ownedWeapons`、`skillSlots`（3 个主动技能槽，默认 `fire/rewrite/jump_slash`）、`skills`（含新增 `jumpSlash/starlight/gust/crescent`）、`flags`、`quest.stage` 0–10、据点/夜潮/坐标、`discoveries`、`explored`、`seenRegions`。
 - **旧档兼容迁移**：读入/导入 `version: 1–5` 时保留进度/金币/据点/技能；v1 阶段映射沿用；v1/v2 旧坐标落到新晨星广场；v1–v3 缺省探索字段补空；v1–v4 按已有装备推导 v5 新字段——`sword=true → weapon='apprentice_sword'` + `ownedWeapons`、`cloak/outfitBought=true → outfit='adventurer'`、技能槽补默认值、新技能等级补 0。旧档强化等级补 0，支线补 idle。导出总是写出 v6。

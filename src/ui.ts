@@ -293,6 +293,7 @@ export const SHOP_UI = { px: 70, py: 38, pw: 340, ph: 196, rowY0: 88, rowStep: 2
 
 export interface PauseView {
   sel: number;
+  saveFailed: boolean;
   clockLabel: string;
   regionName: string;
   audioOn: boolean;
@@ -1465,9 +1466,10 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
     const cx0 = W / 2 - cw / 2;
     const cy0 = H / 2 - ch / 2;
     drawPanel(ctx, a.panel, cx0, cy0, cw, ch);
-    drawText(ctx, '返回标题？', W / 2, cy0 + 9, 15, COLOR.gold, 'center', 800);
-    drawText(ctx, '当前进度已自动保存，可从标题「继续游戏」。', W / 2, cy0 + 32, 10, '#eeeaf8', 'center', 500);
-    const cops = ['取消', '确认返回'];
+    drawText(ctx, view.saveFailed ? '进度尚未保存' : '返回标题？', W / 2, cy0 + 9, 15, COLOR.gold, 'center', 800);
+    drawText(ctx, view.saveFailed ? '当前进度仍保留。请腾出存储空间后重试。' : '保存成功后返回标题，可从「继续游戏」接着玩。',
+      W / 2, cy0 + 32, 10, '#eeeaf8', 'center', 500);
+    const cops = ['取消', view.saveFailed ? '重试保存并返回' : '保存并返回'];
     for (let i = 0; i < 2; i++) {
       const oy = cy0 + 56 + i * 28;
       const sel = view.confirm === i;

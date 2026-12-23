@@ -1,5 +1,6 @@
 // localStorage 自动存档 / 槽位 / 导出导入（无外部依赖）
 import { MAP_TILES, TILE } from './config';
+import { ITEM_LIMITS, validInventory, type Inventory } from './economy';
 import { EXPLORE_GRID, PLACES } from './places';
 import { POI_BY_ID, type PoiSave } from './pois';
 import { STABILITY_MAX, STRONGHOLDS, TIDE_DURATION, type StrongholdId } from './strongholds';
@@ -107,7 +108,7 @@ export interface SaveData {
   side: QuestState;
   /** v1.6：3 个主动技能槽（默认火球 / 像素改写 / 跳斩） */
   skillSlots: ActiveSkillId[];
-  items: { herb: number; potion: number; gel: number; ear: number; coin: number; ink: number; scroll: number; crown: number };
+  items: Inventory;
   quest: { stage: number; kills: number; herbsPicked: number; totalKills: number; edgeTouched: number; portalUsed: boolean };
   strongholds: Record<StrongholdId, StrongholdSave>;
   tide: TideSave;
@@ -306,14 +307,14 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.skillSlots = slots;
   const it = rec(raw.items);
   d.items = {
-    herb: int(it.herb, 0, 0, 9999),
-    potion: int(it.potion, fromV1 ? 2 : 0, 0, 9999),
-    gel: int(it.gel, 0, 0, 9999),
-    ear: int(it.ear, 0, 0, 9999),
-    coin: int(it.coin, fromV1 ? 12 : 0, 0, 999999),
-    ink: int(it.ink, 0, 0, 999999),
-    scroll: int(it.scroll, 0, 0, 99),
-    crown: int(it.crown, 0, 0, 99),
+    herb: int(it.herb, 0, 0, ITEM_LIMITS.herb),
+    potion: int(it.potion, fromV1 ? 2 : 0, 0, ITEM_LIMITS.potion),
+    gel: int(it.gel, 0, 0, ITEM_LIMITS.gel),
+    ear: int(it.ear, 0, 0, ITEM_LIMITS.ear),
+    coin: int(it.coin, fromV1 ? 12 : 0, 0, ITEM_LIMITS.coin),
+    ink: int(it.ink, 0, 0, ITEM_LIMITS.ink),
+    scroll: int(it.scroll, 0, 0, ITEM_LIMITS.scroll),
+    crown: int(it.crown, 0, 0, ITEM_LIMITS.crown),
   };
   const q = rec(raw.quest);
   const rawStage = int(q.stage, 0, 0, fromV1 ? 8 : 10);
@@ -447,6 +448,7 @@ export function writeSlot(i: number, data: SaveData): boolean {
   const ls = storage();
   if (!ls) return false;
   try {
+    if (!validInventory(data.items)) return false;
     const copy: SaveData = { ...data, version: SAVE_VERSION, slot: i, savedAt: Date.now() };
     ls.setItem(slotKey(i), JSON.stringify(copy));
     return true;

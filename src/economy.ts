@@ -1,7 +1,19 @@
 import { REPAIR_COST, STABILITY_MAX } from './strongholds';
 import { MAX_REFINE, WEAPON_BY_ID, type ForgeWeapon, type WeaponId, type WeaponLevels } from './weapons';
 import { advanceQuest, type Branch, type QuestState } from './sidequest';
-import type { SaveData, StrongholdSave } from './save';
+import type { StrongholdSave } from './save';
+
+export const ITEM_LIMITS = {
+  herb: 9999, potion: 9999, gel: 9999, ear: 9999, coin: 999999, ink: 999999, scroll: 99, crown: 99,
+} as const;
+export type Inventory = Record<keyof typeof ITEM_LIMITS, number>;
+
+export function validInventory(items: Readonly<Inventory>): boolean {
+  for (const key of Object.keys(ITEM_LIMITS) as (keyof Inventory)[]) {
+    if (!Number.isSafeInteger(items[key]) || items[key] < 0 || items[key] > ITEM_LIMITS[key]) return false;
+  }
+  return true;
+}
 
 export const POTION_PRICE = 10;
 export const SELL_PRICES = { gel: 4, ear: 6, herb: 5 } as const;
@@ -18,7 +30,7 @@ export type Action =
   | { kind: 'story'; branch: Branch };
 
 export interface Economy {
-  items: Readonly<SaveData['items']>;
+  items: Readonly<Inventory>;
   ownedWeapons: readonly WeaponId[];
   levels: Readonly<WeaponLevels>;
   reserve: number;
@@ -82,7 +94,7 @@ export function quoteAction(s: Economy, a: Action) {
       } else {
         if (has) error = '已经持有，无需重复购买或锻造';
         else if (!ownedWeapons.includes('apprentice_sword')) error = '先找格伦买学徒短剑';
-        cost = a.kind === 'forge' ? forgeCosts[a.id] : { coin: def.price };
+        cost = a.kind === 'forge' ? { ...forgeCosts[a.id] } : { coin: def.price };
         ownedWeapons.push(a.id);
         result = `取得并装备 ${def.name}`;
       }
@@ -106,7 +118,6 @@ export function quoteAction(s: Economy, a: Action) {
   }
   if (!error && missing.length) error = '缺 ' + missing.join('、');
   if (!error && cost.coin && items.coin < s.reserve) error = `需留 ${s.reserve} 金币置办行头`;
-  if (!error && (Object.values(s.items).some(n => !Number.isSafeInteger(n) || n < 0)
-    || items.potion > 9999 || items.coin > 999999)) error = '库存异常或已满';
+  if (!error && (!validInventory(s.items) || !validInventory(items))) error = '库存异常或已满';
   return { cost, result, error, next: error ? null : { items, levels, ownedWeapons, side, stability, equip } };
 }

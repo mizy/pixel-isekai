@@ -8,7 +8,7 @@ import {
   heroSpriteImage,
   type Assets,
 } from './assets';
-import { quoteAction, RESOURCE, SELL_PRICES, SOURCE, type Action, type Economy } from './economy';
+import { ITEM_LIMITS, quoteAction, RESOURCE, SELL_PRICES, SOURCE, type Action, type Economy, type Inventory } from './economy';
 import { advanceQuest, getQuestView, type QuestState } from './sidequest';
 import { AudioEngine } from './audio';
 import { COLOR, DIR_ROW, DIR_VEC, H, TILE, W, WORLD } from './config';
@@ -139,6 +139,9 @@ const BASE_MP_REGEN = 1.6;
 const BOOTS_SPEED_BONUS = 0.1;
 const SWORD_PRICE = WEAPON_BY_ID.apprentice_sword.price;
 const OUTFIT_PRICE = 8;
+const ITEM_NAME: Record<keyof Inventory, string> = {
+  ...RESOURCE, potion: '回复药水', ink: '墨', scroll: '旧卷轴', crown: '哥布林王冠',
+};
 const RECIPES: { label: string; action: Action; tip: string }[] = [
   { label: '炼制 · 回复药水', action: { kind: 'brew' }, tip: '恢复 40 生命 · 可重复炼制' },
   { label: '锻造 · 铁剑', action: { kind: 'forge', id: 'iron_sword' }, tip: '重刃 · 击退强，第三击破阵' },
@@ -1124,8 +1127,10 @@ export class Game {
   }
 
   backToTitle(): void {
-    if (this.inDungeon) this.exitDungeon(false);
-    this.saveNow();
+    // collectSave 已使用地牢出口坐标。写入成功前保留房间、战斗和确认框。
+    if (!this.saveNow()) return;
+    if (this.inDungeon) this.leaveDungeon();
+    this.pauseConfirm = null;
     this.prologue = null;
     this.clampPlayerToSpawn();
     this.mode = 'title';
@@ -2232,7 +2237,6 @@ export class Game {
       }
       if (this.pressed('enter') || this.pressed('space')) {
         if (this.pauseConfirm === 1) {
-          this.audio.play('menu');
           this.backToTitle();
         } else {
           this.pauseConfirm = null;
@@ -3592,35 +3596,30 @@ export class Game {
     this.pickups = this.pickups.filter((pk) => pk.life > 0);
   }
 
-  private collectPickup(pk: Pickup): void {
-    switch (pk.kind) {
-      case 'coin':
-        this.items.coin += pk.amount;
-        this.addFloater(pk.x, pk.y - 4, `+${pk.amount} 金币`, COLOR.gold);
-        this.audio.play('coin');
-        break;
-      case 'herb':
-        this.items.herb += pk.amount;
-        this.quest.herbsPicked += pk.amount;
-        this.addToast(`获得 月光草 ×${pk.amount}`, COLOR.green);
-        this.audio.play('pickup');
-        break;
-      case 'gel':
-        this.items.gel += pk.amount;
-        this.addToast(`获得 史莱姆凝胶 ×${pk.amount}`, '#9af0a0');
-        this.audio.play('pickup');
-        break;
-      case 'ear':
-        this.items.ear += pk.amount;
-        this.addToast(`获得 哥布林耳 ×${pk.amount}`, '#a6d474');
-        this.audio.play('pickup');
-        break;
-      case 'ink':
-        this.items.ink += pk.amount;
-        this.addFloater(pk.x, pk.y - 4, `+${pk.amount} 墨`, '#b9b2ff');
-        this.audio.play('pickup');
-        break;
+  // 免费奖励逐项按剩余空间入包，反馈实际数量。付费操作由 quoteAction 整笔校验。
+  private grantReward(reward: Partial<Inventory>): string {
+    const summary: string[] = [];
+    for (const key of Object.keys(reward) as (keyof Inventory)[]) {
+      const amount = reward[key]!;
+      if (!Number.isSafeInteger(amount) || amount <= 0) continue;
+      const received = Math.min(amount, ITEM_LIMITS[key] - this.items[key]);
+      this.items[key] += received;
+      const overflow = received < amount ? `（已满，${amount - received} 未收下）` : '';
+      summary.push(`${ITEM_NAME[key]} +${received}${overflow}`);
     }
+    return summary.join(' · ');
+  }
+
+  private collectPickup(pk: Pickup): void {
+    const herbs = this.items.herb;
+    const gained = this.grantReward({ [pk.kind]: pk.amount });
+    if (pk.kind === 'coin' || pk.kind === 'ink') {
+      this.addFloater(pk.x, pk.y - 4, gained, pk.kind === 'coin' ? COLOR.gold : '#b9b2ff');
+    } else {
+      if (pk.kind === 'herb') this.quest.herbsPicked += this.items.herb - herbs;
+      this.addToast(gained, pk.kind === 'gel' ? '#9af0a0' : pk.kind === 'ear' ? '#a6d474' : COLOR.green);
+    }
+    this.audio.play(pk.kind === 'coin' ? 'coin' : 'pickup');
   }
 
   private updateProjectiles(dt: number): void {
@@ -3825,8 +3824,8 @@ export class Game {
   }
 
   private addInk(amount: number, x: number, y: number): void {
-    this.items.ink += amount;
-    this.addFloater(x, y - 28, `+${amount} 墨`, '#b9b2ff');
+    const gained = this.grantReward({ ink: amount });
+    if (gained) this.addFloater(x, y - 28, gained, '#b9b2ff');
   }
 
   private killMonster(m: Monster): void {
@@ -3864,8 +3863,8 @@ export class Game {
       this.pickups.push({ x: m.x + dx, y: m.y + dy, kind: d.kind, amount: d.amount, life: 40, bob: this.rng() * 6 });
     });
     if (inDungeon && this.rng() < 0.34) {
-      this.items.potion++;
-      this.addToast('拾得 回复药水 ×1', '#9af0a0');
+      const gained = this.grantReward({ potion: 1 });
+      this.addToast(gained, '#9af0a0');
     }
 
     // 重生规则：地牢不回、已占据点内不回、守卫 12s、普通 17s（一格一格拼合）
@@ -3894,9 +3893,8 @@ export class Game {
       this.quest.kills++;
       if (this.quest.kills >= 3) {
         this.quest.stage = ST.DUNGEON_DOOR;
-        this.items.coin += 20;
-        this.items.ink += 10;
-        this.addToast('清剿委托尾款结清：+20 金币 +10 墨', COLOR.gold);
+        const gained = this.grantReward({ coin: 20, ink: 10 });
+        this.addToast(`清剿委托尾款结清 · ${gained}`, COLOR.gold);
         this.addToast('任务更新：去东边森林深处调查腐朽地牢入口', COLOR.cyan);
         this.audio.play('quest');
         this.saveNow();
@@ -3962,11 +3960,15 @@ export class Game {
       return;
     }
     if (target.kind === 'herb') {
+      if (this.items.herb >= ITEM_LIMITS.herb) {
+        this.addToast('月光草已满，腾出空间后再采集', COLOR.gold);
+        return;
+      }
       target.herbActive = false;
       target.herbTimer = 24;
-      this.items.herb++;
+      const gained = this.grantReward({ herb: 1 });
       this.quest.herbsPicked++;
-      this.addToast('采得 月光草 ×1', COLOR.green);
+      this.addToast(gained, COLOR.green);
       this.addFloater(target.x, target.y - 14, '+月光草', '#b8ffd0');
       this.burst(target.x, target.y - 6, '#c8ffe0', 8);
       this.audio.play('pickup');
@@ -4086,8 +4088,8 @@ export class Game {
             ],
             () => {
               this.quest.stage = ST.GEAR;
-              this.items.coin += 20;
-              this.addToast('预支第一单委托金：+20 金币（学徒短剑 12 · 旧冒险装 8）', COLOR.gold);
+              const gained = this.grantReward({ coin: 20 });
+              this.addToast(`预支第一单委托金 · ${gained}（学徒短剑 12 · 旧冒险装 8）`, COLOR.gold);
               this.addToast('任务更新：置办行头（短剑 / 旧冒险装 / 火球术）', COLOR.cyan);
               this.burst(n.x, n.y - 28, '#ffec9a', 12);
               this.audio.play('quest');
@@ -4131,11 +4133,11 @@ export class Game {
               '这瓶回复药是试用品，按 H 喝，回 40 生命。记住，魔物倒下 17 秒会刷新，别贪刀。',
             ],
             () => {
-              this.items.potion += 1;
+              const sample = this.grantReward({ potion: 1 });
               this.addToast('支线 · 回铁匠铺找格伦，听听渡口的旧事', COLOR.gold);
               this.quest.stage = ST.CLEAR;
               this.quest.kills = 0;
-              this.addToast('接到委托：清剿镇外魔物 0/3 · 回复药水试用品 ×1', COLOR.cyan);
+              this.addToast(`接到委托：清剿镇外魔物 0/3 · 试用品 ${sample}`, COLOR.cyan);
               this.addToast('按 H 喝药（+40 HP）· 魔物 17 秒后刷新，别贪刀', COLOR.textDim);
               this.burst(n.x, n.y - 28, '#7fe7ff', 12);
               this.audio.play('quest');
@@ -4371,14 +4373,13 @@ export class Game {
             ],
             () => {
               this.quest.stage = ST.ANCHORS;
-              this.items.scroll++;
-              this.items.ink += 6;
+              const gained = this.grantReward({ scroll: 1, ink: 6 });
               this.skillPoints += 1;
               this.flags.rewriteUnlocked = true;
               this.bannerT = 4.5;
               this.bannerTitle = '第一页 · 落墨定稿';
-              this.bannerSub = '去 4 处墨锚落墨（需占 2 处）· 获得 1 技能点 + 6 墨';
-              this.addToast('获得 旧卷轴 ×1 · 墨 ×6 · 技能点 ×1', COLOR.cyan);
+              this.bannerSub = '去 4 处墨锚落墨（需占 2 处）· 获得 1 技能点';
+              this.addToast(`${gained} · 技能点 ×1`, COLOR.cyan);
               this.addToast('解锁「像素改写」（L）：6 MP · 屏障 + 定身周围小怪', '#c9b8ff');
               this.burst(n.x, n.y - 26, '#7fe7ff', 18);
               this.audio.play('quest');
@@ -4816,11 +4817,9 @@ export class Game {
         continue;
       }
       if (now >= st.nextYieldAbs) {
-        const y = YIELD_AMOUNT[st.anchorLevel as 1 | 2];
-        this.items.ink += y.ink;
-        this.items.coin += y.coin;
+        const gained = this.grantReward(YIELD_AMOUNT[st.anchorLevel as 1 | 2]);
         st.nextYieldAbs = now + YIELD_INTERVAL_HOURS;
-        this.addToast(`据点产出：${def.name} +${y.ink} 墨 +${y.coin} 金币`, '#b9b2ff');
+        this.addToast(`据点产出：${def.name} · ${gained}`, '#b9b2ff');
         this.audio.play('coin');
       }
     }
@@ -4965,22 +4964,20 @@ export class Game {
         this.side = advanceQuest(this.side, 'defendPond', this.quest.stage);
         if (this.side === 'lit') {
           this.equipment.boots = true;
-          this.items.potion += 3;
-          this.addToast('渡灯照亮归路 · 旅人靴（移速 +10%）与药水 ×3', COLOR.gold);
+          const gained = this.grantReward({ potion: 3 });
+          this.addToast(`渡灯照亮归路 · 旅人靴（移速 +10%）· ${gained}`, COLOR.gold);
         } else if (this.side === 'engraved') {
           this.equipment.amulet = true;
-          this.items.ink += 8;
-          this.addToast('石碑记住小芦 · 星辉护符（回魔 +0.4）与墨 ×8', COLOR.gold);
+          const gained = this.grantReward({ ink: 8 });
+          this.addToast(`石碑记住小芦 · 星辉护符（回魔 +0.4）· ${gained}`, COLOR.gold);
         }
       }
       if (wasDamaged) st.stability = Math.min(maxStab, st.stability + 1);
-      const reward = st.anchorLevel >= 2 ? { ink: 4, coin: 8 } : { ink: 2, coin: 5 };
-      this.items.ink += reward.ink;
-      this.items.coin += reward.coin;
+      const gained = this.grantReward(st.anchorLevel >= 2 ? { ink: 4, coin: 8 } : { ink: 2, coin: 5 });
       this.bannerT = 3.0;
       this.bannerTitle = `守夜成功 · ${def.name}`;
-      this.bannerSub = `稳定度 ${st.stability}/${maxStab} · 奖励 +${reward.ink} 墨 +${reward.coin} 金币`;
-      this.addToast(`守夜成功！${def.name} 稳定度 ${st.stability}/${maxStab}（+${reward.ink} 墨 +${reward.coin} 金币）`, COLOR.cyan);
+      this.bannerSub = `墨锚稳定度 ${st.stability}/${maxStab} · 已守住 ${this.flags.tidesDefended} 次夜潮`;
+      this.addToast(`守夜成功！${def.name} · ${gained}`, COLOR.cyan);
       this.audio.play('quest');
     } else {
       this.flags.tidesFailed++;
@@ -5112,6 +5109,12 @@ export class Game {
   }
 
   exitDungeon(showToast = true): void {
+    this.leaveDungeon();
+    if (showToast) this.addToast('你沿着石阶回到了地面', COLOR.cyan);
+    this.saveNow();
+  }
+
+  private leaveDungeon(): void {
     this.inDungeon = false;
     this.dungeon = null;
     this.deathInDungeon = false;
@@ -5127,8 +5130,6 @@ export class Game {
     this.camToPlayer(true);
     this.mode = 'play';
     this.fadeIn = 0.7;
-    if (showToast) this.addToast('你沿着石阶回到了地面', COLOR.cyan);
-    this.saveNow();
   }
 
   private resetDungeonMonsters(): void {
@@ -5420,11 +5421,8 @@ export class Game {
     this.gainExp(m.exp);
     if (first) {
       this.flags.bossDefeated = true;
-      this.items.coin += 60;
-      this.items.ink += 20;
-      this.items.potion += 2;
-      this.items.crown += 1;
-      this.addToast('击败哥布林王！奖励：+60 金币 +20 墨 +2 药水 +哥布林王冠', COLOR.gold);
+      const gained = this.grantReward({ coin: 60, ink: 20, potion: 2, crown: 1 });
+      this.addToast(`击败哥布林王！${gained}`, COLOR.gold);
       this.bannerT = 0;
       this.say(
         '第一页',
@@ -5449,9 +5447,8 @@ export class Game {
         }
       );
     } else {
-      this.items.coin += 20;
-      this.items.ink += 5;
-      this.addToast('哥布林王再次倒下（镇子早已定稿）：+20 金币 +5 墨', COLOR.gold);
+      const gained = this.grantReward({ coin: 20, ink: 5 });
+      this.addToast(`哥布林王再次倒下（镇子早已定稿）· ${gained}`, COLOR.gold);
       this.saveNow();
     }
   }
@@ -5585,22 +5582,8 @@ export class Game {
     const x = (def.tx + 0.5) * TILE;
     const y = (def.tz + 0.5) * TILE;
     const gained: string[] = [];
-    const grant = (r: { ink?: number; coin?: number; herb?: number }): void => {
-      if (r.ink) {
-        this.items.ink += r.ink;
-        gained.push(`墨 +${r.ink}`);
-      }
-      if (r.coin) {
-        this.items.coin += r.coin;
-        gained.push(`金币 +${r.coin}`);
-      }
-      if (r.herb) {
-        this.items.herb += r.herb;
-        gained.push(`月光草 +${r.herb}`);
-      }
-    };
-    if (!st.opened && def.oneTimeReward) grant(def.oneTimeReward);
-    if (def.repeatReward) grant(def.repeatReward);
+    if (!st.opened && def.oneTimeReward) gained.push(this.grantReward(def.oneTimeReward));
+    if (def.repeatReward) gained.push(this.grantReward(def.repeatReward));
     if (def.heal) {
       const p = this.player;
       p.hp = p.maxHp;
@@ -6288,6 +6271,7 @@ export class Game {
       regionName: this.inDungeon ? '腐朽地牢' : this.regionName(),
       audioOn: this.audio.isEnabled,
       confirm: this.pauseConfirm,
+      saveFailed: this.saveFailed,
       touch: this.input.touchMode,
     };
     UI.drawPauseMenu(ctx, this.assets, pause, this.time);
@@ -7356,7 +7340,7 @@ export class Game {
     this.nextTideAbs = this.nextTideAbsTime();
   }
   debugGrantInk(n: number): void {
-    this.items.ink += n;
+    this.grantReward({ ink: n });
   }
   debugGrantPoints(n: number): void {
     this.skillPoints += n;

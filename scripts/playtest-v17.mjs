@@ -1,3 +1,6 @@
+import { fileURLToPath } from 'node:url';
+import { runnerImport } from 'vite';
+
 // 在独立存档中跑规则回归。使用夹具覆盖非法输入和分支边界，不作为正常输入通关证据。
 export async function checkGrowth(page, check, shot) {
   const checks = await page.evaluate(() => {
@@ -72,6 +75,15 @@ export async function checkGrowth(page, check, shot) {
       test('save failure is reported', !g.saveNow() && g.saveFailed);
     } finally { Storage.prototype.setItem = write; }
     test('save recovers', g.saveNow() && !g.saveFailed);
+    const validSlot = localStorage.getItem('pixel-isekai-save-slot-2');
+    g.items.potion = 10000;
+    test('out-of-range write leaves last good slot intact', !g.saveNow() && localStorage.getItem('pixel-isekai-save-slot-2') === validSlot);
+    g.debugLoadSlot(2);
+    g.items.herb = 9998;
+    const picked = g.quest.herbsPicked;
+    g.collectPickup({ kind: 'herb', amount: 2 });
+    test('pickup stops exactly at the stack limit', g.items.herb === 9999 && g.quest.herbsPicked === picked + 1);
+    g.debugLoadSlot(2);
     g.debugPlay();
     g.debugSetStage(10);
     g.flags.epilogue = true;
@@ -111,6 +123,7 @@ export async function checkGrowth(page, check, shot) {
       g.anchorRowAction('pond', 5);
       g.debugLoadSlot(2);
       test(branch + ' resumes active tide', g.side === branch && g.tide.active && g.tide.strongholdId === 'pond');
+      const pending = g.collectSave(2);
       const start = { ...g.items };
       g.debugResolveTide(true);
       test(branch + ' grants distinct rewards', branch === 'light'
@@ -127,6 +140,29 @@ export async function checkGrowth(page, check, shot) {
       g.toasts = [];
       g.render();
       window['ferry_' + branch] = g.collectSave(2);
+
+      g.applySave(pending);
+      g.debugPlay();
+      Object.assign(g.items, { potion: 9998, coin: 999998, ink: 999992 });
+      g.debugResolveTide(true);
+      const lit = branch === 'light';
+      test(branch + ' caps story and tide credits before saving', g.items.coin === 999999
+        && g.items.ink === (lit ? 999994 : 999999) && g.items.potion === (lit ? 9999 : 9998)
+        && g.toasts.some(t => t.text.includes(lit ? '药水' : '墨') && t.text.includes('未收下')));
+      const saved = JSON.parse(localStorage.getItem('pixel-isekai-save-slot-2'));
+      test(branch + ' raw slot keeps capped inventory and settled quest', saved.items.potion === g.items.potion
+        && saved.items.coin === g.items.coin && saved.items.ink === g.items.ink && saved.side === (lit ? 'lit' : 'engraved'));
+      if (lit) {
+        unchanged('full potions reject purchase', () => g.transact({ kind: 'potion' }));
+        unchanged('full potions reject brewing', () => g.transact({ kind: 'brew' }));
+      }
+      unchanged('full coins reject sale without losing material', () => g.transact({ kind: 'sell', item: 'gel' }));
+      g.strongholds.pond.stability = 2;
+      const gel = g.items.gel;
+      g.repairStronghold('pond', true);
+      test(branch + ' full inventory permits unrelated repair', g.strongholds.pond.stability === 3 && g.items.gel === gel - 1);
+      unchanged(branch + ' capped rewards survive reload once', () => { g.debugLoadSlot(2); g.debugResolveTide(true); });
+      if (lit) window.pendingLight = pending;
     }
     g.debugNewGame(1, true);
     test('new slot clears choice, selection and levels', g.side === 'idle' && g.forgeSel === 0 && !g.levels.iron_sword && !g.equipment.boots);
@@ -156,6 +192,20 @@ export async function checkGrowth(page, check, shot) {
     return results;
   });
   for (const [name, ok] of checks) check('v1.7 ' + name, ok);
+  // 通过源码入口检查返回对象的隔离性，生产游戏无须暴露额外调试接口。
+  const { module: { quoteAction } } = await runnerImport(fileURLToPath(new URL('../src/economy.ts', import.meta.url)), { configFile: false });
+  const snapshot = await page.evaluate(() => window.__pixelIsekai.game.economy());
+  snapshot.ownedWeapons = ['apprentice_sword'];
+  const forge = { kind: 'forge', id: 'iron_sword' };
+  const preview = quoteAction(snapshot, forge);
+  Object.assign(preview.cost, { ear: 0, gel: 0, coin: 0 });
+  const second = quoteAction(structuredClone(snapshot), forge);
+  check('v1.7 failed preview cannot alter the next forge price', !preview.next && !second.next
+    && second.cost.ear === 3 && second.cost.gel === 2 && second.cost.coin === 2);
+  Object.assign(snapshot.items, { ear: 3, gel: 2, coin: 2 });
+  const paid = quoteAction(snapshot, forge);
+  check('v1.7 isolated forge charges the exact recipe', paid.next?.items.ear === 0
+    && paid.next.items.gel === 0 && paid.next.items.coin === 0 && snapshot.items.coin === 2);
   for (const choice of ['light', 'stone']) {
     await page.evaluate(id => {
       const g = window.__pixelIsekai.game;
@@ -172,6 +222,67 @@ export async function checkGrowth(page, check, shot) {
     }, choice);
     await shot('ferry-' + choice);
   }
+  await checkSaveExit(page, check, shot);
+}
+
+async function checkSaveExit(page, check, shot) {
+  const press = async key => {
+    await page.keyboard.press(key);
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  };
+  await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.applySave(window.pendingLight);
+    g.debugPlay();
+    g.saveNow();
+    window.restoreStorage = Storage.prototype.setItem;
+    Storage.prototype.setItem = () => { throw Error('quota'); };
+  });
+  try {
+    await page.evaluate(() => window.__pixelIsekai.game.debugResolveTide(true));
+    for (const key of ['Escape', 'ArrowUp', 'Enter', 'ArrowDown', 'Enter']) await press(key);
+    check('v1.7 failed exit preserves unsaved ending and allows retry', await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      const old = JSON.parse(localStorage.getItem('pixel-isekai-save-slot-2'));
+      return g.mode === 'pause' && g.pauseConfirm === 1 && g.saveFailed && g.side === 'lit'
+        && g.equipment.boots && old.side === 'light' && !old.equipment.boots;
+    }));
+    await shot('save-failed-retry');
+    await press('Escape');
+    check('v1.7 cancel retains unsaved progress', await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      return g.mode === 'pause' && g.pauseConfirm === null && g.side === 'lit' && g.saveFailed;
+    }));
+    await press('Enter');
+    await press('ArrowDown');
+  } finally {
+    await page.evaluate(() => { Storage.prototype.setItem = window.restoreStorage; delete window.restoreStorage; });
+  }
+  await press('Enter');
+  check('v1.7 retry saves before leaving and reloads the reward once', await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return g.mode === 'title' && !g.saveFailed && g.debugLoadSlot(2) && g.side === 'lit'
+      && g.equipment.boots && g.items.potion === window.pendingLight.items.potion + 3 && !g.tide.active;
+  }));
+  check('v1.7 failed exit leaves dungeon intact', await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.debugEnterDungeon();
+    g.debugPause(3);
+    const room = g.dungeon;
+    const write = Storage.prototype.setItem;
+    try {
+      Storage.prototype.setItem = () => { throw Error('quota'); };
+      g.backToTitle();
+      return g.saveFailed && g.mode === 'pause' && g.inDungeon && room && room === g.dungeon;
+    } finally { Storage.prototype.setItem = write; }
+  }));
+  check('v1.7 successful dungeon exit saves return coordinates before clearing the room', await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const { x, y } = g.dungeonReturnPos;
+    g.backToTitle();
+    const saved = JSON.parse(localStorage.getItem('pixel-isekai-save-slot-2'));
+    return g.mode === 'title' && !g.inDungeon && !g.dungeon && !g.saveFailed && saved.player.x === x && saved.player.y === y;
+  }));
 }
 
 export async function checkForgeTouch(page, check, shot) {
