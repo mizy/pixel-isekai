@@ -71,6 +71,8 @@ export interface HudData {
   territoryLine: string;
   tideLine: string;
   tideAlert: boolean;
+  /** 受袭的墨锚在玩家视野内，收起探索提示。 */
+  defending: boolean;
   strongholdLine: string;
   /** v1.4：探索雾格（24 行 × 24 位）与网格边长 */
   exploredRows: number[];
@@ -618,11 +620,11 @@ function drawTouchHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
     const blink = Math.floor(time * 4) % 2 === 0;
-    const tw = Math.min(200, textWidth(ctx, d.tideLine, 10, 700) + 20);
-    drawPanel(ctx, a.panel, W / 2 - tw / 2, 8, tw, 24);
+    drawPanel(ctx, a.panel, 160, 6, 160, 38);
     ctx.fillStyle = blink ? 'rgba(255,107,107,0.3)' : 'rgba(255,107,107,0.12)';
-    ctx.fillRect(W / 2 - tw / 2 + 4, 11, tw - 8, 18);
-    drawText(ctx, d.tideLine, W / 2, 15, 10, '#ffd0d0', 'center', 700, false);
+    ctx.fillRect(164, 10, 152, 14);
+    drawText(ctx, d.tideLine, W / 2, 11, 10, '#ffd0d0', 'center', 700, false);
+    drawText(ctx, d.strongholdLine, W / 2, 26, 10, COLOR.text, 'center', 600, false);
   }
 
   // 交互提示（紧凑）
@@ -808,12 +810,13 @@ export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, tim
 }
 
 // ---------- 提示消息（长句自动换行，不裁切） ----------
-export function drawToasts(ctx: CanvasRenderingContext2D, toasts: Toast[]): void {
-  let y = 178;
+export function drawToasts(ctx: CanvasRenderingContext2D, toasts: Toast[], combat = false): void {
+  // 战斗时仅展示最新反馈，放在技能栏上方，避开角色、近敌和右侧任务栏。
+  let y = combat ? 218 : 178;
   for (let i = toasts.length - 1; i >= 0; i--) {
     const t = toasts[i]!;
     const a = Math.min(1, t.t / 0.35);
-    const lines = wrapText(ctx, t.text, 430, 10, 600).slice(0, 2);
+    const lines = wrapText(ctx, t.text, combat ? 172 : 430, 10, 600).slice(0, 2);
     const tw = Math.max(...lines.map((l) => textWidth(ctx, l, 10, 600)), 0);
     const w = Math.min(W - 20, tw + 28);
     const h = lines.length * 13 + 7;
@@ -827,6 +830,7 @@ export function drawToasts(ctx: CanvasRenderingContext2D, toasts: Toast[]): void
     ctx.fillRect(Math.round(x + w - 2), y - h, 2, h);
     lines.forEach((l, li) => drawText(ctx, l, W / 2, y - h + 4 + li * 13, 10, t.color, 'center', 600));
     ctx.globalAlpha = 1;
+    if (combat) break;
     y -= h + 3;
   }
 }

@@ -233,22 +233,24 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
   ctx.lineJoin = 'round';
   ctx.lineWidth = 5;
   ctx.strokeStyle = '#120c08';
-  ctx.strokeText('第 0 笔：把它画完。', W / 2, 14);
-  const grad = ctx.createLinearGradient(0, 14, 0, 44);
+  ctx.strokeText('第 0 笔：把它画完。', W / 2, 6);
+  const grad = ctx.createLinearGradient(0, 6, 0, 34);
   grad.addColorStop(0, '#fff6c8');
   grad.addColorStop(0.5, '#f7d264');
   grad.addColorStop(1, '#c78a2e');
   ctx.fillStyle = grad;
-  ctx.fillText('第 0 笔：把它画完。', W / 2, 14);
+  ctx.fillText('第 0 笔：把它画完。', W / 2, 6);
   ctx.restore();
-  drawText(ctx, '— 第一页 · 收笔 · 翻页 —', W / 2, 45, 10, COLOR.cyan, 'center', 700);
+  drawText(ctx, '— 第一页 · 收笔 · 翻页 —', W / 2, 32, 10, COLOR.cyan, 'center', 700);
 
   // 左：定稿的画布小景
   const fx = 44;
-  const fy = 60;
+  const fy = 52;
   const fw = 176;
-  const fh = 104;
-  drawPanel(ctx, a.panel, fx - 8, fy - 8, fw + 16, fh + 22);
+  const fh = 96;
+  const panelY = fy - 6;
+  const panelH = fh + 24;
+  drawPanel(ctx, a.panel, fx - 8, panelY, fw + 16, panelH);
   ctx.fillStyle = '#0d1028';
   ctx.fillRect(fx, fy, fw, fh);
   for (let i = 0; i < 26; i++) {
@@ -323,14 +325,13 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
       ctx.fillRect(fx + fw - 4, fy + y + 2, 2, 2);
     }
   }
-  drawText(ctx, '第一页 · 已收笔（取景框 480×270）', fx + fw / 2, fy + fh + 4, 10, COLOR.textDim, 'center', 600, false);
+  drawText(ctx, '第一页 · 已收笔（取景框 480×270）', fx + fw / 2, fy + fh + 2, 10, COLOR.textDim, 'center', 600, false);
 
   // 右：统计
   const sx = 232;
-  const sy = 60;
+  const sy = panelY;
   const sw = 206;
-  const sh = 108;
-  drawPanel(ctx, a.panel, sx, sy, sw, sh);
+  drawPanel(ctx, a.panel, sx, sy, sw, panelH);
   drawText(ctx, '通 关 统 计', sx + sw / 2, sy + 6, 11, COLOR.gold, 'center', 800);
   ctx.fillStyle = 'rgba(240,199,90,0.3)';
   ctx.fillRect(sx + 14, sy + 21, sw - 28, 1);
@@ -342,7 +343,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
     ['游玩时间', view.playTime],
   ];
   lines.forEach(([k, v], i) => {
-    const ly = sy + 26 + i * 15;
+    const ly = sy + 29 + i * 17;
     drawText(ctx, k, sx + 14, ly, 10, COLOR.textDim, 'left', 600, false);
     drawText(ctx, v, sx + sw - 14, ly, 10, i === 0 ? '#ffe89a' : COLOR.text, 'right', 700, false);
   });
@@ -384,31 +385,42 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
 
 // ---------- 地牢 HUD ----------
 export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: DungeonHudView, time: number): void {
+  // 阶段和招式共用血条标题行，战斗时替换房间名。
+  if (d.boss) {
+    const { name, hp, maxHp, phase } = d.boss;
+    const x = d.touch ? 160 : 186;
+    const w = W - x - 6;
+    const hint = phase === 1 ? '避开重砸' : phase === 2 ? '碎石弹幕 · 召唤亲卫' : '狂暴 · 蓄力冲锋';
+    drawPanel(ctx, a.panel, x, 6, w, 38);
+    drawText(ctx, `${name} · 第 ${phase} 阶段`, x + 10, 12, 10, '#ffd8bc', 'left', 700);
+    drawText(ctx, hint, x + 118, 12, 10, COLOR.gold, 'left', 600, false);
+    drawText(ctx, `${Math.max(0, Math.ceil(hp))}/${maxHp}`, x + w - 10, 12, 10, COLOR.textDim, 'right', 600, false);
+    const bar = w - 20;
+    const fill = Math.round(bar * Math.min(1, Math.max(0, hp / maxHp)));
+    ctx.fillStyle = '#0b0c1a';
+    ctx.fillRect(x + 9, 26, bar + 2, 11);
+    ctx.fillStyle = '#4a1f26';
+    ctx.fillRect(x + 10, 27, bar, 9);
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillRect(x + 10, 27, fill, 9);
+    ctx.fillStyle = '#ffb3b3';
+    ctx.fillRect(x + 10, 27, fill, 2);
+    ctx.fillStyle = 'rgba(8,9,22,0.8)';
+    for (const mark of [.33, .66]) ctx.fillRect(x + 10 + Math.round(bar * mark), 27, 1, 9);
+    if (Math.floor(time * 3) % 2 === 0) {
+      ctx.fillStyle = 'rgba(255,107,107,0.6)';
+      ctx.fillRect(0, 0, W, 2);
+    }
+  }
   if (d.touch) {
-    // 移动端紧凑地牢 HUD：血/魔条 + 房间一行 + Boss 血条 + 3 技能槽
+    // 移动端紧凑地牢 HUD：血/魔条 + 房间名或 Boss 血条 + 3 技能槽
     drawPanel(ctx, a.panel, 6, 6, 150, 38);
     drawInnerBox(ctx, 11, 10, 26, 28, 0.55);
     drawText(ctx, 'Lv', 24, 12, 8, COLOR.gold, 'center', 700, false);
     drawText(ctx, String(d.level), 24, 22, 12, '#ffffff', 'center', 800);
     drawBar(ctx, 42, 10, 108, 11, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`);
     drawBar(ctx, 42, 23, 108, 10, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`);
-    drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 8, 10, 10, COLOR.gold, 'right', 700);
-    if (d.boss) {
-      const bx = 72;
-      const by = 46;
-      const bw = 336;
-      drawPanel(ctx, a.panel, bx, by, bw, 34);
-      drawText(ctx, `${d.boss.name} · 第 ${d.boss.phase} 阶段`, bx + 10, by + 4, 10, '#ffd8bc', 'left', 700);
-      const ratio = Math.max(0, Math.min(1, d.boss.hp / d.boss.maxHp));
-      ctx.fillStyle = '#0b0c1a';
-      ctx.fillRect(bx + 9, by + 19, bw - 18, 10);
-      ctx.fillStyle = '#4a1f26';
-      ctx.fillRect(bx + 10, by + 20, bw - 20, 8);
-      ctx.fillStyle = '#ff6b6b';
-      ctx.fillRect(bx + 10, by + 20, Math.round((bw - 20) * ratio), 8);
-      ctx.fillStyle = '#ffb3b3';
-      ctx.fillRect(bx + 10, by + 20, Math.round((bw - 20) * ratio), 2);
-    }
+    if (!d.boss) drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 8, 10, 10, COLOR.gold, 'right', 700);
     if (d.prompt) {
       const tw = textWidth(ctx, d.prompt, 10, 700);
       const pw = Math.min(W - 20, tw + 24);
@@ -417,10 +429,6 @@ export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: Dung
     }
     if (d.comboActive && d.comboStage !== undefined) drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, 222, 9, '#ffe89a', 'center', 700);
     if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
-    if (d.boss && Math.floor(time * 3) % 2 === 0) {
-      ctx.fillStyle = 'rgba(255,107,107,0.6)';
-      ctx.fillRect(0, 0, W, 2);
-    }
     return;
   }
   // 状态面板
@@ -435,32 +443,10 @@ export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: Dung
   drawIcon(ctx, a.icons, 2, 47, 40);
   drawBar(ctx, 64, 40, 102, 10, d.exp / d.expNext, '#ffe89a', '#d09a3a', `EXP ${d.exp}/${d.expNext}`);
 
-  // 区域 / 房间
-  drawPanel(ctx, a.panel, 186, 6, 152, 26);
-  drawText(ctx, `${d.regionName} · ${d.roomName}`, 262, 12, 11, COLOR.gold, 'center', 700);
-  drawText(ctx, '地牢内时间与夜潮暂停', 262, 36, 10, '#c6cde6', 'center', 500, false);
-
-  // Boss 血条
-  if (d.boss) {
-    const bx = 108;
-    const by = 48;
-    const bw = 264;
-    drawPanel(ctx, a.panel, bx, by, bw, 38);
-    drawText(ctx, `${d.boss.name} · 第 ${d.boss.phase} 阶段`, bx + 12, by + 4, 11, '#ffd8bc', 'left', 700);
-    drawText(ctx, `${Math.max(0, Math.ceil(d.boss.hp))}/${d.boss.maxHp}`, bx + bw - 12, by + 5, 10, COLOR.textDim, 'right', 600, false);
-    const ratio = d.boss.hp / d.boss.maxHp;
-    ctx.fillStyle = '#0b0c1a';
-    ctx.fillRect(bx + 11, by + 21, bw - 22, 11);
-    ctx.fillStyle = '#4a1f26';
-    ctx.fillRect(bx + 12, by + 22, bw - 24, 9);
-    ctx.fillStyle = '#ff6b6b';
-    ctx.fillRect(bx + 12, by + 22, Math.round((bw - 24) * Math.max(0, ratio)), 9);
-    ctx.fillStyle = '#ffb3b3';
-    ctx.fillRect(bx + 12, by + 22, Math.round((bw - 24) * Math.max(0, ratio)), 3);
-    // 阶段刻度（66% / 33%）
-    ctx.fillStyle = 'rgba(8,9,22,0.8)';
-    ctx.fillRect(bx + 12 + Math.round((bw - 24) * 0.66), by + 22, 1, 9);
-    ctx.fillRect(bx + 12 + Math.round((bw - 24) * 0.33), by + 22, 1, 9);
+  if (!d.boss) {
+    drawPanel(ctx, a.panel, 186, 6, 152, 26);
+    drawText(ctx, `${d.regionName} · ${d.roomName}`, 262, 12, 11, COLOR.gold, 'center', 700);
+    drawText(ctx, '地牢内时间与夜潮暂停', 262, 36, 10, '#c6cde6', 'center', 500, false);
   }
 
   // v1.6：左下武器/连段 + 3 技能槽
@@ -499,11 +485,6 @@ export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: Dung
       600
     );
     ctx.globalAlpha = 1;
-  }
-  // Boss 出场时的微弱警示描边
-  if (d.boss && Math.floor(time * 3) % 2 === 0) {
-    ctx.fillStyle = 'rgba(255,107,107,0.6)';
-    ctx.fillRect(0, 0, W, 2);
   }
 }
 

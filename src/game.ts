@@ -341,6 +341,7 @@ export class Game {
   particles: Particle[] = [];
   floaters: FloatingText[] = [];
   toasts: Toast[] = [];
+  private pendingIncome: { name: string; gained: string; count: number }[] = [];
   interactables: Interactable[] = [];
 
   dialogue: DialogueState | null = null;
@@ -612,6 +613,7 @@ export class Game {
     this.particles = [];
     this.floaters = [];
     this.toasts = [];
+    this.pendingIncome = [];
     this.dialogue = null;
     this.panelTab = 0;
     this.pauseSel = 0;
@@ -1313,8 +1315,9 @@ export class Game {
       this.fadeIn = 1;
       this.hintBarT = 10;
       this.audio.setMusic(true);
-      this.addToast(`继续冒险 · 第 ${this.day} 天 ${this.clockLabel()} · 据点 ${this.capturedStrongholds()}/4`, COLOR.gold);
-      if (this.tide.active) this.addToast('夜潮仍在继续——快去据点守夜！', COLOR.red);
+      if (!this.tide.active) {
+        this.addToast(`继续冒险 · 第 ${this.day} 天 ${this.clockLabel()} · 据点 ${this.capturedStrongholds().length}/${STRONGHOLDS.length}`, COLOR.gold);
+      }
     }
     return true;
   }
@@ -2086,6 +2089,9 @@ export class Game {
       this.day = Math.floor(next / 24) + 1;
       this.hours = next % 24;
       this.mode = 'play';
+      // 主动守夜会跳过数小时，收起上一轮的占领或失守提示。
+      this.bannerT = 0;
+      this.toasts = [];
       this.startTide();
     } else if (i === 0) this.anchorPrimary(id);
     else if (i === 1) {
@@ -2156,8 +2162,7 @@ export class Game {
     this.anchorMsg = `落墨定稿！${def.name} 已成为据点。${firstEver ? '获得 1 技能点。' : ''}`;
     this.bannerT = 3.2;
     this.bannerTitle = `落墨定稿 · ${def.name}`;
-    this.bannerSub = `稳定度 ${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]} · 每 ${YIELD_INTERVAL_HOURS} 小时产出墨与金币`;
-    this.addToast(`落墨定稿！${def.name} 已成为据点（已占 ${this.capturedStrongholds()}/4）`, COLOR.cyan);
+    this.bannerSub = `据点 ${this.capturedStrongholds().length}/${STRONGHOLDS.length} · 每 ${YIELD_INTERVAL_HOURS} 小时产出墨与金币`;
     this.audio.play('quest');
     this.glitchT = 0.5;
     this.reconcileProgress();
@@ -3140,6 +3145,12 @@ export class Game {
     this.tickPlayerTimers(dt);
     this.updateStrongholdEconomy();
     this.updateTides(dt);
+    // 先判定本帧是否开战。结算后逐条展示，合并同一据点相同的实际收益。
+    if (!this.tide.active && this.bannerT <= 0 && !this.toasts.length && this.pendingIncome.length) {
+      const { name, gained, count } = this.pendingIncome.shift()!;
+      const detail = count > 1 ? ` ${count} 次\n每次 ${gained}` : `\n${gained}`;
+      this.addToast(`${name} · 据点产出${detail}`, '#b9b2ff');
+    }
 
     // 按键：面板 / 暂停 / 药水
     if (this.pressed('b') || this.pressed('tab')) {
@@ -4396,7 +4407,7 @@ export class Game {
           if (this.quest.stage === ST.ANCHORS) lines.push('墨锚已经醒了。清掉守卫，在墨锚处落墨定稿，先占下两处据点。');
           if (this.quest.stage === ST.WATCH) lines.push('擦除潮会在夜里扑向已落墨的据点。守住一次，稳定度就会恢复，地牢的封印也会松动。');
           if (this.quest.stage === ST.DUNGEON) lines.push('封印已经松开。哥布林王在腐朽地牢深处等你——它吞了残稿，它倒下，残线才会松脱。');
-          lines.push(`当前：已占据点 ${this.capturedStrongholds()}/4 · 守夜成功 ${this.flags.tidesDefended} 次。`);
+          lines.push(`当前：已占据点 ${this.capturedStrongholds().length}/${STRONGHOLDS.length} · 守夜成功 ${this.flags.tidesDefended} 次。`);
           this.say(n.name, n.portrait, lines);
         } else if (this.quest.stage === ST.FINALE) {
           this.say(n.name, n.portrait, [
@@ -4819,7 +4830,9 @@ export class Game {
       if (now >= st.nextYieldAbs) {
         const gained = this.grantReward(YIELD_AMOUNT[st.anchorLevel as 1 | 2]);
         st.nextYieldAbs = now + YIELD_INTERVAL_HOURS;
-        this.addToast(`据点产出：${def.name} · ${gained}`, '#b9b2ff');
+        const pending = this.pendingIncome.find(msg => msg.name === def.name && msg.gained === gained);
+        if (pending) pending.count++;
+        else this.pendingIncome.push({ name: def.name, gained, count: 1 });
         this.audio.play('coin');
       }
     }
@@ -4870,17 +4883,12 @@ export class Game {
       return this.strongholds[a]!.stability - this.strongholds[b]!.stability;
     });
     const id = this.waitingForPond() && ids.includes('pond') ? 'pond' : ids[0]!;
-    const def = STRONGHOLD_BY_ID[id];
     const st = this.strongholds[id]!;
     const count = st.anchorLevel >= 2 ? 2 : 3;
     this.tide = { active: true, strongholdId: id, timeLeft: TIDE_DURATION, waveTotal: count, waveLeft: count, damaged: false };
     st.lastTideAbs = this.absTime();
     this.nextTideAbs = this.nextTideAbsTime();
     this.spawnTideWave(id, count, false);
-    this.bannerT = 3.6;
-    this.bannerTitle = `夜潮来袭 · ${def.name}`;
-    this.bannerSub = `擦除团正在侵蚀墨锚！前往守夜（剩余 ${TIDE_DURATION} 秒）`;
-    this.addToast(`夜潮来袭！擦除团扑向「${def.name}」——去墨锚旁清完它们`, COLOR.red);
     this.audio.play('quest');
     this.audio.play('hurt');
     this.saveNow();
@@ -5228,10 +5236,6 @@ export class Game {
         m.bossActive = true;
         d.bossStarted = true;
         d.entered = true;
-        this.bannerT = 3.0;
-        this.bannerTitle = '哥布林王';
-        this.bannerSub = '腐朽地牢的主人 · 击败它，让镇子定稿（停掉每日重置）';
-        this.addToast('哥布林王从王座上站了起来！', COLOR.red);
         this.audio.play('hurt');
       } else {
         m.moving = false;
@@ -5242,10 +5246,10 @@ export class Game {
     const phase = m.bossPhase ?? 1;
     if (phase === 1 && ratio <= 0.66) {
       m.bossPhase = 2;
-      this.bossPhaseShift(m, 2);
+      this.bossPhaseShift(m);
     } else if (phase === 2 && ratio <= 0.33) {
       m.bossPhase = 3;
-      this.bossPhaseShift(m, 3);
+      this.bossPhaseShift(m);
     }
     const nowPhase = m.bossPhase ?? 1;
     m.attackCd = Math.max(0, m.attackCd - dt);
@@ -5332,11 +5336,7 @@ export class Game {
     }
   }
 
-  private bossPhaseShift(m: Monster, phase: number): void {
-    this.addToast(phase === 2 ? '哥布林王怒吼：小的们，上！' : '哥布林王狂暴了！', COLOR.red);
-    this.bannerT = 2.2;
-    this.bannerTitle = phase === 2 ? '哥布林王 · 第二阶段' : '哥布林王 · 第三阶段';
-    this.bannerSub = phase === 2 ? '它会投掷碎石弹幕并召唤哥布林亲卫' : '更快、更狠，还会蓄力冲锋！';
+  private bossPhaseShift(m: Monster): void {
     this.audio.play('hurt');
     this.burst(m.x, m.y - 20, '#ff7a5a', 22);
     this.glitchT = 0.5;
@@ -5762,7 +5762,7 @@ export class Game {
       let line1 = '夜潮 21/23/01/03 时\n守在墨锚旁清完擦除团。';
       if (this.tide.active && this.tide.strongholdId) {
         const def = STRONGHOLD_BY_ID[this.tide.strongholdId];
-        line1 = `夜潮！去${def.name}\n守住墨锚（${Math.ceil(this.tide.timeLeft)} 秒）。`;
+        line1 = `去${def.name}\n清完擦除团，守住墨锚。`;
       }
       return {
         title: '守夜',
@@ -5838,8 +5838,10 @@ export class Game {
       const st = this.strongholds[def.id]!;
       markers.push({ x: pos.x, y: pos.y, color: st.captured ? '#7fe7ff' : '#8a7fd0', size: st.captured ? 3 : 2 });
     }
+    let defending = false;
     if (this.tide.active && this.tide.strongholdId) {
       const pos = strongholdAnchorPos(STRONGHOLD_BY_ID[this.tide.strongholdId]);
+      defending = pos.x >= this.cam.x && pos.x < this.cam.x + W && pos.y >= this.cam.y && pos.y < this.cam.y + H;
       markers.push({ x: pos.x, y: pos.y, color: '#ff5a6e', size: 4, blink: true });
     }
     // 已发现的沿路发现点（v1.4）：未领奖励金色、已领取灰紫
@@ -5855,7 +5857,7 @@ export class Game {
       if (point) markers.push({ x: point.x, y: point.y + (this.side === 'hunt' ? 8 * TILE : 0), color: '#ff9acb', size: 3, blink: true });
     }
     if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
-    const prompt = this.mode === 'play' ? this.currentPrompt() : null;
+    const prompt = this.mode === 'play' && !defending ? this.currentPrompt() : null;
     const caps = this.capturedStrongholds();
     const nextIn = Math.max(0, (this.nextTideAbs - this.absTime()) * 14);
     const nh = Math.floor((((this.nextTideAbs % 24) + 24) % 24) + 0.0001);
@@ -5869,7 +5871,7 @@ export class Game {
       const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
       tideAlert = true;
       tideLine = `夜潮！${def.name} · ${Math.ceil(this.tide.timeLeft)}秒`;
-      strongholdLine = `稳定 ${st.stability}/${maxStab} · 清完擦除团即可守住`;
+      strongholdLine = `擦除团剩 ${this.tide.waveLeft} 只 · 稳定 ${st.stability}/${maxStab}`;
     } else if (caps.length > 0) {
       let pick = caps[0]!;
       for (const id of caps) {
@@ -5892,7 +5894,7 @@ export class Game {
       level: p.level,
       clockLabel: this.clockLabel(),
       regionName: this.regionName(),
-      sideGoal: this.side === 'lit' || this.side === 'engraved' ? '' : this.sideGoal(),
+      sideGoal: tideAlert || this.side === 'lit' || this.side === 'engraved' ? '' : this.sideGoal(),
       questTitle: q.title,
       questLines: q.lines,
       questProgress: q.progress,
@@ -5905,13 +5907,14 @@ export class Game {
       markers,
       showKeybar: this.mode === 'play' && !this.input.touchMode,
       keybarAlpha: Math.min(1, this.hintBarT / 0.5),
-      guide: this.mode === 'play' && this.bannerT <= 0.1 ? this.buildGuide() : null,
+      guide: this.mode === 'play' && !defending && this.bannerT <= 0.1 ? this.buildGuide() : null,
       ink: this.items.ink,
       captured: caps.length,
       strongholdTotal: STRONGHOLDS.length,
       territoryLine: `据点 ${caps.length}/${STRONGHOLDS.length} · 墨 ${this.items.ink} · 守夜 ${this.flags.tidesDefended}`,
       tideLine,
       tideAlert,
+      defending,
       strongholdLine,
       exploredRows: this.exploredRows,
       exploreGrid: EXPLORE_GRID,
@@ -5950,7 +5953,7 @@ export class Game {
       const def = STRONGHOLD_BY_ID[id];
       const st = this.strongholds[id]!;
       if (this.quest.stage < RECAPTURE_STAGE) return `${tag}调查 墨锚·${def.name}`;
-      if (st.captured) return `${tag}查看墨锚·${def.name}（稳定 ${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]}）`;
+      if (st.captured) return `${tag}查看墨锚 · ${def.name}`;
       const guards = this.monsters.filter((m) => !m.dead && m.role === 'guard' && m.strongholdId === id).length;
       if (guards > 0) return `${tag}墨锚·${def.name}（守卫 ${guards}）`;
       return `${tag}落墨定稿·${def.name}（墨 ${this.items.ink}/${INK_CAPTURE_COST}）`;
@@ -6230,10 +6233,13 @@ export class Game {
     this.renderNight(ctx, camX, camY);
     this.renderFinaleOmen(ctx, camX, camY);
     this.renderFloaters(ctx, camX, camY);
-    this.renderThought(ctx, camX, camY);
-    this.renderLandmarks(ctx, camX, camY);
+    const hud = this.buildHud();
+    if (!hud.defending) {
+      this.renderThought(ctx, camX, camY);
+      this.renderLandmarks(ctx, camX, camY);
+    }
     if (this.reviveFxT > 0) this.renderReviveFx(ctx, camX, camY);
-    if (this.bannerT > 0 && this.mode === 'play') {
+    if (!hud.defending && this.bannerT > 0 && this.mode === 'play') {
       UI.drawBanner(ctx, this.assets, {
         title: this.bannerTitle,
         sub: this.bannerSub,
@@ -6243,10 +6249,9 @@ export class Game {
     if (this.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, this.glitchT) * 0.9, this.time);
 
     // UI
-    const hud = this.buildHud();
     if (hud.guide) UI.drawQuestGuide(ctx, hud.guide, this.time);
     UI.drawHud(ctx, this.assets, hud, this.time);
-    UI.drawToasts(ctx, this.toasts);
+    UI.drawToasts(ctx, this.toasts, hud.defending);
     if (this.mode === 'dialogue' && this.dialogue) {
       if (this.cutsceneFlash) {
         drawModernInset(ctx, 100, 54, 280, 128, this.time);
@@ -6418,9 +6423,6 @@ export class Game {
     this.renderProjectiles(ctx, camX, camY);
     this.renderParticles(ctx, camX, camY);
     this.renderFloaters(ctx, camX, camY);
-    if (this.bannerT > 0 && this.mode === 'play') {
-      UI.drawBanner(ctx, this.assets, { title: this.bannerTitle, sub: this.bannerSub, alpha: Math.min(1, this.bannerT * 2) });
-    }
     if (this.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, this.glitchT) * 0.9, this.time);
 
     const boss = d.boss && !d.boss.dead && d.boss.bossActive ? d.boss : null;
@@ -6459,7 +6461,7 @@ export class Game {
       comboActive: this.player.attackT > 0 || this.player.comboT > 0,
     };
     drawDungeonHud(ctx, this.assets, hud, this.time);
-    UI.drawToasts(ctx, this.toasts);
+    UI.drawToasts(ctx, this.toasts, !!boss);
     if (this.mode === 'dialogue' && this.dialogue) UI.drawDialogue(ctx, this.assets, this.dialogue, this.time, this.input.touchMode);
     if (this.mode === 'panel') UI.drawInventoryPanel(ctx, this.assets, this.buildInventory(), this.time);
     if (this.mode === 'pause') this.renderPause(ctx);
@@ -6548,12 +6550,12 @@ export class Game {
         ctx.stroke();
         UI.drawText(ctx, '!', sx, sy - 58, 14, '#ff8a8a', 'center', 800);
       }
-      if (Math.hypot(p.x - pos.x, p.y - pos.y) < 78 &&
+      if (!activeTide && Math.hypot(p.x - pos.x, p.y - pos.y) < 78 &&
         !this.npcs.some(n => Math.abs(n.x - pos.x) < 70 && Math.abs(n.y - pos.y + 40) < 24) &&
         !this.monsters.some(m => !m.dead && Math.abs(m.x - pos.x) < 70 && Math.abs(m.y - pos.y + 40) < 22)) {
         const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
-        const label = `${def.name}${cap ? ` 稳定 ${st.stability}/${maxStab}${lv2 ? ' · 加固' : ''}` : ' · 未落墨'}`;
-        UI.drawText(ctx, label, sx, sy - (activeTide ? 76 : 60), 10, cap ? '#dff6ff' : '#ffe0b0', 'center', 700);
+        const label = cap ? `稳定 ${st.stability}/${maxStab}${lv2 ? ' · 加固' : ''}` : `${def.name} · 未落墨`;
+        UI.drawText(ctx, label, sx, sy - 60, 10, cap ? '#dff6ff' : '#ffe0b0', 'center', 700);
       }
     }
   }
