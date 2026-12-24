@@ -4,7 +4,7 @@ import { STRONGHOLDS } from './strongholds';
 import { PLACES } from './places';
 import { POIS, type PoiKind } from './pois';
 import type { Building, Interactable, Lamp, MonsterSpawn, NpcSpawn, Stall, TileKind, WorldProp } from './types';
-import type { EnvAssets, EnvSprite } from './assets';
+import type { Assets, EnvAssets, EnvSprite } from './assets';
 
 export const T = {
   GRASS: 0,
@@ -86,7 +86,8 @@ export interface World {
   tileKindAt: (tx: number, tz: number) => TileKind;
 }
 
-export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = null, decor: HTMLImageElement | null = null): World {
+export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = null, art?: Pick<Assets,'decor'|'lanes'|'guild'>): World {
+  const {decor,lanes,guild} = art ?? {};
   const ground = new Uint8Array(NS * NS).fill(T.GRASS);
   const solid = new Uint8Array(NS * NS);
   const lamps: Lamp[] = [];
@@ -245,29 +246,79 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     }
   }
 
-  // 晨星广场（x152..168 / y154..167）
-  fillG(152, 154, 17, 14, T.COBBLE);
-  for (let x = 152; x <= 168; x++) {
-    setG(x, 154, T.COBBLE_DARK);
-    setG(x, 167, T.COBBLE_DARK);
+  // 旧官道在镇里转成三条街，西侧水庭和东市间留出贯通的石路。
+  fillG(146, 155, 33, 14, T.GRASS);
+  fillG(151, 154, 6, 6, T.COBBLE);
+  fillG(155, 155, 12, 2, T.COBBLE);
+  fillG(153, 162, 5, 5, T.STONE);
+  fillG(150, 163, 4, 2, T.DIRT);
+  fillG(161, 157, 11, 5, T.COBBLE);
+  fillG(166, 153, 3, 6, T.STONE);
+  fillG(168, 157, 9, 2, T.COBBLE);
+  fillG(146, 160, 9, 3, T.COBBLE);
+  fillG(154, 159, 8, 4, T.COBBLE);
+  fillG(161, 160, 18, 3, T.COBBLE);
+  fillG(158, 155, 3, 14, T.COBBLE);
+  fillG(160, 162, 3, 6, T.COBBLE);
+  fillG(163, 163, 4, 3, T.COBBLE);
+  fillG(166, 162, 2, 18, T.STONE);
+  fillG(151, 167, 16, 2, T.DIRT);
+  fillG(151, 165, 2, 9, T.DIRT);
+  fillG(143, 155, 3, 7, T.COBBLE);
+  fillG(134, 154, 12, 2, T.DIRT);
+  fillG(141, 162, 2, 15, T.DIRT);
+  fillG(142, 166, 11, 2, T.DIRT);
+  fillG(140, 175, 14, 2, T.DIRT);
+  fillG(167, 165, 6, 2, T.COBBLE);
+
+  // 磨坊蓄水渠，南街与酒馆小径各保留一处过水通道。
+  for (let x = 151; x <= 167; x++) {
+    const edge = x === 151 || x === 167;
+    for (let z = edge ? 174 : 173; z <= (edge ? 175 : 176); z++) {
+      if ((x >= 158 && x <= 160) || x === 166 || x === 167) setG(x, z, T.BRIDGE);
+      else {
+        setG(x, z, z === 174 || z === 175 ? T.WATER_DEEP : T.WATER);
+        markSolid(x, z);
+      }
+    }
   }
-  for (let z = 154; z <= 167; z++) {
-    setG(152, z, T.COBBLE_DARK);
-    setG(168, z, T.COBBLE_DARK);
-  }
-  for (let x = 154; x <= 166; x++) {
-    if (getG(x, 157) === T.COBBLE) setG(x, 157, T.STONE_DARK);
-    if (getG(x, 164) === T.COBBLE) setG(x, 164, T.STONE_DARK);
-  }
+  fillG(151, 177, 15, 2, T.DIRT);
+  fillG(161, 166, 4, 1, T.COBBLE);
+  fillG(154, 166, 4, 1, T.STONE);
+  fillG(157, 163, 1, 3, T.STONE);
+  fillG(149, 169, 2, 6, T.DIRT);
+  fillG(153, 171, 4, 2, T.DIRT);
+  fillG(150, 155, 1, 3, T.DIRT);
+  fillG(157, 155, 1, 5, T.COBBLE);
+  fillG(161, 157, 1, 3, T.GRASS);
+  fillG(164, 154, 2, 2, T.DIRT);
+  fillG(161, 152, 3, 3, T.DIRT);
+  fillG(162, 168, 3, 1, T.GRASS_TUFT);
+  fillG(159, 167, 2, 2, T.COBBLE);
+  fillG(158, 177, 3, 2, T.COBBLE);
 
   // 镇内支路（石板 / 土路）
   fillG(149, 153, 10, 2, T.COBBLE); // 公会门前 → 广场
   fillG(168, 151, 10, 3, T.COBBLE); // 广场 → 铁匠铺
-  fillG(170, 167, 3, 13, T.STONE); // 广场 → 酒馆
+  fillG(170, 167, 3, 3, T.STONE); // 酒馆北侧卸货巷
   fillG(167, 179, 18, 2, T.STONE); // 酒馆 / 民居门前
   fillG(145, 167, 3, 12, T.STONE); // 广场 → 魔法塔
   fillG(142, 178, 8, 2, T.STONE); // 塔前
   fillG(182, 143, 3, 18, T.COBBLE); // 传送门 → 东西官道
+  fillG(160, 140, 18, 2, T.DIRT);
+  fillG(169, 141, 2, 13, T.DIRT);
+  fillG(143, 137, 16, 2, T.DIRT);
+  fillG(143, 138, 2, 10, T.DIRT);
+  fillG(144, 145, 2, 8, T.DIRT);
+  fillG(141, 136, 5, 2, T.DIRT);
+  fillG(146, 135, 5, 2, T.HERB_CROP);
+  fillG(148, 136, 1, 2, T.DIRT);
+  fillG(144, 153, 7, 2, T.DIRT);
+  fillG(172, 166, 2, 4, T.DIRT);
+  fillG(173, 153, 2, 4, T.DIRT);
+  fillG(161, 178, 6, 2, T.DIRT);
+  fillG(152, 179, 4, 1, T.DIRT);
+  fillG(161, 147, 8, 2, T.COBBLE);
   // 镇北山道 → 月影湖
   fillG(161, 94, 27, 3, T.DIRT);
   fillG(186, 70, 3, 25, T.DIRT);
@@ -391,12 +442,12 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
 
   // ---------- 7. 集市摊位 ----------
   stalls.push(
-    { tx: 153, tz: 154, color: '#c94a4a', colorDark: '#8c2f2f' },
-    { tx: 165, tz: 154, color: '#3f68b8', colorDark: '#28437a' },
-    { tx: 165, tz: 165, color: '#4a8f52', colorDark: '#2f5d36' },
-    { tx: 153, tz: 165, color: '#c99a3f', colorDark: '#8c6a26' }
+    { tx: 150, tz: 157, color: '#c94a4a', colorDark: '#8c2f2f' },
+    { tx: 162, tz: 157, color: '#6644b8', colorDark: '#28437a' },
+    { tx: 163, tz: 163, color: '#4a8f52', colorDark: '#2f5d36' },
+    { tx: 171, tz: 155, color: '#c99a3f', colorDark: '#8c6a26' }
   );
-  for (const s of stalls) markSolid(s.tx, s.tz, 3, 2);
+
 
   // ---------- 8. 道具与地标 ----------
   const addProp = (kind: WorldProp['kind'], tx: number, tz: number, extra: Partial<WorldProp> = {}): void => {
@@ -404,10 +455,10 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   };
   // 广场喷泉（3x3 石台）
   props.push({ kind: 'fountain', x: tileToWorld(PLACES.fountain.tx), y: tileToWorld(PLACES.fountain.tz), w: 48, h: 48 });
-  markSolid(PLACES.fountain.tx - 1, PLACES.fountain.tz - 1, 3, 3);
+
   // 委托告示板
   props.push({ kind: 'board', x: tileToWorld(155), y: tileToWorld(158.5) });
-  markSolid(155, 158);
+
   // 水井（镇西草地）
   props.push({ kind: 'well', x: tileToWorld(150), y: tileToWorld(163) });
   markSolid(150, 163);
@@ -420,10 +471,10 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   addProp('crate', 177.5, 179.5, { variant: 1 });
   addProp('barrel', 176, 169.7, { variant: 0 });
   // 市场货箱
-  addProp('crate', 156, 154.6, { variant: 0 });
+  addProp('crate', 170, 156, { variant: 0 });
   addProp('crate', 164, 154.7, { variant: 1 });
   addProp('barrel', 164, 167.2, { variant: 0 });
-  addProp('barrel', 156.6, 167.3, { variant: 1 });
+  addProp('barrel', 171.5, 166.4, { variant: 1 });
   // 公会门前木箱
   addProp('crate', 148.5, 153.4, { variant: 0 });
   // 遗迹断柱
@@ -466,8 +517,8 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     }
   }
   // 路牌
-  addProp('sign', 162, 168.6, { variant: 0 });
-  addProp('sign', 160.6, 128, { variant: 1 });
+  addProp('sign', 161.6, 166.3, { variant: 0 });
+  addProp('sign', 162.5, 128, { variant: 1 });
   addProp('sign', 190.5, 163.2, { variant: 2 });
   addProp('sign', 161.5, 210, { variant: 3 });
 
@@ -518,7 +569,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     addLamp(tileToWorld(tx), tileToWorld(tz) - 6, kind);
   };
   // 广场
-  for (const [x, z] of [[153, 156], [167, 156], [153, 166], [167, 166], [158, 157], [158, 166], [156, 160], [164, 160]] as [number, number][]) {
+  for (const [x, z] of [[152, 159], [165, 156], [153, 165], [168, 167], [157, 158], [161, 170], [157, 176], [165, 165]] as [number, number][]) {
     lampTile(x, z);
   }
   // 官道 / 主路路灯
@@ -527,6 +578,14 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   // 地标门前
   for (const [x, z] of [[149, 154], [157, 154], [172, 152], [178, 152], [168, 180], [176, 180], [144, 179], [150, 179], [134, 147], [174, 141], [164, 140], [132, 174], [132, 183], [182, 178]] as [number, number][]) {
     lampTile(x, z);
+  }
+  for(const s of stalls){
+    addLamp((s.tx+1.5)*TILE,(s.tz+.8)*TILE,'torch',s===stalls[1]?[182,131,255]:[255,162,65],32,.63);
+  }
+  addLamp(tileToWorld(177),tileToWorld(152),'torch',[255,98,27],41,.9);
+  if(lanes){
+    addLamp(tileToWorld(172),tileToWorld(177),'torch',[255,145,59],52,.74);
+    addLamp(tileToWorld(175),tileToWorld(177),'torch',[255,145,59],42,.67);
   }
   // 传送门：魔法蓝灯 + 石柱
   addLamp(tileToWorld(183), tileToWorld(139), 'magic', [120, 225, 255], 44, 1);
@@ -547,7 +606,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   addLamp(towerCx, towerCy, 'magic', [150, 200, 255], 52, 0.9);
 
   // ---------- 11. 交互物件 ----------
-  addObj('fountain', 160, 160, 40, '晨星喷泉');
+  addObj('fountain', PLACES.fountain.tx, PLACES.fountain.tz, 40, '晨星喷泉');
   addObj('board', 155, 158.5, 24, '委托告示板');
   addObj('guild_door', 151.2, 154.4, 20, '冒险者公会');
   addObj('anvil', 172.5, 152.9, 22, '铁匠铺熔炉');
@@ -590,7 +649,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   const npcSpawns: NpcSpawn[] = [
     { id: 'mira', name: '接待员·米拉', sprite: 'mira', portrait: 8, tx: 154, tz: 155.2, wander: false, range: 0, speed: 0 },
     { id: 'roland', name: '卫兵·罗兰', sprite: 'guard', portrait: 2, tx: 161, tz: 155.5, wander: false, range: 0, speed: 0 },
-    { id: 'balo', name: '行商·巴洛', sprite: 'balo', portrait: 9, tx: 156.8, tz: 156.4, wander: false, range: 0, speed: 0 },
+    { id: 'balo', name: '行商·巴洛', sprite: 'balo', portrait: 9, tx: 163, tz: 159.5, wander: true, range: 0, speed: 20 },
     { id: 'geln', name: '铁匠·格伦', sprite: 'villager', portrait: 1, tx: 174.5, tz: 152.4, wander: false, range: 0, speed: 0 },
     { id: 'rosa', name: '老板娘·罗莎', sprite: 'innkeeper', portrait: 5, tx: 175.8, tz: 179.6, wander: false, range: 0, speed: 0 },
     { id: 'luna', name: '学徒法师·露娜', sprite: 'mage', portrait: 4, tx: 151, tz: 179.2, wander: false, range: 0, speed: 0 },
@@ -598,10 +657,10 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     { id: 'aila', name: '觉醒者·艾拉', sprite: 'awakened', portrait: 6, tx: 74, tz: 71.7, wander: false, range: 0, speed: 0 },
     { id: 'ranger', name: '巡林客·芬', sprite: 'guard', portrait: 18, tx: 272, tz: 197, wander: false, range: 0, speed: 0 },
     { id: 'tom', name: '镇民·托姆', sprite: 'villager', portrait: 19, tx: 166, tz: 160.5, wander: true, range: 52, speed: 18 },
-    { id: 'lily', name: '杂货商·莉莉', sprite: 'lily', portrait: 10, tx: 163.5, tz: 164.5, wander: true, range: 44, speed: 17 },
+    { id: 'lily', name: '杂货商·莉莉', sprite: 'lily', portrait: 10, tx: 164.5, tz: 165.5, wander: false, range: 0, speed: 0 },
     { id: 'pip', name: '酒客·老皮', sprite: 'innkeeper', portrait: 20, tx: 170.8, tz: 181, wander: true, range: 40, speed: 16 },
     { id: 'nico', name: '采药少女·妮可', sprite: 'villager', portrait: 21, tx: 147.5, tz: 192.5, wander: true, range: 28, speed: 16 },
-    { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 22, tx: 159.5, tz: 131, wander: true, range: 46, speed: 19 },
+    { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 22, tx: 159.5, tz: 133, wander: true, range: 46, speed: 19 },
   ];
 
   const monsterSpawns: MonsterSpawn[] = [
@@ -681,6 +740,11 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   // 4 处据点墨锚：清空周边树木/断柱/栅栏，保证守卫与玩家都能靠近
   for (const sh of STRONGHOLDS) ensureOpen(sh.tx, sh.tz, 2.4);
 
+  // 喷泉、告示板和摊位的实体底座在交互点清场后写入，避免被清空。
+  for (const s of stalls) markSolid(s.tx,s.tz,3,2);
+  markSolid(PLACES.fountain.tx-1,PLACES.fountain.tz-1,3,3);
+  markSolid(155,158);
+
   // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
   // 单张 4608×4608 世界画布会在移动端爆内存；改为 16×16 瓦片分块（768×768 HD 缓冲，最多缓存 12 块）。
   const CHUNK_TILES = 16;
@@ -707,6 +771,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   // 静态物件与角色按脚底 y 共同排序
   type DrawJob = { radius?: number; x0: number; x1: number; y0: number; y1: number; y: number; draw: (c: CanvasRenderingContext2D) => void };
   const jobs: DrawJob[] = [];
+  let animationTime = 0;
   for (const b of buildings) {
     const x = b.tx * TILE, y = b.tz * TILE;
     const aiSprite = b.kind === 'house'
@@ -715,11 +780,27 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     const sw = aiSprite && aiSprite.img.naturalWidth ? aiSprite.img.naturalWidth / envHd : b.tw * TILE;
     const sh = aiSprite && aiSprite.img.naturalHeight ? aiSprite.img.naturalHeight / envHd : b.th * TILE + 40;
     const ax = x + (aiSprite?.ox ?? 0), ay = y + (aiSprite?.oy ?? 0);
+    const base=(b.tz+b.th)*TILE;
+    const bw=b.tw*TILE;
+    const customH=b.kind==='tower'?184:bw;
+    const facade=guild && (b.kind==='guild'||b.kind==='tower'||b.kind==='smithy');
+    const shop=lanes && (b.kind==='tavern'||b.kind==='house');
     jobs.push({
       x0: Math.min(x, ax), x1: Math.max(x + b.tw * TILE, ax + sw),
-      y0: Math.min(y, ay), y1: Math.max(y + b.th * TILE, ay + sh),
+      y0: Math.min(y, ay,facade||shop?base-customH:y), y1: Math.max(base, ay + sh),
       y: (b.tz + b.th) * TILE, radius: b.tw * TILE / 2,
-      draw: (c) => drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0),
+      draw: (c) => {
+        if (facade) {
+          c.imageSmoothingEnabled=true;
+          if (b.kind==='tower') c.drawImage(guild,86,354,222,409,x,base-customH,bw,customH);
+          else c.drawImage(guild,b.kind==='guild'?10:396,0,370,349,x-5,base-customH,bw+10,customH);
+        } else if(shop){
+          c.imageSmoothingEnabled=true;
+          const blue=(houseIndexByBuilding.get(b)??0)%2===0;
+          if(b.kind==='tavern')c.drawImage(lanes,251,495,249,255,x,base-bw,bw,bw);
+          else c.drawImage(lanes,blue?510:265,28,blue?222:225,238,x,base-bw,bw,bw);
+        }else drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0);
+      },
     });
   }
   // 同一套坐标供遮挡排序、阴影和世界分块使用。装饰集中在广场边缘，给主路让行。
@@ -739,48 +820,238 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       },
     });
   }
+  // 建筑格号、中心列、门槛行、实体宽度、屋顶高度。北门两侧实心，门洞对准官道。
+  const fronts = [
+    [0, 142, 153, 5, 7],
+    [2, 142, 136, 5, 5],
+    [1, 152, 170, 5, 5.6],
+    [2, 154, 182, 5, 5.6],
+    [3, 168, 159, 5, 4.6],
+    [4, 176, 158, 5, 4.4],
+    [5, 154, 174, 5, 4.2],
+    [6, 159, 131, 9, 7.5],
+    [8, 163, 153, 5, 5.3],
+    [1, 143, 165, 5, 5.7],
+  ];
+  if (lanes) {
+    for (const [cell, tx, tz, tiles, high] of fronts) {
+      const gate = cell === 6;
+      const start = tx - Math.floor(tiles / 2);
+      if (gate) {
+        markSolid(start, tz - 1, 3, 2);
+        markSolid(start + 6, tz - 1, 3, 2);
+      } else markSolid(start, tz - 1, tiles, 2);
+      const x = tileToWorld(tx),
+        y = (tz + 1) * TILE;
+      const width = tiles * TILE * 1.08,
+        height = high * TILE;
+      const col = cell % 3,
+        row = Math.floor(cell / 3);
+      const sx = [0, 251, 500][col],
+        sy = [0, 272, 495][row];
+      const sw = [251, 249, 255][col],
+        sh = [267, 211, 255][row];
+      jobs.push({
+        x0: x - width / 2,
+        x1: x + width / 2,
+        y0: y - height,
+        y1: y,
+        y,
+        radius: width * 0.42,
+        draw(c) {
+          c.imageSmoothingEnabled = true;
+          c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - height, width, height);
+          if (cell === 5) {
+            // 水轮的轮缘保留在原建筑上，转动轮芯和辐条。
+            c.translate(x + width * 0.257, y - height * 0.302);
+            c.save();
+            c.scale(1, 1.14);
+            c.rotate(animationTime * 0.78);
+            c.fillStyle = '#3d271e';
+            c.beginPath();
+            c.arc(0, 0, 12, 0, 2 * Math.PI);
+            c.fill();
+            for (let i = 0; i < 10; i++) {
+              c.rotate(Math.PI / 5);
+              c.fillStyle = '#956035';
+              c.fillRect(-1.3, 0, 2.6, 12);
+              c.fillStyle = '#e2a358';
+              c.fillRect(-1, 10, 1, 2);
+            }
+            c.fillStyle = '#e1a959';
+            c.fillRect(-2, -2, 4, 4);
+            c.restore();
+            for (let i = 0; i < 7; i++) {
+              const t = (animationTime * 1.65 + i / 7) % 1;
+              c.fillStyle = i % 2 ? '#89def5' : '#ddffff';
+              c.fillRect(-7 - t * 10, 16 + t * 6 - 4 * Math.sin(t * Math.PI), 1.4, 1);
+            }
+          }
+        },
+      });
+      if (!gate) addLamp(x + width * 0.22, y - height * 0.27, 'torch', [255, 166, 64], 29, 0.52);
+    }
+  }
+  if (guild && lanes) {
+    for (const col of [137, 143, 149, 164, 170, 176]) {
+      const x = col * TILE,
+        y = 132 * TILE;
+      markSolid(col, 131, 6, 1);
+      jobs.push({
+        x0: x,
+        x1: x + 96,
+        y0: y - 36,
+        y1: y,
+        y: y - 1,
+        radius: 40,
+        draw(c) {
+          c.imageSmoothingEnabled = true;
+          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36, 98, 36);
+        },
+      });
+    }
+  }
+  // 北街晾衣绳，衣料底边受风摆动。
+  if (lanes) {
+    const x = tileToWorld(168.5),
+      y = tileToWorld(138.5);
+    jobs.push({
+      x0: x,
+      x1: x + 78,
+      y0: y - 26,
+      y1: y,
+      y,
+      radius: 2,
+      draw(c) {
+        c.fillStyle = '#492b2a';
+        for (const post of [x, x + 76]) c.fillRect(post, y - 24, 2, 24);
+        c.strokeStyle = '#503334';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(x, y - 23);
+        c.quadraticCurveTo(x + 38, y - 16, x + 77, y - 23);
+        c.stroke();
+        for (const [i, color] of ['#fff5cf', '#7bb1bb', '#df8876', '#fff3d6'].entries()) {
+          const left = x + 8 + i * 17,
+            top = y - 20 - Math.abs(i - 1.5) * 1.5;
+          const drift = Math.sin(animationTime * 2 + i) * 1.7;
+          c.fillStyle = color;
+          c.beginPath();
+          c.moveTo(left, top);
+          c.lineTo(left + 12, top);
+          c.lineTo(left + 12 + drift, top + 12);
+          c.lineTo(left + drift, top + 12);
+          c.fill();
+          c.fillStyle = '#705348';
+          c.fillRect(left + 2, top - 1, 1, 3);
+          c.fillRect(left + 9, top - 1, 1, 3);
+        }
+      },
+    });
+  }
+  // 桥栏位于桥面外侧，保留中间三格全宽通行。
+  for (const [column, side] of [
+    [158, -1],
+    [161, 1],
+    [166, -1],
+    [168, 1],
+  ]) {
+    const x = column * TILE + side * 1.5,
+      y = 173 * TILE;
+    jobs.push({
+      x0: x - 3,
+      x1: x + 3,
+      y0: y - 7,
+      y1: y + 65,
+      y: y + 64,
+      radius: 1,
+      draw(c) {
+        c.fillStyle = '#3b2430';
+        c.fillRect(x - 2, y - 6, 4, 70);
+        c.fillStyle = '#ab6a3e';
+        c.fillRect(x - 1, y - 6, 2, 70);
+        for (let i = 0; i <= 4; i++) {
+          const top = y + i * 16 - 8;
+          c.fillStyle = '#4e2b26';
+          c.fillRect(x - 3, top, 6, 9);
+          c.fillStyle = '#c4874e';
+          c.fillRect(x - 2, top + 1, 4, 6);
+          c.fillStyle = '#f5c974';
+          c.fillRect(x - 2, top, 4, 2);
+        }
+      },
+    });
+  }
   const districts: number[][] = [
-    // 喷泉、花池与长椅
-    [4, 157.5, 161, 27],
-    [4, 162.5, 161, 27],
-    [5, 154, 162, 37],
-    [5, 166.8, 162, 37],
-    [6, 156.15, 155.6, 24],
-    [7, 164, 155.5, 24],
-    [6, 164.2, 166.8, 26],
-    [7, 155.8, 166.6, 27],
-    // 公会小径、锻造区、酒馆外摆
-    [9, 156, 152.6, 72],
-    [8, 164, 152.3, 78],
-    [4, 157.4, 153, 28],
-    [4, 162.6, 153, 28],
-    [15, 158, 155, 30],
-    [14, 168.2, 151.5, 50],
-    [3, 177, 153, 53],
-    [7, 172, 152, 30],
-    [8, 151.5, 158.5, 62],
-    [9, 169.5, 159, 69],
+    // 北墙树篱与住宅支路
+    [6, 146, 137, 26],
+    [13, 150, 137, 30],
+    [12, 147, 135, 21],
+    [4, 141, 137, 24],
+    [14, 151, 140, 49],
+    [7, 154, 140, 27],
+    [12, 152, 136, 21],
+    [4, 167, 144, 30],
+    [8, 139, 132, 72],
+    [9, 145, 133, 57],
+    [8, 150, 132, 65],
+    [8, 153.8, 133, 47],
+    [4, 157, 133, 28],
+    [8, 169.7, 133, 55],
+    [9, 180, 132, 66],
+    [8, 146, 142, 65],
+    [8, 140, 144, 58],
+    [9, 156, 140, 62],
+    [15, 161, 140, 32],
+    [4, 162, 139.7, 31],
+    [4, 177, 140.4, 29],
+    [8, 169.9, 143, 63],
+    [8, 166, 150, 67],
+    [5, 161, 146, 37],
+    [8, 140, 160, 48],
+    [9, 138, 166, 64],
+    // 公会与西庭
+    [4, 150, 153, 30],
+    [15, 156.3, 155.7, 27],
+    [9, 148, 159, 72],
+    [9, 152, 164, 65],
+    [4, 153.5, 166, 26],
+    [5, 155.7, 166.5, 34],
+    [12, 156, 165, 17],
+    [4, 152, 156, 27],
+    [4, 156.6, 163, 22],
+    [8, 141, 157, 69],
+    [4, 143, 154.5, 29],
+    [5, 146, 156, 36],
+    [9, 138, 151, 68],
+    [5, 140, 154, 31],
+    // 东市与工坊
+    [6, 165.2, 158.4, 22],
+    [7, 162.4, 164.5, 23],
+    [8, 169.7, 155, 61],
     [15, 169, 164, 34],
-    [14, 150.2, 166, 44],
+    [14, 175, 166, 47],
+    [6, 173, 166, 24],
+    [8, 180, 167, 67],
+    [7, 177, 152, 27],
+    [7, 172, 152, 30],
+    [14, 181, 158, 45],
     [7, 178, 180, 33],
     [5, 173.5, 181, 39],
     [6, 169, 179.5, 30],
     [4, 151, 178, 32],
-    // 南大街两侧
-    [9, 155.6, 171, 79],
-    [8, 164.7, 171.4, 82],
-    [13, 157.5, 171.5, 34],
-    [13, 162.8, 171.5, 34],
-    [4, 157.6, 171, 29],
-    [4, 162.8, 171, 29],
-    [8, 154, 177, 83],
-    [9, 164, 177, 75],
-    [5, 157, 175, 42],
-    [0, 166, 176.5, 40],
-    [8, 156, 184, 78],
-    [8, 164, 184, 83],
-    [14, 153, 181, 55],
-    [4, 158, 179.2, 29],
+    [5, 178, 181, 36],
+    // 水渠与民居
+    [4, 157.3, 166.5, 24],
+    [9, 156.6, 171.5, 48],
+    [8, 164.8, 172, 63],
+    [13, 156.8, 172.4, 31],
+    [5, 162.6, 172.4, 34],
+    [12, 161.6, 172.5, 17],
+    [9, 163.5, 179, 68],
+    [8, 157, 184, 58],
+    [14, 151.4, 184, 39],
+    [4, 157, 179.4, 26],
     [5, 148, 185, 33],
     [0, 141, 187, 48],
     [6, 145, 191, 22],
@@ -796,9 +1067,9 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     }
   }
   if (decor) {
-    // 南门沿街彩旗，绳索两端接树冠，不压住主角出生点。
+    // 南街沿河彩旗。
     const x = tileToWorld(160),
-      y = tileToWorld(169);
+      y = tileToWorld(170);
     jobs.push({
       x0: x - 65,
       x1: x + 65,
@@ -830,7 +1101,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   }
   stalls.forEach((s, si) => {
     if(decor){
-      market([0,1,6,14][si],(s.tx+1.5)*TILE,(s.tz+(si===0?1.4:2))*TILE,si<2?51:48);
+      market([0,1,6,14][si],(s.tx+1.5)*TILE,(s.tz+2)*TILE,si<2?51:48);
       return;
     }
     const sp = env?.stalls?.[si];
@@ -848,7 +1119,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   for (const p of props) {
     if(decor && p.kind==='sign'){market(15,p.x,p.y,32);continue}
     if(decor && p.kind==='board'){market(2,p.x,p.y+5,32);continue}
-    if(decor && p.kind==='fountain'){market(10,p.x,p.y+17,54);continue}
+    if(decor && p.kind==='fountain'){market(10,p.x,p.y+13,43);continue}
     const aiList = env?.props?.[p.kind];
     const spr = aiList?.length ? aiList[Math.abs(envPropVariant(p)) % aiList.length] : null;
     const sw = spr?.img?.naturalWidth ? spr.img.naturalWidth / envHd : 72;
@@ -1026,6 +1297,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   }
 
   const drawMotion: World['drawMotion'] = (ctx, camX, camY, time, low, W = BASE_W, H = BASE_H) => {
+    animationTime = low ? Math.floor(time*10)/10 : time;
     const phase = Math.floor(time * (low ? 3 : 8));
     for (let tz = Math.max(0, Math.floor((camY - 4) / TILE)); tz <= Math.min(NS - 1, (camY + H + 4) / TILE); tz++) {
       for (let tx = Math.max(0, Math.floor(camX / TILE)); tx <= Math.min(NS - 1, (camX + W) / TILE); tx++) {
@@ -1136,38 +1408,6 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
         }
       }
     }
-    // 广场中央纹饰（外圈）——只落在包含它的分块里
-    {
-      const plazaCx = tileToWorld(PLACES.fountain.tx);
-      const plazaCy = tileToWorld(PLACES.fountain.tz);
-      if (wx <= plazaCx + 96 && wx + CHUNK_PX >= plazaCx - 96 && wy <= plazaCy + 96 && wy + CHUNK_PX >= plazaCy - 96) {
-        c.save();
-        c.translate(plazaCx, plazaCy);
-        for (const radius of [38, 42, 62, 65]) {
-          c.strokeStyle = radius % 2 ? '#d2b07199' : '#cce8df55';
-          c.lineWidth = 1;
-          c.beginPath();
-          c.arc(0, 0, radius, 0, Math.PI * 2);
-          c.stroke();
-        }
-        for (let i = 0; i < 32; i++) {
-          c.rotate(Math.PI / 16);
-          c.fillStyle = i % 4 ? '#d1c49499' : '#ffdd8dca';
-          c.beginPath();
-          c.moveTo(-2, 51);
-          c.lineTo(0, i % 4 ? 48 : 43);
-          c.lineTo(2, 51);
-          c.lineTo(0, i % 4 ? 55 : 61);
-          c.fill();
-        }
-        c.restore();
-        c.strokeStyle = 'rgba(127,231,255,0.18)';
-        c.lineWidth = 2;
-        c.strokeRect(plazaCx - 92, plazaCy - 92, 184, 184);
-        c.strokeStyle = 'rgba(240,199,90,0.2)';
-        c.strokeRect(plazaCx - 76, plazaCy - 76, 152, 152);
-      }
-    }
     c.restore();
     c.setTransform(1, 0, 0, 1, 0, 0);
     return cvs;
@@ -1245,12 +1485,26 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       mctx.fillRect(tx, tz, 1, 1);
     }
   }
+  if(guild && lanes){
+    mctx.fillStyle='#80798a';
+    mctx.fillRect(137,131,18,1);
+    mctx.fillRect(164,131,18,1);
+  }
   for (const b of buildings) {
     mctx.fillStyle = b.kind === 'dungeon' ? '#b79cff' : b.roof;
     mctx.fillRect(b.tx, b.tz, b.tw, b.th);
     mctx.fillStyle = b.roofLight;
     mctx.fillRect(b.tx, b.tz, b.tw, 1);
   }
+  if (lanes)
+    for (const [cell, x, z, w] of fronts) {
+      mctx.fillStyle = cell === 3 ? '#d77948' : '#957059';
+      mctx.fillRect(x - Math.floor(w / 2), z - 1, w, 2);
+      if (cell === 6) {
+        mctx.fillStyle = '#8a8896';
+        mctx.fillRect(x - 1, z - 1, 3, 2);
+      }
+    }
   for (const s of stalls) {
     mctx.fillStyle = s.color;
     mctx.fillRect(s.tx, s.tz, 3, 2);

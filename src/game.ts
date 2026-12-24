@@ -314,6 +314,47 @@ function nightFactorAt(hours: number): number {
   return 0;
 }
 
+// 首站使用 NPC 出生点。沿同一组路标原路往返，避免换班时直穿摊位、房屋和水渠。
+const townRoutes: Record<string, { stops: [number, number][]; leave: number; returnAt: number }> = {
+  balo: {
+    stops: [
+      [159, 160],
+      [159, 168],
+      [152, 168],
+    ],
+    leave: 21,
+    returnAt: 7,
+  },
+  tom: {
+    stops: [
+      [167, 162],
+      [167, 168],
+      [166, 171],
+      [166, 180],
+      [169, 181],
+    ],
+    leave: 18,
+    returnAt: 8,
+  },
+  pip: {
+    stops: [
+      [166, 181],
+      [166, 167],
+      [166, 162],
+    ],
+    leave: 9,
+    returnAt: 17,
+  },
+  bain: {
+    stops: [
+      [159, 139],
+      [159, 145],
+      [159, 152],
+    ],
+    leave: 0,
+    returnAt: 0,
+  },
+};
 export class Game {
   readonly assets: Assets;
   readonly ctx: CanvasRenderingContext2D;
@@ -457,6 +498,10 @@ export class Game {
 
   /** 靠近时显示名称浮层的关键地点（H1：建筑/区域可读） */
   private readonly landmarks: Landmark[] = [
+    { name: '西街礼拜堂', x: 142.5*TILE, y: 154*TILE, r: 58 },
+    { name: '东街面包坊', x: 168.5*TILE, y: 160*TILE, r: 49 },
+    { name: '南岸水磨坊', x: 155*TILE, y: 175*TILE, r: 65 },
+    { name: '北门', x: 159.5*TILE, y: 132*TILE, r: 60 },
     { name: '冒险者公会', x: 151.5 * TILE, y: 154.5 * TILE, r: 100 },
     { name: '铁匠铺', x: 175.5 * TILE, y: 153 * TILE, r: 84 },
     { name: '醉月鹿酒馆', x: 173.5 * TILE, y: 180 * TILE, r: 90 },
@@ -473,7 +518,7 @@ export class Game {
   constructor(assets: Assets, ctx: CanvasRenderingContext2D) {
     this.assets = assets;
     this.ctx = ctx;
-    this.world = createWorld(assets.tileset, assets.env, assets.decor);
+    this.world = createWorld(assets.tileset, assets.env, assets);
     this.player = this.makePlayer();
     this.resetRun();
   }
@@ -718,8 +763,8 @@ export class Game {
       this.interactables.push({
         id: `npc_${n.id}`,
         kind: 'npc',
-        x: n.homeX,
-        y: n.homeY,
+        get x() { return n.x; },
+        get y() { return n.y; },
         r: 24,
         label: n.name,
         npcIndex: i,
@@ -1250,6 +1295,10 @@ export class Game {
     if (!this.world.circleBlocked(px, py, 5)) {
       p.x = px;
       p.y = py;
+    } else if (px >= 128*TILE && px < 192*TILE && py >= 128*TILE && py < 191*TILE) {
+      const safe = this.openSpawnPos(Math.floor(px/TILE), Math.floor(py/TILE));
+      p.x = safe.x;
+      p.y = safe.y;
     }
     this.day = Math.max(1, data.day);
     this.hours = data.hours;
@@ -2411,7 +2460,7 @@ export class Game {
       this.saveNow();
       return;
     }
-    // 主世界：第一次/每次死亡都在广场喷泉旁一格一格拼合复活
+    // 主世界：第一次/每次死亡都在南街一格一格拼合复活
     this.inDungeon = false;
     this.dungeon = null;
     this.deathInDungeon = false;
@@ -2422,11 +2471,11 @@ export class Game {
     this.fadeIn = 1;
     this.reviveFxT = 1.3;
     this.audio.play('reset');
-    this.addToast('像素重新拼合——你在晨星镇喷泉旁苏醒', COLOR.cyan);
+    this.addToast('像素重新拼合——你在晨星镇南街苏醒', COLOR.cyan);
     if (!this.flags.firstDeathSeen) {
       this.flags.firstDeathSeen = true;
       this.setThought('一格一格……我又拼回来了。', 3.4);
-      this.addToast('第一次死亡：世界把你「重置」回了喷泉旁', COLOR.text);
+      this.addToast('第一次死亡：世界把你「重置」回了南街', COLOR.text);
     }
     this.saveNow();
   }
@@ -3394,6 +3443,11 @@ export class Game {
       this.world.moveWithCollision(n, vx, vy, 4);
       const moved = Math.hypot(n.x - bx, n.y - by);
       if (moved < 0.01) {
+        if (townRoutes[n.id]) {
+          n.moving = false;
+          n.waitT = .2;
+          continue;
+        }
         this.pickNpcTarget(n);
         n.waitT = 0.4;
         continue;
@@ -3405,6 +3459,24 @@ export class Game {
   }
 
   private pickNpcTarget(n: Npc): void {
+    const route = townRoutes[n.id];
+    if (route) {
+      const { leave, returnAt, stops } = route;
+      const goOut =
+        leave === returnAt
+          ? Math.floor(this.hours) % 2 === 0
+          : leave < returnAt
+            ? this.hours >= leave && this.hours < returnAt
+            : this.hours >= leave || this.hours < returnAt;
+      const current = n.routeIndex ?? 0;
+      const next = Math.max(0, Math.min(stops.length, current + (goOut ? 1 : -1)));
+      n.routeIndex = next;
+      n.targetX = next ? stops[next - 1][0] * TILE + TILE / 2 : n.homeX;
+      n.targetY = next ? stops[next - 1][1] * TILE + TILE / 2 : n.homeY;
+      n.waitT = next === current ? 1 : 0.15;
+      n.moving = false;
+      return;
+    }
     for (let i = 0; i < 10; i++) {
       const ang = this.rng() * Math.PI * 2;
       const dist = 10 + this.rng() * n.range;
@@ -4164,7 +4236,7 @@ export class Game {
         } else if (this.quest.stage === ST.CLEAR) {
           this.say(n.name, n.portrait, [
             `清剿委托还在：魔物 ${this.quest.kills}/3。J 挥剑，K 火球；别硬扛。`,
-            '药水用完了就回广场喷泉掬一捧水，或者去醉月鹿喝碗浓汤——都能回满。',
+            '药水用完了就回西花园喷泉掬一捧水，或者去醉月鹿喝碗浓汤——都能回满。',
           ]);
         } else if (this.quest.stage === ST.DUNGEON_DOOR) {
           this.say(n.name, n.portrait, [

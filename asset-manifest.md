@@ -245,3 +245,6 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 - https://ncode.syosetu.com/n0188jf/37/
 
 产物为 dawn-{cast,hero,skill,decor}.webp，前三张每格 96px，脚底 94px，装饰格 160px。动作按下、上、右、侧挥剑分行，左向镜像。skill 依次为朝下挥剑、朝上挥剑、施法、跳跃。手动校正原图分格、中心和脚底，角色以外的地形、怪物保留项目原资源。
+
+### 1.10.0 晨星街巷
+新增 lanes.webp 和 guild.webp，来源、打包和原稿哈希见 docs/art/lanes.txt，摊位和植被沿用 dawn-decor。

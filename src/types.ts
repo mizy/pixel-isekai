@@ -27,6 +27,7 @@ export interface NpcSpawn {
 }
 
 export interface Npc extends AnimState {
+  routeIndex?: number;
   id: string;
   name: string;
   sprite: SpriteName;

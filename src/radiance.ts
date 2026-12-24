@@ -28,7 +28,7 @@ function star(c: Ctx, x: number, y: number, r: number, color: string) {
 export function plazaLight(c: Ctx, x: number, y: number, time: number, night: number, low: boolean) {
   c.save();
   c.translate(x, y);
-  bloom(c, 0, -26, 27, '#2dfbff', 0.21 + night * 0.32 + 0.06 * Math.sin(time * 3));
+  bloom(c, 0, -21, 22, '#2dfbff', 0.21 + night * 0.32 + 0.06 * Math.sin(time * 3));
   bloom(c, 0, 3, 42, '#148aff', 0.12 + night * 0.22);
   if (!low && night < 1) {
     c.save();
@@ -47,15 +47,6 @@ export function plazaLight(c: Ctx, x: number, y: number, time: number, night: nu
     }
     c.restore();
   }
-  if (night > 0.02) {
-    for (const [dx, dy, hue] of [
-      [-96, -88, '#ff9935'],
-      [96, -88, '#b978ff'],
-      [272, -128, '#ff641e'],
-      [-80, -40, '#ffaa36'],
-    ] as const)
-      bloom(c, dx, dy, 38, hue, 0.39 * night);
-  }
   c.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 12; i++) {
     const t = (time * 1.1 + i * 0.37) % 1;
@@ -65,7 +56,7 @@ export function plazaLight(c: Ctx, x: number, y: number, time: number, night: nu
     c.fillRect(dx, -10 + t * 15 - 7 * Math.sin(t * Math.PI), 1, 2);
   }
   c.globalAlpha = 0.9;
-  star(c, 0, -28, 2.6 + Math.sin(time * 5), '#bdffff');
+  star(c, 0, -22, 2.6 + Math.sin(time * 5), '#bdffff');
   c.globalCompositeOperation = 'source-over';
   if (!low)
     for (let i = 0; i < 54; i++) {

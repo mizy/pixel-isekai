@@ -12,8 +12,8 @@ export const PLACES = {
   /** 晨星镇（第一页核心小村） */
   town: { tx: 160, tz: 160 },
   spawn: { tx: 160, tz: 163 },
-  plaza: { tx: 152, tz: 154, tw: 17, th: 14 },
-  fountain: { tx: 160, tz: 160 },
+  plaza: { tx: 153, tz: 160, tw: 8, th: 7 },
+  fountain: { tx: 155, tz: 164 },
   guild: { tx: 146, tz: 142, tw: 12, th: 11 },
   smithy: { tx: 171, tz: 142, tw: 9, th: 9 },
   tavern: { tx: 168, tz: 170, tw: 11, th: 9 },
