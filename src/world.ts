@@ -86,7 +86,7 @@ export interface World {
   tileKindAt: (tx: number, tz: number) => TileKind;
 }
 
-export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = null): World {
+export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = null, decor: HTMLImageElement | null = null): World {
   const ground = new Uint8Array(NS * NS).fill(T.GRASS);
   const solid = new Uint8Array(NS * NS);
   const lamps: Lamp[] = [];
@@ -518,7 +518,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     addLamp(tileToWorld(tx), tileToWorld(tz) - 6, kind);
   };
   // 广场
-  for (const [x, z] of [[153, 156], [167, 156], [153, 166], [167, 166], [160, 157], [160, 166], [156, 160], [164, 160]] as [number, number][]) {
+  for (const [x, z] of [[153, 156], [167, 156], [153, 166], [167, 166], [158, 157], [158, 166], [156, 160], [164, 160]] as [number, number][]) {
     lampTile(x, z);
   }
   // 官道 / 主路路灯
@@ -722,7 +722,117 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       draw: (c) => drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0),
     });
   }
+  // 同一套坐标供遮挡排序、阴影和世界分块使用。装饰集中在广场边缘，给主路让行。
+  function market(cell: number, x: number, y: number, w: number, h = w) {
+    if (!decor) return;
+    const img = decor;
+    jobs.push({
+      x0: x - w / 2,
+      x1: x + w / 2,
+      y0: y - h,
+      y1: y,
+      y,
+      radius: w * 0.34,
+      draw(c) {
+        c.imageSmoothingEnabled = true;
+        c.drawImage(img, (cell % 4) * 160, Math.floor(cell / 4) * 160, 160, 160, x - w / 2, y - h, w, h);
+      },
+    });
+  }
+  const districts: number[][] = [
+    // 喷泉、花池与长椅
+    [4, 157.5, 161, 27],
+    [4, 162.5, 161, 27],
+    [5, 154, 162, 37],
+    [5, 166.8, 162, 37],
+    [6, 156.15, 155.6, 24],
+    [7, 164, 155.5, 24],
+    [6, 164.2, 166.8, 26],
+    [7, 155.8, 166.6, 27],
+    // 公会小径、锻造区、酒馆外摆
+    [9, 156, 152.6, 72],
+    [8, 164, 152.3, 78],
+    [4, 157.4, 153, 28],
+    [4, 162.6, 153, 28],
+    [15, 158, 155, 30],
+    [14, 168.2, 151.5, 50],
+    [3, 177, 153, 53],
+    [7, 172, 152, 30],
+    [8, 151.5, 158.5, 62],
+    [9, 169.5, 159, 69],
+    [15, 169, 164, 34],
+    [14, 150.2, 166, 44],
+    [7, 178, 180, 33],
+    [5, 173.5, 181, 39],
+    [6, 169, 179.5, 30],
+    [4, 151, 178, 32],
+    // 南大街两侧
+    [9, 155.6, 171, 79],
+    [8, 164.7, 171.4, 82],
+    [13, 157.5, 171.5, 34],
+    [13, 162.8, 171.5, 34],
+    [4, 157.6, 171, 29],
+    [4, 162.8, 171, 29],
+    [8, 154, 177, 83],
+    [9, 164, 177, 75],
+    [5, 157, 175, 42],
+    [0, 166, 176.5, 40],
+    [8, 156, 184, 78],
+    [8, 164, 184, 83],
+    [14, 153, 181, 55],
+    [4, 158, 179.2, 29],
+    [5, 148, 185, 33],
+    [0, 141, 187, 48],
+    [6, 145, 191, 22],
+    [9, 141, 192, 66],
+  ];
+  if (decor) {
+    for (const [cell, tx, tz, size] of districts) market(cell, tileToWorld(tx), tileToWorld(tz), size);
+    for (let i = 0; i < 68; i++) {
+      const tx = 160 + (i % 2 ? 1 : -1) * (2.1 + hash2(i, 45) * 6);
+      const tz = 147 + hash2(i, 77) * 37;
+      if (getG(Math.floor(tx), Math.floor(tz)) <= T.GRASS_FLOWER)
+        market(12, tileToWorld(tx), tileToWorld(tz), 10 + hash2(i, 9) * 13);
+    }
+  }
+  if (decor) {
+    // 南门沿街彩旗，绳索两端接树冠，不压住主角出生点。
+    const x = tileToWorld(160),
+      y = tileToWorld(169);
+    jobs.push({
+      x0: x - 65,
+      x1: x + 65,
+      y0: y - 18,
+      y1: y + 3,
+      y,
+      radius: 0,
+      draw(c) {
+        c.strokeStyle = '#492735';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(x - 65, y - 18);
+        c.quadraticCurveTo(x, y + 9, x + 65, y - 18);
+        c.stroke();
+        for (let i = -5; i <= 5; i++) {
+          const u = x + i * 11,
+            v = y - 4.5 - 13.5 * ((i * 11) / 65) ** 2;
+          c.fillStyle = ['#bc344f', '#195a89', '#eea634', '#188c87'][Math.abs(i) % 4];
+          c.beginPath();
+          c.moveTo(u - 4, v);
+          c.lineTo(u + 4, v);
+          c.lineTo(u, v + 9);
+          c.fill();
+          c.fillStyle = '#ffdc8a';
+          c.fillRect(u - 1, v + 2, 2, 2);
+        }
+      },
+    });
+  }
   stalls.forEach((s, si) => {
+    if(decor){
+      market([0,1,6,14][si],(s.tx+1.5)*TILE,(s.tz+(si===0?1.4:2))*TILE,si<2?51:48);
+      return;
+    }
     const sp = env?.stalls?.[si];
     const spr = sp?.img;
     const x = s.tx * TILE, y = s.tz * TILE;
@@ -736,6 +846,9 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     });
   });
   for (const p of props) {
+    if(decor && p.kind==='sign'){market(15,p.x,p.y,32);continue}
+    if(decor && p.kind==='board'){market(2,p.x,p.y+5,32);continue}
+    if(decor && p.kind==='fountain'){market(10,p.x,p.y+17,54);continue}
     const aiList = env?.props?.[p.kind];
     const spr = aiList?.length ? aiList[Math.abs(envPropVariant(p)) % aiList.length] : null;
     const sw = spr?.img?.naturalWidth ? spr.img.naturalWidth / envHd : 72;
@@ -750,6 +863,9 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   // 灯杆（静态部分，光晕由动态渲染叠加）
   for (const l of lamps) {
     if (l.kind !== 'lamp') continue;
+    if(decor && Math.abs(l.x-tileToWorld(160))<135 && Math.abs(l.y-tileToWorld(160))<160){
+      market(11,l.x,l.y+6,29,37);continue;
+    }
     const s = env?.lamp;
     const sw = s?.img?.naturalWidth ? s.img.naturalWidth / envHd : 20;
     const sh = s?.img?.naturalHeight ? s.img.naturalHeight / envHd : 34;
@@ -805,7 +921,18 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       const center = Math.round((j.x0 + j.x1) / 2);
       const radius = j.radius ?? 6;
       drawShadow(ctx, center - camX, j.y - camY, radius, sun);
-      const dim = actors.some(a => a.y < j.y && a.y >= j.y0 && Math.abs(a.x - center) <= radius + 8);
+      if (radius > 10) {
+        ctx.save();
+        ctx.translate(center - camX, j.y - camY);
+        const length = Math.min(32, (j.y - j.y0) * 0.42);
+        ctx.transform(1, 0, -sun * 1.15, 0.52, 0, 0);
+        ctx.fillStyle = '#16102b44';
+        ctx.beginPath();
+        ctx.ellipse(0, length * 0.55, radius, length * 0.74, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      const dim = actors.some(a => a.y < j.y && a.y >= j.y0 && Math.abs(a.x - center) <= radius + 4);
       layers.push({ y: j.y, draw: () => {
         ctx.save();
         ctx.translate(-camX, -camY);
@@ -1014,6 +1141,26 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       const plazaCx = tileToWorld(PLACES.fountain.tx);
       const plazaCy = tileToWorld(PLACES.fountain.tz);
       if (wx <= plazaCx + 96 && wx + CHUNK_PX >= plazaCx - 96 && wy <= plazaCy + 96 && wy + CHUNK_PX >= plazaCy - 96) {
+        c.save();
+        c.translate(plazaCx, plazaCy);
+        for (const radius of [38, 42, 62, 65]) {
+          c.strokeStyle = radius % 2 ? '#d2b07199' : '#cce8df55';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.arc(0, 0, radius, 0, Math.PI * 2);
+          c.stroke();
+        }
+        for (let i = 0; i < 32; i++) {
+          c.rotate(Math.PI / 16);
+          c.fillStyle = i % 4 ? '#d1c49499' : '#ffdd8dca';
+          c.beginPath();
+          c.moveTo(-2, 51);
+          c.lineTo(0, i % 4 ? 48 : 43);
+          c.lineTo(2, 51);
+          c.lineTo(0, i % 4 ? 55 : 61);
+          c.fill();
+        }
+        c.restore();
         c.strokeStyle = 'rgba(127,231,255,0.18)';
         c.lineWidth = 2;
         c.strokeRect(plazaCx - 92, plazaCy - 92, 184, 184);

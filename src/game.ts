@@ -1,3 +1,4 @@
+import { bloom, impact, plazaLight, sigil } from './radiance';
 import { drawActor } from './actors';
 // 游戏核心：状态机、玩家、NPC、魔物、任务、据点/夜潮、地牢、序章、终章、存档、对话、交易与渲染调度
 import {
@@ -200,7 +201,7 @@ interface SlashArcFx {
   accent: string;
   t: number;
   maxT: number;
-  kind: 'arc' | 'ring' | 'burst';
+  kind: 'arc' | 'ring' | 'burst' | 'hit';
   reverse: boolean;
 }
 
@@ -472,7 +473,7 @@ export class Game {
   constructor(assets: Assets, ctx: CanvasRenderingContext2D) {
     this.assets = assets;
     this.ctx = ctx;
-    this.world = createWorld(assets.tileset, assets.env);
+    this.world = createWorld(assets.tileset, assets.env, assets.decor);
     this.player = this.makePlayer();
     this.resetRun();
   }
@@ -3819,6 +3820,8 @@ export class Game {
       color,
       { crit, scale: crit ? 1.3 : opts.heavy ? 1.15 : 1 }
     );
+    this.spawnSlashArc(m.x,m.y-(m.kind==='goblin_king'?30:11),0,crit?25:opts.heavy?21:14,0,
+      source==='fire'?'#ff932e':crit?'#ffdb44':'#68dfff',color,.22,'hit');
     const hitColor = m.kind === 'slime' ? '#9af0a0' : m.kind === 'eraser' ? '#d9dcf0' : '#c0e08a';
     this.burst(m.x, m.y - 10, hitColor, crit ? 10 : opts.heavy ? 9 : 5);
     if (crit) this.burst(m.x, m.y - 14, '#fff3b0', 6);
@@ -5818,7 +5821,9 @@ export class Game {
     const sx = target.x - this.viewX;
     const sy = target.y - this.viewY;
     const onScreen = sx >= 20 && sx <= this.viewW - (this.portrait ? 20 : 120)
-      && sy >= (this.portrait ? this.viewH*.3 : 72) && sy <= this.viewH - (this.portrait ? 130 : 80);
+      && sy >= (this.portrait ? this.viewH*.225 : 72) && sy <= this.viewH - (this.portrait ? 130 : 80);
+    // 米拉头顶已经有惊叹号，竖屏不再叠画第二枚箭头。
+    if (this.portrait && onScreen && (this.quest.stage===ST.WAKE || this.quest.stage===ST.REPORT)) return null;
     return {
       sx,
       sy,
@@ -6291,19 +6296,25 @@ export class Game {
     if (hud.guide && this.portrait) UI.drawQuestGuide(ctx, hud.guide, this.time, this.viewW, this.viewH);
     this.panelTransform();
     if (!hud.defending && this.bannerT > 0 && this.mode === 'play') {
+      if(this.portrait){
+        this.hudTransform();
+        ctx.translate(0,Math.max(42,this.screenH*.23-this.hudTop-74));
+      }
       UI.drawBanner(ctx, this.assets, {
         title: this.bannerTitle,
         sub: this.bannerSub,
         alpha: Math.min(1, this.bannerT * 2),
       });
     }
+    this.panelTransform();
     if (this.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, this.glitchT) * 0.9, this.time);
 
     // UI
     if (hud.guide && !this.portrait) UI.drawQuestGuide(ctx, hud.guide, this.time);
     this.hudTransform();
     UI.drawHud(ctx, this.assets, hud, this.time, this.portrait ? this.screenH*.60-this.hudTop : undefined);
-    UI.drawToasts(ctx, this.toasts, hud.defending);
+    if(this.portrait)ctx.translate(0,this.screenH*.73-this.hudTop-218);
+    UI.drawToasts(ctx, this.toasts, this.portrait || hud.defending);
     this.panelTransform();
     if (this.mode === 'dialogue' && this.dialogue) {
       if (this.cutsceneFlash) {
@@ -6866,7 +6877,7 @@ export class Game {
         y: n.y,
         draw: () => {
           drawActor(ctx, CAST_CELL[n.portrait] ?? 12, n.x - camX, n.y - camY, {
-            dir:n.dir, time:this.time, phase:n.phase, stride:n.animT, moving:n.moving, flash:n.flashT>0,
+            sheets:this.assets.actors, dir:n.dir, time:this.time, phase:n.phase, stride:n.animT, moving:n.moving, flash:n.flashT>0,
           });
           this.renderNpcDecor(ctx, n, camX, camY);
         },
@@ -6982,8 +6993,11 @@ export class Game {
       const cx = a.x - camX;
       const cy = a.y - camY;
       ctx.globalAlpha = alpha;
-      if (a.kind === 'ring' || a.kind === 'burst') {
+      if (a.kind === 'hit') {
+        impact(ctx,cx,cy,a.radius,prog,a.color);
+      } else if (a.kind === 'ring' || a.kind === 'burst') {
         const rr = a.radius * (0.45 + 0.55 * Math.min(1, prog * 2.4));
+        sigil(ctx,cx,cy,rr,prog,a.color);
         ctx.strokeStyle = a.color;
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -6999,6 +7013,28 @@ export class Game {
         const tip = 1 - (1-prog)**3;
         const end = a.angle + arc * (tip-.5);
         const length = arc * Math.min(.85, .32 + tip) * (1-prog*.65);
+        const tx = cx + Math.cos(end) * a.radius,
+          ty = cy + Math.sin(end) * a.radius * 0.8;
+        bloom(ctx, tx, ty, 18, a.color, 0.57);
+        if (!this.lowDetail) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, 0.8);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = a.color;
+          ctx.globalAlpha = alpha * 0.24;
+          ctx.beginPath();
+          ctx.arc(0, 0, a.radius, end - length, end, a.reverse);
+          ctx.arc(0, 0, a.radius * 0.48, end, end - length, !a.reverse);
+          ctx.fill();
+          ctx.globalAlpha = alpha * 0.85;
+          for (let i = 0; i < 9; i++) {
+            const angle = end - (length * i) / 9,
+              dist = a.radius + Math.sin(i * 4 + prog * 6) * 6;
+            ctx.fillRect(Math.cos(angle) * dist, Math.sin(angle) * dist, 1.6, 1.6);
+          }
+          ctx.restore();
+        }
         // 锥形拖尾，内侧剑锋和外侧亮边随挥动方向共同扫过目标。
         for (let i=0; i<28; i++) {
           const u=i/28;
@@ -7024,7 +7060,11 @@ export class Game {
     const p = this.player;
     const jump = this.jump ? 1 - this.jump.t / this.jump.total : undefined;
     const windup = this.pendingSkill;
-    const cast = windup ? 1 - windup.t / Math.max(.001, windup.windup) : Math.min(1,p.castT * 4);
+    const cast = windup
+      ? 0.7 * (1 - windup.t / Math.max(0.001, windup.windup))
+      : p.castT > 0
+        ? 1 - 0.3 * Math.min(1, p.castT / 0.26)
+        : 0;
     let attack = 0;
     if (p.attackT > 0) {
       // 蓄力段反向引剑，命中时穿过中线，随后减速收势。不同武器按真实判定时间采样。
@@ -7033,12 +7073,26 @@ export class Game {
       if (elapsed < contact) attack = -Math.sin(Math.PI * elapsed / contact);
       else attack = Math.sin(Math.PI * Math.sqrt(Math.min(1,(elapsed-contact)/(p.attackDur-contact))));
     }
-    drawActor(ctx,this.heroCell(),p.x-camX,p.y-camY,{
-      dir:this.dash ? dirFromVec(this.dash.vx,this.dash.vy) : p.dir,
-      time:this.time, phase:p.phase, stride:p.animT, moving:p.moving,
-      jump, dash:!!this.dash, attack, stage:p.attackStage, cast,
-      hurt:Math.min(1,p.hurtT*5), flash:p.flashT>0,
-      sword:(p.attackT>0 || this.jump || this.dash) ? this.weaponDef()?.color : undefined,
+    drawActor(ctx, this.heroCell(), p.x - camX, p.y - camY, {
+      sheets: this.assets.actors,
+      strike:
+        p.attackT > 0
+          ? (p.attackElapsed - p.attackHitAt) /
+            Math.max(0.001, p.attackElapsed < p.attackHitAt ? p.attackHitAt : p.attackDur - p.attackHitAt)
+          : undefined,
+      dir: this.dash ? dirFromVec(this.dash.vx, this.dash.vy) : p.dir,
+      time: this.time,
+      phase: p.phase,
+      stride: p.animT,
+      moving: p.moving,
+      jump,
+      dash: !!this.dash,
+      attack,
+      stage: p.attackStage,
+      cast,
+      hurt: Math.min(1, p.hurtT * 5),
+      flash: p.flashT > 0,
+      sword: p.attackT > 0 || this.jump || this.dash ? this.weaponDef()?.color : undefined,
     });
   }
 
@@ -7138,6 +7192,7 @@ export class Game {
     for (const pr of this.projectiles) {
       const sx = pr.x - camX;
       const sy = pr.y - camY;
+      bloom(ctx,sx,sy,21,pr.owner==='enemy'?'#ad69ff':'#ff8d28',.62);
       const angle = Math.atan2(pr.vy,pr.vx);
       ctx.save();
       ctx.translate(sx,sy);
@@ -7211,6 +7266,10 @@ export class Game {
       ctx.fillStyle = `rgba(12,19,65,${night * .42})`;
       ctx.fillRect(0, 0, this.viewW, this.viewH);
     }
+    const fx = PLACES.fountain.tx * TILE + TILE / 2 - camX;
+    const fy = PLACES.fountain.tz * TILE + TILE / 2 - camY;
+    if (this.assets.decor && fx > -320 && fx < this.viewW + 220 && fy > -290 && fy < this.viewH + 230)
+      plazaLight(ctx, fx, fy, this.time, night, this.lowDetail);
     // 加色光晕
     ctx.globalCompositeOperation = 'lighter';
     this.anchorLights(ctx, camX, camY);

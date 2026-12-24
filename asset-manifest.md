@@ -231,3 +231,17 @@
 ## v1.8.0 角色
 - public/assets/web/cast.webp 为本次使用 OpenAI 内置生图创建的原创 4×4 对话头像图集，1254×1254，cwebp -q 94 转码。创作要求为深蓝背景、冷色轮廓光、像素赛璐璐、统一肩像比例。按行排列为现代主角、冒险主角、米拉、罗兰 / 格伦、露娜、罗莎、艾拉 / 巴洛、莉莉、薇拉、芬 / 托姆、老皮、妮可、贝恩。游戏按 CAST_CELL 选格。沿用生成服务使用条款。
 - src/actors.ts 为本项目编写的实时像素绘制代码。角色头部按方向和眨眼状态缓存，步态和武器动作实时计算。头像包不可用时对话回退到同一角色的程序化形象。原角色 PNG 保留为制作参考，不再预缓存。
+
+### 1.9.0 晨星镇
+OpenAI image_gen 原创图集，提示词见 docs/art/dawn-prompts.json。前两张参考项目 cast.webp 的 600px 缩略图，skill 参考 hero。项目内使用，无第三方场景图片导入。打包脚本 scripts/pack-dawn.mjs，原稿本地 .verify/atlas。
+a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/cast.png
+253afc635d8032bd10d211fc497ca6e91354fc6631d341e4d5a07d93a52fc47c  .verify/atlas/decor.png
+0762a5d43c3e20799d92871426e6d2f3c03dbdfa14541a3a696ccc6c7e85a083  .verify/atlas/hero.png
+8a5566685dc8ef0b6896ed34007864b5c720b6ed2a8800d334f67f688dbc8f31  .verify/atlas/skill.png
+2cfc11f84abb849b63cbbc1d1c768a5196153920cb08a40115f5de4fcd6b8a4f  public/assets/web/cast.webp
+
+场景布局参考日本网络小说的广场公会和喷泉市集描写，仅提取空间关系，未使用站点图片或文字。
+- https://ncode.syosetu.com/n2648kt/20/
+- https://ncode.syosetu.com/n0188jf/37/
+
+产物为 dawn-{cast,hero,skill,decor}.webp，前三张每格 96px，脚底 94px，装饰格 160px。动作按下、上、右、侧挥剑分行，左向镜像。skill 依次为朝下挥剑、朝上挥剑、施法、跳跃。手动校正原图分格、中心和脚底，角色以外的地形、怪物保留项目原资源。

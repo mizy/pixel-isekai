@@ -40,7 +40,68 @@ export interface ModernAssets {
   window: HTMLImageElement | null;
 }
 
+export interface ActorSheets {
+  cast: HTMLImageElement;
+  hero: HTMLImageElement;
+  skill: HTMLImageElement;
+  royal: HTMLCanvasElement;
+  royalSkill: HTMLCanvasElement;
+  walk: HTMLCanvasElement;
+}
+
+// 蓝斗篷沿用同一组关键帧，只替换衣料色阶，保留肤色、头发和金边。
+function royalSheet(source: HTMLImageElement) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 384;
+  const c = canvas.getContext('2d')!;
+  c.drawImage(source, 0, 0);
+  const pixels = c.getImageData(0, 0, 384, 384);
+  const d = pixels.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 1] > d[i] + 10 && d[i + 2] > d[i + 1] && d[i + 1] > 40) {
+      d[i + 1] *= 0.67;
+      d[i + 2] *= 1.55;
+    }
+  }
+  c.putImageData(pixels, 0, 0);
+  return canvas;
+}
+
+function townWalk(source: HTMLImageElement) {
+  const strip = document.createElement('canvas');
+  strip.width = 768;
+  strip.height = 1536;
+  const c = strip.getContext('2d')!;
+  // 每人八步，按靴底分片抬脚，保持脸和衣饰的像素不变。
+  for (let i = 2; i < 16; i++)
+    for (let k = 0; k < 8; k++) {
+      const x = (i % 4) * 96,
+        y = (i >> 2) * 96,
+        u = k * 96,
+        v = i * 96;
+      const stride = Math.sin((k * Math.PI) / 4);
+      for (let j = 0; j < 2; j++) {
+        const step = stride * (j ? 1 : -1);
+        c.drawImage(
+          source,
+          x + 48 * j,
+          y + 79,
+          48,
+          17,
+          u + j * 48 + Math.round(step * 2),
+          v + 79 - Math.round(Math.max(0, step) * 6),
+          48,
+          17,
+        );
+      }
+      c.drawImage(source, x, y, 96, 81, u, v - Math.round(Math.abs(stride) * 2), 96, 81);
+    }
+  return strip;
+}
+
 export interface Assets {
+  actors: ActorSheets | null;
+  decor: HTMLImageElement | null;
   sprites: Record<'slime' | 'goblin', HTMLImageElement>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
@@ -153,7 +214,7 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
 
 export async function loadAssets(): Promise<Assets> {
   const base = `${import.meta.env.BASE_URL}assets/`;
-  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, ...hdImgs] = await Promise.all([
+  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, people, hero, skill, decor, ...hdImgs] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -169,6 +230,10 @@ export async function loadAssets(): Promise<Assets> {
     loadOptional(`${base}web/window.webp`),
     loadImage(`${base}sprites/slime.png`),
     loadImage(`${base}sprites/goblin.png`),
+    loadOptional(base+'web/dawn-cast.webp'),
+    loadOptional(base+'web/dawn-hero.webp'),
+    loadOptional(base+'web/dawn-skill.webp'),
+    loadOptional(base+'web/dawn-decor.webp'),
     ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
   const sprites = {slime, goblin};
@@ -181,6 +246,8 @@ export async function loadAssets(): Promise<Assets> {
     ? { keyart: modernKeyart, phone: modernPhone, canvas: modernCanvas, window: modernWindow }
     : null;
   return {
+    actors: people && hero && skill ? {cast:people, hero, skill, royal:royalSheet(hero), royalSkill:royalSheet(skill), walk:townWalk(people)} : null,
+    decor,
     sprites,
     panel,
     icons,

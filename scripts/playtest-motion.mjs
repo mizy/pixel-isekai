@@ -28,13 +28,28 @@ try {
       return frames.size;
     };
     const result = {};
+    const sheets = g.assets.actors;
+    if (!sheets || !g.assets.decor) throw Error('角色或城镇图集缺失');
+    // 检查实际采样的帧，避免靠平移同一张图通过测试。
+    const frames = new Set();
+    const draw = c.drawImage.bind(c);
+    c.drawImage = (image, x, y, ...args) => {
+      frames.add(x + ',' + y);
+      draw(image, x, y, ...args);
+    };
+    function requireCells(count) {
+      if (frames.size < count) throw Error('精灵帧不足 ' + [...frames].join('/'));
+      frames.clear();
+    }
     for (const dir of ['left', 'right', 'up', 'down']) {
       p.dir = dir;
       p.moving = true;
       result[dir] = sample((t) => (p.animT = t));
+      requireCells(4);
     }
     p.moving = false;
     result.idle = sample(() => {});
+    frames.clear();
     for (let stage = 0; stage < 3; stage++) {
       p.comboNext = stage;
       g.startSwing();
@@ -42,11 +57,17 @@ try {
         p.attackElapsed = p.attackDur * t;
         p.attackT = p.attackDur - p.attackElapsed;
       });
+      requireCells(4);
     }
     p.attackT = 0;
-    result.cast = sample((t) => (p.castT = t / 4));
+    result.cast = sample((t) => {
+      g.pendingSkill = t < .5 ? { t: 1-2*t, windup: 1 } : null;
+      p.castT = .52 * (1-t);
+    });
+    requireCells(4);
     p.castT = 0;
     result.jump = sample((t) => (g.jump = { total: 1, t: 1 - t }));
+    requireCells(4);
     g.jump = null;
     return result;
   });

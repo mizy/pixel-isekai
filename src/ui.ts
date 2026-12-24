@@ -769,7 +769,7 @@ export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, tim
   // 安全区：避开左上状态/地盘面板、右侧小地图/任务栏、底部交互提示与按键条
   const x0 = 18;
   const x1 = width - (height>width ? 18 : 142);
-  const y0 = height>width ? height*.31 : 114;
+  const y0 = height>width ? height*.22 : 114;
   const y1 = height - (height>width ? 130 : 84);
   const ex = Math.max(x0, Math.min(x1, g.sx));
   const ey = Math.max(y0, Math.min(y1, g.sy));
@@ -798,7 +798,7 @@ export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, tim
   ctx.fill();
   ctx.restore();
   // 距离标签（朝画面内侧偏移，避免贴边）
-  const label = `任务目标 ${g.distTiles} 格`;
+  const label = height>width ? `${g.distTiles} 格` : `任务目标 ${g.distTiles} 格`;
   const tw = textWidth(ctx, label, 10, 700) + 14;
   const inward = -34;
   const lx = Math.max(6, Math.min(width - tw - 6, Math.round(ex + Math.cos(g.angle) * inward - tw / 2)));
@@ -874,7 +874,7 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   } else {
     // 图集不可用时沿用同一角色的像素造型。
     ctx.imageSmoothingEnabled = false;
-    if (cell !== undefined) drawActor(ctx,cell,ax+40,ay+75,{dir:'down',time,phase:0,stride:0,moving:false},2.25);
+    if (cell !== undefined) drawActor(ctx,cell,ax+40,ay+75,{sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false},2.25);
     else drawPortrait(ctx, a.portraits, line.portrait % 16, ax + 12, ay + 12, 56);
   }
   ctx.strokeStyle = COLOR.gold;
@@ -1028,7 +1028,7 @@ export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: 
       ctx.fillRect(W - 12, y + 9, 4, 2);
     }
   }
-  drawActor(ctx,1,31,232,{dir:'down',time,phase:0,stride:0,moving:false},2);
+  drawActor(ctx,1,31,232,{sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false},2);
   // 史莱姆（弹跳，2 倍）——右下前景，避开右侧未加载边缘
   {
     const frame = Math.floor(time * 3) % 4;
@@ -1371,7 +1371,7 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
       ctx.strokeRect(bx + 6, by + 6, bw - 12, bw - 12);
     }
     drawActor(ctx, cell, bx + (a.cast ? 22 : bw / 2), by + bh - (a.cast ? 5 : 25),
-      { dir: 'down', time, phase: 0, stride: 0, moving: false }, a.cast ? 1.2 : 4.2);
+      { sheets:a.actors, dir: 'down', time, phase: 0, stride: 0, moving: false }, a.cast ? 1.2 : 4.2);
     drawText(ctx, hero?.outfitName ?? '现代冲锋衣', bx + (a.cast ? 87 : bw / 2), by + bh - 24, 11, COLOR.gold, 'center', 700, false);
 
     const rx = 194;

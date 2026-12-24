@@ -313,7 +313,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
   ctx.stroke();
   ctx.fillStyle = '#fff6d0';
   ctx.fillRect(Math.round(tx + 7 + (ex - tx - 7) * strokeP) - 1, Math.round(fy + fh - 96 + (ey - (fy + fh - 96)) * strokeP) - 1, 4, 4);
-  drawActor(ctx,1,fx+36,fy+fh-6,{dir:'down',time,phase:0,stride:0,moving:false});
+  drawActor(ctx,1,fx+36,fy+fh-6,{sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false});
   // 未加载的右缘（第一页的边界）
   for (let y = 0; y < fh; y += 8) {
     const c = (Math.floor(y / 8) % 2) === 0;
