@@ -101,6 +101,7 @@ function townWalk(source: HTMLImageElement) {
 
 export interface Assets {
   actors: ActorSheets | null;
+  paving: HTMLImageElement | null;
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
@@ -216,7 +217,7 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
 
 export async function loadAssets(): Promise<Assets> {
   const base = `${import.meta.env.BASE_URL}assets/`;
-  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, people, hero, skill, decor, lanes, guild, ...hdImgs] = await Promise.all([
+  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, people, hero, skill, decor, lanes, guild, paving, ...hdImgs] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -238,6 +239,7 @@ export async function loadAssets(): Promise<Assets> {
     loadOptional(base+'web/dawn-decor.webp'),
     loadOptional(base+'web/lanes.webp'),
     loadOptional(base+'web/guild.webp'),
+    loadOptional(base+'web/paving.webp'),
     ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
   const sprites = {slime, goblin};
@@ -251,7 +253,7 @@ export async function loadAssets(): Promise<Assets> {
     : null;
   return {
     actors: people && hero && skill ? {cast:people, hero, skill, royal:royalSheet(hero), royalSkill:royalSheet(skill), walk:townWalk(people)} : null,
-    decor, lanes, guild,
+    decor, lanes, guild, paving,
     sprites,
     panel,
     icons,

@@ -248,3 +248,6 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 
 ### 1.10.0 晨星街巷
 新增 lanes.webp 和 guild.webp，来源、打包和原稿哈希见 docs/art/lanes.txt，摊位和植被沿用 dawn-decor。
+
+### 1.11.0 比例与地表
+新增 paving.webp，来自 OpenAI image_gen。原始提示词、哈希及打包见 docs/art/paving.txt。

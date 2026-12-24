@@ -189,6 +189,7 @@ export interface FloatingText {
 }
 
 export interface Lamp {
+  lightHeight?: number;
   x: number;
   y: number;
   r: number;

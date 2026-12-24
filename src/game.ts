@@ -355,6 +355,8 @@ const townRoutes: Record<string, { stops: [number, number][]; leave: number; ret
     returnAt: 0,
   },
 };
+const WORLD_ACTOR_SCALE = .85;
+
 export class Game {
   readonly assets: Assets;
   readonly ctx: CanvasRenderingContext2D;
@@ -6822,7 +6824,7 @@ export class Game {
     })) return;
     if (best.name.startsWith('世界边缘') && this.quest.stage === ST.AILA) return;
     const sx = Math.round(best.x - camX);
-    const sy = Math.round(best.y - camY - 54 + Math.sin(this.time * 2.5) * 1.5);
+    const sy = Math.round(best.y - camY - (best.name==='冒险者公会'?108:54) + Math.sin(this.time * 2.5) * 1.5);
     if (sx < -80 || sx > this.viewW + 80 || sy < 60 || sy > this.viewH - 50) return;
     const tw = UI.textWidth(ctx, best.name, 10, 700) + 16;
     const lx = Math.round(sx - tw / 2);
@@ -6950,7 +6952,7 @@ export class Game {
         draw: () => {
           drawActor(ctx, CAST_CELL[n.portrait] ?? 12, n.x - camX, n.y - camY, {
             sheets:this.assets.actors, dir:n.dir, time:this.time, phase:n.phase, stride:n.animT, moving:n.moving, flash:n.flashT>0,
-          });
+          }, WORLD_ACTOR_SCALE);
           this.renderNpcDecor(ctx, n, camX, camY);
         },
       });
@@ -7043,7 +7045,7 @@ export class Game {
     if (n.id === 'rosa' && this.player.hp < this.player.maxHp && !mark) mark = '…';
     if (mark) {
       const bob = Math.round(Math.sin(this.time * 3 + n.x) * 1.5);
-      const my = sy - 52 + bob;
+      const my = sy - 43 + bob;
       ctx.fillStyle = '#0b0c1a';
       ctx.fillRect(sx - 6, my - 1, 12, 14);
       ctx.fillStyle = '#f0c75a';
@@ -7165,7 +7167,7 @@ export class Game {
       hurt: Math.min(1, p.hurtT * 5),
       flash: p.flashT > 0,
       sword: p.attackT > 0 || this.jump || this.dash ? this.weaponDef()?.color : undefined,
-    });
+    }, WORLD_ACTOR_SCALE);
   }
 
   /** 自动锁定目标：金色准星 + 高亮血条 + 名称 */
@@ -7348,7 +7350,7 @@ export class Game {
     const omen = this.flags.firstPageFinalized ? 0.12 : 0;
     for (const l of this.world.lamps) {
       const lx = l.x - camX;
-      const ly = l.y - camY - (l.kind === 'lamp' ? 22 : 0);
+      const ly = l.y - camY - (l.lightHeight ?? (l.kind === 'lamp' ? 22 : 0));
       if (lx < -l.r || ly < -l.r || lx > this.viewW + l.r || ly > this.viewH + l.r) continue;
       const base = l.kind === 'magic' || l.kind === 'torch' ? 0.42 : night;
       const strength = Math.max(night, base + omen) * l.intensity * (0.92 + 0.08 * Math.sin(this.time * 3 + l.x * 0.05));
