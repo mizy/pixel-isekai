@@ -143,8 +143,12 @@ const SPRITE_CANDIDATES: Record<SpriteName, string[]> = {
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`image load failed: ${src}`));
+    const timer = window.setTimeout(() => {
+      img.src = '';
+      reject(new Error(`image timeout: ${src}`));
+    }, 15000);
+    img.onload = () => { clearTimeout(timer); resolve(img); };
+    img.onerror = () => { clearTimeout(timer); reject(new Error(`image load failed: ${src}`)); };
     img.src = src;
   });
 }
@@ -186,9 +190,13 @@ interface EnvRuntimeManifest {
 async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
   let manifest: EnvRuntimeManifest;
   try {
-    const res = await fetch(`${base}ai/env/env.json`);
-    if (!res.ok) return null;
-    manifest = (await res.json()) as EnvRuntimeManifest;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(`${base}ai/env/env.json`, { signal: controller.signal });
+      if (!res.ok) return null;
+      manifest = (await res.json()) as EnvRuntimeManifest;
+    } finally { clearTimeout(timer); }
   } catch {
     return null;
   }
@@ -210,24 +218,20 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
       return null;
     }
   };
-  let title: HTMLImageElement | null = null;
-  if (typeof manifest.title === 'string') {
-    try { title = await load(manifest.title); } catch { title = null; }
-  }
+  // 各类别彼此独立，不能让每组道具再等一次网络往返。
+  const group = async (refs: EnvFileRef[] = []) =>
+    (await Promise.all(refs.map(spr))).filter((s): s is EnvSprite => !!s);
+  const [title, buildingPairs, houses, stalls, propPairs, lamp, portal] = await Promise.all([
+    manifest.title === 'title.png' ? loadOptional(`${base}web/title.webp`)
+      : manifest.title ? load(manifest.title).catch(() => null) : null,
+    Promise.all(Object.entries(manifest.buildings ?? {}).map(async ([key, ref]) => [key, await spr(ref)] as const)),
+    group(manifest.houses), group(manifest.stalls),
+    Promise.all(Object.entries(manifest.props ?? {}).map(async ([key, refs]) => [key, await group(refs)] as const)),
+    spr(manifest.lamp), spr(manifest.portal),
+  ]);
   const buildings: Record<string, EnvSprite> = {};
-  for (const [k, ref] of Object.entries(manifest.buildings ?? {})) {
-    const s = await spr(ref);
-    if (s) buildings[k] = s;
-  }
-  const houses = (await Promise.all((manifest.houses ?? []).map((r) => spr(r)))).filter((s): s is EnvSprite => !!s);
-  const stalls = (await Promise.all((manifest.stalls ?? []).map((r) => spr(r)))).filter((s): s is EnvSprite => !!s);
-  const props: Record<string, EnvSprite[]> = {};
-  for (const [k, list] of Object.entries(manifest.props ?? {})) {
-    const arr = (await Promise.all((list ?? []).map((r) => spr(r)))).filter((s): s is EnvSprite => !!s);
-    if (arr.length) props[k] = arr;
-  }
-  const lamp = await spr(manifest.lamp);
-  const portal = await spr(manifest.portal);
+  for (const [key, sprite] of buildingPairs) if (sprite) buildings[key] = sprite;
+  const props = Object.fromEntries(propPairs.filter(([, list]) => list.length));
   return { title, buildings, houses, stalls, props, lamp, portal, hdScale: manifest.hdScale ?? 3 };
 }
 
@@ -248,10 +252,10 @@ export async function loadAssets(): Promise<Assets> {
     loadOptional(`${base}ai/sprites/hero-civil.png`),
     loadOptional(`${base}ai/sprites/hero-actions.png`),
     loadOptional(`${base}ai/sprites/hero-civil-actions.png`),
-    loadOptional(`${base}ai/modern/keyart.png`),
-    loadOptional(`${base}ai/modern/phone.png`),
-    loadOptional(`${base}ai/modern/canvas.png`),
-    loadOptional(`${base}ai/modern/window.png`),
+    loadOptional(`${base}web/keyart.webp`),
+    loadOptional(`${base}web/phone.webp`),
+    loadOptional(`${base}web/canvas.webp`),
+    loadOptional(`${base}web/window.webp`),
     ...SPRITE_NAMES.map((n) => loadFirst(SPRITE_CANDIDATES[n].map((p) => `${base}${p}`))),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
     ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),

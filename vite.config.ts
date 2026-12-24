@@ -26,7 +26,10 @@ function serviceWorkerPlugin(): Plugin {
       const emitted = Object.keys(bundle).filter(
         (file) => !file.endsWith(".map") && file !== "sw.js",
       );
-      const publicFiles = walkPublic(resolve(projectRoot, "public"));
+      // 原始 PNG 留作美术源文件，离线包仅缓存用到的 WebP。
+      const publicFiles = walkPublic(resolve(projectRoot, "public")).filter(
+        file => !/^assets\/ai\/(modern\/(keyart|phone|canvas|window)|env\/title)\.png$/.test(file),
+      );
       const precache = Array.from(
         new Set([
           "./",

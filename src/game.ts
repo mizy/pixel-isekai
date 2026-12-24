@@ -5702,7 +5702,7 @@ export class Game {
     }
   }
 
-  private questView(): { title: string; lines: string[]; progress: string } {
+  questView(): { title: string; lines: string[]; progress: string } {
     const s = this.quest.stage;
     const caps = this.capturedStrongholds().length;
     if (s === ST.WAKE) {

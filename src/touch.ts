@@ -55,12 +55,6 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
   root.id = 'touch-controls';
   root.style.setProperty('--icons-url', `url("${ICON_SHEET}")`);
 
-  // 竖屏提示（CSS 仅在 body.portrait 且触屏时显示）
-  const rotate = document.createElement('div');
-  rotate.id = 'rotate-hint';
-  rotate.innerHTML = '<div class="rotate-icon">↻</div><div class="rotate-text">横屏游玩体验更佳</div>';
-  root.appendChild(rotate);
-
   // 摇杆
   const joy = document.createElement('div');
   joy.id = 'joystick';

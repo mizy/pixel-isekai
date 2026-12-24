@@ -1,3 +1,4 @@
+import './style.css';
 // 《像素尽头》（Pixel's End）入口 — 原生 Canvas 2D，逻辑分辨率 480×270
 // 渲染升级：canvas backing 按「CSS 显示尺寸 × devicePixelRatio」动态设置（上限 6× / 2880×1620），
 // ctx.setTransform(scale,…) 后所有玩法/UI 仍用 480×270 逻辑坐标绘制，文字在最终物理像素上原生栅格化。
@@ -7,10 +8,16 @@ import { Game } from './game';
 import { Input } from './input';
 import { mountTouchControls, type TouchButtonId, type TouchControlHandle } from './touch';
 
+const status = document.getElementById('status')!;
+const retry = document.getElementById('retry')!;
+const menu = document.getElementById('menu')!;
+const actions = document.getElementById('actions')!;
 const app = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
 canvas.id = 'game-canvas';
-app.appendChild(canvas);
+const zone = document.getElementById('zone')!;
+const journal = document.getElementById('journal')!;
+app.insertBefore(canvas, journal);
 
 const ctx = canvas.getContext('2d')!;
 document.body.dataset.gameMode = 'title';
@@ -37,14 +44,14 @@ function fitCanvas(): void {
   if (isTouchDevice) {
     if (portrait) {
       // 竖屏：底部留出摇杆/按键区，画布居中在上方
-      availH = Math.max(160, vh - 200);
+      availH = Math.max(1, vh - 214);
     } else {
       availW = vw - 8;
       availH = vh - 8;
     }
   }
   const raw = Math.min(availW / W, availH / H);
-  const cssScale = isTouchDevice ? raw : Math.max(1, Math.floor(raw));
+  const cssScale = isTouchDevice || raw < 1 ? raw : Math.max(1, Math.floor(raw));
   const cssW = Math.max(1, Math.floor(W * cssScale));
   const cssH = Math.max(1, Math.floor(H * cssScale));
   canvas.style.width = `${cssW}px`;
@@ -91,6 +98,76 @@ if (isTouchDevice) {
   document.body.appendChild(touchControls.root);
 }
 
+// 大触点只负责转发输入，继续沿用游戏内的存档确认和剧情状态机。
+function shortcut(parent: HTMLElement, label: string, key: string, select?: () => void): void {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.onclick = () => {
+    select?.();
+    input.pressVirtual(key);
+    input.releaseVirtual(key);
+  };
+  parent.appendChild(button);
+}
+
+function syncMode(current: Game): void {
+  document.body.dataset.gameMode = current.mode;
+  menu.replaceChildren();
+  actions.replaceChildren();
+  if (!isTouchDevice) return;
+  const action = (label: string, key: string) => shortcut(actions, label, key);
+  switch (current.mode) {
+    case 'title':
+      current.titleView().items.forEach(({ label }, i) =>
+        shortcut(menu, label, 'enter', () => { current.titleSel = i; }));
+      break;
+    case 'slots':
+      action('返回', 'escape');
+      action('上一个', 'arrowup');
+      action('下一个', 'arrowdown');
+      action('确认', 'enter');
+      break;
+    case 'prologue':
+      action('跳过序章', 's');
+      action('切换物件', 'd');
+      action('互动 / 继续', 'e');
+      break;
+    case 'dialogue':
+      action('继续', 'enter');
+      break;
+  }
+}
+
+function updateJournal(current: Game): void {
+  const line = current.mode === 'dialogue' ? current.dialogue : current.prologue?.dlg;
+  const speech = line?.lines[line.index];
+  let heading = '';
+  let detail = '';
+  let location = '像素尽头';
+  if (current.mode === 'play' || current.mode === 'dialogue') {
+    location = current.inDungeon ? '腐朽地牢' : current.regionName();
+    const quest = current.questView();
+    heading = quest.title;
+    detail = quest.lines.filter(Boolean).join(' ');
+  } else if (current.mode === 'prologue') {
+    location = '第一幕 · 没画完的稿';
+    if (current.prologue?.phase === 'recap') heading = '点击继续，前往晨星镇';
+    else if (current.prologue?.phase !== 'transition') heading = '轻触画面中的物件，探索画室';
+  } else if (current.mode === 'slots') {
+    heading = current.slotMode === 'new' ? '选择新游戏的存档位置' : '选择要管理的存档';
+    detail = current.slotMsg || '选择槽位后点确认，已有存档会再次询问。';
+  }
+  if (speech) {
+    heading = speech.speaker;
+    detail = speech.text;
+  }
+  if (zone.textContent !== location) zone.textContent = location;
+  journal.hidden = !heading;
+  if (journal.firstElementChild!.textContent !== heading) journal.firstElementChild!.textContent = heading;
+  if (journal.lastElementChild!.textContent !== detail) journal.lastElementChild!.textContent = detail;
+}
+
+let lastJournal = -Infinity;
 let last = performance.now();
 let acc = 0;
 const STEP = 1 / 60;
@@ -105,7 +182,6 @@ document.addEventListener('visibilitychange', () => {
 function frame(now: number): void {
   if (!game) return;
   // 供 CSS 判断是否隐藏会遮挡弹窗的触屏摇杆/按键（play / pause / title 保留）
-  if (document.body.dataset.gameMode !== game.mode) document.body.dataset.gameMode = game.mode;
   const elapsed = Math.min(0.1, (now - last) / 1000);
   last = now;
   acc += elapsed;
@@ -116,21 +192,25 @@ function frame(now: number): void {
     steps++;
   }
   if (steps >= 5) acc = 0;
-  if (touchControls) touchControls.update(game.touchHudState());
+  if (document.body.dataset.gameMode !== game.mode) syncMode(game);
+  if (touchControls && document.body.classList.contains('portrait') && now - lastJournal > 120) {
+    updateJournal(game);
+    lastJournal = now;
+  }
+  if (touchControls && game.mode !== 'title') touchControls.update(game.touchHudState());
   game.render();
   requestAnimationFrame(frame);
 }
 
 function registerServiceWorker(): void {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
-      .catch((error) => console.warn("[pwa] service worker registration failed", error));
-  });
+  // 首屏就绪后再预缓存，避免首次启动时并发拉取两套资源。
+  navigator.serviceWorker
+    .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })
+    .catch((error) => console.warn("[pwa] service worker registration failed", error));
 }
 
-registerServiceWorker();
+status.textContent = "正在绘制晨星镇…";
 
 loadAssets()
   .then((assets) => {
@@ -146,21 +226,15 @@ loadAssets()
     window.addEventListener('keydown', () => game?.unlockAudio());
     window.addEventListener('pointerdown', () => game?.unlockAudio());
     fitCanvas();
-    document.body.dataset.gameMode = game.mode;
+    syncMode(game);
+    status.hidden = true;
+    retry.hidden = true;
     document.body.dataset.ready = '1';
     requestAnimationFrame(frame);
+    registerServiceWorker();
   })
   .catch((err: unknown) => {
     console.error(err);
-    ctx.setTransform(currentScale, 0, 0, currentScale, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = '#0b0c18';
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#f0c75a';
-    ctx.font = '600 14px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('素材加载失败，请刷新重试', W / 2, H / 2 - 8);
-    ctx.fillStyle = '#c6cce8';
-    ctx.font = '500 10px sans-serif';
-    ctx.fillText(String(err), W / 2, H / 2 + 12);
+    status.textContent = '素材加载失败，请检查网络后重试';
+    retry.hidden = false;
   });
