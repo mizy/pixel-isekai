@@ -1,17 +1,13 @@
+import { drawActor } from './actors';
 // 游戏核心：状态机、玩家、NPC、魔物、任务、据点/夜潮、地牢、序章、终章、存档、对话、交易与渲染调度
 import {
-  drawActionFrame,
-  drawEntitySprite,
-  drawMonsterSprite,
-  heroActionImage,
-  heroFullbodyImage,
-  heroSpriteImage,
+  CAST_CELL, drawMonsterSprite,
   type Assets,
 } from './assets';
 import { ITEM_LIMITS, quoteAction, RESOURCE, SELL_PRICES, SOURCE, type Action, type Economy, type Inventory } from './economy';
 import { advanceQuest, getQuestView, type QuestState } from './sidequest';
 import { AudioEngine } from './audio';
-import { COLOR, DIR_ROW, DIR_VEC, H, TILE, W, WORLD } from './config';
+import { COLOR, DIR_VEC, H, TILE, W, WORLD } from './config';
 import { createDungeon, type DungeonData } from './dungeon';
 import type { Input } from './input';
 import { DEFAULT_OUTFIT_ID, OUTFIT_BY_ID, isOutfitId, type OutfitId } from './outfits';
@@ -205,6 +201,7 @@ interface SlashArcFx {
   t: number;
   maxT: number;
   kind: 'arc' | 'ring' | 'burst';
+  reverse: boolean;
 }
 
 interface PendingSkill {
@@ -493,9 +490,8 @@ export class Game {
     return isOutfitId(id) ? id : DEFAULT_OUTFIT_ID;
   }
 
-  /** 主角当前行走表：按 outfit 表切换（现代冲锋衣 hero-civil / 冒险装 hero） */
-  private heroSheet(): HTMLImageElement {
-    return heroSpriteImage(this.assets, this.currentOutfit());
+  private heroCell(): number {
+    return CAST_CELL[this.heroPortrait()];
   }
 
   /** 当前装备的武器定义（未持武器时返回 null） */
@@ -2569,7 +2565,7 @@ export class Game {
   // ---------- v1.6 战斗：自动锁定 / 3 段连击 / 3 技能槽 / 打击反馈 ----------
 
   private addHitstop(sec: number, stagger = 0): void {
-    this.hitstopT = Math.max(this.hitstopT, Math.min(0.11, sec + stagger));
+    this.hitstopT = Math.max(this.hitstopT, Math.min(0.05, (sec + stagger) * 0.48));
   }
 
   private addShake(mag: number, sec: number): void {
@@ -2595,9 +2591,9 @@ export class Game {
     color: string,
     accent: string,
     maxT: number,
-    kind: SlashArcFx['kind'] = 'arc'
+    kind: SlashArcFx['kind'] = 'arc', reverse=false
   ): void {
-    this.arcFx.push({ x, y, angle, radius, sweep, color, accent, t: maxT, maxT, kind });
+    this.arcFx.push({ x, y, angle, radius, sweep, color, accent, t: maxT, maxT, kind, reverse });
     if (this.arcFx.length > 18) this.arcFx.shift();
   }
 
@@ -3089,8 +3085,11 @@ export class Game {
     const boots = this.equipment.boots ? BOOTS_SPEED_BONUS : 0;
     let speed = (sprint ? 116 : 74) * (1 + boots + this.stepBonus()) * analog;
     if (p.attackT > 0) speed *= 0.55;
+    const x0 = p.x, y0 = p.y;
     this.activeCollision().moveWithCollision(p, mx * speed * dt, my * speed * dt, 5);
-    p.animT += dt * (sprint ? 1.45 : 1);
+    const distance = Math.hypot(p.x-x0, p.y-y0);
+    p.moving = distance > 0.001;
+    p.animT += distance / 26;
     p.dir = dirFromVec(mx, my);
   }
 
@@ -3284,10 +3283,6 @@ export class Game {
     p.comboT = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
     p.recoverT = 0;
     this.faceLock();
-    const aim = this.aimVec();
-    const angle = Math.atan2(aim.y, aim.x);
-    const radius = (stage === 2 ? 36 : 30) * base.reach * def.reach;
-    this.spawnSlashArc(p.x + aim.x * 8, p.y - 10 + aim.y * 6, angle, radius, base.sweep, def.color, def.accent, stage === 2 ? 0.3 : 0.2);
     this.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
   }
 
@@ -3397,7 +3392,7 @@ export class Game {
         continue;
       }
       n.moving = true;
-      n.animT += dt;
+      n.animT += moved / 18;
       n.dir = dirFromVec(vx, vy);
     }
   }
@@ -3719,6 +3714,8 @@ export class Game {
     const aim = this.aimVec();
     const fx = aim.x;
     const fy = aim.y;
+    this.spawnSlashArc(p.x + fx * 8, p.y - 10 + fy * 6, Math.atan2(fy,fx),
+      (stageIdx === 2 ? 36 : 30) * base.reach * def.reach, base.sweep, def.color, def.accent, stageIdx === 2 ? .3 : .2, 'arc', stageIdx===1);
     const baseDmg = this.swordDamage();
     const critChance = def.crit + (stageIdx === 2 ? 0.08 : 0);
     const isCrit = this.rng() < critChance;
@@ -6001,7 +5998,7 @@ export class Game {
       ...(this.hasAdventurerOutfit()
         ? [outfitId === 'civil'
             ? { name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
-            : { name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '灰橙拼色 · 可在装备页切换' }]
+            : { name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '青黑拼色 · 可在装备页切换' }]
         : []),
       { name: '月光草', icon: 7, count: this.items.herb, desc: `药园 · 炼药、双刃或卖${SELL_PRICES.herb}金` },
       { name: '史莱姆凝胶', icon: 8, count: this.items.gel, desc: `史莱姆 · 锻造、修锚或卖${SELL_PRICES.gel}金` },
@@ -6159,7 +6156,7 @@ export class Game {
         skillPoints: this.skillPoints,
         outfit: outfitId !== 'civil',
         outfitName: outfitDef.name,
-        fullbody: heroFullbodyImage(this.assets, outfitId),
+        actor: this.heroCell(),
       },
     };
   }
@@ -6216,8 +6213,8 @@ export class Game {
       return;
     }
     const shake = this.shakeOffset();
-    const camX = Math.round(this.cam.x + shake.x);
-    const camY = Math.round(this.cam.y + shake.y);
+    const camX = Math.round((this.cam.x + shake.x) * this.renderScale) / this.renderScale;
+    const camY = Math.round((this.cam.y + shake.y) * this.renderScale) / this.renderScale;
 
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
     this.world.drawStatic(ctx, camX, camY);
@@ -6310,8 +6307,8 @@ export class Game {
       return;
     }
     const shake = this.shakeOffset();
-    const camX = Math.round(this.cam.x + shake.x);
-    const camY = Math.round(this.cam.y + shake.y);
+    const camX = Math.round((this.cam.x + shake.x) * this.renderScale) / this.renderScale;
+    const camY = Math.round((this.cam.y + shake.y) * this.renderScale) / this.renderScale;
     ctx.drawImage(d.data.staticCanvas, camX, camY, W, H, 0, 0, W, H);
     ctx.fillStyle = 'rgba(4,6,18,0.34)';
     ctx.fillRect(0, 0, W, H);
@@ -6799,13 +6796,8 @@ export class Game {
       list.push({
         y: n.y,
         draw: () => {
-          drawEntitySprite(ctx, this.assets.sprites[n.sprite], n, {
-            time: this.time,
-            camX,
-            camY,
-            attackDuration: 0.36,
-            castDuration: 0.36,
-            hurtDuration: 0.24,
+          drawActor(ctx, CAST_CELL[n.portrait] ?? 12, n.x - camX, n.y - camY, {
+            dir:n.dir, time:this.time, phase:n.phase, stride:n.animT, moving:n.moving, flash:n.flashT>0,
           });
           this.renderNpcDecor(ctx, n, camX, camY);
         },
@@ -6917,7 +6909,7 @@ export class Game {
   private renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     for (const a of this.arcFx) {
       const prog = Math.max(0, Math.min(1, 1 - a.t / a.maxT));
-      const alpha = Math.max(0, Math.min(1, 0.25 + (1 - prog) * 1.1));
+      const alpha = 1 - prog * prog;
       const cx = a.x - camX;
       const cy = a.y - camY;
       ctx.globalAlpha = alpha;
@@ -6934,83 +6926,51 @@ export class Game {
         ctx.ellipse(cx, cy, Math.max(2, rr - 4), Math.max(2, (rr - 4) * 0.78), 0, 0, Math.PI * 2);
         ctx.stroke();
       } else {
-        const sweep = a.sweep;
-        const steps = Math.max(12, Math.round(sweep * 9));
-        const spin = a.angle - sweep / 2 + prog * sweep * 0.35;
-        for (let i = 0; i < steps; i++) {
-          const k = i / (steps - 1);
-          const ang = spin + k * sweep;
-          const bulge = 0.8 + 0.2 * Math.sin(k * Math.PI);
-          const rr = a.radius * bulge * (0.82 + 0.18 * prog);
-          const x = Math.round(cx + Math.cos(ang) * rr);
-          const y = Math.round(cy + Math.sin(ang) * rr * 0.8);
-          ctx.fillStyle = a.color;
-          ctx.fillRect(x - 2, y - 2, 5, 5);
-          ctx.fillStyle = a.accent;
-          ctx.fillRect(x - 1, y - 1, 3, 3);
-          const x2 = Math.round(cx + Math.cos(ang) * (rr - 7));
-          const y2 = Math.round(cy + Math.sin(ang) * (rr - 7) * 0.8);
-          ctx.fillStyle = a.color;
-          ctx.fillRect(x2, y2, 2, 2);
+        const arc = a.reverse ? -a.sweep : a.sweep;
+        const tip = 1 - (1-prog)**3;
+        const end = a.angle + arc * (tip-.5);
+        const length = arc * Math.min(.85, .32 + tip) * (1-prog*.65);
+        // 锥形拖尾，内侧剑锋和外侧亮边随挥动方向共同扫过目标。
+        for (let i=0; i<28; i++) {
+          const u=i/28;
+          const theta=end-length*(1-u), next=theta+length/28;
+          ctx.globalAlpha=alpha*u;
+          ctx.lineWidth=1+5*u;
+          ctx.strokeStyle=a.color;
+          ctx.beginPath();
+          ctx.ellipse(cx,cy,a.radius,a.radius*.8,0,theta,next,a.reverse);
+          ctx.stroke();
+          ctx.strokeStyle=a.accent;
+          ctx.lineWidth=1.6;
+          ctx.beginPath();
+          ctx.ellipse(cx,cy,a.radius+1,a.radius*.8+1,0,theta,next,a.reverse);
+          ctx.stroke();
         }
       }
       ctx.globalAlpha = 1;
     }
   }
 
-  /** v1.6：有动作表时按普攻段数/跳斩列绘制；否则回退 16 列行走表 */
   private drawHeroSprite(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     const p = this.player;
-    const jump = this.jump;
-    const actionCol = jump ? 3 : p.attackT > 0 ? p.attackStage : -1;
-    const sheet = actionCol >= 0 ? heroActionImage(this.assets, this.currentOutfit()) : null;
-    if (sheet) {
-      const sx = Math.round(p.x - camX);
-      const sy = Math.round(p.y - camY);
-      ctx.fillStyle = 'rgba(4,6,16,0.42)';
-      ctx.fillRect(sx - 6, sy - 2, 12, 3);
-      ctx.fillRect(sx - 4, sy + 1, 8, 1);
-      const jumpY = jump ? -Math.sin(Math.max(0, Math.min(1, 1 - jump.t / jump.total)) * Math.PI) * 18 : 0;
-      const dir: Dir = this.dash ? dirFromVec(this.dash.vx, this.dash.vy) : p.dir;
-      const dx = sx - 12;
-      const dy = Math.round(sy - 28 + jumpY);
-      if (p.flashT > 0) {
-        const prev = ctx.filter;
-        ctx.filter = 'brightness(2.6) saturate(0.4)';
-        drawActionFrame(ctx, sheet, actionCol, DIR_ROW[dir], dx, dy);
-        ctx.filter = prev;
-      } else {
-        drawActionFrame(ctx, sheet, actionCol, DIR_ROW[dir], dx, dy);
-      }
-      return;
+    const jump = this.jump ? 1 - this.jump.t / this.jump.total : undefined;
+    const windup = this.pendingSkill;
+    const cast = windup ? 1 - windup.t / Math.max(.001, windup.windup) : Math.min(1,p.castT * 4);
+    let attack = 0;
+    if (p.attackT > 0) {
+      // 蓄力段反向引剑，命中时穿过中线，随后减速收势。不同武器按真实判定时间采样。
+      const elapsed = p.attackElapsed;
+      const contact = p.attackHitAt;
+      if (elapsed < contact) attack = -Math.sin(Math.PI * elapsed / contact);
+      else attack = Math.sin(Math.PI * Math.sqrt(Math.min(1,(elapsed-contact)/(p.attackDur-contact))));
     }
-    drawEntitySprite(ctx, this.heroSheet(), this.playerDrawState(), {
-      time: this.time,
-      camX,
-      camY,
-      attackDuration: this.jump ? 0.2 : 0.36,
-      castDuration: 0.36,
-      hurtDuration: 0.26,
-      walkRate: 9,
+    drawActor(ctx,this.heroCell(),p.x-camX,p.y-camY,{
+      dir:this.dash ? dirFromVec(this.dash.vx,this.dash.vy) : p.dir,
+      time:this.time, phase:p.phase, stride:p.animT, moving:p.moving,
+      jump, dash:!!this.dash, attack, stage:p.attackStage, cast,
+      hurt:Math.min(1,p.hurtT*5), flash:p.flashT>0,
+      sword:(p.attackT>0 || this.jump || this.dash) ? this.weaponDef()?.color : undefined,
     });
-  }
-
-  private playerDrawState(): PlayerState {
-    const p = this.player;
-    if (!this.jump && !this.dash) return p;
-    const copy: PlayerState = { ...p };
-    if (this.jump) {
-      const prog = Math.max(0, Math.min(1, 1 - this.jump.t / this.jump.total));
-      copy.y = p.y - Math.sin(prog * Math.PI) * 18;
-      copy.attackT = Math.max(0.001, this.jump.t);
-      copy.attackStage = 2;
-    }
-    if (this.dash) {
-      copy.dir = dirFromVec(this.dash.vx, this.dash.vy);
-      copy.attackT = Math.max(0.001, this.dash.t * 0.5);
-      copy.attackStage = 0;
-    }
-    return copy;
   }
 
   /** 自动锁定目标：金色准星 + 高亮血条 + 名称 */
@@ -7107,8 +7067,19 @@ export class Game {
 
   private renderProjectiles(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     for (const pr of this.projectiles) {
-      const sx = Math.round(pr.x - camX);
-      const sy = Math.round(pr.y - camY);
+      const sx = pr.x - camX;
+      const sy = pr.y - camY;
+      const angle = Math.atan2(pr.vy,pr.vx);
+      ctx.save();
+      ctx.translate(sx,sy);
+      ctx.rotate(angle);
+      for (let i=1;i<=7;i++) {
+        ctx.globalAlpha=.8*(1-i/8);
+        ctx.fillStyle=pr.owner==='enemy'?'#b287ff':i>3?'#ff6e35':'#ffdb64';
+        const w=7-i*.7;
+        ctx.fillRect(-i*3, Math.sin(this.time*25-i)*i*.34-w/2, 4,w);
+      }
+      ctx.restore();
       if (pr.owner === 'enemy') {
         ctx.fillStyle = 'rgba(181,140,255,0.25)';
         ctx.fillRect(sx - 6, sy - 6, 12, 12);

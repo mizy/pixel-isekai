@@ -1,6 +1,7 @@
 // 第二组 UI：存档槽位、墨锚面板、终章通关画面、地牢 HUD（全部绘制在 480×270 逻辑画布上；正文 10–12px）
 import type { Assets } from './assets';
-import { drawIcon, drawSpriteFrame } from './assets';
+import { drawActor } from './actors';
+import { drawIcon } from './assets';
 import { COLOR, FONT_STACK, H, W } from './config';
 import {
   ANCHOR_UI,
@@ -312,9 +313,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
   ctx.stroke();
   ctx.fillStyle = '#fff6d0';
   ctx.fillRect(Math.round(tx + 7 + (ex - tx - 7) * strokeP) - 1, Math.round(fy + fh - 96 + (ey - (fy + fh - 96)) * strokeP) - 1, 4, 4);
-  // 蓝斗篷小人（主角，高清源帧）
-  const frame = Math.floor(time * 1.5) % 2;
-  drawSpriteFrame(ctx, a.sprites.hero, 4 + frame, 0, fx + 24, fy + fh - 34, 24, 32);
+  drawActor(ctx,1,fx+36,fy+fh-6,{dir:'down',time,phase:0,stride:0,moving:false});
   // 未加载的右缘（第一页的边界）
   for (let y = 0; y < fh; y += 8) {
     const c = (Math.floor(y / 8) % 2) === 0;

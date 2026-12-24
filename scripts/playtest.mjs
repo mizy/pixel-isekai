@@ -41,7 +41,7 @@ page.on('console', (m) => {
 });
 page.on('pageerror', (e) => pageErrors.push(String(e)));
 
-const report = { base: BASE, version: 'v1.7.1', steps: [], checks: [], consoleErrors, pageErrors };
+const report = { base: BASE, version: 'v1.8.0', steps: [], checks: [], consoleErrors, pageErrors };
 let shotNo = 0;
 const shot = async (name) => {
   shotNo++;
@@ -88,9 +88,7 @@ const state = async () =>
       attackStage: g.player.attackStage,
       comboNext: g.player.comboNext,
       starlightT: Number((g.player.starlightT ?? 0).toFixed(2)),
-      heroActionsLoaded: !!g.assets.heroActions,
-      heroCivilActionsLoaded: !!g.assets.heroCivilActions,
-      heroSheet: g.assets.heroCivil && g.heroSheet() === g.assets.heroCivil ? 'civil' : 'hero',
+      heroSheet: g.heroCell() === 0 ? 'civil' : 'hero',
       heroPortrait: g.heroPortrait(),
       quest: { ...g.quest },
       items: { ...g.items },
@@ -151,7 +149,7 @@ const state = async () =>
             window: !!g.assets.modern.window,
           }
         : null,
-      heroCivilLoaded: !!g.assets.heroCivil,
+      heroCivilLoaded: !!g.assets.cast,
       cutsceneFlash: g.cutsceneFlash,
       inv: inv
         ? {
@@ -328,12 +326,11 @@ try {
   check('title menu (no save): 新游戏 / 存档管理', JSON.stringify(s.title.items.map((i) => i.label)) === JSON.stringify(['新游戏', '存档管理']), s.title.items);
   check('modern key art loaded 1920x1080 + crops', !!s.modern && s.modern.keyart && s.modern.keyart[0] === 1920 && s.modern.keyart[1] === 1080 && s.modern.phone && s.modern.canvas && s.modern.window, s.modern);
   check('hero-civil sprite + HD portrait loaded', s.heroCivilLoaded && s.heroSheet === 'civil' && s.heroPortrait === 16, { heroCivilLoaded: s.heroCivilLoaded, heroSheet: s.heroSheet, portrait: s.heroPortrait });
-  const actionAssets = await page.evaluate(() => {
-    const a = window.__pixelIsekai.assets;
-    const dim = (img) => (img ? [img.naturalWidth, img.naturalHeight] : null);
-    return { hero: dim(a.heroActions), civil: dim(a.heroCivilActions) };
+  const cast = await page.evaluate(() => {
+    const {game, assets} = window.__pixelIsekai;
+    return [assets.cast.naturalWidth,assets.cast.naturalHeight,new Set(game.npcs.map(n => n.portrait)).size];
   });
-  check('v1.6 Doubao action sheets loaded (4×4, 288×384)', actionAssets.hero && actionAssets.hero[0] === 288 && actionAssets.hero[1] === 384 && actionAssets.civil && actionAssets.civil[0] === 288 && actionAssets.civil[1] === 384, actionAssets);
+  check('4x4 portrait atlas and 14 distinct NPC identities', cast[0] >= 1024 && cast[0] === cast[1] && cast[2] === 14, cast);
   await step('title');
 
   await logicalClick(240, 124);
@@ -604,7 +601,7 @@ try {
   const comboInfo = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     const m = g.monsters[0];
-    return { hp: m.hp, hits: g.comboHits, stage: g.player.attackStage, next: g.player.comboNext, floaters: g.floaters.map((f) => f.text), actions: !!g.assets.heroActions, critFloater: g.floaters.some((f) => !!f.crit) };
+    return { hp: m.hp, hits: g.comboHits, stage: g.player.attackStage, next: g.player.comboNext, floaters: g.floaters.map((f) => f.text), actions: g.player.attackDur > g.player.attackHitAt, critFloater: g.floaters.some((f) => !!f.crit) };
   });
   check('v1.6 3-hit combo: 3 hits with stages, damage, action frames', comboInfo.hits >= 3 && comboInfo.hp < dummyHp0 - 20 && comboInfo.actions === true, { dummyHp0, ...comboInfo });
   await shot('v17-combo-3hit');
@@ -1268,7 +1265,7 @@ try {
   const loadV1 = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     const ok = g.debugLoadSlot(2);
-    return { ok, mode: g.mode, stage: g.quest.stage, eq: { ...g.equipment }, flags: { ...g.flags }, coin: g.items.coin, maxHp: g.player.maxHp, swordDmg: g.swordDamage(), sheet: g.assets.heroCivil && g.heroSheet() === g.assets.heroCivil ? 'civil' : 'hero', slot: g.activeSlot };
+    return { ok, mode: g.mode, stage: g.quest.stage, eq: { ...g.equipment }, flags: { ...g.flags }, coin: g.items.coin, maxHp: g.player.maxHp, swordDmg: g.swordDamage(), sheet: g.heroCell() === 0 ? 'civil' : 'hero', slot: g.activeSlot };
   });
   check('loaded v1 save runs in v2 without re-buying gear', loadV1.ok && loadV1.mode === 'play' && loadV1.stage === 6 && loadV1.eq.sword && loadV1.eq.cloak && loadV1.eq.amulet && loadV1.eq.boots && loadV1.flags.swordBought && loadV1.flags.outfitBought && loadV1.flags.fireLearned && loadV1.coin === 45 && loadV1.sheet === 'hero' && loadV1.swordDmg >= 7, loadV1);
   await sleep(300);
@@ -1501,7 +1498,7 @@ try {
       sword: g.equipment.sword,
       cloak: g.equipment.cloak,
       fire: g.flags.fireLearned,
-      sheet: g.assets.heroCivil && g.heroSheet() === g.assets.heroCivil ? 'civil' : 'hero',
+      sheet: g.heroCell() === 0 ? 'civil' : 'hero',
       prologueMode: g.prologueMode,
       prologueSeen: g.prologueSeen,
       dataset: document.body.dataset.gameMode,

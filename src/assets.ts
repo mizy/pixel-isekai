@@ -1,6 +1,5 @@
 import { ACTION_FRAMES, DIR_ROW, PORTRAIT_HD_SIZE, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from './config';
-import { OUTFIT_BY_ID, type OutfitId } from './outfits';
-import type { AnimState, Monster, SpriteName } from './types';
+import type { AnimState, Monster } from './types';
 
 export interface EnvSprite {
   img: HTMLImageElement;
@@ -25,25 +24,11 @@ export interface EnvAssets {
   hdScale: number;
 }
 
-/** 对话头像索引 → 高清头像角色 id（旧 40×40 表保留 3/7/11–15 等场景头像） */
-export const PORTRAIT_ID_BY_INDEX: Record<number, string> = {
-  0: 'hero',
-  1: 'geln',
-  2: 'roland',
-  4: 'luna',
-  5: 'rosa',
-  6: 'aila',
-  8: 'mira',
-  9: 'balo',
-  10: 'lily',
-  // 非角色说话者（旧卷轴 / 世界边缘）：程序化高清像素徽记（512×512），不让对话回退 40×40 小表
-  12: 'scene-12',
-  13: 'scene-13',
-  // 16 = 主角现代装（冲锋衣）头像：买下冒险装前，主角对话/记录的说话者头像都用它
-  16: 'hero-civil',
+export const CAST_CELL: Record<number, number> = {
+  16:0, 0:1, 8:2, 2:3, 1:4, 4:5, 5:6, 6:7, 9:8, 10:9, 17:10, 18:11, 19:12, 20:13, 21:14, 22:15,
 };
-export const PORTRAIT_HD_IDS = ['hero', 'mira', 'balo', 'lily', 'luna', 'rosa', 'aila', 'roland', 'geln', 'hero-civil'] as const;
-export const PORTRAIT_HD_SCENE_IDS = ['scene-12', 'scene-13'] as const;
+const PORTRAIT_ID_BY_INDEX: Record<number, string> = {12:'scene-12',13:'scene-13'};
+const PORTRAIT_HD_SCENE_IDS = ['scene-12','scene-13'] as const;
 
 /** 第一幕 · 现代《没画完的稿》高清美术（public/assets/ai/modern/，豆包 Seedream 5.0 Flash 生成） */
 export interface ModernAssets {
@@ -56,89 +41,20 @@ export interface ModernAssets {
 }
 
 export interface Assets {
-  sprites: Record<SpriteName, HTMLImageElement>;
+  sprites: Record<'slime' | 'goblin', HTMLImageElement>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
   portraits: HTMLImageElement;
   /** 高清对话头像 512×512（按角色 id） */
   portraitsHd: Record<string, HTMLImageElement>;
-  /** 主角高清全身立绘（冒险装；属性/角色页；缺失时隐藏） */
-  heroFullbody: HTMLImageElement | null;
-  /** 主角现代装高清行走表（hero-civil.png，72×96/帧，1152×384）；缺失时回退冒险装表 */
-  heroCivil: HTMLImageElement | null;
-  /** 主角现代装全身立绘（可选）；缺失时回退 hero-fullbody */
-  heroCivilFullbody: HTMLImageElement | null;
-  /** v1.6：主角动作表（4×4，行=down/up/left/right，列=普攻1/2/3/跳斩；72×96/帧，288×384） */
-  heroActions: HTMLImageElement | null;
-  heroCivilActions: HTMLImageElement | null;
+  cast: HTMLImageElement | null;
   /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
   modern: ModernAssets | null;
   tileset: HTMLImageElement;
   /** AI 环境美术；缺省时世界/标题回退程序化绘制 */
   env: EnvAssets | null;
 }
-
-/** 主角当前时装对应的行走表（outfits.ts 统一映射）：现代冲锋衣 hero-civil.png，其余 hero.png */
-export function heroSpriteImage(a: Assets, outfit: OutfitId): HTMLImageElement {
-  const def = OUTFIT_BY_ID[outfit] ?? OUTFIT_BY_ID.civil;
-  if (def.sheet === 'hero-civil' && a.heroCivil) return a.heroCivil;
-  return a.sprites.hero;
-}
-
-/** 主角当前时装对应的角色页全身立绘（缺失时回退另一套） */
-export function heroFullbodyImage(a: Assets, outfit: OutfitId): HTMLImageElement | null {
-  const def = OUTFIT_BY_ID[outfit] ?? OUTFIT_BY_ID.civil;
-  if (def.fullbody === 'hero-civil') return a.heroCivilFullbody ?? a.heroFullbody;
-  return a.heroFullbody ?? a.heroCivilFullbody;
-}
-
-/** 主角当前时装对应的动作表（v1.6；缺失时返回 null，由调用方回退 16 列行走表） */
-export function heroActionImage(a: Assets, outfit: OutfitId): HTMLImageElement | null {
-  const def = OUTFIT_BY_ID[outfit] ?? OUTFIT_BY_ID.civil;
-  if (def.sheet === 'hero-civil') return a.heroCivilActions ?? a.heroActions;
-  return a.heroActions ?? a.heroCivilActions;
-}
-
-/** 绘制动作表的一帧（4 列 × 4 行，逻辑 24×32） */
-export function drawActionFrame(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  col: number,
-  row: number,
-  dx: number,
-  dy: number
-): void {
-  const srcW = Math.max(1, Math.floor(img.naturalWidth / 4));
-  const srcH = Math.max(1, Math.floor(img.naturalHeight / 4));
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(img, (col % 4) * srcW, (row % 4) * srcH, srcW, srcH, dx, dy, SPRITE_W, SPRITE_H);
-}
-
-const SPRITE_NAMES: SpriteName[] = [
-  'hero', 'villager', 'guard', 'merchant', 'mage', 'innkeeper', 'awakened',
-  'mira', 'balo', 'lily', 'slime', 'goblin',
-];
-
-/**
- * 每个角色按优先级尝试加载：优先 AI 成品（public/assets/ai/sprites/*，豆包生成、
- * scripts/ai-art/build.mjs 切片输出），缺失时回退到程序化原图，保证 pnpm assets
- * 重画程序化素材不会冲掉 AI 美术。独立商人（mira/balo/lily）缺失时回退 merchant。
- */
-const SPRITE_CANDIDATES: Record<SpriteName, string[]> = {
-  hero: ['ai/sprites/hero.png', 'sprites/hero.png'],
-  villager: ['ai/sprites/villager.png', 'sprites/villager.png'],
-  guard: ['ai/sprites/guard.png', 'sprites/guard.png'],
-  merchant: ['sprites/merchant.png'],
-  mage: ['ai/sprites/mage.png', 'sprites/mage.png'],
-  innkeeper: ['ai/sprites/innkeeper.png', 'sprites/innkeeper.png'],
-  awakened: ['ai/sprites/awakened.png', 'sprites/awakened.png'],
-  mira: ['ai/sprites/mira.png', 'sprites/merchant.png'],
-  balo: ['ai/sprites/balo.png', 'sprites/merchant.png'],
-  lily: ['ai/sprites/lily.png', 'sprites/merchant.png'],
-  slime: ['sprites/slime.png'],
-  goblin: ['sprites/goblin.png'],
-};
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -237,9 +153,7 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
 
 export async function loadAssets(): Promise<Assets> {
   const base = `${import.meta.env.BASE_URL}assets/`;
-  // 现代装全身立绘暂未产出（public 里没有这张图；请求它会让浏览器吃 404 并打断加载网络），恒为 null → 回退 hero-fullbody
-  const heroCivilFullbody: HTMLImageElement | null = null;
-  const [panel, icons, portraits, tileset, env, heroFullbody, heroCivil, heroActions, heroCivilActions, modernKeyart, modernPhone, modernCanvas, modernWindow, ...rest] = await Promise.all([
+  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, ...hdImgs] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -248,26 +162,18 @@ export async function loadAssets(): Promise<Assets> {
     loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
     loadEnvAssets(base),
-    loadOptional(`${base}ai/hero-fullbody.png`),
-    loadOptional(`${base}ai/sprites/hero-civil.png`),
-    loadOptional(`${base}ai/sprites/hero-actions.png`),
-    loadOptional(`${base}ai/sprites/hero-civil-actions.png`),
+    loadOptional(`${base}web/cast.webp`),
     loadOptional(`${base}web/keyart.webp`),
     loadOptional(`${base}web/phone.webp`),
     loadOptional(`${base}web/canvas.webp`),
     loadOptional(`${base}web/window.webp`),
-    ...SPRITE_NAMES.map((n) => loadFirst(SPRITE_CANDIDATES[n].map((p) => `${base}${p}`))),
-    ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
+    loadImage(`${base}sprites/slime.png`),
+    loadImage(`${base}sprites/goblin.png`),
     ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
-  const spriteImgs = rest.slice(0, SPRITE_NAMES.length);
-  const hdImgs = rest.slice(SPRITE_NAMES.length);
-  const sprites = {} as Record<SpriteName, HTMLImageElement>;
-  SPRITE_NAMES.forEach((n, i) => {
-    sprites[n] = spriteImgs[i]!;
-  });
+  const sprites = {slime, goblin};
   const portraitsHd: Record<string, HTMLImageElement> = {};
-  [...PORTRAIT_HD_IDS, ...PORTRAIT_HD_SCENE_IDS].forEach((id, i) => {
+  PORTRAIT_HD_SCENE_IDS.forEach((id, i) => {
     const img = hdImgs[i];
     if (img) portraitsHd[id] = img;
   });
@@ -280,11 +186,7 @@ export async function loadAssets(): Promise<Assets> {
     icons,
     portraits,
     portraitsHd,
-    heroFullbody,
-    heroCivil,
-    heroCivilFullbody,
-    heroActions,
-    heroCivilActions,
+    cast,
     modern,
     tileset,
     env,
@@ -359,8 +261,8 @@ export function drawEntitySprite(
   e: AnimState,
   opts: SpriteDrawOpts
 ): void {
-  const sx = Math.round(e.x - opts.camX);
-  const sy = Math.round(e.y - opts.camY);
+  const sx = e.x - opts.camX;
+  const sy = e.y - opts.camY;
   if (sx < -32 || sy < -48 || sx > 480 + 32 || sy > 270 + 48) return;
   if (opts.shadow !== false) {
     ctx.fillStyle = 'rgba(4,6,16,0.42)';
@@ -370,7 +272,10 @@ export function drawEntitySprite(
   const col = entityFrameCol(e, opts.time, opts);
   const row = DIR_ROW[e.dir];
   const dx = sx - SPRITE_W / 2;
-  const dy = sy - SPRITE_FEET_Y;
+  const step = e.animT * (opts.walkRate ?? 9) * Math.PI / 2;
+  const rise = e.attackT > 0 ? 3 * Math.sin(Math.PI * e.attackT / (opts.attackDuration ?? .4))
+    : e.moving ? Math.abs(Math.sin(step)) * 1.8 : Math.sin(opts.time*3 + e.phase)*.45;
+  const dy = sy - SPRITE_FEET_Y - rise;
   if (e.flashT > 0) {
     const prev = ctx.filter;
     ctx.filter = 'brightness(2.6) saturate(0.4)';
@@ -395,7 +300,7 @@ export interface MonsterDrawOpts {
  */
 export function drawMonsterSprite(
   ctx: CanvasRenderingContext2D,
-  sprites: Record<SpriteName, HTMLImageElement>,
+  sprites: Record<'slime' | 'goblin', HTMLImageElement>,
   m: Monster,
   opts: MonsterDrawOpts
 ): void {
@@ -496,7 +401,7 @@ function drawEraser(ctx: CanvasRenderingContext2D, m: Monster, sx: number, sy: n
 /** 哥布林王：哥布林精灵 2× 放大 + 猩红披风 + 金冠（运行时程序化绘制） */
 function drawGoblinKing(
   ctx: CanvasRenderingContext2D,
-  sprites: Record<SpriteName, HTMLImageElement>,
+  sprites: Record<'slime' | 'goblin', HTMLImageElement>,
   m: Monster,
   sx: number,
   sy: number,

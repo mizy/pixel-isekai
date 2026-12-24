@@ -1,7 +1,8 @@
+import {drawActor} from './actors';
 // 统一的像素 UI 层：全部绘制在 480×270 逻辑画布上，随画布整数放大。
 import { SELL_PRICES, POTION_PRICE } from './economy';
 import type { Assets } from './assets';
-import { drawEntitySprite, drawHdPortrait, drawIcon, drawPortrait, drawSpriteFrame, portraitHdImage } from './assets';
+import { CAST_CELL, drawHdPortrait, drawIcon, drawPortrait, drawSpriteFrame, portraitHdImage } from './assets';
 import { COLOR, FONT_STACK, H, TITLE, VERSION, W } from './config';
 import type { DialogueState, Toast } from './types';
 
@@ -134,7 +135,7 @@ export interface InventoryView {
     ink: number;
     captured: number;
     skillPoints: number;
-    fullbody: HTMLImageElement | null;
+    actor: number;
     /** true = 已换上旧冒险装；false = 还穿着现代冲锋衣（兼容旧字段） */
     outfit?: boolean;
     /** v1.6：当前时装显示名 */
@@ -836,6 +837,15 @@ export function drawToasts(ctx: CanvasRenderingContext2D, toasts: Toast[], comba
 }
 
 // ---------- 对话框（80×80 高清头像 + 12px 正文） ----------
+function drawCastPortrait(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cell: number, x: number, y: number, size: number): void {
+  const w = img.naturalWidth / 4, h = img.naturalHeight / 4;
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, (cell % 4) * w + 2, Math.floor(cell / 4) * h + 2, w - 4, h - 4, x, y, size, size);
+  ctx.restore();
+}
+
 export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: DialogueState, time: number, touch = false): void {
   const line = dlg.lines[dlg.index];
   if (!line) return;
@@ -844,7 +854,7 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   const w = 464;
   const h = 90;
   drawPanel(ctx, a.panel, x, y, w, h);
-  // 高清头像框 80×80：来自 public/assets/ai/portraits-hd/<id>.png（512×512 透明源图）
+  // 角色走统一图集，场景头像仍取原独立资源。
   const ax = x + 8;
   const ay = y + 8;
   drawInnerBox(ctx, ax - 3, ay - 3, 86, 86, 0.88);
@@ -856,12 +866,16 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   ctx.fillStyle = glow;
   ctx.fillRect(ax, ay, 80, 80);
   const hd = portraitHdImage(a, line.portrait);
-  if (hd) {
+  const cell = CAST_CELL[line.portrait];
+  if (a.cast && cell !== undefined) {
+    drawCastPortrait(ctx, a.cast, cell, ax, ay, 80);
+  } else if (hd) {
     drawHdPortrait(ctx, hd, ax, ay, 80);
   } else {
-    // 场景特殊头像（旧卷轴 / 行商等非主要角色）使用旧表图标，放大为像素图标（仅非人像）
+    // 图集不可用时沿用同一角色的像素造型。
     ctx.imageSmoothingEnabled = false;
-    drawPortrait(ctx, a.portraits, line.portrait, ax + 12, ay + 12, 56);
+    if (cell !== undefined) drawActor(ctx,cell,ax+40,ay+75,{dir:'down',time,phase:0,stride:0,moving:false},2.25);
+    else drawPortrait(ctx, a.portraits, line.portrait % 16, ax + 12, ay + 12, 56);
   }
   ctx.strokeStyle = COLOR.gold;
   ctx.lineWidth = 1.5;
@@ -1014,14 +1028,7 @@ export function drawTitleScreen(ctx: CanvasRenderingContext2D, a: Assets, time: 
       ctx.fillRect(W - 12, y + 9, 4, 2);
     }
   }
-  // 主角（待机动画，2 倍逻辑像素；AI 高清源帧 72×96）
-  {
-    const frame = Math.floor(time * 1.5) % 2;
-    ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = 'rgba(4,6,16,0.5)';
-    ctx.fillRect(6, 235, 40, 5);
-    drawSpriteFrame(ctx, a.sprites.hero, 4 + frame, 0, 8, 170, 48, 64);
-  }
+  drawActor(ctx,1,31,232,{dir:'down',time,phase:0,stride:0,moving:false},2);
   // 史莱姆（弹跳，2 倍）——右下前景，避开右侧未加载边缘
   {
     const frame = Math.floor(time * 3) % 4;
@@ -1336,11 +1343,11 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
       drawText(ctx, st.value, sx, sy + 16, 12, COLOR.text, 'left', 700, false);
     });
   } else {
-    // 角色页：高清全身立绘 + 属性 / 装备槽摘要
+    // 角色页同时展示当前服装的肖像和地图动作。
     const bx = px + 14;
     const by = 56;
     const bw = 142;
-    const bh = 188;
+    const bh = 180;
     drawInnerBox(ctx, bx, by, bw, bh, 0.66);
     // 未完成稿底纹（铅笔格 / 青色故障点，不盖人物）
     ctx.strokeStyle = 'rgba(160,178,235,0.12)';
@@ -1357,23 +1364,15 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
     ctx.fillStyle = 'rgba(255,122,217,0.4)';
     ctx.fillRect(bx + bw - 8, by + bh - 6, 3, 3);
     const hero = view.hero;
-    const fb = hero?.fullbody ?? null;
-    if (fb) {
-      const nw = fb.naturalWidth || fb.width;
-      const nh = fb.naturalHeight || fb.height;
-      const scale = Math.min((bw - 10) / nw, (bh - 10) / nh);
-      const dw = nw * scale;
-      const dh = nh * scale;
-      const dx = bx + (bw - dw) / 2;
-      const dy = by + (bh - dh) / 2;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(fb, 0, 0, nw, nh, dx, dy, dw, dh);
-      ctx.imageSmoothingEnabled = false;
-    } else {
-      drawText(ctx, '立绘加载中', bx + bw / 2, by + bh / 2, 11, COLOR.textDim, 'center', 500);
+    const cell = hero?.actor ?? 0;
+    if (a.cast) {
+      drawCastPortrait(ctx, a.cast, cell, bx + 6, by + 6, bw - 12);
+      ctx.strokeStyle = COLOR.gold;
+      ctx.strokeRect(bx + 6, by + 6, bw - 12, bw - 12);
     }
-    drawText(ctx, `主角 · ${hero?.outfitName ?? (hero?.outfit === false ? '现代冲锋衣' : '旧冒险装')}`, bx + bw / 2, by + bh + 3, 10, COLOR.gold, 'center', 700, false);
+    drawActor(ctx, cell, bx + (a.cast ? 22 : bw / 2), by + bh - (a.cast ? 5 : 25),
+      { dir: 'down', time, phase: 0, stride: 0, moving: false }, a.cast ? 1.2 : 4.2);
+    drawText(ctx, hero?.outfitName ?? '现代冲锋衣', bx + (a.cast ? 87 : bw / 2), by + bh - 24, 11, COLOR.gold, 'center', 700, false);
 
     const rx = 194;
     const rw = 238;
@@ -1623,9 +1622,6 @@ export function drawFade(ctx: CanvasRenderingContext2D, alpha: number, color = '
   ctx.fillRect(0, 0, W, H);
   ctx.globalAlpha = 1;
 }
-
-// 供 Game 使用：标题界面里的主角也复用精灵绘制（保留导入以免 tree-shake 报警）
-void drawEntitySprite;
 
 export const FORGE_UI = { x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const;
 export interface ForgeView {

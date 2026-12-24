@@ -594,14 +594,14 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     { id: 'geln', name: '铁匠·格伦', sprite: 'villager', portrait: 1, tx: 174.5, tz: 152.4, wander: false, range: 0, speed: 0 },
     { id: 'rosa', name: '老板娘·罗莎', sprite: 'innkeeper', portrait: 5, tx: 175.8, tz: 179.6, wander: false, range: 0, speed: 0 },
     { id: 'luna', name: '学徒法师·露娜', sprite: 'mage', portrait: 4, tx: 151, tz: 179.2, wander: false, range: 0, speed: 0 },
-    { id: 'vera', name: '草药师·薇拉', sprite: 'villager', portrait: 1, tx: 151.8, tz: 190.2, wander: false, range: 0, speed: 0 },
+    { id: 'vera', name: '草药师·薇拉', sprite: 'villager', portrait: 17, tx: 151.8, tz: 190.2, wander: false, range: 0, speed: 0 },
     { id: 'aila', name: '觉醒者·艾拉', sprite: 'awakened', portrait: 6, tx: 74, tz: 71.7, wander: false, range: 0, speed: 0 },
-    { id: 'ranger', name: '巡林客·芬', sprite: 'guard', portrait: 2, tx: 272, tz: 197, wander: false, range: 0, speed: 0 },
-    { id: 'tom', name: '镇民·托姆', sprite: 'villager', portrait: 1, tx: 166, tz: 160.5, wander: true, range: 52, speed: 18 },
+    { id: 'ranger', name: '巡林客·芬', sprite: 'guard', portrait: 18, tx: 272, tz: 197, wander: false, range: 0, speed: 0 },
+    { id: 'tom', name: '镇民·托姆', sprite: 'villager', portrait: 19, tx: 166, tz: 160.5, wander: true, range: 52, speed: 18 },
     { id: 'lily', name: '杂货商·莉莉', sprite: 'lily', portrait: 10, tx: 163.5, tz: 164.5, wander: true, range: 44, speed: 17 },
-    { id: 'pip', name: '酒客·老皮', sprite: 'innkeeper', portrait: 5, tx: 170.8, tz: 181, wander: true, range: 40, speed: 16 },
-    { id: 'nico', name: '采药少女·妮可', sprite: 'villager', portrait: 1, tx: 147.5, tz: 192.5, wander: true, range: 28, speed: 16 },
-    { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 2, tx: 159.5, tz: 131, wander: true, range: 46, speed: 19 },
+    { id: 'pip', name: '酒客·老皮', sprite: 'innkeeper', portrait: 20, tx: 170.8, tz: 181, wander: true, range: 40, speed: 16 },
+    { id: 'nico', name: '采药少女·妮可', sprite: 'villager', portrait: 21, tx: 147.5, tz: 192.5, wander: true, range: 28, speed: 16 },
+    { id: 'bain', name: '守卫·贝恩', sprite: 'guard', portrait: 22, tx: 159.5, tz: 131, wander: true, range: 46, speed: 19 },
   ];
 
   const monsterSpawns: MonsterSpawn[] = [
@@ -793,8 +793,8 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   }
   const scenery: World['scenery'] = (ctx, camX, camY, sun, actors) => {
     const visible = new Set<DrawJob>();
-    for (let z = Math.floor(camY / CHUNK_PX); z <= Math.floor((camY + H - 1) / CHUNK_PX); z++) {
-      for (let x = Math.floor(camX / CHUNK_PX); x <= Math.floor((camX + W - 1) / CHUNK_PX); x++) {
+    for (let z = Math.floor(camY / CHUNK_PX); z <= Math.ceil((camY + H) / CHUNK_PX) - 1; z++) {
+      for (let x = Math.floor(camX / CHUNK_PX); x <= Math.ceil((camX + W) / CHUNK_PX) - 1; x++) {
         for (const j of buckets.get(z * WORLD_CHUNKS + x) ?? []) {
           if (j.x1 + 28 >= camX && j.x0 - 28 < camX + W && j.y1 + 20 >= camY && j.y0 < camY + H) visible.add(j);
         }
@@ -1028,9 +1028,9 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
 
   const drawStatic = (ctx: CanvasRenderingContext2D, camX: number, camY: number): void => {
     const cx0 = Math.max(0, Math.floor(camX / CHUNK_PX));
-    const cx1 = Math.min(WORLD_CHUNKS - 1, Math.floor((camX + W - 1) / CHUNK_PX));
+    const cx1 = Math.min(WORLD_CHUNKS - 1, Math.ceil((camX + W) / CHUNK_PX) - 1);
     const cz0 = Math.max(0, Math.floor(camY / CHUNK_PX));
-    const cz1 = Math.min(WORLD_CHUNKS - 1, Math.floor((camY + H - 1) / CHUNK_PX));
+    const cz1 = Math.min(WORLD_CHUNKS - 1, Math.ceil((camY + H) / CHUNK_PX) - 1);
     // 非整数 DPR 缩放时，独立 drawImage 的亚像素边缘会透出底色。
     // 先算相邻块共享的物理像素边界，再以整数矩形拼接。
     const transform = ctx.getTransform();

@@ -174,12 +174,14 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
   const updateSkill = (id: 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
     const el = skillEls[id];
     if (!el) return;
-    el.label.textContent = st.locked ? '未解锁' : st.label;
+    const label = st.locked ? '未解锁' : st.label;
+    if (el.label.textContent !== label) el.label.textContent = label;
     el.btn.classList.toggle('locked', st.locked);
     el.btn.classList.toggle('ready', st.ready);
     const cooling = !st.locked && st.cd > 0.05;
     el.btn.classList.toggle('cooling', cooling);
-    el.cd.textContent = st.locked ? '锁' : cooling ? (st.cd >= 1 ? String(Math.ceil(st.cd)) : st.cd.toFixed(1)) : '';
+    const text = st.locked ? '锁' : cooling ? (st.cd >= 1 ? String(Math.ceil(st.cd)) : st.cd.toFixed(1)) : '';
+    if (el.cd.textContent !== text) el.cd.textContent = text;
     if (st.icon >= 0) {
       el.ico.style.display = 'block';
       el.ico.style.backgroundPosition = `-${(st.icon % 8) * 24}px -${Math.floor(st.icon / 8) * 24}px`;

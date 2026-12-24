@@ -9,12 +9,8 @@ export interface OutfitDef {
   name: string;
   /** 装备页/角色页显示名 */
   title: string;
-  /** 行走表：hero-civil 或 hero（assets.heroCivil / assets.sprites.hero） */
-  sheet: 'hero' | 'hero-civil';
   /** 对话头像索引：16 = hero-civil 高清头像，0 = hero */
   portrait: number;
-  /** 角色页立绘：heroFullbody 或 heroCivilFullbody */
-  fullbody: 'hero' | 'hero-civil';
   /** 生命上限加成（旧冒险装 +10） */
   hpBonus: number;
   desc: string;
@@ -26,21 +22,17 @@ export const OUTFITS: OutfitDef[] = [
   {
     id: 'civil',
     name: '现代冲锋衣',
-    title: '灰橙冲锋衣',
-    sheet: 'hero-civil',
+    title: '青黑冲锋衣',
     portrait: 16,
-    fullbody: 'hero-civil',
     hpBonus: 0,
-    desc: '灰橙拼色冲锋衣 + 深色卫衣 + 牛仔裤 + 运动鞋',
+    desc: '青黑拼色冲锋衣 + 深色卫衣 + 牛仔裤 + 运动鞋',
     available: true,
   },
   {
     id: 'adventurer',
     name: '旧冒险装',
     title: '蓝斗篷旧冒险装',
-    sheet: 'hero',
     portrait: 0,
-    fullbody: 'hero',
     hpBonus: 10,
     desc: '蓝斗篷青镶边 + 束腰衣 + 棕靴 · 生命上限 +10',
     available: true,
@@ -49,9 +41,7 @@ export const OUTFITS: OutfitDef[] = [
     id: 'starlight',
     name: '星辉旅装',
     title: '星辉旅装（预留）',
-    sheet: 'hero',
     portrait: 0,
-    fullbody: 'hero',
     hpBonus: 0,
     desc: '后续时装扩展位（暂未实装）',
     available: false,

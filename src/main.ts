@@ -197,7 +197,7 @@ function frame(now: number): void {
     updateJournal(game);
     lastJournal = now;
   }
-  if (touchControls && game.mode !== 'title') touchControls.update(game.touchHudState());
+  if (touchControls && game.mode === 'play') touchControls.update(game.touchHudState());
   game.render();
   requestAnimationFrame(frame);
 }

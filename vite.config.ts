@@ -28,7 +28,9 @@ function serviceWorkerPlugin(): Plugin {
       );
       // 原始 PNG 留作美术源文件，离线包仅缓存用到的 WebP。
       const publicFiles = walkPublic(resolve(projectRoot, "public")).filter(
-        file => !/^assets\/ai\/(modern\/(keyart|phone|canvas|window)|env\/title)\.png$/.test(file),
+        file => !file.startsWith('assets/ai/sprites/') &&
+          !/^assets\/ai\/(portraits-hd\/(?!scene-)|hero-fullbody)/.test(file) &&
+          !/^assets\/ai\/(modern\/(keyart|phone|canvas|window)|env\/title)\.png$/.test(file),
       );
       const precache = Array.from(
         new Set([
