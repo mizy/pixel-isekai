@@ -1,5 +1,5 @@
 // 剑与魔法异世界 · 王都边境「晨星镇」世界生成与静态预渲染
-import { H, MAP_TILES, TILE, W, WORLD } from './config';
+import { H as BASE_H, MAP_TILES, TILE, W as BASE_W, WORLD } from './config';
 import { STRONGHOLDS } from './strongholds';
 import { PLACES } from './places';
 import { POIS, type PoiKind } from './pois';
@@ -62,8 +62,8 @@ export function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, 
 }
 
 export interface World {
-  drawMotion: (ctx: CanvasRenderingContext2D, camX: number, camY: number, time: number, low: boolean) => void;
-  scenery: (ctx: CanvasRenderingContext2D, camX: number, camY: number, sun: number, actors: { x: number; y: number }[]) => DepthLayer[];
+  drawMotion: (ctx: CanvasRenderingContext2D, camX: number, camY: number, time: number, low: boolean, width?: number, height?: number) => void;
+  scenery: (ctx: CanvasRenderingContext2D, camX: number, camY: number, sun: number, actors: { x: number; y: number }[], width?: number, height?: number) => DepthLayer[];
   readonly cachedChunks: number;
   ground: Uint8Array;
   solid: Uint8Array;
@@ -76,7 +76,7 @@ export interface World {
   monsterSpawns: MonsterSpawn[];
   playerSpawn: { x: number; y: number };
   /** 绘制可见的 HD 静态世界分块（逻辑坐标；内部 3× 预渲染缓存） */
-  drawStatic: (ctx: CanvasRenderingContext2D, camX: number, camY: number) => void;
+  drawStatic: (ctx: CanvasRenderingContext2D, camX: number, camY: number, width?: number, height?: number) => void;
   miniCanvas: HTMLCanvasElement;
   portal: { x: number; y: number };
   tower: { x: number; y: number };
@@ -791,7 +791,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       }
     }
   }
-  const scenery: World['scenery'] = (ctx, camX, camY, sun, actors) => {
+  const scenery: World['scenery'] = (ctx, camX, camY, sun, actors, W = BASE_W, H = BASE_H) => {
     const visible = new Set<DrawJob>();
     for (let z = Math.floor(camY / CHUNK_PX); z <= Math.ceil((camY + H) / CHUNK_PX) - 1; z++) {
       for (let x = Math.floor(camX / CHUNK_PX); x <= Math.ceil((camX + W) / CHUNK_PX) - 1; x++) {
@@ -898,7 +898,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     }
   }
 
-  const drawMotion: World['drawMotion'] = (ctx, camX, camY, time, low) => {
+  const drawMotion: World['drawMotion'] = (ctx, camX, camY, time, low, W = BASE_W, H = BASE_H) => {
     const phase = Math.floor(time * (low ? 3 : 8));
     for (let tz = Math.max(0, Math.floor((camY - 4) / TILE)); tz <= Math.min(NS - 1, (camY + H + 4) / TILE); tz++) {
       for (let tx = Math.max(0, Math.floor(camX / TILE)); tx <= Math.min(NS - 1, (camX + W) / TILE); tx++) {
@@ -1026,7 +1026,7 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     return cvs;
   };
 
-  const drawStatic = (ctx: CanvasRenderingContext2D, camX: number, camY: number): void => {
+  const drawStatic = (ctx: CanvasRenderingContext2D, camX: number, camY: number, W = BASE_W, H = BASE_H): void => {
     const cx0 = Math.max(0, Math.floor(camX / CHUNK_PX));
     const cx1 = Math.min(WORLD_CHUNKS - 1, Math.ceil((camX + W) / CHUNK_PX) - 1);
     const cz0 = Math.max(0, Math.floor(camY / CHUNK_PX));

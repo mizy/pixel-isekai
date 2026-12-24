@@ -263,7 +263,7 @@ export function drawEntitySprite(
 ): void {
   const sx = e.x - opts.camX;
   const sy = e.y - opts.camY;
-  if (sx < -32 || sy < -48 || sx > 480 + 32 || sy > 270 + 48) return;
+
   if (opts.shadow !== false) {
     ctx.fillStyle = 'rgba(4,6,16,0.42)';
     ctx.fillRect(sx - 6, sy - 2, 12, 3);
@@ -287,6 +287,8 @@ export function drawEntitySprite(
 }
 
 export interface MonsterDrawOpts {
+  width?: number;
+  height?: number;
   time: number;
   camX: number;
   camY: number;
@@ -306,7 +308,7 @@ export function drawMonsterSprite(
 ): void {
   const sx = Math.round(m.x - opts.camX);
   const sy = Math.round(m.y - opts.camY);
-  if (sx < -56 || sy < -80 || sx > 480 + 56 || sy > 270 + 80) return;
+  if (sx < -56 || sy < -80 || sx > (opts.width ?? 480) + 56 || sy > (opts.height ?? 270) + 80) return;
   const night = opts.night ?? 0;
   if (m.kind === 'eraser') {
     drawEraser(ctx, m, sx, sy, opts.time, night);

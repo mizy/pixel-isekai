@@ -594,7 +594,7 @@ function drawMinimap(
 }
 
 /** 移动端紧凑 HUD：只保留血/魔条 + 小地图 + 任务一行 + 3 技能槽，主体画面不被遮挡 */
-function drawTouchHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time: number): void {
+function drawTouchHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time: number, promptY?: number): void {
   // 左上：紧凑状态条
   drawPanel(ctx, a.panel, 6, 6, 150, 38);
   drawInnerBox(ctx, 11, 10, 26, 28, 0.55);
@@ -632,20 +632,20 @@ function drawTouchHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time
   if (d.prompt) {
     const tw = textWidth(ctx, d.prompt, 10, 700);
     const pw = Math.min(W - 20, tw + 24);
-    drawPanel(ctx, a.panel, W / 2 - pw / 2, 190, pw, 24);
-    drawText(ctx, d.prompt, W / 2, 197, 10, '#ffffff', 'center', 700);
+    drawPanel(ctx, a.panel, W / 2 - pw / 2, promptY ?? 190, pw, 24);
+    drawText(ctx, d.prompt, W / 2, (promptY ?? 190)+7, 10, '#ffffff', 'center', 700);
   }
 
   // 连段提示 + 3 技能槽（底部居中，避开左右拇指区）
   if (d.comboActive && d.comboStage !== undefined) {
-    drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, 222, 9, '#ffe89a', 'center', 700);
+    drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190)+32, 9, '#ffe89a', 'center', 700);
   }
-  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
+  if (promptY === undefined && d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
 }
 
-export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time: number): void {
+export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, time: number, promptY?: number): void {
   if (d.touch) {
-    drawTouchHud(ctx, a, d, time);
+    drawTouchHud(ctx, a, d, time, promptY);
     return;
   }
   // 状态面板（左上）
@@ -747,12 +747,12 @@ export function drawHud(ctx: CanvasRenderingContext2D, a: Assets, d: HudData, ti
 }
 
 // ---------- 任务方向指引（屏幕内标记 / 边缘箭头 + 距离） ----------
-export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, time: number): void {
+export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, time: number, width: number = W, height: number = H): void {
   const pulse = 0.75 + 0.25 * Math.sin(time * 6);
   if (g.onScreen) {
     const x = Math.round(g.sx);
     const y = Math.round(g.sy - 48 + Math.round(Math.sin(time * 5) * 2));
-    if (Math.hypot(g.sx - W / 2, g.sy - H / 2) < 26) return;
+    if (Math.hypot(g.sx - width / 2, g.sy - height / 2) < 26) return;
     ctx.fillStyle = '#0b0c1a';
     ctx.fillRect(x - 6, y - 2, 12, 6);
     ctx.fillRect(x - 4, y + 4, 8, 2);
@@ -768,9 +768,9 @@ export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, tim
   }
   // 安全区：避开左上状态/地盘面板、右侧小地图/任务栏、底部交互提示与按键条
   const x0 = 18;
-  const x1 = W - 142;
-  const y0 = 114;
-  const y1 = H - 84;
+  const x1 = width - (height>width ? 18 : 142);
+  const y0 = height>width ? height*.31 : 114;
+  const y1 = height - (height>width ? 130 : 84);
   const ex = Math.max(x0, Math.min(x1, g.sx));
   const ey = Math.max(y0, Math.min(y1, g.sy));
   const exr = Math.round(ex);
@@ -801,7 +801,7 @@ export function drawQuestGuide(ctx: CanvasRenderingContext2D, g: QuestGuide, tim
   const label = `任务目标 ${g.distTiles} 格`;
   const tw = textWidth(ctx, label, 10, 700) + 14;
   const inward = -34;
-  const lx = Math.max(6, Math.min(W - tw - 6, Math.round(ex + Math.cos(g.angle) * inward - tw / 2)));
+  const lx = Math.max(6, Math.min(width - tw - 6, Math.round(ex + Math.cos(g.angle) * inward - tw / 2)));
   const ly = Math.max(y0 - 12, Math.min(y1 - 12, Math.round(ey + Math.sin(g.angle) * inward - 9)));
   ctx.fillStyle = 'rgba(10,11,26,0.86)';
   ctx.fillRect(lx, ly, tw, 17);
@@ -1427,6 +1427,15 @@ export function drawInventoryPanel(ctx: CanvasRenderingContext2D, a: Assets, vie
 }
 
 // ---------- 暂停菜单 ----------
+export function pauseChoiceAt(x: number, y: number, confirm: boolean): number | null {
+  const left = confirm ? W / 2 - 121 : PAUSE_UI.px + 22;
+  const dy = y - (confirm ? H / 2 - 7 : PAUSE_UI.py + 57);
+  const step = confirm ? 28 : 30;
+  if (x < left || x > W - left || dy < 0 || dy % step >= (confirm ? 24 : 25)) return null;
+  const row = Math.floor(dy / step);
+  return row < (confirm ? 2 : 4) ? row : null;
+}
+
 export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: PauseView, time: number): void {
   ctx.fillStyle = 'rgba(5,7,18,0.74)';
   ctx.fillRect(0, 0, W, H);
@@ -1451,7 +1460,7 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
   }
   drawText(
     ctx,
-    view.touch ? '摇杆上下选择 · 挥剑确认 · 暂停返回' : 'W / S 选择 · Enter 确认 · Esc 继续',
+    view.touch ? '点按选项 · 继续冒险返回游戏' : 'W / S 选择 · Enter 确认 · Esc 继续',
     W / 2,
     py + ph - 19,
     10,
@@ -1619,7 +1628,10 @@ export function drawFade(ctx: CanvasRenderingContext2D, alpha: number, color = '
   if (alpha <= 0.001) return;
   ctx.globalAlpha = Math.min(1, alpha);
   ctx.fillStyle = color;
-  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.resetTransform();
+  ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);
+  ctx.restore();
   ctx.globalAlpha = 1;
 }
 

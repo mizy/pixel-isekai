@@ -12,6 +12,13 @@ const page = await browser.newPage({
   serviceWorkers: 'block',
 });
 const errors = [];
+page.on('console', (m) => {
+  if (m.type() === 'error' && !m.text().includes('net::ERR_FAILED')) errors.push(m.text());
+});
+page.on('requestfailed', (r) => errors.push(r.url()));
+page.on('response', (r) => {
+  if (r.status() >= 400) errors.push(r.url());
+});
 page.on('pageerror', (e) => errors.push(e.message));
 const shot = (name) => page.screenshot({ path: '.shots/portrait-' + name + '.png', scale: 'css' });
 const mode = (name) => page.waitForSelector('body[data-ready][data-game-mode="' + name + '"]', { timeout: 25000 });
@@ -33,22 +40,45 @@ try {
     await shot('loading');
     release();
     await page.waitForSelector('#retry:visible', { timeout: 5000 });
+    assert(errors.every((error) => error.includes('panel.png')));
+    errors.length = 0;
     await page.unroute('**/ui/panel.png');
     await tap('重新加载');
   } else await page.goto(url, { waitUntil: 'commit' });
   await mode('title');
   console.log('menu ready ms', await page.evaluate(() => performance.now()));
   await shot('title');
+  if (await page.evaluate(() => document.fullscreenEnabled)) {
+    await tap('全屏');
+    await page.waitForFunction(() => !!document.fullscreenElement || document.querySelector('#fullscreen').hidden);
+    if (await page.evaluate(() => !!document.fullscreenElement)) {
+      await tap('退出全屏');
+      await page.waitForFunction(() => !document.fullscreenElement);
+    } else console.log('Fullscreen API denied, testing full viewport fallback');
+  }
   await tap('新游戏');
   await mode('slots');
   await shot('slots');
   await tap('确认');
   await mode('prologue');
+  await page.waitForTimeout(300);
   await shot('intro');
+  await page.touchscreen.tap(190, 350);
+  await page.waitForTimeout(250);
+  await tap('切换物件');
+  await page.waitForTimeout(250);
+  await shot('focus');
+  await page.touchscreen.tap(230, 640);
+  await page.waitForFunction(
+    () => window.__pixelIsekai.game.prologue.visited.note && window.__pixelIsekai.game.prologue.dlg !== null,
+  );
+  await page.waitForTimeout(200);
+  await shot('speech');
   await tap('跳过序章');
   await page.waitForTimeout(650);
   await tap('互动 / 继续');
   await mode('play');
+  await page.waitForTimeout(3000);
   for (const [width, height] of [
     [390, 844],
     [320, 568],
@@ -56,10 +86,15 @@ try {
     [412, 915],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(850);
     if (width > height) continue;
     const box = await page.locator('#game-canvas').boundingBox();
-    assert(box.x >= 0 && box.x + box.width <= width);
+    assert.deepEqual(box, { x: 0, y: 0, width, height });
+    const { viewW, viewH } = await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      return { viewW: g.viewW, viewH: g.viewH };
+    });
+    assert(viewH > viewW && Math.abs(viewW / viewH - width / height) < 0.002);
     const rects = await page
       .locator('.tbtn,#joystick')
       .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().toJSON()));
@@ -69,15 +104,32 @@ try {
         r.left >= 0 &&
           r.right <= width &&
           r.bottom <= height &&
-          (r.top >= box.y + box.height || r.bottom <= box.y),
+          (r.top >= height * 0.62 || r.bottom <= height * 0.23),
       );
       for (const b of rects.slice(i + 1))
         assert(r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom);
     }
     await shot('play-' + width);
   }
+  const stick = await page.locator('#joystick').boundingBox();
+  const x = stick.x + stick.width / 2,
+    y = stick.y + stick.height / 2;
+  const startX = await page.evaluate(() => window.__pixelIsekai.game.player.x);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 36, y);
+  await page.waitForTimeout(350);
+  await page.mouse.up();
+  assert((await page.evaluate(() => window.__pixelIsekai.game.player.x)) > startX);
+  await page.evaluate(() => window.__pixelIsekai.game.debugEnterDungeon());
+  await page.waitForTimeout(550);
+  await shot('dungeon');
+  await page.evaluate(() => window.__pixelIsekai.game.debugExitDungeon());
+  await page.waitForTimeout(350);
   await page.locator('.tbtn.pause').tap();
   await mode('pause');
+  await page.touchscreen.tap(206, 425);
+  await mode('play');
   await page.reload();
   await mode('title');
   await tap('继续游戏');

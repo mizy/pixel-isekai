@@ -362,14 +362,15 @@ body.touch.portrait[data-ready][data-game-mode="title"] #cover {
 }
 #menu button:active, #actions button:active { transform: translateY(2px); }
 
-/* 竖屏按掌机布局，保留原始画幅与点击坐标。 */
+/* 竖屏直接在世界画布上叠加安全区内的触控层。 */
 body.touch.portrait {
   --bottom: env(safe-area-inset-bottom, 0px);
   --top: env(safe-area-inset-top, 0px);
   background: linear-gradient(#101d39, #090d20 60%, #17223c);
 }
 body.touch.portrait #app {
-  padding: calc(var(--top) + 46px) 0 calc(var(--bottom) + 174px);
+  position: fixed;
+  inset: 0;
 }
 body.touch.portrait:is([data-game-mode="title"],[data-game-mode="prologue"]) #touch-controls {
   display: none;
@@ -400,7 +401,12 @@ body.touch.portrait #app canvas { flex: none; }
 body.touch.portrait #zone {
   display: block;
   position: absolute;
-  top: calc(var(--top) + 16px);
+  top: calc(var(--top) + 10px);
+  z-index: 2;
+  padding: 5px 10px;
+  background: #060f25b8;
+  border-radius: 8px;
+  pointer-events: none;
   text-align: center;
   font-weight: bold;
   letter-spacing: 2px;
@@ -411,7 +417,8 @@ body.touch.portrait #zone {
   body.touch.portrait #journal:not([hidden]) {
     display: block;
     width: min(92%,540px);
-    margin-top: 3dvh;
+    position: absolute;
+    top: calc(50% + 29vw);
     padding: 14px 16px;
     color: #e0eeff;
     background: #0e172fe8;
@@ -423,4 +430,45 @@ body.touch.portrait #zone {
     overflow: auto;
   }
   #journal strong { color: #ffda83; }
+}
+
+body.touch.portrait #app canvas { background:transparent; position: absolute; inset: 0; box-shadow: none; }
+#fullscreen { display: none; }
+body.touch.portrait[data-ready]:is([data-game-mode="title"],[data-game-mode="pause"]) #fullscreen:not([hidden]) {
+  display: block;
+  position: fixed;
+  z-index: 40;
+  top: calc(var(--top) + 6px);
+  right: 10px;
+  padding: 9px 14px;
+  border: 1px solid #8cadd4;
+  border-radius: 8px;
+  background: #09152dcc;
+  color: #fff1c9;
+}
+body.touch.portrait[data-game-mode="pause"] #touch-controls { display:none; }
+body.touch.portrait[data-game-mode="play"] #touch-controls {
+  background: linear-gradient(#05081755, transparent 15%, transparent 72%, #060d21a6);
+}
+body.touch.portrait #journal { pointer-events: auto; z-index: 1; }
+body.touch.portrait #actions { z-index: 3; }
+body.touch.portrait[data-game-mode="prologue"] #journal:not([hidden]) {
+  display: block;
+  position: absolute;
+  top: auto;
+  bottom: calc(var(--bottom) + 8dvh + 66px);
+  width: min(94%, 480px);
+  max-height: 28dvh;
+  padding: 12px;
+  color: #fff4cc;
+  border-radius: 6px;
+  background: #080e22e6;
+  line-height: 1.5;
+  overflow: auto;
+}
+
+body.touch.portrait[data-game-mode="prologue"] #journal.focus-label:not([hidden]) {
+  bottom: auto;
+  top: calc(var(--top) + 58px);
+  pointer-events: none;
 }

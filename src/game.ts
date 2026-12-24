@@ -2221,6 +2221,12 @@ export class Game {
   }
 
   private updatePause(): void {
+    const click = this.input.takeClick();
+    const choice = click && UI.pauseChoiceAt(click.x, click.y, this.pauseConfirm !== null);
+    if (choice !== null) {
+      if (this.pauseConfirm !== null) this.pauseConfirm = choice === 1 ? 1 : 0;
+      else this.pauseSel = choice;
+    }
     // 返回标题二次确认（M5）
     if (this.pauseConfirm !== null) {
       if (this.pressed('escape') || this.pressed('p')) {
@@ -2236,7 +2242,7 @@ export class Game {
         this.audio.play('menu');
         return;
       }
-      if (this.pressed('enter') || this.pressed('space')) {
+      if (choice !== null || this.pressed('enter') || this.pressed('space')) {
         if (this.pauseConfirm === 1) {
           this.backToTitle();
         } else {
@@ -2259,7 +2265,7 @@ export class Game {
       this.pauseSel = (this.pauseSel + 1) % 4;
       this.audio.play('menu');
     }
-    if (this.pressed('enter') || this.pressed('space')) {
+    if (choice !== null || this.pressed('enter') || this.pressed('space')) {
       if (this.pauseSel === 0) {
         this.mode = 'play';
         this.audio.play('menu');
@@ -5809,9 +5815,10 @@ export class Game {
     const dx = target.x - p.x;
     const dy = target.y - p.y;
     if (Math.hypot(dx, dy) < 26) return null;
-    const sx = target.x - this.cam.x;
-    const sy = target.y - this.cam.y;
-    const onScreen = sx >= 20 && sx <= W - 120 && sy >= 72 && sy <= H - 80;
+    const sx = target.x - this.viewX;
+    const sy = target.y - this.viewY;
+    const onScreen = sx >= 20 && sx <= this.viewW - (this.portrait ? 20 : 120)
+      && sy >= (this.portrait ? this.viewH*.3 : 72) && sy <= this.viewH - (this.portrait ? 130 : 80);
     return {
       sx,
       sy,
@@ -6161,9 +6168,51 @@ export class Game {
     };
   }
 
-  /** 主画布 backing 改变时由 main.ts 调用：逻辑坐标仍 480×270，文字按物理像素原生栅格化 */
-  setRenderScale(scale: number): void {
-    this.renderScale = Math.max(1, Math.min(6, scale));
+  // 地图按设备比例扩展视野，菜单保留原设计宽高与点击坐标。
+  private portrait = false;
+  private viewW: number = W;
+  private viewH: number = H;
+  private hudTop = 0;
+  private screenH: number = H;
+  private viewX = 0;
+  private viewY = 0;
+
+  setRenderScale(scale: number, portrait = false, top = 0): void {
+    this.renderScale = scale;
+    this.portrait = portrait;
+    this.hudTop = top;
+    this.screenH = portrait ? this.ctx.canvas.height / scale : H;
+    this.input.panelOffset = (this.screenH - H) / 2;
+  }
+
+  private panelTransform(): void {
+    const k = this.renderScale;
+    this.ctx.setTransform(k, 0, 0, k, 0, this.input.panelOffset * k);
+  }
+
+  private worldTransform(width = WORLD, height = WORLD): void {
+    const shake = this.shakeOffset();
+    const k = this.renderScale;
+    this.viewW = this.portrait ? Math.max(240, Math.min(360, 570 * W / this.screenH)) : W;
+    this.viewH = this.viewW * this.screenH / W;
+    const zoom = k * W / this.viewW;
+    const axis = (base: number, player: number, span: number, original: number, bound: number, offset: number) => {
+      if (!this.portrait) return Math.round((base + offset) * k) / k;
+      // 保留跟随镜头的缓动，靠近边界时根据实际视野重新限位。
+      const follow = player - original / 2;
+      const focus = follow <= 0 || follow >= bound-original ? player : base + original/2;
+      const edge = bound - span;
+      const origin = edge < 0 ? edge/2 : Math.min(edge, Math.max(0, focus - span/2 + offset));
+      return Math.round(origin * zoom) / zoom;
+    };
+    this.viewX = axis(this.cam.x, this.player.x, this.viewW, W, width, shake.x);
+    this.viewY = axis(this.cam.y, this.player.y, this.viewH, H, height, shake.y);
+    this.ctx.setTransform(zoom,0,0,zoom,0,0);
+  }
+
+  private hudTransform(): void {
+    const k = this.renderScale;
+    this.ctx.setTransform(k,0,0,k,0,this.hudTop*k);
   }
 
   // ---------- 渲染 ----------
@@ -6178,19 +6227,23 @@ export class Game {
 
   private drawFrame(): void {
     const ctx = this.ctx;
-    ctx.setTransform(this.renderScale, 0, 0, this.renderScale, 0, 0);
+    if (this.portrait && ['slots','ending','title','prologue'].includes(this.mode)) {
+      ctx.resetTransform();
+      ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+    }
+    this.panelTransform();
     ctx.imageSmoothingEnabled = false;
     if (this.mode === 'title') {
       UI.drawTitleScreen(ctx, this.assets, this.time, this.input.touchMode, this.titleView());
       return;
     }
     if (this.mode === 'slots') {
-      UI.drawTitleScreen(ctx, this.assets, this.time, this.input.touchMode, this.titleView());
+      if (!this.portrait) UI.drawTitleScreen(ctx, this.assets, this.time, this.input.touchMode, this.titleView());
       drawSlotsPanel(ctx, this.assets, this.slotsView(), this.time);
       return;
     }
     if (this.mode === 'prologue') {
-      if (this.prologue) this.prologue.render(ctx, this.assets, this.input.touchMode);
+      if (this.prologue) this.prologue.render(ctx, this.assets, this.input.touchMode, this.screenH);
       if (this.fadeIn > 0) UI.drawFade(ctx, Math.min(1, this.fadeIn));
       return;
     }
@@ -6212,13 +6265,12 @@ export class Game {
       this.renderDungeon(ctx);
       return;
     }
-    const shake = this.shakeOffset();
-    const camX = Math.round((this.cam.x + shake.x) * this.renderScale) / this.renderScale;
-    const camY = Math.round((this.cam.y + shake.y) * this.renderScale) / this.renderScale;
+    this.worldTransform();
+    const camX = this.viewX, camY = this.viewY;
 
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
-    this.world.drawStatic(ctx, camX, camY);
-    this.world.drawMotion(ctx, camX, camY, this.time, this.lowDetail);
+    this.world.drawStatic(ctx, camX, camY, this.viewW, this.viewH);
+    this.world.drawMotion(ctx, camX, camY, this.time, this.lowDetail, this.viewW, this.viewH);
     this.renderHerbMarkers(ctx, camX, camY);
     this.renderDepthEntities(ctx, camX, camY);
     this.renderSlash(ctx, camX, camY);
@@ -6236,6 +6288,8 @@ export class Game {
       this.renderLandmarks(ctx, camX, camY);
     }
     if (this.reviveFxT > 0) this.renderReviveFx(ctx, camX, camY);
+    if (hud.guide && this.portrait) UI.drawQuestGuide(ctx, hud.guide, this.time, this.viewW, this.viewH);
+    this.panelTransform();
     if (!hud.defending && this.bannerT > 0 && this.mode === 'play') {
       UI.drawBanner(ctx, this.assets, {
         title: this.bannerTitle,
@@ -6246,9 +6300,11 @@ export class Game {
     if (this.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, this.glitchT) * 0.9, this.time);
 
     // UI
-    if (hud.guide) UI.drawQuestGuide(ctx, hud.guide, this.time);
-    UI.drawHud(ctx, this.assets, hud, this.time);
+    if (hud.guide && !this.portrait) UI.drawQuestGuide(ctx, hud.guide, this.time);
+    this.hudTransform();
+    UI.drawHud(ctx, this.assets, hud, this.time, this.portrait ? this.screenH*.60-this.hudTop : undefined);
     UI.drawToasts(ctx, this.toasts, hud.defending);
+    this.panelTransform();
     if (this.mode === 'dialogue' && this.dialogue) {
       if (this.cutsceneFlash) {
         drawModernInset(ctx, 100, 54, 280, 128, this.time);
@@ -6306,17 +6362,27 @@ export class Game {
       ctx.fillRect(0, 0, W, H);
       return;
     }
-    const shake = this.shakeOffset();
-    const camX = Math.round((this.cam.x + shake.x) * this.renderScale) / this.renderScale;
-    const camY = Math.round((this.cam.y + shake.y) * this.renderScale) / this.renderScale;
-    ctx.drawImage(d.data.staticCanvas, camX, camY, W, H, 0, 0, W, H);
+    this.worldTransform(d.data.width, d.data.height);
+    const camX = this.viewX, camY = this.viewY;
+    if (this.portrait) {
+      // 地牢仅有 320 格像素高，边界外延续暗色砖墙，保持战斗视距。
+      ctx.fillStyle = '#101025';
+      ctx.fillRect(0,0,this.viewW,this.viewH);
+      ctx.fillStyle = '#191932';
+      for (let row = Math.floor(camY/12); row*12 < camY+this.viewH; row++) {
+        if (row >= 0 && row*12+12 <= d.data.height) continue;
+        for (let x=-(camX%24)-24; x<this.viewW; x+=24)
+          ctx.fillRect(x+(row&1)*12, row*12-camY, 23,11);
+      }
+    }
+    ctx.drawImage(d.data.staticCanvas, -camX, -camY);
     ctx.fillStyle = 'rgba(4,6,18,0.34)';
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, this.viewW, this.viewH);
     ctx.globalCompositeOperation = 'lighter';
     for (const l of d.data.lamps) {
       const lx = l.x - camX;
       const ly = l.y - camY;
-      if (lx < -l.r || ly < -l.r || lx > W + l.r || ly > H + l.r) continue;
+      if (lx < -l.r || ly < -l.r || lx > this.viewW + l.r || ly > this.viewH + l.r) continue;
       const flick = 0.86 + 0.14 * Math.sin(this.time * 9 + l.x * 0.13);
       const g = ctx.createRadialGradient(lx, ly, 2, lx, ly, l.r);
       const [cr, cg, cb] = l.color;
@@ -6394,7 +6460,7 @@ export class Game {
       list.push({
         y: m.y,
         draw: () => {
-          drawMonsterSprite(ctx, this.assets.sprites, m, { time: this.time, camX, camY, night: 0.25 });
+          drawMonsterSprite(ctx, this.assets.sprites, m, { width:this.viewW, height:this.viewH, time: this.time, camX, camY, night: 0.25 });
           if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
             const sx = Math.round(m.x - camX) - 11;
             const sy = Math.round(m.y - camY) - 38;
@@ -6420,6 +6486,7 @@ export class Game {
     this.renderProjectiles(ctx, camX, camY);
     this.renderParticles(ctx, camX, camY);
     this.renderFloaters(ctx, camX, camY);
+    this.panelTransform();
     if (this.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, this.glitchT) * 0.9, this.time);
 
     const boss = d.boss && !d.boss.dead && d.boss.bossActive ? d.boss : null;
@@ -6457,8 +6524,10 @@ export class Game {
       comboStage: this.player.attackT > 0 ? this.player.attackStage : this.player.comboT > 0 ? (this.player.comboNext + 2) % 3 : -1,
       comboActive: this.player.attackT > 0 || this.player.comboT > 0,
     };
-    drawDungeonHud(ctx, this.assets, hud, this.time);
+    this.hudTransform();
+    drawDungeonHud(ctx, this.assets, hud, this.time, this.portrait ? this.screenH*.60-this.hudTop : undefined);
     UI.drawToasts(ctx, this.toasts, !!boss);
+    this.panelTransform();
     if (this.mode === 'dialogue' && this.dialogue) UI.drawDialogue(ctx, this.assets, this.dialogue, this.time, this.input.touchMode);
     if (this.mode === 'panel') UI.drawInventoryPanel(ctx, this.assets, this.buildInventory(), this.time);
     if (this.mode === 'pause') this.renderPause(ctx);
@@ -6475,7 +6544,7 @@ export class Game {
       const pos = strongholdAnchorPos(def);
       const sx = Math.round(pos.x - camX);
       const sy = Math.round(pos.y - camY);
-      if (sx < -44 || sy < -70 || sx > W + 44 || sy > H + 70) continue;
+      if (sx < -44 || sy < -70 || sx > this.viewW + 44 || sy > this.viewH + 70) continue;
       const st = this.strongholds[def.id]!;
       const cap = st.captured;
       const lv2 = st.anchorLevel >= 2;
@@ -6564,7 +6633,7 @@ export class Game {
       if (m.kind !== 'slime' && m.kind !== 'goblin') continue;
       const sx = Math.round(m.homeX - camX);
       const sy = Math.round(m.homeY - camY);
-      if (sx < -30 || sy < -50 || sx > W + 30 || sy > H + 50) continue;
+      if (sx < -30 || sy < -50 || sx > this.viewW + 30 || sy > this.viewH + 50) continue;
       const p = Math.max(0, Math.min(1, 1 - m.respawnT / 1.15));
       if (!this.fxCanvas) {
         this.fxCanvas = document.createElement('canvas');
@@ -6613,8 +6682,8 @@ export class Game {
     if (!th) return;
     const sx = Math.round(this.player.x - camX);
     const sy = Math.round(this.player.y - camY - 64);
-    const tw = Math.min(320, UI.textWidth(ctx, th.text, 10, 700) + 24);
-    const x = Math.max(8, Math.min(W - tw - 8, Math.round(sx - tw / 2)));
+    const tw = Math.min(320, this.viewW-16, UI.textWidth(ctx, th.text, 10, 700) + 24);
+    const x = Math.max(8, Math.min(this.viewW - tw - 8, Math.round(sx - tw / 2)));
     const y = Math.max(114, sy);
     const a = Math.min(1, th.t / 0.4);
     ctx.globalAlpha = a;
@@ -6634,7 +6703,7 @@ export class Game {
     if (!this.flags.firstPageFinalized) return;
     const fx = PLACES.fountain.tx * TILE + 8 - camX;
     const fy = PLACES.fountain.tz * TILE + 8 - camY;
-    if (fx < -50 || fy < -50 || fx > W + 50 || fy > H + 50) return;
+    if (fx < -50 || fy < -50 || fx > this.viewW + 50 || fy > this.viewH + 50) return;
     const pulse = 0.6 + 0.4 * Math.sin(this.time * 2);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -6671,7 +6740,7 @@ export class Game {
     if (best.name.startsWith('世界边缘') && this.quest.stage === ST.AILA) return;
     const sx = Math.round(best.x - camX);
     const sy = Math.round(best.y - camY - 54 + Math.sin(this.time * 2.5) * 1.5);
-    if (sx < -80 || sx > W + 80 || sy < 60 || sy > H - 50) return;
+    if (sx < -80 || sx > this.viewW + 80 || sy < 60 || sy > this.viewH - 50) return;
     const tw = UI.textWidth(ctx, best.name, 10, 700) + 16;
     const lx = Math.round(sx - tw / 2);
     ctx.fillStyle = 'rgba(10,11,26,0.86)';
@@ -6737,7 +6806,7 @@ export class Game {
     const night = this.nightFactor;
     const pulse = this.lowDetail ? 1 : 1 + .1 * Math.sin(this.time * 3);
     const glow = (x: number, y: number, r: number, rgb: string, strength: number) => {
-      if (x < -r || y < -r || x > W + r || y > H + r) return;
+      if (x < -r || y < -r || x > this.viewW + r || y > this.viewH + r) return;
       const g = ctx.createRadialGradient(x, y, 1, x, y, r);
       g.addColorStop(0, `rgba(${rgb},${strength * pulse})`);
       g.addColorStop(.5, `rgba(${rgb},${strength * .34})`);
@@ -6772,7 +6841,7 @@ export class Game {
       if (it.kind !== 'herb' || !it.herbActive) continue;
       const sx = Math.round(it.x - camX);
       const sy = Math.round(it.y - camY);
-      if (sx < -20 || sy < -20 || sx > W + 20 || sy > H + 20) continue;
+      if (sx < -20 || sy < -20 || sx > this.viewW + 20 || sy > this.viewH + 20) continue;
       const pulse = 0.6 + 0.4 * Math.sin(this.time * 3 + it.x);
       ctx.fillStyle = `rgba(180,255,220,${pulse.toFixed(2)})`;
       ctx.fillRect(sx - 1, sy - 10, 2, 2);
@@ -6784,12 +6853,12 @@ export class Game {
 
   private renderDepthEntities(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     const onScreen = (a: { x: number; y: number }) =>
-      a.x > camX - 54 && a.x < camX + W + 54 && a.y > camY - 40 && a.y < camY + H + 70;
+      a.x > camX - 54 && a.x < camX + this.viewW + 54 && a.y > camY - 40 && a.y < camY + this.viewH + 70;
     const npcs = this.npcs.filter(onScreen);
     const monsters = this.monsters.filter(m => !m.dead && onScreen(m));
     const actors = [this.player, ...npcs, ...monsters];
     const sun = Math.cos(this.hours * Math.PI / 12 + Math.PI / 2);
-    const list = this.world.scenery(ctx, camX, camY, sun, actors);
+    const list = this.world.scenery(ctx, camX, camY, sun, actors, this.viewW, this.viewH);
     this.renderStrongholdAnchors(ctx, camX, camY);
     for (const actor of actors) drawShadow(ctx, actor.x - camX, actor.y - camY, 6, sun);
     for (const n of npcs) {
@@ -6808,7 +6877,7 @@ export class Game {
       list.push({
         y: m.y,
         draw: () => {
-          drawMonsterSprite(ctx, this.assets.sprites, m, { time: this.time, camX, camY, night });
+          drawMonsterSprite(ctx, this.assets.sprites, m, { width:this.viewW, height:this.viewH, time: this.time, camX, camY, night });
           if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
             const sx = Math.round(m.x - camX) - 11;
             const sy = Math.round(m.y - camY) - (m.kind === 'eraser' ? 40 : 38);
@@ -6833,7 +6902,7 @@ export class Game {
     for (const def of POIS) {
       const x = (def.tx + 0.5) * TILE;
       const y = (def.tz + 0.5) * TILE;
-      if (x < camX - 90 || x > camX + W + 90 || y < camY - 90 || y > camY + H + 90) continue;
+      if (x < camX - 90 || x > camX + this.viewW + 90 || y < camY - 90 || y > camY + this.viewH + 90) continue;
       const opened = !!this.poiFound[def.id]?.opened;
       list.push({
         y,
@@ -6879,7 +6948,7 @@ export class Game {
   private renderNpcDecor(ctx: CanvasRenderingContext2D, n: Npc, camX: number, camY: number): void {
     const sx = Math.round(n.x - camX);
     const sy = Math.round(n.y - camY);
-    if (sx < -30 || sy < -50 || sx > W + 30 || sy > H + 50) return;
+    if (sx < -30 || sy < -50 || sx > this.viewW + 30 || sy > this.viewH + 50) return;
     const near = Math.hypot(n.x - this.player.x, n.y - this.player.y) < 38;
     let mark: string | null = null;
     if (n.id === 'mira' && (this.quest.stage === ST.WAKE || this.quest.stage === ST.REPORT)) mark = '!';
@@ -6979,7 +7048,7 @@ export class Game {
     if (!t || t.dead) return;
     const sx = Math.round(t.x - camX);
     const sy = Math.round(this.monsterCenterY(t) - camY);
-    if (sx < -48 || sx > W + 48 || sy < -48 || sy > H + 48) return;
+    if (sx < -48 || sx > this.viewW + 48 || sy < -48 || sy > this.viewH + 48) return;
     const pulse = 0.5 + 0.5 * Math.sin(this.time * 7);
     const rr = t.kind === 'goblin_king' ? 26 : 15;
     ctx.strokeStyle = `rgba(255,212,90,${(0.7 + 0.3 * pulse).toFixed(2)})`;
@@ -7020,7 +7089,7 @@ export class Game {
     for (const pk of this.pickups) {
       const sx = Math.round(pk.x - camX);
       const sy = Math.round(pk.y - camY) + Math.round(Math.sin(pk.bob) * 2);
-      if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
+      if (sx < -10 || sy < -10 || sx > this.viewW + 10 || sy > this.viewH + 10) continue;
       const fade = pk.life < 5 && Math.floor(pk.life * 6) % 2 === 0;
       if (fade) continue;
       ctx.fillStyle = 'rgba(4,6,16,0.35)';
@@ -7132,15 +7201,15 @@ export class Game {
     const dusk = Math.max(0, 1 - Math.abs(this.hours - 18.5) / 3);
     const dawn = Math.max(0, 1 - Math.abs(this.hours - 6.5) / 2.5);
     if (dusk || dawn) {
-      const warmth = ctx.createLinearGradient(0, 0, W, H);
+      const warmth = ctx.createLinearGradient(0, 0, this.viewW, this.viewH);
       warmth.addColorStop(0, `rgba(255,198,112,${.19 * dawn + .06 * dusk})`);
       warmth.addColorStop(1, `rgba(255,112,73,${.06 * dawn + .22 * dusk})`);
       ctx.fillStyle = warmth;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, this.viewW, this.viewH);
     }
     if (night > 0) {
       ctx.fillStyle = `rgba(12,19,65,${night * .42})`;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, this.viewW, this.viewH);
     }
     // 加色光晕
     ctx.globalCompositeOperation = 'lighter';
@@ -7149,7 +7218,7 @@ export class Game {
     for (const l of this.world.lamps) {
       const lx = l.x - camX;
       const ly = l.y - camY - (l.kind === 'lamp' ? 22 : 0);
-      if (lx < -l.r || ly < -l.r || lx > W + l.r || ly > H + l.r) continue;
+      if (lx < -l.r || ly < -l.r || lx > this.viewW + l.r || ly > this.viewH + l.r) continue;
       const base = l.kind === 'magic' || l.kind === 'torch' ? 0.42 : night;
       const strength = Math.max(night, base + omen) * l.intensity * (0.92 + 0.08 * Math.sin(this.time * 3 + l.x * 0.05));
       if (strength <= 0.03) continue;
@@ -7175,7 +7244,7 @@ export class Game {
     {
       const px = this.world.portal.x - camX;
       const py = this.world.portal.y - camY - 10;
-      if (px > -60 && py > -60 && px < W + 60 && py < H + 60) {
+      if (px > -60 && py > -60 && px < this.viewW + 60 && py < this.viewH + 60) {
         const pulse = 0.65 + 0.35 * Math.sin(this.time * 2.6);
         for (let i = 0; i < 12; i++) {
           const a = (i / 12) * Math.PI * 2 + this.time * 1.6;
@@ -7202,7 +7271,7 @@ export class Game {
     if (this.flags.endingSeen || this.flags.epilogue) {
       const px = this.world.portal.x - camX;
       const py = this.world.portal.y - camY - 52;
-      if (px > -120 && py > -20 && px < W + 120 && py < H + 20) {
+      if (px > -120 && py > -20 && px < this.viewW + 120 && py < this.viewH + 20) {
         UI.drawText(ctx, NEXT_CANVAS_LINE, px, py, 10, '#9be6ff', 'center', 700);
       }
     }
@@ -7211,8 +7280,8 @@ export class Game {
       const count = this.flags.firstPageFinalized ? 44 : 34;
       for (let i = 0; i < count; i++) {
         const sp = 0.3 + (i % 5) * 0.09;
-        const fx = (Math.sin(i * 17.3 + this.time * sp) * 0.5 + 0.5) * W;
-        const fy = (Math.cos(i * 9.7 + this.time * sp * 0.8) * 0.5 + 0.5) * H;
+        const fx = (Math.sin(i * 17.3 + this.time * sp) * 0.5 + 0.5) * this.viewW;
+        const fy = (Math.cos(i * 9.7 + this.time * sp * 0.8) * 0.5 + 0.5) * this.viewH;
         const a = night * (0.3 + 0.45 * Math.abs(Math.sin(this.time * 2 + i * 1.7)));
         ctx.fillStyle = i % 3 === 0 ? `rgba(255,240,160,${a.toFixed(2)})` : `rgba(150,245,215,${a.toFixed(2)})`;
         ctx.fillRect(Math.round(fx), Math.round(fy), i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);

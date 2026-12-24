@@ -48,6 +48,9 @@ export class Input {
     this.lastAxisDir = null;
   };
 
+  // 面板保持 480×270，竖屏按全宽缩放并纵向居中。
+  panelOffset = 0;
+
   attach(canvas: HTMLCanvasElement, logicalW: number, logicalH: number): void {
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
@@ -56,7 +59,7 @@ export class Input {
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       this.clickX = ((ev.clientX - rect.left) / rect.width) * logicalW;
-      this.clickY = ((ev.clientY - rect.top) / rect.height) * logicalH;
+      this.clickY = ((ev.clientY - rect.top) / rect.height) * (logicalH + this.panelOffset * 2) - this.panelOffset;
       this.clickFlag = true;
     });
   }

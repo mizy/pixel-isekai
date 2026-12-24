@@ -383,7 +383,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
 }
 
 // ---------- 地牢 HUD ----------
-export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: DungeonHudView, time: number): void {
+export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: DungeonHudView, time: number, promptY?: number): void {
   // 阶段和招式共用血条标题行，战斗时替换房间名。
   if (d.boss) {
     const { name, hp, maxHp, phase } = d.boss;
@@ -423,11 +423,11 @@ export function drawDungeonHud(ctx: CanvasRenderingContext2D, a: Assets, d: Dung
     if (d.prompt) {
       const tw = textWidth(ctx, d.prompt, 10, 700);
       const pw = Math.min(W - 20, tw + 24);
-      drawPanel(ctx, a.panel, W / 2 - pw / 2, 190, pw, 24);
-      drawText(ctx, d.prompt, W / 2, 197, 10, '#ffffff', 'center', 700);
+      drawPanel(ctx, a.panel, W / 2 - pw / 2, promptY ?? 190, pw, 24);
+      drawText(ctx, d.prompt, W / 2, (promptY ?? 190)+7, 10, '#ffffff', 'center', 700);
     }
-    if (d.comboActive && d.comboStage !== undefined) drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, 222, 9, '#ffe89a', 'center', 700);
-    if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
+    if (d.comboActive && d.comboStage !== undefined) drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190)+32, 9, '#ffe89a', 'center', 700);
+    if (promptY === undefined && d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
     return;
   }
   // 状态面板

@@ -60,6 +60,12 @@ export class PrologueScene {
   strokeT = 0;
   figureT = 0;
   sel = 0;
+  private zoom = 1;
+  private cropX = 0;
+  get selectedLabel(): string {
+    const hp = HOTSPOTS[this.sel];
+    return (this.visited[hp.id] ? '✓ ' : '') + hp.label;
+  }
   phase: 'explore' | 'recap' | 'transition' = 'explore';
   transT = 0;
   transDur = 2.8;
@@ -167,7 +173,7 @@ export class PrologueScene {
     if (this.canvasBeat >= 1) this.figureT += dt * (this.canvasBeat >= 2 ? 1 : 0.6);
 
     // 跳过序章：S 键或点击右上角按钮（任何阶段都可用）→ 回放卡 → 转场
-    if (skipKey || (click && inRect(click.x, click.y, SKIP_RECT))) {
+    if (skipKey || (this.zoom === 1 && click && inRect(click.x, click.y, SKIP_RECT))) {
       this.startRecap();
       return;
     }
@@ -210,7 +216,10 @@ export class PrologueScene {
     }
     if (click) {
       for (const hp of HOTSPOTS) {
-        if (inRect(click.x, click.y, hp)) {
+        const x = this.cropX + click.x / this.zoom;
+        const y = (click.y - H / 2) / this.zoom + H / 2;
+        if (inRect(x, y, hp)) {
+          this.sel = HOTSPOTS.indexOf(hp);
           this.interact(hp.id);
           return;
         }
@@ -224,10 +233,24 @@ export class PrologueScene {
   }
 
   // ---------- 渲染 ----------
-  render(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean): void {
+  render(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean, height: number = H): void {
+    this.zoom = height/H;
+    const selected = HOTSPOTS[this.sel];
+    const focus = this.introT > 0 || this.phase !== 'explore' ? W/2 : selected.x + selected.w/2;
+    this.cropX = Math.max(0,Math.min(W-W/this.zoom, focus-W/(2*this.zoom)));
+    ctx.save();
+    ctx.translate(0,H/2);
+    ctx.scale(this.zoom,this.zoom);
+    ctx.translate(-this.cropX,-H/2);
     const art = a.modern?.keyart ?? null;
     if (art) this.renderModern(ctx, art);
     else this.renderRoom(ctx, a, touch);
+    if (height>H && this.phase==='explore' && !this.dlg && this.introT<=0) {
+      ctx.strokeStyle = '#ffde76';
+      ctx.lineWidth = 2/this.zoom;
+      ctx.strokeRect(selected.x, selected.y, selected.w, selected.h);
+    }
+    ctx.restore();
     if (this.phase === 'transition') {
       this.renderTransition(ctx);
       return;
@@ -235,6 +258,16 @@ export class PrologueScene {
     if (this.phase === 'recap') {
       this.renderRecap(ctx, a, touch);
       return;
+    }
+    if (height>H) {
+      if (this.introT>0) {
+        ctx.fillStyle = 'rgba(4,6,18,.54)';
+        ctx.fillRect(0,(H-height)/2,W,height);
+        drawText(ctx,'没画完的稿',W/2,76,36,'#ffdf8b','center',800);
+        drawText(ctx,'凌晨两点 · 出租屋',W/2,134,18,'#fff','center',600);
+        drawText(ctx,'轻触画面开始',W/2,184,15,COLOR.cyan,'center',600);
+      }
+      return; // 物件名、对白与操作按钮交给竖屏触控层
     }
     // 热点描边 + 标签（A/D 切换、点击或 E 交互）
     if (!this.dlg && this.introT <= 0) this.renderHotspots(ctx, touch);

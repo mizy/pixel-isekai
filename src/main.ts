@@ -39,42 +39,47 @@ function fitCanvas(): void {
   const vh = window.innerHeight;
   const portrait = vh > vw;
   document.body.classList.toggle('portrait', portrait);
-  let availW = vw;
-  let availH = vh;
-  if (isTouchDevice) {
-    if (portrait) {
-      // 竖屏：底部留出摇杆/按键区，画布居中在上方
-      availH = Math.max(1, vh - 214);
-    } else {
-      availW = vw - 8;
-      availH = vh - 8;
-    }
-  }
-  const raw = Math.min(availW / W, availH / H);
-  const cssScale = isTouchDevice || raw < 1 ? raw : Math.max(1, Math.floor(raw));
-  const cssW = Math.max(1, Math.floor(W * cssScale));
-  const cssH = Math.max(1, Math.floor(H * cssScale));
+  const tall = portrait && isTouchDevice;
+  const margin = isTouchDevice && !tall ? 8 : 0;
+  const raw = Math.min((vw-margin)/W, (vh-margin)/H);
+  const cssScale = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
+  const cssW = tall ? vw : Math.max(1,Math.floor(W*cssScale));
+  const cssH = tall ? vh : Math.max(1,Math.floor(H*cssScale));
   canvas.style.width = `${cssW}px`;
   canvas.style.height = `${cssH}px`;
-
-  // 物理像素 backing：CSS 尺寸 × DPR；上限 6× / 2880 宽
   const dpr = window.devicePixelRatio || 1;
-  const physW = cssW * dpr;
-  const physH = cssH * dpr;
-  const scale = Math.max(0.5, Math.min(MAX_RENDER_SCALE, physW / W, physH / H));
-  const bw = Math.max(W, Math.round(W * scale));
-  const bh = Math.max(H, Math.round(H * scale));
+  const scale = Math.min(MAX_RENDER_SCALE, Math.max(1,cssW*dpr/W), tall ? 2880*cssW/(cssH*W) : MAX_RENDER_SCALE);
+  const bw = Math.round(W*scale);
+  const bh = Math.round(tall ? bw*cssH/cssW : H*scale);
   if (canvas.width !== bw || canvas.height !== bh) {
     canvas.width = bw;
     canvas.height = bh;
   }
   currentScale = bw / W;
-  ctx.setTransform(currentScale, 0, 0, bh / H, 0, 0);
+  ctx.setTransform(currentScale, 0, 0, currentScale, 0, 0);
   ctx.imageSmoothingEnabled = false;
-  game?.setRenderScale(currentScale);
+  const top = tall ? parseFloat(getComputedStyle(zone).top) + 40 : 0;
+  game?.setRenderScale(currentScale, tall, top * W / cssW);
   if (game) game.render();
 }
+const fullscreen = document.createElement('button');
+fullscreen.id = 'fullscreen';
+fullscreen.textContent = '全屏';
+if (document.fullscreenEnabled && isTouchDevice) {
+  document.body.appendChild(fullscreen);
+  fullscreen.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { fullscreen.hidden = true; }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+    fitCanvas();
+  });
+}
 window.addEventListener('resize', fitCanvas);
+window.visualViewport?.addEventListener('resize', fitCanvas);
 window.addEventListener('orientationchange', () => window.setTimeout(fitCanvas, 120));
 fitCanvas();
 
@@ -112,6 +117,7 @@ function shortcut(parent: HTMLElement, label: string, key: string, select?: () =
 
 function syncMode(current: Game): void {
   document.body.dataset.gameMode = current.mode;
+  lastJournal = -Infinity;
   menu.replaceChildren();
   actions.replaceChildren();
   if (!isTouchDevice) return;
@@ -146,13 +152,10 @@ function updateJournal(current: Game): void {
   let location = '像素尽头';
   if (current.mode === 'play' || current.mode === 'dialogue') {
     location = current.inDungeon ? '腐朽地牢' : current.regionName();
-    const quest = current.questView();
-    heading = quest.title;
-    detail = quest.lines.filter(Boolean).join(' ');
   } else if (current.mode === 'prologue') {
     location = '第一幕 · 没画完的稿';
     if (current.prologue?.phase === 'recap') heading = '点击继续，前往晨星镇';
-    else if (current.prologue?.phase !== 'transition') heading = '轻触画面中的物件，探索画室';
+    else if (current.prologue?.phase === 'explore' && current.prologue.introT <= 0) heading = current.prologue.selectedLabel;
   } else if (current.mode === 'slots') {
     heading = current.slotMode === 'new' ? '选择新游戏的存档位置' : '选择要管理的存档';
     detail = current.slotMsg || '选择槽位后点确认，已有存档会再次询问。';
@@ -163,6 +166,7 @@ function updateJournal(current: Game): void {
   }
   if (zone.textContent !== location) zone.textContent = location;
   journal.hidden = !heading;
+  journal.classList.toggle('focus-label', current.mode === 'prologue' && !speech && !!current.prologue && current.prologue.sel < 2);
   if (journal.firstElementChild!.textContent !== heading) journal.firstElementChild!.textContent = heading;
   if (journal.lastElementChild!.textContent !== detail) journal.lastElementChild!.textContent = detail;
 }
@@ -215,7 +219,6 @@ status.textContent = "正在绘制晨星镇…";
 loadAssets()
   .then((assets) => {
     game = new Game(assets, ctx);
-    game.setRenderScale(currentScale);
     game.attachInput(input);
     (window as unknown as { __pixelIsekai?: unknown }).__pixelIsekai = {
       game,
