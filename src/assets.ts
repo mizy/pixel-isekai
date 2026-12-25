@@ -27,8 +27,19 @@ export interface EnvAssets {
 export const CAST_CELL: Record<number, number> = {
   16:0, 0:1, 8:2, 2:3, 1:4, 4:5, 5:6, 6:7, 9:8, 10:9, 17:10, 18:11, 19:12, 20:13, 21:14, 22:15,
 };
-const PORTRAIT_ID_BY_INDEX: Record<number, string> = {12:'scene-12',13:'scene-13'};
+/** 对话头像索引 → portraits-hd 文件 id（0/16 主角与 14 位 NPC + 场景徽记 12/13）。 */
+const PORTRAIT_ID_BY_INDEX: Record<number, string> = {
+  0: 'hero', 1: 'geln', 2: 'roland', 4: 'luna', 5: 'rosa', 6: 'aila',
+  8: 'mira', 9: 'balo', 10: 'lily', 12: 'scene-12', 13: 'scene-13',
+  16: 'hero-civil', 17: 'vera', 18: 'ranger', 19: 'tom', 20: 'pip', 21: 'nico', 22: 'bain',
+};
 const PORTRAIT_HD_SCENE_IDS = ['scene-12','scene-13'] as const;
+/** 与 CAST_CELL 同序的 16 位角色半身像（scene-12/13 另载，保持程序化徽记）。 */
+const PORTRAIT_HD_CHAR_IDS = [
+  'hero-civil', 'hero', 'mira', 'roland', 'geln', 'luna', 'rosa', 'aila',
+  'balo', 'lily', 'vera', 'ranger', 'tom', 'pip', 'nico', 'bain',
+] as const;
+const PORTRAIT_HD_IDS = [...PORTRAIT_HD_SCENE_IDS, ...PORTRAIT_HD_CHAR_IDS] as const;
 
 /** 第一幕 · 现代《没画完的稿》高清美术（public/assets/ai/modern/，豆包 Seedream 5.0 Flash 生成） */
 export interface ModernAssets {
@@ -52,7 +63,22 @@ export interface ActorSheets {
   walkBack?: HTMLCanvasElement | null;
 }
 
-// 蓝斗篷沿用同一组关键帧，只替换衣料色阶，保留肤色、头发和金边。
+/**
+ * 蓝斗篷只换「中低明度的青蓝衣料」色域：保留青色镶边/高光与 dawn-skill 里的青色光效，
+ * 也不碰肤色、头发、金边与武器金属反光。
+ */
+function isCloakCloth(r: number, g: number, b: number): boolean {
+  if (!(g > r + 10 && b > g && g > 40)) return false;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  if (mx <= 0 || mx === mn) return false;
+  const v = mx / 255, s = (mx - mn) / mx;
+  let h = mx === g ? 60 * ((b - r) / (mx - mn)) + 120
+    : mx === b ? 60 * ((r - g) / (mx - mn)) + 240
+    : 60 * ((g - b) / (mx - mn)) + 360;
+  h = (h + 360) % 360;
+  return h >= 183 && h <= 216 && s >= 0.33 && v <= 0.6;
+}
+// 蓝斗篷沿用同一组关键帧，只替换衣料色阶，保留青色高光、肤色、头发和金边。
 function royalSheet(source: HTMLImageElement) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 384;
@@ -61,7 +87,7 @@ function royalSheet(source: HTMLImageElement) {
   const pixels = c.getImageData(0, 0, 384, 384);
   const d = pixels.data;
   for (let i = 0; i < d.length; i += 4) {
-    if (d[i + 1] > d[i] + 10 && d[i + 2] > d[i + 1] && d[i + 1] > 40) {
+    if (isCloakCloth(d[i], d[i + 1], d[i + 2])) {
       d[i + 1] *= 0.67;
       d[i + 2] *= 1.55;
     }
@@ -70,35 +96,81 @@ function royalSheet(source: HTMLImageElement) {
   return canvas;
 }
 
+/**
+ * 底部带（y 72–94）里双腿是否真的分成两只靴：中间列存在连续透明间隙才算可分片抬脚。
+ * 长裙/长袍/长发/披风连成一片时返回 null（整格一起小幅起伏，避免横向劈开）。
+ */
+function legSplitRow(source: HTMLImageElement, x: number, y: number): number | null {
+  try {
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 96;
+    const g = probe.getContext('2d', { willReadFrequently: true })!;
+    g.drawImage(source, x, y, 96, 96, 0, 0, 96, 96);
+    const d = g.getImageData(0, 0, 96, 96).data;
+    const solid = (px: number, py: number) => d[(py * 96 + px) * 4 + 3] > 110;
+    let bottom = -1;
+    for (let py = 95; py >= 0 && bottom < 0; py--)
+      for (let px = 0; px < 96; px++) if (solid(px, py)) { bottom = py; break; }
+    if (bottom < 0) return null;
+    let gapTop = -1;
+    for (let py = bottom; py >= 60; py--) {
+      let left = false, right = false, mid = false;
+      for (let px = 0; px < 96; px++) if (solid(px, py)) {
+        if (px < 46) left = true; else if (px > 50) right = true; else mid = true;
+      }
+      if (left && right && !mid) gapTop = py;
+      else break;
+    }
+    if (gapTop < 72 || bottom - gapTop + 1 < 5) return null;
+    let leftPx = 0, rightPx = 0;
+    for (let py = gapTop; py <= bottom; py++)
+      for (let px = 0; px < 96; px++) if (solid(px, py)) { if (px < 48) leftPx++; else rightPx++; }
+    return leftPx >= 25 && rightPx >= 25 ? gapTop : null;
+  } catch {
+    return null;
+  }
+}
+
 function townWalk(source: HTMLImageElement) {
   const strip = document.createElement('canvas');
   strip.width = 768;
   strip.height = 1536;
   const c = strip.getContext('2d')!;
-  // 每人八步，按靴底分片抬脚，保持脸和衣饰的像素不变。
-  for (let i = 2; i < 16; i++)
+  // 每人八步，相位与 playFrames 的 animT 一致（stride 0..1，sin）。
+  // 只有底部带确实分成两只靴（中间透明间隙连续 ≥5 行）的格才分片抬脚/横移；
+  // 长裙/长袍/长发/披风连成一片的格整格小幅起伏，不横向劈开接缝。
+  for (let i = 2; i < 16; i++) {
+    const x = (i % 4) * 96,
+      y = (i >> 2) * 96,
+      v = i * 96;
+    const split = legSplitRow(source, x, y);
     for (let k = 0; k < 8; k++) {
-      const x = (i % 4) * 96,
-        y = (i >> 2) * 96,
-        u = k * 96,
-        v = i * 96;
+      const u = k * 96;
       const stride = Math.sin((k * Math.PI) / 4);
+      const bob = Math.round(Math.abs(stride) * 2);
+      if (split === null) {
+        c.drawImage(source, x, y, 96, 96, u, v - bob, 96, 96);
+        continue;
+      }
+      const legH = 96 - split;
       for (let j = 0; j < 2; j++) {
         const step = stride * (j ? 1 : -1);
         c.drawImage(
           source,
           x + 48 * j,
-          y + 79,
+          y + split,
           48,
-          17,
+          legH,
           u + j * 48 + Math.round(step * 2),
-          v + 79 - Math.round(Math.max(0, step) * 6),
+          v + split - bob - Math.round(Math.max(0, step) * 6),
           48,
-          17,
+          legH,
         );
       }
-      c.drawImage(source, x, y, 96, 81, u, v - Math.round(Math.abs(stride) * 2), 96, 81);
+      // 上半身最后绘制，盖住抬脚起点，接缝列本身透明不会切到衣料。
+      c.drawImage(source, x, y, 96, split, u, v - bob, 96, split);
     }
+  }
   return strip;
 }
 
@@ -244,11 +316,11 @@ export async function loadAssets(): Promise<Assets> {
     loadOptional(base+'web/guild.webp'),
     loadOptional(base+'web/paving.webp'),
     loadOptional(base+'web/dawn-cast-back.webp'),
-    ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
+    ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
   const sprites = {slime, goblin};
   const portraitsHd: Record<string, HTMLImageElement> = {};
-  PORTRAIT_HD_SCENE_IDS.forEach((id, i) => {
+  PORTRAIT_HD_IDS.forEach((id, i) => {
     const img = hdImgs[i];
     if (img) portraitsHd[id] = img;
   });

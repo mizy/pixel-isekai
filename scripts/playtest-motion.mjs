@@ -113,6 +113,205 @@ try {
   console.log('npcBack', npcBack);
   assert(npcBack.movingUp >= 4 && npcBack.walk.length >= 4, 'NPC 背面行走帧不足');
   assert(npcBack.idle.length >= 1, 'NPC 朝上驻足未用背面立绘');
+
+  // 对话头像：真实绘制路径（主画布 drawImage 参数）必须命中 512 头肩半身像，含此前缺图的老皮（portrait 20）。
+  const dialogueHd = await page.evaluate(async () => {
+    const g = window.__pixelIsekai.game;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const probe = async (id, hdId) => {
+      g.debugPlay();
+      g.debugNewGame(0, true);
+      g.debugTalk(id);
+      const hd = g.assets.portraitsHd[hdId];
+      const cast = g.assets.actors?.cast;
+      const orig = CanvasRenderingContext2D.prototype.drawImage;
+      let avatarSrc = null, castAvatar = false, sawHd = false;
+      CanvasRenderingContext2D.prototype.drawImage = function (...args) {
+        if (args.length === 9) {
+          const [img, , , , , dx, dy, dw, dh] = args;
+          // 对话框头像框固定 (16,182) 80×80。
+          if (dx === 16 && dy === 182 && dw === 80 && dh === 80) {
+            avatarSrc = img;
+            if (img === cast) castAvatar = true;
+            if (img === hd) sawHd = true;
+          }
+        }
+        return orig.apply(this, args);
+      };
+      try {
+        for (let i = 0; i < 40 && !sawHd; i++) await sleep(30);
+        return { id, hdId, portrait: g.dialogue?.lines?.[0]?.portrait, sawHd, castAvatar, avatarMatched: avatarSrc === hd, hdSize: hd ? [hd.naturalWidth, hd.naturalHeight] : null };
+      } finally {
+        CanvasRenderingContext2D.prototype.drawImage = orig;
+      }
+    };
+    const a = await probe('mira', 'mira');
+    const b = await probe('pip', 'pip');
+    g.debugPlay();
+    const ids = ['hero-civil','hero','mira','roland','geln','luna','rosa','aila','balo','lily','vera','ranger','tom','pip','nico','bain'];
+    const portraitCount = ids.filter((id) => (g.assets.portraitsHd[id]?.naturalWidth ?? 0) === 512 && (g.assets.portraitsHd[id]?.naturalHeight ?? 0) === 512).length;
+    return { a, b, portraitCount, scene12: !!g.assets.portraitsHd['scene-12'], scene13: !!g.assets.portraitsHd['scene-13'] };
+  });
+  console.log('dialogueHd', dialogueHd);
+  assert.equal(dialogueHd.portraitCount, 16, '16 张 HD 半身像未全部加载');
+  assert(dialogueHd.scene12 && dialogueHd.scene13, '场景头像 scene-12/13 丢失');
+  assert(dialogueHd.a.portrait === 8 && dialogueHd.a.avatarMatched && dialogueHd.a.sawHd && !dialogueHd.a.castAvatar, '米拉对话未命中 HD 半身像');
+  assert(dialogueHd.b.portrait === 20 && dialogueHd.b.avatarMatched && dialogueHd.b.sawHd && !dialogueHd.b.castAvatar, '老皮对话未命中 HD 半身像');
+
+  // 行走条：连成一片的裙装/长袍/披风格不得横向劈开；真实步态条底部左右半幅不得出现 6px 级错位跳变。
+  const walkSeams = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const a = g.assets.actors;
+    const read = (src) => {
+      const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.drawImage(src, 0, 0);
+      return { w, h, d: ctx.getImageData(0, 0, w, h).data };
+    };
+    const classify = (img) => {
+      const { w, d } = read(img);
+      const out = [];
+      for (let i = 2; i < 16; i++) {
+        const ox = (i % 4) * 96, oy = ((i / 4) | 0) * 96;
+        const solid = (x, y) => d[((oy + y) * w + ox + x) * 4 + 3] > 110;
+        let bottom = -1;
+        for (let y = 95; y >= 0 && bottom < 0; y--) for (let x = 0; x < 96; x++) if (solid(x, y)) { bottom = y; break; }
+        let gapTop = -1;
+        for (let y = bottom; y >= 60; y--) {
+          let left = false, right = false, mid = false;
+          for (let x = 0; x < 96; x++) if (solid(x, y)) { if (x < 46) left = true; else if (x > 50) right = true; else mid = true; }
+          if (left && right && !mid) gapTop = y; else break;
+        }
+        const split = gapTop >= 0 && bottom - gapTop + 1 >= 5 ? gapTop : null;
+        let seamSolid = 0;
+        if (split !== null) for (let y = split; y <= bottom; y++) for (let x = 46; x <= 50; x++) if (solid(x, y)) seamSolid++;
+        out.push({ i, split, seamSolid });
+      }
+      return out;
+    };
+    const analyze = (stripImg, cls) => {
+      const s = read(stripImg);
+      const out = [];
+      for (let i = 2; i < 16; i++) {
+        const info = cls.find((c) => c.i === i);
+        const frames = [];
+        for (let k = 0; k < 8; k++) {
+          const ox = k * 96, oy = i * 96;
+          let lb = -1, rb = -1, hash = 0;
+          for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) {
+            const idx = ((oy + y) * s.w + ox + x) * 4;
+            hash = (Math.imul(hash, 31) + s.d[idx] + s.d[idx + 1] * 3 + s.d[idx + 2] * 7 + s.d[idx + 3] * 11) >>> 0;
+          }
+          // 量底部带里左/右半幅各自的最低实心行；分片抬脚会让两边差 6px。
+          for (let y = 95; y >= 60 && (lb < 0 || rb < 0); y--) for (let x = 0; x < 96; x++) {
+            if (s.d[((oy + y) * s.w + ox + x) * 4 + 3] <= 110) continue;
+            if (x < 48) { if (lb < 0) lb = y; } else if (rb < 0) rb = y;
+          }
+          frames.push({ lb, rb, diff: Math.abs(lb - rb), hash });
+        }
+        out.push({ i, split: info.split, seamSolid: info.seamSolid, uniq: new Set(frames.map((f) => f.hash)).size, maxDiff: Math.max(...frames.map((f) => f.diff)) });
+      }
+      return out;
+    };
+    const frontClass = classify(a.cast), backClass = classify(a.castBack);
+    const front = analyze(a.walk, frontClass), back = analyze(a.walkBack, backClass);
+    const nonSep = front.filter((c) => c.split === null).map((c) => c.i);
+    const seamJump = Math.max(...front.filter((c) => c.split === null).map((c) => c.maxDiff), ...back.filter((c) => c.split === null).map((c) => c.maxDiff));
+    const seamSolid = Math.max(0, ...front.filter((c) => c.split !== null).map((c) => c.seamSolid), ...back.filter((c) => c.split !== null).map((c) => c.seamSolid));
+    return { nonSep, front, back, seamJump, seamSolid };
+  });
+  console.log('walkSeams', { nonSep: walkSeams.nonSep, seamJump: walkSeams.seamJump, seamSolid: walkSeams.seamSolid, front: walkSeams.front.map((c) => `${c.i}:${c.split ?? '-'}:u${c.uniq}:d${c.maxDiff}`), back: walkSeams.back.map((c) => `${c.i}:${c.split ?? '-'}:u${c.uniq}:d${c.maxDiff}`) });
+  assert.deepEqual(walkSeams.nonSep, [2, 5, 6, 7, 10], '裙装/长袍/披风格分类变化');
+  assert(walkSeams.seamJump <= 2, '非分片格出现 6px 级接缝跳变：' + walkSeams.seamJump);
+  assert.equal(walkSeams.seamSolid, 0, '可分片格的分割列穿过了实心衣料');
+  for (const side of [walkSeams.front, walkSeams.back]) {
+    assert(side.every((c) => c.uniq >= 3), '行走条帧重复过多');
+    assert(side.filter((c) => c.split !== null).every((c) => c.uniq >= 4), '可分片格步态帧不足');
+  }
+
+  // 影子：角色只保留 playFrames 自带的脚下椭圆（1 层），不再叠加 drawShadow 的日照投影。
+  const shadow = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.debugNewGame(0, true);
+    const p = g.player;
+    const saved = { x: p.x, y: p.y };
+    const npcPos = g.npcs.map((n) => [n, n.x, n.y]);
+    const monPos = g.monsters.map((m) => [m, m.x, m.y]);
+    p.x = 200 * 16 + 8; p.y = 120 * 16 + 8;
+    for (const n of g.npcs) { n.x = 10; n.y = 10; }
+    for (const m of g.monsters) { m.x = 10; m.y = 10; }
+    const camX = p.x - 200, camY = p.y - 150;
+    const canvas = document.createElement('canvas'); canvas.width = 480; canvas.height = 270;
+    const ctx = canvas.getContext('2d');
+    const footX = p.x - camX, footY = p.y - camY;
+    let shadowRects = 0, ellipseFills = 0;
+    const origFillRect = CanvasRenderingContext2D.prototype.fillRect;
+    const origFill = CanvasRenderingContext2D.prototype.fill;
+    CanvasRenderingContext2D.prototype.fillRect = function (x, y, w, h) {
+      if (this === ctx) {
+        const st = String(this.fillStyle).replace(/\s+/g, '');
+        if ((st.includes('18,21,48') || st.includes('8,12,31')) && Math.abs(x - footX) < 40 && Math.abs(y - footY) < 24) shadowRects++;
+      }
+      return origFillRect.call(this, x, y, w, h);
+    };
+    CanvasRenderingContext2D.prototype.fill = function (...args) {
+      if (this === ctx) {
+        const st = String(this.fillStyle).replace(/\s+/g, '');
+        if (st.includes('100b2699') || st.includes('16,11,38')) ellipseFills++;
+      }
+      return origFill.apply(this, args);
+    };
+    try {
+      g.renderDepthEntities(ctx, camX, camY);
+    } finally {
+      CanvasRenderingContext2D.prototype.fillRect = origFillRect;
+      CanvasRenderingContext2D.prototype.fill = origFill;
+      p.x = saved.x; p.y = saved.y;
+      for (const [n, x, y] of npcPos) { n.x = x; n.y = y; }
+      for (const [m, x, y] of monPos) { m.x = x; m.y = y; }
+    }
+    return { shadowRects, ellipseFills, foot: [footX, footY] };
+  });
+  console.log('shadow', shadow);
+  assert.equal(shadow.shadowRects, 0, '角色仍叠加了 drawShadow 第二层影子');
+  assert.equal(shadow.ellipseFills, 1, '角色脚下椭圆影子数量应为 1');
+
+  // 蓝斗篷换色：只改衣料色域，不改高光/青色光效（dawn-skill 的亮青像素必须原样保留）。
+  const royal = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    g.debugNewGame(0, true);
+    const a = g.assets.actors;
+    const read = (src) => {
+      const c = document.createElement('canvas'); c.width = 384; c.height = 384;
+      const x = c.getContext('2d'); x.drawImage(src, 0, 0);
+      return x.getImageData(0, 0, 384, 384).data;
+    };
+    const diff = (src, dst) => {
+      const A = read(src), B = read(dst);
+      let changed = 0, nonCloak = 0, brightCandidates = 0, brightChanged = 0;
+      for (let i = 0; i < A.length; i += 4) {
+        if (A[i + 3] <= 128) continue;
+        const r = A[i], gg = A[i + 1], b = A[i + 2];
+        const old = gg > r + 10 && b > gg && gg > 40;
+        const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+        const v = mx / 255, s = mx ? (mx - mn) / mx : 0;
+        let h = mx === gg ? 60 * ((b - r) / (mx - mn)) + 120 : mx === b ? 60 * ((r - gg) / (mx - mn)) + 240 : 60 * ((gg - b) / (mx - mn)) + 360;
+        h = (h + 360) % 360;
+        const cloak = old && h >= 183 && h <= 216 && s >= 0.33 && v <= 0.6;
+        const changedPx = Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) > 0;
+        if (changedPx) { changed++; if (!cloak) nonCloak++; }
+        if (old && v > 0.6) { brightCandidates++; if (changedPx) brightChanged++; }
+      }
+      return { changed, nonCloak, brightCandidates, brightChanged };
+    };
+    return { hero: diff(a.hero, a.royal), skill: diff(a.skill, a.royalSkill) };
+  });
+  console.log('royalRecolor', royal);
+  assert(royal.hero.changed > 1000 && royal.skill.changed > 1000, '蓝斗篷换色未生效');
+  assert.equal(royal.hero.nonCloak, 0, '蓝斗篷换色改到了非衣料像素');
+  assert.equal(royal.skill.nonCloak, 0, '技能表换色改到了非衣料像素');
+  assert.equal(royal.skill.brightChanged, 0, '青色光效/高光被染蓝');
+  assert(royal.skill.brightCandidates > 0, '未找到青色高光像素样本');
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

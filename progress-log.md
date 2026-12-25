@@ -421,3 +421,14 @@ Chrome 构建版 playtest 248 项通过，竖屏加载失败重试、方向切�
 现在绘制前量出每格最后一行的较实像素（alpha>90），按各自缩放比例把绘制下移，摊位/树/建筑/道具统一贴地；新增 16 角色背面立绘 dawn-cast-back.webp（参考 dawn-cast 同序生成，scripts/pack-cast-back.mjs 去背切格），朝上行走用背面八步条、驻足用背面立绘，图缺则回退正面。
 
 验证：pnpm typecheck、pnpm build 通过；playtest-motion（新增 NPC 背面步态采样：巴洛朝上走命中背面步态条 4 帧、驻足命中背面立绘）、playtest-paving、playtest-lanes、playtest-portrait 通过；完整 playtest 首轮在莉莉对话前状态为 0（与本次改动无关的偶发），复跑 248/248 通过，控制台与页面异常 0。阻断 dawn-cast-back.webp 时回退正面步态、无报错。同机位修复前后截图对比：市集货车、药铺、公会、工坊、树木的实体底边由悬空 2.7–7.3px 变为贴着各自锚点（误差 <0.1px）。截图在 .shots/mobile-user.png（修复后城镇）、.shots/npc-back-walk.png、.shots/npc-back-fallback.png。
+
+### 1.12.0 对话半身像、行走与建筑比例
+
+- 新美术：豆包 Seedream 5.0 Flash 生成 4×4 头肩半身像图集（首轮误出全身稿弃用，第二轮采用，原稿 1536×1536 SHA256 cea07cf1…）；`scripts/pack-cast-portraits.mjs` 品红去背切 16 格，等比居中入 512×512 PNG，写入 `public/assets/ai/portraits-hd/`（覆盖 10 张旧头像并新增 vera/ranger/tom/pip/nico/bain；scene-12/13 未动）。提示词/哈希见 `docs/art/cast-portraits.txt` 与 `docs/art/dawn-prompts.json#castPortraits`。`PORTRAIT_ID_BY_INDEX` 补全 18 项，`drawDialogue` 改为 HD → cast → 旧小表。
+- 背面图集：`scripts/pack-cast-back.mjs` 改为按正面 `dawn-cast.webp` 同格可见身高与脚底行逐格对齐；实测正/背中位身高均 72px，16 格身高差最大 0px、脚底差最大 0px（产物 SHA256 fba50774…）。
+- 行走：`townWalk` 逐格分析底部带 y72–94。连成一片的 5 格（2/5/6/7/10：米拉/露娜/罗莎/艾拉/薇拉）整格小幅起伏，左右半幅最低点差 seamJump=0（旧分片在峰值会抬 6px）；可分片格按中心透明间隙起点切分（分割列实心像素 0，抬 6px / 横移 ±2px 保持原节奏），帧相位仍为 sin(kπ/4)。
+- 建筑：`fronts` 宽度改由原图格宽高比反推（比例误差全部 0%；旧误差 cell0 -23.1%、cell3 -11.5%、cell6 +31.7%、cell8 -16.7%），塔楼 96×200→108.6×200（旧 -11.6%），公会/铁匠铺、民居/药铺/酒馆同样 0%；`cottage()` 整张一次绘制，上下段纵向缩放差 14–19% → 0；门/台阶共用 entries 并按新宽度更新，火把 y 加 drop 2.72–5.95px；`markSolid` 与碰撞未改。
+- 单层影子：移除 `game.ts` actors 循环的 `drawShadow`；真实绘制路径断言 shadowRects=0、ellipseFills=1。
+- 蓝斗篷：换色限制在青蓝衣料色域（H 183–216°、S≥0.33、V≤0.6）；hero→royal 改 3442 个可见像素、skill→royalSkill 改 3321 个，非衣料改动 0，亮青高光候选 15/19 个全部保留（brightChanged=0）。
+- 清理：删除 `public/assets/ai/sprites/*` 12 张旧表（968KB，src/scripts 无加载引用）；`ai/env` 回退与旧 `ai/portraits.png` 小表保留。
+- 验证：`pnpm typecheck`、`pnpm build` 通过；`playtest-motion`（dev 5183 与 preview 5184）通过（NPC 背面走 5 帧/驻足背面立绘、mira/pip 对话命中 512 HD 且 castAvatar=false、seamJump=0、seamSolid=0、shadowRects=0/ellipseFills=1、蓝斗篷 nonCloak=0/brightChanged=0）；`playtest-paving`（active true/false 两组 stable=true holes=false，heroPixels 81/81，cache 12）、`playtest-lanes`（visited 3418 格，problems=[]，过桥→公会→米拉 OK）、`playtest-portrait`（portrait OK）通过；完整 `playtest` 首轮 248/248 通过（failed null，consoleErrors 0，pageErrors 0，81 张截图）。同机位截图/联系表在 `.verify/art-review/fix-v1.12.0/`（dialogue-{mira,pip,vera,roland,tom,geln}、market、guild、north-gate、house-{south,orange,blue,brown}、herb-shop、mill、tower、smithy、npc-walking-up、walk-contact-sheet、cast-portraits-contact-sheet）。

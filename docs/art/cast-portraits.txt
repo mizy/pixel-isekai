@@ -1,0 +1,31 @@
+Doubao web · Seedream 5.0 Flash（2026-12-25）· 原创 16 角色对话 HD 半身像图集，项目自用。
+参考图：public/assets/web/dawn-cast.webp 放大到 1536×1536 铺纯品红底 #FF00FF（/tmp/cah-back/dawn-cast-ref.png，SHA256 f5f9e370310d237cebd2bbb60e2c703190f18265fdffc66cfcf6103f459fb8d6）。
+原稿 1536×1536，四行四列各 16 个半身像；`node scripts/pack-cast-portraits.mjs <原稿.png> public/assets/ai/portraits-hd <联系表.png> <元数据.json>`：
+品红去背 + 边缘去溢色 → 投影找 16 格 → 各格 bbox 等比居中入 512×512 透明方图（3.5% 边距）→ 16 张 RGBA PNG。
+格序 = src/assets.ts CAST_CELL：hero-civil、hero、mira、roland、geln、luna、rosa、aila、balo、lily、vera、ranger、tom、pip、nico、bain；scene-12/13.png 未动。
+首轮（/tmp/cah-portraits/doubao-result-1.png，SHA256 bb9c9f377b2b9f636a0941642f6bb62e99f8b102be4d9e37e84c5cfa29e403e7）误出全身小人，弃用并重出；第二轮为头肩半身像，逐格核对帽子/发型/配色与正面 dawn-cast 一致。
+采用原稿：/tmp/cah-portraits/r2/doubao-result-1.png（SHA256 cea07cf1ed1680681ffe22f06772fce60a078d6bf25bf06df971bebcce7d7378）
+采用原稿元数据：/tmp/cah-portraits/r2/doubao-result.json（SHA256 e9ca6b54df12b4fd76b23b9201080470339b38af49e7a2fd094c1b4900e63905）
+联系表：.verify/art-review/fix-v1.12.0/cast-portraits-contact-sheet.png（不入库）
+
+产物 SHA256（public/assets/ai/portraits-hd/）：
+hero-civil.png 8d4226df25c29108ab7e778e8f7572dec1da7b304e6b45b23a3be939de9b9c2e
+hero.png       5e44512136a56002150463fcf2d6ead672bbaad9b5382ba8de7d355ba0cf7495
+mira.png       35197f3942a56b8eefe20b70b307ac678a8bedd509eba851c2f22bced0ca2b72
+roland.png     d12c9ea0465ab13ace5e3bd483ebd63ae8241d33e12803482d0350eb8f76ae7a
+geln.png       abfcefa9ec59bb37f868cea444ee98c9df79484b619331b7526f6788a35de71d
+luna.png       2ea40d94446c978667fca8a9130037a4c21888653dc514b8d37113c0a9cae9fd
+rosa.png       7627c3622fedcf587b95ecb6cb398e02f84855fbc4755ec0931b6ee6f4b81edd
+aila.png       0a809169499595f87e0eeaa8afe9c60787d06fdc962200607872fca5d8f564e1
+balo.png       2ba4a004fc15f5d50a98cea172099acd95ad1f86137119e88441d1ea1b13bcbb
+lily.png       edf6bc36c4777e52f2ff10986f66159c46f63dd40ded9e96b2536bfeec270a7b
+vera.png       aad1922692f47886488890a0475b1832b05123d60174e85ba3ca543fc878be93
+ranger.png     69c54c6f3b58f0de4035c1c83c03b81d419352c678a31ed9687261251d9da73a
+tom.png        ab66689979cf110d0920a4812e92b1043b22c4c65f40e7f242e3f59338a5ce1a
+pip.png        bd78d05f0be25d73d45b72046d70356f665b938f7cc216be2ef12d5b804fde73
+nico.png       2d313f021ab48a370709e83395d48c1833a32ac6b19ffd594fe26735d38332bf
+bain.png       13050b1c34b936413ff104e662f42b89b0dc28cb84233b9ac09a16f30bb03fec
+（scene-12.png / scene-13.png 保持原文件 8d7b363a… / 48066bf8…）
+
+Prompt：
+Create a SQUARE pixel-art DIALOGUE PORTRAIT ATLAS of 16 HEAD-AND-SHOULDERS BUSTS, 4 columns x 4 rows, one bust per cell. CLOSE-UP framing: each character is cropped at the chest; only head, hair, hat, face, neck, shoulders and upper chest are visible. Do NOT draw legs, boots, feet, hips, waists or full bodies. Each bust is large, filling about 85 percent of its square cell, centered, facing the viewer. Keep the same 16 characters in the same order and grid positions as the reference image, with identical identity, hairstyle, hat, costume colors and accessories: top row left to right teal short-coat navy spiky-haired young man, royal blue gold-caped young man, red-haired girl in blue feathered hat, silver-helmeted red-caped guard; second row brown-bearded dwarf blacksmith with goggles, purple witch-hat girl, red-dress innkeeper with headband, white-hooded long pale-blue-haired girl; third row green-hatted mustached merchant, blonde girl in red feathered cap, green-haired flower girl, dark green hooded ranger; bottom row tousled brown-haired boy, red-capped white-bearded old man, orange twin-tailed girl with yellow bows, dark-skinned armored soldier. Charming detailed Japanese fantasy RPG 16-bit pixel art, dark ink pixel outlines, jewel colors with golden embroidery, vivid hair glints. Solid flat pure magenta background (#FF00FF) covering the whole background, no gradient, no scenery, no cast shadows, no frames, no borders, no labels, no text, no extra characters. Clear magenta gutters between the 16 square cells.

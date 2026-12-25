@@ -254,3 +254,9 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 
 ### 1.11.1 贴地与背面行走
 新增 dawn-cast-back.webp：16 角色背面立绘（与 dawn-cast 同序，豆包 Seedream 5.0 Flash 参考正面图生图），来源、原稿哈希与打包见 docs/art/cast-back.txt，打包脚本 scripts/pack-cast-back.mjs。
+
+### 1.12.0 对话半身像与背面图集
+- `public/assets/ai/portraits-hd/{hero,hero-civil,mira,roland,geln,luna,rosa,aila,balo,lily,vera,ranger,tom,pip,nico,bain}.png`（16 张 512×512 RGBA 透明 PNG）：豆包网页版 Seedream 5.0 Flash（2026-12-25）参考 `public/assets/web/dawn-cast.webp` 放大铺品红底（1536×1536）生成 4×4 头肩像图集，经 `scripts/pack-cast-portraits.mjs` 品红去背、投影找格、各格 bbox 等比居中入 512 方图（3.5% 边距）。首轮误出全身稿弃用；采用原稿 SHA256 `cea07cf1ed1680681ffe22f06772fce60a078d6bf25bf06df971bebcce7d7378`，提示词、哈希见 `docs/art/cast-portraits.txt` 与 `docs/art/dawn-prompts.json#castPortraits`。`scene-12.png` / `scene-13.png` 保持原文件。**AI disclosure：16 张对话半身像由 AI 生成。**
+- `public/assets/web/dawn-cast-back.webp` 由 `scripts/pack-cast-back.mjs` 重打包：按正面 `dawn-cast.webp` 同格可见身高（中位 72px）与脚底行（93/94，格 96，脚底锚 94）对齐；16 格身高差最大 0px、脚底差最大 0px。产物 SHA256 `fba507741e9300842bc75c409acbc81f59a1ed70a0b518db7635b21211b17cd5`，见 `docs/art/cast-back.txt`。
+- 清理死素材：移除 `public/assets/ai/sprites/*`（12 张旧 12/21 四向表/动作表，共 968KB）；运行时自 v1.9 起改加载 `public/assets/web/dawn-*.webp`，src/scripts 无加载引用。`scripts/ai-art/*` 历史生成脚本、`src/asset-meta.json` 元数据与 `public/assets/ai/env/*` 缺图回退保留；`public/assets/ai/portraits.png` 旧 40×40 小表仍作非常规索引回退加载。
+- `royalSheet`（`src/assets.ts`）换色收窄到中低明度青蓝衣料色域（色相 183–216°、S≥0.33、V≤0.6），不再染蓝青色高光与 dawn-skill 里的青色光效。

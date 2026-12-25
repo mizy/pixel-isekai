@@ -817,41 +817,52 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     const ax = x + (aiSprite?.ox ?? 0), ay = y + (aiSprite?.oy ?? 0);
     const base=(b.tz+b.th)*TILE;
     const bw=b.tw*TILE;
+    const center=x+bw/2;
     const house=b.kind==='house';
     const customH=b.kind==='tower'?200:house?Math.max(142,bw*1.28):b.kind==='smithy'?166:bw;
     const visualW=house?Math.max(126,bw*1.2):b.kind==='smithy'?bw+18:bw;
     const left=x+(bw-visualW)/2;
     const facade=guild && (b.kind==='guild'||b.kind==='tower'||b.kind==='smithy');
     const shop=lanes && (b.kind==='tavern'||b.kind==='house');
-    if (shop||facade) {
-      const center=x+bw/2;
-      const offset=house && (houseIndexByBuilding.get(b)??0)%2 ? visualW*.23 : 0;
+    // 立面/商铺/小屋只固定高度，宽度按原图格宽高比推出（不拉伸变形）；贴地 drop 按同一比例换算。
+    const facadeCell: readonly [number, number, number, number] | null = facade
+      ? (b.kind === 'tower' ? [86, 354, 222, 409] : [b.kind === 'guild' ? 10 : 396, 0, 370, 349])
+      : null;
+    const facadeH = customH;
+    const facadeW = facadeCell ? facadeH * facadeCell[2] / facadeCell[3] : 0;
+    const facadeDrop = facadeCell && guild
+      ? solidBottomPad(guild, facadeCell[0], facadeCell[1], facadeCell[2], facadeCell[3]) * facadeH / facadeCell[3]
+      : 0;
+    const houseBlue = house && (houseIndexByBuilding.get(b) ?? 0) % 2 === 0;
+    const shopCell: readonly [number, number, number, number] | null = shop && lanes
+      ? (b.kind === 'tavern' ? [251, 495, 249, 255] : houseBlue ? [510, 28, 222, 225] : [265, 28, 225, 238])
+      : null;
+    const shopH = customH + (house ? 7 : 0);
+    const shopW = shopCell ? shopH * shopCell[2] / shopCell[3] : 0;
+    const shopDrop = shopCell && lanes
+      ? solidBottomPad(lanes, shopCell[0], shopCell[1], shopCell[2], shopCell[3]) * shopH / shopCell[3]
+      : 0;
+    const atlasLeft = facadeCell ? center - facadeW / 2 : shopCell ? center - shopW / 2 : left;
+    const atlasW = facadeCell ? facadeW : shopCell ? shopW : visualW;
+    if (shop || facade) {
+      const offset=house && !houseBlue ? shopW*.23 : 0;
       entries.push({x:center,y:base,width:bw,door:center+offset,guild:b.kind==='guild'});
     }
     jobs.push({
-      x0: Math.min(left, ax), x1: Math.max(left + visualW, ax + sw),
-      y0: Math.min(y, ay,facade||shop?base-customH-(house?7:0):y), y1: Math.max(base + 12, ay + sh),
+      x0: Math.min(atlasLeft, ax), x1: Math.max(atlasLeft + atlasW, ax + sw),
+      y0: Math.min(y, ay, facadeCell ? base - facadeH + facadeDrop : shopCell ? base - shopH + shopDrop : y),
+      y1: Math.max(base + 12, ay + sh, facadeCell ? base + facadeDrop : shopCell ? base + shopDrop : 0),
       y: (b.tz + b.th) * TILE, radius: b.tw * TILE / 2,
       draw: (c) => {
-        if (facade) {
+        if (facadeCell && guild) {
           c.imageSmoothingEnabled=true;
-          if (b.kind==='tower') {
-            // 塔楼整张绘制：按底部半透明边量出下移量，让塔基落到地面。
-            const drop=solidBottomPad(guild,86,354,222,409)*customH/409;
-            c.drawImage(guild,86,354,222,409,x,base-customH+drop,bw,customH);
-          } else {
-            const sx=b.kind==='guild'?10:396;
-            const drop=solidBottomPad(guild,sx,0,370,349)*customH/349;
-            c.drawImage(guild,sx,0,370,349,left-5,base-customH+drop,visualW+10,customH);
-          }
-        } else if(shop){
+          c.drawImage(guild,facadeCell[0],facadeCell[1],facadeCell[2],facadeCell[3],
+            atlasLeft,base-facadeH+facadeDrop,facadeW,facadeH);
+        } else if(shopCell && lanes){
           c.imageSmoothingEnabled=true;
-          const blue=(houseIndexByBuilding.get(b)??0)%2===0;
-          if(b.kind==='tavern'){
-            const drop=solidBottomPad(lanes,251,495,249,255)*bw/255;
-            c.drawImage(lanes,251,495,249,255,x,base-bw+drop,bw,bw);
-          }
-          else cottage(c,lanes,blue?510:265,28,blue?222:225,238,left,base,visualW,customH,7);
+          if(b.kind==='tavern') c.drawImage(lanes,shopCell[0],shopCell[1],shopCell[2],shopCell[3],
+            atlasLeft,base-shopH+shopDrop,shopW,shopH);
+          else cottage(c,lanes,shopCell[0],shopCell[1],shopCell[2],shopCell[3],atlasLeft,base,shopW,shopH);
         }else drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0);
       },
     });
@@ -879,17 +890,15 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   // 建筑格号、中心列、门槛行、实体宽度、屋顶高度。北门两侧实心，门洞对准官道。
   // 固定门槛，只拉开底层檐口与地面的间距。屋顶、窗台和牌匾按原图高度绘制。
   function cottage(c:CanvasRenderingContext2D, atlas:HTMLImageElement, sx:number,sy:number,sw:number,sh:number,
-     left:number,base:number,w:number,h:number,extra:number){
-    const split=Math.round(sh*.67);
-    const topH=Math.round(h*split/sh);
-    // 下半段的半透明底边按它自己的缩放比例换算，整体下移让墙脚/门槛踩实地面。
-    const drop=solidBottomPad(atlas,sx,sy+split,sw,sh-split)*(h-topH+extra)/(sh-split);
-    const top=base-h-extra+drop;
-    c.drawImage(atlas,sx,sy,sw,split,left,top,w,topH+.2);
-    c.drawImage(atlas,sx,sy+split,sw,sh-split,left,top+topH,w,h-topH+extra);
+     left:number,base:number,w:number,h:number){
+    // 整张一次绘制：上下不再分段缩放，避免墙面在约 2/3 高处出现横向错位楞。
+    // 底边半透明羽化按同一比例下移，墙脚/门槛仍落到地面锚点。
+    const drop=solidBottomPad(atlas,sx,sy,sw,sh)*h/sh;
+    c.drawImage(atlas,sx,sy,sw,sh,left,base-h+drop,w,h);
   }
-  const frontSize:Partial<Record<number,[number,number]>>={
-    0:[112,155],1:[123,139],2:[119,138],3:[120,114],4:[104,89],5:[103,82],8:[115,130]
+  // 各正面格的高度；宽度一律由 lanes 原图格宽高比反推（不拉伸变形）。
+  const frontHeights:Partial<Record<number,number>>={
+    0:155,1:139,2:138,3:114,4:89,5:82,8:130
   };
   const fronts = [
     [0, 142, 153, 5, 7],
@@ -913,38 +922,40 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       } else markSolid(start, tz - 1, tiles, 2);
       const x = tileToWorld(tx),
         y = (tz + 1) * TILE;
-      // 门槛固定。住宅门占原图约 1/4，塔楼和店面各用自己的立面尺度。
-      const [width,height] = frontSize[cell] ?? [tiles*TILE*1.08,high*TILE];
-      const extra=cell===1?10:cell===2?5:cell===8?8:0;
-      if(!gate && cell!==4 && cell!==5) {
-        const offset=cell===1?.21:cell===8?.23:cell===3?-.12:0;
-        entries.push({x,y,width:tiles*TILE,door:x+offset*width,guild:false});
-      }
       const col = cell % 3,
         row = Math.floor(cell / 3);
       const sx = [0, 251, 500][col],
         sy = [0, 272, 495][row];
       const sw = [251, 249, 255][col],
         sh = [267, 211, 255][row];
-      // 直接整张绘制的店面量出底边半透明行数，按比例把门槛落到地面。
-      const drop=extra?0:solidBottomPad(lanes,sx,sy,sw,sh)*height/sh;
+      // 门槛固定。只定高度，宽度按原图格宽高比推出（北门 cell 6 也恢复原比例）。
+      const height = frontHeights[cell] ?? high*TILE;
+      const extra=cell===1?10:cell===2?5:cell===8?8:0;
+      const totalH = height + extra;
+      const width = totalH * sw / sh;
+      if(!gate && cell!==4 && cell!==5) {
+        const offset=cell===1?.21:cell===8?.23:cell===3?-.12:0;
+        entries.push({x,y,width:tiles*TILE,door:x+offset*width,guild:false});
+      }
+      // 整张绘制的店面量出底边半透明行数，按同一比例把门槛落到地面。
+      const drop = solidBottomPad(lanes,sx,sy,sw,sh)*totalH/sh;
       jobs.push({
         x0: x - width / 2,
         x1: x + width / 2,
-        y0: y - height - extra,
+        y0: y - totalH,
         y1: y + drop,
         y,
         radius: width * 0.42,
         occlude: tiles*TILE*.49,
         draw(c) {
           c.imageSmoothingEnabled = true;
-          if(extra)cottage(c,lanes,sx,sy,sw,sh,x-width/2,y,width,height,extra);
-          else c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - height + drop, width, height);
+          if(extra)cottage(c,lanes,sx,sy,sw,sh,x-width/2,y,width,totalH);
+          else c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - totalH + drop, width, totalH);
           if (cell === 5) {
-            // 水轮的轮缘保留在原建筑上，转动轮芯和辐条（跟随整栋下移的落位）。
+            // 水轮的轮缘保留在原建筑上，转动轮芯和辐条（跟随整栋下移的落位与统一比例）。
             c.translate(x + width * 0.257, y - height * 0.302 + drop);
             c.save();
-            c.scale(width/86.4, 1.14*height/67.2);
+            c.scale(width / sw * 71 / 24, totalH / sh * 84 / 24);
             c.rotate(animationTime * 0.78);
             c.beginPath();
             c.arc(0,0,11.6,0,Math.PI*2);
@@ -959,7 +970,8 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
           }
         },
       });
-      if (!gate) addLamp(x + width * 0.22, y - height * 0.27, 'torch', [255, 166, 64], 29, 0.52);
+      // 火把跟随贴地下移量，保持在墙面同一位置。
+      if (!gate) addLamp(x + width * 0.22, y - height * 0.27 + drop, 'torch', [255, 166, 64], 29, 0.52);
     }
   }
   if (guild && lanes) {

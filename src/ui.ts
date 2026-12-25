@@ -867,10 +867,11 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   ctx.fillRect(ax, ay, 80, 80);
   const hd = portraitHdImage(a, line.portrait);
   const cell = CAST_CELL[line.portrait];
-  if (a.cast && cell !== undefined) {
-    drawCastPortrait(ctx, a.cast, cell, ax, ay, 80);
-  } else if (hd) {
+  // HD 头肩半身像优先；缺图时退回 cast 全身格，再退回程序化/旧小表。
+  if (hd) {
     drawHdPortrait(ctx, hd, ax, ay, 80);
+  } else if (a.cast && cell !== undefined) {
+    drawCastPortrait(ctx, a.cast, cell, ax, ay, 80);
   } else {
     // 图集不可用时沿用同一角色的像素造型。
     ctx.imageSmoothingEnabled = false;

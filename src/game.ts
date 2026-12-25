@@ -89,7 +89,7 @@ import { drawAnchorPanel, drawDungeonDeadOverlay, drawDungeonHud, drawEndingScre
 import { rollMonsterDrops } from './drops';
 import { EXPLORE_CELL_TILES, EXPLORE_GRID, PLACES } from './places';
 import { POIS, POI_BY_ID, POI_TOTAL, type PoiDef, type PoiSave } from './pois';
-import { createWorld, drawPoiSprite, drawShadow, type World } from './world';
+import { createWorld, drawPoiSprite, type World } from './world';
 
 type Mode =
   | 'title'
@@ -6945,7 +6945,7 @@ export class Game {
     const sun = Math.cos(this.hours * Math.PI / 12 + Math.PI / 2);
     const list = this.world.scenery(ctx, camX, camY, sun, actors, this.viewW, this.viewH);
     this.renderStrongholdAnchors(ctx, camX, camY);
-    for (const actor of actors) drawShadow(ctx, actor.x - camX, actor.y - camY, 6, sun);
+    // 角色的脚下椭圆影子由 playFrames / drawEntitySprite 各自绘制，避免重复叠一层带日照偏移的影子。
     for (const n of npcs) {
       list.push({
         y: n.y,
