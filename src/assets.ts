@@ -47,6 +47,9 @@ export interface ActorSheets {
   royal: HTMLCanvasElement;
   royalSkill: HTMLCanvasElement;
   walk: HTMLCanvasElement;
+  /** 背面（朝上走）的 16 格立绘与 8 步行走条；缺图时回退到正面 */
+  castBack?: HTMLImageElement | null;
+  walkBack?: HTMLCanvasElement | null;
 }
 
 // 蓝斗篷沿用同一组关键帧，只替换衣料色阶，保留肤色、头发和金边。
@@ -217,7 +220,7 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
 
 export async function loadAssets(): Promise<Assets> {
   const base = `${import.meta.env.BASE_URL}assets/`;
-  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, people, hero, skill, decor, lanes, guild, paving, ...hdImgs] = await Promise.all([
+  const [panel, icons, portraits, tileset, env, cast, modernKeyart, modernPhone, modernCanvas, modernWindow, slime, goblin, people, hero, skill, decor, lanes, guild, paving, castBack, ...hdImgs] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -240,6 +243,7 @@ export async function loadAssets(): Promise<Assets> {
     loadOptional(base+'web/lanes.webp'),
     loadOptional(base+'web/guild.webp'),
     loadOptional(base+'web/paving.webp'),
+    loadOptional(base+'web/dawn-cast-back.webp'),
     ...PORTRAIT_HD_SCENE_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
   const sprites = {slime, goblin};
@@ -252,7 +256,10 @@ export async function loadAssets(): Promise<Assets> {
     ? { keyart: modernKeyart, phone: modernPhone, canvas: modernCanvas, window: modernWindow }
     : null;
   return {
-    actors: people && hero && skill ? {cast:people, hero, skill, royal:royalSheet(hero), royalSkill:royalSheet(skill), walk:townWalk(people)} : null,
+    actors: people && hero && skill ? {
+      cast:people, hero, skill, royal:royalSheet(hero), royalSkill:royalSheet(skill), walk:townWalk(people),
+      castBack:castBack ?? null, walkBack:castBack ? townWalk(castBack) : null,
+    } : null,
     decor, lanes, guild, paving,
     sprites,
     panel,

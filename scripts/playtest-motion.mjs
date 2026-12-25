@@ -74,6 +74,45 @@ try {
   console.log(counts);
   assert.equal(counts.idle, 1);
   for (const [state, n] of Object.entries(counts)) if (state !== 'idle') assert(n >= 10, state);
+
+  // NPC 朝上走：应采样背面步态条（walkBack）的多帧，驻足时用背面立绘（castBack）。
+  const npcBack = await page.evaluate(async () => {
+    const g = window.__pixelIsekai.game;
+    const a = g.assets.actors;
+    if (!a || !a.castBack || !a.walkBack) throw Error('背面角色图集缺失');
+    const n = g.npcs.find((x) => x.wander);
+    const p = g.player;
+    p.x += 160;
+    for (const other of g.npcs) if (other !== n) { other.x = 0; other.y = 0; }
+    n.x = 160 * 16 + 8; n.y = 164 * 16;
+    n.animT = 0; n.waitT = 0; n.wander = true;
+    g.debugCamera(n.x - 240, n.y - 210);
+    const walk = new Set(), idle = new Set();
+    const orig = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (...args) {
+      if (args[0] === a.walkBack && args.length === 9) walk.add(args[1] + ',' + args[2]);
+      if (args[0] === a.castBack && args.length === 9) idle.add(args[1] + ',' + args[2]);
+      return orig.apply(this, args);
+    };
+    try {
+      const aim = () => { n.waitT = 0; n.targetX = n.x; n.targetY = n.y - 120; };
+      let movingUp = 0;
+      for (let i = 0; i < 100 && walk.size < 4; i++) {
+        await new Promise((r) => setTimeout(r, 60));
+        if (n.moving && n.dir === 'up') movingUp++;
+        else if (n.dir !== 'up' || (!n.moving && i > 4)) aim();
+      }
+      // 停止指路，等它走到目标驻足，采样背面立绘。
+      n.targetX = n.x; n.targetY = n.y;
+      for (let i = 0; i < 60 && idle.size < 1; i++) await new Promise((r) => setTimeout(r, 60));
+      return { id: n.id, movingUp, walk: [...walk], idle: [...idle] };
+    } finally {
+      CanvasRenderingContext2D.prototype.drawImage = orig;
+    }
+  });
+  console.log('npcBack', npcBack);
+  assert(npcBack.movingUp >= 4 && npcBack.walk.length >= 4, 'NPC 背面行走帧不足');
+  assert(npcBack.idle.length >= 1, 'NPC 朝上驻足未用背面立绘');
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

@@ -1,0 +1,8 @@
+Doubao web · Seedream 5.0 Flash（2026-12-25）· 原创 16 角色背面立绘图集，项目自用。
+参考图：docs/art 同序的 dawn-cast 正面 4×4 立绘（放大到 1536 铺纯品红底 #FF00FF）。
+原稿 1536×1536，四行四列各 4 个背面角色；打包 `node scripts/pack-cast-back.mjs <原稿.png> public/assets/web/dawn-cast-back.webp`：
+HSV 品红去背 + 边缘去溢色 → 投影找 16 格 → 统一比例（中位身高 76px，脚底对齐 96px 格第 94 行）→ 384×384 WebP。
+原稿 SHA256 e9eeee43b9289e7f7b14b7761b223ed0f2246ad92df0c4ff275babef02ae4878
+产物 SHA256 f4cc8a3aaafa4e95a84660ab327db7d17977e32a4ccd29ed59ef9ab198bf454b
+
+Use the provided 4x4 character grid as identity reference. Same 16 characters in the same order and grid positions, but every character is now shown from BEHIND: BACK VIEW, facing away from the viewer, back of the head/hair, back of the costume, heels and boots visible, arms at sides, neutral standing idle pose. SQUARE game sprite atlas, strict 4 columns x 4 rows invisible grid, one complete full-body tiny pixel character centered in each cell, same relative height about 80 percent of cell height, uniform clean gutters, same colors and hairstyles as reference. Charming detailed Japanese fantasy RPG 16-bit pixel art, dark ink pixel outlines, jewel colors with golden embroidery, vivid hair glints, super deformed 2.6 heads tall. Solid flat pure magenta background (#FF00FF) covering the whole background, no gradient, no scenery, no cast shadows, no ground shadow ellipse, no frames, no labels, no text, no extra characters.

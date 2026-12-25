@@ -251,3 +251,6 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 
 ### 1.11.0 比例与地表
 新增 paving.webp，来自 OpenAI image_gen。原始提示词、哈希及打包见 docs/art/paving.txt。
+
+### 1.11.1 贴地与背面行走
+新增 dawn-cast-back.webp：16 角色背面立绘（与 dawn-cast 同序，豆包 Seedream 5.0 Flash 参考正面图生图），来源、原稿哈希与打包见 docs/art/cast-back.txt，打包脚本 scripts/pack-cast-back.mjs。

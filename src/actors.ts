@@ -494,6 +494,14 @@ function playFrames(c: Ctx, sheets: ActorSheets, id: number, x: number, y: numbe
       sheet = combat;
       frame = 8 + Math.min(3, Math.floor(cast * 4));
     }
+  } else if (p.dir === 'up' && sheets.castBack) {
+    // 朝上走用背面立绘/背面步态条；背面素材缺失时落回正面。
+    sheet = sheets.castBack;
+    if (p.moving && sheets.walkBack) {
+      sheet = sheets.walkBack;
+      cols = 8;
+      frame = id * 8 + step;
+    }
   } else if (p.moving) {
     sheet = sheets.walk;
     cols = 8;

@@ -414,3 +414,10 @@ Chrome 构建版 playtest 248 项通过，竖屏加载失败重试、方向切�
 ### 1.11.0 比例与地表
 1.10 同机位原图存于 .verify/before111，分块绘制不新增每帧贴图请求。
 生产构建通过，完整试玩 248 项通过，无控制台或页面异常。Chrome 竖屏模拟通过过桥、公会对话、四向动作与离线重开。正常加载和强制阻断 paving.webp 两组测试均能过桥，分块交界无透明缺口，缓存淘汰后重绘结果一致。
+
+### 1.11.1 贴地与背面行走
+排查到两处：AI 图集（lanes/guild/dawn-decor/env）每格底部有几到十几行半透明淡影，按矩形底边落位时实体会停在锚点上方 3–13px，公会、药铺、城门、货车摊位、花树和灌木最明显；NPC 朝上走仍复用正面拆帧，没有背面。
+
+现在绘制前量出每格最后一行的较实像素（alpha>90），按各自缩放比例把绘制下移，摊位/树/建筑/道具统一贴地；新增 16 角色背面立绘 dawn-cast-back.webp（参考 dawn-cast 同序生成，scripts/pack-cast-back.mjs 去背切格），朝上行走用背面八步条、驻足用背面立绘，图缺则回退正面。
+
+验证：pnpm typecheck、pnpm build 通过；playtest-motion（新增 NPC 背面步态采样：巴洛朝上走命中背面步态条 4 帧、驻足命中背面立绘）、playtest-paving、playtest-lanes、playtest-portrait 通过；完整 playtest 首轮在莉莉对话前状态为 0（与本次改动无关的偶发），复跑 248/248 通过，控制台与页面异常 0。阻断 dawn-cast-back.webp 时回退正面步态、无报错。同机位修复前后截图对比：市集货车、药铺、公会、工坊、树木的实体底边由悬空 2.7–7.3px 变为贴着各自锚点（误差 <0.1px）。截图在 .shots/mobile-user.png（修复后城镇）、.shots/npc-back-walk.png、.shots/npc-back-fallback.png。

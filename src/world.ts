@@ -42,6 +42,39 @@ function hash2(x: number, y: number): number {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
+/**
+ * 图集每格底部常留几行半透明羽化/淡影。按矩形底边硬落位会露出一截空隙，建筑看起来悬空。
+ * 量出“最后一行较实像素”距格底的行数，绘制时把整张精灵往下挪同样比例，实体底边就贴地了。
+ */
+const solidPadCache = new WeakMap<object, Map<string, number>>();
+function solidBottomPad(img: HTMLImageElement | HTMLCanvasElement, sx: number, sy: number, sw: number, sh: number): number {
+  if (sw <= 0 || sh <= 0) return 0;
+  let byRect = solidPadCache.get(img);
+  if (!byRect) solidPadCache.set(img, (byRect = new Map()));
+  const key = `${sx},${sy},${sw},${sh}`;
+  const hit = byRect.get(key);
+  if (hit !== undefined) return hit;
+  let pad = 0;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = sw;
+    canvas.height = sh;
+    const g = canvas.getContext('2d', { willReadFrequently: true })!;
+    g.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+    const alpha = g.getImageData(0, 0, sw, sh).data;
+    scan: for (let y = sh - 1; y >= 0; y--)
+      for (let x = 0; x < sw; x++)
+        if (alpha[(y * sw + x) * 4 + 3] > 90) {
+          pad = sh - 1 - y;
+          break scan;
+        }
+  } catch {
+    pad = 0;
+  }
+  byRect.set(key, pad);
+  return pad;
+}
+
 function tileToWorld(t: number): number {
   return t * TILE + TILE / 2;
 }
@@ -797,17 +830,27 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
     }
     jobs.push({
       x0: Math.min(left, ax), x1: Math.max(left + visualW, ax + sw),
-      y0: Math.min(y, ay,facade||shop?base-customH-(house?7:0):y), y1: Math.max(base, ay + sh),
+      y0: Math.min(y, ay,facade||shop?base-customH-(house?7:0):y), y1: Math.max(base + 12, ay + sh),
       y: (b.tz + b.th) * TILE, radius: b.tw * TILE / 2,
       draw: (c) => {
         if (facade) {
           c.imageSmoothingEnabled=true;
-          if (b.kind==='tower') c.drawImage(guild,86,354,222,409,x,base-customH,bw,customH);
-          else c.drawImage(guild,b.kind==='guild'?10:396,0,370,349,left-5,base-customH,visualW+10,customH);
+          if (b.kind==='tower') {
+            // 塔楼整张绘制：按底部半透明边量出下移量，让塔基落到地面。
+            const drop=solidBottomPad(guild,86,354,222,409)*customH/409;
+            c.drawImage(guild,86,354,222,409,x,base-customH+drop,bw,customH);
+          } else {
+            const sx=b.kind==='guild'?10:396;
+            const drop=solidBottomPad(guild,sx,0,370,349)*customH/349;
+            c.drawImage(guild,sx,0,370,349,left-5,base-customH+drop,visualW+10,customH);
+          }
         } else if(shop){
           c.imageSmoothingEnabled=true;
           const blue=(houseIndexByBuilding.get(b)??0)%2===0;
-          if(b.kind==='tavern')c.drawImage(lanes,251,495,249,255,x,base-bw,bw,bw);
+          if(b.kind==='tavern'){
+            const drop=solidBottomPad(lanes,251,495,249,255)*bw/255;
+            c.drawImage(lanes,251,495,249,255,x,base-bw+drop,bw,bw);
+          }
           else cottage(c,lanes,blue?510:265,28,blue?222:225,238,left,base,visualW,customH,7);
         }else drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0);
       },
@@ -817,19 +860,19 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
   function market(cell: number, x: number, y: number, w: number, h = w) {
     if (!decor) return;
     const img = decor;
+    const sx = (cell % 4) * 160, sy = Math.floor(cell / 4) * 160;
+    // 按每格实际的半透明底边量出下移量，树木/货车/花丛都不再悬空。
+    const drop = (solidBottomPad(img, sx, sy, 160, 160) / 160) * h;
     jobs.push({
       x0: x - w / 2,
       x1: x + w / 2,
-      y0: y - h,
-      y1: y,
+      y0: y - h + drop,
+      y1: y + drop,
       y,
       radius: w * 0.34,
       draw(c) {
         c.imageSmoothingEnabled = true;
-        const sourceY = Math.floor(cell/4)*160;
-        // 花树、长椅和货箱的图集底部各留有不同的透明边距。
-        const foot = [8,9,10,11].includes(cell) ? (cell===9?12:4) : [6,7].includes(cell)?7:cell===5?10:0;
-        c.drawImage(img, (cell % 4) * 160, sourceY, 160, 160, x - w / 2, y - h + h*foot/160, w, h);
+        c.drawImage(img, sx, sy, 160, 160, x - w / 2, y - h + drop, w, h);
       },
     });
   }
@@ -839,8 +882,11 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
      left:number,base:number,w:number,h:number,extra:number){
     const split=Math.round(sh*.67);
     const topH=Math.round(h*split/sh);
-    c.drawImage(atlas,sx,sy,sw,split,left,base-h-extra,w,topH+.2);
-    c.drawImage(atlas,sx,sy+split,sw,sh-split,left,base-h-extra+topH,w,h-topH+extra);
+    // 下半段的半透明底边按它自己的缩放比例换算，整体下移让墙脚/门槛踩实地面。
+    const drop=solidBottomPad(atlas,sx,sy+split,sw,sh-split)*(h-topH+extra)/(sh-split);
+    const top=base-h-extra+drop;
+    c.drawImage(atlas,sx,sy,sw,split,left,top,w,topH+.2);
+    c.drawImage(atlas,sx,sy+split,sw,sh-split,left,top+topH,w,h-topH+extra);
   }
   const frontSize:Partial<Record<number,[number,number]>>={
     0:[112,155],1:[123,139],2:[119,138],3:[120,114],4:[104,89],5:[103,82],8:[115,130]
@@ -880,21 +926,23 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
         sy = [0, 272, 495][row];
       const sw = [251, 249, 255][col],
         sh = [267, 211, 255][row];
+      // 直接整张绘制的店面量出底边半透明行数，按比例把门槛落到地面。
+      const drop=extra?0:solidBottomPad(lanes,sx,sy,sw,sh)*height/sh;
       jobs.push({
         x0: x - width / 2,
         x1: x + width / 2,
         y0: y - height - extra,
-        y1: y,
+        y1: y + drop,
         y,
         radius: width * 0.42,
         occlude: tiles*TILE*.49,
         draw(c) {
           c.imageSmoothingEnabled = true;
           if(extra)cottage(c,lanes,sx,sy,sw,sh,x-width/2,y,width,height,extra);
-          else c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - height, width, height);
+          else c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - height + drop, width, height);
           if (cell === 5) {
-            // 水轮的轮缘保留在原建筑上，转动轮芯和辐条。
-            c.translate(x + width * 0.257, y - height * 0.302);
+            // 水轮的轮缘保留在原建筑上，转动轮芯和辐条（跟随整栋下移的落位）。
+            c.translate(x + width * 0.257, y - height * 0.302 + drop);
             c.save();
             c.scale(width/86.4, 1.14*height/67.2);
             c.rotate(animationTime * 0.78);
@@ -919,16 +967,17 @@ export function createWorld(tileset: HTMLImageElement, env: EnvAssets | null = n
       const x = col * TILE,
         y = 132 * TILE;
       markSolid(col, 131, 6, 1);
+      const wallDrop = solidBottomPad(guild, 391, 606, 355, 137) * 36 / 137;
       jobs.push({
         x0: x,
         x1: x + 96,
-        y0: y - 36,
-        y1: y,
+        y0: y - 36 + wallDrop,
+        y1: y + wallDrop,
         y: y - 1,
         radius: 40,
         draw(c) {
           c.imageSmoothingEnabled = true;
-          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36, 98, 36);
+          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36 + wallDrop, 98, 36);
         },
       });
     }
@@ -1624,7 +1673,9 @@ function drawEnvSprite(ctx: CanvasRenderingContext2D, s: EnvSprite, x: number, y
   const w = sw / hdScale;
   const h = sh / hdScale;
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(s.img, 0, 0, sw, sh, Math.round(x + s.ox), Math.round(y + s.oy), w, h);
+  // 高清素材底部的半透明羽化同样会显出浮空，按逻辑像素补回地面。
+  const drop = solidBottomPad(s.img, 0, 0, sw, sh) / hdScale;
+  ctx.drawImage(s.img, 0, 0, sw, sh, Math.round(x + s.ox), Math.round(y + s.oy + drop), w, h);
 }
 
 /** AI 场景道具变体选择：树按位置确定性取 3 种之一，其余按 p.variant */
