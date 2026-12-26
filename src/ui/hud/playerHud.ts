@@ -59,7 +59,7 @@ function sideDirection(player: MapFacts['cam'], target: NonNullable<MapFacts['si
 
 export function playerHud(facts: PlayerHudFacts): HudData {
   const { player: p, quest: q } = facts;
-  const { markers, defending } = playerMarkers(facts);
+  const { markers, defending, sharedTarget } = playerMarkers(facts);
   const prompt = facts.playing && !defending ? facts.currentPrompt() : null;
   const caps = facts.captured;
   const nextIn = Math.max(0, (facts.nextTideAbs - facts.now) * 14);
@@ -101,6 +101,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     portraitIndex: facts.portraitIndex,
     sideGoal,
     sideHint: sideGoal && facts.sideTarget ? sideDirection(p, facts.sideTarget) : '',
+    sideShared: !!sideGoal && sharedTarget,
     questTitle: q.title,
     questLines: q.lines,
     questProgress: q.progress,

@@ -59,9 +59,14 @@ export function playerMarkers(facts: MapFacts) {
       size: 2,
     });
   }
-  if (facts.sideTarget) {
+  const sharedTarget = (facts.side === 'light' || facts.side === 'stone') && !!target && !!facts.sideTarget
+    && target.x === facts.sideTarget.x && target.y === facts.sideTarget.y;
+  if (facts.sideTarget && !sharedTarget) {
     markers.push({ ...facts.sideTarget, color: COLOR.sideQuest, size: 3, blink: true });
   }
-  if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
-  return { markers, defending };
+  if (target) markers.push({
+    x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true,
+    ...(sharedTarget ? { outline: COLOR.sideQuest } : {}),
+  });
+  return { markers, defending, sharedTarget };
 }

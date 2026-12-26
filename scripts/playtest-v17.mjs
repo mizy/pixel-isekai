@@ -153,6 +153,11 @@ export async function checkGrowth(page, check, shot) {
       g.debugPlay();
       g.transact({ kind: 'story', branch });
       test(branch + ' waits for a fresh tide', g.side === branch && !g.equipment.boots && !g.equipment.amulet);
+      const anchor = g.interactables.find(it => it.kind === 'anchor' && it.strongholdId === 'pond');
+      const branches = g.buildHud().markers.filter(m => m.color === '#ff9acb' || m.outline === '#ff9acb');
+      test(branch + ' crafted branch points to actual pond anchor, not the earlier shore', !!anchor && !!pondPoint
+        && anchor.y !== pondPoint.y && branches.length === 1
+        && branches[0].x === anchor.x && branches[0].y === anchor.y);
       unchanged(branch + ' choice locked', () => g.transact({ kind: 'story', branch: branch === 'light' ? 'stone' : 'light' }));
       g.debugTideNow();
       g.debugResolveTide(false);

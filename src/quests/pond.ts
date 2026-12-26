@@ -50,7 +50,8 @@ export function getQuestView(state: QuestState, stage: number, captured: boolean
 /** 唯一渡口支线地图目标，供地图标记、方向/距离读取。未解锁或已完成时不指路。 */
 export type FerryMapGoal = Readonly<
   { kind: 'npc'; id: 'geln'; offsetY: 0 } |
-  { kind: 'object'; id: 'pond' | 'anvil'; offsetY: number }
+  { kind: 'object'; id: 'pond' | 'anvil'; offsetY: number } |
+  { kind: 'anchor'; id: 'pond'; offsetY: 0 }
 >;
 export function ferryMapGoal(state: QuestState, stage: number): FerryMapGoal | null {
   if (stage < ST.CLEAR) return null;
@@ -61,7 +62,7 @@ export function ferryMapGoal(state: QuestState, stage: number): FerryMapGoal | n
     case 'forge': return { kind: 'object', id: 'anvil', offsetY: 0 };
     case 'light':
     case 'stone':
-      return stage >= ST.ANCHORS ? { kind: 'object', id: 'pond', offsetY: 0 } : null;
+      return stage >= ST.ANCHORS ? { kind: 'anchor', id: 'pond', offsetY: 0 } : null;
     default: return null;
   }
 }

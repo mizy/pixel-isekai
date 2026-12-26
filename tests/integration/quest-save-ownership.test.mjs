@@ -59,7 +59,7 @@ test('渡口支线地图目标随阶段和地点切换，未解锁或先随主�
   for (const branch of ['light', 'stone']) {
     assert.equal(getQuestView(branch, ST.DUNGEON_DOOR, false), '先随主线唤醒墨锚');
     assert.equal(ferryMapGoal(branch, ST.DUNGEON_DOOR), null);
-    assert.deepEqual(ferryMapGoal(branch, ST.ANCHORS), { kind: 'object', id: 'pond', offsetY: 0 });
+    assert.deepEqual(ferryMapGoal(branch, ST.ANCHORS), { kind: 'anchor', id: 'pond', offsetY: 0 });
   }
   for (const terminal of ['lit', 'engraved']) assert.equal(ferryMapGoal(terminal, ST.EPILOGUE), null);
 });

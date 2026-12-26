@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
-import { STRONGHOLDS } from '../../data';
+import { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
 import type { HudData, InventoryView } from '../../ui';
@@ -27,7 +27,9 @@ export function createPlayerPanels(
     const goal = ferryMapGoal(session.side, session.quest.stage);
     const point = goal?.kind === 'npc'
       ? session.npcs.find((n) => n.id === goal.id)
-      : goal ? session.interactables.find((it) => it.id === goal.id) : undefined;
+      : goal?.kind === 'anchor'
+        ? strongholdAnchorPos(STRONGHOLD_BY_ID[goal.id])
+        : goal ? session.interactables.find((it) => it.id === goal.id) : undefined;
     const sideTarget = goal && point ? { x: point.x, y: point.y + goal.offsetY } : null;
     return playerHud({
       portraitIndex: session.heroPortrait(),

@@ -133,6 +133,31 @@ test('渡口支线方位和粉标取同一个实际目标，金色主线保持�
   assert.equal(hud({ attack: 'camp', sideTarget: goal, sideGoal: forbidden, currentPrompt: forbidden, buildGuide: forbidden }).sideHint, '');
 });
 
+test('渡口落墨与主线同一锚时合并地图标记，主线不同目标仍独立', () => {
+  const pond = strongholdAnchorPos(STRONGHOLD_BY_ID.pond);
+  const shared = hud({ side: 'light', sideGoal: () => '落墨月影池塘岸', sideTarget: pond, target: pond });
+  assert.equal(shared.sideShared, true);
+  const tasks = shared.markers.filter(m => m.color === '#ffd45a' || m.color === '#ff9acb');
+  assert.deepEqual(tasks, [{ ...pond, color: '#ffd45a', size: 4, blink: true, outline: '#ff9acb' }]);
+  const other = hud({ side: 'light', sideGoal: () => '守住池岸下一波夜潮', sideTarget: pond, target: cam });
+  assert.equal(other.sideShared, false);
+  assert.deepEqual(other.markers.at(-2), { ...pond, color: '#ff9acb', size: 3, blink: true });
+  assert.deepEqual(other.markers.at(-1), { ...cam, color: '#ffd45a', size: 4, blink: true });
+
+  // 两个世界坐标即使投影到同一小地图像素，也不应视为共享任务。
+  const almost = { x: pond.x + 0.01, y: pond.y + 0.01 };
+  const close = hud({ side: 'stone', sideGoal: () => '落墨月影池塘岸', sideTarget: pond, target: almost });
+  assert.equal(close.sideShared, false);
+  assert.deepEqual(close.markers.at(-2), { ...pond, color: '#ff9acb', size: 3, blink: true });
+  assert.deepEqual(close.markers.at(-1), { ...almost, color: '#ffd45a', size: 4, blink: true });
+  const sideOnly = hud({ side: 'stone', sideGoal: () => '落墨月影池塘岸', sideTarget: pond });
+  assert.equal(sideOnly.sideShared, false);
+  assert.deepEqual(sideOnly.markers.at(-1), { ...pond, color: '#ff9acb', size: 3, blink: true });
+  const shore = hud({ side: 'shore', sideGoal: () => '调查岸边', sideTarget: { x: pond.x, y: pond.y - TILE * 2 }, target: pond });
+  assert.equal(shore.sideShared, false);
+  assert.equal(shore.markers.at(-2).y, pond.y - TILE * 2);
+});
+
 test('探索提示、按键栏、技能冷却和连段按当前输入和战斗状态派生', () => {
   const view = hud();
   assert.deepEqual([view.hp, view.mp, view.keybarAlpha, view.showKeybar], [8, 4, 0.5, true]);

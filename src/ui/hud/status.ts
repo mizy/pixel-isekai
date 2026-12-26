@@ -12,6 +12,7 @@ export interface UiMarker {
   color: string;
   size?: number;
   blink?: boolean;
+  outline?: string;
 }
 
 export interface HudSkillSlot {
@@ -43,6 +44,7 @@ export interface HudData {
   sideGoal: string;
   /** 与小地图粉色支线标记同一目标的方位和直线距离，不是可通行路径。 */
   sideHint?: string;
+  sideShared?: boolean;
   questTitle: string;
   questLines: readonly string[];
   questProgress: string;
@@ -134,7 +136,7 @@ function drawFerryClue(ctx: CanvasRenderingContext2D, d: HudData, touch: boolean
   const w = touch ? 206 : 178;
   const center = x + w / 2;
   drawInnerBox(ctx, x, 7, w, 28, 0.75);
-  const title = `渡口支线 · ${d.sideHint || '可选'}`;
+  const title = `渡口支线 · ${d.sideShared ? '与主线同一墨锚' : d.sideHint || '可选'}`;
   drawText(ctx, title, center, 9, 9, COLOR.sideQuest, 'center', 800);
   drawText(ctx, d.sideGoal, center, 21, 10, COLOR.text, 'center', 600);
 }
@@ -191,6 +193,11 @@ function drawMinimap(
     ctx.fillRect(cx, cy, sz, sz);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.fillRect(cx, cy, Math.min(2, sz), Math.min(2, sz));
+    if (m.outline) {
+      ctx.strokeStyle = m.outline;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - 1.5, cy - 1.5, sz + 3, sz + 3);
+    }
   }
   const ppx = Math.round(mx + d.playerX * sc);
   const ppy = Math.round(my + d.playerY * sc);
@@ -203,7 +210,7 @@ function drawMinimap(
   // 全局小地图在镇内尺度下，支线点会与玩家方框重叠。按真实坐标保留粉色轮廓，
   // 不挪动点、不遮盖玩家中心，远处仍沿用原有方块与脉冲。
   for (const m of d.markers) {
-    if (m.color !== COLOR.sideQuest) continue;
+    if (m.color !== COLOR.sideQuest && m.outline !== COLOR.sideQuest) continue;
     const sx = Math.round(mx + m.x * sc);
     const sy = Math.round(my + m.y * sc);
     if (Math.abs(sx - ppx) > 5 || Math.abs(sy - ppy) > 5) continue;
