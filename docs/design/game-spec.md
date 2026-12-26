@@ -3,7 +3,7 @@
 > 版本 **v1.7.0 · 守住这一页**，当前规则见 §12 和 README · 原生 Canvas 2D + TypeScript + Vite
 > 逻辑坐标 **480×270（取景框）**；每页画布 **96×96 格（1536×1536 细像素）**，整个世界是画册摊开的 **4×4 页 = 384×384 格（6144×6144 细像素）**，**1 格 = 8m**（约 3.07km 见方）。高清渲染：canvas backing = CSS 显示尺寸 × devicePixelRatio（上限 6×/2880×1620），`ctx.setTransform(scale,…)` 后玩法/UI 仍用 480×270 逻辑坐标，文字在物理像素原生抗锯齿。
 > v1.3 地图：`MAP_TILES=384`、`PLACES` 坐标表集中管理；晨星镇/农田/月影湖/东部森林/腐朽地牢/西北遗迹/传送门/森林营地按真实米制拉开；存档升级到 v3（v1/v2 旧坐标落到新晨星广场）。
-> v1.4 地图细节：`src/pois.ts` 15 处沿路发现点（宝箱 / 野营地 / 钓鱼点 / 断碑 / 迷路旅人）+ 4 只精英怪；小地图 24×24 探索雾格、11 区域首次踏足横幅、发现点进度；已落墨墨锚面板第 4 行定点传送（回镇 / 其他据点）；存档 v4 增加 `discoveries / explored / seenRegions`（旧档自动补空）。详见 `docs/design/map-details-v1.4.md`。
+> v1.4 地图细节：`src/pois.ts` 15 处沿路发现点（宝箱 / 野营地 / 可操作钓鱼点 / 断碑 / 迷路旅人）+ 4 只精英怪；小地图 24×24 探索雾格、11 区域首次踏足横幅、发现点进度；已落墨墨锚面板第 4 行定点传送（回镇 / 其他据点）；存档 v4 增加 `discoveries / explored / seenRegions`（旧档自动补空）。详见 `docs/design/map-details-v1.4.md`。
 > 口径说明：下文历史章节里的「整页画布 96×96 格（1536×1536）」自 v1.3 起统一按「**每页 96×96 格（1536×1536）；世界是画册摊开的 4×4 页 = 384×384 格（6144×6144 细像素），1 格 = 8m**」理解；NEXT CANVAS 仍指下一页的 96×96 格。
 > v1.2 重做：第一幕现代幕（高清豆包 key art + 共情剧情 + 跳过回放卡）、落镇从现代冲锋衣起步（无剑/无魔法/0 金币）、置办行头（格伦短剑 12 / 莉莉旧冒险装 8 / 露娜火球）、现代装 `hero-civil` 资源、主线 11 阶段、存档 v2 与 v1.1 旧档迁移、因果与口径修订（取景框/整页/第 0 笔/两层定稿/画想活/8:47 惊醒）。
 
@@ -196,7 +196,7 @@
 - 水面闪点、传送门旋涡、墨锚发光/纸页光点、月光草光点；定稿后喷泉金色光点。
 
 ### 5.14 状态机
-`title` →（新游戏）`slots` → `prologue`（`explore` / `recap` / `transition`）→ `play`；`title` →（继续/读取）`play` / `prologue`（未看完）/ `ending`（已通关未进后日谈）；`play` ⇄ `dialogue` / `panel` / `pause` / `shop` / `anchor` /（地牢内 `play`）/ `dead`；`pause` → `help`；终章 → `ending` → `play`（后日谈）。底部按键条只在探索态（play）显示。
+`title` →（新游戏）`slots` → `prologue`（`explore` / `recap` / `transition`）→ `play`；`title` →（继续/读取）`play` / `prologue`（未看完）/ `ending`（已通关未进后日谈）；`play` ⇄ `dialogue` / `fishing` / `panel` / `pause` / `shop` / `anchor` /（地牢内 `play`）/ `dead`；`pause` → `help`；终章 → `ending` → `play`（后日谈）。底部按键条只在探索态（play）显示。
 
 ### 5.15 音频
 `src/audio.ts` WebAudio 实时合成（无外部文件/请求）：挥剑、命中、受击、火球施放/爆炸、药水、拾取、金币、升级、对话翻页、菜单、交易、任务更新、阅读卷轴、死亡、复活重置；A 小调五声 16 步循环 BGM（标题/序章静音，进入晨星镇后播放，返回标题停止）。音效开关在暂停菜单第 3 项，写入 `localStorage['pixel-isekai-audio']`；首次用户手势解锁 AudioContext。

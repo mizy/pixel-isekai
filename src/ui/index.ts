@@ -16,3 +16,4 @@ export { drawShopPanel, shopIntent, SHOP_UI, type ShopView } from './shop/panel'
 export { drawForge, forgeIntent, forgePreview, type ForgeFacts, FORGE_UI, type ForgeView } from './shop/forge';
 export { hudNotices, drawHudNotices, type HudNotice, type HudNoticeFacts } from './hud/notices';
 export { createMenuFocus } from './components/focus';
+export { drawFishing, fishingIntent, type FishingView } from './map/fishing';

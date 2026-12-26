@@ -88,3 +88,5 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 ## 会话接入与生命周期
 
 据点由 `createOccupation()` 独占，恢复时复制存档，查询保留原视图身份。修复通过 `prepareRepair` 预检和回滚。可见装饰查询接受模拟时间与画质，静物按对象复用，水轮与晾衣绳按对象和循环帧复用，缓存上限 256。切场调用 `clearDecorationFrames()`。地形动效按可见区域采样，同一时刻重复绘制不推进世界。
+
+垂钓的 Scoped Cast 由 `createFishingCast()` 创建，私有累计模拟秒；`advance(dt)` 仅接受正且有限的步长，等待1.4秒进入咬钩，2秒有效窗口结束即错过，`reel()` 只接受咬钩时一次成功。只读冻结快照供展示，终态不再被推进，不持有奖励、场景、存档或输入。应用 owns cast 生命周期、重试、取消及成功后 POI 原有结算。

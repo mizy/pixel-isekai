@@ -9,25 +9,70 @@ import {
 } from '../../data';
 import {
   countFoundPois,
+  createFishingCast,
   explorationRowsAt,
   nearbyUndiscoveredPois,
   nearestAnchor,
   nightFactorAt,
   regionNameAt,
 } from '../../world';
+import { fishingIntent, type FishingView } from '../../ui';
 import { REGION_NAMES, clockText } from './rules';
 
 export const explorationPort = sessionPort(
   ['pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
     'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
     'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
-    'discoverPoi', 'resolvePoi'],
-  ['bannerT', 'bannerTitle', 'bannerSub', 'exploreT'],
+    'discoverPoi', 'resolvePoi', 'input', 'pressed', 'motion'],
+  ['bannerT', 'bannerTitle', 'bannerSub', 'exploreT', 'mode'],
 );
 
 export function createExploration(
   session: ReturnType<typeof explorationPort>,
 ) {
+  // The cast is transient and scoped to this session. Only a successful pull
+  // invokes the original POI settlement; no cast state is part of saves.
+  let fishing: { def: PoiDef; cast: ReturnType<typeof createFishingCast> } | null = null;
+
+  function startFishing(def: PoiDef): void {
+    if (session.mode !== 'play' || def.kind !== 'fishing' || session.absTime() < session.poiState(def.id).usedAbs) return;
+    fishing = { def, cast: createFishingCast() };
+    session.motion.stop();
+    session.mode = 'fishing';
+  }
+
+  function fishingView(): FishingView | null {
+    if (session.mode !== 'fishing' || !fishing) return null;
+    return { name: fishing.def.name, first: !session.poiFound[fishing.def.id]?.opened, ...fishing.cast.read() };
+  }
+
+  function updateFishing(dt: number): void {
+    if (session.mode !== 'fishing') return;
+    if (!fishing) { session.mode = 'play'; return; }
+    const active = fishing;
+    const intent = fishingIntent((key) => session.pressed(key), session.input.takeClick());
+    if (intent === 'leave') {
+      fishing = null;
+      session.mode = 'play';
+      session.addToast('已收竿离开 · 未消耗', COLOR.text);
+      return;
+    }
+    if (intent === 'reel') {
+      const phase = active.cast.read().phase;
+      if (phase === 'early' || phase === 'late') {
+        active.cast = createFishingCast();
+        return; // The same press never counts as a pull on a new cast.
+      }
+      if (active.cast.reel()) {
+        fishing = null;
+        session.mode = 'play';
+        settlePoi(active.def);
+      }
+      return;
+    }
+    active.cast.advance(dt);
+  }
+
   // ---------- 视图数据 ----------
   function clockLabel(): string {
     return clockText(session.hours);
@@ -115,16 +160,33 @@ export function createExploration(
       session.say(def.name, session.heroPortrait(), [def.waitText ?? def.doneText]);
       return;
     }
+    if (def.kind === 'fishing') {
+      if (st.opened) startFishing(def);
+      else session.say(def.name, session.heroPortrait(), [...def.text], () => startFishing(def));
+      return;
+    }
     session.say(def.name, session.heroPortrait(), [...def.text], () => session.resolvePoi(def));
   }
 
   function resolvePoi(def: PoiDef): void {
+    if (def.kind !== 'fishing') settlePoi(def);
+  }
+
+  function settlePoi(def: PoiDef): void {
     const st = session.poiState(def.id);
+    if (def.kind === 'fishing' && session.absTime() < st.usedAbs) return;
     const x = (def.tx + 0.5) * TILE;
     const y = (def.tz + 0.5) * TILE;
     const gained: string[] = [];
-    if (!st.opened && def.oneTimeReward) gained.push(session.grantReward(def.oneTimeReward));
-    if (def.repeatReward) gained.push(session.grantReward(def.repeatReward));
+    if (def.kind === 'fishing') {
+      // The three authored fishing spots grant distinct first/repeat items.
+      // Apply the catch's inventory receipt once, in the same synchronous settlement.
+      const reward = { ...(!st.opened ? def.oneTimeReward : {}), ...def.repeatReward };
+      gained.push(session.grantReward(reward));
+    } else {
+      if (!st.opened && def.oneTimeReward) gained.push(session.grantReward(def.oneTimeReward));
+      if (def.repeatReward) gained.push(session.grantReward(def.repeatReward));
+    }
     if (def.heal) {
       session.vitals.refill();
       gained.push('生命与魔力回满');
@@ -160,6 +222,8 @@ export function createExploration(
     updateExploration,
     handlePoi,
     resolvePoi,
+    updateFishing,
+    fishingView,
     nearestAnchorPos,
   };
 }

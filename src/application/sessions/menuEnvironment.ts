@@ -23,7 +23,7 @@ export function createCamera(session: Pick<PlayState, 'player' | 'camera'>) {
 
 export function freezesWorld(mode: PlayState['mode']) {
   return mode === 'pause' || mode === 'help' || mode === 'panel' ||
-    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots';
+    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots' || mode === 'fishing';
 }
 
 export function createMenuEnvironment(

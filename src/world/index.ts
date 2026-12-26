@@ -11,3 +11,4 @@ export { nearestAnchor } from './spatial/queries/anchors';
 export { nightFactorAt } from './weather/sky';
 export { strongholdIncome } from './simulation/income';
 export { createOccupation, freshStrongholds } from './strongholds/occupation';
+export { createFishingCast, FISHING_WAIT, FISHING_WINDOW, FISHING_END, type FishingPhase } from './exploration/fishing';

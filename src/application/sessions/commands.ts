@@ -271,6 +271,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateExploration(dt: number): void;
   handlePoi(id: string): void;
   resolvePoi(def: PoiDef): void;
+  updateFishing(dt: number): void;
+  fishingView(): import('../../ui').FishingView | null;
   nearestAnchorPos(onlyUncaptured: boolean): { x: number; y: number; label: string } | null;
   questTargetPos(): { x: number; y: number; label: string } | null;
   questView(): { title: string; lines: readonly string[]; progress: string };

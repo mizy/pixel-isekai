@@ -76,6 +76,7 @@ export function createScenePainting(
     | 'dialogue'
     | 'cutsceneFlash'
     | 'buildInventory'
+    | 'fishingView'
     | 'forgeView'
     | 'buildShopView'
     | 'anchorView'
@@ -261,6 +262,10 @@ export function createScenePainting(
       if(session.dialogue.lines[0]?.speaker==='窗台上的小满')
         homeWindow(ctx,session.hours,session.uiTime,session.drawn('tail'));
       UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode);
+    }
+    if (session.mode === 'fishing') {
+      const fishing = session.fishingView();
+      if (fishing) UI.drawFishing(ctx, session.assets, fishing, session.input.touchMode);
     }
     if (session.mode === 'panel')
       UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.uiTime);

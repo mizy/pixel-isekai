@@ -14,6 +14,7 @@ export type Mode =
   | 'slots'
   | 'play'
   | 'dialogue'
+  | 'fishing'
   | 'panel'
   | 'pause'
   | 'help'

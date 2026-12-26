@@ -109,6 +109,7 @@ export function presentationFor(game: PlayState): Presentation {
     get nightFactor() { return game.nightFactor; },
     get buildHud() { return game.buildHud; },
     get buildInventory() { return game.buildInventory; },
+    get fishingView() { return game.fishingView; },
     get titleView() { return game.titleView; },
     get slotsView() { return game.slotsView; },
     get anchorView() { return game.anchorView; },
