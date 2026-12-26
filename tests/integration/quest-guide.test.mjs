@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './load.mjs';
 
-const { mainQuestTarget, mainQuestView, mainQuestGuide } = await load('quests');
+const { mainQuestTarget, mainQuestView, mainQuestGuide, anchorPatrol } = await load('quests');
 const { ST } = await load('story');
 const { PLACES, TILE, STRONGHOLD_BY_ID, strongholdAnchorPos } = await load('data');
 
@@ -151,4 +151,24 @@ test('目标名称和方向源于同一任务查询，购买或学习后切换�
     assert.equal(guide.distTiles, Math.max(1, Math.round(Math.hypot(target.x - player.x, target.y - player.y) / TILE)));
     assert.equal(mainQuestGuide(ST.GEAR, target, target, viewport), null);
   }
+});
+
+test('optional patrol identifies the real closest uncaptured anchor, then guild, without forced main guide', () => {
+  const gate = strongholdAnchorPos(STRONGHOLD_BY_ID.gate);
+  const mira = { x: 8, y: 9 };
+  const facts = { stage: ST.EPILOGUE, epilogue: true, rewarded: false,
+    captured: ['pond', 'ruins'], player: gate, mira, tidesDefended: 1, strongholdsLost: 0 };
+  const active = anchorPatrol(facts);
+  assert.equal(active.status, 'active');
+  assert.deepEqual(active.target, { ...gate, label: STRONGHOLD_BY_ID.gate.name });
+  assert.match(active.view.lines[0], /2 技能点/);
+  assert.match(active.view.lines[1], /地牢门前 · 附近/);
+  const full = anchorPatrol({ ...facts, captured: ['pond', 'ruins', 'gate', 'camp'] });
+  assert.equal(full.status, 'ready');
+  assert.deepEqual(full.target, { ...mira, label: '公会米拉' });
+  assert.equal(anchorPatrol({ ...facts, rewarded: true }), null);
+  assert.equal(anchorPatrol({ ...facts, stage: ST.FINALE }), null);
+  assert.equal(anchorPatrol({ ...facts, epilogue: false }), null);
+  assert.equal(query(ST.EPILOGUE).target, null);
+  assert.equal(mainQuestGuide(ST.EPILOGUE, gate, null, { viewX: 0, viewY: 0, viewW: 480, viewH: 270, portrait: false }), null);
 });

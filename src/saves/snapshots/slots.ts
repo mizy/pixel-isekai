@@ -59,6 +59,7 @@ export interface SaveFlags {
   firstPageFinalized: boolean;
   endingSeen: boolean;
   epilogue: boolean;
+  anchorPatrolRewarded: boolean;
   tidesDefended: number;
   tidesFailed: number;
   strongholdsLost: number;
@@ -213,6 +214,7 @@ export function defaultSave(slot = 0): SaveData {
       firstPageFinalized: false,
       endingSeen: false,
       epilogue: false,
+      anchorPatrolRewarded: false,
       tidesDefended: 0,
       tidesFailed: 0,
       strongholdsLost: 0,

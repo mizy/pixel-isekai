@@ -19,6 +19,7 @@ export type MapFacts = Readonly<{
   side: string;
   sideTarget: Point | null;
   target: Point | null;
+  patrolTarget?: Point | null;
 }>;
 
 export function playerMarkers(facts: MapFacts) {
@@ -64,6 +65,7 @@ export function playerMarkers(facts: MapFacts) {
   if (facts.sideTarget && !sharedTarget) {
     markers.push({ ...facts.sideTarget, color: COLOR.sideQuest, size: 3, blink: true });
   }
+  if (facts.patrolTarget) markers.push({ x: facts.patrolTarget.x, y: facts.patrolTarget.y, color: '#a7e888', size: 4, blink: true });
   if (target) markers.push({
     x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true,
     ...(sharedTarget ? { outline: COLOR.sideQuest } : {}),

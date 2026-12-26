@@ -195,6 +195,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     firstPageFinalized: bool(f.firstPageFinalized, def.firstPageFinalized),
     endingSeen: bool(f.endingSeen, def.endingSeen),
     epilogue: bool(f.epilogue, def.epilogue),
+    anchorPatrolRewarded: bool(f.anchorPatrolRewarded, def.anchorPatrolRewarded),
     tidesDefended: int(f.tidesDefended, 0, 0, 1e6),
     tidesFailed: int(f.tidesFailed, 0, 0, 1e6),
     strongholdsLost: int(f.strongholdsLost, 0, 0, 1e6),

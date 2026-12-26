@@ -274,6 +274,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   nearestAnchorPos(onlyUncaptured: boolean): { x: number; y: number; label: string } | null;
   questTargetPos(): { x: number; y: number; label: string } | null;
   questView(): { title: string; lines: readonly string[]; progress: string };
+  postgamePatrol(): ReturnType<typeof import('../../quests').anchorPatrol>;
   buildGuide(): QuestGuide | null;
   buildHud(): HudData;
   currentPrompt(): string | null;

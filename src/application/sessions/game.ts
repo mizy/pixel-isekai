@@ -91,7 +91,7 @@ export function Game(
     ...createAttackResolution(attackResolutionPort(session), runtime.forecast),
     ...createInjuryAndLoot(injuryAndLootPort(session)),
     ...createInteraction(interactionPort(session)),
-    ...createTownDialogue(townDialoguePort(session)),
+    ...createTownDialogue(townDialoguePort(session), runtime.commit),
     ...createLandmarkInteraction(landmarkInteractionPort(session)),
     ...createNightTides(nightTidesPort(session)),
     ...createDungeonEncounter(dungeonEncounterPort(session)),

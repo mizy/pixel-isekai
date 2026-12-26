@@ -276,3 +276,12 @@ test('技能行保留装备槽和伤害文案，锁定、满级或无点数时�
   assert.ok(inventory({ skillPoints: 0 }).skills.every((row) => !row.canUpgrade));
   assert.deepEqual([hero.hp, hero.mp, hero.kills, hero.actor], [8, 4, 5, 3]);
 });
+
+test('optional patrol marker is distinct from main quest and independent of ferry marker', () => {
+  const target = { x: 124, y: 288 };
+  const optional = hud({ patrolTarget: target, sideTarget: null });
+  assert.equal(optional.markers.filter(m => m.color === '#a7e888').length, 1);
+  assert.deepEqual(optional.markers.at(-1), { ...target, color: '#a7e888', size: 4, blink: true });
+  assert.ok(!optional.markers.some(m => m.color === '#ffd45a' && m.x === target.x && m.y === target.y));
+  assert.equal(hud().markers.filter(m => m.color === '#a7e888').length, 0);
+});

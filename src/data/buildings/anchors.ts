@@ -19,6 +19,8 @@ export interface StrongholdDef {
 
 /** 落墨定稿消耗的墨 */
 export const INK_CAPTURE_COST = 8;
+/** 后日谈四锚巡守委托的一次性成长奖励。 */
+export const ANCHOR_PATROL_REWARD_POINTS = 2;
 /** 锚点强化（等级 2）消耗 */
 export const FORTIFY_COST = { coin: 20, ink: 4 } as const;
 /** 修补 1 点稳定度消耗 */

@@ -36,3 +36,4 @@
 ## 基础系统 v1.15.0
 
 allocate(key, access) 对 power、guard 和技能复用等级与点数检查，返回 preview、confirmed 或 locked / max / noPoints。仅同一快照再次选择相同项才扣 1 点。pending() 查询，cancel() 清空。读档、重置与换槽令预览失效。原 upgrade 命令用于直接提交。
+`preparePoints(amount)` 为一次性的对话奖励提供可回滚的事务计划，检查安全正整数、快照仍有效以及 999 点上限。不满足容量不得扣除或标记奖励；应用将其与剧情旗标一起提交，不影响经验或装备。

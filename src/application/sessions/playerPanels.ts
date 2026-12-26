@@ -17,7 +17,7 @@ export const playerPanelsPort = sessionPort(
     'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'weaponDef',
     'rewriteBarrierDur', 'rewriteStunDur', 'regionName', 'mpRegenRate', 'findInteractable',
     'fireballDamage', 'swordDamage', 'currentOutfit', 'sideGoal', 'foundPoiCount',
-    'questTargetPos', 'questView', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell', 'economy'],
+    'questTargetPos', 'questView', 'postgamePatrol', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell', 'economy'],
   [],
 );
 
@@ -39,6 +39,7 @@ export function createPlayerPanels(
       player: session.player,
       quest: session.questView(),
       target: session.questTargetPos(),
+      patrolTarget: session.postgamePatrol()?.target ?? null,
       portal: session.world.portal,
       cam: session.cam,
       strongholds: session.strongholds,

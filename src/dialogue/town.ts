@@ -1,10 +1,11 @@
-import { ST } from '../story';
-import { STRONGHOLDS, TOWN_DIALOGUE as text } from '../data';
+import { anchorPatrolStatus, ST } from '../story';
+import { ANCHOR_PATROL_REWARD_POINTS, STRONGHOLDS, TOWN_DIALOGUE as text } from '../data';
 
 export type TownDialogueFacts = Readonly<{
   stage: number;
   kills: number;
   epilogue: boolean;
+  anchorPatrolRewarded: boolean;
   firstPageFinalized: boolean;
   fireLearned: boolean;
   rewriteUnlocked: boolean;
@@ -31,7 +32,8 @@ type AfterDialogue =
   | 'buyOutfit'
   | 'restore'
   | 'learnFire'
-  | 'unlockRewrite';
+  | 'unlockRewrite'
+  | 'claimAnchorPatrol';
 
 export type TownDialoguePlan =
   | Readonly<{ kind: 'shop'; shop: 'balo' | 'lily' }>
@@ -73,6 +75,17 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
       } else {
         const lines = [...text.miraDone];
         if (ep) lines.push(text.miraEpilogue);
+        const patrol = anchorPatrolStatus({
+          stage, epilogue: ep, rewarded: facts.anchorPatrolRewarded, captured: facts.captured,
+        });
+        if (patrol === 'active') lines.push(
+          `还有一件可选的巡守委托：同时为四处墨锚落墨（当前 ${facts.captured}/${STRONGHOLDS.length}），让每条路都有落脚点。`,
+          `占齐后回来找我，领 ${ANCHOR_PATROL_REWARD_POINTS} 技能点。你可以自由探索，也可以不接；下一页还没画出来。`,
+        );
+        if (patrol === 'ready') return speak([...lines,
+          `四处墨锚都亮了！这是巡守委托的报酬：${ANCHOR_PATROL_REWARD_POINTS} 技能点。`,
+        ], 'claimAnchorPatrol');
+        if (patrol === 'rewarded') lines.push('四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。');
         return speak(lines);
       }
     }
