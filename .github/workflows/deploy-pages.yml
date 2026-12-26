@@ -7,15 +7,21 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
+  architecture:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/architecture.yml
+
   build:
+    needs: architecture
+    timeout-minutes: 15
+    env:
+      BASE_PATH: /${{ github.event.repository.name }}/
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,13 +35,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build
         run: pnpm build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+      - name: Verify built game in Chrome
+        run: node scripts/architecture/preview-test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:
