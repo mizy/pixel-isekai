@@ -16,5 +16,5 @@ export { STEP as NIGHT_STEP, melody as NIGHT_MELODY, bass as NIGHT_BASS } from '
 export { TOWN_DIALOGUE } from './dialogues/town';
 export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES } from './animations/frames';
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL } from './effects/presets';
-export { townRoutes } from './characters/routes';
+export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';

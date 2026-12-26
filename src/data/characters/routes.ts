@@ -46,3 +46,7 @@ for (const route of Object.values(routes)) {
   Object.freeze(route);
 }
 export const townRoutes: Readonly<Partial<Record<string, Route>>> = Object.freeze(routes);
+
+export function townWeather(hours: number) {
+  return { rain: hours >= 14 && hours < 16, open: hours >= 7 && hours < 21 };
+}

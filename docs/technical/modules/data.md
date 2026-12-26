@@ -52,3 +52,5 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 `MotionTime` 为只读的动作 ID 与秒数。AnimState 可选携带 customClip。数值计时由 characters 的居民列拥有，data 不保存实例。资源缺失且格号超出原图集时，绘制读取 `ACTOR_ATLAS.fallbackCell`。
 
 只读 `CONTROL_ICONS` 提供普攻、药水、行囊、交互、暂停的格号。主动技能按 `ACTIVE_SKILL_BY_ID[id].icon` 查询，格号按行排列，范围 0 到 23。不同主动技能和固定操作各有独立图案。装备与普攻可共用剑图标。格号只用于显示，存档仍保存技能 ID。
+
+townWeather(hours) 纯查询，14–16 时下雨，7–21 时开市。任务商店夜间仍接单。

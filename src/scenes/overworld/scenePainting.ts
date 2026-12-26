@@ -1,4 +1,5 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
+import { street } from './town';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
@@ -29,6 +30,7 @@ export function createScenePainting(
     | 'mode'
     | 'panelTransform'
     | 'assets'
+    | 'hours'
     | 'time'
     | 'uiTime'
     | 'titleView'
@@ -205,6 +207,7 @@ export function createScenePainting(
     session.renderPickups(ctx, camX, camY);
     session.renderProjectiles(ctx, camX, camY, overlay);
     session.renderParticles(ctx, camX, camY);
+    street(ctx,camX,camY,session.hours,session.time,session.viewW,session.viewH);
     session.renderNight(ctx, camX, camY);
     session.renderFinaleOmen(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);

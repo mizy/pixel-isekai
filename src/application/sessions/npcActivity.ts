@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { townRoutes, type Interactable } from '../../data';
+import { townWeather, townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 
 export const npcActivityPort = sessionPort(
@@ -36,7 +36,7 @@ export function createNpcActivity(
 
   function updateNpcs(dt: number): void {
     for (const n of session.npcs) {
-      session.residents.advance(n, session.player, dt, session.hours, navigation);
+      session.residents.advance(n, session.player, dt, townWeather(session.hours).rain ? (n.id === "pip" ? 20 : 10) : session.hours, navigation);
     }
   }
 

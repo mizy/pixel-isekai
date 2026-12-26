@@ -1,3 +1,4 @@
+import { townWeather } from '../../data';
 import {
   createCastFrames,
   drawActor,
@@ -215,6 +216,20 @@ export function createActorPainting(
     const sy = Math.round(n.y - camY);
     if (sx < -30 || sy < -50 || sx > session.viewW + 30 || sy > session.viewH + 50) return;
     const near = Math.hypot(n.x - session.player.x, n.y - session.player.y) < 38;
+    const {open,rain}=townWeather(session.hours);
+    if(n.id==='geln' && open && !rain) {
+      const swing=session.time%1;
+      ctx.fillStyle='#acb2c1';
+      ctx.fillRect(sx+9,sy-10-Math.round(12*Math.sin(swing*3.14)),7,5);
+      ctx.fillStyle='#ffa64b';
+      if(swing<0.32) for(let i=0;i<5;i++)
+        ctx.fillRect(sx+12+(i-2)*swing*22,sy-7-swing*(25+i*6),2,2);
+    }
+    const call = rain && n.wander ? '快去檐下！' :
+      n.id==='balo' ? (open?'新货到！来瞧瞧':'打烊了') :
+      n.id==='geln' ? (open?'叮！':'夜里也接急单') :
+      n.id==='rosa' ? (session.quest.totalKills ? '听说画师打退了魔物！':'今晚谁来讲故事？') : '';
+    if(call && !near && session.time%6<3) UI.drawText(ctx,call,sx,sy-57,9,'#ffe8af','center',700);
     let mark: string | null = null;
     if (n.id === 'mira' && (session.quest.stage === ST.WAKE || session.quest.stage === ST.REPORT)) mark = '!';
     if (n.id === 'aila' && session.quest.stage === ST.AILA) mark = '!';
