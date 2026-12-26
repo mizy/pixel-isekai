@@ -110,6 +110,8 @@ export interface BattleParticles {
 
 /** One frame of read-only presentation input. */
 export interface SceneInput {
+  /** False drops active distortion for this scene, including hits before this draw. */
+  readonly refraction?: boolean;
   readonly battleParticles?: BattleParticles;
   readonly lighting?: SceneLighting;
   /** Changing this id releases per-scene sprite state. */

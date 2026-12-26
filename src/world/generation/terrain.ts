@@ -390,6 +390,8 @@ export function terrain(context: ReturnType<typeof districts>): World {
     navigation: context.navigation,
     drawStatic,
     visibleTerrainChunks,
+    clearTerrain: terrainChunks.clear,
+    disposeTerrain: terrainChunks.dispose,
     drawMotion,
     clearDecorationFrames,
     visibleDecorations,

@@ -157,6 +157,8 @@ export interface World {
     time?: number,
   ) => readonly DepthLayer[];
   readonly cachedChunks: number;
+  clearTerrain(): void;
+  disposeTerrain(): void;
 
   lamps: readonly Lamp[];
   buildings: readonly Building[];

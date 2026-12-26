@@ -143,7 +143,7 @@ export function presentationFor(game: PlayState): Presentation {
   });
 }
 
-export function worldSceneFor(game: PlayState): WorldSceneQuery {
+export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
   return Object.freeze({
     world: Object.freeze({
       get lamps() { return game.world.lamps; },
@@ -156,6 +156,7 @@ export function worldSceneFor(game: PlayState): WorldSceneQuery {
     get lowDetail() { return game.lowDetail; },
     get flags() { return game.flags; },
     get nightFactor() { return game.nightFactor; },
+    run,
     get sceneGeneration() { return game.sceneGeneration; },
     get sceneSnapshot() { return game.sceneSnapshot; },
     get heroPose() { return game.heroPose; },

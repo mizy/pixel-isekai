@@ -1,4 +1,4 @@
-import { createProjectileForecast } from '../../combat';
+import { createProjectileForecast, type ProjectileCompute } from '../../combat';
 import { createIntentQueue } from '../player-intents/queue';
 import { prepareWorld } from '../../world';
 import { createScheduler } from '../../compute';
@@ -7,14 +7,14 @@ import { createRandomStreams } from '../random-streams/random';
 import { createSettlements } from '../settlements/settle';
 import { createClock } from '../clocks/clock';
 
-export function createSession<Intent>(seed: number, bytes: number) {
+export function createSession<Intent>(seed: number, bytes: number, compute?: ProjectileCompute) {
   const clock = createClock();
   const settlement = createSettlements();
   const streams = createRandomStreams(seed);
   const arena = createCpuArena(bytes);
   const scheduler = createScheduler();
   const region = prepareWorld();
-  const forecast = createProjectileForecast(scheduler);
+  const forecast = createProjectileForecast(scheduler, compute);
   const intents = createIntentQueue<Intent>();
   const deferred = new Set<() => void>();
   let stable = false;

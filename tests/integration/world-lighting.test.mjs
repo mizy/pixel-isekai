@@ -34,6 +34,9 @@ test('scene snapshots follow the fireball, retain the sprite and ignore orbs, lo
   assert.equal(light.strength, 0.45 * (0.92 + 0.08 * Math.sin(8)));
   assert.equal(scene([{ ...shot, x: 122 }]).lighting.lights[0].x, 122);
   assert.equal(scene([shot], 1, true).lighting, undefined);
+  assert.equal(input.refraction, true);
+  assert.equal(scene([shot], 1, true).refraction, false);
+  assert.equal(scene([shot], 1, true, 'dungeon').refraction, false);
   assert.equal(scene([], 0).lighting, undefined);
   assert.equal(scene([], 0.02).lighting, undefined);
   assert.deepEqual(scene([shot], 1, false, 'dungeon').lighting, { night: 0, lights: [fire] });

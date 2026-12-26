@@ -57,13 +57,17 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 
 ## 大批量弹道筛选
 
-`createProjectileForecast()` 按会话持有预测页。由 application 在 Pixi 初始化后连接同一设备。小批量、敌方单目标和无设备时走 CPU 网格。玩家弹与存活目标的组合达到 524288 对才尝试提交，阈值参照现有单机压测数量级，尚未完成多设备调优。单页预分配上限为两侧各 1024，与当前实体池一致。高负载时每批上传 32 KiB，回读 128 KiB 候选位图。只允许一批在途。
+`createProjectileForecast(scheduler?, compute?: ProjectileCompute)` 按会话持有预测页。由 application 在 Pixi 初始化后连接同一设备。小批量、敌方单目标和无设备时走 CPU 网格。玩家弹与存活目标的组合达到 524288 对才尝试提交，阈值参照现有单机压测数量级，尚未完成多设备调优。单页预分配上限为两侧各 1024，与当前实体池一致。高负载时每批上传 32 KiB，回读 128 KiB 候选位图。每个批次独占一套上传、计算和回读区。三槽按需分配。首次超过容量门槛创建一槽，所有槽在忙且积压延续到下一次预测时才增配。轮转时跳过尚未释放的槽，全忙时继续 CPU 扫掠，不等待。始终只有上一模拟步的结果有资格被采纳。`usage()` 返回冻结的槽位上限、当前分配数、在途数、在途峰值和全忙跳过次数（capacity、allocated、occupied、peak、skippedBusy）。
 
 `begin` 只接受上一模拟步、同一场景代次、数量一致且目标仍被包围盒覆盖的结果。弹道实际首尾都必须落在原点两侧 32 像素范围，目标包围盒预留 12 像素。每个候选按原双精度连续接触时间、存活状态与稳定编号复核，地形阻挡仍优先。查询返回 undefined 时重走网格，null 表示已验证无候选。过期、忙碌、设备丢失均不等待。切换后端断开设备，销毁后不得重新接入。
 
+替换实现时传入 `const forecast = createProjectileForecast(scheduler, openCandidates)`。工厂接收弹道和目标容量，异步返回 run 与 dispose。run 按索引读取本次的 Float32 四元组（路径包围盒、圆心与半径和填充），返回按行存放的 32 位候选掩码或 `'overflow'`。每行按目标容量向上取整到整字。读取器只在本次任务执行期间有效，取消、超时或后续提交后不可留用。拒绝、长度异常与溢出走精确 CPU 扫掠。只有命中结算方能发布事件。
+
+默认 adapter.ts 连接 shaders/batch.ts 和 compute 的设备协议。显式注入时 connect 不覆盖该实现。forecast.ts 只使用调度、内存、目标数据与世界几何接口。切图 cancel 丢弃结果且保留可用批次，dispose 使连接和在途结果失效并释放批次，不销毁共享设备。
+
 批量预测由 combat 定义几何候选和 CPU 复核，compute 管理提交、队列与解除映射。命中回调可能触发首领死亡并替换弹道数组。应用遇到批次失效时立即结束遍历，清除该批拖尾与预测，禁止把旧幸存弹道写回场景。地牢复活会重置本场景的订阅、动作前摇和锁定。
 
-listenerCount 只属于命中源所有者，不随 events 交给订阅者。inFlight 度量当前连接是否有在途候选批次。collisionView 只透传网格的只读诊断结果，不改变命中顺序。
+listenerCount 只属于命中源所有者，不随 events 交给订阅者。inFlight 保持原有 0 或 1，表示当前连接是否有在途候选批次。需要确切数量时读取 usage().occupied。collisionView 只透传网格的只读诊断结果，不改变命中顺序。
 
 ## 结算与表现隔离
 

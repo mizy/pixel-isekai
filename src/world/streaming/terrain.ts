@@ -13,53 +13,127 @@ export interface TerrainChunkHandle {
 }
 
 export interface TerrainChunks {
-  /** Visible cached chunks in row-major camera order. */
   visible(camX: number, camY: number, width?: number, height?: number): readonly TerrainChunkHandle[];
   readonly cachedChunks: number;
+  clear(): void;
+  dispose(): void;
+}
+
+type Schedule = (work: () => void) => () => void;
+
+function idle(work: () => void) {
+  if (typeof requestIdleCallback !== 'function') return () => {};
+  const id = requestIdleCallback(work);
+  return () => cancelIdleCallback(id);
 }
 
 export function createTerrainChunks(
   paintChunk: (cx: number, cz: number) => HTMLCanvasElement,
+  schedule: Schedule = idle,
 ): TerrainChunks {
-  const cache = new Map<string, TerrainChunkHandle>();
-  const visible = (camX: number, camY: number, W = BASE_W, H = BASE_H): readonly TerrainChunkHandle[] => {
-    const { left, right, top, bottom } = chunkRange(camX, camY, W, H);
-    const cx0 = Math.max(0, left);
-    const cx1 = Math.min(WORLD_CHUNKS - 1, right);
-    const cz0 = Math.max(0, top);
-    const cz1 = Math.min(WORLD_CHUNKS - 1, bottom);
-    const handles: TerrainChunkHandle[] = [];
-    for (let cz = cz0; cz <= cz1; cz++) {
-      for (let cx = cx0; cx <= cx1; cx++) {
-        const id = `terrain:${cx},${cz}`;
-        let handle = cache.get(id);
-        if (handle) {
-          cache.delete(id);
-          cache.set(id, handle);
-        } else {
-          handle = Object.freeze({
-            id,
-            source: paintChunk(cx, cz),
-            x: cx * CHUNK_PX,
-            y: cz * CHUNK_PX,
-            width: CHUNK_PX,
-            height: CHUNK_PX,
-          });
-          cache.set(id, handle);
-          if (cache.size > MAX_CHUNK_CACHE) {
-            const oldest = cache.keys().next().value as string | undefined;
-            if (oldest !== undefined) cache.delete(oldest);
+  const cache = new Map<number, TerrainChunkHandle>();
+  let previous: ReturnType<typeof chunkRange> | undefined;
+  let visibleNow: readonly TerrainChunkHandle[] = Object.freeze([]);
+  let generation = 0;
+  let cancel: (() => void) | undefined;
+  let closed = false;
+
+  function invalidate() {
+    generation++;
+    cancel?.();
+    cancel = undefined;
+  }
+  function clear() {
+    invalidate();
+    previous = undefined;
+    visibleNow = Object.freeze([]);
+    cache.clear();
+  }
+  function paint(x: number, z: number) {
+    return Object.freeze({
+      id: 'terrain:' + x + ',' + z, source: paintChunk(x, z),
+      x: x * CHUNK_PX, y: z * CHUNK_PX, width: CHUNK_PX, height: CHUNK_PX,
+    });
+  }
+  function retain(key: number, handle: TerrainChunkHandle) {
+    cache.delete(key);
+    cache.set(key, handle);
+    if (cache.size > MAX_CHUNK_CACHE) cache.delete(cache.keys().next().value!);
+  }
+
+  // Only the leading edge, one paint per idle callback. Visible entries have
+  // just been promoted, so spare slots evict only older, off-screen terrain.
+  function prefetch(range: ReturnType<typeof chunkRange>, dx: number, dz: number) {
+    let spare = MAX_CHUNK_CACHE - visibleNow.length;
+    if (!visibleNow.length || spare <= 0) return;
+    const request = generation;
+    const vertical = dz !== 0 && Math.abs(dz) >= Math.abs(dx);
+    const edge = vertical ? (dz < 0 ? range.top - 1 : range.bottom + 1)
+      : (dx < 0 ? range.left - 1 : range.right + 1);
+    if (edge < 0 || edge >= WORLD_CHUNKS) return;
+    let cursor = vertical ? range.left : range.top;
+    const end = vertical ? range.right : range.bottom;
+    function next() {
+      while (cursor <= end && spare > 0 && generation === request) {
+        const offset = cursor++;
+        const x = vertical ? offset : edge, z = vertical ? edge : offset;
+        const key = z * WORLD_CHUNKS + x;
+        if (cache.has(key)) continue;
+        spare--;
+        cancel = schedule(() => {
+          if (generation !== request) return;
+          cancel = undefined;
+          let handle;
+          try {
+            handle = paint(x, z);
+          } catch {
+            return; // Optional work. A visible miss retries synchronously.
           }
-        }
+          if (generation !== request || cache.has(key)) return;
+          retain(key, handle);
+          next();
+        });
+        break;
+      }
+    }
+    next();
+  }
+
+  function visible(camX: number, camY: number, width = BASE_W, height = BASE_H) {
+    if (closed) return visibleNow;
+    const range = chunkRange(camX, camY, width, height);
+    range.left = Math.max(0, range.left);
+    range.top = Math.max(0, range.top);
+    range.right = Math.min(WORLD_CHUNKS - 1, range.right);
+    range.bottom = Math.min(WORLD_CHUNKS - 1, range.bottom);
+    const { left, top, right, bottom } = range;
+    const last = previous;
+    if (last && last.left === left && last.top === top && last.right === right && last.bottom === bottom)
+      return visibleNow;
+    invalidate();
+    const handles: TerrainChunkHandle[] = [];
+    for (let z = top; z <= bottom; z++) {
+      for (let x = left; x <= right; x++) {
+        const key = z * WORLD_CHUNKS + x;
+        const handle = cache.get(key) ?? paint(x, z);
+        retain(key, handle);
         handles.push(handle);
       }
     }
-    return Object.freeze(handles);
-  };
-  return {
+    previous = range;
+    visibleNow = Object.freeze(handles);
+    prefetch(range, last ? left - last.left || right - last.right : 1,
+      last ? top - last.top || bottom - last.bottom : 0);
+    return visibleNow;
+  }
+  return Object.freeze({
     visible,
-    get cachedChunks() {
-      return cache.size;
+    clear,
+    dispose() {
+      if (closed) return;
+      closed = true;
+      clear();
     },
-  };
+    get cachedChunks() { return cache.size; },
+  });
 }

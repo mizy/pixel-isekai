@@ -185,3 +185,17 @@ test('loss and rejected loss fence invalidate both the target and deferred night
   await late;
   assert.deepEqual(log, []);
 });
+
+test('low detail cancels pending refraction without suppressing sparks or replaying hits', () => {
+  const { renderer, log, textures, frame } = harness();
+  renderer.triggerShockwave({ x: 10, y: 20 });
+  renderer.render({ ...frame, refraction: false });
+  renderer.render(frame);
+  assert.equal(textures.length, 0);
+  assert.equal(renderer.diagnostics().activeShockwaves, 0);
+  assert.deepEqual(log, ['direct', 'sparks', 'direct', 'sparks']);
+  renderer.triggerShockwave({ x: 10, y: 20 });
+  renderer.render(frame);
+  assert.equal(textures.length, 1);
+  renderer.destroy();
+});

@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { load } from './load.mjs';
+import { scenes, FAKE_ASSETS, queryOf, snapshotOf, monster } from './visual-fixtures.mjs';
+
+const { createTerrainChunks, MAX_CHUNK_CACHE, CHUNK_PX: size, createWorldQuery, strongholdIncome } = await load('world');
+
+function terrain(afterPaint) {
+  const jobs = [], paints = [];
+  const chunks = createTerrainChunks((x, z) => {
+    paints.push([x, z]);
+    afterPaint?.(x, z);
+    return { x, z, revision: paints.length };
+  }, run => {
+    const job = { run, cancelled: false };
+    jobs.push(job);
+    return () => { job.cancelled = true; };
+  });
+  const visit = x => chunks.visible(x * size, 0, size, size);
+  return { chunks, jobs, paints, visit };
+}
+
+test('prefetch serves the next viewport, never repaints on a hit, and keeps old snapshots intact', () => {
+  const { chunks, jobs, visit, paints } = terrain();
+  const first = visit(0);
+  assert.equal(first, visit(0));
+  assert.equal(jobs.length, 1);
+  jobs[0].run();
+  assert.deepEqual(paints, [[0, 0], [1, 0]]);
+  assert.equal(visit(1)[0].source.revision, 2);
+  assert.equal(paints.length, 2);
+  for (let i = 2; i <= MAX_CHUNK_CACHE; i++) {
+    const current = visit(i);
+    jobs.at(-1).run();
+    assert.equal(current[0].x, i * size);
+    assert.ok(chunks.cachedChunks <= MAX_CHUNK_CACHE);
+  }
+  assert.notEqual(visit(0)[0], first[0]);
+  assert.equal(first[0].source.revision, 1);
+  chunks.dispose();
+  chunks.dispose();
+  assert.equal(chunks.cachedChunks, 0);
+  assert.deepEqual(visit(1), []);
+});
+
+test('A-B-A rejects idle callbacks in reverse order and ignores work invalidated during paint', () => {
+  const { chunks, jobs, paints, visit } = terrain(x => {
+    if (x === 1) chunks.clear();
+  });
+  visit(2);
+  visit(8);
+  visit(2);
+  assert.ok(jobs[0].cancelled && jobs[1].cancelled);
+  jobs[2].run();
+  assert.equal(chunks.cachedChunks, 0);
+  visit(2);
+  jobs[1].run();
+  jobs[0].run();
+  assert.deepEqual(paints, [[2, 0], [8, 0], [1, 0], [2, 0]]);
+  const late = jobs.at(-1);
+  chunks.dispose();
+  late.run();
+  assert.equal(chunks.cachedChunks, 0);
+  assert.equal(paints.length, 4);
+});
+
+test('rapid camera travel leaves collision and timed yields independent of cached art', () => {
+  const query = createWorldQuery();
+  const holding = { captured: true, anchorLevel: 2, nextYieldAbs: 24 };
+  const sample = () => [query.circleBlocked(192 * 16 + 8, 56 * 16 + 8, 5),
+    query.circleBlocked(query.playerSpawn.x, query.playerSpawn.y, 5), strongholdIncome(holding, 25)];
+  const before = sample();
+  assert.deepEqual(before.slice(0, 2), [true, false]);
+  assert.ok(before[2].reward);
+  const { chunks, jobs, visit } = terrain();
+  for (const x of [0, 16, 4, 17, 0, 1, 18, 3, 0]) {
+    visit(x);
+    jobs.at(-1).run();
+    if (x === 1) chunks.clear();
+    assert.deepEqual(sample(), before);
+  }
+  assert.equal(strongholdIncome({ ...holding, nextYieldAbs: before[2].nextYieldAbs }, 25), null);
+  chunks.dispose();
+});
+
+test('one scene reuses immutable ground and NPC bindings without sharing mutable sprite lists', () => {
+  const { chunks, visit } = terrain();
+  let current = snapshotOf([monster(1, 'slime')]);
+  let generation = 1, lookups = 0, alpha = 1;
+  const source = {};
+  const query = queryOf(current, {
+    visibleDecorations: () => [{ id: 'oak', source, x: 4, y: 7, width: 2, height: 6, sortY: 10, alpha }],
+    visibleTerrainChunks: () => visit(0),
+  });
+  query.world.npcSpawns = [{ id: 'guest', portrait: 0 }];
+  query.sceneGeneration = () => generation;
+  query.sceneSnapshot = () => current;
+  const assets = { ...FAKE_ASSETS, actors: { ...FAKE_ASSETS.actors, clips: {
+    find: () => undefined,
+    residentCell() { lookups++; return 2; },
+  } } };
+  const build = scenes.createWorldSceneBuilder(query, assets);
+  const a = build();
+  current = snapshotOf([]);
+  alpha = 0.48;
+  const b = build();
+  assert.equal(lookups, 1);
+  assert.equal(a.ground, b.ground);
+  assert.ok(Object.isFrozen(a.ground[0].texture));
+  assert.notEqual(a.sprites, b.sprites);
+  assert.equal(a.sprites.length, b.sprites.length + 1);
+  assert.equal(a.sprites.at(-1).alpha, 1);
+  assert.equal(b.sprites.at(-1).alpha, 0.48);
+  generation++;
+  chunks.clear();
+  const c = build();
+  assert.equal(lookups, 2);
+  assert.notEqual(c.sceneId, b.sceneId);
+  assert.notEqual(c.ground[0].texture.source, b.ground[0].texture.source);
+  assert.equal(a.sprites.at(-1).alpha, 1);
+  chunks.dispose();
+});
+
+test('dungeon ground stays constant until its canvas or dimensions change', () => {
+  const frame = snapshotOf([], { sceneId: 'dungeon' });
+  const data = { staticCanvas: {}, width: 300, height: 222 };
+  const query = queryOf(frame, { dungeon: { data } });
+  const build = scenes.createWorldSceneBuilder(query, FAKE_ASSETS);
+  const a = build();
+  assert.equal(a.ground, build().ground);
+  data.width++;
+  assert.notEqual(a.ground, build().ground);
+  data.staticCanvas = {};
+  assert.notEqual(a.ground[0].texture.source, build().ground[0].texture.source);
+});

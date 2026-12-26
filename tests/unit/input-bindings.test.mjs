@@ -83,3 +83,69 @@ test('simulation accepts edges once, carries held input, rejects prior focus and
   assert.deepEqual(seen.at(-1), [true, false]);
   runtime.dispose();
 });
+
+test('cancelling a held attack or joystick rejects stale repeats, even with a reused pointer id', async t => {
+  const { mountTouchControls } = (await runnerImport(resolve('src/input/index.ts'), { configFile: false })).module;
+  const oldWindow = globalThis.window, oldDocument = globalThis.document;
+  const timers = [], elements = [], events = [];
+  const timer = fn => timers.push(fn);
+  globalThis.window = Object.assign(new EventTarget(), {
+    setTimeout: timer, setInterval: timer, clearInterval() {}, clearTimeout() {},
+  });
+  globalThis.document = {
+    createElement() {
+      const element = Object.assign(new EventTarget(), {
+        style: { setProperty() {} }, classList: { add() {}, remove() {}, toggle() {} },
+        dataset: {}, appendChild() {}, remove() {},
+        getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+      });
+      elements.push(element);
+      return element;
+    },
+  };
+  t.after(() => {
+    if (oldWindow) globalThis.window = oldWindow;
+    else delete globalThis.window;
+    if (oldDocument) globalThis.document = oldDocument;
+    else delete globalThis.document;
+  });
+  const controls = mountTouchControls({
+    onDown: id => events.push('+' + id), onUp: id => events.push('-' + id),
+    onAxis: x => events.push(x),
+  });
+  const joy = elements.find(e => e.id === 'joystick');
+  const button = elements.find(e => e.dataset.act === 'attack');
+  function send(target, type = 'pointerdown') {
+    target.dispatchEvent(Object.assign(new Event(type), { pointerId: 4, clientX: 100, clientY: 50 }));
+  }
+  send(joy);
+  send(button);
+  timers[0]();
+  timers[1]();
+  controls.cancel();
+  assert.deepEqual(events, [1, '+attack', '-attack', '+attack', '-attack', 0]);
+  events.length = 0;
+  send(button);
+  timers[0]();
+  timers[1]();
+  send(joy, 'pointermove');
+  assert.deepEqual(events, ['+attack']);
+  controls.destroy();
+  controls.destroy();
+  timers[2]();
+  send(button);
+  assert.deepEqual(events, ['+attack', '-attack']);
+  assert.equal(timers.length, 3);
+
+  const input = Input();
+  input.attach(elements[0], 480, 270);
+  const key = repeat => window.dispatchEvent(Object.assign(new Event('keydown'), { key: 'j', repeat }));
+  key(false);
+  assert.ok(input.isDown('j'));
+  input.cancel();
+  key(true);
+  assert.equal(input.isDown('j'), false);
+  key(false);
+  assert.ok(input.isDown('j'));
+  input.dispose();
+});

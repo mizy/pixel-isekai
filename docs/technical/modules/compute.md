@@ -32,11 +32,11 @@
 
 - `createComputeConnection(device => createResource(device))` 管理宿主借出的共享设备。连接后首次 `ensure()` 才创建资源，`current()` 只查询。重复连接同一设备保留资源，切换、断开或设备丢失会清理旧实例。旧设备的迟到通知无效。`dispose()` 永久关闭连接，不销毁宿主设备。
 - 弹道筛选通过 `createReadbackBatch(device, [16 * shots, 16 * actors], bytes, createCandidateKernel)` 登记布局。内核工厂按顺序接收输入绑定和一个输出绑定，复用已有 WGSL 与管线。其他内核可改变输入个数与尺寸。compute 通过 memory 的 GPU Arena 租用独立页，批次只提供 `run(paths, circles, masks)` 与 `dispose()`。输入为定长 Float32Array，输出为 Uint32Array。调用方在成功完成前不得采纳输出。
-- 每批只允许一次在途执行。队列和映射按各自信号完成，成功映射在复制后或取消时解除。任一失败也等另一方结束，才允许回收。关闭后跳过尚未执行的复制，拒绝新提交。combat 按模拟步、场景和几何范围采纳结果，忙碌或失败时继续 CPU 查询。单批模式复用绑定并限制内存占用，代价是上一批未完成时跳过预测。
+- 每批只允许一次在途执行。队列和映射按各自信号完成，成功映射在复制后或取消时解除。任一失败也等另一方结束，才允许回收。关闭后跳过尚未执行的复制，拒绝新提交。combat 按模拟步、场景和几何范围采纳结果，忙碌或失败时继续 CPU 查询。同一批次复用其绑定。上层 combat 管理至多三批独立绑定，按空闲顺序轮转，上一批取消后若回读仍在途，不得借出该批次。
 
 ## 会话调度与范围校验
 
-`createSession` 把会话的调度器传给 `createProjectileForecast(scheduler)`。独立调用 `createProjectileForecast()` 保留私有调度器。预测只使用宿主交给 `connect(device)` 的设备。小批量、没有可用槽、尚未完成编译和零元素时均不派发任务。表现层火花和萤火虫沿用同一帧编码器内先计算后绘制的顺序，无回读或空闲票据。
+`createSession` 把会话的调度器与可选执行器传给 `createProjectileForecast(scheduler, compute)`。独立调用 `createProjectileForecast()` 保留私有调度器。默认预测只使用宿主交给 `connect(device)` 的设备。注入的执行器遵循 [combat](combat.md) 的候选协议，共享同一截止、取消与范围校验规则，调度器无需依赖 combat。小批量、没有可用槽、尚未完成编译和零元素时均不派发任务。表现层火花和萤火虫沿用同一帧编码器内先计算后绘制的顺序，无回读或空闲票据。
 
 ```ts
 const scope = Symbol('scene')

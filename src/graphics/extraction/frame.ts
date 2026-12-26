@@ -1,5 +1,5 @@
 import { patchIntersectsView, projectCamera, spriteIntersectsView } from '../camera/view';
-import type { SceneInput, ScreenSprite, WorldSprite } from '../webgpu/scene';
+import type { SceneInput, ScreenSprite, WorldGroundPatch, WorldSprite } from '../webgpu/scene';
 
 export interface VisibleFrame extends SceneInput {
   readonly projection: ReturnType<typeof projectCamera>;
@@ -13,16 +13,29 @@ function compareDepth(a: WorldSprite, b: WorldSprite): number {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 
-/** Borrow the scene's immutable items for this submission. Sort only our own list. */
+/** Renderer-private lists live until the end of synchronous draw submission. */
+export function createFrameExtractor() {
+  const ground: WorldGroundPatch[] = [];
+  const sprites: WorldSprite[] = [];
+  const overlay: ScreenSprite[] = [];
+  function clear() {
+    ground.length = sprites.length = overlay.length = 0;
+  }
+  function extract(scene: SceneInput, width: number, height: number): VisibleFrame {
+    clear();
+    const projection = projectCamera(scene.camera, scene.viewport, width, height);
+    const { view } = projection;
+    for (const patch of scene.ground) if (patchIntersectsView(patch, view)) ground.push(patch);
+    for (const item of scene.sprites)
+      if (item.visible !== false && spriteIntersectsView(item, view)) sprites.push(item);
+    if (scene.overlay) for (const item of scene.overlay) if (item.visible !== false) overlay.push(item);
+    sprites.sort(compareDepth);
+    return { ...scene, projection, ground, sprites, overlay };
+  }
+  return { extract, clear };
+}
+
+/** Standalone extraction retains independent lists. */
 export function extractFrame(scene: SceneInput, width: number, height: number): VisibleFrame {
-  const projection = projectCamera(scene.camera, scene.viewport, width, height);
-  const { view } = projection;
-  return {
-    ...scene,
-    projection,
-    ground: scene.ground.filter((patch) => patchIntersectsView(patch, view)),
-    sprites: scene.sprites.filter((item) =>
-      item.visible !== false && spriteIntersectsView(item, view)).sort(compareDepth),
-    overlay: scene.overlay?.filter((item) => item.visible !== false) ?? [],
-  };
+  return createFrameExtractor().extract(scene, width, height);
 }

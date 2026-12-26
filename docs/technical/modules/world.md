@@ -38,6 +38,10 @@ const ids = nearbyUndiscoveredPois(x, y, poiFound);
 
 `chunks/range.ts` 按右下开区间计算视口块范围。`streaming/terrain.ts` 将地形范围裁至地图内，按行加载并维护每实例的 12 块最近使用缓存。`spatial/visibility/scenery.ts` 保留越界景物边距，按首次遇到顺序去重，绘制与景物查询共用遮挡规则。`collision/broadphase/sweep.ts` 只遍历候选桶，超大扫掠改为遍历已占用桶。目标网格继续管理桶、复用和清空，窄阶段复核命中。
 
+`createTerrainChunks(paint, schedule?)` 使用实例私有的请求代次。调用 `visible(x, y, width, height)` 同步补齐可见块并返回冻结的有序句柄列表，范围不变时复用。12 块 LRU 优先保留当前视口，剩余额度按移动前缘逐块预绘。大视口仍交付全部可见块，不预取额外块。调用方持有的画面可独立于 LRU 存活。
+
+schedule 接收回调并返回取消函数，默认使用浏览器空闲回调，缺少能力时只按需绘制。换范围、清空和销毁时取消排队任务，绘制前后都核对代次，预取失败由下次可见请求重试。`world.clearTerrain()` 在切图时清空并允许重建，`world.disposeTerrain()` 后查询为空。缓存只持有美术资源，碰撞和据点收益始终使用领域数据。
+
 ## 无 DOM 区域查询
 
 从 `src/world/index.ts` 调用 `createWorldQuery()` 和 `createDungeonQuery()`。每次创建独立布局，建议按区域实例复用。返回的 `WorldQuery`、`DungeonQuery` 只提供冻结的记录和查询函数，不暴露栅格、移动命令、画布或纹理。无订阅或外部资源，离场时释放引用即可。

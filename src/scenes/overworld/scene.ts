@@ -12,7 +12,7 @@ export const WORLD_ACTOR_SCALE = 0.85;
  * + public asset atlases to the WebGPU renderer SceneInput.
  *
  * Procedural monsters (eraser / goblin_king) resolve small reusable frames through
- * the query-owned MonsterFrameResolver; the adapter itself owns no cache or state.
+ * the query-owned MonsterFrameResolver. Static bindings belong to one scene builder.
  * No runtime Game import, no screen Canvas upload, no state ownership.
  * Unsupported states return null so the host can skip world submission.
  */
@@ -50,6 +50,7 @@ export interface WorldSceneQuery extends LightQuery {
   readonly dungeon: {
     readonly data: Readonly<{ staticCanvas: HTMLCanvasElement; width: number; height: number }>;
   } | null;
+  readonly run?: number;
   sceneGeneration(): number;
   sceneSnapshot(): SceneSnapshot;
   heroPose(): FramePose;
@@ -267,23 +268,20 @@ function proceduralMonsterSprite(
  * Returns null for invalid viewports, missing atlases,
  * unresolved NPC cells, unknown actor kinds.
  */
-export function convertWorldScene(
+function convertWorldScene(
   snapshot: SceneSnapshot,
-  terrain: readonly TerrainChunkHandle[],
   assets: WorldAtlasAssets,
   heroCell: number,
   heroPose: FramePose,
-  npcSpawns: readonly NpcSpawn[] = [],
-  monsterFrame: MonsterFrameResolver | undefined = undefined,
+  npcCells: ReadonlyMap<string, number>,
+  ground: SceneInput['ground'],
+  sprites: WorldSprite[],
+  monsterFrame?: MonsterFrameResolver,
 ): SceneInput | null {
   if (!(snapshot.viewport.width > 0) || !(snapshot.viewport.height > 0)) return null;
   const actors = assets.actors;
   if (!actors) return null;
 
-  const npcCells = buildNpcCells(npcSpawns, actors);
-  const ground = terrain.map(groundPatch);
-
-  const sprites: WorldSprite[] = [];
   for (const actor of snapshot.actors) {
     let sprite: WorldSprite | null;
     if (actor.kind === 'player') {
@@ -344,68 +342,93 @@ export function convertWorldScene(
   };
 }
 
-/**
- * Query the read-only source and build one SceneInput. Outdoor and dungeon play are
- * supported underneath gameplay panels. Standalone screens use a separate UI scene.
- */
-export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlasAssets): SceneInput | null {
-  if (['title', 'slots', 'prologue', 'ending'].includes(source.mode)) return null;
-  let snapshot: SceneSnapshot;
-  let terrain: readonly TerrainChunkHandle[];
-  try {
-    snapshot = source.sceneSnapshot();
-    if (snapshot.sceneId === 'dungeon') {
-      const data = source.dungeon?.data;
-      if (!data) return null;
-      terrain = [
-        { id: 'vault', source: data.staticCanvas, x: 0, y: 0, width: data.width, height: data.height },
-      ];
-    } else
-      terrain = source.world.visibleTerrainChunks(
-        snapshot.camera.x,
-        snapshot.camera.y,
-        snapshot.viewport.width,
-        snapshot.viewport.height,
-      );
-  } catch {
-    return null;
-  }
-  const scene = convertWorldScene(
-    snapshot,
-    terrain,
-    assets,
-    source.heroCell(),
-    source.heroPose(),
-    source.world.npcSpawns ?? [],
-    source.monsterFrame,
-  );
-  if (!scene) return null;
-  const sceneId = snapshot.sceneId + '-' + source.sceneGeneration();
-  const lighting = worldLighting(snapshot, source, source.world.lamps);
-  if (snapshot.sceneId === 'dungeon')
-    return { ...scene, sceneId, lighting, background: sceneBackground('dungeon') };
-  const { camera, viewport, actors } = snapshot;
-  const scenery = source.world.visibleDecorations(
-    camera.x,
-    camera.y,
-    viewport.width,
-    viewport.height,
-    actors,
-    snapshot.time,
-    source.lowDetail,
-  );
-  return {
-    ...scene,
-    sceneId,
-    lighting,
-    sprites: [
-      ...scene.sprites,
-      ...scenery.map(({ source, ...item }) => ({
-        ...item,
-        texture: { source },
-        anchorX: 0,
-        anchorY: 0,
-      })),
-    ],
+/** One cache per run. Only immutable patches and content bindings span frames. */
+export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAtlasAssets) {
+  let atlas: ActorSheets | undefined;
+  let spawns: readonly NpcSpawn[] | undefined;
+  let cells = new Map<string, number>();
+  let last: readonly TerrainChunkHandle[] | undefined;
+  let ground: SceneInput['ground'] = [];
+  let generation = -1;
+  const scenerySprites = new WeakMap<HTMLCanvasElement, WorldSprite>();
+
+  return function build(): SceneInput | null {
+    if (['title', 'slots', 'prologue', 'ending'].includes(source.mode)) return null;
+    let snapshot: SceneSnapshot;
+    let terrain: readonly TerrainChunkHandle[];
+    try {
+      snapshot = source.sceneSnapshot();
+      if (snapshot.sceneId === 'dungeon') {
+        const data = source.dungeon?.data;
+        if (!data) return null;
+        const tile = last?.[0];
+        terrain = last && tile?.id === 'vault' && tile.source === data.staticCanvas &&
+          tile.width === data.width && tile.height === data.height ? last : Object.freeze([
+            Object.freeze({ id: 'vault', source: data.staticCanvas, x: 0, y: 0, width: data.width, height: data.height }),
+          ]);
+      } else
+        terrain = source.world.visibleTerrainChunks(
+          snapshot.camera.x,
+          snapshot.camera.y,
+          snapshot.viewport.width,
+          snapshot.viewport.height,
+        );
+    } catch {
+      return null;
+    }
+    const next = source.sceneGeneration();
+    if (!assets.actors) return null;
+    if (generation !== next || atlas !== assets.actors || spawns !== source.world.npcSpawns) {
+      atlas = assets.actors;
+      spawns = source.world.npcSpawns;
+      cells = buildNpcCells(spawns ?? [], atlas);
+      generation = next;
+      last = undefined;
+    }
+    if (terrain !== last) {
+      ground = Object.freeze(terrain.map(tile => {
+        const patch = groundPatch(tile);
+        Object.freeze(patch.texture);
+        return Object.freeze(patch);
+      }));
+      last = Object.isFrozen(terrain) && terrain.every(Object.isFrozen) ? terrain : undefined;
+    }
+    const sprites: WorldSprite[] = [];
+    const scene = convertWorldScene(
+      snapshot, assets, source.heroCell(), source.heroPose(), cells, ground, sprites, source.monsterFrame,
+    );
+    if (!scene) return null;
+    const sceneId = snapshot.sceneId + '-' + next + (source.run ? '-' + source.run : '');
+    const lighting = worldLighting(snapshot, source, source.world.lamps);
+    const refraction = !source.lowDetail;
+    if (snapshot.sceneId === 'dungeon')
+      return { ...scene, sceneId, refraction, lighting, background: sceneBackground('dungeon') };
+    const { camera, viewport, actors } = snapshot;
+    const scenery = source.world.visibleDecorations(
+      camera.x,
+      camera.y,
+      viewport.width,
+      viewport.height,
+      actors,
+      snapshot.time,
+      source.lowDetail,
+    );
+    for (const item of scenery) {
+      const { source, id, x, y, width, height, sortY, alpha } = item;
+      let sprite = scenerySprites.get(source);
+      if (!sprite || sprite.alpha !== alpha || sprite.id !== id || sprite.x !== x ||
+          sprite.y !== y || sprite.width !== width || sprite.height !== height || sprite.sortY !== sortY) {
+        sprite = Object.freeze({ id, x, y, width, height, sortY, alpha,
+          texture: Object.freeze({ source }), anchorX: 0, anchorY: 0 });
+        scenerySprites.set(source, sprite);
+      }
+      sprites.push(sprite);
+    }
+    return { ...scene, sceneId, refraction, lighting };
   };
+}
+
+/** One-shot snapshots for callers such as the studio which may retain a frame. */
+export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlasAssets) {
+  return createWorldSceneBuilder(source, assets)();
 }

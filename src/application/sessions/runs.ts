@@ -1,0 +1,93 @@
+import type { PressIntent } from '../../input';
+import type { Game } from './game';
+import type { createSession } from './session';
+
+type Run = Readonly<{ game: Game; runtime: ReturnType<typeof createSession<PressIntent>> }>;
+
+function release({ game, runtime }: Run) {
+  runtime.pause(true);
+  try {
+    game.dispose();
+  } finally {
+    try {
+      game.audio.dispose();
+    } finally {
+      runtime.dispose();
+    }
+  }
+}
+
+/** Construct and restore in isolation. Only a prepared run can take over shared inputs. */
+export function ownRuns<T extends Run>(first: T, create: () => T, activate: (next: T) => void) {
+  let current = first;
+  let closed = false;
+  let replacing = false;
+
+  function bind(owner: T) {
+    const game = owner.game;
+    function replace(prepare: (candidate: Game) => boolean) {
+      if (closed || replacing || current !== owner) return false;
+      replacing = true;
+      let next: T | undefined;
+      try {
+        next = create();
+        if (!prepare(next.game)) {
+          game.slotMsg = next.game.slotMsg;
+          return false;
+        }
+        if (closed) return false;
+        bind(next);
+        current = next;
+        try {
+          release(owner);
+        } finally {
+          if (!closed) activate(next);
+        }
+        return true;
+      } finally {
+        replacing = false;
+        if (next && next !== current) release(next);
+      }
+    }
+    // These are the external entry points. During preparation the unpublished
+    // candidate still has its own local initialization commands.
+    game.startNewGame = (slot) => {
+      replace(candidate => {
+        candidate.startNewGame(slot);
+        return candidate.mode === 'prologue';
+      });
+    };
+    game.debugNewGame = (slot = 0, skip = false) => {
+      replace(candidate => {
+        candidate.debugNewGame(slot, skip);
+        return candidate.mode === (skip ? 'play' : 'prologue');
+      });
+    };
+    game.loadSlot = (slot) => {
+      try {
+        return replace(candidate => candidate.loadSlot(slot));
+      } catch (error) {
+        if (current !== owner) throw error;
+        game.slotMsg = '读取失败：' + String(error);
+        return false;
+      }
+    };
+    game.applySave = (data) => {
+      replace(candidate => {
+        candidate.applySave(data);
+        candidate.mode = game.mode;
+        return true;
+      });
+    };
+    game.resetRun = (extra = 0) => replace(candidate => candidate.resetRun(extra));
+  }
+  bind(first);
+  return Object.freeze({
+    current: () => current,
+    dispose() {
+      if (closed) return;
+      closed = true;
+      release(current);
+    },
+  });
+}

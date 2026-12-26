@@ -131,21 +131,13 @@ function snapshotProjectile(id: number, projectile: Readonly<Projectile>): Reado
 
 /** Build an independent, fully frozen scene snapshot; later simulation updates cannot alter it. */
 export function createSceneSnapshot(source: SceneSnapshotSource): SceneSnapshot {
-  const actors: Readonly<SceneActorSnapshot>[] = [
-    snapshotActor('player', 'player', 'player', source.player),
-    ...source.npcs.map((n) => snapshotActor(`npc:${n.id}`, 'npc', n.sprite, n)),
-    ...source.monsters
-      .filter((m) => !m.dead)
-      .map((m) =>
-        snapshotActor(
-          `monster:${source.monsterId(m)}`,
-          'monster',
-          m.kind,
-          m,
-          m.bossTelegraph !== undefined && m.bossTelegraph > 0,
-        ),
-      ),
-  ];
+  const actors: SceneActorSnapshot[] = [snapshotActor('player', 'player', 'player', source.player)];
+  for (const n of source.npcs) actors.push(snapshotActor('npc:' + n.id, 'npc', n.sprite, n));
+  for (const m of source.monsters) {
+    if (m.dead) continue;
+    actors.push(snapshotActor('monster:' + source.monsterId(m), 'monster', m.kind, m,
+      m.bossTelegraph !== undefined && m.bossTelegraph > 0));
+  }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({
     ...(source.battleParticles && { battleParticles: source.battleParticles }),

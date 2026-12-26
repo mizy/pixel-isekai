@@ -1,3 +1,4 @@
+import { updateJournal } from './journal';
 import { worldSceneFor } from './sessions/presentation';
 import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
@@ -17,13 +18,11 @@ import {
 import { bindWebPage, registerServiceWorker } from '../platform';
 import { Game } from './sessions/game';
 import { HudOverlay, WebGpuRendererHost } from '../graphics';
-import { buildWorldSceneInput as buildGpuScene } from '../scenes';
+import { createWorldSceneBuilder } from '../scenes';
+import { ownRuns } from './sessions/runs';
 import { createSession } from './sessions/session';
 
 export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSource[] }> = {}) {
-  // 《像素尽头》（Pixel's End）入口 — WebGPU 唯一显示后端，逻辑分辨率 480×270
-  // 渲染升级：canvas backing 按「CSS 显示尺寸 × devicePixelRatio」动态设置（上限 6× / 2880×1620），
-  // ctx.setTransform(scale,…) 后所有玩法/UI 仍用 480×270 逻辑坐标绘制，文字在最终物理像素上原生栅格化。
 
   const status = document.getElementById('status')!;
   const meter = document.getElementById('meter')!;
@@ -45,12 +44,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const zone = document.getElementById('zone')!;
   const journal = document.getElementById('journal')!;
 
-
   const ctx = canvas.getContext('2d')!;
   document.body.dataset.gameMode = 'title';
 
-  const runtime = createSession<PressIntent>(99173, 192 * 1024);
-  const input = Input(runtime.enqueue);
+  const newRuntime = () => createSession<PressIntent>(99173, 192 * 1024);
+  let runtime = newRuntime();
+  const input = Input(intent => runtime.enqueue(intent));
   input.attach(canvas, W, H);
   document.body.dataset.renderer = 'none';
 
@@ -123,16 +122,17 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   let attemptedRecovery = false;
   let gpuGeneration = 0;
   const gpuHud = HudOverlay(app);
-  function hitSourceOf(current: Game): FireHitSource {
+  function hitSourceOf(): FireHitSource {
     // 只向渲染器暴露订阅能力；事件由 Game 发布并持有。
     return Object.freeze({
-      onFireHit: (listener: FireHitListener) => current.onFireHit(listener),
-      offFireHit: (listener: FireHitListener) => current.offFireHit(listener),
+      onFireHit: (listener: FireHitListener) => game!.onFireHit(listener),
+      offFireHit: (listener: FireHitListener) => game?.offFireHit(listener),
     });
   }
 
   function teardownGpuHost(): void {
     gpuGeneration++;
+    computeDevice = undefined;
     runtime.forecast.connect();
     gpuReady = false;
     gpuCanvas = null;
@@ -150,17 +150,19 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     input.rebindPointerTarget(canvas);
   }
 
-  let worldScene: ReturnType<typeof worldSceneFor> | null = null;
+  let worldScene: ReturnType<typeof createWorldSceneBuilder> | null = null;
   function sceneFor(current: Game) {
     if (['title', 'slots', 'prologue', 'ending'].includes(current.mode)) {
+      worldScene = null;
       return {
-        sceneId: 'menu', time: current.uiTime, camera: { x: 0, y: 0 },
+        sceneId: 'menu-' + runNumber, time: current.uiTime, camera: { x: 0, y: 0 },
         viewport: { logicalWidth: W, logicalHeight: H }, ground: [], sprites: [],
       };
     }
     const bounds = current.inDungeon ? current.dungeon?.data : undefined;
     current.worldTransform(bounds?.width, bounds?.height);
-    return loadedAssets && worldScene ? buildGpuScene(worldScene, loadedAssets) : null;
+    worldScene ??= createWorldSceneBuilder(worldSceneFor(current, runNumber), loadedAssets!);
+    return worldScene();
   }
 
   function stopDisplay(stage: string) {
@@ -169,7 +171,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     gpuFailed = !recover;
     document.body.dataset.rendererFailure = stage;
     delete document.body.dataset.ready;
-    input.cancel();
+    cancelInput();
     runtime.pause(true);
     game?.audio.setHidden(true);
     teardownGpuHost();
@@ -183,7 +185,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       attemptedRecovery = true;
       document.body.dataset.rendererRecovery = 'requested';
       status.textContent = '正在恢复 WebGPU…';
-      startGpuHost(game);
+      startGpuHost();
       return;
     }
     if (attemptedRecovery) document.body.dataset.rendererRecovery = 'failed';
@@ -198,12 +200,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       gpuFailed = false;
       attemptedRecovery = false;
       delete document.body.dataset.rendererRecovery;
-      startGpuHost(game);
+      startGpuHost();
     };
   }
 
-  function startGpuHost(current: Game): void {
-    if (closed || gpuHost || gpuFailed) return;
+  function startGpuHost(): void {
+    if (closed || gpuHost || gpuFailed || !game) return;
     const generation = ++gpuGeneration;
     const host = WebGpuRendererHost({
       container: app,
@@ -214,10 +216,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       cssHeight: parseFloat(canvas.style.height) || undefined,
       // 每帧/首帧都查询同一 Game 的最新只读快照，不持有第二份状态。
       sceneProvider: () => (game ? sceneFor(game) : null),
-      hitSource: current.suppressImpacts ? undefined : hitSourceOf(current),
-      timeAtTick: (tick: number) => current.time - (current.simTick - tick) * simulationStep,
+      hitSource: game.suppressImpacts ? undefined : hitSourceOf(),
+      timeAtTick: (tick: number) => game!.time - (game!.simTick - tick) * simulationStep,
       onComputeDevice(device) {
-        if (generation === gpuGeneration) runtime.forecast.connect(device);
+        if (generation !== gpuGeneration) return;
+        computeDevice = device;
+        runtime.forecast.connect(device);
       },
       sparkFactory: createSparkKernel,
       fireflyFactory: createFireflyKernel,
@@ -232,7 +236,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     void host
       .start()
       .then((result) => {
-        if (generation !== gpuGeneration || gpuHost !== host) {
+        const current = game;
+        if (!current || generation !== gpuGeneration || gpuHost !== host) {
           host.destroy();
           return;
         }
@@ -255,7 +260,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         progress(100, '准备就绪');
         meter.hidden = slow.hidden = status.hidden = retry.hidden = true;
         menu.hidden = false;
-        input.cancel();
+        cancelInput();
         runtime.pause(document.hidden);
         current.audio.setHidden(document.hidden);
         syncMode(current);
@@ -263,7 +268,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         document.body.dataset.ready = '1';
         if (!started) {
           started = true;
-          if (fixtureEnabled) hidePreview = exposePreview(current, loadedAssets!, runtime, fixtureEnabled);
+          if (runs?.current().fixture) hidePreview = exposePreview(runs.current, loadedAssets!);
           requestAnimationFrame(frame);
           registerServiceWorker();
         }
@@ -292,6 +297,11 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   const heldTouchKeys = new Map<TouchButtonId, string[]>();
   let touchControls: TouchControlHandle | null = null;
+  function cancelInput() {
+    touchControls?.cancel();
+    heldTouchKeys.clear();
+    input.cancel();
+  }
   if (isTouchDevice) {
     document.body.classList.add('touch');
     touchControls = mountTouchControls({
@@ -313,7 +323,9 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   function shortcut(parent: HTMLElement, label: string, key: string, select?: () => void): void {
     const button = document.createElement('button');
     button.textContent = label;
+    const owner = game;
     button.onclick = () => {
+      if (game !== owner || !button.isConnected) return;
       select?.();
       input.pressVirtual(key);
       input.releaseVirtual(key);
@@ -353,38 +365,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     }
   }
 
-  function updateJournal(current: Game): void {
-    // 城镇与地牢由画布绘制对白，只有竖屏序章交给手机界面。
-    const line = current.mode === 'prologue' ? current.prologue?.dlg : null;
-    const speech = line?.lines[line.index];
-    let heading = '';
-    let detail = '';
-    let location = '像素尽头';
-    if (current.mode === 'play' || current.mode === 'dialogue') {
-      location = current.inDungeon ? '腐朽地牢' : current.regionName();
-    } else if (current.mode === 'prologue') {
-      location = '第一幕 · 没画完的稿';
-      if (current.prologue?.phase === 'recap') heading = '点击继续，前往晨星镇';
-      else if (current.prologue?.phase === 'explore' && current.prologue.introT <= 0)
-        heading = current.prologue.selectedLabel;
-    } else if (current.mode === 'slots') {
-      heading = current.slotMode === 'new' ? '选择新游戏的存档位置' : '选择要管理的存档';
-      detail = current.slotMsg || '选择槽位后点确认，已有存档会再次询问。';
-    }
-    if (speech) {
-      heading = speech.speaker;
-      detail = speech.text;
-    }
-    if (zone.textContent !== location) zone.textContent = location;
-    journal.hidden = !heading;
-    journal.classList.toggle(
-      'focus-label',
-      current.mode === 'prologue' && !speech && !!current.prologue && current.prologue.sel < 2,
-    );
-    if (journal.firstElementChild!.textContent !== heading) journal.firstElementChild!.textContent = heading;
-    if (journal.lastElementChild!.textContent !== detail) journal.lastElementChild!.textContent = detail;
-  }
-
   let lastJournal = -Infinity;
   let last = performance.now();
   const unlockAudio = () => game?.unlockAudio();
@@ -397,7 +377,33 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   });
   let closed = false;
   let started = false;
-  let fixtureEnabled: ReturnType<typeof localPreview>;
+  let computeDevice: GPUDevice | undefined;
+  let runNumber = 0;
+  let runs: ReturnType<typeof ownRuns<ReturnType<typeof makeRun>>> | undefined;
+  function makeRun(next = newRuntime()) {
+    try {
+      const fixture = localPreview();
+      const suppress = new URLSearchParams(window.location.search).get('impacts') === 'off';
+      const instance = Game(loadedAssets!, ctx, input, next, fixture?.inventory,
+        fixture?.quests, fixture?.story, !!fixture, suppress);
+      return { game: instance, runtime: next, fixture };
+    } catch (error) {
+      next.dispose();
+      throw error;
+    }
+  }
+  function activate(next: ReturnType<typeof makeRun>) {
+    cancelInput();
+    game = next.game;
+    runtime = next.runtime;
+    runNumber++;
+    worldScene = null;
+    runtime.forecast.connect(computeDevice);
+    runtime.pause(document.hidden || !gpuReady);
+    game.audio.setHidden(document.hidden || !gpuReady);
+    fitCanvas();
+    if (gpuReady) syncMode(game);
+  }
   const unbind = bindWebPage(
     {
       save: () => game?.saveNow(),
@@ -408,7 +414,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         fitCanvas();
       },
       pause(hidden) {
-        input.cancel();
+        cancelInput();
         runtime.pause(hidden || !gpuReady);
         game?.audio.setHidden(hidden || !gpuReady);
         last = performance.now();
@@ -424,10 +430,10 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     hidePreview = undefined;
     closed = true;
     fullscreen.onclick = null;
-    input.dispose();
     touchControls?.destroy();
-    game?.audio.dispose();
-    game?.dispose();
+    input.dispose();
+    runs?.dispose();
+    runs = undefined;
     bundle.release();
     loadedAssets = null;
     runtime.dispose();
@@ -438,7 +444,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   function frame(now: number): void {
     if (!game) return;
     if (!gpuReady) {
-      if (!gpuHost && !gpuFailed && !document.hidden) startGpuHost(game);
+      if (!gpuHost && !gpuFailed && !document.hidden) startGpuHost();
       requestAnimationFrame(frame);
       return;
     }
@@ -447,7 +453,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     last = now;
     if (document.body.dataset.gameMode !== game.mode) syncMode(game);
     if (touchControls && document.body.classList.contains('portrait') && now - lastJournal > 120) {
-      updateJournal(game);
+      updateJournal(game, zone, journal);
       lastJournal = now;
     }
     if (touchControls && game.mode === 'play') touchControls.update(game.touchHudState());
@@ -455,24 +461,16 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     requestAnimationFrame(frame);
   }
 
-
   bundle.ready
     .then((assets) => {
       if (closed) return;
       progress(90, '正在绘制晨星镇…');
       loadedAssets = assets;
-      const fixture = localPreview();
-      const suppressImpacts = new URLSearchParams(window.location.search).get('impacts') === 'off';
-      game = Game(
-        assets, ctx, input, runtime, fixture?.inventory, fixture?.quests, fixture?.story,
-        !!fixture, suppressImpacts,
-      );
-      worldScene = worldSceneFor(game);
-      fixtureEnabled = fixture;
-      runtime.pause(true);
-      fitCanvas();
+      const first = makeRun(runtime);
+      runs = ownRuns(first, makeRun, activate);
+      activate(first);
       progress(95, '正在启动 WebGPU…');
-      startGpuHost(game);
+      startGpuHost();
     })
     .catch((err: unknown) => {
       if (closed) return;

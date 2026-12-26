@@ -29,6 +29,7 @@ export interface TouchHandlers {
 
 export interface TouchControlHandle {
   readonly root: HTMLElement;
+  cancel(): void;
   destroy(): void;
   /** 每帧由 main.ts 调用：刷新技能图标、冷却遮罩与锁定态 */
   update(state: TouchHudState): void;
@@ -54,6 +55,7 @@ const REPEAT_INTERVAL = 190;
 
 export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
   const releases: (() => void)[] = [];
+  let destroyed = false;
   const root = document.createElement('div');
   root.id = 'touch-controls';
   root.style.setProperty('--icons-url', `url("${ICON_SHEET}")`);
@@ -91,7 +93,7 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
     h.onAxis(0, 0);
   };
   joy.addEventListener('pointerdown', (ev) => {
-    if (joyPointer !== null) return;
+    if (destroyed || joyPointer !== null) return;
     ev.preventDefault();
     joyPointer = ev.pointerId;
     try {
@@ -133,9 +135,11 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
     btn.appendChild(label);
     btn.appendChild(cd);
     let pointer: number | null = null;
+    let generation = 0;
     let repeatDelay: number | null = null;
     let repeatTimer: number | null = null;
     const stopRepeat = (): void => {
+      generation++;
       if (repeatDelay !== null) window.clearTimeout(repeatDelay);
       if (repeatTimer !== null) window.clearInterval(repeatTimer);
       repeatDelay = null;
@@ -143,8 +147,10 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
     };
     releases.push(() => {
       stopRepeat();
-      if (pointer !== null) h.onUp(def.id);
+      if (pointer === null) return;
       pointer = null;
+      btn.classList.remove('held');
+      h.onUp(def.id);
     });
     const end = (ev: PointerEvent): void => {
       if (pointer !== ev.pointerId) return;
@@ -154,7 +160,7 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
       h.onUp(def.id);
     };
     btn.addEventListener('pointerdown', (ev) => {
-      if (pointer !== null) return;
+      if (destroyed || pointer !== null) return;
       ev.preventDefault();
       ev.stopPropagation();
       pointer = ev.pointerId;
@@ -164,12 +170,15 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
         /* ignore */
       }
       btn.classList.add('held');
+      const held = ++generation;
       h.onDown(def.id);
-      if (REPEAT_IDS.includes(def.id)) {
+      if (held === generation && REPEAT_IDS.includes(def.id)) {
         repeatDelay = window.setTimeout(() => {
+          if (held !== generation) return;
           repeatTimer = window.setInterval(() => {
+            if (held !== generation) return;
             h.onUp(def.id);
-            h.onDown(def.id);
+            if (held === generation) h.onDown(def.id);
           }, REPEAT_INTERVAL);
         }, REPEAT_DELAY);
       }
@@ -213,12 +222,23 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
     updateSkill('skill3', state.skills[2]);
   };
 
+  function cancel() {
+    for (const release of releases) release();
+    if (joyPointer === null) return;
+    joyPointer = null;
+    knob.style.transform = 'translate(0px, 0px)';
+    joy.classList.remove('active');
+    h.onAxis(0, 0);
+  }
+
   return {
     root,
     update,
+    cancel,
     destroy() {
-      for (const release of releases.splice(0)) release();
-      h.onAxis(0, 0);
+      if (destroyed) return;
+      destroyed = true;
+      cancel();
       root.remove();
     },
   };

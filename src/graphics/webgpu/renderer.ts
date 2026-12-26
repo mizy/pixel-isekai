@@ -3,7 +3,7 @@ import { createBattleParticles } from '../particles/battle';
 import { createImpacts, type SparkFactory } from '../particles/impacts';
 import type { Application, Container, Sprite, WebGPURenderer } from 'pixi.js';
 import { ShockwaveLifecycle } from '../postprocessing/waves';
-import { extractFrame } from '../extraction/frame';
+import { createFrameExtractor } from '../extraction/frame';
 import { SceneSpriteLayer } from '../sprites/layer';
 import type { FireHitSource } from './events';
 import type { PixiModule } from './pixi';
@@ -410,6 +410,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     },
   };
 
+  const frames = createFrameExtractor();
   function drawScene(scene: SceneInput): void {
     submittedBattle = false;
     if (!self.initialized || self.destroyed || self.deviceLost) return;
@@ -427,19 +428,24 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
       self.sceneId = scene.sceneId;
     }
 
-    const frame = extractFrame(scene, self.width, self.height);
-    const { world, renderScaleX, renderScaleY } = frame.projection;
-    self.worldRoot.scale.set(world.scaleX, world.scaleY);
-    self.worldRoot.position.set(world.offsetX, world.offsetY);
-    self.overlayLayer?.scale.set(renderScaleX, renderScaleY);
-    spriteLayer.draw(pixi, frame);
-    self.shockwaves.update(frame.time, world, self.postSprite);
-    submittedBattle = self.passes.render(frame, self.impacts, self.shockwaves.activeCount > 0, battle?.draw);
+    try {
+      const frame = frames.extract(scene, self.width, self.height);
+      const { world, renderScaleX, renderScaleY } = frame.projection;
+      self.worldRoot.scale.set(world.scaleX, world.scaleY);
+      self.worldRoot.position.set(world.offsetX, world.offsetY);
+      self.overlayLayer?.scale.set(renderScaleX, renderScaleY);
+      spriteLayer.draw(pixi, frame);
+      if (scene.refraction === false) self.clearEffects();
+      else self.shockwaves.update(frame.time, world, self.postSprite);
+      submittedBattle = self.passes.render(frame, self.impacts, self.shockwaves.activeCount > 0, battle?.draw);
 
-    self.frameCount++;
-    self.lastGroundPatches = frame.ground.length;
-    self.lastSprites = frame.sprites.length;
-    self.lastOverlaySprites = frame.overlay.length;
+      self.frameCount++;
+      self.lastGroundPatches = frame.ground.length;
+      self.lastSprites = frame.sprites.length;
+      self.lastOverlaySprites = frame.overlay.length;
+    } finally {
+      frames.clear();
+    }
   }
 
   return self;

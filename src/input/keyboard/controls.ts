@@ -35,6 +35,7 @@ export function Input(enqueue?: (intent: PressIntent) => void) {
     onKeyDown: (e: KeyboardEvent): void => {
       const k = normalize(e);
       if (PREVENT.includes(k)) e.preventDefault();
+      if (e.repeat) return;
       if (!self.down.has(k)) press(k);
       self.down.add(k);
     },

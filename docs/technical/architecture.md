@@ -196,6 +196,16 @@ src/
 
 </details>
 
+目录内的运行时入口与所有者如下。跨域导入仍使用对应领域的 `index.ts`。
+
+| 目录 | 本局或本帧的职责 |
+| --- | --- |
+| `application/sessions`、`input/touch` | runs.ts 准备和交接新局，controls.ts 取消摇杆与连击。application/journal.ts 只更新任务栏 |
+| `combat/projectiles`、`combat/projectiles/shaders` | forecast.ts 校验候选，adapter.ts 将计算接口接到批次，batch.ts 借用宿主设备，每个按需启用的轮转槽独占一套绑定，最多三槽 |
+| `world/streaming`、`scenes/overworld` | terrain.ts 持有地图预取代次，scene.ts 按局缓存静态绑定 |
+| `graphics/extraction`、`graphics/webgpu` | frame.ts 的暂存列表归 renderer.ts 的同步绘制持有，退出绘制即清空 |
+
+
 | 仓库路径 | 边界 |
 | --- | --- |
 | `docs/technical`、`docs/design`、`docs/art`、`docs/project` | 技术、策划、美术与项目记录 |
@@ -239,6 +249,12 @@ flowchart TB
   Worker -->|转移地表与阻挡列| Ready["素材就绪时采纳一次"]
   Region -->|未及时完成则同步生成| Ready
   Ready --> World
+  World --> Tiles["world/streaming · 可见块优先，空闲时预取前缘"]
+  Tiles --> FrameBuilder["scenes/overworld · 每局场景转换"]
+  FrameBuilder --> ExtractFrame["graphics/extraction · 同步提交"]
+  World --> Forecast["combat/projectiles · 校验范围与接触时间"]
+  Forecast -->|ProjectileCompute| Batch["设备适配器或注入实现"]
+  Batch -->|候选位图或溢出| Plan
   World --> Nav["world/navigation · 完成城镇布局后的碰撞列"]
   Nav --> Worker
   Worker -->|四邻域可达分量| NavReady["首次游荡选点时采纳"]
@@ -571,7 +587,9 @@ flowchart LR
 ```mermaid
 flowchart TD
   App["application · 应用入口"] --> Services["只读 data、共享 assets、音频与设备"]
-  App --> Game["createGame · 当前存档"]
+  App --> Runs["application/sessions · ownRuns"]
+  Runs -->|预检成功后接管| Game["Game + createSession · 当前存档"]
+  Runs -->|预检失败仅销毁候选| Candidate["独立候选会话"]
   App --> Preview["createGame · 独立试用或战斗预览"]
   Game --> Domains["world、characters、combat、inventory 等实例"]
   Game --> SessionMemory["本局 Arena 与领域池"]
@@ -800,7 +818,9 @@ flowchart LR
   Disk --> Read["saves/validation 校验"]
   Import["导入 JSON"] --> Read
   Read -->|通过| Normalize["saves/migrations 版本迁移与规范化"]
-  Normalize --> Apply["恢复会话并重建场景"]
+  Normalize --> Apply{"在独立会话恢复并重建场景"}
+  Apply -->|成功| Swap["取消旧输入、订阅与计算，替换会话"]
+  Apply -->|失败| Keep["清理候选并保留原局"]
   Read -->|失败| Reject["拒绝覆盖原档"]
 ```
 

@@ -21,7 +21,7 @@
 ## 已接入的入口与调用约定
 
 - `createClock()` 已接入网页主循环。输入秒数，每步回调收到 dt 与 tick，失焦隐藏时暂停并清空累积。游戏内的三类玩法随机和特效随机改用 `createRandomStreams(seed)`，同一种子的历史抽样顺序会改变。
-- `createSession<Intent>(seed, bytes)` 是一局模拟的组装入口。enqueue 保存边沿意图，advance 提供仅本步有效的命令数组，回调中新命令推迟到下一步。各领域只注入所需能力，禁止传递整个 session。
+- `createSession<Intent>(seed, bytes, compute?: ProjectileCompute)` 是一局模拟的组装入口。enqueue 保存边沿意图，advance 提供仅本步有效的命令数组，回调中新命令推迟到下一步。各领域只注入所需能力，禁止传递整个 session。
 - commit 先预检，失败按逆序回滚已尝试的写入。预检不得写入。snapshot 在模拟写入期间或提交区内拒绝采集。dispose 取消任务并重置本局 CPU 页。网页端交易已使用 commit。存档由会话采集，交给 saves 规范化并持久化。
 - 网页用 `Input(runtime.enqueue)` 把键盘、虚拟按钮和摇杆方向边沿送入 player-intents。clocks 决定模拟步，simulation-steps 依序交给输入所有者，连续按住状态通过查询取得。失焦与隐藏取消本代输入，顿帧期间按键保留到下一次实际消费。
 - 页面生命周期由 platform 统一绑定，切后台暂停输入、音频和模拟。设备丢失时暂停模拟和输入，保留当前局并自动重建一次 WebGPU 宿主，再次失败时等待用户重试。销毁宿主时断开弹道预测设备，旧代次回调不允许重新连接。
@@ -32,7 +32,7 @@ Game 装配玩家动作、经验结算、NPC 行动、拾取、菜单与场景�
 
 平台设备由应用注入音频和存档。画质偏好由平台查询，低配置和全量特效共享行为和掉落规则。浏览器页面关闭会移除本局的本地预览对象，旧页面的清理不会删除新会话。
 
-本地调试桥的 diagnostics() 按需读取当前模拟步、命中订阅数量、怪物与弹道同存峰值、在途预测数和碰撞网格快照。它不提供发布或改变订阅的命令。运行时不会导入 tools 或 tests。
+本地调试桥的 diagnostics() 按需读取当前模拟步、命中订阅数量、怪物与弹道同存峰值、是否存在在途预测（inFlight 为 0 或 1）、预测槽位用量 forecast（occupied 为在途批次数） 和碰撞网格快照。它不提供发布或改变订阅的命令。运行时不会导入 tools 或 tests。
 
 ### 时钟与切换
 
@@ -51,5 +51,11 @@ Game 装配玩家动作、经验结算、NPC 行动、拾取、菜单与场景�
 例如第二个任务也需要在击杀后保存时，它可以调用同一命令，无需引用存储实现。对话取消使用 `closeDialogue(false)`，正常完成只调用一次完成回调。声音失败不影响结果。
 
 ## 会话接入与生命周期
+
+页面资源与本局资源分开持有。浏览器保留素材租期、Pixi 宿主与输入设备。`sessions/runs.ts` 在 startNewGame、debugNewGame、loadSlot、applySave 或 resetRun 时创建独立的 Game 与 createSession。候选内部使用本地初始化命令。成功后旧时钟停止追帧，撤销排队意图和延迟保存，销毁旧订阅、导航、地形、导入、音频、计算和 Arena。新局重新连接当前设备。重新绑定触控前取消旧按压。返回标题仅在保存成功后退出场景。
+
+loadSlot 返回布尔值。空槽、容量不足或恢复中途失败只释放候选并设置原局 slotMsg，原局的时钟、队列和订阅保持有效。resetRun 预检失败返回 false。重入、旧命令或重复销毁不再触发替换。局号与场景代次共同标识渲染范围，实体编号可在新局复用。浏览器预览每次查询当前局，原先取出的命令在换局后失效。
+
+例如 `const run = createSession(99173, 192 * 1024, openCandidates)` 可接入独立的候选实现。默认生产路径由应用调用 `run.forecast.connect(device)`，切图调用 `run.forecast.cancel()`，终止本局调用 `run.dispose()`。设备失效只切断计算和呈现连接。存档仍由 saves 管理。
 
 用 `sessionPort(readKeys, writeKeys)` 在组装时投影能力。命令采用延迟读取，互相调用的工厂无需提前安装占位实现。示例为 `createControls(controlsPort(session))`。游戏切换前先解除旧事件和临时动作，再由对应的遭遇命令决定弹道去留。销毁时依次关闭领域实例、释放资源与登记表。

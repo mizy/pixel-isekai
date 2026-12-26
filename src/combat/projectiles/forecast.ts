@@ -1,9 +1,8 @@
-import { createComputeConnection, createScheduler, type ComputeRange } from '../../compute';
+import type { createScheduler, ComputeRange } from '../../compute';
 import { createCpuArena } from '../../memory';
 import type { Monster, Projectile } from '../../data';
 import { contactTime, type Point } from '../../world';
-import { createBatch } from './shaders/batch';
-import { candidateLayout } from './shaders/candidates';
+
 
 type Shot = Pick<Projectile, 'owner' | 'x' | 'y'>;
 
@@ -16,14 +15,21 @@ const bounded = (v: number) => Math.abs(v) < 65536;
 const inside = (p: Point, x: number, y: number) =>
   Math.abs(p.x - x) <= stepMargin && Math.abs(p.y - y) <= stepMargin;
 
-type Scheduler = Pick<ReturnType<typeof createScheduler>, 'dispatch' | 'advance' | 'deviceLost' | 'cancelScope'>;
+export type ProjectileCompute = (shots: number, actors: number) => Promise<Readonly<{
+  // One bounded output lease per dispatch. Overflow never means an empty candidate set.
+  run(pathAt: (index: number) => number, circleAt: (index: number) => number):
+    Promise<ArrayLike<number> | 'overflow'>;
+  dispose(): void;
+}>>;
+
+export type Scheduler = Pick<ReturnType<typeof createScheduler>, 'dispatch' | 'advance' | 'deviceLost' | 'cancelScope'>;
 
 function range(view: ArrayBufferView, version: number): ComputeRange {
   return { resource: view.buffer, offset: view.byteOffset, size: view.byteLength, version };
 }
 
-function page(device: GPUDevice, shots: number, actors: number, scheduler: Scheduler) {
-  const { columns, words } = candidateLayout(shots, actors);
+function page(open: ProjectileCompute, shots: number, actors: number, scheduler: Scheduler) {
+  const columns = Math.ceil(actors / 32), words = shots * columns;
   const storage = createCpuArena((shots + actors) * 16 + words * 4);
   const paths = storage.column(Float32Array, shots * 4);
   const circles = storage.column(Float32Array, actors * 4);
@@ -33,7 +39,7 @@ function page(device: GPUDevice, shots: number, actors: number, scheduler: Sched
   let scope = Symbol('projectiles');
   let version = 0;
   let pending = false;
-  let batch: Awaited<ReturnType<typeof createBatch>> | undefined;
+  let batch: Awaited<ReturnType<ProjectileCompute>> | undefined;
   let closed = false,
     busy = false,
     ready = false,
@@ -46,13 +52,15 @@ function page(device: GPUDevice, shots: number, actors: number, scheduler: Sched
     failed = true;
     ready = false;
     batch?.dispose();
+    batch = undefined;
   };
-  void createBatch(device, shots, actors).then((value) => {
+  void open(shots, actors).then((value) => {
     if (closed) value.dispose();
     else batch = value;
   }, fail);
   function submit(tick: number, scene: number, projectiles: readonly Shot[], targets: readonly Circle[]) {
     if (!batch || closed || failed || busy) return;
+    if (projectiles.length > shots || targets.length > actors) return;
     if (pending) scheduler.cancelScope(scope);
     ready = false;
     rows.clear();
@@ -93,10 +101,16 @@ function page(device: GPUDevice, shots: number, actors: number, scheduler: Sched
       async gpu() {
         busy = true;
         try {
-          await executor.run(paths, circles, masks);
+          const read = (column: Float32Array, index: number) => {
+            if (!busy || closed || version !== submitted) throw Error('Expired forecast input');
+            return column[index];
+          };
+          const result = await executor.run(index => read(paths, index), index => read(circles, index));
+          if (closed || !pending || result === 'overflow' || result.length !== words) return undefined;
+          masks.set(result);
           return masks;
         } catch (error) {
-          fail();
+          if (version === submitted && !closed) fail();
           throw error;
         } finally {
           busy = false;
@@ -106,6 +120,7 @@ function page(device: GPUDevice, shots: number, actors: number, scheduler: Sched
         ready = !closed && version === submitted && result === masks;
       },
       release() {
+        if (busy) version++;
         pending = false;
       },
     });
@@ -156,27 +171,62 @@ function page(device: GPUDevice, shots: number, actors: number, scheduler: Sched
     }
     return t === Infinity ? null : { t, id };
   }
+  function cancel() {
+    if (pending) scheduler.cancelScope(scope);
+    ready = false;
+    rows.clear();
+  }
   return {
+    cancel,
     inFlight: () => (busy && !closed ? 1 : 0),
+    available: () => !closed && !busy && !failed && !!batch,
     submit,
     advance,
     accept,
     first,
     dispose() {
       closed = true;
-      if (pending) scheduler.cancelScope(scope);
-      rows.clear();
+      cancel();
       batch?.dispose();
+      batch = undefined;
     },
   };
 }
 
-/** GPU only proposes candidates. Any unverified row returns undefined and uses the standard grid. */
-export function createProjectileForecast(scheduler: Scheduler = createScheduler()) {
-  const connection = createComputeConnection(
-    (device) => page(device, 1024, 1024, scheduler),
-    scheduler.deviceLost,
-  );
+/** Only the current scene's verified proposals can replace the exact grid query. */
+export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute) {
+  let open = initial;
+  // One eligible result. Retired pages may still be mapped or executing.
+  const pages: ReturnType<typeof page>[] = [];
+  const capacity = 3;
+  let active: ReturnType<typeof page> | undefined;
+  let pressure = false;
+  let peak = 0, skippedBusy = 0;
+  function occupied() {
+    let count = 0;
+    for (const slot of pages) count += slot.inFlight();
+    return count;
+  }
+  function addPage(factory: ProjectileCompute) {
+    const slot = page(factory, 1024, 1024, scheduler);
+    pages.push(slot);
+    return slot;
+  }
+  let disposed = false;
+  function setCompute(next?: ProjectileCompute) {
+    if (disposed || next === open) return;
+    for (const slot of pages) slot.dispose();
+    pages.length = 0;
+    active = undefined;
+    open = next;
+    cancel();
+  }
+  function cancel() {
+    for (const slot of pages) slot.cancel();
+    pressure = false;
+    usable = false;
+    targets.length = 0;
+  }
   let usable = false;
   const targets: Circle[] = [];
   const scratch: Circle[] = [];
@@ -189,10 +239,10 @@ export function createProjectileForecast(scheduler: Scheduler = createScheduler(
     identify: (actor: Monster) => number,
   ) {
     usable = false;
-    connection.current()?.advance(tick, scene);
+    active?.advance(tick, scene);
     targets.length = 0;
     if (
-      !connection.connected() ||
+      !open ||
       shots.length * actors.length < minPairs ||
       actors.length > 1024 ||
       shots.length > 1024
@@ -212,30 +262,61 @@ export function createProjectileForecast(scheduler: Scheduler = createScheduler(
       targets.push(circle);
     }
     if (count * targets.length < minPairs) return;
-    usable = connection.ensure()?.accept(tick, scene, targets) ?? false;
+    try {
+      active ??= addPage(open);
+      // One missed step can be a single late callback. Grow only if the
+      // backlog survived until the next eligible begin, never while waiting.
+      if (pressure && pages.length < capacity && occupied() === pages.length) addPage(open);
+      pressure = false;
+      usable = active.accept(tick, scene, targets);
+    } catch {
+      setCompute();
+    }
   }
   function first(shot: Shot, start: Point, end: Point, valid: (id: number) => boolean) {
     if (!usable) return undefined;
-    const hit = connection.current()?.first(shot, start, end, targets, valid);
+    const hit = active?.first(shot, start, end, targets, valid);
     if (hit !== undefined) accepted++;
     return hit;
   }
   function end(tick: number, scene: number, shots: readonly Shot[]) {
     usable = false;
-    const active = connection.current();
     if (active && targets.length && shots.length * targets.length >= minPairs)
-      active.submit(tick, scene, shots, targets);
+      try {
+        const cursor = pages.indexOf(active);
+        let selected: typeof active | undefined;
+        for (let i = 1; i <= pages.length; i++) {
+          const slot = pages[(cursor + i) % pages.length];
+          if (slot.available()) {
+            selected = slot;
+            break;
+          }
+        }
+        if (selected) {
+          active = selected;
+          active.submit(tick, scene, shots, targets);
+          peak = Math.max(peak, occupied());
+        } else if (occupied() === pages.length) {
+          pressure = true;
+          skippedBusy++;
+        }
+      } catch {
+        cancel();
+      }
     targets.length = 0;
   }
   return Object.freeze({
     begin,
     first,
     end,
-    connect: connection.connect,
-    inFlight: (): number => connection.current()?.inFlight() ?? 0,
+    setCompute,
+    cancel,
+    inFlight: () => occupied() ? 1 : 0,
+    usage: () => Object.freeze({ capacity, allocated: pages.length, occupied: occupied(), peak, skippedBusy }),
     accepted: () => accepted,
     dispose() {
-      connection.dispose();
+      setCompute();
+      disposed = true;
       usable = false;
       scratch.length = targets.length = 0;
     },

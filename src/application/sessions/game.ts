@@ -67,7 +67,6 @@ export function Game(
     webSaveImport(),
   ) as PlayState;
   session.suppressImpacts = preview && suppressImpacts;
-  session.world.navigation.start();
   const view = presentationFor(session);
   const commands = {
     ...createSceneQueries(sceneQueriesPort(session)),
@@ -109,8 +108,12 @@ export function Game(
   Object.defineProperties(session, Object.getOwnPropertyDescriptors(commands));
   // Keep each exit and its synchronous write together at the stable tick boundary.
   const returnToTitle = () => {
+    const leavingWorld = session.mode !== 'title' && !session.inDungeon;
     commands.backToTitle();
-    if (session.mode === 'title') session.focus.select('pause', 0);
+    if (session.mode === 'title') {
+      if (leavingWorld) session.resetScene();
+      session.focus.select('pause', 0);
+    }
   };
   session.backToTitle = () => {
     if (!session.deferUntilStable(returnToTitle)) returnToTitle();
@@ -119,14 +122,30 @@ export function Game(
     const exit = () => commands.exitDungeon(showToast);
     if (!session.deferUntilStable(exit)) exit();
   };
+  let closed = false;
+  session.resetScene = () => {
+    runtime.forecast.cancel();
+    commands.resetScene();
+  };
+  session.dispose = () => {
+    if (closed) return;
+    closed = true;
+    runtime.forecast.cancel();
+    commands.dispose();
+  };
   const update = session.update;
   session.update = (dt) => {
+    if (closed) return;
     update(dt);
-    session.entities.sync(session.monsters, session.projectiles, session.dungeon?.monsters);
+    if (!closed) session.entities.sync(session.monsters, session.projectiles, session.dungeon?.monsters);
   };
-  if (!session.resetRun()) {
+  try {
+    if (!session.resetRun()) throw new Error('Initial monster population exceeds session capacity');
+    session.world.navigation.start();
+  } catch (error) {
     session.dispose();
-    throw new Error('Initial monster population exceeds session capacity');
+    session.audio.dispose();
+    throw error;
   }
   return session;
 }

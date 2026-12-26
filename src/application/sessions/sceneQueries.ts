@@ -87,6 +87,7 @@ export function createSceneQueries(
     session.casting.dispose();
     session.flight.dispose();
     session.camera.dispose();
+    session.world.disposeTerrain?.();
     session.world.navigation?.dispose();
     session.saveImport.dispose();
     session.respawnCanvas?.dispose();
@@ -106,6 +107,7 @@ export function createSceneQueries(
   return {
     resetScene() {
       session.combatEvents.enterScene();
+      session.world.clearTerrain?.();
       session.world.clearDecorationFrames?.();
       session.clearMonsterFrames();
       session.residents.clearMotions();

@@ -22,10 +22,12 @@ export function localPreview() {
 }
 
 export function exposePreview(
-  game: Game,
+  current: () => {
+    game: Game;
+    runtime: ReturnType<typeof createSession<PressIntent>>;
+    fixture: ReturnType<typeof localPreview>;
+  },
   assets: Assets,
-  runtime: ReturnType<typeof createSession<PressIntent>>,
-  fixture: NonNullable<ReturnType<typeof localPreview>>,
 ) {
   const host = window as unknown as { __pixelIsekai?: unknown };
   const preview = {
@@ -35,19 +37,24 @@ export function exposePreview(
       drawSkin(c, live);
       return live.joints;
     },
-    terrainBackend: runtime.region.backend(),
-    forecastAccepted: runtime.forecast.accepted,
-    diagnostics: () =>
-      Object.freeze({
+    get terrainBackend() { return current().runtime.region.backend(); },
+    forecastAccepted: () => current().runtime.forecast.accepted(),
+    diagnostics: () => {
+      const { game, runtime } = current();
+      return Object.freeze({
         tick: game.simTick,
         droppedSteps: runtime.droppedSteps(),
         subscriptions: game.combatEvents.listenerCount(),
         peaks: game.entities.peaks(),
         inFlight: runtime.forecast.inFlight(),
+        forecast: runtime.forecast.usage(),
         collision: game.collisionView(),
-      }),
-    game: new Proxy(game, {
-      get(target, key) {
+      });
+    },
+    game: new Proxy({} as Game, {
+      get(_, key) {
+        const { game: target, fixture } = current();
+        if (!fixture) throw Error('Preview closed');
         if (key === 'dialogue' && target.dialogue) {
           const cursor = target.dialogue;
           // Art capture can seek the current line without mutating a live gameplay snapshot.
@@ -68,9 +75,16 @@ export function exposePreview(
           };
         }
         if (key === 'items' || key === 'flags' || key === 'quest') return fixture[key];
-        return Reflect.get(target, key);
+        const value = Reflect.get(target, key);
+        if (typeof value !== 'function') return value;
+        return (...args: unknown[]) => {
+          if (target !== current().game) return false;
+          return Reflect.apply(value, target, args);
+        };
       },
-      set(target, key, value) {
+      set(_, key, value) {
+        const { game: target, fixture } = current();
+        if (!fixture) throw Error('Preview closed');
         if (key === 'pauseSel') return target.focus.select('pause', value);
         if (key === 'forgeSel') return target.focus.select('forge', value);
         if (key === 'titleSel') return target.focus.select('title', value);
@@ -91,7 +105,7 @@ export function exposePreview(
       },
     }),
     assets,
-    world: game.world,
+    get world() { return current().game.world; },
   };
   host.__pixelIsekai = preview;
   return () => {
