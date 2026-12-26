@@ -59,6 +59,7 @@ export function createInjuryAndLoot(
     opts: ImpactOptions = {},
   ): number | null {
     if (m.dead) return null;
+    if(source==='sword')dmg+=session.pages?.relics.setBonus()??0;
     const receipt = session.entities.damageMonster(m, dmg, 'impact');
     if (!receipt) return null;
     const impact = monsterImpact(m, session.player, source, opts, receipt.lethal);
@@ -80,6 +81,7 @@ export function createInjuryAndLoot(
     };
     const collision = displacement ? session.activeCollision() : null;
     if (!receipt.finishHit(displacement, impact.stunT, collision)) return null;
+    if(source==='sword'&&!receipt.lethal)session.pages?.relics.queue(m,dmg);
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     if (impact.defeat === 'monster') session.killMonster(m);
     feedback();
@@ -126,6 +128,12 @@ export function createInjuryAndLoot(
     session.addInk(m.inkDrop ?? (m.kind === 'slime' ? 1 : 2), m.x, m.y, defer);
 
     dropRewards(m, inDungeon, defer);
+    const relic=session.pages?.relics.drop(!!m.elite,session.rng.loot);
+    if(relic)defer(()=>{
+      session.burst(m.x,m.y-10,'#ffe79a',32);
+      session.addFloater(m.x,m.y-56,'★ '+relic,'#ffe79a');
+      session.addToast('自动佩戴 · '+relic);
+    });
 
     if (!inDungeon && (role === 'normal' || role === 'guard') && session.story.recordKill()) {
       defer(() => session.addToast('魔物倒下后会在 17 秒后，于原地一格一格重新拼合……', COLOR.text));
@@ -176,7 +184,17 @@ export function createInjuryAndLoot(
       present(() => session.audio.play('shield'));
       return;
     }
-    session.pages.hurt();
+    if(impact.lethal){
+      const past=session.pages?.rewind();
+      if(past){
+        session.motion.respawn(past);
+        session.vitals.heal(past.hp);
+        session.addToast('回忆指环 · 回到三秒前');
+        return;
+      }
+    }
+    if(from)session.pages?.relics.queue(from,dmg,true);
+    session.pages?.hurt();
     if (impact.displacement) {
       const { dx, dy } = impact.displacement;
       session.motion.displace(session.activeCollision(), dx, dy);

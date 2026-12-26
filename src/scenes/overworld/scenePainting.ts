@@ -1,5 +1,5 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
-import { paintPages } from './pagePainting';
+import { paintRelics, paintPages } from './pagePainting';
 import { street } from './town';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
@@ -212,6 +212,7 @@ export function createScenePainting(
     session.renderParticles(ctx, camX, camY);
     street(ctx,camX,camY,session.hours,session.time,session.viewW,session.viewH);
     session.renderNight(ctx, camX, camY);
+    paintRelics(ctx,session.player.x-camX,session.player.y-camY,session.drawn,session.hours,session.time);
     session.renderFinaleOmen(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();

@@ -42,3 +42,26 @@ export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:
     c.restore();
   }
 }
+
+export function paintRelics(c:CanvasRenderingContext2D,x:number,y:number,has:(id:string)=>boolean,h:number,t:number){
+  c.save();
+  c.translate(Math.round(x),Math.round(y));
+  if(has('cloak')){
+    if(h>=18||h<7){
+      const glow=c.createRadialGradient(0,-14,4,0,-14,80);
+      glow.addColorStop(0,'#e4ff9938');
+      glow.addColorStop(1,'#e4ff9900');
+      c.fillStyle=glow;c.fillRect(-80,-94,160,160);
+    }
+    c.fillStyle='#a7ff89';
+    c.fillRect(-7,-21,14,2);
+    c.fillRect(-9,-19,3,10);
+  }
+  for(const [i,id] of ['blade','brush','ring','staff'].entries()){
+    if(!has(id))continue;
+    const angle=t*1.6+i*1.57;
+    c.fillStyle=['#c28aff','#6affe1','#ffcf60','#aabaff'][i];
+    c.fillRect(Math.round(15*Math.cos(angle)),Math.round(-17+10*Math.sin(angle)),3,3);
+  }
+  c.restore();
+}

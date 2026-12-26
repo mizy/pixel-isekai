@@ -1,3 +1,4 @@
+import { createRelics } from './relics';
 import { sketches, type Interactable } from '../../data';
 
 type Point = Readonly<{x:number;y:number}>;
@@ -5,17 +6,20 @@ type Frame = Point & {hp:number; at:number};
 export function createPages() {
   const marks = new Set<string>();
   const has = (id:string)=>marks.has(id);
+  const relics=createRelics(has,id=>marks.add(id));
   const drawn = (id:string)=>has(id)||has('wet_'+id);
   const history:Frame[]=[];
   let clock=0;
   let hurtUntil=0;
   let cooldown=0;
   function clear() {
+    relics.clear();
     history.length=0;
     hurtUntil=0;
   }
   function restore(values:readonly string[]=[]) {
     clear();
+    relics.reset();
     marks.clear();
     for(const id of values) marks.add(id);
     clock=cooldown=0;
@@ -71,6 +75,12 @@ export function createPages() {
   function blocked(x:number,y:number,r:number){
     return sketches.slice(0,2).some(s=>!drawn(s.id)&&Math.abs(x-s.x)<16+r&&Math.abs(y-s.y)<7+r);
   }
-  return Object.freeze({restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+  function rewind(){
+    const frame=history[0];
+    if(!frame||clock-frame.at<2.95||!relics.rescue())return;
+    clear();
+    return frame;
+  }
+  return Object.freeze({relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
     clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
 }

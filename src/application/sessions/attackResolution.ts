@@ -17,7 +17,7 @@ import { COMBO_BASE } from './rules';
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
-  ['lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
+  ['pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
     'rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
@@ -39,6 +39,12 @@ export function createAttackResolution(
     if (resolving) return;
     resolving = true;
     try {
+      const hit=session.pages?.relics.tick(dt);
+      if(hit && session.activeMonsters().includes(hit.target)){
+        const m=hit.target;
+        if(session.damageMonster(m,hit.damage,'skill',{color:'#b39aff'})!==null)
+          session.addFloater(m.x,m.y-46,hit.name,'#b39aff');
+      }
       advanceBatch(dt);
     } finally {
       remain.length = 0;
@@ -89,7 +95,7 @@ export function createAttackResolution(
               pr,
               target,
               { x: pr.x, y: pr.y },
-              session.fireballDamage(),
+              pr.dmg ?? session.fireballDamage(),
               pr.crit === true,
             );
         }
@@ -176,21 +182,23 @@ export function createAttackResolution(
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   function castFireball(): void {
-    const batch = session.entities.spawnProjectiles(1, () => {
+    const split=session.pages?.relics.split();
+    const batch = session.entities.spawnProjectiles(split?3:1, (index) => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();
       const speed = 205;
+      const angle=index===0?0:index===1?0.32:-0.32;
       return {
         x: p.x + fx * 16,
         y: p.y - 12 + fy * 12,
-        vx: fx * speed,
-        vy: fy * speed,
+        vx: (fx*Math.cos(angle)-fy*Math.sin(angle))*speed,
+        vy: (fy*Math.cos(angle)+fx*Math.sin(angle))*speed,
         life: 1.15,
         trail: 0,
         owner: 'player',
         kind: 'fireball',
-        dmg: session.fireballDamage(),
-        target: liveTarget(session.lockTarget) ?? undefined,
+        dmg: Math.ceil(session.fireballDamage()*(split?0.52:1)),
+        target: index ? undefined : liveTarget(session.lockTarget) ?? undefined,
         crit: session.rng.combat() < 0.12,
       };
     });

@@ -40,3 +40,22 @@ test('undo cannot cross scene or be replayed',()=>{
   a.clear();
   assert.equal(a.canUndo(),false);
 });
+test('relic delays, split cooldown, lethal rewind and scene cancellation',()=>{
+  const a=createPages(),m={dead:false,name:'史莱姆'};
+  a.restore(['ring','blade','staff','brush']);
+  assert.equal(a.relics.split(),true);
+  assert.equal(a.relics.split(),false);
+  a.relics.queue(m,20);
+  assert.equal(a.relics.tick(.2),undefined);
+  assert.equal(a.relics.tick(.2).damage,7);
+  a.relics.queue(m,10,true);
+  a.clear();
+  assert.equal(a.relics.tick(1),undefined);
+  a.advance(.1,{x:6,y:8,hp:50});
+  assert.equal(a.rewind(),undefined);
+  a.advance(3,{x:7,y:9,hp:1});
+  assert.equal(a.rewind().hp,50);
+  a.advance(.1,{x:6,y:8,hp:50});
+  a.advance(3,{x:7,y:9,hp:1});
+  assert.equal(a.rewind(),undefined);
+});
