@@ -9,6 +9,7 @@ type Vitals = Readonly<{
   exp: number;
   expNext: number;
   level: number;
+  potions: number;
 }>;
 
 // Dark enamel with clipped corners. Avoid path antialiasing at 1× and 3×.
@@ -28,7 +29,7 @@ export function plaque(c: CanvasRenderingContext2D, x: number, y: number, w: num
 }
 
 export function drawVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals, portrait: number) {
-  plaque(c, 6, 6, 146, 45);
+  plaque(c, 6, 6, 146, 58);
   const face = portraitHdImage(a, portrait);
   c.fillStyle = '#5e5666';
   c.fillRect(10, 10, 36, 36);
@@ -54,4 +55,6 @@ export function drawVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals, po
   meter(10, 'HP', d.hp, d.maxHp, '#ff9886', '#b33453');
   meter(23, 'MP', d.mp, d.maxMp, '#86f6ee', '#2772b9');
   meter(36, 'EXP', d.exp, d.expNext, '#ffe49e', '#ad703a');
+  // 键鼠常驻耗材余量；触屏已有药水按钮实时库存，不重复绘制。
+  drawText(c, `H 药水 ×${d.potions}`, 53, 50, 9, d.potions > 0 ? '#ffe4a3' : '#a0a4ba', 'left', 700);
 }

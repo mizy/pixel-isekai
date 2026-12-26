@@ -47,6 +47,7 @@ export interface HudData {
   questLines: readonly string[];
   questProgress: string;
   herbs: number;
+  potions: number;
   prompt: string | null;
   minimap: HTMLCanvasElement;
   playerX: number;
@@ -282,10 +283,10 @@ export function drawHud(
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
   if (d.captured > 0 || d.tideAlert || d.ink > 0) {
-    plaque(ctx, 6, 54, 166, 43);
-    drawText(ctx, d.territoryLine, 13, 59, 9, COLOR.gold, 'left', 700, false);
-    drawText(ctx, d.tideLine, 13, 71, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
-    drawText(ctx, d.strongholdLine, 13, 83, 9, COLOR.textDim, 'left', 500, false);
+    plaque(ctx, 6, 67, 166, 43);
+    drawText(ctx, d.territoryLine, 13, 72, 9, COLOR.gold, 'left', 700, false);
+    drawText(ctx, d.tideLine, 13, 84, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
+    drawText(ctx, d.strongholdLine, 13, 96, 9, COLOR.textDim, 'left', 500, false);
   }
 
   plaque(ctx, 360, 6, 114, 116);

@@ -52,6 +52,7 @@ export function createPlayerPanels(
       regionName: session.regionName(),
       sideGoal: () => session.sideGoal(),
       herb: session.items.herb,
+      potions: session.items.potion,
       ink: session.items.ink,
       minimap: session.world.miniCanvas,
       touch: session.input.touchMode,

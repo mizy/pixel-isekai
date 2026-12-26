@@ -24,6 +24,7 @@ export type DungeonHudFacts = Readonly<{
     maxHp: number;
     bossPhase?: number;
   }> | null;
+  potions: number;
   roomName: string;
   playing: boolean;
   touch: boolean;
@@ -41,6 +42,7 @@ export function dungeonHud(facts: DungeonHudFacts): DungeonHudView {
   const boss = enemy && !enemy.dead && enemy.bossActive ? enemy : null;
   return {
     hp: Math.ceil(player.hp),
+    potions: facts.potions,
     maxHp: player.maxHp,
     mp: Math.floor(player.mp),
     maxMp: player.maxMp,

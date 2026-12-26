@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './load.mjs';
 
-const { playerHud, playerPrompt, playerInventory } = await load('ui');
+const { playerHud, playerPrompt, playerInventory, drawHud, drawDungeonHud } = await load('ui');
 const { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos, W, H, TILE, INK_CAPTURE_COST } = await load('data');
 
 const player = Object.freeze({
@@ -25,13 +25,40 @@ function hud(overrides = {}) {
     playing: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
     currentPrompt: () => '调查', buildGuide: () => guide, sideGoal: () => '池岸',
     captured: [], nextTideAbs: 26, now: 25.75, timeLeft: 4.1, waveLeft: 2,
-    clockLabel: '01:45', regionName: '镇北', herb: 2, ink: 3, minimap: {},
+    clockLabel: '01:45', regionName: '镇北', herb: 2, potions: 2, ink: 3, minimap: {},
     tidesDefended: 1, exploredRows: [], found: 0, seen: 1, regionTotal: 4,
     skillSlots: ['fire', 'rewrite', 'gust', 'crescent'],
     skillCooldown: () => 3, activeSkillUnlocked: (id) => id === 'fire', lockTarget: null,
     ...overrides,
   }));
 }
+
+test('主世界键鼠与触控 HUD 投影只读实际药水数，保留零值', () => {
+  assert.equal(hud().potions, 2);
+  assert.equal(hud({ potions: 1, touch: true }).potions, 1);
+  assert.equal(hud({ potions: 0 }).potions, 0);
+});
+
+test('键鼠主世界与地牢绘制同一药水余量，空瓶变灰，触控不重复显示', () => {
+  const rendered = (draw, view) => {
+    const rows = [];
+    const ctx = {
+      globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
+      createLinearGradient: () => ({ addColorStop() {} }),
+      measureText: text => ({ width: text.length * 8 }),
+      fillText(text, x, y) { rows.push({ text, x, y, color: this.fillStyle }); },
+    };
+    draw(ctx, { panel: {}, portraitsHd: {}, icons: {} }, view, 0);
+    return rows.filter(r => r.text.startsWith('H 药水 ×'));
+  };
+  const map = hud({ skillSlots: [], currentPrompt: () => null });
+  const dungeon = { ...map, regionName: '腐朽地牢', roomName: '入口', boss: null };
+  for (const [draw, view] of [[drawHud, map], [drawDungeonHud, dungeon]]) {
+    assert.deepEqual(rendered(draw, { ...view, potions: 2 }), [{ text: 'H 药水 ×2', x: 53, y: 50, color: '#ffe4a3' }]);
+    assert.deepEqual(rendered(draw, { ...view, potions: 0 }), [{ text: 'H 药水 ×0', x: 53, y: 50, color: '#a0a4ba' }]);
+    assert.deepEqual(rendered(draw, { ...view, potions: 1, touch: true }), []);
+  }
+});
 
 test('夜潮视口含左上、排除右下，视野外仍告警并保留探索提示', () => {
   const attack = {

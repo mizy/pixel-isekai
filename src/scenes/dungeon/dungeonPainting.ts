@@ -17,6 +17,7 @@ export function createDungeonPainting(
     | 'viewH'
     | 'time'
     | 'player'
+    | 'items'
     | 'heroPortrait'
     | 'assets'
     | 'drawHeroSprite'
@@ -76,6 +77,7 @@ export function createDungeonPainting(
     const hud = dungeonHud({
       player: session.player,
       enemy: d.boss,
+      potions: session.items.potion,
       roomName: d.data.roomAt(session.player.x, session.player.y),
       playing: session.mode === 'play',
       touch: session.input.touchMode,

@@ -52,6 +52,7 @@ export interface EndingView {
 }
 
 export interface DungeonHudView {
+  potions: number;
   hp: number;
   maxHp: number;
   mp: number;
