@@ -29,8 +29,12 @@ const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,
 });
+// Keep the same logical 480×270 viewport. On Actions use an integer 2×
+// backing so a software compositor can capture the dungeon without stalling.
+const onActions = process.env.GITHUB_ACTIONS === 'true';
+const viewport = onActions ? { width: 960, height: 540 } : { width: 1440, height: 810 };
 const context = await browser.newContext({
-  viewport: { width: 1440, height: 810 },
+  viewport,
   deviceScaleFactor: 1,
   acceptDownloads: true,
 });
@@ -47,11 +51,12 @@ page.on('console', (m) => {
 });
 page.on('pageerror', (e) => pageErrors.push(String(e)));
 
-const report = { base: BASE, version: 'v1.12.0', steps: [], checks: [], consoleErrors, pageErrors };
+const report = { base: BASE, version: 'v1.12.0', viewport, steps: [], checks: [], consoleErrors, pageErrors };
 let shotNo = 0;
 const shot = async (name) => {
   shotNo++;
   const file = `v17-${String(shotNo).padStart(2, '0')}-${name}.png`;
+  if (onActions) console.log('Capturing', file, viewport.width, await page.getAttribute('body', 'data-renderer'));
   await page.screenshot({ path: path.join(SHOTS, file) });
   return file;
 };
