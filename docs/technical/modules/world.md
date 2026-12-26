@@ -94,3 +94,5 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 夜潮公开只读查询 `tideExpiryImpact(stability, damaged)` 计算当前若超时的额外稳定度损失（0/1）和是否失守；已经由接触扣过稳定度的夜潮不会在结算时重复扣。应用层实际失败结算与 HUD 预告共用该纯查询，不增加新的可写状态或存档字段。
 
 东部森林的林道断碑与藤蔓宝箱通过 data 的 `FOREST_TRAIL_POINTS` 共用实际地形路线。landscape 在树木等物件布置之前铺设两格宽的曲折旧土路；仅改草地/森林地块，保留道路、水域、据点、交互点与旧存档坐标。土路通过原有树木布置规则自然获得实际碰撞净空，并非额外导览系统；测试对每段中心与两格净宽使用同一世界碰撞查询验证。
+
+夜潮未来波次由 data 的 `TIDE_WAVE_COUNT`（Lv1 三只、Lv2 两只）与实际开始时等级共同确定，墨锚维护预览复用同一常量。已开始的波次不随加固追溯修改。稳定风险仍由 `tideExpiryImpact` 同一只读查询提供给 HUD、传送目的地以及实际失败结算。

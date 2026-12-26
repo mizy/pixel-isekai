@@ -35,7 +35,9 @@ export interface AnchorView {
   canUpgrade: boolean;
   canRepair: boolean;
   supplyWaitSec: number;
-  rows: readonly { key: string; label: string; cost: string; disabled: boolean }[];
+  rows: readonly { key: string; label: string; cost: string; disabled: boolean; detail?: string; alert?: boolean }[];
+  /** Read-only resource, investment and travel decision context. */
+  decision?: readonly string[];
   msg: string;
   touch: boolean;
 }
@@ -103,14 +105,14 @@ export const SLOTS_UI = {
   confirmBtnGap: 16,
 } as const;
 export const ANCHOR_UI = {
-  px: 96,
+  px: 48,
   py: 20,
-  pw: 288,
+  pw: 384,
   ph: 232,
-  rowX: 112,
+  rowX: 64,
   rowY0: 90,
   rowStep: 23,
-  rowW: 256,
+  rowW: 352,
   rowH: 22,
 } as const;
 export const ENDING_UI = { btnY: 228, btnH: 26, btnW: 136, btnGap: 16 } as const;

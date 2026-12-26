@@ -10,11 +10,14 @@ import {
   SUPPLY_COOLDOWN_HOURS,
   W,
   WORLD,
+  TIDE_WAVE_COUNT,
+  YIELD_AMOUNT,
   YIELD_INTERVAL_HOURS,
   strongholdAnchorPos,
   type StrongholdId,
 } from '../../data';
 import { quoteAction } from '../../economy';
+import { tideExpiryImpact } from '../../world';
 import type { AnchorView } from '../../ui';
 import * as UI from '../../ui';
 import { RECAPTURE_STAGE } from './rules';
@@ -55,14 +58,14 @@ export function createAnchorActions(
   }
 
   /** 墨锚传送目的地（v1.4）：晨星镇广场 + 其他已落墨据点 */
-  function teleportTargets(id: StrongholdId): { key: string; label: string; x: number; y: number }[] {
-    const out: { key: string; label: string; x: number; y: number }[] = [
+  function teleportTargets(id: StrongholdId): { key: string; label: string; x: number; y: number; strongholdId?: StrongholdId }[] {
+    const out: { key: string; label: string; x: number; y: number; strongholdId?: StrongholdId }[] = [
       { key: '1', label: '晨星镇广场', x: session.world.playerSpawn.x, y: session.world.playerSpawn.y },
     ];
     for (const d of STRONGHOLDS) {
       if (d.id === id || !session.strongholds[d.id]?.captured) continue;
       const pos = session.openSpawnPos(d.tx, d.tz + 1.6);
-      out.push({ key: String(out.length + 1), label: `墨锚·${d.name}`, x: pos.x, y: pos.y });
+      out.push({ key: String(out.length + 1), label: `墨锚·${d.name}`, x: pos.x, y: pos.y, strongholdId: d.id });
     }
     return out.slice(0, 4);
   }
@@ -83,7 +86,15 @@ export function createAnchorActions(
     if (captured && session.anchorTeleport) {
       rows = session
         .teleportTargets(id)
-        .map((t) => ({ key: t.key, label: t.label, cost: '免费', disabled: false }));
+        .map((t) => {
+          const dest = t.strongholdId && session.strongholds[t.strongholdId];
+          const attacked = !!dest && session.tide.active && session.tide.strongholdId === t.strongholdId;
+          const stability = dest ? `稳定 ${dest.stability}/${STABILITY_MAX[dest.anchorLevel as 1 | 2]}` : '';
+          const expiry = attacked && dest ? tideExpiryImpact(dest.stability, session.tide.damaged) : null;
+          const risk = expiry ? expiry.lost ? '超时失守' : expiry.additionalLoss ? '超时扣1' : '已扣不再扣' : '';
+          const detail = attacked ? `${stability} · 夜潮 ${Math.ceil(session.tide.timeLeft)} 秒 · ${risk}` : stability;
+          return { key: t.key, label: t.label, cost: '免费', disabled: false, detail, alert: !!attacked || !!dest && dest.stability <= 1 };
+        });
       if (rows.length < 4)
         rows.push({ key: String(rows.length + 1), label: '返回', cost: 'Esc', disabled: false });
     } else if (captured) {
@@ -99,7 +110,7 @@ export function createAnchorActions(
         },
         {
           key: '2',
-          label: '修补稳定度 +1',
+          label: goldRepair.next ? `金币修补 ${st.stability}/${maxStab}→${goldRepair.next.stability}/${maxStab}` : `金币修补（${goldRepair.error}）`,
           cost: `${goldRepair.cost.coin} 金币`,
           disabled: !!goldRepair.error,
         },
@@ -117,7 +128,7 @@ export function createAnchorActions(
         },
         {
           key: '5',
-          label: '素材修补 +1',
+          label: patch.next ? `素材修补 ${st.stability}/${maxStab}→${patch.next.stability}/${maxStab}` : `素材修补（${patch.error}）`,
           cost: `凝胶 ${patch.cost.gel} + 哥布林耳 ${patch.cost.ear}`,
           disabled: !!patch.error,
         },
@@ -136,6 +147,15 @@ export function createAnchorActions(
         { key: '2', label: '离开', cost: 'Esc', disabled: false },
       ];
     }
+    const level = st.anchorLevel >= 2 ? 2 : 1;
+    const yields = YIELD_AMOUNT[level];
+    const resources = `持有 · 金币 ${session.items.coin} · 墨 ${session.items.ink} · 凝胶 ${session.items.gel} · 哥布林耳 ${session.items.ear}`;
+    const benefit = level === 1
+      ? `加固：满稳 ${STABILITY_MAX[2]}/${STABILITY_MAX[2]} · 以后夜潮 ${TIDE_WAVE_COUNT[1]}→${TIDE_WAVE_COUNT[2]} · 每${YIELD_INTERVAL_HOURS}游戏小时墨${YIELD_AMOUNT[1].ink}→${YIELD_AMOUNT[2].ink} 金${YIELD_AMOUNT[1].coin}→${YIELD_AMOUNT[2].coin} · 免费补给`
+      : `已加固 · 后续夜潮 ${TIDE_WAVE_COUNT[2]} 只 · 每 ${YIELD_INTERVAL_HOURS} 游戏小时产墨 ${yields.ink} 金币 ${yields.coin} · 免费补给`;
+    const decision = captured ? (session.anchorTeleport
+      ? ['免费传送至已占领墨锚或晨星镇', '受袭据点显示剩余时间 · 低稳定度需优先留意']
+      : [resources, benefit]) : undefined;
     return {
       name: def.name,
       blurb: def.blurb,
@@ -151,7 +171,8 @@ export function createAnchorActions(
       canRepair: st.stability < maxStab,
       supplyWaitSec: wait * 14,
       rows,
-      msg: session.anchorMsg || (session.anchorTeleport ? '选择传送目的地（免费）· Esc 返回' : ''),
+      decision,
+      msg: session.anchorMsg || (session.anchorTeleport ? (session.input.touchMode ? '点击目的地（免费）· 点面板外离开' : '选择传送目的地（免费）· Esc 返回') : ''),
       touch: session.input.touchMode,
     };
   }

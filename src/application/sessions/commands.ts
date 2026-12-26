@@ -114,7 +114,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   absTime(): number;
   supplyWait(): number;
   openAnchor(id: StrongholdId): void;
-  teleportTargets(id: StrongholdId): readonly { key: string; label: string; x: number; y: number }[];
+  teleportTargets(id: StrongholdId): readonly { key: string; label: string; x: number; y: number; strongholdId?: StrongholdId }[];
   anchorView(): AnchorView;
   updateAnchor(): void;
   anchorRowAction(id: StrongholdId, i: number): void;

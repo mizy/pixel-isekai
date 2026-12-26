@@ -1,4 +1,4 @@
-import { TIDE_DURATION, TIDE_HOURS, type StrongholdId } from '../../data';
+import { TIDE_DURATION, TIDE_HOURS, TIDE_WAVE_COUNT, type StrongholdId } from '../../data';
 
 export interface TideState {
   readonly active: boolean;
@@ -59,7 +59,7 @@ export function createNightTide() {
       return anchors[a].stability - anchors[b].stability;
     });
     const id = pondFirst && ordered.includes('pond') ? 'pond' : ordered[0]!;
-    const count = anchors[id].anchorLevel >= 2 ? 2 : 3;
+    const count = TIDE_WAVE_COUNT[anchors[id].anchorLevel >= 2 ? 2 : 1];
     if (!canSpawn(count)) return null;
     state = Object.freeze({
       active: true,

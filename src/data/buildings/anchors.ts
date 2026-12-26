@@ -37,6 +37,8 @@ export const YIELD_AMOUNT = {
 export const TIDE_HOURS = [21, 23, 1, 3] as const;
 /** 夜潮持续真实秒数（玩家可从任意位置赶来） */
 export const TIDE_DURATION = 60;
+/** 夜潮波次规模由墨锚等级决定（已开始的波次不追溯改变）。 */
+export const TIDE_WAVE_COUNT = Object.freeze({ 1: 3, 2: 2 });
 /** 补给点冷却（游戏小时） */
 export const SUPPLY_COOLDOWN_HOURS = 1;
 /** 据点压制普通魔物的半径（px） */
