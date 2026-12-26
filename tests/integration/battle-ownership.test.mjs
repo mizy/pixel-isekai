@@ -343,3 +343,50 @@ test('guidance belongs to one enrollment, even when the identical target is reat
   a.dispose();
   b.dispose();
 });
+
+test('incoming foreign, frozen, oversized and partially bindable rows cannot evict current enrollments', () => {
+  for (const [make, row, fields] of [[monsterRoster, monster, MONSTER_NUMERIC_FIELDS],
+    [shotRoster, shot, PROJECTILE_NUMERIC_FIELDS]]) {
+    const a = make(1).roster, b = make(1).roster;
+    const live = a.attach(row()), other = b.attach(row());
+    const before = { ...live }, actions = a.actions?.(live);
+    assert.throws(() => fields.splice(0, 1), TypeError);
+    for (const input of [[other], [Object.freeze(row())], [row(), row()],
+      [Object.defineProperty(row(), 'y', { configurable: false })]]) {
+      assert.throws(() => a.sync(input));
+      assert.equal(a.size(), 1);
+      assert.equal(a.has(live) && b.has(other), true);
+      assert.deepEqual({ ...live }, before);
+      assert.equal(a.actions?.(live), actions);
+    }
+    a.release(live);
+    const broken = new Proxy(row(), { defineProperty(target, key, d) {
+      if (key === 'y' && d.get) throw Error('binding failed');
+      return Reflect.defineProperty(target, key, d);
+    } });
+    const original = Object.getOwnPropertyDescriptors(broken);
+    assert.throws(() => a.attach(broken), /binding failed/);
+    assert.deepEqual(Object.getOwnPropertyDescriptors(broken), original);
+    assert.throws(() => a.attach(Object.freeze(row())), TypeError);
+    const next = a.attach(row());
+    for (const key of fields) assert.equal(Reflect.set(next, key, 777), false);
+  }
+});
+
+test('movement refuses invalid positions before updating any field, including cooldowns', () => {
+  const { roster } = monsterRoster(1);
+  const m = roster.attach(monster({ idleT: 2, dir: 'up' }));
+  const cmd = roster.actions(m), before = { ...m };
+  const state = { idleT: 5, attackCd: 1, targetX: 3, targetY: 6, attackT: 1, dir: 'left' };
+  const step = { vx: 3, vy: 4, animation: 1, radius: 4 };
+  for (const y of [NaN, Infinity]) {
+    const collision = { moveWithCollision(point) { point.y = y; } };
+    assert.equal(cmd.worldTurn({ state, step }, collision), false);
+    assert.deepEqual({ ...m }, before);
+    assert.equal(cmd.dungeonTurn({ kind: 'walk', dx: 1, dy: 1, attackCd: 8 }, 1, collision), false);
+    assert.deepEqual({ ...m }, before);
+  }
+  assert.ok(cmd.worldTurn({ state, step }, { moveWithCollision(p) { p.x++; } }));
+  assert.equal(m.attackCd, 1);
+  assert.equal(m.x, before.x + 1);
+});

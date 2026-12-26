@@ -14,7 +14,7 @@ export function projectLights(frame: VisibleFrame, width: number, height: number
     visible.push({
       x: 2 * x / width - 1, y: 1 - 2 * y / height,
       rx: 2 * rx / width, ry: 2 * ry / height,
-      color: light.color, gain: light.strength / 255, emission: light.emission,
+      occlusion: light.occlusion, color: light.color, gain: light.strength / 255, emission: light.emission,
     });
     bloom ||= light.emission;
   }

@@ -30,7 +30,7 @@ import type { TerrainChunkHandle, World } from '../../world';
 import { worldLighting, type LightQuery } from './lights';
 import type { SceneActorSnapshot, SceneSnapshot, SnapshotProjectile } from './snapshot';
 
-export type WorldAtlasAssets = Pick<Assets, 'actors' | 'sprites' | 'fireball'>;
+export type WorldAtlasAssets = Pick<Assets, 'actors' | 'sprites' | 'fireball' | 'icebolt'>;
 
 export interface WorldTerrainQuery {
   readonly lamps?: World['lamps'];
@@ -323,7 +323,7 @@ function convertWorldScene(
   }
   for (const projectile of snapshot.projectiles) {
     if (projectile.type === 'orb') continue;
-    const sprite = projectileSprite(projectile, assets.fireball);
+    const sprite = projectileSprite(projectile, projectile.element === 'ice' ? assets.icebolt : assets.fireball);
     if (!sprite) return null;
     sprites.push(sprite);
   }

@@ -85,6 +85,16 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     colors.fill('', to, count);
     count = to;
   }
+  function frost(x: number, y: number) {
+    for (let i = 0; i < 8; i++) {
+      const angle = i * Math.PI / 4;
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      spawn({ x, y, vx: dx * 55, vy: dy * 55, gravity: 40, size: 3,
+        color: '#dcffff', life: 0.32, maxLife: 0.32 }, 'impact');
+      spawn({ x: x + 12 * dx, y: y + 12 * dy, vx: dx * 3, vy: dy * 3,
+        gravity: 0, size: 2, color: '#68bfff', life: 0.65, maxLife: 0.65 }, 'impact');
+    }
+  }
   function cancelTrail(shot: TrailShot) {
     const token = trails.cancel(shot);
     if (token === undefined) return;
@@ -126,5 +136,5 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     clear();
     disposed = true;
   }
-  return Object.freeze({ spawn, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
+  return Object.freeze({ spawn, frost, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
 }

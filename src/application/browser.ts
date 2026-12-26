@@ -4,7 +4,7 @@ import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
 import { exposePreview, localPreview } from './preview';
 import { paintGpuOverlay } from '../scenes';
-import { createFireflyKernel, createSparkKernel } from '../effects';
+import { createWeatherKernel, createSparkKernel } from '../effects';
 import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
 import { H, W } from '../data';
 import type { FireHitListener, FireHitSource } from '../graphics';
@@ -224,7 +224,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         runtime.forecast.connect(device);
       },
       sparkFactory: createSparkKernel,
-      fireflyFactory: createFireflyKernel,
+      fireflyFactory: createWeatherKernel,
       onStatus: (status) => {
         if (generation !== gpuGeneration || gpuHost !== host) return;
         if (status.phase === 'failed') {

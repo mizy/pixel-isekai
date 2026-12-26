@@ -62,14 +62,20 @@ export async function createReadbackBatch<const S extends readonly number[]>(
       }
     }
 
+    // WebGPU initializes new buffers to zero. Clear retired suffixes before
+    // dispatch, preserving the fixed storage binding stride without uploading padding.
+    const previous = inputs.map(() => 0);
     async function execute(values: readonly Float32Array<ArrayBuffer>[], result: Uint32Array) {
       const { queue } = device;
       try {
+        const encoder = device.createCommandEncoder();
         for (let i = 0; i < inputs.length; i++) {
           const { buffer, offset } = inputs[i];
+          const used = values[i].byteLength;
+          if (previous[i] > used) encoder.clearBuffer(buffer, offset + used, previous[i] - used);
+          previous[i] = used;
           queue.writeBuffer(buffer, offset, values[i]);
         }
-        const encoder = device.createCommandEncoder();
         kernel.encode(encoder);
         encoder.copyBufferToBuffer(output.buffer, output.offset, read.buffer, read.offset, bytes);
         queue.submit([encoder.finish()]);
@@ -84,21 +90,23 @@ export async function createReadbackBatch<const S extends readonly number[]>(
       for (const status of results) if (status.status === 'rejected') throw status.reason;
     }
 
-    function validInputs(views: readonly ArrayBufferView[]): views is Float32Array<ArrayBuffer>[] {
+    function validInputs(views: readonly ArrayBufferView[], padded: boolean): views is Float32Array<ArrayBuffer>[] {
       return views.length === inputs.length && inputs.every(({ size }, i) => {
         const view = views[i];
-        return view instanceof Float32Array && view.buffer instanceof ArrayBuffer && view.byteLength === size;
+        return view instanceof Float32Array && view.buffer instanceof ArrayBuffer && view.byteLength > 0 &&
+          (padded ? view.byteLength <= size : view.byteLength === size);
       });
     }
 
-    async function run(...views: [...Inputs<S, Float32Array<ArrayBuffer>>, Uint32Array]) {
+    type Views = [...Inputs<S, Float32Array<ArrayBuffer>>, Uint32Array];
+    async function run(padded: boolean, views: Views) {
       const result = views.pop();
       if (
         closed ||
         pending ||
         !(result instanceof Uint32Array) ||
         result.byteLength !== bytes ||
-        !validInputs(views)
+        !validInputs(views, padded)
       ) throw new Error('Invalid or unavailable readback batch');
       pending = execute(views, result);
       try {
@@ -110,7 +118,11 @@ export async function createReadbackBatch<const S extends readonly number[]>(
         pending = undefined;
       }
     }
-    return Object.freeze({ run, dispose });
+    return Object.freeze({
+      run: (...views: Views) => run(false, views),
+      runPadded: (...views: Views) => run(true, views),
+      dispose,
+    });
   } catch (error) {
     dispose();
     throw error;

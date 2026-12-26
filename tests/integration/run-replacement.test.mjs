@@ -201,3 +201,76 @@ test('old shots and resolvers cannot hit across scenes, ice shares the live scop
   assert.equal(game.combatEvents.resolveFire(late, target, target, 1), false);
   assert.equal(hits.length, 1);
 });
+
+for (const reverse of [false, true]) {
+  test('damage notification snapshots commit once and enqueue for next step, reverse=' + reverse, t => {
+    const { game: g, runtime } = setup(t).current();
+    const m = g.monsters[0], hp = m.hp;
+    const seen = [];
+    const append = () => seen.push(['B', m.hp]);
+    const stale = g.onDamage(append);
+    stale();
+    let once = true;
+    const follow = () => {
+      seen.push(['A', m.hp]);
+      if (!once) return;
+      once = false;
+      g.damageMonster(m, 1, 'sword');
+      g.castFireball('ice');
+    };
+    for (const fn of reverse ? [append, follow] : [follow, append]) g.onDamage(fn);
+    stale();
+    runtime.advance(1 / 60, () => g.damageMonster(m, 1, 'sword'));
+    const order = reverse ? ['B', 'A'] : ['A', 'B'];
+    assert.deepEqual(seen, order.map(id => [id, hp - 1]));
+    assert.equal(g.projectiles.length, 0);
+    runtime.advance(2 / 60, () => {});
+    assert.deepEqual(seen.slice(2), order.map(id => [id, hp - 2]));
+    assert.deepEqual(g.sceneSnapshot().projectiles.map(p => p.element), ['ice']);
+  });
+}
+
+test('re-registration during dispatch invalidates the snapshot, queued damage requires scene and enrollment', t => {
+  const { game: g, runtime } = setup(t).current();
+  const m = g.monsters[0], hp = m.hp;
+  let notices = 0;
+  const report = () => notices++;
+  g.onDamage(() => { g.offDamage(report); g.onDamage(report); g.damageMonster(m, 1, 'skill'); });
+  const stop = g.onDamage(report);
+  g.damageMonster(m, 1, 'sword');
+  assert.equal(notices, 0);
+  stop();
+  g.entities.releaseMonster(m);
+  g.entities.monster(m);
+  runtime.advance(1 / 60, () => {});
+  assert.equal(m.hp, hp - 1);
+  g.damageMonster(m, 1, 'sword');
+  g.resetScene();
+  runtime.advance(1 / 60, () => {});
+  assert.equal(m.hp, hp - 2);
+  assert.equal(notices, 0);
+});
+
+test('invalid impact and re-enrollment during collision preserve the complete monster and rewards', t => {
+  const { game: g } = setup(t).current();
+  const m = g.monsters[0];
+  const state = () => structuredClone([{ ...m }, g.quest, g.items, g.pickups, g.player.exp, g.particles.size()]);
+  let hits = 0;
+  g.onDamage(() => hits++);
+  const before = state();
+  for (const opts of [{ stun: Infinity }, { kb: NaN }, { stun: NaN }]) {
+    assert.equal(g.damageMonster(m, m.hp, 'skill', opts), null);
+    assert.deepEqual(state(), before);
+  }
+  g.activeCollision = () => ({ moveWithCollision() {
+    g.entities.releaseMonster(m);
+    g.entities.monster(m);
+  } });
+  assert.equal(g.damageMonster(m, m.hp, 'skill'), null);
+  assert.deepEqual(state(), before);
+  assert.equal(hits, 0);
+  g.activeCollision = () => ({ moveWithCollision(point) { point.y = Infinity; } });
+  assert.equal(g.damageMonster(m, 1, 'skill', { stun: 0.1 }), 1);
+  assert.equal(hits, 1);
+  assert.equal(m.stunT, 0.1);
+});

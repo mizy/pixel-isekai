@@ -24,7 +24,7 @@ export type BossState = Pick<Monster,
   | 'bossHitPlayer' | 'bossMove' | 'bossPhase' | 'bossTelegraph'
 >;
 
-export function createBossActions(m: BossState, live: () => boolean, resolve: Resolve, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp', value: number) => void) {
+export function createBossActions(m: BossState, live: () => boolean, resolve: Resolve, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'attackT' | 'hp', value: number) => void) {
   function stop() {
     if (!live()) return false;
     m.moving = false;
@@ -105,7 +105,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
         const { cooldown, duration } = action.attack;
         if (!Number.isFinite(cooldown) || !Number.isFinite(duration)) return false;
         write('attackCd', cooldown);
-        m.attackT = duration;
+        write('attackT', duration);
       }
       m.moving = false;
     }

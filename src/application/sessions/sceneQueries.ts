@@ -2,7 +2,7 @@ import { sessionPort } from './ports';
 import type { HitEvent } from '../../combat';
 import type { HudData } from '../../ui';
 import { HudView } from './rules';
-import { createSceneSnapshot, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
+import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
   ['jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
@@ -30,10 +30,11 @@ export function createSceneQueries(
     session.combatEvents.events.offHit(listener);
   }
 
+  const collect = createSnapshotReader();
   /** Read-only presentation snapshot for the active world or dungeon scene. */
   function sceneSnapshot(): SceneSnapshot {
     const sceneId = session.activeSceneId();
-    return createSceneSnapshot({
+    return collect({
       sceneId,
       tick: session.simTick,
       time: session.time,

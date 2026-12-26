@@ -3,6 +3,7 @@ export type ParticleFactory = (
   bindings: readonly GPUBufferBinding[],
 ) => Promise<{
   stageOrigin?(slot: number, x: number, y: number, time: number): void;
+  encodeRain?(encoder: GPUCommandEncoder, count: number): void;
   encode(encoder: GPUCommandEncoder, count: number): void;
 }>;
 
@@ -22,10 +23,11 @@ export async function createParticleDraw(
   const bindings = [{ buffer: params }, ...(layout.inputs ?? []), instances];
   const kernel = await factory(device, bindings);
   const pipeline = await createInstancePipeline(device, context, instances.buffer.label, layout);
-  const draw = (data: Float32Array<ArrayBuffer>, count: number) => {
+  const draw = (data: Float32Array<ArrayBuffer>, count: number, rain = false) => {
     if (!count) return;
     const encoder = device.createCommandEncoder({ label: instances.buffer.label });
-    kernel.encode(encoder, count);
+    if (rain && !kernel.encodeRain) return false;
+    (rain ? kernel.encodeRain! : kernel.encode)(encoder, count);
     device.queue.writeBuffer(params, 0, data);
     const pass = encoder.beginRenderPass({
       colorAttachments: [

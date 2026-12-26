@@ -106,6 +106,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
       if (monsterTotal > CAPACITY && new Set([...world, ...(dungeon ?? [])]).size > CAPACITY) return false;
       const limit = projectileLimit();
       if (flight.length > limit && new Set(flight).size > limit) return false;
+      if (flight.length) shots.validateIncoming(flight);
       monsters.sync(world, dungeon);
       monsterPeak = Math.max(monsterPeak, monsters.size());
       shots.sync(flight);

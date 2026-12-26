@@ -13,13 +13,15 @@ function program(name: string, source: string) {
 
 function lightBatch(pixi: PixiModule) {
   const geometry = new pixi.MeshGeometry({});
-  geometry.addAttribute('aLight', {
+  for (const name of ['aLight', 'aGrid', 'aMask']) geometry.addAttribute(name, {
     buffer: new pixi.Buffer({
       data: new Float32Array(16), usage: pixi.BufferUsage.VERTEX | pixi.BufferUsage.COPY_DST,
     }),
     format: 'float32x4', stride: 16, offset: 0,
   });
   const colors = geometry.getBuffer('aLight');
+  const grids = geometry.getBuffer('aGrid'), masks = geometry.getBuffer('aMask');
+  const zero = [0, 0, 0, 0];
   const shader = pixi.Shader.from({ gpu: program('world-light-map', lightMap), resources: {} });
   const mesh = new pixi.Mesh({ geometry, shader });
   mesh.blendMode = 'add';
@@ -32,7 +34,7 @@ function lightBatch(pixi: PixiModule) {
       geometry.positions = new Float32Array(capacity * 8);
       geometry.uvs = new Float32Array(capacity * 8);
       geometry.indices = new Uint32Array(capacity * 6);
-      colors.data = new Float32Array(capacity * 16);
+      for (const buffer of [colors, grids, masks]) buffer.data = new Float32Array(capacity * 16);
       for (let i = 0; i < capacity; i++) {
         const first = 4 * i;
         geometry.uvs.set([-1, -1, 1, -1, 1, 1, -1, 1], i * 8);
@@ -42,14 +44,24 @@ function lightBatch(pixi: PixiModule) {
       geometry.indexBuffer.update();
     }
     geometry.indexCount = visible.length * 6;
-    visible.forEach(({ x, y, rx, ry, gain, color, emission }, i) => {
+    let changed = false;
+    visible.forEach(({ x, y, rx, ry, gain, color, emission, occlusion }, i) => {
       geometry.positions.set([x-rx, y-ry, x+rx, y-ry, x+rx, y+ry, x-rx, y+ry], i * 8);
       const rgba = [((color >> 16) & 255) * gain, ((color >> 8) & 255) * gain,
         (color & 255) * gain, Number(emission)];
-      for (let j = 0; j < 4; j++) colors.data.set(rgba, i * 16 + j * 4);
+      const grid = occlusion?.grid ?? zero, mask = occlusion?.mask ?? zero;
+      const base = i * 16;
+      for (let j = 0; j < 4; j++) {
+        if (grids.data[base + j] !== Math.fround(grid[j]) || masks.data[base + j] !== mask[j]) changed = true;
+      }
+      for (let j = base; j < base + 16; j += 4) {
+        colors.data.set(rgba, j);
+        if (changed) { grids.data.set(grid, j); masks.data.set(mask, j); }
+      }
     });
     geometry.getBuffer('aPosition').update();
     colors.update();
+    if (changed) { grids.update(); masks.update(); }
     return layer;
   }
   return {

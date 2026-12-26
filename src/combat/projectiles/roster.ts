@@ -3,7 +3,7 @@ import { createRowPool, type CpuArena } from '../../memory';
 import { stepFlight, type FlightPoint, type FlightStep } from './flight';
 
 /** Numeric projectile columns owned by combat while a shot is in flight. */
-export const PROJECTILE_NUMERIC_FIELDS = ['x', 'y', 'vx', 'vy', 'life', 'trail'] as const;
+export const PROJECTILE_NUMERIC_FIELDS = Object.freeze(['x', 'y', 'vx', 'vy', 'life', 'trail'] as const);
 
 export type ProjectileNumericField = (typeof PROJECTILE_NUMERIC_FIELDS)[number];
 
@@ -60,7 +60,7 @@ export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
     pool.write(projectile, 'y', y);
     return Object.freeze({ x, y });
   }
-  return Object.freeze({ attach: (value: Projectile): Readonly<Projectile> => attach(value), sync, release, releaseAll, has, size, advance, contact });
+  return Object.freeze({ attach: (value: Projectile): Readonly<Projectile> => attach(value), sync, validateIncoming: pool.validateIncoming, release, releaseAll, has, size, advance, contact });
 }
 
 export type ProjectileRoster = ReturnType<typeof createProjectileRoster>;

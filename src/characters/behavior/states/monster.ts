@@ -12,9 +12,14 @@ type Wanderer = Actor & Readonly<Pick<Monster, 'aggroR' | 'idleT' | 'homeX' | 'h
 type Samples = Readonly<{ behavior(): number }>;
 
 export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
+  return planTurn(m, player, dt, rng, blocked);
+}
+
+export function planTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked,
+  candidate?: ReturnType<typeof monsterIntent>) {
   if (m.dead || !Number.isFinite(dt) || dt < 0) return null;
   const timers = { attackCd: remaining(m.attackCd, dt), idleT: m.idleT - dt };
-  const intent = monsterIntent(attention(perceive(m, player), m.aggroR), timers.attackCd);
+  const intent = candidate ?? monsterIntent(attention(perceive(m, player), m.aggroR), timers.attackCd);
   if (intent.kind === 'chase') {
     return { state: timers, step: advance(intent.target, m.speed, dt, 1.2), hit: false } as const;
   }

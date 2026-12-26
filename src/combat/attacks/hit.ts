@@ -22,35 +22,27 @@ export interface FireHitSource {
  */
 export type FireHitScope = ReturnType<typeof FireHitScope>;
 export function FireHitScope(source: FireHitSource) {
-  const self = {
-    source,
-    subscriptions: new Map<HitListener, () => void>(),
-    disposed: false,
-    onFireHit(listener: HitListener): () => void {
-      if (this.disposed) return () => {};
-      let unsubscribe = this.subscriptions.get(listener);
-      if (!unsubscribe) {
-        unsubscribe = this.source.onFireHit(listener);
-        this.subscriptions.set(listener, unsubscribe);
-      }
-      return () => this.remove(listener);
-    },
-    offFireHit(listener: HitListener): void {
-      this.remove(listener);
-    },
-    dispose(): void {
-      if (this.disposed) return;
-      this.disposed = true;
-      for (const unsubscribe of this.subscriptions.values()) unsubscribe();
-      this.subscriptions.clear();
-    },
-    remove(listener: HitListener): void {
-      const unsubscribe = this.subscriptions.get(listener);
-      if (!unsubscribe) return;
-      this.subscriptions.delete(listener);
+  const subscriptions = new Map<HitListener, () => void>();
+  let disposed = false;
+  function onFireHit(listener: HitListener) {
+    if (disposed) return () => {};
+    const existing = subscriptions.get(listener);
+    if (existing) return existing;
+    const unsubscribe = source.onFireHit(listener);
+    const off = () => {
+      if (subscriptions.get(listener) !== off) return;
+      subscriptions.delete(listener);
       unsubscribe();
-    },
-  };
-
-  return self;
+    };
+    subscriptions.set(listener, off);
+    return off;
+  }
+  function offFireHit(listener: HitListener) {
+    subscriptions.get(listener)?.();
+  }
+  function dispose() {
+    disposed = true;
+    for (const off of subscriptions.values()) off();
+  }
+  return Object.freeze({ onFireHit, offFireHit, dispose });
 }

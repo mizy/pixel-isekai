@@ -151,6 +151,7 @@ export interface Assets {
   /** AI 环境美术；缺省时世界/标题回退程序化绘制 */
   env: EnvAssets | null;
   /** 静态 16×16 火球贴图（一次性绘制、origin-clean，由渲染层按源缓存复用） */
+  icebolt: HTMLCanvasElement;
   fireball: HTMLCanvasElement;
 }
 
@@ -383,6 +384,7 @@ async function loadBundle(
     modern,
     tileset,
     env,
+    icebolt: createFireballTexture(true),
     fireball: createFireballTexture(),
   };
 }

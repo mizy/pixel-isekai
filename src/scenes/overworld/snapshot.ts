@@ -45,6 +45,7 @@ export interface SceneActorSnapshot {
 }
 
 export interface SnapshotProjectile {
+  readonly element?: Projectile['element'];
   readonly enemy?: boolean;
   /** Stable per projectile lifetime: `projectile:<id>`. */
   readonly id: string;
@@ -122,6 +123,7 @@ function snapshotProjectile(id: number, projectile: Readonly<Projectile>): Reado
   return Object.freeze({
     id: `projectile:${id}`,
     type,
+    ...(projectile.element && { element: projectile.element }),
     x: projectile.x,
     y: projectile.y,
     rotation: Math.atan2(projectile.vy, projectile.vx),
@@ -131,12 +133,34 @@ function snapshotProjectile(id: number, projectile: Readonly<Projectile>): Reado
 
 /** Build an independent, fully frozen scene snapshot; later simulation updates cannot alter it. */
 export function createSceneSnapshot(source: SceneSnapshotSource): SceneSnapshot {
+  return collect(source);
+}
+
+/** The cache holds frozen values only. Unchanged sleeping monsters share their last snapshot. */
+export function createSnapshotReader() {
+  const cached = new WeakMap<Monster, SceneActorSnapshot>();
+  return (source: SceneSnapshotSource) => collect(source, cached);
+}
+
+function collect(source: SceneSnapshotSource, cached?: WeakMap<Monster, SceneActorSnapshot>): SceneSnapshot {
   const actors: SceneActorSnapshot[] = [snapshotActor('player', 'player', 'player', source.player)];
   for (const n of source.npcs) actors.push(snapshotActor('npc:' + n.id, 'npc', n.sprite, n));
   for (const m of source.monsters) {
     if (m.dead) continue;
-    actors.push(snapshotActor('monster:' + source.monsterId(m), 'monster', m.kind, m,
-      m.bossTelegraph !== undefined && m.bossTelegraph > 0));
+    const id = 'monster:' + source.monsterId(m);
+    const telegraph = m.bossTelegraph !== undefined && m.bossTelegraph > 0;
+    const prior = cached?.get(m);
+    const a = prior?.animation;
+    if (prior && a && !m.customClip && !a.customClip && prior.id === id && prior.type === m.kind &&
+        prior.x === m.x && prior.y === m.y && prior.facing === m.dir && !!prior.telegraph === telegraph &&
+        a.moving === m.moving && a.animT === m.animT && a.attackT === m.attackT && a.castT === m.castT &&
+        a.hurtT === m.hurtT && a.flashT === m.flashT && a.phase === m.phase) {
+      actors.push(prior);
+    } else {
+      const value = snapshotActor(id, 'monster', m.kind, m, telegraph);
+      cached?.set(m, value);
+      actors.push(value);
+    }
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({

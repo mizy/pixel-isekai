@@ -11,4 +11,4 @@ export {
   type NightPointView,
 } from './environment/night';
 export { fireflyCount, paintNightFireflies } from './environment/fireflies';
-export { createFireflyKernel } from './environment/fireflyKernel';
+export { createFireflyKernel, createWeatherKernel } from './environment/fireflyKernel';

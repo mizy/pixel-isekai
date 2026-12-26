@@ -68,11 +68,10 @@ function makeSession(over = {}) {
 
 test('advanceLife counts down the death timer and respawns with the original values', () => {
   const { roster } = monsterRoster();
-  const m = roster.attach(monster({ x: 5, y: 6, homeX: 100, homeY: 200, hp: 0, attackCd: 0.3 }));
+  const m = roster.attach(monster({ x: 5, y: 6, homeX: 100, homeY: 200, hp: 0, attackCd: 0.3, stunT: 0.8 }));
   m.dead = true;
   m.respawnT = 1;
   m.moving = true;
-  m.stunT = 0.8;
   const waiting = roster.advanceLife(m, 0.4, false, true);
   assert.deepEqual(waiting, { outcome: 'dead', x: 5, y: 6, hp: 0, respawnT: 0.6 });
   assert.equal(Object.isFrozen(waiting), true);
@@ -249,9 +248,8 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
     monster({ x: 30, y: 40, homeX: 30, homeY: 40, strongholdId: 'pond' }),
   );
   const guard = session.entities.monster(
-    monster({ x: 50, y: 60, homeX: 50, homeY: 60, role: 'guard', strongholdId: 'pond' }),
+    monster({ x: 50, y: 60, homeX: 50, homeY: 60, role: 'guard', strongholdId: 'pond', stunT: 0.5 }),
   );
-  guard.stunT = 0.5;
   session.monsters.push(normal, guard);
   session.updateMonsters(0.1);
   assert.deepEqual(
@@ -292,10 +290,9 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
 
 test('updateMonsters keeps state timing and rejects expired monsters without side effects', () => {
   const { session, bursts, calls } = makeSession();
-  const waiting = session.entities.monster(monster({ x: 10, y: 20, hp: 0, attackCd: 0.3, flashT: 0.75, hurtT: 0.4 }));
+  const waiting = session.entities.monster(monster({ x: 10, y: 20, hp: 0, attackCd: 0.3, flashT: 0.75, hurtT: 0.4, stunT: 0.8 }));
   waiting.dead = true;
   waiting.respawnT = 1;
-  waiting.stunT = 0.8;
   session.monsters.push(waiting);
   session.updateMonsters(0.5);
   assert.deepEqual(

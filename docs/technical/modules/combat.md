@@ -57,7 +57,7 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 
 ## 大批量弹道筛选
 
-`createProjectileForecast(scheduler?, compute?: ProjectileCompute)` 按会话持有预测页。由 application 在 Pixi 初始化后连接同一设备。小批量、敌方单目标和无设备时走 CPU 网格。玩家弹与存活目标的组合达到 524288 对才尝试提交，阈值参照现有单机压测数量级，尚未完成多设备调优。单页预分配上限为两侧各 1024，与当前实体池一致。高负载时每批上传 32 KiB，回读 128 KiB 候选位图。每个批次独占一套上传、计算和回读区。三槽按需分配。首次超过容量门槛创建一槽，所有槽在忙且积压延续到下一次预测时才增配。轮转时跳过尚未释放的槽，全忙时继续 CPU 扫掠，不等待。始终只有上一模拟步的结果有资格被采纳。`usage()` 返回冻结的槽位上限、当前分配数、在途数、在途峰值和全忙跳过次数（capacity、allocated、occupied、peak、skippedBusy）。
+`createProjectileForecast(scheduler?, compute?: ProjectileCompute)` 按会话持有预测页。由 application 在 Pixi 初始化后连接同一设备。小批量、敌方单目标和无设备时走 CPU 网格。玩家弹与存活目标的组合达到 524288 对才尝试提交，阈值参照现有单机压测数量级，尚未完成多设备调优。单页预分配上限为两侧各 1024，与当前实体池一致。只上传活动前缀，满载时每批上传 32 KiB，回读 128 KiB 候选位图。每个批次独占一套上传、计算和回读区。三槽按需分配。首次超过容量门槛创建一槽，所有槽在忙且积压延续到下一次预测时才增配。轮转时跳过尚未释放的槽，全忙时继续 CPU 扫掠，不等待。始终只有上一模拟步的结果有资格被采纳。`usage()` 返回冻结的槽位上限、当前分配数、在途数、在途峰值和全忙跳过次数（capacity、allocated、occupied、peak、skippedBusy）。
 
 `begin` 只接受上一模拟步、同一场景代次、数量一致且目标仍被包围盒覆盖的结果。弹道实际首尾都必须落在原点两侧 32 像素范围，目标包围盒预留 12 像素。每个候选按原双精度连续接触时间、存活状态与稳定编号复核，地形阻挡仍优先。查询返回 undefined 时重走网格，null 表示已验证无候选。过期、忙碌、设备丢失均不等待。切换后端断开设备，销毁后不得重新接入。
 
@@ -82,3 +82,5 @@ listenerCount 只属于命中源所有者，不随 events 交给订阅者。inFl
 createCombat 的 accept 可注入弹道与目标的所属关系检查。生产调用要求同场、当前飞行列表、活跃目标和有效登记。每次 enterScene 更换 resolveFire 闭包并清空监听。失效、取消、重复或无效命令返回 false，无扣血和通知。追踪同时验证原登记命令和当前目标表，liveTarget 需要显式活动列表。投射物数值列只经领域命令写入。
 
 `resolveFire(shot, target, point, amount, critical, element)` 成功后仅发布一次只读 HitEvent。默认 fire，也可传 ice，两者共用订阅和结算路径。monsterImpact 从元素预设选择颜色。计算执行器仍通过 ProjectileCompute 注入，设备归宿主持有，超时、失败和溢出由 CPU 校验补算。
+
+`ProjectileCompute.run(pathAt, circleAt, activeShots, activeActors)` 接收两侧活动行数，每行四个数。租期内越界读取返回零，结束后读取抛错。后端只产出候选或失败状态，CPU 复核和结算保持原时序。投射物列清单在运行时冻结。FireHitScope 私有保存退订句柄，重复 off 不会删除后来的登记。通知中重入 resolveFire 返回 false，调用方的下一步攻击由会话排队。依赖方向不变。

@@ -218,11 +218,11 @@ export function createWorldDetails(view: Pick<Presentation,
       if (!visible(shot.x, shot.y, 48)) continue;
       const orb = shot.type === 'orb';
       const kind = orb ? 'orb' : 'fireball';
-      const key = kind + ':' + shot.enemy;
+      const key = kind + ':' + shot.enemy + ':' + shot.element;
       let texture = trails.get(key);
       if (!texture) {
         texture = bake(96, 96, ctx => paintProjectiles(ctx, [{
-          x: 48, y: 48, vx: 1, vy: 0, kind, owner: orb || shot.enemy ? 'enemy' : 'player',
+          x: 48, y: 48, vx: 1, vy: 0, kind, element: shot.element, owner: orb || shot.enemy ? 'enemy' : 'player',
         }], time, 0, 0, true, true));
         trails.set(key, texture);
       }

@@ -37,7 +37,7 @@
 
 - `roster.actions(m)` 只为本局已登记且未死亡的怪物返回冻结的 `MonsterActions` 命令集。会话通过 `entities.monsterActions(m)` 获取。连续登记复用命令集，死亡、退场、归还、同步移除或 Arena 重置后旧命令失效。即使原对象重新登记，旧命令也不能写入新代次。保留存档和调试使用的兼容对象，应用在行动和受击路径按只读视图使用。
 - `actions.worldTurn(turn, collision)` 只提交行为函数约定的冷却、漫游、朝向与动作字段。夜潮在 `beginEraser(turn)` 后处理擦碰，在 `finishEraser(turn, collision)` 后处理墨锚伤害。`actions.dungeonTurn(turn, dt, collision)` 提交地牢普通敌人动作。像素改写用 `actions.rewrite(stun, interrupt)` 延长定身并按结算结果打断预警。
-- `roster.damage(m, amount, 'impact')` 在原扣血回执上提供同代次的 `receiveHit(impact)` 和 `finishHit(displacement, stunT, collision)`。先设置受伤、闪白和暴击标记，再由会话按原位置播放反馈，随后处理击退、硬直和死亡。两参数调用仍只返回扣血结果。
+- 生产受击调用 `roster.damage(m, amount, { ...impact, collision })`。先校验数值，在临时坐标试算击退，再核对存活、生命和登记代次。通过才提交位移、硬直、受击计时和扣血，失败返回 null。应用按原坐标通知表现。两参数和第三参为 'impact' 的分步命令保留兼容。怪物的 attackT、castT、idleT、stunT 也由列存储所有，外部只能读。
 - 碰撞实现仅收到临时坐标。回调结束后重新校验登记代次、存活状态和有限坐标，再提交位置与步态。非有限坐标取消本次位移，已扣血的致命伤仍可结算。换代时旧受击流程停止，不对新对象触发死亡和奖励。
 - `actions.bossActions()` 提供首领激活、阶段、计时、预警、冲锋、恢复和调试生命命令。战斗域生成决策，应用负责召唤、伤害与特效。首领步行半径为 14，受阻仍推进动画，冲锋沿预警时锁定的速度移动。独立遭遇测试与完整会话均通过本局登记表提供动作命令，拒绝脱离登记的对象。
 - `tests/integration/monster-ownership.test.mjs` 覆盖实际追击、近战、夜潮、受击与地牢入口，以及跨局、同对象重新登记、碰撞中换代、无效坐标、额外字段和过期命令。
@@ -86,3 +86,7 @@
 ## 活动频率与登记
 
 每局调用 createActivitySchedule()，按角色引用记录模拟时间。近处、警戒范围及紧急状态每步更新，超过近距至 960 世界单位每六步合计更新，远处休眠，返回近处不补移。死亡复活、夜潮和战斗状态保持必要更新。调度结果为 dt 或 null，与镜头和画质无关。怪物数值列仅由登记表写入，actions(m) 返回连续登记期内的命令，释放或重新登记后旧命令失效。
+
+## 主世界批量决策
+
+`createDecisionBatch(spawn?)` 只依赖 compute 的 Worker 池和已有角色规则。每步先 `begin(tick)`，再按原序 `turn(i, actions, actor, player, dt, samples, blocked)`，最后 `submit(tick, actors, player, identify)`。256 至 1024 行时按需发送坐标与警戒半径副本，下一步核对范围、对象登记、坐标和易伤状态，过期、异常或边界情况回到单体 monsterTurn。随机数、攻击冷却和结算一直由主线程处理。256 是启动条件，收益仍待跨设备测定。换场 cancel，结束 dispose，accepted 只读累计采纳数。

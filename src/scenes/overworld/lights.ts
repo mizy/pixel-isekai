@@ -1,4 +1,4 @@
-import { PROJECTILE_TRAIL } from '../../data';
+import { PROJECTILE_TRAIL, TILE } from '../../data';
 import type { NightLampView } from '../../effects';
 import type { SceneLighting, WorldLight } from '../../graphics';
 import type { SceneSnapshot } from './snapshot';
@@ -7,6 +7,7 @@ export interface LightQuery {
   readonly lowDetail?: boolean;
   readonly flags?: { readonly firstPageFinalized?: boolean };
   nightFactor?(): number;
+  readonly lightBlocked?: (x: number, y: number) => boolean;
 }
 
 export function worldLighting(
@@ -16,10 +17,33 @@ export function worldLighting(
   const outdoor = snapshot.sceneId === 'world';
   const night = outdoor ? query.nightFactor?.() ?? 0 : 0;
   const lights: WorldLight[] = [];
+  const blocked = query.lightBlocked;
+  const { camera, viewport } = snapshot;
+  function add(light: WorldLight) {
+    const { x, y, radius } = light;
+    if (!blocked) { lights.push(light); return; }
+    if (x + radius < camera.x || y + radius < camera.y ||
+        x - radius > camera.x + viewport.width || y - radius > camera.y + viewport.height) return;
+    const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE);
+    const mask = [0, 0, 0, 0];
+    const reach = Math.min(4, Math.ceil(radius / TILE));
+    let occluded = false;
+    for (let dy = -reach; dy <= reach; dy++) {
+      for (let dx = -reach; dx <= reach; dx++) {
+        if ((!dx && !dy) || !blocked((tx + dx + 0.5) * TILE, (ty + dy + 0.5) * TILE)) continue;
+        const bit = (dy + 4) * 9 + dx + 4;
+        mask[Math.floor(bit / 21)] |= 1 << (bit % 21);
+        occluded = true;
+      }
+    }
+    const grid = Object.freeze([4 + x / TILE - tx, 4 + y / TILE - ty, radius / TILE, 0]);
+    lights.push(occluded ? { ...light, occlusion: { grid, mask: Object.freeze(mask) } } : light);
+  }
   for (const shot of snapshot.projectiles) {
     if (shot.type !== 'fireball') continue;
-    const tint = shot.enemy ? PROJECTILE_TRAIL.enemyGlow : PROJECTILE_TRAIL.heroGlow;
-    lights.push({
+    const tint = shot.enemy ? PROJECTILE_TRAIL.enemyGlow :
+      shot.element === 'ice' ? '#62cfff' : PROJECTILE_TRAIL.heroGlow;
+    add({
       x: shot.x, y: shot.y, radius: PROJECTILE_TRAIL.radius,
       color: Number.parseInt(tint.slice(1), 16),
       strength: PROJECTILE_TRAIL.bloom, emission: true,
@@ -33,7 +57,7 @@ export function worldLighting(
     const strength = brightness * lamp.intensity * pulse;
     if (strength <= 0.03) continue;
     const [r, g, b] = lamp.color;
-    lights.push({
+    add({
       x: lamp.x, y: lamp.y - (lamp.lightHeight ?? (lamp.kind === 'lamp' ? 22 : 0)),
       radius: lamp.r, color: (r << 16) | (g << 8) | b, strength: strength * 0.45,
       emission: false,

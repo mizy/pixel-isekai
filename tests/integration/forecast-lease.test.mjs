@@ -82,7 +82,8 @@ function gpu(t, failure) {
     queue: {
       writeBuffer(buffer, offset, data) {
         assert.equal(buffer.usage, usage.STORAGE | usage.COPY_DST);
-        assert.deepEqual([offset, data.byteLength], [0, buffer.size]);
+        const expected = buffers.length === 4 && buffer === buffers[0] ? 512 * 16 : buffer.size;
+        assert.deepEqual([offset, data.byteLength], [0, expected]);
       },
       submit() {
         events.push('submit');
@@ -230,4 +231,23 @@ test('late loss of a replaced device cannot disconnect the new lazy resource', a
   assert.equal(connection.connected(), false);
   connection.dispose();
   assert.deepEqual(released, ['a', 'b']);
+});
+
+test('padded readback uploads only the active prefix and clears the retired GPU range before encoding', async t => {
+  const f = gpu(t);
+  const log = [];
+  f.device.queue.writeBuffer = (_, offset, data) => log.push(['write', offset, data.byteLength]);
+  const encoder = f.device.createCommandEncoder;
+  f.device.createCommandEncoder = () => ({
+    ...encoder(), clearBuffer: (_, offset, size) => log.push(['zero', offset, size]),
+  });
+  const batch = await createReadbackBatch(f.device, [64], 4, async () => ({ encode() { log.push('encode'); } }));
+  t.after(batch.dispose);
+  f.queue.resolve();
+  f.map.resolve();
+  const mask = new Uint32Array(1);
+  await batch.runPadded(new Float32Array(16), mask);
+  await batch.runPadded(new Float32Array(4), mask);
+  await assert.rejects(batch.run(new Float32Array(4), mask), /Invalid/);
+  assert.deepEqual(log, [['write', 0, 64], 'encode', ['zero', 16, 48], ['write', 0, 16], 'encode']);
 });

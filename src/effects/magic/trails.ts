@@ -1,7 +1,7 @@
 import { PROJECTILE_TRAIL, projectileKind, type Particle, type Projectile } from '../../data';
 
 type Point = Readonly<{ x: number; y: number }>;
-export type TrailShot = Readonly<Pick<Projectile, 'owner' | 'kind'>>;
+export type TrailShot = Readonly<Pick<Projectile, 'owner' | 'kind' | 'element'>>;
 export type TrailSegment = Readonly<{
   from: Point;
   to: Point;
@@ -31,6 +31,7 @@ export function createTrailSampler(emit: (p: Particle, token: number) => void) {
     if (step.trailTick) {
       track.color = enemy ? (warm ? '#ff5fd2' : '#b58cff') : (warm ? '#ffb066' : '#7fe7ff');
     }
+    if (shot.element === 'ice') track.color = warm ? '#f4ffff' : '#88cdff';
     const { from, to, velocity } = step;
     const dx = to.x - from.x;
     const dy = to.y - from.y;

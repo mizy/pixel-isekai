@@ -90,6 +90,8 @@ export interface SceneViewport {
 }
 
 export interface WorldLight {
+  /** Tile coordinates of the origin and four 21-bit words covering the 9x9 neighborhood. */
+  readonly occlusion?: Readonly<{ grid: readonly number[]; mask: readonly number[] }>;
   readonly x: number;
   readonly y: number;
   readonly radius: number;

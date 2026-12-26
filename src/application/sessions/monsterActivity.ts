@@ -8,10 +8,10 @@ import {
   type StrongholdId,
   type Monster,
 } from '../../data';
-import { createActivitySchedule, monsterTurn, eraserTurn } from '../../characters';
+import { createActivitySchedule, type createDecisionBatch, monsterTurn, eraserTurn } from '../../characters';
 
 export const monsterActivityPort = sessionPort(
-  ['world', 'entities', 'player', 'rng', 'strongholds', 'story', 'monsters', 'mode', 'addToast',
+  ['world', 'entities', 'simTick', 'player', 'rng', 'strongholds', 'story', 'monsters', 'mode', 'addToast',
     'saveNow', 'burst', 'setThought', 'updateEraser', 'monsterSuppressed', 'onFirstRespawn',
     'damagePlayer', 'damageAnchor'],
   [],
@@ -19,6 +19,7 @@ export const monsterActivityPort = sessionPort(
 
 export function createMonsterActivity(
   session: ReturnType<typeof monsterActivityPort>,
+  batch?: ReturnType<typeof createDecisionBatch>,
 ) {
   // ---------- 主世界魔物 ----------
   function monsterSuppressed(m: Readonly<Monster>): boolean {
@@ -39,7 +40,9 @@ export function createMonsterActivity(
     const p = session.player;
     if (!Number.isFinite(elapsed) || elapsed < 0) return;
     const enemies: readonly Readonly<Monster>[] = session.monsters;
-    for (const m of enemies) {
+    batch?.begin(session.simTick);
+    for (let index = 0; index < enemies.length; index++) {
+      const m = enemies[index];
       const urgent = m.role === 'tide' || m.role === 'boss' || m.dead ||
         m.hurtT > 0 || m.attackT > 0 || (m.stunT ?? 0) > 0;
       const dt = schedule(m, p, elapsed, urgent, m.aggroR);
@@ -71,10 +74,13 @@ export function createMonsterActivity(
       if (session.entities.consumeMonsterStun(m, dt)) continue;
       const actions = session.entities.monsterActions(m);
       if (!actions) continue;
-      const turn = monsterTurn(m, session.mode === 'play' ? p : null, dt, samples, blocked);
+      const player = session.mode === 'play' ? p : null;
+      const turn = batch ? batch.turn(index, actions, m, player, dt, samples, blocked)
+        : monsterTurn(m, player, dt, samples, blocked);
       if (!turn || !actions.worldTurn(turn, session.world)) continue;
       if (turn.hit) session.damagePlayer(m.dmg, m);
     }
+    if (session.mode === 'play') batch?.submit(session.simTick, enemies, p, session.entities.monsterActions);
   }
 
   const samples = { behavior: () => session.rng.behavior() };

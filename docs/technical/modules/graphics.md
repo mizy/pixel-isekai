@@ -89,3 +89,5 @@ HudOverlay.draw 返回 painted、hidden 或 unavailable。零尺寸隐藏，HUD 
 ## 元素表现与清理
 
 同一个 FireHitSource 按 element 选择冲击波预设。fire 触发火花，ice 使用独立半径、强度和持续时间。换场退订，设备重建不重播事件。预设只依赖输入事件，图形模块不导入战斗逻辑。
+
+WorldLight 的可选 occlusion 由场景提供，grid 为光源格内坐标与半径，mask 用四个 21 位整数记录 9×9 邻域。WGSL 按光线穿越的格子检查遮光，缺省仍使用径向衰减。天气通道接收 FireflyFrame.rain，在同一驻留区绘制最多 256 条雨或 64 只萤火虫。无内核或帧租期失效返回 false。所有临时资源沿用设备与场景清理路径，无地图领域依赖。

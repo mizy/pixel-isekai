@@ -37,8 +37,8 @@ export function paintGpuOverlay(
   }
 }
 
-function paintFireflies(ctx: NightContext, view: NightEnvironmentView, gpuOnly = false) {
-  const count = fireflyCount(view);
+function paintFireflies(ctx: NightContext, view: NightEnvironmentView, gpuOnly = false, rain = false) {
+  const count = rain ? 256 : fireflyCount(view);
   if (!count) return;
   const draw = ctx[nightDraw];
   if (draw && !view.lowDetail && ctx.globalAlpha === 1) {
@@ -49,7 +49,7 @@ function paintFireflies(ctx: NightContext, view: NightEnvironmentView, gpuOnly =
       draw({
         time: view.time,
         night: view.night,
-        count,
+        count, ...(rain && { rain }),
         viewW: view.viewW,
         viewH: view.viewH,
         scaleX: 2 * a / width,
@@ -71,6 +71,7 @@ export function createBattlePainting(
     | 'particles'
     | 'floaters'
     | 'nightFactor'
+    | 'tide'
     | 'hours'
     | 'viewW'
     | 'viewH'
@@ -139,7 +140,7 @@ export function createBattlePainting(
       lamps: session.world.lamps,
     };
     if (gpuOnly || ctx.canvas?.isConnected) {
-      paintFireflies(ctx, view, true);
+      paintFireflies(ctx, view, true, session.tide?.active);
       if (session.flags.endingSeen || session.flags.epilogue) {
         UI.drawText(ctx, NEXT_CANVAS_LINE, session.world.portal.x - camX, session.world.portal.y - camY - 52,
           10, '#9be6ff', 'center', 700);

@@ -149,3 +149,48 @@ test('three independently leased slots skip a full ring and ignore reverse compl
   assert.equal(f.inFlight(), 0);
   assert.equal(f.usage().allocated, 0);
 });
+
+test('a smaller batch can never read retired rows and access expires at completion', async t => {
+  const reads = [];
+  let retained;
+  const runtime = createSession(3, 4096, async () => ({
+    async run(path, circle, shots, actors) {
+      reads.push([shots, actors, path(3600), circle(3600), path(0), circle(0)]);
+      retained = path;
+      return 'overflow';
+    },
+    dispose() {},
+  }));
+  t.after(runtime.dispose);
+  const f = runtime.forecast;
+  for (const [step, n] of [[1, 1024], [2, 740]]) {
+    const rows = Array.from({ length: n }, (_, i) => ({ id: i, owner: 'player', x: 1000 * step + i, y: 8 }));
+    f.begin(step, step, rows, rows, x => x.id);
+    await flush();
+    f.end(step, step, rows);
+    await flush();
+    f.cancel();
+    assert.throws(() => retained(0), /Expired/);
+  }
+  assert.deepEqual(reads, [[1024, 1024, 1868, 1900, 968, 1000], [740, 740, 0, 0, 1968, 2000]]);
+});
+
+test('FireHitScope hides its registrations and a retired off cannot remove a new subscription', async () => {
+  const { FireHitScope } = await load('combat');
+  const c = createCombat({ tick: () => 1, identify: () => 1, damage: (_, damage) => damage });
+  const scope = FireHitScope(c.events);
+  assert.equal('subscriptions' in scope || 'disposed' in scope, false);
+  let n = 0;
+  const listener = () => n++;
+  const old = scope.onFireHit(listener);
+  old();
+  scope.onFireHit(listener);
+  old();
+  c.resolveFire({}, {}, { x: 1, y: 2 }, 1);
+  scope.dispose();
+  scope.dispose();
+  c.resolveFire({}, {}, { x: 1, y: 2 }, 1);
+  assert.equal(n, 1);
+  assert.equal(c.listenerCount(), 0);
+  c.destroy();
+});

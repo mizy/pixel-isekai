@@ -16,6 +16,7 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
   const region = prepareWorld();
   const forecast = createProjectileForecast(scheduler, compute);
   const intents = createIntentQueue<Intent>();
+  let nextStep: Array<() => void> = [];
   const deferred = new Set<() => void>();
   let stable = false;
   let paused = false,
@@ -37,7 +38,17 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
     function step(tick: number, dt: number, commands: readonly Intent[]) {
       scheduler.advance(tick);
       try {
+        if (disposed) return;
+        const due = nextStep;
+        if (due.length) nextStep = [];
+        const pending = due.length;
         simulate(tick, dt, commands);
+        // The simulation owns the tick counter. Flush only the prior tick's
+        // commands, after movement and before the stable save boundary.
+        for (let i = 0; i < pending; i++) {
+          if (disposed) return;
+          due[i]();
+        }
         stable = true;
         for (const flush of deferred) {
           if (disposed) break;
@@ -59,6 +70,7 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
     if (disposed) return;
     pause(true);
     disposed = true;
+    nextStep.length = 0;
     deferred.clear();
     try {
       forecast.dispose();
@@ -84,6 +96,9 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
     commit(changes: Parameters<typeof settlement.commit>[0]) {
       if (disposed || paused) return false;
       return settlement.commit(changes);
+    },
+    enqueueNextStep(command: () => void) {
+      if (!disposed && !paused) nextStep.push(command);
     },
     deferUntilStable(flush: () => void) {
       if (disposed || settlement.active() || !running || stable) return false;

@@ -7,7 +7,7 @@ import { createRows } from './columns';
 // key without any mutable global registry.
 const BINDING = Symbol('rowPoolBinding');
 
-type Entry = { readonly handle: Handle; epoch: number };
+type Entry = { handle: Handle; epoch: number };
 type Binding = Record<symbol, unknown>;
 
 /**
@@ -25,12 +25,13 @@ type Binding = Record<symbol, unknown>;
  * - `read` / `write` validate that the object is active in this pool and that
  *   the arena generation still matches; stale commands throw `Expired row`.
  */
-export function createRowPool<K extends string, T extends Record<K, number>>(
+export function createRowPool<K extends string, T extends Partial<Record<K, number>>>(
   arena: CpuArena,
   capacity: number,
-  keys: readonly K[],
+  fields: readonly K[],
   access: 'internal' | 'readonly' = 'internal',
 ) {
+  const keys = [...fields];
   const rows = createRows(arena, capacity, keys);
   const active = new Map<T, Entry>();
   const arenaEpoch = arena.generation();
@@ -42,23 +43,64 @@ export function createRowPool<K extends string, T extends Record<K, number>>(
     active.clear();
     return false;
   }
-  function bindingOf(value: T) {
-    return (value as unknown as Binding)[BINDING];
+  function assertBindable(value: T) {
+    if ((value as unknown as Binding)[BINDING] !== undefined)
+      throw new RangeError('Row object is already bound to another pool');
+    if (!Object.isExtensible(value)) throw new TypeError('Row is not extensible');
+    for (const key of keys) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (descriptor && (!descriptor.configurable || !('value' in descriptor) ||
+          typeof (descriptor.value ?? 0) !== 'number')) throw new TypeError('Invalid row column');
+    }
   }
-  function bind(value: T, handle: Handle) {
-    for (const key of keys)
-      Object.defineProperty(value, key, {
-        enumerable: true,
-        configurable: true,
-        get: () => rows.read(handle, key),
-        set: access === 'internal' ? (next: number) => rows.write(handle, key, next) : undefined,
-      });
-    Object.defineProperty(value, BINDING, {
-      value: owner,
-      enumerable: false,
-      configurable: true,
-      writable: false,
+  function validateIncoming(group: readonly T[]) {
+    if (!live()) throw new RangeError('Row pool is not live');
+    for (const value of group) if (!active.has(value)) assertBindable(value);
+  }
+  function bind(value: T, entry: Entry) {
+    for (const key of keys) Object.defineProperty(value, key, {
+      enumerable: true, configurable: true,
+      get: () => rows.read(entry.handle, key),
+      set: access === 'internal' ? (next: number) => rows.write(entry.handle, key, next) : undefined,
     });
+    Object.defineProperty(value, BINDING, { value: owner, configurable: true });
+  }
+  // Bind all incoming objects before retiring any old slot. No caller code
+  // (including getters and defineProperty traps) runs in the acquire phase.
+  function prepare(value: T) {
+    assertBindable(value);
+    const saved = new Map<K, PropertyDescriptor | undefined>();
+    const initial = Object.create(null) as Record<K, number>;
+    for (const key of keys) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      saved.set(key, descriptor);
+      const n = value[key] ?? 0;
+      if (typeof n !== 'number') throw new TypeError('Invalid numeric column');
+      initial[key] = n;
+    }
+    const entry = { epoch } as Entry;
+    function rollback() {
+      Reflect.deleteProperty(value, BINDING);
+      for (const [key, descriptor] of saved) {
+        if (descriptor) Object.defineProperty(value, key, descriptor);
+        else Reflect.deleteProperty(value, key);
+      }
+    }
+    try {
+      bind(value, entry);
+    } catch (error) {
+      rollback();
+      throw error;
+    }
+    return {
+      rollback,
+      commit() {
+        const slot = rows.acquire(initial);
+        if (!slot) throw new RangeError('Session entity capacity exceeded');
+        entry.handle = slot;
+        active.set(value, entry);
+      },
+    };
   }
   function detach(value: T, handle: Handle) {
     for (const key of keys)
@@ -78,33 +120,52 @@ export function createRowPool<K extends string, T extends Record<K, number>>(
       entry.epoch = epoch;
       return value;
     }
-    const bound = bindingOf(value);
-    if (bound !== undefined && bound !== owner)
-      throw new RangeError('Row object is already bound to another pool');
-    const handle = rows.acquire(value);
-    if (!handle) throw new RangeError('Session entity capacity exceeded');
-    bind(value, handle);
-    active.set(value, { handle, epoch });
+    if (active.size >= capacity) throw new RangeError('Session entity capacity exceeded');
+    const incoming = prepare(value);
+    try {
+      incoming.commit();
+    } catch (error) {
+      incoming.rollback();
+      throw error;
+    }
     return value;
   }
   function sync(first: readonly T[], second?: readonly T[]) {
     if (!live()) return;
     epoch++;
-    for (const group of [first, second]) {
-      if (!group) continue;
-      for (const value of group) {
+    let incoming: Map<T, ReturnType<typeof prepare>> | undefined;
+    let retained = 0;
+    try {
+      for (let i = 0; i < first.length + (second?.length ?? 0); i++) {
+        const value = i < first.length ? first[i] : second![i - first.length];
         const entry = active.get(value);
-        if (entry) entry.epoch = epoch;
+        if (entry) {
+          if (entry.epoch !== epoch) retained++;
+          entry.epoch = epoch;
+        } else if (!incoming?.has(value)) {
+          incoming ??= new Map();
+          incoming.set(value, prepare(value));
+        }
       }
-    }
-    for (const [value, entry] of active) {
-      if (entry.epoch === epoch) continue;
-      detach(value, entry.handle);
-      active.delete(value);
-    }
-    for (const group of [first, second]) {
-      if (!group) continue;
-      for (const value of group) if (!active.has(value)) attach(value);
+      if (retained + (incoming?.size ?? 0) > capacity)
+        throw new RangeError('Session entity capacity exceeded');
+      if (retained < active.size) {
+        for (const [value, entry] of active) {
+          if (entry.epoch === epoch) continue;
+          if (!Object.getOwnPropertyDescriptor(value, BINDING)?.configurable ||
+              keys.some(key => !Object.getOwnPropertyDescriptor(value, key)?.configurable))
+            throw new TypeError('Enrolled row cannot be detached');
+        }
+        for (const [value, entry] of active) {
+          if (entry.epoch === epoch) continue;
+          detach(value, entry.handle);
+          active.delete(value);
+        }
+      }
+      if (incoming) for (const row of incoming.values()) row.commit();
+    } catch (error) {
+      if (incoming) for (const row of incoming.values()) row.rollback();
+      throw error;
     }
   }
   function release(value: T) {
@@ -139,9 +200,9 @@ export function createRowPool<K extends string, T extends Record<K, number>>(
     if (!handle) throw new Error('Expired row');
     rows.write(handle, key, next);
   }
-  return Object.freeze({ attach, sync, release, releaseAll, has, size, read, write });
+  return Object.freeze({ attach, sync, validateIncoming, release, releaseAll, has, size, read, write });
 }
 
-export type RowPool<K extends string, T extends Record<K, number>> = ReturnType<
+export type RowPool<K extends string, T extends Partial<Record<K, number>>> = ReturnType<
   typeof createRowPool<K, T>
 >;

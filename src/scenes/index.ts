@@ -1,6 +1,6 @@
 export * from './prologue/story';
 export { buildWorldSceneInput, createWorldSceneBuilder, WORLD_ACTOR_SCALE, type WorldSceneQuery } from './overworld/scene';
-export { createSceneSnapshot, type SceneSnapshot, type SceneSnapshotId } from './overworld/snapshot';
+export { createSceneSnapshot, createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from './overworld/snapshot';
 export { titleMenu, titleKeys, titleNavigation, slotNavigation, slotAction } from './title/navigation';
 export { endingButton, endingKeys } from './ending/input';
 export { sceneCamera, type CameraQuery } from './dungeon/camera';

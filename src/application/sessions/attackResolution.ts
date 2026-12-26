@@ -107,7 +107,7 @@ export function createAttackResolution(
         pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
       ));
       if (hit || step.exhausted) {
-        present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : '#ffb066', 10));
+        present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : pr.element === 'ice' ? '#d2ffff' : '#ffb066', 10));
         present(() => session.audio.play('explode'));
         // 首领或玩家死亡会同步替换弹道列表，登记表要到步末才回收。
         if (session.projectiles !== batch) {

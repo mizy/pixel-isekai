@@ -21,7 +21,7 @@ const spawn = (role = 'normal') => spawnMonster(rng,
 const entitiesForGame = () => createEntities(createCpuArena(512 * 1024));
 const rosterForGame = () => createMonsterRoster(createCpuArena(1024), 1);
 
-test('world pursuit submits timers before scratch collision and advances only actual steps', () => {
+test('world pursuit commits timers after scratch collision and advances only actual steps', () => {
   const entities = entitiesForGame();
   const m = entities.monster(spawn());
   let blocked = true;
@@ -31,7 +31,7 @@ test('world pursuit submits timers before scratch collision and advances only ac
       assert.notEqual(point, m);
       assert.deepEqual(point, { x: 10, y: 10 });
       assert.deepEqual([dx, dy, radius], [5, 0, 4.5]);
-      assert.equal(m.idleT, blocked ? 0.75 : 0.5);
+      assert.equal(m.idleT, blocked ? 1 : 0.75);
       retained = point;
       if (!blocked) point.x += 2;
       point.hp = 0;
@@ -43,6 +43,7 @@ test('world pursuit submits timers before scratch collision and advances only ac
   assert.deepEqual([m.x, m.moving, m.dir, m.animT], [10, false, 'down', 1.5]);
   blocked = false;
   updateMonsters(0.25);
+  assert.equal(m.idleT, 0.5);
   retained.x = 888;
   assert.deepEqual([m.x, m.moving, m.dir, m.animT, m.hp], [12, true, 'right', 1.8, m.maxHp]);
   s.player = { ...player, x: 20 };
@@ -149,10 +150,11 @@ test('world state ignores unrelated fields and rejects invalid movement, death a
   const live = roster.actions(m);
   assert.notEqual(live, actions);
   assert.equal(actions.rewrite(5, true), false);
+  assert.equal(m.stunT, 0);
   arena.reset();
   assert.equal(live.worldTurn(turn, { moveWithCollision: () => assert.fail('expired move') }), false);
   assert.equal(live.rewrite(2, false), false);
-  assert.equal(m.stunT, 0);
+  assert.throws(() => m.stunT, /Expired row/);
 });
 
 test('eraser touch commits first, invalidation during damage prevents the following step', () => {

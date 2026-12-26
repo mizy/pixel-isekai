@@ -36,7 +36,7 @@ export function monsterImpact(
     textOffset: king ? 66 : 34, arcOffset: king ? 30 : 11,
     radius: crit ? 25 : opts.heavy ? 21 : 14,
     arcColor: element?.arc ?? (crit ? '#ffdb44' : '#68dfff'),
-    burstColor: target.kind === 'slime' ? '#9af0a0' : target.kind === 'eraser' ? '#d9dcf0' : '#c0e08a',
+    burstColor: source === 'ice' ? '#97dcff' : target.kind === 'slime' ? '#9af0a0' : target.kind === 'eraser' ? '#d9dcf0' : '#c0e08a',
     particles: crit ? 10 : opts.heavy ? 9 : 5,
     displacement: king ? null : push(attacker, target, kb),
     stunT: !king && opts.stun && opts.stun > 0 ? Math.max(target.stunT ?? 0, opts.stun) : null,

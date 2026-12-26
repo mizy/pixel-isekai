@@ -19,7 +19,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
   Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY'>;
 
-export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
+export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
 
   // Collision can synchronously retire or replace this enrollment, even with the same object.
@@ -51,16 +51,16 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
+    if (step && !walk(collision, step)) return false;
     write('attackCd', state.attackCd);
-    m.idleT = state.idleT;
+    write('idleT', state.idleT);
     if ('targetX' in state) {
       write('targetX', state.targetX);
       write('targetY', state.targetY);
     }
-    if ('dir' in state) m.dir = state.dir;
-    if ('attackT' in state && state.attackT !== undefined) m.attackT = state.attackT;
-    if (step) return walk(collision, step);
-    m.moving = false;
+    if ('dir' in state && (!step || !m.moving)) m.dir = state.dir;
+    if ('attackT' in state && state.attackT !== undefined) write('attackT', state.attackT);
+    if (!step) m.moving = false;
     return true;
   }
 
@@ -68,7 +68,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || m.role !== 'tide' || !duration(state.attackCd)) return false;
     if (state.attackT !== undefined && !duration(state.attackT)) return false;
     write('attackCd', state.attackCd);
-    if (state.attackT !== undefined) m.attackT = state.attackT;
+    if (state.attackT !== undefined) write('attackT', state.attackT);
     return true;
   }
 
@@ -78,7 +78,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!stop) return false;
     if (stop.attackT !== undefined && stop.attackCd !== undefined) {
       if (!duration(stop.attackT) || !duration(stop.attackCd)) return false;
-      m.attackT = stop.attackT;
+      write('attackT', stop.attackT);
       write('attackCd', stop.attackCd);
     }
     m.moving = false;
@@ -90,14 +90,14 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || !duration(dt) || !duration(turn.attackCd)) return false;
     if (turn.kind !== 'idle' && (!Number.isFinite(turn.dx) || !Number.isFinite(turn.dy))) return false;
     if (turn.kind === 'melee' && turn.attack && !duration(turn.attack.duration)) return false;
+    if (turn.kind === 'walk' &&
+        !walk(collision, { vx: turn.dx, vy: turn.dy, radius: 4.5, animation: dt * 1.2 })) return false;
     write('attackCd', turn.attackCd);
-    if (turn.kind === 'walk') {
-      return walk(collision, { vx: turn.dx, vy: turn.dy, radius: 4.5, animation: dt * 1.2 });
-    }
+    if (turn.kind === 'walk') return true;
     m.moving = false;
     if (turn.kind === 'melee') {
       m.dir = facing(turn.dx, turn.dy);
-      if (turn.attack) m.attackT = turn.attack.duration;
+      if (turn.attack) write('attackT', turn.attack.duration);
     }
     return true;
   }
@@ -110,24 +110,25 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
-  function finishHit(displacement: Offset | null, stunT: number | null, collision: Collision | null) {
+  function finishHit(displacement: Offset | null, stunT: number | null, collision: Collision | null, expectedHp?: number) {
     if (!live() || (stunT !== null && !duration(stunT))) return false;
     if (displacement) {
       if (!collision) return false;
       const point = resolve(collision, displacement.dx, displacement.dy, 4.5);
-      // Damage is already committed. Invalid terrain output cancels only knockback.
+      // Invalid terrain cancels knockback alone. A changed enrollment or HP rejects the hit.
+      if (!live() || (expectedHp !== undefined && m.hp !== expectedHp)) return false;
       if (point) {
         write('x', point.x);
         write('y', point.y);
-      } else if (!live()) return false;
+      }
     }
-    if (stunT !== null) m.stunT = stunT;
+    if (stunT !== null) write('stunT', stunT);
     return true;
   }
 
   function rewrite(stun: number, interrupt: boolean) {
     if (!live() || !duration(stun)) return false;
-    m.stunT = Math.max(m.stunT ?? 0, stun);
+    write('stunT', Math.max(m.stunT ?? 0, stun));
     if (interrupt) {
       m.bossTelegraph = 0;
       m.bossMove = null;

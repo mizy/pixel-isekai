@@ -17,7 +17,8 @@ const inside = (p: Point, x: number, y: number) =>
 
 export type ProjectileCompute = (shots: number, actors: number) => Promise<Readonly<{
   // One bounded output lease per dispatch. Overflow never means an empty candidate set.
-  run(pathAt: (index: number) => number, circleAt: (index: number) => number):
+  run(pathAt: (index: number) => number, circleAt: (index: number) => number,
+      activeShots: number, activeActors: number):
     Promise<ArrayLike<number> | 'overflow'>;
   dispose(): void;
 }>>;
@@ -101,12 +102,14 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
       async gpu() {
         busy = true;
         try {
-          const read = (column: Float32Array, index: number) => {
+          const read = (column: Float32Array, index: number, count: number) => {
             if (!busy || closed || version !== submitted) throw Error('Expired forecast input');
-            return column[index];
+            return Number.isInteger(index) && index >= 0 && index < count * 4 ? column[index] : 0;
           };
-          const result = await executor.run(index => read(paths, index), index => read(circles, index));
-          if (closed || !pending || result === 'overflow' || result.length !== words) return undefined;
+          const result = await executor.run(
+            index => read(paths, index, i), index => read(circles, index, actorCount), i, actorCount,
+          );
+          if (closed || version !== submitted || !pending || result === 'overflow' || result.length !== words) return undefined;
           masks.set(result);
           return masks;
         } catch (error) {

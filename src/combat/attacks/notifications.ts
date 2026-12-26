@@ -12,6 +12,7 @@ export function createCombat<T>(rules: {
 }) {
   const listeners = new Map<HitListener, symbol>();
   const resolved = new WeakSet<object>();
+  let dispatching = false;
   let destroyed = false,
     sequence = 0,
     epoch = 0;
@@ -36,7 +37,7 @@ export function createCombat<T>(rules: {
   function resolve(scene: number, projectile: object, target: T, position: Position, damage: number,
     critical: boolean, element: HitEvent['element']) {
     if (
-      destroyed || scene !== epoch || (element !== 'fire' && element !== 'ice') ||
+      destroyed || dispatching || scene !== epoch || (element !== 'fire' && element !== 'ice') ||
       resolved.has(projectile) ||
       !Number.isFinite(position.x) ||
       !Number.isFinite(position.y) ||
@@ -62,9 +63,12 @@ export function createCombat<T>(rules: {
     for (const [listener, token] of [...listeners]) {
       if (listeners.get(listener) !== token) continue;
       try {
+        dispatching = true;
         listener(event);
       } catch (error) {
         console.error('Hit listener failed', error);
+      } finally {
+        dispatching = false;
       }
     }
     return true;
@@ -82,6 +86,7 @@ export function createCombat<T>(rules: {
     enterScene();
   }
   return Object.freeze({
+    notifying: () => dispatching,
     listenerCount: () => listeners.size,
     sceneGeneration: () => epoch,
     events,

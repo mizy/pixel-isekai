@@ -8,10 +8,11 @@ export async function createBatch(device: GPUDevice, shots: number, actors: numb
   const circles = new Float32Array(4 * actors);
   const masks = new Uint32Array(bytes / 4);
   return Object.freeze({
-    async run(pathAt: (index: number) => number, circleAt: (index: number) => number) {
-      for (let i = 0; i < paths.length; i++) paths[i] = pathAt(i);
-      for (let i = 0; i < circles.length; i++) circles[i] = circleAt(i);
-      await batch.run(paths, circles, masks);
+    async run(pathAt: (index: number) => number, circleAt: (index: number) => number,
+        activeShots = shots, activeActors = actors) {
+      for (let i = 0; i < activeShots * 4; i++) paths[i] = pathAt(i);
+      for (let i = 0; i < activeActors * 4; i++) circles[i] = circleAt(i);
+      await batch.runPadded(paths.subarray(0, activeShots * 4), circles.subarray(0, activeActors * 4), masks);
       return masks;
     },
     dispose: batch.dispose,

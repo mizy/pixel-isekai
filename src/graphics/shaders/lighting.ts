@@ -4,13 +4,35 @@ struct Vertex {
   @builtin(position) position: vec4<f32>,
   @location(0) radialUV: vec2<f32>,
   @location(1) light: vec4<f32>,
+  @location(2) @interpolate(flat) grid: vec4<f32>,
+  @location(3) @interpolate(flat) mask: vec4<f32>,
 }
 @vertex fn vert(@location(0) aPosition: vec2<f32>, @location(1) aUV: vec2<f32>,
-                @location(2) aLight: vec4<f32>) -> Vertex {
-  return Vertex(vec4f(aPosition, 0., 1.), aUV, aLight);
+                @location(2) aLight: vec4<f32>, @location(3) aGrid: vec4<f32>,
+                @location(4) aMask: vec4<f32>) -> Vertex {
+  return Vertex(vec4f(aPosition, 0., 1.), aUV, aLight, aGrid, aMask);
+}
+fn blocked(v: Vertex) -> bool {
+  if (v.grid.z == 0.) { return false; }
+  let delta = v.radialUV * vec2f(1., -1.) * v.grid.z;
+  let stepDir = sign(delta);
+  let stride = 1. / max(abs(delta), vec2f(0.000001));
+  var cell = floor(v.grid.xy);
+  let edge = cell + select(vec2f(0.), vec2f(1.), delta > vec2f(0.));
+  var t = select(abs(edge - v.grid.xy) * stride, vec2f(2.), stepDir == vec2f(0.));
+  for (var i = 0; i < 10; i++) {
+    if (min(t.x, t.y) > 1.) { break; }
+    if (t.x < t.y) { cell.x += stepDir.x; t.x += stride.x; }
+    else { cell.y += stepDir.y; t.y += stride.y; }
+    if (any(cell < vec2f(0.)) || any(cell >= vec2f(9.))) { break; }
+    let bit = u32(cell.y * 9. + cell.x);
+    if ((u32(v.mask[bit / 21u]) & (1u << (bit % 21u))) != 0u) { return true; }
+  }
+  return false;
 }
 @fragment fn frag(inVertex: Vertex) -> @location(0) vec4<f32> {
   let radius = min(1., length(inVertex.radialUV));
+  if (radius >= 1. || blocked(inVertex)) { return vec4f(0.); }
   let lamp = max(1. - 1.28889 * radius, 0.71111 * (1. - radius));
   let attenuation = select(lamp, 1. - radius, inVertex.light.a > 0.);
   return inVertex.light * attenuation;

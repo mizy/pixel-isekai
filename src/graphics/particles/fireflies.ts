@@ -1,6 +1,7 @@
 export interface FireflyFrame {
   readonly time: number;
   readonly night: number;
+  readonly rain?: boolean;
   readonly count: number;
   readonly viewW: number;
   readonly viewH: number;
@@ -20,12 +21,12 @@ struct Output { @builtin(position) position: vec4f, @location(0) color: vec4f }
 @fragment fn frag(input: Output) -> @location(0) vec4f { return input.color; }
 `;
 
-export function createFireflyDraw(submit: (data: Float32Array<ArrayBuffer>, count: number) => void) {
+export function createFireflyDraw(submit: (data: Float32Array<ArrayBuffer>, count: number, rain: boolean) => void | false) {
   const data = new Float32Array(12);
   const words = new Uint32Array(data.buffer);
   let failed = false;
   return (frame: FireflyFrame) => {
-    if (failed || !Number.isInteger(frame.count) || frame.count <= 0 || frame.count > 64) return false;
+    if (failed || !Number.isInteger(frame.count) || frame.count <= 0 || frame.count > (frame.rain ? 256 : 64)) return false;
     data[0] = frame.viewW;
     data[1] = frame.viewH;
     data[2] = frame.time;
@@ -36,8 +37,7 @@ export function createFireflyDraw(submit: (data: Float32Array<ArrayBuffer>, coun
     data[7] = frame.offsetY;
     words[8] = frame.count;
     try {
-      submit(data, frame.count);
-      return true;
+      return submit(data, frame.count, !!frame.rain) !== false;
     } catch {
       failed = true;
       return false;

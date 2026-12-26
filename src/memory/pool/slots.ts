@@ -2,16 +2,20 @@ import type { CpuArena } from '../arena/cpu/arena';
 import { createHandle, matchesSlot, type Handle } from '../handles/identity';
 import { positive } from '../layout/bytes';
 
-export function createPool(arena: CpuArena, capacity: number) {
+// Positions use zero as the inactive sentinel and store dense index + 1.
+export const slotBytes = (capacity: number) => capacity * (capacity <= 65535 ? 10 : 16);
+
+export function createPool(arena: CpuArena, capacity: number, compact = false) {
   if (positive(capacity) > 0xffffffff) throw new RangeError('Pool too large');
   const { used, capacity: bytes } = arena.stats();
-  if (Math.ceil(used / 4) * 4 + capacity * 16 > bytes) throw new RangeError('Insufficient pool storage');
+  if (Math.ceil(used / 4) * 4 + (compact ? slotBytes(capacity) : capacity * 16) > bytes) throw new RangeError('Insufficient pool storage');
   const epoch = arena.generation();
   const pool = Symbol('pool');
   const generation = arena.column(Uint32Array, capacity);
-  const available = arena.column(Uint32Array, capacity);
-  const dense = arena.column(Uint32Array, capacity);
-  const position = arena.column(Uint32Array, capacity);
+  const index = compact && capacity <= 65535 ? Uint16Array : Uint32Array;
+  const available = arena.column<Uint16Array | Uint32Array>(index, capacity);
+  const dense = arena.column<Uint16Array | Uint32Array>(index, capacity);
+  const position = arena.column<Uint16Array | Uint32Array>(index, capacity);
   let count = 0;
   let remaining = capacity;
   for (let i = 0; i < capacity; i++) available[i] = capacity - i - 1;

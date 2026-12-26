@@ -1,7 +1,7 @@
 import { PROJECTILE_TRAIL as trail, projectileKind, type Projectile } from '../../data';
 import { bloom } from '../magic/radiance';
 
-export type ProjectileView = Readonly<Pick<Projectile, 'x' | 'y' | 'vx' | 'vy' | 'owner' | 'kind'>>;
+export type ProjectileView = Readonly<Pick<Projectile, 'x' | 'y' | 'vx' | 'vy' | 'owner' | 'kind' | 'element'>>;
 
 // The WebGPU sprite layer already owns the fireball sprite.
 export function paintProjectiles(
@@ -19,10 +19,11 @@ export function paintProjectiles(
     for (const pr of shots) {
       const sx = pr.x - camX;
       const sy = pr.y - camY;
+      const ice = pr.element === 'ice';
       const enemy = pr.owner === 'enemy';
       const fireball = projectileKind(pr) === 'fireball';
       if (!(overlay && worldLighting && fireball)) {
-        bloom(ctx, sx, sy, trail.radius, enemy ? trail.enemyGlow : trail.heroGlow, trail.bloom);
+        bloom(ctx, sx, sy, trail.radius, enemy ? trail.enemyGlow : ice ? '#62cfff' : trail.heroGlow, trail.bloom);
       }
       const angle = Math.atan2(pr.vy, pr.vx);
       ctx.save();
@@ -39,6 +40,7 @@ export function paintProjectiles(
           const height = Math.max(1, Math.round(trail.width - i * trail.taper) - Math.abs(fork));
           ctx.globalAlpha = alpha * trail.opacity * (1 - i / (trail.segments + 1));
           if (enemy) ctx.fillStyle = hot ? '#c9b8ff' : trail.enemyTrail;
+          else if (ice) ctx.fillStyle = hot ? '#d2ffff' : '#63acff';
           else if (hot) ctx.fillStyle = i === 1 ? '#fff6d8' : trail.core;
           else ctx.fillStyle = fork > 0 ? trail.tail : '#ff9a4a';
           ctx.fillRect(-i * trail.spacing, Math.round(wave - height / 2) + fork, 4, height);

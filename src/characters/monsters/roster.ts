@@ -3,17 +3,21 @@ import type { Monster } from '../../data';
 import { createRowPool, type CpuArena } from '../../memory';
 
 /** Numeric monster columns owned by characters while a monster is enrolled. */
-export const MONSTER_NUMERIC_FIELDS = [
+export const MONSTER_NUMERIC_FIELDS = Object.freeze([
   'x',
   'y',
   'hp',
   'attackCd',
+  'attackT',
+  'castT',
+  'stunT',
+  'idleT',
   'hurtT',
   'flashT',
   'animT',
   'targetX',
   'targetY',
-] as const;
+] as const);
 
 export type MonsterNumericField = (typeof MONSTER_NUMERIC_FIELDS)[number];
 
@@ -24,6 +28,12 @@ export interface MonsterDamageReceipt {
 }
 
 export type MonsterImpactReceipt = MonsterDamageReceipt & Pick<MonsterActions, 'receiveHit' | 'finishHit'>;
+
+type Impact = Parameters<MonsterActions['receiveHit']>[0] & Readonly<{
+  displacement: Parameters<MonsterActions['finishHit']>[0];
+  stunT: number | null;
+  collision: Parameters<MonsterActions['finishHit']>[2];
+}>;
 
 export type MonsterLifeOutcome = 'active' | 'dead' | 'respawned' | 'suppressed' | 'retired';
 
@@ -36,9 +46,7 @@ export interface MonsterLifeResult {
   readonly respawnT: number;
 }
 
-// Lifecycle fields the roster commands own as plain compatibility properties
-// next to the pooled numeric columns. Naming them locally keeps the roster as
-// the only writer of death, respawn, suppression and stun state.
+// The roster owns death and respawn alongside the pooled timers.
 type MonsterEntry = Monster & {
   dead: boolean;
   respawnT: number;
@@ -81,11 +89,19 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     }
   }
   function damage(monster: Monster, amount: number, mode: 'impact'): MonsterImpactReceipt | null;
-  function damage(monster: Monster, amount: number): MonsterDamageReceipt | null;
-  function damage(monster: Monster, amount: number, mode?: 'impact') {
+  function damage(monster: Monster, amount: number, mode?: Impact): MonsterDamageReceipt | null;
+  function damage(monster: Monster, amount: number, mode?: 'impact' | Impact) {
     if (!Number.isFinite(amount) || amount <= 0 || !has(monster) || monster.dead) return null;
     const previous = pool.read(monster, 'hp');
-    if (!(previous > 0)) return null;
+    if (!Number.isFinite(previous) || !(previous > 0)) return null;
+    if (mode && mode !== 'impact') {
+      const { hurtT, flashT, displacement, stunT, collision, crit } = mode;
+      if (![hurtT, flashT].every(t => Number.isFinite(t) && t >= 0) ||
+          (displacement && (!Number.isFinite(displacement.dx) || !Number.isFinite(displacement.dy)))) return null;
+      const scope = actions(monster);
+      if (!scope || !scope.finishHit(displacement, stunT, collision, previous)) return null;
+      scope.receiveHit({ hurtT, flashT, crit });
+    }
     const hp = previous - amount;
     pool.write(monster, 'hp', hp);
     const result = { damage: amount, hp, lethal: hp <= 0 };
@@ -96,8 +112,8 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function advanceTimers(monster: MonsterEntry, dt: number, scene: 'world' | 'dungeon') {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || (scene === 'dungeon' && monster.dead))
       return false;
-    monster.attackT = Math.max(0, monster.attackT - dt);
-    if (scene === 'world') monster.castT = 0;
+    pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
+    if (scene === 'world') pool.write(monster, 'castT', 0);
     for (const key of ['hurtT', 'flashT'] as const) {
       pool.write(monster, key, Math.max(0, pool.read(monster, key) - dt));
     }
@@ -106,7 +122,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function consumeStun(monster: MonsterEntry, dt: number) {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || !(monster.stunT && monster.stunT > 0))
       return false;
-    monster.stunT = Math.max(0, monster.stunT - dt);
+    pool.write(monster, 'stunT', Math.max(0, monster.stunT - dt));
     monster.moving = false;
     if (monster.role === 'boss') {
       monster.bossTelegraph = 0;
@@ -184,7 +200,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         monster.moving = false;
         pool.write(monster, 'flashT', 0.25);
         pool.write(monster, 'attackCd', 0.6);
-        monster.stunT = 0;
+        pool.write(monster, 'stunT', 0);
         return snapshot('respawned', monster);
       }
       return snapshot('dead', monster);

@@ -28,7 +28,7 @@ export async function createImpacts(
   const arena = createGpuArena(
     device.createBuffer({
       label: 'World particle instances',
-      size: bytes + (fireflyFactory ? 64 * 32 : 0),
+      size: bytes + (fireflyFactory ? 256 * 32 : 0),
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
     }),
     alignment,
@@ -44,7 +44,7 @@ export async function createImpacts(
   );
   const origins = inputs.acquire(slots * 16)!;
   const instances = arena.acquire(bytes)!;
-  const nightInstances = fireflyFactory ? arena.acquire(64 * 32) : null;
+  const nightInstances = fireflyFactory ? arena.acquire(256 * 32) : null;
   let nightParams: GPUBuffer | undefined;
   let drawNight: ReturnType<typeof createFireflyDraw> | undefined;
   let generation = 0;

@@ -156,6 +156,7 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
     get lowDetail() { return game.lowDetail; },
     get flags() { return game.flags; },
     get nightFactor() { return game.nightFactor; },
+    get lightBlocked() { return game.activeCollision().isSolidAt; },
     run,
     details: createWorldDetails(presentationFor(game)),
     get sceneGeneration() { return game.sceneGeneration; },

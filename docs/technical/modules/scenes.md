@@ -53,3 +53,5 @@ worldSceneFor 在生产接入 createWorldDetails(view)，场景转换以快照�
 应用在每局首次进入世界时调用 `const build = createWorldSceneBuilder(query, assets)`，随后每帧调用 `build()`。空场景或缺少资源返回 null，菜单与换局时丢弃构建器。可选 query.run 区分场景代次相同的不同局。格号按图集、出生表身份与场景代次缓存。冻结的地形句柄与列表、地牢底图和不变的装饰描述可复用。动态精灵、视口与动画仍属各自帧。切换到低档时传递 `refraction: false`。工坊单帧调用 `buildWorldSceneInput(query, assets)` 保持兼容。
 
 角色、聚落、战斗、主世界和地牢绘制由本域组装。只接收表现端口与 `WorldSceneQuery`，不持有完整 Game。每次按当前快照请求怪物帧和装饰帧，切换帧解析器无需重建场景。画面使用场景时间，冻结世界时不读取墙钟推进动画。
+
+`createSnapshotReader()` 每局持有弱引用缓存，返回与 createSceneSnapshot 同形的冻结值。只共享身份、外观、坐标和全部动画字段相同且无自定义动作的怪物行。帧数组、火球元素和新动画独立快照。场景通过应用提供的 `lightBlocked(x,y)` 读取当前地图阻挡，在可见灯附近生成只读遮光数据，低档省略该通道。夜潮按帧请求雨滴，切场不延用。领域依赖不变。

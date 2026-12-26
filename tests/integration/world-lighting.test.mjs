@@ -246,3 +246,22 @@ test('GPU owns only submitted halos and night shade, Canvas retains trails, orbs
   assert.deepEqual(stale.rects, canvas.rects);
   renderer.destroy();
 });
+
+test('ice flight retains its own sprite and tint, wall masks are frozen per frame and follow the active grid', () => {
+  const icebolt = { fake: 'ice' };
+  const ice = { ...shot, element: 'ice' };
+  const input = queryOf({ ...snapshotOf([]), projectiles: [ice] });
+  input.lowDetail = false;
+  let wall = true;
+  input.lightBlocked = x => wall && x >= 64;
+  const build = scenes.createWorldSceneBuilder(input, { ...FAKE_ASSETS, icebolt });
+  const first = build();
+  const light = first.lighting.lights[0];
+  assert.equal(first.sprites.find(s => s.id === ice.id).texture.source, icebolt);
+  assert.equal(light.color, 0x62cfff);
+  assert.ok(Object.isFrozen(light.occlusion.mask));
+  const old = JSON.stringify(first.lighting);
+  wall = false;
+  assert.equal(build().lighting.lights[0].occlusion, undefined);
+  assert.equal(JSON.stringify(first.lighting), old);
+});

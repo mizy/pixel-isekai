@@ -1175,6 +1175,31 @@ platform/web 提供浏览器事件、存储和设备能力，input 管理输入�
 
 构建从实际静态与动态依赖图中扣除工坊独占的脚本、样式和示例。游戏目录交付检查沿用同一份筛选结果，避免编辑器的引用掩盖正式游戏缺失的实现。Service Worker 只对游戏根路径和 `index.html` 导航返回游戏外壳。两个入口都写入 Actions 提供的 `GITHUB_SHA`。发布后按[网页发布复验](verification.md#网页发布复验)检查提交标识、实际交互、网络和控制台。
 
+### 会话内决策与表现接线
+
+```mermaid
+flowchart LR
+  A[application/sessions] --> C[characters 批量决策]
+  C --> P[compute Worker 池]
+  A --> S[scenes 冻结快照与灯光格]
+  A --> E[effects 天气和冰系]
+  A --> G[graphics WebGPU]
+  S --> G
+  E --> K[compute 内核]
+```
+
+```text
+src/
+  characters/behavior/decisions/
+    batch.ts              登记身份与采纳期限
+    decision.worker.ts    隔离的批处理入口
+    proximity.ts          按输入顺序生成候选
+  effects/weather/shaders/
+    rain.ts               夜潮雨滴
+```
+
+命中通知只读本次结果，衍生攻击延到下一模拟步，取消、换代和资源复用沿用会话身份。详见 [application](modules/application.md)、[characters](modules/characters.md) 和 [compute](modules/compute.md)。以下验收条件仍须分别举证。
+
 ## 系统验收标准
 
 | 范围 | 通过条件 |

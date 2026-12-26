@@ -18,6 +18,7 @@ import { createDungeonPainting } from '../../scenes';
 import { createExploration, explorationPort } from './exploration';
 import { createInjuryAndLoot, injuryAndLootPort } from './injuryAndLoot';
 import { createInteraction, interactionPort } from './interaction';
+import { createDecisionBatch } from '../../characters';
 import { createAccount } from '../../economy';
 import { createInventoryMenu, inventoryMenuPort } from './inventoryMenu';
 import { createLandmarkInteraction, landmarkInteractionPort } from './landmarkInteraction';
@@ -68,7 +69,10 @@ export function Game(
   ) as PlayState;
   session.suppressImpacts = preview && suppressImpacts;
   const view = presentationFor(session);
-  const { resetDamageFeedback, ...injuries } = createInjuryAndLoot(injuryAndLootPort(session));
+  const { notifying, resetDamageFeedback, ...injuries } = createInjuryAndLoot(
+    injuryAndLootPort(session), runtime.enqueueNextStep, session.combatEvents.notifying,
+  );
+  const decisions = createDecisionBatch();
   const commands = {
     ...createSceneQueries(sceneQueriesPort(session)),
     ...createPlayerCreation(playerCreationPort(session)),
@@ -87,7 +91,7 @@ export function Game(
     ...createAdvancement(advancementPort(session)),
     ...createPickupRewards(pickupRewardsPort(session)),
     ...createNpcActivity(npcActivityPort(session)),
-    ...createMonsterActivity(monsterActivityPort(session)),
+    ...createMonsterActivity(monsterActivityPort(session), decisions),
     ...createAttackResolution(attackResolutionPort(session), runtime.forecast),
     ...injuries,
     ...createInteraction(interactionPort(session)),
@@ -124,8 +128,31 @@ export function Game(
     if (!session.deferUntilStable(exit)) exit();
   };
   let closed = false;
+  // Observers see one committed outcome. Follow-up attacks belong to the next tick.
+  function battleCommand<A extends unknown[]>(command: (...args: A) => void, actor?: (...args: A) => Parameters<typeof session.entities.monsterActions>[0] | null) {
+    return (...args: A) => {
+      if (closed) return;
+      if (!notifying()) return command(...args);
+      const scene = session.sceneGeneration();
+      const target = actor?.(...args);
+      const token = target && session.entities.monsterActions(target);
+      runtime.enqueueNextStep(() => {
+        if (closed || scene !== session.sceneGeneration()) return;
+        if (target && (!token || token !== session.entities.monsterActions(target))) return;
+        command(...args);
+      });
+    };
+  }
+  session.killMonster = battleCommand(commands.killMonster, m => m);
+  session.damagePlayer = battleCommand(commands.damagePlayer, (_, m) => m);
+  session.applySwordHit = battleCommand(commands.applySwordHit);
+  session.castFireball = battleCommand(commands.castFireball);
+  session.pressAttack = battleCommand(commands.pressAttack);
+  session.tryActiveSkill = battleCommand(commands.tryActiveSkill);
+  session.startSwing = battleCommand(commands.startSwing);
   session.resetScene = () => {
     if (closed) return;
+    decisions.cancel();
     resetDamageFeedback(true);
     runtime.forecast.cancel();
     commands.resetScene();
@@ -134,6 +161,7 @@ export function Game(
     if (closed) return;
     closed = true;
     session.saveImport.dispose();
+    decisions.dispose();
     resetDamageFeedback(false);
     runtime.forecast.cancel();
     commands.dispose();
