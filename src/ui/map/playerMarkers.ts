@@ -1,5 +1,5 @@
 import {
-  H, PLACES, POIS, STRONGHOLDS, STRONGHOLD_BY_ID, TILE, W, strongholdAnchorPos, type StrongholdId,
+  COLOR, H, PLACES, POIS, STRONGHOLDS, STRONGHOLD_BY_ID, TILE, W, strongholdAnchorPos, type StrongholdId,
 } from '../../data';
 import type { UiMarker } from '../hud/status';
 
@@ -17,8 +17,7 @@ export type MapFacts = Readonly<{
   }>>>;
   poiFound: Readonly<Record<string, Readonly<{ found: boolean; opened: boolean }> | undefined>>;
   side: string;
-  waitingForPond: () => boolean;
-  point: (goal: 'pond' | 'anvil') => Point | undefined;
+  sideTarget: Point | null;
   target: Point | null;
 }>;
 
@@ -60,22 +59,8 @@ export function playerMarkers(facts: MapFacts) {
       size: 2,
     });
   }
-  if (
-    facts.side === 'shore' ||
-    facts.side === 'hunt' ||
-    facts.side === 'forge' ||
-    facts.waitingForPond()
-  ) {
-    const goal = facts.side === 'forge' ? 'anvil' : 'pond';
-    const point = facts.point(goal);
-    if (point)
-      markers.push({
-        x: point.x,
-        y: point.y + (facts.side === 'hunt' ? 8 * TILE : 0),
-        color: '#ff9acb',
-        size: 3,
-        blink: true,
-      });
+  if (facts.sideTarget) {
+    markers.push({ ...facts.sideTarget, color: COLOR.sideQuest, size: 3, blink: true });
   }
   if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
   return { markers, defending };
