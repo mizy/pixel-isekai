@@ -11,6 +11,7 @@ export interface ForgeView {
   rows: readonly { name: string; need: number; have: number; source: string }[];
   tip: string;
   details: readonly string[];
+  footer: string;
   error: string;
   msg: string;
   touch: boolean;
@@ -18,11 +19,11 @@ export interface ForgeView {
 
 type Material = keyof typeof RESOURCE;
 type WeaponStats = Readonly<{ name: string; atkBonus: number; speed: number; crit: number }>;
-export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details'> & {
+export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'> & {
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ next: WeaponStats } | { goal: string } | { potions: number }>;
+  preview: Readonly<{ next: WeaponStats } | { goal: string; reward: string } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -34,11 +35,14 @@ export function forgePreview({ cost, items, weapon, preview, ...view }: ForgeFac
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   const details = 'goal' in preview
-    ? [preview.goal || '接到清剿后，找格伦', '名钉仅一枚 · 选择后不能改铸']
+    ? [preview.reward, '守住池岸夜潮后领取 · 名钉唯一，不可改铸']
     : [compare(weapon), 'next' in preview
       ? '→ ' + compare(preview.next)
       : `药水库存 ${preview.potions} → ${preview.potions + 1}`];
-  return { ...view, rows, details };
+  const footer = 'goal' in preview
+    ? `${preview.goal || '接到清剿后，找格伦'} · 预览不消耗材料`
+    : '锻造和强化后自动装备 · 离开预览不消耗材料';
+  return { ...view, rows, details, footer };
 }
 
 export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: ForgeView): void {
@@ -79,7 +83,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   ctx.strokeStyle = v.error ? '#68667e' : COLOR.gold;
   ctx.strokeRect(f.okX + 0.5, f.okY + 0.5, f.okW - 1, 27);
   drawText(ctx, v.error ? '暂不可制作' : '确认 · ' + v.labels[v.sel], 320, 217, 12, v.error ? COLOR.textDim : COLOR.gold, 'center', 700);
-  drawText(ctx, v.msg || '锻造和强化后自动装备 · 离开预览不消耗材料', W / 2, 244, 10, v.msg ? COLOR.cyan : COLOR.textDim, 'center');
+  drawText(ctx, v.msg || v.footer, W / 2, 244, 10, v.msg ? COLOR.cyan : COLOR.textDim, 'center');
 }
 
 export function forgeIntent(

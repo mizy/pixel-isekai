@@ -4,6 +4,7 @@ import { spawnBurst } from '../../effects';
 import { nextTideTime, strongholdIncome } from '../../world';
 import {
   COLOR,
+  FERRY_REWARDS,
   STABILITY_MAX,
   STRONGHOLDS,
   STRONGHOLD_BY_ID,
@@ -235,11 +236,11 @@ export function createNightTides(
       if (id === 'pond' && session.quests.advanceSide('defendPond')) {
         if (session.side === 'lit') {
           session.gear.grantAccessory('boots');
-          const gained = session.grantReward({ potion: 3 });
+          const gained = session.grantReward(FERRY_REWARDS.light);
           present(() => session.addToast(`渡灯照亮归路 · 旅人靴（移速 +10%）· ${gained}`, COLOR.gold));
         } else if (session.side === 'engraved') {
           session.gear.grantAccessory('amulet');
-          const gained = session.grantReward({ ink: 8 });
+          const gained = session.grantReward(FERRY_REWARDS.stone);
           present(() => session.addToast(`石碑记住小芦 · 星辉护符（回魔 +0.4）· ${gained}`, COLOR.gold));
         }
       }
