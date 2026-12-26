@@ -1,4 +1,4 @@
-import type { Monster } from '../../../data';
+import { ELITE_STRIKE, type Monster } from '../../../data';
 import { facing } from '../../appearance/facing';
 import { offset, type Position, type Blocked } from '../../movement/step';
 import { remaining } from '../../status/timers';
@@ -8,18 +8,32 @@ import { perceive, type PlayerSight } from '../perception/range';
 import { attention } from '../scheduling/attention';
 
 type Actor = Readonly<Pick<Monster, 'x' | 'y' | 'speed' | 'attackCd' | 'dead'>>;
-type Wanderer = Actor & Readonly<Pick<Monster, 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY'>>;
+type Wanderer = Actor & Readonly<Pick<Monster, 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup'>>;
 type Samples = Readonly<{ behavior(): number }>;
 
 export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
   if (m.dead || !Number.isFinite(dt) || dt < 0) return null;
   const timers = { attackCd: remaining(m.attackCd, dt), idleT: m.idleT - dt };
+  const elite = m.elite === true && (m.role ?? 'normal') === 'normal';
+  if (elite && (m.eliteWindup ?? 0) > 0) {
+    const windup = remaining(m.eliteWindup!, dt);
+    if (windup > 0) return { state: { ...timers, eliteWindup: windup }, step: null, hit: false } as const;
+    // Resolve once at the current, telegraphed center. Player protection and
+    // damage still belong to the application combat settlement.
+    const hit = !!player && offset(m, player).distance <= ELITE_STRIKE.radius;
+    return { state: { ...timers, eliteWindup: 0, attackCd: ELITE_STRIKE.cooldown,
+      attackT: ELITE_STRIKE.animation }, step: null, hit } as const;
+  }
   const intent = monsterIntent(attention(perceive(m, player), m.aggroR), timers.attackCd);
   if (intent.kind === 'chase') {
     return { state: timers, step: advance(intent.target, m.speed, dt, 1.2), hit: false } as const;
   }
   if (intent.kind === 'face') {
     const { target, hit } = intent;
+    if (elite && hit) {
+      return { state: { ...timers, eliteWindup: ELITE_STRIKE.windup, dir: facing(target.dx, target.dy) },
+        step: null, hit: false } as const;
+    }
     const state = {
       ...timers,
       moving: false,

@@ -108,6 +108,8 @@ export interface Monster extends AnimState {
   strongholdId?: string;
   /** 精英 / 头目标记（渲染名牌与血条颜色） */
   elite?: boolean;
+  /** 普通世界精英蓄力重击的剩余模拟秒。由怪物登记/行为命令维护。 */
+  eliteWindup?: number;
   /** 被「像素改写」定身的剩余时间 */
   stunT?: number;
   /** v1.6：重击踉跄/击倒（剩余时间，暂停行动） */

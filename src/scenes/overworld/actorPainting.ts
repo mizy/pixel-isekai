@@ -9,7 +9,7 @@ import {
   sampleHeroCast,
 } from '../../animation';
 import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
-import { COLOR, POIS, TILE } from '../../data';
+import { COLOR, ELITE_STRIKE, POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
 import { ST } from '../../data';
 import * as UI from '../../ui';
@@ -119,7 +119,9 @@ export function createActorPainting(
               camY,
               night,
             });
-          if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
+          const eliteLocked = m.elite && m === session.lockTarget;
+          // The lock overlay already owns the selected elite's name and HP bar.
+          if (!eliteLocked && m.kind !== 'goblin_king' && m.hp < m.maxHp) {
             const sx = Math.round(m.x - camX) - 11;
             const sy = Math.round(m.y - camY) - (m.kind === 'eraser' ? 40 : 38);
             ctx.fillStyle = 'rgba(8,9,20,0.85)';
@@ -131,7 +133,7 @@ export function createActorPainting(
             ctx.fillStyle = '#ffb3b3';
             ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 1);
           }
-          if (m.elite) {
+          if (m.elite && !eliteLocked) {
             const esx = Math.round(m.x - camX);
             const esy =
               Math.round(m.y - camY) -
@@ -204,6 +206,28 @@ export function createActorPainting(
     });
     list.sort((a, b) => a.y - b.y);
     for (const d of list) d.draw();
+    // Draw on both Canvas and GPU overlay after depth ordering: dense
+    // foliage cannot hide the danger radius or the explicit action prompt.
+    for (const m of monsters) {
+      if (!m.elite || (m.role ?? 'normal') !== 'normal' || !(m.eliteWindup && m.eliteWindup > 0)) continue;
+      const x = m.x - camX, y = m.y - camY;
+      const progress = Math.max(0, Math.min(1, 1 - m.eliteWindup / ELITE_STRIKE.windup));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, ELITE_STRIKE.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(239,93,67,0.18)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffb675';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, ELITE_STRIKE.radius - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ff634e';
+      ctx.stroke();
+      UI.drawText(ctx, '蓄力重击 · 闪避', x, y + ELITE_STRIKE.radius + 2, 10, '#ffe4a2', 'center', 800);
+      ctx.restore();
+    }
   }
 
   function renderNpcDecor(

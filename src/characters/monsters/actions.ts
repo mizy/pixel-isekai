@@ -17,7 +17,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
-  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY'>;
+  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean) {
   const live = () => current() && !m.dead;
@@ -51,6 +51,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
+    if ('eliteWindup' in state && !duration(state.eliteWindup)) return false;
     m.attackCd = state.attackCd;
     m.idleT = state.idleT;
     if ('targetX' in state) {
@@ -59,6 +60,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
     }
     if ('dir' in state) m.dir = state.dir;
     if ('attackT' in state && state.attackT !== undefined) m.attackT = state.attackT;
+    if ('eliteWindup' in state) m.eliteWindup = state.eliteWindup;
     if (step) return walk(collision, step);
     m.moving = false;
     return true;
@@ -121,13 +123,17 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
         m.y = point.y;
       } else if (!live()) return false;
     }
-    if (stunT !== null) m.stunT = stunT;
+    if (stunT !== null) {
+      m.stunT = stunT;
+      if (stunT > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
+    }
     return true;
   }
 
   function rewrite(stun: number, interrupt: boolean) {
     if (!live() || !duration(stun)) return false;
     m.stunT = Math.max(m.stunT ?? 0, stun);
+    if (stun > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (interrupt) {
       m.bossTelegraph = 0;
       m.bossMove = null;

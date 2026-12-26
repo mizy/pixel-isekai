@@ -82,3 +82,5 @@
 `const cancel = residents.playMotion(npc, 'beacon', 2)` 请求两秒动作。省略时长则由调用方取消或替换。无效视图、标识或时长返回 undefined。成功返回一次调用专属的取消函数。重复取消、换局、销毁或动作已被替换时返回 false。成功的 `advance` 按 dt 推进私有 clipSeconds 列，`npc.customClip` 返回只读快照。动作不控制移动、不写入存档，也不依赖纹理。见[居民生命周期验证](../../../tests/integration/owned-residents.test.mjs)。
 
 `residents.advanceMotions(dt)` 专供主世界对话推进手势，既不选路也不移动居民。普通游玩只调用 `advance`，避免重复计时。`residents.clearMotions()` 在切场时取消手势，保留位置与行为。每个动作句柄仅可取消自己的那一次播放，销毁后两个命令均返回 false。
+
+野外普通角色中的精英（`elite=true`、role normal）由已有 `monsterTurn` 提议蓄力和结算。伤害范围/时间统一读取 data 的冻结 `ELITE_STRIKE`（0.9秒、26px、原1.15秒冷却），蓄力中无追击或提前伤害；结束在实际怪物中心复查玩家坐标，仅提交一次原伤害意图，原护盾、无敌与伤害结算路径保持不变。怪物登记表的 scoped `worldTurn` 命令唯一提交 `eliteWindup`；已有正数定身、死亡、压制和刷新清除警告，过期命令不可写入。无需新的存档字段、全局计时器或普通怪AI。专项覆盖实际世界更新、范围边界、定身及生命周期。
