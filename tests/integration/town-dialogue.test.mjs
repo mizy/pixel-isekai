@@ -33,7 +33,9 @@ test('Mira distinguishes registration, exact reserve, shortfall and active commi
   const short = talk('mira', { coin: 19 });
   assert.equal(short.after, 'coverGap');
   assert.deepEqual(short.lines.slice(1), exact.lines.slice(1));
-  assert.equal(talk('mira', { stage: ST.REPORT }).after, 'startClear');
+  const report = talk('mira', { stage: ST.REPORT });
+  assert.equal(report.after, 'startClear');
+  assert.match(report.lines[1], /镇东农田.*史莱姆.*金箭头/);
   const active = talk('mira', { stage: ST.CLEAR, kills: 2 });
   assert.equal(active.after, null);
   assert.equal(active.lines[0], '清剿委托还在：魔物 2/3。J 挥剑，K 火球；别硬扛。');

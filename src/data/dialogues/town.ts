@@ -21,7 +21,7 @@ export const TOWN_DIALOGUE = Object.freeze({
   ]),
   miraReport: Object.freeze([
     '哟，行头齐了。剑、衣服、火球——看着总算像个能出门冒险的人了。',
-    '清剿委托：镇外魔物三只。镇北月影池塘边有史莱姆，西北遗迹外有哥布林。',
+    '清剿委托：镇外魔物三只。镇东农田、镇北月影池塘都有史莱姆，西北遗迹外有哥布林。跟着金箭头找附近的魔物。',
     '这瓶回复药是试用品，按 H 喝，回 40 生命。记住，魔物倒下 17 秒会刷新，别贪刀。',
   ]),
   miraClear: (kills: number) => Object.freeze([

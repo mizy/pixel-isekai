@@ -56,11 +56,17 @@ test('装备目标与清单按相同优先级消去，齐备后回公会', () =>
   assert.deepEqual(done.view.lines, ['行头齐了，回公会找米拉。']);
 });
 
-test('清剿跳过死亡与夜潮目标，找不到普通魔物时指向池岸', () => {
-  const excluded = [{ x: 1, y: 0, dead: true }, { x: 2, y: 0, role: 'tide', dead: false }];
-  const monsters = [...excluded, { x: 8, y: 0, dead: false }, { x: 3, y: 4, dead: false }];
+test('清剿指向实际最近可计数的存活魔物并显示名字，找不到时指向池岸', () => {
+  const excluded = [
+    { x: 1, y: 0, name: '史莱姆', dead: true },
+    ...['tide', 'dungeon', 'summon', 'boss'].map(role => ({ x: 2, y: 0, name: '不可计数', role, dead: false })),
+  ];
+  const monsters = [...excluded, { x: 8, y: 0, name: '哥布林', dead: false }, { x: 3, y: 4, name: '史莱姆', dead: false }];
   const clear = query(ST.CLEAR, { monsters });
-  assert.deepEqual(clear.target, { x: 3, y: 4, label: '魔物' });
+  assert.deepEqual(clear.target, { x: 3, y: 4, label: '史莱姆' });
+  assert.match(clear.view.lines[0], /跟随金箭头.*镇东农田/);
+  assert.deepEqual(query(ST.CLEAR, { monsters: [...monsters, { x: 3, y: 0, dead: false, name: '遗迹守卫', role: 'guard' }] }).target, { x: 3, y: 0, label: '遗迹守卫' });
+  assert.deepEqual(query(ST.CLEAR, { monsters: monsters.map(m => m.name === '史莱姆' ? { ...m, dead: true } : m) }).target, { x: 8, y: 0, label: '哥布林' });
   assert.equal(clear.view.progress, '魔物 2/3 · 主线 3 / 9');
   assert.deepEqual(query(ST.CLEAR, { monsters: excluded }).target, {
     x: PLACES.pondShore.tx * TILE, y: PLACES.pondShore.tz * TILE, label: '月影池塘',
