@@ -62,12 +62,27 @@ function counters(record, keys) {
 }
 
 export function profileFrame(frame) {
-  const { peaks, passes, collision, ...stats } = frame;
+  const { peaks, passes, collision, droppedSteps, forecast, ...stats } = frame;
+  const headers = ['Tick', '订阅数', '在途任务', '怪物峰值', '弹道峰值'];
+  const values = [...counters(stats, ['tick', 'subscriptions', 'inFlight']),
+    ...counters(peaks, ['monsters', 'projectiles'])];
+  if (Object.hasOwn(frame, 'droppedSteps')) {
+    headers.push('丢弃模拟步');
+    values.push(...counters({ droppedSteps }, ['droppedSteps']));
+  }
+  if (Object.hasOwn(frame, 'forecast')) {
+    const usage = counters(forecast, ['capacity', 'allocated', 'occupied', 'peak', 'skippedBusy']);
+    const [capacity, allocated, occupied, peak] = usage;
+    if (capacity !== 3 || allocated > capacity || occupied > allocated || peak > capacity ||
+        peak < occupied || stats.inFlight !== Number(occupied > 0)) {
+      throw Error('预测槽位统计不一致');
+    }
+    headers.push('预测槽上限', '已分配槽', '在途槽', '在途峰值', '全忙跳过次数');
+    values.push(...usage);
+  }
   const channels = ['light', 'ambient', 'downsample', 'horizontal', 'vertical', 'bloom'];
   return {
-    headers: ['Tick', '订阅数', '在途任务', '怪物峰值', '弹道峰值'],
-    values: [...counters(stats, ['tick', 'subscriptions', 'inFlight']),
-      ...counters(peaks, ['monsters', 'projectiles'])],
+    headers, values,
     channels, counts: counters(passes, channels),
   };
 }

@@ -110,6 +110,8 @@ node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
 
 也可追加完整试玩产生的 `.verify/v17-playtest-report.json`。inspector 仅读取快照的公开字段，profiler 汇总测量值，benchmarks 复用固定序列并核对负载规模，visualizations 把数据写入可离线浏览的 HTML。命中和高密度弹幕各采一帧。光照计数为浏览器到采样时已观测的累计绘制次数，候选点只表示最近一次 CPU 扫掠访问过的目标，最多展示 64 个。候选为空不代表场上没有角色。工具不会把缺失的测量值写成零。
 
+帧报告由应用 diagnostics() 和渲染器采样共同生成。`tools/profiler/index.mjs` 的 profileFrame 接受原帧及带 droppedSteps 或 forecast 的帧。前者记录本局丢弃的完整模拟步，后者按 [combat 的 usage 协议](modules/combat.md) 展示三槽用量。设备重连后本局峰值可高于当前分配数。存在 forecast 时，inFlight 必须与 occupied 是否非零一致。非整数、越界、缺少子字段或未知字段都会使离线转换失败。转换只读入报告，visualizations 负责输出新 HTML，无需访问游戏实例。
+
 `tools/maps/town-routes.mjs` 的 checkTownRoutes 使用与游戏相同的地图和路标，沿每段以不大于一个像素的间距检查半径 4 的通行性。三种布局共 42 段，另有缺失出生点和途中碰撞的负例。
 
 ### 骨骼工坊与角色包

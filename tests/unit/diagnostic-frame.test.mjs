@@ -79,3 +79,25 @@ test('existing stdin CLI combines frame JSON and legacy reports and fails closed
   assert.equal(failure.stdout, '');
   assert.doesNotMatch(failure.stderr, /<script>/);
 });
+
+test('frame reports preserve optional clock drops and validate all forecast lease counters', () => {
+  const report = sample();
+  const frame = report.frame;
+  assert.doesNotMatch(renderHtml([report]), /丢弃模拟步|全忙跳过次数/);
+  frame.droppedSteps = 0;
+  assert.match(renderHtml([report]), /丢弃模拟步/);
+  frame.forecast = { capacity: 3, allocated: 0, occupied: 0, peak: 3, skippedBusy: 14 };
+  assert.match(renderHtml([report]), /全忙跳过次数/);
+  frame.forecast.allocated = frame.forecast.occupied = 2;
+  frame.inFlight = 1;
+  assert.match(renderHtml([report]), /3<\/td><td>2<\/td><td>2<\/td><td>3<\/td><td>14</);
+  for (const invalid of [
+    { capacity: 4 }, { allocated: 4 }, { occupied: 0 }, { occupied: 3 }, { peak: 1 },
+    { peak: 4 }, { skippedBusy: -1 }, { skippedBusy: undefined }, { extra: 1 },
+  ]) {
+    assert.throws(() => renderHtml([{ frame: { ...frame, forecast: { ...frame.forecast, ...invalid } } }]));
+  }
+  for (const invalid of [
+    { droppedSteps: 0.5 }, { droppedSteps: undefined }, { forecast: null }, { inFlight: 2 }, { extra: 1 },
+  ]) assert.throws(() => renderHtml([{ frame: { ...frame, ...invalid } }]));
+});

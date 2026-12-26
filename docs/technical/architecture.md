@@ -550,7 +550,7 @@ flowchart TD
 ### 数据生产和诊断边界
 
 - `data/schemas` 描述配置版本、稳定 ID 和数值范围。构建校验入口分为 `scripts/verify/data`（格式、范围、布局）、`scripts/verify/references`（缺失引用、禁止的环）、`scripts/verify/assets`（资源、图集与着色器）。以火球为例，逐项检查技能、弹道、状态、动画、音效和特效引用。CPU 字段与 WGSL 布局由 memory/layout 对照。
-- `tools/inspector` 读取实体、目标和冷却，`tools/profiler` 观察系统耗时、订阅数、池峰值、在途任务与同步字节，`tools/benchmarks` 固定输入规模和种子，`tools/visualizations` 显示区块、网格、碰撞候选和渲染通道。只使用公开诊断快照，关闭工具不得改变游戏结果。
+- `tools/inspector` 读取实体、目标和冷却，`tools/profiler` 观察系统耗时、丢弃模拟步、订阅数、池峰值、预测槽占用与全忙跳过次数、在途任务与同步字节，`tools/benchmarks` 固定输入规模和种子，`tools/visualizations` 显示区块、网格、碰撞候选和渲染通道。只使用公开诊断快照，关闭工具不得改变游戏结果。
 - `scripts/architecture` 负责源码边界，`tests/architecture/fixtures` 保存隔离工程生成器和行为验收样本。详见[执行方式与检查边界](verification.md)。
 
 ```mermaid
@@ -565,7 +565,7 @@ flowchart LR
   AssetsCheck --> Build["生产构建与 scripts/build 离线清单"]
   References --> Build
   Build --> E2E["tests/e2e 与 tests/visual"]
-  Reports["试玩与性能报告"] --> Inspect["tools/inspector、profiler、benchmarks"]
+  Reports["试玩、性能及带预测槽用量的帧报告"] --> Inspect["tools/inspector、profiler、benchmarks"]
   Inspect --> Summary["tools/visualizations"]
 ```
 
