@@ -14,4 +14,3 @@ export function paintCat(c: CanvasRenderingContext2D,x:number,y:number,t:number)
   for(const i of [1,5]) c.fillRect(i,-6,1,2);
   c.restore();
 }
-

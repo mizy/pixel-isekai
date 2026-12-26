@@ -111,7 +111,71 @@ try{
    return g.collectSave(0).pageCooldowns.ring>0;
  }));
 
- check('clean',!report.errors.length&&!report.network.length);
+ check('town hours, stall navigation and reader',await run(()=>{
+  const g=window.__pixelIsekai.game;
+  g.debugNewGame(1,true);
+  g.debugClock(22);g.debugTalk('balo');
+  if(g.mode!=='dialogue')return false;
+  g.debugPlay();g.debugClock(10);g.debugTalk('balo');
+  if(g.mode!=='shop')return false;
+  g.debugPlay();
+  for(let i=0;i<780;i++)g.update(1/60);
+  return g.buildHud().navigation&&document.querySelector('output')!==null;
+ }));
+ check('trip home and dialogue bonds',await run(()=>{
+  const g=window.__pixelIsekai.game;
+  for(const id of ['mira','luna','geln']){
+    g.debugPlay();
+    g.interact(g.interactables.find(it=>it.id==='npc_'+id));
+    if(!g.pages.has('bond_'+id+'_1'))return false;
+    g.debugPlay();
+  }
+  g.debugObject('poi_traveler_forest');
+  g.closeDialogue(true);
+  return g.pages.has('rescued');
+ }));
+ await warp(167,181);
+ await use('page_return');
+ await shot('traveler');
+ check('blade echoes, brush copies and pet ending',await run(()=>{
+  const g=window.__pixelIsekai.game;
+  g.debugPlay();
+  // Dialogue protects the player. Rejected hits must not trigger the brush.
+  if(g.player.invulnT>0){
+    const hp=g.player.hp;
+    g.damagePlayer(8,null);
+    if(g.player.hp!==hp||g.pages.canUndo())return false;
+  }
+  for(let i=0;i<190;i++)g.update(1/60);
+  g.debugGrantInk(8);
+  for(const id of ['bridge','stone','tree','lamp'])g.pages.paint(id,0,()=>g.inventory.spend({ink:1}));
+  g.pages.relics.award('blade');
+  g.pages.relics.award('brush');
+  const m=g.debugSpawnMonster('slime',40,0,100);
+  g.damageMonster(m,10,'sword');
+  const before=m.hp;
+  g.updateProjectiles(.45);
+  if(m.hp>=before)throw Error(JSON.stringify(['blade',before,m.hp,g.pages.save(),m.dead,g.activeMonsters().includes(m)]));
+  const hp=m.hp;
+  g.damagePlayer(8,m);
+  g.updateProjectiles(.45);
+  if(m.hp>=hp)throw Error(JSON.stringify(['brush',hp,m.hp,g.player.hp,g.player.invulnT]));
+  g.damageMonster(m,1000,'skill');
+  const goblin=g.debugSpawnMonster('goblin',30,0,1);
+  g.damageMonster(goblin,100,'skill');
+  return g.pages.has('seen_goblin')&&g.pages.has('seen_slime');
+ }));
+ const ink=await run(()=>window.__pixelIsekai.game.items.ink);
+ await page.keyboard.press('e');await wait(300);
+ check('undo costs one ink and preserves kills',await run(()=>{
+   const g=window.__pixelIsekai.game;
+   return g.pages.has('seen_goblin')&&g.pages.timers().undo>0&&g.player.hp===g.player.maxHp;
+ })&&await run(()=>window.__pixelIsekai.game.items.ink)===ink-1);
+ await warp(165,140);
+ await use('page_home');
+ check('tail',await run(()=>window.__pixelIsekai.game.pages.has('tail')));
+ await shot('tail');
+ check('clean',!report.errors.length&&!report.network.length&&!report.console.length);
 }finally{
  writeFileSync('.verify/living.json',JSON.stringify(report,null,2));
  await browser?.close();await s.close();
