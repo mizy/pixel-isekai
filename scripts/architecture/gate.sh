@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run against the index in both Git hooks and fresh Actions checkouts.
+# Run against the index in the commit hook or a temporary index for the outgoing revision.
 set -eu
 cd "$(git rev-parse --show-toplevel)"
 base=$(git rev-parse --verify "${1:?missing base revision}^{commit}")

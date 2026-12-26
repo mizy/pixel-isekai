@@ -13,12 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  architecture:
-    if: github.ref == 'refs/heads/main'
-    uses: ./.github/workflows/architecture.yml
-
   build:
-    needs: architecture
+    if: github.ref == 'refs/heads/main'
     timeout-minutes: 15
     env:
       BASE_PATH: /${{ github.event.repository.name }}/
@@ -34,9 +30,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build
-        run: pnpm build
-      - name: Verify built game in Chrome
-        run: node scripts/architecture/preview-test.mjs
+        run: pnpm exec vite build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

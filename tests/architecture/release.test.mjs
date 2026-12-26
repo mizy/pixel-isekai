@@ -13,13 +13,18 @@ function checkRelease(source) {
     assert.doesNotMatch(block, /continue-on-error:|always\(|\|\|\s*true/);
     return block;
   };
+  assert.doesNotMatch(jobs, /architecture|preview-test|pnpm (?:test|build)|playtest/);
+  assert.match(job('build'), /^    if: github\.ref == 'refs\/heads\/main'$/m);
+  assert.match(job('build'), /^        run: pnpm exec vite build$/m);
   assert.match(job('build'), /^      - uses: actions\/upload-pages-artifact@/m);
   assert.match(job('deploy'), /^    needs: build$/m);
 }
 
 test('Pages can only deploy the uploaded build', () => {
   checkRelease(pages);
-  for (const part of ['needs: build', 'actions/upload-pages-artifact@']) {
+  assert.throws(() => checkRelease(pages.replace('  build:', '  build:\n    needs: architecture')));
+  assert.throws(() => checkRelease(pages + '\n      - run: node scripts/architecture/preview-test.mjs'));
+  for (const part of ['needs: build', 'actions/upload-pages-artifact@', 'pnpm exec vite build', 'refs/heads/main']) {
     assert.throws(() => checkRelease(pages.replace(part, '')));
   }
   assert.throws(() => checkRelease(pages.replace('needs: build', 'needs: build\n    if: always()')));
