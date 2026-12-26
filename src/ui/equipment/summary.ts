@@ -9,6 +9,7 @@ export type EquipmentFacts = Readonly<{
   weapon: (Weapon & Readonly<{ icon: number }>) | null;
   nextWeapon: Weapon & Readonly<{ price: number }>;
   nextOwned: boolean;
+  nextSwordDamage: number;
   equipment: Readonly<{ sword: boolean; sheathed?: boolean; amulet: boolean; boots: boolean }>;
   mpRegenRate: number;
   side: string;
@@ -32,7 +33,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
           : facts.equipment.sheathed ? '武器已卸下' : '未持武器',
         icon: weapon?.icon ?? CONTROL_ICONS.attack,
         desc: weapon
-          ? `攻击 ${facts.swordDamage}→${facts.swordDamage-weapon.atkBonus+next.atkBonus}   速 ${weapon.speed}→${next.speed}   暴 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
+          ? `基础伤害 ${facts.swordDamage}→${facts.nextSwordDamage} · 攻速 ×${weapon.speed}→×${next.speed} · 暴击 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
           : facts.equipment.sheathed ? '点击重新装备' : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
         equipped: !!weapon,
       },

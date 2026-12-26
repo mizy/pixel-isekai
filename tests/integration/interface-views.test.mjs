@@ -215,7 +215,27 @@ test('装备触控按钮与换目标命中区共用位置，消息只覆盖所�
   const desktop = canvas();
   ui.drawInventoryPanel(desktop.ctx, { panel: {}, icons: {} }, view, 0);
   assert.ok(!desktop.labels().includes('关闭'));
-  assert.equal(desktop.labels().at(-1), 'D 换目标 · W/S 选行 · Enter 确认 · 格伦熔炉可锻造强化');
+  assert.equal(desktop.labels().at(-1), 'D 换目标 · W/S 选行 · Enter 确认 · 行商卖素材 · 格伦熔炉可锻造强化');
+});
+
+test('装备页按当前报价显示余额、缺口、购后结余，持有及切页不残留购买状态', () => {
+  const render = (patch) => {
+    const screen = canvas();
+    const view = { tab: 2, skillPoints: 0, skillSel: 0, stats: [], skillMsg: null, items: [], readHint: null,
+      equips: [{ slot: '武器', equipped: true, name: '学徒短剑', icon: 4, desc: '' }], ...patch };
+    ui.drawInventoryPanel(screen.ctx, { panel: {}, icons: {} }, view, 0);
+    return screen.labels();
+  };
+  const short = render({ weaponBudget: { coin: 20, purchase: { error: '缺 金币4', remainingCoins: null } } });
+  assert.ok(short.includes('金币 ×20') && short.includes('缺 金币4'));
+  assert.ok(!short.some(label => label.includes('可购')));
+  const enough = render({ touch: true, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
+  assert.ok(enough.includes('金币 ×24') && enough.includes('可购 · 余0金') && enough.includes('关闭'));
+  assert.ok(!enough.includes('缺 金币4'));
+  const held = render({ weaponBudget: { coin: 0, purchase: null } });
+  assert.ok(held.includes('金币 ×0') && !held.includes('缺 金币4') && !held.includes('可购 · 余0金'));
+  const tab0 = render({ tab: 0, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
+  assert.ok(tab0.includes('技能点 ×0') && !tab0.includes('金币 ×24') && !tab0.includes('可购 · 余0金'));
 });
 
 test('暂停保存失败显示重试，再画另一视图时无确认层或触屏提示残留', () => {

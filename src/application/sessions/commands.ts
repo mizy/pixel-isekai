@@ -187,7 +187,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateDungeonPlay(dt: number): void;
   dungeonExitPrompt(): boolean;
   startSwing(): void;
-  swordDamage(): number;
+  swordDamage(weapon?: WeaponDef | null): number;
   fireballDamage(): number;
   drinkPotion(): void;
   gainExp(amount: number): void;
