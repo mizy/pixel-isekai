@@ -113,7 +113,7 @@ test('箭头按世界距离隐藏，屏幕坐标包含边界，竖屏仅为醒�
   assert.equal(mainQuestGuide(ST.GEAR, player, null, view), null);
   assert.equal(mainQuestGuide(ST.GEAR, { ...player, x: 5 }, target, view), null);
   assert.deepEqual(mainQuestGuide(ST.GEAR, player, target, view), {
-    sx: 20, sy: 180, angle: 0, distTiles: 2, onScreen: true,
+    sx: 20, sy: 180, angle: 0, distTiles: 2, label: '米拉', onScreen: true,
   });
   for (const stage of [ST.WAKE, ST.REPORT]) {
     assert.equal(mainQuestGuide(stage, player, target, view), null);
@@ -121,5 +121,24 @@ test('箭头按世界距离隐藏，屏幕坐标包含边界，竖屏仅为醒�
     const landscape = { ...view, portrait: false };
     assert.equal(mainQuestGuide(stage, player, target, landscape).onScreen, true);
     assert.equal(mainQuestGuide(stage, player, { ...target, x: 291 }, landscape).onScreen, false);
+  }
+});
+
+test('目标名称和方向源于同一任务查询，购买或学习后切换到下一缺项', () => {
+  const viewport = { viewX: -100, viewY: -100, viewW: 480, viewH: 270, portrait: false };
+  const player = { x: 200, y: 200 };
+  for (const [progress, label] of [
+    [{}, '铁匠·格伦'],
+    [{ hasSword: true }, '杂货商·莉莉'],
+    [{ hasSword: true, hasOutfit: true }, '学徒·露娜'],
+    [{ hasSword: true, hasOutfit: true, hasFireball: true }, '米拉'],
+  ]) {
+    const { target } = query(ST.GEAR, progress);
+    const guide = mainQuestGuide(ST.GEAR, player, target, viewport);
+    assert.equal(guide.label, label);
+    assert.equal(guide.sx, target.x - viewport.viewX);
+    assert.equal(guide.angle, Math.atan2(target.y - player.y, target.x - player.x));
+    assert.equal(guide.distTiles, Math.max(1, Math.round(Math.hypot(target.x - player.x, target.y - player.y) / TILE)));
+    assert.equal(mainQuestGuide(ST.GEAR, target, target, viewport), null);
   }
 });

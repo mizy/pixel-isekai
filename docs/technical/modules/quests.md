@@ -40,7 +40,7 @@
 
 - `mainQuestTarget(locations)` 接收 `MainQuestLocations`，按装备缺口、存活魔物、据点夜潮记录或裂隙距离选择世界坐标和标签。仅在需要墨锚时调用注入的只读查询 `nearestAnchor()`。找不到目标或进入后日谈时返回 `null`。
 - `mainQuestView(progress)` 接收 `MainQuestProgress`，返回标题、分行提示和进度文案。仅查询文案时传入已占据点数即可，无需遍历魔物或查找墨锚。
-- `mainQuestGuide(stage, player, target, viewport)` 根据世界坐标与 `MainQuestViewport` 计算屏幕坐标、方向、格数及是否在屏内。无目标、距离不足 26 像素或竖屏内已有醒来或回报标记时返回 `null`。应用负责适配箭头颜色与 UI 类型。
+- `mainQuestGuide(stage, player, target, viewport)` 根据世界坐标与 `MainQuestViewport` 计算屏幕坐标、方向、格数及是否在屏内，并保留同一目标的 `label`。无目标、距离不足 26 像素或竖屏内已有醒来或回报标记时返回 `null`。应用负责适配箭头颜色与 UI 类型。
 
 守夜阶段优先指向正在受袭的据点。地牢封印要求先占两处据点，缺少守夜记录时按最早的上次夜潮时间选点，同时间保留输入顺序。行为验证见 `tests/integration/quest-guide.test.mjs`。
 

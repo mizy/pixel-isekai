@@ -205,6 +205,7 @@ export function mainQuestGuide(
     sy,
     angle: Math.atan2(dy, dx),
     distTiles: Math.max(1, Math.round(distance / TILE)),
+    label: target.label,
     onScreen,
   };
 }
