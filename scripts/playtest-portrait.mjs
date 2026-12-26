@@ -11,6 +11,15 @@ const page = await browser.newPage({
   deviceScaleFactor: 2,
   serviceWorkers: 'block',
 });
+await page.addInitScript(() => {
+  window.bootSteps = [];
+  new MutationObserver(() => {
+    const bar = document.querySelector('#progress');
+    if (!bar) return;
+    const percent = Number(bar.getAttribute('aria-valuenow'));
+    if (percent !== window.bootSteps.at(-1)) window.bootSteps.push(percent);
+  }).observe(document, { subtree: true, childList: true, attributeFilter: ['aria-valuenow'] });
+});
 const errors = [];
 page.on('console', (m) => {
   if (m.type() === 'error' && !m.text().includes('net::ERR_FAILED')) errors.push(m.text());
@@ -36,10 +45,17 @@ try {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#status');
     assert(!(await page.locator('#joystick').isVisible()));
+    await page.waitForFunction(() => Number(document.querySelector('#progress').getAttribute('aria-valuenow')) > 5);
     await page.waitForTimeout(350);
+    const value = Number(await page.locator('#progress').getAttribute('aria-valuenow'));
+    assert(value > 5 && value < 65);
+    assert(await page.locator('#meter').isVisible());
+    assert.equal(await page.locator('#percent').textContent(), value + '%');
+    assert.match(await page.locator('#status').textContent(), /场景/);
     await shot('loading');
     release();
     await page.waitForSelector('#retry:visible', { timeout: 5000 });
+    assert(await page.locator('#meter').isHidden());
     assert(errors.every((error) => error.includes('panel.png')));
     errors.length = 0;
     await page.unroute('**/ui/panel.png');
@@ -47,6 +63,12 @@ try {
   } else await page.goto(url, { waitUntil: 'commit' });
   await mode('title');
   console.log('menu ready ms', await page.evaluate(() => performance.now()));
+  const steps = await page.evaluate(() => window.bootSteps);
+  assert.equal(steps[0], 0);
+  assert.equal(steps.at(-1), 100);
+  assert(steps.some((value) => value > 65 && value < 90));
+  assert.deepEqual(steps, [...steps].sort((a, b) => a - b));
+  assert(await page.locator('#meter').isHidden());
   await shot('title');
   if (await page.evaluate(() => document.fullscreenEnabled)) {
     await tap('全屏');
@@ -73,12 +95,25 @@ try {
     () => window.__pixelIsekai.game.prologue.visited.note && window.__pixelIsekai.game.prologue.dlg !== null,
   );
   await page.waitForTimeout(200);
+  await page.waitForSelector('#journal:visible');
   await shot('speech');
   await tap('跳过序章');
   await page.waitForTimeout(650);
   await tap('互动 / 继续');
   await mode('play');
   await page.waitForTimeout(3000);
+  await page.evaluate(() => window.__pixelIsekai.game.debugWarp(161, 156.3));
+  await page.waitForTimeout(350);
+  await page.keyboard.press('e');
+  await mode('dialogue');
+  await page.waitForTimeout(900);
+  await shot('town-dialogue');
+  assert(await page.locator('#journal').isHidden(), 'duplicate portrait speech');
+  for (let i = 0; i < 16 && await page.locator('body[data-game-mode="dialogue"]').count(); i++) {
+    await tap('继续');
+    await page.waitForTimeout(150);
+  }
+  await mode('play');
   for (const [width, height] of [
     [390, 844],
     [320, 568],

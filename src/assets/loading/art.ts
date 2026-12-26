@@ -230,11 +230,15 @@ async function loadEnvAssets(
   return { title, buildings, houses, stalls, props, lamp, portal, hdScale: manifest.hdScale ?? 3 };
 }
 
+type AssetProgress = (stage: 'art' | 'clips', done: number, total: number) => void;
+
 export function createAssetLibrary(idleBudget = 0) {
   const cache = createImageCache(readImage, idleBudget);
-  function acquire(rigSources: readonly ActorRigSource[] = []) {
+  function acquire(rigSources: readonly ActorRigSource[] = [], report?: AssetProgress) {
     const images = createImageBatch(cache);
-    const ready = loadBundle(images, structuredClone(rigSources))
+    const ready = loadBundle(images, structuredClone(rigSources), (stage, done, total) => {
+      if (!images.signal.aborted) report?.(stage, done, total);
+    })
       .then((assets) => {
         if (images.signal.aborted) throw new DOMException('Assets released', 'AbortError');
         return assets;
@@ -260,9 +264,17 @@ export async function loadAssets(rigSources: readonly ActorRigSource[] = []): Pr
 async function loadBundle(
   images: ReturnType<typeof createImageBatch>,
   rigSources: readonly ActorRigSource[],
+  report: AssetProgress,
 ): Promise<Assets> {
   const { loadImage, loadFirst, loadOptional } = images;
   const base = `${import.meta.env.BASE_URL}assets/`;
+  function track<T extends readonly Promise<unknown>[]>(tasks: T) {
+    let done = 0;
+    for (const task of tasks) {
+      void task.then(() => report('art', ++done, tasks.length), () => {});
+    }
+    return Promise.all(tasks);
+  }
   const [
     panel,
     icons,
@@ -286,7 +298,7 @@ async function loadBundle(
     castBack,
     residents,
     ...hdImgs
-  ] = await Promise.all([
+  ] = await track([
     loadImage(`${base}ui/panel.png`),
     loadImage(`${base}ui/icons.png`),
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
@@ -319,13 +331,18 @@ async function loadBundle(
         }),
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
-  ]);
+  ] as const);
   const sprites = { slime, goblin, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
   for (const { cell, skin } of residents) skins[cell] = skin;
   const imageForActor = (path: string) => loadOptional(base + path);
-  const clips = people && hero && skill ? await loadActorClips(actorClips, imageForActor) : undefined;
+  let loaded = 0;
+  const clips = people && hero && skill ? await loadActorClips(actorClips, async (path) => {
+    const image = await imageForActor(path);
+    report('clips', ++loaded, actorClips.length);
+    return image;
+  }) : undefined;
   const rigs =
     clips && rigSources.length ? await loadActorRigs(rigSources, skins, imageForActor, clips) : undefined;
   const portraitsHd: Record<string, HTMLImageElement> = {};

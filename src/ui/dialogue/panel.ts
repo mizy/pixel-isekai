@@ -12,7 +12,8 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   const x = 8;
   const y = 174;
   const w = 464;
-  const h = 90;
+  const tall = touch && ctx.canvas?.height > ctx.canvas?.width * 1.35;
+  const h = tall ? 140 : 90;
   drawPanel(ctx, a.panel, x, y, w, h);
   // 角色走统一图集，场景头像仍取原独立资源。
   const ax = x + 8;
@@ -48,18 +49,18 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   drawPanel(ctx, a.panel, x + 100, y - 10, nw, 24);
   drawText(ctx, line.speaker, x + 100 + nw / 2, y - 4, 12, COLOR.gold, 'center', 700);
 
-  // 正文：12px 优先；超过 4 行时降到 11px，保证 5 行内完整显示、长句自动换行
+  // 竖屏对白加大字号，长句按面板高度折行。
   const textX = x + 100;
   const maxW = w - 100 - 16;
-  let fs = 12;
-  let lh = 16;
+  let fs = tall ? 18 : 12;
+  let lh = tall ? 23 : 16;
   let wrapped = wrapText(ctx, line.text, maxW, fs, 600);
-  if (wrapped.length > 4) {
+  if (wrapped.length > (tall ? 5 : 4)) {
     fs = 11;
     lh = 14;
     wrapped = wrapText(ctx, line.text, maxW, fs, 600);
   }
-  const maxLines = fs === 12 ? 4 : 5;
+  const maxLines = Math.floor((h - 15) / lh);
   const shownLines = wrapped.slice(0, maxLines);
   const visible = line.text.slice(0, Math.floor(dlg.charT * 36));
   let ly = y + 20;

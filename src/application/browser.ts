@@ -26,6 +26,16 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   // ctx.setTransform(scale,…) 后所有玩法/UI 仍用 480×270 逻辑坐标绘制，文字在最终物理像素上原生栅格化。
 
   const status = document.getElementById('status')!;
+  const meter = document.getElementById('meter')!;
+  const bar = document.getElementById('progress')!;
+  const percent = document.getElementById('percent')!;
+  const slow = document.getElementById('slow')!;
+  function progress(value: number, label: string) {
+    bar.setAttribute('aria-valuenow', String(value));
+    percent.textContent = value + '%';
+    (bar.firstElementChild as HTMLElement).style.width = value + '%';
+    if (status.textContent !== label) status.textContent = label;
+  }
   const retry = document.getElementById('retry')!;
   const menu = document.getElementById('menu')!;
   const actions = document.getElementById('actions')!;
@@ -163,6 +173,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     runtime.pause(true);
     game?.audio.setHidden(true);
     teardownGpuHost();
+    meter.hidden = slow.hidden = true;
     status.hidden = false;
     menu.replaceChildren();
     actions.replaceChildren();
@@ -241,7 +252,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         renderGameFrame(current);
         if (!gpuReady || gpuHost !== host) return;
         delete document.body.dataset.rendererFailure;
-        status.hidden = retry.hidden = true;
+        progress(100, '准备就绪');
+        meter.hidden = slow.hidden = status.hidden = retry.hidden = true;
         menu.hidden = false;
         input.cancel();
         runtime.pause(document.hidden);
@@ -342,7 +354,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   }
 
   function updateJournal(current: Game): void {
-    const line = current.mode === 'dialogue' ? current.dialogue : current.prologue?.dlg;
+    // 城镇与地牢由画布绘制对白，只有竖屏序章交给手机界面。
+    const line = current.mode === 'prologue' ? current.prologue?.dlg : null;
     const speech = line?.lines[line.index];
     let heading = '';
     let detail = '';
@@ -377,7 +390,11 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const unlockAudio = () => game?.unlockAudio();
   const simulate = playerStep(input, (dt) => game?.update(dt));
 
-  const bundle = createAssetLibrary().acquire(options.actorRigs ?? townRigs);
+  progress(5, '正在加载场景和人物…');
+  const bundle = createAssetLibrary().acquire(options.actorRigs ?? townRigs, (stage, done, total) => {
+    if (stage === 'art') progress(5 + Math.floor(60 * done / total), '正在加载场景和人物…');
+    else progress(65 + Math.floor(23 * done / total), '正在加载角色动作…');
+  });
   let closed = false;
   let started = false;
   let fixtureEnabled: ReturnType<typeof localPreview>;
@@ -438,11 +455,11 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     requestAnimationFrame(frame);
   }
 
-  status.textContent = '正在绘制晨星镇…';
 
   bundle.ready
     .then((assets) => {
       if (closed) return;
+      progress(90, '正在绘制晨星镇…');
       loadedAssets = assets;
       const fixture = localPreview();
       const suppressImpacts = new URLSearchParams(window.location.search).get('impacts') === 'off';
@@ -454,7 +471,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       fixtureEnabled = fixture;
       runtime.pause(true);
       fitCanvas();
-      status.textContent = '正在启动 WebGPU…';
+      progress(95, '正在启动 WebGPU…');
       startGpuHost(game);
     })
     .catch((err: unknown) => {
@@ -462,6 +479,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       unbind();
       teardownGpuHost();
       close();
+      meter.hidden = slow.hidden = true;
       console.error(err);
       status.textContent = '素材加载失败，请检查网络后重试';
       retry.hidden = false;

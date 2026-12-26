@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#05060d" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <meta name="description" content="《像素尽头》（Pixel's End）v1.13.0 守住这一页 · 探索月影池塘、锻造与强化武器、守住墨锚，选择渡口的命运" />
+    <meta name="description" content="《像素尽头》（Pixel's End）v1.13.1 守住这一页 · 探索月影池塘、锻造与强化武器、守住墨锚，选择渡口的命运" />
     <title>像素尽头 · Pixel's End</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1c33'/%3E%3Crect x='7' y='2' width='2' height='9' fill='%23f0c75a'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%237fe7ff'/%3E%3Crect x='7' y='11' width='2' height='3' fill='%23b8862f'/%3E%3C/svg%3E" />
     <style>
@@ -20,10 +20,14 @@
       #cover small{display:block;margin-top:10px;letter-spacing:.4em;color:#bcf6ff;text-shadow:0 2px #071022;font-weight:700}
       #launch{position:absolute;bottom:max(10dvh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(74vw,320px)}
       #status{font-size:14px;letter-spacing:.1em;text-shadow:0 1px 4px #000}
-      #status:before{content:"";display:block;height:4px;margin:0 0 16px;background:linear-gradient(90deg,#263455 25%,#93f3ff,#ffdf8b,#263455 75%) 0/300% 100%;animation:glide 1.6s linear infinite alternate}
-      @keyframes glide{to{background-position:100%}}
+      #meter{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+      #meter[hidden]{display:none}
+      #percent{min-width:4ch;text-align:right;color:#ffdf8b;font:bold 17px monospace;text-shadow:0 2px #070d20}
+      #progress{flex:1;height:12px;padding:2px;border:1px solid #92cde5;background:#0b1228;box-shadow:0 2px 0 #040817;box-sizing:border-box}
+      #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc6d9,#a1f6fa 85%,#ffdf8b)}
+      #slow{margin-top:6px;font-size:13px;color:#bcf6ff}
       #retry{margin:14px auto 0;padding:10px 25px;color:#ffdf8b;background:#141c35;border:1px solid}
-      @media(prefers-reduced-motion:reduce){#status:before{animation:none;background:#93f3ff}}
+
     </style>
   </head>
   <body>
@@ -34,7 +38,12 @@
     <section id="cover">
       <h1>像素尽头</h1><small>PIXEL’S END</small>
       <div id="launch">
+        <div id="meter">
+          <div id="progress" role="progressbar" aria-label="启动进度" aria-valuenow="0"><i></i></div>
+          <span id="percent">0%</span>
+        </div>
         <div id="status" role="status">正在打开画册…</div>
+        <div id="slow" hidden>加载较慢，可继续等待或重试</div>
         <button id="retry" hidden>重新加载</button>
         <nav id="menu"></nav>
       </div>
@@ -45,7 +54,7 @@
       retry.onclick = () => location.reload()
       setTimeout(() => {
         if (!document.body.dataset.ready && retry.hidden) {
-          document.getElementById('status').textContent = '仍在加载，可继续等待或重试'
+          document.getElementById('slow').hidden = false
           retry.hidden = false
         }
       }, 10000)
@@ -53,6 +62,7 @@
     <script type="module">
       import('/src/main.ts').catch(error => {
         console.error(error)
+        document.getElementById('meter').hidden = document.getElementById('slow').hidden = true
         document.getElementById('status').textContent = '游戏启动失败，请重试'
         document.getElementById('retry').hidden = false
       })

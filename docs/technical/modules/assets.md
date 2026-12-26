@@ -12,6 +12,8 @@
 | 副作用与清理 | 异步加载、按预算淘汰，迟到结果释放 |
 | 验收场景 | 单个角色销毁不能释放共享图集 |
 
+资源租约 `acquire(rigSources, report?)` 可通过 `report(stage, done, total)` 接收本次加载进度。art 按并行素材任务计数，clips 按角色动作图集计数。释放租约后停止通知，最终结果由 ready 返回。
+
 ## 内部目录
 
 `atlases/`、`cache/`、`loading/`、`textures/`。仅供本领域内部组织实现。
