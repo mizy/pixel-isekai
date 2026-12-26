@@ -89,7 +89,19 @@ function split(source, { dress, waist }, rear) {
 
 const residents = [
   { cell: 2, actorId: 'mira', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 9, cuff: 11, shoe: 79 },
+  { cell: 3, actorId: 'roland', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 9, cuff: 11, shoe: 79 },
+  { cell: 4, actorId: 'geln', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 11, cuff: 14, shoe: 79 },
+  { cell: 5, actorId: 'luna', dress: true, waist: 68, elbow: 66, knee: 82, shoulder: 9, cuff: 12, shoe: 91 },
   { cell: 6, actorId: 'rosa', dress: true, waist: 68, elbow: 66, knee: 82, shoulder: 9, cuff: 12, shoe: 91 },
+  { cell: 7, actorId: 'aila', dress: true, waist: 68, elbow: 66, knee: 82, shoulder: 9, cuff: 12, shoe: 91 },
+  { cell: 8, actorId: 'balo', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 11, cuff: 14, shoe: 79 },
+  { cell: 9, actorId: 'lily', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 9, cuff: 11, shoe: 79 },
+  { cell: 10, actorId: 'vera', dress: true, waist: 68, elbow: 66, knee: 82, shoulder: 9, cuff: 12, shoe: 91 },
+  { cell: 11, actorId: 'ranger', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 9, cuff: 11, shoe: 79 },
+  { cell: 12, actorId: 'tom', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 9, cuff: 11, shoe: 79 },
+  { cell: 13, actorId: 'pip', dress: true, waist: 68, elbow: 66, knee: 82, shoulder: 9, cuff: 12, shoe: 91 },
+  { cell: 14, actorId: 'nico', dress: true, waist: 68, elbow: 66, knee: 82, shoulder: 9, cuff: 12, shoe: 91 },
+  { cell: 15, actorId: 'bain', dress: false, waist: 67, elbow: 65, knee: 81, shoulder: 9, cuff: 11, shoe: 79 },
 ];
 
 export const residentCells = Object.freeze(residents.map(({ cell }) => cell));
@@ -103,6 +115,19 @@ export function description(cell) {
 export function residentLayers(cell, sheets) {
   const rig = description(cell);
   const front = crop(sheets.front, cell), back = crop(sheets.back, cell);
+  // The purple key removed dark folds under the witch hat. Complete the
+  // backing on this working copy, preserving every painted head pixel.
+  if (rig.actorId === 'luna') {
+    for (let y = 41; y <= 73; y++) {
+      const radius = y < 54 ? 10 : y < 62 ? 11 : 14;
+      for (let x = center - radius; x < center + radius; x++) {
+        const i = (y * 96 + x) * 4;
+        if (back.data[i + 3] > (y < 54 ? 0 : 100)) continue;
+        const fold = Math.abs(x - center) % 4;
+        back.data.set([40 + fold * 6, 23 + fold * 4, 66 + fold * 9, 255], i);
+      }
+    }
+  }
   const down = split(front, rig, false), up = split(back, rig, true);
   const right = { ...down, head: profile(front, back), legs: [down.legs[1], down.legs[1]] };
   return { down, right, up };
@@ -187,8 +212,13 @@ function body(parts, rig, side, put) {
       boot: put(leg, hip, knee, knee - 2, 95, shade),
     };
   }
+  // Some rear veils leave the neck translucent. Move the hinge up to the
+  // nearest solid centre pixel without changing the artwork or its rest pose.
+  let neck = 53;
+  while (neck >= 34 && parts.head.data[(neck * 96 + center) * 4 + 3] <= 100) neck--;
+  if (neck < 34) throw Error('No solid head anchor for ' + rig.actorId);
   return {
-    head: put(parts.head, 48, 53, 0, 54),
+    head: put(parts.head, center, neck, 0, 54),
     torso: put(torso, 48, waist, 51, waist + 2),
     scarf: put(collar, 48, 55, 54, 58),
     coat: put(coat, 48, waist, waist - 2, 96),

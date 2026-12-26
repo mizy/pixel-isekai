@@ -10,7 +10,7 @@ function fixture() {
       buffers: { created: 10 + i, destroyed: 3 + i, live: 7, peak: 9 },
       textures: { created: 7, destroyed: 2, live: 5, peak: 6 },
     })),
-    fallback: { reason: 'destroyed', renderer: 'canvas', canvases: 1, mode: 'play', scene: 'world', moved: true },
+    recovery: { reason: 'destroyed', renderer: 'webgpu', canvases: 2, mode: 'play', scene: 'world', moved: true },
   };
 }
 
@@ -68,11 +68,11 @@ test('rejects missing scene activity, duplicate hits and unusable timings', () =
 });
 
 test('requires real WebGPU first, clean browser and a responsive single Canvas after loss', () => {
-  for (const patch of [{ reason: 'unknown' }, { renderer: 'webgpu' }, { canvases: 2 },
+  for (const patch of [{ reason: 'unknown' }, { renderer: 'canvas' }, { canvases: 1 },
     { mode: 'title' }, { scene: 'dungeon' }, { moved: false }]) {
     const data = fixture();
-    Object.assign(data.fallback, patch);
-    assert.deepEqual(assess(data, 3).failures, ['fallback']);
+    Object.assign(data.recovery, patch);
+    assert.deepEqual(assess(data, 3).failures, ['recovery']);
   }
   const data = fixture();
   data.backend = 'canvas';

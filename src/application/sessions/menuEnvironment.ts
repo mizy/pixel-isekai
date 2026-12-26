@@ -1,14 +1,20 @@
 import { H, W, WORLD } from '../../data';
 import type { PlayState } from './state';
 
-export function createCamera(session: Pick<PlayState, 'player' | 'cam'>) {
+// Keep the order of overlapping effects and reuse the same session list.
+function compact<T>(list: T[], keep: (value: T) => boolean) {
+  let end = 0;
+  for (let i = 0; i < list.length; i++) if (keep(list[i])) list[end++] = list[i];
+  list.length = end;
+}
+
+export function createCamera(session: Pick<PlayState, 'player' | 'camera'>) {
   function camToPlayer(instant = false): void {
     const p = session.player;
     const tx = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
     const ty = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
     if (instant) {
-      session.cam.x = tx;
-      session.cam.y = ty;
+      session.camera.move(tx, ty);
     }
   }
 
@@ -47,11 +53,11 @@ export function createMenuEnvironment(
     }
     if (freezesWorld(session.mode)) return;
     if (session.reviveFxT > 0) session.reviveFxT = Math.max(0, session.reviveFxT - dt);
-    session.toasts = session.toasts.filter((t) => {
+    compact(session.toasts, (t) => {
       t.t -= dt;
       return t.t > 0;
     });
-    session.floaters = session.floaters.filter((f) => {
+    compact(session.floaters, (f) => {
       f.life -= dt;
       f.y -= 12 * dt;
       return f.life > 0;
@@ -62,16 +68,13 @@ export function createMenuEnvironment(
 }
 
 export function createWorldAmbient(
-  session: Pick<PlayState, 'particles' | 'arcFx' | 'shakeT' | 'shakeMag' | 'fadeIn' | 'glitchT'>,
+  session: Pick<PlayState, 'particles' | 'arcFx' | 'camera' | 'fadeIn' | 'glitchT'>,
 ) {
   function updateWorldAmbient(dt: number): void {
     session.particles.advance(dt);
     for (const a of session.arcFx) a.t -= dt;
-    session.arcFx = session.arcFx.filter((a) => a.t > 0);
-    if (session.shakeT > 0) {
-      session.shakeT = Math.max(0, session.shakeT - dt);
-      if (session.shakeT <= 0) session.shakeMag = 0;
-    }
+    compact(session.arcFx, (a) => a.t > 0);
+    session.camera.advance(dt);
     if (session.fadeIn > 0) session.fadeIn = Math.max(0, session.fadeIn - dt * 1.8);
     if (session.glitchT > 0) session.glitchT = Math.max(0, session.glitchT - dt * 1.1);
   }

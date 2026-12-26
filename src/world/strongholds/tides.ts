@@ -44,6 +44,7 @@ export function createNightTide() {
     ids: readonly StrongholdId[],
     anchors: Readonly<Record<StrongholdId, Anchor>>,
     pondFirst: boolean,
+    canSpawn: (count: number) => boolean = () => true,
   ) {
     if (state.active || !ids.length) return null;
     const ordered = [...ids].sort((a, b) => {
@@ -53,6 +54,7 @@ export function createNightTide() {
     });
     const id = pondFirst && ordered.includes('pond') ? 'pond' : ordered[0]!;
     const count = anchors[id].anchorLevel >= 2 ? 2 : 3;
+    if (!canSpawn(count)) return null;
     state = Object.freeze({
       active: true,
       strongholdId: id,

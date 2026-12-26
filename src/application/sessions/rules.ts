@@ -86,7 +86,6 @@ export const MAX_STAGE = 10;
 
 export const RECAPTURE_STAGE = ST.ANCHORS;
 
-export const NEXT_CANVAS_LINE = 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED';
 
 // 技能索引（v1.6：基础斩击 + 6 个主动技能 + 2 个被动）
 export type SkillKey = import('../../progression').SkillRankKey;
@@ -137,37 +136,6 @@ export interface SlashArcFx {
   maxT: number;
   kind: 'arc' | 'ring' | 'burst' | 'hit';
   reverse: boolean;
-}
-
-export interface PendingSkill {
-  id: ActiveSkillId;
-  t: number;
-  windup: number;
-  recover: number;
-  target: Monster | null;
-}
-
-export interface JumpState {
-  t: number;
-  total: number;
-  sx: number;
-  sy: number;
-  tx: number;
-  ty: number;
-  dmg: number;
-  radius: number;
-  color: string;
-  accent: string;
-}
-
-export type DashState = ActiveDash;
-interface ActiveDash {
-  t: number;
-  vx: number;
-  vy: number;
-  dmg: number;
-  color: string;
-  hit: Set<Monster>;
 }
 
 export interface Landmark {

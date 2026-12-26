@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import {
   COLOR,
   POI_BY_ID,
@@ -15,39 +16,17 @@ import {
   regionNameAt,
 } from '../../world';
 import { REGION_NAMES, clockText } from './rules';
-import type { PlayState } from './state';
+
+export const explorationPort = sessionPort(
+  ['hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
+    'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
+    'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
+    'discoverPoi', 'resolvePoi'],
+  ['bannerT', 'bannerTitle', 'bannerSub', 'exploreT'],
+);
 
 export function createExploration(
-  session: Pick<
-    PlayState,
-    | 'hours'
-    | 'inDungeon'
-    | 'player'
-    | 'vitals'
-    | 'exploredRows'
-    | 'poiFound'
-    | 'poiState'
-    | 'foundPoiCount'
-    | 'addToast'
-    | 'addFloater'
-    | 'burst'
-    | 'audio'
-    | 'exploreT'
-    | 'markExplored'
-    | 'regionName'
-    | 'seenRegions'
-    | 'bannerT'
-    | 'bannerTitle'
-    | 'bannerSub'
-    | 'saveNow'
-    | 'discoverPoi'
-    | 'say'
-    | 'heroPortrait'
-    | 'absTime'
-    | 'resolvePoi'
-    | 'grantReward'
-    | 'strongholds'
-  >,
+  session: ReturnType<typeof explorationPort>,
 ) {
   // ---------- 视图数据 ----------
   function clockLabel(): string {

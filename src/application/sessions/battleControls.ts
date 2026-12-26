@@ -1,3 +1,5 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
 import {
   distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
@@ -22,59 +24,21 @@ import {
 } from './rules';
 import type { PlayState } from './state';
 
+export const battleControlsPort = sessionPort(
+  ['lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+    'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
+    'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
+    'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
+    'audio', 'monsters', 'addToast', 'pressed', 'vitals', 'skillCooldown',
+    'activeSkillUnlocked', 'weaponDef', 'cooldowns', 'monsterCenterY', 'pressAttack',
+    'tryActiveSkill', 'addFloater', 'faceLock', 'castFireball', 'executeRewrite',
+    'startJumpSlash', 'executeStarlight', 'startGust', 'executeCrescent', 'rewriteBarrierDur',
+    'rewriteStunDur', 'spawnSlashArc'],
+  [],
+);
+
 export function createBattleControls(
-  session: Pick<
-    PlayState,
-    | 'inDungeon'
-    | 'dungeon'
-    | 'monsters'
-    | 'entities'
-    | 'world'
-    | 'skills'
-    | 'hitstopT'
-    | 'shakeMag'
-    | 'shakeT'
-    | 'time'
-    | 'arcFx'
-    | 'player'
-    | 'motion'
-    | 'vitals'
-    | 'cooldowns'
-    | 'activeMonsters'
-    | 'lockTarget'
-    | 'monsterCenterY'
-    | 'lockT'
-    | 'audio'
-    | 'pressed'
-    | 'pressAttack'
-    | 'tryActiveSkill'
-    | 'skillSlots'
-    | 'equipment'
-    | 'weaponDef'
-    | 'jBuffered'
-    | 'addFloater'
-    | 'addToast'
-    | 'pendingSkill'
-    | 'jump'
-    | 'dash'
-    | 'startSwing'
-    | 'activeSkillUnlocked'
-    | 'skillCooldown'
-    | 'faceLock'
-    | 'castFireball'
-    | 'executeRewrite'
-    | 'startJumpSlash'
-    | 'executeStarlight'
-    | 'startGust'
-    | 'executeCrescent'
-    | 'rewriteBarrierDur'
-    | 'rewriteStunDur'
-    | 'projectiles'
-    | 'particles'
-    | 'lowDetail'
-    | 'spawnSlashArc'
-    | 'story'
-  >,
+  session: ReturnType<typeof battleControlsPort>,
 ) {
   // ---------- 探索 / 战斗 ----------
   function activeMonsters(): Monster[] {
@@ -107,21 +71,15 @@ export function createBattleControls(
   // ---------- v1.6 战斗：自动锁定 / 3 段连击 / 3 技能槽 / 打击反馈 ----------
 
   function addHitstop(sec: number, stagger = 0): void {
-    session.hitstopT = Math.max(session.hitstopT, Math.min(0.05, (sec + stagger) * 0.48));
+    session.actions.stop(sec, stagger);
   }
 
   function addShake(mag: number, sec: number): void {
-    session.shakeMag = Math.max(session.shakeMag, mag);
-    session.shakeT = Math.max(session.shakeT, sec);
+    session.camera.shake(mag, sec);
   }
 
   function shakeOffset(): { x: number; y: number } {
-    if (session.shakeT <= 0 || session.shakeMag <= 0) return { x: 0, y: 0 };
-    const k = Math.min(1, session.shakeT * 12);
-    return {
-      x: Math.round(Math.sin(session.time * 91) * session.shakeMag * k),
-      y: Math.round(Math.cos(session.time * 73) * session.shakeMag * 0.7 * k),
-    };
+    return session.camera.offset(session.time);
   }
 
   function spawnSlashArc(
@@ -154,9 +112,8 @@ export function createBattleControls(
       p, DIR_VEC[p.dir], session.activeMonsters(), lockView, session.lockTarget, session.lockT, dt,
       { range: LOCK_RANGE, cancel: LOCK_CANCEL_RANGE, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
     );
-    session.lockTarget = lock.target;
-    session.lockT = lock.remaining;
-    if (lock.acquired) session.audio.play('lock');
+    session.actions.lock(lock.target, lock.remaining);
+    if (lock.acquired) present(() => session.audio.play('lock'));
   }
 
   function direction() {
@@ -185,20 +142,20 @@ export function createBattleControls(
   function pressAttack(): void {
     const p = session.player;
     if (!session.equipment.sword || !session.weaponDef()) {
-      session.jBuffered = false;
-      session.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a');
-      session.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold);
-      session.audio.play('menu');
+      session.actions.buffer(false);
+      present(() => session.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a'));
+      present(() => session.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold));
+      present(() => session.audio.play('menu'));
       return;
     }
     if (p.attackT > 0 || session.pendingSkill || session.jump || session.dash || p.recoverT > 0) {
       // 连段/收招窗口内先缓冲，命中后立即接下一段（取消后摇）
-      session.jBuffered = true;
+      session.actions.buffer(true);
       return;
     }
     if (p.attackCd > 0) {
-      if (p.attackCd <= 0.18) session.jBuffered = true;
-      else session.addFloater(p.x, p.y - 36, '挥剑冷却中', '#c9d2e8');
+      if (p.attackCd <= 0.18) session.actions.buffer(true);
+      else present(() => session.addFloater(p.x, p.y - 36, '挥剑冷却中', '#c9d2e8'));
       return;
     }
     session.startSwing();
@@ -212,53 +169,62 @@ export function createBattleControls(
     if (!def) return;
     if (!session.activeSkillUnlocked(id)) {
       if (id === 'fire') {
-        session.addFloater(p.x, p.y - 38, '不会魔法', '#c9b8ff');
-        session.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff');
+        present(() => session.addFloater(p.x, p.y - 38, '不会魔法', '#c9b8ff'));
+        present(() => session.addToast('还没学过魔法——去星辉魔法塔找露娜。', '#c9b8ff'));
       } else if (id === 'rewrite') {
-        session.addFloater(p.x, p.y - 38, '尚未领悟像素改写（找艾拉）', '#c9b8ff');
-        session.addToast('像素改写：在西北遗迹拜访艾拉后解锁', '#c9b8ff');
+        present(() => session.addFloater(p.x, p.y - 38, '尚未领悟像素改写（找艾拉）', '#c9b8ff'));
+        present(() => session.addToast('像素改写：在西北遗迹拜访艾拉后解锁', '#c9b8ff'));
       } else {
-        session.addFloater(p.x, p.y - 38, `${def.name}未解锁`, '#ffd98a');
-        session.addToast(`${def.name}：${def.unlockHint}`, COLOR.gold);
+        present(() => session.addFloater(p.x, p.y - 38, `${def.name}未解锁`, '#ffd98a'));
+        present(() => session.addToast(`${def.name}：${def.unlockHint}`, COLOR.gold));
       }
-      session.audio.play('menu');
+      present(() => session.audio.play('menu'));
       return;
     }
     if (session.pendingSkill || session.jump || session.dash) {
-      session.addFloater(p.x, p.y - 36, '动作中', '#c9d2e8');
+      present(() => session.addFloater(p.x, p.y - 36, '动作中', '#c9d2e8'));
       return;
     }
     if (p.recoverT > 0) {
-      session.addFloater(p.x, p.y - 36, '收招中', '#c9d2e8');
+      present(() => session.addFloater(p.x, p.y - 36, '收招中', '#c9d2e8'));
       return;
     }
     const cd = p.skillCd[id] ?? 0;
     if (cd > 0) {
-      session.addFloater(p.x, p.y - 36, `${def.name}冷却 ${cd.toFixed(1)}s`, def.color);
-      session.audio.play('menu');
+      present(() => session.addFloater(p.x, p.y - 36, `${def.name}冷却 ${cd.toFixed(1)}s`, def.color));
+      present(() => session.audio.play('menu'));
       return;
     }
     if (p.mp < def.mp) {
-      session.addFloater(p.x, p.y - 36, '魔力不足', '#8fb6ff');
-      session.audio.play('menu');
+      present(() => session.addFloater(p.x, p.y - 36, '魔力不足', '#8fb6ff'));
+      present(() => session.audio.play('menu'));
       return;
     }
-    // 普攻取消接技能：清掉挥砍/后摇，立即进入技能前摇
-    if (p.attackT > 0) {
-      session.motion.interrupt();
-      session.jBuffered = false;
-    }
-    if (!session.vitals.spendMana(def.mp)) return;
-    const cdDur = session.skillCooldown(id);
-    session.cooldowns.start(id, cdDur);
-    session.faceLock();
-    session.pendingSkill = {
+    const pending = {
       id,
       t: def.windup,
       windup: def.windup,
       recover: def.recover,
       target: session.lockTarget,
     };
+    const cast = session.casting.begin(pending);
+    if (!cast) return;
+    if (id === 'fire' && !session.entities.reserveFire(() => session.pendingSkill === cast)) {
+      session.casting.cancel(cast);
+      return;
+    }
+    if (!session.vitals.spendMana(def.mp)) {
+      session.casting.cancel();
+      return;
+    }
+    // 普攻取消接技能：清掉挥砍/后摇，立即进入技能前摇
+    if (p.attackT > 0) {
+      session.motion.interrupt();
+      session.actions.buffer(false);
+    }
+    const cdDur = session.skillCooldown(id);
+    session.cooldowns.start(id, cdDur);
+    session.faceLock();
     if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);
     void slot;
   }
@@ -299,24 +265,24 @@ export function createBattleControls(
       stunned++;
     }
     let cleared = 0;
-    session.projectiles = session.projectiles.filter((pr) => {
+    session.flight.retain((pr) => {
       if (rewriteClears(p, pr, pr.owner === 'enemy')) {
-        session.particles.cancelTrail(pr);
+        present(() => session.particles.cancelTrail(pr));
         cleared++;
         return false;
       }
       return true;
     });
-    spawnRewriteRing(session.particles, p, session.lowDetail);
-    session.spawnSlashArc(p.x, p.y - 10, 0, 30, Math.PI * 2, '#c9b8ff', '#7fe7ff', 0.32, 'ring');
-    session.addFloater(p.x, p.y - 44, '像素改写！', '#e0d4ff');
-    session.addToast(
+    session.story.tryRewrite();
+    present(() => spawnRewriteRing(session.particles, p, session.lowDetail));
+    present(() => session.spawnSlashArc(p.x, p.y - 10, 0, 30, Math.PI * 2, '#c9b8ff', '#7fe7ff', 0.32, 'ring'));
+    present(() => session.addFloater(p.x, p.y - 44, '像素改写！', '#e0d4ff'));
+    present(() => session.addToast(
       `像素改写：屏障就绪${stunned > 0 ? ` · 定身 ${stunned} 个目标` : ''}${cleared > 0 ? ` · 清除 ${cleared} 发弹道` : ''}`,
       '#c9b8ff',
-    );
-    session.story.tryRewrite();
-    session.audio.play('scroll');
-    session.audio.play('fireball');
+    ));
+    present(() => session.audio.play('scroll'));
+    present(() => session.audio.play('fireball'));
   }
   return {
     activeMonsters,

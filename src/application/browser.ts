@@ -1,9 +1,10 @@
+import { worldSceneFor } from './sessions/presentation';
 import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
 import { exposePreview, localPreview } from './preview';
-import { paintGpuOverlay } from './sessions/battlePainting';
+import { paintGpuOverlay } from '../scenes';
 import { createFireflyKernel, createSparkKernel } from '../effects';
-import { createAssetLibrary, type Assets, type ActorRigSource } from '../assets';
+import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
 import { H, W } from '../data';
 import type { FireHitListener, FireHitSource } from '../graphics';
 import {
@@ -20,7 +21,7 @@ import { buildWorldSceneInput as buildGpuScene } from '../scenes';
 import { createSession } from './sessions/session';
 
 export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSource[] }> = {}) {
-  // 《像素尽头》（Pixel's End）入口 — WebGPU 主场景和 Canvas 兼容显示，逻辑分辨率 480×270
+  // 《像素尽头》（Pixel's End）入口 — WebGPU 唯一显示后端，逻辑分辨率 480×270
   // 渲染升级：canvas backing 按「CSS 显示尺寸 × devicePixelRatio」动态设置（上限 6× / 2880×1620），
   // ctx.setTransform(scale,…) 后所有玩法/UI 仍用 480×270 逻辑坐标绘制，文字在最终物理像素上原生栅格化。
 
@@ -30,10 +31,10 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const actions = document.getElementById('actions')!;
   const app = document.getElementById('app')!;
   const canvas = document.createElement('canvas');
-  canvas.id = 'game-canvas';
+  // Detached working surface for UI layout and asset rasterization.
   const zone = document.getElementById('zone')!;
   const journal = document.getElementById('journal')!;
-  app.insertBefore(canvas, journal);
+
 
   const ctx = canvas.getContext('2d')!;
   document.body.dataset.gameMode = 'title';
@@ -41,8 +42,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const runtime = createSession<PressIntent>(99173, 192 * 1024);
   const input = Input(runtime.enqueue);
   input.attach(canvas, W, H);
-  const preferWebGpu = new URLSearchParams(window.location.search).get('renderer') !== 'canvas';
-  document.body.dataset.renderer = 'canvas';
+  document.body.dataset.renderer = 'none';
 
   // 触屏设备（手机/平板）：启用虚拟摇杆与按键，画布允许非整数缩放以铺满屏幕
   const isTouchDevice =
@@ -88,8 +88,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     game?.setRenderScale(currentScale, tall, (top * W) / cssW);
     if (gpuHost && gpuReady) {
       gpuHost.resize(canvas.width, canvas.height, cssW, cssH);
-    } else if (game) {
-      game.render();
     }
   }
   const fullscreen = document.createElement('button');
@@ -107,7 +105,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     };
   }
 
-  // 主世界和地牢优先 WebGPU。具体的 Pixi 后端在宿主内按需加载。
+  // 主世界、地牢和菜单共用 WebGPU。具体的 Pixi 后端在宿主内按需加载。
   let gpuHost: WebGpuRendererHost | null = null;
   let gpuCanvas: HTMLCanvasElement | null = null;
   let gpuReady = false;
@@ -138,22 +136,73 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         // 卸载/切换场景时尽力清理，宿主内部会释放渲染器与订阅。
       }
     }
-    if (preferWebGpu) document.body.dataset.renderer = 'canvas';
+    document.body.dataset.renderer = 'none';
     input.rebindPointerTarget(canvas);
   }
 
+  let worldScene: ReturnType<typeof worldSceneFor> | null = null;
+  function sceneFor(current: Game) {
+    if (['title', 'slots', 'prologue', 'ending'].includes(current.mode)) {
+      return {
+        sceneId: 'menu', time: current.uiTime, camera: { x: 0, y: 0 },
+        viewport: { logicalWidth: W, logicalHeight: H }, ground: [], sprites: [],
+      };
+    }
+    const bounds = current.inDungeon ? current.dungeon?.data : undefined;
+    current.worldTransform(bounds?.width, bounds?.height);
+    return loadedAssets && worldScene ? buildGpuScene(worldScene, loadedAssets) : null;
+  }
+
+  function stopDisplay(stage: string) {
+    if (closed) return;
+    const recover = stage === 'device-lost' && !attemptedRecovery;
+    gpuFailed = !recover;
+    document.body.dataset.rendererFailure = stage;
+    delete document.body.dataset.ready;
+    input.cancel();
+    runtime.pause(true);
+    game?.audio.setHidden(true);
+    teardownGpuHost();
+    status.hidden = false;
+    menu.replaceChildren();
+    actions.replaceChildren();
+    menu.hidden = true;
+    retry.hidden = recover;
+    if (recover && game) {
+      attemptedRecovery = true;
+      document.body.dataset.rendererRecovery = 'requested';
+      status.textContent = '正在恢复 WebGPU…';
+      startGpuHost(game);
+      return;
+    }
+    if (attemptedRecovery) document.body.dataset.rendererRecovery = 'failed';
+    status.textContent = stage === 'capability' || stage === 'init'
+      ? '需要 WebGPU。请使用支持 WebGPU 的浏览器，开启硬件加速并通过 HTTPS 访问。'
+      : 'WebGPU 显示中断，游戏已暂停。请重试。';
+    retry.textContent = '重试 WebGPU';
+    retry.onclick = () => {
+      if (closed || !gpuFailed || !game) return;
+      retry.hidden = true;
+      status.textContent = '正在启动 WebGPU…';
+      gpuFailed = false;
+      attemptedRecovery = false;
+      delete document.body.dataset.rendererRecovery;
+      startGpuHost(game);
+    };
+  }
+
   function startGpuHost(current: Game): void {
-    if (gpuHost || gpuFailed) return;
+    if (closed || gpuHost || gpuFailed) return;
     const generation = ++gpuGeneration;
     const host = WebGpuRendererHost({
       container: app,
-      fallbackCanvas: canvas,
+      insertBefore: journal,
       width: canvas.width,
       height: canvas.height,
       cssWidth: parseFloat(canvas.style.width) || undefined,
       cssHeight: parseFloat(canvas.style.height) || undefined,
       // 每帧/首帧都查询同一 Game 的最新只读快照，不持有第二份状态。
-      sceneProvider: () => (game && loadedAssets ? buildGpuScene(game, loadedAssets!) : null),
+      sceneProvider: () => (game ? sceneFor(game) : null),
       hitSource: current.suppressImpacts ? undefined : hitSourceOf(current),
       timeAtTick: (tick: number) => current.time - (current.simTick - tick) * simulationStep,
       onComputeDevice(device) {
@@ -163,102 +212,68 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       fireflyFactory: createFireflyKernel,
       onStatus: (status) => {
         if (generation !== gpuGeneration || gpuHost !== host) return;
-        if (status.phase === 'fallback') {
-          const stage = status.failureStage;
-          if (stage) document.body.dataset.rendererFailure = stage;
-          if (stage === 'device-lost' && !attemptedRecovery) {
-            attemptedRecovery = true;
-            document.body.dataset.rendererRecovery = 'requested';
-          } else if (stage !== 'scene-unavailable' && stage !== 'forced-canvas') {
-            gpuFailed = true;
-            if (attemptedRecovery) document.body.dataset.rendererRecovery = 'canvas';
-          }
-          queueMicrotask(() => {
-            if (generation === gpuGeneration && gpuHost === host) teardownGpuHost();
-          });
+        if (status.phase === 'failed') {
+          stopDisplay(status.failureStage ?? 'render');
         }
       },
     });
     gpuHost = host;
     void host
       .start()
-      .then((status) => {
+      .then((result) => {
         if (generation !== gpuGeneration || gpuHost !== host) {
           host.destroy();
           return;
         }
-        if (status.phase !== 'ready') {
-          if (status.failureStage !== 'scene-unavailable') gpuFailed = true;
-          teardownGpuHost();
-          return;
-        }
+        if (result.phase !== 'ready') return stopDisplay(result.failureStage ?? 'init');
         gpuReady = true;
         if (attemptedRecovery) document.body.dataset.rendererRecovery = 'ready';
         document.body.dataset.renderer = 'webgpu';
         gpuCanvas = document.getElementById('game-canvas-webgpu') as HTMLCanvasElement | null;
-        // GPU 画布显示后会盖住原 Canvas；将同一套指针监听重绑到可见画布。
-        input.rebindPointerTarget(gpuCanvas ?? canvas);
+        if (!gpuCanvas) return stopDisplay('render');
+        input.rebindPointerTarget(gpuCanvas);
         host.resize(
           canvas.width,
           canvas.height,
           parseFloat(canvas.style.width) || undefined,
           parseFloat(canvas.style.height) || undefined,
         );
-        // 触控层始终挂在 body 上，GPU 画布不得覆盖它。
-        if (touchControls && !touchControls.root.isConnected) document.body.appendChild(touchControls.root);
-      })
-      .catch((err: unknown) => {
-        console.warn('[renderer] WebGPU启动失败，回退 Canvas 2D', err);
-        if (generation === gpuGeneration && gpuHost === host) {
-          gpuFailed = true;
-          teardownGpuHost();
+        renderGameFrame(current);
+        if (!gpuReady || gpuHost !== host) return;
+        delete document.body.dataset.rendererFailure;
+        status.hidden = retry.hidden = true;
+        menu.hidden = false;
+        input.cancel();
+        runtime.pause(document.hidden);
+        current.audio.setHidden(document.hidden);
+        syncMode(current);
+        last = performance.now();
+        document.body.dataset.ready = '1';
+        if (!started) {
+          started = true;
+          if (fixtureEnabled) hidePreview = exposePreview(current, loadedAssets!, runtime, fixtureEnabled);
+          requestAnimationFrame(frame);
+          registerServiceWorker();
         }
+      })
+      .catch(() => {
+        if (generation === gpuGeneration && gpuHost === host) stopDisplay('init');
       });
   }
 
   function renderGameFrame(current: Game): void {
-    if (!preferWebGpu) {
-      current.render();
-      return;
+    const host = gpuHost;
+    if (!gpuReady || !host || !gpuCanvas) return;
+    try {
+      host.render(sceneFor(current));
+      if (!host.isReady) return;
+      const hud = gpuHud.draw(gpuCanvas, (ctx) =>
+        paintGpuOverlay(ctx, current.renderOverlay, host.drawFireflies, host.battleParticlesDrawn),
+      );
+      if (!gpuCanvas.isConnected || hud === 'unavailable') stopDisplay('hud');
+    } catch {
+      if (gpuHost === host) stopDisplay('render');
     }
-    if (gpuHost && current.mode !== 'play') teardownGpuHost();
-    if (gpuReady && gpuHost && loadedAssets) {
-      if (current.mode === 'play') {
-        const bounds = current.inDungeon ? current.dungeon?.data : undefined;
-        current.worldTransform(bounds?.width, bounds?.height);
-      }
-      const scene = current.mode === 'play' ? buildGpuScene(current, loadedAssets) : null;
-      if (scene) {
-        const host = gpuHost;
-        host.render(scene);
-        if (!host.isReady) {
-          gpuHud.destroy();
-          current.render();
-          return;
-        }
-        // 世界渲染完成后，把同一份动态效果和 HUD画到独立透明覆盖层；不截获指针。
-        const hud = gpuCanvas && gpuHud.draw(gpuCanvas, (ctx) =>
-          paintGpuOverlay(ctx, current.renderOverlay, host.drawFireflies, host.battleParticlesDrawn),
-        );
-        if (!gpuCanvas?.isConnected || hud === 'unavailable') {
-          // Never leave a playable world without combat telegraphs and health.
-          document.body.dataset.rendererFailure = 'hud';
-          gpuFailed = true;
-          teardownGpuHost();
-          current.render();
-        }
-        return;
-      }
-      // 结束游玩或切菜单：销毁宿主与订阅，恢复 Canvas。
-      teardownGpuHost();
-      current.render();
-      return;
-    }
-    if (!gpuHost && !gpuFailed && current.mode === 'play' && loadedAssets) {
-      if (buildGpuScene(current, loadedAssets)) startGpuHost(current);
-    }
-    // 宿主正在异步初始化或不可用期间，继续由原 Canvas 2D 渲染。
-    current.render();
   }
 
   fitCanvas();
@@ -362,8 +377,10 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const unlockAudio = () => game?.unlockAudio();
   const simulate = playerStep(input, (dt) => game?.update(dt));
 
-  const bundle = createAssetLibrary().acquire(options.actorRigs);
+  const bundle = createAssetLibrary().acquire(options.actorRigs ?? townRigs);
   let closed = false;
+  let started = false;
+  let fixtureEnabled: ReturnType<typeof localPreview>;
   const unbind = bindWebPage(
     {
       save: () => game?.saveNow(),
@@ -375,8 +392,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       },
       pause(hidden) {
         input.cancel();
-        runtime.pause(hidden);
-        game?.audio.setHidden(hidden);
+        runtime.pause(hidden || !gpuReady);
+        game?.audio.setHidden(hidden || !gpuReady);
         last = performance.now();
       },
       close,
@@ -397,11 +414,17 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     bundle.release();
     loadedAssets = null;
     runtime.dispose();
+    worldScene = null;
     game = null;
   }
 
   function frame(now: number): void {
     if (!game) return;
+    if (!gpuReady) {
+      if (!gpuHost && !gpuFailed && !document.hidden) startGpuHost(game);
+      requestAnimationFrame(frame);
+      return;
+    }
     // 供 CSS 判断是否隐藏会遮挡弹窗的触屏摇杆/按键（play / pause / title 保留）
     runtime.advance(Math.max(0, (now - last) / 1000), simulate);
     last = now;
@@ -427,17 +450,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         assets, ctx, input, runtime, fixture?.inventory, fixture?.quests, fixture?.story,
         !!fixture, suppressImpacts,
       );
-      if (fixture) hidePreview = exposePreview(game, assets, runtime, fixture);
-      // 首次用户手势解锁 WebAudio（浏览器自动播放策略）
-      game.audio.setHidden(document.hidden);
-      runtime.pause(document.hidden);
+      worldScene = worldSceneFor(game);
+      fixtureEnabled = fixture;
+      runtime.pause(true);
       fitCanvas();
-      syncMode(game);
-      status.hidden = true;
-      retry.hidden = true;
-      document.body.dataset.ready = '1';
-      requestAnimationFrame(frame);
-      registerServiceWorker();
+      status.textContent = '正在启动 WebGPU…';
+      startGpuHost(game);
     })
     .catch((err: unknown) => {
       if (closed) return;

@@ -191,7 +191,7 @@ test('地牢 HUD 区分键盘和触摸，暂停不查出口，隐藏未激活或
 
 test('应用按当前区域尺寸变换镜头，叠加层绘制中断后恢复原画布', async () => {
   const { createScenePainting } = (
-    await runnerImport(resolve('src/application/sessions/scenePainting.ts'), { configFile: false })
+    await runnerImport(resolve('src/scenes/index.ts'), { configFile: false })
   ).module;
   const transforms = [];
   const original = { setTransform: (...args) => transforms.push(args) };

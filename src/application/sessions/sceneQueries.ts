@@ -1,51 +1,22 @@
+import { sessionPort } from './ports';
 import type { HitEvent } from '../../combat';
 import type { HudData } from '../../ui';
 import { HudView } from './rules';
 import { createSceneSnapshot, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
-import type { PlayState } from './state';
+
+export const sceneQueriesPort = sessionPort(
+  ['jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
+    'saveImport', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
+    'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
+    'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
+    'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'residents', 'activeMonsters',
+    'projectiles', 'projectileId', 'buildHud', 'hudTop', 'portrait', 'screenH', 'inDungeon',
+    'dungeon'],
+  [],
+);
 
 export function createSceneQueries(
-  session: Pick<
-    PlayState,
-    | 'world'
-    | 'saveImport'
-    | 'respawnCanvas'
-    | 'conversation'
-    | 'combatEvents'
-    | 'clearMonsterFrames'
-    | 'entities'
-    | 'disposePlayer'
-    | 'suppressImpacts'
-    | 'particles'
-    | 'arcFx'
-    | 'floaters'
-    | 'lockTarget'
-    | 'pendingSkill'
-    | 'jBuffered'
-    | 'motion'
-    | 'jump'
-    | 'dash'
-    | 'activeSceneId'
-    | 'simTick'
-    | 'time'
-    | 'viewX'
-    | 'viewY'
-    | 'viewW'
-    | 'viewH'
-    | 'player'
-    | 'npcs'
-    | 'residents'
-    | 'activeMonsters'
-    | 'monsterId'
-    | 'projectiles'
-    | 'projectileId'
-    | 'buildHud'
-    | 'hudTop'
-    | 'portrait'
-    | 'screenH'
-    | 'inDungeon'
-    | 'dungeon'
-  >,
+  session: ReturnType<typeof sceneQueriesPort>,
 ) {
   /**
    * Subscribe to actual fireball hits by target ID. Keep the cleanup function
@@ -107,13 +78,22 @@ export function createSceneQueries(
   }
 
   /** Detach registered objects before the runtime resets its CPU arena. */
+  let closed = false;
   function dispose(): void {
+    if (closed) return;
+    closed = true;
+    session.occupation.dispose();
+    session.actions.dispose();
+    session.casting.dispose();
+    session.flight.dispose();
+    session.camera.dispose();
     session.world.navigation?.dispose();
     session.saveImport.dispose();
     session.respawnCanvas?.dispose();
     session.conversation.close();
     session.combatEvents.destroy();
     session.clearMonsterFrames();
+    session.world.clearDecorationFrames?.();
     session.particles.dispose();
     session.residents.dispose();
     session.disposePlayer();
@@ -126,17 +106,16 @@ export function createSceneQueries(
   return {
     resetScene() {
       session.combatEvents.enterScene();
+      session.world.clearDecorationFrames?.();
+      session.clearMonsterFrames();
       session.residents.clearMotions();
       session.particles.clear();
       session.floaters.length = 0;
       session.arcFx.length = 0;
-      session.lockTarget = null;
-      session.pendingSkill = null;
-      session.jBuffered = false;
+      session.actions.clear();
+      session.casting.cancel();
       session.motion.interrupt();
       session.motion.cast(0);
-      session.jump = null;
-      session.dash = null;
     },
     sceneGeneration: session.combatEvents.sceneGeneration,
     onFireHit,

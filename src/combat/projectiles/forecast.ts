@@ -1,4 +1,4 @@
-import { createComputeConnection } from '../../compute';
+import { createComputeConnection, createScheduler, type ComputeRange } from '../../compute';
 import { createCpuArena } from '../../memory';
 import type { Monster, Projectile } from '../../data';
 import { contactTime, type Point } from '../../world';
@@ -16,13 +16,23 @@ const bounded = (v: number) => Math.abs(v) < 65536;
 const inside = (p: Point, x: number, y: number) =>
   Math.abs(p.x - x) <= stepMargin && Math.abs(p.y - y) <= stepMargin;
 
-function page(device: GPUDevice, shots: number, actors: number) {
+type Scheduler = Pick<ReturnType<typeof createScheduler>, 'dispatch' | 'advance' | 'deviceLost' | 'cancelScope'>;
+
+function range(view: ArrayBufferView, version: number): ComputeRange {
+  return { resource: view.buffer, offset: view.byteOffset, size: view.byteLength, version };
+}
+
+function page(device: GPUDevice, shots: number, actors: number, scheduler: Scheduler) {
   const { columns, words } = candidateLayout(shots, actors);
   const storage = createCpuArena((shots + actors) * 16 + words * 4);
   const paths = storage.column(Float32Array, shots * 4);
   const circles = storage.column(Float32Array, actors * 4);
   const masks = storage.column(Uint32Array, words);
   const rows = new Map<Shot, number>();
+  const ids: number[] = [];
+  let scope = Symbol('projectiles');
+  let version = 0;
+  let pending = false;
   let batch: Awaited<ReturnType<typeof createBatch>> | undefined;
   let closed = false,
     busy = false,
@@ -43,6 +53,7 @@ function page(device: GPUDevice, shots: number, actors: number) {
   }, fail);
   function submit(tick: number, scene: number, projectiles: readonly Shot[], targets: readonly Circle[]) {
     if (!batch || closed || failed || busy) return;
+    if (pending) scheduler.cancelScope(scope);
     ready = false;
     rows.clear();
     let i = 0;
@@ -59,18 +70,51 @@ function page(device: GPUDevice, shots: number, actors: number) {
     for (let j = 0; j < targets.length; j++) {
       const { x, y, radius } = targets[j];
       if (!bounded(x) || !bounded(y)) return;
+      ids[j] = targets[j].id;
       circles[j * 4] = x;
       circles[j * 4 + 1] = y;
       circles[j * 4 + 2] = radius + targetMargin;
     }
+    if (i * targets.length < minPairs) return;
+    if (scene !== generation) scope = Symbol('projectiles');
     actorCount = targets.length;
     generation = scene;
     step = tick;
-    busy = true;
-    void batch.run(paths, circles, masks).then(() => {
-      busy = false;
-      if (!closed) ready = true;
-    }, fail);
+    const submitted = ++version;
+    const executor = batch;
+    scheduler.dispatch<Uint32Array | undefined>({
+      kernel: 'projectileCandidates',
+      scope, tick, version: submitted, count: i,
+      deadline: tick + 1,
+      reads: [range(paths, submitted), range(circles, submitted)],
+      writes: [range(masks, submitted)],
+      // The sweep already indexes this step's actors. Undefined selects its exact CPU grid query.
+      cpu: () => undefined,
+      async gpu() {
+        busy = true;
+        try {
+          await executor.run(paths, circles, masks);
+          return masks;
+        } catch (error) {
+          fail();
+          throw error;
+        } finally {
+          busy = false;
+        }
+      },
+      commit(result) {
+        ready = !closed && version === submitted && result === masks;
+      },
+      release() {
+        pending = false;
+      },
+    });
+    pending = true;
+  }
+  function advance(tick: number, scene: number) {
+    if (!pending) return;
+    if (busy && scene !== generation) scheduler.cancelScope(scope);
+    else scheduler.advance(tick, scope);
   }
   function accept(tick: number, scene: number, targets: readonly Circle[]) {
     if (!ready || closed || targets.length !== actorCount || scene !== generation || tick !== step + 1)
@@ -78,7 +122,7 @@ function page(device: GPUDevice, shots: number, actors: number) {
     for (let j = 0; j < targets.length; j++) {
       const { x, y, radius } = targets[j];
       const delta = Math.max(Math.abs(x - circles[j * 4]), Math.abs(y - circles[j * 4 + 1]));
-      if (!(delta + radius <= circles[j * 4 + 2])) return false;
+      if (targets[j].id !== ids[j] || !(delta + radius <= circles[j * 4 + 2])) return false;
     }
     return true;
   }
@@ -115,10 +159,12 @@ function page(device: GPUDevice, shots: number, actors: number) {
   return {
     inFlight: () => (busy && !closed ? 1 : 0),
     submit,
+    advance,
     accept,
     first,
     dispose() {
       closed = true;
+      if (pending) scheduler.cancelScope(scope);
       rows.clear();
       batch?.dispose();
     },
@@ -126,8 +172,11 @@ function page(device: GPUDevice, shots: number, actors: number) {
 }
 
 /** GPU only proposes candidates. Any unverified row returns undefined and uses the standard grid. */
-export function createProjectileForecast() {
-  const connection = createComputeConnection((device) => page(device, 1024, 1024));
+export function createProjectileForecast(scheduler: Scheduler = createScheduler()) {
+  const connection = createComputeConnection(
+    (device) => page(device, 1024, 1024, scheduler),
+    scheduler.deviceLost,
+  );
   let usable = false;
   const targets: Circle[] = [];
   const scratch: Circle[] = [];
@@ -140,6 +189,7 @@ export function createProjectileForecast() {
     identify: (actor: Monster) => number,
   ) {
     usable = false;
+    connection.current()?.advance(tick, scene);
     targets.length = 0;
     if (
       !connection.connected() ||

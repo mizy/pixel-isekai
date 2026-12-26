@@ -1,14 +1,26 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import { monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
 import { COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
-import { advanceQuest } from '../../quests';
+import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
+export const injuryAndLootPort = sessionPort(
+  ['flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+    'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
+    'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
+    'killMonster', 'activeTideErasers', 'resolveTide', 'pickups', 'addToast', 'addFloater',
+    'grantReward', 'rng', 'gainExp', 'addInk'],
+  ['deathT', 'deathInDungeon', 'mode'],
+);
+
 export function createInjuryAndLoot(
   session: Pick<
     PlayState,
+    | 'flight'
     | 'audio'
     | 'entities'
     | 'spawnSlashArc'
@@ -22,11 +34,8 @@ export function createInjuryAndLoot(
     | 'inDungeon'
     | 'nightTide'
     | 'activeTideErasers'
-    | 'gainExp'
-    | 'addInk'
     | 'resolveTide'
     | 'side'
-    | 'quest'
     | 'strongholds'
     | 'story'
     | 'quests'
@@ -38,7 +47,7 @@ export function createInjuryAndLoot(
     | 'deathInDungeon'
     | 'conversation'
     | 'projectiles'
-  > & DropContext,
+  > & DropContext & ReturnType<typeof createAdvancement> & Pick<ReturnType<typeof createMonsterDrops>, 'addInk'>,
 ) {
   const { addInk, dropRewards } = createMonsterDrops(session);
 
@@ -54,21 +63,25 @@ export function createInjuryAndLoot(
     const impact = monsterImpact(m, session.player, source, opts, receipt.lethal);
     const { crit, color, scale, displacement } = impact;
     if (!receipt.receiveHit(impact)) return null;
-    session.audio.play(impact.sound);
-    session.addFloater(
-      m.x + (session.rng.effects() - 0.5) * 8,
-      m.y - impact.textOffset,
-      crit ? `-${dmg}!` : `-${dmg}`,
-      color,
-      { crit, scale },
-    );
-    session.spawnSlashArc(m.x, m.y - impact.arcOffset, 0, impact.radius, 0, impact.arcColor, color, 0.22, 'hit');
-    session.burst(m.x, m.y - 10, impact.burstColor, impact.particles);
-    if (crit) session.burst(m.x, m.y - 14, '#fff3b0', 6);
+    const { x, y } = m;
+    const feedback = () => {
+      present(() => session.audio.play(impact.sound));
+      present(() => session.addFloater(
+        x + (session.rng.effects() - 0.5) * 8,
+        y - impact.textOffset,
+        crit ? `-${dmg}!` : `-${dmg}`,
+        color,
+        { crit, scale },
+      ));
+      present(() => session.spawnSlashArc(x, y - impact.arcOffset, 0, impact.radius, 0, impact.arcColor, color, 0.22, 'hit'));
+      present(() => session.burst(x, y - 10, impact.burstColor, impact.particles));
+      if (crit) present(() => session.burst(x, y - 14, '#fff3b0', 6));
+    };
     const collision = displacement ? session.activeCollision() : null;
     if (!receipt.finishHit(displacement, impact.stunT, collision)) return null;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     if (impact.defeat === 'monster') session.killMonster(m);
+    feedback();
     return dmg;
   }
 
@@ -77,20 +90,23 @@ export function createInjuryAndLoot(
       session.inDungeon ||
       Boolean(m.strongholdId && session.strongholds[m.strongholdId as StrongholdId]?.captured);
     if (!session.entities.defeatMonster(m, permanent)) return;
-    session.burst(
+    const effects: Array<() => void> = [];
+    const defer = (effect: () => void) => { effects.push(effect); };
+    defer(() => session.burst(
       m.x,
       m.y - 10,
       m.kind === 'slime' ? '#7fe7a0' : m.kind === 'eraser' ? '#d9dcf0' : '#b8d47a',
       14,
-    );
+    ));
     const inDungeon = session.inDungeon;
     const role = m.role ?? 'normal';
 
     if (role === 'tide') {
       const outcome = session.nightTide.advance(0, session.activeTideErasers());
-      session.gainExp(m.exp);
-      session.addInk(m.inkDrop ?? 1, m.x, m.y);
+      session.gainExp(m.exp, defer);
+      session.addInk(m.inkDrop ?? 1, m.x, m.y, defer);
       if (outcome === 'defended') session.resolveTide(true);
+      effects.forEach(present);
       return;
     }
 
@@ -101,17 +117,17 @@ export function createInjuryAndLoot(
       m.kind === 'slime' &&
       Math.hypot(m.x - shore.x, m.y - shore.y) < 26 * TILE;
     if (recovered) {
-      session.side = advanceQuest(session.side, 'slime', session.quest.stage);
-      session.addToast('拾回名钉上的最后一横 · 回镇东北熔炉选灯或碑', COLOR.gold);
+      session.quests.advanceSide('slime');
+      defer(() => session.addToast('拾回名钉上的最后一横 · 回镇东北熔炉选灯或碑', COLOR.gold));
     }
-    session.addFloater(m.x, m.y - 44, `+${m.exp} EXP`, '#ffe89a');
-    session.gainExp(m.exp);
-    session.addInk(m.inkDrop ?? (m.kind === 'slime' ? 1 : 2), m.x, m.y);
+    defer(() => session.addFloater(m.x, m.y - 44, `+${m.exp} EXP`, '#ffe89a'));
+    session.gainExp(m.exp, defer);
+    session.addInk(m.inkDrop ?? (m.kind === 'slime' ? 1 : 2), m.x, m.y, defer);
 
-    dropRewards(m, inDungeon);
+    dropRewards(m, inDungeon, defer);
 
     if (!inDungeon && (role === 'normal' || role === 'guard') && session.story.recordKill()) {
-      session.addToast('魔物倒下后会在 17 秒后，于原地一格一格重新拼合……', COLOR.text);
+      defer(() => session.addToast('魔物倒下后会在 17 秒后，于原地一格一格重新拼合……', COLOR.text));
     }
     if (!inDungeon && role === 'guard' && m.strongholdId) {
       const id = m.strongholdId as StrongholdId;
@@ -119,7 +135,7 @@ export function createInjuryAndLoot(
         (mm) => !mm.dead && mm.role === 'guard' && mm.strongholdId === id,
       ).length;
       if (left === 0)
-        session.addToast(`「${STRONGHOLD_BY_ID[id].name}」的守卫已清除——去墨锚处落墨定稿`, COLOR.cyan);
+        defer(() => session.addToast(`「${STRONGHOLD_BY_ID[id].name}」的守卫已清除——去墨锚处落墨定稿`, COLOR.cyan));
     }
 
     // 主线：清剿 3 只（仅主世界普通/守卫魔物计入）——委托由米拉在阶段 3 正式派发
@@ -127,15 +143,16 @@ export function createInjuryAndLoot(
     if (clear) {
       if (clear.reward) {
         const gained = session.grantReward(clear.reward);
-        session.addToast(`清剿委托尾款结清 · ${gained}`, COLOR.gold);
-        session.addToast('任务更新：去东边森林深处调查腐朽地牢入口', COLOR.cyan);
-        session.audio.play('quest');
+        defer(() => session.addToast(`清剿委托尾款结清 · ${gained}`, COLOR.gold));
+        defer(() => session.addToast('任务更新：去东边森林深处调查腐朽地牢入口', COLOR.cyan));
+        defer(() => session.audio.play('quest'));
         session.saveNow();
       } else {
-        session.addToast(`清剿魔物 ${clear.kills}/3`, COLOR.text);
+        defer(() => session.addToast(`清剿魔物 ${clear.kills}/3`, COLOR.text));
       }
     }
     if (recovered) session.saveNow();
+    effects.forEach(present);
   }
 
   function damagePlayer(dmg: number, from: Monster | null): void {
@@ -146,21 +163,18 @@ export function createInjuryAndLoot(
     const impact = playerImpact(p, session.skills.ward, from, hit);
     session.motion.receiveHit(impact.timers);
     if (impact.kind === 'barrier') {
-      session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff');
-      session.burst(p.x, p.y - 12, '#c9b8ff', 12);
-      session.audio.play('explode');
+      present(() => session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff'));
+      present(() => session.burst(p.x, p.y - 12, '#c9b8ff', 12));
+      present(() => session.audio.play('explode'));
       return;
     }
     // v1.6 星辉护体（主动技能）：护盾层数挡下一次伤害
     if (impact.kind === 'starlight') {
-      session.addFloater(p.x, p.y - 38, '星辉护盾抵消！', '#9be6ff');
-      session.burst(p.x, p.y - 12, '#9be6ff', 14);
-      session.audio.play('shield');
+      present(() => session.addFloater(p.x, p.y - 38, '星辉护盾抵消！', '#9be6ff'));
+      present(() => session.burst(p.x, p.y - 12, '#9be6ff', 14));
+      present(() => session.audio.play('shield'));
       return;
     }
-    session.audio.play('hurt');
-    session.addFloater(p.x, p.y - 36, `-${dmg}`, COLOR.red);
-    session.burst(p.x, p.y - 12, '#ff8b92', 6);
     if (impact.displacement) {
       const { dx, dy } = impact.displacement;
       session.motion.displace(session.activeCollision(), dx, dy);
@@ -170,9 +184,14 @@ export function createInjuryAndLoot(
       session.deathT = 0;
       session.deathInDungeon = session.inDungeon;
       session.conversation.close();
-      session.projectiles = [];
-      session.audio.play('death');
-      session.addToast('你被击倒了……', COLOR.red);
+      session.flight.clear();
+    }
+    present(() => session.audio.play('hurt'));
+    present(() => session.addFloater(p.x, p.y - 36, `-${dmg}`, COLOR.red));
+    present(() => session.burst(p.x, p.y - 12, '#ff8b92', 6));
+    if (impact.lethal) {
+      present(() => session.audio.play('death'));
+      present(() => session.addToast('你被击倒了……', COLOR.red));
     }
   }
   return { damageMonster, addInk, killMonster, damagePlayer };

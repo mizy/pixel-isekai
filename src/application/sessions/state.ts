@@ -1,6 +1,9 @@
+import { createOccupation } from '../../world';
+import { createBattleActions, createFlight, createCasting } from '../../combat';
+import { createCamera } from '../../graphics';
 import { createResidents } from '../../characters';
 import { createMenuFocus } from '../../ui';
-import { createSlotStore } from '../../saves';
+import { createSlotStore, formatPlayTime } from '../../saves';
 import { webSaveImport, type PickSaveFile, type webDevices } from '../../platform';
 import { createEquipment } from '../../equipment';
 import { createConversation } from '../../dialogue';
@@ -20,22 +23,18 @@ import {
 } from '../../data';
 import { createParticleCloud } from '../../effects';
 import type { Input } from '../../input';
-import type { CpuArena } from '../../memory';
 import { createStory } from '../../story';
-import { createQuests, type QuestState } from '../../quests';
+import { createQuests } from '../../quests';
 import { PrologueScene } from '../../scenes';
 import { createNightTide, type World } from '../../world';
-import { createRandomStreams } from '../random-streams/random';
+import type { createSession } from './session';
 import type { SessionCommands } from './commands';
 import { createEntities } from './entities';
-import { freshStrongholds, createPlayerRuntime } from './initialActors';
+import { createPlayerRuntime } from './initialActors';
 import {
-  DashState,
   DungeonState,
-  JumpState,
   Landmark,
   Mode,
-  PendingSkill,
   PrologueMode,
   SlashArcFx,
 } from './rules';
@@ -85,7 +84,7 @@ export function initialState(
   ctx: CanvasRenderingContext2D,
   world: World,
   input: Input,
-  arena: CpuArena,
+  runtime: Pick<ReturnType<typeof createSession>, 'arena' | 'streams' | 'snapshot' | 'deferUntilStable'>,
   current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster'> & { simTick: number },
   quests = createQuests(),
   story = createStory(),
@@ -93,6 +92,7 @@ export function initialState(
   preview = false,
   pickSaveFile = webSaveImport(),
 ) {
+  const { streams, arena } = runtime;
   const saveImport = createSaveImport(pickSaveFile);
   let mode: Mode = 'title';
   const gear = createEquipment();
@@ -101,6 +101,11 @@ export function initialState(
   let currentPlayer = actors.reset(world.playerSpawn);
   const worldClock = createWorldClock();
   const conversation = createConversation();
+  const occupation = createOccupation();
+  const camera = createCamera();
+  const flight = createFlight();
+  const actions = createBattleActions();
+  const casting = createCasting();
   const nightTide = createNightTide();
   return {
     assets,
@@ -135,6 +140,7 @@ export function initialState(
       return worldClock.day();
     },
     playTime: 0,
+    playTimeLabel() { return formatPlayTime(this.playTime); },
     fadeIn: 0,
     glitchT: 0,
     deathT: 0,
@@ -149,7 +155,8 @@ export function initialState(
     npcs: [] as readonly Readonly<Npc>[],
     monsters: [] as Monster[],
     pickups: [] as Pickup[],
-    projectiles: [] as Projectile[],
+    flight,
+    get projectiles() { return flight.read(); },
     disposePlayer: actors.dispose,
     entities: createEntities(arena),
     particles: createParticleCloud(arena, 512),
@@ -167,7 +174,7 @@ export function initialState(
     renderScale: 3,
     lowDetail: devices?.lowDetail() ?? false,
     pauseConfirm: null as number | null,
-    side: 'idle' as QuestState,
+    get side() { return quests.readSide(); },
     get forgeSel() { return focus.read('forge'); },
     forgeMsg: '',
     alternateWeapon: false,
@@ -178,19 +185,28 @@ export function initialState(
     bannerTitle: '',
     bannerSub: '',
     hintBarT: 10,
-    jBuffered: false,
-    hitstopT: 0,
-    shakeT: 0,
-    shakeMag: 0,
-    lockTarget: null as Monster | null,
-    lockT: 0,
-    pendingSkill: null as PendingSkill | null,
-    jump: null as JumpState | null,
-    dash: null as DashState | null,
+    get jBuffered() { return actions.buffered; },
+    get hitstopT() { return actions.freeze; },
+    camera,
+    get shakeT() { return camera.duration; },
+    get shakeMag() { return camera.magnitude; },
+    get lockTarget() { return actions.target; },
+    get lockT() { return actions.remaining; },
+    casting, actions,
+    get pendingSkill() { return casting.read(); },
+    get jump() { return actions.jump; },
+    get dash() { return actions.dash; },
     arcFx: [] as SlashArcFx[],
-    comboHits: 0,
-    cam: { x: 0, y: 0 },
-    rng: createRandomStreams(99173),
+    get comboHits() { return actions.hits; },
+    cam: camera.position,
+    get rng() { return streams; },
+    resetRandom: streams.reset,
+    snapshot<T>(collect: () => T) {
+      return runtime.snapshot(collect);
+    },
+    deferUntilStable(callback: () => void) {
+      return runtime.deferUntilStable(callback);
+    },
     inventory,
     get items() {
       return inventory.read();
@@ -222,7 +238,8 @@ export function initialState(
     get skillSel() { return focus.read('skill'); },
     panelMsg: null as string | null,
     panelMsgT: 0,
-    strongholds: freshStrongholds(),
+    occupation,
+    strongholds: occupation.view,
     nightTide,
     get tide() {
       return nightTide.read();

@@ -1,9 +1,23 @@
+import { sessionPort } from './ports';
 import type { Change } from '../settlements/settle';
 import { createTrade, createShopMenu, createForgeMenu } from './trade';
 import { createDialoguePlayback } from './dialoguePlayback';
 import { createCamera, createMenuEnvironment, createWorldAmbient } from './menuEnvironment';
 import { createPauseMenu } from './pauseMenu';
 import { createRevival } from './revival';
+export const menusPort = sessionPort(
+  ['quest', 'tide', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
+    'gear', 'inventory', 'quests', 'strongholds', 'audio', 'saveNow', 'side', 'items',
+    'motion', 'input', 'pressed', 'transact', 'forgeSel', 'focus', 'economy', 'weaponDef',
+    'conversation', 'updateWorldAmbient', 'pauseSel', 'addToast', 'backToTitle', 'actions',
+    'flight', 'world', 'jBuffered', 'projectiles', 'lockT', 'story', 'resetScene', 'vitals',
+    'resetDungeonMonsters', 'camToPlayer', 'setThought', 'camera', 'player', 'floaters',
+    'toasts', 'particles', 'arcFx'],
+  ['shopNpc', 'shopMsg', 'mode', 'forgeMsg', 'cutsceneFlash', 'pauseConfirm', 'inDungeon',
+    'dungeon', 'deathT', 'reviveFxT', 'deathInDungeon', 'fadeIn', 'panelMsg', 'panelMsgT',
+    'thought', 'glitchT'],
+);
+
 export function createMenus(
   session: Parameters<typeof createTrade>[0] &
     Parameters<typeof createShopMenu>[0] &

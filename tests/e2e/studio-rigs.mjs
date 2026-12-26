@@ -32,8 +32,8 @@ async function installedRigs(sources) {
   const lease = library.acquire(sources);
   const owner = createResidents(createCpuArena(4096), 2);
   const stage = document.createElement('div');
-  const fallbackCanvas = document.createElement('canvas');
-  stage.append(fallbackCanvas);
+  const anchor = document.createElement('canvas');
+  stage.append(anchor);
   document.body.append(stage);
   let host;
   const ensure = (ok, label) => {
@@ -95,7 +95,7 @@ async function installedRigs(sources) {
       height = 360;
     host = WebGpuRendererHost({
       container: stage,
-      fallbackCanvas,
+      insertBefore: anchor,
       width,
       height,
       sceneProvider: () => scene,

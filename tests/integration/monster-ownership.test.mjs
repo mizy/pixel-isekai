@@ -57,13 +57,13 @@ test('world pursuit submits timers before scratch collision and advances only ac
   assert.equal(hits, 1);
 });
 
-test('hit feedback precedes knockback and stun, and collision cannot change monster fields', () => {
+test('hit feedback follows knockback and stun at the original hit position, and collision cannot change monster fields', () => {
   const entities = entitiesForGame();
   const m = entities.monster(spawn());
   const order = [];
   const s = {
     entities, player, rng, spawnSlashArc: noop, burst: noop,
-    audio: { play() { order.push([m.hp, m.hurtT, m.flashT, m.lastCrit]); } },
+    audio: { play() { order.push([m.hp, m.hurtT, m.flashT, m.lastCrit, m.x, m.stunT]); } },
     addFloater(x) { order.push(x); },
     activeCollision: () => ({
       moveWithCollision(point, dx, dy, radius) {
@@ -76,7 +76,7 @@ test('hit feedback precedes knockback and stun, and collision cannot change mons
   };
   const { damageMonster } = createInjuryAndLoot(s);
   assert.equal(damageMonster(m, 2, 'sword', { kb: 4, stun: 1, crit: true }), 2);
-  assert.deepEqual(order, [[m.maxHp - 2, 0.24, 0.2, true], 10, [-4, 0, 4.5, 0]]);
+  assert.deepEqual(order, [[-4, 0, 4.5, 0], [m.maxHp - 2, 0.24, 0.2, true, 6, 1], 10]);
   assert.deepEqual([m.x, m.y, m.stunT, m.dead, m.animT], [6, 10, 1, false, 1.5]);
 });
 

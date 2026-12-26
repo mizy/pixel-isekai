@@ -92,11 +92,11 @@ export async function checkGrowth(page, check, shot) {
     g.flags.tidesDefended = 4;
     g.debugCapture('pond');
     unchanged('full anchor refuses repair', () => g.repairStronghold('pond', true));
-    g.strongholds.pond.stability--;
+    g.occupation.adjust('pond', -1);
     const before = { ...g.items };
     g.repairStronghold('pond', true);
     test('material repair costs no gold', g.strongholds.pond.stability === 3 && g.items.gel === before.gel - 1 && g.items.ear === before.ear - 1 && g.items.coin === before.coin);
-    g.strongholds.pond.stability = 1;
+    g.occupation.restore({ ...g.strongholds, pond: { ...g.strongholds.pond, stability: 1 } });
     const points = g.skillPoints;
     g.debugTideNow();
     g.debugResolveTide(false);
@@ -140,7 +140,6 @@ export async function checkGrowth(page, check, shot) {
       g.hours = 22;
       g.fadeIn = g.bannerT = 0;
       g.toasts = [];
-      g.render();
       window['ferry_' + branch] = g.collectSave(2);
 
       g.applySave(pending);
@@ -159,7 +158,7 @@ export async function checkGrowth(page, check, shot) {
         unchanged('full potions reject brewing', () => g.transact({ kind: 'brew' }));
       }
       unchanged('full coins reject sale without losing material', () => g.transact({ kind: 'sell', item: 'gel' }));
-      g.strongholds.pond.stability = 2;
+      g.occupation.restore({ ...g.strongholds, pond: { ...g.strongholds.pond, stability: 2 } });
       const gel = g.items.gel;
       g.repairStronghold('pond', true);
       test(branch + ' full inventory permits unrelated repair', g.strongholds.pond.stability === 3 && g.items.gel === gel - 1);
@@ -215,12 +214,11 @@ export async function checkGrowth(page, check, shot) {
       g.applySave(data);
       g.hours = 22;
       g.nextTideAbs = g.nextTideAbsTime();
-      g.strongholds.pond.nextYieldAbs = g.absTime() + 2;
+      g.occupation.schedule('pond', g.absTime() + 2);
       g.seenRegions.push('月影池塘');
       g.bannerT = 0;
       g.debugPlay();
       g.fadeIn = 0;
-      g.render();
     }, choice);
     await shot('ferry-' + choice);
   }
@@ -288,7 +286,7 @@ async function checkSaveExit(page, check, shot) {
 }
 
 export async function checkForgeTouch(page, check, shot) {
-  const box = await page.locator('#game-canvas').boundingBox();
+  const box = await page.locator('#game-canvas-webgpu').boundingBox();
   const tap = async (x, y) => {
     await page.touchscreen.tap(box.x + x * box.width / 480, box.y + y * box.height / 270);
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));

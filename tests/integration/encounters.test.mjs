@@ -1,3 +1,4 @@
+import { bindFlight } from '../integration/test-flight.mjs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
@@ -41,7 +42,7 @@ test('lock respects facing, elite priority, retention, exact ranges and scene me
 test('controls turn toward a live lock and return to facing without replaying acquisition', () => {
   const sounds = [];
   const m = { x: 12, y: 8, dead: false };
-  const s = { player: { ...origin, dir: 'down' }, monsters: [m], lockT: 0, lockTarget: null,
+  const s = { player: { ...origin, dir: 'down' }, monsters: [m], actions: combat.createBattleActions(), get lockT() { return this.actions.remaining; }, get lockTarget() { return this.actions.target; },
     audio: { play: sound => sounds.push(sound) } };
   s.motion = { face(dir) { s.player.dir = dir; } };
   Object.assign(s, createBattleControls(s));
@@ -63,7 +64,7 @@ test('sword and area casts each settle duplicate live candidates once, ignoring 
   const m = { x: 10, y: 8, dead: false };
   const hits = [];
   const s = {
-    player: { ...origin, level: 1, attackStage: 2 }, comboHits: 0, skillRank: () => 1,
+    player: { ...origin, level: 1, attackStage: 2 }, actions: combat.createBattleActions(), get comboHits() { return this.actions.hits; }, skillRank: () => 1,
     activeMonsters: () => [m, m, { ...m, dead: true }], monsterCenterY: () => 0,
     weaponDef: () => ({ reach: 1, crit: 0, knockback: 1, comboScale: [1, 1, 1] }),
     aimVec: () => ({ x: 1, y: 0 }), rng: { combat: () => 0.079 }, swordDamage: () => 10,
@@ -144,6 +145,7 @@ function encounter(overrides = {}) {
       combat: () => { calls.push('combat'); return 0; } },
     createMonster: (kind, x, y, role) => ({ kind, x, y, role }),
   };
+  bindFlight(s);
   Object.assign(s, createDungeonEncounter(s));
   return { s, boss, calls };
 }

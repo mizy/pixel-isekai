@@ -1,49 +1,21 @@
+import { sessionPort } from './ports';
 import { skillCooldownDuration } from '../../combat';
 import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, type ActiveSkillId } from '../../data';
 import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillState } from '../../input';
 import { freezesWorld } from './menuEnvironment';
-import type { PlayState } from './state';
+
+export const controlsPort = sessionPort(
+  ['actions', 'player', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+    'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
+    'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
+    'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue',
+    'updatePanel', 'updatePause', 'updateForge', 'updateShop', 'updateAnchor', 'updateEnding',
+    'updateDead'],
+  ['simTick', 'time', 'playTime', 'mode', 'uiTime', 'saveTimer'],
+);
 
 export function createControls(
-  session: Pick<
-    PlayState,
-    | 'mode'
-    | 'panelTab'
-    | 'skillRank'
-    | 'rewriteCdDur'
-    | 'player'
-    | 'skillSlots'
-    | 'skillCdOf'
-    | 'skillCooldown'
-    | 'activeSkillUnlocked'
-    | 'simTick'
-    | 'time'
-    | 'uiTime'
-    | 'audio'
-    | 'playTime'
-    | 'hitstopT'
-    | 'updateWorldAmbient'
-    | 'updateEffectsInMenus'
-    | 'updateTitle'
-    | 'updatePrologue'
-    | 'updateSlots'
-    | 'inDungeon'
-    | 'updateDungeonPlay'
-    | 'updatePlay'
-    | 'residents'
-    | 'updateDialogue'
-    | 'updatePanel'
-    | 'updatePause'
-    | 'pressed'
-    | 'input'
-    | 'updateForge'
-    | 'updateShop'
-    | 'updateAnchor'
-    | 'updateEnding'
-    | 'updateDead'
-    | 'saveTimer'
-    | 'saveNow'
-  >,
+  session: ReturnType<typeof controlsPort>,
 ) {
   function touchKeys(id: TouchButtonId): string[] {
     const mode = session.mode;
@@ -104,7 +76,7 @@ export function createControls(
     if (inRun) session.playTime += dt;
     // 命中顿帧：冻结战斗推进，但保留输入缓冲（不调用 endFrame，避免吞掉按键）
     if (session.mode === 'play' && session.hitstopT > 0) {
-      session.hitstopT = Math.max(0, session.hitstopT - dt);
+      session.actions.resume(dt);
       session.updateWorldAmbient(dt);
       session.updateEffectsInMenus(dt);
       return;

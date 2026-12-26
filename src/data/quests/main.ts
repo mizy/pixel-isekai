@@ -99,3 +99,20 @@ export const MAIN_QUEST = Object.freeze({
       `已占 ${caps}/${sites} · 守夜成功 ${tides} · 失守 ${lost}`,
   }),
 });
+
+/** 主线阶段（v1.2 · 11 阶段）：与 save.ts 的 STAGE_LABELS 一一对应 */
+export const ST = Object.freeze({
+  WAKE: 0,
+  GEAR: 1,
+  REPORT: 2,
+  CLEAR: 3,
+  DUNGEON_DOOR: 4,
+  AILA: 5,
+  ANCHORS: 6,
+  WATCH: 7,
+  DUNGEON: 8,
+  FINALE: 9,
+  EPILOGUE: 10,
+} as const);
+
+export const NEXT_CANVAS_LINE = 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED';

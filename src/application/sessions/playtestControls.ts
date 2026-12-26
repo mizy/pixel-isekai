@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import type { Monster, MonsterKind, MonsterRole } from '../../data';
 import {
   H,
@@ -12,66 +13,22 @@ import {
 import { rollMonsterDrops } from '../../loot';
 import { defaultSave, normalizeSave, type SaveData } from '../../saves';
 import { SKIP_RECT } from '../../scenes';
-import { stream as mulberry32 } from '../random-streams/random';
 import { MAX_STAGE, RECAPTURE_STAGE } from './rules';
-import type { PlayState } from './state';
+
+export const playtestControlsPort = sessionPort(
+  ['quest', 'day', 'slots', 'tide', 'camera', 'conversation', 'entities', 'lockTarget', 'motion',
+    'player', 'npcs', 'inDungeon', 'dungeon', 'rng', 'gear', 'worldClock', 'panelTab', 'focus',
+    'pauseSel', 'inventory', 'quests', 'progression', 'strongholds', 'story', 'monsters',
+    'createMonster', 'interactables', 'cam', 'startNewGame', 'loadSlot', 'openSlots',
+    'activeSlot', 'saveNow', 'finishPrologue', 'vitals', 'items', 'collectSave',
+    'capturedStrongholds', 'importSaveText', 'nextTideAbsTime', 'startTide',
+    'captureStronghold', 'interact', 'exitDungeon', 'onBossDefeated', 'resolveTide',
+    'grantReward', 'openNpcDialogue', 'enterDungeon', 'startRun'],
+  ['nextTideAbs', 'anchorId', 'mode', 'debugCamPos'],
+);
 
 export function createPlaytestControls(
-  session: Pick<
-    PlayState,
-    | 'slots'
-    | 'entities'
-    | 'mode'
-    | 'startRun'
-    | 'player'
-    | 'motion'
-    | 'vitals'
-    | 'cam'
-    | 'debugCamPos'
-    | 'npcs'
-    | 'openNpcDialogue'
-    | 'interactables'
-    | 'interact'
-    | 'panelTab'
-    | 'focus'
-    | 'pauseSel'
-    | 'worldClock'
-    | 'quests'
-    | 'story'
-    | 'quest'
-    | 'conversation'
-    | 'startNewGame'
-    | 'finishPrologue'
-    | 'loadSlot'
-    | 'openSlots'
-    | 'day'
-    | 'nextTideAbs'
-    | 'nextTideAbsTime'
-    | 'grantReward'
-    | 'progression'
-    | 'capturedStrongholds'
-    | 'tide'
-    | 'resolveTide'
-    | 'startTide'
-    | 'strongholds'
-    | 'inventory'
-    | 'items'
-    | 'monsters'
-    | 'anchorId'
-    | 'captureStronghold'
-    | 'enterDungeon'
-    | 'exitDungeon'
-    | 'dungeon'
-    | 'onBossDefeated'
-    | 'importSaveText'
-    | 'collectSave'
-    | 'activeSlot'
-    | 'gear'
-    | 'createMonster'
-    | 'inDungeon'
-    | 'lockTarget'
-    | 'saveNow'
-  >,
+  session: ReturnType<typeof playtestControlsPort>,
 ) {
   // ---------- 自动化测试辅助（仅用于 headless 试玩，不影响正常玩法） ----------
   function debugStart(): void {
@@ -85,7 +42,7 @@ export function createPlaytestControls(
     elite = false,
     n = 400,
   ): { avgMaterials: number; coinRate: number; avgCoins: number } {
-    const rng = mulberry32(4242);
+    const rng = session.rng.dropProbe();
     let materials = 0;
     let coinDrops = 0;
     let coins = 0;
@@ -104,15 +61,13 @@ export function createPlaytestControls(
 
   function debugWarp(tx: number, tz: number): void {
     session.motion.relocate({ x: tx * TILE + 8, y: tz * TILE + 8 });
-    session.cam.x = Math.max(0, Math.min(WORLD - W, session.player.x - W / 2));
-    session.cam.y = Math.max(0, Math.min(WORLD - H, session.player.y - H / 2));
+    session.camera.move(Math.max(0, Math.min(WORLD - W, session.player.x - W / 2)), Math.max(0, Math.min(WORLD - H, session.player.y - H / 2)));
   }
 
   /** 仅验收截图用：锁定镜头位置（不改变玩家/碰撞/玩法）；debugCameraClear 解除 */
   function debugCamera(x: number, y: number): void {
     session.debugCamPos = { x: Math.max(0, Math.min(WORLD - W, x)), y: Math.max(0, Math.min(WORLD - H, y)) };
-    session.cam.x = session.debugCamPos.x;
-    session.cam.y = session.debugCamPos.y;
+    session.camera.move(session.debugCamPos.x, session.debugCamPos.y);
   }
 
   function debugCameraClear(): void {
@@ -274,7 +229,8 @@ export function createPlaytestControls(
   }
 
   /** v1.6 验收：在玩家面前生成一只测试魔物 */
-  function debugSpawnMonster(kind: MonsterKind = 'goblin', dx = 30, dy = 0, hp = 40): Monster {
+  function debugSpawnMonster(kind: MonsterKind = 'goblin', dx = 30, dy = 0, hp = 40): Monster | null {
+    if (!session.entities.canSpawnMonsters(1)) return null;
     const m = session.createMonster(kind, session.player.x + dx, session.player.y + dy, 'normal', { hp });
     if (session.inDungeon && session.dungeon) session.dungeon.monsters.push(m);
     else session.monsters.push(m);

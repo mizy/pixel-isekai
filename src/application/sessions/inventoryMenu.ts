@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import {
   ACTIVE_SKILL_BY_ID,
@@ -12,46 +13,20 @@ import {
 import { nextWeaponId } from '../../equipment';
 import { skillUnlocked as isSkillUnlocked } from '../../progression';
 import * as UI from '../../ui';
-import { NEXT_CANVAS_LINE, SKILL_KEYS, SkillKey } from './rules';
-import type { PlayState } from './state';
+import { NEXT_CANVAS_LINE } from '../../data';
+import { SKILL_KEYS, SkillKey } from './rules';
+
+export const inventoryMenuPort = sessionPort(
+  ['cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
+    'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
+    'input', 'addToast', 'pressed', 'saveNow', 'items', 'assignSkillSlot', 'tryUpgradeSkill',
+    'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
+    'skillNames'],
+  ['alternateWeapon', 'panelMsg', 'panelMsgT', 'mode'],
+);
 
 export function createInventoryMenu(
-  session: Pick<
-    PlayState,
-    | 'input'
-    | 'mode'
-    | 'audio'
-    | 'panelTab'
-    | 'focus'
-    | 'skillSel'
-    | 'assignSkillSlot'
-    | 'tryUpgradeSkill'
-    | 'alternateWeapon'
-    | 'cycleWeapon'
-    | 'cycleOutfit'
-    | 'items'
-    | 'openScrollReader'
-    | 'pressed'
-    | 'flags'
-    | 'openDialogue'
-    | 'addToast'
-    | 'equipment'
-    | 'player'
-    | 'skillUnlocked'
-    | 'setPanelMsg'
-    | 'progression'
-    | 'saveNow'
-    | 'levels'
-    | 'gear'
-    | 'transact'
-    | 'hasAdventurerOutfit'
-    | 'burst'
-    | 'skillNames'
-    | 'skills'
-    | 'skillPoints'
-    | 'panelMsg'
-    | 'panelMsgT'
-  >,
+  session: ReturnType<typeof inventoryMenuPort>,
 ) {
   function updatePanel(dt: number): void {
     void dt;

@@ -1,5 +1,17 @@
 import mira from './resident2.json';
+import roland from './resident3.json';
+import geln from './resident4.json';
+import luna from './resident5.json';
 import rosa from './resident6.json';
+import aila from './resident7.json';
+import balo from './resident8.json';
+import lily from './resident9.json';
+import vera from './resident10.json';
+import ranger from './resident11.json';
+import tom from './resident12.json';
+import pip from './resident13.json';
+import nico from './resident14.json';
+import bain from './resident15.json';
 import { ACTOR_ATLAS as atlas, type Dir } from '../../data';
 
 type Point = Readonly<{ x: number; y: number }>;
@@ -34,20 +46,13 @@ export type ActorClipSource = Readonly<{
 
 // Register only reviewed pairs of atlas.png and imported attachments.json.
 export const actorClips: readonly ActorClipSource[] = Object.freeze([
-  Object.freeze({
-    cell: 2,
-    actorId: mira[0].actorId,
-    image: 'actors/residents/2.png',
-    parts: 'actors/residents/2-parts.png',
-    manifest: mira,
-  }),
-  Object.freeze({
-    cell: 6,
-    actorId: rosa[0].actorId,
-    image: 'actors/residents/6.png',
-    parts: 'actors/residents/6-parts.png',
-    manifest: rosa,
-  }),
+  ...[mira, roland, geln, luna, rosa, aila, balo, lily, vera, ranger, tom, pip, nico, bain].map((manifest, slot) => Object.freeze({
+    cell: slot + 2,
+    actorId: manifest[0].actorId,
+    image: 'actors/residents/' + (slot + 2) + '.png',
+    parts: 'actors/residents/' + (slot + 2) + '-parts.png',
+    manifest,
+  })),
 ]);
 
 function point(p: Point) {

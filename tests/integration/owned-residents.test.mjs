@@ -1,3 +1,4 @@
+import { testSession } from './test-session.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
@@ -180,7 +181,7 @@ test('initial state, new game and save restoration keep interaction getters link
     moveWithCollision: open.move,
     navigation: { reachable: () => true, dispose: noop },
   };
-  const g = initialState(createInventory(), {}, {}, world, {}, createCpuArena(1024 * 1024), () => g);
+  const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
   for (const factory of factories) Object.assign(g, factory(g));
   Object.assign(g, {
     audio: { setMusic: noop },

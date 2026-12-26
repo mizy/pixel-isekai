@@ -1,15 +1,15 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { H, W, WORLD } from '../../data';
-import { formatPlayTime } from '../../saves';
-import { drawModernInset, sceneCamera } from '../../scenes';
+import { drawModernInset } from '../prologue/inset';
+import { sceneCamera } from '../dungeon/camera';
 import type { EndingView, PauseView, ShopView } from '../../ui';
 import * as UI from '../../ui';
 import { drawAnchorPanel, drawEndingScreen, drawSlotsPanel } from '../../ui';
-import type { PlayState } from './state';
+import type { Presentation } from '../overworld/presentation';
 
 export function createScenePainting(
   session: Pick<
-    PlayState,
+    Presentation,
     | 'renderScale'
     | 'portrait'
     | 'hudTop'
@@ -38,7 +38,7 @@ export function createScenePainting(
     | 'capturedStrongholds'
     | 'quest'
     | 'flags'
-    | 'playTime'
+    | 'playTimeLabel'
     | 'endingSel'
     | 'inDungeon'
     | 'renderDungeon'
@@ -126,13 +126,13 @@ export function createScenePainting(
     const previous = session.ctx;
     try {
       session.ctx = context;
-      render(true);
+      render();
     } finally {
       session.ctx = previous;
     }
   }
-  function render(overlay = false): void {
-    session.drawFrame(overlay);
+  function render(): void {
+    session.drawFrame(true);
     if (session.saveFailed) {
       session.ctx.fillStyle = '#521c36';
       session.ctx.fillRect(116, 0, 248, 20);
@@ -149,7 +149,7 @@ export function createScenePainting(
     }
   }
 
-  function drawFrame(overlay = false): void {
+  function drawFrame(overlay: true): void {
     const ctx = session.ctx;
     if (session.portrait && ['slots', 'ending', 'title', 'prologue'].includes(session.mode)) {
       ctx.resetTransform();
@@ -180,7 +180,7 @@ export function createScenePainting(
         totalKills: session.quest.totalKills,
         tidesDefended: session.flags.tidesDefended,
         tidesFailed: session.flags.tidesFailed,
-        playTime: formatPlayTime(session.playTime),
+        playTime: session.playTimeLabel(),
         sel: session.endingSel,
         touch: session.input.touchMode,
       };
@@ -196,7 +196,6 @@ export function createScenePainting(
       camY = session.viewY;
 
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
-    if (!overlay) session.world.drawStatic(ctx, camX, camY, session.viewW, session.viewH);
     session.world.drawMotion(ctx, camX, camY, session.time, session.lowDetail, session.viewW, session.viewH);
     session.renderHerbMarkers(ctx, camX, camY);
     session.renderDepthEntities(ctx, camX, camY, overlay);
@@ -299,7 +298,6 @@ export function createScenePainting(
     panelTransform,
     worldTransform,
     hudTransform,
-    render,
     drawFrame,
     renderPause,
     buildShopView,

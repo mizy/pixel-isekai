@@ -1,3 +1,5 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import { spawnSwingSparks } from '../../effects';
 import {
   type createProjectileForecast,
@@ -14,58 +16,46 @@ import type { Projectile } from '../../data';
 import { COMBO_BASE } from './rules';
 import type { PlayState } from './state';
 
+export const attackResolutionPort = sessionPort(
+  ['lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
+    'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
+    'rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
+    'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
+    'heroCastOrigin', 'fireballDamage', 'swordDamage', 'monsterIds', 'projectileIds'],
+  ['nextMonsterId', 'nextProjectileId'],
+);
+
 export function createAttackResolution(
-  session: Pick<
-    PlayState,
-    | 'heroCastOrigin'
-    | 'entities'
-    | 'simTick'
-    | 'activeMonsters'
-    | 'activeCollision'
-    | 'player'
-    | 'motion'
-    | 'projectiles'
-    | 'monsterCenterY'
-    | 'particles'
-    | 'lowDetail'
-    | 'rng'
-    | 'addFloater'
-    | 'burst'
-    | 'audio'
-    | 'damagePlayer'
-    | 'damageMonster'
-    | 'fireballDamage'
-    | 'combatEvents'
-    | 'monsterId'
-    | 'weaponDef'
-    | 'aimVec'
-    | 'spawnSlashArc'
-    | 'swordDamage'
-    | 'comboHits'
-    | 'addHitstop'
-    | 'addShake'
-    | 'lockTarget'
-    | 'monsterIds'
-    | 'nextMonsterId'
-    | 'projectileIds'
-    | 'nextProjectileId'
-  >,
+  session: ReturnType<typeof attackResolutionPort>,
   forecast?: ReturnType<typeof createProjectileForecast>,
 ) {
   const sweep = createProjectileSweep(monsterId);
   const indexed = new Map<number, PlayState['monsters'][number]>();
+  const remain: Projectile[] = [];
+  const valid = (id: number) => indexed.get(id)?.dead === false;
+  let resolving = false;
   function updateProjectiles(dt: number): void {
-    session.particles?.setDetail(session.lowDetail);
+    // A synchronous hit subscriber cannot re-enter the same scratch buffers.
+    if (resolving) return;
+    resolving = true;
+    try {
+      advanceBatch(dt);
+    } finally {
+      remain.length = 0;
+      indexed.clear();
+      resolving = false;
+    }
+  }
+
+  function advanceBatch(dt: number): void {
+    present(() => session.particles?.setDetail(session.lowDetail));
     const batch = session.projectiles;
     if (!batch.length) return;
-    const remain: Projectile[] = [];
     const monsters = session.activeMonsters();
-    const generation = forecast ? session.combatEvents.sceneGeneration() : 0;
+    const generation = session.combatEvents.sceneGeneration?.() ?? 0;
     forecast?.begin(session.simTick, generation, batch, monsters, monsterId);
-    indexed.clear();
     sweep.index(monsters);
     for (const m of monsters) if (!m.dead) indexed.set(monsterId(m), m);
-    const valid = (id: number) => indexed.get(id)?.dead === false;
     const solid = session.activeCollision().isSolidAt;
     const p = session.player;
     for (const pr of batch) {
@@ -75,25 +65,22 @@ export function createAttackResolution(
       // 位置、速度、寿命与轨迹间隔由 combat 弹道登记表推进；过期引用不产生副作用。
       const step = session.entities.advanceProjectile(pr, dt, steerToward);
       if (!step) {
-        session.particles?.cancelTrail(pr);
+        present(() => session.particles?.cancelTrail(pr));
         continue;
       }
       const candidate = pr.owner === 'player' ? forecast?.first(pr, step.from, step.to, valid) : undefined;
       const hit = sweep.trace(step.from, step.to, pr.owner === 'enemy' ? p : null, valid, solid, candidate);
-      session.particles?.sampleTrail(
-        pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
-      );
       if (hit && !session.entities.contactProjectile(pr, hit.x, hit.y)) continue;
       if (hit?.kind === 'actor') {
         if (pr.owner === 'enemy') {
           if (protectionFlags(p).barrier) {
             session.motion.receiveHit(barrierImpact(p.invulnT));
-            session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff');
-            session.burst(pr.x, pr.y, '#c9b8ff', 10);
-            session.audio.play('explode');
+            present(() => session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff'));
+            present(() => session.burst(pr.x, pr.y, '#c9b8ff', 10));
+            present(() => session.audio.play('explode'));
           } else {
             session.damagePlayer(pr.dmg ?? 8, null);
-            session.burst(pr.x, pr.y, '#ff8b92', 8);
+            present(() => session.burst(pr.x, pr.y, '#ff8b92', 8));
           }
         } else {
           const target = indexed.get(hit.id);
@@ -107,14 +94,23 @@ export function createAttackResolution(
             );
         }
       }
+      if ((session.combatEvents.sceneGeneration?.() ?? 0) !== generation) {
+        // A listener can synchronously leave the scene. Never advance the
+        // remaining old shots or overwrite the replacement scene's flight.
+        if (session.projectiles === batch) session.flight.clear();
+        forecast?.end(session.simTick, generation, []);
+        return;
+      }
+      present(() => session.particles?.sampleTrail(
+        pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
+      ));
       if (hit || step.exhausted) {
-        session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : '#ffb066', 10);
-        session.audio.play('explode');
+        present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : '#ffb066', 10));
+        present(() => session.audio.play('explode'));
         // 首领或玩家死亡会同步替换弹道列表，登记表要到步末才回收。
         if (session.projectiles !== batch) {
-          for (const shot of batch) session.particles?.cancelTrail(shot);
+          for (const shot of batch) present(() => session.particles?.cancelTrail(shot));
           forecast?.end(session.simTick, generation, []);
-          indexed.clear();
           return;
         }
         continue;
@@ -122,7 +118,7 @@ export function createAttackResolution(
       remain.push(pr);
     }
     forecast?.end(session.simTick, generation, remain);
-    session.projectiles = remain;
+    session.flight.finish(batch, remain);
   }
 
   /** 3 段普攻命中判定：围绕自动锁定目标/朝向扇形，第 3 段重击带击退与踉跄 */
@@ -135,18 +131,6 @@ export function createAttackResolution(
     const aim = session.aimVec();
     const fx = aim.x;
     const fy = aim.y;
-    session.spawnSlashArc(
-      p.x + fx * 8,
-      p.y - 10 + fy * 6,
-      Math.atan2(fy, fx),
-      (stageIdx === 2 ? 36 : 30) * base.reach * def.reach,
-      base.sweep,
-      def.color,
-      def.accent,
-      stageIdx === 2 ? 0.3 : 0.2,
-      'arc',
-      stageIdx === 1,
-    );
     const { damage, range, options } = swingImpact(
       stageIdx,
       base,
@@ -165,29 +149,38 @@ export function createAttackResolution(
     for (const m of targets) {
       if (session.damageMonster(m, damage, 'sword', { ...options, color: def.accent }) !== null) hits++;
     }
+    present(() => session.spawnSlashArc(
+      p.x + fx * 8,
+      p.y - 10 + fy * 6,
+      Math.atan2(fy, fx),
+      (stageIdx === 2 ? 36 : 30) * base.reach * def.reach,
+      base.sweep,
+      def.color,
+      def.accent,
+      stageIdx === 2 ? 0.3 : 0.2,
+      'arc',
+      stageIdx === 1,
+    ));
     const cx = p.x + fx * (range * 0.55);
     const cy = p.y - 10 + fy * (range * 0.5);
     if (hits > 0) {
-      session.comboHits++;
-      session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger);
-      session.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09);
-      session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7);
-      if (stageIdx === 2) session.burst(cx, cy, '#ffffff', 6);
+      session.actions.hit();
+      present(() => session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger));
+      present(() => session.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09));
+      present(() => session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7));
+      if (stageIdx === 2) present(() => session.burst(cx, cy, '#ffffff', 6));
     } else {
-      spawnSwingSparks(session.particles, () => session.rng.effects(), cx, cy, fx, fy, def.color, session.lowDetail);
+      present(() => spawnSwingSparks(session.particles, () => session.rng.effects(), cx, cy, fx, fy, def.color, session.lowDetail));
     }
   }
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   function castFireball(): void {
-    const p = session.player;
-    const aim = session.aimVec();
-    const fx = aim.x;
-    const fy = aim.y;
-    const speed = 205;
-    const crit = session.rng.combat() < 0.12;
-    session.projectiles.push(
-      session.entities.projectile({
+    const batch = session.entities.spawnProjectiles(1, () => {
+      const p = session.player;
+      const { x: fx, y: fy } = session.aimVec();
+      const speed = 205;
+      return {
         x: p.x + fx * 16,
         y: p.y - 12 + fy * 12,
         vx: fx * speed,
@@ -198,12 +191,16 @@ export function createAttackResolution(
         kind: 'fireball',
         dmg: session.fireballDamage(),
         target: liveTarget(session.lockTarget) ?? undefined,
-        crit,
-      }),
-    );
-    const origin = session.heroCastOrigin();
-    session.burst(origin.x, origin.y, '#7fe7ff', 6);
-    session.audio.play('fireball');
+        crit: session.rng.combat() < 0.12,
+      };
+    });
+    if (!batch) return;
+    session.flight.append(...batch);
+    present(() => {
+      const origin = session.heroCastOrigin();
+      session.burst(origin.x, origin.y, '#7fe7ff', 6);
+    });
+    present(() => session.audio.play('fireball'));
   }
 
   function monsterId(m: PlayState['monsters'][number]): number {

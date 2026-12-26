@@ -66,3 +66,37 @@ test('compute snapshots binding offsets before async compile and rejects mapped 
   await assert.rejects(compile(), /Mapped/);
   assert.equal(compiled, 1);
 });
+
+test('spark uploads retain their original slice across compile and skip idle encodes', async (t) => {
+  const { createSparkKernel } = (await runnerImport(resolve('src/effects/index.ts'), { configFile: false })).module;
+  const old = globalThis.GPUBufferUsage;
+  t.after(() => (old === undefined ? delete globalThis.GPUBufferUsage : (globalThis.GPUBufferUsage = old)));
+  globalThis.GPUBufferUsage = { STORAGE: 128, UNIFORM: 64, COPY_DST: 8 };
+  const writes = [];
+  const device = {
+    limits: {
+      maxComputeWorkgroupSizeX: 256, maxComputeInvocationsPerWorkgroup: 256,
+      minStorageBufferOffsetAlignment: 256, maxStorageBufferBindingSize: 1024,
+      maxComputeWorkgroupsPerDimension: 65535,
+    },
+    queue: { writeBuffer(_, offset, data) { writes.push([offset, data.byteLength]); } },
+    createShaderModule() {},
+    async createComputePipelineAsync() { return { getBindGroupLayout() {} }; },
+    createBindGroup() {},
+  };
+  const buffer = { size: 512, usage: 136 };
+  const origin = { buffer, offset: 256, size: 16 };
+  const pending = createSparkKernel(device, [{ buffer, size: 16 }, origin]);
+  origin.offset = 0;
+  const sparks = await pending;
+  const encoder = { beginComputePass: () => ({
+    setPipeline() {}, setBindGroup() {}, dispatchWorkgroups() {}, end() {},
+  }) };
+  assert.throws(() => sparks.stageOrigin(1, 2, 3, 4), RangeError);
+  sparks.stageOrigin(0, 2, 3, 4);
+  sparks.encode(encoder, 0);
+  assert.deepEqual(writes, []);
+  sparks.encode(encoder, 1);
+  sparks.encode(encoder, 1);
+  assert.deepEqual(writes, [[256, 16]]);
+});

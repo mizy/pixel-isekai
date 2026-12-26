@@ -1,4 +1,5 @@
-import { replaceField, type Change } from '../settlements/settle';
+import { present } from './battleFeedback';
+import { type Change } from '../settlements/settle';
 import { RECIPES, planCraft } from '../../crafting';
 import { MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
 import { quoteAction, type Action, type Economy } from '../../economy';
@@ -12,6 +13,8 @@ import type { PlayState } from './state';
 export function createTrade(
   session: Pick<
     PlayState,
+    | 'occupation'
+    | 'quests'
     | 'quest'
     | 'equipment'
     | 'hasAdventurerOutfit'
@@ -54,13 +57,13 @@ export function createTrade(
     const changes: Change[] = [
       session.inventory.prepare(next.items),
       session.gear.prepare({ ownedWeapons: next.ownedWeapons, levels: next.levels, equip: next.equip }),
-      replaceField(session, 'side', next.side),
     ];
+    if (action.kind === 'story') changes.push(session.quests.prepareSide(action.branch));
     if (anchorId && next.stability !== undefined)
-      changes.push(replaceField(session.strongholds[anchorId], 'stability', next.stability));
+      changes.push(session.occupation.prepareRepair(anchorId, next.stability));
     if (!commit(changes)) return '交易状态已变化，请重试';
-    session.audio.play('trade');
     session.saveNow();
+    present(() => session.audio.play('trade'));
     return result;
   }
 

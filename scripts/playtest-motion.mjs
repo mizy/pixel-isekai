@@ -9,9 +9,8 @@ try {
   // These probes intercept CanvasRenderingContext2D.drawImage. The renderer
   // smoke test and shared frame-selection tests cover the WebGPU path.
   const url = new URL(process.argv[2] || 'http://localhost:5183/');
-  url.searchParams.set('renderer', 'canvas');
   await page.goto(url.href, {waitUntil:'domcontentloaded'});
-  await page.waitForSelector('body[data-ready]');
+  await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
   const counts = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     g.debugNewGame(0, true);
@@ -65,26 +64,29 @@ try {
     }
     p.attackT = 0;
     result.cast = sample((t) => {
-      g.pendingSkill = t < .5 ? { t: 1-2*t, windup: 1 } : null;
+      g.casting.cancel(); if (t < .5) g.casting.begin({ t: 1-2*t, windup: 1 });
       p.castT = .52 * (1-t);
     });
     requireCells(4);
     p.castT = 0;
-    result.jump = sample((t) => (g.jump = { total: 1, t: 1 - t }));
+    result.jump = sample((t) => (g.actions.leap({ total: 1, t: 1 - t })));
     requireCells(4);
-    g.jump = null;
+    g.actions.land();
     return result;
   });
   console.log(counts);
   assert.equal(counts.idle, 1);
   for (const [state, n] of Object.entries(counts)) if (state !== 'idle') assert(n >= 10, state);
 
-  // NPC 朝上走：应采样背面步态条（walkBack）的多帧，驻足时用背面立绘（castBack）。
+  // NPC 朝上走：应采样骨骼烘焙图集背面行的多帧，驻足时用背面立绘（castBack）。
   const npcBack = await page.evaluate(async () => {
     const g = window.__pixelIsekai.game;
     const a = g.assets.actors;
     if (!a || !a.castBack || !a.walkBack) throw Error('背面角色图集缺失');
     const n = g.npcs.find((x) => x.wander);
+    const cell = Array.from({ length: 14 }, (_, i) => i + 2).find(i => a.clips.owner(i) === n.id);
+    if (cell === undefined) throw Error('缺少居民行走图集 ' + n.id);
+    const back = a.clips.find(cell, 'walk').sample('up', 0, 0);
     const p = g.player;
     p.x += 160;
     for (const other of g.npcs) if (other !== n) g.residents.capture.stage(other, 0, 0);
@@ -92,9 +94,16 @@ try {
     g.residents.capture.direct(n, n.x, n.y - 120, true);
     g.debugCamera(n.x - 240, n.y - 210);
     const walk = new Set(), idle = new Set();
-    const orig = CanvasRenderingContext2D.prototype.drawImage;
-    CanvasRenderingContext2D.prototype.drawImage = function (...args) {
-      if (args[0] === a.walkBack && args.length === 9) walk.add(args[1] + ',' + args[2]);
+    // Explicitly sample the shared sprite selection on a detached surface.
+    // The live WebGPU scene does not issue Canvas drawImage calls.
+    const surface = document.createElement('canvas');
+    surface.width = 480;
+    surface.height = 270;
+    const ctx = surface.getContext('2d');
+    const sample = () => g.renderDepthEntities(ctx, n.x - 240, n.y - 210);
+    const orig = ctx.drawImage;
+    ctx.drawImage = function (...args) {
+      if (args[0] === back.sheet && args.length === 9 && args[2] === back.sy) walk.add(args[1] + ',' + args[2]);
       if (args[0] === a.castBack && args.length === 9) idle.add(args[1] + ',' + args[2]);
       return orig.apply(this, args);
     };
@@ -103,15 +112,19 @@ try {
       let movingUp = 0;
       for (let i = 0; i < 100 && walk.size < 4; i++) {
         await new Promise((r) => setTimeout(r, 60));
+        sample();
         if (n.moving && n.dir === 'up') movingUp++;
         else if (n.dir !== 'up' || (!n.moving && i > 4)) aim();
       }
       // 停止指路，等它走到目标驻足，采样背面立绘。
       g.residents.capture.direct(n, n.x, n.y);
-      for (let i = 0; i < 60 && idle.size < 1; i++) await new Promise((r) => setTimeout(r, 60));
+      for (let i = 0; i < 60 && idle.size < 1; i++) {
+        await new Promise((r) => setTimeout(r, 60));
+        sample();
+      }
       return { id: n.id, movingUp, walk: [...walk], idle: [...idle] };
     } finally {
-      CanvasRenderingContext2D.prototype.drawImage = orig;
+      ctx.drawImage = orig;
     }
   });
   console.log('npcBack', npcBack);

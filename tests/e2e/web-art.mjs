@@ -13,7 +13,7 @@ const errors = [];
 let browser, reference;
 try {
   browser = await chromium.launch({ channel: 'chrome' });
-  for (const mode of ['webgpu', 'canvas']) {
+  for (const mode of ['webgpu', 'legacy-query']) {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('response', (r) => {
@@ -23,14 +23,29 @@ try {
     page.on('console', (m) => {
       if (m.type() === 'error' || m.text().includes('ValidationError')) errors.push(m.text());
     });
-    await page.goto(server.resolvedUrls.local[0] + '?renderer=' + mode);
+    await page.goto(server.resolvedUrls.local[0] + (mode === 'legacy-query' ? '?renderer=canvas' : ''));
     await page.waitForFunction(() => window.__pixelIsekai?.game);
     await page.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
+    await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      const actors = g.assets.actors;
+      for (let cell = 2; cell < 16; cell++) {
+        const rig = actors.rigs.find(cell);
+        if (!rig?.motion('greet') || rig.actorId !== actors.clips.owner(cell))
+          throw Error('Missing town rig ' + cell);
+      }
+      const mira = g.npcs.find(n => n.id === 'mira');
+      g.debugTalk('mira');
+      if (mira.customClip?.id !== 'greet') throw Error('Missing greeting');
+      g.residents.advanceMotions(1);
+      if (mira.customClip) throw Error('Greeting did not finish');
+      g.debugNewGame(0, true);
+    });
     async function capture(label) {
       await page.waitForFunction(
         (mode) => {
           const g = window.__pixelIsekai.game;
-          return document.body.dataset.renderer === mode && g.fadeIn === 0 && g.mode === 'play';
+          return document.body.dataset.renderer === 'webgpu' && g.fadeIn === 0 && g.mode === 'play';
         },
         mode,
         { timeout: 10000 },
@@ -49,8 +64,11 @@ try {
         ['skill', a.actors.skill, 4, 4],
         ['royal', a.actors.royal, 4, 4],
         ['royalSkill', a.actors.royalSkill, 4, 4],
-        ['mira', a.actors.clips.find(2, 'walk').sample('down', 0, 0).sheet, 8, 3],
-        ['rosa', a.actors.clips.find(6, 'walk').sample('down', 0, 0).sheet, 8, 3],
+        ...Array.from({ length: 14 }, (_, i) => {
+          const cell = i + 2;
+          if (!a.actors.skins[cell]) throw Error('Missing parts for ' + cell);
+          return [a.actors.clips.owner(cell), a.actors.clips.find(cell, 'walk').sample('down', 0, 0).sheet, 8, 3];
+        }),
         ['walk', a.actors.walk, 8, 16],
         ['walkBack', a.actors.walkBack, 8, 16],
         ['slime', a.sprites.slime, 16, 4],
@@ -91,7 +109,7 @@ try {
     await capture('night');
     await page.evaluate(() => window.__pixelIsekai.game.debugEnterDungeon());
     await capture('dungeon');
-    if (mode === 'canvas') await writeFile(dir + '/index.html', gallery(await page.evaluate(sampleGallery)));
+    if (mode === 'legacy-query') await writeFile(dir + '/index.html', gallery(await page.evaluate(sampleGallery)));
     await page.close();
     let total = 0;
     for (const [key, { width, height, cells }] of Object.entries(report)) {
@@ -109,7 +127,7 @@ try {
         total += row.length;
       }
     }
-    assert.equal(total, 464);
+    assert.equal(total, 416 + 14 * 3 * 8);
     if (reference) assert.deepEqual(report, reference);
     reference = report;
     console.log(mode, total, 'active sprite cells');

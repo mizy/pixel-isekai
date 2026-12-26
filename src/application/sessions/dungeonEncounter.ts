@@ -1,3 +1,5 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import {
   bossAction, bossMoveEffect, dungeonTurn, PHASE_RESET, phaseReinforcements,
   reinforcementPoint, stepBoss, stepCharge, volleyOrb,
@@ -5,54 +7,20 @@ import {
 import type { Monster } from '../../data';
 import { COLOR, H, PLACES, TILE, W } from '../../data';
 import { createDungeon } from '../../world';
-import type { PlayState } from './state';
+
+export const dungeonEncounterPort = sessionPort(
+  ['flight', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
+    'quests', 'story', 'resetScene', 'audio', 'createMonster', 'cam', 'addToast', 'activeSlot',
+    'saveNow', 'leaveDungeon', 'burst', 'resetDungeonMonsters', 'camToPlayer', 'addFloater',
+    'damagePlayer', 'grantReward', 'say', 'updateBoss', 'bossPhaseShift', 'execBossMove',
+    'gainExp'],
+  ['inDungeon', 'dungeon', 'pickups', 'toasts', 'bannerT', 'bannerTitle', 'bannerSub',
+    'hintBarT', 'glitchT', 'thought', 'cutsceneFlash', 'deathInDungeon', 'mode', 'fadeIn',
+    'dungeonReturnPos'],
+);
 
 export function createDungeonEncounter(
-  session: Pick<
-    PlayState,
-    | 'entities'
-    | 'inDungeon'
-    | 'dungeonReturnPos'
-    | 'dungeon'
-    | 'resetScene'
-    | 'toasts'
-    | 'thought'
-    | 'mode'
-    | 'pickups'
-    | 'projectiles'
-    | 'conversation'
-    | 'cutsceneFlash'
-    | 'resetDungeonMonsters'
-    | 'player'
-    | 'motion'
-    | 'bannerT'
-    | 'fadeIn'
-    | 'hintBarT'
-    | 'cam'
-    | 'addToast'
-    | 'audio'
-    | 'saveNow'
-    | 'activeSlot'
-    | 'leaveDungeon'
-    | 'deathInDungeon'
-    | 'camToPlayer'
-    | 'createMonster'
-    | 'updateBoss'
-    | 'damagePlayer'
-    | 'bossPhaseShift'
-    | 'execBossMove'
-    | 'burst'
-    | 'rng'
-    | 'addFloater'
-    | 'glitchT'
-    | 'story'
-    | 'quests'
-    | 'gainExp'
-    | 'grantReward'
-    | 'say'
-    | 'bannerTitle'
-    | 'bannerSub'
-  >,
+  session: ReturnType<typeof dungeonEncounterPort>,
 ) {
   function bossActions(m: Readonly<Monster>) {
     if (!session.dungeon?.monsters.includes(m)) return null;
@@ -63,8 +31,9 @@ export function createDungeonEncounter(
   // ---------- 第四幕：腐朽地牢内部 / 哥布林王 ----------
   function enterDungeon(): void {
     if (session.inDungeon) return;
-    session.dungeonReturnPos = { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE };
     const data = createDungeon();
+    if (!session.entities.canSpawnMonsters(data.monsterSpawns.length + 1)) return;
+    session.dungeonReturnPos = { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE };
     session.dungeon = {
       data,
       monsters: [],
@@ -77,7 +46,7 @@ export function createDungeonEncounter(
     session.resetScene();
     session.mode = 'play';
     session.pickups = [];
-    session.projectiles = [];
+    session.flight.clear();
     session.conversation.close();
     session.cutsceneFlash = false;
     session.resetDungeonMonsters();
@@ -86,12 +55,11 @@ export function createDungeonEncounter(
     session.bannerT = 0;
     session.fadeIn = 1;
     session.hintBarT = 10;
-    session.cam.x = Math.max(0, Math.min(Math.max(0, data.width - W), p.x - W / 2));
-    session.cam.y = Math.max(0, Math.min(Math.max(0, data.height - H), p.y - H / 2));
+    session.camera.move(Math.max(0, Math.min(Math.max(0, data.width - W), p.x - W / 2)), Math.max(0, Math.min(Math.max(0, data.height - H), p.y - H / 2)));
     session.toasts = [];
     session.thought = null;
-    session.addToast('深处传来锁链与低吼——哥布林王就在石廊尽头', COLOR.text);
-    session.audio.play('quest');
+    present(() => session.addToast('深处传来锁链与低吼——哥布林王就在石廊尽头', COLOR.text));
+    present(() => session.audio.play('quest'));
     session.saveNow();
   }
 
@@ -103,21 +71,22 @@ export function createDungeonEncounter(
       session.motion.face('up');
       if (!session.saveNow()) {
         session.motion.face(facing);
-        session.addToast('保存失败，请检查存储空间后在石阶重试', COLOR.red);
+        present(() => session.addToast('保存失败，请检查存储空间后在石阶重试', COLOR.red));
         return;
       }
     }
     session.leaveDungeon();
-    if (showToast) session.addToast('你沿着石阶回到了地面', COLOR.cyan);
+    if (showToast) present(() => session.addToast('你沿着石阶回到了地面', COLOR.cyan));
   }
 
   function leaveDungeon(): void {
     session.toasts = [];
+    for (const m of session.dungeon?.monsters ?? []) session.entities.releaseMonster(m);
     session.inDungeon = false;
     session.dungeon = null;
     session.deathInDungeon = false;
     session.resetScene();
-    session.projectiles = [];
+    session.flight.clear();
     session.pickups = [];
     session.conversation.close();
     session.motion.respawn(session.dungeonReturnPos, 'up');
@@ -129,6 +98,8 @@ export function createDungeonEncounter(
   function resetDungeonMonsters(): void {
     const d = session.dungeon;
     if (!d) return;
+    if (!session.entities.canSpawnMonsters(d.data.monsterSpawns.length + 1, d.monsters)) return;
+    for (const m of d.monsters) session.entities.releaseMonster(m);
     d.monsters = [];
     d.boss = null;
     d.bossStarted = false;
@@ -188,11 +159,17 @@ export function createDungeonEncounter(
       boss.stop();
       return;
     }
+    // Leave an expired telegraph pending until the whole volley fits.
+    if (step.kind === 'telegraph' && step.execute && m.bossMove === 'volley') {
+      const effect = bossMoveEffect(m.bossMove, step.phase, m, p);
+      if (effect?.kind === 'volley' && session.entities.canSpawnProjectiles?.(effect.count) === false) return;
+    }
+    if (step.shifted && !canReinforce(d.monsters)) return;
     if (step.activate) {
       if (!boss.activate()) return;
       d.bossStarted = true;
       d.entered = true;
-      session.audio.play('hurt');
+      present(() => session.audio.play('hurt'));
     }
     if (step.shifted) {
       if (!boss.shift(step.phase)) return;
@@ -210,7 +187,7 @@ export function createDungeonEncounter(
       if (charge.damage !== null) {
         session.damagePlayer(charge.damage, m);
       }
-      session.burst(m.x, m.y - 10, '#c9b8ff', 2);
+      present(() => session.burst(m.x, m.y - 10, '#c9b8ff', 2));
       if (charge.recovery) boss.recover(charge.recovery.bossActT);
       return;
     }
@@ -219,36 +196,38 @@ export function createDungeonEncounter(
     if (!boss.act(action, dt, d.data)) return;
     if (action.kind === 'windup') {
       const label = { slam: '重砸！', volley: '碎石弹幕！', charge: '冲锋！' };
-      session.addFloater(m.x, m.y - 72, label[action.move.bossMove], '#ffb0b0');
+      present(() => session.addFloater(m.x, m.y - 72, label[action.move.bossMove], '#ffb0b0'));
     } else if (action.attack) {
       session.damagePlayer(action.attack.damage, m);
     }
   }
 
+  function reinforcementCount(monsters: readonly Monster[]) {
+    return phaseReinforcements(monsters.filter(m => !m.dead && m.role === 'summon').length);
+  }
+
+  function canReinforce(monsters: readonly Monster[]) {
+    return session.entities.canSpawnMonsters?.(reinforcementCount(monsters)) !== false;
+  }
+
   function bossPhaseShift(m: Readonly<Monster>): void {
     const boss = bossActions(m);
-    if (!boss) return;
-    session.audio.play('hurt');
-    session.burst(m.x, m.y - 20, '#ff7a5a', 22);
-    session.glitchT = 0.5;
     const d = session.dungeon;
-    if (d) {
-      const adds = d.monsters.filter((mm) => !mm.dead && mm.role === 'summon').length;
-      const want = phaseReinforcements(adds);
-      for (let i = 0; i < want; i++) {
-        const { x: sx, y: sy } = reinforcementPoint(d.data.bossSpawn, i, session.rng.behavior());
-        const add = session.createMonster('goblin', sx, sy, 'summon', {
-          name: '哥布林亲卫',
-          hp: 20,
-          dmg: 8,
-          exp: 12,
-          inkDrop: 1,
-        });
-        d.monsters.push(add);
-        session.burst(sx, sy - 8, '#b58cff', 8);
-      }
+    if (!boss || !d || !canReinforce(d.monsters)) return;
+    const want = reinforcementCount(d.monsters);
+    const adds: Monster[] = [];
+    for (let i = 0; i < want; i++) {
+      const { x, y } = reinforcementPoint(d.data.bossSpawn, i, session.rng.behavior());
+      adds.push(session.createMonster('goblin', x, y, 'summon', {
+        name: '哥布林亲卫', hp: 20, dmg: 8, exp: 12, inkDrop: 1,
+      }));
     }
+    d.monsters.push(...adds);
     boss.resetPhase(PHASE_RESET.bossActT);
+    session.glitchT = 0.5;
+    present(() => session.audio.play('hurt'));
+    present(() => session.burst(m.x, m.y - 20, '#ff7a5a', 22));
+    for (const add of adds) present(() => session.burst(add.x, add.y - 8, '#b58cff', 8));
   }
 
   function execBossMove(m: Readonly<Monster>): void {
@@ -259,19 +238,23 @@ export function createDungeonEncounter(
     if (!boss) return;
     const effect = bossMoveEffect(m.bossMove ?? null, m.bossPhase ?? 1, m, p);
     if (effect?.kind === 'slam') {
-      session.burst(m.x, m.y - 8, '#ff9a5a', 18);
-      session.glitchT = Math.max(session.glitchT, 0.35);
-      session.audio.play('explode');
       if (effect.damage !== null) session.damagePlayer(effect.damage, m);
+      present(() => session.burst(m.x, m.y - 8, '#ff9a5a', 18));
+      session.glitchT = Math.max(session.glitchT, 0.35);
+      present(() => session.audio.play('explode'));
     } else if (effect?.kind === 'volley') {
-      for (let i = 0; i < effect.count; i++) {
-        const orb = volleyOrb(m, i, effect.count, session.rng.combat());
-        session.projectiles.push(session.entities.projectile(orb));
-      }
-      session.audio.play('fireball');
+      const make = (i: number) => volleyOrb(m, i, effect.count, session.rng.combat());
+      const batch = session.entities.spawnProjectiles
+        ? session.entities.spawnProjectiles(effect.count, make)
+        : Array.from({ length: effect.count }, (_, i) => session.entities.projectile(make(i)));
+      if (!batch) return;
+      session.flight.append(...batch);
+      boss.finishMove();
+      present(() => session.audio.play('fireball'));
+      return;
     } else if (effect?.kind === 'charge') {
       if (!boss.startCharge(effect.duration)) return;
-      session.audio.play('slash');
+      present(() => session.audio.play('slash'));
     }
     boss.finishMove();
   }
@@ -279,24 +262,26 @@ export function createDungeonEncounter(
   function onBossDefeated(m: Readonly<Monster>): void {
     const d = session.dungeon;
     if (!d || d.boss !== m || !session.entities.defeatMonster(m, true)) return;
-    session.projectiles = [];
+    session.flight.clear();
     d.boss = null;
     d.bossDefeatedHere = true;
     d.monsters = [];
-    session.burst(m.x, m.y - 20, '#ffd27a', 36);
-    session.burst(m.x, m.y - 20, '#7fe7ff', 24);
-    session.audio.play('levelup');
     session.glitchT = 2.0;
     session.quests.defeat('boss', true);
-    session.gainExp(m.exp);
-    if (session.story.defeatBoss()) {
-      const gained = session.grantReward({ coin: 60, ink: 20, potion: 2, crown: 1 });
-      // Publish one completed reward and quest state before dialogue can yield to pagehide or autosave.
+    const first = session.story.defeatBoss();
+    const gained = session.grantReward(first ? { coin: 60, ink: 20, potion: 2, crown: 1 } : { coin: 20, ink: 5 });
+    if (first) {
       session.story.finalizePage();
       session.quests.finishDungeon();
-      session.addToast(`击败哥布林王！${gained}`, COLOR.gold);
+    }
+    session.gainExp(m.exp);
+    present(() => session.burst(m.x, m.y - 20, '#ffd27a', 36));
+    present(() => session.burst(m.x, m.y - 20, '#7fe7ff', 24));
+    present(() => session.audio.play('levelup'));
+    if (first) {
+      present(() => session.addToast(`击败哥布林王！${gained}`, COLOR.gold));
       session.bannerT = 0;
-      session.say(
+      present(() => session.say(
         '第一页',
         12,
         [
@@ -311,14 +296,13 @@ export function createDungeonEncounter(
           session.bannerT = 4.2;
           session.bannerTitle = '镇子定稿 · 去写下第 0 笔';
           session.bannerSub = '不再每天回到开头 · 第 0 笔会收笔这一页、翻到下一页';
-          session.addToast('镇子定稿！世界边缘的裂隙在等你（西 / 北尽头）', COLOR.gold);
-          session.audio.play('quest');
           session.saveNow();
+          present(() => session.addToast('镇子定稿！世界边缘的裂隙在等你（西 / 北尽头）', COLOR.gold));
+          present(() => session.audio.play('quest'));
         },
-      );
+      ));
     } else {
-      const gained = session.grantReward({ coin: 20, ink: 5 });
-      session.addToast(`哥布林王再次倒下（镇子早已定稿）· ${gained}`, COLOR.gold);
+      present(() => session.addToast(`哥布林王再次倒下（镇子早已定稿）· ${gained}`, COLOR.gold));
       session.saveNow();
     }
   }

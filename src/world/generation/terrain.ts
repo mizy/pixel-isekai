@@ -27,9 +27,9 @@ export function terrain(context: ReturnType<typeof districts>): World {
     tileSrcPx,
     turf,
     entries,
-    motion,
     fronts,
     districts,
+    clearDecorationFrames,
     visibleDecorations,
     scenery,
   } = context;
@@ -123,7 +123,6 @@ export function terrain(context: ReturnType<typeof districts>): World {
   }
 
   const drawMotion: World['drawMotion'] = (ctx, camX, camY, time, low, W = BASE_W, H = BASE_H) => {
-    motion.time = low ? Math.floor(time * 10) / 10 : time;
     const phase = Math.floor(time * (low ? 3 : 8));
     for (
       let tz = Math.max(0, Math.floor((camY - 4) / TILE));
@@ -392,6 +391,7 @@ export function terrain(context: ReturnType<typeof districts>): World {
     drawStatic,
     visibleTerrainChunks,
     drawMotion,
+    clearDecorationFrames,
     visibleDecorations,
     scenery,
     get cachedChunks() {

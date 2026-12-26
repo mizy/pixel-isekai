@@ -1,3 +1,4 @@
+import { sessionBoundaries } from './session-boundaries.mjs';
 import { checkActorWrites } from './actor-writes.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
@@ -8,6 +9,11 @@ const list = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z']
 const files = [...new Set(list.split('\0'))].filter(f => f && existsSync(f) && statSync(f).isFile());
 const read = path => readFileSync(path, 'utf8');
 const issues = inspect(process.cwd(), files);
+for (const file of files) {
+  if (file.startsWith('src/') && file.endsWith('.ts') || file === 'tools/skeleton/studio/preview.mjs') {
+    issues.push(...sessionBoundaries(file, read(file)));
+  }
+}
 issues.push(...checkActorWrites(process.cwd()));
 const active = new Set(), visited = new Set();
 function validate(name) {

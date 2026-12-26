@@ -12,7 +12,8 @@ export type DrawJob = {
   y0: number;
   y1: number;
   y: number;
-  draw: (c: CanvasRenderingContext2D) => void;
+  motion?: 'wheel' | 'laundry';
+  draw: (c: CanvasRenderingContext2D, time: number) => void;
 };
 export function townScenery(
   layout: ReturnType<typeof worldLayout>,
@@ -42,7 +43,6 @@ export function townScenery(
   for (const b of buildings) if (b.kind === 'house') houseIndexByBuilding.set(b, houseCounter++);
   const jobs: DrawJob[] = [];
   const entries: { x: number; y: number; width: number; door: number; guild: boolean }[] = [];
-  const motion = { time: 0 };
   for (const b of buildings) {
     const x = b.tx * TILE,
       y = b.tz * TILE;
@@ -230,7 +230,8 @@ export function townScenery(
         y,
         radius: width * 0.42,
         occlude: tiles * TILE * 0.49,
-        draw(c) {
+        motion: cell === 5 ? 'wheel' : undefined,
+        draw(c, time) {
           c.imageSmoothingEnabled = true;
           if (extra) cottage(c, lanes, sx, sy, sw, sh, x - width / 2, y, width, totalH);
           else c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - totalH + drop, width, totalH);
@@ -239,14 +240,14 @@ export function townScenery(
             c.translate(x + width * 0.257, y - height * 0.302 + drop);
             c.save();
             c.scale(((width / sw) * 71) / 24, ((totalH / sh) * 84) / 24);
-            c.rotate(motion.time * 0.78);
+            c.rotate(time * Math.PI / 4);
             c.beginPath();
             c.arc(0, 0, 11.6, 0, Math.PI * 2);
             c.clip();
             c.drawImage(lanes, 657, 366, 71, 84, -12, -12, 24, 24);
             c.restore();
             for (let i = 0; i < 7; i++) {
-              const t = (motion.time * 1.65 + i / 7) % 1;
+              const t = (time * 1.625 + i / 7) % 1;
               c.fillStyle = i % 2 ? '#89def5' : '#ddffff';
               c.fillRect(-7 - t * 10, height * 0.24 + t * 6 - 4 * Math.sin(t * Math.PI), 1.4, 1);
             }
@@ -288,7 +289,8 @@ export function townScenery(
       y1: y,
       y,
       radius: 2,
-      draw(c) {
+      motion: 'laundry',
+      draw(c, time) {
         c.fillStyle = '#492b2a';
         for (const post of [x, x + 76]) c.fillRect(post, y - 24, 2, 24);
         c.strokeStyle = '#503334';
@@ -300,7 +302,7 @@ export function townScenery(
         for (const [i, color] of ['#fff5cf', '#7bb1bb', '#df8876', '#fff3d6'].entries()) {
           const left = x + 8 + i * 17,
             top = y - 20 - Math.abs(i - 1.5) * 1.5;
-          const drift = Math.sin(motion.time * 2 + i) * 1.7;
+          const drift = Math.sin(time * Math.PI / 2 + i) * 1.7;
           c.fillStyle = color;
           c.beginPath();
           c.moveTo(left, top);
@@ -351,6 +353,6 @@ export function townScenery(
   return {
     ...layout,
     tileset, env, decor, lanes, guild, paving,
-    tileSrcPx, turf, envHd, jobs, entries, motion, market,
+    tileSrcPx, turf, envHd, jobs, entries, market,
   };
 }

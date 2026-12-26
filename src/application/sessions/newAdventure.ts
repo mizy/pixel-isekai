@@ -1,3 +1,5 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import type { Monster, MonsterKind, MonsterRole } from '../../data';
 import {
   EXPLORE_GRID,
@@ -9,122 +11,49 @@ import {
   strongholdAnchorPos,
   type StrongholdDef,
 } from '../../data';
-import { createRandomStreams } from '../random-streams/random';
 import { spawnMonster } from '../../characters';
-import type { PlayState } from './state';
+
+export const newAdventurePort = sessionPort(
+  ['jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world', 'saveImport',
+    'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
+    'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
+    'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
+    'panelTab', 'focus', 'pauseSel', 'inventory', 'quests', 'progression', 'skillSel',
+    'strongholds', 'freshStrongholds', 'nightTide', 'story', 'endingSel', 'resetScene',
+    'audio', 'openSpawnPos', 'createMonster', 'createGuard', 'cam'],
+  ['arcFx', 'floaters', 'npcs', 'inDungeon', 'dungeon', 'forgeMsg', 'alternateWeapon',
+    'saveFailed', 'playTime', 'pickups', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
+    'shopMsg', 'bannerT', 'bannerTitle', 'bannerSub', 'hintBarT', 'glitchT', 'deathT',
+    'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT', 'nextTideAbs',
+    'anchorId', 'anchorMsg', 'anchorTeleport', 'poiFound', 'exploredRows', 'seenRegions',
+    'exploreT', 'thought', 'reviveFxT', 'cutsceneFlash', 'deathInDungeon', 'monsters',
+    'interactables'],
+);
 
 export function createNewAdventure(
-  session: Pick<
-    PlayState,
-    | 'saveImport'
-    | 'entities'
-    | 'rng'
-    | 'gear'
-    | 'side'
-    | 'forgeSel'
-    | 'forgeMsg'
-    | 'alternateWeapon'
-    | 'saveFailed'
-    | 'player'
-    | 'resetPlayer'
-    | 'hitstopT'
-    | 'shakeT'
-    | 'shakeMag'
-    | 'lockTarget'
-    | 'lockT'
-    | 'pendingSkill'
-    | 'jump'
-    | 'dash'
-    | 'arcFx'
-    | 'comboHits'
-    | 'worldClock'
-    | 'playTime'
-    | 'pickups'
-    | 'projectiles'
-    | 'particles'
-    | 'floaters'
-    | 'toasts'
-    | 'pendingIncome'
-    | 'conversation'
-    | 'panelTab'
-    | 'focus'
-    | 'pauseSel'
-    | 'pauseConfirm'
-    | 'shopNpc'
-    | 'shopMsg'
-    | 'bannerT'
-    | 'bannerTitle'
-    | 'bannerSub'
-    | 'hintBarT'
-    | 'jBuffered'
-    | 'glitchT'
-    | 'deathT'
-    | 'inventory'
-    | 'quests'
-    | 'prologueSeen'
-    | 'prologueMode'
-    | 'prologue'
-    | 'progression'
-    | 'skillSel'
-    | 'panelMsg'
-    | 'panelMsgT'
-    | 'strongholds'
-    | 'freshStrongholds'
-    | 'nightTide'
-    | 'nextTideAbs'
-    | 'story'
-    | 'anchorId'
-    | 'anchorMsg'
-    | 'anchorTeleport'
-    | 'poiFound'
-    | 'exploredRows'
-    | 'seenRegions'
-    | 'exploreT'
-    | 'thought'
-    | 'reviveFxT'
-    | 'endingSel'
-    | 'cutsceneFlash'
-    | 'inDungeon'
-    | 'dungeon'
-    | 'deathInDungeon'
-    | 'resetScene'
-    | 'audio'
-    | 'residents'
-    | 'npcs'
-    | 'world'
-    | 'monsters'
-    | 'openSpawnPos'
-    | 'createMonster'
-    | 'createGuard'
-    | 'interactables'
-    | 'cam'
-  >,
+  session: ReturnType<typeof newAdventurePort>,
 ) {
-  function resetRun(): void {
+  function resetRun(extraMonsters = 0): boolean {
+    const count = STRONGHOLDS.reduce((n, def) => n + def.guardCount, session.world.monsterSpawns.length);
+    if (!Number.isSafeInteger(extraMonsters) || extraMonsters < 0 ||
+        !session.entities.canSpawnMonsters(count + extraMonsters, 'all')) return false;
     session.saveImport.cancel();
     session.entities.sync([], []);
-    session.rng = createRandomStreams(99173);
+    session.resetRandom();
     session.gear.reset();
     session.progression.reset();
-    session.side = 'idle';
     session.forgeMsg = '';
     session.alternateWeapon = false;
     session.saveFailed = false;
     session.resetPlayer();
-    session.hitstopT = 0;
-    session.shakeT = 0;
-    session.shakeMag = 0;
-    session.lockTarget = null;
-    session.lockT = 0;
-    session.pendingSkill = null;
-    session.jump = null;
-    session.dash = null;
+    session.actions.reset();
+    session.camera.reset();
+    session.casting.cancel();
     session.arcFx = [];
-    session.comboHits = 0;
     session.worldClock.set(1,20);
     session.playTime = 0;
     session.pickups = [];
-    session.projectiles = [];
+    session.flight.clear();
     session.particles.clear();
     session.floaters = [];
     session.toasts = [];
@@ -138,7 +67,6 @@ export function createNewAdventure(
     session.bannerTitle = '';
     session.bannerSub = '';
     session.hintBarT = 10;
-    session.jBuffered = false;
     session.glitchT = 0;
     session.deathT = 0;
     session.inventory.reset();
@@ -148,7 +76,7 @@ export function createNewAdventure(
     session.prologue = null;
     session.panelMsg = null;
     session.panelMsgT = 0;
-    session.strongholds = session.freshStrongholds();
+    session.occupation.restore();
     session.nightTide.reset();
     session.nextTideAbs = 21;
     session.story.reset();
@@ -166,7 +94,7 @@ export function createNewAdventure(
     session.dungeon = null;
     session.deathInDungeon = false;
     session.resetScene();
-    session.audio.setMusic(false);
+    present(() => session.audio.setMusic(false));
 
     session.npcs = session.residents.reset(session.world.npcSpawns, session.rng);
 
@@ -217,8 +145,8 @@ export function createNewAdventure(
       });
     });
 
-    session.cam.x = Math.max(0, Math.min(WORLD - W, session.player.x - W / 2));
-    session.cam.y = Math.max(0, Math.min(WORLD - H, session.player.y - H / 2));
+    session.camera.move(Math.max(0, Math.min(WORLD - W, session.player.x - W / 2)), Math.max(0, Math.min(WORLD - H, session.player.y - H / 2)));
+    return true;
   }
 
   /** 在 (tx,tz) 附近找一个不被阻挡的落点（水/未加载格除外） */

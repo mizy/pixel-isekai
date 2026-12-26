@@ -64,3 +64,11 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 批量预测由 combat 定义几何候选和 CPU 复核，compute 管理提交、队列与解除映射。命中回调可能触发首领死亡并替换弹道数组。应用遇到批次失效时立即结束遍历，清除该批拖尾与预测，禁止把旧幸存弹道写回场景。地牢复活会重置本场景的订阅、动作前摇和锁定。
 
 listenerCount 只属于命中源所有者，不随 events 交给订阅者。inFlight 度量当前连接是否有在途候选批次。collisionView 只透传网格的只读诊断结果，不改变命中顺序。
+
+## 结算与表现隔离
+
+伤害先由状态所有者结算击退、硬直、死亡和收益，再播放音效、飘字和粒子。飘字使用命中点快照。碰撞只接收临时坐标，回调后再次检查实体代次。表现失败不重试伤害。弹道容量不足时拒绝施法，保留 MP。相关验证见 `battle-safety.test.mjs`、`monster-ownership.test.mjs` 与 Chrome 的 `verifyCombatFailures`。
+
+## 会话接入与生命周期
+
+每局分别构建 `createBattleActions()`、`createCasting()` 和 `createFlight()`。施法取消必须核对原凭据，冲刺接触按动作和目标去重。弹道成员视图冻结，位置与寿命由登记表拥有。批次只允许按原顺序保留成员，命中回调重入不得再次推进同一步。动作取消不抹除已经发出的弹道。

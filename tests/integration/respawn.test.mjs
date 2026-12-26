@@ -10,7 +10,7 @@ const { createCpuArena } = await load('src/memory/index.ts');
 const { createMonsterRoster, spawnMonster, MONSTER_NUMERIC_FIELDS } = await load('src/characters/index.ts');
 const { createEntities } = await load('src/application/sessions/entities.ts');
 const { createMonsterActivity } = await load('src/application/sessions/monsterActivity.ts');
-const { freshStrongholds } = await load('src/application/sessions/initialActors.ts');
+const { createOccupation, freshStrongholds } = await load('src/world/index.ts');
 
 const monsterBytes = (capacity) => capacity * (16 + 8 * MONSTER_NUMERIC_FIELDS.length);
 function monsterRoster(capacity = 4) {
@@ -406,14 +406,16 @@ test('a lost anchor uses the behavior stream regardless of particle quality', as
   for (const lowDetail of [true, false]) {
     const delays = [];
     const session = {
-      lowDetail, strongholds: { [def.id]: { captured: true } },
+      lowDetail, occupation: createOccupation(),
       monsters: [{ dead: true, role: 'normal', homeX: pos.x, homeY: pos.y, respawnT: Infinity }],
       story: { loseStronghold: noop }, tide: { active: false }, clearTideErasers: noop,
       nextTideAbsTime: () => 21, openSpawnPos: () => pos, createGuard: () => ({}),
-      entities: { resumeMonsterRespawn: (_, delay) => delays.push(delay) },
+      entities: { canSpawnMonsters: () => true, resumeMonsterRespawn: (_, delay) => delays.push(delay) },
       rng: { behavior: () => 0.5, effects: () => lowDetail ? 0 : 1 }, audio: { play: noop },
       burst: noop, addToast: noop, reconcileProgress: noop, saveNow: noop,
     };
+    session.strongholds = session.occupation.view;
+    session.occupation.capture(def.id, 0);
     createNightTides(session).loseStronghold(def.id);
     assert.deepEqual(delays, [3.5]);
   }

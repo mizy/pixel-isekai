@@ -50,9 +50,9 @@ function fixture(failures = []) {
           let mode, scene = 'world', x = 10;
           return async (method, params) => {
             if (method === 'Page.navigate') {
-              mode = params.url.endsWith('?renderer=canvas') ? 'canvas' : 'webgpu';
+              mode = 'webgpu';
               assert.match(params.url, /^http:\/\/[\da-f-]+\.localhost:40123\/(\?renderer=canvas)?$/);
-              step(mode);
+              step(params.url.endsWith('?renderer=canvas') ? 'legacy-query' : mode);
               return {};
             }
             if (method === 'Input.dispatchTouchEvent') {
@@ -133,7 +133,7 @@ test('both real probe paths require input, three screenshots and scoped cleanup'
   }
   assert.deepEqual(f.events.slice(f.events.indexOf('webgpu')), [
     'webgpu', 'capture', 'touchStart', 'touchMove', 'touchEnd', 'capture', 'capture', 'close 1',
-    'create', 'attach 2', 'canvas', 'capture', 'touchStart', 'touchMove', 'touchEnd', 'capture', 'capture', 'close 2',
+    'create', 'attach 2', 'legacy-query', 'capture', 'touchStart', 'touchMove', 'touchEnd', 'capture', 'capture', 'close 2',
     'disconnect', 'forward --list', 'forward --remove tcp:45678', 'reverse --list', 'reverse --remove tcp:40123', 'stop',
   ]);
 });
@@ -174,15 +174,12 @@ test('clean rendering cannot mask network, blank frame or cleanup failures', asy
 });
 
 test('rejects stale scenes, fallback, invisible or idle renderers', () => {
-  for (const mode of ['webgpu', 'canvas']) {
-    const valid = frame(mode);
-    assert.ok(rendered(valid, 'world', mode));
-    const invalid = mode === 'webgpu'
-      ? [{ backend: 'canvas' }, { textures: 0 }, { submits: 0 }, { battle: 0 }]
-      : [{ draws: 0 }, { textures: 3 }];
-    for (const patch of [...invalid, { scene: 'dungeon' }, { ticks: 0 }, { visible: false }, { mode: 'title' }])
-      assert.ok(!rendered({ ...valid, ...patch }, 'world', mode));
-  }
+  const valid = frame('webgpu');
+  assert.ok(rendered(valid, 'world', 'webgpu'));
+  assert.ok(!rendered(frame('canvas'), 'world', 'canvas'));
+  for (const patch of [{ backend: 'canvas' }, { textures: 0 }, { submits: 0 }, { battle: 0 },
+    { scene: 'dungeon' }, { ticks: 0 }, { visible: false }, { mode: 'title' }])
+    assert.ok(!rendered({ ...valid, ...patch }, 'world', 'webgpu'));
 });
 
 test('only the new CDP session receives errors and disconnect closes just the transport', async () => {

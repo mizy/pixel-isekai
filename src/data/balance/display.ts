@@ -5,7 +5,7 @@ export const TILE = 16;
 export const MAP_TILES = 384;
 export const WORLD = MAP_TILES * TILE;
 export const TITLE = '像素尽头';
-export const VERSION = 'v1.12.0';
+export const VERSION = 'v1.13.0';
 
 export const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 

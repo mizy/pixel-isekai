@@ -1,3 +1,4 @@
+import { testSession } from '../integration/test-session.mjs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
@@ -8,17 +9,16 @@ const session = async (name) =>
   (await runnerImport(resolve('src/application/sessions', name + '.ts'), { configFile: false })).module;
 const { initialState } = await session('state');
 const { createSaveSlots } = await session('saveSlots');
-const { createSettlementPainting } = await session('settlementPainting');
+const { createSettlementPainting } = await load('scenes');
 const { createSceneQueries } = await session('sceneQueries');
 const { webDevices } = await load('platform');
-const { createCpuArena } = await load('memory');
 const { createInventory } = await load('inventory');
 const { defaultSave } = await load('saves');
 
 function game(devices) {
   const world = { playerSpawn: { x: 80, y: 100 } };
   const g = initialState(createInventory(), { sprites: { slime: {} } }, {}, world, {},
-    createCpuArena(1024 * 1024), () => g, undefined, undefined, devices);
+    testSession(), () => g, undefined, undefined, devices);
   const sounds = [];
   return Object.assign(g, createSaveSlots(g), createSettlementPainting(g), createSceneQueries(g), {
     sounds, audio: { play: (id) => sounds.push(id) }, clearMonsterFrames() {},

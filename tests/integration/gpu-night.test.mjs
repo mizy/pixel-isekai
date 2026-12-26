@@ -187,7 +187,7 @@ test('GPU parameters reproduce Canvas pixel grid, pulse, palette and finale coun
 });
 
 test('renderNight submits once or paints the original Canvas dots, with no leaked overlay command', async (t) => {
-  const { createBattlePainting, paintGpuOverlay } = await load('src/application/sessions/battlePainting.ts');
+  const { createBattlePainting, paintGpuOverlay } = await load('src/scenes/index.ts');
   const { particles, writes, commands } = await harness(t);
   const session = {
     ...view, hours: 12, lowDetail: false, assets: {}, flags: { firstPageFinalized: true },

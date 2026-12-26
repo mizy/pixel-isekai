@@ -4,6 +4,8 @@ import type { PlayState } from './state';
 export function createRevival(
   session: Pick<
     PlayState,
+    | 'actions'
+    | 'flight'
     | 'deathT'
     | 'updateWorldAmbient'
     | 'vitals'
@@ -33,10 +35,10 @@ export function createRevival(
     session.updateWorldAmbient(dt);
     if (session.deathT <= 2.0) return;
     session.vitals.refill();
-    session.projectiles = [];
+    session.flight.clear();
     session.resetScene();
-    session.lockT = 0;
-    session.jBuffered = false;
+    session.actions.lock(null);
+    session.actions.buffer(false);
     session.motion.interrupt();
     const reviveInDungeon = session.deathInDungeon && session.inDungeon;
     session.deathInDungeon = false;

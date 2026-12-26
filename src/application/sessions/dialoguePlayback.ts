@@ -1,3 +1,4 @@
+import { present } from './battleFeedback';
 import type { DialogueLine } from '../../data';
 import { dialogueIntent } from '../../ui';
 import type { PlayState } from './state';
@@ -19,7 +20,7 @@ export function createDialoguePlayback(
     session.conversation.open(lines, onDone);
     session.mode = 'dialogue';
     session.motion.stop();
-    session.audio.play('dialog');
+    present(() => session.audio.play('dialog'));
   }
 
   function updateDialogue(dt: number): void {
@@ -32,7 +33,7 @@ export function createDialoguePlayback(
     const intent = dialogueIntent((key) => session.pressed(key), () => !!session.input.takeClick());
     const next = session.conversation.advance(dt, intent);
     if (!next) return;
-    if (next.sound) session.audio.play('dialog');
+    if (next.sound) present(() => session.audio.play('dialog'));
     if (next.closed) closeDialogue(true);
   }
 
@@ -43,7 +44,7 @@ export function createDialoguePlayback(
     session.cutsceneFlash = false;
     // L7：对话结束给 2 秒免战缓冲，避免刚关闭对话框就被贴脸魔物偷袭
     session.motion.protect(2);
-    session.audio.play('dialog');
+    present(() => session.audio.play('dialog'));
     if (runDone) done?.();
   }
 

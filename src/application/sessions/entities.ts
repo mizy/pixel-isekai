@@ -8,9 +8,49 @@ import type { CpuArena } from '../../memory';
 // characters and combat domains; this adapter only enrolls local compatibility
 // objects, forwards explicit domain commands and exposes read-only counts.
 // No raw rows, columns or handles leave this module.
+const CAPACITY = 1024;
+
 export function createEntities(arena: CpuArena) {
-  const monsters = createMonsterRoster(arena, 1024);
-  const shots = createProjectileRoster(arena, 1024);
+  const monsters = createMonsterRoster(arena, CAPACITY);
+  const shots = createProjectileRoster(arena, CAPACITY);
+  let pendingFire: (() => boolean) | undefined;
+  let disposed = false;
+  let reserved = 0;
+  function canSpawnMonsters(count: number, replacing: readonly Monster[] | 'all' = []) {
+    if (disposed || !Number.isSafeInteger(count) || count < 0) return false;
+    if (replacing === 'all') return count <= CAPACITY;
+    const released = replacing.length ? new Set(replacing.filter(monsters.has)).size : 0;
+    return monsters.size() - released + count <= CAPACITY;
+  }
+  function projectileLimit() {
+    if (pendingFire && !pendingFire()) pendingFire = undefined;
+    return CAPACITY - reserved - (pendingFire ? 1 : 0);
+  }
+  function canSpawnProjectiles(count: number) {
+    return !disposed && Number.isSafeInteger(count) && count >= 0 &&
+      shots.size() + count <= projectileLimit();
+  }
+  // The windup owns one slot until execution clears pendingSkill, or scene
+  // reset cancels it. No placeholder projectile enters collision or sync.
+  function reserveFire(isPending: () => boolean) {
+    if (!canSpawnProjectiles(1) || pendingFire) return false;
+    pendingFire = isPending;
+    return true;
+  }
+  // Hold the full batch while its factory consumes combat RNG. No partial
+  // volley is visible to the scene or to a nested spawn.
+  function spawnProjectiles(count: number, make: (index: number) => Projectile) {
+    if (!canSpawnProjectiles(count)) return null;
+    reserved += count;
+    let batch: Projectile[];
+    try {
+      batch = Array.from({ length: count }, (_, i) => make(i));
+    } finally {
+      reserved -= count;
+    }
+    if (disposed) return null;
+    return batch.map(projectile);
+  }
   let monsterPeak = 0,
     projectilePeak = 0;
   function monster(value: Monster) {
@@ -19,11 +59,17 @@ export function createEntities(arena: CpuArena) {
     return result;
   }
   function projectile(value: Projectile) {
+    if (!shots.has(value) && !canSpawnProjectiles(1)) throw new RangeError('Session entity capacity exceeded');
     const result = shots.attach(value);
     projectilePeak = Math.max(projectilePeak, shots.size());
     return result;
   }
   return Object.freeze({
+    canSpawnMonsters,
+    canSpawnProjectiles,
+    reserveFire,
+    spawnProjectiles,
+    releaseMonster: monsters.release,
     monster,
     projectile,
     peaks: () => Object.freeze({ monsters: monsterPeak, projectiles: projectilePeak }),
@@ -43,12 +89,20 @@ export function createEntities(arena: CpuArena) {
     advanceProjectile: shots.advance,
     contactProjectile: shots.contact,
     sync: (world: readonly Monster[], flight: readonly Projectile[], dungeon?: readonly Monster[]) => {
+      if (disposed) return false;
+      const monsterTotal = world.length + (dungeon?.length ?? 0);
+      if (monsterTotal > CAPACITY && new Set([...world, ...(dungeon ?? [])]).size > CAPACITY) return false;
+      const limit = projectileLimit();
+      if (flight.length > limit && new Set(flight).size > limit) return false;
       monsters.sync(world, dungeon);
       monsterPeak = Math.max(monsterPeak, monsters.size());
       shots.sync(flight);
       projectilePeak = Math.max(projectilePeak, shots.size());
+      return true;
     },
     dispose: () => {
+      disposed = true;
+      pendingFire = undefined;
       monsters.releaseAll();
       shots.releaseAll();
     },

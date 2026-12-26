@@ -1,3 +1,4 @@
+import { advanceQuest, normalizeQuest, type Branch, type QuestEvent, type QuestState } from './pond';
 import type { MonsterRole } from '../data';
 import { advanceToEpilogue, ST } from '../story';
 
@@ -16,6 +17,38 @@ type ProgressFacts = Readonly<{
 }>;
 
 function questCommands(state: ReturnType<typeof initialQuest>) {
+  let side: QuestState = 'idle';
+  let revision = 0;
+
+  function advanceSide(event: Exclude<QuestEvent, Branch>) {
+    const next = advanceQuest(side, event, state.stage);
+    if (next === side || next === 'light' || next === 'stone') return false;
+    side = next;
+    revision++;
+    return true;
+  }
+
+  function prepareSide(branch: Branch) {
+    const before = revision;
+    const valid = () => before === revision && side === 'forge'
+      && (branch === 'light' || branch === 'stone')
+      && advanceQuest(side, branch, state.stage) === branch;
+    let applied: number | undefined;
+    return {
+      valid,
+      apply() {
+        if (!valid()) throw new Error('Invalid quest branch');
+        side = branch;
+        applied = ++revision;
+      },
+      rollback() {
+        if (applied !== revision) return;
+        side = 'forge';
+        revision++;
+      },
+    };
+  }
+
   function advance(from: number, to: number) {
     if (state.stage !== from) return false;
     state.stage = to;
@@ -44,7 +77,9 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
     return { kills: state.kills, reward: null } as const;
   }
 
-  function restore(snapshot: QuestSnapshot) {
+  function restore(snapshot: QuestSnapshot, restoredSide: QuestState = side) {
+    side = normalizeQuest(restoredSide, snapshot.stage);
+    revision++;
     if (snapshot === state) return;
     for (const key of Object.keys(state)) {
       if (!Object.hasOwn(snapshot, key)) Reflect.deleteProperty(state, key);
@@ -54,8 +89,11 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
 
   return {
     read: (): QuestSnapshot => Object.freeze({ ...state }),
+    readSide: (): QuestState => side,
+    advanceSide,
+    prepareSide,
     restore,
-    reset: () => restore(initialQuest()),
+    reset: () => restore(initialQuest(), 'idle'),
     register: () => advance(ST.WAKE, ST.GEAR),
     startClear() {
       if (!advance(ST.REPORT, ST.CLEAR)) return false;

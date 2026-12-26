@@ -105,7 +105,7 @@ export async function loadResidents({ sources, images }) {
   stage.style.cssText = 'position:fixed;inset:0 auto auto 0;background:#141623;z-index:900';
   const host = WebGpuRendererHost({
     container: stage,
-    fallbackCanvas: canvas,
+    insertBefore: canvas,
     width: 480,
     height: 288,
     sceneProvider: () => scene,

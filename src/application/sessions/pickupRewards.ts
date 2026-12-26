@@ -1,3 +1,5 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import { COLOR, type Monster, type Pickup } from '../../data';
 import type { Inventory } from '../../inventory';
 import { rollMonsterDrops } from '../../loot';
@@ -22,6 +24,11 @@ function describeReward(receipt: Receipt): string {
     .join(' · ');
 }
 
+export const pickupRewardsPort = sessionPort(
+  ['addToast', 'addFloater', 'player', 'inventory', 'quests', 'audio'],
+  ['pickups'],
+);
+
 export function createPickupRewards(session: PickupContext) {
   function grantReward(reward: Partial<Inventory>): string {
     return describeReward(session.inventory.grant(reward));
@@ -37,12 +44,12 @@ export function createPickupRewards(session: PickupContext) {
     pk.life = 0;
     const gained = describeReward(receipt);
     if (pk.kind === 'coin' || pk.kind === 'ink') {
-      session.addFloater(pk.x, pk.y - 4, gained, pk.kind === 'coin' ? COLOR.gold : '#b9b2ff');
+      present(() => session.addFloater(pk.x, pk.y - 4, gained, pk.kind === 'coin' ? COLOR.gold : '#b9b2ff'));
     } else {
       if (pk.kind === 'herb' && entry.received > 0) session.quests.gatherHerbs(entry.received);
-      session.addToast(gained, pk.kind === 'gel' ? '#9af0a0' : pk.kind === 'ear' ? '#a6d474' : COLOR.green);
+      present(() => session.addToast(gained, pk.kind === 'gel' ? '#9af0a0' : pk.kind === 'ear' ? '#a6d474' : COLOR.green));
     }
-    session.audio.play(pk.kind === 'coin' ? 'coin' : 'pickup');
+    present(() => session.audio.play(pk.kind === 'coin' ? 'coin' : 'pickup'));
   }
 
   function updatePickups(dt: number): void {
@@ -65,12 +72,12 @@ export type DropContext = Pick<PlayState, 'pickups' | 'grantReward' | 'addFloate
 };
 
 export function createMonsterDrops(session: DropContext) {
-  function addInk(amount: number, x: number, y: number): void {
+  function addInk(amount: number, x: number, y: number, defer = present): void {
     const gained = session.grantReward({ ink: amount });
-    if (gained) session.addFloater(x, y - 28, gained, '#b9b2ff');
+    if (gained) defer(() => session.addFloater(x, y - 28, gained, '#b9b2ff'));
   }
 
-  function dropRewards(m: Pick<Monster, 'x' | 'y' | 'role' | 'kind' | 'elite'>, inDungeon: boolean): void {
+  function dropRewards(m: Pick<Monster, 'x' | 'y' | 'role' | 'kind' | 'elite'>, inDungeon: boolean, defer = present): void {
     const role = m.role ?? 'normal';
     // 掉落（v1.5）：以素材为主，少数怪才直接掉金币；素材可在行商处卖出换金币
     const drops = rollMonsterDrops({ kind: m.kind, role, elite: m.elite === true }, session.rng.loot);
@@ -93,7 +100,7 @@ export function createMonsterDrops(session: DropContext) {
     });
     if (inDungeon && session.rng.loot() < 0.34) {
       const gained = session.grantReward({ potion: 1 });
-      session.addToast(gained, '#9af0a0');
+      defer(() => session.addToast(gained, '#9af0a0'));
     }
   }
 

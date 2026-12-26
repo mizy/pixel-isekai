@@ -1,10 +1,10 @@
+import { testSession } from './test-session.mjs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
-const { createCpuArena } = await load('memory');
 const { createInventory } = await load('inventory');
 const { SAVE_VERSION, defaultSave } = await load('saves');
 const { webDevices } = await load('platform');
@@ -38,7 +38,7 @@ function game(t, raw = null) {
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
   const g = initialState(createInventory(), {}, {}, world, { takeClick: () => null },
-    createCpuArena(1024 * 1024), () => g, undefined, undefined, devices);
+    testSession(), () => g, undefined, undefined, devices);
   for (const create of factories) Object.assign(g, create(g, noop));
   Object.assign(g, {
     audio: { play: noop, setMusic: noop, unlock: noop },

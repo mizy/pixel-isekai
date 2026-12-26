@@ -398,7 +398,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
   drawText(ctx, 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED', W / 2, 196, 10, COLOR.cyan, 'center', 700);
   drawText(
     ctx,
-    '《像素尽头》v1.7.0 · 豆包 Seedream 5.0 Flash 美术 · Canvas 2D / WebAudio',
+    '《像素尽头》 · 豆包 Seedream 5.0 Flash 美术 · WebGPU / WebAudio',
     W / 2,
     210,
     10,

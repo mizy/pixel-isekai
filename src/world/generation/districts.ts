@@ -5,7 +5,7 @@ import { drawLampPole, drawPortalBase } from './discoveries';
 import { drawStall } from './monuments';
 import { drawProp } from './props';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
-import type { DrawJob, townScenery } from './townScenery';
+import type { townScenery } from './townScenery';
 
 export function districts(context: ReturnType<typeof townScenery>) {
   const { decor, lamps, stalls, props, getG, env, envHd, jobs, market } = context;
@@ -223,14 +223,20 @@ export function districts(context: ReturnType<typeof townScenery>) {
   }
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
-  const cache = new Map<DrawJob, HTMLCanvasElement>();
-  const visibleDecorations: World['visibleDecorations'] = (cx, cy, W, H, actors) =>
+  const cache = new Map<string, HTMLCanvasElement>();
+  const visibleDecorations: World['visibleDecorations'] = (cx, cy, W, H, actors, time = 0, low = false) =>
     Array.from(visibleJobs(cx, cy, W, H), (job) => {
       const x = Math.floor(job.x0) - 8,
         y = Math.floor(job.y0) - 8;
       const width = Math.ceil(job.x1) - x + 8,
         height = Math.ceil(job.y1) - y + 8;
-      let source = cache.get(job);
+      // 8 s for a full wheel rotation and 13 splash cycles, 4 s for cloth.
+      const period = job.motion === 'wheel' ? 8 : 4;
+      const tick = job.motion && Number.isFinite(time)
+        ? Math.floor((Math.max(0, time) % period) * (low ? 4 : 8)) * (low ? 2 : 1) : 0;
+      const id = ids.get(job)!;
+      const key = job.motion ? id + '/' + tick : id;
+      let source = cache.get(key);
       if (!source) {
         source = document.createElement('canvas');
         source.width = width * 2;
@@ -238,13 +244,13 @@ export function districts(context: ReturnType<typeof townScenery>) {
         const ctx = source.getContext('2d')!;
         ctx.imageSmoothingEnabled = false;
         ctx.setTransform(2, 0, 0, 2, -2 * x, -2 * y);
-        job.draw(ctx);
+        job.draw(ctx, tick / 8);
       }
-      cache.delete(job);
-      cache.set(job, source);
+      cache.delete(key);
+      cache.set(key, source);
       if (cache.size > 256) cache.delete(cache.keys().next().value!);
       return {
-        id: ids.get(job)!,
+        id, motion: job.motion,
         x,
         y,
         width,
@@ -254,7 +260,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
         source,
       };
     });
-  const scenery: World['scenery'] = (ctx, camX, camY, sun, actors, W = BASE_W, H = BASE_H) => {
+  const scenery: World['scenery'] = (ctx, camX, camY, sun, actors, W = BASE_W, H = BASE_H, time = 0) => {
     const visible = visibleJobs(camX, camY, W, H);
     const layers: DepthLayer[] = [];
     for (const j of visible) {
@@ -279,12 +285,12 @@ export function districts(context: ReturnType<typeof townScenery>) {
           ctx.save();
           ctx.translate(-camX, -camY);
           if (dim) ctx.globalAlpha = 0.48;
-          j.draw(ctx);
+          j.draw(ctx, time);
           ctx.restore();
         },
       });
     }
     return layers;
   };
-  return { ...context, districts, visibleDecorations, scenery };
+  return { ...context, districts, visibleDecorations, clearDecorationFrames: () => cache.clear(), scenery };
 }

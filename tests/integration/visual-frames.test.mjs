@@ -288,3 +288,23 @@ test('default rasteriser bakes the selected frame through the public monster dra
     else globalThis.document = previousDocument;
   }
 });
+
+test('slime and goblin use independent walk rates and the same four-direction combat timing', () => {
+  const { sampleMonsterAtlas } = animation;
+  const walk = stateOf({ moving: true, animT: 0.12 });
+  const slime = sampleMonsterAtlas('slime', walk, 0);
+  const goblin = sampleMonsterAtlas('goblin', walk, 0);
+  assert.equal(goblin.column, slime.column + 1);
+  for (const kind of ['slime', 'goblin']) {
+    const rows = new Set();
+    for (const dir of ['up', 'left', 'down', 'right']) {
+      const sample = change => sampleMonsterAtlas(kind, stateOf({ dir, ...change }), 0);
+      const first = sample({ attackT: 0.4 });
+      rows.add(first.row);
+      assert.equal(sample({ attackT: 0.01 }).column, first.column + 3);
+      assert.notEqual(sample({ castT: 0.4 }).column, first.column);
+      assert.notEqual(sample({ hurtT: 0.2 }).column, sample({ hurtT: 0.01 }).column);
+    }
+    assert.equal(rows.size, 4);
+  }
+});

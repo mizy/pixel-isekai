@@ -1,0 +1,84 @@
+import type { Monster } from '../../data';
+import { stepGust } from './phases';
+import type { planGust, planJumpSlash } from './strikes';
+
+type Jump = Omit<ReturnType<typeof planJumpSlash>, "t"> & { t: number; color: string; accent: string };
+type Dash = ReturnType<typeof planGust> & { color: string };
+
+export function createBattleActions() {
+  let target: Monster | null = null;
+  let remaining = 0, freeze = 0, hits = 0;
+  let buffered = false;
+  let jumpTime = 0, dashTime = 0;
+  let jump: Readonly<Jump> | null = null;
+  let dash: Readonly<Dash> | null = null;
+  const contacts = new Set<Monster>();
+  function clear() {
+    target = jump = dash = null;
+    remaining = freeze = 0;
+    buffered = false;
+    contacts.clear();
+  }
+  let closed = false;
+  return Object.freeze({
+    dispose() { if (!closed) { closed = true; clear(); hits = 0; } },
+    get target() { return target; },
+    get remaining() { return remaining; },
+    get buffered() { return buffered; },
+    get freeze() { return freeze; },
+    get hits() { return hits; },
+    get jump() { return jump; },
+    get dash() { return dash; },
+    lock(next: Monster | null, seconds = 0) {
+      if (closed) return;
+      target = next;
+      remaining = next ? seconds : 0;
+    },
+    buffer(value: boolean) { if (!closed) buffered = value; },
+    hit() { if (!closed) hits++; },
+    resetHits() { hits = 0; },
+    stop(seconds: number, stagger: number) {
+      if (closed) return;
+      freeze = Math.max(freeze, Math.min(0.05, (seconds + stagger) * 0.48));
+    },
+    resume(dt: number) { freeze = Math.max(0, freeze - dt); },
+    leap(plan: Jump) {
+      if (closed) return;
+      jumpTime = plan.t;
+      const motion: Jump = Object.freeze({ ...plan, get t(): number { return jump === motion ? jumpTime : 0; } });
+      jump = motion;
+    },
+    advanceJump(dt: number) {
+      if (!jump) return false;
+      jumpTime -= dt;
+      return jump.t <= 0;
+    },
+    land() { jump = null; },
+    gust(plan: Dash) {
+      contacts.clear();
+      if (closed) return;
+      dashTime = plan.t;
+      const motion: Dash = Object.freeze({ ...plan, get t(): number { return dash === motion ? dashTime : 0; } });
+      dash = motion;
+    },
+    advanceDash(dt: number) {
+      if (!dash) return null;
+      const step = stepGust(dash, dt);
+      dashTime = step.remaining;
+      return step;
+    },
+    contact(expected: Readonly<Dash>, monster: Monster) {
+      if (!dash || dash !== expected || contacts.has(monster)) return false;
+      contacts.add(monster);
+      return true;
+    },
+    hasContact(monster: Monster) { return contacts.has(monster); },
+    endDash(expected = dash) {
+      if (expected !== dash) return;
+      dash = null;
+      contacts.clear();
+    },
+    clear,
+    reset() { clear(); hits = 0; },
+  });
+}

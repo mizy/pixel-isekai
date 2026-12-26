@@ -79,12 +79,12 @@ export async function playTouch({
           bag: rect('.tbtn.bag'),
           pause: rect('.tbtn.pause'),
           joy: rect('#joystick'),
-          canvas: rect('#game-canvas'),
+          canvas: rect('#game-canvas-webgpu'),
         };
       })(),
       titleItems: g.titleView().items.map((i) => i.label),
       canvas: (() => {
-        const c = document.getElementById('game-canvas');
+        const c = document.getElementById('game-canvas-webgpu');
         return { bw: c.width, bh: c.height };
       })(),
     };
@@ -135,7 +135,7 @@ export async function playTouch({
     L,
   );
   report.touch = touchInfo;
-  const tbox = await tpage.locator('#game-canvas').boundingBox();
+  const tbox = await tpage.locator('#game-canvas-webgpu').boundingBox();
   const tclick = async (lx, ly) => {
     await tpage.touchscreen.tap(tbox.x + (lx / 480) * tbox.width, tbox.y + (ly / 270) * tbox.height);
   };

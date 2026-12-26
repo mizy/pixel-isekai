@@ -16,6 +16,7 @@ const { createInventory } = await load('inventory');
 const { createEquipment } = await load('equipment');
 const { ST } = await load('story');
 
+const { createCamera } = await load('graphics');
 function menus() {
   const inventory = createInventory();
   const gear = createEquipment();
@@ -26,7 +27,7 @@ function menus() {
   let keys = [];
   const focus = createMenuFocus();
   const g = {
-    inventory, gear, sounds, protection,
+    inventory, gear, sounds, protection, camera: createCamera(),
     get items() { return inventory.read(); },
     get ownedWeapons() { return gear.read().ownedWeapons; },
     get levels() { return gear.read().levels; },

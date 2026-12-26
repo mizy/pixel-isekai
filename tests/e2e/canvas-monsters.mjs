@@ -13,7 +13,8 @@ export async function verifySoftwareDungeon(url) {
       const g = window.__pixelIsekai.game;
       g.debugNewGame(0, true);
       g.debugEnterDungeon();
-      const ctx = document.querySelector('#game-canvas').getContext('2d');
+      const ctx = g.ctx;
+      if (ctx.canvas.isConnected || document.body.dataset.renderer !== 'webgpu') throw Error('Unexpected display');
       const boss = g.dungeon.boss;
       let filtered = 0;
       const surfaces = new Set();
@@ -38,7 +39,7 @@ export async function verifySoftwareDungeon(url) {
         boss.flashT = flash;
         boss.bossTelegraph = warning;
         const start = performance.now();
-        g.render();
+        g.renderDungeon(ctx, false);
         ctx.getImageData(0, 0, 1, 1);
         return performance.now() - start;
       }
@@ -58,7 +59,7 @@ export async function verifySoftwareDungeon(url) {
     assert.ok(proof.widths.every(w => w > 0 && w <= 300));
     assert.ok(proof.released, 'release both surfaces with the asset lease');
     assert.deepEqual(errors, []);
-    console.log('PASS software Canvas dungeon', proof);
+    console.log('PASS detached dungeon rasterization with WebGPU display', proof);
   } finally {
     await browser.close();
   }

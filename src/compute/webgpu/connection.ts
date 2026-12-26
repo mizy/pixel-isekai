@@ -9,7 +9,10 @@ function watchLoss(device: GPUDevice, disconnect: () => void) {
 }
 
 /** Lazily construct one disposable resource per shared device connection. */
-export function createComputeConnection<T extends { dispose(): void }>(create: (device: GPUDevice) => T) {
+export function createComputeConnection<T extends { dispose(): void }>(
+  create: (device: GPUDevice) => T,
+  onLoss?: () => void,
+) {
   let device: GPUDevice | undefined;
   let detach: (() => void) | undefined;
   let resource: T | undefined;
@@ -21,7 +24,13 @@ export function createComputeConnection<T extends { dispose(): void }>(create: (
     resource?.dispose();
     resource = undefined;
     device = next;
-    detach = next && watchLoss(next, () => connect());
+    detach = next && watchLoss(next, () => {
+      try {
+        onLoss?.();
+      } finally {
+        connect();
+      }
+    });
   }
   return Object.freeze({
     connect,

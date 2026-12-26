@@ -8,8 +8,8 @@ import {
 } from '../../effects';
 import type { OverlayDraw } from '../../graphics';
 import * as UI from '../../ui';
-import { NEXT_CANVAS_LINE } from './rules';
-import type { PlayState } from './state';
+import { NEXT_CANVAS_LINE } from '../../data';
+import type { Presentation } from '../overworld/presentation';
 
 // The overlay callback receives only a 2D context. Scope the optional draw
 // command to this synchronous paint, including nested paints and exceptions.
@@ -64,7 +64,7 @@ function paintFireflies(ctx: NightContext, view: NightEnvironmentView) {
 
 export function createBattlePainting(
   session: Pick<
-    PlayState,
+    Presentation,
     | 'projectiles'
     | 'time'
     | 'suppressImpacts'

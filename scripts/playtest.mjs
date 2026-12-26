@@ -51,7 +51,7 @@ page.on('console', (m) => {
 });
 page.on('pageerror', (e) => pageErrors.push(String(e)));
 
-const report = { base: BASE, version: 'v1.12.0', viewport, steps: [], checks: [], consoleErrors, pageErrors };
+const report = { base: BASE, version: 'v1.13.0', viewport, steps: [], checks: [], consoleErrors, pageErrors };
 let shotNo = 0;
 const shot = async (name) => {
   shotNo++;
@@ -180,7 +180,7 @@ const state = async () =>
       title: g.titleView(),
       slots: g.slotsView(),
       canvasCss: (() => {
-        const c = document.getElementById('game-canvas');
+        const c = document.getElementById('game-canvas-webgpu');
         return c ? { w: c.style.width, h: c.style.height, bw: c.width, bh: c.height } : null;
       })(),
     };
@@ -200,7 +200,7 @@ const hold = async (key, ms) => {
   await page.keyboard.up(key);
 };
 const logicalClick = async (lx, ly) => {
-  const box = await page.locator('#game-canvas').boundingBox();
+  const box = await page.locator('#game-canvas-webgpu').boundingBox();
   await page.mouse.click(box.x + (lx / 480) * box.width, box.y + (ly / 270) * box.height);
 };
 const advanceDialogue = async (max = 40, wait = 120) => {
@@ -235,8 +235,7 @@ const warpNear = async (tx, ty) => {
         const d = g.dungeon.data;
         g.player.x = Math.max(40, Math.min(d.width - 40, x * 16 - 14));
         g.player.y = Math.max(40, Math.min(d.height - 40, y * 16 + 8));
-        g.cam.x = Math.max(0, Math.min(Math.max(0, d.width - 480), g.player.x - 240));
-        g.cam.y = Math.max(0, Math.min(Math.max(0, d.height - 270), g.player.y - 135));
+        g.camera.move(Math.max(0, Math.min(Math.max(0, d.width - 480), g.player.x - 240)), Math.max(0, Math.min(Math.max(0, d.height - 270), g.player.y - 135)));
       },
       [tx, ty],
     );

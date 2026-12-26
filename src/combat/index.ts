@@ -19,3 +19,6 @@ export * from './damage/impact';
 export * from './encounters/dungeon';
 export * from './damage/swing';
 export { createProjectileForecast } from './projectiles/forecast';
+export { createCasting, type PendingSkill } from './skills/casting';
+export { createFlight } from './projectiles/membership';
+export { createBattleActions } from './skills/actions';

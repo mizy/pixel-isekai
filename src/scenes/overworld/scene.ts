@@ -2,6 +2,7 @@ import {
   visitSkin,
   sampleActorRig,
   sampleMonsterFrame,
+  sampleMonsterAtlas,
   type FramePose,
   type MonsterFrameResolver,
 } from '../../animation';
@@ -13,11 +14,11 @@ export const WORLD_ACTOR_SCALE = 0.85;
  * Procedural monsters (eraser / goblin_king) resolve small reusable frames through
  * the query-owned MonsterFrameResolver; the adapter itself owns no cache or state.
  * No runtime Game import, no screen Canvas upload, no state ownership.
- * Unsupported states and art return null so the Canvas 2D path stays active.
+ * Unsupported states return null so the host can skip world submission.
  */
-import { residentCell, entityFrameCol, type ActorSheets, type Assets } from '../../assets';
+import { residentCell, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
-import { DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
+import { SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 import {
   groundPatch,
   sceneBackground,
@@ -58,10 +59,6 @@ export interface WorldSceneQuery extends LightQuery {
 }
 
 const PROJECTILE_DRAW_SIZE = 16;
-const MONSTER_ATTACK_DURATION = 0.4;
-const MONSTER_CAST_DURATION = 0.4;
-const MONSTER_HURT_DURATION = 0.22;
-
 function animStateOf(actor: SceneActorSnapshot): AnimState {
   const a = actor.animation;
   return {
@@ -175,16 +172,7 @@ function monsterSprite(
   if (actor.type !== 'slime' && actor.type !== 'goblin') return null;
   const image = assets.sprites[actor.type];
   if (!image) return null;
-  const col = entityFrameCol(animStateOf(actor), time, {
-    time,
-    camX: 0,
-    camY: 0,
-    attackDuration: MONSTER_ATTACK_DURATION,
-    castDuration: MONSTER_CAST_DURATION,
-    hurtDuration: MONSTER_HURT_DURATION,
-    walkRate: actor.type === 'slime' ? 6 : 9,
-  });
-  const row = DIR_ROW[actor.facing];
+  const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time);
   const size = monsterFrameSize(image);
   return {
     id: actor.id,
@@ -358,10 +346,10 @@ export function convertWorldScene(
 
 /**
  * Query the read-only source and build one SceneInput. Outdoor and dungeon play are
- * supported; other modes return null so Canvas stays active.
+ * supported underneath gameplay panels. Standalone screens use a separate UI scene.
  */
 export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlasAssets): SceneInput | null {
-  if (source.mode !== 'play') return null;
+  if (['title', 'slots', 'prologue', 'ending'].includes(source.mode)) return null;
   let snapshot: SceneSnapshot;
   let terrain: readonly TerrainChunkHandle[];
   try {
@@ -403,6 +391,8 @@ export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlas
     viewport.width,
     viewport.height,
     actors,
+    snapshot.time,
+    source.lowDetail,
   );
   return {
     ...scene,

@@ -1,8 +1,8 @@
 // 程序化怪物（擦除团 / 哥布林王）的有限帧选择、烘焙参数与按需缓存。
 // 运行时按朝向、动作列和受击/蓄力状态挑选小型离屏帧，供 WebGPU 深度精灵复用；
-// Canvas 兼容路径继续调用同一份 drawMonsterSprite，两路共用打击、阴影与预警口径。
+// 离屏烘焙与正式帧选择共用打击、阴影和预警口径。
 import { drawMonsterSprite, entityFrameCol } from '../../assets';
-import { MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, type Dir, type Monster } from '../../data';
+import { MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, type AnimState, type Dir, type Monster } from '../../data';
 
 export type ProceduralMonsterKind = 'eraser' | 'goblin_king';
 export type MonsterFrameVariant = 'normal' | 'flash' | 'telegraph';
@@ -340,4 +340,13 @@ export function createMonsterFrameCache(options: MonsterFrameCacheOptions): Mons
     },
     maxFrames,
   });
+}
+
+
+export function sampleMonsterAtlas(kind: 'slime' | 'goblin', state: AnimState, time: number) {
+  const column = entityFrameCol(state, time, {
+    time, camX: 0, camY: 0, attackDuration: 0.4, castDuration: 0.4,
+    hurtDuration: 0.22, walkRate: kind === 'slime' ? 6 : 9,
+  });
+  return { row: DIR_ROW[state.dir], column };
 }

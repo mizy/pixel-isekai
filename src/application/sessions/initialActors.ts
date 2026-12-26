@@ -1,7 +1,7 @@
 import { createPlayerMotion, createPlayerVitals, PLAYER_MOTION_FIELDS } from '../../characters';
 import { createPlayerCooldowns } from '../../combat';
 import { createCpuArena, type CpuArena } from '../../memory';
-import { ACTIVE_SKILL_IDS, STRONGHOLDS, type StrongholdId, type StrongholdSave } from '../../data';
+import { ACTIVE_SKILL_IDS } from '../../data';
 import { createProgression } from '../../progression';
 import { freshFlags } from '../../story';
 import type { PlayerState } from './rules';
@@ -67,19 +67,4 @@ export function createPlayerRuntime(arena: CpuArena, preview = false) {
 // makePlayer also supports detached preview actors outside the live run.
 export function playerAt(spawn: { x: number; y: number }, maxHp: number): PlayerState {
   return createPlayerRuntime(createCpuArena(512)).reset(spawn, maxHp).player;
-}
-
-export function freshStrongholds(): Record<StrongholdId, StrongholdSave> {
-  const out = {} as Record<StrongholdId, StrongholdSave>;
-  for (const s of STRONGHOLDS) {
-    out[s.id] = {
-      captured: false,
-      stability: 0,
-      anchorLevel: 1,
-      nextYieldAbs: 0,
-      lastTideAbs: -999,
-      supplyReadyAbs: 0,
-    };
-  }
-  return out;
 }

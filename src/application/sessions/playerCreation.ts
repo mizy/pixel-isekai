@@ -1,3 +1,5 @@
+import { sessionPort } from './ports';
+import { freshStrongholds } from '../../world';
 import { CAST_CELL } from '../../assets';
 import {
   ACTIVE_SKILL_RANK_KEY,
@@ -8,15 +10,17 @@ import {
   type WeaponDef,
 } from '../../data';
 import { resolveOutfit } from '../../equipment';
-import { freshFlags, freshStrongholds, playerAt } from './initialActors';
+import { freshFlags, playerAt } from './initialActors';
 import { playerManaRate, playerMaxHp } from '../../characters';
-import type { PlayState } from './state';
+
+export const playerCreationPort = sessionPort(
+  ['world', 'equipment', 'flags', 'hasAdventurerOutfit', 'heroPortrait', 'levels', 'skills',
+    'maxHpAt'],
+  [],
+);
 
 export function createPlayerCreation(
-  session: Pick<
-    PlayState,
-    'equipment' | 'flags' | 'hasAdventurerOutfit' | 'heroPortrait' | 'levels' | 'skills' | 'maxHpAt' | 'world'
-  >,
+  session: ReturnType<typeof playerCreationPort>,
 ) {
   /** 是否已购置旧冒险装（拥有 +10 HP 的旧装备加成；与当前穿哪套时装无关） */
   function hasAdventurerOutfit(): boolean {

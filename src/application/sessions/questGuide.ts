@@ -1,30 +1,17 @@
+import { sessionPort } from './ports';
 import { mainQuestGuide, mainQuestTarget, mainQuestView } from '../../quests';
 import { questGuideView, type QuestGuide } from '../../ui';
 
-import type { PlayState } from './state';
+
+export const questGuidePort = sessionPort(
+  ['quest', 'tide', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
+    'equipment', 'flags', 'hasAdventurerOutfit', 'strongholds', 'monsters', 'items',
+    'capturedStrongholds', 'nearestAnchorPos', 'questTargetPos'],
+  [],
+);
 
 export function createQuestGuide(
-  session: Pick<
-    PlayState,
-    | 'player'
-    | 'capturedStrongholds'
-    | 'npcs'
-    | 'quest'
-    | 'equipment'
-    | 'hasAdventurerOutfit'
-    | 'flags'
-    | 'monsters'
-    | 'nearestAnchorPos'
-    | 'tide'
-    | 'strongholds'
-    | 'items'
-    | 'questTargetPos'
-    | 'viewX'
-    | 'viewY'
-    | 'viewW'
-    | 'portrait'
-    | 'viewH'
-  >,
+  session: ReturnType<typeof questGuidePort>,
 ) {
   function facts() {
     return {

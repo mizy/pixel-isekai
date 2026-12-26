@@ -1,47 +1,26 @@
+import { sessionPort } from './ports';
+import { present } from './battleFeedback';
 import {
   canChainSwing, distinctTargets, inSkillArea, interruptSwing, jumpApproach, jumpImpact, JUMP_RECOVERY,
   liveTarget,
-  planCrescent, planGust, planJumpSlash, planStarlight, stepGust, stepSkillTimer,
+  planCrescent, planGust, planJumpSlash, planStarlight,
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
 import { DIR_VEC } from '../../data';
 import { COMBO_BASE, COMBO_CANCEL_GRACE } from './rules';
-import type { PlayState } from './state';
+
+export const skillPhasesPort = sessionPort(
+  ['jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
+    'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing',
+    'equipment', 'rng', 'audio', 'addToast', 'skillRank', 'burst', 'weaponDef',
+    'monsterCenterY', 'addFloater', 'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop',
+    'addShake', 'updateAutoLock', 'executeSkill', 'landJumpSlash', 'applySwordHit'],
+  [],
+);
 
 export function createSkillPhases(
-  session: Pick<
-    PlayState,
-    | 'player'
-    | 'motion'
-    | 'weaponDef'
-    | 'skillRank'
-    | 'aimVec'
-    | 'lockTarget'
-    | 'monsterCenterY'
-    | 'jump'
-    | 'audio'
-    | 'addFloater'
-    | 'activeCollision'
-    | 'activeMonsters'
-    | 'damageMonster'
-    | 'spawnSlashArc'
-    | 'burst'
-    | 'addHitstop'
-    | 'addShake'
-    | 'addToast'
-    | 'dash'
-    | 'updateAutoLock'
-    | 'pendingSkill'
-    | 'executeSkill'
-    | 'landJumpSlash'
-    | 'rng'
-    | 'particles'
-    | 'applySwordHit'
-    | 'jBuffered'
-    | 'equipment'
-    | 'startSwing'
-  >,
+  session: ReturnType<typeof skillPhasesPort>,
 ) {
   function candidate(m: Monster) {
     return { x: m.x, centerY: session.monsterCenterY(m), boss: m.kind === 'goblin_king' };
@@ -58,21 +37,21 @@ export function createSkillPhases(
       { x: p.x, y: p.y }, { x: aim.x, y: aim.y }, t ? candidate(t) : null,
       { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 },
     );
-    session.jump = {
+    session.actions.leap({
       ...plan,
       color: def?.color ?? '#ffd27a',
       accent: def?.accent ?? '#7fe7ff',
-    };
+    });
     session.motion.interrupt(interruptSwing('jump_slash', p.invulnT).invulnT);
-    session.audio.play('jump');
-    session.addFloater(p.x, p.y - 42, '跳斩！', session.jump.color);
+    present(() => session.audio.play('jump'));
+    present(() => session.addFloater(p.x, p.y - 42, '跳斩！', def?.color ?? '#ffd27a'));
   }
 
   function landJumpSlash(): void {
     const p = session.player;
     const j = session.jump;
     if (!j) return;
-    session.jump = null;
+    session.actions.land();
     const { steps, stepX, stepY, angle } = jumpApproach({ x: p.x, y: p.y }, { x: j.tx, y: j.ty });
     for (let i = 0; i < steps; i++) session.motion.displace(session.activeCollision(), stepX, stepY, 5);
     const cx = p.x;
@@ -87,7 +66,7 @@ export function createSkillPhases(
         hits++;
       }
     }
-    session.spawnSlashArc(
+    present(() => session.spawnSlashArc(
       cx,
       cy,
       angle,
@@ -97,11 +76,11 @@ export function createSkillPhases(
       j.accent,
       0.32,
       'ring',
-    );
-    session.burst(cx, cy + 6, j.accent, hits > 0 ? 18 : 10);
-    session.addHitstop(hits > 0 ? 0.07 : 0.03, 0.008);
-    session.addShake(hits > 0 ? 5 : 2.5, 0.2);
-    session.audio.play('land');
+    ));
+    present(() => session.burst(cx, cy + 6, j.accent, hits > 0 ? 18 : 10));
+    present(() => session.addHitstop(hits > 0 ? 0.07 : 0.03, 0.008));
+    present(() => session.addShake(hits > 0 ? 5 : 2.5, 0.2));
+    present(() => session.audio.play('land'));
     session.motion.recover(JUMP_RECOVERY);
   }
 
@@ -118,13 +97,13 @@ export function createSkillPhases(
         hits++;
       }
     }
-    session.spawnSlashArc(p.x, p.y - 10, 0, radius, Math.PI * 2, '#9be6ff', '#e8fbff', 0.36, 'ring');
-    session.burst(p.x, p.y - 14, '#9be6ff', 16);
-    session.addHitstop(0.03, 0);
-    session.addShake(3, 0.14);
-    session.addFloater(p.x, p.y - 44, '星辉护体！', '#bfeeff');
-    session.addToast(`星辉护体：护盾 ${p.starlightCharges} 层 · 震退 ${hits} 个目标`, '#9be6ff');
-    session.audio.play('shield');
+    present(() => session.spawnSlashArc(p.x, p.y - 10, 0, radius, Math.PI * 2, '#9be6ff', '#e8fbff', 0.36, 'ring'));
+    present(() => session.burst(p.x, p.y - 14, '#9be6ff', 16));
+    present(() => session.addHitstop(0.03, 0));
+    present(() => session.addShake(3, 0.14));
+    present(() => session.addFloater(p.x, p.y - 44, '星辉护体！', '#bfeeff'));
+    present(() => session.addToast(`星辉护体：护盾 ${p.starlightCharges} 层 · 震退 ${hits} 个目标`, '#9be6ff'));
+    present(() => session.audio.play('shield'));
   }
 
   /** 疾风步：向目标方向疾冲，穿过的魔物受击 */
@@ -132,13 +111,12 @@ export function createSkillPhases(
     const p = session.player;
     const rank = session.skillRank('gust');
     const aim = session.aimVec();
-    session.dash = {
+    session.actions.gust({
       ...planGust({ x: aim.x, y: aim.y }, rank, p.level),
       color: '#a6ffd0',
-      hit: new Set<Monster>(),
-    };
+    });
     session.motion.interrupt(interruptSwing('gust', p.invulnT).invulnT);
-    session.audio.play('dash');
+    present(() => session.audio.play('dash'));
   }
 
   /** 月牙斩：大范围扇形斩击（范围剑技） */
@@ -160,13 +138,13 @@ export function createSkillPhases(
         hits++;
       }
     }
-    session.spawnSlashArc(cx, cy, Math.atan2(aim.y, aim.x), radius, 3.6, '#bfe9ff', '#7fe7ff', 0.34, 'arc');
-    session.burst(cx + aim.x * 28, cy + aim.y * 24, '#dff6ff', hits > 0 ? 14 : 6);
-    session.addHitstop(hits > 0 ? 0.06 : 0.025, 0.006);
-    session.addShake(hits > 0 ? 4 : 1.5, 0.18);
-    session.audio.play('swing3');
-    if (hits > 0) session.audio.play('heavy');
-    session.addFloater(p.x, p.y - 44, '月牙斩！', '#dff6ff');
+    present(() => session.spawnSlashArc(cx, cy, Math.atan2(aim.y, aim.x), radius, 3.6, '#bfe9ff', '#7fe7ff', 0.34, 'arc'));
+    present(() => session.burst(cx + aim.x * 28, cy + aim.y * 24, '#dff6ff', hits > 0 ? 14 : 6));
+    present(() => session.addHitstop(hits > 0 ? 0.06 : 0.025, 0.006));
+    present(() => session.addShake(hits > 0 ? 4 : 1.5, 0.18));
+    present(() => session.audio.play('swing3'));
+    if (hits > 0) present(() => session.audio.play('heavy'));
+    present(() => session.addFloater(p.x, p.y - 44, '月牙斩！', '#dff6ff'));
   }
 
   /** 每帧战斗推进：技能前摇判定/后摇、3 段连击判定与输入缓冲、跳斩/疾冲位移、自动锁定 */
@@ -174,38 +152,27 @@ export function createSkillPhases(
     const p = session.player;
     session.updateAutoLock(dt);
 
-    if (session.pendingSkill) {
-      const ps = session.pendingSkill;
-      const timer = stepSkillTimer(ps.t, dt);
-      ps.t = timer.remaining;
-      if (timer.due) {
-        session.pendingSkill = null;
-        session.executeSkill(ps.id, ps.target);
-        session.motion.recover(ps.recover);
-      }
+    const ready = session.casting.advance(dt);
+    if (ready) {
+      session.executeSkill(ready.id, ready.target);
+      session.motion.recover(ready.recover);
     }
 
-    if (session.jump) {
-      const timer = stepSkillTimer(session.jump.t, dt);
-      session.jump.t = timer.remaining;
-      if (timer.due) session.landJumpSlash();
-    }
-
-    if (session.dash) {
+    if (session.actions.advanceJump(dt)) session.landJumpSlash();
+    const step = session.actions.advanceDash(dt);
+    if (step && session.dash) {
       const d = session.dash;
-      const step = stepGust({ t: d.t, vx: d.vx, vy: d.vy }, dt);
-      d.t = step.remaining;
       session.motion.displace(session.activeCollision(), step.dx, step.dy, 5);
       for (const m of session.activeMonsters()) {
-        if (m.dead || d.hit.has(m)) continue;
+        if (m.dead || session.actions.hasContact(m)) continue;
         if (inSkillArea({ kind: 'gust' }, { x: p.x, y: p.y - 10 }, candidate(m))) {
-          d.hit.add(m);
+          if (!session.actions.contact(d, m)) continue;
           session.damageMonster(m, d.dmg, 'skill', { kb: step.kb, color: d.color });
-          session.burst(p.x, p.y - 12, d.color, 8);
+          present(() => session.burst(p.x, p.y - 12, d.color, 8));
         }
       }
       if (session.rng.effects() < 0.7) {
-        session.particles.spawn({
+        present(() => session.particles.spawn({
           x: p.x + (session.rng.effects() - 0.5) * 6,
           y: p.y - 12 + (session.rng.effects() - 0.5) * 8,
           vx: -d.vx * 0.05,
@@ -215,9 +182,9 @@ export function createSkillPhases(
           color: d.color,
           size: 3,
           gravity: 0,
-        });
+        }));
       }
-      if (step.due) session.dash = null;
+      if (step.due) session.actions.endDash(d);
     }
 
     if (p.attackT > 0) {
@@ -239,7 +206,7 @@ export function createSkillPhases(
         session.equipment.sword &&
         canChainSwing({ active: true, swing: timing(), grace: COMBO_CANCEL_GRACE })
       ) {
-        session.jBuffered = false;
+        session.actions.buffer(false);
         session.startSwing();
       }
     } else if (
@@ -250,7 +217,7 @@ export function createSkillPhases(
         skillBusy: Boolean(session.pendingSkill || session.jump || session.dash),
       })
     ) {
-      session.jBuffered = false;
+      session.actions.buffer(false);
       session.startSwing();
     }
   }

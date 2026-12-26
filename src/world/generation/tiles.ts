@@ -126,13 +126,17 @@ export interface World {
     width?: number,
     height?: number,
   ) => void;
+  clearDecorationFrames?(): void;
   visibleDecorations(
     x: number,
     y: number,
     width: number,
     height: number,
     actors: readonly { x: number; y: number }[],
+    time?: number,
+    lowDetail?: boolean,
   ): readonly {
+    motion?: 'wheel' | 'laundry';
     id: string;
     source: HTMLCanvasElement;
     x: number;
@@ -150,6 +154,7 @@ export interface World {
     actors: readonly { x: number; y: number }[],
     width?: number,
     height?: number,
+    time?: number,
   ) => readonly DepthLayer[];
   readonly cachedChunks: number;
 

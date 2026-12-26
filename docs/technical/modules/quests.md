@@ -8,21 +8,31 @@
 | --- | --- |
 | 输入 | 已提交的玩法事实、任务状态 |
 | 输出 | 进度、目标和奖励计划 |
-| 独占状态 | 任务阶段与领奖标记 |
+| 独占状态 | 主线阶段、池塘支线与领奖标记 |
 | 副作用与清理 | 奖励与标记在同一步生效 |
 | 验收场景 | 终态读档不重复发奖 |
 
 ## 每局主线
 
-应用为每局创建一个 `createQuests()`。主线在工厂内部维护，`read()` 返回冻结的 `QuestSnapshot`，沿用存档的六个标量字段。应用的 `session.quest` 仅提供该快照。新局调用 `reset()`，读档调用 `restore(data.quest)` 复制已解析的字段。两者均不结算奖励。工厂不依赖 saves，不持有会话引用，丢弃实例即可释放。
+应用为每局创建一个 `createQuests()`。主线在工厂内部维护，`read()` 返回冻结的 `QuestSnapshot`，沿用存档的六个标量字段。应用的 `session.quest` 仅提供该快照。新局调用 `reset()`，读档调用 `restore(data.quest, data.side)` 复制已解析的字段。两者均不结算奖励。工厂不依赖 saves，不持有会话引用，丢弃实例即可释放。
 
 - 登记、接委托、调查石门、接受墨锚任务分别调用 `register()`、`startClear()`、`investigateDoor()`、`acceptAnchors()`。返回 false 表示当前阶段不适用，应用停止后续奖励与提示。接委托时同步清零清剿进度。
 - `defeat('guard', false)` 记录击杀。夜潮不计总数，只有清剿阶段的主世界普通怪和守卫计入委托。无委托进展返回 null。第三次命中条件时推进到地牢入口，返回 20 金币和 10 墨水的奖励计划。应用在同一步发放并保存。
 - `reconcile({ sword, outfit, fireLearned, captured, tidesDefended, bossDefeated })` 按顺序返回本次到达的阶段，可从墨锚连续推进到守夜、地牢和终章。读档时应用忽略提示。首领对话结束调用 `finishDungeon()`，进入后日谈调用 `enterEpilogue()` 并检查 story 的判定结果。
-- `gatherHerbs(amount)`、`usePortal()`、`touchEdge()` 记录实际拾取量、传送和触碰边缘。支线仍通过原有纯函数处理。
+- `gatherHerbs(amount)`、`usePortal()`、`touchEdge()` 记录实际拾取量、传送和触碰边缘。
 - 本地调试和测试使用独立的 `createQuestFixture()`，把 `quests` 注入游戏，仅在调试代理中提供对应的可写 `quest`。无法取得已有生产实例的可写字段。
 
 验收见 [主线和剧情状态测试](../../../tests/integration/narrative-state.test.mjs)。
+
+## 月影池塘支线
+
+`quests.readSide()` 返回本局支线阶段，应用通过只读的 `session.side` 查询。存档继续分开保存 `quest` 和 `side`。恢复时根据主线阶段规范化支线，单独调整主线时保留仍合法的支线。新局 `quests.reset()` 同时清空主线与支线。
+
+- 对话、调查、击杀和守夜分别调用 `advanceSide('accept' | 'search' | 'slime' | 'defendPond')`。仅有效转换返回 true。守夜终态本身记录领奖，恢复后重复守夜不会再次发放支线奖励。
+- 熔炉通过 economy 报价，再把 `quests.prepareSide('light')` 或 `quests.prepareSide('stone')` 与材料、装备变更一起交给 `runtime.commit(changes)`。过期或不符合阶段的计划无法提交，后续变更失败时回滚支线。只有提交成功才请求保存。
+- 应用通过 `runtime.snapshot` 采集稳定状态。结算中的采集被拒绝，模拟步内的自动保存合并到该步成功结束后执行。退出命令连同同步写入一起执行，写入失败保留原场景。
+
+验收见 [支线、随机流与保存测试](../../../tests/integration/quest-save-ownership.test.mjs)。
 
 ## 主线查询
 

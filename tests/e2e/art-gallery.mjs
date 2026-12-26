@@ -170,23 +170,23 @@ export function sampleGallery() {
   }
   p.attackT = 0;
   hero('施法', (t) => {
-    g.pendingSkill = t < 0.5 ? { t: 1 - 2 * t, windup: 1 } : null;
+    g.casting.cancel(); if (t < 0.5) g.casting.begin({ t: 1 - 2 * t, windup: 1 });
     p.castT = 0.52 * (1 - t);
   });
   p.castT = 0;
   hero('跳跃', (t) => {
-    g.jump = { total: 1, t: 1 - t };
+    g.actions.leap({ total: 1, t: 1 - t });
   });
-  g.jump = null;
+  g.actions.land();
   hero('受击', (t) => {
     p.hurtT = 0.2 * (1 - t);
     p.flashT = t < 0.25 ? 0.05 : 0;
   });
   p.hurtT = 0;
   hero('冲刺姿势', (_, i) => {
-    g.dash = i >= 2 && i < 9 ? { vx: 1, vy: 0 } : null;
+    if (i >= 2 && i < 9) g.actions.gust({ vx: 1, vy: 0 }); else g.actions.endDash();
   });
-  g.dash = null;
+  g.actions.endDash();
   for (const [cell, label] of [
     [2, '红发'],
     [6, '长裙'],

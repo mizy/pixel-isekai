@@ -19,7 +19,8 @@ export function createUploadPlan(size: number, resident: boolean | 'sparse') {
 /** For a producer that writes complete rows before increasing the shader's live count. */
 export function createSparseUpload(binding: GPUBufferBinding, queue: GPUQueue) {
   const { buffer, offset = 0, size = buffer.size - offset } = binding;
-  if (!(buffer.usage & GPUBufferUsage.COPY_DST) || offset < 0 || offset % 4 || offset + size > buffer.size)
+  if (!(buffer.usage & GPUBufferUsage.COPY_DST) ||
+      !Number.isSafeInteger(offset) || offset < 0 || offset % 4 || size > buffer.size - offset)
     throw new RangeError('Invalid sparse input');
   const plan = createUploadPlan(size, 'sparse');
   const bytes = new Uint8Array(size);

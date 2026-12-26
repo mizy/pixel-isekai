@@ -197,8 +197,7 @@ export async function playNightTide({
     const b = g.dungeon.boss;
     g.player.x = b.x - 46;
     g.player.y = b.y;
-    g.cam.x = Math.max(0, Math.min(Math.max(0, d.width - 480), g.player.x - 240));
-    g.cam.y = Math.max(0, Math.min(Math.max(0, d.height - 270), g.player.y - 120));
+    g.camera.move(Math.max(0, Math.min(Math.max(0, d.width - 480), g.player.x - 240)), Math.max(0, Math.min(Math.max(0, d.height - 270), g.player.y - 120)));
     g.player.hp = g.player.maxHp;
     g.player.mp = g.player.maxMp;
   });

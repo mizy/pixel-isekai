@@ -1,3 +1,4 @@
+import { testSession } from './test-session.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
@@ -31,7 +32,7 @@ function game(t) {
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
   const input = { axis: () => ({ mag: 0 }), isSprinting: () => false };
-  const g = initialState(createInventory(), {}, {}, world, input, createCpuArena(1024 * 1024), () => g);
+  const g = initialState(createInventory(), {}, {}, world, input, testSession(), () => g);
   for (const factory of factories) Object.assign(g, factory(g, noop));
   Object.assign(g, {
     audio: { play: noop, setMusic: noop }, down: key => key === 'd', pressed: () => false,
@@ -199,8 +200,8 @@ test('jump collision sees only a scratch point and the pre-landing recovery stay
     aimVec: () => ({ x: 1, y: 0 }), weaponDef: () => null, skillRank: () => 2,
     activeMonsters: () => [], updateAutoLock: noop, addHitstop: noop, addShake: noop, spawnSlashArc: noop,
     executeSkill: () => g.startJumpSlash(null),
-    pendingSkill: { id: 'jump_slash', target: null, t: 0.2, recover: 0.4 },
   });
+  g.casting.begin({ id: 'jump_slash', target: null, t: 0.2, recover: 0.4 });
   g.world.moveWithCollision = point => {
     steps++;
     assert.deepEqual(Object.keys(point), ['x', 'y']);

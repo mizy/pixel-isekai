@@ -30,7 +30,7 @@ const actions = [
   ['guard', '格挡'],
   ['dodge', '躲闪'],
 ];
-const cells = [0, 1, 2, 6];
+const cells = Array.from({length: 16}, (_, i) => i);
 const directions = ['left', 'right', 'up', 'down'];
 const views = ['down', 'right', 'up'];
 const orders = ['auto', 'back', 'front'];

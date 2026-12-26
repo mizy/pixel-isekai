@@ -88,9 +88,9 @@ try {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(850);
     if (width > height) continue;
-    const layer = await page.evaluate(() => document.body.dataset.renderer);
-    const box = await page.locator(layer === 'webgpu' ? '#game-canvas-webgpu' : '#game-canvas').boundingBox();
-    if (layer === 'webgpu') assert.deepEqual(await page.locator('#game-hud-overlay').boundingBox(), box);
+    await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
+    const box = await page.locator('#game-canvas-webgpu').boundingBox();
+    assert.deepEqual(await page.locator('#game-hud-overlay').boundingBox(), box);
     assert.deepEqual(box, { x: 0, y: 0, width, height });
     const { viewW, viewH } = await page.evaluate(() => {
       const g = window.__pixelIsekai.game;

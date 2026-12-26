@@ -202,7 +202,7 @@ test('strict runtime fields, topology, views, motion ranges and references rejec
       s.actorId = 'a/b';
     },
     (s) => {
-      s.baseCell = 3;
+      s.baseCell = 16;
     },
     (s) => {
       s.resident = 1;
@@ -363,3 +363,19 @@ for (const [actorId, cell] of [['mira', 2], ['rosa', 6]]) {
     await assert.rejects(loadActorRigs([{ ...rig, actorId: 'guest' }], bases, noImage, clips), /Conflicting actor cell/);
   });
 }
+
+test('the complete default town cast loads through the workshop validator and uses the authored arm', async () => {
+  const { townRigs } = await load('assets');
+  const library = await loadActorRigs(townRigs, Array(cell).fill(base), noImage);
+  assert.equal(townRigs.length, cell - 2);
+  for (let i = 2; i < cell; i++) {
+    const actor = library.find(i);
+    const gesture = actor.motion('greet');
+    assert.equal(gesture.loop, false);
+    assert.equal(actor.motion('walk'), undefined);
+    assert.equal(gesture.keys[0].angle, 0);
+    assert.equal(gesture.keys.at(-1).angle, 0);
+    assert.ok(gesture.keys.some(key => key.bone === 'near-sleeve' && key.angle < -30));
+    assert.equal(actor.bones.find(b => b.id === 'near-glove').parent, 'near-sleeve');
+  }
+});

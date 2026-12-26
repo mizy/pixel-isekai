@@ -57,7 +57,7 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 ### 基础运行时实测
 
 - `pnpm test:runtime` 使用 Vite 加载真实入口，自动发现 tests/unit 和 tests/integration 下全部 *.test.mjs，覆盖主线与剧情存档、技能阶段、世界时间、对话取消与重入、库存事务、夜潮、无 DOM 地图查询、怪物与弹道所有权、失效命令、程序化选帧、两种场景转换、内容依赖、固定时钟、回滚、重入、设备失效、资源回收和内存布局。此项纳入 pnpm test。
-- `pnpm test:webgpu` 使用本机 Chrome 和临时本地服务，验证实际 Worker 消息、取消、背压及 WebGPU 计算。GPU 测试以 100003 个元素执行两轮累加，包含非完整工作组，最终只回读一次逐项比对。无可用设备时失败，不计入 Canvas 回退成功。此项需在有 WebGPU 的机器上单独执行。
+- `pnpm test:webgpu` 使用本机 Chrome 和临时本地服务，验证实际 Worker 消息、取消、背压及 WebGPU 计算。GPU 测试以 100003 个元素执行两轮累加，包含非完整工作组，最终只回读一次逐项比对。无可用设备时失败。此项需在有 WebGPU 的机器上单独执行。
 
 ### 浏览器与性能
 
@@ -66,7 +66,7 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 | 命令 | 核验内容 |
 | --- | --- |
 | `pnpm test:offline` | 本机子路径生产预览，检查升级接管、同域缓存隔离、断网重载和存档一致性 |
-| `pnpm test:renderer` | 启动本地生产预览。实际渲染器标记、主世界和地牢往返、单次命中、WGSL 冲击波编译、64 实例绘制、设备丢失、无适配器、强制 Canvas、离线重载和存档逐字比对 |
+| `pnpm test:renderer` | 启动本地生产预览。实际渲染器标记、主世界和地牢往返、单次命中、WGSL 冲击波编译、64 实例绘制、设备丢失、无适配器、拒绝旧参数切换后端、手动重试、离线重载和存档逐字比对 |
 | `pnpm test:webgpu` | 除上述 Worker 和常驻缓冲用例，运行 `tests/performance/candidates.mjs`。批量生成投射物候选位图，逐字比较 CPU 与 GPU，再用连续接触时间检查漏判 |
 | `pnpm preview --port 5184 --strictPort` | 保持本机服务运行，供下列独立试玩脚本使用 |
 | `pnpm playtest http://127.0.0.1:5184` | 标题至后日谈、三槽存档、锻造与触屏。检查报告的 failed、failedChecks、consoleErrors、pageErrors 和 networkErrors |
@@ -90,7 +90,7 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 
 - 每批在主世界移动相机，触发一次火球命中，检查冲击波管线绘制与 64 实例火花，再进入地牢并返回相同世界位置。返场等待 24 帧和已提交队列完成后采样。每批至少需要 20 个 CPU 帧样本。`cpuP95Ms` 按同一动画帧时间戳累加主线程 requestAnimationFrame 回调的同步耗时，取最近秩 P95。包含探针开销和同步等待，不含帧间空闲、异步 GPU 完成与 Worker 耗时。仅供同机对照。
 - `buffers`、`textures` 从页面启动起累计，包含预热。页面主线程按对象身份去重记录 GPUDevice 创建的资源数 `created` 和显式调用 destroy 的资源数 `destroyed`。`live` 为两者之差，`peak` 为截至该批的最高值。第一测量批建立返场基线，后续任一类型的返场值高于上一批即判失败。遇到增长应复查延迟加载、缓存和释放时机。统计不涵盖隐式回收、交换链、驱动内部资源或实际显存字节，平台期不能证明显存无泄漏。
-- 先销毁原设备，检查同一局在新设备上重建。再销毁替代设备，检查回退到单画布 Canvas、主世界仍处于 play 且相机能继续移动。该步骤模拟主动销毁，未覆盖物理设备故障。页面异常、控制台警告或错误、GPU 未捕获错误、请求失败或 HTTP 400 及以上均使验收失败。
+- 先销毁原设备，检查同一局在新设备上重建。再销毁替代设备，检查清空画布并暂停，手动重试 WebGPU 后回到同一主世界并验证移动。该步骤模拟主动销毁，未覆盖物理设备故障。页面异常、控制台警告或错误、GPU 未捕获错误、请求失败或 HTTP 400 及以上均使验收失败。
 
 `node --test tests/integration/stability.test.mjs` 仅验证报告判定和统计逻辑。浏览器结果需另行实测。
 
@@ -114,9 +114,9 @@ node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
 
 ### 骨骼工坊与角色包
 
-`pnpm test:studio` 使用桌面 Chrome 和实际 WebGPU 设备，单独验证强制 Canvas 路径。开发态检查编辑器交互、CLI、分件重导、完整角色包、NPC 同名动作、不同格号的实际像素与销毁。三视图矩阵逐帧读取 alpha 并核对世界挂点。生产游戏回归另用 `pnpm build`、`pnpm test:web-art` 和 `pnpm test:renderer`。参见[工坊手册](../art/rig-studio.md)。
+`pnpm test:studio` 使用桌面 Chrome 和实际 WebGPU 设备，验证旧参数仍使用 WebGPU 及无设备提示。开发态检查编辑器交互、CLI、分件重导、完整角色包、NPC 同名动作、不同格号的实际像素与销毁。三视图矩阵逐帧读取 alpha 并核对世界挂点。生产游戏回归另用 `pnpm build`、`pnpm test:web-art` 和 `pnpm test:renderer`。参见[工坊手册](../art/rig-studio.md)。
 
-完整工坊验收再用 CLI 角色包中的 `actor-rig.json` 和自定义分件 PNG 启动两套实测。独立场景只登记实时骨架，逐帧核查灯柄、掌心、同名动作与逐人取消。完整游戏场景在测试服务器借用两个现有出生点，分别通过真实 WebGPU 和 Canvas 入口进入晨星镇。检查 `.verify/studio/run-*/report.json` 中的 live、town、matrix 和 issues，检查同目录的 town-webgpu.png 与 town-canvas.png。临时映射仅存于验收服务，不修改生产入口、地图或用户存档。
+完整工坊验收再用 CLI 角色包中的 `actor-rig.json` 和自定义分件 PNG 启动两套实测。独立场景只登记实时骨架，逐帧核查灯柄、掌心、同名动作与逐人取消。完整游戏场景在测试服务器借用两个现有出生点，分别通过默认网址和含旧参数的网址使用 WebGPU 进入晨星镇。检查 `.verify/studio/run-*/report.json` 中的 live、town、matrix 和 issues，检查同目录的 town-webgpu.png 与 town-canvas.png。临时映射仅存于验收服务，不修改生产入口、地图或用户存档。
 
 ## 网页发布复验
 
@@ -128,4 +128,8 @@ node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
 pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ```
 
-本地预览使用相同路径布局，非 CI 本地构建可省略提交号。脚本不使用调试接口或请求替换。它从标题新建存档，经过序章、进镇、移动、行囊和暂停，导航到工坊，加载举灯动作并切换实时骨骼和烘焙图集，下载角色包，检查已缓存的游戏没有抢占工坊入口。再以 Canvas 继续原存档，核对移动、试播和关闭。报告、画面和导出包写入 `.verify/pages/run-*/`。独立的 `pnpm test:studio` 验证制作、绑定和接入游戏全过程。性能数据仅代表实测浏览器与设备。
+本地预览使用相同路径布局，非 CI 本地构建可省略提交号。脚本不使用调试接口或请求替换。它从标题新建存档，经过序章、进镇、移动、行囊和暂停，导航到工坊，加载举灯动作并切换实时骨骼和烘焙图集，下载角色包，检查已缓存的游戏没有抢占工坊入口。再用带旧参数的网址通过 WebGPU 继续原存档，核对移动、试播和关闭。报告、画面和导出包写入 `.verify/pages/run-*/`。独立的 `pnpm test:studio` 验证制作、绑定和接入游戏全过程。性能数据仅代表实测浏览器与设备。
+
+## 全角色与环境动画验证
+
+运行 `pnpm test` 检查端口读写、直接传递会话、跨域写入、应用层绘制和生命周期。运行 `pnpm build` 后用 `pnpm test:renderer` 检查真实怪物帧上传、装饰周期、静止时间、水草和缓存释放。用 `pnpm test:web-art` 核对 752 格与对话手势，用 `pnpm test:studio` 核对 16 组素材导入。

@@ -1,69 +1,25 @@
+import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import { STRONGHOLDS } from '../../data';
 import type { HudData, InventoryView } from '../../ui';
 import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
-import type { PlayState } from './state';
+
+export const playerPanelsPort = sessionPort(
+  ['quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+    'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
+    'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
+    'exploredRows', 'seenRegions', 'monsters', 'interactables', 'cam', 'input', 'mode',
+    'clockLabel', 'side', 'items', 'capturedStrongholds', 'skillRank', 'skillCooldown',
+    'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'waitingForPond', 'weaponDef',
+    'rewriteBarrierDur', 'rewriteStunDur', 'regionName', 'mpRegenRate', 'findInteractable',
+    'fireballDamage', 'swordDamage', 'currentOutfit', 'sideGoal', 'foundPoiCount',
+    'questTargetPos', 'questView', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell'],
+  [],
+);
 
 export function createPlayerPanels(
-  session: Pick<
-    PlayState,
-    | 'player'
-    | 'questView'
-    | 'questTargetPos'
-    | 'world'
-    | 'strongholds'
-    | 'tide'
-    | 'cam'
-    | 'poiFound'
-    | 'side'
-    | 'waitingForPond'
-    | 'interactables'
-    | 'mode'
-    | 'currentPrompt'
-    | 'capturedStrongholds'
-    | 'nextTideAbs'
-    | 'absTime'
-    | 'clockLabel'
-    | 'regionName'
-    | 'sideGoal'
-    | 'items'
-    | 'input'
-    | 'hintBarT'
-    | 'bannerT'
-    | 'buildGuide'
-    | 'flags'
-    | 'exploredRows'
-    | 'foundPoiCount'
-    | 'seenRegions'
-    | 'skillSlots'
-    | 'skillCooldown'
-    | 'activeSkillUnlocked'
-    | 'weaponDef'
-    | 'lockTarget'
-    | 'findInteractable'
-    | 'quest'
-    | 'monsters'
-    | 'skills'
-    | 'skillUnlocked'
-    | 'skillPoints'
-    | 'currentOutfit'
-    | 'hasAdventurerOutfit'
-    | 'skillRank'
-    | 'equipment'
-    | 'swordDamage'
-    | 'fireballDamage'
-    | 'rewriteBarrierDur'
-    | 'rewriteStunDur'
-    | 'nextWeapon'
-    | 'panelTab'
-    | 'ownedWeapons'
-    | 'mpRegenRate'
-    | 'skillSel'
-    | 'panelMsg'
-    | 'heroCell'
-    | 'heroPortrait'
-  >,
+  session: ReturnType<typeof playerPanelsPort>,
 ) {
   function buildHud(): HudData {
     return playerHud({

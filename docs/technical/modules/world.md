@@ -80,3 +80,11 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 首次查询为截止时间。Worker 被禁用、输出长度错误或没有及时完成时，使用同一 CPU 函数同步计算。交付、取消或销毁均释放工作线程，销毁后的查询返回 false。无画面地图查询无需启动 Worker。单测见 tests/integration/navigation-worker.test.mjs，真实浏览器采用情况由 test:renderer 验证。
 
 空间网格的 collisionView 仅在显式查询时复制并冻结网格占用和最近一次 CPU 扫掠候选。64 个展示上限不影响碰撞遍历和结算。跨场景先清空桶，导出的数值快照不持有目标对象。
+
+## 夜潮的容量约定
+
+应用把 `entities.canSpawnMonsters` 传给夜潮启动命令。整波放不下时保持下次触发时间，等待下一次模拟。失守重建守卫先核算可回收的夜潮实体。读档先核算世界初始实体和剩余波次，再替换当前局。容量不足时保留原进度。支线奖励由 quests 的状态迁移控制，重复结算不会再次发放。
+
+## 会话接入与生命周期
+
+据点由 `createOccupation()` 独占，恢复时复制存档，查询保留原视图身份。修复通过 `prepareRepair` 预检和回滚。可见装饰查询接受模拟时间与画质，静物按对象复用，水轮与晾衣绳按对象和循环帧复用，缓存上限 256。切场调用 `clearDecorationFrames()`。地形动效按可见区域采样，同一时刻重复绘制不推进世界。

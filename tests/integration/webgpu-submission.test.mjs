@@ -32,7 +32,6 @@ function temporary(t, target, key, value) {
 
 function harness(t) {
   const layers = [], phases = [], listeners = new Set();
-  const fallbackCanvas = { style: { display: 'inline' } };
   const container = {
     insertBefore(canvas) { layers.push(canvas); canvas.parentElement = this; },
     removeChild(canvas) { layers.splice(layers.indexOf(canvas), 1); },
@@ -70,7 +69,7 @@ function harness(t) {
     };
   });
   const host = WebGpuRendererHost({
-    container, fallbackCanvas, width: 240, height: 135, sceneProvider: () => scene,
+    container, width: 240, height: 135, sceneProvider: () => scene,
     hitSource: {
       onFireHit(listener) { listeners.add(listener); },
       offFireHit(listener) { listeners.delete(listener); },
@@ -85,7 +84,7 @@ function harness(t) {
     for (const scope of scopes) scope.resolve(scope.filter === filter ? { message } : null);
   }
   return {
-    host, layers, phases, listeners, fallbackCanvas, stack, popped, submissions, device,
+    host, layers, phases, listeners, stack, popped, submissions, device,
     first: first.promise, lost, settle,
   };
 }
@@ -97,7 +96,7 @@ test('first submission keeps Canvas visible and excludes independent compute whi
   assert.equal(h.host.isReady, false);
   assert.equal(h.host.status.phase, 'initialising');
   assert.equal(h.layers[0].style.display, 'none');
-  assert.equal(h.fallbackCanvas.style.display, 'inline');
+  assert.equal(h.host.status.actualBackend, 'none');
   assert.deepEqual(h.submissions[0].scopes, [...h.popped].reverse());
   h.host.render(scene);
   assert.equal(h.submissions.length, 1);
@@ -114,7 +113,7 @@ test('first submission keeps Canvas visible and excludes independent compute whi
   assert.equal((await start).phase, 'ready');
   assert.equal(h.host.isReady, true);
   assert.equal(h.layers[0].style.display, 'block');
-  assert.equal(h.fallbackCanvas.style.display, 'none');
+  assert.equal(h.host.status.actualBackend, 'webgpu');
   h.device.dispatchEvent(new Event('uncapturederror'));
   await flush();
   assert.equal(h.host.isReady, true);
@@ -129,13 +128,13 @@ test('async validation failure never presents the first frame and unsubscribes',
   const status = await start;
   assert.equal(status.failureStage, 'first-frame');
   assert.match(status.reason, /invalid submission/);
-  assert.deepEqual(h.phases, ['initialising', 'fallback']);
-  assert.equal(h.fallbackCanvas.style.display, 'inline');
+  assert.deepEqual(h.phases, ['initialising', 'failed']);
+  assert.equal(h.host.status.actualBackend, 'none');
   assert.equal(h.layers.length, 0);
   assert.equal(h.listeners.size, 0);
 });
 
-test('a newly enabled lighting pass is scoped, later in-flight errors cannot trigger another fallback', async t => {
+test('a newly enabled lighting pass is scoped, later in-flight errors cannot trigger another failure', async t => {
   const h = harness(t);
   const start = h.host.start();
   await h.first;
@@ -158,11 +157,11 @@ test('a newly enabled lighting pass is scoped, later in-flight errors cannot tri
   await flush();
   assert.equal(h.host.status.reason, 'lighting error');
   assert.equal(h.host.status.failureStage, 'render');
-  assert.equal(h.fallbackCanvas.style.display, 'inline');
+  assert.equal(h.host.status.actualBackend, 'none');
   assert.equal(h.listeners.size, 0);
   h.settle('internal');
   await flush();
-  assert.deepEqual(h.phases, ['initialising', 'ready', 'fallback']);
+  assert.deepEqual(h.phases, ['initialising', 'ready', 'failed']);
 });
 
 for (const failure of [false, true]) {
@@ -176,7 +175,7 @@ for (const failure of [false, true]) {
     assert.deepEqual(h.phases, ['initialising', 'destroyed']);
     assert.equal(h.layers.length, 0);
     assert.equal(h.listeners.size, 0);
-    assert.equal(h.fallbackCanvas.style.display, 'inline');
+    assert.equal(h.host.status.actualBackend, 'none');
   });
 }
 
@@ -188,7 +187,7 @@ test('device loss wins over a pending first frame', async t => {
   await flush();
   h.settle();
   assert.equal((await start).failureStage, 'device-lost');
-  assert.deepEqual(h.phases, ['initialising', 'fallback']);
+  assert.deepEqual(h.phases, ['initialising', 'failed']);
 });
 
 test('a rejected scope after validation succeeded still prevents presentation', async t => {
@@ -202,7 +201,7 @@ test('a rejected scope after validation succeeded still prevents presentation', 
   assert.equal(h.host.isReady, false);
   internal.reject(new Error('scope rejected'));
   assert.equal((await start).reason, 'scope rejected');
-  assert.deepEqual(h.phases, ['initialising', 'fallback']);
+  assert.deepEqual(h.phases, ['initialising', 'failed']);
 });
 
 test('sync draw failure unwinds only its own scopes even when a pop rejects', async t => {

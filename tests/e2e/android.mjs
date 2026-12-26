@@ -37,7 +37,7 @@ async function removeMapping(adb, direction, from, to, serial) {
 }
 
 async function runMode(chrome, url, mode, probe, save, report, signal) {
-  const record = { mode, errors: [], frames: [] };
+  const record = { mode: 'webgpu', variant: mode, errors: [], frames: [] };
   report.runs.push(record);
   let targetId;
   try {
@@ -46,7 +46,7 @@ async function runMode(chrome, url, mode, probe, save, report, signal) {
     const tab = await chrome.attach(targetId, record.errors);
     await probe(tab, url, record, save, signal);
     assert.deepEqual(record.frames.map(frame => frame.scene), ['world', 'dungeon', 'world']);
-    assert.ok(record.frames.every(frame => frame.file && frame.colors >= 32 && rendered(frame, frame.scene, mode)),
+    assert.ok(record.frames.every(frame => frame.file && frame.colors >= 32 && rendered(frame, frame.scene, record.mode)),
       'Incomplete render evidence');
     assert.ok(record.input?.to > record.input?.from + 1, 'Missing movement evidence');
   } catch (error) {
@@ -105,10 +105,10 @@ export async function runAndroid(args, {
     const chrome = await connect(local);
     cleanup.push(() => chrome.disconnect());
     report.chrome = chrome.version;
-    for (const mode of ['webgpu', 'canvas']) {
+    for (const mode of ['webgpu', 'legacy-query']) {
       signal?.throwIfAborted();
       try {
-        await runMode(chrome, origin + (mode === 'canvas' ? '/?renderer=canvas' : '/'), mode, probe, save, report, signal);
+        await runMode(chrome, origin + (mode === 'legacy-query' ? '/?renderer=canvas' : '/'), mode, probe, save, report, signal);
       } catch (error) {
         report.errors.push(error.message);
       }
@@ -143,7 +143,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     await runAndroid(process.argv.slice(2), {
       signal: controller.signal, adbPath: existsSync(adbPath) ? adbPath : 'adb',
     });
-    console.log('PASS Android Chrome WebGPU + Canvas');
+    console.log('PASS Android Chrome WebGPU (default and legacy URL)');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

@@ -15,7 +15,22 @@ const pixel = (image, x, y) => {
   return image.data.subarray(i, i + 4);
 };
 
-for (const [portrait, cell, actorId] of [[8, 2, 'mira'], [5, 6, 'rosa']]) {
+for (const [portrait, cell, actorId] of [
+  [8, 2, 'mira'],
+  [2, 3, 'roland'],
+  [1, 4, 'geln'],
+  [4, 5, 'luna'],
+  [5, 6, 'rosa'],
+  [6, 7, 'aila'],
+  [9, 8, 'balo'],
+  [10, 9, 'lily'],
+  [17, 10, 'vera'],
+  [18, 11, 'ranger'],
+  [19, 12, 'tom'],
+  [20, 13, 'pip'],
+  [21, 14, 'nico'],
+  [22, 15, 'bain'],
+]) {
   const image = 'actors/residents/' + cell + '.png';
   const manifest = JSON.parse(readFileSync('src/assets/atlases/resident' + cell + '.json'));
   const src = { cell, actorId, image, manifest };
@@ -55,7 +70,7 @@ for (const [portrait, cell, actorId] of [[8, 2, 'mira'], [5, 6, 'rosa']]) {
               const first = steps[0].protectedHead;
               assert.deepEqual(rgba, pixel(sheet, u + first.x - 20, y + v + first.y - 15));
             } else {
-              const original = pixel(source, 192 + u, Math.floor(cell / 4) * 96 + v);
+              const original = pixel(source, (cell % 4) * 96 + u, Math.floor(cell / 4) * 96 + v);
               if (original[3]) assert.ok(original.equals(rgba), dir + ' head shifted at ' + u + ',' + v);
             }
           }
@@ -74,7 +89,7 @@ for (const [portrait, cell, actorId] of [[8, 2, 'mira'], [5, 6, 'rosa']]) {
 }
 
 test('reject unbound cells and malformed cast sheets before rendering', () => {
-  assert.throws(() => bakeResident(4, sources), /Unknown resident/);
+  assert.throws(() => bakeResident(16, sources), /Unknown resident/);
   assert.throws(() => bakeResident(2, { ...sources, back: { w: 96 } }), /Invalid RGBA/);
 });
 

@@ -1,3 +1,4 @@
+export type { ComputeRange } from './scheduling/ranges';
 export { createScheduler, submitBatch, type Task } from './scheduling/tasks';
 export { createUploadPlan, createSparseUpload } from './synchronization/uploads';
 export { submitParticles } from './webgpu/particles';

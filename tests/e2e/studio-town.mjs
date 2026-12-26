@@ -52,7 +52,8 @@ export async function candidateServer(dir) {
 
 export async function reviewTown(browser, origin, dir) {
   const reports = [];
-  for (const mode of ['webgpu', 'canvas']) {
+  for (const query of ['webgpu', 'canvas']) {
+    const mode = 'webgpu';
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -64,7 +65,7 @@ export async function reviewTown(browser, origin, dir) {
     });
     page.on('requestfailed', (r) => errors.push(r.url()));
     try {
-      await page.goto(origin + 'candidate-town.html?renderer=' + mode);
+      await page.goto(origin + 'candidate-town.html?renderer=' + query);
       await page.waitForFunction(() => window.__pixelIsekai?.game, null, { timeout: 15000 });
       await page.evaluate(() => {
         const { game: g } = window.__pixelIsekai;
@@ -110,7 +111,7 @@ export async function reviewTown(browser, origin, dir) {
         null,
         { timeout: 5000 },
       );
-      await page.screenshot({ path: dir + '/town-' + mode + '.png' });
+      await page.screenshot({ path: dir + '/town-' + (query === 'canvas' ? 'legacy-query' : 'webgpu') + '.png' });
       const report = await page.evaluate(() => {
         const { game: g } = window.__pixelIsekai;
         const snap = () => g.sceneSnapshot().actors.filter((n) => n.animation.customClip?.id === 'beacon');

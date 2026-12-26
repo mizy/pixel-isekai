@@ -5,10 +5,12 @@
 | 角色 | 素材与方向 | 运行时 |
 | --- | --- | --- |
 | 主角两套装束 | 晨曦原图分区、手工枢轴、衣料遮挡补色。正、背、右侧各一套，向左镜像 | 实时求解骨盆、躯干、头、四肢、手、脚、围巾与衣摆。12 个可见身体部件，武器另计 |
-| 米拉、罗莎 | 红发帽饰与长裙分别绑定，正背面保留原像素。右侧由正背部件组合 | 三向各 8 步，左向镜像，按距离相位采样。驻足沿用原立绘。装备、挥剑、格挡与躲闪姿势可复用主角求解器 |
-| 哥布林王 | 独立像素部件和动作关键姿势 | 骨盆带动躯干、头冠与披风，手臂关节带动重锤。WebGPU 复用有限姿势缓存，Canvas 直接绘制 |
+| 全部 14 位居民 | 按服装与体型绑定，正背面保留原像素。右侧由正背部件组合 | 三向各 8 步，左向镜像，按距离相位采样。驻足沿用原立绘，对话时按条件播放实时招手。装备、挥剑、格挡与躲闪姿势可复用主角求解器 |
+| 哥布林王 | 独立像素部件和动作关键姿势 | 骨盆带动躯干、头冠与披风，手臂关节带动重锤。WebGPU 复用有限姿势缓存 |
 | [工坊角色包](rig-studio.md) | 人形底图、去重分件和父子骨骼，可按方向调整曲线 | 同一动作可选择实时求解或离线图集，具名手势按角色格号隔离 |
-| 其余居民与普通敌人 | 原始步态条或四方向精灵图集 | 继续按格采样 |
+| 史莱姆与哥布林 | 四方向精灵图集 | 共享动作优先级，各自采样步速 |
+| 擦除团 | 程序化像素帧 | 按动作、相位和受击状态复用 |
+| 动态风景 | 水轮与晾衣绳分别循环 8 秒与 4 秒 | 常规每秒 8 帧，低画质每秒 4 帧。水面、草叶、芦苇与灯火单独采样 |
 
 ## 维护主角
 
@@ -18,9 +20,9 @@
 
 ## 重建居民动作
 
-运行 `node scripts/ai-art/bake-residents.mjs`。原图 SHA-256 和两组无损像素保存在 `tools/art/residents/`。常规重建与单测无需外部解码器。更换正背面 WebP 后，先核实格号、发饰和裙摆轮廓，再用带有 dwebp 的环境运行同一命令并加 `--import-source`。
+运行 `node scripts/ai-art/bake-residents.mjs`。原图 SHA-256 和14 位居民的正背面无损像素保存在 `tools/art/residents/`。常规重建与单测无需外部解码器。更换正背面 WebP 后，先核实格号、发饰和裙摆轮廓，再用带有 dwebp 的环境运行同一命令并加 `--import-source`。
 
-[分层选区](../../tools/skeleton/resident-layers.mjs) 与[骨骼曲线](../../tools/skeleton/resident-walk.mjs) 生成 `public/assets/actors/residents/{2,6}.png` 及 `src/assets/atlases/resident{2,6}.json`。固定脚底 (48,94)，手与施法挂点随帧变化。检查 `.verify/resident-rigs/{2,6}/` 中的透明部件、保护遮罩与三倍预览。更换动作时保持帧编号、身份、行序与挂点同步。
+[分层选区](../../tools/skeleton/resident-layers.mjs) 与[骨骼曲线](../../tools/skeleton/resident-walk.mjs) 生成 `public/assets/actors/residents/{cell}.png` 及 `src/assets/atlases/resident{cell}.json`。固定脚底 (48,94)，手与施法挂点随帧变化。检查 `.verify/resident-rigs/{cell}/` 中的透明部件、保护遮罩与三倍预览。更换动作时保持帧编号、身份、行序与挂点同步。
 
 当前原料是项目已有合成图。本次未使用画师分层原稿或外部生成的局部补画。被遮住的衣料用程序补色，米拉和罗莎的侧面需优先人工审看。若提供局部修正，沿用[遮罩校验管线](ai-pipeline.md#三视图局部重绘与图集烘焙)，保留受保护的脸、帽子与头发。
 
@@ -47,5 +49,5 @@ const grip = guard?.attachment('nearHand');
 
 1. 在 [居民绑定描述](../../tools/skeleton/resident-layers.mjs) 添加格号、服装轮廓和关节位置。当前拆件模板针对 96 像素人形角色。新轮廓、武器形状或非人形生物需要单独绑定。
 2. 运行 `node scripts/ai-art/bake-residents.mjs --import-source`。格号顺序和源图共同决定缓存版本。输出包含行走图集、挂点、透明部件图集和生成的绑定坐标表。只调整选区时可用 `--parts-only`。
-3. 在 [动作登记](../../src/assets/atlases/clips.ts) 中增加一项，给出 cell、actorId、image、manifest 和可选 parts。加载器按登记信息绑定，缺少 parts 时保留原有帧动画。当前米拉为 2，罗莎为 6。
+3. 在 [动作登记](../../src/assets/atlases/clips.ts) 中增加一项，给出 cell、actorId、image、manifest 和可选 parts。加载器按登记信息绑定，缺少 parts 时保留原有帧动画。当前居民占用 2 至 15，米拉为 2，罗莎为 6。
 4. 用 `pnpm test:web-art` 比较三排相同动作。检查面部保护、握点、衣摆穿插、左右镜像和不同武器的最低点。[AI 姿势导出](ai-pipeline.md#实战人形姿势引导) 可以单独预览任意已绑定格号。

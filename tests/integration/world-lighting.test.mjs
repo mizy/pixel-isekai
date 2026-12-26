@@ -7,7 +7,7 @@ import { scenes, queryOf, snapshotOf, playerAt, FAKE_ASSETS } from './visual-fix
 
 const load = async (path) => (await runnerImport(resolve(path), { configFile: false })).module;
 const { WebGpuSceneRenderer } = await load('src/graphics/webgpu/renderer.ts');
-const { createBattlePainting, paintGpuOverlay } = await load('src/application/sessions/battlePainting.ts');
+const { createBattlePainting, paintGpuOverlay } = await load('src/scenes/index.ts');
 const lamp = { kind: 'lamp', x: 100, y: 80, r: 50, color: [255, 200, 120], intensity: 1 };
 const shot = { id: 'shot', type: 'fireball', x: 50, y: 30, rotation: 0 };
 const frame = {

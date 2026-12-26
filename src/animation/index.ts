@@ -4,6 +4,7 @@ export {
   createMonsterFrameCache,
   monsterFrameBake,
   sampleMonsterFrame,
+  sampleMonsterAtlas,
   type MonsterFrameBake,
   type MonsterFrameCache,
   type MonsterFrameCacheOptions,

@@ -1,3 +1,4 @@
+import { bindFlight } from '../integration/test-flight.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runnerImport } from 'vite';
@@ -280,6 +281,7 @@ test('session skips stale shots and settles a final-step hit at first contact on
     burst: (x, y) => calls.push([x, y]),
     audio: { play: (name) => calls.push(name) },
   };
+  bindFlight(session);
   const { updateProjectiles } = createAttackResolution(session);
   updateProjectiles(0.5);
   updateProjectiles(0.5);

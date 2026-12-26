@@ -1,4 +1,4 @@
-# 像素尽头 · Pixel's End（v1.12.0 · 守住这一页）
+# 像素尽头 · Pixel's End（v1.13.0 · 守住这一页）
 
 PixiJS 8 + WebGPU + TypeScript + Vite 的俯视角像素开放世界小游戏：**深夜赶稿的自由插画师**被自己从少年时画到现在的像素草稿《晨星镇》吸了进去。他醒来时身上只有一件**现代冲锋衣**——没有剑、不会魔法、也没有金币；在晨星镇登记、置办行头、学火球，才第一次走出镇子打怪。故事一路走到**腐朽地牢的哥布林王**、**镇子定稿**、**世界边缘的「第 0 笔」终章**与后日谈。
 
@@ -20,7 +20,7 @@ pnpm build && pnpm preview   # 或 pnpm preview --port 5184 --strictPort
 
 ### 技术
 
-- [项目技术架构规范](docs/technical/architecture.md) · 网页端优先 WebGPU，支持 Canvas 2D 兼容模式。
+- [项目技术架构规范](docs/technical/architecture.md) · 正式游戏和工坊游戏试播仅支持 WebGPU，请通过 HTTPS 或 localhost 打开。
 - [领域模块协议](docs/technical/modules/README.md) · [架构测试与验收](docs/technical/verification.md#架构约束与夹具)
 - [提交与 Pages 发布检查](docs/technical/release-gate.md) · [线上游戏与工坊复验](docs/technical/verification.md#网页发布复验)
 - [运行时接口与存档](docs/technical/runtime.md)
@@ -29,6 +29,7 @@ pnpm build && pnpm preview   # 或 pnpm preview --port 5184 --strictPort
 
 ### 策划与玩法
 
+- [Web 新玩家试玩与反馈核实](docs/design/web-playtest-2026-12-26.md)
 - [玩家指南](docs/design/player-guide.md) · 主线、操作、战斗、锻造与已知限制
 - [游戏规格](docs/design/game-spec.md) · [世界观设定集](docs/design/world-bible.md)
 - [世界尺度与地图规划](docs/design/world-scale-plan.md) · [地图细节与坐标](docs/design/map-details-v1.4.md) · [扩图参考](docs/design/expand-map-v2-2026-12-22.png)

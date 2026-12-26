@@ -280,7 +280,7 @@ export function drawTitleScreen(
       'center',
       600,
     );
-    drawText(ctx, '豆包 Seedream 5.0 Flash 美术 · Canvas 2D / WebAudio', 8, 254, 10, '#c6cde6', 'left', 500);
+    drawText(ctx, '豆包 Seedream 5.0 Flash 美术 · WebGPU / WebAudio', 8, 254, 10, '#c6cde6', 'left', 500);
     drawText(ctx, VERSION + ' · 第一页', W - 8, 254, 10, '#c6cde6', 'right', 500);
   }
   // 萤火

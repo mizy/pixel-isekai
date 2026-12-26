@@ -1,3 +1,4 @@
+import { testSession } from './test-session.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
@@ -11,7 +12,6 @@ const { createTitleMenu } = await session('titleMenu');
 const { createSaveSlots } = await session('saveSlots');
 const { createSceneQueries } = await session('sceneQueries');
 const { createNewAdventure } = await session('newAdventure');
-const { createCpuArena } = await load('memory');
 const { createInventory } = await load('inventory');
 const { defaultSave } = await load('saves');
 const { webDevices, webSaveImport } = await load('platform');
@@ -31,7 +31,7 @@ function game(pick) {
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
   const g = initialState(createInventory(), {}, {}, world, { takeClick: () => null },
-    createCpuArena(1024 * 1024), () => g, undefined, undefined, devices, false, pick);
+    testSession(), () => g, undefined, undefined, devices, false, pick);
   const sounds = [];
   Object.assign(g, createSaveSlots(g), createSceneQueries(g), createTitleMenu(g), createNewAdventure(g), {
     clearMonsterFrames: noop, freshStrongholds: () => ({}), createGuard: () => ({}),

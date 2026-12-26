@@ -9,8 +9,8 @@ async function loadPath(path) {
   return result.module;
 }
 const { SceneSpriteLayer } = await loadPath('src/graphics/sprites/layer.ts');
-const { createActorPainting } = await loadPath('src/application/sessions/actorPainting.ts');
-const { createDungeonPainting } = await loadPath('src/application/sessions/dungeonPainting.ts');
+const { createActorPainting } = await loadPath('src/scenes/index.ts');
+const { createDungeonPainting } = await loadPath('src/scenes/index.ts');
 
 const {drawMonsterSprite}=await loadPath('src/assets/index.ts');
 

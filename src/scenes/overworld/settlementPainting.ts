@@ -1,12 +1,12 @@
 import { PLACES, STABILITY_MAX, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
-import { ST } from '../../story';
+import { ST } from '../../data';
 import * as UI from '../../ui';
-import { Landmark } from './rules';
-import type { PlayState } from './state';
+import type { Landmark } from './presentation';
+import type { Presentation } from '../overworld/presentation';
 
 export function createSettlementPainting(
   session: Pick<
-    PlayState,
+    Presentation,
     | 'player'
     | 'viewW'
     | 'viewH'

@@ -7,7 +7,7 @@ import { runnerImport } from 'vite';
 const load = async (path) => (await runnerImport(resolve(path), { configFile: false })).module;
 const effects = await load('src/effects/index.ts');
 const data = await load('src/data/index.ts');
-const { createBattlePainting } = await load('src/application/sessions/battlePainting.ts');
+const { createBattlePainting } = await load('src/scenes/index.ts');
 const { paintNightAmbient, paintNightGlow, paintNightFireflies } = effects;
 
 const FX = data.PLACES.fountain.tx * data.TILE + data.TILE / 2;

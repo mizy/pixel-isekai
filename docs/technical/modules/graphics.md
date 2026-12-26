@@ -18,7 +18,7 @@
 
 ## 运行时调用
 
-WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFactory。start 完成后检查 actualBackend，首帧失败或设备丢失时恢复原画布。destroy 回收订阅、纹理和在途租期。宿主不向调用方开放 Pixi Application 或内部缓存。
+WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFactory。start 完成后检查 actualBackend，首帧失败或设备丢失时释放显示资源并报告 failed，actualBackend 为 none。宿主只接收容器及可选的插入位置，禁止提供第二渲染后端。destroy 回收订阅、纹理和在途租期。宿主不向调用方开放 Pixi Application 或内部缓存。
 
 程序化怪物的离屏画布与普通图集走同一精灵提交路径。图形层负责纹理复用和释放，帧选择与画布缓存由动画模块提供。运行 `pnpm test:renderer` 可验证两类程序化怪物实际上传、跨帧复用以及后端状态。
 
@@ -76,6 +76,10 @@ WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFact
 
 ### 呈现与退出
 
-渲染宿主申请一个场景设备并通过 Pixi 的 `gpu` 选项注入。计算与特效借用同一设备。宿主销毁时先退订、释放管线与图集，最后释放设备。外部设备可避免库和应用同时启动恢复。首帧必须通过验证才隐藏原画布。每次绘制的错误作用域同步关闭，异步结果由仍存活的宿主处理。首次提交错误记录为 `first-frame`，后续绘制错误记录为 `render`。换代后迟到的错误无法再次发出回退通知。
+渲染宿主申请一个场景设备并通过 Pixi 的 `gpu` 选项注入。计算与特效借用同一设备。宿主销毁时先退订、释放管线与图集，最后释放设备。外部设备可避免库和应用同时启动恢复。首帧必须通过验证才绑定游戏输入并启动模拟。每次绘制的错误作用域同步关闭，异步结果由仍存活的宿主处理。首次提交错误记录为 `first-frame`，后续绘制错误记录为 `render`。换代后迟到的错误无法再次发出失败通知。
 
 `HudOverlay.draw(target, paint)` 返回 `painted`、`hidden` 或 `unavailable`。尺寸暂为零时隐藏，恢复尺寸后继续绘制。上下文缺失或丢失则释放浮层，调用方改用完整 Canvas。参见[真实浏览器失败注入](../../../tests/e2e/renderer-failures.mjs)。
+
+## 会话接入与生命周期
+
+每局相机通过 `createCamera()` 创建，读取 `position`、`duration` 与 `offset(time)`。跟随和震动只由命令推进，销毁后旧引用不能再移动相机。贴图来自场景给出的资源身份，切换动画帧时保留精灵的深度与锚点。

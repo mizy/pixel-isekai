@@ -1,8 +1,14 @@
+import { sessionPort } from './ports';
 import { townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 
+export const npcActivityPort = sessionPort(
+  ['hours', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  [],
+);
+
 export function createNpcActivity(
-  session: Pick<PlayState, 'player' | 'interactables' | 'npcs' | 'rng' | 'residents' | 'world' | 'hours'>,
+  session: ReturnType<typeof npcActivityPort>,
 ) {
   function findInteractable(): Interactable | null {
     const p = session.player;

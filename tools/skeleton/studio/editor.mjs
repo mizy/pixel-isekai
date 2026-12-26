@@ -234,8 +234,8 @@ async function startStudio() {
   options('cell', [
     [0, '剑士 A'],
     [1, '剑士 B'],
-    [2, '居民 A'],
-    [6, '居民 B'],
+    ...['米拉', '罗兰', '格伦', '露娜', '罗莎', '艾拉', '巴洛', '莉莉',
+      '薇拉', '芬', '托姆', '老皮', '妮可', '贝恩'].map((label, index) => [index + 2, label]),
   ]);
   options('weapon', [
     ['none', '徒手'],

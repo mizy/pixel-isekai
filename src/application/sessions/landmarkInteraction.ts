@@ -1,38 +1,18 @@
+import { sessionPort } from './ports';
 import type { Interactable } from '../../data';
 import { COLOR } from '../../data';
-import { advanceQuest } from '../../quests';
 import { ST } from '../../story';
-import { NEXT_CANVAS_LINE } from './rules';
-import type { PlayState } from './state';
+import { NEXT_CANVAS_LINE } from '../../data';
+
+export const landmarkInteractionPort = sessionPort(
+  ['quest', 'player', 'equipment', 'flags', 'heroPortrait', 'focus', 'quests', 'story',
+    'endingSel', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'capturedStrongholds',
+    'burst', 'say', 'openForge', 'handlePoi', 'enterDungeon'],
+  ['bannerT', 'glitchT', 'cutsceneFlash', 'mode'],
+);
 
 export function createLandmarkInteraction(
-  session: Pick<
-    PlayState,
-    | 'handlePoi'
-    | 'say'
-    | 'heroPortrait'
-    | 'flags'
-    | 'player'
-    | 'vitals'
-    | 'addToast'
-    | 'burst'
-    | 'quests'
-    | 'story'
-    | 'quest'
-    | 'equipment'
-    | 'openForge'
-    | 'glitchT'
-    | 'capturedStrongholds'
-    | 'audio'
-    | 'saveNow'
-    | 'enterDungeon'
-    | 'side'
-    | 'cutsceneFlash'
-    | 'focus'
-    | 'endingSel'
-    | 'mode'
-    | 'bannerT'
-  >,
+  session: ReturnType<typeof landmarkInteractionPort>,
 ) {
   function handleObject(target: Interactable): void {
     if (target.id.startsWith('poi_')) {
@@ -218,7 +198,7 @@ export function createLandmarkInteraction(
               '「客满了，等我再划一趟！」声音在水上打了个旋。去池南击败一只史莱姆，抢回最后一横。',
             ],
             () => {
-              session.side = advanceQuest(session.side, 'search', session.quest.stage);
+              session.quests.advanceSide('search');
               session.saveNow();
             },
           );

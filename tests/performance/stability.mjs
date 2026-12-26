@@ -12,13 +12,13 @@ export function cpuP95(samples) {
   return Number(sorted[Math.ceil(sorted.length * 0.95) - 1].toFixed(3));
 }
 
-export function assess({ backend, batches, fallback, errors }, expected) {
+export function assess({ backend, batches, recovery, errors }, expected) {
   const failures = [];
   if (backend !== 'webgpu') failures.push('initial backend');
   if (batches.length !== batchCount(expected)) failures.push('incomplete batches');
   if (errors.length) failures.push('browser errors');
-  if (fallback?.reason !== 'destroyed' || fallback.renderer !== 'canvas' || fallback.canvases !== 1 ||
-      fallback.mode !== 'play' || fallback.scene !== 'world' || !fallback.moved) failures.push('fallback');
+  if (recovery?.reason !== 'destroyed' || recovery.renderer !== 'webgpu' || recovery.canvases !== 2 ||
+      recovery.mode !== 'play' || recovery.scene !== 'world' || !recovery.moved) failures.push('recovery');
   for (const [i, batch] of batches.entries()) {
     if (batch.hits !== 1 || !(batch.waveDraws > 0) || !(batch.sparks > 0) || !(batch.cameraPx > 1) ||
         !(batch.frames >= 20) || !Number.isFinite(batch.cpuP95Ms) || batch.cpuP95Ms <= 0)
@@ -158,7 +158,7 @@ async function cycle() {
   await frames(6);
   g.monsters = [];
   g.player.dir = 'right';
-  g.lockTarget = g.debugSpawnMonster('goblin', 30, 0, 500);
+  g.actions.lock(g.debugSpawnMonster('goblin', 30, 0, 500));
   const { waveDraws, sparks } = p;
   let hits = 0;
   const off = g.onFireHit(() => hits++);
@@ -204,8 +204,11 @@ async function loseDevice(page) {
     device.destroy();
     return (await device.lost).reason;
   });
-  await page.waitForFunction(() => document.body.dataset.renderer === 'canvas' &&
-    document.body.dataset.rendererRecovery === 'canvas', null, {timeout:4000});
+  await page.waitForFunction(() => document.body.dataset.renderer === 'none' &&
+    document.body.dataset.rendererRecovery === 'failed', null, {timeout:4000});
+  if (await page.locator('#app canvas').count()) throw Error('Expected paused display');
+  await page.click('#retry');
+  await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
   return page.evaluate(async reason => {
     const g = window.__pixelIsekai.game;
     const { x, y } = g.cam;
@@ -249,7 +252,7 @@ async function run(report, count, signal) {
       const { samples, ...metrics } = await page.evaluate(cycle);
       if (i >= 0) report.batches.push({ ...metrics, frames: samples.length, cpuP95Ms: cpuP95(samples) });
     }
-    report.fallback = await loseDevice(page);
+    report.recovery = await loseDevice(page);
     await page.close();
   } finally {
     try { await browser?.close(); } finally { await server.close(); }

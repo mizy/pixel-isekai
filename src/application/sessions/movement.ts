@@ -1,68 +1,23 @@
+import { sessionPort } from './ports';
 import { COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { BOOTS_SPEED_BONUS } from './rules';
-import type { PlayState } from './state';
+
+export const movementPort = sessionPort(
+  ['flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+    'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
+    'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
+    'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
+    'stepBonus', 'mpRegenRate', 'onNewDay', 'tickPlayerTimers', 'updateStrongholdEconomy',
+    'updateTides', 'drinkPotion', 'findInteractable', 'interact', 'updateCombat',
+    'handleCombatInputs', 'movePlayer', 'guardWorldEdge', 'updateExploration', 'updateNpcs',
+    'updateMonsters', 'updatePickups', 'updateProjectiles', 'debugCamPos', 'dungeonExitPrompt',
+    'exitDungeon', 'updateDungeonMonsters'],
+  ['inDungeon', 'pauseConfirm', 'bannerT', 'hintBarT', 'mode'],
+);
 
 export function createMovement(
-  session: Pick<
-    PlayState,
-    | 'quest'
-    | 'player'
-    | 'motion'
-    | 'vitals'
-    | 'cooldowns'
-    | 'regionName'
-    | 'addToast'
-    | 'pendingSkill'
-    | 'jump'
-    | 'dash'
-    | 'down'
-    | 'input'
-    | 'equipment'
-    | 'stepBonus'
-    | 'activeCollision'
-    | 'mpRegenRate'
-    | 'bannerT'
-    | 'hintBarT'
-    | 'pressed'
-    | 'updateWorldAmbient'
-    | 'worldClock'
-    | 'onNewDay'
-    | 'tickPlayerTimers'
-    | 'updateStrongholdEconomy'
-    | 'updateTides'
-    | 'tide'
-    | 'toasts'
-    | 'pendingIncome'
-    | 'mode'
-    | 'audio'
-    | 'saveNow'
-    | 'focus'
-    | 'pauseSel'
-    | 'pauseConfirm'
-    | 'drinkPotion'
-    | 'findInteractable'
-    | 'interact'
-    | 'updateCombat'
-    | 'handleCombatInputs'
-    | 'movePlayer'
-    | 'guardWorldEdge'
-    | 'updateExploration'
-    | 'updateNpcs'
-    | 'updateMonsters'
-    | 'updatePickups'
-    | 'updateProjectiles'
-    | 'interactables'
-    | 'burst'
-    | 'debugCamPos'
-    | 'cam'
-    | 'dungeon'
-    | 'inDungeon'
-    | 'resetScene'
-    | 'dungeonExitPrompt'
-    | 'exitDungeon'
-    | 'updateDungeonMonsters'
-  >,
+  session: ReturnType<typeof movementPort>,
 ) {
   /** 未登记的新人靠近世界边缘时，卫兵·罗兰会拦住并提醒先去找米拉（不是硬性空气墙） */
   function guardWorldEdge(): void {
@@ -234,18 +189,17 @@ export function createMovement(
       ? session.debugCamPos.y
       : Math.max(0, Math.min(WORLD - H, p.y - H / 2));
     if (session.debugCamPos) {
-      session.cam.x = targetCamX;
-      session.cam.y = targetCamY;
+      session.camera.move(targetCamX, targetCamY);
     } else {
       const k = 1 - Math.exp(-dt * 8);
-      session.cam.x += (targetCamX - session.cam.x) * k;
-      session.cam.y += (targetCamY - session.cam.y) * k;
+      session.camera.move(targetCamX, targetCamY, k);
     }
   }
 
   function updateDungeonPlay(dt: number): void {
     if (!session.dungeon) {
       session.inDungeon = false;
+      session.flight.clear();
       session.resetScene();
       session.mode = 'play';
       return;
@@ -285,8 +239,7 @@ export function createMovement(
     const maxX = Math.max(0, d.width - W);
     const maxY = Math.max(0, d.height - H);
     const k = 1 - Math.exp(-dt * 8);
-    session.cam.x += (Math.max(0, Math.min(maxX, p.x - W / 2)) - session.cam.x) * k;
-    session.cam.y += (Math.max(0, Math.min(maxY, p.y - H / 2)) - session.cam.y) * k;
+    session.camera.move(Math.max(0, Math.min(maxX, p.x - W / 2)), Math.max(0, Math.min(maxY, p.y - H / 2)), k);
   }
 
   function dungeonExitPrompt(): boolean {

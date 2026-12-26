@@ -7,11 +7,28 @@ export function stream(seed: number) {
     return ((z ^ (z >>> 14)) >>> 0) / 4294967296;
   };
 }
+function resettable(seed: number) {
+  let draw = stream(seed);
+  return { sample: () => draw(), reset: () => { draw = stream(seed); } };
+}
+
 export function createRandomStreams(seed: number) {
+  const combat = resettable(seed ^ 0x39d3);
+  const loot = resettable(seed ^ 0x954a);
+  const behavior = resettable(seed ^ 0xb073);
+  const effects = resettable(seed ^ 0xe837);
   return Object.freeze({
-    combat: stream(seed ^ 0x39d3),
-    loot: stream(seed ^ 0x954a),
-    behavior: stream(seed ^ 0xb073),
-    effects: stream(seed ^ 0xe837),
+    // Independent repeatable drop audit, never consumes a live stream.
+    dropProbe: () => stream(4242),
+    combat: combat.sample,
+    loot: loot.sample,
+    behavior: behavior.sample,
+    effects: effects.sample,
+    reset() {
+      combat.reset();
+      loot.reset();
+      behavior.reset();
+      effects.reset();
+    },
   });
 }

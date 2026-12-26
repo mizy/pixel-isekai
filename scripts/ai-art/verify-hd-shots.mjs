@@ -50,7 +50,7 @@ async function openPage(viewport, dpr, touch = false) {
 }
 
 const canvasInfo = (page) => page.evaluate(() => {
-  const c = document.getElementById('game-canvas');
+  const c = document.getElementById('game-canvas-webgpu');
   const g = window.__pixelIsekai?.game;
   return { bw: c.width, bh: c.height, cssW: c.style.width, cssH: c.style.height, dpr: devicePixelRatio, scale: g?.renderScale ?? null };
 });
@@ -300,7 +300,7 @@ await shot(page, 'dialogue-mira-touch');
 
 // 触屏热区与弹窗遮挡检查（弹窗模式下隐藏会遮字的摇杆/按键，全部走画布点击热区）
 const trect = await page.evaluate(() => {
-  const r = document.getElementById('game-canvas').getBoundingClientRect();
+  const r = document.getElementById('game-canvas-webgpu').getBoundingClientRect();
   return { left: r.left, top: r.top, width: r.width, height: r.height };
 });
 const tapLogical = async (lx, ly) => page.touchscreen.tap(trect.left + (lx / 480) * trect.width, trect.top + (ly / 270) * trect.height);

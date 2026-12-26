@@ -82,7 +82,7 @@ try {
   await workshop.click('#demo');
   await workshop.waitForFunction(() => document.querySelector('#clip').value === 'beacon');
   await workshop.click('#game');
-  await workshop.waitForSelector('#backend[data-backend="canvas"][data-motion="rig"]');
+  await workshop.waitForSelector('#backend[data-backend="webgpu"][data-motion="rig"]');
   await workshop.close();
   release = 'two';
   await page.evaluate(async () => {

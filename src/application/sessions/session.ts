@@ -14,8 +14,10 @@ export function createSession<Intent>(seed: number, bytes: number) {
   const arena = createCpuArena(bytes);
   const scheduler = createScheduler();
   const region = prepareWorld();
-  const forecast = createProjectileForecast();
+  const forecast = createProjectileForecast(scheduler);
   const intents = createIntentQueue<Intent>();
+  const deferred = new Set<() => void>();
+  let stable = false;
   let paused = false,
     disposed = false,
     running = false;
@@ -34,7 +36,17 @@ export function createSession<Intent>(seed: number, bytes: number) {
     }
     function step(tick: number, dt: number, commands: readonly Intent[]) {
       scheduler.advance(tick);
-      simulate(tick, dt, commands);
+      try {
+        simulate(tick, dt, commands);
+        stable = true;
+        for (const flush of deferred) {
+          if (disposed) break;
+          flush();
+        }
+      } finally {
+        stable = false;
+        deferred.clear();
+      }
     }
   }
   function pause(value: boolean) {
@@ -47,6 +59,7 @@ export function createSession<Intent>(seed: number, bytes: number) {
     if (disposed) return;
     pause(true);
     disposed = true;
+    deferred.clear();
     try {
       forecast.dispose();
       region.dispose();
@@ -72,8 +85,13 @@ export function createSession<Intent>(seed: number, bytes: number) {
       if (disposed || paused) return false;
       return settlement.commit(changes);
     },
+    deferUntilStable(flush: () => void) {
+      if (disposed || settlement.active() || !running || stable) return false;
+      deferred.add(flush);
+      return true;
+    },
     snapshot<T>(collect: () => T) {
-      if (disposed || settlement.active() || running) return undefined;
+      if (disposed || settlement.active() || (running && !stable)) return undefined;
       return collect();
     },
   });

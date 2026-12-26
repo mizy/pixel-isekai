@@ -1,3 +1,4 @@
+import { testSession } from './test-session.mjs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
@@ -6,7 +7,6 @@ import { load } from './load.mjs';
 
 const { createProgression } = await load('progression');
 const { createInventory } = await load('inventory');
-const { createCpuArena } = await load('memory');
 const { parseSaveJson } = await load('saves');
 const sessionModule = async name =>
   (await runnerImport(resolve('src/application/sessions', name + '.ts'), { configFile: false })).module;
@@ -25,7 +25,7 @@ function game(t) {
     playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
-  const g = initialState(createInventory(), {}, {}, world, {}, createCpuArena(1024 * 1024), () => g);
+  const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
   for (const create of factories) Object.assign(g, create(g));
   Object.assign(g, {
     audio: { play: t.mock.fn(), setMusic: noop }, addToast: t.mock.fn(), burst: t.mock.fn(),

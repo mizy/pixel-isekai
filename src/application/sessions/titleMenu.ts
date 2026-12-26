@@ -1,38 +1,18 @@
+import { sessionPort } from './ports';
 import { COLOR } from '../../data';
 import { capturedCount, formatPlayTime, SLOT_COUNT, summarizeSave } from '../../saves';
 import type { SlotsView, TitleMenuView } from '../../ui';
 import { titleMenu, titleKeys, titleNavigation, slotNavigation, slotAction } from '../../scenes';
-import type { PlayState } from './state';
+
+export const titleMenuPort = sessionPort(
+  ['slots', 'saveImport', 'focus', 'audio', 'input', 'addToast', 'clockLabel', 'titleSel',
+    'buildTitleMenu', 'slotSel', 'slotOccupied', 'startNewGame', 'loadSlot', 'pressed',
+    'confirmSlots', 'exportSlot', 'triggerImport', 'mainSlotAction', 'openSlots'],
+  ['hintBarT', 'mode', 'fadeIn', 'slotMode', 'slotConfirm', 'slotMsg'],
+);
 
 export function createTitleMenu(
-  session: Pick<
-    PlayState,
-    | 'slots'
-    | 'input'
-    | 'mode'
-    | 'fadeIn'
-    | 'hintBarT'
-    | 'audio'
-    | 'addToast'
-    | 'clockLabel'
-    | 'focus'
-    | 'titleSel'
-    | 'buildTitleMenu'
-    | 'slotMode'
-    | 'slotSel'
-    | 'slotConfirm'
-    | 'slotMsg'
-    | 'slotOccupied'
-    | 'startNewGame'
-    | 'loadSlot'
-    | 'pressed'
-    | 'confirmSlots'
-    | 'exportSlot'
-    | 'triggerImport'
-    | 'saveImport'
-    | 'mainSlotAction'
-    | 'openSlots'
-  >,
+  session: ReturnType<typeof titleMenuPort>,
 ) {
   // ---------- 外部入口 ----------
   /** 调试/继续：直接进入已加载的一轮（不重置进度） */

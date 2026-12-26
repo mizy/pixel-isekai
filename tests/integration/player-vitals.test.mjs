@@ -1,3 +1,4 @@
+import { testSession } from './test-session.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
@@ -27,8 +28,7 @@ function game(t) {
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
   t.mock.getter(navigator, 'hardwareConcurrency', () => 2);
-  const arena = createCpuArena(1024 * 1024);
-  const g = initialState(createInventory(), {}, {}, world, {}, arena, () => g);
+  const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
   for (const create of factories) Object.assign(g, create(g, noop));
   Object.assign(g, {
     audio: { setMusic: noop, play: noop }, addToast: noop, addFloater: noop, burst: noop,

@@ -70,9 +70,8 @@ function sample(before) {
 
 export function rendered(frame, scene, mode) {
   return frame.scene === scene && frame.mode === 'play' && frame.backend === mode
-    && frame.visible && frame.fade === 0 && frame.ticks >= 3 && (mode === 'webgpu'
-      ? frame.submits >= 2 && frame.textures >= 2 && frame.battle > 0
-      : mode === 'canvas' && frame.draws >= 2 && frame.textures === 0);
+    && frame.visible && frame.fade === 0 && frame.ticks >= 3 && mode === 'webgpu'
+    && frame.submits >= 2 && frame.textures >= 2 && frame.battle > 0;
 }
 
 async function inspectPixels(data) {
@@ -133,7 +132,7 @@ export async function smoke(send, url, record, save, signal) {
   for (const scene of ['world', 'dungeon', 'world']) {
     const before = await evaluate(changeScene, scene);
     const frame = await until(() => evaluate(sample, before), value => rendered(value, scene, mode), signal);
-    frame.file = mode + '-' + record.frames.length + '-' + scene + '.png';
+    frame.file = record.variant + '-' + record.frames.length + '-' + scene + '.png';
     record.frames.push(frame);
     const { width, height } = record.device;
     const { data } = await send('Page.captureScreenshot', {

@@ -10,3 +10,4 @@ export { countFoundPois, explorationRowsAt, nearbyUndiscoveredPois } from './exp
 export { nearestAnchor } from './spatial/queries/anchors';
 export { nightFactorAt } from './weather/sky';
 export { strongholdIncome } from './simulation/income';
+export { createOccupation, freshStrongholds } from './strongholds/occupation';

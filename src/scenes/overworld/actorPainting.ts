@@ -10,16 +10,18 @@ import {
 import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
 import { POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
-import { ST } from '../../story';
+import { ST } from '../../data';
 import * as UI from '../../ui';
 import { drawPoiSprite } from '../../world';
-import { WORLD_ACTOR_SCALE } from '../../scenes';
-import { dirFromVec } from './rules';
-import type { PlayState } from './state';
+import { WORLD_ACTOR_SCALE } from './scene';
+function dirFromVec(dx: number, dy: number) {
+  return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+}
+import type { Presentation } from '../overworld/presentation';
 
 export function createActorPainting(
   session: Pick<
-    PlayState,
+    Presentation,
     | 'viewW'
     | 'viewH'
     | 'npcs'
@@ -72,7 +74,7 @@ export function createActorPainting(
     const sun = Math.cos((session.hours * Math.PI) / 12 + Math.PI / 2);
     const list: { y: number; draw: () => void }[] = overlay
       ? []
-      : [...session.world.scenery(ctx, camX, camY, sun, actors, session.viewW, session.viewH)];
+      : [...session.world.scenery(ctx, camX, camY, sun, actors, session.viewW, session.viewH, session.time)];
     session.renderStrongholdAnchors(ctx, camX, camY);
     // 角色的脚下椭圆影子由 playFrames / drawEntitySprite 各自绘制，避免重复叠一层带日照偏移的影子。
     for (const n of npcs) {
@@ -205,7 +207,7 @@ export function createActorPainting(
 
   function renderNpcDecor(
     ctx: CanvasRenderingContext2D,
-    n: PlayState['npcs'][number],
+    n: Presentation['npcs'][number],
     camX: number,
     camY: number,
   ): void {

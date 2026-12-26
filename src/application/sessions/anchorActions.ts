@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import {
   COLOR,
   FORTIFY_COST,
@@ -17,62 +18,21 @@ import { quoteAction } from '../../economy';
 import type { AnchorView } from '../../ui';
 import * as UI from '../../ui';
 import { RECAPTURE_STAGE } from './rules';
-import type { PlayState } from './state';
+
+export const anchorActionsPort = sessionPort(
+  ['quest', 'tide', 'occupation', 'camera', 'world', 'motion', 'player', 'flags', 'worldClock',
+    'inventory', 'progression', 'strongholds', 'audio', 'monsters', 'openSpawnPos', 'cam',
+    'input', 'addToast', 'pressed', 'saveNow', 'vitals', 'items', 'markExplored',
+    'reconcileProgress', 'capturedStrongholds', 'transact', 'burst', 'absTime', 'supplyWait',
+    'economy', 'teleportTargets', 'waitingForPond', 'doTeleport', 'repairStronghold',
+    'anchorRowAction', 'anchorPrimary', 'anchorSupply', 'anchorView', 'nextTideAbsTime',
+    'startTide', 'fortifyStronghold', 'captureStronghold', 'suppressAroundStronghold'],
+  ['toasts', 'bannerT', 'bannerTitle', 'bannerSub', 'glitchT', 'anchorId', 'anchorMsg',
+    'anchorTeleport', 'mode'],
+);
 
 export function createAnchorActions(
-  session: Pick<
-    PlayState,
-    | 'worldClock'
-    | 'anchorId'
-    | 'strongholds'
-    | 'absTime'
-    | 'anchorMsg'
-    | 'anchorTeleport'
-    | 'mode'
-    | 'player'
-    | 'motion'
-    | 'vitals'
-    | 'audio'
-    | 'world'
-    | 'openSpawnPos'
-    | 'monsters'
-    | 'supplyWait'
-    | 'economy'
-    | 'teleportTargets'
-    | 'inventory'
-    | 'items'
-    | 'waitingForPond'
-    | 'tide'
-    | 'input'
-    | 'pressed'
-    | 'doTeleport'
-    | 'repairStronghold'
-    | 'anchorRowAction'
-    | 'anchorPrimary'
-    | 'anchorSupply'
-    | 'anchorView'
-    | 'nextTideAbsTime'
-    | 'bannerT'
-    | 'toasts'
-    | 'startTide'
-    | 'cam'
-    | 'glitchT'
-    | 'burst'
-    | 'addToast'
-    | 'markExplored'
-    | 'saveNow'
-    | 'fortifyStronghold'
-    | 'captureStronghold'
-    | 'quest'
-    | 'flags'
-    | 'capturedStrongholds'
-    | 'progression'
-    | 'suppressAroundStronghold'
-    | 'bannerTitle'
-    | 'bannerSub'
-    | 'reconcileProgress'
-    | 'transact'
-  >,
+  session: ReturnType<typeof anchorActionsPort>,
 ) {
   // ---------- 墨锚面板（落墨 / 加固 / 修补 / 补给） ----------
   function absTime(): number {
@@ -306,8 +266,7 @@ export function createAnchorActions(
   function doTeleport(t: { label: string; x: number; y: number }): void {
     const p = session.player;
     session.motion.teleport(t);
-    session.cam.x = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
-    session.cam.y = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
+    session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.glitchT = 0.6;
     session.burst(p.x, p.y - 10, '#7fe7ff', 22);
     session.burst(p.x, p.y - 10, '#b9b2ff', 14);
@@ -328,7 +287,6 @@ export function createAnchorActions(
   function captureStronghold(id: StrongholdId): void {
     if (session.strongholds[id].captured || session.quest.stage < RECAPTURE_STAGE) return;
     const def = STRONGHOLD_BY_ID[id];
-    const st = session.strongholds[id]!;
     const guardsLeft = session.monsters.filter(
       (m) => !m.dead && m.role === 'guard' && m.strongholdId === id,
     ).length;
@@ -344,10 +302,7 @@ export function createAnchorActions(
     }
     const firstEver = session.flags.strongholdsLost === 0 && session.capturedStrongholds().length === 0;
     if (!session.inventory.spend({ ink: INK_CAPTURE_COST })) return;
-    st.captured = true;
-    st.stability = STABILITY_MAX[st.anchorLevel as 1 | 2];
-    st.nextYieldAbs = session.absTime() + YIELD_INTERVAL_HOURS;
-    st.supplyReadyAbs = 0;
+    session.occupation.capture(id, session.absTime() + YIELD_INTERVAL_HOURS);
     if (firstEver) session.progression.grantPoints(1);
     session.suppressAroundStronghold(id);
     const pos = strongholdAnchorPos(def);
@@ -377,8 +332,7 @@ export function createAnchorActions(
       return;
     }
     if (!session.inventory.spend(FORTIFY_COST)) return;
-    st.anchorLevel = 2;
-    st.stability = STABILITY_MAX[2];
+    session.occupation.fortify(id);
     const pos = strongholdAnchorPos(def);
     session.burst(pos.x, pos.y - 6, '#ffe89a', 24);
     session.anchorMsg = '墨锚加固完成：稳定度上限 5、夜潮擦除团 3→2，并开启补给点。';
@@ -409,7 +363,7 @@ export function createAnchorActions(
     }
     const p = session.player;
     session.vitals.refill();
-    st.supplyReadyAbs = session.absTime() + SUPPLY_COOLDOWN_HOURS;
+    session.occupation.supply(id, session.absTime() + SUPPLY_COOLDOWN_HOURS);
     session.anchorMsg = '在补给点休整：生命与魔力已回满。';
     session.audio.play('potion');
     session.burst(p.x, p.y - 12, '#ffe89a', 12);

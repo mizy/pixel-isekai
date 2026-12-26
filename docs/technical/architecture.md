@@ -2,9 +2,9 @@
 
 重构覆盖游戏核心、世界数据、战斗与成长、交互、存档、资源、音频、图形和平台发布。目标是让同一份游戏进度和规则可由不同输入设备操作、由不同渲染后端呈现，并能脱离浏览器验证关键玩法。
 
-**架构决策已确认。** 首发平台为网页端，使用 TypeScript、Vite、PixiJS 8、WebGPU 和 WGSL。主循环由游戏入口驱动，PixiJS 负责绘制。Canvas 2D 用于素材加工和兼容回退。
+**架构决策已确认。** 首发平台为网页端，使用 TypeScript、Vite、PixiJS 8、WebGPU 和 WGSL。正式游戏与工坊的游戏试播只支持 WebGPU。主循环由游戏入口驱动，PixiJS 负责场景绘制。
 
-**实现状态。** 主世界和地牢优先使用 PixiJS 8 的 WebGPU 后端。菜单、剧情、文字、动态光照和部分程序绘制特效仍使用 Canvas 2D。目标契约与运行现状分开记录，详见[验收记录](architecture-review.md)。
+**显示边界。** 只有通过首帧校验的 WebGPU 宿主能够启动游戏。Canvas 2D 可用于图集、离屏素材加工、编辑器标注及 HUD、菜单、剧情等界面绘制，不提供独立运行游戏的后端。详见[验收记录](architecture-review.md)。
 
 - [目录结构即架构](#目录结构即架构)
 - [领域模块协议](modules/README.md)
@@ -211,7 +211,7 @@ src/
 
 ### 图 1 · 从内容生产到玩家屏幕
 
-实线表示主路径的数据流，虚线表示可选能力或兼容路径。离线工具只输出资源，玩家设备无需运行 AI 或骨骼编辑器。
+实线表示主路径的数据流，虚线表示可选能力。离线工具只输出资源，玩家设备无需运行 AI 或骨骼编辑器。
 
 ```mermaid
 flowchart TB
@@ -251,11 +251,15 @@ flowchart TB
   CPU -->|结果| Tick
   Compute -.->|异步候选经校验| Tick
   subgraph View["scenes 组装表现"]
-    State --> Camera["相机与可见区"]
+    State --> Ports["application/sessions · 按消费者选择查询和命令"]
+    Ports --> ViewPort["presentationFor · 场景绘制与 HUD"]
+    Ports --> ScenePort["worldSceneFor · 世界快照与帧查询"]
+    ViewPort --> HUD
+    ScenePort --> Camera["graphics/camera · 相机与可见区"]
     Camera --> Scene["地形、建筑、人物与挂点"]
     Events --> FX["技能、环境、灯光、镜头反馈"]
     Scene --> FX
-    State --> HUD["HUD、对话、菜单"]
+    HUD["HUD、对话、菜单"]
     Focus["ui/components · 本局菜单焦点"] --> HUD
     Events --> Sound["音乐与音效控制"]
   end
@@ -277,8 +281,8 @@ flowchart TB
   Platform -->|注入存储和文件选择能力| Save
   Platform -->|注入输出设备和偏好存储| Sound
   Display --> Screen["网页画布与触屏控件"]
-  State -.-> Compat["graphics/canvas 兼容路径"]
-  Compat -.-> Screen
+  Display --> HUD["graphics/canvas · HUD 与界面层"]
+  HUD --> Screen
 ```
 
 **依赖方向**。入口负责组合游戏、平台和表现对象。游戏核心只接收输入意图和数据，不导入 PixiJS、DOM 或 WGSL。表现层读取核心定义的状态和事件，memory 管理 GPU 缓冲分配，compute 持有任务和绑定，graphics 持有绘制管线与纹理。平台提供存储、输入、音频输出和生命周期。界面发出“使用道具”等意图，由模拟层校验并更新库存。
@@ -399,6 +403,18 @@ flowchart LR
   Battle -.只读命中订阅.-> Graphics["graphics · 精灵、冲击波"]
   App --> Effects["effects · 拖尾与夜景"]
 ```
+
+### 会话能力与状态归属
+
+装配根只在局内保存完整命令表。调用形如 `createTownDialogue(townDialoguePort(session))`，工厂拿到冻结的访问器对象，读取命令时解析当前实现。第一个字段列表允许读取和调用，第二个列表仅允许替换该适配器维护的应用字段。端口是浅层能力约束，嵌套领域对象仍由各自的只读视图和命令保护。新增消费者应声明自己的字段集，禁止把完整会话透传给领域或场景。
+
+| 目录 | 写入者与调用示例 | 失效条件 |
+| --- | --- | --- |
+| `combat/skills` | `casting.begin(plan)` 返回本次施法凭据。连击、锁定、跳斩、突进和命中集合归 `actions` | `cancel(handle)` 拒绝旧凭据。切场取消未完成动作 |
+| `combat/projectiles` | `flight.read()` 给出成员列表，实体登记表维护列数据。用 `finish(batch, remaining)` 提交有序子集 | 替换后旧批次不能覆盖新成员。取消蓄力保留在飞弹道，离开遭遇时另行清空 |
+| `world/strongholds` | `occupation.view` 为稳定查询。修复用 `prepareRepair` 参与结算 | 版本不符拒绝写入，回滚仅能撤回自身最后一次应用 |
+| `graphics/camera` | `camera.move`、`shake` 与 `advance` 独占位置及震动计时 | 销毁后旧命令失效 |
+| `scenes/overworld`、`scenes/dungeon` | 两种场景从 `presentationFor` 获取绘制数据，通过 `worldSceneFor` 读取当前世界 | 怪物与装饰缓存按场景释放，重新进入按需创建 |
 
 箭头表示调用方到领域入口。命中虚线表示通知方向。图形层只持有订阅接口。场景替换先使旧订阅失效，应用关闭先解绑实体再重置内存。主世界和地牢可单独调用 `createWorldQuery()`、`createDungeonQuery()`，无须创建画布。
 
@@ -770,7 +786,7 @@ sequenceDiagram
 3. **避免往返。** 计算输出直接供下一通道或绘制使用，创建时声明所需 STORAGE、VERTEX 等用途。十万粒子每个 32 字节，整池每帧上传相当于 3.2 MB，60 帧每秒约 192 MB/s。此为理论传输量。GPU 常驻方案只上传新发射指令与参数，不读回粒子列。
 4. **独立回读。** 仅把候选数量、有限记录和溢出标志从 COPY_SRC 复制到 MAP_READ 与 COPY_DST 的独立暂存区。通过 [mapAsync](https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/mapAsync) 异步读取，复制必要结果后解除映射。过期、取消和异常也必须完成清理。
 5. **按完成信号回收。** 上传、回读和计算临时区分别使用环形槽，初始三槽。跟踪批次完成、映射状态与最后消费者，满足全部条件才复用。按批次异步跟踪 [队列完成](https://www.w3.org/TR/webgpu/#dom-gpuqueue-onsubmittedworkdone)，禁止每帧阻塞等待。无空槽时减少装饰任务或走 CPU，禁止覆盖在途数据。
-6. **设备失效。** 停止提交并递增设备代次，废弃旧绑定、管线和未完成结果。恢复时从 CPU 权威快照和资源描述重新上传，装饰粒子可以重新生成。计算管线单独失败时先切 CPU，绘制仍可保留 WebGPU。绘制设备无法恢复时切至 Canvas。
+6. **设备失效。** 停止提交并递增设备代次，废弃旧绑定、管线和未完成结果。恢复时从 CPU 权威快照和资源描述重新上传，装饰粒子可以重新生成。计算管线单独失败时先切 CPU，绘制仍可保留 WebGPU。绘制设备无法恢复时暂停并提供 WebGPU 重试。
 
 
 ## 存档、恢复与离线更新
@@ -848,7 +864,7 @@ flowchart TD
   Live -->|设备丢失| Stop["暂停提交、失效设备代次和未完成任务"]
   Stop --> Restore["重建 GPU Arena、计算绑定与绘制资源"]
   Restore -->|成功| Live
-  Restore -->|失败| Safe["切换兼容路径"]
+  Restore -->|失败| Safe["暂停模拟，释放显示资源，提示重试 WebGPU"]
 ```
 
 | 生命周期 | 所有者 | 释放条件 |
@@ -861,7 +877,7 @@ flowchart TD
 
 ### 启动、降级与恢复
 
-1. 线上通过 HTTPS 加载，本地开发用 localhost。在调用 getContext 前选择路径。主路径动态加载 PixiJS，锁定验证过的 8.x 小版本并提交锁文件。现有 Canvas 路径可独立启动。
+1. 线上通过 HTTPS 加载，本地开发使用 localhost。动态加载锁定版本的 PixiJS 8，检查安全上下文、适配器与实际后端。旧网址中的渲染器参数不再改变后端。
 2. 先检查安全上下文与 navigator.gpu。graphics 宿主申请设备并通过 PixiJS 8 的设备选项注入。绘制、命中特效和弹道筛选共享这台设备。以下为成功分支，完整失败清理见 [renderer.ts](../../src/graphics/webgpu/renderer.ts)。
 
 ```ts
@@ -877,8 +893,8 @@ if (app.renderer.type !== RendererType.WEBGPU || app.renderer.gpu.device !== dev
 }
 ```
 
-3. 首帧绘制通过设备错误检查后才显示 GPU 画布。运行中绘制采用独立错误作用域，提交后立即关闭，异步处理结果。绘制失败或 HUD 上下文不可用时销毁宿主，恢复保留的 Canvas 2D 画布及输入，只要场景可见就继续完整绘制。记录请求后端、实际后端和失败阶段。保留 `?renderer=canvas` 用于对照。可选粒子管线初始化失败只降级对应效果。
-4. [设备丢失](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost)时停止提交，断开计算连接并释放失效的缓存与订阅。使用外部注入的设备后，由应用统一调度一次宿主重建，避免 Pixi 和应用各申请一台替换设备。再次丢失或重建失败则回退。主动销毁及过期回调不触发重建。工坊仅切换试播后端，保留当前草稿。
+3. 首帧通过设备错误检查后才显示 GPU 画布。提交后立即关闭独立错误作用域，异步处理结果。绘制失败或 HUD 上下文不可用时销毁宿主、清理输入并暂停模拟。报告失败阶段并提供重试按钮。可选粒子管线失败只影响对应效果。
+4. 设备丢失时停止提交，断开计算连接，释放失效的缓存与订阅。应用自动重建一次。再次丢失或重建失败时保持暂停，用户重试沿用本局、存档和时钟。主动销毁及过期回调不触发重建。工坊终止试播，保留草稿，可再次打开试播。
 
 [PixiJS 8 渲染器文档](https://pixijs.com/8.x/guides/components/renderers) 仍将 WebGPU 标为实验性。升级时重跑自定义滤镜、设备恢复和移动端测试。
 
@@ -911,7 +927,7 @@ flowchart TD
   Pose --> Fit["三视图整段边界 · 相同缩放与脚底基准"]
   Fit --> Master["128 px 母版、遮罩和逐帧挂点"]
   Master --> Game["96 px 图集与 custom 动作清单"]
-  Game --> Preview["独立场景 · PixiJS 8 WebGPU / Canvas"]
+  Game --> Preview["独立场景 · PixiJS 8 WebGPU"]
   Game --> Package["角色包 · 游戏格号、居民 ID、同名动作隔离"]
   Package --> Preview
   Package --> Review{"审核后登记？"}
@@ -930,14 +946,26 @@ flowchart TD
   Merge --> Bake
   Bake --> QA["像素对齐、脚底锚点、循环、调色板检查"]
   QA --> Sheet["图集与逐帧挂点清单"]
-  Rig --> Runtime["主角、米拉与罗莎 · 三视图部件与枢轴"]
+  Rig --> Runtime["两套主角与 14 位居民 · 三视图部件与枢轴"]
   Runtime --> Live["animation/skeletal · 通用人形关节链"]
   Live --> Guide["pose-guide · 实战姿势、近远肢、剑尖、保护区"]
   Guide --> Mask
-  Sheet --> Registered["米拉、罗莎 · 每向八步和逐帧挂点"]
+  Sheet --> Registered["14 位居民 · 每向八步和逐帧挂点"]
   Registered --> Registry["assets/atlases · 按角色格号与动作登记"]
   Registry --> Library["assets · 资源租期内的图集与骨骼只读索引"]
-  Rig --> BossNote["首领使用独立像素部件与关节曲线"]
+  Rig --> BossNote["哥布林王 · 独立部件和关节曲线"]
+  BossNote --> Finite["animation/frames · 首领和擦除团有限帧缓存"]
+  Library --> Greeting["镇民对话 · greet 实时手臂曲线"]
+  Library --> Atlas["animation/frames · 史莱姆和哥布林四向取帧"]
+  Clock["当前场景模拟时间"] --> Atlas
+  Clock --> Finite
+  Clock --> Landscape["world/generation · 水轮、晾衣绳、草木与水面"]
+  Clock --> Lights["scenes/overworld · 灯火强度"]
+  Landscape --> Display["scenes 组装 → graphics/webgpu"]
+  Finite --> Display
+  Lights --> Display
+  Atlas --> Display
+  Greeting --> Display
 ```
 
 保护区域保留原始像素并跟随骨骼做整像素位移。遮罩外的内容由程序复合，AI 输出只进入允许修改的区域。保留分层源文件、动作曲线和人工修正版本，以便重新烘焙。对同一批素材同时输出原始尺寸与放大预览。
@@ -979,7 +1007,7 @@ flowchart LR
   Curves["三段斩击、格挡与躲闪姿势"] --> Bones
   Bones --> Parts["visitSkin · 残影、剑轨、身体、受击亮层"]
   Parts --> Pixi["scenes → graphics · 同一部件图集的精灵批次"]
-  Parts --> Canvas["animation · Canvas 兼容绘制"]
+  Parts --> Bake["animation · 离屏烘焙与校样"]
   Mode -->|哥布林王| King["assets · 重锤和躯干骨骼"]
   King --> Cached["animation · 有限姿势缓存或直接绘制"]
   Mode -->|缺失| Legacy["现有程序动画或站姿"]
@@ -996,7 +1024,7 @@ flowchart LR
 
 主角换装选择皮肤，换武器只切换手部附件。移动相位取自 characters 的实际位移，每 26 个世界单位一周。animation 按脚底、骨盆、躯干、肩肘与双手、髋膝与双足的顺序求解。支撑期侧向脚掌反向抵消半周期位移，脚离地后向前摆回。动作优先级依次为冲刺、跳跃、显式防御姿势、挥击、施法、走路与待机。当前躲闪、格挡仅用于动作校样。受击叠加在当前姿态上。命中时刻、碰撞、技能消耗和存档不读取关节数值。
 
-对同一动作，已登记的烘焙片段优先，其次使用实时皮肤，最后由原图集和程序绘制兼容路径接管。主角的实时部件与整体图集互斥。两端共用一次姿态结果的绘制顺序与挂点，WebGPU 逐部件引用静态纹理区域。切场或取消时不复用上一动作的武器和施法挂点。美术制作与复查见[骨骼绑定与素材说明](../art/character-rigs.md)。
+对同一动作，已登记的烘焙片段优先，其次使用实时皮肤，最后由原图集和程序绘制兼容路径接管。主角的实时部件与整体图集互斥。实时与烘焙共用一次姿态结果的绘制顺序与挂点，WebGPU 逐部件引用静态纹理区域。切场或取消时不复用上一动作的武器和施法挂点。美术制作与复查见[骨骼绑定与素材说明](../art/character-rigs.md)。
 
 ### 从工坊接入实时角色
 
@@ -1006,7 +1034,7 @@ flowchart LR
 
 ### 人形动作与 AI 姿势引导
 
-[通用求解器](../../src/animation/skeletal/humanoid.ts) 只接收三视图皮肤、姿势、脚底和尺寸。关节长度由皮肤枢轴决定，动作曲线不按角色 ID 分支。米拉和罗莎的日常走路优先复用烘焙动作，专属动作未登记时可直接调用实时骨架。姿势导出通过同一求解器生成骨架、引导图和保护区，离线回贴时校验身份与素材版本。详见[三段挥击与新角色迁移](../art/character-rigs.md#三段挥击与新角色迁移)。
+[通用求解器](../../src/animation/skeletal/humanoid.ts) 只接收三视图皮肤、姿势、脚底和尺寸。关节长度由皮肤枢轴决定，动作曲线不按角色 ID 分支。14 位居民的日常走路优先复用烘焙动作，专属动作未登记时可直接调用实时骨架。姿势导出通过同一求解器生成骨架、引导图和保护区，离线回贴时校验身份与素材版本。详见[三段挥击与新角色迁移](../art/character-rigs.md#三段挥击与新角色迁移)。
 
 ### 方向与动作复用
 
@@ -1062,12 +1090,12 @@ flowchart TD
 
 ### 火球命中的绘制契约
 
-同一段移动、施法、命中和切场景输入用于验证主渲染器与兼容渲染器。两者使用独立画布，共享一个游戏时钟。
+用相同输入和随机种子验证移动、施法、命中和切场。关闭或破坏表现能力时，结算结果必须与正常 WebGPU 一致。
 
 - 蓄力时火星向手部锚点聚集。飞行时按路程采样拖尾，命中时爆开火花，在发光层做降采样模糊后叠加。
 - 地图、角色和遮挡物共同写入场景纹理，供折射着色器采样。HUD 最后独立绘制。禁止每帧上传整张高清 Canvas。
 - 绘制顺序为地面 → 脚下法阵 → 按脚底排序的角色和遮挡物 → 前景火花 → 场景纹理 → 局部冲击波折射与辉光 → HUD。折射读上一张纹理、写另一张，禁止同时读写同一目标。用遮罩限制墙后漏光。
-- 低档保留命中轮廓和预警范围，减少粒子、关闭折射和辉光。WebGPU 初始化失败时先沿用 Canvas 路径，记录原因。
+- 低档保留命中轮廓和预警范围，减少粒子、关闭折射和辉光。WebGPU 初始化失败时显示原因，禁止推进模拟。
 
 ### 调用方与生命周期
 
@@ -1112,7 +1140,8 @@ flowchart TD
   Retry -->|否，保留模拟状态| GPU
   Retry -->|是| Compat
   GPU -->|成功| Main["PixiJS 8 与 WGSL"]
-  GPU -->|失败| Compat["Canvas 2D 兼容显示"]
+  GPU -->|失败| Compat["停止模拟并提示 WebGPU 要求"]
+  Compat -->|手动重试| GPU
 ```
 
 platform/web 提供浏览器事件、存储和设备能力，input 管理输入映射，audio 处理音频解锁，assets 解析资源 URL。网页入口按部署子路径解析资源，同一构建在桌面和移动浏览器运行。游戏存档独立于应用缓存，回滚静态产物时保留玩家进度。
@@ -1128,11 +1157,11 @@ platform/web 提供浏览器事件、存储和设备能力，input 管理输入�
 | 内存 | 验证列对齐与越界、池耗尽、重复释放、代次复用、Arena 重置、在途槽保护。多次切图后占用回到稳定范围 |
 | 计算 | 验证零元素、非整工作组、脏区间合并、回读过期、结果溢出、设备丢失和 CPU 补算。GPU 候选覆盖 CPU 命中，最终结算一致 |
 | 性能 | tests/performance 对照 CPU、GPU 常驻和混合路径，逐级增加粒子、弹幕和状态数量，记录每帧上传与回读字节、调用数、池峰值、环形槽等待、CPU 与 GPU 耗时、P95 和内存分配。依据实测选择阈值 |
-| 游戏模拟 | 相同输入与随机种子在关闭表现、WebGPU 和兼容显示下得到一致的伤害、掉落及任务结果 |
+| 游戏模拟 | 相同输入与随机种子在关闭表现、表现故障和正常 WebGPU 显示下得到一致的伤害、掉落及任务结果 |
 | 世界与交互 | 城镇和地牢碰撞、传送落点一致。键鼠与触屏结果一致，暂停不穿透，重复领奖和余额不足不改状态 |
-| 渲染 | 确认实际后端为 WebGPU 并成功绘制自定义 WGSL 冲击波。强制初始化失败单独验证回退，不计入 WebGPU 通过 |
-| 角色动画 | 从分件建立角色和新动作，交叉核对实时骨骼、烘焙图集与游戏挂点。两个同名动作能独立播放和取消。WebGPU 和 Canvas 均在实际游戏中验收，普通批次不受影响 |
-| 生命周期 | 打断施法和离开场景后无残留监听或挂点，设备丢失能重建或回退，恢复时不重复结算 |
+| 渲染 | 确认实际后端为 WebGPU 并成功绘制自定义 WGSL 冲击波。强制初始化失败验证暂停与手动重试，不计入 WebGPU 通过 |
+| 角色动画 | 从分件建立角色和新动作，交叉核对实时骨骼、烘焙图集与游戏挂点。两个同名动作能独立播放和取消。WebGPU 在正常入口和旧网址下均须通过实际游戏验收，普通批次不受影响 |
+| 生命周期 | 打断施法和离开场景后无残留监听或挂点，设备丢失能重建或安全暂停，恢复时不重复结算 |
 | 保存与发布 | 三槽旧档往返一致，写入失败不离场，更新不清档，已缓存版本能离线启动 |
 
 记录浏览器版本、设备、视口、DPR、实际后端、特效档位、帧耗时和控制台及网络异常。覆盖桌面 Chrome、手机浏览器与禁用 WebGPU 的负例。

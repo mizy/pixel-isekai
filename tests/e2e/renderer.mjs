@@ -1,7 +1,7 @@
 import { verifySoftwareDungeon } from './canvas-monsters.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { observeLights } from '../visual/light-passes.mjs';
-import { verifyDisplayFailures } from './renderer-failures.mjs';
+import { verifyCombatFailures, verifyDisplayFailures } from './renderer-failures.mjs';
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
@@ -46,6 +46,45 @@ async function verifyMonsterUploads(page) {
   });
   assert.deepEqual(proof, { kinds: ['eraser', 'goblin_king'], reused: true, backend: 'webgpu' });
 }
+async function verifyAnimatedScenery(page) {
+  const result = await page.evaluate(() => {
+    const world = window.__pixelIsekai.game.world;
+    // Sample the production terrain painter without creating a map-sized canvas.
+    const terrain = time => {
+      const tracks = { water: [], grass: [], reeds: [] };
+      const context = {
+        fillStyle: '',
+        fillRect(x, y, w, h) {
+          const channel = { '#56aeda': 'water', '#2078a5': 'water', '#a9c554': 'grass', '#d8ae57': 'reeds' }[this.fillStyle];
+          if (channel) tracks[channel].push(x, y, w, h);
+        },
+      };
+      world.drawMotion(context, 0, 0, time, false, 4096, 4096);
+      return tracks;
+    };
+    const start = terrain(0), paused = terrain(0.05), moved = terrain(0.5);
+    for (const key of Object.keys(start)) {
+      const same = sample => JSON.stringify(start[key]) === JSON.stringify(sample[key]);
+      if (!start[key].length || !same(paused) || same(moved)) throw Error('Terrain motion ' + key);
+    }
+    return [['wheel', 154, 174], ['laundry', 168, 138]].map(([motion, x, y]) => {
+      const frame = (time, low = false) =>
+        world.visibleDecorations(x * 16 - 80, y * 16 - 96, 200, 140, [], time, low)
+          .find(item => item.motion === motion)?.source;
+      const first = frame(0);
+      if (!first) throw Error('Missing scenery ' + motion);
+      const next = frame(0.5);
+      const reused = first === frame(0.1) && first === frame(0.125, true) && first === frame(8);
+      const changed = first !== next && first.toDataURL() !== next.toDataURL();
+      world.clearDecorationFrames();
+      return { motion, reused, changed, released: first !== frame(0) };
+    });
+  });
+  assert.deepEqual(result, ['wheel', 'laundry'].map(motion =>
+    ({ motion, reused: true, changed: true, released: true })));
+  console.log('PASS water, grass, reeds, moving mill and laundry, frame reuse and release');
+}
+
 let browser;
 let reference;
 let preparedWorlds = 0;
@@ -61,7 +100,7 @@ async function verifyBattle(page) {
     const off = g.onFireHit((e) => damage.push(e.damage));
     for (let i = 0; i < 8; i++) {
       const m = g.debugSpawnMonster('goblin', 30, 0, 1);
-      g.lockTarget = m;
+      g.actions.lock(m);
       g.castFireball();
       for (let t = 0; t < 8; t++) g.updateProjectiles(1 / 60);
     }
@@ -81,7 +120,7 @@ async function verifyBattle(page) {
 }
 try {
   browser = await chromium.launch({ channel: 'chrome' });
-  for (const mode of ['webgpu', 'missing', 'canvas', 'spark-failure', 'battle-failure', 'no-impacts']) {
+  for (const mode of ['webgpu', 'no-worker', 'legacy-query', 'spark-failure', 'battle-failure', 'no-impacts']) {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -94,8 +133,7 @@ try {
     });
     if (mode === 'webgpu' || mode === 'no-impacts') await page.addInitScript(observeLights);
     await page.addInitScript((mode) => {
-      if (mode === 'missing') {
-        Object.defineProperty(navigator, 'gpu', { value: undefined });
+      if (mode === 'no-worker') {
         Object.defineProperty(window, 'Worker', { value: undefined });
       }
       if (mode === 'battle-failure') {
@@ -155,10 +193,10 @@ try {
         return device;
       };
     }, mode);
-    await page.goto(server.resolvedUrls.local[0] + (mode === 'canvas' ? '?renderer=canvas' : mode === 'no-impacts' ? '?impacts=off' : ''));
+    await page.goto(server.resolvedUrls.local[0] + (mode === 'legacy-query' ? '?renderer=canvas' : mode === 'no-impacts' ? '?impacts=off' : ''));
     await page.waitForFunction(() => window.__pixelIsekai);
     const generation = await page.evaluate(() => window.__pixelIsekai.terrainBackend);
-    if (mode === 'missing') assert.equal(generation, 'cpu');
+    if (mode === 'no-worker') assert.equal(generation, 'cpu');
     else if (generation === 'worker') preparedWorlds++;
     else assert.equal(generation, 'cpu');
     await page.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
@@ -210,6 +248,7 @@ try {
           throw Error(errors.join('\n') || e.message);
         });
       await verifyMonsterUploads(page);
+      await verifyAnimatedScenery(page);
       for (const scene of ['world', 'dungeon', 'world']) {
         await page.evaluate((scene) => {
           const g = window.__pixelIsekai.game;
@@ -238,7 +277,7 @@ try {
         g.monsters = [];
         g.player.dir = 'right';
         const m = g.debugSpawnMonster('goblin', 30, 0, 500);
-        g.lockTarget = m;
+        g.actions.lock(m);
         window.hits = 0;
         g.onFireHit(() => {
           window.hits++;
@@ -269,11 +308,11 @@ try {
       await page.evaluate(() => {
         const g = window.__pixelIsekai.game;
         g.monsters = [];
-        g.projectiles = [];
+        g.flight.clear();
         g.entities.sync([], []);
         for (let i = 0; i < 740; i++) {
           g.debugSpawnMonster('goblin', 480 + (i % 32) * 10, 480 + (i >> 5) * 10, 800);
-          g.projectiles.push(
+          g.flight.append(
             g.entities.projectile({
               x: g.player.x,
               y: g.player.y,
@@ -326,7 +365,7 @@ try {
       const beforeLoss = await page.evaluate(() => {
         const g = window.__pixelIsekai.game;
         g.monsters = [];
-        g.projectiles = [];
+        g.flight.clear();
         g.entities.sync([], []);
         window.lostDevice = window.testDevice;
         window.beforeRecovery = window.deviceRequests;
@@ -350,11 +389,21 @@ try {
       );
       assert.equal(await page.evaluate(() => window.deviceRequests - window.beforeRecovery), 1);
       await page.evaluate(() => window.testDevice.destroy());
-      await page.waitForFunction(() => document.body.dataset.renderer === 'canvas', null, { timeout: 4000 });
-      assert.equal(await page.evaluate(() => document.body.dataset.rendererRecovery), 'canvas');
+      await page.waitForFunction(() => document.body.dataset.renderer === 'none', null, { timeout: 4000 });
+      assert.equal(await page.evaluate(() => document.body.dataset.rendererRecovery), 'failed');
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.equal(await page.evaluate(() => window.deviceRequests - window.beforeRecovery), 1);
-      console.log('PASS first loss rebuild, repeated loss Canvas, unchanged gameplay');
+      assert.equal(await page.locator('#app canvas').count(), 0);
+      const tick = await page.evaluate(() => window.__pixelIsekai.game.simTick);
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => window.__pixelIsekai.game.simTick), tick);
+      await page.click('#retry');
+      await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
+      assert.deepEqual(await page.evaluate(() => {
+        const g = window.__pixelIsekai.game;
+        return [g.quest.totalKills, g.player.exp, window.hits];
+      }), beforeLoss);
+      console.log('PASS first loss recovery, repeated loss pauses, manual recovery preserves gameplay');
     } else {
       await page.waitForTimeout(1100);
       await verifyBattle(page);
@@ -365,7 +414,7 @@ try {
         document.querySelectorAll('canvas').length,
         window.__pixelIsekai.game.mode,
       ]),
-      ['canvas', 1, 'play'],
+      ['webgpu', 2, 'play'],
     );
     const routing = await page.evaluate(() => {
       const { world } = window.__pixelIsekai.game;
@@ -373,9 +422,9 @@ try {
       if (!world.navigation.reachable(x, y, x, y)) throw Error('Spawn disconnected');
       return world.navigation.backend();
     });
-    if (mode === 'missing') assert.equal(routing, 'cpu');
+    if (mode === 'no-worker') assert.equal(routing, 'cpu');
     if (routing === 'worker') preparedRoutes++;
-    if (mode === 'canvas') {
+    if (mode === 'legacy-query') {
       await page.evaluate(async () => {
         await navigator.serviceWorker.ready;
       });
@@ -392,7 +441,7 @@ try {
       assert.equal(await page.evaluate(() => window.__pixelIsekai.game.debugExportText(0)), save);
       await page.context().setOffline(false);
     }
-    if (mode === 'missing') {
+    if (mode === 'no-worker') {
       const detached = await page.evaluate(() => {
         const g = window.__pixelIsekai.game;
         const monster = g.debugSpawnMonster('goblin', 40, 0, 90);
@@ -417,6 +466,7 @@ try {
   console.log('PASS navigation worker worlds', preparedRoutes, 'and forced CPU fallback');
   assert.ok(preparedWorlds > 0, 'no production world consumed the landscape worker result');
   console.log('PASS terrain worker worlds', preparedWorlds, 'and forced CPU fallback');
+  await verifyCombatFailures(browser, server.resolvedUrls.local[0]);
   await verifyDisplayFailures(browser, server.resolvedUrls.local[0]);
   await verifySoftwareDungeon(server.resolvedUrls.local[0]);
 } finally {

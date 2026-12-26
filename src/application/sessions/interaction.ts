@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import { COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { ST } from '../../story';
@@ -5,39 +6,17 @@ import { CLOAK_HP_BONUS } from '../../characters';
 import { OUTFIT_PRICE, RECAPTURE_STAGE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
+export const interactionPort = sessionPort(
+  ['quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
+    'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
+    'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater', 'swordDamage',
+    'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
+    'openAnchor', 'currentOutfit'],
+  [],
+);
+
 export function createInteraction(
-  session: Pick<
-    PlayState,
-    | 'npcs'
-    | 'openNpcDialogue'
-    | 'inventory'
-    | 'items'
-    | 'addToast'
-    | 'grantReward'
-    | 'quests'
-    | 'story'
-    | 'quest'
-    | 'addFloater'
-    | 'burst'
-    | 'audio'
-    | 'handleAnchorInteract'
-    | 'handleObject'
-    | 'say'
-    | 'monsters'
-    | 'strongholds'
-    | 'openAnchor'
-    | 'openDialogue'
-    | 'currentOutfit'
-    | 'equipment'
-    | 'hasAdventurerOutfit'
-    | 'flags'
-    | 'gear'
-    | 'player'
-    | 'vitals'
-    | 'swordDamage'
-    | 'reconcileProgress'
-    | 'saveNow'
-  >,
+  session: ReturnType<typeof interactionPort>,
 ) {
   // ---------- 交互与对话内容 ----------
   function interact(target: PlayState['interactables'][number]): void {

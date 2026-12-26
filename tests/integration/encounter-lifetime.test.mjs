@@ -1,10 +1,10 @@
+import { testSession } from './test-session.mjs';
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
-const { createCpuArena } = await load('memory');
 const { createInventory } = await load('inventory');
 const { ST } = await load('story');
 const { createProjectileForecast } = await load('combat');
@@ -31,7 +31,7 @@ function encounter(t, npcSpawns = [], beforeEntry = noop) {
     playerSpawn: { x: 80, y: 100 }, npcSpawns, monsterSpawns: [], objectInteractables: [],
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
-  const g = initialState(createInventory(), {}, {}, world, {}, createCpuArena(1024 * 1024), () => g);
+  const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
   const forecast = createProjectileForecast();
   const predictions = [];
   for (const factory of factories) Object.assign(g, factory(g, noop));
@@ -69,7 +69,7 @@ function launch(g, owner, target = g.dungeon.boss) {
     x: target.x, y: g.monsterCenterY(target), vx: 1, vy: 0, life: 1, trail: 0, owner,
     kind: owner === 'player' ? 'fireball' : 'orb',
   });
-  g.projectiles.push(shot);
+  g.flight.append(shot);
   return shot;
 }
 
@@ -116,10 +116,10 @@ test('revival cancels windup and old hit listeners only when the death delay end
   let stale = 0, fresh = 0;
   g.onFireHit(() => stale++);
   g.story.learnFire();
-  g.lockTarget = oldBoss;
+  g.actions.lock(oldBoss);
   g.tryActiveSkill('fire', 0);
   assert.equal(g.pendingSkill.target, oldBoss);
-  g.jBuffered = true;
+  g.actions.buffer(true);
   g.motion.advanceProtection(3);
   g.damagePlayer(999, null);
   assert.equal(g.mode, 'dead');
@@ -223,11 +223,11 @@ test('autosave or pagehide during the victory dialogue sees a complete surface s
 
 test('leaving a dungeon cancels queued attacks, swing and cast but retains cooldowns', t => {
   const { g } = encounter(t);
-  g.jBuffered = true;
+  g.actions.buffer(true);
   g.motion.startSwing(1, 0.5, 0.25, 0.4);
   g.motion.cast(0.34);
   g.cooldowns.start('fire', 2);
-  g.pendingSkill = { id: 'fire', t: 0.2 };
+  g.casting.begin({ id: 'fire', t: 0.2 });
   assert.ok(g.player.attackT > 0 && g.player.castT > 0);
   g.exitDungeon();
   assert.deepEqual([g.inDungeon, g.jBuffered, g.pendingSkill, g.player.attackT, g.player.castT],

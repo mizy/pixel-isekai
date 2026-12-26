@@ -1,43 +1,21 @@
+import { sessionPort } from './ports';
+import { residentCell } from '../../assets';
 import { COLOR } from '../../data';
 import { planTownDialogue } from '../../dialogue';
-import { advanceQuest } from '../../quests';
 import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
+export const townDialoguePort = sessionPort(
+  ['assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
+    'progression', 'story', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'items',
+    'reconcileProgress', 'capturedStrongholds', 'burst', 'economy', 'grantReward', 'say',
+    'gearStatusLine', 'openShop', 'buySwordFromGeln', 'openForge', 'sideGoal',
+    'buyOutfitFromLily'],
+  ['bannerT', 'bannerTitle', 'bannerSub'],
+);
+
 export function createTownDialogue(
-  session: Pick<
-    PlayState,
-    | 'flags'
-    | 'quests'
-    | 'story'
-    | 'quest'
-    | 'say'
-    | 'grantReward'
-    | 'addToast'
-    | 'burst'
-    | 'audio'
-    | 'saveNow'
-    | 'economy'
-    | 'inventory'
-    | 'items'
-    | 'gearStatusLine'
-    | 'openShop'
-    | 'equipment'
-    | 'buySwordFromGeln'
-    | 'side'
-    | 'openForge'
-    | 'sideGoal'
-    | 'hasAdventurerOutfit'
-    | 'buyOutfitFromLily'
-    | 'player'
-    | 'vitals'
-    | 'reconcileProgress'
-    | 'progression'
-    | 'bannerT'
-    | 'bannerTitle'
-    | 'bannerSub'
-    | 'capturedStrongholds'
-  >,
+  session: ReturnType<typeof townDialoguePort>,
 ) {
   function openNpcDialogue(n: PlayState['npcs'][number]): void {
     const { stage, kills } = session.quest;
@@ -67,6 +45,9 @@ export function createTownDialogue(
       session.openShop(plan.shop);
       return;
     }
+    const actors = session.assets?.actors;
+    const gesture = actors?.rigs?.find(residentCell(actors, n))?.motion('greet');
+    if (gesture && !n.customClip) session.residents.playMotion(n, gesture.id, gesture.frames / gesture.fps);
     const { lines, after } = plan;
     if (!after) {
       session.say(n.name, n.portrait, [...lines]);
@@ -108,7 +89,7 @@ export function createTownDialogue(
           return;
         }
         case 'acceptAndForge': {
-          session.side = advanceQuest(session.side, 'accept', session.quest.stage);
+          session.quests.advanceSide('accept');
           session.saveNow();
           session.openForge();
           return;

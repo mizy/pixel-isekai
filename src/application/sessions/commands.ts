@@ -29,7 +29,6 @@ import type {
   HudData,
   InventoryView,
   QuestGuide,
-  ShopView,
   SlotsView,
   TitleMenuView,
 } from '../../ui';
@@ -37,7 +36,7 @@ import * as UI from '../../ui';
 import { HudView, PlayerState, SkillKey, SlashArcFx } from './rules';
 import { type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
-export type SessionCommands = {
+export type SessionCommands = import('../../scenes').SceneDraw & {
   monsterFrame: import('../../animation').MonsterFrameResolver;
   clearMonsterFrames(): void;
   onFireHit(listener: (event: Readonly<HitEvent>) => void): () => void;
@@ -58,7 +57,7 @@ export type SessionCommands = {
   makePlayer(): PlayerState;
   freshStrongholds(): Record<StrongholdId, StrongholdSave>;
   freshFlags(): SaveFlags;
-  resetRun(): void;
+  resetRun(extraMonsters?: number): boolean;
   openSpawnPos(tx: number, tz: number): { x: number; y: number };
   createMonster(
     kind: MonsterKind,
@@ -286,37 +285,6 @@ export type SessionCommands = {
     extra?: { id?: string; kind?: 'basic' | 'active' | 'passive'; equippedSlot?: number },
   ): InventoryView['skills'][number];
   buildInventory(): InventoryView;
-  setRenderScale(scale: number, portrait?: boolean, top?: number): void;
-  panelTransform(): void;
-  worldTransform(width?: number, height?: number): void;
-  hudTransform(): void;
-  render(): void;
-  renderOverlay(ctx: CanvasRenderingContext2D): void;
-  drawFrame(overlay?: boolean): void;
-  renderPause(ctx: CanvasRenderingContext2D): void;
-  buildShopView(): ShopView;
-  renderDungeon(ctx: CanvasRenderingContext2D, overlay?: boolean): void;
-  renderStrongholdAnchors(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderRespawnFx(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderReviveFx(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderThought(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderFinaleOmen(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderLandmarks(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  drawFerry(ctx: CanvasRenderingContext2D, x: number, y: number): void;
-  anchorLights(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderHerbMarkers(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderDepthEntities(ctx: CanvasRenderingContext2D, camX: number, camY: number, overlay?: boolean): void;
-  renderNpcDecor(ctx: CanvasRenderingContext2D, n: Npc, camX: number, camY: number): void;
-  renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  heroCastOrigin(): Readonly<{ x: number; y: number }>;
-  heroPose(): import('../../animation').FramePose;
-  drawHeroSprite(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderLockOn(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderPickups(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderProjectiles(ctx: CanvasRenderingContext2D, camX: number, camY: number, overlay?: boolean): void;
-  renderParticles(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderFloaters(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderNight(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
   debugStart(): void;
   debugDropRates(
     kind: MonsterKind,
@@ -357,7 +325,7 @@ export type SessionCommands = {
   debugSetPlayerHp(hp: number, mp?: number): void;
   debugGiveWeapon(id: WeaponId, equip?: boolean): void;
   debugSetSlot(slot: number, id: ActiveSkillId): void;
-  debugSpawnMonster(kind?: MonsterKind, dx?: number, dy?: number, hp?: number): Monster;
+  debugSpawnMonster(kind?: MonsterKind, dx?: number, dy?: number, hp?: number): Monster | null;
   debugLockName(): string | null;
   debugSaveNow(): void;
 };

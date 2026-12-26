@@ -33,3 +33,23 @@
 - `createComputeConnection(device => createResource(device))` 管理宿主借出的共享设备。连接后首次 `ensure()` 才创建资源，`current()` 只查询。重复连接同一设备保留资源，切换、断开或设备丢失会清理旧实例。旧设备的迟到通知无效。`dispose()` 永久关闭连接，不销毁宿主设备。
 - 弹道筛选通过 `createReadbackBatch(device, [16 * shots, 16 * actors], bytes, createCandidateKernel)` 登记布局。内核工厂按顺序接收输入绑定和一个输出绑定，复用已有 WGSL 与管线。其他内核可改变输入个数与尺寸。compute 通过 memory 的 GPU Arena 租用独立页，批次只提供 `run(paths, circles, masks)` 与 `dispose()`。输入为定长 Float32Array，输出为 Uint32Array。调用方在成功完成前不得采纳输出。
 - 每批只允许一次在途执行。队列和映射按各自信号完成，成功映射在复制后或取消时解除。任一失败也等另一方结束，才允许回收。关闭后跳过尚未执行的复制，拒绝新提交。combat 按模拟步、场景和几何范围采纳结果，忙碌或失败时继续 CPU 查询。单批模式复用绑定并限制内存占用，代价是上一批未完成时跳过预测。
+
+## 会话调度与范围校验
+
+`createSession` 把会话的调度器传给 `createProjectileForecast(scheduler)`。独立调用 `createProjectileForecast()` 保留私有调度器。预测只使用宿主交给 `connect(device)` 的设备。小批量、没有可用槽、尚未完成编译和零元素时均不派发任务。表现层火花和萤火虫沿用同一帧编码器内先计算后绘制的顺序，无回读或空闲票据。
+
+```ts
+const scope = Symbol('scene')
+const ticket = scheduler.dispatch({
+  kernel: 'projectileCandidates', scope, tick, version, count,
+  reads: [pathsRange, circlesRange], writes: [maskRange],
+  deadline: tick + 1, gpu, cpu, commit, release,
+})
+scheduler.advance(tick + 1, scope)
+// 若提前退出，调用 ticket.cancel() 或 scheduler.cancelScope(scope)
+```
+
+- 新任务一起声明作用域、步号、版本、内核名和正元素数。兼容原有手动 `ticket.resolve(value, overflow)`。调度器先验证并保留范围，再调用注入的异步 `gpu()`。当步任务直接采纳 CPU 路径。无作用域参数的 `advance(tick)` 推进整个会话，预测的 `begin` 还可按自身模拟步推进对应作用域，避免独立运行时推进其他任务。
+- `ComputeRange` 使用 `{ resource, offset, size, version }`，单位为字节。传入视图时以视图为界校验，再按底层缓冲归一化比较。范围为非空半开区间，读读与相邻范围可并行。版本变化不能消除物理重叠。同一任务允许独立元素的整段原地更新，拒绝部分重叠与重复写入。跨任务的读写、写读和写写重叠在 `dispatch` 时拒绝。逻辑取消或到期后仍保留未完成执行器的范围，直到其 Promise 结束。
+- 多阶段编码用 `submitBatch([{ id, after, reads, writes, submit }])`。先验证完整依赖图，拒绝缺失依赖、重复标识、环和没有直接或传递依赖的冲突，再按拓扑顺序同步调用各阶段的提交函数。顺序由同一编码器或同一队列保证，不等待异步任务。
+- 预测按设备页与场景创建独立作用域，按提交递增版本。回读仅提供保守掩码，采纳时再检查场景、下一步、目标标识与位置界限、弹道对象和线段。逾期或失败时 CPU 分支返回 `undefined`，由已有的 `sweep.trace` 对同一条实际线段执行 `grid.first`，避免重复建立索引。空命中 `null` 只用于已验证的掩码。取消只释放票据。设备丢失时 `createComputeConnection(create, onLoss)` 通知调度器失效候选并断开旧页，新连接重新编译，旧回读不能进入新页。

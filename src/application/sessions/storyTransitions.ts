@@ -1,46 +1,25 @@
+import { sessionPort } from './ports';
 import { COLOR, TILE } from '../../data';
 import { endingButton, endingKeys, PrologueScene } from '../../scenes';
 import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } from '../../story';
 
-import type { PlayState } from './state';
+
+export const storyTransitionsPort = sessionPort(
+  ['world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
+    'endingSel', 'audio', 'input', 'addToast', 'titleSel', 'pressed', 'resetRun', 'saveNow',
+    'finishPrologue', 'leaveDungeon', 'clampPlayerToSpawn', 'enterEpilogue', 'backToTitle'],
+  ['pauseConfirm', 'hintBarT', 'glitchT', 'prologueSeen', 'prologueMode', 'prologue', 'mode',
+    'fadeIn', 'activeSlot'],
+);
 
 export function createStoryTransitions(
-  session: Pick<
-    PlayState,
-    | 'resetRun'
-    | 'activeSlot'
-    | 'prologue'
-    | 'prologueSeen'
-    | 'prologueMode'
-    | 'mode'
-    | 'audio'
-    | 'saveNow'
-    | 'fadeIn'
-    | 'hintBarT'
-    | 'worldClock'
-    | 'glitchT'
-    | 'addToast'
-    | 'finishPrologue'
-    | 'input'
-    | 'inDungeon'
-    | 'leaveDungeon'
-    | 'pauseConfirm'
-    | 'clampPlayerToSpawn'
-    | 'focus'
-    | 'titleSel'
-    | 'player'
-    | 'motion'
-    | 'world'
-    | 'story'
-    | 'quests'
-    | 'pressed'
-    | 'endingSel'
-    | 'enterEpilogue'
-    | 'backToTitle'
-  >,
+  session: ReturnType<typeof storyTransitionsPort>,
 ) {
   function startNewGame(slot: number): void {
-    session.resetRun();
+    if (session.resetRun() === false) {
+      session.addToast('怪物容量不足，无法开始新游戏', COLOR.red);
+      return;
+    }
     session.activeSlot = Math.max(0, Math.min(2, slot));
     session.prologue = PrologueScene();
     applyPrologue(beginPrologue());

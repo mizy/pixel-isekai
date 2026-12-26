@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 
 // Break only the secondary HUD or one real WebGPU draw. The game, save and
-// primary Canvas must remain usable, including after a rejected first frame.
+// retry must remain usable, including after a rejected first frame.
 export async function verifyDisplayFailures(browser, base) {
-  for (const fault of ['hud', 'first', 'running']) {
+  for (const fault of ['missing', 'hud', 'first', 'running']) {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
     try {
       const errors = [];
@@ -17,10 +17,15 @@ export async function verifyDisplayFailures(browser, base) {
       });
       await page.addInitScript((fault) => {
         window.testFault = { injected: false, presented: false };
+        if (fault === 'missing') {
+          Object.defineProperty(navigator, 'gpu', { value: undefined, configurable: true });
+          window.testFault.injected = true;
+          return;
+        }
         if (fault === 'hud') {
           const get = HTMLCanvasElement.prototype.getContext;
           HTMLCanvasElement.prototype.getContext = function (...args) {
-            if (this.id === 'game-hud-overlay' && args[0] === '2d') {
+            if (!window.testFault.injected && this.id === 'game-hud-overlay' && args[0] === '2d') {
               window.testFault.injected = true;
               return null;
             }
@@ -60,40 +65,66 @@ export async function verifyDisplayFailures(browser, base) {
         };
       }, fault);
       await page.goto(base);
+      await page.waitForSelector('body[data-renderer=none][data-renderer-failure]');
+      await page.waitForSelector('#retry:visible');
+      assert.equal(await page.locator('#app canvas').count(), 0);
+      assert.match(await page.locator('#status').textContent(), /WebGPU/);
+      const reason = await page.evaluate(() => document.body.dataset.rendererFailure);
+      assert.equal(reason, { missing: 'capability', first: 'first-frame', running: 'render', hud: 'hud' }[fault]);
+      if (fault === 'missing') await page.evaluate(() => { delete navigator.gpu; });
+      await page.click('#retry');
+      await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
       await page.waitForFunction(() => window.__pixelIsekai);
-      await page.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
-      await page.waitForFunction(
-        () =>
-          window.testFault.injected &&
-          document.body.dataset.rendererFailure &&
-          document.body.dataset.renderer === 'canvas',
-        null,
-        { timeout: 15000 },
-      );
-      await page.waitForSelector('#game-canvas-webgpu', { state: 'detached' });
-      assert.equal(await page.locator('#game-hud-overlay').count(), 0);
-      assert.ok(await page.locator('#game-canvas').isVisible());
-      const start = await page.evaluate(() => ({
-        x: window.__pixelIsekai.game.player.x,
-        mode: document.body.dataset.gameMode,
-        reason: document.body.dataset.rendererFailure,
-        presented: window.testFault.presented,
-      }));
-      assert.equal(start.mode, 'play');
-      if (fault === 'hud') assert.equal(start.reason, 'hud');
-      else {
-        assert.equal(start.reason, fault === 'first' ? 'first-frame' : 'render');
-        assert.equal(start.presented, fault === 'running');
-      }
+      const start = await page.evaluate(() => {
+        const g = window.__pixelIsekai.game;
+        g.debugNewGame(0, true);
+        return { x: g.player.x };
+      });
       await page.keyboard.down('d');
       await page.waitForFunction((x) => window.__pixelIsekai.game.player.x > x + 2, start.x, {
         timeout: 3000,
       });
       await page.keyboard.up('d');
       assert.deepEqual(errors, []);
-      console.log('PASS playable Canvas after', fault, 'failure');
+      console.log('PASS WebGPU retry after', fault, 'failure');
     } finally {
       await page.close();
     }
+  }
+}
+
+export async function verifyCombatFailures(browser, base) {
+  const page = await browser.newPage();
+  try {
+    await page.goto(base);
+    await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
+    const result = await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      g.debugNewGame(0, true);
+      const kills = [false, true].map((fail) => {
+        const monster = g.debugSpawnMonster('slime', 40, 0, 1);
+        const audio = g.audio;
+        const xp = g.player.exp;
+        try {
+          if (fail) g.audio = { play() { throw Error('injected audio failure'); } };
+          g.damageMonster(monster, monster.hp, 'fire');
+          g.damageMonster(monster, 1, 'fire');
+          return [monster.hp, monster.dead, g.player.exp - xp];
+        } finally {
+          g.audio = audio;
+        }
+      });
+      while (g.entities.projectileCount() < 1024) {
+        g.flight.append(g.entities.projectile({
+          x: 4, y: 6, vx: 30, vy: 0, life: 1, trail: .2, owner: 'player', kind: 'fireball',
+        }));
+      }
+      const mp = g.player.mp;
+      g.castFireball();
+      return { kills, count: g.entities.projectileCount(), spent: mp - g.player.mp };
+    });
+    assert.deepEqual(result, { kills: [[0, true, 10], [0, true, 10]], count: 1024, spent: 0 });
+  } finally {
+    await page.close();
   }
 }

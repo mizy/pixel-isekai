@@ -47,3 +47,7 @@ createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildW
 主世界 NPC 的格号通过 assets.residentCell 查询，输入为本场景的 ActorSheets 和出生点的 id、portrait。Canvas 的 actorPainting 使用同一查询。场景不保存注册表。骨骼工坊的试播向 buildWorldSceneInput 注入独立快照，复用 WebGpuRendererHost，关闭后释放画布、设备资源和刷新回调。
 
 居民动作由 `SceneSnapshot.actors[i].animation.customClip` 传递。快照只复制 ID 和秒数，冻结后不会随下一个模拟步改动。省略字段即可恢复普通动作。场景不推进居民动作时间，也不持有取消函数。实时皮肤沿用 visitSkin 的部件映射。
+
+## 会话接入与生命周期
+
+角色、聚落、战斗、主世界和地牢绘制由本域组装。只接收表现端口与 `WorldSceneQuery`，不持有完整 Game。每次按当前快照请求怪物帧和装饰帧，切换帧解析器无需重建场景。画面使用场景时间，冻结世界时不读取墙钟推进动画。

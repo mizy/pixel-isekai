@@ -26,7 +26,7 @@ export async function playBattle({
     g.player.level = Math.max(2, g.player.level);
     g.player.maxMp = Math.max(60, g.player.maxMp);
     g.player.mp = g.player.maxMp;
-    g.comboHits = 0;
+    g.actions.resetHits();
     g.debugSpawnMonster('goblin', 30, 0, 500);
     const m2 = g.debugSpawnMonster('goblin', 58, 14, 500);
     m2.name = '哥布林·乙';
@@ -67,8 +67,7 @@ export async function playBattle({
     const g = window.__pixelIsekai.game;
     g.player.mp = g.player.maxMp;
     g.monsters[1].x = g.player.x + 420;
-    g.lockTarget = null;
-    g.lockT = 0;
+    g.actions.lock(null);
     return { mp: g.player.mp, hp: g.monsters[0].hp };
   });
   await press('u', 260);
@@ -93,8 +92,7 @@ export async function playBattle({
     g.monsters[0].x = g.player.x + 88;
     g.monsters[0].y = g.player.y;
     g.monsters[1].x = g.player.x + 420;
-    g.lockTarget = null;
-    g.lockT = 0;
+    g.actions.lock(null);
     return { hp: g.monsters[0].hp, mp: g.player.mp };
   });
   for (let i = 0; i < 20; i++) {
@@ -124,9 +122,8 @@ export async function playBattle({
     g.player.x = window.__v16SavedPos.x;
     g.player.y = window.__v16SavedPos.y;
     g.player.mp = g.player.maxMp;
-    g.projectiles = [];
-    g.lockTarget = null;
-    g.lockT = 0;
+    g.flight.clear();
+    g.actions.lock(null);
   });
   await sleep(150);
   await step('v17-combat');

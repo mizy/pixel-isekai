@@ -106,7 +106,7 @@ export function bindingSource(bindings) {
     fields(views, '    ');
     lines.push('  });');
   }
-  return [...lines, '}', ''].join('\n');
+  return [...lines, '}', ''].join('\n').replace(/(\s+)(\w+): Object.freeze\(\{\n([^{}]+?)\n\s+\}\),/g, (_, space, name, body) => space + name + ': Object.freeze({ ' + body.trim().replace(/\n\s+/g, ' ') + ' }),');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

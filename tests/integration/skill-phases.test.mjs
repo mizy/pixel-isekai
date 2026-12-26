@@ -59,7 +59,15 @@ function fixture(monsters = []) {
   for (const key of PLAYER_MOTION_FIELDS) Object.defineProperty(player, key, {
     get: () => motion.read(key), set: value => motion.debugSet(key, value), enumerable: true,
   });
+  const actions = combat.createBattleActions();
+  const casting = combat.createCasting();
   const session = {
+    actions,
+    get lockTarget() { return actions.target; },
+    get jBuffered() { return actions.buffered; },
+    get jump() { return actions.jump; },
+    get dash() { return actions.dash; },
+    casting, get pendingSkill() { return casting.read(); },
     motion, player, weaponDef: () => ({ atkBonus: 2, knockback: 1.5 }), skillRank: () => 2,
     aimVec: () => aim, monsterCenterY: m => m.centerY, activeMonsters: () => monsters,
     activeCollision: () => ({
@@ -83,8 +91,8 @@ test('windup clears before execution, then jump lands against a wall in the same
   const near = monster(-49);
   const { session, player, log, names } = fixture([near, monster(51), monster(61, 'goblin_king')]);
   const dead = { ...monster(4), dead: true };
-  session.lockTarget = monster(33);
-  session.pendingSkill = { id: 'jump_slash', target: dead, t: 0.25, recover: 0.4 };
+  session.actions.lock(monster(33));
+  session.casting.begin({ id: 'jump_slash', target: dead, t: 0.25, recover: 0.4 });
   session.executeSkill = (id, target) => {
     assert.equal(session.pendingSkill, null);
     assert.equal(id, 'jump_slash');
@@ -129,7 +137,7 @@ test('gust deduplicates contacts and moves the full final frame before expiring'
   assert.equal(player.invulnT, 1);
   assert.equal(player.attackT, 0);
   session.updateCombat(0.1);
-  assert.ok(session.dash.hit.has(first));
+  assert.ok(session.actions.hasContact(first));
   session.updateCombat(0.1);
   assert.equal(player.x, 116);
   assert.equal(session.dash, null);
@@ -169,7 +177,7 @@ test('hit and cancel thresholds are inclusive, with a single hit before buffered
   assert.equal(chain({ hitDone: true, elapsed: 0.375 }), true);
   const { session, player, names } = fixture();
   session.weaponDef = () => null;
-  session.jBuffered = true;
+  session.actions.buffer(true);
   Object.assign(player, { attackT: 1, attackElapsed: 0, attackStage: 0, attackHitAt: 0.25, attackHitDone: false });
   session.updateCombat(0.125);
   assert.equal(player.attackHitDone, false);
@@ -182,16 +190,16 @@ test('hit and cancel thresholds are inclusive, with a single hit before buffered
 
 test('idle buffer survives cooldown, recovery, pending cast and missing sword', () => {
   const { session, player, names } = fixture();
-  session.jBuffered = true;
+  session.actions.buffer(true);
   player.attackCd = 0.1;
   session.updateCombat(0);
   player.attackCd = 0;
   player.recoverT = 0.1;
   session.updateCombat(0);
   player.recoverT = 0;
-  session.pendingSkill = { t: 1 };
+  session.casting.begin({ t: 1 });
   session.updateCombat(0);
-  session.pendingSkill = null;
+  session.casting.cancel();
   session.equipment.sword = false;
   session.updateCombat(0);
   assert.equal(session.jBuffered, true);

@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import {
   COLOR,
   STRONGHOLDS,
@@ -8,29 +9,16 @@ import {
   type Monster,
 } from '../../data';
 import { monsterTurn, eraserTurn } from '../../characters';
-import type { PlayState } from './state';
+
+export const monsterActivityPort = sessionPort(
+  ['world', 'entities', 'player', 'rng', 'strongholds', 'story', 'monsters', 'mode', 'addToast',
+    'saveNow', 'burst', 'setThought', 'updateEraser', 'monsterSuppressed', 'onFirstRespawn',
+    'damagePlayer', 'damageAnchor'],
+  [],
+);
 
 export function createMonsterActivity(
-  session: Pick<
-    PlayState,
-    | 'strongholds'
-    | 'player'
-    | 'monsters'
-    | 'entities'
-    | 'updateEraser'
-    | 'monsterSuppressed'
-    | 'burst'
-    | 'story'
-    | 'onFirstRespawn'
-    | 'mode'
-    | 'world'
-    | 'damagePlayer'
-    | 'rng'
-    | 'damageAnchor'
-    | 'setThought'
-    | 'addToast'
-    | 'saveNow'
-  >,
+  session: ReturnType<typeof monsterActivityPort>,
 ) {
   // ---------- 主世界魔物 ----------
   function monsterSuppressed(m: Readonly<Monster>): boolean {

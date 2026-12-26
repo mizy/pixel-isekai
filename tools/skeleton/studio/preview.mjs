@@ -89,12 +89,13 @@ export async function showPreview({ renderer, dialog, canvas, controls, project,
   function play(draw) {
     const start = performance.now();
     function render() {
-      if (disposed || !dialog.open) return;
+      if (disposed || !dialog.open || host?.status.phase === 'failed') return;
       draw((performance.now() - start) / 1000);
       raf = requestAnimationFrame(render);
     }
     render();
   }
+  canvas.hidden = !physics;
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, masterSize, masterSize);
   try {
@@ -128,29 +129,31 @@ export async function showPreview({ renderer, dialog, canvas, controls, project,
     source.disabled = false;
     let playback = rig;
     const scene = () => playbackScene(playback, index, dir);
-    const canvasFrame = () => playback.draw(index, dir, canvas);
-    canvasFrame();
     host = WebGpuRendererHost({
-      container: dialog,
-      fallbackCanvas: canvas,
+      container: canvas.parentElement,
+      insertBefore: canvas,
       width: masterSize,
       height: masterSize,
-      forceCanvas: new URLSearchParams(location.search).get('renderer') === 'canvas',
       sceneProvider: scene,
-      onFallback: canvasFrame,
       onStatus(info) {
         if (disposed) return;
         status.dataset.backend = info.actualBackend;
+        if (info.phase === 'failed') {
+          cancelAnimationFrame(raf);
+          timeline.hidden = true;
+          source.disabled = true;
+        }
         status.textContent =
           info.phase === 'ready'
             ? 'PixiJS 8 · WebGPU'
-            : info.phase === 'fallback'
-              ? 'Canvas 2D'
+            : info.phase === 'failed'
+              ? 'WebGPU 不可用，请检查设备和浏览器后重新试播'
               : '启动 WebGPU…';
         status.title = info.reason ?? '';
       },
     });
     await host.start();
+    if (!host.isReady) return;
     if (disposed || !dialog.open) return;
     const pause = timeline.querySelector('button');
     const seek = timeline.querySelector('input');
@@ -194,7 +197,7 @@ export async function showPreview({ renderer, dialog, canvas, controls, project,
       view = dir;
       backend = host.status.actualBackend;
       if (host.isReady) host.render(scene());
-      else canvasFrame();
+
       status.dataset.motion = source.value;
     });
   } catch (error) {

@@ -1,3 +1,4 @@
+import { bindFlight } from '../integration/test-flight.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
@@ -63,11 +64,12 @@ test('peaks include transient attachments and dungeon sync without accumulating 
 test('attack resolution exposes the indexed world cells and actual off-path visits', () => {
   const m = monster(-1);
   const state = {
-    entities: entities(), monsterIds: new WeakMap(), nextMonsterId: 7,
+    entities: entities(), monsterIds: new WeakMap(), nextMonsterId: 7, combatEvents: { sceneGeneration: () => 1 },
     activeCollision: () => ({ isSolidAt: () => false }),
   };
   m.y = 48;
   state.projectiles = [state.entities.projectile(shot())];
+  bindFlight(state);
   const attack = createAttackResolution(state);
   assert.deepEqual(attack.collisionView(), { cellSize: 64, cells: [], candidates: [] });
   // Populate enough distant cells to exercise local traversal instead of a sparse full scan.

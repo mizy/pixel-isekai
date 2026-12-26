@@ -1,3 +1,4 @@
+import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
 import {
   COLOR,
@@ -12,79 +13,33 @@ import {
 } from '../../data';
 import { SAVE_VERSION, capturedCount, parseSaveJson, type SaveData } from '../../saves';
 import { PrologueScene } from '../../scenes';
-import type { PlayState } from './state';
+
+export const saveSlotsPort = sessionPort(
+  ['snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+    'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
+    'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
+    'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
+    'progression', 'strongholds', 'nightTide', 'story', 'endingSel', 'audio', 'openSpawnPos',
+    'cam', 'addToast', 'clockLabel', 'slotMode', 'slotSel', 'slotConfirm', 'resetRun',
+    'vitals', 'dungeonReturnPos', 'side', 'items', 'collectSave', 'markExplored',
+    'applyStrongholdOccupation', 'spawnTideWave', 'reconcileProgress', 'applySave',
+    'capturedStrongholds', 'importSaveText'],
+  ['saveFailed', 'playTime', 'hintBarT', 'prologueSeen', 'prologueMode', 'prologue',
+    'nextTideAbs', 'poiFound', 'exploredRows', 'seenRegions', 'mode', 'fadeIn', 'slotMsg',
+    'activeSlot'],
+);
 
 export function createSaveSlots(
-  session: Pick<
-    PlayState,
-    | 'slots'
-    | 'player'
-    | 'motion'
-    | 'vitals'
-    | 'inDungeon'
-    | 'dungeonReturnPos'
-    | 'playTime'
-    | 'prologueSeen'
-    | 'prologueMode'
-    | 'day'
-    | 'worldClock'
-    | 'hours'
-    | 'gear'
-    | 'progression'
-    | 'skillPoints'
-    | 'skills'
-    | 'equipment'
-    | 'flags'
-    | 'ownedWeapons'
-    | 'levels'
-    | 'side'
-    | 'skillSlots'
-    | 'inventory'
-    | 'items'
-    | 'quests'
-    | 'story'
-    | 'quest'
-    | 'strongholds'
-    | 'nightTide'
-    | 'tide'
-    | 'nextTideAbs'
-    | 'poiFound'
-    | 'exploredRows'
-    | 'seenRegions'
-    | 'activeSlot'
-    | 'mode'
-    | 'saveFailed'
-    | 'collectSave'
-    | 'resetRun'
-    | 'hasAdventurerOutfit'
-    | 'world'
-    | 'openSpawnPos'
-    | 'markExplored'
-    | 'applyStrongholdOccupation'
-    | 'spawnTideWave'
-    | 'cam'
-    | 'reconcileProgress'
-    | 'slotMsg'
-    | 'audio'
-    | 'applySave'
-    | 'prologue'
-    | 'focus'
-    | 'endingSel'
-    | 'fadeIn'
-    | 'hintBarT'
-    | 'addToast'
-    | 'clockLabel'
-    | 'capturedStrongholds'
-    | 'saveImport'
-    | 'downloadJson'
-    | 'slotSel'
-    | 'slotMode'
-    | 'slotConfirm'
-    | 'importSaveText'
-  >,
+  session: ReturnType<typeof saveSlotsPort>,
 ) {
   // ---------- 存档读写 ----------
   function collectSave(slot: number): SaveData {
+    const data = session.snapshot(() => capture(slot));
+    if (!data) throw new Error('当前状态尚未稳定，无法保存');
+    return data;
+  }
+
+  function capture(slot: number): SaveData {
     const p = session.player;
     const pos = session.inDungeon ? session.dungeonReturnPos : { x: p.x, y: p.y };
     return {
@@ -119,6 +74,7 @@ export function createSaveSlots(
   function saveNow(): boolean {
     if (session.activeSlot === null || session.mode === 'dead') return false;
     if (session.mode === 'title' || session.mode === 'slots') return false;
+    if (session.deferUntilStable(saveNow)) return false;
     try {
       session.saveFailed = !session.slots.writeSlot(session.activeSlot, session.collectSave(session.activeSlot));
     } catch {
@@ -128,8 +84,9 @@ export function createSaveSlots(
   }
 
   function applySave(data: SaveData): void {
+    if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
+      throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
-    session.resetRun();
     session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({
       level: data.player.level,
@@ -138,7 +95,6 @@ export function createSaveSlots(
       skillPoints: data.skillPoints,
       skillSlots: data.skillSlots,
     });
-    session.side = data.side;
     session.story.restore(data.flags);
     const p = session.player;
     session.vitals.restore(p.level, session.hasAdventurerOutfit(), data.player.hp, data.player.mp);
@@ -156,11 +112,8 @@ export function createSaveSlots(
     session.prologueSeen = data.prologueSeen;
     session.prologueMode = data.prologueMode;
     session.inventory.restore(data.items);
-    session.quests.restore(data.quest);
-    session.strongholds = JSON.parse(JSON.stringify(data.strongholds)) as Record<
-      StrongholdId,
-      StrongholdSave
-    >;
+    session.quests.restore(data.quest, data.side);
+    session.occupation.restore(data.strongholds);
     session.nightTide.restore(data.tide);
     session.nextTideAbs = data.nextTideAbs;
     session.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
@@ -174,8 +127,7 @@ export function createSaveSlots(
     if (session.tide.active && session.tide.strongholdId) {
       session.spawnTideWave(session.tide.strongholdId, session.tide.waveLeft, false);
     }
-    session.cam.x = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
-    session.cam.y = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
+    session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.reconcileProgress(true);
     session.activeSlot = data.slot;
   }
@@ -225,16 +177,16 @@ export function createSaveSlots(
   }
 
   function exportSlot(slot: number): boolean {
-    const data =
-      session.activeSlot === slot && session.mode !== 'title' && session.mode !== 'slots'
-        ? session.collectSave(slot)
-        : session.slots.readSlot(slot);
-    if (!data) {
-      session.slotMsg = `槽位 ${slot + 1} 为空，无法导出`;
-      session.audio.play('menu');
-      return false;
-    }
     try {
+      const data =
+        session.activeSlot === slot && session.mode !== 'title' && session.mode !== 'slots'
+          ? session.collectSave(slot)
+          : session.slots.readSlot(slot);
+      if (!data) {
+        session.slotMsg = `槽位 ${slot + 1} 为空，无法导出`;
+        session.audio.play('menu');
+        return false;
+      }
       if (!session.downloadJson) throw new Error('当前环境不支持文件下载');
       const filename = `pixels-end-save-slot${slot + 1}.json`;
       session.downloadJson(filename, JSON.stringify(data, null, 2));

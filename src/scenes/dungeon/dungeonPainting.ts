@@ -1,12 +1,13 @@
-import { drawDungeonLevel, dungeonHud } from '../../scenes';
+import { drawDungeonLevel } from './level';
+import { dungeonHud } from './hud';
 import { H, W } from '../../data';
 import * as UI from '../../ui';
 import { drawDungeonDeadOverlay, drawDungeonHud } from '../../ui';
-import type { PlayState } from './state';
+import type { Presentation } from '../overworld/presentation';
 
 export function createDungeonPainting(
   session: Pick<
-    PlayState,
+    Presentation,
     | 'dungeon'
     | 'worldTransform'
     | 'viewX'

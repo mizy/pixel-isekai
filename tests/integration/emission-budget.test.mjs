@@ -1,3 +1,4 @@
+import { bindFlight } from '../integration/test-flight.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
@@ -112,6 +113,7 @@ test('rewrite cancels only cleared projectiles, disposal prevents late effects a
     rewriteBarrierDur: () => 1, rewriteStunDur: () => 1, activeMonsters: () => [],
     spawnSlashArc: noop, addFloater: noop, addToast: noop, story: { tryRewrite: noop }, audio: { play: noop },
   };
+  bindFlight(session);
   createBattleControls(session).executeRewrite();
   assert.deepEqual(session.projectiles, [hero]);
   assert.deepEqual(rows(particles).filter(p => p.size === 2).map(p => p.x), [7, 14]);
@@ -165,6 +167,7 @@ test('real sweep clips samples at contact and preserves damage, crit and RNG wit
       particles.setDetail(true);
       for (let i = 0; i < 70; i++) particles.spawn(particle('older'), 'impact');
     }
+    bindFlight(session);
     const { updateProjectiles } = createAttackResolution(session);
     updateProjectiles(0.5);
     updateProjectiles(0.5);

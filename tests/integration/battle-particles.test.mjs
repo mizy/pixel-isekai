@@ -20,7 +20,7 @@ const environment = createRunnableDevEnvironment('inline', config, {
 after(() => environment.close());
 await environment.init();
 const internal = path => environment.runner.import(resolve('src', path));
-const { createBattlePainting, paintGpuOverlay } = await internal('application/sessions/battlePainting.ts');
+const { createBattlePainting, paintGpuOverlay } = await internal('scenes/index.ts');
 const { WebGpuSceneRenderer } = await internal('graphics/webgpu/renderer.ts');
 const { createCpuArena } = await load('memory');
 const { createParticleCloud, spawnBurst } = await load('effects');

@@ -1,25 +1,15 @@
+import { sessionPort } from './ports';
 import { COLOR } from '../../data';
 import { COMBO_BASE, COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
-import type { PlayState } from './state';
+
+export const playerActionsPort = sessionPort(
+  ['motion', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
+    'items', 'burst', 'weaponDef', 'cooldowns', 'addFloater', 'faceLock'],
+  [],
+);
 
 export function createPlayerActions(
-  session: Pick<
-    PlayState,
-    | 'player'
-    | 'motion'
-    | 'vitals'
-    | 'cooldowns'
-    | 'weaponDef'
-    | 'faceLock'
-    | 'audio'
-    | 'equipment'
-    | 'skills'
-    | 'inventory'
-    | 'items'
-    | 'addToast'
-    | 'addFloater'
-    | 'burst'
-  >,
+  session: ReturnType<typeof playerActionsPort>,
 ) {
   /** 开始 3 段连击的当前段（第 3 段收招更重：长前摇/大范围/击退/踉跄） */
   function startSwing(): void {

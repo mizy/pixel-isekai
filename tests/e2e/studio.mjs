@@ -179,7 +179,16 @@ try {
   await page.selectOption('#clip', 'beacon');
   await page.goto(server.resolvedUrls.local[0] + studio + '?renderer=canvas');
   await page.waitForFunction(() => document.querySelector('#clip')?.value === 'beacon');
-  await reviewPreview(page, dir, 'canvas');
+  await reviewPreview(page, dir, 'webgpu');
+  // The old renderer query must never enable a second backend.
+  await page.evaluate(() => Object.defineProperty(navigator, 'gpu', { value: undefined, configurable: true }));
+  await click('game');
+  await page.waitForSelector('#backend[data-backend="none"]');
+  await page.waitForFunction(() => document.querySelector('#backend')?.textContent.includes('不可用'));
+  assert.equal(await page.locator('#game-canvas-webgpu, #preview:visible').count(), 0);
+  await click('close');
+  await page.evaluate(() => { delete navigator.gpu; });
+  assert.equal(await page.inputValue('#clip'), 'beacon');
   await click('physics');
   await page.waitForSelector('#preview:visible');
   await click('close');
@@ -224,7 +233,7 @@ try {
     const { createProject } = await import('/tools/skeleton/studio/project.mjs');
     const r = await createRenderer(),
       p = createProject();
-    for (const cell of [0, 1, 2, 6]) {
+    for (let cell = 0; cell < 16; cell++) {
       p.cell = cell;
       const [f] = await makeKit(r, p);
       await importParts(p, await r.imageFor('data:image/png;base64,' + f.base64));

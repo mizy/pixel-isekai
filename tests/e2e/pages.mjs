@@ -59,12 +59,14 @@ async function open(path) {
   return record;
 }
 try {
-  for (const backend of ['webgpu', 'canvas']) {
-    const query = backend === 'canvas' ? '?renderer=canvas' : '';
+  for (const fresh of [true, false]) {
+    const backend = 'webgpu';
+    const query = !fresh ? '?renderer=canvas' : '';
     const game = await open('./' + query);
+    await page.waitForSelector('body[data-ready][data-renderer=webgpu]');
     await mode('title');
     if (!local) assert.equal(await page.evaluate(() => '__pixelIsekai' in window), false);
-    if (backend === 'webgpu') {
+    if (fresh) {
       await screen('title');
       await press('Enter');
       await mode('slots');
@@ -80,18 +82,18 @@ try {
     }
     await mode('play');
     await page.locator('body[data-renderer="' + backend + '"]').waitFor();
-    await page.locator(backend === 'webgpu' ? '#game-hud-overlay' : '#game-canvas').waitFor();
+    await page.locator('#game-hud-overlay').waitFor();
     await page.waitForTimeout(1100);
     const before = await save();
     assert.equal(before.prologueSeen, true);
     assert.equal(before.prologueMode, 'skipped');
-    if (backend === 'canvas') assert.deepEqual(before.player, result.savedPlayer);
+    if (!fresh) assert.deepEqual(before.player, result.savedPlayer);
     game.backend = await page.evaluate(() => document.body.dataset.renderer);
     assert.equal(game.backend, backend);
-    await page.keyboard.down(backend === 'webgpu' ? 'd' : 'a');
+    await page.keyboard.down(fresh ? 'd' : 'a');
     await page.waitForTimeout(550);
-    await page.keyboard.up(backend === 'webgpu' ? 'd' : 'a');
-    await screen('town-' + backend);
+    await page.keyboard.up(fresh ? 'd' : 'a');
+    await screen('town-' + (fresh ? backend : 'continue'));
     await press('b');
     await mode('panel');
     await press('Escape');
@@ -122,13 +124,13 @@ try {
     editor.backend = await page.locator('#backend').getAttribute('data-backend');
     await page.locator('#seekMotion').fill('6');
     await page.waitForFunction(() => document.querySelector('#motionFrame').value === '7 / 20');
-    await screen('studio-' + backend);
+    await screen('studio-' + (fresh ? backend : 'continue'));
     await page.selectOption('#motionSource', 'atlas');
     await page.waitForSelector('#backend[data-motion=atlas]');
     await page.click('#close');
     await page.waitForSelector('#game-canvas-webgpu', { state: 'detached' });
     assert.deepEqual((await save()).player, result.savedPlayer);
-    if (backend === 'webgpu') {
+    if (fresh) {
       await page.click('#pack');
       const [download] = await Promise.all([
         page.waitForEvent('download'),

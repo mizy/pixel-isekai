@@ -4,13 +4,13 @@ import type { FireHitSource } from './events';
 import type { RendererFailureStage } from './renderer';
 import type { RendererDiagnostics, SceneInput, ShockwaveHandle, ShockwaveRequest } from './scene';
 
-export type RendererHostPhase = 'idle' | 'initialising' | 'ready' | 'fallback' | 'destroyed';
+export type RendererHostPhase = 'idle' | 'initialising' | 'ready' | 'failed' | 'destroyed';
 
-export type HostFailureStage = RendererFailureStage | 'forced-canvas' | 'scene-unavailable' | 'device-lost' | 'render';
+export type HostFailureStage = RendererFailureStage | 'scene-unavailable' | 'device-lost' | 'render';
 
 export interface RendererHostStatus {
-  readonly requestedBackend: 'webgpu' | 'canvas';
-  readonly actualBackend: 'webgpu' | 'canvas' | 'none';
+  readonly requestedBackend: 'webgpu';
+  readonly actualBackend: 'webgpu' | 'none';
   readonly phase: RendererHostPhase;
   readonly failureStage?: HostFailureStage;
   readonly reason?: string;
@@ -21,20 +21,11 @@ export interface RendererHostStatus {
 
 export interface WebGpuHostOptions {
   readonly container: HTMLElement;
-  /**
-   * The existing Canvas 2D canvas. It is never replaced or resized before the
-   * new WebGPU canvas has successfully presented a first frame, and remains
-   * available as the compatibility fallback.
-   */
-  readonly fallbackCanvas: HTMLCanvasElement;
+  readonly insertBefore?: HTMLElement;
   width: number;
   height: number;
   readonly cssWidth?: number;
   readonly cssHeight?: number;
-  /**
-   * Read-only snapshot provider. Returning null means the session does not
-   * expose enough data to migrate yet; the host then keeps Canvas active.
-   */
   readonly sceneProvider: () => SceneInput | null;
   /** Subscription-only source; the renderer owns and releases its single listener. */
   readonly sparkFactory?: SparkFactory;
@@ -43,24 +34,14 @@ export interface WebGpuHostOptions {
   readonly fireflyFactory?: SparkFactory;
   readonly hitSource?: FireHitSource;
   readonly timeAtTick?: (tick: number) => number;
-  /** Force the compatibility path for rollback/comparison. */
-  readonly forceCanvas?: boolean;
   readonly onStatus?: (status: RendererHostStatus) => void;
-  /** Used by verification/probe hosts to redraw their own Canvas fallback. */
-  readonly onFallback?: (scene: SceneInput | null) => void;
+
 }
 
 const unavailable = () => false;
 const noopHandle: ShockwaveHandle = Object.freeze({ stop: () => undefined });
 
-/**
- * Host seam for the normal browser entrypoint.
- *
- * Creates a separate WebGPU canvas, dynamically loads PixiJS, verifies the
- * backend and presents one frame before exposing the renderer. Any import,
- * init, backend or first-frame failure destroys the partial WebGPU resources
- * and keeps the existing Canvas 2D canvas active.
- */
+/** Present only after a verified WebGPU draw. Fail closed and release the partial host. */
 export type WebGpuRendererHost = ReturnType<typeof WebGpuRendererHost>;
 export function WebGpuRendererHost(options: WebGpuHostOptions) {
   const self = {
@@ -79,12 +60,11 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
       destroy(): void;
     } | null,
     webgpuCanvas: null as HTMLCanvasElement | null,
-    previousFallbackDisplay: options.fallbackCanvas.style.display,
     width: Math.max(1, Math.floor(options.width)),
     height: Math.max(1, Math.floor(options.height)),
     destroyed: false,
     currentStatus: {
-      requestedBackend: options.forceCanvas ? 'canvas' : 'webgpu',
+      requestedBackend: 'webgpu',
       actualBackend: 'none',
       phase: 'idle',
       width: Math.max(1, Math.floor(options.width)),
@@ -99,18 +79,14 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
     async start(): Promise<RendererHostStatus> {
       if (this.destroyed || this.currentStatus.phase !== 'idle') return this.currentStatus;
 
-      if (this.options.forceCanvas) {
-        return this.enterFallback('forced-canvas', 'forced Canvas 2D compatibility path');
-      }
-
       let scene: SceneInput | null;
       try {
         scene = this.options.sceneProvider();
       } catch (err) {
-        return this.enterFallback('scene-unavailable', errorMessage(err));
+        return this.fail('scene-unavailable', errorMessage(err));
       }
       if (!scene) {
-        return this.enterFallback(
+        return this.fail(
           'scene-unavailable',
           'Game has not exposed a complete read-only SceneInput scene provider',
         );
@@ -125,7 +101,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         RendererClass = mod.WebGpuSceneRenderer;
       } catch (err) {
         if (this.destroyed) return this.currentStatus;
-        return this.enterFallback('import', errorMessage(err));
+        return this.fail('import', errorMessage(err));
       }
 
       if (this.destroyed) return this.currentStatus;
@@ -140,8 +116,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
       canvas.style.height = `${cssH}px`;
       canvas.style.display = 'none';
 
-      const parent = this.options.fallbackCanvas.parentElement ?? this.options.container;
-      parent.insertBefore(canvas, this.options.fallbackCanvas);
+      this.options.container.insertBefore(canvas, this.options.insertBefore ?? null);
       this.webgpuCanvas = canvas;
 
       const renderer = RendererClass({
@@ -155,12 +130,12 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         fireflyFactory: this.options.fireflyFactory,
         onRenderError: (error) => {
           if (this.destroyed || this.renderer !== renderer) return;
-          this.enterFallback('render', errorMessage(error));
+          this.fail('render', errorMessage(error));
         },
         onDeviceLost: (info) => {
           if (this.destroyed || this.renderer !== renderer) return;
           const reason = info.message ? `${info.reason}: ${info.message}` : info.reason;
-          this.enterFallback('device-lost', `WebGPU device lost (${reason})`);
+          this.fail('device-lost', `WebGPU device lost (${reason})`);
         },
       });
       this.renderer = renderer;
@@ -173,29 +148,25 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         const stage: HostFailureStage =
           err instanceof Error && 'stage' in err ? (err.stage as RendererFailureStage) : 'init';
         this.disposeRenderer();
-        return this.enterFallback(stage, errorMessage(err));
+        return this.fail(stage, errorMessage(err));
       }
 
       if (!renderer.isInitialized) {
         this.disposeRenderer();
-        return this.enterFallback('init', 'WebGPU renderer did not become ready');
+        return this.fail('init', 'WebGPU renderer did not become ready');
       }
 
       try {
         // The camera, scene or mode may have changed during asynchronous device init.
         scene = this.options.sceneProvider();
-        if (!scene) return this.enterFallback('scene-unavailable', 'Scene changed before first frame');
+        if (!scene) return this.fail('scene-unavailable', 'Scene changed before first frame');
         await renderer.renderFirstFrame(scene);
       } catch (err) {
         if (this.destroyed || this.renderer !== renderer) return this.currentStatus;
-        return this.enterFallback('first-frame', errorMessage(err));
+        return this.fail('first-frame', errorMessage(err));
       }
       if (this.destroyed || this.renderer !== renderer) return this.currentStatus;
 
-      // Present the verified WebGPU canvas; the untouched Canvas 2D canvas stays
-      // in the DOM and is restored immediately if the device is lost later.
-      this.previousFallbackDisplay = this.options.fallbackCanvas.style.display;
-      this.options.fallbackCanvas.style.display = 'none';
       canvas.style.display = 'block';
 
       this.setStatus({
@@ -211,11 +182,11 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         try {
           this.renderer.render(scene);
         } catch (err) {
-          this.enterFallback('render', errorMessage(err), scene);
+          this.fail('render', errorMessage(err));
         }
         return;
       }
-      this.options.onFallback?.(scene);
+      if (this.isReady && !scene) this.fail('scene-unavailable', 'Missing scene');
     },
     triggerShockwave(request: ShockwaveRequest): ShockwaveHandle {
       if (!this.renderer?.isInitialized) return noopHandle;
@@ -242,19 +213,16 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
       if (this.destroyed) return;
       this.destroyed = true;
       this.disposeRenderer();
-      this.options.fallbackCanvas.style.display = this.previousFallbackDisplay;
-      this.setStatus({ phase: 'destroyed', actualBackend: 'canvas' });
+      this.setStatus({ phase: 'destroyed', actualBackend: 'none' });
     },
-    enterFallback(stage: HostFailureStage, reason: string, scene: SceneInput | null = null): RendererHostStatus {
+    fail(stage: HostFailureStage, reason: string): RendererHostStatus {
       this.disposeRenderer();
-      this.options.fallbackCanvas.style.display = this.previousFallbackDisplay;
       this.setStatus({
-        phase: 'fallback',
-        actualBackend: 'canvas',
+        phase: 'failed',
+        actualBackend: 'none',
         failureStage: stage,
         reason,
       });
-      this.options.onFallback?.(scene);
       return this.currentStatus;
     },
     disposeRenderer(): void {
@@ -264,7 +232,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         try {
           renderer.destroy();
         } catch {
-          // Best-effort cleanup before returning to Canvas.
+          // Best-effort cleanup after device loss.
         }
       }
       const canvas = this.webgpuCanvas;
