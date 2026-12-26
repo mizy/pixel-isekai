@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import {
-  COLOR, FOREST_TRAVELER_ID, forestTravelerPresentation,
+  COLOR, FOREST_TRAVELER_ID, forestTrailClue, forestTravelerPresentation,
   POI_BY_ID,
   POI_TOTAL,
   TILE,
@@ -198,7 +198,7 @@ export function createExploration(
     const x = (def.tx + 0.5) * TILE;
     const y = (def.tz + 0.5) * TILE;
     const n = session.foundPoiCount();
-    session.addToast(`发现 · ${def.name}（${n}/${POI_TOTAL}）`, COLOR.gold);
+    session.addToast(`发现 ${n}/${POI_TOTAL} · ${def.name}`, COLOR.gold);
     session.addFloater(x, y - 32, '发现！', '#ffe89a');
     session.burst(x, y - 8, '#ffe89a', 10);
     session.audio.play('pickup');
@@ -235,6 +235,12 @@ export function createExploration(
     const st = session.poiState(id);
     if (!st.found) session.discoverPoi(def);
     if (forestTraveler(def, st)) return;
+    const trail = forestTrailClue(id, !!session.poiFound.stele_forest?.opened, !!session.poiFound.chest_forest?.opened);
+    if (trail) {
+      session.say(def.name, session.heroPortrait(), [...(st.opened ? [def.doneText] : def.text), ...trail],
+        st.opened ? undefined : () => session.resolvePoi(def));
+      return;
+    }
     const repeatable = (def.cooldownHours ?? 0) > 0;
     if (!repeatable && st.opened) {
       session.say(def.name, session.heroPortrait(), [def.doneText]);

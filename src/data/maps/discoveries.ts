@@ -272,6 +272,37 @@ export const POIS: readonly PoiDef[] = Object.freeze([
 export const POI_BY_ID: Record<string, PoiDef> = Object.fromEntries(POIS.map((p) => [p.id, p]));
 export const POI_TOTAL = POIS.length;
 
+// The former watchkeeper's two authored POIs share one narrow, visible trail.
+// Waypoints use tile coordinates; endpoints stay bound to the actual POI definitions.
+export const FOREST_TRAIL_POINTS = Object.freeze([
+  Object.freeze({ tx: POI_BY_ID.stele_forest!.tx, tz: 162 }),
+  Object.freeze({ tx: POI_BY_ID.stele_forest!.tx, tz: POI_BY_ID.stele_forest!.tz }),
+  Object.freeze({ tx: POI_BY_ID.stele_forest!.tx, tz: 173 }),
+  Object.freeze({ tx: 288, tz: 173 }),
+  Object.freeze({ tx: 288, tz: 180 }),
+  Object.freeze({ tx: POI_BY_ID.chest_forest!.tx, tz: 180 }),
+  Object.freeze({ tx: POI_BY_ID.chest_forest!.tx, tz: POI_BY_ID.chest_forest!.tz }),
+]);
+
+/** The order-independent story uses the existing opened receipts, never a new reward or quest flag. */
+export function forestTrailClue(id: string, steleOpened: boolean, chestOpened: boolean): readonly string[] | null {
+  if (id === 'stele_forest') return chestOpened ? [
+    '你把箱底的油纸与碑脚的墨滴对上了。这里曾有一名守夜人，留下记号，怕归来的伙伴认不出林道。',
+    '原来这不是藏宝图，而是一条留给后来人的归路。',
+  ] : [
+    '碑脚还有一行浅刻：「沿碑旁的旧土路南行，转弯入林。老树根下，备着给归人的补给。」',
+  ];
+  if (id === 'chest_forest') return steleOpened ? [
+    '箱底油纸上印着与断碑脚下一样的墨滴。',
+    '「若我没能回镇，至少把归路留给后来的人。」原来守夜人留下的是一份不求回报的补给。',
+  ] : [
+    '箱底夹着张油纸：「若我没能回镇，至少把归路留给后来的人。」',
+    '纸背画着断碑和一滴墨，旁注「林道旧土路北端」。也许那里有这段故事的前半句。',
+  ];
+  return null;
+}
+
+
 export type ForestTravelerOutcome = 'helped' | 'rested' | 'directed';
 export const FOREST_TRAVELER_ID = 'traveler_forest';
 export function forestTravelerOutcome(value: unknown): ForestTravelerOutcome | undefined {

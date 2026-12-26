@@ -92,3 +92,5 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 垂钓的 Scoped Cast 由 `createFishingCast()` 创建，私有累计模拟秒；`advance(dt)` 仅接受正且有限的步长，等待1.4秒进入咬钩，2秒有效窗口结束即错过，`reel()` 只接受咬钩时一次成功。只读冻结快照供展示，终态不再被推进，不持有奖励、场景、存档或输入。应用 owns cast 生命周期、重试、取消及成功后 POI 原有结算。
 
 夜潮公开只读查询 `tideExpiryImpact(stability, damaged)` 计算当前若超时的额外稳定度损失（0/1）和是否失守；已经由接触扣过稳定度的夜潮不会在结算时重复扣。应用层实际失败结算与 HUD 预告共用该纯查询，不增加新的可写状态或存档字段。
+
+东部森林的林道断碑与藤蔓宝箱通过 data 的 `FOREST_TRAIL_POINTS` 共用实际地形路线。landscape 在树木等物件布置之前铺设两格宽的曲折旧土路；仅改草地/森林地块，保留道路、水域、据点、交互点与旧存档坐标。土路通过原有树木布置规则自然获得实际碰撞净空，并非额外导览系统；测试对每段中心与两格净宽使用同一世界碰撞查询验证。
