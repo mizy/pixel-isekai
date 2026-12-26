@@ -77,6 +77,7 @@ export function createScenePainting(
     | 'cutsceneFlash'
     | 'buildInventory'
     | 'fishingView'
+    | 'travelerChoiceView'
     | 'forgeView'
     | 'buildShopView'
     | 'anchorView'
@@ -266,6 +267,10 @@ export function createScenePainting(
     if (session.mode === 'fishing') {
       const fishing = session.fishingView();
       if (fishing) UI.drawFishing(ctx, session.assets, fishing, session.input.touchMode);
+    }
+    if (session.mode === 'traveler_choice') {
+      const choice = session.travelerChoiceView();
+      if (choice) UI.drawTravelerChoice(ctx, session.assets, choice, session.input.touchMode);
     }
     if (session.mode === 'panel')
       UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.uiTime);

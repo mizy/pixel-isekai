@@ -88,6 +88,7 @@ export function createPlayerPanels(
     return playerPrompt({
       point: { id: point.id, kind: point.kind, label: point.label, strongholdId },
       touch: session.input.touchMode,
+      forestTraveler: session.poiFound.traveler_forest?.travelerOutcome,
       side: session.side,
       recapture: session.quest.stage >= RECAPTURE_STAGE,
       canFinishFinale: session.quest.stage === ST.FINALE && !session.flags.endingSeen && !session.flags.epilogue,

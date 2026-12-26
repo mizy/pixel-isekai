@@ -9,7 +9,7 @@ import {
   sampleHeroCast,
 } from '../../animation';
 import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
-import { COLOR, ELITE_STRIKE, POIS, TILE } from '../../data';
+import { COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
 import { ST } from '../../data';
 import * as UI from '../../ui';
@@ -151,15 +151,16 @@ export function createActorPainting(
       if (x < camX - 90 || x > camX + session.viewW + 90 || y < camY - 90 || y > camY + session.viewH + 90)
         continue;
       const opened = !!session.poiFound[def.id]?.opened;
+      const display = def.id === FOREST_TRAVELER_ID ? forestTravelerPresentation(session.poiFound[def.id]?.travelerOutcome) : def;
       list.push({
         y,
         draw: () => {
-          drawPoiSprite(ctx, def.kind, x, y + 8, opened, session.time);
+          drawPoiSprite(ctx, display.kind, x, y + 8, opened, session.time);
           const near = Math.hypot(x - session.player.x, y - session.player.y) < 56;
           if (near)
             UI.drawText(
               ctx,
-              def.name,
+              display.name,
               Math.round(x - camX),
               Math.round(y - camY - 38),
               10,

@@ -33,3 +33,4 @@ pageCooldowns 保存指环和撤销剩余秒数，上限分别为 90 和 15。�
 ## 基础系统 v1.15.0
 
 v7 可选 skills.power 和 skills.guard 限 0 到 3，equipment.sheathed 只在有武器时有效。skillCooldowns 按合法技能 ID 及基础冷却上限归一化。旧档默认属性为零、武器正常装备、冷却为零。技能槽按原顺序去重补齐。
+原有 POI 状态（兼容 v6 并迁移至 v7）可选保存 `travelerOutcome`（helped/rested/directed）；迁移只接受森林旅人 POI 且 found/opened 为真时的合法枚举值，旧档缺省和其他 POI 均不添加此字段。没有选择的旧档沿用首次已开启状态，不重复初始金币；临时对话与选择面板不入档。

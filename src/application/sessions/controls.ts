@@ -8,7 +8,7 @@ export const controlsPort = sessionPort(
   ['pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
-    'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing',
+    'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
     'updatePanel', 'updatePause', 'updateForge', 'updateShop', 'updateAnchor', 'updateEnding',
     'updateDead'],
   ['simTick', 'time', 'playTime', 'mode', 'uiTime', 'saveTimer'],
@@ -20,7 +20,7 @@ export function createControls(
   function touchKeys(id: TouchButtonId): string[] {
     const mode = session.mode;
     const binding =
-      mode === 'title' || mode === 'dialogue' || mode === 'fishing' || mode === 'pause' || mode === 'help' || mode === 'forge'
+      mode === 'title' || mode === 'dialogue' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'pause' || mode === 'help' || mode === 'forge'
         ? 'menu'
         : mode;
     return touchActions(id, binding, session.panelTab, SKILL_SLOT_KEYS);
@@ -112,6 +112,9 @@ export function createControls(
         break;
       case 'fishing':
         session.updateFishing(dt);
+        break;
+      case 'traveler_choice':
+        session.updateTravelerChoice();
         break;
       case 'panel':
         session.updatePanel(dt);

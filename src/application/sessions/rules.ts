@@ -15,6 +15,7 @@ export type Mode =
   | 'play'
   | 'dialogue'
   | 'fishing'
+  | 'traveler_choice'
   | 'panel'
   | 'pause'
   | 'help'

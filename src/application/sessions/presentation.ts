@@ -110,6 +110,7 @@ export function presentationFor(game: PlayState): Presentation {
     get buildHud() { return game.buildHud; },
     get buildInventory() { return game.buildInventory; },
     get fishingView() { return game.fishingView; },
+    get travelerChoiceView() { return game.travelerChoiceView; },
     get titleView() { return game.titleView; },
     get slotsView() { return game.slotsView; },
     get anchorView() { return game.anchorView; },

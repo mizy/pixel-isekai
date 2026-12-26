@@ -1,8 +1,9 @@
-import { INK_CAPTURE_COST, POI_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
+import { INK_CAPTURE_COST, POI_BY_ID, STRONGHOLD_BY_ID, FOREST_TRAVELER_ID, forestTravelerPresentation, type ForestTravelerOutcome, type StrongholdId } from '../../data';
 
 export type PromptFacts = Readonly<{
   point: Readonly<{ id: string; kind: string; label: string; strongholdId?: StrongholdId }>;
   touch: boolean;
+  forestTraveler?: ForestTravelerOutcome;
   side: string;
   recapture: boolean;
   canFinishFinale: boolean;
@@ -28,6 +29,10 @@ export function playerPrompt(facts: PromptFacts): string {
   if (facts.canFinishFinale && it.kind === 'object' && (it.id === 'edge_rift_w' || it.id === 'edge_rift_n'))
     return tag + '开始终章 · 第 0 笔';
   if (it.id === 'pond' && facts.side === 'shore') return tag + '寻找小芦的名钉';
+  if (it.id === 'poi_' + FOREST_TRAVELER_ID && facts.forestTraveler) {
+    const scene = forestTravelerPresentation(facts.forestTraveler);
+    return `${tag}${scene.verb} ${scene.name}`;
+  }
   if (it.id.startsWith('poi_')) {
     const def = POI_BY_ID[it.id.slice(4)];
     return `${tag}${def?.verb ?? '调查'} ${it.label}`;

@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import {
-  COLOR,
+  COLOR, FOREST_TRAVELER_ID, forestTravelerPresentation,
   POI_BY_ID,
   POI_TOTAL,
   TILE,
@@ -16,14 +16,15 @@ import {
   nightFactorAt,
   regionNameAt,
 } from '../../world';
-import { fishingIntent, type FishingView } from '../../ui';
+import { fishingIntent, travelerChoiceIntent, type FishingView, type TravelerChoiceView } from '../../ui';
+import { ST } from '../../story';
 import { REGION_NAMES, clockText } from './rules';
 
 export const explorationPort = sessionPort(
   ['pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
     'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
     'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
-    'discoverPoi', 'resolvePoi', 'input', 'pressed', 'motion'],
+    'discoverPoi', 'resolvePoi', 'input', 'pressed', 'motion', 'quest', 'flags', 'inventory'],
   ['bannerT', 'bannerTitle', 'bannerSub', 'exploreT', 'mode'],
 );
 
@@ -71,6 +72,88 @@ export function createExploration(
       return;
     }
     active.cast.advance(dt);
+  }
+
+  let travelerMessage = '';
+  const travelerAvailable = () => session.quest.stage === ST.EPILOGUE && session.flags.epilogue;
+  const travelerIntro = [
+    '「等等……营地那边的山贼把我吓得摔了一跤，药水也丢了。」',
+    '「我可以循你指的方向回镇；要是有药，我想先留在林边照应过路人。」',
+  ];
+
+  function openTravelerChoice(): void {
+    if (session.mode !== 'play' || !travelerAvailable() || session.poiState(FOREST_TRAVELER_ID).travelerOutcome) return;
+    travelerMessage = '';
+    session.motion.stop();
+    session.mode = 'traveler_choice';
+  }
+
+  function travelerChoiceView(): TravelerChoiceView | null {
+    if (session.mode !== 'traveler_choice') return null;
+    return { potions: session.inventory.read().potion, message: travelerMessage };
+  }
+
+  function updateTravelerChoice(): void {
+    if (session.mode !== 'traveler_choice') return;
+    const st = session.poiState(FOREST_TRAVELER_ID);
+    if (!travelerAvailable() || !st.opened || !st.found || st.travelerOutcome) { session.mode = 'play'; return; }
+    const intent = travelerChoiceIntent((key) => session.pressed(key), session.input.takeClick());
+    if (!intent) return;
+    if (intent === 'later') { session.mode = 'play'; return; }
+    if (intent === 'help' && !session.inventory.spend({ potion: 1 })) {
+      travelerMessage = '回复药水不足；可指路或稍后再来';
+      return;
+    }
+    // Resource spend and the once-only outcome are synchronous owner commands.
+    st.travelerOutcome = intent === 'help' ? 'helped' : 'directed';
+    session.mode = 'play';
+    session.saveNow();
+    if (intent === 'help') {
+      session.say('受助旅人', session.heroPortrait(), [
+        '「谢了。我先在路边安顿下来，给后来的旅人留个照应。」',
+        '「你哪天累了，回来这里歇一次吧。我把水和干粮给你留着。」',
+      ]);
+    } else {
+      session.say('迷路旅人', session.heroPortrait(), [
+        '「明白了，沿官道向西。我会在这里留下路标，别的人就不用再绕路了。」',
+        '你目送他收起行囊，朝晨星镇的方向离开。',
+      ]);
+    }
+  }
+
+  function travelerRestMissing() {
+    const p = session.player;
+    return p.hp < p.maxHp || p.mp < p.maxMp;
+  }
+
+  function forestTraveler(def: PoiDef, st: PoiSave): boolean {
+    if (def.id !== FOREST_TRAVELER_ID || !travelerAvailable()) return false;
+    if (st.travelerOutcome === 'directed') {
+      session.say('旅人路标', session.heroPortrait(), ['木牌上是熟悉的笔迹：「沿官道向西，晨星镇就在前面。谢谢那位给我指路的人。」']);
+    } else if (st.travelerOutcome === 'rested') {
+      session.say('受助旅人', session.heroPortrait(), ['「这次能帮上你，太好了。下回见面，别忘了给我说说画布外的故事。」']);
+    } else if (st.travelerOutcome === 'helped') {
+      if (!travelerRestMissing()) {
+        session.say('受助旅人', session.heroPortrait(), ['「你现在状态很好，把这次补给留到需要的时候吧。」']);
+      } else {
+        session.say('受助旅人', session.heroPortrait(), ['「你可算回来了！这些水和干粮留给你的，坐下来歇一歇吧。」'], () => {
+          const current = session.poiState(def.id);
+          if (!travelerAvailable() || current.travelerOutcome !== 'helped' || !travelerRestMissing()) return;
+          session.vitals.refill();
+          current.travelerOutcome = 'rested';
+          session.saveNow();
+          session.addToast('旅人的回礼 · 生命与魔力回满（已使用）', COLOR.gold);
+        });
+      }
+    } else {
+      session.say(forestTravelerPresentation(undefined).name, session.heroPortrait(),
+        [...(st.opened ? [] : def.text), ...travelerIntro], () => {
+          if (!travelerAvailable() || session.mode !== 'play') return;
+          if (!session.poiState(def.id).opened) settlePoi(def); // Preserve the old one-time four coins.
+          openTravelerChoice();
+        });
+    }
+    return true;
   }
 
   // ---------- 视图数据 ----------
@@ -151,6 +234,7 @@ export function createExploration(
     if (!def) return;
     const st = session.poiState(id);
     if (!st.found) session.discoverPoi(def);
+    if (forestTraveler(def, st)) return;
     const repeatable = (def.cooldownHours ?? 0) > 0;
     if (!repeatable && st.opened) {
       session.say(def.name, session.heroPortrait(), [def.doneText]);
@@ -169,7 +253,7 @@ export function createExploration(
   }
 
   function resolvePoi(def: PoiDef): void {
-    if (def.kind !== 'fishing') settlePoi(def);
+    if (def.kind !== 'fishing' && !(def.id === FOREST_TRAVELER_ID && travelerAvailable())) settlePoi(def);
   }
 
   function settlePoi(def: PoiDef): void {
@@ -224,6 +308,8 @@ export function createExploration(
     resolvePoi,
     updateFishing,
     fishingView,
+    travelerChoiceView,
+    updateTravelerChoice,
     nearestAnchorPos,
   };
 }

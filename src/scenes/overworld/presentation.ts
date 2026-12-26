@@ -107,6 +107,7 @@ type Frame = Readonly<{
   buildHud(): UI.HudData;
   buildInventory(): UI.InventoryView;
   fishingView(): UI.FishingView | null;
+  travelerChoiceView(): UI.TravelerChoiceView | null;
   titleView(): UI.TitleMenuView;
   slotsView(): UI.SlotsView;
   anchorView(): UI.AnchorView;

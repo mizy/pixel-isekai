@@ -17,3 +17,4 @@ export { drawForge, forgeIntent, forgePreview, type ForgeFacts, FORGE_UI, type F
 export { hudNotices, drawHudNotices, type HudNotice, type HudNoticeFacts } from './hud/notices';
 export { createMenuFocus } from './components/focus';
 export { drawFishing, fishingIntent, type FishingView } from './map/fishing';
+export { drawTravelerChoice, travelerChoiceIntent, type TravelerChoiceView } from './map/travelerChoice';

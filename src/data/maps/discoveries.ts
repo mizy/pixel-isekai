@@ -272,10 +272,23 @@ export const POIS: readonly PoiDef[] = Object.freeze([
 export const POI_BY_ID: Record<string, PoiDef> = Object.fromEntries(POIS.map((p) => [p.id, p]));
 export const POI_TOTAL = POIS.length;
 
+export type ForestTravelerOutcome = 'helped' | 'rested' | 'directed';
+export const FOREST_TRAVELER_ID = 'traveler_forest';
+export function forestTravelerOutcome(value: unknown): ForestTravelerOutcome | undefined {
+  return value === 'helped' || value === 'rested' || value === 'directed' ? value : undefined;
+}
+export function forestTravelerPresentation(outcome: ForestTravelerOutcome | undefined) {
+  if (outcome === 'directed') return { name: '旅人路标', verb: '查看', kind: 'stele' as const };
+  if (outcome === 'helped' || outcome === 'rested') return { name: '受助旅人', verb: '交谈', kind: 'traveler' as const };
+  return { name: '迷路旅人', verb: '交谈', kind: 'traveler' as const };
+}
+
 export interface PoiSave {
   found: boolean;
   /** 一次性内容是否已领取（可重复交互点：首次奖励是否已拿） */
   opened: boolean;
   /** 可重复交互点的下次可用时间（绝对游戏小时） */
   usedAbs: number;
+  /** 林道旅人的可选后日谈结果，旧档未选择则省略。 */
+  travelerOutcome?: ForestTravelerOutcome;
 }

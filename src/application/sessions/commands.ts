@@ -273,6 +273,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   resolvePoi(def: PoiDef): void;
   updateFishing(dt: number): void;
   fishingView(): import('../../ui').FishingView | null;
+  travelerChoiceView(): import('../../ui').TravelerChoiceView | null;
+  updateTravelerChoice(): void;
   nearestAnchorPos(onlyUncaptured: boolean): { x: number; y: number; label: string } | null;
   questTargetPos(): { x: number; y: number; label: string } | null;
   questView(): { title: string; lines: readonly string[]; progress: string };

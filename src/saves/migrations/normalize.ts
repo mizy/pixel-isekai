@@ -10,7 +10,7 @@ import {
   isWeaponId,
   MAP_TILES,
   MAX_REFINE,
-  POI_BY_ID,
+  POI_BY_ID, FOREST_TRAVELER_ID, forestTravelerOutcome,
   STABILITY_MAX,
   STRONGHOLDS,
   TIDE_DURATION,
@@ -214,6 +214,11 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
       opened: bool(src.opened, false),
       usedAbs: num(src.usedAbs, -999, -1e6, 1e6),
     };
+    if (id === FOREST_TRAVELER_ID) {
+      const outcome = forestTravelerOutcome(src.travelerOutcome);
+      if (outcome && d.discoveries[id]!.found && d.discoveries[id]!.opened)
+        d.discoveries[id]!.travelerOutcome = outcome;
+    }
   }
   const explored = Array.from({ length: EXPLORE_GRID }, () => 0);
   d.explored = explored;
