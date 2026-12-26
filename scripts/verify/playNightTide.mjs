@@ -327,8 +327,25 @@ export async function playNightTide({
     g.items.coin = Math.max(g.items.coin, 100);
     g.skillSel = 0;
   });
+  const quoteBeforePurchase = await page.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const coin = g.items.coin;
+    const weapon = g.equipment.weapon;
+    const inv = g.buildInventory();
+    const next = g.nextWeapon();
+    return { budget: inv.weaponBudget, damage: g.swordDamage(next),
+      cost: next.price, unchanged: g.items.coin === coin && g.equipment.weapon === weapon, coin };
+  });
+  check('weapon budget preview is read-only and matches quoted remaining coins',
+    quoteBeforePurchase.unchanged && quoteBeforePurchase.budget.coin === quoteBeforePurchase.coin
+      && quoteBeforePurchase.budget.purchase?.error === ''
+      && quoteBeforePurchase.budget.purchase.remainingCoins === quoteBeforePurchase.coin - quoteBeforePurchase.cost,
+    quoteBeforePurchase);
   await press('Enter', 300);
   s = await state();
+  check('actual weapon transaction matches previewed wallet and base damage',
+    s.items.coin === quoteBeforePurchase.budget.purchase.remainingCoins
+      && s.swordDmg === quoteBeforePurchase.damage, { coin: s.items.coin, damage: s.swordDmg });
   check(
     'v1.6 equipment page buys/equips 铁剑 (weapon stats apply)',
     s.equipment.weapon === 'iron_sword' && s.ownedWeapons.includes('iron_sword') && s.swordDmg > 6,

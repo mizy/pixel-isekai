@@ -15,12 +15,16 @@ export interface InventorySkillRow {
   equippedSlot?: number;
 }
 
+export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: number | null }>;
+
 export interface InventoryView {
   tab: number;
   items: readonly { name: string; icon: number; count: number; desc: string }[];
   skills: readonly InventorySkillRow[];
   equips: readonly { slot: string; name: string; icon: number; desc: string; equipped?: boolean }[];
   stats: readonly { label: string; value: string }[];
+  /** 实时余额与同一交易报价的只读预览，不改变库存。 */
+  weaponBudget?: Readonly<{ coin: number; purchase: WeaponPurchasePreview | null }>;
   readHint: string | null;
   skillPoints: number;
   skillSel: number;

@@ -14,6 +14,7 @@ import {
   drawPanel,
   drawText,
   wrapText,
+  textWidth,
 } from '../components/paint';
 import { drawEquipment } from '../equipment/panel';
 import { INV_UI, type InventoryView } from './view';
@@ -34,19 +35,20 @@ export function drawInventoryPanel(
   const { px, py, pw, ph, tabX, tabY, tabW, tabH, tabStep, tabCount, cx, cy, cw, skillStep, skillH } = A;
   drawPanel(ctx, a.panel, px, py, pw, ph);
   drawText(ctx, '冒险者行囊', px + 16, py + 7, 15, COLOR.gold, 'left', 800);
-  // 技能点徽标（右上）
-  const spPulse = view.skillPoints > 0 ? 0.78 + 0.22 * Math.sin(time * 5) : 1;
-  drawText(
-    ctx,
-    `技能点 ×${view.skillPoints}`,
-    px + pw - (view.touch ? 92 : 16),
-    py + 10,
-    11,
-    view.skillPoints > 0 ? `rgba(255,232,154,${spPulse.toFixed(2)})` : COLOR.textDim,
-    'right',
-    700,
-    false,
-  );
+  // 装备页直接显示购买前的预算与交易报价；其他页保留原技能点徽标。
+  const headerRight = px + pw - (view.touch ? 92 : 16);
+  const budget = view.tab === 2 ? view.weaponBudget : undefined;
+  if (budget) {
+    const q = budget.purchase;
+    const status = q ? q.error || `可购 · 余${q.remainingCoins}金` : '';
+    if (status) drawText(ctx, status, headerRight, py + 10, 11, q?.error ? '#ffb29a' : COLOR.green, 'right', 700, false);
+    const offset = status ? textWidth(ctx, status, 11, 700) + 14 : 0;
+    drawText(ctx, `金币 ×${budget.coin}`, headerRight - offset, py + 10, 11, COLOR.gold, 'right', 700, false);
+  } else {
+    const spPulse = view.skillPoints > 0 ? 0.78 + 0.22 * Math.sin(time * 5) : 1;
+    drawText(ctx, `技能点 ×${view.skillPoints}`, headerRight, py + 10, 11,
+      view.skillPoints > 0 ? `rgba(255,232,154,${spPulse.toFixed(2)})` : COLOR.textDim, 'right', 700, false);
+  }
   // 触屏：面板内右上角可点「关闭」（触屏模式下隐藏覆盖 UI 的摇杆/攻击键）
   if (view.touch) {
     drawInnerBox(ctx, px + pw - 80, py + 2, 70, 22, 0.78);
@@ -344,8 +346,8 @@ export function drawInventoryPanel(
         : 'W / S 选技能 · Enter 加点 · 1 / 2 / 3 装备到槽位 · Q / E 切页 · B 关闭'
       : view.tab === 2
         ? view.touch
-          ? '点武器行确认 · 换目标可预览 · 格伦熔炉可锻造强化'
-          : 'D 换目标 · W/S 选行 · Enter 确认 · 格伦熔炉可锻造强化'
+          ? '点武器行购买/切换 · 换目标预览 · 行商卖素材 · 格伦熔炉可锻造强化'
+          : 'D 换目标 · W/S 选行 · Enter 确认 · 行商卖素材 · 格伦熔炉可锻造强化'
         : view.touch
           ? '点击页签切换 · 点提示条读卷轴 · 右上角「关闭」'
           : 'Q / E 或 1–4 切换页签 · B / Esc 关闭 · H 使用回复药水';

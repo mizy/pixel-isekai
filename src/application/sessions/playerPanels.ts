@@ -1,6 +1,7 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import { STRONGHOLDS } from '../../data';
+import { quoteAction } from '../../economy';
 import type { HudData, InventoryView } from '../../ui';
 import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
@@ -14,7 +15,7 @@ export const playerPanelsPort = sessionPort(
     'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'waitingForPond', 'weaponDef',
     'rewriteBarrierDur', 'rewriteStunDur', 'regionName', 'mpRegenRate', 'findInteractable',
     'fireballDamage', 'swordDamage', 'currentOutfit', 'sideGoal', 'foundPoiCount',
-    'questTargetPos', 'questView', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell'],
+    'questTargetPos', 'questView', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell', 'economy'],
   [],
 );
 
@@ -106,13 +107,19 @@ export function createPlayerPanels(
 
   function buildInventory(): InventoryView {
     const nextWeapon = session.nextWeapon();
+    const nextOwned = session.ownedWeapons.includes(nextWeapon.id);
+    const quote = session.panelTab === 2 && session.equipment.sword && !nextOwned && nextWeapon.id !== 'apprentice_sword'
+      ? quoteAction(session.economy(), { kind: 'buy', id: nextWeapon.id })
+      : null;
     return playerInventory({
       player: session.player,
       outfit: session.currentOutfit(),
       hasOutfit: session.hasAdventurerOutfit(),
       weapon: session.weaponDef(),
       nextWeapon,
-      nextOwned: session.ownedWeapons.includes(nextWeapon.id),
+      nextOwned,
+      nextSwordDamage: session.swordDamage(nextWeapon),
+      nextPurchase: quote ? { error: quote.error, remainingCoins: quote.next?.items.coin ?? null } : null,
       items: session.items,
       equipment: session.equipment,
       skillSlots: session.skillSlots,

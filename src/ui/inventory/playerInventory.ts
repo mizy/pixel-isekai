@@ -2,7 +2,7 @@ import {
   ACTIVE_SKILL_BY_ID, ACTIVE_SKILL_RANK_KEY, CONTROL_ICONS, OUTFIT_BY_ID, SKILL_SLOT_LABELS, type ActiveSkillId,
 } from '../../data';
 import { SELL_PRICES } from '../../economy';
-import type { InventoryView } from './view';
+import type { InventoryView, WeaponPurchasePreview } from './view';
 import { equipmentSummary, type EquipmentFacts } from '../equipment/summary';
 
 type SkillFacts = Readonly<{ rank: number; locked: boolean; points: number; maxRank: number }>;
@@ -21,6 +21,7 @@ export type InventoryFacts = EquipmentFacts & Readonly<{
   rewriteBarrierDur: number;
   rewriteStunDur: number;
   panelTab: number;
+  nextPurchase: WeaponPurchasePreview | null;
   touch: boolean;
   skillPoints: number;
   skillSel: number;
@@ -173,6 +174,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     items: allItems.filter((it) => it.count > 0),
     skills,
     ...equipmentSummary(facts, p.level),
+    weaponBudget: { coin: facts.items.coin, purchase: facts.nextPurchase },
     readHint,
     skillPoints: facts.skillPoints,
     skillSel: facts.skillSel,

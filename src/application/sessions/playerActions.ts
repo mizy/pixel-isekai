@@ -26,8 +26,7 @@ export function createPlayerActions(
     session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
   }
 
-  function swordDamage(): number {
-    const def = session.weaponDef();
+  function swordDamage(def = session.weaponDef()): number {
     if (!session.equipment.sword || !def) return 0;
     return (
       SWORD_BASE_DMG + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2

@@ -22,7 +22,7 @@
 
 - `playerHud(facts: PlayerHudFacts): HudData` 派生夜潮倒计时、据点摘要、技能栏和连段。内部 `map/playerMarkers.ts` 按绘制顺序生成标记。受袭墨锚进入左上包含、右下排除的相机视口时，跳过交互提示和指引查询。视野外仍显示夜潮告警。
 - `playerPrompt(facts: PromptFacts)` 根据交互点、触屏状态和任务进度生成提示。应用负责选取交互点，只有可收复且尚未占领的墨锚需要查询守卫数。
-- `playerInventory(facts: InventoryFacts): InventoryView` 派生物品、技能、装备和角色页。应用提供技能等级、解锁状态、冷却与武器数值。`inventorySkillRow` 供原有单行查询与整页共用升级条件。
+- `playerInventory(facts: InventoryFacts): InventoryView` 派生物品、技能、装备和角色页。应用提供技能等级、解锁状态、冷却、当前与预览武器的真实基础伤害，以及与购买命令共用的只读交易报价。装备页展示余额、拒绝原因或购后余额，不自行算价格或扣款。`inventorySkillRow` 供原有单行查询与整页共用升级条件。
 
 调用示例为 `const view = playerHud({ ...facts, cam, playing, currentPrompt, buildGuide })`。切换场景后由新场景提供查询，无订阅需要释放。公开入口行为测试见 `tests/integration/player-hud.test.mjs`。
 

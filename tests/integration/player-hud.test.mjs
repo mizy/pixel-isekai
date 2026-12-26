@@ -122,6 +122,7 @@ function inventory(overrides = {}) {
   return playerInventory(Object.freeze({
     player, items, outfit: 'civil', hasOutfit: false, weapon: null, nextOwned: false,
     nextWeapon: { name: '铁剑', price: 20, speed: 1, crit: 0.1, atkBonus: 3 },
+    nextSwordDamage: 12, nextPurchase: null,
     equipment: { sword: false, amulet: false, boots: false },
     skillSlots: Object.freeze(['fire']), skillPoints: points,
     skill: (key) => ({ rank: key === 'step' ? 3 : 1, locked: key === 'rewrite', maxRank: 3, points }),
@@ -144,6 +145,22 @@ test('行囊隐藏零库存，卷轴提示随页签、设备与持有情况变�
   assert.equal(inventory({ weapon }).equips[0].name, '短剑  →  铁剑 · 20 金购入');
   assert.equal(inventory({ weapon, nextOwned: true }).equips[0].name, '短剑  →  铁剑 · 切换');
   assert.equal(inventory({ hasOutfit: true }).items[1].name, '旧冒险装（已收纳）');
+});
+
+test('装备页展示真实基础伤害和交易报价，切换持有武器不显示购买缺口', () => {
+  const weapon = { name: '学徒短剑', icon: 4, speed: 1, crit: 0.1, atkBonus: 2 };
+  const nextWeapon = { name: '疾风双刃', price: 24, speed: 1.28, crit: 0.22, atkBonus: 3 };
+  const facts = { weapon, nextWeapon, swordDamage: 6, nextSwordDamage: 7, panelTab: 2 };
+  const short = inventory({ ...facts, items: { ...items, coin: 20 }, nextPurchase: { error: '缺 金币4', remainingCoins: null } });
+  assert.deepEqual(short.weaponBudget, { coin: 20, purchase: { error: '缺 金币4', remainingCoins: null } });
+  assert.equal(short.equips[0].desc, '基础伤害 6→7 · 攻速 ×1→×1.28 · 暴击 10→22%');
+  const exact = inventory({ ...facts, items: { ...items, coin: 24 }, nextPurchase: { error: '', remainingCoins: 0 } });
+  assert.deepEqual(exact.weaponBudget, { coin: 24, purchase: { error: '', remainingCoins: 0 } });
+  const reserve = inventory({ ...facts, items: { ...items, coin: 24 }, nextPurchase: { error: '需留 8 金币置办行头', remainingCoins: null } });
+  assert.equal(reserve.weaponBudget.purchase.error, '需留 8 金币置办行头');
+  const owned = inventory({ ...facts, items: { ...items, coin: 0 }, nextOwned: true });
+  assert.deepEqual(owned.weaponBudget, { coin: 0, purchase: null });
+  assert.match(owned.equips[0].name, /切换/);
 });
 
 test('技能行保留装备槽和伤害文案，锁定、满级或无点数时不可升级', () => {
