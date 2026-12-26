@@ -30,6 +30,8 @@ export interface HudSkillSlot {
 }
 
 export interface HudData {
+  navigation?: boolean;
+  combatAlpha?: number;
   portraitIndex?: number;
   hp: number;
   maxHp: number;
@@ -105,9 +107,10 @@ export function drawSkillBar(
     ctx.strokeStyle = ready ? s.color : '#777c99';
     ctx.lineWidth = ready ? 1.5 + Math.sin(time * 5 + i) * 0.5 : 1;
     ctx.strokeRect(sx + 0.5, y + 0.5, size - 1, size - 1);
-    ctx.globalAlpha = ready ? 1 : 0.64;
+    const opacity = ctx.globalAlpha;
+    ctx.globalAlpha *= ready ? 1 : 0.64;
     drawIcon(ctx, a.icons, s.icon, sx + 10, y + 2, compact ? 1 : 1.5);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = opacity;
     if (cooling) {
       const remaining = Math.min(1, s.cd / Math.max(0.01, s.cdMax));
       const height = Math.round((size - 2) * remaining);
@@ -209,6 +212,7 @@ function drawTouchHud(
   ctx.fillStyle = '#ffe89a';
   ctx.fillRect(42, 35, Math.round(108 * Math.max(0, Math.min(1, d.exp / d.expNext))), 3);
 
+  if (d.navigation) {
   // 右上：小地图 + 任务标题一行
   drawPanel(ctx, a.panel, 378, 6, 96, 112);
   drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
@@ -218,6 +222,7 @@ function drawTouchHud(
   if (d.sideGoal && !d.tideAlert) {
     drawInnerBox(ctx, 164, 9, 160, 20, 0.75);
     drawText(ctx, '渡口 · ' + d.sideGoal, 244, 13, 10, '#ffd494', 'center');
+  }
   }
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
@@ -241,7 +246,7 @@ function drawTouchHud(
   if (d.comboActive && d.comboStage !== undefined) {
     drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
   }
-  if (promptY === undefined && d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time, d.mp);
+  if (!d.navigation) drawText(ctx, d.clockLabel, 370, 12, 10, COLOR.gold);
 }
 
 export function drawHud(
@@ -256,6 +261,7 @@ export function drawHud(
     return;
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
+  if (d.navigation) {
   if (d.captured > 0 || d.tideAlert || d.ink > 0) {
     plaque(ctx, 6, 54, 166, 43);
     drawText(ctx, d.territoryLine, 13, 59, 9, COLOR.gold, 'left', 700, false);
@@ -274,6 +280,9 @@ export function drawHud(
     drawInnerBox(ctx, 188, 10, 148, 22, 0.75);
     drawText(ctx, '渡口 · ' + d.sideGoal, 262, 15, 10, '#ffd494', 'center');
   }
+  } else drawText(ctx, d.clockLabel, 460, 12, 10, COLOR.gold, 'right');
+  ctx.save();
+  ctx.globalAlpha = d.combatAlpha ?? 1;
   // v1.6：左下武器/连段 + 3 个主动技能槽
   if (d.weaponName) {
     const combo = d.comboActive && d.comboStage !== undefined ? ` · 连段 ${d.comboStage + 1}/3` : '';
@@ -282,6 +291,7 @@ export function drawHud(
   }
   if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time, d.mp);
 
+  ctx.restore();
   // 交互提示
   if (d.prompt) {
     const tw = textWidth(ctx, d.prompt, 11, 700);

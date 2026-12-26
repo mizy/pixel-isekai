@@ -4,7 +4,7 @@ import { ST } from '../../story';
 import { BOOTS_SPEED_BONUS } from './rules';
 
 export const movementPort = sessionPort(
-  ['flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -109,6 +109,19 @@ export function createMovement(
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
     if (session.worldClock.advance(dt)) session.onNewDay();
     session.tickPlayerTimers(dt);
+    const a = session.attention;
+    const p = session.player;
+    const target = session.inDungeon ? null : session.questTargetPos();
+    const goal = session.quest.stage + (target?.label ?? '');
+    const distance = target ? Math.hypot(p.x-target.x,p.y-target.y) : Infinity;
+    if (goal !== a.goal || distance < a.best - 24 || session.hintBarT >= 9.8) {
+      a.goal = goal;
+      a.best = distance;
+      a.idle = 0;
+    } else a.idle += dt;
+    const fighting = p.attackT > 0 || p.hurtT > 0 || p.castT > 0 || p.comboT > 0;
+    a.combat = Math.max(0, Math.min(1, a.combat + dt * (fighting ? 6 : -0.35)));
+
     session.updateStrongholdEconomy();
     session.updateTides(dt);
     // 先判定本帧是否开战。结算后逐条展示，合并同一据点相同的实际收益。
@@ -181,7 +194,6 @@ export function createMovement(
     }
 
     // 相机
-    const p = session.player;
     const targetCamX = session.debugCamPos
       ? session.debugCamPos.x
       : Math.max(0, Math.min(WORLD - W, p.x - W / 2));

@@ -240,7 +240,7 @@ export function createScenePainting(
       visibleText: hud.touch
         ? (hud.tideAlert ? [hud.tideLine, hud.strongholdLine] : [])
         : [hud.tideLine, hud.strongholdLine, hud.discoveryLine, hud.territoryLine],
-      toasts: session.toasts,
+      toasts: session.thought ? [] : session.toasts.slice(0, 1),
     });
     session.panelTransform();
     if (session.mode === 'dialogue' && session.dialogue) {

@@ -6,7 +6,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'cam', 'input', 'mode',
@@ -23,6 +23,8 @@ export function createPlayerPanels(
 ) {
   function buildHud(): HudData {
     return playerHud({
+      combatAlpha: session.attention.combat,
+      navigation: session.attention.idle > 12 || session.down('v'),
       portraitIndex: session.heroPortrait(),
       player: session.player,
       quest: session.questView(),

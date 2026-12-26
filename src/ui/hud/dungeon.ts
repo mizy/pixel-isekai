@@ -77,8 +77,7 @@ export function drawDungeonHud(
     }
     if (d.comboActive && d.comboStage !== undefined)
       drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
-    if (promptY === undefined && d.skillSlots)
-      drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time, d.mp);
+
     return;
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
