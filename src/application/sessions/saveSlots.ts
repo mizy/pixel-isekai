@@ -10,21 +10,27 @@ import {
   type PoiSave,
   type StrongholdId,
 } from '../../data';
-import { SAVE_VERSION, capturedCount, parseSaveJson, readSlot, writeSlot, type SaveData } from '../../saves';
+import { SAVE_VERSION, capturedCount, parseSaveJson, type SaveData } from '../../saves';
 import { PrologueScene } from '../../scenes';
 import type { PlayState } from './state';
 
 export function createSaveSlots(
   session: Pick<
     PlayState,
+    | 'slots'
     | 'player'
+    | 'motion'
+    | 'vitals'
     | 'inDungeon'
     | 'dungeonReturnPos'
     | 'playTime'
     | 'prologueSeen'
     | 'prologueMode'
     | 'day'
+    | 'worldClock'
     | 'hours'
+    | 'gear'
+    | 'progression'
     | 'skillPoints'
     | 'skills'
     | 'equipment'
@@ -33,9 +39,13 @@ export function createSaveSlots(
     | 'levels'
     | 'side'
     | 'skillSlots'
+    | 'inventory'
     | 'items'
+    | 'quests'
+    | 'story'
     | 'quest'
     | 'strongholds'
+    | 'nightTide'
     | 'tide'
     | 'nextTideAbs'
     | 'poiFound'
@@ -46,7 +56,7 @@ export function createSaveSlots(
     | 'saveFailed'
     | 'collectSave'
     | 'resetRun'
-    | 'maxHpAt'
+    | 'hasAdventurerOutfit'
     | 'world'
     | 'openSpawnPos'
     | 'markExplored'
@@ -58,13 +68,17 @@ export function createSaveSlots(
     | 'audio'
     | 'applySave'
     | 'prologue'
+    | 'focus'
     | 'endingSel'
     | 'fadeIn'
     | 'hintBarT'
     | 'addToast'
     | 'clockLabel'
     | 'capturedStrongholds'
-    | 'importInput'
+    | 'saveImport'
+    | 'slotSel'
+    | 'slotMode'
+    | 'slotConfirm'
     | 'importSaveText'
   >,
 ) {
@@ -104,7 +118,7 @@ export function createSaveSlots(
   function saveNow(): boolean {
     if (session.activeSlot === null || session.mode === 'title' || session.mode === 'slots') return false;
     try {
-      session.saveFailed = !writeSlot(session.activeSlot, session.collectSave(session.activeSlot));
+      session.saveFailed = !session.slots.writeSlot(session.activeSlot, session.collectSave(session.activeSlot));
     } catch {
       session.saveFailed = true;
     }
@@ -114,45 +128,38 @@ export function createSaveSlots(
   function applySave(data: SaveData): void {
     session.resetRun();
     session.activeSlot = data.slot;
-    session.equipment = { ...data.equipment };
-    session.ownedWeapons = [...data.ownedWeapons];
-    session.levels = { ...data.levels };
+    session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
+    session.progression.restore({
+      level: data.player.level,
+      exp: data.player.exp,
+      skills: data.skills,
+      skillPoints: data.skillPoints,
+      skillSlots: data.skillSlots,
+    });
     session.side = data.side;
-    session.skillSlots = [...data.skillSlots];
-    session.flags = { ...data.flags };
+    session.story.restore(data.flags);
     const p = session.player;
-    p.level = data.player.level;
-    p.exp = data.player.exp;
-    p.expNext = 30 + p.level * 18;
-    p.maxHp = session.maxHpAt(p.level);
-    p.maxMp = 30 + (p.level - 1) * 5;
-    p.hp = Math.max(1, Math.min(p.maxHp, data.player.hp));
-    p.mp = Math.max(0, Math.min(p.maxMp, data.player.mp));
-    p.dir = (['down', 'up', 'left', 'right'].includes(data.player.dir) ? data.player.dir : 'down') as Dir;
+    session.vitals.restore(p.level, session.hasAdventurerOutfit(), data.player.hp, data.player.mp);
+    if (!session.motion.face(data.player.dir as Dir)) session.motion.face('down');
     const px = Math.max(24, Math.min(WORLD - 24, data.player.x));
     const py = Math.max(24, Math.min(WORLD - 24, data.player.y));
     if (!session.world.circleBlocked(px, py, 5)) {
-      p.x = px;
-      p.y = py;
+      session.motion.relocate({ x: px, y: py });
     } else if (px >= 128 * TILE && px < 192 * TILE && py >= 128 * TILE && py < 191 * TILE) {
       const safe = session.openSpawnPos(Math.floor(px / TILE), Math.floor(py / TILE));
-      p.x = safe.x;
-      p.y = safe.y;
+      session.motion.relocate(safe);
     }
-    session.day = Math.max(1, data.day);
-    session.hours = data.hours;
+    session.worldClock.set(data.day,data.hours);
     session.playTime = data.playTime;
     session.prologueSeen = data.prologueSeen;
     session.prologueMode = data.prologueMode;
-    session.items = { ...data.items };
-    session.quest = { ...data.quest };
-    session.skills = { ...data.skills };
-    session.skillPoints = data.skillPoints;
+    session.inventory.restore(data.items);
+    session.quests.restore(data.quest);
     session.strongholds = JSON.parse(JSON.stringify(data.strongholds)) as Record<
       StrongholdId,
       StrongholdSave
     >;
-    session.tide = { ...data.tide };
+    session.nightTide.restore(data.tide);
     session.nextTideAbs = data.nextTideAbs;
     session.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
     session.exploredRows =
@@ -173,7 +180,7 @@ export function createSaveSlots(
   function loadSlot(slot: number): boolean {
     let data: SaveData | null = null;
     try {
-      data = readSlot(slot);
+      data = session.slots.readSlot(slot);
     } catch {
       data = null;
     }
@@ -197,7 +204,7 @@ export function createSaveSlots(
       session.audio.setMusic(false);
     } else if (data.flags.endingSeen && !data.flags.epilogue) {
       session.mode = 'ending';
-      session.endingSel = 0;
+      session.focus.select('ending', 0);
       session.audio.setMusic(true);
     } else {
       session.mode = 'play';
@@ -218,7 +225,7 @@ export function createSaveSlots(
     const data =
       session.activeSlot === slot && session.mode !== 'title' && session.mode !== 'slots'
         ? session.collectSave(slot)
-        : readSlot(slot);
+        : session.slots.readSlot(slot);
     if (!data) {
       session.slotMsg = `槽位 ${slot + 1} 为空，无法导出`;
       session.audio.play('menu');
@@ -244,49 +251,32 @@ export function createSaveSlots(
   }
 
   function triggerImport(slot: number): void {
-    try {
-      if (session.importInput) session.importInput.remove();
-      const input = document.createElement('input');
-      input.type = 'file';
-      input.accept = '.json,application/json';
-      input.style.display = 'none';
-      input.onchange = () => {
-        const file = input.files?.[0];
-        if (!file) {
-          input.remove();
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          session.importSaveText(String(reader.result ?? ''), slot);
-          input.remove();
-        };
-        reader.onerror = () => {
-          session.slotMsg = '导入失败：无法读取文件';
-          input.remove();
-        };
-        reader.readAsText(file);
-      };
-      document.body.appendChild(input);
-      session.importInput = input;
-      input.click();
-    } catch {
-      session.slotMsg = '导入失败：当前环境不支持文件选择，请使用导出的 JSON 文本';
-    }
+    const eligible = () => session.mode === 'slots' && session.slotMode === 'manage'
+      && session.slotSel === slot && !session.slotConfirm;
+    if (!eligible()) return;
+    session.saveImport.start((result) => {
+      if (!eligible()) return;
+      if (result.kind === 'text') session.importSaveText(result.text, slot);
+      else if (result.kind === 'readError') session.slotMsg = '导入失败：无法读取文件';
+      else if (result.kind === 'unavailable') {
+        session.slotMsg = '导入失败：当前环境不支持文件选择，请使用导出的 JSON 文本';
+      }
+    });
   }
 
   function importSaveText(text: string, slot: number): boolean {
+    session.saveImport.cancel();
     const res = parseSaveJson(text, slot);
     if (!res.ok) {
       session.slotMsg = res.error;
       session.audio.play('menu');
       return false;
     }
-    if (!writeSlot(slot, res.data)) {
+    if (!session.slots.writeSlot(slot, res.data)) {
       session.slotMsg = '导入失败：浏览器无法写入本地存档（localStorage 不可用）';
       return false;
     }
-    const saved = readSlot(slot) ?? res.data;
+    const saved = session.slots.readSlot(slot) ?? res.data;
     session.slotMsg = `导入成功：槽位 ${slot + 1} · 觉醒 Lv.${saved.player.level} · 据点 ${capturedCount(saved)}/4`;
     session.audio.play('trade');
     return true;

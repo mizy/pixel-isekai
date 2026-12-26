@@ -1,0 +1,241 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import { runnerImport } from 'vite';
+
+const load = async path => (await runnerImport(resolve('src', path + '.ts'), { configFile: false })).module;
+const combat = await load('combat/index');
+const { createMonsterRoster, spawnMonster } = await load('characters/index');
+const { createCpuArena } = await load('memory/index');
+const { createBattleControls } = await load('application/sessions/battleControls');
+const { createInjuryAndLoot } = await load('application/sessions/injuryAndLoot');
+const { createSkillPhases } = await load('application/sessions/skillPhases');
+const { createAttackResolution } = await load('application/sessions/attackResolution');
+const { createDungeonEncounter } = await load('application/sessions/dungeonEncounter');
+const noop = () => {};
+const origin = Object.freeze({ x: 0, y: 10 });
+
+test('lock respects facing, elite priority, retention, exact ranges and scene membership', () => {
+  const rules = { range: 60, cancel: 80, hold: 1.25, switchWeight: 8 };
+  const step = (list, current = null, remaining = 0) =>
+    combat.stepLock(origin, [1, 0], list, m => m, current, remaining, 0.25, rules);
+  const behind = { x: -16, centerY: 0 };
+  const front = { x: 25, centerY: 0 };
+  const elite = { x: 30, centerY: 0, elite: true };
+  assert.deepEqual(step([]), { target: null, remaining: 0, acquired: false });
+  assert.equal(step([behind, front]).target, front);
+  assert.equal(step([behind, front, elite]).target, elite);
+  assert.equal(step([behind, front, elite], behind).target, behind);
+  const edge = { x: 60, centerY: 0 };
+  assert.equal(step([edge]).target, edge);
+  edge.x = 80;
+  assert.deepEqual(step([edge, front], edge, 1), { target: edge, remaining: 0.75, acquired: false });
+  assert.equal(step([edge], edge, 0.25).target, null);
+  edge.x++;
+  assert.equal(step([edge, front], edge, 1).target, front);
+  assert.equal(step([behind], front, 1).target, behind);
+  front.dead = true;
+  assert.equal(step([front], front, 1).target, null);
+});
+
+test('controls turn toward a live lock and return to facing without replaying acquisition', () => {
+  const sounds = [];
+  const m = { x: 12, y: 8, dead: false };
+  const s = { player: { ...origin, dir: 'down' }, monsters: [m], lockT: 0, lockTarget: null,
+    audio: { play: sound => sounds.push(sound) } };
+  s.motion = { face(dir) { s.player.dir = dir; } };
+  Object.assign(s, createBattleControls(s));
+  assert.deepEqual(s.aimVec(), { x: 0, y: 1, hasTarget: false });
+  s.updateAutoLock(0);
+  s.updateAutoLock(0.01);
+  s.faceLock();
+  assert.equal(s.player.dir, 'right');
+  assert.deepEqual(s.aimVec(), { x: 1, y: 0, hasTarget: true });
+  assert.deepEqual(sounds, ['lock']);
+  s.monsters = [];
+  s.updateAutoLock(0);
+  assert.deepEqual(s.aimVec(), { x: 1, y: 0, hasTarget: false });
+  assert.equal(combat.lockDirection(origin, { x: 120, centerY: 0 }, 80), null);
+  assert.equal(combat.lockAim(combat.lockDirection(origin, { x: 0, centerY: 0 }, 80), [0, 1]).hasTarget, false);
+});
+
+test('sword and area casts each settle duplicate live candidates once, ignoring dead entries', () => {
+  const m = { x: 10, y: 8, dead: false };
+  const hits = [];
+  const s = {
+    player: { ...origin, level: 1, attackStage: 2 }, comboHits: 0, skillRank: () => 1,
+    activeMonsters: () => [m, m, { ...m, dead: true }], monsterCenterY: () => 0,
+    weaponDef: () => ({ reach: 1, crit: 0, knockback: 1, comboScale: [1, 1, 1] }),
+    aimVec: () => ({ x: 1, y: 0 }), rng: { combat: () => 0.079 }, swordDamage: () => 10,
+    spawnSlashArc: noop, burst: noop, addHitstop: noop, addShake: noop, addFloater: noop,
+    audio: { play: noop }, damageMonster: (...args) => hits.push(args),
+  };
+  createAttackResolution(s).applySwordHit();
+  createSkillPhases(s).executeCrescent();
+  assert.deepEqual(hits.map(([target, , source]) => [target, source]), [[m, 'sword'], [m, 'skill']]);
+  assert.equal(hits[0][3].crit, true);
+  assert.equal(hits[0][3].stun, 0.45);
+  assert.equal(s.comboHits, 1);
+});
+
+test('impact preserves immunity, tide knockback cap, stun and ward thresholds', () => {
+  const target = Object.freeze({ x: 3, y: 14, role: 'tide', stunT: 1 });
+  const tide = combat.monsterImpact(target, origin, 'skill', { kb: 20, stun: 0.5 }, false);
+  assert.equal(Math.hypot(tide.displacement.dx, tide.displacement.dy), 6);
+  assert.equal(tide.stunT, 1);
+  assert.equal(tide.defeat, null);
+  const boss = combat.monsterImpact({ ...target, role: 'boss', kind: 'goblin_king' },
+    origin, 'fire', { crit: true, stun: 1 }, true);
+  assert.deepEqual([boss.displacement, boss.stunT, boss.defeat], [null, null, 'boss']);
+  const hurt = level => combat.playerImpact({ ...origin, level }, 2, target, { lethal: false });
+  assert.equal(hurt(1).timers.invulnT, 1.45);
+  assert.equal(hurt(2).timers.invulnT, 1.75);
+  assert.equal(Math.hypot(hurt(2).displacement.dx, hurt(2).displacement.dy), 9);
+  assert.equal(combat.barrierImpact(1).invulnT, 1);
+});
+
+test('a lethal fire hit commits defeat and loot before one compatible event, rejecting retries', () => {
+  const roster = createMonsterRoster(createCpuArena(4096), 2);
+  let drops = 0;
+  const rng = { behavior: () => 0, effects: () => 0, loot: () => { drops++; return 0; } };
+  const m = roster.attach({ ...spawnMonster(rng, 'slime', 10, 8, 'normal'), hp: 5 });
+  const rewards = [];
+  const s = {
+    player: origin, entities: { damageMonster: roster.damage, defeatMonster: roster.defeat },
+    rng, audio: { play: noop }, addFloater: noop, spawnSlashArc: noop, burst: noop,
+    activeCollision: () => ({ moveWithCollision: noop }), gainExp: n => rewards.push(n),
+    grantReward: noop, pickups: [], story: { recordKill: () => false }, quests: { defeat: noop },
+  };
+  Object.assign(s, createInjuryAndLoot(s));
+  const owner = combat.createCombat({
+    identify: () => 7, tick: () => 4, damage: (target, amount) => s.damageMonster(target, amount, 'fire'),
+  });
+  const events = [];
+  const record = event => events.push([event.targetId, event.damage, m.dead, rewards.length, drops]);
+  owner.events.onHit(record);
+  owner.events.onFireHit(record);
+  const fire = shot => owner.resolveFire(shot, m, origin, 5);
+  const shot = {};
+  assert.equal(fire(shot), true);
+  assert.ok(drops > 0);
+  const initial = drops;
+  assert.equal(fire(shot), false);
+  assert.equal(fire({}), false);
+  s.killMonster(m);
+  assert.deepEqual(events, [[7, 5, true, 1, initial]]);
+  assert.deepEqual(rewards, [m.exp]);
+  assert.equal(drops, initial);
+  owner.destroy();
+  roster.releaseAll();
+});
+
+function encounter(overrides = {}) {
+  const calls = [];
+  const boss = { x: 100, y: 100, hp: 100, maxHp: 100, bossPhase: 1, speed: 44,
+    bossActive: true, attackCd: 0, animT: 0, dmg: 16, ...overrides };
+  const s = {
+    dungeon: { monsters: [boss], data: { rooms: [{}, {}, { x: 0 }], width: 500, height: 500,
+      bossSpawn: { x: 100, y: 100 }, moveWithCollision: noop } },
+    player: { x: 170, y: 100 }, audio: { play: noop }, addFloater: noop, burst: noop,
+    damagePlayer: amount => calls.push(amount), projectiles: [], entities: { projectile: shot => shot },
+    rng: { behavior: () => { calls.push('behavior'); return 0.5; },
+      combat: () => { calls.push('combat'); return 0; } },
+    createMonster: (kind, x, y, role) => ({ kind, x, y, role }),
+  };
+  Object.assign(s, createDungeonEncounter(s));
+  return { s, boss, calls };
+}
+
+test('boss activation is strict, phases are inclusive and a shift interrupts windup once', () => {
+  const { s, boss, calls } = encounter({ bossActive: false, hp: 66, bossMove: 'slam', bossTelegraph: 0.1 });
+  const update = busy => s.updateBoss(boss, 0.1, busy);
+  s.player.x = 16;
+  update(false);
+  s.player.x = 440;
+  update(false);
+  s.player.x = 120;
+  update(true);
+  assert.equal(boss.bossActive, false);
+  update(false);
+  assert.deepEqual([boss.bossPhase, boss.bossActT, boss.bossMove, boss.bossTelegraph], [2, 0.9, null, 0]);
+  assert.equal(s.dungeon.monsters.length, 3);
+  boss.hp = 33.01;
+  update(true);
+  assert.equal(boss.bossPhase, 2);
+  boss.hp = 33;
+  update(true);
+  update(true);
+  assert.equal(boss.bossPhase, 3);
+  assert.equal(s.dungeon.monsters.length, 4);
+  assert.deepEqual(calls, ['behavior', 'behavior', 16, 'behavior']);
+  assert.equal(combat.nextBossPhase(1, 0.2), 2);
+  assert.equal(combat.nextBossPhase(1, 0.66001), 1);
+});
+
+test('move priority, reach and random thresholds retain strict edges', () => {
+  const { boss } = encounter();
+  const act = (phase, distance, roll) => combat.bossAction({ ...boss, bossPhase: phase },
+    { x: boss.x + distance, y: boss.y }, 1, roll);
+  assert.equal(act(3, 53, 0).move.bossMove, 'slam');
+  assert.equal(act(3, 54, 0).move.bossMove, 'volley');
+  assert.equal(act(3, 64, 0.45).move.bossMove, 'charge');
+  assert.equal(act(3, 64, 0.72).dx, 56);
+  assert.equal(act(1, 91, 0.54).move.bossActT, 1.3);
+  assert.equal(act(1, 92, 0).kind, 'walk');
+  assert.equal(act(1, 30, null).attack.damage, 16);
+  assert.equal(combat.bossMoveEffect('slam', 2, origin, { x: 48, y: 10 }).damage, null);
+  assert.equal(combat.bossMoveEffect('slam', 3, origin, { x: 48, y: 10 }).damage, 18);
+  assert.equal(combat.bossMoveEffect('summon', 3, origin, origin), null);
+});
+
+test('charge locks direction once, hits once while busy and advances through the last frame', () => {
+  const { s, boss, calls } = encounter({ bossPhase: 3 });
+  s.updateBoss(boss, 0.1, false);
+  assert.equal(boss.bossMove, 'charge');
+  s.updateBoss(boss, 0.45, true);
+  assert.equal(boss.bossChargeT, 0.42);
+  for (let i = 0; i < 5; i++) s.updateBoss(boss, 0.1, true);
+  assert.equal(boss.x, 195);
+  assert.equal(boss.bossActT, 0.7);
+  assert.deepEqual(calls, ['behavior', 14]);
+});
+
+test('telegraph expiry fires one volley, no repeated or postmortem shots', () => {
+  const { s, boss, calls } = encounter({ bossPhase: 2, bossMove: 'volley', bossTelegraph: 0.5 });
+  s.updateBoss(boss, 0.25, true);
+  assert.equal(calls.length, 0);
+  s.updateBoss(boss, 0.25, true);
+  s.execBossMove(boss);
+  boss.dead = true;
+  boss.bossMove = 'volley';
+  s.execBossMove(boss);
+  assert.deepEqual(calls, Array(8).fill('combat'));
+  assert.equal(s.projectiles.length, 8);
+  assert.deepEqual(s.projectiles[0], {
+    x: 116, y: 84, vx: 98, vy: 0, life: 2.2, trail: 0, owner: 'enemy', kind: 'orb', dmg: 8,
+  });
+});
+
+test('rewrite uses foot distance for stun and chest distance for enemy projectiles', () => {
+  const point = x => ({ x, y: 10 });
+  assert.equal(combat.rewriteImpact(origin, point(74), false, 1, 2.6), null);
+  assert.deepEqual(combat.rewriteImpact(origin, point(73), false, 1, 2.6), { interrupt: false, stun: 2.6 });
+  assert.equal(combat.rewriteImpact(origin, point(120), true, 1, 2.6), null);
+  assert.deepEqual(combat.rewriteImpact(origin, point(119), true, 1, 2.6), { interrupt: true, stun: 1.1 });
+  assert.equal(combat.rewriteClears(origin, { x: 0, y: -89 }, true), true);
+  assert.equal(combat.rewriteClears(origin, { x: 90, y: 0 }, true), false);
+  assert.equal(combat.rewriteClears(origin, origin, false), false);
+});
+
+test('dungeon melee cooldown advances during busy frames and requires aggro and vulnerability', () => {
+  const enemy = Object.freeze({ ...origin, attackCd: 0.25, speed: 40, dmg: 8, aggroR: 60 });
+  const turn = (x, dt, invulnT = 0, busy = false) =>
+    combat.dungeonTurn(enemy, { x, y: 10, invulnT }, dt, busy);
+  assert.deepEqual(turn(17, 0.25, 0, true), { kind: 'idle', attackCd: 0 });
+  assert.equal(turn(17, 0.25, 1.5).kind, 'idle');
+  assert.equal(turn(60, 0.25).kind, 'idle');
+  assert.equal(turn(18, 0.25).dx, 10);
+  assert.equal(turn(17, 0.24).attack, null);
+  assert.deepEqual(turn(17, 0.25).attack, { duration: 0.4, damage: 8 });
+  assert.equal(turn(17, 0.25).attackCd, 1.15);
+});

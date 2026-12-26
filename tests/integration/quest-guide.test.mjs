@@ -1,0 +1,125 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from './load.mjs';
+
+const { mainQuestTarget, mainQuestView, mainQuestGuide } = await load('quests');
+const { ST } = await load('story');
+const { PLACES, TILE, STRONGHOLD_BY_ID, strongholdAnchorPos } = await load('data');
+
+const anchor = Object.freeze({ x: 70, y: 40, label: '墨锚' });
+const npcs = ['mira', 'geln', 'lily', 'luna', 'aila'].map((id, i) => ({ id, x: i, y: 10 }));
+function query(stage, overrides = {}) {
+  const facts = Object.freeze({
+    stage,
+    player: { x: 0, y: 0 },
+    npcs,
+    monsters: [],
+    captured: [],
+    nearestAnchor: () => anchor,
+    hasSword: false,
+    hasOutfit: false,
+    hasFireball: false,
+    activeTide: null,
+    tidesDefended: 0,
+    strongholdsLost: 1,
+    coin: 11,
+    ink: 5,
+    kills: 2,
+    ...overrides,
+  });
+  return {
+    target: mainQuestTarget(facts),
+    view: mainQuestView({ ...facts, capturedCount: facts.captured.length }),
+  };
+}
+
+test('公会与艾拉按身份定位，缺少目标时不借用其他 NPC', () => {
+  for (const stage of [ST.WAKE, ST.REPORT]) {
+    assert.deepEqual(query(stage).target, { x: 0, y: 10, label: '米拉' });
+    assert.equal(query(stage, { npcs: npcs.slice(1) }).target, null);
+  }
+  assert.deepEqual(query(ST.AILA).target, { x: 4, y: 10, label: '艾拉' });
+});
+
+test('装备目标与清单按相同优先级消去，齐备后回公会', () => {
+  const start = query(ST.GEAR);
+  assert.equal(start.target.label, '铁匠·格伦');
+  assert.deepEqual(start.view.lines, ['短剑→格伦（12 金）\n旧装→莉莉（8 金）', '火球→露娜（免费）']);
+  assert.equal(start.view.progress, '主线 1 / 9 · 金币 11');
+  assert.equal(query(ST.GEAR, { hasSword: true }).target.label, '杂货商·莉莉');
+  const equipped = { hasSword: true, hasOutfit: true };
+  const magic = query(ST.GEAR, equipped);
+  assert.equal(magic.target.label, '学徒·露娜');
+  assert.deepEqual(magic.view.lines, ['火球→露娜（免费）', '']);
+  const done = query(ST.GEAR, { ...equipped, hasFireball: true });
+  assert.equal(done.target.label, '米拉');
+  assert.deepEqual(done.view.lines, ['行头齐了，回公会找米拉。']);
+});
+
+test('清剿跳过死亡与夜潮目标，找不到普通魔物时指向池岸', () => {
+  const excluded = [{ x: 1, y: 0, dead: true }, { x: 2, y: 0, role: 'tide', dead: false }];
+  const monsters = [...excluded, { x: 8, y: 0, dead: false }, { x: 3, y: 4, dead: false }];
+  const clear = query(ST.CLEAR, { monsters });
+  assert.deepEqual(clear.target, { x: 3, y: 4, label: '魔物' });
+  assert.equal(clear.view.progress, '魔物 2/3 · 主线 3 / 9');
+  assert.deepEqual(query(ST.CLEAR, { monsters: excluded }).target, {
+    x: PLACES.pondShore.tx * TILE, y: PLACES.pondShore.tz * TILE, label: '月影池塘',
+  });
+});
+
+const captured = Object.freeze([{ id: 'camp', lastTideAbs: 8 }, { id: 'pond', lastTideAbs: 2 }]);
+const watch = (id) => ({ ...strongholdAnchorPos(STRONGHOLD_BY_ID[id]), label: '守夜' });
+
+test('落墨与守夜在无据点时查询墨锚，夜潮进行中优先受袭点', () => {
+  const ink = query(ST.ANCHORS);
+  assert.deepEqual(ink.target, anchor);
+  assert.match(ink.view.lines[0], /墨 5\/8/);
+  assert.equal(query(ST.WATCH, { nearestAnchor: () => null }).target, null);
+  assert.deepEqual(query(ST.WATCH, { captured }).target, watch('pond'));
+  const active = query(ST.WATCH, { captured, activeTide: 'camp' });
+  assert.deepEqual(active.target, watch('camp'));
+  assert.equal(active.view.lines[0], `去${STRONGHOLD_BY_ID.camp.name}\n清完擦除团，守住墨锚。`);
+  assert.equal(active.view.progress, '据点 2/4 · 守夜 0/1 · 7 / 9');
+});
+
+test('地牢先补足据点，再按历史夜潮选点，满足两个条件才指向入口中心', () => {
+  const lost = query(ST.DUNGEON, { captured: captured.slice(1), tidesDefended: 1 });
+  assert.deepEqual(lost.target, anchor);
+  assert.match(lost.view.lines[0], /重新落墨/);
+  const pending = query(ST.DUNGEON, { captured, activeTide: 'camp' });
+  assert.deepEqual(pending.target, watch('pond'));
+  assert.match(pending.view.lines[0], /还差一次守夜/);
+  const door = { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8 };
+  assert.deepEqual(query(ST.DUNGEON_DOOR).target, { ...door, label: '地牢入口' });
+  const ready = query(ST.DUNGEON, { captured, tidesDefended: 1 });
+  assert.deepEqual(ready.target, { ...door, label: '地牢深处' });
+  assert.match(ready.view.lines[1], /封印已解/);
+});
+
+test('终章选择最近裂隙，后日谈只显示统计', () => {
+  for (const place of [PLACES.edgeNorth, PLACES.edgeWest]) {
+    const player = { x: place.tx * TILE, y: place.tz * TILE };
+    assert.deepEqual(query(ST.FINALE, { player }).target, { ...player, label: '世界边缘' });
+  }
+  const end = query(ST.EPILOGUE, { captured, tidesDefended: 3 });
+  assert.equal(end.target, null);
+  assert.equal(end.view.progress, '已占 2/4 · 守夜成功 3 · 失守 1');
+});
+
+test('箭头按世界距离隐藏，屏幕坐标包含边界，竖屏仅为醒来和回报避让标记', () => {
+  const view = { viewX: 10, viewY: 20, viewW: 400, viewH: 800, portrait: true };
+  const player = { x: 4, y: 200 };
+  const target = { x: 30, y: 200, label: '米拉' };
+  assert.equal(mainQuestGuide(ST.GEAR, player, null, view), null);
+  assert.equal(mainQuestGuide(ST.GEAR, { ...player, x: 5 }, target, view), null);
+  assert.deepEqual(mainQuestGuide(ST.GEAR, player, target, view), {
+    sx: 20, sy: 180, angle: 0, distTiles: 2, onScreen: true,
+  });
+  for (const stage of [ST.WAKE, ST.REPORT]) {
+    assert.equal(mainQuestGuide(stage, player, target, view), null);
+    assert.equal(mainQuestGuide(stage, player, { ...target, y: 199 }, view).onScreen, false);
+    const landscape = { ...view, portrait: false };
+    assert.equal(mainQuestGuide(stage, player, target, landscape).onScreen, true);
+    assert.equal(mainQuestGuide(stage, player, { ...target, x: 291 }, landscape).onScreen, false);
+  }
+});

@@ -1,4 +1,11 @@
-import { drawActor } from '../../animation';
+import {
+  createCastFrames,
+  drawActor,
+  frameAttachment,
+  sampleActorRig,
+  sampleHeroAttack,
+  sampleHeroCast,
+} from '../../animation';
 import { CAST_CELL, drawMonsterSprite } from '../../assets';
 import { POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
@@ -43,6 +50,8 @@ export function createActorPainting(
     | 'pickups'
   >,
 ) {
+  const castFrame = createCastFrames();
+
   function renderDepthEntities(
     ctx: CanvasRenderingContext2D,
     camX: number,
@@ -93,7 +102,8 @@ export function createActorPainting(
       list.push({
         y: m.y,
         draw: () => {
-          if (!overlay || m.kind === 'eraser' || m.kind === 'goblin_king')
+          // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
+          if (!overlay)
             drawMonsterSprite(ctx, session.assets.sprites, m, {
               width: session.viewW,
               height: session.viewH,
@@ -169,8 +179,13 @@ export function createActorPainting(
         }
         // 星辉护体：青色护盾环
         if (session.player.starlightT > 0 && session.player.starlightCharges > 0) {
-          const sx = Math.round(session.player.x - camX);
-          const sy = Math.round(session.player.y - camY - 14);
+          const sheets = session.assets.actors;
+          const rig = sheets && sampleActorRig(
+            sheets, session.heroCell(), heroPose(), session.player, WORLD_ACTOR_SCALE,
+          );
+          const center = rig ? frameAttachment(rig.body) : { x: session.player.x, y: session.player.y - 14 };
+          const sx = Math.round(center.x - camX);
+          const sy = Math.round(center.y - camY);
           const pulse = 0.55 + 0.35 * Math.sin(session.time * 8);
           ctx.strokeStyle = `rgba(155,230,255,${pulse.toFixed(2)})`;
           ctx.lineWidth = 2;
@@ -320,25 +335,13 @@ export function createActorPainting(
     const p = session.player;
     const jump = session.jump ? 1 - session.jump.t / session.jump.total : undefined;
     const windup = session.pendingSkill;
-    const cast = windup
-      ? 0.7 * (1 - windup.t / Math.max(0.001, windup.windup))
-      : p.castT > 0
-        ? 1 - 0.3 * Math.min(1, p.castT / 0.26)
-        : 0;
-    let attack = 0;
-    if (p.attackT > 0) {
-      // 蓄力段反向引剑，命中时穿过中线，随后减速收势。不同武器按真实判定时间采样。
-      const elapsed = p.attackElapsed;
-      const contact = p.attackHitAt;
-      if (elapsed < contact) attack = -Math.sin((Math.PI * elapsed) / contact);
-      else attack = Math.sin(Math.PI * Math.sqrt(Math.min(1, (elapsed - contact) / (p.attackDur - contact))));
-    }
+    const cast = sampleHeroCast(p.castT, windup?.t, windup?.windup);
+    const { attack, strike } = p.attackT > 0
+      ? sampleHeroAttack(p.attackElapsed, p.attackHitAt, p.attackDur)
+      : { attack: 0, strike: undefined };
     return {
-      strike:
-        p.attackT > 0
-          ? (p.attackElapsed - p.attackHitAt) /
-            Math.max(0.001, p.attackElapsed < p.attackHitAt ? p.attackHitAt : p.attackDur - p.attackHitAt)
-          : undefined,
+      strike,
+      castFrame,
       dir: session.dash ? dirFromVec(session.dash.vx, session.dash.vy) : p.dir,
       time: session.time,
       phase: p.phase,

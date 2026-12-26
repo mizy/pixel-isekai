@@ -96,3 +96,19 @@ test('fire damage is scalar data, function properties and references remain priv
   assert.deepEqual(scan(combat(shadow)),[]);
   assert.ok(scan(combat(shadow+'function mutate(){const cursor=hero.hp;cursor.x++}')).some(x=>x.startsWith('FOREIGN_WRITE ')));
 });
+
+test('parameters retain ownership within their declaration, including captured closures', () => {
+  const defs = "import type {Hero} from '../characters'; type Local={hp:number}; function read(h:Hero){return h.hp}";
+  assert.deepEqual(scan(combat(defs+' function heal(h:Local){h.hp++}')),[]);
+  for (const bad of ['function damage(h:Hero){h.hp--}', 'function capture(h:Hero){return ()=>{h.hp--}}']) {
+    assert.ok(scan(combat(defs+bad)).some(x=>x.startsWith('FOREIGN_WRITE ')));
+  }
+});
+
+test('only the web platform accesses browser storage, consumers use injected capabilities', () => {
+  assert.deepEqual(scan({'src/platform/index.ts':'export function storage(){return window.localStorage}'}),[]);
+  assert.deepEqual(scan({'src/saves/index.ts':'export function read(store: Storage){return store.getItem("k")}'}),[]);
+  for (const expr of ['localStorage', 'window.sessionStorage', 'globalThis["localStorage"]']) {
+    assert.ok(scan({'src/audio/index.ts':'export const read = () => '+expr}).some(x=>x.startsWith('PLATFORM ')));
+  }
+});

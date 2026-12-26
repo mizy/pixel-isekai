@@ -1,24 +1,22 @@
-import type { Assets, EnvAssets } from '../../assets';
 import type { Building, Interactable, Lamp, Stall, WorldProp } from '../../data';
 import { PLACES } from '../../data';
 import { NS, T, hash2, tileToWorld } from './tiles';
 
-export function landscape(context: {
-  tileset: HTMLImageElement;
-  env: EnvAssets | null;
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>;
-}) {
-  const { art } = context;
+// Version, dimensions and bridge presence precede two contiguous byte planes.
+// This buffer is exclusively owned by a single region, never by a live arena.
+const version = 1;
+const cells = NS * NS;
+const headerBytes = 4 * Uint32Array.BYTES_PER_ELEMENT;
 
-  const { decor, lanes, guild, paving } = art ?? {};
-  const ground = new Uint8Array(NS * NS).fill(T.GRASS);
-  const solid = new Uint8Array(NS * NS);
-  const lamps: Lamp[] = [];
-  const buildings: Building[] = [];
-  const stalls: Stall[] = [];
-  const props: WorldProp[] = [];
-  const objectInteractables: Interactable[] = [];
+export function validLandscape(buffer: ArrayBuffer) {
+  if (buffer.byteLength !== headerBytes + cells * 2) return false;
+  const [revision, width, height, bridge] = new Uint32Array(buffer, 0, 4);
+  return revision === version && width === NS && height === NS && bridge <= 1;
+}
 
+function grid(buffer: ArrayBuffer) {
+  const ground = new Uint8Array(buffer, headerBytes, cells);
+  const solid = new Uint8Array(buffer, headerBytes + cells, cells);
   const setG = (tx: number, tz: number, v: number): void => {
     if (tx < 0 || tz < 0 || tx >= NS || tz >= NS) return;
     ground[tz * NS + tx] = v;
@@ -42,20 +40,15 @@ export function landscape(context: {
         if (x >= 0 && z >= 0 && x < NS && z < NS) solid[z * NS + x] = 0;
       }
   };
-  const addLamp = (
-    x: number,
-    y: number,
-    kind: Lamp['kind'] = 'lamp',
-    color: [number, number, number] = [255, 205, 122],
-    r = 34,
-    intensity = 1,
-  ): void => {
-    lamps.push({ x, y, r, color, intensity, kind });
-  };
-  const addObj = (id: string, tx: number, tz: number, r: number, label: string): void => {
-    objectInteractables.push({ id, kind: 'object', x: tileToWorld(tx), y: tileToWorld(tz), r, label });
-  };
+  return { ground, solid, setG, getG, fillG, markSolid, clearSolid };
+}
 
+export function generateLandscape(): ArrayBuffer {
+  const buffer = new ArrayBuffer(headerBytes + cells * 2);
+  const header = new Uint32Array(buffer, 0, 4);
+  header.set([version, NS, NS, 0]);
+  const { ground, setG, getG, fillG, markSolid, clearSolid } = grid(buffer);
+  ground.fill(T.GRASS);
   // ---------- 1. 世界边缘：未加载的像素格子（最外 4 格） ----------
   for (let z = 0; z < NS; z++) {
     for (let x = 0; x < NS; x++) {
@@ -172,10 +165,7 @@ export function landscape(context: {
         }
       }
     }
-    if (hasBridge) {
-      addLamp(tileToWorld(152), tileToWorld(305), 'lamp');
-      addLamp(tileToWorld(166), tileToWorld(305), 'lamp');
-    }
+    header[3] = Number(hasBridge);
   }
 
   // 旧官道在镇里转成三条街，西侧水庭和东市间留出贯通的石路。
@@ -307,12 +297,36 @@ export function landscape(context: {
       clearSolid(x, z);
     }
   }
+  return buffer;
+}
+
+export function landscape(buffer = generateLandscape()) {
+  const { ground, solid, setG, getG, markSolid, clearSolid } = grid(buffer);
+  const lamps: Lamp[] = [];
+  const buildings: Building[] = [];
+  const stalls: Stall[] = [];
+  const props: WorldProp[] = [];
+  const objectInteractables: Interactable[] = [];
+
+  const addLamp = (
+    x: number,
+    y: number,
+    kind: Lamp['kind'] = 'lamp',
+    color: [number, number, number] = [255, 205, 122],
+    r = 34,
+    intensity = 1,
+  ): void => {
+    lamps.push({ x, y, r, color, intensity, kind });
+  };
+  const addObj = (id: string, tx: number, tz: number, r: number, label: string): void => {
+    objectInteractables.push({ id, kind: 'object', x: tileToWorld(tx), y: tileToWorld(tz), r, label });
+  };
+
+  if (new Uint32Array(buffer, 0, 4)[3]) {
+    addLamp(tileToWorld(152), tileToWorld(305), 'lamp');
+    addLamp(tileToWorld(166), tileToWorld(305), 'lamp');
+  }
   return {
-    ...context,
-    decor,
-    lanes,
-    guild,
-    paving,
     ground,
     solid,
     lamps,

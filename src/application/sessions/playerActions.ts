@@ -1,0 +1,70 @@
+import { COLOR } from '../../data';
+import { COMBO_BASE, COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
+import type { PlayState } from './state';
+
+export function createPlayerActions(
+  session: Pick<
+    PlayState,
+    | 'player'
+    | 'motion'
+    | 'vitals'
+    | 'cooldowns'
+    | 'weaponDef'
+    | 'faceLock'
+    | 'audio'
+    | 'equipment'
+    | 'skills'
+    | 'inventory'
+    | 'items'
+    | 'addToast'
+    | 'addFloater'
+    | 'burst'
+  >,
+) {
+  /** 开始 3 段连击的当前段（第 3 段收招更重：长前摇/大范围/击退/踉跄） */
+  function startSwing(): void {
+    const p = session.player;
+    const def = session.weaponDef();
+    if (!def) return;
+    const stage = Math.max(0, Math.min(2, p.comboNext));
+    const base = COMBO_BASE[stage]!;
+    const duration = base.dur / def.speed;
+    const window = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
+    if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, window)) return;
+    session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
+    session.faceLock();
+    session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
+  }
+
+  function swordDamage(): number {
+    const def = session.weaponDef();
+    if (!session.equipment.sword || !def) return 0;
+    return (
+      SWORD_BASE_DMG + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
+    );
+  }
+
+  function fireballDamage(): number {
+    return 7 + Math.floor((session.player.level - 1) / 2) + session.skills.fire * 2;
+  }
+
+  function drinkPotion(): void {
+    const p = session.player;
+    if (session.items.potion <= 0) {
+      session.addToast('行囊里没有回复药水了', COLOR.textDim);
+      return;
+    }
+    if (p.hp >= p.maxHp) {
+      session.addToast('生命已满，不需要喝药', COLOR.textDim);
+      return;
+    }
+    if (!session.inventory.spend({ potion: 1 })) return;
+    session.vitals.heal(40);
+    session.addFloater(p.x, p.y - 34, '+40', COLOR.green);
+    session.addToast('饮下回复药水：生命 +40', COLOR.green);
+    session.burst(p.x, p.y - 14, '#ff9aa6', 8);
+    session.audio.play('potion');
+  }
+
+  return { startSwing, swordDamage, fireballDamage, drinkPotion };
+}

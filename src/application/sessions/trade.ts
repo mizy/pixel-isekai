@@ -1,0 +1,179 @@
+import { replaceField, type Change } from '../settlements/settle';
+import { RECIPES, planCraft } from '../../crafting';
+import { MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
+import { quoteAction, type Action, type Economy } from '../../economy';
+import { getQuestView } from '../../quests';
+import { ST } from '../../story';
+import * as UI from '../../ui';
+import { panelInput } from './menuInput';
+import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
+import type { PlayState } from './state';
+
+export function createTrade(
+  session: Pick<
+    PlayState,
+    | 'quest'
+    | 'equipment'
+    | 'hasAdventurerOutfit'
+    | 'items'
+    | 'ownedWeapons'
+    | 'levels'
+    | 'side'
+    | 'tide'
+    | 'strongholds'
+    | 'audio'
+    | 'inventory'
+    | 'gear'
+    | 'saveNow'
+  >,
+  commit: (changes: readonly Change[]) => boolean,
+) {
+  function economy(anchorId?: StrongholdId): Economy {
+    const reserve =
+      session.quest.stage === ST.GEAR
+        ? (session.equipment.sword ? 0 : SWORD_PRICE) + (session.hasAdventurerOutfit() ? 0 : OUTFIT_PRICE)
+        : 0;
+    return {
+      items: { ...session.items },
+      ownedWeapons: [...session.ownedWeapons],
+      levels: { ...session.levels },
+      reserve,
+      stage: session.quest.stage,
+      side: session.side,
+      pondUnderAttack: session.tide.active && session.tide.strongholdId === 'pond',
+      anchor: anchorId ? { ...session.strongholds[anchorId] } : undefined,
+    };
+  }
+
+  function transact(action: Action, anchorId?: StrongholdId): string {
+    const { next, error, result } = quoteAction(economy(anchorId), action);
+    if (!next) {
+      session.audio.play('menu');
+      return error;
+    }
+    const changes: Change[] = [
+      session.inventory.prepare(next.items),
+      session.gear.prepare({ ownedWeapons: next.ownedWeapons, levels: next.levels, equip: next.equip }),
+      replaceField(session, 'side', next.side),
+    ];
+    if (anchorId && next.stability !== undefined)
+      changes.push(replaceField(session.strongholds[anchorId], 'stability', next.stability));
+    if (!commit(changes)) return '交易状态已变化，请重试';
+    session.audio.play('trade');
+    session.saveNow();
+    return result;
+  }
+
+  return { economy, transact };
+}
+
+export function createShopMenu(
+  session: Pick<
+    PlayState,
+    | 'input'
+    | 'pressed'
+    | 'shopNpc'
+    | 'shopMsg'
+    | 'mode'
+    | 'motion'
+    | 'audio'
+    | 'transact'
+  >,
+) {
+  function openShop(npcId: string): void {
+    session.shopNpc = npcId;
+    session.shopMsg = '';
+    session.mode = 'shop';
+    session.motion.stop();
+    session.audio.play('dialog');
+  }
+
+  function updateShop(): void {
+    if (session.mode !== 'shop') return;
+    const item = UI.shopIntent(panelInput(session));
+    if (item === 'close') {
+      session.shopNpc = '';
+      session.shopMsg = '';
+      session.mode = 'play';
+      session.audio.play('menu');
+    } else if (item) {
+      session.shopMsg = session.transact(item === 'potion' ? { kind: 'potion' } : { kind: 'sell', item });
+    }
+  }
+
+  return { openShop, updateShop };
+}
+
+export function createForgeMenu(
+  session: Pick<
+    PlayState,
+    | 'input'
+    | 'pressed'
+    | 'focus'
+    | 'forgeSel'
+    | 'side'
+    | 'forgeMsg'
+    | 'mode'
+    | 'audio'
+    | 'quest'
+    | 'strongholds'
+    | 'economy'
+    | 'levels'
+    | 'items'
+    | 'weaponDef'
+    | 'transact'
+  >,
+) {
+  function openForge(): void {
+    session.focus.select('forge', session.side === 'forge' ? 5 : 0);
+    session.forgeMsg = '';
+    session.mode = 'forge';
+    session.audio.play('menu');
+  }
+
+  function sideGoal(): string {
+    return getQuestView(session.side, session.quest.stage, session.strongholds.pond.captured);
+  }
+
+  function forgeView(): UI.ForgeView {
+    const { tip, action, quote: q } = planCraft(session.economy(), session.forgeSel);
+    let preview: UI.ForgeFacts['preview'];
+    if ('id' in action) {
+      const levels = { ...session.levels };
+      if (action.kind === 'upgrade' && levels[action.id] < MAX_REFINE) levels[action.id]++;
+      preview = { next: resolveWeaponStats(action.id, levels) };
+    } else if (action.kind === 'story') {
+      preview = { goal: sideGoal() };
+    } else preview = { potions: session.items.potion };
+    return UI.forgePreview({
+      labels: RECIPES.map((r) => r.label),
+      sel: session.forgeSel,
+      cost: q.cost,
+      items: session.items,
+      weapon: session.weaponDef(),
+      preview,
+      tip,
+      error: q.error,
+      msg: session.forgeMsg,
+      touch: session.input.touchMode,
+    });
+  }
+
+  function updateForge(): void {
+    if (session.mode !== 'forge') return;
+    const intent = UI.forgeIntent(session.forgeSel, RECIPES.length, panelInput(session));
+    if (intent === 'close') {
+      session.focus.select('forge', 0);
+      session.forgeMsg = '';
+      session.mode = 'play';
+      session.audio.play('menu');
+    } else if (typeof intent === 'number') {
+      session.focus.select('forge', intent);
+      session.forgeMsg = '';
+    } else if (intent === 'confirm') {
+      session.forgeMsg = session.transact(RECIPES[session.forgeSel]!.action);
+    }
+  }
+
+  return { openForge, sideGoal, forgeView, updateForge };
+}

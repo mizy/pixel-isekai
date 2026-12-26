@@ -1,6 +1,8 @@
 import type { StrongholdSave } from '../data';
 import {
   MAX_REFINE,
+  SHOP,
+  RECIPE_COSTS,
   REPAIR_COST,
   STABILITY_MAX,
   WEAPON_BY_ID,
@@ -11,17 +13,12 @@ import {
 import { validInventory, type Inventory } from '../inventory';
 import { advanceQuest, type Branch, type QuestState } from '../quests';
 
-export const POTION_PRICE = 10;
-export const SELL_PRICES = { gel: 4, ear: 6, herb: 5 } as const;
+export const POTION_PRICE = SHOP.potion;
+export const SELL_PRICES = SHOP.sell;
 export type Material = keyof typeof SELL_PRICES;
 type Resource = Material | 'coin';
-export const RESOURCE = Object.freeze({ gel: '凝胶', ear: '哥布林耳', herb: '月光草', coin: '金币' });
-export const SOURCE = Object.freeze({
-  gel: '农田史莱姆',
-  ear: '遗迹哥布林',
-  herb: '镇西南药草园',
-  coin: '行商卖素材',
-});
+export const RESOURCE = SHOP.names;
+export const SOURCE = SHOP.sources;
 export type Cost = Partial<Record<Resource, number>>;
 export type Action =
   | { kind: 'sell'; item: Material }
@@ -41,10 +38,7 @@ export interface Economy {
   anchor?: Readonly<StrongholdSave>;
 }
 
-const forgeCosts: Record<ForgeWeapon, Cost> = Object.freeze({
-  iron_sword: { ear: 3, gel: 2, coin: 2 },
-  gale_dualblade: { herb: 2, gel: 2, coin: 4 },
-});
+const { forge: forgeCosts, upgrade } = RECIPE_COSTS;
 
 // 预览与提交都以当前快照调用。只有成功结果才带可应用的完整变更。
 export function quoteAction(s: Economy, a: Action) {
@@ -69,13 +63,13 @@ export function quoteAction(s: Economy, a: Action) {
       break;
     case 'brew':
     case 'potion':
-      cost = a.kind === 'brew' ? { gel: 1, herb: 1 } : { coin: POTION_PRICE };
+      cost = a.kind === 'brew' ? { ...RECIPE_COSTS.brew } : { coin: POTION_PRICE };
       items.potion++;
       result = `${a.kind === 'brew' ? '炼制' : '买入'} 回复药水 ×1`;
       break;
     case 'repair': {
       const st = s.anchor;
-      cost = a.material ? { gel: 1, ear: 1 } : { coin: REPAIR_COST };
+      cost = a.material ? { ...SHOP.repair } : { coin: REPAIR_COST };
       if (!st?.captured) error = '请先落墨';
       else if (st.stability >= STABILITY_MAX[st.anchorLevel as 1 | 2]) error = '稳定度已满';
       else stability = st.stability + 1;
@@ -95,7 +89,11 @@ export function quoteAction(s: Economy, a: Action) {
         const lv = levels[a.id];
         if (!has) error = '先取得这把武器';
         else if (lv >= MAX_REFINE) error = '已强化至满级';
-        cost = { [a.id === 'iron_sword' ? 'ear' : 'herb']: lv + 1, gel: 2, coin: 8 + lv * 8 };
+        cost = {
+          [upgrade.material[a.id]]: lv + 1,
+          gel: upgrade.gel,
+          coin: upgrade.coinPerLevel + lv * upgrade.coinPerLevel,
+        };
         levels[a.id]++;
         result = `${def.name} +${lv + 1} · 已装备`;
       } else {
@@ -112,7 +110,7 @@ export function quoteAction(s: Economy, a: Action) {
       side = advanceQuest(s.side, a.branch, s.stage);
       if (s.side !== 'forge' || (side !== 'light' && side !== 'stone')) error = '需要格伦的名钉';
       else if (s.pondUnderAttack) error = '池岸夜潮尚未结束';
-      cost = a.branch === 'light' ? { gel: 2, herb: 1 } : { gel: 1, ear: 2 };
+      cost = { ...RECIPE_COSTS.story[a.branch === 'light' ? 'light' : 'stone'] };
       result = `制成${a.branch === 'light' ? '引路灯' : '刻名碑'} · 去池岸守夜`;
       break;
     default:

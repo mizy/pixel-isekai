@@ -1,0 +1,24 @@
+import { facing } from '../appearance/facing';
+import { walkingSpeed, type WalkingModifiers } from '../attributes/speed';
+
+export type Position = Readonly<{ x: number; y: number }>;
+export type Blocked = (x: number, y: number, radius: number) => boolean;
+
+export function offset(from: Position, to: Position) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  return { dx, dy, distance: Math.hypot(dx, dy) };
+}
+
+export function playerStep(mx: number, my: number, mod: WalkingModifiers, dt: number) {
+  const length = Math.hypot(mx, my);
+  if (!length) return null;
+  const speed = walkingSpeed(mod, Math.min(1, length));
+  const x = mx / length;
+  const y = my / length;
+  return { vx: x * speed * dt, vy: y * speed * dt, radius: 5, dir: facing(x, y) } as const;
+}
+
+export function playerStride(distance: number, animT: number) {
+  return { moving: distance > 0.001, animT: animT + distance / 26 } as const;
+}

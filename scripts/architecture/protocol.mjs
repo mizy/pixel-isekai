@@ -90,7 +90,8 @@ export function checkProtocol(sf, own, external, report) {
   function walk(n) {
     // Track lexical scope. A loop variable or a new callback parameter can
     // shadow a name bound to foreign state in another function.
-    if (ts.isBlock(n) || ts.isForStatement(n) || ts.isArrowFunction(n) || ts.isFunctionExpression(n)) {
+    if (ts.isFunctionDeclaration(n) && exported(n) && emitter.test(n.name?.text)) report('EMITTER', n);
+    if (ts.isBlock(n) || ts.isForStatement(n) || ts.isFunctionDeclaration(n) || ts.isArrowFunction(n) || ts.isFunctionExpression(n)) {
       const previous = new Set(foreign);
       for (const param of n.parameters ?? [])
         if (ts.isIdentifier(param.name)) foreign.delete(param.name.text);
@@ -152,7 +153,6 @@ export function checkProtocol(sf, own, external, report) {
     }
     if (ts.isExportSpecifier(n) && (emitter.test(n.name.text) || emitter.test(n.propertyName?.text)))
       report('EMITTER', n);
-    if (ts.isFunctionDeclaration(n) && exported(n) && emitter.test(n.name?.text)) report('EMITTER', n);
     if (ts.isObjectLiteralExpression(n)) {
       for (const p of n.properties) {
         if (

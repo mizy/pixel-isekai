@@ -18,4 +18,34 @@
 
 ## 运行时调用
 
-createParticleCloud 使用 CPU 页的八个 Float32 列，按原顺序压实，容量满时淘汰最早的视觉粒子。createSparkKernel 接受设备和绑定，只编码计算命令，实例和原点缓冲由 graphics 持有。
+`createParticleCloud(arena, capacity)` 保留 CPU 页的八个 Float32 列，优先级和轨迹编号由池内独立列记录。压实和淘汰保留其余粒子的绘制顺序。旧调用只用 `spawn(p)` 时仍按容量淘汰最早粒子。createSparkKernel 接受设备和绑定，只编码计算命令，实例和原点缓冲由 graphics 持有。
+
+## CPU 发射预算
+
+每局复用一个池。应用在弹道更新和发射入口调用 `cloud.setDetail(lowDetail)`，由池执行总量和每步限额。普通 `spawn(p)` 归为装饰火星。`advance(dt)` 重置每步计数。满载时优先淘汰远景、装饰火星、普通尾迹，命中和预警可替换同级最早粒子。降档立即按同一顺序缩减存量。
+
+- `spawnBurst` 保留近景每簇前四个反馈点，其余为装饰。应用用玩家中心和半视口宽高估算远景。怪物复活、压制等沿用四参 `burst`。每点仍取四次表现随机数，包括被丢弃的点。
+- `spawnSwingSparks` 处理挥空火星，`spawnRewriteRing` 保留改写环。火球本体、七段轮廓和战斗预警绘制独立于池限额。
+- `cloud.sampleTrail(shot, segment, random, terminal)` 按弹体身份弱引用累计路程，命中步仅传到首次接触点。火球沿路径等距补点，能量球沿用原节拍。仅在原 trailTick 消耗三次随机数。结束时删除采样状态，尾迹按原寿命淡出。`cancelTrail(shot)` 立即移除对应尾迹。`clear()` 清场可复用，`dispose()` 永久停止该池的绘制和发射。
+
+实战和反例见 [发射预算测试](../../../tests/integration/emission-budget.test.mjs)。
+
+## 弹道表现
+
+`paintProjectiles(ctx, shots, time, camX, camY, overlay)` 读取位置、速度和阵营，绘制光晕及七段拖尾，不推进弹道或持有会话。普通画布绘制双方弹体。WebGPU 叠加层跳过已由精灵层提交的火球本体，保留能量球。第七个可选参数 worldLighting 默认为 false，仅当本帧握手成功且处于叠加层时跳过火球光晕。两层都通过 data 的 projectileKind 读取类型，仅在缺少类型时根据阵营推断。调用结束恢复调用方绘制状态。新增视口可复用同一只读列表并传入不同镜头。测试见 `tests/integration/flight-visual.test.mjs`。
+
+## 环境灯光与萤火虫
+
+`src/effects/environment/` 以只读快照 `NightEnvironmentView` 为协议（时间、小时、夜间系数、镜头、视口、低画质开关、装饰是否就绪、终章标记、玩家与传送门坐标、灯列表），调用方不传会话对象，绘制函数不写回任何字段，也不持有状态。`paintNightAmbient(ctx, view)` 绘制晨昏暖色渐变、夜色压暗与喷泉环境光；`paintNightGlow(ctx, view)` 在加色合成下绘制场景灯（视口剔除、魔法/火把基础亮度、终章预兆加成）、玩家魔法微光与传送门旋涡；`paintNightFireflies(ctx, view)` 在夜间系数高于 0.12 时按终章标记绘制 34/44 只萤火虫。三者都在结束时恢复调用方绘制状态，均不改变数值或视觉参数。会话的 `renderNight` 只组装快照并安排顺序：环境光 → `lighter` → 会话自己的 `anchorLights(ctx, camX, camY)` 调用 → 场景灯光 → `NEXT CANVAS` 预告（保留在 application）→ 萤火虫 → 恢复 `source-over`。测试见 `tests/integration/night.test.mjs`。
+
+### WebGPU 萤火虫
+
+`fireflyCount(view)` 统一两条路径的夜色阈值与终章数量。`createFireflyKernel(device, bindings)` 复用 compute 的内核工厂，绑定 0 是 48 字节的视口、时间、夜色、变换、数量及对齐填充，绑定 1 是每实例 32 字节的矩形与颜色。按逻辑像素取整后再应用镜头变换。每帧解析计算轨迹，无需缓存会话、粒子历史或回读。
+
+应用在原萤火虫绘制位置尝试当帧命令，成功时省去 Canvas 矩形。低画质、非单位全局透明度、旋转或斜切、无 GPU 命令和提交失败均保留原绘制。同步 HUD 回调在 finally 中解除命令。Node 对照使用真实 Canvas 绘制记录、上传字节与 float32 参考计算，未执行设备着色器。
+
+## 预设与计算源码
+
+`paintProjectiles` 从 data 的 PROJECTILE_TRAIL 读取光晕和拖尾参数。命中火花的 WGSL 位于 `magic/shaders/sparks.ts`，从 IMPACT_SPARKS 生成。每次命中 64 个实例，需匹配绘制端的实例布局。combat 负责原点上传和命令编码。
+
+夜间 WGSL 位于 `weather/shaders/fireflies.ts`，与 Canvas 共用 FIREFLIES 的轨迹、脉冲和颜色。夜色判断、终章数量、内核绑定和 Canvas 路径仍归 environment。调用方继续使用 `createFireflyKernel(device, bindings)`，设备失败仍交由调用方回退。验证见 `tests/integration/presentation-data.test.mjs` 和 `tests/integration/gpu-night.test.mjs`。

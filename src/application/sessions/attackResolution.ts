@@ -1,4 +1,15 @@
-import { createProjectileSweep } from '../../combat';
+import { spawnSwingSparks } from '../../effects';
+import {
+  type createProjectileForecast,
+  barrierImpact,
+  createProjectileSweep,
+  distinctTargets,
+  liveTarget,
+  protectionFlags,
+  selectSwordTargets,
+  swingImpact,
+  swingStage,
+} from '../../combat';
 import type { Projectile } from '../../data';
 import { COMBO_BASE } from './rules';
 import type { PlayState } from './state';
@@ -7,12 +18,15 @@ export function createAttackResolution(
   session: Pick<
     PlayState,
     | 'entities'
+    | 'simTick'
     | 'activeMonsters'
     | 'activeCollision'
     | 'player'
+    | 'motion'
     | 'projectiles'
     | 'monsterCenterY'
     | 'particles'
+    | 'lowDetail'
     | 'rng'
     | 'addFloater'
     | 'burst'
@@ -35,70 +49,44 @@ export function createAttackResolution(
     | 'projectileIds'
     | 'nextProjectileId'
   >,
+  forecast?: ReturnType<typeof createProjectileForecast>,
 ) {
   const sweep = createProjectileSweep(monsterId);
   const indexed = new Map<number, PlayState['monsters'][number]>();
   function updateProjectiles(dt: number): void {
-    if (!session.projectiles.length) return;
+    session.particles?.setDetail(session.lowDetail);
+    const batch = session.projectiles;
+    if (!batch.length) return;
     const remain: Projectile[] = [];
     const monsters = session.activeMonsters();
+    const generation = forecast ? session.combatEvents.sceneGeneration() : 0;
+    forecast?.begin(session.simTick, generation, batch, monsters, monsterId);
     indexed.clear();
     sweep.index(monsters);
     for (const m of monsters) if (!m.dead) indexed.set(monsterId(m), m);
     const valid = (id: number) => indexed.get(id)?.dead === false;
     const solid = session.activeCollision().isSolidAt;
     const p = session.player;
-    for (const pr of session.projectiles) {
-      pr.life -= dt;
+    for (const pr of batch) {
       // 玩家火球轻微追踪自动锁定目标（避免朝向差一点打空）
-      if (pr.owner === 'player' && pr.target && !pr.target.dead) {
-        const ty = session.monsterCenterY(pr.target);
-        const dx = pr.target.x - pr.x;
-        const dy = ty - pr.y;
-        const d = Math.hypot(dx, dy) || 1;
-        const sp = Math.hypot(pr.vx, pr.vy) || 1;
-        const blend = Math.min(1, dt * 7);
-        pr.vx += ((dx / d) * sp - pr.vx) * blend;
-        pr.vy += ((dy / d) * sp - pr.vy) * blend;
-        const nsp = Math.hypot(pr.vx, pr.vy) || 1;
-        pr.vx = (pr.vx / nsp) * sp;
-        pr.vy = (pr.vy / nsp) * sp;
+      const tracked = pr.owner === 'player' ? liveTarget(pr.target) : null;
+      const steerToward = tracked ? { x: tracked.x, y: session.monsterCenterY(tracked) } : null;
+      // 位置、速度、寿命与轨迹间隔由 combat 弹道登记表推进；过期引用不产生副作用。
+      const step = session.entities.advanceProjectile(pr, dt, steerToward);
+      if (!step) {
+        session.particles?.cancelTrail(pr);
+        continue;
       }
-      const start = { x: pr.x, y: pr.y };
-      pr.x += pr.vx * dt;
-      pr.y += pr.vy * dt;
-      pr.trail -= dt;
-      if (pr.trail <= 0) {
-        pr.trail = 0.03;
-        session.particles.spawn({
-          x: pr.x + (session.rng.effects() - 0.5) * 4,
-          y: pr.y + (session.rng.effects() - 0.5) * 4,
-          vx: -pr.vx * 0.06,
-          vy: -pr.vy * 0.06 - 4,
-          life: 0.28,
-          maxLife: 0.28,
-          color:
-            pr.owner === 'enemy'
-              ? session.rng.effects() < 0.5
-                ? '#ff5fd2'
-                : '#b58cff'
-              : session.rng.effects() < 0.5
-                ? '#ffb066'
-                : '#7fe7ff',
-          size: 2,
-          gravity: 0,
-        });
-      }
-      const hit = sweep.trace(start, pr, pr.owner === 'enemy' ? p : null, valid, solid);
-      if (hit) {
-        pr.x = hit.x;
-        pr.y = hit.y;
-      }
+      const candidate = pr.owner === 'player' ? forecast?.first(pr, step.from, step.to, valid) : undefined;
+      const hit = sweep.trace(step.from, step.to, pr.owner === 'enemy' ? p : null, valid, solid, candidate);
+      session.particles?.sampleTrail(
+        pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
+      );
+      if (hit && !session.entities.contactProjectile(pr, hit.x, hit.y)) continue;
       if (hit?.kind === 'actor') {
         if (pr.owner === 'enemy') {
-          if (p.barrierT > 0) {
-            p.barrierT = 0;
-            p.invulnT = Math.max(p.invulnT, 0.7);
+          if (protectionFlags(p).barrier) {
+            session.motion.receiveHit(barrierImpact(p.invulnT));
             session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff');
             session.burst(pr.x, pr.y, '#c9b8ff', 10);
             session.audio.play('explode');
@@ -118,13 +106,21 @@ export function createAttackResolution(
             );
         }
       }
-      if (hit || pr.life <= 0) {
+      if (hit || step.exhausted) {
         session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : '#ffb066', 10);
         session.audio.play('explode');
+        // 首领或玩家死亡会同步替换弹道列表，登记表要到步末才回收。
+        if (session.projectiles !== batch) {
+          for (const shot of batch) session.particles?.cancelTrail(shot);
+          forecast?.end(session.simTick, generation, []);
+          indexed.clear();
+          return;
+        }
         continue;
       }
       remain.push(pr);
     }
+    forecast?.end(session.simTick, generation, remain);
     session.projectiles = remain;
   }
 
@@ -133,7 +129,7 @@ export function createAttackResolution(
     const p = session.player;
     const def = session.weaponDef();
     if (!def) return;
-    const stageIdx = Math.max(0, Math.min(2, p.attackStage));
+    const stageIdx = swingStage(p.attackStage);
     const base = COMBO_BASE[stageIdx]!;
     const aim = session.aimVec();
     const fx = aim.x;
@@ -150,31 +146,23 @@ export function createAttackResolution(
       'arc',
       stageIdx === 1,
     );
-    const baseDmg = session.swordDamage();
-    const critChance = def.crit + (stageIdx === 2 ? 0.08 : 0);
-    const isCrit = session.rng.combat() < critChance;
-    let dmg = Math.max(1, Math.round(baseDmg * base.dmg * def.comboScale[stageIdx]!));
-    if (isCrit) dmg = Math.round(dmg * 1.5);
-    const range = (stageIdx === 2 ? 44 : 36) * base.reach * def.reach;
+    const { damage, range, options } = swingImpact(
+      stageIdx,
+      base,
+      def,
+      session.swordDamage(),
+      session.rng.combat(),
+    );
+    const strike = { x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot };
+    const targets = selectSwordTargets(strike, distinctTargets(session.activeMonsters()), (m) => ({
+      x: m.x,
+      centerY: session.monsterCenterY(m),
+      boss: m.kind === 'goblin_king',
+      dead: m.dead,
+    }));
     let hits = 0;
-    for (const m of session.activeMonsters()) {
-      if (m.dead) continue;
-      const dx = m.x - p.x;
-      const dy = session.monsterCenterY(m) - (p.y - 10);
-      const dist = Math.hypot(dx, dy);
-      const dot = dist > 0 ? (dx * fx + dy * fy) / dist : 1;
-      const isBoss = m.kind === 'goblin_king';
-      const reach = range + (isBoss ? 14 : 0);
-      if (dist < reach && (dot > base.dot || dist < (isBoss ? 26 : 18))) {
-        session.damageMonster(m, dmg, 'sword', {
-          crit: isCrit,
-          kb: base.kb * def.knockback,
-          stun: stageIdx === 2 ? 0.45 : 0,
-          heavy: base.heavy,
-          color: def.accent,
-        });
-        hits++;
-      }
+    for (const m of targets) {
+      if (session.damageMonster(m, damage, 'sword', { ...options, color: def.accent }) !== null) hits++;
     }
     const cx = p.x + fx * (range * 0.55);
     const cy = p.y - 10 + fy * (range * 0.5);
@@ -182,22 +170,10 @@ export function createAttackResolution(
       session.comboHits++;
       session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger);
       session.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09);
-      session.burst(cx, cy, isCrit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7);
+      session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7);
       if (stageIdx === 2) session.burst(cx, cy, '#ffffff', 6);
     } else {
-      for (let i = 0; i < 3; i++) {
-        session.particles.spawn({
-          x: cx + (session.rng.effects() - 0.5) * 10,
-          y: cy + (session.rng.effects() - 0.5) * 10,
-          vx: fx * 26 + (session.rng.effects() - 0.5) * 24,
-          vy: fy * 26 + (session.rng.effects() - 0.5) * 24,
-          life: 0.18,
-          maxLife: 0.18,
-          color: def.color,
-          size: 2,
-          gravity: 0,
-        });
-      }
+      spawnSwingSparks(session.particles, () => session.rng.effects(), cx, cy, fx, fy, def.color, session.lowDetail);
     }
   }
 
@@ -220,7 +196,7 @@ export function createAttackResolution(
         owner: 'player',
         kind: 'fireball',
         dmg: session.fireballDamage(),
-        target: session.lockTarget && !session.lockTarget.dead ? session.lockTarget : undefined,
+        target: liveTarget(session.lockTarget) ?? undefined,
         crit,
       }),
     );
@@ -245,5 +221,12 @@ export function createAttackResolution(
     }
     return id;
   }
-  return { updateProjectiles, applySwordHit, castFireball, monsterId, projectileId };
+  return {
+    collisionView: sweep.collisionView,
+    updateProjectiles,
+    applySwordHit,
+    castFireball,
+    monsterId,
+    projectileId,
+  };
 }

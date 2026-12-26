@@ -21,3 +21,15 @@
 - `createScheduler().dispatch({ deadline, cpu, commit, release })` 返回单次 resolve 与 cancel 能力。异步结果只入队。advance 在截止模拟步按登记顺序采纳，超时、溢出或设备失效时用相同输入补算。release 清理任务租期，GPU 资源回收另受队列完成信号保护。
 - `createWorkerPool(spawn, concurrency, queueLimit)` 由宿主提供 Worker 构造能力。run 仅复制输入视图的字节范围再转移，避免分离整页 Arena。等待队列满则拒绝。AbortSignal 可移除排队任务或废弃在途结果，运行中取消不抢占正在计算的线程。dispose 终止线程并拒绝剩余任务。
 - `createComputeKernel(device, code, label, width, bindings)` 接收已共享的设备与连续编号绑定。WGSL 使用入口 main、工作组覆盖常量 width，内核自行做索引上界检查。encode 写入调用方的命令编码器，提交与释放由调用者协调。实战中火球命中使用 Pixi 所持设备，计算通道写入的实例缓冲直接作为绘制通道的顶点输入。Chrome 验证另覆盖候选掩码与 CPU 连续碰撞对照。
+
+火花与萤火虫均使用 `createComputeKernel(device, code, label, 64, bindings)`。调用方按实例数量调用 `encode(encoder, count)`，同一编码器随后直接读取计算输出进行实例绘制。参数写入、提交和完成后释放由 graphics 的共享粒子通道负责。两者均无模拟步回传结果，场景退出只需失效绘制命令，无需等待任务票据或回读。
+
+`createDeadlineResult(cpu)` 封装只允许一次采纳的候选结果。调用 `resolve(value, overflow)` 接收首个候选，设备丢失时 `invalidate()`，期限到达后 `take()` 取得有效值或执行 CPU 规则，退出时 `cancel()`。取消后不能再触发计算。调度器仍决定步号、提交和租期释放。buffers 在异步创建管线前固定偏移和长度，拒绝已映射、未对齐或越界的切片。调用方保留缓冲所有权直到 GPU 完成使用。
+
+实际命中原点使用 `createSparseUpload(binding, queue)`。每个原点写完整的 16 字节行并标记脏区间。提交计算时合并相邻范围，失败不确认，后续只上传发生变化的范围。未初始化行不进入 shader 的实例计数。
+
+## 单批异步回读
+
+- `createComputeConnection(device => createResource(device))` 管理宿主借出的共享设备。连接后首次 `ensure()` 才创建资源，`current()` 只查询。重复连接同一设备保留资源，切换、断开或设备丢失会清理旧实例。旧设备的迟到通知无效。`dispose()` 永久关闭连接，不销毁宿主设备。
+- 弹道筛选通过 `createReadbackBatch(device, [16 * shots, 16 * actors], bytes, createCandidateKernel)` 登记布局。内核工厂按顺序接收输入绑定和一个输出绑定，复用已有 WGSL 与管线。其他内核可改变输入个数与尺寸。compute 通过 memory 的 GPU Arena 租用独立页，批次只提供 `run(paths, circles, masks)` 与 `dispose()`。输入为定长 Float32Array，输出为 Uint32Array。调用方在成功完成前不得采纳输出。
+- 每批只允许一次在途执行。队列和映射按各自信号完成，成功映射在复制后或取消时解除。任一失败也等另一方结束，才允许回收。关闭后跳过尚未执行的复制，拒绝新提交。combat 按模拟步、场景和几何范围采纳结果，忙碌或失败时继续 CPU 查询。单批模式复用绑定并限制内存占用，代价是上一批未完成时跳过预测。

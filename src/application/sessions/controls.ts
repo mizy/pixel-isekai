@@ -1,5 +1,6 @@
+import { skillCooldownDuration } from '../../combat';
 import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, type ActiveSkillId } from '../../data';
-import type { TouchButtonId, TouchHudState, TouchSkillState } from '../../input';
+import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillState } from '../../input';
 import type { PlayState } from './state';
 
 export function createControls(
@@ -41,91 +42,19 @@ export function createControls(
     | 'saveNow'
   >,
 ) {
-  /** 触屏按键 → 当前界面下对应的逻辑按键（v1.6：3 个技能键跟随当前技能槽 K/L/U） */
   function touchKeys(id: TouchButtonId): string[] {
-    const skillKey = (i: 0 | 1 | 2): string => SKILL_SLOT_KEYS[i];
-    if (session.mode === 'prologue') {
-      return id === 'attack' || id === 'skill1' || id === 'skill2' || id === 'skill3' || id === 'interact'
-        ? ['e']
-        : [];
-    }
-    if (session.mode === 'slots') {
-      if (id === 'attack') return ['enter'];
-      if (id === 'interact' || id === 'pause' || id === 'bag') return ['escape'];
-      return [];
-    }
-    if (session.mode === 'ending') {
-      if (id === 'attack' || id === 'interact') return ['enter'];
-      if (id === 'pause' || id === 'bag') return ['escape'];
-      return [];
-    }
-    if (session.mode === 'play' || session.mode === 'dead') {
-      switch (id) {
-        case 'attack':
-          return ['j'];
-        case 'skill1':
-          return [skillKey(0)];
-        case 'skill2':
-          return [skillKey(1)];
-        case 'skill3':
-          return [skillKey(2)];
-        case 'interact':
-          return ['e', 'enter'];
-        case 'potion':
-          return ['h'];
-        case 'bag':
-          return ['b'];
-        case 'pause':
-          return ['escape'];
-      }
-    }
-    switch (id) {
-      case 'attack':
-        if (session.mode === 'shop') return ['1'];
-        if (session.mode === 'panel') return session.panelTab === 0 ? ['r'] : ['enter'];
-        if (session.mode === 'anchor') return ['1'];
-        return ['enter'];
-      case 'skill1':
-        if (session.mode === 'shop') return ['2'];
-        if (session.mode === 'panel') return ['q'];
-        if (session.mode === 'anchor') return ['2'];
-        return ['enter'];
-      case 'skill2':
-        if (session.mode === 'shop') return ['3'];
-        if (session.mode === 'panel') return ['e'];
-        if (session.mode === 'anchor') return ['4'];
-        return [];
-      case 'skill3':
-        if (session.mode === 'shop') return ['4'];
-        if (session.mode === 'panel') return ['1'];
-        return [];
-      case 'interact':
-        if (session.mode === 'shop' || session.mode === 'anchor') return ['escape'];
-        if (session.mode === 'panel') return ['e'];
-        return ['e', 'enter'];
-      case 'potion':
-        if (session.mode === 'shop') return ['3'];
-        if (session.mode === 'anchor') return ['3'];
-        return [];
-      case 'bag':
-        if (session.mode === 'panel') return ['b'];
-        return ['escape'];
-      case 'pause':
-        return ['escape'];
-    }
-    return [];
+    const mode = session.mode;
+    const binding =
+      mode === 'title' || mode === 'dialogue' || mode === 'pause' || mode === 'help' || mode === 'forge'
+        ? 'menu'
+        : mode;
+    return touchActions(id, binding, session.panelTab, SKILL_SLOT_KEYS);
   }
 
   /** 主动技能冷却总时长（随技能等级缩短） */
   function skillCooldown(id: ActiveSkillId): number {
-    const def = ACTIVE_SKILL_BY_ID[id];
-    const rank = session.skillRank(id);
     if (id === 'rewrite') return session.rewriteCdDur();
-    if (id === 'jump_slash') return Math.max(2.4, def.cooldown - rank * 0.5);
-    if (id === 'starlight') return Math.max(7, def.cooldown - rank * 1);
-    if (id === 'gust') return Math.max(1.8, def.cooldown - rank * 0.4);
-    if (id === 'crescent') return Math.max(3.2, def.cooldown - rank * 0.5);
-    return def.cooldown;
+    return skillCooldownDuration(id, session.skillRank(id));
   }
 
   function skillCdOf(id: ActiveSkillId): number {

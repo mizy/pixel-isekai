@@ -1,27 +1,21 @@
-import { createComputeKernel } from '../../compute';
+import { createComputeKernel, createSparseUpload } from '../../compute';
+import { shader } from '../magic/shaders/sparks';
 
-// 64 sparks per impact. Positions are analytic, so a suspended tab never needs
-// to replay missed frames. Only spawn origins and the camera cross the bus.
-const shader = `
-struct View { camera:vec2f, size:vec2f, time:f32, count:u32, pad:vec2f }
-@group(0) @binding(0) var<uniform> view:View;
-@group(0) @binding(1) var<storage, read> origins:array<vec4f>;
-@group(0) @binding(2) var<storage, read_write> particles:array<vec4f>;
-override width:u32;
-@compute @workgroup_size(width)
-fn main(@builtin(global_invocation_id) gid:vec3u) {
-  let i=gid.x;
-  if(i>=view.count){return;}
-  let origin=origins[i/64u];
-  let t=view.time-origin.z;
-  let seed=f32(i%64u);
-  let a=seed*2.399963+origin.w;
-  let speed=20.+fract(seed*0.618)*75.;
-  let pos=origin.xy+vec2f(cos(a),sin(a))*speed*t+vec2f(0.,60.*t*t);
-  let fade=clamp(1.-t*(2.+fract(seed*0.17)),0.,1.);
-  let ndc=((pos-view.camera)/view.size*2.-1.)*vec2f(1.,-1.);
-  particles[i]=vec4f(ndc,fade/view.size*2.);
-}`;
-export function createSparkKernel(device: GPUDevice, bindings: readonly GPUBufferBinding[]) {
-  return createComputeKernel(device, shader, 'Fire impact simulation', 64, bindings);
+export async function createSparkKernel(device: GPUDevice, bindings: readonly GPUBufferBinding[]) {
+  const kernel = await createComputeKernel(device, shader, 'Fire impact simulation', 64, bindings);
+  const origins = createSparseUpload(bindings[1], device.queue);
+  const row = new Float32Array(4);
+  return Object.freeze({
+    stageOrigin(slot: number, x: number, y: number, time: number) {
+      row[0] = x;
+      row[1] = y;
+      row[2] = time;
+      row[3] = slot;
+      origins.stageInput(slot * row.byteLength, row);
+    },
+    encode(encoder: GPUCommandEncoder, count: number) {
+      origins.flush();
+      kernel.encode(encoder, count);
+    },
+  });
 }

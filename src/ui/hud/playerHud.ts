@@ -1,0 +1,134 @@
+import {
+  ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
+  STRONGHOLDS, STRONGHOLD_BY_ID, WORLD, type ActiveSkillId, type StrongholdId,
+} from '../../data';
+import { playerMarkers, type MapFacts } from '../map/playerMarkers';
+import type { HudData } from './status';
+
+export type PlayerHudFacts = MapFacts & Readonly<{
+  player: Readonly<Pick<HudData, 'hp' | 'maxHp' | 'mp' | 'maxMp' | 'level' | 'exp' | 'expNext'> & {
+    x: number;
+    y: number;
+    attackT: number;
+    attackStage: number;
+    comboT: number;
+    comboNext: number;
+    skillCd: Readonly<Partial<Record<ActiveSkillId, number>>>;
+  }>;
+  quest: Readonly<{ title: string; lines: readonly string[]; progress: string }>;
+  playing: boolean;
+  touch: boolean;
+  hintBarT: number;
+  bannerT: number;
+  currentPrompt: () => HudData['prompt'];
+  buildGuide: () => HudData['guide'];
+  sideGoal: () => string;
+  captured: readonly StrongholdId[];
+  nextTideAbs: number;
+  now: number;
+  timeLeft: number;
+  waveLeft: number;
+  clockLabel: string;
+  regionName: string;
+  herb: number;
+  ink: number;
+  minimap: HudData['minimap'];
+  tidesDefended: number;
+  exploredRows: readonly number[];
+  found: number;
+  seen: number;
+  regionTotal: number;
+  skillSlots: readonly ActiveSkillId[];
+  skillCooldown: (id: ActiveSkillId) => number;
+  activeSkillUnlocked: (id: ActiveSkillId) => boolean;
+  weaponName?: string;
+  lockTarget: Readonly<{ dead: boolean; name: string }> | null;
+}>;
+
+export function playerHud(facts: PlayerHudFacts): HudData {
+  const { player: p, quest: q } = facts;
+  const { markers, defending } = playerMarkers(facts);
+  const prompt = facts.playing && !defending ? facts.currentPrompt() : null;
+  const caps = facts.captured;
+  const nextIn = Math.max(0, (facts.nextTideAbs - facts.now) * 14);
+  const nh = Math.floor((((facts.nextTideAbs % 24) + 24) % 24) + 0.0001);
+  const nextLabel = `${String(nh).padStart(2, '0')}:00`;
+  let tideLine = `下一夜潮 ${nextLabel} · ${Math.ceil(nextIn)}秒`;
+  let tideAlert = false;
+  let strongholdLine = '暂无据点 · 落墨定稿可定住一方';
+  if (facts.attack) {
+    const def = STRONGHOLD_BY_ID[facts.attack];
+    const st = facts.strongholds[facts.attack]!;
+    const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
+    tideAlert = true;
+    tideLine = `夜潮！${def.name} · ${Math.ceil(facts.timeLeft)}秒`;
+    strongholdLine = `擦除团剩 ${facts.waveLeft} 只 · 稳定 ${st.stability}/${maxStab}`;
+  } else if (caps.length > 0) {
+    let pick = caps[0]!;
+    for (const id of caps) {
+      const a = facts.strongholds[id]!;
+      const b = facts.strongholds[pick]!;
+      const ra = a.stability / STABILITY_MAX[a.anchorLevel as 1 | 2];
+      const rb = b.stability / STABILITY_MAX[b.anchorLevel as 1 | 2];
+      if (ra < rb || (ra === rb && a.lastTideAbs < b.lastTideAbs)) pick = id;
+    }
+    const st = facts.strongholds[pick]!;
+    strongholdLine = `${STRONGHOLD_BY_ID[pick].name} 稳定 ${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]}`;
+  }
+  return {
+    hp: Math.ceil(p.hp),
+    maxHp: p.maxHp,
+    mp: Math.floor(p.mp),
+    maxMp: p.maxMp,
+    exp: p.exp,
+    expNext: p.expNext,
+    level: p.level,
+    clockLabel: facts.clockLabel,
+    regionName: facts.regionName,
+    sideGoal: tideAlert || facts.side === 'lit' || facts.side === 'engraved' ? '' : facts.sideGoal(),
+    questTitle: q.title,
+    questLines: q.lines,
+    questProgress: q.progress,
+    herbs: facts.herb,
+    prompt,
+    minimap: facts.minimap,
+    playerX: p.x,
+    playerY: p.y,
+    worldSize: WORLD,
+    markers,
+    showKeybar: facts.playing && !facts.touch,
+    keybarAlpha: Math.min(1, facts.hintBarT / 0.5),
+    guide: facts.playing && !defending && facts.bannerT <= 0.1 ? facts.buildGuide() : null,
+    ink: facts.ink,
+    captured: caps.length,
+    strongholdTotal: STRONGHOLDS.length,
+    territoryLine: `据点 ${caps.length}/${STRONGHOLDS.length} · 墨 ${facts.ink} · 守夜 ${facts.tidesDefended}`,
+    tideLine,
+    tideAlert,
+    defending,
+    strongholdLine,
+    exploredRows: facts.exploredRows,
+    exploreGrid: EXPLORE_GRID,
+    discoveryLine: `发现 ${facts.found}/${POI_TOTAL} · 区域 ${facts.seen}/${facts.regionTotal}`,
+    touch: facts.touch,
+    skillSlots: facts.skillSlots.slice(0, 3).map((id, i) => {
+      const def = ACTIVE_SKILL_BY_ID[id];
+      return {
+        id,
+        key: SKILL_SLOT_LABELS[i] ?? String(i + 1),
+        name: def.name,
+        short: def.short,
+        icon: def.icon,
+        mp: def.mp,
+        cd: p.skillCd[id] ?? 0,
+        cdMax: facts.skillCooldown(id),
+        locked: !facts.activeSkillUnlocked(id),
+        color: def.color,
+      };
+    }),
+    weaponName: facts.weaponName ?? '未持武器',
+    comboStage: p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1,
+    comboActive: p.attackT > 0 || p.comboT > 0,
+    lockName: facts.lockTarget && !facts.lockTarget.dead ? facts.lockTarget.name : null,
+  };
+}

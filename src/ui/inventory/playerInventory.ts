@@ -1,0 +1,199 @@
+import {
+  ACTIVE_SKILL_BY_ID, ACTIVE_SKILL_RANK_KEY, OUTFIT_BY_ID, SKILL_SLOT_LABELS, type ActiveSkillId,
+} from '../../data';
+import { SELL_PRICES } from '../../economy';
+import type { InventoryView } from './view';
+import { equipmentSummary, type EquipmentFacts } from '../equipment/summary';
+
+type SkillFacts = Readonly<{ rank: number; locked: boolean; points: number; maxRank: number }>;
+type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId];
+
+export type InventoryFacts = EquipmentFacts & Readonly<{
+  player: Readonly<Pick<NonNullable<InventoryView['hero']>, 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>>;
+  items: Readonly<Record<'potion' | 'coin' | 'ink' | 'herb' | 'gel' | 'ear' | 'scroll' | 'crown', number>>;
+  skillSlots: readonly ActiveSkillId[];
+  skill: (key: RankKey) => SkillFacts;
+  skillRank: (id: ActiveSkillId) => number;
+  skillCooldown: (id: ActiveSkillId) => number;
+  fireLearned: boolean;
+  fireballDamage: number;
+  rewriteUnlocked: boolean;
+  rewriteBarrierDur: number;
+  rewriteStunDur: number;
+  panelTab: number;
+  touch: boolean;
+  skillPoints: number;
+  skillSel: number;
+  panelMsg: string | null;
+  heroCell: number;
+  captured: number;
+}>;
+
+export function inventorySkillRow(
+  skill: SkillFacts,
+  name: string,
+  icon: number,
+  cost: string,
+  desc: string,
+  extra: { id?: string; kind?: 'basic' | 'active' | 'passive'; equippedSlot?: number } = {},
+): InventoryView['skills'][number] {
+  const { rank, locked, maxRank, points } = skill;
+  return {
+    name,
+    icon,
+    cost,
+    desc,
+    locked,
+    rank,
+    maxRank,
+    canUpgrade: !locked && points > 0 && rank < maxRank,
+    ...extra,
+  };
+}
+
+export function playerInventory(facts: InventoryFacts): InventoryView {
+  const p = facts.player;
+  const outfitId = facts.outfit;
+  const outfitDef = OUTFIT_BY_ID[outfitId];
+  const weapon = facts.weapon;
+  const allItems = [
+    { name: '回复药水', icon: 6, count: facts.items.potion, desc: 'H 饮用 · 恢复 40 生命' },
+    { name: '金币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
+    { name: '墨', icon: 100, count: facts.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
+    ...(facts.hasOutfit
+      ? [
+          outfitId === 'civil'
+            ? { name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
+            : { name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '青黑拼色 · 可在装备页切换' },
+        ]
+      : []),
+    {
+      name: '月光草',
+      icon: 7,
+      count: facts.items.herb,
+      desc: `药园 · 炼药、双刃或卖${SELL_PRICES.herb}金`,
+    },
+    {
+      name: '史莱姆凝胶',
+      icon: 8,
+      count: facts.items.gel,
+      desc: `史莱姆 · 锻造、修锚或卖${SELL_PRICES.gel}金`,
+    },
+    {
+      name: '哥布林耳',
+      icon: 9,
+      count: facts.items.ear,
+      desc: `哥布林 · 铁剑、修锚或卖${SELL_PRICES.ear}金`,
+    },
+    { name: '旧卷轴', icon: 10, count: facts.items.scroll, desc: '按 R 阅读 · 第 0 笔的线索' },
+    { name: '哥布林王冠', icon: 14, count: facts.items.crown, desc: '击败哥布林王的证明' },
+  ];
+  const wardUnlocked = p.level >= 2;
+  const ward = facts.skill('ward');
+  const step = facts.skill('step');
+  const wardBonus = (0.3 + ward.rank * 0.25).toFixed(2);
+  const activeRow = (id: ActiveSkillId, desc: string): InventoryView['skills'][number] => {
+    const def = ACTIVE_SKILL_BY_ID[id];
+    const slot = facts.skillSlots.indexOf(id);
+    const cost =
+      slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
+    return inventorySkillRow(facts.skill(ACTIVE_SKILL_RANK_KEY[id]), def.name, def.icon, cost, desc, {
+      id,
+      kind: 'active',
+      equippedSlot: slot,
+    });
+  };
+  const rankOf = (id: ActiveSkillId): number => facts.skillRank(id);
+  const skills: InventoryView['skills'] = [
+    inventorySkillRow(
+      facts.skill('slash'),
+      '基础斩击',
+      4,
+      'J · 3 段连击',
+      facts.equipment.sword && weapon
+        ? `${weapon.name} · 每段 ${facts.swordDamage} 基础伤害 · 第 3 段重击击退`
+        : '未持剑 · 先在格伦处购置学徒短剑（12 金币）',
+      { kind: 'basic', equippedSlot: -1 },
+    ),
+    activeRow(
+      'fire',
+      facts.fireLearned
+        ? `命中 ${facts.fireballDamage} 伤害（每级 +2）· 自动追踪锁定目标 · 冷却 ${facts.skillCooldown('fire').toFixed(1)}s`
+        : '未学 · 去星辉魔法塔找露娜（免费）',
+    ),
+    activeRow(
+      'rewrite',
+      facts.rewriteUnlocked
+        ? `屏障 ${facts.rewriteBarrierDur.toFixed(1)}s 挡一次伤害 · 定身 ${facts.rewriteStunDur.toFixed(1)}s · 冷却 ${facts.skillCooldown('rewrite').toFixed(1)}s`
+        : '在西北遗迹拜访觉醒者·艾拉后解锁',
+    ),
+    activeRow(
+      'jump_slash',
+      `短位移跃斩 · 落地 ${10 + (weapon?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rankOf('jump_slash') * 3} 伤害 · 击退/踉跄 · 冷却 ${facts.skillCooldown('jump_slash').toFixed(1)}s`,
+    ),
+    activeRow(
+      'starlight',
+      `护盾 ${1 + (rankOf('starlight') >= 2 ? 1 : 0)} 层挡伤害 · 震退 ${6 + rankOf('starlight') * 3} 伤害 · 冷却 ${facts.skillCooldown('starlight').toFixed(1)}s`,
+    ),
+    activeRow(
+      'gust',
+      `向目标方向疾冲（无敌）· 路径 ${5 + rankOf('gust') * 2} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
+    ),
+    activeRow(
+      'crescent',
+      `扇形范围 ${56 + rankOf('crescent') * 6}px 重斩 · ${11 + (weapon?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rankOf('crescent') * 4} 伤害 · 冷却 ${facts.skillCooldown('crescent').toFixed(1)}s`,
+    ),
+    inventorySkillRow(
+      ward,
+      '星辉余韵',
+      5,
+      wardUnlocked ? '被动 · 已觉醒' : '觉醒 Lv.2 解锁',
+      wardUnlocked ? `受击无敌 +${wardBonus}s（每点 +0.25s）` : '觉醒度 Lv.2 解锁（受击无敌 +0.3s）',
+      { kind: 'passive', equippedSlot: -1 },
+    ),
+    inventorySkillRow(
+      step,
+      '疾风步·轻身',
+      11,
+      'Shift · 无消耗',
+      `移动/疾行 +${Math.round(55 + step.rank * 6)}%（每点 +6%）`,
+      { kind: 'passive', equippedSlot: -1 },
+    ),
+  ];
+  const readHint =
+    facts.panelTab === 0 && facts.items.scroll > 0
+      ? facts.touch
+        ? '旧卷轴：点击此提示条展开阅读（无消耗）'
+        : '旧卷轴：按 R 展开阅读（第 0 笔的线索 · 无消耗）'
+      : facts.panelTab === 0
+        ? '行商可买卖药水与素材 · 墨用于落墨定稿与加固墨锚'
+        : null;
+  return {
+    tab: facts.panelTab,
+    items: allItems.filter((it) => it.count > 0),
+    skills,
+    ...equipmentSummary(facts, p.level),
+    readHint,
+    skillPoints: facts.skillPoints,
+    skillSel: facts.skillSel,
+    skillMsg: facts.panelMsg,
+    touch: facts.touch,
+    skillSlots: [...facts.skillSlots],
+    hero: {
+      level: p.level,
+      hp: Math.ceil(p.hp),
+      maxHp: p.maxHp,
+      mp: Math.floor(p.mp),
+      maxMp: p.maxMp,
+      swordDmg: facts.swordDamage,
+      fireDmg: facts.fireballDamage satisfies number,
+      kills: facts.kills,
+      ink: facts.items.ink,
+      captured: facts.captured,
+      skillPoints: facts.skillPoints,
+      outfit: outfitId !== 'civil',
+      outfitName: outfitDef.name,
+      actor: facts.heroCell,
+    },
+  };
+}

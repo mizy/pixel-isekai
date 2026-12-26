@@ -1,6 +1,7 @@
+import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { H, W, WORLD } from '../../data';
 import { formatPlayTime } from '../../saves';
-import { drawModernInset } from '../../scenes';
+import { drawModernInset, sceneCamera } from '../../scenes';
 import type { EndingView, PauseView, ShopView } from '../../ui';
 import * as UI from '../../ui';
 import { drawAnchorPanel, drawEndingScreen, drawSlotsPanel } from '../../ui';
@@ -54,7 +55,7 @@ export function createScenePainting(
     | 'renderFinaleOmen'
     | 'renderFloaters'
     | 'buildHud'
-    | 'renderThought'
+    | 'thought'
     | 'renderLandmarks'
     | 'reviveFxT'
     | 'renderReviveFx'
@@ -82,6 +83,12 @@ export function createScenePainting(
     | 'shopMsg'
   >,
 ) {
+  // 每个会话独占一组按需烘焙的程序化怪物小帧（LRU 上限 96），供 WebGPU 深度精灵复用。
+  const monsterFrames = createMonsterFrameCache({ sprites: session.assets.sprites });
+  function monsterFrame(selection: MonsterFrameSelection): HTMLCanvasElement | null {
+    return monsterFrames.resolve(selection);
+  }
+
   function setRenderScale(scale: number, portrait = false, top = 0): void {
     session.renderScale = scale;
     session.portrait = portrait;
@@ -96,29 +103,14 @@ export function createScenePainting(
   }
 
   function worldTransform(width = WORLD, height = WORLD): void {
-    const shake = session.shakeOffset();
-    const k = session.renderScale;
-    session.viewW = session.portrait ? Math.max(240, Math.min(360, (570 * W) / session.screenH)) : W;
-    session.viewH = (session.viewW * session.screenH) / W;
-    const zoom = (k * W) / session.viewW;
-    const axis = (
-      base: number,
-      player: number,
-      span: number,
-      original: number,
-      bound: number,
-      offset: number,
-    ) => {
-      if (!session.portrait) return Math.round((base + offset) * k) / k;
-      // 保留跟随镜头的缓动，靠近边界时根据实际视野重新限位。
-      const follow = player - original / 2;
-      const focus = follow <= 0 || follow >= bound - original ? player : base + original / 2;
-      const edge = bound - span;
-      const origin = edge < 0 ? edge / 2 : Math.min(edge, Math.max(0, focus - span / 2 + offset));
-      return Math.round(origin * zoom) / zoom;
-    };
-    session.viewX = axis(session.cam.x, session.player.x, session.viewW, W, width, shake.x);
-    session.viewY = axis(session.cam.y, session.player.y, session.viewH, H, height, shake.y);
+    const { viewW, viewH, viewX, viewY, zoom } = sceneCamera({
+      shake: session.shakeOffset(), cam: session.cam, player: session.player,
+      width, height, portrait: session.portrait, screenH: session.screenH, renderScale: session.renderScale,
+    });
+    session.viewW = viewW;
+    session.viewH = viewH;
+    session.viewX = viewX;
+    session.viewY = viewY;
     session.ctx.setTransform(zoom, 0, 0, zoom, 0, 0);
   }
 
@@ -216,25 +208,10 @@ export function createScenePainting(
     session.renderFinaleOmen(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();
-    if (!hud.defending) {
-      session.renderThought(ctx, camX, camY);
-      session.renderLandmarks(ctx, camX, camY);
-    }
+    if (!hud.defending) session.renderLandmarks(ctx, camX, camY);
     if (session.reviveFxT > 0) session.renderReviveFx(ctx, camX, camY);
     if (hud.guide && session.portrait)
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
-    session.panelTransform();
-    if (!hud.defending && session.bannerT > 0 && session.mode === 'play') {
-      if (session.portrait) {
-        session.hudTransform();
-        ctx.translate(0, Math.max(42, session.screenH * 0.23 - session.hudTop - 74));
-      }
-      UI.drawBanner(ctx, session.assets, {
-        title: session.bannerTitle,
-        sub: session.bannerSub,
-        alpha: Math.min(1, session.bannerT * 2),
-      });
-    }
     session.panelTransform();
     if (session.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, session.glitchT) * 0.9, session.time);
 
@@ -248,8 +225,22 @@ export function createScenePainting(
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
     );
-    if (session.portrait) ctx.translate(0, session.screenH * 0.73 - session.hudTop - 218);
-    UI.drawToasts(ctx, session.toasts, session.portrait || hud.defending);
+    UI.drawHudNotices(ctx, session.assets, {
+      scene: 'map', touch: !!hud.touch, prompt: hud.prompt, time: session.time,
+      portrait: session.portrait ? { height: session.screenH, hudTop: session.hudTop } : undefined,
+      hero: {
+        x: (session.player.x - camX) * W / session.viewW,
+        y: (session.player.y - camY) * session.screenH / session.viewH - session.hudTop,
+      },
+      banner: !hud.defending && session.bannerT > 0 && session.mode === 'play' ? {
+        title: session.bannerTitle, sub: session.bannerSub, alpha: Math.min(1, session.bannerT * 2),
+      } : null,
+      thought: hud.defending ? null : session.thought,
+      visibleText: hud.touch
+        ? (hud.tideAlert ? [hud.tideLine, hud.strongholdLine] : [])
+        : [hud.tideLine, hud.strongholdLine, hud.discoveryLine, hud.territoryLine],
+      toasts: session.toasts,
+    });
     session.panelTransform();
     if (session.mode === 'dialogue' && session.dialogue) {
       if (session.cutsceneFlash) {
@@ -310,5 +301,7 @@ export function createScenePainting(
     drawFrame,
     renderPause,
     buildShopView,
+    monsterFrame,
+    clearMonsterFrames: monsterFrames.clear,
   };
 }

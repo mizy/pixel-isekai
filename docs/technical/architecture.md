@@ -221,7 +221,9 @@ flowchart TB
     Shader["WGSL、特效参数、材质"] --> Catalog
   end
   subgraph Simulation["application 组装的玩法领域"]
-    Input["input 输入意图"] --> Tick["application 固定步长模拟"]
+    Input["input · 键盘与触控绑定"] --> QueueIntents["application/player-intents · 按入队顺序消费"]
+    QueueIntents --> Tick["application/simulation-steps · 固定步长模拟"]
+    ClockStep["application/clocks"] --> Tick
     Tick --> World["world、characters、quests、combat"]
     World --> State["只读状态与场景查询"]
     World --> Events["场景事件"]
@@ -233,8 +235,19 @@ flowchart TB
   Plan --> CPU["compute/cpu"]
   Plan --> Worker["compute/workers"]
   Worker -->|按步采纳| Tick
+  Region["world/generation · 启动时准备地形"] --> Worker
+  Worker -->|转移地表与阻挡列| Ready["素材就绪时采纳一次"]
+  Region -->|未及时完成则同步生成| Ready
+  Ready --> World
+  World --> Nav["world/navigation · 完成城镇布局后的碰撞列"]
+  Nav --> Worker
+  Worker -->|四邻域可达分量| NavReady["首次游荡选点时采纳"]
+  Nav -->|迟到时同步计算| NavReady
+  NavReady --> Tick
   Plan --> Sync["compute/synchronization"]
   Sync --> Compute["compute/webgpu"]
+  Compute --> Readback["compute/webgpu · 回读租期"]
+  Readback -->|队列完成且已解除映射| Memory
   CPU -->|结果| Tick
   Compute -.->|异步候选经校验| Tick
   subgraph View["scenes 组装表现"]
@@ -243,6 +256,7 @@ flowchart TB
     Events --> FX["技能、环境、灯光、镜头反馈"]
     Scene --> FX
     State --> HUD["HUD、对话、菜单"]
+    Focus["ui/components · 本局菜单焦点"] --> HUD
     Events --> Sound["音乐与音效控制"]
   end
   subgraph GPU["图形层"]
@@ -260,8 +274,8 @@ flowchart TB
   Assets --> Sound
   Platform["浏览器平台适配"] --> Input
   World --> Save["存档数据"]
-  Save --> Platform
-  Sound --> Platform
+  Platform -->|注入存储和文件选择能力| Save
+  Platform -->|注入输出设备和偏好存储| Sound
   Display --> Screen["网页画布与触屏控件"]
   State -.-> Compat["graphics/canvas 兼容路径"]
   Compat -.-> Screen
@@ -354,15 +368,49 @@ flowchart TD
 | --- | --- | --- |
 | [main.ts](../../src/main.ts)、[application](../../src/application/index.ts) | application 组装平台和会话，startBrowser 连接网页，createSession 提供 advance、commit、snapshot、dispose | 会话管理标题、选档、序章、游玩和暂停模式。切场景只替换区域实例，读档才重建本局状态 |
 | [world](../../src/world/index.ts)、[data](../../src/data/index.ts) | data/maps 与 world 提供区域定义、碰撞、出生点、传送与可见区查询 | 地形规则和交互范围独立于图集。画布缓存和精灵归表现层，远处剔除不能改变任务判定 |
-| skills、weapons、drops、radiance | combat 校验施法、推进投射物和计算伤害，loot 计算掉落 | characters 持有生命，combat 持有冷却和命中记录。技能定义引用表现 ID，视觉时长不能决定伤害 |
-| economy、outfits、sidequest、prologue | economy、equipment、quests、story 分别处理购买、装备、任务和剧情 | 背包、货币、进度标记各有唯一写入者。任务奖励与完成标记同一步提交，读档不重复发奖 |
-| input、touch、ui、ui-extra | input 将键鼠与触屏映射到同一意图，界面通过只读查询展示结果 | UI 持有焦点、滚动和悬停，模式决定输入归属。暂停或失焦清除按住状态，菜单点击不穿透世界 |
+| combat、characters、loot、effects | combat 校验施法、推进投射物和计算伤害，loot 计算掉落 | characters 持有生命，combat 持有冷却和命中记录。技能定义引用表现 ID，视觉时长不能决定伤害 |
+| inventory、economy、equipment、progression、quests、story | economy、equipment、quests、story 分别处理购买、装备、任务和剧情 | 背包、货币、进度标记各有唯一写入者。任务奖励与完成标记同一步提交，读档不重复发奖 |
+| input、ui | input 将键鼠与触屏映射到同一意图，界面通过只读查询展示结果 | UI 持有焦点、滚动和悬停，模式决定输入归属。暂停或失焦清除按住状态，菜单点击不穿透世界 |
 | [saves](../../src/saves/index.ts) | saves 负责规范化、校验、读写与摘要 | 会话负责采集和恢复，存储实现负责持久化，UI 根据写入结果决定是否离开 |
 | [audio](../../src/audio/index.ts) | audio 根据模式切换音乐，按战斗事件播放一次性音效 | audio 根据平台事件处理首次交互解锁和后台挂起。离场停止场景音源，设备重建不重播历史声音 |
 
 ### 世界数据与地图绘制解耦
 
 区域数据构建独立于 createWorld 的 tileset、环境图片和装饰资源。两种绘制路径共享区域 ID、世界坐标、碰撞边界和传送落点。依赖图片像素的碰撞掩码在构建时导出。渲染层按区块加载纹理，玩法查询不触发图片下载。城镇与地牢均须在无 DOM 环境查询通行、边界和出生点。
+
+### 领域调用与提交边界
+
+```mermaid
+flowchart LR
+  App["application · 固定步与结算"] -->|只读事实| Quest["quests · 每局阶段、计数与目标"]
+  App --> Story["story · 剧情标记、序章与结局决策"]
+  App --> Dialogue["dialogue · 台词、游标与完成动作"]
+  App --> Progress["progression · 技能与成长计划"]
+  App --> Gear["equipment · 装备切换计划"]
+  App --> Trade["economy / crafting · 报价"]
+  App -->|grant / spend / prepare| Stock["inventory · 每局库存快照"]
+  App -->|start / advance / damage| Tide["world · 时钟与夜潮"]
+  App -->|查询| Map["world · 区域布局与碰撞"]
+  App -->|只读视图输入| UI["ui · HUD、背包与地图标记"]
+  App --> Battle["combat · 技能阶段、弹道与命中"]
+  App --> Monster["characters · 伤害、复活与压制"]
+  Monster --> Pool["memory · CPU 行池"]
+  Battle --> Pool
+  Battle -.只读命中订阅.-> Graphics["graphics · 精灵、冲击波"]
+  App --> Effects["effects · 拖尾与夜景"]
+```
+
+箭头表示调用方到领域入口。命中虚线表示通知方向。图形层只持有订阅接口。场景替换先使旧订阅失效，应用关闭先解绑实体再重置内存。主世界和地牢可单独调用 `createWorldQuery()`、`createDungeonQuery()`，无须创建画布。
+
+免费奖励使用 `inventory.grant(reward)` 返回实际入包量，复合付费使用 `inventory.spend(cost)` 原子扣减。跨领域交易先取得报价，再将 `inventory.prepare(next.items)` 交给结算器。结算失败按逆序回滚，不提前播放交易反馈。读取数量只通过 `inventory.read()`。绘制 HUD 和另一个背包视口可共用同一快照。
+
+应用调用 `planTownDialogue(id, facts)`，保留对话结束时机与副作用。主线引导调用 mainQuestTarget、mainQuestView、mainQuestGuide。技能与装备变更由对应领域生成计划。新增展示方式只需将只读事实适配到 playerHud 或 playerInventory，无需导入会话实现。
+
+主线进度与剧情标记由 createQuests 和 createStory 分开管理。世界时间由 createWorldClock 接收模拟步长，读档时由 set 同时校准日期与小时。createConversation 在取消或替换时释放旧回调。触发结局、发放奖励和更新存档均由应用按命令结果执行。场景不得从只读视图中反向修改这些状态。
+
+应用创建每局独立的菜单光标。输入意图经当前页面校验后调用 `focus.select('forge', index)`，绘制时只读 `focus.read('forge')`。选项与交易结算相互独立。离开选档、切槽或关闭页面会取消未完成的文件读取，取消后到达的结果无权写入。
+
+生产玩家视图只读。角色坐标、朝向、步态和动作计时由 characters 的行池维护，冷却由 combat 更新，等级、经验、点数与技能由 progression 维护。新角色替换旧代次。玩家升级通过 prepareExperience 预计算，先验证生命上限调整，再提交经验计划。一级门槛为 40，旧档超出门槛的经验自动结转。首领奖励、剧情标记和任务阶段在胜利对话开始前完成同步更新，避免定时保存或切后台留下半次结算。
 
 ### 命令、查询与事件
 
@@ -472,6 +520,22 @@ flowchart TD
 - `data/schemas` 描述配置版本、稳定 ID 和数值范围。构建校验入口分为 `scripts/verify/data`（格式、范围、布局）、`scripts/verify/references`（缺失引用、禁止的环）、`scripts/verify/assets`（资源、图集与着色器）。以火球为例，逐项检查技能、弹道、状态、动画、音效和特效引用。CPU 字段与 WGSL 布局由 memory/layout 对照。
 - `tools/inspector` 读取实体、目标和冷却，`tools/profiler` 观察系统耗时、订阅数、池峰值、在途任务与同步字节，`tools/benchmarks` 固定输入规模和种子，`tools/visualizations` 显示区块、网格、碰撞候选和渲染通道。只使用公开诊断快照，关闭工具不得改变游戏结果。
 - `scripts/architecture` 负责源码边界，`tests/architecture/fixtures` 保存隔离工程生成器和行为验收样本。详见[执行方式与检查边界](verification.md)。
+
+```mermaid
+flowchart LR
+  Layers["分层原稿"] --> ArtTools["tools/art、assets、skeleton、animation"]
+  ArtTools --> Bake["tools/atlas"]
+  Bake --> AssetsCheck["scripts/verify/assets"]
+  Definitions["data 公开只读目录"] --> Tables["scripts/verify/data"]
+  Tables --> References["scripts/verify/references"]
+  WorldQuery["world 只读地图"] --> Maps["tools/maps"]
+  Maps --> Unit["tests/unit"]
+  AssetsCheck --> Build["生产构建与 scripts/build 离线清单"]
+  References --> Build
+  Build --> E2E["tests/e2e 与 tests/visual"]
+  Reports["试玩与性能报告"] --> Inspect["tools/inspector、profiler、benchmarks"]
+  Inspect --> Summary["tools/visualizations"]
+```
 
 ## 函数式编程与数据所有权
 
@@ -642,6 +706,8 @@ flowchart TD
   Sync --> Bind["compute/buffers 绑定 GPU Arena 切片"]
   Bind --> CS["compute/webgpu 执行 WGSL"]
   CS -->|常驻状态| Next["下一次计算读取"]
+  Night["effects/environment · 夜景萤火虫"] --> Source
+  Sparks["effects/magic · 命中火花"] --> Source
   CS -->|可直接绘制| Draw["graphics/webgpu 实例绘制"]
   CS -->|仅必要结果| Compact["候选压缩与溢出标记"]
   Compact --> Read["compute/synchronization 异步回读"]
@@ -969,10 +1035,13 @@ flowchart TD
   Data["图集、地图、动作与 WGSL"] --> Build
   Build --> Release["同一版本的网页产物与资源清单"]
   Release --> Site["HTTPS 静态站点"]
-  Site --> Cache["Service Worker 版本缓存"]
+  Site --> Cache["Service Worker · 作用域与版本隔离"]
   Site --> App["网页入口"]
   Cache --> App
   App --> GPU{"WebGPU 初始化和首帧成功？"}
+  Main -->|设备丢失| Retry{"本次页面已尝试重建？"}
+  Retry -->|否，保留模拟状态| GPU
+  Retry -->|是| Compat
   GPU -->|成功| Main["PixiJS 8 与 WGSL"]
   GPU -->|失败| Compat["Canvas 2D 兼容显示"]
 ```

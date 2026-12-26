@@ -1,15 +1,13 @@
+import { spawnBurst } from '../../effects';
+import { nextTideTime, strongholdIncome } from '../../world';
 import {
   COLOR,
   STABILITY_MAX,
   STRONGHOLDS,
   STRONGHOLD_BY_ID,
   SUPPRESS_RADIUS,
-  TIDE_DURATION,
-  TIDE_HOURS,
   TILE,
   WORLD,
-  YIELD_AMOUNT,
-  YIELD_INTERVAL_HOURS,
   strongholdAnchorPos,
   type StrongholdId,
 } from '../../data';
@@ -21,10 +19,15 @@ import type { PlayState } from './state';
 export function createNightTides(
   session: Pick<
     PlayState,
+    | 'entities'
     | 'toasts'
     | 'floaters'
     | 'rng'
     | 'particles'
+    | 'player'
+    | 'viewW'
+    | 'viewH'
+    | 'lowDetail'
     | 'strongholds'
     | 'monsters'
     | 'absTime'
@@ -33,6 +36,7 @@ export function createNightTides(
     | 'pendingIncome'
     | 'audio'
     | 'addToast'
+    | 'nightTide'
     | 'tide'
     | 'clearTideErasers'
     | 'nextTideAbs'
@@ -52,7 +56,10 @@ export function createNightTides(
     | 'addFloater'
     | 'glitchT'
     | 'flags'
+    | 'quests'
+    | 'story'
     | 'quest'
+    | 'gear'
     | 'equipment'
     | 'bannerT'
     | 'bannerTitle'
@@ -94,22 +101,9 @@ export function createNightTides(
   }
 
   function burst(x: number, y: number, color: string, count: number): void {
-    for (let i = 0; i < count; i++) {
-      const ang = session.rng.effects() * Math.PI * 2;
-      const sp = 16 + session.rng.effects() * 44;
-      session.particles.spawn({
-        x,
-        y,
-        vx: Math.cos(ang) * sp,
-        vy: Math.sin(ang) * sp - 12,
-        life: 0.3 + session.rng.effects() * 0.35,
-        maxLife: 0.65,
-        color,
-        size: session.rng.effects() < 0.3 ? 3 : 2,
-        gravity: 40,
-      });
-    }
-    session.particles.retain(140);
+    const distant = Math.abs(x - session.player.x) > session.viewW / 2 ||
+      Math.abs(y - session.player.y) > session.viewH / 2;
+    spawnBurst(session.particles, () => session.rng.effects(), x, y, color, count, distant, session.lowDetail);
   }
 
   // ---------- 第三幕：据点 / 墨 / 夜潮系统 ----------
@@ -125,35 +119,25 @@ export function createNightTides(
 
   /** 严格晚于当前时刻的下一个夜潮绝对时刻（每夜 21 / 23 / 01 / 03 时） */
   function nextTideAbsTime(): number {
-    const now = session.absTime();
-    const base = (session.day - 1) * 24;
-    let best = Infinity;
-    for (let d = 0; d < 3; d++) {
-      for (const h of TIDE_HOURS) {
-        const t = base + d * 24 + h;
-        if (t > now + 0.001 && t < best) best = t;
-      }
-    }
-    return best === Infinity ? now + 2 : best;
+    return nextTideTime(session.day, session.absTime());
   }
 
   function updateStrongholdEconomy(): void {
     const now = session.absTime();
     for (const def of STRONGHOLDS) {
       const st = session.strongholds[def.id]!;
-      if (!st.captured) continue;
-      if (st.nextYieldAbs <= 0) {
-        st.nextYieldAbs = now + YIELD_INTERVAL_HOURS;
+      const plan = strongholdIncome(st, now);
+      if (!plan) continue;
+      if (!plan.reward) {
+        st.nextYieldAbs = plan.nextYieldAbs;
         continue;
       }
-      if (now >= st.nextYieldAbs) {
-        const gained = session.grantReward(YIELD_AMOUNT[st.anchorLevel as 1 | 2]);
-        st.nextYieldAbs = now + YIELD_INTERVAL_HOURS;
-        const pending = session.pendingIncome.find((msg) => msg.name === def.name && msg.gained === gained);
-        if (pending) pending.count++;
-        else session.pendingIncome.push({ name: def.name, gained, count: 1 });
-        session.audio.play('coin');
-      }
+      const gained = session.grantReward(plan.reward);
+      st.nextYieldAbs = plan.nextYieldAbs;
+      const pending = session.pendingIncome.find((msg) => msg.name === def.name && msg.gained === gained);
+      if (pending) pending.count++;
+      else session.pendingIncome.push({ name: def.name, gained, count: 1 });
+      session.audio.play('coin');
     }
   }
 
@@ -167,26 +151,12 @@ export function createNightTides(
       const st = session.strongholds[id]!;
       if (!st.captured) {
         session.clearTideErasers();
-        session.tide = {
-          active: false,
-          strongholdId: null,
-          timeLeft: 0,
-          waveTotal: 0,
-          waveLeft: 0,
-          damaged: false,
-        };
+        session.nightTide.reset();
         session.nextTideAbs = session.nextTideAbsTime();
         return;
       }
-      session.tide.timeLeft = Math.max(0, session.tide.timeLeft - dt);
-      session.tide.waveLeft = session.activeTideErasers();
-      if (session.tide.waveLeft <= 0) {
-        session.resolveTide(true);
-        return;
-      }
-      if (session.tide.timeLeft <= 0) {
-        session.resolveTide(false);
-      }
+      const outcome = session.nightTide.advance(dt, session.activeTideErasers());
+      if (outcome === 'defended' || outcome === 'expired') session.resolveTide(outcome === 'defended');
       return;
     }
     // 未进行夜潮：到点才触发（没有据点则直接跳过该时段；离线不结算）
@@ -201,24 +171,14 @@ export function createNightTides(
   }
 
   function startTide(): void {
-    const ids = [...session.capturedStrongholds()];
-    if (!ids.length) return;
-    ids.sort((a, b) => {
-      const d = session.strongholds[a]!.lastTideAbs - session.strongholds[b]!.lastTideAbs;
-      if (Math.abs(d) > 0.01) return d;
-      return session.strongholds[a]!.stability - session.strongholds[b]!.stability;
-    });
-    const id = session.waitingForPond() && ids.includes('pond') ? 'pond' : ids[0]!;
+    const wave = session.nightTide.start(
+      session.capturedStrongholds(),
+      session.strongholds,
+      session.waitingForPond(),
+    );
+    if (!wave) return;
+    const { id, count } = wave;
     const st = session.strongholds[id]!;
-    const count = st.anchorLevel >= 2 ? 2 : 3;
-    session.tide = {
-      active: true,
-      strongholdId: id,
-      timeLeft: TIDE_DURATION,
-      waveTotal: count,
-      waveLeft: count,
-      damaged: false,
-    };
     st.lastTideAbs = session.absTime();
     session.nextTideAbs = session.nextTideAbsTime();
     session.spawnTideWave(id, count, false);
@@ -267,8 +227,7 @@ export function createNightTides(
     const pos = strongholdAnchorPos(def);
     session.burst(pos.x, pos.y - 12, '#ff7ad9', 10);
     session.addFloater(pos.x, pos.y - 36, '墨锚受损！', '#ff9ab0');
-    if (!session.tide.damaged) {
-      session.tide.damaged = true;
+    if (session.nightTide.damage(id)) {
       st.stability = Math.max(0, st.stability - 1);
       session.addToast(
         `墨锚受损！${def.name} 稳定度 -1（${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]}）`,
@@ -288,14 +247,7 @@ export function createNightTides(
   function resolveTide(defended: boolean): void {
     const id = session.tide.strongholdId;
     if (!id) {
-      session.tide = {
-        active: false,
-        strongholdId: null,
-        timeLeft: 0,
-        waveTotal: 0,
-        waveLeft: 0,
-        damaged: false,
-      };
+      session.nightTide.reset();
       session.nextTideAbs = session.nextTideAbsTime();
       return;
     }
@@ -304,29 +256,22 @@ export function createNightTides(
     const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
     const wasDamaged = session.tide.damaged;
     session.clearTideErasers();
-    session.tide = {
-      active: false,
-      strongholdId: null,
-      timeLeft: 0,
-      waveTotal: 0,
-      waveLeft: 0,
-      damaged: false,
-    };
+    session.nightTide.reset();
     session.nextTideAbs = session.nextTideAbsTime();
     if (!st.captured) {
       session.saveNow();
       return;
     }
     if (defended) {
-      session.flags.tidesDefended++;
+      session.story.defendTide();
       if (id === 'pond' && session.waitingForPond()) {
         session.side = advanceQuest(session.side, 'defendPond', session.quest.stage);
         if (session.side === 'lit') {
-          session.equipment.boots = true;
+          session.gear.grantAccessory('boots');
           const gained = session.grantReward({ potion: 3 });
           session.addToast(`渡灯照亮归路 · 旅人靴（移速 +10%）· ${gained}`, COLOR.gold);
         } else if (session.side === 'engraved') {
-          session.equipment.amulet = true;
+          session.gear.grantAccessory('amulet');
           const gained = session.grantReward({ ink: 8 });
           session.addToast(`石碑记住小芦 · 星辉护符（回魔 +0.4）· ${gained}`, COLOR.gold);
         }
@@ -339,7 +284,7 @@ export function createNightTides(
       session.addToast(`守夜成功！${def.name} · ${gained}`, COLOR.cyan);
       session.audio.play('quest');
     } else {
-      session.flags.tidesFailed++;
+      session.story.failTide();
       if (!wasDamaged) st.stability = Math.max(0, st.stability - 1);
       session.bannerT = 3.2;
       session.bannerTitle = `夜潮未守 · ${def.name}`;
@@ -360,17 +305,10 @@ export function createNightTides(
     st.captured = false;
     st.stability = 0;
     st.nextYieldAbs = 0;
-    session.flags.strongholdsLost++;
+    session.story.loseStronghold();
     session.clearTideErasers();
     if (session.tide.active && session.tide.strongholdId === id) {
-      session.tide = {
-        active: false,
-        strongholdId: null,
-        timeLeft: 0,
-        waveTotal: 0,
-        waveLeft: 0,
-        damaged: false,
-      };
+      session.nightTide.reset();
     }
     session.nextTideAbs = session.nextTideAbsTime();
     for (let i = 0; i < def.guardCount; i++) {
@@ -386,7 +324,7 @@ export function createNightTides(
         m.role === 'normal' &&
         Math.hypot(m.homeX - anchor.x, m.homeY - anchor.y) < SUPPRESS_RADIUS
       ) {
-        m.respawnT = 2 + session.rng.effects() * 3;
+        session.entities.resumeMonsterRespawn(m, 2 + session.rng.behavior() * 3);
       }
     }
     session.burst(anchor.x, anchor.y - 8, '#ff7ad9', 22);
@@ -406,10 +344,7 @@ export function createNightTides(
       if (m.role === 'tide') continue;
       const near = m.role === 'normal' && Math.hypot(m.homeX - pos.x, m.homeY - pos.y) < SUPPRESS_RADIUS;
       if (m.strongholdId === id || near) {
-        if (!m.dead) session.burst(m.x, m.y - 8, '#7fe7ff', 6);
-        m.dead = true;
-        m.hp = 0;
-        m.respawnT = Infinity;
+        if (session.entities.suppressMonster(m)) session.burst(m.x, m.y - 8, '#7fe7ff', 6);
       }
     }
   }
@@ -421,36 +356,25 @@ export function createNightTides(
   }
 
   function reconcileProgress(silent = false): void {
-    const caps = session.capturedStrongholds().length;
-    // 阶段 1 置办行头：短剑 + 旧冒险装（已换上）+ 火球术齐备 → 回公会找米拉接委托
-    if (
-      session.quest.stage === ST.GEAR &&
-      session.equipment.sword &&
-      session.hasAdventurerOutfit() &&
-      session.flags.fireLearned
-    ) {
-      session.quest.stage = ST.REPORT;
-      if (!silent) {
+    const flags = session.flags;
+    const reached = session.quests.reconcile({
+      captured: session.capturedStrongholds().length,
+      sword: session.equipment.sword,
+      outfit: session.quest.stage === ST.GEAR && session.equipment.sword && session.hasAdventurerOutfit(),
+      fireLearned: flags.fireLearned satisfies boolean,
+      tidesDefended: flags.tidesDefended,
+      bossDefeated: flags.bossDefeated,
+    });
+    if (silent) return;
+    for (const stage of reached) {
+      if (stage === ST.REPORT)
         session.addToast('行头齐了——回冒险者公会找米拉接「清剿魔物 3 只」委托', COLOR.cyan);
-        session.audio.play('quest');
-      }
-    }
-    if (session.quest.stage === ST.ANCHORS && caps >= 2) {
-      session.quest.stage = ST.WATCH;
-      if (!silent) {
+      else if (stage === ST.WATCH)
         session.addToast('任务更新：守住一次夜潮（夜 21 / 23 / 01 / 03 时）', COLOR.cyan);
-        session.audio.play('quest');
-      }
-    }
-    if (session.quest.stage === ST.WATCH && session.flags.tidesDefended >= 1) {
-      session.quest.stage = ST.DUNGEON;
-      if (!silent) {
+      else if (stage === ST.DUNGEON)
         session.addToast('任务更新：地牢封印已松动——去森林尽头进入腐朽地牢深处', COLOR.cyan);
-        session.audio.play('quest');
-      }
-    }
-    if (session.quest.stage === ST.DUNGEON && session.flags.bossDefeated) {
-      session.quest.stage = ST.FINALE;
+      else continue;
+      session.audio.play('quest');
     }
   }
   return {

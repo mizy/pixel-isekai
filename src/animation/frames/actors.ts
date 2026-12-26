@@ -1,7 +1,7 @@
 // 角色共用脚底原点。角色设计顺序与 cast.webp 的 4×4 对话图集一致。
 import type { ActorSheets } from '../../assets';
-import type { Dir } from '../../data';
-import { drawActorFrames } from './directions';
+import { sampleSkeleton } from '../skeletal/pose';
+import { drawActorFrames, type FramePose } from './directions';
 
 const cast = [
   // 发色、发梢高光、主衣、衣褶、镶边、头饰
@@ -240,44 +240,22 @@ const head = (() => {
   };
 })();
 
-export interface Pose {
+export interface Pose extends FramePose {
   sheets?: ActorSheets | null;
-  // 负数为引剑，0 是实际命中，正数为收招
-  strike?: number;
-  dir: Dir;
-  time: number;
-  phase: number;
-  stride: number;
-  moving: boolean;
-  jump?: number;
-  dash?: boolean;
-  attack?: number;
-  stage?: number;
-  cast?: number;
-  hurt?: number;
-  flash?: boolean;
   sword?: string;
 }
 
 // 关节在 1/2 逻辑像素坐标中连续求值。脚接地、摆臂和衣摆使用同一周期的不同相位。
 export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose, scale = 1) {
-  if (pose.sheets) return drawActorFrames(ctx, pose.sheets, id, x, y, pose, scale);
+  if (pose.sheets && drawActorFrames(ctx, pose.sheets, id, x, y, pose, scale)) return;
   const { coat, shade, trim, hair, shine } = palettes[id]!;
-  const side = pose.dir === 'left' || pose.dir === 'right',
-    back = pose.dir === 'up';
-  const t = pose.time + pose.phase,
-    cycle = pose.stride * Math.PI * 2;
-  const stride = pose.moving ? Math.sin(cycle) : 0;
-  const breath = Math.sin(t * 3.6);
-  const jump = pose.jump === undefined ? 0 : Math.sin(pose.jump * Math.PI);
-  const swing = pose.attack ?? 0,
-    cast = pose.cast ?? 0;
-  const lean = (pose.dash ? 7 : 0) + swing * 4 - (pose.hurt ?? 0) * 3;
-  const lift = jump * 36;
-  const bodyY = -21 - lift + (pose.moving ? 2 * Math.abs(stride) - 2 : breath * 0.8) + Math.abs(swing) * 2;
+  const rig = sampleSkeleton(pose);
+  const { view, time: t, jump, cast, mirror } = rig.action;
+  const side = view === 'side', back = view === 'back';
+  const { x: lean, y: bodyY } = rig.chest;
   ctx.save();
   ctx.translate(x, y);
-  ctx.scale((pose.dir === 'left' ? -1 : 1) * scale * 0.5, scale * 0.5);
+  ctx.scale((mirror ? -1 : 1) * scale * 0.5, scale * 0.5);
   ctx.imageSmoothingEnabled = false;
   const rect = (c: string, a: number, b: number, w: number, h: number) => {
     ctx.fillStyle = c;
@@ -306,36 +284,23 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
       rect(coat, left + 2, bodyY - 1 + i, 3, 1);
     }
   }
-  for (const d of [-1, 1]) {
-    const z = d * stride;
-    const toeX = side ? z * 9 - 3 * jump : d * (5 + Math.abs(swing) * 3);
-    const toeY =
-      -3 -
-      lift -
-      (pose.moving ? Math.max(0, Math.cos(cycle) * d) * 6 : 0) -
-      jump * (d === 1 ? 8 : 2) +
-      (side ? 0 : z * 2);
-    const kneeX = toeX * 0.56 + (side ? 3 : 0),
-      kneeY = toeY - 5;
-    limb(ink, d * 3, bodyY + 6, kneeX, kneeY, 8);
+  for (const { hip, knee, toe } of rig.legs) {
+    const { x: toeX, y: toeY } = toe;
+    const { x: kneeX, y: kneeY } = knee;
+    limb(ink, hip.x, hip.y, kneeX, kneeY, 8);
     limb(ink, kneeX, kneeY, toeX, toeY, 7);
-    limb('#3d3754', d * 3, bodyY + 6, kneeX, kneeY, 5);
+    limb('#3d3754', hip.x, hip.y, kneeX, kneeY, 5);
     rect(ink, toeX - 3, toeY - 2, 8, 5);
     rect('#965741', toeX - 2, toeY - 2, 6, 3);
     rect(id === 0 ? '#a5f3ef' : gold, toeX - 2, toeY - 3, 5, 1);
   }
-  const sleeve = (d: number) => {
-    const handX =
-      lean +
-      (side ? -stride * d * 8 : d * (12 + stride)) +
-      ((cast || swing) && d === 1 ? (side ? 12 : 2) : 0);
-    const handY = bodyY + 7 + (side ? 0 : stride * d * 3) - (d === 1 ? cast * 15 + Math.abs(swing) * 10 : 0);
-    const shoulder = lean + d * (side ? 2 : 8);
-    limb(ink, shoulder, bodyY - 3, handX, handY, 8);
-    limb(coat, shoulder, bodyY - 3, handX, handY, 6);
+  const sleeve = ({ shoulder, hand, layer }: typeof rig.near) => {
+    const { x: handX, y: handY } = hand;
+    limb(ink, shoulder.x, shoulder.y, handX, handY, 8);
+    limb(coat, shoulder.x, shoulder.y, handX, handY, 6);
     rect(trim, handX - 3, handY - 2, 6, 2);
     rect(id === 15 ? '#ad5941' : '#ffc187', handX - 2, handY, 5, 4);
-    if (d !== 1) return;
+    if (layer === 'far') return;
     if (id === 5 || id === 7 || id === 3) {
       const staff = side ? 10 : 16;
       rect(ink, staff - 2, bodyY - 25, 4, 43);
@@ -344,11 +309,9 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
       rect(white, staff - 1, bodyY - 29, 2, 7);
     }
     if (pose.sword) {
-      const a =
-        (pose.stage === 1 ? -1 : 1) * swing * (pose.stage === 2 ? 2.5 : 1.7) + (pose.jump ?? 0) * Math.PI * 2;
       ctx.save();
-      ctx.translate(handX, handY);
-      ctx.rotate((side ? Math.PI / 2 : back ? -0.28 : Math.PI - 0.36) + a);
+      ctx.translate(rig.weapon.x, rig.weapon.y);
+      ctx.rotate(rig.weapon.angle);
       rect(ink, -3, -29, 6, 32);
       rect(pose.sword, -2, -28, 4, 25);
       rect(white, -2, -28, 2, 24);
@@ -358,7 +321,7 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
       ctx.restore();
     }
   };
-  sleeve(-1);
+  sleeve(rig.far);
   ctx.save();
   ctx.translate(lean, bodyY);
   const skirt = [2, 5, 6, 7, 9, 10, 14].includes(id);
@@ -443,7 +406,7 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
   if (id === 1 || id === 3) rect(trim, -10, -4, 4, 6);
 
   const blink = (t * 1.19) % 4.1 < 0.11;
-  ctx.drawImage(head(id, side, back, blink), -24, Math.round(-46 + breath * 0.6));
+  ctx.drawImage(head(id, side, back, blink), -24, rig.head.y - bodyY);
   ctx.restore();
   if (id === 1 || id === 3 || id === 11) {
     for (let i = 0; i < 15; i++) {
@@ -458,15 +421,15 @@ export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose
       );
     }
   }
-  sleeve(1);
+  sleeve(rig.near);
   if (cast > 0) {
     const a = cast * 2.8;
     for (let i = 0; i < 8; i++) {
       const angle = a + (i * Math.PI) / 4;
       rect(
         i % 2 ? '#8dffff' : white,
-        14 + Math.cos(angle) * cast * 10,
-        bodyY - 7 + Math.sin(angle) * cast * 10,
+        rig.spell.x + Math.cos(angle) * cast * 10,
+        rig.spell.y + Math.sin(angle) * cast * 10,
         3,
         3,
       );

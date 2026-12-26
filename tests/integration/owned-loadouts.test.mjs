@@ -1,0 +1,208 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import { runnerImport } from 'vite';
+import { load } from './load.mjs';
+
+const { createEquipment } = await load('equipment');
+const { createProgression } = await load('progression');
+const { createInventory } = await load('inventory');
+const { createCpuArena } = await load('memory');
+const { ST } = await load('story');
+const { DEFAULT_SKILL_SLOTS } = await load('data');
+const application = async (file) =>
+  (await runnerImport(resolve('src/application', file + '.ts'), { configFile: false })).module;
+const { createSettlements } = await application('settlements/settle');
+const { initialState } = await application('sessions/state');
+const factories = [];
+for (const file of [
+  'sceneQueries', 'playerCreation', 'newAdventure', 'saveSlots', 'inventoryMenu', 'interaction',
+  'advancement', 'playerActions', 'npcActivity', 'menus', 'playtestControls', 'townDialogue', 'pickupRewards', 'monsterActivity', 'nightTides', 'anchorActions',
+]) {
+  const module = await application('sessions/' + file);
+  factories.push(module['create' + file[0].toUpperCase() + file.slice(1)]);
+}
+
+const noop = () => {};
+function game(t, commit = createSettlements().commit) {
+  t.mock.getter(navigator, 'hardwareConcurrency', () => 2);
+  const world = {
+    playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+    tileKindAt: () => 'grass', circleBlocked: () => false,
+  };
+  const g = initialState(createInventory(), {}, {}, world, {}, createCpuArena(1024 * 1024), () => g);
+  for (const create of factories) Object.assign(g, create(g, commit));
+  Object.assign(g, {
+    audio: { setMusic: noop, play: noop }, addToast: noop, burst: noop, markExplored: noop,
+    applyStrongholdOccupation: noop, reconcileProgress: noop, saveNow: t.mock.fn(), clearMonsterFrames: noop,
+  });
+  g.resetRun();
+  t.after(() => g.dispose());
+  return g;
+}
+
+test('equipment rejects stale and unowned trades and isolates old snapshots', () => {
+  const gear = createEquipment();
+  const empty = gear.read();
+  gear.grantWeapon();
+  const start = gear.read();
+  assert.deepEqual(empty, createEquipment().read());
+  assert.equal(gear.cycleWeapon(false).kind, 'buy');
+  assert.equal(gear.cycleOutfit(false), null);
+  assert.equal(gear.read(), start);
+  const unowned = gear.prepare({ ...start, equip: 'iron_sword' });
+  assert.equal(unowned.valid(), false);
+  assert.throws(unowned.apply);
+  for (const levels of [{ iron_sword: 1, gale_dualblade: 0 }, { iron_sword: 0, gale_dualblade: -1 }]) {
+    assert.equal(gear.prepare({ ...start, levels }).valid(), false);
+  }
+  assert.equal(gear.prepare({ ...start, ownedWeapons: ['apprentice_sword', 'apprentice_sword'] }).valid(), false);
+  const stale = gear.prepare(start);
+  gear.grantAccessory('boots');
+  assert.equal(stale.valid(), false);
+  assert.throws(stale.apply);
+  assert.equal(start.equipment.boots, false);
+  assert.equal(gear.read().equipment.boots, true);
+  for (const value of [start, start.equipment, start.levels, start.ownedWeapons]) assert.ok(Object.isFrozen(value));
+});
+
+test('purchase failure keeps alternate selection, success and refinement save exactly once each', (t) => {
+  const g = game(t);
+  g.buySwordFromGeln();
+  assert.equal(g.equipment.sword, false);
+  g.inventory.grant({ coin: 20 });
+  g.buySwordFromGeln();
+  g.buyOutfitFromLily();
+  assert.equal(g.items.coin, 0);
+  assert.equal(g.currentOutfit(), 'adventurer');
+  g.cycleOutfit();
+  assert.equal(g.currentOutfit(), 'civil');
+  const saves = g.saveNow.mock.callCount();
+  g.alternateWeapon = true;
+  g.cycleWeapon();
+  assert.equal(g.alternateWeapon, true);
+  assert.equal(g.equipment.weapon, 'apprentice_sword');
+  assert.equal(g.saveNow.mock.callCount(), saves);
+  g.inventory.grant({ coin: 200, gel: 4, herb: 3 });
+  g.cycleWeapon();
+  assert.equal(g.alternateWeapon, false);
+  assert.equal(g.equipment.weapon, 'gale_dualblade');
+  assert.equal(g.saveNow.mock.callCount(), saves + 1);
+  g.transact({ kind: 'upgrade', id: 'gale_dualblade' });
+  assert.equal(g.levels.gale_dualblade, 1);
+  assert.equal(g.saveNow.mock.callCount(), saves + 2);
+  g.cycleWeapon();
+  assert.equal(g.equipment.weapon, 'apprentice_sword');
+});
+
+test('late settlement error undoes both payment and weapon acquisition without saving', (t) => {
+  const { commit } = createSettlements();
+  const g = game(t, (changes) => commit([...changes, {
+    valid: () => true, rollback: noop, apply() {
+      assert.equal(g.equipment.weapon, 'iron_sword');
+      assert.equal(g.items.coin, 0);
+      throw new Error('late failure');
+    },
+  }]));
+  g.debugGiveWeapon('apprentice_sword');
+  g.inventory.grant({ coin: 30 });
+  const before = g.gear.read();
+  assert.throws(() => g.cycleWeapon(), /late failure/);
+  assert.equal(g.gear.read(), before);
+  assert.equal(g.items.coin, 30);
+  assert.equal(g.saveNow.mock.callCount(), 0);
+});
+
+test('skill commands preserve earlier snapshots through lock, swap, cap and exhausted points', (t) => {
+  const g = game(t);
+  const empty = g.progression.read();
+  g.debugGrantPoints(1);
+  assert.equal(g.tryUpgradeSkill(1), false);
+  assert.equal(g.assignSkillSlot(1, 1), false);
+  assert.equal(g.skillPoints, 1);
+  g.story.learnFire();
+  assert.equal(g.assignSkillSlot(1, 1), true);
+  assert.deepEqual(g.skillSlots, ['rewrite', 'fire', 'jump_slash']);
+  assert.equal(g.tryUpgradeSkill(1), true);
+  assert.equal(g.tryUpgradeSkill(1), false);
+  g.gainExp(106);
+  assert.equal(g.skillPoints, 2);
+  assert.equal(g.tryUpgradeSkill(1), true);
+  assert.equal(g.tryUpgradeSkill(1), true);
+  g.debugGrantPoints(1);
+  assert.equal(g.tryUpgradeSkill(1), false);
+  assert.equal(g.skillPoints, 1);
+  assert.equal(g.skills.fire, 3);
+  assert.deepEqual(empty, createProgression().read());
+  for (const value of [g.progression.read(), g.skills, g.skillSlots]) assert.ok(Object.isFrozen(value));
+});
+
+test('reset and load detach all save fields and keep debug grant and slot semantics', (t) => {
+  const g = game(t);
+  g.debugGiveWeapon('iron_sword');
+  g.debugGiveWeapon('gale_dualblade', false);
+  g.debugGiveWeapon('iron_sword');
+  g.inventory.grant({ coin: 8, ear: 1, gel: 2 });
+  g.transact({ kind: 'upgrade', id: 'iron_sword' });
+  g.debugSetSlot(0, 'gust');
+  g.debugSetSlot(3, 'fire');
+  g.debugGrantPoints(2);
+  assert.ok(g.tryUpgradeSkill(0));
+  const save = g.collectSave(0);
+  g.resetRun();
+  assert.deepEqual(g.gear.read(), createEquipment().read());
+  assert.deepEqual(g.progression.read(), createProgression().read());
+  g.applySave(save);
+  save.equipment.weapon = '';
+  save.ownedWeapons.length = 0;
+  save.levels.iron_sword = 0;
+  save.skillSlots.length = 0;
+  save.skills.slash = 0;
+  save.skillPoints = 0;
+  assert.equal(g.equipment.weapon, 'iron_sword');
+  assert.deepEqual(g.ownedWeapons, ['iron_sword', 'gale_dualblade']);
+  assert.equal(g.levels.iron_sword, 1);
+  assert.deepEqual(g.skillSlots, ['gust', ...DEFAULT_SKILL_SLOTS.slice(1)]);
+  assert.equal(g.skills.slash, 1);
+  assert.equal(g.skillPoints, 1);
+});
+
+test('Aila awards the point only on the first accepted dialogue completion', (t) => {
+  const g = game(t);
+  g.quests.restore({ ...g.quest, stage: ST.AILA });
+  let complete;
+  g.say = (_name, _portrait, _lines, done) => { complete = done; };
+  g.openNpcDialogue({ id: 'aila', x: 1, y: 2 });
+  assert.equal(g.skillPoints, 0);
+  complete();
+  complete();
+  assert.equal(g.skillPoints, 1);
+  assert.equal(g.items.ink, 6);
+  assert.equal(g.flags.rewriteUnlocked, true);
+  assert.equal(g.saveNow.mock.callCount(), 1);
+});
+
+for (const branch of ['light', 'stone']) {
+  test(branch + ' grants the correct accessory only after victory, recapture grants no extra point', (t) => {
+    const g = game(t);
+    assert.equal(g.debugCapture('pond'), false);
+    g.quests.restore({ ...g.quest, stage: ST.ANCHORS });
+    assert.equal(g.debugCapture('pond'), true);
+    assert.equal(g.skillPoints, 1);
+    g.loseStronghold('pond');
+    assert.equal(g.debugCapture('pond'), true);
+    assert.equal(g.skillPoints, 1);
+    g.side = branch;
+    assert.equal(g.debugTideNow(), true);
+    g.debugResolveTide(false);
+    assert.equal(g.equipment.boots || g.equipment.amulet, false);
+    assert.equal(g.debugTideNow(), true);
+    const before = g.items;
+    g.debugResolveTide(true);
+    g.debugResolveTide(true);
+    assert.equal(g.equipment.boots, branch === 'light');
+    assert.equal(g.equipment.amulet, branch === 'stone');
+    assert.equal(g.items.potion - before.potion, branch === 'light' ? 3 : 0);
+    assert.equal(g.items.ink - before.ink, branch === 'stone' ? 10 : 2);
+  });
+}

@@ -1,43 +1,34 @@
+import { createMenuFocus } from '../../ui';
+import { createSlotStore } from '../../saves';
+import { webSaveImport, type PickSaveFile, type webDevices } from '../../platform';
+import { createEquipment } from '../../equipment';
+import { createConversation } from '../../dialogue';
+import { createWorldClock } from '../../world';
 import { type Assets } from '../../assets';
 import { AudioEngine } from '../../audio';
 import { createCombat } from '../../combat';
-import type {
-  DialogueState,
-  FloatingText,
-  Interactable,
-  Monster,
-  Npc,
-  Pickup,
-  Projectile,
-  Toast,
-} from '../../data';
+import type { FloatingText, Interactable, Monster, Npc, Pickup, Projectile, Toast } from '../../data';
 import {
-  DEFAULT_OUTFIT_ID,
-  DEFAULT_SKILL_SLOTS,
   EXPLORE_GRID,
   H,
   PLACES,
   TILE,
   W,
-  type ActiveSkillId,
-  type OutfitId,
   type PoiSave,
   type StrongholdId,
-  type WeaponId,
 } from '../../data';
 import { createParticleCloud } from '../../effects';
 import type { Input } from '../../input';
 import type { CpuArena } from '../../memory';
-import { type QuestState } from '../../quests';
-import { type SaveData } from '../../saves';
+import { createStory } from '../../story';
+import { createQuests, type QuestState } from '../../quests';
 import { PrologueScene } from '../../scenes';
-import { type World } from '../../world';
+import { createNightTide, type World } from '../../world';
 import { createRandomStreams } from '../random-streams/random';
 import type { SessionCommands } from './commands';
 import { createEntities } from './entities';
-import { freshFlags, freshStrongholds, playerAt } from './initialActors';
+import { freshStrongholds, createPlayerRuntime } from './initialActors';
 import {
-  BASE_HP,
   DashState,
   DungeonState,
   JumpState,
@@ -45,24 +36,73 @@ import {
   Mode,
   PendingSkill,
   PrologueMode,
-  SkillKey,
   SlashArcFx,
-  TideState,
 } from './rules';
 
+function createSaveImport(pick: PickSaveFile) {
+  let generation = 0;
+  let pending: (() => void) | undefined;
+  let disposed = false;
+
+  function cancel() {
+    generation++;
+    const stop = pending;
+    pending = undefined;
+    stop?.();
+  }
+
+  function start(complete: Parameters<PickSaveFile>[0]) {
+    if (disposed) return;
+    cancel();
+    const request = generation;
+    const stop = pick((result) => {
+      if (request !== generation) return;
+      cancel();
+      complete(result);
+    });
+    // A denied picker can finish before it returns its cleanup function.
+    if (request === generation) pending = stop;
+    else stop();
+  }
+
+  return {
+    start, cancel,
+    dispose() {
+      disposed = true;
+      cancel();
+    },
+  };
+}
+
 export function initialState(
+  inventory: ReturnType<typeof import('../../inventory').createInventory>,
   assets: Assets,
   ctx: CanvasRenderingContext2D,
   world: World,
   input: Input,
   arena: CpuArena,
   current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster'> & { simTick: number },
+  quests = createQuests(),
+  story = createStory(),
+  devices?: ReturnType<typeof webDevices>,
+  preview = false,
+  pickSaveFile = webSaveImport(),
 ) {
+  const saveImport = createSaveImport(pickSaveFile);
+  let mode: Mode = 'title';
+  const gear = createEquipment();
+  const focus = createMenuFocus();
+  const actors = createPlayerRuntime(arena, preview);
+  let currentPlayer = actors.reset(world.playerSpawn);
+  const worldClock = createWorldClock();
+  const conversation = createConversation();
+  const nightTide = createNightTide();
   return {
     assets,
     ctx,
     world,
-    audio: AudioEngine(),
+    audio: AudioEngine(devices),
+    slots: createSlotStore(devices?.storage ?? (() => null)),
     simTick: 0,
     nextMonsterId: 1,
     monsterIds: new WeakMap<Monster, number>(),
@@ -74,37 +114,53 @@ export function initialState(
       damage: (m, amount, critical) => current().damageMonster(m, amount, 'fire', { crit: critical, kb: 3 }),
     }),
     input,
-    mode: 'title' as Mode,
+    get mode(): Mode { return mode; },
+    set mode(next: Mode) {
+      if (mode === 'slots' && next !== mode) saveImport.cancel();
+      mode = next;
+    },
     time: 0,
-    hours: 20,
-    day: 1,
+    worldClock,
+    get hours() {
+      return worldClock.hours();
+    },
+    get day() {
+      return worldClock.day();
+    },
     playTime: 0,
     fadeIn: 0,
     glitchT: 0,
     deathT: 0,
-    player: playerAt(world.playerSpawn, BASE_HP),
+    get player() { return currentPlayer.player; },
+    get motion() { return currentPlayer.motion; },
+    get vitals() { return currentPlayer.vitals; },
+    get cooldowns() { return currentPlayer.cooldowns; },
+    resetPlayer() {
+      currentPlayer = actors.reset(world.playerSpawn);
+    },
     npcs: [] as Npc[],
     monsters: [] as Monster[],
     pickups: [] as Pickup[],
     projectiles: [] as Projectile[],
+    disposePlayer: actors.dispose,
     entities: createEntities(arena),
     particles: createParticleCloud(arena, 512),
     floaters: [] as FloatingText[],
     toasts: [] as Toast[],
     pendingIncome: [] as { name: string; gained: string; count: number }[],
     interactables: [] as Interactable[],
-    dialogue: null as DialogueState | null,
-    panelTab: 0 as 0 | 1 | 2 | 3,
-    pauseSel: 0,
+    conversation,
+    get dialogue() {
+      return conversation.read();
+    },
+    focus,
+    get panelTab() { return focus.tab(); },
+    get pauseSel() { return focus.read('pause'); },
     renderScale: 3,
-    lowDetail:
-      navigator.hardwareConcurrency <= 4 ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      new URLSearchParams(location.search).get('quality') === 'low',
+    lowDetail: devices?.lowDetail() ?? false,
     pauseConfirm: null as number | null,
-    levels: { iron_sword: 0, gale_dualblade: 0 } as SaveData['levels'],
     side: 'idle' as QuestState,
-    forgeSel: 0,
+    get forgeSel() { return focus.read('forge'); },
     forgeMsg: '',
     alternateWeapon: false,
     saveFailed: false,
@@ -127,64 +183,46 @@ export function initialState(
     comboHits: 0,
     cam: { x: 0, y: 0 },
     rng: createRandomStreams(99173),
-    items: { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 },
-    equipment: {
-      sword: false,
-      cloak: false,
-      amulet: false,
-      boots: false,
-      crown: false,
-      weapon: '',
-      outfit: DEFAULT_OUTFIT_ID,
-    } as {
-      sword: boolean;
-      cloak: boolean;
-      amulet: boolean;
-      boots: boolean;
-      crown: boolean;
-      weapon: WeaponId | '';
-      outfit: OutfitId;
+    inventory,
+    get items() {
+      return inventory.read();
     },
-    ownedWeapons: [] as WeaponId[],
-    skillSlots: [...DEFAULT_SKILL_SLOTS] as ActiveSkillId[],
-    quest: { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false },
+    gear,
+    get progression() { return currentPlayer.progression; },
+    get equipment() { return gear.read().equipment; },
+    get ownedWeapons() { return gear.read().ownedWeapons; },
+    get levels() { return gear.read().levels; },
+    get skills() { return currentPlayer.progression.read().skills; },
+    get skillPoints() { return currentPlayer.progression.read().skillPoints; },
+    get skillSlots() { return currentPlayer.progression.read().skillSlots; },
+    quests,
+    get quest() {
+      return quests.read();
+    },
     prologueSeen: false,
     prologueMode: 'none' as PrologueMode,
     prologue: null as PrologueScene | null,
     activeSlot: null as number | null,
-    titleSel: 0,
-    slotSel: 0,
+    get titleSel() { return focus.read('title'); },
+    get slotSel() { return focus.read('slots'); },
     slotMode: 'manage' as 'new' | 'manage',
     slotConfirm: null as { kind: 'delete' | 'overwrite'; slot: number; sel: number } | null,
     slotMsg: '',
     saveTimer: 9,
-    importInput: null as HTMLInputElement | null,
-    skills: {
-      slash: 0,
-      fire: 0,
-      ward: 0,
-      step: 0,
-      rewrite: 0,
-      jumpSlash: 0,
-      starlight: 0,
-      gust: 0,
-      crescent: 0,
-    } as Record<SkillKey, number>,
-    skillPoints: 0,
-    skillSel: 0,
+    saveImport,
+    get skillSel() { return focus.read('skill'); },
     panelMsg: null as string | null,
     panelMsgT: 0,
     strongholds: freshStrongholds(),
-    tide: {
-      active: false,
-      strongholdId: null,
-      timeLeft: 0,
-      waveTotal: 0,
-      waveLeft: 0,
-      damaged: false,
-    } as TideState,
+    nightTide,
+    get tide() {
+      return nightTide.read();
+    },
     nextTideAbs: 21,
-    flags: freshFlags(),
+    story,
+    get flags() {
+      return story.read();
+    },
     anchorId: null as StrongholdId | null,
     anchorMsg: '',
     anchorTeleport: false,
@@ -195,7 +233,7 @@ export function initialState(
     thought: null as { text: string; t: number } | null,
     reviveFxT: 0,
     dungeonReturnPos: { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE },
-    endingSel: 0,
+    get endingSel() { return focus.read('ending'); },
     cutsceneFlash: false,
     inDungeon: false,
     dungeon: null as DungeonState | null,

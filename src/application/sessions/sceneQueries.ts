@@ -7,7 +7,13 @@ import type { PlayState } from './state';
 export function createSceneQueries(
   session: Pick<
     PlayState,
+    | 'world'
+    | 'saveImport'
+    | 'conversation'
     | 'combatEvents'
+    | 'clearMonsterFrames'
+    | 'entities'
+    | 'disposePlayer'
     | 'particles'
     | 'arcFx'
     | 'floaters'
@@ -94,9 +100,16 @@ export function createSceneQueries(
     });
   }
 
-  /** Clear combat subscriptions owned by this game source. */
+  /** Detach registered objects before the runtime resets its CPU arena. */
   function dispose(): void {
+    session.world.navigation?.dispose();
+    session.saveImport.dispose();
+    session.conversation.close();
     session.combatEvents.destroy();
+    session.clearMonsterFrames();
+    session.particles.dispose();
+    session.disposePlayer();
+    session.entities.dispose();
   }
 
   function activeSceneId(): SceneSnapshotId {

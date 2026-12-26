@@ -2,12 +2,28 @@
 
 [模块索引](README.md) · [目标目录](../../../src/equipment/) · [架构契约](../architecture.md)
 
-公开入口为 `src/equipment/index.ts`（目标协议）。允许直接依赖：inventory、data。
+公开入口为 `src/equipment/index.ts`。允许直接依赖：inventory、data。
 
 | 契约 | 约束 |
 | --- | --- |
-| 输入 | 装备意图、物品持有查询 |
-| 输出 | 装备槽快照、属性加成 |
-| 独占状态 | 槽位到物品的引用 |
+| 输入 | 装备意图、交易报价中的武器结果、已规范化的存档字段 |
+| 输出 | 冻结的 EquipmentSnapshot、轮换结果、可回滚的交易变更 |
+| 独占状态 | 装备槽、已持有的武器、武器强化等级 |
 | 副作用与清理 | 更新槽位，不复制物品或直接改角色属性 |
 | 验收场景 | 未持有时换装失败且原装备保留 |
+
+## 武器与时装轮换
+
+每局创建一个 `gear = createEquipment()`。应用用 getter 将 `gear.read()` 的 equipment、ownedWeapons、levels 投影到原字段。快照及子对象均冻结，后续命令不会改变旧快照。重开调用 `reset()`，读档用 `restore({ equipment, ownedWeapons, levels })` 复制规范化的字段。没有全局状态或订阅。
+
+应用扣款后用 `gear.grantWeapon()` 获得并装备初始短剑，或用 `gear.grantCloak()` 获得并穿上冒险装。剧情、角色生命、音效和保存由应用协调。守夜奖励用 `gear.grantAccessory('boots')` 或 `gear.grantAccessory('amulet')`。调试授予武器可用 `gear.grantWeapon(id, false)` 保留当前选择。
+
+- `nextWeaponId(current, alternate)` 按武器目录循环前进一项，跳选时前进两项。预览和提交共用该顺序。
+- `planWeaponChange({ sword, current, alternate, owned })` 未持剑返回 `needsSword`。已持有目标时返回 `equip`，可购买的目标返回 `buy`。若持有列表缺少初始短剑，轮换到它时返回 `unchanged`，不发起购买。
+- `planOutfitChange('civil', true)` 返回 `adventurer`，再次切换回 `civil`。没有旧冒险装时返回 `null`。读档时仍用 `resolveOutfit` 处理无效或未持有的时装。
+
+菜单调用 `gear.cycleWeapon(alternate)` 或 `gear.cycleOutfit(hasAdventurerOutfit())`。领域按上述计划提交已持有的选择。返回 buy 时由应用发起交易，失败保留跳选状态。预览直接调用纯函数，不触发命令。
+
+## 交易
+
+应用将报价中的 `gear.prepare({ ownedWeapons, levels, equip })` 与背包、支线和据点变更交给同一个 settlement。prepare 复制输入，拒绝过期快照、重复持有、未持有的目标和非法强化。apply 同时替换三个字段，后续步骤异常时 rollback 恢复原快照。只有整批成功才反馈和保存。见[领域及装配测试](../../../tests/integration/owned-loadouts.test.mjs)。

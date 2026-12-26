@@ -353,10 +353,10 @@ export async function playNightTide({
   await page.evaluate((b) => {
     const g = window.__pixelIsekai.game;
     g.items.coin = b.coin;
-    g.ownedWeapons = b.owned;
-    g.equipment.weapon = b.weapon;
-    g.equipment.outfit = b.outfit;
-    g.equipment.sword = b.sword;
+    g.gear.restore({
+      ...g.gear.read(), ownedWeapons: b.owned,
+      equipment: { ...g.equipment, weapon: b.weapon, outfit: b.outfit, sword: b.sword },
+    });
     g.saveNow();
   }, eqBefore);
   await press('b', 280);

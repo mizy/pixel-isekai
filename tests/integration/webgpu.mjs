@@ -1,3 +1,5 @@
+import { verifyForecast } from '../performance/forecast.mjs';
+import { benchmarkResident } from '../performance/resident.mjs';
 import { benchmarkCandidates } from '../performance/candidates.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
@@ -126,6 +128,8 @@ try {
   console.log('Chrome WebGPU', report);
   const timing = await page.evaluate(benchmarkCandidates);
   console.log('Candidate parity', JSON.stringify(timing));
+  console.log('Resident benchmarks', JSON.stringify(await page.evaluate(benchmarkResident)));
+  console.log('Forecast parity', JSON.stringify(await page.evaluate(verifyForecast)));
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

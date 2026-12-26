@@ -1,3 +1,4 @@
+import { createDeadlineResult } from '../cpu/deadline';
 export type Task<T> = Readonly<{
   deadline: number;
   cpu: () => T;
@@ -12,37 +13,25 @@ export function createScheduler() {
   function dispatch<T>(task: Task<T>) {
     if (disposed) throw new Error('Scheduler disposed');
     if (!Number.isSafeInteger(task.deadline) || task.deadline < 0) throw new RangeError('Invalid deadline');
-    let invalidated = false;
-    let ready: { value: T; overflow: boolean } | undefined;
+    const candidate = createDeadlineResult(task.cpu);
     function finish(produce?: () => T) {
       if (!pending.delete(entry)) return;
       try {
         if (produce) task.commit(produce());
       } finally {
+        candidate.cancel();
         task.release();
       }
     }
     const entry: Pending = {
       cancel: () => finish(),
-      invalidate() {
-        invalidated = true;
-        ready = undefined;
-      },
+      invalidate: candidate.invalidate,
       poll(tick) {
-        if (tick < task.deadline) return;
-        const available = ready;
-        finish(available && !available.overflow ? () => available.value : task.cpu);
+        if (tick >= task.deadline) finish(candidate.take);
       },
     };
     pending.add(entry);
-    return Object.freeze({
-      cancel: entry.cancel,
-      resolve(value: T, overflow = false) {
-        if (invalidated || !pending.has(entry) || ready) return false;
-        ready = { value, overflow };
-        return true;
-      },
-    });
+    return Object.freeze({ cancel: entry.cancel, resolve: candidate.resolve });
   }
   function consume(action: (task: Pending) => void) {
     if (!pending.size) return;

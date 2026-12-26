@@ -19,3 +19,25 @@
 ## 运行时调用
 
 createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildWorldSceneInput 将快照、图集和区块查询转换为 SceneInput。场景只向渲染层交付画面描述，无法发出战斗事件。切换区域时先让旧命中订阅失效，再清理粒子、飘字、弧光、目标和待执行动作。图形宿主的首帧提交前重新查询当前场景，避免异步初始化完成后显示旧区域。
+
+主世界和地牢共享 `monsterFrame(selection)` 查询。快照携带预警状态，场景将擦除团（eraser）和哥布林王的可用帧放入按深度排序的精灵列表。缺少查询或返回 null 时由原画布绘制，避免漏画和重复绘制。新增场景只需提供同一查询，无需拥有帧缓存或访问角色实例。
+
+## 标题、地牢与终章的调用边界
+
+应用从 `src/scenes/index.ts` 导入以下接口。它持有会话、选择位置和确认框，每步只消费一次点击。场景函数使用当步参数，不保存回调或注册命中监听。
+
+- `title/` 的 `titleMenu(selection, timestamps, summary)` 只为最新槽位查询摘要。同一时间优先首槽。应用先取 `titleKeys(pressed)`，再把按键和点击交给 `titleNavigation`。`slotNavigation` 返回按输入顺序执行的操作，确认框打开时只处理切换和确认或取消。`slotAction` 根据模式和占用情况决定读取、新建、提示或请求确认。读写、导入导出、音效和切换仍由应用执行。
+- `dungeon/` 的 `sceneCamera(query)` 对主世界和地牢共用同一限位与像素对齐规则。应用写回视口并设置变换。`drawDungeonLevel(ctx, view, drawHero)` 只绘制当前帧，按背景、灯光、预警、屏障、深度排序实体的顺序执行。叠加层跳过静态画布查询和角色精灵，保留血条。应用随后绘制斩击、锁定、掉落、投射物、粒子和飘字，再用 `dungeonHud(facts)` 生成 UI 视图。暂停时不查询出口。
+- `ending/` 只适配方向键、确认、取消和按钮命中。应用调用 `decideEnding(selection, { ...endingKeys(pressed), clicked: endingButton(click) })`，由 story 处理同帧优先级。应用执行后日谈或保存后返回标题。
+
+验证见 [场景模式测试](../../../tests/integration/scene-modes.test.mjs) 和 [终章切换测试](../../../tests/integration/story-transitions.test.mjs)。切换时继续使用既有订阅清理流程。
+
+## 大世界帧交接
+
+`convertWorldScene` 仍负责角色动作、施法环、投射物和图集选择。主世界区块与地牢静态画布统一用 `terrain.map(groundPatch)` 转成绘制描述，清屏色由 graphics 的 `sceneBackground` 查询提供。场景保留原有视口校验与缺帧回退，主世界继续向 world 查询可见装饰。相机到缓冲区的变换、最终裁剪和绘制深度由 graphics 在提交时计算。场景无需持有 Pixi 对象或释放纹理。验证见 [场景转换测试](../../../tests/integration/visual-scene.test.mjs) 和 [可见帧测试](../../../tests/integration/frame-extract.test.mjs)。
+
+## 场景光源交接
+
+`buildWorldSceneInput(source, assets)` 在 `source.lowDetail === false` 时从快照提取火球光源。大世界另取 `source.nightFactor()`、灯位、灯高、颜色、强度和终章标志，按模拟时间计算脉动并忽略过暗的灯。地牢只接收火球光。敌方火球保留紫色，法球继续由 Canvas 绘制。场景向 graphics 交付数值，不传递会话或游戏实体。
+
+应用在同一次 `paintGpuOverlay` 内查询该帧是否已合成光照。成功时仅略过 Canvas 夜色底层、场景灯光和火球光晕，保留晨昏暖色、喷泉、锚点、人物光、传送门、拖尾、飘字与 HUD。低配、无可见光、无 GPU 或旧命令沿用原画布路径。测试见 [世界光照](../../../tests/integration/world-lighting.test.mjs)。

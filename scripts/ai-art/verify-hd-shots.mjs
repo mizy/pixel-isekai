@@ -171,10 +171,8 @@ await page.evaluate(() => {
   g.player.hp = 88;
   g.player.mp = 24;
   g.player.maxMp = 30;
-  g.skills.slash = 2;
-  g.skills.fire = 1;
   g.quest.totalKills = 18;
-  g.skillPoints = 3;
+  g.progression.restore({ ...g.progression.read(), skills: { ...g.skills, slash: 2, fire: 1 }, skillPoints: 3 });
   g.items = { herb: 3, potion: 2, gel: 4, ear: 2, coin: 150, ink: 14, scroll: 1, crown: 1 };
   g.debugPanel(0);
 });
@@ -290,7 +288,7 @@ await shot(page, 'touch-play');
 await page.evaluate(() => {
   const g = window.__pixelIsekai.game;
   g.player.level = 5;
-  g.skillPoints = 3;
+  g.progression.restore({ ...g.progression.read(), skillPoints: 3 });
   g.items = { herb: 3, potion: 2, gel: 4, ear: 2, coin: 150, ink: 14, scroll: 1, crown: 1 };
   g.debugPanel(3);
 });

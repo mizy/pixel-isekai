@@ -1,3 +1,8 @@
+import { spawnRewriteRing } from '../../effects';
+import {
+  distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
+  skillCooldownDuration, stepLock, targetCenterY,
+} from '../../combat';
 import type { Monster } from '../../data';
 import {
   ACTIVE_SKILL_BY_ID,
@@ -12,7 +17,6 @@ import {
   LOCK_HOLD,
   LOCK_RANGE,
   LOCK_SWITCH_WEIGHT,
-  REWRITE_CD,
   SlashArcFx,
   dirFromVec,
 } from './rules';
@@ -32,6 +36,9 @@ export function createBattleControls(
     | 'time'
     | 'arcFx'
     | 'player'
+    | 'motion'
+    | 'vitals'
+    | 'cooldowns'
     | 'activeMonsters'
     | 'lockTarget'
     | 'monsterCenterY'
@@ -63,8 +70,9 @@ export function createBattleControls(
     | 'rewriteStunDur'
     | 'projectiles'
     | 'particles'
+    | 'lowDetail'
     | 'spawnSlashArc'
-    | 'flags'
+    | 'story'
   >,
 ) {
   // ---------- 探索 / 战斗 ----------
@@ -92,7 +100,7 @@ export function createBattleControls(
   }
 
   function rewriteCdDur(): number {
-    return Math.max(3, REWRITE_CD - session.skills.rewrite * 0.6);
+    return skillCooldownDuration('rewrite', session.skills.rewrite);
   }
 
   // ---------- v1.6 战斗：自动锁定 / 3 段连击 / 3 技能槽 / 打击反馈 ----------
@@ -132,71 +140,36 @@ export function createBattleControls(
   }
 
   function monsterCenterY(m: PlayState['monsters'][number]): number {
-    return m.y - (m.kind === 'goblin_king' ? 20 : 8);
+    return targetCenterY(m.y, m.kind === 'goblin_king');
   }
 
-  /** 自动锁定：最近目标优先 + 当前目标滞回 + 1.25s 锁定时长，离远/死亡自动取消 */
+  function lockView(m: Monster) {
+    return { x: m.x, centerY: session.monsterCenterY(m), dead: m.dead, elite: m.elite };
+  }
+
   function updateAutoLock(dt: number): void {
     const p = session.player;
-    const monsters = session.activeMonsters();
-    if (session.lockTarget) {
-      const lt = session.lockTarget;
-      const d = Math.hypot(lt.x - p.x, session.monsterCenterY(lt) - (p.y - 10));
-      if (lt.dead || monsters.indexOf(lt) < 0 || d > LOCK_CANCEL_RANGE) {
-        session.lockTarget = null;
-        session.lockT = 0;
-      }
-    }
-    session.lockT = Math.max(0, session.lockT - dt);
-    if (session.lockTarget && session.lockT > 0) return;
-    let best: Monster | null = null;
-    let bestScore = Infinity;
-    const [fx, fy] = DIR_VEC[p.dir];
-    for (const m of monsters) {
-      if (m.dead) continue;
-      const dx = m.x - p.x;
-      const dy = session.monsterCenterY(m) - (p.y - 10);
-      const d = Math.hypot(dx, dy);
-      if (d > LOCK_RANGE) continue;
-      const dot = d > 0 ? (dx * fx + dy * fy) / d : 1;
-      let score = d;
-      if (m === session.lockTarget) score -= LOCK_SWITCH_WEIGHT;
-      if (dot > 0.35) score -= 10;
-      if (m.elite) score -= 6;
-      if (score < bestScore) {
-        bestScore = score;
-        best = m;
-      }
-    }
-    if (best && best !== session.lockTarget) {
-      session.lockTarget = best;
-      session.lockT = LOCK_HOLD;
-      session.audio.play('lock');
-    } else if (!best) {
-      session.lockTarget = null;
-    }
+    const lock = stepLock(
+      p, DIR_VEC[p.dir], session.activeMonsters(), lockView, session.lockTarget, session.lockT, dt,
+      { range: LOCK_RANGE, cancel: LOCK_CANCEL_RANGE, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
+    );
+    session.lockTarget = lock.target;
+    session.lockT = lock.remaining;
+    if (lock.acquired) session.audio.play('lock');
   }
 
-  /** 当前瞄准向量：优先锁定目标（技能/普攻自动对准），无目标时按朝向 */
+  function direction() {
+    const t = liveTarget(session.lockTarget);
+    return lockDirection(session.player, t ? lockView(t) : null, LOCK_CANCEL_RANGE);
+  }
+
   function aimVec(): { x: number; y: number; hasTarget: boolean } {
-    const p = session.player;
-    const t = session.lockTarget;
-    if (t && !t.dead) {
-      const dx = t.x - p.x;
-      const dy = session.monsterCenterY(t) - (p.y - 10);
-      const d = Math.hypot(dx, dy);
-      if (d > 0.01 && d < LOCK_CANCEL_RANGE + 40) return { x: dx / d, y: dy / d, hasTarget: true };
-    }
-    const [fx, fy] = DIR_VEC[p.dir];
-    return { x: fx, y: fy, hasTarget: false };
+    return lockAim(direction(), DIR_VEC[session.player.dir]);
   }
 
   function faceLock(): void {
-    const t = session.lockTarget;
-    if (!t || t.dead) return;
-    const dx = t.x - session.player.x;
-    const dy = session.monsterCenterY(t) - (session.player.y - 10);
-    if (Math.hypot(dx, dy) < LOCK_CANCEL_RANGE + 40) session.player.dir = dirFromVec(dx, dy);
+    const delta = direction();
+    if (delta) session.motion.face(dirFromVec(delta.x, delta.y));
   }
 
   /** J 普攻 / K·L·U 技能槽输入（主世界与地牢共用；技能键跟随当前槽位） */
@@ -232,6 +205,7 @@ export function createBattleControls(
 
   /** 主动技能槽入口：校验解锁 / 冷却 / MP，普攻可取消接技能 */
   function tryActiveSkill(id: ActiveSkillId, slot: number): void {
+    if (!session.cooldowns.active() || !session.vitals.active()) return;
     const p = session.player;
     const def = ACTIVE_SKILL_BY_ID[id];
     if (!def) return;
@@ -270,16 +244,12 @@ export function createBattleControls(
     }
     // 普攻取消接技能：清掉挥砍/后摇，立即进入技能前摇
     if (p.attackT > 0) {
-      p.attackT = 0;
-      p.attackElapsed = 0;
-      p.attackHitDone = true;
+      session.motion.interrupt();
       session.jBuffered = false;
     }
-    p.mp -= def.mp;
+    if (!session.vitals.spendMana(def.mp)) return;
     const cdDur = session.skillCooldown(id);
-    p.skillCd[id] = cdDur;
-    if (id === 'fire') p.castCd = cdDur;
-    if (id === 'rewrite') p.rewriteCd = cdDur;
+    session.cooldowns.start(id, cdDur);
     session.faceLock();
     session.pendingSkill = {
       id,
@@ -288,7 +258,7 @@ export function createBattleControls(
       recover: def.recover,
       target: session.lockTarget,
     };
-    if (id === 'fire' || id === 'rewrite') p.castT = 0.34;
+    if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);
     void slot;
   }
 
@@ -318,53 +288,36 @@ export function createBattleControls(
   /** 像素改写（6 MP）：一格像素屏障挡下一次伤害 + 定身附近小怪 + 清除附近敌方弹道 */
   function executeRewrite(): void {
     const p = session.player;
-    p.barrierT = session.rewriteBarrierDur();
+    session.motion.barrier(session.rewriteBarrierDur());
     const stun = session.rewriteStunDur();
     let stunned = 0;
-    for (const m of session.activeMonsters()) {
-      if (m.dead) continue;
-      const d = Math.hypot(m.x - p.x, m.y - p.y);
-      if (m.kind === 'goblin_king') {
-        if (d < 120) {
-          m.stunT = Math.max(m.stunT ?? 0, 0.9 + session.skills.rewrite * 0.2);
-          m.bossTelegraph = 0;
-          m.bossMove = null;
-          stunned++;
-        }
-      } else if (d < 68 + session.skills.rewrite * 6) {
-        m.stunT = Math.max(m.stunT ?? 0, stun);
-        stunned++;
+    for (const m of distinctTargets(session.activeMonsters())) {
+      const impact = rewriteImpact(p, m, m.kind === 'goblin_king', session.skills.rewrite, stun);
+      if (!impact) continue;
+      m.stunT = Math.max(m.stunT ?? 0, impact.stun);
+      if (impact.interrupt) {
+        m.bossTelegraph = 0;
+        m.bossMove = null;
       }
+      stunned++;
     }
     let cleared = 0;
     session.projectiles = session.projectiles.filter((pr) => {
-      if (pr.owner === 'enemy' && Math.hypot(pr.x - p.x, pr.y - (p.y - 10)) < 90) {
+      if (rewriteClears(p, pr, pr.owner === 'enemy')) {
+        session.particles.cancelTrail(pr);
         cleared++;
         return false;
       }
       return true;
     });
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2;
-      session.particles.spawn({
-        x: p.x + Math.cos(a) * 22,
-        y: p.y - 10 + Math.sin(a) * 16,
-        vx: Math.cos(a) * 30,
-        vy: Math.sin(a) * 22 - 8,
-        life: 0.5,
-        maxLife: 0.5,
-        color: i % 2 === 0 ? '#c9b8ff' : '#7fe7ff',
-        size: 3,
-        gravity: 0,
-      });
-    }
+    spawnRewriteRing(session.particles, p, session.lowDetail);
     session.spawnSlashArc(p.x, p.y - 10, 0, 30, Math.PI * 2, '#c9b8ff', '#7fe7ff', 0.32, 'ring');
     session.addFloater(p.x, p.y - 44, '像素改写！', '#e0d4ff');
     session.addToast(
       `像素改写：屏障就绪${stunned > 0 ? ` · 定身 ${stunned} 个目标` : ''}${cleared > 0 ? ` · 清除 ${cleared} 发弹道` : ''}`,
       '#c9b8ff',
     );
-    session.flags.rewriteTried = true;
+    session.story.tryRewrite();
     session.audio.play('scroll');
     session.audio.play('fireball');
   }

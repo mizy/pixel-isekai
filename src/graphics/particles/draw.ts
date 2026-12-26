@@ -1,0 +1,69 @@
+export type ParticleFactory = (
+  device: GPUDevice,
+  bindings: readonly GPUBufferBinding[],
+) => Promise<{
+  stageOrigin?(slot: number, x: number, y: number, time: number): void;
+  encode(encoder: GPUCommandEncoder, count: number): void;
+}>;
+
+export async function createParticleDraw(
+  device: GPUDevice,
+  context: GPUCanvasContext,
+  factory: ParticleFactory,
+  params: GPUBuffer,
+  instances: Required<GPUBufferBinding>,
+  layout: {
+    readonly shader: string;
+    readonly inputs?: readonly GPUBufferBinding[];
+    readonly vertexColumns: number;
+    readonly additive?: boolean;
+  },
+) {
+  const bindings = [{ buffer: params }, ...(layout.inputs ?? []), instances];
+  const kernel = await factory(device, bindings);
+  const module = device.createShaderModule({ code: layout.shader, label: instances.buffer.label });
+  const attributes = Array.from(
+    { length: layout.vertexColumns },
+    (_, shaderLocation): GPUVertexAttribute => ({
+      shaderLocation,
+      offset: shaderLocation * 16,
+      format: 'float32x4',
+    }),
+  );
+  const target: GPUColorTargetState = {
+    format: context.getConfiguration()?.format ?? navigator.gpu.getPreferredCanvasFormat(),
+  };
+  if (layout.additive) {
+    target.blend = {
+      color: { srcFactor: 'src-alpha', dstFactor: 'one' },
+      alpha: { srcFactor: 'one', dstFactor: 'one' },
+    };
+  }
+  const pipeline = await device.createRenderPipelineAsync({
+    layout: 'auto',
+    vertex: {
+      module,
+      entryPoint: 'vert',
+      buffers: [{ arrayStride: attributes.length * 16, stepMode: 'instance', attributes }],
+    },
+    fragment: { module, entryPoint: 'frag', targets: [target] },
+    primitive: { topology: 'triangle-strip' },
+  });
+  const draw = (data: Float32Array<ArrayBuffer>, count: number) => {
+    if (!count) return;
+    const encoder = device.createCommandEncoder({ label: instances.buffer.label });
+    kernel.encode(encoder, count);
+    device.queue.writeBuffer(params, 0, data);
+    const pass = encoder.beginRenderPass({
+      colorAttachments: [
+        { view: context.getCurrentTexture().createView(), loadOp: 'load', storeOp: 'store' },
+      ],
+    });
+    pass.setPipeline(pipeline);
+    pass.setVertexBuffer(0, instances.buffer, instances.offset, instances.size);
+    pass.draw(4, count);
+    pass.end();
+    device.queue.submit([encoder.finish()]);
+  };
+  return Object.assign(draw, { stageOrigin: kernel.stageOrigin });
+}

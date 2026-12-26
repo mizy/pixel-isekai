@@ -1,4 +1,21 @@
 export * from './attacks/hit';
 export * from './attacks/notifications';
+export * from './attacks/sword';
 export { createProjectileSweep } from './projectiles/sweep';
+export { createProjectileRoster, PROJECTILE_NUMERIC_FIELDS } from './projectiles/roster';
+export type {
+  ProjectileAdvanceReceipt,
+  ProjectileNumericField,
+  ProjectileRoster,
+} from './projectiles/roster';
+export { FLIGHT_TRAIL_RESET, steerFlight, stepFlight } from './projectiles/flight';
+export type { FlightPoint, FlightState, FlightStep, FlightVelocity } from './projectiles/flight';
 export {candidateLayout,createCandidateKernel} from './projectiles/shaders/candidates';
+export * from './skills/strikes';
+export * from './skills/phases';
+export { createPlayerCooldowns, skillCooldownDuration, REWRITE_CD } from './cooldowns/player';
+export * from './targeting/lock';
+export * from './damage/impact';
+export * from './encounters/dungeon';
+export * from './damage/swing';
+export { createProjectileForecast } from './projectiles/forecast';

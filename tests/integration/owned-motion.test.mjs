@@ -1,0 +1,225 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+
+const load = async path => (await runnerImport(resolve('src', path + '.ts'), { configFile: false })).module;
+const { createCpuArena } = await load('memory/index');
+const { createPlayerMotion } = await load('characters/index');
+const { createInventory } = await load('inventory/index');
+const { initialState } = await load('application/sessions/state');
+const { createPlayerRuntime } = await load('application/sessions/initialActors');
+const factories = [];
+for (const name of [
+  'sceneQueries', 'playerCreation', 'newAdventure', 'saveSlots', 'movement', 'dungeonEncounter',
+  'menus', 'injuryAndLoot', 'skillPhases', 'battleControls', 'advancement', 'playerActions', 'npcActivity',
+]) {
+  const module = await load('application/sessions/' + name);
+  factories.push(module['create' + name[0].toUpperCase() + name.slice(1)]);
+}
+
+const spawn = { x: 80, y: 100 };
+const mod = { boots: 0, stepBonus: 0, sprint: false, attacking: false };
+const noop = () => {};
+const open = { moveWithCollision(p, dx, dy) { p.x += dx; p.y += dy; } };
+const pos = p => [p.x, p.y];
+
+function game(t) {
+  t.mock.getter(navigator, 'hardwareConcurrency', () => 2);
+  const world = {
+    ...open, playerSpawn: { ...spawn }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+    tileKindAt: () => 'grass', circleBlocked: () => false,
+  };
+  const input = { axis: () => ({ mag: 0 }), isSprinting: () => false };
+  const g = initialState(createInventory(), {}, {}, world, input, createCpuArena(1024 * 1024), () => g);
+  for (const factory of factories) Object.assign(g, factory(g, noop));
+  Object.assign(g, {
+    audio: { play: noop, setMusic: noop }, down: key => key === 'd', pressed: () => false,
+    markExplored: noop, applyStrongholdOccupation: noop, reconcileProgress: noop, clearMonsterFrames: noop,
+    addToast: noop, saveNow: noop, addFloater: noop, burst: noop, stepBonus: () => 0,
+  });
+  g.resetRun();
+  g.mode = 'play';
+  return g;
+}
+
+test('invalid input and rejected collision cannot partially commit positions, timers or phase', () => {
+  const owner = createPlayerMotion(createCpuArena(512));
+  const m = owner.reset(spawn);
+  assert.throws(() => owner.reset({ x: NaN, y: 1 }));
+  assert.equal(m.relocate({ x: -1, y: Infinity }), false);
+  assert.equal(m.walk(open, 1, 0, mod, -1), false);
+  assert.equal(m.walk(open, NaN, 1, mod, 1), false);
+  assert.equal(m.walk({ moveWithCollision(p) { p.x = 0; p.y = NaN; } }, 1, 1, mod, 1), false);
+  assert.equal(m.receiveHit({ hurtT: 1, flashT: NaN, invulnT: 2 }), false);
+  assert.equal(m.starlight(1, 0.5), false);
+  assert.equal(m.advanceTimers(-0.1), false);
+  assert.deepEqual(['x', 'y', 'animT', 'hurtT', 'invulnT', 'starlightT'].map(m.read), [80, 100, 0, 0, 0, 0]);
+  assert.equal(m.startSwing(2, 0.25, 0.1, 0.5), true);
+  m.starlight(0.5, 2);
+  m.advanceTimers(0.25);
+  assert.deepEqual(['attackT', 'attackHitDone', 'starlightCharges'].map(m.read), [0, true, 2]);
+  m.advanceTimers(0.25);
+  assert.deepEqual(['comboT', 'starlightCharges'].map(m.read), [0, 0]);
+});
+
+test('row reuse, disposal and arena invalidation isolate commands, retained points and debug references', () => {
+  const arena = createCpuArena(512);
+  const a = createPlayerRuntime(arena, true);
+  const b = createPlayerRuntime(createCpuArena(512)).reset(spawn);
+  const old = a.reset(spawn);
+  assert.equal('debugSet' in old.motion, false);
+  assert.throws(() => a.reset(spawn, NaN));
+  old.player.x = 0;
+  assert.equal(old.motion.read('x'), 0);
+  assert.equal(b.player.x, 80);
+  let next;
+  const collision = { moveWithCollision(point) {
+    next = a.reset(spawn);
+    point.x = 900;
+  } };
+  assert.equal(old.motion.displace(collision, 1, 0), false);
+  old.player.x = 777;
+  assert.equal(old.motion.respawn({ x: 999, y: 0 }), false);
+  assert.throws(() => old.player.x, /Expired/);
+  assert.deepEqual(pos(next.player), [80, 100]);
+  arena.reset();
+  assert.equal(next.motion.stop(), false);
+  assert.throws(() => next.player.animT, /Expired/);
+  assert.equal(b.motion.walk(open, 1, 0, mod, 0.5), true);
+  assert.equal(b.player.x, 117);
+  const c = createPlayerRuntime(createCpuArena(512));
+  const run = c.reset(spawn);
+  c.dispose();
+  c.dispose();
+  assert.equal(run.motion.protect(2), false);
+  assert.throws(() => c.reset(spawn));
+});
+
+test('walking uses resolved distance, blocked facing and dialogue protection, knockback preserves phase', t => {
+  const g = game(t);
+  const p = g.player;
+  let scratch;
+  g.world.moveWithCollision = (point, dx, dy, radius) => {
+    assert.equal(radius, 5);
+    assert.notEqual(point, p);
+    scratch = point;
+    point.x += Math.min(dx, 13);
+  };
+  g.movePlayer(1);
+  assert.deepEqual([p.x, p.y, p.animT, p.moving, p.dir], [93, 100, 0.5, true, 'right']);
+  scratch.x = 0;
+  assert.equal(p.x, 93);
+  g.down = key => key === 'w';
+  g.movePlayer(1);
+  assert.deepEqual([p.animT, p.moving, p.dir], [0.5, false, 'up']);
+  g.world.moveWithCollision = open.moveWithCollision;
+  g.damagePlayer(1, { x: 5, y: 100 });
+  assert.ok(p.x > 93);
+  assert.equal(p.animT, 0.5);
+  assert.equal(p.hurtT, 0.26);
+  g.openDialogue([{ speaker: 'NPC', text: 'hi' }]);
+  g.closeDialogue(false);
+  assert.equal(p.invulnT, 2);
+  g.tickPlayerTimers(2);
+  assert.deepEqual([p.invulnT, p.hurtT, p.flashT], [0, 0, 0]);
+  g.dispose();
+});
+
+test('dungeon entry, revival and exit retain the row, saves restore the return point into a new generation', t => {
+  const g = game(t);
+  const { motion, player } = g;
+  g.movePlayer(0.5);
+  const phase = player.animT;
+  const previous = globalThis.document;
+  const ctx = new Proxy({}, { get: () => noop });
+  try {
+    globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+    g.enterDungeon();
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+  assert.deepEqual(pos(player), pos(g.dungeon.data.spawn));
+  assert.deepEqual([player.dir, player.moving, player.invulnT, player.animT], ['down', false, 2, phase]);
+  const home = pos(g.dungeonReturnPos);
+  const save = g.collectSave(0);
+  assert.deepEqual(pos(save.player), home);
+  assert.equal('animT' in save.player, false);
+  motion.relocate({ x: 0, y: 1 });
+  g.deathInDungeon = true;
+  g.updateDead(2.1);
+  assert.deepEqual(pos(player), pos(g.dungeon.data.spawn));
+  g.leaveDungeon();
+  assert.equal(g.motion, motion);
+  assert.deepEqual(pos(player), home);
+  assert.equal(player.dir, 'up');
+  g.applySave(save);
+  assert.equal(motion.active(), false);
+  assert.deepEqual(pos(g.player), home);
+  assert.deepEqual([g.player.dir, g.player.animT, g.player.invulnT], ['down', 0, 0]);
+  save.player.x = -50;
+  save.player.dir = 'bad';
+  g.applySave(save);
+  assert.equal(g.player.x, 24);
+  assert.equal(g.player.dir, 'down');
+  g.world.circleBlocked = () => true;
+  g.applySave(save);
+  assert.deepEqual(pos(g.player), pos(spawn));
+  g.dispose();
+  assert.equal(g.motion.active(), false);
+});
+
+test('dash interrupts the swing, uses full final displacement and leaves walking phase unchanged', t => {
+  const g = game(t);
+  Object.assign(g, {
+    aimVec: () => ({ x: 1, y: 0 }), weaponDef: () => ({ speed: 1 }), skillRank: () => 2,
+    activeMonsters: () => [], faceLock: noop, updateAutoLock: noop, addHitstop: noop,
+    addShake: noop, spawnSlashArc: noop,
+  });
+  g.startSwing();
+  assert.ok(g.player.attackT > 0);
+  g.startGust();
+  assert.equal(g.player.attackT, 0);
+  g.updateCombat(0.1);
+  g.updateCombat(0.1);
+  assert.equal(g.dash, null);
+  assert.deepEqual([g.player.x, g.player.y, g.player.animT], [196, 100, 0]);
+  g.executeStarlight();
+  assert.ok(g.player.starlightCharges > 0);
+  g.tickPlayerTimers(g.player.starlightT);
+  assert.equal(g.player.starlightCharges, 0);
+  g.dispose();
+});
+
+test('jump collision sees only a scratch point and the pre-landing recovery stays observable', t => {
+  const g = game(t);
+  let steps = 0;
+  Object.assign(g, {
+    aimVec: () => ({ x: 1, y: 0 }), weaponDef: () => null, skillRank: () => 2,
+    activeMonsters: () => [], updateAutoLock: noop, addHitstop: noop, addShake: noop, spawnSlashArc: noop,
+    executeSkill: () => g.startJumpSlash(null),
+    pendingSkill: { id: 'jump_slash', target: null, t: 0.2, recover: 0.4 },
+  });
+  g.world.moveWithCollision = point => {
+    steps++;
+    assert.deepEqual(Object.keys(point), ['x', 'y']);
+    assert.equal(g.player.recoverT, 0.4);
+    assert.equal(g.jump, null);
+  };
+  g.updateCombat(0.2);
+  assert.ok(steps > 1);
+  assert.deepEqual(pos(g.player), pos(spawn));
+  assert.equal(g.player.recoverT, 0.16);
+  g.dispose();
+});
+
+test('production player views reject direct writes to owned state', () => {
+  const live = createPlayerRuntime(createCpuArena(512)).reset({x:2,y:3});
+  for (const field of ['x','hp','castT','level','attackCd']) {
+    assert.equal(Reflect.set(live.player,field,42),false);
+  }
+  assert.equal(Reflect.set(live.player.skillCd, 'fire', 42), false);
+  assert.equal(live.motion.face('up'),true);
+  assert.equal(live.player.dir,'up');
+});

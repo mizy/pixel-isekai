@@ -18,10 +18,13 @@ export function createProjectileSweep(identify: (target: Monster) => number) {
     player: Point | null,
     valid: (id: number) => boolean,
     solid: (x: number, y: number) => boolean,
+    candidate?: Readonly<{ id: number; t: number }> | null,
   ) {
     const target = player
       ? { id: 0, t: contactTime(start, end, { x: player.x, y: player.y - 10 }, 13) }
-      : grid.first(start, end, valid);
+      : candidate === undefined
+        ? grid.first(start, end, valid)
+        : candidate;
     const dx = end.x - start.x,
       dy = end.y - start.y;
     const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 2));
@@ -35,5 +38,5 @@ export function createProjectileSweep(identify: (target: Monster) => number) {
     }
     return null;
   }
-  return Object.freeze({ index, trace });
+  return Object.freeze({ index, trace, collisionView: grid.collisionView });
 }

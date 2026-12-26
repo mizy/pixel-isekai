@@ -15,90 +15,11 @@ import {
   drawText,
   wrapText,
 } from '../components/paint';
+import { drawEquipment } from '../equipment/panel';
+import { INV_UI, type InventoryView } from './view';
 
-export interface InventorySkillRow {
-  name: string;
-  icon: number;
-  cost: string;
-  desc: string;
-  locked?: boolean;
-  rank: number;
-  maxRank: number;
-  /** 当前可加点（技能点足够、已解锁、未满级） */
-  canUpgrade?: boolean;
-  /** v1.6：技能类型与槽位归属 */
-  id?: string;
-  kind?: 'basic' | 'active' | 'passive';
-  /** 已装备的槽位下标（0/1/2），未装备为 -1 */
-  equippedSlot?: number;
-}
-
-export interface InventoryView {
-  tab: number;
-  items: readonly { name: string; icon: number; count: number; desc: string }[];
-  skills: readonly InventorySkillRow[];
-  equips: readonly { slot: string; name: string; icon: number; desc: string; equipped?: boolean }[];
-  stats: readonly { label: string; value: string }[];
-  readHint: string | null;
-  skillPoints: number;
-  skillSel: number;
-  skillMsg: string | null;
-  touch?: boolean;
-  /** v1.6：3 个技能槽当前装备的主动技能 id */
-  skillSlots?: readonly string[];
-  /** 角色页属性摘要 + 高清立绘 */
-  hero?: {
-    level: number;
-    hp: number;
-    maxHp: number;
-    mp: number;
-    maxMp: number;
-    swordDmg: number;
-    fireDmg: number;
-    kills: number;
-    ink: number;
-    captured: number;
-    skillPoints: number;
-    actor: number;
-    /** true = 已换上旧冒险装；false = 还穿着现代冲锋衣（兼容旧字段） */
-    outfit?: boolean;
-    /** v1.6：当前时装显示名 */
-    outfitName?: string;
-  };
-}
-
-/** 行囊 / 技能 / 装备 / 角色 四页签面板布局（点击热区与绘制共用） */
-export const INV_UI = {
-  px: 24,
-  py: 4,
-  pw: 432,
-  ph: 262,
-  tabX: 40,
-  tabY: 28,
-  tabW: 92,
-  tabH: 22,
-  tabStep: 98,
-  tabCount: 4,
-  cx: 40,
-  cy: 58,
-  cw: 392,
-  ch: 188,
-  /** v1.6 技能页：左列 9 行 + 右侧详情/槽位/加点 */
-  skillStep: 20,
-  skillH: 19,
-  skillListW: 190,
-  detailX: 240,
-  detailY: 58,
-  detailW: 192,
-  detailH: 188,
-  slotBtnY: 164,
-  slotBtnW: 58,
-  slotBtnH: 24,
-  slotBtnStep: 62,
-  upgradeBtnY: 196,
-  upgradeBtnW: 192,
-  upgradeBtnH: 22,
-} as const;
+export { INV_UI } from './view';
+export type { InventoryView, InventorySkillRow } from './view';
 
 // ---------- 行囊 / 技能 / 装备 / 角色面板（四页签，正文 10–12px） ----------
 export function drawInventoryPanel(
@@ -323,70 +244,7 @@ export function drawInventoryPanel(
       if (view.skillMsg) drawText(ctx, view.skillMsg, W / 2, 226, 10, '#fff2b0', 'center', 600, false);
     }
   } else if (view.tab === 2) {
-    // 装备页 + 属性汇总（武器/时装可点击或 Enter 购买/切换）
-    view.equips.slice(0, 5).forEach((eq, i) => {
-      const iy = cy + i * 29;
-      const selRow = view.skillSel === i;
-      drawInnerBox(ctx, cx, iy, cw, 27, eq.equipped ? 0.62 : selRow ? 0.58 : 0.44);
-      if (selRow) {
-        ctx.strokeStyle = 'rgba(240,199,90,0.65)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(cx + 0.5, iy + 0.5, cw - 1, 26);
-      }
-      drawIcon(ctx, a.icons, eq.icon, cx + 10, iy + 6);
-      drawText(ctx, eq.slot, cx + 32, iy + 8, 10, COLOR.gold, 'left', 700);
-      drawText(
-        ctx,
-        eq.name,
-        cx + 76,
-        iy + 2,
-        11,
-        eq.equipped ? COLOR.text : 'rgba(222,226,240,0.92)',
-        'left',
-        700,
-      );
-      if (eq.slot === '武器' && eq.equipped) drawInnerBox(ctx, cx + cw - 62, iy, 62, 27, 0.85);
-      const status =
-        eq.slot === '武器' && eq.equipped
-          ? '换目标'
-          : eq.equipped
-            ? eq.slot === '时装'
-              ? '着装'
-              : '已装备'
-            : eq.slot === '武器'
-              ? '点击购买/切换'
-              : eq.slot === '时装'
-                ? '点击切换'
-                : eq.slot === '已换下' || eq.slot === '已收纳'
-                  ? '收在行囊'
-                  : eq.slot === '未获得'
-                    ? '未获得'
-                    : '未持有';
-      drawText(
-        ctx,
-        status,
-        cx + cw - 10,
-        iy + 4,
-        10,
-        eq.equipped
-          ? COLOR.cyan
-          : eq.slot === '武器' || eq.slot === '时装'
-            ? '#ffe89a'
-            : eq.slot === '已换下' || eq.slot === '已收纳'
-              ? '#c9b8ff'
-              : '#9aa2c4',
-        'right',
-        700,
-      );
-      drawText(ctx, eq.desc, cx + 76, iy + 15, 10, COLOR.textDim, 'left', 500, false);
-    });
-    const sy = 204;
-    drawInnerBox(ctx, cx, sy, cw, 34, 0.58);
-    view.stats.forEach((st, i) => {
-      const sx = cx + 12 + i * 96;
-      drawText(ctx, st.label, sx, sy + 3, 10, COLOR.textDim, 'left', 500, false);
-      drawText(ctx, st.value, sx, sy + 16, 12, COLOR.text, 'left', 700, false);
-    });
+    drawEquipment(ctx, a, view);
   } else {
     // 角色页同时展示当前服装的肖像和地图动作。
     const bx = px + 14;

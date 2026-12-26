@@ -9,7 +9,7 @@ import {
 } from '../../data';
 import { resolveOutfit } from '../../equipment';
 import { freshFlags, freshStrongholds, playerAt } from './initialActors';
-import { AMULET_MP_REGEN, BASE_HP, BASE_MP_REGEN, CLOAK_HP_BONUS } from './rules';
+import { playerManaRate, playerMaxHp } from '../../characters';
 import type { PlayState } from './state';
 
 export function createPlayerCreation(
@@ -43,11 +43,11 @@ export function createPlayerCreation(
   }
 
   function mpRegenRate(): number {
-    return BASE_MP_REGEN + (session.equipment.amulet ? AMULET_MP_REGEN : 0);
+    return playerManaRate(session.equipment.amulet);
   }
 
   function maxHpAt(level: number): number {
-    return BASE_HP + (session.hasAdventurerOutfit() ? CLOAK_HP_BONUS : 0) + Math.max(0, level - 1) * 15;
+    return playerMaxHp(level, session.hasAdventurerOutfit());
   }
 
   function makePlayer() {

@@ -179,24 +179,11 @@ export function createSettlementPainting(
   }
 
   function renderThought(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
-    const th = session.thought;
-    if (!th) return;
-    const sx = Math.round(session.player.x - camX);
-    const sy = Math.round(session.player.y - camY - 64);
-    const tw = Math.min(320, session.viewW - 16, UI.textWidth(ctx, th.text, 10, 700) + 24);
-    const x = Math.max(8, Math.min(session.viewW - tw - 8, Math.round(sx - tw / 2)));
-    const y = Math.max(114, sy);
-    const a = Math.min(1, th.t / 0.4);
-    ctx.globalAlpha = a;
-    ctx.fillStyle = 'rgba(10,11,26,0.9)';
-    ctx.fillRect(x, y, tw, 22);
-    ctx.fillStyle = 'rgba(192,214,255,0.8)';
-    ctx.fillRect(x, y, tw, 1);
-    ctx.fillRect(x, y + 21, tw, 1);
-    ctx.fillStyle = 'rgba(10,11,26,0.9)';
-    ctx.fillRect(sx - 2, y + 22, 5, 4);
-    UI.drawText(ctx, th.text, x + tw / 2, y + 6, 10, '#e6f5ff', 'center', 700, false);
-    ctx.globalAlpha = 1;
+    if (!session.thought) return;
+    UI.drawHudNotices(ctx, session.assets, {
+      scene: 'map', touch: false, thought: session.thought, toasts: [], time: session.time,
+      hero: { x: session.player.x - camX, y: session.player.y - camY },
+    });
   }
 
   /** 第一页定稿后：喷泉旁浮起金色光点（世界不再重置的兆头） */

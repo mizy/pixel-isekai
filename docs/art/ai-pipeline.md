@@ -109,3 +109,24 @@ node scripts/ai-art/verify-hd-shots.mjs http://localhost:5184
 - 主角全身立绘：`.verify/ai-art/raw/hero-fullbody.png`（2048）→ `public/assets/ai/hero-fullbody.png`（404×1024，≤32 色，透明底）。
 - 环境：tileset 384×192（48×48/格，24 格，≤64 色）；title 1440×810（≤160 色）；建筑/道具为逻辑尺寸 ×3 的 HD PNG；`env.json` 保留逻辑 `ox/oy` 并带 `hdScale:3`。
 - 验收：`pnpm typecheck`、`pnpm build`、`node scripts/playtest.mjs` 98 项全过 + 0 console/page errors；`verify-hd-shots.mjs` 20 项检查全过、33 张截图；证据 `.verify/hd-report.json`、`.shots/hd-*.png`。
+
+## 三视图局部重绘与图集烘焙
+
+[actor-bake.mjs](../../scripts/ai-art/actor-bake.mjs) 接收已解码的独立 RGBA 图层，复用 animation 公开入口校验保护区和采样骨骼。原图、遮罩定义、姿势曲线、手工挂点与候选小图由美术方分别保留。只对有分层标注的 96×96 源帧执行，不猜测成品图集的关节位置。
+
+```js
+import { bakeAtlas, writeAtlas } from './scripts/ai-art/actor-bake.mjs';
+const frameId = 'uniform/down/walk/0';
+const region = { x: 40, y: 80, width: 12, height: 10 };
+const frame = {
+  image: originalRGBA,
+  definition: { frameId, protectedHead, masks: { legs: region } },
+  pose: { dir: 'down', time: 0, phase: 0, stride: 0, moving: true },
+  anchors: { nearHand: { x: 61, y: 72 } },
+  patches: [{ frameId, part: 'legs', region, sourceId: 'boots' }],
+};
+writeAtlas(maskDirectory, bakeAtlas([frame]));
+writeAtlas(reviewDirectory, bakeAtlas([frame], new Map([['boots', bootsRGBA]])));
+```
+
+第一次生成 editable.png 供局部重绘。第二次读取与矩形尺寸完全一致的候选图，透明像素也会覆盖旧像素。输出 atlas.png、三倍最近邻 preview.png、实际替换区域 applied.png 与逐帧 attachments.json。目录必须是新路径，避免覆盖人工修正版。错帧、来源缺失、越界和侵入保护区的候选进入 rejected，保留原像素。缺少手工挂点时输出骨骼推算值，发布前仍需逐帧核对。使用 `node --test tests/integration/actor-bake.test.mjs` 复验三视图、透明像素、挂点与保护区。

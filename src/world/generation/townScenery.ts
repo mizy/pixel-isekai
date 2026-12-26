@@ -1,7 +1,8 @@
+import type { Assets, EnvAssets } from '../../assets';
 import type { Building } from '../../data';
 import { TILE } from '../../data';
 import { drawBuilding } from './buildings';
-import type { spawns } from './spawns';
+import type { worldLayout } from './layout';
 import { solidBottomPad, tileToWorld } from './tiles';
 export type DrawJob = {
   occlude?: number;
@@ -13,8 +14,14 @@ export type DrawJob = {
   y: number;
   draw: (c: CanvasRenderingContext2D) => void;
 };
-export function townScenery(context: ReturnType<typeof spawns>) {
-  const { decor, lanes, guild, buildings, markSolid, addLamp, tileset, env } = context;
+export function townScenery(
+  layout: ReturnType<typeof worldLayout>,
+  tileset: HTMLImageElement,
+  env: EnvAssets | null,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+) {
+  const { decor, lanes, guild, paving } = art ?? {};
+  const { buildings, fronts, walls, addLamp } = layout;
 
   // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
   // 单张 4608×4608 世界画布会在移动端爆内存；改为 16×16 瓦片分块（768×768 HD 缓冲，最多缓存 12 块）。
@@ -193,26 +200,9 @@ export function townScenery(context: ReturnType<typeof spawns>) {
     5: 82,
     8: 130,
   };
-  const fronts = [
-    [0, 142, 153, 5, 7],
-    [2, 142, 136, 5, 5],
-    [1, 152, 170, 5, 5.6],
-    [2, 154, 182, 5, 5.6],
-    [3, 168, 159, 5, 4.6],
-    [4, 176, 158, 5, 4.4],
-    [5, 154, 174, 5, 4.2],
-    [6, 159, 131, 9, 7.5],
-    [8, 163, 153, 5, 5.3],
-    [1, 143, 165, 5, 5.7],
-  ];
   if (lanes) {
     for (const [cell, tx, tz, tiles, high] of fronts) {
       const gate = cell === 6;
-      const start = tx - Math.floor(tiles / 2);
-      if (gate) {
-        markSolid(start, tz - 1, 3, 2);
-        markSolid(start + 6, tz - 1, 3, 2);
-      } else markSolid(start, tz - 1, tiles, 2);
       const x = tileToWorld(tx),
         y = (tz + 1) * TILE;
       const col = cell % 3,
@@ -268,21 +258,21 @@ export function townScenery(context: ReturnType<typeof spawns>) {
     }
   }
   if (guild && lanes) {
-    for (const col of [137, 143, 149, 164, 170, 176]) {
-      const x = col * TILE,
-        y = 132 * TILE;
-      markSolid(col, 131, 6, 1);
+    for (const { tx, tz, tw } of walls) {
+      const x = tx * TILE,
+        y = (tz + 1) * TILE,
+        width = tw * TILE;
       const wallDrop = (solidBottomPad(guild, 391, 606, 355, 137) * 36) / 137;
       jobs.push({
         x0: x,
-        x1: x + 96,
+        x1: x + width,
         y0: y - 36 + wallDrop,
         y1: y + wallDrop,
         y: y - 1,
         radius: 40,
         draw(c) {
           c.imageSmoothingEnabled = true;
-          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36 + wallDrop, 98, 36);
+          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36 + wallDrop, width + 2, 36);
         },
       });
     }
@@ -358,5 +348,9 @@ export function townScenery(context: ReturnType<typeof spawns>) {
       },
     });
   }
-  return { ...context, tileSrcPx, turf, envHd, jobs, entries, motion, market, fronts };
+  return {
+    ...layout,
+    tileset, env, decor, lanes, guild, paving,
+    tileSrcPx, turf, envHd, jobs, entries, motion, market,
+  };
 }

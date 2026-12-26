@@ -19,3 +19,64 @@
 ## 运行时调用
 
 createTargetGrid 建立仅含中心点的派生索引。查询按最大半径扩展扫掠范围，contactTime 复核接触时间，同一时刻按稳定 ID 排序。visibleDecorations 只生成可见景物，按脚底深度交给图形层。
+
+### 地理与探索查询
+
+会话从 `world` 入口传入像素坐标和只读进度。查询不持有会话引用，不改变存档。会话按原有时序写入雾格、记录首次踏足、触发提示、结算奖励和存档。
+
+- `regions/location.ts` 的 `regionNameAt(x, y, inDungeon)` 保留地牢优先、边缘及重叠区域的判定顺序。
+- `exploration/discovery.ts` 的 `explorationRowsAt(x, y, rows)` 返回邻近九格中发生变化的行和合并后的位图。重复探索返回空数组。`nearbyUndiscoveredPois(x, y, found)` 按配置顺序返回中心距离不超过 76 像素的未发现 ID。`countFoundPois(found)` 只统计已配置的发现点。
+- `spatial/queries/anchors.ts` 的 `nearestAnchor(x, y, onlyUncaptured, strongholds)` 按占领状态筛选，等距时保留配置靠前的墨锚，无匹配时返回 null。
+
+```ts
+const changes = explorationRowsAt(x, y, exploredRows);
+for (const { row, bits } of changes) exploredRows[row] = bits;
+const ids = nearbyUndiscoveredPois(x, y, poiFound);
+```
+
+### 空间与分块
+
+`chunks/range.ts` 按右下开区间计算视口块范围。`streaming/terrain.ts` 将地形范围裁至地图内，按行加载并维护每实例的 12 块最近使用缓存。`spatial/visibility/scenery.ts` 保留越界景物边距，按首次遇到顺序去重，绘制与景物查询共用遮挡规则。`collision/broadphase/sweep.ts` 只遍历候选桶，超大扫掠改为遍历已占用桶。目标网格继续管理桶、复用和清空，窄阶段复核命中。
+
+## 无 DOM 区域查询
+
+从 `src/world/index.ts` 调用 `createWorldQuery()` 和 `createDungeonQuery()`。每次创建独立布局，建议按区域实例复用。返回的 `WorldQuery`、`DungeonQuery` 只提供冻结的记录和查询函数，不暴露栅格、移动命令、画布或纹理。无订阅或外部资源，离场时释放引用即可。
+
+```ts
+const town = createWorldQuery();
+const { x, y } = town.playerSpawn;
+const canStand = !town.circleBlocked(x, y, 6);
+const dungeon = createDungeonQuery();
+const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
+```
+
+- 两者的 `width`、`height`、`isSolidAt(x, y)`、`circleBlocked(x, y, r)` 使用世界像素。越界视作阻挡。碰撞沿用四角与四条边中点采样。旧绘制入口保留先 X 后 Y 的移动命令。
+- 主世界 `tileKindAt(tx, tz)` 和 NPC、怪物出生记录使用格坐标。玩家出生点、`portal`、`tower`、`objectInteractables` 使用世界像素。传送门落点与交互中心有偏移，交互使用记录的半径。地牢 `spawn`、`exit`、`bossSpawn`、房间和怪物出生记录均使用世界像素。
+- 主世界默认 `full` 包含店面、北门和城墙。`createWorld` 沿用原有布局选择，提供 lanes 和 guild 时对应 `full`，仅有 lanes 时对应 `streets`（无城墙），缺少 lanes 时对应 `base`（无附加店面、北门和城墙）。无图调用方可直接传入对应的 `TownLayout`，例如 `createWorldQuery('base')`。
+- `generation/layout.ts` 先执行地形、聚落和出生点清场，再写入店面、北门和城墙占地。绘制读取同一布局。地牢两个入口共用 `dungeons/layout.ts` 的房间和通道开凿结果。`buildings/placement.ts` 和 `buildings/fronts.ts` 分别提供清场前的建筑记录和清场后的店面、城墙占地。`navigation/clearance.ts` 只枚举可清理格，生成器负责移除道具和解除阻挡。两区共用 `navigation/passability.ts` 的像素查询和 `collision/tiles.ts` 的碰撞采样。图片透明度只用于绘制贴地和灯光偏移，碰撞没有像素掩码，无需预生成数据。
+
+运行 `node --test tests/integration/{geography,world-query,terrain-worker}.test.mjs` 验证无 DOM 查询、布局分支、通行边界和只读约束。
+
+## 夜潮与据点
+
+每局通过 `createNightTide()` 创建独立夜潮。应用传入已占领据点、稳定度、级别、上次受袭时间和支线优先条件，start 返回本次据点和敌人数。没有据点或已有夜潮时拒绝启动。advance 接收固定步长和存活敌人数，最后一击与时间耗尽同一步时优先守住。damage 只在当前据点首次受损时返回 true。会话据此提交稳定度变化、剧情、音效和存档。read 返回冻结快照，restore 接受 saves 已规范化的值，reset 清空本局状态。nextTideTime 只读游戏时间，跨午夜选下一个时段。测试见 tests/integration/night-tide.test.mjs。
+
+## 世界时钟
+
+每个世界通过 createWorldClock 管理日期与小时。advance 只接受模拟秒，每 14 秒推进一个游戏小时，返回跨过的天数。休息、读档和剧情切换用 set 同步设置日期与小时。absolute 查询绝对游戏时间。暂停、离线和画面帧率均不会自行改变时钟。nightFactorAt 只读小时，计算晨昏系数。
+
+## 地形并行准备
+
+`prepareWorld()` 在素材加载时用独立 Worker 计算地表和阻挡网格。两块字节平面连同版本、尺寸和桥梁标记一次转移。缓冲由新区域独占，线上任务不转移仍有活跃视图的 Arena 页。地图实例化是消费期限。调用 create 或 query 时只取已经就绪且版本匹配的结果。Worker 不可用、失败、结果过期或版本错误时使用同一生成函数同步生成。消费和销毁都会终止准备任务，二次消费被拒绝。房屋、NPC、出生点和后续碰撞规则与同步路径共用。
+
+`tests/integration/terrain-worker.test.mjs` 逐格对比 384×384 个地块，并检查提前消费、取消和失效。浏览器验收还检查运行中实际采纳的生成后端和关闭 Worker 时的兼容路径。
+
+`simulation/income.ts` 读取据点占领状态和绝对时间，返回下次结算时刻和只读产出。首次安排不发放，迟到最多结算一次。应用在奖励命令完成后写回新期限。时钟只维护日期与小时，`weather/sky.ts` 按小时提供当前天光暗度曲线，色彩和渲染属于表现。此处没有新增雨雪玩法。生成准备与通用调度共用 compute 的单次截止结果，撤销时释放候选数组和 Worker 租期。
+
+## NPC 目的地可达性
+
+城镇道路、房屋与摊位碰撞烘焙完成后，应用调用 `world.navigation.start()`。世界将碰撞列的副本交给 Worker，按四邻域洪泛标记连通分量。一张地图只计算一次，搜索队列在各个分量间复用。普通游荡者选点时先查半径碰撞，再用 `reachable(fromX, fromY, x, y)` 排除隔墙孤岛。定时换班者仍走 data 中的人工路标。连通性判定不能代替逐步碰撞，也不生成逐格最短路径。
+
+首次查询为截止时间。Worker 被禁用、输出长度错误或没有及时完成时，使用同一 CPU 函数同步计算。交付、取消或销毁均释放工作线程，销毁后的查询返回 false。无画面地图查询无需启动 Worker。单测见 tests/integration/navigation-worker.test.mjs，真实浏览器采用情况由 test:renderer 验证。
+
+空间网格的 collisionView 仅在显式查询时复制并冻结网格占用和最近一次 CPU 扫掠候选。64 个展示上限不影响碰撞遍历和结算。跨场景先清空桶，导出的数值快照不持有目标对象。

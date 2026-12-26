@@ -15,3 +15,9 @@
 ## 内部目录
 
 `migrations/`、`slots/`、`snapshots/`、`validation/`。仅供本领域内部组织实现。
+
+## 输入与版本边界
+
+应用层每局创建一次 `createSlotStore(devices.storage)`，菜单、读写与调试共用它。槽位只使用 getItem、setItem 和 removeItem。存储被禁用或配额不足时写入返回 false，读取缺失或损坏的槽位返回 null。validation/parse 解析 JSON 并转换错误，validation/fields 负责标量校验。migrations/normalize 迁移阶段、区域坐标、装备、探索与夜潮字段，使用 snapshots/slots 的版本、契约和默认值。摘要和默认记录不依赖浏览器。重复规范化不得再次移动旧角色或跳过主线阶段。详见 tests/integration/save-migrations.test.mjs。
+
+首领首次死亡时先结算奖励、剧情标记和任务阶段，再进入胜利对话。此时的页面离开和定时存档均可得到完整的地表进度。普通地牢退出时如果已有槽位且写入失败，保留现场和原朝向，允许在出口再次尝试。导入流程在选档页面退出、切槽、开始新局和销毁时取消。

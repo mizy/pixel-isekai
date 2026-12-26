@@ -1,2 +1,23 @@
 export { createCharacters } from './health/roster';
 export { spawnMonster, TIDE_WAVE_HP } from './monsters/spawn';
+export { createMonsterRoster, MONSTER_NUMERIC_FIELDS } from './monsters/roster';
+export type {
+  MonsterDamageReceipt,
+  MonsterLifeOutcome,
+  MonsterLifeResult,
+  MonsterNumericField,
+  MonsterRoster,
+} from './monsters/roster';
+export { createPlayerVitals, type PlayerVitals } from './player/vitals';
+export {
+  BASE_HP, CLOAK_HP_BONUS, BASE_MP_REGEN, AMULET_MP_REGEN, playerManaRate, playerMaxHp, type PlayerProtection,
+} from './health/vitals';
+export { monsterTurn, eraserTurn } from './behavior/states/monster';
+export { monsterStride, type MonsterStep } from './behavior/actions/travel';
+export { npcDestination, npcTurn, npcStride, type NpcRoute } from './npcs/routine';
+export { playerStep, playerStride } from './movement/step';
+export { remaining, playerTimers, type PlayerTimers } from './status/timers';
+export type { WalkingModifiers } from './attributes/speed';
+export type { PlayerSight } from './behavior/perception/range';
+
+export { createPlayerMotion, PLAYER_MOTION_FIELDS, type PlayerMotion } from './player/motion';

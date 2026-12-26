@@ -1,0 +1,161 @@
+import { drawMonsterSprite } from '../../assets';
+
+type Monster = Readonly<Parameters<typeof drawMonsterSprite>[2]>;
+type Lamp = Readonly<{
+  x: number;
+  y: number;
+  r: number;
+  color: readonly number[];
+  intensity: number;
+}>;
+
+export type DungeonLevelView = Readonly<{
+  camX: number;
+  camY: number;
+  viewW: number;
+  viewH: number;
+  portrait: boolean;
+  time: number;
+  overlay: boolean;
+  height: number;
+  staticCanvas: () => CanvasImageSource;
+  lamps: readonly Lamp[];
+  player: Readonly<{ x: number; y: number; barrierT: number }>;
+  boss: Monster | null;
+  monsters: readonly Monster[];
+  sprites: Readonly<Parameters<typeof drawMonsterSprite>[1]>;
+}>;
+
+export function drawDungeonLevel(
+  ctx: CanvasRenderingContext2D,
+  view: DungeonLevelView,
+  drawHero: () => void,
+): void {
+  const { camX, camY, viewW, viewH, portrait, time, overlay, height, staticCanvas, lamps,
+    player, boss, monsters, sprites } = view;
+  if (portrait) {
+    // 地牢仅有 320 格像素高，边界外延续暗色砖墙，保持战斗视距。
+    ctx.fillStyle = '#101025';
+    if (!overlay) ctx.fillRect(0, 0, viewW, viewH);
+    ctx.fillStyle = '#191932';
+    for (let row = Math.floor(camY / 12); row * 12 < camY + viewH; row++) {
+      if (row >= 0 && row * 12 + 12 <= height) continue;
+      for (let x = -(camX % 24) - 24; x < viewW; x += 24)
+        ctx.fillRect(x + (row & 1) * 12, row * 12 - camY, 23, 11);
+    }
+  }
+  if (!overlay) ctx.drawImage(staticCanvas(), -camX, -camY);
+  ctx.fillStyle = 'rgba(4,6,18,0.34)';
+  ctx.fillRect(0, 0, viewW, viewH);
+  ctx.globalCompositeOperation = 'lighter';
+  for (const l of lamps) {
+    const lx = l.x - camX;
+    const ly = l.y - camY;
+    if (lx < -l.r || ly < -l.r || lx > viewW + l.r || ly > viewH + l.r) continue;
+    const flick = 0.86 + 0.14 * Math.sin(time * 9 + l.x * 0.13);
+    const g = ctx.createRadialGradient(lx, ly, 2, lx, ly, l.r);
+    const [cr, cg, cb] = l.color;
+    g.addColorStop(0, `rgba(${cr},${cg},${cb},${(0.34 * l.intensity * flick).toFixed(3)})`);
+    g.addColorStop(0.5, `rgba(${cr},${cg},${cb},${(0.13 * l.intensity * flick).toFixed(3)})`);
+    g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(lx - l.r, ly - l.r, l.r * 2, l.r * 2);
+  }
+  {
+    const px = Math.round(player.x - camX);
+    const py = Math.round(player.y - camY - 12);
+    const g = ctx.createRadialGradient(px, py, 1, px, py, 36);
+    g.addColorStop(0, 'rgba(120,225,255,0.2)');
+    g.addColorStop(1, 'rgba(100,180,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(px - 36, py - 36, 72, 72);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  // Boss 蓄力预警
+  if (boss && !boss.dead && (boss.bossTelegraph ?? 0) > 0) {
+    const b = boss;
+    const bx = b.x - camX;
+    const by = b.y - camY;
+    const ph = b.bossPhase ?? 1;
+    const pulse = 0.3 + 0.22 * Math.sin(time * 20);
+    if (b.bossMove === 'slam') {
+      const r = ph >= 3 ? 50 : 44;
+      ctx.fillStyle = `rgba(255,80,80,${pulse.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.ellipse(bx, by, r, r * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,170,120,0.9)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    } else if (b.bossMove === 'volley') {
+      ctx.strokeStyle = `rgba(255,122,217,${(0.45 + pulse).toFixed(2)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(bx, by, 32 + pulse * 24, 24 + pulse * 16, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (b.bossMove === 'charge') {
+      const cxm = b.x + (b.bossChargeX ?? 0) * 0.42 - camX;
+      const cym = b.y + (b.bossChargeY ?? 0) * 0.42 - camY;
+      ctx.strokeStyle = `rgba(255,150,90,${(0.4 + pulse).toFixed(2)})`;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(cxm, cym);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,190,120,0.85)';
+      ctx.fillRect(Math.round(cxm) - 4, Math.round(cym) - 4, 8, 8);
+    }
+  }
+  // 像素改写屏障（玩家周围方格）
+  if (player.barrierT > 0) {
+    const sx = Math.round(player.x - camX);
+    const sy = Math.round(player.y - camY);
+    const blink = 0.5 + 0.35 * Math.sin(time * 12);
+    ctx.strokeStyle = `rgba(201,184,255,${blink.toFixed(2)})`;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 3]);
+    ctx.strokeRect(sx - 15.5, sy - 43.5, 31, 45);
+    ctx.setLineDash([]);
+    ctx.fillStyle = `rgba(127,231,255,${(blink * 0.12).toFixed(2)})`;
+    ctx.fillRect(sx - 14, sy - 42, 28, 42);
+  }
+
+  // 深度排序实体
+  type Drawable = { y: number; draw: () => void };
+  const list: Drawable[] = [];
+  for (const m of monsters) {
+    if (m.dead) continue;
+    list.push({
+      y: m.y,
+      draw: () => {
+        // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
+        if (!overlay)
+          drawMonsterSprite(ctx, sprites, m, {
+            width: viewW,
+            height: viewH,
+            time,
+            camX,
+            camY,
+            night: 0.25,
+          });
+        if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
+          const sx = Math.round(m.x - camX) - 11;
+          const sy = Math.round(m.y - camY) - 38;
+          ctx.fillStyle = 'rgba(8,9,20,0.85)';
+          ctx.fillRect(sx - 1, sy - 1, 24, 5);
+          ctx.fillStyle = '#4a1f26';
+          ctx.fillRect(sx, sy, 22, 3);
+          ctx.fillStyle = m.role === 'summon' ? '#ff9a6a' : '#ff6b6b';
+          ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 3);
+        }
+      },
+    });
+  }
+  list.push({
+    y: player.y,
+    draw: () => !overlay && drawHero(),
+  });
+  list.sort((a, b) => a.y - b.y);
+  for (const it of list) it.draw();
+}

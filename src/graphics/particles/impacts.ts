@@ -1,12 +1,9 @@
 import { createGpuArena } from '../../memory';
 import type { SceneInput } from '../webgpu/scene';
+import { createParticleDraw, type ParticleFactory } from './draw';
+import { createFireflyDraw, fireflyShader, type FireflyFrame } from './fireflies';
 
-export type SparkFactory = (
-  device: GPUDevice,
-  bindings: readonly GPUBufferBinding[],
-) => Promise<{
-  encode(encoder: GPUCommandEncoder, count: number): void;
-}>;
+export type SparkFactory = ParticleFactory;
 
 const shader = `
 struct Output {@builtin(position) position:vec4f, @location(0) color:vec3f}
@@ -19,14 +16,19 @@ struct Output {@builtin(position) position:vec4f, @location(0) color:vec3f}
 @fragment fn frag(input:Output)->@location(0) vec4f{return vec4f(input.color,1.);}
 `;
 
-export async function createImpacts(device: GPUDevice, context: GPUCanvasContext, factory: SparkFactory) {
+export async function createImpacts(
+  device: GPUDevice,
+  context: GPUCanvasContext,
+  factory: SparkFactory,
+  fireflyFactory?: ParticleFactory,
+) {
   const slots = 32;
   const alignment = device.limits.minStorageBufferOffsetAlignment;
   const bytes = slots * 64 * 16;
   const arena = createGpuArena(
     device.createBuffer({
-      label: 'Impact instances',
-      size: bytes,
+      label: 'World particle instances',
+      size: bytes + (fireflyFactory ? 64 * 32 : 0),
       usage: GPUBufferUsage.STORAGE | GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
     }),
     alignment,
@@ -42,6 +44,12 @@ export async function createImpacts(device: GPUDevice, context: GPUCanvasContext
   );
   const origins = inputs.acquire(slots * 16)!;
   const instances = arena.acquire(bytes)!;
+  const nightInstances = fireflyFactory ? arena.acquire(64 * 32) : null;
+  let nightParams: GPUBuffer | undefined;
+  let drawNight: ReturnType<typeof createFireflyDraw> | undefined;
+  let generation = 0;
+  const unavailable = () => false;
+  let drawFireflies: (frame: FireflyFrame) => boolean = unavailable;
   const params = device.createBuffer({ size: 32, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
   const data = new Float32Array(8),
     words = new Uint32Array(data.buffer);
@@ -52,55 +60,77 @@ export async function createImpacts(device: GPUDevice, context: GPUCanvasContext
     time = 0,
     disposed = false;
   function clear() {
+    generation++;
+    drawFireflies = unavailable;
     head = used = 0;
     last = -Infinity;
   }
   function dispose() {
     if (disposed) return;
     disposed = true;
+    clear();
     const done = device.queue.onSubmittedWorkDone();
     inputs.dispose();
     arena.dispose();
-    void Promise.allSettled([origins.release(done), instances.release(done)]).then(() => params.destroy());
+    drawNight = undefined;
+    void Promise.allSettled([origins.release(done), instances.release(done), nightInstances?.release(done)])
+      .then(() => {
+        params.destroy();
+        nightParams?.destroy();
+      });
   }
   try {
-    const kernel = await factory(device, [{ buffer: params }, origins, instances]);
-    const module = device.createShaderModule({ code: shader, label: 'Impact instancing' });
-    const pipeline = await device.createRenderPipelineAsync({
-      layout: 'auto',
-      vertex: {
-        module,
-        entryPoint: 'vert',
-        buffers: [
-          {
-            arrayStride: 16,
-            stepMode: 'instance',
-            attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x4' }],
-          },
-        ],
-      },
-      fragment: {
-        module,
-        entryPoint: 'frag',
-        targets: [{ format: context.getConfiguration()?.format ?? navigator.gpu.getPreferredCanvasFormat() }],
-      },
-      primitive: { topology: 'triangle-strip' },
+    const drawSparks = await createParticleDraw(device, context, factory, params, instances, {
+      shader,
+      inputs: [origins],
+      vertexColumns: 1,
     });
-    function spawnImpact(x: number, y: number) {
+    if (nightInstances && fireflyFactory) {
+      try {
+        nightParams = device.createBuffer({ size: 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        drawNight = createFireflyDraw(
+          await createParticleDraw(device, context, fireflyFactory, nightParams, nightInstances, {
+            shader: fireflyShader,
+            vertexColumns: 2,
+            additive: true,
+          }),
+        );
+      } catch {
+        // Optional pipeline unavailable. Keep the world and impact effects active.
+        nightParams?.destroy();
+        nightParams = undefined;
+      }
+    }
+    function beginNightFrame() {
+      const current = ++generation;
+      if (!drawNight || disposed) return unavailable;
+      return (frame: FireflyFrame) => {
+        if (current !== generation || frame.time !== time || !drawNight) return false;
+        generation++;
+        return drawNight(frame);
+      };
+    }
+    function spawnImpact(x: number, y: number, born = time) {
       if (disposed) return;
-      spawn[0] = x;
-      spawn[1] = y;
-      spawn[2] = last = time;
-      spawn[3] = head;
-      device.queue.writeBuffer(origins.buffer, origins.offset + head * 16, spawn);
+      if (!Number.isFinite(born)) return;
+      last = Math.max(last, born);
+      if (drawSparks.stageOrigin) drawSparks.stageOrigin(head, x, y, born);
+      else {
+        spawn[0] = x;
+        spawn[1] = y;
+        spawn[2] = born;
+        spawn[3] = head;
+        device.queue.writeBuffer(origins.buffer, origins.offset + head * 16, spawn);
+      }
       head = (head + 1) % slots;
       used = Math.min(used + 1, slots);
     }
     function render(scene: SceneInput) {
       time = scene.time;
+      drawFireflies = beginNightFrame();
       if (disposed || used === 0) return;
       if (time - last > 0.5) {
-        clear();
+        head = used = 0;
         return;
       }
       data[0] = scene.camera.x;
@@ -109,25 +139,12 @@ export async function createImpacts(device: GPUDevice, context: GPUCanvasContext
       data[3] = scene.viewport.logicalHeight;
       data[4] = time;
       words[5] = used * 64;
-      device.queue.writeBuffer(params, 0, data);
-      const encoder = device.createCommandEncoder({ label: 'Fire impact frame' });
-      kernel.encode(encoder, used * 64);
-      const pass = encoder.beginRenderPass({
-        colorAttachments: [
-          {
-            view: context.getCurrentTexture().createView(),
-            loadOp: 'load',
-            storeOp: 'store',
-          },
-        ],
-      });
-      pass.setPipeline(pipeline);
-      pass.setVertexBuffer(0, instances.buffer, instances.offset, instances.size);
-      pass.draw(4, used * 64);
-      pass.end();
-      device.queue.submit([encoder.finish()]);
+      drawSparks(data, used * 64);
     }
-    return Object.freeze({ spawnImpact, render, clear, dispose });
+    return Object.freeze({
+      spawnImpact, render, clear, dispose,
+      get drawFireflies() { return drawFireflies; },
+    });
   } catch (error) {
     dispose();
     throw error;

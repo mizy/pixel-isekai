@@ -4,3 +4,4 @@ export { createPool } from './pool/slots';
 export type { Handle } from './handles/identity';
 export { createDirtyRanges } from './tracking/dirty';
 export { createRows } from './pool/columns';
+export { createRowPool } from './pool/lifecycle';

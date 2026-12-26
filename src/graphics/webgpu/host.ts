@@ -1,3 +1,4 @@
+import type { OverlayDraw } from '../passes/world';
 import type { SparkFactory } from '../particles/impacts';
 import type { FireHitSource } from './events';
 import type { RendererFailureStage } from './renderer';
@@ -37,7 +38,11 @@ export interface WebGpuHostOptions {
   readonly sceneProvider: () => SceneInput | null;
   /** Subscription-only source; the renderer owns and releases its single listener. */
   readonly sparkFactory?: SparkFactory;
+  /** Session compute shares the device owned by this Pixi host. */
+  readonly onComputeDevice?: (device: GPUDevice) => void;
+  readonly fireflyFactory?: SparkFactory;
   readonly hitSource?: FireHitSource;
+  readonly timeAtTick?: (tick: number) => number;
   /** Force the compatibility path for rollback/comparison. */
   readonly forceCanvas?: boolean;
   readonly onStatus?: (status: RendererHostStatus) => void;
@@ -45,6 +50,7 @@ export interface WebGpuHostOptions {
   readonly onFallback?: (scene: SceneInput | null) => void;
 }
 
+const unavailable = () => false;
 const noopHandle: ShockwaveHandle = Object.freeze({ stop: () => undefined });
 
 /**
@@ -65,6 +71,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
       readonly isInitialized: boolean;
       init(): Promise<void>;
       render(scene: SceneInput): void;
+      readonly drawFireflies?: OverlayDraw;
       resize(width: number, height: number, cssWidth?: number, cssHeight?: number): void;
       triggerShockwave(request: ShockwaveRequest): ShockwaveHandle;
       diagnostics(): RendererDiagnostics;
@@ -140,7 +147,10 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         width: this.width,
         height: this.height,
         hitSource: this.options.hitSource,
+        timeAtTick: this.options.timeAtTick,
         sparkFactory: this.options.sparkFactory,
+        onComputeDevice: this.options.onComputeDevice,
+        fireflyFactory: this.options.fireflyFactory,
         onDeviceLost: (info) => {
           if (this.destroyed || this.renderer !== renderer) return;
           const reason = info.message ? `${info.reason}: ${info.message}` : info.reason;
@@ -271,6 +281,9 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
   return Object.freeze({
     start: self.start.bind(self),
     render: self.render.bind(self),
+    get drawFireflies(): OverlayDraw {
+      return self.renderer?.drawFireflies ?? unavailable;
+    },
     triggerShockwave: self.triggerShockwave.bind(self),
     resize: self.resize.bind(self),
     diagnostics: self.diagnostics.bind(self),

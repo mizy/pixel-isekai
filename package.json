@@ -8,7 +8,7 @@
     "assets": "node scripts/generate-assets.mjs",
     "ai-art:generate": "node scripts/ai-art/generate.mjs",
     "ai-art:build": "node scripts/ai-art/build.mjs",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/verify/content.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --port 5183",
     "typecheck": "tsc --noEmit",
     "playtest": "node scripts/playtest.mjs",
@@ -22,12 +22,16 @@
     "ai-modern:build": "node scripts/ai-art/modern-build.mjs",
     "test": "node scripts/architecture/verify.mjs",
     "test:webgpu": "node tests/integration/webgpu.mjs",
-    "test:runtime": "node --test tests/integration/runtime.test.mjs",
+    "check:content": "node scripts/verify/content.mjs",
+    "test:runtime": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
     "test:fixtures": "node --test tests/architecture/*.test.mjs",
     "test:contracts": "node scripts/architecture/contracts.mjs",
     "check:architecture": "node scripts/architecture/check.mjs",
+    "check:delivery": "node scripts/architecture/delivery.mjs",
     "test:architecture": "node scripts/architecture/verify.mjs",
-    "test:renderer": "node tests/integration/renderer.mjs"
+    "test:offline": "node tests/e2e/offline.mjs",
+    "test:stability": "node tests/performance/stability.mjs",
+    "test:renderer": "node tests/e2e/renderer.mjs"
   },
   "devDependencies": {
     "@webgpu/types": "0.1.74",

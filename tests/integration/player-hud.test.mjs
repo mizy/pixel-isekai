@@ -1,0 +1,159 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from './load.mjs';
+
+const { playerHud, playerPrompt, playerInventory } = await load('ui');
+const { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos, W, H, TILE, INK_CAPTURE_COST } = await load('data');
+
+const player = Object.freeze({
+  hp: 7.1, maxHp: 10, mp: 4.9, maxMp: 8, level: 2, exp: 4, expNext: 10,
+  x: 20, y: 18, attackT: 0, attackStage: 1, comboT: 0, comboNext: 0, skillCd: { fire: 1.5 },
+});
+const camp = STRONGHOLD_BY_ID.camp;
+const cam = strongholdAnchorPos(camp);
+const guide = { sx: 10, sy: 12, angle: 1, distTiles: 4, onScreen: true, color: 'gold' };
+const strongholds = Object.freeze(Object.fromEntries(STRONGHOLDS.map(({ id }) => [
+  id, Object.freeze({ captured: false, stability: 3, anchorLevel: 1, lastTideAbs: 0 }),
+])));
+const forbidden = () => assert.fail('隐藏内容不应触发查询');
+
+function hud(overrides = {}) {
+  return playerHud(Object.freeze({
+    player, cam, strongholds, portal: { x: 4, y: 5 }, attack: null, poiFound: {}, side: '',
+    waitingForPond: () => false, point: forbidden, target: null,
+    quest: { title: '启程', lines: ['出发'], progress: '1/2' },
+    playing: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
+    currentPrompt: () => '调查', buildGuide: () => guide, sideGoal: () => '池岸',
+    captured: [], nextTideAbs: 26, now: 25.75, timeLeft: 4.1, waveLeft: 2,
+    clockLabel: '01:45', regionName: '镇北', herb: 2, ink: 3, minimap: {},
+    tidesDefended: 1, exploredRows: [], found: 0, seen: 1, regionTotal: 4,
+    skillSlots: ['fire', 'rewrite', 'gust', 'crescent'],
+    skillCooldown: () => 3, activeSkillUnlocked: (id) => id === 'fire', lockTarget: null,
+    ...overrides,
+  }));
+}
+
+test('夜潮视口含左上、排除右下，视野外仍告警并保留探索提示', () => {
+  const attack = {
+    attack: 'camp', captured: ['camp'], sideGoal: forbidden,
+    strongholds: { ...strongholds, camp: { ...strongholds.camp, captured: true } },
+  };
+  const inside = hud({ ...attack, currentPrompt: forbidden, buildGuide: forbidden });
+  assert.equal(inside.defending, true);
+  assert.equal(inside.prompt, null);
+  assert.equal(inside.guide, null);
+  assert.equal(inside.tideLine, `夜潮！${camp.name} · 5秒`);
+  assert.equal(inside.strongholdLine, '擦除团剩 2 只 · 稳定 3/3');
+  assert.deepEqual(inside.markers.at(-1), { x: cam.x, y: cam.y, color: '#ff5a6e', size: 4, blink: true });
+  for (const outside of [{ ...cam, x: cam.x - W }, { ...cam, y: cam.y - H }]) {
+    const view = hud({ ...attack, cam: outside });
+    assert.equal(view.defending, false);
+    assert.equal(view.tideAlert, true);
+    assert.equal(view.sideGoal, '');
+    assert.equal(view.prompt, '调查');
+    assert.deepEqual(view.guide, guide);
+  }
+});
+
+test('倒计时跨日向上取整、过期归零，据点按稳定比例再按上次夜潮时间选择', () => {
+  assert.equal(hud().tideLine, '下一夜潮 02:00 · 4秒');
+  assert.equal(hud({ now: 27 }).tideLine, '下一夜潮 02:00 · 0秒');
+  assert.equal(hud().strongholdLine, '暂无据点 · 落墨定稿可定住一方');
+  const view = (stability) => hud({
+    captured: ['camp', 'pond'],
+    strongholds: {
+      ...strongholds,
+      camp: { captured: true, stability: 3, anchorLevel: 1, lastTideAbs: 3 },
+      pond: { captured: true, stability, anchorLevel: 2, lastTideAbs: 2 },
+    },
+  });
+  assert.equal(view(4).strongholdLine, `${STRONGHOLD_BY_ID.pond.name} 稳定 4/5`);
+  assert.equal(view(5).strongholdLine, `${STRONGHOLD_BY_ID.pond.name} 稳定 5/5`);
+});
+
+test('发现点区分冷却与一次性奖励，支线缺目标时不造标记，主线最后绘制', () => {
+  const count = hud().markers.length;
+  const view = hud({
+    poiFound: {
+      camp_north: { found: true, opened: true },
+      stele_north: { found: true, opened: true },
+    },
+    side: 'hunt', waitingForPond: forbidden,
+    point: (id) => id === 'pond' ? { x: 12, y: 30 } : undefined,
+    target: { x: 1, y: 9 },
+  });
+  assert.deepEqual(view.markers.slice(count).map((m) => m.color), ['#ffd45a', '#8a86a0', '#ff9acb', '#ffd45a']);
+  assert.equal(view.markers.at(-2).y, 30 + 8 * TILE);
+  assert.equal(view.markers.at(-1).x, 1);
+  assert.equal(hud({
+    side: 'forge', point: () => undefined, poiFound: { camp_north: { found: false, opened: true } },
+  }).markers.length, count);
+});
+
+test('探索提示、按键栏、技能冷却和连段按当前输入和战斗状态派生', () => {
+  const view = hud();
+  assert.deepEqual([view.hp, view.mp, view.keybarAlpha, view.showKeybar], [8, 4, 0.5, true]);
+  assert.deepEqual(view.skillSlots.map(({ cd, locked }) => [cd, locked]), [[1.5, false], [0, true], [0, true]]);
+  assert.equal(view.comboStage, -1);
+  assert.equal(hud({ player: { ...player, comboT: 1 } }).comboStage, 2);
+  assert.equal(hud({ player: { ...player, comboT: 1, attackT: 1 } }).comboStage, 1);
+  assert.equal(hud({ touch: true }).showKeybar, false);
+  assert.equal(hud({ bannerT: 0.11, buildGuide: forbidden }).guide, null);
+  const paused = hud({ playing: false, currentPrompt: forbidden, buildGuide: forbidden });
+  assert.deepEqual([paused.showKeybar, paused.guide, paused.prompt], [false, null, null]);
+  assert.equal(hud({ lockTarget: { name: '守卫', dead: true } }).lockName, null);
+});
+
+test('墨锚按进度、占领和守卫分支显示，触屏省略交互键', () => {
+  const facts = {
+    point: { kind: 'anchor', id: 'anchor', strongholdId: 'camp', label: '墨锚' },
+    recapture: true, captured: false, guards: forbidden, ink: 2, side: '', touch: false,
+  };
+  assert.equal(playerPrompt({ ...facts, recapture: false }), `[E] 调查 墨锚·${camp.name}`);
+  assert.equal(playerPrompt({ ...facts, captured: true }), `[E] 查看墨锚 · ${camp.name}`);
+  assert.equal(playerPrompt({ ...facts, guards: () => 3 }), `[E] 墨锚·${camp.name}（守卫 3）`);
+  assert.equal(playerPrompt({ ...facts, guards: () => 0, touch: true }),
+    `落墨定稿·${camp.name}（墨 2/${INK_CAPTURE_COST}）`);
+});
+
+const items = Object.freeze({ potion: 0, coin: 2, ink: 0, herb: 0, gel: 0, ear: 0, scroll: 1, crown: 0 });
+function inventory(overrides = {}) {
+  const points = overrides.skillPoints ?? 1;
+  return playerInventory(Object.freeze({
+    player, items, outfit: 'civil', hasOutfit: false, weapon: null, nextOwned: false,
+    nextWeapon: { name: '铁剑', price: 20, speed: 1, crit: 0.1, atkBonus: 3 },
+    equipment: { sword: false, amulet: false, boots: false },
+    skillSlots: Object.freeze(['fire']), skillPoints: points,
+    skill: (key) => ({ rank: key === 'step' ? 3 : 1, locked: key === 'rewrite', maxRank: 3, points }),
+    skillRank: () => 1, skillCooldown: () => 2.25, swordDamage: 10, fireLearned: true, fireballDamage: 12,
+    rewriteUnlocked: false, rewriteBarrierDur: 1, rewriteStunDur: 2, panelTab: 0, touch: false,
+    mpRegenRate: 1.2, side: '', kills: 5, skillSel: 0, panelMsg: null, heroCell: 3, captured: 1,
+    ...overrides,
+  }));
+}
+
+test('行囊隐藏零库存，卷轴提示随页签、设备与持有情况变化', () => {
+  const view = inventory();
+  assert.deepEqual(view.items.map((it) => it.name), ['金币', '旧卷轴']);
+  assert.equal(view.readHint, '旧卷轴：按 R 展开阅读（第 0 笔的线索 · 无消耗）');
+  assert.equal(inventory({ touch: true }).readHint, '旧卷轴：点击此提示条展开阅读（无消耗）');
+  assert.equal(inventory({ panelTab: 1 }).readHint, null);
+  assert.equal(inventory({ items: { ...items, scroll: 0 } }).readHint, '行商可买卖药水与素材 · 墨用于落墨定稿与加固墨锚');
+  assert.equal(view.equips[0].name, '未持武器');
+  const weapon = { name: '短剑', icon: 4, speed: 1, crit: 0, atkBonus: 1 };
+  assert.equal(inventory({ weapon }).equips[0].name, '短剑  →  铁剑 · 20 金购入');
+  assert.equal(inventory({ weapon, nextOwned: true }).equips[0].name, '短剑  →  铁剑 · 切换');
+  assert.equal(inventory({ hasOutfit: true }).items[1].name, '旧冒险装（已收纳）');
+});
+
+test('技能行保留装备槽和伤害文案，锁定、满级或无点数时不可升级', () => {
+  const { skills, hero } = inventory();
+  const fire = skills.find((row) => row.id === 'fire');
+  const rewrite = skills.find((row) => row.id === 'rewrite');
+  assert.deepEqual([fire.equippedSlot, fire.canUpgrade], [0, true]);
+  assert.equal(fire.desc, '命中 12 伤害（每级 +2）· 自动追踪锁定目标 · 冷却 2.3s');
+  assert.deepEqual([rewrite.equippedSlot, rewrite.canUpgrade], [-1, false]);
+  assert.equal(skills.at(-1).canUpgrade, false);
+  assert.ok(inventory({ skillPoints: 0 }).skills.every((row) => !row.canUpgrade));
+  assert.deepEqual([hero.hp, hero.mp, hero.kills, hero.actor], [8, 4, 5, 3]);
+});

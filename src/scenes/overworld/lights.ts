@@ -1,0 +1,43 @@
+import { PROJECTILE_TRAIL } from '../../data';
+import type { NightLampView } from '../../effects';
+import type { SceneLighting, WorldLight } from '../../graphics';
+import type { SceneSnapshot } from './snapshot';
+
+export interface LightQuery {
+  readonly lowDetail?: boolean;
+  readonly flags?: { readonly firstPageFinalized?: boolean };
+  nightFactor?(): number;
+}
+
+export function worldLighting(
+  snapshot: SceneSnapshot, query: LightQuery, lamps: readonly NightLampView[] = [],
+): SceneLighting | undefined {
+  if (query.lowDetail !== false) return;
+  const outdoor = snapshot.sceneId === 'world';
+  const night = outdoor ? query.nightFactor?.() ?? 0 : 0;
+  const lights: WorldLight[] = [];
+  for (const shot of snapshot.projectiles) {
+    if (shot.type !== 'fireball') continue;
+    const tint = shot.enemy ? PROJECTILE_TRAIL.enemyGlow : PROJECTILE_TRAIL.heroGlow;
+    lights.push({
+      x: shot.x, y: shot.y, radius: PROJECTILE_TRAIL.radius,
+      color: Number.parseInt(tint.slice(1), 16),
+      strength: PROJECTILE_TRAIL.bloom, emission: true,
+    });
+  }
+  const omen = query.flags?.firstPageFinalized ? 0.12 : 0;
+  for (const lamp of outdoor ? lamps : []) {
+    const brightness = lamp.kind === 'magic' || lamp.kind === 'torch'
+      ? Math.max(night, 0.42 + omen) : night + omen;
+    const pulse = 0.92 + 0.08 * Math.sin(snapshot.time * 3 + lamp.x * 0.05);
+    const strength = brightness * lamp.intensity * pulse;
+    if (strength <= 0.03) continue;
+    const [r, g, b] = lamp.color;
+    lights.push({
+      x: lamp.x, y: lamp.y - (lamp.lightHeight ?? (lamp.kind === 'lamp' ? 22 : 0)),
+      radius: lamp.r, color: (r << 16) | (g << 8) | b, strength: strength * 0.45,
+      emission: false,
+    });
+  }
+  return lights.length ? { night, lights } : undefined;
+}

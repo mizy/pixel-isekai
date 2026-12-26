@@ -1,7 +1,8 @@
-import { COLOR, DEFAULT_WEAPON_ID, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
+import { COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { ST } from '../../story';
-import { CLOAK_HP_BONUS, OUTFIT_PRICE, RECAPTURE_STAGE, SWORD_PRICE } from './rules';
+import { CLOAK_HP_BONUS } from '../../characters';
+import { OUTFIT_PRICE, RECAPTURE_STAGE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export function createInteraction(
@@ -9,9 +10,12 @@ export function createInteraction(
     PlayState,
     | 'npcs'
     | 'openNpcDialogue'
+    | 'inventory'
     | 'items'
     | 'addToast'
     | 'grantReward'
+    | 'quests'
+    | 'story'
     | 'quest'
     | 'addFloater'
     | 'burst'
@@ -27,12 +31,12 @@ export function createInteraction(
     | 'equipment'
     | 'hasAdventurerOutfit'
     | 'flags'
-    | 'ownedWeapons'
+    | 'gear'
     | 'player'
+    | 'vitals'
     | 'swordDamage'
     | 'reconcileProgress'
     | 'saveNow'
-    | 'maxHpAt'
   >,
 ) {
   // ---------- 交互与对话内容 ----------
@@ -50,7 +54,7 @@ export function createInteraction(
       target.herbActive = false;
       target.herbTimer = 24;
       const gained = session.grantReward({ herb: 1 });
-      session.quest.herbsPicked++;
+      session.quests.gatherHerbs(1);
       session.addToast(gained, COLOR.green);
       session.addFloater(target.x, target.y - 14, '+月光草', '#b8ffd0');
       session.burst(target.x, target.y - 6, '#c8ffe0', 8);
@@ -113,7 +117,7 @@ export function createInteraction(
   /** 格伦：花 12 金币买学徒短剑（真实扣款；买后 J 解锁） */
   function buySwordFromGeln(): void {
     if (session.equipment.sword) return;
-    if (session.items.coin < SWORD_PRICE) {
+    if (!session.inventory.spend({ coin: SWORD_PRICE })) {
       session.addToast(
         `金币不足：学徒短剑要 ${SWORD_PRICE} 金币（现有 ${session.items.coin}）。`,
         COLOR.gold,
@@ -121,11 +125,8 @@ export function createInteraction(
       session.audio.play('menu');
       return;
     }
-    session.items.coin -= SWORD_PRICE;
-    session.equipment.sword = true;
-    if (!session.ownedWeapons.includes(DEFAULT_WEAPON_ID)) session.ownedWeapons.push(DEFAULT_WEAPON_ID);
-    session.equipment.weapon = DEFAULT_WEAPON_ID;
-    session.flags.swordBought = true;
+    session.gear.grantWeapon();
+    session.story.buySword();
     const p = session.player;
     session.burst(p.x, p.y - 14, '#ffe89a', 14);
     session.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 三段连击已解锁`, COLOR.cyan);
@@ -139,7 +140,7 @@ export function createInteraction(
   /** 莉莉：花 8 金币买旧冒险装（真实扣款；买后自动换上并切换行走表/头像/立绘） */
   function buyOutfitFromLily(): void {
     if (session.hasAdventurerOutfit()) return;
-    if (session.items.coin < OUTFIT_PRICE) {
+    if (!session.inventory.spend({ coin: OUTFIT_PRICE })) {
       session.addToast(
         `金币不足：旧冒险装要 ${OUTFIT_PRICE} 金币（现有 ${session.items.coin}）。`,
         COLOR.gold,
@@ -147,13 +148,10 @@ export function createInteraction(
       session.audio.play('menu');
       return;
     }
-    session.items.coin -= OUTFIT_PRICE;
-    session.equipment.cloak = true;
-    session.flags.outfitBought = true;
-    session.equipment.outfit = 'adventurer';
+    session.gear.grantCloak();
+    session.story.buyOutfit();
     const p = session.player;
-    p.maxHp = session.maxHpAt(p.level);
-    p.hp = Math.min(p.maxHp, p.hp + CLOAK_HP_BONUS);
+    session.vitals.equipCloak(p.level);
     session.burst(p.x, p.y - 14, '#7fe7ff', 16);
     session.burst(p.x, p.y - 14, '#b9b2ff', 10);
     session.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);

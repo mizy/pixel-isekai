@@ -1,4 +1,4 @@
-export { createClock } from './simulation-steps/clock';
+export { createClock } from './clocks/clock';
 export { createSession } from './sessions/session';
 export { createRandomStreams, stream as createRandomStream } from './random-streams/random';
 export type { Change } from './settlements/settle';

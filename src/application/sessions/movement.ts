@@ -1,6 +1,6 @@
-import { COLOR, H, TILE, W, WORLD, type ActiveSkillId } from '../../data';
+import { COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
-import { BOOTS_SPEED_BONUS, dirFromVec } from './rules';
+import { BOOTS_SPEED_BONUS } from './rules';
 import type { PlayState } from './state';
 
 export function createMovement(
@@ -8,6 +8,9 @@ export function createMovement(
     PlayState,
     | 'quest'
     | 'player'
+    | 'motion'
+    | 'vitals'
+    | 'cooldowns'
     | 'regionName'
     | 'addToast'
     | 'pendingSkill'
@@ -23,8 +26,7 @@ export function createMovement(
     | 'hintBarT'
     | 'pressed'
     | 'updateWorldAmbient'
-    | 'hours'
-    | 'day'
+    | 'worldClock'
     | 'onNewDay'
     | 'tickPlayerTimers'
     | 'updateStrongholdEconomy'
@@ -35,6 +37,7 @@ export function createMovement(
     | 'mode'
     | 'audio'
     | 'saveNow'
+    | 'focus'
     | 'pauseSel'
     | 'pauseConfirm'
     | 'drinkPotion'
@@ -73,8 +76,10 @@ export function createMovement(
       p.y > WORLD - margin ||
       session.regionName() === '世界边缘';
     if (!nearEdge) return;
-    p.x = Math.max(margin, Math.min(WORLD - margin, p.x));
-    p.y = Math.max(margin, Math.min(WORLD - margin, p.y));
+    session.motion.relocate({
+      x: Math.max(margin, Math.min(WORLD - margin, p.x)),
+      y: Math.max(margin, Math.min(WORLD - margin, p.y)),
+    });
     session.addToast(
       '卫兵·罗兰拦住你：「世界边缘不是新人该去的——先去西北边蓝顶的公会找米拉登记！」',
       COLOR.gold,
@@ -85,7 +90,7 @@ export function createMovement(
   function movePlayer(dt: number): void {
     const p = session.player;
     if (session.pendingSkill || session.jump || session.dash) {
-      p.moving = false;
+      session.motion.stop();
       return;
     }
     let mx = 0;
@@ -99,52 +104,23 @@ export function createMovement(
       mx = axis.x;
       my = axis.y;
     }
-    p.moving = mx !== 0 || my !== 0;
-    if (!p.moving) return;
-    const len = Math.hypot(mx, my);
-    const analog = Math.min(1, len);
-    mx /= len;
-    my /= len;
-    const sprint = session.down('shift') || session.input.isSprinting();
-    const boots = session.equipment.boots ? BOOTS_SPEED_BONUS : 0;
-    let speed = (sprint ? 116 : 74) * (1 + boots + session.stepBonus()) * analog;
-    if (p.attackT > 0) speed *= 0.55;
-    const x0 = p.x,
-      y0 = p.y;
-    session.activeCollision().moveWithCollision(p, mx * speed * dt, my * speed * dt, 5);
-    const distance = Math.hypot(p.x - x0, p.y - y0);
-    p.moving = distance > 0.001;
-    p.animT += distance / 26;
-    p.dir = dirFromVec(mx, my);
+    if (!mx && !my) {
+      session.motion.stop();
+      return;
+    }
+    session.motion.walk(session.activeCollision(), mx, my, {
+      sprint: session.down('shift') || session.input.isSprinting(),
+      boots: session.equipment.boots ? BOOTS_SPEED_BONUS : 0,
+      stepBonus: session.stepBonus(),
+      attacking: p.attackT > 0,
+    }, dt);
   }
 
   function tickPlayerTimers(dt: number): void {
-    const p = session.player;
-    p.invulnT = Math.max(0, p.invulnT - dt);
-    p.attackCd = Math.max(0, p.attackCd - dt);
-    for (const id of Object.keys(p.skillCd) as ActiveSkillId[]) {
-      p.skillCd[id] = Math.max(0, (p.skillCd[id] ?? 0) - dt);
-    }
-    p.rewriteCd = p.skillCd.rewrite;
-    p.castCd = p.skillCd.fire;
-    p.barrierT = Math.max(0, p.barrierT - dt);
-    if (p.attackT > 0) {
-      p.attackT = Math.max(0, p.attackT - dt);
-      if (p.attackT <= 0) p.attackHitDone = true;
-    }
-    p.castT = Math.max(0, p.castT - dt);
-    p.hurtT = Math.max(0, p.hurtT - dt);
-    p.flashT = Math.max(0, p.flashT - dt);
-    p.recoverT = Math.max(0, p.recoverT - dt);
-    if (p.comboT > 0) {
-      p.comboT = Math.max(0, p.comboT - dt);
-      if (p.comboT <= 0) p.comboNext = 0;
-    }
-    if (p.starlightT > 0) {
-      p.starlightT = Math.max(0, p.starlightT - dt);
-      if (p.starlightT <= 0) p.starlightCharges = 0;
-    }
-    p.mp = Math.min(p.maxMp, p.mp + dt * session.mpRegenRate());
+    if (!session.cooldowns.active() || !session.vitals.active() || !session.motion.advanceProtection(dt)) return;
+    session.cooldowns.advance(dt);
+    session.motion.advanceTimers(dt);
+    session.vitals.regenerate(dt, session.mpRegenRate());
     if (session.bannerT > 0) session.bannerT = Math.max(0, session.bannerT - dt);
     session.hintBarT = Math.max(0, session.hintBarT - dt);
     const anyKey =
@@ -176,12 +152,7 @@ export function createMovement(
     // 丢弃探索态里的画布点击，避免之后打开对话/交易时被误当成一次点击
     session.input.takeClick();
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
-    session.hours += dt / 14;
-    if (session.hours >= 24) {
-      session.hours -= 24;
-      session.day++;
-      session.onNewDay();
-    }
+    if (session.worldClock.advance(dt)) session.onNewDay();
     session.tickPlayerTimers(dt);
     session.updateStrongholdEconomy();
     session.updateTides(dt);
@@ -206,7 +177,7 @@ export function createMovement(
     if (session.pressed('escape') || session.pressed('p')) {
       session.saveNow();
       session.mode = 'pause';
-      session.pauseSel = 0;
+      session.focus.select('pause', 0);
       session.pauseConfirm = null;
       session.audio.play('menu');
       return;
@@ -291,7 +262,7 @@ export function createMovement(
     if (session.pressed('escape') || session.pressed('p')) {
       session.saveNow();
       session.mode = 'pause';
-      session.pauseSel = 0;
+      session.focus.select('pause', 0);
       session.pauseConfirm = null;
       session.audio.play('menu');
       return;

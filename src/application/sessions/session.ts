@@ -1,8 +1,11 @@
+import { createProjectileForecast } from '../../combat';
+import { createIntentQueue } from '../player-intents/queue';
+import { prepareWorld } from '../../world';
 import { createScheduler } from '../../compute';
 import { createCpuArena } from '../../memory';
 import { createRandomStreams } from '../random-streams/random';
 import { createSettlements } from '../settlements/settle';
-import { createClock } from '../simulation-steps/clock';
+import { createClock } from '../clocks/clock';
 
 export function createSession<Intent>(seed: number, bytes: number) {
   const clock = createClock();
@@ -10,8 +13,9 @@ export function createSession<Intent>(seed: number, bytes: number) {
   const streams = createRandomStreams(seed);
   const arena = createCpuArena(bytes);
   const scheduler = createScheduler();
-  let queued: Intent[] = [],
-    consuming: Intent[] = [];
+  const region = prepareWorld();
+  const forecast = createProjectileForecast();
+  const intents = createIntentQueue<Intent>();
   let paused = false,
     disposed = false,
     running = false;
@@ -23,31 +27,29 @@ export function createSession<Intent>(seed: number, bytes: number) {
     running = true;
     try {
       clock.advance(seconds, (dt, tick) => {
-        const previous = consuming;
-        consuming = queued;
-        queued = previous;
-        try {
-          scheduler.advance(tick);
-          simulate(tick, dt, consuming);
-        } finally {
-          consuming.length = 0;
-        }
+        intents.consume(tick, dt, step);
       });
     } finally {
       running = false;
+    }
+    function step(tick: number, dt: number, commands: readonly Intent[]) {
+      scheduler.advance(tick);
+      simulate(tick, dt, commands);
     }
   }
   function pause(value: boolean) {
     if (disposed) return;
     paused = value;
     clock.pause(value);
-    if (value) queued.length = 0;
+    if (value) intents.clear();
   }
   function dispose() {
     if (disposed) return;
     pause(true);
     disposed = true;
     try {
+      forecast.dispose();
+      region.dispose();
       scheduler.dispose();
     } finally {
       arena.reset();
@@ -57,11 +59,13 @@ export function createSession<Intent>(seed: number, bytes: number) {
     streams,
     arena,
     scheduler,
+    region,
+    forecast,
     advance,
     pause,
     dispose,
     enqueue(input: Intent) {
-      if (!paused && !disposed) queued.push(input);
+      if (!paused && !disposed) intents.push(input);
     },
     commit(changes: Parameters<typeof settlement.commit>[0]) {
       if (disposed || paused) return false;

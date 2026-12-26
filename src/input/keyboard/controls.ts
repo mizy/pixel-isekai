@@ -1,5 +1,6 @@
 // 键盘 / 鼠标 / 触屏输入。pressed 集合每帧由游戏循环消费一次。
-const PREVENT = Object.freeze(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab']);
+import { createPointer } from '../pointer/canvas';
+const PREVENT = Object.freeze(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'space', 'tab']);
 
 /** 触屏摇杆：小于该值的偏移视为居中 */
 const DEADZONE = 0.22;
@@ -15,7 +16,14 @@ function normalize(e: KeyboardEvent): string {
 }
 
 export type Input = ReturnType<typeof Input>;
-export function Input() {
+export type PressIntent = Readonly<{ key: string; generation: number }>;
+export function Input(enqueue?: (intent: PressIntent) => void) {
+  let generation = 0;
+  function press(key: string) {
+    if (enqueue) enqueue(Object.freeze({ key, generation }));
+    else self.pressed.add(key);
+  }
+  const pointer = createPointer();
   const self = {
     down: new Set<string>(),
     pressed: new Set<string>(),
@@ -24,58 +32,34 @@ export function Input() {
     axisY: 0,
     lastAxisDir: null as string | null,
     touchMode: false,
-    clickX: -1,
-    clickY: -1,
-    clickFlag: false,
     onKeyDown: (e: KeyboardEvent): void => {
       const k = normalize(e);
       if (PREVENT.includes(k)) e.preventDefault();
-      if (!self.down.has(k)) self.pressed.add(k);
+      if (!self.down.has(k)) press(k);
       self.down.add(k);
     },
     onKeyUp: (e: KeyboardEvent): void => {
       self.down.delete(normalize(e));
     },
     onBlur: (): void => {
+      generation++;
       self.pressed.clear();
-      self.clickFlag = false;
+      pointer.cancel();
       self.down.clear();
       self.virtualDown.clear();
       self.axisX = 0;
       self.axisY = 0;
       self.lastAxisDir = null;
     },
-    panelOffset: 0,
-    pointerTarget: null as HTMLCanvasElement | null,
-    logicalW: 480,
-    logicalH: 270,
-    onPointerDown: (ev: PointerEvent): void => {
-      const target = self.pointerTarget;
-      if (!target) return;
-      const rect = target.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      self.clickX = ((ev.clientX - rect.left) / rect.width) * self.logicalW;
-      self.clickY =
-        ((ev.clientY - rect.top) / rect.height) * (self.logicalH + self.panelOffset * 2) - self.panelOffset;
-      self.clickFlag = true;
-    },
     attach(canvas: HTMLCanvasElement, logicalW: number, logicalH: number): void {
       window.addEventListener('keydown', this.onKeyDown);
       window.addEventListener('keyup', this.onKeyUp);
       window.addEventListener('blur', this.onBlur);
-      this.logicalW = logicalW;
-      this.logicalH = logicalH;
-      this.rebindPointerTarget(canvas);
-    },
-    rebindPointerTarget(canvas: HTMLCanvasElement): void {
-      if (this.pointerTarget === canvas) return;
-      this.pointerTarget?.removeEventListener('pointerdown', this.onPointerDown);
-      this.pointerTarget = canvas;
-      canvas.addEventListener('pointerdown', this.onPointerDown);
+      pointer.attach(canvas, logicalW, logicalH);
     },
     pressVirtual(...keys: string[]): void {
       for (const k of keys) {
-        if (!this.isDown(k)) this.pressed.add(k);
+        if (!this.isDown(k)) press(k);
         this.virtualDown.add(k);
       }
     },
@@ -104,7 +88,7 @@ export function Input() {
             ? 'arrowup'
             : 'arrowdown';
       if (dir !== this.lastAxisDir) {
-        this.pressed.add(dir);
+        press(dir);
         this.lastAxisDir = dir;
       }
     },
@@ -120,11 +104,6 @@ export function Input() {
     wasPressed(k: string): boolean {
       return this.pressed.has(k);
     },
-    takeClick(): { x: number; y: number } | null {
-      if (!this.clickFlag) return null;
-      this.clickFlag = false;
-      return { x: this.clickX, y: this.clickY };
-    },
     endFrame(): void {
       this.pressed.clear();
     },
@@ -132,7 +111,11 @@ export function Input() {
 
   return Object.freeze({
     attach: self.attach.bind(self),
-    rebindPointerTarget: self.rebindPointerTarget.bind(self),
+    cancel: self.onBlur,
+    acceptPress(intent: PressIntent) {
+      if (intent.generation === generation) self.pressed.add(intent.key);
+    },
+    rebindPointerTarget: pointer.bindTarget,
     pressVirtual: self.pressVirtual.bind(self),
     releaseVirtual: self.releaseVirtual.bind(self),
     setAxis: self.setAxis.bind(self),
@@ -140,26 +123,25 @@ export function Input() {
     isSprinting: self.isSprinting.bind(self),
     isDown: self.isDown.bind(self),
     wasPressed: self.wasPressed.bind(self),
-    takeClick: self.takeClick.bind(self),
+    takeClick: pointer.takeClick,
     endFrame: self.endFrame.bind(self),
     get touchMode() {
       return self.touchMode;
     },
     get panelOffset() {
-      return self.panelOffset;
+      return pointer.offset();
     },
     setTouchMode(value: boolean) {
       self.touchMode = value;
     },
     setPanelOffset(offset: number) {
-      self.panelOffset = offset;
+      pointer.setOffset(offset);
     },
     dispose() {
       window.removeEventListener('keydown', self.onKeyDown);
       window.removeEventListener('keyup', self.onKeyUp);
       window.removeEventListener('blur', self.onBlur);
-      self.pointerTarget?.removeEventListener('pointerdown', self.onPointerDown);
-      self.pointerTarget = null;
+      pointer.dispose();
       self.onBlur();
     },
   });

@@ -19,3 +19,47 @@
 ## 运行时调用
 
 WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFactory。start 完成后检查 actualBackend，首帧失败或设备丢失时恢复原画布。destroy 回收订阅、纹理和在途租期。宿主不向调用方开放 Pixi Application 或内部缓存。
+
+程序化怪物的离屏画布与普通图集走同一精灵提交路径。图形层负责纹理复用和释放，帧选择与画布缓存由动画模块提供。运行 `pnpm test:renderer` 可验证两类程序化怪物实际上传、跨帧复用以及后端状态。
+
+每次绑定命中源都生成独立的订阅。重绑、场景重置和销毁先使旧订阅失效，再调用退订函数。即使旧源清理失败，迟到的命中也不会进入新场景。同步注册期间销毁会立即释放刚返回的退订句柄。兼容仅提供 offFireHit 的来源。验证见 tests/integration/renderer-subscription.test.mjs。
+
+## 世界粒子与夜景
+
+宿主接受可选的 `fireflyFactory`，与 `sparkFactory` 一同使用 Pixi 的设备和当前世界画布。应用先调用 `host.render(scene)`，再把当帧的 `host.drawFireflies` 传入同步 HUD 绘制。命令接收只读 `FireflyFrame`，包含时间、亮度、数量、逻辑尺寸和从 HUD 变换换算的裁剪空间比例与偏移。每帧只允许一次提交。下一帧、切场景和销毁都会使已取出的命令失效，即使模拟时间相同也不能复用。
+
+两种效果共用 `createParticleDraw`、实例 Arena、队列和销毁完成信号。火花用一个 vec4，萤火虫用两个 vec4，存储和顶点绑定使用同一切片。两次绘制分别在世界完成后、HUD 请求夜景时提交，均保留已有颜色。萤火虫使用加色混合，位于透明 HUD 下方。原 Canvas 路径在 HUD 内加色，夜幕和其他半透明层的最终合成需实机对照。可选管线初始化或同步提交失败时返回 false，调用方仍绘制 Canvas。见 `tests/integration/gpu-night.test.mjs`。
+
+## 世界通道与临时目标
+
+`WebGpuSceneRenderer.render(scene)` 更新相机、可见精灵和冲击波寿命后，调用实例私有的 `passes.render(scene, impacts, waves)`。无可见光源和有效冲击波时，世界和覆盖层按顺序直接绘入舞台，不申请临时目标。有光源或冲击波时，世界从舞台移出，单独绘入颜色纹理，再由原 Pixi 滤镜与覆盖层合成。两条路径都只画一次世界。火花保留合成颜色并产出 `worldScreen`。HUD 请求萤火虫时，后续图导入这一帧的 `worldScreen`，沿用粒子模块的单次提交与回退语义。两次粒子提交均使用原设备。
+
+`graph/compile.ts` 按每个逻辑资源唯一的写入者排序，从输出反查保留通道，拒绝缺失输入、重复写入和循环（包括被裁剪的分支）。屏幕版本表示附件加载顺序。需要采样的中间颜色声明 `temporary`，在最后一次读取完成后才能复用，异常退出也归还租用的目标。新增后处理可读取前一颜色、写入新名称，并将合成输入改为新颜色。关闭时直接连接上游，避免同一绘制读写同一纹理。
+
+`targets/pool.ts` 按实例隔离，匹配宽、高、格式与用途。冲击波结束后可保留空闲纹理供下次复用。诊断的场景纹理尺寸在池为空时为零。尺寸变化清空旧规格，设备丢失或销毁永久关闭池，并使已取出的夜景命令失效。图和纹理句柄均不经领域入口公开。验证见 `tests/integration/render-graph.test.mjs`。
+
+临时目标退役时使用 `texture.source.unload()` 回收 GPU 分配，再 `texture.destroy(false)` 释放纹理对象。Pixi 的批次绑定组可能跨渲染帧引用纹理源和采样器，不能随目标一起强制销毁。
+
+## 可见帧与世界颜色
+
+场景经公开入口调用 `groundPatch(chunk)`，只复制 ID、位置和逻辑尺寸，借用源图。调用 `sceneBackground('world')` 或 `sceneBackground('dungeon')` 取得原有清屏色。两个查询均无缓存和写入，调用方无需清理。自定义 `SceneInput.background` 优先，包括黑色。
+
+每帧由宿主内部的 `extractFrame(scene, width, height)` 生成只读可见列表。输入数组和纹理引用仍归提供方所有。相机按逻辑尺寸和缩放求世界范围，四边各外扩 160 世界单位，边界接触保留。世界容器和冲击波共享按绘制缓冲区像素取整的偏移，覆盖层只用逻辑尺寸到缓冲区的比例。地形按输入顺序提交，角色和装饰以 `sortY ?? y`、稳定 ID 排序，覆盖层跳过隐藏项。精灵池更新后，同一帧交给已有世界通道。
+
+`terrain/` 按左上角和逻辑宽高放置地块。`lighting/` 统一清屏色、染色和透明度默认值，保留显式零值。`materials/` 对源图、图集帧和临时颜色目标使用最近邻采样。每个渲染器的三层共用一套源图与帧缓存，切场景只清精灵。销毁时每个基础源卸载一次，基础纹理和帧视图均用 `destroy(false)`，保留 Pixi 绑定组引用的源。验证见 [可见帧测试](../../../tests/integration/frame-extract.test.mjs)。
+
+宿主通过 `onComputeDevice` 在实际 WebGPU 初始化完成后提供共享计算设备。应用比对宿主代次后交给弹道筛选器，降级或销毁前解除连接。计算使用者不得销毁宿主设备。浏览器测试用 740 枚弹道和 740 个目标确认共用设备与候选采纳。
+
+## 局部光、夜色和辉光
+
+场景提供可选的只读 `SceneInput.lighting`。例如 `{ night: 0.5, lights: [{ x: 50, y: 30, radius: 21, color: 0xff8d28, strength: 0.62, emission: true }] }`。坐标和半径使用世界单位。图形层复用可见帧的相机变换，按光圈与视口的交集筛选。无可见光源时保留原冲击波或直接绘制路径，夜色仍由 Canvas 提供。
+
+`pixel-world-light-map` 用一次 Pixi Mesh 加色绘制生成半宽半高的光图。RGB 保存局部光，Alpha 保存火球发光遮罩。仅有普通灯时图会裁去辉光分支。有可见发光源时，`pixel-emission-downsample` 用遮罩提取发光颜色，再由 `pixel-bloom-horizontal` 和 `pixel-bloom-vertical` 分离模糊。三步在四分之一宽高的两个线性采样目标之间交替，尺寸向上取整。世界颜色继续使用最近邻。
+
+世界精灵的 Pixi Filter 链先用 `pixel-world-light-composite` 混合夜色和局部光，随后执行已有冲击波，最后按需运行 `pixel-bloom-composite`。覆盖层是该精灵的同级节点。每次提交在 finally 中解除临时纹理引用，恢复原滤镜。尺寸变化时清池，设备失效或销毁时释放网格、滤镜和目标，保留 Pixi 绑定仍可能引用的源。
+
+宿主的 `drawFireflies` 保持可调用，额外提供可选的只读查询 `drawFireflies.hasLighting?.(time)`。仅成功提交光照的当前代次和模拟时间返回真，与萤火虫是否可用无关。查询不消耗绘制机会，下一次提交、尺寸变化或销毁使旧引用失效。见 [光照集成测试](../../../tests/integration/world-lighting.test.mjs)。Node 使用真实 Pixi 资源和模拟提交端，实际 WGSL 编译与画面对照需浏览器验证。
+
+帧开始时预留本帧地面、深度物件和浮层全部可见源。只允许无子帧、同尺寸且不再可见的生成画布复用旧纹理槽，替换 resource 后发出 update。静态图片仅首次转为可上传源，不在帧内反复转码。图集子帧不参加槽位复用。详见 `tests/integration/texture-reuse.test.mjs`。
+
+火花着色器不受设备支持时，释放该组计算资源并保留 Pixi 主场景。宿主另行注入 timeAtTick，按命中事件的模拟步计算出生时刻。一个显示帧跨越多个模拟步时，每次命中独立计时。战斗订阅接口不暴露时钟控制权。

@@ -1,7 +1,6 @@
-import { COLOR, TILE, W } from '../../data';
-import { PrologueScene } from '../../scenes';
-import { canEnterEpilogue, ST } from '../../story';
-import * as UI from '../../ui';
+import { COLOR, TILE } from '../../data';
+import { endingButton, endingKeys, PrologueScene } from '../../scenes';
+import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } from '../../story';
 
 import type { PlayState } from './state';
 
@@ -18,8 +17,7 @@ export function createStoryTransitions(
     | 'saveNow'
     | 'fadeIn'
     | 'hintBarT'
-    | 'hours'
-    | 'day'
+    | 'worldClock'
     | 'glitchT'
     | 'addToast'
     | 'clockLabel'
@@ -29,11 +27,13 @@ export function createStoryTransitions(
     | 'leaveDungeon'
     | 'pauseConfirm'
     | 'clampPlayerToSpawn'
+    | 'focus'
     | 'titleSel'
     | 'player'
+    | 'motion'
     | 'world'
-    | 'flags'
-    | 'quest'
+    | 'story'
+    | 'quests'
     | 'pressed'
     | 'endingSel'
     | 'enterEpilogue'
@@ -44,23 +44,25 @@ export function createStoryTransitions(
     session.resetRun();
     session.activeSlot = Math.max(0, Math.min(2, slot));
     session.prologue = PrologueScene();
-    session.prologueSeen = false;
-    session.prologueMode = 'none';
-    session.mode = 'prologue';
+    applyPrologue(beginPrologue());
     session.audio.unlock();
     session.audio.setMusic(false);
     session.saveNow();
   }
 
+  function applyPrologue(progress: PrologueProgress) {
+    session.prologueSeen = progress.prologueSeen;
+    session.prologueMode = progress.prologueMode;
+    session.mode = progress.mode;
+  }
+
   function finishPrologue(skipped: boolean): void {
+    const progress = completePrologue(skipped);
     session.prologue = null;
-    session.prologueSeen = true;
-    session.prologueMode = skipped ? 'skipped' : 'watched';
-    session.mode = 'play';
+    applyPrologue(progress);
     session.fadeIn = 1;
     session.hintBarT = 10;
-    session.hours = 20;
-    session.day = 1;
+    session.worldClock.set(progress.day, progress.hours);
     session.glitchT = 0;
     session.audio.unlock();
     session.audio.setMusic(true);
@@ -87,7 +89,7 @@ export function createStoryTransitions(
     session.prologue = null;
     session.clampPlayerToSpawn();
     session.mode = 'title';
-    session.titleSel = 0;
+    session.focus.select('title', 0);
     session.audio.setMusic(false);
     session.audio.play('menu');
   }
@@ -101,16 +103,15 @@ export function createStoryTransitions(
       kind === 'void' ||
       kind === 'water'
     ) {
-      session.player.x = session.world.playerSpawn.x;
-      session.player.y = session.world.playerSpawn.y;
+      session.motion.relocate(session.world.playerSpawn);
     }
   }
 
   function enterEpilogue(): void {
-    if (!canEnterEpilogue(session.quest.stage)) return;
-    session.flags.epilogue = true;
-    session.quest.stage = ST.EPILOGUE;
-    session.mode = 'play';
+    const next = session.quests.enterEpilogue();
+    if (!next) return;
+    session.story.enterEpilogue();
+    session.mode = next.mode;
     session.fadeIn = 1;
     session.hintBarT = 10;
     session.audio.play('quest');
@@ -121,37 +122,18 @@ export function createStoryTransitions(
   }
 
   function updateEnding(): void {
-    if (
-      session.pressed('a') ||
-      session.pressed('arrowleft') ||
-      session.pressed('d') ||
-      session.pressed('arrowright')
-    ) {
-      session.endingSel = session.endingSel === 0 ? 1 : 0;
+    const decision = decideEnding(session.endingSel, {
+      ...endingKeys((key) => session.pressed(key)),
+      clicked: endingButton(session.input.takeClick()),
+    });
+    if (decision.selection !== session.endingSel) {
+      session.focus.select('ending', decision.selection);
       session.audio.play('menu');
     }
-    let act: number | null = null;
-    if (session.pressed('enter') || session.pressed('space') || session.pressed('e')) act = session.endingSel;
-    if (session.pressed('escape')) act = 1;
-    const click = session.input.takeClick();
-    if (click) {
-      const totalW = UI.ENDING_UI.btnW * 2 + UI.ENDING_UI.btnGap;
-      const bx0 = W / 2 - totalW / 2;
-      for (let i = 0; i < 2; i++) {
-        const bx = bx0 + i * (UI.ENDING_UI.btnW + UI.ENDING_UI.btnGap);
-        if (
-          click.x >= bx &&
-          click.x <= bx + UI.ENDING_UI.btnW &&
-          click.y >= UI.ENDING_UI.btnY &&
-          click.y <= UI.ENDING_UI.btnY + UI.ENDING_UI.btnH
-        ) {
-          act = i;
-        }
-      }
-    }
-    if (act === 0) session.enterEpilogue();
-    else if (act === 1) session.backToTitle();
+    if (decision.action === 'epilogue') session.enterEpilogue();
+    else if (decision.action === 'title') session.backToTitle();
   }
+
   return {
     startNewGame,
     finishPrologue,

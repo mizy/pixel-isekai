@@ -1,18 +1,20 @@
 import {
   COLOR,
-  EXPLORE_CELL_TILES,
-  EXPLORE_GRID,
-  PLACES,
-  POIS,
   POI_BY_ID,
   POI_TOTAL,
-  STRONGHOLDS,
   TILE,
-  strongholdAnchorPos,
   type PoiDef,
   type PoiSave,
 } from '../../data';
-import { REGION_NAMES, clockText, nightFactorAt } from './rules';
+import {
+  countFoundPois,
+  explorationRowsAt,
+  nearbyUndiscoveredPois,
+  nearestAnchor,
+  nightFactorAt,
+  regionNameAt,
+} from '../../world';
+import { REGION_NAMES, clockText } from './rules';
 import type { PlayState } from './state';
 
 export function createExploration(
@@ -21,6 +23,7 @@ export function createExploration(
     | 'hours'
     | 'inDungeon'
     | 'player'
+    | 'vitals'
     | 'exploredRows'
     | 'poiFound'
     | 'poiState'
@@ -57,49 +60,19 @@ export function createExploration(
 
   /** 玩家当前所在区域（小地图标题 / 暂停菜单显示） */
   function regionName(): string {
-    if (session.inDungeon) return '腐朽地牢';
-    const tx = session.player.x / TILE;
-    const tz = session.player.y / TILE;
-    if (tx <= 6.5 || tz <= 6.5 || tx >= 377.5 || tz >= 377.5) return '世界边缘';
-    if (tx >= 309 && tx <= 327 && tz >= 144 && tz <= 164) return '腐朽地牢';
-    if (((tx - PLACES.ruins.tx) / 17) ** 2 + ((tz - PLACES.ruins.tz) / 13) ** 2 < 1.25) return '西北遗迹';
-    if (Math.hypot(tx - PLACES.portal.tx, tz - PLACES.portal.tz) < 5.5) return '星界传送门';
-    if (((tx - PLACES.lake.tx) / 22) ** 2 + ((tz - PLACES.lake.tz) / 16) ** 2 < 1.2) return '月影池塘';
-    if (tx >= 138 && tx <= 153 && tz >= 182 && tz <= 197) return '药草园';
-    if (tx >= 192 && tx <= 252 && tz >= 145 && tz <= 205) return '农田';
-    if (tx >= 126 && tx <= 190 && tz >= 130 && tz <= 184) return '晨星镇';
-    if (tx >= 250 && tx <= 352 && tz >= 86 && tz <= 280) return '东部森林';
-    if (tz >= 308) return '月影河畔';
-    return '镇外荒野';
+    return regionNameAt(session.player.x, session.player.y, session.inDungeon);
   }
 
   // ---------- v1.4 探索：沿路发现点 / 探索雾格 / 首次踏足区域 ----------
   /** 把玩家所在及相邻的探索雾格点亮（每格 16 格 / 128m）；返回是否有新点亮 */
   function markExplored(force = false): boolean {
-    const p = session.player;
-    const cx = Math.floor(p.x / TILE / EXPLORE_CELL_TILES);
-    const cz = Math.floor(p.y / TILE / EXPLORE_CELL_TILES);
-    let changed = false;
-    for (let dz = -1; dz <= 1; dz++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        const nx = cx + dx;
-        const nz = cz + dz;
-        if (nx < 0 || nz < 0 || nx >= EXPLORE_GRID || nz >= EXPLORE_GRID) continue;
-        const bit = 1 << nx;
-        if ((session.exploredRows[nz]! & bit) === 0) {
-          session.exploredRows[nz] = (session.exploredRows[nz] ?? 0) | bit;
-          changed = true;
-        }
-      }
-    }
-    if (force) changed = true;
-    return changed;
+    const changes = explorationRowsAt(session.player.x, session.player.y, session.exploredRows);
+    for (const { row, bits } of changes) session.exploredRows[row] = bits;
+    return force || changes.length > 0;
   }
 
   function foundPoiCount(): number {
-    let n = 0;
-    for (const def of POIS) if (session.poiFound[def.id]?.found) n++;
-    return n;
+    return countFoundPois(session.poiFound);
   }
 
   function poiState(id: string): PoiSave {
@@ -144,12 +117,8 @@ export function createExploration(
     }
     // 靠近沿路发现点即记录（不必先交互）
     const p = session.player;
-    for (const def of POIS) {
-      const st = session.poiFound[def.id];
-      if (st?.found) continue;
-      const x = (def.tx + 0.5) * TILE;
-      const y = (def.tz + 0.5) * TILE;
-      if (Math.hypot(x - p.x, y - p.y) <= 76) session.discoverPoi(def);
+    for (const id of nearbyUndiscoveredPois(p.x, p.y, session.poiFound)) {
+      session.discoverPoi(POI_BY_ID[id]!);
     }
   }
 
@@ -178,9 +147,7 @@ export function createExploration(
     if (!st.opened && def.oneTimeReward) gained.push(session.grantReward(def.oneTimeReward));
     if (def.repeatReward) gained.push(session.grantReward(def.repeatReward));
     if (def.heal) {
-      const p = session.player;
-      p.hp = p.maxHp;
-      p.mp = p.maxMp;
+      session.vitals.refill();
       gained.push('生命与魔力回满');
     }
     st.opened = true;
@@ -197,21 +164,7 @@ export function createExploration(
   }
 
   function nearestAnchorPos(onlyUncaptured: boolean): { x: number; y: number; label: string } | null {
-    const p = session.player;
-    let best: { x: number; y: number; label: string } | null = null;
-    let bestD = Infinity;
-    for (const def of STRONGHOLDS) {
-      const st = session.strongholds[def.id]!;
-      if (onlyUncaptured && st.captured) continue;
-      if (!onlyUncaptured && !st.captured) continue;
-      const pos = strongholdAnchorPos(def);
-      const d = Math.hypot(pos.x - p.x, pos.y - p.y);
-      if (d < bestD) {
-        bestD = d;
-        best = { x: pos.x, y: pos.y, label: def.name };
-      }
-    }
-    return best;
+    return nearestAnchor(session.player.x, session.player.y, onlyUncaptured, session.strongholds);
   }
   return {
     clockLabel,

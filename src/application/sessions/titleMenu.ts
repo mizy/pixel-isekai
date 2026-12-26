@@ -1,12 +1,13 @@
-import { COLOR, H, W } from '../../data';
-import { capturedCount, deleteSlot, formatPlayTime, listSlots, readSlot, summarizeSave } from '../../saves';
+import { COLOR } from '../../data';
+import { capturedCount, formatPlayTime, summarizeSave } from '../../saves';
 import type { SlotsView, TitleMenuView } from '../../ui';
-import * as UI from '../../ui';
+import { titleMenu, titleKeys, titleNavigation, slotNavigation, slotAction } from '../../scenes';
 import type { PlayState } from './state';
 
 export function createTitleMenu(
   session: Pick<
     PlayState,
+    | 'slots'
     | 'input'
     | 'mode'
     | 'fadeIn'
@@ -14,6 +15,7 @@ export function createTitleMenu(
     | 'audio'
     | 'addToast'
     | 'clockLabel'
+    | 'focus'
     | 'titleSel'
     | 'buildTitleMenu'
     | 'slotMode'
@@ -27,6 +29,7 @@ export function createTitleMenu(
     | 'confirmSlots'
     | 'exportSlot'
     | 'triggerImport'
+    | 'saveImport'
     | 'mainSlotAction'
     | 'openSlots'
   >,
@@ -51,26 +54,11 @@ export function createTitleMenu(
 
   // ---------- 存档 / 槽位 / 序章 ----------
   function buildTitleMenu(): { view: TitleMenuView; latest: number | null } {
-    const slots = listSlots();
-    let latest: number | null = null;
-    let bestT = -1;
-    slots.forEach((s, i) => {
-      if (s && s.savedAt > bestT) {
-        bestT = s.savedAt;
-        latest = i;
-      }
+    const slots = session.slots.listSlots();
+    return titleMenu(session.titleSel, slots.map((s) => s?.savedAt ?? null), (slot) => {
+      const d = slots[slot]!;
+      return `槽位 ${slot + 1} · 觉醒 Lv.${d.player.level} · 据点 ${capturedCount(d)}/4 · ${formatPlayTime(d.playTime)}`;
     });
-    const items: TitleMenuView['items'][number][] = [];
-    if (latest !== null) {
-      const d = slots[latest]!;
-      items.push({
-        label: '继续游戏',
-        sub: `槽位 ${latest + 1} · 觉醒 Lv.${d.player.level} · 据点 ${capturedCount(d)}/4 · ${formatPlayTime(d.playTime)}`,
-      });
-    }
-    items.push({ label: '新游戏', sub: '从第一幕 · 现代《没画完的稿》开始' });
-    items.push({ label: '存档管理', sub: '读取 / 删除（二次确认）/ 导出与导入 JSON' });
-    return { view: { sel: Math.min(session.titleSel, items.length - 1), items }, latest };
   }
 
   function titleView(): TitleMenuView {
@@ -78,8 +66,9 @@ export function createTitleMenu(
   }
 
   function openSlots(mode: 'new' | 'manage'): void {
+    session.saveImport?.cancel();
     session.slotMode = mode;
-    session.slotSel = 0;
+    session.focus.select('slots', 0);
     session.slotConfirm = null;
     session.slotMsg = '';
     session.mode = 'slots';
@@ -87,7 +76,7 @@ export function createTitleMenu(
   }
 
   function slotsView(): SlotsView {
-    const slots = listSlots();
+    const slots = session.slots.listSlots();
     return {
       mode: session.slotMode,
       slots: slots.map((s) => ({ summary: s ? summarizeSave(s) : null })),
@@ -99,26 +88,29 @@ export function createTitleMenu(
   }
 
   function slotOccupied(slot: number): boolean {
-    return readSlot(slot) !== null;
+    return session.slots.readSlot(slot) !== null;
   }
 
   function mainSlotAction(slot: number): void {
-    const occupied = session.slotOccupied(slot);
-    if (session.slotMode === 'new') {
-      if (occupied) {
-        session.slotConfirm = { kind: 'overwrite', slot, sel: 0 };
-        session.audio.play('menu');
-      } else {
-        session.startNewGame(slot);
-      }
+    applySlot(slot, false);
+  }
+
+  function applySlot(slot: number, remove: boolean): void {
+    session.saveImport?.cancel();
+    const action = slotAction(session.slotMode, slot, session.slotOccupied(slot), remove);
+    if (action.kind === 'ignore') return;
+    if (action.kind === 'start') return session.startNewGame(slot);
+    if (action.kind === 'load') {
+      session.loadSlot(slot);
       return;
     }
-    if (occupied) {
-      session.loadSlot(slot);
+    if (action.kind === 'message') {
+      session.slotMsg = action.text;
+      if (remove) return;
     } else {
-      session.slotMsg = `槽位 ${slot + 1} 为空`;
-      session.audio.play('menu');
+      session.slotConfirm = { kind: action.kind, slot, sel: 0 };
     }
+    session.audio.play('menu');
   }
 
   function confirmSlots(ok: boolean): void {
@@ -130,7 +122,7 @@ export function createTitleMenu(
       return;
     }
     if (c.kind === 'delete') {
-      deleteSlot(c.slot);
+      session.slots.deleteSlot(c.slot);
       session.slotMsg = `已删除槽位 ${c.slot + 1}`;
       session.audio.play('menu');
     } else {
@@ -141,170 +133,45 @@ export function createTitleMenu(
 
   function updateSlots(): void {
     const click = session.input.takeClick();
-    // 二次确认
-    if (session.slotConfirm) {
-      if (session.pressed('escape')) {
-        session.confirmSlots(false);
-        return;
+    const steps = slotNavigation(
+      session.slotMode, session.slotSel, session.slotConfirm?.sel ?? null, (key) => session.pressed(key), click,
+    );
+    for (const step of steps) {
+      if ('slot' in step) {
+        if (step.slot !== session.slotSel) session.saveImport?.cancel();
+        session.focus.select('slots', step.slot);
       }
-      if (
-        session.pressed('a') ||
-        session.pressed('arrowleft') ||
-        session.pressed('d') ||
-        session.pressed('arrowright') ||
-        session.pressed('w') ||
-        session.pressed('s') ||
-        session.pressed('arrowup') ||
-        session.pressed('arrowdown')
-      ) {
-        session.slotConfirm.sel = session.slotConfirm.sel === 0 ? 1 : 0;
-        session.audio.play('menu');
-        return;
-      }
-      if (click) {
-        const x0 = W / 2 - UI.SLOTS_UI.confirmW / 2;
-        const y0 = H / 2 - UI.SLOTS_UI.confirmH / 2;
-        for (let i = 0; i < 2; i++) {
-          const bx = x0 + UI.SLOTS_UI.confirmBtnX + i * (UI.SLOTS_UI.confirmBtnW + UI.SLOTS_UI.confirmBtnGap);
-          const by = y0 + UI.SLOTS_UI.confirmBtnY;
-          if (
-            click.x >= bx &&
-            click.x <= bx + UI.SLOTS_UI.confirmBtnW &&
-            click.y >= by &&
-            click.y <= by + UI.SLOTS_UI.confirmBtnH
-          ) {
-            session.confirmSlots(i === 1);
-            return;
-          }
-        }
-        session.confirmSlots(false);
-        return;
-      }
-      if (session.pressed('enter') || session.pressed('space')) {
-        session.confirmSlots(session.slotConfirm.sel === 1);
-      }
-      return;
-    }
-    if (session.pressed('escape')) {
-      session.mode = 'title';
-      session.titleSel = 0;
-      session.audio.play('menu');
-      return;
-    }
-    if (session.pressed('w') || session.pressed('arrowup')) {
-      session.slotSel = (session.slotSel + 2) % 3;
-      session.audio.play('menu');
-    }
-    if (session.pressed('s') || session.pressed('arrowdown')) {
-      session.slotSel = (session.slotSel + 1) % 3;
-      session.audio.play('menu');
-    }
-    if (session.pressed('d') || session.pressed('delete') || session.pressed('backspace')) {
-      if (session.slotMode === 'manage' && session.slotOccupied(session.slotSel)) {
-        session.slotConfirm = { kind: 'delete', slot: session.slotSel, sel: 0 };
-        session.audio.play('menu');
-      } else if (session.slotMode === 'manage') {
-        session.slotMsg = `槽位 ${session.slotSel + 1} 为空，无需删除`;
-      }
-    }
-    if (session.pressed('e') && session.slotMode === 'manage') session.exportSlot(session.slotSel);
-    if (session.pressed('i') && session.slotMode === 'manage') session.triggerImport(session.slotSel);
-    if (session.pressed('enter') || session.pressed('space')) {
-      session.mainSlotAction(session.slotSel);
-      return;
-    }
-    if (click) {
-      const S = UI.SLOTS_UI;
-      for (let i = 0; i < 3; i++) {
-        const cy = S.cardY0 + i * S.cardStep;
-        if (
-          click.x >= S.mainBtnX &&
-          click.x <= S.mainBtnX + S.mainBtnW &&
-          click.y >= cy + S.btnOffY &&
-          click.y <= cy + S.btnOffY + S.btnH
-        ) {
-          session.slotSel = i;
-          session.mainSlotAction(i);
-          return;
-        }
-        if (
-          session.slotMode === 'manage' &&
-          click.x >= S.delBtnX &&
-          click.x <= S.delBtnX + S.delBtnW &&
-          click.y >= cy + S.btnOffY &&
-          click.y <= cy + S.btnOffY + S.btnH
-        ) {
-          session.slotSel = i;
-          if (session.slotOccupied(i)) {
-            session.slotConfirm = { kind: 'delete', slot: i, sel: 0 };
-            session.audio.play('menu');
-          } else {
-            session.slotMsg = `槽位 ${i + 1} 为空，无需删除`;
-          }
-          return;
-        }
-        if (click.x >= S.cardX && click.x <= S.cardX + S.cardW && click.y >= cy && click.y <= cy + S.cardH) {
-          session.slotSel = i;
+      switch (step.kind) {
+        case 'back':
+          session.mode = 'title';
+          session.focus.select('title', 0);
           session.audio.play('menu');
-          return;
-        }
-      }
-      for (let i = 0; i < 3; i++) {
-        const bx = S.footX[i]!;
-        if (click.x >= bx && click.x <= bx + S.footW && click.y >= S.footY && click.y <= S.footY + S.footH) {
-          if (i === 2) {
-            session.mode = 'title';
-            session.titleSel = 0;
-            session.audio.play('menu');
-          } else if (session.slotMode === 'manage') {
-            if (i === 0) session.exportSlot(session.slotSel);
-            else session.triggerImport(session.slotSel);
-          }
-          return;
-        }
+          break;
+        case 'toggle':
+          if (session.slotConfirm) session.slotConfirm.sel = session.slotConfirm.sel === 0 ? 1 : 0;
+          session.audio.play('menu');
+          break;
+        case 'select': session.audio.play('menu'); break;
+        case 'confirm': session.confirmSlots(step.ok); break;
+        case 'activate': session.mainSlotAction(step.slot); break;
+        case 'delete': applySlot(step.slot, true); break;
+        case 'export': session.exportSlot(step.slot); break;
+        case 'import': session.triggerImport(step.slot); break;
       }
     }
   }
 
   function updateTitle(): void {
     const menu = session.buildTitleMenu();
-    const n = menu.view.items.length;
-    session.titleSel = Math.max(0, Math.min(n - 1, session.titleSel));
-    if (session.pressed('w') || session.pressed('arrowup')) {
-      session.titleSel = (session.titleSel + n - 1) % n;
-      session.audio.play('menu');
-    }
-    if (session.pressed('s') || session.pressed('arrowdown')) {
-      session.titleSel = (session.titleSel + 1) % n;
-      session.audio.play('menu');
-    }
-    let activate = session.pressed('enter') || session.pressed('space');
-    const click = session.input.takeClick();
-    if (click) {
-      for (let i = 0; i < n; i++) {
-        const y = UI.TITLE_UI.y + i * (UI.TITLE_UI.h + UI.TITLE_UI.gap);
-        if (
-          click.x >= UI.TITLE_UI.x &&
-          click.x <= UI.TITLE_UI.x + UI.TITLE_UI.w &&
-          click.y >= y &&
-          click.y <= y + UI.TITLE_UI.h
-        ) {
-          session.titleSel = i;
-          activate = true;
-        }
-      }
-    }
-    if (!activate) return;
+    const keys = titleKeys((key) => session.pressed(key));
+    const next = titleNavigation(menu, keys, session.input.takeClick());
+    session.focus.select('title', next.selection);
+    for (let i = 0; i < next.moves; i++) session.audio.play('menu');
+    if (next.action === null) return;
     session.audio.unlock();
     session.audio.play('menu');
-    const label = menu.view.items[session.titleSel]?.label;
-    if (label === '继续游戏' && menu.latest !== null) {
-      session.loadSlot(menu.latest);
-    } else if (label === '新游戏') {
-      session.openSlots('new');
-    } else if (label === '存档管理') {
-      session.openSlots('manage');
-    }
+    if (typeof next.action === 'number') session.loadSlot(next.action);
+    else session.openSlots(next.action);
   }
   return {
     startRun,

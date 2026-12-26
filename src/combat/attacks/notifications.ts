@@ -72,5 +72,13 @@ export function createCombat<T>(rules: {
     destroyed = true;
     enterScene();
   }
-  return Object.freeze({ sceneGeneration: () => epoch, events, resolveFire, cancel, enterScene, destroy });
+  return Object.freeze({
+    listenerCount: () => listeners.size,
+    sceneGeneration: () => epoch,
+    events,
+    resolveFire,
+    cancel,
+    enterScene,
+    destroy,
+  });
 }

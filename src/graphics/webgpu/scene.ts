@@ -88,8 +88,23 @@ export interface SceneViewport {
   readonly logicalHeight: number;
 }
 
+export interface WorldLight {
+  readonly x: number;
+  readonly y: number;
+  readonly radius: number;
+  readonly color: number;
+  readonly strength: number;
+  readonly emission: boolean;
+}
+
+export interface SceneLighting {
+  readonly night: number;
+  readonly lights: readonly WorldLight[];
+}
+
 /** One frame of read-only presentation input. */
 export interface SceneInput {
+  readonly lighting?: SceneLighting;
   /** Changing this id releases per-scene sprite state. */
   readonly sceneId?: string;
   /** Simulation time in seconds. Drives all effects; never a wall clock. */

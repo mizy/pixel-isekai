@@ -1,5 +1,5 @@
 import { H as BASE_H, W as BASE_W, PLACES, TILE } from '../../data';
-import { CHUNK_PX, WORLD_CHUNKS } from '../chunks/terrain';
+import { indexScenery, occluded } from '../spatial/visibility/scenery';
 import { drawEnvSprite, envPropVariant } from './artwork';
 import { drawLampPole, drawPortalBase } from './discoveries';
 import { drawStall } from './monuments';
@@ -221,40 +221,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
       },
     });
   }
-  // 每个对象只加入相交的块。横跨多块的屋顶在同一帧只画一次。
-  const buckets = new Map<number, DrawJob[]>();
-  for (const job of jobs) {
-    for (let z = Math.floor(job.y0 / CHUNK_PX); z <= Math.floor((job.y1 + 20) / CHUNK_PX); z++) {
-      for (let x = Math.floor((job.x0 - 28) / CHUNK_PX); x <= Math.floor((job.x1 + 28) / CHUNK_PX); x++) {
-        const key = z * WORLD_CHUNKS + x;
-        if (!buckets.has(key)) buckets.set(key, []);
-        buckets.get(key)!.push(job);
-      }
-    }
-  }
-  function visibleJobs(camX: number, camY: number, W: number, H: number) {
-    const visible = new Set<DrawJob>();
-    for (let z = Math.floor(camY / CHUNK_PX); z <= Math.ceil((camY + H) / CHUNK_PX) - 1; z++) {
-      for (let x = Math.floor(camX / CHUNK_PX); x <= Math.ceil((camX + W) / CHUNK_PX) - 1; x++) {
-        for (const j of buckets.get(z * WORLD_CHUNKS + x) ?? []) {
-          if (j.x1 + 28 >= camX && j.x0 - 28 < camX + W && j.y1 + 20 >= camY && j.y0 < camY + H)
-            visible.add(j);
-        }
-      }
-    }
-    return visible;
-  }
-  function occluded(j: DrawJob, actors: readonly { x: number; y: number }[]) {
-    const center = Math.round((j.x0 + j.x1) / 2),
-      radius = j.radius ?? 6;
-    const dim = actors.some(
-      (a, i) =>
-        a.y < j.y &&
-        a.y >= j.y0 + (j.occlude ? 12 : 0) &&
-        Math.abs(a.x - center) <= (i === 0 ? radius + 4 : (j.occlude ?? radius)),
-    );
-    return dim;
-  }
+  const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
   const cache = new Map<DrawJob, HTMLCanvasElement>();
   const visibleDecorations: World['visibleDecorations'] = (cx, cy, W, H, actors) =>

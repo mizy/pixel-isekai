@@ -15,3 +15,7 @@
 ## 内部目录
 
 `ambience/`、`music/`、`sounds/`。仅供本领域内部组织实现。
+
+音乐时间与播放游标按 AudioEngine 实例隔离，music 从 data 的原有只读音序读取。ambience 生成每台设备独立的共享噪声缓冲，sounds 合成音效。页面隐藏时 `audio.setHidden(true)` 淡出主增益并丢弃新音效，返回时跳过错过的调度。销毁清理音源引用与上下文，迟到的解锁事件不能重建已销毁设备。
+
+`AudioEngine(devices)` 从调用方取得 openAudio 和 storage。未注入时保持无声，存储不可用时开关只在本局生效。音频域不读取窗口对象。主机提供输出设备，音频域独占本局播放调度、音量与关闭操作。

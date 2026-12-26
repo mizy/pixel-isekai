@@ -1,0 +1,63 @@
+import type { Monster } from '../../../data';
+import { facing } from '../../appearance/facing';
+import { offset, type Position, type Blocked } from '../../movement/step';
+import { remaining } from '../../status/timers';
+import { advance } from '../actions/travel';
+import { eraserIntent, monsterIntent } from '../decisions/intent';
+import { perceive, type PlayerSight } from '../perception/range';
+import { attention } from '../scheduling/attention';
+
+type Actor = Readonly<Pick<Monster, 'x' | 'y' | 'speed' | 'attackCd' | 'dead'>>;
+type Wanderer = Actor & Readonly<Pick<Monster, 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY'>>;
+type Samples = Readonly<{ behavior(): number }>;
+
+export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
+  if (m.dead || !Number.isFinite(dt) || dt < 0) return null;
+  const timers = { attackCd: remaining(m.attackCd, dt), idleT: m.idleT - dt };
+  const intent = monsterIntent(attention(perceive(m, player), m.aggroR), timers.attackCd);
+  if (intent.kind === 'chase') {
+    return { state: timers, step: advance(intent.target, m.speed, dt, 1.2), hit: false } as const;
+  }
+  if (intent.kind === 'face') {
+    const { target, hit } = intent;
+    const state = {
+      ...timers,
+      moving: false,
+      dir: facing(target.dx, target.dy),
+      ...(hit ? { attackT: 0.4, attackCd: 1.15 } : {}),
+    };
+    return { state, step: null, hit } as const;
+  }
+  let { targetX, targetY } = m;
+  if (timers.idleT <= 0) {
+    timers.idleT = 1.6 + rng.behavior() * 2.4;
+    const angle = rng.behavior() * Math.PI * 2;
+    const radius = rng.behavior() * 26;
+    const x = m.homeX + Math.cos(angle) * radius;
+    const y = m.homeY + Math.sin(angle) * radius;
+    if (!blocked(x, y, 5)) {
+      targetX = x;
+      targetY = y;
+    }
+  }
+  const home = offset(m, { x: targetX, y: targetY });
+  const step = home.distance > 3 ? advance(home, m.speed, dt, 1, 0.4) : null;
+  const state = { ...timers, targetX, targetY, ...(step ? {} : { moving: false }) };
+  return { state, step, hit: false } as const;
+}
+
+// 擦碰伤害先结算，随后仍可移动或转向。两次攻击共享冷却。
+export function eraserTurn(m: Actor, player: Position, anchor: Position | null, dt: number) {
+  if (m.dead || !anchor || !Number.isFinite(dt) || dt < 0) return null;
+  const target = offset(m, anchor);
+  const attackCd = remaining(m.attackCd, dt);
+  const { touch, chase, hitAnchor } = eraserIntent(target, offset(m, player), attackCd);
+  const state = touch ? { attackT: 0.35, attackCd: 1.3 } : { attackCd };
+  const step = chase ? advance(target, m.speed, dt, 1.4) : null;
+  const stop = step ? null : {
+    moving: false,
+    dir: facing(target.dx, target.dy),
+    ...(hitAnchor ? { attackT: 0.4, attackCd: 1.25 } : {}),
+  };
+  return { state, touch, step, stop, hitAnchor } as const;
+}

@@ -1,8 +1,11 @@
+import { createAdvancement } from './advancement';
+import { createPlayerActions } from './playerActions';
+import { createPickupRewards } from './pickupRewards';
+import { webDevices } from '../../platform';
 import type { SessionCommands } from './commands';
-import type { Input } from '../../input';
+import type { Input, PressIntent } from '../../input';
 import { type Assets } from '../../assets';
 import type { createSession } from './session';
-import { createWorld } from '../../world';
 import { createActorPainting } from './actorPainting';
 import { createAnchorActions } from './anchorActions';
 import { createAttackResolution } from './attackResolution';
@@ -14,6 +17,7 @@ import { createDungeonPainting } from './dungeonPainting';
 import { createExploration } from './exploration';
 import { createInjuryAndLoot } from './injuryAndLoot';
 import { createInteraction } from './interaction';
+import { createInventory } from '../../inventory';
 import { createInventoryMenu } from './inventoryMenu';
 import { createLandmarkInteraction } from './landmarkInteraction';
 import { createMonsterActivity } from './monsterActivity';
@@ -29,7 +33,7 @@ import { createSaveSlots } from './saveSlots';
 import { createScenePainting } from './scenePainting';
 import { createSceneQueries } from './sceneQueries';
 import { createSettlementPainting } from './settlementPainting';
-import { createShopsAndRest } from './shopsAndRest';
+import { createMenus } from './menus';
 import { createSkillPhases } from './skillPhases';
 import { initialState, type PlayState } from './state';
 import { createStoryTransitions } from './storyTransitions';
@@ -40,16 +44,26 @@ export function Game(
   assets: Assets,
   ctx: CanvasRenderingContext2D,
   input: Input,
-  runtime: ReturnType<typeof createSession<never>>,
+  runtime: ReturnType<typeof createSession<PressIntent>>,
+  inventory = createInventory(),
+  quests?: PlayState['quests'],
+  story?: PlayState['story'],
+  preview = false,
 ): Game {
   const session: PlayState = initialState(
+    inventory,
     assets,
     ctx,
-    createWorld(assets.tileset, assets.env, assets),
+    runtime.region.create(assets.tileset, assets.env, assets),
     input,
     runtime.arena,
     () => session,
+    quests,
+    story,
+    webDevices(),
+    preview,
   ) as PlayState;
+  session.world.navigation.start();
   const commands = {
     ...createSceneQueries(session),
     ...createPlayerCreation(session),
@@ -60,13 +74,16 @@ export function Game(
     ...createControls(session),
     ...createInventoryMenu(session),
     ...createAnchorActions(session),
-    ...createShopsAndRest(session, runtime.commit),
+    ...createMenus(session, runtime.commit),
     ...createBattleControls(session),
     ...createSkillPhases(session),
     ...createMovement(session),
+    ...createPlayerActions(session),
+    ...createAdvancement(session),
+    ...createPickupRewards(session),
     ...createNpcActivity(session),
     ...createMonsterActivity(session),
-    ...createAttackResolution(session),
+    ...createAttackResolution(session, runtime.forecast),
     ...createInjuryAndLoot(session),
     ...createInteraction(session),
     ...createTownDialogue(session),

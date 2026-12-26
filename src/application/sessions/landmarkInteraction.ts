@@ -13,8 +13,11 @@ export function createLandmarkInteraction(
     | 'heroPortrait'
     | 'flags'
     | 'player'
+    | 'vitals'
     | 'addToast'
     | 'burst'
+    | 'quests'
+    | 'story'
     | 'quest'
     | 'equipment'
     | 'openForge'
@@ -25,6 +28,7 @@ export function createLandmarkInteraction(
     | 'enterDungeon'
     | 'side'
     | 'cutsceneFlash'
+    | 'focus'
     | 'endingSel'
     | 'mode'
     | 'bannerT'
@@ -49,8 +53,7 @@ export function createLandmarkInteraction(
           ],
           () => {
             const p = session.player;
-            p.hp = p.maxHp;
-            p.mp = p.maxMp;
+            session.vitals.refill();
             session.addToast('泉水的祝福：生命与魔力已恢复', COLOR.cyan);
             session.burst(p.x, p.y - 12, '#9be6ff', 12);
           },
@@ -115,7 +118,7 @@ export function createLandmarkInteraction(
             ],
             () => {
               session.glitchT = 1.0;
-              session.quest.portalUsed = true;
+              session.quests.usePortal();
               session.addToast(`传送门低语：${NEXT_CANVAS_LINE}`, COLOR.cyan);
             },
           );
@@ -130,7 +133,7 @@ export function createLandmarkInteraction(
             ],
             () => {
               session.glitchT = 1.2;
-              session.quest.portalUsed = true;
+              session.quests.usePortal();
               session.addToast('传送门低语：第一页尚未收笔 · 96×96 格（1536×1536）', COLOR.cyan);
             },
           );
@@ -148,7 +151,7 @@ export function createLandmarkInteraction(
               '你记下了入口的位置——是时候去西北遗迹找那位「觉醒者」了。',
             ],
             () => {
-              session.quest.stage = ST.AILA;
+              if (!session.quests.investigateDoor()) return;
               session.addToast('任务更新：去西北遗迹拜访觉醒者·艾拉', COLOR.cyan);
               session.burst(target.x, target.y - 20, '#b58cff', 14);
               session.audio.play('quest');
@@ -298,10 +301,9 @@ export function createLandmarkInteraction(
             () => {
               session.glitchT = 2.4;
               session.cutsceneFlash = false;
-              session.flags.endingSeen = true;
-              session.flags.firstPageFinalized = true;
-              session.quest.edgeTouched++;
-              session.endingSel = 0;
+              session.story.seeEnding();
+              session.quests.touchEdge();
+              session.focus.select('ending', 0);
               session.mode = 'ending';
               session.bannerT = 0;
               session.audio.play('quest');

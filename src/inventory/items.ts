@@ -1,14 +1,6 @@
-/** Shared inventory domain contract (DOM-free) used by economy rules and save persistence. */
-export const ITEM_LIMITS = {
-  herb: 9999,
-  potion: 9999,
-  gel: 9999,
-  ear: 9999,
-  coin: 999999,
-  ink: 999999,
-  scroll: 99,
-  crown: 99,
-} as const;
+import { itemLimits } from '../data';
+
+export const ITEM_LIMITS = itemLimits();
 
 export type Inventory = Record<keyof typeof ITEM_LIMITS, number>;
 

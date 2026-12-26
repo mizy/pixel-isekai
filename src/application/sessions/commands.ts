@@ -1,4 +1,4 @@
-import type { HitEvent } from '../../combat';
+import type { createProjectileSweep, HitEvent } from '../../combat';
 import type {
   DialogueLine,
   Interactable,
@@ -38,6 +38,8 @@ import { HudView, PlayerState, SkillKey, SlashArcFx } from './rules';
 import { type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export type SessionCommands = {
+  monsterFrame: import('../../animation').MonsterFrameResolver;
+  clearMonsterFrames(): void;
   onFireHit(listener: (event: Readonly<HitEvent>) => void): () => void;
   offFireHit(listener: (event: Readonly<HitEvent>) => void): void;
   resetScene(): void;
@@ -199,7 +201,8 @@ export type SessionCommands = {
   onFirstRespawn(m: Monster): void;
   updatePickups(dt: number): void;
   grantReward(reward: Partial<Inventory>): string;
-  collectPickup(pk: Pickup): void;
+  collectPickup(pk: Readonly<Pickup>): void;
+  collisionView: ReturnType<typeof createProjectileSweep>['collisionView'];
   updateProjectiles(dt: number): void;
   applySwordHit(): void;
   castFireball(): void;

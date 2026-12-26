@@ -124,8 +124,7 @@ export function ShockwaveLifecycle() {
       if (filters.length > 0) this.renderedFrames++;
     },
     destroy(postSprite: Sprite | null): void {
-      if (postSprite) postSprite.filters = null;
-      this.activeWaves.length = 0;
+      this.clear(postSprite);
       for (const slot of this.pool) {
         slot.filter.enabled = false;
         slot.filter.destroy();
@@ -157,7 +156,8 @@ export function ShockwaveLifecycle() {
     },
     remove(wave: ActiveShockwave): void {
       const index = this.activeWaves.indexOf(wave);
-      if (index >= 0) this.activeWaves.splice(index, 1);
+      if (index < 0) return;
+      this.activeWaves.splice(index, 1);
       wave.slot.filter.enabled = false;
       if (this.pool.length < SHOCKWAVE_POOL_LIMIT) {
         this.pool.push(wave.slot);

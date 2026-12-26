@@ -114,6 +114,10 @@ export function wrapText(
   weight = 500,
 ): string[] {
   ctx.font = FONT_STACK.font(size, weight);
+  return wrapMeasuredText(str, maxW, (line) => ctx.measureText(line).width);
+}
+
+export function wrapMeasuredText(str: string, maxW: number, measure: (line: string) => number): string[] {
   const lines: string[] = [];
   let cur = '';
   for (const ch of str) {
@@ -123,7 +127,7 @@ export function wrapText(
       continue;
     }
     const test = cur + ch;
-    if (ctx.measureText(test).width > maxW && cur.length > 0) {
+    if (measure(test) > maxW && cur.length > 0) {
       lines.push(cur);
       cur = ch;
     } else {

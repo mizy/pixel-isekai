@@ -1,5 +1,4 @@
-import type { TileKind } from '../../data';
-import { H as BASE_H, W as BASE_W, PLACES, TILE, WORLD } from '../../data';
+import { H as BASE_H, W as BASE_W, TILE } from '../../data';
 import {
   CHUNK_HD,
   CHUNK_PX,
@@ -14,21 +13,17 @@ import { NS, T, World, hash2, tileToWorld } from './tiles';
 export function terrain(context: ReturnType<typeof districts>): World {
   const {
     decor,
-    lanes,
-    guild,
+    walls,
     paving,
     ground,
-    solid,
+    query,
+    moveWithCollision,
     lamps,
     buildings,
     stalls,
     props,
-    objectInteractables,
     getG,
     tileset,
-    towerCx,
-    npcSpawns,
-    monsterSpawns,
     tileSrcPx,
     turf,
     entries,
@@ -366,78 +361,34 @@ export function terrain(context: ReturnType<typeof districts>): World {
       mctx.fillRect(tx, tz, 1, 1);
     }
   }
-  if (guild && lanes) {
-    mctx.fillStyle = '#80798a';
-    mctx.fillRect(137, 131, 18, 1);
-    mctx.fillRect(164, 131, 18, 1);
-  }
+  mctx.fillStyle = '#80798a';
+  for (const { tx, tz, tw } of walls) mctx.fillRect(tx, tz, tw, 1);
   for (const b of buildings) {
     mctx.fillStyle = b.kind === 'dungeon' ? '#b79cff' : b.roof;
     mctx.fillRect(b.tx, b.tz, b.tw, b.th);
     mctx.fillStyle = b.roofLight;
     mctx.fillRect(b.tx, b.tz, b.tw, 1);
   }
-  if (lanes)
-    for (const [cell, x, z, w] of fronts) {
-      mctx.fillStyle = cell === 3 ? '#d77948' : '#957059';
-      mctx.fillRect(x - Math.floor(w / 2), z - 1, w, 2);
-      if (cell === 6) {
-        mctx.fillStyle = '#8a8896';
-        mctx.fillRect(x - 1, z - 1, 3, 2);
-      }
+  for (const [cell, x, z, w] of fronts) {
+    mctx.fillStyle = cell === 3 ? '#d77948' : '#957059';
+    mctx.fillRect(x - Math.floor(w / 2), z - 1, w, 2);
+    if (cell === 6) {
+      mctx.fillStyle = '#8a8896';
+      mctx.fillRect(x - 1, z - 1, 3, 2);
     }
+  }
   for (const s of stalls) {
     mctx.fillStyle = s.color;
     mctx.fillRect(s.tx, s.tz, 3, 2);
   }
-
-  // ---------- 15. 碰撞查询 ----------
-  const isSolidAt = (px: number, py: number): boolean => {
-    if (px < 0 || py < 0 || px >= WORLD || py >= WORLD) return true;
-    const tx = (px / TILE) | 0;
-    const tz = (py / TILE) | 0;
-    return solid[tz * NS + tx] === 1;
-  };
-  const circleBlocked = (cx: number, cy: number, r: number): boolean => {
-    if (
-      isSolidAt(cx - r, cy - r) ||
-      isSolidAt(cx + r, cy - r) ||
-      isSolidAt(cx - r, cy + r) ||
-      isSolidAt(cx + r, cy + r)
-    )
-      return true;
-    return isSolidAt(cx, cy + r) || isSolidAt(cx, cy - r) || isSolidAt(cx - r, cy) || isSolidAt(cx + r, cy);
-  };
-  const moveWithCollision = (e: { x: number; y: number }, dx: number, dy: number, r: number): void => {
-    if (dx !== 0 && !circleBlocked(e.x + dx, e.y, r)) e.x += dx;
-    if (dy !== 0 && !circleBlocked(e.x, e.y + dy, r)) e.y += dy;
-  };
-  const tileKindAt = (tx: number, tz: number): TileKind => {
-    const g = getG(tx, tz);
-    if (g === T.WATER || g === T.WATER_DEEP) return 'water';
-    if (g === T.BRIDGE) return 'bridge';
-    if (g === T.SAND) return 'sand';
-    if (g === T.DIRT || g === T.DIRT_DARK) return 'dirt';
-    if (g === T.COBBLE || g === T.COBBLE_DARK) return 'cobble';
-    if (g === T.STONE || g === T.STONE_DARK || g === T.RUNE) return 'stone';
-    if (g === T.VOID_A || g === T.VOID_B || g === T.VOID_EDGE) return 'void';
-    if (g === T.RUIN_FLOOR) return 'ruin';
-    if (g === T.FOREST) return 'forest';
-    return 'grass';
-  };
-
-  // 玩家出生点：广场南侧，喷泉下方
-  const playerSpawn = { x: tileToWorld(PLACES.spawn.tx), y: tileToWorld(PLACES.spawn.tz) };
 
   return {
     lamps,
     buildings,
     stalls,
     props,
-    objectInteractables,
-    npcSpawns,
-    monsterSpawns,
-    playerSpawn,
+    ...query,
+    navigation: context.navigation,
     drawStatic,
     visibleTerrainChunks,
     drawMotion,
@@ -447,11 +398,6 @@ export function terrain(context: ReturnType<typeof districts>): World {
       return terrainChunks.cachedChunks;
     },
     miniCanvas,
-    portal: { x: tileToWorld(PLACES.portal.tx), y: tileToWorld(PLACES.portal.tz) },
-    tower: { x: towerCx, y: 170 * TILE - 34 },
-    isSolidAt,
-    circleBlocked,
     moveWithCollision,
-    tileKindAt,
   };
 }

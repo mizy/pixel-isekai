@@ -1,0 +1,221 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import { runnerImport } from 'vite';
+import { load } from './load.mjs';
+
+const { createCpuArena } = await load('memory');
+const { createInventory } = await load('inventory');
+const { ST } = await load('story');
+const { createProjectileForecast } = await load('combat');
+const sessionModule = async name =>
+  (await runnerImport(resolve('src/application/sessions', name + '.ts'), { configFile: false })).module;
+const { initialState } = await sessionModule('state');
+const { createAttackResolution } = await sessionModule('attackResolution');
+const factories = [];
+for (const name of [
+  'sceneQueries', 'playerCreation', 'newAdventure', 'saveSlots', 'dungeonEncounter', 'menus',
+  'injuryAndLoot', 'battleControls', 'advancement', 'playerActions', 'interaction', 'pickupRewards',
+  'nightTides', 'inventoryMenu', 'skillPhases', 'controls',
+]) {
+  const module = await sessionModule(name);
+  factories.push(module['create' + name[0].toUpperCase() + name.slice(1)]);
+}
+
+const noop = () => {};
+const pose = p => [p.x, p.y, p.dir];
+
+function encounter(t) {
+  t.mock.getter(navigator, 'hardwareConcurrency', () => 2);
+  const world = {
+    playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+    tileKindAt: () => 'grass', circleBlocked: () => false,
+  };
+  const g = initialState(createInventory(), {}, {}, world, {}, createCpuArena(1024 * 1024), () => g);
+  const forecast = createProjectileForecast();
+  const predictions = [];
+  for (const factory of factories) Object.assign(g, factory(g, noop));
+  Object.assign(g, createAttackResolution(g, {
+    ...forecast,
+    end(tick, generation, shots) {
+      predictions.push([...shots]);
+      forecast.end(tick, generation, shots);
+    },
+  }), { audio: { play: noop, setMusic: noop }, clearMonsterFrames: noop });
+  t.after(() => { g.dispose(); forecast.dispose(); });
+  g.resetRun();
+  g.quests.restore({ ...g.quest, stage: ST.DUNGEON });
+  const previous = globalThis.document;
+  const ctx = new Proxy({}, { get: () => noop });
+  try {
+    globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+    g.enterDungeon();
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+  const writes = [];
+  g.slots = { writeSlot(slot, data) {
+    writes.push({ slot, data, room: g.dungeon });
+    return true;
+  } };
+  g.activeSlot = 0;
+  return { g, writes, predictions };
+}
+
+function launch(g, owner, target = g.dungeon.boss) {
+  const shot = g.entities.projectile({
+    x: target.x, y: g.monsterCenterY(target), vx: 1, vy: 0, life: 1, trail: 0, owner,
+    kind: owner === 'player' ? 'fireball' : 'orb',
+  });
+  g.projectiles.push(shot);
+  return shot;
+}
+
+test('lethal fire cancels earlier survivors and later shots, then saves only the completed finale', t => {
+  const { g, writes, predictions } = encounter(t);
+  const boss = g.dungeon.boss;
+  const coins = g.items.coin;
+  const first = launch(g, 'enemy');
+  launch(g, 'player');
+  g.updateProjectiles(1 / 60);
+  assert.deepEqual(g.projectiles, [first]);
+  assert.deepEqual(predictions, [[first]]);
+  assert.ok(boss.hp > 1 && boss.hp < 260);
+  g.damageMonster(boss, boss.hp - 1, 'sword');
+  launch(g, 'player');
+  const last = launch(g, 'enemy');
+  g.updateProjectiles(1 / 60);
+  assert.equal(boss.dead, true);
+  assert.equal(last.life, 1);
+  assert.deepEqual(g.projectiles, []);
+  assert.deepEqual(predictions[1], []);
+  g.entities.sync(g.monsters, g.projectiles, g.dungeon.monsters);
+  assert.equal(g.entities.projectileCount(), 0);
+  assert.equal(g.mode, 'dialogue');
+  assert.equal(writes.length, 0);
+  g.closeDialogue(true);
+  g.closeDialogue(true);
+  g.onBossDefeated(boss);
+  assert.equal(writes.length, 1);
+  const { data } = writes[0];
+  assert.equal(data.quest.stage, ST.FINALE);
+  assert.equal(data.flags.firstPageFinalized, true);
+  assert.equal(data.flags.bossDefeated, true);
+  assert.equal(data.items.coin, coins + 60);
+  assert.equal(g.items.coin, data.items.coin);
+  assert.equal(g.inDungeon, false);
+  assert.deepEqual(pose(data.player), pose(g.player));
+});
+
+test('revival cancels windup and old hit listeners only when the death delay ends', t => {
+  const { g, writes } = encounter(t);
+  const oldBoss = g.dungeon.boss;
+  const generation = g.sceneGeneration();
+  let stale = 0, fresh = 0;
+  g.onFireHit(() => stale++);
+  g.story.learnFire();
+  g.lockTarget = oldBoss;
+  g.tryActiveSkill('fire', 0);
+  assert.equal(g.pendingSkill.target, oldBoss);
+  g.jBuffered = true;
+  g.motion.advanceProtection(3);
+  g.damagePlayer(999, null);
+  assert.equal(g.mode, 'dead');
+  g.updateDead(2);
+  assert.equal(g.sceneGeneration(), generation);
+  assert.ok(g.pendingSkill);
+  assert.equal(writes.length, 0);
+  g.updateDead(0.01);
+  assert.equal(g.sceneGeneration(), generation + 1);
+  assert.equal(g.mode, 'play');
+  assert.equal(g.pendingSkill, null);
+  assert.equal(g.lockTarget, null);
+  assert.equal(g.jBuffered, false);
+  assert.notEqual(g.dungeon.boss, oldBoss);
+  assert.equal(writes.length, 1);
+  g.onFireHit(() => fresh++);
+  launch(g, 'player');
+  g.updateProjectiles(1 / 60);
+  assert.deepEqual([stale, fresh], [0, 1]);
+});
+
+test('failed exit preserves the encounter and facing until slot zero accepts the surface pose', t => {
+  const { g, writes } = encounter(t);
+  const room = g.dungeon;
+  const generation = g.sceneGeneration();
+  const shot = launch(g, 'enemy');
+  g.motion.face('left');
+  const before = pose(g.player);
+  const store = g.slots;
+  g.slots = { writeSlot() { throw new Error('quota'); } };
+  g.exitDungeon();
+  assert.equal(g.saveFailed, true);
+  assert.match(g.toasts.at(-1).text, /重试/);
+  assert.equal(g.dungeon, room);
+  assert.equal(g.inDungeon, true);
+  assert.equal(g.sceneGeneration(), generation);
+  assert.deepEqual(pose(g.player), before);
+  assert.deepEqual(g.projectiles, [shot]);
+  g.slots = store;
+  g.exitDungeon();
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0].slot, 0);
+  assert.equal(writes[0].room, room);
+  assert.equal(g.saveFailed, false);
+  assert.equal(g.dungeon, null);
+  assert.deepEqual(pose(g.player), [g.dungeonReturnPos.x, g.dungeonReturnPos.y, 'up']);
+  assert.deepEqual(pose(writes[0].data.player), pose(g.player));
+});
+
+test('an unslotted run can leave without writing or reporting a storage error', t => {
+  const { g, writes } = encounter(t);
+  g.activeSlot = null;
+  g.exitDungeon();
+  assert.equal(g.inDungeon, false);
+  assert.equal(g.saveFailed, false);
+  assert.equal(writes.length, 0);
+});
+
+test('a rejected finale write can be retried without paying the boss reward again', t => {
+  const { g, writes } = encounter(t);
+  const store = g.slots;
+  const rejected = [];
+  g.slots = { writeSlot(_slot, data) { rejected.push(data); return false; } };
+  const boss = g.dungeon.boss;
+  const coins = g.items.coin;
+  g.damageMonster(boss, boss.hp, 'sword');
+  g.closeDialogue(true);
+  assert.equal(rejected.length, 1);
+  assert.equal(rejected[0].quest.stage, ST.FINALE);
+  assert.equal(rejected[0].flags.firstPageFinalized, true);
+  assert.equal(g.saveFailed, true);
+  assert.equal(g.inDungeon, false);
+  assert.equal(g.items.coin, coins + 60);
+  g.slots = store;
+  g.onBossDefeated(boss);
+  assert.equal(g.saveNow(), true);
+  assert.equal(writes.length, 1);
+  assert.deepEqual(writes[0].data.items, rejected[0].items);
+  assert.deepEqual(writes[0].data.quest, rejected[0].quest);
+  assert.deepEqual(writes[0].data.player, rejected[0].player);
+  assert.equal(g.saveFailed, false);
+});
+
+test('autosave or pagehide during the victory dialogue sees a complete surface save', t => {
+  const { g, writes } = encounter(t);
+  const boss = g.dungeon.boss;
+  const before = g.items.coin;
+  g.damageMonster(boss, boss.hp, 'sword');
+  assert.equal(g.mode, 'dialogue');
+  assert.equal(g.saveNow(), true);
+  const saved = writes[0].data;
+  assert.equal(saved.flags.bossDefeated, true);
+  assert.equal(saved.flags.firstPageFinalized, true);
+  assert.equal(saved.quest.stage, ST.FINALE);
+  assert.equal(saved.items.coin, before + 60);
+  assert.deepEqual([saved.player.x, saved.player.y], [g.dungeonReturnPos.x, g.dungeonReturnPos.y]);
+  g.closeDialogue(true);
+  assert.deepEqual(writes[1].data.items, saved.items);
+  assert.deepEqual(writes[1].data.quest, saved.quest);
+});

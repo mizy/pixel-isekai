@@ -4,7 +4,7 @@
 
 ## 网页运行时
 
-- 以 HTTPS 或本机回环地址打开。主世界和地牢读取 `document.body.dataset.renderer` 确认实际后端。标题、选档、序章和菜单采用 Canvas。使用 `?renderer=canvas` 对照画面。初始化失败或设备丢失时切回原画布，保留当前会话、输入与存档。
+- 以 HTTPS 或本机回环地址打开。主世界和地牢读取 `document.body.dataset.renderer` 确认实际后端。标题、选档、序章和菜单采用 Canvas。使用 `?renderer=canvas` 对照画面。首次丢失设备会尝试重建一次。初始化失败或再次丢失时切回原画布，保留当前会话、输入与存档。单独的火花计算管线失败时，主场景继续由 WebGPU 绘制。
 - 主循环每秒模拟 60 步。CPU 当步结算攻击和交易。命中后由战斗所有者通知表现层。图形宿主把命中位置传给冲击波和粒子计算，两个效果都不参与伤害结算。
 - 调试桥 `window.__pixelIsekai` 仅在开发环境或本机回环地址可用。正式站点不暴露可写会话。自动化试玩需在本机运行。
 - 从 `application` 调用 `createSession(seed, bytes)` 可独立驱动模拟时钟、分配页、任务和提交。浏览器从 `startBrowser()` 启动。业务调用方用 `quoteAction` 获取报价，用 `planCraft` 获取配方预览。确认交易时使用当前库存重新计算并批量提交，提交完成后再播放音效和存档。

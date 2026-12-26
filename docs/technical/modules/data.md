@@ -19,3 +19,29 @@
 ## 当前定义表
 
 `createCatalog(rows)` 校验稳定 ID 与 references 构成的有向无环依赖。重复、空 ID、未知目标和环导致整表拒绝。输入与查询结果均复制，供初始化或低频查询。领域将热数据一次性提取到自有列。此协议尚未替换旧版全部配置表。
+
+`projectileKind(shot)` 是场景快照和特效共享的弹体类型查询。显式 kind 优先。旧数据缺少 kind 时，敌方使用 orb，其余使用 fireball。阵营决定拖尾配色，类型决定哪一层绘制弹体。
+
+## 物品、怪物、交易与主线
+
+- `itemLimits()` 返回以 `ItemId` 为键的冻结上限表。`monsterBase('slime')` 直接读取共享冻结行，重复查询不分配新表。角色领域按行创建独立实例，夜潮基础生命来自 eraser 行。
+- `recipeDefinitions()` 按制作菜单顺序返回只读 `RecipeDefinition`。动作只记录内容 ID、种类或分支。配方消耗见 `RECIPE_COSTS`，商店价格、素材名、来源和修补材料见 `SHOP`。定义不引用库存、交易或任务运行时类型。
+- 初始化调用 `createTradeCatalog(recipeDefinitions())`，以物品和武器为引用目标，用已有 `createCatalog` 校验交易关系。调用方也可传入候选配方，重复动作、未知武器、无效分支或缺失引用会抛错。查询示例为 `catalog.get('forge:iron_sword')`。菜单索引变化不改变引用 ID。
+- `MAIN_QUEST` 提供主线目标、提示、进度文案格式化函数、封印条件和引导显示参数。格式化函数只接收标量。阶段选择和目标搜索由 quests 负责。
+
+行为验证见 [内容定义测试](../../../tests/integration/content-data.test.mjs)。
+
+`audio/score.ts` 保留项目已有循环的步长和音序。data 仅提供冻结定义，播放位置和上下文归 audio。
+
+## 表现定义
+
+从 data 公开入口按名称读取冻结定义。静态行和嵌套数组可共享，动态台词按标量生成冻结列表。定义不保存会话、设备、资源实例或播放位置。
+
+- `TOWN_DIALOGUE.miraClear(2)` 生成带击杀进度的台词。分支和完成动作归 dialogue。
+- `ACTOR_ATLAS` 定义帧区域与锚点，`ACTION_SAMPLING` 定义步态列、动作分段与法阵采样，`MONSTER_FRAMES` 提供程序帧尺寸和烘焙节奏。
+- `PROJECTILE_TRAIL`、`IMPACT_SPARKS`、`FIREFLIES` 分别定义弹道拖尾、命中火花和夜间萤火虫。计算与绘制归 effects。
+- `PROJECTILE_TRAIL.sampleDistance` 为火球 CPU 尾迹的世界坐标采样间距（7 像素）。`IMPACT_SPARKS.cpu` 的冻结行按普通和低画质分别定义存量上限 140/70、每步远景 12/4、装饰 56/20、尾迹 48/24，以及近景反馈数量和优先级。GPU 每次命中的实例数继续由 perImpact 独立定义。验证见 [发射预算测试](../../../tests/integration/emission-budget.test.mjs)。
+
+冻结、引用、缺省与场景对照见 [表现定义测试](../../../tests/integration/presentation-data.test.mjs)。
+
+`townRoutes` 提供出发、返回时段及只读瓦片路标。路线、停靠点数组和每个坐标对均冻结。NPC 当前目标和进度不写回定义。

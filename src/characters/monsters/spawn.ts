@@ -1,5 +1,5 @@
-import type { Monster, MonsterKind, MonsterRole } from '../../data';
-export const TIDE_WAVE_HP = 20;
+import { monsterBase, type Monster, type MonsterKind, type MonsterRole } from '../../data';
+export const TIDE_WAVE_HP = monsterBase('eraser').hp;
 export function spawnMonster(
   rng: { effects: () => number; behavior: () => number },
   kind: MonsterKind,
@@ -8,16 +8,7 @@ export function spawnMonster(
   role: MonsterRole = 'normal',
   over: Partial<Monster> = {},
 ): Monster {
-  const stats: Record<
-    MonsterKind,
-    { name: string; hp: number; dmg: number; speed: number; exp: number; aggroR: number; ink: number }
-  > = {
-    slime: { name: '史莱姆', hp: 14, dmg: 6, speed: 28, exp: 10, aggroR: 62, ink: 1 },
-    goblin: { name: '哥布林', hp: 24, dmg: 9, speed: 40, exp: 18, aggroR: 78, ink: 2 },
-    eraser: { name: '擦除团', hp: TIDE_WAVE_HP, dmg: 6, speed: 36, exp: 6, aggroR: 64, ink: 1 },
-    goblin_king: { name: '哥布林王', hp: 260, dmg: 16, speed: 44, exp: 120, aggroR: 220, ink: 15 },
-  };
-  const st = stats[kind];
+  const st = monsterBase(kind);
   const m: Monster = {
     kind,
     name: st.name,

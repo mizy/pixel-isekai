@@ -1,0 +1,84 @@
+import { createQuestFixture } from '../../quests';
+import { createStoryFixture } from '../../story';
+import { createInventoryFixture } from '../../inventory';
+import type { Assets } from '../../assets';
+import type { Game } from './game';
+import type { createSession } from './session';
+import type { PressIntent } from '../../input';
+
+export function localPreview() {
+  const local = import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  return local
+    ? { ...createInventoryFixture(), ...createQuestFixture(), ...createStoryFixture() }
+    : undefined;
+}
+
+export function exposePreview(
+  game: Game,
+  assets: Assets,
+  runtime: ReturnType<typeof createSession<PressIntent>>,
+  fixture: NonNullable<ReturnType<typeof localPreview>>,
+) {
+  const host = window as unknown as { __pixelIsekai?: unknown };
+  const preview = {
+    terrainBackend: runtime.region.backend(),
+    forecastAccepted: runtime.forecast.accepted,
+    diagnostics: () => Object.freeze({
+      tick: game.simTick,
+      subscriptions: game.combatEvents.listenerCount(),
+      peaks: game.entities.peaks(),
+      inFlight: runtime.forecast.inFlight(),
+      collision: game.collisionView(),
+    }),
+    game: new Proxy(game, {
+      get(target, key) {
+        if (key === 'dialogue' && target.dialogue) {
+          const cursor = target.dialogue;
+          // Art capture can seek the current line without mutating a live gameplay snapshot.
+          return {
+            lines: cursor.lines,
+            get index() {
+              return target.dialogue?.index ?? cursor.index;
+            },
+            set index(index: number) {
+              target.conversation.seek(index, this.charT);
+            },
+            get charT() {
+              return target.dialogue?.charT ?? cursor.charT;
+            },
+            set charT(time: number) {
+              target.conversation.seek(this.index, time);
+            },
+          };
+        }
+        if (key === 'items' || key === 'flags' || key === 'quest') return fixture[key];
+        return Reflect.get(target, key);
+      },
+      set(target, key, value) {
+        if (key === 'pauseSel') return target.focus.select('pause', value);
+        if (key === 'forgeSel') return target.focus.select('forge', value);
+        if (key === 'titleSel') return target.focus.select('title', value);
+        if (key === 'slotSel') return target.focus.select('slots', value);
+        if (key === 'skillSel') return target.focus.select('skill', value);
+        if (key === 'endingSel') return target.focus.select('ending', value);
+        if (key === 'panelTab') return target.focus.select('panel', value);
+
+        if (key === 'hours' || key === 'day') {
+          target.worldClock.set(key === 'day' ? value : target.day, key === 'hours' ? value : target.hours);
+          return true;
+        }
+        if (key === 'quest') fixture.quests.restore(value);
+        else if (key === 'flags') fixture.story.restore(value);
+        else if (key === 'items') fixture.replace(value);
+        else return Reflect.set(target, key, value);
+        return true;
+      },
+    }),
+    assets,
+    world: game.world,
+  };
+  host.__pixelIsekai = preview;
+  return () => {
+    if (host.__pixelIsekai === preview) delete host.__pixelIsekai;
+  };
+}

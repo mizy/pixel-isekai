@@ -1,4 +1,4 @@
-const step = 1 / 60;
+export const step = 1 / 60;
 
 export function createClock() {
   let elapsed = 0;

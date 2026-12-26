@@ -2,7 +2,7 @@
 
 [模块索引](README.md) · [目标目录](../../../src/quests/) · [架构契约](../architecture.md)
 
-公开入口为 `src/quests/index.ts`（目标协议）。允许直接依赖：data、story。
+公开入口为 `src/quests/index.ts`。允许直接依赖：data、story。
 
 | 契约 | 约束 |
 | --- | --- |
@@ -11,3 +11,27 @@
 | 独占状态 | 任务阶段与领奖标记 |
 | 副作用与清理 | 奖励与标记在同一步生效 |
 | 验收场景 | 终态读档不重复发奖 |
+
+## 每局主线
+
+应用为每局创建一个 `createQuests()`。主线在工厂内部维护，`read()` 返回冻结的 `QuestSnapshot`，沿用存档的六个标量字段。应用的 `session.quest` 仅提供该快照。新局调用 `reset()`，读档调用 `restore(data.quest)` 复制已解析的字段。两者均不结算奖励。工厂不依赖 saves，不持有会话引用，丢弃实例即可释放。
+
+- 登记、接委托、调查石门、接受墨锚任务分别调用 `register()`、`startClear()`、`investigateDoor()`、`acceptAnchors()`。返回 false 表示当前阶段不适用，应用停止后续奖励与提示。接委托时同步清零清剿进度。
+- `defeat('guard', false)` 记录击杀。夜潮不计总数，只有清剿阶段的主世界普通怪和守卫计入委托。无委托进展返回 null。第三次命中条件时推进到地牢入口，返回 20 金币和 10 墨水的奖励计划。应用在同一步发放并保存。
+- `reconcile({ sword, outfit, fireLearned, captured, tidesDefended, bossDefeated })` 按顺序返回本次到达的阶段，可从墨锚连续推进到守夜、地牢和终章。读档时应用忽略提示。首领对话结束调用 `finishDungeon()`，进入后日谈调用 `enterEpilogue()` 并检查 story 的判定结果。
+- `gatherHerbs(amount)`、`usePortal()`、`touchEdge()` 记录实际拾取量、传送和触碰边缘。支线仍通过原有纯函数处理。
+- 本地调试和测试使用独立的 `createQuestFixture()`，把 `quests` 注入游戏，仅在调试代理中提供对应的可写 `quest`。无法取得已有生产实例的可写字段。
+
+验收见 [主线和剧情状态测试](../../../tests/integration/narrative-state.test.mjs)。
+
+## 主线查询
+
+应用通过 `src/quests/index.ts` 按需调用三个同步查询。任务领域只读取本次传入的事实，使用 data 的地点与据点定义、story 的阶段常量，不保存会话引用，不推进阶段、不发奖。
+
+- `mainQuestTarget(locations)` 接收 `MainQuestLocations`，按装备缺口、存活魔物、据点夜潮记录或裂隙距离选择世界坐标和标签。仅在需要墨锚时调用注入的只读查询 `nearestAnchor()`。找不到目标或进入后日谈时返回 `null`。
+- `mainQuestView(progress)` 接收 `MainQuestProgress`，返回标题、分行提示和进度文案。仅查询文案时传入已占据点数即可，无需遍历魔物或查找墨锚。
+- `mainQuestGuide(stage, player, target, viewport)` 根据世界坐标与 `MainQuestViewport` 计算屏幕坐标、方向、格数及是否在屏内。无目标、距离不足 26 像素或竖屏内已有醒来或回报标记时返回 `null`。应用负责适配箭头颜色与 UI 类型。
+
+守夜阶段优先指向正在受袭的据点。地牢封印要求先占两处据点，缺少守夜记录时按最早的上次夜潮时间选点，同时间保留输入顺序。行为验证见 `tests/integration/quest-guide.test.mjs`。
+
+主线查询从 data 的 `MAIN_QUEST` 读取目标标签、装备提示、进度文案与引导参数。地牢目标和任务面板共用据点数、守夜次数门槛。`mainQuestView(progress)` 每次返回独立的 lines 数组，修改展示结果不会影响后续查询。阶段编号、六字段存档与奖励结算仍沿用原协议。

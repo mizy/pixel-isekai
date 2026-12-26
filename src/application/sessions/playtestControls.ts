@@ -10,7 +10,7 @@ import {
   type WeaponId,
 } from '../../data';
 import { rollMonsterDrops } from '../../loot';
-import { defaultSave, normalizeSave, readSlot, type SaveData } from '../../saves';
+import { defaultSave, normalizeSave, type SaveData } from '../../saves';
 import { SKIP_RECT } from '../../scenes';
 import { stream as mulberry32 } from '../random-streams/random';
 import { MAX_STAGE, RECAPTURE_STAGE } from './rules';
@@ -19,9 +19,13 @@ import type { PlayState } from './state';
 export function createPlaytestControls(
   session: Pick<
     PlayState,
+    | 'slots'
+    | 'entities'
     | 'mode'
     | 'startRun'
     | 'player'
+    | 'motion'
+    | 'vitals'
     | 'cam'
     | 'debugCamPos'
     | 'npcs'
@@ -29,10 +33,13 @@ export function createPlaytestControls(
     | 'interactables'
     | 'interact'
     | 'panelTab'
+    | 'focus'
     | 'pauseSel'
-    | 'hours'
+    | 'worldClock'
+    | 'quests'
+    | 'story'
     | 'quest'
-    | 'dialogue'
+    | 'conversation'
     | 'startNewGame'
     | 'finishPrologue'
     | 'loadSlot'
@@ -41,12 +48,13 @@ export function createPlaytestControls(
     | 'nextTideAbs'
     | 'nextTideAbsTime'
     | 'grantReward'
-    | 'skillPoints'
+    | 'progression'
     | 'capturedStrongholds'
     | 'tide'
     | 'resolveTide'
     | 'startTide'
     | 'strongholds'
+    | 'inventory'
     | 'items'
     | 'monsters'
     | 'anchorId'
@@ -58,10 +66,7 @@ export function createPlaytestControls(
     | 'importSaveText'
     | 'collectSave'
     | 'activeSlot'
-    | 'ownedWeapons'
-    | 'equipment'
-    | 'flags'
-    | 'skillSlots'
+    | 'gear'
     | 'createMonster'
     | 'inDungeon'
     | 'lockTarget'
@@ -98,8 +103,7 @@ export function createPlaytestControls(
   }
 
   function debugWarp(tx: number, tz: number): void {
-    session.player.x = tx * TILE + 8;
-    session.player.y = tz * TILE + 8;
+    session.motion.relocate({ x: tx * TILE + 8, y: tz * TILE + 8 });
     session.cam.x = Math.max(0, Math.min(WORLD - W, session.player.x - W / 2));
     session.cam.y = Math.max(0, Math.min(WORLD - H, session.player.y - H / 2));
   }
@@ -132,26 +136,26 @@ export function createPlaytestControls(
   }
 
   function debugPanel(tab: 0 | 1 | 2 | 3): void {
-    session.panelTab = tab;
+    session.focus.select('panel', tab);
     session.mode = 'panel';
   }
 
   function debugPause(sel = 0): void {
-    session.pauseSel = sel;
+    session.focus.select('pause', sel);
     session.mode = 'pause';
   }
 
   function debugClock(h: number): void {
-    session.hours = ((h % 24) + 24) % 24;
+    session.worldClock.set(session.day,h);
   }
 
   function debugSetStage(stage: number): void {
-    session.quest.stage = Math.max(0, Math.min(MAX_STAGE, stage));
+    session.quests.restore({ ...session.quest, stage: Math.max(0, Math.min(MAX_STAGE, stage)) });
   }
 
   function debugPlay(): void {
     session.mode = 'play';
-    session.dialogue = null;
+    session.conversation.close();
   }
 
   function debugNewGame(slot = 0, skipPrologue = false): void {
@@ -176,8 +180,7 @@ export function createPlaytestControls(
   }
 
   function debugSetDayHour(day: number, hour: number): void {
-    session.day = Math.max(1, Math.floor(day));
-    session.hours = ((hour % 24) + 24) % 24;
+    session.worldClock.set(day,hour);
     session.nextTideAbs = session.nextTideAbsTime();
   }
 
@@ -186,7 +189,7 @@ export function createPlaytestControls(
   }
 
   function debugGrantPoints(n: number): void {
-    session.skillPoints += n;
+    session.progression.grantPoints(n);
   }
 
   function debugTideNow(): boolean {
@@ -203,11 +206,10 @@ export function createPlaytestControls(
   function debugCapture(id: StrongholdId): boolean {
     const st = session.strongholds[id];
     if (!st || session.quest.stage < RECAPTURE_STAGE) return false;
-    session.items.ink = Math.max(session.items.ink, INK_CAPTURE_COST);
+    session.inventory.grant({ ink: INK_CAPTURE_COST - session.items.ink });
     for (const m of session.monsters) {
       if (m.role === 'guard' && m.strongholdId === id && !m.dead) {
-        m.dead = true;
-        m.respawnT = Infinity;
+        session.entities.retireMonster(m);
       }
     }
     session.anchorId = id;
@@ -241,7 +243,7 @@ export function createPlaytestControls(
   }
 
   function debugExportText(slot: number): string | null {
-    const d = readSlot(slot);
+    const d = session.slots.readSlot(slot);
     return d ? JSON.stringify(d) : null;
   }
 
@@ -258,22 +260,17 @@ export function createPlaytestControls(
   }
 
   function debugSetPlayerHp(hp: number, mp?: number): void {
-    session.player.hp = Math.max(1, Math.min(session.player.maxHp, hp));
-    if (mp !== undefined) session.player.mp = Math.max(0, Math.min(session.player.maxMp, mp));
+    session.vitals.debugHealth(hp, mp);
   }
 
   /** v1.6 验收：直接授予/装备武器（不经过金币流程） */
   function debugGiveWeapon(id: WeaponId, equip = true): void {
-    if (!session.ownedWeapons.includes(id)) session.ownedWeapons.push(id);
-    session.equipment.sword = true;
-    session.flags.swordBought = true;
-    if (equip) session.equipment.weapon = id;
+    if (session.gear.grantWeapon(id, equip)) session.story.buySword();
   }
 
   /** v1.6 验收：直接设置技能槽（0/1/2） */
   function debugSetSlot(slot: number, id: ActiveSkillId): void {
-    if (slot < 0 || slot > 2) return;
-    session.skillSlots[slot] = id;
+    session.progression.debugSetSlot(slot, id);
   }
 
   /** v1.6 验收：在玩家面前生成一只测试魔物 */

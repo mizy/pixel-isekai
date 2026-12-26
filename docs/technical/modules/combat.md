@@ -19,3 +19,48 @@
 ## 运行时调用
 
 createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveFire 和 enterScene，对外传递 events。onHit 与 onFireHit 指向同一订阅表，返回可重复调用的清理函数。createProjectileSweep 负责当步碰撞。createCandidateKernel 接收三块独立的绑定范围，每发投射物按每 32 个目标输出一个掩码，精确判定仍在 CPU 完成。
+
+## 投射物存储与纯计算
+
+- `createProjectileRoster(arena, capacity)` 拥有投射物数值列（`PROJECTILE_NUMERIC_FIELDS`：`x`、`y`、`vx`、`vy`、`life`、`trail`）与回收，基于 `memory.createRows`。输入是调用方的普通 `Projectile` 兼容对象；`attach` 登记并接入代次校验的行，`sync` 保留在飞弹道并回收其余，`release` / `releaseAll` 立即归还，`has`、`size` 为只读查询。不暴露行、列或句柄。
+- 回收前把最后数值写回对象普通属性，旧引用不能写入同槽的新投射物；槽位耗尽时 `attach` 抛出 `RangeError` 而不覆盖活跃弹道；Arena 重置后旧句柄失效。两局各有独立 Arena 与池，互不串写。
+- `swordDamage(baseDamage, comboScale, crit)`、`inSwordArc(strike, target)`、`selectSwordTargets(strike, candidates, view)` 是纯命中与伤害计算：连段参数与随机样本由调用方注入，首领额外触及与贴身半径保持不变，结果按原列表稳定顺序返回。combat 不持有会话对象。
+- `steerFlight(velocity, from, toward, dt)` 计算追踪弹的方向混合并保持速度大小，返回冻结的 `{ vx, vy }`，由弹道所有者写回。
+- `stepFlight(state, dt, steerToward)` 是纯推进函数，保持原有每帧顺序：扣寿命、注入目标点时追踪转向、按当前速度位移、轨迹间隔倒计时并在到点时重置为 `FLIGHT_TRAIL_RESET`（0.03）。返回冻结的 `from` / `to` / `velocity` / `life` / `trail` / `trailTick`。
+- `advance(projectile, dt, steerToward)` 命令由登记表把 `stepFlight` 的结果写回数值列，并追加 `exhausted`（本步寿命降到 0 以下时仍先完成位移与碰撞，再由调用方结束弹道）。`contact(projectile, x, y)` 是接触点命令，只写回命中位置并返回冻结的 `{ x, y }`。两者都只接受仍登记在本池的投射物：已释放、未登记、Arena 重置后的过期引用以及非有限数值参数返回 `null` 且不写入任何列；负 `dt` 同样拒绝。
+- 会话不把 session 传入 combat：追踪目标点由 `entities.advanceProjectile(pr, dt, steerToward)` 显式注入，`updateProjectiles` 保留随机消耗、拖尾粒子、`createProjectileSweep` 扫掠与命中结算顺序，命中位置经 `entities.contactProjectile` 落回弹道。
+- 副作用与清理：领域只计算结果和自有行池；扣血经 characters 命令提交，命中通知只在结算成功后由 `createCombat` 发布。命中、上限与代次复用由 `tests/integration/battle-ownership.test.mjs` 覆盖，推进与接触命令的正反例由 `tests/integration/flight.test.mjs` 覆盖。
+
+## 技能阶段与连击
+
+- 通过 `src/combat/index.ts` 调用 `planJumpSlash`、`planStarlight`、`planGust` 和 `planCrescent`。输入仅包含位置、方向、等级、技能等级和武器数值等只读事实。计划为冻结的数值快照，应用复制到本次施法状态并附加颜色、命中集合等。领域不持有会话、目标引用或计时器。
+- `stepSkillTimer(t, dt)` 同时返回剩余时间与到期标记。应用按前摇、跳斩、疾冲、普攻的顺序推进，当帧新启动的动作也参与推进。`interruptSwing` 提供跳斩和疾冲的无敌与普攻中断值。`stepGust` 到期帧仍使用完整步长，应用完成位移、去重命中与粒子反馈后清除疾冲。
+- `jumpApproach` 给出分段位移。应用完成碰撞后以实际中心逐个调用 `inSkillArea({ kind: 'jump_slash', radius }, center, candidate)`，边界等距不命中。起跳时固定伤害和范围，每次命中时按当时的技能等级调用 `jumpImpact(rank)`，反馈后写入 `JUMP_RECOVERY`。月牙斩额外检查朝向与贴身距离。
+- 普攻按 `swingLunge`、`swordHitDue`、`canChainSwing` 顺序处理。应用从现有连段表注入突进和取消宽限参数，提交命中后重新采样连段状态。攻击中检查命中与取消窗口，空闲时检查冷却、后摇和技能占用。输入缓冲及装备检查留在应用。
+- 以上纯函数无订阅和清理要求。范围边界、同帧落地、末帧疾冲、伤害、反馈顺序与连段窗口由 `tests/integration/skill-phases.test.mjs` 验证。
+
+## 玩家冷却
+
+`createPlayerCooldowns(arena)` 使用会话 CPU Arena 的独立行存储普攻与所有主动技能的剩余秒数。`reset()` 归还旧行并返回本局接口。通过 `remaining('fire')` 查询、`start('fire', seconds)` 启动、`advance(dt)` 逐帧衰减至零。非法时间、未知技能和过期实例无法写入，过期查询抛错。`dispose()` 释放本领域的行，不重置共享 Arena。
+
+`skillCooldownDuration(id, rank)` 计算技能冷却总时长。应用依次检查技能、动作、冷却和 MP，通过后取消普攻，向角色扣蓝，再启动冷却并进入前摇。兼容属性 castCd、rewriteCd 分别映射 fire、rewrite。同一局切换场景保留冷却，新局和读档清零。时序、调试别名及过期命令由 `tests/integration/player-vitals.test.mjs` 验证。
+
+## 锁定、受击与地牢遭遇
+
+以下纯函数从 `src/combat/index.ts` 导出。应用持有本局引用和随机流，按返回结果执行移动、角色命令、音效及掉落。函数不保存引用，无需退订或销毁。
+
+- `stepLock(player, facing, candidates, view, current, remaining, dt, rules)` 先按存活、列表成员和取消距离校验旧锁，再处理保持时间、朝向、精英和切换权重。返回原候选引用、剩余秒数与新锁标记，平分时保留列表先后顺序。`lockDirection` 保留转身所需的原始偏移，`lockAim` 在目标重合或失效时回退到面向。`distinctTargets` 按对象身份去重一次挥砍或范围技能，疾冲继续用本次施法的跨帧命中集合。
+- `swingImpact` 接受连段参数、武器数值和单次随机样本，复用 `swordDamage` 的两次取整。角色模块提交扣血后，应用仅凭成功回执调用 `monsterImpact` 或 `playerImpact`，获得击退、硬直、防护消耗和致死分支。敌方弹道单独走 `barrierImpact`，保留无敌期先消耗屏障的顺序。击败命令成功后才结算掉落，火球沿用 `resolveFire` 与同一份命中订阅。
+- `dungeonTurn` 计算普通敌人追击、近战和冷却。`stepBoss` 在激活后每步最多跨一个阶段，生命比例等于 0.66 和 0.33 时分别进入下一阶段。转阶段清除蓄力并保留进行中的冲锋，增援每次至多两只，场内最多三只存活亲卫。
+- 应用先执行阶段切换并提交计时值，仅在行动分支且 `needsRoll` 为真时为 `bossAction` 提供一次行为样本。蓄力结束调用 `bossMoveEffect`，弹幕每发为 `volleyOrb` 提供一次战斗样本。`stepCharge` 以整步位移后的坐标判定接触，应用在扣血前登记已命中。忙碌时仍推进蓄力和冲锋。
+- `tests/integration/encounters.test.mjs` 覆盖锁定失效、重复目标、死亡后重试、命中通知、保护与击退、阶段边界、招式优先级和随机抽样时序。
+
+## 大批量弹道筛选
+
+`createProjectileForecast()` 按会话持有预测页。由 application 在 Pixi 初始化后连接同一设备。小批量、敌方单目标和无设备时走 CPU 网格。玩家弹与存活目标的组合达到 524288 对才尝试提交，阈值参照现有单机压测数量级，尚未完成多设备调优。单页预分配上限为两侧各 1024，与当前实体池一致。高负载时每批上传 32 KiB，回读 128 KiB 候选位图。只允许一批在途。
+
+`begin` 只接受上一模拟步、同一场景代次、数量一致且目标仍被包围盒覆盖的结果。弹道实际首尾都必须落在原点两侧 32 像素范围，目标包围盒预留 12 像素。每个候选按原双精度连续接触时间、存活状态与稳定编号复核，地形阻挡仍优先。查询返回 undefined 时重走网格，null 表示已验证无候选。过期、忙碌、设备丢失均不等待。切换后端断开设备，销毁后不得重新接入。
+
+批量预测由 combat 定义几何候选和 CPU 复核，compute 管理提交、队列与解除映射。命中回调可能触发首领死亡并替换弹道数组。应用遇到批次失效时立即结束遍历，清除该批拖尾与预测，禁止把旧幸存弹道写回场景。地牢复活会重置本场景的订阅、动作前摇和锁定。
+
+listenerCount 只属于命中源所有者，不随 events 交给订阅者。inFlight 度量当前连接是否有在途候选批次。collisionView 只透传网格的只读诊断结果，不改变命中顺序。

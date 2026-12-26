@@ -1,7 +1,8 @@
+import { createWorldPasses, type OverlayDraw } from '../passes/world';
 import { createImpacts, type SparkFactory } from '../particles/impacts';
-import type { Application, Container, RenderTexture, Sprite } from 'pixi.js';
+import type { Application, Container, Sprite } from 'pixi.js';
 import { ShockwaveLifecycle } from '../postprocessing/waves';
-import type { WorldView } from '../sprites/layer';
+import { extractFrame } from '../extraction/frame';
 import { SceneSpriteLayer } from '../sprites/layer';
 import type { FireHitSource } from './events';
 import type { PixiModule } from './pixi';
@@ -32,15 +33,17 @@ export interface WebGpuSceneRendererOptions {
   height: number;
   /** Subscription-only source; the renderer owns and releases its single listener. */
   readonly sparkFactory?: SparkFactory;
+  /** Session compute shares the device owned by this Pixi host. */
+  readonly onComputeDevice?: (device: GPUDevice) => void;
+  readonly fireflyFactory?: SparkFactory;
   readonly hitSource?: FireHitSource;
+  readonly timeAtTick?: (tick: number) => number;
   readonly onDeviceLost?: (info: { reason: string; message: string }) => void;
 }
 interface LostInfoLike {
   readonly reason?: string;
   readonly message?: string;
 }
-
-const DEFAULT_BACKGROUND = 0x05060d;
 
 function mapRendererType(pixi: PixiModule, type: number): RendererBackendName {
   if (type === pixi.RendererType.WEBGPU) return 'webgpu';
@@ -69,7 +72,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     onDeviceLost: options.onDeviceLost,
     hitSource: options.hitSource ?? null,
     hitSubscription: FireHitSubscription((event) => {
-      self.impacts?.spawnImpact(event.position.x, event.position.y);
+      self.impacts?.spawnImpact(event.position.x, event.position.y, options.timeAtTick?.(event.tick));
       self.triggerShockwave({ x: event.position.x, y: event.position.y });
     }),
     width: Math.max(1, Math.floor(options.width)),
@@ -88,17 +91,13 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     overlayLayer: null as Container | null,
     spriteLayer: null as SceneSpriteLayer | null,
     postSprite: null as Sprite | null,
-    sceneTexture: null as RenderTexture | null,
+    passes: null as ReturnType<typeof createWorldPasses> | null,
     shockwaves: ShockwaveLifecycle(),
     sceneId: undefined as string | undefined,
     frameCount: 0,
     lastGroundPatches: 0,
     lastSprites: 0,
     lastOverlaySprites: 0,
-    worldOffsetX: 0,
-    worldOffsetY: 0,
-    worldScaleX: 1,
-    worldScaleY: 1,
     get element(): HTMLCanvasElement {
       return this.canvas;
     },
@@ -191,30 +190,15 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
       this.app = app;
 
       const deviceLost = renderer.gpu?.device?.lost;
-      if (deviceLost) {
-        void deviceLost
-          .then((info) => {
-            if (this.destroyed) return;
-            this.deviceLost = true;
-            this.onDeviceLost?.({
-              reason: String(info?.reason ?? 'unknown'),
-              message: String(info?.message ?? ''),
-            });
-          })
-          .catch(() => {
-            // A rejected lost promise still means the device is unusable.
-            if (this.destroyed) return;
-            this.deviceLost = true;
-            this.onDeviceLost?.({ reason: 'unknown', message: 'device lost promise rejected' });
-          });
-      }
+      if (deviceLost) void this.watchDeviceLoss(deviceLost);
 
       const device = renderer.gpu?.device as GPUDevice | undefined;
       const context = this.canvas.getContext('webgpu');
       if (options.sparkFactory && device && context) {
-        const impacts = await createImpacts(device, context, options.sparkFactory);
-        if (this.destroyed) {
-          impacts.dispose();
+        const impacts = await createImpacts(device, context, options.sparkFactory, options.fireflyFactory)
+          .catch(() => null); // Optional effects cannot invalidate a healthy Pixi device.
+        if (this.destroyed || this.deviceLost) {
+          impacts?.dispose();
           return;
         }
         this.impacts = impacts;
@@ -227,6 +211,18 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
         throw RendererInitError('init', 'failed to subscribe to fire-hit source', this.actualBackend, cause);
       }
       this.initialized = true;
+      if (device) options.onComputeDevice?.(device);
+    },
+    async watchDeviceLoss(lost: Promise<LostInfoLike>): Promise<void> {
+      const info = await lost.catch(() => ({ reason: 'unknown', message: 'device lost promise rejected' }));
+      if (this.destroyed || this.deviceLost) return;
+      this.deviceLost = true;
+      this.passes?.dispose();
+      this.impacts?.dispose();
+      this.onDeviceLost?.({
+        reason: String(info?.reason ?? 'unknown'),
+        message: String(info?.message ?? ''),
+      });
     },
     createSceneGraph(pixi: PixiModule, app: Application): void {
       const worldRoot = new pixi.Container();
@@ -235,16 +231,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
       depthLayer.sortableChildren = true;
       worldRoot.addChild(groundLayer, depthLayer);
 
-      const sceneTexture = pixi.RenderTexture.create({
-        width: this.width,
-        height: this.height,
-        resolution: 1,
-        antialias: false,
-        dynamic: true,
-      });
-      sceneTexture.source.style.scaleMode = 'nearest';
-
-      const postSprite = new pixi.Sprite(sceneTexture);
+      const postSprite = new pixi.Sprite(pixi.Texture.EMPTY);
       postSprite.anchor.set(0, 0);
       postSprite.width = this.width;
       postSprite.height = this.height;
@@ -260,7 +247,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
       this.overlayLayer = overlayLayer;
       this.spriteLayer = SceneSpriteLayer(groundLayer, depthLayer, overlayLayer);
       this.postSprite = postSprite;
-      this.sceneTexture = sceneTexture;
+      this.passes = createWorldPasses(pixi, app, worldRoot, postSprite, this.width, this.height);
     },
     resize(width: number, height: number, cssWidth?: number, cssHeight?: number): void {
       const nextW = Math.max(1, Math.floor(width));
@@ -271,10 +258,10 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
 
       this.width = nextW;
       this.height = nextH;
-      if (!this.app || !this.sceneTexture || !this.postSprite) return;
+      if (!this.app || this.deviceLost || !this.passes || !this.postSprite) return;
 
       this.app.renderer.resize(nextW, nextH, 1);
-      this.sceneTexture.resize(nextW, nextH, 1);
+      this.passes.resize(nextW, nextH);
       this.postSprite.width = nextW;
       this.postSprite.height = nextH;
     },
@@ -287,13 +274,15 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     clearEffects(): void {
       this.shockwaves.clear(this.postSprite);
     },
+    get drawFireflies(): OverlayDraw | undefined {
+      return this.isInitialized ? this.passes?.drawFireflies : undefined;
+    },
     render(scene: SceneInput): void {
       if (!this.initialized || this.destroyed || this.deviceLost) return;
       if (!this.pixi || !this.app || !this.worldRoot || !this.groundLayer || !this.depthLayer) return;
-      if (!this.spriteLayer) return;
+      if (!this.spriteLayer || !this.passes) return;
 
       const pixi = this.pixi;
-      const app = this.app;
       const spriteLayer = this.spriteLayer;
 
       if (scene.sceneId !== undefined && scene.sceneId !== this.sceneId) {
@@ -304,88 +293,19 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
         this.sceneId = scene.sceneId;
       }
 
-      const logicalW = Math.max(1, scene.viewport.logicalWidth);
-      const logicalH = Math.max(1, scene.viewport.logicalHeight);
-      const renderScaleX = this.width / logicalW;
-      const renderScaleY = this.height / logicalH;
-      const zoom = scene.camera.zoom ?? 1;
-
-      this.worldScaleX = zoom * renderScaleX;
-      this.worldScaleY = zoom * renderScaleY;
-      this.worldOffsetX = Math.round(-scene.camera.x * this.worldScaleX);
-      this.worldOffsetY = Math.round(-scene.camera.y * this.worldScaleY);
-
-      this.worldRoot.scale.set(this.worldScaleX, this.worldScaleY);
-      this.worldRoot.position.set(this.worldOffsetX, this.worldOffsetY);
-
-      const view: WorldView = {
-        left: scene.camera.x,
-        top: scene.camera.y,
-        right: scene.camera.x + logicalW / zoom,
-        bottom: scene.camera.y + logicalH / zoom,
-      };
-
-      spriteLayer.hideAll();
-
-      let groundCount = 0;
-      for (const patch of scene.ground) {
-        if (!spriteLayer.patchIntersectsView(patch, view)) continue;
-        spriteLayer.updateGroundPatch(pixi, patch);
-        groundCount++;
-      }
-
-      const activeDepth: { sprite: Sprite; sortY: number; id: string }[] = [];
-      for (const item of scene.sprites) {
-        if (item.visible === false) continue;
-        if (!spriteLayer.spriteIntersectsView(item, view)) continue;
-        const sprite = spriteLayer.updateWorldSprite(pixi, item);
-        activeDepth.push({ sprite, sortY: item.sortY ?? item.y, id: item.id });
-      }
-      activeDepth.sort((a, b) => {
-        if (a.sortY !== b.sortY) return a.sortY - b.sortY;
-        return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-      });
-      for (let i = 0; i < activeDepth.length; i++) {
-        activeDepth[i]!.sprite.zIndex = i;
-      }
-      this.depthLayer.sortChildren();
-
-      let overlayCount = 0;
-      if (this.overlayLayer && scene.overlay) {
-        this.overlayLayer.scale.set(renderScaleX, renderScaleY);
-        for (const item of scene.overlay) {
-          if (item.visible === false) continue;
-          spriteLayer.updateOverlaySprite(pixi, item);
-          overlayCount++;
-        }
-      }
-
-      spriteLayer.trim();
-      this.shockwaves.update(
-        scene.time,
-        {
-          scaleX: this.worldScaleX,
-          scaleY: this.worldScaleY,
-          offsetX: this.worldOffsetX,
-          offsetY: this.worldOffsetY,
-        },
-        this.postSprite,
-      );
-
-      // World -> renderer-owned scene texture, then post-processed scene + HUD.
-      app.renderer.render({
-        container: this.worldRoot,
-        target: this.sceneTexture ?? undefined,
-        clear: true,
-        clearColor: scene.background ?? DEFAULT_BACKGROUND,
-      });
-      app.render();
-      this.impacts?.render(scene);
+      const frame = extractFrame(scene, this.width, this.height);
+      const { world, renderScaleX, renderScaleY } = frame.projection;
+      this.worldRoot.scale.set(world.scaleX, world.scaleY);
+      this.worldRoot.position.set(world.offsetX, world.offsetY);
+      this.overlayLayer?.scale.set(renderScaleX, renderScaleY);
+      spriteLayer.draw(pixi, frame);
+      this.shockwaves.update(frame.time, world, this.postSprite);
+      this.passes.render(frame, this.impacts, this.shockwaves.activeCount > 0);
 
       this.frameCount++;
-      this.lastGroundPatches = groundCount;
-      this.lastSprites = activeDepth.length;
-      this.lastOverlaySprites = overlayCount;
+      this.lastGroundPatches = frame.ground.length;
+      this.lastSprites = frame.sprites.length;
+      this.lastOverlaySprites = frame.overlay.length;
     },
     diagnostics(): RendererDiagnostics {
       return {
@@ -402,8 +322,8 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
         lastOverlaySprites: this.lastOverlaySprites,
         activeShockwaves: this.shockwaves.activeCount,
         shockwaveFrames: this.shockwaves.frames,
-        sceneTextureWidth: this.sceneTexture?.width ?? 0,
-        sceneTextureHeight: this.sceneTexture?.height ?? 0,
+        sceneTextureWidth: this.passes?.hasTarget ? this.width : 0,
+        sceneTextureHeight: this.passes?.hasTarget ? this.height : 0,
         cachedBaseTextures: this.spriteLayer?.cachedBaseTextures ?? 0,
         cachedFramedTextures: this.spriteLayer?.cachedFramedTextures ?? 0,
         tickerStarted: this.tickerStarted,
@@ -413,6 +333,8 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
       if (this.destroyed) return;
       this.destroyed = true;
       this.initialized = false;
+      this.passes?.dispose();
+      this.passes = null;
       this.hitSubscription.dispose();
       this.impacts?.dispose();
       this.impacts = null;
@@ -427,6 +349,9 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
 
       const app = this.app;
       this.app = null;
+      if (this.worldRoot && !this.worldRoot.parent) {
+        this.worldRoot.destroy({ children: true, texture: false, textureSource: false });
+      }
       this.worldRoot = null;
       this.groundLayer = null;
       this.depthLayer = null;
@@ -438,17 +363,6 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
           app.destroy({ removeView: false }, { children: true, texture: false, textureSource: false });
         } catch {
           // Destroy is best-effort after the GPU context is gone.
-        }
-      }
-
-      const sceneTexture = this.sceneTexture;
-      this.sceneTexture = null;
-      if (sceneTexture) {
-        try {
-          sceneTexture.source.unload();
-          sceneTexture.destroy(false);
-        } catch {
-          // Best-effort cleanup.
         }
       }
 

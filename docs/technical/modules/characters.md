@@ -6,12 +6,56 @@
 
 | 契约 | 约束 |
 | --- | --- |
-| 输入 | 属性定义、移动与受伤命令、感知快照 |
-| 输出 | 有效句柄、属性、实际受伤结果与行为意图 |
-| 独占状态 | 生命、法力、位置、状态与行为记忆 |
-| 副作用与清理 | 处理本领域命令，AI 只产生意图 |
-| 验收场景 | 槽复用后旧目标失效，预览受伤不影响本局 |
+| 输入 | 属性定义、移动与受伤命令、感知快照、显式只读的压制事实 |
+| 输出 | 有效句柄、属性、实际受伤结果、死亡/复活/压制命令的冻结只读结果与行为意图 |
+| 独占状态 | 生命、法力、位置、状态、行为记忆与怪物登记表的死亡倒计时/复活/压制写入 |
+| 副作用与清理 | 处理本领域命令，AI 只产生意图；过期对象被拒绝且不写入 |
+| 验收场景 | 槽复用后旧目标失效，预览受伤不影响本局，过期怪物不能复活或压制 |
 
 ## 内部目录
 
 `appearance/`、`attributes/`、`behavior/`、`behavior/actions/`、`behavior/decisions/`、`behavior/perception/`、`behavior/scheduling/`、`behavior/states/`、`health/`、`monsters/`、`movement/`、`npcs/`、`player/`、`status/`。仅供本领域内部组织实现。
+
+## 角色与怪物存储
+
+- `createCharacters(capacity)` 用 `memory` 句柄持有角色生命与位置，接受 `spawn`、`applyDamage`、`despawn` 命令，提供只读 `health`、`position` 查询，`dispose` 重置 Arena。
+- `createMonsterRoster(arena, capacity)` 拥有怪物数值列（`MONSTER_NUMERIC_FIELDS`：`x`、`y`、`hp`、`attackCd`、`hurtT`、`flashT`、`animT`、`targetX`、`targetY`）与句柄生命周期，基于 `memory.createRows` 的行池，不暴露行、列或句柄。
+- 输入为会话持有的普通 `Monster` 兼容对象；`attach` 把数值属性接到代次校验的行上，`sync` 保留活跃列表（主世界与地牢）并释放其余对象，`release` / `releaseAll` 手动归还，`has`、`size` 是只读查询。
+- 命令 `damage(monster, amount)` 只对已登记怪物扣血，直接返回 `{ damage, hp, lethal }`（不截断、不改写其他状态）；未登记、已死亡、生命值耗尽、无效数值或 Arena 已重置时返回 `null`，调用方不得据此扣血。
+- 命令 `advanceLife(monster, dt, suppressed, allowAliveSuppression)` 接管主世界怪物的死亡倒计时、复活与压制写入，返回冻结只读快照 `{ outcome, x, y, hp, respawnT }`：`dead` 表示仍在等待（倒计时未到 `0`、`respawnT` 为 `Infinity`，或到点时被压制而改为 `Infinity`，均不复活）；`respawned` 在 `respawnT - dt <= 0` 且未被压制时把 `dead=false`、`hp=maxHp`、`x/y=homeX/homeY`、`moving=false`、`flashT=0.25`、`attackCd=0.6`、`stunT=0`，时序与数值和旧实现一致；`suppressed` 仅在存活且 `allowAliveSuppression` 为真（非守卫）时把 `dead=true`、`hp=0`、`respawnT=Infinity`；`active` 表示存活且未被压制，调用方继续原有定身与 AI 流程。压制事实由调用方以布尔值显式传入，本命令不接收 session、可变回调或回调函数。
+- 命令 `retire(monster)` 用于夜潮擦除团据点失效：置 `dead=true`、`respawnT=Infinity` 并返回冻结快照 `{ outcome: 'retired', ... }`，不改 `hp`、位置或计时。
+- `advanceLife` / `retire` 对未登记、已归还、槽位被他局占用、Arena 已重置的对象返回 `null` 且不写入任何字段（`advanceLife` 还拒绝非有限 `dt`）；调用方只读取结果里的坐标与状态，自行触发爆炸特效、首次复活剧情与存档。
+- 副作用与清理：离开活跃集合的对象先写回最后数值为普通属性再归还槽位，因此保留的旧引用不能写进下一个占用同槽的怪物；Arena 重置后所有旧句柄失效（`has`/`size` 为空、`damage` 返回 `null`），重复归还安全。两局各自持有独立 Arena 与行池，相同槽号互不串写。上限写满时 `attach` 抛出 `RangeError`，不覆盖活跃槽位。
+- `spawnMonster(rng, kind, px, py, role, over)` 产生与既有存档一致的怪物兼容对象，数值列由 `createMonsterRoster` 接管。
+- 验收：`tests/integration/battle-ownership.test.mjs` 覆盖两局隔离、槽位代次复用、上限、旧引用不能串写、扣血命令与 Arena 重置；`tests/integration/respawn.test.mjs` 覆盖死亡倒计时、复活数值与时序、压制与守卫/潮汐特例、首次复活剧情触发、过期对象拒绝与只读结果。
+
+主世界和地牢都通过 advanceTimers 更新攻击、受伤与闪白计时。consumeStun 负责硬直及首领预警打断。defeat 只接受本局登记且尚未死亡的对象，成功后才允许应用发放奖励。地牢、首领和潮汐敌人永久退场，守卫和普通敌人的等待时间分别为 12 秒和 17 秒。据点压制使用 suppress，失守时由应用提供确定性随机延时，resumeRespawn 仅唤醒永久停留在死亡状态的普通敌人。无效时间步或过期对象不触发计时与剧情。
+
+## 玩家生命与法力
+
+`createPlayerVitals(arena)` 在会话 CPU Arena 中预留一行 Float64 数值。每次 `reset()` 返回当局独立命令与标量查询，默认上限为 60 HP、30 MP。新局不继承上局的时装标记。重开会归还上一代槽位，`dispose()` 永久关闭工厂。旧命令返回 false 或 null，旧查询抛错。场景切换保留当前角色。
+
+- `player/` 持有私有行。通过 `read('hp')` 查询，使用 `spendMana`、`regenerate`、`heal`、`refill`、`equipCloak`、`levelUp` 更新。等级与装备由调用方传入。存档只保存当前 HP、MP，`restore(level, outfit, hp, mp)` 重算上限并限制到有效范围。
+- `health/` 负责上限、回复率、恢复边界与受击判定。`damage(amount, protection)` 依次检查免疫、屏障和星辉护盾，返回冻结的抵挡类型、实际伤害、剩余生命和致死标志。应用根据结果消耗护盾、处理击退与死亡反馈。
+- `debugHealth` 服务于调试命令，`debugSet` 仅供旧版调试属性适配。应用的 PlayerState 将这些字段声明为只读，绘制与存档按原字段读取。领域不保存应用对象。
+- `tests/integration/player-vitals.test.mjs` 覆盖受击顺序、复活、药水与装备、升级、存档往返、实例隔离及销毁。
+
+## 行为、移动与状态计时
+
+入口均由 `characters/index.ts` 导出。行为函数只读所需字段，返回本步增量，不保留实体、随机源或碰撞查询。会话按原顺序将增量应用到当前兼容对象。每只敌人重新读取玩家状态，前一只敌人造成的无敌或模式切换在同一步生效。
+
+- 主世界在登记、死亡、压制和硬直检查后调用 `monsterTurn(m, playerOrNull, dt, samples, blocked)`。非游玩状态传入 null。感知和调度按警戒半径与无敌时间选择目标，远处每步照常更新冷却和漫游。追击进入 17 像素内转为面对目标，冷却到期才发出攻击意图。丢失目标后沿用漫游点，到期依次采样行为等待、行为角度、特效半径，阻塞时保留旧目标。
+- 夜潮据点失效时会话执行退场命令。有效时调用 `eraserTurn(m, player, anchor, dt)`，先提交 state 并处理 touch，再执行 step 或提交 stop 和处理 hitAnchor。无锚点返回 null。两类敌人均由会话调用伤害命令，角色领域不计算伤害或锁敌。
+- `npcTurn(n, player, dt, sample)` 返回状态、移动或重新选点请求。到站先抽等待时间，再由 `npcDestination(n, route, hours, sample, blocked)` 按日程覆盖等待或尝试最多十个自由目的地。路线受阻短暂停留，自由漫游受阻重新选点。
+- 怪物与居民按实际位移调用 `monsterStride` 或 `npcStride`。完全受阻时怪物保留朝向与动画时间。地牢敌人的专属决策仍在原入口。
+- `tests/integration/behavior.test.mjs` 覆盖两种城镇布局的实地图碰撞查询、连续敌人行动、无效目标、夜潮攻击次序、路线与随机抽样、移动和计时边界。
+
+## 玩家位置、移动和状态
+
+`createPlayerMotion(arena)` 在本局 CPU Arena 中通过 `createRowPool` 预留一行，坐标、步行动画时间、动作和状态数值使用连续 Float64 列。方向和布尔标记随私有行一起换代。应用把 `reset(spawn)` 返回的当代命令挂到 `session.motion`，通过 `read('x')` 等查询投影出原有玩家字段。应用持有场景、存档和输入，生命、法力与技能冷却仍由原有实例处理。
+
+- `motion.walk(session.activeCollision(), mx, my, modifiers, dt)` 使用 `playerStep` 计算方向、速度和半径。碰撞实现只收到临时坐标。校验后提交位置，按实际距离调用 `playerStride`，完全受阻仍转向。`displace(collision, dx, dy)` 用于击退、突进、跳斩分步落地和挥剑前移，保留步行相位。
+- `relocate(point)` 只更新坐标，适用于边界纠正和回档。`teleport(point)` 同时停止移动。`respawn(point, dir)` 还会设定朝向和两秒无敌，用于复活及地牢出入。进入地牢沿用本局行，保存时仍记录地面返回点。
+- 按 `advanceProtection(dt)`、战斗冷却、`advanceTimers(dt)` 的顺序推进。`receiveHit(impact.timers)` 只接受受伤、屏障或星辉结算所需字段。`startSwing`、`advanceSwing`、`markHit`、`interrupt` 更新挥剑进度。`face`、`cast`、`barrier`、`recover`、`starlight` 处理动作和效果。旧调试脚本的属性赋值由应用适配，`session.motion` 不提供通用写入命令。
+- 回档与新局重置行，旧命令返回 false、读取抛错。销毁时调用 `dispose()`，不再接受重置。碰撞过程中换代或得到非有限坐标时丢弃结果。无新增订阅和存档字段。
+- `tests/integration/owned-motion.test.mjs` 验证无效输入、实际步行距离、技能与受击位移、跨局隔离、地牢切换、复活、回档、槽复用和销毁。

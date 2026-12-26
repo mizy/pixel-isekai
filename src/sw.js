@@ -1,7 +1,7 @@
 /* 《像素尽头》service worker —— 构建时注入产物清单（src/sw.js → dist/sw.js） */
 const PRECACHE = __PRECACHE_MANIFEST__;
 const BUILD_VERSION = "__BUILD_VERSION__";
-const CACHE_PREFIX = "pixel-isekai-";
+const CACHE_PREFIX = `pixel-isekai:${encodeURIComponent(self.registration.scope)}:`;
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${BUILD_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${BUILD_VERSION}`;
 const SCOPE = self.registration.scope;
@@ -81,7 +81,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return;
   // 别碰开发服务器的热更新 / 源码请求（正常构建后也不会有同源非静态请求）。
   if (url.pathname.includes("/@vite/") || url.pathname.includes("/node_modules/")) return;
 

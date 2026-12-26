@@ -1,7 +1,8 @@
+import { clearanceTiles } from '../navigation/clearance';
 import type { MonsterSpawn, NpcSpawn } from '../../data';
 import { PLACES, STRONGHOLDS, TILE } from '../../data';
 import type { settlement } from './settlement';
-import { NS, T, tileToWorld } from './tiles';
+import { tileToWorld } from './tiles';
 
 export function spawns(context: ReturnType<typeof settlement>) {
   const { solid, buildings, stalls, props, objectInteractables, getG, markSolid, clearSolid } = context;
@@ -241,30 +242,15 @@ export function spawns(context: ReturnType<typeof settlement>) {
 
   // 确保出生点 / 交互点附近没有树或杂物的碰撞
   const ensureOpen = (tx: number, tz: number, radius: number): void => {
-    for (let z = Math.floor(tz - radius); z <= Math.ceil(tz + radius); z++) {
-      for (let x = Math.floor(tx - radius); x <= Math.ceil(tx + radius); x++) {
-        if (x < 4 || z < 4 || x >= NS - 4 || z >= NS - 4) continue;
-        if (Math.hypot(x - tx, z - tz) > radius) continue;
-        const g = getG(x, z);
-        if (g === T.WATER || g === T.WATER_DEEP || g === T.VOID_A || g === T.VOID_B || g === T.VOID_EDGE)
-          continue;
-        if (solid[z * NS + x] === 1) {
-          // 只清理树/栅栏/柱子类道具，不动建筑
-          const idx = props.findIndex(
-            (p) =>
-              (p.kind === 'tree' || p.kind === 'pillar' || p.kind === 'fence') &&
-              Math.floor(p.x / TILE) === x &&
-              Math.floor(p.y / TILE) === z,
-          );
-          const inBuilding = buildings.some(
-            (b) => x >= b.tx && x < b.tx + b.tw && z >= b.tz && z < b.tz + b.th,
-          );
-          if (idx >= 0 && !inBuilding) {
-            props.splice(idx, 1);
-          }
-          if (!inBuilding) clearSolid(x, z);
-        }
-      }
+    for (const { x, z } of clearanceTiles(tx, tz, radius, solid, getG, buildings)) {
+      const idx = props.findIndex(
+        (p) =>
+          (p.kind === 'tree' || p.kind === 'pillar' || p.kind === 'fence') &&
+          Math.floor(p.x / TILE) === x &&
+          Math.floor(p.y / TILE) === z,
+      );
+      if (idx >= 0) props.splice(idx, 1);
+      clearSolid(x, z);
     }
   };
   for (const s of npcSpawns) ensureOpen(s.tx, s.tz, 1.2);

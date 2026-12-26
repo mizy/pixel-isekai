@@ -81,7 +81,9 @@ export async function checkGrowth(page, check, shot) {
     g.debugLoadSlot(2);
     g.items.herb = 9998;
     const picked = g.quest.herbsPicked;
-    g.collectPickup({ kind: 'herb', amount: 2 });
+    const herb = { kind: 'herb', amount: 2, x: g.player.x, y: g.player.y, life: 40, bob: 0 };
+    g.pickups.push(herb);
+    g.updatePickups(0);
     test('pickup stops exactly at the stack limit', g.items.herb === 9999 && g.quest.herbsPicked === picked + 1);
     g.debugLoadSlot(2);
     g.debugPlay();

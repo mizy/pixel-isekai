@@ -1,0 +1,118 @@
+import { createGpuArena } from '../../memory';
+
+type Inputs<S extends readonly number[], T> = { [I in keyof S]: T };
+type Kernel = { encode(encoder: GPUCommandEncoder): void };
+
+// The kernel factory receives ordered input bindings followed by one output.
+// Only the factory sees bindings. The reusable batch accepts CPU views.
+export async function createReadbackBatch<const S extends readonly number[]>(
+  device: GPUDevice,
+  sizes: S,
+  bytes: number,
+  compile: (
+    device: GPUDevice,
+    ...bindings: [...Inputs<S, GPUBufferBinding>, GPUBufferBinding]
+  ) => Promise<Kernel>,
+) {
+  const storage = GPUBufferUsage.STORAGE;
+  const retire: Array<(done: Promise<void>) => void> = [];
+  let closed = false;
+  let pending: Promise<void> | undefined;
+
+  function dispose() {
+    if (closed) return;
+    closed = true;
+    const done = pending?.catch(() => {}) ?? Promise.resolve();
+    for (const release of retire) release(done);
+  }
+  function allocate(size: number, usage: number) {
+    if (
+      !Number.isSafeInteger(size) ||
+      size <= 0 ||
+      size % 4 ||
+      size > device.limits.maxBufferSize ||
+      size > device.limits.maxStorageBufferBindingSize
+    ) throw new RangeError('Invalid readback batch size');
+    const buffer = device.createBuffer({ size, usage });
+    const arena = createGpuArena(buffer, device.limits.minStorageBufferOffsetAlignment);
+    const slice = arena.acquire(size);
+    if (!slice) {
+      arena.dispose();
+      throw new RangeError('Unavailable readback range');
+    }
+    retire.push((done) => {
+      arena.dispose();
+      void slice.release(done);
+    });
+    return { buffer, offset: slice.offset, size };
+  }
+
+  try {
+    const inputs = sizes.map((size) => allocate(size, storage | GPUBufferUsage.COPY_DST));
+    const output = allocate(bytes, storage | GPUBufferUsage.COPY_SRC);
+    const read = allocate(bytes, GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST);
+    const kernel = await compile(device, ...(inputs as Inputs<S, GPUBufferBinding>), output);
+
+    async function copy(result: Uint32Array) {
+      await read.buffer.mapAsync(GPUMapMode.READ, read.offset, bytes);
+      try {
+        if (!closed) result.set(new Uint32Array(read.buffer.getMappedRange(read.offset, bytes)));
+      } finally {
+        read.buffer.unmap();
+      }
+    }
+
+    async function execute(values: readonly Float32Array<ArrayBuffer>[], result: Uint32Array) {
+      const { queue } = device;
+      try {
+        for (let i = 0; i < inputs.length; i++) {
+          const { buffer, offset } = inputs[i];
+          queue.writeBuffer(buffer, offset, values[i]);
+        }
+        const encoder = device.createCommandEncoder();
+        kernel.encode(encoder);
+        encoder.copyBufferToBuffer(output.buffer, output.offset, read.buffer, read.offset, bytes);
+        queue.submit([encoder.finish()]);
+      } catch (error) {
+        // Even a partially encoded batch can have outstanding writes.
+        await queue.onSubmittedWorkDone();
+        throw error;
+      }
+      // Queue completion can precede the JS mapping callback. Never fail fast
+      // while the other consumer still owns the staging range.
+      const results = await Promise.allSettled([queue.onSubmittedWorkDone(), copy(result)]);
+      for (const status of results) if (status.status === 'rejected') throw status.reason;
+    }
+
+    function validInputs(views: readonly ArrayBufferView[]): views is Float32Array<ArrayBuffer>[] {
+      return views.length === inputs.length && inputs.every(({ size }, i) => {
+        const view = views[i];
+        return view instanceof Float32Array && view.buffer instanceof ArrayBuffer && view.byteLength === size;
+      });
+    }
+
+    async function run(...views: [...Inputs<S, Float32Array<ArrayBuffer>>, Uint32Array]) {
+      const result = views.pop();
+      if (
+        closed ||
+        pending ||
+        !(result instanceof Uint32Array) ||
+        result.byteLength !== bytes ||
+        !validInputs(views)
+      ) throw new Error('Invalid or unavailable readback batch');
+      pending = execute(views, result);
+      try {
+        await pending;
+      } catch (error) {
+        dispose();
+        throw error;
+      } finally {
+        pending = undefined;
+      }
+    }
+    return Object.freeze({ run, dispose });
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}

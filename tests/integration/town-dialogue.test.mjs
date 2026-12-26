@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import { runnerImport } from 'vite';
+import { load } from './load.mjs';
+const { createStoryFixture } = await load('story');
+const { createQuestFixture } = await load('quests');
+
+const { planTownDialogue } = await load('dialogue');
+const { ST } = await load('story');
+const { createTownDialogue } = (
+  await runnerImport(resolve('src/application/sessions/townDialogue.ts'), { configFile: false })
+).module;
+
+function talk(id, changes = {}) {
+  return planTownDialogue(id, Object.freeze({
+    stage: ST.GEAR, kills: 0, epilogue: false, firstPageFinalized: false,
+    fireLearned: false, rewriteUnlocked: false, captured: 0, tidesDefended: 0,
+    coin: 20, reserve: 20, gearStatus: '缺短剑', hasSword: false, swordPrice: 12,
+    hasOutfit: false, outfitPrice: 8, side: 'idle', sideGoal: '', ...changes,
+  }));
+}
+
+test('Mira distinguishes registration, exact reserve, shortfall and active commission', () => {
+  const intro = talk('mira', { stage: ST.WAKE });
+  assert.equal(intro.after, 'register');
+  assert.equal(intro.lines.length, 5);
+  assert.match(intro.lines[0], /^欢迎来到晨星冒险者公会/);
+  assert.match(intro.lines[4], /^正好 20 金币/);
+  const exact = talk('mira');
+  assert.equal(exact.after, null);
+  assert.equal(exact.lines[1], '缺短剑');
+  const short = talk('mira', { coin: 19 });
+  assert.equal(short.after, 'coverGap');
+  assert.deepEqual(short.lines.slice(1), exact.lines.slice(1));
+  assert.equal(talk('mira', { stage: ST.REPORT }).after, 'startClear');
+  const active = talk('mira', { stage: ST.CLEAR, kills: 2 });
+  assert.equal(active.after, null);
+  assert.equal(active.lines[0], '清剿委托还在：魔物 2/3。J 挥剑，K 火球；别硬扛。');
+});
+
+test('sales require registration and enough coins, existing gear changes the destination', () => {
+  for (const [id, price, action] of [['geln', 12, 'buySword'], ['lily', 8, 'buyOutfit']]) {
+    assert.equal(talk(id, { stage: ST.WAKE }).after, null);
+    assert.equal(talk(id, { coin: price - 1 }).after, null);
+    assert.equal(talk(id, { coin: price }).after, action);
+  }
+  assert.deepEqual(talk('lily', { hasOutfit: true }), { kind: 'shop', shop: 'lily' });
+  assert.equal(talk('geln', { hasSword: true }).after, 'forge');
+});
+
+test('Geln only offers the side quest once and respects both endings', () => {
+  const armed = { stage: ST.CLEAR, hasSword: true, sideGoal: '找名钉' };
+  assert.equal(talk('geln', armed).after, 'acceptAndForge');
+  assert.equal(talk('geln', { ...armed, hasSword: false }).after, 'buySword');
+  for (const [side, text] of [['lit', /想不起她的名字/], ['engraved', /小芦。今天一睁眼/]]) {
+    const plan = talk('geln', { ...armed, side });
+    assert.equal(plan.after, 'forge');
+    assert.match(plan.lines[0], text);
+    assert.match(plan.lines[1], /瞧瞧炉子吧/);
+  }
+});
+
+test('Aila grants rewrite at one stage and reports current progress afterwards', () => {
+  assert.equal(talk('aila', { stage: ST.DUNGEON_DOOR }).after, null);
+  const meeting = talk('aila', { stage: ST.AILA });
+  assert.equal(meeting.lines.length, 9);
+  assert.equal(meeting.after, 'unlockRewrite');
+  for (const [stage, hint] of [[ST.ANCHORS, /先占下两处/], [ST.WATCH, /擦除潮/], [ST.DUNGEON, /哥布林王/]]) {
+    const plan = talk('aila', { stage, captured: 2, tidesDefended: 1 });
+    assert.equal(plan.after, null);
+    assert.match(plan.lines[0], hint);
+    assert.equal(plan.lines[1], '当前：已占据点 2/4 · 守夜成功 1 次。');
+  }
+  assert.match(talk('aila', { stage: ST.FINALE }).lines[1], /第 0 笔/);
+});
+
+test('optional lines append in story order without leaking into later calls', () => {
+  assert.equal(talk('luna', { stage: ST.WAKE }).after, null);
+  assert.equal(talk('luna').after, 'learnFire');
+  const lesson = talk('luna', { fireLearned: true, rewriteUnlocked: true, epilogue: true });
+  assert.equal(lesson.after, null);
+  assert.match(lesson.lines[3], /像素改写/);
+  assert.match(lesson.lines[4], /老师今天/);
+  assert.equal(talk('luna', { fireLearned: true }).lines.length, 3);
+  const soup = talk('rosa', { firstPageFinalized: true, epilogue: true });
+  assert.equal(soup.after, 'restore');
+  assert.match(soup.lines[2], /昨晚我梦见/);
+  assert.match(soup.lines[3], /多放了一撮盐/);
+  for (const id of ['roland', 'vera', 'ranger', 'tom', 'pip', 'nico', 'bain']) {
+    const base = talk(id);
+    const ending = talk(id, { epilogue: true });
+    assert.equal(ending.after, null);
+    assert.deepEqual(ending.lines.slice(0, -1), base.lines);
+  }
+  assert.deepEqual(talk('unknown'), { kind: 'say', lines: ['……（对方朝你点了点头）'], after: null });
+});
+
+function scene(stage, coin = 20) {
+  const events = [];
+  const progress = createQuestFixture();
+  Object.assign(progress.quest, { stage, kills: 2 });
+  const session = {
+    ...progress, ...createStoryFixture(), items: { coin }, equipment: { sword: false },
+    heroPortrait: () => 'hero', gearStatusLine: () => '缺短剑', economy: () => ({ reserve: 20 }),
+    side: 'idle', sideGoal: () => '', hasAdventurerOutfit: () => true,
+    say: (name, portrait, lines, finish) => events.push({ name, portrait, lines, finish }),
+    openShop: id => events.push(id),
+    buySwordFromGeln: () => events.push('buy'),
+    grantReward: reward => events.push(reward),
+    inventory: { grant: reward => events.push(reward) },
+    addToast() {}, burst() {}, audio: { play() {} }, saveNow: () => events.push('save'),
+  };
+  const { openNpcDialogue } = createTownDialogue(session);
+  return { session, events, open: id => openNpcDialogue({ id, name: 'NPC', portrait: 'face', x: 3, y: 4 }) };
+}
+
+test('application opens shops immediately, defers purchases and never buys on refusal', () => {
+  const { open, events, session } = scene(ST.GEAR, 11);
+  open('balo');
+  open('lily');
+  assert.deepEqual(events, ['balo', 'lily']);
+  open('geln');
+  assert.equal(events[2].finish, undefined);
+  session.items.coin++;
+  open('geln');
+  assert.equal(events.length, 4);
+  assert.equal(events[3].name, 'NPC');
+  assert.equal(events[3].portrait, 'face');
+  events[3].finish();
+  assert.equal(events[4], 'buy');
+});
+
+test('Mira settles only after speech and uses the current balance for the top-up', () => {
+  const { open, events, session } = scene(ST.WAKE, 0);
+  open('mira');
+  assert.equal(events.length, 1);
+  assert.equal(session.quest.stage, ST.WAKE);
+  events[0].finish();
+  assert.equal(session.quest.stage, ST.GEAR);
+  assert.deepEqual(events.slice(1), [{ coin: 20 }, 'save']);
+  session.items.coin = 7;
+  open('mira');
+  assert.equal(events.length, 4);
+  session.items.coin = 9;
+  events[3].finish();
+  assert.deepEqual(events.slice(4), [{ coin: 11 }, 'save']);
+  session.quest.stage = ST.REPORT;
+  open('mira');
+  assert.equal(session.quest.kills, 2);
+  events[6].finish();
+  assert.deepEqual(session.quest, {
+    stage: ST.CLEAR, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false,
+  });
+  assert.deepEqual(events.slice(7), [{ potion: 1 }, 'save']);
+});

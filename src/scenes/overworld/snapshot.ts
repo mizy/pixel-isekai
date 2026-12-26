@@ -2,6 +2,7 @@
  * DOM-free, read-only presentation snapshot contract for world and dungeon scenes.
  * Only plain values are copied; no game state, renderer, texture or DOM type is referenced.
  */
+import { projectileKind } from '../../data';
 import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
 
 export type SceneSnapshotId = 'world' | 'dungeon';
@@ -37,9 +38,12 @@ export interface SceneActorSnapshot {
   readonly y: number;
   readonly facing: Dir;
   readonly animation: Readonly<SnapshotAnimation>;
+  /** Boss wind-up glow (goblin_king telegraph colour/eye flash). */
+  readonly telegraph?: boolean;
 }
 
 export interface SnapshotProjectile {
+  readonly enemy?: boolean;
   /** Stable per projectile lifetime: `projectile:<id>`. */
   readonly id: string;
   /** Concrete projectile kind (fireball or orb). */
@@ -91,6 +95,7 @@ function snapshotActor(
   kind: SnapshotActorKind,
   type: string,
   e: Readonly<AnimState>,
+  telegraph = false,
 ): Readonly<SceneActorSnapshot> {
   return Object.freeze({
     id,
@@ -100,17 +105,19 @@ function snapshotActor(
     y: e.y,
     facing: e.dir,
     animation: snapshotAnimation(e),
+    ...(telegraph ? { telegraph: true } : {}),
   });
 }
 
 function snapshotProjectile(id: number, projectile: Readonly<Projectile>): Readonly<SnapshotProjectile> {
-  const type = projectile.kind ?? (projectile.owner === 'enemy' ? 'orb' : 'fireball');
+  const type = projectileKind(projectile);
   return Object.freeze({
     id: `projectile:${id}`,
     type,
     x: projectile.x,
     y: projectile.y,
     rotation: Math.atan2(projectile.vy, projectile.vx),
+    ...(type === 'fireball' && projectile.owner === 'enemy' ? { enemy: true } : {}),
   });
 }
 
@@ -121,7 +128,15 @@ export function createSceneSnapshot(source: SceneSnapshotSource): SceneSnapshot 
     ...source.npcs.map((n) => snapshotActor(`npc:${n.id}`, 'npc', n.sprite, n)),
     ...source.monsters
       .filter((m) => !m.dead)
-      .map((m) => snapshotActor(`monster:${source.monsterId(m)}`, 'monster', m.kind, m)),
+      .map((m) =>
+        snapshotActor(
+          `monster:${source.monsterId(m)}`,
+          'monster',
+          m.kind,
+          m,
+          m.bossTelegraph !== undefined && m.bossTelegraph > 0,
+        ),
+      ),
   ];
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({

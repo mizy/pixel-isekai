@@ -1,6 +1,8 @@
 // 腐朽地牢内部：小型独立区域（入口大厅 → 囚牢回廊 → 王座石室），全部运行时程序化像素绘制
 import { TILE } from '../../data';
 import type { Lamp, MonsterKind } from '../../data';
+import { tileCollision } from '../collision/tiles';
+import { readonlyRecords } from '../generation/records';
 
 export interface DungeonSpawn {
   kind: MonsterKind;
@@ -51,7 +53,7 @@ function tileCenter(tx: number, tz: number): { x: number; y: number } {
   return { x: tx * TILE + TILE / 2, y: tz * TILE + TILE / 2 };
 }
 
-export function createDungeon(): DungeonData {
+function dungeonLayout() {
   const WIDTH = GW * TILE;
   const HEIGHT = GH * TILE;
   const solid = new Uint8Array(GW * GH).fill(1);
@@ -69,7 +71,6 @@ export function createDungeon(): DungeonData {
   carve(21, 9, 4, 3); // 石廊 B→C
   carve(24, 2, 7, 17); // 王座石室
 
-  const lamps: Lamp[] = [];
   const rooms: DungeonRoomRect[] = [
     { name: '入口大厅', x: 2 * TILE, y: 6 * TILE, w: 9 * TILE, h: 9 * TILE },
     { name: '囚牢回廊', x: 13 * TILE, y: 3 * TILE, w: 9 * TILE, h: 15 * TILE },
@@ -143,6 +144,48 @@ export function createDungeon(): DungeonData {
       ink: 2,
     },
   ];
+
+  const { isSolidAt, circleBlocked, moveWithCollision } = tileCollision(solid, WIDTH, HEIGHT);
+  const roomAt = (x: number, y: number): string => {
+    for (const rm of rooms) {
+      if (x >= rm.x && x <= rm.x + rm.w && y >= rm.y && y <= rm.y + rm.h) return rm.name;
+    }
+    return '石廊';
+  };
+
+  const query = {
+    width: WIDTH,
+    height: HEIGHT,
+    spawn,
+    exit,
+    bossSpawn,
+    rooms,
+    monsterSpawns,
+    isSolidAt,
+    circleBlocked,
+    roomAt,
+  };
+  return { query, solid, moveWithCollision };
+}
+
+export type DungeonQuery = ReturnType<typeof createDungeonQuery>;
+
+export function createDungeonQuery() {
+  const { query } = dungeonLayout();
+  return Object.freeze({
+    ...query,
+    spawn: Object.freeze(query.spawn),
+    exit: Object.freeze(query.exit),
+    bossSpawn: Object.freeze(query.bossSpawn),
+    rooms: readonlyRecords(query.rooms),
+    monsterSpawns: readonlyRecords(query.monsterSpawns),
+  });
+}
+
+export function createDungeon(): DungeonData {
+  const { query, solid, moveWithCollision } = dungeonLayout();
+  const { width: WIDTH, height: HEIGHT, bossSpawn, exit } = query;
+  const lamps: Lamp[] = [];
 
   // ---------- 预渲染 ----------
   const staticCanvas = document.createElement('canvas');
@@ -404,46 +447,5 @@ export function createDungeon(): DungeonData {
     kind: 'magic',
   });
 
-  // ---------- 碰撞 ----------
-  const isSolidAt = (px: number, py: number): boolean => {
-    if (px < 0 || py < 0 || px >= WIDTH || py >= HEIGHT) return true;
-    const tx = (px / TILE) | 0;
-    const tz = (py / TILE) | 0;
-    return solid[tz * GW + tx] === 1;
-  };
-  const circleBlocked = (cx: number, cy: number, r: number): boolean =>
-    isSolidAt(cx - r, cy - r) ||
-    isSolidAt(cx + r, cy - r) ||
-    isSolidAt(cx - r, cy + r) ||
-    isSolidAt(cx + r, cy + r) ||
-    isSolidAt(cx, cy + r) ||
-    isSolidAt(cx, cy - r) ||
-    isSolidAt(cx - r, cy) ||
-    isSolidAt(cx + r, cy);
-  const moveWithCollision = (e: { x: number; y: number }, dx: number, dy: number, r: number): void => {
-    if (dx !== 0 && !circleBlocked(e.x + dx, e.y, r)) e.x += dx;
-    if (dy !== 0 && !circleBlocked(e.x, e.y + dy, r)) e.y += dy;
-  };
-  const roomAt = (x: number, y: number): string => {
-    for (const rm of rooms) {
-      if (x >= rm.x && x <= rm.x + rm.w && y >= rm.y && y <= rm.y + rm.h) return rm.name;
-    }
-    return '石廊';
-  };
-
-  return {
-    width: WIDTH,
-    height: HEIGHT,
-    staticCanvas,
-    lamps,
-    spawn,
-    exit,
-    bossSpawn,
-    rooms,
-    monsterSpawns,
-    isSolidAt,
-    circleBlocked,
-    moveWithCollision,
-    roomAt,
-  };
+  return { ...query, staticCanvas, lamps, moveWithCollision };
 }

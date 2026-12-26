@@ -29,6 +29,13 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 | `pnpm test:contracts` | application、combat、memory、compute 真实入口和集成适配器 | PENDING 表示尚无入口，CONTRACT 表示适配器缺失或行为不符，均返回非零 |
 | `pnpm test` 或 `pnpm test:architecture` | 上述三项和 typecheck | 全部运行，任一失败返回非零。PR 与 main 推送的 Architecture 工作流逐项运行 |
 
+### 构建和离线工具
+
+- `pnpm check:content` 运行 scripts/verify 中的玩法数据、跨表引用与发布资源校验。此项同时接入 `pnpm test` 和 `pnpm build`。构建时 scripts/build/offline.ts 负责生成同版本预缓存清单，排除目录占位文件。
+- `pnpm check:delivery` 分别核对 135 个运行时末级目录的产物和 21 个支持目录的代码。后者包括 10 个离线工具目录、5 个构建验证目录和 6 个测试目录。目录检查只证明存在执行文件，行为由单元测试、集成测试和独立浏览器命令验证。
+- `tests/e2e` 使用生产网页检查真实后端、设备恢复和离线更新。`tests/visual` 从浏览器公开 GPU 接口记录光照通道是否真正提交。强制火花管线拒绝编译时，主场景必须保持 WebGPU 并得到相同战斗结果。
+- [三视图局部重绘与图集烘焙](../art/ai-pipeline.md#三视图局部重绘与图集烘焙) 说明如何调用 tools 中的骨骼、动画、图像和图集工具。
+
 ### 静态边界
 
 - 以仓库根目录运行。代码按物理行计数，注释和空行均计入，行尾换行不额外增加一行。第 500 行允许，第 501 行失败。文档、资源、依赖与构建产物不参与。不得在扫描中排除历史超长代码。
@@ -49,7 +56,7 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 
 ### 基础运行时实测
 
-- `pnpm test:runtime` 使用 Vite 加载真实入口，覆盖内容依赖、固定时钟、回滚、重入、设备失效、资源回收和内存布局。此项纳入 pnpm test。
+- `pnpm test:runtime` 使用 Vite 加载真实入口，自动发现 tests/unit 和 tests/integration 下全部 *.test.mjs，覆盖主线与剧情存档、技能阶段、世界时间、对话取消与重入、库存事务、夜潮、无 DOM 地图查询、怪物与弹道所有权、失效命令、程序化选帧、两种场景转换、内容依赖、固定时钟、回滚、重入、设备失效、资源回收和内存布局。此项纳入 pnpm test。
 - `pnpm test:webgpu` 使用本机 Chrome 和临时本地服务，验证实际 Worker 消息、取消、背压及 WebGPU 计算。GPU 测试以 100003 个元素执行两轮累加，包含非完整工作组，最终只回读一次逐项比对。无可用设备时失败，不计入 Canvas 回退成功。此项需在有 WebGPU 的机器上单独执行。
 
 ### 浏览器与性能
@@ -58,6 +65,7 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 
 | 命令 | 核验内容 |
 | --- | --- |
+| `pnpm test:offline` | 本机子路径生产预览，检查升级接管、同域缓存隔离、断网重载和存档一致性 |
 | `pnpm test:renderer` | 启动本地生产预览。实际渲染器标记、主世界和地牢往返、单次命中、WGSL 冲击波编译、64 实例绘制、设备丢失、无适配器、强制 Canvas、离线重载和存档逐字比对 |
 | `pnpm test:webgpu` | 除上述 Worker 和常驻缓冲用例，运行 `tests/performance/candidates.mjs`。批量生成投射物候选位图，逐字比较 CPU 与 GPU，再用连续接触时间检查漏判 |
 | `pnpm preview --port 5184 --strictPort` | 保持本机服务运行，供下列独立试玩脚本使用 |
@@ -67,3 +75,39 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 | `node scripts/playtest-paving.mjs http://127.0.0.1:5184` 和 `node scripts/playtest-lanes.mjs http://127.0.0.1:5184` | 铺装及降级、区块缓存、街道与 NPC 路线 |
 
 离线比对先正常返回标题再记录存档，避免把离开游戏时自动保存的更新时间误认为进度变动。桌面浏览器模拟移动视口不覆盖 Android 真机 GPU 驱动、温度和续航。
+
+### 常驻粒子与计时状态
+
+`pnpm test:webgpu` 同时运行 [常驻基准](../../tests/performance/resident.mjs)。在同一浏览器比较 44、4097 和 100003 个实例，预热 4 步后测量 24 步。粒子使用实际萤火虫内核，计时为数值完全可比较的合成负载。计时区间内只提交计算，结果保留在 GPU，区间外单次回读检查计时全量、真实粒子范围的像素和透明度、全部实例的尺寸与调色板。报告的队列 P95 包含提交和等待完成，不代表纯着色器耗时。记录设备、每步传输量、缓冲大小和释放后复用结果。不得把单机结果当成跨设备阈值。
+
+`pnpm check:delivery` 在内存中执行网页和 Worker 生产构建，按 src 末级目录汇总实际保留的模块代码。空目录、只有声明或被打包器完全移除的目录使本项检查失败。检查不能证明代码已在特定设备执行，仍需浏览器验收。
+
+[批量弹道回归](../../tests/performance/forecast.mjs) 将 700 枚弹道对 800 个目标的结果逐项和原 CPU 网格核对，覆盖有效移动、换对象、超范围、换场与超期。游戏入口回归用 740 对 740 触发真实批量路径，同时检查所用设备与 Pixi 设备相同。
+
+### WebGPU 稳定性与设备丢失回退
+
+已有当前版本的生产构建时，运行 `pnpm test:stability`。脚本用本机随机端口启动 Vite preview，使用独立的无头 Chrome、960 × 540 视口和 DPR 1。默认预热两批，测量三批，84 秒开始超时清理，88 秒强制结束。可用 `STABILITY_BATCHES=6 node tests/performance/stability.mjs` 延长观察，最少三批，每增加一批增加 12 秒预算。脚本输出一行 JSON，只有 `ok: true` 时退出码为零。
+
+- 每批在主世界移动相机，触发一次火球命中，检查冲击波管线绘制与 64 实例火花，再进入地牢并返回相同世界位置。返场等待 24 帧和已提交队列完成后采样。每批至少需要 20 个 CPU 帧样本。`cpuP95Ms` 按同一动画帧时间戳累加主线程 requestAnimationFrame 回调的同步耗时，取最近秩 P95。包含探针开销和同步等待，不含帧间空闲、异步 GPU 完成与 Worker 耗时。仅供同机对照。
+- `buffers`、`textures` 从页面启动起累计，包含预热。页面主线程按对象身份去重记录 GPUDevice 创建的资源数 `created` 和显式调用 destroy 的资源数 `destroyed`。`live` 为两者之差，`peak` 为截至该批的最高值。第一测量批建立返场基线，后续任一类型的返场值高于上一批即判失败。遇到增长应复查延迟加载、缓存和释放时机。统计不涵盖隐式回收、交换链、驱动内部资源或实际显存字节，平台期不能证明显存无泄漏。
+- 先销毁原设备，检查同一局在新设备上重建。再销毁替代设备，检查回退到单画布 Canvas、主世界仍处于 play 且相机能继续移动。该步骤模拟主动销毁，未覆盖物理设备故障。页面异常、控制台警告或错误、GPU 未捕获错误、请求失败或 HTTP 400 及以上均使验收失败。
+
+`node --test tests/integration/stability.test.mjs` 仅验证报告判定和统计逻辑。浏览器结果需另行实测。
+
+### 实测数据的离线诊断
+
+运行生产构建后，在仓库根目录执行以下命令。报告使用本机日志，不连接游戏服务。为避免覆盖手工记录，输出文件须使用尚未占用的新名称。
+
+```bash
+mkdir -p .verify
+pnpm test:renderer
+pnpm test:webgpu > .verify/webgpu.log
+STABILITY_BATCHES=8 pnpm test:stability > .verify/stability.log
+node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
+  .verify/renderer-contact.json .verify/renderer-dense.json \
+  .verify/stability.log .verify/webgpu.log
+```
+
+也可追加完整试玩产生的 `.verify/v17-playtest-report.json`。inspector 仅读取快照的公开字段，profiler 汇总测量值，benchmarks 复用固定序列并核对负载规模，visualizations 把数据写入可离线浏览的 HTML。命中和高密度弹幕各采一帧。光照计数为浏览器到采样时已观测的累计绘制次数，候选点只表示最近一次 CPU 扫掠访问过的目标，最多展示 64 个。候选为空不代表场上没有角色。工具不会把缺失的测量值写成零。
+
+`tools/maps/town-routes.mjs` 的 checkTownRoutes 使用与游戏相同的地图和路标，沿每段以不大于一个像素的间距检查半径 4 的通行性。三种布局共 42 段，另有缺失出生点和途中碰撞的负例。

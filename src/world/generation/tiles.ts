@@ -179,6 +179,7 @@ export interface World {
   miniCanvas: HTMLCanvasElement;
   portal: { x: number; y: number };
   tower: { x: number; y: number };
+  navigation: ReturnType<typeof import('../navigation/destinations').createNavigation>;
   isSolidAt: (px: number, py: number) => boolean;
   circleBlocked: (cx: number, cy: number, r: number) => boolean;
   moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;

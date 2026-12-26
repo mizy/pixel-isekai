@@ -1,0 +1,85 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { runnerImport } from 'vite';
+import { resolve } from 'node:path';
+const { Input, touchActions } = (await runnerImport(resolve('src/input/index.ts'), { configFile: false }))
+  .module;
+
+test('touch action mapping follows slot order, menu, panel and story context', () => {
+  const keys = ['u', 'l', 'k'];
+  assert.deepEqual(touchActions('skill1', 'play', 0, keys), ['u']);
+  assert.deepEqual(touchActions('skill3', 'prologue', 0, keys), ['e']);
+  assert.deepEqual(touchActions('skill3', 'slots', 0, keys), []);
+  assert.deepEqual(touchActions('skill2', 'anchor', 0, keys), ['4']);
+  assert.deepEqual(touchActions('attack', 'panel', 0, keys), ['r']);
+  assert.deepEqual(touchActions('attack', 'panel', 1, keys), ['enter']);
+  assert.deepEqual(touchActions('interact', 'ending', 0, keys), ['enter']);
+});
+test('pointer rebinding cancels old presses and disposal detaches both devices', (t) => {
+  const old = globalThis.window;
+  globalThis.window = new EventTarget();
+  t.after(() => (old === undefined ? delete globalThis.window : (globalThis.window = old)));
+  const canvas = () =>
+    Object.assign(new EventTarget(), {
+      getBoundingClientRect: () => ({ left: 10, top: 25, width: 640, height: 400 }),
+    });
+  const press = (c) =>
+    c.dispatchEvent(Object.assign(new Event('pointerdown'), { clientX: 330, clientY: 125 }));
+  const key = () =>
+    window.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }), { key: ' ' }));
+  const a = canvas(),
+    b = canvas(),
+    input = Input();
+  input.attach(a, 480, 270);
+  input.setPanelOffset(15);
+  press(a);
+  input.rebindPointerTarget(b);
+  press(a);
+  assert.equal(input.takeClick(), null);
+  press(b);
+  assert.deepEqual(input.takeClick(), { x: 240, y: 60 });
+  assert.equal(input.takeClick(), null);
+  assert.equal(key(), false);
+  assert.equal(input.wasPressed('space'), true);
+  press(b);
+  window.dispatchEvent(new Event('blur'));
+  assert.equal(input.takeClick(), null);
+  assert.equal(input.isDown('space'), false);
+  input.dispose();
+  press(b);
+  assert.equal(input.takeClick(), null);
+  assert.equal(key(), true);
+  assert.equal(input.isDown('space'), false);
+});
+
+test('simulation accepts edges once, carries held input, rejects prior focus and buffers hit stop', async () => {
+  const load = async (file) =>
+    (await runnerImport(resolve('src/application', file + '.ts'), { configFile: false })).module;
+  const { createSession } = await load('sessions/session');
+  const { playerStep } = await load('simulation-steps/player');
+  const runtime = createSession(22, 256);
+  const input = Input(runtime.enqueue);
+  const seen = [];
+  const step = playerStep(input, () => {
+    seen.push([input.wasPressed('j'), input.isDown('j')]);
+    if (seen.length !== 1) input.endFrame();
+  });
+  input.pressVirtual('j');
+  assert.equal(input.wasPressed('j'), false);
+  runtime.advance(3 / 60, step);
+  assert.deepEqual(seen, [
+    [true, true],
+    [true, true],
+    [false, true],
+  ]);
+  input.releaseVirtual('j');
+  input.pressVirtual('j');
+  input.cancel();
+  runtime.advance(1 / 60, step);
+  assert.deepEqual(seen.at(-1), [false, false]);
+  input.pressVirtual('j');
+  input.releaseVirtual('j');
+  runtime.advance(1 / 60, step);
+  assert.deepEqual(seen.at(-1), [true, false]);
+  runtime.dispose();
+});

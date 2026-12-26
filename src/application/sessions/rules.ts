@@ -1,5 +1,7 @@
+import type { ExperienceSnapshot } from '../../progression';
+import type { PlayerMotion, PlayerVitals } from '../../characters';
 import type { Dir, Monster } from '../../data';
-import { WEAPON_BY_ID, type ActiveSkillId, type StrongholdId } from '../../data';
+import { WEAPON_BY_ID, type ActiveSkillId } from '../../data';
 import { RESOURCE } from '../../economy';
 import { type Inventory } from '../../inventory';
 import { ST } from '../../story';
@@ -33,15 +35,6 @@ export interface HudView {
   readonly promptY?: number;
 }
 
-export interface TideState {
-  active: boolean;
-  strongholdId: StrongholdId | null;
-  timeLeft: number;
-  waveTotal: number;
-  waveLeft: number;
-  damaged: boolean;
-}
-
 export type DungeonState = ActiveDungeon;
 interface ActiveDungeon {
   data: DungeonData;
@@ -54,15 +47,8 @@ interface ActiveDungeon {
 
 // 装备真实加成（目标：行囊/装备页描述、属性栏、HUD 与实战数值一致）
 // v1.2：新档 60 HP / 0 金币 / 现代冲锋衣；学徒短剑 +2 攻（12 金币，格伦）；旧冒险装 +10 HP（8 金币，莉莉）
-export const BASE_HP = 60;
 
 export const SWORD_BASE_DMG = 4;
-
-export const CLOAK_HP_BONUS = 10;
-
-export const AMULET_MP_REGEN = 0.4;
-
-export const BASE_MP_REGEN = 1.6;
 
 export const BOOTS_SPEED_BONUS = 0.1;
 
@@ -79,9 +65,7 @@ export const ITEM_NAME: Record<keyof Inventory, string> = Object.freeze({
 });
 
 // 觉醒与技能
-export const SKILL_MAX_RANK = 3;
 
-export const REWRITE_CD = 6;
 
 /** 区域名（与 regionName() 的返回值一致，用于探索计数） */
 export const REGION_NAMES = [
@@ -105,8 +89,7 @@ export const RECAPTURE_STAGE = ST.ANCHORS;
 export const NEXT_CANVAS_LINE = 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED';
 
 // 技能索引（v1.6：基础斩击 + 6 个主动技能 + 2 个被动）
-export type SkillKey =
-  'slash' | 'fire' | 'ward' | 'step' | 'rewrite' | 'jumpSlash' | 'starlight' | 'gust' | 'crescent';
+export type SkillKey = import('../../progression').SkillRankKey;
 
 export const SKILL_KEYS: readonly SkillKey[] = Object.freeze([
   'slash',
@@ -194,45 +177,12 @@ export interface Landmark {
   r: number;
 }
 
-export interface PlayerState {
-  x: number;
-  y: number;
-  dir: Dir;
-  moving: boolean;
-  animT: number;
-  attackT: number;
-  castT: number;
-  hurtT: number;
-  flashT: number;
+export interface PlayerState extends PlayerVitals, PlayerMotion, ExperienceSnapshot {
   phase: number;
-  hp: number;
-  maxHp: number;
-  mp: number;
-  maxMp: number;
-  level: number;
-  exp: number;
-  expNext: number;
-  invulnT: number;
-  attackCd: number;
-  castCd: number;
-  /** 像素改写冷却与屏障剩余时间 */
-  rewriteCd: number;
-  barrierT: number;
-  /** v1.6：3 段连击状态 */
-  attackStage: number;
-  attackHitDone: boolean;
-  attackDur: number;
-  attackHitAt: number;
-  attackElapsed: number;
-  comboNext: number;
-  comboT: number;
-  /** v1.6：每个主动技能独立冷却 */
-  skillCd: Record<ActiveSkillId, number>;
-  /** v1.6：星辉护体护盾剩余时间与可挡次数 */
-  starlightT: number;
-  starlightCharges: number;
-  /** v1.6：技能后摇剩余 */
-  recoverT: number;
+  readonly attackCd: number;
+  readonly castCd: number;
+  readonly rewriteCd: number;
+  readonly skillCd: Readonly<Record<ActiveSkillId, number>>;
 }
 
 export function dirFromVec(dx: number, dy: number): Dir {
@@ -246,54 +196,3 @@ export function clockText(hours: number): string {
   const period = h >= 19 || h < 5 ? '夜' : h < 7 ? '晨' : h < 17 ? '昼' : '黄昏';
   return `${period} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
-
-export function nightFactorAt(hours: number): number {
-  const h = ((hours % 24) + 24) % 24;
-  if (h >= 21 || h < 5) return 1;
-  if (h >= 18) return (h - 18) / 3;
-  if (h < 7) return 1 - (h - 5) / 2;
-  return 0;
-}
-
-// 首站使用 NPC 出生点。沿同一组路标原路往返，避免换班时直穿摊位、房屋和水渠。
-export const townRoutes: Record<string, { stops: [number, number][]; leave: number; returnAt: number }> =
-  Object.freeze({
-    balo: {
-      stops: [
-        [159, 160],
-        [159, 168],
-        [152, 168],
-      ],
-      leave: 21,
-      returnAt: 7,
-    },
-    tom: {
-      stops: [
-        [167, 162],
-        [167, 168],
-        [166, 171],
-        [166, 180],
-        [169, 181],
-      ],
-      leave: 18,
-      returnAt: 8,
-    },
-    pip: {
-      stops: [
-        [166, 181],
-        [166, 167],
-        [166, 162],
-      ],
-      leave: 9,
-      returnAt: 17,
-    },
-    bain: {
-      stops: [
-        [159, 139],
-        [159, 145],
-        [159, 152],
-      ],
-      leave: 0,
-      returnAt: 0,
-    },
-  });

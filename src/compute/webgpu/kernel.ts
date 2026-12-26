@@ -1,4 +1,5 @@
 /// <reference types="@webgpu/types" />
+import { checkedBindings } from '../buffers/bindings';
 
 // The caller owns the device, queue and bound ranges. Bind once per layout,
 // then encode into the frame's existing command encoder before the draw pass.
@@ -15,39 +16,17 @@ export async function createComputeKernel(
     width > Math.min(device.limits.maxComputeWorkgroupSizeX, device.limits.maxComputeInvocationsPerWorkgroup)
   )
     throw new RangeError('Invalid workgroup width');
+  const entries = checkedBindings(device, bindings);
   const shader = device.createShaderModule({ label, code });
   const pipeline = await device.createComputePipelineAsync({
     label,
     layout: 'auto',
     compute: { module: shader, entryPoint: 'main', constants: { width } },
   });
-  for (const { buffer, offset = 0, size } of bindings) {
-    const storage = !!(buffer.usage & GPUBufferUsage.STORAGE);
-    const uniform = !!(buffer.usage & GPUBufferUsage.UNIFORM);
-    if (storage === uniform) throw new Error('Declare either storage or uniform usage');
-    const alignment = storage
-      ? device.limits.minStorageBufferOffsetAlignment
-      : device.limits.minUniformBufferOffsetAlignment;
-    const limit = storage
-      ? device.limits.maxStorageBufferBindingSize
-      : device.limits.maxUniformBufferBindingSize;
-    const length = size ?? buffer.size - offset;
-    if (
-      !Number.isSafeInteger(offset) ||
-      offset < 0 ||
-      offset % alignment ||
-      !Number.isSafeInteger(length) ||
-      length <= 0 ||
-      length % 4 ||
-      length > limit ||
-      offset + length > buffer.size
-    )
-      throw new RangeError('Invalid buffer binding range');
-  }
   const group = device.createBindGroup({
     label,
     layout: pipeline.getBindGroupLayout(0),
-    entries: bindings.map((resource, binding) => ({ binding, resource })),
+    entries,
   });
   function encode(encoder: GPUCommandEncoder, count: number) {
     const groups = Math.ceil(count / width);

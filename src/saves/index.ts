@@ -1,3 +1,5 @@
-// 存档公开入口：数据契约/规范化/摘要 + 浏览器槽位持久化
+// 存档公开入口：数据契约/规范化/摘要 + 注入式槽位持久化
 export * from './slots/storage';
 export * from './snapshots/slots';
+export { normalizeSave } from './migrations/normalize';
+export { parseSaveJson } from './validation/parse';

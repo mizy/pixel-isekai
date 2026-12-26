@@ -1,3 +1,4 @@
+import { visitSweep } from '../../collision/broadphase/sweep';
 import { contactTime, type Point } from '../../collision/narrowphase/contact';
 
 type Circle = Point & Readonly<{ id: number; radius: number }>;
@@ -8,6 +9,9 @@ export function createTargetGrid(cellSize = 64) {
   if (!(cellSize > 0 && Number.isFinite(cellSize))) throw new RangeError('Invalid cell size');
   const buckets = new Map<string, Circle[]>(),
     spare: Circle[][] = [];
+  // Retain only references to grid-owned circles. Copy coordinates on demand.
+  const visited = new Array<Circle>(64);
+  let visitedCount = 0;
   let maxRadius = 0;
   const cell = (x: number) => Math.floor(x / cellSize);
   function clear() {
@@ -16,6 +20,7 @@ export function createTargetGrid(cellSize = 64) {
       spare.push(row);
     }
     buckets.clear();
+    visitedCount = 0;
     maxRadius = 0;
   }
   function add(target: Circle) {
@@ -32,15 +37,13 @@ export function createTargetGrid(cellSize = 64) {
     bucket.push({ id, x, y, radius });
   }
   function first(start: Point, end: Point, valid: (id: number) => boolean) {
+    visitedCount = 0;
     let t = Infinity,
       id = Infinity;
-    const left = cell(Math.min(start.x, end.x) - maxRadius),
-      right = cell(Math.max(start.x, end.x) + maxRadius);
-    const top = cell(Math.min(start.y, end.y) - maxRadius),
-      bottom = cell(Math.max(start.y, end.y) + maxRadius);
     function visit(bucket?: readonly Circle[]) {
       if (!bucket) return;
       for (const target of bucket) {
+        if (visitedCount < visited.length) visited[visitedCount++] = target;
         const time = contactTime(start, end, target, target.radius);
         if (time !== Infinity && (time < t || (time === t && target.id < id)) && valid(target.id)) {
           t = time;
@@ -48,15 +51,20 @@ export function createTargetGrid(cellSize = 64) {
         }
       }
     }
-    if (
-      ![left, right, top, bottom].every(Number.isSafeInteger) ||
-      (right - left + 1) * (bottom - top + 1) > buckets.size
-    ) {
-      for (const bucket of buckets.values()) visit(bucket);
-    } else {
-      for (let x = left; x <= right; x++) for (let y = top; y <= bottom; y++) visit(buckets.get(x + ',' + y));
-    }
+    visitSweep(buckets, cell, maxRadius, start, end, visit);
     return t === Infinity ? null : { id, t };
   }
-  return Object.freeze({ add, first, clear });
+  function collisionView() {
+    const cells = Array.from(buckets.values(), (bucket) => {
+      const x = cell(bucket[0].x) * cellSize;
+      const y = cell(bucket[0].y) * cellSize;
+      return Object.freeze({ x, y, count: bucket.length });
+    });
+    const candidates = Array.from({ length: visitedCount }, (_, i) => {
+      const { x, y, id } = visited[i];
+      return Object.freeze({ x, y, id });
+    });
+    return Object.freeze({ cellSize, cells: Object.freeze(cells), candidates: Object.freeze(candidates) });
+  }
+  return Object.freeze({ add, first, clear, collisionView });
 }

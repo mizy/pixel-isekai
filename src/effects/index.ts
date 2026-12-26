@@ -1,3 +1,14 @@
-export { createParticleCloud } from './combat/particles';
+export { spawnBurst, spawnRewriteRing, spawnSwingSparks } from './combat/emission';
+export { createParticleCloud, type ParticlePriority } from './combat/particles';
 export * from './magic/radiance';
 export { createSparkKernel } from './combat/sparks';
+export { paintProjectiles, type ProjectileView } from './combat/flight';
+export {
+  paintNightAmbient,
+  paintNightGlow,
+  type NightEnvironmentView,
+  type NightLampView,
+  type NightPointView,
+} from './environment/night';
+export { fireflyCount, paintNightFireflies } from './environment/fireflies';
+export { createFireflyKernel } from './environment/fireflyKernel';

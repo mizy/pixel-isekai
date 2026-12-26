@@ -22,8 +22,7 @@ import type { PlayState } from './state';
 export function createAnchorActions(
   session: Pick<
     PlayState,
-    | 'day'
-    | 'hours'
+    | 'worldClock'
     | 'anchorId'
     | 'strongholds'
     | 'absTime'
@@ -31,6 +30,8 @@ export function createAnchorActions(
     | 'anchorTeleport'
     | 'mode'
     | 'player'
+    | 'motion'
+    | 'vitals'
     | 'audio'
     | 'world'
     | 'openSpawnPos'
@@ -38,6 +39,7 @@ export function createAnchorActions(
     | 'supplyWait'
     | 'economy'
     | 'teleportTargets'
+    | 'inventory'
     | 'items'
     | 'waitingForPond'
     | 'tide'
@@ -64,7 +66,7 @@ export function createAnchorActions(
     | 'quest'
     | 'flags'
     | 'capturedStrongholds'
-    | 'skillPoints'
+    | 'progression'
     | 'suppressAroundStronghold'
     | 'bannerTitle'
     | 'bannerSub'
@@ -74,7 +76,7 @@ export function createAnchorActions(
 ) {
   // ---------- 墨锚面板（落墨 / 加固 / 修补 / 补给） ----------
   function absTime(): number {
-    return (session.day - 1) * 24 + session.hours;
+    return session.worldClock.absolute();
   }
 
   function supplyWait(): number {
@@ -88,7 +90,7 @@ export function createAnchorActions(
     session.anchorMsg = '';
     session.anchorTeleport = false;
     session.mode = 'anchor';
-    session.player.moving = false;
+    session.motion.stop();
     session.audio.play('dialog');
   }
 
@@ -279,8 +281,7 @@ export function createAnchorActions(
     if (i === 4 && captured) session.repairStronghold(id, true);
     else if (i === 5 && captured && id === 'pond' && session.waitingForPond() && !session.tide.active) {
       const next = session.nextTideAbsTime();
-      session.day = Math.floor(next / 24) + 1;
-      session.hours = next % 24;
+      session.worldClock.set(Math.floor(next / 24) + 1, next % 24);
       session.mode = 'play';
       // 主动守夜会跳过数小时，收起上一轮的占领或失守提示。
       session.bannerT = 0;
@@ -304,9 +305,7 @@ export function createAnchorActions(
 
   function doTeleport(t: { label: string; x: number; y: number }): void {
     const p = session.player;
-    p.x = t.x;
-    p.y = t.y;
-    p.moving = false;
+    session.motion.teleport(t);
     session.cam.x = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
     session.cam.y = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
     session.glitchT = 0.6;
@@ -344,12 +343,12 @@ export function createAnchorActions(
       return;
     }
     const firstEver = session.flags.strongholdsLost === 0 && session.capturedStrongholds().length === 0;
-    session.items.ink -= INK_CAPTURE_COST;
+    if (!session.inventory.spend({ ink: INK_CAPTURE_COST })) return;
     st.captured = true;
     st.stability = STABILITY_MAX[st.anchorLevel as 1 | 2];
     st.nextYieldAbs = session.absTime() + YIELD_INTERVAL_HOURS;
     st.supplyReadyAbs = 0;
-    if (firstEver) session.skillPoints += 1;
+    if (firstEver) session.progression.grantPoints(1);
     session.suppressAroundStronghold(id);
     const pos = strongholdAnchorPos(def);
     session.burst(pos.x, pos.y - 8, '#7fe7ff', 26);
@@ -377,8 +376,7 @@ export function createAnchorActions(
       session.audio.play('menu');
       return;
     }
-    session.items.coin -= FORTIFY_COST.coin;
-    session.items.ink -= FORTIFY_COST.ink;
+    if (!session.inventory.spend(FORTIFY_COST)) return;
     st.anchorLevel = 2;
     st.stability = STABILITY_MAX[2];
     const pos = strongholdAnchorPos(def);
@@ -410,8 +408,7 @@ export function createAnchorActions(
       return;
     }
     const p = session.player;
-    p.hp = p.maxHp;
-    p.mp = p.maxMp;
+    session.vitals.refill();
     st.supplyReadyAbs = session.absTime() + SUPPLY_COOLDOWN_HOURS;
     session.anchorMsg = '在补给点休整：生命与魔力已回满。';
     session.audio.play('potion');

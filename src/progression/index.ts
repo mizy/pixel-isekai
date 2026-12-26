@@ -1,15 +1,200 @@
-type Experience = Readonly<{ level: number; exp: number; expNext: number; maxHp: number; maxMp: number }>;
-export function gainExperience(player: Experience, amount: number) {
-  let { level, exp, expNext, maxHp, maxMp } = player;
-  if (![amount, exp, level, expNext].every(Number.isSafeInteger) || amount < 0 || expNext <= 0 || level < 1)
+import {
+  ACTIVE_SKILL_IDS,
+  ACTIVE_SKILL_RANK_KEY,
+  DEFAULT_SKILL_SLOTS,
+  SKILL_SLOT_KEYS,
+  isActiveSkillId,
+  type ActiveSkillId,
+} from '../data';
+
+export type ExperienceSnapshot = Readonly<{ level: number; exp: number; expNext: number }>;
+
+function threshold(level: number) {
+  return level === 1 ? 40 : 30 + level * 18;
+}
+
+function advance({ level, exp, expNext }: ExperienceSnapshot, amount: number): ExperienceSnapshot {
+  if (![amount, exp, level, expNext, exp + amount].every(Number.isSafeInteger)
+    || amount < 0 || exp < 0 || expNext <= 0 || level < 1)
     throw new RangeError('Invalid experience');
   exp += amount;
   while (exp >= expNext) {
     exp -= expNext;
     level++;
-    expNext = 30 + level * 18;
-    maxHp += 15;
-    maxMp += 5;
+    expNext = threshold(level);
   }
-  return { level, exp, expNext, maxHp, maxMp };
+  return { level, exp, expNext };
+}
+
+export function gainExperience(
+  player: ExperienceSnapshot & Readonly<{ maxHp: number; maxMp: number }>,
+  amount: number,
+) {
+  const next = advance(player, amount);
+  const levels = next.level - player.level;
+  return { ...next, maxHp: player.maxHp + levels * 15, maxMp: player.maxMp + levels * 5 };
+}
+
+export type SkillRankKey = (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId] | 'slash' | 'ward' | 'step';
+export type SkillAccess = Readonly<{
+  sword: boolean;
+  hasFireball: boolean;
+  rewriteUnlocked: boolean;
+  level: number;
+}>;
+
+export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
+  switch (key) {
+    case 'slash':
+    case 'jumpSlash':
+      return access.sword;
+    case 'fire':
+      return access.hasFireball;
+    case 'rewrite':
+      return access.rewriteUnlocked;
+    case 'ward':
+    case 'starlight':
+    case 'gust':
+      return access.level >= 2;
+    case 'crescent':
+      return access.sword && access.level >= 2;
+    case 'step':
+      return true;
+  }
+}
+
+function activeSkill(key: SkillRankKey) {
+  return ACTIVE_SKILL_IDS.find((id) => ACTIVE_SKILL_RANK_KEY[id] === key);
+}
+
+export type SkillSlotPlan =
+  | Readonly<{ kind: 'invalid' }>
+  | Readonly<{ kind: 'fixed' }>
+  | Readonly<{ kind: 'locked'; id: ActiveSkillId }>
+  | Readonly<{ kind: 'assign'; id: ActiveSkillId; slots: readonly ActiveSkillId[] }>;
+
+export function planSkillSlot(
+  key: SkillRankKey | undefined,
+  slot: number,
+  slots: readonly ActiveSkillId[],
+  access: SkillAccess,
+): SkillSlotPlan {
+  if (!key || !Number.isInteger(slot) || slot < 0 || slot >= SKILL_SLOT_KEYS.length || !slots[slot])
+    return { kind: 'invalid' };
+  const id = activeSkill(key);
+  if (!id) return { kind: 'fixed' };
+  if (!skillUnlocked(key, access)) return { kind: 'locked', id };
+  const next = slots.slice();
+  const previous = slots.indexOf(id);
+  if (previous >= 0) next[previous] = slots[slot];
+  next[slot] = id;
+  return { kind: 'assign', id, slots: next };
+}
+
+export type SkillUpgradePlan =
+  | Readonly<{ kind: 'locked'; id: ActiveSkillId | undefined }>
+  | Readonly<{ kind: 'max' }>
+  | Readonly<{ kind: 'noPoints' }>
+  | Readonly<{ kind: 'upgrade'; rank: number; points: number }>;
+
+export function planSkillUpgrade(
+  key: SkillRankKey,
+  access: SkillAccess,
+  rank: number,
+  points: number,
+  maxRank: number,
+): SkillUpgradePlan {
+  if (!skillUnlocked(key, access)) return { kind: 'locked', id: activeSkill(key) };
+  if (rank >= maxRank) return { kind: 'max' };
+  if (points <= 0) return { kind: 'noPoints' };
+  return { kind: 'upgrade', rank: rank + 1, points: points - 1 };
+}
+
+export const SKILL_MAX_RANK = 3;
+type SkillSnapshot = Readonly<{
+  skills: Readonly<Record<SkillRankKey, number>>;
+  skillPoints: number;
+  skillSlots: readonly ActiveSkillId[];
+}>;
+
+export type ProgressionSnapshot = SkillSnapshot & ExperienceSnapshot;
+type SavedProgression = SkillSnapshot & Partial<Pick<ExperienceSnapshot, 'level' | 'exp'>>;
+
+function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0 }: SavedProgression): ProgressionSnapshot {
+  // Earlier level-one saves could accumulate up to 47 XP before promotion.
+  const next = advance({ level, exp, expNext: threshold(level) }, 0);
+  return Object.freeze({
+    ...next,
+    skills: Object.freeze({ ...skills }),
+    skillPoints: skillPoints + (next.level - level),
+    skillSlots: Object.freeze([...skillSlots]),
+  });
+}
+
+function startingProgression(): ProgressionSnapshot {
+  return snapshot({
+    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0 },
+    skillPoints: 0,
+    skillSlots: DEFAULT_SKILL_SLOTS,
+  });
+}
+
+export function createProgression() {
+  let state = startingProgression();
+
+  function prepareExperience(amount: number) {
+    const before = state;
+    const next = advance(before, amount);
+    const levels = next.level - before.level;
+    const skillPoints = before.skillPoints + levels;
+    if (!Number.isSafeInteger(skillPoints)) throw new RangeError('Invalid skill points');
+    return Object.freeze({
+      levels,
+      commit() {
+        if (state !== before) throw new Error('Stale experience plan');
+        state = Object.freeze({ ...before, ...next, skillPoints });
+      },
+    });
+  }
+
+  function grantPoints(amount: number) {
+    const skillPoints = state.skillPoints + amount;
+    if (!Number.isSafeInteger(skillPoints) || skillPoints < 0 || amount <= 0) return false;
+    state = Object.freeze({ ...state, skillPoints });
+    return true;
+  }
+
+  function assign(key: SkillRankKey | undefined, slot: number, access: SkillAccess) {
+    const plan = planSkillSlot(key, slot, state.skillSlots, access);
+    if (plan.kind === 'assign') state = Object.freeze({ ...state, skillSlots: Object.freeze(plan.slots) });
+    return plan;
+  }
+
+  function upgrade(key: SkillRankKey, access: SkillAccess) {
+    const plan = planSkillUpgrade(key, access, state.skills[key], state.skillPoints, SKILL_MAX_RANK);
+    if (plan.kind === 'upgrade') {
+      const skills = Object.freeze({ ...state.skills, [key]: plan.rank });
+      state = Object.freeze({ ...state, skills, skillPoints: plan.points });
+    }
+    return plan;
+  }
+
+  function debugSetSlot(slot: number, id: ActiveSkillId) {
+    if (!Number.isInteger(slot) || slot < 0 || slot >= SKILL_SLOT_KEYS.length || !isActiveSkillId(id)) return;
+    const slots = state.skillSlots.map((current, i) => i === slot ? id : current);
+    state = Object.freeze({ ...state, skillSlots: Object.freeze(slots) });
+  }
+
+  return Object.freeze({
+    read: () => state,
+    reset() { state = startingProgression(); },
+    restore(value: SavedProgression) {
+      state = snapshot({ level: state.level, exp: state.exp, ...value });
+    },
+    prepareExperience,
+    grantPoints,
+    assign,
+    upgrade,
+    debugSetSlot,
+  });
 }

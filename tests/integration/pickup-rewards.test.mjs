@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+import { runnerImport } from 'vite';
+import { load } from './load.mjs';
+
+const { createInventory, ITEM_LIMITS } = await load('inventory');
+const { createQuests } = await load('quests');
+const { createPickupRewards, createMonsterDrops } = (
+  await runnerImport(resolve('src/application/sessions/pickupRewards.ts'), { configFile: false })
+).module;
+
+function run() {
+  const sounds = [], toasts = [], floaters = [];
+  const session = {
+    pickups: [], player: { x: 0, y: 0 }, inventory: createInventory(), quests: createQuests(),
+    audio: { play: sound => sounds.push(sound) },
+    addFloater: (...args) => floaters.push(args),
+    addToast: text => toasts.push(text),
+    sounds, toasts, floaters,
+  };
+  return Object.assign(session, createPickupRewards(session));
+}
+
+function pickup(overrides = {}) {
+  return { x: 0, y: 0, kind: 'herb', amount: 3, life: 40, bob: 0, ...overrides };
+}
+
+test('real slime drops keep their offsets, lifetime and feedback through collection', () => {
+  const s = run();
+  const rng = { loot: () => 0, effects: () => 0.5 };
+  createMonsterDrops(Object.assign(s, { rng })).dropRewards({ kind: 'slime', x: 0, y: 0 }, false);
+  assert.deepEqual(s.pickups.map(p => [p.x, p.y, p.life, p.bob]), [
+    [7, 0, 40, 3], [-7, 4, 40, 3], [0, -6, 40, 3], [0, 6, 40, 3],
+  ]);
+  s.updatePickups(0.1);
+  assert.deepEqual(s.pickups, []);
+  const { gel, coin, herb, potion } = s.inventory.read();
+  assert.deepEqual([gel, coin, herb, potion], [2, 2, 1, 0]);
+  assert.equal(s.quests.read().herbsPicked, 1);
+  assert.deepEqual(s.floaters[0].slice(0, 3), [0, -10, '金币 +2']);
+  assert.deepEqual(s.sounds, ['pickup', 'pickup', 'coin', 'pickup']);
+});
+
+test('dungeon potion uses the next loot sample and excludes exactly 0.34', () => {
+  for (const [sample, expected] of [[0.339, 1], [0.34, 0]]) {
+    const s = run();
+    const rolls = [0.999, 0.999, 0.999, 0.999, sample];
+    const rng = { loot: () => rolls.shift(), effects: () => assert.fail('unexpected drop') };
+    createMonsterDrops(Object.assign(s, { rng })).dropRewards({ kind: 'slime', x: 0, y: 0 }, true);
+    assert.deepEqual(rolls, []);
+    assert.equal(s.inventory.read().potion, expected);
+    assert.equal(s.toasts.length, expected);
+  }
+});
+
+test('expired drops cannot pay on arrival and the collection radius stays exclusive', () => {
+  const s = run();
+  const edge = pickup({ x: 18 });
+  s.pickups = [pickup({ life: 0 }), pickup({ life: 0.25 }), edge];
+  for (const dt of [-1, NaN, Infinity]) s.updatePickups(dt);
+  assert.equal(edge.life, 40);
+  s.updatePickups(0.25);
+  assert.deepEqual(s.pickups, [edge]);
+  assert.equal(edge.bob, 1);
+  assert.equal(s.inventory.read().herb, 0);
+  assert.deepEqual(s.sounds, []);
+  s.player.x = 0.01;
+  s.updatePickups(0);
+  assert.equal(s.inventory.read().herb, 3);
+});
+
+test('receipt counts only accepted herbs, including reentrant and repeated claims at capacity', () => {
+  const s = run();
+  s.inventory.grant({ herb: ITEM_LIMITS.herb - 1 });
+  const first = pickup(), second = pickup();
+  s.pickups = [first, first, second];
+  s.addToast = text => {
+    s.toasts.push(text);
+    if (s.toasts.length === 1) s.collectPickup(first);
+  };
+  s.collectPickup(first);
+  s.collectPickup(first);
+  s.updatePickups(0);
+  assert.equal(s.inventory.read().herb, ITEM_LIMITS.herb);
+  assert.equal(s.quests.read().herbsPicked, 1);
+  assert.deepEqual(s.toasts, ['月光草 +1（已满，2 未收下）', '月光草 +0（已满，3 未收下）']);
+  assert.deepEqual(s.sounds, ['pickup', 'pickup']);
+  assert.deepEqual(s.pickups, []);
+});
+
+test('removed, replaced and foreign instances cannot claim in the current run', () => {
+  const s = run(), other = run();
+  const old = pickup(), fresh = pickup();
+  s.pickups = [old];
+  other.pickups = [pickup()];
+  s.grantReward({ coin: 10 });
+  s.inventory.reset();
+  s.quests.reset();
+  s.pickups = [fresh];
+  s.collectPickup(old);
+  s.collectPickup(other.pickups[0]);
+  other.collectPickup(fresh);
+  assert.equal(old.life, 40);
+  assert.deepEqual(s.sounds, []);
+  s.updatePickups(0);
+  assert.equal(s.inventory.read().coin, 0);
+  assert.equal(s.inventory.read().herb, 3);
+  assert.equal(other.inventory.read().herb, 0);
+  assert.equal(other.quests.read().herbsPicked, 0);
+});
+
+test('invalid rewards leave the snapshot, quest and feedback untouched', () => {
+  const s = run();
+  const before = s.inventory.read();
+  s.pickups = [pickup({ kind: 'missing' }), pickup({ kind: 'constructor' }),
+    ...[NaN, Infinity, -1, 0, 0.5, Number.MAX_SAFE_INTEGER + 1].map(amount => pickup({ amount }))];
+  s.updatePickups(0.1);
+  assert.equal(s.grantReward({ coin: -1, missing: 2 }), '');
+  assert.equal(s.inventory.read(), before);
+  assert.equal(s.quests.read().herbsPicked, 0);
+  assert.deepEqual([s.sounds, s.toasts, s.floaters], [[], [], []]);
+  assert.equal(s.grantReward({ coin: 2, herb: -1, ink: 3 }), '金币 +2 · 墨 +3');
+});

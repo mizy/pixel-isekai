@@ -70,6 +70,10 @@ export function inspect(root, files) {
     const runtime = file.startsWith('src/');
     for (const e of sf.parseDiagnostics) issues.push('SYNTAX '+file+' '+e.messageText);
     function walk(n) {
+      if (own && own !== 'platform' && (
+        (ts.isIdentifier(n) && /^(localStorage|sessionStorage)$/.test(n.text)) ||
+        (ts.isElementAccessExpression(n) && /^(localStorage|sessionStorage)$/.test(n.argumentExpression?.text))
+      )) report('PLATFORM', n, 'browser storage');
       const ref = reference(n);
       if (ref) {
         if (!ts.isStringLiteralLike(ref)) {

@@ -1,0 +1,82 @@
+import {
+  H, PLACES, POIS, STRONGHOLDS, STRONGHOLD_BY_ID, TILE, W, strongholdAnchorPos, type StrongholdId,
+} from '../../data';
+import type { UiMarker } from '../hud/status';
+
+type Point = Readonly<{ x: number; y: number }>;
+
+export type MapFacts = Readonly<{
+  portal: Point;
+  cam: Point;
+  attack: StrongholdId | null;
+  strongholds: Readonly<Record<StrongholdId, Readonly<{
+    captured: boolean;
+    stability: number;
+    anchorLevel: number;
+    lastTideAbs: number;
+  }>>>;
+  poiFound: Readonly<Record<string, Readonly<{ found: boolean; opened: boolean }> | undefined>>;
+  side: string;
+  waitingForPond: () => boolean;
+  point: (goal: 'pond' | 'anvil') => Point | undefined;
+  target: Point | null;
+}>;
+
+export function playerMarkers(facts: MapFacts) {
+  const { target } = facts;
+  const markers: UiMarker[] = [
+    { x: facts.portal.x, y: facts.portal.y, color: '#7fe7ff', size: 2, blink: true },
+    { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8, color: '#a06bff', size: 3 },
+  ];
+  for (const def of STRONGHOLDS) {
+    const pos = strongholdAnchorPos(def);
+    const st = facts.strongholds[def.id]!;
+    markers.push({
+      x: pos.x,
+      y: pos.y,
+      color: st.captured ? '#7fe7ff' : '#8a7fd0',
+      size: st.captured ? 3 : 2,
+    });
+  }
+  let defending = false;
+  if (facts.attack) {
+    const pos = strongholdAnchorPos(STRONGHOLD_BY_ID[facts.attack]);
+    defending =
+      pos.x >= facts.cam.x &&
+      pos.x < facts.cam.x + W &&
+      pos.y >= facts.cam.y &&
+      pos.y < facts.cam.y + H;
+    markers.push({ x: pos.x, y: pos.y, color: '#ff5a6e', size: 4, blink: true });
+  }
+  // 已发现的沿路发现点（v1.4）：未领奖励金色、已领取灰紫
+  for (const def of POIS) {
+    const st = facts.poiFound[def.id];
+    if (!st?.found) continue;
+    const done = st.opened && !((def.cooldownHours ?? 0) > 0);
+    markers.push({
+      x: (def.tx + 0.5) * TILE,
+      y: (def.tz + 0.5) * TILE,
+      color: done ? '#8a86a0' : '#ffd45a',
+      size: 2,
+    });
+  }
+  if (
+    facts.side === 'shore' ||
+    facts.side === 'hunt' ||
+    facts.side === 'forge' ||
+    facts.waitingForPond()
+  ) {
+    const goal = facts.side === 'forge' ? 'anvil' : 'pond';
+    const point = facts.point(goal);
+    if (point)
+      markers.push({
+        x: point.x,
+        y: point.y + (facts.side === 'hunt' ? 8 * TILE : 0),
+        color: '#ff9acb',
+        size: 3,
+        blink: true,
+      });
+  }
+  if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
+  return { markers, defending };
+}

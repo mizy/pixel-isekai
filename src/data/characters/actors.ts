@@ -189,6 +189,11 @@ export interface Projectile {
   crit?: boolean;
 }
 
+// Legacy shots may omit kind. Both scene extraction and overlay use this default.
+export function projectileKind(shot: Readonly<Pick<Projectile, 'owner' | 'kind'>>): ProjectileKind {
+  return shot.kind ?? (shot.owner === 'enemy' ? 'orb' : 'fireball');
+}
+
 export interface Particle {
   x: number;
   y: number;

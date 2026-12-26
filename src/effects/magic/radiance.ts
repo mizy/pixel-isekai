@@ -3,14 +3,17 @@ const turn = Math.PI * 2;
 
 export function bloom(c: Ctx, x: number, y: number, r: number, color: string, amount: number) {
   c.save();
-  c.globalAlpha *= amount;
-  c.globalCompositeOperation = 'lighter';
-  const light = c.createRadialGradient(x, y, 0, x, y, r);
-  light.addColorStop(0, color);
-  light.addColorStop(1, 'rgba(0,0,0,0)');
-  c.fillStyle = light;
-  c.fillRect(x - r, y - r, 2 * r, 2 * r);
-  c.restore();
+  try {
+    c.globalAlpha *= amount;
+    c.globalCompositeOperation = 'lighter';
+    const light = c.createRadialGradient(x, y, 0, x, y, r);
+    light.addColorStop(0, color);
+    light.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = light;
+    c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  } finally {
+    c.restore();
+  }
 }
 
 function star(c: Ctx, x: number, y: number, r: number, color: string) {

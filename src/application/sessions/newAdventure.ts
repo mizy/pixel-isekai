@@ -1,7 +1,5 @@
 import type { Monster, MonsterKind, MonsterRole, Npc } from '../../data';
 import {
-  DEFAULT_OUTFIT_ID,
-  DEFAULT_SKILL_SLOTS,
   EXPLORE_GRID,
   H,
   STRONGHOLDS,
@@ -18,19 +16,17 @@ import type { PlayState } from './state';
 export function createNewAdventure(
   session: Pick<
     PlayState,
+    | 'saveImport'
     | 'entities'
     | 'rng'
-    | 'equipment'
-    | 'ownedWeapons'
-    | 'levels'
+    | 'gear'
     | 'side'
     | 'forgeSel'
     | 'forgeMsg'
     | 'alternateWeapon'
     | 'saveFailed'
-    | 'skillSlots'
     | 'player'
-    | 'makePlayer'
+    | 'resetPlayer'
     | 'hitstopT'
     | 'shakeT'
     | 'shakeMag'
@@ -41,8 +37,7 @@ export function createNewAdventure(
     | 'dash'
     | 'arcFx'
     | 'comboHits'
-    | 'hours'
-    | 'day'
+    | 'worldClock'
     | 'playTime'
     | 'pickups'
     | 'projectiles'
@@ -50,8 +45,9 @@ export function createNewAdventure(
     | 'floaters'
     | 'toasts'
     | 'pendingIncome'
-    | 'dialogue'
+    | 'conversation'
     | 'panelTab'
+    | 'focus'
     | 'pauseSel'
     | 'pauseConfirm'
     | 'shopNpc'
@@ -63,22 +59,20 @@ export function createNewAdventure(
     | 'jBuffered'
     | 'glitchT'
     | 'deathT'
-    | 'items'
-    | 'quest'
+    | 'inventory'
+    | 'quests'
     | 'prologueSeen'
     | 'prologueMode'
     | 'prologue'
-    | 'skills'
-    | 'skillPoints'
+    | 'progression'
     | 'skillSel'
     | 'panelMsg'
     | 'panelMsgT'
     | 'strongholds'
     | 'freshStrongholds'
-    | 'tide'
+    | 'nightTide'
     | 'nextTideAbs'
-    | 'flags'
-    | 'freshFlags'
+    | 'story'
     | 'anchorId'
     | 'anchorMsg'
     | 'anchorTeleport'
@@ -106,26 +100,16 @@ export function createNewAdventure(
   >,
 ) {
   function resetRun(): void {
+    session.saveImport.cancel();
     session.entities.sync([], []);
     session.rng = createRandomStreams(99173);
-    session.equipment = {
-      sword: false,
-      cloak: false,
-      amulet: false,
-      boots: false,
-      crown: false,
-      weapon: '',
-      outfit: DEFAULT_OUTFIT_ID,
-    };
-    session.ownedWeapons = [];
-    session.levels = { iron_sword: 0, gale_dualblade: 0 };
+    session.gear.reset();
+    session.progression.reset();
     session.side = 'idle';
-    session.forgeSel = 0;
     session.forgeMsg = '';
     session.alternateWeapon = false;
     session.saveFailed = false;
-    session.skillSlots = [...DEFAULT_SKILL_SLOTS];
-    session.player = session.makePlayer();
+    session.resetPlayer();
     session.hitstopT = 0;
     session.shakeT = 0;
     session.shakeMag = 0;
@@ -136,8 +120,7 @@ export function createNewAdventure(
     session.dash = null;
     session.arcFx = [];
     session.comboHits = 0;
-    session.hours = 20;
-    session.day = 1;
+    session.worldClock.set(1,20);
     session.playTime = 0;
     session.pickups = [];
     session.projectiles = [];
@@ -145,9 +128,8 @@ export function createNewAdventure(
     session.floaters = [];
     session.toasts = [];
     session.pendingIncome = [];
-    session.dialogue = null;
-    session.panelTab = 0;
-    session.pauseSel = 0;
+    session.conversation.close();
+    session.focus.reset();
     session.pauseConfirm = null;
     session.shopNpc = '';
     session.shopMsg = '';
@@ -158,37 +140,17 @@ export function createNewAdventure(
     session.jBuffered = false;
     session.glitchT = 0;
     session.deathT = 0;
-    session.items = { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 };
-    session.quest = { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
+    session.inventory.reset();
+    session.quests.reset();
     session.prologueSeen = false;
     session.prologueMode = 'none';
     session.prologue = null;
-    session.skills = {
-      slash: 0,
-      fire: 0,
-      ward: 0,
-      step: 0,
-      rewrite: 0,
-      jumpSlash: 0,
-      starlight: 0,
-      gust: 0,
-      crescent: 0,
-    };
-    session.skillPoints = 0;
-    session.skillSel = 0;
     session.panelMsg = null;
     session.panelMsgT = 0;
     session.strongholds = session.freshStrongholds();
-    session.tide = {
-      active: false,
-      strongholdId: null,
-      timeLeft: 0,
-      waveTotal: 0,
-      waveLeft: 0,
-      damaged: false,
-    };
+    session.nightTide.reset();
     session.nextTideAbs = 21;
-    session.flags = session.freshFlags();
+    session.story.reset();
     session.anchorId = null;
     session.anchorMsg = '';
     session.anchorTeleport = false;
@@ -198,7 +160,6 @@ export function createNewAdventure(
     session.exploreT = 0;
     session.thought = null;
     session.reviveFxT = 0;
-    session.endingSel = 0;
     session.cutsceneFlash = false;
     session.inDungeon = false;
     session.dungeon = null;

@@ -15,3 +15,7 @@
 ## 内部目录
 
 `atlases/`、`cache/`、`loading/`、`textures/`。仅供本领域内部组织实现。
+
+## 资源租期
+
+网页启动时调用 `const bundle = createAssetLibrary().acquire()`，等待 `bundle.ready`。多场景独立加载时复用同一个 library，每个场景分别 acquire。图片以完整网址为键合并请求。释放一方不会终止其他使用方的请求，最后一次 `bundle.release()` 取消未完成的请求，释放后的结果不能挂回页面。失败条目可以重试。可选参数为闲置图片字节预算，按解码宽高乘四估算，默认零。超预算时按最近使用顺序先淘汰最早闲置的图片。GPU 纹理由 graphics 独立释放。普通离场释放，进入浏览器往返缓存时保留。

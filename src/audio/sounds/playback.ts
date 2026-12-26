@@ -1,3 +1,5 @@
+import { createMusicSchedule } from '../music/schedule';
+import { createNoiseBed } from '../ambience/noise';
 // 程序化 8-bit 音频：WebAudio 合成音效 + 循环 BGM（无外部素材、无网络请求）
 export type SfxName =
   | 'slash'
@@ -31,16 +33,20 @@ export type SfxName =
 const STORE_KEY = 'pixel-isekai-audio';
 
 export type AudioEngine = ReturnType<typeof AudioEngine>;
-export function AudioEngine() {
+export interface AudioDevices {
+  storage(): Pick<Storage, 'getItem' | 'setItem'> | null;
+  openAudio(): AudioContext | null;
+}
+export function AudioEngine(devices?: AudioDevices) {
+  const music = createMusicSchedule();
+  let disposed = false;
+  let hidden = false;
   const self = {
     ctx: null as AudioContext | null,
     master: null as GainNode | null,
     musicGain: null as GainNode | null,
     sfxGain: null as GainNode | null,
     noiseBuf: null as AudioBuffer | null,
-    musicOn: false,
-    step: 0,
-    nextNoteT: 0,
     enabled: true,
     get isEnabled(): boolean {
       return this.enabled;
@@ -48,28 +54,26 @@ export function AudioEngine() {
     toggle(): boolean {
       this.enabled = !this.enabled;
       try {
-        window.localStorage.setItem(STORE_KEY, this.enabled ? 'on' : 'off');
+        devices?.storage()?.setItem(STORE_KEY, this.enabled ? 'on' : 'off');
       } catch {
         /* localStorage 不可用时仅本次生效 */
       }
       if (this.ctx && this.master) {
-        this.master.gain.setTargetAtTime(this.enabled ? 0.9 : 0, this.ctx.currentTime, 0.02);
+        this.master.gain.setTargetAtTime(this.enabled && !hidden ? 0.9 : 0, this.ctx.currentTime, 0.02);
       }
       return this.enabled;
     },
     unlock(): void {
+      if (disposed || hidden) return;
       try {
         if (this.ctx) {
-          if (this.ctx.state === 'suspended') void this.ctx.resume();
+          if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => {});
           return;
         }
-        const Ctor: typeof AudioContext | undefined =
-          window.AudioContext ??
-          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (!Ctor) return;
-        const ctx = new Ctor();
+        const ctx = devices?.openAudio();
+        if (!ctx) return;
         const master = ctx.createGain();
-        master.gain.value = this.enabled ? 0.9 : 0;
+        master.gain.value = this.enabled && !hidden ? 0.9 : 0;
         master.connect(ctx.destination);
         const music = ctx.createGain();
         music.gain.value = 0.55;
@@ -77,45 +81,22 @@ export function AudioEngine() {
         const sfx = ctx.createGain();
         sfx.gain.value = 0.9;
         sfx.connect(master);
-        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const buf = createNoiseBed(ctx);
         this.ctx = ctx;
         this.master = master;
         this.musicGain = music;
         this.sfxGain = sfx;
         this.noiseBuf = buf;
-        if (ctx.state === 'suspended') void ctx.resume();
+        if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
       } catch {
         this.ctx = null;
       }
     },
-    setMusic(on: boolean): void {
-      this.musicOn = on;
-      if (on && this.ctx) {
-        const t = this.ctx.currentTime;
-        if (this.nextNoteT < t) this.nextNoteT = t + 0.06;
-      }
+    setMusic(on: boolean) {
+      music.setMusic(on, self.ctx);
     },
-    updateMusic(): void {
-      const ctx = this.ctx;
-      if (!ctx || !this.musicOn || ctx.state !== 'running') return;
-      if (this.nextNoteT < ctx.currentTime - 1) this.nextNoteT = ctx.currentTime + 0.05;
-      const STEP = 0.26;
-      // 夜色五声音阶（A 小调五声），16 步循环
-      const melody = [0, 4, 7, 4, 9, 7, 4, 2, 0, 4, 7, 12, 9, 7, 4, 2];
-      const bass = [0, -1, -1, -1, -5, -1, -1, -1, -3, -1, -1, -1, -5, -1, -1, -1];
-      let guard = 0;
-      while (this.nextNoteT < ctx.currentTime + 0.22 && guard++ < 8) {
-        const t = this.nextNoteT;
-        const i = this.step % 16;
-        const m = melody[i]!;
-        if (m >= 0) this.tone('triangle', 440 * 2 ** (m / 12), 0.2, 0.035, t, this.musicGain);
-        const b = bass[i]!;
-        if (b >= 0) this.tone('sine', 110 * 2 ** (b / 12), 0.42, 0.07, t, this.musicGain);
-        this.step++;
-        this.nextNoteT += STEP;
-      }
+    updateMusic() {
+      if (!hidden) music.updateMusic(self.ctx, self.musicGain, tone);
     },
     tone(
       type: OscillatorType,
@@ -163,7 +144,7 @@ export function AudioEngine() {
     },
     play(name: SfxName): void {
       const ctx = this.ctx;
-      if (!ctx || !this.enabled || ctx.state !== 'running') return;
+      if (hidden || !ctx || !this.enabled || ctx.state !== 'running') return;
       const t = ctx.currentTime;
       switch (name) {
         case 'slash':
@@ -271,12 +252,19 @@ export function AudioEngine() {
   };
 
   try {
-    self.enabled = window.localStorage.getItem(STORE_KEY) !== 'off';
+    self.enabled = devices?.storage()?.getItem(STORE_KEY) !== 'off';
   } catch {
     self.enabled = true;
   }
 
+  const tone = self.tone.bind(self);
   return Object.freeze({
+    setHidden(value: boolean) {
+      if (disposed || value === hidden) return;
+      hidden = value;
+      if (self.master && self.ctx)
+        self.master.gain.setTargetAtTime(!hidden && self.enabled ? 0.9 : 0, self.ctx.currentTime, 0.02);
+    },
     toggle: self.toggle.bind(self),
     unlock: self.unlock.bind(self),
     setMusic: self.setMusic.bind(self),
@@ -286,9 +274,13 @@ export function AudioEngine() {
       return self.isEnabled;
     },
     dispose() {
+      if (disposed) return;
+      disposed = true;
       const ctx = self.ctx;
+      self.noiseBuf = null;
+      self.master = self.musicGain = self.sfxGain = null;
       self.ctx = null;
-      if (ctx && ctx.state !== 'closed') void ctx.close();
+      if (ctx && ctx.state !== 'closed') void ctx.close().catch(() => {});
     },
   });
 }

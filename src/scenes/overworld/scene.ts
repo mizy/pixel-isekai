@@ -1,22 +1,26 @@
-import { sampleActorFrame, type FramePose } from '../../animation';
+import { sampleActorRig, sampleMonsterFrame, type FramePose, type MonsterFrameResolver } from '../../animation';
 export const WORLD_ACTOR_SCALE = 0.85;
 /**
  * Pure, read-only adapter from Game.sceneSnapshot() + World.visibleTerrainChunks()
  * + public asset atlases to the WebGPU renderer SceneInput.
  *
+ * Procedural monsters (eraser / goblin_king) resolve small reusable frames through
+ * the query-owned MonsterFrameResolver; the adapter itself owns no cache or state.
  * No runtime Game import, no screen Canvas upload, no state ownership.
  * Unsupported states and art return null so the Canvas 2D path stays active.
  */
 import { CAST_CELL, entityFrameCol, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
 import { DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
-import type { SceneInput, SceneTextureSource, WorldGroundPatch, WorldSprite } from '../../graphics';
+import { groundPatch, sceneBackground, type SceneInput, type SceneTextureSource, type WorldSprite } from '../../graphics';
 import type { TerrainChunkHandle, World } from '../../world';
+import { worldLighting, type LightQuery } from './lights';
 import type { SceneActorSnapshot, SceneSnapshot, SnapshotProjectile } from './snapshot';
 
 export type WorldAtlasAssets = Pick<Assets, 'actors' | 'sprites' | 'fireball'>;
 
 export interface WorldTerrainQuery {
+  readonly lamps?: World['lamps'];
   visibleDecorations: World['visibleDecorations'];
   visibleTerrainChunks(
     camX: number,
@@ -27,7 +31,7 @@ export interface WorldTerrainQuery {
   readonly npcSpawns?: readonly NpcSpawn[];
 }
 
-export interface WorldSceneQuery {
+export interface WorldSceneQuery extends LightQuery {
   readonly mode: string;
   readonly world: WorldTerrainQuery;
   readonly dungeon: {
@@ -37,13 +41,14 @@ export interface WorldSceneQuery {
   sceneSnapshot(): SceneSnapshot;
   heroPose(): FramePose;
   heroCell(): number;
+  /** Optional read-only frame query owned by the presentation session. */
+  readonly monsterFrame?: MonsterFrameResolver;
 }
 
 const PROJECTILE_DRAW_SIZE = 16;
 const MONSTER_ATTACK_DURATION = 0.4;
 const MONSTER_CAST_DURATION = 0.4;
 const MONSTER_HURT_DURATION = 0.22;
-const SCENE_BACKGROUND = 0x05060d;
 
 function animStateOf(actor: SceneActorSnapshot): AnimState {
   const a = actor.animation;
@@ -66,21 +71,36 @@ function actorSprite(
   actors: ActorSheets,
   cell: number,
   pose: FramePose,
-): WorldSprite {
-  const { sheet, sx, sy, dx, rise, rotation, w } = sampleActorFrame(actors, cell, pose, WORLD_ACTOR_SCALE);
-  const sign = pose.dir === 'left' ? -1 : 1;
+  layers?: WorldSprite[],
+): WorldSprite | null {
+  const rig = sampleActorRig(actors, cell, pose, actor, WORLD_ACTOR_SCALE);
+  if (!rig) return null;
+  const { root, body, frame, ring } = rig;
+  const { sheet, sx, sy } = frame;
+  const source = ring && pose.castFrame?.(ring.phase);
+  if (layers && ring && source) {
+    layers.push({
+      id: actor.id + ':cast',
+      texture: { source },
+      x: root.x, y: root.y,
+      width: ring.width, height: ring.height,
+      anchorX: 0.5, anchorY: 0.5,
+      sortY: actor.y - 0.001,
+      mirrorX: root.mirror,
+    });
+  }
   return {
     id: actor.id,
     texture: { source: sheet, frame: { x: sx, y: sy, width: 96, height: 96 } },
-    x: actor.x + sign * dx * WORLD_ACTOR_SCALE,
-    y: actor.y - rise * WORLD_ACTOR_SCALE,
-    width: w * WORLD_ACTOR_SCALE,
-    height: w * WORLD_ACTOR_SCALE,
+    x: body.x,
+    y: body.y,
+    width: body.size,
+    height: body.size,
     anchorX: 0.5,
     anchorY: 94 / 96,
     sortY: actor.y,
-    rotation: rotation * sign,
-    mirrorX: sign < 0,
+    rotation: body.rotation,
+    mirrorX: body.mirror,
   };
 }
 
@@ -163,6 +183,44 @@ function npcIdOf(actor: SceneActorSnapshot): string {
   return actor.id.startsWith('npc:') ? actor.id.slice(4) : actor.id;
 }
 
+/** Procedural monsters reuse small baked frames supplied by the query owner. */
+function proceduralMonsterSprite(
+  actor: SceneActorSnapshot,
+  time: number,
+  resolve: MonsterFrameResolver | undefined,
+): WorldSprite | null {
+  if (!resolve) return null;
+  const selection = sampleMonsterFrame(
+    actor.type,
+    {
+      dir: actor.facing,
+      moving: actor.animation.moving,
+      animT: actor.animation.animT,
+      attackT: actor.animation.attackT,
+      castT: actor.animation.castT,
+      hurtT: actor.animation.hurtT,
+      flashT: actor.animation.flashT,
+      phase: actor.animation.phase,
+      telegraph: actor.telegraph === true,
+    },
+    time,
+  );
+  if (!selection) return null;
+  const source = resolve(selection);
+  if (!source) return null;
+  return {
+    id: actor.id,
+    texture: { source },
+    x: actor.x,
+    y: actor.y,
+    width: selection.width,
+    height: selection.height,
+    anchorX: selection.anchorX / selection.width,
+    anchorY: selection.anchorY / selection.height,
+    sortY: actor.y,
+  };
+}
+
 /**
  * Pure conversion of already-queried read-only data into SceneInput.
  * Returns null for invalid viewports, missing atlases,
@@ -175,26 +233,20 @@ export function convertWorldScene(
   heroCell: number,
   heroPose: FramePose,
   npcSpawns: readonly NpcSpawn[] = [],
+  monsterFrame: MonsterFrameResolver | undefined = undefined,
 ): SceneInput | null {
   if (!(snapshot.viewport.width > 0) || !(snapshot.viewport.height > 0)) return null;
   const actors = assets.actors;
   if (!actors) return null;
 
   const npcCells = buildNpcCells(npcSpawns);
-  const ground: WorldGroundPatch[] = terrain.map((chunk) => ({
-    id: chunk.id,
-    texture: { source: chunk.source },
-    x: chunk.x,
-    y: chunk.y,
-    width: chunk.width,
-    height: chunk.height,
-  }));
+  const ground = terrain.map(groundPatch);
 
   const sprites: WorldSprite[] = [];
   for (const actor of snapshot.actors) {
     let sprite: WorldSprite | null;
     if (actor.kind === 'player') {
-      sprite = actorSprite(actor, actors, heroCell, heroPose);
+      sprite = actorSprite(actor, actors, heroCell, heroPose, sprites);
     } else if (actor.kind === 'npc') {
       const cell = npcCells.get(npcIdOf(actor));
       sprite =
@@ -208,8 +260,10 @@ export function convertWorldScene(
               moving: actor.animation.moving,
             });
     } else if (actor.kind === 'monster') {
-      if (actor.type === 'eraser' || actor.type === 'goblin_king') continue;
-      sprite = monsterSprite(actor, snapshot.time, assets);
+      sprite =
+        actor.type === 'eraser' || actor.type === 'goblin_king'
+          ? proceduralMonsterSprite(actor, snapshot.time, monsterFrame)
+          : monsterSprite(actor, snapshot.time, assets);
     } else {
       sprite = null;
     }
@@ -231,7 +285,7 @@ export function convertWorldScene(
       logicalWidth: snapshot.viewport.width,
       logicalHeight: snapshot.viewport.height,
     },
-    background: SCENE_BACKGROUND,
+    background: sceneBackground('world'),
     ground,
     sprites,
   };
@@ -270,10 +324,12 @@ export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlas
     source.heroCell(),
     source.heroPose(),
     source.world.npcSpawns ?? [],
+    source.monsterFrame,
   );
   if (!scene) return null;
   const sceneId = snapshot.sceneId + '-' + source.sceneGeneration();
-  if (snapshot.sceneId === 'dungeon') return { ...scene, sceneId, background: 0x101025 };
+  const lighting = worldLighting(snapshot, source, source.world.lamps);
+  if (snapshot.sceneId === 'dungeon') return { ...scene, sceneId, lighting, background: sceneBackground('dungeon') };
   const { camera, viewport, actors } = snapshot;
   const scenery = source.world.visibleDecorations(
     camera.x,
@@ -285,6 +341,7 @@ export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlas
   return {
     ...scene,
     sceneId,
+    lighting,
     sprites: [
       ...scene.sprites,
       ...scenery.map(({ source, ...item }) => ({

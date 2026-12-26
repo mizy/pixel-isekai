@@ -1,44 +1,72 @@
-import type { StrongholdSave } from '../../data';
-import { STRONGHOLDS, type StrongholdId } from '../../data';
-import { type SaveFlags } from '../../saves';
-import { PlayerState } from './rules';
+import { createPlayerMotion, createPlayerVitals, PLAYER_MOTION_FIELDS } from '../../characters';
+import { createPlayerCooldowns } from '../../combat';
+import { createCpuArena, type CpuArena } from '../../memory';
+import { ACTIVE_SKILL_IDS, STRONGHOLDS, type StrongholdId, type StrongholdSave } from '../../data';
+import { createProgression } from '../../progression';
+import { freshFlags } from '../../story';
+import type { PlayerState } from './rules';
 
+export { freshFlags };
+
+export function createPlayerRuntime(arena: CpuArena, preview = false) {
+  const movement = createPlayerMotion(arena);
+  const health = createPlayerVitals(arena);
+  const timers = createPlayerCooldowns(arena);
+  function reset(spawn: { x: number; y: number }, maxHp?: number) {
+    if (maxHp !== undefined && (!Number.isFinite(maxHp) || maxHp < 1)) throw new Error('Invalid player reset');
+    const { debugSet, ...commands } = movement.reset(spawn);
+    const motion = Object.freeze(commands);
+    const vitals = health.reset(maxHp);
+    const cooldowns = timers.reset();
+    const progression = createProgression();
+    const player = { phase: 0 };
+    for (const key of ['level', 'exp', 'expNext'] as const) {
+      Object.defineProperty(player, key, { enumerable: true, get: () => progression.read()[key] });
+    }
+    // Keep legacy debug assignments on the application object only.
+    for (const key of PLAYER_MOTION_FIELDS) {
+      Object.defineProperty(player, key, {
+        enumerable: true,
+        get: () => motion.read(key),
+        set: !preview ? undefined : (value: PlayerState[typeof key]) => debugSet(key, value),
+      });
+    }
+    for (const key of ['hp', 'mp', 'maxHp', 'maxMp'] as const) {
+      Object.defineProperty(player, key, {
+        enumerable: true,
+        get: () => vitals.read(key),
+        set: !preview ? undefined : (value: number) => vitals.debugSet(key, value),
+      });
+    }
+    function timer(id: Parameters<typeof cooldowns.remaining>[0]) {
+      return {
+        enumerable: true,
+        get: () => cooldowns.remaining(id),
+        set: !preview ? undefined : (value: number) => cooldowns.start(id, value),
+      };
+    }
+    const skillCd = {};
+    for (const id of ACTIVE_SKILL_IDS) Object.defineProperty(skillCd, id, timer(id));
+    Object.defineProperties(player, {
+      attackCd: timer('attack'),
+      castCd: timer('fire'),
+      rewriteCd: timer('rewrite'),
+      skillCd: { enumerable: true, value: Object.freeze(skillCd) },
+    });
+    Object.freeze(player);
+    return { player: player as PlayerState, motion, vitals, cooldowns, progression };
+  }
+  function dispose() {
+    movement.dispose();
+    health.dispose();
+    timers.dispose();
+  }
+  return { reset, dispose };
+}
+
+// makePlayer also supports detached preview actors outside the live run.
 export function playerAt(spawn: { x: number; y: number }, maxHp: number): PlayerState {
-  return {
-    x: spawn.x,
-    y: spawn.y,
-    dir: 'down',
-    moving: false,
-    animT: 0,
-    attackT: 0,
-    castT: 0,
-    hurtT: 0,
-    flashT: 0,
-    phase: 0,
-    hp: maxHp,
-    maxHp,
-    mp: 30,
-    maxMp: 30,
-    level: 1,
-    exp: 0,
-    expNext: 40,
-    invulnT: 0,
-    attackCd: 0,
-    castCd: 0,
-    rewriteCd: 0,
-    barrierT: 0,
-    attackStage: 0,
-    attackHitDone: true,
-    attackDur: 0,
-    attackHitAt: 0,
-    attackElapsed: 0,
-    comboNext: 0,
-    comboT: 0,
-    skillCd: { fire: 0, rewrite: 0, jump_slash: 0, starlight: 0, gust: 0, crescent: 0 },
-    starlightT: 0,
-    starlightCharges: 0,
-    recoverT: 0,
-  };
+  return createPlayerRuntime(createCpuArena(512)).reset(spawn, maxHp).player;
 }
 
 export function freshStrongholds(): Record<StrongholdId, StrongholdSave> {
@@ -54,24 +82,4 @@ export function freshStrongholds(): Record<StrongholdId, StrongholdSave> {
     };
   }
   return out;
-}
-
-export function freshFlags(): SaveFlags {
-  return {
-    firstKill: false,
-    firstRespawnSeen: false,
-    firstDeathSeen: false,
-    rewriteUnlocked: false,
-    rewriteTried: false,
-    bossDefeated: false,
-    firstPageFinalized: false,
-    endingSeen: false,
-    epilogue: false,
-    tidesDefended: 0,
-    tidesFailed: 0,
-    strongholdsLost: 0,
-    swordBought: false,
-    outfitBought: false,
-    fireLearned: false,
-  };
 }

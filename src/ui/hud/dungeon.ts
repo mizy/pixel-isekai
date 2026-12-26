@@ -1,4 +1,5 @@
 // 地牢 HUD 与死亡遮罩（480×270 逻辑画布；绘制只读取视图与资源）
+import { bossLabels } from './notices';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
 import { COLOR, H, W } from '../../data';
@@ -24,12 +25,12 @@ export function drawDungeonHud(
 ): void {
   // 阶段和招式共用血条标题行，战斗时替换房间名。
   if (d.boss) {
-    const { name, hp, maxHp, phase } = d.boss;
+    const { hp, maxHp } = d.boss;
     const x = d.touch ? 160 : 186;
     const w = W - x - 6;
-    const hint = phase === 1 ? '避开重砸' : phase === 2 ? '碎石弹幕 · 召唤亲卫' : '狂暴 · 蓄力冲锋';
+    const { title, hint } = bossLabels(d.boss);
     drawPanel(ctx, a.panel, x, 6, w, 38);
-    drawText(ctx, `${name} · 第 ${phase} 阶段`, x + 10, 12, 10, '#ffd8bc', 'left', 700);
+    drawText(ctx, title, x + 10, 12, 10, '#ffd8bc', 'left', 700);
     drawText(ctx, hint, x + 118, 12, 10, COLOR.gold, 'left', 600, false);
     drawText(
       ctx,

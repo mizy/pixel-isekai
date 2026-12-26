@@ -1,3 +1,9 @@
+import {
+  canChainSwing, distinctTargets, inSkillArea, interruptSwing, jumpApproach, jumpImpact, JUMP_RECOVERY,
+  liveTarget,
+  planCrescent, planGust, planJumpSlash, planStarlight, stepGust, stepSkillTimer,
+  swordHitDue, swingLunge,
+} from '../../combat';
 import type { Monster } from '../../data';
 import { DIR_VEC } from '../../data';
 import { COMBO_BASE, COMBO_CANCEL_GRACE } from './rules';
@@ -7,6 +13,7 @@ export function createSkillPhases(
   session: Pick<
     PlayState,
     | 'player'
+    | 'motion'
     | 'weaponDef'
     | 'skillRank'
     | 'aimVec'
@@ -36,38 +43,27 @@ export function createSkillPhases(
     | 'startSwing'
   >,
 ) {
+  function candidate(m: Monster) {
+    return { x: m.x, centerY: session.monsterCenterY(m), boss: m.kind === 'goblin_king' };
+  }
+
   /** 跳斩：短位移跃起 → 落地范围横斩（击退 + 踉跄 + 重顿帧） */
   function startJumpSlash(target: Monster | null): void {
     const p = session.player;
     const def = session.weaponDef();
     const rank = session.skillRank('jump_slash');
     const aim = session.aimVec();
-    const maxDist = 58 + rank * 10;
-    let tx = p.x + aim.x * maxDist;
-    let ty = p.y + aim.y * maxDist;
-    const t = target && !target.dead ? target : session.lockTarget;
-    if (t && !t.dead) {
-      const d = Math.hypot(t.x - p.x, session.monsterCenterY(t) - (p.y - 10));
-      const land = Math.max(0, Math.min(maxDist, d - 20));
-      tx = p.x + aim.x * land;
-      ty = p.y + aim.y * land;
-    }
+    const t = liveTarget(target) ?? liveTarget(session.lockTarget);
+    const plan = planJumpSlash(
+      { x: p.x, y: p.y }, { x: aim.x, y: aim.y }, t ? candidate(t) : null,
+      { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 },
+    );
     session.jump = {
-      t: 0.2,
-      total: 0.2,
-      sx: p.x,
-      sy: p.y,
-      tx,
-      ty,
-      dmg: Math.max(1, Math.round(10 + (def?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rank * 3)),
-      radius: 36 + rank * 4,
+      ...plan,
       color: def?.color ?? '#ffd27a',
       accent: def?.accent ?? '#7fe7ff',
     };
-    p.invulnT = Math.max(p.invulnT, 0.45);
-    p.attackT = 0;
-    p.attackElapsed = 0;
-    p.attackHitDone = true;
+    session.motion.interrupt(interruptSwing('jump_slash', p.invulnT).invulnT);
     session.audio.play('jump');
     session.addFloater(p.x, p.y - 42, '跳斩！', session.jump.color);
   }
@@ -77,22 +73,15 @@ export function createSkillPhases(
     const j = session.jump;
     if (!j) return;
     session.jump = null;
-    const dx = j.tx - p.x;
-    const dy = j.ty - p.y;
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 6));
-    for (let i = 0; i < steps; i++) session.activeCollision().moveWithCollision(p, dx / steps, dy / steps, 5);
+    const { steps, stepX, stepY, angle } = jumpApproach({ x: p.x, y: p.y }, { x: j.tx, y: j.ty });
+    for (let i = 0; i < steps; i++) session.motion.displace(session.activeCollision(), stepX, stepY, 5);
     const cx = p.x;
     const cy = p.y - 10;
     let hits = 0;
-    for (const m of session.activeMonsters()) {
-      if (m.dead) continue;
-      const isBoss = m.kind === 'goblin_king';
-      const d = Math.hypot(m.x - cx, session.monsterCenterY(m) - cy);
-      if (d < j.radius + (isBoss ? 18 : 6)) {
+    for (const m of distinctTargets(session.activeMonsters())) {
+      if (inSkillArea({ kind: 'jump_slash', radius: j.radius }, { x: cx, y: cy }, candidate(m))) {
         session.damageMonster(m, j.dmg, 'skill', {
-          kb: 12 + session.skillRank('jump_slash') * 2,
-          stun: 0.45,
-          heavy: true,
+          ...jumpImpact(session.skillRank('jump_slash')),
           color: j.color,
         });
         hits++;
@@ -101,7 +90,7 @@ export function createSkillPhases(
     session.spawnSlashArc(
       cx,
       cy,
-      Math.atan2(dy, dx),
+      angle,
       j.radius + 8,
       Math.PI * 2,
       j.color,
@@ -113,24 +102,19 @@ export function createSkillPhases(
     session.addHitstop(hits > 0 ? 0.07 : 0.03, 0.008);
     session.addShake(hits > 0 ? 5 : 2.5, 0.2);
     session.audio.play('land');
-    session.player.recoverT = 0.16;
+    session.motion.recover(JUMP_RECOVERY);
   }
 
   /** 星辉护体：护盾挡一次伤害 + 星辉震荡击退周围魔物 */
   function executeStarlight(): void {
     const p = session.player;
     const rank = session.skillRank('starlight');
-    p.starlightT = 5 + rank * 0.8;
-    p.starlightCharges = 1 + (rank >= 2 ? 1 : 0);
-    const dmg = 6 + rank * 3 + Math.floor((p.level - 1) / 2);
-    const radius = 52 + rank * 5;
+    const { duration, charges, dmg, radius, impact } = planStarlight(rank, p.level);
+    session.motion.starlight(duration, charges);
     let hits = 0;
-    for (const m of session.activeMonsters()) {
-      if (m.dead) continue;
-      const isBoss = m.kind === 'goblin_king';
-      const d = Math.hypot(m.x - p.x, session.monsterCenterY(m) - (p.y - 10));
-      if (d < radius + (isBoss ? 16 : 0)) {
-        session.damageMonster(m, dmg, 'skill', { kb: 14, stun: 0.35, color: '#9be6ff' });
+    for (const m of distinctTargets(session.activeMonsters())) {
+      if (inSkillArea({ kind: 'starlight', radius }, { x: p.x, y: p.y - 10 }, candidate(m))) {
+        session.damageMonster(m, dmg, 'skill', { ...impact, color: '#9be6ff' });
         hits++;
       }
     }
@@ -148,19 +132,12 @@ export function createSkillPhases(
     const p = session.player;
     const rank = session.skillRank('gust');
     const aim = session.aimVec();
-    const speed = 520 + rank * 30;
     session.dash = {
-      t: 0.15 + rank * 0.01,
-      vx: aim.x * speed,
-      vy: aim.y * speed,
-      dmg: 5 + rank * 2 + Math.floor((p.level - 1) / 2),
+      ...planGust({ x: aim.x, y: aim.y }, rank, p.level),
       color: '#a6ffd0',
       hit: new Set<Monster>(),
     };
-    p.invulnT = Math.max(p.invulnT, 0.36);
-    p.attackT = 0;
-    p.attackElapsed = 0;
-    p.attackHitDone = true;
+    session.motion.interrupt(interruptSwing('gust', p.invulnT).invulnT);
     session.audio.play('dash');
   }
 
@@ -170,25 +147,16 @@ export function createSkillPhases(
     const def = session.weaponDef();
     const rank = session.skillRank('crescent');
     const aim = session.aimVec();
-    const radius = 56 + rank * 6;
-    const dmg = Math.max(1, Math.round(11 + (def?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rank * 4));
+    const { radius, dmg, impact } = planCrescent(
+      { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 }, def?.knockback ?? 1,
+    );
+    const area = { kind: 'crescent', radius, aim: { x: aim.x, y: aim.y } } as const;
     const cx = p.x;
     const cy = p.y - 10;
     let hits = 0;
-    for (const m of session.activeMonsters()) {
-      if (m.dead) continue;
-      const dx = m.x - cx;
-      const dy = session.monsterCenterY(m) - cy;
-      const d = Math.hypot(dx, dy);
-      const dot = d > 0 ? (dx * aim.x + dy * aim.y) / d : 1;
-      const isBoss = m.kind === 'goblin_king';
-      if (d < radius + (isBoss ? 18 : 6) && (dot > -0.35 || d < 22)) {
-        session.damageMonster(m, dmg, 'skill', {
-          kb: 16 * (def?.knockback ?? 1),
-          stun: 0.5,
-          heavy: true,
-          color: '#bfe9ff',
-        });
+    for (const m of distinctTargets(session.activeMonsters())) {
+      if (inSkillArea(area, { x: cx, y: cy }, candidate(m))) {
+        session.damageMonster(m, dmg, 'skill', { ...impact, color: '#bfe9ff' });
         hits++;
       }
     }
@@ -208,29 +176,31 @@ export function createSkillPhases(
 
     if (session.pendingSkill) {
       const ps = session.pendingSkill;
-      ps.t -= dt;
-      if (ps.t <= 0) {
+      const timer = stepSkillTimer(ps.t, dt);
+      ps.t = timer.remaining;
+      if (timer.due) {
         session.pendingSkill = null;
         session.executeSkill(ps.id, ps.target);
-        p.recoverT = ps.recover;
+        session.motion.recover(ps.recover);
       }
     }
 
     if (session.jump) {
-      session.jump.t -= dt;
-      if (session.jump.t <= 0) session.landJumpSlash();
+      const timer = stepSkillTimer(session.jump.t, dt);
+      session.jump.t = timer.remaining;
+      if (timer.due) session.landJumpSlash();
     }
 
     if (session.dash) {
       const d = session.dash;
-      d.t -= dt;
-      session.activeCollision().moveWithCollision(p, d.vx * dt, d.vy * dt, 5);
+      const step = stepGust({ t: d.t, vx: d.vx, vy: d.vy }, dt);
+      d.t = step.remaining;
+      session.motion.displace(session.activeCollision(), step.dx, step.dy, 5);
       for (const m of session.activeMonsters()) {
         if (m.dead || d.hit.has(m)) continue;
-        const isBoss = m.kind === 'goblin_king';
-        if (Math.hypot(m.x - p.x, session.monsterCenterY(m) - (p.y - 10)) < (isBoss ? 34 : 24)) {
+        if (inSkillArea({ kind: 'gust' }, { x: p.x, y: p.y - 10 }, candidate(m))) {
           d.hit.add(m);
-          session.damageMonster(m, d.dmg, 'skill', { kb: 5, color: d.color });
+          session.damageMonster(m, d.dmg, 'skill', { kb: step.kb, color: d.color });
           session.burst(p.x, p.y - 12, d.color, 8);
         }
       }
@@ -247,27 +217,27 @@ export function createSkillPhases(
           gravity: 0,
         });
       }
-      if (d.t <= 0) session.dash = null;
+      if (step.due) session.dash = null;
     }
 
     if (p.attackT > 0) {
-      p.attackElapsed += dt;
+      session.motion.advanceSwing(dt);
       const def = session.weaponDef();
       const base = COMBO_BASE[p.attackStage] ?? COMBO_BASE[0];
       if (!p.attackHitDone && def) {
         const [fx, fy] = DIR_VEC[p.dir];
-        const lunge = base.lunge * 8 * def.speed * dt;
-        session.activeCollision().moveWithCollision(p, fx * lunge, fy * lunge, 5);
+        const lunge = swingLunge(base.lunge, def.speed, dt);
+        session.motion.displace(session.activeCollision(), fx * lunge, fy * lunge, 5);
       }
-      if (!p.attackHitDone && p.attackElapsed >= p.attackHitAt) {
-        p.attackHitDone = true;
+      const timing = () => ({ elapsed: p.attackElapsed, hitAt: p.attackHitAt, hitDone: p.attackHitDone });
+      if (swordHitDue(timing())) {
+        session.motion.markHit();
         session.applySwordHit();
       }
       if (
         session.jBuffered &&
         session.equipment.sword &&
-        p.attackHitDone &&
-        p.attackElapsed >= p.attackHitAt + COMBO_CANCEL_GRACE
+        canChainSwing({ active: true, swing: timing(), grace: COMBO_CANCEL_GRACE })
       ) {
         session.jBuffered = false;
         session.startSwing();
@@ -275,11 +245,10 @@ export function createSkillPhases(
     } else if (
       session.jBuffered &&
       session.equipment.sword &&
-      p.attackCd <= 0 &&
-      p.recoverT <= 0 &&
-      !session.pendingSkill &&
-      !session.jump &&
-      !session.dash
+      canChainSwing({
+        active: false, cooldown: p.attackCd, recovery: p.recoverT,
+        skillBusy: Boolean(session.pendingSkill || session.jump || session.dash),
+      })
     ) {
       session.jBuffered = false;
       session.startSwing();

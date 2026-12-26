@@ -1,5 +1,5 @@
 import type { CpuArena } from '../arena/cpu/arena';
-import type { Handle } from '../handles/identity';
+import { createHandle, matchesSlot, type Handle } from '../handles/identity';
 import { positive } from '../layout/bytes';
 
 export function createPool(arena: CpuArena, capacity: number) {
@@ -16,22 +16,14 @@ export function createPool(arena: CpuArena, capacity: number) {
   let remaining = capacity;
   for (let i = 0; i < capacity; i++) available[i] = capacity - i - 1;
   function has(h: Handle) {
-    return (
-      epoch === arena.generation() &&
-      h.pool === pool &&
-      Number.isInteger(h.slot) &&
-      h.slot >= 0 &&
-      h.slot < capacity &&
-      position[h.slot] > 0 &&
-      generation[h.slot] === h.generation
-    );
+    return epoch === arena.generation() && matchesSlot(h, pool, generation) && position[h.slot] > 0;
   }
   function acquire(): Handle | null {
     if (!remaining || epoch !== arena.generation()) return null;
     const slot = available[--remaining];
     dense[count] = slot;
     position[slot] = ++count;
-    return Object.freeze({ pool, slot, generation: generation[slot] });
+    return createHandle(pool, slot, generation[slot]);
   }
   function release(h: Handle) {
     if (!has(h)) return false;

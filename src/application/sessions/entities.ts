@@ -1,73 +1,55 @@
+import { createMonsterRoster } from '../../characters';
+import { createProjectileRoster } from '../../combat';
 import type { Monster, Projectile } from '../../data';
-import { createRows, type CpuArena, type Handle } from '../../memory';
+import type { CpuArena } from '../../memory';
 
-// Keep the existing debug and save object shape. Numeric properties delegate
-// to private columns. Unlinked objects get detached values before recycling,
-// so a retained reference can never write into the next occupant.
-function bindings<K extends string, T extends Record<K, number>>(
-  arena: CpuArena,
-  capacity: number,
-  keys: readonly K[],
-) {
-  const rows = createRows(arena, capacity, keys);
-  const active = new Map<T, { handle: Handle; epoch: number }>();
-  let epoch = 0;
-  function attach(value: T) {
-    const current = active.get(value);
-    if (current) {
-      current.epoch = epoch;
-      return value;
-    }
-    const handle = rows.acquire(value);
-    if (!handle) throw new RangeError('Session entity capacity exceeded');
-    for (const key of keys)
-      Object.defineProperty(value, key, {
-        enumerable: true,
-        configurable: true,
-        get: () => rows.read(handle, key),
-        set: (v: number) => rows.write(handle, key, v),
-      });
-    active.set(value, { handle, epoch });
-    return value;
-  }
-  function sync(first: readonly T[], second?: readonly T[]) {
-    epoch++;
-    for (const group of [first, second]) {
-      if (group)
-        for (const entity of group) {
-          const row = active.get(entity);
-          if (row) row.epoch = epoch;
-        }
-    }
-    for (const [value, entry] of active) {
-      if (entry.epoch === epoch) continue;
-      for (const key of keys)
-        Object.defineProperty(value, key, {
-          enumerable: true,
-          configurable: true,
-          writable: true,
-          value: rows.read(entry.handle, key),
-        });
-      rows.release(entry.handle);
-      active.delete(value);
-    }
-    for (const value of first) if (!active.has(value)) attach(value);
-    if (second) for (const value of second) if (!active.has(value)) attach(value);
-  }
-  return { attach, sync };
-}
-
-const monsterFields = ['x', 'y', 'hp', 'attackCd', 'hurtT', 'flashT', 'animT', 'targetX', 'targetY'] as const;
-const projectileFields = ['x', 'y', 'vx', 'vy', 'life', 'trail'] as const;
+// The session keeps the plain Monster and Projectile shapes for saves, debug
+// tools and painting. Numeric columns and handle recycling live in the
+// characters and combat domains; this adapter only enrolls local compatibility
+// objects, forwards explicit domain commands and exposes read-only counts.
+// No raw rows, columns or handles leave this module.
 export function createEntities(arena: CpuArena) {
-  const monsters = bindings<(typeof monsterFields)[number], Monster>(arena, 1024, monsterFields);
-  const shots = bindings<(typeof projectileFields)[number], Projectile>(arena, 1024, projectileFields);
-  return {
-    monster: monsters.attach,
-    projectile: shots.attach,
+  const monsters = createMonsterRoster(arena, 1024);
+  const shots = createProjectileRoster(arena, 1024);
+  let monsterPeak = 0,
+    projectilePeak = 0;
+  function monster(value: Monster) {
+    const result = monsters.attach(value);
+    monsterPeak = Math.max(monsterPeak, monsters.size());
+    return result;
+  }
+  function projectile(value: Projectile) {
+    const result = shots.attach(value);
+    projectilePeak = Math.max(projectilePeak, shots.size());
+    return result;
+  }
+  return Object.freeze({
+    monster,
+    projectile,
+    peaks: () => Object.freeze({ monsters: monsterPeak, projectiles: projectilePeak }),
+    damageMonster: monsters.damage,
+    advanceMonsterLife: monsters.advanceLife,
+    retireMonster: monsters.retire,
+    advanceMonsterTimers: monsters.advanceTimers,
+    consumeMonsterStun: monsters.consumeStun,
+    defeatMonster: monsters.defeat,
+    suppressMonster: monsters.suppress,
+    resumeMonsterRespawn: monsters.resumeRespawn,
+    monsterCount: monsters.size,
+    projectileCount: shots.size,
+    monsterTracked: monsters.has,
+    projectileTracked: shots.has,
+    advanceProjectile: shots.advance,
+    contactProjectile: shots.contact,
     sync: (world: readonly Monster[], flight: readonly Projectile[], dungeon?: readonly Monster[]) => {
       monsters.sync(world, dungeon);
+      monsterPeak = Math.max(monsterPeak, monsters.size());
       shots.sync(flight);
+      projectilePeak = Math.max(projectilePeak, shots.size());
     },
-  };
+    dispose: () => {
+      monsters.releaseAll();
+      shots.releaseAll();
+    },
+  });
 }

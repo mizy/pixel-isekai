@@ -1,3 +1,6 @@
+import { createImageCache } from '../cache/images';
+import { createFireballTexture } from '../textures/fireball';
+import { createImageBatch, readImage } from './images';
 import { PORTRAIT_HD_SIZE } from '../../data';
 import { royalSheet, townWalk } from '../atlases/draw';
 
@@ -133,45 +136,6 @@ export interface Assets {
   fireball: HTMLCanvasElement;
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const timer = window.setTimeout(() => {
-      img.src = '';
-      reject(new Error(`image timeout: ${src}`));
-    }, 15000);
-    img.onload = () => {
-      clearTimeout(timer);
-      resolve(img);
-    };
-    img.onerror = () => {
-      clearTimeout(timer);
-      reject(new Error(`image load failed: ${src}`));
-    };
-    img.src = src;
-  });
-}
-
-async function loadFirst(srcs: string[]): Promise<HTMLImageElement> {
-  let lastErr: unknown = null;
-  for (const src of srcs) {
-    try {
-      return await loadImage(src);
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr instanceof Error ? lastErr : new Error(`image load failed: ${srcs.join(', ')}`);
-}
-
-async function loadOptional(src: string): Promise<HTMLImageElement | null> {
-  try {
-    return await loadImage(src);
-  } catch {
-    return null;
-  }
-}
-
 interface EnvFileRef {
   file: string;
   ox?: number;
@@ -190,57 +154,29 @@ interface EnvRuntimeManifest {
 }
 
 /** 读取 AI 环境清单并加载图片；缺失/失败时返回 null（世界与标题回退程序化绘制）。 */
-/** 静态火球贴图：只在资源加载时绘制一次，origin-clean 且不做逐帧上传。 */
-function createFireballTexture(): HTMLCanvasElement {
-  const canvas = document.createElement('canvas');
-  canvas.width = 16;
-  canvas.height = 16;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return canvas;
-  ctx.imageSmoothingEnabled = false;
-  const px = (x: number, y: number, w: number, h: number, color: string): void => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x, y, w, h);
-  };
-  // 光晕 + 朝右尾焰
-  px(3, 4, 10, 8, 'rgba(127,231,255,0.22)');
-  px(4, 5, 8, 6, 'rgba(255,141,40,0.32)');
-  px(1, 7, 3, 2, '#ff6e35');
-  px(2, 6, 3, 4, 'rgba(255,219,100,0.65)');
-  px(4, 5, 3, 6, 'rgba(255,110,53,0.75)');
-  // 核心（中心约在 8,8）
-  px(6, 5, 6, 6, '#ff9a4a');
-  px(7, 6, 4, 4, '#ffd27a');
-  px(8, 7, 2, 2, '#fff6d8');
-  px(10, 7, 1, 2, '#ffdb64');
-  px(5, 6, 1, 4, '#ffb066');
-  return canvas;
-}
-
-async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
+async function loadEnvAssets(
+  base: string,
+  images: ReturnType<typeof createImageBatch>,
+): Promise<EnvAssets | null> {
   let manifest: EnvRuntimeManifest;
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
+    const abort = () => controller.abort();
+    images.signal.addEventListener('abort', abort, { once: true });
+    const timer = setTimeout(abort, 10000);
     try {
       const res = await fetch(`${base}ai/env/env.json`, { signal: controller.signal });
       if (!res.ok) return null;
       manifest = (await res.json()) as EnvRuntimeManifest;
     } finally {
       clearTimeout(timer);
+      images.signal.removeEventListener('abort', abort);
     }
   } catch {
     return null;
   }
-  const cache = new Map<string, Promise<HTMLImageElement>>();
-  const load = (file: string): Promise<HTMLImageElement> => {
-    let p = cache.get(file);
-    if (!p) {
-      p = loadImage(`${base}ai/env/${file}`);
-      cache.set(file, p);
-    }
-    return p;
-  };
+  const load = (file: string) => images.loadImage(`${base}ai/env/${file}`);
+  const { loadOptional } = images;
   const spr = async (ref: EnvFileRef | null | undefined): Promise<EnvSprite | null> => {
     if (!ref || typeof ref.file !== 'string') return null;
     try {
@@ -276,7 +212,35 @@ async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
   return { title, buildings, houses, stalls, props, lamp, portal, hdScale: manifest.hdScale ?? 3 };
 }
 
+export function createAssetLibrary(idleBudget = 0) {
+  const cache = createImageCache(readImage, idleBudget);
+  function acquire() {
+    const images = createImageBatch(cache);
+    const ready = loadBundle(images)
+      .then((assets) => {
+        if (images.signal.aborted) throw new DOMException('Assets released', 'AbortError');
+        return assets;
+      })
+      .catch((err) => {
+        images.release();
+        throw err;
+      });
+    return Object.freeze({ ready, release: images.release });
+  }
+  return Object.freeze({ acquire });
+}
+
 export async function loadAssets(): Promise<Assets> {
+  const bundle = createAssetLibrary().acquire();
+  try {
+    return await bundle.ready;
+  } finally {
+    bundle.release();
+  }
+}
+
+async function loadBundle(images: ReturnType<typeof createImageBatch>): Promise<Assets> {
+  const { loadImage, loadFirst, loadOptional } = images;
   const base = `${import.meta.env.BASE_URL}assets/`;
   const [
     panel,
@@ -308,7 +272,7 @@ export async function loadAssets(): Promise<Assets> {
     // AI 地形 tileset（豆包图块 48×48 HD 拼装）优先；缺失时回退程序化 tileset
     loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
-    loadEnvAssets(base),
+    loadEnvAssets(base, images),
     loadOptional(`${base}web/cast.webp`),
     loadOptional(`${base}web/keyart.webp`),
     loadOptional(`${base}web/phone.webp`),
