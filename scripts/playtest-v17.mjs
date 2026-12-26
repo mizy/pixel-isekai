@@ -14,6 +14,14 @@ export async function checkGrowth(page, check, shot) {
       test(name, snapshot() === before);
     };
     g.debugNewGame(2, true);
+    g.items.potion = 1;
+    g.debugSetPlayerHp(47);
+    test('potion stock agrees between world HUD and touch controls', g.buildHud().potions === 1 && g.touchHudState().potions === 1);
+    g.drinkPotion();
+    test('clamped potion restores actual health and both HUD stocks become zero', g.player.hp === 60
+      && g.items.potion === 0 && g.buildHud().potions === 0 && g.touchHudState().potions === 0
+      && g.toasts.some(t => t.text === '饮下回复药水：生命 +13 · 剩余 0 瓶'));
+    g.debugNewGame(2, true);
     g.debugSetStage(1);
     test('ferry map target is hidden before commission', !g.buildHud().markers.some(m => m.color === '#ff9acb'));
     g.items.coin = 20;

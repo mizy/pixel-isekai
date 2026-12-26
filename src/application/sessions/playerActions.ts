@@ -48,10 +48,11 @@ export function createPlayerActions(
       return;
     }
     if (!session.inventory.spend({ potion: 1 })) return;
-    const amount = Math.min(40, p.maxHp - p.hp);
-    session.vitals.heal(amount);
-    session.addFloater(p.x, p.y - 34, `+${amount}`, COLOR.green);
-    session.addToast(`饮下回复药水 · 生命 +${amount}`, COLOR.green);
+    const before = Math.ceil(p.hp);
+    session.vitals.heal(40);
+    const restored = Math.ceil(p.hp) - before;
+    session.addFloater(p.x, p.y - 34, `+${restored}`, COLOR.green);
+    session.addToast(`饮下回复药水：生命 +${restored} · 剩余 ${session.items.potion} 瓶`, COLOR.green);
     session.burst(p.x, p.y - 14, '#ff9aa6', 8);
     session.audio.play('potion');
   }

@@ -387,6 +387,7 @@ test('dungeon overlay pass skips procedural monsters while the Canvas fallback d
   const staticCanvas = { vault: true };
   let heroDrawn = 0;
   const session = {
+    items: Object.freeze({ potion: 1, coin: 0, gel: 0, ear: 0, herb: 0 }),
     dungeon: {
       data: { width: 320, height: 320, staticCanvas, lamps: [], roomAt: () => 'room' },
       monsters,

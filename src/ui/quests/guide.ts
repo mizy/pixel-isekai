@@ -53,9 +53,10 @@ export function drawQuestGuide(
   // 安全区：避开左上状态/地盘面板、右侧小地图/任务栏、底部交互提示与按键条
   const x0 = 18;
   const x1 = rightEdge - 12; // leave room for the rotated arrow tip
-  const y0 = portrait ? height * 0.22 : 114;
-  const y1 = height - (portrait ? 130 : 84);
   const ex = Math.max(x0, Math.min(x1, g.sx));
+  // 左侧血蓝药水与地盘面板到底 110，箭头旋转后仍需完整可见。
+  const y0 = portrait ? height * 0.22 : ex < 184 ? 124 : 114;
+  const y1 = height - (portrait ? 130 : 84);
   const ey = Math.max(y0, Math.min(y1, g.sy));
   const exr = Math.round(ex);
   const eyr = Math.round(ey);

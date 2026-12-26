@@ -231,6 +231,7 @@ test('任务缺目标、近中心隐藏、横竖屏安全区和距离文本', ()
   const next = canvas();
   ui.drawQuestGuide(next.ctx, { ...guide, label: '杂货商·莉莉', sx: -120, angle: Math.PI }, 0);
   assert.deepEqual(next.labels(), ['杂货商·莉莉 · 8 格']);
+  assert.deepEqual(next.translations, [[18, 124]]);
   assert.ok(!next.labels().some(label => label.includes('格伦')));
   const screen = canvas();
   ui.drawQuestGuide(screen.ctx, { ...guide, label: '学徒·露娜', sx: 338, sy: 150, onScreen: true }, 0);

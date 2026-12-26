@@ -34,6 +34,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   regionName: string;
   portraitIndex?: number;
   herb: number;
+  potions: number;
   ink: number;
   minimap: HudData['minimap'];
   tidesDefended: number;
@@ -108,6 +109,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     questLines: q.lines,
     questProgress: q.progress,
     herbs: facts.herb,
+    potions: facts.potions,
     prompt,
     minimap: facts.minimap,
     playerX: p.x,

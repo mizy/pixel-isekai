@@ -61,3 +61,6 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 ## 基础系统 v1.15.0
 
 inventoryIntents 读取分类焦点和可见物品的 action，返回 potion、read、outfit、inspect、attribute、upgrade、cancel 或 toggleWeapon 等意图。playerInventory 只读取经验、属性、装备及 pending 预览快照。点击独占本帧，无资源写入。
+
+键鼠主世界和地牢血蓝经验条共用药水余量展示，应用提供库存只读数量，0 瓶变灰；触屏保留药水按钮实时数量，不重复绘制。
+
