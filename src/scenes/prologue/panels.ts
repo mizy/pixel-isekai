@@ -18,15 +18,11 @@ export interface HotspotView {
   readonly inset?: 'phone' | 'canvas';
 }
 
-export interface LineView {
+export interface DialogueView {
   readonly speaker: string;
   readonly text: string;
-}
-
-export interface DialogueView {
-  readonly lines: readonly LineView[];
-  readonly index: number;
-  readonly charT: number;
+  readonly visibleText: string;
+  readonly complete: boolean;
 }
 
 export interface RectView {
@@ -119,7 +115,7 @@ export function drawProloguePresentation(
   drawPanel(ctx, a.panel, view.skipRect.x, view.skipRect.y, view.skipRect.w, view.skipRect.h, 0.94);
   drawText(
     ctx,
-    touch ? '跳过序章 ▶' : '跳过序章 (S)',
+    touch ? '跳过看摘要 ▶' : '跳过看摘要 (S)',
     view.skipRect.x + view.skipRect.w / 2,
     view.skipRect.y + 5,
     10,
@@ -143,8 +139,8 @@ export function drawProloguePresentation(
     drawText(
       ctx,
       touch
-        ? '点击物件 · A/D 切换 · 交互键确认 · 右上角「跳过序章」'
-        : 'A / D 或 ←/→ 选择 · E / 空格 / 点击 交互 · S 跳过序章',
+        ? '点击物件 · A/D 切换 · 交互键确认 · 右上角「跳过看摘要」'
+        : 'A / D 或 ←/→ 选择 · E / 空格 / 点击 交互 · S 跳过看摘要',
       8,
       253,
       10,
@@ -155,7 +151,7 @@ export function drawProloguePresentation(
   }
   // 对话 + 可选特写（手机消息 / 屏幕里的画）
   if (view.dlg) {
-    const cur = view.dlg.lines[view.dlg.index]!;
+    const cur = view.dlg;
     const hp = view.hotspots.find(
       (h) => (cur.speaker === '手机' && h.id === 'phone') || (cur.speaker === '画布' && h.id === 'canvas'),
     );
@@ -179,7 +175,7 @@ export function drawProloguePresentation(
     const pulse = 0.6 + 0.4 * Math.sin(view.time * 4);
     drawText(
       ctx,
-      touch ? '点击屏幕开始 · 右上角可跳过序章' : '任意键开始 · S 可跳过序章',
+      touch ? '点击屏幕开始 · 右上角跳过看摘要' : 'E / 空格 / Enter / 点击 开始 · S 跳过看摘要',
       W / 2,
       172,
       10,
@@ -335,7 +331,7 @@ function drawRecap(
   ctx.fillRect(x + 24, y + h - 16, (w - 48) * p, 3);
   drawText(
     ctx,
-    touch ? '点击继续' : '任意键 / 点击继续',
+    view.recapT <= 0.45 ? '请先阅读摘要' : touch ? '点击继续 · 也会自动继续' : 'E / 空格 / Enter / 点击继续 · 自动继续',
     W / 2,
     y + h - 34,
     10,
@@ -352,15 +348,14 @@ function drawDialogue(
   touch: boolean,
   view: ProloguePresentationView,
 ): void {
-  const d = view.dlg!;
-  const line = d.lines[d.index]!;
+  const line = view.dlg!;
   const x = 12;
   const y = 174;
   const w = 456;
   const h = 90;
   drawPanel(ctx, a.panel, x, y, w, h);
   drawText(ctx, line.speaker, x + 16, y + 8, 12, COLOR.gold, 'left', 700);
-  const visible = line.text.slice(0, Math.floor(d.charT * 36));
+  const visible = line.visibleText;
   const lines = wrapText(ctx, line.text, w - 32, 12, 600);
   let ly = y + 26;
   let remaining = visible.length;
@@ -370,13 +365,13 @@ function drawDialogue(
     drawText(ctx, show, x + 16, ly, 12, COLOR.text, 'left', 600);
     ly += 15;
   }
-  const done = visible.length >= line.text.length;
+  const done = line.complete;
   if (done && Math.floor(view.time * 3) % 2 === 0) {
     drawText(ctx, '▼', x + w - 18, y + h - 20, 12, COLOR.gold, 'center', 700);
   }
   drawText(
     ctx,
-    touch ? '点击屏幕 / 交互键 继续' : 'E / 空格 / 点击 继续',
+    touch ? (done ? '点击 / 交互键 继续' : '点击 / 交互键 补全本句') : (done ? 'E / 空格 / Enter / 点击 继续' : 'E / 空格 / Enter / 点击 补全本句'),
     x + w - 12,
     y + 9,
     10,

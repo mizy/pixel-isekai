@@ -27,6 +27,7 @@ createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildW
 应用从 `src/scenes/index.ts` 导入以下接口。它持有会话、选择位置和确认框，每步只消费一次点击。场景函数使用当步参数，不保存回调或注册命中监听。
 
 - `title/` 的 `titleMenu(selection, timestamps, summary)` 只为最新槽位查询摘要。同一时间优先首槽。应用先取 `titleKeys(pressed)`，再把按键和点击交给 `titleNavigation`。`slotNavigation` 返回按输入顺序执行的操作，确认框打开时只处理切换和确认或取消。`slotAction` 根据模式和占用情况决定读取、新建、提示或请求确认。读写、导入导出、音效和切换仍由应用执行。
+- `prologue/` 的 `PrologueScene.dialogueReadout` 是由序章独占的只读冻结快照，提供说话人、完整文本、当前可见文本、是否可翻页。画布渲染和竖屏应用读取同一快照，不自行推进字符时间或重复持有场景状态；首次输入补全、再次翻页，回放防误触与自动继续由场景处理。验收见 [序章状态测试](../../../tests/integration/prologue-readout.test.mjs) 和 [真实入口试玩](../../../tests/e2e/prologue-onboarding.mjs)。
 - `dungeon/` 的 `sceneCamera(query)` 对主世界和地牢共用同一限位与像素对齐规则。应用写回视口并设置变换。`drawDungeonLevel(ctx, view, drawHero)` 只绘制当前帧，按背景、灯光、预警、屏障、深度排序实体的顺序执行。叠加层跳过静态画布查询和角色精灵，保留血条。应用随后绘制斩击、锁定、掉落、投射物、粒子和飘字，再用 `dungeonHud(facts)` 生成 UI 视图。暂停时不查询出口。
 - `ending/` 只适配方向键、确认、取消和按钮命中。应用调用 `decideEnding(selection, { ...endingKeys(pressed), clicked: endingButton(click) })`，由 story 处理同帧优先级。应用执行后日谈或保存后返回标题。
 
