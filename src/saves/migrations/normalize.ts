@@ -215,7 +215,9 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.seenRegions = Array.isArray(raw.seenRegions)
     ? raw.seenRegions.filter((r): r is string => typeof r === 'string').slice(0, 32)
     : [];
-  d.pages = Array.isArray(raw.pages) ? [...new Set(raw.pages.filter((v):v is string=>
+  const timers=rec(raw.pageCooldowns);
+  d.pageCooldowns={ring:num(timers.ring,0,0,90),undo:num(timers.undo,0,0,15)};
+  d.pages = raw.version>=7 && Array.isArray(raw.pages) ? [...new Set(raw.pages.filter((v):v is string=>
     typeof v==='string' && /^[a-z0-9_]{1,48}$/.test(v)))].slice(0,256) : [];
   return d;
 }

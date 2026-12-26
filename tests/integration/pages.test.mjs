@@ -95,3 +95,20 @@ test('home story requires distinct friends and species and persists',()=>{
   b.restore(normalizeSave({...defaultSave(0),pages:a.save()}).pages);
   assert.ok(b.has('tail'));
 });
+test('rare drops, copied attack and saved timers are bounded and local',()=>{
+  const a=createPages(),b=createPages();
+  assert.equal(a.relics.drop(false,()=>.9),undefined);
+  assert.ok(a.relics.drop(true,()=>1));
+  assert.ok(a.has('ring')&&!b.has('ring'));
+  a.relics.award('brush');
+  a.relics.queue({kind:'slime',dead:false},12,true);
+  assert.equal(a.relics.tick(.4).kb,20);
+  a.relics.queue({kind:'goblin',dead:false},12,true);
+  assert.equal(a.relics.tick(1),undefined);
+  const data=normalizeSave({...defaultSave(0),pageCooldowns:{ring:400,undo:-9},pages:['ring','ring',null,{}]});
+  assert.deepEqual(data.pages,['ring']);
+  assert.deepEqual(data.pageCooldowns,{ring:90,undo:0});
+  b.restore(data.pages,data.pageCooldowns);
+  assert.equal(b.timers().ring,90);
+  assert.equal(a.timers().ring,0);
+});

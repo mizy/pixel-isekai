@@ -17,12 +17,13 @@ export function createPages() {
     history.length=0;
     hurtUntil=0;
   }
-  function restore(values:readonly string[]=[]) {
+  function restore(values:readonly string[]=[],timers?:Readonly<{ring:number;undo:number}>) {
     clear();
-    relics.reset();
+    relics.reset(timers?.ring);
     marks.clear();
     for(const id of values) marks.add(id);
-    clock=cooldown=0;
+    clock=0;
+    cooldown=timers?.undo??0;
   }
   function advance(dt:number,p:Point & {hp:number}) {
     clock+=dt;
@@ -144,6 +145,7 @@ export function createPages() {
     clear();
     return frame;
   }
-  return Object.freeze({home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+  const timers=()=>({ring:relics.ringTime(),undo:Math.max(0,cooldown-clock)});
+  return Object.freeze({timers,home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
     clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
 }

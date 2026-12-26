@@ -1,7 +1,7 @@
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
 import {
-  COLOR,
+  onLake,moonlit,COLOR,
   EXPLORE_GRID,
   H,
   STRONGHOLDS,
@@ -66,6 +66,7 @@ export function createSaveSlots(
       nextTideAbs: session.nextTideAbs,
       flags: { ...session.flags },
       pages: session.pages.save(),
+      pageCooldowns: session.pages.timers(),
       discoveries: JSON.parse(JSON.stringify(session.poiFound)) as Record<string, PoiSave>,
       explored: [...session.exploredRows],
       seenRegions: [...session.seenRegions],
@@ -88,7 +89,7 @@ export function createSaveSlots(
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
-    session.pages.restore(data.pages);
+    session.pages.restore(data.pages,data.pageCooldowns);
     session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({
       level: data.player.level,
@@ -103,7 +104,7 @@ export function createSaveSlots(
     if (!session.motion.face(data.player.dir as Dir)) session.motion.face('down');
     const px = Math.max(24, Math.min(WORLD - 24, data.player.x));
     const py = Math.max(24, Math.min(WORLD - 24, data.player.y));
-    if (!session.world.circleBlocked(px, py, 5)) {
+    if ((moonlit(data.day,data.hours)&&onLake(px,py))||!session.world.circleBlocked(px, py, 5)) {
       session.motion.relocate({ x: px, y: py });
     } else if (px >= 128 * TILE && px < 192 * TILE && py >= 128 * TILE && py < 191 * TILE) {
       const safe = session.openSpawnPos(Math.floor(px / TILE), Math.floor(py / TILE));

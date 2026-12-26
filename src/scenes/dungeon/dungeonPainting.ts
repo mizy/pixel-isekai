@@ -29,6 +29,7 @@ export function createDungeonPainting(
     | 'panelTransform'
     | 'glitchT'
     | 'mode'
+    | 'undoReady'
     | 'dungeonExitPrompt'
     | 'input'
     | 'hintBarT'
@@ -79,6 +80,7 @@ export function createDungeonPainting(
       roomName: d.data.roomAt(session.player.x, session.player.y),
       playing: session.mode === 'play',
       touch: session.input.touchMode,
+      undoReady: session.undoReady,
       dungeonExitPrompt: () => session.dungeonExitPrompt(),
       hintBarT: session.hintBarT,
       skillSlots: session.skillSlots,

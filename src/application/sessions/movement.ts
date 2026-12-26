@@ -161,16 +161,7 @@ export function createMovement(
     }
     if (session.pressed('h')) session.drinkPotion();
 
-    if(session.pages.canUndo() && (session.pressed('e')||session.pressed('space'))){
-      const frame=session.pages.undo(()=>session.inventory.spend({ink:1}));
-      if(frame){
-        session.motion.teleport(frame);
-        session.vitals.heal(Math.max(0,frame.hp-p.hp));
-        session.addToast('撤销 · 伤势与位置已恢复');
-        session.saveNow();
-        return;
-      }
-    }
+    if(undoWound())return;
     // 交互
     if (session.pressed('e') || session.pressed('space')) {
       const target = session.findInteractable();
@@ -227,6 +218,20 @@ export function createMovement(
     }
   }
 
+  function undoWound(){
+    if(session.pages.canUndo() && (session.pressed('e')||session.pressed('space'))){
+      const frame=session.pages.undo(()=>session.inventory.spend({ink:1}));
+      if(frame){
+        session.motion.teleport(frame);
+        session.vitals.heal(Math.max(0,frame.hp-session.player.hp));
+        session.addToast('撤销 · 伤势与位置已恢复');
+        session.saveNow();
+        return true;
+      }
+    }
+    return false;
+  }
+
   function updateDungeonPlay(dt: number): void {
     if (!session.dungeon) {
       session.inDungeon = false;
@@ -255,6 +260,7 @@ export function createMovement(
     }
     if (session.pressed('h')) session.drinkPotion();
 
+    if(undoWound())return;
     if ((session.pressed('e') || session.pressed('space')) && session.dungeonExitPrompt()) {
       session.exitDungeon(true);
       return;

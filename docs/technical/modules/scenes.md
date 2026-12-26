@@ -55,3 +55,5 @@ createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildW
 标题按 `menu.view.items.length` 调用 ui 的 `TITLE_UI.rowY` 定位点击，行间空隙不激活选项。进入存档模式仅绘制 `drawTitleBackdrop` 和存档面板，使用 `SLOTS_UI` 命中按钮。确认框独占输入，取消不写入存档。
 
 Presentation 新增只读 day 和 drawn(id) 用于小屋、画册和遗物绘制。
+
+undoReady 由会话按三秒窗口、学习进度、冷却和剩余墨派生。地牢与大世界复用交互命令，读档和切场景清空历史。

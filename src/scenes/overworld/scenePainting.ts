@@ -1,5 +1,5 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
-import { homeWindow, paintRelics, paintPages } from './pagePainting';
+import { coversHero, homeWindow, paintRelics, paintPages } from './pagePainting';
 import { street } from './town';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
@@ -51,6 +51,7 @@ export function createScenePainting(
     | 'world'
     | 'lowDetail'
     | 'renderHerbMarkers'
+    | 'drawHeroSprite'
     | 'renderDepthEntities'
     | 'renderSlash'
     | 'renderLockOn'
@@ -203,7 +204,8 @@ export function createScenePainting(
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
     session.world.drawMotion(ctx, camX, camY, session.time, session.lowDetail, session.viewW, session.viewH);
     session.renderHerbMarkers(ctx, camX, camY);
-    paintPages(ctx,camX,camY,session.drawn,session.day,session.hours);
+    paintPages(ctx,camX,camY,session.drawn,session.day,session.hours,session.assets,session.time);
+    if(overlay&&coversHero(session.player))session.drawHeroSprite(ctx,camX,camY);
     session.renderDepthEntities(ctx, camX, camY, overlay);
     session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);

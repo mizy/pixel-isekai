@@ -191,7 +191,7 @@ export function createInjuryAndLoot(
       if(past){
         session.motion.respawn(past);
         session.vitals.heal(past.hp);
-        session.addToast('回忆指环 · 回到三秒前');
+        present(()=>session.addToast('回忆指环 · 回到三秒前'));
         return;
       }
     }

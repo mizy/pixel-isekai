@@ -4,10 +4,10 @@ const names = Object.freeze({blade:'残墨之刃 · 延迟斩',cloak:'萤火斗�
 type Relic = keyof typeof names;
 
 export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
-  let pending:{target:Readonly<Monster>;damage:number;left:number;name:string}|undefined;
+  let pending:{target:Readonly<Monster>;damage:number;left:number;name:string;stun:number;kb:number}|undefined;
   let blade=0,brush=0,staff=0,ring=0;
   function clear(){pending=undefined;}
-  function reset(){clear();blade=brush=staff=ring=0;}
+  function reset(seconds=0){clear();blade=brush=staff=0;ring=seconds;}
   function award(id:Relic){
     if(has(id))return;
     record(id);
@@ -37,8 +37,9 @@ export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
       if(!has('blade')||blade>0)return;
       blade=1.6;
     }
-    pending={target,damage:Math.max(1,Math.round(damage*(copy?0.75:0.36))),
-      left:0.38,name:copy?'临摹 · '+target.name:'残墨斩'};
+    const bounce=copy&&target.kind==='slime';
+    pending={target,stun:copy&&!bounce?0.45:0,kb:bounce?20:4,damage:Math.max(1,Math.round(damage*(copy?0.75:0.36))),
+      left:0.38,name:copy?(bounce?'临摹 · 弹跳击退':'临摹 · 震击眩晕'):'残墨斩'};
   }
   function rescue(){
     if(!has('ring')||ring>0)return false;
@@ -50,7 +51,7 @@ export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
     staff=5;
     return true;
   }
-  return Object.freeze({award,drop,tick,clear,reset,queue,rescue,split,
+  return Object.freeze({ringTime:()=>Math.max(0,ring),award,drop,tick,clear,reset,queue,rescue,split,
     setBonus:()=>has('blade')&&has('brush')?2:0,
     list:()=>Object.entries(names).filter(([id])=>has(id)).map(([,name])=>name)});
 }

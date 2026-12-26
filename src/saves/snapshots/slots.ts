@@ -111,6 +111,7 @@ export interface SaveData {
   nextTideAbs: number;
   flags: SaveFlags;
   /** v1.4：沿路发现点状态（id → found / opened / usedAbs） */
+  pageCooldowns?: Readonly<{ring:number;undo:number}>;
   pages?: readonly string[];
   discoveries: Record<string, PoiSave>;
   /** v1.4：探索雾格（24 行 × 24 位，每格 16 格 / 128m） */

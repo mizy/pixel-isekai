@@ -42,8 +42,8 @@ export function createAttackResolution(
       const hit=session.pages?.relics.tick(dt);
       if(hit && session.activeMonsters().includes(hit.target)){
         const m=hit.target;
-        if(session.damageMonster(m,hit.damage,'skill',{color:'#b39aff'})!==null)
-          session.addFloater(m.x,m.y-46,hit.name,'#b39aff');
+        if(session.damageMonster(m,hit.damage,'skill',{color:'#b39aff',stun:hit.stun,kb:hit.kb})!==null)
+          present(()=>session.addFloater(m.x,m.y-46,hit.name,'#b39aff'));
       }
       advanceBatch(dt);
     } finally {
