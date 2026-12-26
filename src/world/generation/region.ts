@@ -15,8 +15,8 @@ function buildWorld(
   tileset: HTMLImageElement,
   env: EnvAssets | null = null,
   art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  town: TownLayout = 'full',
 ): World {
-  const town = art?.lanes ? (art.guild ? 'full' : 'streets') : 'base';
   return terrain(districts(townScenery(worldLayout(town, prepared), tileset, env, art)));
 }
 
@@ -24,8 +24,9 @@ export function createWorld(
   tileset: HTMLImageElement,
   env: EnvAssets | null = null,
   art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  town: TownLayout = 'full',
 ): World {
-  return buildWorld(undefined, tileset, env, art);
+  return buildWorld(undefined, tileset, env, art, town);
 }
 
 /** Begin terrain generation alongside asset loading. Asset readiness is the deadline. */

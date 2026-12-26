@@ -14,7 +14,7 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world', 'saveImport',
+  ['jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
@@ -22,7 +22,7 @@ export const newAdventurePort = sessionPort(
     'strongholds', 'freshStrongholds', 'nightTide', 'story', 'endingSel', 'resetScene',
     'audio', 'openSpawnPos', 'createMonster', 'createGuard', 'cam'],
   ['arcFx', 'floaters', 'npcs', 'inDungeon', 'dungeon', 'forgeMsg', 'alternateWeapon',
-    'saveFailed', 'playTime', 'pickups', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
+    'saveFailed', 'playTime', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
     'shopMsg', 'bannerT', 'bannerTitle', 'bannerSub', 'hintBarT', 'glitchT', 'deathT',
     'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT', 'nextTideAbs',
     'anchorId', 'anchorMsg', 'anchorTeleport', 'poiFound', 'exploredRows', 'seenRegions',
@@ -52,7 +52,7 @@ export function createNewAdventure(
     session.arcFx = [];
     session.worldClock.set(1,20);
     session.playTime = 0;
-    session.pickups = [];
+    session.drops.clear();
     session.flight.clear();
     session.particles.clear();
     session.floaters = [];

@@ -213,6 +213,8 @@ src/
 | `public/assets/`、`src/assets/`、`src/data/` | 可发布文件、运行时加载与缓存、只读玩法和表现定义三者分开 |
 | `tests/` | unit、integration、architecture、visual、performance、e2e 分别验证规则、协作、边界、画面、性能和主流程 |
 
+目录树中的 sessions 负责换局和命中订阅。economy/account.ts 持有余额，loot/pickups.ts 持有领取记录，characters/behavior/scheduling 管理激活频率，scenes/overworld/details.ts 为同一 WebGPU 场景提供局部纹理。以上均沿用各域 index.ts 入口，目录和允许依赖保持不变。
+
 文中的 Game 指 `application` 组装的一局游戏。Arena、Pool、任务和渲染通道均由目录树中对应的模块承担。图中省略 `src/` 前缀。
 
 ## 最终目标架构
@@ -237,6 +239,10 @@ flowchart TB
     Tick --> World["world、characters、quests、combat"]
     World --> State["只读状态与场景查询"]
     World --> Events["场景事件"]
+    Tick --> Drops["loot · 实例领取"]
+    Drops -->|应用注入入账命令| Account["economy · 余额"]
+    Account --> Stock["inventory · 物品"]
+    Tick --> Activity["characters · 按距离和事件调度"]
   end
   Data["data 只读定义"] --> World
   Memory["memory · CPU 与 GPU Arena"] -->|池与切片| World
@@ -251,6 +257,7 @@ flowchart TB
   Ready --> World
   World --> Tiles["world/streaming · 可见块优先，空闲时预取前缘"]
   Tiles --> FrameBuilder["scenes/overworld · 每局场景转换"]
+  Details["scenes/overworld · 局部纹理与预警"] --> FrameBuilder
   FrameBuilder --> ExtractFrame["graphics/extraction · 同步提交"]
   World --> Forecast["combat/projectiles · 校验范围与接触时间"]
   Forecast -->|ProjectileCompute| Batch["设备适配器或注入实现"]

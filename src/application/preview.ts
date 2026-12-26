@@ -1,7 +1,7 @@
 import { sampleActorRig, drawSkin, type FramePose } from '../animation';
 import { createQuestFixture } from '../quests';
 import { createStoryFixture } from '../story';
-import { createInventoryFixture } from '../inventory';
+import { createAccountFixture } from '../economy';
 import type { Assets } from '../assets';
 import type { Game } from './sessions/game';
 import type { createSession } from './sessions/session';
@@ -17,7 +17,7 @@ export function isPreviewHost(host: string) {
 export function localPreview() {
   const local = import.meta.env.DEV || isPreviewHost(location.hostname);
   return local
-    ? { ...createInventoryFixture(), ...createQuestFixture(), ...createStoryFixture() }
+    ? { ...createAccountFixture(), ...createQuestFixture(), ...createStoryFixture() }
     : undefined;
 }
 

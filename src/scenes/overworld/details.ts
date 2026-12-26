@@ -1,0 +1,235 @@
+import { drawPickup } from '../../assets';
+import { PLACES, POIS, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
+import { paintProjectiles } from '../../effects';
+import type { WorldSprite, SceneTextureRef } from '../../graphics';
+import { drawPoiSprite } from '../../world';
+import { drawWarning } from '../dungeon/level';
+import type { Presentation } from './presentation';
+import type { SceneSnapshot } from './snapshot';
+
+type Paint = (ctx: CanvasRenderingContext2D, left: number, top: number) => void;
+
+// A bake is an immutable, local texture. Only the GPU places it in the world.
+// Never repaint a canvas referenced by a previously submitted frame.
+function bake(width: number, height: number, paint: Paint, left = 0, top = 0): SceneTextureRef {
+  const source = document.createElement('canvas');
+  source.width = width;
+  source.height = height;
+  const ctx = source.getContext('2d')!;
+  ctx.imageSmoothingEnabled = false;
+  paint(ctx, left, top);
+  return Object.freeze({ source });
+}
+
+export function createWorldDetails(view: Pick<Presentation,
+  'world' | 'lowDetail' | 'dungeon' | 'player' | 'flags' | 'poiFound' | 'interactables' |
+  'monsters' | 'pickups' | 'arcFx' | 'reviveFxT' | 'suppressImpacts' | 'hours' | 'nightFactor' |
+  'renderSlash' | 'renderRespawnFx' | 'renderReviveFx' | 'renderStrongholdAnchors' | 'renderFinaleOmen'
+>) {
+  const motion = new Map<string, WorldSprite>();
+  const icons = new Map<string, SceneTextureRef>();
+  const trails = new Map<string, SceneTextureRef>();
+  let phase = '';
+  let previousTime = -1;
+  let previousArea = '';
+
+  function frame(snapshot: SceneSnapshot, generation: number, lit: boolean): readonly WorldSprite[] {
+    const { camera, viewport, time, sceneId } = snapshot;
+    const sprites: WorldSprite[] = [];
+    const right = camera.x + viewport.width, bottom = camera.y + viewport.height;
+    const visible = (x: number, y: number, r: number) =>
+      x >= camera.x - r && x <= right + r && y >= camera.y - r && y <= bottom + r;
+    function local(id: string, x: number, y: number, size: number, sortY: number, paint: Paint) {
+      if (!visible(x, y, size / 2)) return;
+      const texture = bake(size, size, paint, x - size / 2, y - size / 2);
+      sprites.push({ id, texture, x, y, sortY, width: size, height: size, anchorY: 0.5 });
+    }
+
+    const key = generation + ':' + sceneId + ':' + view.lowDetail + ':' + Math.floor(time * (view.lowDetail ? 3 : 8));
+    if (key !== phase) {
+      motion.clear();
+      phase = key;
+    }
+    if (sceneId !== previousArea || Math.floor(previousTime * 16) !== Math.floor(time * 16)) {
+      trails.clear();
+      previousArea = sceneId;
+      previousTime = time;
+    }
+    const p = view.player;
+    const cover = (id: string, texture: SceneTextureRef, alpha: number) =>
+      sprites.push({ id, x: camera.x, y: camera.y, width: viewport.width, height: viewport.height,
+        texture, alpha, anchorX: 0, anchorY: 0, sortY: 10000 });
+    if (sceneId === 'world') {
+      const shade = lit ? 0 : view.nightFactor();
+      if (shade > 0) {
+        let night = icons.get('night');
+        if (!night) {
+          night = bake(1, 1, ctx => { ctx.fillStyle = '#0c1341'; ctx.fillRect(0, 0, 1, 1); });
+          icons.set('night', night);
+        }
+        cover('night', night, shade * 0.42);
+      }
+      for (const [id, alpha] of [
+        ['dawn', 1 - Math.abs(view.hours - 6.5) / 2.5],
+        ['dusk', 1 - Math.abs(view.hours - 18.5) / 3],
+      ] as const) {
+        if (alpha <= 0) continue;
+        let tint = icons.get(id);
+        if (!tint) {
+          tint = bake(48, 27, ctx => {
+            const gradient = ctx.createLinearGradient(0, 0, 48, 27);
+            gradient.addColorStop(0, id === 'dawn' ? '#ffc67030' : '#ffc6700f');
+            gradient.addColorStop(1, id === 'dawn' ? '#ff70490f' : '#ff704938');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 48, 27);
+          });
+          icons.set(id, tint);
+        }
+        cover(id, tint, alpha);
+      }
+      const size = 256;
+      for (let y = Math.floor(camera.y / size) * size; y < bottom; y += size) {
+        for (let x = Math.floor(camera.x / size) * size; x < right; x += size) {
+          const id = 'wind:' + x + ':' + y;
+          let patch = motion.get(id);
+          if (!patch) {
+            const texture = bake(size, size, ctx => {
+              view.world.drawMotion(ctx, x, y, time, view.lowDetail, size, size);
+            });
+            patch = Object.freeze({ id, x, y, sortY: -1, width: size, height: size, texture, anchorX: 0, anchorY: 0 });
+            if (motion.size >= 12) motion.delete(motion.keys().next().value!);
+            motion.set(id, patch);
+          }
+          sprites.push(patch);
+        }
+      }
+      for (const def of POIS) {
+        const x = (def.tx + 0.5) * TILE, y = (def.tz + 0.5) * TILE;
+        if (!visible(x, y, 48)) continue;
+        const opened = !!view.poiFound[def.id]?.opened;
+        const id = 'poi:' + def.id;
+        const key = id + ':' + opened;
+        let texture = trails.get(key);
+        if (!texture) {
+          texture = bake(80, 80, ctx => drawPoiSprite(ctx, def.kind, 40, 48, opened, time));
+          trails.set(key, texture);
+        }
+        sprites.push({ id, x, y, sortY: y, width: 80, height: 80, texture, anchorY: 0.5 });
+      }
+      for (const def of STRONGHOLDS) {
+        const { x, y } = strongholdAnchorPos(def);
+        local('anchor:' + def.id, x, y, 192, y, view.renderStrongholdAnchors);
+      }
+      for (const it of view.interactables) {
+        if (it.kind !== 'herb' || !it.herbActive || !visible(it.x, it.y, 16)) continue;
+        let texture = icons.get('herb-marker');
+        if (!texture) {
+          texture = bake(12, 12, ctx => {
+            ctx.fillStyle = '#b4ffdc';
+            ctx.fillRect(5, 2, 2, 2);
+            ctx.fillRect(2, 6, 2, 2);
+            ctx.fillStyle = '#7fe7ff';
+            ctx.fillRect(9, 5, 2, 2);
+          });
+          icons.set('herb-marker', texture);
+        }
+        sprites.push({ id: 'herb:' + it.x + ':' + it.y, texture, x: it.x, y: it.y, width: 12, height: 12,
+          alpha: 0.6 + 0.4 * Math.sin(time * 3 + it.x) });
+      }
+      for (const m of view.monsters) {
+        if (!m.dead || !(m.respawnT > 0 && m.respawnT <= 1.15)) continue;
+        local('respawn:' + m.homeX + ':' + m.homeY, m.homeX, m.homeY - 14, 40, m.homeY, view.renderRespawnFx);
+      }
+      if (view.flags.firstPageFinalized) {
+        const x = PLACES.fountain.tx * TILE + 8, y = PLACES.fountain.tz * TILE + 8;
+        local('omen', x, y - 12, 128, y, view.renderFinaleOmen);
+      }
+      if (view.reviveFxT > 0) local('revive', p.x, p.y - 22, 56, p.y + 1, view.renderReviveFx);
+    }
+    if (sceneId === 'dungeon') {
+      let shade = icons.get('dungeon');
+      if (!shade) {
+        shade = bake(128, 128, ctx => {
+          const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 14);
+          g.addColorStop(0, 'rgba(4,6,18,0.05)');
+          g.addColorStop(1, 'rgba(4,6,18,0.38)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 128, 128);
+        });
+        icons.set('dungeon', shade);
+      }
+      sprites.push({ id: 'shade', x: p.x, y: p.y - 12, anchorY: 0.5, sortY: 9999,
+        width: 1024, height: 1024, texture: shade });
+      for (const lamp of view.dungeon?.data.lamps ?? []) {
+        if (!visible(lamp.x, lamp.y, lamp.r)) continue;
+        const key = 'glow:' + lamp.color.join(',');
+        let glow = icons.get(key);
+        if (!glow) {
+          glow = bake(64, 64, ctx => {
+            const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 32);
+            g.addColorStop(0, 'rgb(' + lamp.color.join(',') + ')');
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 64, 64);
+          });
+          icons.set(key, glow);
+        }
+        sprites.push({ id: 'lamp:' + lamp.x + ':' + lamp.y, x: lamp.x, y: lamp.y, texture: glow,
+          width: lamp.r * 2, height: lamp.r * 2, sortY: 10000, anchorY: 0.5, additive: true,
+          alpha: 0.34 * lamp.intensity * (0.86 + 0.14 * Math.sin(time * 9 + lamp.x * 0.13)) });
+      }
+    }
+    const boss = sceneId === 'dungeon' ? view.dungeon?.boss : null;
+    if (boss && (boss.bossTelegraph ?? 0) > 0) {
+      const extent = Math.ceil(Math.max(60, Math.hypot(boss.bossChargeX ?? 0, boss.bossChargeY ?? 0) * 0.42 + 12));
+      local('warning', boss.x, boss.y, extent * 2, -0.5, (ctx, camX, camY) =>
+        drawWarning(ctx, { boss, player: { x: p.x, y: p.y, barrierT: 0 }, time, camX, camY }));
+    }
+    if (p.barrierT > 0 || p.starlightT > 0 && p.starlightCharges > 0) {
+      local('shield', p.x, p.y - 20, 64, p.y + 1, (ctx, camX, camY) => {
+        drawWarning(ctx, { boss: null, player: p, time, camX, camY });
+        if (p.starlightT > 0 && p.starlightCharges > 0) {
+          ctx.strokeStyle = '#9be6ff';
+          ctx.globalAlpha = 0.55 + 0.35 * Math.sin(time * 8);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(32, 32, 19, 23, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+    }
+    let i = 0;
+    for (const pk of view.pickups) {
+      if (!visible(pk.x, pk.y, 16) || pk.life < 5 && Math.floor(pk.life * 6) % 2 === 0) continue;
+      let texture = icons.get(pk.kind);
+      if (!texture) {
+        texture = bake(24, 24, ctx => drawPickup(ctx, pk.kind, 12, 12));
+        icons.set(pk.kind, texture);
+      }
+      sprites.push({ id: 'drop:' + i++, texture, x: pk.x, y: pk.y + Math.round(Math.sin(pk.bob) * 2),
+        width: 24, height: 24, anchorY: 0.5, sortY: pk.y });
+    }
+    if (!view.suppressImpacts) for (const arc of view.arcFx) {
+      const size = 2 * Math.ceil(arc.radius + 24);
+      local('arc:' + i++, arc.x, arc.y, size, arc.y + 16,
+        (ctx, left, top) => view.renderSlash(ctx, left, top, arc));
+    }
+    for (const shot of snapshot.projectiles) {
+      if (!visible(shot.x, shot.y, 48)) continue;
+      const orb = shot.type === 'orb';
+      const kind = orb ? 'orb' : 'fireball';
+      const key = kind + ':' + shot.enemy;
+      let texture = trails.get(key);
+      if (!texture) {
+        texture = bake(96, 96, ctx => paintProjectiles(ctx, [{
+          x: 48, y: 48, vx: 1, vy: 0, kind, owner: orb || shot.enemy ? 'enemy' : 'player',
+        }], time, 0, 0, true, true));
+        trails.set(key, texture);
+      }
+      sprites.push({ id: 'tail:' + shot.id, texture, x: shot.x, y: shot.y,
+        width: 96, height: 96, anchorY: 0.5, sortY: shot.y - 0.1, rotation: shot.rotation });
+    }
+    return sprites;
+  }
+  return frame;
+}

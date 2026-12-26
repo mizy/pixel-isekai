@@ -82,3 +82,7 @@
 `const cancel = residents.playMotion(npc, 'beacon', 2)` 请求两秒动作。省略时长则由调用方取消或替换。无效视图、标识或时长返回 undefined。成功返回一次调用专属的取消函数。重复取消、换局、销毁或动作已被替换时返回 false。成功的 `advance` 按 dt 推进私有 clipSeconds 列，`npc.customClip` 返回只读快照。动作不控制移动、不写入存档，也不依赖纹理。见[居民生命周期验证](../../../tests/integration/owned-residents.test.mjs)。
 
 `residents.advanceMotions(dt)` 专供主世界对话推进手势，既不选路也不移动居民。普通游玩只调用 `advance`，避免重复计时。`residents.clearMotions()` 在切场时取消手势，保留位置与行为。每个动作句柄仅可取消自己的那一次播放，销毁后两个命令均返回 false。
+
+## 活动频率与登记
+
+每局调用 createActivitySchedule()，按角色引用记录模拟时间。近处、警戒范围及紧急状态每步更新，超过近距至 960 世界单位每六步合计更新，远处休眠，返回近处不补移。死亡复活、夜潮和战斗状态保持必要更新。调度结果为 dt 或 null，与镜头和画质无关。怪物数值列仅由登记表写入，actions(m) 返回连续登记期内的命令，释放或重新登记后旧命令失效。

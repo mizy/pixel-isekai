@@ -1,9 +1,10 @@
+const { createAccount } = await load('economy');
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { load } from './load.mjs';
 
 const data = await load('data');
-const { ITEM_LIMITS, validInventory, createInventory } = await load('inventory');
+const { ITEM_LIMITS, validInventory } = await load('inventory');
 const { spawnMonster, TIDE_WAVE_HP } = await load('characters');
 const { RECIPES, planCraft } = await load('crafting');
 const { quoteAction, SELL_PRICES, POTION_PRICE } = await load('economy');
@@ -60,7 +61,7 @@ test('存档保留八个库存字段及上限，越界时 restore 不污染原�
   assert.equal(result.ok, true);
   assert.deepEqual(result.data.items, items);
   assert.deepEqual(result.data.quest, quest);
-  const stock = createInventory();
+  const stock = createAccount();
   stock.restore(result.data.items);
   for (const key of Object.keys(items)) {
     const over = { ...items, [key]: items[key] + 1 };

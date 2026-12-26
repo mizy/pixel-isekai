@@ -178,6 +178,7 @@ export type ProjectileOwner = 'player' | 'enemy';
 export type ProjectileKind = 'fireball' | 'orb';
 
 export interface Projectile {
+  readonly element?: 'fire' | 'ice';
   x: number;
   y: number;
   vx: number;

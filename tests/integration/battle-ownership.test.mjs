@@ -56,8 +56,11 @@ test('monster roster keeps two games isolated even on the same slot index', () =
   const b = monsterRoster(1);
   const first = a.roster.attach(monster({ x: 1, hp: 30 }));
   const second = b.roster.attach(monster({ x: 2, hp: 60 }));
-  first.x = 11;
-  second.x = 22;
+  assert.throws(() => { first.x = 11; }, TypeError);
+  assert.throws(() => { second.x = 22; }, TypeError);
+  const move = { moveWithCollision(point, dx) { point.x += dx; } };
+  a.roster.actions(first).finishHit({ dx: 10, dy: 0 }, null, move);
+  b.roster.actions(second).finishHit({ dx: 20, dy: 0 }, null, move);
   assert.equal(first.x, 11);
   assert.equal(second.x, 22);
   assert.equal(a.roster.damage(first, 5).hp, 25);
@@ -73,7 +76,7 @@ test('monster roster keeps two games isolated even on the same slot index', () =
 test('monster slots recycle with a new generation and stale references stay detached', () => {
   const { roster } = monsterRoster(1);
   const old = roster.attach(monster({ x: 3, hp: 12 }));
-  old.x = 4;
+  assert.throws(() => { old.x = 4; }, TypeError);
   roster.sync([]);
   assert.equal(roster.has(old), false);
   assert.equal(roster.damage(old, 4), null);
@@ -143,7 +146,8 @@ test('projectile roster recycles slots, enforces the cap and isolates stale hand
   const b = shotRoster(1);
   const first = a.roster.attach(shot({ x: 4, vx: 30 }));
   const other = b.roster.attach(shot({ x: 5, vx: 31 }));
-  first.x += 2;
+  assert.throws(() => { first.x += 2; }, TypeError);
+  a.roster.contact(first, 6, first.y);
   assert.equal(first.x, 6);
   assert.equal(other.x, 5);
   assert.throws(() => a.roster.attach(shot()), /capacity exceeded/);
@@ -156,7 +160,7 @@ test('projectile roster recycles slots, enforces the cap and isolates stale hand
   first.life = 99;
   assert.equal(next.x, 80);
   assert.equal(next.life, 0.5);
-  next.y = 42;
+  a.roster.contact(next, next.x, 42);
   assert.equal(next.y, 42);
   assert.equal(other.y, 6);
   b.roster.releaseAll();
@@ -170,8 +174,8 @@ test('projectile roster sync releases landed shots while keeping active ones', (
   const landed = shot({ x: 2 });
   roster.sync([kept, landed]);
   assert.equal(roster.size(), 2);
-  landed.x = 9;
-  landed.life = 0;
+  roster.advance(landed, 1);
+  roster.contact(landed, 9, landed.y);
   roster.sync([kept]);
   assert.equal(roster.size(), 1);
   assert.equal(roster.has(landed), false);
@@ -226,13 +230,13 @@ test('createEntities adapter stays compatible and exposes only commands and coun
   const arena = createCpuArena(monsterBytes(1024) + shotBytes(1024) + 64);
   const first = createEntities(arena);
   const second = createEntities(createCpuArena(monsterBytes(1024) + shotBytes(1024) + 64));
-  const m = first.monster(monster({ hp: 15 }));
+  const m = first.monster(monster({ hp: 15, x: 55 }));
   const dungeon = monster({ hp: 18 });
-  const p = first.projectile(shot({ x: 3 }));
-  const other = second.monster(monster({ hp: 50 }));
-  m.x = 55;
-  other.x = 66;
-  p.vx = 77;
+  const p = first.projectile(shot({ x: 3, vx: 77 }));
+  const other = second.monster(monster({ hp: 50, x: 66 }));
+  assert.throws(() => { m.x = 44; }, TypeError);
+  assert.throws(() => { other.hp = 1; }, TypeError);
+  assert.throws(() => { p.vx = 1; }, TypeError);
   assert.equal(m.x, 55);
   assert.equal(other.x, 66);
   assert.equal(p.vx, 77);
@@ -291,11 +295,11 @@ test('the same object may change pools only after its owner has detached it', ()
     const original = a.attach(make());
     assert.throws(() => b.attach(original), /another pool/);
     assert.equal(b.size(), 0);
-    original.x = 71;
     a.releaseAll();
+    original.x = 71;
     b.attach(original);
     const replacement = a.attach(make());
-    replacement.x = 31;
+    assert.throws(() => { replacement.x = 31; }, TypeError);
     assert.equal(original.x, 71);
   }
 });
@@ -311,4 +315,31 @@ test('expired or dead monsters receive neither damage nor presentation side effe
     assert.equal(damageMonster(m, 5, 'fire'), null);
     assert.deepEqual([m.hp, m.hurtT, m.flashT], [30, 0, 0]);
   }
+});
+
+test('guidance belongs to one enrollment, even when the identical target is reattached', () => {
+  let generation = 7;
+  const a = createEntities(createCpuArena(192 * 1024), () => generation);
+  const b = createEntities(createCpuArena(192 * 1024));
+  const target = a.monster(monster());
+  const retained = a.projectile(shot({ target }));
+  const other = b.projectile(shot({ target }));
+  const actions = a.monsterActions(target);
+  assert.equal(a.guidedTarget(retained), target);
+  assert.equal(b.guidedTarget(other), null);
+  a.releaseMonster(target);
+  assert.equal(a.guidedTarget(retained), null);
+  const next = a.monster(monster({ x: 80 }));
+  assert.equal(a.guidedTarget(retained), null);
+  a.releaseMonster(next);
+  a.monster(target);
+  assert.notEqual(a.monsterActions(target), actions);
+  assert.equal(a.guidedTarget(retained), null);
+  assert.equal(actions.receiveHit({ hurtT: 1, flashT: 1, crit: true }), false);
+  const fresh = a.projectile(shot({ target }));
+  assert.equal(a.guidedTarget(fresh), target);
+  generation++;
+  assert.equal(a.currentShot(fresh), false);
+  a.dispose();
+  b.dispose();
 });

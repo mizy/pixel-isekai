@@ -105,6 +105,7 @@ export function createTitleMenu(
       return;
     }
     if (c.kind === 'delete') {
+      if (session.saveImport?.active() === false) return;
       session.slots.deleteSlot(c.slot);
       session.slotMsg = `已删除槽位 ${c.slot + 1}`;
       session.audio.play('menu');

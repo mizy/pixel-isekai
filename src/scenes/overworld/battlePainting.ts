@@ -37,7 +37,7 @@ export function paintGpuOverlay(
   }
 }
 
-function paintFireflies(ctx: NightContext, view: NightEnvironmentView) {
+function paintFireflies(ctx: NightContext, view: NightEnvironmentView, gpuOnly = false) {
   const count = fireflyCount(view);
   if (!count) return;
   const draw = ctx[nightDraw];
@@ -59,7 +59,7 @@ function paintFireflies(ctx: NightContext, view: NightEnvironmentView) {
       })
     ) return;
   }
-  paintNightFireflies(ctx, view);
+  if (!gpuOnly) paintNightFireflies(ctx, view);
 }
 
 export function createBattlePainting(
@@ -88,12 +88,13 @@ export function createBattlePainting(
     camY: number,
     overlay = false,
   ): void {
+    if (ctx.canvas?.isConnected) return;
     const lit = overlay && ctx[nightDraw]?.hasLighting?.(session.time);
     paintProjectiles(ctx, session.projectiles, session.time, camX, camY, overlay, lit);
   }
 
   function renderParticles(ctx: NightContext, camX: number, camY: number): void {
-    if (session.suppressImpacts || ctx[battleDrawn]) {
+    if (ctx.canvas?.isConnected || session.suppressImpacts || ctx[battleDrawn]) {
       ctx.globalAlpha = 1;
       return;
     }
@@ -121,7 +122,7 @@ export function createBattlePainting(
     }
   }
 
-  function renderNight(ctx: NightContext, camX: number, camY: number): void {
+  function renderNight(ctx: NightContext, camX: number, camY: number, gpuOnly = false): void {
     const view = {
       time: session.time,
       hours: session.hours,
@@ -137,6 +138,14 @@ export function createBattlePainting(
       portal: session.world.portal,
       lamps: session.world.lamps,
     };
+    if (gpuOnly || ctx.canvas?.isConnected) {
+      paintFireflies(ctx, view, true);
+      if (session.flags.endingSeen || session.flags.epilogue) {
+        UI.drawText(ctx, NEXT_CANVAS_LINE, session.world.portal.x - camX, session.world.portal.y - camY - 52,
+          10, '#9be6ff', 'center', 700);
+      }
+      return;
+    }
     const lit = ctx[nightDraw]?.hasLighting?.(session.time);
     paintNightAmbient(ctx, lit ? { ...view, night: 0 } : view);
     // 加色光晕：锚点灯光仍由会话在环境光与场景灯之间绘制

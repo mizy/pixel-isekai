@@ -6,6 +6,7 @@ export { endingButton, endingKeys } from './ending/input';
 export { sceneCamera, type CameraQuery } from './dungeon/camera';
 export { drawDungeonLevel, type DungeonLevelView } from './dungeon/level';
 export { dungeonHud, type DungeonHudFacts } from './dungeon/hud';
+export { createWorldDetails } from './overworld/details';
 export { createBattlePainting, paintGpuOverlay } from './overworld/battlePainting';
 export { createSettlementPainting } from './overworld/settlementPainting';
 export { createScenePainting } from './overworld/scenePainting';

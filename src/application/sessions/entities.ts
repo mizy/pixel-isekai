@@ -10,8 +10,10 @@ import type { CpuArena } from '../../memory';
 // No raw rows, columns or handles leave this module.
 const CAPACITY = 1024;
 
-export function createEntities(arena: CpuArena) {
+export function createEntities(arena: CpuArena, generation = () => 0) {
+  const issued = new WeakMap<object, number>();
   const monsters = createMonsterRoster(arena, CAPACITY);
+  const guidance = new WeakMap<Projectile, ReturnType<typeof monsters.actions>>();
   const shots = createProjectileRoster(arena, CAPACITY);
   let pendingFire: (() => boolean) | undefined;
   let disposed = false;
@@ -60,7 +62,10 @@ export function createEntities(arena: CpuArena) {
   }
   function projectile(value: Projectile) {
     if (!shots.has(value) && !canSpawnProjectiles(1)) throw new RangeError('Session entity capacity exceeded');
+    const fresh = !shots.has(value);
     const result = shots.attach(value);
+    if (fresh && !issued.has(value)) issued.set(value, generation());
+    if (fresh && value.target) guidance.set(value, monsters.actions(value.target));
     projectilePeak = Math.max(projectilePeak, shots.size());
     return result;
   }
@@ -86,6 +91,13 @@ export function createEntities(arena: CpuArena) {
     projectileCount: shots.size,
     monsterTracked: monsters.has,
     projectileTracked: shots.has,
+    currentShot: (shot: object): shot is Projectile => issued.get(shot) === generation() && shots.has(shot as Projectile),
+    guidedTarget(shot: Projectile) {
+      const target = shot.target;
+      if (!target || !shots.has(shot)) return null;
+      const enrollment = guidance.get(shot);
+      return enrollment && monsters.actions(target) === enrollment ? target : null;
+    },
     advanceProjectile: shots.advance,
     contactProjectile: shots.contact,
     sync: (world: readonly Monster[], flight: readonly Projectile[], dungeon?: readonly Monster[]) => {

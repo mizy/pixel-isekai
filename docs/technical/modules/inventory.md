@@ -14,7 +14,7 @@
 
 ## 会话库存
 
-每局创建一个 `createInventory()`。背包拥有数量，`read()` 返回不可变快照，旧快照不随交易改变。免费奖励调用 `grant(reward)`，逐项返回实收与溢出。付费消耗调用 `spend(cost)`，任何一项不足都不扣款。存档通过 restore 校验复制，重新开局调用 reset。商店与制作将 `prepare(next.items)` 交给应用结算器，库存版本过期则拒绝，后续提交失败可回滚。领域不依赖 UI 或存档。
+每局的 `createInventory()` 只管理物品。保留 v6 形状，库存的 coin 恒为零。grant 忽略金币，spend 拒绝金币支出，prepare 与 restore 拒绝非零余额。validInventory 是联合存档的形状校验。经济模块的 createAccount(stock) 提供合并只读查询与交易能力，应用的 inventory 端口绑定该账户。
 
 仅开发或本机调试入口注入 createInventoryFixture，以兼容已有浏览器试玩对非法库存的故障注入。生产会话仅持有正常命令，外部拿不到可写库存。测试见 tests/integration/inventory-stock.test.mjs。
 
@@ -22,4 +22,4 @@
 
 ## 掉落拾取
 
-应用层的 `createPickupRewards` 只为当前列表中仍存活的实例调用 `inventory.grant({ [kind]: amount })`。库存逐项忽略未知键、非正数和非安全整数。空回执不触发反馈，也不增加任务进度。有效回执按 `received` 计入采药进度，按 `overflow` 显示未收下的数量。沿用满包规则，实收为零时也会提示并消耗该掉落物。应用在通知任务、界面和音效前将掉落物寿命置零，重复调用和重开后的旧引用均无法再次领取。见 tests/integration/pickup-rewards.test.mjs。
+应用把账户的 grant 命令传给 loot.claim。回执按 received 计入任务，零到账保留原物，部分到账保留余数。领取结果与音效由 tests/integration/pickup-rewards.test.mjs 核对。

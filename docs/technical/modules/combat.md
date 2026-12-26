@@ -76,3 +76,9 @@ listenerCount 只属于命中源所有者，不随 events 交给订阅者。inFl
 ## 会话接入与生命周期
 
 每局分别构建 `createBattleActions()`、`createCasting()` 和 `createFlight()`。施法取消必须核对原凭据，冲刺接触按动作和目标去重。弹道成员视图冻结，位置与寿命由登记表拥有。批次只允许按原顺序保留成员，命中回调重入不得再次推进同一步。动作取消不抹除已经发出的弹道。
+
+## 命中权限与元素
+
+createCombat 的 accept 可注入弹道与目标的所属关系检查。生产调用要求同场、当前飞行列表、活跃目标和有效登记。每次 enterScene 更换 resolveFire 闭包并清空监听。失效、取消、重复或无效命令返回 false，无扣血和通知。追踪同时验证原登记命令和当前目标表，liveTarget 需要显式活动列表。投射物数值列只经领域命令写入。
+
+`resolveFire(shot, target, point, amount, critical, element)` 成功后仅发布一次只读 HitEvent。默认 fire，也可传 ice，两者共用订阅和结算路径。monsterImpact 从元素预设选择颜色。计算执行器仍通过 ProjectileCompute 注入，设备归宿主持有，超时、失败和溢出由 CPU 校验补算。

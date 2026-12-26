@@ -5,7 +5,8 @@ import type { planGust, planJumpSlash } from './strikes';
 type Jump = Omit<ReturnType<typeof planJumpSlash>, "t"> & { t: number; color: string; accent: string };
 type Dash = ReturnType<typeof planGust> & { color: string };
 
-export function createBattleActions() {
+export function createBattleActions(enrollment: (monster: Monster) => object | null = m => m) {
+  let locked: object | null = null;
   let target: Monster | null = null;
   let remaining = 0, freeze = 0, hits = 0;
   let buffered = false;
@@ -14,6 +15,7 @@ export function createBattleActions() {
   let dash: Readonly<Dash> | null = null;
   const contacts = new Set<Monster>();
   function clear() {
+    locked = null;
     target = jump = dash = null;
     remaining = freeze = 0;
     buffered = false;
@@ -22,7 +24,7 @@ export function createBattleActions() {
   let closed = false;
   return Object.freeze({
     dispose() { if (!closed) { closed = true; clear(); hits = 0; } },
-    get target() { return target; },
+    get target() { return target && locked && enrollment(target) === locked ? target : null; },
     get remaining() { return remaining; },
     get buffered() { return buffered; },
     get freeze() { return freeze; },
@@ -31,6 +33,7 @@ export function createBattleActions() {
     get dash() { return dash; },
     lock(next: Monster | null, seconds = 0) {
       if (closed) return;
+      locked = next ? enrollment(next) : null;
       target = next;
       remaining = next ? seconds : 0;
     },

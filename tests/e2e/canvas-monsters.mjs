@@ -36,7 +36,7 @@ export async function verifySoftwareDungeon(url) {
         return draw.call(this, image, ...args);
       };
       function frame(flash, warning) {
-        boss.flashT = flash;
+        g.entities.monsterActions(boss).receiveHit({ flashT: flash, hurtT: 0, crit: false });
         boss.bossTelegraph = warning;
         const start = performance.now();
         g.renderDungeon(ctx, false);

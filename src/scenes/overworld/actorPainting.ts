@@ -75,7 +75,7 @@ export function createActorPainting(
     const list: { y: number; draw: () => void }[] = overlay
       ? []
       : [...session.world.scenery(ctx, camX, camY, sun, actors, session.viewW, session.viewH, session.time)];
-    session.renderStrongholdAnchors(ctx, camX, camY);
+    if (!overlay) session.renderStrongholdAnchors(ctx, camX, camY);
     // 角色的脚下椭圆影子由 playFrames / drawEntitySprite 各自绘制，避免重复叠一层带日照偏移的影子。
     for (const n of npcs) {
       list.push({
@@ -151,7 +151,7 @@ export function createActorPainting(
       list.push({
         y,
         draw: () => {
-          drawPoiSprite(ctx, def.kind, x, y + 8, opened, session.time);
+          if (!overlay) drawPoiSprite(ctx, def.kind, x, y + 8, opened, session.time);
           const near = Math.hypot(x - session.player.x, y - session.player.y) < 56;
           if (near)
             UI.drawText(
@@ -171,7 +171,8 @@ export function createActorPainting(
     list.push({
       y: session.player.y,
       draw: () => {
-        if (!overlay) session.drawHeroSprite(ctx, camX, camY);
+        if (overlay) return;
+        session.drawHeroSprite(ctx, camX, camY);
         // 像素屏障（主世界同样可见）
         if (session.player.barrierT > 0) {
           const sx = Math.round(session.player.x - camX);
@@ -250,9 +251,9 @@ export function createActorPainting(
   }
 
   /** 普攻/技能斩击弧光、落地环与星辉环（像素块采样，不依赖图片） */
-  function renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+  function renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number, only?: Presentation['arcFx'][number]): void {
     if (session.suppressImpacts) return;
-    for (const a of session.arcFx) {
+    for (const a of only ? [only] : session.arcFx) {
       const prog = Math.max(0, Math.min(1, 1 - a.t / a.maxT));
       const alpha = 1 - prog * prog;
       const cx = a.x - camX;

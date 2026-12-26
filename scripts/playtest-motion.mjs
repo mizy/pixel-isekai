@@ -256,7 +256,10 @@ try {
     const monPos = g.monsters.map((m) => [m, m.x, m.y]);
     p.x = 200 * 16 + 8; p.y = 120 * 16 + 8;
     for (const n of g.npcs) g.residents.capture.stage(n, 10, 10);
-    for (const m of g.monsters) { m.x = 10; m.y = 10; }
+    const move = (m, x, y) => g.entities.monsterActions(m).finishHit({ dx: x - m.x, dy: y - m.y }, null, {
+      moveWithCollision(point, dx, dy) { point.x += dx; point.y += dy; },
+    });
+    for (const m of g.monsters) move(m, 10, 10);
     const camX = p.x - 200, camY = p.y - 150;
     const canvas = document.createElement('canvas'); canvas.width = 480; canvas.height = 270;
     const ctx = canvas.getContext('2d');
@@ -285,7 +288,7 @@ try {
       CanvasRenderingContext2D.prototype.fill = origFill;
       p.x = saved.x; p.y = saved.y;
       for (const [n, x, y] of npcPos) g.residents.capture.stage(n, x, y);
-      for (const [m, x, y] of monPos) { m.x = x; m.y = y; }
+      for (const [m, x, y] of monPos) move(m, x, y);
     }
     return { shadowRects, ellipseFills, foot: [footX, footY] };
   });

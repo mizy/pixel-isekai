@@ -1,10 +1,12 @@
+const { createAccount } = (await runnerImport(resolve('src/economy/index.ts'), { configFile: false })).module;
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
-const { createInventory, ITEM_LIMITS } = await load('inventory');
+const { ITEM_LIMITS } = await load('inventory');
+const { createDrops } = await load('loot');
 const { createQuests } = await load('quests');
 const { createPickupRewards, createMonsterDrops } = (
   await runnerImport(resolve('src/application/sessions/pickupRewards.ts'), { configFile: false })
@@ -13,7 +15,7 @@ const { createPickupRewards, createMonsterDrops } = (
 function run() {
   const sounds = [], toasts = [], floaters = [];
   const session = {
-    pickups: [], player: { x: 0, y: 0 }, inventory: createInventory(), quests: createQuests(),
+    drops: createDrops(), get pickups() { return this.drops.read(); }, player: { x: 0, y: 0 }, inventory: createAccount(), quests: createQuests(),
     audio: { play: sound => sounds.push(sound) },
     addFloater: (...args) => floaters.push(args),
     addToast: text => toasts.push(text),
@@ -57,12 +59,12 @@ test('dungeon potion uses the next loot sample and excludes exactly 0.34', () =>
 test('expired drops cannot pay on arrival and the collection radius stays exclusive', () => {
   const s = run();
   const edge = pickup({ x: 18 });
-  s.pickups = [pickup({ life: 0 }), pickup({ life: 0.25 }), edge];
+  for (const item of [pickup({ life: 0 }), pickup({ life: 0.25 }), edge]) s.drops.spawn(item);
   for (const dt of [-1, NaN, Infinity]) s.updatePickups(dt);
   assert.equal(edge.life, 40);
   s.updatePickups(0.25);
-  assert.deepEqual(s.pickups, [edge]);
-  assert.equal(edge.bob, 1);
+  assert.deepEqual(s.pickups, [{ ...edge, life: 39.75, bob: 1 }]);
+  assert.equal(edge.bob, 0);
   assert.equal(s.inventory.read().herb, 0);
   assert.deepEqual(s.sounds, []);
   s.player.x = 0.01;
@@ -73,8 +75,8 @@ test('expired drops cannot pay on arrival and the collection radius stays exclus
 test('receipt counts only accepted herbs, including reentrant and repeated claims at capacity', () => {
   const s = run();
   s.inventory.grant({ herb: ITEM_LIMITS.herb - 1 });
-  const first = pickup(), second = pickup();
-  s.pickups = [first, first, second];
+  const first = s.drops.spawn(pickup()), second = s.drops.spawn(pickup());
+  assert.throws(() => { first.amount = 1; }, TypeError);
   s.addToast = text => {
     s.toasts.push(text);
     if (s.toasts.length === 1) s.collectPickup(first);
@@ -84,20 +86,25 @@ test('receipt counts only accepted herbs, including reentrant and repeated claim
   s.updatePickups(0);
   assert.equal(s.inventory.read().herb, ITEM_LIMITS.herb);
   assert.equal(s.quests.read().herbsPicked, 1);
-  assert.deepEqual(s.toasts, ['月光草 +1（已满，2 未收下）', '月光草 +0（已满，3 未收下）']);
-  assert.deepEqual(s.sounds, ['pickup', 'pickup']);
+  assert.deepEqual(s.toasts, ['月光草 +1（已满，2 未收下）']);
+  assert.deepEqual(s.sounds, ['pickup']);
+  assert.deepEqual(s.pickups, [{ ...first, amount: 2 }, second]);
+  assert.equal(s.inventory.spend({ herb: 5 }), true);
+  s.updatePickups(0);
   assert.deepEqual(s.pickups, []);
+  assert.equal(s.quests.read().herbsPicked, 6);
+  assert.deepEqual(s.sounds, ['pickup', 'pickup', 'pickup']);
 });
 
 test('removed, replaced and foreign instances cannot claim in the current run', () => {
   const s = run(), other = run();
-  const old = pickup(), fresh = pickup();
-  s.pickups = [old];
-  other.pickups = [pickup()];
+  const old = s.drops.spawn(pickup());
+  other.drops.spawn(pickup());
   s.grantReward({ coin: 10 });
   s.inventory.reset();
   s.quests.reset();
-  s.pickups = [fresh];
+  s.drops.clear();
+  const fresh = s.drops.spawn(pickup());
   s.collectPickup(old);
   s.collectPickup(other.pickups[0]);
   other.collectPickup(fresh);
@@ -113,8 +120,8 @@ test('removed, replaced and foreign instances cannot claim in the current run', 
 test('invalid rewards leave the snapshot, quest and feedback untouched', () => {
   const s = run();
   const before = s.inventory.read();
-  s.pickups = [pickup({ kind: 'missing' }), pickup({ kind: 'constructor' }),
-    ...[NaN, Infinity, -1, 0, 0.5, Number.MAX_SAFE_INTEGER + 1].map(amount => pickup({ amount }))];
+  for (const item of [pickup({ kind: 'missing' }), pickup({ kind: 'constructor' }),
+    ...[NaN, Infinity, -1, 0, 0.5, Number.MAX_SAFE_INTEGER + 1].map(amount => pickup({ amount }))]) s.drops.spawn(item);
   s.updatePickups(0.1);
   assert.equal(s.grantReward({ coin: -1, missing: 2 }), '');
   assert.equal(s.inventory.read(), before);

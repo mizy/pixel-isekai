@@ -45,22 +45,13 @@ export function createScenePainting(
     | 'worldTransform'
     | 'world'
     | 'lowDetail'
-    | 'renderHerbMarkers'
     | 'renderDepthEntities'
-    | 'renderSlash'
     | 'renderLockOn'
-    | 'renderRespawnFx'
-    | 'renderPickups'
-    | 'renderProjectiles'
-    | 'renderParticles'
     | 'renderNight'
-    | 'renderFinaleOmen'
     | 'renderFloaters'
     | 'buildHud'
     | 'thought'
     | 'renderLandmarks'
-    | 'reviveFxT'
-    | 'renderReviveFx'
     | 'bannerT'
     | 'hudTransform'
     | 'bannerTitle'
@@ -195,22 +186,12 @@ export function createScenePainting(
     const camX = session.viewX,
       camY = session.viewY;
 
-    // 静态世界（3× HD 分块预渲染，按需绘制可见块）
-    session.world.drawMotion(ctx, camX, camY, session.time, session.lowDetail, session.viewW, session.viewH);
-    session.renderHerbMarkers(ctx, camX, camY);
     session.renderDepthEntities(ctx, camX, camY, overlay);
-    session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);
-    session.renderRespawnFx(ctx, camX, camY);
-    session.renderPickups(ctx, camX, camY);
-    session.renderProjectiles(ctx, camX, camY, overlay);
-    session.renderParticles(ctx, camX, camY);
-    session.renderNight(ctx, camX, camY);
-    session.renderFinaleOmen(ctx, camX, camY);
+    session.renderNight(ctx, camX, camY, true);
     session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();
     if (!hud.defending) session.renderLandmarks(ctx, camX, camY);
-    if (session.reviveFxT > 0) session.renderReviveFx(ctx, camX, camY);
     if (hud.guide && session.portrait)
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
     session.panelTransform();

@@ -7,7 +7,8 @@ type Position = Readonly<{ x: number; y: number }>;
 export function createCombat<T>(rules: {
   tick: () => number;
   identify: (target: T) => number;
-  damage: (target: T, amount: number, critical: boolean) => number | null;
+  accept?: (projectile: object, target: T) => boolean;
+  damage: (target: T, amount: number, critical: boolean, element: HitEvent['element']) => number | null;
 }) {
   const listeners = new Map<HitListener, symbol>();
   const resolved = new WeakSet<object>();
@@ -27,24 +28,31 @@ export function createCombat<T>(rules: {
     listeners.delete(listener);
   }
   const events = Object.freeze({ onHit, offHit, onFireHit: onHit, offFireHit: offHit });
-  function resolveFire(projectile: object, target: T, position: Position, damage: number, critical = false) {
+  function resolver(scene: number) {
+    return (projectile: object, target: T, position: Position, damage: number, critical = false,
+      element: HitEvent['element'] = 'fire') => resolve(scene, projectile, target, position, damage, critical, element);
+  }
+  let resolveFire = resolver(epoch);
+  function resolve(scene: number, projectile: object, target: T, position: Position, damage: number,
+    critical: boolean, element: HitEvent['element']) {
     if (
-      destroyed ||
+      destroyed || scene !== epoch || (element !== 'fire' && element !== 'ice') ||
       resolved.has(projectile) ||
       !Number.isFinite(position.x) ||
       !Number.isFinite(position.y) ||
       !Number.isSafeInteger(damage) ||
-      damage <= 0
+      damage <= 0 || rules.accept?.(projectile, target) === false
     )
       return false;
-    const before = epoch;
-    const targetId = rules.identify(target);
+    if (destroyed || scene !== epoch || resolved.has(projectile)) return false;
     resolved.add(projectile);
-    const applied = rules.damage(target, damage, critical);
+    const targetId = rules.identify(target);
+    if (destroyed || scene !== epoch) return false;
+    const applied = rules.damage(target, damage, critical, element);
     if (applied === null || applied <= 0) return false;
-    if (epoch !== before || destroyed) return true;
+    if (epoch !== scene || destroyed) return true;
     const event: HitEvent = Object.freeze({
-      element: 'fire',
+      element,
       position: Object.freeze({ x: position.x, y: position.y }),
       damage: applied,
       id: ++sequence,
@@ -65,10 +73,11 @@ export function createCombat<T>(rules: {
     resolved.add(projectile);
   }
   function enterScene() {
-    epoch++;
+    resolveFire = resolver(++epoch);
     listeners.clear();
   }
   function destroy() {
+    if (destroyed) return;
     destroyed = true;
     enterScene();
   }
@@ -76,7 +85,7 @@ export function createCombat<T>(rules: {
     listenerCount: () => listeners.size,
     sceneGeneration: () => epoch,
     events,
-    resolveFire,
+    get resolveFire() { return resolveFire; },
     cancel,
     enterScene,
     destroy,

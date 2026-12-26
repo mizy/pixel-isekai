@@ -16,6 +16,7 @@ function setup(t) {
     const releases = [];
     const world = {
       playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+      moveWithCollision() {}, isSolidAt: () => false,
       tileKindAt: () => 'grass', circleBlocked: () => false,
       navigation: { start() {}, dispose() { releases.push('navigation'); } },
       disposeTerrain: () => releases.push('terrain'),
@@ -117,4 +118,86 @@ test('empty, oversized and late restore failures preserve the running session an
   }
   runtime.advance(1 / 60, (_, __, inputs) => assert.deepEqual(inputs, [33]));
   assert.equal(runs.activated.length, 0);
+});
+
+test('only a live run with an integer slot may import, overwrite or replace a game', async t => {
+  const runs = setup(t);
+  const prior = runs.current().game;
+  const data = { ...defaultSave(0), day: 11, prologueSeen: true };
+  const text = JSON.stringify(data);
+  const stale = prior.importSaveText;
+  for (const key of [-1, 3, 1.1, NaN, Infinity, '0', null]) {
+    assert.equal(prior.importSaveText(text, key), false);
+    assert.equal(prior.loadSlot(key), false);
+    prior.startNewGame(key);
+    prior.debugNewGame(key, true);
+    assert.throws(() => prior.collectSave(key), RangeError);
+    assert.equal(runs.current().game, prior);
+  }
+  assert.equal(runs.created.length, 1);
+  assert.equal(runs.saves.size, 0);
+  assert.equal(prior.importSaveText(text, 0), true);
+  const original = runs.saves.get(0);
+  assert.equal(prior.loadSlot(0), true);
+  const game = runs.current().game;
+  assert.equal(game.day, 11);
+  assert.deepEqual(game.collectSave(0).explored, original.explored);
+  assert.equal(stale(JSON.stringify({ ...data, day: 3 }), 0), false);
+  assert.equal(runs.saves.get(0), original);
+  const { createSlotStore } = await load('saves');
+  let touched = 0;
+  const store = createSlotStore(() => { touched++; return null; });
+  for (const key of [-1, NaN, 1.25, 3, '1']) {
+    assert.equal(store.writeSlot(key, data), false);
+    assert.equal(store.readSlot(key), null);
+    store.deleteSlot(key);
+  }
+  assert.equal(touched, 0);
+});
+
+test('old shots and resolvers cannot hit across scenes, ice shares the live scoped subscriptions', t => {
+  const runs = setup(t);
+  const game = runs.current().game;
+  const target = game.monsters[0];
+  const spawn = () => {
+    game.castFireball('ice');
+    return game.projectiles.at(-1);
+  };
+  const old = spawn();
+  const hp = target.hp;
+  const seen = [];
+  const record = e => seen.push(e);
+  const off = game.onDamage(record);
+  const stale = game.combatEvents.resolveFire;
+  game.resetScene();
+  game.onDamage(record);
+  off();
+  const hits = [];
+  game.onFireHit(e => hits.push(e));
+  const shot = spawn();
+  const resolve = game.combatEvents.resolveFire;
+  assert.equal(shot.element, 'ice');
+  assert.equal(stale(shot, target, target, 1), false);
+  game.flight.append(old);
+  assert.equal(resolve(old, target, target, 1), false);
+  assert.equal(target.hp, hp);
+  assert.equal(seen.length + hits.length, 0);
+  assert.equal(resolve(shot, target, target, 1, false, shot.element), true);
+  assert.equal(resolve(shot, target, target, 1), false);
+  assert.equal(target.hp, hp - 1);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].element, 'ice');
+  assert.equal(seen.length, 1);
+  assert.ok(Object.isFrozen(seen[0]));
+  assert.equal(seen[0].arcColor, '#44bbff');
+  game.offDamage(record);
+  game.damageMonster(target, 1, 'sword');
+  game.resetScene();
+  game.damageMonster(target, 1, 'sword');
+  assert.equal(seen.length, 1);
+  const late = spawn();
+  runs.dispose();
+  runs.dispose();
+  assert.equal(game.combatEvents.resolveFire(late, target, target, 1), false);
+  assert.equal(hits.length, 1);
 });

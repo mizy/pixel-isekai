@@ -1,4 +1,5 @@
 import { sessionPort } from './ports';
+import { createActivitySchedule } from '../../characters';
 import { townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 
@@ -34,8 +35,12 @@ export function createNpcActivity(
       session.world.moveWithCollision(point, dx, dy, radius),
   };
 
-  function updateNpcs(dt: number): void {
+  const schedule = createActivitySchedule();
+  function updateNpcs(elapsed: number): void {
+    if (!Number.isFinite(elapsed) || elapsed < 0) return;
     for (const n of session.npcs) {
+      const dt = schedule(n, session.player, elapsed);
+      if (dt === null) continue;
       session.residents.advance(n, session.player, dt, session.hours, navigation);
     }
   }

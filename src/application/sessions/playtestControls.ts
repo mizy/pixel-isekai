@@ -1,3 +1,4 @@
+import { validSlot } from '../../saves';
 import { sessionPort } from './ports';
 import type { Monster, MonsterKind, MonsterRole } from '../../data';
 import {
@@ -114,6 +115,7 @@ export function createPlaytestControls(
   }
 
   function debugNewGame(slot = 0, skipPrologue = false): void {
+    if (!validSlot(slot)) return;
     session.startNewGame(slot);
     if (skipPrologue) session.finishPrologue(true);
   }

@@ -1,12 +1,12 @@
 import { validInventory } from '../../inventory';
-import { SAVE_VERSION, SLOT_COUNT, type SaveData } from '../snapshots/slots';
+import { SAVE_VERSION, SLOT_COUNT, validSlot, type SaveData } from '../snapshots/slots';
 
 import { parseSaveJson } from '../validation/parse';
 
 const KEY_PREFIX = 'pixel-isekai-save-slot-';
 
 export type SlotStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-export function createSlotStore(storage: () => SlotStorage | null) {
+export function createSlotStore(storage: () => SlotStorage | null, active = () => true) {
   function slotKey(i: number): string {
     return `${KEY_PREFIX}${i}`;
   }
@@ -15,6 +15,7 @@ export function createSlotStore(storage: () => SlotStorage | null) {
     | { kind: 'empty' }
     | { kind: 'readable'; data: SaveData }
     | { kind: 'unreadable' } {
+    if (!validSlot(i)) return { kind: 'unreadable' };
     try {
       const ls = storage();
       if (!ls) return { kind: 'unreadable' };
@@ -33,12 +34,15 @@ export function createSlotStore(storage: () => SlotStorage | null) {
   }
 
   function writeSlot(i: number, data: SaveData): boolean {
-    const ls = storage();
-    if (!ls) return false;
+    if (!validSlot(i) || !active()) return false;
     try {
+      const ls = storage();
+      if (!ls) return false;
       if (!validInventory(data.items)) return false;
       const copy: SaveData = { ...data, version: SAVE_VERSION, slot: i, savedAt: Date.now() };
-      ls.setItem(slotKey(i), JSON.stringify(copy));
+      const text = JSON.stringify(copy);
+      if (!active()) return false;
+      ls.setItem(slotKey(i), text);
       return true;
     } catch {
       return false;
@@ -46,9 +50,10 @@ export function createSlotStore(storage: () => SlotStorage | null) {
   }
 
   function deleteSlot(i: number): void {
-    const ls = storage();
-    if (!ls) return;
+    if (!validSlot(i) || !active()) return;
     try {
+      const ls = storage();
+      if (!ls || !active()) return;
       ls.removeItem(slotKey(i));
     } catch {
       /* ignore */

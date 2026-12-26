@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { runnerImport } from 'vite';
 
 const load = async path => (await runnerImport(resolve('src', path + '.ts'), { configFile: false })).module;
+const { createDrops } = await load('loot/index');
 const combat = await load('combat/index');
 const { createMonsterRoster, spawnMonster } = await load('characters/index');
 const { createCpuArena } = await load('memory/index');
@@ -105,7 +106,7 @@ test('a lethal fire hit commits defeat and loot before one compatible event, rej
     player: origin, entities: { damageMonster: roster.damage, defeatMonster: roster.defeat },
     rng, audio: { play: noop }, addFloater: noop, spawnSlashArc: noop, burst: noop,
     activeCollision: () => ({ moveWithCollision: noop }), gainExp: n => rewards.push(n),
-    grantReward: noop, pickups: [], story: { recordKill: () => false }, quests: { defeat: noop },
+    grantReward: noop, drops: createDrops(), get pickups() { return this.drops.read(); }, story: { recordKill: () => false }, quests: { defeat: noop },
   };
   Object.assign(s, createInjuryAndLoot(s));
   const owner = combat.createCombat({
@@ -147,11 +148,11 @@ function encounter(overrides = {}) {
   };
   bindFlight(s);
   Object.assign(s, createDungeonEncounter(s));
-  return { s, boss, calls };
+  return { s, boss, calls, roster };
 }
 
 test('boss activation is strict, phases are inclusive and a shift interrupts windup once', () => {
-  const { s, boss, calls } = encounter({ bossActive: false, hp: 66, bossMove: 'slam', bossTelegraph: 0.1 });
+  const { s, boss, calls, roster } = encounter({ bossActive: false, hp: 66, bossMove: 'slam', bossTelegraph: 0.1 });
   const update = busy => s.updateBoss(boss, 0.1, busy);
   s.player.x = 16;
   update(false);
@@ -163,10 +164,10 @@ test('boss activation is strict, phases are inclusive and a shift interrupts win
   update(false);
   assert.deepEqual([boss.bossPhase, boss.bossActT, boss.bossMove, boss.bossTelegraph], [2, 0.9, null, 0]);
   assert.equal(s.dungeon.monsters.length, 3);
-  boss.hp = 33.01;
+  roster.damage(boss, boss.hp - 33.01);
   update(true);
   assert.equal(boss.bossPhase, 2);
-  boss.hp = 33;
+  roster.damage(boss, boss.hp - 33);
   update(true);
   update(true);
   assert.equal(boss.bossPhase, 3);

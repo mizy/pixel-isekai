@@ -121,7 +121,9 @@ test('boss finale and player death survive every throwing presentation port', t 
   const observed = faults(t, g, snapshot);
   const hits = [];
   g.onFireHit(() => hits.push(snapshot()));
-  assert.equal(g.combatEvents.resolveFire({}, boss, boss, 100), true);
+  assert.equal(g.combatEvents.resolveFire({}, boss, boss, 100), false);
+  g.flight.append(g.entities.projectile({ owner: 'player', x: 80, y: 130, vx: 1, vy: 0, life: 1, trail: 0 }));
+  assert.equal(g.combatEvents.resolveFire(g.projectiles[0], boss, boss, 100), true);
   const final = [true, null, ST.FINALE, 60, 1];
   assert.deepEqual(hits, [final]);
   assert.ok(observed.length > 4);
@@ -173,6 +175,9 @@ test('windup holds the last volley slot across sync and frees it on scene cancel
   assert.deepEqual([g.projectiles.length, g.entities.projectileCount(), boss.bossMove, boss.bossTelegraph],
     [1016, 1016, 'volley', 0.1]);
   g.resetScene();
+  assert.equal(g.projectiles.length, 0);
+  g.entities.sync(g.monsters, g.projectiles, g.dungeon.monsters);
+  shots(g, 1016);
   g.updateCombat(1);
   g.updateBoss(boss, 0.2, true);
   assert.equal(g.projectiles.length, 1024);

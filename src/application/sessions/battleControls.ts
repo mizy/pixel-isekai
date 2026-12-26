@@ -117,7 +117,7 @@ export function createBattleControls(
   }
 
   function direction() {
-    const t = liveTarget(session.lockTarget);
+    const t = liveTarget(session.lockTarget, activeMonsters());
     return lockDirection(session.player, t ? lockView(t) : null, LOCK_CANCEL_RANGE);
   }
 

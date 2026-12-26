@@ -23,6 +23,9 @@ import { type QuestState } from '../../quests';
  */
 export const SAVE_VERSION = 6;
 export const SLOT_COUNT = 3;
+export function validSlot(index: number) {
+  return Number.isSafeInteger(index) && index >= 0 && index < SLOT_COUNT;
+}
 
 export interface SkillRanks {
   slash: number;

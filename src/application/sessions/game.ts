@@ -18,7 +18,7 @@ import { createDungeonPainting } from '../../scenes';
 import { createExploration, explorationPort } from './exploration';
 import { createInjuryAndLoot, injuryAndLootPort } from './injuryAndLoot';
 import { createInteraction, interactionPort } from './interaction';
-import { createInventory } from '../../inventory';
+import { createAccount } from '../../economy';
 import { createInventoryMenu, inventoryMenuPort } from './inventoryMenu';
 import { createLandmarkInteraction, landmarkInteractionPort } from './landmarkInteraction';
 import { createMonsterActivity, monsterActivityPort } from './monsterActivity';
@@ -46,7 +46,7 @@ export function Game(
   ctx: CanvasRenderingContext2D,
   input: Input,
   runtime: ReturnType<typeof createSession<PressIntent>>,
-  inventory = createInventory(),
+  inventory = createAccount(),
   quests?: PlayState['quests'],
   story?: PlayState['story'],
   preview = false,
@@ -68,6 +68,7 @@ export function Game(
   ) as PlayState;
   session.suppressImpacts = preview && suppressImpacts;
   const view = presentationFor(session);
+  const { resetDamageFeedback, ...injuries } = createInjuryAndLoot(injuryAndLootPort(session));
   const commands = {
     ...createSceneQueries(sceneQueriesPort(session)),
     ...createPlayerCreation(playerCreationPort(session)),
@@ -88,7 +89,7 @@ export function Game(
     ...createNpcActivity(npcActivityPort(session)),
     ...createMonsterActivity(monsterActivityPort(session)),
     ...createAttackResolution(attackResolutionPort(session), runtime.forecast),
-    ...createInjuryAndLoot(injuryAndLootPort(session)),
+    ...injuries,
     ...createInteraction(interactionPort(session)),
     ...createTownDialogue(townDialoguePort(session)),
     ...createLandmarkInteraction(landmarkInteractionPort(session)),
@@ -124,12 +125,16 @@ export function Game(
   };
   let closed = false;
   session.resetScene = () => {
+    if (closed) return;
+    resetDamageFeedback(true);
     runtime.forecast.cancel();
     commands.resetScene();
   };
   session.dispose = () => {
     if (closed) return;
     closed = true;
+    session.saveImport.dispose();
+    resetDamageFeedback(false);
     runtime.forecast.cancel();
     commands.dispose();
   };

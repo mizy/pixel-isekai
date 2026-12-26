@@ -13,6 +13,7 @@ export { createPlayerVitals, type PlayerVitals } from './player/vitals';
 export {
   BASE_HP, CLOAK_HP_BONUS, BASE_MP_REGEN, AMULET_MP_REGEN, playerManaRate, playerMaxHp, type PlayerProtection,
 } from './health/vitals';
+export { createActivitySchedule } from './behavior/scheduling/attention';
 export { monsterTurn, eraserTurn } from './behavior/states/monster';
 export { monsterStride, type MonsterStep } from './behavior/actions/travel';
 export { npcDestination, npcTurn, npcStride, type NpcRoute } from './npcs/routine';

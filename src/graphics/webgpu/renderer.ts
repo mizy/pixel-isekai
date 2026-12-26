@@ -5,7 +5,7 @@ import type { Application, Container, Sprite, WebGPURenderer } from 'pixi.js';
 import { ShockwaveLifecycle } from '../postprocessing/waves';
 import { createFrameExtractor } from '../extraction/frame';
 import { SceneSpriteLayer } from '../sprites/layer';
-import type { FireHitSource } from './events';
+import type { FireHitSource, FireHitEvent } from './events';
 import type { PixiModule } from './pixi';
 import type {
   RendererBackendName,
@@ -27,6 +27,11 @@ export function RendererInitError(
 ) {
   return Object.assign(new Error(message, { cause }), { name: 'RendererInitError', stage, actualBackend });
 }
+
+const impactPresets = Object.freeze([
+  { element: 'fire', sparks: true, wave: {} },
+  { element: 'ice', sparks: false, wave: { radius: 36, thickness: 10, strength: 0.6, duration: 0.5 } },
+] satisfies readonly { element: FireHitEvent['element']; sparks: boolean; wave: object }[]);
 
 export interface WebGpuSceneRendererOptions {
   /** A canvas that has not had a 2D/WebGL context requested on it. */
@@ -97,8 +102,9 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     onDeviceLost: options.onDeviceLost,
     hitSource: options.hitSource ?? null,
     hitSubscription: FireHitSubscription((event) => {
-      self.impacts?.spawnImpact(event.position.x, event.position.y, options.timeAtTick?.(event.tick));
-      self.triggerShockwave({ x: event.position.x, y: event.position.y });
+      const preset = impactPresets.find(p => p.element === event.element) ?? impactPresets[0]!;
+      if (preset.sparks) self.impacts?.spawnImpact(event.position.x, event.position.y, options.timeAtTick?.(event.tick));
+      self.triggerShockwave({ ...event.position, ...preset.wave });
     }),
     width: Math.max(1, Math.floor(options.width)),
     height: Math.max(1, Math.floor(options.height)),

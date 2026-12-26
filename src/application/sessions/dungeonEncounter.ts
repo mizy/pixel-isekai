@@ -9,12 +9,12 @@ import { COLOR, H, PLACES, TILE, W } from '../../data';
 import { createDungeon } from '../../world';
 
 export const dungeonEncounterPort = sessionPort(
-  ['flight', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
+  ['flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
     'quests', 'story', 'resetScene', 'audio', 'createMonster', 'cam', 'addToast', 'activeSlot',
     'saveNow', 'leaveDungeon', 'burst', 'resetDungeonMonsters', 'camToPlayer', 'addFloater',
     'damagePlayer', 'grantReward', 'say', 'updateBoss', 'bossPhaseShift', 'execBossMove',
     'gainExp'],
-  ['inDungeon', 'dungeon', 'pickups', 'toasts', 'bannerT', 'bannerTitle', 'bannerSub',
+  ['inDungeon', 'dungeon', 'toasts', 'bannerT', 'bannerTitle', 'bannerSub',
     'hintBarT', 'glitchT', 'thought', 'cutsceneFlash', 'deathInDungeon', 'mode', 'fadeIn',
     'dungeonReturnPos'],
 );
@@ -45,7 +45,7 @@ export function createDungeonEncounter(
     session.inDungeon = true;
     session.resetScene();
     session.mode = 'play';
-    session.pickups = [];
+    session.drops.clear();
     session.flight.clear();
     session.conversation.close();
     session.cutsceneFlash = false;
@@ -87,7 +87,7 @@ export function createDungeonEncounter(
     session.deathInDungeon = false;
     session.resetScene();
     session.flight.clear();
-    session.pickups = [];
+    session.drops.clear();
     session.conversation.close();
     session.motion.respawn(session.dungeonReturnPos, 'up');
     session.camToPlayer(true);

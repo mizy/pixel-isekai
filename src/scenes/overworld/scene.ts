@@ -51,6 +51,7 @@ export interface WorldSceneQuery extends LightQuery {
     readonly data: Readonly<{ staticCanvas: HTMLCanvasElement; width: number; height: number }>;
   } | null;
   readonly run?: number;
+  readonly details?: (snapshot: SceneSnapshot, generation: number, lit: boolean) => readonly WorldSprite[];
   sceneGeneration(): number;
   sceneSnapshot(): SceneSnapshot;
   heroPose(): FramePose;
@@ -400,6 +401,7 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
     if (!scene) return null;
     const sceneId = snapshot.sceneId + '-' + next + (source.run ? '-' + source.run : '');
     const lighting = worldLighting(snapshot, source, source.world.lamps);
+    if (source.details) for (const detail of source.details(snapshot, generation, !!lighting)) sprites.push(detail);
     const refraction = !source.lowDetail;
     if (snapshot.sceneId === 'dungeon')
       return { ...scene, sceneId, refraction, lighting, background: sceneBackground('dungeon') };

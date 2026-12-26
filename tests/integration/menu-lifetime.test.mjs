@@ -1,3 +1,4 @@
+const { createAccount } = (await runnerImport(resolve('src/economy/index.ts'), { configFile: false })).module;
 import { load as loadUiDomain } from './load.mjs';
 const { createMenuFocus } = await loadUiDomain('ui');
 import assert from 'node:assert/strict';
@@ -12,13 +13,12 @@ const { createMenus } = await application('sessions/menus');
 const { createStoryTransitions } = await application('sessions/storyTransitions');
 const { createSettlements } = await application('settlements/settle');
 const { createConversation } = await load('dialogue');
-const { createInventory } = await load('inventory');
 const { createEquipment } = await load('equipment');
 const { ST } = await load('story');
 
 const { createCamera } = await load('graphics');
 function menus() {
-  const inventory = createInventory();
+  const inventory = createAccount();
   const gear = createEquipment();
   const { commit } = createSettlements();
   const sounds = [];

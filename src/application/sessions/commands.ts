@@ -39,6 +39,8 @@ import { type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 export type SessionCommands = import('../../scenes').SceneDraw & {
   monsterFrame: import('../../animation').MonsterFrameResolver;
   clearMonsterFrames(): void;
+  onDamage(listener: import('./battleFeedback').DamageListener): () => void;
+  offDamage(listener: import('./battleFeedback').DamageListener): void;
   onFireHit(listener: (event: Readonly<HitEvent>) => void): () => void;
   offFireHit(listener: (event: Readonly<HitEvent>) => void): void;
   resetScene(): void;
@@ -204,13 +206,13 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   collisionView: ReturnType<typeof createProjectileSweep>['collisionView'];
   updateProjectiles(dt: number): void;
   applySwordHit(): void;
-  castFireball(): void;
+  castFireball(element?: HitEvent['element']): void;
   monsterId(m: Monster): number;
   projectileId(pr: Projectile): number;
   damageMonster(
     m: Monster,
     dmg: number,
-    source: 'sword' | 'fire' | 'skill',
+    source: 'sword' | 'fire' | 'ice' | 'skill',
     opts?: { crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
   ): number | null;
   addInk(amount: number, x: number, y: number): void;

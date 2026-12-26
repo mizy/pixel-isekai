@@ -1,3 +1,4 @@
+import { validSlot } from '../../saves';
 import type { PressIntent } from '../../input';
 import type { Game } from './game';
 import type { createSession } from './session';
@@ -5,6 +6,7 @@ import type { createSession } from './session';
 type Run = Readonly<{ game: Game; runtime: ReturnType<typeof createSession<PressIntent>> }>;
 
 function release({ game, runtime }: Run) {
+  game.saveImport.dispose();
   runtime.pause(true);
   try {
     game.dispose();
@@ -52,18 +54,21 @@ export function ownRuns<T extends Run>(first: T, create: () => T, activate: (nex
     // These are the external entry points. During preparation the unpublished
     // candidate still has its own local initialization commands.
     game.startNewGame = (slot) => {
+      if (!validSlot(slot)) return;
       replace(candidate => {
         candidate.startNewGame(slot);
         return candidate.mode === 'prologue';
       });
     };
     game.debugNewGame = (slot = 0, skip = false) => {
+      if (!validSlot(slot)) return;
       replace(candidate => {
         candidate.debugNewGame(slot, skip);
         return candidate.mode === (skip ? 'play' : 'prologue');
       });
     };
     game.loadSlot = (slot) => {
+      if (!validSlot(slot)) return false;
       try {
         return replace(candidate => candidate.loadSlot(slot));
       } catch (error) {
@@ -73,6 +78,7 @@ export function ownRuns<T extends Run>(first: T, create: () => T, activate: (nex
       }
     };
     game.applySave = (data) => {
+      if (!validSlot(data.slot)) return;
       replace(candidate => {
         candidate.applySave(data);
         candidate.mode = game.mode;

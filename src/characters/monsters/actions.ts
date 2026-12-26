@@ -19,7 +19,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
   Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY'>;
 
-export function createMonsterActions(m: ActionState, current: () => boolean) {
+export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
 
   // Collision can synchronously retire or replace this enrollment, even with the same object.
@@ -37,11 +37,11 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
     if (!point) return false;
     const stride = monsterStride(step, Math.hypot(point.x - m.x, point.y - m.y), m.animT);
     if (stride.moving && !Number.isFinite(stride.animT)) return false;
-    m.x = point.x;
-    m.y = point.y;
+    write('x', point.x);
+    write('y', point.y);
     m.moving = stride.moving;
     if (stride.moving) {
-      m.animT = stride.animT;
+      write('animT', stride.animT);
       m.dir = stride.dir;
     }
     return true;
@@ -51,11 +51,11 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
-    m.attackCd = state.attackCd;
+    write('attackCd', state.attackCd);
     m.idleT = state.idleT;
     if ('targetX' in state) {
-      m.targetX = state.targetX;
-      m.targetY = state.targetY;
+      write('targetX', state.targetX);
+      write('targetY', state.targetY);
     }
     if ('dir' in state) m.dir = state.dir;
     if ('attackT' in state && state.attackT !== undefined) m.attackT = state.attackT;
@@ -67,7 +67,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
   function beginEraser({ state }: EraserTurn) {
     if (!live() || m.role !== 'tide' || !duration(state.attackCd)) return false;
     if (state.attackT !== undefined && !duration(state.attackT)) return false;
-    m.attackCd = state.attackCd;
+    write('attackCd', state.attackCd);
     if (state.attackT !== undefined) m.attackT = state.attackT;
     return true;
   }
@@ -79,7 +79,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
     if (stop.attackT !== undefined && stop.attackCd !== undefined) {
       if (!duration(stop.attackT) || !duration(stop.attackCd)) return false;
       m.attackT = stop.attackT;
-      m.attackCd = stop.attackCd;
+      write('attackCd', stop.attackCd);
     }
     m.moving = false;
     m.dir = stop.dir;
@@ -90,7 +90,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
     if (!live() || !duration(dt) || !duration(turn.attackCd)) return false;
     if (turn.kind !== 'idle' && (!Number.isFinite(turn.dx) || !Number.isFinite(turn.dy))) return false;
     if (turn.kind === 'melee' && turn.attack && !duration(turn.attack.duration)) return false;
-    m.attackCd = turn.attackCd;
+    write('attackCd', turn.attackCd);
     if (turn.kind === 'walk') {
       return walk(collision, { vx: turn.dx, vy: turn.dy, radius: 4.5, animation: dt * 1.2 });
     }
@@ -104,8 +104,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
 
   function receiveHit({ hurtT, flashT, crit }: Hit) {
     if (!live() || !duration(hurtT) || !duration(flashT)) return false;
-    m.hurtT = hurtT;
-    m.flashT = flashT;
+    write('hurtT', hurtT);
+    write('flashT', flashT);
     m.lastCrit = crit;
     return true;
   }
@@ -117,8 +117,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
       const point = resolve(collision, displacement.dx, displacement.dy, 4.5);
       // Damage is already committed. Invalid terrain output cancels only knockback.
       if (point) {
-        m.x = point.x;
-        m.y = point.y;
+        write('x', point.x);
+        write('y', point.y);
       } else if (!live()) return false;
     }
     if (stunT !== null) m.stunT = stunT;
@@ -138,7 +138,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean) {
   let boss: ReturnType<typeof createBossActions> | undefined;
   function bossActions() {
     if (!live() || (m.role !== 'boss' && m.kind !== 'goblin_king' && m.bossPhase === undefined)) return null;
-    return boss ??= createBossActions(m, live, resolve);
+    return boss ??= createBossActions(m, live, resolve, write);
   }
   return Object.freeze({ worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }

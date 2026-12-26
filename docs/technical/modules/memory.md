@@ -29,3 +29,7 @@ createRows(arena, capacity, keys) 分配 Float64 列和带代次的槽位池。�
 `createRowPool(arena, capacity, fields)` 管理兼容对象与数值列的绑定。角色和战斗分别持有怪物、投射物登记表。领域决定可用命令和数据含义，外部拿不到行句柄。一个对象同一时间只能归一个池所有，跨池登记会抛出异常。切换所有者先 release。正常关闭时会话先执行 entities.dispose()，使保留引用恢复为普通数值属性，再由运行时重置 Arena。跳过解绑直接重置会使旧属性访问失效。
 
 handles 负责创建冻结的槽位身份并核对池、槽位范围和代次，pool 另核对 Arena 代次与在线位置。tracking 按版本记录脏区间，保留提交过程中产生的新写入。
+
+## 兼容对象的只读列
+
+createRowPool 第四参数为 internal 或 readonly，前者用于所有者内部，后者在登记期间仅绑定 getter。怪物、投射物选择 readonly，只有领域持有 write。release 将末值复制回脱离池的对象。外部写入不能改动活跃列或下一代对象。

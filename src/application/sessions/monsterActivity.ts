@@ -8,7 +8,7 @@ import {
   type StrongholdId,
   type Monster,
 } from '../../data';
-import { monsterTurn, eraserTurn } from '../../characters';
+import { createActivitySchedule, monsterTurn, eraserTurn } from '../../characters';
 
 export const monsterActivityPort = sessionPort(
   ['world', 'entities', 'player', 'rng', 'strongholds', 'story', 'monsters', 'mode', 'addToast',
@@ -34,11 +34,16 @@ export function createMonsterActivity(
     return false;
   }
 
-  function updateMonsters(dt: number): void {
+  const schedule = createActivitySchedule();
+  function updateMonsters(elapsed: number): void {
     const p = session.player;
-    if (!Number.isFinite(dt) || dt < 0) return;
+    if (!Number.isFinite(elapsed) || elapsed < 0) return;
     const enemies: readonly Readonly<Monster>[] = session.monsters;
     for (const m of enemies) {
+      const urgent = m.role === 'tide' || m.role === 'boss' || m.dead ||
+        m.hurtT > 0 || m.attackT > 0 || (m.stunT ?? 0) > 0;
+      const dt = schedule(m, p, elapsed, urgent, m.aggroR);
+      if (dt === null) continue;
       if (!session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
       if (m.role === 'tide') {
         if (!m.dead) session.updateEraser(m, dt);

@@ -8,8 +8,8 @@ export function targetCenterY(y: number, boss: boolean) {
   return y - (boss ? 20 : 8);
 }
 
-export function liveTarget<T extends { readonly dead?: boolean }>(target: T | null | undefined) {
-  return target && !target.dead ? target : null;
+export function liveTarget<T extends { readonly dead?: boolean }>(target: T | null | undefined, active: readonly T[]) {
+  return target && active?.includes(target) && !target.dead ? target : null;
 }
 
 export function distinctTargets<T extends { readonly dead?: boolean }>(targets: readonly T[]) {

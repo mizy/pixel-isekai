@@ -171,7 +171,7 @@ test('real sweep clips samples at contact and preserves damage, crit and RNG wit
     const { updateProjectiles } = createAttackResolution(session);
     updateProjectiles(0.5);
     updateProjectiles(0.5);
-    assert.deepEqual(hits, [[pr, target, { x: 26, y: 6 }, 12, true]]);
+    assert.deepEqual(hits, [[pr, target, { x: 26, y: 6 }, 12, true, pr.element]]);
     assert.deepEqual(session.projectiles, []);
     assert.equal(draws, 43);
     const xs = rows(particles).filter(p => p.color === '#7fe7ff').map(p => p.x);

@@ -25,3 +25,7 @@
 ### 空槽、损坏数据和离页
 
 写入前调用 `slots.inspectSlot(i)`。只有 `empty` 允许新游戏直接写入。`readable` 携带已校验的数据，`unreadable` 覆盖损坏、未来版本及存储访问失败。后两者都需要明确确认才能覆盖。查询不写入，展示和继续游戏仍可使用 `readSlot` 和 `listSlots`。读档完成恢复后才绑定可写槽位。死亡到复活之间保留上一份存档，复活位置和首次死亡标志一并结算后再保存。见[存档生命周期测试](../../../tests/integration/save-lifecycle.test.mjs)。
+
+## 三槽边界和旧会话
+
+validSlot 只接受整数 0 至 2。非法槽 inspectSlot 返回 unreadable，readSlot 返回 null，写入或导入失败，删除无存储操作。应用用 `createSlotStore(storage, active)` 注入本局写权限，退出后仍可只读检查。旧异步回调在选档取消或换局后失效。读档复制合法的 v6 explored 数组，初次查询不补写探索位。未提供有效探索数据时沿用迁移与初始化规则。

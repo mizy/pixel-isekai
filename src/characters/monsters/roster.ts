@@ -50,7 +50,7 @@ type MonsterEntry = Monster & {
 };
 
 export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
-  const pool = createRowPool<MonsterNumericField, Monster>(arena, capacity, MONSTER_NUMERIC_FIELDS);
+  const pool = createRowPool<MonsterNumericField, Monster>(arena, capacity, MONSTER_NUMERIC_FIELDS, 'readonly');
   const { attach, has, size } = pool;
   // Each command set belongs to one continuous enrollment, including across sync calls.
   const commands = new Map<Monster, MonsterActions>();
@@ -60,6 +60,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (cached) return cached;
     const scope: MonsterActions = createMonsterActions(
       monster, () => commands.get(monster) === scope && has(monster),
+      (key, value) => pool.write(monster, key, value),
     );
     commands.set(monster, scope);
     return scope;
@@ -204,7 +205,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     return snapshot('retired', monster);
   }
   return Object.freeze({
-    attach,
+    attach: (value: Monster): Readonly<Monster> => attach(value),
     sync,
     release,
     releaseAll,

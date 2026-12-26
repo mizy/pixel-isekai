@@ -1,6 +1,6 @@
 /** Typed, one-shot combat event; all fields are snapshots taken during the simulation step. */
 export interface HitEvent {
-  readonly element: 'fire';
+  readonly element: 'fire' | 'ice';
   readonly position: Readonly<{ x: number; y: number }>;
   readonly id: number;
   readonly targetId: number;

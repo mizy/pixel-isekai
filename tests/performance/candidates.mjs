@@ -4,11 +4,14 @@ export async function benchmarkCandidates() {
   const { createCandidateKernel, candidateLayout } = await import('/src/combat/index.ts');
   const { contactTime } = await import('/src/world/index.ts');
   const adapter = await navigator.gpu.requestAdapter();
-  const device = await adapter.requestDevice();
+  const timestamps = adapter.features.has('timestamp-query');
+  const device = await adapter.requestDevice({ requiredFeatures: timestamps ? ['timestamp-query'] : [] });
   const reports = [];
   try {
-    for (const count of [65, 1025, 8193]) {
-      const targets = 67;
+    for (const [count, targets] of [
+      [65, 67], [1025, 67], [8193, 67],
+      [511, 1024], [512, 1024], [513, 1024], [740, 740], [1024, 1024],
+    ]) {
       const { columns, words, bytes } = candidateLayout(count, targets);
       const shots = new Float32Array(count * 4);
       const actors = new Float32Array(targets * 4);
@@ -83,6 +86,41 @@ export async function benchmarkCandidates() {
           }
           samples.sort((a, b) => a - b);
           row[name + 'P95ms'] = Number(samples[Math.ceil(samples.length * 0.95) - 1].toFixed(3));
+        }
+        // Keep timestamp queries out of the existing end-to-end measurements.
+        row.computeP95ms = null;
+        if (timestamps) {
+          const querySet = device.createQuerySet({ type: 'timestamp', count: 2 });
+          const range = make(16, GPUBufferUsage.QUERY_RESOLVE | GPUBufferUsage.COPY_SRC);
+          const times = make(16, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ);
+          try {
+            const samples = [];
+            for (let i = 0; i < 25; i++) {
+              const encoder = device.createCommandEncoder();
+              kernel.encode({
+                beginComputePass(options) {
+                  return encoder.beginComputePass({ ...options, timestampWrites: {
+                    querySet, beginningOfPassWriteIndex: 0, endOfPassWriteIndex: 1,
+                  } });
+                },
+              });
+              encoder.resolveQuerySet(querySet, 0, 2, range, 0);
+              encoder.copyBufferToBuffer(range, 0, times, 0, 16);
+              device.queue.submit([encoder.finish()]);
+              await times.mapAsync(GPUMapMode.READ);
+              const [start, end] = new BigUint64Array(times.getMappedRange());
+              times.unmap();
+              if (end < start) throw Error('invalid GPU timestamps');
+              if (i > 0) samples.push(Number(end - start) / 1e6);
+            }
+            samples.sort((a, b) => a - b);
+            row.computeP95ms = samples[Math.ceil(samples.length * 0.95) - 1];
+            row.quantizedZeros = samples.filter(value => value === 0).length;
+          } finally {
+            querySet.destroy();
+            range.destroy();
+            times.destroy();
+          }
         }
         const output = await gpu(true);
         const error = await device.popErrorScope();

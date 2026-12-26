@@ -36,7 +36,7 @@ WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFact
 
 `Battle particles` 在世界合成与命中火花之后加载同一颜色附件。每个实例用两个 vec4 表示矩形和 RGBA，先按 Canvas 规则取整逻辑左上角，再映射到裁剪空间。每个渲染器复用一个暂存数组和一块 GPU Arena，一次上传有效区间并调用一次 `draw(4, count)`，使用 source-over 混合。设备失效或销毁后，等队列完成再释放切片。
 
-`renderer.render(scene)` 每次先清除回执。仅本帧整批同步提交成功时，`renderer.battleParticlesDrawn` 才为真。调用方把该值作为 `paintGpuOverlay(ctx, paint, draw, battleParticlesDrawn)` 的第四个参数，仅该次绘制跳过 Canvas 粒子。缺省、空批次、超过 512 个实例、非三位或六位十六进制颜色、管线不可用和同步失败均保留 Canvas 路径。该回执不等待 GPU 异步执行完成。见 [战斗粒子测试](../../../tests/integration/battle-particles.test.mjs)。
+renderer.battleParticlesDrawn 只表示本帧批次提交成功。缺省、溢出、颜色非法或管线失败均停用可选粒子，世界和战斗继续使用 WebGPU。必要预警由场景精灵独立提交。
 
 ## 世界通道与临时目标
 
@@ -78,10 +78,14 @@ WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFact
 
 渲染宿主申请一个场景设备并通过 Pixi 的 `gpu` 选项注入。计算与特效借用同一设备。宿主销毁时先退订、释放管线与图集，最后释放设备。外部设备可避免库和应用同时启动恢复。首帧必须通过验证才绑定游戏输入并启动模拟。每次绘制的错误作用域同步关闭，异步结果由仍存活的宿主处理。首次提交错误记录为 `first-frame`，后续绘制错误记录为 `render`。换代后迟到的错误无法再次发出失败通知。
 
-`HudOverlay.draw(target, paint)` 返回 `painted`、`hidden` 或 `unavailable`。尺寸暂为零时隐藏，恢复尺寸后继续绘制。上下文缺失或丢失则释放浮层，调用方改用完整 Canvas。参见[真实浏览器失败注入](../../../tests/e2e/renderer-failures.mjs)。
+HudOverlay.draw 返回 painted、hidden 或 unavailable。零尺寸隐藏，HUD 上下文不可用时释放浮层，浏览器宿主暂停并允许重试。游戏与工坊仅使用 PixiJS 8 和 WebGPU。
 
 ## 会话接入与生命周期
 
 `SceneInput.refraction` 可省略，默认允许折射。显式 false 在当前提交前清除已有冲击波，仍提交世界、粒子与 HUD。恢复全量画质只响应新命中。渲染器在同步调用内部复用可见列表，在 finally 清空，公开帧提取仍返回独立容器。场景标识变化后清空旧精灵与效果并重绑本局命中源。
 
 每局相机通过 `createCamera()` 创建，读取 `position`、`duration` 与 `offset(time)`。跟随和震动只由命令推进，销毁后旧引用不能再移动相机。贴图来自场景给出的资源身份，切换动画帧时保留精灵的深度与锚点。
+
+## 元素表现与清理
+
+同一个 FireHitSource 按 element 选择冲击波预设。fire 触发火花，ice 使用独立半径、强度和持续时间。换场退订，设备重建不重播事件。预设只依赖输入事件，图形模块不导入战斗逻辑。

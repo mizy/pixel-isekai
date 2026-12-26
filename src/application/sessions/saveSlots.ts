@@ -11,7 +11,7 @@ import {
   type PoiSave,
   type StrongholdId,
 } from '../../data';
-import { SAVE_VERSION, capturedCount, parseSaveJson, type SaveData } from '../../saves';
+import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } from '../../saves';
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
@@ -32,8 +32,9 @@ export const saveSlotsPort = sessionPort(
 export function createSaveSlots(
   session: ReturnType<typeof saveSlotsPort>,
 ) {
-  // ---------- 存档读写 ----------
+  const available = (slot: number) => validSlot(slot) && session.saveImport?.active() !== false;
   function collectSave(slot: number): SaveData {
+    if (!available(slot)) throw new RangeError('无效存档槽位或会话');
     const data = session.snapshot(() => capture(slot));
     if (!data) throw new Error('当前状态尚未稳定，无法保存');
     return data;
@@ -72,11 +73,14 @@ export function createSaveSlots(
   }
 
   function saveNow(): boolean {
-    if (session.activeSlot === null || session.mode === 'dead') return false;
+    if (session.activeSlot === null || !available(session.activeSlot) || session.mode === 'dead') return false;
     if (session.mode === 'title' || session.mode === 'slots') return false;
     if (session.deferUntilStable(saveNow)) return false;
     try {
-      session.saveFailed = !session.slots.writeSlot(session.activeSlot, session.collectSave(session.activeSlot));
+      const slot = session.activeSlot;
+      const data = session.collectSave(slot);
+      if (!available(slot)) return false;
+      session.saveFailed = !session.slots.writeSlot(slot, data);
     } catch {
       session.saveFailed = true;
     }
@@ -84,6 +88,7 @@ export function createSaveSlots(
   }
 
   function applySave(data: SaveData): void {
+    if (!available(data.slot)) throw new RangeError('无效存档槽位或会话');
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
@@ -122,7 +127,7 @@ export function createSaveSlots(
         ? [...data.explored]
         : Array.from({ length: EXPLORE_GRID }, () => 0);
     session.seenRegions = Array.isArray(data.seenRegions) ? [...data.seenRegions] : [];
-    session.markExplored(true);
+    if (!Array.isArray(data.explored) || data.explored.length !== EXPLORE_GRID) session.markExplored(true);
     session.applyStrongholdOccupation();
     if (session.tide.active && session.tide.strongholdId) {
       session.spawnTideWave(session.tide.strongholdId, session.tide.waveLeft, false);
@@ -133,6 +138,7 @@ export function createSaveSlots(
   }
 
   function loadSlot(slot: number): boolean {
+    if (!available(slot)) return false;
     let data: SaveData | null = null;
     try {
       data = session.slots.readSlot(slot);
@@ -177,6 +183,7 @@ export function createSaveSlots(
   }
 
   function exportSlot(slot: number): boolean {
+    if (!available(slot)) return false;
     try {
       const data =
         session.activeSlot === slot && session.mode !== 'title' && session.mode !== 'slots'
@@ -200,7 +207,7 @@ export function createSaveSlots(
   }
 
   function triggerImport(slot: number): void {
-    const eligible = () => session.mode === 'slots' && session.slotMode === 'manage'
+    const eligible = () => available(slot) && session.mode === 'slots' && session.slotMode === 'manage'
       && session.slotSel === slot && !session.slotConfirm;
     if (!eligible()) return;
     session.saveImport.start((result) => {
@@ -214,6 +221,7 @@ export function createSaveSlots(
   }
 
   function importSaveText(text: string, slot: number): boolean {
+    if (!available(slot)) return false;
     session.saveImport.cancel();
     const res = parseSaveJson(text, slot);
     if (!res.ok) {
@@ -221,6 +229,7 @@ export function createSaveSlots(
       session.audio.play('menu');
       return false;
     }
+    if (!available(slot)) return false;
     if (!session.slots.writeSlot(slot, res.data)) {
       session.slotMsg = '导入失败：浏览器无法写入本地存档（localStorage 不可用）';
       return false;

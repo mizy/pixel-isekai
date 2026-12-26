@@ -1,3 +1,5 @@
+import { createAccount } from '../../economy';
+import { createDrops } from '../../loot';
 import { createOccupation } from '../../world';
 import { createBattleActions, createFlight, createCasting } from '../../combat';
 import { createCamera } from '../../graphics';
@@ -11,7 +13,7 @@ import { createWorldClock } from '../../world';
 import { type Assets } from '../../assets';
 import { AudioEngine } from '../../audio';
 import { createCombat } from '../../combat';
-import type { FloatingText, Interactable, Monster, Npc, Pickup, Projectile, Toast } from '../../data';
+import type { FloatingText, Interactable, Monster, Npc, Projectile, Toast } from '../../data';
 import {
   EXPLORE_GRID,
   H,
@@ -70,7 +72,7 @@ function createSaveImport(pick: PickSaveFile) {
   }
 
   return {
-    start, cancel,
+    start, cancel, active: () => !disposed,
     dispose() {
       disposed = true;
       cancel();
@@ -79,13 +81,13 @@ function createSaveImport(pick: PickSaveFile) {
 }
 
 export function initialState(
-  inventory: ReturnType<typeof import('../../inventory').createInventory>,
+  stock: ReturnType<typeof import('../../inventory').createInventory> | ReturnType<typeof createAccount>,
   assets: Assets,
   ctx: CanvasRenderingContext2D,
   world: World,
   input: Input,
   runtime: Pick<ReturnType<typeof createSession>, 'arena' | 'streams' | 'snapshot' | 'deferUntilStable'>,
-  current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster'> & { simTick: number },
+  current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster' | 'activeMonsters'> & { simTick: number },
   quests = createQuests(),
   story = createStory(),
   devices?: SessionDevices,
@@ -93,6 +95,8 @@ export function initialState(
   pickSaveFile = webSaveImport(),
 ) {
   const { streams, arena } = runtime;
+  const inventory = 'balance' in stock ? stock : createAccount(stock);
+  const drops = createDrops();
   const saveImport = createSaveImport(pickSaveFile);
   let mode: Mode = 'title';
   const gear = createEquipment();
@@ -104,7 +108,16 @@ export function initialState(
   const occupation = createOccupation();
   const camera = createCamera();
   const flight = createFlight();
-  const actions = createBattleActions();
+  const entities = createEntities(arena, () => combatEvents.sceneGeneration());
+  const combatEvents = createCombat<Monster>({
+    tick: () => current().simTick,
+    accept: (shot, target): boolean => entities.currentShot(shot) && shot.owner !== 'enemy' &&
+      flight.read().includes(shot) && entities.monsterTracked(target) && !target.dead &&
+      current().activeMonsters().includes(target),
+    identify: (m) => current().monsterId(m),
+    damage: (m, amount, critical, element) => current().damageMonster(m, amount, element, { crit: critical, kb: 3 }),
+  });
+  const actions = createBattleActions(entities.monsterActions);
   const casting = createCasting();
   const nightTide = createNightTide();
   return {
@@ -112,17 +125,13 @@ export function initialState(
     ctx,
     world,
     audio: AudioEngine(devices),
-    slots: createSlotStore(devices?.storage ?? (() => null)),
+    slots: createSlotStore(devices?.storage ?? (() => null), saveImport.active),
     simTick: 0,
     nextMonsterId: 1,
     monsterIds: new WeakMap<Monster, number>(),
     projectileIds: new WeakMap<Projectile, number>(),
     nextProjectileId: 1,
-    combatEvents: createCombat<Monster>({
-      tick: () => current().simTick,
-      identify: (m) => current().monsterId(m),
-      damage: (m, amount, critical) => current().damageMonster(m, amount, 'fire', { crit: critical, kb: 3 }),
-    }),
+    combatEvents,
     input,
     get mode(): Mode { return mode; },
     set mode(next: Mode) {
@@ -154,11 +163,12 @@ export function initialState(
     residents: createResidents(arena, Math.max(1, world.npcSpawns?.length ?? 0), preview),
     npcs: [] as readonly Readonly<Npc>[],
     monsters: [] as Monster[],
-    pickups: [] as Pickup[],
+    drops,
+    get pickups() { return drops.read(); },
     flight,
     get projectiles() { return flight.read(); },
     disposePlayer: actors.dispose,
-    entities: createEntities(arena),
+    entities,
     particles: createParticleCloud(arena, 512),
     floaters: [] as FloatingText[],
     toasts: [] as Toast[],

@@ -50,3 +50,7 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 `townRoutes` 提供出发、返回时段及只读瓦片路标。路线、停靠点数组和每个坐标对均冻结。NPC 当前目标和进度不写回定义。
 
 `MotionTime` 为只读的动作 ID 与秒数。AnimState 可选携带 customClip。数值计时由 characters 的居民列拥有，data 不保存实例。资源缺失且格号超出原图集时，绘制读取 `ACTOR_ATLAS.fallbackCell`。
+
+## 投射物描述
+
+Projectile 可带只读 element，取值 fire 或 ice，缺省按 fire 处理。该标识不持有设备、监听器或活动效果，也不改变 v6 存档结构。

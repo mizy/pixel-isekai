@@ -59,8 +59,10 @@ export function createAttackResolution(
     const solid = session.activeCollision().isSolidAt;
     const p = session.player;
     for (const pr of batch) {
+      if (session.entities.currentShot?.(pr) === false) continue;
       // 玩家火球轻微追踪自动锁定目标（避免朝向差一点打空）
-      const tracked = pr.owner === 'player' ? liveTarget(pr.target) : null;
+      const guided = pr.owner === 'player' ? session.entities.guidedTarget?.(pr) : null;
+      const tracked = guided && indexed.get(session.monsterIds.get(guided)!) === guided ? guided : null;
       const steerToward = tracked ? { x: tracked.x, y: session.monsterCenterY(tracked) } : null;
       // 位置、速度、寿命与轨迹间隔由 combat 弹道登记表推进；过期引用不产生副作用。
       const step = session.entities.advanceProjectile(pr, dt, steerToward);
@@ -90,7 +92,7 @@ export function createAttackResolution(
               target,
               { x: pr.x, y: pr.y },
               session.fireballDamage(),
-              pr.crit === true,
+              pr.crit === true, pr.element,
             );
         }
       }
@@ -175,7 +177,7 @@ export function createAttackResolution(
   }
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
-  function castFireball(): void {
+  function castFireball(element: NonNullable<Projectile['element']> = 'fire'): void {
     const batch = session.entities.spawnProjectiles(1, () => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();
@@ -188,9 +190,9 @@ export function createAttackResolution(
         life: 1.15,
         trail: 0,
         owner: 'player',
-        kind: 'fireball',
+        kind: 'fireball', element,
         dmg: session.fireballDamage(),
-        target: liveTarget(session.lockTarget) ?? undefined,
+        target: liveTarget(session.lockTarget, session.activeMonsters()) ?? undefined,
         crit: session.rng.combat() < 0.12,
       };
     });

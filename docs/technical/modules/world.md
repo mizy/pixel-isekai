@@ -92,3 +92,7 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 ## 会话接入与生命周期
 
 据点由 `createOccupation()` 独占，恢复时复制存档，查询保留原视图身份。修复通过 `prepareRepair` 预检和回滚。可见装饰查询接受模拟时间与画质，静物按对象复用，水轮与晾衣绳按对象和循环帧复用，缓存上限 256。切场调用 `clearDecorationFrames()`。地形动效按可见区域采样，同一时刻重复绘制不推进世界。
+
+## 地图身份和请求代次
+
+createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的 TownLayout，默认 full。显式指定地图版式时，查询和实际构造应传相同值。装饰图片解码结果只影响绘制。createTerrainChunks 的 visible 同步绘制和异步预取均校验请求代次，clear、dispose 或重入新请求后不得发布旧结果。重入保留最新可见列表，销毁后恒为空，缓存最多 12 块。碰撞、出生、传送与按绝对时间计算的据点收益与缓存命中无关。

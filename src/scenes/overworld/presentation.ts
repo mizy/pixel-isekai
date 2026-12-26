@@ -130,7 +130,7 @@ export interface SceneDraw {
   renderHerbMarkers(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
   renderDepthEntities(ctx: CanvasRenderingContext2D, camX: number, camY: number, overlay?: boolean): void;
   renderNpcDecor(ctx: CanvasRenderingContext2D, n: Npc, camX: number, camY: number): void;
-  renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
+  renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number, only?: Frame['arcFx'][number]): void;
   heroCastOrigin(): Readonly<{ x: number; y: number }>;
   heroPose(): import('../../animation').FramePose;
   drawHeroSprite(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
@@ -139,6 +139,6 @@ export interface SceneDraw {
   renderProjectiles(ctx: CanvasRenderingContext2D, camX: number, camY: number, overlay?: boolean): void;
   renderParticles(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
   renderFloaters(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
-  renderNight(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
+  renderNight(ctx: CanvasRenderingContext2D, camX: number, camY: number, gpuOnly?: boolean): void;
 }
 export type Presentation = Frame & Viewport & SceneDraw;

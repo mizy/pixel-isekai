@@ -60,15 +60,11 @@ export function createDungeonPainting(
       camY = session.viewY;
     drawDungeonLevel(ctx, {
       camX, camY, viewW: session.viewW, viewH: session.viewH,
-      portrait: session.portrait, time: session.time, overlay,
+      portrait: session.portrait, time: session.time, overlay, hudOnly: overlay,
       height: d.data.height, staticCanvas: () => d.data.staticCanvas, lamps: d.data.lamps,
       player: session.player, boss: d.boss, monsters: d.monsters, sprites: session.assets.sprites,
     }, () => session.drawHeroSprite(ctx, camX, camY));
-    session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);
-    session.renderPickups(ctx, camX, camY);
-    session.renderProjectiles(ctx, camX, camY, overlay);
-    session.renderParticles(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);
     session.panelTransform();
     if (session.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, session.glitchT) * 0.9, session.time);

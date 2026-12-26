@@ -6,7 +6,7 @@ import { createSceneSnapshot, type SceneSnapshot, type SceneSnapshotId } from '.
 
 export const sceneQueriesPort = sessionPort(
   ['jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
-    'saveImport', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
+    'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
     'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'residents', 'activeMonsters',
@@ -82,14 +82,15 @@ export function createSceneQueries(
   function dispose(): void {
     if (closed) return;
     closed = true;
+    session.saveImport.dispose();
     session.occupation.dispose();
     session.actions.dispose();
     session.casting.dispose();
     session.flight.dispose();
+    session.drops.clear();
     session.camera.dispose();
     session.world.disposeTerrain?.();
     session.world.navigation?.dispose();
-    session.saveImport.dispose();
     session.respawnCanvas?.dispose();
     session.conversation.close();
     session.combatEvents.destroy();
@@ -107,6 +108,8 @@ export function createSceneQueries(
   return {
     resetScene() {
       session.combatEvents.enterScene();
+      session.flight.clear();
+      session.drops.clear();
       session.world.clearTerrain?.();
       session.world.clearDecorationFrames?.();
       session.clearMonsterFrames();

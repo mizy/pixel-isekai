@@ -15,3 +15,7 @@
 ## 交易定义与报价
 
 `POTION_PRICE`、`SELL_PRICES`、`RESOURCE`、`SOURCE` 从 data 的 `SHOP` 读取。购买武器沿用武器定义的标价，制作从 `RECIPE_COSTS` 读取消耗和强化参数。调用 `quoteAction(state, { kind: 'brew' })` 得到独立的 cost 和候选结果。库存不足、容量越界或条件不满足时 next 为 null，原状态和共享定义保持不变。
+
+## 会话余额与库存提交
+
+应用每局创建 `const account = createAccount()`。balance() 查询余额，read() 提供兼容 v6 的合并只读快照。grant 返回按输入顺序排列的实收与溢出，spend 校验金额和库存后扣款。交易与恢复使用 `account.prepare(next.items)`，库存或余额改变即失效，成功后可在未发生后续写入时回滚。reset 清空两者。createAccountFixture 只用于本机故障注入。经济模块经 inventory 入口使用物品命令，背包无需反向引用账户。

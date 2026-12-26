@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { present } from './battleFeedback';
+import { present, type DamageListener } from './battleFeedback';
 import { monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
 import { COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
@@ -12,7 +12,7 @@ export const injuryAndLootPort = sessionPort(
   ['flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
-    'killMonster', 'activeTideErasers', 'resolveTide', 'pickups', 'addToast', 'addFloater',
+    'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
     'grantReward', 'rng', 'gainExp', 'addInk'],
   ['deathT', 'deathInDungeon', 'mode'],
 );
@@ -51,37 +51,58 @@ export function createInjuryAndLoot(
 ) {
   const { addInk, dropRewards } = createMonsterDrops(session);
 
+  let listeners: Set<DamageListener> | null = null;
+  const onDamage = (listener: DamageListener) => {
+    const scene = listeners;
+    scene?.add(listener);
+    return () => { scene?.delete(listener); };
+  };
+  const offDamage = (listener: DamageListener) => { listeners?.delete(listener); };
+  let cleanup: (() => void)[] = [];
+  function resetDamageFeedback(active: boolean) {
+    for (const off of cleanup) off();
+    listeners?.clear();
+    listeners = active ? new Set() : null;
+    cleanup = active ? [
+      onDamage(e => session.audio.play(e.sound)),
+      onDamage(({ x, y, textOffset, dmg, color, crit, scale }) => session.addFloater(
+        x + (session.rng.effects() - 0.5) * 8, y - textOffset,
+        crit ? `-${dmg}!` : `-${dmg}`, color, { crit, scale },
+      )),
+      onDamage(e => session.spawnSlashArc(
+        e.x, e.y - e.arcOffset, 0, e.radius, 0, e.arcColor, e.color, 0.22, 'hit',
+      )),
+      onDamage(e => session.burst(e.x, e.y - 10, e.burstColor, e.particles)),
+      onDamage(e => { if (e.crit) session.burst(e.x, e.y - 14, '#fff3b0', 6); }),
+    ] : [];
+  }
+  resetDamageFeedback(true);
+
   function damageMonster(
     m: Readonly<Monster>,
     dmg: number,
-    source: 'sword' | 'fire' | 'skill',
+    source: 'sword' | 'fire' | 'ice' | 'skill',
     opts: ImpactOptions = {},
   ): number | null {
     if (m.dead) return null;
     const receipt = session.entities.damageMonster(m, dmg, 'impact');
     if (!receipt) return null;
     const impact = monsterImpact(m, session.player, source, opts, receipt.lethal);
-    const { crit, color, scale, displacement } = impact;
+    const { displacement } = impact;
     if (!receipt.receiveHit(impact)) return null;
     const { x, y } = m;
-    const feedback = () => {
-      present(() => session.audio.play(impact.sound));
-      present(() => session.addFloater(
-        x + (session.rng.effects() - 0.5) * 8,
-        y - impact.textOffset,
-        crit ? `-${dmg}!` : `-${dmg}`,
-        color,
-        { crit, scale },
-      ));
-      present(() => session.spawnSlashArc(x, y - impact.arcOffset, 0, impact.radius, 0, impact.arcColor, color, 0.22, 'hit'));
-      present(() => session.burst(x, y - 10, impact.burstColor, impact.particles));
-      if (crit) present(() => session.burst(x, y - 14, '#fff3b0', 6));
-    };
+    const scene = listeners;
     const collision = displacement ? session.activeCollision() : null;
     if (!receipt.finishHit(displacement, impact.stunT, collision)) return null;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     if (impact.defeat === 'monster') session.killMonster(m);
-    feedback();
+    if (scene === listeners && scene) {
+      const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
+      const event = Object.freeze({ x, y, dmg, source, ...style });
+      for (const listener of [...scene]) {
+        if (scene.has(listener)) present(() => listener(event));
+      }
+    }
     return dmg;
   }
 
@@ -194,5 +215,5 @@ export function createInjuryAndLoot(
       present(() => session.addToast('你被击倒了……', COLOR.red));
     }
   }
-  return { damageMonster, addInk, killMonster, damagePlayer };
+  return { onDamage, offDamage, resetDamageFeedback, damageMonster, addInk, killMonster, damagePlayer };
 }

@@ -1,3 +1,4 @@
+const { createAccount } = (await runnerImport(resolve('src/economy/index.ts'), { configFile: false })).module;
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
@@ -8,8 +9,8 @@ const { createInventory, createInventoryFixture } = (
 ).module;
 
 test('inventory snapshots are isolated, bounded and never writable', () => {
-  const a = createInventory(),
-    b = createInventory();
+  const a = createAccount(),
+    b = createAccount();
   const empty = a.read();
   assert.deepEqual(a.grant({ coin: 50, herb: 10004, gel: -3 }), [
     { item: 'coin', received: 50, overflow: 0 },
@@ -32,7 +33,7 @@ test('inventory snapshots are isolated, bounded and never writable', () => {
 });
 
 test('settlement rejects stale quotes, rolls back and isolates saved data', () => {
-  const a = createInventory();
+  const a = createAccount();
   const save = { ...a.read(), coin: 19 };
   a.restore(save);
   save.coin = 100;
@@ -58,4 +59,14 @@ test('debug corruption is confined to the injected test inventory', () => {
   assert.equal(fixture.inventory.read().gel, -1);
   assert.equal(createInventory().read().gel, 0);
   assert.equal('replace' in fixture.inventory, false);
+});
+
+test('inventory alone cannot mint, debit, restore or prepare currency', () => {
+  const stock = createInventory();
+  const before = stock.read();
+  assert.deepEqual(stock.grant({ coin: 9 }), []);
+  assert.equal(stock.spend({ coin: 2 }), false);
+  assert.equal(stock.prepare({ ...before, coin: 1 }).valid(), false);
+  assert.throws(() => stock.restore({ ...before, coin: 1 }));
+  assert.equal(stock.read(), before);
 });

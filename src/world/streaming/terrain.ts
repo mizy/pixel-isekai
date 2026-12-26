@@ -39,12 +39,14 @@ export function createTerrainChunks(
   let closed = false;
 
   function invalidate() {
-    generation++;
-    cancel?.();
+    const request = ++generation;
+    const stop = cancel;
     cancel = undefined;
+    stop?.();
+    return request;
   }
   function clear() {
-    invalidate();
+    if (invalidate() !== generation) return;
     previous = undefined;
     visibleNow = Object.freeze([]);
     cache.clear();
@@ -110,16 +112,20 @@ export function createTerrainChunks(
     const last = previous;
     if (last && last.left === left && last.top === top && last.right === right && last.bottom === bottom)
       return visibleNow;
-    invalidate();
+    previous = undefined;
+    const request = invalidate();
+    if (request !== generation || closed) return visibleNow;
     const handles: TerrainChunkHandle[] = [];
     for (let z = top; z <= bottom; z++) {
       for (let x = left; x <= right; x++) {
         const key = z * WORLD_CHUNKS + x;
         const handle = cache.get(key) ?? paint(x, z);
+        if (request !== generation || closed) return visibleNow;
         retain(key, handle);
         handles.push(handle);
       }
     }
+    if (request !== generation || closed) return visibleNow;
     previous = range;
     visibleNow = Object.freeze(handles);
     prefetch(range, last ? left - last.left || right - last.right : 1,

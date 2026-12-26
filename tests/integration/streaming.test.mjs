@@ -133,3 +133,73 @@ test('dungeon ground stays constant until its canvas or dimensions change', () =
   data.staticCanvas = {};
   assert.notEqual(a.ground[0].texture.source, build().ground[0].texture.source);
 });
+
+for (const invalidate of ['clear', 'dispose', 'newer']) {
+  test('synchronous visible paint discards a result after ' + invalidate, () => {
+    let first = true;
+    const { chunks, visit, jobs } = terrain(() => {
+      if (!first) return;
+      first = false;
+      if (invalidate === 'newer') visit(3);
+      else chunks[invalidate]();
+    });
+    const obsolete = visit(0);
+    if (invalidate === 'newer') {
+      assert.equal(obsolete, visit(3));
+      assert.equal(obsolete[0].x, 3 * size);
+      assert.equal(chunks.cachedChunks, 1);
+    } else {
+      assert.equal(chunks.cachedChunks, 0);
+      assert.deepEqual(obsolete, []);
+      assert.equal(jobs.length, 0);
+      assert.equal(visit(0).length, invalidate === 'dispose' ? 0 : 1);
+    }
+    chunks.dispose();
+    assert.deepEqual(visit(0), []);
+  });
+}
+
+test('near, distant and urgent activity use simulated ticks without accumulating sleep', async () => {
+  const { createActivitySchedule } = await load('characters');
+  const schedule = createActivitySchedule();
+  const actor = { x: 0, y: 0 };
+  const player = { x: 0, y: 0 };
+  const step = () => schedule(actor, player, 1 / 60);
+  assert.equal(step(), 1 / 60);
+  actor.x = 500;
+  const pass = Array.from({ length: 120 }, step).filter(n => n !== null);
+  assert.equal(pass.length, 20);
+  assert.ok(Math.abs(pass.reduce((a, b) => a + b) - 2) < 1e-9);
+  actor.x = 1800;
+  assert.ok(Array.from({ length: 120 }, step).every(n => n === null));
+  assert.equal(schedule(actor, player, 1 / 60, true), 1 / 60);
+  player.x = actor.x;
+  assert.equal(step(), 1 / 60);
+});
+
+test('local GPU motion tiles retain the previous texture through camera, phase and scene changes', t => {
+  const original = globalThis.document;
+  t.after(() => {
+    if (original === undefined) delete globalThis.document;
+    else globalThis.document = original;
+  });
+  globalThis.document = { createElement() {
+    const ctx = {};
+    return { getContext: () => ctx };
+  } };
+  const view = {
+    player: {}, flags: {}, world: { drawMotion(ctx, x, y, time) { ctx.baked = [x, y, time]; } },
+    hours: 12, nightFactor: () => 0, lowDetail: false,
+    pickups: [], interactables: [], monsters: [], arcFx: [],
+  };
+  const build = scenes.createWorldDetails(view);
+  const snap = t => ({ ...snapshotOf([], { time: t }), camera: { x: 100, y: 100 } });
+  const start = build(snap(1), 1, false);
+  const patch = start.find(s => s.x === 0 && s.y === 0);
+  assert.equal(patch.width, 256);
+  assert.equal(patch.height, 256);
+  assert.equal(build(snap(1.05), 1, false)[0], patch);
+  assert.notEqual(build(snap(1.05), 2, false)[0].texture.source, patch.texture.source);
+  assert.notEqual(build(snap(1.2), 2, false)[0].texture.source, patch.texture.source);
+  assert.deepEqual(patch.texture.source.getContext().baked, [0, 0, 1]);
+});

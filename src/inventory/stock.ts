@@ -2,6 +2,7 @@ import { ITEM_LIMITS, type Inventory, validInventory } from './items';
 
 const empty = Object.freeze({ herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 });
 type Item = keyof Inventory;
+export type ItemReceipt = Readonly<{ item: Item; received: number; overflow: number }>;
 type Amounts = Readonly<Partial<Inventory>>;
 function entries(amounts: Amounts) {
   return Object.entries(amounts) as [Item, number][];
@@ -10,16 +11,17 @@ function entries(amounts: Amounts) {
 function stock() {
   let current: Readonly<Inventory> = empty;
   function replace(value: Readonly<Inventory>) {
-    current = Object.freeze({ ...value });
+    current = Object.freeze({ ...value, coin: 0 });
   }
   function restore(value: Readonly<Inventory>) {
-    if (!validInventory(value)) throw new RangeError('Invalid inventory');
+    if (value.coin !== 0 || !validInventory(value)) throw new RangeError('Invalid inventory');
     replace(value);
   }
   function spend(cost: Amounts) {
     const next = { ...current };
     for (const [item, amount] of entries(cost)) {
       if (
+        item === 'coin' ||
         !Object.hasOwn(ITEM_LIMITS, item) ||
         !Number.isSafeInteger(amount) ||
         amount < 0 ||
@@ -34,9 +36,9 @@ function stock() {
   }
   function grant(reward: Amounts) {
     const next = { ...current };
-    const receipt = [];
+    const receipt: ItemReceipt[] = [];
     for (const [item, amount] of entries(reward)) {
-      if (!Object.hasOwn(ITEM_LIMITS, item) || !Number.isSafeInteger(amount) || amount <= 0) continue;
+      if (item === 'coin' || !Object.hasOwn(ITEM_LIMITS, item) || !Number.isSafeInteger(amount) || amount <= 0) continue;
       const received = Math.min(amount, Math.max(0, ITEM_LIMITS[item] - next[item]));
       next[item] += received;
       receipt.push(Object.freeze({ item, received, overflow: amount - received }));
@@ -48,7 +50,7 @@ function stock() {
   function prepare(value: Readonly<Inventory>) {
     const before = current;
     const after = Object.freeze({ ...value });
-    const valid = () => current === before && validInventory(after);
+    const valid = () => current === before && after.coin === 0 && validInventory(after);
     return Object.freeze({
       valid,
       apply() {

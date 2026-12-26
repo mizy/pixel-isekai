@@ -1,3 +1,4 @@
+import { validSlot } from '../../saves';
 import { sessionPort } from './ports';
 import { COLOR, TILE } from '../../data';
 import { endingButton, endingKeys, PrologueScene } from '../../scenes';
@@ -16,11 +17,12 @@ export function createStoryTransitions(
   session: ReturnType<typeof storyTransitionsPort>,
 ) {
   function startNewGame(slot: number): void {
+    if (!validSlot(slot)) return;
     if (session.resetRun() === false) {
       session.addToast('怪物容量不足，无法开始新游戏', COLOR.red);
       return;
     }
-    session.activeSlot = Math.max(0, Math.min(2, slot));
+    session.activeSlot = slot;
     session.prologue = PrologueScene();
     applyPrologue(beginPrologue());
     session.audio.unlock();

@@ -35,7 +35,7 @@ async function verifyMonsterUploads(page) {
     try {
       g.debugSpawnMonster('eraser', -60, 0, 500);
       const king = g.debugSpawnMonster('goblin_king', 70, 0, 500);
-      king.flashT = 0.25;
+      g.entities.monsterActions(king).receiveHit({ flashT: 0.25, hurtT: 0, crit: false });
       for (let i = 0; i < 20; i++) await new Promise((resolveFrame) => requestAnimationFrame(resolveFrame));
       return { kinds: [...uploads].sort(), reused: reused > 0, backend: document.body.dataset.renderer };
     } finally {
@@ -223,11 +223,14 @@ try {
         const g = window.__pixelIsekai.game;
         g.burst(g.player.x, g.player.y, '#fb12ae', 12);
       });
-      await page.waitForFunction(() => window.markerRects > 0);
+      const tick = await page.evaluate(() => window.__pixelIsekai.game.simTick);
+      await page.waitForFunction(t => window.__pixelIsekai.game.simTick > t + 12, tick);
+      assert.equal(await page.evaluate(() => window.markerRects), 0);
+      await verifyBattle(page);
       assert.equal(await page.evaluate(() => document.body.dataset.renderer), 'webgpu');
       await page.close();
       assert.deepEqual(errors, []);
-      console.log('PASS rejected particle pipeline retains WebGPU world and Canvas particles');
+      console.log('PASS rejected particle pipeline retains WebGPU combat without drawing particles on Canvas');
       continue;
     }
     if (mode === 'spark-failure') {

@@ -6,7 +6,7 @@ import { rollMonsterDrops } from '../../loot';
 import { ITEM_NAME } from './rules';
 import type { PlayState } from './state';
 
-export type PickupContext = Pick<PlayState, 'pickups' | 'addFloater' | 'addToast'> & {
+export type PickupContext = Pick<PlayState, 'drops' | 'addFloater' | 'addToast'> & {
   readonly player: Pick<PlayState['player'], 'x' | 'y'>;
   readonly inventory: Pick<PlayState['inventory'], 'grant'>;
   readonly quests: Pick<PlayState['quests'], 'gatherHerbs'>;
@@ -25,8 +25,8 @@ function describeReward(receipt: Receipt): string {
 }
 
 export const pickupRewardsPort = sessionPort(
-  ['addToast', 'addFloater', 'player', 'inventory', 'quests', 'audio'],
-  ['pickups'],
+  ['addToast', 'addFloater', 'player', 'inventory', 'quests', 'audio', 'drops'],
+  [],
 );
 
 export function createPickupRewards(session: PickupContext) {
@@ -36,12 +36,10 @@ export function createPickupRewards(session: PickupContext) {
 
   function collectPickup(candidate: Readonly<Pickup>): void {
     // 切图或重开后，同一坐标的新掉落物也不能替旧引用领取。
-    const pk = session.pickups.find(item => item === candidate);
-    if (!pk || !Number.isFinite(pk.life) || pk.life <= 0) return;
-    const receipt = session.inventory.grant({ [pk.kind]: pk.amount });
-    const entry = receipt[0];
-    if (!entry) return;
-    pk.life = 0;
+    const receipt = session.drops.claim(candidate, session.inventory.grant);
+    if (!receipt) return;
+    const entry = receipt[0]!;
+    const pk = candidate;
     const gained = describeReward(receipt);
     if (pk.kind === 'coin' || pk.kind === 'ink') {
       present(() => session.addFloater(pk.x, pk.y - 4, gained, pk.kind === 'coin' ? COLOR.gold : '#b9b2ff'));
@@ -55,19 +53,16 @@ export function createPickupRewards(session: PickupContext) {
   function updatePickups(dt: number): void {
     if (!Number.isFinite(dt) || dt < 0) return;
     const p = session.player;
-    for (const pk of session.pickups) {
-      pk.life -= dt;
-      if (pk.life <= 0) continue;
-      pk.bob += dt * 4;
+    session.drops.advance(dt);
+    for (const pk of session.drops.read()) {
       if (Math.hypot(pk.x - p.x, pk.y - p.y) < 18) collectPickup(pk);
     }
-    session.pickups = session.pickups.filter((pk) => Number.isFinite(pk.life) && pk.life > 0);
   }
 
   return { updatePickups, grantReward, collectPickup };
 }
 
-export type DropContext = Pick<PlayState, 'pickups' | 'grantReward' | 'addFloater' | 'addToast'> & {
+export type DropContext = Pick<PlayState, 'drops' | 'grantReward' | 'addFloater' | 'addToast'> & {
   readonly rng: Pick<PlayState['rng'], 'loot' | 'effects'>;
 };
 
@@ -89,7 +84,7 @@ export function createMonsterDrops(session: DropContext) {
     ];
     drops.forEach((d, i) => {
       const [dx, dy] = dropOffsets[i % dropOffsets.length]!;
-      session.pickups.push({
+      session.drops.spawn({
         x: m.x + dx,
         y: m.y + dy,
         kind: d.kind,

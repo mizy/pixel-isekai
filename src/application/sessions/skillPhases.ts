@@ -32,7 +32,7 @@ export function createSkillPhases(
     const def = session.weaponDef();
     const rank = session.skillRank('jump_slash');
     const aim = session.aimVec();
-    const t = liveTarget(target) ?? liveTarget(session.lockTarget);
+    const t = liveTarget(target, session.activeMonsters()) ?? liveTarget(session.lockTarget, session.activeMonsters());
     const plan = planJumpSlash(
       { x: p.x, y: p.y }, { x: aim.x, y: aim.y }, t ? candidate(t) : null,
       { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 },

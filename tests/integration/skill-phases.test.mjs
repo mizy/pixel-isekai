@@ -89,9 +89,11 @@ function fixture(monsters = []) {
 
 test('windup clears before execution, then jump lands against a wall in the same tick', () => {
   const near = monster(-49);
-  const { session, player, log, names } = fixture([near, monster(51), monster(61, 'goblin_king')]);
+  const locked = monster(33);
+  const active = [near, monster(51), monster(61, 'goblin_king'), locked];
+  const { session, player, log, names } = fixture(active);
   const dead = { ...monster(4), dead: true };
-  session.actions.lock(monster(33));
+  session.actions.lock(locked);
   session.casting.begin({ id: 'jump_slash', target: dead, t: 0.25, recover: 0.4 });
   session.executeSkill = (id, target) => {
     assert.equal(session.pendingSkill, null);
@@ -99,6 +101,7 @@ test('windup clears before execution, then jump lands against a wall in the same
     assert.equal(target, dead);
     session.startJumpSlash(target);
     assert.equal(session.jump.tx, 13);
+    active.pop(); // The locked enemy leaves before the landing.
     assert.equal(player.invulnT, 0.45);
     session.skillRank = () => 3;
   };

@@ -68,12 +68,11 @@ function makeSession(over = {}) {
 
 test('advanceLife counts down the death timer and respawns with the original values', () => {
   const { roster } = monsterRoster();
-  const m = roster.attach(monster({ x: 5, y: 6, homeX: 100, homeY: 200, hp: 0 }));
+  const m = roster.attach(monster({ x: 5, y: 6, homeX: 100, homeY: 200, hp: 0, attackCd: 0.3 }));
   m.dead = true;
   m.respawnT = 1;
   m.moving = true;
   m.stunT = 0.8;
-  m.attackCd = 0.3;
   const waiting = roster.advanceLife(m, 0.4, false, true);
   assert.deepEqual(waiting, { outcome: 'dead', x: 5, y: 6, hp: 0, respawnT: 0.6 });
   assert.equal(Object.isFrozen(waiting), true);
@@ -135,8 +134,8 @@ test('advanceLife blocks suppressed respawns and suppresses only allowed alive m
 
 test('retire stops the respawn cycle without touching hp and both commands reject expired objects', () => {
   const { arena, roster } = monsterRoster(1);
-  const first = roster.attach(monster({ x: 5, y: 6, hp: 11 }));
-  first.x = 7;
+  const first = roster.attach(monster({ x: 7, y: 6, hp: 11 }));
+  assert.throws(() => { first.x = 8; }, TypeError);
   const retired = roster.retire(first);
   assert.deepEqual(retired, { outcome: 'retired', x: 7, y: 6, hp: 11, respawnT: Infinity });
   assert.equal(Object.isFrozen(retired), true);
@@ -193,8 +192,7 @@ test('updateMonsters respawns through the roster, fires the burst and shows firs
 
   session.updateMonsters(0.1);
   assert.equal(m.attackCd, 0.5);
-  m.dead = true;
-  m.hp = 0;
+  assert.equal(session.entities.defeatMonster(m, false), true);
   m.respawnT = 0.1;
   session.updateMonsters(0.2);
   assert.equal(m.dead, false);
@@ -294,13 +292,10 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
 
 test('updateMonsters keeps state timing and rejects expired monsters without side effects', () => {
   const { session, bursts, calls } = makeSession();
-  const waiting = session.entities.monster(monster({ x: 10, y: 20, hp: 0 }));
+  const waiting = session.entities.monster(monster({ x: 10, y: 20, hp: 0, attackCd: 0.3, flashT: 0.75, hurtT: 0.4 }));
   waiting.dead = true;
   waiting.respawnT = 1;
   waiting.stunT = 0.8;
-  waiting.attackCd = 0.3;
-  waiting.flashT = 0.75;
-  waiting.hurtT = 0.4;
   session.monsters.push(waiting);
   session.updateMonsters(0.5);
   assert.deepEqual(
@@ -309,10 +304,9 @@ test('updateMonsters keeps state timing and rejects expired monsters without sid
   );
 
   const { session: stale, bursts: staleBursts, calls: staleCalls } = makeSession();
-  const ghost = stale.entities.monster(monster({ x: 10, y: 20, homeX: 90, homeY: 90, hp: 0 }));
+  const ghost = stale.entities.monster(monster({ x: 10, y: 20, homeX: 90, homeY: 90, hp: 0, flashT: 0.5 }));
   ghost.dead = true;
   ghost.respawnT = 0.1;
-  ghost.flashT = 0.5;
   stale.monsters.push(ghost);
   stale.entities.sync([], []);
   stale.updateMonsters(0.2);

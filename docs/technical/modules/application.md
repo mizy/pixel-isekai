@@ -59,3 +59,9 @@ loadSlot 返回布尔值。空槽、容量不足或恢复中途失败只释放�
 例如 `const run = createSession(99173, 192 * 1024, openCandidates)` 可接入独立的候选实现。默认生产路径由应用调用 `run.forecast.connect(device)`，切图调用 `run.forecast.cancel()`，终止本局调用 `run.dispose()`。设备失效只切断计算和呈现连接。存档仍由 saves 管理。
 
 用 `sessionPort(readKeys, writeKeys)` 在组装时投影能力。命令采用延迟读取，互相调用的工厂无需提前安装占位实现。示例为 `createControls(controlsPort(session))`。游戏切换前先解除旧事件和临时动作，再由对应的遭遇命令决定弹道去留。销毁时依次关闭领域实例、释放资源与登记表。
+
+## 会话交接与命中反馈
+
+ownRuns 在创建候选前检查槽位。恢复失败保留原局，成功后先撤销旧导入与写盘权限，再暂停调度并释放资源。旧命令不能依靠相同槽号或实体编号获得新权限。装备和交易共用 economy 账户的只读合并快照，掉落交给 loot。每局独立创建距离调度器、世界细节缓存及实体登记表。
+
+应用发布只读 DamageEvent。怪物完成扣血、击退与死亡结算后通知。内部调用示例为 `const off = game.onDamage(showDamage)`，离开场景执行 `off()` 或 `game.offDamage(showDamage)`。音效、数字、斩击和粒子分别订阅，单个回调异常不会取消结算。换图清除旧监听并仅重建内置反馈，销毁清空全部监听。绘制端口只拥有查询，无法代发事件。

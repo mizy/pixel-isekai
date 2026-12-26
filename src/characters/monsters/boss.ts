@@ -24,7 +24,7 @@ export type BossState = Pick<Monster,
   | 'bossHitPlayer' | 'bossMove' | 'bossPhase' | 'bossTelegraph'
 >;
 
-export function createBossActions(m: BossState, live: () => boolean, resolve: Resolve) {
+export function createBossActions(m: BossState, live: () => boolean, resolve: Resolve, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp', value: number) => void) {
   function stop() {
     if (!live()) return false;
     m.moving = false;
@@ -49,7 +49,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
   }
   function timers({ attackCd, bossActT }: Timers) {
     if (!live() || !Number.isFinite(attackCd) || !Number.isFinite(bossActT)) return false;
-    m.attackCd = attackCd;
+    write('attackCd', attackCd);
     m.bossActT = bossActT;
     return true;
   }
@@ -62,8 +62,8 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
   function charge({ x, y, bossChargeT }: Charge, hit: boolean) {
     if (!live() || !(m.bossChargeT && m.bossChargeT > 0)) return false;
     if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(bossChargeT)) return false;
-    m.x = x;
-    m.y = y;
+    write('x', x);
+    write('y', y);
     m.bossChargeT = bossChargeT;
     if (hit) m.bossHitPlayer = true;
     return true;
@@ -83,11 +83,11 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
       if (!point) return false;
       const animT = m.animT + dt * 1.1;
       if (!Number.isFinite(animT)) return false;
-      m.x = point.x;
-      m.y = point.y;
+      write('x', point.x);
+      write('y', point.y);
       // The boss advances its animation even when blocked.
       m.moving = true;
-      m.animT = animT;
+      write('animT', animT);
     } else {
       if (action.kind === 'windup') {
         const { bossMove, bossTelegraph, bossActT } = action.move;
@@ -104,7 +104,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
       } else if (action.attack) {
         const { cooldown, duration } = action.attack;
         if (!Number.isFinite(cooldown) || !Number.isFinite(duration)) return false;
-        m.attackCd = cooldown;
+        write('attackCd', cooldown);
         m.attackT = duration;
       }
       m.moving = false;
@@ -126,7 +126,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
   }
   function debugHealth(hp: number) {
     if (!live() || !Number.isFinite(hp)) return false;
-    m.hp = hp;
+    write('hp', hp);
     return true;
   }
   return Object.freeze({

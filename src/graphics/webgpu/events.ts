@@ -8,7 +8,7 @@
  * Allowed dependencies: none.
  */
 export interface FireHitEvent {
-  readonly element: 'fire';
+  readonly element: 'fire' | 'ice';
   readonly position: Readonly<{ x: number; y: number }>;
   readonly id: number;
   readonly targetId: number;

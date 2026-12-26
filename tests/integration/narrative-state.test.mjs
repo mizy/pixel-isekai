@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
+const { createDrops } = await load('loot');
 const { createQuests, createQuestFixture } = await load('quests');
 const { createStory, createStoryFixture, ST } = await load('story');
 const { defaultSave, parseSaveJson } = await load('saves');
@@ -181,7 +182,7 @@ test('loot adapter grants the clear payout before saving and ignores rejected de
   const effects = [];
   Object.assign(session, {
     entities: { defeatMonster: monster => !monster.dead },
-    inDungeon: false, pickups: [], rng: { loot: () => 0.5, effects: () => 0.5 },
+    inDungeon: false, drops: createDrops(), get pickups() { return this.drops.read(); }, rng: { loot: () => 0.5, effects: () => 0.5 },
     burst() {}, addFloater() {}, gainExp() {}, addInk() {}, addToast() {}, audio: { play() {} },
     grantReward: reward => effects.push(reward),
     saveNow: () => effects.push([session.quest.stage, session.quest.kills, session.flags.firstKill]),

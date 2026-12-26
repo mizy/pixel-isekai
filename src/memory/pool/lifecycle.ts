@@ -15,7 +15,7 @@ type Binding = Record<symbol, unknown>;
  * The domain factory stays the state owner; this helper only implements the
  * shared attach / sync / release / releaseAll lifecycle over `createRows`.
  *
- * - While enrolled, `keys` properties read and write through pool rows.
+ * - Enrolled keys are getters in readonly mode. Only the owner may write rows.
  * - Leaving the active set writes the last values back as plain data before
  *   the slot is recycled, so retained references cannot write into the next
  *   occupant.
@@ -29,6 +29,7 @@ export function createRowPool<K extends string, T extends Record<K, number>>(
   arena: CpuArena,
   capacity: number,
   keys: readonly K[],
+  access: 'internal' | 'readonly' = 'internal',
 ) {
   const rows = createRows(arena, capacity, keys);
   const active = new Map<T, Entry>();
@@ -50,7 +51,7 @@ export function createRowPool<K extends string, T extends Record<K, number>>(
         enumerable: true,
         configurable: true,
         get: () => rows.read(handle, key),
-        set: (next: number) => rows.write(handle, key, next),
+        set: access === 'internal' ? (next: number) => rows.write(handle, key, next) : undefined,
       });
     Object.defineProperty(value, BINDING, {
       value: owner,

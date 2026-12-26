@@ -1,4 +1,4 @@
-import type { Presentation, WorldSceneQuery } from '../../scenes';
+import { createWorldDetails, type Presentation, type WorldSceneQuery } from '../../scenes';
 import type { PlayState } from './state';
 
 // A stable port per game. Getters always see the current run, including after load.
@@ -157,6 +157,7 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
     get flags() { return game.flags; },
     get nightFactor() { return game.nightFactor; },
     run,
+    details: createWorldDetails(presentationFor(game)),
     get sceneGeneration() { return game.sceneGeneration; },
     get sceneSnapshot() { return game.sceneSnapshot; },
     get heroPose() { return game.heroPose; },

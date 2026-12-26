@@ -19,7 +19,7 @@ import {
 } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { normalizeQuest } from '../../quests';
-import { type SaveData, SAVE_VERSION, SLOT_COUNT, defaultSave } from '../snapshots/slots';
+import { type SaveData, SAVE_VERSION, SLOT_COUNT, defaultSave, validSlot } from '../snapshots/slots';
 import { isRecord, num, int, bool, str, rec } from '../validation/fields';
 
 /** v1.1（0–8）→ v1.2（0–10）阶段迁移：旧档已有装备/火球，直接落在对应新阶段 */
@@ -27,6 +27,7 @@ const V1_STAGE_MAP = [0, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 /** 把任意输入规范化为合法 SaveData（缺失字段用默认值补齐） */
 export function normalizeSave(raw: unknown, slot = 0): SaveData {
+  if (!validSlot(slot)) throw new RangeError('无效存档槽位');
   if (!isRecord(raw)) throw new Error('存档内容不是对象');
   if (typeof raw.version !== 'number' || !Number.isInteger(raw.version) || raw.version < 1)
     throw new Error('缺少存档版本号');

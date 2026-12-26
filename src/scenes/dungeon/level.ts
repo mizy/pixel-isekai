@@ -17,6 +17,7 @@ export type DungeonLevelView = Readonly<{
   portrait: boolean;
   time: number;
   overlay: boolean;
+  hudOnly?: boolean;
   height: number;
   staticCanvas: () => CanvasImageSource;
   lamps: readonly Lamp[];
@@ -47,6 +48,7 @@ export function drawDungeonLevel(
     monsters,
     sprites,
   } = view;
+  if (!view.hudOnly) {
   if (portrait) {
     // 地牢仅有 320 格像素高，边界外延续暗色砖墙，保持战斗视距。
     ctx.fillStyle = '#101025';
@@ -108,6 +110,49 @@ export function drawDungeonLevel(
   }
   ctx.globalCompositeOperation = 'source-over';
 
+  drawWarning(ctx, { boss, player, time, camX, camY });
+  }
+  // 深度排序实体
+  type Drawable = { y: number; draw: () => void };
+  const list: Drawable[] = [];
+  for (const m of monsters) {
+    if (m.dead) continue;
+    list.push({
+      y: m.y,
+      draw: () => {
+        // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
+        if (!overlay)
+          drawMonsterSprite(ctx, sprites, m, {
+            width: viewW,
+            height: viewH,
+            time,
+            camX,
+            camY,
+            night: 0.25,
+          });
+        if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
+          const sx = Math.round(m.x - camX) - 11;
+          const sy = Math.round(m.y - camY) - 38;
+          ctx.fillStyle = 'rgba(8,9,20,0.85)';
+          ctx.fillRect(sx - 1, sy - 1, 24, 5);
+          ctx.fillStyle = '#4a1f26';
+          ctx.fillRect(sx, sy, 22, 3);
+          ctx.fillStyle = m.role === 'summon' ? '#ff9a6a' : '#ff6b6b';
+          ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 3);
+        }
+      },
+    });
+  }
+  list.push({
+    y: player.y,
+    draw: () => !overlay && drawHero(),
+  });
+  list.sort((a, b) => a.y - b.y);
+  for (const it of list) it.draw();
+}
+
+export function drawWarning(ctx: CanvasRenderingContext2D,
+  { boss, player, time, camX, camY }: Pick<DungeonLevelView, 'boss' | 'player' | 'time' | 'camX' | 'camY'>) {
   // Boss 蓄力预警
   if (boss && !boss.dead && (boss.bossTelegraph ?? 0) > 0) {
     const b = boss;
@@ -157,41 +202,4 @@ export function drawDungeonLevel(
     ctx.fillRect(sx - 14, sy - 42, 28, 42);
   }
 
-  // 深度排序实体
-  type Drawable = { y: number; draw: () => void };
-  const list: Drawable[] = [];
-  for (const m of monsters) {
-    if (m.dead) continue;
-    list.push({
-      y: m.y,
-      draw: () => {
-        // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
-        if (!overlay)
-          drawMonsterSprite(ctx, sprites, m, {
-            width: viewW,
-            height: viewH,
-            time,
-            camX,
-            camY,
-            night: 0.25,
-          });
-        if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
-          const sx = Math.round(m.x - camX) - 11;
-          const sy = Math.round(m.y - camY) - 38;
-          ctx.fillStyle = 'rgba(8,9,20,0.85)';
-          ctx.fillRect(sx - 1, sy - 1, 24, 5);
-          ctx.fillStyle = '#4a1f26';
-          ctx.fillRect(sx, sy, 22, 3);
-          ctx.fillStyle = m.role === 'summon' ? '#ff9a6a' : '#ff6b6b';
-          ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 3);
-        }
-      },
-    });
-  }
-  list.push({
-    y: player.y,
-    draw: () => !overlay && drawHero(),
-  });
-  list.sort((a, b) => a.y - b.y);
-  for (const it of list) it.draw();
 }
