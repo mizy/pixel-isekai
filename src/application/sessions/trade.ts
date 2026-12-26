@@ -1,13 +1,14 @@
 import { present } from './battleFeedback';
 import { type Change } from '../settlements/settle';
 import { RECIPES, planCraft } from '../../crafting';
-import { MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
+import { FERRY_REWARDS, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
 import { quoteAction, type Action, type Economy } from '../../economy';
+import { AMULET_MP_REGEN } from '../../characters';
 import { getQuestView } from '../../quests';
 import { ST } from '../../story';
 import * as UI from '../../ui';
 import { panelInput } from './menuInput';
-import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
+import { BOOTS_SPEED_BONUS, OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export function createTrade(
@@ -146,7 +147,12 @@ export function createForgeMenu(
       if (action.kind === 'upgrade' && levels[action.id] < MAX_REFINE) levels[action.id]++;
       preview = { next: resolveWeaponStats(action.id, levels) };
     } else if (action.kind === 'story') {
-      preview = { goal: sideGoal() };
+      preview = {
+        goal: sideGoal(),
+        reward: action.branch === 'light'
+          ? `旅人靴 · 移速 +${Math.round(BOOTS_SPEED_BONUS * 100)}% / 药水 ×${FERRY_REWARDS.light.potion}`
+          : `星辉护符 · 回魔 +${AMULET_MP_REGEN}/秒 / 墨 ×${FERRY_REWARDS.stone.ink}`,
+      };
     } else preview = { potions: session.items.potion };
     return UI.forgePreview({
       labels: RECIPES.map((r) => r.label),

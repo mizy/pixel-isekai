@@ -124,6 +124,21 @@ export async function checkGrowth(page, check, shot) {
     const slime = g.monsters.find(m => m.kind === 'slime' && !m.dead && Math.abs(m.y - 76 * 16) < 90);
     g.killMonster(slime);
     test('pond combat restores name', g.side === 'forge');
+    g.openForge();
+    const lightPreview = g.forgeView();
+    test('ferry light preview states exact cost, delayed reward and name consequence', lightPreview.tip.includes('格伦忘记小芦的名字')
+      && lightPreview.details[0].includes('移速 +10% / 药水 ×3')
+      && lightPreview.details[1].includes('守住池岸夜潮后领取')
+      && lightPreview.details[1].includes('不可改铸')
+      && lightPreview.rows.some(r => r.name === '月光草' && r.need === 1));
+    g.forgeSel = 6;
+    const stonePreview = g.forgeView();
+    test('ferry stone preview states alternative delayed reward, no mutation or instant equip', stonePreview.tip.includes('保留小芦的名字')
+      && stonePreview.details[0].includes('回魔 +0.4/秒 / 墨 ×8')
+      && stonePreview.details[1] === lightPreview.details[1]
+      && stonePreview.rows.some(r => r.name === '哥布林耳' && r.need === 2)
+      && g.side === 'forge' && !g.equipment.boots && !g.equipment.amulet);
+    g.debugPlay();
     const both = g.collectSave(2);
     for (const branch of ['light', 'stone']) {
       g.applySave(both);

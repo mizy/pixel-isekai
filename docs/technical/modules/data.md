@@ -27,7 +27,7 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 ## 物品、怪物、交易与主线
 
 - `itemLimits()` 返回以 `ItemId` 为键的冻结上限表。`monsterBase('slime')` 直接读取共享冻结行，重复查询不分配新表。角色领域按行创建独立实例，夜潮基础生命来自 eraser 行。
-- `recipeDefinitions()` 按制作菜单顺序返回只读 `RecipeDefinition`。动作只记录内容 ID、种类或分支。配方消耗见 `RECIPE_COSTS`，商店价格、素材名、来源和修补材料见 `SHOP`。定义不引用库存、交易或任务运行时类型。
+- `recipeDefinitions()` 按制作菜单顺序返回只读 `RecipeDefinition`。动作只记录内容 ID、种类或分支。配方消耗见 `RECIPE_COSTS`，渡口支线消耗品奖励 `FERRY_REWARDS` 由预览与池岸守夜结算共用（不含常规守夜收入），商店价格、素材名、来源和修补材料见 `SHOP`。定义不引用库存、交易或任务运行时类型。
 - 初始化调用 `createTradeCatalog(recipeDefinitions())`，以物品和武器为引用目标，用已有 `createCatalog` 校验交易关系。调用方也可传入候选配方，重复动作、未知武器、无效分支或缺失引用会抛错。查询示例为 `catalog.get('forge:iron_sword')`。菜单索引变化不改变引用 ID。
 - `MAIN_QUEST` 提供主线目标、提示、进度文案格式化函数、封印条件和引导显示参数。格式化函数只接收标量。阶段选择和目标搜索由 quests 负责。
 

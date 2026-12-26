@@ -9,7 +9,7 @@ export { createCatalog, type Definition } from './schemas/catalog';
 export * from './skills/catalog';
 export { itemLimits, type ItemId } from './items/limits';
 export { monsterBase } from './monsters/base';
-export { recipeDefinitions, RECIPE_COSTS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
+export { recipeDefinitions, RECIPE_COSTS, FERRY_REWARDS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
 export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';
 export { STEP as NIGHT_STEP, melody as NIGHT_MELODY, bass as NIGHT_BASS } from './audio/score';

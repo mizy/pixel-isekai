@@ -39,6 +39,8 @@ test('共享定义逐层冻结，调用者写入失败', () => {
     [RECIPES[1], 'label'],
     [RECIPES[1].action, 'id'],
     [data.RECIPE_COSTS.forge.iron_sword, 'gel'],
+    [data.FERRY_REWARDS.light, 'potion'],
+    [data.FERRY_REWARDS.stone, 'ink'],
     [SELL_PRICES, 'ear'],
     [data.SHOP.sources, 'gel'],
     [data.MAIN_QUEST.wake.lines, 0],
