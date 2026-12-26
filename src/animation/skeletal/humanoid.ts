@@ -1,3 +1,4 @@
+import { ACTION_SAMPLING } from '../../data';
 import { combatMotion } from './combat-motion';
 import type { HumanoidPart, HumanoidSkin } from '../../assets';
 import { sampleAction, type FramePose } from '../transitions/action';
@@ -47,6 +48,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const motion = combatMotion(p, a);
   const swing = motion?.load ?? 0;
   const run = active && p.sprint;
+  const strideDistance = run ? ACTION_SAMPLING.runCycle : ACTION_SAMPLING.walkCycle;
   const cycle = a.phase * Math.PI * 2;
   const breath = Math.sin(a.time * 3);
   const beat = active ? Math.sin(cycle) : 0;
@@ -103,7 +105,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
       boot.u -
       slip * (near ? 1 : 10) +
       (motion?.advance ?? 0) * (near ? 1 : -0.35) +
-      (side ? (travel * 6.5) / unit + (near ? 1 : -2) : d * 2 * Math.abs(swing)) +
+      (side ? (travel * strideDistance) / (4 * unit) + (near ? 1 : -2) : d * 2 * Math.abs(swing)) +
       (side ? (dash ? d * 10 - 6 : jump * (d * 8 - 2 + 6 * (a.jumpPhase - 0.5))) : 0);
     const footY =
       94 - (side ? 0 : travel * (back ? -3 : 3)) - lift - jump * (near ? 53 : 46) - (dash && !near ? 5 : 0);

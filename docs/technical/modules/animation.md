@@ -12,6 +12,8 @@
 | 副作用与清理 | 更新表现状态，不决定命中 |
 | 验收场景 | 骨骼和帧序列切换时挂点协议一致 |
 
+侧面支撑脚在半个步态周期内抵消角色前移。步行、跑步分别使用 ACTION_SAMPLING 的 walkCycle、runCycle，切换时保留相位。
+
 ## 内部目录
 
 `attachments/`、`frames/`、`skeletal/`、`transitions/`。仅供本领域内部组织实现。

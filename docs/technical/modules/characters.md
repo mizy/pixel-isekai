@@ -12,6 +12,8 @@
 | 副作用与清理 | 处理本领域命令，AI 只产生意图；过期对象被拒绝且不写入 |
 | 验收场景 | 槽复用后旧目标失效，预览受伤不影响本局，过期怪物不能复活或压制 |
 
+普通移动按方向归一化，摇杆力度只在输入层决定停、走或跑。步行每秒 24 世界像素，跑步 48，保留装备、技能和攻击修正。
+
 ## 内部目录
 
 `appearance/`、`attributes/`、`behavior/`、`behavior/actions/`、`behavior/decisions/`、`behavior/perception/`、`behavior/scheduling/`、`behavior/states/`、`health/`、`monsters/`、`movement/`、`npcs/`、`player/`、`status/`。仅供本领域内部组织实现。
@@ -63,7 +65,7 @@
 
 `createPlayerMotion(arena)` 在本局 CPU Arena 中通过 `createRowPool` 预留一行，坐标、步行动画时间、动作和状态数值使用连续 Float64 列。方向和布尔标记随私有行一起换代。应用把 `reset(spawn)` 返回的当代命令挂到 `session.motion`，通过 `read('x')` 等查询投影出原有玩家字段。应用持有场景、存档和输入，生命、法力与技能冷却仍由原有实例处理。
 
-- `motion.walk(session.activeCollision(), mx, my, modifiers, dt)` 使用 `playerStep` 计算方向、速度和半径。碰撞实现只收到临时坐标。校验后提交位置，按实际距离调用 `playerStride`，完全受阻仍转向。`displace(collision, dx, dy)` 用于击退、突进、跳斩分步落地和挥剑前移，保留步行相位。
+- `motion.walk(session.activeCollision(), mx, my, modifiers, dt)` 使用 `playerStep` 计算方向、速度和半径。碰撞实现只收到临时坐标。校验后提交位置，按实际距离调用 `playerStride(distance, animT, sprint)`，完全受阻仍转向。`displace(collision, dx, dy)` 用于击退、突进、跳斩分步落地和挥剑前移，保留步行相位。
 - `relocate(point)` 只更新坐标，适用于边界纠正和回档。`teleport(point)` 同时停止移动。`respawn(point, dir)` 还会设定朝向和两秒无敌，用于复活及地牢出入。进入地牢沿用本局行，保存时仍记录地面返回点。
 - 按 `advanceProtection(dt)`、战斗冷却、`advanceTimers(dt)` 的顺序推进。`receiveHit(impact.timers)` 只接受受伤、屏障或星辉结算所需字段。`startSwing`、`advanceSwing`、`markHit`、`interrupt` 更新挥剑进度。`face`、`cast`、`barrier`、`recover`、`starlight` 处理动作和效果。旧调试脚本的属性赋值由应用适配，`session.motion` 不提供通用写入命令。
 - 回档与新局重置行，旧命令返回 false、读取抛错。销毁时调用 `dispose()`，不再接受重置。碰撞过程中换代或得到非有限坐标时丢弃结果。无新增订阅和存档字段。

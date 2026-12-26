@@ -122,15 +122,26 @@ test('arrival samples before route override, overnight and alternating schedules
   assert.equal(samples, 23);
 });
 
-test('analog speed, diagonal normalization, collision and expiry of player effects', () => {
+test('stick dead zone, walking range and outer ring select stop, walk and run', async () => {
+  const { Input } = (await runnerImport(resolve('src/input/index.ts'), { configFile: false })).module;
+  const input = Input();
+  for (const [tilt, speed] of [[0.1, 0], [0.22, 24], [0.5, 24], [0.89, 24], [0.9, 48], [1, 48], [0, 0]]) {
+    input.setAxis(tilt, 0);
+    const { x, y } = input.axis();
+    const mod = { sprint: input.isSprinting(), boots: 0, stepBonus: 0, attacking: false };
+    assert.equal(playerStep(x, y, mod, 1)?.vx ?? 0, speed);
+  }
+});
+
+test('two speeds, diagonal normalization, collision and expiry of player effects', () => {
   const mod = { sprint: false, boots: 0, stepBonus: 0, attacking: false };
   assert.equal(playerStep(0, 0, mod, 1), null);
-  assert.equal(playerStep(0.5, 0, mod, 1).vx, 37);
+  assert.equal(playerStep(0.5, 0, mod, 1).vx, 24);
   const run = playerStep(1, 1, { sprint: true, boots: 0.1, stepBonus: 0.2, attacking: true }, 1);
   assert.equal(run.dir, 'down');
-  assert.equal(run.vx, (1 / Math.sqrt(2)) * (116 * 1.3 * 0.55));
-  assert.deepEqual(playerStride(0, 1), { moving: false, animT: 1 });
-  assert.deepEqual(playerStride(13, 1), { moving: true, animT: 1.5 });
+  assert.equal(run.vx, (1 / Math.sqrt(2)) * (48 * 1.3 * 0.55));
+  assert.deepEqual(playerStride(0, 1, false), { moving: false, animT: 1 });
+  assert.deepEqual(playerStride(13, 1, false), { moving: true, animT: 1.5 });
   const p = Object.freeze({
     hurtT: 1, flashT: 0, barrierT: 1, castT: 1, recoverT: 1, attackT: 1, attackHitDone: false,
     comboT: 1, comboNext: 2, starlightT: 1, starlightCharges: 3,

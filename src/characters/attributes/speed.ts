@@ -5,7 +5,8 @@ export interface WalkingModifiers {
   readonly attacking: boolean;
 }
 
-export function walkingSpeed(mod: WalkingModifiers, analog: number): number {
-  const speed = (mod.sprint ? 116 : 74) * (1 + mod.boots + mod.stepBonus) * analog;
+// About 30 world pixels per 1.75 m character, at 1.4 m/s walking and 2.8 m/s running.
+export function walkingSpeed(mod: WalkingModifiers): number {
+  const speed = (mod.sprint ? 48 : 24) * (1 + mod.boots + mod.stepBonus);
   return mod.attacking ? speed * 0.55 : speed;
 }

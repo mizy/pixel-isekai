@@ -12,6 +12,8 @@
 | 副作用与清理 | 构建期拒绝坏引用，运行期无状态写入 |
 | 验收场景 | 重复 ID、缺失预设或不兼容布局构建失败 |
 
+ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界像素距离，供 characters 和 animation 共同读取。
+
 ## 内部目录
 
 `animations/`、`audio/`、`balance/`、`buildings/`、`characters/`、`dialogues/`、`effects/`、`equipment/`、`items/`、`maps/`、`monsters/`、`quests/`、`recipes/`、`schemas/`、`shops/`、`skills/`。仅供本领域内部组织实现。

@@ -88,13 +88,25 @@ test('row reuse, disposal and arena invalidation isolate commands, retained poin
   assert.equal(next.motion.stop(), false);
   assert.throws(() => next.player.animT, /Expired/);
   assert.equal(b.motion.walk(open, 1, 0, mod, 0.5), true);
-  assert.equal(b.player.x, 117);
+  assert.equal(b.player.x, 92);
   const c = createPlayerRuntime(createCpuArena(512));
   const run = c.reset(spawn);
   c.dispose();
   c.dispose();
   assert.equal(run.motion.protect(2), false);
   assert.throws(() => c.reset(spawn));
+});
+
+test('a second of walking then running changes cadence without resetting the phase', t => {
+  const g = game(t);
+  for (let i = 0; i < 60; i++) g.movePlayer(1 / 60);
+  assert.ok(Math.abs(g.player.x - spawn.x - 24) < 0.001);
+  assert.ok(Math.abs(g.player.animT - 24 / 26) < 0.001);
+  g.down = key => key === 'd' || key === 'shift';
+  for (let i = 0; i < 60; i++) g.movePlayer(1 / 60);
+  assert.ok(Math.abs(g.player.x - spawn.x - 72) < 0.001);
+  assert.ok(Math.abs(g.player.animT - 24 / 26 - 48 / 32) < 0.001);
+  g.dispose();
 });
 
 test('walking uses resolved distance, blocked facing and dialogue protection, knockback preserves phase', t => {

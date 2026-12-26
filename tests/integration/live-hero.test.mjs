@@ -93,7 +93,7 @@ test('support foot remains planted while moving by distance, stride loops withou
     for (const sprint of [false, true]) {
       const walk = (stride) =>
         rig({ moving: true, dir, stride, sprint }, 0, {
-          x: 100 + (dir === 'left' ? -1 : 1) * 26 * stride,
+          x: 100 + (dir === 'left' ? -1 : 1) * (sprint ? 32 : 26) * stride,
           y: 110,
         }).live;
       for (const phase of [0.125, 0.25, 0.375]) {
