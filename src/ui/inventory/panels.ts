@@ -6,7 +6,7 @@
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
-import { COLOR, H, W } from '../../data';
+import { COLOR, CONTROL_ICONS, H, W } from '../../data';
 import {
   drawCastPortrait,
   drawInnerBox,
@@ -56,6 +56,7 @@ export function drawInventoryPanel(
     drawText(ctx, '关闭', px + pw - 45, py + 8, 10, '#e8fbff', 'center', 700);
   }
   // 页签（1-4；Q/E 循环）
+  const tabIcons = [CONTROL_ICONS.bag, 2, 5, 0];
   const tabs = ['1 背包', '2 技能', '3 装备', '4 角色'];
   for (let i = 0; i < tabCount; i++) {
     const tx = tabX + i * tabStep;
@@ -68,10 +69,11 @@ export function drawInventoryPanel(
       ctx.fillStyle = COLOR.gold;
       ctx.fillRect(tx + tabW / 2 - 8, tabY + tabH - 2, 16, 2);
     }
+    drawIcon(ctx, a.icons, tabIcons[i]!, tx + 16, tabY + 3);
     drawText(
       ctx,
       tabs[i]!,
-      tx + tabW / 2,
+      tx + tabW / 2 + 10,
       tabY + 5,
       11,
       active ? '#fff6d8' : COLOR.textDim,
@@ -120,7 +122,10 @@ export function drawInventoryPanel(
         ctx.strokeRect(cx + 0.5, iy + 0.5, A.skillListW - 1, skillH - 1);
         drawText(ctx, '▶', cx + 1, iy + 4, 8, COLOR.gold, 'left', 700, false);
       }
+      ctx.globalAlpha = sk.locked ? 0.58 : 1;
       drawIcon(ctx, a.icons, sk.icon, cx + 10, iy + 1);
+      ctx.globalAlpha = 1;
+      if (sk.locked) drawText(ctx, '未解锁', cx + 107, iy + 5, 9, COLOR.textDim, 'left', 600, false);
       drawText(
         ctx,
         sk.name,
@@ -136,7 +141,7 @@ export function drawInventoryPanel(
         drawText(ctx, slotKeys[eqSlot] ?? '', cx + A.skillListW - 6, iy + 4, 9, '#ffe89a', 'right', 800);
       }
       for (let r = 0; r < sk.maxRank; r++) {
-        const pxr = cx + A.skillListW - 38 + r * 8;
+        const pxr = cx + A.skillListW - 44 + r * 8;
         ctx.fillStyle = r < sk.rank ? COLOR.gold : 'rgba(80,88,130,0.95)';
         ctx.fillRect(pxr, iy + 7, 6, 6);
         ctx.fillStyle = r < sk.rank ? '#fff6c0' : 'rgba(30,34,60,0.95)';
@@ -193,9 +198,9 @@ export function drawInventoryPanel(
       }
       drawText(
         ctx,
-        '装备到技能槽（数字键 1/2/3）',
+        view.touch ? '轻点槽位装备技能' : '装备到技能槽（数字键 1/2/3）',
         A.detailX + 2,
-        A.detailY + 98,
+        A.detailY + 91,
         9,
         COLOR.gold,
         'left',
@@ -211,10 +216,12 @@ export function drawInventoryPanel(
         ctx.strokeStyle = on ? COLOR.gold : 'rgba(127,231,255,0.4)';
         ctx.lineWidth = 1;
         ctx.strokeRect(bx + 0.5, by + 0.5, A.slotBtnW - 1, A.slotBtnH - 1);
+        const equipped = list.find(row => row.equippedSlot === i);
+        if (equipped) drawIcon(ctx, a.icons, equipped.icon, bx + 4, by + 4);
         drawText(
           ctx,
           `槽${i + 1} ${slotKeys[i]}`,
-          bx + A.slotBtnW / 2,
+          bx + A.slotBtnW / 2 + (equipped ? 9 : 0),
           by + 7,
           9,
           on ? '#fff6d8' : COLOR.text,
@@ -241,7 +248,6 @@ export function drawInventoryPanel(
         'center',
         700,
       );
-      if (view.skillMsg) drawText(ctx, view.skillMsg, W / 2, 226, 10, '#fff2b0', 'center', 600, false);
     }
   } else if (view.tab === 2) {
     drawEquipment(ctx, a, view);
@@ -330,6 +336,7 @@ export function drawInventoryPanel(
     });
   }
 
+  const message = (view.tab === 1 || view.tab === 2) && view.skillMsg;
   const bottomHint =
     view.tab === 1
       ? view.touch
@@ -344,11 +351,11 @@ export function drawInventoryPanel(
           : 'Q / E 或 1–4 切换页签 · B / Esc 关闭 · H 使用回复药水';
   drawText(
     ctx,
-    view.tab === 2 && view.skillMsg ? view.skillMsg : bottomHint,
+    message || bottomHint,
     W / 2,
     py + ph - 20,
     10,
-    COLOR.textDim,
+    message ? '#fff2b0' : COLOR.textDim,
     'center',
     500,
   );

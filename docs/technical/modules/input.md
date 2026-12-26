@@ -21,3 +21,5 @@
 Input 返回冻结的命令和查询表。setTouchMode、setPanelOffset 修改坐标策略，rebindPointerTarget 切换当前画布。dispose 清除键鼠监听和按住状态。触摸控件的 destroy 同时取消连按定时器。
 
 应用把界面模式、页签和三枚技能槽的按键传给 `touchActions(id, mode, panelTab, slots)`，由 bindings 返回本次逻辑键。松开时使用按下时记住的键，防止切换菜单留下按住状态。pointer 独占画布监听、坐标变换和一次性点击，换画布、失焦或销毁时丢弃未消费的点击。键盘与触屏不读取游戏会话。
+
+触控层通过 `mountTouchControls(handlers, icons)` 接收只读的普攻、药水、交互、行囊和暂停格号，无需导入 data。返回值的 `update(state)` 将 `attackLocked`、`potions`、三个槽的格号与冷却映射为 DOM 图案和角标。锁定优先于冷却和法力不足，按下仍转发原操作，由玩法判定结果。面板和标题隐藏触控层，`destroy()` 释放按键、摇杆与节点。

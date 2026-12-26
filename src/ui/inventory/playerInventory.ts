@@ -1,5 +1,5 @@
 import {
-  ACTIVE_SKILL_BY_ID, ACTIVE_SKILL_RANK_KEY, OUTFIT_BY_ID, SKILL_SLOT_LABELS, type ActiveSkillId,
+  ACTIVE_SKILL_BY_ID, ACTIVE_SKILL_RANK_KEY, CONTROL_ICONS, OUTFIT_BY_ID, SKILL_SLOT_LABELS, type ActiveSkillId,
 } from '../../data';
 import { SELL_PRICES } from '../../economy';
 import type { InventoryView } from './view';
@@ -57,9 +57,9 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const outfitDef = OUTFIT_BY_ID[outfitId];
   const weapon = facts.weapon;
   const allItems = [
-    { name: '回复药水', icon: 6, count: facts.items.potion, desc: 'H 饮用 · 恢复 40 生命' },
+    { name: '回复药水', icon: CONTROL_ICONS.potion, count: facts.items.potion, desc: 'H 饮用 · 恢复 40 生命' },
     { name: '金币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
-    { name: '墨', icon: 100, count: facts.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
+    { name: '墨', icon: 1, count: facts.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
     ...(facts.hasOutfit
       ? [
           outfitId === 'civil'
@@ -108,7 +108,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     inventorySkillRow(
       facts.skill('slash'),
       '基础斩击',
-      4,
+      CONTROL_ICONS.attack,
       'J · 3 段连击',
       facts.equipment.sword && weapon
         ? `${weapon.name} · 每段 ${facts.swordDamage} 基础伤害 · 第 3 段重击击退`

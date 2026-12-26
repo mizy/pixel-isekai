@@ -53,3 +53,5 @@ Game 装配玩家动作、经验结算、NPC 行动、拾取、菜单与场景�
 ## 会话接入与生命周期
 
 用 `sessionPort(readKeys, writeKeys)` 在组装时投影能力。命令采用延迟读取，互相调用的工厂无需提前安装占位实现。示例为 `createControls(controlsPort(session))`。游戏切换前先解除旧事件和临时动作，再由对应的遭遇命令决定弹道去留。销毁时依次关闭领域实例、释放资源与登记表。
+
+触屏设备在首次测量前设置触屏样式。横屏从视口扣除安全区和边距，按 480×270 等比居中。浏览器用 `mountTouchControls(handlers, CONTROL_ICONS)` 注入 data 的图标映射，仅在游玩时调用 `update(game.touchHudState())`。快照包含 `attackLocked`、`potions` 和三个技能槽，销毁时调用 `destroy()`。

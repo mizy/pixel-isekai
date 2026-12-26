@@ -3,7 +3,7 @@ import type { QuestGuide } from '../quests/guide';
 import { drawQuestTracker } from '../quests/tracker';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
-import { COLOR, W } from '../../data';
+import { COLOR, CONTROL_ICONS, W } from '../../data';
 import { drawBar, drawInnerBox, drawPanel, drawText, textWidth } from '../components/paint';
 
 export interface UiMarker {
@@ -93,53 +93,34 @@ export function drawSkillBar(
   size: number,
   gap: number,
   time: number,
+  availableMp = Infinity,
 ): void {
   for (let i = 0; i < 3 && i < slots.length; i++) {
     const s = slots[i]!;
     const sx = Math.round(x + i * (size + gap));
-    drawInnerBox(ctx, sx, y, size, size, s.locked ? 0.38 : 0.76);
-    const ready = !s.locked && s.cd <= 0.01;
-    ctx.strokeStyle = s.locked ? 'rgba(120,128,160,0.5)' : ready ? s.color : 'rgba(90,98,140,0.7)';
+    const compact = size < 36;
+    const cooling = !s.locked && s.cd > 0.01;
+    const ready = !s.locked && !cooling && availableMp >= s.mp;
+    drawInnerBox(ctx, sx, y, size, size, 0.84);
+    ctx.strokeStyle = ready ? s.color : '#777c99';
     ctx.lineWidth = ready ? 1.5 + Math.sin(time * 5 + i) * 0.5 : 1;
     ctx.strokeRect(sx + 0.5, y + 0.5, size - 1, size - 1);
-    const ico = 16;
-    const ix = sx + Math.round((size - ico) / 2);
-    const iy = y + Math.round((size - ico) / 2) - (size >= 36 ? 1 : 0);
-    ctx.globalAlpha = s.locked ? 0.35 : 1;
-    drawIcon(ctx, a.icons, s.icon, ix, iy);
+    ctx.globalAlpha = ready ? 1 : 0.64;
+    drawIcon(ctx, a.icons, s.icon, sx + 10, y + 2, compact ? 1 : 1.5);
     ctx.globalAlpha = 1;
-    drawText(ctx, s.key, sx + 3, y + 2, 8, ready ? COLOR.gold : COLOR.textDim, 'left', 800, false);
-    if (size >= 36)
-      drawText(
-        ctx,
-        `${s.mp}MP`,
-        sx + size - 3,
-        y + size - 10,
-        8,
-        s.locked ? COLOR.textDim : '#9be6ff',
-        'right',
-        700,
-        false,
-      );
-    if (s.locked) {
-      ctx.fillStyle = 'rgba(8,9,22,0.5)';
-      ctx.fillRect(sx + 1, y + 1, size - 2, size - 2);
-      drawText(ctx, '锁', sx + size / 2, y + size / 2 - 5, 10, '#c9d2e8', 'center', 700);
-    } else if (s.cd > 0.01) {
-      const p = Math.max(0, Math.min(1, s.cd / Math.max(0.01, s.cdMax)));
-      ctx.fillStyle = 'rgba(6,7,16,0.68)';
-      ctx.fillRect(sx + 1, y + 1 + Math.round((size - 2) * (1 - p)), size - 2, Math.round((size - 2) * p));
-      drawText(
-        ctx,
-        s.cd >= 1 ? String(Math.ceil(s.cd)) : s.cd.toFixed(1),
-        sx + size / 2,
-        y + size / 2 - 6,
-        size >= 36 ? 12 : 10,
-        '#fff3c4',
-        'center',
-        800,
-      );
+    if (cooling) {
+      const remaining = Math.min(1, s.cd / Math.max(0.01, s.cdMax));
+      const height = Math.round((size - 2) * remaining);
+      ctx.fillStyle = '#06071088';
+      ctx.fillRect(sx + 1, y + size - 1 - height, size - 2, height);
     }
+    // 遮罩之后绘字。键位、状态和消耗各占一角，短冷却不提前显示 0。
+    drawText(ctx, s.key, sx + 3, y + 3, 9, ready ? COLOR.gold : COLOR.textDim, 'left', 800, false);
+    const seconds = s.cd >= 1 ? String(Math.ceil(s.cd)) : Math.max(0.1, s.cd).toFixed(1);
+    const status = s.locked ? '锁' : cooling ? seconds : ready ? '' : 'MP';
+    if (status) drawText(ctx, status, sx + 3, y + size - 11, 9, '#fff3c4', 'left', 800);
+    if (!compact && status !== 'MP')
+      drawText(ctx, s.mp + 'MP', sx + size - 2, y + size - 10, 8, '#9be6ff', 'right', 700, false);
   }
 }
 
@@ -260,7 +241,7 @@ function drawTouchHud(
   if (d.comboActive && d.comboStage !== undefined) {
     drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
   }
-  if (promptY === undefined && d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
+  if (promptY === undefined && d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time, d.mp);
 }
 
 export function drawHud(
@@ -296,9 +277,10 @@ export function drawHud(
   // v1.6：左下武器/连段 + 3 个主动技能槽
   if (d.weaponName) {
     const combo = d.comboActive && d.comboStage !== undefined ? ` · 连段 ${d.comboStage + 1}/3` : '';
-    drawText(ctx, `${d.weaponName}${combo}`, 9, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
+    drawIcon(ctx, a.icons, CONTROL_ICONS.attack, 8, 182);
+    drawText(ctx, `${d.weaponName}${combo}`, 27, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
   }
-  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time);
+  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time, d.mp);
 
   // 交互提示
   if (d.prompt) {

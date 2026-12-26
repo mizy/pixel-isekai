@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['actions', 'player', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue',
@@ -59,7 +59,11 @@ export function createControls(
     }
     const p = session.player;
     const combo = p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1;
-    return { skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo };
+    return {
+      skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
+      attackLocked: !session.equipment.sword || !session.weaponDef(),
+      potions: session.items.potion,
+    };
   }
 
   // ---------- 主更新 ----------

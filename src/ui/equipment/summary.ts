@@ -1,4 +1,4 @@
-import { OUTFIT_BY_ID } from '../../data';
+import { CONTROL_ICONS, OUTFIT_BY_ID } from '../../data';
 import type { InventoryView } from '../inventory/view';
 
 type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number }>;
@@ -28,7 +28,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
         name: weapon
           ? `${weapon.name}  →  ${next.name} · ${facts.nextOwned ? '切换' : next.price + ' 金购入'}`
           : '未持武器',
-        icon: weapon?.icon ?? 4,
+        icon: weapon?.icon ?? CONTROL_ICONS.attack,
         desc: weapon
           ? `攻 ${weapon.atkBonus}→${next.atkBonus}   速 ${weapon.speed}→${next.speed}   暴 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
           : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',

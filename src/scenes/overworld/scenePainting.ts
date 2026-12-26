@@ -163,7 +163,7 @@ export function createScenePainting(
     }
     if (session.mode === 'slots') {
       if (!session.portrait)
-        UI.drawTitleScreen(ctx, session.assets, session.uiTime, session.input.touchMode, session.titleView());
+        UI.drawTitleBackdrop(ctx, session.assets, session.uiTime);
       drawSlotsPanel(ctx, session.assets, session.slotsView(), session.uiTime);
       return;
     }

@@ -39,7 +39,11 @@ body {
   touch-action: none;
 }
 
-/* ---------- 触屏虚拟摇杆与按键（v1.6 重排：右下大普攻 + 3 技能 + 交互/药水，左上/右上小按钮） ---------- */
+body.touch:not(.portrait) #app {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---------- 触屏虚拟摇杆、战斗与面板按键 ---------- */
 body.touch {
   -webkit-touch-callout: none;
   overscroll-behavior: none;
@@ -99,60 +103,57 @@ body.touch {
 }
 
 .tbtn {
+  --icon-size: 28px;
+  --rim: #a6bfdd;
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   border-radius: 50%;
-  background: rgba(26, 28, 51, 0.58);
-  border: 2px solid rgba(127, 231, 255, 0.42);
-  color: #f2f0e6;
+  background: linear-gradient(#263552e8, #0d1124f0);
+  border: 2px solid var(--rim);
+  color: #fff5db;
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
+  text-shadow: 0 1px 2px #000;
   pointer-events: auto;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
-  transition: transform 0.06s ease-out, background 0.06s ease-out, border-color 0.12s ease-out;
-  overflow: hidden;
+  box-shadow: 0 2px 0 1px #080a19bf, inset 0 2px #ffffff24, inset 0 -3px #06091d8c;
+  transition: background-color .08s, border-color .12s;
 }
 
-.tbtn .tlabel {
-  position: relative;
-  z-index: 2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-}
-
+.tbtn > * { pointer-events: none; }
 .tbtn .ico {
-  position: relative;
-  z-index: 2;
-  width: 24px;
-  height: 24px;
+  width: var(--icon-size);
+  height: var(--icon-size);
   background-image: var(--icons-url);
-  background-size: 192px 48px;
+  background-size: 800% 300%;
   background-repeat: no-repeat;
   image-rendering: pixelated;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+  filter: drop-shadow(0 1px #0009);
 }
 
-.tbtn .cd {
+/* 徽标独立于图案与短名，冷却时扇形只压暗图案。 */
+.tbtn .cd:not(:empty) {
   position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  font-weight: 800;
-  color: #fff3c4;
-  text-shadow: 0 1px 3px #000;
-  pointer-events: none;
+  top: -9px;
+  right: -4px;
+  z-index: 2;
+  min-width: 17px;
+  padding: 1px 3px;
+  border: 1px solid var(--rim);
+  border-radius: 5px;
+  color: #fff2b0;
+  background: #0a0e20;
+  font: 800 12px/14px system-ui;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
+.tbtn .tlabel { z-index: 1; }
 
 .tbtn.cooling::before {
   content: "";
@@ -160,175 +161,118 @@ body.touch {
   inset: 0;
   z-index: 1;
   border-radius: 50%;
-  background: conic-gradient(rgba(6, 7, 16, 0.74) var(--cd, 0deg), transparent 0);
+  background: conic-gradient(#030417ad var(--cd, 0deg), transparent 0);
   pointer-events: none;
 }
 
-.tbtn.cooling .ico {
-  filter: brightness(0.5) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
-}
-
+.tbtn:not(.ready):is(.s1,.s2,.s3):not(.cooling),
 .tbtn.locked {
-  opacity: 0.52;
-  border-color: rgba(120, 128, 160, 0.5);
+  --rim: #9297b3;
+  color: #d2daee;
+  background: #14172be6;
 }
-
-.tbtn.ready {
-  border-color: rgba(240, 199, 90, 0.78);
+.tbtn.locked .ico { filter: saturate(.36) brightness(.8); }
+.tbtn.held, .tbtn:active {
+  border-color: #fff4a9;
+  background: #774a29;
+  box-shadow: inset 0 3px 5px #171022, 0 0 8px #ffda78ad;
 }
+.tbtn.held .ico { transform: translateY(2px); }
 
-.tbtn.held,
-.tbtn:active {
-  background: rgba(240, 199, 90, 0.45);
-  border-color: #f0c75a;
-  transform: scale(0.94);
-}
-
-/* 右下：大普攻 + 3 技能弧形排布 */
+/* 右下普攻键与两排小键。触点固定，按住只压低图案。 */
 .tbtn.a {
+  --icon-size: 40px;
+  --rim: #ffcd68;
   right: calc(var(--sa-r) + 14px);
   bottom: calc(var(--sa-b) + 12px);
   width: 76px;
   height: 76px;
   font-size: 14px;
-  border-color: rgba(240, 199, 90, 0.72);
-  background: rgba(46, 38, 24, 0.66);
 }
-
 .tbtn.s1 {
+  --rim: #ffac62;
   right: calc(var(--sa-r) + 98px);
   bottom: calc(var(--sa-b) + 14px);
   width: 56px;
   height: 56px;
-  border-color: rgba(255, 176, 102, 0.72);
-  background: rgba(58, 34, 22, 0.62);
 }
-
 .tbtn.s2 {
-  right: calc(var(--sa-r) + 58px);
-  bottom: calc(var(--sa-b) + 92px);
+  --rim: #cea5ff;
+  right: calc(var(--sa-r) + 64px);
+  bottom: calc(var(--sa-b) + 96px);
   width: 54px;
   height: 54px;
-  border-color: rgba(201, 184, 255, 0.72);
-  background: rgba(36, 30, 74, 0.64);
 }
-
 .tbtn.s3 {
-  right: calc(var(--sa-r) + 120px);
+  --rim: #8feaff;
+  right: calc(var(--sa-r) + 126px);
   bottom: calc(var(--sa-b) + 82px);
   width: 52px;
   height: 52px;
-  border-color: rgba(127, 231, 255, 0.72);
-  background: rgba(24, 46, 62, 0.64);
 }
-
-.tbtn.e {
-  right: calc(var(--sa-r) + 166px);
-  bottom: calc(var(--sa-b) + 20px);
-  width: 48px;
-  height: 48px;
-  font-size: 11px;
-  border-color: rgba(139, 232, 143, 0.68);
-}
-
-.tbtn.h {
-  right: calc(var(--sa-r) + 10px);
-  bottom: calc(var(--sa-b) + 96px);
+.tbtn.e, .tbtn.h {
+  --icon-size: 24px;
   width: 46px;
   height: 46px;
   font-size: 11px;
-  border-color: rgba(255, 107, 107, 0.68);
+}
+.tbtn.e {
+  --rim: #93e8b6;
+  right: calc(var(--sa-r) + 166px);
+  bottom: calc(var(--sa-b) + 20px);
+}
+.tbtn.h {
+  --rim: #ff979b;
+  right: calc(var(--sa-r) + 10px);
+  bottom: calc(var(--sa-b) + 96px);
 }
 
-/* 左上「行囊」/ 右上「暂停」小按钮 */
 .tbtn.mini {
+  --icon-size: 24px;
   top: calc(var(--sa-t) + 8px);
-  width: 54px;
-  height: 32px;
-  border-radius: 10px;
+  width: 62px;
+  height: 44px;
+  border-radius: 9px;
+  flex-direction: row;
+  gap: 3px;
+}
+.tbtn.mini.bag { left: calc(var(--sa-l) + 8px); }
+.tbtn.mini.pause { right: calc(var(--sa-r) + 8px); }
+
+/* 两侧留白不足时避开状态栏和地图，成对放在摇杆上方。 */
+.narrow-sides .tbtn.mini {
+  top: auto;
+  bottom: calc(var(--sa-b) + clamp(92px, 22vmin, 128px) + 24px);
+  width: 48px;
+  flex-direction: column;
+  gap: 0;
   font-size: 11px;
-  background: rgba(26, 28, 51, 0.56);
-  border-color: rgba(127, 231, 255, 0.45);
 }
+.narrow-sides .tbtn.pause { left: calc(var(--sa-l) + 64px); right: auto; }
 
-.tbtn.mini.bag {
-  left: calc(var(--sa-l) + 8px);
-}
-
-.tbtn.mini.pause {
-  right: calc(var(--sa-r) + 8px);
-}
-
-/* 横屏手机（如 844×390）：整体再收一档，给画面中心让出空间 */
 @media (max-height: 430px) {
-  #joystick {
-    width: 96px;
-    height: 96px;
-  }
-  .tbtn.a {
-    width: 68px;
-    height: 68px;
-  }
-  .tbtn.s1 {
-    width: 50px;
-    height: 50px;
-    right: calc(var(--sa-r) + 88px);
-  }
-  .tbtn.s2 {
-    width: 48px;
-    height: 48px;
-    right: calc(var(--sa-r) + 50px);
-    bottom: calc(var(--sa-b) + 80px);
-  }
-  .tbtn.s3 {
-    width: 48px;
-    height: 48px;
-    right: calc(var(--sa-r) + 108px);
-    bottom: calc(var(--sa-b) + 74px);
-  }
-  .tbtn.e {
-    right: calc(var(--sa-r) + 148px);
-    width: 44px;
-    height: 44px;
-  }
-  .tbtn.h {
-    width: 42px;
-    height: 42px;
-    right: calc(var(--sa-r) + 8px);
-    bottom: calc(var(--sa-b) + 134px);
-  }
+  .tbtn { --icon-size: 24px; font-size: 11px; }
+  .tbtn.a { --icon-size: 34px; width: 68px; height: 68px; font-size: 13px; }
+  .tbtn.s1 { width: 50px; height: 50px; right: calc(var(--sa-r) + 88px); }
+  .tbtn.s2, .tbtn.s3 { width: 48px; height: 48px; bottom: calc(var(--sa-b) + 88px); }
+  .tbtn.s2 { right: calc(var(--sa-r) + 62px); }
+  .tbtn.s3 { right: calc(var(--sa-r) + 118px); }
+  .tbtn.e { right: calc(var(--sa-r) + 146px); }
+  .tbtn.h { bottom: calc(var(--sa-b) + 88px); }
 }
 
-/* 极矮横屏（如 320 高）进一步收拢 */
 @media (max-height: 340px) {
-  #joystick {
-    width: 84px;
-    height: 84px;
-  }
-  .tbtn.a {
-    width: 60px;
-    height: 60px;
-  }
-  .tbtn.s1,
-  .tbtn.s2,
-  .tbtn.s3 {
-    width: 44px;
-    height: 44px;
-  }
+  #joystick { width: 84px; height: 84px; }
+  .narrow-sides .tbtn.mini { bottom: calc(var(--sa-b) + 105px); }
+  .tbtn.a { --icon-size: 32px; width: 60px; height: 60px; }
+  .tbtn.s1, .tbtn.s2, .tbtn.s3, .tbtn.e, .tbtn.h { width: 44px; height: 44px; }
+  .tbtn.s1 { right: calc(var(--sa-r) + 82px); }
+  .tbtn.e { right: calc(var(--sa-r) + 134px); }
+  .tbtn.s2, .tbtn.s3, .tbtn.h { bottom: calc(var(--sa-b) + 80px); }
 }
 
-/* 触屏：弹窗 / 面板全部支持点击热区，隐藏会遮挡头像与文字的摇杆/攻击键 */
-body.touch[data-game-mode="dialogue"] #touch-controls,
-body.touch[data-game-mode="panel"] #touch-controls,
-body.touch[data-game-mode="help"] #touch-controls,
-body.touch[data-game-mode="forge"] #touch-controls,
-body.touch[data-game-mode="shop"] #touch-controls,
-body.touch[data-game-mode="anchor"] #touch-controls,
-body.touch[data-game-mode="slots"] #touch-controls,
-body.touch[data-game-mode="ending"] #touch-controls {
-  display: none;
-}
-
+/* 画布与竖屏快捷键直接接收面板输入。隐藏整层，避免透明按键抢占触点。 */
+body:not([data-game-mode="play"]) #touch-controls,
 body:not([data-ready]) #touch-controls,
 body[data-ready] #cover,
 #actions {
@@ -372,9 +316,6 @@ body.touch.portrait #app {
   position: fixed;
   inset: 0;
 }
-body.touch.portrait:is([data-game-mode="title"],[data-game-mode="prologue"]) #touch-controls {
-  display: none;
-}
 body.touch.portrait #actions:not(:empty) {
   display: flex;
   flex-wrap: wrap;
@@ -385,7 +326,6 @@ body.touch.portrait #actions:not(:empty) {
   gap: 8px;
 }
 #actions button { flex: 1; font-size: 14px; padding: 5px; }
-body.touch.portrait .tbtn.locked .cd { display: none; }
 body.touch.portrait .tbtn.mini { height: 40px; width: 68px; font-size: 14px; }
 body.touch.portrait #joystick { bottom: calc(var(--bottom) + 30px); }
 @media (max-width: 360px) {
@@ -446,7 +386,6 @@ body.touch.portrait[data-ready]:is([data-game-mode="title"],[data-game-mode="pau
   background: #09152dcc;
   color: #fff1c9;
 }
-body.touch.portrait[data-game-mode="pause"] #touch-controls { display:none; }
 body.touch.portrait[data-game-mode="play"] #touch-controls {
   background: linear-gradient(#05081755, transparent 15%, transparent 72%, #060d21a6);
 }

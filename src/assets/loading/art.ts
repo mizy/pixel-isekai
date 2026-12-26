@@ -433,7 +433,7 @@ export function drawHdPortrait(
   ctx.imageSmoothingEnabled = prevSmooth;
 }
 
-/** 图标 16x16，8 列 2 行；size 可指定整数缩放后的显示尺寸 */
+/** 图标 16×16，8 列 3 行。scale 控制显示倍率 */
 export function drawIcon(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,

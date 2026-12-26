@@ -61,6 +61,29 @@ test('标题只查询最新槽位，同时间保留首槽，键盘确认与触�
   assert.deepEqual(game.calls.slice(3), ['menu', 'unlock', 'menu', 'menu']);
 });
 
+test('两行与三行标题只响应可见行，存档卡片、按钮与行间空隙互不抢占', () => {
+  for (const saved of [false, true]) {
+    const menu = scenes.titleMenu(0, [null, saved ? 8 : null, null], () => '存档');
+    const count = menu.view.items.length;
+    const hit = (y) => scenes.titleNavigation(menu, scenes.titleKeys(() => false), { x: W / 2, y }).action;
+    const actions = saved ? [1, 'new', 'manage'] : ['new', 'manage'];
+    assert.ok(T.rowY(0, count) > 82 && T.rowY(count - 1, count) + T.h < 226);
+    actions.forEach((action, i) => {
+      const top = T.rowY(i, count);
+      assert.equal(hit(top - 1), null);
+      assert.equal(hit(top + T.h / 2), action);
+      assert.equal(hit(top + T.h + 1), null);
+    });
+  }
+  const hit = (x, y) => scenes.slotNavigation('manage', 0, null, () => false, { x, y });
+  const y = S.cardY0 + S.cardStep;
+  assert.deepEqual(hit(S.mainBtnX, y + 1), [{ kind: 'select', slot: 1 }]);
+  assert.deepEqual(hit(S.mainBtnX, y + S.btnOffY), [{ kind: 'activate', slot: 1 }]);
+  assert.deepEqual(hit(S.delBtnX, y + S.cardH + 1), []);
+  assert.deepEqual(hit(S.footX[2], S.footY + S.footH - 1), [{ kind: 'back' }]);
+  assert.deepEqual(hit(S.footX[2], S.footY + S.footH + 1), []);
+});
+
 test('覆盖弹窗隔离输入，取消不启动，退出与另一实例均不继承确认', () => {
   const a = menu([1, null, null]);
   const b = menu();

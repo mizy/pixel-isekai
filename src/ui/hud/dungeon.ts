@@ -1,8 +1,8 @@
 // 地牢 HUD 与死亡遮罩（480×270 逻辑画布；绘制只读取视图与资源）
 import { bossLabels } from './notices';
-import type { Assets } from '../../assets';
+import { drawIcon, type Assets } from '../../assets';
 import { drawVitals, plaque } from './vitals';
-import { COLOR, H, W } from '../../data';
+import { COLOR, CONTROL_ICONS, H, W } from '../../data';
 import {
   drawBar,
   drawInnerBox,
@@ -78,7 +78,7 @@ export function drawDungeonHud(
     if (d.comboActive && d.comboStage !== undefined)
       drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
     if (promptY === undefined && d.skillSlots)
-      drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
+      drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time, d.mp);
     return;
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
@@ -91,9 +91,10 @@ export function drawDungeonHud(
   // v1.6：左下武器/连段 + 3 技能槽
   if (d.weaponName) {
     const combo = d.comboActive && d.comboStage !== undefined ? ` · 连段 ${d.comboStage + 1}/3` : '';
-    drawText(ctx, `${d.weaponName}${combo}`, 9, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
+    drawIcon(ctx, a.icons, CONTROL_ICONS.attack, 8, 182);
+    drawText(ctx, `${d.weaponName}${combo}`, 27, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
   }
-  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time);
+  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time, d.mp);
 
   // 交互提示
   if (d.prompt) {

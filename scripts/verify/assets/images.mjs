@@ -105,9 +105,12 @@ export async function validateImages({ data: d, assets }, read = readFileSync) {
     assert(Number.isInteger(castStart) && castStart >= 0 && castStart + columns <= columns ** 2, 'cast frames');
     for (const index of Object.values(assets.CAST_CELL)) assert(index >= 0 && index < columns ** 2, 'cast cell');
     assert.deepEqual([result.fireball.width, result.fireball.height], [16, 16], 'fireball canvas');
-    assert.deepEqual([result.icons.width, result.icons.height], [128, 32], 'icons');
-    for (const { icon, id } of [...d.ACTIVE_SKILLS, ...d.WEAPONS]) {
-      assert(Number.isInteger(icon) && icon >= 0 && icon < 16, id + ' icon');
+    assert.deepEqual([result.icons.width, result.icons.height], [128, 48], 'icons');
+    const controls = Object.entries(d.CONTROL_ICONS).map(([id, icon]) => ({ id, icon }));
+    const actions = [...d.ACTIVE_SKILLS, ...controls];
+    assert.equal(new Set(actions.map(a => a.icon)).size, actions.length, 'duplicate action icon');
+    for (const { icon, id } of [...actions, ...d.WEAPONS]) {
+      assert(Number.isInteger(icon) && icon >= 0 && icon < 24, id + ' icon');
     }
     for (const guardKind of new Set(['slime', 'goblin', ...d.STRONGHOLDS.map(s => s.guardKind)])) {
       const sprite = result.sprites[guardKind];

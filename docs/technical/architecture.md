@@ -203,6 +203,8 @@ src/
 | `public/assets/`、`src/assets/`、`src/data/` | 可发布文件、运行时加载与缓存、只读玩法和表现定义三者分开 |
 | `tests/` | unit、integration、architecture、visual、performance、e2e 分别验证规则、协作、边界、画面、性能和主流程 |
 
+目录树中的 `data/skills` 和 `data/balance` 定义技能与固定操作的图标格号。`application/sessions` 将当前槽位投影给 `input/touch` 和 `ui/hud`，行囊按相同的技能 ID 取图。
+
 文中的 Game 指 `application` 组装的一局游戏。Arena、Pool、任务和渲染通道均由目录树中对应的模块承担。图中省略 `src/` 前缀。
 
 ## 最终目标架构
@@ -255,6 +257,10 @@ flowchart TB
     Ports --> ViewPort["presentationFor · 场景绘制与 HUD"]
     Ports --> ScenePort["worldSceneFor · 世界快照与帧查询"]
     ViewPort --> HUD
+    Data -->|图标格号| HUD
+    Data -->|固定操作图标| Browser["application/browser · 安全区与触控层"]
+    Ports -->|技能槽、武器和药水快照| Browser
+    Browser -->|挂载与更新| Input
     ScenePort --> Camera["graphics/camera · 相机与可见区"]
     Camera --> Scene["地形、建筑、人物与挂点"]
     Events --> FX["技能、环境、灯光、镜头反馈"]

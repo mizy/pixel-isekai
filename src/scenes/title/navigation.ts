@@ -20,8 +20,8 @@ export function titleMenu(
   }
   const items: TitleMenuView['items'][number][] = [];
   if (latest !== null) items.push({ label: '继续游戏', sub: summary(latest) });
-  items.push({ label: '新游戏', sub: '从第一幕 · 现代《没画完的稿》开始' });
-  items.push({ label: '存档管理', sub: '读取 / 删除（二次确认）/ 导出与导入 JSON' });
+  items.push({ label: '新游戏', sub: '第一幕 · 没画完的稿' });
+  items.push({ label: '存档管理', sub: '读取、删除、导入或导出存档' });
   return { view: { sel: Math.min(selection, items.length - 1), items }, latest };
 }
 
@@ -66,7 +66,7 @@ export function titleNavigation(
   let selection = movement.selection;
   let activate = keys.activate;
   for (let i = 0; i < count; i++) {
-    if (inside(click, T.x, T.y + i * (T.h + T.gap), T.w, T.h)) {
+    if (inside(click, T.x, T.rowY(i, count), T.w, T.h)) {
       selection = i;
       activate = true;
     }

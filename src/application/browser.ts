@@ -5,7 +5,7 @@ import { exposePreview, localPreview } from './preview';
 import { paintGpuOverlay } from '../scenes';
 import { createFireflyKernel, createSparkKernel } from '../effects';
 import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
-import { H, W } from '../data';
+import { CONTROL_ICONS, H, W } from '../data';
 import type { FireHitListener, FireHitSource } from '../graphics';
 import {
   Input,
@@ -73,10 +73,15 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     document.body.classList.toggle('portrait', portrait);
     const tall = portrait && isTouchDevice;
     const margin = isTouchDevice && !tall ? 8 : 0;
-    const raw = Math.min((vw - margin) / W, (vh - margin) / H);
+    // 横屏画布居中在 #app 的安全区内。指针和 HUD 均从同一画布读取实际边界。
+    const pad = getComputedStyle(app);
+    const width = vw - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    const height = vh - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+    const raw = Math.min((width - margin) / W, (height - margin) / H);
     const cssScale = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
     const cssW = tall ? vw : Math.max(1, Math.floor(W * cssScale));
     const cssH = tall ? vh : Math.max(1, Math.floor(H * cssScale));
+    document.body.classList.toggle('narrow-sides', !tall && width - cssW < 144);
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;
     const dpr = window.devicePixelRatio || 1;
@@ -288,12 +293,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     }
   }
 
+  document.body.classList.toggle('touch', isTouchDevice);
   fitCanvas();
 
   const heldTouchKeys = new Map<TouchButtonId, string[]>();
   let touchControls: TouchControlHandle | null = null;
   if (isTouchDevice) {
-    document.body.classList.add('touch');
     touchControls = mountTouchControls({
       onDown: (id) => {
         const keys = game?.touchKeys(id) ?? [];
@@ -305,7 +310,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         if (keys.length) input.releaseVirtual(...keys);
       },
       onAxis: (x, y) => input.setAxis(x, y),
-    });
+    }, CONTROL_ICONS);
     document.body.appendChild(touchControls.root);
   }
 
@@ -442,7 +447,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       requestAnimationFrame(frame);
       return;
     }
-    // 供 CSS 判断是否隐藏会遮挡弹窗的触屏摇杆/按键（play / pause / title 保留）
     runtime.advance(Math.max(0, (now - last) / 1000), simulate);
     last = now;
     if (document.body.dataset.gameMode !== game.mode) syncMode(game);

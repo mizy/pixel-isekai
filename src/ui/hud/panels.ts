@@ -4,7 +4,7 @@ import { drawPanel, drawText } from '../components/paint';
 import type { HudSkillSlot } from './status';
 
 export { drawBar, drawInkIcon, drawInnerBox, drawItemIcon, drawPanel, drawText, textWidth, wrapText } from '../components/paint';
-export { drawTitleScreen, TITLE_UI } from '../components/title';
+export { drawTitleScreen, drawTitleBackdrop, TITLE_UI } from '../components/title';
 export type { TitleMenuItem, TitleMenuView } from '../components/title';
 export { drawInventoryPanel, INV_UI } from '../inventory/panels';
 export type { InventorySkillRow, InventoryView } from '../inventory/panels';
@@ -87,18 +87,18 @@ export const SLOTS_UI = {
   delBtnX: 380,
   mainBtnW: 56,
   delBtnW: 40,
-  btnH: 22,
-  btnOffY: 7,
+  btnH: 32,
+  btnOffY: 2,
   footX: [66, 184, 302],
   footY: 192,
   footW: 112,
-  footH: 26,
+  footH: 32,
   confirmW: 280,
   confirmH: 118,
   confirmBtnX: 24,
   confirmBtnW: 108,
   confirmBtnY: 66,
-  confirmBtnH: 24,
+  confirmBtnH: 32,
   confirmBtnGap: 16,
 } as const;
 export const ANCHOR_UI = {
