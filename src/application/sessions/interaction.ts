@@ -1,0 +1,175 @@
+import { COLOR, DEFAULT_WEAPON_ID, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
+import { ITEM_LIMITS } from '../../inventory';
+import { ST } from '../../story';
+import { CLOAK_HP_BONUS, OUTFIT_PRICE, RECAPTURE_STAGE, SWORD_PRICE } from './rules';
+import type { PlayState } from './state';
+
+export function createInteraction(
+  session: Pick<
+    PlayState,
+    | 'npcs'
+    | 'openNpcDialogue'
+    | 'items'
+    | 'addToast'
+    | 'grantReward'
+    | 'quest'
+    | 'addFloater'
+    | 'burst'
+    | 'audio'
+    | 'handleAnchorInteract'
+    | 'handleObject'
+    | 'say'
+    | 'monsters'
+    | 'strongholds'
+    | 'openAnchor'
+    | 'openDialogue'
+    | 'currentOutfit'
+    | 'equipment'
+    | 'hasAdventurerOutfit'
+    | 'flags'
+    | 'ownedWeapons'
+    | 'player'
+    | 'swordDamage'
+    | 'reconcileProgress'
+    | 'saveNow'
+    | 'maxHpAt'
+  >,
+) {
+  // ---------- 交互与对话内容 ----------
+  function interact(target: PlayState['interactables'][number]): void {
+    if (target.kind === 'npc') {
+      const npc = session.npcs[target.npcIndex ?? -1];
+      if (npc) session.openNpcDialogue(npc);
+      return;
+    }
+    if (target.kind === 'herb') {
+      if (session.items.herb >= ITEM_LIMITS.herb) {
+        session.addToast('月光草已满，腾出空间后再采集', COLOR.gold);
+        return;
+      }
+      target.herbActive = false;
+      target.herbTimer = 24;
+      const gained = session.grantReward({ herb: 1 });
+      session.quest.herbsPicked++;
+      session.addToast(gained, COLOR.green);
+      session.addFloater(target.x, target.y - 14, '+月光草', '#b8ffd0');
+      session.burst(target.x, target.y - 6, '#c8ffe0', 8);
+      session.audio.play('pickup');
+      return;
+    }
+    if (target.kind === 'anchor') {
+      session.handleAnchorInteract(target);
+      return;
+    }
+    session.handleObject(target);
+  }
+
+  function handleAnchorInteract(target: PlayState['interactables'][number]): void {
+    const id = target.strongholdId as StrongholdId;
+    const def = STRONGHOLD_BY_ID[id];
+    if (session.quest.stage < RECAPTURE_STAGE) {
+      const text =
+        session.quest.stage < ST.AILA
+          ? '一枚沉睡的墨锚，石座上的纹路像没干透的墨。……先去西北遗迹找觉醒者·艾拉，问问它怎么用。'
+          : '墨锚在你靠近时亮了一下。先把艾拉的话听完——落墨定稿得先知道怎么用。';
+      session.say(`墨锚·${def.name}`, 12, [text]);
+      return;
+    }
+    const guardsLeft = session.monsters.filter(
+      (m) => !m.dead && m.role === 'guard' && m.strongholdId === id,
+    ).length;
+    const st = session.strongholds[id]!;
+    if (!st.captured && guardsLeft > 0) {
+      session.say(`墨锚·${def.name}`, 12, [
+        `墨锚旁还有 ${guardsLeft} 名守卫在游荡。`,
+        '清掉守卫后，再回到墨锚处按 E 落墨定稿。',
+      ]);
+      return;
+    }
+    session.openAnchor(id);
+  }
+
+  function say(speaker: string, portrait: number, texts: string[], onDone?: () => void): void {
+    session.openDialogue(
+      texts.map((text) => ({ speaker, portrait, text })),
+      onDone,
+    );
+  }
+
+  /** 主角当前头像索引：按当前时装（outfits 表）统一映射（现代装 16 / 冒险装 0） */
+  function heroPortrait(): number {
+    return OUTFIT_BY_ID[session.currentOutfit()].portrait;
+  }
+
+  function gearStatusLine(): string {
+    const parts = [
+      session.equipment.sword ? '短剑 ✓' : '短剑（格伦 12 金币）',
+      session.hasAdventurerOutfit() ? '旧冒险装 ✓' : '旧冒险装（莉莉 8 金币）',
+      session.flags.fireLearned ? '火球 ✓' : '火球（露娜 · 免费）',
+    ];
+    return `置办进度：${parts.join(' · ')} · 金币 ${session.items.coin}`;
+  }
+
+  /** 格伦：花 12 金币买学徒短剑（真实扣款；买后 J 解锁） */
+  function buySwordFromGeln(): void {
+    if (session.equipment.sword) return;
+    if (session.items.coin < SWORD_PRICE) {
+      session.addToast(
+        `金币不足：学徒短剑要 ${SWORD_PRICE} 金币（现有 ${session.items.coin}）。`,
+        COLOR.gold,
+      );
+      session.audio.play('menu');
+      return;
+    }
+    session.items.coin -= SWORD_PRICE;
+    session.equipment.sword = true;
+    if (!session.ownedWeapons.includes(DEFAULT_WEAPON_ID)) session.ownedWeapons.push(DEFAULT_WEAPON_ID);
+    session.equipment.weapon = DEFAULT_WEAPON_ID;
+    session.flags.swordBought = true;
+    const p = session.player;
+    session.burst(p.x, p.y - 14, '#ffe89a', 14);
+    session.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 三段连击已解锁`, COLOR.cyan);
+    session.addToast('技能槽 3（U）「跳斩」已解锁 · 更多武器可在行囊装备页点武器行购买/切换', '#ffd27a');
+    session.addToast(`当前：挥斩伤害 ${session.swordDamage()} · 金币 ${session.items.coin}`, COLOR.text);
+    session.audio.play('trade');
+    session.reconcileProgress();
+    session.saveNow();
+  }
+
+  /** 莉莉：花 8 金币买旧冒险装（真实扣款；买后自动换上并切换行走表/头像/立绘） */
+  function buyOutfitFromLily(): void {
+    if (session.hasAdventurerOutfit()) return;
+    if (session.items.coin < OUTFIT_PRICE) {
+      session.addToast(
+        `金币不足：旧冒险装要 ${OUTFIT_PRICE} 金币（现有 ${session.items.coin}）。`,
+        COLOR.gold,
+      );
+      session.audio.play('menu');
+      return;
+    }
+    session.items.coin -= OUTFIT_PRICE;
+    session.equipment.cloak = true;
+    session.flags.outfitBought = true;
+    session.equipment.outfit = 'adventurer';
+    const p = session.player;
+    p.maxHp = session.maxHpAt(p.level);
+    p.hp = Math.min(p.maxHp, p.hp + CLOAK_HP_BONUS);
+    session.burst(p.x, p.y - 14, '#7fe7ff', 16);
+    session.burst(p.x, p.y - 14, '#b9b2ff', 10);
+    session.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);
+    session.addToast('现代冲锋衣已收进行囊 · 可在行囊装备页切换时装（小人/头像/立绘同步）', COLOR.text);
+    session.audio.play('trade');
+    session.audio.play('quest');
+    session.reconcileProgress();
+    session.saveNow();
+  }
+  return {
+    interact,
+    handleAnchorInteract,
+    say,
+    heroPortrait,
+    gearStatusLine,
+    buySwordFromGeln,
+    buyOutfitFromLily,
+  };
+}

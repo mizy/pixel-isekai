@@ -1,0 +1,132 @@
+/**
+ * 主动技能库（v1.6）：默认普攻 + 3 个可装备主动技能槽（K / L / U）。
+ * 技能本身只描述数据；MP 消耗、冷却、前摇/判定/后摇、解锁条件与等级成长在 game.ts 内实现。
+ */
+export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent';
+
+export interface ActiveSkillDef {
+  id: ActiveSkillId;
+  name: string;
+  /** 触屏按钮上的短名（2 字以内） */
+  short: string;
+  icon: number;
+  /** 基础 MP 消耗 */
+  mp: number;
+  /** 基础冷却（秒），随技能等级缩短 */
+  cooldown: number;
+  /** 前摇（秒） */
+  windup: number;
+  /** 后摇（秒） */
+  recover: number;
+  color: string;
+  /** 解锁提示（技能页/浮动提示） */
+  unlockHint: string;
+  desc: string;
+}
+
+export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze([
+  {
+    id: 'fire',
+    name: '火球术',
+    short: '火球',
+    icon: 13,
+    mp: 4,
+    cooldown: 0.55,
+    windup: 0.08,
+    recover: 0.12,
+    color: '#ffb066',
+    unlockHint: '去星辉魔法塔前找露娜（免费）',
+    desc: '掷出追踪锁定目标的火球（每级 +2 伤害）',
+  },
+  {
+    id: 'rewrite',
+    name: '像素改写',
+    short: '改写',
+    icon: 14,
+    mp: 6,
+    cooldown: 6,
+    windup: 0.06,
+    recover: 0.12,
+    color: '#c9b8ff',
+    unlockHint: '在西北遗迹拜访艾拉后解锁',
+    desc: '屏障挡下一次伤害，定身周围小怪并清除附近敌方弹道',
+  },
+  {
+    id: 'jump_slash',
+    name: '跳斩',
+    short: '跳斩',
+    icon: 4,
+    mp: 5,
+    cooldown: 4.5,
+    windup: 0.12,
+    recover: 0.18,
+    color: '#ffd27a',
+    unlockHint: '需先持有一把武器（格伦的铁匠铺）',
+    desc: '向锁定目标短位移跃起，落地横斩范围伤害并击退',
+  },
+  {
+    id: 'starlight',
+    name: '星辉护体',
+    short: '护体',
+    icon: 5,
+    mp: 8,
+    cooldown: 12,
+    windup: 0.08,
+    recover: 0.14,
+    color: '#9be6ff',
+    unlockHint: '觉醒度 Lv.2 解锁',
+    desc: '星辉护盾挡下一次伤害，并震退周围魔物',
+  },
+  {
+    id: 'gust',
+    name: '疾风步',
+    short: '疾风',
+    icon: 11,
+    mp: 4,
+    cooldown: 3.2,
+    windup: 0.04,
+    recover: 0.1,
+    color: '#a6ffd0',
+    unlockHint: '觉醒度 Lv.2 解锁',
+    desc: '向目标方向疾冲，穿过并斩击路径上的魔物，短暂无敌',
+  },
+  {
+    id: 'crescent',
+    name: '月牙斩',
+    short: '月斩',
+    icon: 4,
+    mp: 7,
+    cooldown: 5.5,
+    windup: 0.1,
+    recover: 0.18,
+    color: '#bfe9ff',
+    unlockHint: '持武器且觉醒度 Lv.2 解锁',
+    desc: '大范围扇形斩击，重击退与长顿帧',
+  },
+]);
+
+export const ACTIVE_SKILL_BY_ID: Record<ActiveSkillId, ActiveSkillDef> = Object.fromEntries(
+  ACTIVE_SKILLS.map((s) => [s.id, s]),
+) as Record<ActiveSkillId, ActiveSkillDef>;
+
+export const ACTIVE_SKILL_IDS: ActiveSkillId[] = ACTIVE_SKILLS.map((s) => s.id);
+
+export const DEFAULT_SKILL_SLOTS: readonly ActiveSkillId[] = Object.freeze(['fire', 'rewrite', 'jump_slash']);
+
+/** 3 个技能槽对应的键盘按键（K / L / U） */
+export const SKILL_SLOT_KEYS = ['k', 'l', 'u'] as const;
+export const SKILL_SLOT_LABELS = ['K', 'L', 'U'] as const;
+
+/** 主动技能 → 存档 skills 字段 */
+export const ACTIVE_SKILL_RANK_KEY = {
+  fire: 'fire',
+  rewrite: 'rewrite',
+  jump_slash: 'jumpSlash',
+  starlight: 'starlight',
+  gust: 'gust',
+  crescent: 'crescent',
+} as const;
+
+export function isActiveSkillId(v: unknown): v is ActiveSkillId {
+  return typeof v === 'string' && Object.prototype.hasOwnProperty.call(ACTIVE_SKILL_BY_ID, v);
+}

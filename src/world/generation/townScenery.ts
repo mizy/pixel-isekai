@@ -1,0 +1,362 @@
+import type { Building } from '../../data';
+import { TILE } from '../../data';
+import { drawBuilding } from './buildings';
+import type { spawns } from './spawns';
+import { solidBottomPad, tileToWorld } from './tiles';
+export type DrawJob = {
+  occlude?: number;
+  radius?: number;
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+  y: number;
+  draw: (c: CanvasRenderingContext2D) => void;
+};
+export function townScenery(context: ReturnType<typeof spawns>) {
+  const { decor, lanes, guild, buildings, markSolid, addLamp, tileset, env } = context;
+
+  // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
+  // 单张 4608×4608 世界画布会在移动端爆内存；改为 16×16 瓦片分块（768×768 HD 缓冲，最多缓存 12 块）。
+  const tileSrcPx = Math.max(1, Math.round((tileset.naturalWidth || 128) / 8));
+  // 在 2×2 草纹里错位取样，打散大面积草地上每格同位置的深色斑点。
+  const turf = document.createElement('canvas');
+  turf.width = turf.height = tileSrcPx * 2;
+  const turfCtx = turf.getContext('2d')!;
+  for (const x of [0, tileSrcPx])
+    for (const y of [0, tileSrcPx]) {
+      turfCtx.drawImage(tileset, 0, 0, tileSrcPx, tileSrcPx, x, y, tileSrcPx, tileSrcPx);
+    }
+  const envHd = env?.hdScale ?? 3;
+
+  // AI 环境美术只替换外观：按原建筑顺序把 house 序号映射到 env.houses（占地/门位/碰撞不变）
+  const houseIndexByBuilding = new Map<Building, number>();
+  let houseCounter = 0;
+  for (const b of buildings) if (b.kind === 'house') houseIndexByBuilding.set(b, houseCounter++);
+  const jobs: DrawJob[] = [];
+  const entries: { x: number; y: number; width: number; door: number; guild: boolean }[] = [];
+  const motion = { time: 0 };
+  for (const b of buildings) {
+    const x = b.tx * TILE,
+      y = b.tz * TILE;
+    const aiSprite =
+      b.kind === 'house'
+        ? env?.houses?.[(houseIndexByBuilding.get(b) ?? 0) % Math.max(1, env.houses.length)]
+        : env?.buildings?.[b.kind];
+    const sw = aiSprite && aiSprite.img.naturalWidth ? aiSprite.img.naturalWidth / envHd : b.tw * TILE;
+    const sh = aiSprite && aiSprite.img.naturalHeight ? aiSprite.img.naturalHeight / envHd : b.th * TILE + 40;
+    const ax = x + (aiSprite?.ox ?? 0),
+      ay = y + (aiSprite?.oy ?? 0);
+    const base = (b.tz + b.th) * TILE;
+    const bw = b.tw * TILE;
+    const center = x + bw / 2;
+    const house = b.kind === 'house';
+    const customH =
+      b.kind === 'tower' ? 200 : house ? Math.max(142, bw * 1.28) : b.kind === 'smithy' ? 166 : bw;
+    const visualW = house ? Math.max(126, bw * 1.2) : b.kind === 'smithy' ? bw + 18 : bw;
+    const left = x + (bw - visualW) / 2;
+    const facade = guild && (b.kind === 'guild' || b.kind === 'tower' || b.kind === 'smithy');
+    const shop = lanes && (b.kind === 'tavern' || b.kind === 'house');
+    // 立面/商铺/小屋只固定高度，宽度按原图格宽高比推出（不拉伸变形）；贴地 drop 按同一比例换算。
+    const facadeCell: readonly [number, number, number, number] | null = facade
+      ? b.kind === 'tower'
+        ? [86, 354, 222, 409]
+        : [b.kind === 'guild' ? 10 : 396, 0, 370, 349]
+      : null;
+    const facadeH = customH;
+    const facadeW = facadeCell ? (facadeH * facadeCell[2]) / facadeCell[3] : 0;
+    const facadeDrop =
+      facadeCell && guild
+        ? (solidBottomPad(guild, facadeCell[0], facadeCell[1], facadeCell[2], facadeCell[3]) * facadeH) /
+          facadeCell[3]
+        : 0;
+    const houseBlue = house && (houseIndexByBuilding.get(b) ?? 0) % 2 === 0;
+    const shopCell: readonly [number, number, number, number] | null =
+      shop && lanes
+        ? b.kind === 'tavern'
+          ? [251, 495, 249, 255]
+          : houseBlue
+            ? [510, 28, 222, 225]
+            : [265, 28, 225, 238]
+        : null;
+    const shopH = customH + (house ? 7 : 0);
+    const shopW = shopCell ? (shopH * shopCell[2]) / shopCell[3] : 0;
+    const shopDrop =
+      shopCell && lanes
+        ? (solidBottomPad(lanes, shopCell[0], shopCell[1], shopCell[2], shopCell[3]) * shopH) / shopCell[3]
+        : 0;
+    const atlasLeft = facadeCell ? center - facadeW / 2 : shopCell ? center - shopW / 2 : left;
+    const atlasW = facadeCell ? facadeW : shopCell ? shopW : visualW;
+    if (shop || facade) {
+      const offset = house && !houseBlue ? shopW * 0.23 : 0;
+      entries.push({ x: center, y: base, width: bw, door: center + offset, guild: b.kind === 'guild' });
+    }
+    jobs.push({
+      x0: Math.min(atlasLeft, ax),
+      x1: Math.max(atlasLeft + atlasW, ax + sw),
+      y0: Math.min(y, ay, facadeCell ? base - facadeH + facadeDrop : shopCell ? base - shopH + shopDrop : y),
+      y1: Math.max(base + 12, ay + sh, facadeCell ? base + facadeDrop : shopCell ? base + shopDrop : 0),
+      y: (b.tz + b.th) * TILE,
+      radius: (b.tw * TILE) / 2,
+      draw: (c) => {
+        if (facadeCell && guild) {
+          c.imageSmoothingEnabled = true;
+          c.drawImage(
+            guild,
+            facadeCell[0],
+            facadeCell[1],
+            facadeCell[2],
+            facadeCell[3],
+            atlasLeft,
+            base - facadeH + facadeDrop,
+            facadeW,
+            facadeH,
+          );
+        } else if (shopCell && lanes) {
+          c.imageSmoothingEnabled = true;
+          if (b.kind === 'tavern')
+            c.drawImage(
+              lanes,
+              shopCell[0],
+              shopCell[1],
+              shopCell[2],
+              shopCell[3],
+              atlasLeft,
+              base - shopH + shopDrop,
+              shopW,
+              shopH,
+            );
+          else
+            cottage(
+              c,
+              lanes,
+              shopCell[0],
+              shopCell[1],
+              shopCell[2],
+              shopCell[3],
+              atlasLeft,
+              base,
+              shopW,
+              shopH,
+            );
+        } else drawBuilding(c, b, env, houseIndexByBuilding.get(b) ?? 0);
+      },
+    });
+  }
+  // 同一套坐标供遮挡排序、阴影和世界分块使用。装饰集中在广场边缘，给主路让行。
+  function market(cell: number, x: number, y: number, w: number, h = w) {
+    if (!decor) return;
+    const img = decor;
+    const sx = (cell % 4) * 160,
+      sy = Math.floor(cell / 4) * 160;
+    // 按每格实际的半透明底边量出下移量，树木/货车/花丛都不再悬空。
+    const drop = (solidBottomPad(img, sx, sy, 160, 160) / 160) * h;
+    jobs.push({
+      x0: x - w / 2,
+      x1: x + w / 2,
+      y0: y - h + drop,
+      y1: y + drop,
+      y,
+      radius: w * 0.34,
+      draw(c) {
+        c.imageSmoothingEnabled = true;
+        c.drawImage(img, sx, sy, 160, 160, x - w / 2, y - h + drop, w, h);
+      },
+    });
+  }
+  // 建筑格号、中心列、门槛行、实体宽度、屋顶高度。北门两侧实心，门洞对准官道。
+  // 固定门槛，只拉开底层檐口与地面的间距。屋顶、窗台和牌匾按原图高度绘制。
+  function cottage(
+    c: CanvasRenderingContext2D,
+    atlas: HTMLImageElement,
+    sx: number,
+    sy: number,
+    sw: number,
+    sh: number,
+    left: number,
+    base: number,
+    w: number,
+    h: number,
+  ) {
+    // 整张一次绘制：上下不再分段缩放，避免墙面在约 2/3 高处出现横向错位楞。
+    // 底边半透明羽化按同一比例下移，墙脚/门槛仍落到地面锚点。
+    const drop = (solidBottomPad(atlas, sx, sy, sw, sh) * h) / sh;
+    c.drawImage(atlas, sx, sy, sw, sh, left, base - h + drop, w, h);
+  }
+  // 各正面格的高度；宽度一律由 lanes 原图格宽高比反推（不拉伸变形）。
+  const frontHeights: Partial<Record<number, number>> = {
+    0: 155,
+    1: 139,
+    2: 138,
+    3: 114,
+    4: 89,
+    5: 82,
+    8: 130,
+  };
+  const fronts = [
+    [0, 142, 153, 5, 7],
+    [2, 142, 136, 5, 5],
+    [1, 152, 170, 5, 5.6],
+    [2, 154, 182, 5, 5.6],
+    [3, 168, 159, 5, 4.6],
+    [4, 176, 158, 5, 4.4],
+    [5, 154, 174, 5, 4.2],
+    [6, 159, 131, 9, 7.5],
+    [8, 163, 153, 5, 5.3],
+    [1, 143, 165, 5, 5.7],
+  ];
+  if (lanes) {
+    for (const [cell, tx, tz, tiles, high] of fronts) {
+      const gate = cell === 6;
+      const start = tx - Math.floor(tiles / 2);
+      if (gate) {
+        markSolid(start, tz - 1, 3, 2);
+        markSolid(start + 6, tz - 1, 3, 2);
+      } else markSolid(start, tz - 1, tiles, 2);
+      const x = tileToWorld(tx),
+        y = (tz + 1) * TILE;
+      const col = cell % 3,
+        row = Math.floor(cell / 3);
+      const sx = [0, 251, 500][col],
+        sy = [0, 272, 495][row];
+      const sw = [251, 249, 255][col],
+        sh = [267, 211, 255][row];
+      // 门槛固定。只定高度，宽度按原图格宽高比推出（北门 cell 6 也恢复原比例）。
+      const height = frontHeights[cell] ?? high * TILE;
+      const extra = cell === 1 ? 10 : cell === 2 ? 5 : cell === 8 ? 8 : 0;
+      const totalH = height + extra;
+      const width = (totalH * sw) / sh;
+      if (!gate && cell !== 4 && cell !== 5) {
+        const offset = cell === 1 ? 0.21 : cell === 8 ? 0.23 : cell === 3 ? -0.12 : 0;
+        entries.push({ x, y, width: tiles * TILE, door: x + offset * width, guild: false });
+      }
+      // 整张绘制的店面量出底边半透明行数，按同一比例把门槛落到地面。
+      const drop = (solidBottomPad(lanes, sx, sy, sw, sh) * totalH) / sh;
+      jobs.push({
+        x0: x - width / 2,
+        x1: x + width / 2,
+        y0: y - totalH,
+        y1: y + drop,
+        y,
+        radius: width * 0.42,
+        occlude: tiles * TILE * 0.49,
+        draw(c) {
+          c.imageSmoothingEnabled = true;
+          if (extra) cottage(c, lanes, sx, sy, sw, sh, x - width / 2, y, width, totalH);
+          else c.drawImage(lanes, sx, sy, sw, sh, x - width / 2, y - totalH + drop, width, totalH);
+          if (cell === 5) {
+            // 水轮的轮缘保留在原建筑上，转动轮芯和辐条（跟随整栋下移的落位与统一比例）。
+            c.translate(x + width * 0.257, y - height * 0.302 + drop);
+            c.save();
+            c.scale(((width / sw) * 71) / 24, ((totalH / sh) * 84) / 24);
+            c.rotate(motion.time * 0.78);
+            c.beginPath();
+            c.arc(0, 0, 11.6, 0, Math.PI * 2);
+            c.clip();
+            c.drawImage(lanes, 657, 366, 71, 84, -12, -12, 24, 24);
+            c.restore();
+            for (let i = 0; i < 7; i++) {
+              const t = (motion.time * 1.65 + i / 7) % 1;
+              c.fillStyle = i % 2 ? '#89def5' : '#ddffff';
+              c.fillRect(-7 - t * 10, height * 0.24 + t * 6 - 4 * Math.sin(t * Math.PI), 1.4, 1);
+            }
+          }
+        },
+      });
+      // 火把跟随贴地下移量，保持在墙面同一位置。
+      if (!gate) addLamp(x + width * 0.22, y - height * 0.27 + drop, 'torch', [255, 166, 64], 29, 0.52);
+    }
+  }
+  if (guild && lanes) {
+    for (const col of [137, 143, 149, 164, 170, 176]) {
+      const x = col * TILE,
+        y = 132 * TILE;
+      markSolid(col, 131, 6, 1);
+      const wallDrop = (solidBottomPad(guild, 391, 606, 355, 137) * 36) / 137;
+      jobs.push({
+        x0: x,
+        x1: x + 96,
+        y0: y - 36 + wallDrop,
+        y1: y + wallDrop,
+        y: y - 1,
+        radius: 40,
+        draw(c) {
+          c.imageSmoothingEnabled = true;
+          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36 + wallDrop, 98, 36);
+        },
+      });
+    }
+  }
+  // 北街晾衣绳，衣料底边受风摆动。
+  if (lanes) {
+    const x = tileToWorld(168.5),
+      y = tileToWorld(138.5);
+    jobs.push({
+      x0: x,
+      x1: x + 78,
+      y0: y - 26,
+      y1: y,
+      y,
+      radius: 2,
+      draw(c) {
+        c.fillStyle = '#492b2a';
+        for (const post of [x, x + 76]) c.fillRect(post, y - 24, 2, 24);
+        c.strokeStyle = '#503334';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(x, y - 23);
+        c.quadraticCurveTo(x + 38, y - 16, x + 77, y - 23);
+        c.stroke();
+        for (const [i, color] of ['#fff5cf', '#7bb1bb', '#df8876', '#fff3d6'].entries()) {
+          const left = x + 8 + i * 17,
+            top = y - 20 - Math.abs(i - 1.5) * 1.5;
+          const drift = Math.sin(motion.time * 2 + i) * 1.7;
+          c.fillStyle = color;
+          c.beginPath();
+          c.moveTo(left, top);
+          c.lineTo(left + 12, top);
+          c.lineTo(left + 12 + drift, top + 12);
+          c.lineTo(left + drift, top + 12);
+          c.fill();
+          c.fillStyle = '#705348';
+          c.fillRect(left + 2, top - 1, 1, 3);
+          c.fillRect(left + 9, top - 1, 1, 3);
+        }
+      },
+    });
+  }
+  // 桥栏位于桥面外侧，保留中间三格全宽通行。
+  for (const [column, side] of [
+    [158, -1],
+    [161, 1],
+    [166, -1],
+    [168, 1],
+  ]) {
+    const x = column * TILE + side * 1.5,
+      y = 173 * TILE;
+    jobs.push({
+      x0: x - 3,
+      x1: x + 3,
+      y0: y - 7,
+      y1: y + 65,
+      y: y + 64,
+      radius: 1,
+      draw(c) {
+        c.fillStyle = '#3b2430';
+        c.fillRect(x - 2, y - 6, 4, 70);
+        c.fillStyle = '#ab6a3e';
+        c.fillRect(x - 1, y - 6, 2, 70);
+        for (let i = 0; i <= 4; i++) {
+          const top = y + i * 16 - 8;
+          c.fillStyle = '#4e2b26';
+          c.fillRect(x - 3, top, 6, 9);
+          c.fillStyle = '#c4874e';
+          c.fillRect(x - 2, top + 1, 4, 6);
+          c.fillStyle = '#f5c974';
+          c.fillRect(x - 2, top, 4, 2);
+        }
+      },
+    });
+  }
+  return { ...context, tileSrcPx, turf, envHd, jobs, entries, motion, market, fronts };
+}

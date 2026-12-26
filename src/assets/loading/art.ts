@@ -1,0 +1,429 @@
+import { PORTRAIT_HD_SIZE } from '../../data';
+import { royalSheet, townWalk } from '../atlases/draw';
+
+export { drawEntitySprite, drawMonsterSprite, drawSpriteFrame, entityFrameCol } from '../atlases/draw';
+export type { MonsterDrawOpts, SpriteDrawOpts } from '../atlases/draw';
+
+export interface EnvSprite {
+  img: HTMLImageElement;
+  /** 相对锚点的绘制偏移（世界坐标直接加） */
+  ox: number;
+  oy: number;
+}
+
+/**
+ * AI 环境美术（public/assets/ai/env/，由 scripts/ai-art/env-build.mjs 从豆包部件/材质拼装）：
+ * 注意：所有 env 图只换外观，不改建筑占地、碰撞、NPC 坐标、门位与交互点。
+ */
+export interface EnvAssets {
+  title: HTMLImageElement | null;
+  buildings: Record<string, EnvSprite>;
+  houses: readonly EnvSprite[];
+  stalls: readonly EnvSprite[];
+  props: Record<string, readonly EnvSprite[]>;
+  lamp: EnvSprite | null;
+  portal: EnvSprite | null;
+  /** 环境资产存储倍率（3 = 3× 高清；运行时按 naturalWidth / hdScale 还原逻辑尺寸） */
+  hdScale: number;
+}
+
+export const CAST_CELL: Record<number, number> = Object.freeze({
+  16: 0,
+  0: 1,
+  8: 2,
+  2: 3,
+  1: 4,
+  4: 5,
+  5: 6,
+  6: 7,
+  9: 8,
+  10: 9,
+  17: 10,
+  18: 11,
+  19: 12,
+  20: 13,
+  21: 14,
+  22: 15,
+});
+/** 对话头像索引 → portraits-hd 文件 id（0/16 主角与 14 位 NPC + 场景徽记 12/13）。 */
+const PORTRAIT_ID_BY_INDEX: Record<number, string> = Object.freeze({
+  0: 'hero',
+  1: 'geln',
+  2: 'roland',
+  4: 'luna',
+  5: 'rosa',
+  6: 'aila',
+  8: 'mira',
+  9: 'balo',
+  10: 'lily',
+  12: 'scene-12',
+  13: 'scene-13',
+  16: 'hero-civil',
+  17: 'vera',
+  18: 'ranger',
+  19: 'tom',
+  20: 'pip',
+  21: 'nico',
+  22: 'bain',
+});
+const PORTRAIT_HD_SCENE_IDS = ['scene-12', 'scene-13'] as const;
+/** 与 CAST_CELL 同序的 16 位角色半身像（scene-12/13 另载，保持程序化徽记）。 */
+const PORTRAIT_HD_CHAR_IDS = [
+  'hero-civil',
+  'hero',
+  'mira',
+  'roland',
+  'geln',
+  'luna',
+  'rosa',
+  'aila',
+  'balo',
+  'lily',
+  'vera',
+  'ranger',
+  'tom',
+  'pip',
+  'nico',
+  'bain',
+] as const;
+const PORTRAIT_HD_IDS = [...PORTRAIT_HD_SCENE_IDS, ...PORTRAIT_HD_CHAR_IDS] as const;
+
+/** 第一幕 · 现代《没画完的稿》高清美术（public/assets/ai/modern/，豆包 Seedream 5.0 Flash 生成） */
+export interface ModernAssets {
+  /** 1920×1080 现代画室 key art（可叠热点描边与清晰文字） */
+  keyart: HTMLImageElement | null;
+  /** 可选的手机消息特写 / 画中画特写（由 keyart 裁切或单独生成） */
+  phone: HTMLImageElement | null;
+  canvas: HTMLImageElement | null;
+  window: HTMLImageElement | null;
+}
+
+export interface ActorSheets {
+  cast: HTMLImageElement;
+  hero: HTMLImageElement;
+  skill: HTMLImageElement;
+  royal: HTMLCanvasElement;
+  royalSkill: HTMLCanvasElement;
+  walk: HTMLCanvasElement;
+  /** 背面（朝上走）的 16 格立绘与 8 步行走条；缺图时回退到正面 */
+  castBack?: HTMLImageElement | null;
+  walkBack?: HTMLCanvasElement | null;
+}
+
+export interface Assets {
+  actors: ActorSheets | null;
+  paving: HTMLImageElement | null;
+  guild: HTMLImageElement | null;
+  lanes: HTMLImageElement | null;
+  decor: HTMLImageElement | null;
+  sprites: Record<'slime' | 'goblin', HTMLImageElement>;
+  panel: HTMLImageElement;
+  icons: HTMLImageElement;
+  /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
+  portraits: HTMLImageElement;
+  /** 高清对话头像 512×512（按角色 id） */
+  portraitsHd: Record<string, HTMLImageElement>;
+  cast: HTMLImageElement | null;
+  /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
+  modern: ModernAssets | null;
+  tileset: HTMLImageElement;
+  /** AI 环境美术；缺省时世界/标题回退程序化绘制 */
+  env: EnvAssets | null;
+  /** 静态 16×16 火球贴图（一次性绘制、origin-clean，由渲染层按源缓存复用） */
+  fireball: HTMLCanvasElement;
+}
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const timer = window.setTimeout(() => {
+      img.src = '';
+      reject(new Error(`image timeout: ${src}`));
+    }, 15000);
+    img.onload = () => {
+      clearTimeout(timer);
+      resolve(img);
+    };
+    img.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error(`image load failed: ${src}`));
+    };
+    img.src = src;
+  });
+}
+
+async function loadFirst(srcs: string[]): Promise<HTMLImageElement> {
+  let lastErr: unknown = null;
+  for (const src of srcs) {
+    try {
+      return await loadImage(src);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(`image load failed: ${srcs.join(', ')}`);
+}
+
+async function loadOptional(src: string): Promise<HTMLImageElement | null> {
+  try {
+    return await loadImage(src);
+  } catch {
+    return null;
+  }
+}
+
+interface EnvFileRef {
+  file: string;
+  ox?: number;
+  oy?: number;
+}
+interface EnvRuntimeManifest {
+  hdScale?: number;
+  title?: string;
+  tileset?: string;
+  buildings?: Record<string, EnvFileRef>;
+  houses?: EnvFileRef[];
+  stalls?: EnvFileRef[];
+  props?: Record<string, EnvFileRef[]>;
+  lamp?: EnvFileRef | null;
+  portal?: EnvFileRef | null;
+}
+
+/** 读取 AI 环境清单并加载图片；缺失/失败时返回 null（世界与标题回退程序化绘制）。 */
+/** 静态火球贴图：只在资源加载时绘制一次，origin-clean 且不做逐帧上传。 */
+function createFireballTexture(): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = 16;
+  canvas.height = 16;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas;
+  ctx.imageSmoothingEnabled = false;
+  const px = (x: number, y: number, w: number, h: number, color: string): void => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  };
+  // 光晕 + 朝右尾焰
+  px(3, 4, 10, 8, 'rgba(127,231,255,0.22)');
+  px(4, 5, 8, 6, 'rgba(255,141,40,0.32)');
+  px(1, 7, 3, 2, '#ff6e35');
+  px(2, 6, 3, 4, 'rgba(255,219,100,0.65)');
+  px(4, 5, 3, 6, 'rgba(255,110,53,0.75)');
+  // 核心（中心约在 8,8）
+  px(6, 5, 6, 6, '#ff9a4a');
+  px(7, 6, 4, 4, '#ffd27a');
+  px(8, 7, 2, 2, '#fff6d8');
+  px(10, 7, 1, 2, '#ffdb64');
+  px(5, 6, 1, 4, '#ffb066');
+  return canvas;
+}
+
+async function loadEnvAssets(base: string): Promise<EnvAssets | null> {
+  let manifest: EnvRuntimeManifest;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(`${base}ai/env/env.json`, { signal: controller.signal });
+      if (!res.ok) return null;
+      manifest = (await res.json()) as EnvRuntimeManifest;
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    return null;
+  }
+  const cache = new Map<string, Promise<HTMLImageElement>>();
+  const load = (file: string): Promise<HTMLImageElement> => {
+    let p = cache.get(file);
+    if (!p) {
+      p = loadImage(`${base}ai/env/${file}`);
+      cache.set(file, p);
+    }
+    return p;
+  };
+  const spr = async (ref: EnvFileRef | null | undefined): Promise<EnvSprite | null> => {
+    if (!ref || typeof ref.file !== 'string') return null;
+    try {
+      const img = await load(ref.file);
+      return { img, ox: ref.ox ?? 0, oy: ref.oy ?? 0 };
+    } catch {
+      return null;
+    }
+  };
+  // 各类别彼此独立，不能让每组道具再等一次网络往返。
+  const group = async (refs: EnvFileRef[] = []) =>
+    (await Promise.all(refs.map(spr))).filter((s): s is EnvSprite => !!s);
+  const [title, buildingPairs, houses, stalls, propPairs, lamp, portal] = await Promise.all([
+    manifest.title === 'title.png'
+      ? loadOptional(`${base}web/title.webp`)
+      : manifest.title
+        ? load(manifest.title).catch(() => null)
+        : null,
+    Promise.all(
+      Object.entries(manifest.buildings ?? {}).map(async ([key, ref]) => [key, await spr(ref)] as const),
+    ),
+    group(manifest.houses),
+    group(manifest.stalls),
+    Promise.all(
+      Object.entries(manifest.props ?? {}).map(async ([key, refs]) => [key, await group(refs)] as const),
+    ),
+    spr(manifest.lamp),
+    spr(manifest.portal),
+  ]);
+  const buildings: Record<string, EnvSprite> = {};
+  for (const [key, sprite] of buildingPairs) if (sprite) buildings[key] = sprite;
+  const props = Object.fromEntries(propPairs.filter(([, list]) => list.length));
+  return { title, buildings, houses, stalls, props, lamp, portal, hdScale: manifest.hdScale ?? 3 };
+}
+
+export async function loadAssets(): Promise<Assets> {
+  const base = `${import.meta.env.BASE_URL}assets/`;
+  const [
+    panel,
+    icons,
+    portraits,
+    tileset,
+    env,
+    cast,
+    modernKeyart,
+    modernPhone,
+    modernCanvas,
+    modernWindow,
+    slime,
+    goblin,
+    people,
+    hero,
+    skill,
+    decor,
+    lanes,
+    guild,
+    paving,
+    castBack,
+    ...hdImgs
+  ] = await Promise.all([
+    loadImage(`${base}ui/panel.png`),
+    loadImage(`${base}ui/icons.png`),
+    // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
+    loadFirst([`${base}ai/portraits.png`, `${base}ui/portraits.png`]),
+    // AI 地形 tileset（豆包图块 48×48 HD 拼装）优先；缺失时回退程序化 tileset
+    loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
+    // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
+    loadEnvAssets(base),
+    loadOptional(`${base}web/cast.webp`),
+    loadOptional(`${base}web/keyart.webp`),
+    loadOptional(`${base}web/phone.webp`),
+    loadOptional(`${base}web/canvas.webp`),
+    loadOptional(`${base}web/window.webp`),
+    loadImage(`${base}sprites/slime.png`),
+    loadImage(`${base}sprites/goblin.png`),
+    loadOptional(base + 'web/dawn-cast.webp'),
+    loadOptional(base + 'web/dawn-hero.webp'),
+    loadOptional(base + 'web/dawn-skill.webp'),
+    loadOptional(base + 'web/dawn-decor.webp'),
+    loadOptional(base + 'web/lanes.webp'),
+    loadOptional(base + 'web/guild.webp'),
+    loadOptional(base + 'web/paving.webp'),
+    loadOptional(base + 'web/dawn-cast-back.webp'),
+    ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
+  ]);
+  const sprites = { slime, goblin };
+  const portraitsHd: Record<string, HTMLImageElement> = {};
+  PORTRAIT_HD_IDS.forEach((id, i) => {
+    const img = hdImgs[i];
+    if (img) portraitsHd[id] = img;
+  });
+  const modern: ModernAssets | null = modernKeyart
+    ? { keyart: modernKeyart, phone: modernPhone, canvas: modernCanvas, window: modernWindow }
+    : null;
+  return {
+    actors:
+      people && hero && skill
+        ? {
+            cast: people,
+            hero,
+            skill,
+            royal: royalSheet(hero),
+            royalSkill: royalSheet(skill),
+            walk: townWalk(people),
+            castBack: castBack ?? null,
+            walkBack: castBack ? townWalk(castBack) : null,
+          }
+        : null,
+    decor,
+    lanes,
+    guild,
+    paving,
+    sprites,
+    panel,
+    icons,
+    portraits,
+    portraitsHd,
+    cast,
+    modern,
+    tileset,
+    env,
+    fireball: createFireballTexture(),
+  };
+}
+
+/** 旧版小头像 40x40，索引 0-15，4 列 4 行（仅小图标 / 场景特殊头像回退） */
+export function drawPortrait(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  index: number,
+  x: number,
+  y: number,
+  size = 40,
+): void {
+  const col = index % 4;
+  const row = Math.floor(index / 4);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, col * 40, row * 40, 40, 40, x, y, size, size);
+}
+
+/** 按对话头像索引取高清头像；特殊剧情索引（旧卷轴/行商等）返回 null 走旧表回退 */
+export function portraitHdImage(a: Assets, index: number): HTMLImageElement | null {
+  const id = PORTRAIT_ID_BY_INDEX[index];
+  return id ? (a.portraitsHd[id] ?? null) : null;
+}
+
+/** 高清对话头像：512 源图缩放显示，开启高质量平滑避免 nearest 丢笔画；不改动全局画布设置 */
+export function drawHdPortrait(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  size: number,
+): void {
+  const prevSmooth = ctx.imageSmoothingEnabled;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(
+    img,
+    0,
+    0,
+    img.naturalWidth || PORTRAIT_HD_SIZE,
+    img.naturalHeight || PORTRAIT_HD_SIZE,
+    x,
+    y,
+    size,
+    size,
+  );
+  ctx.imageSmoothingEnabled = prevSmooth;
+}
+
+/** 图标 16x16，8 列 2 行；size 可指定整数缩放后的显示尺寸 */
+export function drawIcon(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  index: number,
+  x: number,
+  y: number,
+  scale = 1,
+): void {
+  const col = index % 8;
+  const row = Math.floor(index / 8);
+  const s = 16 * scale;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, col * 16, row * 16, 16, 16, Math.round(x), Math.round(y), s, s);
+}

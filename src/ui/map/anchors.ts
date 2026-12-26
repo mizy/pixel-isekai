@@ -1,0 +1,442 @@
+// 第二组 UI：存档槽位、墨锚面板、终章通关画面、地牢 HUD（全部绘制在 480×270 逻辑画布上；正文 10–12px）
+import { drawActor } from '../../animation';
+import type { Assets } from '../../assets';
+import { COLOR, FONT_STACK, H, W } from '../../data';
+import {
+  ANCHOR_UI,
+  drawInnerBox,
+  drawPanel,
+  drawText,
+  ENDING_UI,
+  SLOTS_UI,
+  textWidth,
+  wrapText,
+  type AnchorView,
+  type EndingView,
+  type SlotsView,
+} from '../hud/panels';
+
+/** 单行截断：超出宽度时加 …，避免摘要/提示溢出卡片或面板 */
+function fitText(ctx: CanvasRenderingContext2D, str: string, maxW: number, size: number, weight = 500): string {
+  if (textWidth(ctx, str, size, weight) <= maxW) return str;
+  let out = str;
+  while (out.length > 1 && textWidth(ctx, out + '…', size, weight) > maxW) out = out.slice(0, -1);
+  return out + '…';
+}
+
+// ---------- 存档槽位面板 ----------
+export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: SlotsView, time: number): void {
+  ctx.fillStyle = 'rgba(5,7,18,0.80)';
+  ctx.fillRect(0, 0, W, H);
+  const { px, py, pw, ph } = SLOTS_UI;
+  drawPanel(ctx, a.panel, px, py, pw, ph);
+  drawText(ctx, view.mode === 'new' ? '新游戏 · 选择存档槽位' : '存档管理', W / 2, py + 6, 15, COLOR.gold, 'center', 800);
+  drawText(
+    ctx,
+    view.mode === 'new' ? '空槽位立即开始；已有存档会二次确认覆盖（覆盖前可先导出）' : '读取 / 删除（二次确认）/ 导出 JSON / 导入 JSON',
+    W / 2,
+    py + 25,
+    10,
+    COLOR.textDim,
+    'center',
+    500,
+    false,
+  );
+
+  for (let i = 0; i < view.slots.length && i < 3; i++) {
+    const s = view.slots[i]!;
+    const cy = SLOTS_UI.cardY0 + i * SLOTS_UI.cardStep;
+    const sel = view.sel === i;
+    drawInnerBox(ctx, SLOTS_UI.cardX, cy, SLOTS_UI.cardW, SLOTS_UI.cardH, sel ? 0.86 : 0.52);
+    if (sel) {
+      ctx.strokeStyle = Math.floor(time * 3) % 2 === 0 ? COLOR.gold : '#b8903f';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(SLOTS_UI.cardX + 0.5, cy + 0.5, SLOTS_UI.cardW - 1, SLOTS_UI.cardH - 1);
+      drawText(ctx, '▶', SLOTS_UI.cardX + 3, cy + 11, 10, COLOR.gold, 'left', 700, false);
+    }
+    drawText(ctx, `槽位 ${i + 1}`, SLOTS_UI.cardX + 16, cy + 3, 11, sel ? '#fff6d8' : COLOR.cyan, 'left', 700);
+    const summary = s.summary ? fitText(ctx, s.summary, SLOTS_UI.mainBtnX - SLOTS_UI.cardX - 26, 10, 500) : '— 空 —';
+    drawText(ctx, summary, SLOTS_UI.cardX + 16, cy + 19, 10, s.summary ? COLOR.text : 'rgba(170,180,210,0.9)', 'left', 500, false);
+    // 主按钮
+    const by = cy + SLOTS_UI.btnOffY;
+    drawInnerBox(ctx, SLOTS_UI.mainBtnX, by, SLOTS_UI.mainBtnW, SLOTS_UI.btnH, 0.78);
+    ctx.strokeStyle = 'rgba(127,231,255,0.65)';
+    ctx.strokeRect(SLOTS_UI.mainBtnX + 0.5, by + 0.5, SLOTS_UI.mainBtnW - 1, SLOTS_UI.btnH - 1);
+    drawText(
+      ctx,
+      view.mode === 'new' ? '开始' : s.summary ? '读取' : '空',
+      SLOTS_UI.mainBtnX + SLOTS_UI.mainBtnW / 2,
+      by + 6,
+      10,
+      s.summary || view.mode === 'new' ? '#e8fbff' : COLOR.textDim,
+      'center',
+      700,
+    );
+    // 删除按钮（仅管理界面 & 有存档）
+    if (view.mode === 'manage') {
+      const delOn = !!s.summary;
+      drawInnerBox(ctx, SLOTS_UI.delBtnX, by, SLOTS_UI.delBtnW, SLOTS_UI.btnH, delOn ? 0.72 : 0.3);
+      ctx.strokeStyle = delOn ? 'rgba(255,107,107,0.7)' : 'rgba(90,96,130,0.5)';
+      ctx.strokeRect(SLOTS_UI.delBtnX + 0.5, by + 0.5, SLOTS_UI.delBtnW - 1, SLOTS_UI.btnH - 1);
+      drawText(ctx, '删除', SLOTS_UI.delBtnX + SLOTS_UI.delBtnW / 2, by + 6, 10, delOn ? '#ffc6c6' : COLOR.textDim, 'center', 700);
+    }
+  }
+
+  // 消息行
+  const msgY = 179;
+  drawText(
+    ctx,
+    view.msg ? fitText(ctx, view.msg, pw - 28, 10, 600) : ' ',
+    W / 2,
+    msgY,
+    10,
+    view.msg ? '#fff2b0' : COLOR.textDim,
+    'center',
+    600,
+    false,
+  );
+
+  // 底部按钮
+  const { footX, footY, footW, footH } = SLOTS_UI;
+  if (view.mode === 'manage') {
+    const labels = ['导出 JSON (E)', '导入 JSON (I)', '返回 (Esc)'];
+    for (let i = 0; i < 3; i++) {
+      drawInnerBox(ctx, footX[i]!, footY, footW, footH, 0.72);
+      ctx.strokeStyle = i === 2 ? 'rgba(240,199,90,0.55)' : 'rgba(127,231,255,0.5)';
+      ctx.strokeRect(footX[i]! + 0.5, footY + 0.5, footW - 1, footH - 1);
+      drawText(ctx, labels[i]!, footX[i]! + footW / 2, footY + 8, 10, i === 2 ? COLOR.gold : '#e8fbff', 'center', 700);
+    }
+  } else {
+    const msg = fitText(ctx, '选择「开始」后进入第一幕《没画完的稿》', footX[2]! - footX[0]! - 10, 10, 500);
+    drawText(ctx, msg, footX[0]!, footY + 9, 10, COLOR.textDim, 'left', 500, false);
+    drawInnerBox(ctx, footX[2]!, footY, footW, footH, 0.72);
+    ctx.strokeStyle = 'rgba(240,199,90,0.55)';
+    ctx.strokeRect(footX[2]! + 0.5, footY + 0.5, footW - 1, footH - 1);
+    drawText(ctx, '返回 (Esc)', footX[2]! + footW / 2, footY + 8, 10, COLOR.gold, 'center', 700);
+  }
+
+  drawText(
+    ctx,
+    view.touch ? '点击槽位 / 按钮 · 摇杆上下选择 · 挥剑确认 · 暂停返回' : 'W/S 选择 · Enter 确认 · D 删除 · E 导出 · I 导入 · Esc 返回',
+    W / 2,
+    py + ph - 15,
+    10,
+    COLOR.textDim,
+    'center',
+    500,
+  );
+
+  // 二次确认
+  if (view.confirm) {
+    ctx.fillStyle = 'rgba(4,5,14,0.74)';
+    ctx.fillRect(0, 0, W, H);
+    const cw = SLOTS_UI.confirmW;
+    const ch = SLOTS_UI.confirmH;
+    const x0 = W / 2 - cw / 2;
+    const y0 = H / 2 - ch / 2;
+    drawPanel(ctx, a.panel, x0, y0, cw, ch);
+    const del = view.confirm.kind === 'delete';
+    drawText(
+      ctx,
+      del ? `删除槽位 ${view.confirm.slot + 1}？` : `覆盖槽位 ${view.confirm.slot + 1} 并开始？`,
+      W / 2,
+      y0 + 9,
+      15,
+      del ? '#ffb0b0' : COLOR.gold,
+      'center',
+      800,
+    );
+    drawText(
+      ctx,
+      del ? '该存档将被永久删除，无法恢复。' : '原存档将被新游戏覆盖（建议先导出备份）。',
+      W / 2,
+      y0 + 33,
+      10,
+      '#f0ecfa',
+      'center',
+      500,
+    );
+    const opts = ['取消', del ? '确认删除' : '确认覆盖'];
+    for (let i = 0; i < 2; i++) {
+      const bx = x0 + SLOTS_UI.confirmBtnX + i * (SLOTS_UI.confirmBtnW + SLOTS_UI.confirmBtnGap);
+      const by = y0 + SLOTS_UI.confirmBtnY;
+      const sel = view.confirm.sel === i;
+      drawInnerBox(ctx, bx, by, SLOTS_UI.confirmBtnW, SLOTS_UI.confirmBtnH, sel ? 0.88 : 0.42);
+      if (sel) {
+        ctx.strokeStyle = i === 1 ? '#ff8a8a' : COLOR.gold;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx + 0.5, by + 0.5, SLOTS_UI.confirmBtnW - 1, SLOTS_UI.confirmBtnH - 1);
+        drawText(ctx, '▶', bx + 6, by + 7, 10, i === 1 ? '#ff8a8a' : COLOR.gold, 'left', 700, false);
+      }
+      drawText(ctx, opts[i]!, bx + SLOTS_UI.confirmBtnW / 2, by + 6, 11, sel ? '#fff6d8' : COLOR.textDim, 'center', 700);
+    }
+  }
+}
+
+// ---------- 墨锚 / 据点面板 ----------
+export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: AnchorView, _time: number): void {
+  ctx.fillStyle = 'rgba(5,7,18,0.76)';
+  ctx.fillRect(0, 0, W, H);
+  const { px, py, pw, ph, rowX, rowY0, rowStep, rowW, rowH } = ANCHOR_UI;
+  drawPanel(ctx, a.panel, px, py, pw, ph);
+  drawText(ctx, `墨锚 · ${view.name}`, W / 2, py + 8, 15, view.captured ? '#9be6ff' : COLOR.gold, 'center', 800);
+  // 说明（最多 2 行，10px / 11 行高）
+  wrapText(ctx, view.blurb, pw - 28, 10, 500)
+    .slice(0, 2)
+    .forEach((line, i) => drawText(ctx, line, W / 2, py + 27 + i * 11, 10, COLOR.textDim, 'center', 500, false));
+  ctx.fillStyle = 'rgba(240,199,90,0.32)';
+  ctx.fillRect(px + 18, py + 51, pw - 36, 1);
+  // 状态行
+  if (view.captured) {
+    const pips = view.maxStability;
+    drawText(
+      ctx,
+      `稳定 ${view.stability}/${view.maxStability} · 墨锚 Lv.${view.anchorLevel}/2`,
+      rowX + 6,
+      py + 55,
+      10,
+      COLOR.text,
+      'left',
+      700,
+      false,
+    );
+    for (let i = 0; i < pips; i++) {
+      const filled = i < view.stability;
+      ctx.fillStyle = filled ? (view.stability <= 1 ? '#ff8a8a' : '#7fe7ff') : 'rgba(70,78,120,0.95)';
+      ctx.fillRect(rowX + 152 + i * 10, py + 57, 8, 8);
+      ctx.fillStyle = filled ? 'rgba(255,255,255,0.55)' : 'rgba(20,24,48,0.95)';
+      ctx.fillRect(rowX + 152 + i * 10, py + 57, 8, 2);
+    }
+    drawText(ctx, `墨 ×${view.ink}`, rowX + rowW - 4, py + 55, 10, '#d6d0ff', 'right', 700, false);
+  } else {
+    const left = view.guardsLeft;
+    drawText(
+      ctx,
+      left > 0 ? `守卫 ${view.guardTotal - left}/${view.guardTotal} 已清除 · 先清守卫` : '守卫已清除 · 可落墨定稿',
+      rowX + 6,
+      py + 55,
+      10,
+      left > 0 ? '#ffb8a8' : '#a8f2ac',
+      'left',
+      700,
+      false,
+    );
+    drawText(ctx, `墨 ×${view.ink}`, rowX + rowW - 4, py + 55, 10, '#d6d0ff', 'right', 700, false);
+  }
+  // 传送子页复用相同热区
+  view.rows.forEach((row, i) => {
+    const ry = rowY0 + i * rowStep;
+    drawInnerBox(ctx, rowX, ry, rowW, rowH, row.disabled ? 0.32 : 0.72);
+    if (!row.disabled) {
+      ctx.strokeStyle = i === 0 ? 'rgba(240,199,90,0.75)' : 'rgba(127,231,255,0.5)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rowX + 0.5, ry + 0.5, rowW - 1, rowH - 1);
+    }
+    drawText(ctx, view.touch ? '·' : `[${row.key}]`, rowX + 8, ry + 7, 10, row.disabled ? COLOR.textDim : COLOR.cyan, 'left', 700);
+    drawText(ctx, row.label, rowX + (view.touch ? 18 : 30), ry + 6, 11, row.disabled ? COLOR.textDim : '#fff6d8', 'left', 700);
+    drawText(ctx, row.cost, rowX + rowW - 8, ry + 7, 10, row.disabled ? 'rgba(170,180,210,0.9)' : COLOR.gold, 'right', 700);
+  });
+  const msg = view.msg || (view.touch ? `点击选项 · 点面板外离开` : '按对应数字选择 · Esc / E 离开');
+  wrapText(ctx, msg, pw - 20, 10, 600)
+    .slice(0, 2)
+    .forEach((line, i) =>
+      drawText(ctx, line, W / 2, py + ph - 24 + i * 11, 10, view.msg ? '#fff2b0' : COLOR.textDim, 'center', 600, false),
+    );
+  void _time;
+}
+
+// ---------- 终章通关画面 ----------
+export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view: EndingView, time: number): void {
+  // 背景：深蓝夜空 + 网格
+  const bands = ['#070917', '#0b0e24', '#10142f', '#161a3a', '#1c1f44', '#22244e'];
+  for (let i = 0; i < bands.length; i++) {
+    ctx.fillStyle = bands[i]!;
+    ctx.fillRect(0, i * 45, W, 45);
+  }
+  for (let i = 0; i < 70; i++) {
+    const sx = Math.floor(((((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) % 1) * W);
+    const sy = Math.floor(((((Math.sin(i * 78.233) * 12345.678) % 1) + 1) % 1) * 180);
+    const tw = 0.3 + 0.6 * Math.abs(Math.sin(time * (0.5 + (i % 5) * 0.2) + i));
+    ctx.fillStyle = `rgba(220,235,255,${(tw * 0.7).toFixed(2)})`;
+    ctx.fillRect(sx, sy, i % 7 === 0 ? 2 : 1, i % 7 === 0 ? 2 : 1);
+  }
+  // 标题
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = FONT_STACK.font(22, 900);
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#120c08';
+  ctx.strokeText('第 0 笔：把它画完。', W / 2, 6);
+  const grad = ctx.createLinearGradient(0, 6, 0, 34);
+  grad.addColorStop(0, '#fff6c8');
+  grad.addColorStop(0.5, '#f7d264');
+  grad.addColorStop(1, '#c78a2e');
+  ctx.fillStyle = grad;
+  ctx.fillText('第 0 笔：把它画完。', W / 2, 6);
+  ctx.restore();
+  drawText(ctx, '— 第一页 · 收笔 · 翻页 —', W / 2, 32, 10, COLOR.cyan, 'center', 700);
+
+  // 左：定稿的画布小景
+  const fx = 44;
+  const fy = 52;
+  const fw = 176;
+  const fh = 96;
+  const panelY = fy - 6;
+  const panelH = fh + 24;
+  drawPanel(ctx, a.panel, fx - 8, panelY, fw + 16, panelH);
+  ctx.fillStyle = '#0d1028';
+  ctx.fillRect(fx, fy, fw, fh);
+  for (let i = 0; i < 26; i++) {
+    const sx = fx + Math.floor(((((Math.sin(i * 31.7) * 9999) % 1) + 1) % 1) * fw);
+    const sy = fy + Math.floor(((((Math.sin(i * 19.3) * 9999) % 1) + 1) % 1) * (fh - 42));
+    ctx.fillStyle = i % 3 === 0 ? '#ffe89a' : '#cfe2ff';
+    ctx.fillRect(sx, sy, i % 4 === 0 ? 2 : 1, i % 4 === 0 ? 2 : 1);
+  }
+  // 月亮
+  ctx.fillStyle = '#f2ecd0';
+  ctx.fillRect(fx + 128, fy + 14, 16, 18);
+  ctx.fillRect(fx + 124, fy + 18, 24, 10);
+  ctx.fillStyle = '#d4cba8';
+  ctx.fillRect(fx + 134, fy + 20, 5, 4);
+  // 山丘
+  for (let x = 0; x < fw; x += 4) {
+    const hh = 22 + Math.round(Math.sin((x + fx) * 0.045) * 8);
+    ctx.fillStyle = '#16302c';
+    ctx.fillRect(fx + x, fy + fh - hh - 12, 4, hh + 12);
+    ctx.fillStyle = '#214a3b';
+    ctx.fillRect(fx + x, fy + fh - hh - 12, 4, 2);
+  }
+  // 晨星镇屋顶剪影
+  const houses: [number, number, number, number][] = [
+    [fx + 16, fy + fh - 38, 22, 16],
+    [fx + 42, fy + fh - 32, 18, 12],
+    [fx + 64, fy + fh - 42, 26, 18],
+  ];
+  for (const [hx, hy, hw, hh] of houses) {
+    ctx.fillStyle = '#0b1020';
+    ctx.fillRect(hx, hy, hw, hh);
+    ctx.fillStyle = '#2a3a5e';
+    ctx.fillRect(hx - 2, hy - 4, hw + 4, 5);
+    ctx.fillStyle = '#ffd98a';
+    ctx.fillRect(hx + 5, hy + 6, 4, 5);
+    ctx.fillRect(hx + hw - 10, hy + 6, 4, 5);
+  }
+  // 星辉塔
+  const tx = fx + 118;
+  ctx.fillStyle = '#0b1020';
+  ctx.fillRect(tx, fy + fh - 64, 14, 40);
+  for (let i = 0; i < 6; i++) {
+    const rw = 20 - i * 3;
+    ctx.fillStyle = i % 2 === 0 ? '#1b2450' : '#27326a';
+    ctx.fillRect(tx + 7 - rw / 2, fy + fh - 68 - (i + 1) * 4, rw, 4);
+  }
+  const glow = 0.55 + 0.45 * Math.sin(time * 2.6);
+  ctx.fillStyle = `rgba(127,231,255,${glow.toFixed(2)})`;
+  ctx.fillRect(tx + 5, fy + fh - 94, 4, 5);
+  ctx.fillStyle = '#ffd98a';
+  ctx.fillRect(tx + 5, fy + fh - 48, 3, 4);
+  // 落下「第 0 笔」：从塔尖划向画布右上角的一道金线
+  const strokeP = Math.min(1, Math.max(0.15, ((time * 0.45) % 1.8) / 1.2));
+  ctx.strokeStyle = 'rgba(255,226,120,0.9)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(tx + 7, fy + fh - 96);
+  const ex = fx + fw - 14;
+  const ey = fy + 14;
+  ctx.lineTo(tx + 7 + (ex - tx - 7) * strokeP, fy + fh - 96 + (ey - (fy + fh - 96)) * strokeP);
+  ctx.stroke();
+  ctx.fillStyle = '#fff6d0';
+  ctx.fillRect(Math.round(tx + 7 + (ex - tx - 7) * strokeP) - 1, Math.round(fy + fh - 96 + (ey - (fy + fh - 96)) * strokeP) - 1, 4, 4);
+  drawActor(ctx, 1, fx + 36, fy + fh - 6, { sheets: a.actors, dir: 'down', time, phase: 0, stride: 0, moving: false });
+  // 未加载的右缘（第一页的边界）
+  for (let y = 0; y < fh; y += 8) {
+    const c = Math.floor(y / 8) % 2 === 0;
+    ctx.fillStyle = c ? '#0c0b16' : '#141222';
+    ctx.fillRect(fx + fw - 6, fy + y, 6, 8);
+    if (y % 24 === 0) {
+      ctx.fillStyle = '#ff5fd2';
+      ctx.fillRect(fx + fw - 4, fy + y + 2, 2, 2);
+    }
+  }
+  drawText(ctx, '第一页 · 已收笔（取景框 480×270）', fx + fw / 2, fy + fh + 2, 10, COLOR.textDim, 'center', 600, false);
+
+  // 右：统计
+  const sx = 232;
+  const sy = panelY;
+  const sw = 206;
+  drawPanel(ctx, a.panel, sx, sy, sw, panelH);
+  drawText(ctx, '通 关 统 计', sx + sw / 2, sy + 6, 11, COLOR.gold, 'center', 800);
+  ctx.fillStyle = 'rgba(240,199,90,0.3)';
+  ctx.fillRect(sx + 14, sy + 21, sw - 28, 1);
+  const lines: [string, string][] = [
+    ['觉醒度', `Lv.${view.level}`],
+    ['已占据点', `${view.captured} / 4`],
+    ['累计击杀', String(view.totalKills)],
+    ['守夜', `成功 ${view.tidesDefended} · 失守 ${view.tidesFailed}`],
+    ['游玩时间', view.playTime],
+  ];
+  lines.forEach(([k, v], i) => {
+    const ly = sy + 29 + i * 17;
+    drawText(ctx, k, sx + 14, ly, 10, COLOR.textDim, 'left', 600, false);
+    drawText(ctx, v, sx + sw - 14, ly, 10, i === 0 ? '#ffe89a' : COLOR.text, 'right', 700, false);
+  });
+
+  drawText(ctx, '第一页已收笔——镇子已定稿，不再一遍遍回到开头。', W / 2, 172, 10, '#f0ecfa', 'center', 600, false);
+  drawText(
+    ctx,
+    '可以合上这一页；也可以再翻开它、留在画里，把这页继续养着。星界传送门亮起：',
+    W / 2,
+    184,
+    10,
+    '#f0ecfa',
+    'center',
+    600,
+    false,
+  );
+  drawText(ctx, 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED', W / 2, 196, 10, COLOR.cyan, 'center', 700);
+  drawText(
+    ctx,
+    '《像素尽头》v1.7.0 · 豆包 Seedream 5.0 Flash 美术 · Canvas 2D / WebAudio',
+    W / 2,
+    210,
+    10,
+    '#c6cde6',
+    'center',
+    500,
+    false,
+  );
+
+  // 按钮（「继续留在画里」= 再翻开这页、继续养着它 → 后日谈）
+  const labels = ['再翻开这页（留下）', '合上这页（返回）'];
+  const totalW = ENDING_UI.btnW * 2 + ENDING_UI.btnGap;
+  const bx0 = W / 2 - totalW / 2;
+  for (let i = 0; i < 2; i++) {
+    const bx = bx0 + i * (ENDING_UI.btnW + ENDING_UI.btnGap);
+    const by = ENDING_UI.btnY;
+    const sel = view.sel === i;
+    drawPanel(ctx, a.panel, bx, by, ENDING_UI.btnW, ENDING_UI.btnH, 1);
+    if (sel) {
+      ctx.strokeStyle = Math.floor(time * 2) % 2 === 0 ? COLOR.gold : '#8a6a3a';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx + 3.5, by + 3.5, ENDING_UI.btnW - 7, ENDING_UI.btnH - 7);
+      drawText(ctx, '▶', bx + 9, by + 8, 10, COLOR.gold, 'left', 700);
+    }
+    drawText(ctx, labels[i]!, bx + ENDING_UI.btnW / 2, by + 7, 11, sel ? '#fff6d8' : '#e2decf', 'center', sel ? 800 : 600);
+  }
+  drawText(
+    ctx,
+    view.touch ? '点击按钮 · 再翻开这页进入后日谈（自由占点、守夜、刷怪）' : 'Enter 再翻开这页（后日谈）· Esc 合上返回标题 · 点击按钮',
+    W / 2,
+    258,
+    10,
+    COLOR.textDim,
+    'center',
+    500,
+    false,
+  );
+}
+
+// 地牢 HUD 与死亡遮罩已拆分到 dungeon-hud.ts，保留原导出入口
+export { drawDungeonDeadOverlay, drawDungeonHud } from '../hud/dungeon';

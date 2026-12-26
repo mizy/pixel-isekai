@@ -6,7 +6,11 @@ try {
   const page = await browser.newPage({ serviceWorkers: 'block' });
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
-  await page.goto(process.argv[2] || 'http://localhost:5183/', { waitUntil: 'domcontentloaded' });
+  // These probes intercept CanvasRenderingContext2D.drawImage. The renderer
+  // smoke test and shared frame-selection tests cover the WebGPU path.
+  const url = new URL(process.argv[2] || 'http://localhost:5183/');
+  url.searchParams.set('renderer', 'canvas');
+  await page.goto(url.href, {waitUntil:'domcontentloaded'});
   await page.waitForSelector('body[data-ready]');
   const counts = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;

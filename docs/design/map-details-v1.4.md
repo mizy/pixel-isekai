@@ -45,4 +45,4 @@ v1.3 把世界从 96×96 单页扩到 4×4 页 = 384×384 格（1 格 = 8m，约
 
 ## 5. 验证（2026-12-22）
 
-- `pnpm typecheck`、`pnpm build`、`node scripts/playtest.mjs` 见 `progress-log.md` v1.4 记录。
+- `pnpm typecheck`、`pnpm build`、`node scripts/playtest.mjs` 见 `docs/project/progress-log.md` v1.4 记录。

@@ -1,0 +1,136 @@
+/**
+ * DOM-free, read-only presentation snapshot contract for world and dungeon scenes.
+ * Only plain values are copied; no game state, renderer, texture or DOM type is referenced.
+ */
+import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
+
+export type SceneSnapshotId = 'world' | 'dungeon';
+export type SnapshotActorKind = 'player' | 'npc' | 'monster';
+
+export interface SnapshotVec2 {
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface SnapshotViewport {
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface SnapshotAnimation {
+  readonly moving: boolean;
+  readonly animT: number;
+  readonly attackT: number;
+  readonly castT: number;
+  readonly hurtT: number;
+  readonly flashT: number;
+  readonly phase: number;
+}
+
+export interface SceneActorSnapshot {
+  /** Stable per scene lifetime: `player`, `npc:<id>` or `monster:<monsterId>`. */
+  readonly id: string;
+  readonly kind: SnapshotActorKind;
+  /** Concrete content kind (player, NPC sprite or monster kind). */
+  readonly type: string;
+  readonly x: number;
+  readonly y: number;
+  readonly facing: Dir;
+  readonly animation: Readonly<SnapshotAnimation>;
+}
+
+export interface SnapshotProjectile {
+  /** Stable per projectile lifetime: `projectile:<id>`. */
+  readonly id: string;
+  /** Concrete projectile kind (fireball or orb). */
+  readonly type: string;
+  readonly x: number;
+  readonly y: number;
+  /** Visual heading in radians derived from velocity. */
+  readonly rotation: number;
+}
+
+export interface SceneSnapshot {
+  readonly sceneId: SceneSnapshotId;
+  readonly tick: number;
+  readonly time: number;
+  readonly camera: Readonly<SnapshotVec2>;
+  readonly viewport: Readonly<SnapshotViewport>;
+  readonly actors: readonly Readonly<SceneActorSnapshot>[];
+  readonly projectiles: readonly Readonly<SnapshotProjectile>[];
+}
+
+export interface SceneSnapshotSource {
+  readonly sceneId: SceneSnapshotId;
+  readonly tick: number;
+  readonly time: number;
+  readonly camera: Readonly<SnapshotVec2>;
+  readonly viewport: Readonly<SnapshotViewport>;
+  readonly player: Readonly<AnimState>;
+  readonly npcs: readonly Readonly<Npc>[];
+  readonly monsters: readonly Readonly<Monster>[];
+  readonly monsterId: (monster: Monster) => number;
+  readonly projectiles: readonly Readonly<Projectile>[];
+  readonly projectileId: (projectile: Projectile) => number;
+}
+
+function snapshotAnimation(e: Readonly<AnimState>): Readonly<SnapshotAnimation> {
+  return Object.freeze({
+    moving: e.moving,
+    animT: e.animT,
+    attackT: e.attackT,
+    castT: e.castT,
+    hurtT: e.hurtT,
+    flashT: e.flashT,
+    phase: e.phase,
+  });
+}
+
+function snapshotActor(
+  id: string,
+  kind: SnapshotActorKind,
+  type: string,
+  e: Readonly<AnimState>,
+): Readonly<SceneActorSnapshot> {
+  return Object.freeze({
+    id,
+    kind,
+    type,
+    x: e.x,
+    y: e.y,
+    facing: e.dir,
+    animation: snapshotAnimation(e),
+  });
+}
+
+function snapshotProjectile(id: number, projectile: Readonly<Projectile>): Readonly<SnapshotProjectile> {
+  const type = projectile.kind ?? (projectile.owner === 'enemy' ? 'orb' : 'fireball');
+  return Object.freeze({
+    id: `projectile:${id}`,
+    type,
+    x: projectile.x,
+    y: projectile.y,
+    rotation: Math.atan2(projectile.vy, projectile.vx),
+  });
+}
+
+/** Build an independent, fully frozen scene snapshot; later simulation updates cannot alter it. */
+export function createSceneSnapshot(source: SceneSnapshotSource): SceneSnapshot {
+  const actors: Readonly<SceneActorSnapshot>[] = [
+    snapshotActor('player', 'player', 'player', source.player),
+    ...source.npcs.map((n) => snapshotActor(`npc:${n.id}`, 'npc', n.sprite, n)),
+    ...source.monsters
+      .filter((m) => !m.dead)
+      .map((m) => snapshotActor(`monster:${source.monsterId(m)}`, 'monster', m.kind, m)),
+  ];
+  const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
+  return Object.freeze({
+    sceneId: source.sceneId,
+    tick: source.tick,
+    time: source.time,
+    camera: Object.freeze({ x: source.camera.x, y: source.camera.y }),
+    viewport: Object.freeze({ width: source.viewport.width, height: source.viewport.height }),
+    actors: Object.freeze(actors),
+    projectiles: Object.freeze(projectiles),
+  });
+}

@@ -1,0 +1,294 @@
+export async function playTouch({
+  checkGrowth,
+  checkForgeTouch,
+  path,
+  SHOTS,
+  BASE,
+  sleep,
+  browser,
+  context,
+  page,
+  consoleErrors,
+  pageErrors,
+  networkErrors,
+  report,
+  shot,
+  check,
+  nextShot,
+}) {
+  // ================= 移动端触屏（844×390 DPR2） =================
+  await checkGrowth(page, check, shot);
+  await page.close();
+  await context.close();
+  const touchCtx = await browser.newContext({
+    viewport: { width: 844, height: 390 },
+    deviceScaleFactor: 2,
+    hasTouch: true,
+    isMobile: true,
+  });
+  touchCtx.on('requestfailed', (r) => networkErrors.push({ url: r.url(), error: r.failure() }));
+  touchCtx.on('response', (r) => {
+    if (r.status() >= 400) networkErrors.push({ url: r.url(), status: r.status() });
+  });
+  const tpage = await touchCtx.newPage();
+  const tErrors = [];
+  const tConsole = [];
+  tpage.on('pageerror', (e) => tErrors.push(String(e)));
+  tpage.on('console', (m) => {
+    if (m.type() === 'error') tConsole.push(m.text());
+  });
+  await tpage.goto(BASE, { waitUntil: 'load', timeout: 30000 });
+  await tpage.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
+  await tpage.evaluate(() => window.localStorage.clear());
+  await tpage.reload({ waitUntil: 'load' });
+  await tpage.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
+  await sleep(700);
+  const touchInfo = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return {
+      touchMode: g.input.touchMode,
+      buttons: Array.from(document.querySelectorAll('.tbtn')).map((b) => b.getAttribute('data-act')),
+      joystick: !!document.getElementById('joystick'),
+      touchClass: document.body.classList.contains('touch'),
+      touchKeys: (() => {
+        const m = g.mode;
+        g.mode = 'play';
+        const out = {
+          s1: g.touchKeys('skill1'),
+          s2: g.touchKeys('skill2'),
+          s3: g.touchKeys('skill3'),
+          attack: g.touchKeys('attack'),
+        };
+        g.mode = m;
+        return out;
+      })(),
+      layout: (() => {
+        const rect = (sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+        };
+        return {
+          attack: rect('.tbtn.a'),
+          s1: rect('.tbtn.s1'),
+          s2: rect('.tbtn.s2'),
+          s3: rect('.tbtn.s3'),
+          interact: rect('.tbtn.e'),
+          potion: rect('.tbtn.h'),
+          bag: rect('.tbtn.bag'),
+          pause: rect('.tbtn.pause'),
+          joy: rect('#joystick'),
+          canvas: rect('#game-canvas'),
+        };
+      })(),
+      titleItems: g.titleView().items.map((i) => i.label),
+      canvas: (() => {
+        const c = document.getElementById('game-canvas');
+        return { bw: c.width, bh: c.height };
+      })(),
+    };
+  });
+  await tpage.screenshot({
+    path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-title.png`),
+  });
+  check(
+    'touch controls mounted: 8 buttons incl 3 skill slots + attack/interact/potion/bag/pause',
+    touchInfo.touchMode === true &&
+      touchInfo.joystick === true &&
+      touchInfo.buttons.length === 8 &&
+      ['attack', 'skill1', 'skill2', 'skill3', 'interact', 'potion', 'bag', 'pause'].every((id) =>
+        touchInfo.buttons.includes(id),
+      ) &&
+      JSON.stringify(touchInfo.touchKeys.s1) === JSON.stringify(['k']) &&
+      JSON.stringify(touchInfo.touchKeys.s2) === JSON.stringify(['l']) &&
+      JSON.stringify(touchInfo.touchKeys.s3) === JSON.stringify(['u']),
+    touchInfo,
+  );
+  const L = touchInfo.layout;
+  const overlap = (a, b) =>
+    !!a && !!b && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  check(
+    'touch layout: big attack bottom-right + 3 skills, bag top-left, pause top-right, no button overlap',
+    !!L.attack &&
+      L.attack.w >= 60 &&
+      L.attack.x > 700 &&
+      L.attack.y > 280 &&
+      !!L.s1 &&
+      !!L.s2 &&
+      !!L.s3 &&
+      [L.s1, L.s2, L.s3].every((b) => b && b.w >= 44) &&
+      !!L.bag &&
+      L.bag.x < 80 &&
+      L.bag.y < 60 &&
+      !!L.pause &&
+      L.pause.x > 740 &&
+      L.pause.y < 60 &&
+      !!L.joy &&
+      L.joy.x < 80 &&
+      L.joy.y > 260 &&
+      !overlap(L.attack, L.s1) &&
+      !overlap(L.attack, L.s2) &&
+      !overlap(L.attack, L.s3) &&
+      !overlap(L.potion, L.s2) &&
+      !overlap(L.potion, L.s3),
+    L,
+  );
+  report.touch = touchInfo;
+  const tbox = await tpage.locator('#game-canvas').boundingBox();
+  const tclick = async (lx, ly) => {
+    await tpage.touchscreen.tap(tbox.x + (lx / 480) * tbox.width, tbox.y + (ly / 270) * tbox.height);
+  };
+  await tclick(240, 126);
+  await sleep(400);
+  check(
+    'touch slots panel opened',
+    (await tpage.evaluate(() => window.__pixelIsekai.game.mode)) === 'slots',
+    await tpage.evaluate(() => window.__pixelIsekai.game.mode),
+  );
+  await tpage.screenshot({
+    path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-slots.png`),
+  });
+  await tclick(348, 74);
+  await sleep(700);
+  check(
+    'touch prologue starts',
+    (await tpage.evaluate(() => window.__pixelIsekai.game.mode)) === 'prologue',
+    await tpage.evaluate(() => window.__pixelIsekai.game.mode),
+  );
+  await sleep(2600);
+  await tclick(427, 18);
+  await sleep(450);
+  const tRecap = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return {
+      mode: g.mode,
+      phase: g.prologue?.phase,
+      transSkipped: g.prologue?.transSkipped,
+      visited: g.prologue?.visited,
+    };
+  });
+  check(
+    'touch skip → recap card (not abrupt cut)',
+    tRecap.mode === 'prologue' && tRecap.phase === 'recap',
+    tRecap,
+  );
+  await tpage.screenshot({
+    path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-prologue-recap.png`),
+  });
+  await tclick(240, 160);
+  await sleep(2600);
+  const tTown = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return {
+      mode: g.mode,
+      stage: g.quest.stage,
+      coin: g.items.coin,
+      sword: g.equipment.sword,
+      cloak: g.equipment.cloak,
+      fire: g.flags.fireLearned,
+      sheet: g.heroCell() === 0 ? 'civil' : 'hero',
+      prologueMode: g.prologueMode,
+      prologueSeen: g.prologueSeen,
+      dataset: document.body.dataset.gameMode,
+    };
+  });
+  check(
+    'touch skip lands in Dawnstar: civil outfit, 0 coin, no sword/magic, skipped flag',
+    tTown.mode === 'play' &&
+      tTown.stage === 0 &&
+      tTown.coin === 0 &&
+      tTown.sword === false &&
+      tTown.cloak === false &&
+      tTown.fire === false &&
+      tTown.sheet === 'civil' &&
+      tTown.prologueMode === 'skipped' &&
+      tTown.prologueSeen === true,
+    tTown,
+  );
+  await sleep(400);
+  await tpage.screenshot({
+    path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-town.png`),
+  });
+  // v1.6 触屏紧凑 HUD + 3 技能键实按：普攻/跳斩
+  const tHud = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    const h = g.buildHud();
+    const th = g.touchHudState();
+    g.debugGiveWeapon('apprentice_sword');
+    g.player.level = 2;
+    g.player.maxMp = 60;
+    g.player.mp = 60;
+    g.monsters = [];
+    g.debugSpawnMonster('goblin', 30, 0, 300);
+    return {
+      touch: h.touch,
+      slots: (h.skillSlots ?? []).map((x) => `${x.key}:${x.name}`),
+      th: th.skills.map((x) => x.label),
+    };
+  });
+  check(
+    'touch compact HUD has 3 skill slots + touch state',
+    tHud.touch === true &&
+      tHud.slots.length === 3 &&
+      tHud.slots[0] === 'K:火球术' &&
+      tHud.slots[1] === 'L:像素改写' &&
+      tHud.slots[2] === 'U:跳斩' &&
+      tHud.th.join(',') === '火球,改写,跳斩',
+    tHud,
+  );
+  await sleep(450);
+  await tpage.locator('.tbtn.s3').tap();
+  for (let i = 0; i < 20; i++) {
+    if ((await tpage.evaluate(() => window.__pixelIsekai.game.player.skillCd.jump_slash)) > 0) break;
+    await sleep(100);
+  }
+  await sleep(250);
+  const tSkill = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return {
+      cd: g.player.skillCd.jump_slash,
+      mp: g.player.mp,
+      lock: g.debugLockName(),
+      mode: g.mode,
+      btnText: document.querySelector('.tbtn.s3 .tlabel')?.textContent,
+    };
+  });
+  check(
+    'touch skill 3 (跳斩) triggers skill + cooldown + lock',
+    tSkill.cd > 0 && tSkill.mp < 58 && tSkill.lock === '哥布林' && tSkill.btnText === '跳斩',
+    tSkill,
+  );
+  await tpage.screenshot({ path: path.join(SHOTS, 'v17-touch-play.png') });
+  await tpage.evaluate(() => window.__pixelIsekai.game.debugTalk('roland'));
+  await sleep(350);
+  const tDlg = await tpage.evaluate(() => {
+    const g = window.__pixelIsekai.game;
+    return { mode: g.mode, dataset: document.body.dataset.gameMode, line: g.dialogue?.lines[0]?.text };
+  });
+  check(
+    'touch dialogue shows and hides touch controls via data-game-mode',
+    tDlg.mode === 'dialogue' && tDlg.dataset === 'dialogue' && !!tDlg.line,
+    tDlg,
+  );
+  await tpage.screenshot({
+    path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-dialogue.png`),
+  });
+  await checkForgeTouch(tpage, check, (name) =>
+    tpage.screenshot({
+      path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-${name}.png`),
+    }),
+  );
+  check('touch context console/page errors empty', tErrors.length === 0 && tConsole.length === 0, {
+    tErrors,
+    tConsole,
+  });
+  await touchCtx.close();
+
+  check(
+    'desktop console, page and network clean',
+    !networkErrors.length && !pageErrors.length && !consoleErrors.length,
+    networkErrors,
+  );
+  report.failed = null;
+}

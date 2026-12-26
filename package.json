@@ -19,11 +19,23 @@
     "ai-art:scene": "node scripts/ai-art/build-scene-portraits.mjs",
     "ai:hd:verify": "node scripts/ai-art/verify-hd-shots.mjs",
     "ai-modern:generate": "node scripts/ai-art/modern-generate.mjs",
-    "ai-modern:build": "node scripts/ai-art/modern-build.mjs"
+    "ai-modern:build": "node scripts/ai-art/modern-build.mjs",
+    "test": "node scripts/architecture/verify.mjs",
+    "test:webgpu": "node tests/integration/webgpu.mjs",
+    "test:runtime": "node --test tests/integration/runtime.test.mjs",
+    "test:fixtures": "node --test tests/architecture/*.test.mjs",
+    "test:contracts": "node scripts/architecture/contracts.mjs",
+    "check:architecture": "node scripts/architecture/check.mjs",
+    "test:architecture": "node scripts/architecture/verify.mjs",
+    "test:renderer": "node tests/integration/renderer.mjs"
   },
   "devDependencies": {
+    "@webgpu/types": "0.1.74",
     "playwright-core": "1.56.1",
     "typescript": "^5.6.2",
     "vite": "^6.0.3"
+  },
+  "dependencies": {
+    "pixi.js": "8.24.0"
   }
 }

@@ -193,7 +193,7 @@ export async function checkGrowth(page, check, shot) {
   });
   for (const [name, ok] of checks) check('v1.7 ' + name, ok);
   // 通过源码入口检查返回对象的隔离性，生产游戏无须暴露额外调试接口。
-  const { module: { quoteAction } } = await runnerImport(fileURLToPath(new URL('../src/economy.ts', import.meta.url)), { configFile: false });
+  const { module: { quoteAction } } = await runnerImport(fileURLToPath(new URL('../src/economy/index.ts', import.meta.url)), { configFile: false });
   const snapshot = await page.evaluate(() => window.__pixelIsekai.game.economy());
   snapshot.ownedWeapons = ['apprentice_sword'];
   const forge = { kind: 'forge', id: 'iron_sword' };

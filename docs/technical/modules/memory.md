@@ -1,0 +1,27 @@
+# 内存与实体句柄 · memory
+
+[模块索引](README.md) · [目标目录](../../../src/memory/) · [架构契约](../architecture.md)
+
+公开入口为 `src/memory/index.ts`（目标协议）。允许直接依赖：无。
+
+| 契约 | 约束 |
+| --- | --- |
+| 输入 | 作用域、容量、用途和字段布局 |
+| 输出 | 受限切片、版本句柄与统计 |
+| 独占状态 | CPU 和 GPU 页、槽位、代次与回收记录 |
+| 副作用与清理 | 分配、标脏和按提交完成信号回收 |
+| 验收场景 | 旧句柄、错误作用域、重复释放、在途复用均拒绝 |
+
+## 内部目录
+
+`arena/`、`arena/cpu/`、`arena/gpu/`、`handles/`、`layout/`、`pool/`、`tracking/`。仅供本领域内部组织实现。
+
+## 当前分配协议
+
+- `createCpuArena(bytes)` 以字节为单位。column 接收类型构造器、元素数和可选字节对齐。reset 清空已用区并提升代次。TypedArray 视图只供拥有者在当前代次内使用，JavaScript 旧视图不会自动脱离底层页。
+- `createPool(arena, capacity)` 每槽消耗 16 字节索引元数据，另计领域数据列。acquire 返回只读身份或 null，has、release 校验作用域、代次和活跃标记。forEach 回调只接收本池索引，结构修改安排在遍历后。
+- `createGpuArena(buffer, alignment)` 接管传入的专用设备页。acquire 返回偏移、长度和租期，最后一次提交后调用 release(queue.onSubmittedWorkDone())。dispose 拒绝新申请，最后一个在途区间完成后销毁页。共享设备本身仍由宿主管理。
+
+## 运行时调用
+
+createRows(arena, capacity, keys) 分配 Float64 列和带代次的槽位池。调用方通过 acquire、read、write、release 操作，旧代次或其他池的句柄无法写入。网页会话为怪物、投射物各预留 1024 个槽位，另有 512 个 CPU 粒子槽。耗尽与释放属于不同状态，不能覆盖活跃实体。
