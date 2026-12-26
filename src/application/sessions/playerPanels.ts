@@ -2,6 +2,7 @@ import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import { STRONGHOLDS } from '../../data';
 import { quoteAction } from '../../economy';
+import { ferryMapGoal } from '../../quests';
 import type { HudData, InventoryView } from '../../ui';
 import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
@@ -10,9 +11,9 @@ export const playerPanelsPort = sessionPort(
   ['quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
-    'exploredRows', 'seenRegions', 'monsters', 'interactables', 'cam', 'input', 'mode',
+    'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
     'clockLabel', 'side', 'items', 'capturedStrongholds', 'skillRank', 'skillCooldown',
-    'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'waitingForPond', 'weaponDef',
+    'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'weaponDef',
     'rewriteBarrierDur', 'rewriteStunDur', 'regionName', 'mpRegenRate', 'findInteractable',
     'fireballDamage', 'swordDamage', 'currentOutfit', 'sideGoal', 'foundPoiCount',
     'questTargetPos', 'questView', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell', 'economy'],
@@ -23,6 +24,11 @@ export function createPlayerPanels(
   session: ReturnType<typeof playerPanelsPort>,
 ) {
   function buildHud(): HudData {
+    const goal = ferryMapGoal(session.side, session.quest.stage);
+    const point = goal?.kind === 'npc'
+      ? session.npcs.find((n) => n.id === goal.id)
+      : goal ? session.interactables.find((it) => it.id === goal.id) : undefined;
+    const sideTarget = goal && point ? { x: point.x, y: point.y + goal.offsetY } : null;
     return playerHud({
       portraitIndex: session.heroPortrait(),
       player: session.player,
@@ -36,8 +42,7 @@ export function createPlayerPanels(
       waveLeft: session.tide.waveLeft,
       poiFound: session.poiFound,
       side: session.side,
-      waitingForPond: () => session.waitingForPond(),
-      point: (goal) => session.interactables.find((it) => it.id === goal),
+      sideTarget,
       playing: session.mode === 'play',
       currentPrompt: () => session.currentPrompt(),
       captured: session.capturedStrongholds(),

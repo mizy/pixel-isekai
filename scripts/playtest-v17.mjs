@@ -15,6 +15,7 @@ export async function checkGrowth(page, check, shot) {
     };
     g.debugNewGame(2, true);
     g.debugSetStage(1);
+    test('ferry map target is hidden before commission', !g.buildHud().markers.some(m => m.color === '#ff9acb'));
     g.items.coin = 20;
     unchanged('reserve protects starter funds', () => g.transact({ kind: 'potion' }));
     g.items.coin = 0;
@@ -26,6 +27,12 @@ export async function checkGrowth(page, check, shot) {
     g.buySwordFromGeln();
     g.buyOutfitFromLily();
     g.debugSetStage(3);
+    const giver = g.npcs.find(n => n.id === 'geln');
+    const ferryHud = g.buildHud();
+    const sideDot = ferryHud.markers.find(m => m.color === '#ff9acb');
+    test('available ferry points to actual blacksmith with separate main tracking', !!giver && !!sideDot
+      && sideDot.x === giver.x && sideDot.y === giver.y && ferryHud.sideGoal.includes('铁匠铺')
+      && !!ferryHud.sideHint && ferryHud.markers.at(-1)?.color === '#ffd45a');
     const iron = { kind: 'forge', id: 'iron_sword' };
     const gale = { kind: 'forge', id: 'gale_dualblade' };
     const upgrade = { kind: 'upgrade', id: iron.id };
@@ -106,6 +113,11 @@ export async function checkGrowth(page, check, shot) {
     g.debugTalk('geln');
     g.closeDialogue(true);
     test('epilogue can accept ferry story', g.side === 'shore' && g.mode === 'forge');
+    const pondPoint = g.interactables.find(it => it.id === 'pond');
+    const shoreHud = g.buildHud();
+    test('ferry after acceptance moves pink marker and clue to same shore', !!pondPoint
+      && shoreHud.markers.some(m => m.color === '#ff9acb' && m.x === pondPoint.x && m.y === pondPoint.y)
+      && shoreHud.sideGoal.includes('池塘南岸') && !!shoreHud.sideHint);
     g.debugObject('pond');
     g.closeDialogue(true);
     test('pond investigation required', g.side === 'hunt');

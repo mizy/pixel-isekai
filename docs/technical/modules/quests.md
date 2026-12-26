@@ -29,6 +29,7 @@
 `quests.readSide()` 返回本局支线阶段，应用通过只读的 `session.side` 查询。存档继续分开保存 `quest` 和 `side`。恢复时根据主线阶段规范化支线，单独调整主线时保留仍合法的支线。新局 `quests.reset()` 同时清空主线与支线。
 
 - 对话、调查、击杀和守夜分别调用 `advanceSide('accept' | 'search' | 'slime' | 'defendPond')`。仅有效转换返回 true。守夜终态本身记录领奖，恢复后重复守夜不会再次发放支线奖励。
+- `ferryMapGoal(side, stage)` 返回可选支线地图目标身份与偏移（未解锁、已完成或须先推进主线时无目标）。应用解析真实 NPC 或交互点世界位置，供同一粉色标记、方位和直线格数；查询不改变任务进度。
 - 熔炉通过 economy 报价，再把 `quests.prepareSide('light')` 或 `quests.prepareSide('stone')` 与材料、装备变更一起交给 `runtime.commit(changes)`。过期或不符合阶段的计划无法提交，后续变更失败时回滚支线。只有提交成功才请求保存。
 - 应用通过 `runtime.snapshot` 采集稳定状态。结算中的采集被拒绝，模拟步内的自动保存合并到该步成功结束后执行。退出命令连同同步写入一起执行，写入失败保留原场景。
 

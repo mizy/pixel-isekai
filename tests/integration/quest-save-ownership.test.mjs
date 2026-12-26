@@ -5,7 +5,8 @@ import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
 const { createSession } = await load('application');
-const { createQuests } = await load('quests');
+const { createQuests, ferryMapGoal, getQuestView } = await load('quests');
+const { TILE } = await load('data');
 const { ST } = await load('story');
 const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile: false })).module;
 
@@ -43,6 +44,24 @@ test('side transitions reject early events, stale branches and duplicate rewards
   assert.equal(q.advanceSide('defendPond'), true);
   assert.equal(q.readSide(), 'lit');
   assert.equal(q.advanceSide('defendPond'), false);
+});
+
+test('渡口支线地图目标随阶段和地点切换，未解锁或先随主线时不误导导航', () => {
+  assert.equal(ferryMapGoal('idle', ST.GEAR), null);
+  assert.equal(getQuestView('idle', ST.GEAR, false), '');
+  assert.deepEqual(ferryMapGoal('idle', ST.CLEAR), { kind: 'npc', id: 'geln', offsetY: 0 });
+  assert.equal(getQuestView('idle', ST.CLEAR, false), '镇东北铁匠铺找格伦');
+  const targets = [['shore', 'pond', 0], ['hunt', 'pond', 8 * TILE], ['forge', 'anvil', 0]];
+  for (const [state, id, offsetY] of targets) {
+    assert.deepEqual(ferryMapGoal(state, ST.DUNGEON_DOOR), { kind: 'object', id, offsetY });
+    assert.equal(ferryMapGoal(state, ST.GEAR), null);
+  }
+  for (const branch of ['light', 'stone']) {
+    assert.equal(getQuestView(branch, ST.DUNGEON_DOOR, false), '先随主线唤醒墨锚');
+    assert.equal(ferryMapGoal(branch, ST.DUNGEON_DOOR), null);
+    assert.deepEqual(ferryMapGoal(branch, ST.ANCHORS), { kind: 'object', id: 'pond', offsetY: 0 });
+  }
+  for (const terminal of ['lit', 'engraved']) assert.equal(ferryMapGoal(terminal, ST.EPILOGUE), null);
 });
 
 test('Game consumes session streams, resets each run and keeps side read-only', (t) => {

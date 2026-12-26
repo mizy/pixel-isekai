@@ -1,6 +1,6 @@
 import {
   ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
-  STRONGHOLDS, STRONGHOLD_BY_ID, WORLD, type ActiveSkillId, type StrongholdId,
+  STRONGHOLDS, STRONGHOLD_BY_ID, TILE, WORLD, type ActiveSkillId, type StrongholdId,
 } from '../../data';
 import { playerMarkers, type MapFacts } from '../map/playerMarkers';
 import type { HudData } from './status';
@@ -46,6 +46,16 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   lockTarget: Readonly<{ dead: boolean; name: string }> | null;
 }>;
 
+function sideDirection(player: MapFacts['cam'], target: NonNullable<MapFacts['sideTarget']>) {
+  const dx = target.x - player.x;
+  const dy = target.y - player.y;
+  const distance = Math.round(Math.hypot(dx, dy) / TILE);
+  if (distance <= 1) return '附近';
+  const directions = ['东', '东南', '南', '西南', '西', '西北', '北', '东北'] as const;
+  const index = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+  return `${directions[index]} ${distance} 格`;
+}
+
 export function playerHud(facts: PlayerHudFacts): HudData {
   const { player: p, quest: q } = facts;
   const { markers, defending } = playerMarkers(facts);
@@ -76,6 +86,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     const st = facts.strongholds[pick]!;
     strongholdLine = `${STRONGHOLD_BY_ID[pick].name} 稳定 ${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]}`;
   }
+  const sideGoal = tideAlert || facts.side === 'lit' || facts.side === 'engraved' ? '' : facts.sideGoal();
   return {
     hp: Math.ceil(p.hp),
     maxHp: p.maxHp,
@@ -87,7 +98,8 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     clockLabel: facts.clockLabel,
     regionName: facts.regionName,
     portraitIndex: facts.portraitIndex,
-    sideGoal: tideAlert || facts.side === 'lit' || facts.side === 'engraved' ? '' : facts.sideGoal(),
+    sideGoal,
+    sideHint: sideGoal && facts.sideTarget ? sideDirection(p, facts.sideTarget) : '',
     questTitle: q.title,
     questLines: q.lines,
     questProgress: q.progress,

@@ -20,7 +20,7 @@ const forbidden = () => assert.fail('隐藏内容不应触发查询');
 function hud(overrides = {}) {
   return playerHud(Object.freeze({
     player, cam, strongholds, portal: { x: 4, y: 5 }, attack: null, poiFound: {}, side: '',
-    waitingForPond: () => false, point: forbidden, target: null,
+    sideTarget: null, target: null,
     quest: { title: '启程', lines: ['出发'], progress: '1/2' },
     playing: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
     currentPrompt: () => '调查', buildGuide: () => guide, sideGoal: () => '池岸',
@@ -78,16 +78,32 @@ test('发现点区分冷却与一次性奖励，支线缺目标时不造标记�
       camp_north: { found: true, opened: true },
       stele_north: { found: true, opened: true },
     },
-    side: 'hunt', waitingForPond: forbidden,
-    point: (id) => id === 'pond' ? { x: 12, y: 30 } : undefined,
+    side: 'hunt', sideTarget: { x: 12, y: 30 + 8 * TILE },
     target: { x: 1, y: 9 },
   });
   assert.deepEqual(view.markers.slice(count).map((m) => m.color), ['#ffd45a', '#8a86a0', '#ff9acb', '#ffd45a']);
   assert.equal(view.markers.at(-2).y, 30 + 8 * TILE);
   assert.equal(view.markers.at(-1).x, 1);
   assert.equal(hud({
-    side: 'forge', point: () => undefined, poiFound: { camp_north: { found: false, opened: true } },
+    side: 'forge', sideTarget: null, poiFound: { camp_north: { found: false, opened: true } },
   }).markers.length, count);
+});
+
+test('渡口支线方位和粉标取同一个实际目标，金色主线保持独立', () => {
+  const goal = { x: player.x + 3 * TILE, y: player.y - 4 * TILE };
+  const view = hud({ side: 'idle', sideGoal: () => '镇东北铁匠铺找格伦', sideTarget: goal,
+    target: { x: player.x + 100 * TILE, y: player.y }, buildGuide: () => guide });
+  assert.equal(view.sideGoal, '镇东北铁匠铺找格伦');
+  assert.equal(view.sideHint, '东北 5 格');
+  assert.deepEqual(view.markers.at(-2), { ...goal, color: '#ff9acb', size: 3, blink: true });
+  assert.equal(view.markers.at(-1).color, '#ffd45a');
+  assert.deepEqual(view.guide, guide);
+  assert.equal(hud({ side: 'shore', sideTarget: player }).sideHint, '附近');
+  assert.equal(hud({ side: 'shore', sideTarget: { x: player.x, y: player.y + 2 * TILE } }).sideHint, '南 2 格');
+  assert.equal(hud({ sideTarget: null }).sideHint, '');
+  assert.equal(hud({ side: 'idle', sideTarget: goal, sideGoal: () => '' }).sideHint, '');
+  assert.equal(hud({ side: 'lit', sideTarget: null, sideGoal: forbidden }).sideHint, '');
+  assert.equal(hud({ attack: 'camp', sideTarget: goal, sideGoal: forbidden, currentPrompt: forbidden, buildGuide: forbidden }).sideHint, '');
 });
 
 test('探索提示、按键栏、技能冷却和连段按当前输入和战斗状态派生', () => {

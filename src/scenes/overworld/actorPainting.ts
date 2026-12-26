@@ -8,7 +8,7 @@ import {
   sampleHeroCast,
 } from '../../animation';
 import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
-import { POIS, TILE } from '../../data';
+import { COLOR, POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
 import { ST } from '../../data';
 import * as UI from '../../ui';
@@ -219,7 +219,8 @@ export function createActorPainting(
     if (n.id === 'mira' && (session.quest.stage === ST.WAKE || session.quest.stage === ST.REPORT)) mark = '!';
     if (n.id === 'aila' && session.quest.stage === ST.AILA) mark = '!';
     if (n.id === 'geln' && session.quest.stage === ST.GEAR && !session.equipment.sword) mark = '!';
-    if (n.id === 'geln' && session.quest.stage >= ST.CLEAR && session.side === 'idle') mark = '!';
+    const ferryQuest = n.id === 'geln' && session.quest.stage >= ST.CLEAR && session.side === 'idle';
+    if (ferryQuest) mark = '!';
     if (n.id === 'lily' && session.quest.stage === ST.GEAR && !session.hasAdventurerOutfit()) mark = '!';
     if (n.id === 'luna' && session.quest.stage === ST.GEAR && !session.flags.fireLearned) mark = '!';
     if (n.id === 'rosa' && session.player.hp < session.player.maxHp && !mark) mark = '…';
@@ -228,7 +229,7 @@ export function createActorPainting(
       const my = sy - 43 + bob;
       ctx.fillStyle = '#0b0c1a';
       ctx.fillRect(sx - 6, my - 1, 12, 14);
-      ctx.fillStyle = '#f0c75a';
+      ctx.fillStyle = ferryQuest ? COLOR.sideQuest : COLOR.gold;
       ctx.fillRect(sx - 5, my, 10, 12);
       ctx.fillStyle = '#3a2a10';
       ctx.fillRect(sx - 4, my + 1, 8, 10);
@@ -238,7 +239,7 @@ export function createActorPainting(
         sx,
         my + 1,
         10,
-        mark === '!' ? '#ffe89a' : '#ffc4cc',
+        ferryQuest ? COLOR.sideQuest : mark === '!' ? '#ffe89a' : '#ffc4cc',
         'center',
         800,
         false,

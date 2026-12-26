@@ -1,3 +1,5 @@
+import { ST, TILE } from '../data';
+
 // 同一根名钉只能使用一次。终态本身就是领取凭据。
 export type Branch = 'light' | 'stone';
 const STATES = ['idle', 'shore', 'hunt', 'forge', 'light', 'stone', 'lit', 'engraved'] as const;
@@ -27,7 +29,7 @@ export function getQuestView(state: QuestState, stage: number, captured: boolean
   if (stage < 3) return '';
   switch (state) {
     case 'idle':
-      return '找格伦听渡口旧事';
+      return '镇东北铁匠铺找格伦';
     case 'shore':
       return '调查镇北月影池塘南岸';
     case 'hunt':
@@ -42,5 +44,24 @@ export function getQuestView(state: QuestState, stage: number, captured: boolean
       return '渡灯长明 · 旅人靴';
     case 'engraved':
       return '小芦留名 · 星辉护符';
+  }
+}
+
+/** 唯一渡口支线地图目标，供地图标记、方向/距离读取。未解锁或已完成时不指路。 */
+export type FerryMapGoal = Readonly<
+  { kind: 'npc'; id: 'geln'; offsetY: 0 } |
+  { kind: 'object'; id: 'pond' | 'anvil'; offsetY: number }
+>;
+export function ferryMapGoal(state: QuestState, stage: number): FerryMapGoal | null {
+  if (stage < ST.CLEAR) return null;
+  switch (state) {
+    case 'idle': return { kind: 'npc', id: 'geln', offsetY: 0 };
+    case 'shore': return { kind: 'object', id: 'pond', offsetY: 0 };
+    case 'hunt': return { kind: 'object', id: 'pond', offsetY: 8 * TILE };
+    case 'forge': return { kind: 'object', id: 'anvil', offsetY: 0 };
+    case 'light':
+    case 'stone':
+      return stage >= ST.ANCHORS ? { kind: 'object', id: 'pond', offsetY: 0 } : null;
+    default: return null;
   }
 }

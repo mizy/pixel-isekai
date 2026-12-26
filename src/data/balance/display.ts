@@ -20,6 +20,7 @@ export const COLOR = Object.freeze({
   text: '#f5f3ea',
   textDim: '#c6cce8',
   gold: '#f0c75a',
+  sideQuest: '#ff9acb',
   goldDim: '#b8903f',
   cyan: '#7fe7ff',
   red: '#ff6b6b',

@@ -41,6 +41,8 @@ export interface HudData {
   clockLabel: string;
   regionName: string;
   sideGoal: string;
+  /** 与小地图粉色支线标记同一目标的方位和直线距离，不是可通行路径。 */
+  sideHint?: string;
   questTitle: string;
   questLines: readonly string[];
   questProgress: string;
@@ -124,6 +126,18 @@ export function drawSkillBar(
   }
 }
 
+function drawFerryClue(ctx: CanvasRenderingContext2D, d: HudData, touch: boolean): void {
+  if (!d.sideGoal || d.tideAlert) return;
+  // 两行只占原HUD顶部安全区，粉标/方位来自同一支线目标，金色主线箭头保持不变。
+  const x = touch ? 164 : 174;
+  const w = touch ? 206 : 178;
+  const center = x + w / 2;
+  drawInnerBox(ctx, x, 7, w, 28, 0.75);
+  const title = `渡口支线 · ${d.sideHint || '可选'}`;
+  drawText(ctx, title, center, 9, 9, COLOR.sideQuest, 'center', 800);
+  drawText(ctx, d.sideGoal, center, 21, 10, COLOR.text, 'center', 600);
+}
+
 function drawMinimap(
   ctx: CanvasRenderingContext2D,
   d: HudData,
@@ -185,6 +199,20 @@ function drawMinimap(
   ctx.fillRect(ppx - 3, ppy - 3, 7, 7);
   ctx.fillStyle = COLOR.cyan;
   ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
+  // 全局小地图在镇内尺度下，支线点会与玩家方框重叠。按真实坐标保留粉色轮廓，
+  // 不挪动点、不遮盖玩家中心，远处仍沿用原有方块与脉冲。
+  for (const m of d.markers) {
+    if (m.color !== COLOR.sideQuest) continue;
+    const sx = Math.round(mx + m.x * sc);
+    const sy = Math.round(my + m.y * sc);
+    if (Math.abs(sx - ppx) > 5 || Math.abs(sy - ppy) > 5) continue;
+    ctx.strokeStyle = COLOR.sideQuest;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(sx - 4.5, sy - 4.5, 9, 9);
+    // 如果支线轮廓穿过玩家中心，重绘其原有青色定位点。
+    ctx.fillStyle = COLOR.cyan;
+    ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
+  }
   if (showDiscovery)
     drawText(ctx, d.discoveryLine, mx + ms / 2, my + ms + 4, 8, COLOR.textDim, 'center', 600, false);
 }
@@ -215,10 +243,7 @@ function drawTouchHud(
   drawMinimap(ctx, d, 386, 23, 80, time, false);
   drawQuestTracker(ctx, a, d, true);
 
-  if (d.sideGoal && !d.tideAlert) {
-    drawInnerBox(ctx, 164, 9, 160, 20, 0.75);
-    drawText(ctx, '渡口 · ' + d.sideGoal, 244, 13, 10, '#ffd494', 'center');
-  }
+  drawFerryClue(ctx, d, true);
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
     const blink = Math.floor(time * 4) % 2 === 0;
@@ -270,10 +295,7 @@ export function drawHud(
 
   drawQuestTracker(ctx, a, d, false);
 
-  if (d.sideGoal) {
-    drawInnerBox(ctx, 188, 10, 148, 22, 0.75);
-    drawText(ctx, '渡口 · ' + d.sideGoal, 262, 15, 10, '#ffd494', 'center');
-  }
+  drawFerryClue(ctx, d, false);
   // v1.6：左下武器/连段 + 3 个主动技能槽
   if (d.weaponName) {
     const combo = d.comboActive && d.comboStage !== undefined ? ` · 连段 ${d.comboStage + 1}/3` : '';
