@@ -13,24 +13,40 @@ function checkRelease(source) {
     assert.doesNotMatch(block, /continue-on-error:|always\(|\|\|\s*true/);
     return block;
   };
-  assert.match(job('architecture'), /^    uses: \.\/\.github\/workflows\/architecture\.yml$/m);
-  const build = job('build');
-  assert.match(build, /^    needs: architecture$/m);
-  assert.match(build, /^        run: pnpm build$[^]*^        run: node scripts\/architecture\/preview-test\.mjs$[^]*^      - uses: actions\/upload-pages-artifact@/m);
+  assert.match(job('build'), /^      - uses: actions\/upload-pages-artifact@/m);
   assert.match(job('deploy'), /^    needs: build$/m);
 }
 
-test('Pages requires architecture, build and game checks before upload and deploy', () => {
+test('Pages can only deploy the uploaded build', () => {
   checkRelease(pages);
-  for (const part of ['needs: architecture', 'needs: build', 'run: node scripts/architecture/preview-test.mjs']) {
+  for (const part of ['needs: build', 'actions/upload-pages-artifact@']) {
     assert.throws(() => checkRelease(pages.replace(part, '')));
   }
   assert.throws(() => checkRelease(pages.replace('needs: build', 'needs: build\n    if: always()')));
 });
 
-test('commit and CI share the staged verification suite', () => {
+test('main push checks the exact revision in a separate directory before sending it', () => {
+  const hook = read('.githooks/pre-push');
+  assert.match(hook, /"\$remote_ref" = refs\/heads\/main/);
+  assert.match(hook, /sh scripts\/architecture\/push\.sh "\$sha" <\/dev\/null/);
+  const push = read('scripts/architecture/push.sh');
+  function check(script) {
+    let pos = -1;
+    for (const step of ['set -eu', 'git read-tree "$sha"', 'sh scripts/architecture/gate.sh',
+      'git archive -o "$tmp/site.tar" "$sha"', 'BASE_PATH=/pixel-isekai/', 'vite.js build',
+      'node scripts/architecture/preview-test.mjs', '> "$out/passed"']) {
+      pos = script.indexOf(step, pos + 1);
+      assert.ok(pos >= 0, step);
+    }
+  }
+  check(push);
+  for (const step of ['set -eu', 'git read-tree', 'gate.sh', 'vite.js build', 'preview-test.mjs']) {
+    assert.throws(() => check(push.replace(step, '')));
+  }
+});
+
+test('commit verifies the complete staged suite', () => {
   assert.match(read('.githooks/pre-commit'), /^exec sh scripts\/architecture\/gate\.sh HEAD$/m);
-  assert.match(read('.github/workflows/architecture.yml'), /^        run: sh scripts\/architecture\/gate\.sh "\$BASE_SHA"$/m);
   assert.match(read('scripts/architecture/gate.sh'), /^node scripts\/architecture\/verify\.mjs$/m);
   const verify = read('scripts/architecture/verify.mjs');
   for (const part of ['tests/architecture','tests/unit','tests/integration','verify/content.mjs',

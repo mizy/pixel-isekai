@@ -3,9 +3,9 @@ import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
 import {preview} from 'vite';
 
-const server = await preview({preview:{host:'127.0.0.1', port:5184, strictPort:true}});
+const server = await preview({preview:{host:'127.0.0.1', port:0, open:false}});
 try {
-  const url = new URL(process.env.BASE_PATH || '/', 'http://127.0.0.1:5184').href;
+  const url = new URL(process.env.BASE_PATH || '/', server.resolvedUrls.local[0]).href;
   const child = spawn(process.execPath, ['scripts/playtest.mjs', url], {stdio:'inherit'});
   const [code] = await once(child, 'exit');
   if (code !== 0) throw Error('Game playtest failed');

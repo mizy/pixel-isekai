@@ -36,3 +36,6 @@ if [ -f "$tmp/previous.tar" ]; then
   git restore --worktree -- tests/architecture
 fi
 node scripts/architecture/verify.mjs
+checks=$(git -C "$root" rev-parse --absolute-git-dir)/release-checks
+mkdir -p "$checks"
+printf '%s\n' "$tree" > "$checks/verified-tree"
