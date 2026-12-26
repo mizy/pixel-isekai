@@ -387,7 +387,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
     ['觉醒度', `Lv.${view.level}`],
     ['已占据点', `${view.captured} / 4`],
     ['累计击杀', String(view.totalKills)],
-    ['守夜', `成功 ${view.tidesDefended} · 失守 ${view.tidesFailed}`],
+    ['守夜', `成功 ${view.tidesDefended} · 失败 ${view.tidesFailed}`],
     ['游玩时间', view.playTime],
   ];
   lines.forEach(([k, v], i) => {

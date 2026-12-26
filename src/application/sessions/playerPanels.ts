@@ -3,6 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
+import { ST } from '../../story';
 import type { HudData, InventoryView } from '../../ui';
 import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
@@ -88,6 +89,7 @@ export function createPlayerPanels(
       touch: session.input.touchMode,
       side: session.side,
       recapture: session.quest.stage >= RECAPTURE_STAGE,
+      canFinishFinale: session.quest.stage === ST.FINALE && !session.flags.endingSeen && !session.flags.epilogue,
       captured: !!strongholdId && session.strongholds[strongholdId].captured,
       guards: (id) => session.monsters.filter(
         (m) => !m.dead && m.role === 'guard' && m.strongholdId === id,

@@ -102,14 +102,18 @@ test('地牢先补足据点，再按历史夜潮选点，满足两个条件才�
   assert.match(ready.view.lines[1], /封印已解/);
 });
 
-test('终章选择最近裂隙，后日谈只显示统计', () => {
+test('终章选择最近裂隙，不提前声称收笔；后日谈区分丢失据点与守夜', () => {
   for (const place of [PLACES.edgeNorth, PLACES.edgeWest]) {
     const player = { x: place.tx * TILE, y: place.tz * TILE };
-    assert.deepEqual(query(ST.FINALE, { player }).target, { ...player, label: '世界边缘' });
+    const finale = query(ST.FINALE, { player });
+    assert.deepEqual(finale.target, { ...player, label: '世界边缘' });
+    assert.equal(finale.view.title, '第 0 笔');
+    assert.equal(finale.view.progress, '终章 · 尚未收笔');
+    assert.match(finale.view.lines[0], /世界裂隙.*写下第 0 笔/);
   }
   const end = query(ST.EPILOGUE, { captured, tidesDefended: 3 });
   assert.equal(end.target, null);
-  assert.equal(end.view.progress, '已占 2/4 · 守夜成功 3 · 失守 1');
+  assert.equal(end.view.progress, '已占 2/4 · 守夜成功 3\n丢失据点 1');
 });
 
 test('箭头按世界距离隐藏，屏幕坐标包含边界，竖屏仅为醒来和回报避让标记', () => {

@@ -89,13 +89,13 @@ export const MAIN_QUEST = Object.freeze({
   finale: Object.freeze({
     title: '第 0 笔',
     lines: Object.freeze(['去西或北边的世界裂隙，写下第 0 笔。', '旧卷轴背面写着「第 0 笔：把它画完。」']),
-    progress: '第一页已收笔 · 9 / 9',
+    progress: '终章 · 尚未收笔',
   }),
   epilogue: Object.freeze({
     title: '后日谈 · 把这页继续养着',
     lines: Object.freeze(['自由占点、守夜、刷怪。夜里仍有擦除潮。', '「下一页」还在画布之外等着。']),
     progress: (caps: number, tides: number, lost: number) =>
-      `已占 ${caps}/${sites} · 守夜成功 ${tides} · 失守 ${lost}`,
+      `已占 ${caps}/${sites} · 守夜成功 ${tides}\n丢失据点 ${lost}`,
   }),
 });
 

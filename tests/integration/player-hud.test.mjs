@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './load.mjs';
 
-const { playerHud, playerPrompt, playerInventory, drawHud, drawDungeonHud } = await load('ui');
+const { playerHud, playerPrompt, playerInventory, drawHud, drawDungeonHud, drawEndingScreen } = await load('ui');
 const { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos, W, H, TILE, INK_CAPTURE_COST } = await load('data');
 
 const player = Object.freeze({
@@ -175,13 +175,47 @@ test('探索提示、按键栏、技能冷却和连段按当前输入和战斗�
 test('墨锚按进度、占领和守卫分支显示，触屏省略交互键', () => {
   const facts = {
     point: { kind: 'anchor', id: 'anchor', strongholdId: 'camp', label: '墨锚' },
-    recapture: true, captured: false, guards: forbidden, ink: 2, side: '', touch: false,
+    recapture: true, canFinishFinale: false, captured: false, guards: forbidden, ink: 2, side: '', touch: false,
   };
   assert.equal(playerPrompt({ ...facts, recapture: false }), `[E] 调查 墨锚·${camp.name}`);
   assert.equal(playerPrompt({ ...facts, captured: true }), `[E] 查看墨锚 · ${camp.name}`);
   assert.equal(playerPrompt({ ...facts, guards: () => 3 }), `[E] 墨锚·${camp.name}（守卫 3）`);
   assert.equal(playerPrompt({ ...facts, guards: () => 0, touch: true }),
     `落墨定稿·${camp.name}（墨 2/${INK_CAPTURE_COST}）`);
+});
+
+test('两侧裂隙仅在终章可完成时标为开始终章，触屏不含键位，其他阶段仍调查', () => {
+  for (const id of ['edge_rift_w', 'edge_rift_n']) {
+    const facts = {
+      point: { kind: 'object', id, label: '世界边缘裂隙' },
+      recapture: true, canFinishFinale: true, captured: false, guards: forbidden, ink: 2, side: '', touch: false,
+    };
+    assert.equal(playerPrompt(facts), '[E] 开始终章 · 第 0 笔');
+    assert.equal(playerPrompt({ ...facts, touch: true }), '开始终章 · 第 0 笔');
+    assert.equal(playerPrompt({ ...facts, canFinishFinale: false }), '[E] 调查 世界边缘裂隙');
+    assert.equal(playerPrompt({ ...facts, point: { ...facts.point, id: 'pond' } }), '[E] 调查 世界边缘裂隙');
+  }
+});
+
+test('通关统计明确标注守夜失败而非据点丢失，保留真实数值', () => {
+  const texts = [];
+  const noop = () => {};
+  const ctx = new Proxy({
+    fillText: text => texts.push(text),
+    measureText: text => ({ width: text.length * 8 }),
+    createLinearGradient: () => ({ addColorStop: noop }),
+    globalAlpha: 1,
+  }, { get: (obj, key) => key in obj ? obj[key] : noop });
+  drawEndingScreen(ctx, { panel: {}, actors: { royal: { width: 4096, height: 4096 } } }, {
+    level: 7, captured: 2, totalKills: 32, tidesDefended: 1, tidesFailed: 1,
+    playTime: '59分48秒', sel: 0, touch: false,
+  }, 0);
+  assert.ok(texts.includes('守夜'));
+  assert.ok(texts.includes('成功 1 · 失败 1'));
+  assert.ok(!texts.some(text => text.includes('成功 1 · 失守 1')));
+  assert.ok(texts.includes('2 / 4'));
+  assert.ok(texts.includes('再翻开这页（留下）'));
+  assert.ok(texts.includes('合上这页（返回）'));
 });
 
 const items = Object.freeze({ potion: 0, coin: 2, ink: 0, herb: 0, gel: 0, ear: 0, scroll: 1, crown: 0 });
