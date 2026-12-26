@@ -11,7 +11,7 @@ const player = Object.freeze({
 });
 const camp = STRONGHOLD_BY_ID.camp;
 const cam = strongholdAnchorPos(camp);
-const guide = { sx: 10, sy: 12, angle: 1, distTiles: 4, onScreen: true, color: 'gold' };
+const guide = { sx: 10, sy: 12, angle: 1, distTiles: 4, label: '米拉', onScreen: true, color: 'gold' };
 const strongholds = Object.freeze(Object.fromEntries(STRONGHOLDS.map(({ id }) => [
   id, Object.freeze({ captured: false, stability: 3, anchorLevel: 1, lastTideAbs: 0 }),
 ])));

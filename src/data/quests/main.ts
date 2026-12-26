@@ -19,7 +19,7 @@ export const MAIN_QUEST = Object.freeze({
     portraitBottom: 130,
     landscapeTop: 72,
     landscapeBottom: 80,
-    landscapeRight: 120,
+    landscapeRight: 142, // leave the right-hand quest tracker clear
   }),
   gear: Object.freeze({
     sword: Object.freeze({ id: 'geln', label: '铁匠·格伦', hint: `短剑→格伦（${swordPrice} 金）` }),

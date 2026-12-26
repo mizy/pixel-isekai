@@ -166,17 +166,33 @@ test('行囊点击独占本帧，技能数字键装槽，卷轴受库存和当�
 
 test('任务缺目标、近中心隐藏、横竖屏安全区和距离文本', () => {
   assert.equal(ui.questGuideView(null), null);
-  const target = Object.freeze({ sx: 500, sy: -100, angle: 0, distTiles: 8, onScreen: false });
+  const target = Object.freeze({ sx: 500, sy: -100, angle: 0, distTiles: 8, label: '铁匠·格伦', onScreen: false });
   const guide = ui.questGuideView(target);
   assert.equal(guide.color, '#ffd45a');
   const desktop = canvas();
   const phone = canvas();
   ui.drawQuestGuide(desktop.ctx, guide, 0);
   ui.drawQuestGuide(phone.ctx, guide, 0, 270, 480);
-  assert.deepEqual(desktop.translations, [[338, 114]]);
+  assert.deepEqual(desktop.translations, [[326, 114]]);
   assert.deepEqual(phone.translations, [[252, 106]]);
-  assert.deepEqual(desktop.labels(), ['任务目标 8 格']);
-  assert.deepEqual(phone.labels(), ['8 格']);
+  assert.deepEqual(desktop.labels(), ['铁匠·格伦 · 8 格']);
+  assert.deepEqual(phone.labels(), ['铁匠·格伦 · 8 格']);
+  const [dx, dy, dw] = desktop.boxes[0];
+  const [px, py, pw] = phone.boxes[0];
+  assert.ok(dx >= 6 && dx + dw <= 338 && dy >= 127);
+  assert.ok(px >= 6 && px + pw <= 264 && py >= 119);
+  const southern = canvas();
+  ui.drawQuestGuide(southern.ctx, { ...guide, sx: 800, sy: 900, angle: Math.PI / 2 }, 0);
+  const [sx, sy, sw, sh] = southern.boxes[0];
+  assert.ok(sx >= 6 && sx + sw <= 338 && sy + sh <= 174);
+  const next = canvas();
+  ui.drawQuestGuide(next.ctx, { ...guide, label: '杂货商·莉莉', sx: -120, angle: Math.PI }, 0);
+  assert.deepEqual(next.labels(), ['杂货商·莉莉 · 8 格']);
+  assert.ok(!next.labels().some(label => label.includes('格伦')));
+  const screen = canvas();
+  ui.drawQuestGuide(screen.ctx, { ...guide, label: '学徒·露娜', sx: 338, sy: 150, onScreen: true }, 0);
+  assert.deepEqual(screen.labels(), ['学徒·露娜 · 8 格']);
+  assert.ok(screen.text[0][1] + screen.text[0][0].length * 5 <= 338);
   const center = canvas();
   ui.drawQuestGuide(center.ctx, { ...guide, sx: 265, sy: 135, onScreen: true }, 0);
   assert.deepEqual(center.boxes, []);
