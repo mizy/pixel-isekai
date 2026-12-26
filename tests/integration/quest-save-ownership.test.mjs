@@ -13,7 +13,7 @@ const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts')
 function setup(t, seed = 41) {
   const runtime = createSession(seed, 1024 * 1024);
   const world = {
-    playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+    playerSpawn: { x: 80, y: 100 }, portal: { x: 80, y: 100 }, miniCanvas: {}, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
     tileKindAt: () => 'grass', circleBlocked: () => false, navigation: { start() {}, dispose() {} },
   };
   const g = Game({}, {}, {}, { ...runtime, region: { create: () => world } });
@@ -233,4 +233,43 @@ test('real command and scene ports preserve live queries without leaking the ses
   g.dispose();
   g.actions.buffer(true);
   assert.equal(g.jBuffered, false);
+});
+
+test('night tide expiry uses the same projected risk and never subtracts twice after contact', (t) => {
+  const { g, writes } = setup(t);
+  g.occupation.capture('pond', 0);
+  g.quests.restore({ ...g.quest, stage: ST.ANCHORS });
+  g.startTide();
+  assert.equal(g.tide.active, true);
+  assert.equal(g.buildHud().tideRisk, '超时稳定度 -1 · 清完可守住');
+  assert.equal(g.nightTide.damage('pond'), true);
+  g.occupation.adjust('pond', -1);
+  const n = writes.length;
+  assert.equal(g.strongholds.pond.stability, 2);
+  assert.equal(g.buildHud().tideRisk, '已受损 · 超时不再扣 · 守住恢复');
+  g.resolveTide(false);
+  assert.equal(g.strongholds.pond.stability, 2);
+  assert.equal(g.tide.active, false);
+  assert.equal(g.buildHud().tideRisk, '');
+  assert.match(g.bannerSub, /结算不再扣/);
+  assert.equal(writes.length, n + 1);
+  g.resolveTide(false);
+  assert.equal(g.strongholds.pond.stability, 2);
+  assert.equal(writes.length, n + 1);
+
+  const last = setup(t, 99).g;
+  last.occupation.capture('pond', 0);
+  last.occupation.adjust('pond', -1);
+  last.occupation.adjust('pond', -1);
+  last.quests.restore({ ...last.quest, stage: ST.ANCHORS });
+  last.startTide();
+  assert.equal(last.tide.damaged, false);
+  assert.equal(last.buildHud().tideRisk, '超时失守 · 清完可守住');
+  last.resolveTide(false);
+  assert.equal(last.strongholds.pond.captured, false);
+  assert.equal(last.flags.strongholdsLost, 1);
+  assert.equal(last.tide.active, false);
+  assert.equal(last.buildHud().tideRisk, '');
+  last.resolveTide(false);
+  assert.equal(last.flags.strongholdsLost, 1);
 });

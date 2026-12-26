@@ -19,6 +19,12 @@ const idle: TideState = Object.freeze({
   damaged: false,
 });
 
+/** Projection of the failure settlement on the current stable/previously damaged anchor. */
+export function tideExpiryImpact(stability: number, damaged: boolean) {
+  const additionalLoss = damaged ? 0 : 1;
+  return Object.freeze({ additionalLoss, lost: stability <= additionalLoss });
+}
+
 export function nextTideTime(day: number, now: number): number {
   const base = (day - 1) * 24;
   let best = Infinity;

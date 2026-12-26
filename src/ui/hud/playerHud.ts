@@ -1,6 +1,6 @@
 import {
   ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
-  STRONGHOLDS, STRONGHOLD_BY_ID, TILE, WORLD, type ActiveSkillId, type StrongholdId,
+  STRONGHOLDS, STRONGHOLD_BY_ID, TILE, WORLD, strongholdAnchorPos, type ActiveSkillId, type StrongholdId,
 } from '../../data';
 import { playerMarkers, type MapFacts } from '../map/playerMarkers';
 import type { HudData } from './status';
@@ -30,6 +30,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   now: number;
   timeLeft: number;
   waveLeft: number;
+  tideExpiry: Readonly<{ additionalLoss: number; lost: boolean }> | null;
   clockLabel: string;
   regionName: string;
   portraitIndex?: number;
@@ -49,7 +50,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   lockTarget: Readonly<{ dead: boolean; name: string }> | null;
 }>;
 
-function sideDirection(player: MapFacts['cam'], target: NonNullable<MapFacts['sideTarget']>) {
+function directionDistance(player: MapFacts['cam'], target: NonNullable<MapFacts['sideTarget']>) {
   const dx = target.x - player.x;
   const dy = target.y - player.y;
   const distance = Math.round(Math.hypot(dx, dy) / TILE);
@@ -69,6 +70,8 @@ export function playerHud(facts: PlayerHudFacts): HudData {
   const nextLabel = `${String(nh).padStart(2, '0')}:00`;
   let tideLine = `下一夜潮 ${nextLabel} · ${Math.ceil(nextIn)}秒`;
   let tideAlert = false;
+  let tideDirection = '';
+  let tideRisk = '';
   let strongholdLine = '暂无据点 · 落墨定稿可定住一方';
   if (facts.attack) {
     const def = STRONGHOLD_BY_ID[facts.attack];
@@ -77,6 +80,14 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     tideAlert = true;
     tideLine = `夜潮！${def.name} · ${Math.ceil(facts.timeLeft)}秒`;
     strongholdLine = `擦除团剩 ${facts.waveLeft} 只 · 稳定 ${st.stability}/${maxStab}`;
+    const direction = directionDistance(p, strongholdAnchorPos(def));
+    tideDirection = direction === '附近' ? '墨锚附近' : `墨锚 ${direction}（直线）`;
+    if (facts.tideExpiry) {
+      const { lost, additionalLoss } = facts.tideExpiry;
+      tideRisk = lost ? '超时失守 · 清完可守住'
+        : additionalLoss === 0 ? '已受损 · 超时不再扣 · 守住恢复'
+        : '超时稳定度 -1 · 清完可守住';
+    }
   } else if (caps.length > 0) {
     let pick = caps[0]!;
     for (const id of caps) {
@@ -104,7 +115,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     regionName: facts.regionName,
     portraitIndex: facts.portraitIndex,
     sideGoal,
-    sideHint: sideGoal && facts.sideTarget ? sideDirection(p, facts.sideTarget) : '',
+    sideHint: sideGoal && facts.sideTarget ? directionDistance(p, facts.sideTarget) : '',
     sideShared: !!sideGoal && sharedTarget,
     questTitle: q.title,
     questLines: q.lines,
@@ -126,6 +137,8 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     territoryLine: `据点 ${caps.length}/${STRONGHOLDS.length} · 墨 ${facts.ink} · 守夜 ${facts.tidesDefended}`,
     tideLine,
     tideAlert,
+    tideDirection,
+    tideRisk,
     defending,
     strongholdLine,
     exploredRows: facts.exploredRows,

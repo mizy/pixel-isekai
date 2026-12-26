@@ -24,7 +24,7 @@ function hud(overrides = {}) {
     quest: { title: '启程', lines: ['出发'], progress: '1/2' },
     playing: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
     currentPrompt: () => '调查', buildGuide: () => guide, sideGoal: () => '池岸',
-    captured: [], nextTideAbs: 26, now: 25.75, timeLeft: 4.1, waveLeft: 2,
+    captured: [], nextTideAbs: 26, now: 25.75, timeLeft: 4.1, waveLeft: 2, tideExpiry: null,
     clockLabel: '01:45', regionName: '镇北', herb: 2, potions: 2, ink: 3, minimap: {},
     tidesDefended: 1, exploredRows: [], found: 0, seen: 1, regionTotal: 4,
     skillSlots: ['fire', 'rewrite', 'gust', 'crescent'],
@@ -79,6 +79,43 @@ test('夜潮视口含左上、排除右下，视野外仍告警并保留探索�
     assert.equal(view.sideGoal, '');
     assert.equal(view.prompt, '调查');
     assert.deepEqual(view.guide, guide);
+  }
+});
+
+test('夜潮方位取同一红色墨锚标记，区分超时扣稳、已扣和失守，结束无提示', () => {
+  const near = { ...player, x: cam.x - 3 * TILE, y: cam.y + 4 * TILE };
+  const facts = { attack: 'camp', player: near };
+  const risk = (additionalLoss, lost) => hud({ ...facts, tideExpiry: { additionalLoss, lost } });
+  const pending = risk(1, false);
+  assert.equal(pending.tideDirection, '墨锚 东北 5 格（直线）');
+  assert.equal(pending.tideRisk, '超时稳定度 -1 · 清完可守住');
+  assert.deepEqual(pending.markers.at(-1), { ...cam, color: '#ff5a6e', size: 4, blink: true });
+  assert.equal(risk(0, false).tideRisk, '已受损 · 超时不再扣 · 守住恢复');
+  assert.equal(risk(1, true).tideRisk, '超时失守 · 清完可守住');
+  assert.equal(risk(0, true).tideRisk, '超时失守 · 清完可守住');
+  assert.equal(hud({ ...facts, player: { ...player, ...cam }}).tideDirection, '墨锚附近');
+  assert.equal(hud().tideDirection, '');
+  assert.equal(hud().tideRisk, '');
+});
+
+test('夜潮额外两行在桌面与触控绘制同一实时提示，结束不留残影', () => {
+  const rows = [];
+  const ctx = {
+    globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
+    createLinearGradient: () => ({ addColorStop() {} }),
+    measureText: text => ({ width: text.length * 8 }),
+    fillText(text, x, y) { rows.push({ text, x, y }); },
+  };
+  for (const touch of [false, true]) {
+    const facts = { touch, skillSlots: [], attack: 'camp', tideExpiry: { additionalLoss: 0, lost: false } };
+    const projected = hud(facts);
+    drawHud(ctx, { panel: {}, portraitsHd: {}, icons: {} }, projected, 0);
+    assert.equal(rows.filter(r => r.text === projected.tideDirection).length, 1);
+    assert.equal(rows.filter(r => r.text === projected.tideRisk).length, 1);
+    rows.length = 0;
+    drawHud(ctx, { panel: {}, portraitsHd: {}, icons: {} }, hud({ touch, skillSlots: [], currentPrompt: () => null }), 0);
+    assert.equal(rows.some(r => r.text === projected.tideDirection || r.text === projected.tideRisk), false);
+    rows.length = 0;
   }
 });
 

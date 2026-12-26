@@ -3,7 +3,7 @@ export * from './dungeons/layout';
 export * from './chunks/terrain';
 export { contactTime, type Point } from './collision/narrowphase/contact';
 export { createTargetGrid } from './spatial/grid/targets';
-export { createNightTide, nextTideTime, type TideState } from './strongholds/tides';
+export { createNightTide, nextTideTime, tideExpiryImpact, type TideState } from './strongholds/tides';
 export { createWorldClock } from './time/daylight';
 export { regionNameAt } from './regions/location';
 export { countFoundPois, explorationRowsAt, nearbyUndiscoveredPois } from './exploration/discovery';

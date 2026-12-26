@@ -69,6 +69,9 @@ export interface HudData {
   territoryLine: string;
   tideLine: string;
   tideAlert: boolean;
+  /** 与受袭墨锚红标一致的方位、直线距离和当前失败后果。 */
+  tideDirection: string;
+  tideRisk: string;
   /** 受袭的墨锚在玩家视野内，收起探索提示。 */
   defending: boolean;
   strongholdLine: string;
@@ -260,11 +263,15 @@ function drawTouchHud(
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
     const blink = Math.floor(time * 4) % 2 === 0;
-    drawPanel(ctx, a.panel, 160, 6, 160, 38);
+    // Use the gap between the left status bars and right minimap; no extra floating panel.
+    const tideCenter = 264;
+    drawPanel(ctx, a.panel, 160, 6, 208, 65);
     ctx.fillStyle = blink ? 'rgba(255,107,107,0.3)' : 'rgba(255,107,107,0.12)';
-    ctx.fillRect(164, 10, 152, 14);
-    drawText(ctx, d.tideLine, W / 2, 11, 10, '#ffd0d0', 'center', 700, false);
-    drawText(ctx, d.strongholdLine, W / 2, 26, 10, COLOR.text, 'center', 600, false);
+    ctx.fillRect(164, 10, 200, 14);
+    drawText(ctx, d.tideLine, tideCenter, 11, 11, '#ffd0d0', 'center', 700, false);
+    drawText(ctx, d.strongholdLine, tideCenter, 26, 11, COLOR.text, 'center', 600, false);
+    if (d.tideDirection) drawText(ctx, d.tideDirection, tideCenter, 40, 10, COLOR.text, 'center', 700, false);
+    if (d.tideRisk) drawText(ctx, d.tideRisk, tideCenter, 53, 11, '#ffe4a3', 'center', 600, false);
   }
 
   // 交互提示（紧凑）
@@ -296,10 +303,12 @@ export function drawHud(
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
   if (d.navigation) {
   if (d.captured > 0 || d.tideAlert || d.ink > 0) {
-    plaque(ctx, 6, 67, 166, 43);
+    plaque(ctx, 6, 67, 166, d.tideAlert ? 67 : 43);
     drawText(ctx, d.territoryLine, 13, 72, 9, COLOR.gold, 'left', 700, false);
     drawText(ctx, d.tideLine, 13, 84, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
     drawText(ctx, d.strongholdLine, 13, 96, 9, COLOR.textDim, 'left', 500, false);
+    if (d.tideAlert && d.tideDirection) drawText(ctx, d.tideDirection, 13, 108, 9, COLOR.text, 'left', 700, false);
+    if (d.tideAlert && d.tideRisk) drawText(ctx, d.tideRisk, 13, 120, 9, '#ffe4a3', 'left', 600, false);
   }
 
   plaque(ctx, 360, 6, 114, 116);

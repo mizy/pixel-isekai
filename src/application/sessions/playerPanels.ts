@@ -3,6 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
+import { tideExpiryImpact } from '../../world';
 import { ST } from '../../story';
 import type { HudData, InventoryView } from '../../ui';
 import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
@@ -32,6 +33,8 @@ export function createPlayerPanels(
         ? strongholdAnchorPos(STRONGHOLD_BY_ID[goal.id])
         : goal ? session.interactables.find((it) => it.id === goal.id) : undefined;
     const sideTarget = goal && point ? { x: point.x, y: point.y + goal.offsetY } : null;
+    const attack = session.tide.active ? session.tide.strongholdId : null;
+    const tideExpiry = attack ? tideExpiryImpact(session.strongholds[attack].stability, session.tide.damaged) : null;
     return playerHud({
       combatAlpha: session.attention.combat,
       navigation: session.attention.idle > 12 || session.down('v'),
@@ -43,7 +46,8 @@ export function createPlayerPanels(
       portal: session.world.portal,
       cam: session.cam,
       strongholds: session.strongholds,
-      attack: session.tide.active ? session.tide.strongholdId : null,
+      attack,
+      tideExpiry,
       timeLeft: session.tide.timeLeft,
       waveLeft: session.tide.waveLeft,
       poiFound: session.poiFound,

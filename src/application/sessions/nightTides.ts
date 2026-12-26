@@ -1,7 +1,7 @@
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import { spawnBurst } from '../../effects';
-import { nextTideTime, strongholdIncome } from '../../world';
+import { nextTideTime, strongholdIncome, tideExpiryImpact } from '../../world';
 import {
   COLOR,
   FERRY_REWARDS,
@@ -219,9 +219,10 @@ export function createNightTides(
     const st = session.strongholds[id]!;
     const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
     const wasDamaged = session.tide.damaged;
+    const expiry = tideExpiryImpact(st.stability, wasDamaged);
     // A lost anchor needs a whole guard wave. Leave the expired tide pending
     // until the pool has room, before modifying stability, flags or saves.
-    if (!defended && st.captured && st.stability <= (wasDamaged ? 0 : 1) &&
+    if (!defended && st.captured && expiry.lost &&
         !canReplaceTide(def.guardCount)) return;
     session.clearTideErasers();
     session.nightTide.reset();
@@ -252,11 +253,14 @@ export function createNightTides(
       present(() => session.audio.play('quest'));
     } else {
       session.story.failTide();
-      if (!wasDamaged) session.occupation.adjust(id, -1);
+      if (expiry.additionalLoss) session.occupation.adjust(id, -1);
       session.bannerT = 3.2;
       session.bannerTitle = `夜潮未守 · ${def.name}`;
-      session.bannerSub = `稳定度 -1（${st.stability}/${maxStab}）· 清完擦除团才能守住并恢复`;
-      present(() => session.addToast(`夜潮未守：${def.name} 稳定度 -1（${st.stability}/${maxStab}）`, COLOR.red));
+      const loss = wasDamaged
+        ? `此前已受损（${st.stability}/${maxStab}），结算不再扣`
+        : `稳定度 -1（${st.stability}/${maxStab}）`;
+      session.bannerSub = `${loss} · 清完擦除团才能守住并恢复`;
+      present(() => session.addToast(`夜潮未守：${def.name} ${loss}`, COLOR.red));
       present(() => session.audio.play('hurt'));
       if (st.stability <= 0) session.loseStronghold(id);
     }

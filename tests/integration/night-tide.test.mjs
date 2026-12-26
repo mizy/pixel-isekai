@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { runnerImport } from 'vite';
 
-const { createNightTide, nextTideTime } = (
+const { createNightTide, nextTideTime, tideExpiryImpact } = (
   await runnerImport(resolve('src/world/index.ts'), { configFile: false })
 ).module;
 const anchors = Object.freeze({
@@ -56,4 +56,15 @@ test('restore copies the snapshot, bad time is rejected and the last kill wins a
   assert.equal(b.advance(b.read().timeLeft, 1), 'expired');
   b.reset();
   assert.equal(b.advance(0, 0), null);
+});
+
+test('expiry impact cannot deduct a second point after damage, but zero stability can lose the anchor', () => {
+  for (const [stability, damaged, additionalLoss, lost] of [
+    [3, false, 1, false], [2, true, 0, false],
+    [1, false, 1, true], [1, true, 0, false], [0, true, 0, true],
+  ]) {
+    const result = tideExpiryImpact(stability, damaged);
+    assert.deepEqual(result, { additionalLoss, lost });
+    assert.ok(Object.isFrozen(result));
+  }
 });
