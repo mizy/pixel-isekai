@@ -74,6 +74,12 @@ export function inspect(root, files) {
         (ts.isIdentifier(n) && /^(localStorage|sessionStorage)$/.test(n.text)) ||
         (ts.isElementAccessExpression(n) && /^(localStorage|sessionStorage)$/.test(n.argumentExpression?.text))
       )) report('PLATFORM', n, 'browser storage');
+      if (file.startsWith('src/application/sessions/')) {
+        const browser = /^(document|window|FileReader|navigator|location|localStorage|sessionStorage)$/;
+        if ((ts.isIdentifier(n) && browser.test(n.text) && !ts.isPropertySignature(n.parent)) ||
+            (ts.isElementAccessExpression(n) && browser.test(n.argumentExpression?.text)))
+          report('PLATFORM', n, 'inject browser capability into session');
+      }
       const ref = reference(n);
       if (ref) {
         if (!ts.isStringLiteralLike(ref)) {

@@ -3,10 +3,11 @@ import {
   drawActor,
   frameAttachment,
   sampleActorRig,
+  sampleActorAttachment,
   sampleHeroAttack,
   sampleHeroCast,
 } from '../../animation';
-import { CAST_CELL, drawMonsterSprite } from '../../assets';
+import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
 import { POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
 import { ST } from '../../story';
@@ -38,12 +39,14 @@ export function createActorPainting(
     | 'side'
     | 'hasAdventurerOutfit'
     | 'flags'
+    | 'suppressImpacts'
     | 'arcFx'
     | 'lowDetail'
     | 'jump'
     | 'pendingSkill'
     | 'heroCell'
     | 'dash'
+    | 'down' | 'input'
     | 'weaponDef'
     | 'lockTarget'
     | 'monsterCenterY'
@@ -79,7 +82,7 @@ export function createActorPainting(
           if (!overlay)
             drawActor(
               ctx,
-              CAST_CELL[n.portrait] ?? 12,
+              residentCell(session.assets.actors, n),
               n.x - camX,
               n.y - camY,
               {
@@ -89,6 +92,7 @@ export function createActorPainting(
                 phase: n.phase,
                 stride: n.animT,
                 moving: n.moving,
+                customClip: n.customClip,
                 flash: n.flashT > 0,
               },
               WORLD_ACTOR_SCALE,
@@ -183,7 +187,7 @@ export function createActorPainting(
           const rig = sheets && sampleActorRig(
             sheets, session.heroCell(), heroPose(), session.player, WORLD_ACTOR_SCALE,
           );
-          const center = rig ? frameAttachment(rig.body) : { x: session.player.x, y: session.player.y - 14 };
+          const center = rig?.live?.chest ?? (rig ? frameAttachment(rig.body) : { x: session.player.x, y: session.player.y - 14 });
           const sx = Math.round(center.x - camX);
           const sy = Math.round(center.y - camY);
           const pulse = 0.55 + 0.35 * Math.sin(session.time * 8);
@@ -245,6 +249,7 @@ export function createActorPainting(
 
   /** 普攻/技能斩击弧光、落地环与星辉环（像素块采样，不依赖图片） */
   function renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+    if (session.suppressImpacts) return;
     for (const a of session.arcFx) {
       const prog = Math.max(0, Math.min(1, 1 - a.t / a.maxT));
       const alpha = 1 - prog * prog;
@@ -349,6 +354,8 @@ export function createActorPainting(
       moving: p.moving,
       jump,
       dash: !!session.dash,
+      weapon: session.weaponDef()?.id,
+      sprint: p.moving && (session.down('shift') || session.input.isSprinting()),
       attack,
       stage: p.attackStage,
       cast,
@@ -381,6 +388,8 @@ export function createActorPainting(
       ctx.lineTo(sx + ox, sy + oy + dy * L);
       ctx.stroke();
     }
+    // 首领已有常驻阶段血条，仅保留锁定框，避免挡住王冠和重砸预警。
+    if (t.kind === 'goblin_king' && t.bossActive) return;
     ctx.fillStyle = `rgba(255,232,154,${(0.75 + 0.25 * pulse).toFixed(2)})`;
     const ay = sy - rr - 14 - Math.round(pulse * 2);
     ctx.fillRect(sx - 1, ay - 4, 3, 3);
@@ -409,47 +418,16 @@ export function createActorPainting(
       if (fade) continue;
       ctx.fillStyle = 'rgba(4,6,16,0.35)';
       ctx.fillRect(sx - 4, Math.round(pk.y - camY) + 1, 8, 2);
-      if (pk.kind === 'coin') {
-        ctx.fillStyle = '#8a6420';
-        ctx.fillRect(sx - 3, sy - 5, 6, 6);
-        ctx.fillStyle = '#f0c75a';
-        ctx.fillRect(sx - 2, sy - 5, 4, 5);
-        ctx.fillStyle = '#fff3b0';
-        ctx.fillRect(sx - 1, sy - 4, 1, 2);
-      } else if (pk.kind === 'herb') {
-        ctx.fillStyle = '#2f6b45';
-        ctx.fillRect(sx - 1, sy - 5, 2, 5);
-        ctx.fillStyle = '#6fd38a';
-        ctx.fillRect(sx - 4, sy - 7, 4, 3);
-        ctx.fillRect(sx + 1, sy - 6, 4, 3);
-        ctx.fillStyle = '#d8ffe0';
-        ctx.fillRect(sx - 1, sy - 8, 2, 3);
-      } else if (pk.kind === 'gel') {
-        ctx.fillStyle = '#2f8a4c';
-        ctx.fillRect(sx - 4, sy - 4, 8, 4);
-        ctx.fillStyle = '#7fe7a0';
-        ctx.fillRect(sx - 3, sy - 4, 6, 2);
-        ctx.fillStyle = '#e0ffe8';
-        ctx.fillRect(sx - 2, sy - 4, 2, 1);
-      } else if (pk.kind === 'ink') {
-        ctx.fillStyle = '#1b1f4a';
-        ctx.fillRect(sx - 3, sy - 6, 6, 7);
-        ctx.fillStyle = '#4a58c8';
-        ctx.fillRect(sx - 2, sy - 6, 4, 4);
-        ctx.fillStyle = '#9be6ff';
-        ctx.fillRect(sx - 1, sy - 5, 2, 2);
-      } else {
-        ctx.fillStyle = '#4f7a30';
-        ctx.fillRect(sx - 4, sy - 4, 8, 3);
-        ctx.fillStyle = '#a6d474';
-        ctx.fillRect(sx - 3, sy - 5, 5, 2);
-        ctx.fillStyle = '#c9a25a';
-        ctx.fillRect(sx + 2, sy - 3, 3, 3);
-      }
+      drawPickup(ctx, pk.kind, sx, sy);
     }
   }
   return {
     heroPose,
+    heroCastOrigin() {
+      return sampleActorAttachment(
+        session.assets.actors, session.heroCell(), heroPose(), session.player, WORLD_ACTOR_SCALE, 'cast',
+      );
+    },
     renderDepthEntities,
     renderNpcDecor,
     renderSlash,

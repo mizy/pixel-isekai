@@ -15,6 +15,10 @@ try {
   const worker = await readFile(join(outDir, 'sw.js'), 'utf8');
   const shell = await readFile(join(outDir, 'index.html'), 'utf8');
   assert.ok(shell.includes(base + 'assets/'));
+  const studio = 'tools/skeleton/studio/';
+  const editor = await readFile(join(outDir, studio, 'index.html'), 'utf8');
+  assert.ok(editor.includes(base + 'assets/studio-'));
+  assert.doesNotMatch(worker, /assets\/(?:studio|courier|actor-pack|preview)-|tools\/skeleton\/studio\//);
   let release = 'one';
   const versions = {
     name: 'scoped-release',
@@ -42,7 +46,8 @@ try {
     preview: { host: '127.0.0.1', port: 0, open: false },
   });
   browser = await chromium.launch({ channel: 'chrome' });
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
@@ -66,6 +71,19 @@ try {
     return g.debugExportText(0);
   });
   assert.ok(original?.length > 50);
+  const workshop = await context.newPage();
+  workshop.on('pageerror', (e) => errors.push(e.message));
+  workshop.on('response', (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  await workshop.goto(server.resolvedUrls.local[0] + studio + '?renderer=canvas');
+  await workshop.waitForSelector('#track img');
+  assert.ok(await workshop.evaluate(() => !!navigator.serviceWorker.controller));
+  await workshop.click('#demo');
+  await workshop.waitForFunction(() => document.querySelector('#clip').value === 'beacon');
+  await workshop.click('#game');
+  await workshop.waitForSelector('#backend[data-backend="canvas"][data-motion="rig"]');
+  await workshop.close();
   release = 'two';
   await page.evaluate(async () => {
     const current = await navigator.serviceWorker.ready;
@@ -90,7 +108,7 @@ try {
   assert.equal(await page.evaluate(() => window.__pixelIsekai.game.debugExportText(0)), original);
   assert.equal(await page.evaluate(async () => !!(await caches.match('sibling-sentinel'))), true);
   assert.deepEqual(errors, []);
-  console.log('PASS subpath update, sibling cache isolation, offline reload and save parity');
+  console.log('PASS subpath studio isolation, update, sibling cache isolation, offline reload and save parity');
 } finally {
   await browser?.close();
   await server?.close();

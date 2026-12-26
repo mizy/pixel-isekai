@@ -250,3 +250,37 @@ test('shared atlas samples use the eight back poses, idle sheet, outfit and jump
   assert.equal(jump.sheet, sheets.royalSkill);
   assert.deepEqual([jump.sx, jump.sy], [192, 288]);
 });
+
+test('exact step boundaries survive splitting a frame at the catch-up limit', () => {
+  for (const frames of [[0.086, 0.014], [0.05, 0.05], [0.09, 0.01]]) {
+    const clock = createClock();
+    for (const seconds of frames) clock.advance(seconds, () => {});
+    assert.equal(clock.tick(), 6);
+    assert.equal(clock.droppedSteps(), 0);
+  }
+});
+
+test('catch-up keeps sub-step time and counts only excess whole steps per clock', () => {
+  const clock = createClock();
+  const ticks = [];
+  const advance = seconds => clock.advance(seconds, (_, tick) => ticks.push(tick));
+  advance(0.09);
+  advance(0.011);
+  assert.deepEqual(ticks, [1, 2, 3, 4, 5, 6]);
+  assert.equal(clock.droppedSteps(), 0);
+  advance(0.109);
+  assert.equal(clock.tick(), 11);
+  assert.equal(clock.droppedSteps(), 1);
+  advance(0.007);
+  assert.equal(clock.tick(), 12);
+  advance(1);
+  assert.equal(clock.tick(), 17);
+  assert.equal(clock.droppedSteps(), 56);
+  clock.pause(true);
+  advance(1);
+  clock.pause(false);
+  advance(0.0165);
+  assert.equal(clock.tick(), 17);
+  assert.equal(clock.droppedSteps(), 56);
+  assert.equal(createClock().droppedSteps(), 0);
+});

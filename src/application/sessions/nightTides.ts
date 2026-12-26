@@ -199,9 +199,9 @@ export function createNightTides(
         hp: TIDE_WAVE_HP + (session.day - 1) * 2,
         inkDrop: 1,
         attackCd: 3.4,
+        homeX: anchor.x,
+        homeY: anchor.y,
       });
-      m.homeX = anchor.x;
-      m.homeY = anchor.y;
       session.monsters.push(m);
     }
   }

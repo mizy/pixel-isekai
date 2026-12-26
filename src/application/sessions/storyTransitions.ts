@@ -20,7 +20,6 @@ export function createStoryTransitions(
     | 'worldClock'
     | 'glitchT'
     | 'addToast'
-    | 'clockLabel'
     | 'finishPrologue'
     | 'input'
     | 'inDungeon'
@@ -66,9 +65,7 @@ export function createStoryTransitions(
     session.glitchT = 0;
     session.audio.unlock();
     session.audio.setMusic(true);
-    session.addToast(`欢迎来到晨星镇，异乡人（${session.clockLabel()}）`, COLOR.gold);
-    session.addToast('先往西北走，到蓝顶的冒险者公会找米拉（小地图金色标记 / 金色箭头）', COLOR.text);
-    session.addToast('你身上只有一件现代冲锋衣——没有剑、没有魔法、也没有金币', COLOR.textDim);
+    session.addToast('跟随金箭头，去公会找米拉', COLOR.gold);
     session.audio.play('reset');
     session.saveNow();
   }

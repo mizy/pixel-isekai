@@ -2,9 +2,10 @@
 // 运行：node scripts/generate-assets.mjs
 // 输出：public/assets/sprites/*.png, public/assets/ui/*.png, public/assets/tiles/tileset.png
 //       以及 .shots/preview-*.png 放大预览用于逐帧检查。
-// 注意：只写 public/assets/{sprites,ui,tiles} 与 src/asset-meta.json；不触碰 public/assets/ai/
+// 注意：只写 public/assets/{sprites,monsters,ui,tiles} 与 src/asset-meta.json；不触碰 public/assets/ai/
 //       （豆包生成的角色/环境 AI 成品，由 scripts/ai-art/* 管线维护，pnpm assets 不会冲掉 AI 美术）。
 import fs from 'node:fs';
+import { enemySheet } from './enemy-sprites.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -102,6 +103,9 @@ for (const [name, cfg] of Object.entries(humans)) {
 const slimeSheet = makeSlimeSheet(slimeCfg);
 writePng(path.join(OUT_SPRITES, 'slime.png'), slimeSheet);
 sheets.slime = slimeSheet;
+const enemies = path.join(ROOT, 'public/assets/monsters');
+fs.mkdirSync(enemies, { recursive: true });
+for (const name of ['slime', 'goblin']) writePng(path.join(enemies, name + '.png'), enemySheet(name));
 
 // 预览：所有角色 第一列行走(下)放大 + 主角色整表
 function previewSheet(name, buf, scale) {

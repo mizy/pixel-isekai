@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "name": "萤灯信使·柚",
+  "cell": 0,
+  "dir": "right",
+  "weapon": "none",
+  "bones": [
+    {
+      "id": "root",
+      "label": "根节点",
+      "parent": null,
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 0,
+      "pivotY": 0
+    },
+    {
+      "id": "hips",
+      "label": "骨盆",
+      "parent": "root",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 0,
+      "pivotY": 0
+    },
+    {
+      "id": "torso",
+      "label": "躯干",
+      "parent": "hips",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 31,
+      "image": "data:image/png;base64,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"
+    },
+    {
+      "id": "head",
+      "label": "头部",
+      "parent": "torso",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 43,
+      "image": "data:image/png;base64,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"
+    },
+    {
+      "id": "coat",
+      "label": "衣摆",
+      "parent": "hips",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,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"
+    },
+    {
+      "id": "scarf",
+      "label": "围巾",
+      "parent": "torso",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAAD10lEQVR4AeyWsYoUQRRFW1ll2chITIzEzFDExL/ZXxAj/8SfEL9BENnIVI1MxEwQBRWUs0w1Re/sTvfsdFfXqyNcq6qruuve+95d5mbnPx1o2AED0HDxld51BsAuaNoBA9B0+RVvAOyBph1oOABN113xGwcMwMYIhzYdMABt1l3VGwcMwMYIhzYdMABt1l3VGwcMwMaIpgbF9g4YgN4KJy06YABarLqaewcMQG+FkxYdMAAtVl3NvQMGoLfCSQsODDUagKEjrptywAA0VW7FDh0wAENHXDflgAFoqtyKHTpQPAAP7j/+tw1DohHW23TyLIK2MRrQug1j3p3rTNEAYMaHZ0cd+PT8pEtgzd4Q1zNh2beH3FmjK2lkZA3YW5bd/LehaQi0ojuBNeDc/Iy231A0ADmln+9+dwknT2/3YcjNwqgc+ful5zkv5hQ2cU8jupJGxtKcD3k/mnPUor94AN5/vFgGmmMITqVGYsTg3HD2l0Z+P3zglQCXoQbWPM+xTX++v+Z5BP3FA/Dm+3FHEyS8PDvuAOth8WmgP4/udIA9mu7VvSOmxcD98IAAvAA8WedAD7oA8wT05+dqm9euv2gAPn85u/H614/u9OvfHqwBz1Kz5E3x9sW38+Wt07vnweEc3zl/uPB/3Mv9NDN8uD7xYw7YQwfn0AWYJ7DmO5ytDfBGBxpr1V80ABQcEy8DzYHBNBAmcx6kJnvykFV5JB6JF4zgC2/4o+MyjTzn/KyY+eM16y8egKtqQ3MAGohGoqHST4bUbPz84LfoVd+Za497uZ/vJz7wgyd84Q1/wJloiKB/1QFIDUMDARoK0Fyp0fhLm86VGLmfhocPvOAH4AtKcFryztr1VxGAVFAaKoEmAzRd2i8xcj88QOLGWIJLiTtr119VAPIC02Q58r2l5vn9zJe6dy33oDnHWnhN4VFtAKaI9Gy7DuxSbgB2OeR+aAcMQOjyKm6XAwZgl0Puh3bAAIQur+J2OWAAdjnkfmgHAgcgdN0UdyAHDMCBjPQzdTpgAOqsm6wP5IABOJCRfqZOBwxAnXWT9YEcMAAHMnJVn5HMaAcMwGirPBjRAQMQsapqGu2AARhtlQcjOmAAIlZVTaMdMACjrfJgDQ5M5WgApjrm+VAOGIBQ5VTMVAcMwFTHPB/KAQMQqpyKmeqAAZjqmOdDORAoAKHqopiFHDAACxntNet0wACssy6yWsgBA7CQ0V6zTgcMwDrrIquFHDAACxk96zV+fG8HDMDe1vliBAcMQIQqqmFvBwzA3tb5YgQHDECEKqphbwcMwN7W+eIaHLguh/8AAAD//2/qElkAAAAGSURBVAMAV5Vwn1Tv0U0AAAAASUVORK5CYII=",
+      "views": {
+        "up": {
+          "angle": -6
+        }
+      }
+    },
+    {
+      "id": "near-sleeve",
+      "label": "近侧衣袖",
+      "parent": "torso",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADWklEQVR4AeyWvYoUQRRGS8FkU0FQNFEMDIwUAxMz0czMpzD3JXyOfQQ1MjFRNjNwQVZWFAVRMNJE0P2Gvk1T0Gz/MFU19x7xblXXdE/XObc+ds8m/mEgsAECELj5oKdEADgFoQ0QgNDtB54AcAZCGwgcgNB9B74zQAA6EQwxDRCAmH2HujNAADoRDDENEICYfYe6M0AAOhGhBmB7AwSgV8EkogECELHrMPcGCECvgklEAwQgYtdh7g0QgF4FkwgGckYCkBvhOpQBAhCq3cDmBghAboTrUAYIQKh2A5sbqBqAa1du/8sr36DX65xb115Zx7jEnNfYvdtarxYAgT9+8zQN68KzR0nr24Ft51vFOOTWPAq7daEVB1UCYPAPL141H+nV68PN3PtBiMy+afDJj5YcVAnAiYPN/+ffPm4Ovh1+LX4/+KrBfUVmt+a24KBaAHToVSZDY5TDL26VmK2isBuv+FV2rbGGg2oByGHt+veHn3LhuozVIO06AnvOnF+XdlAtAAJV460kQmsavZc4jVujeLWmcSvV4JeKV+xW2qLWNJasKgE4+nxwZu/gKAn4/YMvyerTkz9JVVJA6XdFZjfXLTmoEgATsXf9vE3TuVv3N/O/h1W3tNlDiR+R2c1vCw6qnjb9Brjx4nJS3X35K937cSfdPL5kflyPkdmtsS04qBaA4a9BiTjef5dUaf9t0mcmyeMoPvsTMBq79bMVB9UCIBEmQYfBSmv6zHuJ05ht1Jp37iGfeI3dRq0N71k7P+35qgHQ5gQ8LK1FqSG35lG4h5ziHtbwsxLz6gEoAck7MDBmgACMmWE9hAECEKLNQI4ZIABjZlgPYcBxAEL0D8iVBgjASoE8vtsGCMBu94/drzRAAFYK5PHdNkAAdrt/7H6lAQKwUmCTj7OpyQYIwGRV3OjRAAHw2FWYJhsgAJNVcaNHAwTAY1dhmmyAAExWxY27YGDuHgnAXGPc78oAAXDVTmDmGiAAc41xvysDBMBVO4GZa4AAzDXG/a4MOAqAq74AU8gAASgkmte0aYAAtNkXdlXIAAEoJJrXtGmAALTZF3ZVyAABKCR6q6/hyxcbIACL1fGgBwMEwEMXYVhsgAAsVseDHgwQAA9dhGGxAQKwWB0PtmBg7R7+AwAA//8wS3NQAAAABklEQVQDAIyUkpBYjwkdAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "near-glove",
+      "label": "近侧手套",
+      "parent": "near-sleeve",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADF0lEQVR4AeyWvYoUQRRGazY1FTNB8BVkE2PB0NTUwMwXEUTMRMSH8B1EkEnFQBcURfAPkWFWNHDla7obLBu2u2fnVvW9Z+FOT1f/VH3n1hn2IPEHgcAEECBw84meEgKwC0ITQIDQ7Sc8ArAHQhMILEDovhO+JYAALQgOMQkgQMy+k7olgAAtCA4xCSBAzL6TuiWAAC2IUAfC9gQQoEfBl4gEECBi18ncE0CAHgVfIhJAgIhdJ3NPAAF6FHyJQCDPiAA5Ec5DEUCAUO0mbE4AAXIinIcigACh2k3YnAAC5EQ4D0WgiACXL145Gar9kq/n7UPZNVbPCve7EmUdqv3OOvx2cwEUPN08TKoL926krnTeXBtep5vRJiP5q+m/uQDaycevvyXV5/XH1JXOdS1CKauqy66jziNkV0ZlVSl3VzrXNesqIsDRtV/p3Z2f6dX1D31pzDp8qfmUlfx19L+IAI+fbtLDu9t/6vaTban9aD4v+evpfxEBXnw9SFcvrfoy34GFJzTPXzhvPn1N+YsI8OjWuZxJOjz/578xrwPkr6f/RQTQvwDP3p40+7s76lehGQjwQf5N6vreHUv131yAo/fr1YOXP5ptfn+9SgquerP53Yx5/yB/Xf03F0AbvNsEzz99T119Od4mjeu691JO/Qh02XUkf5n+FxFAG1ybIC+NR6k8u86jZFdO5c1L42ddp72vmACnLYzrELAggAAWlJmjWgIIUG1rWJgFAQSwoMwc1RJAgGpbw8IsCDgWwAIfcyydAAIsvYOsfycCCLATPh5eOgEEWHoHWf9OBBBgJ3w8vHQCCLD0Dg6tn7HRBBBgNCpu9EgAATx2lUyjCSDAaFTc6JEAAnjsKplGE0CA0ai4cQkEpq4RAaYS435XBBDAVTsJM5UAAkwlxv2uCCCAq3YSZioBBJhKjPtdEXAkgKu+EMaIAAIYgWaaOgkgQJ19YVVGBBDACDTT1EkAAersC6syIoAARqD3Og0vn00AAWaj40EPBBDAQxfJMJsAAsxGx4MeCCCAhy6SYTYBBJiNjgdrILDrGv4CAAD//+OY9P4AAAAGSURBVAMAxltZkB7bbrwAAAAASUVORK5CYII="
+    },
+    {
+      "id": "near-blade",
+      "label": "近侧刀刃",
+      "parent": "near-glove",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 0,
+      "pivotY": 0
+    },
+    {
+      "id": "near-thigh",
+      "label": "近侧大腿",
+      "parent": "hips",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADLUlEQVR4AeyVzYoVMRBG4w/u3Lh3ISOzFUHfwOU8gS8sqBu3goiIiCD4CMoHnb51gzDdmelUpuoIRSfp7pucU/2N9wv/MJDYAAFI3HzQSyEAfAWpDRCA1O0HngDwDaQ2kDgAqfsO/GKAACwiuOQ0QABy9h3qxQABWERwyWmAAOTsO9SLAQKwiEh1AXY1QABWFQwyGiAAGbsO82qAAKwqGGQ0QAAydh3m1QABWFUwyGCgZSQArRHmqQwQgFTtBrY1QABaI8xTGSAAqdoNbGvALQAXT1/9tdUeLPrcsmscnbflE7Ot9v6ouUsABP7yzVWxpbVjoef5dbFado21Ns8Jjz2JWMVsS2vH7vr/Xx8eAIEK/PWLy7MTPbm4LLp3thhwIkb4r8os/R8egPpNf/j0uQ7Lt6+n8boYfAD/qeee/XcLQP2+PeHrGTyv8J+C4NEH9wB4QLMnBqoB1wDYv34Pfv6oZ0pzHcY/qdEZ+F0CIHDVpH05/FhiVx2+0aQbiF01w/FcAtCCZ/zrbx3A7/e/v0sA1HBb9mPIMLbsGmdgtoxitmXvjR67BODts4elreePH41md9uvZdccfp/+uwTg/e/zbdu525c5aOOWt50POobbNi1vO7/Ng133W+df4nVP38L9L98/3nv3608RdC39rNZ0T+PIJUaxVnZdxas13dM4colRrOKuJV6t6Z7GI2t4AAQnUAHb0pruZSixWnaNtZaBXYxiFbMtrene6HIJgCAFbEtrmcqya5yJXaxitqU1j3ILgAcse2KgNUAAWiPMUxkIHIBUfQS20wAB6BTHazEMEIAYfYSi0wAB6BTHazEMEIAYfYSi0wAB6BQ39WscbrMBArBZFQ9GNEAAInYVps0GCMBmVTwY0QABiNhVmDYbIACbVfHgXTCw94wEYK8xng9lgACEaicwew0QgL3GeD6UAQIQqp3A7DVAAPYa4/lQBgIFIFRfgBlkgAAMEs02cxogAHP2hVMNMkAABolmmzkNEIA5+8KpBhkgAINEH7oNP95tgAB0q+PFCAYIQIQuwtBtgAB0q+PFCAYIQIQuwtBtgAB0q+PFGQzc9Az/AAAA//9caYvnAAAABklEQVQDAFC3DpDT8jKTAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "near-boot",
+      "label": "近侧靴子",
+      "parent": "near-thigh",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADqUlEQVR4AeyYv4rVQBTG54qVrGihhagg2Cii1WLjIwiWPoDYi43gK9jYWvgElr6DjWylhSguCLZis4og6JXvmgkh3j9JTGYm5/wWDplkJjPn+535Zu+9xwJ/EHBMAAM4Lj7SQ8AA7ALXBDCA6/IjHgOwB1wTcGwA13VHfEUAA1QguPgkgAF81h3VFQEMUIHg4pMABvBZd1RXBDBABcLVBbE1AQxQo6DhkQAG8Fh1NNcEMECNgoZHAhjAY9XRXBPAADUKGh4ItDVigDYR7l0RwACuyo3YNgEM0CbCvSsCGMBVuRHbJoAB2kS4d0UgiwEuX9xfborp6Jc18yb9el5WpuNnI42bYvzVts+Y3AAS/uDaqfDi9ul/Qs/Vvz3l+fdKo7R6ZFCa9uQG0Pa9f+dkuH73RB1Xb+yt2urzEp4ZtLXHvZCj9lkM8PzlUbj36Ecdx6/8Ds+efA+vv2RJJwf34JlBW3vcCzkKkW3HPdxfBsXNM383fw7xudeUfsU6BvqokDu/KdeXboW0x8hxAGYzgOC++rRcnfo5hGv9EkIMmnloU+i7wdvHF4JMoGj2D2oX+pK0q/aKXClmM0AUL+E6AXSNYbnoUaOuYqBrjFuXFqumvhOpIRPIDBZ5SHvc+O36S3uqyGYACZRwhdoqfvv003OrEYvf1KdNodBn5Bi6b46x0l6nP4e2rAbQpo+hUy/GuzffcrBIuubHo5/1xz9thm2RNLFEi+mwixH3gO7183DK/3hZDKBii3PzdNOmj9F8rnEW49e58+H93tlOYU2/6v/0YBHWhfpS6s1igObpVwKElMC11uHng8XXww+ha2i83rMSu4w/ps5dc2UxQJfTb1fic+/Xpu4ac9fazF+adxlfY5rvTNlObgCJ2wVA/Ro3pXDmzkdAtd0WKTNLbgCJ2yY+9mkcAYGpCWQxwNSimB8CXQlggK6kGGeSgGEDmKwXokYmgAFGBsp08yKAAeZVL7IdmQAGGBko082LAAaYV73IdmQCGGBkoEVMRxKdCWCAzqgYaJEABrBYVTR1JoABOqNioEUCGMBiVdHUmQAG6IyKgXMg0DdHDNCXGONNEcAApsqJmL4EMEBfYow3RQADmConYvoSwAB9iTHeFAFDBjBVF8QkIoABEoFmmTIJYIAy60JWiQhggESgWaZMAhigzLqQVSICGCAR6EmXYfLBBDDAYHS8aIEABrBQRTQMJoABBqPjRQsEMICFKqJhMAEMMBgdL5ZA4H9z+AMAAP//+71znwAAAAZJREFUAwBB582QtzyoVAAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "far-sleeve",
+      "label": "远侧衣袖",
+      "parent": "torso",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADz0lEQVR4AeyXvWtUQRTFbxQhBATxC43aKFEsrGIs0qQT7dJpL2glCDb+E1bWlpI/Qa22sdFsIwrGlchqdF00SkTxA5TIebvzmLzG90b27njvEe7OvHlfc37nnnWzTfiPBBwTYAAcm0/pIgwAu8A1AQbAtf0UzwCwB1wTcBwA175T/JAAAzAEwcEnAQbAp+9UPSTAAAxBcPBJgAHw6TtVDwkwAEMQrgaKLQkwACUKTjwSYAA8uk7NJQEGoETBiUcCDIBH16m5JMAAlCg48UCgqpEBqBLhsSsCDIAruym2SoABqBLhsSsCDIAruym2SmAsATh25PRmtaobs348ve/4ZrWsaw76qt7jOJzTHtUDALH7by7KhYc3thTWRys+n6ej8RduXZS4dl2ZF6zns8vR7AQ+5+S/agCCeKBtPVjBUNT5g0eLMOB8sWD4A02Oxp/bfaBU+fjp62JuPQTwF80Psbn4rxoACH/f7mEoChBQd9+9LI49fSx/6gsaHxV0b3Q+hqnZMTf/1QMAZ2MIOEYIUJh7KDQ9KtbqofmD3pz8Vw/AtxeDb7kqhOpxgGVxrDZ7OP7x9otFuVs05ea/egBAI4aAxkeFNZy3Xmh0NH0o6MUaxpFUZg8NXsP3UGFNe6vqAXh19bugnp17I6Egfqq9Kqtr7QltANrv633oTEx2eoKGvz23LqHuLP4UlPZ+tN8H71HBe4zj9F89AL9WBq/cMXu2ZD81s6ece5lMHtpZSt0+M1vMf6+Zz7/k5v+gGwv8Oh+nutOysH5G5u9vyMl7h4vCN4DO2/N5C/4HuLS8V1DX2l/l+ucTcrlv/4sgN/9VA1D8xFl6JN2lJ0Wh8VFefv6E+MU/gxCEfqsrKGk9F5wL11kbc/RfNQAwFBDQ8HFhDec8FRodfwvEhTXrDOB17D3mWBuV7r89Vz0A2BAEx4U1j4WGj8sLg9h7zMepeywBGKdgvpsEYgIMQEyDc3cEGAB3llNwTIABiGlw7o6A4QC485KCEwgwAAnQeIsdAgyAHS+pJIEAA5AAjbfYIcAA2PGSShIIMAAJ0LK/hRusTYABqI2KF1okwABYdJWaahNgAGqj4oUWCTAAFl2lptoEGIDaqHjh/0Cg6R4ZgKbEeL0pAgyAKTsppikBBqApMV5vigADYMpOimlKgAFoSozXmyJgKACmfKEYJQIMgBJoviZPAgxAnr5wV0oEGAAl0HxNngQYgDx94a6UCDAASqBH+ho+PJkAA5CMjjdaIMAAWHCRGpIJMADJ6HijBQIMgAUXqSGZAAOQjI435kDgX/fwBwAA//88+27AAAAABklEQVQDAMLgkpBwvOafAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "far-glove",
+      "label": "远侧手套",
+      "parent": "far-sleeve",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADkklEQVR4AeyWPWsVQRSGz7USLLTwAwRBEFSwVFNoZSGkTGtroZWFf0OQYCeiFoKNIIII+gckIGlDJBqIqIGYhBhikpsgxpzN7pq7dzH3I3dn9pwncDI7sx9z3uedl+SA8AMBxwQIgGPzkS5CADgFrgkQANf2I54AcAZcE3AcANe+Iz4lQABSEAw+CRAAn76jOiVAAFIQDD4JEACfvqM6JUAAUhCuBsTmBAhAjoILjwQIgEfX0ZwTIAA5Ci48EiAAHl1Hc06AAOQouPBAoKiRABSJMHdFgAC4shuxRQIEoEiEuSsCBMCV3YgtEiAARSLMXREIFoAzpy5tldXg6Mfz5ZPHzm6VVTwdDr6TMu91bfA7t+4QJACJ0BtDcvz+SF6yPddK7rX2aGqmB1+unROtI7evSFY6T+6ZUlsuJvF42+8Y/A8SAMWy9mlRfozP5qVzLb1nvZrfV0Tr59SiZKVz67p361OvY/A/WACmr2/I5PC3vL7cWRdd2w3J6vWzi5vyfGRDnlxeyEvXrOot06Vex+B/sADceroqD++11uPXK2WszK29HVuXNy+aLTX6rmlO5/8ExeJ/sABkcK6ebkhWHxaCt5O1NdDx43JDLpz4VwPdTD8ecWXe6xjC/2AnbujonzZbHt081LZmceHu8ME2WecPb7WtWV6Ixf9gAcjS/n5mx3gdPf0LNDG3ozsb9a+C5QNf1BaL/8EC8HllUxSC1uh4I+HzYGJZpr+mk2TF3q/Z+anGq5nVRNjLKRE9+Fqza7+TNS+/YvE/SAD0kM+vrcrY3FJeHg5/drizEEwu/ZKsljeaouvZM5bHmPwPEgA1VyEUS9e9lB72YnnRrjqL3utc1/e79vpesADs1Rj3IVAFAQJQBWX2iJYAAYjWGhqrggABqIIye0RLgABEaw2NVUHAcACqwMcedSdAAOruIP33RYAA9IWPl+tOgADU3UH674sAAegLHy/XnQABqLuDZf2z1jEBAtAxKh60SIAAWHQVTR0TIAAdo+JBiwQIgEVX0dQxAQLQMSoerAOBbnskAN0S43lTBAiAKTsR0y0BAtAtMZ43RYAAmLITMd0SIADdEuN5UwQMBcCUL4ipiAABqAg028RJgADE6QtdVUSAAFQEmm3iJEAA4vSFrioiQAAqAj3Qbfh4zwQIQM/oeNECAQJgwUU09EyAAPSMjhctECAAFlxEQ88ECEDP6HgxBgL99vAXAAD//wGujIUAAAAGSURBVAMAJDJZkCWrF6AAAAAASUVORK5CYII="
+    },
+    {
+      "id": "far-blade",
+      "label": "远侧刀刃",
+      "parent": "far-glove",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 0,
+      "pivotY": 0
+    },
+    {
+      "id": "far-thigh",
+      "label": "远侧大腿",
+      "parent": "hips",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAADhElEQVR4AeyVS2sUQRSFe5LgQshGcOEQFzoyLkVR3ItLf4F/WFA3rtSAivjWSBDcR87Q3akumaQf6a7qez/h2vXsrvOdOpOdgn8QcEyAADg2H+lFQQC4Ba4JEADX9iOeAHAHXBNwHADXviO+JEAAShA8fBIgAD59R3VJgACUIHj4JEAAfPqO6pIAAShBuHogtiZAAGoUNDwSIAAeXUdzTYAA1ChoeCRAADy6juaaAAGoUdDwQCDWSABiIvRdESAAruxGbEyAAMRE6LsiQABc2Y3YmEDSAKyu3z8JKz6c5f7y6vokLMtat2kLvVd727oxx5MFQILvPn5ShKWx8cTm82Zd/NW9h0VYGsvnhOOfRF6H3qutsfG/3PxCkgBI6JXVunGSB3fWmzBorjFhrKOLrot/++ZBQ9n+8qDQXGPQaEce5+J/kgBUvn78cFg1ixevTtv1oOHG2/efa3U/v3+p254aOfifNAAyO4Sgvrfyevkrn1P7nzwAFQieEEhBIFkAdr+d/tlP/SuQAry+Gf767/w+0tA4leFbc/E/WQBiTxQCVTxusa+Lr7Kora8mea/qu7/vvqQBCH8F+gqwsM/br3/lWQ7+Jw2AQAhCWBqzXrrwYVnXe5a+0Hu1z1o7xlyyANzav1Q8vbH3X40hMrd3Prq2W8S1vLyX2zFHPU8u/icLgOg+P2p+Pu5rjcV682fRkBX3G5OGO7Hfcf8ipJ/3juYNPG/1Bc2/+/Ry8ezH8eZtEl2VxjS3mTD639dfh4vXx38LXfqqJFVjmlPbesljeS2dlfd6akxzGp+qkgRA4iRUgsPSmOasly66LnxYGrOuO9Qnr0Pv1dZYuGaKdrIASJwEh6UxL6ULH5YX3aHO0Hu1w7mp2kkDMJVIvgOBbQQIwDYyjLsgYDgALvxD5EACBGAgQLbPmwABmLd/nH4gAQIwECDb502AAMzbP04/kAABGAgwy+0cqjUBAtAaFQstEiAAFl1FU2sCBKA1KhZaJEAALLqKptYECEBrVCycA4GuZyQAXYmx3hQBAmDKTsR0JUAAuhJjvSkCBMCUnYjpSoAAdCXGelMEDAXAlC+ImYgAAZgINJ/JkwAByNMXTjURAQIwEWg+kycBApCnL5xqIgIEYCLQo36Gl/cmQAB6o2OjBQIEwIKLaOhNgAD0RsdGCwQIgAUX0dCbAAHojY6NORAYeoZ/AAAA//+9BA3wAAAABklEQVQDAHlxDpCb6jjVAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "far-boot",
+      "label": "远侧靴子",
+      "parent": "far-thigh",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 32,
+      "pivotY": 22,
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABACAYAAABMbHjfAAAEBklEQVR4AeydTWvUUBiF71RBq5UWbBE/KlWhVIquiiIuXIsgiCC4FffiRhD8BSK4FfUXdCmCv0AE6UoRtVgQLAVRBBm1KjpjTyY3jOlMJvP13uR9T+nbfNyb3Huek5OZZNMRxx8SMEyAATBsPqU7xwDwKjBNgAEwbT/FMwC8BkwTMBwA075TfEyAAYhBcGGTAANg03eqjgkwADEILmwSYABs+k7VMQEGIAZhakGxCQEGIEHBFYsEGACLrlNzQoABSFBwxSIBBsCi69ScEGAAEhRcsUAgrZEBSBPhtikCDIApuyk2TYABSBPhtikCDIApuyk2TYABSBPhtikCQQJwZHqh3q6GR79YZ943NVtvV8Wa6eBn08577B/8aNlnFA8ARF6bH3eL5yY2FfajPXvK5W/FhX9hZqe7dXJsU2E/2suvsrUC+Aufi+K/eAA8lmOXdrijx8cclr6unt/lm9Uvz54adYfObEvq4OHt0bp64bFA73nzMoT/QQLw/POIu3f7u9s6V3NXbqwn9fBRNcajf/Hk2bq78+BXUlum6+7x4k/35mtFv/gNhc2++/UQ/gcJwIb+6BchODFZc9cX6lFFOw39uTjrHGpuvHHxN0vX/DUIN0D47iuk/0EDABCop+/rzd6bWn/18X/tCASeDe5fnnQIAapvIAU9AbxHhfRfNAB4AGr2AncAbIeGgDmEqPTFP7+n8fUHzwOYD0KAMGgNQRH8FwsALv6XNw9Eb37wkXd6pmE2IKBguKVq9V0fgUDh+cAXti1wwU0whE6xAEDc6xffojc/ePuDQgh8od1Srf34Ez3wIgidSgsX3ATxCtTfAOE91n2F0CkaAHzXQwh8ecHYj/VQdwGMLV213ZNudXQiV0nPbZjjweO7SxXXqtA2zLFbnVs0ABDYTjja3lV/t5qjun1rn5Yr1bVVl7fQXwuEt2NTLqsGrbPT+UQDkCUcbX/37u80XzXtuKjzlhbRKx+WKl9Wll1WoY+kXrEAQFiWcN+GfpIAOJYsAfibVbKzcbL/HyBLuG+TBsDxbBMQ+wSwjZnqi0qAASiqM5yXCAHFARDhx0FKToABKLmBnH5/BBiA/vjx6JITYABKbiCn3x8BBqA/fjy65AQYgJIb2HL63JmbAAOQGxU7aiTAAGh0lZpyE2AAcqNiR40EGACNrlJTbgIMQG5U7FgGAt3OkQHolhj7qyLAAKiyk2K6JcAAdEuM/VURYABU2Ukx3RJgALolxv6qCCgKgCpfKEaIAAMgBJrDFJMAA1BMXzgrIQIMgBBoDlNMAgxAMX3hrIQIMABCoIc6DE/eMwEGoGd0PFADAQZAg4vU0DMBBqBndDxQAwEGQIOL1NAzAQagZ3Q8sAgE+p3DPwAAAP//FeQnCAAAAAZJREFUAwCRf8qQLSluQgAAAABJRU5ErkJggg=="
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "pivotX": 8,
+      "pivotY": 1,
+      "id": "lamp",
+      "label": "萤火提灯",
+      "parent": "near-glove",
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAUCAYAAACEYr13AAABCElEQVR42mNgoCVQljX5D8Nkaf61z+///49TwDRJhsA0wzSB6G/TAog3BKRwkoczigHIfILg/14LQZjfYS4hRbM9WENZFmoYlGURNuT/XgtPkCLLVS3/q56tAWsEYRAbJIbXEGSbJQPDcWKshsD8DAppmLOxYZAcLDZAepANMP2/1yIDJBFj4opqyNercM2wmACpBelBcf7/vRb5sOiCGwDSDAKYBuSD9OA0AORMdAASw2cA3AswA8CuALng61W43/F5QfD/XosoWBiczXCBGwLTDBJDMiAKJRCR0ztME3JAIovhzRMgCVhcwxITciICyxFKjchlAMxWkssFaJiYwjRBA1mQJqUWAMp/nTMenKVbAAAAAElFTkSuQmCC",
+      "views": {
+        "up": {
+          "order": "back"
+        }
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "strike1",
+      "name": "斜斩",
+      "base": "strike1",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "id": "strike2",
+      "name": "反撩",
+      "base": "strike2",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "id": "strike3",
+      "name": "重劈",
+      "base": "strike3",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "id": "idle",
+      "name": "待机",
+      "base": "idle",
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "keys": []
+    },
+    {
+      "id": "walk",
+      "name": "行走",
+      "base": "walk",
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "keys": []
+    },
+    {
+      "id": "run",
+      "name": "奔跑",
+      "base": "run",
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "keys": []
+    },
+    {
+      "id": "cast",
+      "name": "施法",
+      "base": "cast",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "id": "jump",
+      "name": "跳跃",
+      "base": "jump",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "id": "dash",
+      "name": "冲刺",
+      "base": "dash",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "id": "guard",
+      "name": "格挡",
+      "base": "guard",
+      "frames": 12,
+      "fps": 12,
+      "loop": true,
+      "keys": []
+    },
+    {
+      "id": "dodge",
+      "name": "躲闪",
+      "base": "dodge",
+      "frames": 12,
+      "fps": 12,
+      "loop": false,
+      "keys": []
+    },
+    {
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "keys": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -28,
+          "bone": "near-sleeve",
+          "frame": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -86,
+          "bone": "near-sleeve",
+          "frame": 6
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -72,
+          "bone": "near-sleeve",
+          "frame": 10
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -82,
+          "bone": "near-sleeve",
+          "frame": 13
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -8,
+          "bone": "near-glove",
+          "frame": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -34,
+          "bone": "near-glove",
+          "frame": 6
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -20,
+          "bone": "near-glove",
+          "frame": 10
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -33,
+          "bone": "near-glove",
+          "frame": 13
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 36,
+          "bone": "lamp",
+          "frame": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 131,
+          "bone": "lamp",
+          "frame": 6
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 85,
+          "bone": "lamp",
+          "frame": 10
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 120,
+          "bone": "lamp",
+          "frame": 13
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 2,
+          "bone": "head",
+          "frame": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -8,
+          "bone": "head",
+          "frame": 6
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -4,
+          "bone": "head",
+          "frame": 13
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "bone": "near-sleeve",
+          "view": "down",
+          "frame": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -8,
+          "bone": "near-sleeve",
+          "view": "down",
+          "frame": 6
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": -5,
+          "bone": "near-sleeve",
+          "view": "down",
+          "frame": 13
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "bone": "lamp",
+          "view": "down",
+          "frame": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 8,
+          "bone": "lamp",
+          "view": "down",
+          "frame": 6
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 5,
+          "bone": "lamp",
+          "view": "down",
+          "frame": 13
+        }
+      ],
+      "id": "beacon",
+      "name": "举灯示意",
+      "base": "idle"
+    }
+  ],
+  "target": {
+    "actorId": "lantern-courier",
+    "cell": 16
+  }
+}

@@ -16,6 +16,7 @@ export function createDungeonPainting(
     | 'viewH'
     | 'time'
     | 'player'
+    | 'heroPortrait'
     | 'assets'
     | 'drawHeroSprite'
     | 'renderSlash'
@@ -88,7 +89,7 @@ export function createDungeonPainting(
     drawDungeonHud(
       ctx,
       session.assets,
-      hud,
+      { ...hud, portraitIndex: session.heroPortrait() },
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
     );

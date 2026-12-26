@@ -5,7 +5,6 @@ import {
 import type { Monster } from '../../data';
 import { COLOR, H, PLACES, TILE, W } from '../../data';
 import { createDungeon } from '../../world';
-import { dirFromVec } from './rules';
 import type { PlayState } from './state';
 
 export function createDungeonEncounter(
@@ -16,6 +15,8 @@ export function createDungeonEncounter(
     | 'dungeonReturnPos'
     | 'dungeon'
     | 'resetScene'
+    | 'toasts'
+    | 'thought'
     | 'mode'
     | 'pickups'
     | 'projectiles'
@@ -53,6 +54,12 @@ export function createDungeonEncounter(
     | 'bannerSub'
   >,
 ) {
+  function bossActions(m: Readonly<Monster>) {
+    if (!session.dungeon?.monsters.includes(m)) return null;
+    const actions = session.entities.monsterActions(m);
+    return actions?.bossActions();
+  }
+
   // ---------- 第四幕：腐朽地牢内部 / 哥布林王 ----------
   function enterDungeon(): void {
     if (session.inDungeon) return;
@@ -81,7 +88,8 @@ export function createDungeonEncounter(
     session.hintBarT = 10;
     session.cam.x = Math.max(0, Math.min(Math.max(0, data.width - W), p.x - W / 2));
     session.cam.y = Math.max(0, Math.min(Math.max(0, data.height - H), p.y - H / 2));
-    session.addToast('腐朽地牢 · 入口大厅（走到入口石阶按 E 可离开）', COLOR.gold);
+    session.toasts = [];
+    session.thought = null;
     session.addToast('深处传来锁链与低吼——哥布林王就在石廊尽头', COLOR.text);
     session.audio.play('quest');
     session.saveNow();
@@ -104,6 +112,7 @@ export function createDungeonEncounter(
   }
 
   function leaveDungeon(): void {
+    session.toasts = [];
     session.inDungeon = false;
     session.dungeon = null;
     session.deathInDungeon = false;
@@ -152,7 +161,8 @@ export function createDungeonEncounter(
     if (!d) return;
     const p = session.player;
     const busy = session.mode !== 'play';
-    for (const m of d.monsters) {
+    const enemies: readonly Readonly<Monster>[] = d.monsters;
+    for (const m of enemies) {
       if (!session.entities.advanceMonsterTimers(m, dt, 'dungeon')) continue;
       if (session.entities.consumeMonsterStun(m, dt)) continue;
       if (m.role === 'boss') {
@@ -160,90 +170,64 @@ export function createDungeonEncounter(
         continue;
       }
       const turn = dungeonTurn(m, p, dt, busy);
-      m.attackCd = turn.attackCd;
-      if (turn.kind === 'walk') {
-        const { x, y } = m;
-        d.data.moveWithCollision(m, turn.dx, turn.dy, 4.5);
-        m.moving = Math.hypot(m.x - x, m.y - y) > 0.01;
-        if (m.moving) {
-          m.animT += dt * 1.2;
-          m.dir = dirFromVec(turn.dx, turn.dy);
-        }
-      } else {
-        m.moving = false;
-        if (turn.kind === 'melee') {
-          m.dir = dirFromVec(turn.dx, turn.dy);
-          if (turn.attack) {
-            m.attackT = turn.attack.duration;
-            session.damagePlayer(turn.attack.damage, m);
-          }
-        }
-      }
+      if (!session.entities.monsterActions(m)?.dungeonTurn(turn, dt, d.data)) continue;
+      if (turn.attack) session.damagePlayer(turn.attack.damage, m);
     }
     d.monsters = d.monsters.filter((m) => !m.dead);
     if (d.boss && d.boss.dead) d.boss = null;
   }
 
-  function updateBoss(m: PlayState['monsters'][number], dt: number, busy: boolean): void {
+  function updateBoss(m: Readonly<Monster>, dt: number, busy: boolean): void {
     const d = session.dungeon;
     if (!d) return;
     const p = session.player;
-    if (m.dead) return;
+    const boss = bossActions(m);
+    if (!boss || !Number.isFinite(dt) || dt < 0) return;
     const step = stepBoss(m, p, d.data.rooms[2]!.x, dt, busy);
     if (!step) {
-      m.moving = false;
+      boss.stop();
       return;
     }
     if (step.activate) {
-      m.bossActive = true;
+      if (!boss.activate()) return;
       d.bossStarted = true;
       d.entered = true;
       session.audio.play('hurt');
     }
     if (step.shifted) {
-      m.bossPhase = step.phase;
+      if (!boss.shift(step.phase)) return;
       session.bossPhaseShift(m);
     }
-    Object.assign(m, step.timers);
+    if (!boss.timers(step.timers)) return;
     if (step.kind === 'telegraph') {
-      m.bossTelegraph = step.remaining;
-      m.moving = false;
+      if (!boss.telegraph(step.remaining)) return;
       if (step.execute) session.execBossMove(m);
       return;
     }
     if (step.kind === 'charge') {
       const charge = stepCharge(m, p, d.data.width, d.data.height, dt);
-      Object.assign(m, charge.position);
+      if (!boss.charge(charge.position, charge.damage !== null)) return;
       if (charge.damage !== null) {
-        m.bossHitPlayer = true;
         session.damagePlayer(charge.damage, m);
       }
       session.burst(m.x, m.y - 10, '#c9b8ff', 2);
-      if (charge.recovery) Object.assign(m, charge.recovery);
+      if (charge.recovery) boss.recover(charge.recovery.bossActT);
       return;
     }
     if (step.kind === 'busy') return;
     const action = bossAction(m, p, dt, step.needsRoll ? session.rng.behavior() : null);
-    m.dir = dirFromVec(action.delta.dx, action.delta.dy);
+    if (!boss.act(action, dt, d.data)) return;
     if (action.kind === 'windup') {
-      Object.assign(m, action.move);
       const label = { slam: '重砸！', volley: '碎石弹幕！', charge: '冲锋！' };
       session.addFloater(m.x, m.y - 72, label[action.move.bossMove], '#ffb0b0');
-    } else if (action.kind === 'walk') {
-      d.data.moveWithCollision(m, action.dx, action.dy, 14);
-      m.moving = true;
-      m.animT += dt * 1.1;
-    } else {
-      m.moving = false;
-      if (action.attack) {
-        m.attackCd = action.attack.cooldown;
-        m.attackT = action.attack.duration;
-        session.damagePlayer(action.attack.damage, m);
-      }
+    } else if (action.attack) {
+      session.damagePlayer(action.attack.damage, m);
     }
   }
 
-  function bossPhaseShift(m: PlayState['monsters'][number]): void {
+  function bossPhaseShift(m: Readonly<Monster>): void {
+    const boss = bossActions(m);
+    if (!boss) return;
     session.audio.play('hurt');
     session.burst(m.x, m.y - 20, '#ff7a5a', 22);
     session.glitchT = 0.5;
@@ -264,14 +248,15 @@ export function createDungeonEncounter(
         session.burst(sx, sy - 8, '#b58cff', 8);
       }
     }
-    Object.assign(m, PHASE_RESET);
+    boss.resetPhase(PHASE_RESET.bossActT);
   }
 
-  function execBossMove(m: PlayState['monsters'][number]): void {
+  function execBossMove(m: Readonly<Monster>): void {
     const d = session.dungeon;
     if (!d) return;
     const p = session.player;
-    if (m.dead) return;
+    const boss = bossActions(m);
+    if (!boss) return;
     const effect = bossMoveEffect(m.bossMove ?? null, m.bossPhase ?? 1, m, p);
     if (effect?.kind === 'slam') {
       session.burst(m.x, m.y - 8, '#ff9a5a', 18);
@@ -285,15 +270,13 @@ export function createDungeonEncounter(
       }
       session.audio.play('fireball');
     } else if (effect?.kind === 'charge') {
-      m.bossChargeT = effect.duration;
-      m.bossHitPlayer = false;
+      if (!boss.startCharge(effect.duration)) return;
       session.audio.play('slash');
     }
-    m.bossMove = null;
-    m.bossTelegraph = 0;
+    boss.finishMove();
   }
 
-  function onBossDefeated(m: PlayState['monsters'][number]): void {
+  function onBossDefeated(m: Readonly<Monster>): void {
     const d = session.dungeon;
     if (!d || d.boss !== m || !session.entities.defeatMonster(m, true)) return;
     session.projectiles = [];

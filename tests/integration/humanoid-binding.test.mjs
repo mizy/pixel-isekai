@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { bindingSource, readResidentSources } from '../../scripts/ai-art/bake-residents.mjs';
+import { readRigPng } from '../../tools/assets/rig-png.mjs';
+import { bakeResidentParts, residentLayers } from '../../tools/skeleton/resident-layers.mjs';
+import { load } from './load.mjs';
+
+const { bindHero, bindResidentSkin } = await load('assets');
+const sources = readResidentSources();
+const image = { naturalWidth: 720, naturalHeight: 144 };
+const views = { front: 'down', back: 'up', side: 'right' };
+
+function canvas(t) {
+  const old = globalThis.document;
+  const copies = [];
+  const ctx = new Proxy({
+    drawImage(...args) { copies.push(args); },
+  }, { get: (target, key) => target[key] ?? (() => {}) });
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  t.after(() => {
+    if (old) globalThis.document = old;
+    else delete globalThis.document;
+  });
+  return copies;
+}
+
+function pixel(sheet, part, u = part.u, v = part.v) {
+  const x = part.pivotX + u - part.u, y = part.pivotY + v - part.v;
+  assert.ok(x >= 0 && x < part.width && y >= 0 && y < part.height);
+  const i = ((part.y + y) * sheet.w + part.x + x) * 4;
+  return sheet.data.subarray(i, i + 4);
+}
+
+test('resident coordinates and both published PNGs reproduce from local layers', () => {
+  const bindings = [2, 6].map((cell) => {
+    const { sheet, views } = bakeResidentParts(cell, sources);
+    const png = readRigPng('public/assets/actors/residents/' + cell + '-parts.png', 720);
+    assert.deepEqual([png.w, png.h], [720, 144]);
+    assert.deepEqual(png.data, sheet.data);
+    return [cell, views];
+  });
+  assert.equal(readFileSync('src/assets/atlases/humanoid-residents.ts', 'utf8'), bindingSource(bindings));
+});
+
+for (const cell of [2, 6]) {
+  test('resident ' + cell + ' binds protected pixels, overlapping joints and shared blades', (t) => {
+    const copies = canvas(t);
+    const skin = bindResidentSkin(image, cell);
+    assert.deepEqual(copies, [[image, 0, 0]]);
+    const hero = bindHero({ width: 384, height: 384 });
+    assert.deepEqual(skin.shadow, hero.shadow);
+    const sheet = readRigPng('public/assets/actors/residents/' + cell + '-parts.png', 720);
+    const layers = residentLayers(cell, sources);
+    for (const [name, dir] of Object.entries(views)) {
+      const { head, torso, scarf, coat, near, far, weapons } = skin[name];
+      assert.deepEqual(weapons, hero[name].weapons);
+      assert.deepEqual([weapons.apprentice_sword.tipLength, weapons.iron_sword.tipLength,
+        weapons.gale_dualblade.tipLength], [26, 30, 22]);
+      assert.equal(torso.v, cell === 6 ? 68 : 67);
+      assert.equal(coat.v, torso.v);
+      assert.equal(coat.height > 20, cell === 6);
+      const pieces = [head, torso, scarf, coat, ...Object.values(near), ...Object.values(far)];
+      for (const p of pieces) {
+        assert.ok(Object.isFrozen(p));
+        assert.ok(p.x >= 144 && p.x + p.width <= sheet.w && p.y + p.height <= sheet.h);
+        assert.ok(pixel(sheet, p)[3] > 100);
+      }
+      for (const { upper, glove, thigh, boot } of [near, far]) {
+        for (const [parent, child] of [[upper, glove], [thigh, boot]]) {
+          for (const dy of [-1, 0, 1]) {
+            const a = pixel(sheet, parent, child.u, child.v + dy);
+            assert.ok(a[3] > 100);
+            assert.deepEqual(a, pixel(sheet, child, child.u, child.v + dy));
+          }
+        }
+      }
+      for (let i = 0; i < 96 * 96; i++) {
+        const data = layers[dir].head.data;
+        if (data[i * 4 + 3]) assert.deepEqual(pixel(sheet, head, i % 96, Math.floor(i / 96)),
+          data.subarray(i * 4, i * 4 + 4));
+      }
+    }
+    const { near, far } = skin.side;
+    assert.ok(near.upper.u < far.upper.u);
+    assert.notEqual(near.glove.x, far.glove.x);
+    const light = pixel(sheet, near.boot), dark = pixel(sheet, far.boot);
+    assert.equal(light[3], dark[3]);
+    assert.ok(dark[0] < light[0]);
+  });
+}
+
+test('unregistered cells, old walk sheets and failed canvas contexts fall back', (t) => {
+  for (const cell of [0, 3, 5, '2', NaN]) {
+    assert.equal(bindResidentSkin(image, cell), undefined);
+    assert.throws(() => bakeResidentParts(cell, sources), RangeError);
+  }
+  for (const [naturalWidth, naturalHeight] of [[768, 288], [719, 144], [720, 143], [0, 0]]) {
+    assert.equal(bindResidentSkin({ naturalWidth, naturalHeight }, 2), undefined);
+  }
+  canvas(t);
+  globalThis.document.createElement = () => ({ getContext: () => null });
+  assert.equal(bindResidentSkin(image, 6), undefined);
+});

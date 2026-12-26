@@ -1,0 +1,232 @@
+// 晨曦三视图原画的像素选区和绑定原点。每个选区用原帧内坐标，半开区间。
+// 重叠边缘用作关节余量，遮挡下的底色在加载时补齐。运行时绝不改写纹理。
+import type { WeaponId } from '../../data';
+import { residentParts } from './humanoid-residents';
+
+export type HeroView = 'front' | 'back' | 'side';
+export type HeroPart = Readonly<{
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  pivotX: number;
+  pivotY: number;
+  u: number;
+  v: number;
+  tipLength?: number;
+}>;
+type Cut = readonly [number, number, number, number, number, number];
+type Palette = Readonly<
+  Record<'head' | 'scarf' | 'coat' | 'torso' | 'upper' | 'glove' | 'thigh' | 'boot', Cut>
+>;
+function pattern(
+  head: Cut,
+  scarf: Cut,
+  coat: Cut,
+  torso: Cut,
+  upper: Cut,
+  glove: Cut,
+  thigh: Cut,
+  boot: Cut,
+): Palette {
+  return Object.freeze({ head, scarf, coat, torso, upper, glove, thigh, boot });
+}
+function cut(...tuple: Cut) {
+  return Object.freeze(tuple);
+}
+
+const front = pattern(
+  cut(28, 23, 66, 53, 47, 52),
+  cut(57, 55, 72, 65, 58, 57),
+  cut(29, 69, 66, 87, 47, 70),
+  cut(36, 50, 59, 73, 47, 69),
+  cut(32, 56, 41, 69, 38, 58),
+  cut(31, 65, 40, 75, 36, 66),
+  cut(40, 71, 48, 85, 44, 73),
+  cut(37, 81, 48, 94, 44, 82),
+);
+const back = pattern(
+  cut(30, 23, 67, 50, 49, 49),
+  cut(27, 55, 47, 66, 46, 56),
+  cut(31, 68, 67, 87, 49, 69),
+  cut(38, 48, 60, 73, 49, 69),
+  cut(34, 57, 43, 68, 40, 59),
+  cut(33, 65, 42, 75, 38, 66),
+  cut(42, 71, 50, 85, 46, 73),
+  cut(39, 81, 49, 94, 45, 82),
+);
+const side = pattern(
+  cut(30, 26, 66, 55, 49, 53),
+  cut(27, 56, 45, 68, 44, 57),
+  cut(30, 68, 59, 87, 48, 70),
+  cut(42, 52, 57, 74, 49, 69),
+  cut(42, 56, 51, 71, 47, 59),
+  cut(42, 67, 51, 78, 47, 68),
+  cut(45, 73, 55, 87, 50, 74),
+  cut(46, 84, 59, 94, 49, 85),
+);
+
+const blades = Object.freeze({
+  apprentice_sword: Object.freeze(['#4d6282', '#c6e5ed', '#f5ffff', 24] as const),
+  iron_sword: Object.freeze(['#594760', '#d89956', '#fff1bc', 28] as const),
+  gale_dualblade: Object.freeze(['#196971', '#46c9ab', '#e2ffbf', 20] as const),
+} as const);
+
+function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
+  const [edge, core, light, len] = blades[id];
+  const box = (color: string, x: number, y: number, w: number, h: number) => {
+    c.fillStyle = color;
+    c.fillRect(x, y, w, h);
+  };
+  box('#1c192e', -2, -len, 5, len + 5);
+  box('#ba6d3b', 0, 0, 1, 5);
+  box(edge, -2, -len, 5, len - 4);
+  box(core, -1, -len - 1, 3, len - 4);
+  box(light, 0, -len - 2, 1, len - 4);
+  box('#412640', -6, -5, 13, 3);
+  box('#f7ba58', -5, -5, 11, 2);
+  box(light, -1, -6, 3, 3);
+  box(edge, 0, -5, 1, 1);
+  if (id === 'gale_dualblade') {
+    box(core, 3, -len, 2, 7);
+    box(light, 4, -len - 2, 1, 4);
+  }
+}
+
+function buildView(c: CanvasRenderingContext2D, source: CanvasImageSource, row: number, bind: Palette) {
+  let slot = Object.keys(blades).length;
+  function part(key: keyof Palette, reflect = false): HeroPart {
+    const [x, y, r, b, u, v] = bind[key];
+    const w = r - x,
+      h = b - y,
+      offset = slot++ * 48;
+    const sideView = bind === side;
+    const flip = reflect && !sideView;
+    const axis = bind.torso[4];
+    const left = flip ? 2 * axis - r : x;
+    c.save();
+    c.translate(offset, 0);
+    c.beginPath();
+    c.rect(0, 0, w, h);
+    c.clip();
+    if (sideView && reflect) c.filter = 'brightness(70%)';
+    // 原图仅一侧下肢完全可见。远侧复用同一靴形，关节独立驱动。
+    if (key === 'thigh' || key === 'upper' || key === 'torso') {
+      c.fillStyle = key === 'upper' ? '#17384a' : '#251f35';
+      c.fillRect(2, 2, w - 4, h - 3);
+    }
+    c.drawImage(source, left, 96 * row + y, w, h, 0, 0, w, h);
+    if (key === 'torso') {
+      // 去掉已独立绑定的袖口、围巾和被遮挡的手套。
+      c.clearRect(0, 7, 3, h - 7);
+      c.clearRect(w - 3, 7, 3, h - 7);
+      if (sideView) {
+        c.fillStyle = '#1d3748';
+        c.fillRect(0, 7, 8, h - 10);
+      }
+    }
+    if (key === 'coat') {
+      // 裙摆外片各自遮住腿根，脚靴不随衣摆二次绘制。
+      c.clearRect(axis - left - 6, 9, 13, h - 9);
+      c.clearRect(0, 0, 10, 5);
+      c.clearRect(w - 9, 0, 9, 5);
+    }
+    if (key === 'scarf') {
+      c.clearRect(bind === front ? 0 : w - 3, 0, 3, h);
+    }
+    c.restore();
+    return Object.freeze({
+      x: offset,
+      y: row * 48,
+      width: w,
+      height: h,
+      pivotX: flip ? r - u : u - x,
+      pivotY: v - y,
+      u: flip ? 2 * axis - u : u,
+      v,
+    });
+  }
+  function limb(opposite: boolean) {
+    return Object.freeze({
+      upper: part('upper', opposite),
+      glove: part('glove', opposite),
+      thigh: part('thigh', opposite),
+      boot: part('boot', opposite),
+    });
+  }
+  return Object.freeze({
+    head: part('head'),
+    torso: part('torso'),
+    scarf: part('scarf'),
+    coat: part('coat'),
+    near: limb(bind !== side),
+    far: limb(bind === side),
+  });
+}
+
+function buildWeapons(c: CanvasRenderingContext2D, row: number) {
+  let slot = 0;
+  return Object.freeze(
+    Object.fromEntries(
+      (Object.keys(blades) as WeaponId[]).map((id) => {
+        const x = slot++ * 48;
+        c.save();
+        c.translate(x + 7, 32);
+        weapon(c, id);
+        c.restore();
+        return [
+          id,
+          Object.freeze({
+            x, y: row * 48, width: 15, height: 39, pivotX: 7, pivotY: 32, u: 0, v: 0,
+            tipLength: blades[id][3] + 2,
+          }),
+        ];
+      }),
+    ) as Record<WeaponId, HeroPart>,
+  );
+}
+
+export type HeroSkin = NonNullable<ReturnType<typeof bindHero>>;
+export type HumanoidSkin = HeroSkin;
+export type HumanoidPart = HeroPart;
+
+export function bindHero(source: HTMLImageElement | HTMLCanvasElement) {
+  if (source.width !== 384 || source.height !== 384) return;
+  return bindSheet((c, row, view) => buildView(c, source, row, { front, back, side }[view]));
+}
+
+export function bindResidentSkin(source: HTMLImageElement, cell: number): HeroSkin | undefined {
+  const width = source.naturalWidth ?? source.width;
+  const height = source.naturalHeight ?? source.height;
+  if (width !== 720 || height !== 144) return;
+  const parts = residentParts(cell);
+  if (!parts) return;
+  return bindSheet((_, _row, view) => parts[view], source);
+}
+
+function bindSheet(
+  body: (c: CanvasRenderingContext2D, row: number, view: HeroView) => ReturnType<typeof buildView>,
+  image?: HTMLImageElement,
+) {
+  const sheet = document.createElement('canvas');
+  sheet.width = 48 * 15;
+  sheet.height = 48 * 3 + 12;
+  const c = sheet.getContext('2d');
+  if (!c || typeof c.clip !== 'function') return;
+  c.imageSmoothingEnabled = false;
+  if (image) c.drawImage(image, 0, 0);
+  c.fillStyle = '#100b2699';
+  c.beginPath();
+  c.ellipse(21, 150, 21, 6, 0, 0, Math.PI * 2);
+  c.fill();
+  const shadow = Object.freeze({ x: 0, y: 144, width: 42, height: 12 });
+  function view(row: number, name: HeroView) {
+    c!.save();
+    c!.translate(0, row * 48);
+    const weapons = buildWeapons(c!, row);
+    const binding = Object.freeze({ ...body(c!, row, name), weapons });
+    c!.restore();
+    return binding;
+  }
+  return Object.freeze({ sheet, shadow, front: view(0, 'front'), back: view(1, 'back'), side: view(2, 'side') });
+}

@@ -1,3 +1,4 @@
+import { checkActorWrites } from './actor-writes.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { inspect } from './inspect.mjs';
@@ -7,6 +8,7 @@ const list = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z']
 const files = [...new Set(list.split('\0'))].filter(f => f && existsSync(f) && statSync(f).isFile());
 const read = path => readFileSync(path, 'utf8');
 const issues = inspect(process.cwd(), files);
+issues.push(...checkActorWrites(process.cwd()));
 const active = new Set(), visited = new Set();
 function validate(name) {
   if (active.has(name)) return issues.push('POLICY cycle at '+name);

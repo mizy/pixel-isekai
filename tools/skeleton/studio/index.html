@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>骨骼工坊 · Pixel Isekai</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./studio.css" />
+  <header>
+    <svg viewBox="0 0 34 36" width="32" height="36" fill="none" stroke="currentColor" stroke-width="2.6">
+      <path d="M6 27 12 8 27 16 6 27Z" />
+      <g fill="#181b23">
+        <circle cx="6" cy="27" r="4" />
+        <circle cx="12" cy="8" r="4" />
+        <circle cx="27" cy="16" r="4" />
+      </g>
+    </svg>
+    <strong>骨骼工坊<small>RIG STUDIO</small></strong>
+    <i></i><input id="name" aria-label="角色名称" /><small id="status">正在准备</small><b></b>
+    <button id="undo" title="撤销 ⌘ Z">↶</button><button id="redo" title="重做">↷</button><i></i>
+    <button id="new">新建角色</button><button id="open">打开项目</button><button id="save">保存 JSON</button
+    ><button id="export">↓ 当前动作</button><button class="main" id="pack">↓ 角色包</button>
+  </header>
+  <aside>
+    <h3>角色骨架 <small id="count"></small><b></b><button id="addBone" title="添加子骨骼">＋</button></h3>
+    <section>
+      <select id="cell" aria-label="基础骨架"></select
+      ><select id="weapon" aria-label="武器"></select>
+    </section>
+    <nav></nav>
+    <section><button id="demo">✧ 载入萤灯信使示例</button></section>
+  </aside>
+  <main>
+    <canvas id="stage"></canvas>
+    <div class="tools">
+      <button id="move" class="on" title="平移">✥ 移动</button><button id="rotate">⟳ 旋转</button><i></i>
+      <button id="bones" class="on">骨架</button><button id="ghost">洋葱皮</button>
+    </div>
+    <div class="views">
+      <button data-dir="down">正</button><button data-dir="right">右</button><button data-dir="up">背</button
+      ><button data-dir="left">左</button>
+    </div>
+    <div class="bottom">
+      <small id="info"></small><b></b><button id="less">−</button><button id="zoom">100%</button
+      ><button id="more">＋</button>
+    </div>
+  </main>
+  <aside class="right">
+    <h3>骨骼属性<b></b><button id="dropBone">移除</button></h3>
+    <article>
+      <div id="boneName"></div>
+      <small id="boneId"></small>
+      <section class="tabs">
+        <button id="common">三向共用</button
+        ><button id="local" title="当前视角的坐标、角度和轴心都是共用值之上的增量。左右共用侧面轨道。">
+          侧面微调
+        </button>
+      </section>
+      <section class="tabs">
+        <button id="key" class="on">关键帧</button><button id="rest">绑定姿势</button>
+      </section>
+      <section id="values"></section>
+      <button class="fill" id="insert">◇ 添加关键帧</button>
+    </article>
+    <article>
+      <h4>部件贴图 <small id="asset"></small></h4>
+      <section><button id="bind">替换图片</button><button id="clear">解绑</button></section>
+      <section id="pivots"></section>
+      <section>
+        <label for="order">绘制顺序</label
+        ><select id="order">
+          <option value="auto">自动遮挡</option>
+          <option value="back">置于底层</option>
+          <option value="front">置于顶层</option>
+        </select>
+      </section>
+    </article>
+    <article>
+      <h4>AI 美术 <small>三视图 · 12 分件</small></h4>
+      <section><button id="kit">下载模板</button><button id="parts">导入分件</button></section>
+      <button id="ops" class="fill">执行 JSON 指令</button>
+    </article>
+  </aside>
+  <footer>
+    <div class="bar">
+      <select id="clip" aria-label="当前动作"></select
+      ><button id="addClip">＋ 新动作</button><i></i> <button id="prev" title="上一帧">◀</button
+      ><button id="play" class="main" title="空格播放">▶</button><button id="next" title="下一帧">▶</button>
+      <button id="loop">循环</button><output></output><b></b> <button id="game">游戏试播</button
+      ><button id="physics">布娃娃</button><i></i>
+      <label>总帧 <input id="frames" type="number" min="2" max="64" /></label
+      ><label>FPS <input id="fps" type="number" min="1" max="60" /></label>
+    </div>
+    <div id="track"></div>
+  </footer>
+  <dialog>
+    <form method="dialog">
+      <h3 id="title"></h3>
+      <div id="prompt">
+        <label>名称<input id="label" required /></label
+        ><label>标识<input id="code" required pattern="[a-zA-Z0-9_\-]+" /></label>
+        <label id="preset">基础动作<select id="base"></select></label>
+      </div>
+      <div id="previewControls" hidden>
+        <select id="motionSource" aria-label="游戏试播方式">
+          <option value="rig">实时骨骼</option>
+          <option value="atlas">烘焙图集</option>
+        </select>
+        <small id="backend">加载中</small><b></b> <button type="button" value="down">正</button
+        ><button type="button" value="right">右</button> <button type="button" value="up">背</button
+        ><button type="button" value="left">左</button>
+      </div>
+      <canvas id="preview" width="128" height="128"></canvas>
+      <div id="motionTime" hidden>
+        <button type="button" id="pauseMotion">暂停</button>
+        <input id="seekMotion" type="range" min="0" step="1" aria-label="定位游戏试播帧" />
+        <output id="motionFrame"></output>
+      </div>
+      <section>
+        <button type="button" id="close">关闭</button><button class="main" id="ok">创建</button>
+      </section>
+    </form>
+  </dialog>
+  <dialog id="actorPack">
+    <form>
+      <h3>导出游戏角色包</h3>
+      <label>角色标识<input name="actorId" required autocomplete="off" /></label>
+      <label>游戏格号<input name="cell" type="number" min="0" required /></label>
+      <p>每个角色使用独立格号。原有角色占用 0–15。</p>
+      <output id="packStatus"></output>
+      <section>
+        <button type="button" id="packCancel">取消</button>
+        <button value="settings">保存设置</button>
+        <button class="main" value="export">导出全部</button>
+      </section>
+    </form>
+  </dialog>
+  <div id="toast" hidden></div>
+  <script type="module" src="./editor.mjs"></script>
+</html>

@@ -9,16 +9,20 @@ export function createSceneQueries(
     PlayState,
     | 'world'
     | 'saveImport'
+    | 'respawnCanvas'
     | 'conversation'
     | 'combatEvents'
     | 'clearMonsterFrames'
     | 'entities'
     | 'disposePlayer'
+    | 'suppressImpacts'
     | 'particles'
     | 'arcFx'
     | 'floaters'
     | 'lockTarget'
     | 'pendingSkill'
+    | 'jBuffered'
+    | 'motion'
     | 'jump'
     | 'dash'
     | 'activeSceneId'
@@ -30,6 +34,7 @@ export function createSceneQueries(
     | 'viewH'
     | 'player'
     | 'npcs'
+    | 'residents'
     | 'activeMonsters'
     | 'monsterId'
     | 'projectiles'
@@ -69,6 +74,7 @@ export function createSceneQueries(
       monsterId: (m) => session.monsterId(m),
       projectiles: session.projectiles,
       projectileId: (p) => session.projectileId(p),
+      battleParticles: session.suppressImpacts ? undefined : session.particles?.snapshot?.(),
     });
   }
 
@@ -104,10 +110,12 @@ export function createSceneQueries(
   function dispose(): void {
     session.world.navigation?.dispose();
     session.saveImport.dispose();
+    session.respawnCanvas?.dispose();
     session.conversation.close();
     session.combatEvents.destroy();
     session.clearMonsterFrames();
     session.particles.dispose();
+    session.residents.dispose();
     session.disposePlayer();
     session.entities.dispose();
   }
@@ -118,11 +126,15 @@ export function createSceneQueries(
   return {
     resetScene() {
       session.combatEvents.enterScene();
+      session.residents.clearMotions();
       session.particles.clear();
       session.floaters.length = 0;
       session.arcFx.length = 0;
       session.lockTarget = null;
       session.pendingSkill = null;
+      session.jBuffered = false;
+      session.motion.interrupt();
+      session.motion.cast(0);
       session.jump = null;
       session.dash = null;
     },

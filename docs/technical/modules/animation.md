@@ -37,7 +37,7 @@ if (rig) {
 - `feet` 和返回坐标处于同一坐标系。WebGPU 交付世界坐标，Canvas 可直接传入已减相机的脚底坐标。法阵跟随根节点，身体只应用一次原有起伏和旋转。挂点先减去 96×96 帧内枢轴 (48, 94)，再镜像、缩放、旋转和平移。缺失或越界时取胸前预设，返回 `fallback: true`。星辉护盾使用该位置。
 - `createCastFrames()` 由绘制会话持有，通过可选的 `FramePose.castFrame` 查询法阵透明层。两端将法阵相位按 1/64 取样，角色动作仍连续采样。仅 WebGPU 请求离屏图，每个会话最多 63 张 96×48 图，不保留角色或场景。施法结束即停止提交，释放会话后缓存可回收。缺少画布时跳过该层。
 - 缺技能帧时优先同装束同向站姿、同装束正面，再尝试基础装束。无可用底图时 `sampleActorRig` 返回 null，场景让 Canvas 用原程序角色兜底。`sampleSkeleton(pose)` 在原半逻辑像素坐标下求骨盆、躯干、头、远近手、腿、剑和施法点。程序角色按远手、身体、近手绘制，头部相对躯干整像素移动。完整图集保留自带武器和头部，不叠加程序身体或第二把剑。
-- `resolveReplacement(definition, patch, available)` 仅校验独立分层源稿。调用方用包含装束、视角、动作和帧号的唯一 frameId 配对。只接受完全落在指定手臂、腿或衣摆矩形遮罩内且避开头部保护区的整像素区域。素材缺失、错帧或越界返回 null，保留原像素。当前英雄图集没有配套局部素材和逐帧手部标注，运行时不猜测切片。
+- `resolveReplacement(definition, patch, available)` 仅校验独立分层源稿。调用方用包含装束、视角、动作和帧号的唯一 frameId 配对。只接受完全落在指定手臂、腿或衣摆矩形遮罩内且避开头部保护区的整像素区域。素材缺失、错帧或越界返回 null，保留原像素。局部补图只用于离线生产，当前主角运行时使用明确标注的部件选区。
 
 定向验证用 `node --test tests/integration/rig.test.mjs`，覆盖动作边界、程序剑、镜像、换装、法阵层、场景往返及局部替换拒绝条件。
 
@@ -48,3 +48,35 @@ if (rig) {
 ACTION_SAMPLING 提供步态列、挥剑分段、施法时长和法阵量化步数。transitions 保持冲刺、跳跃、挥剑、施法、行走或待机的优先顺序。MONSTER_FRAMES 由程序帧选择与反向烘焙共用，缓存仍按实例管理。方向和边界见 `tests/integration/presentation-data.test.mjs`。
 
 离线工具 [actor-bake.mjs](../../../scripts/ai-art/actor-bake.mjs) 通过 animation 入口读取骨骼和局部替换契约，导出保护区外的可编辑遮罩、合成结果和逐帧挂点。[调用示例](../../art/ai-pipeline.md#三视图局部重绘与图集烘焙)包含素材输入与复验方式。三视图测试使用合成像素，未替换现有美术。
+
+### 逐帧挂点与角色换装
+
+`sampleActorAttachment(sheets, cell, pose, feet, scale, 'cast')` 与人物绘制共享动作选择。挂点名称还支持 `nearHand` 和 `farHand`。角色 ID 和动作选出图集，左向复用右向帧。走路、挥剑、跳跃和施法相位由动作系统传入，按各帧时长分配。循环待机按表现时间取模。
+
+逐帧挂点随图集一起采样。旧图集无标注时回退到胸前。整张图集不可用时，程序骨骼按与绘制相同的半像素比例投影。火球释放粒子读取施法挂点，弹道起点、命中与伤害仍由战斗决定。护盾继续以胸前为中心。场景退出后不保留上一帧角色引用。
+
+### 晨曦施法挂点与动作验收
+
+实时皮肤通过肩、肘、手的父子变换得到掌心。整体图集回退使用技能表第三行的四组掌心坐标。动画模块仅在实际命中该施法行时采用标注。调用方使用 `rig.attachment('cast')` 取得两掌中点，镜像、起伏和旋转与角色一致。独立动作片段使用自己的标注，缺图退回站姿时保持胸前默认值。动作结束后不保留上一帧挂点。见 [Web 动作验收](../../art/web-animation-review.md)。
+
+### 主角实时关节链
+
+`sampleActorRig(actors, cell, pose, feet, scale)` 返回本次采样结果。绘制层用 `rig.live` 判定是否存在部件，调用 `visitSkin(rig.live, paint)` 按顺序取得部件、绘制阶段、横向偏移和透明度。需要挂点的调用方统一使用 `rig.attachment('nearHand')`，无需区分图集和实时求解。未命中已登记动作时，两套主角装束取独立皮肤，缺失时回退整体图集。居民烘焙步态不再附加原步态的第二次旋转和起伏。
+
+`FramePose.weapon` 是装备 ID，`sprint` 是本次移动的表现输入。躯干和四肢按当前相位求解，不持有游戏对象。新动作只要提供同一时间与空间约定即可替换采样器。解除装备或取消施法后下一次采样立即移除相应层。见[骨骼正反例](../../../tests/integration/live-hero.test.mjs)。
+
+### 人形角色的动作迁移
+
+`sampleActorRig(actors, cell, pose, feet, scale)` 是场景入口，`articulateHumanoid(skin, pose, origin, size)` 是美术工具可复用的纯求解器。后者不需要 Game、相机、输入或 GPU 设备。结果包含可绘制部件、关节、双手、足底、剑尖与短暂刀光。离线导出使用 `drawSkin` 绘制筛选过的部件，游戏使用同一组世界变换。没有武器时不提供 tip。
+
+调用方只传动作进度。三段挥击统一以 strike 为相对命中时间，stage 分别取 0、1、2。防御预览用 `defense: {kind: 'guard', progress: 1}` 或 `defense: {kind: 'dodge', progress: 0.5}`。下一帧删除 defense 即恢复原动作，无需维护额外计时器。接口只产生姿势，不写入战斗状态。见[迁移和引导图示例](../../art/character-rigs.md#三段挥击与新角色迁移)和[四方向动作反例](../../../tests/integration/combat-motion.test.mjs)。
+
+### 自定义动作与实时骨骼
+
+FramePose 可传 `customClip: { id: 'beacon', seconds: 0.6 }`。调用者拥有局部播放时钟，同名烘焙动作优先，缺少烘焙时按实时骨骼曲线求解。移除字段、时间非有限或找不到对应片段时恢复已有采样流程。仅影响表现。见[骨骼工坊](../../art/rig-studio.md)。
+
+具备居民登记标记的角色优先响应显式命名片段。未指定片段或片段缺失时，移动按 stride 取行走或奔跑。优先使用已登记的步态图集，其次求解对应实时动作，最后回退待机。工坊将三向整段动作放进固定图格，采样用 framing 恢复原尺寸和脚底位置。Canvas 与 WebGPU 通过 sampleActorRig 获取同一姿势与挂点。见[多角色实测](../../../tests/e2e/studio-actors.mjs)。
+
+`solveRigMotion(skin, project, clip, frame, dir)` 是编辑器和游戏共用的姿势计算。输入只读，输出当前姿势、按遮挡关系排列的部件名和挂点。内部先解基础人形，然后逐层合成父节点偏移、局部关键帧与视角修正。左向只镜像一次。游戏把局部结果投影到脚底坐标，使用同一倍率提交分件和挂点。两种包均使用 96 像素游戏格作为单位，86 像素是创作时人形参照宽度。
+
+新增手势的调用方保留同一 `sampleActorRig` 查询。传入命名动作时使用秒数乘 FPS 计算分数帧，循环接缝插值，非循环停在尾帧。普通动作仍可由步幅、挥击相位和格挡进度驱动。没有居民标记的手势包不会覆盖原皮肤的常规动作。见[动作回归](../../../tests/integration/rig-playback.test.mjs)。

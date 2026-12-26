@@ -28,6 +28,7 @@ export function createEntities(arena: CpuArena) {
     projectile,
     peaks: () => Object.freeze({ monsters: monsterPeak, projectiles: projectilePeak }),
     damageMonster: monsters.damage,
+    monsterActions: monsters.actions,
     advanceMonsterLife: monsters.advanceLife,
     retireMonster: monsters.retire,
     advanceMonsterTimers: monsters.advanceTimers,

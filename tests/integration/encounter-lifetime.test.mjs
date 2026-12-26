@@ -25,10 +25,10 @@ for (const name of [
 const noop = () => {};
 const pose = p => [p.x, p.y, p.dir];
 
-function encounter(t) {
+function encounter(t, npcSpawns = [], beforeEntry = noop) {
   t.mock.getter(navigator, 'hardwareConcurrency', () => 2);
   const world = {
-    playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+    playerSpawn: { x: 80, y: 100 }, npcSpawns, monsterSpawns: [], objectInteractables: [],
     tileKindAt: () => 'grass', circleBlocked: () => false,
   };
   const g = initialState(createInventory(), {}, {}, world, {}, createCpuArena(1024 * 1024), () => g);
@@ -49,6 +49,7 @@ function encounter(t) {
   const ctx = new Proxy({}, { get: () => noop });
   try {
     globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+    beforeEntry(g);
     g.enterDungeon();
   } finally {
     if (previous === undefined) delete globalThis.document;
@@ -218,4 +219,44 @@ test('autosave or pagehide during the victory dialogue sees a complete surface s
   g.closeDialogue(true);
   assert.deepEqual(writes[1].data.items, saved.items);
   assert.deepEqual(writes[1].data.quest, saved.quest);
+});
+
+test('leaving a dungeon cancels queued attacks, swing and cast but retains cooldowns', t => {
+  const { g } = encounter(t);
+  g.jBuffered = true;
+  g.motion.startSwing(1, 0.5, 0.25, 0.4);
+  g.motion.cast(0.34);
+  g.cooldowns.start('fire', 2);
+  g.pendingSkill = { id: 'fire', t: 0.2 };
+  assert.ok(g.player.attackT > 0 && g.player.castT > 0);
+  g.exitDungeon();
+  assert.deepEqual([g.inDungeon, g.jBuffered, g.pendingSkill, g.player.attackT, g.player.castT],
+    [false, false, null, 0, 0]);
+  assert.equal(g.cooldowns.remaining('fire'), 2);
+});
+
+test('dungeon entry and return invalidate gestures while preserving the resident and AI state', t => {
+  const spawn = {
+    id: 'mira', name: '米拉', sprite: 'mira', portrait: 8, tx: 12, tz: 14,
+    wander: true, speed: 10, range: 20,
+  };
+  let npc, before, cancel;
+  const { g } = encounter(t, [spawn], game => {
+    [npc] = game.npcs;
+    before = { ...npc };
+    cancel = game.residents.playMotion(npc, 'beacon', 2);
+    assert.equal(npc.customClip.id, 'beacon');
+  });
+  assert.equal(g.inDungeon, true);
+  assert.equal(npc.customClip, undefined);
+  assert.equal(cancel(), false);
+  const during = g.residents.playMotion(npc, 'wave');
+  g.exitDungeon();
+  assert.equal(g.inDungeon, false);
+  assert.equal(g.npcs[0], npc);
+  assert.deepEqual({ ...npc }, before);
+  assert.equal(during(), false);
+  const fresh = g.residents.playMotion(npc, 'beacon');
+  assert.equal(cancel(), false);
+  assert.equal(fresh(), true);
 });

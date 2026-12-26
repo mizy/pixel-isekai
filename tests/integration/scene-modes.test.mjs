@@ -155,13 +155,13 @@ test('地牢叠加层保留灯光和预警，跳过底图和角色，死亡后�
     staticCanvas: forbidden, overlay: true,
   });
   scenes.drawDungeonLevel(ctx, level, forbidden);
-  assert.deepEqual(calls, [['light', 40, 20], ['light', 20, 40], ['slam', 15, 40, 50]]);
+  assert.deepEqual(calls, [['light', 20, 40], ['light', 40, 20], ['light', 20, 40], ['slam', 15, 40, 50]]);
   assert.equal(ctx.globalCompositeOperation, 'source-over');
   calls.length = 0;
   scenes.drawDungeonLevel(ctx, {
     ...level, staticCanvas: () => 'floor', overlay: false, boss: { ...boss, dead: true },
   }, () => calls.push('hero'));
-  assert.deepEqual(calls, [['floor', -5, -10], ['light', 40, 20], ['light', 20, 40], 'hero']);
+  assert.deepEqual(calls, [['floor', -5, -10], ['light', 20, 40], ['light', 40, 20], ['light', 20, 40], 'hero']);
 });
 
 test('地牢 HUD 区分键盘和触摸，暂停不查出口，隐藏未激活或死亡的 Boss', () => {

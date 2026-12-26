@@ -24,6 +24,8 @@ interface Frame {
   readonly lights?: ProjectedLights;
   readonly scene: SceneInput;
   readonly particles: Particles | null;
+  submittedBattle: boolean;
+  readonly drawBattle?: (scene: SceneInput) => boolean;
 }
 
 interface Night {
@@ -53,11 +55,17 @@ export function createWorldPasses(
   );
 
   const sparks: RenderPass<Frame, RenderTexture> = {
-    name: 'sparks', reads: ['composite'], writes: 'worldScreen',
+    name: 'sparks', reads: ['composite'], writes: 'sparkScreen',
     draw: ({ particles, scene }) => particles?.render(scene),
   };
+  const battle: RenderPass<Frame, RenderTexture> = {
+    name: 'battle particles', reads: ['sparkScreen'], writes: 'worldScreen',
+    draw(frame) {
+      frame.submittedBattle = frame.drawBattle?.(frame.scene) ?? false;
+    },
+  };
   const direct = compileGraph<Frame, RenderTexture>([
-    sparks,
+    sparks, battle,
     {
       name: 'world + overlay', reads: [], writes: 'composite',
       draw({ scene }) {
@@ -84,7 +92,7 @@ export function createWorldPasses(
       draw(_, texture) { effects().bloom[operation].draw(texture(input), texture(writes)); },
     });
     return compileGraph<Frame, RenderTexture>([
-      sparks,
+      sparks, battle,
       {
         name: 'light map', reads: [], writes: 'field', temporary: target(2),
         draw({ lights }, texture) { effects().map(lights!, texture('field')); },
@@ -143,14 +151,15 @@ export function createWorldPasses(
     drawFireflies = undefined;
   }
   return {
-    render(scene: VisibleFrame, particles: Particles | null, waves: boolean) {
-      if (disposed) return;
+    render(scene: VisibleFrame, particles: Particles | null, waves: boolean, drawBattle?: Frame['drawBattle']) {
+      if (disposed) return false;
       invalidate();
       const lights = scene.lighting && projectLights(scene, width, height);
       const lit = !!lights?.visible.length;
       const plan = lit ? (lights.bloom ? filtered.bloom : filtered.lit) : waves ? filtered.wave : direct;
-      plan.run({ scene, particles, lights }, pool);
-      if (!particles && !lit) return;
+      const request = { scene, particles, lights, drawBattle, submittedBattle: false };
+      plan.run(request, pool);
+      if (!particles && !lit) return request.submittedBattle;
       const current = generation;
       const time = scene.time;
       const draw = particles?.drawFireflies ?? (() => false);
@@ -163,6 +172,7 @@ export function createWorldPasses(
       drawFireflies = lit ? Object.assign(submit, {
         hasLighting: (at: number) => current === generation && at === time,
       }) : submit;
+      return request.submittedBattle;
     },
     get hasTarget() { return pool.size > 0; },
     get drawFireflies() { return drawFireflies; },

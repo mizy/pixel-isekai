@@ -1,7 +1,7 @@
 import { createAdvancement } from './advancement';
 import { createPlayerActions } from './playerActions';
 import { createPickupRewards } from './pickupRewards';
-import { webDevices } from '../../platform';
+import { webDevices, webSaveImport } from '../../platform';
 import type { SessionCommands } from './commands';
 import type { Input, PressIntent } from '../../input';
 import { type Assets } from '../../assets';
@@ -49,6 +49,7 @@ export function Game(
   quests?: PlayState['quests'],
   story?: PlayState['story'],
   preview = false,
+  suppressImpacts = false,
 ): Game {
   const session: PlayState = initialState(
     inventory,
@@ -62,7 +63,9 @@ export function Game(
     story,
     webDevices(),
     preview,
+    webSaveImport(),
   ) as PlayState;
+  session.suppressImpacts = preview && suppressImpacts;
   session.world.navigation.start();
   const commands = {
     ...createSceneQueries(session),

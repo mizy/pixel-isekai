@@ -31,8 +31,22 @@ export function drawDungeonLevel(
   view: DungeonLevelView,
   drawHero: () => void,
 ): void {
-  const { camX, camY, viewW, viewH, portrait, time, overlay, height, staticCanvas, lamps,
-    player, boss, monsters, sprites } = view;
+  const {
+    camX,
+    camY,
+    viewW,
+    viewH,
+    portrait,
+    time,
+    overlay,
+    height,
+    staticCanvas,
+    lamps,
+    player,
+    boss,
+    monsters,
+    sprites,
+  } = view;
   if (portrait) {
     // 地牢仅有 320 格像素高，边界外延续暗色砖墙，保持战斗视距。
     ctx.fillStyle = '#101025';
@@ -45,7 +59,18 @@ export function drawDungeonLevel(
     }
   }
   if (!overlay) ctx.drawImage(staticCanvas(), -camX, -camY);
-  ctx.fillStyle = 'rgba(4,6,18,0.34)';
+  // GPU 场景已在底层画好角色，玩家附近为战斗保留明度。
+  const shade = ctx.createRadialGradient(
+    player.x - camX,
+    player.y - camY - 12,
+    16,
+    player.x - camX,
+    player.y - camY - 12,
+    110,
+  );
+  shade.addColorStop(0, 'rgba(4,6,18,0.05)');
+  shade.addColorStop(1, 'rgba(4,6,18,0.38)');
+  ctx.fillStyle = shade;
   ctx.fillRect(0, 0, viewW, viewH);
   ctx.globalCompositeOperation = 'lighter';
   for (const l of lamps) {
@@ -60,12 +85,23 @@ export function drawDungeonLevel(
     g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
     ctx.fillStyle = g;
     ctx.fillRect(lx - l.r, ly - l.r, l.r * 2, l.r * 2);
+    // 每盏灯的火星错开相位，不占用战斗粒子配额。
+    for (let i = 0; i < 3; i++) {
+      const t = (time * 0.65 + i / 3 + Math.abs(l.x + l.y) * 0.017) % 1;
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.78 * Math.sin(Math.PI * t)})`;
+      ctx.fillRect(
+        Math.round(lx + Math.sin(i * 2 + time * 2 + t * 4) * 5),
+        Math.round(ly - 4 - 19 * t),
+        1,
+        2,
+      );
+    }
   }
   {
     const px = Math.round(player.x - camX);
     const py = Math.round(player.y - camY - 12);
     const g = ctx.createRadialGradient(px, py, 1, px, py, 36);
-    g.addColorStop(0, 'rgba(120,225,255,0.2)');
+    g.addColorStop(0, 'rgba(120,225,255,0.045)');
     g.addColorStop(1, 'rgba(100,180,255,0)');
     ctx.fillStyle = g;
     ctx.fillRect(px - 36, py - 36, 72, 72);

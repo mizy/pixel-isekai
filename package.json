@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5183",
+    "studio": "vite --host 127.0.0.1 --port 5186 --strictPort",
+    "studio:ai": "node tools/skeleton/studio/cli.mjs",
+    "test:studio": "node tests/e2e/studio.mjs",
     "assets": "node scripts/generate-assets.mjs",
     "ai-art:generate": "node scripts/ai-art/generate.mjs",
     "ai-art:build": "node scripts/ai-art/build.mjs",
@@ -30,7 +33,9 @@
     "check:delivery": "node scripts/architecture/delivery.mjs",
     "test:architecture": "node scripts/architecture/verify.mjs",
     "test:offline": "node tests/e2e/offline.mjs",
+    "test:pages": "node tests/e2e/pages.mjs",
     "test:stability": "node tests/performance/stability.mjs",
+    "test:web-art": "node tests/e2e/web-art.mjs",
     "test:renderer": "node tests/e2e/renderer.mjs"
   },
   "devDependencies": {

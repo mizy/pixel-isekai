@@ -6,12 +6,30 @@ function mark(mask, { x, y, width, height }) {
     mask.data.fill(255, (row * mask.w + x) * 4, (row * mask.w + x + width) * 4);
 }
 
+// A sleeve may extend behind the head. Expose the same subregions that the
+// public replacement resolver accepts, without allowing an overlapping patch.
+function outsideHead(region, head) {
+  if (!region || !head) return [region];
+  const { x, y, width, height } = region;
+  const left = Math.max(x, head.x), top = Math.max(y, head.y);
+  const right = Math.min(x + width, head.x + head.width);
+  const bottom = Math.min(y + height, head.y + head.height);
+  if (left >= right || top >= bottom) return [region];
+  return [
+    { x, y, width, height: top - y },
+    { x, y: bottom, width, height: y + height - bottom },
+    { x, y: top, width: left - x, height: bottom - top },
+    { x: right, y: top, width: x + width - right, height: bottom - top },
+  ].filter(r => r.width > 0 && r.height > 0);
+}
+
 export function editableRegions(definition, cell, resolveReplacement) {
   const mask = makeBuf(cell, cell);
-  for (const [part, region] of Object.entries(definition.masks ?? {})) {
-    const patch = { frameId: definition.frameId, part, region, sourceId: 'mask' };
-    if (!resolveReplacement(definition, patch, () => true)) continue;
-    mark(mask, region);
+  for (const [part, bounds] of Object.entries(definition.masks ?? {})) {
+    for (const region of outsideHead(bounds, definition.protectedHead)) {
+      const patch = { frameId: definition.frameId, part, region, sourceId: 'mask' };
+      if (resolveReplacement(definition, patch, () => true)) mark(mask, region);
+    }
   }
   return mask;
 }

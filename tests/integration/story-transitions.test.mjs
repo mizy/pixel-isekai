@@ -77,7 +77,7 @@ test('new runs reset progress and commit skipped or watched at the same world ti
     assert.equal(session.prologueSeen, true);
     assert.equal(session.prologueMode, skipped ? 'skipped' : 'watched');
     assert.deepEqual([session.mode, session.day, session.hours], ['play', 1, 20]);
-    assert.deepEqual(effects.slice(2), ['music', 'toast', 'toast', 'toast', 'reset', 'save']);
+    assert.deepEqual(effects.slice(2), ['music', 'toast', 'reset', 'save']);
   }
 });
 

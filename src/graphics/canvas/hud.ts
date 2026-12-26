@@ -4,15 +4,18 @@ export function HudOverlay(container: HTMLElement) {
     container,
     canvas: null as HTMLCanvasElement | null,
     ctx: null as CanvasRenderingContext2D | null,
-    draw(target: HTMLCanvasElement, paint: (ctx: CanvasRenderingContext2D) => void): void {
+    draw(target: HTMLCanvasElement, paint: (ctx: CanvasRenderingContext2D) => void): 'painted' | 'hidden' | 'unavailable' {
       if (!target.isConnected) {
         this.destroy();
-        return;
+        return 'hidden';
       }
       const parent = target.parentElement ?? this.container;
       const canvas = this.ensureCanvas(parent, target);
       const ctx = this.ctx;
-      if (!ctx) return;
+      if (!ctx || ctx.isContextLost?.()) {
+        this.destroy();
+        return 'unavailable';
+      }
       const rect = target.getBoundingClientRect();
       // Mirror the preview canvas backing (already DPR-scaled and capped) so HUD
       // pixels line up 1:1 with the world while CSS keeps the same viewport box.
@@ -20,7 +23,7 @@ export function HudOverlay(container: HTMLElement) {
       const height = target.height;
       if (rect.width <= 0 || rect.height <= 0 || width <= 0 || height <= 0) {
         canvas.style.display = 'none';
-        return;
+        return 'hidden';
       }
       canvas.style.display = 'block';
       canvas.style.left = `${rect.left}px`;
@@ -35,6 +38,7 @@ export function HudOverlay(container: HTMLElement) {
       ctx.clearRect(0, 0, width, height);
       ctx.imageSmoothingEnabled = false;
       paint(ctx);
+      return 'painted';
     },
     destroy(): void {
       this.canvas?.remove();

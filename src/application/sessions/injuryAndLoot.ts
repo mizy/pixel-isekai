@@ -43,19 +43,17 @@ export function createInjuryAndLoot(
   const { addInk, dropRewards } = createMonsterDrops(session);
 
   function damageMonster(
-    m: PlayState['monsters'][number],
+    m: Readonly<Monster>,
     dmg: number,
     source: 'sword' | 'fire' | 'skill',
     opts: ImpactOptions = {},
   ): number | null {
     if (m.dead) return null;
-    const receipt = session.entities.damageMonster(m, dmg);
+    const receipt = session.entities.damageMonster(m, dmg, 'impact');
     if (!receipt) return null;
     const impact = monsterImpact(m, session.player, source, opts, receipt.lethal);
     const { crit, color, scale, displacement } = impact;
-    m.hurtT = impact.hurtT;
-    m.flashT = impact.flashT;
-    m.lastCrit = crit;
+    if (!receipt.receiveHit(impact)) return null;
     session.audio.play(impact.sound);
     session.addFloater(
       m.x + (session.rng.effects() - 0.5) * 8,
@@ -67,14 +65,14 @@ export function createInjuryAndLoot(
     session.spawnSlashArc(m.x, m.y - impact.arcOffset, 0, impact.radius, 0, impact.arcColor, color, 0.22, 'hit');
     session.burst(m.x, m.y - 10, impact.burstColor, impact.particles);
     if (crit) session.burst(m.x, m.y - 14, '#fff3b0', 6);
-    if (displacement) session.activeCollision().moveWithCollision(m, displacement.dx, displacement.dy, 4.5);
-    if (impact.stunT !== null) m.stunT = impact.stunT;
+    const collision = displacement ? session.activeCollision() : null;
+    if (!receipt.finishHit(displacement, impact.stunT, collision)) return null;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     if (impact.defeat === 'monster') session.killMonster(m);
     return dmg;
   }
 
-  function killMonster(m: PlayState['monsters'][number]): void {
+  function killMonster(m: Readonly<Monster>): void {
     const permanent =
       session.inDungeon ||
       Boolean(m.strongholdId && session.strongholds[m.strongholdId as StrongholdId]?.captured);

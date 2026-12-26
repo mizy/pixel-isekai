@@ -26,7 +26,11 @@ export interface StrongholdSave {
   supplyReadyAbs: number;
 }
 
+/** Immutable presentation time, independent of AI, collisions and save data. */
+export type MotionTime = Readonly<{ id: string; seconds: number }>;
+
 export interface AnimState {
+  readonly customClip?: MotionTime;
   x: number;
   y: number;
   dir: Dir;

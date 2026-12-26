@@ -13,19 +13,25 @@ import type { PlayState } from './state';
 
 // The overlay callback receives only a 2D context. Scope the optional draw
 // command to this synchronous paint, including nested paints and exceptions.
+const battleDrawn = Symbol('battleDrawn');
 const nightDraw = Symbol('nightDraw');
-type NightContext = CanvasRenderingContext2D & { [nightDraw]?: OverlayDraw };
+type NightContext = CanvasRenderingContext2D & { [nightDraw]?: OverlayDraw; [battleDrawn]?: boolean };
 
 export function paintGpuOverlay(
   ctx: NightContext,
   paint: (ctx: CanvasRenderingContext2D) => void,
   draw: OverlayDraw,
+  battleParticlesDrawn = false,
 ) {
   const previous = ctx[nightDraw];
+  const previousBattle = ctx[battleDrawn];
+  ctx[battleDrawn] = battleParticlesDrawn;
   ctx[nightDraw] = draw;
   try {
     paint(ctx);
   } finally {
+    if (previousBattle === undefined) delete ctx[battleDrawn];
+    else ctx[battleDrawn] = previousBattle;
     if (previous) ctx[nightDraw] = previous;
     else delete ctx[nightDraw];
   }
@@ -61,6 +67,7 @@ export function createBattlePainting(
     PlayState,
     | 'projectiles'
     | 'time'
+    | 'suppressImpacts'
     | 'particles'
     | 'floaters'
     | 'nightFactor'
@@ -85,7 +92,11 @@ export function createBattlePainting(
     paintProjectiles(ctx, session.projectiles, session.time, camX, camY, overlay, lit);
   }
 
-  function renderParticles(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+  function renderParticles(ctx: NightContext, camX: number, camY: number): void {
+    if (session.suppressImpacts || ctx[battleDrawn]) {
+      ctx.globalAlpha = 1;
+      return;
+    }
     session.particles.visit((x, y, size, color, opacity) => {
       ctx.globalAlpha = opacity;
       ctx.fillStyle = color;
@@ -95,6 +106,7 @@ export function createBattlePainting(
   }
 
   function renderFloaters(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
+    if (session.suppressImpacts) return;
     for (const f of session.floaters) {
       const a = Math.max(0, Math.min(1, f.life / 0.4));
       ctx.globalAlpha = a;

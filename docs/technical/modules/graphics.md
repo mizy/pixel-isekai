@@ -30,9 +30,17 @@ WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFact
 
 两种效果共用 `createParticleDraw`、实例 Arena、队列和销毁完成信号。火花用一个 vec4，萤火虫用两个 vec4，存储和顶点绑定使用同一切片。两次绘制分别在世界完成后、HUD 请求夜景时提交，均保留已有颜色。萤火虫使用加色混合，位于透明 HUD 下方。原 Canvas 路径在 HUD 内加色，夜幕和其他半透明层的最终合成需实机对照。可选管线初始化或同步提交失败时返回 false，调用方仍绘制 Canvas。见 `tests/integration/gpu-night.test.mjs`。
 
+## 通用战斗粒子
+
+主世界和地牢共用可选的 `SceneInput.battleParticles`。查询方负责冻结当帧副本，场景透传，绘制方同步调用 `visit((x, y, size, color, opacity) => …)`，不保存访问器或粒子池引用。爆发、拖尾和其他池内粒子仍由模拟端控制寿命、顺序和数量。
+
+`Battle particles` 在世界合成与命中火花之后加载同一颜色附件。每个实例用两个 vec4 表示矩形和 RGBA，先按 Canvas 规则取整逻辑左上角，再映射到裁剪空间。每个渲染器复用一个暂存数组和一块 GPU Arena，一次上传有效区间并调用一次 `draw(4, count)`，使用 source-over 混合。设备失效或销毁后，等队列完成再释放切片。
+
+`renderer.render(scene)` 每次先清除回执。仅本帧整批同步提交成功时，`renderer.battleParticlesDrawn` 才为真。调用方把该值作为 `paintGpuOverlay(ctx, paint, draw, battleParticlesDrawn)` 的第四个参数，仅该次绘制跳过 Canvas 粒子。缺省、空批次、超过 512 个实例、非三位或六位十六进制颜色、管线不可用和同步失败均保留 Canvas 路径。该回执不等待 GPU 异步执行完成。见 [战斗粒子测试](../../../tests/integration/battle-particles.test.mjs)。
+
 ## 世界通道与临时目标
 
-`WebGpuSceneRenderer.render(scene)` 更新相机、可见精灵和冲击波寿命后，调用实例私有的 `passes.render(scene, impacts, waves)`。无可见光源和有效冲击波时，世界和覆盖层按顺序直接绘入舞台，不申请临时目标。有光源或冲击波时，世界从舞台移出，单独绘入颜色纹理，再由原 Pixi 滤镜与覆盖层合成。两条路径都只画一次世界。火花保留合成颜色并产出 `worldScreen`。HUD 请求萤火虫时，后续图导入这一帧的 `worldScreen`，沿用粒子模块的单次提交与回退语义。两次粒子提交均使用原设备。
+`WebGpuSceneRenderer.render(scene)` 更新相机、可见精灵和冲击波寿命后，调用实例私有的 `passes.render(scene, impacts, waves, drawBattle)`。无可见光源和有效冲击波时，世界和覆盖层按顺序直接绘入舞台，不申请临时目标。有光源或冲击波时，世界从舞台移出，单独绘入颜色纹理，再由原 Pixi 滤镜与覆盖层合成。两条路径都只画一次世界。火花保留合成颜色并产出 `sparkScreen`，通用战斗粒子随后产出 `worldScreen`。HUD 请求萤火虫时，后续图导入这一帧的 `worldScreen`，沿用粒子模块的单次提交与回退语义。各粒子通道均使用原设备。
 
 `graph/compile.ts` 按每个逻辑资源唯一的写入者排序，从输出反查保留通道，拒绝缺失输入、重复写入和循环（包括被裁剪的分支）。屏幕版本表示附件加载顺序。需要采样的中间颜色声明 `temporary`，在最后一次读取完成后才能复用，异常退出也归还租用的目标。新增后处理可读取前一颜色、写入新名称，并将合成输入改为新颜色。关闭时直接连接上游，避免同一绘制读写同一纹理。
 
@@ -63,3 +71,11 @@ WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFact
 帧开始时预留本帧地面、深度物件和浮层全部可见源。只允许无子帧、同尺寸且不再可见的生成画布复用旧纹理槽，替换 resource 后发出 update。静态图片仅首次转为可上传源，不在帧内反复转码。图集子帧不参加槽位复用。详见 `tests/integration/texture-reuse.test.mjs`。
 
 火花着色器不受设备支持时，释放该组计算资源并保留 Pixi 主场景。宿主另行注入 timeAtTick，按命中事件的模拟步计算出生时刻。一个显示帧跨越多个模拟步时，每次命中独立计时。战斗订阅接口不暴露时钟控制权。
+
+`WorldSprite.additive` 为可选布尔值。受击亮层使用加色混合，其余提交恢复 normal。复用精灵时每次设置混合模式、朝向和旋转，不保留上一帧姿态。图集和部件共用纹理缓存，渲染器销毁时统一释放。
+
+### 呈现与退出
+
+渲染宿主申请一个场景设备并通过 Pixi 的 `gpu` 选项注入。计算与特效借用同一设备。宿主销毁时先退订、释放管线与图集，最后释放设备。外部设备可避免库和应用同时启动恢复。首帧必须通过验证才隐藏原画布。每次绘制的错误作用域同步关闭，异步结果由仍存活的宿主处理。首次提交错误记录为 `first-frame`，后续绘制错误记录为 `render`。换代后迟到的错误无法再次发出回退通知。
+
+`HudOverlay.draw(target, paint)` 返回 `painted`、`hidden` 或 `unavailable`。尺寸暂为零时隐藏，恢复尺寸后继续绘制。上下文缺失或丢失则释放浮层，调用方改用完整 Canvas。参见[真实浏览器失败注入](../../../tests/e2e/renderer-failures.mjs)。

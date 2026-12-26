@@ -97,6 +97,26 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
   function visit(draw: (x: number, y: number, size: number, color: string, opacity: number) => void) {
     for (let i = 0; i < count; i++) draw(x[i], y[i], size[i], colors[i], Math.min(1, life[i] / maxLife[i]));
   }
+  // A retained scene can outlive both the simulation tick and its arena.
+  function snapshot() {
+    if (!count) return undefined;
+    const packed = new Float32Array(count * 4);
+    const palette = colors.slice(0, count);
+    for (let i = 0; i < count; i++) {
+      packed[i * 4] = x[i];
+      packed[i * 4 + 1] = y[i];
+      packed[i * 4 + 2] = size[i];
+      packed[i * 4 + 3] = Math.min(1, life[i] / maxLife[i]);
+    }
+    return Object.freeze({
+      visit(draw: Parameters<typeof visit>[0]) {
+        for (let j = 0; j < palette.length; j++) {
+          const i = j * 4;
+          draw(packed[i], packed[i + 1], packed[i + 2], palette[j], packed[i + 3]);
+        }
+      },
+    });
+  }
   function clear() {
     retain(0);
     trails.clear();
@@ -106,5 +126,5 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     clear();
     disposed = true;
   }
-  return Object.freeze({ spawn, setDetail, sampleTrail, cancelTrail, advance, visit, retain, clear, dispose, size: () => count });
+  return Object.freeze({ spawn, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
 }

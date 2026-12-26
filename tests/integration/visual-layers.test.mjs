@@ -12,6 +12,19 @@ const { SceneSpriteLayer } = await loadPath('src/graphics/sprites/layer.ts');
 const { createActorPainting } = await loadPath('src/application/sessions/actorPainting.ts');
 const { createDungeonPainting } = await loadPath('src/application/sessions/dungeonPainting.ts');
 
+const {drawMonsterSprite}=await loadPath('src/assets/index.ts');
+
+function verifySinglePass(actual,monsters,session){
+  const expected=recorder();
+  for (const monster of monsters.slice(0,2)) {
+    drawMonsterSprite(expected.ctx,session.assets.sprites,monster,{camX:CAM_X,camY:CAM_Y,time:session.time});
+  }
+  for(const color of ['#22243d','#140f27']){
+    assert.ok(expected.colors.has(color),color);
+    assert.equal(actual.colors.get(color),expected.colors.get(color),color);
+  }
+}
+
 function layerHarness() {
   const stats = { from: 0, texturesDestroyed: 0, spritesDestroyed: 0 };
   class FakeRectangle {
@@ -351,7 +364,7 @@ test('actor overlay pass skips procedural monsters while the Canvas fallback dra
   assert.equal(overlayPass.calls.images.filter((s) => s === GOBLIN_SHEET).length, 0);
   assert.equal(overlayPass.colors.has('#22243d'), false); // eraser outline
   assert.equal(overlayPass.colors.has('#d9dcf0'), false); // eraser body
-  assert.equal(overlayPass.colors.has('#7a1c34'), false); // king cape
+  assert.equal(overlayPass.colors.has('#140f27'), false); // king cape
   assert.equal(overlayPass.colors.get('#4a1f26'), 1); // HP bar track retained
   assert.equal(overlayPass.colors.get('#ff6b6b'), 1); // HP bar fill retained
   assert.equal(heroDrawn, 0);
@@ -360,9 +373,7 @@ test('actor overlay pass skips procedural monsters while the Canvas fallback dra
   const canvasPass = recorder();
   painting.renderDepthEntities(canvasPass.ctx, CAM_X, CAM_Y, false);
   assert.equal(canvasPass.calls.images.filter((s) => s === GOBLIN_SHEET).length, 1);
-  assert.equal(canvasPass.colors.get('#22243d'), 1);
-  assert.equal(canvasPass.colors.get('#f6f8ff'), 1);
-  assert.equal(canvasPass.colors.get('#7a1c34'), 1);
+  verifySinglePass(canvasPass,monsters,session);
   assert.equal(canvasPass.colors.get('#4a1f26'), 1);
   assert.equal(canvasPass.colors.get('#ff6b6b'), 1);
   assert.equal(heroDrawn, 1);
@@ -406,6 +417,7 @@ test('dungeon overlay pass skips procedural monsters while the Canvas fallback d
       comboNext: 0,
     },
     assets: {
+      portraitsHd: {},
       panel: { img: 'panel' },
       icons: { img: 'icons' },
       sprites: { slime: SLIME_SHEET, goblin: GOBLIN_SHEET },
@@ -413,6 +425,7 @@ test('dungeon overlay pass skips procedural monsters while the Canvas fallback d
     drawHeroSprite: () => {
       heroDrawn++;
     },
+    heroPortrait: () => 0,
     renderSlash: () => {},
     renderLockOn: () => {},
     renderPickups: () => {},
@@ -447,7 +460,7 @@ test('dungeon overlay pass skips procedural monsters while the Canvas fallback d
   assert.equal(overlayPass.calls.images.filter((s) => s === GOBLIN_SHEET).length, 0);
   assert.equal(overlayPass.colors.has('#22243d'), false);
   assert.equal(overlayPass.colors.has('#d9dcf0'), false);
-  assert.equal(overlayPass.colors.has('#7a1c34'), false);
+  assert.equal(overlayPass.colors.has('#140f27'), false);
   assert.equal(overlayPass.colors.get('#4a1f26'), 1);
   assert.equal(overlayPass.colors.get('#ff6b6b'), 1);
   assert.equal(heroDrawn, 0);
@@ -456,9 +469,7 @@ test('dungeon overlay pass skips procedural monsters while the Canvas fallback d
   painting.renderDungeon(canvasPass.ctx, false);
   assert.equal(canvasPass.calls.images.filter((s) => s === staticCanvas).length, 1);
   assert.equal(canvasPass.calls.images.filter((s) => s === GOBLIN_SHEET).length, 1);
-  assert.equal(canvasPass.colors.get('#22243d'), 1);
-  assert.equal(canvasPass.colors.get('#f6f8ff'), 1);
-  assert.equal(canvasPass.colors.get('#7a1c34'), 1);
+  verifySinglePass(canvasPass,monsters,session);
   assert.equal(canvasPass.colors.get('#4a1f26'), 1);
   assert.equal(canvasPass.colors.get('#ff6b6b'), 1);
   assert.equal(heroDrawn, 1);

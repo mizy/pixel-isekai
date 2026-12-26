@@ -29,8 +29,8 @@ export function createPlayerActions(
     const stage = Math.max(0, Math.min(2, p.comboNext));
     const base = COMBO_BASE[stage]!;
     const duration = base.dur / def.speed;
-    const window = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
-    if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, window)) return;
+    const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
+    if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;
     session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
     session.faceLock();
     session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');

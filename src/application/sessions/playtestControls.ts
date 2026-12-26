@@ -227,13 +227,13 @@ export function createPlaytestControls(
   }
 
   function debugBossHp(hp: number): void {
-    if (session.dungeon?.boss) session.dungeon.boss.hp = hp;
+    const boss = session.dungeon?.boss;
+    if (boss) session.entities.monsterActions(boss)?.bossActions()?.debugHealth(hp);
   }
 
   function debugKillBoss(): void {
     const b = session.dungeon?.boss;
-    if (b) {
-      b.bossActive = true;
+    if (b && session.entities.monsterActions(b)?.bossActions()?.activate()) {
       session.onBossDefeated(b);
     }
   }

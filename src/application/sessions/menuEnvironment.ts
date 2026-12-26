@@ -15,6 +15,11 @@ export function createCamera(session: Pick<PlayState, 'player' | 'cam'>) {
   return { camToPlayer };
 }
 
+export function freezesWorld(mode: PlayState['mode']) {
+  return mode === 'pause' || mode === 'help' || mode === 'panel' ||
+    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots';
+}
+
 export function createMenuEnvironment(
   session: Pick<
     PlayState,
@@ -40,16 +45,8 @@ export function createMenuEnvironment(
       session.thought.t -= dt;
       if (session.thought.t <= 0) session.thought = null;
     }
+    if (freezesWorld(session.mode)) return;
     if (session.reviveFxT > 0) session.reviveFxT = Math.max(0, session.reviveFxT - dt);
-    if (
-      session.mode === 'pause' ||
-      session.mode === 'help' ||
-      session.mode === 'panel' ||
-      session.mode === 'forge' ||
-      session.mode === 'shop' ||
-      session.mode === 'anchor'
-    )
-      return;
     session.toasts = session.toasts.filter((t) => {
       t.t -= dt;
       return t.t > 0;

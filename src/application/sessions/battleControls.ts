@@ -28,6 +28,7 @@ export function createBattleControls(
     | 'inDungeon'
     | 'dungeon'
     | 'monsters'
+    | 'entities'
     | 'world'
     | 'skills'
     | 'hitstopT'
@@ -294,11 +295,7 @@ export function createBattleControls(
     for (const m of distinctTargets(session.activeMonsters())) {
       const impact = rewriteImpact(p, m, m.kind === 'goblin_king', session.skills.rewrite, stun);
       if (!impact) continue;
-      m.stunT = Math.max(m.stunT ?? 0, impact.stun);
-      if (impact.interrupt) {
-        m.bossTelegraph = 0;
-        m.bossMove = null;
-      }
+      if (!session.entities.monsterActions(m)?.rewrite(impact.stun, impact.interrupt)) continue;
       stunned++;
     }
     let cleared = 0;

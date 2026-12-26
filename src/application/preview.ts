@@ -1,13 +1,21 @@
-import { createQuestFixture } from '../../quests';
-import { createStoryFixture } from '../../story';
-import { createInventoryFixture } from '../../inventory';
-import type { Assets } from '../../assets';
-import type { Game } from './game';
-import type { createSession } from './session';
-import type { PressIntent } from '../../input';
+import { sampleActorRig, drawSkin, type FramePose } from '../animation';
+import { createQuestFixture } from '../quests';
+import { createStoryFixture } from '../story';
+import { createInventoryFixture } from '../inventory';
+import type { Assets } from '../assets';
+import type { Game } from './sessions/game';
+import type { createSession } from './sessions/session';
+import type { PressIntent } from '../input';
+
+export function isPreviewHost(host: string) {
+  return (
+    ['localhost', '127.0.0.1', '[::1]'].includes(host) ||
+    /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.localhost$/.test(host)
+  );
+}
 
 export function localPreview() {
-  const local = import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const local = import.meta.env.DEV || isPreviewHost(location.hostname);
   return local
     ? { ...createInventoryFixture(), ...createQuestFixture(), ...createStoryFixture() }
     : undefined;
@@ -21,15 +29,23 @@ export function exposePreview(
 ) {
   const host = window as unknown as { __pixelIsekai?: unknown };
   const preview = {
+    drawPose(c: CanvasRenderingContext2D, cell: number, pose: FramePose) {
+      const live = assets.actors && sampleActorRig(assets.actors, cell, pose, { x: 82, y: 152 }, 3.22)?.live;
+      if (!live) throw Error('No realtime binding for ' + cell);
+      drawSkin(c, live);
+      return live.joints;
+    },
     terrainBackend: runtime.region.backend(),
     forecastAccepted: runtime.forecast.accepted,
-    diagnostics: () => Object.freeze({
-      tick: game.simTick,
-      subscriptions: game.combatEvents.listenerCount(),
-      peaks: game.entities.peaks(),
-      inFlight: runtime.forecast.inFlight(),
-      collision: game.collisionView(),
-    }),
+    diagnostics: () =>
+      Object.freeze({
+        tick: game.simTick,
+        droppedSteps: runtime.droppedSteps(),
+        subscriptions: game.combatEvents.listenerCount(),
+        peaks: game.entities.peaks(),
+        inFlight: runtime.forecast.inFlight(),
+        collision: game.collisionView(),
+      }),
     game: new Proxy(game, {
       get(target, key) {
         if (key === 'dialogue' && target.dialogue) {

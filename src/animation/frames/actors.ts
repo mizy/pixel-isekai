@@ -1,5 +1,6 @@
 // 角色共用脚底原点。角色设计顺序与 cast.webp 的 4×4 对话图集一致。
 import type { ActorSheets } from '../../assets';
+import { ACTOR_ATLAS } from '../../data';
 import { sampleSkeleton } from '../skeletal/pose';
 import { drawActorFrames, type FramePose } from './directions';
 
@@ -248,6 +249,7 @@ export interface Pose extends FramePose {
 // 关节在 1/2 逻辑像素坐标中连续求值。脚接地、摆臂和衣摆使用同一周期的不同相位。
 export function drawActor(ctx: Ctx, id: number, x: number, y: number, pose: Pose, scale = 1) {
   if (pose.sheets && drawActorFrames(ctx, pose.sheets, id, x, y, pose, scale)) return;
+  if (!palettes[id]) id = ACTOR_ATLAS.fallbackCell;
   const { coat, shade, trim, hair, shine } = palettes[id]!;
   const rig = sampleSkeleton(pose);
   const { view, time: t, jump, cast, mirror } = rig.action;

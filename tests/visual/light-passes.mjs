@@ -1,6 +1,7 @@
 // Instrument the public GPU API, including cached PSOs. Compilation alone is not a successful draw.
 export function observeLights() {
   if (!globalThis.GPUDevice) return;
+  window.battleDraws = 0;
   const shaders = new WeakMap(),
     pipelines = new WeakMap(),
     active = new WeakMap();
@@ -31,7 +32,7 @@ export function observeLights() {
     const make = GPUDevice.prototype[key];
     GPUDevice.prototype[key] = function (desc) {
       const result = make.call(this, desc);
-      const kind = shaders.get(desc.fragment?.module);
+      const kind = desc.label === 'Battle particles' ? 'battle' : shaders.get(desc.fragment?.module);
       if (!kind) return result;
       function register(pipeline) {
         pipelines.set(pipeline, kind);
@@ -51,7 +52,8 @@ export function observeLights() {
     proto[key] = function (...args) {
       const kind = active.get(this);
       const result = draw.apply(this, args);
-      if (kind && args[0] > 0) submitted[kind] = (submitted[kind] ?? 0) + 1;
+      if (kind === 'battle' && args[1] > 0) window.battleDraws++;
+      else if (kind && args[0] > 0) submitted[kind] = (submitted[kind] ?? 0) + 1;
       return result;
     };
   }

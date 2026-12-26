@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { observeLights } from '../visual/light-passes.mjs';
+import { verifyDisplayFailures } from './renderer-failures.mjs';
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
@@ -79,7 +80,7 @@ async function verifyBattle(page) {
 }
 try {
   browser = await chromium.launch({ channel: 'chrome' });
-  for (const mode of ['webgpu', 'missing', 'canvas', 'spark-failure']) {
+  for (const mode of ['webgpu', 'missing', 'canvas', 'spark-failure', 'battle-failure', 'no-impacts']) {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -90,12 +91,28 @@ try {
       if (m.type() === 'error' || /ValidationError|while still bound|Error while parsing/.test(m.text()))
         errors.push(m.text());
     });
-    if (mode === 'webgpu') await page.addInitScript(observeLights);
+    if (mode === 'webgpu' || mode === 'no-impacts') await page.addInitScript(observeLights);
     await page.addInitScript((mode) => {
       if (mode === 'missing') {
         Object.defineProperty(navigator, 'gpu', { value: undefined });
         Object.defineProperty(window, 'Worker', { value: undefined });
       }
+      if (mode === 'battle-failure') {
+        const create = GPUDevice.prototype.createRenderPipelineAsync;
+        GPUDevice.prototype.createRenderPipelineAsync = function (desc) {
+          if (desc.label === 'Battle particles') {
+            window.battleRejected = true;
+            return Promise.reject(Error('test: unsupported particle batch'));
+          }
+          return create.call(this, desc);
+        };
+      }
+      window.markerRects = 0;
+      const fill = CanvasRenderingContext2D.prototype.fillRect;
+      CanvasRenderingContext2D.prototype.fillRect = function (...args) {
+        if (this.fillStyle === '#fb12ae') window.markerRects++;
+        return fill.apply(this, args);
+      };
       if (mode === 'spark-failure') {
         const create = GPUDevice.prototype.createComputePipelineAsync;
         GPUDevice.prototype.createComputePipelineAsync = function (desc) {
@@ -124,20 +141,56 @@ try {
         return draw.apply(this, args);
       };
       const requestDevice = GPUAdapter.prototype.requestDevice;
+      const configure = GPUCanvasContext.prototype.configure;
+      GPUCanvasContext.prototype.configure = function (config) {
+        window.testDevice = config.device;
+        return configure.call(this, config);
+      };
+      window.deviceRequests = 0;
       GPUAdapter.prototype.requestDevice = async function (...args) {
+        window.deviceRequests++;
         const device = await requestDevice.apply(this, args);
-        window.testDevice = device;
         device.addEventListener('uncapturederror', (e) => console.error(e.error.message));
         return device;
       };
     }, mode);
-    await page.goto(server.resolvedUrls.local[0] + (mode === 'canvas' ? '?renderer=canvas' : ''));
+    await page.goto(server.resolvedUrls.local[0] + (mode === 'canvas' ? '?renderer=canvas' : mode === 'no-impacts' ? '?impacts=off' : ''));
     await page.waitForFunction(() => window.__pixelIsekai);
     const generation = await page.evaluate(() => window.__pixelIsekai.terrainBackend);
     if (mode === 'missing') assert.equal(generation, 'cpu');
     else if (generation === 'worker') preparedWorlds++;
     else assert.equal(generation, 'cpu');
     await page.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
+    if (mode === 'no-impacts') {
+      await page.waitForFunction(() => document.body.dataset.renderer === 'webgpu');
+      await verifyBattle(page);
+      await page.evaluate(() => {
+        const g = window.__pixelIsekai.game;
+        g.burst(g.player.x, g.player.y, '#fb12ae', 12);
+      });
+      await page.waitForFunction(() => window.__pixelIsekai.game.simTick > 12);
+      assert.deepEqual(await page.evaluate(() => [
+        window.__pixelIsekai.game.suppressImpacts, window.battleDraws, window.markerRects,
+        window.__pixelIsekai.diagnostics().subscriptions, document.body.dataset.renderer,
+      ]), [true, 0, 0, 0, 'webgpu']);
+      await page.close();
+      assert.deepEqual(errors, []);
+      console.log('PASS disabled impacts retain combat rewards with no particle draws or hit subscription');
+      continue;
+    }
+    if (mode === 'battle-failure') {
+      await page.waitForFunction(() => window.battleRejected && document.body.dataset.renderer === 'webgpu');
+      await page.evaluate(() => {
+        const g = window.__pixelIsekai.game;
+        g.burst(g.player.x, g.player.y, '#fb12ae', 12);
+      });
+      await page.waitForFunction(() => window.markerRects > 0);
+      assert.equal(await page.evaluate(() => document.body.dataset.renderer), 'webgpu');
+      await page.close();
+      assert.deepEqual(errors, []);
+      console.log('PASS rejected particle pipeline retains WebGPU world and Canvas particles');
+      continue;
+    }
     if (mode === 'spark-failure') {
       await page.waitForFunction(() => window.sparkRejected && document.body.dataset.renderer === 'webgpu',
         null, { timeout: 8000 });
@@ -161,7 +214,11 @@ try {
           const g = window.__pixelIsekai.game;
           if (scene === 'dungeon') g.debugEnterDungeon();
           else if (g.inDungeon) g.debugExitDungeon();
+          window.battleDraws = 0;
+          g.burst(g.player.x, g.player.y, '#fb12ae', 12);
         }, scene);
+        await page.waitForFunction(() => window.battleDraws > 0, null, { timeout: 5000 });
+        assert.equal(await page.evaluate(() => window.markerRects), 0);
         await page.evaluate(
           () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
         );
@@ -271,6 +328,7 @@ try {
         g.projectiles = [];
         g.entities.sync([], []);
         window.lostDevice = window.testDevice;
+        window.beforeRecovery = window.deviceRequests;
         window.lostDevice.destroy();
         return [g.quest.totalKills, g.player.exp, window.hits];
       });
@@ -289,9 +347,12 @@ try {
         }),
         beforeLoss,
       );
+      assert.equal(await page.evaluate(() => window.deviceRequests - window.beforeRecovery), 1);
       await page.evaluate(() => window.testDevice.destroy());
       await page.waitForFunction(() => document.body.dataset.renderer === 'canvas', null, { timeout: 4000 });
       assert.equal(await page.evaluate(() => document.body.dataset.rendererRecovery), 'canvas');
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(() => window.deviceRequests - window.beforeRecovery), 1);
       console.log('PASS first loss rebuild, repeated loss Canvas, unchanged gameplay');
     } else {
       await page.waitForTimeout(1100);
@@ -355,6 +416,7 @@ try {
   console.log('PASS navigation worker worlds', preparedRoutes, 'and forced CPU fallback');
   assert.ok(preparedWorlds > 0, 'no production world consumed the landscape worker result');
   console.log('PASS terrain worker worlds', preparedWorlds, 'and forced CPU fallback');
+  await verifyDisplayFailures(browser, server.resolvedUrls.local[0]);
 } finally {
   await browser?.close();
   await server.close();

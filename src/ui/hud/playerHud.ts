@@ -30,6 +30,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   waveLeft: number;
   clockLabel: string;
   regionName: string;
+  portraitIndex?: number;
   herb: number;
   ink: number;
   minimap: HudData['minimap'];
@@ -85,6 +86,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     level: p.level,
     clockLabel: facts.clockLabel,
     regionName: facts.regionName,
+    portraitIndex: facts.portraitIndex,
     sideGoal: tideAlert || facts.side === 'lit' || facts.side === 'engraved' ? '' : facts.sideGoal(),
     questTitle: q.title,
     questLines: q.lines,

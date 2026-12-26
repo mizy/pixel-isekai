@@ -1,3 +1,32 @@
+// 右向火球。双叉尾焰贴着热核，冷色边光只落在迎风面。
+const flame = [
+  '................',
+  '................',
+  '.....a..........',
+  '..r...o.rrr.....',
+  '...ro.royyorc...',
+  '....roaywyyaoc..',
+  '.r.roaywwwwyac..',
+  '..roayywwwwwoc..',
+  'roaaywwwwwwyac..',
+  '..rroayywwwyoc..',
+  '....roaayyyaoc..',
+  '..ro..roaaorc...',
+  '.r...a.rrrr.....',
+  '................',
+  '................',
+  '................',
+] as const;
+
+const palette: Readonly<Record<string, string>> = Object.freeze({
+  r: '#ba3841',
+  o: '#ff6e35',
+  a: '#ff9a4a',
+  y: '#ffdb64',
+  w: '#fff6d8',
+  c: '#7fe7ff',
+});
+
 /** 静态火球贴图：只在资源加载时绘制一次，origin-clean 且不做逐帧上传。 */
 export function createFireballTexture(): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
@@ -6,21 +35,12 @@ export function createFireballTexture(): HTMLCanvasElement {
   const ctx = canvas.getContext('2d');
   if (!ctx) return canvas;
   ctx.imageSmoothingEnabled = false;
-  const px = (x: number, y: number, w: number, h: number, color: string): void => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x, y, w, h);
-  };
-  // 光晕 + 朝右尾焰
-  px(3, 4, 10, 8, 'rgba(127,231,255,0.22)');
-  px(4, 5, 8, 6, 'rgba(255,141,40,0.32)');
-  px(1, 7, 3, 2, '#ff6e35');
-  px(2, 6, 3, 4, 'rgba(255,219,100,0.65)');
-  px(4, 5, 3, 6, 'rgba(255,110,53,0.75)');
-  // 核心（中心约在 8,8）
-  px(6, 5, 6, 6, '#ff9a4a');
-  px(7, 6, 4, 4, '#ffd27a');
-  px(8, 7, 2, 2, '#fff6d8');
-  px(10, 7, 1, 2, '#ffdb64');
-  px(5, 6, 1, 4, '#ffb066');
+  flame.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === '.') continue;
+      ctx.fillStyle = palette[row[x]];
+      ctx.fillRect(x, y, 1, 1);
+    }
+  });
   return canvas;
 }

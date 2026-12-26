@@ -2,6 +2,7 @@
  * DOM-free, read-only presentation snapshot contract for world and dungeon scenes.
  * Only plain values are copied; no game state, renderer, texture or DOM type is referenced.
  */
+import type { BattleParticles } from '../../graphics';
 import { projectileKind } from '../../data';
 import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
 
@@ -19,6 +20,7 @@ export interface SnapshotViewport {
 }
 
 export interface SnapshotAnimation {
+  readonly customClip?: AnimState['customClip'];
   readonly moving: boolean;
   readonly animT: number;
   readonly attackT: number;
@@ -55,6 +57,8 @@ export interface SnapshotProjectile {
 }
 
 export interface SceneSnapshot {
+  /** Already copied and frozen by the query owner. */
+  readonly battleParticles?: BattleParticles;
   readonly sceneId: SceneSnapshotId;
   readonly tick: number;
   readonly time: number;
@@ -65,6 +69,8 @@ export interface SceneSnapshot {
 }
 
 export interface SceneSnapshotSource {
+  /** Already copied and frozen by the query owner. */
+  readonly battleParticles?: BattleParticles;
   readonly sceneId: SceneSnapshotId;
   readonly tick: number;
   readonly time: number;
@@ -79,7 +85,9 @@ export interface SceneSnapshotSource {
 }
 
 function snapshotAnimation(e: Readonly<AnimState>): Readonly<SnapshotAnimation> {
+  const clip = e.customClip;
   return Object.freeze({
+    ...(clip ? { customClip: Object.freeze({ id: clip.id, seconds: clip.seconds }) } : {}),
     moving: e.moving,
     animT: e.animT,
     attackT: e.attackT,
@@ -140,6 +148,7 @@ export function createSceneSnapshot(source: SceneSnapshotSource): SceneSnapshot 
   ];
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({
+    ...(source.battleParticles && { battleParticles: source.battleParticles }),
     sceneId: source.sceneId,
     tick: source.tick,
     time: source.time,

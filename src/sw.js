@@ -86,6 +86,9 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/@vite/") || url.pathname.includes("/node_modules/")) return;
 
   if (request.mode === "navigate") {
+    // Only the two game entry URLs can use the offline game shell.
+    if (url.pathname !== new URL(SCOPE).pathname && url.pathname !== new URL("index.html", SCOPE).pathname)
+      return;
     event.respondWith(handleNavigate(request));
     return;
   }

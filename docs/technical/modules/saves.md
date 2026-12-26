@@ -21,3 +21,7 @@
 应用层每局创建一次 `createSlotStore(devices.storage)`，菜单、读写与调试共用它。槽位只使用 getItem、setItem 和 removeItem。存储被禁用或配额不足时写入返回 false，读取缺失或损坏的槽位返回 null。validation/parse 解析 JSON 并转换错误，validation/fields 负责标量校验。migrations/normalize 迁移阶段、区域坐标、装备、探索与夜潮字段，使用 snapshots/slots 的版本、契约和默认值。摘要和默认记录不依赖浏览器。重复规范化不得再次移动旧角色或跳过主线阶段。详见 tests/integration/save-migrations.test.mjs。
 
 首领首次死亡时先结算奖励、剧情标记和任务阶段，再进入胜利对话。此时的页面离开和定时存档均可得到完整的地表进度。普通地牢退出时如果已有槽位且写入失败，保留现场和原朝向，允许在出口再次尝试。导入流程在选档页面退出、切槽、开始新局和销毁时取消。
+
+### 空槽、损坏数据和离页
+
+写入前调用 `slots.inspectSlot(i)`。只有 `empty` 允许新游戏直接写入。`readable` 携带已校验的数据，`unreadable` 覆盖损坏、未来版本及存储访问失败。后两者都需要明确确认才能覆盖。查询不写入，展示和继续游戏仍可使用 `readSlot` 和 `listSlots`。读档完成恢复后才绑定可写槽位。死亡到复活之间保留上一份存档，复活位置和首次死亡标志一并结算后再保存。见[存档生命周期测试](../../../tests/integration/save-lifecycle.test.mjs)。

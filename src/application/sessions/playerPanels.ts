@@ -62,10 +62,12 @@ export function createPlayerPanels(
     | 'skillSel'
     | 'panelMsg'
     | 'heroCell'
+    | 'heroPortrait'
   >,
 ) {
   function buildHud(): HudData {
     return playerHud({
+      portraitIndex: session.heroPortrait(),
       player: session.player,
       quest: session.questView(),
       target: session.questTargetPos(),

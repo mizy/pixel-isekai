@@ -160,11 +160,29 @@ test('暂停中短提示到期，通知和飘字仅在恢复后继续计时', ()
   });
   g.setThought('思考', 0.5);
   g.updateEffectsInMenus(1);
-  assert.deepEqual([g.panelMsg, g.thought, g.reviveFxT], [null, null, 0]);
+  assert.deepEqual([g.panelMsg, g.thought, g.reviveFxT], [null, null, 0.5]);
   assert.deepEqual([g.toasts[0].t, g.floaters[0].life, g.floaters[0].y], [1, 1, 20]);
   g.step(g.updatePause, ['escape']);
   g.updateEffectsInMenus(0.5);
+  assert.equal(g.reviveFxT, 0);
   assert.deepEqual([g.toasts[0].t, g.floaters[0].life, g.floaters[0].y], [0.5, 0.5, 14]);
   g.updateEffectsInMenus(0.5);
   assert.deepEqual([g.toasts, g.floaters], [[], []]);
+});
+
+test('暂停和二级帮助只推进界面时钟，恢复不追赶暂停时间', async () => {
+  const { createControls } = await application('sessions/controls');
+  const g = {
+    mode: 'pause', time: 1, uiTime: 1, simTick: 0, playTime: 0, saveTimer: 9,
+    input: { wasPressed: () => false, takeClick: () => null, endFrame() {} },
+    audio: { updateMusic() {} }, updateEffectsInMenus() {}, updatePause() {}, updatePlay() {},
+  };
+  Object.assign(g, createControls(g));
+  g.update(1);
+  g.mode = 'help';
+  g.update(1);
+  assert.deepEqual([g.time, g.uiTime], [1, 3]);
+  g.mode = 'play';
+  g.update(0.125);
+  assert.deepEqual([g.time, g.uiTime], [1.125, 3.125]);
 });

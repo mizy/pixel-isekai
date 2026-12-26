@@ -41,3 +41,9 @@ createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildW
 `buildWorldSceneInput(source, assets)` 在 `source.lowDetail === false` 时从快照提取火球光源。大世界另取 `source.nightFactor()`、灯位、灯高、颜色、强度和终章标志，按模拟时间计算脉动并忽略过暗的灯。地牢只接收火球光。敌方火球保留紫色，法球继续由 Canvas 绘制。场景向 graphics 交付数值，不传递会话或游戏实体。
 
 应用在同一次 `paintGpuOverlay` 内查询该帧是否已合成光照。成功时仅略过 Canvas 夜色底层、场景灯光和火球光晕，保留晨昏暖色、喷泉、锚点、人物光、传送门、拖尾、飘字与 HUD。低配、无可见光、无 GPU 或旧命令沿用原画布路径。测试见 [世界光照](../../../tests/integration/world-lighting.test.mjs)。
+
+主角的 `appendActor` 将实时皮肤的每一层映射成独立 `WorldSprite`，带上同一纹理源、切片、枢轴、朝向、角度和脚底深度。阴影与法阵在身体下方，残影先于身体，受击高光最后提交。无皮肤时提交原图集帧。世界和地牢复用同一入口。
+
+主世界 NPC 的格号通过 assets.residentCell 查询，输入为本场景的 ActorSheets 和出生点的 id、portrait。Canvas 的 actorPainting 使用同一查询。场景不保存注册表。骨骼工坊的试播向 buildWorldSceneInput 注入独立快照，复用 WebGpuRendererHost，关闭后释放画布、设备资源和刷新回调。
+
+居民动作由 `SceneSnapshot.actors[i].animation.customClip` 传递。快照只复制 ID 和秒数，冻结后不会随下一个模拟步改动。省略字段即可恢复普通动作。场景不推进居民动作时间，也不持有取消函数。实时皮肤沿用 visitSkin 的部件映射。

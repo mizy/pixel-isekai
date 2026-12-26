@@ -1,5 +1,12 @@
 # 素材清单（asset-manifest）
 
+## Web 当前版本
+
+优先读取 `public/assets/monsters/{slime,goblin}.png`。两张均为 1152×384 透明图，每格 72×96。行按下、上、左、右排列，列按走 4、待机 2、攻击 4、施法 4、受击 2 排列。源文件为 `scripts/enemy-sprites.mjs`，由 `pnpm assets` 一并生成。旧版 `sprites` 下同名文件保留解码失败回退。
+
+首领、擦除者和五类掉落图标由 `src/assets/atlases/` 绘制。地牢静态陈设由 `src/world/dungeons/` 绘制。完整复查见[Web 美术与动作验收](web-animation-review.md)。以下按原发布版本保留历史记录。
+
+
 > **来源分三类（2026-12-21 高清升级）**：
 > 1. **AI 生成角色美术**：9 位角色 + 现代装主角 hero-civil（共 10 张）的 **3× 精灵表（72×96/帧，1152×384）**、**512×512 高清对话头像**与主角 **404×1024 全身立绘**由 **豆包网页版 · Seedream 5.0 Flash**（`pnpm doubao:image --new-chat`）生成，再经仓库内 `scripts/ai-art/build.mjs` 从 2048 原图重新采样：HSV 色键、去溢色/去噪、网格校验、面积均值缩放、≤32 色量化后落盘至 `public/assets/ai/`（详见 §0-HD 与 §0）。配置/提示词见 `scripts/ai-art/characters.json`，成品清单见 `scripts/ai-art/manifest.json`，流程说明见 `docs/art/ai-pipeline.md`。**AI disclosure：这部分角色图由 AI 生成**（非手绘、非程序化）；原始 2048px 生成图体积大，只留在 `.verify/ai-art/raw/`（`.gitignore`）不入库。
 > 2. **AI 生成环境美术（2026-12-21，高清 3×）**：24 格 **48×48** 地形 tileset（384×192）、11 栋建筑（冒险者公会/铁匠铺/醉月鹿酒馆/星辉魔法塔/6 民居/腐朽地牢入口）、4 个集市摊位、12 类场景道具与 **1440×810** 标题全景（HD 建筑/道具为逻辑尺寸 ×3），由 **豆包网页版 · Seedream 5.0 Flash** 生成宏观概念稿/标题全景/地形表/材质表/部件表共 11 张源图，再由 `scripts/ai-art/env-build.mjs` 按 `scripts/ai-art/env-kit.json` 配方拼装（镜像无缝、HSV 色键、裁切缩放、调色板量化、部件合成）落盘至 `public/assets/ai/env/`。提示词与来源见 `scripts/ai-art/env.json`、`scripts/ai-art/env-manifest.json`，流程见 `docs/art/ai-pipeline.md`。**AI disclosure：这部分环境美术由 AI 生成并拼装**；原始图只留 `.verify/ai-env/raw/`（`.gitignore`）不入库。详见 §0B。

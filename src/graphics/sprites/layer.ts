@@ -54,6 +54,7 @@ export function SceneSpriteLayer(
     if (!depthLayer) throw new Error('depth layer not initialised');
     const sprite = acquire(pixi, depth, depthLayer, item);
     place(sprite, item, 0.5, 1);
+    sprite.blendMode = item.additive ? "add" : "normal";
     sprite.scale.x = Math.abs(sprite.scale.x) * (item.mirrorX ? -1 : 1);
     return sprite;
   }

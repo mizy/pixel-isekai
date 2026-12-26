@@ -1,5 +1,7 @@
 import type { AnimState, Monster } from '../../data';
-import { ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
+import { drawRegalia, drawMantle } from './goblin-king';
+import { drawRift } from './eraser';
+import { MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 
 /**
  * 蓝斗篷只换「中低明度的青蓝衣料」色域：保留青色镶边/高光与 dawn-skill 里的青色光效，
@@ -104,9 +106,17 @@ export function townWalk(source: HTMLImageElement): HTMLCanvasElement {
     for (let k = 0; k < 8; k++) {
       const u = k * 96;
       const stride = Math.sin((k * Math.PI) / 4);
-      const bob = Math.round(Math.abs(stride) * 2);
+      // 重心先向支撑脚移动，再回到中线。整像素取样避免小尺寸闪烁。
+      const sway = [0, 1, 2, 2, 1, -1, -2, -2][k];
+      const bob = [0, 1, 2, 1, 0, 1, 2, 1][k];
+      c.save();
+      c.beginPath();
+      c.rect(u, v, 96, 96);
+      c.clip();
+      c.translate(sway, 0);
       if (split === null) {
         c.drawImage(source, x, y, 96, 96, u, v - bob, 96, 96);
+        c.restore();
         continue;
       }
       const legH = 96 - split;
@@ -126,6 +136,7 @@ export function townWalk(source: HTMLImageElement): HTMLCanvasElement {
       }
       // 上半身最后绘制，盖住抬脚起点，接缝列本身透明不会切到衣料。
       c.drawImage(source, x, y, 96, split, u, v - bob, 96, split);
+      c.restore();
     }
   }
   return strip;
@@ -303,53 +314,17 @@ function drawEraser(
   time: number,
   night: number,
 ): void {
-  const bob = Math.round(Math.sin(time * 5 + m.phase) * 1.5);
-  const y = sy + bob;
-  // 影子
   ctx.fillStyle = 'rgba(4,6,16,0.42)';
   ctx.fillRect(sx - 10, sy - 2, 20, 4);
-  // 故障拖尾
-  for (let i = 0; i < 4; i++) {
-    const ph = (time * 2.2 + i * 0.27 + m.phase) % 1;
-    const gx = sx - 14 + Math.floor(Math.sin(i * 7.1 + time * 9) * 6) - Math.floor(ph * 8);
-    const gy = y - 22 + i * 5;
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,122,217,0.55)' : 'rgba(127,231,255,0.5)';
-    ctx.fillRect(gx, gy, 4 + (i % 2) * 2, 2);
-  }
-  const flash = m.flashT > 0 || m.hurtT > 0;
-  const body = flash ? '#ffffff' : '#d9dcf0';
-  const top = flash ? '#ffffff' : '#f6f8ff';
-  const side = flash ? '#e6e8ff' : '#a9aed2';
-  // 橡皮主体（略呈方块）
-  ctx.fillStyle = '#22243d';
-  ctx.fillRect(sx - 11, y - 23, 22, 18);
-  ctx.fillStyle = body;
-  ctx.fillRect(sx - 10, y - 22, 20, 16);
-  ctx.fillStyle = top;
-  ctx.fillRect(sx - 10, y - 22, 20, 7);
-  ctx.fillStyle = '#ff7ad9';
-  ctx.fillRect(sx - 10, y - 12, 20, 4);
-  ctx.fillStyle = side;
-  ctx.fillRect(sx - 10, y - 8, 20, 2);
-  // 擦除缺角
-  ctx.fillStyle = 'rgba(12,11,26,0.9)';
-  ctx.fillRect(sx + 6, y - 22, 4, 4);
-  ctx.fillRect(sx - 9, y - 9, 3, 3);
-  // 眼睛
-  ctx.fillStyle = '#1b1730';
-  ctx.fillRect(sx - 6, y - 18, 4, 4);
-  ctx.fillRect(sx + 2, y - 18, 4, 4);
-  ctx.fillStyle = '#ff5fd2';
-  ctx.fillRect(sx - 5, y - 17, 2, 2);
-  ctx.fillRect(sx + 3, y - 17, 2, 2);
-  if (night > 0.2) {
-    ctx.fillStyle = 'rgba(255,255,255,0.14)';
-    ctx.fillRect(sx - 12, y - 24, 24, 20);
-  }
+  const col = entityFrameCol(m, time, { time, camX: 0, camY: 0, ...MONSTER_FRAMES.kingTiming });
+  ctx.save();
+  if (night > 0.2) ctx.filter = 'brightness(1.1)';
+  const y = drawRift(ctx, m, sx, sy, time, col);
+  ctx.restore();
   if ((m.stunT ?? 0) > 0) drawStunStars(ctx, sx, y - 34, time);
 }
 
-/** 哥布林王：哥布林精灵 2× 放大 + 猩红披风 + 金冠（运行时程序化绘制） */
+/** 保留原图集的步态底层，按同一列装配王的护甲、头部与武器。 */
 function drawGoblinKing(
   ctx: CanvasRenderingContext2D,
   sprites: Record<'slime' | 'goblin', HTMLImageElement>,
@@ -363,55 +338,21 @@ function drawGoblinKing(
   ctx.fillStyle = 'rgba(4,6,16,0.48)';
   ctx.fillRect(sx - 22, sy - 4, 44, 7);
   ctx.fillRect(sx - 16, sy + 3, 32, 3);
-  // 披风（在身后摆动）
   const sway = Math.round(Math.sin(time * 4 + m.phase) * 2);
-  ctx.fillStyle = '#3a1020';
-  ctx.fillRect(sx - 20 + sway, sy - 44, 40, 40);
-  ctx.fillStyle = '#7a1c34';
-  ctx.fillRect(sx - 16 + sway, sy - 40, 32, 34);
-  ctx.fillStyle = '#c02a4a';
-  ctx.fillRect(sx - 14 + sway, sy - 38, 4, 26);
-  // 身体（哥布林精灵 2×）
-  const col = entityFrameCol(m, time, {
-    time,
-    camX: 0,
-    camY: 0,
-    attackDuration: 0.45,
-    castDuration: 0.45,
-    hurtDuration: 0.24,
-    walkRate: 8,
-  });
-  const row = DIR_ROW[m.dir];
-  const img = sprites.goblin;
-  const dx = sx - 24;
-  const dy = sy - 56;
+  const col = entityFrameCol(m, time, { time, camX: 0, camY: 0, ...MONSTER_FRAMES.kingTiming });
+  const warning = m.flashT <= 0 && (m.bossTelegraph ?? 0) > 0;
   ctx.save();
-  ctx.imageSmoothingEnabled = false;
   if (m.flashT > 0) ctx.filter = 'brightness(2.4) saturate(0.5)';
-  else if (m.bossTelegraph && m.bossTelegraph > 0)
-    ctx.filter = `brightness(${(1.25 + 0.2 * Math.sin(time * 24)).toFixed(2)}) saturate(1.3)`;
+  else if (warning) ctx.filter = 'brightness(1.25) saturate(1.3)';
   else if (night > 0.2) ctx.filter = 'brightness(1.12) saturate(1.1)';
-  drawSpriteFrame(ctx, img, col, row, dx, dy, SPRITE_W * 2, SPRITE_H * 2);
+  if (m.dir !== 'up') drawMantle(ctx, sx, sy, m.dir, col, sway, warning);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(sx - 12, sy - 31, 24, 30);
+  ctx.clip();
+  drawSpriteFrame(ctx, sprites.goblin, col, DIR_ROW[m.dir], sx - 24, sy - 56, SPRITE_W * 2, SPRITE_H * 2);
   ctx.restore();
-  // 金冠
-  const cy = dy + 1;
-  ctx.fillStyle = '#6b4a10';
-  ctx.fillRect(sx - 13, cy - 1, 26, 8);
-  ctx.fillStyle = '#f0c75a';
-  ctx.fillRect(sx - 12, cy, 24, 5);
-  ctx.fillRect(sx - 12, cy - 5, 5, 6);
-  ctx.fillRect(sx - 3, cy - 7, 6, 8);
-  ctx.fillRect(sx + 7, cy - 5, 5, 6);
-  ctx.fillStyle = '#fff2b0';
-  ctx.fillRect(sx - 11, cy, 8, 2);
-  ctx.fillStyle = '#ff5f7a';
-  ctx.fillRect(sx - 1, cy + 1, 3, 3);
-  ctx.fillStyle = '#7fe7ff';
-  ctx.fillRect(sx - 10, cy + 2, 2, 2);
-  // 红眼怒光
-  if (m.bossTelegraph && m.bossTelegraph > 0) {
-    ctx.fillStyle = '#ff4a5a';
-    ctx.fillRect(sx - 2, cy + 18, 4, 2);
-  }
+  drawRegalia(ctx, sx, sy, m.dir, col, sway, warning);
+  ctx.restore();
   if ((m.stunT ?? 0) > 0) drawStunStars(ctx, sx, sy - 70, time);
 }

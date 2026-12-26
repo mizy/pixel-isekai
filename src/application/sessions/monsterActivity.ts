@@ -5,8 +5,9 @@ import {
   SUPPRESS_RADIUS,
   strongholdAnchorPos,
   type StrongholdId,
+  type Monster,
 } from '../../data';
-import { monsterTurn, monsterStride, eraserTurn, type MonsterStep } from '../../characters';
+import { monsterTurn, eraserTurn } from '../../characters';
 import type { PlayState } from './state';
 
 export function createMonsterActivity(
@@ -32,7 +33,7 @@ export function createMonsterActivity(
   >,
 ) {
   // ---------- 主世界魔物 ----------
-  function monsterSuppressed(m: PlayState['monsters'][number]): boolean {
+  function monsterSuppressed(m: Readonly<Monster>): boolean {
     if (m.strongholdId) {
       const ss = session.strongholds[m.strongholdId as StrongholdId];
       if (ss?.captured) return true;
@@ -48,7 +49,8 @@ export function createMonsterActivity(
   function updateMonsters(dt: number): void {
     const p = session.player;
     if (!Number.isFinite(dt) || dt < 0) return;
-    for (const m of session.monsters) {
+    const enemies: readonly Readonly<Monster>[] = session.monsters;
+    for (const m of enemies) {
       if (!session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
       if (m.role === 'tide') {
         if (!m.dead) session.updateEraser(m, dt);
@@ -74,10 +76,10 @@ export function createMonsterActivity(
       }
       if (life.outcome !== 'active') continue;
       if (session.entities.consumeMonsterStun(m, dt)) continue;
+      const actions = session.entities.monsterActions(m);
+      if (!actions) continue;
       const turn = monsterTurn(m, session.mode === 'play' ? p : null, dt, samples, blocked);
-      if (!turn) continue;
-      Object.assign(m, turn.state);
-      if (turn.step) moveMonster(m, turn.step);
+      if (!turn || !actions.worldTurn(turn, session.world)) continue;
       if (turn.hit) session.damagePlayer(m.dmg, m);
     }
   }
@@ -85,14 +87,8 @@ export function createMonsterActivity(
   const samples = { behavior: () => session.rng.behavior() };
   const blocked = (x: number, y: number, r: number) => session.world.circleBlocked(x, y, r);
 
-  function moveMonster(m: PlayState['monsters'][number], step: MonsterStep) {
-    const { x, y } = m;
-    session.world.moveWithCollision(m, step.vx, step.vy, step.radius);
-    Object.assign(m, monsterStride(step, Math.hypot(m.x - x, m.y - y), m.animT));
-  }
-
   /** 夜潮擦除团：无视玩家，直奔墨锚；贴身时才会擦到玩家 */
-  function updateEraser(m: PlayState['monsters'][number], dt: number): void {
+  function updateEraser(m: Readonly<Monster>, dt: number): void {
     const p = session.player;
     const id = m.strongholdId as StrongholdId | undefined;
     const st = id ? session.strongholds[id] : null;
@@ -102,16 +98,16 @@ export function createMonsterActivity(
       return;
     }
     if (session.entities.consumeMonsterStun(m, dt)) return;
+    const actions = session.entities.monsterActions(m);
+    if (!actions) return;
     const turn = eraserTurn(m, p, strongholdAnchorPos(def), dt);
-    if (!turn) return;
-    Object.assign(m, turn.state);
+    if (!turn || !actions.beginEraser(turn)) return;
     if (turn.touch) session.damagePlayer(m.dmg, m);
-    if (turn.step) moveMonster(m, turn.step);
-    if (turn.stop) Object.assign(m, turn.stop);
+    if (!actions.finishEraser(turn, session.world)) return;
     if (turn.hitAnchor) session.damageAnchor(m);
   }
 
-  function onFirstRespawn(m: PlayState['monsters'][number]): void {
+  function onFirstRespawn(m: Readonly<Monster>): void {
     if (!session.story.recordRespawn()) return;
     session.setThought('我怎么没被刷回去？', 3.6);
     session.addToast('镇民见怪不怪：「魔物嘛，过一会儿就刷新了。」', COLOR.text);

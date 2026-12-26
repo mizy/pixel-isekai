@@ -1,7 +1,14 @@
+import type { MotionTime, WeaponId } from '../../data';
 import { ACTOR_ATLAS as atlas, ACTION_SAMPLING as sampling, type Dir } from '../../data';
 import type { CastFrameResolver } from '../attachments/cast';
 
 export interface FramePose {
+  // Baked or skeletal override. The caller owns the local playback clock.
+  readonly customClip?: MotionTime;
+  weapon?: WeaponId;
+  sprint?: boolean;
+  // Caller owns guard engagement and dodge progress. Neither changes combat state.
+  defense?: Readonly<{ kind: 'guard' | 'dodge'; progress: number }>;
   // 负数为引剑，0 是实际命中，正数为收招
   strike?: number;
   dir: Dir;
@@ -19,7 +26,7 @@ export interface FramePose {
   readonly castFrame?: CastFrameResolver;
 }
 
-const finite = (value = 0) => Number.isFinite(value) ? value : 0;
+const finite = (value = 0) => (Number.isFinite(value) ? value : 0);
 const unit = (value: number) => Math.max(0, Math.min(1, finite(value)));
 
 // 只读表现时钟。命中与动作结束仍由战斗层决定。
@@ -34,7 +41,8 @@ export function sampleHeroAttack(elapsed: number, contact: number, duration: num
 }
 
 export function sampleHeroCast(releaseLeft: number, windupLeft?: number, windupDuration = 0) {
-  if (windupLeft !== undefined) return sampling.castWindup * unit(1 - windupLeft / Math.max(0.001, windupDuration));
+  if (windupLeft !== undefined)
+    return sampling.castWindup * unit(1 - windupLeft / Math.max(0.001, windupDuration));
   return releaseLeft > 0 ? 1 - sampling.castRelease * Math.min(1, releaseLeft / sampling.releaseSeconds) : 0;
 }
 
@@ -53,7 +61,12 @@ export function sampleAction(p: Readonly<FramePose>) {
   const jump = unit(p.jump ?? 0);
   const strike = p.strike;
   const base = {
-    view, mirror, row, step, phase, cast,
+    view,
+    mirror,
+    row,
+    step,
+    phase,
+    cast,
     jumpPhase: jump,
     jump: Math.sin(jump * Math.PI),
     swing: finite(p.attack),
@@ -63,6 +76,14 @@ export function sampleAction(p: Readonly<FramePose>) {
   if (p.dash) return { ...base, action: 'dash', frame: atlas.dash, skill: true } as const;
   if (p.jump !== undefined)
     return { ...base, action: 'jump', frame: atlas.jumpStart + actionColumn(jump), skill: true } as const;
+  if (p.defense)
+    return {
+      ...base,
+      action: p.defense.kind,
+      phaseOfDefense: unit(p.defense.progress),
+      frame: row * atlas.columns,
+      skill: false,
+    } as const;
   if (strike !== undefined && Number.isFinite(strike)) {
     const col = strike < sampling.windupCut ? 0 : strike < 0 ? 1 : strike < sampling.recoveryCut ? 2 : 3;
     return { ...base, action: 'strike', frame: atlas.strikeStart[row] + col, skill: row !== 2 } as const;
@@ -70,5 +91,10 @@ export function sampleAction(p: Readonly<FramePose>) {
   if (cast > 0)
     return { ...base, action: 'cast', frame: atlas.castStart + actionColumn(cast), skill: true } as const;
   const col = p.moving ? sampling.walk[step] : 0;
-  return { ...base, action: p.moving ? 'walk' : 'idle', frame: row * atlas.columns + col, skill: false } as const;
+  return {
+    ...base,
+    action: p.moving ? 'walk' : 'idle',
+    frame: row * atlas.columns + col,
+    skill: false,
+  } as const;
 }

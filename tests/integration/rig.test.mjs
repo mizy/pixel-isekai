@@ -168,3 +168,20 @@ test('only matching local pixels inside the mask and outside the fixed head may 
   ]) assert.equal(select(change), null);
   assert.equal(animation.resolveReplacement(undefined, patch, () => true), null);
 });
+
+test('both dawn outfits lift their spell between the palms and mirror together', () => {
+  for(const id of [0,1]){
+    for(const [index,y] of [61,54,36,54].entries()){
+      const cast=(index+0.5)/4;
+      const rig=dir=>animation.sampleActorRig(actors,id,{...pose,dir,cast},origin,scale);
+      const right=rig('right'), left=rig('left');
+      const spell=right.attachment('cast');
+      assert.equal(spell.fallback,false);
+      assert.equal(right.frame.anchors.cast.y,y);
+      close(spell.x,(right.attachment('nearHand').x+right.attachment('farHand').x)/2);
+      close(spell.x+left.attachment('cast').x,origin.x*2);
+    }
+  }
+  const missing=animation.sampleActorRig({...actors,skill:null},0,{...pose,cast:0.7},origin,scale);
+  assert.ok(missing.attachment('cast').fallback);
+});

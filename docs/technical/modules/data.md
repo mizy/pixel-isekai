@@ -38,10 +38,13 @@
 从 data 公开入口按名称读取冻结定义。静态行和嵌套数组可共享，动态台词按标量生成冻结列表。定义不保存会话、设备、资源实例或播放位置。
 
 - `TOWN_DIALOGUE.miraClear(2)` 生成带击杀进度的台词。分支和完成动作归 dialogue。
-- `ACTOR_ATLAS` 定义帧区域与锚点，`ACTION_SAMPLING` 定义步态列、动作分段与法阵采样，`MONSTER_FRAMES` 提供程序帧尺寸和烘焙节奏。
+- `ACTOR_ATLAS` 定义帧区域与锚点。`ACTOR_ATLAS.castCells` 保留原图集的 16 个角色格，新增居民包从格号 16 起，由 assets 检查登记冲突和资源是否可用。换肤不改变登记格号。
+- `ACTION_SAMPLING` 定义步态列、动作分段与法阵采样，`MONSTER_FRAMES` 提供程序帧尺寸和烘焙节奏。
 - `PROJECTILE_TRAIL`、`IMPACT_SPARKS`、`FIREFLIES` 分别定义弹道拖尾、命中火花和夜间萤火虫。计算与绘制归 effects。
 - `PROJECTILE_TRAIL.sampleDistance` 为火球 CPU 尾迹的世界坐标采样间距（7 像素）。`IMPACT_SPARKS.cpu` 的冻结行按普通和低画质分别定义存量上限 140/70、每步远景 12/4、装饰 56/20、尾迹 48/24，以及近景反馈数量和优先级。GPU 每次命中的实例数继续由 perImpact 独立定义。验证见 [发射预算测试](../../../tests/integration/emission-budget.test.mjs)。
 
 冻结、引用、缺省与场景对照见 [表现定义测试](../../../tests/integration/presentation-data.test.mjs)。
 
 `townRoutes` 提供出发、返回时段及只读瓦片路标。路线、停靠点数组和每个坐标对均冻结。NPC 当前目标和进度不写回定义。
+
+`MotionTime` 为只读的动作 ID 与秒数。AnimState 可选携带 customClip。数值计时由 characters 的居民列拥有，data 不保存实例。资源缺失且格号超出原图集时，绘制读取 `ACTOR_ATLAS.fallbackCell`。

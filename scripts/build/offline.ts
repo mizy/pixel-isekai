@@ -2,6 +2,7 @@ import type { Plugin } from "vite";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, relative, resolve, sep } from "node:path";
+import { gameFiles } from "./game-files.mjs";
 
 const projectRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -22,8 +23,13 @@ export function serviceWorkerPlugin(): Plugin {
   return {
     name: "pixel-isekai-service-worker",
     apply: "build",
+    transformIndexHtml() {
+      const sha = process.env.GITHUB_SHA;
+      if (!sha || !/^[0-9a-f]{40}$/.test(sha)) return;
+      return [{ tag: "meta", attrs: { name: "pixel-build", content: sha }, injectTo: "head" }];
+    },
     generateBundle(_options, bundle) {
-      const emitted = Object.keys(bundle).filter(
+      const emitted = gameFiles(bundle).filter(
         (file) => !file.endsWith(".map") && file !== "sw.js",
       );
       // 原始 PNG 留作美术源文件，离线包仅缓存用到的 WebP。

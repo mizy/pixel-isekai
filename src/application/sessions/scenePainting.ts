@@ -16,6 +16,7 @@ export function createScenePainting(
     | 'screenH'
     | 'ctx'
     | 'input'
+    | 'suppressImpacts'
     | 'shakeOffset'
     | 'viewW'
     | 'viewH'
@@ -29,6 +30,7 @@ export function createScenePainting(
     | 'panelTransform'
     | 'assets'
     | 'time'
+    | 'uiTime'
     | 'titleView'
     | 'slotsView'
     | 'prologue'
@@ -104,7 +106,7 @@ export function createScenePainting(
 
   function worldTransform(width = WORLD, height = WORLD): void {
     const { viewW, viewH, viewX, viewY, zoom } = sceneCamera({
-      shake: session.shakeOffset(), cam: session.cam, player: session.player,
+      shake: session.suppressImpacts ? { x: 0, y: 0 } : session.shakeOffset(), cam: session.cam, player: session.player,
       width, height, portrait: session.portrait, screenH: session.screenH, renderScale: session.renderScale,
     });
     session.viewW = viewW;
@@ -156,13 +158,13 @@ export function createScenePainting(
     session.panelTransform();
     ctx.imageSmoothingEnabled = false;
     if (session.mode === 'title') {
-      UI.drawTitleScreen(ctx, session.assets, session.time, session.input.touchMode, session.titleView());
+      UI.drawTitleScreen(ctx, session.assets, session.uiTime, session.input.touchMode, session.titleView());
       return;
     }
     if (session.mode === 'slots') {
       if (!session.portrait)
-        UI.drawTitleScreen(ctx, session.assets, session.time, session.input.touchMode, session.titleView());
-      drawSlotsPanel(ctx, session.assets, session.slotsView(), session.time);
+        UI.drawTitleScreen(ctx, session.assets, session.uiTime, session.input.touchMode, session.titleView());
+      drawSlotsPanel(ctx, session.assets, session.slotsView(), session.uiTime);
       return;
     }
     if (session.mode === 'prologue') {
@@ -182,7 +184,7 @@ export function createScenePainting(
         sel: session.endingSel,
         touch: session.input.touchMode,
       };
-      drawEndingScreen(ctx, session.assets, view, session.time);
+      drawEndingScreen(ctx, session.assets, view, session.uiTime);
       return;
     }
     if (session.inDungeon) {
@@ -247,13 +249,13 @@ export function createScenePainting(
         drawModernInset(ctx, 100, 54, 280, 128, session.time);
         UI.drawGlitch(ctx, 0.45, session.time * 2);
       }
-      UI.drawDialogue(ctx, session.assets, session.dialogue, session.time, session.input.touchMode);
+      UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode);
     }
     if (session.mode === 'panel')
-      UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.time);
+      UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.uiTime);
     if (session.mode === 'forge') UI.drawForge(ctx, session.assets, session.forgeView());
-    if (session.mode === 'shop') UI.drawShopPanel(ctx, session.assets, session.buildShopView(), session.time);
-    if (session.mode === 'anchor') drawAnchorPanel(ctx, session.assets, session.anchorView(), session.time);
+    if (session.mode === 'shop') UI.drawShopPanel(ctx, session.assets, session.buildShopView(), session.uiTime);
+    if (session.mode === 'anchor') drawAnchorPanel(ctx, session.assets, session.anchorView(), session.uiTime);
     if (session.mode === 'pause') session.renderPause(ctx);
     if (session.mode === 'help') UI.drawHelpOverlay(ctx, session.assets, session.input.touchMode);
     if (session.mode === 'dead') UI.drawDeadOverlay(ctx, session.assets, session.deathT);
@@ -270,7 +272,7 @@ export function createScenePainting(
       saveFailed: session.saveFailed,
       touch: session.input.touchMode,
     };
-    UI.drawPauseMenu(ctx, session.assets, pause, session.time);
+    UI.drawPauseMenu(ctx, session.assets, pause, session.uiTime);
   }
 
   function buildShopView(): ShopView {

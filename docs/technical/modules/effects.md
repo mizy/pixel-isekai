@@ -49,3 +49,11 @@
 `paintProjectiles` 从 data 的 PROJECTILE_TRAIL 读取光晕和拖尾参数。命中火花的 WGSL 位于 `magic/shaders/sparks.ts`，从 IMPACT_SPARKS 生成。每次命中 64 个实例，需匹配绘制端的实例布局。combat 负责原点上传和命令编码。
 
 夜间 WGSL 位于 `weather/shaders/fireflies.ts`，与 Canvas 共用 FIREFLIES 的轨迹、脉冲和颜色。夜色判断、终章数量、内核绑定和 Canvas 路径仍归 environment。调用方继续使用 `createFireflyKernel(device, bindings)`，设备失败仍交由调用方回退。验证见 `tests/integration/presentation-data.test.mjs` 和 `tests/integration/gpu-night.test.mjs`。
+
+### 命中特效与真实帧对照
+
+`particles.snapshot()` 只在非空时复制本帧坐标、大小、颜色和透明度。场景只得到冻结的访问接口，调用方无法持有池中的活动列。WebGPU 整批成功提交后，本帧 Canvas 跳过通用粒子。释放、命中、拖尾仍从共同的效果预算扣除。
+
+本机预览可用 `?impacts=off` 关闭命中订阅、冲击波、战斗粒子绘制、斩击、震屏和飘字。保留弹道、环境、怪物反馈与模拟更新，保证玩法随机序列一致。该开关只在本地预览生效。
+
+生产构建后运行 `node tests/performance/impacts.mjs`，加 `--no-impacts` 对比相同战斗关闭命中表现的结果。加 `--emulate-phone` 采集移动视口，实机另记。每次新开页面，校验四条随机流的首个值、分辨率、画质、后端、实际施放数、同一步命中数与扣血。报告记录连续 40 帧 RAF 间隔的中位数、P95、CPU 粒子池峰值及可见画布的像素尺寸。零发仅表示没有火球，保留环境开销。帧间隔包含垂直同步，不能直接推算 GPU 核心耗时。

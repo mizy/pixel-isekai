@@ -11,17 +11,25 @@ export function createSlotStore(storage: () => SlotStorage | null) {
     return `${KEY_PREFIX}${i}`;
   }
 
-  function readSlot(i: number): SaveData | null {
-    const ls = storage();
-    if (!ls) return null;
+  function inspectSlot(i: number):
+    | { kind: 'empty' }
+    | { kind: 'readable'; data: SaveData }
+    | { kind: 'unreadable' } {
     try {
+      const ls = storage();
+      if (!ls) return { kind: 'unreadable' };
       const raw = ls.getItem(slotKey(i));
-      if (!raw) return null;
+      if (raw === null) return { kind: 'empty' };
       const res = parseSaveJson(raw, i);
-      return res.ok ? res.data : null;
+      return res.ok ? { kind: 'readable', data: res.data } : { kind: 'unreadable' };
     } catch {
-      return null;
+      return { kind: 'unreadable' };
     }
+  }
+
+  function readSlot(i: number): SaveData | null {
+    const result = inspectSlot(i);
+    return result.kind === 'readable' ? result.data : null;
   }
 
   function writeSlot(i: number, data: SaveData): boolean {
@@ -61,5 +69,5 @@ export function createSlotStore(storage: () => SlotStorage | null) {
     return best;
   }
 
-  return Object.freeze({ readSlot, writeSlot, deleteSlot, listSlots, latestSlot });
+  return Object.freeze({ inspectSlot, readSlot, writeSlot, deleteSlot, listSlots, latestSlot });
 }

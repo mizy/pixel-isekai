@@ -16,7 +16,7 @@ export function createSettlementPainting(
     | 'time'
     | 'npcs'
     | 'monsters'
-    | 'fxCanvas'
+    | 'respawnCanvas'
     | 'assets'
     | 'reviveFxT'
     | 'thought'
@@ -138,12 +138,8 @@ export function createSettlementPainting(
       const sy = Math.round(m.homeY - camY);
       if (sx < -30 || sy < -50 || sx > session.viewW + 30 || sy > session.viewH + 50) continue;
       const p = Math.max(0, Math.min(1, 1 - m.respawnT / 1.15));
-      if (!session.fxCanvas) {
-        session.fxCanvas = document.createElement('canvas');
-        session.fxCanvas.width = 24;
-        session.fxCanvas.height = 32;
-      }
-      const fctx = session.fxCanvas.getContext('2d')!;
+      const fctx = session.respawnCanvas?.get();
+      if (!fctx) return;
       fctx.clearRect(0, 0, 24, 32);
       fctx.imageSmoothingEnabled = false;
       fctx.drawImage(session.assets.sprites[m.kind], 4 * 24, 0, 24, 32, 0, 0, 24, 32);
@@ -153,7 +149,7 @@ export function createSettlementPainting(
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 6; c++) {
           const order = ((c * 7 + r * 13 + seed) % 23) / 23;
-          if (order <= p) ctx.drawImage(session.fxCanvas, c * 4, r * 4, 4, 4, dx + c * 4, dy + r * 4, 4, 4);
+          if (order <= p) ctx.drawImage(fctx.canvas, c * 4, r * 4, 4, 4, dx + c * 4, dy + r * 4, 4, 4);
         }
       }
       ctx.fillStyle = `rgba(181,140,255,${(0.45 + 0.4 * Math.sin(session.time * 14)).toFixed(2)})`;

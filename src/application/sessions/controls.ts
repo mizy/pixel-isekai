@@ -1,6 +1,7 @@
 import { skillCooldownDuration } from '../../combat';
 import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, type ActiveSkillId } from '../../data';
 import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillState } from '../../input';
+import { freezesWorld } from './menuEnvironment';
 import type { PlayState } from './state';
 
 export function createControls(
@@ -17,6 +18,7 @@ export function createControls(
     | 'activeSkillUnlocked'
     | 'simTick'
     | 'time'
+    | 'uiTime'
     | 'audio'
     | 'playTime'
     | 'hitstopT'
@@ -28,6 +30,7 @@ export function createControls(
     | 'inDungeon'
     | 'updateDungeonPlay'
     | 'updatePlay'
+    | 'residents'
     | 'updateDialogue'
     | 'updatePanel'
     | 'updatePause'
@@ -90,7 +93,8 @@ export function createControls(
   // ---------- 主更新 ----------
   function update(dt: number): void {
     session.simTick++;
-    session.time += dt;
+    session.uiTime += dt;
+    if (!freezesWorld(session.mode)) session.time += dt;
     session.audio.updateMusic();
     const inRun =
       session.mode !== 'title' &&
@@ -120,6 +124,7 @@ export function createControls(
         else session.updatePlay(dt);
         break;
       case 'dialogue':
+        if (!session.inDungeon) session.residents.advanceMotions(dt);
         session.updateDialogue(dt);
         break;
       case 'panel':

@@ -19,7 +19,7 @@
 ## 角色与怪物存储
 
 - `createCharacters(capacity)` 用 `memory` 句柄持有角色生命与位置，接受 `spawn`、`applyDamage`、`despawn` 命令，提供只读 `health`、`position` 查询，`dispose` 重置 Arena。
-- `createMonsterRoster(arena, capacity)` 拥有怪物数值列（`MONSTER_NUMERIC_FIELDS`：`x`、`y`、`hp`、`attackCd`、`hurtT`、`flashT`、`animT`、`targetX`、`targetY`）与句柄生命周期，基于 `memory.createRows` 的行池，不暴露行、列或句柄。
+- `createMonsterRoster(arena, capacity)` 拥有怪物数值列（`MONSTER_NUMERIC_FIELDS`：`x`、`y`、`hp`、`attackCd`、`hurtT`、`flashT`、`animT`、`targetX`、`targetY`）与句柄生命周期，基于 `memory.createRowPool` 的行池，不暴露行、列或句柄。
 - 输入为会话持有的普通 `Monster` 兼容对象；`attach` 把数值属性接到代次校验的行上，`sync` 保留活跃列表（主世界与地牢）并释放其余对象，`release` / `releaseAll` 手动归还，`has`、`size` 是只读查询。
 - 命令 `damage(monster, amount)` 只对已登记怪物扣血，直接返回 `{ damage, hp, lethal }`（不截断、不改写其他状态）；未登记、已死亡、生命值耗尽、无效数值或 Arena 已重置时返回 `null`，调用方不得据此扣血。
 - 命令 `advanceLife(monster, dt, suppressed, allowAliveSuppression)` 接管主世界怪物的死亡倒计时、复活与压制写入，返回冻结只读快照 `{ outcome, x, y, hp, respawnT }`：`dead` 表示仍在等待（倒计时未到 `0`、`respawnT` 为 `Infinity`，或到点时被压制而改为 `Infinity`，均不复活）；`respawned` 在 `respawnT - dt <= 0` 且未被压制时把 `dead=false`、`hp=maxHp`、`x/y=homeX/homeY`、`moving=false`、`flashT=0.25`、`attackCd=0.6`、`stunT=0`，时序与数值和旧实现一致；`suppressed` 仅在存活且 `allowAliveSuppression` 为真（非守卫）时把 `dead=true`、`hp=0`、`respawnT=Infinity`；`active` 表示存活且未被压制，调用方继续原有定身与 AI 流程。压制事实由调用方以布尔值显式传入，本命令不接收 session、可变回调或回调函数。
@@ -30,6 +30,15 @@
 - 验收：`tests/integration/battle-ownership.test.mjs` 覆盖两局隔离、槽位代次复用、上限、旧引用不能串写、扣血命令与 Arena 重置；`tests/integration/respawn.test.mjs` 覆盖死亡倒计时、复活数值与时序、压制与守卫/潮汐特例、首次复活剧情触发、过期对象拒绝与只读结果。
 
 主世界和地牢都通过 advanceTimers 更新攻击、受伤与闪白计时。consumeStun 负责硬直及首领预警打断。defeat 只接受本局登记且尚未死亡的对象，成功后才允许应用发放奖励。地牢、首领和潮汐敌人永久退场，守卫和普通敌人的等待时间分别为 12 秒和 17 秒。据点压制使用 suppress，失守时由应用提供确定性随机延时，resumeRespawn 仅唤醒永久停留在死亡状态的普通敌人。无效时间步或过期对象不触发计时与剧情。
+
+## 怪物行动与受击
+
+- `roster.actions(m)` 只为本局已登记且未死亡的怪物返回冻结的 `MonsterActions` 命令集。会话通过 `entities.monsterActions(m)` 获取。连续登记复用命令集，死亡、退场、归还、同步移除或 Arena 重置后旧命令失效。即使原对象重新登记，旧命令也不能写入新代次。保留存档和调试使用的兼容对象，应用在行动和受击路径按只读视图使用。
+- `actions.worldTurn(turn, collision)` 只提交行为函数约定的冷却、漫游、朝向与动作字段。夜潮在 `beginEraser(turn)` 后处理擦碰，在 `finishEraser(turn, collision)` 后处理墨锚伤害。`actions.dungeonTurn(turn, dt, collision)` 提交地牢普通敌人动作。像素改写用 `actions.rewrite(stun, interrupt)` 延长定身并按结算结果打断预警。
+- `roster.damage(m, amount, 'impact')` 在原扣血回执上提供同代次的 `receiveHit(impact)` 和 `finishHit(displacement, stunT, collision)`。先设置受伤、闪白和暴击标记，再由会话按原位置播放反馈，随后处理击退、硬直和死亡。两参数调用仍只返回扣血结果。
+- 碰撞实现仅收到临时坐标。回调结束后重新校验登记代次、存活状态和有限坐标，再提交位置与步态。非有限坐标取消本次位移，已扣血的致命伤仍可结算。换代时旧受击流程停止，不对新对象触发死亡和奖励。
+- `actions.bossActions()` 提供首领激活、阶段、计时、预警、冲锋、恢复和调试生命命令。战斗域生成决策，应用负责召唤、伤害与特效。首领步行半径为 14，受阻仍推进动画，冲锋沿预警时锁定的速度移动。独立遭遇测试与完整会话均通过本局登记表提供动作命令，拒绝脱离登记的对象。
+- `tests/integration/monster-ownership.test.mjs` 覆盖实际追击、近战、夜潮、受击与地牢入口，以及跨局、同对象重新登记、碰撞中换代、无效坐标、额外字段和过期命令。
 
 ## 玩家生命与法力
 
@@ -42,12 +51,12 @@
 
 ## 行为、移动与状态计时
 
-入口均由 `characters/index.ts` 导出。行为函数只读所需字段，返回本步增量，不保留实体、随机源或碰撞查询。会话按原顺序将增量应用到当前兼容对象。每只敌人重新读取玩家状态，前一只敌人造成的无敌或模式切换在同一步生效。
+入口均由 `characters/index.ts` 导出。行为函数只读所需字段，返回本步增量，不保留实体、随机源或碰撞查询。会话按原顺序提交怪物意图，登记表独占怪物字段写入。每只敌人重新读取玩家状态，前一只敌人造成的无敌或模式切换在同一步生效。
 
 - 主世界在登记、死亡、压制和硬直检查后调用 `monsterTurn(m, playerOrNull, dt, samples, blocked)`。非游玩状态传入 null。感知和调度按警戒半径与无敌时间选择目标，远处每步照常更新冷却和漫游。追击进入 17 像素内转为面对目标，冷却到期才发出攻击意图。丢失目标后沿用漫游点，到期依次采样行为等待、行为角度、特效半径，阻塞时保留旧目标。
 - 夜潮据点失效时会话执行退场命令。有效时调用 `eraserTurn(m, player, anchor, dt)`，先提交 state 并处理 touch，再执行 step 或提交 stop 和处理 hitAnchor。无锚点返回 null。两类敌人均由会话调用伤害命令，角色领域不计算伤害或锁敌。
 - `npcTurn(n, player, dt, sample)` 返回状态、移动或重新选点请求。到站先抽等待时间，再由 `npcDestination(n, route, hours, sample, blocked)` 按日程覆盖等待或尝试最多十个自由目的地。路线受阻短暂停留，自由漫游受阻重新选点。
-- 怪物与居民按实际位移调用 `monsterStride` 或 `npcStride`。完全受阻时怪物保留朝向与动画时间。地牢敌人的专属决策仍在原入口。
+- 怪物与居民按实际位移调用 `monsterStride` 或 `npcStride`。完全受阻时普通怪物保留朝向与动画时间。地牢敌人的专属决策仍在原入口。
 - `tests/integration/behavior.test.mjs` 覆盖两种城镇布局的实地图碰撞查询、连续敌人行动、无效目标、夜潮攻击次序、路线与随机抽样、移动和计时边界。
 
 ## 玩家位置、移动和状态
@@ -59,3 +68,15 @@
 - 按 `advanceProtection(dt)`、战斗冷却、`advanceTimers(dt)` 的顺序推进。`receiveHit(impact.timers)` 只接受受伤、屏障或星辉结算所需字段。`startSwing`、`advanceSwing`、`markHit`、`interrupt` 更新挥剑进度。`face`、`cast`、`barrier`、`recover`、`starlight` 处理动作和效果。旧调试脚本的属性赋值由应用适配，`session.motion` 不提供通用写入命令。
 - 回档与新局重置行，旧命令返回 false、读取抛错。销毁时调用 `dispose()`，不再接受重置。碰撞过程中换代或得到非有限坐标时丢弃结果。无新增订阅和存档字段。
 - `tests/integration/owned-motion.test.mjs` 验证无效输入、实际步行距离、技能与受击位移、跨局隔离、地牢切换、复活、回档、槽复用和销毁。
+
+### 登记与所有权检查
+
+会话从 characters 取得角色命令。调用 `entities.monsterActions(monster)?.dungeonTurn(turn, dt, terrain)` 时，角色域按本次登记的有效性决定能否提交。地形只接触临时坐标。退出或同对象重新登记后，旧命令返回失败。怪物动作内部状态按需要的字段定义，未开放整行写入接口。
+
+架构检查使用 TypeScript 解析类型声明，跟踪经数组、迭代、回调或别名取得的 Monster、Npc、Projectile。非所有者直接赋值、批量写入或把活对象交给移动碰撞会被拒绝。正反例见 [actor-writes.test.mjs](../../../tests/architecture/actor-writes.test.mjs)。
+
+居民由 `createResidents(arena, capacity)` 按本局出生点数量预留 CPU Arena。位置、目标、等待与动画计时等 16 个数值字段按列存储。reset 复用列并返回冻结视图，原视图保留离场前的位置。pick 和 advance 只接受本次登记的视图。跨局、过期、销毁和碰撞回调期间换局均拒绝提交。地图碰撞只接收临时坐标，交互点读取同一个只读视图。销毁会话先释放登记，再归还 Arena。
+
+`const cancel = residents.playMotion(npc, 'beacon', 2)` 请求两秒动作。省略时长则由调用方取消或替换。无效视图、标识或时长返回 undefined。成功返回一次调用专属的取消函数。重复取消、换局、销毁或动作已被替换时返回 false。成功的 `advance` 按 dt 推进私有 clipSeconds 列，`npc.customClip` 返回只读快照。动作不控制移动、不写入存档，也不依赖纹理。见[居民生命周期验证](../../../tests/integration/owned-residents.test.mjs)。
+
+`residents.advanceMotions(dt)` 专供主世界对话推进手势，既不选路也不移动居民。普通游玩只调用 `advance`，避免重复计时。`residents.clearMotions()` 在切场时取消手势，保留位置与行为。每个动作句柄仅可取消自己的那一次播放，销毁后两个命令均返回 false。

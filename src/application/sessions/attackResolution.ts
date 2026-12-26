@@ -17,6 +17,7 @@ import type { PlayState } from './state';
 export function createAttackResolution(
   session: Pick<
     PlayState,
+    | 'heroCastOrigin'
     | 'entities'
     | 'simTick'
     | 'activeMonsters'
@@ -200,7 +201,8 @@ export function createAttackResolution(
         crit,
       }),
     );
-    session.burst(p.x + fx * 14, p.y - 12 + fy * 12, '#7fe7ff', 6);
+    const origin = session.heroCastOrigin();
+    session.burst(origin.x, origin.y, '#7fe7ff', 6);
     session.audio.play('fireball');
   }
 

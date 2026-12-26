@@ -1,3 +1,4 @@
+import { createResidents } from '../../characters';
 import { createMenuFocus } from '../../ui';
 import { createSlotStore } from '../../saves';
 import { webSaveImport, type PickSaveFile, type webDevices } from '../../platform';
@@ -38,6 +39,10 @@ import {
   PrologueMode,
   SlashArcFx,
 } from './rules';
+
+type Devices = ReturnType<typeof webDevices>;
+type SessionDevices = Pick<Devices, 'storage' | 'openAudio' | 'lowDetail'> &
+  Partial<Pick<Devices, 'downloadJson' | 'scratchCanvas'>>;
 
 function createSaveImport(pick: PickSaveFile) {
   let generation = 0;
@@ -84,7 +89,7 @@ export function initialState(
   current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster'> & { simTick: number },
   quests = createQuests(),
   story = createStory(),
-  devices?: ReturnType<typeof webDevices>,
+  devices?: SessionDevices,
   preview = false,
   pickSaveFile = webSaveImport(),
 ) {
@@ -119,7 +124,9 @@ export function initialState(
       if (mode === 'slots' && next !== mode) saveImport.cancel();
       mode = next;
     },
+    suppressImpacts: false,
     time: 0,
+    uiTime: 0,
     worldClock,
     get hours() {
       return worldClock.hours();
@@ -138,7 +145,8 @@ export function initialState(
     resetPlayer() {
       currentPlayer = actors.reset(world.playerSpawn);
     },
-    npcs: [] as Npc[],
+    residents: createResidents(arena, Math.max(1, world.npcSpawns?.length ?? 0), preview),
+    npcs: [] as readonly Readonly<Npc>[],
     monsters: [] as Monster[],
     pickups: [] as Pickup[],
     projectiles: [] as Projectile[],
@@ -210,6 +218,7 @@ export function initialState(
     slotMsg: '',
     saveTimer: 9,
     saveImport,
+    downloadJson: devices?.downloadJson,
     get skillSel() { return focus.read('skill'); },
     panelMsg: null as string | null,
     panelMsgT: 0,
@@ -263,7 +272,7 @@ export function initialState(
     screenH: H as number,
     viewX: 0,
     viewY: 0,
-    fxCanvas: null as HTMLCanvasElement | null,
+    respawnCanvas: devices?.scratchCanvas?.(24, 32),
   };
 }
 export type PlayState = ReturnType<typeof initialState> & SessionCommands;

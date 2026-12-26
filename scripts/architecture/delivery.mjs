@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gameFiles } from '../build/game-files.mjs';
 
 // Report leaf directories so a parent barrel cannot conceal an unimplemented child.
 export function deliveryReport(files, chunks) {
@@ -81,7 +82,8 @@ async function inspectDelivery() {
     return {
       name: 'pixel-delivery',
       generateBundle(_, bundle) {
-        for (const chunk of Object.values(bundle)) {
+        for (const fileName of gameFiles(bundle)) {
+          const chunk = bundle[fileName];
           if (chunk.type !== 'chunk') continue;
           const modules = {};
           for (const [id, info] of Object.entries(chunk.modules)) {

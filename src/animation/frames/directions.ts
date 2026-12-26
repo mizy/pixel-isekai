@@ -1,16 +1,19 @@
+import { articulateHumanoid } from '../skeletal/humanoid';
+import { playRig, requestedMotion } from '../skeletal/playback';
+import { drawSkin } from '../skeletal/layers';
 import { ACTOR_ATLAS as atlas } from '../../data';
 import type { ActorSheets } from '../../assets';
 import { sampleAction, type FramePose } from '../transitions/action';
 import { drawCastRing, sampleCastRing } from '../attachments/cast';
-import { sampleBakedRoot, type Point } from '../skeletal/pose';
-import { placeFrame } from '../attachments/placement';
+import { sampleBakedRoot, sampleSkeleton, type Point } from '../skeletal/pose';
+import { frameAttachment, placeFrame } from '../attachments/placement';
 export type { FramePose } from '../transitions/action';
 
 function available(sheet: HTMLImageElement | HTMLCanvasElement | undefined, frame: number) {
   if (!sheet || ('complete' in sheet && !sheet.complete)) return false;
   const width = 'naturalWidth' in sheet ? sheet.naturalWidth : sheet.width;
   const height = 'naturalHeight' in sheet ? sheet.naturalHeight : sheet.height;
-  const right = (frame % atlas.columns + 1) * atlas.cell;
+  const right = ((frame % atlas.columns) + 1) * atlas.cell;
   const bottom = (Math.floor(frame / atlas.columns) + 1) * atlas.cell;
   return !(width < right || height < bottom);
 }
@@ -19,8 +22,26 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
   const hero = id < 2;
   const action = sampleAction(p);
   const { row, step, jump, cast } = action;
+  const w = (hero ? atlas.heroWidth : atlas.npcWidth) * (scale > 1 ? atlas.zoomFactor : 1);
+  const motion = requestedMotion(sheets, id, p);
+  if (motion)
+    return {
+      sheet: motion.actor.skin.sheet,
+      motion,
+      anchors: undefined,
+      dx: 0,
+      rise: 0,
+      rotation: 0,
+      w,
+      sx: 0,
+      sy: 0,
+      jump,
+      cast,
+    };
+  // The requested package may be absent in a replacement resource batch.
+  const baseCell = id >= atlas.castCells ? atlas.fallbackCell : id;
   let sheet: HTMLImageElement | HTMLCanvasElement = sheets.cast,
-    frame = id,
+    frame = baseCell,
     cols: number = atlas.columns;
   const combat = id === 1 ? sheets.royalSkill : sheets.skill;
   if (hero) {
@@ -37,18 +58,56 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
     if (p.moving && sheets.walkBack) {
       sheet = sheets.walkBack;
       cols = atlas.walkColumns;
-      frame = id * cols + step;
+      frame = baseCell * cols + step;
     }
   } else if (p.moving) {
     sheet = sheets.walk;
     cols = atlas.walkColumns;
-    frame = id * cols + step;
+    frame = baseCell * cols + step;
   }
   const { dx, rise, rotation } = sampleBakedRoot(p, action);
-  const w = (hero ? atlas.heroWidth : atlas.npcWidth) * (scale > 1 ? atlas.zoomFactor : 1);
+  const custom = p.customClip;
+  const requested =
+    custom && Number.isFinite(custom.seconds) ? sheets.clips?.find(id, 'custom:' + custom.id) : undefined;
+  const idle = !requested && id >= atlas.castCells ? sheets.clips?.find(id, 'custom:idle') : undefined;
+  const walk = idle?.resident && action.action === 'walk' ? sheets.clips?.find(id, 'custom:walk') : undefined;
+  const named = requested ?? walk ?? (idle?.resident ? idle : undefined);
+  if (named) {
+    const elapsed = requested && custom ? custom.seconds : action.time;
+    const baked = named.sample(p.dir, walk ? action.phase : undefined, elapsed);
+    // Undo packing once for both the body and its attachments. A high jump
+    // and an idle pose must have the same world scale and floor contact.
+    const width = w / named.framing.scale;
+    const rise = ((named.framing.baseline - atlas.foot) * width) / atlas.cell;
+    return { ...baked, dx: 0, rise, rotation: 0, w: width, jump: 0, cast: 0, custom: true };
+  }
+  const clip = sheets.clips?.find(id, action.action);
+  if (clip) {
+    const phase =
+      action.action === 'walk'
+        ? action.phase
+        : action.action === 'strike'
+          ? ((p.strike ?? 0) + 1) / 2
+          : action.action === 'jump'
+            ? action.jumpPhase
+            : action.action === 'cast'
+              ? cast
+              : undefined;
+    const baked = clip.sample(p.dir, phase, action.time);
+    // 烘焙片段已包含步态重心，保留技能性位移。
+    const root =
+      action.action === 'walk'
+        ? { dx: -1.8 * action.hurt, rise: 0, rotation: action.hurt * 0.1 }
+        : { dx, rise, rotation };
+    return { ...baked, ...root, w, jump, cast };
+  }
   const sx = (frame % cols) * atlas.cell,
     sy = Math.floor(frame / cols) * atlas.cell;
-  return { sheet, dx, rise, rotation, w, sx, sy, jump, cast };
+  const anchors =
+    hero && sheet === combat && action.action === 'cast'
+      ? atlas.castPalms[frame - atlas.castStart]
+      : undefined;
+  return { anchors, sheet, dx, rise, rotation, w, sx, sy, jump, cast };
 }
 
 export function sampleActorRig(
@@ -60,13 +119,38 @@ export function sampleActorRig(
 ) {
   const frame = sampleActorFrame(sheets, id, pose, scale);
   if (!frame.sheet) return null;
-  if (id < 2) {
+  if (id < 2 && !frame.anchors && !('motion' in frame)) {
     const index = atlas.columns * (frame.sy / atlas.cell) + frame.sx / atlas.cell;
     if (!available(frame.sheet, index)) return null;
   }
+  const action = sampleAction(pose).action;
+  const skin =
+    id < 2 || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
+  const live =
+    'motion' in frame && frame.motion
+      ? playRig(frame.motion, pose, origin, frame.w * scale)
+      : skin && !('custom' in frame) && !sheets.clips?.find(id, action)
+        ? articulateHumanoid(skin, pose, origin, frame.w * scale)
+        : undefined;
+  const placement = placeFrame(
+    live ? { ...frame, dx: 0, rise: 0, rotation: 0 } : frame,
+    pose.dir,
+    origin,
+    scale,
+  );
   return {
     frame,
-    ...placeFrame(frame, pose.dir, origin, scale),
+    ...placement,
+    live,
+    attachment(name: 'cast' | 'nearHand' | 'farHand') {
+      if (live)
+        return {
+          ...live[name],
+          layer: name === 'farHand' ? ('far' as const) : ('near' as const),
+          fallback: false,
+        };
+      return frameAttachment(placement.body, frame.anchors?.[name], name === 'farHand' ? 'far' : 'near');
+    },
     ring: sampleCastRing(frame.cast, scale),
   } as const;
 }
@@ -93,12 +177,16 @@ export function drawActorFrames(
   c.fill();
   if (ring) drawCastRing(c, ring.phase);
   c.restore();
+  if (rig.live) {
+    drawSkin(c, rig.live);
+    return true;
+  }
   c.save();
   c.translate(body.x, body.y);
   c.rotate(body.rotation);
   c.scale(body.mirror ? -scale : scale, scale);
   if (p.flash) c.filter = 'brightness(1.85)';
-  c.imageSmoothingEnabled = true;
+  c.imageSmoothingEnabled = !('custom' in frame);
   if (p.dash) {
     c.globalAlpha = 0.28;
     c.drawImage(sheet, sx, sy, atlas.cell, atlas.cell, -w / 2 - 8, (-w * atlas.foot) / atlas.cell, w, w);
@@ -107,4 +195,25 @@ export function drawActorFrames(
   c.drawImage(sheet, sx, sy, atlas.cell, atlas.cell, -w / 2, (-w * atlas.foot) / atlas.cell, w, w);
   c.restore();
   return true;
+}
+
+// Use the same source selection and half-pixel units as drawActor.
+export function sampleActorAttachment(
+  sheets: ActorSheets | null | undefined,
+  id: number,
+  pose: FramePose,
+  origin: Point,
+  scale: number,
+  name: 'nearHand' | 'farHand' | 'cast',
+) {
+  const frame = sheets && sampleActorRig(sheets, id, pose, origin, scale);
+  if (frame) return frame.attachment(name);
+  const bones = sampleSkeleton(pose);
+  const local = name === 'cast' ? bones.spell : name === 'nearHand' ? bones.near.hand : bones.far.hand;
+  return {
+    x: origin.x + ((bones.action.mirror ? -1 : 1) * local.x * scale) / 2,
+    y: origin.y + (local.y * scale) / 2,
+    layer: name === 'farHand' ? 'far' : 'near',
+    fallback: false,
+  } as const;
 }

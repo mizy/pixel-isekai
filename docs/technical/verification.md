@@ -111,3 +111,19 @@ node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
 也可追加完整试玩产生的 `.verify/v17-playtest-report.json`。inspector 仅读取快照的公开字段，profiler 汇总测量值，benchmarks 复用固定序列并核对负载规模，visualizations 把数据写入可离线浏览的 HTML。命中和高密度弹幕各采一帧。光照计数为浏览器到采样时已观测的累计绘制次数，候选点只表示最近一次 CPU 扫掠访问过的目标，最多展示 64 个。候选为空不代表场上没有角色。工具不会把缺失的测量值写成零。
 
 `tools/maps/town-routes.mjs` 的 checkTownRoutes 使用与游戏相同的地图和路标，沿每段以不大于一个像素的间距检查半径 4 的通行性。三种布局共 42 段，另有缺失出生点和途中碰撞的负例。
+
+### 骨骼工坊与角色包
+
+`pnpm test:studio` 使用桌面 Chrome 和实际 WebGPU 设备，单独验证强制 Canvas 路径。开发态检查编辑器交互、CLI、分件重导、完整角色包、NPC 同名动作、不同格号的实际像素与销毁。三视图矩阵逐帧读取 alpha 并核对世界挂点。生产游戏回归另用 `pnpm build`、`pnpm test:web-art` 和 `pnpm test:renderer`。参见[工坊手册](../art/rig-studio.md)。
+
+完整工坊验收再用 CLI 角色包中的 `actor-rig.json` 和自定义分件 PNG 启动两套实测。独立场景只登记实时骨架，逐帧核查灯柄、掌心、同名动作与逐人取消。完整游戏场景在测试服务器借用两个现有出生点，分别通过真实 WebGPU 和 Canvas 入口进入晨星镇。检查 `.verify/studio/run-*/report.json` 中的 live、town、matrix 和 issues，检查同目录的 town-webgpu.png 与 town-canvas.png。临时映射仅存于验收服务，不修改生产入口、地图或用户存档。
+
+## 网页发布复验
+
+沿用[提交与 Pages 发布检查](release-gate.md)。两份 HTML 都带有 `meta[name=pixel-build]`，生产构建从 GitHub Actions 取得提交 SHA。先确认目标提交的架构、构建、Chrome 试玩和部署任务全部成功，再用新建的 Chrome 临时上下文检查线上页面。
+
+```bash
+pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
+```
+
+本地预览使用相同路径布局，非 CI 本地构建可省略提交号。脚本不使用调试接口或请求替换。它从标题新建存档，经过序章、进镇、移动、行囊和暂停，导航到工坊，加载举灯动作并切换实时骨骼和烘焙图集，下载角色包，检查已缓存的游戏没有抢占工坊入口。再以 Canvas 继续原存档，核对移动、试播和关闭。报告、画面和导出包写入 `.verify/pages/run-*/`。独立的 `pnpm test:studio` 验证制作、绑定和接入游戏全过程。性能数据仅代表实测浏览器与设备。

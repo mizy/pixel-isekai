@@ -315,7 +315,7 @@ test('player glow starts strictly above night 0.08 and follows camera rounding',
     [90, 88, 1, 90, 88, 28],
   );
   assert.deepEqual(g[0].stops, [
-    [0, `rgba(110,225,255,${(0.26 * 0.1).toFixed(3)})`],
+    [0, `rgba(110,225,255,${(0.06 * 0.1).toFixed(3)})`],
     [1, 'rgba(80,180,255,0)'],
   ]);
   const body = rects(lit).find((o) => o.w === 56 && o.h === 56);

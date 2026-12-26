@@ -87,9 +87,9 @@ try {
     const n = g.npcs.find((x) => x.wander);
     const p = g.player;
     p.x += 160;
-    for (const other of g.npcs) if (other !== n) { other.x = 0; other.y = 0; }
-    n.x = 160 * 16 + 8; n.y = 164 * 16;
-    n.animT = 0; n.waitT = 0; n.wander = true;
+    for (const other of g.npcs) if (other !== n) g.residents.capture.stage(other, 0, 0);
+    g.residents.capture.stage(n, 160 * 16 + 8, 164 * 16);
+    g.residents.capture.direct(n, n.x, n.y - 120, true);
     g.debugCamera(n.x - 240, n.y - 210);
     const walk = new Set(), idle = new Set();
     const orig = CanvasRenderingContext2D.prototype.drawImage;
@@ -99,7 +99,7 @@ try {
       return orig.apply(this, args);
     };
     try {
-      const aim = () => { n.waitT = 0; n.targetX = n.x; n.targetY = n.y - 120; };
+      const aim = () => g.residents.capture.direct(n, n.x, n.y - 120);
       let movingUp = 0;
       for (let i = 0; i < 100 && walk.size < 4; i++) {
         await new Promise((r) => setTimeout(r, 60));
@@ -107,7 +107,7 @@ try {
         else if (n.dir !== 'up' || (!n.moving && i > 4)) aim();
       }
       // 停止指路，等它走到目标驻足，采样背面立绘。
-      n.targetX = n.x; n.targetY = n.y;
+      g.residents.capture.direct(n, n.x, n.y);
       for (let i = 0; i < 60 && idle.size < 1; i++) await new Promise((r) => setTimeout(r, 60));
       return { id: n.id, movingUp, walk: [...walk], idle: [...idle] };
     } finally {
@@ -242,7 +242,7 @@ try {
     const npcPos = g.npcs.map((n) => [n, n.x, n.y]);
     const monPos = g.monsters.map((m) => [m, m.x, m.y]);
     p.x = 200 * 16 + 8; p.y = 120 * 16 + 8;
-    for (const n of g.npcs) { n.x = 10; n.y = 10; }
+    for (const n of g.npcs) g.residents.capture.stage(n, 10, 10);
     for (const m of g.monsters) { m.x = 10; m.y = 10; }
     const camX = p.x - 200, camY = p.y - 150;
     const canvas = document.createElement('canvas'); canvas.width = 480; canvas.height = 270;
@@ -271,7 +271,7 @@ try {
       CanvasRenderingContext2D.prototype.fillRect = origFillRect;
       CanvasRenderingContext2D.prototype.fill = origFill;
       p.x = saved.x; p.y = saved.y;
-      for (const [n, x, y] of npcPos) { n.x = x; n.y = y; }
+      for (const [n, x, y] of npcPos) g.residents.capture.stage(n, x, y);
       for (const [m, x, y] of monPos) { m.x = x; m.y = y; }
     }
     return { shadowRects, ellipseFills, foot: [footX, footY] };

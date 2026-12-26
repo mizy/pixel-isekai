@@ -1,3 +1,4 @@
+import { createMonsterActions, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
 import { createRowPool, type CpuArena } from '../../memory';
 
@@ -21,6 +22,8 @@ export interface MonsterDamageReceipt {
   readonly hp: number;
   readonly lethal: boolean;
 }
+
+export type MonsterImpactReceipt = MonsterDamageReceipt & Pick<MonsterActions, 'receiveHit' | 'finishHit'>;
 
 export type MonsterLifeOutcome = 'active' | 'dead' | 'respawned' | 'suppressed' | 'retired';
 
@@ -48,14 +51,46 @@ type MonsterEntry = Monster & {
 
 export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   const pool = createRowPool<MonsterNumericField, Monster>(arena, capacity, MONSTER_NUMERIC_FIELDS);
-  const { attach, sync, release, releaseAll, has, size } = pool;
-  function damage(monster: Monster, amount: number): MonsterDamageReceipt | null {
+  const { attach, has, size } = pool;
+  // Each command set belongs to one continuous enrollment, including across sync calls.
+  const commands = new Map<Monster, MonsterActions>();
+  function actions(monster: Monster): MonsterActions | null {
+    if (!has(monster) || monster.dead) return null;
+    const cached = commands.get(monster);
+    if (cached) return cached;
+    const scope: MonsterActions = createMonsterActions(
+      monster, () => commands.get(monster) === scope && has(monster),
+    );
+    commands.set(monster, scope);
+    return scope;
+  }
+  function release(monster: Monster) {
+    commands.delete(monster);
+    return pool.release(monster);
+  }
+  function releaseAll() {
+    commands.clear();
+    pool.releaseAll();
+  }
+  function sync(world: readonly Monster[], dungeon?: readonly Monster[]) {
+    try {
+      pool.sync(world, dungeon);
+    } finally {
+      for (const m of commands.keys()) if (!has(m)) commands.delete(m);
+    }
+  }
+  function damage(monster: Monster, amount: number, mode: 'impact'): MonsterImpactReceipt | null;
+  function damage(monster: Monster, amount: number): MonsterDamageReceipt | null;
+  function damage(monster: Monster, amount: number, mode?: 'impact') {
     if (!Number.isFinite(amount) || amount <= 0 || !has(monster) || monster.dead) return null;
     const previous = pool.read(monster, 'hp');
     if (!(previous > 0)) return null;
     const hp = previous - amount;
     pool.write(monster, 'hp', hp);
-    return Object.freeze({ damage: amount, hp, lethal: hp <= 0 });
+    const result = { damage: amount, hp, lethal: hp <= 0 };
+    if (mode !== 'impact') return Object.freeze(result);
+    const { receiveHit, finishHit } = actions(monster)!;
+    return Object.freeze({ ...result, receiveHit, finishHit });
   }
   function advanceTimers(monster: MonsterEntry, dt: number, scene: 'world' | 'dungeon') {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || (scene === 'dungeon' && monster.dead))
@@ -80,6 +115,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   }
   function defeat(monster: MonsterEntry, permanent: boolean) {
     if (!has(monster) || monster.dead) return false;
+    commands.delete(monster);
     monster.dead = true;
     pool.write(monster, 'hp', 0);
     monster.respawnT =
@@ -93,6 +129,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function suppress(monster: MonsterEntry) {
     if (!has(monster)) return false;
     const alive = !monster.dead;
+    commands.delete(monster);
     monster.dead = true;
     pool.write(monster, 'hp', 0);
     monster.respawnT = Infinity;
@@ -161,6 +198,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   // without touching hp, position or timers.
   function retire(monster: MonsterEntry): MonsterLifeResult | null {
     if (!has(monster)) return null;
+    commands.delete(monster);
     monster.dead = true;
     monster.respawnT = Infinity;
     return snapshot('retired', monster);
@@ -173,6 +211,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     has,
     size,
     damage,
+    actions,
     advanceLife,
     retire,
     advanceTimers,

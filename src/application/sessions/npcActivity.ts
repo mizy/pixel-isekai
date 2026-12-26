@@ -1,10 +1,8 @@
-import type { Interactable } from '../../data';
-import { npcTurn, npcStride, npcDestination } from '../../characters';
-import { townRoutes } from '../../data';
+import { townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 
 export function createNpcActivity(
-  session: Pick<PlayState, 'player' | 'interactables' | 'npcs' | 'rng' | 'pickNpcTarget' | 'world' | 'hours'>,
+  session: Pick<PlayState, 'player' | 'interactables' | 'npcs' | 'rng' | 'residents' | 'world' | 'hours'>,
 ) {
   function findInteractable(): Interactable | null {
     const p = session.player;
@@ -21,27 +19,23 @@ export function createNpcActivity(
     return best;
   }
 
-  const sample = () => session.rng.behavior();
-
+  const navigation = {
+    routes: townRoutes,
+    sample: () => session.rng.behavior(),
+    blocked: (fromX: number, fromY: number, x: number, y: number, radius: number) =>
+      session.world.circleBlocked(x, y, radius) || !session.world.navigation.reachable(fromX, fromY, x, y),
+    move: (point: { x: number; y: number }, dx: number, dy: number, radius: number) =>
+      session.world.moveWithCollision(point, dx, dy, radius),
+  };
 
   function updateNpcs(dt: number): void {
     for (const n of session.npcs) {
-      const { state, step, choose } = npcTurn(n, session.player, dt, sample);
-      Object.assign(n, state);
-      if (choose) session.pickNpcTarget(n);
-      if (!step) continue;
-      const { x, y } = n;
-      session.world.moveWithCollision(n, step.vx, step.vy, step.radius);
-      const stride = npcStride(step, Math.hypot(n.x - x, n.y - y), n.animT, !!townRoutes[n.id]);
-      if (stride.choose) session.pickNpcTarget(n);
-      Object.assign(n, stride.state);
+      session.residents.advance(n, session.player, dt, session.hours, navigation);
     }
   }
 
   function pickNpcTarget(n: PlayState['npcs'][number]): void {
-    const blocked = (x: number, y: number, r: number) =>
-      session.world.circleBlocked(x, y, r) || !session.world.navigation.reachable(n.x, n.y, x, y);
-    Object.assign(n, npcDestination(n, townRoutes[n.id], session.hours, sample, blocked));
+    session.residents.pick(n, session.hours, navigation);
   }
   return {
     findInteractable,

@@ -19,3 +19,29 @@
 ## 资源租期
 
 网页启动时调用 `const bundle = createAssetLibrary().acquire()`，等待 `bundle.ready`。多场景独立加载时复用同一个 library，每个场景分别 acquire。图片以完整网址为键合并请求。释放一方不会终止其他使用方的请求，最后一次 `bundle.release()` 取消未完成的请求，释放后的结果不能挂回页面。失败条目可以重试。可选参数为闲置图片字节预算，按解码宽高乘四估算，默认零。超预算时按最近使用顺序先淘汰最早闲置的图片。GPU 纹理由 graphics 独立释放。普通离场释放，进入浏览器往返缓存时保留。
+
+### 分层烘焙图集
+
+[图集登记表](../../../src/assets/atlases/clips.ts) 的每项包含角色格号 cell、源角色 actorId、相对 public/assets 的 image，以及静态导入的 attachments.json 数组 manifest。加载器从同一资源批次取得图像并随批次释放。每个角色每种动作只能登记一份。缺图时沿用现有图集，身份、矩形、时长、脚底或挂点不合法时拒绝发布该资源包。未审核的示例不会进入正式登记表。
+
+[端到端数据测试](../../../tests/integration/clip-playback.test.mjs) 将三视图分层稿实际烘焙并交给 loadActorClips。读取方只取得按动作查询的接口，不能改动索引和已采样的坐标。
+
+### Web 敌人与掉落图标
+
+资源批次持有敌人图集和居民步态条。高清图解码失败时顺序尝试兼容图，渲染方使用相同逻辑尺寸和脚底。居民步态逐格裁剪，防止邻格污染。调用方通过 `drawPickup(ctx, kind, x, y)` 传入已计算起伏的落点。资源模块只绘制，类型由 data 的 PickupKind 限定，拾取与消失时间仍由游戏控制。见 [Web 动作验收](../../art/web-animation-review.md)。
+
+### 主角皮肤与居民专属步态
+
+资产批次为两套主角装束分别执行一次 `bindHero(source)`，返回共享只读部件描述、纹理与脚底阴影。部件从 96 像素格提取，枢轴相对部件左上角。帧循环只读取图集，不重新拆件。米拉与罗莎通过 clips 登记，单张图解码失败不影响其他角色。哥布林王使用同域的离散关节曲线生成绘制参数，缓存仍由 animation 持有。[部件和源文件](../../art/character-rigs.md)
+
+### 居民战斗皮肤
+
+`ActorClipSource.parts` 可选，指向本角色 720×144 部件源。加载器按 cell 登记 `HumanoidSkin`，日常走路仍先选用八步图集。缺少单个部件源时仅该角色回退。新增同类居民只改绑定参数、重烘焙并登记素材。资产域持有纹理与枢轴，动作曲线属于 animation，游戏规则属于 combat。见[重建说明](../../art/character-rigs.md)。
+
+[骨骼工坊](../../art/rig-studio.md) 使用 `custom:<id>` 登记命名动作，id 允许字母、数字、下划线与短横线。loadActorClips 以格号和动作组合隔离片段，同一格可同时登记多个不同动作。输入为 game-clip.json 及调用方提供的图片加载器。加载器返回独立只读索引，无须改写角色状态或覆盖待机槽。
+
+完整角色包的 `target.actorId` 对应地图 spawn.id，`target.cell` 独立于基础皮肤。仅当新格号、`resident: true` 与已加载的待机动作同时成立时，`residentCell(actors, npc)` 才命中该居民。先查烘焙登记，再查实时骨骼，最后使用原头像格号和默认格 12。单个加载批次内同一格号的动作须属于同一角色，居民 ID 不得重复。加载时复制并冻结 framing 的倍率和基准线，保留旧清单兼容。
+
+`createAssetLibrary().acquire(rigSources)` 接收审核后的 `ActorRigSource[]`。批次持有图片，调用方在结束时执行 `lease.release()`。也可调用 `loadActorRigs(sources, skins, loadImage, clips)` 绑定已有资源。加载器验证父子拓扑、三视图、动作与引用、图像选区和跨登记冲突。额外分件追加到独立画布，合成尺寸不超过 4096×4096。无新增贴图时共享原皮肤，缺少皮肤或贴图时跳过该角色。返回的库仅提供 find 与 residentCell，动作曲线只读，播放时钟归调用方。见[加载契约](../../../tests/integration/rig-loading.test.mjs)。
+
+原格号的角色 ID 在生成器、清单、步态和手势之间保持一致。米拉为 `mira / 2`，罗莎为 `rosa / 6`。同格号的实时手势与已登记的行走图集可以共存。原格号的手势不重定向地图居民，其他身份占用该格会被拒绝。

@@ -1,5 +1,5 @@
 import { COLOR } from '../../data';
-import { capturedCount, formatPlayTime, summarizeSave } from '../../saves';
+import { capturedCount, formatPlayTime, SLOT_COUNT, summarizeSave } from '../../saves';
 import type { SlotsView, TitleMenuView } from '../../ui';
 import { titleMenu, titleKeys, titleNavigation, slotNavigation, slotAction } from '../../scenes';
 import type { PlayState } from './state';
@@ -76,10 +76,13 @@ export function createTitleMenu(
   }
 
   function slotsView(): SlotsView {
-    const slots = session.slots.listSlots();
     return {
       mode: session.slotMode,
-      slots: slots.map((s) => ({ summary: s ? summarizeSave(s) : null })),
+      slots: Array.from({ length: SLOT_COUNT }, (_, index) => {
+        const slot = session.slots.inspectSlot(index);
+        if (slot.kind === 'unreadable') return { summary: '无法读取 · 覆盖前请检查存档' };
+        return { summary: slot.kind === 'readable' ? summarizeSave(slot.data) : null };
+      }),
       sel: session.slotSel,
       confirm: session.slotConfirm,
       msg: session.slotMsg,
@@ -88,7 +91,7 @@ export function createTitleMenu(
   }
 
   function slotOccupied(slot: number): boolean {
-    return session.slots.readSlot(slot) !== null;
+    return session.slots.inspectSlot(slot).kind !== 'empty';
   }
 
   function mainSlotAction(slot: number): void {

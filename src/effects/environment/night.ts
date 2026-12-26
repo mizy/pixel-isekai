@@ -87,7 +87,7 @@ export function paintNightGlow(ctx: CanvasRenderingContext2D, view: NightEnviron
       const px = Math.round(view.player.x - camX);
       const py = Math.round(view.player.y - camY - 12);
       const g = ctx.createRadialGradient(px, py, 1, px, py, 28);
-      g.addColorStop(0, `rgba(110,225,255,${(0.26 * night).toFixed(3)})`);
+      g.addColorStop(0, `rgba(110,225,255,${(0.06 * night).toFixed(3)})`);
       g.addColorStop(1, 'rgba(80,180,255,0)');
       ctx.fillStyle = g;
       ctx.fillRect(px - 28, py - 28, 56, 56);

@@ -308,6 +308,7 @@ export type SessionCommands = {
   renderDepthEntities(ctx: CanvasRenderingContext2D, camX: number, camY: number, overlay?: boolean): void;
   renderNpcDecor(ctx: CanvasRenderingContext2D, n: Npc, camX: number, camY: number): void;
   renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
+  heroCastOrigin(): Readonly<{ x: number; y: number }>;
   heroPose(): import('../../animation').FramePose;
   drawHeroSprite(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;
   renderLockOn(ctx: CanvasRenderingContext2D, camX: number, camY: number): void;

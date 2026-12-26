@@ -1,4 +1,10 @@
-import { sampleActorRig, sampleMonsterFrame, type FramePose, type MonsterFrameResolver } from '../../animation';
+import {
+  visitSkin,
+  sampleActorRig,
+  sampleMonsterFrame,
+  type FramePose,
+  type MonsterFrameResolver,
+} from '../../animation';
 export const WORLD_ACTOR_SCALE = 0.85;
 /**
  * Pure, read-only adapter from Game.sceneSnapshot() + World.visibleTerrainChunks()
@@ -9,10 +15,16 @@ export const WORLD_ACTOR_SCALE = 0.85;
  * No runtime Game import, no screen Canvas upload, no state ownership.
  * Unsupported states and art return null so the Canvas 2D path stays active.
  */
-import { CAST_CELL, entityFrameCol, type ActorSheets, type Assets } from '../../assets';
+import { residentCell, entityFrameCol, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
 import { DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
-import { groundPatch, sceneBackground, type SceneInput, type SceneTextureSource, type WorldSprite } from '../../graphics';
+import {
+  groundPatch,
+  sceneBackground,
+  type SceneInput,
+  type SceneTextureSource,
+  type WorldSprite,
+} from '../../graphics';
 import type { TerrainChunkHandle, World } from '../../world';
 import { worldLighting, type LightQuery } from './lights';
 import type { SceneActorSnapshot, SceneSnapshot, SnapshotProjectile } from './snapshot';
@@ -66,30 +78,70 @@ function animStateOf(actor: SceneActorSnapshot): AnimState {
   };
 }
 
-function actorSprite(
+function appendActor(
   actor: SceneActorSnapshot,
   actors: ActorSheets,
   cell: number,
   pose: FramePose,
-  layers?: WorldSprite[],
-): WorldSprite | null {
+  layers: WorldSprite[],
+): boolean {
   const rig = sampleActorRig(actors, cell, pose, actor, WORLD_ACTOR_SCALE);
-  if (!rig) return null;
+  if (!rig) return false;
   const { root, body, frame, ring } = rig;
   const { sheet, sx, sy } = frame;
   const source = ring && pose.castFrame?.(ring.phase);
-  if (layers && ring && source) {
+  if (ring && source) {
     layers.push({
       id: actor.id + ':cast',
       texture: { source },
-      x: root.x, y: root.y,
-      width: ring.width, height: ring.height,
-      anchorX: 0.5, anchorY: 0.5,
+      x: root.x,
+      y: root.y,
+      width: ring.width,
+      height: ring.height,
+      anchorX: 0.5,
+      anchorY: 0.5,
       sortY: actor.y - 0.001,
       mirrorX: root.mirror,
     });
   }
-  return {
+  if (rig.live) {
+    const skeleton = rig.live;
+    layers.push({
+      id: actor.id + ':shadow',
+      texture: { source: skeleton.sheet, frame: skeleton.shadow },
+      x: root.x,
+      y: root.y,
+      anchorX: 0.5,
+      anchorY: 0.5,
+      sortY: actor.y - 0.002,
+      width: (14 - 6 * frame.jump) * WORLD_ACTOR_SCALE,
+      height: 4 * WORLD_ACTOR_SCALE,
+    });
+    let order = 0;
+    visitSkin(skeleton, (bone, pass, dx, alpha) => {
+      const part = bone.part;
+      layers.push({
+        id: actor.id + ':' + pass + ':' + bone.name,
+        texture: {
+          source: skeleton.sheet,
+          frame: { x: part.x, y: part.y, width: part.width, height: part.height },
+        },
+        x: bone.x + dx,
+        y: bone.y,
+        width: part.width * Math.abs(bone.scaleX),
+        height: part.height * bone.scaleY,
+        anchorX: part.pivotX / part.width,
+        anchorY: part.pivotY / part.height,
+        mirrorX: bone.scaleX < 0,
+        rotation: bone.rotation,
+        alpha,
+        additive: pass === 'flash'||pass==='edge',
+        sortY: actor.y - 0.0005 + order++ * 0.00001,
+      });
+    });
+    return true;
+  }
+  layers.push({
     id: actor.id,
     texture: { source: sheet, frame: { x: sx, y: sy, width: 96, height: 96 } },
     x: body.x,
@@ -101,7 +153,8 @@ function actorSprite(
     sortY: actor.y,
     rotation: body.rotation,
     mirrorX: body.mirror,
-  };
+  });
+  return true;
 }
 
 function monsterFrameSize(image: HTMLImageElement): { width: number; height: number } {
@@ -171,10 +224,10 @@ function projectileSprite(projectile: SnapshotProjectile, texture: SceneTextureS
   };
 }
 
-function buildNpcCells(npcSpawns: readonly NpcSpawn[]): Map<string, number> {
+function buildNpcCells(npcSpawns: readonly NpcSpawn[], actors: ActorSheets): Map<string, number> {
   const cells = new Map<string, number>();
   for (const spawn of npcSpawns) {
-    cells.set(spawn.id, CAST_CELL[spawn.portrait] ?? 12);
+    cells.set(spawn.id, residentCell(actors, spawn));
   }
   return cells;
 }
@@ -239,26 +292,37 @@ export function convertWorldScene(
   const actors = assets.actors;
   if (!actors) return null;
 
-  const npcCells = buildNpcCells(npcSpawns);
+  const npcCells = buildNpcCells(npcSpawns, actors);
   const ground = terrain.map(groundPatch);
 
   const sprites: WorldSprite[] = [];
   for (const actor of snapshot.actors) {
     let sprite: WorldSprite | null;
     if (actor.kind === 'player') {
-      sprite = actorSprite(actor, actors, heroCell, heroPose, sprites);
+      if (!appendActor(actor, actors, heroCell, heroPose, sprites)) return null;
+      continue;
     } else if (actor.kind === 'npc') {
       const cell = npcCells.get(npcIdOf(actor));
-      sprite =
-        cell === undefined
-          ? null
-          : actorSprite(actor, actors, cell, {
-              dir: actor.facing,
-              time: snapshot.time,
-              phase: actor.animation.phase,
-              stride: actor.animation.animT,
-              moving: actor.animation.moving,
-            });
+      if (
+        cell === undefined ||
+        !appendActor(
+          actor,
+          actors,
+          cell,
+          {
+            dir: actor.facing,
+            time: snapshot.time,
+            phase: actor.animation.phase,
+            stride: actor.animation.animT,
+            moving: actor.animation.moving,
+            customClip: actor.animation.customClip,
+            flash: actor.animation.flashT > 0,
+          },
+          sprites,
+        )
+      )
+        return null;
+      continue;
     } else if (actor.kind === 'monster') {
       sprite =
         actor.type === 'eraser' || actor.type === 'goblin_king'
@@ -278,6 +342,7 @@ export function convertWorldScene(
   }
 
   return {
+    ...(snapshot.battleParticles && { battleParticles: snapshot.battleParticles }),
     sceneId: snapshot.sceneId,
     time: snapshot.time,
     camera: { x: snapshot.camera.x, y: snapshot.camera.y, zoom: 1 },
@@ -329,7 +394,8 @@ export function buildWorldSceneInput(source: WorldSceneQuery, assets: WorldAtlas
   if (!scene) return null;
   const sceneId = snapshot.sceneId + '-' + source.sceneGeneration();
   const lighting = worldLighting(snapshot, source, source.world.lamps);
-  if (snapshot.sceneId === 'dungeon') return { ...scene, sceneId, lighting, background: sceneBackground('dungeon') };
+  if (snapshot.sceneId === 'dungeon')
+    return { ...scene, sceneId, lighting, background: sceneBackground('dungeon') };
   const { camera, viewport, actors } = snapshot;
   const scenery = source.world.visibleDecorations(
     camera.x,

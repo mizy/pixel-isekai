@@ -3,6 +3,7 @@ export { spawnMonster, TIDE_WAVE_HP } from './monsters/spawn';
 export { createMonsterRoster, MONSTER_NUMERIC_FIELDS } from './monsters/roster';
 export type {
   MonsterDamageReceipt,
+  MonsterImpactReceipt,
   MonsterLifeOutcome,
   MonsterLifeResult,
   MonsterNumericField,
@@ -21,3 +22,5 @@ export type { WalkingModifiers } from './attributes/speed';
 export type { PlayerSight } from './behavior/perception/range';
 
 export { createPlayerMotion, PLAYER_MOTION_FIELDS, type PlayerMotion } from './player/motion';
+export type { MonsterActions } from './monsters/actions';
+export { createResidents } from './npcs/residents';

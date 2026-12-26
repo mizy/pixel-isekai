@@ -76,6 +76,7 @@ export function createSaveSlots(
     | 'clockLabel'
     | 'capturedStrongholds'
     | 'saveImport'
+    | 'downloadJson'
     | 'slotSel'
     | 'slotMode'
     | 'slotConfirm'
@@ -116,7 +117,8 @@ export function createSaveSlots(
   }
 
   function saveNow(): boolean {
-    if (session.activeSlot === null || session.mode === 'title' || session.mode === 'slots') return false;
+    if (session.activeSlot === null || session.mode === 'dead') return false;
+    if (session.mode === 'title' || session.mode === 'slots') return false;
     try {
       session.saveFailed = !session.slots.writeSlot(session.activeSlot, session.collectSave(session.activeSlot));
     } catch {
@@ -126,8 +128,8 @@ export function createSaveSlots(
   }
 
   function applySave(data: SaveData): void {
+    session.activeSlot = null;
     session.resetRun();
-    session.activeSlot = data.slot;
     session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({
       level: data.player.level,
@@ -175,6 +177,7 @@ export function createSaveSlots(
     session.cam.x = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
     session.cam.y = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
     session.reconcileProgress(true);
+    session.activeSlot = data.slot;
   }
 
   function loadSlot(slot: number): boolean {
@@ -232,16 +235,10 @@ export function createSaveSlots(
       return false;
     }
     try {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pixels-end-save-slot${slot + 1}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      session.slotMsg = `已导出槽位 ${slot + 1}（pixels-end-save-slot${slot + 1}.json）`;
+      if (!session.downloadJson) throw new Error('当前环境不支持文件下载');
+      const filename = `pixels-end-save-slot${slot + 1}.json`;
+      session.downloadJson(filename, JSON.stringify(data, null, 2));
+      session.slotMsg = `已导出槽位 ${slot + 1}（${filename}）`;
       session.audio.play('trade');
       return true;
     } catch (err) {

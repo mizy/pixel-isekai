@@ -112,3 +112,11 @@ test('only the web platform accesses browser storage, consumers use injected cap
     assert.ok(scan({'src/audio/index.ts':'export const read = () => '+expr}).some(x=>x.startsWith('PLATFORM ')));
   }
 });
+
+test('sessions consume injected browser capabilities', () => {
+  const session = body => scan({'src/application/index.ts':'export {}','src/application/sessions/load.ts':body});
+  assert.deepEqual(session('export function load(read:()=>string){return read()}'),[]);
+  for (const expr of ['document.body', 'new FileReader()', 'globalThis["window"]', 'location.hostname']) {
+    assert.ok(session('export const load = () => '+expr).some(x=>x.startsWith('PLATFORM ')));
+  }
+});

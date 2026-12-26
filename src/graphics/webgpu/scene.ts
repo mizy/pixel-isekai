@@ -43,6 +43,7 @@ export interface WorldGroundPatch {
  */
 export interface WorldSprite {
   readonly mirrorX?: boolean;
+  readonly additive?: boolean;
   readonly id: string;
   readonly texture: SceneTextureRef;
   readonly x: number;
@@ -102,8 +103,14 @@ export interface SceneLighting {
   readonly lights: readonly WorldLight[];
 }
 
+/** Synchronous visitor over a frozen frame copy, in Canvas paint order. */
+export interface BattleParticles {
+  visit(consume: (x: number, y: number, size: number, color: string, opacity: number) => void): void;
+}
+
 /** One frame of read-only presentation input. */
 export interface SceneInput {
+  readonly battleParticles?: BattleParticles;
   readonly lighting?: SceneLighting;
   /** Changing this id releases per-scene sprite state. */
   readonly sceneId?: string;

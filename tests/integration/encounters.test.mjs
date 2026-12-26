@@ -133,11 +133,13 @@ function encounter(overrides = {}) {
   const calls = [];
   const boss = { x: 100, y: 100, hp: 100, maxHp: 100, bossPhase: 1, speed: 44,
     bossActive: true, attackCd: 0, animT: 0, dmg: 16, ...overrides };
+  const roster = createMonsterRoster(createCpuArena(256), 1);
+  roster.attach(boss);
   const s = {
     dungeon: { monsters: [boss], data: { rooms: [{}, {}, { x: 0 }], width: 500, height: 500,
       bossSpawn: { x: 100, y: 100 }, moveWithCollision: noop } },
     player: { x: 170, y: 100 }, audio: { play: noop }, addFloater: noop, burst: noop,
-    damagePlayer: amount => calls.push(amount), projectiles: [], entities: { projectile: shot => shot },
+    damagePlayer: amount => calls.push(amount), projectiles: [], entities: { projectile: shot => shot, monsterActions: roster.actions },
     rng: { behavior: () => { calls.push('behavior'); return 0.5; },
       combat: () => { calls.push('combat'); return 0; } },
     createMonster: (kind, x, y, role) => ({ kind, x, y, role }),

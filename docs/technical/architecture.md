@@ -862,19 +862,23 @@ flowchart TD
 ### 启动、降级与恢复
 
 1. 线上通过 HTTPS 加载，本地开发用 localhost。在调用 getContext 前选择路径。主路径动态加载 PixiJS，锁定验证过的 8.x 小版本并提交锁文件。现有 Canvas 路径可独立启动。
-2. 先检查安全上下文与 navigator.gpu，再由 Pixi 初始化设备。初始化示例如下，具体行为以锁定版本为准。
+2. 先检查安全上下文与 navigator.gpu。graphics 宿主申请设备并通过 PixiJS 8 的设备选项注入。绘制、命中特效和弹道筛选共享这台设备。以下为成功分支，完整失败清理见 [renderer.ts](../../src/graphics/webgpu/renderer.ts)。
 
 ```ts
+const adapter = await navigator.gpu.requestAdapter()
+if (!adapter) throw new Error('No WebGPU adapter')
+const device = await adapter.requestDevice({ label: 'Pixel Isekai scene' })
 const app = new Application()
-await app.init({ preference: 'webgpu', autoStart: false, width, height })
-if (app.renderer.type !== RendererType.WEBGPU) {
+await app.init({ preference: 'webgpu', gpu: { adapter, device }, autoStart: false, width, height })
+if (app.renderer.type !== RendererType.WEBGPU || app.renderer.gpu.device !== device) {
   app.destroy()
+  device.destroy()
   throw new Error('WebGPU renderer unavailable')
 }
 ```
 
-3. 上层捕获导入、初始化和首帧着色器失败，清理已创建资源并切换全新 2D 画布，重新绑定输入与尺寸监听。记录请求后端、实际后端和失败阶段。开发验收模式直接报告失败，发布模式允许回退。保留强制 Canvas 开关用于对照和回滚。
-4. [设备丢失](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost)时停止提交，优先使用锁定版渲染器的恢复机制。若无法恢复，从保留的资源描述重建一次，失败则回退。重建不重置游戏进度、不重复订阅事件。主动销毁时禁止触发重建。
+3. 首帧绘制通过设备错误检查后才显示 GPU 画布。运行中绘制采用独立错误作用域，提交后立即关闭，异步处理结果。绘制失败或 HUD 上下文不可用时销毁宿主，恢复保留的 Canvas 2D 画布及输入，只要场景可见就继续完整绘制。记录请求后端、实际后端和失败阶段。保留 `?renderer=canvas` 用于对照。可选粒子管线初始化失败只降级对应效果。
+4. [设备丢失](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost)时停止提交，断开计算连接并释放失效的缓存与订阅。使用外部注入的设备后，由应用统一调度一次宿主重建，避免 Pixi 和应用各申请一台替换设备。再次丢失或重建失败则回退。主动销毁及过期回调不触发重建。工坊仅切换试播后端，保留当前草稿。
 
 [PixiJS 8 渲染器文档](https://pixijs.com/8.x/guides/components/renderers) 仍将 WebGPU 标为实验性。升级时重跑自定义滤镜、设备恢复和移动端测试。
 
@@ -893,6 +897,26 @@ if (app.renderer.type !== RendererType.WEBGPU) {
 ```mermaid
 flowchart TD
   Source["标准角色原画与配色"] --> Views["正面、侧面、背面参考"]
+  Studio["骨骼工坊 · 项目 JSON 与 AI 指令"] --> Kit["三视图分件表、枢轴和提示词"]
+  Kit --> Views
+  Studio --> Keys["骨骼层级、共用绑定与关键帧"]
+  Studio --> Angles["视角修正、遮挡顺序与独立曲线"]
+  Angles --> Keys
+  Keys --> Def["actor-rig.json · 动作、骨骼、视角和区域"]
+  Def --> Package
+  Parts --> Extra["去重的三视图分件 PNG"]
+  Extra --> Package
+  Keys --> Pose
+  Pose --> Physics["布娃娃关节与胶囊快照"]
+  Pose --> Fit["三视图整段边界 · 相同缩放与脚底基准"]
+  Fit --> Master["128 px 母版、遮罩和逐帧挂点"]
+  Master --> Game["96 px 图集与 custom 动作清单"]
+  Game --> Preview["独立场景 · PixiJS 8 WebGPU / Canvas"]
+  Game --> Package["角色包 · 游戏格号、居民 ID、同名动作隔离"]
+  Package --> Preview
+  Package --> Review{"审核后登记？"}
+  Review -->|是| Registry
+  Review -->|否| Studio
   Views --> Parts["分层拆件与遮挡区域补全"]
   Parts --> Rig["逐视角绑定枢轴、层级和关节"]
   Templates["普通、裙装、长袍骨骼模板"] --> Rig
@@ -906,10 +930,19 @@ flowchart TD
   Merge --> Bake
   Bake --> QA["像素对齐、脚底锚点、循环、调色板检查"]
   QA --> Sheet["图集与逐帧挂点清单"]
-  Rig -.-> Runtime["可选实时骨骼资产"]
+  Rig --> Runtime["主角、米拉与罗莎 · 三视图部件与枢轴"]
+  Runtime --> Live["animation/skeletal · 通用人形关节链"]
+  Live --> Guide["pose-guide · 实战姿势、近远肢、剑尖、保护区"]
+  Guide --> Mask
+  Sheet --> Registered["米拉、罗莎 · 每向八步和逐帧挂点"]
+  Registered --> Registry["assets/atlases · 按角色格号与动作登记"]
+  Registry --> Library["assets · 资源租期内的图集与骨骼只读索引"]
+  Rig --> BossNote["首领使用独立像素部件与关节曲线"]
 ```
 
 保护区域保留原始像素并跟随骨骼做整像素位移。遮罩外的内容由程序复合，AI 输出只进入允许修改的区域。保留分层源文件、动作曲线和人工修正版本，以便重新烘焙。对同一批素材同时输出原始尺寸与放大预览。
+
+[骨骼工坊](../art/rig-studio.md) 维护创作项目和历史记录。编辑器与命令行共用项目校验、采样和导出。试播使用独立资源，审核后才能登记到正式角色表。
 
 ### 图 6 · 角色骨骼层次与游戏挂点
 
@@ -930,10 +963,25 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+  Resident["assets.residentCell · 居民包或原头像映射"] --> State
+  Command["residents.playMotion · 替换、到期或单次取消"] --> Clock["居民 CPU Arena · 独立播放时钟"]
+  Clock --> Snapshot["scenes · 只读动作 ID 和秒数快照"]
+  Snapshot --> State
   State["角色、动作、方向、阶段"] --> Resolve["解析视角、镜像与相位"]
   Resolve --> Mode{"可用资源"}
+  Mode -->|同名烘焙片段| Packed["还原打包倍率与基准线"]
+  Mode -->|实时动作| Motion["animation/skeletal · 分数帧、共用键与分视角键"]
+  Source["assets · 基础皮肤、分件表与骨架曲线"] --> Motion
+  Motion --> Bones
+  Packed --> Frames
   Mode -->|图集| Frames["animation/frames 采样帧与锚点"]
-  Mode -->|实时骨骼| Bones["animation/skeletal 采样骨骼姿势"]
+  Mode -->|已绑定的人形角色| Bones["animation/skeletal 实时关节姿势"]
+  Curves["三段斩击、格挡与躲闪姿势"] --> Bones
+  Bones --> Parts["visitSkin · 残影、剑轨、身体、受击亮层"]
+  Parts --> Pixi["scenes → graphics · 同一部件图集的精灵批次"]
+  Parts --> Canvas["animation · Canvas 兼容绘制"]
+  Mode -->|哥布林王| King["assets · 重锤和躯干骨骼"]
+  King --> Cached["animation · 有限姿势缓存或直接绘制"]
   Mode -->|缺失| Legacy["现有程序动画或站姿"]
   Frames --> Pose["animation/attachments 挂点与姿势"]
   Bones --> Pose
@@ -944,6 +992,22 @@ flowchart LR
 
 图集清单记录角色 ID、动作、朝向、帧矩形、时长、循环方式、脚底枢轴和手部坐标。调用方只请求动作和相位。局部挂点减去脚底枢轴后应用镜像、缩放及角色变换得到世界坐标，再统一经过相机。缺少挂点时使用预设胸前位置。切换实时骨骼后继续提供相同的挂点查询。
 
+### Web 运行时绑定
+
+主角换装选择皮肤，换武器只切换手部附件。移动相位取自 characters 的实际位移，每 26 个世界单位一周。animation 按脚底、骨盆、躯干、肩肘与双手、髋膝与双足的顺序求解。支撑期侧向脚掌反向抵消半周期位移，脚离地后向前摆回。动作优先级依次为冲刺、跳跃、显式防御姿势、挥击、施法、走路与待机。当前躲闪、格挡仅用于动作校样。受击叠加在当前姿态上。命中时刻、碰撞、技能消耗和存档不读取关节数值。
+
+对同一动作，已登记的烘焙片段优先，其次使用实时皮肤，最后由原图集和程序绘制兼容路径接管。主角的实时部件与整体图集互斥。两端共用一次姿态结果的绘制顺序与挂点，WebGPU 逐部件引用静态纹理区域。切场或取消时不复用上一动作的武器和施法挂点。美术制作与复查见[骨骼绑定与素材说明](../art/character-rigs.md)。
+
+### 从工坊接入实时角色
+
+工坊和游戏都调用 `animation.solveRigMotion`。同一套基础关节先求姿势，再从父到子叠加绑定、共用关键帧和视角修正。三视图仅在选区与局部曲线上分开。手套子骨的局部原点位于掌心。刀、灯、帽饰和人物共用静态纹理，沿遮挡次序提交。基础皮肤提供关节长度，新增分件按轴心贴合。实时模式以连续小数帧取样。烘焙模式先做整段防裁切，再恢复到同一脚底坐标系。
+
+应用通过 `startBrowser({ actorRigs })` 传入已审核定义，资源租期负责加载与释放。角色运行时只保留动作标识和时间。播放调用返回与本次请求绑定的取消函数。居民换局或销毁时旧函数失效。UI、渲染和战斗无法通过动作数据反写居民位置或判定。仅有行走、待机图集时，指定的实时手势仍优先于待机回退。正式内容不会自动扫描用户草稿。调用示例见[工坊接入](../art/rig-studio.md#让游戏实时驱动新角色)。
+
+### 人形动作与 AI 姿势引导
+
+[通用求解器](../../src/animation/skeletal/humanoid.ts) 只接收三视图皮肤、姿势、脚底和尺寸。关节长度由皮肤枢轴决定，动作曲线不按角色 ID 分支。米拉和罗莎的日常走路优先复用烘焙动作，专属动作未登记时可直接调用实时骨架。姿势导出通过同一求解器生成骨架、引导图和保护区，离线回贴时校验身份与素材版本。详见[三段挥击与新角色迁移](../art/character-rigs.md#三段挥击与新角色迁移)。
+
 ### 方向与动作复用
 
 四方向使用正、背、右侧三套分层素材，左侧镜像。八方向移动沿用四个朝向。需要独立斜向画面时再增加斜前和斜背，共五套。持剑手、文字和单侧帽饰需要独立附件或反向补图。
@@ -952,7 +1016,7 @@ flowchart LR
 
 1. 从红发角色正面开始，拆出头、躯干、双臂、双腿、裙摆和羽毛。AI 辅助补全手臂后面的衣料和裙下腿部。保存原图、透明部件、遮罩和枢轴，检查肩、腰、膝的接缝。
 2. 骨骼先生成接触、承重、经过、抬升及左右互换的八个姿势。复杂动作只重绘指定区域，最后按层级贴回原脸和帽子。固定的是部件内部像素，头部仍可跟随身体移动。AI 遮罩效果尚待验证。
-3. 离线导出每帧 96×96、每行 768×96 的行走图及逐帧手部、脚底锚点。将专属行覆盖到对应 NPC 行，缺失时保留 [townWalk](../../src/assets/index.ts) 生成的行。主角有独立四列图集和取帧表，不能直接替换。检查 [animation](../../src/animation/index.ts) 的额外起伏和旋转，避免重复。
+3. 离线导出每帧 96×96、每行 768×96 的行走图及逐帧手部、脚底锚点。按角色和动作优先选取专属行，缺失时保留 [townWalk](../../src/assets/index.ts) 生成的行。主角有独立四列图集和取帧表，不能直接替换。检查 [animation](../../src/animation/index.ts) 的额外起伏和旋转，避免重复。
 4. 对比原切片、骨骼、局部重绘和混合版本。用实际显示尺寸检查滑步、换向跳帧、脸部漂移和首尾衔接。再用长裙角色检验动作复用。
 
 ## 战斗特效与环境系统
@@ -1022,7 +1086,7 @@ fx.destroy()
 
 ### 特效验收
 
-- 同一设备、分辨率和随机种子，比较无特效、单发、十发同时命中。记录桌面和手机的帧耗时中位数、P95、峰值粒子数与渲染目标尺寸。以桌面 60 FPS、手机低档 30 FPS 为目标，尚无实测结论。
+- 同一设备、分辨率和随机种子，比较无特效、单发、十发同时命中。记录桌面和手机的帧耗时中位数、P95、峰值粒子数与渲染目标尺寸。目标为桌面 60 FPS、手机低档 30 FPS。桌面 Chrome 和触屏模拟结果见[生产构建实测](architecture-review.md#生产构建实测)，尚未测量手机真机。
 - 验证移动镜头下手部对齐、墙体遮挡和 HUD 清晰度。取消蓄力不残留，重复进出场景不重复触发，关闭特效后命中结果一致。
 
 ## 网页平台与发布
@@ -1033,10 +1097,15 @@ fx.destroy()
 flowchart TD
   TS["TypeScript 与 PixiJS 8"] --> Build["Vite 构建"]
   Data["图集、地图、动作与 WGSL"] --> Build
-  Build --> Release["同一版本的网页产物与资源清单"]
+  Studio["骨骼工坊与独立示例"] --> Build
+  Build --> Release["两个入口 · 同一提交标识"]
   Release --> Site["HTTPS 静态站点"]
-  Site --> Cache["Service Worker · 作用域与版本隔离"]
-  Site --> App["网页入口"]
+  Site --> Cache["游戏离线包 · 含共享模块和 Worker"]
+  Site --> App["游戏首页"]
+  Site --> Editor["tools/skeleton/studio/ · 在线编辑与试播"]
+  Editor --> Draft["本地草稿与下载的角色包"]
+  Draft --> Review["审核角色标识、格号和素材"]
+  Review --> Data
   Cache --> App
   App --> GPU{"WebGPU 初始化和首帧成功？"}
   Main -->|设备丢失| Retry{"本次页面已尝试重建？"}
@@ -1047,6 +1116,8 @@ flowchart TD
 ```
 
 platform/web 提供浏览器事件、存储和设备能力，input 管理输入映射，audio 处理音频解锁，assets 解析资源 URL。网页入口按部署子路径解析资源，同一构建在桌面和移动浏览器运行。游戏存档独立于应用缓存，回滚静态产物时保留玩家进度。
+
+构建从实际静态与动态依赖图中扣除工坊独占的脚本、样式和示例。游戏目录交付检查沿用同一份筛选结果，避免编辑器的引用掩盖正式游戏缺失的实现。Service Worker 只对游戏根路径和 `index.html` 导航返回游戏外壳。两个入口都写入 Actions 提供的 `GITHUB_SHA`。发布后按[网页发布复验](verification.md#网页发布复验)检查提交标识、实际交互、网络和控制台。
 
 ## 系统验收标准
 
@@ -1060,6 +1131,7 @@ platform/web 提供浏览器事件、存储和设备能力，input 管理输入�
 | 游戏模拟 | 相同输入与随机种子在关闭表现、WebGPU 和兼容显示下得到一致的伤害、掉落及任务结果 |
 | 世界与交互 | 城镇和地牢碰撞、传送落点一致。键鼠与触屏结果一致，暂停不穿透，重复领奖和余额不足不改状态 |
 | 渲染 | 确认实际后端为 WebGPU 并成功绘制自定义 WGSL 冲击波。强制初始化失败单独验证回退，不计入 WebGPU 通过 |
+| 角色动画 | 从分件建立角色和新动作，交叉核对实时骨骼、烘焙图集与游戏挂点。两个同名动作能独立播放和取消。WebGPU 和 Canvas 均在实际游戏中验收，普通批次不受影响 |
 | 生命周期 | 打断施法和离开场景后无残留监听或挂点，设备丢失能重建或回退，恢复时不重复结算 |
 | 保存与发布 | 三槽旧档往返一致，写入失败不离场，更新不清档，已缓存版本能离线启动 |
 

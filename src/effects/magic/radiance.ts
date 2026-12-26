@@ -79,25 +79,54 @@ export function plazaLight(c: Ctx, x: number, y: number, time: number, night: nu
 }
 
 export function impact(c: Ctx, x: number, y: number, r: number, t: number, color: string) {
+  if (!(r > 0 && t >= 0 && t < 1)) return;
   c.save();
-  c.translate(x, y);
-  c.globalAlpha *= 1 - t;
-  bloom(c, 0, 0, r * 1.65, color, 0.65);
-  c.globalCompositeOperation = 'lighter';
-  c.rotate(0.45);
-  star(c, 0, 0, r * (1 - t), '#fffce3');
-  for (let i = 0; i < 10; i++) {
-    c.rotate(turn / 10);
-    const d = r * (0.35 + Math.sqrt(t) * (i % 2 ? 0.95 : 1.4));
-    c.fillStyle = i % 2 ? '#ffb537' : color;
-    c.beginPath();
-    c.moveTo(d, 0);
-    c.lineTo(d - r * 0.46, -1);
-    c.lineTo(d - r * 0.75, 0);
-    c.lineTo(d - r * 0.46, 1);
-    c.fill();
+  try {
+    c.translate(x, y);
+    c.globalAlpha *= 1 - t;
+    bloom(c, 0, 0, r * 1.65, color, 0.65);
+    c.globalCompositeOperation = 'lighter';
+
+    // 首拍亮芯迅速收束，留下空心的放射碎光，及时露出目标。
+    const flash = Math.max(0, 1 - t * 2.5);
+    const reach = Math.round(r * flash);
+    if (reach > 0) {
+      const shoulder = Math.round(reach * 0.4);
+      c.fillStyle = color;
+      c.fillRect(-reach, -1, reach * 2, 2);
+      c.fillRect(-1, -reach, 2, reach * 2);
+      c.fillStyle = '#fffce3';
+      c.fillRect(-shoulder, -2, shoulder * 2, 4);
+      c.fillRect(-2, -shoulder, 4, shoulder * 2);
+    }
+
+    const travel = Math.sqrt(t);
+    const length = Math.min(8, Math.round(r * 0.55 * (1 - t)));
+    for (let i = 0; i < 10; i++) {
+      const angle = 0.45 + (i * turn) / 10;
+      const distance = r * (0.35 + travel * (i % 2 ? 0.95 : 1.4));
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      const tipX = Math.round(dx * distance);
+      const tipY = Math.round(dy * distance);
+      c.fillStyle = i % 2 ? '#ffb537' : color;
+      // 短阶梯沿主轴延伸，半径较大的爆发也只画细线。
+      const horizontal = Math.abs(dx) > Math.abs(dy);
+      const major = Math.max(Math.abs(dx), Math.abs(dy));
+      const pixels = Math.min(Math.round(length * major), Math.max(Math.abs(tipX), Math.abs(tipY)));
+      for (let j = 1; j <= pixels; j += 2) {
+        const size = Math.min(2, pixels - j + 1);
+        const u = tipX - Math.round(dx * j / major);
+        const v = tipY - Math.round(dy * j / major);
+        if (horizontal) c.fillRect(dx > 0 ? u - size + 1 : u, v, size, 1);
+        else c.fillRect(u, dy > 0 ? v - size + 1 : v, 1, size);
+      }
+      c.fillStyle = '#fffce3';
+      c.fillRect(tipX, tipY, 1, 1);
+    }
+  } finally {
+    c.restore();
   }
-  c.restore();
 }
 
 export function sigil(c: Ctx, x: number, y: number, r: number, t: number, color: string) {

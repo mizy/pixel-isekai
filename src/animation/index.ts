@@ -1,5 +1,5 @@
 export * from './frames/actors';
-export { sampleActorFrame, sampleActorRig, type FramePose } from './frames/directions';
+export { sampleActorFrame, sampleActorRig, sampleActorAttachment, type FramePose } from './frames/directions';
 export {
   createMonsterFrameCache,
   monsterFrameBake,
@@ -18,3 +18,7 @@ export { sampleSkeleton } from './skeletal/pose';
 export { createCastFrames } from './attachments/cast';
 export { frameAttachment } from './attachments/placement';
 export { resolveReplacement, type RedrawDefinition, type LocalReplacement } from './attachments/redraw';
+export { visitSkin, drawSkin } from './skeletal/layers';
+export { rigView, rigBinding, rigDrawOrder, sampleRigKey } from './skeletal/tracks';
+export { solveRigMotion, RIG_REFERENCE_SIZE } from './skeletal/motion';
+export { articulateHumanoid } from './skeletal/humanoid';

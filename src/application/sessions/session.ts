@@ -62,6 +62,7 @@ export function createSession<Intent>(seed: number, bytes: number) {
     region,
     forecast,
     advance,
+    droppedSteps: clock.droppedSteps,
     pause,
     dispose,
     enqueue(input: Intent) {

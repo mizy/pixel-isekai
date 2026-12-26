@@ -1,7 +1,7 @@
 // 地牢 HUD 与死亡遮罩（480×270 逻辑画布；绘制只读取视图与资源）
 import { bossLabels } from './notices';
 import type { Assets } from '../../assets';
-import { drawIcon } from '../../assets';
+import { drawVitals, plaque } from './vitals';
 import { COLOR, H, W } from '../../data';
 import {
   drawBar,
@@ -19,7 +19,7 @@ export type { DungeonHudView } from './panels';
 export function drawDungeonHud(
   ctx: CanvasRenderingContext2D,
   a: Assets,
-  d: DungeonHudView,
+  d: DungeonHudView & { portraitIndex?: number },
   time: number,
   promptY?: number,
 ): void {
@@ -81,22 +81,11 @@ export function drawDungeonHud(
       drawSkillBar(ctx, a, d.skillSlots, W / 2 - 49, 234, 30, 4, time);
     return;
   }
-  // 状态面板
-  drawPanel(ctx, a.panel, 6, 6, 176, 60);
-  drawInnerBox(ctx, 12, 12, 32, 38, 0.55);
-  drawText(ctx, '觉醒', 28, 14, 10, COLOR.gold, 'center', 700);
-  drawText(ctx, String(d.level), 28, 27, 16, '#ffffff', 'center', 800);
-  drawIcon(ctx, a.icons, 0, 46, 10);
-  drawBar(ctx, 64, 11, 102, 12, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`, 10);
-  drawIcon(ctx, a.icons, 1, 46, 24);
-  drawBar(ctx, 64, 25, 102, 12, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`, 10);
-  drawIcon(ctx, a.icons, 2, 47, 40);
-  drawBar(ctx, 64, 40, 102, 10, d.exp / d.expNext, '#ffe89a', '#d09a3a', `EXP ${d.exp}/${d.expNext}`);
-
+  drawVitals(ctx, a, d, d.portraitIndex ?? 0);
   if (!d.boss) {
-    drawPanel(ctx, a.panel, 186, 6, 152, 26);
-    drawText(ctx, `${d.regionName} · ${d.roomName}`, 262, 12, 11, COLOR.gold, 'center', 700);
-    drawText(ctx, '地牢内时间与夜潮暂停', 262, 36, 10, '#c6cde6', 'center', 500, false);
+    plaque(ctx, 180, 6, 120, 31);
+    drawText(ctx, d.regionName + ' · ' + d.roomName, 240, 10, 10, COLOR.gold, 'center', 700, false);
+    drawText(ctx, '地牢内时间与夜潮暂停', 240, 23, 8, '#c6cde6', 'center', 500, false);
   }
 
   // v1.6：左下武器/连段 + 3 技能槽

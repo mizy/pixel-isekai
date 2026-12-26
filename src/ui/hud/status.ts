@@ -1,3 +1,4 @@
+import { drawVitals, plaque } from './vitals';
 import type { QuestGuide } from '../quests/guide';
 import { drawQuestTracker } from '../quests/tracker';
 import type { Assets } from '../../assets';
@@ -29,6 +30,7 @@ export interface HudSkillSlot {
 }
 
 export interface HudData {
+  portraitIndex?: number;
   hp: number;
   maxHp: number;
   mp: number;
@@ -203,7 +205,7 @@ function drawMinimap(
   ctx.fillStyle = COLOR.cyan;
   ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
   if (showDiscovery)
-    drawText(ctx, d.discoveryLine, mx + ms / 2, my + ms + 3, 9, COLOR.textDim, 'center', 600, false);
+    drawText(ctx, d.discoveryLine, mx + ms / 2, my + ms + 4, 8, COLOR.textDim, 'center', 600, false);
 }
 
 /** 移动端紧凑 HUD：只保留血/魔条 + 小地图 + 任务一行 + 3 技能槽，主体画面不被遮挡 */
@@ -272,50 +274,18 @@ export function drawHud(
     drawTouchHud(ctx, a, d, time, promptY);
     return;
   }
-  // 状态面板（左上）
-  drawPanel(ctx, a.panel, 6, 6, 176, 60);
-  // 等级牌（等级 = 觉醒度）
-  drawInnerBox(ctx, 12, 12, 32, 38, 0.55);
-  drawText(ctx, '觉醒', 28, 14, 10, COLOR.gold, 'center', 700);
-  drawText(ctx, String(d.level), 28, 27, 16, '#ffffff', 'center', 800);
-  // 生命 / 魔力 / 经验
-  drawIcon(ctx, a.icons, 0, 46, 10);
-  drawBar(ctx, 64, 11, 102, 12, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`, 10);
-  drawIcon(ctx, a.icons, 1, 46, 24);
-  drawBar(ctx, 64, 25, 102, 12, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`, 10);
-  drawIcon(ctx, a.icons, 2, 47, 40);
-  drawBar(ctx, 64, 40, 102, 10, d.exp / d.expNext, '#ffe89a', '#d09a3a', `EXP ${d.exp}/${d.expNext}`);
-
-  // 地盘面板（左上，状态面板下方）：已占据点 / 墨 / 下一夜潮 / 稳定度
-  drawPanel(ctx, a.panel, 6, 68, 176, 46);
-  ctx.fillStyle = d.tideAlert ? '#ff6b6b' : '#3b47a0';
-  ctx.fillRect(12, 76, 6, 6);
-  ctx.fillStyle = d.tideAlert ? '#ffd0d0' : '#9fa8ff';
-  ctx.fillRect(13, 77, 2, 2);
-  drawText(ctx, d.territoryLine, 22, 73, 10, COLOR.gold, 'left', 700, false);
-  if (d.tideAlert) {
-    const blink = Math.floor(time * 4) % 2 === 0;
-    ctx.fillStyle = blink ? 'rgba(255,107,107,0.26)' : 'rgba(255,107,107,0.1)';
-    ctx.fillRect(10, 84, 168, 14);
+  drawVitals(ctx, a, d, d.portraitIndex ?? 0);
+  if (d.captured > 0 || d.tideAlert || d.ink > 0) {
+    plaque(ctx, 6, 54, 166, 43);
+    drawText(ctx, d.territoryLine, 13, 59, 9, COLOR.gold, 'left', 700, false);
+    drawText(ctx, d.tideLine, 13, 71, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
+    drawText(ctx, d.strongholdLine, 13, 83, 9, COLOR.textDim, 'left', 500, false);
   }
-  drawText(
-    ctx,
-    d.tideLine,
-    12,
-    86,
-    10,
-    d.tideAlert ? '#ffc0c0' : COLOR.text,
-    'left',
-    d.tideAlert ? 700 : 500,
-    false,
-  );
-  drawText(ctx, d.strongholdLine, 12, 99, 10, COLOR.textDim, 'left', 500, false);
 
-  // 小地图（右上）
-  drawPanel(ctx, a.panel, 342, 6, 132, 140);
-  drawText(ctx, d.regionName, 349, 11, 11, COLOR.gold, 'left', 700);
-  drawText(ctx, d.clockLabel, 467, 12, 10, COLOR.textDim, 'right', 600);
-  drawMinimap(ctx, d, 350, 26, 98, time, true);
+  plaque(ctx, 360, 6, 114, 116);
+  drawText(ctx, d.regionName, 366, 11, 9, COLOR.gold, 'left', 700, false);
+  drawText(ctx, d.clockLabel, 468, 11, 8, COLOR.textDim, 'right', 600, false);
+  drawMinimap(ctx, d, 376, 23, 82, time, true);
 
   drawQuestTracker(ctx, a, d, false);
 

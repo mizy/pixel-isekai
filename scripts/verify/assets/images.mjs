@@ -109,9 +109,13 @@ export async function validateImages({ data: d, assets }, read = readFileSync) {
     for (const { icon, id } of [...d.ACTIVE_SKILLS, ...d.WEAPONS]) {
       assert(Number.isInteger(icon) && icon >= 0 && icon < 16, id + ' icon');
     }
-    for (const { guardKind } of d.STRONGHOLDS) {
+    for (const guardKind of new Set(['slime', 'goblin', ...d.STRONGHOLDS.map(s => s.guardKind)])) {
       const sprite = result.sprites[guardKind];
-      assert(sprite && sprite.width === 16 * d.SPRITE_W && sprite.height === 4 * d.SPRITE_H, guardKind);
+      const grid = [16 * d.SPRITE_W, 4 * d.SPRITE_H];
+      const original = 'public/assets/sprites/' + guardKind + '.png';
+      assert.deepEqual(dimensions(read(original), original), grid, guardKind + ' fallback');
+      assert(seen.has('public/assets/monsters/' + guardKind + '.png'), guardKind + ' HD source');
+      assert.deepEqual([sprite.width, sprite.height], grid.map(n => n * d.HD_ASSET_SCALE), guardKind);
     }
   } catch (error) {
     throw errors[0] ?? error;

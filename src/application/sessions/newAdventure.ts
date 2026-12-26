@@ -1,4 +1,4 @@
-import type { Monster, MonsterKind, MonsterRole, Npc } from '../../data';
+import type { Monster, MonsterKind, MonsterRole } from '../../data';
 import {
   EXPLORE_GRID,
   H,
@@ -89,6 +89,7 @@ export function createNewAdventure(
     | 'deathInDungeon'
     | 'resetScene'
     | 'audio'
+    | 'residents'
     | 'npcs'
     | 'world'
     | 'monsters'
@@ -167,34 +168,7 @@ export function createNewAdventure(
     session.resetScene();
     session.audio.setMusic(false);
 
-    session.npcs = session.world.npcSpawns.map((s) => {
-      const x = s.tx * TILE + 8;
-      const y = s.tz * TILE + 8;
-      return {
-        id: s.id,
-        name: s.name,
-        sprite: s.sprite,
-        portrait: s.portrait,
-        x,
-        y,
-        homeX: x,
-        homeY: y,
-        targetX: x,
-        targetY: y,
-        dir: 'down',
-        moving: false,
-        animT: session.rng.effects() * 3,
-        attackT: 0,
-        castT: 0,
-        hurtT: 0,
-        flashT: 0,
-        phase: session.rng.effects() * 4,
-        waitT: session.rng.behavior() * 2.5,
-        wander: s.wander,
-        range: s.range,
-        speed: s.speed,
-      } satisfies Npc;
-    });
+    session.npcs = session.residents.reset(session.world.npcSpawns, session.rng);
 
     session.monsters = [];
     for (const m of session.world.monsterSpawns) {

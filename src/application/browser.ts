@@ -1,9 +1,9 @@
 import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
-import { exposePreview, localPreview } from './sessions/preview';
+import { exposePreview, localPreview } from './preview';
 import { paintGpuOverlay } from './sessions/battlePainting';
 import { createFireflyKernel, createSparkKernel } from '../effects';
-import { createAssetLibrary, type Assets } from '../assets';
+import { createAssetLibrary, type Assets, type ActorRigSource } from '../assets';
 import { H, W } from '../data';
 import type { FireHitListener, FireHitSource } from '../graphics';
 import {
@@ -19,7 +19,7 @@ import { HudOverlay, WebGpuRendererHost } from '../graphics';
 import { buildWorldSceneInput as buildGpuScene } from '../scenes';
 import { createSession } from './sessions/session';
 
-export function startBrowser() {
+export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSource[] }> = {}) {
   // 《像素尽头》（Pixel's End）入口 — WebGPU 主场景和 Canvas 兼容显示，逻辑分辨率 480×270
   // 渲染升级：canvas backing 按「CSS 显示尺寸 × devicePixelRatio」动态设置（上限 6× / 2880×1620），
   // ctx.setTransform(scale,…) 后所有玩法/UI 仍用 480×270 逻辑坐标绘制，文字在最终物理像素上原生栅格化。
@@ -154,7 +154,7 @@ export function startBrowser() {
       cssHeight: parseFloat(canvas.style.height) || undefined,
       // 每帧/首帧都查询同一 Game 的最新只读快照，不持有第二份状态。
       sceneProvider: () => (game && loadedAssets ? buildGpuScene(game, loadedAssets!) : null),
-      hitSource: hitSourceOf(current),
+      hitSource: current.suppressImpacts ? undefined : hitSourceOf(current),
       timeAtTick: (tick: number) => current.time - (current.simTick - tick) * simulationStep,
       onComputeDevice(device) {
         if (generation === gpuGeneration) runtime.forecast.connect(device);
@@ -237,10 +237,15 @@ export function startBrowser() {
           return;
         }
         // 世界渲染完成后，把同一份动态效果和 HUD画到独立透明覆盖层；不截获指针。
-        if (gpuCanvas?.isConnected) {
-          gpuHud.draw(gpuCanvas, (ctx) => paintGpuOverlay(ctx, current.renderOverlay, host.drawFireflies));
-        } else {
-          gpuHud.destroy();
+        const hud = gpuCanvas && gpuHud.draw(gpuCanvas, (ctx) =>
+          paintGpuOverlay(ctx, current.renderOverlay, host.drawFireflies, host.battleParticlesDrawn),
+        );
+        if (!gpuCanvas?.isConnected || hud === 'unavailable') {
+          // Never leave a playable world without combat telegraphs and health.
+          document.body.dataset.rendererFailure = 'hud';
+          gpuFailed = true;
+          teardownGpuHost();
+          current.render();
         }
         return;
       }
@@ -357,7 +362,7 @@ export function startBrowser() {
   const unlockAudio = () => game?.unlockAudio();
   const simulate = playerStep(input, (dt) => game?.update(dt));
 
-  const bundle = createAssetLibrary().acquire();
+  const bundle = createAssetLibrary().acquire(options.actorRigs);
   let closed = false;
   const unbind = bindWebPage(
     {
@@ -417,7 +422,11 @@ export function startBrowser() {
       if (closed) return;
       loadedAssets = assets;
       const fixture = localPreview();
-      game = Game(assets, ctx, input, runtime, fixture?.inventory, fixture?.quests, fixture?.story, !!fixture);
+      const suppressImpacts = new URLSearchParams(window.location.search).get('impacts') === 'off';
+      game = Game(
+        assets, ctx, input, runtime, fixture?.inventory, fixture?.quests, fixture?.story,
+        !!fixture, suppressImpacts,
+      );
       if (fixture) hidePreview = exposePreview(game, assets, runtime, fixture);
       // 首次用户手势解锁 WebAudio（浏览器自动播放策略）
       game.audio.setHidden(document.hidden);

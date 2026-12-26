@@ -34,6 +34,16 @@ export interface MonsterFrameSelection {
   readonly anchorY: number;
 }
 
+// The public selection keeps its eight-step clock. Only the local baker
+// and its LRU need the gesture sampled alongside it.
+interface RasterSelection extends MonsterFrameSelection {
+  readonly eraserAction?: number;
+}
+
+function eraserGesture(selection: RasterSelection): number {
+  return selection.eraserAction ?? ACTION_FRAMES.idle;
+}
+
 /** Canonical state fed back into drawMonsterSprite when baking one frame. */
 export interface MonsterFrameBake {
   readonly time: number;
@@ -82,7 +92,7 @@ function normalizeAngle(angle: number): number {
   return ((angle % TAU) + TAU) % TAU;
 }
 
-function kingColumn(
+function actionColumn(
   time: number,
   phase: number,
   moving: boolean,
@@ -115,12 +125,19 @@ export function sampleMonsterFrame(
   const t = positive(time);
   const phase = positive(state.phase);
   const dir: Dir = state.dir === 'up' || state.dir === 'left' || state.dir === 'right' ? state.dir : 'down';
+  if (kind !== 'eraser' && kind !== 'goblin_king') return null;
+  const column = Math.max(0, Math.min(ACTION_FRAMES.hurt + 1, actionColumn(
+    t, phase, !!state.moving, positive(state.animT),
+    positive(state.attackT), positive(state.castT), positive(state.hurtT),
+  )));
   if (kind === 'eraser') {
     const flash = finite(state.flashT) > 0 || finite(state.hurtT) > 0;
     const variant: MonsterFrameVariant = flash ? 'flash' : 'normal';
     const cycle = normalizeAngle(t * ERASER_FRAME.rate + phase);
     const step = Math.min(ERASER_FRAME.steps - 1, Math.floor((cycle / TAU) * ERASER_FRAME.steps));
-    return {
+    const active = column < ACTION_FRAMES.idle || column >= ACTION_FRAMES.attack;
+    const frame: RasterSelection = {
+      ...(active ? { eraserAction: column } : {}),
       kind: 'eraser',
       key: `eraser:${variant}:${step}`,
       variant,
@@ -133,42 +150,8 @@ export function sampleMonsterFrame(
       anchorX: ERASER_FRAME.anchorX,
       anchorY: ERASER_FRAME.anchorY,
     };
+    return frame;
   }
-  if (kind !== 'goblin_king') return null;
-  const anim = {
-    moving: !!state.moving,
-    animT: positive(state.animT),
-    attackT: positive(state.attackT),
-    castT: positive(state.castT),
-    hurtT: positive(state.hurtT),
-  };
-  const column = Math.max(
-    0,
-    Math.min(
-      ACTION_FRAMES.hurt + 1,
-      entityFrameCol(
-        {
-          x: 0,
-          y: 0,
-          dir,
-          moving: anim.moving,
-          animT: anim.animT,
-          attackT: anim.attackT,
-          castT: anim.castT,
-          hurtT: anim.hurtT,
-          flashT: positive(state.flashT),
-          phase,
-        },
-        t,
-        {
-          time: t,
-          camX: 0,
-          camY: 0,
-          ...kingTiming,
-        },
-      ),
-    ),
-  );
   const variant: MonsterFrameVariant =
     finite(state.flashT) > 0 ? 'flash' : state.telegraph === true ? 'telegraph' : 'normal';
   const row = DIR_ROW[dir] ?? 0;
@@ -194,10 +177,29 @@ function findKingIdlePhase(column: number, targetAngle: number): { time: number;
       const time = step * 0.05;
       const phase = targetAngle - 4 * time + TAU * lap;
       if (phase < 0) continue;
-      if (kingColumn(time, phase, false, 0, 0, 0, 0) === column) return { time, phase };
+      if (actionColumn(time, phase, false, 0, 0, 0, 0) === column) return { time, phase };
     }
   }
   return { time: 0, phase: normalizeAngle(targetAngle) };
+}
+
+function gesture(column: number) {
+  let moving = false;
+  let animT = 0;
+  let attackT = 0;
+  let castT = 0;
+  let hurtT = 0;
+  if (column < ACTION_FRAMES.idle) {
+    moving = true;
+    animT = (column - ACTION_FRAMES.walk + 0.5) / kingTiming.walkRate;
+  } else if (column >= ACTION_FRAMES.attack && column < ACTION_FRAMES.cast) {
+    attackT = kingTiming.attackDuration * (1 - (column - ACTION_FRAMES.attack + 0.5) / 4);
+  } else if (column >= ACTION_FRAMES.cast && column < ACTION_FRAMES.hurt) {
+    castT = kingTiming.castDuration * (1 - (column - ACTION_FRAMES.cast + 0.5) / 4);
+  } else if (column >= ACTION_FRAMES.hurt) {
+    hurtT = kingTiming.hurtDuration * (column === ACTION_FRAMES.hurt ? 0.75 : 0.25);
+  }
+  return { moving, animT, attackT, castT, hurtT };
 }
 
 /** Canonical draw state that reproduces a selection through drawMonsterSprite. */
@@ -205,14 +207,10 @@ export function monsterFrameBake(selection: MonsterFrameSelection): MonsterFrame
   if (selection.kind === 'eraser') {
     const step = Math.max(0, Math.min(ERASER_FRAME.steps - 1, selection.column));
     return {
-      time: ((step / ERASER_FRAME.steps) * TAU) / ERASER_FRAME.rate,
+      ...gesture(eraserGesture(selection)),
+      time: (((step + 0.5) / ERASER_FRAME.steps) * TAU) / ERASER_FRAME.rate,
       phase: 0,
       dir: selection.dir,
-      moving: false,
-      animT: 0,
-      attackT: 0,
-      castT: 0,
-      hurtT: 0,
       flashT: selection.variant === 'flash' ? 0.1 : 0,
       bossTelegraph: 0,
       stunT: 0,
@@ -222,11 +220,6 @@ export function monsterFrameBake(selection: MonsterFrameSelection): MonsterFrame
   const targetAngle = Math.asin(Math.max(-1, Math.min(1, selection.sway / 2)));
   let time = 0;
   let phase = 0;
-  let moving = false;
-  let animT = 0;
-  let attackT = 0;
-  let castT = 0;
-  let hurtT = 0;
   if (column === ACTION_FRAMES.idle || column === ACTION_FRAMES.idle + 1) {
     const solved = findKingIdlePhase(column, targetAngle);
     time = solved.time;
@@ -234,26 +227,12 @@ export function monsterFrameBake(selection: MonsterFrameSelection): MonsterFrame
   } else {
     time = selection.variant === 'telegraph' ? Math.PI / 48 : 0;
     phase = normalizeAngle(targetAngle - 4 * time);
-    if (column < ACTION_FRAMES.idle) {
-      moving = true;
-      animT = (column - ACTION_FRAMES.walk + 0.5) / kingTiming.walkRate;
-    } else if (column >= ACTION_FRAMES.attack && column < ACTION_FRAMES.cast) {
-      attackT = kingTiming.attackDuration * (1 - (column - ACTION_FRAMES.attack + 0.5) / 4);
-    } else if (column >= ACTION_FRAMES.cast && column < ACTION_FRAMES.hurt) {
-      castT = kingTiming.castDuration * (1 - (column - ACTION_FRAMES.cast + 0.5) / 4);
-    } else if (column >= ACTION_FRAMES.hurt) {
-      hurtT = kingTiming.hurtDuration * (column === ACTION_FRAMES.hurt ? 0.75 : 0.25);
-    }
   }
   return {
     time,
     phase,
     dir: selection.dir,
-    moving,
-    animT,
-    attackT,
-    castT,
-    hurtT,
+    ...gesture(column),
     flashT: selection.variant === 'flash' ? 0.1 : 0,
     bossTelegraph: selection.variant === 'telegraph' ? 0.2 : 0,
     stunT: 0,
@@ -329,10 +308,15 @@ export function createMonsterFrameCache(options: MonsterFrameCacheOptions): Mons
   let builds = 0;
   return Object.freeze({
     resolve(selection: MonsterFrameSelection): HTMLCanvasElement | null {
-      const existing = frames.get(selection.key);
+      // Public eraser keys remain eight clock steps per variant. A cached
+      // raster also owns a facing and pose, unlike the clock itself.
+      const key = selection.kind === 'eraser'
+        ? `${selection.key}:${selection.dir}:${eraserGesture(selection)}`
+        : selection.key;
+      const existing = frames.get(key);
       if (existing) {
-        frames.delete(selection.key);
-        frames.set(selection.key, existing);
+        frames.delete(key);
+        frames.set(key, existing);
         return existing;
       }
       const canvas = rasterize(selection);
@@ -341,7 +325,7 @@ export function createMonsterFrameCache(options: MonsterFrameCacheOptions): Mons
         const oldest = frames.keys().next().value;
         if (typeof oldest === 'string') frames.delete(oldest);
       }
-      frames.set(selection.key, canvas);
+      frames.set(key, canvas);
       builds++;
       return canvas;
     },

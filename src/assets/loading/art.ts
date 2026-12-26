@@ -1,7 +1,11 @@
+import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
+import { actorClips, loadActorClips } from '../atlases/clips';
+import type { ActorRigLibrary, ActorRigSource } from '../atlases/rig-model';
+import { loadActorRigs } from '../atlases/rigs';
 import { createImageCache } from '../cache/images';
 import { createFireballTexture } from '../textures/fireball';
 import { createImageBatch, readImage } from './images';
-import { PORTRAIT_HD_SIZE } from '../../data';
+import { ACTOR_ATLAS, PORTRAIT_HD_SIZE } from '../../data';
 import { royalSheet, townWalk } from '../atlases/draw';
 
 export { drawEntitySprite, drawMonsterSprite, drawSpriteFrame, entityFrameCol } from '../atlases/draw';
@@ -102,6 +106,9 @@ export interface ModernAssets {
 }
 
 export interface ActorSheets {
+  readonly skins?: readonly (HumanoidSkin | undefined)[];
+  readonly clips?: Awaited<ReturnType<typeof loadActorClips>>;
+  readonly rigs?: ActorRigLibrary;
   cast: HTMLImageElement;
   hero: HTMLImageElement;
   skill: HTMLImageElement;
@@ -111,6 +118,16 @@ export interface ActorSheets {
   /** 背面（朝上走）的 16 格立绘与 8 步行走条；缺图时回退到正面 */
   castBack?: HTMLImageElement | null;
   walkBack?: HTMLCanvasElement | null;
+}
+
+/** Missing or unaudited resident packs keep the established portrait mapping. */
+export function residentCell(actors: ActorSheets | null, npc: Readonly<{ id: string; portrait: number }>) {
+  return (
+    actors?.clips?.residentCell?.(npc.id) ??
+    actors?.rigs?.residentCell(npc.id) ??
+    CAST_CELL[npc.portrait] ??
+    ACTOR_ATLAS.fallbackCell
+  );
 }
 
 export interface Assets {
@@ -214,9 +231,9 @@ async function loadEnvAssets(
 
 export function createAssetLibrary(idleBudget = 0) {
   const cache = createImageCache(readImage, idleBudget);
-  function acquire() {
+  function acquire(rigSources: readonly ActorRigSource[] = []) {
     const images = createImageBatch(cache);
-    const ready = loadBundle(images)
+    const ready = loadBundle(images, structuredClone(rigSources))
       .then((assets) => {
         if (images.signal.aborted) throw new DOMException('Assets released', 'AbortError');
         return assets;
@@ -230,8 +247,8 @@ export function createAssetLibrary(idleBudget = 0) {
   return Object.freeze({ acquire });
 }
 
-export async function loadAssets(): Promise<Assets> {
-  const bundle = createAssetLibrary().acquire();
+export async function loadAssets(rigSources: readonly ActorRigSource[] = []): Promise<Assets> {
+  const bundle = createAssetLibrary().acquire(rigSources);
   try {
     return await bundle.ready;
   } finally {
@@ -239,7 +256,10 @@ export async function loadAssets(): Promise<Assets> {
   }
 }
 
-async function loadBundle(images: ReturnType<typeof createImageBatch>): Promise<Assets> {
+async function loadBundle(
+  images: ReturnType<typeof createImageBatch>,
+  rigSources: readonly ActorRigSource[],
+): Promise<Assets> {
   const { loadImage, loadFirst, loadOptional } = images;
   const base = `${import.meta.env.BASE_URL}assets/`;
   const [
@@ -263,6 +283,7 @@ async function loadBundle(images: ReturnType<typeof createImageBatch>): Promise<
     guild,
     paving,
     castBack,
+    residents,
     ...hdImgs
   ] = await Promise.all([
     loadImage(`${base}ui/panel.png`),
@@ -278,8 +299,8 @@ async function loadBundle(images: ReturnType<typeof createImageBatch>): Promise<
     loadOptional(`${base}web/phone.webp`),
     loadOptional(`${base}web/canvas.webp`),
     loadOptional(`${base}web/window.webp`),
-    loadImage(`${base}sprites/slime.png`),
-    loadImage(`${base}sprites/goblin.png`),
+    loadFirst([`${base}monsters/slime.png`, `${base}sprites/slime.png`]),
+    loadFirst([`${base}monsters/goblin.png`, `${base}sprites/goblin.png`]),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
     loadOptional(base + 'web/dawn-skill.webp'),
@@ -288,9 +309,24 @@ async function loadBundle(images: ReturnType<typeof createImageBatch>): Promise<
     loadOptional(base + 'web/guild.webp'),
     loadOptional(base + 'web/paving.webp'),
     loadOptional(base + 'web/dawn-cast-back.webp'),
+    Promise.all(
+      actorClips
+        .filter((clip) => clip.parts)
+        .map(async ({ cell, parts }) => {
+          const image = await loadOptional(base + parts);
+          return { cell, skin: image ? bindResidentSkin(image, cell) : undefined };
+        }),
+    ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
   const sprites = { slime, goblin };
+  const royal = hero ? royalSheet(hero) : undefined;
+  const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
+  for (const { cell, skin } of residents) skins[cell] = skin;
+  const imageForActor = (path: string) => loadOptional(base + path);
+  const clips = people && hero && skill ? await loadActorClips(actorClips, imageForActor) : undefined;
+  const rigs =
+    clips && rigSources.length ? await loadActorRigs(rigSources, skins, imageForActor, clips) : undefined;
   const portraitsHd: Record<string, HTMLImageElement> = {};
   PORTRAIT_HD_IDS.forEach((id, i) => {
     const img = hdImgs[i];
@@ -303,10 +339,13 @@ async function loadBundle(images: ReturnType<typeof createImageBatch>): Promise<
     actors:
       people && hero && skill
         ? {
+            clips,
+            rigs,
             cast: people,
             hero,
             skill,
-            royal: royalSheet(hero),
+            royal: royal!,
+            skins: Object.freeze(skins),
             royalSkill: royalSheet(skill),
             walk: townWalk(people),
             castBack: castBack ?? null,
