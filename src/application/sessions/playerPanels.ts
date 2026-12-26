@@ -6,7 +6,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'cam', 'input', 'mode',
@@ -110,6 +110,10 @@ export function createPlayerPanels(
   function buildInventory(): InventoryView {
     const nextWeapon = session.nextWeapon();
     return playerInventory({
+      pending: session.progression.pending(),
+      power: session.skills.power ?? 0,
+      guard: session.skills.guard ?? 0,
+      setBonus: session.pages?.relics.setBonus() ?? 0,
       player: session.player,
       outfit: session.currentOutfit(),
       hasOutfit: session.hasAdventurerOutfit(),

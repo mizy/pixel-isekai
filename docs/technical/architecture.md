@@ -223,10 +223,12 @@ flowchart TB
     Shader["WGSL、特效参数、材质"] --> Catalog
   end
   subgraph Simulation["application 组装的玩法领域"]
-    Input["input · 键盘与触控绑定"] --> QueueIntents["application/player-intents · 按入队顺序消费"]
+    Input["input · 键鼠与触控绑定"] --> QueueIntents["application/player-intents · 按入队顺序消费"]
     QueueIntents --> Tick["application/simulation-steps · 固定步长模拟"]
     ClockStep["application/clocks"] --> Tick
     Tick --> World["world、characters、quests、combat"]
+    Tick --> Loadout["application/sessions 调用 progression 与 equipment"]
+    Loadout --> State
     World --> State["只读状态与场景查询"]
     World --> Events["场景事件"]
   end

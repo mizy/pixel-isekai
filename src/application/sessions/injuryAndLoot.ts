@@ -169,6 +169,7 @@ export function createInjuryAndLoot(
   function damagePlayer(dmg: number, from: Monster | null): void {
     const p = session.player;
     if (session.mode !== 'play') return;
+    if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0));
     const hit = session.vitals.damage(dmg, protectionFlags(p));
     if (!hit) return;
     const impact = playerImpact(p, session.skills.ward, from, hit);

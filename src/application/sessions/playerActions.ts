@@ -30,7 +30,7 @@ export function createPlayerActions(
     const def = session.weaponDef();
     if (!session.equipment.sword || !def) return 0;
     return (
-      SWORD_BASE_DMG + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
+      SWORD_BASE_DMG + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
     );
   }
 
@@ -49,9 +49,10 @@ export function createPlayerActions(
       return;
     }
     if (!session.inventory.spend({ potion: 1 })) return;
-    session.vitals.heal(40);
-    session.addFloater(p.x, p.y - 34, '+40', COLOR.green);
-    session.addToast('饮下回复药水：生命 +40', COLOR.green);
+    const amount = Math.min(40, p.maxHp - p.hp);
+    session.vitals.heal(amount);
+    session.addFloater(p.x, p.y - 34, `+${amount}`, COLOR.green);
+    session.addToast(`饮下回复药水 · 生命 +${amount}`, COLOR.green);
     session.burst(p.x, p.y - 14, '#ff9aa6', 8);
     session.audio.play('potion');
   }

@@ -16,8 +16,13 @@ export interface InventorySkillRow {
 }
 
 export interface InventoryView {
+  pending?: string;
+  power?: number;
+  guard?: number;
+  setBonus?: number;
+  preview?: string;
   tab: number;
-  items: readonly { name: string; icon: number; count: number; desc: string }[];
+  items: readonly { category?: number; action?: string; name: string; icon: number; count: number; desc: string }[];
   skills: readonly InventorySkillRow[];
   equips: readonly { slot: string; name: string; icon: number; desc: string; equipped?: boolean }[];
   stats: readonly { label: string; value: string }[];
@@ -30,6 +35,8 @@ export interface InventoryView {
   skillSlots?: readonly string[];
   /** 角色页属性摘要 + 高清立绘 */
   hero?: {
+    exp?: number;
+    expNext?: number;
     level: number;
     hp: number;
     maxHp: number;

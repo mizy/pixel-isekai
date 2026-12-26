@@ -9,7 +9,11 @@ type SkillFacts = Readonly<{ rank: number; locked: boolean; points: number; maxR
 type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId];
 
 export type InventoryFacts = EquipmentFacts & Readonly<{
-  player: Readonly<Pick<NonNullable<InventoryView['hero']>, 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>>;
+  pending?: string;
+  power?: number;
+  guard?: number;
+  setBonus?: number;
+  player: Readonly<Pick<NonNullable<InventoryView['hero']>, 'exp' | 'expNext' | 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>>;
   items: Readonly<Record<'potion' | 'coin' | 'ink' | 'herb' | 'gel' | 'ear' | 'scroll' | 'crown', number>>;
   skillSlots: readonly ActiveSkillId[];
   skill: (key: RankKey) => SkillFacts;
@@ -57,14 +61,14 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const outfitDef = OUTFIT_BY_ID[outfitId];
   const weapon = facts.weapon;
   const allItems = [
-    { name: '回复药水', icon: CONTROL_ICONS.potion, count: facts.items.potion, desc: 'H 饮用 · 恢复 40 生命' },
+    { category: 1, action: 'potion', name: '回复药水', icon: CONTROL_ICONS.potion, count: facts.items.potion, desc: p.hp >= p.maxHp ? '生命已满' : '点击 / H · 回复 40 生命' },
     { name: '金币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
     { name: '墨', icon: 1, count: facts.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
     ...(facts.hasOutfit
       ? [
           outfitId === 'civil'
-            ? { name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
-            : { name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '青黑拼色 · 可在装备页切换' },
+            ? { category: 1, action: 'outfit', name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
+            : { category: 1, action: 'outfit', name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '青黑拼色 · 可在装备页切换' },
         ]
       : []),
     {
@@ -85,8 +89,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       count: facts.items.ear,
       desc: `哥布林 · 铁剑、修锚或卖${SELL_PRICES.ear}金`,
     },
-    { name: '旧卷轴', icon: 10, count: facts.items.scroll, desc: '按 R 阅读 · 第 0 笔的线索' },
-    { name: '哥布林王冠', icon: 14, count: facts.items.crown, desc: '击败哥布林王的证明' },
+    { category: 3, action: 'read', name: '旧卷轴', icon: 10, count: facts.items.scroll, desc: '按 R 阅读 · 第 0 笔的线索' },
+    { category: 3, name: '哥布林王冠', icon: 14, count: facts.items.crown, desc: '任务凭证 · 不可消耗' },
   ];
   const wardUnlocked = p.level >= 2;
   const ward = facts.skill('ward');
@@ -111,7 +115,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       CONTROL_ICONS.attack,
       'J · 3 段连击',
       facts.equipment.sword && weapon
-        ? `${weapon.name} · 每段 ${facts.swordDamage} 基础伤害 · 第 3 段重击击退`
+        ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · 第 3 段重击击退`
         : '未持剑 · 先在格伦处购置学徒短剑（12 金币）',
       { kind: 'basic', equippedSlot: -1 },
     ),
@@ -133,11 +137,11 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     ),
     activeRow(
       'starlight',
-      `护盾 ${1 + (rankOf('starlight') >= 2 ? 1 : 0)} 层挡伤害 · 震退 ${6 + rankOf('starlight') * 3} 伤害 · 冷却 ${facts.skillCooldown('starlight').toFixed(1)}s`,
+      `护盾 ${1 + (rankOf('starlight') >= 2 ? 1 : 0)} 层挡伤害 · 震退 ${6 + rankOf('starlight') * 3 + Math.floor((p.level - 1) / 2)} 伤害 · 冷却 ${facts.skillCooldown('starlight').toFixed(1)}s`,
     ),
     activeRow(
       'gust',
-      `向目标方向疾冲（无敌）· 路径 ${5 + rankOf('gust') * 2} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
+      `向目标方向疾冲（无敌）· 路径 ${5 + rankOf('gust') * 2 + Math.floor((p.level - 1) / 2)} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
     ),
     activeRow(
       'crescent',
@@ -170,7 +174,19 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
         : null;
   return {
     tab: facts.panelTab,
-    items: allItems.filter((it) => it.count > 0),
+    pending: facts.pending,
+    power: facts.power,
+    guard: facts.guard,
+    setBonus: facts.setBonus,
+    preview: [
+      `攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}`,
+      `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}`,
+      '屏障、定身各 +0.4 秒', '落地伤害 +3',
+      rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
+      '路径伤害 +2', '伤害 +4 · 范围 +6px', '无敌 +0.25 秒', '疾行 +6%',
+    ][facts.skillSel],
+    items: allItems.filter(it => it.count > 0 &&
+      (facts.panelTab !== 0 || !facts.skillSel || (it.category ?? 2) === facts.skillSel)),
     skills,
     ...equipmentSummary(facts, p.level),
     readHint,
@@ -180,6 +196,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     touch: facts.touch,
     skillSlots: [...facts.skillSlots],
     hero: {
+      exp: p.exp, expNext: p.expNext,
       level: p.level,
       hp: Math.ceil(p.hp),
       maxHp: p.maxHp,

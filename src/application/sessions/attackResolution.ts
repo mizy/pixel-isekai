@@ -1,3 +1,4 @@
+import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import { spawnSwingSparks } from '../../effects';
@@ -152,7 +153,9 @@ export function createAttackResolution(
       dead: m.dead,
     }));
     let hits = 0;
+    const solid = session.activeCollision().isSolidAt;
     for (const m of targets) {
+      if (!clearStrike(p,m,solid)) continue;
       if (session.damageMonster(m, damage, 'sword', { ...options, color: def.accent }) !== null) hits++;
     }
     present(() => session.spawnSlashArc(

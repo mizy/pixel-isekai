@@ -1,15 +1,26 @@
 /** One canvas owns the pending click. Replacing the backing surface cancels it. */
-export function createPointer() {
+export function createPointer(attack?: () => boolean) {
   let target: HTMLCanvasElement | undefined;
   let width = 480;
   let height = 270;
   let offset = 0;
   let pending: { x: number; y: number } | null = null;
+  let mouse: number | null = null;
+  function release(event: PointerEvent) {
+    if (event.pointerId === mouse) mouse = null;
+  }
   function cancel() {
+    mouse = null;
     pending = null;
   }
   function press(event: PointerEvent) {
     if (!target) return;
+    if (event.pointerType === 'mouse' && event.button === 0 && attack?.()) {
+      mouse = event.pointerId;
+      pending = null;
+      target.setPointerCapture(event.pointerId);
+      return;
+    }
     const rect = target.getBoundingClientRect();
     if (!(rect.width > 0 && rect.height > 0)) return;
     pending = {
@@ -19,6 +30,9 @@ export function createPointer() {
   }
   function dispose() {
     target?.removeEventListener('pointerdown', press);
+    target?.removeEventListener('pointerup', release);
+    target?.removeEventListener('pointercancel', release);
+    target?.removeEventListener('lostpointercapture', release);
     target = undefined;
     cancel();
   }
@@ -27,6 +41,9 @@ export function createPointer() {
     dispose();
     target = canvas;
     canvas.addEventListener('pointerdown', press);
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('lostpointercapture', release);
   }
   return Object.freeze({
     attach(canvas: HTMLCanvasElement, logicalWidth: number, logicalHeight: number) {
@@ -34,6 +51,7 @@ export function createPointer() {
       height = logicalHeight;
       bindTarget(canvas);
     },
+    attacking: () => mouse !== null,
     bindTarget,
     dispose,
     cancel,
@@ -43,7 +61,7 @@ export function createPointer() {
     },
     takeClick() {
       const click = pending;
-      cancel();
+      pending = null;
       return click;
     },
   });

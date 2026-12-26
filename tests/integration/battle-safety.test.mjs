@@ -253,3 +253,15 @@ test('oversized world and sync reject before resetting the live run or recycling
   assert.equal(g.entities.projectileTracked(projectile), false);
   assert.equal(g.entities.monsterCount(), count);
 });
+
+test('防御只抵扣有效伤害，保留最低伤害，免疫期不重复结算', t=>{
+  const g=game(t);
+  const access={level:1,sword:false,hasFireball:false,rewriteUnlocked:false};
+  g.progression.grantPoints(2);
+  for(let i=0;i<4;i++)g.progression.allocate('guard',access);
+  const before=g.player.hp;
+  g.damagePlayer(8,null);
+  assert.equal(g.player.hp,before-6);
+  g.damagePlayer(8,null);
+  assert.equal(g.player.hp,before-6);
+});

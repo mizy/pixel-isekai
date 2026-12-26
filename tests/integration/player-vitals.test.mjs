@@ -146,6 +146,14 @@ test('level gains, save projection, load, reset and dispose use one generation p
   assert.equal(Reflect.set(old, 'hp', 1), false);
   assert.equal(Reflect.set(old.skillCd, 'gust', 2), false);
   assert.throws(() => old.hp, /Expired/);
+  assert.equal(save.skillCooldowns.gust, 3);
+  assert.equal(g.player.skillCd.gust, 3);
+  g.cooldowns.advance(1);
+  assert.equal(g.player.skillCd.gust, 2);
+  assert.equal(save.skillCooldowns.gust, 3);
+  // Legacy v7 saves do not carry cooldowns. Do not leak the old live timer.
+  const {skillCooldowns, ...legacy} = save;
+  g.applySave(legacy);
   const p = g.player;
   assert.deepEqual([p.hp, p.maxHp, p.mp, p.maxMp, p.skillCd.gust], [37, 100, 12.75, 40, 0]);
   g.resetRun();

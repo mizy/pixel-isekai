@@ -57,3 +57,7 @@ Game 装配玩家动作、经验结算、NPC 行动、拾取、菜单与场景�
 触屏设备在首次测量前设置触屏样式。横屏从视口扣除安全区和边距，按 480×270 等比居中。浏览器用 `mountTouchControls(handlers, CONTROL_ICONS)` 注入 data 的图标映射，仅在游玩时调用 `update(game.touchHudState())`。快照包含 `attackLocked`、`potions` 和三个技能槽，销毁时调用 `destroy()`。
 
 会话内 createPages 独占画册，按位置生成交互，支付成功才改写。resetScene 清理战斗历史，午夜清草稿。场景只通过 drawn 查询。
+
+## 基础系统 v1.15.0
+
+sessions 接收面板意图并调用成长和装备命令。确认才持久化，预览不入档。sight.ts 使用当前场景的碰撞查询判断锁定和近战遮挡。长按仅在游玩中且收招结束后再次起手。

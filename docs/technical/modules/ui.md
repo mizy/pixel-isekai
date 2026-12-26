@@ -57,3 +57,7 @@
 大世界 HUD 接受 navigation 与 combatAlpha 只读值。停滞十二秒或按住 V 查看导航，触屏由原动作键反馈冷却。
 
 paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。浏览器通过只读 HUD 输出可读的状态摘要，退出时移除。
+
+## 基础系统 v1.15.0
+
+inventoryIntents 读取分类焦点和可见物品的 action，返回 potion、read、outfit、inspect、attribute、upgrade、cancel 或 toggleWeapon 等意图。playerInventory 只读取经验、属性、装备及 pending 预览快照。点击独占本帧，无资源写入。

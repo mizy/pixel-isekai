@@ -1,7 +1,7 @@
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
 import {
-  onLake,moonlit,COLOR,
+  ACTIVE_SKILL_IDS, onLake,moonlit,COLOR,
   EXPLORE_GRID,
   H,
   STRONGHOLDS,
@@ -15,7 +15,7 @@ import { SAVE_VERSION, capturedCount, parseSaveJson, type SaveData } from '../..
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -59,6 +59,8 @@ export function createSaveSlots(
       levels: { ...session.levels },
       side: session.side,
       skillSlots: [...session.skillSlots],
+      skillCooldowns: Object.fromEntries(ACTIVE_SKILL_IDS.flatMap(id =>
+        p.skillCd?.[id] > 0 ? [[id, p.skillCd[id]]] : [])),
       items: { ...session.items },
       quest: { ...session.quest },
       strongholds: JSON.parse(JSON.stringify(session.strongholds)) as Record<StrongholdId, StrongholdSave>,
@@ -98,6 +100,10 @@ export function createSaveSlots(
       skillPoints: data.skillPoints,
       skillSlots: data.skillSlots,
     });
+    for (const id of ACTIVE_SKILL_IDS) {
+      const seconds = data.skillCooldowns?.[id];
+      if (seconds) session.cooldowns.start(id, seconds);
+    }
     session.story.restore(data.flags);
     const p = session.player;
     session.vitals.restore(p.level, session.hasAdventurerOutfit(), data.player.hp, data.player.mp);

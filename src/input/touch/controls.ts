@@ -49,11 +49,6 @@ const BUTTONS: readonly { id: TouchButtonId; label: string; cls: string }[] = Ob
   { id: 'potion', label: '药水', cls: 'h' },
 ]);
 
-/** 长按自动连击的按钮（普攻） */
-const REPEAT_IDS = Object.freeze<TouchButtonId[]>(['attack']);
-const REPEAT_DELAY = 260;
-const REPEAT_INTERVAL = 190;
-
 type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'skill1' | 'skill2' | 'skill3'>, number>>;
 
 function setIcon(el: HTMLElement, icon: number) {
@@ -140,23 +135,13 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     btn.appendChild(label);
     btn.appendChild(cd);
     let pointer: number | null = null;
-    let repeatDelay: number | null = null;
-    let repeatTimer: number | null = null;
-    const stopRepeat = (): void => {
-      if (repeatDelay !== null) window.clearTimeout(repeatDelay);
-      if (repeatTimer !== null) window.clearInterval(repeatTimer);
-      repeatDelay = null;
-      repeatTimer = null;
-    };
     releases.push(() => {
-      stopRepeat();
       if (pointer !== null) h.onUp(def.id);
       pointer = null;
     });
     const end = (ev: PointerEvent): void => {
       if (pointer !== ev.pointerId) return;
       pointer = null;
-      stopRepeat();
       btn.classList.remove('held');
       h.onUp(def.id);
     };
@@ -172,14 +157,6 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
       }
       btn.classList.add('held');
       h.onDown(def.id);
-      if (REPEAT_IDS.includes(def.id)) {
-        repeatDelay = window.setTimeout(() => {
-          repeatTimer = window.setInterval(() => {
-            h.onUp(def.id);
-            h.onDown(def.id);
-          }, REPEAT_INTERVAL);
-        }, REPEAT_DELAY);
-      }
     });
     btn.addEventListener('pointerup', end);
     btn.addEventListener('pointercancel', end);

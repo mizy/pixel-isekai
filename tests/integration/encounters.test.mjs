@@ -44,6 +44,8 @@ test('controls turn toward a live lock and return to facing without replaying ac
   const m = { x: 12, y: 8, dead: false };
   const s = { player: { ...origin, dir: 'down' }, monsters: [m], actions: combat.createBattleActions(), get lockT() { return this.actions.remaining; }, get lockTarget() { return this.actions.target; },
     audio: { play: sound => sounds.push(sound) } };
+  s.world = {isSolidAt: () => false};
+  s.pages = {blocked: () => false};
   s.motion = { face(dir) { s.player.dir = dir; } };
   Object.assign(s, createBattleControls(s));
   assert.deepEqual(s.aimVec(), { x: 0, y: 1, hasTarget: false });
@@ -65,9 +67,10 @@ test('sword and area casts each settle duplicate live candidates once, ignoring 
   const hits = [];
   const s = {
     player: { ...origin, level: 1, attackStage: 2 }, actions: combat.createBattleActions(), get comboHits() { return this.actions.hits; }, skillRank: () => 1,
+    activeCollision: () => ({isSolidAt: () => false}),
     activeMonsters: () => [m, m, { ...m, dead: true }], monsterCenterY: () => 0,
     weaponDef: () => ({ reach: 1, crit: 0, knockback: 1, comboScale: [1, 1, 1] }),
-    aimVec: () => ({ x: 1, y: 0 }), rng: { combat: () => 0.079 }, swordDamage: () => 10,
+    aimVec: () => ({ x: 1, y: 0 }), particles: {setDetail: noop, spawn: noop}, rng: { effects: () => 0, combat: () => 0.079 }, swordDamage: () => 10,
     spawnSlashArc: noop, burst: noop, addHitstop: noop, addShake: noop, addFloater: noop,
     audio: { play: noop }, damageMonster: (...args) => hits.push(args),
   };
@@ -76,6 +79,11 @@ test('sword and area casts each settle duplicate live candidates once, ignoring 
   assert.deepEqual(hits.map(([target, , source]) => [target, source]), [[m, 'sword'], [m, 'skill']]);
   assert.equal(hits[0][3].crit, true);
   assert.equal(hits[0][3].stun, 0.45);
+  assert.equal(s.comboHits, 1);
+  s.activeCollision = () => ({isSolidAt: x => x > 3 && x < 7});
+  createAttackResolution(s).applySwordHit();
+  createSkillPhases(s).executeCrescent();
+  assert.equal(hits.length, 2, 'wall shields both attacks');
   assert.equal(s.comboHits, 1);
 });
 

@@ -25,6 +25,8 @@ export const SAVE_VERSION = 7;
 export const SLOT_COUNT = 3;
 
 export interface SkillRanks {
+  power?: number;
+  guard?: number;
   slash: number;
   fire: number;
   ward: number;
@@ -82,6 +84,7 @@ export interface SaveData {
   skills: SkillRanks;
   equipment: {
     sword: boolean;
+    sheathed?: boolean;
     cloak: boolean;
     amulet: boolean;
     boots: boolean;
@@ -96,6 +99,7 @@ export interface SaveData {
   levels: WeaponLevels;
   side: QuestState;
   /** v1.6：3 个主动技能槽（默认火球 / 像素改写 / 跳斩） */
+  skillCooldowns?: Partial<Record<ActiveSkillId, number>>;
   skillSlots: readonly ActiveSkillId[];
   items: Inventory;
   quest: {

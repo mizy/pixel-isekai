@@ -206,3 +206,54 @@ for (const branch of ['light', 'stone']) {
     assert.equal(g.items.ink - before.ink, branch === 'stone' ? 10 : 2);
   });
 }
+
+test('预览不扣点，换项、撤销、读档使旧确认失效，满级与锁定不消费', async () => {
+  const p = createProgression();
+  const access = {level:1,sword:true,hasFireball:false,rewriteUnlocked:false};
+  assert.equal(p.allocate('guard',access),'noPoints');
+  p.grantPoints(5);
+  assert.equal(p.allocate('fire',access),'locked');
+  const original = p.read();
+  assert.equal(p.allocate('power',access),'preview');
+  assert.equal(p.allocate('guard',access),'preview');
+  p.cancel();
+  assert.equal(p.read(),original);
+  assert.equal(p.allocate('guard',access),'preview');
+  p.restore(original);
+  assert.equal(p.pending(),undefined);
+  for (let i=0;i<3;i++){
+    assert.equal(p.allocate('guard',access),'preview');
+    assert.equal(p.allocate('guard',access),'confirmed');
+    assert.equal(p.read().skillPoints,4-i);
+  }
+  assert.equal(p.allocate('guard',access),'max');
+  assert.equal(p.allocate('slash',access),'preview');
+  assert.equal(p.allocate('slash',access),'confirmed');
+  assert.equal(p.allocate('slash',access),'preview');
+  assert.equal(p.read().skillPoints,1);
+  assert.equal(p.read().skills.slash,1);
+});
+
+test('旧档默认属性与装备，卸下保留所有权，冷却按技能限幅', async () => {
+  const {defaultSave,normalizeSave}=await load('saves');
+  const old=defaultSave();
+  const gear=createEquipment();
+  assert.equal(gear.toggleWeapon(),false);
+  gear.grantWeapon();
+  const data={...old,...gear.read()};
+  const migrated=normalizeSave(data);
+  assert.deepEqual(normalizeSave({...data,skillSlots:['fire','fire','bad']}).skillSlots,DEFAULT_SKILL_SLOTS);
+  assert.equal(migrated.skills.guard??0,0);
+  assert.equal(!!migrated.equipment.sheathed,false);
+  gear.toggleWeapon();
+  const loaded=normalizeSave({...data,...gear.read(),skills:{...data.skills,guard:99,power:-1},
+    skillCooldowns:{fire:900,jump_slash:2.5,other:12}});
+  assert.equal(loaded.skills.guard,3);
+  assert.equal(loaded.skills.power,0);
+  assert.deepEqual(loaded.skillCooldowns,{fire:0.55,jump_slash:2.5});
+  gear.restore(loaded);
+  assert.equal(gear.read().equipment.sheathed,true);
+  assert.deepEqual(gear.read().ownedWeapons,['apprentice_sword']);
+  assert.equal(gear.toggleWeapon(),true);
+  assert.equal(gear.read().equipment.sheathed,false);
+});

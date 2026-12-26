@@ -211,6 +211,7 @@ export async function playBattle({
   await press('s', 150);
   await press('w', 150);
   await press('Enter', 300);
+  await press('Enter', 260);
   s = await state();
   check('skill point allocated to 基础斩击', s.skills.slash === 1 && s.skillPoints === spBefore - 1 && s.swordDmg === swBefore + 2, {
     skills: s.skills,
@@ -239,6 +240,7 @@ export async function playBattle({
   await press('w', 140);
   await press('w', 140);
   await press('Enter', 300);
+  await press('Enter', 260);
   const fireRankAfter = await page.evaluate(() => ({
     rank: window.__pixelIsekai.game.skills.fire,
     dmg: window.__pixelIsekai.game.fireballDamage(),

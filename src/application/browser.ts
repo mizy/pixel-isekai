@@ -52,7 +52,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   document.body.dataset.gameMode = 'title';
 
   const runtime = createSession<PressIntent>(99173, 192 * 1024);
-  const input = Input(runtime.enqueue);
+  const input = Input(runtime.enqueue, () => game?.mode === 'play');
   input.attach(canvas, W, H);
   document.body.dataset.renderer = 'none';
 

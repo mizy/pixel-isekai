@@ -27,3 +27,7 @@
 ## 交易
 
 应用将报价中的 `gear.prepare({ ownedWeapons, levels, equip })` 与背包、支线和据点变更交给同一个 settlement。prepare 复制输入，拒绝过期快照、重复持有、未持有的目标和非法强化。apply 同时替换三个字段，后续步骤异常时 rollback 恢复原快照。只有整批成功才反馈和保存。见[领域及装配测试](../../../tests/integration/owned-loadouts.test.mjs)。
+
+## 基础系统 v1.15.0
+
+toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 false，成功返回 true。卸下保留 sword 任务凭证和 ownedWeapons，应用层 weaponDef() 返回 null。

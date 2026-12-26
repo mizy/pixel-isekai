@@ -1,3 +1,4 @@
+import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
@@ -125,8 +126,12 @@ export function createBattleControls(
 
   function updateAutoLock(dt: number): void {
     const p = session.player;
+    const solid = activeCollision().isSolidAt;
+    const visible = session.activeMonsters().filter(m => !m.dead &&
+      Math.abs(m.x-p.x) <= LOCK_CANCEL_RANGE && Math.abs(m.y-p.y) <= LOCK_CANCEL_RANGE + 32 &&
+      clearStrike(p,m,solid));
     const lock = stepLock(
-      p, DIR_VEC[p.dir], session.activeMonsters(), lockView, session.lockTarget, session.lockT, dt,
+      p, DIR_VEC[p.dir], visible, lockView, session.lockTarget, session.lockT, dt,
       { range: LOCK_RANGE, cancel: LOCK_CANCEL_RANGE, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
     );
     session.actions.lock(lock.target, lock.remaining);
@@ -160,6 +165,10 @@ export function createBattleControls(
     const p = session.player;
     if (!session.equipment.sword || !session.weaponDef()) {
       session.actions.buffer(false);
+      if (session.equipment.sheathed) {
+        present(() => session.addToast('武器已卸下 · 行囊装备页重新装备', COLOR.gold));
+        return;
+      }
       present(() => session.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a'));
       present(() => session.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold));
       present(() => session.audio.play('menu'));

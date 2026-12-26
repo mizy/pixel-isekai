@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue',
@@ -67,8 +67,11 @@ export function createControls(
   }
 
   // ---------- 主更新 ----------
+  let repeating = false;
   function update(dt: number): void {
     session.simTick++;
+    if (session.mode !== 'play' || !session.input.isDown('j')) repeating = false;
+    else if (session.pressed('j')) repeating = true;
     session.uiTime += dt;
     if (!freezesWorld(session.mode)) session.time += dt;
     session.audio.updateMusic();
@@ -98,6 +101,10 @@ export function createControls(
       case 'play':
         if (session.inDungeon) session.updateDungeonPlay(dt);
         else session.updatePlay(dt);
+        // Only repeat at rest. A held key never queues a hit after release.
+        if (session.mode === 'play' && repeating && !session.pressed('j') && session.weaponDef() &&
+            session.player.attackT <= 0 && session.player.attackCd <= 0 && session.player.recoverT <= 0 &&
+            !session.pendingSkill && !session.jump && !session.dash) session.pressAttack();
         break;
       case 'dialogue':
         if (!session.inDungeon) session.residents.advanceMotions(dt);

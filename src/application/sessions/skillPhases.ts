@@ -1,3 +1,4 @@
+import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import {
@@ -59,6 +60,7 @@ export function createSkillPhases(
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea({ kind: 'jump_slash', radius: j.radius }, { x: cx, y: cy }, candidate(m))) {
+        if (!clearStrike(session.player, m, session.activeCollision().isSolidAt)) continue;
         session.damageMonster(m, j.dmg, 'skill', {
           ...jumpImpact(session.skillRank('jump_slash')),
           color: j.color,
@@ -93,6 +95,7 @@ export function createSkillPhases(
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea({ kind: 'starlight', radius }, { x: p.x, y: p.y - 10 }, candidate(m))) {
+        if (!clearStrike(session.player, m, session.activeCollision().isSolidAt)) continue;
         session.damageMonster(m, dmg, 'skill', { ...impact, color: '#9be6ff' });
         hits++;
       }
@@ -134,6 +137,7 @@ export function createSkillPhases(
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea(area, { x: cx, y: cy }, candidate(m))) {
+        if (!clearStrike(session.player, m, session.activeCollision().isSolidAt)) continue;
         session.damageMonster(m, dmg, 'skill', { ...impact, color: '#bfe9ff' });
         hits++;
       }
@@ -166,7 +170,7 @@ export function createSkillPhases(
       for (const m of session.activeMonsters()) {
         if (m.dead || session.actions.hasContact(m)) continue;
         if (inSkillArea({ kind: 'gust' }, { x: p.x, y: p.y - 10 }, candidate(m))) {
-          if (!session.actions.contact(d, m)) continue;
+          if (!clearStrike(p, m, session.activeCollision().isSolidAt) || !session.actions.contact(d, m)) continue;
           session.damageMonster(m, d.dmg, 'skill', { kb: step.kb, color: d.color });
           present(() => session.burst(p.x, p.y - 12, d.color, 8));
         }

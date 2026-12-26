@@ -83,21 +83,25 @@ export function drawInventoryPanel(
   }
 
   if (view.tab === 0) {
-    // 背包：两列物品
+    ['全部','随身','资源','任务'].forEach((name,i)=>{
+      const x = cx + i * 98;
+      drawInnerBox(ctx,x,56,94,20,view.skillSel === i ? 0.92 : 0.4);
+      drawText(ctx,name,x+47,60,11,view.skillSel === i ? COLOR.gold : COLOR.text,'center',700);
+    });
     if (view.items.length === 0) {
-      drawText(ctx, '行囊里空空如也——去镇外收集素材吧。', W / 2, cy + 54, 11, COLOR.textDim, 'center', 500);
+      drawText(ctx, '此类暂无物品 · 到镇外收集吧', W / 2, cy + 54, 11, COLOR.textDim, 'center', 500);
     }
     view.items.forEach((it, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const iw = 192;
       const ix = cx + col * 200;
-      const iy = cy + row * 32;
-      drawInnerBox(ctx, ix, iy, iw, 30, 0.58);
-      drawItemIcon(ctx, a.icons, it.icon, ix + 8, iy + 9);
+      const iy = 78 + row * 28;
+      drawInnerBox(ctx, ix, iy, iw, 26, 0.58);
+      drawItemIcon(ctx, a.icons, it.icon, ix + 8, iy + 5);
       drawText(ctx, it.name, ix + 30, iy + 3, 11, COLOR.text, 'left', 700);
       drawText(ctx, `×${it.count}`, ix + iw - 8, iy + 4, 10, COLOR.gold, 'right', 700);
-      drawText(ctx, it.desc, ix + 30, iy + 16, 10, COLOR.textDim, 'left', 500, false);
+      drawText(ctx, it.desc, ix + 30, iy + 14, 9, COLOR.textDim, 'left', 500, false);
     });
     if (view.readHint) {
       drawInnerBox(ctx, cx, 218, cw, 24, 0.62);
@@ -231,12 +235,12 @@ export function drawInventoryPanel(
       }
       const by2 = A.upgradeBtnY;
       drawInnerBox(ctx, A.detailX, by2, A.upgradeBtnW, A.upgradeBtnH, sel.canUpgrade ? 0.84 : 0.42);
-      const btnLabel = sel.locked
+      const btnLabel = view.pending ? `确认 · ${view.preview}` : sel.locked
         ? '未解锁（先满足解锁条件）'
         : sel.rank >= sel.maxRank
           ? '已满级'
           : sel.canUpgrade
-            ? '加点（Enter）'
+            ? view.preview + ' · 预览'
             : '技能点不足';
       drawText(
         ctx,
@@ -306,12 +310,12 @@ export function drawInventoryPanel(
     ctx.fillRect(rx, 74, rw, 1);
     if (hero) {
       const cells: [string, string][] = [
-        ['觉醒度', `Lv.${hero.level}`],
+        ['等级 · 经验', `Lv.${hero.level}  ${hero.exp}/${hero.expNext}`],
         ['生命', `${hero.hp}/${hero.maxHp}`],
         ['魔力', `${hero.mp}/${hero.maxMp}`],
         ['技能点', `×${hero.skillPoints}`],
-        ['挥剑 / 火球', `${hero.swordDmg} / ${hero.fireDmg}`],
-        ['累计击杀', String(hero.kills)],
+        ['攻击 / 防御', `${hero.swordDmg} / ${view.guard ?? 0}`],
+        ['火球 / 击杀', `${hero.fireDmg} / ${hero.kills}`],
       ];
       cells.forEach(([label, value], i) => {
         const col = i % 2;
@@ -324,21 +328,24 @@ export function drawInventoryPanel(
     }
     ctx.fillStyle = 'rgba(240,199,90,0.25)';
     ctx.fillRect(rx, 174, rw, 1);
-    drawText(ctx, '装备槽', rx, 180, 11, COLOR.gold, 'left', 700);
-    view.equips.slice(0, 4).forEach((eq, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const ex = rx + col * 122;
-      const ey = 196 + row * 23;
-      drawIcon(ctx, a.icons, eq.icon, ex, ey - 1);
-      const nm = eq.name.length > 9 ? `${eq.name.slice(0, 9)}…` : eq.name;
-      drawText(ctx, nm, ex + 20, ey + 1, 10, eq.equipped ? COLOR.text : '#8f98b8', 'left', 600, false);
+    (['power','guard'] as const).forEach((key,i)=>{
+      const x = rx + i * 122;
+      const rank = view[key] ?? 0;
+      const next = rank === 3 ? '已满' : `${rank} → ${rank+1}`;
+      drawInnerBox(ctx,x,177,116,32,0.78);
+      const label = view.pending === key ? (i ? '确认防御' : '确认剑攻') : i ? '防御 D' : '剑攻 A';
+      drawText(ctx,`${label}  ${next}`,x+58,187,11,COLOR.gold,'center',700);
     });
+    if (!view.pending) drawText(ctx,'共用技能点 · 防御每点减伤 1，最低受伤 1',rx,224,10,COLOR.textDim);
   }
-
-  const message = (view.tab === 1 || view.tab === 2) && view.skillMsg;
+  if (view.pending && (view.tab === 1 || view.tab === 3)) {
+    drawInnerBox(ctx,240,222,192,20,0.7);
+    drawText(ctx,'撤销预览 · X',336,226,10,COLOR.cyan,'center',700);
+  }
+  const message = view.skillMsg;
   const bottomHint =
-    view.tab === 1
+    view.tab === 3 ? '选择属性预览 · 再按确认 · 切页撤销'
+    : view.tab === 1
       ? view.touch
         ? '点技能行选择 · 点槽位装备 · 点加点按钮 · 右上角「关闭」'
         : 'W / S 选技能 · Enter 加点 · 1 / 2 / 3 装备到槽位 · Q / E 切页 · B 关闭'
@@ -348,7 +355,7 @@ export function drawInventoryPanel(
           : 'D 换目标 · W/S 选行 · Enter 确认 · 格伦熔炉可锻造强化'
         : view.touch
           ? '点击页签切换 · 点提示条读卷轴 · 右上角「关闭」'
-          : 'Q / E 或 1–4 切换页签 · B / Esc 关闭 · H 使用回复药水';
+          : 'W/S 分类 · Q/E 切页 · B 关闭 · H 使用药水';
   drawText(
     ctx,
     message || bottomHint,
