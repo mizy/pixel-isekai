@@ -1,5 +1,5 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
-import { paintRelics, paintPages } from './pagePainting';
+import { homeWindow, paintRelics, paintPages } from './pagePainting';
 import { street } from './town';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
@@ -211,7 +211,7 @@ export function createScenePainting(
     session.renderPickups(ctx, camX, camY);
     session.renderProjectiles(ctx, camX, camY, overlay);
     session.renderParticles(ctx, camX, camY);
-    street(ctx,camX,camY,session.hours,session.time,session.viewW,session.viewH);
+    street(ctx,camX,camY,session.hours,session.time,session.viewW,session.viewH,session.assets);
     session.renderNight(ctx, camX, camY);
     paintRelics(ctx,session.player.x-camX,session.player.y-camY,session.drawn,session.hours,session.time);
     session.renderFinaleOmen(ctx, camX, camY);
@@ -256,6 +256,8 @@ export function createScenePainting(
         drawModernInset(ctx, 100, 54, 280, 128, session.time);
         UI.drawGlitch(ctx, 0.45, session.time * 2);
       }
+      if(session.dialogue.lines[0]?.speaker==='窗台上的小满')
+        homeWindow(ctx,session.hours,session.uiTime,session.drawn('tail'));
       UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode);
     }
     if (session.mode === 'panel')

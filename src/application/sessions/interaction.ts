@@ -23,6 +23,12 @@ export function createInteraction(
     if(target.id.startsWith('page_')){
       const anchors=session.capturedStrongholds().length;
       if(session.pages.nearest(session.player,anchors,session.day,session.hours)?.id!==target.id)return;
+      if(target.id==='page_home'){
+        session.vitals.refill();
+        session.say('窗台上的小满',21,session.pages.home());
+        session.saveNow();
+        return;
+      }
       const line=session.pages.paint(target.id.slice(5),anchors,ink=>session.inventory.spend({ink}));
       session.burst(target.x,target.y,'#72ffe0',14);
       session.say('童年画册 · 墨 '+session.items.ink,8,[line]);
@@ -31,7 +37,14 @@ export function createInteraction(
     }
     if (target.kind === 'npc') {
       const npc = session.npcs[target.npcIndex ?? -1];
-      if (npc) session.openNpcDialogue(npc);
+      if (npc) {
+        const bond=session.pages.greet(npc.id);
+        if(bond){
+          session.addToast(npc.name+' · '+['初识','熟悉','挚友'][bond-1]+' ♥'.repeat(bond));
+          if(bond===3)session.vitals.heal(15);
+        }
+        session.openNpcDialogue(npc);
+      }
       return;
     }
     if (target.kind === 'herb') {

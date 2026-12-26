@@ -99,7 +99,7 @@ export function createMovement(
       session.down('arrowleft') ||
       session.down('arrowright') ||
       session.down('shift');
-    if (anyKey) session.hintBarT = 4;
+    if (anyKey) session.hintBarT = Math.min(1,session.hintBarT);
   }
 
   function updatePlay(dt: number): void {

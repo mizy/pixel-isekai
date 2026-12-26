@@ -54,3 +54,5 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 只读 `CONTROL_ICONS` 提供普攻、药水、行囊、交互、暂停的格号。主动技能按 `ACTIVE_SKILL_BY_ID[id].icon` 查询，格号按行排列，范围 0 到 23。不同主动技能和固定操作各有独立图案。装备与普攻可共用剑图标。格号只用于显示，存档仍保存技能 ID。
 
 townWeather(hours) 纯查询，14–16 时下雨，7–21 时开市。任务商店夜间仍接单。
+
+sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,y) 是时段和几何查询，不写入地图。

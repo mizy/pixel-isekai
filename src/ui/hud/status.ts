@@ -301,7 +301,7 @@ export function drawHud(
   }
 
   // 底部按键提示：仅探索态显示；半透明深色底条保证在亮石砖/灯光上也可读
-  if (d.showKeybar && d.keybarAlpha > 0.02) {
+  if (d.showKeybar && !d.prompt && d.keybarAlpha > 0.02) {
     const ka = Math.max(0, Math.min(1, d.keybarAlpha));
     ctx.globalAlpha = ka;
     ctx.fillStyle = 'rgba(8,9,22,0.84)';

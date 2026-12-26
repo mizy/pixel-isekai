@@ -34,10 +34,9 @@ export function createNightTides(
 ) {
   // ---------- 反馈工具 ----------
   function addToast(text: string, color: string = COLOR.text): void {
-    const last = session.toasts[session.toasts.length - 1];
-    if (last && last.text === text && last.t > 1.6) return;
+    if (session.toasts.some(t=>t.text===text)) return;
     session.toasts.push({ text, t: 2.8, color });
-    if (session.toasts.length > 4) session.toasts.shift();
+    if (session.toasts.length > 8) session.toasts.splice(1,1);
   }
 
   function addFloater(

@@ -53,3 +53,5 @@ createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildW
 角色、聚落、战斗、主世界和地牢绘制由本域组装。只接收表现端口与 `WorldSceneQuery`，不持有完整 Game。每次按当前快照请求怪物帧和装饰帧，切换帧解析器无需重建场景。画面使用场景时间，冻结世界时不读取墙钟推进动画。
 
 标题按 `menu.view.items.length` 调用 ui 的 `TITLE_UI.rowY` 定位点击，行间空隙不激活选项。进入存档模式仅绘制 `drawTitleBackdrop` 和存档面板，使用 `SLOTS_UI` 命中按钮。确认框独占输入，取消不写入存档。
+
+Presentation 新增只读 day 和 drawn(id) 用于小屋、画册和遗物绘制。

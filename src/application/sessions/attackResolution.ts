@@ -182,7 +182,7 @@ export function createAttackResolution(
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   function castFireball(): void {
-    const split=session.pages?.relics.split();
+    const split=session.entities.canSpawnProjectiles?.(3) && session.pages?.relics.split();
     const batch = session.entities.spawnProjectiles(split?3:1, (index) => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();

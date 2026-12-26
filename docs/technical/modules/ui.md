@@ -55,3 +55,5 @@
 画布标题的绘制与命中共用 `TITLE_UI.rowY(index, count)`，两行和三行菜单各自居中。槽位页先调用 `drawTitleBackdrop(ctx, assets, time)`，再按 `SLOTS_UI` 绘制卡片、操作区与确认框。HUD 与行囊均从技能定义取格号，`drawSkillBar` 末参为当前 MP，省略时不显示法力不足。仅绘制状态，快捷键和判定仍由原调用方负责。
 
 大世界 HUD 接受 navigation 与 combatAlpha 只读值。停滞十二秒或按住 V 查看导航，触屏由原动作键反馈冷却。
+
+paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。浏览器通过只读 HUD 输出可读的状态摘要，退出时移除。

@@ -1,3 +1,4 @@
+export { paintCat } from './components/cat';
 export * from './hud/panels';
 export * from './map/anchors';
 export { playerHud, type PlayerHudFacts } from './hud/playerHud';

@@ -1,5 +1,5 @@
 import { createRelics } from './relics';
-import { secrets,moonlit,sketches, type Interactable } from '../../data';
+import { type MonsterKind,secrets,moonlit,sketches, type Interactable } from '../../data';
 
 type Point = Readonly<{x:number;y:number}>;
 type Frame = Point & {hp:number; at:number};
@@ -51,10 +51,11 @@ export function createPages() {
     }
     for(const [i,s] of sketches.entries()){
       if(i && !has('learn_'+sketches[i-1].id))continue;
-      if(Math.hypot(s.x-p.x,s.y-p.y)>29)continue;
+      const reach=i===0&&!has('learn_bridge')?50:29;
+      if(Math.hypot(s.x-p.x,s.y-p.y)>reach)continue;
       const label=has(s.id)?'翻看画册':drawn(s.id)?
         (anchors?'定稿 · 2 墨':'草稿 · 占领墨锚后定稿'):s.label+(i || has('learn_bridge')?' · 1 墨':' · 试笔');
-      return {...s,kind:'object',r:29,id:'page_'+s.id,label};
+      return {...s,kind:'object',r:reach,id:'page_'+s.id,label};
     }
     return null;
   }
@@ -89,7 +90,43 @@ export function createPages() {
     marks.add('learn_'+id);
     return ['桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
   }
+  const creatures:Record<MonsterKind,string>={
+    slime:'史莱姆 · 跃起后侧闪',goblin:'哥布林 · 绕过正面挥砍',
+    eraser:'擦除团 · 在墨锚前拦截',goblin_king:'墨王 · 躲开蓄力范围',
+  };
+  function observe(kind:MonsterKind){
+    if(has('seen_'+kind))return;
+    marks.add('seen_'+kind);
+    return creatures[kind];
+  }
+  function greet(id:string){
+    if(has('today_'+id))return;
+    marks.add('today_'+id);
+    const rank=[1,2,3].find(i=>!has('bond_'+id+'_'+i));
+    if(!rank)return;
+    marks.add('bond_'+id+'_'+rank);
+    return rank;
+  }
+  function home(){
+    const entries=Object.entries(creatures).filter(([id])=>has('seen_'+id)).map(([,text])=>text);
+    const friends=[...marks].filter(id=>id.startsWith('bond_')&&id.endsWith('_1')).length;
+    const first=!has('pet');
+    marks.add('pet');
+    const ready=friends>=3&&entries.length>=2&&has('learn_lamp');
+    const lines=[first?'你把我画在窗台，说明天就回来画尾巴。我叫小满，在这张纸上等了你十五年。':
+      '我把爪印留在每个你走过的地方。今天的故事，能讲给我听吗？'];
+    if(ready){
+      lines.push(has('tail')?'你看，我的尾巴又长出一颗星星。':'你画上最后一截尾巴。小满跃下窗台，第一次在纸上投下了影子。');
+      marks.add('tail');
+    }else lines.push('教我认两种魔物，结识三位镇民，再把广场的灯临摹下来，好吗？');
+    lines.push('画册 · '+friends+' 位朋友，'+entries.length+' 种生物。小满跟随，生命与魔力已恢复。');
+    if(entries.length)lines.push(entries.join('　'));
+    const items=relics.list();
+    if(items.length)lines.push(items.join('　')+(relics.setBonus()?'　残墨套装 · 剑伤 +2':''));
+    return lines;
+  }
   function midnight(){
+    for(const id of marks) if(id.startsWith('today_'))marks.delete(id);
     let faded=false;
     for(const id of marks) if(id.startsWith('wet_')) { marks.delete(id); faded=true; }
     clear();
@@ -99,7 +136,7 @@ export function createPages() {
     const dx=Math.abs(x-4200);
     if(dx<42+r && y>2608-r && y<2696+r &&
       (!has('vine')||dx>34-r||y<2618+r||(y>2684-r&&dx>16-r)))return true;
-    return sketches.slice(0,2).some(s=>!drawn(s.id)&&Math.abs(x-s.x)<16+r&&Math.abs(y-s.y)<7+r);
+    return sketches.slice(0,2).some(s=>(s.id==='bridge'||has('learn_bridge'))&&!drawn(s.id)&&Math.abs(x-s.x)<16+r&&Math.abs(y-s.y)<7+r);
   }
   function rewind(){
     const frame=history[0];
@@ -107,6 +144,6 @@ export function createPages() {
     clear();
     return frame;
   }
-  return Object.freeze({rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+  return Object.freeze({home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
     clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
 }

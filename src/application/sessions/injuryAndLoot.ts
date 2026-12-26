@@ -82,8 +82,10 @@ export function createInjuryAndLoot(
     const collision = displacement ? session.activeCollision() : null;
     if (!receipt.finishHit(displacement, impact.stunT, collision)) return null;
     if(source==='sword'&&!receipt.lethal)session.pages?.relics.queue(m,dmg);
+    const note=receipt.lethal?session.pages?.observe(m.kind):undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     if (impact.defeat === 'monster') session.killMonster(m);
+    if(note)present(()=>session.addToast('画册收录 · '+note));
     feedback();
     return dmg;
   }

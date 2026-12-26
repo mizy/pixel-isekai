@@ -1171,3 +1171,7 @@ platform/web 提供浏览器事件、存储和设备能力，input 管理输入�
 | 保存与发布 | 三槽旧档往返一致，写入失败不离场，更新不清档，已缓存版本能离线启动 |
 
 记录浏览器版本、设备、视口、DPR、实际后端、特效档位、帧耗时和控制台及网络异常。覆盖桌面 Chrome、手机浏览器与禁用 WebGPU 的负例。
+
+### 1.14 童年画册
+
+`data/maps/pages.ts → application/sessions/pages.ts + relics.ts → scenes/overworld/pagePainting.ts` 表示数据流。场景通过 Presentation 查询 day 和 drawn(id)，不依赖 application。会话通过 saves 公开入口写入 v7 pages，旧档无标记。命令在模拟步内同步结算，场景更换清理受伤历史与延迟命中，未添加全局监听器。

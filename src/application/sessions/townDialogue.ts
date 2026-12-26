@@ -18,7 +18,7 @@ export function createTownDialogue(
   session: ReturnType<typeof townDialoguePort>,
 ) {
   function openNpcDialogue(n: PlayState['npcs'][number]): void {
-    if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：广场的桥！我认得你小时候的笔迹。');
+    if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：桥修好了！北门东边蓝顶小屋的猫一直等你。');
     const { stage, kills } = session.quest;
     const { epilogue, firstPageFinalized, fireLearned, rewriteUnlocked, tidesDefended } = session.flags;
     const owed = n.id === 'mira' ? session.economy().reserve : 0;

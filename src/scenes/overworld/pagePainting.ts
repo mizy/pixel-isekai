@@ -1,7 +1,15 @@
+import { paintCat } from '../../ui';
 import { moonlit, sketches } from '../../data';
 export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:(id:string)=>boolean,day:number,h:number){
   c.save();
   c.translate(-Math.round(cx),-Math.round(cy));
+  c.fillStyle='#542e37';
+  c.fillRect(2646,2234,4,16);
+  c.fillStyle='#fff0ac';
+  c.fillRect(2637,2226,22,12);
+  c.fillStyle='#a14446';
+  c.fillText('家',2642,2236);
+  if(!drawn('pet'))paintCat(c,2658,2248,h);
   if(moonlit(day,h)){
     for(let j=0;j<13;j++){
       c.fillStyle='#89e2ffad';
@@ -77,6 +85,13 @@ export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:
 export function paintRelics(c:CanvasRenderingContext2D,x:number,y:number,has:(id:string)=>boolean,h:number,t:number){
   c.save();
   c.translate(Math.round(x),Math.round(y));
+  if(has('pet')){
+    paintCat(c,-18,6+Math.sin(t*7),t);
+    if(has('tail')){
+      c.fillStyle='#ffd76d';
+      c.fillRect(-29,-5,4,5);
+    }
+  }
   if(has('cloak')){
     if(h>=18||h<7){
       const glow=c.createRadialGradient(0,-14,4,0,-14,80);
@@ -94,5 +109,44 @@ export function paintRelics(c:CanvasRenderingContext2D,x:number,y:number,has:(id
     c.fillStyle=['#c28aff','#6affe1','#ffcf60','#aabaff'][i];
     c.fillRect(Math.round(15*Math.cos(angle)),Math.round(-17+10*Math.sin(angle)),3,3);
   }
+  c.restore();
+}
+
+export function homeWindow(c:CanvasRenderingContext2D,h:number,t:number,tail:boolean){
+  c.save();
+  c.fillStyle='#160f21bd';
+  c.fillRect(0,0,480,270);
+  c.translate(120,20);
+  const rect=(color:string,x:number,y:number,w:number,height:number)=>{
+    c.fillStyle=color;c.fillRect(x,y,w,height);
+  };
+  rect('#281a29',-5,-5,250,143);
+  for(let i=0;i<10;i++){
+    rect(i%2?'#6a3940':'#60343f',i*24,0,23,130);
+    rect('#955041',i*24+1,2,2,125);
+  }
+  rect('#bc7647',51,10,138,89);
+  rect('#39283e',55,14,130,81);
+  const night=h>=18||h<6;
+  rect(night?'#364376':'#83d1e6',58,17,124,75);
+  rect(night?'#fff3b0':'#fff9de',84,27,16,16);
+  for(let i=0;i<12;i++){
+    rect('#7596ae',60+10*i,62-(i%4)*4,10,30+(i%4)*4);
+    rect('#263450',60+10*i,76-(i%3)*5,10,16+(i%3)*5);
+    rect('#ffcb77',64+10*i,80,3,5);
+  }
+  rect('#5a3640',118,15,5,80);
+  rect('#5a3640',57,50,126,4);
+  rect('#e8ac65',38,93,164,5);
+  rect('#985138',38,98,164,6);
+  rect('#b37143',0,116,240,14);
+  rect('#ffda8a',0,116,240,2);
+  rect('#f0daae',92,108,55,14);
+  rect('#452939',118,108,2,14);
+  for(let i=0;i<7;i++)rect(['#77ada2','#c6675e','#ffd187'][i%3],7+i*5,83+i%3*5,4,32-i%3*5);
+  c.translate(143,93);
+  c.scale(3,3);
+  paintCat(c,0,0,t);
+  if(tail)rect('#ffe778',-10,-10,3,3);
   c.restore();
 }

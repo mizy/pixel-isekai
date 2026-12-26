@@ -64,9 +64,9 @@ export async function playSaves({
     }
   });
   check(
-    'exported JSON is save version 6 with gear/flags/weapons/slots/exploration',
+    'exported JSON is save version 7 with gear/flags/weapons/slots/exploration',
     !!exported &&
-      exported.version === 6 &&
+      exported.version === 7 &&
       exported.equipment.sword === true &&
       exported.equipment.cloak === true &&
       exported.equipment.weapon === 'apprentice_sword' &&
@@ -191,9 +191,9 @@ export async function playSaves({
     return { ok, msg: g.slotMsg, raw, stageMap };
   });
   check(
-    'v1.1 save imports + migrates to v6 stage 6, flags/equipment kept + weapon/outfit/slots derived',
+    'v1.1 save imports + migrates to v7 stage 6, flags/equipment kept + weapon/outfit/slots derived',
     v1Import.ok &&
-      v1Import.raw.version === 6 &&
+      v1Import.raw.version === 7 &&
       v1Import.raw.quest.stage === 6 &&
       v1Import.raw.flags.swordBought === true &&
       v1Import.raw.flags.outfitBought === true &&
@@ -467,8 +467,8 @@ export async function playSaves({
     hours: Number(finalSave.hours.toFixed(2)),
   };
   check(
-    'final save v6 has all required fields incl weapon/outfit/skillSlots',
-    finalSave.version === 6 &&
+    'final save v7 has all required fields incl weapon/outfit/skillSlots',
+    finalSave.version === 7 &&
       finalSave.prologueSeen === true &&
       finalSave.quest.stage === 10 &&
       finalSave.flags.endingSeen === true &&

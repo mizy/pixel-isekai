@@ -1,3 +1,4 @@
+import { statusReader } from './sessions/statusReader';
 import { worldSceneFor } from './sessions/presentation';
 import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
@@ -40,6 +41,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const menu = document.getElementById('menu')!;
   const actions = document.getElementById('actions')!;
   const app = document.getElementById('app')!;
+  const summary=statusReader(app.appendChild(document.createElement('output')));
   const canvas = document.createElement('canvas');
   // Detached working surface for UI layout and asset rasterization.
   const zone = document.getElementById('zone')!;
@@ -425,6 +427,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   let hidePreview: (() => void) | undefined;
   function close() {
+    summary.remove();
     hidePreview?.();
     hidePreview = undefined;
     closed = true;
@@ -455,6 +458,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       lastJournal = now;
     }
     if (touchControls && game.mode === 'play') touchControls.update(game.touchHudState());
+    summary.update(now,game);
     renderGameFrame(game);
     requestAnimationFrame(frame);
   }
