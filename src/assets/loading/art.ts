@@ -1,3 +1,4 @@
+import { monsterLight, lighting } from '../atlases/monster-light';
 import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
 import { actorClips, loadActorClips } from '../atlases/clips';
 import type { ActorRigLibrary, ActorRigSource } from '../atlases/rig-model';
@@ -319,7 +320,7 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ]);
-  const sprites = { slime, goblin };
+  const sprites = { slime, goblin, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
   for (const { cell, skin } of residents) skins[cell] = skin;

@@ -1,3 +1,4 @@
+import { verifySoftwareDungeon } from './canvas-monsters.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { observeLights } from '../visual/light-passes.mjs';
 import { verifyDisplayFailures } from './renderer-failures.mjs';
@@ -417,6 +418,7 @@ try {
   assert.ok(preparedWorlds > 0, 'no production world consumed the landscape worker result');
   console.log('PASS terrain worker worlds', preparedWorlds, 'and forced CPU fallback');
   await verifyDisplayFailures(browser, server.resolvedUrls.local[0]);
+  await verifySoftwareDungeon(server.resolvedUrls.local[0]);
 } finally {
   await browser?.close();
   await server.close();

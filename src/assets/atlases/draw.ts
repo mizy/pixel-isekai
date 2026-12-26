@@ -1,3 +1,4 @@
+import { directLight, lighting, type MonsterSheets } from './monster-light';
 import type { AnimState, Monster } from '../../data';
 import { drawRegalia, drawMantle } from './goblin-king';
 import { drawRift } from './eraser';
@@ -255,7 +256,7 @@ export interface MonsterDrawOpts {
  */
 export function drawMonsterSprite(
   ctx: CanvasRenderingContext2D,
-  sprites: Record<'slime' | 'goblin', HTMLImageElement>,
+  sprites: MonsterSheets,
   m: Monster,
   opts: MonsterDrawOpts,
 ): void {
@@ -264,7 +265,7 @@ export function drawMonsterSprite(
   if (sx < -56 || sy < -80 || sx > (opts.width ?? 480) + 56 || sy > (opts.height ?? 270) + 80) return;
   const night = opts.night ?? 0;
   if (m.kind === 'eraser') {
-    drawEraser(ctx, m, sx, sy, opts.time, night);
+    drawEraser(ctx, m, sx, sy, opts.time, night, sprites[lighting]);
     return;
   }
   if (m.kind === 'goblin_king') {
@@ -280,15 +281,18 @@ export function drawMonsterSprite(
     hurtDuration: 0.22,
     walkRate: m.kind === 'slime' ? 6 : 9,
   };
-  if (night > 0.2) {
-    ctx.save();
-    ctx.shadowColor = `rgba(255,228,150,${(0.55 * night).toFixed(2)})`;
-    ctx.shadowBlur = 5;
-    ctx.filter = `brightness(${(1 + night * 0.3).toFixed(2)}) saturate(1.15)`;
-    drawEntitySprite(ctx, sprites[m.kind], m, frameOpts);
-    ctx.restore();
-  } else {
-    drawEntitySprite(ctx, sprites[m.kind], m, frameOpts);
+  const img = sprites[m.kind];
+  const halo = night > 0.2 ? night : 0;
+  const filter = m.flashT > 0 ? 'brightness(2.6) saturate(0.4)'
+    : halo ? `brightness(${(1 + night * 0.3).toFixed(2)}) saturate(1.15)` : '';
+  if (!filter) drawEntitySprite(ctx, img, m, frameOpts);
+  else {
+    const light = sprites[lighting] ?? directLight;
+    light(ctx, sx, sy, filter, halo, (layer, x, y) => {
+      drawEntitySprite(layer, img, m.flashT > 0 ? { ...m, flashT: 0 } : m, {
+        ...frameOpts, camX: opts.camX + sx - x, camY: opts.camY + sy - y,
+      });
+    });
   }
   if ((m.stunT ?? 0) > 0) drawStunStars(ctx, sx, sy - 40, opts.time);
 }
@@ -313,21 +317,22 @@ function drawEraser(
   sy: number,
   time: number,
   night: number,
+  light = directLight,
 ): void {
   ctx.fillStyle = 'rgba(4,6,16,0.42)';
   ctx.fillRect(sx - 10, sy - 2, 20, 4);
   const col = entityFrameCol(m, time, { time, camX: 0, camY: 0, ...MONSTER_FRAMES.kingTiming });
-  ctx.save();
-  if (night > 0.2) ctx.filter = 'brightness(1.1)';
-  const y = drawRift(ctx, m, sx, sy, time, col);
-  ctx.restore();
+  let y = sy;
+  light(ctx, sx, sy, night > 0.2 ? 'brightness(1.1)' : '', 0, (layer, ax, ay) => {
+    y += drawRift(layer, m, ax, ay, time, col) - ay;
+  });
   if ((m.stunT ?? 0) > 0) drawStunStars(ctx, sx, y - 34, time);
 }
 
 /** 保留原图集的步态底层，按同一列装配王的护甲、头部与武器。 */
 function drawGoblinKing(
   ctx: CanvasRenderingContext2D,
-  sprites: Record<'slime' | 'goblin', HTMLImageElement>,
+  sprites: MonsterSheets,
   m: Monster,
   sx: number,
   sy: number,
@@ -341,18 +346,19 @@ function drawGoblinKing(
   const sway = Math.round(Math.sin(time * 4 + m.phase) * 2);
   const col = entityFrameCol(m, time, { time, camX: 0, camY: 0, ...MONSTER_FRAMES.kingTiming });
   const warning = m.flashT <= 0 && (m.bossTelegraph ?? 0) > 0;
-  ctx.save();
-  if (m.flashT > 0) ctx.filter = 'brightness(2.4) saturate(0.5)';
-  else if (warning) ctx.filter = 'brightness(1.25) saturate(1.3)';
-  else if (night > 0.2) ctx.filter = 'brightness(1.12) saturate(1.1)';
-  if (m.dir !== 'up') drawMantle(ctx, sx, sy, m.dir, col, sway, warning);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(sx - 12, sy - 31, 24, 30);
-  ctx.clip();
-  drawSpriteFrame(ctx, sprites.goblin, col, DIR_ROW[m.dir], sx - 24, sy - 56, SPRITE_W * 2, SPRITE_H * 2);
-  ctx.restore();
-  drawRegalia(ctx, sx, sy, m.dir, col, sway, warning);
-  ctx.restore();
+  const filter = m.flashT > 0 ? 'brightness(2.4) saturate(0.5)'
+    : warning ? 'brightness(1.25) saturate(1.3)'
+    : night > 0.2 ? 'brightness(1.12) saturate(1.1)' : '';
+  const light = sprites[lighting] ?? directLight;
+  light(ctx, sx, sy, filter, 0, (ctx, sx, sy) => {
+    if (m.dir !== 'up') drawMantle(ctx, sx, sy, m.dir, col, sway, warning);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(sx - 12, sy - 31, 24, 30);
+    ctx.clip();
+    drawSpriteFrame(ctx, sprites.goblin, col, DIR_ROW[m.dir], sx - 24, sy - 56, SPRITE_W * 2, SPRITE_H * 2);
+    ctx.restore();
+    drawRegalia(ctx, sx, sy, m.dir, col, sway, warning);
+  });
   if ((m.stunT ?? 0) > 0) drawStunStars(ctx, sx, sy - 70, time);
 }

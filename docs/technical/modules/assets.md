@@ -45,3 +45,5 @@
 `createAssetLibrary().acquire(rigSources)` 接收审核后的 `ActorRigSource[]`。批次持有图片，调用方在结束时执行 `lease.release()`。也可调用 `loadActorRigs(sources, skins, loadImage, clips)` 绑定已有资源。加载器验证父子拓扑、三视图、动作与引用、图像选区和跨登记冲突。额外分件追加到独立画布，合成尺寸不超过 4096×4096。无新增贴图时共享原皮肤，缺少皮肤或贴图时跳过该角色。返回的库仅提供 find 与 residentCell，动作曲线只读，播放时钟归调用方。见[加载契约](../../../tests/integration/rig-loading.test.mjs)。
 
 原格号的角色 ID 在生成器、清单、步态和手势之间保持一致。米拉为 `mira / 2`，罗莎为 `rosa / 6`。同格号的实时手势与已登记的行走图集可以共存。原格号的手势不重定向地图居民，其他身份占用该格会被拒绝。
+
+`drawMonsterSprite(ctx, assets.sprites, monster, options)` 在资源批次内复用两张 288×288 的画布，先画原色，再整张处理夜色、闪白或蓄力。画布按需分配，批次释放时清空。外部只持有绘制能力，不持有画布引用。无滤镜时直接绘制。软件 Canvas 地牢测试覆盖多帧复用与离页释放。
