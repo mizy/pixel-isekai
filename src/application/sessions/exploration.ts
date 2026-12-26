@@ -18,7 +18,7 @@ import {
 import { REGION_NAMES, clockText } from './rules';
 
 export const explorationPort = sessionPort(
-  ['hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
+  ['pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
     'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
     'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
     'discoverPoi', 'resolvePoi'],
@@ -128,6 +128,10 @@ export function createExploration(
     if (def.heal) {
       session.vitals.refill();
       gained.push('生命与魔力回满');
+    }
+    if(def.kind==='traveler'){
+      session.pages.rescueTraveler();
+      session.addToast('旅人回到酒馆西侧 · 林缘旅人东四格有藤蔓，营地东四格夜里十点开市');
     }
     st.opened = true;
     if ((def.cooldownHours ?? 0) > 0) st.usedAbs = session.absTime() + (def.cooldownHours ?? 0);

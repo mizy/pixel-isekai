@@ -7,7 +7,7 @@ import { OUTFIT_PRICE, RECAPTURE_STAGE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export const interactionPort = sessionPort(
-  ['pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
+  ['hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
     'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
     'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater', 'swordDamage',
     'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
@@ -22,7 +22,7 @@ export function createInteraction(
   function interact(target: PlayState['interactables'][number]): void {
     if(target.id.startsWith('page_')){
       const anchors=session.capturedStrongholds().length;
-      if(session.pages.nearest(session.player,anchors)?.id!==target.id)return;
+      if(session.pages.nearest(session.player,anchors,session.day,session.hours)?.id!==target.id)return;
       const line=session.pages.paint(target.id.slice(5),anchors,ink=>session.inventory.spend({ink}));
       session.burst(target.x,target.y,'#72ffe0',14);
       session.say('童年画册 · 墨 '+session.items.ink,8,[line]);

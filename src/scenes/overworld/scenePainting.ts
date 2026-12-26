@@ -31,6 +31,7 @@ export function createScenePainting(
     | 'mode'
     | 'panelTransform'
     | 'assets'
+    | 'day'
     | 'drawn'
     | 'hours'
     | 'time'
@@ -202,7 +203,7 @@ export function createScenePainting(
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
     session.world.drawMotion(ctx, camX, camY, session.time, session.lowDetail, session.viewW, session.viewH);
     session.renderHerbMarkers(ctx, camX, camY);
-    paintPages(ctx,camX,camY,session.drawn);
+    paintPages(ctx,camX,camY,session.drawn,session.day,session.hours);
     session.renderDepthEntities(ctx, camX, camY, overlay);
     session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);

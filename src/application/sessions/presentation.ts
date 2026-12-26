@@ -20,6 +20,7 @@ export function presentationFor(game: PlayState): Presentation {
   return Object.freeze({
     input, audio, world, particles,
     drawn: game.pages.drawn,
+    get day(){return game.day;},
     get ctx() { return game.ctx; },
     set ctx(value: Presentation['ctx']) { game.ctx = value; },
     get portrait() { return game.portrait; },

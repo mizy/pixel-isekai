@@ -7,7 +7,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  ACTIVE_SKILL_BY_ID,
+  moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -25,7 +25,7 @@ import {
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['pages','lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['day','hours','pages','lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -55,6 +55,11 @@ export function createBattleControls(
       isSolidAt:(x,y)=>w.isSolidAt(x,y)||session.pages.blocked(x,y,0),
       moveWithCollision(point,dx,dy,r){
         const {x,y}=point;
+        if(moonlit(session.day,session.hours)&&onLake(x+dx,y+dy)){
+          point.x+=dx;
+          point.y+=dy;
+          return;
+        }
         w.moveWithCollision(point,dx,dy,r);
         if(session.pages.blocked(point.x,point.y,r)&&!session.pages.blocked(x,y,r)){
           point.x=x;

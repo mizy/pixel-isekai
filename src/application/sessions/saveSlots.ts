@@ -118,6 +118,8 @@ export function createSaveSlots(
     session.occupation.restore(data.strongholds);
     session.nightTide.restore(data.tide);
     session.nextTideAbs = data.nextTideAbs;
+    if(data.discoveries?.traveler_north?.opened||data.discoveries?.traveler_forest?.opened)
+      session.pages.rescueTraveler();
     session.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
     session.exploredRows =
       Array.isArray(data.explored) && data.explored.length === EXPLORE_GRID

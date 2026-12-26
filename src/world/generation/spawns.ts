@@ -253,6 +253,9 @@ export function spawns(context: ReturnType<typeof settlement>) {
       clearSolid(x, z);
     }
   };
+  ensureOpen(262,165,3.8);
+  ensureOpen(276,200,1.3);
+  ensureOpen(192,68,1.3);
   for (const s of npcSpawns) ensureOpen(s.tx, s.tz, 1.2);
   for (const m of monsterSpawns) ensureOpen(m.tx, m.tz, 1.4);
   for (const o of objectInteractables) ensureOpen(o.x / TILE, o.y / TILE, 1.5);

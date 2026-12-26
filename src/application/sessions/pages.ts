@@ -1,5 +1,5 @@
 import { createRelics } from './relics';
-import { sketches, type Interactable } from '../../data';
+import { secrets,moonlit,sketches, type Interactable } from '../../data';
 
 type Point = Readonly<{x:number;y:number}>;
 type Frame = Point & {hp:number; at:number};
@@ -40,7 +40,15 @@ export function createPages() {
     cooldown=clock+15;
     return frame;
   }
-  function nearest(p:Point,anchors:number):Interactable|null {
+  function nearest(p:Point,anchors:number,day=1,h=12):Interactable|null {
+    for(const s of secrets){
+      if(Math.hypot(s.x-p.x,s.y-p.y)>23)continue;
+      if(s.id==='vendor' && h>=4&&h<22)continue;
+      if(s.id==='return'&&!has('rescued'))continue;
+      if(s.id==='moon'&&!moonlit(day,h))continue;
+      if(s.id==='vine'&&has('vine')||s.id==='cave'&&!has('vine'))continue;
+      return {...s,kind:'object',r:23,id:'page_'+s.id};
+    }
     for(const [i,s] of sketches.entries()){
       if(i && !has('learn_'+sketches[i-1].id))continue;
       if(Math.hypot(s.x-p.x,s.y-p.y)>29)continue;
@@ -51,6 +59,21 @@ export function createPages() {
     return null;
   }
   function paint(id:string,anchors:number,pay:(ink:number)=>boolean){
+    if(id==='return')return '谢谢你带我回来。第一夜起，每三夜月圆，月影湖南岸正中有路。';
+    if(id==='vine'){
+      if(has(id))return '已开';
+      if(!has('learn_stone'))return '先回镇里学会擦除巨石。';
+      if(!pay(1))return '还差一墨';
+      marks.add(id);
+      return '藤幕后露出一间岩洞，石壁刻着「精英守着能逆转生死的戒指」。';
+    }
+    if(id==='vendor'||id==='moon'||id==='cave'){
+      const key=id==='vendor'?'cloak':id==='moon'?'staff':'brush';
+      if(has(id)||has(key))return '这一页已经收进画册了。';
+      if(id==='vendor'&&!pay(4))return '夜商：四滴墨，换一件萤火斗篷。';
+      marks.add(id);
+      return '自动佩戴 · '+relics.award(key);
+    }
     const i=sketches.findIndex(s=>s.id===id);
     if(i<0 || (i && !has('learn_'+sketches[i-1].id)))return '这一笔还没学会';
     if(has(id))return '画册 · '+sketches.filter(s=>has(s.id)).map(s=>s.label).join('、');
@@ -73,6 +96,9 @@ export function createPages() {
     return faded;
   }
   function blocked(x:number,y:number,r:number){
+    const dx=Math.abs(x-4200);
+    if(dx<42+r && y>2608-r && y<2696+r &&
+      (!has('vine')||dx>34-r||y<2618+r||(y>2684-r&&dx>16-r)))return true;
     return sketches.slice(0,2).some(s=>!drawn(s.id)&&Math.abs(x-s.x)<16+r&&Math.abs(y-s.y)<7+r);
   }
   function rewind(){
@@ -81,6 +107,6 @@ export function createPages() {
     clear();
     return frame;
   }
-  return Object.freeze({relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+  return Object.freeze({rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
     clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
 }

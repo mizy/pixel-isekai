@@ -1,10 +1,10 @@
 import { sessionPort } from './ports';
-import { COLOR, H, TILE, W, WORLD } from '../../data';
+import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { BOOTS_SPEED_BONUS } from './rules';
 
 export const movementPort = sessionPort(
-  ['pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -110,6 +110,11 @@ export function createMovement(
     if (session.worldClock.advance(dt)) {
       if(session.pages.midnight())session.addToast('午夜 · 未定稿的笔迹褪去了');
       session.onNewDay();
+    }
+    if(onLake(session.player.x,session.player.y)&&session.player.y<1088&&!moonlit(session.day,session.hours)){
+      session.motion.teleport({x:3080,y:1096});
+      session.pages.clear();
+      session.addToast('月色褪去，浪花将你送回岸边。');
     }
     session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);

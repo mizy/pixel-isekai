@@ -18,4 +18,4 @@ export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES } from './animations/frame
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL } from './effects/presets';
 export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
-export { sketches } from './maps/pages';
+export { sketches, moonlit, onLake, secrets } from './maps/pages';

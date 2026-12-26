@@ -59,3 +59,20 @@ test('relic delays, split cooldown, lethal rewind and scene cancellation',()=>{
   a.advance(3,{x:7,y:9,hp:1});
   assert.equal(a.rewind(),undefined);
 });
+test('night market, moon and cave enforce availability and payment',async()=>{
+  const {moonlit}=await load('data');
+  assert.ok(moonlit(1,23)&&moonlit(2,2)&&!moonlit(2,5)&&!moonlit(3,23));
+  const a=createPages();
+  const p={x:4424,y:3208};
+  assert.equal(a.nearest(p,0,1,12),null);
+  assert.equal(a.nearest(p,0,1,23).id,'page_vendor');
+  a.paint('vendor',0,()=>false);
+  assert.equal(a.has('cloak'),false);
+  a.paint('vendor',0,()=>true);
+  a.paint('vendor',0,()=>assert.fail());
+  assert.ok(a.blocked(4200,2690,5));
+  a.restore(['learn_stone']);
+  a.paint('vine',0,()=>true);
+  assert.ok(!a.blocked(4200,2690,5));
+  assert.ok(a.blocked(4160,2660,5));
+});

@@ -1,5 +1,36 @@
-import { sketches } from '../../data';
-export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:(id:string)=>boolean){
+import { moonlit, sketches } from '../../data';
+export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:(id:string)=>boolean,day:number,h:number){
+  c.save();
+  c.translate(-Math.round(cx),-Math.round(cy));
+  if(moonlit(day,h)){
+    for(let j=0;j<13;j++){
+      c.fillStyle='#89e2ffad';
+      c.fillRect(3067,895+j*16,26,14);
+      c.fillStyle='#fffbd0';
+      c.fillRect(3078,898+j*16,4,4);
+    }
+  }
+  c.fillStyle='#342c46';
+  c.fillRect(4158,2608,84,88);
+  c.fillStyle='#645575';
+  c.fillRect(4166,2618,68,66);
+  if(drawn('vine')){
+    c.fillRect(4184,2684,32,12);
+    c.fillStyle=drawn('cave')?'#8f7e86':'#ffd564';
+    c.fillRect(4193,2627,14,10);
+  }else for(let j=0;j<10;j++){
+    c.fillStyle=j%2?'#34664a':'#518749';
+    c.fillRect(4158+j*8,2608,9,81+(j%3)*5);
+  }
+  for(const [x,y,show] of [[4424,3208,h>=22||h<4],[2680,2904,drawn('rescued')]] as const){
+    if(!show)continue;
+    c.fillStyle='#4e355f';c.fillRect(x-7,y-19,14,19);
+    c.fillStyle='#ffc98b';c.fillRect(x-5,y-26,10,10);
+    c.fillStyle='#d88944';c.fillRect(x-10,y-28,20,5);
+    c.fillStyle='#fce787';c.fillRect(x-6,y-32,12,6);
+    c.fillRect(x+9,y-12,5,7);
+  }
+  c.restore();
   for(const [i,s] of sketches.entries()){
     if(i&&!drawn('learn_'+sketches[i-1].id))continue;
     const done=drawn(s.id);
