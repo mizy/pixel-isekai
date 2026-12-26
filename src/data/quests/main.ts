@@ -29,7 +29,6 @@ export const MAIN_QUEST = Object.freeze({
   targets: Object.freeze({
     guild: Object.freeze({ id: 'mira', label: '米拉' }),
     awakened: Object.freeze({ id: 'aila', label: '艾拉' }),
-    monster: '魔物',
     pond: '月影池塘',
     entrance: '地牢入口',
     watch: '守夜',
@@ -53,7 +52,7 @@ export const MAIN_QUEST = Object.freeze({
   }),
   clear: Object.freeze({
     title: '清剿魔物',
-    lines: Object.freeze(['镇北池塘有史莱姆，西北遗迹有哥布林。', 'J 挥剑 · K 火球 · H 喝药\n魔物 17 秒后刷新。']),
+    lines: Object.freeze(['跟随金箭头找魔物。镇东农田有史莱姆。', 'J 挥剑 · K 火球 · H 喝药\n魔物 17 秒后刷新。']),
     progress: (count: number) => `魔物 ${count}/${kills} · 主线 3 / 9`,
   }),
   door: Object.freeze({

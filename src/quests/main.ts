@@ -5,6 +5,7 @@ import {
   TILE,
   strongholdAnchorPos,
   type StrongholdId,
+  type Monster,
 } from '../data';
 import { ST } from '../story';
 
@@ -33,7 +34,7 @@ export type MainQuestProgress = Facts & Readonly<{
 export type MainQuestLocations = Facts & Readonly<{
   player: Point;
   npcs: readonly (Point & { readonly id: string })[];
-  monsters: Iterable<Point & Readonly<{ dead: boolean; role?: string }>>;
+  monsters: Iterable<Readonly<Pick<Monster, 'x' | 'y' | 'dead' | 'role' | 'name'>>>;
   captured: readonly Readonly<{ id: StrongholdId; lastTideAbs: number }>[];
   nearestAnchor: () => MainQuestTarget | null;
 }>;
@@ -73,17 +74,17 @@ export function mainQuestTarget(facts: MainQuestLocations): MainQuestTarget | nu
     case ST.REPORT:
       return npcAt(targets.guild);
     case ST.CLEAR: {
-      let best: Point | null = null;
+      let best: MainQuestTarget | null = null;
       let bestD = Infinity;
       for (const m of facts.monsters) {
-        if (m.dead || m.role === 'tide') continue;
+        if (m.dead || (m.role && m.role !== 'normal' && m.role !== 'guard')) continue;
         const d = Math.hypot(m.x - p.x, m.y - p.y);
         if (d < bestD) {
           bestD = d;
-          best = m;
+          best = { x: m.x, y: m.y, label: m.name };
         }
       }
-      if (best) return { x: best.x, y: best.y, label: targets.monster };
+      if (best) return best;
       return { x: PLACES.pondShore.tx * TILE, y: PLACES.pondShore.tz * TILE, label: targets.pond };
     }
     case ST.DUNGEON_DOOR:
