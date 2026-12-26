@@ -11,7 +11,7 @@ import type { PlayState } from './state';
 export const injuryAndLootPort = sessionPort(
   ['pages','flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
-    'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
+    'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'pickups', 'addToast', 'addFloater',
     'grantReward', 'rng', 'gainExp', 'addInk'],
   ['deathT', 'deathInDungeon', 'mode'],
@@ -30,6 +30,7 @@ export function createInjuryAndLoot(
     | 'motion'
     | 'vitals'
     | 'activeCollision'
+    | 'engageBoss'
     | 'onBossDefeated'
     | 'killMonster'
     | 'inDungeon'
@@ -84,6 +85,7 @@ export function createInjuryAndLoot(
     if(source==='sword'&&!receipt.lethal)session.pages?.relics.queue(m,dmg);
     const note=receipt.lethal?session.pages?.observe(m.kind):undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
+    else if (session.inDungeon && m.role === 'boss' && !m.bossActive) session.engageBoss(m);
     if (impact.defeat === 'monster') session.killMonster(m);
     if(note)present(()=>session.addToast('画册收录 · '+note));
     feedback();

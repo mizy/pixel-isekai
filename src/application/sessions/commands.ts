@@ -257,6 +257,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   resetDungeonMonsters(): void;
   updateDungeonMonsters(dt: number): void;
   updateBoss(m: Monster, dt: number, busy: boolean): void;
+  engageBoss(m: Readonly<Monster>): boolean;
   bossPhaseShift(m: Monster): void;
   execBossMove(m: Monster): void;
   onBossDefeated(m: Monster): void;

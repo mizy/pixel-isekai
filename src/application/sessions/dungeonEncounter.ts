@@ -148,6 +148,21 @@ export function createDungeonEncounter(
     if (d.boss && d.boss.dead) d.boss = null;
   }
 
+  // Either crossing the chamber threshold or a settled hostile hit starts the same encounter.
+  // A ranged player may open the fight from the corridor; damage can never accrue to a dormant boss.
+  function engageBoss(m: Readonly<Monster>): boolean {
+    const d = session.dungeon;
+    if (!d || d.boss !== m || m.dead || m.hp <= 0) return false;
+    const boss = bossActions(m);
+    if (!boss) return false;
+    if (m.bossActive) return true;
+    if (!boss.activate()) return false;
+    d.bossStarted = true;
+    d.entered = true;
+    present(() => session.audio.play('hurt'));
+    return true;
+  }
+
   function updateBoss(m: Readonly<Monster>, dt: number, busy: boolean): void {
     const d = session.dungeon;
     if (!d) return;
@@ -165,12 +180,7 @@ export function createDungeonEncounter(
       if (effect?.kind === 'volley' && session.entities.canSpawnProjectiles?.(effect.count) === false) return;
     }
     if (step.shifted && !canReinforce(d.monsters)) return;
-    if (step.activate) {
-      if (!boss.activate()) return;
-      d.bossStarted = true;
-      d.entered = true;
-      present(() => session.audio.play('hurt'));
-    }
+    if (step.activate && !engageBoss(m)) return;
     if (step.shifted) {
       if (!boss.shift(step.phase)) return;
       session.bossPhaseShift(m);
@@ -313,6 +323,7 @@ export function createDungeonEncounter(
     resetDungeonMonsters,
     updateDungeonMonsters,
     updateBoss,
+    engageBoss,
     bossPhaseShift,
     execBossMove,
     onBossDefeated,
