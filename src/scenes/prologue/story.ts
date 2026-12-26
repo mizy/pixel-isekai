@@ -4,10 +4,12 @@
 import type { Assets } from '../../assets';
 import { H, W } from '../../data';
 import type { Input } from '../../input';
-import { drawProloguePresentation } from './panels';
+import { drawProloguePresentation, type DialogueView } from './panels';
 
 export { drawModernInset } from './inset';
 export const SKIP_RECT = { x: 382, y: 8, w: 90, h: 20 } as const;
+
+const CHARS_PER_SECOND = 36;
 
 interface Line {
   speaker: string;
@@ -55,6 +57,16 @@ export function PrologueScene() {
     walkT: 0,
     moving: false,
     dlg: null as MiniDialogue | null,
+    get dialogueReadout(): DialogueView | null {
+      const dialogue = this.dlg;
+      if (!dialogue) return null;
+      const line = dialogue.lines[dialogue.index]!;
+      const complete = dialogue.charT >= line.text.length / CHARS_PER_SECOND;
+      return Object.freeze({
+        speaker: line.speaker, text: line.text, complete,
+        visibleText: complete ? line.text : line.text.slice(0, Math.floor(dialogue.charT * CHARS_PER_SECOND)),
+      });
+    },
     introT: 2.4,
     visited: { phone: false, note: false, window: false, canvas: false },
     canvasBeat: 0,
@@ -208,7 +220,7 @@ export function PrologueScene() {
         const d = this.dlg;
         d.charT += dt;
         const line = d.lines[d.index]!;
-        const total = line.text.length / 36;
+        const total = line.text.length / CHARS_PER_SECOND;
         if (advanceKey || click) {
           if (d.charT < total) {
             d.charT = total;
@@ -260,7 +272,7 @@ export function PrologueScene() {
         visited: this.visited,
         skipRect: SKIP_RECT,
         phase: this.phase,
-        dlg: this.dlg,
+        dlg: this.dialogueReadout,
         time: this.time,
         introT: this.introT,
         canvasBeat: this.canvasBeat,

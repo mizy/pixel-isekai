@@ -348,9 +348,9 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         action('确认', 'enter');
         break;
       case 'prologue':
-        action('跳过序章', 's');
+        action('跳过看摘要', 's');
         action('切换物件', 'd');
-        action('互动 / 继续', 'e');
+        action('互动', 'e');
         break;
       case 'dialogue':
         action('继续', 'enter');
@@ -360,8 +360,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   function updateJournal(current: Game): void {
     // 城镇与地牢由画布绘制对白，只有竖屏序章交给手机界面。
-    const line = current.mode === 'prologue' ? current.prologue?.dlg : null;
-    const speech = line?.lines[line.index];
+    const speech = current.mode === 'prologue' ? current.prologue?.dialogueReadout : null;
     let heading = '';
     let detail = '';
     let location = '像素尽头';
@@ -378,7 +377,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     }
     if (speech) {
       heading = speech.speaker;
-      detail = speech.text;
+      detail = speech.visibleText;
+    }
+    if (current.mode === 'prologue' && current.prologue) {
+      const advance = actions.lastElementChild;
+      const label = speech ? (speech.complete ? '继续' : '补全本句') : current.prologue.phase === 'recap' ? '继续' : '互动';
+      if (advance && advance.textContent !== label) advance.textContent = label;
     }
     if (zone.textContent !== location) zone.textContent = location;
     journal.hidden = !heading;

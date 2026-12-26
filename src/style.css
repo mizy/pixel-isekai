@@ -391,7 +391,9 @@ body.touch.portrait[data-game-mode="play"] #touch-controls {
 }
 body.touch.portrait #journal { pointer-events: auto; z-index: 1; }
 body.touch.portrait #actions { z-index: 3; }
+/* The opaque prologue HUD canvas is at z-index 5; its DOM dialogue must sit above it. */
 body.touch.portrait[data-game-mode="prologue"] #journal:not([hidden]) {
+  z-index: 6;
   display: block;
   position: absolute;
   top: auto;
