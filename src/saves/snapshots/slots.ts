@@ -21,7 +21,7 @@ import { type QuestState } from '../../quests';
  * v4（2026-12-22）：沿路发现点 / 探索雾格 / 首次踏足区域；v3 旧档缺省为空，不影响进度。
  * v3（2026-12-22）：真实比例 4×4 页世界（384×384 格）；v1/v2 旧档自动迁移，旧坐标落到新晨星广场。
  */
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 export const SLOT_COUNT = 3;
 
 export interface SkillRanks {
@@ -111,6 +111,7 @@ export interface SaveData {
   nextTideAbs: number;
   flags: SaveFlags;
   /** v1.4：沿路发现点状态（id → found / opened / usedAbs） */
+  pages?: readonly string[];
   discoveries: Record<string, PoiSave>;
   /** v1.4：探索雾格（24 行 × 24 位，每格 16 格 / 128m） */
   explored: readonly number[];

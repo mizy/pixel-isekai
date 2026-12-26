@@ -1,0 +1,76 @@
+import { sketches, type Interactable } from '../../data';
+
+type Point = Readonly<{x:number;y:number}>;
+type Frame = Point & {hp:number; at:number};
+export function createPages() {
+  const marks = new Set<string>();
+  const has = (id:string)=>marks.has(id);
+  const drawn = (id:string)=>has(id)||has('wet_'+id);
+  const history:Frame[]=[];
+  let clock=0;
+  let hurtUntil=0;
+  let cooldown=0;
+  function clear() {
+    history.length=0;
+    hurtUntil=0;
+  }
+  function restore(values:readonly string[]=[]) {
+    clear();
+    marks.clear();
+    for(const id of values) marks.add(id);
+    clock=cooldown=0;
+  }
+  function advance(dt:number,p:Point & {hp:number}) {
+    clock+=dt;
+    if(!history.length || clock-history[history.length-1].at>=0.05)
+      history.push({x:p.x,y:p.y,hp:p.hp,at:clock});
+    while(history.length>1 && history[1].at<=clock-3) history.shift();
+  }
+  function canUndo(){
+    return has('learn_lamp') && clock<hurtUntil && clock>=cooldown && history.length>0;
+  }
+  function undo(pay:()=>boolean){
+    if(!canUndo() || !pay()) return;
+    const frame=history[0];
+    clear();
+    cooldown=clock+15;
+    return frame;
+  }
+  function nearest(p:Point,anchors:number):Interactable|null {
+    for(const [i,s] of sketches.entries()){
+      if(i && !has('learn_'+sketches[i-1].id))continue;
+      if(Math.hypot(s.x-p.x,s.y-p.y)>29)continue;
+      const label=has(s.id)?'翻看画册':drawn(s.id)?
+        (anchors?'定稿 · 2 墨':'草稿 · 占领墨锚后定稿'):s.label+(i || has('learn_bridge')?' · 1 墨':' · 试笔');
+      return {...s,kind:'object',r:29,id:'page_'+s.id,label};
+    }
+    return null;
+  }
+  function paint(id:string,anchors:number,pay:(ink:number)=>boolean){
+    const i=sketches.findIndex(s=>s.id===id);
+    if(i<0 || (i && !has('learn_'+sketches[i-1].id)))return '这一笔还没学会';
+    if(has(id))return '画册 · '+sketches.filter(s=>has(s.id)).map(s=>s.label).join('、');
+    if(drawn(id)){
+      if(!anchors)return '午夜草稿会褪色。占领墨锚后再来，用两滴墨定稿。';
+      if(!pay(2))return '定稿还需两滴墨';
+      marks.delete('wet_'+id);
+      marks.add(id);
+      return '墨锚已锁住这一页，往后每一夜都会留下。';
+    }
+    if((i || has('learn_bridge')) && !pay(1))return '缺墨了，镇外击败魔物再来。';
+    marks.add('wet_'+id);
+    marks.add('learn_'+id);
+    return ['桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
+  }
+  function midnight(){
+    let faded=false;
+    for(const id of marks) if(id.startsWith('wet_')) { marks.delete(id); faded=true; }
+    clear();
+    return faded;
+  }
+  function blocked(x:number,y:number,r:number){
+    return sketches.slice(0,2).some(s=>!drawn(s.id)&&Math.abs(x-s.x)<16+r&&Math.abs(y-s.y)<7+r);
+  }
+  return Object.freeze({restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+    clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
+}

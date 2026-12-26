@@ -44,7 +44,7 @@ export function createStoryTransitions(
     session.glitchT = 0;
     session.audio.unlock();
     session.audio.setMusic(true);
-    session.addToast('跟随金箭头，去公会找米拉', COLOR.gold);
+    session.addToast('童年的断桥还差一笔 · 交互补绘，再去西北公会', COLOR.gold);
     session.audio.play('reset');
     session.saveNow();
   }

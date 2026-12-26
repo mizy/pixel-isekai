@@ -1,0 +1,44 @@
+import { sketches } from '../../data';
+export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:(id:string)=>boolean){
+  for(const [i,s] of sketches.entries()){
+    if(i&&!drawn('learn_'+sketches[i-1].id))continue;
+    const done=drawn(s.id);
+    c.save();
+    c.translate(Math.round(s.x-cx),Math.round(s.y-cy));
+    const box=(color:string,x:number,y:number,w:number,h:number)=>{
+      c.fillStyle=color;c.fillRect(x,y,w,h);
+    };
+    const line='#392940',paper='#eee1bf';
+    if(i===0){
+      box('#244364',-35,-7,70,14);
+      for(let j=-30;j<35;j+=10)box('#71caca',j,j%4,6,1);
+      for(let j=-16;j<16;j+=8){
+        box(line,j,-10,8,20);
+        box(done?'#b86739':paper,j,-9,7,17);
+        box(done?'#ffce76':'#998d83',j,-8,6,2);
+        if(!done)box('#244364',j,-5,8,10);
+      }
+    }else if(i===1&&!done){
+      box(line,-15,-9,30,16);box(line,-10,-15,20,8);
+      box('#877991',-13,-8,26,12);box(paper,-9,-13,16,6);
+    }else if(i===2){
+      box(line,-3,-26,6,29);
+      for(const j of [-1,0,1]){
+        box(line,j*8-2,-30,4,12);
+        box(line,j*4-5,-19,10,4);
+        if(done){
+          box('#246359',j*9-9,-36+Math.abs(j)*7,18,15);
+          box('#83df90',j*9-7,-38+Math.abs(j)*7,14,9);
+          box('#fff097',j*9,-35+Math.abs(j)*7,3,3);
+        }
+      }
+    }else if(i===3){
+      for(const j of done?[0,14]:[0]){
+        box(line,j-1,-23,3,25);box(line,j-5,-26,11,11);
+        box('#ffdd69',j-3,-24,7,7);box('#ffdb7040',j-9,-29,19,18);
+      }
+    }
+    if(!done)box(paper,-2,-42,4,4);
+    c.restore();
+  }
+}

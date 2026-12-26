@@ -25,7 +25,7 @@ import {
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['pages','lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -49,7 +49,19 @@ export function createBattleControls(
     moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;
     isSolidAt: (x: number, y: number) => boolean;
   } {
-    return session.inDungeon && session.dungeon ? session.dungeon.data : session.world;
+    if(session.inDungeon && session.dungeon)return session.dungeon.data;
+    const w=session.world;
+    return {
+      isSolidAt:(x,y)=>w.isSolidAt(x,y)||session.pages.blocked(x,y,0),
+      moveWithCollision(point,dx,dy,r){
+        const {x,y}=point;
+        w.moveWithCollision(point,dx,dy,r);
+        if(session.pages.blocked(point.x,point.y,r)&&!session.pages.blocked(x,y,r)){
+          point.x=x;
+          point.y=y;
+        }
+      }
+    };
   }
 
   function stepBonus(): number {

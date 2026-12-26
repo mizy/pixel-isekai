@@ -6,7 +6,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'cam', 'input', 'mode',
@@ -68,6 +68,7 @@ export function createPlayerPanels(
   }
 
   function currentPrompt(): string | null {
+    if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
     const point = session.findInteractable();
     if (!point) return null;
     const strongholdId = point.kind === 'anchor'

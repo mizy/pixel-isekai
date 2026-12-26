@@ -3,7 +3,7 @@ import { townWeather, townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 
 export const npcActivityPort = sessionPort(
-  ['hours', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['pages','capturedStrongholds','hours', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
@@ -22,7 +22,7 @@ export function createNpcActivity(
         bestD = d;
       }
     }
-    return best;
+    return best ?? session.pages.nearest(p,session.capturedStrongholds().length);
   }
 
   const navigation = {

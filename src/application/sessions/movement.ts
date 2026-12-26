@@ -4,7 +4,7 @@ import { ST } from '../../story';
 import { BOOTS_SPEED_BONUS } from './rules';
 
 export const movementPort = sessionPort(
-  ['attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -107,7 +107,11 @@ export function createMovement(
     // 丢弃探索态里的画布点击，避免之后打开对话/交易时被误当成一次点击
     session.input.takeClick();
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
-    if (session.worldClock.advance(dt)) session.onNewDay();
+    if (session.worldClock.advance(dt)) {
+      if(session.pages.midnight())session.addToast('午夜 · 未定稿的笔迹褪去了');
+      session.onNewDay();
+    }
+    session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);
     const a = session.attention;
     const p = session.player;
@@ -152,6 +156,16 @@ export function createMovement(
     }
     if (session.pressed('h')) session.drinkPotion();
 
+    if(session.pages.canUndo() && (session.pressed('e')||session.pressed('space'))){
+      const frame=session.pages.undo(()=>session.inventory.spend({ink:1}));
+      if(frame){
+        session.motion.teleport(frame);
+        session.vitals.heal(Math.max(0,frame.hp-p.hp));
+        session.addToast('撤销 · 伤势与位置已恢复');
+        session.saveNow();
+        return;
+      }
+    }
     // 交互
     if (session.pressed('e') || session.pressed('space')) {
       const target = session.findInteractable();
@@ -218,6 +232,7 @@ export function createMovement(
     }
     session.updateWorldAmbient(dt);
     session.input.takeClick();
+    session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);
 
     if (session.pressed('b') || session.pressed('tab')) {

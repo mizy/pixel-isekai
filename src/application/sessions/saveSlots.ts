@@ -15,7 +15,7 @@ import { SAVE_VERSION, capturedCount, parseSaveJson, type SaveData } from '../..
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -65,6 +65,7 @@ export function createSaveSlots(
       tide: { ...session.tide },
       nextTideAbs: session.nextTideAbs,
       flags: { ...session.flags },
+      pages: session.pages.save(),
       discoveries: JSON.parse(JSON.stringify(session.poiFound)) as Record<string, PoiSave>,
       explored: [...session.exploredRows],
       seenRegions: [...session.seenRegions],
@@ -87,6 +88,7 @@ export function createSaveSlots(
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
+    session.pages.restore(data.pages);
     session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({
       level: data.player.level,

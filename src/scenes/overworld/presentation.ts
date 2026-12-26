@@ -53,6 +53,7 @@ type Frame = Readonly<{
   time: number;
   uiTime: number;
   hours: number;
+  drawn(id:string):boolean;
   mode: string;
   shopNpc: string;
   shopMsg: string;

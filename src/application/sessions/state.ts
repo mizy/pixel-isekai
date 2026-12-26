@@ -1,3 +1,4 @@
+import { createPages } from './pages';
 import { createOccupation } from '../../world';
 import { createBattleActions, createFlight, createCasting } from '../../combat';
 import { createCamera } from '../../graphics';
@@ -185,6 +186,7 @@ export function initialState(
     bannerTitle: '',
     bannerSub: '',
     hintBarT: 10,
+    pages: createPages(),
     attention: { combat: 0, idle: 0, best: Infinity, goal: "" },
     get jBuffered() { return actions.buffered; },
     get hitstopT() { return actions.freeze; },

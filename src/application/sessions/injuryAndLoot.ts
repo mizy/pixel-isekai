@@ -9,7 +9,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['pages','flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'pickups', 'addToast', 'addFloater',
@@ -20,6 +20,7 @@ export const injuryAndLootPort = sessionPort(
 export function createInjuryAndLoot(
   session: Pick<
     PlayState,
+    | 'pages'
     | 'flight'
     | 'audio'
     | 'entities'
@@ -175,6 +176,7 @@ export function createInjuryAndLoot(
       present(() => session.audio.play('shield'));
       return;
     }
+    session.pages.hurt();
     if (impact.displacement) {
       const { dx, dy } = impact.displacement;
       session.motion.displace(session.activeCollision(), dx, dy);

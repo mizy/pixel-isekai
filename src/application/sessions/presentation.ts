@@ -19,6 +19,7 @@ export function presentationFor(game: PlayState): Presentation {
   const particles = Object.freeze({ visit: game.particles.visit });
   return Object.freeze({
     input, audio, world, particles,
+    drawn: game.pages.drawn,
     get ctx() { return game.ctx; },
     set ctx(value: Presentation['ctx']) { game.ctx = value; },
     get portrait() { return game.portrait; },

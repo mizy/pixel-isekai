@@ -6,7 +6,7 @@ import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export const townDialoguePort = sessionPort(
-  ['hours','assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
+  ['pages','hours','assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
     'progression', 'story', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'items',
     'reconcileProgress', 'capturedStrongholds', 'burst', 'economy', 'grantReward', 'say',
     'gearStatusLine', 'openShop', 'buySwordFromGeln', 'openForge', 'sideGoal',
@@ -18,6 +18,7 @@ export function createTownDialogue(
   session: ReturnType<typeof townDialoguePort>,
 ) {
   function openNpcDialogue(n: PlayState['npcs'][number]): void {
+    if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：广场的桥！我认得你小时候的笔迹。');
     const { stage, kills } = session.quest;
     const { epilogue, firstPageFinalized, fireLearned, rewriteUnlocked, tidesDefended } = session.flags;
     const owed = n.id === 'mira' ? session.economy().reserve : 0;
