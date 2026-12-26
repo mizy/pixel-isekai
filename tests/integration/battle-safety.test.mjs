@@ -147,7 +147,7 @@ test('full pool rejects fire without spending, cancelling a swing or rolling cri
   const before = snapshot();
   const firstRoll = g.rng.combat();
   g.resetRandom();
-  g.tryActiveSkill('fire', 0);
+  assert.equal(g.tryActiveSkill('fire', 0), 'capacity');
   g.castFireball();
   assert.deepEqual(snapshot(), before);
   assert.equal(g.rng.combat(), firstRoll);
@@ -257,4 +257,27 @@ test('oversized world and sync reject before resetting the live run or recycling
   g.resetRun();
   assert.equal(g.entities.projectileTracked(projectile), false);
   assert.equal(g.entities.monsterCount(), count);
+});
+
+test('skill command reports rejection without charging and accepts exactly one windup', t => {
+  const g = game(t);
+  const { mp } = g.player;
+  for (const [id, slot] of [['constructor', 1], ['fire', -1], ['fire', 3], ['fire', 1.1]]) {
+    assert.equal(g.tryActiveSkill(id, slot), 'invalid');
+  }
+  g.activeSkillUnlocked = () => false;
+  assert.equal(g.tryActiveSkill('fire', 0), 'locked');
+  g.activeSkillUnlocked = () => true;
+  g.cooldowns.start('fire', 1);
+  assert.equal(g.tryActiveSkill('fire', 0), 'cooldown');
+  g.cooldowns.start('fire', 0);
+  assert.equal(g.player.mp, mp);
+  assert.equal(g.tryActiveSkill('fire', 0), 'accepted');
+  assert.equal(g.tryActiveSkill('fire', 0), 'busy');
+  assert.equal(g.player.mp, mp - ACTIVE_SKILL_BY_ID.fire.mp);
+  assert.equal(g.particles.size(), 6);
+  g.resetScene();
+  assert.equal(g.particles.size(), 0);
+  g.dispose();
+  assert.equal(g.tryActiveSkill('fire', 0), 'inactive');
 });

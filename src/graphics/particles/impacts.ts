@@ -82,6 +82,7 @@ export async function createImpacts(
   try {
     const drawSparks = await createParticleDraw(device, context, factory, params, instances, {
       shader,
+      additive: true,
       inputs: [origins],
       vertexColumns: 1,
     });
@@ -125,7 +126,7 @@ export async function createImpacts(
       head = (head + 1) % slots;
       used = Math.min(used + 1, slots);
     }
-    function render(scene: SceneInput) {
+    function render(scene: SceneInput, targets?: readonly GPUTexture[]) {
       time = scene.time;
       drawFireflies = beginNightFrame();
       if (disposed || used === 0) return;
@@ -139,10 +140,11 @@ export async function createImpacts(
       data[3] = scene.viewport.logicalHeight;
       data[4] = time;
       words[5] = used * 64;
-      drawSparks(data, used * 64);
+      drawSparks(data, used * 64, false, targets);
     }
     return Object.freeze({
       spawnImpact, render, clear, dispose,
+      active: (at: number) => !disposed && used > 0 && at - last <= 0.5,
       get drawFireflies() { return drawFireflies; },
     });
   } catch (error) {

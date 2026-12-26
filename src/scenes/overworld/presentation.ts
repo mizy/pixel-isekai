@@ -29,7 +29,7 @@ interface Viewport {
 type Actor = Readonly<PlayerMotion & PlayerVitals & DungeonHudFacts['player'] & {phase: number}>;
 type Frame = Readonly<{
   assets: Assets;
-  world: Pick<World, 'scenery' | 'drawMotion' | 'lamps' | 'portal'>;
+  world: Pick<World, 'scenery' | 'drawMotion' | 'visitMotion' | 'lamps' | 'portal'>;
   input: Pick<Input, 'touchMode' | 'panelOffset' | 'setPanelOffset' | 'isSprinting'>;
   audio: { readonly isEnabled: boolean };
   cam: Readonly<{x: number; y: number}>;

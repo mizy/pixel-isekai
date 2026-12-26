@@ -94,6 +94,7 @@ export function Game(
     ...createMonsterActivity(monsterActivityPort(session), decisions),
     ...createAttackResolution(attackResolutionPort(session), runtime.forecast),
     ...injuries,
+    notifying,
     ...createInteraction(interactionPort(session)),
     ...createTownDialogue(townDialoguePort(session)),
     ...createLandmarkInteraction(landmarkInteractionPort(session)),
@@ -148,13 +149,15 @@ export function Game(
   session.applySwordHit = battleCommand(commands.applySwordHit);
   session.castFireball = battleCommand(commands.castFireball);
   session.pressAttack = battleCommand(commands.pressAttack);
-  session.tryActiveSkill = battleCommand(commands.tryActiveSkill);
+  session.tryActiveSkill = (id, slot) =>
+    closed || session.mode !== 'play' ? 'inactive' : notifying() ? 'notifying' : commands.tryActiveSkill(id, slot);
   session.startSwing = battleCommand(commands.startSwing);
   session.resetScene = () => {
     if (closed) return;
     decisions.cancel();
     resetDamageFeedback(true);
     runtime.forecast.cancel();
+    commands.clearCollision();
     commands.resetScene();
   };
   session.dispose = () => {
@@ -164,6 +167,7 @@ export function Game(
     decisions.dispose();
     resetDamageFeedback(false);
     runtime.forecast.cancel();
+    commands.clearCollision();
     commands.dispose();
   };
   const update = session.update;

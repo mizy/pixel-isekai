@@ -267,13 +267,11 @@ test('session skips stale shots and settles a final-step hit at first contact on
   const stale = entities.projectile(shot({ trail: 0 }));
   entities.sync([], []);
   const live = entities.projectile(shot({ life: 0.5, vx: 100, trail: 0.6 }));
-  const target = { x: 40, y: 14, dead: false };
+  const target = entities.monster({ x: 40, y: 14, dead: false });
   const calls = [];
   const session = {
     entities,
     projectiles: [stale, live],
-    monsterIds: new WeakMap(),
-    nextMonsterId: 1,
     activeMonsters: () => [target],
     activeCollision: () => ({ isSolidAt: () => false }),
     combatEvents: { resolveFire: (pr, m, where, amount) => calls.push([pr, m, where, amount]) },

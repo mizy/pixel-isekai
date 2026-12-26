@@ -2,7 +2,7 @@ import { drawPickup } from '../../assets';
 import { PLACES, POIS, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
-import { drawPoiSprite } from '../../world';
+import { drawPoiSprite, paintMotion } from '../../world';
 import { drawWarning } from '../dungeon/level';
 import type { Presentation } from './presentation';
 import type { SceneSnapshot } from './snapshot';
@@ -27,6 +27,9 @@ export function createWorldDetails(view: Pick<Presentation,
   'renderSlash' | 'renderRespawnFx' | 'renderReviveFx' | 'renderStrongholdAnchors' | 'renderFinaleOmen'
 >) {
   const motion = new Map<string, WorldSprite>();
+  const glyphs = new Map<number, SceneTextureRef>();
+  let visibleWind: readonly WorldSprite[] | undefined;
+  let area = '';
   const icons = new Map<string, SceneTextureRef>();
   const trails = new Map<string, SceneTextureRef>();
   let phase = '';
@@ -48,6 +51,7 @@ export function createWorldDetails(view: Pick<Presentation,
     const key = generation + ':' + sceneId + ':' + view.lowDetail + ':' + Math.floor(time * (view.lowDetail ? 3 : 8));
     if (key !== phase) {
       motion.clear();
+      visibleWind = undefined;
       phase = key;
     }
     if (sceneId !== previousArea || Math.floor(previousTime * 16) !== Math.floor(time * 16)) {
@@ -87,20 +91,40 @@ export function createWorldDetails(view: Pick<Presentation,
         }
         cover(id, tint, alpha);
       }
-      const size = 256;
-      for (let y = Math.floor(camera.y / size) * size; y < bottom; y += size) {
-        for (let x = Math.floor(camera.x / size) * size; x < right; x += size) {
-          const id = 'wind:' + x + ':' + y;
-          let patch = motion.get(id);
-          if (!patch) {
-            const texture = bake(size, size, ctx => {
-              view.world.drawMotion(ctx, x, y, time, view.lowDetail, size, size);
-            });
-            patch = Object.freeze({ id, x, y, sortY: -1, width: size, height: size, texture, anchorX: 0, anchorY: 0 });
-            if (motion.size >= 12) motion.delete(motion.keys().next().value!);
-            motion.set(id, patch);
+      if (view.world.visitMotion) {
+        const x = Math.floor(camera.x / 64) * 64, y = Math.floor(camera.y / 64) * 64;
+        const bounds = x + ',' + y + ',' + viewport.width + ',' + viewport.height;
+        if (!visibleWind || area !== bounds) {
+          const patches: WorldSprite[] = [];
+          view.world.visitMotion((dx, dy, index) => {
+            let texture = glyphs.get(index);
+            if (!texture) {
+              texture = bake(8, 8, ctx => paintMotion(ctx, 0, 0, index));
+              glyphs.set(index, texture);
+            }
+            patches.push(Object.freeze({ id: 'wind:' + patches.length, texture,
+              x: x + dx, y: y + dy, width: 8, height: 8, anchorX: 0, anchorY: 0, sortY: -1 }));
+          }, x, y, time, view.lowDetail, viewport.width + 64, viewport.height + 64);
+          visibleWind = patches;
+          area = bounds;
+        }
+        for (const patch of visibleWind) sprites.push(patch);
+      } else {
+        const size = 256;
+        for (let y = Math.floor(camera.y / size) * size; y < bottom; y += size) {
+          for (let x = Math.floor(camera.x / size) * size; x < right; x += size) {
+            const id = 'wind:' + x + ':' + y;
+            let patch = motion.get(id);
+            if (!patch) {
+              const texture = bake(size, size, ctx => {
+                view.world.drawMotion(ctx, x, y, time, view.lowDetail, size, size);
+              });
+              patch = Object.freeze({ id, x, y, sortY: -1, width: size, height: size, texture, anchorX: 0, anchorY: 0 });
+              if (motion.size >= 12) motion.delete(motion.keys().next().value!);
+              motion.set(id, patch);
+            }
+            sprites.push(patch);
           }
-          sprites.push(patch);
         }
       }
       for (const def of POIS) {

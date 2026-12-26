@@ -59,3 +59,7 @@ particles.snapshot() 只在非空时复制坐标、大小、颜色和透明度�
 生产构建后运行 `node tests/performance/impacts.mjs`，加 `--no-impacts` 对比相同战斗关闭命中表现的结果。加 `--emulate-phone` 采集移动视口，实机另记。每次新开页面，校验四条随机流的首个值、分辨率、画质、后端、实际施放数、同一步命中数与扣血。报告记录连续 40 帧 RAF 间隔的中位数、P95、CPU 粒子池峰值及可见画布的像素尺寸。零发仅表示没有火球，保留环境开销。帧间隔包含垂直同步，不能直接推算 GPU 核心耗时。
 
 `createWeatherKernel(device, bindings)` 通过 compute 建立夜间和暴雨两个内核。暴雨管线失败时保留夜间通道，宿主按帧选择一个绘制。冰系通过既有命中元素和 `particles.frost(x,y)` 产生碎片和残霜，粒子池按场景回收，表现不写战斗结果。无新增领域依赖。
+
+## 按施法凭据管理蓄力
+
+`cloud.charge(cast, hand, element, low)` 读取剩余前摇、手部世界坐标和 data 的元素定义。每步按半径收拢粒子，普通档六颗、低档三颗，沿用现有预算。无效前摇或已销毁时忽略。stopCharge(cast) 只移除匹配的蓄力粒子，清场或销毁清空身份。调用者持有退订函数，effects 不读取战斗实例。

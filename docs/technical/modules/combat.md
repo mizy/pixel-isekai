@@ -84,3 +84,9 @@ createCombat 的 accept 可注入弹道与目标的所属关系检查。生产�
 `resolveFire(shot, target, point, amount, critical, element)` 成功后仅发布一次只读 HitEvent。默认 fire，也可传 ice，两者共用订阅和结算路径。monsterImpact 从元素预设选择颜色。计算执行器仍通过 ProjectileCompute 注入，设备归宿主持有，超时、失败和溢出由 CPU 校验补算。
 
 `ProjectileCompute.run(pathAt, circleAt, activeShots, activeActors)` 接收两侧活动行数，每行四个数。租期内越界读取返回零，结束后读取抛错。后端只产出候选或失败状态，CPU 复核和结算保持原时序。投射物列清单在运行时冻结。FireHitScope 私有保存退订句柄，重复 off 不会删除后来的登记。通知中重入 resolveFire 返回 false，调用方的下一步攻击由会话排队。依赖方向不变。
+
+## 结算原子性与施法结束
+
+`resolveFire` 在校验与扣血期间阻止递归。拒绝、零伤害或无效结果返回 false，结算函数抛错时释放锁并向上传播。只有实际伤害提交或显式 cancel 才消费弹道。成功后通知当前场景，拒绝不留延迟写入。空间索引使用 world 的 begin、update、end 批量同步，切场和销毁调用 clear。
+
+`const off = casting.onEnd(cleanup)` 按实例订阅。推进到释放、取消匹配的施法或销毁时先移除当前动作，再发出该次只读凭据。过期取消无通知。off() 或 offEnd(cleanup) 可退订，销毁清空订阅。调用方只用凭据识别动作，结算仍使用 advance 的直接返回值。

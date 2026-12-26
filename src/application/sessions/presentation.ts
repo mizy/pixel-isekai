@@ -1,4 +1,5 @@
 import { createWorldDetails, type Presentation, type WorldSceneQuery } from '../../scenes';
+import { ACTIVE_SKILL_BY_ID, SPELL_EFFECTS } from '../../data';
 import type { PlayState } from './state';
 
 // A stable port per game. Getters always see the current run, including after load.
@@ -15,6 +16,7 @@ export function presentationFor(game: PlayState): Presentation {
     get portal() { return game.world.portal; },
     scenery: game.world.scenery,
     drawMotion: game.world.drawMotion,
+    visitMotion: game.world.visitMotion,
   });
   const particles = Object.freeze({ visit: game.particles.visit });
   return Object.freeze({
@@ -156,6 +158,14 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
     get lowDetail() { return game.lowDetail; },
     get flags() { return game.flags; },
     get nightFactor() { return game.nightFactor; },
+    get chargeLight() {
+      const cast = game.pendingSkill;
+      const id = cast && ACTIVE_SKILL_BY_ID[cast.id].presentation;
+      if (!id || game.mode === 'dead' || game.suppressImpacts) return;
+      const style = SPELL_EFFECTS[id];
+      return { ...game.heroCastOrigin(), radius: style.charge.light, emission: true,
+        strength: style.flight.strength, color: Number.parseInt(style.flight.glow.slice(1), 16) };
+    },
     get lightBlocked() { return game.activeCollision().isSolidAt; },
     run,
     details: createWorldDetails(presentationFor(game)),

@@ -1,4 +1,4 @@
-import { PROJECTILE_TRAIL, projectileKind, type Particle, type Projectile } from '../../data';
+import { SPELL_EFFECTS, projectileKind, type Particle, type Projectile } from '../../data';
 
 type Point = Readonly<{ x: number; y: number }>;
 export type TrailShot = Readonly<Pick<Projectile, 'owner' | 'kind' | 'element'>>;
@@ -20,23 +20,23 @@ export function createTrailSampler(emit: (p: Particle, token: number) => void) {
     const warm = step.trailTick && random() < 0.5;
     if (available === null) return;
     const enemy = shot.owner === 'enemy';
+    const preset = SPELL_EFFECTS[shot.element ?? 'fire'].flight;
     const fire = projectileKind(shot) === 'fireball';
     let track = tracks.get(shot);
     if (!track) {
-      track = { remainder: 0, token: ++serial, color: enemy ? '#b58cff' : '#ffb066' };
+      track = { remainder: 0, token: ++serial, color: enemy ? '#b58cff' : preset.primary };
       tracks.set(shot, track);
     }
     if (terminal) tracks.delete(shot);
 
     if (step.trailTick) {
-      track.color = enemy ? (warm ? '#ff5fd2' : '#b58cff') : (warm ? '#ffb066' : '#7fe7ff');
+      track.color = enemy ? (warm ? '#ff5fd2' : '#b58cff') : (warm ? preset.primary : preset.secondary);
     }
-    if (shot.element === 'ice') track.color = warm ? '#f4ffff' : '#88cdff';
     const { from, to, velocity } = step;
     const dx = to.x - from.x;
     const dy = to.y - from.y;
     const distance = Math.hypot(dx, dy);
-    const spacing = PROJECTILE_TRAIL.sampleDistance;
+    const spacing = preset.spacing;
     const total = track.remainder + distance;
     const samples = fire ? Math.floor(total / spacing) : Number(step.trailTick);
     if (fire) track.remainder = total % spacing;

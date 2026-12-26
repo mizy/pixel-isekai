@@ -11,6 +11,8 @@ import type { CpuArena } from '../../memory';
 const CAPACITY = 1024;
 
 export function createEntities(arena: CpuArena, generation = () => 0) {
+  const projectileIds = new WeakMap<Projectile, number>();
+  let nextProjectileId = 1;
   const issued = new WeakMap<object, number>();
   const monsters = createMonsterRoster(arena, CAPACITY);
   const guidance = new WeakMap<Projectile, ReturnType<typeof monsters.actions>>();
@@ -56,14 +58,15 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
   let monsterPeak = 0,
     projectilePeak = 0;
   function monster(value: Monster) {
-    const result = monsters.attach(value);
+    monsters.attach(value);
     monsterPeak = Math.max(monsterPeak, monsters.size());
-    return result;
+    return value as Readonly<Monster>;
   }
   function projectile(value: Projectile) {
     if (!shots.has(value) && !canSpawnProjectiles(1)) throw new RangeError('Session entity capacity exceeded');
     const fresh = !shots.has(value);
     const result = shots.attach(value);
+    if (fresh) projectileIds.set(value, nextProjectileId++);
     if (fresh && !issued.has(value)) issued.set(value, generation());
     if (fresh && value.target) guidance.set(value, monsters.actions(value.target));
     projectilePeak = Math.max(projectilePeak, shots.size());
@@ -74,8 +77,16 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
     canSpawnProjectiles,
     reserveFire,
     spawnProjectiles,
+    resetRun() {
+      monsters.resetRun();
+      shots.releaseAll();
+      nextProjectileId = 1;
+      pendingFire = undefined;
+    },
     releaseMonster: monsters.release,
     monster,
+    monsterId: monsters.id,
+    projectileId: (shot: Projectile) => projectileIds.get(shot) ?? 0,
     projectile,
     peaks: () => Object.freeze({ monsters: monsterPeak, projectiles: projectilePeak }),
     damageMonster: monsters.damage,
@@ -110,6 +121,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
       monsters.sync(world, dungeon);
       monsterPeak = Math.max(monsterPeak, monsters.size());
       shots.sync(flight);
+      for (const shot of flight) if (!projectileIds.has(shot)) projectileIds.set(shot, nextProjectileId++);
       projectilePeak = Math.max(projectilePeak, shots.size());
       return true;
     },

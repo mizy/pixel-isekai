@@ -96,3 +96,9 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 ## 地图身份和请求代次
 
 createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的 TownLayout，默认 full。显式指定地图版式时，查询和实际构造应传相同值。装饰图片解码结果只影响绘制。createTerrainChunks 的 visible 同步绘制和异步预取均校验请求代次，clear、dispose 或重入新请求后不得发布旧结果。重入保留最新可见列表，销毁后恒为空，缓存最多 12 块。碰撞、出生、传送与按绝对时间计算的据点收益与缓存命中无关。
+
+## 空间索引与风动画
+
+调用方每批执行 grid.begin()，逐目标 grid.update(id, x, y, radius)，最后 grid.end()。原格内只更新数值，跨格迁移，缺席目标移除。first 仍按时间与登记编号决胜，clear 清场。旧 collisionView 返回独立冻结值。
+
+`world.visitMotion(emit, x, y, time, low, width, height)` 只遍历当前区域的水面、草叶与芦苇，按相位同步发出相对坐标和 0 到 19 的图案编号。公开 paintMotion 将指定图案写到调用方的离屏 8×8 区域。drawMotion 复用同一算法。世界域不持有 Pixi 资源，不更改碰撞和收益。

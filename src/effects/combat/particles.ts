@@ -1,4 +1,4 @@
-import { IMPACT_SPARKS, type Particle } from '../../data';
+import { SPELL_EFFECTS, type SpellElement, IMPACT_SPARKS, type Particle } from '../../data';
 import type { CpuArena } from '../../memory';
 import { createTrailSampler, type TrailSegment, type TrailShot } from '../magic/trails';
 
@@ -85,6 +85,30 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     colors.fill('', to, count);
     count = to;
   }
+  let charging: object | undefined;
+  function stopCharge(cast = charging) {
+    if (!cast || cast !== charging) return;
+    charging = undefined;
+    for (let i = count - 1; i >= 0; i--) if (tokens[i] === -1) remove(i, 1);
+  }
+  function charge(cast: Readonly<{ t: number; windup: number }>, hand: Readonly<{ x: number; y: number }>,
+    element: SpellElement, low: boolean) {
+    if (disposed || !(cast.t > 0 && cast.windup > 0)) return;
+    stopCharge();
+    charging = cast;
+    setDetail(low);
+    const { charge, flight } = SPELL_EFFECTS[element];
+    const n = low ? charge.lowCount : charge.count;
+    const progress = Math.min(1, cast.t / cast.windup);
+    const radius = charge.radius * progress;
+    for (let i = 0; i < n; i++) {
+      const angle = i * Math.PI * 2 / n + progress;
+      const dx = Math.cos(angle) * radius, dy = Math.sin(angle) * radius;
+      insert({ x: hand.x + dx, y: hand.y + dy, vx: -dx / cast.t, vy: -dy / cast.t,
+        size: 2, gravity: 0, color: i % 2 ? flight.primary : flight.secondary,
+        life: cast.t, maxLife: cast.t }, 'spark', -1);
+    }
+  }
   function frost(x: number, y: number) {
     for (let i = 0; i < 8; i++) {
       const angle = i * Math.PI / 4;
@@ -128,6 +152,7 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     });
   }
   function clear() {
+    charging = undefined;
     retain(0);
     trails.clear();
     spent.distant = spent.spark = spent.trail = 0;
@@ -136,5 +161,5 @@ export function createParticleCloud(arena: CpuArena, capacity: number) {
     clear();
     disposed = true;
   }
-  return Object.freeze({ spawn, frost, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
+  return Object.freeze({ spawn, charge, stopCharge, frost, setDetail, sampleTrail, cancelTrail, advance, visit, snapshot, retain, clear, dispose, size: () => count });
 }

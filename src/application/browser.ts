@@ -6,7 +6,7 @@ import { exposePreview, localPreview } from './preview';
 import { paintGpuOverlay } from '../scenes';
 import { createWeatherKernel, createSparkKernel } from '../effects';
 import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
-import { H, W } from '../data';
+import { H, W, SPELL_EFFECTS } from '../data';
 import type { FireHitListener, FireHitSource } from '../graphics';
 import {
   Input,
@@ -223,6 +223,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         computeDevice = device;
         runtime.forecast.connect(device);
       },
+      impactStyle: element => SPELL_EFFECTS[element].impact,
       sparkFactory: createSparkKernel,
       fireflyFactory: createWeatherKernel,
       onStatus: (status) => {

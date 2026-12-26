@@ -7,11 +7,11 @@ import {
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
-import { DIR_VEC } from '../../data';
+import { ACTIVE_SKILL_BY_ID, DIR_VEC } from '../../data';
 import { COMBO_BASE, COMBO_CANCEL_GRACE } from './rules';
 
 export const skillPhasesPort = sessionPort(
-  ['jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
+  ['lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
     'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing',
     'equipment', 'rng', 'audio', 'addToast', 'skillRank', 'burst', 'weaponDef',
     'monsterCenterY', 'addFloater', 'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop',
@@ -156,6 +156,10 @@ export function createSkillPhases(
     if (ready) {
       session.executeSkill(ready.id, ready.target);
       session.motion.recover(ready.recover);
+    } else if (session.pendingSkill && !session.suppressImpacts) {
+      const cast = session.pendingSkill;
+      const style = ACTIVE_SKILL_BY_ID[cast.id]?.presentation;
+      if (style && session.heroCastOrigin) present(() => session.particles.charge(cast, session.heroCastOrigin(), style, session.lowDetail));
     }
 
     if (session.actions.advanceJump(dt)) session.landJumpSlash();

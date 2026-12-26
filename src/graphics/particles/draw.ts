@@ -23,21 +23,23 @@ export async function createParticleDraw(
   const bindings = [{ buffer: params }, ...(layout.inputs ?? []), instances];
   const kernel = await factory(device, bindings);
   const pipeline = await createInstancePipeline(device, context, instances.buffer.label, layout);
-  const draw = (data: Float32Array<ArrayBuffer>, count: number, rain = false) => {
+  const draw = (data: Float32Array<ArrayBuffer>, count: number, rain = false, targets?: readonly GPUTexture[]) => {
     if (!count) return;
     const encoder = device.createCommandEncoder({ label: instances.buffer.label });
     if (rain && !kernel.encodeRain) return false;
     (rain ? kernel.encodeRain! : kernel.encode)(encoder, count);
     device.queue.writeBuffer(params, 0, data);
-    const pass = encoder.beginRenderPass({
-      colorAttachments: [
-        { view: context.getCurrentTexture().createView(), loadOp: 'load', storeOp: 'store' },
-      ],
-    });
-    pass.setPipeline(pipeline);
-    pass.setVertexBuffer(0, instances.buffer, instances.offset, instances.size);
-    pass.draw(4, count);
-    pass.end();
+    // The same computed vertices feed scene color and the half-resolution emission map.
+    for (const target of targets ?? [context.getCurrentTexture()]) {
+      const pass = encoder.beginRenderPass({
+        label: targets ? 'Impact attachment' : 'Screen particles',
+        colorAttachments: [{ view: target.createView(), loadOp: 'load', storeOp: 'store' }],
+      });
+      pass.setPipeline(pipeline);
+      pass.setVertexBuffer(0, instances.buffer, instances.offset, instances.size);
+      pass.draw(4, count);
+      pass.end();
+    }
     device.queue.submit([encoder.finish()]);
   };
   return Object.assign(draw, { stageOrigin: kernel.stageOrigin });

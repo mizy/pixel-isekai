@@ -68,10 +68,7 @@ function makeSession(over = {}) {
 
 test('advanceLife counts down the death timer and respawns with the original values', () => {
   const { roster } = monsterRoster();
-  const m = roster.attach(monster({ x: 5, y: 6, homeX: 100, homeY: 200, hp: 0, attackCd: 0.3, stunT: 0.8 }));
-  m.dead = true;
-  m.respawnT = 1;
-  m.moving = true;
+  const m = roster.attach(monster({ x: 5, y: 6, homeX: 100, homeY: 200, hp: 0, attackCd: 0.3, stunT: 0.8, dead: true, respawnT: 1, moving: true }));
   const waiting = roster.advanceLife(m, 0.4, false, true);
   assert.deepEqual(waiting, { outcome: 'dead', x: 5, y: 6, hp: 0, respawnT: 0.6 });
   assert.equal(Object.isFrozen(waiting), true);
@@ -88,9 +85,7 @@ test('advanceLife counts down the death timer and respawns with the original val
     [m.dead, m.hp, m.x, m.y, m.moving, m.flashT, m.attackCd, m.stunT, m.respawnT],
     [false, 14, 100, 200, false, 0.25, 0.6, 0, 0],
   );
-  const parked = roster.attach(monster({ x: 3, y: 4, hp: 0 }));
-  parked.dead = true;
-  parked.respawnT = Infinity;
+  const parked = roster.attach(monster({ x: 3, y: 4, hp: 0, dead: true, respawnT: Infinity }));
   assert.deepEqual(roster.advanceLife(parked, 10, false, true), {
     outcome: 'dead',
     x: 3,
@@ -105,9 +100,7 @@ test('advanceLife counts down the death timer and respawns with the original val
 
 test('advanceLife blocks suppressed respawns and suppresses only allowed alive monsters', () => {
   const { roster } = monsterRoster();
-  const dead = roster.attach(monster({ x: 8, y: 9, hp: 0 }));
-  dead.dead = true;
-  dead.respawnT = 0.1;
+  const dead = roster.attach(monster({ x: 8, y: 9, hp: 0, dead: true, respawnT: 0.1 }));
   const blocked = roster.advanceLife(dead, 0.2, true, true);
   assert.deepEqual(blocked, { outcome: 'dead', x: 8, y: 9, hp: 0, respawnT: Infinity });
   assert.deepEqual([dead.dead, dead.hp, dead.respawnT, dead.x, dead.y], [true, 0, Infinity, 8, 9]);
@@ -151,9 +144,7 @@ test('retire stops the respawn cycle without touching hp and both commands rejec
   assert.equal(roster.advanceLife(next, 0.1, false, true).outcome, 'active');
 
   const entities = createEntities(createCpuArena(4096 * 1024));
-  const live = entities.monster(monster({ hp: 0 }));
-  live.dead = true;
-  live.respawnT = 0.1;
+  const live = entities.monster(monster({ hp: 0, dead: true, respawnT: 0.1 }));
   assert.equal(typeof entities.advanceMonsterLife, 'function');
   assert.equal(typeof entities.retireMonster, 'function');
   entities.dispose();
@@ -166,10 +157,7 @@ test('retire stops the respawn cycle without touching hp and both commands rejec
 
 test('updateMonsters respawns through the roster, fires the burst and shows first-respawn story once', () => {
   const { session, bursts, calls } = makeSession();
-  const m = session.entities.monster(monster({ x: 10, y: 20, homeX: 40, homeY: 50, hp: 0 }));
-  m.dead = true;
-  m.respawnT = 0.5;
-  m.moving = true;
+  const m = session.entities.monster(monster({ x: 10, y: 20, homeX: 40, homeY: 50, hp: 0, dead: true, respawnT: 0.5, moving: true }));
   session.monsters.push(m);
   session.updateMonsters(0.25);
   assert.deepEqual([m.dead, m.respawnT, m.x, m.y], [true, 0.25, 10, 20]);
@@ -192,7 +180,7 @@ test('updateMonsters respawns through the roster, fires the burst and shows firs
   session.updateMonsters(0.1);
   assert.equal(m.attackCd, 0.5);
   assert.equal(session.entities.defeatMonster(m, false), true);
-  m.respawnT = 0.1;
+  assert.equal(session.entities.advanceMonsterLife(m, 16.9, false, true).outcome, 'dead');
   session.updateMonsters(0.2);
   assert.equal(m.dead, false);
   assert.equal(bursts.length, 3);
@@ -204,9 +192,7 @@ test('updateMonsters respawns through the roster, fires the burst and shows firs
 test('first-respawn story requires firstKill and a normal or guard role', () => {
   const noKill = makeSession();
   noKill.session.flags.firstKill = false;
-  const slime = noKill.session.entities.monster(monster({ hp: 0 }));
-  slime.dead = true;
-  slime.respawnT = 0.1;
+  const slime = noKill.session.entities.monster(monster({ hp: 0, dead: true, respawnT: 0.1 }));
   noKill.session.monsters.push(slime);
   noKill.session.updateMonsters(0.2);
   assert.equal(slime.dead, false);
@@ -215,9 +201,7 @@ test('first-respawn story requires firstKill and a normal or guard role', () => 
   assert.equal(noKill.calls.saves, 0);
 
   const dungeon = makeSession();
-  const delver = dungeon.session.entities.monster(monster({ role: 'dungeon', hp: 0 }));
-  delver.dead = true;
-  delver.respawnT = 0.1;
+  const delver = dungeon.session.entities.monster(monster({ role: 'dungeon', hp: 0, dead: true, respawnT: 0.1 }));
   dungeon.session.monsters.push(delver);
   dungeon.session.updateMonsters(0.2);
   assert.equal(delver.dead, false);
@@ -227,9 +211,7 @@ test('first-respawn story requires firstKill and a normal or guard role', () => 
 
   const guard = makeSession();
   guard.session.strongholds.pond.captured = false;
-  const sentinel = guard.session.entities.monster(monster({ role: 'guard', strongholdId: 'pond', hp: 0 }));
-  sentinel.dead = true;
-  sentinel.respawnT = 0.1;
+  const sentinel = guard.session.entities.monster(monster({ role: 'guard', strongholdId: 'pond', hp: 0, dead: true, respawnT: 0.1 }));
   guard.session.monsters.push(sentinel);
   guard.session.updateMonsters(0.2);
   assert.equal(sentinel.dead, false);
@@ -261,9 +243,7 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
 
   const { session: blocked, bursts: blockedBursts, calls: blockedCalls } = makeSession();
   blocked.strongholds.pond.captured = true;
-  const corpse = blocked.entities.monster(monster({ role: 'guard', strongholdId: 'pond', hp: 0 }));
-  corpse.dead = true;
-  corpse.respawnT = 0.1;
+  const corpse = blocked.entities.monster(monster({ role: 'guard', strongholdId: 'pond', hp: 0, dead: true, respawnT: 0.1 }));
   blocked.monsters.push(corpse);
   blocked.updateMonsters(0.2);
   assert.deepEqual([corpse.dead, corpse.hp, corpse.respawnT], [true, 0, Infinity]);
@@ -281,8 +261,9 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
   assert.deepEqual([eraser.dead, eraser.respawnT, eraser.hp], [true, Infinity, 20]);
   tide.updateMonsters(0.1);
   assert.equal(tideCalls.erasers.length, 1);
-  eraser.dead = true;
+  tide.entities.releaseMonster(eraser);
   eraser.respawnT = 5;
+  tide.entities.monster(eraser);
   tide.updateMonsters(1);
   assert.deepEqual([eraser.dead, eraser.respawnT], [true, 5]);
   assert.deepEqual(tideBursts, []);
@@ -290,9 +271,7 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
 
 test('updateMonsters keeps state timing and rejects expired monsters without side effects', () => {
   const { session, bursts, calls } = makeSession();
-  const waiting = session.entities.monster(monster({ x: 10, y: 20, hp: 0, attackCd: 0.3, flashT: 0.75, hurtT: 0.4, stunT: 0.8 }));
-  waiting.dead = true;
-  waiting.respawnT = 1;
+  const waiting = session.entities.monster(monster({ x: 10, y: 20, hp: 0, attackCd: 0.3, flashT: 0.75, hurtT: 0.4, stunT: 0.8, dead: true, respawnT: 1 }));
   session.monsters.push(waiting);
   session.updateMonsters(0.5);
   assert.deepEqual(
@@ -301,9 +280,7 @@ test('updateMonsters keeps state timing and rejects expired monsters without sid
   );
 
   const { session: stale, bursts: staleBursts, calls: staleCalls } = makeSession();
-  const ghost = stale.entities.monster(monster({ x: 10, y: 20, homeX: 90, homeY: 90, hp: 0, flashT: 0.5 }));
-  ghost.dead = true;
-  ghost.respawnT = 0.1;
+  const ghost = stale.entities.monster(monster({ x: 10, y: 20, homeX: 90, homeY: 90, hp: 0, flashT: 0.5, dead: true, respawnT: 0.1 }));
   stale.monsters.push(ghost);
   stale.entities.sync([], []);
   stale.updateMonsters(0.2);
@@ -314,9 +291,7 @@ test('updateMonsters keeps state timing and rejects expired monsters without sid
   assert.equal(staleCalls.saves, 0);
 
   const { session: reset, bursts: resetBursts } = makeSession();
-  const orphan = reset.entities.monster(monster({ hp: 0 }));
-  orphan.dead = true;
-  orphan.respawnT = 0.1;
+  const orphan = reset.entities.monster(monster({ hp: 0, dead: true, respawnT: 0.1 }));
   reset.monsters.push(orphan);
   reset.entities.dispose();
   reset.updateMonsters(0.2);

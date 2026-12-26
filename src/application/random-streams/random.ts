@@ -16,17 +16,20 @@ export function createRandomStreams(seed: number) {
   const combat = resettable(seed ^ 0x39d3);
   const loot = resettable(seed ^ 0x954a);
   const behavior = resettable(seed ^ 0xb073);
+  const dropPhase = resettable(seed ^ 0xa15c);
   const effects = resettable(seed ^ 0xe837);
   return Object.freeze({
     // Independent repeatable drop audit, never consumes a live stream.
     dropProbe: () => stream(4242),
     combat: combat.sample,
     loot: loot.sample,
+    dropPhase: dropPhase.sample,
     behavior: behavior.sample,
     effects: effects.sample,
     reset() {
       combat.reset();
       loot.reset();
+      dropPhase.reset();
       behavior.reset();
       effects.reset();
     },

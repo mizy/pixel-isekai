@@ -36,6 +36,8 @@ import * as UI from '../../ui';
 import { HudView, PlayerState, SkillKey, SlashArcFx } from './rules';
 import { type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
+export type SkillResult = 'accepted' | 'inactive' | 'invalid' | 'locked' | 'busy' | 'cooldown' | 'mana' | 'capacity' | 'notifying';
+
 export type SessionCommands = import('../../scenes').SceneDraw & {
   monsterFrame: import('../../animation').MonsterFrameResolver;
   clearMonsterFrames(): void;
@@ -173,7 +175,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   faceLock(): void;
   handleCombatInputs(): void;
   pressAttack(): void;
-  tryActiveSkill(id: ActiveSkillId, slot: number): void;
+  tryActiveSkill(id: ActiveSkillId, slot: number): SkillResult;
   executeSkill(id: ActiveSkillId, target: Monster | null): void;
   executeRewrite(): void;
   startJumpSlash(target: Monster | null): void;
@@ -209,12 +211,13 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   castFireball(element?: HitEvent['element']): void;
   monsterId(m: Monster): number;
   projectileId(pr: Projectile): number;
+  notifying(): boolean;
   damageMonster(
     m: Monster,
     dmg: number,
     source: 'sword' | 'fire' | 'ice' | 'skill',
     opts?: { crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
-  ): number | null;
+  ): number | 'queued' | null;
   addInk(amount: number, x: number, y: number): void;
   killMonster(m: Monster): void;
   damagePlayer(dmg: number, from: Monster | null): void;

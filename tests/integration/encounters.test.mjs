@@ -99,7 +99,7 @@ test('impact preserves immunity, tide knockback cap, stun and ward thresholds', 
 test('a lethal fire hit commits defeat and loot before one compatible event, rejecting retries', () => {
   const roster = createMonsterRoster(createCpuArena(4096), 2);
   let drops = 0;
-  const rng = { behavior: () => 0, effects: () => 0, loot: () => { drops++; return 0; } };
+  const rng = { behavior: () => 0, effects: () => 0, dropPhase: () => 0, loot: () => { drops++; return 0; } };
   const m = roster.attach({ ...spawnMonster(rng, 'slime', 10, 8, 'normal'), hp: 5 });
   const rewards = [];
   const s = {
@@ -206,13 +206,15 @@ test('charge locks direction once, hits once while busy and advances through the
 });
 
 test('telegraph expiry fires one volley, no repeated or postmortem shots', () => {
-  const { s, boss, calls } = encounter({ bossPhase: 2, bossMove: 'volley', bossTelegraph: 0.5 });
+  const { s, boss, calls, roster } = encounter({ bossPhase: 2, bossMove: 'volley', bossTelegraph: 0.5 });
   s.updateBoss(boss, 0.25, true);
   assert.equal(calls.length, 0);
   s.updateBoss(boss, 0.25, true);
   s.execBossMove(boss);
-  boss.dead = true;
+  roster.release(boss);
   boss.bossMove = 'volley';
+  roster.attach(boss);
+  assert.equal(roster.defeat(boss, true), true);
   s.execBossMove(boss);
   assert.deepEqual(calls, Array(8).fill('combat'));
   assert.equal(s.projectiles.length, 8);

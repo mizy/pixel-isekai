@@ -468,7 +468,7 @@ export async function playArrival({
   await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     const m = g.monsters.find((mm) => mm.dead && mm.role === 'normal');
-    if (m) m.respawnT = 1.35;
+    if (m) g.entities.advanceMonsterLife(m, Math.max(0, m.respawnT - 1.35), false, true);
   });
   await sleep(900);
   await shot('respawn-assemble');

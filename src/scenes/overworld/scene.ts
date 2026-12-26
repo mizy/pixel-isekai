@@ -18,7 +18,7 @@ export const WORLD_ACTOR_SCALE = 0.85;
  */
 import { residentCell, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
-import { SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
+import { SPELL_EFFECTS, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 import {
   groundPatch,
   sceneBackground,
@@ -323,7 +323,7 @@ function convertWorldScene(
   }
   for (const projectile of snapshot.projectiles) {
     if (projectile.type === 'orb') continue;
-    const sprite = projectileSprite(projectile, projectile.element === 'ice' ? assets.icebolt : assets.fireball);
+    const sprite = projectileSprite(projectile, assets[SPELL_EFFECTS[projectile.element ?? 'fire'].flight.texture]);
     if (!sprite) return null;
     sprites.push(sprite);
   }

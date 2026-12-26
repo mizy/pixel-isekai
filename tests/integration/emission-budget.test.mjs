@@ -152,12 +152,12 @@ test('real sweep clips samples at contact and preserves damage, crit and RNG wit
     const particles = cloud();
     const entities = createEntities(createCpuArena(256 * 1024));
     const pr = entities.projectile({ ...fire(), x: 4, y: 6, vx: 100, vy: 0, life: 0.5, trail: 0, crit: true });
-    const target = { x: 40, y: 14, dead: false };
+    const target = entities.monster({ x: 40, y: 14, dead: false });
     const hits = [];
     let draws = 0;
     const session = {
       particles, entities, lowDetail: saturated, projectiles: [pr], player: { x: 0, y: 0 },
-      viewW: 320, viewH: 180, monsterIds: new WeakMap(), nextMonsterId: 1,
+      viewW: 320, viewH: 180,
       activeMonsters: () => [target], activeCollision: () => ({ isSolidAt: () => false }),
       combatEvents: { resolveFire: (...args) => hits.push(args) }, fireballDamage: () => 12,
       audio: { play() {} }, rng: { effects: () => { draws++; return 0.75; } },

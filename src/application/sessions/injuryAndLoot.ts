@@ -2,7 +2,7 @@ import { sessionPort } from './ports';
 import { present, type DamageListener } from './battleFeedback';
 import { monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
@@ -78,7 +78,7 @@ export function createInjuryAndLoot(
         e.x, e.y - e.arcOffset, 0, e.radius, 0, e.arcColor, e.color, 0.22, 'hit',
       )),
       onDamage(e => session.burst(e.x, e.y - 10, e.burstColor, e.particles)),
-      onDamage(e => { if (e.source === 'ice') session.particles?.frost(e.x, e.y - 10); }),
+      onDamage(e => { if (e.source !== 'sword' && e.source !== 'skill' && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
       onDamage(e => { if (e.crit) session.burst(e.x, e.y - 14, '#fff3b0', 6); }),
     ] : [];
   }
@@ -89,7 +89,7 @@ export function createInjuryAndLoot(
     dmg: number,
     source: 'sword' | 'fire' | 'ice' | 'skill',
     opts: ImpactOptions = {},
-  ): number | null {
+  ): number | 'queued' | null {
     const scene = listeners;
     if (!scene || m.dead || !Number.isFinite(dmg) || dmg <= 0 ||
         !Number.isFinite(opts.stun ?? 0) || !Number.isFinite(opts.kb ?? 0) ||
@@ -97,11 +97,12 @@ export function createInjuryAndLoot(
     if (notifying || hitNotifying()) {
       const enrollment = session.entities.monsterActions(m);
       const copy = { ...opts };
-      if (enrollment) enqueue?.(() => {
+      if (!enrollment || !enqueue) return null;
+      enqueue(() => {
         if (scene === listeners && enrollment === session.entities.monsterActions(m))
           damageMonster(m, dmg, source, copy);
       });
-      return null; // No synchronous damage receipt during notification.
+      return 'queued';
     }
     const { x, y } = m;
     const impact = monsterImpact(m, session.player, source, opts, m.hp <= dmg);
@@ -219,6 +220,7 @@ export function createInjuryAndLoot(
       session.motion.displace(session.activeCollision(), dx, dy);
     }
     if (impact.lethal) {
+      session.particles?.stopCharge?.();
       session.mode = 'dead';
       session.deathT = 0;
       session.deathInDungeon = session.inDungeon;

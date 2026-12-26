@@ -13,7 +13,7 @@ import { createWorldClock } from '../../world';
 import { type Assets } from '../../assets';
 import { AudioEngine } from '../../audio';
 import { createCombat } from '../../combat';
-import type { FloatingText, Interactable, Monster, Npc, Projectile, Toast } from '../../data';
+import type { FloatingText, Interactable, Monster, Npc, Toast } from '../../data';
 import {
   EXPLORE_GRID,
   H,
@@ -87,7 +87,7 @@ export function initialState(
   world: World,
   input: Input,
   runtime: Pick<ReturnType<typeof createSession>, 'arena' | 'streams' | 'snapshot' | 'deferUntilStable'>,
-  current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster' | 'activeMonsters'> & { simTick: number },
+  current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster' | 'activeMonsters' | 'notifying'> & { simTick: number },
   quests = createQuests(),
   story = createStory(),
   devices?: SessionDevices,
@@ -111,14 +111,19 @@ export function initialState(
   const entities = createEntities(arena, () => combatEvents.sceneGeneration());
   const combatEvents = createCombat<Monster>({
     tick: () => current().simTick,
-    accept: (shot, target): boolean => entities.currentShot(shot) && shot.owner !== 'enemy' &&
+    accept: (shot, target): boolean => !current().notifying() && entities.currentShot(shot) && shot.owner !== 'enemy' &&
       flight.read().includes(shot) && entities.monsterTracked(target) && !target.dead &&
       current().activeMonsters().includes(target),
     identify: (m) => current().monsterId(m),
-    damage: (m, amount, critical, element) => current().damageMonster(m, amount, element, { crit: critical, kb: 3 }),
+    damage: (m, amount, critical, element) => {
+      const receipt = current().damageMonster(m, amount, element, { crit: critical, kb: 3 });
+      return typeof receipt === 'number' ? receipt : null;
+    },
   });
   const actions = createBattleActions(entities.monsterActions);
   const casting = createCasting();
+  const particles = createParticleCloud(arena, 512);
+  const offCharge = casting.onEnd(particles.stopCharge);
   const nightTide = createNightTide();
   return {
     assets,
@@ -127,10 +132,6 @@ export function initialState(
     audio: AudioEngine(devices),
     slots: createSlotStore(devices?.storage ?? (() => null), saveImport.active),
     simTick: 0,
-    nextMonsterId: 1,
-    monsterIds: new WeakMap<Monster, number>(),
-    projectileIds: new WeakMap<Projectile, number>(),
-    nextProjectileId: 1,
     combatEvents,
     input,
     get mode(): Mode { return mode; },
@@ -169,7 +170,7 @@ export function initialState(
     get projectiles() { return flight.read(); },
     disposePlayer: actors.dispose,
     entities,
-    particles: createParticleCloud(arena, 512),
+    particles, offCharge,
     floaters: [] as FloatingText[],
     toasts: [] as Toast[],
     pendingIncome: [] as { name: string; gained: string; count: number }[],

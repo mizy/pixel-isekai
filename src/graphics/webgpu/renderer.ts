@@ -28,10 +28,9 @@ export function RendererInitError(
   return Object.assign(new Error(message, { cause }), { name: 'RendererInitError', stage, actualBackend });
 }
 
-const impactPresets = Object.freeze([
-  { element: 'fire', sparks: true, wave: {} },
-  { element: 'ice', sparks: false, wave: { radius: 36, thickness: 10, strength: 0.6, duration: 0.5 } },
-] satisfies readonly { element: FireHitEvent['element']; sparks: boolean; wave: object }[]);
+export type ImpactStyle = (element: FireHitEvent['element']) => Readonly<{
+  sparks: boolean; wave: Omit<ShockwaveRequest, 'x' | 'y'>;
+}>;
 
 export interface WebGpuSceneRendererOptions {
   /** A canvas that has not had a 2D/WebGL context requested on it. */
@@ -39,6 +38,7 @@ export interface WebGpuSceneRendererOptions {
   width: number;
   height: number;
   /** Subscription-only source; the renderer owns and releases its single listener. */
+  readonly impactStyle?: ImpactStyle;
   readonly sparkFactory?: SparkFactory;
   /** Session compute shares the device owned by this Pixi host. */
   readonly onComputeDevice?: (device: GPUDevice) => void;
@@ -102,9 +102,9 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     onDeviceLost: options.onDeviceLost,
     hitSource: options.hitSource ?? null,
     hitSubscription: FireHitSubscription((event) => {
-      const preset = impactPresets.find(p => p.element === event.element) ?? impactPresets[0]!;
-      if (preset.sparks) self.impacts?.spawnImpact(event.position.x, event.position.y, options.timeAtTick?.(event.tick));
-      self.triggerShockwave({ ...event.position, ...preset.wave });
+      const preset = options.impactStyle?.(event.element);
+      if (preset?.sparks ?? true) self.impacts?.spawnImpact(event.position.x, event.position.y, options.timeAtTick?.(event.tick));
+      self.triggerShockwave({ ...event.position, ...preset?.wave });
     }),
     width: Math.max(1, Math.floor(options.width)),
     height: Math.max(1, Math.floor(options.height)),

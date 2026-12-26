@@ -1,4 +1,4 @@
-import type { Application, Container, RenderTexture, Sprite } from 'pixi.js';
+import type { Application, Container, RenderTexture, Sprite, WebGPURenderer } from 'pixi.js';
 import type { VisibleFrame } from '../extraction/frame';
 import { projectLights, type ProjectedLights } from '../lighting/project';
 import { createLighting } from '../postprocessing/lighting';
@@ -11,7 +11,8 @@ import type { PixiModule } from '../webgpu/pixi';
 import type { SceneInput } from '../webgpu/scene';
 
 interface Particles {
-  render(scene: SceneInput): void;
+  active?(at: number): boolean;
+  render(scene: SceneInput, targets?: readonly GPUTexture[]): void;
   readonly drawFireflies: (frame: FireflyFrame) => boolean;
 }
 
@@ -85,14 +86,27 @@ export function createWorldPasses(
     const target = (scale: number) => ({
       width: Math.ceil(width / scale), height: Math.ceil(height / scale), format, usage: 'light-linear',
     });
+    const attachment = (target: RenderTexture) =>
+      (app.renderer as WebGPURenderer).texture.getGpuSource(target.source);
     const blurPass = (
       input: string, writes: string, operation: 'reduce' | 'horizontal' | 'vertical',
     ): RenderPass<Frame, RenderTexture> => ({
-      name: operation, reads: [input], writes, temporary: target(4),
+      name: operation, reads: operation === 'reduce' ? ['lit sparks', input] : [input], writes, temporary: target(4),
       draw(_, texture) { effects().bloom[operation].draw(texture(input), texture(writes)); },
     });
     return compileGraph<Frame, RenderTexture>([
-      sparks, battle,
+      battle,
+      ...(lit ? [] : [sparks]),
+      {
+        // Ordered attachment loads only. Neither texture is bound for sampling in this pass.
+        name: 'sparks', reads: lit ? ['color', 'field'] : ['color'], writes: 'lit sparks',
+        draw({ particles, scene }, texture) {
+          if (!lit || !particles) return;
+          const targets = particles.active?.(scene.time)
+            ? [attachment(texture('color')), attachment(texture('field'))] : undefined;
+          particles.render(scene, targets);
+        },
+      },
       {
         name: 'light map', reads: [], writes: 'field', temporary: target(2),
         draw({ lights }, texture) { effects().map(lights!, texture('field')); },
@@ -101,8 +115,9 @@ export function createWorldPasses(
       blurPass('emission', 'horizontal', 'horizontal'),
       blurPass('horizontal', 'glow', 'vertical'),
       {
-        name: 'light + shockwaves + bloom + overlay', writes: 'composite',
-        reads: bloom ? ['color', 'field', 'glow'] : lit ? ['color', 'field'] : ['color'],
+        name: 'light + shockwaves + bloom + overlay', writes: lit ? 'sparkScreen' : 'composite',
+        reads: bloom ? ['lit sparks', 'color', 'field', 'glow'] :
+          lit ? ['lit sparks', 'color', 'field'] : ['lit sparks', 'color'],
         draw(_, texture) {
           post.texture = texture('color');
           post.visible = true;
@@ -154,9 +169,10 @@ export function createWorldPasses(
     render(scene: VisibleFrame, particles: Particles | null, waves: boolean, drawBattle?: Frame['drawBattle']) {
       if (disposed) return false;
       invalidate();
-      const lights = scene.lighting && projectLights(scene, width, height);
-      const lit = !!lights?.visible.length;
-      const plan = lit ? (lights.bloom ? filtered.bloom : filtered.lit) : waves ? filtered.wave : direct;
+      const emission = scene.refraction !== false && particles?.active?.(scene.time);
+      const lights = (scene.lighting || emission) ? projectLights(scene, width, height) : undefined;
+      const lit = !!lights && (!!lights.visible.length || !!emission);
+      const plan = lit ? (lights.bloom || emission ? filtered.bloom : filtered.lit) : waves ? filtered.wave : direct;
       const request = { scene, particles, lights, drawBattle, submittedBattle: false };
       plan.run(request, pool);
       if (!particles && !lit) return request.submittedBattle;

@@ -63,3 +63,42 @@ test('background effects are discarded and disposal prevents accidental unlock',
   assert.equal(opened, 1);
   assert.equal(closed, 1);
 });
+
+test('scene exit cancels pending tones and noise exactly once, without silencing a different context', () => {
+  function engine() {
+    const live = [], noop = () => {};
+    const ramp = { setValueAtTime: noop, exponentialRampToValueAtTime: noop };
+    function source() {
+      const node = {
+        connect: noop, start: noop, frequency: ramp, stops: 0, releases: 0,
+        stop(at) { if (at === undefined) this.stops++; },
+        disconnect() { this.releases++; },
+      };
+      live.push(node);
+      return node;
+    }
+    const audio = AudioEngine({
+      storage: () => null,
+      openAudio: () => ({
+        state: 'running', sampleRate: 80, currentTime: 1,
+        createBuffer: () => ({ getChannelData: () => new Float32Array(40) }),
+        createGain: () => ({ gain: { ...ramp }, connect: noop }),
+        createBiquadFilter: () => ({ frequency: ramp, connect: noop }),
+        createOscillator: source, createBufferSource: source, close: async () => {},
+      }),
+    });
+    audio.unlock();
+    audio.play('fireball');
+    return { live, audio };
+  }
+  const a = engine(), b = engine();
+  assert.equal(a.live.length, 2);
+  a.audio.stopScene();
+  a.audio.stopScene();
+  assert.ok(a.live.every(n => n.stops === 1 && n.releases === 1 && !n.onended));
+  assert.ok(b.live.every(n => n.stops === 0));
+  b.live[0].onended();
+  b.audio.dispose();
+  assert.deepEqual(b.live.map(n => n.stops), [0, 1]);
+  a.audio.dispose();
+});

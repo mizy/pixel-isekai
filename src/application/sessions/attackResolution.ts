@@ -12,7 +12,7 @@ import {
   swingImpact,
   swingStage,
 } from '../../combat';
-import type { Projectile } from '../../data';
+import { SPELL_EFFECTS, type Projectile } from '../../data';
 import { COMBO_BASE } from './rules';
 import type { PlayState } from './state';
 
@@ -21,14 +21,15 @@ export const attackResolutionPort = sessionPort(
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
     'rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
-    'heroCastOrigin', 'fireballDamage', 'swordDamage', 'monsterIds', 'projectileIds'],
-  ['nextMonsterId', 'nextProjectileId'],
+    'heroCastOrigin', 'fireballDamage', 'swordDamage'],
+  [],
 );
 
 export function createAttackResolution(
   session: ReturnType<typeof attackResolutionPort>,
   forecast?: ReturnType<typeof createProjectileForecast>,
 ) {
+  const monsterId = (m: PlayState['monsters'][number]) => session.entities.monsterId(m);
   const sweep = createProjectileSweep(monsterId);
   const indexed = new Map<number, PlayState['monsters'][number]>();
   const remain: Projectile[] = [];
@@ -62,7 +63,7 @@ export function createAttackResolution(
       if (session.entities.currentShot?.(pr) === false) continue;
       // 玩家火球轻微追踪自动锁定目标（避免朝向差一点打空）
       const guided = pr.owner === 'player' ? session.entities.guidedTarget?.(pr) : null;
-      const tracked = guided && indexed.get(session.monsterIds.get(guided)!) === guided ? guided : null;
+      const tracked = guided && indexed.get(monsterId(guided)) === guided ? guided : null;
       const steerToward = tracked ? { x: tracked.x, y: session.monsterCenterY(tracked) } : null;
       // 位置、速度、寿命与轨迹间隔由 combat 弹道登记表推进；过期引用不产生副作用。
       const step = session.entities.advanceProjectile(pr, dt, steerToward);
@@ -107,8 +108,8 @@ export function createAttackResolution(
         pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
       ));
       if (hit || step.exhausted) {
-        present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : pr.element === 'ice' ? '#d2ffff' : '#ffb066', 10));
-        present(() => session.audio.play('explode'));
+        present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : SPELL_EFFECTS[pr.element ?? 'fire'].impact.burst, 10));
+        present(() => session.audio.play(SPELL_EFFECTS[pr.element ?? 'fire'].impact.sound));
         // 首领或玩家死亡会同步替换弹道列表，登记表要到步末才回收。
         if (session.projectiles !== batch) {
           for (const shot of batch) present(() => session.particles?.cancelTrail(shot));
@@ -178,6 +179,7 @@ export function createAttackResolution(
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   function castFireball(element: NonNullable<Projectile['element']> = 'fire'): void {
+    const { flight } = SPELL_EFFECTS[element];
     const batch = session.entities.spawnProjectiles(1, () => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();
@@ -187,7 +189,7 @@ export function createAttackResolution(
         y: p.y - 12 + fy * 12,
         vx: fx * speed,
         vy: fy * speed,
-        life: 1.15,
+        life: flight.duration,
         trail: 0,
         owner: 'player',
         kind: 'fireball', element,
@@ -200,34 +202,18 @@ export function createAttackResolution(
     session.flight.append(...batch);
     present(() => {
       const origin = session.heroCastOrigin();
-      session.burst(origin.x, origin.y, '#7fe7ff', 6);
+      session.burst(origin.x, origin.y, flight.secondary, 6);
     });
-    present(() => session.audio.play('fireball'));
+    present(() => session.audio.play(flight.sound));
   }
 
-  function monsterId(m: PlayState['monsters'][number]): number {
-    let id = session.monsterIds.get(m);
-    if (id === undefined) {
-      id = session.nextMonsterId++;
-      session.monsterIds.set(m, id);
-    }
-    return id;
-  }
-
-  function projectileId(pr: PlayState['projectiles'][number]): number {
-    let id = session.projectileIds.get(pr);
-    if (id === undefined) {
-      id = session.nextProjectileId++;
-      session.projectileIds.set(pr, id);
-    }
-    return id;
-  }
   return {
+    clearCollision: sweep.clear,
     collisionView: sweep.collisionView,
     updateProjectiles,
     applySwordHit,
     castFireball,
     monsterId,
-    projectileId,
+    projectileId: (pr: Projectile) => session.entities.projectileId(pr),
   };
 }

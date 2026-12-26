@@ -1,7 +1,7 @@
 import type { OverlayDraw } from '../passes/world';
 import type { SparkFactory } from '../particles/impacts';
 import type { FireHitSource } from './events';
-import type { RendererFailureStage } from './renderer';
+import type { ImpactStyle, RendererFailureStage } from './renderer';
 import type { RendererDiagnostics, SceneInput, ShockwaveHandle, ShockwaveRequest } from './scene';
 
 export type RendererHostPhase = 'idle' | 'initialising' | 'ready' | 'failed' | 'destroyed';
@@ -28,6 +28,7 @@ export interface WebGpuHostOptions {
   readonly cssHeight?: number;
   readonly sceneProvider: () => SceneInput | null;
   /** Subscription-only source; the renderer owns and releases its single listener. */
+  readonly impactStyle?: ImpactStyle;
   readonly sparkFactory?: SparkFactory;
   /** Session compute shares the device owned by this Pixi host. */
   readonly onComputeDevice?: (device: GPUDevice) => void;
@@ -125,6 +126,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
         height: this.height,
         hitSource: this.options.hitSource,
         timeAtTick: this.options.timeAtTick,
+        impactStyle: this.options.impactStyle,
         sparkFactory: this.options.sparkFactory,
         onComputeDevice: this.options.onComputeDevice,
         fireflyFactory: this.options.fireflyFactory,

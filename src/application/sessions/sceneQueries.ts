@@ -5,7 +5,7 @@ import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
+  ['audio', 'offCharge', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
@@ -86,6 +86,7 @@ export function createSceneQueries(
     session.saveImport.dispose();
     session.occupation.dispose();
     session.actions.dispose();
+    session.offCharge?.();
     session.casting.dispose();
     session.flight.dispose();
     session.drops.clear();
@@ -108,6 +109,7 @@ export function createSceneQueries(
   }
   return {
     resetScene() {
+      session.audio?.stopScene?.();
       session.combatEvents.enterScene();
       session.flight.clear();
       session.drops.clear();

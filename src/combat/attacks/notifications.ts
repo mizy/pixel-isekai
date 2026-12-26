@@ -13,6 +13,7 @@ export function createCombat<T>(rules: {
   const listeners = new Map<HitListener, symbol>();
   const resolved = new WeakSet<object>();
   let dispatching = false;
+  let settling = false;
   let destroyed = false,
     sequence = 0,
     epoch = 0;
@@ -37,20 +38,26 @@ export function createCombat<T>(rules: {
   function resolve(scene: number, projectile: object, target: T, position: Position, damage: number,
     critical: boolean, element: HitEvent['element']) {
     if (
-      destroyed || dispatching || scene !== epoch || (element !== 'fire' && element !== 'ice') ||
+      destroyed || dispatching || settling || scene !== epoch || (element !== 'fire' && element !== 'ice') ||
       resolved.has(projectile) ||
       !Number.isFinite(position.x) ||
       !Number.isFinite(position.y) ||
       !Number.isSafeInteger(damage) ||
-      damage <= 0 || rules.accept?.(projectile, target) === false
-    )
-      return false;
-    if (destroyed || scene !== epoch || resolved.has(projectile)) return false;
-    resolved.add(projectile);
-    const targetId = rules.identify(target);
-    if (destroyed || scene !== epoch) return false;
-    const applied = rules.damage(target, damage, critical, element);
-    if (applied === null || applied <= 0) return false;
+      damage <= 0 || !projectile || typeof projectile !== 'object'
+    ) return false;
+    let targetId: number;
+    let applied: number | null;
+    settling = true;
+    try {
+      if (rules.accept?.(projectile, target) === false) return false;
+      targetId = rules.identify(target);
+      if (destroyed || scene !== epoch || resolved.has(projectile)) return false;
+      applied = rules.damage(target, damage, critical, element);
+      if (applied === null || !Number.isFinite(applied) || applied <= 0) return false;
+      resolved.add(projectile);
+    } finally {
+      settling = false;
+    }
     if (epoch !== scene || destroyed) return true;
     const event: HitEvent = Object.freeze({
       element,

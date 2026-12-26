@@ -38,7 +38,7 @@ export function createNewAdventure(
     if (!Number.isSafeInteger(extraMonsters) || extraMonsters < 0 ||
         !session.entities.canSpawnMonsters(count + extraMonsters, 'all')) return false;
     session.saveImport.cancel();
-    session.entities.sync([], []);
+    session.entities.resetRun();
     session.resetRandom();
     session.gear.reset();
     session.progression.reset();

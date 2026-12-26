@@ -26,3 +26,33 @@ export const PROJECTILE_TRAIL = Object.freeze({
   enemyGlow: '#ad69ff', enemyTrail: '#b287ff',
   heroGlow: '#ff8d28', core: '#ffdb64', tail: '#ff6e35', coreLength: 3,
 });
+
+// Shared stage timings and materials for the projectile skill. No runtime handles.
+const charge = Object.freeze({
+  anchor: 'cast', duration: 0.08, count: 6, lowCount: 3, radius: 14, light: 17, blend: 'alpha',
+});
+const flight = Object.freeze({
+  anchor: 'projectile', duration: 1.15, spacing: PROJECTILE_TRAIL.sampleDistance,
+  sound: 'fireball', radius: PROJECTILE_TRAIL.radius, strength: PROJECTILE_TRAIL.bloom,
+});
+const spells = [
+  Object.freeze({ element: 'fire',
+    charge,
+    flight: Object.freeze({ ...flight, texture: 'fireball', glow: PROJECTILE_TRAIL.heroGlow,
+      primary: '#ffb066', secondary: '#7fe7ff', core: PROJECTILE_TRAIL.core, tail: PROJECTILE_TRAIL.tail,
+      tip: '#fff6d8', fork: '#ff9a4a' }),
+    impact: Object.freeze({ sparks: true, frost: false, color: '#ffb066', arc: '#ff932e', burst: '#ffb066',
+      sound: 'explode', blend: 'add', wave: Object.freeze({ radius: 48, thickness: 18, strength: 0.85, duration: 0.38 }) }),
+  }),
+  Object.freeze({ element: 'ice',
+    charge,
+    flight: Object.freeze({ ...flight, texture: 'icebolt', glow: '#62cfff',
+      primary: '#f4ffff', secondary: '#88cdff', core: '#d2ffff', tail: '#63acff',
+      tip: '#d2ffff', fork: '#63acff' }),
+    impact: Object.freeze({ sparks: false, frost: true, color: '#9ceaff', arc: '#44bbff', burst: '#d2ffff',
+      sound: 'explode', blend: 'alpha', wave: Object.freeze({ radius: 36, thickness: 10, strength: 0.6, duration: 0.5 }) }),
+  }),
+] as const;
+export type SpellElement = typeof spells[number]['element'];
+export const SPELL_EFFECTS = Object.freeze(Object.fromEntries(spells.map(s => [s.element, s])) as
+  { [K in SpellElement]: Extract<typeof spells[number], { element: K }> });

@@ -39,6 +39,19 @@ export interface AudioDevices {
 }
 export function AudioEngine(devices?: AudioDevices) {
   const music = createMusicSchedule();
+  const sceneSources = new Set<AudioScheduledSourceNode>();
+  function track(source: AudioScheduledSourceNode) {
+    sceneSources.add(source);
+    source.onended = () => { sceneSources.delete(source); };
+  }
+  function stopScene() {
+    for (const source of sceneSources) {
+      source.onended = null;
+      try { source.stop(); } catch { /* already ended */ }
+      source.disconnect?.();
+    }
+    sceneSources.clear();
+  }
   let disposed = false;
   let hidden = false;
   const self = {
@@ -121,6 +134,7 @@ export function AudioEngine(devices?: AudioDevices) {
       osc.connect(g);
       g.connect(dest ?? this.sfxGain ?? ctx.destination);
       osc.start(t);
+      if (!dest || dest !== this.musicGain) track(osc);
       osc.stop(t + dur + 0.03);
     },
     hiss(dur: number, gain: number, filterType: BiquadFilterType, f0: number, f1: number, at?: number): void {
@@ -140,6 +154,7 @@ export function AudioEngine(devices?: AudioDevices) {
       filter.connect(g);
       g.connect(this.sfxGain ?? ctx.destination);
       src.start(t);
+      track(src);
       src.stop(t + dur + 0.02);
     },
     play(name: SfxName): void {
@@ -259,9 +274,11 @@ export function AudioEngine(devices?: AudioDevices) {
 
   const tone = self.tone.bind(self);
   return Object.freeze({
+    stopScene,
     setHidden(value: boolean) {
       if (disposed || value === hidden) return;
       hidden = value;
+      if (hidden) stopScene();
       if (self.master && self.ctx)
         self.master.gain.setTargetAtTime(!hidden && self.enabled ? 0.9 : 0, self.ctx.currentTime, 0.02);
     },
@@ -276,6 +293,7 @@ export function AudioEngine(devices?: AudioDevices) {
     dispose() {
       if (disposed) return;
       disposed = true;
+      stopScene();
       const ctx = self.ctx;
       self.noiseBuf = null;
       self.master = self.musicGain = self.sfxGain = null;

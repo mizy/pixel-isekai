@@ -47,7 +47,7 @@ test('casts check cooldown and MP before cancelling a swing, then spend before s
   const cost = ACTIVE_SKILL_BY_ID.fire.mp;
   g.motion.startSwing(0, 0.4, 0.2, 0.5);
   g.debugSetPlayerHp(p.hp, cost - 1);
-  g.tryActiveSkill('fire', 0);
+  assert.equal(g.tryActiveSkill('fire', 0), 'mana');
   assert.equal(p.attackT, 0.4);
   assert.equal(p.castCd, 0);
   assert.equal(g.pendingSkill, null);

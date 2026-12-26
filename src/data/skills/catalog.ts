@@ -2,10 +2,13 @@
  * 主动技能库（v1.6）：默认普攻 + 3 个可装备主动技能槽（K / L / U）。
  * 技能本身只描述数据；MP 消耗、冷却、前摇/判定/后摇、解锁条件与等级成长在 game.ts 内实现。
  */
+import { SPELL_EFFECTS, type SpellElement } from '../effects/presets';
+
 export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent';
 
-export interface ActiveSkillDef {
+export type ActiveSkillDef = Readonly<{
   id: ActiveSkillId;
+  presentation?: SpellElement;
   name: string;
   /** 触屏按钮上的短名（2 字以内） */
   short: string;
@@ -22,17 +25,18 @@ export interface ActiveSkillDef {
   /** 解锁提示（技能页/浮动提示） */
   unlockHint: string;
   desc: string;
-}
+}>;
 
-export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze([
+export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
   {
     id: 'fire',
+    presentation: 'fire',
     name: '火球术',
     short: '火球',
     icon: 13,
     mp: 4,
     cooldown: 0.55,
-    windup: 0.08,
+    windup: SPELL_EFFECTS.fire.charge.duration,
     recover: 0.12,
     color: '#ffb066',
     unlockHint: '去星辉魔法塔前找露娜（免费）',
@@ -103,29 +107,29 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze([
     unlockHint: '持武器且觉醒度 Lv.2 解锁',
     desc: '大范围扇形斩击，重击退与长顿帧',
   },
-]);
+] satisfies ActiveSkillDef[]).map(skill => Object.freeze(skill)));
 
-export const ACTIVE_SKILL_BY_ID: Record<ActiveSkillId, ActiveSkillDef> = Object.fromEntries(
+export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
   ACTIVE_SKILLS.map((s) => [s.id, s]),
-) as Record<ActiveSkillId, ActiveSkillDef>;
+) as Record<ActiveSkillId, ActiveSkillDef>);
 
-export const ACTIVE_SKILL_IDS: ActiveSkillId[] = ACTIVE_SKILLS.map((s) => s.id);
+export const ACTIVE_SKILL_IDS = Object.freeze(ACTIVE_SKILLS.map((s) => s.id));
 
 export const DEFAULT_SKILL_SLOTS: readonly ActiveSkillId[] = Object.freeze(['fire', 'rewrite', 'jump_slash']);
 
 /** 3 个技能槽对应的键盘按键（K / L / U） */
-export const SKILL_SLOT_KEYS = ['k', 'l', 'u'] as const;
-export const SKILL_SLOT_LABELS = ['K', 'L', 'U'] as const;
+export const SKILL_SLOT_KEYS = Object.freeze(['k', 'l', 'u'] as const);
+export const SKILL_SLOT_LABELS = Object.freeze(['K', 'L', 'U'] as const);
 
 /** 主动技能 → 存档 skills 字段 */
-export const ACTIVE_SKILL_RANK_KEY = {
+export const ACTIVE_SKILL_RANK_KEY = Object.freeze({
   fire: 'fire',
   rewrite: 'rewrite',
   jump_slash: 'jumpSlash',
   starlight: 'starlight',
   gust: 'gust',
   crescent: 'crescent',
-} as const;
+} as const);
 
 export function isActiveSkillId(v: unknown): v is ActiveSkillId {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(ACTIVE_SKILL_BY_ID, v);

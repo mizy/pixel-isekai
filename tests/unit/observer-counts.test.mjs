@@ -64,7 +64,7 @@ test('peaks include transient attachments and dungeon sync without accumulating 
 test('attack resolution exposes the indexed world cells and actual off-path visits', () => {
   const m = monster(-1);
   const state = {
-    entities: entities(), monsterIds: new WeakMap(), nextMonsterId: 7, combatEvents: { sceneGeneration: () => 1 },
+    entities: entities(), combatEvents: { sceneGeneration: () => 1 },
     activeCollision: () => ({ isSolidAt: () => false }),
   };
   m.y = 48;
@@ -74,7 +74,11 @@ test('attack resolution exposes the indexed world cells and actual off-path visi
   assert.deepEqual(attack.collisionView(), { cellSize: 64, cells: [], candidates: [] });
   // Populate enough distant cells to exercise local traversal instead of a sparse full scan.
   const far = Array.from({ length: 32 }, (_, i) => monster(384 + i * 64));
-  state.activeMonsters = () => [m, { ...monster(-2), y: 48 }, ...far, { ...monster(), dead: true }];
+  // Exercise recycled slots before the two visible enrollments.
+  for (let i = 0; i < 6; i++) state.entities.releaseMonster(state.entities.monster(monster()));
+  const actors = [m, { ...monster(-2), y: 48 }, ...far, { ...monster(), dead: true }];
+  state.entities.sync(actors, state.projectiles);
+  state.activeMonsters = () => actors;
   attack.updateProjectiles(0.1);
   const view = attack.collisionView();
   assert.deepEqual(view.cells, [
@@ -85,7 +89,8 @@ test('attack resolution exposes the indexed world cells and actual off-path visi
   assert.throws(() => { view.cells[0].count = 0; }, TypeError);
   assert.throws(() => { view.candidates[0].x = 0; }, TypeError);
   assert.throws(() => view.candidates.pop(), TypeError);
-  m.x = 300;
+  state.entities.monsterActions(m).finishHit({ dx: 301, dy: 0 }, null, { moveWithCollision(p, dx) { p.x += dx; } });
+  assert.equal(m.x, 300);
   assert.deepEqual(attack.collisionView(), view);
   state.activeMonsters = () => [];
   attack.updateProjectiles(0.1);

@@ -25,7 +25,7 @@ import {
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -162,11 +162,11 @@ export function createBattleControls(
   }
 
   /** 主动技能槽入口：校验解锁 / 冷却 / MP，普攻可取消接技能 */
-  function tryActiveSkill(id: ActiveSkillId, slot: number): void {
-    if (!session.cooldowns.active() || !session.vitals.active()) return;
+  function tryActiveSkill(id: ActiveSkillId, slot: number): import('./commands').SkillResult {
+    if (!session.cooldowns.active() || !session.vitals.active()) return 'inactive';
     const p = session.player;
     const def = ACTIVE_SKILL_BY_ID[id];
-    if (!def) return;
+    if (!Object.hasOwn(ACTIVE_SKILL_BY_ID, id) || !Number.isInteger(slot) || slot < 0 || slot > 2) return 'invalid';
     if (!session.activeSkillUnlocked(id)) {
       if (id === 'fire') {
         present(() => session.addFloater(p.x, p.y - 38, '不会魔法', '#c9b8ff'));
@@ -179,26 +179,26 @@ export function createBattleControls(
         present(() => session.addToast(`${def.name}：${def.unlockHint}`, COLOR.gold));
       }
       present(() => session.audio.play('menu'));
-      return;
+      return 'locked';
     }
     if (session.pendingSkill || session.jump || session.dash) {
       present(() => session.addFloater(p.x, p.y - 36, '动作中', '#c9d2e8'));
-      return;
+      return 'busy';
     }
     if (p.recoverT > 0) {
       present(() => session.addFloater(p.x, p.y - 36, '收招中', '#c9d2e8'));
-      return;
+      return 'busy';
     }
     const cd = p.skillCd[id] ?? 0;
     if (cd > 0) {
       present(() => session.addFloater(p.x, p.y - 36, `${def.name}冷却 ${cd.toFixed(1)}s`, def.color));
       present(() => session.audio.play('menu'));
-      return;
+      return 'cooldown';
     }
     if (p.mp < def.mp) {
       present(() => session.addFloater(p.x, p.y - 36, '魔力不足', '#8fb6ff'));
       present(() => session.audio.play('menu'));
-      return;
+      return 'mana';
     }
     const pending = {
       id,
@@ -208,14 +208,14 @@ export function createBattleControls(
       target: session.lockTarget,
     };
     const cast = session.casting.begin(pending);
-    if (!cast) return;
+    if (!cast) return 'busy';
     if (id === 'fire' && !session.entities.reserveFire(() => session.pendingSkill === cast)) {
       session.casting.cancel(cast);
-      return;
+      return 'capacity';
     }
     if (!session.vitals.spendMana(def.mp)) {
       session.casting.cancel();
-      return;
+      return 'mana';
     }
     // 普攻取消接技能：清掉挥砍/后摇，立即进入技能前摇
     if (p.attackT > 0) {
@@ -226,13 +226,15 @@ export function createBattleControls(
     session.cooldowns.start(id, cdDur);
     session.faceLock();
     if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);
-    void slot;
+    if (def.presentation && session.heroCastOrigin && !session.suppressImpacts) present(() =>
+      session.particles?.charge?.(cast, session.heroCastOrigin(), def.presentation!, session.lowDetail));
+    return 'accepted';
   }
 
   function executeSkill(id: ActiveSkillId, target: Monster | null): void {
     switch (id) {
       case 'fire':
-        session.castFireball();
+        session.castFireball(ACTIVE_SKILL_BY_ID[id].presentation);
         break;
       case 'rewrite':
         session.executeRewrite();

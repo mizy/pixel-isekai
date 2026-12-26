@@ -18,6 +18,12 @@ export async function playBattle({
   // ================= v1.6：自动锁定 / 3 段连击 / 跳斩 / 火球自动瞄准 =================
   await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
+    window.__v16Place = (m, x, y = m.y) => {
+      const placed = g.entities.monsterActions(m).finishHit({ dx: x - m.x, dy: y - m.y }, null, {
+        moveWithCollision(point, dx, dy) { point.x += dx; point.y += dy; },
+      });
+      if (!placed || m.x !== x || m.y !== y) throw Error('Cannot place target');
+    };
     window.__v16SavedMonsters = g.monsters;
     window.__v16SavedPos = { x: g.player.x, y: g.player.y };
     g.monsters = [];
@@ -28,8 +34,9 @@ export async function playBattle({
     g.player.mp = g.player.maxMp;
     g.actions.resetHits();
     g.debugSpawnMonster('goblin', 30, 0, 500);
-    const m2 = g.debugSpawnMonster('goblin', 58, 14, 500);
-    m2.name = '哥布林·乙';
+    g.monsters.push(g.createMonster('goblin', g.player.x + 58, g.player.y + 14, 'normal', {
+      hp: 500, name: '哥布林·乙',
+    }));
   });
   await sleep(320);
   s = await state();
@@ -66,7 +73,7 @@ export async function playBattle({
   const jumpBefore = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     g.player.mp = g.player.maxMp;
-    g.monsters[1].x = g.player.x + 420;
+    window.__v16Place(g.monsters[1], g.player.x + 420);
     g.actions.lock(null);
     return { mp: g.player.mp, hp: g.monsters[0].hp };
   });
@@ -89,9 +96,8 @@ export async function playBattle({
   const fireBefore = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     g.player.mp = g.player.maxMp;
-    g.monsters[0].x = g.player.x + 88;
-    g.monsters[0].y = g.player.y;
-    g.monsters[1].x = g.player.x + 420;
+    window.__v16Place(g.monsters[0], g.player.x + 88, g.player.y);
+    window.__v16Place(g.monsters[1], g.player.x + 420);
     g.actions.lock(null);
     return { hp: g.monsters[0].hp, mp: g.player.mp };
   });
@@ -118,6 +124,7 @@ export async function playBattle({
   });
   await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
+    delete window.__v16Place;
     g.monsters = window.__v16SavedMonsters;
     g.player.x = window.__v16SavedPos.x;
     g.player.y = window.__v16SavedPos.y;

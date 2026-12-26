@@ -10,6 +10,28 @@ import { createPaving } from '../terrain/paving';
 import type { districts } from './districts';
 import { NS, T, World, hash2, tileToWorld } from './tiles';
 
+// Six wind silhouettes followed by seven wave stages for shallow and deep water.
+export function paintMotion(ctx: CanvasRenderingContext2D, x: number, y: number, id: number) {
+  if (id >= 6) {
+    const shape = (id - 6) % 7;
+    ctx.fillStyle = id < 13 ? '#56aeda' : '#2078a5';
+    ctx.fillRect(x, y + 3, 7, 1);
+    ctx.fillStyle = shape >= 5 ? '#ddffff' : 'rgba(157,234,251,.66)';
+    ctx.fillRect(x + 1, y + 2, Math.min(5, shape + 1), 1);
+    ctx.fillRect(x + 6, y + 1, 2, 1);
+    if (shape === 6) ctx.fillRect(x + 3, y, 1, 4);
+    return;
+  }
+  const reed = id >= 3, wind = id % 3 - 1;
+  for (let i = -1; i <= 1; i++) {
+    const len = (reed ? 6 : 3) - Math.abs(i);
+    ctx.fillStyle = reed ? '#5c7941' : '#385a2b';
+    ctx.fillRect(x + 3 + i * 2, y + 7 - len, 1, len);
+    ctx.fillStyle = reed ? '#d8ae57' : '#a9c554';
+    ctx.fillRect(x + 3 + i * 2 + wind, y + 6 - len, 1, 2);
+  }
+}
+
 export function terrain(context: ReturnType<typeof districts>): World {
   const {
     decor,
@@ -122,7 +144,7 @@ export function terrain(context: ReturnType<typeof districts>): World {
     }
   }
 
-  const drawMotion: World['drawMotion'] = (ctx, camX, camY, time, low, W = BASE_W, H = BASE_H) => {
+  const visitMotion: NonNullable<World['visitMotion']> = (emit, camX, camY, time, low, W = BASE_W, H = BASE_H) => {
     const phase = Math.floor(time * (low ? 3 : 8));
     for (
       let tz = Math.max(0, Math.floor((camY - 4) / TILE));
@@ -138,28 +160,21 @@ export function terrain(context: ReturnType<typeof districts>): World {
           const wave = Math.sin(phase * 0.28 + tx * 0.7 + tz * 4);
           const u = x + 4 + Math.round(wave * 3);
           const v = y + 3 + Math.floor(h * 13);
-          ctx.fillStyle = t === T.WATER ? '#56aeda' : '#2078a5';
-          ctx.fillRect(u, v + 1, 7, 1);
-          ctx.fillStyle = wave > 0.75 ? '#ddffff' : 'rgba(157,234,251,.66)';
-          ctx.fillRect(u + 1, v, 3 + Math.round(wave * 2), 1);
-          ctx.fillRect(u + 6, v - 1, 2, 1);
-          if (wave > 0.93) ctx.fillRect(u + 3, v - 2, 1, 4);
+          const shape = wave > 0.93 ? 6 : wave > 0.75 ? 5 : 2 + Math.round(wave * 2);
+          emit(u, v - 2, (t === T.WATER ? 6 : 13) + shape);
         } else if ((meadow(t) || (t === T.SAND && water(getG(tx, tz - 1)))) && h < (low ? 0.06 : 0.24)) {
           const reed = t === T.SAND;
           const wind = Math.round(Math.sin(phase * 0.38 + tx * 0.58 + tz * 0.28));
           const u = x + 3 + Math.floor(h * 38),
             v = y + (reed ? 2 : 5 + ((tz * 7 + tx) % 9));
-          for (let i = -1; i <= 1; i++) {
-            const len = (reed ? 6 : 3) - Math.abs(i);
-            ctx.fillStyle = reed ? '#5c7941' : '#385a2b';
-            ctx.fillRect(u + i * 2, v - len, 1, len);
-            ctx.fillStyle = reed ? '#d8ae57' : '#a9c554';
-            ctx.fillRect(u + i * 2 + wind, v - len - 1, 1, 2);
-          }
+          emit(u - 3, v - 7, (reed ? 4 : 1) + wind);
         }
       }
     }
   };
+
+  const drawMotion: World['drawMotion'] = (ctx, x, y, time, low, w, h) =>
+    visitMotion((u, v, id) => paintMotion(ctx, u, v, id), x, y, time, low, w, h);
 
   const trees = districts
     .filter(([id]) => id === 8 || id === 9)
@@ -392,7 +407,7 @@ export function terrain(context: ReturnType<typeof districts>): World {
     visibleTerrainChunks,
     clearTerrain: terrainChunks.clear,
     disposeTerrain: terrainChunks.dispose,
-    drawMotion,
+    drawMotion, visitMotion,
     clearDecorationFrames,
     visibleDecorations,
     scenery,

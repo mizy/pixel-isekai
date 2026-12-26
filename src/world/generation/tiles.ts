@@ -117,6 +117,11 @@ export function drawShadow(
 }
 
 export interface World {
+  /** Local 8px glyph coordinates. The caller owns placement and texture lifetime. */
+  visitMotion?(
+    emit: (x: number, y: number, id: number) => void, camX: number, camY: number,
+    time: number, low: boolean, width?: number, height?: number,
+  ): void;
   drawMotion: (
     ctx: CanvasRenderingContext2D,
     camX: number,

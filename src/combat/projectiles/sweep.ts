@@ -1,16 +1,17 @@
 import { contactTime, createTargetGrid, type Point } from '../../world';
 import type { Monster } from '../../data';
 
-// The index is valid for one simulation step. Damage is settled by the caller.
+// Keep stationary targets in their cells across batches. Refresh membership before tracing.
 export function createProjectileSweep(identify: (target: Monster) => number) {
   const grid = createTargetGrid();
   function index(monsters: readonly Monster[]) {
-    grid.clear();
+    grid.begin();
     for (const m of monsters) {
       if (m.dead) continue;
       const boss = m.kind === 'goblin_king';
-      grid.add({ id: identify(m), x: m.x, y: m.y - (boss ? 20 : 8), radius: boss ? 24 : 14 });
+      grid.update(identify(m), m.x, m.y - (boss ? 20 : 8), boss ? 24 : 14);
     }
+    grid.end();
   }
   function trace(
     start: Point,
@@ -38,5 +39,5 @@ export function createProjectileSweep(identify: (target: Monster) => number) {
     }
     return null;
   }
-  return Object.freeze({ index, trace, collisionView: grid.collisionView });
+  return Object.freeze({ index, trace, clear: grid.clear, collisionView: grid.collisionView });
 }

@@ -90,3 +90,9 @@
 ## 主世界批量决策
 
 `createDecisionBatch(spawn?)` 只依赖 compute 的 Worker 池和已有角色规则。每步先 `begin(tick)`，再按原序 `turn(i, actions, actor, player, dt, samples, blocked)`，最后 `submit(tick, actors, player, identify)`。256 至 1024 行时按需发送坐标与警戒半径副本，下一步核对范围、对象登记、坐标和易伤状态，过期、异常或边界情况回到单体 monsterTurn。随机数、攻击冷却和结算一直由主线程处理。256 是启动条件，收益仍待跨设备测定。换场 cancel，结束 dispose，accepted 只读累计采纳数。
+
+## 登记身份和旧引用
+
+`const actor = roster.attach(input)` 接收可扩展的普通对象。登记表将字段复制到私有行，数值列仍由 memory 按代次管理。actor 与原引用都只可读。活动期间写入会失败，禁止删除和重新定义属性。嵌套召唤标记为冻结快照。跨池同时登记和超容量会抛错，批量 sync 校验失败撤回待登记视图。
+
+`roster.id(actor)` 仅查询，未登记或过期返回 0。死亡、复活和连续 sync 保持编号。release 使动作凭据失效，保留的视图可修改已脱离存储的值，再登记取得新编号。resetRun 回收全部登记并重置本局序列。场景只读坐标和动作，写入须经角色命令。见 scene-ownership、run-replacement 和 observer-counts 回归。

@@ -54,3 +54,7 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 ## 投射物描述
 
 Projectile 可带只读 element，取值 fire 或 ice，缺省按 fire 处理。该标识不持有设备、监听器或活动效果，也不改变 v6 存档结构。
+
+## 不可变技能与表现
+
+从 data 入口读取 ACTIVE_SKILL_BY_ID、ACTIVE_SKILLS 和 SPELL_EFFECTS。表、条目、默认槽位和效果各阶段均冻结。技能的 presentation 标识映射到蓄力、飞行和命中参数。例如 SPELL_EFFECTS.ice 使用冰弹贴图、冷色拖尾、霜花和独立波形。切换已有元素只需替换引用，命中结算和订阅共用。数据域不持有动作、设备、音源或贴图实例。

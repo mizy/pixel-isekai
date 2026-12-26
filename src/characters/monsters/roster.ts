@@ -1,25 +1,9 @@
 import { createMonsterActions, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
-import { createRowPool, type CpuArena } from '../../memory';
+import { createEnrollments } from './enrollment';
+import { type CpuArena } from '../../memory';
 
-/** Numeric monster columns owned by characters while a monster is enrolled. */
-export const MONSTER_NUMERIC_FIELDS = Object.freeze([
-  'x',
-  'y',
-  'hp',
-  'attackCd',
-  'attackT',
-  'castT',
-  'stunT',
-  'idleT',
-  'hurtT',
-  'flashT',
-  'animT',
-  'targetX',
-  'targetY',
-] as const);
-
-export type MonsterNumericField = (typeof MONSTER_NUMERIC_FIELDS)[number];
+export { MONSTER_NUMERIC_FIELDS, type MonsterNumericField } from './enrollment';
 
 export interface MonsterDamageReceipt {
   readonly damage: number;
@@ -58,12 +42,13 @@ type MonsterEntry = Monster & {
 };
 
 export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
-  const pool = createRowPool<MonsterNumericField, Monster>(arena, capacity, MONSTER_NUMERIC_FIELDS, 'readonly');
+  const pool = createEnrollments(arena, capacity);
   const { attach, has, size } = pool;
   // Each command set belongs to one continuous enrollment, including across sync calls.
   const commands = new Map<Monster, MonsterActions>();
   function actions(monster: Monster): MonsterActions | null {
     if (!has(monster) || monster.dead) return null;
+    monster = pool.row(monster);
     const cached = commands.get(monster);
     if (cached) return cached;
     const scope: MonsterActions = createMonsterActions(
@@ -74,7 +59,8 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     return scope;
   }
   function release(monster: Monster) {
-    commands.delete(monster);
+    if (!has(monster)) return false;
+    commands.delete(pool.row(monster));
     return pool.release(monster);
   }
   function releaseAll() {
@@ -123,19 +109,19 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || !(monster.stunT && monster.stunT > 0))
       return false;
     pool.write(monster, 'stunT', Math.max(0, monster.stunT - dt));
-    monster.moving = false;
+    pool.row(monster).moving = false;
     if (monster.role === 'boss') {
-      monster.bossTelegraph = 0;
-      monster.bossMove = null;
+      pool.row(monster).bossTelegraph = 0;
+      pool.row(monster).bossMove = null;
     }
     return true;
   }
   function defeat(monster: MonsterEntry, permanent: boolean) {
     if (!has(monster) || monster.dead) return false;
-    commands.delete(monster);
-    monster.dead = true;
+    commands.delete(pool.row(monster));
+    pool.row(monster).dead = true;
     pool.write(monster, 'hp', 0);
-    monster.respawnT =
+    pool.row(monster).respawnT =
       permanent || monster.role === 'tide' || monster.role === 'boss'
         ? Infinity
         : monster.role === 'guard'
@@ -146,10 +132,10 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function suppress(monster: MonsterEntry) {
     if (!has(monster)) return false;
     const alive = !monster.dead;
-    commands.delete(monster);
-    monster.dead = true;
+    commands.delete(pool.row(monster));
+    pool.row(monster).dead = true;
     pool.write(monster, 'hp', 0);
-    monster.respawnT = Infinity;
+    pool.row(monster).respawnT = Infinity;
     return alive;
   }
   function resumeRespawn(monster: MonsterEntry, delay: number) {
@@ -162,7 +148,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       delay < 0
     )
       return false;
-    monster.respawnT = delay;
+    pool.row(monster).respawnT = delay;
     return true;
   }
   function snapshot(outcome: MonsterLifeOutcome, monster: MonsterEntry): MonsterLifeResult {
@@ -187,17 +173,17 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (monster.dead) {
       if (monster.respawnT === Infinity) return snapshot('dead', monster);
       const respawnT = monster.respawnT - dt;
-      monster.respawnT = respawnT;
+      pool.row(monster).respawnT = respawnT;
       if (respawnT <= 0) {
         if (suppressed) {
-          monster.respawnT = Infinity;
+          pool.row(monster).respawnT = Infinity;
           return snapshot('dead', monster);
         }
-        monster.dead = false;
+        pool.row(monster).dead = false;
         pool.write(monster, 'hp', monster.maxHp);
         pool.write(monster, 'x', monster.homeX);
         pool.write(monster, 'y', monster.homeY);
-        monster.moving = false;
+        pool.row(monster).moving = false;
         pool.write(monster, 'flashT', 0.25);
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
@@ -215,13 +201,15 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   // without touching hp, position or timers.
   function retire(monster: MonsterEntry): MonsterLifeResult | null {
     if (!has(monster)) return null;
-    commands.delete(monster);
-    monster.dead = true;
-    monster.respawnT = Infinity;
+    commands.delete(pool.row(monster));
+    pool.row(monster).dead = true;
+    pool.row(monster).respawnT = Infinity;
     return snapshot('retired', monster);
   }
   return Object.freeze({
-    attach: (value: Monster): Readonly<Monster> => attach(value),
+    attach,
+    id: pool.id,
+    resetRun() { releaseAll(); pool.resetIds(); },
     sync,
     release,
     releaseAll,

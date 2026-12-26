@@ -203,3 +203,36 @@ test('local GPU motion tiles retain the previous texture through camera, phase a
   assert.notEqual(build(snap(1.2), 2, false)[0].texture.source, patch.texture.source);
   assert.deepEqual(patch.texture.source.getContext().baked, [0, 0, 1]);
 });
+
+test('wind glyphs keep earlier frames and reuse their texture after camera and phase changes', t => {
+  const original = globalThis.document;
+  t.after(() => {
+    if (original === undefined) delete globalThis.document;
+    else globalThis.document = original;
+  });
+  let bakes = 0, visits = 0;
+  globalThis.document = { createElement() {
+    bakes++;
+    return { getContext: () => ({ fillRect() {} }) };
+  } };
+  const build = scenes.createWorldDetails({
+    player: {}, flags: {}, world: {
+      visitMotion(emit, x, y, time) { visits++; emit(8, 16, Math.floor(time * 8) % 2); },
+      drawMotion() { assert.fail('full tile upload'); },
+    },
+    hours: 12, nightFactor: () => 0, lowDetail: false,
+    pickups: [], interactables: [], monsters: [], arcFx: [],
+  });
+  const at = (time, x, gen = 1) => build({
+    ...snapshotOf([], { time }), camera: { x, y: 0 },
+  }, gen, false)[0];
+  const first = at(0, 0);
+  assert.equal(at(0.05, 30), first);
+  assert.equal(visits, 1);
+  const moved = at(0.14, 65);
+  assert.equal(moved.x, 72);
+  assert.notEqual(first.texture.source, moved.texture.source);
+  assert.equal(at(0.25, 130).texture.source, first.texture.source);
+  assert.notEqual(at(0.25, 0, 2), first);
+  assert.deepEqual([first.x, first.y, first.width, bakes], [8, 16, 8, 2]);
+});

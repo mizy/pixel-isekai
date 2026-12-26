@@ -30,7 +30,7 @@ function pickup(overrides = {}) {
 
 test('real slime drops keep their offsets, lifetime and feedback through collection', () => {
   const s = run();
-  const rng = { loot: () => 0, effects: () => 0.5 };
+  const rng = { loot: () => 0, dropPhase: () => 0.5 };
   createMonsterDrops(Object.assign(s, { rng })).dropRewards({ kind: 'slime', x: 0, y: 0 }, false);
   assert.deepEqual(s.pickups.map(p => [p.x, p.y, p.life, p.bob]), [
     [7, 0, 40, 3], [-7, 4, 40, 3], [0, -6, 40, 3], [0, 6, 40, 3],
@@ -48,7 +48,7 @@ test('dungeon potion uses the next loot sample and excludes exactly 0.34', () =>
   for (const [sample, expected] of [[0.339, 1], [0.34, 0]]) {
     const s = run();
     const rolls = [0.999, 0.999, 0.999, 0.999, sample];
-    const rng = { loot: () => rolls.shift(), effects: () => assert.fail('unexpected drop') };
+    const rng = { loot: () => rolls.shift(), dropPhase: () => assert.fail('unexpected drop') };
     createMonsterDrops(Object.assign(s, { rng })).dropRewards({ kind: 'slime', x: 0, y: 0 }, true);
     assert.deepEqual(rolls, []);
     assert.equal(s.inventory.read().potion, expected);

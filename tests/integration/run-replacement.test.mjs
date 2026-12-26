@@ -274,3 +274,58 @@ test('invalid impact and re-enrollment during collision preserve the complete mo
   assert.equal(hits, 1);
   assert.equal(m.stunT, 0.1);
 });
+
+test('rejected reentrant fire does not enqueue partial damage and the same projectile can retry', t => {
+  const { game: g, runtime } = setup(t).current();
+  g.mode = 'play';
+  const m = g.monsters[0], hp = m.hp;
+  g.castFireball();
+  const shot = g.projectiles.at(-1);
+  const seen = [], hits = [], attempts = [];
+  g.onFireHit(e => hits.push([e.targetId, e.damage, m.hp]));
+  const fire = () => g.combatEvents.resolveFire(shot, m, m, 2);
+  g.onDamage(e => {
+    seen.push(e.source);
+    attempts.push([fire(), g.tryActiveSkill('fire', 0)]);
+  });
+  g.damageMonster(m, 1, 'sword');
+  runtime.advance(1 / 60, () => {});
+  assert.equal(m.hp, hp - 1);
+  assert.deepEqual(attempts, [[false, 'notifying']]);
+  assert.deepEqual([seen, hits], [['sword'], []]);
+  assert.equal(fire(), true);
+  assert.equal(fire(), false);
+  runtime.advance(1 / 60, () => {});
+  assert.deepEqual(attempts[1], [false, 'notifying']);
+  assert.deepEqual(seen, ['sword', 'fire']);
+  assert.equal(m.hp, hp - 3);
+  assert.deepEqual(hits, [[g.monsterId(m), 2, hp - 3]]);
+});
+
+test('query order, intervening views and respawn never allocate actor IDs or change equal-time hits', t => {
+  const results = [];
+  for (const captures of [0, 1, 4]) {
+    const { game: g } = setup(t).current();
+    g.mode = 'play';
+    g.monsters = [];
+    const a = g.debugSpawnMonster('goblin', 0, 8, 30);
+    const b = g.debugSpawnMonster('goblin', 0, 8, 30);
+    const hits = [];
+    g.onFireHit(e => hits.push([e.targetId, e.damage]));
+    g.entities.defeatMonster(a, false);
+    assert.equal(a.dead, true);
+    for (let i = 0; i < captures; ++i) g.sceneSnapshot();
+    assert.equal(g.entities.advanceMonsterLife(a, 17, false, true).outcome, 'respawned');
+    if (captures === 4) g.monsters.reverse();
+    g.castFireball();
+    g.updateProjectiles(1 / 60);
+    assert.ok(a.hp < b.hp);
+    assert.equal(hits.length, 1);
+    assert.equal(hits[0][0], g.monsterId(a));
+    results.push([a.hp, b.hp, hits, g.monsterId(b), g.quest.totalKills]);
+    g.resetScene();
+    assert.deepEqual(g.collisionView().cells, []);
+  }
+  assert.deepEqual(results[1], results[0]);
+  assert.deepEqual(results[2], results[0]);
+});

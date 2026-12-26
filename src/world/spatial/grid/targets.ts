@@ -3,14 +3,18 @@ import { contactTime, type Point } from '../../collision/narrowphase/contact';
 
 type Circle = Point & Readonly<{ id: number; radius: number }>;
 
+type Indexed = { id: number; x: number; y: number; radius: number; key: string; seen: number };
+
 // A circle occupies its center cell only. Expand the sweep by the largest
 // radius, so even a target across a cell boundary is visited exactly once.
 export function createTargetGrid(cellSize = 64) {
   if (!(cellSize > 0 && Number.isFinite(cellSize))) throw new RangeError('Invalid cell size');
-  const buckets = new Map<string, Circle[]>(),
-    spare: Circle[][] = [];
+  const buckets = new Map<string, Indexed[]>(),
+    spare: Indexed[][] = [];
+  const entries = new Map<number, Indexed>();
+  let epoch = 0;
   // Retain only references to grid-owned circles. Copy coordinates on demand.
-  const visited = new Array<Circle>(64);
+  const visited = new Array<Circle | undefined>(64);
   let visitedCount = 0;
   let maxRadius = 0;
   const cell = (x: number) => Math.floor(x / cellSize);
@@ -20,21 +24,54 @@ export function createTargetGrid(cellSize = 64) {
       spare.push(row);
     }
     buckets.clear();
+    visited.fill(undefined);
+    entries.clear();
     visitedCount = 0;
     maxRadius = 0;
   }
-  function add(target: Circle) {
-    const { id, x, y, radius } = target;
-    if (![x, y, radius].every(Number.isFinite) || radius < 0 || !Number.isSafeInteger(id))
-      throw new RangeError('Invalid target');
+  function unlink(row: Indexed) {
+    const bucket = buckets.get(row.key)!;
+    bucket.splice(bucket.indexOf(row), 1);
+    if (!bucket.length) {
+      buckets.delete(row.key);
+      spare.push(bucket);
+    }
+  }
+  function begin() {
+    epoch++;
+    visitedCount = maxRadius = 0;
+  }
+  function update(id: number, x: number, y: number, radius: number) {
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(radius) ||
+        radius < 0 || !Number.isSafeInteger(id)) throw new RangeError('Invalid target');
     maxRadius = Math.max(maxRadius, radius);
-    const key = cell(x) + ',' + cell(y);
-    let bucket = buckets.get(key);
+    let row = entries.get(id);
+    if (row) {
+      row.seen = epoch;
+      row.radius = radius;
+      const moved = cell(x) !== cell(row.x) || cell(y) !== cell(row.y);
+      row.x = x;
+      row.y = y;
+      if (!moved) return;
+      unlink(row);
+    } else {
+      row = { id, x, y, radius, key: '', seen: epoch };
+      entries.set(id, row);
+    }
+    row.key = cell(x) + ',' + cell(y);
+    let bucket = buckets.get(row.key);
     if (!bucket) {
       bucket = spare.pop() ?? [];
-      buckets.set(key, bucket);
+      buckets.set(row.key, bucket);
     }
-    bucket.push({ id, x, y, radius });
+    bucket.push(row);
+  }
+  function add({ id, x, y, radius }: Circle) { update(id, x, y, radius); }
+  function end() {
+    for (const row of entries.values()) if (row.seen !== epoch) {
+      unlink(row);
+      entries.delete(row.id);
+    }
   }
   function first(start: Point, end: Point, valid: (id: number) => boolean) {
     visitedCount = 0;
@@ -61,10 +98,10 @@ export function createTargetGrid(cellSize = 64) {
       return Object.freeze({ x, y, count: bucket.length });
     });
     const candidates = Array.from({ length: visitedCount }, (_, i) => {
-      const { x, y, id } = visited[i];
+      const { x, y, id } = visited[i]!;
       return Object.freeze({ x, y, id });
     });
     return Object.freeze({ cellSize, cells: Object.freeze(cells), candidates: Object.freeze(candidates) });
   }
-  return Object.freeze({ add, first, clear, collisionView });
+  return Object.freeze({ add, begin, update, end, first, clear, collisionView });
 }

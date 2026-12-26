@@ -63,7 +63,7 @@ export function createPickupRewards(session: PickupContext) {
 }
 
 export type DropContext = Pick<PlayState, 'drops' | 'grantReward' | 'addFloater' | 'addToast'> & {
-  readonly rng: Pick<PlayState['rng'], 'loot' | 'effects'>;
+  readonly rng: Pick<PlayState['rng'], 'loot' | 'dropPhase' | 'effects'>;
 };
 
 export function createMonsterDrops(session: DropContext) {
@@ -90,7 +90,7 @@ export function createMonsterDrops(session: DropContext) {
         kind: d.kind,
         amount: d.amount,
         life: 40,
-        bob: session.rng.effects() * 6,
+        bob: session.rng.dropPhase() * 6,
       });
     });
     if (inDungeon && session.rng.loot() < 0.34) {

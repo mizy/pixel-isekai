@@ -37,7 +37,7 @@ export async function verifySoftwareDungeon(url) {
       };
       function frame(flash, warning) {
         g.entities.monsterActions(boss).receiveHit({ flashT: flash, hurtT: 0, crit: false });
-        boss.bossTelegraph = warning;
+        if (!g.entities.monsterActions(boss).bossActions().telegraph(warning)) throw Error("Warning rejected");
         const start = performance.now();
         g.renderDungeon(ctx, false);
         ctx.getImageData(0, 0, 1, 1);

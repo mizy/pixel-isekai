@@ -1,10 +1,11 @@
-import { PROJECTILE_TRAIL, TILE } from '../../data';
+import { PROJECTILE_TRAIL, SPELL_EFFECTS, TILE } from '../../data';
 import type { NightLampView } from '../../effects';
 import type { SceneLighting, WorldLight } from '../../graphics';
 import type { SceneSnapshot } from './snapshot';
 
 export interface LightQuery {
   readonly lowDetail?: boolean;
+  readonly chargeLight?: WorldLight;
   readonly flags?: { readonly firstPageFinalized?: boolean };
   nightFactor?(): number;
   readonly lightBlocked?: (x: number, y: number) => boolean;
@@ -39,14 +40,16 @@ export function worldLighting(
     const grid = Object.freeze([4 + x / TILE - tx, 4 + y / TILE - ty, radius / TILE, 0]);
     lights.push(occluded ? { ...light, occlusion: { grid, mask: Object.freeze(mask) } } : light);
   }
+  const charge = query.chargeLight;
+  if (charge) add(charge);
   for (const shot of snapshot.projectiles) {
     if (shot.type !== 'fireball') continue;
-    const tint = shot.enemy ? PROJECTILE_TRAIL.enemyGlow :
-      shot.element === 'ice' ? '#62cfff' : PROJECTILE_TRAIL.heroGlow;
+    const flight = SPELL_EFFECTS[shot.element ?? 'fire'].flight;
+    const tint = shot.enemy ? PROJECTILE_TRAIL.enemyGlow : flight.glow;
     add({
-      x: shot.x, y: shot.y, radius: PROJECTILE_TRAIL.radius,
+      x: shot.x, y: shot.y, radius: flight.radius,
       color: Number.parseInt(tint.slice(1), 16),
-      strength: PROJECTILE_TRAIL.bloom, emission: true,
+      strength: flight.strength, emission: true,
     });
   }
   const omen = query.flags?.firstPageFinalized ? 0.12 : 0;

@@ -64,7 +64,7 @@ test('enemy tint survives snapshotting, finale raises lanterns and the torch flo
   assert.equal(torch.y, 72);
 });
 
-function harness() {
+function harness(alpha = 0.42) {
   const textures = [], log = [], positions = [], filters = [], meshes = [];
   const stage = new pixi.Container();
   const renderer = WebGpuSceneRenderer({ canvas: {}, width: 480, height: 270 });
@@ -102,7 +102,7 @@ function harness() {
         log.push(filter.gpuProgram.name);
         filters.push(filter);
         if (filter.resources.ambient) {
-          assert.equal(filter.resources.ambient.uniforms.shade[3], Math.fround(0.42));
+          assert.equal(filter.resources.ambient.uniforms.shade[3], Math.fround(alpha));
         }
       }
       if (app.fail) throw Error('present failed');
@@ -264,4 +264,26 @@ test('ice flight retains its own sprite and tint, wall masks are frozen per fram
   wall = false;
   assert.equal(build().lighting.lights[0].occlusion, undefined);
   assert.equal(JSON.stringify(first.lighting), old);
+});
+
+test('active sparks load both attachments before bloom even after the last light has expired', () => {
+  const { renderer, app, log } = harness(0);
+  app.renderer.texture = { getGpuSource(source) { return [source.width, source.height]; } };
+  let targets;
+  renderer.impacts = {
+    active: () => true,
+    render(_, attachments) { targets = attachments; log.push('sparks'); },
+    drawFireflies() { return false; }, dispose() {},
+  };
+  renderer.render({ ...frame, refraction: true });
+  assert.deepEqual(targets, [[480, 270], [240, 135]]);
+  assert.deepEqual(log.splice(0), [
+    'world', 'pixel-world-light-map', 'sparks', 'pixel-emission-downsample',
+    'pixel-bloom-horizontal', 'pixel-bloom-vertical', 'pixel-world-light-composite',
+    'pixel-bloom-composite',
+  ]);
+  renderer.render({ ...frame, refraction: false });
+  assert.equal(targets, undefined);
+  assert.deepEqual(log, ['direct', 'sparks']);
+  renderer.destroy();
 });

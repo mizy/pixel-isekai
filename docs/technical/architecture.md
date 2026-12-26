@@ -1179,7 +1179,12 @@ platform/web 提供浏览器事件、存储和设备能力，input 管理输入�
 
 ```mermaid
 flowchart LR
-  A[application/sessions] --> C[characters 批量决策]
+  A[application/sessions] --> C[characters 登记编号与批量决策]
+  A --> D[data 技能与阶段预设]
+  A --> B[combat 施法和命中回执]
+  A --> U[audio 场景音源]
+  B --> W[world 增量空间索引和风动画]
+  S --> W
   C --> P[compute Worker 池]
   A --> S[scenes 冻结快照与灯光格]
   A --> E[effects 天气和冰系]
@@ -1190,6 +1195,11 @@ flowchart LR
 
 ```text
 src/
+  characters/monsters/enrollment.ts    登记、只读别名与归还
+  combat/skills/casting.ts            施法命令与结束订阅
+  data/effects/presets.ts             元素阶段定义
+  graphics/passes/world.ts            颜色与发光附件、合成顺序
+  world/spatial/grid/targets.ts       跨批次更新格子
   characters/behavior/decisions/
     batch.ts              登记身份与采纳期限
     decision.worker.ts    隔离的批处理入口

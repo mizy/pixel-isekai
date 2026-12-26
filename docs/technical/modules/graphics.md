@@ -28,7 +28,7 @@ WebGpuRendererHost 接收场景查询、命中订阅和应用注入的 sparkFact
 
 宿主接受可选的 `fireflyFactory`，与 `sparkFactory` 一同使用 Pixi 的设备和当前世界画布。应用先调用 `host.render(scene)`，再把当帧的 `host.drawFireflies` 传入同步 HUD 绘制。命令接收只读 `FireflyFrame`，包含时间、亮度、数量、逻辑尺寸和从 HUD 变换换算的裁剪空间比例与偏移。每帧只允许一次提交。下一帧、切场景和销毁都会使已取出的命令失效，即使模拟时间相同也不能复用。
 
-两种效果共用 `createParticleDraw`、实例 Arena、队列和销毁完成信号。火花用一个 vec4，萤火虫用两个 vec4，存储和顶点绑定使用同一切片。两次绘制分别在世界完成后、HUD 请求夜景时提交，均保留已有颜色。萤火虫使用加色混合，位于透明 HUD 下方。原 Canvas 路径在 HUD 内加色，夜幕和其他半透明层的最终合成需实机对照。可选管线初始化或同步提交失败时返回 false，调用方仍绘制 Canvas。见 `tests/integration/gpu-night.test.mjs`。
+两种效果共用 `createParticleDraw`、实例 Arena、队列和销毁完成信号。火花用一个 vec4，萤火虫用两个 vec4，存储和顶点绑定使用同一切片。两次绘制分别在世界完成后、HUD 请求夜景时提交，均保留已有颜色。萤火虫使用加色混合，位于透明 HUD 下方。原 Canvas 路径在 HUD 内加色，夜幕和其他半透明层的最终合成需实机对照。可选管线不可用时仍由 WebGPU 提交世界，HUD 保持独立。见 `tests/integration/gpu-night.test.mjs`。
 
 ## 通用战斗粒子
 
@@ -40,7 +40,7 @@ renderer.battleParticlesDrawn 只表示本帧批次提交成功。缺省、溢�
 
 ## 世界通道与临时目标
 
-`WebGpuSceneRenderer.render(scene)` 更新相机、可见精灵和冲击波寿命后，调用实例私有的 `passes.render(scene, impacts, waves, drawBattle)`。无可见光源和有效冲击波时，世界和覆盖层按顺序直接绘入舞台，不申请临时目标。有光源或冲击波时，世界从舞台移出，单独绘入颜色纹理，再由原 Pixi 滤镜与覆盖层合成。两条路径都只画一次世界。火花保留合成颜色并产出 `sparkScreen`，通用战斗粒子随后产出 `worldScreen`。HUD 请求萤火虫时，后续图导入这一帧的 `worldScreen`，沿用粒子模块的单次提交与回退语义。各粒子通道均使用原设备。
+`WebGpuSceneRenderer.render(scene)` 更新相机、可见精灵和冲击波寿命后，调用实例私有的 `passes.render(scene, impacts, waves, drawBattle)`。无可见光源、全档火花和有效冲击波时，世界和覆盖层按顺序直接绘入舞台，不申请临时目标。有光源或冲击波时，世界从舞台移出，单独绘入颜色纹理，再由原 Pixi 滤镜与覆盖层合成。两条路径都只画一次世界。全档先把火花写入颜色与发光层，再合成得到 `sparkScreen`，通用战斗粒子随后产出 `worldScreen`。HUD 请求萤火虫时，后续图导入这一帧的 `worldScreen`，沿用粒子模块的单次提交与回退语义。各粒子通道均使用原设备。
 
 `graph/compile.ts` 按每个逻辑资源唯一的写入者排序，从输出反查保留通道，拒绝缺失输入、重复写入和循环（包括被裁剪的分支）。屏幕版本表示附件加载顺序。需要采样的中间颜色声明 `temporary`，在最后一次读取完成后才能复用，异常退出也归还租用的目标。新增后处理可读取前一颜色、写入新名称，并将合成输入改为新颜色。关闭时直接连接上游，避免同一绘制读写同一纹理。
 
@@ -60,7 +60,7 @@ renderer.battleParticlesDrawn 只表示本帧批次提交成功。缺省、溢�
 
 ## 局部光、夜色和辉光
 
-场景提供可选的只读 `SceneInput.lighting`。例如 `{ night: 0.5, lights: [{ x: 50, y: 30, radius: 21, color: 0xff8d28, strength: 0.62, emission: true }] }`。坐标和半径使用世界单位。图形层复用可见帧的相机变换，按光圈与视口的交集筛选。无可见光源时保留原冲击波或直接绘制路径，夜色仍由 Canvas 提供。
+场景提供可选的只读 `SceneInput.lighting`。例如 `{ night: 0.5, lights: [{ x: 50, y: 30, radius: 21, color: 0xff8d28, strength: 0.62, emission: true }] }`。坐标和半径使用世界单位。图形层复用可见帧的相机变换，按光圈与视口的交集筛选。无可见光源及全档火花时保留冲击波或直接绘制路径，夜色由场景的离屏色块提供。
 
 `pixel-world-light-map` 用一次 Pixi Mesh 加色绘制生成半宽半高的光图。RGB 保存局部光，Alpha 保存火球发光遮罩。仅有普通灯时图会裁去辉光分支。有可见发光源时，`pixel-emission-downsample` 用遮罩提取发光颜色，再由 `pixel-bloom-horizontal` 和 `pixel-bloom-vertical` 分离模糊。三步在四分之一宽高的两个线性采样目标之间交替，尺寸向上取整。世界颜色继续使用最近邻。
 
@@ -91,3 +91,7 @@ HudOverlay.draw 返回 painted、hidden 或 unavailable。零尺寸隐藏，HUD 
 同一个 FireHitSource 按 element 选择冲击波预设。fire 触发火花，ice 使用独立半径、强度和持续时间。换场退订，设备重建不重播事件。预设只依赖输入事件，图形模块不导入战斗逻辑。
 
 WorldLight 的可选 occlusion 由场景提供，grid 为光源格内坐标与半径，mask 用四个 21 位整数记录 9×9 邻域。WGSL 按光线穿越的格子检查遮光，缺省仍使用径向衰减。天气通道接收 FireflyFrame.rain，在同一驻留区绘制最多 256 条雨或 64 只萤火虫。无内核或帧租期失效返回 false。所有临时资源沿用设备与场景清理路径，无地图领域依赖。
+
+## 火花与发光层
+
+应用向宿主提供只读 `impactStyle(element)`，返回是否发射火花与冲击波参数。图形层只依赖此类型和命中事件。全档有活动火花时，即便弹体光源已消失也创建发光层。同一批 GPU 实例先后加载场景颜色和半分辨率发光附件，随后降采样、双向模糊、场景合成、折射和辉光叠加。两次绘制共用一次计算，附件写入期间不采样同一纹理。低档跳过折射和辉光，直接绘制。失败禁用可选管线，设备销毁释放目标，不重播命中。见 world-lighting 和 render-graph。
