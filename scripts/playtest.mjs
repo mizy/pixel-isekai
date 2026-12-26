@@ -377,7 +377,6 @@ try {
     state,
     warps,
     press,
-    hold,
     advanceDialogue,
     attackLoop,
     eraserTarget,

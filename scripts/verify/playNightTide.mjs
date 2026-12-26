@@ -9,7 +9,6 @@ export async function playNightTide({
   state,
   warps,
   press,
-  hold,
   advanceDialogue,
   attackLoop,
   eraserTarget,
@@ -168,9 +167,19 @@ export async function playNightTide({
   });
   await shot('dungeon-entry');
   const dx0 = (await state()).player.x;
-  await hold('d', 400);
-  await sleep(120);
-  check('moves inside dungeon', (await state()).player.x > dx0 + 10, { dx0, dx1: (await state()).player.x });
+  // CI software rendering can advance only a few simulation frames in 400 ms.
+  await page.keyboard.down('d');
+  try {
+    await page.waitForFunction(
+      start => Math.round(window.__pixelIsekai.game.player.x) > start + 10,
+      dx0,
+      { timeout: 5000 },
+    );
+  } finally {
+    await page.keyboard.up('d');
+  }
+  const dx1 = (await state()).player.x;
+  check('moves inside dungeon', dx1 > dx0 + 10, { dx0, dx1 });
   const killsBeforeDungeon = (await state()).quest.totalKills;
   await attackLoop(dungeonMonsterTarget, null, 14);
   await sleep(250);
