@@ -49,6 +49,7 @@ export interface HudData {
   sideShared?: boolean;
   /** Only already discovered, not yet completed POIs; no route claim or undiscovered coordinates. */
   knownPoi?: KnownPoiView | null;
+  valleyDirection?: string;
   questTitle: string;
   questLines: readonly string[];
   questProgress: string;
@@ -270,7 +271,7 @@ function drawTouchHud(
 
   if (d.navigation) {
   // 右上：小地图 + 任务标题一行
-  drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : 112);
+  drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : d.valleyDirection ? 136 : 112);
   drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
   drawMinimap(ctx, d, 386, 23, 80, time, false);
   drawQuestTracker(ctx, a, d, true);

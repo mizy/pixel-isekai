@@ -394,3 +394,36 @@ test('已持有铁剑或渡口已选分支时，材料提示不再重复预留',
     assert.match(text(side,false), /锻铁剑需 3 耳\n还差 2 耳/);
   }
 });
+
+test('后日谈未落笔时星门方向与巡守共存，不接管主线箭头或夜潮',()=>{
+  const portal={x:player.x+TILE*3,y:player.y-TILE*3};
+  const patrolTarget={x:900,y:700};
+  const facts={portal,epilogue:true,valleyPending:true,patrolTarget,buildGuide:()=>null};
+  for(const touch of [true,false]){
+    const view=hud({...facts,touch});
+    assert.equal(view.valleyDirection,'东北 4 格');
+    assert.equal(view.guide,null);
+    assert.equal(view.markers.filter(m=>m.x===portal.x&&m.y===portal.y&&m.size===4).length,1);
+    assert.ok(view.markers.some(m=>m.x===900&&m.y===700&&m.color==='#a7e888'));
+  }
+  assert.equal(hud({...facts,player:{...player,...portal}}).valleyDirection,'附近');
+  assert.equal(hud({...facts,patrolTarget:null}).valleyDirection,'东北 4 格');
+  for(const gate of [{epilogue:false},{valleyPending:false},{playing:false},{attack:'camp'},{target:portal}]){
+    const view=hud({...facts,...gate});
+    assert.equal(view.valleyDirection,undefined);
+    assert.equal(view.markers[0].size,2);
+  }
+});
+
+test('触控星门和待访提示同屏时仍收在原面板内',()=>{
+  const rows=[];
+  const ctx={globalAlpha:1,save(){},restore(){},fillRect(){},strokeRect(){},drawImage(){},strokeText(){},
+    createLinearGradient:()=>({addColorStop(){}}),measureText:text=>({width:[...text].length*8}),
+    fillText(text,x,y){if(x===426)rows.push([text,y])}};
+  const data=hud({epilogue:true,valleyPending:true,touch:true,side:'lit',skillSlots:[],currentPrompt:()=>null,
+    portal:{x:3000,y:3000},poiFound:{stele_west:{found:true,opened:false}}});
+  drawHud(ctx,{panel:{},portraitsHd:{},icons:{}},data,0);
+  assert.deepEqual(rows.map(r=>r[1]),[106,116,126,136,146]);
+  assert.equal(rows[2][0],'断碑·溪畔');
+  assert.match(rows[4][0],/^第二章 星门 东南 \d{3} 格$/);
+});

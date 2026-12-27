@@ -21,6 +21,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   combatAlpha?: number;
   /** Only the finalized first page may surface optional known unfinished POIs. */
   epilogue?: boolean;
+  valleyPending?: boolean;
   touch: boolean;
   hintBarT: number;
   bannerT: number;
@@ -82,7 +83,8 @@ function knownPendingPoi(facts: PlayerHudFacts): HudData['knownPoi'] {
 
 export function playerHud(facts: PlayerHudFacts): HudData {
   const { player: p, quest: q } = facts;
-  const { markers, defending, sharedTarget } = playerMarkers(facts);
+  const showPortal = facts.epilogue && facts.valleyPending && facts.playing && !facts.attack && !facts.target;
+  const { markers, defending, sharedTarget } = playerMarkers(facts, showPortal);
   const prompt = facts.playing && !defending ? facts.currentPrompt() : null;
   const caps = facts.captured;
   const nextIn = Math.max(0, (facts.nextTideAbs - facts.now) * 14);
@@ -138,6 +140,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     sideHint: sideGoal && facts.sideTarget ? directionDistance(p, facts.sideTarget) : '',
     sideShared: !!sideGoal && sharedTarget,
     knownPoi: knownPendingPoi(facts),
+    valleyDirection: showPortal ? directionDistance(p, facts.portal) : undefined,
     questTitle: q.title,
     questLines: q.lines,
     questProgress: q.progress,

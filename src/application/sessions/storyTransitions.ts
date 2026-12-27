@@ -94,7 +94,7 @@ export function createStoryTransitions(
     session.fadeIn = 1;
     session.hintBarT = 10;
     session.audio.play('quest');
-    session.addToast('后日谈 · 你把这页继续养着（可自由占点、守夜、刷怪）', COLOR.gold);
+    session.addToast('第二章 · 从晨星镇东北的星界传送门前往失色河谷', COLOR.gold);
     session.addToast('第一页收笔了，可画布还在长——未钉住的边角夜里仍会起毛。', COLOR.cyan);
     session.addToast('镇民们说起明天时，好像多了点盼头。', COLOR.cyan);
     session.saveNow();

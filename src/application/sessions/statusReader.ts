@@ -2,7 +2,9 @@ import type { Game } from './game';
 
 function readStatus(game:Game){
   const h=game.buildHud();
-  return [h.questTitle,...h.questLines,h.prompt,'生命 '+h.hp,'魔力 '+h.mp,h.territoryLine,h.tideLine,
+  // Announce bearing changes without interrupting the player at each tile.
+  const portal = h.valleyDirection && '第二章星界传送门 ' + h.valleyDirection.split(' ')[0];
+  return [portal,h.questTitle,...h.questLines,h.prompt,'生命 '+h.hp,'魔力 '+h.mp,h.territoryLine,h.tideLine,
     game.toasts[0]?.text,...(h.skillSlots??[]).map(s=>s.name+(s.locked?'未解锁':s.cd>0?'冷却':'就绪'))].filter(Boolean).join('。');
 }
 

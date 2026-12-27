@@ -10,7 +10,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['focus','gear','weaponChoice','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -45,6 +45,7 @@ export function createPlayerPanels(
       target: session.questTargetPos(),
       patrolTarget: session.postgamePatrol()?.target ?? null,
       portal: session.world.portal,
+      valleyPending: !session.valley && !session.inDungeon && !session.quest.valleyChoice,
       cam: session.cam,
       strongholds: session.strongholds,
       attack,

@@ -22,10 +22,10 @@ export type MapFacts = Readonly<{
   patrolTarget?: Point | null;
 }>;
 
-export function playerMarkers(facts: MapFacts) {
+export function playerMarkers(facts: MapFacts, highlightPortal = false) {
   const { target } = facts;
   const markers: UiMarker[] = [
-    { x: facts.portal.x, y: facts.portal.y, color: '#7fe7ff', size: 2, blink: true },
+    { x: facts.portal.x, y: facts.portal.y, color: '#7fe7ff', size: highlightPortal ? 4 : 2, blink: true },
     { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8, color: '#a06bff', size: 3 },
   ];
   for (const def of STRONGHOLDS) {
