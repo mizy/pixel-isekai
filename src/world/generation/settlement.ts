@@ -6,6 +6,7 @@ import { NS, T, hash2, tileToWorld } from './tiles';
 import { decorateNorthRoad } from './north-road';
 import { decorateLakeShore } from './lake-shore';
 import { placeLakeVillage } from './lake-village';
+import { paintForestTrail } from './forest-trail';
 
 export function settlement(context: ReturnType<typeof landscape>, hasStreets: boolean) {
   const {
@@ -205,6 +206,8 @@ export function settlement(context: ReturnType<typeof landscape>, hasStreets: bo
       if (hash2(x * 29, z * 31) < 0.035 && isTreeAllowed(x, z)) addTree(x, z);
     }
   }
+
+  paintForestTrail({ solid, getG, setG });
 
   // ---------- 10. 魔法灯（夜晚发光） ----------
   const lampTile = (tx: number, tz: number, kind: Lamp['kind'] = 'lamp'): void => {

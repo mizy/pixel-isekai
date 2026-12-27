@@ -8,6 +8,7 @@ import { solidBottomPad, tileToWorld } from './tiles';
 export type DrawJob = {
   occlude?: number;
   radius?: number;
+  ground?: true; // flat marks draw before all depth entities
   x0: number;
   x1: number;
   y0: number;
