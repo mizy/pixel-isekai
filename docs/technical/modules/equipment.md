@@ -36,7 +36,7 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 
 ## 精英掉落的旅者长枪
 
-主世界精英结算调用 `gear.collectSpear(rng.loot, 'elite')`。学徒短剑解锁后六种词条独立等概率抽取，允许同名同词条共存。普通栏 1–6 号，未解锁或已满时不消耗长枪随机数。狼王传入 `'wolfKing'`，首次狼牙保留第 7 位，此后和默认收藏模式一样补缺少的普通词条。首次拾取解锁基础长枪，所有长枪共用强化等级。面板和挥击均由 resolveWeaponStats 计算。
+主世界常规精英结算调用 `gear.collectSpear(rng.loot, 'elite')`。学徒短剑解锁后六种词条独立等概率抽取，允许同名同词条共存。史莱姆王调用 `gear.collectSpear(rng.loot, 'wind')`，古代石像守护者传 `'edge'`。应用层选择词条池，装备域只按池抽取对应的三个品阶，首杀与复战均可重复，每次成功只取一个随机数。普通栏 1–6 号，未解锁或已满时不消耗长枪随机数。狼王传入 `'wolfKing'`，首次狼牙保留第 7 位，此后和默认收藏模式一样补缺少的普通词条。首次拾取解锁基础长枪，所有长枪共用强化等级。面板和挥击均由 resolveWeaponStats 计算。
 
 `gear.preview(option)`、`gear.optionSerial(option)` 和 `gear.cycleWeapon(option)` 使用相同的候选顺序。最多十个候选。存档以冻结的 instances、selectedSerial 为准，rolls 和 selected 为兼容投影。旧档按原列表去重，恢复时确定编号并保留已选词条。编号只在当前存档的实例存续期间有效，空位可复用。
 

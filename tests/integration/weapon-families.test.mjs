@@ -131,3 +131,27 @@ test('rewrite changes eligible geometry only while the barrier survives to impac
     }
   }
 });
+
+for (const family of ['wind','edge']) {
+  test(family + ' drops roll only matching ranks, including duplicates, without consuming RNG on rejection', () => {
+    const gear=createEquipment();
+    const reject=()=>assert.fail('unexpected loot roll');
+    assert.equal(gear.collectSpear(reject,family),undefined);
+    gear.grantWeapon();
+    let calls=0;
+    for (const [value,rank] of [[0,1],[1/3,2],[2/3,3],[0.999999,3],[0.5,2],[0.01,1]]) {
+      const found=gear.collectSpear(()=>{calls++;return value;},family);
+      const item=gear.read().equipment.finds.instances[0];
+      assert.deepEqual(item,{serial:calls,roll:family+rank});
+      assert.match(found.name,family==='wind'?/^疾风/:/^锋锐/);
+    }
+    assert.equal(calls,6);
+    const full=gear.read();
+    assert.equal(gear.collectSpear(reject,family),undefined);
+    assert.equal(gear.read(),full);
+    assert.equal(gear.requestRemoval(3),true);
+    assert.ok(gear.confirmRemoval(3));
+    gear.collectSpear(()=>0.5,family);
+    assert.deepEqual(gear.read().equipment.finds.instances[0],{serial:3,roll:family+'2'});
+  });
+}

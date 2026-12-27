@@ -149,7 +149,7 @@ export function createEquipment() {
     return undefined;
   }
 
-  function collectSpear(random: () => number, source: 'elite' | 'wolfKing' | 'collection' = 'collection') {
+  function collectSpear(random: () => number, source: 'elite' | 'wind' | 'edge' | 'wolfKing' | 'collection' = 'collection') {
     if (!state.ownedWeapons.includes(DEFAULT_WEAPON_ID)) return;
     const { equipment, ownedWeapons } = state;
     const rolls = equipment.finds?.rolls ?? [];
@@ -157,9 +157,12 @@ export function createEquipment() {
     const instances = equipment.finds?.instances ?? [];
     const serial = firstFang ? SPEAR_CAPACITY + 1 : freeSpearSlot();
     if (!serial) return;
-    // Field elites roll independently. Collection rewards fill missing affixes first.
-    const pool = SPEAR_ROLLS.filter(r => (r.id === 'fang') === firstFang &&
-      (source === 'elite' || !rolls.includes(r.id)));
+    // Targeted drops keep duplicates and use one roll, like regular elites.
+    const pool = SPEAR_ROLLS.filter(r => {
+      if ((r.id === 'fang') !== firstFang) return false;
+      if (source === 'wind' || source === 'edge') return r.id.startsWith(source);
+      return source === 'elite' || !rolls.includes(r.id);
+    });
     if (!pool.length) return;
     const hit = pool[Math.floor(random() * pool.length)];
     if (!hit) return;
