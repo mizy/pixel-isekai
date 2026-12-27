@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { load } from './load.mjs';
 
 const { playerHud, playerPrompt, playerInventory, drawHud, drawDungeonHud, drawEndingScreen } = await load('ui');
-const { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos, W, H, TILE, INK_CAPTURE_COST } = await load('data');
+const { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos, POI_BY_ID, W, H, TILE, INK_CAPTURE_COST } = await load('data');
 
 const player = Object.freeze({
   hp: 7.1, maxHp: 10, mp: 4.9, maxMp: 8, level: 2, exp: 4, expNext: 10,
@@ -145,7 +145,7 @@ test('发现点区分冷却与一次性奖励，支线缺目标时不造标记�
     side: 'hunt', sideTarget: { x: 12, y: 30 + 8 * TILE },
     target: { x: 1, y: 9 },
   });
-  assert.deepEqual(view.markers.slice(count).map((m) => m.color), ['#ffd45a', '#8a86a0', '#ff9acb', '#ffd45a']);
+  assert.deepEqual(view.markers.slice(count).map((m) => m.color), ['#a7e888', '#8a86a0', '#ff9acb', '#ffd45a']);
   assert.equal(view.markers.at(-2).y, 30 + 8 * TILE);
   assert.equal(view.markers.at(-1).x, 1);
   assert.equal(hud({
@@ -321,4 +321,53 @@ test('optional patrol marker is distinct from main quest and independent of ferr
   assert.deepEqual(optional.markers.at(-1), { ...target, color: '#a7e888', size: 4, blink: true });
   assert.ok(!optional.markers.some(m => m.color === '#ffd45a' && m.x === target.x && m.y === target.y));
   assert.equal(hud().markers.filter(m => m.color === '#a7e888').length, 0);
+});
+
+test('后日谈已发现未完成地点：只显示可选最近目标，已使用可重复点不入列，完成立即更新', () => {
+  const def=POI_BY_ID.stele_west;
+  const pos={ x:(def.tx+0.5)*TILE, y:(def.tz+0.5)*TILE };
+  const poiFound={
+    stele_west:{found:true,opened:false},
+    camp_north:{found:true,opened:true},
+    chest_west:{found:false,opened:false},
+    fishing_creek:{found:false,opened:true}
+  };
+  const facts={epilogue:true,poiFound,player:{...player,x:pos.x+4*TILE,y:pos.y},side:'lit'};
+  const first=hud(facts);
+  assert.deepEqual(first.knownPoi,{count:1,name:'断碑·溪畔',direction:'西 4 格（直线）'});
+  assert.ok(first.markers.some(m=>m.x===pos.x&&m.y===pos.y&&m.color==='#ffd45a'));
+  const near=hud({...facts,player:{...player,...pos}});
+  assert.equal(near.knownPoi.direction,'附近');
+  const two={...poiFound,chest_west:{found:true,opened:false}};
+  const chest=POI_BY_ID.chest_west, chestPos={x:(chest.tx+0.5)*TILE,y:(chest.tz+0.5)*TILE};
+  assert.deepEqual(hud({...facts,poiFound:two,player:{...player,...chestPos}}).knownPoi,{count:2,name:'藤蔓宝箱·溪畔',direction:'附近'});
+  assert.equal(hud({...facts,poiFound:two,player:{...player,x:(pos.x+chestPos.x)/2,y:(pos.y+chestPos.y)/2}}).knownPoi.name,'断碑·溪畔');
+  assert.equal(hud({...facts,poiFound:{...two,stele_west:{found:true,opened:true}}}).knownPoi.name,'藤蔓宝箱·溪畔');
+  assert.equal(hud({...facts,poiFound:{...poiFound,stele_west:{found:true,opened:true}}}).knownPoi,null);
+  for (const gate of [{epilogue:false},{playing:false},{attack:'camp'},{patrolTarget:{x:1,y:1}},{target:{x:1,y:1}}]) {
+    assert.equal(hud({...facts,...gate}).knownPoi,null);
+  }
+  assert.deepEqual(hud({...facts,touch:true}).knownPoi,first.knownPoi);
+});
+test('桌面/触控用同一可选待访事实；2像素已知点不被白高光覆盖', () => {
+  const rows=[], rects=[];
+  const ctx={globalAlpha:1,fillRect(x,y,w,h){rects.push({x,y,w,h,color:this.fillStyle})},strokeRect(){},drawImage(){},strokeText(){},
+    createLinearGradient:()=>({addColorStop(){}}),measureText:text=>({width:[...text].length*8}),fillText(text){rows.push(text)}};
+  for(const touch of [false,true]) {
+    const data=hud({epilogue:true,touch,side:'lit',skillSlots:[],currentPrompt:()=>null,
+      poiFound:{stele_west:{found:true,opened:false},camp_north:{found:true,opened:true}}});
+    drawHud(ctx,{panel:{},portraitsHd:{},icons:{}},data,0);
+    assert.ok(rows.join('').includes('可选待访 1 处'));
+    assert.ok(rows.join('').includes('断碑·溪畔'));
+    assert.ok(rows.join('').includes('（直线）'));
+    for(const color of ['#ffd45a','#a7e888']){
+      const idx=rects.findIndex(r=>r.color===color&&r.w===2&&r.h===2);
+      assert.ok(idx>=0);
+      const mark=rects[idx];assert.ok(!rects.slice(idx+1).some(r=>r.x===mark.x&&r.y===mark.y&&r.w===2&&r.h===2&&r.color==='rgba(255,255,255,0.85)'));
+    }
+    rows.length=0;rects.length=0;
+    drawHud(ctx,{panel:{},portraitsHd:{},icons:{}},hud({epilogue:true,touch,skillSlots:[],currentPrompt:()=>null}),0);
+    assert.ok(!rows.join('').includes('可选待访'));
+    rows.length=0;rects.length=0;
+  }
 });

@@ -1,5 +1,5 @@
 import {
-  ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
+  ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POIS, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
   STRONGHOLDS, STRONGHOLD_BY_ID, TILE, WORLD, strongholdAnchorPos, type ActiveSkillId, type StrongholdId,
 } from '../../data';
 import { playerMarkers, type MapFacts } from '../map/playerMarkers';
@@ -19,6 +19,8 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   playing: boolean;
   navigation?: boolean;
   combatAlpha?: number;
+  /** Only the finalized first page may surface optional known unfinished POIs. */
+  epilogue?: boolean;
   touch: boolean;
   hintBarT: number;
   bannerT: number;
@@ -58,6 +60,24 @@ function directionDistance(player: MapFacts['cam'], target: NonNullable<MapFacts
   const directions = ['东', '东南', '南', '西南', '西', '西北', '北', '东北'] as const;
   const index = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
   return `${directions[index]} ${distance} 格`;
+}
+
+function knownPendingPoi(facts: PlayerHudFacts): HudData['knownPoi'] {
+  if (!facts.epilogue || !facts.playing || facts.attack || facts.target || facts.patrolTarget) return null;
+  let best: { name: string; x: number; y: number; distance: number } | null = null;
+  let count = 0;
+  for (const def of POIS) {
+    const state = facts.poiFound[def.id];
+    if (!state?.found || state.opened) continue;
+    count++;
+    const x = (def.tx + 0.5) * TILE, y = (def.tz + 0.5) * TILE;
+    const distance = Math.round(Math.hypot(x - facts.player.x, y - facts.player.y) / TILE);
+    // Ties in displayed whole tiles use the fixed authored order, not object/save key order.
+    if (!best || distance < best.distance) best = { name: def.name, x, y, distance };
+  }
+  if (!best) return null;
+  const direction = directionDistance(facts.player, best);
+  return { count, name: best.name, direction: direction === '附近' ? direction : direction + '（直线）' };
 }
 
 export function playerHud(facts: PlayerHudFacts): HudData {
@@ -117,6 +137,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     sideGoal,
     sideHint: sideGoal && facts.sideTarget ? directionDistance(p, facts.sideTarget) : '',
     sideShared: !!sideGoal && sharedTarget,
+    knownPoi: knownPendingPoi(facts),
     questTitle: q.title,
     questLines: q.lines,
     questProgress: q.progress,

@@ -54,6 +54,7 @@ export function createPlayerPanels(
       side: session.side,
       sideTarget,
       playing: session.mode === 'play',
+      epilogue: session.quest.stage === ST.EPILOGUE && session.flags.epilogue,
       currentPrompt: () => session.currentPrompt(),
       captured: session.capturedStrongholds(),
       nextTideAbs: session.nextTideAbs,

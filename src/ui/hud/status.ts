@@ -1,6 +1,6 @@
 import { drawVitals, plaque } from './vitals';
 import type { QuestGuide } from '../quests/guide';
-import { drawQuestTracker } from '../quests/tracker';
+import { drawQuestTracker, type KnownPoiView } from '../quests/tracker';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
 import { COLOR, CONTROL_ICONS, W } from '../../data';
@@ -47,6 +47,8 @@ export interface HudData {
   /** 与小地图粉色支线标记同一目标的方位和直线距离，不是可通行路径。 */
   sideHint?: string;
   sideShared?: boolean;
+  /** Only already discovered, not yet completed POIs; no route claim or undiscovered coordinates. */
+  knownPoi?: KnownPoiView | null;
   questTitle: string;
   questLines: readonly string[];
   questProgress: string;
@@ -197,8 +199,11 @@ function drawMinimap(
     }
     ctx.fillStyle = m.color;
     ctx.fillRect(cx, cy, sz, sz);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillRect(cx, cy, Math.min(2, sz), Math.min(2, sz));
+    // A two-pixel POI must retain its own color rather than turn entirely white.
+    if (sz >= 3) {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillRect(cx, cy, Math.min(2, sz), Math.min(2, sz));
+    }
     if (m.outline) {
       ctx.strokeStyle = m.outline;
       ctx.lineWidth = 1;
@@ -253,7 +258,7 @@ function drawTouchHud(
 
   if (d.navigation) {
   // 右上：小地图 + 任务标题一行
-  drawPanel(ctx, a.panel, 378, 6, 96, 112);
+  drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : 112);
   drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
   drawMinimap(ctx, d, 386, 23, 80, time, false);
   drawQuestTracker(ctx, a, d, true);

@@ -48,15 +48,15 @@ export function playerMarkers(facts: MapFacts) {
       pos.y < facts.cam.y + H;
     markers.push({ x: pos.x, y: pos.y, color: '#ff5a6e', size: 4, blink: true });
   }
-  // 已发现的沿路发现点（v1.4）：未领奖励金色、已领取灰紫
+  // Gold = known and unfinished; green = visited repeatable; grey = completed once.
   for (const def of POIS) {
     const st = facts.poiFound[def.id];
     if (!st?.found) continue;
-    const done = st.opened && !((def.cooldownHours ?? 0) > 0);
+    const color = !st.opened ? '#ffd45a' : (def.cooldownHours ?? 0) > 0 ? '#a7e888' : '#8a86a0';
     markers.push({
       x: (def.tx + 0.5) * TILE,
       y: (def.tz + 0.5) * TILE,
-      color: done ? '#8a86a0' : '#ffd45a',
+      color,
       size: 2,
     });
   }
