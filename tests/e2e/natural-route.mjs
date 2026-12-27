@@ -2,11 +2,12 @@ import {chromium} from 'playwright-core';
 import {preview} from 'vite';
 import {writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 
-export async function runRoute(buffer,out,run){
+export async function runRoute(buffer,out,run,{touch=false}={}){
 const server=await preview({preview:{host:'127.0.0.1',port:0}});
 const browser=await chromium.launch({channel:'chrome'});
-const page=await browser.newPage({viewport:{width:844,height:390}});
+const page=await browser.newPage({viewport:touch?{width:568,height:320}:{width:844,height:390},hasTouch:touch,isMobile:touch});
 const errors=[],trace=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
@@ -27,7 +28,8 @@ try{
  await page.waitForTimeout(900);
  await press('s');await press('Enter');
  await wait(()=>window.__pixelIsekai.game.mode==='slots');
- const [picker]=await Promise.all([page.waitForEvent('filechooser',{timeout:5000}),page.mouse.click(422,280)]);
+ const box=await page.locator('canvas').first().boundingBox();
+ const [picker]=await Promise.all([page.waitForEvent('filechooser',{timeout:5000}),tapPanel(page,box,240,194,!touch)]);
  await picker.setFiles({name:'same.json',mimeType:'application/json',buffer});
  await wait(()=>window.__pixelIsekai.game.slotMsg.startsWith('导入成功'));
  await press('Enter');
@@ -80,21 +82,39 @@ try{
    return s;
  };
  async function walk(x,y){
-   for(let i=0;i<4400;i++){
-     const s=await observe(x,y);
-     trace.push(s);
-     if(i%200===0)console.log(i,s.x,s.y,s.hp,s.steps);
-     assert.equal(s.mode,'play');
-     assert.ok(s.steps>=0,'no path');
-     if(Math.hypot(x-s.x,y-s.y)<7){await keys();return}
-     const active=['Shift'];
-     if(Math.abs(s.dx)>2.3)active.push(s.dx>0?'d':'a');
-     if(Math.abs(s.dy)>2.3)active.push(s.dy>0?'s':'w');
-     await keys(active.join(' '));
-     if(i>35&&trace.slice(-30).every(v=>Math.hypot(v.x-s.x,v.y-s.y)<4))throw Error('stalled '+JSON.stringify(s));
-     await page.waitForTimeout(64);
+   const cdp=touch?await page.context().newCDPSession(page):null;
+   const stick=touch?await page.locator('#joystick').boundingBox():null;
+   const send=(type,dx=0,dy=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:
+     [{x:stick.x+stick.width*(1+dx)/2,y:stick.y+stick.height*(1+dy)/2}]});
+   if(touch)await send('touchStart');
+   try{
+     for(let i=0;i<4400;i++){
+       const s=await observe(x,y);
+       if(touch)Object.assign(s,await page.evaluate(()=>{
+         const h=window.__pixelIsekai.game.buildHud();
+         return {bearing:h.valleyDirection,nav:h.navigation,primary:document.querySelector('.tbtn.a')?.dataset.act};
+       }));
+       trace.push(s);
+       if(i%200===0)console.log(i,s.x,s.y,s.hp,s.steps);
+       assert.equal(s.mode,'play');
+       assert.ok(s.steps>=0,'no path');
+       if(Math.hypot(x-s.x,y-s.y)<7){await keys();return}
+       if(touch){
+         const length=Math.max(1,Math.hypot(s.dx,s.dy));
+         await send('touchMove',s.dx/length,s.dy/length);
+       }else{
+         const active=['Shift'];
+         if(Math.abs(s.dx)>2.3)active.push(s.dx>0?'d':'a');
+         if(Math.abs(s.dy)>2.3)active.push(s.dy>0?'s':'w');
+         await keys(active.join(' '));
+       }
+       if(i>35&&trace.slice(-30).every(v=>Math.hypot(v.x-s.x,v.y-s.y)<4))throw Error('stalled '+JSON.stringify(s));
+       await page.waitForTimeout(touch?28:64);
+     }
+     throw Error('walk timeout');
+   }finally{
+     if(touch){await send('touchEnd');await cdp.detach()}
    }
-   throw Error('walk timeout');
  }
  async function talk(){
    await press('e');
