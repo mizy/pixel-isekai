@@ -1,4 +1,5 @@
-const rate = 60;
+import { SIMULATION_HZ as rate } from '../../data';
+
 export const step = 1 / rate;
 
 export function createClock() {
