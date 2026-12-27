@@ -28,6 +28,9 @@ try {
           const bosses=g.monsters.filter(m=>m.fieldBoss===id);
           if(bosses.length!==1) throw Error('Spawn count '+id+': '+bosses.length);
           const m=window.field=bosses[0];
+          const sheet=g.assets.sprites[id];
+          if (!sheet || sheet.naturalWidth!==1152 || sheet.naturalHeight!==384 ||
+            !sheet.src.endsWith('/monsters/'+id+'.png')) throw Error('Missing atlas '+id);
           const vertical=id==='stone_guardian';
           const direction=[1,-1].find(d=>Array.from({length:vertical?33:52},(_,i)=>i)
             .every(i=>!g.world.circleBlocked(m.x+(vertical?0:i*d),m.y+(vertical?i*d:0),5)));
