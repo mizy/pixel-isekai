@@ -10,9 +10,9 @@ const { drawMonsterSprite }=await load('assets');
 const { rollMonsterDrops }=await load('loot');
 const rng={behavior:()=>0.5,effects:()=>0.5};
 const collision={moveWithCollision(p,x,y){p.x+=x;p.y+=y}};
-function fight(){
+function fight(elite=false){
   const roster=createMonsterRoster(createCpuArena(4096),1);
-  const wolf=roster.attach(spawnMonster(rng,'forest_wolf',100,100));
+  const wolf=roster.attach(spawnMonster(rng,'forest_wolf',100,100,'normal',{elite}));
   const player={x:150,y:100,invulnT:0};
   const actions=roster.actions(wolf);
   function tick(dt,blocked=()=>false){
@@ -96,4 +96,29 @@ test('灰狼 Canvas 与 WebGPU 扑击列一致，帧脚底固定 84，掉落独�
   const herb={kind:'herb',amount:1};
   assert.deepEqual(rollMonsterDrops(wolf,()=>0.2),[herb]);
   assert.deepEqual(rollMonsterDrops(wolf,()=>0.19),[herb,{kind:'coin',amount:3}]);
+});
+
+test('裂爪灰狼扑空后原地追加一次范围重击，出圈、隔墙或被打断均无伤',()=>{
+  for(const scenario of ['edge','outside','wall','stun','rewrite']){
+    const {wolf,tick,player,actions}=fight(true);
+    tick(0.01);
+    player.y+=scenario==='outside'?26.01:26;
+    tick(0.81);
+    assert.equal(tick(0.31),false);
+    tick(0.1);
+    assert.equal(wolf.eliteWindup,0.9);
+    assert.equal(tick(0.8),false);
+    assert.equal(wolf.y,100);
+    if(scenario==='stun') actions.finishHit(null,0.5,null);
+    if(scenario==='rewrite') actions.rewrite(1,false);
+    if(['stun','rewrite'].includes(scenario)){
+      assert.equal(wolf.eliteWindup,0);
+      continue;
+    }
+    assert.equal(tick(0.11,(_,y)=>scenario==='wall' && y>110),scenario==='edge');
+    assert.equal(wolf.eliteWindup,0);
+    assert.equal(wolf.attackCd,P.cooldown);
+    assert.equal(tick(0.1),false);
+    assert.deepEqual(rollMonsterDrops(wolf,()=>0),[{kind:'herb',amount:2},{kind:'coin',amount:6}]);
+  }
 });

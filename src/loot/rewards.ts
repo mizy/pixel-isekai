@@ -25,6 +25,11 @@ export function rollMonsterDrops(subject: DropSubject, rng: () => number): Drop[
   if (kind === 'eraser' || kind === 'goblin_king') return drops;
 
   if (kind === 'forest_wolf') {
+    if (elite) {
+      add('herb', 2);
+      add('coin', 6);
+      return drops;
+    }
     add('herb', 1);
     if (rng() < 0.2) add('coin', 3);
     return drops;

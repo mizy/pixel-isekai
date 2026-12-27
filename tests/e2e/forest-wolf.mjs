@@ -129,6 +129,33 @@ try {
         console.log('drop collected', width);
       }
     }
+    await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      g.debugNewGame(2, true);
+      g.debugPlay();
+      g.fadeIn = 0;
+      g.debugSetDayHour(1, 11);
+      const m = window.wolf = g.monsters.find(m => m.kind === 'forest_wolf' && m.elite);
+      if (!m || m.hp !== 73) throw Error('Missing elite wolf');
+      g.debugWarp((m.x - 8) / 16, (m.y - 8) / 16);
+    });
+    await wait(() => window.wolf.castT > 0);
+    await page.evaluate(() => {
+      const g = window.__pixelIsekai.game, m = window.wolf;
+      for (const [dx, dy] of [[20,0],[-20,0],[0,20],[0,-20]]) {
+        if (g.world.circleBlocked(m.x+dx, m.y+dy, 6)) continue;
+        g.debugWarp((m.x+dx-8)/16, (m.y+dy-8)/16);
+        return;
+      }
+      throw Error('No space beside elite');
+    });
+    await wait(() => window.wolf.eliteWindup > 0);
+    assert.equal((await read()).hp, 60);
+    await page.screenshot({ path: dir + '/' + width + '-elite.png' });
+    await wait(() => window.wolf.attackCd > 1);
+    const counter = await read();
+    console.log('elite', width, counter);
+    assert.equal(counter.hp, 46);
     await page.close();
   }
   assert.deepEqual(errors, []);

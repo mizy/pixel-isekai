@@ -1,10 +1,10 @@
-import { WOLF_POUNCE as P, type Monster } from '../../../data';
+import { ELITE_STRIKE, WOLF_POUNCE as P, type Monster } from '../../../data';
 import { facing } from '../../appearance/facing';
 import { offset, type Blocked, type Position } from '../../movement/step';
 import { remaining } from '../../status/timers';
 import type { PlayerSight } from '../perception/range';
 
-type Wolf = Readonly<Pick<Monster, 'x' | 'y' | 'castT' | 'attackT' | 'targetX' | 'targetY' | 'aggroR'>>;
+type Wolf = Readonly<Pick<Monster, 'x' | 'y' | 'castT' | 'attackT' | 'targetX' | 'targetY' | 'aggroR' | 'elite' | 'eliteWindup'>>;
 
 function clear(from: Position, to: Position, blocked: Blocked, radius: number) {
   const { dx, dy, distance } = offset(from, to);
@@ -28,6 +28,15 @@ export function wolfTurn(
     step: null,
     hit: false,
   });
+  function followUp(eliteWindup: number, hit = false) {
+    const turn = rest(eliteWindup ? 0 : P.cooldown);
+    return { ...turn, state: { ...turn.state, eliteWindup }, hit };
+  }
+  if (m.elite && m.eliteWindup && m.eliteWindup > 0) {
+    const left = remaining(m.eliteWindup, dt);
+    return followUp(left, !left && !!player && offset(m, player).distance <= ELITE_STRIKE.radius
+      && clear(m, player, blocked, 0));
+  }
   const target = { x: m.targetX, y: m.targetY };
   if (m.castT > 0) {
     const castT = remaining(m.castT, dt);
@@ -36,7 +45,7 @@ export function wolfTurn(
   if (m.attackT > 0) {
     const attackT = remaining(m.attackT, dt);
     if (m.attackT <= P.landing) {
-      if (!attackT) return rest(P.cooldown);
+      if (!attackT) return m.elite ? followUp(ELITE_STRIKE.windup) : rest(P.cooldown);
       return { state: { ...timers, attackT }, step: null, hit: false };
     }
     const ratio = Math.min(1, dt / (m.attackT - P.landing));

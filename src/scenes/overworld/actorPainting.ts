@@ -213,7 +213,7 @@ export function createActorPainting(
     // Draw on both Canvas and GPU overlay after depth ordering: dense
     // foliage cannot hide the danger radius or the explicit action prompt.
     for (const m of monsters) {
-      if (m.kind === 'forest_wolf') {
+      if (m.kind === 'forest_wolf' && !m.eliteWindup) {
         wolfWarning(ctx,m,camX,camY);
         continue;
       }
