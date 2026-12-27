@@ -34,13 +34,15 @@ export function paintMotion(ctx: CanvasRenderingContext2D, x: number, y: number,
 
 type SurfaceContext = Pick<ReturnType<typeof districts>,
   'decor' | 'walls' | 'paving' | 'ground' | 'buildings' | 'stalls' | 'getG' |
-  'tileset' | 'tileSrcPx' | 'turf' | 'entries' | 'fronts' | 'districts'>;
+  'tileset' | 'tileSrcPx' | 'turf' | 'entries' | 'fronts' | 'districts'> & {
+  paintGroundArt?: (ctx: CanvasRenderingContext2D, tx: number, tz: number, tile: number) => void;
+};
 
 export type TerrainSurface = Pick<World, 'visitMotion' | 'clearTerrain' | 'disposeTerrain' | 'drawMotion' | 'drawStatic' | 'visibleTerrainChunks' | 'miniCanvas' | 'cachedChunks'>;
 
 export function terrainSurface(context: SurfaceContext, size = NS, regionId = 'terrain'): TerrainSurface {
   const { decor, walls, paving, ground, buildings, stalls, getG,
-    tileset, tileSrcPx, turf, entries, fronts, districts } = context;
+    tileset, tileSrcPx, turf, entries, fronts, districts, paintGroundArt } = context;
   if (!Number.isSafeInteger(size) || size < 1 || size % CHUNK_TILES || ground.length !== size * size)
     throw new RangeError('Invalid terrain surface grid');
 
@@ -253,6 +255,11 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
       // 邻块草叶可以越过接缝，按相同世界坐标在两块内裁切。
       for (let z = tz0 - 1; z <= tz1; z++) for (let x = tx0 - 1; x <= tx1; x++) surface.trim(c, x, z);
       surface.steps(c, wx, wy, CHUNK_PX);
+    }
+    // Regional flat ground painting comes after the paving atlas and before actors.
+    if (paintGroundArt) {
+      for (let tz = tz0; tz < tz1; tz++) for (let tx = tx0; tx < tx1; tx++)
+        paintGroundArt(c, tx, tz, ground[tz * size + tx]!);
     }
     // 未加载格子的故障像素 + 符文微光
     for (let tz = tz0; tz < tz1; tz++) {
