@@ -120,6 +120,25 @@ export function drawDungeon(ctx: CanvasRenderingContext2D, b: Building): void {
     ctx.fillStyle = c;
     ctx.fillRect(rx, ry, rw, rh);
   }
+  // 裂石岩丘：折面与横向断层只在原实体尺度内，入口、灯及其碰撞不变。
+  const ledges: [number, number, number, number, string][] = [
+    [x+20,y+2,w-40,6,'#555b73'], [x+26,y+9,32,8,'#4b526b'],
+    [x+58,y+12,w-72,9,'#424962'],
+    [x+10,y+23,18,28,'#454d64'], [x+8,y+48,18,28,'#383f53'],
+    [x+16,y+68,20,h-76,'#4a5066'], [x+w-26,y+21,16,32,'#4a5168'],
+    [x+w-30,y+52,22,24,'#343c50'], [x+w-27,y+76,20,h-80,'#4a5066'],
+    [x+28,y+20,w-56,6,'#373e55'],
+    [x+23,y+36,15,11,'#4a526a'],[x+w-40,y+36,16,12,'#3f465d'],
+  ];
+  for(const [rx,ry,rw,rh,color] of ledges){
+    ctx.fillStyle=color;ctx.fillRect(rx,ry,rw,rh);
+  }
+  // 错缝石面裂缝与层理。尺寸与旧岩丘样式同一范围。
+  for(const [rx,ry,rw] of [[x+12,y+51,15],[x+18,y+69,19],[x+26,y+18,28],
+    [x+w-28,y+52,17],[x+w-30,y+75,18],[x+54,y+12,16]]){
+    ctx.fillStyle='#292f43';ctx.fillRect(rx,ry,rw,2);
+    ctx.fillStyle='#60677c';ctx.fillRect(rx+2,ry-1,rw-5,1);
+  }
   // 岩面裂纹 / 高光
   ctx.fillStyle = '#5a6182';
   for (let i = 0; i < 14; i++) {
@@ -169,6 +188,11 @@ export function drawDungeon(ctx: CanvasRenderingContext2D, b: Building): void {
     ctx.fillRect(sx, sy, sw, 2);
     ctx.fillStyle = '#4c5270';
     ctx.fillRect(sx, sy + sh - 2, sw, 2);
+    if(sw>=12&&sh>=12){
+      ctx.fillStyle='#68718b';ctx.fillRect(sx+3,sy+4,sw-5,1);
+      ctx.fillRect(sx+sw-5,sy+5,1,Math.min(6,sh-8));
+      ctx.fillStyle='#8e97b3';ctx.fillRect(sx+2,sy+sh-6,4,1);
+    }
   }
   // 门洞（阶梯向下）
   ctx.fillStyle = '#07060f';
