@@ -1,3 +1,4 @@
+import { wolfWarning } from './wolfWarning';
 import { townWeather } from '../../data';
 import {
   createCastFrames,
@@ -212,6 +213,10 @@ export function createActorPainting(
     // Draw on both Canvas and GPU overlay after depth ordering: dense
     // foliage cannot hide the danger radius or the explicit action prompt.
     for (const m of monsters) {
+      if (m.kind === 'forest_wolf') {
+        wolfWarning(ctx,m,camX,camY);
+        continue;
+      }
       if (!m.elite || (m.role ?? 'normal') !== 'normal' || !(m.eliteWindup && m.eliteWindup > 0)) continue;
       const x = m.x - camX, y = m.y - camY;
       const progress = Math.max(0, Math.min(1, 1 - m.eliteWindup / ELITE_STRIKE.windup));

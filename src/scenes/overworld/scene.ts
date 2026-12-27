@@ -171,7 +171,7 @@ function monsterSprite(
   time: number,
   assets: WorldAtlasAssets,
 ): WorldSprite | null {
-  if (actor.type !== 'slime' && actor.type !== 'goblin') return null;
+  if (actor.type !== 'slime' && actor.type !== 'goblin' && actor.type !== 'forest_wolf') return null;
   const image = assets.sprites[actor.type];
   if (!image) return null;
   const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time);

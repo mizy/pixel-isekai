@@ -72,3 +72,5 @@ sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,
 旅者长枪的精英掉落使用冻结的 `SPEAR_ROLLS`。每档有唯一标识，`weaponFinds(raw, current)` 规范化收集记录，`resolveWeaponStats(id, levels, roll?)` 在强化基础上只应用一个匹配的词条。传入其他武器时忽略长枪词条。
 
 武器定义可附只读 `BrushStroke`。line 携带刺击延伸距离，circle 用于收尾环斩。名称、说明与颜色供技能、装备、命中反馈共用。强化和词条沿用基础武器定义，不向存档写入派生效果。
+
+MonsterKind 新增 forest_wolf，monsterBase 提供灰狼属性，WOLF_POUNCE 是扑击动画、预警与落地判定共用的冻结时间和尺寸表。

@@ -128,3 +128,5 @@ createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的
 失色河谷 P2：`createValleyWorld` 为活动区域返回只读 query、复用的 terrain surface 与相同瓦片碰撞的 moveWithCollision；区域选择、真实切换与 v8 保存位于 application/saves。地图为 96×96，独立入口/出口与北桥、南石道两条拓扑，禁止将局部坐标解释为第一页坐标。
 
 P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新地形、碰撞、导航与区块 ID (:restored)；application 的活动区域 owner 只替换该 visit 的 data，旧 :draft 视图不再使用。验证连续穿过整段 x44–51/z48–50，而不只是通过南路的总体可达性；南路始终独立通行。
+
+东部森林灰狼出生格 (278,156)、(288,181) 通过原有 monsterSpawns 输出，沿用出生点避障与清场规则。

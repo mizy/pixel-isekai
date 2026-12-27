@@ -45,7 +45,7 @@ export function createMonsterActivity(
     for (let index = 0; index < enemies.length; index++) {
       const m = enemies[index];
       const urgent = m.role === 'tide' || m.role === 'boss' || m.dead ||
-        m.hurtT > 0 || m.attackT > 0 || (m.stunT ?? 0) > 0;
+        m.castT > 0 || m.hurtT > 0 || m.attackT > 0 || (m.stunT ?? 0) > 0;
       // Throttle perception only. Patrol choices share a deterministic stream
       // with residents, so their decision ticks and collisions must stay exact.
       const perceive = schedule(m, p, elapsed, urgent, m.aggroR) !== null;
@@ -76,7 +76,8 @@ export function createMonsterActivity(
       const turn = batch ? batch.turn(index, actions, m, player, dt, samples, blocked)
         : monsterTurn(m, player, dt, samples, blocked);
       if (!turn || !actions.worldTurn(turn, session.world)) continue;
-      if (turn.hit) session.damagePlayer(m.dmg, m);
+      if (turn.hit && (m.kind !== 'forest_wolf' || Math.hypot(m.x-m.targetX,m.y-m.targetY)<0.1))
+        session.damagePlayer(m.dmg, m);
     }
     if (session.mode === 'play') batch?.submit(session.simTick, enemies, p, session.entities.monsterActions);
   }

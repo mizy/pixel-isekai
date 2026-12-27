@@ -98,8 +98,11 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function advanceTimers(monster: MonsterEntry, dt: number, scene: 'world' | 'dungeon') {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || (scene === 'dungeon' && monster.dead))
       return false;
-    pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
-    if (scene === 'world') pool.write(monster, 'castT', 0);
+    // Wolf turns sample both sides of the landing threshold before committing timers.
+    if (monster.kind !== 'forest_wolf' || scene !== 'world') {
+      pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
+      if (scene === 'world') pool.write(monster, 'castT', 0);
+    }
     for (const key of ['hurtT', 'flashT'] as const) {
       pool.write(monster, key, Math.max(0, pool.read(monster, key) - dt));
     }
@@ -188,6 +191,11 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         pool.write(monster, 'y', monster.homeY);
         pool.row(monster).moving = false;
         pool.write(monster, 'flashT', 0.25);
+        if (monster.kind === 'forest_wolf') {
+          pool.write(monster,'attackT',0);
+          pool.write(monster,'castT',0);
+          pool.write(monster,'idleT',0);
+        }
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
         if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;

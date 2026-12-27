@@ -142,3 +142,5 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 行囊通过 gear.preview(option) 和 swordDamage(def) 投影每个武器候选。点选只改变菜单焦点与 weaponChoice，确认事件才调用 cycleWeapon、transact 或成长命令。卸下与购买分开命中，避免连续点击购买后立即卸下。
 
 普通攻击命中时传入角色剩余屏障时间，使用 combat 返回的范围和画法驱动命中与弧光。示例见 tests/e2e/brush-combat.mjs，前后夹击场景分别使用键盘与手机横屏触控。
+
+主世界仅在灰狼落到锁定点且角色仍在圈内时走一次 damagePlayer。灰狼观察记录由画册维护，奖励沿用现有拾取、经验和墨命令。

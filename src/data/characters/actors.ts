@@ -71,7 +71,7 @@ export interface Npc extends AnimState {
   speed: number;
 }
 
-export type MonsterKind = 'slime' | 'goblin' | 'eraser' | 'goblin_king';
+export type MonsterKind = 'forest_wolf' | 'slime' | 'goblin' | 'eraser' | 'goblin_king';
 export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
 export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 

@@ -2,7 +2,7 @@ import { directLight, lighting, type MonsterSheets } from './monster-light';
 import type { AnimState, Monster } from '../../data';
 import { drawRegalia, drawMantle } from './goblin-king';
 import { drawRift } from './eraser';
-import { MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
+import { WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 
 /**
  * 蓝斗篷只换「中低明度的青蓝衣料」色域：保留青色镶边/高光与 dawn-skill 里的青色光效，
@@ -153,6 +153,7 @@ export interface SpriteDrawOpts {
   hurtDuration?: number;
   /** 9 帧/秒的行走动画速度 */
   walkRate?: number;
+  fixedFeet?: boolean;
   shadow?: boolean;
   /** 体型缩放（像素整数倍），默认 1 */
   hasOwnShadow?: boolean;
@@ -229,7 +230,7 @@ export function drawEntitySprite(
       : e.moving
         ? Math.abs(Math.sin(step)) * 1.8
         : Math.sin(opts.time * 3 + e.phase) * 0.45;
-  const dy = sy - SPRITE_FEET_Y - rise;
+  const dy = sy - SPRITE_FEET_Y - (opts.fixedFeet ? 0 : rise);
   if (e.flashT > 0) {
     const prev = ctx.filter;
     ctx.filter = 'brightness(2.6) saturate(0.4)';
@@ -272,16 +273,18 @@ export function drawMonsterSprite(
     drawGoblinKing(ctx, sprites, m, sx, sy, opts.time, night);
     return;
   }
+  if (m.kind === 'forest_wolf' && !sprites.forest_wolf) return;
   const frameOpts = {
+    fixedFeet: m.kind === 'forest_wolf',
     time: opts.time,
     camX: opts.camX,
     camY: opts.camY,
     attackDuration: 0.4,
-    castDuration: 0.4,
+    castDuration: m.kind === 'forest_wolf' ? WOLF_POUNCE.windup : 0.4,
     hurtDuration: 0.22,
     walkRate: m.kind === 'slime' ? 6 : 9,
   };
-  const img = sprites[m.kind];
+  const img = sprites[m.kind]!;
   const halo = night > 0.2 ? night : 0;
   const filter = m.flashT > 0 ? 'brightness(2.6) saturate(0.4)'
     : halo ? `brightness(${(1 + night * 0.3).toFixed(2)}) saturate(1.15)` : '';

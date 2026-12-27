@@ -19,7 +19,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
   Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup'>;
 
-export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
+export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
 
   // Collision can synchronously retire or replace this enrollment, even with the same object.
@@ -62,6 +62,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
+    const cast = 'castT' in state ? state.castT : undefined;
+    if (cast !== undefined && (typeof cast !== 'number' || !duration(cast))) return false;
     if ('eliteWindup' in state && !duration(state.eliteWindup)) return false;
     if (step && !walk(collision, step)) return false;
     write('attackCd', state.attackCd);
@@ -72,6 +74,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     }
     if ('dir' in state && (!step || !m.moving)) m.dir = state.dir;
     if ('attackT' in state && state.attackT !== undefined) write('attackT', state.attackT);
+    if (cast !== undefined) write('castT',cast);
     if (!step) m.moving = false;
     if ('eliteWindup' in state) m.eliteWindup = state.eliteWindup;
     return true;
@@ -137,14 +140,25 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     }
     if (stunT !== null) {
       write('stunT', stunT);
+      if (stunT > 0) interruptWolf();
       if (stunT > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     }
     return true;
   }
 
+  function interruptWolf() {
+    if (m.kind !== 'forest_wolf') return;
+    write('castT',0);
+    write('attackT',0);
+    write('idleT',0);
+    write('targetX',m.x);
+    write('targetY',m.y);
+  }
+
   function rewrite(stun: number, interrupt: boolean) {
     if (!live() || !duration(stun)) return false;
     write('stunT', Math.max(m.stunT ?? 0, stun));
+    if (stun > 0) interruptWolf();
     if (stun > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (interrupt) {
       m.bossTelegraph = 0;

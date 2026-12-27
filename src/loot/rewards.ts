@@ -24,6 +24,11 @@ export function rollMonsterDrops(subject: DropSubject, rng: () => number): Drop[
 
   if (kind === 'eraser' || kind === 'goblin_king') return drops;
 
+  if (kind === 'forest_wolf') {
+    add('herb', 1);
+    if (rng() < 0.2) add('coin', 3);
+    return drops;
+  }
   if (elite) {
     // 精英 / 头目：必掉 2–3 份素材 + 较高概率直接掉金币
     const material: DropKind = kind === 'slime' ? 'gel' : 'ear';

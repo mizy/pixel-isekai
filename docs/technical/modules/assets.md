@@ -57,3 +57,5 @@
 美术加载在同一离屏加工阶段生成独立 16×16 冰弹贴图 `icebolt`。场景按快照元素选择它或原火球，生命周期跟随资源包，不创建额外游戏画布或网络请求。依赖不变。
 
 公开资源 `icons` 从 `assets/ui/icons.png` 加载。离线脚本 `scripts/asset-icons.mjs` 按每格 16×16、8 列 3 行绘制，画布与触控层使用同一图片。发布校验拒绝尺寸不符、格号越界或操作图标冲突。
+
+Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和固定脚底 84/96，Canvas 不额外施加起伏。

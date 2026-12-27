@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {load} from './load.mjs';
+
+const { createCpuArena }=await load('memory');
+const { createMonsterRoster, monsterTurn, spawnMonster }=await load('characters');
+const { WOLF_POUNCE:P }=await load('data');
+const { sampleMonsterAtlas }=await load('animation');
+const { drawMonsterSprite }=await load('assets');
+const { rollMonsterDrops }=await load('loot');
+const rng={behavior:()=>0.5,effects:()=>0.5};
+const collision={moveWithCollision(p,x,y){p.x+=x;p.y+=y}};
+function fight(){
+  const roster=createMonsterRoster(createCpuArena(4096),1);
+  const wolf=roster.attach(spawnMonster(rng,'forest_wolf',100,100));
+  const player={x:150,y:100,invulnT:0};
+  const actions=roster.actions(wolf);
+  function tick(dt,blocked=()=>false){
+    roster.advanceTimers(wolf,dt,'world');
+    const turn=monsterTurn(wolf,player,dt,rng,blocked);
+    assert.equal(actions.worldTurn(turn,collision),true);
+    return turn.hit;
+  }
+  return {wolf,player,tick,actions,roster};
+}
+
+test('灰狼锁定脚下落点，扑击 7/8 帧无伤，9 帧只结算一次，扑空同样停顿',()=>{
+  for(const distance of [0,P.radius,P.radius+0.01]){
+    const {wolf,player,tick}=fight();
+    const col=()=>sampleMonsterAtlas(wolf.kind,wolf,0).column;
+    assert.equal(tick(0.01),false);
+    assert.equal(col(),10);
+    player.y+=distance;
+    assert.equal(tick(P.windup-0.05),false);
+    assert.equal(col(),13);
+    assert.equal(wolf.x,100);
+    assert.equal(tick(0.06),false);
+    assert.equal(col(),6);
+    for(const c of [7,8]){
+      assert.equal(tick(0.11),false);
+      assert.equal(col(),c);
+      assert.ok(wolf.x>100 && wolf.x<150);
+    }
+    assert.equal(tick(0.09),distance<=P.radius);
+    assert.equal(col(),9);
+    assert.deepEqual([wolf.x,wolf.y],[150,100]);
+    assert.equal(tick(0.04),false);
+    assert.equal(tick(0.06),false);
+    player.x+=85;
+    assert.equal(tick(P.recovery-0.01),false);
+    assert.equal(wolf.x,150);
+    tick(0.02);
+    assert.ok(wolf.x>150);
+  }
+});
+
+test('灰狼不穿墙，改写和重击中断，复活不沿用旧扑击',()=>{
+  const {wolf,tick,actions,roster}=fight();
+  const wall=x=>x>=120 && x<=124;
+  assert.equal(tick(0.01,wall),false);
+  assert.equal(wolf.castT,0);
+  tick(0.01);
+  assert.ok(wolf.castT>0);
+  actions.rewrite(1,false);
+  assert.equal(wolf.castT,0);
+  roster.consumeStun(wolf,1);
+  tick(0.01);
+  tick(P.windup+0.01);
+  assert.ok(wolf.attackT>0);
+  actions.finishHit(null,0.4,null);
+  assert.equal(wolf.attackT,0);
+  roster.consumeStun(wolf,0.4);
+  tick(0.01);
+  tick(P.windup+0.01);
+  assert.equal(tick(0.32,wall),false);
+  assert.equal(wolf.x,100);
+  tick(1.5);
+  assert.ok(wolf.castT>0);
+  roster.defeat(wolf,false);
+  assert.equal(roster.advanceLife(wolf,17,false,true).outcome,'respawned');
+  assert.equal(wolf.castT,0);
+  assert.equal(wolf.attackT,0);
+  assert.equal(actions.rewrite(1,false),false);
+});
+
+test('灰狼 Canvas 与 WebGPU 扑击列一致，帧脚底固定 84，掉落独立于哥布林',()=>{
+  const {wolf}=fight();
+  const image={naturalWidth:1152,naturalHeight:384};
+  for(const attackT of [0.36,0.26,0.16,0.06]){
+    const state={...wolf,attackT,dir:'left'};
+    const frame=sampleMonsterAtlas('forest_wolf',state,0);
+    const calls=[];
+    drawMonsterSprite({drawImage(...args){calls.push(args)},fillRect(){}},{forest_wolf:image},state,{time:0,camX:0,camY:0});
+    assert.deepEqual(calls,[[image,frame.column*72,192,72,96,88,72,24,32]]);
+  }
+  const herb={kind:'herb',amount:1};
+  assert.deepEqual(rollMonsterDrops(wolf,()=>0.2),[herb]);
+  assert.deepEqual(rollMonsterDrops(wolf,()=>0.19),[herb,{kind:'coin',amount:3}]);
+});

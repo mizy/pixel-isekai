@@ -86,3 +86,5 @@ FramePose 可传 `customClip: { id: 'beacon', seconds: 0.6 }`。调用者拥有�
 ## 会话接入与生命周期
 
 普通敌人用 `sampleMonsterAtlas(kind, state, time)` 选择方向和动作列。哥布林王与擦除团用 `sampleMonsterFrame` 生成有限帧描述。两条路径均从快照取样。14 位居民共用三视图骨架，具名手势优先取同名烘焙动作，其次实时求解，步态仍取距离相位。
+
+sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。离地来自原图，脚底基准保持不变。

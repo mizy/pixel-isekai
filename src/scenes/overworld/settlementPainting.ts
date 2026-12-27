@@ -1,3 +1,4 @@
+import { drawSpriteFrame } from '../../assets';
 import { PLACES, STABILITY_MAX, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { ST } from '../../data';
 import * as UI from '../../ui';
@@ -133,7 +134,7 @@ export function createSettlementPainting(
   function renderRespawnFx(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     for (const m of session.monsters) {
       if (!m.dead || m.respawnT === Infinity || m.respawnT > 1.15 || m.respawnT <= 0) continue;
-      if (m.kind !== 'slime' && m.kind !== 'goblin') continue;
+      if (m.kind !== 'slime' && m.kind !== 'goblin' && m.kind !== 'forest_wolf') continue;
       const sx = Math.round(m.homeX - camX);
       const sy = Math.round(m.homeY - camY);
       if (sx < -30 || sy < -50 || sx > session.viewW + 30 || sy > session.viewH + 50) continue;
@@ -142,7 +143,7 @@ export function createSettlementPainting(
       if (!fctx) return;
       fctx.clearRect(0, 0, 24, 32);
       fctx.imageSmoothingEnabled = false;
-      fctx.drawImage(session.assets.sprites[m.kind], 4 * 24, 0, 24, 32, 0, 0, 24, 32);
+      drawSpriteFrame(fctx, session.assets.sprites[m.kind], 4, 0, 0, 0, 24, 32);
       const dx = sx - 12;
       const dy = sy - 28;
       const seed = Math.abs(Math.floor(m.homeX + m.homeY)) % 23;

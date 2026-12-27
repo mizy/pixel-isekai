@@ -109,6 +109,7 @@ export function createPages() {
       : '桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
   }
   const creatures:Record<MonsterKind,string>={
+    forest_wolf:'森林灰狼 · 侧移出圈，落地反击',
     slime:'史莱姆 · 跃起后侧闪',goblin:'哥布林 · 绕过正面挥砍',
     eraser:'擦除团 · 在墨锚前拦截',goblin_king:'墨王 · 躲开蓄力范围',
   };

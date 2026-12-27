@@ -201,6 +201,9 @@ export function spawns(context: ReturnType<typeof settlement>) {
     { kind: 'slime', tx: 260, tz: 172 },
     { kind: 'slime', tx: 254, tz: 194 },
     { kind: 'slime', tx: 258, tz: 216 },
+    // 森林边缘，避开村落和地牢入口。
+    { kind: 'forest_wolf', tx: 278, tz: 156 },
+    { kind: 'forest_wolf', tx: 288, tz: 181 },
     // 哥布林：西北遗迹外围与东部森林（地牢周边）
     { kind: 'goblin', tx: 60, tz: 82 },
     { kind: 'goblin', tx: 74, tz: 84 },

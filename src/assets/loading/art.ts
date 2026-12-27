@@ -137,7 +137,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<'slime' | 'goblin', HTMLImageElement>;
+  sprites: Record<'slime' | 'goblin' | 'forest_wolf', HTMLImageElement>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -289,6 +289,7 @@ async function loadBundle(
     modernWindow,
     slime,
     goblin,
+    forest_wolf,
     people,
     hero,
     skill,
@@ -315,6 +316,7 @@ async function loadBundle(
     loadOptional(`${base}web/window.webp`),
     loadFirst([`${base}monsters/slime.png`, `${base}sprites/slime.png`]),
     loadFirst([`${base}monsters/goblin.png`, `${base}sprites/goblin.png`]),
+    loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
     loadOptional(base + 'web/dawn-skill.webp'),
@@ -333,7 +335,7 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
-  const sprites = { slime, goblin, [lighting]: monsterLight(images.signal) };
+  const sprites = { slime, goblin, forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
   for (const { cell, skin } of residents) skins[cell] = skin;
