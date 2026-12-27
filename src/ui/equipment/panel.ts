@@ -41,6 +41,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
       10,
       purchase.error ? '#ffad99' : cyan,
     );
+  else if (g.stroke) p.lines('改写屏障 · ' + g.stroke.name + '  ' + g.stroke.hint, 182, 2, 10, cyan);
   else p.lines(g.desc.replace('裂痕短剑 · ', '').replace('长枪 · ', ''), 182, 2, 10);
   if (same) {
     p.button(bag ? A.action : A.confirm, '已装备', false);

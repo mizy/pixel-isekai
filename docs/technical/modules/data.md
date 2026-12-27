@@ -70,3 +70,5 @@ sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,
 `VALLEY` 仅定义第二页稳定区域 ID `faded-valley`，尺寸沿用 PAGE_TILES=96，入口、返回门、目的地、断桥与南侧石道端点用局部格坐标。矩形和点记录逐层冻结；地形、碰撞、地图坐标换算归 world，当前不写入用户存档或开启传送门。
 
 旅者长枪的精英掉落使用冻结的 `SPEAR_ROLLS`。每档有唯一标识，`weaponFinds(raw, current)` 规范化收集记录，`resolveWeaponStats(id, levels, roll?)` 在强化基础上只应用一个匹配的词条。传入其他武器时忽略长枪词条。
+
+武器定义可附只读 `BrushStroke`。line 携带刺击延伸距离，circle 用于收尾环斩。名称、说明与颜色供技能、装备、命中反馈共用。强化和词条沿用基础武器定义，不向存档写入派生效果。

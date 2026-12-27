@@ -278,3 +278,51 @@ test('long thrust reaches the target but existing wall collision still blocks it
   attacks.applySwordHit();
   assert.deepEqual(hits.map(a => a[0]), [front]);
 });
+
+test('改写屏障按命中帧与当前武器改变范围，仍受墙体、去重和段数限制', async () => {
+  const { WEAPON_BY_ID, resolveWeaponStats, defaultWeaponLevels } = await load('data/index');
+  const spear = resolveWeaponStats('traveler_spear', defaultWeaponLevels(), 'wind3');
+  const blades = WEAPON_BY_ID.gale_dualblade;
+  const front = { x: 24, y: 8 }, far = { x: 70, y: 8 }, rear = { x: -32, y: 8 };
+  const side = { x: 38, y: 18 }, edge = { x: 76, y: 8 }, hits = [], arcs = [];
+  let weapon = spear;
+  const s = {
+    player: { ...origin, attackStage: 0, attackElapsed: 0.2, barrierT: 1 },
+    actions: combat.createBattleActions(),
+    activeCollision: () => ({isSolidAt: () => false}),
+    activeMonsters: () => [front, far, far, rear, side, edge, {...front, dead:true}],
+    monsterCenterY: m => m.y - 8, weaponDef: () => weapon,
+    aimVec: () => ({ x: 1, y: 0 }), rng: { combat: () => 1 }, swordDamage: () => 10,
+    spawnSlashArc: (...args) => arcs.push(args), burst: noop, addHitstop: noop, addShake: noop,
+    addFloater: noop, damageMonster: (m, dmg) => hits.push({m,dmg}),
+  };
+  const attack = createAttackResolution(s);
+  const strike = (stage, shield) => {
+    hits.length = 0;
+    s.player.barrierT = shield;
+    s.player.attackStage = stage;
+    attack.applySwordHit();
+    return hits.map(hit => hit.m);
+  };
+  assert.deepEqual(strike(0,0),[front]);
+  const plain = hits[0].dmg;
+  assert.deepEqual(strike(0,1),[front,far]);
+  assert.equal(hits[0].dmg,plain);
+  assert.equal(arcs.at(-1)[3],36*1.6+18);
+  assert.deepEqual(strike(1,1),[front,far,edge]);
+  assert.deepEqual(strike(2,1),[front,side]);
+  assert.deepEqual(strike(0,combat.barrierImpact(0).barrierT),[front]);
+  weapon = blades;
+  assert.ok(!strike(0,1).includes(rear));
+  assert.ok(!strike(1,1).includes(rear));
+  assert.deepEqual(strike(2,1),[front,rear,side]);
+  assert.equal(arcs.at(-1)[8],'ring');
+  assert.deepEqual(strike(2,0),[front,side]);
+  weapon = WEAPON_BY_ID.iron_sword;
+  assert.deepEqual(strike(2,1),strike(2,0));
+  s.activeCollision = () => ({isSolidAt:x=>x>40 || x < -20});
+  weapon = blades;
+  assert.deepEqual(strike(2,1),[front,side]);
+  weapon = spear;
+  assert.deepEqual(strike(0,1),[front]);
+});

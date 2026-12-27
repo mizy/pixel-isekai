@@ -140,14 +140,16 @@ export function createAttackResolution(
     const aim = session.aimVec();
     const fx = aim.x;
     const fy = aim.y;
-    const { damage, range, options } = swingImpact(
+    const { damage, range, options, stroke } = swingImpact(
       stageIdx,
       base,
       def,
       session.swordDamage(),
       session.rng.combat(),
+      p.barrierT,
     );
-    const strike = { x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot, ...(base.thrustWidth ? { thrustWidth: base.thrustWidth } : {}) };
+    const fullCircle = stroke?.kind === 'circle';
+    const strike = { fullCircle, x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot, ...(base.thrustWidth ? { thrustWidth: base.thrustWidth } : {}) };
     const targets = selectSwordTargets(strike, distinctTargets(session.activeMonsters()), (m) => ({
       x: m.x,
       centerY: session.monsterCenterY(m),
@@ -158,24 +160,25 @@ export function createAttackResolution(
     const solid = session.activeCollision().isSolidAt;
     for (const m of targets) {
       if (!clearStrike(p,m,solid)) continue;
-      if (session.damageMonster(m, damage, 'sword', { ...options, color: def.accent }) !== null) hits++;
+      if (session.damageMonster(m, damage, 'sword', { ...options, color: stroke?.color ?? def.accent }) !== null) hits++;
     }
     present(() => session.spawnSlashArc(
-      p.x + fx * 8,
-      p.y - 10 + fy * 6,
+      p.x + (stroke ? 0 : fx * 8),
+      p.y - 10 + (stroke ? 0 : fy * 6),
       Math.atan2(fy, fx),
-      (stageIdx === 2 ? 36 : 30) * base.reach * def.reach,
-      base.sweep,
-      def.color,
-      def.accent,
+      stroke ? range : (stageIdx === 2 ? 36 : 30) * base.reach * def.reach,
+      fullCircle ? Math.PI * 2 : base.sweep,
+      stroke?.color ?? def.color,
+      stroke ? '#ffffff' : def.accent,
       stageIdx === 2 ? 0.3 : 0.2,
-      'arc',
+      fullCircle ? 'ring' : 'arc',
       stageIdx === 1,
     ));
     const cx = p.x + fx * (range * 0.55);
     const cy = p.y - 10 + fy * (range * 0.5);
     if (hits > 0) {
       session.actions.hit(p.attackElapsed);
+      if (stroke) present(() => session.addFloater(p.x, p.y - 39, stroke.name, stroke.color));
       present(() => session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger));
       present(() => session.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09));
       present(() => session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7));

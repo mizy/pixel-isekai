@@ -13,6 +13,7 @@ export interface SwordAim {
   readonly dot: number;
   /** Narrow forward stab half-width; if absent, retain the old arc. */
   readonly thrustWidth?: number;
+  readonly fullCircle?: boolean;
 }
 
 export interface SwordCandidate {
@@ -43,7 +44,7 @@ export function inSwordArc(strike: SwordAim, target: SwordCandidate): boolean {
     const lateral = Math.abs(dx * strike.aimY - dy * strike.aimX);
     return along > 0 && along < reach && lateral < strike.thrustWidth + (boss ? 8 : 0);
   }
-  return dist < reach && (dot > strike.dot || dist < (boss ? 26 : 18));
+  return dist < reach && (strike.fullCircle || dot > strike.dot || dist < (boss ? 26 : 18));
 }
 
 /** Stable-order selection of every live target inside the swing arc. */

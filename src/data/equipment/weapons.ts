@@ -25,7 +25,14 @@ export function weaponStage(weapon: Pick<WeaponDef, 'family'> | null | undefined
   return stages[index] ?? stages[0]!;
 }
 
+export type BrushStroke = Readonly<{
+  name: string;
+  hint: string;
+  color: string;
+} & ({ kind: 'line'; extension: number } | { kind: 'circle' })>;
+
 export interface WeaponDef {
+  readonly stroke?: BrushStroke;
   readonly id: WeaponId;
   readonly family: WeaponFamily;
   readonly name: string;
@@ -96,6 +103,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     id: 'gale_dualblade',
     family: 'sword',
     name: '疾风双刃',
+    stroke: { kind: 'circle', name: '泼彩', hint: '第三击环斩四周', color: '#ff99dd' },
     icon: 4,
     price: 24,
     atkBonus: 3,
@@ -114,6 +122,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     id: 'traveler_spear',
     family: 'spear',
     name: '旅者长枪',
+    stroke: { kind: 'line', name: '勾线', hint: '前两刺延长 18 像素', extension: 18, color: '#83f6ff' },
     icon: 4,
     price: 18,
     atkBonus: 2,

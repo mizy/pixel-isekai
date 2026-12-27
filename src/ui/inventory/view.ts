@@ -25,6 +25,7 @@ export type GearCard = Readonly<{
   crit: number;
   damage: number;
   family?: string;
+  stroke?: Readonly<{ name: string; hint: string }>;
   option?: number;
   price?: number;
   owned: boolean;

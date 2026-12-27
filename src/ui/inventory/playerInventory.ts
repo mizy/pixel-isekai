@@ -74,6 +74,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const outfitId = facts.outfit;
   const outfitDef = OUTFIT_BY_ID[outfitId];
   const weapon = facts.weapon;
+  const stroke = facts.current?.stroke;
   const allItems = [
     {
       category: 1,
@@ -206,7 +207,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     activeRow(
       'rewrite',
       facts.rewriteUnlocked
-        ? `屏障 ${facts.rewriteBarrierDur.toFixed(1)}s 挡一次伤害 · 定身 ${facts.rewriteStunDur.toFixed(1)}s · 冷却 ${facts.skillCooldown('rewrite').toFixed(1)}s`
+        ? `屏障${facts.rewriteBarrierDur.toFixed(1)}s 挡一次 · 定身${facts.rewriteStunDur.toFixed(1)}s · 冷却${facts.skillCooldown('rewrite').toFixed(1)}s` +
+          (stroke ? ` · 屏障期间${stroke.name}，${stroke.hint}` : '')
         : '在西北遗迹拜访觉醒者·艾拉后解锁',
     ),
     activeRow(
