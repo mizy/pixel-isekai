@@ -100,3 +100,34 @@ test('狼牙定向首掉独立于普通六词条，复战不重复，攻击距�
   assert.equal(other.collectSpear(()=>0),undefined);
   assert.equal(other.collectSpear(()=>0,'wolfKing').name,fang.name);
 });
+
+test('rewrite changes eligible geometry only while the barrier survives to impact', () => {
+  for (const weapon of [spear, WEAPON_BY_ID.gale_dualblade, sword]) {
+    for (const stage of [0, 1, 2]) {
+      const base = weaponStage(weapon, stage);
+      for (const roll of [0, 1]) {
+        const impact = seconds => swingImpact(stage, base, weapon, 9, roll, seconds);
+        const off = impact(0);
+        const on = impact(1 / 60);
+        assert.deepEqual(impact(-1), off);
+        assert.equal(off.stroke, undefined);
+        assert.equal(on.damage, off.damage);
+        assert.deepEqual(on.options, off.options);
+        const line = weapon === spear && stage < 2;
+        const circle = weapon === WEAPON_BY_ID.gale_dualblade && stage === 2;
+        assert.equal(on.stroke?.kind, line ? 'line' : circle ? 'circle' : undefined);
+        assert.equal(on.range, off.range + (line ? 18 : 0));
+        const hit = (strike, x) => inSwordArc({
+          x: 0, y: 10, aimX: 1, aimY: 0, range: strike.range, dot: base.dot,
+          thrustWidth: base.thrustWidth, fullCircle: strike.stroke?.kind === 'circle',
+        }, { x, centerY: 0, dead: false });
+        if (line || circle) {
+          const target = line ? off.range + 9 : -27;
+          assert.equal(hit(off, target), false);
+          assert.equal(hit(on, target), true);
+          assert.equal(hit(on, on.range), false);
+        }
+      }
+    }
+  }
+});
