@@ -188,3 +188,74 @@ test('a valley choice is accepted only from v8, completed first-page, actual por
     {...valid,flags:{...valid.flags,epilogue:false}},
   ])assert.equal(normalizeSave(bad).quest.valleyChoice,undefined);
 });
+
+test('north bridge persists a local page mark before replacing actual terrain; failures preserve the visit and history',t=>{
+  const {g,writes,allowWrite,runtime}=setup(t);
+  const prior=g.collectSave(0);
+  const old=normalizeSave({...prior,version:7,pages:['valley_bridge','learn_lamp'],items:{...prior.items,ink:0}});
+  assert.equal(old.pages.includes('valley_bridge'),false);
+  g.applySave(old);g.mode='play';assert.ok(g.enterValley());
+  const visit=g.valley,oldGen=g.sceneGeneration(),p=visit.data.query.bridgeWest;
+  assert.equal(visit.data.query.bridgeRestored,false);
+  assert.ok(visit.data.query.circleBlocked(47*16+8,49*16+8,6));
+  assert.ok(visit.data.query.reachable(p.x,p.y,visit.data.query.destination.x,visit.data.query.destination.y));
+  g.motion.relocate(p);
+  g.pages.advance(.1,g.player);g.pages.hurt();
+  assert.equal(g.pages.canUndo(),true);
+  const before=g.collectSave(0),num=writes.length;
+  assert.match(g.valleyStoryPrompt(),/沿残线补绘北桥/);
+  allowWrite(false);runtime.advance(1/60,()=>g.repairValleyBridge());
+  assert.equal(g.valley,visit);assert.equal(g.pages.has('valley_bridge'),false);
+  assert.equal(g.pages.canUndo(),true);assert.equal(writes.length,num);
+  assert.deepEqual([g.player.x,g.player.y],[p.x,p.y]);
+  assert.equal(g.sceneGeneration(),oldGen);assert.equal(g.activeCollision().isSolidAt(47*16+8,49*16+8),true);
+  allowWrite(true);runtime.advance(1/60,()=>g.repairValleyBridge());
+  assert.ok(g.pages.has('valley_bridge'));assert.equal(g.valley.data.query.bridgeRestored,true);
+  assert.notEqual(g.valley.data,visit.data);assert.equal(g.valley.monsters,visit.monsters);
+  assert.equal(g.valley.returnPos,visit.returnPos);assert.equal(g.sceneGeneration(),oldGen);
+  assert.equal(g.pages.canUndo(),true);assert.equal(g.pages.has('learn_bridge'),false);
+  assert.equal(g.activeCollision().isSolidAt(47*16+8,49*16+8),false);
+  assert.deepEqual([g.player.x,g.player.y],[p.x,p.y]);assert.deepEqual(g.items,before.items);
+  assert.equal(writes.length,num+1);assert.equal(writes.at(-1).pages.filter(mark=>mark==='valley_bridge').length,1);
+  assert.equal(g.repairValleyBridge(),false);assert.equal(writes.length,num+1);
+  assert.equal(g.areas.canRestoreValleyBridge(visit,g.valley.data),false);
+  assert.equal(g.areas.restoreValleyBridge(visit,g.valley.data),false);
+  const collision=g.activeCollision();
+  const walker={x:p.x,y:p.y};
+  for(let i=0;i<100;i++)collision.moveWithCollision(walker,2,0,6);
+  assert.ok(walker.x>=g.valley.data.query.bridgeEast.x);
+  g.motion.relocate({x:47*16+8,y:49*16+8});
+  const onBridge=g.collectSave(0);
+  g.applySave(normalizeSave(onBridge));
+  assert.equal(g.valley.data.query.bridgeRestored,true);
+  assert.deepEqual([g.player.x,g.player.y],[onBridge.region.x,onBridge.region.y]);
+  const bad=normalizeSave({...onBridge,pages:onBridge.pages.filter(mark=>mark!=='valley_bridge')});
+  g.applySave(bad);
+  assert.equal(g.valley.data.query.bridgeRestored,false);
+  assert.equal(g.valley.data.query.circleBlocked(g.player.x,g.player.y,6),false);
+  assert.deepEqual([g.player.x,g.player.y],[g.valley.data.query.entry.x,g.valley.data.query.entry.y]);
+  g.applySave(normalizeSave({...onBridge,version:7}));
+  assert.equal(g.areas.id(),'world');
+  g.applySave(normalizeSave(onBridge));
+  g.motion.relocate(walker);
+  const crossed=g.collectSave(0);
+  g.applySave(normalizeSave(crossed));
+  assert.equal(g.valley.data.query.bridgeRestored,true);
+  assert.deepEqual([g.player.x,g.player.y],[crossed.region.x,crossed.region.y]);
+  g.motion.relocate(g.valley.data.query.exit);assert.ok(g.exitValley());
+  const home=writes.at(-1);assert.ok(home.pages.includes('valley_bridge'));
+  assert.equal(home.region,undefined);assert.ok(g.enterValley());
+  assert.equal(g.valley.data.query.bridgeRestored,true);
+  g.applySave(old);assert.equal(g.pages.has('valley_bridge'),false);
+});
+test('bridge mark cannot be manufactured through legacy or non-epilogue save migration',t=>{
+  const {g}=setup(t);
+  const base=g.collectSave(0), valid={...base,quest:{...base.quest,portalUsed:true},pages:['valley_bridge','learn_bridge']};
+  assert.ok(normalizeSave(valid).pages.includes('valley_bridge'));
+  for(const bad of [
+    {...valid,version:7},
+    {...valid,quest:{...valid.quest,portalUsed:false}},
+    {...valid,quest:{...valid.quest,stage:ST.CLEAR}},
+    {...valid,flags:{...valid.flags,epilogue:false}},
+  ])assert.deepEqual(normalizeSave(bad).pages,['learn_bridge']);
+});

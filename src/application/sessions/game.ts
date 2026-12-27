@@ -132,6 +132,8 @@ export function Game(
   session.commitValleyChoice=(choice)=>session.deferUntilStable(()=>commitValleyChoice(choice)) ? true : commitValleyChoice(choice);
   const restAtValleyLamp=()=>commands.restAtValleyLamp();
   session.restAtValleyLamp=()=>session.deferUntilStable(restAtValleyLamp) ? true : restAtValleyLamp();
+  const repairValleyBridge=()=>commands.repairValleyBridge();
+  session.repairValleyBridge=()=>session.deferUntilStable(repairValleyBridge) ? true : repairValleyBridge();
   const update = session.update;
   session.update = (dt) => {
     update(dt);

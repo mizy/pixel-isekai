@@ -6,11 +6,28 @@ type Point=Readonly<{x:number;y:number}>;
 function art(ctx:CanvasRenderingContext2D,x:number,y:number,color:string,w:number,h:number){
   ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h);
 }
-export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,time:number){
+export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,time:number,bridgeRestored:boolean){
   const local=(p:Readonly<{tx:number;tz:number}>)=>{const v=center(p);return {x:v.x-cam.x,y:v.y-cam.y}};
   const visible=(p:Point,r=75)=>p.x>-r&&p.y>-r&&p.x<view.x+r&&p.y<view.y+r;
   const clue=local(VALLEY.clue),ferry=local(VALLEY.destination),lamp=local(VALLEY.lamp),memory=local(VALLEY.memory);
   ctx.save();
+  const heads=[VALLEY.bridgeWest,VALLEY.bridgeEast] as const;
+  const distance=(point:(typeof heads)[number])=>{
+    const h=local(point);return Math.hypot(h.x-view.x/2,h.y-view.y/2);
+  };
+  const labelHead=distance(heads[0])<=distance(heads[1])?heads[0]:heads[1];
+  for(const [point,dir] of [[VALLEY.bridgeWest,1],[VALLEY.bridgeEast,-1]] as const){
+    const head=local(point);
+    if(!visible(head))continue;
+    if(!bridgeRestored){
+      // Broken wooden remnants and chalk only on the banks; there is no false
+      // walkway painted over the colliding water.
+      for(const k of [0,1,2])art(ctx,head.x+dir*(10+k*5)-2,head.y-2+(k%2)*5,'#c4b9a0',4,3);
+      if(point===labelHead)drawText(ctx,'残线 · 补绘北桥',head.x,head.y-32,9,'#e3e9dc','center',700);
+    }else{
+      if(point===labelHead)drawText(ctx,'北桥 · 已补绘',head.x,head.y-32,9,'#d7f1e0','center',700);
+    }
+  }
   if(visible(clue)){
     const {x,y}=clue;
     art(ctx,x-8,y-3,'#283446',16,9);

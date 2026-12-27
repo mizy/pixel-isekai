@@ -88,11 +88,11 @@ export function createPlayerPanels(
     return {
       ...base, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
       questTitle:'第二章 · 失色河谷',
-      questLines:choice==='lamp'?['落笔完成：灯火已复色。','可在东岸灯下休息。']:choice==='memory'?['落笔完成：渡口已复色。','蓝旗与渡船记得归途。']:['寻找东岸摆渡人（金点）。','沿南石道绕过北断桥。'],
+      questLines:choice==='lamp'?['落笔完成：灯火已复色。','可在东岸灯下休息。']:choice==='memory'?['落笔完成：渡口已复色。','蓝旗与渡船记得归途。']:['寻找东岸摆渡人（金点）。',query.bridgeRestored?'北桥已通 · 南石路仍可走。':'北断桥可补绘，或走南路。'],
       questProgress:choice?'第二章 · 已落笔':'还剩一笔颜色 · 可返回',
       sideGoal:'', sideHint:undefined, knownPoi:null, guide:null,
       minimap:surface.miniCanvas,worldSize:query.width,exploreGrid:0,exploredRows:[],
-      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:choice?'#a7e888':'#ffd45a',size:3}], discoveryLine:choice?'第一页暂停 · 青返程 · 绿渡口':'第一页暂停 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
+      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:choice?'#a7e888':'#ffd45a',size:3},{...query.bridgeWest,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2},{...query.bridgeEast,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2}], discoveryLine:choice?'第一页暂停 · 青返程 · 绿渡口':'第一页暂停 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
       territoryLine:'墨 '+session.items.ink,tideLine:'',tideAlert:false,tideDirection:'',tideRisk:'',
       strongholdLine:'',defending:false,prompt:currentPrompt(),
     };

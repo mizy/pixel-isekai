@@ -79,3 +79,5 @@ sessions 接收面板意图并调用成长和装备命令。确认才持久化�
 `sessions/activeArea` 是每局唯一 world/dungeon/faded-valley 选择；旧 inDungeon/dungeon 与 valley 均为只读派生。区域 owner 持有当前场景的数据引用，不直接写玩家坐标。sceneQueries、battleControls、camera、presentation 选用同一活动区域。valleyTravel 执行确认→准备目标和快照→通过 saveSlots 持久化成功→resetScene→提交移动/切换；退出同样事务化。进入/退出成功清除短期撤销及命中/延迟动作历史，失败和取消不重置。第二页使用局部 movement/skill/projectile 时钟，保持第一页 calendar/tide/occupation/fog/residents 不推进。普通返回标题保存 region 后释放活动区域，读取再重建。
 
 P3-A：`valleyStory` 通过区域局部交互点接受残稿、摆渡人和已选分支交互。弹窗只产生意图；选择和灯下休息在稳定 tick 时由 saveSlots 持久化完整候选快照，成功后提交 quest/vitals owner。失败保留确认框或原生命/魔力，不写其他领域。完成结果和选项从只读 quest 快照生成，无第二个故事会话和完成状态。
+
+P3-B 同区域地形 revision：valleyStory.repairValleyBridge 在稳定 tick 先准备真实修复 surface，验证玩家落点与整段横跨，再通过 saveSlots 写入包含永久 mark 的未来完整快照。Pages.restoreValleyBridge 和 ActiveArea.restoreValleyBridge(expectedVisit,data) 同步提交；expected identity、地图 ID/尺寸、旧 draft/新 restored 守卫，保持 returnPos、monsters、场景 generation 和短期历史。无额外布尔状态、没有新的跨区生命周期。

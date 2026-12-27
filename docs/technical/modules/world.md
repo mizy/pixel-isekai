@@ -106,3 +106,5 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 独立无 DOM 验收 [valley.test.mjs](../../../tests/integration/valley.test.mjs) 检查 96格边界、精确路线 123→93格（半径6连续采样），只封南/北通道和同时封两通道、实体与地面一致以及缓存隔离。[valley-terrain.mjs](../../../tests/e2e/valley-terrain.mjs) 在本地 Chromium 使用实际项目 atlas/paving 对同机位修桥前后、南石道、入口和台地出图，不是可玩入口。
 
 失色河谷 P2：`createValleyWorld` 为活动区域返回只读 query、复用的 terrain surface 与相同瓦片碰撞的 moveWithCollision；区域选择、真实切换与 v8 保存位于 application/saves。地图为 96×96，独立入口/出口与北桥、南石道两条拓扑，禁止将局部坐标解释为第一页坐标。
+
+P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新地形、碰撞、导航与区块 ID (:restored)；application 的活动区域 owner 只替换该 visit 的 data，旧 :draft 视图不再使用。验证连续穿过整段 x44–51/z48–50，而不只是通过南路的总体可达性；南路始终独立通行。

@@ -89,6 +89,7 @@ export function presentationFor(game: PlayState): Presentation {
     get areaId() { return game.areas.id(); },
     get areaBounds() { return game.areas.bounds(); },
     get valleyExit() { return game.valley?.data.query.exit ?? null; },
+    get valleyBridgeRestored(){return game.valley?.data.query.bridgeRestored??false;},
     get inDungeon() { return game.inDungeon; },
     get dungeon() { return game.dungeon; },
     get jump() { return game.jump; },

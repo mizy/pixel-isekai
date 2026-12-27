@@ -29,6 +29,27 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
     const g=window.__pixelIsekai.game;return [g.day,g.hours,g.tide.timeLeft];
   });
   check('first-page clock and night tide freeze in second-page exploration', JSON.stringify(still)===JSON.stringify(valley.clock),still);
+  // Fixture positions at the north bridge head, then ordinary E changes the
+  // actual map. Independent ordinary walk-through verifies the crossing.
+  await warps(42,49);
+  const bridgeBefore=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;
+    return {solid:g.activeCollision().isSolidAt(47*16+8,49*16+8),point:[g.player.x,g.player.y],
+      ink:g.items.ink,generation:g.sceneGeneration()};
+  });
+  check('unpainted north bridge actually blocks water crossing',bridgeBefore.solid,bridgeBefore);
+  await shot('valley-bridge-before');
+  await press('e',350);
+  const repaired=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;
+    return {solid:g.activeCollision().isSolidAt(47*16+8,49*16+8),point:[g.player.x,g.player.y],
+      ink:g.items.ink,generation:g.sceneGeneration(),saved:g.slots.readSlot(g.activeSlot)};
+  });
+  check('painting the bridge commits geometry and v8 mark without a new scene or ink cost',
+    !repaired.solid && repaired.saved.pages.includes('valley_bridge') && repaired.ink===bridgeBefore.ink &&
+    repaired.generation===bridgeBefore.generation && JSON.stringify(repaired.point)===JSON.stringify(bridgeBefore.point),
+    {solid:repaired.solid,ink:repaired.ink,point:repaired.point});
+  await shot('valley-bridge-after');
   // Production regression uses fixture positioning to isolate choice UI;
   // independent ordinary gameplay supplies the long southern-route evidence.
   await warps(78,33);
@@ -61,7 +82,7 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
     return {area:g.activeSceneId(),saved:g.slots.readSlot(g.activeSlot),point:{x:g.player.x,y:g.player.y}};
   });
   check('walking to return gate restores first-page coordinates and clears persisted region',
-    returned.area==='world' && !returned.saved.region && returned.saved.quest.valleyChoice==='lamp' &&
+    returned.area==='world' && !returned.saved.region && returned.saved.quest.valleyChoice==='lamp' && returned.saved.pages.includes('valley_bridge') &&
     returned.point.x===valley.saved.player.x && returned.point.y===valley.saved.player.y,
     {area:returned.area,point:returned.point,region:returned.saved.region});
   await shot('valley-return');

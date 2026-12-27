@@ -1,5 +1,5 @@
 import { createRelics } from './relics';
-import { type MonsterKind,secrets,moonlit,sketches, ST, type Interactable } from '../../data';
+import { type MonsterKind,secrets,moonlit,sketches, ST, VALLEY_BRIDGE_MARK, type Interactable } from '../../data';
 
 type Point = Readonly<{x:number;y:number}>;
 type Frame = Point & {hp:number; at:number};
@@ -162,7 +162,12 @@ export function createPages() {
     clear();
     return frame;
   }
+  function restoreValleyBridge(){
+    if(has(VALLEY_BRIDGE_MARK))return false;
+    marks.add(VALLEY_BRIDGE_MARK);
+    return true;
+  }
   const timers=()=>({ring:relics.ringTime(),undo:Math.max(0,cooldown-clock)});
-  return Object.freeze({timers,home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+  return Object.freeze({timers,restoreValleyBridge,home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
     clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
 }

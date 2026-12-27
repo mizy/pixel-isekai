@@ -86,6 +86,7 @@ type Frame = Readonly<{
   areaId: SceneSnapshotId;
   areaBounds: Readonly<{width:number;height:number}>;
   valleyExit: Readonly<{x:number;y:number}> | null;
+  valleyBridgeRestored: boolean;
   inDungeon: boolean;
   dungeon: Readonly<{data: DungeonData; boss: Monster | null; monsters: readonly Monster[]}> | null;
   jump: Readonly<{t: number; total: number}> | null;

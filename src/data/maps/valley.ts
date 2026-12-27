@@ -1,6 +1,7 @@
 import { PAGE_TILES } from './places';
 
 const tile = (tx: number, tz: number) => Object.freeze({ tx, tz });
+export const VALLEY_BRIDGE_MARK = 'valley_bridge';
 export type ValleyChoice = 'lamp' | 'memory';
 export const isValleyChoice = (value:unknown): value is ValleyChoice => value==='lamp'||value==='memory';
 const strip = (left: number, top: number, right: number, bottom: number) =>

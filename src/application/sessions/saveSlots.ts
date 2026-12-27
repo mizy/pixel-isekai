@@ -7,7 +7,7 @@ import {
   STRONGHOLDS,
   TILE,
   W,
-  WORLD, VALLEY,
+  WORLD, VALLEY, VALLEY_BRIDGE_MARK,
   type PoiSave,
   type StrongholdId,
 } from '../../data';
@@ -97,7 +97,7 @@ export function createSaveSlots(
     // An invalid or unavailable destination must not destroy the current running slot.
     const visit = data.region ? session.prepareValley(
       session.world.circleBlocked(home.x,home.y,6) ? session.world.playerSpawn : home,
-      data.pages?.includes('valley_bridge') === true,
+      data.pages?.includes(VALLEY_BRIDGE_MARK) === true,
     ) : null;
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
       throw new Error('怪物容量不足，保留原进度');

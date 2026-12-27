@@ -15,7 +15,7 @@ import {
   STRONGHOLDS,
   TIDE_DURATION,
   TILE,
-  VALLEY, ST, isValleyChoice,
+  VALLEY, VALLEY_BRIDGE_MARK, ST, isValleyChoice,
   type StrongholdId,
   type WeaponId,
 } from '../../data';
@@ -241,6 +241,10 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (raw.version < 7 && (d.discoveries.traveler_north?.opened ||
     (forest?.opened && (forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' ||
       (!d.flags.epilogue && !forest.travelerOutcome))))) d.pages = ['rescued'];
+  // This mark was introduced with actual v8 valley travel; do not let
+  // a legacy or unrelated first-page record invent a repaired second-page bridge.
+  if(!(raw.version>=8 && d.quest.stage===ST.EPILOGUE && d.flags.epilogue && d.quest.portalUsed))
+    d.pages=d.pages?.filter(mark=>mark!==VALLEY_BRIDGE_MARK);
   // A choice is a completed second-page event, not a fabricated legacy unlock.
   if(raw.version>=8 && d.quest.stage===ST.EPILOGUE && d.flags.epilogue && d.quest.portalUsed &&
     isValleyChoice(q.valleyChoice))d.quest.valleyChoice=q.valleyChoice;

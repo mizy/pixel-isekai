@@ -49,6 +49,7 @@ export function createScenePainting(
     | 'areaId'
     | 'areaBounds'
     | 'valleyExit'
+    | 'valleyBridgeRestored'
     | 'inDungeon'
     | 'renderDungeon'
     | 'worldTransform'
@@ -222,7 +223,7 @@ export function createScenePainting(
       UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
       ctx.restore();
     }
-    if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time);
+    if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
     session.renderDepthEntities(ctx, camX, camY, overlay);
     session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);
