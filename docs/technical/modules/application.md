@@ -104,6 +104,8 @@ sessions 接收面板意图并调用成长和装备命令。确认才持久化�
 
 ## 固定步和首次绘制
 
+`clocks/clock.ts` 的 `step = 1 / rate` 取自 data 公开的 `SIMULATION_HZ`。时钟仍独占累积、暂停和追帧状态。战斗预览按相同频率预测，不读取运行时钟或帧间隔。
+
 `createClock().advance(seconds, (dt, tick, last) => …)` 的 last 指本次最多五步中的末步。每步仍以 60 Hz 消费输入及到期任务。会话向战斗预测传入末步查询，避免同一同步循环中提交必然来不及回读的任务。浏览器在仍有预测在途时让出一次任务队列，使用原 rAF 时间戳，不等待设备。换局、换场、恢复或关闭后丢弃旧帧。预览查询 `forecastStatistics()` 只读本局统计，见战斗协议。
 
 新局与读档准备期间不接管显示。发布及当前实例切场时调用 `host.enterScene(worldSceneId(game.activeSceneId(), game.sceneGeneration(), runNumber))`，故允许同一任务内立即施法。读档失败不变更来源。重开从独立的 tick 0 开始，掉落浮动使用 dropPhase，不消耗战斗或掉落抽样。依赖方向不变。

@@ -1,3 +1,4 @@
+import { SIMULATION_HZ } from '../../data';
 import type { SkillPoint } from '../skills/strikes';
 
 type Opponent = SkillPoint & Readonly<{ speed: number; attackCd: number; dmg: number }>;
@@ -71,15 +72,47 @@ export function stepBoss(
   return { ...state, kind: 'act', needsRoll: timers.bossActT <= 0 } as const;
 }
 
-export function stepCharge(
-  boss: Boss, player: SkillPoint, width: number, height: number, dt: number,
-) {
+const CHARGE_DURATION = 0.42;
+const CHARGE_RADIUS = 23;
+type ChargeOrigin = Pick<Boss, 'x' | 'y' | 'bossChargeX' | 'bossChargeY'>;
+
+function chargePosition(boss: ChargeOrigin & Pick<Boss, 'bossChargeT'>, width: number, height: number, dt: number) {
   const bossChargeT = (boss.bossChargeT ?? 0) - dt;
   const x = Math.max(34, Math.min(width - 34, boss.x + (boss.bossChargeX ?? 0) * dt));
   const y = Math.max(34, Math.min(height - 34, boss.y + (boss.bossChargeY ?? 0) * dt));
+  return { x, y, bossChargeT } as const;
+}
+
+/** Full locked windup. Only post-move centers are tested, including the final whole tick. */
+export function bossChargePreview(boss: ChargeOrigin, width: number, height: number): Readonly<{
+  radius: number;
+  centers: readonly SkillPoint[];
+  /** Symmetric half-size about the boss in world pixels, before stroke padding. */
+  extent: number;
+}> {
+  const centers: SkillPoint[] = [];
+  let extent = 0;
+  const current = { x: boss.x, y: boss.y, bossChargeX: boss.bossChargeX,
+    bossChargeY: boss.bossChargeY, bossChargeT: CHARGE_DURATION };
+  while (current.bossChargeT > 0) {
+    const { x, y, bossChargeT } = chargePosition(current, width, height, 1 / SIMULATION_HZ);
+    centers.push({ x, y });
+    extent = Math.max(extent, Math.abs(x - boss.x), Math.abs(y - boss.y));
+    current.x = x;
+    current.y = y;
+    current.bossChargeT = bossChargeT;
+  }
+  return { radius: CHARGE_RADIUS, centers, extent: Math.ceil(extent + CHARGE_RADIUS) };
+}
+
+export function stepCharge(
+  boss: Boss, player: SkillPoint, width: number, height: number, dt: number,
+) {
+  const position = chargePosition(boss, width, height, dt);
+  const { x, y, bossChargeT } = position;
   return {
-    position: { x, y, bossChargeT },
-    damage: !boss.bossHitPlayer && Math.hypot(player.x - x, player.y - y) < 23 ? 14 : null,
+    position,
+    damage: !boss.bossHitPlayer && Math.hypot(player.x - x, player.y - y) < CHARGE_RADIUS ? 14 : null,
     recovery: bossChargeT <= 0 ? { bossMove: null, bossActT: (boss.bossPhase ?? 1) >= 3 ? 0.7 : 1 } : null,
   } as const;
 }
@@ -131,7 +164,7 @@ export function bossMoveEffect(
     return { kind: move, damage: hit ? (phase >= 3 ? 18 : 15) : null } as const;
   }
   if (move === 'volley') return { kind: move, count: phase >= 3 ? 12 : 8 } as const;
-  if (move === 'charge') return { kind: move, duration: 0.42 } as const;
+  if (move === 'charge') return { kind: move, duration: CHARGE_DURATION } as const;
   return null;
 }
 

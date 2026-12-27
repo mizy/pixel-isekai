@@ -342,3 +342,66 @@ test('重砸公开半径与结算一致，纵向旧椭圆外仍可命中，圆�
     assert.equal(hit(0.71*radius,0.71*radius), null);
   }
 });
+
+test('charge warning matches each production clock tick through recovery and never retargets', async () => {
+  const { createClock } = await load('application/index');
+  const { s, boss, calls } = encounter({ bossPhase: 3 });
+  const clock = createClock();
+  const tick = () => clock.advance(1 / 60, dt => {
+    assert.equal(dt, 1 / 60);
+    s.updateBoss(boss, dt, false);
+  });
+  tick();
+  assert.equal(boss.bossMove, 'charge');
+  assert.equal(boss.bossChargeX, 190);
+  const { width, height } = s.dungeon.data;
+  const preview = combat.bossChargePreview(boss, width, height);
+  assert.equal(preview.radius, 23);
+  assert.equal(preview.centers.length, 26);
+  assert.equal(preview.extent, 106);
+  assert.equal(boss.x, 100);
+  // First contact only at the 26th center, past the nominal 0.42s endpoint.
+  s.player.x = 205;
+  s.player.y = 102;
+  for (let i = 0; i < 30 && boss.bossTelegraph > 0; i++) tick();
+  assert.equal(boss.bossChargeT, 0.42);
+  assert.equal(boss.x, 100);
+  for (const [i, center] of preview.centers.entries()) {
+    tick();
+    assert.deepEqual(center, { x: boss.x, y: boss.y });
+    assert.equal(boss.bossChargeT > 0, i < 25);
+    if (i < 25) assert.deepEqual(calls, ['behavior']);
+  }
+  assert.deepEqual(calls, ['behavior', 14]);
+  assert.equal(boss.bossActT, 0.7);
+  assert.ok(Math.abs(boss.x - (100 + 26 * 190 / 60)) < 1e-10);
+});
+
+test('locked diagonal charge slides along either wall, retains repeated corner samples and fits its extent', () => {
+  for (const [x,y,vx,vy] of [[469,200,114,152],[41,50,-114,-152],[300,277,152,114],[455,260,152,114]]) {
+    const origin = Object.freeze({ x, y, bossChargeX: vx, bossChargeY: vy });
+    const { centers, radius, extent } = combat.bossChargePreview(origin, 512, 320);
+    let a=x,b=y;
+    for (const point of centers) {
+      a = Math.max(34, Math.min(478, a + vx * (1 / 60)));
+      b = Math.max(34, Math.min(286, b + vy * (1 / 60)));
+      assert.deepEqual(point, {x:a, y:b});
+      assert.ok(Math.max(Math.abs(a-x), Math.abs(b-y)) + radius <= extent);
+    }
+    assert.equal(centers.length, 26);
+    if (x===41) assert.deepEqual(centers.slice(-2), [{x:34,y:34},{x:34,y:34}]);
+    if (x===469) assert.ok(centers[5].x===478 && centers[5].y<centers[25].y);
+  }
+});
+
+test('charge checks the moved center only, excludes the perimeter and suppresses second damage', () => {
+  const b = { x:100, y:100, bossChargeT:0.42, bossChargeX:190, bossChargeY:0 };
+  const { centers:[first], radius } = combat.bossChargePreview(b, 512, 320);
+  const damage = (p, hit=false) =>
+    combat.stepCharge({ ...b, bossHitPlayer:hit }, p, 512, 320, 1/60).damage;
+  assert.equal(damage({x:78,y:100}), null);
+  assert.equal(damage({x:first.x,y:first.y+radius-0.001}), 14);
+  assert.equal(damage({x:first.x,y:first.y+radius}), null);
+  assert.equal(damage({x:first.x,y:first.y+radius+0.001}), null);
+  assert.equal(damage(first,true), null);
+});

@@ -1,4 +1,5 @@
 export * from './balance/display';
+export { SIMULATION_HZ } from './balance/simulation';
 export * from './buildings/anchors';
 export * from './characters/actors';
 export * from './equipment/outfits';
