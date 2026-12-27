@@ -6,6 +6,7 @@ import { NS, T, hash2, tileToWorld } from './tiles';
 import { decorateNorthRoad } from './north-road';
 import { decorateLakeShore } from './lake-shore';
 import { placeLakeVillage } from './lake-village';
+import { extendLakeVillage } from './lake-village-extension';
 import { paintForestTrail } from './forest-trail';
 
 export function settlement(context: ReturnType<typeof landscape>, hasStreets: boolean) {
@@ -207,6 +208,7 @@ export function settlement(context: ReturnType<typeof landscape>, hasStreets: bo
     }
   }
 
+  extendLakeVillage({ getG,setG,solid,buildings,markSolid,addLamp });
   paintForestTrail({ solid, getG, setG });
 
   // ---------- 10. 魔法灯（夜晚发光） ----------

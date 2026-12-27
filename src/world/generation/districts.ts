@@ -6,7 +6,7 @@ import { drawStall } from './monuments';
 import { drawProp } from './props';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
-import { addLakeShoreScenery } from './lake-shore-art';
+import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
 import { addForestTrailScenery } from './forest-trail-art';
 
 export function districts(context: ReturnType<typeof townScenery>) {
@@ -224,6 +224,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
     });
   }
   addLakeShoreScenery(jobs);
+  addLakeVillageWorkScenery(jobs,context.buildings);
   addForestTrailScenery(jobs);
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
