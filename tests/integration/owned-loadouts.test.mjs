@@ -397,3 +397,43 @@ test('legacy spear migration preserves selection and rejects spoofed or repeated
   assert.equal(bad.selected, undefined);
   assert.equal(weaponFinds(migrated.equipment.finds, 'iron_sword').selectedSerial, undefined);
 });
+
+test('discard preview is isolated and protects the equipped spear, fang and stale slots', () => {
+  const gear=createEquipment();
+  gear.grantWeapon();
+  gear.collectSpear(()=>0,'elite');
+  gear.cycleWeapon(0);
+  gear.collectSpear(()=>0,'elite');
+  gear.collectSpear(()=>0,'wolfKing');
+  const full=gear.read();
+  for (const serial of [1,7,0,3,NaN]) assert.equal(gear.requestRemoval(serial),false);
+  assert.ok(gear.requestRemoval(2));
+  assert.equal(gear.read(),full);
+  assert.equal(gear.confirmRemoval(1),false);
+  assert.equal(gear.confirmRemoval(2),false);
+  assert.ok(gear.requestRemoval(2));
+  gear.restore(full);
+  assert.equal(gear.confirmRemoval(2),false);
+  assert.ok(gear.requestRemoval(2));
+  gear.cycleWeapon(1);
+  assert.equal(gear.confirmRemoval(2),false);
+  assert.equal(gear.read().equipment.finds.selectedSerial,2);
+  assert.ok(gear.requestRemoval(1));
+  assert.ok(gear.confirmRemoval(1));
+  assert.equal(gear.confirmRemoval(1),false);
+  assert.deepEqual(gear.read().equipment.finds.instances.map(i=>i.serial),[7,2]);
+  assert.equal(full.equipment.finds.instances.length,3);
+});
+
+test('discarding the last ordinary find preserves the base weapon and cannot remove a replacement', () => {
+  const gear=createEquipment();
+  gear.grantWeapon();
+  gear.collectSpear(()=>0,'elite');
+  assert.ok(gear.requestRemoval(1));
+  assert.ok(gear.confirmRemoval(1));
+  assert.equal(gear.read().equipment.finds,undefined);
+  assert.ok(gear.read().ownedWeapons.includes('traveler_spear'));
+  gear.collectSpear(()=>0.99,'elite');
+  assert.equal(gear.confirmRemoval(1),false);
+  assert.equal(gear.read().equipment.finds.rolls[0],'wind3');
+});

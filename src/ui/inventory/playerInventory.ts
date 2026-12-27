@@ -21,6 +21,7 @@ export type InventoryFacts = EquipmentFacts &
     cursor?: number;
     filter?: number;
     pending?: string;
+    removal?: number;
     power?: number;
     guard?: number;
     setBonus?: number;
@@ -256,6 +257,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   return {
     tab: facts.panelTab,
     pending: facts.pending,
+    removal: facts.removal,
     power: facts.power,
     guard: facts.guard,
     setBonus: facts.setBonus,

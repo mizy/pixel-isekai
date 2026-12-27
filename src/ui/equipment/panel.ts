@@ -13,6 +13,13 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
       '  ·  ' +
       (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
   );
+  if (!bag && !same && g.serial && v.removal === g.serial) {
+    p.label('丢弃后无法找回', 263, 111, 13, '#ffad99');
+    p.label('不影响当前装备与强化等级', 263, 133, 11, dim);
+    p.button(A.discard, '确认丢弃 #' + g.serial);
+    p.button(A.action, '取消');
+    return;
+  }
   p.label(same ? '当前属性' : '对比  ' + (old?.name ?? '空手') + (old?.serial ? ' #' + old.serial : ''), 263, 108, 11, cyan);
   const row = (i: number, title: string, before: number, after: number, unit = '') => {
     const y = 128 + i * 18;
@@ -50,6 +57,10 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     p.button(bag ? A.action : A.confirm, '已装备', false);
     if (!bag) p.button(A.cancel, '卸下');
   } else if (v.sheathed) p.button(A.action, '先重新装备当前武器');
+  else if (!bag && g.serial && g.serial <= SPEAR_CAPACITY) {
+    p.button(A.cancel, '丢弃');
+    p.button(A.confirm, '装备此武器');
+  }
   else if (!g.owned && !purchase) p.button(A.action, '前往铁匠铺', false);
   else p.button(A.action, g.owned ? '装备此武器' : '购买并装备  ·  ' + g.price + ' 金币', !purchase?.error);
 }

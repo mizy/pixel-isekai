@@ -15,7 +15,7 @@ import { NEXT_CANVAS_LINE } from '../../data';
 import { SKILL_KEYS, SkillKey, weaponChangeBlocked } from './rules';
 
 export const inventoryMenuPort = sessionPort(
-  ['buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
+  ['deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
     'input', 'addToast', 'pressed', 'saveNow', 'items', 'assignSkillSlot', 'tryUpgradeSkill',
     'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
@@ -37,12 +37,49 @@ export function createInventoryMenu(
       panel: click || (session.panelTab === 0 && ['a','d','w','s','enter','space'].some(k=>session.pressed(k)))
         ? session.buildInventory() : undefined,
     }, { click, pressed: (key) => session.pressed(key) });
+    if (!click && intents.length && session.gear.pendingRemoval() !== undefined &&
+        intents.some(i => i.kind === 'weapon')) {
+      session.gear.cancelRemoval();
+      return;
+    }
     for (const intent of intents) {
+      if (intent.kind !== 'removeConfirm') session.gear.cancelRemoval();
       if (intent.kind !== 'upgrade' && intent.kind !== 'attribute') {
         session.progression.cancel();
         session.panelMsg = null;
       }
       switch (intent.kind) {
+        case 'removePreview':
+        case 'removeConfirm': {
+          if (weaponChangeBlocked(session) || session.gear.optionSerial(session.weaponChoice) !== intent.serial) {
+            session.gear.cancelRemoval();
+            session.setPanelMsg('请重新选择武器');
+            break;
+          }
+          if (intent.kind === 'removePreview') {
+            session.gear.requestRemoval(intent.serial);
+            break;
+          }
+          const discard = () => {
+            if (session.mode !== 'panel' || session.panelTab !== 2 ||
+                session.gear.optionSerial(session.weaponChoice) !== intent.serial) {
+              session.gear.cancelRemoval();
+              return;
+            }
+            const before = session.gear.read();
+            if (!session.gear.confirmRemoval(intent.serial)) return;
+            if (!session.saveNow()) {
+              session.gear.restore(before);
+              session.setPanelMsg('保存失败，已保留长枪');
+              return;
+            }
+            session.weaponChoice = 0;
+            session.focus.select('skill', 5);
+            session.setPanelMsg('已腾出 1 个长枪位');
+          };
+          if (!session.deferUntilStable(discard)) discard();
+          break;
+        }
         case 'close':
           session.mode = 'play';
           session.audio.play('menu');

@@ -51,6 +51,7 @@ export interface InventoryView {
   choice?: number;
   sheathed?: boolean;
   pending?: string;
+  removal?: number;
   power?: number;
   guard?: number;
   setBonus?: number;
@@ -113,6 +114,7 @@ export const INV_UI = Object.freeze({
   page: (i: number): Rect => [150 + i * 47, 224, 44, 39],
   skill: (i: number): Rect => [12 + (i % 3) * 77, 50 + Math.floor(i / 3) * 70, 74, 67],
   slot: (i: number): Rect => [255 + i * 70, 164, 67, 41],
+  discard: [255, 156, 207, 44],
   action: [255, 214, 207, 42],
   confirm: [328, 214, 134, 42],
   cancel: [255, 214, 69, 42],

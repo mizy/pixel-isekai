@@ -159,6 +159,7 @@ export function createPlayerPanels(
       current:weapon ? {...weapon, serial: session.equipment.finds?.selectedSerial, owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),
+      removal: session.gear.pendingRemoval(),
       power: session.skills.power ?? 0,
       guard: session.skills.guard ?? 0,
       setBonus: session.pages?.relics.setBonus() ?? 0,

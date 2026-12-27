@@ -20,12 +20,30 @@ try {
     page.on('response', r=>{if(r.status()>=400)errors.push(r.url())});
     await page.goto(server.resolvedUrls.local[0]);
     await page.waitForSelector('body[data-ready="1"]');
-    await page.evaluate(()=>{
+    // Use a complete legacy-format file through the browser's real file picker.
+    const old = await page.evaluate(()=>{
       const g = window.__pixelIsekai.game;
       g.debugNewGame(2,true);
       g.debugGiveWeapon('apprentice_sword');
-      g.gear.restore({...g.gear.read(),ownedWeapons:['apprentice_sword','traveler_spear'],
-        equipment:{...g.equipment,weapon:'traveler_spear',finds:{rolls:['edge1'],selected:'edge1'}}});
+      const data=g.collectSave(2);
+      data.ownedWeapons=['apprentice_sword','traveler_spear'];
+      data.equipment={...data.equipment,weapon:'traveler_spear',finds:{rolls:['edge1'],selected:'edge1'}};
+      data.levels.traveler_spear=1;
+      g.debugOpenSlots('manage');
+      g.fadeIn=0;
+      return data;
+    });
+    const card=await page.locator('canvas').first().boundingBox();
+    await page.waitForTimeout(300);
+    await page.screenshot({path:out+'/slots.png'});
+    const [picker]=await Promise.all([page.waitForEvent('filechooser',{timeout:5000}),tapPanel(page,card,235,205,mouse)]);
+    await picker.setFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(old))});
+    await page.waitForFunction(()=>window.__pixelIsekai.game.slotMsg.startsWith('导入成功'),null,{timeout:4000});
+    await tapPanel(page,card,346,73,mouse);
+    await page.waitForFunction(()=>window.__pixelIsekai.game.activeSlot===0,null,{timeout:4000});
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      if (g.levels.traveler_spear!==1 || g.equipment.finds.selectedSerial!==1) throw Error('migration');
       g.gear.collectSpear(()=>0,'elite');
       g.fadeIn=0;
       g.debugPanel(2);
@@ -48,9 +66,63 @@ try {
     assert.deepEqual(await page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
       g.gear.reset();
-      if(!g.debugLoadSlot(2)) throw Error('load slot');
+      if(!g.debugLoadSlot(0)) throw Error('load slot');
       return [g.equipment.finds.selectedSerial,g.equipment.finds.instances.length];
     }),[2,2]);
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      for(let i=0;i<4;i++)g.gear.collectSpear(()=>0,'elite');
+      g.gear.collectSpear(()=>0,'wolfKing');
+      g.fadeIn=0;
+      g.debugPanel(2);
+      g.skillSel=0;
+      if(!g.gear.spearFull())throw Error('expected full');
+    });
+    const tap=async(x,y)=>{
+      await tapPanel(page,box,x,y,mouse);
+      await page.waitForTimeout(170);
+    };
+    const state=()=>page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return [g.gear.pendingRemoval()??0,g.equipment.finds.instances.length,g.equipment.finds.selectedSerial];
+    });
+    await tap(80,159);
+    await tap(286,235);
+    assert.deepEqual(await state(),[6,7,2]);
+    await page.screenshot({path:out+'/'+width+'-confirm.png'});
+    await tap(286,235); // Same-point double tap must cancel.
+    assert.deepEqual(await state(),[0,7,2]);
+    await tap(286,235);
+    await tap(35,25);
+    assert.deepEqual(await state(),[0,7,2]);
+    await tap(166,25);
+    await tap(80,159);
+    await tap(286,235);
+    assert.deepEqual(await state(),[6,7,2]);
+    // Simulate quota exhaustion in this isolated browser context.
+    await page.evaluate(()=>{
+      window.writeSlotNormally = Storage.prototype.setItem;
+      Storage.prototype.setItem = ()=>{ throw new DOMException('test quota','QuotaExceededError'); };
+    });
+    await tap(372,176);
+    assert.deepEqual(await state(),[0,7,2]);
+    assert.equal(await page.evaluate(()=>{
+      Storage.prototype.setItem = window.writeSlotNormally;
+      return window.__pixelIsekai.game.panelMsg;
+    }),'保存失败，已保留长枪');
+    await tap(286,235);
+    await tap(372,176);
+    assert.deepEqual(await state(),[0,6,2]);
+    assert.deepEqual(await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.gear.reset();
+      if(!g.debugLoadSlot(0))throw Error('reload');
+      const before=g.equipment.finds;
+      g.gear.collectSpear(()=>0.999,'elite');
+      return [before.instances.length,before.selectedSerial,before.rolls.includes('fang'),
+        g.gear.spearFull(),g.gear.optionSerial(0),g.equipment.finds.rolls[0]];
+    }),[6,2,true,true,6,'wind3']);
+    console.log(width,'full slot: cancel, tab, confirm, reload and refill');
     console.log(width,'old save, equal rolls 1→2→1→2, slot restored #2');
     await page.close();
   }

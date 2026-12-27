@@ -120,6 +120,29 @@ export function createEquipment() {
     return true;
   }
 
+  // Preview belongs to this gear snapshot. A load, pickup or swap invalidates it.
+  let removal: { before: EquipmentSnapshot; serial: number } | undefined;
+  function pendingRemoval() {
+    return removal?.before === state ? removal.serial : undefined;
+  }
+  function requestRemoval(serial: number) {
+    removal = undefined;
+    const { finds, sheathed } = state.equipment;
+    if (sheathed || !finds || finds.selectedSerial === serial ||
+        !finds.instances?.some(i => i.serial === serial && i.roll !== 'fang')) return false;
+    removal = { before: state, serial };
+    return true;
+  }
+  function confirmRemoval(serial: number) {
+    const target = pendingRemoval();
+    removal = undefined;
+    const { finds } = state.equipment;
+    if (!finds?.instances || target === undefined || target !== serial) return false;
+    const instances = finds.instances.filter(i => i.serial !== serial);
+    state = snapshot({ ...state, equipment: { ...state.equipment, finds: { ...finds, instances } } });
+    return true;
+  }
+
   function freeSpearSlot() {
     const items = state.equipment.finds?.instances ?? [];
     for (let i = 1; i <= SPEAR_CAPACITY; i++) if (!items.some(item => item.serial === i)) return i;
@@ -219,6 +242,8 @@ export function createEquipment() {
     restore(value: EquipmentSnapshot) { state = snapshot(value); },
     grantWeapon,
     collectSpear,
+    requestRemoval, pendingRemoval, confirmRemoval,
+    cancelRemoval() { removal = undefined; },
     spearFull: () => !freeSpearSlot(),
     optionSerial: (option: number) => choice(option).serial,
     optionCount: () => options().length,
