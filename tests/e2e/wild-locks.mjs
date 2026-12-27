@@ -19,6 +19,14 @@ try {
     page.on('requestfailed',r=>errors.push(r.url()));
     await page.addInitScript(()=>{
       const proto=CanvasRenderingContext2D.prototype;
+      const rect=proto.fillRect;
+      proto.fillRect=function(x,y,w,h){
+        const m=window.field;
+        if(m?.kind==='thorn_vine' && this.fillStyle==='#ffe9ad' && x===-1 && w===2 && h===2){
+          window.thorns.push([m.targetX,m.targetY,m.attackT]);
+        }
+        return rect.call(this,x,y,w,h);
+      };
       const fill=proto.fillText;
       proto.fillText=function(text,...args){
         if(text==='反击' && window.field)window.counterDrawn=true;
@@ -42,6 +50,7 @@ try {
             throw Error('Wrong atlas: '+id);
           const distance=id==='lantern_wisp'?48:20;
           g.debugWarp((m.x+distance-8)/16,(m.y-8)/16);
+          window.thorns=[];
           window.orb=false;
           window.counterDrawn=false;
           window.firstSwing=null;
@@ -88,6 +97,11 @@ try {
         });
         console.log('rest',result);
         assert.equal(result.snapshot,id);
+        if(id==='thorn_vine'){
+          const thorns=await page.evaluate(()=>window.thorns);
+          assert.ok(thorns.length>0);
+          assert.ok(thorns.every(([x,y,t])=>x===start.anchor[0]+20 && y===start.anchor[1] && t>0 && t<=0.1));
+        }
         assert.equal(await page.evaluate(()=>window.orb),id==='lantern_wisp');
         assert.deepEqual(result.anchor,start.anchor);
         assert.equal(result.hp,start.hero-(avoid?0:dmg));
@@ -110,8 +124,54 @@ try {
 
       }
     }
+    await flankBeetle(page,touch,width);
     await page.close();
   }
   console.log('errors',errors);
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); await server.close(); }
+
+// Isolate direction from weapon RNG with two equal hits during a single windup.
+async function flankBeetle(page,touch,width){
+  const cdp=touch?await page.context().newCDPSession(page):null;
+  const b=touch?await page.locator('#joystick').boundingBox():null;
+  await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;
+    g.debugNewGame(2,true);g.debugPlay();g.debugGiveWeapon('apprentice_sword');g.fadeIn=0;
+    const m=window.field=g.monsters.find(e=>e.kind==='shell_beetle');
+    g.debugWarp(m.x/16,(m.y-8)/16);
+    window.flank=[];
+    function probe(){
+      const dx=g.player.x-m.x;
+      if(m.castT>0 && (!window.flank.length || (window.flank.length===1 && dx < -2))){
+        const before=m.hp;
+        g.damageMonster(m,9,'sword',{kb:0,stun:0});
+        window.flank.push({dx,dy:g.player.y-m.y,cast:m.castT,damage:before-m.hp});
+      }
+      if(window.flank.length<2 && !m.attackT)requestAnimationFrame(probe);
+    }
+    requestAnimationFrame(probe);
+  });
+  await page.waitForFunction(()=>window.flank.length>0,null,{timeout:3000});
+  if(touch){
+    const x=b.x+b.width/2,y=b.y+b.height/2;
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-b.width/2,y:y+b.height/4}]});
+  }else{
+    await page.keyboard.down('Shift');
+    await page.keyboard.down('a');
+    await page.keyboard.down('s');
+  }
+  try{
+    await page.waitForFunction(()=>window.flank.length===2||window.field.attackT>0,null,{timeout:3000});
+  }finally{
+    if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    else {await page.keyboard.up('a');await page.keyboard.up('s');await page.keyboard.up('Shift');}
+  }
+  const hits=await page.evaluate(()=>window.flank);
+  console.log('flank',width,hits);
+  assert.deepEqual(hits.map(h=>h.damage),[5,9]);
+  assert.ok(hits[0].dx>0 && hits[1].dx<0 && hits[1].cast>0);
+  await page.waitForFunction(()=>window.field.attackCd>0,null,{timeout:3000});
+  assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.player.hp),60);
+}

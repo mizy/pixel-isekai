@@ -5,9 +5,44 @@ const prompt = Object.freeze({
   lantern_wisp:'光弹 · 侧移',
   thorn_vine:'破土 · 移开',reed_serpent:'直咬 · 侧闪',shell_beetle:'合甲 · 绕背',
   cave_bat:'俯冲 · 移开',bristle_boar:'冲锋 · 侧闪',marsh_crab:'夹击 · 绕背',spore_mushroom:'孢子 · 出圈'});
+// The final atlas column lasts six simulation ticks. Keep every thorn and
+// displaced clod inside the same locked disk used to resolve damage.
+function thornImpact(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,camX:number,camY:number){
+  const {x,y,radius}=wildZone('thorn_vine',m);
+  const lift=Math.round(3+8*Math.sin(Math.PI*m.attackT/0.12));
+  ctx.save();
+  ctx.translate(Math.round(x-camX),Math.round(y-camY));
+  ctx.beginPath();
+  ctx.arc(0,0,radius-1,0,2*Math.PI);
+  ctx.clip();
+  ctx.fillStyle='#452524';
+  ctx.fillRect(-10,1,20,3);
+  ctx.fillRect(-5,4,12,2);
+  for(const i of [-1,0,1]){
+    const base=i*6, tip=base+i*3, top=2-lift+Math.abs(i)*3;
+    ctx.beginPath();
+    ctx.moveTo(base-3,3);
+    ctx.lineTo(tip,top);
+    ctx.lineTo(base+3,3);
+    ctx.closePath();
+    ctx.fillStyle='#d86628';
+    ctx.fill();
+    ctx.lineWidth=1;
+    ctx.strokeStyle='#ffdb80';
+    ctx.stroke();
+    ctx.fillStyle='#ffe9ad';
+    ctx.fillRect(tip-1,top-1,2,2);
+  }
+  ctx.fillStyle='#efac63';
+  ctx.fillRect(-6,-lift+1,2,2);
+  ctx.fillRect(5,-lift+3,2,2);
+  ctx.restore();
+}
+
 export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonly<Monster>,camX:number,camY:number){
   if(m.dead)return;
   if(!m.castT && m.attackT<=0.1){
+    if(kind==='thorn_vine' && m.attackT>0)thornImpact(ctx,m,camX,camY);
     // Leave the last 0.6s for input and the swing. Respawn protection also starts at 0.6s.
     if(!m.attackT && m.attackCd>0.6){
       const crash=kind==='bristle_boar' && m.attackCd>WILD.bristle_boar.rest;
@@ -49,6 +84,7 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
   ctx.stroke();
   ctx.restore();
   const lane=zone.shape==='lane';
-  drawText(ctx,prompt[kind],lane?(x+m.targetX-camX)/2:x,
+  const cue=kind==='shell_beetle' && !m.castT?'开甲 · 避砸':prompt[kind];
+  drawText(ctx,cue,lane?(x+m.targetX-camX)/2:x,
     (lane?Math.max(y,m.targetY-camY):y)+r+3,9,'#fff3ce','center',700);
 }
