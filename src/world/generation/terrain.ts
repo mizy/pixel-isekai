@@ -10,6 +10,7 @@ import { createPaving } from '../terrain/paving';
 import type { districts } from './districts';
 import { createRuinsGroundPainter } from './ruins-ground-art';
 import { createForestCampGroundPainter } from './forest-camp-ground';
+import { createBanditCampGroundPainter } from './bandit-camp-ground';
 import { NS, T, World, hash2, tileToWorld } from './tiles';
 
 // Six wind silhouettes followed by seven wave stages for shallow and deep water.
@@ -407,7 +408,8 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
 
 export function terrain(context: ReturnType<typeof districts>): World {
   const paintRuins=createRuinsGroundPainter(context),paintCamp=createForestCampGroundPainter(context);
-  const surface = terrainSurface({ ...context, paintGroundArt:(c,x,z,tile)=>{paintRuins(c,x,z,tile);paintCamp(c,x,z,tile);} });
+  const paintBandit=createBanditCampGroundPainter(context);
+  const surface = terrainSurface({ ...context, paintGroundArt:(c,x,z,tile)=>{paintRuins(c,x,z,tile);paintCamp(c,x,z,tile);paintBandit(c,x,z,tile);} });
   const { lamps, buildings, stalls, props, query, navigation, moveWithCollision,
     visibleDecorations, clearDecorationFrames, scenery } = context;
   return {
