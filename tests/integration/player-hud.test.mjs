@@ -372,3 +372,25 @@ test('桌面/触控用同一可选待访事实；2像素已知点不被白高光
     rows.length=0;rects.length=0;
   }
 });
+
+test('哥布林耳按两份配方合计提示缺口，仅判断耳数量，零库存隐藏', () => {
+  const card = ear => inventory({ items: { ...items, ear, gel: 0, coin: 0 } })
+    .grid.find(item => item.name === '哥布林耳');
+  assert.equal(card(0), undefined);
+  assert.match(card(3).desc, /锻铁剑需 3 耳，刻名碑需 2 耳/);
+  assert.match(card(4).desc, /还差 1 耳/);
+  for (const count of [5, 6]) {
+    assert.match(card(count).desc, /所需的耳已备齐/);
+    assert.doesNotMatch(card(count).desc, /可以锻造|还差/);
+  }
+});
+
+test('已持有铁剑或渡口已选分支时，材料提示不再重复预留', () => {
+  const text = (side, ownsIronSword) => inventory({ side, ownsIronSword, items:{ ...items, ear:1 } })
+    .grid.find(item => item.name === '哥布林耳').desc;
+  assert.match(text('forge',true), /刻名碑需 2 耳\n还差 1 耳/);
+  for (const side of ['stone','light','lit','engraved']) {
+    assert.doesNotMatch(text(side,true), /刻名碑|锻铁剑|还差/);
+    assert.match(text(side,false), /锻铁剑需 3 耳\n还差 2 耳/);
+  }
+});

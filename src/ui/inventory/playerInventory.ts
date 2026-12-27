@@ -3,6 +3,7 @@ import {
   ACTIVE_SKILL_RANK_KEY,
   CONTROL_ICONS,
   OUTFIT_BY_ID,
+  RECIPE_COSTS,
   SKILL_SLOT_LABELS,
   type ActiveSkillId,
 } from '../../data';
@@ -15,6 +16,7 @@ type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[Active
 
 export type InventoryFacts = EquipmentFacts &
   Readonly<{
+    ownsIronSword?: boolean;
     current?: InventoryView['current'];
     choices?: InventoryView['choices'];
     choice?: number;
@@ -68,6 +70,21 @@ export function inventorySkillRow(
     canUpgrade: !locked && points > 0 && rank < maxRank,
     ...extra,
   };
+}
+
+function earDescription({ items, ownsIronSword, side }: InventoryFacts) {
+  const sword = ownsIronSword ? 0 : RECIPE_COSTS.forge.iron_sword.ear;
+  const stone = ['stone', 'light', 'engraved', 'lit'].includes(side) ? 0 : RECIPE_COSTS.story.stone.ear;
+  const short = sword + stone - items.ear;
+  const uses = [sword && `锻铁剑需 ${sword} 耳`, stone && `刻名碑需 ${stone} 耳`].filter(Boolean);
+  const lines = ['东林、西北遗迹的哥布林掉落'];
+  if (uses.length) {
+    lines.push(uses.join('，'));
+    const goal = uses.length === 2 ? '两件都做' : '';
+    lines.push(short > 0 ? goal + '还差 ' + short + ' 耳' : '所需的耳已备齐');
+  }
+  lines.push('强化长枪、修锚或卖 ' + SELL_PRICES.ear + ' 金');
+  return lines.join('\n');
 }
 
 export function playerInventory(facts: InventoryFacts): InventoryView {
@@ -124,7 +141,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       name: '哥布林耳',
       icon: 9,
       count: facts.items.ear,
-      desc: `哥布林 · 铁剑、修锚或卖${SELL_PRICES.ear}金`,
+      desc: earDescription(facts),
     },
     {
       category: 3,
