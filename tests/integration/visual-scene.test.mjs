@@ -206,3 +206,46 @@ test('unsupported or missing procedural frames keep the Canvas fallback active',
     true,
   );
 });
+
+test('银鬃狼王在 Canvas 与 WebGPU 单独选图，灰狼和裂爪沿用原图，锚点不随跃起漂移', async () => {
+  const { assets } = await import('./visual-fixtures.mjs');
+  const forest = {naturalWidth:1152,naturalHeight:384};
+  const king = {...forest};
+  const sprites = {...FAKE_ASSETS.sprites, forest_wolf:forest, wolf_king:king};
+  for (const [row,dir] of ['down','up','left','right'].entries()) {
+    for (const [column,phase] of [[10,{castT:0.79}],[13,{castT:0.05}],[6,{attackT:0.39}],
+      [7,{attackT:0.25}],[8,{attackT:0.15}],[9,{attackT:0.09}],[14,{hurtT:0.2}]]) {
+      const pack = [0,1,2].map(i=>monster(i,'forest_wolf',{dir,...phase,elite:i>0,wolfKing:i===2}));
+      const snap = snapshotOf(pack);
+      const input = scenes.buildWorldSceneInput(queryOf(snap),{...FAKE_ASSETS,sprites});
+      for (const m of pack) {
+        const expected = m.wolfKing ? king : forest;
+        const sprite = input.sprites.find(s=>s.id==='monster:'+m.id);
+        assert.equal(sprite.texture.source,expected);
+        assert.deepEqual(sprite.texture.frame,{x:72*column,y:96*row,width:72,height:96});
+        assert.deepEqual([sprite.width,sprite.height,sprite.anchorX,sprite.anchorY],[24,32,0.5,84/96]);
+        const calls=[];
+        assets.drawMonsterSprite({drawImage(...args){calls.push(args)},fillRect(){}},sprites,m,{time:0,camX:0,camY:0});
+        assert.equal(calls[0][0],expected);
+        assert.deepEqual(calls[0].slice(1),[72*column,96*row,72,96,118,112,24,32]);
+      }
+    }
+  }
+  assert.equal(assets.monsterSheetKey('goblin',true),'goblin');
+});
+
+test('狼王身份变化使外观快照失效，旧快照与缺图回退保持可用', async () => {
+  const {playerAt}=await import('./visual-fixtures.mjs');
+  const m=monster(7,'forest_wolf');
+  const read=scenes.createSnapshotReader();
+  const source={sceneId:'world',tick:1,time:0,camera:{x:0,y:0},viewport:{width:480,height:270},
+    player:playerAt(),npcs:[],monsters:[m],monsterId:v=>v.id,projectiles:[]};
+  const before=read(source);
+  m.wolfKing=true;
+  const after=read(source);
+  assert.equal(before.actors[1].wolfKing,undefined);
+  assert.equal(after.actors[1].wolfKing,true);
+  assert.equal(read(source).actors[1],after.actors[1]);
+  const input=scenes.buildWorldSceneInput(queryOf(after),{...FAKE_ASSETS,sprites:{...FAKE_ASSETS.sprites,forest_wolf:SHEET}});
+  assert.equal(input.sprites.find(s=>s.id==='monster:7').texture.source,SHEET);
+});

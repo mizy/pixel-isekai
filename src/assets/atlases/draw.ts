@@ -4,6 +4,11 @@ import { drawRegalia, drawMantle } from './goblin-king';
 import { drawRift } from './eraser';
 import { WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 
+// Visual variant only. Keep forest_wolf as the combat and animation kind.
+export function monsterSheetKey(kind: 'slime' | 'goblin' | 'forest_wolf', wolfKing = false) {
+  return kind === 'forest_wolf' && wolfKing ? 'wolf_king' : kind;
+}
+
 /**
  * 蓝斗篷只换「中低明度的青蓝衣料」色域：保留青色镶边/高光与 dawn-skill 里的青色光效，
  * 也不碰肤色、头发、金边与武器金属反光。
@@ -273,7 +278,8 @@ export function drawMonsterSprite(
     drawGoblinKing(ctx, sprites, m, sx, sy, opts.time, night);
     return;
   }
-  if (m.kind === 'forest_wolf' && !sprites.forest_wolf) return;
+  const img = sprites[monsterSheetKey(m.kind, m.wolfKing)] ?? sprites[m.kind];
+  if (!img) return;
   const frameOpts = {
     fixedFeet: m.kind === 'forest_wolf',
     time: opts.time,
@@ -284,7 +290,6 @@ export function drawMonsterSprite(
     hurtDuration: 0.22,
     walkRate: m.kind === 'slime' ? 6 : 9,
   };
-  const img = sprites[m.kind]!;
   const halo = night > 0.2 ? night : 0;
   const filter = m.flashT > 0 ? 'brightness(2.6) saturate(0.4)'
     : halo ? `brightness(${(1 + night * 0.3).toFixed(2)}) saturate(1.15)` : '';

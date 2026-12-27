@@ -9,7 +9,7 @@ import { createImageBatch, readImage } from './images';
 import { ACTOR_ATLAS, PORTRAIT_HD_SIZE } from '../../data';
 import { royalSheet, townWalk } from '../atlases/draw';
 
-export { drawEntitySprite, drawMonsterSprite, drawSpriteFrame, entityFrameCol } from '../atlases/draw';
+export { drawEntitySprite, drawMonsterSprite, monsterSheetKey, drawSpriteFrame, entityFrameCol } from '../atlases/draw';
 export type { MonsterDrawOpts, SpriteDrawOpts } from '../atlases/draw';
 
 export interface EnvSprite {
@@ -137,7 +137,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<'slime' | 'goblin' | 'forest_wolf', HTMLImageElement>;
+  sprites: Record<'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -290,6 +290,7 @@ async function loadBundle(
     slime,
     goblin,
     forest_wolf,
+    wolf_king,
     people,
     hero,
     skill,
@@ -317,6 +318,7 @@ async function loadBundle(
     loadFirst([`${base}monsters/slime.png`, `${base}sprites/slime.png`]),
     loadFirst([`${base}monsters/goblin.png`, `${base}sprites/goblin.png`]),
     loadImage(base + 'monsters/forest_wolf.png'),
+    loadOptional(base + 'monsters/wolf_king.png'),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
     loadOptional(base + 'web/dawn-skill.webp'),
@@ -335,7 +337,7 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
-  const sprites = { slime, goblin, forest_wolf, [lighting]: monsterLight(images.signal) };
+  const sprites = { slime, goblin, forest_wolf, wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
   for (const { cell, skin } of residents) skins[cell] = skin;

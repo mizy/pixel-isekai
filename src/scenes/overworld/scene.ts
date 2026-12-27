@@ -16,7 +16,7 @@ export const WORLD_ACTOR_SCALE = 0.85;
  * No runtime Game import, no screen Canvas upload, no state ownership.
  * Unsupported states return null so the host can skip world submission.
  */
-import { residentCell, type ActorSheets, type Assets } from '../../assets';
+import { monsterSheetKey, residentCell, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
 import { SPELL_EFFECTS, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 import {
@@ -165,14 +165,14 @@ function monsterFrameSize(image: HTMLImageElement): { width: number; height: num
   return { width: SPRITE_W, height: SPRITE_H };
 }
 
-/** Only sprite-sheet monsters (slime/goblin) can be expressed as atlas refs. */
+/** Only sprite-sheet monsters can be expressed as atlas refs. */
 function monsterSprite(
   actor: SceneActorSnapshot,
   time: number,
   assets: WorldAtlasAssets,
 ): WorldSprite | null {
   if (actor.type !== 'slime' && actor.type !== 'goblin' && actor.type !== 'forest_wolf') return null;
-  const image = assets.sprites[actor.type];
+  const image = assets.sprites[monsterSheetKey(actor.type, actor.wolfKing)] ?? assets.sprites[actor.type];
   if (!image) return null;
   const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time);
   const size = monsterFrameSize(image);

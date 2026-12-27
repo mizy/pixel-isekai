@@ -24,7 +24,8 @@ try {
     page.on('response', (r) => {
       if (r.status() >= 400) errors.push(r.url());
     });
-    const loaded = page.waitForResponse((r) => r.url().endsWith('/monsters/forest_wolf.png') && r.ok());
+    const loaded = Promise.all(['forest_wolf','wolf_king'].map(name =>
+      page.waitForResponse(r => r.url().endsWith('/monsters/' + name + '.png') && r.ok())));
     await page.goto(server.resolvedUrls.local[0]);
     await page.waitForSelector('body[data-ready="1"]');
     await loaded;
@@ -57,7 +58,18 @@ try {
         g.debugWarp((m.x-8)/16-2,(m.y-8)/16);
         return [m.x,m.y,m.hp,m.name];
       });
-      console.log(width,pos);
+      const rendered=await page.evaluate(()=>{
+        const g=window.__pixelIsekai.game;
+        const {forest_wolf,wolf_king}=g.assets.sprites;
+        const wolves=g.sceneSnapshot().actors.filter(a=>a.type==='forest_wolf');
+        return {renderer:document.body.dataset.renderer,unique:forest_wolf!==wolf_king,
+          size:[wolf_king.naturalWidth,wolf_king.naturalHeight],kings:wolves.filter(a=>a.wolfKing).map(a=>a.id),
+          ordinary:wolves.filter(a=>!a.wolfKing).length,id:'monster:'+g.monsterId(window.king)};
+      });
+      assert.ok(rendered.unique && rendered.ordinary>=2);
+      assert.deepEqual(rendered.size,[1152,384]);
+      assert.deepEqual(rendered.kings,[rendered.id]);
+      console.log(width,pos,rendered.renderer,rendered.kings);
       await wait(()=>window.king.castT>0);
       const first=await read();
       assert.equal(first.hp,60);

@@ -59,3 +59,5 @@
 公开资源 `icons` 从 `assets/ui/icons.png` 加载。离线脚本 `scripts/asset-icons.mjs` 按每格 16×16、8 列 3 行绘制，画布与触控层使用同一图片。发布校验拒绝尺寸不符、格号越界或操作图标冲突。
 
 Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和固定脚底 84/96，Canvas 不额外施加起伏。
+
+银鬃狼王使用 `monsterSheetKey('forest_wolf', true)` 选择 `Assets.sprites.wolf_king`。加载例程通过同一图片缓存读取 `monsters/wolf_king.png`，缺图时沿用灰狼图。普通灰狼和裂爪灰狼始终选 `forest_wolf`。两张表共用 16 列、4 行、72×96 源格与 24×32 逻辑格，脚底固定在 84/96，腾空由原图表达。

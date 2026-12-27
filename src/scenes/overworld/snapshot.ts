@@ -42,6 +42,7 @@ export interface SceneActorSnapshot {
   readonly animation: Readonly<SnapshotAnimation>;
   /** Boss wind-up glow (goblin_king telegraph colour/eye flash). */
   readonly telegraph?: boolean;
+  readonly wolfKing?: boolean;
 }
 
 export interface SnapshotProjectile {
@@ -104,7 +105,7 @@ function snapshotActor(
   kind: SnapshotActorKind,
   type: string,
   e: Readonly<AnimState>,
-  telegraph = false,
+  telegraph = false, wolfKing = false,
 ): Readonly<SceneActorSnapshot> {
   return Object.freeze({
     id,
@@ -114,6 +115,7 @@ function snapshotActor(
     y: e.y,
     facing: e.dir,
     animation: snapshotAnimation(e),
+    ...(wolfKing && { wolfKing: true }),
     ...(telegraph ? { telegraph: true } : {}),
   });
 }
@@ -146,16 +148,16 @@ type ActorCache = WeakMap<AnimState, SceneActorSnapshot>;
 
 function readActor(
   cache: ActorCache | undefined, actor: Readonly<AnimState>, id: string, kind: SnapshotActorKind,
-  type: string, telegraph = false,
+  type: string, telegraph = false, wolfKing = false,
 ) {
   const prior = cache?.get(actor);
   const a = prior?.animation;
   if (prior && a && !actor.customClip && !a.customClip && prior.id === id && prior.kind === kind &&
       prior.type === type && prior.x === actor.x && prior.y === actor.y && prior.facing === actor.dir &&
-      !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
+      !!prior.wolfKing === wolfKing && !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
       a.attackT === actor.attackT && a.castT === actor.castT && a.hurtT === actor.hurtT &&
       a.flashT === actor.flashT && a.phase === actor.phase) return prior;
-  const value = snapshotActor(id, kind, type, actor, telegraph);
+  const value = snapshotActor(id, kind, type, actor, telegraph, wolfKing);
   cache?.set(actor, value);
   return value;
 }
@@ -166,7 +168,7 @@ function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapsho
   for (const m of source.monsters) {
     if (m.dead) continue;
     const telegraph = m.bossTelegraph !== undefined && m.bossTelegraph > 0;
-    actors.push(readActor(cached, m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph));
+    actors.push(readActor(cached, m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph, m.kind === 'forest_wolf' && !!m.wolfKing));
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({
