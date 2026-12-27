@@ -8,7 +8,7 @@ import { perceive, type PlayerSight } from '../perception/range';
 import { attention } from '../scheduling/attention';
 
 type Actor = Readonly<Pick<Monster, 'x' | 'y' | 'speed' | 'attackCd' | 'dead'>>;
-type Wanderer = Actor & Readonly<Pick<Monster, 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup'>>;
+type Wanderer = Actor & Readonly<Pick<Monster, 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT'>>;
 type Samples = Readonly<{ behavior(): number }>;
 
 export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
@@ -23,6 +23,13 @@ export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number,
     const hit = !!player && offset(m, player).distance <= ELITE_STRIKE.radius;
     return { state: { ...timers, eliteWindup: 0, attackCd: ELITE_STRIKE.cooldown,
       attackT: ELITE_STRIKE.animation }, step: null, hit } as const;
+  }
+  // A normal elite commits to its visible strike. Continue counting down the
+  // existing cooldown, but do not slide/chase during the strike's recovery.
+  // The roster owns attackT and advances it before this decision; the same
+  // phase applies when the player avoids the attack or when it connects.
+  if (elite && m.attackT > 0) {
+    return { state: { ...timers, moving: false }, step: null, hit: false } as const;
   }
   const intent = monsterIntent(attention(perceive(m, player), m.aggroR), timers.attackCd);
   if (intent.kind === 'chase') {

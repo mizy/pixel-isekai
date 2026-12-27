@@ -43,6 +43,30 @@ test('overworld elite takes a full stationary warning interval and resolves once
   }
 });
 
+test('normal elite commits through strike recovery, preserves cooldown and resumes its chase afterwards', () => {
+  for (const kind of ['goblin', 'slime']) {
+    const m = { ...elite(kind), attackT: 0.2, attackCd: 0.8 };
+    for (const target of [player, { ...player, x: 140 }, null]) {
+      // The roster owns attackT. This decision must not reschedule it or consume
+      // roam randomness, even when the player leaves the danger radius.
+      const turn = monsterTurn(m, target, 0.05, { behavior: () => assert.fail('no roaming during recovery') }, blocked);
+      assert.equal(turn.step, null);
+      assert.equal(turn.hit, false);
+      assert.equal(turn.state.moving, false);
+      assert.equal('attackT' in turn.state, false);
+      assert.equal(turn.state.attackCd, 0.75);
+    }
+    const readyButRecovering = monsterTurn({ ...m, attackCd: 0 }, player, 0.05, rng, blocked);
+    assert.equal(readyButRecovering.hit, false);
+    assert.equal(readyButRecovering.step, null);
+    assert.equal(readyButRecovering.state.attackCd, 0);
+    const after = monsterTurn({ ...m, attackT: 0 }, { ...player, x: 140 }, 0.05, rng, blocked);
+    assert.ok(after.step && after.step.vx > 0);
+    assert.equal(after.hit, false);
+    assert.equal(after.state.attackCd, 0.75);
+  }
+});
+
 test('normal monsters and elite non-normal roles retain their exact old immediate melee behavior', () => {
   for (const enemy of [spawnMonster(rng, 'goblin', 100, 100), elite('goblin', 'guard'), elite('goblin', 'dungeon')]) {
     const turn = monsterTurn(enemy, player, 0.1, rng, blocked);
@@ -50,6 +74,8 @@ test('normal monsters and elite non-normal roles retain their exact old immediat
     assert.equal(turn.state.attackCd, 1.15);
     assert.equal(turn.state.attackT, 0.4);
     assert.equal('eliteWindup' in turn.state, false);
+    const chase = monsterTurn({ ...enemy, attackT: 0.2, attackCd: 0.8 }, { ...player, x: 140 }, 0.05, rng, blocked);
+    assert.ok(chase.step && chase.step.vx > 0, 'non-normal elites and ordinary enemies retain motion');
   }
 });
 
@@ -81,6 +107,20 @@ test('actual world activity applies original damage exactly once during strike a
   dodge.updateMonsters(ELITE_STRIKE.windup);
   assert.equal(dodge.hits.length, 0);
   assert.equal(dodge.m.eliteWindup, 0);
+  dodge.session.world = { moveWithCollision: (point, dx, dy) => { point.x += dx; point.y += dy; }, circleBlocked: blocked };
+  const strikeX = dodge.m.x;
+  dodge.updateMonsters(0.1);
+  assert.equal(dodge.m.x, strikeX);
+  assert.equal(dodge.m.moving, false);
+  assert.ok(dodge.m.attackT > 0);
+  assert.ok(dodge.m.attackCd < ELITE_STRIKE.cooldown);
+  dodge.updateMonsters(0.29);
+  assert.equal(dodge.m.x, strikeX);
+  assert.ok(dodge.m.attackT > 0);
+  dodge.updateMonsters(0.02);
+  assert.equal(dodge.m.attackT, 0);
+  assert.ok(dodge.m.x > strikeX);
+  assert.equal(dodge.hits.length, 0);
 });
 
 test('roster cancels warning on legitimate stun, death, suppression and respawn; stale scopes cannot reapply', () => {
