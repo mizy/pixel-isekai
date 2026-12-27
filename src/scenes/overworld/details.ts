@@ -318,8 +318,8 @@ export function createWorldDetails(view: Pick<Presentation,
     }
     for (const shot of snapshot.projectiles) {
       if (!visible(shot.x, shot.y, 48)) continue;
-      const orb = shot.type === 'orb';
-      const kind = orb ? 'orb' : 'fireball';
+      const orb = shot.type === 'orb' || shot.type === 'shard';
+      const kind = shot.type === 'shard' ? 'shard' : orb ? 'orb' : 'fireball';
       const length = trailLength(shot, blocked);
       const key = kind + ':' + shot.enemy + ':' + shot.element + ':' + length;
       let texture = trails.get(key);

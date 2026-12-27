@@ -32,6 +32,7 @@ export function createTrailSampler(emit: (p: Particle, token: number) => void) {
     if (step.trailTick) {
       track.color = enemy ? (warm ? '#ff5fd2' : '#b58cff') : (warm ? preset.primary : preset.secondary);
     }
+    if(shot.kind==='shard') track.color=warm?'#95afaa':'#4cf1c7';
     const { from, to, velocity } = step;
     const dx = to.x - from.x;
     const dy = to.y - from.y;

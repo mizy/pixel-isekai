@@ -51,7 +51,7 @@ export interface SnapshotProjectile {
   readonly enemy?: boolean;
   /** Stable per projectile lifetime: `projectile:<id>`. */
   readonly id: string;
-  /** Concrete projectile kind (fireball or orb). */
+  /** Concrete projectile kind (fireball, orb or shard). */
   readonly type: string;
   readonly x: number;
   readonly y: number;

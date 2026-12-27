@@ -19,6 +19,27 @@ export function paintProjectiles(
     for (const pr of shots) {
       const sx = pr.x - camX;
       const sy = pr.y - camY;
+      if (pr.kind === 'shard') {
+        ctx.save();
+        ctx.translate(sx,sy);
+        ctx.rotate(Math.atan2(pr.vy,pr.vx));
+        ctx.fillStyle='#20333e';
+        ctx.fillRect(-6,-3,10,6);
+        ctx.fillRect(-3,-4,5,8);
+        ctx.fillRect(4,-2,2,4);
+        ctx.fillStyle='#95afaa';
+        ctx.fillRect(-5,-2,8,4);
+        ctx.fillRect(2,-1,3,2);
+        ctx.fillStyle='#e2fff4';
+        ctx.fillRect(-3,-3,5,2);
+        ctx.fillRect(4,-1,2,2);
+        ctx.fillStyle='#4cf1c7';
+        ctx.fillRect(-2,-1,2,3);
+        ctx.fillRect(-10,-2,2,2);
+        ctx.fillRect(-14,1,2,1);
+        ctx.restore();
+        continue;
+      }
       const style = SPELL_EFFECTS[pr.element ?? 'fire'].flight;
       const enemy = pr.owner === 'enemy';
       const fireball = projectileKind(pr) === 'fireball';

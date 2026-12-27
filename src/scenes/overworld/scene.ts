@@ -323,7 +323,7 @@ function convertWorldScene(
     sprites.push(sprite);
   }
   for (const projectile of snapshot.projectiles) {
-    if (projectile.type === 'orb') continue;
+    if (projectile.type === 'orb' || projectile.type === 'shard') continue;
     const sprite = projectileSprite(projectile, assets[SPELL_EFFECTS[projectile.element ?? 'fire'].flight.texture]);
     if (!sprite) return null;
     sprites.push(sprite);

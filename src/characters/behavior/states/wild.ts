@@ -6,11 +6,12 @@ import type { PlayerSight } from '../perception/range';
 
 type Actor = Readonly<Pick<Monster,'x'|'y'|'speed'|'dir'|'targetX'|'targetY'|'attackT'|'castT'|'aggroR'>>;
 
-// The extended wing is clockwise from the locked atlas heading.
+// Both vertical atlas rows open screen-right. Side rows mirror horizontally
+// and open the near wing toward the foreground.
 // Keep targetX/Y on its tip; only the body travels to the offset landing.
 function craneBody(x:number,y:number,dir:Monster['dir']){
   const d=WILD.paper_crane.wing;
-  return {x:x+(dir==='down'?d:dir==='up'?-d:0),y:y+(dir==='left'?d:dir==='right'?-d:0)};
+  return {x:x-(dir==='down'||dir==='up'?d:0),y:y-(dir==='left'||dir==='right'?d:0)};
 }
 
 function blockedLaunch(zone:ReturnType<typeof wildZone>,blocked:Blocked){

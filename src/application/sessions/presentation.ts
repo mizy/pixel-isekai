@@ -84,6 +84,7 @@ export function presentationFor(game: PlayState): Presentation {
   });
   const audio = Object.freeze({ get isEnabled() { return game.audio.isEnabled; } });
   const world = Object.freeze({
+    get isSolidAt() { return game.activeCollision().isSolidAt; },
     get lamps() { return game.valley ? empty : game.world.lamps; },
     get portal() { return game.world.portal; },
     get scenery() { return game.valley ? () => [] : game.world.scenery; },

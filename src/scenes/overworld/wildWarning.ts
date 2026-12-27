@@ -41,14 +41,15 @@ function thornImpact(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,camX:numbe
   ctx.restore();
 }
 
-export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonly<Monster>,camX:number,camY:number){
+export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonly<Monster>,camX:number,camY:number,
+  solid?:(x:number,y:number)=>boolean){
   if(m.dead)return;
   if(!m.castT && m.attackT<=0.1){
     if(kind==='thorn_vine' && m.attackT>0)thornImpact(ctx,m,camX,camY);
     // Leave the last 0.6s for input and the swing. Respawn protection also starts at 0.6s.
     if(!m.attackT && m.attackCd>0.6){
       const crash=kind==='bristle_boar' && m.attackCd>WILD.bristle_boar.rest;
-      drawText(ctx,crash?'撞晕 · 反击':'反击',m.x-camX,m.y-camY+5,9,'#90ffcb','center',800);
+      drawText(ctx,crash?'撞晕 · 反击':'反击',m.x-camX,m.y-camY+(kind==='ruin_acolyte'?22:5),9,'#90ffcb','center',800);
     }
     return;
   }
@@ -60,17 +61,31 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
   ctx.translate(x,y);
   ctx.beginPath();
   if(zone.shape==='aim'){
+    const pair=zone.origins.length===2;
+    const dx=Math.cos(zone.angle),dy=Math.sin(zone.angle);
     ctx.setLineDash([3,3]);
     for(const o of zone.origins){
       const ox=o.x-zone.x,oy=o.y-zone.y;
+      let length=zone.length;
+      if(pair&&solid){
+        for(let i=0;i<=zone.length;i++){
+          if(solid(o.x+dx*i,o.y+dy*i)){length=i;break;}
+        }
+      }
       ctx.moveTo(ox,oy);
-      ctx.lineTo(ox+zone.length*Math.cos(zone.angle),oy+zone.length*Math.sin(zone.angle));
+      ctx.lineTo(ox+length*dx,oy+length*dy);
+    }
+    if(pair){
+      ctx.strokeStyle='#292530';
+      ctx.lineWidth=2.5;
+      ctx.stroke();
     }
     ctx.strokeStyle='#ffe390';
     ctx.lineWidth=1;
     ctx.stroke();
     ctx.restore();
-    drawText(ctx,prompt[kind],x,y+14,9,'#fff3ce','center',700);
+    const down=pair && dy>0.25;
+    drawText(ctx,prompt[kind],x,pair?y+(down?-49:32):y+14,9,'#fff3ce','center',700);
     return;
   }
   if(zone.shape==='lane'){
@@ -82,6 +97,11 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
     ctx.closePath();
   }else ctx.arc(0,0,r,0,Math.PI*2);
   ctx.fillStyle='rgba(237,60,25,'+(0.45-0.3*remaining/(WILD[kind].windup+0.3))+')';
+  if(kind==='cave_scorpion'||kind==='joint_puppet'){
+    ctx.strokeStyle='#301e2d';
+    ctx.lineWidth=2.5;
+    ctx.stroke();
+  }
   ctx.strokeStyle='#ffdc82';
   ctx.lineWidth=1;
   ctx.fill();

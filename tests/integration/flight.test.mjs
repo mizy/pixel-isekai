@@ -319,3 +319,11 @@ test('inherited defaults, accessors and malformed rows cannot partially enroll a
   roster.releaseAll();
   entities.dispose();
 });
+
+test('遗迹石侍石片仅可由敌方登记，不与光弹或玩家火球混用',()=>{
+  const {roster}=shotRoster(2);
+  assert.throws(()=>roster.attach(shot({kind:'shard'})),/Invalid projectile/);
+  assert.throws(()=>roster.attach(shot({kind:'shard',owner:undefined})),/Invalid projectile/);
+  const pair=[-19,19].map(y=>roster.attach(shot({kind:'shard',owner:'enemy',y})));
+  assert.deepEqual(pair.map(p=>[p.kind,p.owner,p.y]),[['shard','enemy',-19],['shard','enemy',19]]);
+});

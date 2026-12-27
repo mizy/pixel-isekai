@@ -206,7 +206,7 @@ export function createActorPainting(
     // foliage cannot hide the danger radius or the explicit action prompt.
     for (const m of monsters) {
       if (wildKind(m.kind)) {
-        wildWarning(ctx,m.kind,m,camX,camY);
+        wildWarning(ctx,m.kind,m,camX,camY,session.world.isSolidAt);
         continue;
       }
       if (m.fieldBoss) {

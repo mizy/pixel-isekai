@@ -79,7 +79,7 @@ export function createMonsterActivity(
       const shots = turn.shots;
       if (shots?.length) {
         const volley = session.entities.spawnProjectiles(shots.length, index => ({
-          ...shots[index]!, trail:0, owner:'enemy', kind:'orb', dmg:m.dmg,
+          ...shots[index]!, trail:0, owner:'enemy', kind:m.kind==='ruin_acolyte'?'shard':'orb', dmg:m.dmg,
         }));
         if (volley) session.flight.append(...volley);
       }

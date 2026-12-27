@@ -171,7 +171,7 @@ test('斜向尾刺外缘与圈外分离，浮点误差不丢失正好 24 像素�
   }
 });
 test('纸鹤四向斜掠，锁点不跟随，收翼侧与飞行途中无伤',()=>{
-  for(const [x,y,bx,by,dir] of [[10,0,10,-12,'right'],[-10,0,-10,12,'left'],[0,10,12,10,'down'],[0,-10,-12,-10,'up']]){
+  for(const [x,y,bx,by,dir] of [[10,0,10,-12,'right'],[-10,0,-10,-12,'left'],[0,10,-12,10,'down'],[0,-10,-12,-10,'up']]){
     for(const avoid of [false,true]){
       const s=scene('paper_crane');
       s.p.x=x;s.p.y=y;
