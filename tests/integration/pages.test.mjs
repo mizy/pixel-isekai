@@ -112,3 +112,39 @@ test('rare drops, copied attack and saved timers are bounded and local',()=>{
   assert.equal(b.timers().ring,90);
   assert.equal(a.timers().ring,0);
 });
+
+test('committed scene reset invalidates old spatial history and pending relic targets, not learned marks or cooldowns', () => {
+  const a=createPages();
+  a.restore(['learn_lamp','ring','blade','bridge']);
+  const oldTarget={kind:'goblin',dead:false};
+  a.advance(0.1,{x:2600,y:2500,hp:175});
+  a.advance(3,{x:2610,y:2500,hp:80});
+  a.hurt();
+  a.relics.queue(oldTarget,20);
+  assert.equal(a.canUndo(),true);
+  // The existing resetScene invokes this owner only after a committed area switch.
+  a.clear();
+  a.hurt();
+  assert.equal(a.undo(()=>assert.fail('must not pay for missing history')),undefined);
+  assert.equal(a.rewind(),undefined);
+  assert.equal(a.relics.tick(1),undefined);
+  assert.equal(a.timers().ring,0);
+  assert.ok(a.has('learn_lamp') && a.has('ring') && a.has('bridge'));
+  a.advance(0.1,{x:248,y:1016,hp:175});
+  a.advance(3,{x:280,y:1016,hp:1});
+  const local=a.rewind();
+  assert.deepEqual([local.x,local.y,local.hp],[248,1016,175]);
+  assert.equal(a.timers().ring,90);
+  a.advance(0.1,{x:260,y:1016,hp:170});
+  a.hurt();
+  let paid=0;
+  assert.equal(a.undo(()=>{paid++;return true}).x,260);
+  assert.equal(paid,1);
+  const timers=a.timers();
+  a.clear(); // Leaving the new region must repeat that same lifecycle.
+  a.hurt();
+  assert.equal(a.undo(()=>assert.fail('must not pay after leaving')),undefined);
+  assert.equal(a.rewind(),undefined);
+  assert.deepEqual(a.timers(),timers);
+  assert.ok(a.has('learn_lamp') && a.has('ring') && a.has('bridge'));
+});

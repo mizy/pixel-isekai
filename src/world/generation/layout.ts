@@ -1,12 +1,12 @@
 import { createNavigation } from '../navigation/destinations';
 import { townFronts, type TownLayout } from '../buildings/fronts';
-import { PLACES, TILE, WORLD, type TileKind } from '../../data';
+import { PLACES, TILE, WORLD } from '../../data';
 import { tileCollision } from '../collision/tiles';
 import { landscape } from './landscape';
 import { readonlyRecords } from './records';
 import { settlement } from './settlement';
 import { spawns } from './spawns';
-import { T, tileToWorld } from './tiles';
+import { tileKind, tileToWorld } from './tiles';
 
 export type { TownLayout } from '../buildings/fronts';
 
@@ -19,19 +19,7 @@ export function worldLayout(town: TownLayout, prepared?: ArrayBuffer) {
   for (const { tx, tz, tw, th } of footprints) markSolid(tx, tz, tw, th);
 
   const { isSolidAt, circleBlocked, moveWithCollision } = tileCollision(solid, WORLD, WORLD);
-  const tileKindAt = (tx: number, tz: number): TileKind => {
-    const g = getG(tx, tz);
-    if (g === T.WATER || g === T.WATER_DEEP) return 'water';
-    if (g === T.BRIDGE) return 'bridge';
-    if (g === T.SAND) return 'sand';
-    if (g === T.DIRT || g === T.DIRT_DARK) return 'dirt';
-    if (g === T.COBBLE || g === T.COBBLE_DARK) return 'cobble';
-    if (g === T.STONE || g === T.STONE_DARK || g === T.RUNE) return 'stone';
-    if (g === T.VOID_A || g === T.VOID_B || g === T.VOID_EDGE) return 'void';
-    if (g === T.RUIN_FLOOR) return 'ruin';
-    if (g === T.FOREST) return 'forest';
-    return 'grass';
-  };
+  const tileKindAt = (tx: number, tz: number) => tileKind(getG(tx, tz));
 
   // 玩家出生点：广场南侧，喷泉下方
   const playerSpawn = { x: tileToWorld(PLACES.spawn.tx), y: tileToWorld(PLACES.spawn.tz) };

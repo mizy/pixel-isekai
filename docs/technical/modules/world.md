@@ -96,3 +96,11 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 东部森林的林道断碑与藤蔓宝箱通过 data 的 `FOREST_TRAIL_POINTS` 共用实际地形路线。landscape 在树木等物件布置之前铺设两格宽的曲折旧土路；仅改草地/森林地块，保留道路、水域、据点、交互点与旧存档坐标。土路通过原有树木布置规则自然获得实际碰撞净空，并非额外导览系统；测试对每段中心与两格净宽使用同一世界碰撞查询验证。
 
 夜潮未来波次由 data 的 `TIDE_WAVE_COUNT`（Lv1 三只、Lv2 两只）与实际开始时等级共同确定，墨锚维护预览复用同一常量。已开始的波次不随加固追溯修改。稳定风险仍由 `tideExpiryImpact` 同一只读查询提供给 HUD、传送目的地以及实际失败结算。
+
+## 第二页区域布局（P1，尚未接入正式传送）
+
+从公开入口调用 `createValleyQuery(bridgeRestored = false)`，得到局部像素 1536×1536、区域 ID、冻结入口/出口/目标及两处过河端点，`tileKindAt` 用局部格坐标；碰撞和导航沿用现有世界 tileCollision/connectedTiles，没有另建碰撞引擎。导航是四邻域中心格连通查询，不替代人物半径；玩家路径验证必须另采样 `circleBlocked(...,6)`。生成一次的私有地面数组决定水和 void 的实体阻挡，不暴露数组或修改命令。修桥通过明确的只读构建参数重建区域，仅桥位 24 格改变；未修状态、已修状态和第一页实例互不污染。P1 不新增场景或存档状态。
+
+`createValleyWorld(tileset, bridgeRestored, paving)` 将同一布局接入原 `terrainSurface`，提供 `{query,surface}`，其 surface 复用主世界瓦片细节、动态水/草、HD 分块、12块 LRU 与小地图；6×6区域分块，按区域/已修状态命名，不使用第一页 24×24 上界。主世界默认保持原分块ID、尺寸和 worker 协议，小区域导航使用同一 CPU 连通算法（原 worker 只接受384格）。P2 由 application 负责真实区域进出、资源失效和保存，不让 UI 直接切换查询。
+
+独立无 DOM 验收 [valley.test.mjs](../../../tests/integration/valley.test.mjs) 检查 96格边界、精确路线 123→93格（半径6连续采样），只封南/北通道和同时封两通道、实体与地面一致以及缓存隔离。[valley-terrain.mjs](../../../tests/e2e/valley-terrain.mjs) 在本地 Chromium 使用实际项目 atlas/paving 对同机位修桥前后、南石道、入口和台地出图，不是可玩入口。

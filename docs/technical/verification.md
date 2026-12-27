@@ -12,6 +12,7 @@ pnpm ai-art:generate / pnpm ai-art:build / pnpm ai-env:generate / pnpm ai-env:bu
 pnpm typecheck && pnpm build
 pnpm preview --port 5184 --strictPort
 pnpm playtest                # node scripts/playtest.mjs http://localhost:5184
+node tests/e2e/valley-terrain.mjs # P1 第二页真实 atlas/canvas 区块研发验收，非玩家入口
 node scripts/ai-art/generate.mjs --only hero,hero-civil --asset actions  # v1.6 动作表（豆包）
 pnpm ai-art:build -- --only hero,hero-civil                              # 切片动作表 + 行走表/头像
 ```

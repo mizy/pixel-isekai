@@ -40,6 +40,19 @@ export const T = {
 
 export const NS = MAP_TILES;
 
+export function tileKind(g: number): TileKind {
+  if (g === T.WATER || g === T.WATER_DEEP) return 'water';
+  if (g === T.BRIDGE) return 'bridge';
+  if (g === T.SAND) return 'sand';
+  if (g === T.DIRT || g === T.DIRT_DARK) return 'dirt';
+  if (g === T.COBBLE || g === T.COBBLE_DARK) return 'cobble';
+  if (g === T.STONE || g === T.STONE_DARK || g === T.RUNE) return 'stone';
+  if (g === T.VOID_A || g === T.VOID_B || g === T.VOID_EDGE) return 'void';
+  if (g === T.RUIN_FLOOR) return 'ruin';
+  if (g === T.FOREST) return 'forest';
+  return 'grass';
+}
+
 export function hash2(x: number, y: number): number {
   let h = (x * 374761393 + y * 668265263) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);

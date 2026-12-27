@@ -67,3 +67,20 @@ test('closing a world before delivery drops the completed navigation job', async
   assert.equal(navigation.backend(), 'closed');
   assert.equal(stops(), 1);
 });
+
+test('small region navigation uses CPU without sending an incompatible grid to the first-page worker', () => {
+  const columns = 96;
+  const blocked = new Uint8Array(columns ** 2);
+  for (let row = 0; row < columns; row++) blocked[row * columns + 42] = 1;
+  const nav = createNavigation(blocked, columns);
+  let workers = 0;
+  nav.start(() => { workers++; throw Error('must not start'); });
+  assert.equal(nav.reachable(8, 8, 8, 95 * TILE + 8), true);
+  assert.equal(nav.reachable(8, 8, 43 * TILE + 8, 8), false);
+  assert.equal(nav.reachable(8, 8, columns * TILE, 8), false);
+  assert.equal(nav.backend(), 'cpu');
+  assert.equal(workers, 0);
+  nav.dispose();
+  assert.equal(nav.reachable(8, 8, 8, 8), false);
+  assert.throws(() => createNavigation(new Uint8Array(16), 5), RangeError);
+});

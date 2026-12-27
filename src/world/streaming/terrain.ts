@@ -20,18 +20,21 @@ export interface TerrainChunks {
 
 export function createTerrainChunks(
   paintChunk: (cx: number, cz: number) => HTMLCanvasElement,
+  columns = WORLD_CHUNKS,
+  regionId = 'terrain',
 ): TerrainChunks {
+  if (!Number.isSafeInteger(columns) || columns < 1) throw new RangeError('Invalid terrain bounds');
   const cache = new Map<string, TerrainChunkHandle>();
   const visible = (camX: number, camY: number, W = BASE_W, H = BASE_H): readonly TerrainChunkHandle[] => {
     const { left, right, top, bottom } = chunkRange(camX, camY, W, H);
     const cx0 = Math.max(0, left);
-    const cx1 = Math.min(WORLD_CHUNKS - 1, right);
+    const cx1 = Math.min(columns - 1, right);
     const cz0 = Math.max(0, top);
-    const cz1 = Math.min(WORLD_CHUNKS - 1, bottom);
+    const cz1 = Math.min(columns - 1, bottom);
     const handles: TerrainChunkHandle[] = [];
     for (let cz = cz0; cz <= cz1; cz++) {
       for (let cx = cx0; cx <= cx1; cx++) {
-        const id = `terrain:${cx},${cz}`;
+        const id = `${regionId}:${cx},${cz}`;
         let handle = cache.get(id);
         if (handle) {
           cache.delete(id);

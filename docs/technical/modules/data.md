@@ -56,3 +56,5 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 townWeather(hours) 纯查询，14–16 时下雨，7–21 时开市。任务商店夜间仍接单。
 
 sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,y) 是时段和几何查询，不写入地图。
+
+`VALLEY` 仅定义第二页稳定区域 ID `faded-valley`，尺寸沿用 PAGE_TILES=96，入口、返回门、目的地、断桥与南侧石道端点用局部格坐标。矩形和点记录逐层冻结；地形、碰撞、地图坐标换算归 world，当前不写入用户存档或开启传送门。

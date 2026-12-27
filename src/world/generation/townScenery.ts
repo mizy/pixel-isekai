@@ -3,6 +3,7 @@ import type { Building } from '../../data';
 import { TILE } from '../../data';
 import { drawBuilding } from './buildings';
 import type { worldLayout } from './layout';
+import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
 export type DrawJob = {
   occlude?: number;
@@ -26,15 +27,7 @@ export function townScenery(
 
   // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
   // 单张 4608×4608 世界画布会在移动端爆内存；改为 16×16 瓦片分块（768×768 HD 缓冲，最多缓存 12 块）。
-  const tileSrcPx = Math.max(1, Math.round((tileset.naturalWidth || 128) / 8));
-  // 在 2×2 草纹里错位取样，打散大面积草地上每格同位置的深色斑点。
-  const turf = document.createElement('canvas');
-  turf.width = turf.height = tileSrcPx * 2;
-  const turfCtx = turf.getContext('2d')!;
-  for (const x of [0, tileSrcPx])
-    for (const y of [0, tileSrcPx]) {
-      turfCtx.drawImage(tileset, 0, 0, tileSrcPx, tileSrcPx, x, y, tileSrcPx, tileSrcPx);
-    }
+  const { tileSrcPx, turf } = terrainArt(tileset);
   const envHd = env?.hdScale ?? 3;
 
   // AI 环境美术只替换外观：按原建筑顺序把 house 序号映射到 env.houses（占地/门位/碰撞不变）

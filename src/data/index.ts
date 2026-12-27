@@ -19,3 +19,5 @@ export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL } from './effects/presets';
 export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
+
+export { VALLEY } from './maps/valley';
