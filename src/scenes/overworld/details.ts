@@ -2,6 +2,7 @@ import { paintPages, paintRelics } from './pagePainting';
 import { paintRain, street } from './town';
 import { FOREST_TRAVELER_ID, forestTravelerPresentation, moonlit, townWeather } from '../../data';
 import { drawPickup } from '../../assets';
+import { bossChargePreview } from '../../combat';
 import { PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
@@ -282,10 +283,14 @@ export function createWorldDetails(view: Pick<Presentation,
       }
     }
     const boss = sceneId === 'dungeon' ? view.dungeon?.boss : null;
-    if (boss && (boss.bossTelegraph ?? 0) > 0) {
-      const extent = Math.ceil(Math.max(60, Math.hypot(boss.bossChargeX ?? 0, boss.bossChargeY ?? 0) * 0.42 + 12));
+    if (boss && !boss.dead && (boss.bossTelegraph ?? 0) > 0) {
+      const data = view.dungeon?.data;
+      const chargePreview = boss.bossMove === 'charge' && data
+        ? bossChargePreview(boss, data.width, data.height) : undefined;
+      const extent = chargePreview ? Math.max(60, chargePreview.extent + 2)
+        : Math.ceil(Math.max(60, Math.hypot(boss.bossChargeX ?? 0, boss.bossChargeY ?? 0) * 0.42 + 12));
       local('warning', boss.x, boss.y, extent * 2, -0.5, (ctx, camX, camY) =>
-        drawWarning(ctx, { boss, player: { x: p.x, y: p.y, barrierT: 0 }, time, camX, camY }));
+        drawWarning(ctx, { boss, player: { x: p.x, y: p.y, barrierT: 0 }, time, camX, camY, chargePreview }));
     }
     if (p.barrierT > 0 || p.starlightT > 0 && p.starlightCharges > 0) {
       local('shield', p.x, p.y - 20, 64, p.y + 1, (ctx, camX, camY) => {

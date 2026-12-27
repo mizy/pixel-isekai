@@ -1,5 +1,5 @@
 import { drawMonsterSprite } from '../../assets';
-import { bossSlamHitRadius } from '../../combat';
+import { bossChargePreview, bossSlamHitRadius } from '../../combat';
 
 type Monster = Readonly<Parameters<typeof drawMonsterSprite>[2]>;
 type Lamp = Readonly<{
@@ -120,7 +120,9 @@ export function drawDungeonLevel(
   }
   ctx.globalCompositeOperation = 'source-over';
 
-  drawWarning(ctx, { boss, player, time, camX, camY });
+  const chargePreview = boss?.bossMove === 'charge' && !boss.dead && (boss.bossTelegraph ?? 0) > 0
+    ? bossChargePreview(boss, width, height) : undefined;
+  drawWarning(ctx, { boss, player, time, camX, camY, chargePreview });
   }
   // 深度排序实体
   type Drawable = { y: number; draw: () => void };
@@ -161,8 +163,47 @@ export function drawDungeonLevel(
   for (const it of list) it.draw();
 }
 
+type ChargePreview = ReturnType<typeof bossChargePreview>;
+
+// Nonzero fill over independent, equally wound subpaths paints the union once.
+// Using a stroke for each sample would overpaint the interior and suggest
+// phantom boundaries. The outer colour reaches the real hit perimeter; the
+// inset layer creates a rim *inside* it, without adding apparent hit radius.
+function paintChargeWarning(ctx: CanvasRenderingContext2D, preview: ChargePreview,
+  camX: number, camY: number, pulse: number) {
+  const { radius, centers } = preview;
+  if (!centers.length) return;
+  const union = (r: number, fill: string) => {
+    ctx.beginPath();
+    for (const [i, p] of centers.entries()) {
+      const prev = centers[i - 1];
+      if (prev?.x === p.x && prev.y === p.y) continue;
+      const x = p.x - camX, y = p.y - camY;
+      ctx.moveTo(x + r, y);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  union(radius, `rgba(255,150,90,${(0.36 + pulse * 0.45).toFixed(2)})`);
+  union(radius - 1.5, `rgba(178,52,24,${(0.22 + pulse * 0.32).toFixed(2)})`);
+
+  // A thin directional guide follows the locked, wall-clamped post-move
+  // centers. Its endpoint is the last actual simulation step, not speed*.42.
+  ctx.strokeStyle = 'rgba(255,224,159,0.85)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(centers[0]!.x - camX, centers[0]!.y - camY);
+  for (const p of centers.slice(1)) ctx.lineTo(p.x - camX, p.y - camY);
+  ctx.stroke();
+  const end = centers[centers.length - 1]!;
+  ctx.fillStyle = 'rgba(255,190,120,0.85)';
+  ctx.fillRect(Math.round(end.x - camX) - 3, Math.round(end.y - camY) - 3, 6, 6);
+}
+
 export function drawWarning(ctx: CanvasRenderingContext2D,
-  { boss, player, time, camX, camY }: Pick<DungeonLevelView, 'boss' | 'player' | 'time' | 'camX' | 'camY'>) {
+  { boss, player, time, camX, camY, chargePreview }:
+    Pick<DungeonLevelView, 'boss' | 'player' | 'time' | 'camX' | 'camY'> & { chargePreview?: ChargePreview }) {
   // Boss 蓄力预警
   if (boss && !boss.dead && (boss.bossTelegraph ?? 0) > 0) {
     const b = boss;
@@ -186,17 +227,8 @@ export function drawWarning(ctx: CanvasRenderingContext2D,
       ctx.beginPath();
       ctx.ellipse(bx, by, 32 + pulse * 24, 24 + pulse * 16, 0, 0, Math.PI * 2);
       ctx.stroke();
-    } else if (b.bossMove === 'charge') {
-      const cxm = b.x + (b.bossChargeX ?? 0) * 0.42 - camX;
-      const cym = b.y + (b.bossChargeY ?? 0) * 0.42 - camY;
-      ctx.strokeStyle = `rgba(255,150,90,${(0.4 + pulse).toFixed(2)})`;
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(bx, by);
-      ctx.lineTo(cxm, cym);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(255,190,120,0.85)';
-      ctx.fillRect(Math.round(cxm) - 4, Math.round(cym) - 4, 8, 8);
+    } else if (b.bossMove === 'charge' && chargePreview) {
+      paintChargeWarning(ctx, chargePreview, camX, camY, pulse);
     }
   }
   // 像素改写屏障（玩家周围方格）
