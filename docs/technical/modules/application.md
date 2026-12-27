@@ -58,7 +58,7 @@ Game 装配玩家动作、经验结算、NPC 行动、拾取、菜单与场景�
 
 触屏设备在首次测量前设置触屏样式。横屏从视口扣除安全区和边距，按 480×270 等比居中。浏览器用 `mountTouchControls(handlers, CONTROL_ICONS)` 注入 data 的图标映射，仅在游玩时调用 `update(game.touchHudState())`。快照包含 `attackLocked`、`potions` 和三个技能槽，销毁时调用 `destroy()`。
 
-会话内 createPages 独占画册，按位置生成交互，支付成功才改写。resetScene 清理战斗历史，午夜清草稿。场景只通过 drawn 查询。
+会话内 createPages 独占画册，按当前位置选择最近且满足原可用条件的画册交互，支付成功才改写。npcActivity 将同一像素距离用于比较最近普通交互和画册交互，等距保留普通交互；不改变各对象原有距离阈值、时段、采集和画法前置条件，实际按键与提示使用同一选择。距离不是视线或寻路可达性判定。resetScene 清理战斗历史，午夜清草稿。场景只通过 drawn 查询。
 
 ## 基础系统 v1.15.0
 

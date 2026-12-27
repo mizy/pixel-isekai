@@ -186,6 +186,7 @@ test('initial state, new game and save restoration keep interaction getters link
   Object.assign(g, {
     audio: { setMusic: noop },
     clearMonsterFrames: noop,
+    capturedStrongholds: () => [],
     markExplored: noop,
     applyStrongholdOccupation: noop,
     reconcileProgress: noop,

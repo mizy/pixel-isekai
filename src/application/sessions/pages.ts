@@ -42,23 +42,29 @@ export function createPages() {
     return frame;
   }
   function nearest(p:Point,anchors:number,day=1,h=12):Interactable|null {
-    for(const s of secrets){
-      if(Math.hypot(s.x-p.x,s.y-p.y)>23)continue;
-      if(s.id==='vendor' && h>=4&&h<22)continue;
-      if(s.id==='return'&&!has('rescued'))continue;
-      if(s.id==='moon'&&!moonlit(day,h))continue;
-      if(s.id==='vine'&&has('vine')||s.id==='cave'&&!has('vine'))continue;
-      return {...s,kind:'object',r:23,id:'page_'+s.id};
+    let best: Interactable | null = null;
+    let bestD = Infinity;
+    for (const s of secrets) {
+      const d = Math.hypot(s.x - p.x, s.y - p.y);
+      if (d > 23 || d >= bestD) continue;
+      if (s.id === 'vendor' && h >= 4 && h < 22) continue;
+      if (s.id === 'return' && !has('rescued')) continue;
+      if (s.id === 'moon' && !moonlit(day,h)) continue;
+      if (s.id === 'vine' && has('vine') || s.id === 'cave' && !has('vine')) continue;
+      best = { ...s, kind:'object', r:23, id:'page_' + s.id };
+      bestD = d;
     }
-    for(const [i,s] of sketches.entries()){
-      if(i && !has('learn_'+sketches[i-1].id))continue;
-      const reach=i===0&&!has('learn_bridge')?50:29;
-      if(Math.hypot(s.x-p.x,s.y-p.y)>reach)continue;
-      const label=has(s.id)?'翻看画册':drawn(s.id)?
-        (anchors?'定稿 · 2 墨':'草稿 · 占领墨锚后定稿'):s.label+(i || has('learn_bridge')?' · 1 墨':' · 试笔');
-      return {...s,kind:'object',r:reach,id:'page_'+s.id,label};
+    for (const [i,s] of sketches.entries()) {
+      if (i && !has('learn_' + sketches[i-1].id)) continue;
+      const reach = i === 0 && !has('learn_bridge') ? 50 : 29;
+      const d = Math.hypot(s.x - p.x, s.y - p.y);
+      if (d > reach || d >= bestD) continue;
+      const label = has(s.id) ? '翻看画册' : drawn(s.id) ?
+        (anchors ? '定稿 · 2 墨' : '草稿 · 占领墨锚后定稿') : s.label + (i || has('learn_bridge') ? ' · 1 墨' : ' · 试笔');
+      best = { ...s, kind:'object', r:reach, id:'page_' + s.id, label };
+      bestD = d;
     }
-    return null;
+    return best;
   }
   function paint(id:string,anchors:number,pay:(ink:number)=>boolean){
     if(id==='return')return '谢谢你带我回来。第一夜起，每三夜月圆，月影湖南岸正中有路。';

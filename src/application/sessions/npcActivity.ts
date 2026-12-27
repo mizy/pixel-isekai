@@ -22,7 +22,10 @@ export function createNpcActivity(
         bestD = d;
       }
     }
-    return best ?? session.pages.nearest(p,session.capturedStrongholds().length,session.day,session.hours);
+    // A close page object should not lose to any ordinary object merely because its source is different.
+    // Preserve the old ordinary pick on exact ties and each owner's eligibility/radius.
+    const page = session.pages.nearest(p, session.capturedStrongholds().length, session.day, session.hours);
+    return page && Math.hypot(page.x - p.x, page.y - p.y) < bestD ? page : best;
   }
 
   const navigation = {
