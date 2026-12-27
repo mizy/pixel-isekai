@@ -3,6 +3,7 @@ import type { Lamp, WorldProp } from '../../data';
 import { PLACES, POIS, TILE } from '../../data';
 import type { landscape } from './landscape';
 import { NS, T, hash2, tileToWorld } from './tiles';
+import { decorateNorthRoad } from './north-road';
 
 export function settlement(context: ReturnType<typeof landscape>, hasStreets: boolean) {
   const {
@@ -151,6 +152,7 @@ export function settlement(context: ReturnType<typeof landscape>, hasStreets: bo
   addProp('sign', 162.5, 128, { variant: 1 });
   addProp('sign', 190.5, 163.2, { variant: 2 });
   addProp('sign', 161.5, 210, { variant: 3 });
+  decorateNorthRoad({ props, addLamp });
 
   // ---------- 9. 树木 ----------
   const isTreeAllowed = (tx: number, tz: number): boolean => {
