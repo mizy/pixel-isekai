@@ -2,6 +2,8 @@ import type { Assets, EnvAssets } from '../../assets';
 import type { Building } from '../../data';
 import { TILE } from '../../data';
 import { drawBuilding } from './buildings';
+import { isForestWatchpost } from './forest-watchpost';
+import { forestWatchpostJob } from './forest-watchpost-art';
 import type { worldLayout } from './layout';
 import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
@@ -38,6 +40,7 @@ export function townScenery(
   const jobs: DrawJob[] = [];
   const entries: { x: number; y: number; width: number; door: number; guild: boolean }[] = [];
   for (const b of buildings) {
+    if (isForestWatchpost(b)) {jobs.push(forestWatchpostJob(b));continue;}
     const x = b.tx * TILE,
       y = b.tz * TILE;
     const aiSprite =
