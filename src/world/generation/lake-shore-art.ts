@@ -1,5 +1,7 @@
 import type { DrawJob } from './townScenery';
 import { tileToWorld } from './tiles';
+import type { Building } from '../../data';
+import { LAKE_VILLAGE_EXTENSIONS } from './lake-village-extension';
 
 // Low woven fishing nets laid flat, rope coils and drying fish suggest an
 // inhabited shore without collision, a new market, or a new interaction.
@@ -43,4 +45,18 @@ export function addLakeShoreScenery(jobs: DrawJob[]): void {
   groundJob(204.0,69.7,net);
   groundJob(203.8,70.4,coils);
   groundJob(205.4,70.0,fry);
+}
+
+export function addLakeVillageWorkScenery(jobs: DrawJob[], buildings: readonly Building[]): void {
+  // If the transactional structure placement failed, do not create a fake workyard.
+  if (!LAKE_VILLAGE_EXTENSIONS.every(p => buildings.some(b=>b.kind==='house'&&b.tx===p.tx&&b.tz===p.tz)))return;
+  const place = (tx:number,tz:number,draw:(c:CanvasRenderingContext2D,x:number,y:number)=>void) => {
+    const x=tileToWorld(tx),y=tileToWorld(tz);
+    jobs.push({x0:x-16,x1:x+16,y0:y-9,y1:y+9,y,radius:0,ground:true,draw:c=>draw(c,x,y)});
+  };
+  // Off the through lane, flat nets and ropes suggest local fishing work.
+  place(222.0,78.6,net);
+  place(223.5,78.9,coils);
+  place(232.0,79.0,fry);
+  place(233.3,78.8,net);
 }
