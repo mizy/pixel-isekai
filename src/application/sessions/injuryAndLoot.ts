@@ -9,7 +9,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['pages', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
@@ -21,6 +21,7 @@ export function createInjuryAndLoot(
   session: Pick<
     PlayState,
     | 'particles'
+    | 'pages'
     | 'flight'
     | 'audio'
     | 'entities'
@@ -56,18 +57,22 @@ export function createInjuryAndLoot(
 
   let notifying = false;
   let listeners: Map<DamageListener, symbol> | null = null;
-  const onDamage = (listener: DamageListener) => {
-    const scene = listeners;
+  const subscribe = (scene: typeof listeners) => (listener: DamageListener) => {
+    if (scene !== listeners) return () => {};
     const token = scene?.get(listener) ?? Symbol();
     scene?.set(listener, token);
     return () => { if (scene?.get(listener) === token) scene.delete(listener); };
   };
-  const offDamage = (listener: DamageListener) => { listeners?.delete(listener); };
+  let onDamage = subscribe(null);
+  let offDamage = (_listener: DamageListener) => {};
   let cleanup: (() => void)[] = [];
   function resetDamageFeedback(active: boolean) {
     for (const off of cleanup) off();
     listeners?.clear();
     listeners = active ? new Map() : null;
+    const scene = listeners;
+    onDamage = subscribe(scene);
+    offDamage = listener => { scene?.delete(listener); };
     cleanup = active ? [
       onDamage(e => session.audio.play(e.sound)),
       onDamage(({ x, y, textOffset, dmg, color, crit, scale }) => session.addFloater(
@@ -104,13 +109,17 @@ export function createInjuryAndLoot(
       });
       return 'queued';
     }
+    if (source === 'sword') dmg += session.pages?.relics.setBonus() ?? 0;
     const { x, y } = m;
     const impact = monsterImpact(m, session.player, source, opts, m.hp <= dmg);
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision })) return null;
+    if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
+    const note = impact.defeat ? session.pages?.observe(m.kind) : undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     if (impact.defeat === 'monster') session.killMonster(m);
     if (scene === listeners && scene) {
+      if (note) present(() => session.addToast('画册收录 · ' + note));
       const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
       const event = Object.freeze({ x, y, dmg, source, ...style });
       notifying = true;
@@ -165,6 +174,12 @@ export function createInjuryAndLoot(
     session.addInk(m.inkDrop ?? (m.kind === 'slime' ? 1 : 2), m.x, m.y, defer);
 
     dropRewards(m, inDungeon, defer);
+    const relic=session.pages?.relics.drop(!!m.elite,session.rng.loot);
+    if(relic)defer(()=>{
+      session.burst(m.x,m.y-10,'#ffe79a',32);
+      session.addFloater(m.x,m.y-56,'★ '+relic,'#ffe79a');
+      session.addToast('自动佩戴 · '+relic);
+    });
 
     if (!inDungeon && (role === 'normal' || role === 'guard') && session.story.recordKill()) {
       defer(() => session.addToast('魔物倒下后会在 17 秒后，于原地一格一格重新拼合……', COLOR.text));
@@ -198,6 +213,7 @@ export function createInjuryAndLoot(
   function damagePlayer(dmg: number, from: Monster | null): void {
     const p = session.player;
     if (session.mode !== 'play') return;
+    if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0));
     const hit = session.vitals.damage(dmg, protectionFlags(p));
     if (!hit) return;
     const impact = playerImpact(p, session.skills.ward, from, hit);
@@ -215,6 +231,17 @@ export function createInjuryAndLoot(
       present(() => session.audio.play('shield'));
       return;
     }
+    if(impact.lethal){
+      const past=session.pages?.rewind();
+      if(past){
+        session.motion.respawn(past);
+        session.vitals.heal(past.hp);
+        present(()=>session.addToast('回忆指环 · 回到三秒前'));
+        return;
+      }
+    }
+    if(from)session.pages?.relics.queue(from,dmg,true);
+    session.pages?.hurt();
     if (impact.displacement) {
       const { dx, dy } = impact.displacement;
       session.motion.displace(session.activeCollision(), dx, dy);
@@ -235,5 +262,5 @@ export function createInjuryAndLoot(
       present(() => session.addToast('你被击倒了……', COLOR.red));
     }
   }
-  return { notifying: () => notifying || hitNotifying(), onDamage, offDamage, resetDamageFeedback, damageMonster, addInk, killMonster, damagePlayer };
+  return { notifying: () => notifying || hitNotifying(), get onDamage() { return onDamage; }, get offDamage() { return offDamage; }, resetDamageFeedback, damageMonster, addInk, killMonster, damagePlayer };
 }

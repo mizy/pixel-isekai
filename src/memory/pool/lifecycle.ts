@@ -7,7 +7,7 @@ import { createRows } from './columns';
 // key without any mutable global registry.
 const BINDING = Symbol('rowPoolBinding');
 
-type Entry = { handle: Handle; epoch: number };
+type Entry = { handle: Handle; epoch: number; retired?: Record<string, number> };
 type Binding = Record<symbol, unknown>;
 
 /**
@@ -16,7 +16,8 @@ type Binding = Record<symbol, unknown>;
  * shared attach / sync / release / releaseAll lifecycle over `createRows`.
  *
  * - Enrolled keys are getters in readonly mode. Only the owner may write rows.
- * - Leaving the active set writes the last values back as plain data before
+ * - Immutable views keep frozen getters backed by detached values after retirement.
+ * - For the other modes, leaving the active set writes the last values back as plain data before
  *   the slot is recycled, so retained references cannot write into the next
  *   occupant.
  * - An object can only be bound to one pool at a time. Attaching an object
@@ -29,7 +30,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
   arena: CpuArena,
   capacity: number,
   fields: readonly K[],
-  access: 'internal' | 'readonly' = 'internal',
+  access: 'internal' | 'readonly' | 'immutable' = 'internal',
 ) {
   const keys = [...fields];
   const rows = createRows(arena, capacity, keys);
@@ -47,6 +48,12 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     if ((value as unknown as Binding)[BINDING] !== undefined)
       throw new RangeError('Row object is already bound to another pool');
     if (!Object.isExtensible(value)) throw new TypeError('Row is not extensible');
+    if (access === 'immutable') {
+      // Freezing an accessor cannot fix its return value or disable its setter.
+      for (const descriptor of Object.values(Object.getOwnPropertyDescriptors(value))) {
+        if (!('value' in descriptor)) throw new TypeError('Invalid row accessor');
+      }
+    }
     for (const key of keys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (descriptor && (!descriptor.configurable || !('value' in descriptor) ||
@@ -60,7 +67,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
   function bind(value: T, entry: Entry) {
     for (const key of keys) Object.defineProperty(value, key, {
       enumerable: true, configurable: true,
-      get: () => rows.read(entry.handle, key),
+      get: () => entry.retired ? entry.retired[key] : rows.read(entry.handle, key),
       set: access === 'internal' ? (next: number) => rows.write(entry.handle, key, next) : undefined,
     });
     Object.defineProperty(value, BINDING, { value: owner, configurable: true });
@@ -97,12 +104,26 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
       commit() {
         const slot = rows.acquire(initial);
         if (!slot) throw new RangeError('Session entity capacity exceeded');
+        if (access === 'immutable') {
+          try { Object.freeze(value); } catch (error) {
+            rows.release(slot);
+            throw error;
+          }
+        }
         entry.handle = slot;
         active.set(value, entry);
       },
     };
   }
   function detach(value: T, handle: Handle) {
+    if (access === 'immutable') {
+      // The frozen shell keeps its own last values. Recycle only the private row.
+      const final = Object.create(null) as Record<string, number>;
+      for (const key of keys) final[key] = rows.read(handle, key);
+      active.get(value)!.retired = final;
+      rows.release(handle);
+      return;
+    }
     for (const key of keys)
       Object.defineProperty(value, key, {
         enumerable: true,
@@ -151,7 +172,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
         throw new RangeError('Session entity capacity exceeded');
       if (retained < active.size) {
         for (const [value, entry] of active) {
-          if (entry.epoch === epoch) continue;
+          if (entry.epoch === epoch || access === 'immutable') continue;
           if (!Object.getOwnPropertyDescriptor(value, BINDING)?.configurable ||
               keys.some(key => !Object.getOwnPropertyDescriptor(value, key)?.configurable))
             throw new TypeError('Enrolled row cannot be detached');

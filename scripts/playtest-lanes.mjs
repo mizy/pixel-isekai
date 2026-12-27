@@ -123,17 +123,30 @@ try {
   // 从起点沿主街过桥折回公会，使用真实方向键和交互。
   await p.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
   async function walk(key, axis, stop, dir) {
+    const start = await p.evaluate(axis => window.__pixelIsekai.game.player[axis], axis);
+    const distance = dir * (stop * 16 + 8 - start);
+    assert.ok(distance > 0);
+    const timeout = Math.ceil(distance / 24 * 1000) + 2500;
     await p.keyboard.down(key);
     try {
       await p.waitForFunction(
         ([axis, stop, dir]) => dir * (window.__pixelIsekai.game.player[axis] - stop) >= 0,
         [axis, stop * 16 + 8, dir],
-        { timeout: 6000 },
+        { timeout },
       );
     } finally {
       await p.keyboard.up(key);
     }
   }
+  // v1.15 starts with an unpainted crossing on the return leg.
+  assert.equal(await p.evaluate(() => window.__pixelIsekai.game.findInteractable()?.id), 'page_bridge');
+  await p.keyboard.press('e');
+  await p.waitForFunction(() => window.__pixelIsekai.game.pages.drawn('bridge'));
+  for (let i = 0; i < 3 && await p.evaluate(() => window.__pixelIsekai.game.mode === 'dialogue'); i++) {
+    await p.keyboard.press('e');
+    await p.waitForTimeout(220);
+  }
+  await p.waitForFunction(() => window.__pixelIsekai.game.mode === 'play');
   await walk('s', 'y', 178, 1);
   await walk('w', 'y', 155.7, -1);
   await walk('a', 'x', 154.6, -1);

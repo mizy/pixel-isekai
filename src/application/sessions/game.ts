@@ -69,12 +69,14 @@ export function Game(
   ) as PlayState;
   session.suppressImpacts = preview && suppressImpacts;
   const view = presentationFor(session);
-  const { notifying, resetDamageFeedback, ...injuries } = createInjuryAndLoot(
+  const injuries = createInjuryAndLoot(
     injuryAndLootPort(session), runtime.enqueueNextStep, session.combatEvents.notifying,
   );
+  const { notifying, resetDamageFeedback, ...damageCommands } = injuries;
   const decisions = createDecisionBatch();
+  const queries = createSceneQueries(sceneQueriesPort(session));
   const commands = {
-    ...createSceneQueries(sceneQueriesPort(session)),
+    ...queries,
     ...createPlayerCreation(playerCreationPort(session)),
     ...createNewAdventure(newAdventurePort(session)),
     ...createTitleMenu(titleMenuPort(session)),
@@ -93,7 +95,11 @@ export function Game(
     ...createNpcActivity(npcActivityPort(session)),
     ...createMonsterActivity(monsterActivityPort(session), decisions),
     ...createAttackResolution(attackResolutionPort(session), runtime.forecast),
-    ...injuries,
+    ...damageCommands,
+    get onFireHit() { return queries.onFireHit; },
+    get offFireHit() { return queries.offFireHit; },
+    get onDamage() { return injuries.onDamage; },
+    get offDamage() { return injuries.offDamage; },
     notifying,
     ...createInteraction(interactionPort(session)),
     ...createTownDialogue(townDialoguePort(session)),

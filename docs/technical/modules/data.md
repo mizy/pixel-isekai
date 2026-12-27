@@ -58,3 +58,11 @@ Projectile 可带只读 element，取值 fire 或 ice，缺省按 fire 处理。
 ## 不可变技能与表现
 
 从 data 入口读取 ACTIVE_SKILL_BY_ID、ACTIVE_SKILLS 和 SPELL_EFFECTS。表、条目、默认槽位和效果各阶段均冻结。技能的 presentation 标识映射到蓄力、飞行和命中参数。例如 SPELL_EFFECTS.ice 使用冰弹贴图、冷色拖尾、霜花和独立波形。切换已有元素只需替换引用，命中结算和订阅共用。数据域不持有动作、设备、音源或贴图实例。
+
+只读 `CONTROL_ICONS` 提供普攻、药水、行囊、交互、暂停的格号。主动技能按 `ACTIVE_SKILL_BY_ID[id].icon` 查询，格号按行排列，范围 0 到 23。不同主动技能和固定操作各有独立图案。装备与普攻可共用剑图标。格号只用于显示，存档仍保存技能 ID。
+
+townWeather(hours) 纯查询，14–16 时下雨，7–21 时开市。任务商店夜间仍接单。
+
+sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,y) 是时段和几何查询，不写入地图。
+
+技能规则直接给出火球前摇与 `FIREBALL_LIFETIME`，单位为秒。修改表现时长不改变结算。目录、索引、方向向量及其嵌套记录在导出前冻结，局内进度由调用方独立持有。拒绝以写共享配置的方式调节某一局的奖励。

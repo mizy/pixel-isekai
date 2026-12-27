@@ -62,13 +62,13 @@ export async function checkGrowth(page, check, shot) {
     test('switching retains both refinements', g.swordDamage() === dmg + 4 && g.levels.gale_dualblade === 1);
     const save = g.collectSave(2);
     const dirty = g.debugNormalizeSave({ ...save, ownedWeapons: [iron.id], levels: { iron_sword: 500, gale_dualblade: 2 }, side: 'bogus', items: { gel: -8 } });
-    test('v6 clamps levels by ownership, invalid quest and inventory', dirty.levels.iron_sword === 2 && !dirty.levels.gale_dualblade && dirty.side === 'idle' && dirty.items.gel === 0);
+    test('v7 clamps levels by ownership, invalid quest and inventory', dirty.levels.iron_sword === 2 && !dirty.levels.gale_dualblade && dirty.side === 'idle' && dirty.items.gel === 0);
     test('premature ending cannot enter old stage', g.debugNormalizeSave({ ...save, side: 'lit' }).side === 'idle');
     for (const version of [2,3,4,5]) {
       const old = g.debugNormalizeSave({ ...save, version, player: { ...save.player, x: 990 }, side: 'lit' });
-      test('v' + version + ' migration keeps stage and correct map', old.version === 6 && old.quest.stage === 3 && old.side === 'idle' && old.levels.iron_sword === 0 && old.player.x === (version === 2 ? 2568 : 990));
+      test('v' + version + ' migration keeps stage and correct map', old.version === 7 && old.quest.stage === 3 && old.side === 'idle' && old.levels.iron_sword === 0 && old.player.x === (version === 2 ? 2568 : 990));
     }
-    test('future save rejected', !g.importSaveText('{"version":7}', 2));
+    test('future save rejected', !g.importSaveText(JSON.stringify({version:save.version+1}), 2));
     const write = Storage.prototype.setItem;
     try {
       Storage.prototype.setItem = () => { throw Error('full'); };

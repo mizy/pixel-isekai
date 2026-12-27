@@ -1,3 +1,4 @@
+import { freezeData } from '../schemas/catalog';
 /**
  * 武器表（v1.6）：玩家已装备/持有的武器决定普攻 3 段连击的数值、速度、范围、击退与特效颜色。
  * 只描述数据，不持有状态；持有/装备状态存于 Game（并进入存档 v5 的 ownedWeapons / equipment.weapon）。
@@ -5,35 +6,35 @@
 export type WeaponId = 'apprentice_sword' | 'iron_sword' | 'gale_dualblade';
 
 export interface WeaponDef {
-  id: WeaponId;
-  name: string;
+  readonly id: WeaponId;
+  readonly name: string;
   /** 行囊/图标表索引（assets/ui/icons.png，16×16/格） */
-  icon: number;
+  readonly icon: number;
   /** 购置价（金币）；学徒短剑由格伦的铁匠铺剧情购置 */
-  price: number;
+  readonly price: number;
   /** 基础攻击加成（计入普攻基础伤害） */
-  atkBonus: number;
+  readonly atkBonus: number;
   /** 攻击速度倍率：>1 更快（缩短每段前摇/后摇与连段输入间隔） */
-  speed: number;
+  readonly speed: number;
   /** 3 段连击的伤害倍率（每段乘普攻基础伤害） */
-  comboScale: [number, number, number];
+  readonly comboScale: readonly [number, number, number];
   /** 每段攻击范围倍率（基准 34px） */
-  reach: number;
+  readonly reach: number;
   /** 每段扇形判定阈值（单位向量点积；越小越宽） */
-  arcDot: [number, number, number];
+  readonly arcDot: readonly [number, number, number];
   /** 每段击退倍率 */
-  knockback: number;
+  readonly knockback: number;
   /** 每段额外顿帧（秒）；负值为更轻快 */
-  stagger: number;
+  readonly stagger: number;
   /** 基础暴击率（0..1） */
-  crit: number;
+  readonly crit: number;
   /** 剑光/特效主色与高光色 */
-  color: string;
-  accent: string;
-  desc: string;
+  readonly color: string;
+  readonly accent: string;
+  readonly desc: string;
 }
 
-export const WEAPONS: readonly WeaponDef[] = Object.freeze([
+export const WEAPONS: readonly WeaponDef[] = freezeData([
   {
     id: 'apprentice_sword',
     name: '学徒短剑',
@@ -87,9 +88,9 @@ export const WEAPONS: readonly WeaponDef[] = Object.freeze([
   },
 ]);
 
-export const WEAPON_BY_ID: Record<WeaponId, WeaponDef> = Object.fromEntries(
+export const WEAPON_BY_ID: Readonly<Record<WeaponId, WeaponDef>> = Object.freeze(Object.fromEntries(
   WEAPONS.map((w) => [w.id, w]),
-) as Record<WeaponId, WeaponDef>;
+) as Record<WeaponId, WeaponDef>);
 
 export const DEFAULT_WEAPON_ID: WeaponId = 'apprentice_sword';
 

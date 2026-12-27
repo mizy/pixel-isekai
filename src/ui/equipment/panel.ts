@@ -75,6 +75,7 @@ export function drawEquipment(
   drawInnerBox(ctx, cx, sy, cw, 34, 0.58);
   view.stats.forEach((st, i) => {
     const sx = cx + 12 + i * 96;
+    if (i === 2) drawInnerBox(ctx, sx-8, sy, 92, 34, 0.85);
     drawText(ctx, st.label, sx, sy + 3, 10, COLOR.textDim, 'left', 500, false);
     drawText(ctx, st.value, sx, sy + 16, 12, COLOR.text, 'left', 700, false);
   });

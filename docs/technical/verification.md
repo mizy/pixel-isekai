@@ -18,7 +18,7 @@ pnpm ai-art:build -- --only hero,hero-civil                              # 切�
 
 回归依赖本机 Chrome 和项目内的 playwright-core。`scripts/playtest-v17.mjs` 使用隔离槽位覆盖交易、支线、存档异常、地图分块与碰撞。回归中使用测试夹具，正常输入 E2E 独立验收。
 
-`scripts/playtest.mjs` 覆盖：标题（v1.2 菜单 + v1.6 动作表加载）→ 新游戏/槽位（v6 存档默认字段）→ 现代幕 key art/热点/手机相机特写/便签/窗/画布/转场（或跳过回放卡）→ 落镇冲锋衣（J/K 拦截、0 金币、0 药水、无剑无魔法）→ 罗兰/世界边缘劝回 → 米拉登记预支 20 → 格伦买剑（J 解锁）→ 莉莉买衣（换装、0 金币、冲锋衣入包）→ 露娜学火球（K 解锁）→ 米拉接清剿 + 试用药 → 首次击杀/17 秒刷新 → 3 杀尾款 → **v1.6 自动锁定/3 段连击/跳斩/火球自动瞄准** → 地牢入口 → 艾拉 → 技能点/像素改写 → **技能页 3 槽切换与技能升级数值** → 两处据点 → reload → 夜潮守住/失败/加固/修补/补给 → 地牢/哥布林王三阶段/镇子定稿 → 行囊/卷轴/**装备页武器购买切换与时装切换**/商店/暂停/帮助/音效/药水/采药 → 存档导出/非法导入/v1 旧档迁移（推导 v5 武器/时装/技能槽）/合法导入/删除/读取 → 终章（8:47 惊醒）→ 通关画面 → 后日谈（传送门/卷轴 v1.2 口径）→ reload → 触屏 844×390（8 键布局/紧凑 HUD/触屏跳斩/跳过回放卡/对话隐藏控件）。报告：`.shots/playtest-v17-report.json`、`.verify/v17-playtest-report.json`、`.verify/v17-exported-save-slot1.json`；截图 `.shots/v17-*.png`。
+`scripts/playtest.mjs` 覆盖：标题（v1.2 菜单 + v1.6 动作表加载）→ 新游戏/槽位（v7 存档默认字段）→ 现代幕 key art/热点/手机相机特写/便签/窗/画布/转场（或跳过回放卡）→ 落镇冲锋衣（J/K 拦截、0 金币、0 药水、无剑无魔法）→ 罗兰/世界边缘劝回 → 米拉登记预支 20 → 格伦买剑（J 解锁）→ 莉莉买衣（换装、0 金币、冲锋衣入包）→ 露娜学火球（K 解锁）→ 米拉接清剿 + 试用药 → 首次击杀/17 秒刷新 → 3 杀尾款 → **v1.6 自动锁定/3 段连击/跳斩/火球自动瞄准** → 地牢入口 → 艾拉 → 技能点/像素改写 → **技能页 3 槽切换与技能升级数值** → 两处据点 → reload → 夜潮守住/失败/加固/修补/补给 → 地牢/哥布林王三阶段/镇子定稿 → 行囊/卷轴/**装备页武器购买切换与时装切换**/商店/暂停/帮助/音效/药水/采药 → 存档导出/非法导入/v1 旧档迁移（推导 v5 武器/时装/技能槽）/合法导入/删除/读取 → 终章（8:47 惊醒）→ 通关画面 → 后日谈（传送门/卷轴 v1.2 口径）→ reload → 触屏 844×390（8 键布局/紧凑 HUD/触屏跳斩/跳过回放卡/对话隐藏控件）。报告：`.shots/playtest-v17-report.json`、`.verify/v17-playtest-report.json`、`.verify/v17-exported-save-slot1.json`；截图 `.shots/v17-*.png`。
 
 ## 架构约束与夹具
 
@@ -124,7 +124,7 @@ node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
 
 沿用[提交与 Pages 发布检查](release-gate.md)。两份 HTML 都带有 `meta[name=pixel-build]`，生产构建从 GitHub Actions 取得提交 SHA。先确认本地提交检查、推送前 Chrome 试玩、远端构建和部署全部成功，再用新建的 Chrome 临时上下文检查线上页面。
 
-完整试玩的游戏逻辑尺寸为 480×270。推送前在本地使用 3 倍桌面画面和 844×390 触屏模拟。需要复验 2 倍桌面画面及逐张截图日志时可运行 `GITHUB_ACTIONS=true pnpm playtest http://127.0.0.1:5184/pixel-isekai/`。此兼容选项只影响试玩工具，Pages 不再运行试玩。
+完整试玩的游戏逻辑尺寸为 480×270。推送前在本地使用 3 倍桌面画面和 844×390、568×320 触屏模拟。触屏在标题、存档、序章和暂停验证画布输入，在进镇后检查按键边界、技能图标、冷却和行囊开关。需要复验 2 倍桌面画面及逐张截图日志时可运行 `GITHUB_ACTIONS=true pnpm playtest http://127.0.0.1:5184/pixel-isekai/`。此兼容选项只影响试玩工具，Pages 不再运行试玩。
 
 ```bash
 pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
@@ -135,3 +135,11 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ## 全角色与环境动画验证
 
 运行 `pnpm test` 检查端口读写、直接传递会话、跨域写入、应用层绘制和生命周期。运行 `pnpm build` 后用 `pnpm test:renderer` 检查真实怪物帧上传、装饰周期、静止时间、水草和缓存释放。用 `pnpm test:web-art` 核对 752 格与对话手势，用 `pnpm test:studio` 核对 16 组素材导入。
+
+运行 `node tests/e2e/living-pages.mjs` 在临时 Vite 服务和独立 Chrome 上验证触屏补绘、实际碰撞、家园、洞穴、夜商、秘径、装备与跨夜定稿，结果在 `.verify/living.json` 和 `.shots/pages-*.png`。场景定位、时钟、资源和战斗条件使用本地预览夹具，交互采用触屏和键盘。主线脚本也使用传送、回血和关卡辅助。
+
+### v1.15.1 整合回归
+
+先运行 `pnpm test` 和 `pnpm build`。再用 `node tests/e2e/foundation.mjs` 和 `node tests/e2e/living-pages.mjs` 在正式构建的独立 Chrome 预览中检查基础玩法和补绘。街道往返先通过交互完成断桥。两条路线的等待上界按距离和初始步速 24 像素每秒计算，保持原落点、碰撞、缓存和对白断言。
+
+`tests/integration/gameplay-presets.test.mjs` 对照真实与替换的表现预设，检查命中时刻和次数。run-replacement 覆盖旧场景订阅与只读弹道，forecast-backend 和 forecast-lease 覆盖释放异常、逆序完成、三组槽位及满槽拒绝。桌面降速和触屏模拟单独记录，真机与独立验收仍需单独取证。

@@ -47,6 +47,7 @@ export function planOutfitChange(current: OutfitId, ownsAdventurer: boolean): Ou
 export type EquipmentSnapshot = Readonly<{
   equipment: Readonly<{
     sword: boolean;
+    sheathed?: boolean;
     cloak: boolean;
     amulet: boolean;
     boots: boolean;
@@ -100,7 +101,7 @@ export function createEquipment() {
   function cycleWeapon(alternate: boolean) {
     const { sword, weapon } = state.equipment;
     const plan = planWeaponChange({ sword, current: weapon, alternate, owned: state.ownedWeapons });
-    if (plan.kind === 'equip') equip({ weapon: plan.id });
+    if (plan.kind === 'equip') equip({ weapon: plan.id, sheathed: false });
     return plan;
   }
 
@@ -151,6 +152,11 @@ export function createEquipment() {
     grantAccessory(id: 'amulet' | 'boots') {
       if (id === 'amulet') equip({ amulet: true });
       if (id === 'boots') equip({ boots: true });
+    },
+    toggleWeapon() {
+      if (!state.equipment.weapon || !state.ownedWeapons.includes(state.equipment.weapon)) return false;
+      equip({ sheathed: !state.equipment.sheathed });
+      return true;
     },
     cycleWeapon,
     cycleOutfit,

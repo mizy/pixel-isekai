@@ -18,18 +18,21 @@ export function createCombat<T>(rules: {
     sequence = 0,
     epoch = 0;
 
-  function onHit(listener: HitListener) {
-    if (destroyed) return () => {};
-    const token = listeners.get(listener) ?? Symbol();
-    listeners.set(listener, token);
-    return () => {
-      if (listeners.get(listener) === token) listeners.delete(listener);
-    };
+  function source(scene: number) {
+    function onHit(listener: HitListener) {
+      if (destroyed || scene !== epoch) return () => {};
+      const token = listeners.get(listener) ?? Symbol();
+      listeners.set(listener, token);
+      return () => {
+        if (listeners.get(listener) === token) listeners.delete(listener);
+      };
+    }
+    function offHit(listener: HitListener) {
+      if (!destroyed && scene === epoch) listeners.delete(listener);
+    }
+    return Object.freeze({ onHit, offHit, onFireHit: onHit, offFireHit: offHit });
   }
-  function offHit(listener: HitListener) {
-    listeners.delete(listener);
-  }
-  const events = Object.freeze({ onHit, offHit, onFireHit: onHit, offFireHit: offHit });
+  let events = source(epoch);
   function resolver(scene: number) {
     return (projectile: object, target: T, position: Position, damage: number, critical = false,
       element: HitEvent['element'] = 'fire') => resolve(scene, projectile, target, position, damage, critical, element);
@@ -85,6 +88,7 @@ export function createCombat<T>(rules: {
   }
   function enterScene() {
     resolveFire = resolver(++epoch);
+    events = source(epoch);
     listeners.clear();
   }
   function destroy() {
@@ -96,7 +100,7 @@ export function createCombat<T>(rules: {
     notifying: () => dispatching,
     listenerCount: () => listeners.size,
     sceneGeneration: () => epoch,
-    events,
+    get events() { return events; },
     get resolveFire() { return resolveFire; },
     cancel,
     enterScene,

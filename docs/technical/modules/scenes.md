@@ -59,3 +59,11 @@ worldSceneFor 在生产接入 createWorldDetails(view)，场景转换以快照�
 ## 场景内动画贴图复用
 
 场景通过 world 公开的 visitMotion 与 paintMotion 缓存至多 20 张小纹理，视口移动、换相位和切场更新放置列表。旧列表及纹理不重绘。仅提供 drawMotion 的输入继续分块离屏加工。独立精灵减少外部图片复制，代价是更多实例上传。chargeLight 为可选只读手部光源，前摇结束或死亡后不再提交，低档由场景关闭光照。
+
+标题按 `menu.view.items.length` 调用 ui 的 `TITLE_UI.rowY` 定位点击，行间空隙不激活选项。进入存档模式仅绘制 `drawTitleBackdrop` 和存档面板，使用 `SLOTS_UI` 命中按钮。确认框独占输入，取消不写入存档。
+
+Presentation 新增只读 day 和 drawn(id) 用于小屋、画册和遗物绘制。
+
+undoReady 由会话按三秒窗口、学习进度、冷却和剩余墨派生。地牢与大世界复用交互命令，读档和切场景清空历史。
+
+大世界按可见区域将补绘、城镇、天气与装备效果做成局部离屏纹理。缓存键随补绘进度、时段或动画相位更新。已提交的纹理不原地重绘。世界位置与遮挡顺序由 graphics 的 WebGPU 精灵通道处理，家园菜单属于 HUD。

@@ -175,7 +175,7 @@ test('暂停和二级帮助只推进界面时钟，恢复不追赶暂停时间',
   const { createControls } = await application('sessions/controls');
   const g = {
     mode: 'pause', time: 1, uiTime: 1, simTick: 0, playTime: 0, saveTimer: 9,
-    input: { wasPressed: () => false, takeClick: () => null, endFrame() {} },
+    input: { isDown: () => false, wasPressed: () => false, takeClick: () => null, endFrame() {} },
     audio: { updateMusic() {} }, updateEffectsInMenus() {}, updatePause() {}, updatePlay() {},
   };
   Object.assign(g, createControls(g));

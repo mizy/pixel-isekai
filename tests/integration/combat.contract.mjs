@@ -5,7 +5,7 @@ function scene(){
   const actors=createCharacters(2);
   const target=actors.spawn(100,12,18);
   const owner=createCombat({identify:id=>id.slot,tick:()=>2,damage:actors.applyDamage});
-  return {actors,owner,target,events:owner.events,health:()=>actors.health(target)};
+  return {actors,owner,target,get events(){return owner.events;},health:()=>actors.health(target)};
 }
 export function run(scenario){
   const a=scene(),b=scene();

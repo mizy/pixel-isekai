@@ -53,8 +53,11 @@ try {
     assert(info.stable && !info.holes && info.cache <= 12);
     assert(info.heroPixels >= 75 && info.heroPixels <= 86);
     samples.push(info.hash);
+    const start = await page.evaluate(() => window.__pixelIsekai.game.player.y);
+    assert.ok(start < 174 * 16);
+    const timeout = Math.ceil((174 * 16 - start) / 24 * 1000) + 2500;
     await page.keyboard.down('s');
-    await page.waitForFunction(() => window.__pixelIsekai.game.player.y > 174 * 16, null, { timeout: 5500 });
+    await page.waitForFunction(() => window.__pixelIsekai.game.player.y > 174 * 16, null, { timeout });
     await page.keyboard.up('s');
     assert.deepEqual(errors, []);
     await page.close();

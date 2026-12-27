@@ -1,5 +1,6 @@
 import { type ActiveSkillId, type OutfitId } from '../../data';
 import {
+  ACTIVE_SKILL_IDS, ACTIVE_SKILL_BY_ID,
   DEFAULT_OUTFIT_ID,
   DEFAULT_SKILL_SLOTS,
   DEFAULT_WEAPON_ID,
@@ -61,6 +62,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.skillPoints = int(raw.skillPoints, 0, 0, 999);
   const sk = rec(raw.skills);
   d.skills = {
+    ...(sk.power ? {power: int(sk.power, 0, 0, 3)} : {}),
+    ...(sk.guard ? {guard: int(sk.guard, 0, 0, 3)} : {}),
     slash: int(sk.slash, 0, 0, 3),
     fire: int(sk.fire, 0, 0, 3) satisfies number,
     ward: int(sk.ward, 0, 0, 3),
@@ -99,6 +102,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (outfit === 'starlight') outfit = DEFAULT_OUTFIT_ID;
   if (outfit === 'adventurer' && !ownsAdventurer) outfit = DEFAULT_OUTFIT_ID;
   d.equipment = {
+    ...(weapon && eq.sheathed === true ? {sheathed:true} : {}),
     sword: equippedSword || ownedWeapons.length > 0,
     cloak: ownsAdventurer,
     amulet: bool(eq.amulet, fromV1),
@@ -111,13 +115,18 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const rawSlots = Array.isArray(raw.skillSlots) ? raw.skillSlots : [];
   const slots: ActiveSkillId[] = [];
   for (const s of rawSlots) {
-    if (isActiveSkillId(s) && slots.length < 3) slots.push(s);
+    if (isActiveSkillId(s) && !slots.includes(s) && slots.length < 3) slots.push(s);
   }
   for (const s of DEFAULT_SKILL_SLOTS) {
     if (slots.length >= 3) break;
-    slots.push(s);
+    if (!slots.includes(s)) slots.push(s);
   }
   d.skillSlots = slots;
+  const skillTimers = rec(raw.skillCooldowns);
+  for (const id of ACTIVE_SKILL_IDS) {
+    const remaining = num(skillTimers[id], 0, 0, ACTIVE_SKILL_BY_ID[id].cooldown);
+    if (remaining > 0) (d.skillCooldowns ??= {})[id] = remaining;
+  }
   const it = rec(raw.items);
   d.items = {
     herb: int(it.herb, 0, 0, ITEM_LIMITS.herb),
@@ -216,5 +225,9 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.seenRegions = Array.isArray(raw.seenRegions)
     ? raw.seenRegions.filter((r): r is string => typeof r === 'string').slice(0, 32)
     : [];
+  const timers=rec(raw.pageCooldowns);
+  d.pageCooldowns={ring:num(timers.ring,0,0,90),undo:num(timers.undo,0,0,15)};
+  d.pages = raw.version>=7 && Array.isArray(raw.pages) ? [...new Set(raw.pages.filter((v):v is string=>
+    typeof v==='string' && /^[a-z0-9_]{1,48}$/.test(v)))].slice(0,256) : [];
   return d;
 }

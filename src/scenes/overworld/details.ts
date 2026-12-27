@@ -1,3 +1,6 @@
+import { paintPages, paintRelics } from './pagePainting';
+import { paintRain, street } from './town';
+import { moonlit, townWeather } from '../../data';
 import { drawPickup } from '../../assets';
 import { PLACES, POIS, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintProjectiles } from '../../effects';
@@ -6,6 +9,15 @@ import { drawPoiSprite, paintMotion } from '../../world';
 import { drawWarning } from '../dungeon/level';
 import type { Presentation } from './presentation';
 import type { SceneSnapshot } from './snapshot';
+
+const sketchFlags = Object.freeze(['bridge','stone','tree','lamp','learn_bridge','learn_stone','learn_tree']);
+const relicFlags = Object.freeze(['pet','tail','blade','brush','ring','staff','cloak']);
+const caveFlags = Object.freeze(['vine','cave']);
+function pageKey(drawn: (id: string) => boolean, flags: readonly string[]) {
+  let key = 0;
+  for (const flag of flags) key = key * 2 + Number(drawn(flag));
+  return String(key);
+}
 
 type Paint = (ctx: CanvasRenderingContext2D, left: number, top: number) => void;
 
@@ -22,10 +34,11 @@ function bake(width: number, height: number, paint: Paint, left = 0, top = 0): S
 }
 
 export function createWorldDetails(view: Pick<Presentation,
-  'world' | 'lowDetail' | 'dungeon' | 'player' | 'flags' | 'poiFound' | 'interactables' |
+  'assets' | 'day' | 'world' | 'lowDetail' | 'dungeon' | 'player' | 'flags' | 'poiFound' | 'interactables' |
   'monsters' | 'pickups' | 'arcFx' | 'reviveFxT' | 'suppressImpacts' | 'hours' | 'nightFactor' |
   'renderSlash' | 'renderRespawnFx' | 'renderReviveFx' | 'renderStrongholdAnchors' | 'renderFinaleOmen'
->) {
+> & Partial<Pick<Presentation, 'drawn'>>) {
+  const pages = new Map<string, { key: string; texture: SceneTextureRef }>();
   const motion = new Map<string, WorldSprite>();
   const glyphs = new Map<number, SceneTextureRef>();
   let visibleWind: readonly WorldSprite[] | undefined;
@@ -64,6 +77,44 @@ export function createWorldDetails(view: Pick<Presentation,
       sprites.push({ id, x: camera.x, y: camera.y, width: viewport.width, height: viewport.height,
         texture, alpha, anchorX: 0, anchorY: 0, sortY: 10000 });
     if (sceneId === 'world') {
+      if (view.drawn) {
+        const { drawn, hours, day, assets } = view;
+        // Small world-space textures. Never bake the whole viewport or the player into a tile.
+        const tile = (id: string, x: number, y: number, size: number, key: string, paint: Paint, sortY = -1) => {
+          if (!visible(x, y, size / 2)) return;
+          const old = pages.get(id);
+          if (old?.key !== key) {
+            pages.set(id, { key, texture: bake(size, size, paint, x - size / 2, y - size / 2) });
+          }
+          sprites.push({ id, x, y, sortY, width: size, height: size, anchorY: 0.5, texture: pages.get(id)!.texture });
+        };
+        const page: Paint = (ctx, left, top) => paintPages(ctx, left, top, drawn, day, hours, assets, time);
+        tile('sketches', 2548, 2528, 144, pageKey(drawn, sketchFlags), page);
+        tile('vine', 4200, 2652, 104, pageKey(drawn, caveFlags), page);
+        if (moonlit(day, hours)) tile('moon', 3080, 996, 224, 'moon', page);
+        tile('home', 2648, 2240, 80, String(drawn('pet')) + Math.floor(hours * 4), page);
+        if (hours >= 22 || hours < 4) tile('vendor', 4424, 3192, 64, phase, page, 3208);
+        if (drawn('rescued')) tile('traveler', 2680, 2888, 64, phase, page, 2904);
+        const { rain, open } = townWeather(hours);
+        tile('street', 2568, 2640, 168, phase + rain + open,
+          (ctx, x, y) => street(ctx, x, y, hours, time, 168, 168, assets), 2654);
+        if (rain) {
+          const size = 128;
+          const rainKey = 'rain:' + phase;
+          let texture = trails.get(rainKey);
+          if (!texture) {
+            texture = bake(size, size, ctx => paintRain(ctx, time, size, size));
+            trails.set(rainKey, texture);
+          }
+          for (let dy = 0; dy < viewport.height; dy += size)
+            for (let dx = 0; dx < viewport.width; dx += size)
+              sprites.push({ id: 'rain:' + dx + ':' + dy, texture, x: camera.x + dx, y: camera.y + dy,
+                anchorX: 0, anchorY: 0, width: size, height: size, sortY: 9999 });
+        }
+        const gear = pageKey(drawn, relicFlags);
+        if (gear !== '0') tile('relics', p.x, p.y - 14, 164, phase + gear + (hours >= 18 || hours < 7),
+          ctx => paintRelics(ctx, 82, 96, drawn, hours, time), p.y + 1);
+      }
       const shade = lit ? 0 : view.nightFactor();
       if (shade > 0) {
         let night = icons.get('night');

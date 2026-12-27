@@ -54,7 +54,7 @@ export function createMenuEnvironment(
     if (freezesWorld(session.mode)) return;
     if (session.reviveFxT > 0) session.reviveFxT = Math.max(0, session.reviveFxT - dt);
     compact(session.toasts, (t) => {
-      t.t -= dt;
+      if (t === session.toasts[0] && !session.thought) t.t -= dt;
       return t.t > 0;
     });
     compact(session.floaters, (f) => {

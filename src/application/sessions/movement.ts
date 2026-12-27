@@ -1,10 +1,10 @@
 import { sessionPort } from './ports';
-import { COLOR, H, TILE, W, WORLD } from '../../data';
+import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { BOOTS_SPEED_BONUS } from './rules';
 
 export const movementPort = sessionPort(
-  ['flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -99,7 +99,7 @@ export function createMovement(
       session.down('arrowleft') ||
       session.down('arrowright') ||
       session.down('shift');
-    if (anyKey) session.hintBarT = 4;
+    if (anyKey) session.hintBarT = Math.min(1,session.hintBarT);
   }
 
   function updatePlay(dt: number): void {
@@ -107,8 +107,30 @@ export function createMovement(
     // 丢弃探索态里的画布点击，避免之后打开对话/交易时被误当成一次点击
     session.input.takeClick();
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
-    if (session.worldClock.advance(dt)) session.onNewDay();
+    if (session.worldClock.advance(dt)) {
+      if(session.pages.midnight())session.addToast('午夜 · 未定稿的笔迹褪去了');
+      session.onNewDay();
+    }
+    if(onLake(session.player.x,session.player.y)&&session.player.y<1088&&!moonlit(session.day,session.hours)){
+      session.motion.teleport({x:3080,y:1096});
+      session.pages.clear();
+      session.addToast('月色褪去，浪花将你送回岸边。');
+    }
+    session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);
+    const a = session.attention;
+    const p = session.player;
+    const target = session.inDungeon ? null : session.questTargetPos();
+    const goal = session.quest.stage + (target?.label ?? '');
+    const distance = target ? Math.hypot(p.x-target.x,p.y-target.y) : Infinity;
+    if (goal !== a.goal || distance < a.best - 24 || session.hintBarT >= 9.8) {
+      a.goal = goal;
+      a.best = distance;
+      a.idle = 0;
+    } else a.idle += dt;
+    const fighting = p.attackT > 0 || p.hurtT > 0 || p.castT > 0 || p.comboT > 0;
+    a.combat = Math.max(0, Math.min(1, a.combat + dt * (fighting ? 6 : -0.35)));
+
     session.updateStrongholdEconomy();
     session.updateTides(dt);
     // 先判定本帧是否开战。结算后逐条展示，合并同一据点相同的实际收益。
@@ -139,6 +161,7 @@ export function createMovement(
     }
     if (session.pressed('h')) session.drinkPotion();
 
+    if(undoWound())return;
     // 交互
     if (session.pressed('e') || session.pressed('space')) {
       const target = session.findInteractable();
@@ -181,7 +204,6 @@ export function createMovement(
     }
 
     // 相机
-    const p = session.player;
     const targetCamX = session.debugCamPos
       ? session.debugCamPos.x
       : Math.max(0, Math.min(WORLD - W, p.x - W / 2));
@@ -196,6 +218,20 @@ export function createMovement(
     }
   }
 
+  function undoWound(){
+    if(session.pages.canUndo() && (session.pressed('e')||session.pressed('space'))){
+      const frame=session.pages.undo(()=>session.inventory.spend({ink:1}));
+      if(frame){
+        session.motion.teleport(frame);
+        session.vitals.heal(Math.max(0,frame.hp-session.player.hp));
+        session.addToast('撤销 · 伤势与位置已恢复');
+        session.saveNow();
+        return true;
+      }
+    }
+    return false;
+  }
+
   function updateDungeonPlay(dt: number): void {
     if (!session.dungeon) {
       session.inDungeon = false;
@@ -206,6 +242,7 @@ export function createMovement(
     }
     session.updateWorldAmbient(dt);
     session.input.takeClick();
+    session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);
 
     if (session.pressed('b') || session.pressed('tab')) {
@@ -223,6 +260,7 @@ export function createMovement(
     }
     if (session.pressed('h')) session.drinkPotion();
 
+    if(undoWound())return;
     if ((session.pressed('e') || session.pressed('space')) && session.dungeonExitPrompt()) {
       session.exitDungeon(true);
       return;

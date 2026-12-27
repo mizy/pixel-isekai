@@ -1,0 +1,156 @@
+import { createRelics } from './relics';
+import { type MonsterKind,secrets,moonlit,sketches, type Interactable } from '../../data';
+
+type Point = Readonly<{x:number;y:number}>;
+type Frame = Point & {hp:number; at:number};
+export function createPages() {
+  const marks = new Set<string>();
+  const has = (id:string)=>marks.has(id);
+  const relics=createRelics(has,id=>marks.add(id));
+  const drawn = (id:string)=>has(id)||has('wet_'+id);
+  const history:Frame[]=[];
+  let clock=0;
+  let hurtUntil=0;
+  let cooldown=0;
+  function clear() {
+    relics.clear();
+    history.length=0;
+    hurtUntil=0;
+  }
+  function restore(values:readonly string[]=[],timers?:Readonly<{ring:number;undo:number}>) {
+    clear();
+    relics.reset(timers?.ring);
+    marks.clear();
+    for(const id of values) marks.add(id);
+    clock=0;
+    cooldown=timers?.undo??0;
+  }
+  function advance(dt:number,p:Point & {hp:number}) {
+    clock+=dt;
+    if(!history.length || clock-history[history.length-1].at>=0.05)
+      history.push({x:p.x,y:p.y,hp:p.hp,at:clock});
+    while(history.length>1 && history[1].at<=clock-3) history.shift();
+  }
+  function canUndo(){
+    return has('learn_lamp') && clock<hurtUntil && clock>=cooldown && history.length>0;
+  }
+  function undo(pay:()=>boolean){
+    if(!canUndo() || !pay()) return;
+    const frame=history[0];
+    clear();
+    cooldown=clock+15;
+    return frame;
+  }
+  function nearest(p:Point,anchors:number,day=1,h=12):Interactable|null {
+    for(const s of secrets){
+      if(Math.hypot(s.x-p.x,s.y-p.y)>23)continue;
+      if(s.id==='vendor' && h>=4&&h<22)continue;
+      if(s.id==='return'&&!has('rescued'))continue;
+      if(s.id==='moon'&&!moonlit(day,h))continue;
+      if(s.id==='vine'&&has('vine')||s.id==='cave'&&!has('vine'))continue;
+      return {...s,kind:'object',r:23,id:'page_'+s.id};
+    }
+    for(const [i,s] of sketches.entries()){
+      if(i && !has('learn_'+sketches[i-1].id))continue;
+      const reach=i===0&&!has('learn_bridge')?50:29;
+      if(Math.hypot(s.x-p.x,s.y-p.y)>reach)continue;
+      const label=has(s.id)?'翻看画册':drawn(s.id)?
+        (anchors?'定稿 · 2 墨':'草稿 · 占领墨锚后定稿'):s.label+(i || has('learn_bridge')?' · 1 墨':' · 试笔');
+      return {...s,kind:'object',r:reach,id:'page_'+s.id,label};
+    }
+    return null;
+  }
+  function paint(id:string,anchors:number,pay:(ink:number)=>boolean){
+    if(id==='return')return '谢谢你带我回来。第一夜起，每三夜月圆，月影湖南岸正中有路。';
+    if(id==='vine'){
+      if(has(id))return '已开';
+      if(!has('learn_stone'))return '先回镇里学会擦除巨石。';
+      if(!pay(1))return '还差一墨';
+      marks.add(id);
+      return '藤幕后露出一间岩洞，石壁刻着「精英守着能逆转生死的戒指」。';
+    }
+    if(id==='vendor'||id==='moon'||id==='cave'){
+      const key=id==='vendor'?'cloak':id==='moon'?'staff':'brush';
+      if(has(id)||has(key))return '这一页已经收进画册了。';
+      if(id==='vendor'&&!pay(4))return '夜商：四滴墨，换一件萤火斗篷。';
+      marks.add(id);
+      return '自动佩戴 · '+relics.award(key);
+    }
+    const i=sketches.findIndex(s=>s.id===id);
+    if(i<0 || (i && !has('learn_'+sketches[i-1].id)))return '这一笔还没学会';
+    if(has(id))return '画册 · '+sketches.filter(s=>has(s.id)).map(s=>s.label).join('、');
+    if(drawn(id)){
+      if(!anchors)return '午夜草稿会褪色。占领墨锚后再来，用两滴墨定稿。';
+      if(!pay(2))return '定稿还需两滴墨';
+      marks.delete('wet_'+id);
+      marks.add(id);
+      return '墨锚已锁住这一页，往后每一夜都会留下。';
+    }
+    if((i || has('learn_bridge')) && !pay(1))return '缺墨了，镇外击败魔物再来。';
+    marks.add('wet_'+id);
+    marks.add('learn_'+id);
+    return ['桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
+  }
+  const creatures:Record<MonsterKind,string>={
+    slime:'史莱姆 · 跃起后侧闪',goblin:'哥布林 · 绕过正面挥砍',
+    eraser:'擦除团 · 在墨锚前拦截',goblin_king:'墨王 · 躲开蓄力范围',
+  };
+  function observe(kind:MonsterKind){
+    if(has('seen_'+kind))return;
+    marks.add('seen_'+kind);
+    return creatures[kind];
+  }
+  function greet(id:string){
+    if(has('today_'+id))return;
+    marks.add('today_'+id);
+    const rank=[1,2,3].find(i=>!has('bond_'+id+'_'+i));
+    if(!rank)return;
+    marks.add('bond_'+id+'_'+rank);
+    return rank;
+  }
+  function home(){
+    const entries=Object.entries(creatures).filter(([id])=>has('seen_'+id)).map(([,text])=>text);
+    const friends=[...marks].filter(id=>id.startsWith('bond_')&&id.endsWith('_1')).length;
+    const first=!has('pet');
+    marks.add('pet');
+    const ready=friends>=3&&entries.length>=2&&has('learn_lamp');
+    const lines=[first?'你把我画在窗台，说明天就回来画尾巴。我叫小满，在这张纸上等了你十五年。':
+      '我把爪印留在每个你走过的地方。今天的故事，能讲给我听吗？'];
+    if(ready){
+      lines.push(has('tail')?'你看，我的尾巴又长出一颗星星。':'你画上最后一截尾巴。小满跃下窗台，第一次在纸上投下了影子。');
+      marks.add('tail');
+    }else lines.push('教我认两种魔物，结识三位镇民，再把广场的灯临摹下来，好吗？');
+    lines.push('画册 · '+friends+' 位朋友，'+entries.length+' 种生物。小满跟随，生命与魔力已恢复。');
+    if(entries.length)lines.push(entries.join('　'));
+    const items=relics.list();
+    if(items.length)lines.push(items.join('　')+(relics.setBonus()?'　残墨套装 · 剑伤 +2':''));
+    return lines;
+  }
+  function midnight(){
+    for(const id of marks) if(id.startsWith('today_'))marks.delete(id);
+    let faded=false;
+    for(const id of marks) if(id.startsWith('wet_')) { marks.delete(id); faded=true; }
+    clear();
+    return faded;
+  }
+  function blocked(x:number,y:number,r:number){
+    const dx=Math.abs(x-4200);
+    if(dx<42+r && y>2608-r && y<2696+r &&
+      (!has('vine')||dx>34-r||y<2618+r||(y>2684-r&&dx>16-r)))return true;
+    for (let i = 0; i < 2; i++) {
+      const s = sketches[i];
+      if (Math.abs(x-s.x) < 16+r && Math.abs(y-s.y) < 7+r &&
+          (!i || has('learn_bridge')) && !drawn(s.id)) return true;
+    }
+    return false;
+  }
+  function rewind(){
+    const frame=history[0];
+    if(!frame||clock-frame.at<2.95||!relics.rescue())return;
+    clear();
+    return frame;
+  }
+  const timers=()=>({ring:relics.ringTime(),undo:Math.max(0,cooldown-clock)});
+  return Object.freeze({timers,home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+    clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
+}

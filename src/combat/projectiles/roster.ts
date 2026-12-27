@@ -13,7 +13,7 @@ export interface ProjectileAdvanceReceipt extends FlightStep {
 }
 
 export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
-  const pool = createRowPool<ProjectileNumericField, Projectile>(arena, capacity, PROJECTILE_NUMERIC_FIELDS, 'readonly');
+  const pool = createRowPool<ProjectileNumericField, Projectile>(arena, capacity, PROJECTILE_NUMERIC_FIELDS, 'immutable');
   const { attach, sync, release, releaseAll, has, size } = pool;
   /**
    * Advance one enrolled shot by `dt`: life, optional homing steering toward

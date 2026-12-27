@@ -1,10 +1,10 @@
 import { sessionPort } from './ports';
 import { createActivitySchedule } from '../../characters';
-import { townRoutes, type Interactable } from '../../data';
+import { townWeather, townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 
 export const npcActivityPort = sessionPort(
-  ['hours', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['day','pages','capturedStrongholds','hours', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
@@ -23,7 +23,7 @@ export function createNpcActivity(
         bestD = d;
       }
     }
-    return best;
+    return best ?? session.pages.nearest(p,session.capturedStrongholds().length,session.day,session.hours);
   }
 
   const navigation = {
@@ -38,10 +38,11 @@ export function createNpcActivity(
   const schedule = createActivitySchedule();
   function updateNpcs(elapsed: number): void {
     if (!Number.isFinite(elapsed) || elapsed < 0) return;
+    const { rain } = townWeather(session.hours);
     for (const n of session.npcs) {
       const dt = schedule(n, session.player, elapsed);
       if (dt === null) continue;
-      session.residents.advance(n, session.player, dt, session.hours, navigation);
+      session.residents.advance(n, session.player, dt, rain ? (n.id === "pip" ? 20 : 10) : session.hours, navigation);
     }
   }
 

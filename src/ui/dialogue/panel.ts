@@ -1,3 +1,4 @@
+import { paintCat } from '../components/cat';
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
 import { CAST_CELL, drawHdPortrait, drawPortrait, portraitHdImage } from '../../assets';
@@ -29,7 +30,13 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
   const hd = portraitHdImage(a, line.portrait);
   const cell = CAST_CELL[line.portrait];
   // HD 头肩半身像优先；缺图时退回 cast 全身格，再退回程序化/旧小表。
-  if (hd) {
+  if(line.speaker==='窗台上的小满'){
+    ctx.save();
+    ctx.translate(ax+42,ay+64);
+    ctx.scale(4,4);
+    paintCat(ctx,0,0,time);
+    ctx.restore();
+  } else if (hd) {
     drawHdPortrait(ctx, hd, ax, ay, 80);
   } else if (a.cast && cell !== undefined) {
     drawCastPortrait(ctx, a.cast, cell, ax, ay, 80);

@@ -30,7 +30,7 @@ function game(t) {
     moveWithCollision: noop,
   };
   const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
-  for (const create of factories) Object.assign(g, create(g));
+  for (const create of factories) Object.defineProperties(g, Object.getOwnPropertyDescriptors(create(g)));
   Object.assign(g, {
     clearMonsterFrames: noop, saveNow: noop, heroCastOrigin: () => g.player,
     audio: { play: noop, setMusic: noop }, activeSkillUnlocked: () => true,
@@ -280,4 +280,16 @@ test('skill command reports rejection without charging and accepts exactly one w
   assert.equal(g.particles.size(), 0);
   g.dispose();
   assert.equal(g.tryActiveSkill('fire', 0), 'inactive');
+});
+
+test('防御只抵扣有效伤害，保留最低伤害，免疫期不重复结算', t=>{
+  const g=game(t);
+  const access={level:1,sword:false,hasFireball:false,rewriteUnlocked:false};
+  g.progression.grantPoints(2);
+  for(let i=0;i<4;i++)g.progression.allocate('guard',access);
+  const before=g.player.hp;
+  g.damagePlayer(8,null);
+  assert.equal(g.player.hp,before-6);
+  g.damagePlayer(8,null);
+  assert.equal(g.player.hp,before-6);
 });

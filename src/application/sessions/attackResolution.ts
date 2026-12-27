@@ -1,3 +1,4 @@
+import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import { spawnSwingSparks } from '../../effects';
@@ -12,12 +13,12 @@ import {
   swingImpact,
   swingStage,
 } from '../../combat';
-import { SPELL_EFFECTS, type Projectile } from '../../data';
+import { FIREBALL_LIFETIME, SPELL_EFFECTS, type Projectile } from '../../data';
 import { COMBO_BASE } from './rules';
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
-  ['lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
+  ['pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
     'rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
@@ -40,6 +41,12 @@ export function createAttackResolution(
     if (resolving) return;
     resolving = true;
     try {
+      const hit=session.pages?.relics.tick(dt);
+      if(hit && session.activeMonsters().includes(hit.target)){
+        const m=hit.target;
+        if(session.damageMonster(m,hit.damage,'skill',{color:'#b39aff',stun:hit.stun,kb:hit.kb})!==null)
+          present(()=>session.addFloater(m.x,m.y-46,hit.name,'#b39aff'));
+      }
       advanceBatch(dt);
     } finally {
       remain.length = 0;
@@ -92,7 +99,7 @@ export function createAttackResolution(
               pr,
               target,
               { x: pr.x, y: pr.y },
-              session.fireballDamage(),
+              pr.dmg ?? session.fireballDamage(),
               pr.crit === true, pr.element,
             );
         }
@@ -149,7 +156,9 @@ export function createAttackResolution(
       dead: m.dead,
     }));
     let hits = 0;
+    const solid = session.activeCollision().isSolidAt;
     for (const m of targets) {
+      if (!clearStrike(p,m,solid)) continue;
       if (session.damageMonster(m, damage, 'sword', { ...options, color: def.accent }) !== null) hits++;
     }
     present(() => session.spawnSlashArc(
@@ -179,22 +188,23 @@ export function createAttackResolution(
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   function castFireball(element: NonNullable<Projectile['element']> = 'fire'): void {
-    const { flight } = SPELL_EFFECTS[element];
-    const batch = session.entities.spawnProjectiles(1, () => {
+    const split=session.entities.canSpawnProjectiles?.(3) && session.pages?.relics.split();
+    const batch = session.entities.spawnProjectiles(split ? 3 : 1, (index = 0) => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();
       const speed = 205;
+      const angle=index===0?0:index===1?0.32:-0.32;
       return {
         x: p.x + fx * 16,
         y: p.y - 12 + fy * 12,
-        vx: fx * speed,
-        vy: fy * speed,
-        life: flight.duration,
+        vx: (fx*Math.cos(angle)-fy*Math.sin(angle))*speed,
+        vy: (fy*Math.cos(angle)+fx*Math.sin(angle))*speed,
+        life: FIREBALL_LIFETIME,
         trail: 0,
         owner: 'player',
         kind: 'fireball', element,
-        dmg: session.fireballDamage(),
-        target: liveTarget(session.lockTarget, session.activeMonsters()) ?? undefined,
+        dmg: Math.ceil(session.fireballDamage()*(split?0.52:1)),
+        target: index ? undefined : liveTarget(session.lockTarget, session.activeMonsters()) ?? undefined,
         crit: session.rng.combat() < 0.12,
       };
     });
@@ -202,9 +212,9 @@ export function createAttackResolution(
     session.flight.append(...batch);
     present(() => {
       const origin = session.heroCastOrigin();
-      session.burst(origin.x, origin.y, flight.secondary, 6);
+      session.burst(origin.x, origin.y, SPELL_EFFECTS[element].flight.secondary, 6);
     });
-    present(() => session.audio.play(flight.sound));
+    present(() => session.audio.play(SPELL_EFFECTS[element].flight.sound));
   }
 
   return {

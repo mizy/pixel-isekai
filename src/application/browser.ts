@@ -1,4 +1,5 @@
 import { updateJournal } from './journal';
+import { statusReader } from './sessions/statusReader';
 import { worldSceneFor } from './sessions/presentation';
 import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
@@ -6,8 +7,7 @@ import { exposePreview, localPreview } from './preview';
 import { paintGpuOverlay } from '../scenes';
 import { createWeatherKernel, createSparkKernel } from '../effects';
 import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
-import { H, W, SPELL_EFFECTS } from '../data';
-import type { FireHitListener, FireHitSource } from '../graphics';
+import { CONTROL_ICONS, H, W, SPELL_EFFECTS } from '../data';
 import {
   Input,
   type PressIntent,
@@ -39,6 +39,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const menu = document.getElementById('menu')!;
   const actions = document.getElementById('actions')!;
   const app = document.getElementById('app')!;
+  const summary=statusReader(app.appendChild(document.createElement('output')));
   const canvas = document.createElement('canvas');
   // Detached working surface for UI layout and asset rasterization.
   const zone = document.getElementById('zone')!;
@@ -49,7 +50,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   const newRuntime = () => createSession<PressIntent>(99173, 192 * 1024);
   let runtime = newRuntime();
-  const input = Input(intent => runtime.enqueue(intent));
+  const input = Input(intent => runtime.enqueue(intent), () => game?.mode === 'play');
   input.attach(canvas, W, H);
   document.body.dataset.renderer = 'none';
 
@@ -72,10 +73,15 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     document.body.classList.toggle('portrait', portrait);
     const tall = portrait && isTouchDevice;
     const margin = isTouchDevice && !tall ? 8 : 0;
-    const raw = Math.min((vw - margin) / W, (vh - margin) / H);
+    // 横屏画布居中在 #app 的安全区内。指针和 HUD 均从同一画布读取实际边界。
+    const pad = getComputedStyle(app);
+    const width = vw - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    const height = vh - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+    const raw = Math.min((width - margin) / W, (height - margin) / H);
     const cssScale = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
     const cssW = tall ? vw : Math.max(1, Math.floor(W * cssScale));
     const cssH = tall ? vh : Math.max(1, Math.floor(H * cssScale));
+    document.body.classList.toggle('narrow-sides', !tall && width - cssW < 144);
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;
     const dpr = window.devicePixelRatio || 1;
@@ -122,14 +128,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   let attemptedRecovery = false;
   let gpuGeneration = 0;
   const gpuHud = HudOverlay(app);
-  function hitSourceOf(): FireHitSource {
-    // 只向渲染器暴露订阅能力；事件由 Game 发布并持有。
-    return Object.freeze({
-      onFireHit: (listener: FireHitListener) => game!.onFireHit(listener),
-      offFireHit: (listener: FireHitListener) => game?.offFireHit(listener),
-    });
-  }
-
   function teardownGpuHost(): void {
     gpuGeneration++;
     computeDevice = undefined;
@@ -216,7 +214,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       cssHeight: parseFloat(canvas.style.height) || undefined,
       // 每帧/首帧都查询同一 Game 的最新只读快照，不持有第二份状态。
       sceneProvider: () => (game ? sceneFor(game) : null),
-      hitSource: game.suppressImpacts ? undefined : hitSourceOf(),
+      hitSource: () => game && !game.suppressImpacts ? game.combatEvents.events : null,
       timeAtTick: (tick: number) => game!.time - (game!.simTick - tick) * simulationStep,
       onComputeDevice(device) {
         if (generation !== gpuGeneration) return;
@@ -294,6 +292,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     }
   }
 
+  document.body.classList.toggle('touch', isTouchDevice);
   fitCanvas();
 
   const heldTouchKeys = new Map<TouchButtonId, string[]>();
@@ -304,7 +303,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     input.cancel();
   }
   if (isTouchDevice) {
-    document.body.classList.add('touch');
     touchControls = mountTouchControls({
       onDown: (id) => {
         const keys = game?.touchKeys(id) ?? [];
@@ -316,7 +314,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         if (keys.length) input.releaseVirtual(...keys);
       },
       onAxis: (x, y) => input.setAxis(x, y),
-    });
+    }, CONTROL_ICONS);
     document.body.appendChild(touchControls.root);
   }
 
@@ -427,6 +425,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   let hidePreview: (() => void) | undefined;
   function close() {
+    summary.remove();
     hidePreview?.();
     hidePreview = undefined;
     closed = true;
@@ -449,7 +448,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       requestAnimationFrame(frame);
       return;
     }
-    // 供 CSS 判断是否隐藏会遮挡弹窗的触屏摇杆/按键（play / pause / title 保留）
     runtime.advance(Math.max(0, (now - last) / 1000), simulate);
     last = now;
     if (document.body.dataset.gameMode !== game.mode) syncMode(game);
@@ -458,6 +456,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       lastJournal = now;
     }
     if (touchControls && game.mode === 'play') touchControls.update(game.touchHudState());
+    summary.update(now,game);
     renderGameFrame(game);
     requestAnimationFrame(frame);
   }

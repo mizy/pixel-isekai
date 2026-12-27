@@ -15,7 +15,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
   let nextProjectileId = 1;
   const issued = new WeakMap<object, number>();
   const monsters = createMonsterRoster(arena, CAPACITY);
-  const guidance = new WeakMap<Projectile, ReturnType<typeof monsters.actions>>();
+  const guidance = new WeakMap<Projectile, { target: Monster; enrollment: ReturnType<typeof monsters.actions> }>();
   const shots = createProjectileRoster(arena, CAPACITY);
   let pendingFire: (() => boolean) | undefined;
   let disposed = false;
@@ -65,10 +65,12 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
   function projectile(value: Projectile) {
     if (!shots.has(value) && !canSpawnProjectiles(1)) throw new RangeError('Session entity capacity exceeded');
     const fresh = !shots.has(value);
-    const result = shots.attach(value);
-    if (fresh) projectileIds.set(value, nextProjectileId++);
-    if (fresh && !issued.has(value)) issued.set(value, generation());
-    if (fresh && value.target) guidance.set(value, monsters.actions(value.target));
+    const target = value.target;
+    // Target identity stays in this run. Never publish the actor through a shot.
+    const result = shots.attach(target ? { ...value, target: undefined } : value);
+    if (fresh) projectileIds.set(result, nextProjectileId++);
+    if (fresh && !issued.has(result)) issued.set(result, generation());
+    if (fresh && target) guidance.set(result, { target, enrollment: monsters.actions(target) });
     projectilePeak = Math.max(projectilePeak, shots.size());
     return result;
   }
@@ -104,9 +106,9 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
     projectileTracked: shots.has,
     currentShot: (shot: object): shot is Projectile => issued.get(shot) === generation() && shots.has(shot as Projectile),
     guidedTarget(shot: Projectile) {
-      const target = shot.target;
-      if (!target || !shots.has(shot)) return null;
-      const enrollment = guidance.get(shot);
+      const guide = guidance.get(shot);
+      if (!guide || !shots.has(shot)) return null;
+      const { target, enrollment } = guide;
       return enrollment && monsters.actions(target) === enrollment ? target : null;
     },
     advanceProjectile: shots.advance,

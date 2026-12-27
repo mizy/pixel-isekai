@@ -18,10 +18,10 @@
 - `Game` 以 `HudData.tideAlert` 标记夜潮，受袭墨锚进入视野时再设 `defending`，收起探索提示。桌面与触控共用实时倒计时。`drawToasts(ctx, toasts, combat)` 默认显示探索消息，守夜现场和 Boss 战只在技能栏上方显示最新一条。`drawDungeonHud` 将阶段和招式并入 Boss 血条。绘制只读取视图数据与资源，不改游戏状态。据点产出照常入账，`Game` 在夜潮和结算提示结束后合并显示相同收益，读档时清空待显示的通知。
 - `normalizeSave(raw, slot)` 按白名单和持有关系限制新增字段，未来版本或无效格式报错。`Game.saveNow()` 返回是否实际写入，写失败持续显示警告，成功后清除。`Game.backToTitle()` 写入成功后才清理地牢并切换标题。`src/ui/index.ts` 的 `drawPauseMenu` 读取 `PauseView.saveFailed` 显示取消与重试选项，写入和切换状态由 `Game` 负责。
 
-## 存档（localStorage，3 槽位，**v6**）
+## 存档（localStorage，3 槽位，**v7**）
 
 - 若返回标题时显示「进度尚未保存」，请保留页面，检查浏览器存储空间，选择「重试保存并返回」或取消退出继续玩。刷新或关闭页面可能丢失上次成功保存之后的进度。
 - 自动保存：序章完成/跳过回放卡、主线阶段变化、购置/换装/学火球、加点、落墨/加固/修补/补给、夜潮开始与结算、Boss 击败、终章通关、后日谈、暂停/返回标题、切后台/关闭页面，以及每 9 秒定时。
-- v6 保存字段包括 `version: 6`、`levels`、`side`、`prologueSeen/prologueMode`、`items`、`equipment {sword,cloak,amulet,boots,crown, weapon, outfit}`、`ownedWeapons`、`skillSlots`（3 个主动技能槽，默认 `fire/rewrite/jump_slash`）、`skills`（含新增 `jumpSlash/starlight/gust/crescent`）、`flags`、`quest.stage` 0–10、据点/夜潮/坐标、`discoveries`、`explored`、`seenRegions`。
-- **旧档兼容迁移**：读入/导入 `version: 1–5` 时保留进度/金币/据点/技能；v1 阶段映射沿用；v1/v2 旧坐标落到新晨星广场；v1–v3 缺省探索字段补空；v1–v4 按已有装备推导 v5 新字段——`sword=true → weapon='apprentice_sword'` + `ownedWeapons`、`cloak/outfitBought=true → outfit='adventurer'`、技能槽补默认值、新技能等级补 0。旧档强化等级补 0，支线补 idle。导出总是写出 v6。
+- v7 保存字段包括 `version: 7`、`levels`、`side`、`prologueSeen/prologueMode`、`items`、`equipment {sword,cloak,amulet,boots,crown, weapon, outfit}`、`ownedWeapons`、`skillSlots`（3 个主动技能槽，默认 `fire/rewrite/jump_slash`）、`skills`（含新增 `jumpSlash/starlight/gust/crescent`）、`flags`、`quest.stage` 0–10、据点/夜潮/坐标、`discoveries`、`explored`、`seenRegions`。
+- **旧档兼容迁移**：读入/导入 `version: 1–6` 时保留进度/金币/据点/技能；v1 阶段映射沿用；v1/v2 旧坐标落到新晨星广场；v1–v3 缺省探索字段补空；v1–v4 按已有装备推导 v5 新字段——`sword=true → weapon='apprentice_sword'` + `ownedWeapons`、`cloak/outfitBought=true → outfit='adventurer'`、技能槽补默认值、新技能等级补 0。旧档强化等级补 0，支线补 idle。导出总是写出 v7。
 - 标题界面：继续游戏（最近槽位摘要）、新游戏（选槽，覆盖二次确认）、存档管理（读取/删除二次确认/导出 JSON/导入 JSON；非法输入提示「导入失败：…」不影响现有存档）。

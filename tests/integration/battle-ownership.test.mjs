@@ -156,8 +156,9 @@ test('projectile roster recycles slots, enforces the cap and isolates stale hand
   assert.equal(first.x, 6);
   assert.equal(first.life, 1);
   const next = a.roster.attach(shot({ x: 80, life: 0.5 }));
-  first.x = 123;
-  first.life = 99;
+  assert.equal(Reflect.set(first, 'x', 123), false);
+  assert.equal(Reflect.set(first, 'life', 99), false);
+  assert.deepEqual([first.x, first.life], [6, 1]);
   assert.equal(next.x, 80);
   assert.equal(next.life, 0.5);
   a.roster.contact(next, next.x, 42);
@@ -181,7 +182,8 @@ test('projectile roster sync releases landed shots while keeping active ones', (
   assert.equal(roster.has(landed), false);
   assert.equal(landed.x, 9);
   assert.equal(landed.life, 0);
-  landed.x = 500;
+  assert.equal(Reflect.set(landed, 'x', 500), false);
+  assert.equal(landed.x, 9);
   assert.equal(kept.x, 1);
 });
 
@@ -252,7 +254,8 @@ test('createEntities adapter stays compatible and exposes only commands and coun
   assert.equal(first.projectileCount(), 0);
   assert.equal(dungeon.hp, 18);
   assert.equal(p.x, 3);
-  p.x = 999;
+  assert.equal(Reflect.set(p, 'x', 999), false);
+  assert.equal(p.x, 3);
   dungeon.x = 888;
   assert.equal(m.x, 55);
   assert.equal(first.monsterTracked(dungeon), false);
@@ -296,6 +299,17 @@ test('the same object may change pools only after its owner has detached it', ()
     assert.throws(() => b.attach(original), /another pool/);
     assert.equal(b.size(), 0);
     a.releaseAll();
+    if (factory === shotRoster) {
+      assert.equal(Reflect.set(original, 'x', 71), false);
+      assert.throws(() => b.attach(original));
+      const replacement = a.attach(make());
+      const copy = b.attach({ ...original, x: 71 });
+      assert.equal(copy.x, 71);
+      assert.equal(a.contact(original, 71, 0), null);
+      assert.equal(b.contact(original, 71, 0), null);
+      assert.throws(() => { replacement.x = 31; }, TypeError);
+      continue;
+    }
     original.x = 71;
     b.attach(original);
     const replacement = a.attach(make());

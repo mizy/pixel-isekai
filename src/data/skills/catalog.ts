@@ -2,7 +2,9 @@
  * 主动技能库（v1.6）：默认普攻 + 3 个可装备主动技能槽（K / L / U）。
  * 技能本身只描述数据；MP 消耗、冷却、前摇/判定/后摇、解锁条件与等级成长在 game.ts 内实现。
  */
-import { SPELL_EFFECTS, type SpellElement } from '../effects/presets';
+import type { SpellElement } from '../effects/presets';
+
+export const FIREBALL_LIFETIME = 1.15;
 
 export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent';
 
@@ -33,10 +35,10 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     presentation: 'fire',
     name: '火球术',
     short: '火球',
-    icon: 13,
+    icon: 16,
     mp: 4,
     cooldown: 0.55,
-    windup: SPELL_EFFECTS.fire.charge.duration,
+    windup: 0.08,
     recover: 0.12,
     color: '#ffb066',
     unlockHint: '去星辉魔法塔前找露娜（免费）',
@@ -46,7 +48,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     id: 'rewrite',
     name: '像素改写',
     short: '改写',
-    icon: 14,
+    icon: 17,
     mp: 6,
     cooldown: 6,
     windup: 0.06,
@@ -59,7 +61,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     id: 'jump_slash',
     name: '跳斩',
     short: '跳斩',
-    icon: 4,
+    icon: 18,
     mp: 5,
     cooldown: 4.5,
     windup: 0.12,
@@ -72,7 +74,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     id: 'starlight',
     name: '星辉护体',
     short: '护体',
-    icon: 5,
+    icon: 19,
     mp: 8,
     cooldown: 12,
     windup: 0.08,
@@ -85,7 +87,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     id: 'gust',
     name: '疾风步',
     short: '疾风',
-    icon: 11,
+    icon: 20,
     mp: 4,
     cooldown: 3.2,
     windup: 0.04,
@@ -98,7 +100,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     id: 'crescent',
     name: '月牙斩',
     short: '月斩',
-    icon: 4,
+    icon: 21,
     mp: 7,
     cooldown: 5.5,
     windup: 0.1,

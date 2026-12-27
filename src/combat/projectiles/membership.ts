@@ -3,7 +3,7 @@ import type { Projectile } from '../../data';
 // Frozen membership is shared until a spawn, removal or scene change.
 // Positions and lifetimes are advanced by the projectile registry.
 export function createFlight() {
-  let active: readonly Projectile[] = Object.freeze([]);
+  let active: readonly Readonly<Projectile>[] = Object.freeze([]);
   function publish(next: Projectile[]) {
     active = Object.freeze(next);
   }
@@ -13,9 +13,11 @@ export function createFlight() {
     read: () => active,
     clear() { if (!closed) publish([]); },
     append(...shots: Projectile[]) {
-      if (!closed && shots.length) publish(active.concat(shots));
+      if (closed || !shots.length) return;
+      for (const shot of shots) if (!Object.isFrozen(shot)) Object.freeze(shot);
+      publish(active.concat(shots));
     },
-    retain(keep: (shot: Projectile) => boolean) {
+    retain(keep: (shot: Readonly<Projectile>) => boolean) {
       if (closed) return;
       const before = active;
       const kept = before.filter(keep);

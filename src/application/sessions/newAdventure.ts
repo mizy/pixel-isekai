@@ -14,7 +14,7 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
+  ['pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
@@ -40,6 +40,7 @@ export function createNewAdventure(
     session.saveImport.cancel();
     session.entities.resetRun();
     session.resetRandom();
+    session.pages.restore();
     session.gear.reset();
     session.progression.reset();
     session.forgeMsg = '';

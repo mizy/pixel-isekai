@@ -1,6 +1,6 @@
 import type { PanelInput } from '../components/input';
 import type { Assets } from '../../assets';
-import { COLOR, H, W } from '../../data';
+import { COLOR, CONTROL_ICONS, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 import { drawIcon } from '../../assets';
 import { POTION_PRICE, SELL_PRICES } from '../../economy';
@@ -21,7 +21,7 @@ export interface ShopView {
 }
 
 const shopRows = [
-  { key: '1', item: 'potion', icon: 6, label: '购买 回复药水', price: `${POTION_PRICE} 金币` },
+  { key: '1', item: 'potion', icon: CONTROL_ICONS.potion, label: '购买 回复药水', price: `${POTION_PRICE} 金币` },
   { key: '2', item: 'gel', icon: 8, label: '出售 史莱姆凝胶', price: `+${SELL_PRICES.gel} 金币` },
   { key: '3', item: 'ear', icon: 9, label: '出售 哥布林耳', price: `+${SELL_PRICES.ear} 金币` },
   { key: '4', item: 'herb', icon: 7, label: '出售 月光草', price: `+${SELL_PRICES.herb} 金币` },

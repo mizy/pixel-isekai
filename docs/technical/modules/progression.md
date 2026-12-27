@@ -32,3 +32,7 @@
 - `progression.debugSetSlot(0, 'gust')` 仅供调试入口使用，检查技能和下标后直接替换该槽，保留跳过解锁与交换的调试语义。
 
 见[经验与存档测试](../../../tests/integration/owned-experience.test.mjs)和[领域及装配测试](../../../tests/integration/owned-loadouts.test.mjs)。
+
+## 基础系统 v1.15.0
+
+allocate(key, access) 对 power、guard 和技能复用等级与点数检查，返回 preview、confirmed 或 locked / max / noPoints。仅同一快照再次选择相同项才扣 1 点。pending() 查询，cancel() 清空。读档、重置与换槽令预览失效。原 upgrade 命令用于直接提交。

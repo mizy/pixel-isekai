@@ -1,40 +1,41 @@
+import { freezeData } from '../schemas/catalog';
 // 沿路发现点（v1.4）：不改变主线，只把 384×384 的镇外距离填上可探索的内容。
 // 坐标单位：格（1 格 = 8m）；与 world.ts 的交互物件、game.ts 的对话奖励、save.ts 的发现记录共用。
 export type PoiKind = 'chest' | 'camp' | 'fishing' | 'stele' | 'traveler';
 
 export interface PoiReward {
-  ink?: number;
-  coin?: number;
-  herb?: number;
+  readonly ink?: number;
+  readonly coin?: number;
+  readonly herb?: number;
 }
 
 export interface PoiDef {
-  id: string;
-  kind: PoiKind;
-  name: string;
+  readonly id: string;
+  readonly kind: PoiKind;
+  readonly name: string;
   /** 所在区域（仅用于提示文案） */
-  area: string;
-  tx: number;
-  tz: number;
+  readonly area: string;
+  readonly tx: number;
+  readonly tz: number;
   /** 交互时的一句动词（"调查" / "打开" / "垂钓" 等） */
-  verb: string;
+  readonly verb: string;
   /** 交互对话（2–3 行） */
-  text: readonly string[];
+  readonly text: readonly string[];
   /** 已领取的一次性奖励 */
-  oneTimeReward?: PoiReward;
+  readonly oneTimeReward?: PoiReward;
   /** 可重复领取的奖励（配合 cooldownHours） */
-  repeatReward?: PoiReward;
+  readonly repeatReward?: PoiReward;
   /** 可重复交互的冷却（游戏小时） */
-  cooldownHours?: number;
+  readonly cooldownHours?: number;
   /** 是否回满生命与魔力（野营地） */
-  heal?: boolean;
+  readonly heal?: boolean;
   /** 一次性内容用完后 / 冷却中显示的短句 */
-  doneText: string;
+  readonly doneText: string;
   /** 冷却中显示的短句 */
-  waitText?: string;
+  readonly waitText?: string;
 }
 
-export const POIS: readonly PoiDef[] = Object.freeze([
+export const POIS: readonly PoiDef[] = freezeData([
   // ---------- 镇北山道 → 月影湖 ----------
   {
     id: 'camp_north',
@@ -269,7 +270,7 @@ export const POIS: readonly PoiDef[] = Object.freeze([
   },
 ]);
 
-export const POI_BY_ID: Record<string, PoiDef> = Object.fromEntries(POIS.map((p) => [p.id, p]));
+export const POI_BY_ID: Readonly<Record<string, PoiDef>> = Object.freeze(Object.fromEntries(POIS.map((p) => [p.id, p])));
 export const POI_TOTAL = POIS.length;
 
 export interface PoiSave {

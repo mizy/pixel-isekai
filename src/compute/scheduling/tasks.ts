@@ -52,7 +52,10 @@ export function createScheduler() {
       if (finishing || !pending.has(entry)) return;
       finishing = true;
       try {
-        if (produce) commit(produce());
+        if (produce && !disposed) {
+          const result = produce();
+          if (!disposed) commit(result);
+        }
       } finally {
         candidate.cancel();
         pending.delete(entry);
@@ -107,6 +110,7 @@ export function createScheduler() {
   return Object.freeze({
     dispatch,
     advance(tick: number, scope?: symbol) {
+      if (disposed) return;
       if (!natural(tick)) throw new RangeError('Invalid compute tick');
       consume((task) => {
         if (scope === undefined || task.scope === scope) task.poll(tick);

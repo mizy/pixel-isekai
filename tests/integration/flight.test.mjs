@@ -197,8 +197,8 @@ test('expired, released and unenrolled shots are rejected with no writes', () =>
   assert.equal(roster.advance(pr, 0.125, { x: 0, y: 0 }), null);
   assert.equal(roster.contact(pr, 50, 60), null);
   assert.deepEqual(numbers(pr), before);
-  pr.x = 999;
-  assert.equal(pr.x, 999);
+  assert.equal(Reflect.set(pr, 'x', 999), false);
+  assert.deepEqual(numbers(pr), before);
   const loose = shot({ x: 3, y: 5 });
   assert.equal(roster.advance(loose, 0.125, null), null);
   assert.equal(roster.contact(loose, 1, 2), null);

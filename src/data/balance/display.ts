@@ -5,7 +5,10 @@ export const TILE = 16;
 export const MAP_TILES = 384;
 export const WORLD = MAP_TILES * TILE;
 export const TITLE = '像素尽头';
-export const VERSION = 'v1.13.6';
+export const VERSION = 'v1.15.1';
+
+/** icons.png 的固定操作图标。技能随装备槽切换，取自 ACTIVE_SKILLS。 */
+export const CONTROL_ICONS = Object.freeze({ attack: 4, potion: 6, bag: 15, interact: 22, pause: 23 });
 
 export const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
 
@@ -32,11 +35,11 @@ export const DIR_ROW: Record<'down' | 'up' | 'left' | 'right', number> = Object.
   right: 3,
 });
 
-export const DIR_VEC: Record<'down' | 'up' | 'left' | 'right', [number, number]> = Object.freeze({
-  down: [0, 1],
-  up: [0, -1],
-  left: [-1, 0],
-  right: [1, 0],
+export const DIR_VEC = Object.freeze({
+  down: Object.freeze([0, 1] as const),
+  up: Object.freeze([0, -1] as const),
+  left: Object.freeze([-1, 0] as const),
+  right: Object.freeze([1, 0] as const),
 });
 
 export const SPRITE_W = 24;

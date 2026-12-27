@@ -1,7 +1,7 @@
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
 import {
-  COLOR,
+  ACTIVE_SKILL_IDS, onLake,moonlit,COLOR,
   EXPLORE_GRID,
   H,
   STRONGHOLDS,
@@ -15,7 +15,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -60,12 +60,16 @@ export function createSaveSlots(
       levels: { ...session.levels },
       side: session.side,
       skillSlots: [...session.skillSlots],
+      skillCooldowns: Object.fromEntries(ACTIVE_SKILL_IDS.flatMap(id =>
+        p.skillCd?.[id] > 0 ? [[id, p.skillCd[id]]] : [])),
       items: { ...session.items },
       quest: { ...session.quest },
       strongholds: JSON.parse(JSON.stringify(session.strongholds)) as Record<StrongholdId, StrongholdSave>,
       tide: { ...session.tide },
       nextTideAbs: session.nextTideAbs,
       flags: { ...session.flags },
+      pages: session.pages.save(),
+      pageCooldowns: session.pages.timers(),
       discoveries: JSON.parse(JSON.stringify(session.poiFound)) as Record<string, PoiSave>,
       explored: [...session.exploredRows],
       seenRegions: [...session.seenRegions],
@@ -92,6 +96,7 @@ export function createSaveSlots(
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
+    session.pages.restore(data.pages,data.pageCooldowns);
     session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({
       level: data.player.level,
@@ -100,13 +105,17 @@ export function createSaveSlots(
       skillPoints: data.skillPoints,
       skillSlots: data.skillSlots,
     });
+    for (const id of ACTIVE_SKILL_IDS) {
+      const seconds = data.skillCooldowns?.[id];
+      if (seconds) session.cooldowns.start(id, seconds);
+    }
     session.story.restore(data.flags);
     const p = session.player;
     session.vitals.restore(p.level, session.hasAdventurerOutfit(), data.player.hp, data.player.mp);
     if (!session.motion.face(data.player.dir as Dir)) session.motion.face('down');
     const px = Math.max(24, Math.min(WORLD - 24, data.player.x));
     const py = Math.max(24, Math.min(WORLD - 24, data.player.y));
-    if (!session.world.circleBlocked(px, py, 5)) {
+    if ((moonlit(data.day,data.hours)&&onLake(px,py))||!session.world.circleBlocked(px, py, 5)) {
       session.motion.relocate({ x: px, y: py });
     } else if (px >= 128 * TILE && px < 192 * TILE && py >= 128 * TILE && py < 191 * TILE) {
       const safe = session.openSpawnPos(Math.floor(px / TILE), Math.floor(py / TILE));
@@ -121,6 +130,8 @@ export function createSaveSlots(
     session.occupation.restore(data.strongholds);
     session.nightTide.restore(data.tide);
     session.nextTideAbs = data.nextTideAbs;
+    if(data.discoveries?.traveler_north?.opened||data.discoveries?.traveler_forest?.opened)
+      session.pages.rescueTraveler();
     session.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
     session.exploredRows =
       Array.isArray(data.explored) && data.explored.length === EXPLORE_GRID

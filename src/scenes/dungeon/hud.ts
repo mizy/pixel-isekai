@@ -27,6 +27,7 @@ export type DungeonHudFacts = Readonly<{
   roomName: string;
   playing: boolean;
   touch: boolean;
+  undoReady?: boolean;
   dungeonExitPrompt: () => boolean;
   hintBarT: number;
   skillSlots: readonly Skill[];
@@ -50,6 +51,7 @@ export function dungeonHud(facts: DungeonHudFacts): DungeonHudView {
     regionName: '腐朽地牢',
     roomName,
     prompt:
+      playing && facts.undoReady ? '交互 · 撤销伤势 1 墨' :
       playing && dungeonExitPrompt()
         ? touch
           ? '点击「交互」离开地牢'

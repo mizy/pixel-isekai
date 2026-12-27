@@ -1,3 +1,4 @@
+import { freezeData } from '../schemas/catalog';
 // 真实比例世界坐标（单位：格；1 格 = 8m；每页 96×96 格，世界 4×4 页 = 384×384 格）
 import type { Building } from '../characters/actors';
 
@@ -8,7 +9,7 @@ export const MAP_PAGES = 4;
 export const EXPLORE_CELL_TILES = 16;
 export const EXPLORE_GRID = (PAGE_TILES * MAP_PAGES) / EXPLORE_CELL_TILES;
 
-export const PLACES = {
+export const PLACES = freezeData({
   /** 晨星镇（第一页核心小村） */
   town: { tx: 160, tz: 160 },
   spawn: { tx: 160, tz: 163 },
@@ -46,7 +47,7 @@ export const PLACES = {
   /** 世界边缘裂隙（西 / 北尽头） */
   edgeWest: { tx: 5.5, tz: 162 },
   edgeNorth: { tx: 160, tz: 5.5 },
-} as const;
+} as const);
 
 /** 主要建筑（与 world.ts 共用，可含 AI 环境美术换皮） */
 export interface PlaceBuilding extends Building {

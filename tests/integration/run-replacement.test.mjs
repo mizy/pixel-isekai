@@ -329,3 +329,63 @@ test('query order, intervening views and respawn never allocate actor IDs or cha
   assert.deepEqual(results[1], results[0]);
   assert.deepEqual(results[2], results[0]);
 });
+
+test('stale scene on/off cannot change current damage or fire listeners, even with the same function', async t => {
+  const runs = setup(t);
+  const g = runs.current().game, m = g.monsters[0];
+  const facts = [];
+  const damage = event => facts.push(event.source);
+  const fire = event => facts.push(event.element);
+  const old = g.combatEvents.events;
+  const { onDamage, offDamage, onFireHit, offFireHit } = g;
+  const dropDamage = onDamage(damage), dropFire = onFireHit(fire);
+  g.resetScene();
+  const current = g.combatEvents.events;
+  assert.notEqual(current, old);
+  g.onDamage(damage);
+  g.onFireHit(fire);
+  await Promise.resolve();
+  for (const obsolete of [dropDamage, dropFire, () => offDamage(damage), () => offFireHit(fire),
+    () => old.offHit(fire), () => old.offFireHit(fire)]) obsolete();
+  for (const stale of [old.onFireHit, old.onHit, onFireHit, onDamage]) stale(() => facts.push('stale'));
+  g.castFireball();
+  const shot = g.projectiles.at(-1);
+  assert.equal(g.combatEvents.resolveFire(shot, m, m, 1), true);
+  assert.deepEqual(facts, ['fire', 'fire']);
+  g.offDamage(damage);
+  current.offHit(fire);
+  g.damageMonster(m, 1, 'sword');
+  assert.equal(facts.length, 2);
+  runs.dispose();
+  runs.dispose();
+  current.onFireHit(fire);
+  assert.equal(g.combatEvents.listenerCount(), 0);
+});
+
+test('in-flight and retired projectile queries cannot change authoritative contact or expose guidance', t => {
+  const g = setup(t).current().game, m = g.monsters[0];
+  g.actions.lock(m, 1);
+  g.castFireball();
+  const shots = g.projectiles, shot = shots.at(-1);
+  assert.ok(Object.isFrozen(shots) && Object.isFrozen(shot));
+  assert.equal(shot.target, undefined);
+  assert.equal(g.entities.guidedTarget(shot), m);
+  const before = { ...shot };
+  for (const key of ['life', 'x', 'y', 'vx', 'vy', 'trail', 'owner', 'element', 'crit', 'target', 'dmg']) {
+    assert.equal(Reflect.set(shot, key, 700), false);
+    assert.equal(Reflect.defineProperty(shot, key, { value: 700 }), false);
+  }
+  assert.deepEqual({ ...shot }, before);
+  assert.ok(g.entities.advanceProjectile(shot, 1/60));
+  assert.notEqual(shot.life, before.life);
+  const last = { ...shot };
+  g.resetScene();
+  g.entities.sync(g.monsters, g.projectiles);
+  g.castFireball('ice');
+  const next = g.projectiles.at(-1);
+  assert.equal(g.entities.contactProjectile(shot, 0, 0), null);
+  assert.equal(Reflect.set(shot, 'owner', 'enemy'), false);
+  assert.ok(g.entities.advanceProjectile(next, 1/60));
+  assert.deepEqual({ ...shot }, last);
+  assert.equal(next.element, 'ice');
+});

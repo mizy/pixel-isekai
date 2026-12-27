@@ -28,11 +28,12 @@
 
 实际命中原点使用 `createSparseUpload(binding, queue)`。每个原点写完整的 16 字节行并标记脏区间。提交计算时合并相邻范围，失败不确认，后续只上传发生变化的范围。未初始化行不进入 shader 的实例计数。
 
-## 单批异步回读
+## 异步回读与独立槽位
 
 - `createComputeConnection(device => createResource(device))` 管理宿主借出的共享设备。连接后首次 `ensure()` 才创建资源，`current()` 只查询。重复连接同一设备保留资源，切换、断开或设备丢失会清理旧实例。旧设备的迟到通知无效。`dispose()` 永久关闭连接，不销毁宿主设备。
-- 弹道筛选通过 `createReadbackBatch(device, [16 * shots, 16 * actors], bytes, createCandidateKernel)` 登记布局。内核工厂按顺序接收输入绑定和一个输出绑定，复用已有 WGSL 与管线。其他内核可改变输入个数与尺寸。compute 通过 memory 的 GPU Arena 租用独立页，批次提供 `run(paths, circles, masks)`、`runPadded(paths, circles, masks)` 与 `dispose()`。输入为定长 Float32Array，输出为 Uint32Array。调用方在成功完成前不得采纳输出。
-- 每批只允许一次在途执行。队列和映射按各自信号完成，成功映射在复制后或取消时解除。任一失败也等另一方结束，才允许回收。关闭后跳过尚未执行的复制，拒绝新提交。combat 按模拟步、场景和几何范围采纳结果，忙碌或失败时继续 CPU 查询。同一批次复用其绑定。上层 combat 管理至多三批独立绑定，按空闲顺序轮转，上一批取消后若回读仍在途，不得借出该批次。
+- 弹道筛选通过 `createReadbackBatch(device, [16 * shots, 16 * actors], bytes, createCandidateKernel, 3)` 登记布局。内核工厂按顺序接收输入绑定和一个输出绑定，复用已有 WGSL 与管线。其他内核可改变输入个数与尺寸。compute 通过 memory 的 GPU Arena 租用独立页，批次提供 `run(paths, circles, masks)`、`runPadded(paths, circles, masks)` 与 `dispose()`。输入为定长 Float32Array，输出为 Uint32Array。调用方在成功完成前不得采纳输出。
+- 最后一项可取 1 或 3，省略时保留单批互斥。生产弹道使用三个独立的环，每环初始化三槽，设备页按需分配。上传绑定和计算临时区在队列完成后可再借，回读还要完成复制并解除映射。排满时立即拒绝，调用方用 CPU 复核。每个上传槽记录自己的上次长度，避免短输入继承旧尾部。`usage()` 返回按环冻结的 capacity、used、peak 和 misses。
+- 关闭后拒绝新任务，等待在途消费者退出再释放设备页。调度器销毁时先禁止提交，再一次性清理所有待办。单项清理失败后仍处理其余项，最后上抛 AggregateError。compute 只依赖 memory。
 
 ## 会话调度与范围校验
 

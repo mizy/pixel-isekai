@@ -17,13 +17,17 @@ function normalize(e: KeyboardEvent): string {
 
 export type Input = ReturnType<typeof Input>;
 export type PressIntent = Readonly<{ key: string; generation: number }>;
-export function Input(enqueue?: (intent: PressIntent) => void) {
+export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () => boolean) {
   let generation = 0;
   function press(key: string) {
     if (enqueue) enqueue(Object.freeze({ key, generation }));
     else self.pressed.add(key);
   }
-  const pointer = createPointer();
+  const pointer = createPointer(() => {
+    if (!canAttack?.()) return false;
+    if (!self.isDown('j')) press('j');
+    return true;
+  });
   const self = {
     down: new Set<string>(),
     pressed: new Set<string>(),
@@ -100,7 +104,7 @@ export function Input(enqueue?: (intent: PressIntent) => void) {
       return Math.hypot(this.axisX, this.axisY) >= SPRINT_THRESHOLD;
     },
     isDown(k: string): boolean {
-      return this.down.has(k) || this.virtualDown.has(k);
+      return (k === 'j' && pointer.attacking()) || this.down.has(k) || this.virtualDown.has(k);
     },
     wasPressed(k: string): boolean {
       return this.pressed.has(k);

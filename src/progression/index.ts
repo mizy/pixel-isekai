@@ -98,21 +98,22 @@ export type SkillUpgradePlan =
   | Readonly<{ kind: 'upgrade'; rank: number; points: number }>;
 
 export function planSkillUpgrade(
-  key: SkillRankKey,
+  key: SkillRankKey | Attribute,
   access: SkillAccess,
   rank: number,
   points: number,
   maxRank: number,
 ): SkillUpgradePlan {
-  if (!skillUnlocked(key, access)) return { kind: 'locked', id: activeSkill(key) };
+  if (key !== 'power' && key !== 'guard' && !skillUnlocked(key, access)) return { kind: 'locked', id: activeSkill(key) };
   if (rank >= maxRank) return { kind: 'max' };
   if (points <= 0) return { kind: 'noPoints' };
   return { kind: 'upgrade', rank: rank + 1, points: points - 1 };
 }
 
 export const SKILL_MAX_RANK = 3;
+export type Attribute = 'power' | 'guard';
 type SkillSnapshot = Readonly<{
-  skills: Readonly<Record<SkillRankKey, number>>;
+  skills: Readonly<Record<SkillRankKey, number> & Partial<Record<Attribute, number>>>;
   skillPoints: number;
   skillSlots: readonly ActiveSkillId[];
 }>;
@@ -141,6 +142,24 @@ function startingProgression(): ProgressionSnapshot {
 
 export function createProgression() {
   let state = startingProgression();
+
+  let preview: { key: SkillRankKey | Attribute; before: ProgressionSnapshot } | undefined;
+  function pending() {
+    return preview?.before === state ? preview.key : undefined;
+  }
+  function allocate(key: SkillRankKey | Attribute, access: SkillAccess) {
+    const rank = state.skills[key] ?? 0;
+    const plan = planSkillUpgrade(key, access, rank, state.skillPoints, SKILL_MAX_RANK);
+    if (plan.kind !== 'upgrade') return plan.kind;
+    if (pending() !== key) {
+      preview = { key, before: state };
+      return 'preview';
+    }
+    preview = undefined;
+    const skills = Object.freeze({ ...state.skills, [key]: plan.rank });
+    state = Object.freeze({ ...state, skills, skillPoints: plan.points });
+    return 'confirmed';
+  }
 
   function prepareExperience(amount: number) {
     const before = state;
@@ -191,6 +210,9 @@ export function createProgression() {
     restore(value: SavedProgression) {
       state = snapshot({ level: state.level, exp: state.exp, ...value });
     },
+    allocate,
+    pending,
+    cancel() { preview = undefined; },
     prepareExperience,
     grantPoints,
     assign,

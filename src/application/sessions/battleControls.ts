@@ -1,3 +1,4 @@
+import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
@@ -7,7 +8,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  ACTIVE_SKILL_BY_ID,
+  moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -25,7 +26,7 @@ import {
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -49,7 +50,24 @@ export function createBattleControls(
     moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;
     isSolidAt: (x: number, y: number) => boolean;
   } {
-    return session.inDungeon && session.dungeon ? session.dungeon.data : session.world;
+    if(session.inDungeon && session.dungeon)return session.dungeon.data;
+    const w=session.world;
+    return {
+      isSolidAt:(x,y)=>w.isSolidAt(x,y)||session.pages.blocked(x,y,0),
+      moveWithCollision(point,dx,dy,r){
+        const {x,y}=point;
+        if(moonlit(session.day,session.hours)&&onLake(x+dx,y+dy)){
+          point.x+=dx;
+          point.y+=dy;
+          return;
+        }
+        w.moveWithCollision(point,dx,dy,r);
+        if(session.pages.blocked(point.x,point.y,r)&&!session.pages.blocked(x,y,r)){
+          point.x=x;
+          point.y=y;
+        }
+      }
+    };
   }
 
   function stepBonus(): number {
@@ -108,8 +126,12 @@ export function createBattleControls(
 
   function updateAutoLock(dt: number): void {
     const p = session.player;
+    const solid = activeCollision().isSolidAt;
+    const visible = session.activeMonsters().filter(m => !m.dead &&
+      Math.abs(m.x-p.x) <= LOCK_CANCEL_RANGE && Math.abs(m.y-p.y) <= LOCK_CANCEL_RANGE + 32 &&
+      clearStrike(p,m,solid));
     const lock = stepLock(
-      p, DIR_VEC[p.dir], session.activeMonsters(), lockView, session.lockTarget, session.lockT, dt,
+      p, DIR_VEC[p.dir], visible, lockView, session.lockTarget, session.lockT, dt,
       { range: LOCK_RANGE, cancel: LOCK_CANCEL_RANGE, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
     );
     session.actions.lock(lock.target, lock.remaining);
@@ -143,6 +165,10 @@ export function createBattleControls(
     const p = session.player;
     if (!session.equipment.sword || !session.weaponDef()) {
       session.actions.buffer(false);
+      if (session.equipment.sheathed) {
+        present(() => session.addToast('武器已卸下 · 行囊装备页重新装备', COLOR.gold));
+        return;
+      }
       present(() => session.addFloater(p.x, p.y - 36, '手里没家伙', '#ffd98a'));
       present(() => session.addToast('手里没家伙——先去铁匠铺找格伦（学徒短剑 12 金币）。', COLOR.gold));
       present(() => session.audio.play('menu'));

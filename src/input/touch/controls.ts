@@ -1,5 +1,5 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
-// v1.6：右下大普攻 + 3 个技能槽（对应 K/L/U）+ 交互/药水；左上「行囊」、右上「暂停」；适配安全区与横屏手机。
+// v1.6：右下大普攻 + 3 个技能槽（对应 K/L/U）+ 交互/药水；「行囊」「暂停」随两侧空白调整；适配安全区与横屏手机。
 export type TouchButtonId =
   'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'bag' | 'pause';
 
@@ -16,6 +16,8 @@ export interface TouchSkillState {
 }
 
 export interface TouchHudState {
+  readonly attackLocked: boolean;
+  readonly potions: number;
   skills: [TouchSkillState, TouchSkillState, TouchSkillState];
   /** 当前连段（0–2，-1 表示无连段） */
   combo?: number;
@@ -48,12 +50,15 @@ const BUTTONS: readonly { id: TouchButtonId; label: string; cls: string }[] = Ob
   { id: 'potion', label: '药水', cls: 'h' },
 ]);
 
-/** 长按自动连击的按钮（普攻） */
-const REPEAT_IDS = Object.freeze<TouchButtonId[]>(['attack']);
-const REPEAT_DELAY = 260;
-const REPEAT_INTERVAL = 190;
+type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'skill1' | 'skill2' | 'skill3'>, number>>;
 
-export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
+function setIcon(el: HTMLElement, icon: number) {
+  if (el.dataset.icon === String(icon)) return;
+  el.dataset.icon = String(icon);
+  el.style.backgroundPosition = `${(icon % 8) * 100 / 7}% ${Math.floor(icon / 8) * 50}%`;
+}
+
+export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchControlHandle {
   const releases: (() => void)[] = [];
   let destroyed = false;
   const root = document.createElement('div');
@@ -113,19 +118,16 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
   // 按键
   const pad = document.createElement('div');
   pad.id = 'touch-buttons';
-  const skillEls: Partial<
-    Record<
-      TouchButtonId,
-      { ico: HTMLDivElement; label: HTMLDivElement; cd: HTMLDivElement; btn: HTMLDivElement }
-    >
-  > = {};
+  const buttons = {} as Record<TouchButtonId, {
+    ico: HTMLDivElement; label: HTMLDivElement; cd: HTMLDivElement; btn: HTMLDivElement;
+  }>;
   for (const def of BUTTONS) {
     const btn = document.createElement('div');
     btn.className = `tbtn ${def.cls}`;
     btn.dataset.act = def.id;
     const ico = document.createElement('div');
     ico.className = 'ico';
-    ico.style.display = 'none';
+    if (def.id !== 'skill1' && def.id !== 'skill2' && def.id !== 'skill3') setIcon(ico, icons[def.id]);
     const label = document.createElement('div');
     label.className = 'tlabel';
     label.textContent = def.label;
@@ -135,18 +137,7 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
     btn.appendChild(label);
     btn.appendChild(cd);
     let pointer: number | null = null;
-    let generation = 0;
-    let repeatDelay: number | null = null;
-    let repeatTimer: number | null = null;
-    const stopRepeat = (): void => {
-      generation++;
-      if (repeatDelay !== null) window.clearTimeout(repeatDelay);
-      if (repeatTimer !== null) window.clearInterval(repeatTimer);
-      repeatDelay = null;
-      repeatTimer = null;
-    };
     releases.push(() => {
-      stopRepeat();
       if (pointer === null) return;
       pointer = null;
       btn.classList.remove('held');
@@ -155,7 +146,6 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
     const end = (ev: PointerEvent): void => {
       if (pointer !== ev.pointerId) return;
       pointer = null;
-      stopRepeat();
       btn.classList.remove('held');
       h.onUp(def.id);
     };
@@ -170,44 +160,27 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
         /* ignore */
       }
       btn.classList.add('held');
-      const held = ++generation;
       h.onDown(def.id);
-      if (held === generation && REPEAT_IDS.includes(def.id)) {
-        repeatDelay = window.setTimeout(() => {
-          if (held !== generation) return;
-          repeatTimer = window.setInterval(() => {
-            if (held !== generation) return;
-            h.onUp(def.id);
-            if (held === generation) h.onDown(def.id);
-          }, REPEAT_INTERVAL);
-        }, REPEAT_DELAY);
-      }
     });
     btn.addEventListener('pointerup', end);
     btn.addEventListener('pointercancel', end);
     btn.addEventListener('lostpointercapture', end);
-    if (def.id === 'skill1' || def.id === 'skill2' || def.id === 'skill3') {
-      skillEls[def.id] = { ico, label, cd, btn };
-    }
+    buttons[def.id] = { ico, label, cd, btn };
     pad.appendChild(btn);
   }
   root.appendChild(pad);
 
   const updateSkill = (id: 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
-    const el = skillEls[id];
-    if (!el) return;
-    const label = st.locked ? '未解锁' : st.label;
-    if (el.label.textContent !== label) el.label.textContent = label;
+    const el = buttons[id];
+    if (el.label.textContent !== st.label) el.label.textContent = st.label;
+    const cooling = !st.locked && st.cd > 0.01;
     el.btn.classList.toggle('locked', st.locked);
     el.btn.classList.toggle('ready', st.ready);
-    const cooling = !st.locked && st.cd > 0.05;
     el.btn.classList.toggle('cooling', cooling);
-    const text = st.locked ? '锁' : cooling ? (st.cd >= 1 ? String(Math.ceil(st.cd)) : st.cd.toFixed(1)) : '';
+    const seconds = st.cd >= 1 ? String(Math.ceil(st.cd)) : Math.max(0.1, st.cd).toFixed(1);
+    const text = st.locked ? '锁' : cooling ? seconds : st.ready ? '' : 'MP';
     if (el.cd.textContent !== text) el.cd.textContent = text;
-    if (st.icon >= 0) {
-      el.ico.style.display = 'block';
-      el.ico.style.backgroundPosition = `-${(st.icon % 8) * 24}px -${Math.floor(st.icon / 8) * 24}px`;
-    }
+    setIcon(el.ico, st.icon);
     if (cooling) {
       const p = Math.max(0, Math.min(1, st.cd / Math.max(0.01, st.cdMax)));
       el.btn.style.setProperty('--cd', `${(p * 360).toFixed(0)}deg`);
@@ -217,6 +190,13 @@ export function mountTouchControls(h: TouchHandlers): TouchControlHandle {
   };
 
   const update = (state: TouchHudState): void => {
+    const { attack, potion } = buttons;
+    attack.btn.classList.toggle('locked', state.attackLocked);
+    const lock = state.attackLocked ? '锁' : '';
+    if (attack.cd.textContent !== lock) attack.cd.textContent = lock;
+    potion.btn.classList.toggle('locked', state.potions === 0);
+    const count = String(state.potions);
+    if (potion.cd.textContent !== count) potion.cd.textContent = count;
     updateSkill('skill1', state.skills[0]);
     updateSkill('skill2', state.skills[1]);
     updateSkill('skill3', state.skills[2]);

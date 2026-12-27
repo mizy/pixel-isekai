@@ -215,6 +215,8 @@ src/
 
 目录树中的 sessions 负责换局和命中订阅。economy/account.ts 持有余额，loot/pickups.ts 持有领取记录，characters/behavior/scheduling 管理激活频率，scenes/overworld/details.ts 为同一 WebGPU 场景提供局部纹理。以上均沿用各域 index.ts 入口，目录和允许依赖保持不变。
 
+目录树中的 `data/skills` 和 `data/balance` 定义技能与固定操作的图标格号。`application/sessions` 将当前槽位投影给 `input/touch` 和 `ui/hud`，行囊按相同的技能 ID 取图。
+
 文中的 Game 指 `application` 组装的一局游戏。Arena、Pool、任务和渲染通道均由目录树中对应的模块承担。图中省略 `src/` 前缀。
 
 ## 最终目标架构
@@ -233,10 +235,12 @@ flowchart TB
     Shader["WGSL、特效参数、材质"] --> Catalog
   end
   subgraph Simulation["application 组装的玩法领域"]
-    Input["input · 键盘与触控绑定"] --> QueueIntents["application/player-intents · 按入队顺序消费"]
+    Input["input · 键鼠与触控绑定"] --> QueueIntents["application/player-intents · 按入队顺序消费"]
     QueueIntents --> Tick["application/simulation-steps · 固定步长模拟"]
     ClockStep["application/clocks"] --> Tick
     Tick --> World["world、characters、quests、combat"]
+    Tick --> Loadout["application/sessions 调用 progression 与 equipment"]
+    Loadout --> State
     World --> State["只读状态与场景查询"]
     World --> Events["场景事件"]
     Tick --> Drops["loot · 实例领取"]
@@ -278,6 +282,10 @@ flowchart TB
     Ports --> ViewPort["presentationFor · 场景绘制与 HUD"]
     Ports --> ScenePort["worldSceneFor · 世界快照与帧查询"]
     ViewPort --> HUD
+    Data -->|图标格号| HUD
+    Data -->|固定操作图标| Browser["application/browser · 安全区与触控层"]
+    Ports -->|技能槽、武器和药水快照| Browser
+    Browser -->|挂载与更新| Input
     ScenePort --> Camera["graphics/camera · 相机与可见区"]
     Camera --> Scene["地形、建筑、人物与挂点"]
     Events --> FX["技能、环境、灯光、镜头反馈"]
@@ -504,7 +512,7 @@ flowchart TD
 - `application/sessions` 持有本局和预览实例。沿用 60 Hz 固定模拟、单帧最多追赶 5 步的上限，超额时间丢弃并计数。零模拟步仍可绘制。后台恢复重置累积，不补算离线夜潮。世界时间由 world/time 按规则换算，表现时间随暂停冻结，界面时钟可独立推进。
 - `application/player-intents` 区分连续按住与单次边沿，命令按模拟步和入队序号消费一次。状态剩余时间在命中前更新，过期效果不参与本步计算。依稳定顺序处理命中，死亡后拒绝新动作，已经独立发射的投射物按技能定义继续或取消。
 - `memory/handles` 管理身份校验，领域维护句柄到各自数据列的关联。一个角色可同时有关联的移动、状态、装备和技能数据。不同池的相同索引不表示相同实体。遍历中先标记失效，提交时批量增删并清理关联，禁止跨领域遍历可写列。
-- `application/random-streams` 为战斗、掉落、行为和表现分配独立序列。按稳定实体身份和命令顺序消费，不按 Worker 返回顺序抽样。跨存档精确恢复随机序列需要保存序列状态或可重建的计数；现有 v6 不保证逐步回放。
+- `application/random-streams` 为战斗、掉落、行为和表现分配独立序列。按稳定实体身份和命令顺序消费，不按 Worker 返回顺序抽样。跨存档精确恢复随机序列需要保存序列状态或可重建的计数；现有 v7 不保证逐步回放。
 - `application/settlements` 只协调执行。以制作装备为例，crafting 根据同一版本快照生成扣料、扣款、入包计划，各所有者预检版本与容量。全部通过后进入无异步、无外部回调的提交区，使用预留容量和已验证写入。无法保证无失败的步骤先保留恢复数据，失败按逆序恢复。成功才发布事件、允许采档；回调发起的新命令进入下一步。持久化失败保留已提交内存进度与重试提示。不得由观察者决定奖励或写入顺序。
 
 ### 世界分区、感知与行为
@@ -1210,6 +1218,20 @@ src/
 
 命中通知只读本次结果，衍生攻击延到下一模拟步，取消、换代和资源复用沿用会话身份。详见 [application](modules/application.md)、[characters](modules/characters.md) 和 [compute](modules/compute.md)。以下验收条件仍须分别举证。
 
+### v1.15.1 接线与寿命
+
+```mermaid
+flowchart LR
+  App[application 每局] -->|当前场景命中订阅来源| Host[graphics WebGPU]
+  App -->|技能前摇与弹道寿命| Data[data 冻结目录]
+  App -->|登记和推进| Combat[combat 只读弹道]
+  Combat -->|候选掩码| Compute[compute 上传、临时区、回读各三槽]
+  Compute --> Memory[memory Arena]
+  Combat --> Memory
+```
+
+目录与允许依赖保持不变。场景标识包含会话与场景代次。重新进入同一张地图也会换订阅来源。调度器先失效再释放，读档候选准备失败时不替换原局。具体调用和错误处理见 [战斗](modules/combat.md)、[计算](modules/compute.md) 和 [应用](modules/application.md)。
+
 ## 系统验收标准
 
 | 范围 | 通过条件 |
@@ -1227,3 +1249,7 @@ src/
 | 保存与发布 | 三槽旧档往返一致，写入失败不离场，更新不清档，已缓存版本能离线启动 |
 
 记录浏览器版本、设备、视口、DPR、实际后端、特效档位、帧耗时和控制台及网络异常。覆盖桌面 Chrome、手机浏览器与禁用 WebGPU 的负例。
+
+### 1.14 童年画册
+
+`data/maps/pages.ts → application/sessions/pages.ts + relics.ts → scenes/overworld/pagePainting.ts` 表示数据流。场景通过 Presentation 查询 day 和 drawn(id)，不依赖 application。会话通过 saves 公开入口写入 v7 pages，旧档无标记。命令在模拟步内同步结算，场景更换清理受伤历史与延迟命中，未添加全局监听器。

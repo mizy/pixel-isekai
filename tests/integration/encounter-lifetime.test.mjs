@@ -34,7 +34,7 @@ function encounter(t, npcSpawns = [], beforeEntry = noop) {
   const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
   const forecast = createProjectileForecast();
   const predictions = [];
-  for (const factory of factories) Object.assign(g, factory(g, noop));
+  for (const factory of factories) Object.defineProperties(g, Object.getOwnPropertyDescriptors(factory(g, noop)));
   Object.assign(g, createAttackResolution(g, {
     ...forecast,
     end(tick, generation, shots) {

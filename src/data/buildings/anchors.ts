@@ -1,38 +1,39 @@
+import { freezeData } from '../schemas/catalog';
 // 第一页画布上的 4 处可占领据点（墨锚）定义与共用常量
 import type { MonsterKind } from '../characters/actors';
 
 export type StrongholdId = 'camp' | 'pond' | 'ruins' | 'gate';
 
 export interface StrongholdDef {
-  id: StrongholdId;
-  name: string;
+  readonly id: StrongholdId;
+  readonly name: string;
   /** 墨锚所在地块（与 world.ts 的 ensureOpen / 守卫出生点共用） */
-  tx: number;
-  tz: number;
-  blurb: string;
-  guardKind: MonsterKind;
-  guardCount: number;
+  readonly tx: number;
+  readonly tz: number;
+  readonly blurb: string;
+  readonly guardKind: MonsterKind;
+  readonly guardCount: number;
   /** 守卫出生偏移（格），相对墨锚 */
-  guardOffsets: readonly [number, number][];
-  color: string;
+  readonly guardOffsets: readonly (readonly [number, number])[];
+  readonly color: string;
 }
 
 /** 落墨定稿消耗的墨 */
 export const INK_CAPTURE_COST = 8;
 /** 锚点强化（等级 2）消耗 */
-export const FORTIFY_COST = { coin: 20, ink: 4 } as const;
+export const FORTIFY_COST = freezeData({ coin: 20, ink: 4 } as const);
 /** 修补 1 点稳定度消耗 */
 export const REPAIR_COST = 10;
 /** 稳定度上限：1 级 / 2 级 */
-export const STABILITY_MAX = { 1: 3, 2: 5 } as const;
+export const STABILITY_MAX = freezeData({ 1: 3, 2: 5 } as const);
 /** 据点每次产出间隔（游戏小时）与数量 */
 export const YIELD_INTERVAL_HOURS = 2;
-export const YIELD_AMOUNT = {
+export const YIELD_AMOUNT = freezeData({
   1: { ink: 2, coin: 2 },
   2: { ink: 4, coin: 3 },
-} as const;
+} as const);
 /** 夜潮时段（游戏内小时）：每夜 4 波，每 2 小时一波 */
-export const TIDE_HOURS = [21, 23, 1, 3] as const;
+export const TIDE_HOURS = freezeData([21, 23, 1, 3] as const);
 /** 夜潮持续真实秒数（玩家可从任意位置赶来） */
 export const TIDE_DURATION = 60;
 /** 补给点冷却（游戏小时） */
@@ -40,7 +41,7 @@ export const SUPPLY_COOLDOWN_HOURS = 1;
 /** 据点压制普通魔物的半径（px） */
 export const SUPPRESS_RADIUS = 118;
 
-export const STRONGHOLDS: readonly StrongholdDef[] = Object.freeze([
+export const STRONGHOLDS: readonly StrongholdDef[] = freezeData([
   {
     id: 'camp',
     name: '森林营地',
@@ -99,9 +100,9 @@ export const STRONGHOLDS: readonly StrongholdDef[] = Object.freeze([
   },
 ]);
 
-export const STRONGHOLD_BY_ID: Record<StrongholdId, StrongholdDef> = Object.fromEntries(
+export const STRONGHOLD_BY_ID: Readonly<Record<StrongholdId, StrongholdDef>> = Object.freeze(Object.fromEntries(
   STRONGHOLDS.map((s) => [s.id, s]),
-) as Record<StrongholdId, StrongholdDef>;
+) as Record<StrongholdId, StrongholdDef>);
 
 export function strongholdAnchorPos(def: StrongholdDef): { x: number; y: number } {
   return { x: def.tx * 16 + 8, y: def.tz * 16 + 8 };

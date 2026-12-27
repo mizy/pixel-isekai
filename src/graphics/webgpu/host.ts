@@ -1,6 +1,6 @@
 import type { OverlayDraw } from '../passes/world';
 import type { SparkFactory } from '../particles/impacts';
-import type { FireHitSource } from './events';
+import type { FireHitSourceProvider, FireHitSource } from './events';
 import type { ImpactStyle, RendererFailureStage } from './renderer';
 import type { RendererDiagnostics, SceneInput, ShockwaveHandle, ShockwaveRequest } from './scene';
 
@@ -33,7 +33,7 @@ export interface WebGpuHostOptions {
   /** Session compute shares the device owned by this Pixi host. */
   readonly onComputeDevice?: (device: GPUDevice) => void;
   readonly fireflyFactory?: SparkFactory;
-  readonly hitSource?: FireHitSource;
+  readonly hitSource?: FireHitSource | FireHitSourceProvider;
   readonly timeAtTick?: (tick: number) => number;
   readonly onStatus?: (status: RendererHostStatus) => void;
 

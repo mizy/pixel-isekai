@@ -95,3 +95,5 @@ WorldLight 的可选 occlusion 由场景提供，grid 为光源格内坐标与�
 ## 火花与发光层
 
 应用向宿主提供只读 `impactStyle(element)`，返回是否发射火花与冲击波参数。图形层只依赖此类型和命中事件。全档有活动火花时，即便弹体光源已消失也创建发光层。同一批 GPU 实例先后加载场景颜色和半分辨率发光附件，随后降采样、双向模糊、场景合成、折射和辉光叠加。两次绘制共用一次计算，附件写入期间不采样同一纹理。低档跳过折射和辉光，直接绘制。失败禁用可选管线，设备销毁释放目标，不重播命中。见 world-lighting 和 render-graph。
+
+`hitSource` 接收固定 FireHitSource 或按场景取得当前来源的 FireHitSourceProvider。应用传入 `() => game.combatEvents.events`，禁用反馈时返回 null。场景标识包含局和场景代次。首次渲染和标识变化时解除旧绑定，再绑定当前来源。来源只提供订阅，释放宿主清除监听。graphics 无需访问战斗对象或应用状态。

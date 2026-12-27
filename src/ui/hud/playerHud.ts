@@ -17,6 +17,8 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   }>;
   quest: Readonly<{ title: string; lines: readonly string[]; progress: string }>;
   playing: boolean;
+  navigation?: boolean;
+  combatAlpha?: number;
   touch: boolean;
   hintBarT: number;
   bannerT: number;
@@ -77,6 +79,8 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     strongholdLine = `${STRONGHOLD_BY_ID[pick].name} 稳定 ${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]}`;
   }
   return {
+    navigation: facts.navigation || tideAlert,
+    combatAlpha: defending || facts.lockTarget ? 1 : facts.combatAlpha,
     hp: Math.ceil(p.hp),
     maxHp: p.maxHp,
     mp: Math.floor(p.mp),
@@ -100,7 +104,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     markers,
     showKeybar: facts.playing && !facts.touch,
     keybarAlpha: Math.min(1, facts.hintBarT / 0.5),
-    guide: facts.playing && !defending && facts.bannerT <= 0.1 ? facts.buildGuide() : null,
+    guide: (facts.navigation !== false || tideAlert) && facts.playing && !defending && facts.bannerT <= 0.1 ? facts.buildGuide() : null,
     ink: facts.ink,
     captured: caps.length,
     strongholdTotal: STRONGHOLDS.length,

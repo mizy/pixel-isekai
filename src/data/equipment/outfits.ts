@@ -1,3 +1,4 @@
+import { freezeData } from '../schemas/catalog';
 /**
  * 时装/外观表（v1.6）：把原有的 hero（旧冒险装）与 hero-civil（现代冲锋衣）抽成 outfit 列表，
  * 供地图小人、对话头像、角色页立绘与装备页统一读取。后续新增时装只需在此登记并接入资产。
@@ -5,20 +6,20 @@
 export type OutfitId = 'civil' | 'adventurer' | 'starlight';
 
 export interface OutfitDef {
-  id: OutfitId;
-  name: string;
+  readonly id: OutfitId;
+  readonly name: string;
   /** 装备页/角色页显示名 */
-  title: string;
+  readonly title: string;
   /** 对话头像索引：16 = hero-civil 高清头像，0 = hero */
-  portrait: number;
+  readonly portrait: number;
   /** 生命上限加成（旧冒险装 +10） */
-  hpBonus: number;
-  desc: string;
+  readonly hpBonus: number;
+  readonly desc: string;
   /** false = 后续时装预留（暂不可获得） */
-  available: boolean;
+  readonly available: boolean;
 }
 
-export const OUTFITS: readonly OutfitDef[] = Object.freeze([
+export const OUTFITS: readonly OutfitDef[] = freezeData([
   {
     id: 'civil',
     name: '现代冲锋衣',
@@ -48,9 +49,9 @@ export const OUTFITS: readonly OutfitDef[] = Object.freeze([
   },
 ]);
 
-export const OUTFIT_BY_ID: Record<OutfitId, OutfitDef> = Object.fromEntries(
+export const OUTFIT_BY_ID: Readonly<Record<OutfitId, OutfitDef>> = Object.freeze(Object.fromEntries(
   OUTFITS.map((o) => [o.id, o]),
-) as Record<OutfitId, OutfitDef>;
+) as Record<OutfitId, OutfitDef>);
 
 export const DEFAULT_OUTFIT_ID: OutfitId = 'civil';
 

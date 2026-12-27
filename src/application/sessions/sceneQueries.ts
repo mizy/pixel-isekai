@@ -1,11 +1,10 @@
 import { sessionPort } from './ports';
-import type { HitEvent } from '../../combat';
 import type { HudData } from '../../ui';
 import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['audio', 'offCharge', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
+  ['pages', 'audio', 'offCharge', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
@@ -18,18 +17,6 @@ export const sceneQueriesPort = sessionPort(
 export function createSceneQueries(
   session: ReturnType<typeof sceneQueriesPort>,
 ) {
-  /**
-   * Subscribe to actual fireball hits by target ID. Keep the cleanup function
-   * for teardown. Duplicate listeners share one registration within the scene.
-   */
-  function onFireHit(listener: (event: Readonly<HitEvent>) => void): () => void {
-    return session.combatEvents.events.onHit(listener);
-  }
-
-  function offFireHit(listener: (event: Readonly<HitEvent>) => void): void {
-    session.combatEvents.events.offHit(listener);
-  }
-
   const collect = createSnapshotReader();
   /** Read-only presentation snapshot for the active world or dungeon scene. */
   function sceneSnapshot(): SceneSnapshot {
@@ -110,6 +97,7 @@ export function createSceneQueries(
   return {
     resetScene() {
       session.audio?.stopScene?.();
+      session.pages.clear();
       session.combatEvents.enterScene();
       session.flight.clear();
       session.drops.clear();
@@ -126,8 +114,8 @@ export function createSceneQueries(
       session.motion.cast(0);
     },
     sceneGeneration: session.combatEvents.sceneGeneration,
-    onFireHit,
-    offFireHit,
+    get onFireHit() { return session.combatEvents.events.onHit; },
+    get offFireHit() { return session.combatEvents.events.offHit; },
     sceneSnapshot,
     hudView,
     dispose,

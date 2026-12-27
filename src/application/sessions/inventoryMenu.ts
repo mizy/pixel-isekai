@@ -17,7 +17,7 @@ import { NEXT_CANVAS_LINE } from '../../data';
 import { SKILL_KEYS, SkillKey } from './rules';
 
 export const inventoryMenuPort = sessionPort(
-  ['cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
+  ['buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
     'input', 'addToast', 'pressed', 'saveNow', 'items', 'assignSkillSlot', 'tryUpgradeSkill',
     'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
@@ -30,13 +30,19 @@ export function createInventoryMenu(
 ) {
   function updatePanel(dt: number): void {
     void dt;
+    const click = session.input.takeClick();
     const intents = UI.inventoryIntents({
       tab: session.panelTab,
       index: session.skillSel,
       skills: SKILL_KEYS.length,
       hasScroll: session.items.scroll > 0,
-    }, { click: session.input.takeClick(), pressed: (key) => session.pressed(key) });
+      items: click && session.panelTab === 0 ? session.buildInventory().items : undefined,
+    }, { click, pressed: (key) => session.pressed(key) });
     for (const intent of intents) {
+      if (intent.kind !== 'upgrade' && intent.kind !== 'attribute') {
+        session.progression.cancel();
+        session.panelMsg = null;
+      }
       switch (intent.kind) {
         case 'close':
           session.mode = 'play';
@@ -52,8 +58,42 @@ export function createInventoryMenu(
           if (intent.sound) session.audio.play('menu');
           break;
         case 'slot': session.assignSkillSlot(session.skillSel, intent.slot); break;
-        case 'upgrade': session.tryUpgradeSkill(session.skillSel); break;
+        case 'inspect': session.setPanelMsg('材料与凭证不可直接消耗'); break;
+        case 'cancel': session.setPanelMsg('已撤销预览'); break;
+        case 'potion': {
+          const hp = session.player.hp;
+          if (!session.items.potion) session.setPanelMsg('没有回复药水');
+          else if (hp >= session.player.maxHp) session.setPanelMsg('生命已满');
+          else {
+            session.drinkPotion();
+            session.setPanelMsg(`生命 +${session.player.hp - hp} · 剩余 ${session.items.potion}`);
+            session.saveNow();
+          }
+          break;
+        }
+        case 'attribute':
+        case 'upgrade': {
+          const key = intent.kind === 'attribute' ? intent.key : SKILL_KEYS[session.skillSel];
+          if (!key) break;
+          const result = session.progression.allocate(key, skillAccess());
+          if (result === 'preview') session.setPanelMsg('再按一次确认 · 切页撤销');
+          else if (result === 'confirmed') {
+            const name = key === 'power' ? '剑攻' : key === 'guard' ? '防御' : session.skillNames()[key];
+            session.setPanelMsg(`${name} · ${session.skills[key]}/${SKILL_MAX_RANK} · 剩余 ${session.skillPoints} 点`);
+            session.audio.play('levelup');
+            session.saveNow();
+          } else if (intent.kind === 'upgrade') session.tryUpgradeSkill(session.skillSel);
+          else session.setPanelMsg(result === 'max' ? '属性已满级' : '技能点不足');
+          break;
+        }
         case 'alternate': session.alternateWeapon = !session.alternateWeapon; break;
+        case 'toggleWeapon':
+          if (!session.gear.toggleWeapon()) session.setPanelMsg('尚未获得武器');
+          else {
+            session.setPanelMsg(session.equipment.sheathed ? '武器已卸下' : '已重新装备');
+            session.saveNow();
+          }
+          break;
         case 'weapon': session.cycleWeapon(); break;
         case 'outfit': session.cycleOutfit(); break;
         case 'read': session.openScrollReader(); break;
@@ -98,7 +138,7 @@ export function createInventoryMenu(
 
   function skillAccess() {
     return {
-      sword: session.equipment.sword,
+      sword: session.equipment.sword && !session.equipment.sheathed,
       hasFireball: session.flags.fireLearned,
       rewriteUnlocked: session.flags.rewriteUnlocked,
       level: session.player.level,
@@ -165,6 +205,10 @@ export function createInventoryMenu(
   }
 
   function cycleWeapon(): void {
+    if (session.equipment.sheathed) {
+      if (session.gear.toggleWeapon()) session.saveNow();
+      return;
+    }
     const plan = session.gear.cycleWeapon(session.alternateWeapon);
     if (plan.kind === 'needsSword') {
       session.addToast('去铁匠铺找格伦买学徒短剑（12 金币）', COLOR.gold);

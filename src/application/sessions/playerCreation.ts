@@ -38,6 +38,7 @@ export function createPlayerCreation(
 
   /** 当前装备的武器定义（未持武器时返回 null） */
   function weaponDef(): WeaponDef | null {
+    if (session.equipment.sheathed) return null;
     const id = session.equipment.weapon;
     return id && isWeaponId(id) ? resolveWeaponStats(id, session.levels) : null;
   }

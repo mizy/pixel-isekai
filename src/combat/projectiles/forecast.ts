@@ -52,13 +52,14 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
     busy = false;
     failed = true;
     ready = false;
-    batch?.dispose();
+    const retiring = batch;
     batch = undefined;
+    retiring?.dispose();
   };
   void open(shots, actors).then((value) => {
     if (closed) value.dispose();
     else batch = value;
-  }, fail);
+  }, fail).catch(error => console.error('Late projectile cleanup failed', error));
   function submit(tick: number, scene: number, projectiles: readonly Shot[], targets: readonly Circle[]) {
     if (!batch || closed || failed || busy) return;
     if (projectiles.length > shots || targets.length > actors) return;
@@ -188,10 +189,12 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
     accept,
     first,
     dispose() {
+      if (closed) return;
       closed = true;
-      cancel();
-      batch?.dispose();
+      version++;
+      const retiring = batch;
       batch = undefined;
+      try { cancel(); } finally { retiring?.dispose(); }
     },
   };
 }
@@ -216,13 +219,19 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     return slot;
   }
   let disposed = false;
-  function setCompute(next?: ProjectileCompute) {
-    if (disposed || next === open) return;
-    for (const slot of pages) slot.dispose();
-    pages.length = 0;
+  function retire(next?: ProjectileCompute) {
+    cancel();
+    const previous = pages.splice(0);
     active = undefined;
     open = next;
-    cancel();
+    const errors: unknown[] = [];
+    for (const slot of previous) {
+      try { slot.dispose(); } catch (error) { errors.push(error); }
+    }
+    if (errors.length) throw new AggregateError(errors, 'Projectile cleanup failed');
+  }
+  function setCompute(next?: ProjectileCompute) {
+    if (!disposed && next !== open) retire(next);
   }
   function cancel() {
     for (const slot of pages) slot.cancel();
@@ -318,10 +327,10 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     usage: () => Object.freeze({ capacity, allocated: pages.length, occupied: occupied(), peak, skippedBusy }),
     accepted: () => accepted,
     dispose() {
-      setCompute();
+      if (disposed) return;
       disposed = true;
-      usable = false;
-      scratch.length = targets.length = 0;
+      scratch.length = 0;
+      retire();
     },
   });
 }

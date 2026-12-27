@@ -1,4 +1,4 @@
-import { OUTFIT_BY_ID } from '../../data';
+import { CONTROL_ICONS, OUTFIT_BY_ID } from '../../data';
 import type { InventoryView } from '../inventory/view';
 
 type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number }>;
@@ -9,10 +9,12 @@ export type EquipmentFacts = Readonly<{
   weapon: (Weapon & Readonly<{ icon: number }>) | null;
   nextWeapon: Weapon & Readonly<{ price: number }>;
   nextOwned: boolean;
-  equipment: Readonly<{ sword: boolean; amulet: boolean; boots: boolean }>;
+  equipment: Readonly<{ sword: boolean; sheathed?: boolean; amulet: boolean; boots: boolean }>;
   mpRegenRate: number;
   side: string;
   kills: number;
+  guard?: number;
+  setBonus?: number;
   swordDamage: number;
 }>;
 
@@ -27,18 +29,18 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
         slot: '武器',
         name: weapon
           ? `${weapon.name}  →  ${next.name} · ${facts.nextOwned ? '切换' : next.price + ' 金购入'}`
-          : '未持武器',
-        icon: weapon?.icon ?? 4,
+          : facts.equipment.sheathed ? '武器已卸下' : '未持武器',
+        icon: weapon?.icon ?? CONTROL_ICONS.attack,
         desc: weapon
-          ? `攻 ${weapon.atkBonus}→${next.atkBonus}   速 ${weapon.speed}→${next.speed}   暴 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
-          : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
+          ? `攻击 ${facts.swordDamage}→${facts.swordDamage-weapon.atkBonus+next.atkBonus}   速 ${weapon.speed}→${next.speed}   暴 ${Math.round(weapon.crit * 100)}→${Math.round(next.crit * 100)}%`
+          : facts.equipment.sheathed ? '点击重新装备' : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
         equipped: !!weapon,
       },
       {
         slot: '时装',
         name: outfitDef.name,
         icon: 12,
-        desc: outfitDef.desc,
+        desc: facts.hasOutfit ? '旧冒险装 · 持有生命 +10，换装保留' : outfitDef.desc,
         equipped: true,
       },
       {
@@ -80,9 +82,9 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
     ],
     stats: [
       { label: '觉醒度', value: `Lv.${level}` },
-      { label: '挥斩伤害', value: weapon ? String(facts.swordDamage) : '未持剑' },
-      { label: '魔力恢复', value: `${facts.mpRegenRate.toFixed(1)} / 秒` },
-      { label: '累计击杀', value: String(facts.kills) },
+      { label: `剑攻 · 武器 +${weapon?.atkBonus ?? 0}`, value: weapon ? String(facts.swordDamage) : '未持剑' },
+      { label: '武器 · R', value: weapon ? '卸下' : facts.equipment.sheathed ? '装备' : '未获得' },
+      { label: '防御 / 套装追伤', value: `${facts.guard ?? 0} / +${facts.setBonus ?? 0}` },
     ],
   };
 }

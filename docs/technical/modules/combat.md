@@ -23,7 +23,7 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 ## 投射物存储与纯计算
 
 - `createProjectileRoster(arena, capacity)` 拥有投射物数值列（`PROJECTILE_NUMERIC_FIELDS`：`x`、`y`、`vx`、`vy`、`life`、`trail`）与回收，基于 `memory.createRows`。输入是调用方的普通 `Projectile` 兼容对象；`attach` 登记并接入代次校验的行，`sync` 保留在飞弹道并回收其余，`release` / `releaseAll` 立即归还，`has`、`size` 为只读查询。不暴露行、列或句柄。
-- 回收前把最后数值写回对象普通属性，旧引用不能写入同槽的新投射物；槽位耗尽时 `attach` 抛出 `RangeError` 而不覆盖活跃弹道；Arena 重置后旧句柄失效。两局各有独立 Arena 与池，互不串写。
+- 登记时冻结整枚弹道，回收时保留最后数值的只读视图。旧对象不能重新登记，复制普通数据可创建新弹道；槽位耗尽时 `attach` 抛出 `RangeError` 而不覆盖活跃弹道；Arena 重置后旧句柄失效。两局各有独立 Arena 与池，互不串写。
 - `swordDamage(baseDamage, comboScale, crit)`、`inSwordArc(strike, target)`、`selectSwordTargets(strike, candidates, view)` 是纯命中与伤害计算：连段参数与随机样本由调用方注入，首领额外触及与贴身半径保持不变，结果按原列表稳定顺序返回。combat 不持有会话对象。
 - `steerFlight(velocity, from, toward, dt)` 计算追踪弹的方向混合并保持速度大小，返回冻结的 `{ vx, vy }`，由弹道所有者写回。
 - `stepFlight(state, dt, steerToward)` 是纯推进函数，保持原有每帧顺序：扣寿命、注入目标点时追踪转向、按当前速度位移、轨迹间隔倒计时并在到点时重置为 `FLIGHT_TRAIL_RESET`（0.03）。返回冻结的 `from` / `to` / `velocity` / `life` / `trail` / `trailTick`。
@@ -90,3 +90,9 @@ createCombat 的 accept 可注入弹道与目标的所属关系检查。生产�
 `resolveFire` 在校验与扣血期间阻止递归。拒绝、零伤害或无效结果返回 false，结算函数抛错时释放锁并向上传播。只有实际伤害提交或显式 cancel 才消费弹道。成功后通知当前场景，拒绝不留延迟写入。空间索引使用 world 的 begin、update、end 批量同步，切场和销毁调用 clear。
 
 `const off = casting.onEnd(cleanup)` 按实例订阅。推进到释放、取消匹配的施法或销毁时先移除当前动作，再发出该次只读凭据。过期取消无通知。off() 或 offEnd(cleanup) 可退订，销毁清空订阅。调用方只用凭据识别动作，结算仍使用 advance 的直接返回值。
+
+### 场景与弹道的只读边界
+
+`const source = battle.events` 只代表此刻的场景。换场后通过新的 `battle.events.onHit(fn)` 订阅。旧 source 的 on、off、返回的退订函数和旧 resolveFire 都失效，即使新场景使用同一个 fn。销毁重复调用无效。弹道视图的阵营、元素、伤害及数值列均不可改写或重定义。跟踪对象留在应用的局内登记表中。施法前摇和飞行寿命由 data 的技能规则提供，表现预设只控制反馈。
+
+预测任务的 `ProjectileCompute` 仍只收容量、有效长度和按索引读取的函数。每台设备的执行器共享 compute 提供的三组槽位，每页保留自己的 CPU 掩码。取消先让所有旧任务失效，再逐页释放。某一页释放失败时继续释放其余页，最后上抛 AggregateError。迟到的初始化结果就地释放，异步清理异常记入控制台。

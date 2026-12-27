@@ -33,7 +33,7 @@ export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: S
   drawText(ctx, view.mode === 'new' ? '新游戏 · 选择存档槽位' : '存档管理', W / 2, py + 6, 15, COLOR.gold, 'center', 800);
   drawText(
     ctx,
-    view.mode === 'new' ? '空槽位立即开始；已有存档会二次确认覆盖（覆盖前可先导出）' : '读取 / 删除（二次确认）/ 导出 JSON / 导入 JSON',
+    view.mode === 'new' ? '选择空槽位开始冒险，覆盖已有存档前会再次确认' : '选择槽位后可导入或导出，删除前会再次确认',
     W / 2,
     py + 25,
     10,
@@ -55,8 +55,16 @@ export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: S
       drawText(ctx, '▶', SLOTS_UI.cardX + 3, cy + 11, 10, COLOR.gold, 'left', 700, false);
     }
     drawText(ctx, `槽位 ${i + 1}`, SLOTS_UI.cardX + 16, cy + 3, 11, sel ? '#fff6d8' : COLOR.cyan, 'left', 700);
-    const summary = s.summary ? fitText(ctx, s.summary, SLOTS_UI.mainBtnX - SLOTS_UI.cardX - 26, 10, 500) : '— 空 —';
+    // 长摘要在分隔处换行，将尾部时间放到槽位名右侧。
+    const fields = s.summary?.split(' · ') ?? [];
+    const width = SLOTS_UI.mainBtnX - SLOTS_UI.cardX - 26;
+    if (fields.length >= 3) {
+      const timeLabel = fitText(ctx, fields.splice(-2).join(' · '), width - 48, 10);
+      drawText(ctx, timeLabel, SLOTS_UI.mainBtnX - 10, cy + 4, 10, COLOR.textDim, 'right', 500, false);
+    }
+    const summary = s.summary ? fitText(ctx, fields.join(' · '), width, 10) : '— 空 —';
     drawText(ctx, summary, SLOTS_UI.cardX + 16, cy + 19, 10, s.summary ? COLOR.text : 'rgba(170,180,210,0.9)', 'left', 500, false);
+    ctx.lineWidth = 1;
     // 主按钮
     const by = cy + SLOTS_UI.btnOffY;
     drawInnerBox(ctx, SLOTS_UI.mainBtnX, by, SLOTS_UI.mainBtnW, SLOTS_UI.btnH, 0.78);
@@ -66,7 +74,7 @@ export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: S
       ctx,
       view.mode === 'new' ? '开始' : s.summary ? '读取' : '空',
       SLOTS_UI.mainBtnX + SLOTS_UI.mainBtnW / 2,
-      by + 6,
+      by + 10,
       10,
       s.summary || view.mode === 'new' ? '#e8fbff' : COLOR.textDim,
       'center',
@@ -77,8 +85,9 @@ export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: S
       const delOn = !!s.summary;
       drawInnerBox(ctx, SLOTS_UI.delBtnX, by, SLOTS_UI.delBtnW, SLOTS_UI.btnH, delOn ? 0.72 : 0.3);
       ctx.strokeStyle = delOn ? 'rgba(255,107,107,0.7)' : 'rgba(90,96,130,0.5)';
+      ctx.lineWidth = 1;
       ctx.strokeRect(SLOTS_UI.delBtnX + 0.5, by + 0.5, SLOTS_UI.delBtnW - 1, SLOTS_UI.btnH - 1);
-      drawText(ctx, '删除', SLOTS_UI.delBtnX + SLOTS_UI.delBtnW / 2, by + 6, 10, delOn ? '#ffc6c6' : COLOR.textDim, 'center', 700);
+      drawText(ctx, '删除', SLOTS_UI.delBtnX + SLOTS_UI.delBtnW / 2, by + 10, 10, delOn ? '#ffc6c6' : COLOR.textDim, 'center', 700);
     }
   }
 
@@ -99,27 +108,31 @@ export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: S
   // 底部按钮
   const { footX, footY, footW, footH } = SLOTS_UI;
   if (view.mode === 'manage') {
-    const labels = ['导出 JSON (E)', '导入 JSON (I)', '返回 (Esc)'];
+    const labels = view.touch ? ['导出 JSON', '导入 JSON', '返回'] : ['导出 JSON (E)', '导入 JSON (I)', '返回 (Esc)'];
     for (let i = 0; i < 3; i++) {
       drawInnerBox(ctx, footX[i]!, footY, footW, footH, 0.72);
       ctx.strokeStyle = i === 2 ? 'rgba(240,199,90,0.55)' : 'rgba(127,231,255,0.5)';
+      ctx.lineWidth = 1;
       ctx.strokeRect(footX[i]! + 0.5, footY + 0.5, footW - 1, footH - 1);
-      drawText(ctx, labels[i]!, footX[i]! + footW / 2, footY + 8, 10, i === 2 ? COLOR.gold : '#e8fbff', 'center', 700);
+      drawText(ctx, labels[i]!, footX[i]! + footW / 2, footY + 10, 10, i === 2 ? COLOR.gold : '#e8fbff', 'center', 700);
     }
   } else {
     const msg = fitText(ctx, '选择「开始」后进入第一幕《没画完的稿》', footX[2]! - footX[0]! - 10, 10, 500);
-    drawText(ctx, msg, footX[0]!, footY + 9, 10, COLOR.textDim, 'left', 500, false);
+    drawText(ctx, msg, footX[0]!, footY + 10, 10, COLOR.textDim, 'left', 500, false);
     drawInnerBox(ctx, footX[2]!, footY, footW, footH, 0.72);
     ctx.strokeStyle = 'rgba(240,199,90,0.55)';
+    ctx.lineWidth = 1;
     ctx.strokeRect(footX[2]! + 0.5, footY + 0.5, footW - 1, footH - 1);
-    drawText(ctx, '返回 (Esc)', footX[2]! + footW / 2, footY + 8, 10, COLOR.gold, 'center', 700);
+    drawText(ctx, view.touch ? '返回' : '返回 (Esc)', footX[2]! + footW / 2, footY + 10, 10, COLOR.gold, 'center', 700);
   }
 
   drawText(
     ctx,
-    view.touch ? '点击槽位 / 按钮 · 摇杆上下选择 · 挥剑确认 · 暂停返回' : 'W/S 选择 · Enter 确认 · D 删除 · E 导出 · I 导入 · Esc 返回',
+    view.touch ? '轻点卡片选中槽位，轻点右侧按钮执行操作'
+      : view.mode === 'new' ? 'W/S 选择 · Enter 开始 · Esc 返回'
+      : 'W/S 选择 · Enter 确认 · D 删除 · E 导出 · I 导入 · Esc 返回',
     W / 2,
-    py + ph - 15,
+    py + ph - 22,
     10,
     COLOR.textDim,
     'center',
@@ -166,9 +179,9 @@ export function drawSlotsPanel(ctx: CanvasRenderingContext2D, a: Assets, view: S
         ctx.strokeStyle = i === 1 ? '#ff8a8a' : COLOR.gold;
         ctx.lineWidth = 1;
         ctx.strokeRect(bx + 0.5, by + 0.5, SLOTS_UI.confirmBtnW - 1, SLOTS_UI.confirmBtnH - 1);
-        drawText(ctx, '▶', bx + 6, by + 7, 10, i === 1 ? '#ff8a8a' : COLOR.gold, 'left', 700, false);
+        drawText(ctx, '▶', bx + 6, by + 10, 10, i === 1 ? '#ff8a8a' : COLOR.gold, 'left', 700, false);
       }
-      drawText(ctx, opts[i]!, bx + SLOTS_UI.confirmBtnW / 2, by + 6, 11, sel ? '#fff6d8' : COLOR.textDim, 'center', 700);
+      drawText(ctx, opts[i]!, bx + SLOTS_UI.confirmBtnW / 2, by + 10, 11, sel ? '#fff6d8' : COLOR.textDim, 'center', 700);
     }
   }
 }

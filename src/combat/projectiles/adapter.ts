@@ -1,6 +1,6 @@
 import { createComputeConnection, createScheduler } from '../../compute';
 import { createForecast, type ProjectileCompute, type Scheduler } from './forecast';
-import { createBatch } from './shaders/batch';
+import { createBatches } from './shaders/batch';
 
 /** Bind only at the device boundary. Injected executors own no browser connection. */
 export function createProjectileForecast(
@@ -9,7 +9,7 @@ export function createProjectileForecast(
 ) {
   const forecast = createForecast(scheduler, compute);
   const connection = createComputeConnection((device) => {
-    forecast.setCompute((shots, actors) => createBatch(device, shots, actors));
+    forecast.setCompute(createBatches(device));
     return { dispose: () => forecast.setCompute() };
   }, scheduler.deviceLost);
   return Object.freeze({
@@ -26,8 +26,7 @@ export function createProjectileForecast(
       connection.ensure();
     },
     dispose() {
-      connection.dispose();
-      forecast.dispose();
+      try { forecast.dispose(); } finally { connection.dispose(); }
     },
   });
 }

@@ -251,3 +251,61 @@ test('padded readback uploads only the active prefix and clears the retired GPU 
   await assert.rejects(batch.run(new Float32Array(4), mask), /Invalid/);
   assert.deepEqual(log, [['write', 0, 64], 'encode', ['zero', 16, 48], ['write', 0, 16], 'encode']);
 });
+
+test('three GPU rings release upload and compute at queue completion, keep mappings and reject a fourth', async t => {
+  const f = gpu(t);
+  const pending = [], copies = [], jobs = [];
+  const create = f.device.createBuffer;
+  f.device.createBuffer = options => {
+    const buffer = create(options);
+    if (options.usage & usage.MAP_READ) buffer.mapAsync = () => {
+      const mapping = Promise.withResolvers();
+      pending.push(mapping);
+      return mapping.promise;
+    };
+    return buffer;
+  };
+  f.device.createCommandEncoder = () => ({
+    copyBufferToBuffer(src, offset, dst) { copies.push([src, dst]); },
+    finish() { return {}; },
+  });
+  f.device.queue.onSubmittedWorkDone = () => {
+    const job = Promise.withResolvers();
+    jobs.push(job);
+    return job.promise;
+  };
+  const batch = await createReadbackBatch(f.device, [16], 4, async () => ({ encode() {} }), 3);
+  t.after(batch.dispose);
+  const run = () => batch.run(new Float32Array(4), new Uint32Array(1));
+  const counts = () => Object.values(batch.usage()).map(x => x.used);
+  assert.deepEqual(Object.values(batch.usage()).map(x => x.capacity), [3, 3, 3]);
+  const a = run(), b = run(), c = run();
+  await flush();
+  assert.deepEqual(counts(), [3, 3, 3]);
+  assert.equal(new Set(copies.map(pair => pair[0])).size, 3);
+  assert.equal(new Set(copies.map(pair => pair[1])).size, 3);
+  jobs[1].resolve();
+  await flush();
+  assert.deepEqual(counts(), [2, 2, 3]);
+  await assert.rejects(run(), /unavailable/);
+  assert.equal(batch.usage().readback.misses, 1);
+  pending[0].resolve();
+  await flush();
+  assert.deepEqual(counts(), [2, 2, 3]);
+  jobs[0].resolve();
+  await a;
+  const d = run();
+  await flush();
+  assert.equal(copies[3][1], copies[0][1]);
+  assert.notEqual(copies[3][1], copies[1][1]);
+  pending[1].resolve();
+  await b;
+  assert.deepEqual(counts(), [2, 2, 2]);
+  batch.dispose();
+  jobs[3].resolve(); pending[3].resolve();
+  jobs[2].resolve(); pending[2].resolve();
+  await Promise.all([d, c]);
+  await flush();
+  assert.deepEqual(counts(), [0, 0, 0]);
+  f.released();
+});

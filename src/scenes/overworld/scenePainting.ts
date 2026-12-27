@@ -1,4 +1,5 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
+import { homeWindow } from './pagePainting';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
@@ -29,6 +30,9 @@ export function createScenePainting(
     | 'mode'
     | 'panelTransform'
     | 'assets'
+    | 'day'
+    | 'drawn'
+    | 'hours'
     | 'time'
     | 'uiTime'
     | 'titleView'
@@ -154,7 +158,7 @@ export function createScenePainting(
     }
     if (session.mode === 'slots') {
       if (!session.portrait)
-        UI.drawTitleScreen(ctx, session.assets, session.uiTime, session.input.touchMode, session.titleView());
+        UI.drawTitleBackdrop(ctx, session.assets, session.uiTime);
       drawSlotsPanel(ctx, session.assets, session.slotsView(), session.uiTime);
       return;
     }
@@ -221,7 +225,7 @@ export function createScenePainting(
       visibleText: hud.touch
         ? (hud.tideAlert ? [hud.tideLine, hud.strongholdLine] : [])
         : [hud.tideLine, hud.strongholdLine, hud.discoveryLine, hud.territoryLine],
-      toasts: session.toasts,
+      toasts: session.thought ? [] : session.toasts.slice(0, 1),
     });
     session.panelTransform();
     if (session.mode === 'dialogue' && session.dialogue) {
@@ -229,6 +233,8 @@ export function createScenePainting(
         drawModernInset(ctx, 100, 54, 280, 128, session.time);
         UI.drawGlitch(ctx, 0.45, session.time * 2);
       }
+      if(session.dialogue.lines[0]?.speaker==='窗台上的小满')
+        homeWindow(ctx,session.hours,session.uiTime,session.drawn('tail'));
       UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode);
     }
     if (session.mode === 'panel')

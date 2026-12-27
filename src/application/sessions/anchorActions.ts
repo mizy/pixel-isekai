@@ -20,7 +20,7 @@ import * as UI from '../../ui';
 import { RECAPTURE_STAGE } from './rules';
 
 export const anchorActionsPort = sessionPort(
-  ['quest', 'tide', 'occupation', 'camera', 'world', 'motion', 'player', 'flags', 'worldClock',
+  ['pages','quest', 'tide', 'occupation', 'camera', 'world', 'motion', 'player', 'flags', 'worldClock',
     'inventory', 'progression', 'strongholds', 'audio', 'monsters', 'openSpawnPos', 'cam',
     'input', 'addToast', 'pressed', 'saveNow', 'vitals', 'items', 'markExplored',
     'reconcileProgress', 'capturedStrongholds', 'transact', 'burst', 'absTime', 'supplyWait',
@@ -241,6 +241,8 @@ export function createAnchorActions(
     if (i === 4 && captured) session.repairStronghold(id, true);
     else if (i === 5 && captured && id === 'pond' && session.waitingForPond() && !session.tide.active) {
       const next = session.nextTideAbsTime();
+      if(Math.floor(next/24)+1>session.worldClock.day())session.pages.midnight();
+      else session.pages.clear();
       session.worldClock.set(Math.floor(next / 24) + 1, next % 24);
       session.mode = 'play';
       // 主动守夜会跳过数小时，收起上一轮的占领或失守提示。
@@ -265,6 +267,7 @@ export function createAnchorActions(
 
   function doTeleport(t: { label: string; x: number; y: number }): void {
     const p = session.player;
+    session.pages.clear();
     session.motion.teleport(t);
     session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.glitchT = 0.6;

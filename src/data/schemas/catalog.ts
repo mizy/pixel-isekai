@@ -1,3 +1,11 @@
+/** Freeze every level of an authored JSON tree once, before publishing aliases. */
+export function freezeData<T extends object>(value: T): Readonly<T> {
+  for (const item of Object.values(value)) {
+    if (item && typeof item === 'object') freezeData(item);
+  }
+  return Object.freeze(value);
+}
+
 export type Definition = Readonly<{ id: string; references?: readonly string[] }>;
 
 export function createCatalog<T extends Definition>(rows: readonly T[]) {

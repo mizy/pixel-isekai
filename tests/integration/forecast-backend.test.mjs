@@ -194,3 +194,74 @@ test('FireHitScope hides its registrations and a retired off cannot remove a new
   assert.equal(c.listenerCount(), 0);
   c.destroy();
 });
+
+for (const failure of [0, 1, 2]) {
+  test('dispose invalidates releases and all three pages before reporting failure in slot ' + failure, async () => {
+    const closed = [], late = [], releases = [], outputs = [];
+    let count = 0;
+    const r = createSession(7, 4096, async () => {
+      const id = count++;
+      return {
+        run() {
+          const pending = Promise.withResolvers();
+          outputs.push(pending);
+          return pending.promise;
+        },
+        dispose() {
+          closed.push(id);
+          r.scheduler.advance(10);
+          if (failure === id) throw Error('backend cleanup failed');
+        },
+      };
+    });
+    const shots = Array.from({ length: 512 }, () => ({ owner: 'player', x: 0, y: 0 }));
+    const actors = Array.from({ length: 1024 }, (_, id) => ({ id, x: 20, y: 8 }));
+    for (let tick = 1; tick <= 6; tick++) {
+      r.forecast.begin(tick, 1, shots, actors, target => target.id);
+      await flush();
+      r.forecast.end(tick, 1, shots);
+    }
+    assert.equal(r.forecast.usage().occupied, 3);
+    const before = r.arena.generation();
+    for (const id of [0, 1]) r.scheduler.dispatch({
+      deadline: 10, cpu: () => id, commit: value => late.push(value),
+      release() {
+        releases.push(id);
+        r.scheduler.advance(10);
+        if (id === 0) throw Error('release failed');
+      },
+    });
+    r.scheduler.deviceLost();
+    assert.throws(r.dispose, error => error instanceof AggregateError && error.errors.length === 2);
+    r.dispose();
+    outputs.reverse().forEach(result => result.resolve(new Uint32Array(32768)));
+    await flush();
+    r.scheduler.advance(10);
+    assert.throws(() => r.scheduler.dispatch({}), /disposed/);
+    assert.deepEqual([closed, releases, late], [[0, 1, 2], [0, 1], []]);
+    assert.equal(r.arena.generation(), before + 1);
+    assert.equal(r.forecast.usage().allocated, 0);
+    assert.equal(r.forecast.inFlight(), 0);
+    const next = createSession(7, 4096);
+    next.advance(1/60, tick => late.push(tick));
+    assert.deepEqual(late, [1]);
+    next.dispose();
+  });
+}
+
+test('late initialization releases once and reports cleanup failure after session disposal', async t => {
+  const opened = Promise.withResolvers(), errors = [];
+  t.mock.method(console, 'error', (...args) => errors.push(args));
+  const r = createSession(7, 4096, () => opened.promise);
+  const shots = Array(512).fill({ owner:'player', x:0, y:0 });
+  const actors = Array(1024).fill({ x:20, y:8 });
+  r.forecast.begin(1, 1, shots, actors, () => 1);
+  r.dispose();
+  let count = 0;
+  opened.resolve({ run() { assert.fail(); }, dispose() { count++; throw Error('late release'); } });
+  await flush();
+  r.dispose();
+  assert.equal(count, 1);
+  assert.equal(errors.length, 1);
+  assert.match(String(errors[0][1]), /late release/);
+});

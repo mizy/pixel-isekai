@@ -5,7 +5,7 @@ import type { Application, Container, Sprite, WebGPURenderer } from 'pixi.js';
 import { ShockwaveLifecycle } from '../postprocessing/waves';
 import { createFrameExtractor } from '../extraction/frame';
 import { SceneSpriteLayer } from '../sprites/layer';
-import type { FireHitSource, FireHitEvent } from './events';
+import type { FireHitSourceProvider, FireHitSource, FireHitEvent } from './events';
 import type { PixiModule } from './pixi';
 import type {
   RendererBackendName,
@@ -43,7 +43,7 @@ export interface WebGpuSceneRendererOptions {
   /** Session compute shares the device owned by this Pixi host. */
   readonly onComputeDevice?: (device: GPUDevice) => void;
   readonly fireflyFactory?: SparkFactory;
-  readonly hitSource?: FireHitSource;
+  readonly hitSource?: FireHitSource | FireHitSourceProvider;
   readonly timeAtTick?: (tick: number) => number;
   readonly onDeviceLost?: (info: { reason: string; message: string }) => void;
   readonly onRenderError?: (error: unknown) => void;
@@ -256,7 +256,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
       }
       this.createSceneGraph(pixi, app);
       try {
-        this.hitSubscription.bind(this.hitSource);
+        if (typeof this.hitSource !== 'function') this.hitSubscription.bind(this.hitSource);
       } catch (cause) {
         this.destroy();
         throw RendererInitError('init', 'failed to subscribe to fire-hit source', this.actualBackend, cause);
@@ -429,7 +429,8 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     if (scene.sceneId !== undefined && scene.sceneId !== self.sceneId) {
       spriteLayer.clear();
       self.clearEffects();
-      self.hitSubscription.reset();
+      if (typeof self.hitSource === 'function') self.hitSubscription.bind(self.hitSource(scene.sceneId));
+      else self.hitSubscription.reset();
       self.impacts?.clear();
       self.sceneId = scene.sceneId;
     }

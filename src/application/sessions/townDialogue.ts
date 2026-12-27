@@ -1,12 +1,12 @@
 import { sessionPort } from './ports';
 import { residentCell } from '../../assets';
-import { COLOR } from '../../data';
+import { townWeather, COLOR } from '../../data';
 import { planTownDialogue } from '../../dialogue';
 import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export const townDialoguePort = sessionPort(
-  ['assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
+  ['pages','hours','assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
     'progression', 'story', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'items',
     'reconcileProgress', 'capturedStrongholds', 'burst', 'economy', 'grantReward', 'say',
     'gearStatusLine', 'openShop', 'buySwordFromGeln', 'openForge', 'sideGoal',
@@ -18,6 +18,7 @@ export function createTownDialogue(
   session: ReturnType<typeof townDialoguePort>,
 ) {
   function openNpcDialogue(n: PlayState['npcs'][number]): void {
+    if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：桥修好了！北门东边蓝顶小屋的猫一直等你。');
     const { stage, kills } = session.quest;
     const { epilogue, firstPageFinalized, fireLearned, rewriteUnlocked, tidesDefended } = session.flags;
     const owed = n.id === 'mira' ? session.economy().reserve : 0;
@@ -42,6 +43,10 @@ export function createTownDialogue(
       sideGoal: n.id === 'geln' ? session.sideGoal() : '',
     });
     if (plan.kind === 'shop') {
+      if (!townWeather(session.hours ?? 12).open && n.id === 'balo') {
+        session.say(n.name,n.portrait,['收摊啦。明早七点，我在广场东边开张。']);
+        return;
+      }
       session.openShop(plan.shop);
       return;
     }

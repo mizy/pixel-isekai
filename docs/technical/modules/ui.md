@@ -51,3 +51,13 @@
 ## 菜单焦点
 
 每局调用一次 `createMenuFocus()`。标题、槽位、暂停、锻造、技能、结局与行囊分页共用此实例，`select('forge', 2)` 选择配方，`read('forge')` 只读当前光标。新局统一 reset。位置不合法时保留旧值。具体列表由各菜单检查动态范围，选择配方不会扣款或授权购买。确认和取消仍由当前场景消费。
+
+画布标题的绘制与命中共用 `TITLE_UI.rowY(index, count)`，两行和三行菜单各自居中。槽位页先调用 `drawTitleBackdrop(ctx, assets, time)`，再按 `SLOTS_UI` 绘制卡片、操作区与确认框。HUD 与行囊均从技能定义取格号，`drawSkillBar` 末参为当前 MP，省略时不显示法力不足。仅绘制状态，快捷键和判定仍由原调用方负责。
+
+大世界 HUD 接受 navigation 与 combatAlpha 只读值。停滞十二秒或按住 V 查看导航，触屏由原动作键反馈冷却。
+
+paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。浏览器通过只读 HUD 输出可读的状态摘要，退出时移除。
+
+## 基础系统 v1.15.0
+
+inventoryIntents 读取分类焦点和可见物品的 action，返回 potion、read、outfit、inspect、attribute、upgrade、cancel 或 toggleWeapon 等意图。playerInventory 只读取经验、属性、装备及 pending 预览快照。点击独占本帧，无资源写入。

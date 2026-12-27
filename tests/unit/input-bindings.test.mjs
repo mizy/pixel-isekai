@@ -109,10 +109,11 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
     if (oldDocument) globalThis.document = oldDocument;
     else delete globalThis.document;
   });
+  const { CONTROL_ICONS } = (await runnerImport(resolve('src/data/index.ts'), { configFile: false })).module;
   const controls = mountTouchControls({
     onDown: id => events.push('+' + id), onUp: id => events.push('-' + id),
     onAxis: x => events.push(x),
-  });
+  }, CONTROL_ICONS);
   const joy = elements.find(e => e.id === 'joystick');
   const button = elements.find(e => e.dataset.act === 'attack');
   function send(target, type = 'pointerdown') {
@@ -120,22 +121,23 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
   }
   send(joy);
   send(button);
-  timers[0]();
-  timers[1]();
+  send(button); // no second edge while held
+  assert.deepEqual(events, [1, '+attack']);
+  assert.equal(timers.length, 0); // repeats belong to simulation steps
   controls.cancel();
-  assert.deepEqual(events, [1, '+attack', '-attack', '+attack', '-attack', 0]);
+  assert.deepEqual(events, [1, '+attack', '-attack', 0]);
   events.length = 0;
-  send(button);
-  timers[0]();
-  timers[1]();
+  send(button, 'pointerup');
   send(joy, 'pointermove');
+  assert.deepEqual(events, []);
+  send(button);
   assert.deepEqual(events, ['+attack']);
   controls.destroy();
   controls.destroy();
-  timers[2]();
+  send(button, 'pointercancel');
   send(button);
   assert.deepEqual(events, ['+attack', '-attack']);
-  assert.equal(timers.length, 3);
+  assert.equal(timers.length, 0);
 
   const input = Input();
   input.attach(elements[0], 480, 270);

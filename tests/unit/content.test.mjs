@@ -57,6 +57,17 @@ test('missing actual request and changed skill atlas dimensions fail without wri
   }), /skill atlas/);
 });
 
+test('技能不能与操作图标重用格位或超出图集，旧两行图集无法发布', async () => {
+  const icons = (icon) => validateImages({ ...content, data: changeFire({ icon }) });
+  await assert.rejects(icons(data.CONTROL_ICONS.attack), /duplicate action icon/);
+  await assert.rejects(icons(24), /fire icon/);
+  await assert.rejects(validateImages(content, path => {
+    const bytes = readFileSync(path);
+    if (path.endsWith('/icons.png')) bytes.writeUInt32BE(32, 20);
+    return bytes;
+  }), /icons/);
+});
+
 test('CPU layout drift and changed generated WGSL bindings fail', async () => {
   await assert.rejects(validateShaders({ ...content, combat: { ...combat, candidateLayout: () => ({ bytes: 4 }) } }));
   await assert.rejects(validateShaders({ ...content, combat: {
