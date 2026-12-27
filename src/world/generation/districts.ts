@@ -7,6 +7,7 @@ import { drawProp } from './props';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
 import { addLakeShoreScenery } from './lake-shore-art';
+import { addForestTrailScenery } from './forest-trail-art';
 
 export function districts(context: ReturnType<typeof townScenery>) {
   const { decor, lamps, stalls, props, getG, env, envHd, jobs, market } = context;
@@ -223,6 +224,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
     });
   }
   addLakeShoreScenery(jobs);
+  addForestTrailScenery(jobs);
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
   const cache = new Map<string, HTMLCanvasElement>();
@@ -257,8 +259,8 @@ export function districts(context: ReturnType<typeof townScenery>) {
         y,
         width,
         height,
-        sortY: job.y,
-        alpha: occluded(job, actors) ? 0.48 : 1,
+        sortY: job.ground ? -0.5 : job.y,
+        alpha: !job.ground && occluded(job, actors) ? 0.48 : 1,
         source,
       };
     });
@@ -268,7 +270,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
     for (const j of visible) {
       const center = Math.round((j.x0 + j.x1) / 2);
       const radius = j.radius ?? 6;
-      drawShadow(ctx, center - camX, j.y - camY, radius, sun);
+      if (!j.ground) drawShadow(ctx, center - camX, j.y - camY, radius, sun);
       if (radius > 10) {
         ctx.save();
         ctx.translate(center - camX, j.y - camY);
@@ -280,9 +282,9 @@ export function districts(context: ReturnType<typeof townScenery>) {
         ctx.fill();
         ctx.restore();
       }
-      const dim = occluded(j, actors);
+      const dim = !j.ground && occluded(j, actors);
       layers.push({
-        y: j.y,
+        y: j.ground ? -0.5 : j.y,
         draw: () => {
           ctx.save();
           ctx.translate(-camX, -camY);
