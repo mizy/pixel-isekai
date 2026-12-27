@@ -75,13 +75,13 @@ export async function playTouch({
     path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-title.png`),
   });
   check(
-    'touch controls mounted: 9 controls incl dedicated brush, potion and 3 skill slots',
+    'touch controls mounted: 8 controls, one contextual primary, dedicated brush and potion',
     touchInfo.touchMode === true &&
       touchInfo.joystick === true &&
-      touchInfo.buttons.length === 9 &&
+      touchInfo.buttons.length === 8 &&
       JSON.stringify(touchInfo.touchKeys.brush) === JSON.stringify(['f']) &&
       JSON.stringify(touchInfo.touchKeys.potion) === JSON.stringify(['h']) &&
-      ['attack', 'brush', 'skill1', 'skill2', 'skill3', 'interact', 'potion', 'bag', 'pause'].every((id) =>
+      ['attack', 'brush', 'skill1', 'skill2', 'skill3', 'potion', 'bag', 'pause'].every((id) =>
         touchInfo.buttons.includes(id),
       ) &&
       JSON.stringify(touchInfo.touchKeys.s1) === JSON.stringify(['k']) &&
@@ -201,7 +201,6 @@ export async function playTouch({
       s1: rect('.tbtn.s1'),
       brush: rect('.tbtn.brush'),
       s3: rect('.tbtn.s3'),
-      interact: rect('.tbtn.e'),
       potion: rect('.tbtn.h'),
       bag: rect('.tbtn.bag'),
       pause: rect('.tbtn.pause'),
@@ -268,6 +267,16 @@ export async function playTouch({
   await tclick(240, 98);
   await tpage.waitForSelector('body[data-game-mode="play"]');
   await resize(844, 390);
+  // The bridge is actionable before buying a sword. Check the same unarmed hero away from it.
+  const primary = tpage.locator('.tbtn.a');
+  const atBridge = await primary.boundingBox();
+  check('touch bridge replaces attack even without a weapon',
+    await primary.getAttribute('data-act') === 'interact' && await primary.locator('.cd').textContent() === '' &&
+    await tpage.locator('[data-act="attack"]').count() === 0, atBridge);
+  await tpage.evaluate(() => window.__pixelIsekai.game.debugWarp(160, 165));
+  await tpage.waitForSelector('.tbtn.a[data-act="attack"]', { timeout: 4000 });
+  const away = await primary.boundingBox();
+  check('primary restores attack at the same position', JSON.stringify(away) === JSON.stringify(atBridge), away);
   // v1.6 触屏紧凑 HUD + 3 技能键实按：普攻/跳斩
   const tHud = await tpage.evaluate(() => {
     const g = window.__pixelIsekai.game;

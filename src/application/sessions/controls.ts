@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -62,6 +62,9 @@ export function createControls(
     const combo = p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1;
     return {
       skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
+      canInteract: session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
+        ? session.dungeonExitPrompt() || (session.pages.canUndo() && session.items.ink > 0)
+        : !!session.currentPrompt()),
       attackLocked: !session.equipment.sword || !session.weaponDef(),
       potions: session.items.potion,
       brush: { ...skillState('rewrite'), label: '画笔' },

@@ -99,7 +99,7 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
   globalThis.document = {
     createElement() {
       const element = Object.assign(new EventTarget(), {
-        style: { setProperty() {} }, classList: { add() {}, remove() {}, toggle() {} },
+        style: { setProperty() {}, removeProperty() {} }, classList: { add() {}, remove() {}, toggle() {} },
         dataset: {}, appendChild() {}, remove() {},
         getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
       });
@@ -123,6 +123,24 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
   function send(target, type = 'pointerdown') {
     target.dispatchEvent(Object.assign(new Event(type), { pointerId: 4, clientX: 100, clientY: 50 }));
   }
+  const skill = {label:'技能',icon:1,cd:0,cdMax:1,locked:false,ready:true};
+  const refresh = canInteract => controls.update({
+    canInteract, attackLocked:true, potions:1, brush:skill, brushSlot:-1, skills:[skill,skill,skill],
+  });
+  assert.equal(elements.filter(e => e.dataset.act === 'interact').length, 0);
+  refresh(true);
+  assert.equal(button.dataset.act,'interact');
+  send(button);
+  refresh(false);
+  send(button,'pointerup');
+  assert.deepEqual(events,['+interact','-interact']);
+  events.length=0;
+  send(button);
+  refresh(true);
+  controls.cancel();
+  assert.deepEqual(events,['+attack','-attack']);
+  refresh(false);
+  events.length=0;
   send(joy);
   send(button);
   send(button); // no second edge while held

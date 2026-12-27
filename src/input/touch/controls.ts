@@ -1,5 +1,5 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
-// v1.6：右下大普攻 + 3 个技能槽（对应 K/L/U）+ 交互/药水；「行囊」「暂停」随两侧空白调整；适配安全区与横屏手机。
+// v1.6：右下大普攻与交互共用主键，技能、画笔、药水独立；「行囊」「暂停」随两侧空白调整；适配安全区与横屏手机。
 export type TouchButtonId =
   'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'brush' | 'bag' | 'pause';
 
@@ -16,6 +16,7 @@ export interface TouchSkillState {
 }
 
 export interface TouchHudState {
+  readonly canInteract: boolean;
   readonly attackLocked: boolean;
   readonly potions: number;
   readonly brush: TouchSkillState;
@@ -41,7 +42,7 @@ export interface TouchControlHandle {
 
 const ICON_SHEET = `${import.meta.env.BASE_URL}assets/ui/icons.png`;
 
-const BUTTONS: readonly { id: TouchButtonId; label: string; cls: string }[] = Object.freeze([
+const BUTTONS: readonly { id: Exclude<TouchButtonId, 'interact'>; label: string; cls: string }[] = Object.freeze([
   { id: 'bag', label: '行囊', cls: 'mini bag' },
   { id: 'pause', label: '暂停', cls: 'mini pause' },
   { id: 'attack', label: '普攻', cls: 'a' },
@@ -49,7 +50,6 @@ const BUTTONS: readonly { id: TouchButtonId; label: string; cls: string }[] = Ob
   { id: 'skill1', label: '火球', cls: 's1' },
   { id: 'skill2', label: '改写', cls: 's2' },
   { id: 'skill3', label: '跳斩', cls: 's3' },
-  { id: 'interact', label: '交互', cls: 'e' },
   { id: 'potion', label: '药水', cls: 'h' },
 ]);
 
@@ -121,7 +121,8 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   // 按键
   const pad = document.createElement('div');
   pad.id = 'touch-buttons';
-  const buttons = {} as Record<TouchButtonId, {
+  let primary: 'attack' | 'interact' = 'attack';
+  const buttons = {} as Record<Exclude<TouchButtonId, 'interact'>, {
     ico: HTMLDivElement; label: HTMLDivElement; cd: HTMLDivElement; btn: HTMLDivElement;
   }>;
   for (const def of BUTTONS) {
@@ -139,18 +140,20 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     btn.appendChild(ico);
     btn.appendChild(label);
     btn.appendChild(cd);
+    // A prompt can appear or disappear while a finger is down. Release the original action.
+    let held: TouchButtonId = def.id;
     let pointer: number | null = null;
     releases.push(() => {
       if (pointer === null) return;
       pointer = null;
       btn.classList.remove('held');
-      h.onUp(def.id);
+      h.onUp(held);
     });
     const end = (ev: PointerEvent): void => {
       if (pointer !== ev.pointerId) return;
       pointer = null;
       btn.classList.remove('held');
-      h.onUp(def.id);
+      h.onUp(held);
     };
     btn.addEventListener('pointerdown', (ev) => {
       if (destroyed || pointer !== null) return;
@@ -163,7 +166,8 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
         /* ignore */
       }
       btn.classList.add('held');
-      h.onDown(def.id);
+      held = def.id === 'attack' ? primary : def.id;
+      h.onDown(held);
     });
     btn.addEventListener('pointerup', end);
     btn.addEventListener('pointercancel', end);
@@ -194,8 +198,16 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
 
   const update = (state: TouchHudState): void => {
     const { attack, potion } = buttons;
-    attack.btn.classList.toggle('locked', state.attackLocked);
-    const lock = state.attackLocked ? '锁' : '';
+    const next = state.canInteract ? 'interact' : 'attack';
+    if (primary !== next) {
+      primary = next;
+      attack.btn.dataset.act = next;
+      attack.label.textContent = state.canInteract ? '交互' : '普攻';
+      setIcon(attack.ico, icons[next]);
+    }
+    const locked = !state.canInteract && state.attackLocked;
+    attack.btn.classList.toggle('locked', locked);
+    const lock = locked ? '锁' : '';
     if (attack.cd.textContent !== lock) attack.cd.textContent = lock;
     potion.btn.classList.toggle('locked', state.potions === 0);
     const count = String(state.potions);

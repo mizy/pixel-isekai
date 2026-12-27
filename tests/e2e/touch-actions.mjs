@@ -51,7 +51,7 @@ try {
       return rects.find(r=>r.id==='brush');
     }
     await page.waitForTimeout(400);
-    const brush = touch && await layout(9);
+    const brush = touch && await layout(8);
     await page.screenshot({path:dir+'/'+width+'-default.png'});
     await press('potion','h');
     await wait(()=>window.__pixelIsekai.game.items.potion===1);
@@ -62,7 +62,7 @@ try {
     await page.waitForTimeout(800);
     await page.evaluate(()=>window.__pixelIsekai.game.debugSetSlot(1,'gust'));
     await page.waitForTimeout(150);
-    if(touch)assert.deepEqual(await layout(10),brush);
+    if(touch)assert.deepEqual(await layout(9),brush);
     await page.screenshot({path:dir+'/'+width+'-full.png'});
     await press('brush','f');
     await wait(()=>window.__pixelIsekai.game.player.barrierT>0);
@@ -85,6 +85,33 @@ try {
     assert.equal(brushRow.cost, (touch ? '点画笔' : '画笔 F') + ' · 无需装槽 · 6 MP');
     await page.waitForTimeout(350);
     await page.screenshot({path:dir+'/'+width+'-brush-guide.png'});
+    if (touch) {
+      await page.evaluate(() => {
+        const g = window.__pixelIsekai.game;
+        g.debugNewGame(2,true);g.debugPlay();g.fadeIn=0;
+      });
+      const main = page.locator('.tbtn.a');
+      await page.waitForSelector('.a[data-act="interact"]');
+      const box = await main.boundingBox();
+      assert.equal(await main.locator('.cd').textContent(),'');
+      assert.equal(await page.locator('[data-act="attack"]').count(),0);
+      await main.tap();
+      await wait(()=>window.__pixelIsekai.game.mode==='dialogue');
+      await page.evaluate(()=>{
+        const g=window.__pixelIsekai.game;
+        g.debugPlay();g.debugWarp(160,165);
+      });
+      await page.waitForSelector('.a[data-act="attack"]',{timeout:4000});
+      assert.deepEqual(await main.boundingBox(),box);
+      assert.equal(await main.locator('.cd').textContent(),'锁');
+      assert.equal(await page.locator('[data-act="interact"]').count(),0);
+      await page.evaluate(()=>window.__pixelIsekai.game.debugGiveWeapon('apprentice_sword'));
+      await wait(()=>document.querySelector('.a .cd').textContent==='');
+      await page.screenshot({path:dir+'/'+width+'-attack.png'});
+      await main.tap();
+      await wait(()=>window.__pixelIsekai.game.player.attackT>0);
+      console.log(width,'bridge dialogue → locked attack → armed swing');
+    }
     await page.close();
   }
   assert.deepEqual(errors,[]);
