@@ -17,7 +17,7 @@ export function drawValleyGate(ctx:CanvasRenderingContext2D,a:Assets,touch:boole
   drawPanel(ctx,a.panel,20,20,440,230);
   drawText(ctx,'星界传送门 · 翻到下一页',W/2,34,16,COLOR.gold,'center',800);
   drawText(ctx,'失色河谷',W/2,67,22,COLOR.cyan,'center',800);
-  drawText(ctx,'河岸出现了新的画布。你可以先走一走。',W/2,102,11,COLOR.text,'center');
+  drawText(ctx,'雨洗去了河谷的颜色，东岸有人在等待。',W/2,102,11,COLOR.text,'center');
   drawText(ctx,'离开期间，第一页时间暂停；可从返程门回家。',W/2,121,10,COLOR.textDim,'center');
   drawInnerBox(ctx,ENTER.x,ENTER.y,ENTER.w,ENTER.h,0.88);
   drawInnerBox(ctx,CANCEL.x,CANCEL.y,CANCEL.w,CANCEL.h,0.88);

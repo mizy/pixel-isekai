@@ -377,7 +377,7 @@ export async function playSaves({
     s.dialogue && s.dialogue.lines,
   );
   await advanceDialogue(12, 130);
-  await playValley({page, warps, state, press, check, shot, sleep});
+  await playValley({page, warps, state, press, check, shot, sleep, advanceDialogue});
   await press('b', 320);
   await press('r', 420);
   s = await state();

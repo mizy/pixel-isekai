@@ -1,6 +1,8 @@
 import { PAGE_TILES } from './places';
 
 const tile = (tx: number, tz: number) => Object.freeze({ tx, tz });
+export type ValleyChoice = 'lamp' | 'memory';
+export const isValleyChoice = (value:unknown): value is ValleyChoice => value==='lamp'||value==='memory';
 const strip = (left: number, top: number, right: number, bottom: number) =>
   Object.freeze({ left, top, right, bottom });
 
@@ -12,6 +14,9 @@ export const VALLEY = Object.freeze({
   entry: tile(15, 63),
   exit: tile(12, 63),
   destination: tile(78, 33),
+  clue: tile(19, 63),
+  lamp: tile(76, 31),
+  memory: tile(80, 31),
   bridgeWest: tile(42, 49),
   bridgeEast: tile(53, 49),
   ridgeWest: tile(42, 79),

@@ -5,7 +5,7 @@ import { BOOTS_SPEED_BONUS } from './rules';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['areas','valley','valleyExitPrompt','exitValley','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['areas','valley','valleyExitPrompt','exitValley','interactValleyStory','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -300,8 +300,9 @@ export function createMovement(
     }
     if (session.pressed('h')) session.drinkPotion();
     if (undoWound()) return;
-    if ((session.pressed('e') || session.pressed('space')) && session.valleyExitPrompt()) {
-      session.exitValley(); return;
+    if (session.pressed('e') || session.pressed('space')) {
+      if(session.valleyExitPrompt()){session.exitValley();return;}
+      if(session.interactValleyStory())return;
     }
     session.updateCombat(dt);
     session.handleCombatInputs();

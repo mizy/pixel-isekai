@@ -2,7 +2,7 @@ import type { Assets } from '../../assets';
 import type { PlayerMotion, PlayerVitals } from '../../characters';
 import type { PendingSkill } from '../../combat';
 import type {
-  Monster, Npc, Pickup, Projectile, Toast, FloatingText, Interactable, ActiveSkillId, StrongholdSave,
+  Monster, Npc, Pickup, Projectile, Toast, FloatingText, Interactable, ActiveSkillId, StrongholdSave, ValleyChoice,
   StrongholdId, WeaponDef, PoiSave,
 } from '../../data';
 import type { createConversation } from '../../dialogue';
@@ -47,7 +47,7 @@ type Frame = Readonly<{
   strongholds: Readonly<Record<StrongholdId, Readonly<StrongholdSave>>>;
   tide: Readonly<{active:boolean; strongholdId: StrongholdId | null}>;
   poiFound: Readonly<Record<string, Readonly<PoiSave>>>;
-  quest: Readonly<{ stage: number; totalKills: number }>;
+  quest: Readonly<{ stage: number; totalKills: number; valleyChoice?: ValleyChoice }>;
   flags: Readonly<{ fireLearned: boolean; firstPageFinalized: boolean; endingSeen: boolean; epilogue: boolean;
     tidesDefended: number; tidesFailed: number }>;
   side: string;

@@ -10,7 +10,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['valley','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -84,12 +84,15 @@ export function createPlayerPanels(
     const valley=session.valley;
     if(!valley)return base;
     const {query,surface}=valley.data;
+    const choice=session.quest.valleyChoice;
     return {
       ...base, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
-      questTitle:'第二章 · 失色河谷', questLines:['从西岸到东岸台地。','南侧石道可以绕过断桥。'], questProgress:'探索河谷 · 可返回',
+      questTitle:'第二章 · 失色河谷',
+      questLines:choice==='lamp'?['落笔完成：灯火已复色。','可在东岸灯下休息。']:choice==='memory'?['落笔完成：渡口已复色。','蓝旗与渡船记得归途。']:['寻找东岸摆渡人（金点）。','沿南石道绕过北断桥。'],
+      questProgress:choice?'第二章 · 已落笔':'还剩一笔颜色 · 可返回',
       sideGoal:'', sideHint:undefined, knownPoi:null, guide:null,
       minimap:surface.miniCanvas,worldSize:query.width,exploreGrid:0,exploredRows:[],
-      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:'#ffd45a',size:3}], discoveryLine:'第一页暂停 · 青返程 · 金台地', captured:0, strongholdTotal:0,
+      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:choice?'#a7e888':'#ffd45a',size:3}], discoveryLine:choice?'第一页暂停 · 青返程 · 绿渡口':'第一页暂停 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
       territoryLine:'墨 '+session.items.ink,tideLine:'',tideAlert:false,tideDirection:'',tideRisk:'',
       strongholdLine:'',defending:false,prompt:currentPrompt(),
     };
@@ -97,7 +100,7 @@ export function createPlayerPanels(
 
   function currentPrompt(): string | null {
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
-    if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : null;
+    if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : session.valleyStoryPrompt();
     const point = session.findInteractable();
     if (!point) return null;
     const strongholdId = point.kind === 'anchor'

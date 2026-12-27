@@ -5,7 +5,7 @@ import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 const { createSession } = await load('application');
 const { ST, WORLD, VALLEY } = await load('data');
-const { normalizeSave } = await load('saves');
+const { normalizeSave, summarizeSave } = await load('saves');
 const { valleyGateIntent } = await load('ui');
 const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile: false })).module;
 const { createActiveArea } = (await runnerImport(resolve('src/application/sessions/activeArea.ts'), { configFile: false })).module;
@@ -107,4 +107,84 @@ test('legacy/invalid region never relocates a first-page save into a different c
   assert.equal(valleyGateIntent(k=>k==='escape'||k==='enter',null),'cancel');
   assert.equal(valleyGateIntent(()=>false,{x:50,y:170}),'enter');
   assert.equal(valleyGateIntent(()=>false,{x:250,y:170}),'cancel');
+});
+
+test('choice intent cancellation takes precedence over both confirmation inputs',async()=>{
+  const {valleyChoiceIntent}=await load('ui');
+  assert.equal(valleyChoiceIntent(k=>k==='escape'||k==='1',{x:100,y:160}),'cancel');
+  assert.equal(valleyChoiceIntent(()=>false,{x:100,y:88}),'lamp');
+  assert.equal(valleyChoiceIntent(()=>false,{x:100,y:151}),'memory');
+  assert.equal(valleyChoiceIntent(()=>false,{x:100,y:218}),'cancel');
+});
+for(const choice of ['lamp','memory'])test('zero ink and no learned strokes: '+choice+' choice is atomic, final and persisted across return',t=>{
+  const {g,writes,allowWrite,runtime}=setup(t);
+  const legacy=normalizeSave({...g.collectSave(0),version:7,pages:[],items:{...g.items,ink:0}});
+  g.applySave(legacy);g.mode='play';
+  assert.equal(g.quest.valleyChoice,undefined);assert.equal(g.items.ink,0);assert.equal(g.pages.has('learn_lamp'),false);
+  assert.ok(g.enterValley());
+  const p=g.valley.data.query.destination;
+  // Region query verifies the ordinary southern route reaches both endpoints
+  // even for a legal old save that has no optional bridge or inks.
+  assert.ok(g.valley.data.query.reachable(g.player.x,g.player.y,p.x,p.y));
+  g.motion.relocate(p);
+  assert.equal(g.valleyStoryPrompt(),'[E] 与摆渡人交谈');
+  const before=g.collectSave(0),n=writes.length,clock=[g.day,g.hours,g.nextTideAbs];
+  assert.ok(g.interactValleyStory());assert.equal(g.mode,'valley_choice');
+  g.pressed=k=>k==='escape';g.updateValleyChoice();g.pressed=()=>false;
+  assert.equal(g.mode,'play');assert.equal(g.quest.valleyChoice,undefined);
+  assert.equal(writes.length,n);assert.deepEqual(g.items,before.items);
+  assert.ok(g.interactValleyStory());
+  allowWrite(false);
+  runtime.advance(1/60,()=>g.commitValleyChoice(choice));
+  assert.equal(g.mode,'valley_choice');assert.equal(g.quest.valleyChoice,undefined);
+  assert.equal(writes.length,n);assert.equal(g.saveFailed,true);
+  allowWrite(true);
+  runtime.advance(1/60,()=>g.commitValleyChoice(choice));
+  assert.equal(g.mode,'dialogue');assert.equal(g.quest.valleyChoice,choice);
+  assert.equal(writes.length,n+1);assert.deepEqual(writes[n].items,before.items);
+  assert.deepEqual(writes[n].region,before.region);
+  assert.equal(writes[n].quest.valleyChoice,choice);
+  assert.match(summarizeSave(writes[n]),/二章已落笔/);
+  assert.deepEqual([g.day,g.hours,g.nextTideAbs],clock);
+  const chosen=writes.at(-1);
+  assert.equal(g.commitValleyChoice(choice==='lamp'?'memory':'lamp'),false);
+  assert.equal(writes.length,n+1);
+  g.applySave(normalizeSave(chosen));
+  assert.equal(g.quest.valleyChoice,choice);assert.equal(g.mode,'play');
+  assert.equal(g.valleyStoryPrompt(),'[E] 与摆渡人重逢');
+  assert.ok(g.interactValleyStory());assert.equal(g.mode,'dialogue');
+  assert.equal(g.commitValleyChoice(choice==='lamp'?'memory':'lamp'),false);
+  g.closeDialogue(false);
+  const point=VALLEY[choice];g.motion.relocate({x:point.tx*16+8,y:point.tz*16+8});
+  if(choice==='lamp'){
+    g.vitals.debugHealth(8,1);
+    const items={...g.items};allowWrite(false);
+    assert.equal(g.restAtValleyLamp(),false);assert.equal(g.player.hp,8);
+    allowWrite(true);assert.ok(g.restAtValleyLamp());
+    assert.equal(g.player.hp,g.player.maxHp);assert.equal(g.player.mp,g.player.maxMp);
+    assert.equal(writes.at(-1).player.hp,g.player.maxHp);
+    assert.ok(g.restAtValleyLamp());assert.deepEqual(g.items,items);
+  }else{
+    assert.equal(g.restAtValleyLamp(),false);assert.match(g.valleyStoryPrompt(),/观看渡口记忆/);
+  }
+  const oldHome={x:chosen.player.x,y:chosen.player.y};
+  g.motion.relocate(g.valley.data.query.exit);assert.ok(g.exitValley());
+  const home=writes.at(-1);assert.equal(home.region,undefined);
+  assert.equal(home.quest.valleyChoice,choice);
+  assert.deepEqual([g.player.x,g.player.y],[oldHome.x,oldHome.y]);
+  assert.ok(g.enterValley());assert.equal(g.quest.valleyChoice,choice);
+  g.applySave(normalizeSave(legacy));assert.equal(g.quest.valleyChoice,undefined);
+  assert.equal(g.areas.id(),'world');
+});
+test('a valley choice is accepted only from v8, completed first-page, actual portal-used saves',t=>{
+  const {g}=setup(t);const base=g.collectSave(0);
+  const valid={...base,quest:{...base.quest,portalUsed:true,valleyChoice:'memory'}};
+  assert.equal(normalizeSave(valid).quest.valleyChoice,'memory');
+  for(const bad of [
+    {...valid,version:7},
+    {...valid,quest:{...valid.quest,portalUsed:false}},
+    {...valid,quest:{...valid.quest,stage:ST.CLEAR}},
+    {...valid,quest:{...valid.quest,valleyChoice:'unknown'}},
+    {...valid,flags:{...valid.flags,epilogue:false}},
+  ])assert.equal(normalizeSave(bad).quest.valleyChoice,undefined);
 });

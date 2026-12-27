@@ -24,7 +24,7 @@ export function createCamera(session: Pick<PlayState, 'player' | 'camera' | 'are
 
 export function freezesWorld(mode: PlayState['mode']) {
   return mode === 'pause' || mode === 'help' || mode === 'panel' ||
-    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'valley_gate';
+    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'valley_gate' || mode === 'valley_choice';
 }
 
 export function createMenuEnvironment(

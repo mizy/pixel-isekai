@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['areas','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -20,7 +20,7 @@ export function createControls(
   function touchKeys(id: TouchButtonId): string[] {
     const mode = session.mode;
     const binding =
-      mode === 'title' || mode === 'dialogue' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'valley_gate' || mode === 'pause' || mode === 'help' || mode === 'forge'
+      mode === 'title' || mode === 'dialogue' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'valley_gate' || mode === 'valley_choice' || mode === 'pause' || mode === 'help' || mode === 'forge'
         ? 'menu'
         : mode;
     return touchActions(id, binding, session.panelTab, SKILL_SLOT_KEYS);
@@ -115,6 +115,9 @@ export function createControls(
         break;
       case 'fishing':
         session.updateFishing(dt);
+        break;
+      case 'valley_choice':
+        session.updateValleyChoice();
         break;
       case 'valley_gate':
         session.updateValleyGate();

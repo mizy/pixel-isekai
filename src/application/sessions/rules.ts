@@ -17,6 +17,7 @@ export type Mode =
   | 'fishing'
   | 'traveler_choice'
   | 'valley_gate'
+  | 'valley_choice'
   | 'panel'
   | 'pause'
   | 'help'

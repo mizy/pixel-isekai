@@ -15,7 +15,7 @@ import {
   STRONGHOLDS,
   TIDE_DURATION,
   TILE,
-  VALLEY, ST,
+  VALLEY, ST, isValleyChoice,
   type StrongholdId,
   type WeaponId,
 } from '../../data';
@@ -241,6 +241,9 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (raw.version < 7 && (d.discoveries.traveler_north?.opened ||
     (forest?.opened && (forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' ||
       (!d.flags.epilogue && !forest.travelerOutcome))))) d.pages = ['rescued'];
+  // A choice is a completed second-page event, not a fabricated legacy unlock.
+  if(raw.version>=8 && d.quest.stage===ST.EPILOGUE && d.flags.epilogue && d.quest.portalUsed &&
+    isValleyChoice(q.valleyChoice))d.quest.valleyChoice=q.valleyChoice;
   // Old coordinates always describe the first page; no implicit migration into a new region.
   const region = rec(raw.region);
   if (raw.version >= 8 && d.prologueSeen && d.quest.stage === ST.EPILOGUE && d.flags.epilogue &&

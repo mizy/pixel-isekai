@@ -1,3 +1,4 @@
+import { paintFerryman } from '../components/ferryman';
 import { paintCat } from '../components/cat';
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
@@ -36,6 +37,8 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
     ctx.scale(4,4);
     paintCat(ctx,0,0,time);
     ctx.restore();
+  } else if(line.speaker==='摆渡人'){
+    ctx.save();ctx.translate(ax+40,ay+71);ctx.scale(2.4,2.4);paintFerryman(ctx,0,0);ctx.restore();
   } else if (hd) {
     drawHdPortrait(ctx, hd, ax, ay, 80);
   } else if (a.cast && cell !== undefined) {

@@ -1,6 +1,7 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { coversHero, homeWindow, paintRelics, paintPages } from './pagePainting';
 import { street } from './town';
+import { paintValleyStory } from './valleyPainting';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
@@ -221,6 +222,7 @@ export function createScenePainting(
       UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
       ctx.restore();
     }
+    if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time);
     session.renderDepthEntities(ctx, camX, camY, overlay);
     session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);
@@ -284,6 +286,7 @@ export function createScenePainting(
       if (fishing) UI.drawFishing(ctx, session.assets, fishing, session.input.touchMode);
     }
     if (session.mode === 'valley_gate') UI.drawValleyGate(ctx,session.assets,session.input.touchMode);
+    if (session.mode === 'valley_choice') UI.drawValleyChoice(ctx,session.assets,session.input.touchMode,session.saveFailed);
     if (session.mode === 'traveler_choice') {
       const choice = session.travelerChoiceView();
       if (choice) UI.drawTravelerChoice(ctx, session.assets, choice, session.input.touchMode);

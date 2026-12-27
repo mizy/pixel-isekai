@@ -1,4 +1,4 @@
-export async function playValley({ page, warps, state, press, check, shot, sleep }) {
+export async function playValley({ page, warps, state, press, check, shot, sleep, advanceDialogue }) {
   // Regression fixture positions the player by the portal; ordinary keyboard
   // interaction still has to open/cancel the actual confirmation UI.
   await warps(184, 141);
@@ -29,6 +29,29 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
     const g=window.__pixelIsekai.game;return [g.day,g.hours,g.tide.timeLeft];
   });
   check('first-page clock and night tide freeze in second-page exploration', JSON.stringify(still)===JSON.stringify(valley.clock),still);
+  // Production regression uses fixture positioning to isolate choice UI;
+  // independent ordinary gameplay supplies the long southern-route evidence.
+  await warps(78,33);
+  await press('e',250);
+  let choice=await state();
+  check('ferryman actual choice modal is reachable in second region',choice.mode==='valley_choice',choice.mode);
+  await shot('valley-choice');
+  await press('Escape',200);
+  choice=await state();
+  check('cancel ferryman does not commit a valley outcome',choice.mode==='play' && !choice.quest.valleyChoice,choice.quest);
+  await press('e',250);
+  await press('1',400);
+  choice=await state();
+  const result=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;return g.slots.readSlot(g.activeSlot);
+  });
+  check('ferryman lamp decision persists before result dialogue',
+    choice.mode==='dialogue' && choice.quest.valleyChoice==='lamp' && result.quest.valleyChoice==='lamp' &&
+    result.items.ink===valley.saved.items.ink && result.region?.id==='faded-valley',
+    {mode:choice.mode,outcome:result.quest.valleyChoice,ink:result.items.ink});
+  await advanceDialogue(10,130);
+  await shot('valley-lamp-restored');
+  await warps(15,63);
   await page.keyboard.down('Shift');await page.keyboard.down('a');
   await sleep(850);
   await page.keyboard.up('a');await page.keyboard.up('Shift');
@@ -38,7 +61,7 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
     return {area:g.activeSceneId(),saved:g.slots.readSlot(g.activeSlot),point:{x:g.player.x,y:g.player.y}};
   });
   check('walking to return gate restores first-page coordinates and clears persisted region',
-    returned.area==='world' && !returned.saved.region &&
+    returned.area==='world' && !returned.saved.region && returned.saved.quest.valleyChoice==='lamp' &&
     returned.point.x===valley.saved.player.x && returned.point.y===valley.saved.player.y,
     {area:returned.area,point:returned.point,region:returned.saved.region});
   await shot('valley-return');

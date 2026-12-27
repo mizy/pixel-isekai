@@ -9,6 +9,7 @@ import {
   TILE,
   VALLEY,
   type PoiSave,
+  type ValleyChoice,
   type StrongholdId,
   type WeaponId,
   type WeaponLevels,
@@ -115,6 +116,7 @@ export interface SaveData {
     totalKills: number;
     edgeTouched: number;
     portalUsed: boolean;
+    valleyChoice?: ValleyChoice;
   };
   strongholds: Record<StrongholdId, StrongholdSave>;
   tide: TideSave;
@@ -263,6 +265,6 @@ export function capturedCount(data: SaveData): number {
 export function summarizeSave(data: SaveData): string {
   const caps = capturedCount(data);
   const stage = STAGE_LABELS[Math.max(0, Math.min(STAGE_LABELS.length - 1, data.quest.stage))] ?? '';
-  const tag = data.flags.epilogue ? '后日谈' : data.flags.endingSeen ? '已通关' : stage;
+  const tag = data.quest.valleyChoice ? '二章已落笔' : data.region?.id===VALLEY.id ? '失色河谷' : data.flags.epilogue ? '后日谈' : data.flags.endingSeen ? '已通关' : stage;
   return `觉醒 Lv.${data.player.level} · 据点 ${caps}/4 · ${tag} · ${formatPlayTime(data.playTime)} · ${formatSavedAt(data.savedAt)}`;
 }
