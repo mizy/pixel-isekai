@@ -18,6 +18,7 @@
 
 - 登记、接委托、调查石门、接受墨锚任务分别调用 `register()`、`startClear()`、`investigateDoor()`、`acceptAnchors()`。返回 false 表示当前阶段不适用，应用停止后续奖励与提示。接委托时同步清零清剿进度。
 - `defeat('guard', false)` 记录击杀。夜潮不计总数，只有清剿阶段的主世界普通怪和守卫计入委托。无委托进展返回 null。第三次命中条件时推进到地牢入口，返回 20 金币和 10 墨水的奖励计划。应用在同一步发放并保存。
+- 石门对话结束调用 `quests.paintSeal(flags.rewriteUnlocked)`。仅 ANCHORS / WATCH 且已学改写可推进到 DUNGEON，重复调用返回 false。进入地牢沿用原存档流程，阶段 8 起不再因失守重新锁门。缺少画术标记的进行中旧档可在艾拉处补学，不重发教学奖励。
 - `reconcile({ sword, outfit, fireLearned, captured, tidesDefended, bossDefeated })` 按顺序返回本次到达的阶段，可从墨锚连续推进到守夜、地牢和终章。读档时应用忽略提示。首领对话结束调用 `finishDungeon()`，进入后日谈调用 `enterEpilogue()` 并检查 story 的判定结果。
 - `gatherHerbs(amount)`、`usePortal()`、`touchEdge()` 记录实际拾取量、传送和触碰边缘。
 - 本地调试和测试使用独立的 `createQuestFixture()`，把 `quests` 注入游戏，仅在调试代理中提供对应的可写 `quest`。无法取得已有生产实例的可写字段。
@@ -45,7 +46,7 @@
 
 守夜阶段优先指向正在受袭的据点。地牢封印要求先占两处据点，缺少守夜记录时按最早的上次夜潮时间选点，同时间保留输入顺序。行为验证见 `tests/integration/quest-guide.test.mjs`。
 
-主线查询从 data 的 `MAIN_QUEST` 读取目标标签、装备提示、进度文案与引导参数。地牢目标和任务面板共用据点数、守夜次数门槛。`mainQuestView(progress)` 每次返回独立的 lines 数组，修改展示结果不会影响后续查询。阶段编号、六字段存档与奖励结算仍沿用原协议。
+主线查询从 data 的 `MAIN_QUEST` 读取目标标签、装备提示、进度文案与引导参数。地牢目标和任务面板均传入 story 的 rewriteUnlocked，由 dungeonSeal(stage, rewriteUnlocked) 查询重学、补笔或已开门。旧调用方省略该字段时仍提供据点路线。`mainQuestView(progress)` 每次返回独立的 lines 数组，修改展示结果不会影响后续查询。阶段编号、六字段存档与奖励结算仍沿用原协议。
 
 后日谈的 `anchorPatrol(facts)` 与主线查询独立：从正式据点定义和玩家实际占领身份计算当前进度，选择直线距离最近的未占墨锚；四处均占领时改为米拉。返回只读目标和视图（绿色被动地图标记），主线目标仍为 null。奖励已领取时不再显示委托。
 

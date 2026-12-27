@@ -7,6 +7,7 @@ import {
   type StrongholdId,
   type Monster,
 } from '../data';
+import { dungeonSeal } from './progress';
 import { ST } from '../story';
 
 const { targets, gear, guide } = quest;
@@ -16,6 +17,7 @@ export type MainQuestTarget = Point & { readonly label: string };
 
 type Facts = Readonly<{
   stage: number;
+  rewriteUnlocked?: boolean;
   hasSword: boolean;
   hasOutfit: boolean;
   hasFireball: boolean;
@@ -38,6 +40,11 @@ export type MainQuestLocations = Facts & Readonly<{
   captured: readonly Readonly<{ id: StrongholdId; lastTideAbs: number }>[];
   nearestAnchor: () => MainQuestTarget | null;
 }>;
+
+// 旧调用方未提供画术状态时，保留原据点路线。
+function guideSeal(facts: Facts) {
+  return facts.rewriteUnlocked === undefined ? null : dungeonSeal(facts.stage, facts.rewriteUnlocked);
+}
 
 function missingGear(facts: Facts) {
   const missing = [];
@@ -65,6 +72,12 @@ export function mainQuestTarget(facts: MainQuestLocations): MainQuestTarget | nu
     const n = facts.npcs.find((nn) => nn.id === id);
     return n ? { x: n.x, y: n.y, label } : null;
   };
+  const seal = guideSeal(facts);
+  if (seal === 'study') return npcAt(targets.awakened);
+  if (seal === 'paint' || (seal === 'open' && facts.stage === ST.DUNGEON)) {
+    return { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8,
+      label: seal === 'paint' ? quest.seal.title : targets.dungeon };
+  }
   switch (facts.stage) {
     case ST.GEAR: {
       const next = missingGear(facts)[0];
@@ -125,6 +138,10 @@ function page(def: Readonly<{ title: string; lines: readonly string[]; progress:
 }
 
 export function mainQuestView(facts: MainQuestProgress) {
+  const seal = guideSeal(facts);
+  if (seal === 'study') return page(quest.relearn);
+  if (seal === 'paint') return page(quest.seal);
+  if (seal === 'open' && facts.stage === ST.DUNGEON) return page(quest.openDoor);
   const { capturedCount: caps, tidesDefended: tides } = facts;
   switch (facts.stage) {
     case ST.WAKE:

@@ -77,6 +77,15 @@ export const MAIN_QUEST = Object.freeze({
     warning: '无人守夜时稳定度 -1。',
     progress: (caps: number, tides: number) => `据点 ${caps}/${sites} · 守夜 ${tides}/${watches} · 7 / 9`,
   }),
+  relearn: Object.freeze({
+    title: '重温画术', lines: Object.freeze(['回西北遗迹，找艾拉重温「像素改写」。']), progress: '主线 6 / 9',
+  }),
+  seal: Object.freeze({
+    title: '补全封条', lines: Object.freeze(['到东边森林尽头，调查地牢石门。', '用「像素改写」补上缺笔，无需守夜。']), progress: '主线 7 / 9',
+  }),
+  openDoor: Object.freeze({
+    title: '地牢深处', lines: Object.freeze(['石门已开，进入腐朽地牢击败哥布林王。']), progress: '主线 8 / 9',
+  }),
   dungeon: Object.freeze({
     recapture: `地牢封印需要 ${anchors} 处已落墨据点——先去重新落墨。`,
     count: (caps: number) => `当前据点 ${caps}/${sites}。`,

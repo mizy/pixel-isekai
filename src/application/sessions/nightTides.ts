@@ -344,7 +344,7 @@ export function createNightTides(
       if (stage === ST.REPORT)
         present(() => session.addToast('行头齐了——回冒险者公会找米拉接「清剿魔物 3 只」委托', COLOR.cyan));
       else if (stage === ST.WATCH)
-        present(() => session.addToast('任务更新：守住一次夜潮（夜 21 / 23 / 01 / 03 时）', COLOR.cyan));
+        present(() => session.addToast('可选：守住一次夜潮也能解封石门', COLOR.cyan));
       else if (stage === ST.DUNGEON)
         present(() => session.addToast('任务更新：地牢封印已松动——去森林尽头进入腐朽地牢深处', COLOR.cyan));
       else continue;

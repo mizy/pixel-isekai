@@ -172,3 +172,37 @@ test('optional patrol identifies the real closest uncaptured anchor, then guild,
   assert.equal(query(ST.EPILOGUE).target, null);
   assert.equal(mainQuestGuide(ST.EPILOGUE, gate, null, { viewX: 0, viewY: 0, viewW: 480, viewH: 270, portrait: false }), null);
 });
+
+test('画术以教学记录为准，补笔与已开门不依赖占点和守夜', () => {
+  const door = query(ST.DUNGEON_DOOR).target;
+  for (const stage of [ST.ANCHORS, ST.WATCH]) {
+    const study = query(stage, { rewriteUnlocked: false });
+    assert.equal(study.target.label, '艾拉');
+    assert.equal(study.view.title, '重温画术');
+    const paint = query(stage, { rewriteUnlocked: true, activeTide: 'camp' });
+    assert.deepEqual(paint.target, { ...door, label: '补全封条' });
+    assert.match(paint.view.lines.join(''), /像素改写/);
+  }
+  for (const rewriteUnlocked of [false, true]) {
+    const open = query(ST.DUNGEON, { rewriteUnlocked });
+    assert.deepEqual(open.target, { ...door, label: '地牢深处' });
+    assert.match(open.view.lines[0], /哥布林王/);
+    assert.equal(query(ST.FINALE, { rewriteUnlocked }).target.label, query(ST.FINALE).target.label);
+    assert.equal(query(ST.EPILOGUE, { rewriteUnlocked }).target, null);
+  }
+});
+
+test('石门命令不越过艾拉，不补发奖励，不回退通关进度', async () => {
+  const { createQuests } = await load('quests');
+  const owner = createQuests();
+  for (const stage of [ST.DUNGEON_DOOR, ST.AILA, ST.ANCHORS, ST.WATCH, ST.DUNGEON, ST.FINALE, ST.EPILOGUE]) {
+    const before = { ...owner.read(), stage, kills: 3, totalKills: 15 };
+    owner.restore(before);
+    assert.equal(owner.paintSeal(false), false);
+    assert.deepEqual(owner.read(), before);
+    const ready = stage === ST.ANCHORS || stage === ST.WATCH;
+    assert.equal(owner.paintSeal(true), ready);
+    assert.equal(owner.paintSeal(true), false);
+    assert.deepEqual(owner.read(), ready ? { ...before, stage: ST.DUNGEON } : before);
+  }
+});

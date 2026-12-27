@@ -181,7 +181,7 @@ export function createInventoryMenu(
             {
               speaker: '旧卷轴',
               portrait: 12,
-              text: '「先去墨锚落墨定稿，占下两处据点，守过一夜擦除潮；地牢深处的封印自会松开。」',
+              text: '「石门上的「开」字缺了最后一竖。用「像素改写」补全它。」',
             },
             { speaker: '旧卷轴', portrait: 12, text: '（背面似乎还有一行字，被墨迹盖住了。）' },
           ],

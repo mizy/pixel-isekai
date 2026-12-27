@@ -1,3 +1,4 @@
+import { dungeonSeal } from '../../quests';
 import { sessionPort } from './ports';
 import { residentCell } from '../../assets';
 import { townWeather, ANCHOR_PATROL_REWARD_POINTS, COLOR } from '../../data';
@@ -24,6 +25,14 @@ export function createTownDialogue(
     if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：桥修好了！北门东边蓝顶小屋的猫一直等你。');
     const { stage, kills } = session.quest;
     const { epilogue, firstPageFinalized, fireLearned, rewriteUnlocked, tidesDefended } = session.flags;
+    if (n.id === 'aila' && dungeonSeal(stage, rewriteUnlocked) === 'study') {
+      session.say(n.name, n.portrait, ['拿稳画笔。跟着我，把断开的笔画连起来。', '记起来了吗？回东边地牢，照这样补完石门的封条。'], () => {
+        if (dungeonSeal(session.quest.stage, session.flags.rewriteUnlocked) !== 'study') return;
+        session.story.unlockRewrite();
+        session.saveNow();
+      });
+      return;
+    }
     const owed = n.id === 'mira' ? session.economy().reserve : 0;
     const coin = session.items.coin;
     const plan = planTownDialogue(n.id, {
@@ -151,7 +160,7 @@ export function createTownDialogue(
           session.story.unlockRewrite();
           session.bannerT = 4.5;
           session.bannerTitle = '第一页 · 落墨定稿';
-          session.bannerSub = '去 4 处墨锚落墨（需占 2 处）· 获得 1 技能点';
+          session.bannerSub = '回东边地牢补全石门封条 · 技能点 +1';
           session.addToast(`${gained} · 技能点 ×1`, COLOR.cyan);
           session.addToast('点画笔或按 F 释放「像素改写」· 6 MP', '#c9b8ff');
           session.burst(n.x, n.y - 26, '#7fe7ff', 18);

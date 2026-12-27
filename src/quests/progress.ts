@@ -3,6 +3,11 @@ import { isValleyChoice, type ValleyChoice, type MonsterRole } from '../data';
 import { advanceToEpilogue, ST } from '../story';
 
 type QuestProgress = { stage:number; kills:number; herbsPicked:number; totalKills:number; edgeTouched:number; portalUsed:boolean; valleyChoice?:ValleyChoice };
+export function dungeonSeal(stage: number, rewriteUnlocked: boolean) {
+  if (stage === ST.ANCHORS || stage === ST.WATCH) return rewriteUnlocked ? 'paint' : 'study';
+  return stage >= ST.DUNGEON ? 'open' : null;
+}
+
 function initialQuest(): QuestProgress {
   return { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
 }
@@ -103,6 +108,10 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
     },
     investigateDoor: () => advance(ST.DUNGEON_DOOR, ST.AILA),
     acceptAnchors: () => advance(ST.AILA, ST.ANCHORS),
+    paintSeal(rewriteUnlocked: boolean) {
+      if (dungeonSeal(state.stage, rewriteUnlocked) !== 'paint') return false;
+      return advance(state.stage, ST.DUNGEON);
+    },
     finishDungeon() {
       state.stage = ST.FINALE;
     },

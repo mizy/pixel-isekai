@@ -16,6 +16,7 @@ export function createQuestGuide(
   function facts() {
     return {
       stage: session.quest.stage,
+      rewriteUnlocked: session.flags.rewriteUnlocked,
       hasSword: Boolean(session.equipment.sword),
       hasOutfit: session.hasAdventurerOutfit(),
       hasFireball: session.flags.fireLearned,

@@ -1,3 +1,4 @@
+import { dungeonSeal } from '../../quests';
 import { sessionPort } from './ports';
 import type { Interactable } from '../../data';
 import { COLOR } from '../../data';
@@ -6,7 +7,7 @@ import { NEXT_CANVAS_LINE } from '../../data';
 
 export const landmarkInteractionPort = sessionPort(
   ['openValleyGate','quest', 'player', 'equipment', 'flags', 'heroPortrait', 'focus', 'quests', 'story',
-    'endingSel', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'capturedStrongholds',
+    'endingSel', 'audio', 'addToast', 'saveNow', 'vitals', 'side',
     'burst', 'say', 'openForge', 'handlePoi', 'enterDungeon'],
   ['bannerT', 'glitchT', 'cutsceneFlash', 'mode'],
 );
@@ -122,7 +123,7 @@ export function createLandmarkInteraction(
         }
         return;
       case 'dungeon': {
-        const caps = session.capturedStrongholds().length;
+        const seal = dungeonSeal(session.quest.stage, session.flags.rewriteUnlocked);
         if (session.quest.stage === ST.DUNGEON_DOOR) {
           session.say(
             '腐朽地牢入口',
@@ -150,26 +151,23 @@ export function createLandmarkInteraction(
             '石门的符文像被墨浸过一样发暗。',
             '门上的刻字：「两枚墨锚，一夜守夜，深处自开。」——先去西北遗迹找艾拉问清楚。',
           ]);
-        } else if (session.quest.stage === ST.ANCHORS || session.quest.stage === ST.WATCH) {
+        } else if (seal === 'study') {
+          session.say('腐朽地牢入口', 11, ['封条缺了一笔。去西北遗迹找艾拉重温「像素改写」。']);
+        } else if (seal === 'paint') {
           session.say('腐朽地牢入口', 11, [
-            '石门上刻着：「需两枚落墨据点与一夜守夜，深处封印方开。」',
-            `当前：已占据点 ${caps}/4（需 2）· 守夜成功 ${session.flags.tidesDefended} 次（需 1）。`,
-            session.quest.stage === ST.WATCH
-              ? '夜潮会在夜 21 / 23 / 01 / 03 时到来，守在墨锚旁清完擦除团即可。'
-              : '先去落墨定稿，占下至少两处据点。',
-          ]);
-        } else if (caps < 2) {
-          session.say('腐朽地牢入口', 11, [
-            '石门的封印重新合拢了——至少需要 2 处已落墨的据点。',
-            `当前已占据点 ${caps}/4。清掉守卫，重新落墨定稿后再来。`,
-          ]);
+            '你认出了旧卷轴上的笔迹。石门上那个「开」字，少了最后一竖。',
+            '你提起画笔，用「像素改写」补上这一竖。紫色符文逐个亮起，石门向两侧滑开。',
+          ], () => {
+            if (!session.quests.paintSeal(session.flags.rewriteUnlocked)) return;
+            session.enterDungeon();
+          });
         } else {
           session.say(
             '腐朽地牢入口',
             11,
             [
               session.quest.stage === ST.DUNGEON
-                ? '两枚墨锚的墨色在石门上流转，封印已经松开。'
+                ? '石门上墨光流转，封印已经松开。'
                 : '石阶下又传来了锁链声——哥布林王似乎又一次聚起了身形（可再次挑战刷取墨与金币）。',
               session.quest.stage === ST.DUNGEON ? '推开石门，腐朽地牢的深处就在脚下。' : '要再进去看看吗？',
             ],
@@ -221,7 +219,6 @@ export function createLandmarkInteraction(
         return;
       case 'edge_rift_w':
       case 'edge_rift_n': {
-        const caps = session.capturedStrongholds().length;
         if (session.quest.stage < ST.AILA) {
           session.say(
             '世界边缘',
@@ -299,8 +296,8 @@ export function createLandmarkInteraction(
             13,
             [
               '裂隙在你指尖下轻轻颤动，像一页等待翻动的书。',
-              `第一页还没收笔：已占据点 ${caps}/4（需 2）· 守夜成功 ${session.flags.tidesDefended} 次（需 1）· 哥布林王${session.flags.bossDefeated ? '已击败' : '尚未击败'}。`,
-              '给这幅画一个结局——先去把该落的墨落完。',
+              `第一页还没收笔：哥布林王${session.flags.bossDefeated ? '已击败' : '尚未击败'}。`,
+              '去东边森林尽头的腐朽地牢，斩断墨王牵住的残线。',
             ],
             () => {
               session.glitchT = 0.7;
