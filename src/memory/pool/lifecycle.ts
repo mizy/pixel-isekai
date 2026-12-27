@@ -38,6 +38,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
   const arenaEpoch = arena.generation();
   const owner = Symbol('rowPoolOwner');
   let epoch = 0;
+  let preparing = false;
 
   function live() {
     if (arena.generation() === arenaEpoch) return true;
@@ -81,15 +82,15 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     for (const key of keys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       saved.set(key, descriptor);
-      const n = value[key] ?? 0;
+      const n = (access === 'immutable' ? descriptor?.value : value[key]) ?? 0;
       if (typeof n !== 'number') throw new TypeError('Invalid numeric column');
       initial[key] = n;
     }
-    const entry = { epoch } as Entry;
+    const entry = { epoch, retired: initial } as Entry;
     function rollback() {
       Reflect.deleteProperty(value, BINDING);
       for (const [key, descriptor] of saved) {
-        if (descriptor) Object.defineProperty(value, key, descriptor);
+        if (descriptor) Reflect.defineProperty(value, key, descriptor);
         else Reflect.deleteProperty(value, key);
       }
     }
@@ -101,16 +102,14 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     }
     return {
       rollback,
+      seal() {
+        if (access === 'immutable') Object.freeze(value);
+      },
       commit() {
         const slot = rows.acquire(initial);
         if (!slot) throw new RangeError('Session entity capacity exceeded');
-        if (access === 'immutable') {
-          try { Object.freeze(value); } catch (error) {
-            rows.release(slot);
-            throw error;
-          }
-        }
         entry.handle = slot;
+        entry.retired = undefined;
         active.set(value, entry);
       },
     };
@@ -135,6 +134,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     rows.release(handle);
   }
   function attach(value: T) {
+    if (preparing) throw new Error('Row registration in progress');
     if (!live()) throw new RangeError('Row pool is not live');
     const entry = active.get(value);
     if (entry) {
@@ -142,17 +142,25 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
       return value;
     }
     if (active.size >= capacity) throw new RangeError('Session entity capacity exceeded');
-    const incoming = prepare(value);
+    preparing = true;
+    let incoming: ReturnType<typeof prepare> | undefined;
     try {
+      incoming = prepare(value);
+      incoming.seal();
+      if (!live()) throw new RangeError('Row pool is not live');
       incoming.commit();
     } catch (error) {
-      incoming.rollback();
+      incoming?.rollback();
       throw error;
+    } finally {
+      preparing = false;
     }
     return value;
   }
   function sync(first: readonly T[], second?: readonly T[]) {
+    if (preparing) throw new Error('Row registration in progress');
     if (!live()) return;
+    preparing = true;
     epoch++;
     let incoming: Map<T, ReturnType<typeof prepare>> | undefined;
     let retained = 0;
@@ -170,6 +178,13 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
       }
       if (retained + (incoming?.size ?? 0) > capacity)
         throw new RangeError('Session entity capacity exceeded');
+      if (incoming && access === 'immutable') {
+        // Reject proxies before freezing any member of a multi-row change.
+        // The staged getters still read initial values, never an unowned slot.
+        if (incoming.size > 1) structuredClone([...incoming.keys()]);
+        for (const row of incoming.values()) row.seal();
+      }
+      if (!live()) throw new RangeError('Row pool is not live');
       if (retained < active.size) {
         for (const [value, entry] of active) {
           if (entry.epoch === epoch || access === 'immutable') continue;
@@ -187,9 +202,12 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     } catch (error) {
       if (incoming) for (const row of incoming.values()) row.rollback();
       throw error;
+    } finally {
+      preparing = false;
     }
   }
   function release(value: T) {
+    if (preparing) throw new Error('Row registration in progress');
     if (!live()) return false;
     const entry = active.get(value);
     if (!entry) return false;
@@ -198,6 +216,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     return true;
   }
   function releaseAll() {
+    if (preparing) throw new Error('Row registration in progress');
     if (live()) for (const [value, entry] of active) detach(value, entry.handle);
     active.clear();
   }
@@ -217,6 +236,7 @@ export function createRowPool<K extends string, T extends Partial<Record<K, numb
     return rows.read(handle, key);
   }
   function write(value: T, key: K, next: number) {
+    if (preparing) throw new Error('Row registration in progress');
     const handle = handleOf(value);
     if (!handle) throw new Error('Expired row');
     rows.write(handle, key, next);

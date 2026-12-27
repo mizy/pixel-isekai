@@ -49,12 +49,12 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
     reserved += count;
     let batch: Projectile[];
     try {
-      const inputs = Array.from({ length: count }, (_, i) => make(i));
-      shots.validateIncoming(inputs);
+      const inputs = shots.validateIncoming(Array.from({ length: count }, (_, i) => make(i)));
       // Stage the entire volley before acquiring a single slot. The producer
       // cannot retain access to a live shot or alter its defaults after spawn.
       batch = inputs.map(({ x, y, vx, vy, life, trail, owner, element, kind, dmg, crit, target }) =>
         ({ x, y, vx, vy, life, trail, owner, element, kind, dmg, crit, target }));
+      shots.validateIncoming(batch);
     } finally {
       reserved -= count;
     }
@@ -126,12 +126,12 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
       const monsterTotal = world.length + (dungeon?.length ?? 0);
       if (monsterTotal > CAPACITY && new Set([...world, ...(dungeon ?? [])]).size > CAPACITY) return false;
       const limit = projectileLimit();
-      if (flight.length > limit && new Set(flight).size > limit) return false;
-      if (flight.length) shots.validateIncoming(flight);
+      const batch = shots.validateIncoming(flight);
+      if (batch.length > limit && new Set(batch).size > limit) return false;
       monsters.sync(world, dungeon);
       monsterPeak = Math.max(monsterPeak, monsters.size());
-      shots.sync(flight);
-      for (const shot of flight) if (!projectileIds.has(shot)) projectileIds.set(shot, nextProjectileId++);
+      shots.sync(batch);
+      for (const shot of batch) if (!projectileIds.has(shot)) projectileIds.set(shot, nextProjectileId++);
       projectilePeak = Math.max(projectilePeak, shots.size());
       return true;
     },

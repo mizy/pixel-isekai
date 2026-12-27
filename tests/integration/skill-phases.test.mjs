@@ -62,6 +62,7 @@ function fixture(monsters = []) {
   const actions = combat.createBattleActions();
   const casting = combat.createCasting();
   const session = {
+    sceneGeneration: () => 1,
     actions,
     get lockTarget() { return actions.target; },
     get jBuffered() { return actions.buffered; },

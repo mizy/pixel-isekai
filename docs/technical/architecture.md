@@ -1204,7 +1204,13 @@ flowchart LR
 ```text
 src/
   characters/monsters/enrollment.ts    登记、只读别名与归还
-  combat/skills/casting.ts            施法命令与结束订阅
+  combat/skills/casting.ts            每场独立施法命令与结束订阅
+  combat/projectiles/membership.ts    验证并发布飞行成员
+  combat/projectiles/roster.ts        校验初值与批量登记
+  combat/projectiles/forecast.ts      登记预测页与回收迟到结果
+  memory/arena/cpu/arena.ts           核对列区间与代次
+  memory/pool/lifecycle.ts            准备新行后回收旧槽
+  world/streaming/terrain.ts          切图清场与预取取消
   data/effects/presets.ts             元素阶段定义
   graphics/passes/world.ts            颜色与发光附件、合成顺序
   world/spatial/grid/targets.ts       跨批次更新格子
@@ -1225,15 +1231,15 @@ flowchart LR
   App[application 每局] -->|发布时 enterScene 并绑定本场订阅| Host[graphics WebGPU]
   App -->|读取冻结热区和操作意图| UI[ui 面板]
   App -->|技能前摇与弹道寿命| Data[data 冻结目录]
-  App -->|每步扫掠，追帧末步提交预测| Combat[combat 只读弹道]
+  App -->|每场施法与扫掠，追帧末步提交预测| Combat[combat 只读弹道]
   App -->|切场撤销动作与重取命令| Actors[characters 登记表]
   App -->|查询 worldSceneId 和只读遮挡| Scenes[scenes 场景展示]
-  App -->|实际落点揭雾| World[world 探索查询]
+  App -->|实际落点揭雾与切图清场| World[world 探索查询]
   App -->|导入保留探索位| Saves[saves 三槽]
   App -->|可撤销文件选择| Platform[platform web]
   Combat -->|候选掩码| Compute[compute 上传、临时区、回读各三槽]
   Compute --> Memory[memory Arena]
-  Combat --> Memory
+  Combat -->|整批登记数值列| Memory
 ```
 
 目录树中的 `application/clocks` 决定一批固定步的末步，`application/sessions` 注入提交条件，`combat/projectiles` 仍在下一步校验，`compute/scheduling` 统一撤权后释放。`memory/pool` 在取完输入后检查行身份。`scenes/overworld` 提供场景标识，`graphics/webgpu` 在绘制前即可按此标识切换订阅。面板热区由 `ui` 各面板定义并在加载时冻结。

@@ -18,7 +18,7 @@ export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
 
   // A frozen row must never inherit mutable defaults. Check descriptors before
   // reading any producer fields, including optional homing and damage metadata.
-  function validateIncoming(group: readonly Projectile[]) {
+  function validateRows(group: readonly Projectile[]) {
     pool.validateIncoming(group);
     for (const value of group) {
       if (has(value)) continue;
@@ -28,22 +28,52 @@ export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
       for (const key of ['owner', 'element', 'kind', 'dmg', 'crit', 'target'] as const) {
         if (key in value && !Object.hasOwn(value, key)) throw new TypeError('Inherited projectile field');
       }
-      if ((value.dmg !== undefined && !Number.isFinite(value.dmg)) ||
-          (value.crit !== undefined && typeof value.crit !== 'boolean') ||
-          (value.owner !== undefined && value.owner !== 'player' && value.owner !== 'enemy') ||
-          (value.element !== undefined && value.element !== 'fire' && value.element !== 'ice') ||
-          (value.kind !== undefined && value.kind !== 'fireball' && value.kind !== 'orb'))
+      const { dmg, crit, owner, element, kind } = value;
+      if (PROJECTILE_NUMERIC_FIELDS.some(key => !Number.isFinite(value[key] ?? 0)) ||
+          (dmg !== undefined && !Number.isFinite(dmg)) ||
+          (crit !== undefined && typeof crit !== 'boolean') ||
+          (owner !== undefined && owner !== 'player' && owner !== 'enemy') ||
+          (element !== undefined && element !== 'fire' && element !== 'ice') ||
+          (kind !== undefined && kind !== 'fireball' && kind !== 'orb'))
         throw new TypeError('Invalid projectile configuration');
     }
   }
+  const empty: readonly Projectile[] = Object.freeze([]);
+  // Scene flights keep their frozen membership until a spawn or retirement.
+  // Cache only the list, never the validity of a row or its current values.
+  const batches = new WeakMap<readonly Projectile[], readonly Projectile[]>();
+  function membership(group: readonly Projectile[]): readonly Projectile[] {
+    const known = batches.get(group);
+    if (known) return known;
+    const length = group.length;
+    if (!Number.isSafeInteger(length) || length < 0) throw new TypeError('Invalid projectile batch');
+    if (!length) return empty;
+    const snapshot: Projectile[] = [];
+    for (let i = 0; i < length; i++) {
+      const item = Object.getOwnPropertyDescriptor(group, i);
+      if (!item || !('value' in item)) throw new TypeError('Invalid projectile batch accessor');
+      snapshot.push(item.value);
+    }
+    Object.freeze(snapshot);
+    batches.set(snapshot, snapshot);
+    if (Object.isFrozen(group)) batches.set(group, snapshot);
+    return snapshot;
+  }
+  function validateIncoming(group: readonly Projectile[]): readonly Readonly<Projectile>[] {
+    const batch = membership(group);
+    validateRows(batch);
+    return batch;
+  }
   function attach(value: Projectile): Readonly<Projectile> {
-    if (!has(value)) validateIncoming([value]);
+    if (!has(value)) validateRows([value]);
     return pool.attach(value);
   }
   function sync(first: readonly Projectile[], second?: readonly Projectile[]) {
-    validateIncoming(first);
-    if (second) validateIncoming(second);
-    pool.sync(first, second);
+    const a = membership(first);
+    const b = second && membership(second);
+    validateRows(a);
+    if (b) validateRows(b);
+    pool.sync(a, b);
   }
   /**
    * Advance one enrolled shot by `dt`: life, optional homing steering toward

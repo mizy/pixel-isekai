@@ -13,7 +13,7 @@ import { COMBO_BASE, COMBO_CANCEL_GRACE } from './rules';
 
 export const skillPhasesPort = sessionPort(
   ['lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
-    'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing',
+    'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing', 'sceneGeneration',
     'equipment', 'rng', 'audio', 'addToast', 'skillRank', 'burst', 'weaponDef',
     'monsterCenterY', 'addFloater', 'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop',
     'addShake', 'updateAutoLock', 'executeSkill', 'landJumpSlash', 'applySwordHit'],
@@ -156,9 +156,13 @@ export function createSkillPhases(
     const p = session.player;
     session.updateAutoLock(dt);
 
+    // Completion listeners may replace the entire run or revisit this scene.
+    const scene = session.sceneGeneration();
     const ready = session.casting.advance(dt);
+    if (session.sceneGeneration() !== scene) return;
     if (ready) {
       session.executeSkill(ready.id, ready.target);
+      if (session.sceneGeneration() !== scene || session.pendingSkill) return;
       session.motion.recover(ready.recover);
     } else if (session.pendingSkill && !session.suppressImpacts) {
       const cast = session.pendingSkill;

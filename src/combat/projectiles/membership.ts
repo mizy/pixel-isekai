@@ -14,8 +14,9 @@ export function createFlight() {
     clear() { if (!closed) publish([]); },
     append(...shots: Projectile[]) {
       if (closed || !shots.length) return;
+      const before = active;
       for (const shot of shots) if (!Object.isFrozen(shot)) Object.freeze(shot);
-      publish(active.concat(shots));
+      if (!closed && before === active) publish([...before, ...shots]);
     },
     retain(keep: (shot: Readonly<Projectile>) => boolean) {
       if (closed) return;
@@ -24,13 +25,19 @@ export function createFlight() {
       if (before === active && kept.length !== before.length) publish(kept);
     },
     finish(batch: readonly Projectile[], remaining: readonly Projectile[]) {
-      if (closed || batch !== active || remaining.length > batch.length) return false;
+      if (closed || batch !== active) return false;
+      const length = remaining.length;
+      if (!Number.isSafeInteger(length) || length < 0 || length > batch.length) return false;
+      const kept: Projectile[] | undefined = length === batch.length ? undefined : [];
       let cursor = 0;
-      for (const shot of remaining) {
+      for (let i = 0; i < length; i++) {
+        const shot = remaining[i];
         while (cursor < batch.length && batch[cursor] !== shot) cursor++;
         if (cursor++ === batch.length) return false;
+        kept?.push(shot);
       }
-      if (remaining.length !== batch.length) publish(remaining.slice());
+      if (closed || batch !== active) return false;
+      if (kept) publish(kept);
       return true;
     },
   });

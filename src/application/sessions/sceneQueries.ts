@@ -1,20 +1,20 @@
 import { present } from './battleFeedback';
 import { releaseAll } from './cleanup';
-import { createFlight } from '../../combat';
+import { createCasting, createFlight } from '../../combat';
 import { sessionPort } from './ports';
 import type { HudData } from '../../ui';
 import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['pages', 'audio', 'offCharge', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'camera', 'world',
+  ['pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
     'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'residents', 'activeMonsters',
     'projectiles', 'projectileId', 'buildHud', 'hudTop', 'portrait', 'screenH', 'inDungeon',
     'dungeon'],
-  ['flight'],
+  ['flight', 'casting', 'offCharge'],
 );
 
 export function createSceneQueries(
@@ -107,7 +107,11 @@ export function createSceneQueries(
     resetScene() {
       if (closed) return;
       session.combatEvents.enterScene();
+      session.offCharge();
+      session.casting.dispose();
       session.flight.dispose();
+      session.casting = createCasting();
+      session.offCharge = session.casting.onEnd(session.particles.stopCharge);
       session.flight = createFlight();
       present(() => session.audio?.stopScene?.());
       session.pages.clear();
@@ -120,7 +124,6 @@ export function createSceneQueries(
       session.floaters.length = 0;
       session.arcFx.length = 0;
       session.actions.clear();
-      session.casting.cancel();
       session.motion.interrupt();
       session.motion.cast(0);
     },

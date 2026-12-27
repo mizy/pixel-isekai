@@ -34,7 +34,7 @@ type Counts = {
   rejected: number; coalesced: number; invalidTargets: number;
 };
 
-function page(open: ProjectileCompute, shots: number, actors: number, scheduler: Scheduler, counts: Counts) {
+function page(shots: number, actors: number, scheduler: Scheduler, counts: Counts) {
   const columns = Math.ceil(actors / 32), words = shots * columns;
   const storage = createCpuArena((shots + actors) * 16 + words * 4);
   const paths = storage.column(Float32Array, shots * 4);
@@ -61,10 +61,13 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
     batch = undefined;
     retiring?.dispose();
   };
-  void open(shots, actors).then((value) => {
-    if (closed) value.dispose();
-    else batch = value;
-  }, fail).catch(error => console.error('Late projectile cleanup failed', error));
+  function initialize(open: ProjectileCompute, reject: () => void) {
+    void open(shots, actors).then((value) => {
+      if (closed) value.dispose();
+      else batch = value;
+    }, () => { if (!closed) reject(); })
+      .catch(error => console.error('Late projectile cleanup failed', error));
+  }
   function submit(tick: number, scene: number, projectiles: readonly Shot[], targets: readonly Circle[]) {
     if (!batch || closed || failed || busy) return;
     if (projectiles.length > shots || targets.length > actors) return;
@@ -195,6 +198,8 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
   }
   return {
     cancel,
+    initialize,
+    opening: () => !batch && !failed && !closed,
     inFlight: () => (busy && !closed ? 1 : 0),
     available: () => !closed && !busy && !failed && !!batch,
     submit,
@@ -230,9 +235,12 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     return count;
   }
   function addPage(factory: ProjectileCompute) {
-    const slot = page(factory, 1024, 1024, scheduler, counts);
+    const slot = page(1024, 1024, scheduler, counts);
+    // Publish the lease before invoking the backend. Opening can synchronously
+    // cancel this scene, replace the device or dispose the entire session.
     pages.push(slot);
-    return slot;
+    active ??= slot;
+    slot.initialize(factory, () => { if (pages.includes(slot)) setCompute(); });
   }
   let disposed = false;
   function retire(next?: ProjectileCompute) {
@@ -250,7 +258,14 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     if (!disposed && next !== open) retire(next);
   }
   function cancel() {
-    for (const slot of pages) slot.cancel();
+    for (let i = pages.length - 1; i >= 0; i--) {
+      const slot = pages[i];
+      if (slot.opening()) {
+        pages.splice(i, 1);
+        if (active === slot) active = undefined;
+        slot.dispose();
+      } else slot.cancel();
+    }
     pressure = false;
     usable = false;
     targets.length = 0;
@@ -291,12 +306,12 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     }
     if (count * targets.length < minPairs) return;
     try {
-      active ??= addPage(open);
+      if (!active) addPage(open);
       // One missed step can be a single late callback. Grow only if the
       // backlog survived until the next eligible begin, never while waiting.
-      if (pressure && pages.length < capacity && occupied() === pages.length) addPage(open);
+      else if (pressure && pages.length < capacity && occupied() === pages.length) addPage(open);
       pressure = false;
-      usable = active.accept(tick, scene, targets);
+      usable = active?.accept(tick, scene, targets) ?? false;
     } catch {
       setCompute();
     }

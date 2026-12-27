@@ -12,9 +12,11 @@ export interface PendingSkill {
 export function createCasting() {
   let current: PendingSkill | null = null;
   let remaining = 0;
+  let revision = 0;
   let closed = false;
   const listeners = new Map<(skill: PendingSkill) => void, symbol>();
   function end() {
+    const ticket = revision;
     const ended = current;
     current = null;
     if (ended) for (const [fn, token] of [...listeners]) {
@@ -22,7 +24,7 @@ export function createCasting() {
         try { fn(ended); } catch (error) { console.error('Cast cleanup failed', error); }
       }
     }
-    return ended;
+    return !closed && revision === ticket ? ended : null;
   }
   return Object.freeze({
     onEnd(fn: (skill: PendingSkill) => void) {
@@ -31,15 +33,19 @@ export function createCasting() {
       return () => { if (listeners.get(fn) === token) listeners.delete(fn); };
     },
     offEnd(fn: (skill: PendingSkill) => void) { listeners.delete(fn); },
-    dispose() { if (!closed) { closed = true; end(); listeners.clear(); } },
+    dispose() { closed = true; current = null; listeners.clear(); },
     read: () => current,
     begin(skill: PendingSkill) {
-      if (closed || current || !Number.isFinite(skill.t) || skill.t < 0) return null;
-      remaining = skill.t;
+      if (closed || current) return null;
+      const before = revision;
+      const duration = skill.t;
       const view: PendingSkill = Object.freeze({
-        ...skill,
+        id: skill.id, windup: skill.windup, recover: skill.recover, target: skill.target,
         get t(): number { return current === view ? remaining : 0; },
       });
+      if (closed || revision !== before || !Number.isFinite(duration) || duration < 0) return null;
+      revision++;
+      remaining = duration;
       current = view;
       return view;
     },

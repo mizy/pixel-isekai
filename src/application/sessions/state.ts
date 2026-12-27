@@ -211,7 +211,7 @@ export function initialState(
     get lockTarget() { return actions.target; },
     get lockT() { return actions.remaining; },
     casting, actions,
-    get pendingSkill() { return casting.read(); },
+    get pendingSkill() { return this.casting.read(); },
     get jump() { return actions.jump; },
     get dash() { return actions.dash; },
     arcFx: [] as SlashArcFx[],

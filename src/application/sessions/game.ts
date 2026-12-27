@@ -195,6 +195,7 @@ export function Game(
       !current() || session.mode !== 'play' ? 'inactive' : notifying() ? 'notifying' : commands.tryActiveSkill(id, slot);
     session.startSwing = battleCommand(commands.startSwing);
     session.executeSkill = battleCommand(commands.executeSkill, (_, m) => m);
+    session.updateCombat = scoped(commands.updateCombat);
     session.startJumpSlash = battleCommand(commands.startJumpSlash, m => m);
     session.landJumpSlash = battleCommand(commands.landJumpSlash);
     session.startGust = battleCommand(commands.startGust);

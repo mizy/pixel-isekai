@@ -37,21 +37,27 @@ export function createTerrainChunks(
   let generation = 0;
   let cancel: (() => void) | undefined;
   let closed = false;
+  let clearing = false;
 
+  function stopIdle(stop?: () => void) {
+    try { stop?.(); } catch (error) { console.error('Terrain cancellation failed', error); }
+  }
   function invalidate() {
     const request = ++generation;
     const stop = cancel;
     cancel = undefined;
     // A failed idle cancellation cannot retain a visible cache or authorize
     // the old callback. It already carries an obsolete request number.
-    try { stop?.(); } catch (error) { console.error('Terrain cancellation failed', error); }
+    stopIdle(stop);
     return request;
   }
   function clear() {
-    if (invalidate() !== generation) return;
+    if (clearing) return;
+    clearing = true;
     previous = undefined;
     visibleNow = Object.freeze([]);
     cache.clear();
+    try { invalidate(); } finally { clearing = false; }
   }
   function paint(x: number, z: number) {
     return Object.freeze({
@@ -84,8 +90,10 @@ export function createTerrainChunks(
         const key = z * WORLD_CHUNKS + x;
         if (cache.has(key)) continue;
         spare--;
-        cancel = schedule(() => {
-          if (generation !== request) return;
+        let ran = false;
+        const stop = schedule(() => {
+          if (ran || generation !== request) return;
+          ran = true;
           cancel = undefined;
           let handle;
           try {
@@ -97,6 +105,10 @@ export function createTerrainChunks(
           retain(key, handle);
           next();
         });
+        if (!ran) {
+          if (generation === request) cancel = stop;
+          else stopIdle(stop);
+        }
         break;
       }
     }
@@ -104,7 +116,7 @@ export function createTerrainChunks(
   }
 
   function visible(camX: number, camY: number, width = BASE_W, height = BASE_H) {
-    if (closed) return visibleNow;
+    if (closed || clearing) return visibleNow;
     const range = chunkRange(camX, camY, width, height);
     range.left = Math.max(0, range.left);
     range.top = Math.max(0, range.top);
