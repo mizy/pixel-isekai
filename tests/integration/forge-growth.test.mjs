@@ -69,13 +69,13 @@ test('未持有的强化目标不展示虚假的升级收益；实际绘制保�
   assert.equal(g.weaponDef().id,'gale_dualblade');
 });
 
-test('狼牙强化保留编号，共享长枪等级，复战不重复发狼牙，满级不扣料',t=>{
+test('狼牙强化保留编号，单把独立等级，复战不重复发狼牙，满级不扣料',t=>{
   const g=setup(t);
   g.gear.collectSpear(()=>0,'wolfKing');
   g.gear.cycleWeapon(0);
   g.focus.select('forge',8);
   const view=g.forgeView();
-  assert.match(view.tip,/所有长枪共享/);
+  assert.match(view.tip,/#7 · 单把强化/);
   assert.match(view.details[1],/狼牙·旅者长枪 \+1/);
   const upgrade={kind:'upgrade',id:'traveler_spear'};
   const power=g.weaponDef().atkBonus;
@@ -89,13 +89,17 @@ test('狼牙强化保留编号，共享长枪等级，复战不重复发狼牙�
   assert.equal(g.equipment.finds.rolls.length,2);
   g.gear.cycleWeapon(0);
   assert.notEqual(g.equipment.finds.selectedSerial,serial);
-  assert.match(g.weaponDef().name,/\+1/);
+  assert.equal(g.levels.traveler_spear,0);
+  assert.doesNotMatch(g.weaponDef().name,/\+1/);
   g.transact(upgrade);
+  assert.equal(g.levels.traveler_spear,1);
   g.gear.cycleWeapon(0);
   assert.equal(g.equipment.finds.selectedSerial,serial);
+  assert.equal(g.weaponDef().atkBonus,power+1);
+  g.transact(upgrade);
   assert.equal(g.weaponDef().atkBonus,power+2);
   assert.equal(g.transact(upgrade),'已强化至满级');
-  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[76,8,8]);
+  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[68,7,6]);
 });
 
 test('分解两把备用长枪可支付一次强化的凝胶，满库存保留原枪',t=>{
@@ -178,4 +182,58 @@ test('定向预览与拒绝不抽品阶，打造不改变下一次战斗或掉�
   assert.equal(g.rng.forge(),control.rng.forge());
   assert.equal(g.rng.loot(),control.rng.loot());
   assert.equal(g.rng.combat(),control.rng.combat());
+});
+
+test('旧编号档按原共享等级恢复，切回基础款、分解及重用空位不串级',async t=>{
+  const g=setup(t);
+  const {normalizeSave}=await load('saves');
+  g.gear.grantWeapon('traveler_spear');
+  const old=g.collectSave(0);
+  old.levels.traveler_spear=1;
+  old.equipment.finds={instances:[1,2].map(serial=>({serial,roll:'edge1'})),selectedSerial:2};
+  g.applySave(normalizeSave(old));
+  const upgrade={kind:'upgrade',id:'traveler_spear'};
+  const power=g.swordDamage();
+  assert.deepEqual(g.equipment.finds.instances.map(i=>i.rank),[1,1]);
+  assert.equal(g.equipment.finds.baseRank,1);
+  const before=g.gear.read(),funds=g.items;
+  g.slots={writeSlot:()=>false};
+  assert.match(g.transact(upgrade),/已撤销强化/);
+  assert.equal(g.gear.read(),before);
+  assert.deepEqual(g.items,funds);
+  g.slots={writeSlot:()=>true};
+  g.transact(upgrade);
+  assert.equal(g.swordDamage(),power+1);
+  assert.equal(g.gear.preview(0).atkBonus,g.weaponDef().atkBonus-1);
+  g.gear.cycleWeapon(0);
+  assert.equal(g.swordDamage(),power);
+  assert.equal(g.equipment.finds.selectedSerial,1);
+  const save=normalizeSave(JSON.parse(JSON.stringify(g.collectSave(0))));
+  g.applySave(save);
+  assert.deepEqual(g.equipment.finds.instances.map(i=>i.rank),[1,2]);
+  assert.ok(g.gear.requestRemoval(2)&&g.gear.confirmRemoval(2));
+  const fresh=g.gear.collectSpear(()=>0,'edge');
+  assert.equal(g.gear.optionSerial(0),2);
+  assert.deepEqual(g.gear.preview(0),fresh);
+  assert.equal(fresh.atkBonus,g.weaponDef().atkBonus-1);
+  g.gear.cycleWeapon(1);
+  assert.equal(g.equipment.finds.selectedSerial,undefined);
+  assert.equal(g.levels.traveler_spear,1);
+  g.transact(upgrade);
+  assert.equal(g.equipment.finds.baseRank,2);
+  g.gear.cycleWeapon(0);
+  assert.equal(g.levels.traveler_spear,0);
+});
+
+test('实例档不信任伪造的投影等级和越界强化',t=>{
+  const g=setup(t);
+  g.gear.grantWeapon('traveler_spear');
+  const before=g.gear.read();
+  for(const rank of [-1,3,1.1,'2',Infinity]){
+    g.gear.restore({...before,levels:{...before.levels,traveler_spear:2},equipment:{...before.equipment,
+      finds:{baseRank:rank,instances:[{serial:1,roll:'edge2',rank}],selectedSerial:1}}});
+    assert.equal(g.levels.traveler_spear,0);
+    assert.equal(g.equipment.finds.baseRank,0);
+    assert.equal(g.gear.prepare({...before,levels:{...before.levels,traveler_spear:rank}}).valid(),false);
+  }
 });

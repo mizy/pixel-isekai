@@ -202,7 +202,7 @@ try {
     if(touch)await tap(96,222);else await page.keyboard.press('9');
     await wait(()=>window.__pixelIsekai.game.forgeSel===8);
     const preview=await page.evaluate(()=>window.__pixelIsekai.game.forgeView());
-    assert.match(preview.tip,/所有长枪共享/);
+    assert.match(preview.tip,/#7 · 单把强化/);
     assert.match(preview.details[1],/狼牙·旅者长枪 \+1/);
     await shot('upgrade');
     if(touch)await tap(320,224);else await page.keyboard.press('Enter');

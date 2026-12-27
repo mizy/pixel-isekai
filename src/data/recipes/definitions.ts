@@ -74,7 +74,7 @@ const definitions = Object.freeze(([
     tip: '保留小芦的名字 · 夜里的渡口无灯',
   },
   { label: '锻造 · 旅者长枪', action: { kind: 'forge', id: 'traveler_spear' }, tip: '词条掉落 · 史莱姆王出疾风，石像守护者出锋锐' },
-  { label: '强化 · 旅者长枪', action: { kind: 'upgrade', id: 'traveler_spear' }, tip: '所有长枪共享 · 每级攻击 +1 · 上限 +2' },
+  { label: '强化 · 旅者长枪', action: { kind: 'upgrade', id: 'traveler_spear' }, tip: '单把强化 · 每级攻击 +1 · 上限 +2' },
   { label: '疾风长枪', action: { kind: 'temper', branch: 'wind' }, tip: '疾风 · 攻速提高 6%、12% 或 18%' },
   { label: '锋锐长枪', action: { kind: 'temper', branch: 'edge' }, tip: '锋锐 · 攻击增加 1、2 或 3 点' },
 ] satisfies RecipeDefinition[]).map(freezeRecipe));

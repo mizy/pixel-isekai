@@ -15,7 +15,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 13, '#ffad99');
-    p.label('长枪无法找回，保留强化等级', 263, 133, 11, dim);
+    p.label('此枪与强化将丢失，不返还强化材料', 263, 133, 11, dim);
     p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;

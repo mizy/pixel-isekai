@@ -58,7 +58,9 @@ try {
         return [v.current,v.choices[v.choice]].map(i=>[i.serial,i.name,i.damage]);
       });
       assert.deepEqual(pair.map(i=>i[0]),[3-target,target]);
-      assert.deepEqual(pair[0].slice(1),pair[1].slice(1));
+      const [legacy,fresh]=pair.sort((a,b)=>a[0]-b[0]);
+      assert.equal(legacy[1],fresh[1]+' +1');
+      assert.equal(legacy[2],fresh[2]+1);
       await page.screenshot({path:out+'/'+width+'.png'});
       await tapPanel(page,box,356,235,mouse);
       await page.waitForFunction(n=>window.__pixelIsekai.game.equipment.finds.selectedSerial===n,target,{timeout:4000});
@@ -137,18 +139,31 @@ try {
     assert.equal(await gel(),2);
     await page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
-      g.inventory.grant({coin:16,ear:2});
+      g.inventory.grant({coin:24,ear:3,gel:2});
       g.openForge();
     });
     await tap(96,222);
     await page.screenshot({path:out+'/'+width+'-recycle.png'});
+    await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new DOMException('test quota','QuotaExceededError')}});
+    await tap(320,224);
+    assert.deepEqual(await page.evaluate(()=>{
+      Storage.prototype.setItem=window.writeSlotNormally;
+      const g=window.__pixelIsekai.game;
+      return [g.forgeMsg,g.levels.traveler_spear,g.items.coin,g.items.gel,g.items.ear];
+    }),['保存失败，已撤销强化并退还材料',0,24,4,3]);
+    await tap(320,224);
+    assert.deepEqual(await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return [g.levels.traveler_spear,g.equipment.finds.instances.find(i=>i.serial===1).rank,g.items.coin];
+    }),[1,1,16]);
     await tap(320,224);
     assert.deepEqual(await page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
       if(!g.debugLoadSlot(0))throw Error('upgrade reload');
       return [g.items.gel,g.items.coin,g.items.ear,g.levels.traveler_spear,
-        g.equipment.finds.selectedSerial,g.equipment.finds.instances.length,g.equipment.finds.rolls.includes('fang')];
-    }),[0,0,0,2,2,6,true]);
+        g.equipment.finds.selectedSerial,g.equipment.finds.instances.length,g.equipment.finds.rolls.includes('fang'),
+        g.equipment.finds.instances.find(i=>i.serial===1).rank,g.equipment.finds.instances.find(i=>i.serial===2).rank];
+    }),[0,0,0,2,2,6,true,1,2]);
     console.log(width,'salvage x2, rank +2 restored');
     console.log(width,'full slot: cancel, tab, confirm, reload and refill');
     console.log(width,'old save, equal rolls 1→2→1→2, slot restored #2');

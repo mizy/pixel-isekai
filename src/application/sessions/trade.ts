@@ -84,7 +84,11 @@ export function createTrade(
     if (anchorId && next.stability !== undefined)
       changes.push(session.occupation.prepareRepair(anchorId, next.stability));
     if (!commit(changes)) return '交易状态已变化，请重试';
-    session.saveNow();
+    const saved = session.saveNow();
+    if (saved === false && action.kind === 'upgrade' && action.id === 'traveler_spear') {
+      for (const change of changes.reverse()) change.rollback();
+      return '保存失败，已撤销强化并退还材料';
+    }
     present(() => session.audio.play('trade'));
     return result;
   }
@@ -180,7 +184,7 @@ export function createForgeMenu(
         };
       } else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
     } else if (action.kind === 'temper') {
-      preview = { temper: true, rank: snapshot.levels.traveler_spear };
+      preview = { temper: true };
     } else if (action.kind === 'story') {
       preview = {
         goal: sideGoal(),
@@ -196,7 +200,9 @@ export function createForgeMenu(
       items: session.items,
       weapon: session.weaponDef(),
       preview,
-      tip,
+      tip: action.kind === 'upgrade' && action.id === 'traveler_spear'
+        ? (session.equipment.finds?.selectedSerial ? '#' + session.equipment.finds.selectedSerial : '基础款') + ' · ' + tip
+        : tip,
       error: q.error,
       reselect: action.kind === 'temper' && !!session.forgeMsg,
       msg: session.forgeMsg,
@@ -222,7 +228,8 @@ export function createForgeMenu(
         if (session.mode === 'forge' && RECIPES[session.forgeSel]?.action === action)
           session.forgeMsg = session.transact(action);
       };
-      if (action.kind !== 'temper' || !session.deferUntilStable(submit)) submit();
+      const durable = action.kind === 'temper' || (action.kind === 'upgrade' && action.id === 'traveler_spear');
+      if (!durable || !session.deferUntilStable(submit)) submit();
     }
   }
 

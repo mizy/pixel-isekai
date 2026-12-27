@@ -28,7 +28,7 @@ export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'>
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { temper: true; rank: number } | { potions: number }>;
+  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { temper: true } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -41,7 +41,7 @@ export function forgePreview({ cost, items, weapon, preview, ...view }: ForgeFac
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   const details = 'temper' in preview
-    ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '生成一把新长枪 · 共享强化 +' + preview.rank]
+    ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '新长枪从 +0 开始 · 单把强化']
     : 'goal' in preview
     ? [preview.reward, '守住池岸夜潮后领取 · 名钉唯一，不可改铸']
     : 'next' in preview && upgrade

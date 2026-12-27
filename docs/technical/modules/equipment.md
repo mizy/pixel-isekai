@@ -36,8 +36,15 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 
 ## 精英掉落的旅者长枪
 
-主世界常规精英结算调用 `gear.collectSpear(rng.loot, 'elite')`。学徒短剑解锁后六种词条独立等概率抽取，允许同名同词条共存。史莱姆王调用 `gear.collectSpear(rng.loot, 'wind')`，古代石像守护者传 `'edge'`。应用层选择词条池，装备域只按池抽取对应的三个品阶，首杀与复战均可重复，每次成功只取一个随机数。普通栏 1–6 号，未解锁或已满时不消耗长枪随机数。狼王传入 `'wolfKing'`，首次狼牙保留第 7 位，此后和默认收藏模式一样补缺少的普通词条。首次拾取解锁基础长枪，所有长枪共用强化等级。面板和挥击均由 resolveWeaponStats 计算。
+主世界常规精英结算调用 `gear.collectSpear(rng.loot, 'elite')`。学徒短剑解锁后六种词条独立等概率抽取，允许同名同词条共存。史莱姆王调用 `gear.collectSpear(rng.loot, 'wind')`，古代石像守护者传 `'edge'`。应用层选择词条池，装备域只按池抽取对应的三个品阶，首杀与复战均可重复，每次成功只取一个随机数。普通栏 1–6 号，未解锁或已满时不消耗长枪随机数。狼王传入 `'wolfKing'`，首次狼牙保留第 7 位，此后和默认收藏模式一样补缺少的普通词条。首次拾取解锁基础长枪，每把独立强化，新增实例从 +0 开始。面板和挥击均由 resolveWeaponStats 计算。
 
 `gear.preview(option)`、`gear.optionSerial(option)` 和 `gear.cycleWeapon(option)` 使用相同的候选顺序。最多十个候选。存档以冻结的 instances、selectedSerial 为准，rolls 和 selected 为兼容投影。旧档按原列表去重，恢复时确定编号并保留已选词条。编号只在当前存档的实例存续期间有效，空位可复用。
 
 装备页调用 `gear.requestRemoval(serial)` 预览，`gear.pendingRemoval()` 查询。只允许未装备的普通长枪，保护狼牙、当前武器和基础款。预览绑定当时的装备快照，不入档，切换面板或目标时调用 `gear.cancelRemoval()`。在模拟步结束的稳定写档阶段，应用检查选中位置并调用 `gear.confirmRemoval(serial)`，过期及重复确认无效。分解前通过 `inventory.prepare` 校验凝胶容量，确认成功才应用回收，奖励数量与确认页共用 `SPEAR_SALVAGE.gel`。写入失败时应用调用该次库存变更的 `rollback()` 与 `gear.restore(before)`，同时恢复库存和装备。此流程使用直接命令和查询，无新增订阅。
+
+
+### 长枪强化与兼容
+
+有实例时，基础款等级存在 `finds.baseRank`，每把枪的 `instances[].rank` 缺省为 0。旧档无 baseRank，`gear.restore` 将原等级赋给当时已有的每一把和基础款。没有任何实例时仍沿用原 levels。删除最后一把备用枪保留基础款等级，复用空位不会复用已分解枪的等级。
+
+应用和战斗继续读取 `gear.read().levels.traveler_spear`，它反映当前选中实例，未选中词条枪时反映基础款。例：装备 #2 后调用 `gear.preview(0)` 比较候选，预览按候选自己的编号查等级。交易使用 `gear.prepare(next)`，按原快照中的选中编号写回，换装后旧计划失效。强化从熔炉在稳定阶段提交，写档失败按逆序撤回装备与库存，无新事件或订阅。

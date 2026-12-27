@@ -169,9 +169,11 @@ export const SPEAR_ROLLS = freezeData([
 ] as const);
 export type SpearRoll = typeof SPEAR_ROLLS[number]['id'];
 export const SPEAR_CAPACITY = 6;
-export type SpearInstance = Readonly<{ serial: number; roll: SpearRoll }>;
+export type SpearInstance = Readonly<{ serial: number; roll: SpearRoll; rank?: number }>;
 export type WeaponFinds = Readonly<{
   rolls: readonly SpearRoll[]; selected?: SpearRoll;
+  /** Absent in legacy saves where the family shared one level. */
+  baseRank?: number;
   instances?: readonly SpearInstance[]; selectedSerial?: number;
 }>;
 
@@ -181,19 +183,22 @@ function validRoll(id: unknown): id is SpearRoll {
 
 export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds | undefined {
   if (!raw || typeof raw !== 'object') return;
-  const { rolls, selected, instances, selectedSerial } = raw as Partial<WeaponFinds>;
+  const { rolls, selected, instances, selectedSerial, baseRank } = raw as Partial<WeaponFinds>;
   if (instances !== undefined) {
     if (!Array.isArray(instances)) return;
+    const rankOf = (n: unknown) => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= MAX_REFINE ? n : 0;
     const items: SpearInstance[] = [];
     for (const item of instances.slice(0, SPEAR_CAPACITY + 1)) {
       if (!item || !validRoll(item.roll) || !Number.isInteger(item.serial)) continue;
       const { serial, roll } = item;
       if (roll === 'fang' ? serial !== SPEAR_CAPACITY + 1 : serial < 1 || serial > SPEAR_CAPACITY) continue;
-      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll }));
+      const rank = baseRank === undefined ? 0 : rankOf(item.rank);
+      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll, ...(rank ? { rank } : {}) }));
     }
     if (!items.length) return;
     const worn = current === 'traveler_spear' && items.find(i => i.serial === selectedSerial);
     return Object.freeze({
+      ...(baseRank === undefined ? {} : { baseRank: rankOf(baseRank) }),
       instances: Object.freeze(items), rolls: Object.freeze(items.map(i => i.roll)),
       ...(worn ? { selectedSerial: worn.serial, selected: worn.roll } : {}),
     });

@@ -75,6 +75,11 @@ export type EquipmentSnapshot = Readonly<{
 
 type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId }>;
 
+// The existing combat and quote APIs consume the equipped rank (plain spear when unequipped).
+function spearRank(finds: WeaponFinds, serial?: number) {
+  return serial === undefined ? finds.baseRank ?? 0 : finds.instances?.find(i => i.serial === serial)?.rank ?? 0;
+}
+
 function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): EquipmentSnapshot {
   const { finds: raw, ...base } = equipment;
   let finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(raw, base.weapon) : undefined;
@@ -84,6 +89,11 @@ function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): Equip
     const selectedSerial = instances.find(i => i.roll === finds?.selected)?.serial;
     finds = weaponFinds({ instances, selectedSerial }, base.weapon);
   }
+  if (finds?.instances && finds.baseRank === undefined) {
+    const rank = levels.traveler_spear;
+    finds = weaponFinds({ ...finds, baseRank: rank, instances: finds.instances.map(i => ({ ...i, rank })) }, base.weapon);
+  }
+  if (finds) levels = { ...levels, traveler_spear: spearRank(finds, finds.selectedSerial) };
   return Object.freeze({
     equipment: Object.freeze({ ...base, ...(finds ? { finds } : {}) }),
     ownedWeapons: Object.freeze([...ownedWeapons]),
@@ -169,9 +179,9 @@ export function createEquipment() {
     state = snapshot({
       ...state,
       ownedWeapons: ownedWeapons.includes('traveler_spear') ? ownedWeapons : [...ownedWeapons, 'traveler_spear'],
-      equipment: { ...equipment, finds: { ...equipment.finds, rolls: [hit.id, ...rolls], instances: [{ serial, roll: hit.id }, ...instances] } },
+      equipment: { ...equipment, finds: { baseRank: state.levels.traveler_spear, ...equipment.finds, rolls: [hit.id, ...rolls], instances: [{ serial, roll: hit.id }, ...instances] } },
     });
-    return resolveWeaponStats('traveler_spear', state.levels, hit.id);
+    return resolveWeaponStats('traveler_spear', { ...state.levels, traveler_spear: 0 }, hit.id);
   }
 
   function options() {
@@ -194,9 +204,9 @@ export function createEquipment() {
     const { sword, finds } = state.equipment;
     const { id, serial } = choice(option);
     const plan = changeTo(sword, id, state.ownedWeapons);
-    if (plan.kind === 'equip') equip({
-      weapon: plan.id, sheathed: false,
-      ...(finds ? { finds: weaponFinds({ instances: finds.instances, selectedSerial: serial }, id) } : {}),
+    if (plan.kind === 'equip') state = snapshot({
+      ...state, equipment: { ...state.equipment, weapon: plan.id, sheathed: false,
+        ...(finds ? { finds: { ...finds, selectedSerial: serial } } : {}) },
     });
     return plan;
   }
@@ -210,8 +220,17 @@ export function createEquipment() {
 
   function prepare({ ownedWeapons, levels, equip: selected }: WeaponTrade) {
     const before = state;
+    const { finds } = before.equipment;
+    const rank = levels.traveler_spear;
+    let equipment = before.equipment;
+    if (finds?.instances && rank !== before.levels.traveler_spear) {
+      const serial = finds.selectedSerial;
+      equipment = { ...equipment, finds: serial === undefined ? { ...finds, baseRank: rank } : {
+        ...finds, instances: finds.instances.map(i => i.serial === serial ? { ...i, rank } : i),
+      } };
+    }
     const after = snapshot({
-      equipment: selected ? { ...before.equipment, weapon: selected } : before.equipment,
+      equipment: selected ? { ...equipment, weapon: selected } : equipment,
       ownedWeapons,
       levels,
     });
@@ -223,7 +242,7 @@ export function createEquipment() {
       (selected === undefined || owned.has(selected)) &&
       WEAPONS.every(({ id }) => {
         if (id === 'apprentice_sword') return true;
-        const rank = after.levels[id];
+        const rank = levels[id];
         return Number.isInteger(rank) && rank >= 0 && rank <= MAX_REFINE && (!rank || owned.has(id));
       });
     const valid = () => state === before && allowed;
@@ -251,8 +270,11 @@ export function createEquipment() {
     optionSerial: (option: number) => choice(option).serial,
     optionCount: () => options().length,
     preview(option: number) {
-      const { id, roll } = choice(option);
-      return resolveWeaponStats(id, state.levels, roll);
+      const { id, roll, serial } = choice(option);
+      const finds = state.equipment.finds;
+      const levels = id === 'traveler_spear' && finds
+        ? { ...state.levels, traveler_spear: spearRank(finds, serial) } : state.levels;
+      return resolveWeaponStats(id, levels, roll);
     },
     grantCloak() { equip({ cloak: true, outfit: 'adventurer' }); },
     grantAccessory(id: 'amulet' | 'boots') {
