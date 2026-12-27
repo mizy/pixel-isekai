@@ -177,7 +177,7 @@ export function createBattleControls(
       return;
     }
     if (p.attackT > 0 || session.pendingSkill || session.jump || session.dash || p.recoverT > 0) {
-      // 连段/收招窗口内先缓冲，命中后立即接下一段（取消后摇）
+      // 连段/收招窗口内先缓冲；轻击命中确认后才允许提前接下一段
       session.actions.buffer(true);
       return;
     }

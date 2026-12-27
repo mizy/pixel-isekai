@@ -3,7 +3,7 @@ import { COLOR } from '../../data';
 import { COMBO_BASE, COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
 
 export const playerActionsPort = sessionPort(
-  ['motion', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
+  ['motion', 'actions', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
     'items', 'burst', 'weaponDef', 'cooldowns', 'addFloater', 'faceLock'],
   [],
 );
@@ -21,6 +21,7 @@ export function createPlayerActions(
     const duration = base.dur / def.speed;
     const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
     if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;
+    session.actions.beginSwing();
     session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
     session.faceLock();
     session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');

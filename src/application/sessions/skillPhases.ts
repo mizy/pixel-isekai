@@ -208,7 +208,10 @@ export function createSkillPhases(
       if (
         session.jBuffered &&
         session.equipment.sword &&
-        canChainSwing({ active: true, swing: timing(), grace: COMBO_CANCEL_GRACE })
+        canChainSwing({
+          active: true, swing: timing(), stage: p.attackStage,
+          contactAt: session.actions.swingContactAt, grace: COMBO_CANCEL_GRACE,
+        })
       ) {
         session.actions.buffer(false);
         session.startSwing();
