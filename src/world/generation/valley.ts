@@ -7,6 +7,7 @@ import { terrainArt } from './terrainArt';
 import { T, hash2, tileKind, tileToWorld } from './tiles';
 import { paintValleyGround } from './valley-ground-art';
 import { createValleyWaterRuins } from './valley-water-ruins';
+import { createValleyWestVillagePainter } from './valley-west-village';
 
 type TileRect = Readonly<{ left: number; top: number; right: number; bottom: number }>;
 const size = VALLEY.size;
@@ -121,10 +122,11 @@ export function createValleyWorld(
 ) {
   const { ground, getG, query, moveWithCollision } = valleyLayout(bridgeRestored);
   const ruins=createValleyWaterRuins({getG,query});
+  const paintVillage=createValleyWestVillagePainter({getG,query});
   const surface = terrainSurface({
     ...terrainArt(tileset), tileset, ground, getG, paving,
     decor: undefined, walls: [], buildings: [], stalls: [], entries: [], fronts: [], districts: [],
-    paintGroundArt:(c,x,z,t)=>{paintValleyGround(c,x,z,t);ruins.paint(c,x,z,t);},
+    paintGroundArt:(c,x,z,t)=>{paintValleyGround(c,x,z,t);ruins.paint(c,x,z,t);paintVillage(c,x,z,t);},
     occludesGroundMotion:ruins.occludesMotion,
   }, size, VALLEY.id + (bridgeRestored ? ':restored' : ':draft'));
   return Object.freeze({ query, surface: Object.freeze(surface), moveWithCollision });
