@@ -6,6 +6,7 @@ import { drawStall } from './monuments';
 import { drawProp } from './props';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
+import { addLakeShoreScenery } from './lake-shore-art';
 
 export function districts(context: ReturnType<typeof townScenery>) {
   const { decor, lamps, stalls, props, getG, env, envHd, jobs, market } = context;
@@ -221,6 +222,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
       },
     });
   }
+  addLakeShoreScenery(jobs);
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
   const cache = new Map<string, HTMLCanvasElement>();
