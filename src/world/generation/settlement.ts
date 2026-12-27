@@ -12,6 +12,7 @@ import { placeFarmstead } from './farmstead';
 import { placeRiverRest } from './river-rest';
 import { placeSouthWaystation } from './south-waystation';
 import { placeForestWatchpost } from './forest-watchpost';
+import { placeHerbWorkshop } from './herb-workshop';
 
 export function settlement(context: ReturnType<typeof landscape>, hasStreets: boolean) {
   const {
@@ -218,6 +219,7 @@ export function settlement(context: ReturnType<typeof landscape>, hasStreets: bo
   placeRiverRest({getG,setG,solid,buildings,markSolid,addLamp});
   placeForestWatchpost({getG,solid,buildings,markSolid,addLamp});
   placeSouthWaystation({getG,setG,solid,buildings,markSolid,addLamp});
+  placeHerbWorkshop({getG,solid,buildings,markSolid,addLamp});
 
   // ---------- 10. 魔法灯（夜晚发光） ----------
   const lampTile = (tx: number, tz: number, kind: Lamp['kind'] = 'lamp'): void => {
