@@ -1,5 +1,5 @@
-import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_LABELS } from '../../data';
-import type { DungeonHudView } from '../../ui';
+import type { ACTIVE_SKILL_BY_ID } from '../../data';
+import { combatHudSkills, type DungeonHudView } from '../../ui';
 
 type Skill = keyof typeof ACTIVE_SKILL_BY_ID;
 export type DungeonHudFacts = Readonly<{
@@ -39,7 +39,7 @@ export type DungeonHudFacts = Readonly<{
 
 export function dungeonHud(facts: DungeonHudFacts): DungeonHudView {
   const { player, enemy, roomName, playing, touch, dungeonExitPrompt, hintBarT,
-    skillSlots, skillCooldown, activeSkillUnlocked, weaponName } = facts;
+    weaponName } = facts;
   const boss = enemy && !enemy.dead && enemy.bossActive ? enemy : null;
   return {
     hp: Math.ceil(player.hp),
@@ -63,21 +63,7 @@ export function dungeonHud(facts: DungeonHudFacts): DungeonHudView {
     keybarAlpha: Math.min(1, hintBarT / 0.5),
     boss: boss ? { name: '哥布林王', hp: boss.hp, maxHp: boss.maxHp, phase: boss.bossPhase ?? 1 } : null,
     touch,
-    skillSlots: skillSlots.slice(0, 3).map((id, i) => {
-      const def = ACTIVE_SKILL_BY_ID[id];
-      return {
-        id,
-        key: SKILL_SLOT_LABELS[i] ?? String(i + 1),
-        name: def.name,
-        short: def.short,
-        icon: def.icon,
-        mp: def.mp,
-        cd: player.skillCd[id] ?? 0,
-        cdMax: skillCooldown(id),
-        locked: !activeSkillUnlocked(id),
-        color: def.color,
-      };
-    }),
+    ...combatHudSkills(facts),
     weaponName: weaponName() ?? '未持武器',
     comboStage:
       player.attackT > 0

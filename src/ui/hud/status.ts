@@ -86,6 +86,7 @@ export interface HudData {
   touch?: boolean;
   /** v1.6：3 个主动技能槽（图标 + 冷却 + 键位） */
   skillSlots?: readonly HudSkillSlot[];
+  brush?: HudSkillSlot;
   /** v1.6：当前武器名与连段状态 */
   weaponName?: string;
   comboStage?: number;
@@ -135,6 +136,17 @@ export function drawSkillBar(
     if (!compact && status !== 'MP')
       drawText(ctx, s.mp + 'MP', sx + size - 2, y + size - 10, 8, '#9be6ff', 'right', 700, false);
   }
+}
+
+export function drawCombatKeys(ctx: CanvasRenderingContext2D, a: Assets,
+  d: Pick<HudData, 'skillSlots' | 'brush' | 'mp'>, time: number) {
+  const slots = d.skillSlots ?? [];
+  const skills = d.brush ? slots.filter(s => s.id !== 'rewrite') : slots;
+  drawSkillBar(ctx, a, skills, 8, 200, 38, 5, time, d.mp);
+  if (!d.brush) return;
+  const x = W - 46;
+  drawText(ctx, '画笔', x + 19, 186, 10, '#e0c9ff', 'center', 700);
+  drawSkillBar(ctx, a, [d.brush], x, 200, 38, 5, time, d.mp);
 }
 
 function drawFerryClue(ctx: CanvasRenderingContext2D, d: HudData, touch: boolean): void {
@@ -333,7 +345,7 @@ export function drawHud(
     drawIcon(ctx, a.icons, CONTROL_ICONS.attack, 8, 182);
     drawText(ctx, `${d.weaponName}${combo}`, 27, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
   }
-  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time, d.mp);
+  drawCombatKeys(ctx, a, d, time);
 
   ctx.restore();
   // 交互提示
@@ -354,7 +366,7 @@ export function drawHud(
     ctx.fillRect(0, 246, W, 1);
     drawText(
       ctx,
-      'WASD 移动 · Shift 疾行 · J 连段 / K·L·U 技能槽 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
+      'WASD 移动 · Shift 疾行 · J 普攻 · K/L/U 技能 · F 画笔 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
       8,
       253,
       10,

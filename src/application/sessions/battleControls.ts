@@ -158,6 +158,10 @@ export function createBattleControls(
   /** J 普攻 / K·L·U 技能槽输入（主世界与地牢共用；技能键跟随当前槽位） */
   function handleCombatInputs(): void {
     if (session.pressed('j')) session.pressAttack();
+    if (session.pressed('f')) {
+      castSkill('rewrite');
+      return;
+    }
     for (let i = 0; i < 3; i++) {
       if (session.pressed(SKILL_SLOT_KEYS[i]))
         session.tryActiveSkill(session.skillSlots[i] ?? DEFAULT_SKILL_SLOTS[i]!, i);
@@ -192,10 +196,14 @@ export function createBattleControls(
 
   /** 主动技能槽入口：校验解锁 / 冷却 / MP，普攻可取消接技能 */
   function tryActiveSkill(id: ActiveSkillId, slot: number): import('./commands').SkillResult {
+    if (!Object.hasOwn(ACTIVE_SKILL_BY_ID, id) || !Number.isInteger(slot) || slot < 0 || slot > 2) return 'invalid';
+    return castSkill(id);
+  }
+
+  function castSkill(id: ActiveSkillId): import('./commands').SkillResult {
     if (!session.cooldowns.active() || !session.vitals.active()) return 'inactive';
     const p = session.player;
     const def = ACTIVE_SKILL_BY_ID[id];
-    if (!Object.hasOwn(ACTIVE_SKILL_BY_ID, id) || !Number.isInteger(slot) || slot < 0 || slot > 2) return 'invalid';
     if (!session.activeSkillUnlocked(id)) {
       if (id === 'fire') {
         present(() => session.addFloater(p.x, p.y - 38, '不会魔法', '#c9b8ff'));

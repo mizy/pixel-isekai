@@ -79,6 +79,7 @@ export function createMovement(
       session.pressed('e') ||
       session.pressed('space') ||
       session.pressed('h') ||
+      session.pressed('f') ||
       session.pressed('b') ||
       session.pressed('tab') ||
       session.pressed('escape') ||

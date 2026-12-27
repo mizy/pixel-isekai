@@ -9,6 +9,7 @@ export function touchActions(
   panelTab: number,
   slots: readonly [string, string, string],
 ): string[] {
+  if (id === 'brush') return mode === 'play' ? ['f'] : [];
   const skillKey = (i: 0 | 1 | 2): string => slots[i];
   if (mode === 'prologue') {
     return id === 'attack' || id === 'skill1' || id === 'skill2' || id === 'skill3' || id === 'interact'

@@ -1,7 +1,7 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
 // v1.6：右下大普攻 + 3 个技能槽（对应 K/L/U）+ 交互/药水；「行囊」「暂停」随两侧空白调整；适配安全区与横屏手机。
 export type TouchButtonId =
-  'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'bag' | 'pause';
+  'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'brush' | 'bag' | 'pause';
 
 export interface TouchSkillState {
   label: string;
@@ -18,6 +18,8 @@ export interface TouchSkillState {
 export interface TouchHudState {
   readonly attackLocked: boolean;
   readonly potions: number;
+  readonly brush: TouchSkillState;
+  readonly brushSlot: number;
   skills: [TouchSkillState, TouchSkillState, TouchSkillState];
   /** 当前连段（0–2，-1 表示无连段） */
   combo?: number;
@@ -43,6 +45,7 @@ const BUTTONS: readonly { id: TouchButtonId; label: string; cls: string }[] = Ob
   { id: 'bag', label: '行囊', cls: 'mini bag' },
   { id: 'pause', label: '暂停', cls: 'mini pause' },
   { id: 'attack', label: '普攻', cls: 'a' },
+  { id: 'brush', label: '画笔', cls: 'brush' },
   { id: 'skill1', label: '火球', cls: 's1' },
   { id: 'skill2', label: '改写', cls: 's2' },
   { id: 'skill3', label: '跳斩', cls: 's3' },
@@ -50,7 +53,7 @@ const BUTTONS: readonly { id: TouchButtonId; label: string; cls: string }[] = Ob
   { id: 'potion', label: '药水', cls: 'h' },
 ]);
 
-type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'skill1' | 'skill2' | 'skill3'>, number>>;
+type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'brush' | 'skill1' | 'skill2' | 'skill3'>, number>>;
 
 function setIcon(el: HTMLElement, icon: number) {
   if (el.dataset.icon === String(icon)) return;
@@ -127,7 +130,7 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     btn.dataset.act = def.id;
     const ico = document.createElement('div');
     ico.className = 'ico';
-    if (def.id !== 'skill1' && def.id !== 'skill2' && def.id !== 'skill3') setIcon(ico, icons[def.id]);
+    if (def.id !== 'brush' && def.id !== 'skill1' && def.id !== 'skill2' && def.id !== 'skill3') setIcon(ico, icons[def.id]);
     const label = document.createElement('div');
     label.className = 'tlabel';
     label.textContent = def.label;
@@ -170,7 +173,7 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   }
   root.appendChild(pad);
 
-  const updateSkill = (id: 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
+  const updateSkill = (id: 'brush' | 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
     const el = buttons[id];
     if (el.label.textContent !== st.label) el.label.textContent = st.label;
     const cooling = !st.locked && st.cd > 0.01;
@@ -197,9 +200,17 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     potion.btn.classList.toggle('locked', state.potions === 0);
     const count = String(state.potions);
     if (potion.cd.textContent !== count) potion.cd.textContent = count;
-    updateSkill('skill1', state.skills[0]);
-    updateSkill('skill2', state.skills[1]);
-    updateSkill('skill3', state.skills[2]);
+    updateSkill('brush', state.brush);
+    let position = 0;
+    for (const [i, id] of (['skill1', 'skill2', 'skill3'] as const).entries()) {
+      const button = buttons[id].btn;
+      const duplicate = i === state.brushSlot;
+      if (button.hidden !== duplicate) button.hidden = duplicate;
+      if (duplicate) continue;
+      const slot = String(++position);
+      if (button.dataset.position !== slot) button.dataset.position = slot;
+      updateSkill(id, state.skills[i]!);
+    }
   };
 
   function cancel() {

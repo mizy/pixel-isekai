@@ -58,6 +58,8 @@ export async function playTouch({
           s2: g.touchKeys('skill2'),
           s3: g.touchKeys('skill3'),
           attack: g.touchKeys('attack'),
+          brush: g.touchKeys('brush'),
+          potion: g.touchKeys('potion'),
         };
         g.mode = m;
         return out;
@@ -73,11 +75,13 @@ export async function playTouch({
     path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-title.png`),
   });
   check(
-    'touch controls mounted: 8 buttons incl 3 skill slots + attack/interact/potion/bag/pause',
+    'touch controls mounted: 9 controls incl dedicated brush, potion and 3 skill slots',
     touchInfo.touchMode === true &&
       touchInfo.joystick === true &&
-      touchInfo.buttons.length === 8 &&
-      ['attack', 'skill1', 'skill2', 'skill3', 'interact', 'potion', 'bag', 'pause'].every((id) =>
+      touchInfo.buttons.length === 9 &&
+      JSON.stringify(touchInfo.touchKeys.brush) === JSON.stringify(['f']) &&
+      JSON.stringify(touchInfo.touchKeys.potion) === JSON.stringify(['h']) &&
+      ['attack', 'brush', 'skill1', 'skill2', 'skill3', 'interact', 'potion', 'bag', 'pause'].every((id) =>
         touchInfo.buttons.includes(id),
       ) &&
       JSON.stringify(touchInfo.touchKeys.s1) === JSON.stringify(['k']) &&
@@ -195,7 +199,7 @@ export async function playTouch({
     return {
       attack: rect('.tbtn.a'),
       s1: rect('.tbtn.s1'),
-      s2: rect('.tbtn.s2'),
+      brush: rect('.tbtn.brush'),
       s3: rect('.tbtn.s3'),
       interact: rect('.tbtn.e'),
       potion: rect('.tbtn.h'),
@@ -211,15 +215,15 @@ export async function playTouch({
   const overlap = (a, b) =>
     !!a && !!b && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   check(
-    'touch layout: big attack bottom-right + 3 skills, bag top-left, pause top-right, no button overlap',
+    'touch layout: big attack bottom-right + 2 skills and brush, bag top-left, pause top-right, no button overlap',
     !!L.attack &&
       L.attack.w >= 60 &&
       L.attack.x > 700 &&
       L.attack.y > 280 &&
       !!L.s1 &&
-      !!L.s2 &&
+      !!L.brush &&
       !!L.s3 &&
-      [L.s1, L.s2, L.s3].every((b) => b && b.w >= 44) &&
+      [L.s1, L.brush, L.s3].every((b) => b && b.w >= 44) &&
       !!L.bag &&
       L.bag.x < 80 &&
       L.bag.y < 60 &&
@@ -230,9 +234,9 @@ export async function playTouch({
       L.joy.x < 80 &&
       L.joy.y > 260 &&
       !overlap(L.attack, L.s1) &&
-      !overlap(L.attack, L.s2) &&
+      !overlap(L.attack, L.brush) &&
       !overlap(L.attack, L.s3) &&
-      !overlap(L.potion, L.s2) &&
+      !overlap(L.potion, L.brush) &&
       !overlap(L.potion, L.s3),
     L,
   );
@@ -270,7 +274,7 @@ export async function playTouch({
     const h = g.buildHud();
     const th = g.touchHudState();
     const icons = th.skills.map((s, i) => {
-      const button = document.querySelector('.tbtn.s' + (i + 1));
+      const button = document.querySelector(i === th.brushSlot ? '.tbtn.brush' : '.tbtn.s' + (i + 1));
       return s.icon === h.skillSlots[i].icon && String(s.icon) === button.querySelector('.ico').dataset.icon
         && s.locked && button.querySelector('.cd').textContent === '锁';
     });

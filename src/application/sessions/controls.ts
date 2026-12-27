@@ -38,7 +38,7 @@ export function createControls(
 
   /** 供 main.ts 刷新触屏按钮（技能名/图标/冷却/锁定态） */
   function touchHudState(): TouchHudState {
-    const skills = session.skillSlots.slice(0, 3).map((id) => {
+    const skillState = (id: ActiveSkillId): TouchSkillState => {
       const def = ACTIVE_SKILL_BY_ID[id];
       const cd = session.skillCdOf(id);
       const cdMax = session.skillCooldown(id);
@@ -52,7 +52,8 @@ export function createControls(
         ready: !locked && cd <= 0.01 && session.player.mp >= def.mp,
       };
       return st;
-    });
+    };
+    const skills = session.skillSlots.slice(0, 3).map(skillState);
     while (skills.length < 3) {
       const def = ACTIVE_SKILL_BY_ID[session.skillSlots[skills.length] ?? 'fire'];
       skills.push({ label: def.short, icon: def.icon, cd: 0, cdMax: 1, locked: true, ready: false });
@@ -63,6 +64,8 @@ export function createControls(
       skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
       attackLocked: !session.equipment.sword || !session.weaponDef(),
       potions: session.items.potion,
+      brush: { ...skillState('rewrite'), label: '画笔' },
+      brushSlot: session.skillSlots.indexOf('rewrite'),
     };
   }
 

@@ -1,4 +1,5 @@
 // 地牢 HUD 与死亡遮罩（480×270 逻辑画布；绘制只读取视图与资源）
+import { drawCombatKeys } from './status';
 import { bossLabels } from './notices';
 import { drawIcon, type Assets } from '../../assets';
 import { drawVitals, plaque } from './vitals';
@@ -7,7 +8,6 @@ import {
   drawBar,
   drawInnerBox,
   drawPanel,
-  drawSkillBar,
   drawText,
   textWidth,
   type DungeonHudView,
@@ -93,7 +93,7 @@ export function drawDungeonHud(
     drawIcon(ctx, a.icons, CONTROL_ICONS.attack, 8, 182);
     drawText(ctx, `${d.weaponName}${combo}`, 27, 186, 10, d.comboActive ? '#ffe89a' : '#d6dcf5', 'left', 700);
   }
-  if (d.skillSlots) drawSkillBar(ctx, a, d.skillSlots, 8, 200, 38, 5, time, d.mp);
+  drawCombatKeys(ctx, a, d, time);
 
   // 交互提示
   if (d.prompt) {
@@ -114,8 +114,8 @@ export function drawDungeonHud(
     drawText(
       ctx,
       d.touch
-        ? '摇杆移动 · 普攻 · 3 技能 · 药水 · 交互/出口 · 行囊 · 暂停'
-        : 'WASD 移动 · J 连段 / K·L·U 技能槽 · H 药水 · E 交互/出口 · B 行囊 · Esc 暂停',
+        ? '摇杆移动 · 普攻 · 技能 · 画笔 · 药水 · 交互/出口 · 行囊 · 暂停'
+        : 'WASD 移动 · J 普攻 · K/L/U 技能 · F 画笔 · H 药水 · E 交互/出口 · B 行囊 · Esc 暂停',
       8,
       253,
       10,

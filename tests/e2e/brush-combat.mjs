@@ -53,7 +53,7 @@ try {
         g.debugWarp(160, road);
         window.pack = [22, 66, -27].map((dx) => g.debugSpawnMonster('goblin', dx, -2, 100));
       });
-      if (touch) await page.locator('[data-act="skill2"]').tap();
+      if (touch) await page.locator('[data-act="brush"]').tap();
       else await page.keyboard.press('l', { delay: 80 });
       await waitFor(() => window.__pixelIsekai.game.player.barrierT > 0);
       await page.waitForTimeout(180);

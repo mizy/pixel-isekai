@@ -199,6 +199,7 @@ test('探索提示、按键栏、技能冷却和连段按当前输入和战斗�
   const view = hud();
   assert.deepEqual([view.hp, view.mp, view.keybarAlpha, view.showKeybar], [8, 4, 0.5, true]);
   assert.deepEqual(view.skillSlots.map(({ cd, locked }) => [cd, locked]), [[1.5, false], [0, true], [0, true]]);
+  assert.deepEqual([view.brush.id, view.brush.key, view.brush.locked], ["rewrite", "F", true]);
   assert.equal(view.comboStage, -1);
   assert.equal(hud({ player: { ...player, comboT: 1 } }).comboStage, 2);
   assert.equal(hud({ player: { ...player, comboT: 1, attackT: 1 } }).comboStage, 1);

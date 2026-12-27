@@ -126,6 +126,7 @@ body.touch {
   transition: background-color .08s, border-color .12s;
 }
 
+.tbtn[hidden] { display: none; }
 .tbtn > * { pointer-events: none; }
 .tbtn .ico {
   width: var(--icon-size);
@@ -160,12 +161,12 @@ body.touch {
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: 50%;
+  border-radius: inherit;
   background: conic-gradient(#030417ad var(--cd, 0deg), transparent 0);
   pointer-events: none;
 }
 
-.tbtn:not(.ready):is(.s1,.s2,.s3):not(.cooling),
+.tbtn:not(.ready):is(.s1,.s2,.s3,.brush):not(.cooling),
 .tbtn.locked {
   --rim: #9297b3;
   color: #d2daee;
@@ -179,53 +180,58 @@ body.touch {
 }
 .tbtn.held .ico { transform: translateY(2px); }
 
-/* 右下普攻键与两排小键。触点固定，按住只压低图案。 */
+/* 药水靠摇杆，画笔固定在普攻上方。技能换槽只重排圆键。 */
+#touch-buttons {
+  --attack: clamp(60px, 17.5vmin, 76px);
+  --action: clamp(44px, 12.5vmin, 54px);
+  --near: calc(var(--sa-r) + var(--attack) + 30px);
+  --far: calc(var(--near) + var(--action) + 10px);
+  --base: calc(var(--sa-b) + 12px);
+  --upper: calc(var(--base) + var(--attack) + 12px);
+}
 .tbtn.a {
-  --icon-size: 40px;
+  --icon-size: clamp(32px, 9vmin, 40px);
   --rim: #ffcd68;
   right: calc(var(--sa-r) + 14px);
-  bottom: calc(var(--sa-b) + 12px);
-  width: 76px;
-  height: 76px;
-  font-size: 14px;
+  bottom: var(--base);
+  width: var(--attack);
+  height: var(--attack);
+  font-size: 13px;
 }
-.tbtn.s1 {
+.tbtn[data-position], .tbtn.brush, .tbtn.e, .tbtn.h {
+  width: var(--action);
+  height: var(--action);
+}
+.tbtn[data-position="1"] {
   --rim: #ffac62;
-  right: calc(var(--sa-r) + 98px);
-  bottom: calc(var(--sa-b) + 14px);
-  width: 56px;
-  height: 56px;
+  right: var(--near);
+  bottom: calc(var(--base) + 3px);
 }
-.tbtn.s2 {
-  --rim: #cea5ff;
-  right: calc(var(--sa-r) + 64px);
-  bottom: calc(var(--sa-b) + 96px);
-  width: 54px;
-  height: 54px;
-}
-.tbtn.s3 {
+.tbtn[data-position="2"], .tbtn[data-position="3"] {
   --rim: #8feaff;
-  right: calc(var(--sa-r) + 126px);
-  bottom: calc(var(--sa-b) + 82px);
-  width: 52px;
-  height: 52px;
+  right: var(--near);
+  bottom: calc(var(--base) + var(--action) + 16px);
 }
-.tbtn.e, .tbtn.h {
-  --icon-size: 24px;
-  width: 46px;
-  height: 46px;
-  font-size: 11px;
-}
+.tbtn[data-position="3"] { right: var(--far); }
 .tbtn.e {
   --rim: #93e8b6;
-  right: calc(var(--sa-r) + 166px);
-  bottom: calc(var(--sa-b) + 20px);
+  right: var(--far);
+  bottom: calc(var(--base) + 3px);
 }
+.tbtn.brush {
+  --rim: #d8b5ff;
+  right: calc(var(--sa-r) + 14px + (var(--attack) - var(--action)) / 2);
+  bottom: var(--upper);
+  border-radius: 14px;
+}
+.tbtn.brush.ready { background: linear-gradient(#563e79ef, #271839f5); }
 .tbtn.h {
   --rim: #ff979b;
-  right: calc(var(--sa-r) + 10px);
-  bottom: calc(var(--sa-b) + 96px);
+  left: calc(var(--sa-l) + clamp(92px, 22vmin, 128px) + 32px);
+  bottom: calc(var(--base) + 4px);
+  border-radius: 12px;
 }
+.tbtn.h:not(.locked) { background: linear-gradient(#743442ef, #341b2bf5); }
 
 .tbtn.mini {
   --icon-size: 24px;
@@ -252,23 +258,12 @@ body.touch {
 
 @media (max-height: 430px) {
   .tbtn { --icon-size: 24px; font-size: 11px; }
-  .tbtn.a { --icon-size: 34px; width: 68px; height: 68px; font-size: 13px; }
-  .tbtn.s1 { width: 50px; height: 50px; right: calc(var(--sa-r) + 88px); }
-  .tbtn.s2, .tbtn.s3 { width: 48px; height: 48px; bottom: calc(var(--sa-b) + 88px); }
-  .tbtn.s2 { right: calc(var(--sa-r) + 62px); }
-  .tbtn.s3 { right: calc(var(--sa-r) + 118px); }
-  .tbtn.e { right: calc(var(--sa-r) + 146px); }
-  .tbtn.h { bottom: calc(var(--sa-b) + 88px); }
+  .tbtn.a { --icon-size: 32px; }
 }
-
 @media (max-height: 340px) {
   #joystick { width: 84px; height: 84px; }
   .narrow-sides .tbtn.mini { bottom: calc(var(--sa-b) + 105px); }
-  .tbtn.a { --icon-size: 32px; width: 60px; height: 60px; }
-  .tbtn.s1, .tbtn.s2, .tbtn.s3, .tbtn.e, .tbtn.h { width: 44px; height: 44px; }
-  .tbtn.s1 { right: calc(var(--sa-r) + 82px); }
-  .tbtn.e { right: calc(var(--sa-r) + 134px); }
-  .tbtn.s2, .tbtn.s3, .tbtn.h { bottom: calc(var(--sa-b) + 80px); }
+  .tbtn.h { left: calc(var(--sa-l) + 114px); }
 }
 
 /* 画布与竖屏快捷键直接接收面板输入。隐藏整层，避免透明按键抢占触点。 */

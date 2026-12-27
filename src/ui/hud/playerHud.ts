@@ -3,7 +3,7 @@ import {
   STRONGHOLDS, STRONGHOLD_BY_ID, TILE, WORLD, strongholdAnchorPos, type ActiveSkillId, type StrongholdId,
 } from '../../data';
 import { playerMarkers, type MapFacts } from '../map/playerMarkers';
-import type { HudData } from './status';
+import type { HudData, HudSkillSlot } from './status';
 
 export type PlayerHudFacts = MapFacts & Readonly<{
   player: Readonly<Pick<HudData, 'hp' | 'maxHp' | 'mp' | 'maxMp' | 'level' | 'exp' | 'expNext'> & {
@@ -166,24 +166,27 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     exploreGrid: EXPLORE_GRID,
     discoveryLine: `发现 ${facts.found}/${POI_TOTAL} · 区域 ${facts.seen}/${facts.regionTotal}`,
     touch: facts.touch,
-    skillSlots: facts.skillSlots.slice(0, 3).map((id, i) => {
-      const def = ACTIVE_SKILL_BY_ID[id];
-      return {
-        id,
-        key: SKILL_SLOT_LABELS[i] ?? String(i + 1),
-        name: def.name,
-        short: def.short,
-        icon: def.icon,
-        mp: def.mp,
-        cd: p.skillCd[id] ?? 0,
-        cdMax: facts.skillCooldown(id),
-        locked: !facts.activeSkillUnlocked(id),
-        color: def.color,
-      };
-    }),
+    ...combatHudSkills(facts),
     weaponName: facts.weaponName ?? '未持武器',
     comboStage: p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1,
     comboActive: p.attackT > 0 || p.comboT > 0,
     lockName: facts.lockTarget && !facts.lockTarget.dead ? facts.lockTarget.name : null,
+  };
+}
+
+// Keep slot bindings for existing saves. The brush also has a permanent F shortcut.
+export function combatHudSkills(facts: Pick<PlayerHudFacts, 'skillSlots' | 'skillCooldown' | 'activeSkillUnlocked'> &
+  { player: Pick<PlayerHudFacts['player'], 'skillCd'> }) {
+  function view(id: ActiveSkillId, key: string): HudSkillSlot {
+    const def = ACTIVE_SKILL_BY_ID[id];
+    return {
+      id, key, name: def.name, short: def.short, icon: def.icon, mp: def.mp,
+      cd: facts.player.skillCd[id] ?? 0, cdMax: facts.skillCooldown(id),
+      locked: !facts.activeSkillUnlocked(id), color: def.color,
+    };
+  }
+  return {
+    skillSlots: facts.skillSlots.slice(0, 3).map((id, i) => view(id, SKILL_SLOT_LABELS[i]!)),
+    brush: view('rewrite', 'F'),
   };
 }

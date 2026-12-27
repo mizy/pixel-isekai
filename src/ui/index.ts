@@ -1,7 +1,7 @@
 export { paintCat } from './components/cat';
 export * from './hud/panels';
 export * from './map/anchors';
-export { playerHud, type PlayerHudFacts } from './hud/playerHud';
+export { combatHudSkills, playerHud, type PlayerHudFacts } from './hud/playerHud';
 export { playerPrompt, type PromptFacts } from './hud/playerPrompt';
 export { inventorySkillRow, playerInventory, type InventoryFacts } from './inventory/playerInventory';
 export type { PanelInput } from './components/input';

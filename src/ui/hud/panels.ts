@@ -71,6 +71,7 @@ export interface DungeonHudView {
   touch: boolean;
   /** v1.6：地牢内同样显示 3 技能槽 + 连段 */
   skillSlots?: readonly HudSkillSlot[];
+  brush?: HudSkillSlot;
   weaponName?: string;
   comboStage?: number;
   comboActive?: boolean;
