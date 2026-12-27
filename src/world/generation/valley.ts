@@ -5,6 +5,7 @@ import { createNavigation } from '../navigation/destinations';
 import { terrainSurface } from './terrain';
 import { terrainArt } from './terrainArt';
 import { T, hash2, tileKind, tileToWorld } from './tiles';
+import { paintValleyGround } from './valley-ground-art';
 
 type TileRect = Readonly<{ left: number; top: number; right: number; bottom: number }>;
 const size = VALLEY.size;
@@ -121,6 +122,7 @@ export function createValleyWorld(
   const surface = terrainSurface({
     ...terrainArt(tileset), tileset, ground, getG, paving,
     decor: undefined, walls: [], buildings: [], stalls: [], entries: [], fronts: [], districts: [],
+    paintGroundArt: paintValleyGround,
   }, size, VALLEY.id + (bridgeRestored ? ':restored' : ':draft'));
   return Object.freeze({ query, surface: Object.freeze(surface), moveWithCollision });
 }
