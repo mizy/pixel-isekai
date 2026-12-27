@@ -8,7 +8,7 @@ import { valleyGateIntent } from '../../ui';
 
 export const valleyTravelPort = sessionPort(
   ['areas','quest','quests','flags','input','pressed','enterValley','assets','pages','player','world','activeSlot','collectSave','persistSnapshot',
-    'motion','camToPlayer','resetScene','flight','conversation','entities','audio','addToast'],
+    'motion','camToPlayer','populateValleyEncounter','resetScene','flight','conversation','entities','audio','addToast'],
   ['mode','fadeIn','hintBarT','pickups','toasts','thought','bannerT','cutsceneFlash'],
 );
 
@@ -36,6 +36,7 @@ export function createValleyTravel(session: ReturnType<typeof valleyTravelPort>)
     session.motion.respawn(local);
     session.camToPlayer(true);
     session.mode = 'play';
+    session.populateValleyEncounter();
     session.bannerT = 0;
     session.hintBarT = 10;
     session.fadeIn = 1;

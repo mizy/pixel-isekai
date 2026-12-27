@@ -20,4 +20,4 @@ export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
 
-export { VALLEY, VALLEY_BRIDGE_MARK, isValleyChoice, type ValleyChoice } from './maps/valley';
+export { VALLEY, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, type ValleyChoice } from './maps/valley';

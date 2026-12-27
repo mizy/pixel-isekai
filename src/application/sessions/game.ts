@@ -42,6 +42,7 @@ import { createTitleMenu, titleMenuPort } from './titleMenu';
 import { createTownDialogue, townDialoguePort } from './townDialogue';
 import { createValleyTravel, valleyTravelPort } from './valleyTravel';
 import { createValleyStory, valleyStoryPort } from './valleyStory';
+import { createValleyEncounter, valleyEncounterPort } from './valleyEncounter';
 export type Game = PlayState;
 export function Game(
   assets: Assets,
@@ -75,6 +76,7 @@ export function Game(
     ...createSceneQueries(sceneQueriesPort(session)),
     ...createValleyTravel(valleyTravelPort(session)),
     ...createValleyStory(valleyStoryPort(session)),
+    ...createValleyEncounter(valleyEncounterPort(session)),
     ...createPlayerCreation(playerCreationPort(session)),
     ...createNewAdventure(newAdventurePort(session)),
     ...createTitleMenu(titleMenuPort(session)),

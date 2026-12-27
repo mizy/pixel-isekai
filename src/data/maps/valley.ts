@@ -2,6 +2,8 @@ import { PAGE_TILES } from './places';
 
 const tile = (tx: number, tz: number) => Object.freeze({ tx, tz });
 export const VALLEY_BRIDGE_MARK = 'valley_bridge';
+export const VALLEY_GUARD_MARK = 'valley_guard_defeated';
+export const VALLEY_GUARD = Object.freeze({hp:42,damageBeforeElite:5,speed:22,aggroBeforeElite:52,leash:100,coin:5,ink:2});
 export type ValleyChoice = 'lamp' | 'memory';
 export const isValleyChoice = (value:unknown): value is ValleyChoice => value==='lamp'||value==='memory';
 const strip = (left: number, top: number, right: number, bottom: number) =>
@@ -16,6 +18,7 @@ export const VALLEY = Object.freeze({
   exit: tile(12, 63),
   destination: tile(78, 33),
   clue: tile(19, 63),
+  guard: tile(37, 49),
   lamp: tile(76, 31),
   memory: tile(80, 31),
   bridgeWest: tile(42, 49),

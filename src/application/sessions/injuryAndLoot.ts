@@ -9,7 +9,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['pages','flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['pages','valley','settleValleyGuard','flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'pickups', 'addToast', 'addFloater',
@@ -21,6 +21,8 @@ export function createInjuryAndLoot(
   session: Pick<
     PlayState,
     | 'pages'
+    | 'valley'
+    | 'settleValleyGuard'
     | 'flight'
     | 'audio'
     | 'entities'
@@ -83,7 +85,7 @@ export function createInjuryAndLoot(
     const collision = displacement ? session.activeCollision() : null;
     if (!receipt.finishHit(displacement, impact.stunT, collision)) return null;
     if(source==='sword'&&!receipt.lethal)session.pages?.relics.queue(m,dmg);
-    const note=receipt.lethal?session.pages?.observe(m.kind):undefined;
+    const note=receipt.lethal&&!session.valley?session.pages?.observe(m.kind):undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     else if (session.inDungeon && m.role === 'boss' && !m.bossActive) session.engageBoss(m);
     if (impact.defeat === 'monster') session.killMonster(m);
@@ -93,6 +95,7 @@ export function createInjuryAndLoot(
   }
 
   function killMonster(m: Readonly<Monster>): void {
+    if(session.valley){session.settleValleyGuard(m);return;}
     const permanent =
       session.inDungeon ||
       Boolean(m.strongholdId && session.strongholds[m.strongholdId as StrongholdId]?.captured);

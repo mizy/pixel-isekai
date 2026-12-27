@@ -250,12 +250,97 @@ test('north bridge persists a local page mark before replacing actual terrain; f
 });
 test('bridge mark cannot be manufactured through legacy or non-epilogue save migration',t=>{
   const {g}=setup(t);
-  const base=g.collectSave(0), valid={...base,quest:{...base.quest,portalUsed:true},pages:['valley_bridge','learn_bridge']};
+  const base=g.collectSave(0), valid={...base,quest:{...base.quest,portalUsed:true},pages:['valley_bridge','valley_guard_defeated','learn_bridge']};
   assert.ok(normalizeSave(valid).pages.includes('valley_bridge'));
+  assert.ok(normalizeSave(valid).pages.includes('valley_guard_defeated'));
   for(const bad of [
     {...valid,version:7},
     {...valid,quest:{...valid.quest,portalUsed:false}},
     {...valid,quest:{...valid.quest,stage:ST.CLEAR}},
     {...valid,flags:{...valid.flags,epilogue:false}},
   ])assert.deepEqual(normalizeSave(bad).pages,['learn_bridge']);
+});
+
+test('valley guard telegraphs once, can be escaped to the safe southern route, and is not re-enrolled by a bridge revision',t=>{
+  const {g}=setup(t);
+  const old=normalizeSave({...g.collectSave(0),version:7,pages:[],items:{...g.items,ink:0}});
+  g.applySave(old);g.mode='play';
+  const homeCount=g.entities.monsterCount();
+  assert.ok(g.enterValley());assert.equal(g.valley.monsters.length,1);
+  const m=g.valley.monsters[0];
+  assert.equal(g.entities.monsterCount(),homeCount+1);
+  assert.equal(m.hp,42);assert.equal(m.dmg,7);assert.equal(m.elite,true);
+  assert.ok(g.activeMonsters().includes(m));
+  g.motion.relocate({x:m.x+7,y:m.y});
+  g.motion.advanceProtection(10);
+  g.updateValleyGuard(1);
+  assert.ok(m.eliteWindup>0);
+  const hp=g.player.hp;
+  // Leave the patrol using a legal far-south point. A pending windup cannot
+  // resolve against a player outside the leash and the guard has no global aggro.
+  g.motion.relocate(g.valley.data.query.ridgeWest);
+  g.updateValleyGuard(1);
+  assert.equal(g.player.hp,hp);assert.equal(m.eliteWindup,0);
+  for(let i=0;i<240;i++)g.updateValleyGuard(1/60);
+  assert.ok(Math.hypot(m.x-m.homeX,m.y-m.homeY)<130);
+  assert.ok(g.valley.data.query.reachable(g.player.x,g.player.y,g.valley.data.query.destination.x,g.valley.data.query.destination.y));
+  g.motion.relocate(g.valley.data.query.bridgeWest);assert.ok(g.repairValleyBridge());
+  assert.equal(g.valley.monsters[0],m);assert.equal(g.entities.monsterCount(),homeCount+1);
+  g.motion.relocate(g.valley.data.query.destination);assert.ok(g.interactValleyStory());
+  assert.ok(g.commitValleyChoice('memory'));g.closeDialogue(false);
+  assert.equal(g.quest.valleyChoice,'memory');assert.equal(m.dead,false);
+  g.motion.relocate(g.valley.data.query.exit);assert.ok(g.exitValley());
+  assert.equal(g.entities.monsterTracked(m),false);
+  assert.equal(g.entities.monsterCount(),homeCount);
+  assert.ok(g.enterValley());assert.equal(g.valley.monsters.length,1);
+  assert.notEqual(g.valley.monsters[0],m);
+  assert.equal(g.quest.valleyChoice,'memory');
+});
+
+test('valley guard defeat is permanent and pays only one explicit local reward; no home combat statistics',t=>{
+  const {g,writes,runtime}=setup(t);
+  g.pages.restore([]);
+  const before=g.collectSave(0),coin=g.items.coin,ink=g.items.ink;
+  assert.ok(g.enterValley());
+  const guard=g.valley.monsters[0],xp=g.player.exp,homeStats={...g.quest};
+  // Real existing attack settlement, not writing monster hp.
+  runtime.advance(1/60,()=>g.damageMonster(guard,100,'sword'));
+  assert.ok(guard.dead);
+  assert.ok(g.pages.has('valley_guard_defeated'));
+  assert.deepEqual([g.items.coin,g.items.ink],[coin+5,ink+2]);
+  assert.equal(g.player.exp,xp);
+  assert.deepEqual(g.quest,homeStats);
+  assert.equal(g.flags.firstKill,before.flags.firstKill);
+  const saved=writes.at(-1);
+  assert.ok(saved.pages.includes('valley_guard_defeated'));
+  assert.deepEqual(saved.items,g.items);
+  g.settleValleyGuard(guard);assert.deepEqual([g.items.coin,g.items.ink],[coin+5,ink+2]);
+  g.applySave(normalizeSave(saved));
+  assert.equal(g.valley.monsters.length,0);
+  g.motion.relocate(g.valley.data.query.exit);assert.ok(g.exitValley());
+  assert.ok(g.enterValley());assert.equal(g.valley.monsters.length,0);
+  assert.deepEqual([g.items.coin,g.items.ink],[coin+5,ink+2]);
+  g.applySave(normalizeSave(before));
+  assert.equal(g.pages.has('valley_guard_defeated'),false);assert.ok(g.enterValley());
+  assert.equal(g.valley.monsters.length,1);
+});
+
+test('valley death releases its guard and preserves previously saved bridge and choice',t=>{
+  const {g,writes}=setup(t);g.pages.restore([]);
+  assert.ok(g.enterValley());
+  const m=g.valley.monsters[0];
+  g.motion.relocate(g.valley.data.query.bridgeWest);assert.ok(g.repairValleyBridge());
+  g.motion.relocate(g.valley.data.query.destination);assert.ok(g.interactValleyStory());assert.ok(g.commitValleyChoice('memory'));
+  g.closeDialogue(false);g.motion.advanceProtection(10);
+  g.vitals.debugHealth(1,0);
+  g.damagePlayer(100,m);
+  assert.equal(g.mode,'dead');
+  g.updateDead(2.2);
+  assert.equal(g.mode,'play');assert.equal(g.areas.id(),'world');assert.equal(g.entities.monsterTracked(m),false);
+  assert.deepEqual([g.player.x,g.player.y],[80,100]);
+  assert.equal(writes.at(-1).region,undefined);
+  assert.ok(writes.at(-1).pages.includes('valley_bridge'));
+  assert.equal(writes.at(-1).quest.valleyChoice,'memory');
+  assert.ok(g.enterValley());assert.equal(g.valley.monsters.length,1);
+  assert.equal(g.valley.data.query.bridgeRestored,true);
 });

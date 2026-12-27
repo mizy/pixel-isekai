@@ -5,7 +5,7 @@ import { BOOTS_SPEED_BONUS } from './rules';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['areas','valley','valleyExitPrompt','exitValley','interactValleyStory','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -307,6 +307,8 @@ export function createMovement(
     session.updateCombat(dt);
     session.handleCombatInputs();
     session.movePlayer(dt);
+    session.updateValleyGuard(dt);
+    if(session.mode!=='play')return;
     session.updateProjectiles(dt);
     const {width,height}=session.areas.bounds(), p=session.player;
     session.camera.move(Math.max(0,Math.min(width-W,p.x-W/2)),Math.max(0,Math.min(height-H,p.y-H/2)),1-Math.exp(-dt*8));

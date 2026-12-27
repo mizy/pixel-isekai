@@ -12,6 +12,7 @@ export function createRevival(
     | 'projectiles'
     | 'deathInDungeon'
     | 'areas'
+    | 'discardValley'
     | 'inDungeon'
     | 'dungeon'
     | 'motion'
@@ -37,7 +38,8 @@ export function createRevival(
     if (session.deathT <= 2.0) return;
     session.vitals.refill();
     session.flight.clear();
-    session.resetScene();
+    const diedInValley=session.areas.id()=== 'faded-valley';
+    if(!diedInValley)session.resetScene();
     session.actions.lock(null);
     session.actions.buffer(false);
     session.motion.interrupt();
@@ -55,7 +57,8 @@ export function createRevival(
       return;
     }
     // 主世界：第一次/每次死亡都在南街一格一格拼合复活
-    session.areas.reset();
+    if(diedInValley)session.discardValley();
+    else session.areas.reset();
     session.motion.respawn(session.world.playerSpawn);
     session.camToPlayer(true);
     session.mode = 'play';

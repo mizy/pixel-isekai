@@ -42,7 +42,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
     switch(target()){
       case 'clue':
         session.openDialogue([{speaker:'雨洗残稿',portrait:12,text:'这场雨冲去了河谷的颜色。东岸有人在等一盏灯。'},
-          {speaker:'雨洗残稿',portrait:12,text:'北桥可以沿残线免费补绘，也可走南石道绕行。金色地图点标着摆渡人。'},
+          {speaker:'雨洗残稿',portrait:12,text:'北桥可沿残线免费补绘，但有警戒魔物。南石道安全绕行；金点是摆渡人。'},
           {speaker:'雨洗残稿',portrait:12,text:'桥的残线不耗旧墨。真正的颜色还留在纸里，把最后一笔留给对岸的人。'}]);return true;
       case 'ferry':
         if(session.quest.valleyChoice)ferryAfter(session.quest.valleyChoice);

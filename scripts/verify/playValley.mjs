@@ -72,6 +72,30 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
     {mode:choice.mode,outcome:result.quest.valleyChoice,ink:result.items.ink});
   await advanceDialogue(10,130);
   await shot('valley-lamp-restored');
+  // Exact-build settlement regression isolates the combat command at the
+  // optional guard. Separate real-keyboard play supplies combat/retreat proof.
+  const encounter=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;
+    const m=g.activeMonsters()[0];
+    return {count:g.activeMonsters().length,elite:!!m?.elite,hp:m?.hp,items:{...g.items},quest:{...g.quest}};
+  });
+  check('optional north guard is enrolled in the valley rather than the main world',
+    encounter.count===1 && encounter.elite && encounter.hp===42,encounter);
+  await warps(37,49);
+  const killed=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game,m=g.activeMonsters()[0];
+    const damage=g.damageMonster(m,100,'sword');
+    return {damage,dead:m.dead};
+  });
+  await sleep(250);
+  const guardsave=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;return g.slots.readSlot(g.activeSlot);
+  });
+  check('optional guard pays and persists one local reward without first-page quest changes',
+    killed.dead&&guardsave.pages.includes('valley_guard_defeated')&&
+    guardsave.items.ink===encounter.items.ink+2&&guardsave.items.coin===encounter.items.coin+5&&
+    JSON.stringify(guardsave.quest)===JSON.stringify(encounter.quest),
+    {killed,ink:guardsave.items.ink,coin:guardsave.items.coin,quest:guardsave.quest});
   await warps(15,63);
   await page.keyboard.down('Shift');await page.keyboard.down('a');
   await sleep(850);
@@ -82,7 +106,7 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
     return {area:g.activeSceneId(),saved:g.slots.readSlot(g.activeSlot),point:{x:g.player.x,y:g.player.y}};
   });
   check('walking to return gate restores first-page coordinates and clears persisted region',
-    returned.area==='world' && !returned.saved.region && returned.saved.quest.valleyChoice==='lamp' && returned.saved.pages.includes('valley_bridge') &&
+    returned.area==='world' && !returned.saved.region && returned.saved.quest.valleyChoice==='lamp' && returned.saved.pages.includes('valley_bridge') && returned.saved.pages.includes('valley_guard_defeated') &&
     returned.point.x===valley.saved.player.x && returned.point.y===valley.saved.player.y,
     {area:returned.area,point:returned.point,region:returned.saved.region});
   await shot('valley-return');

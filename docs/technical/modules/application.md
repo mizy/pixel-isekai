@@ -81,3 +81,5 @@ sessions 接收面板意图并调用成长和装备命令。确认才持久化�
 P3-A：`valleyStory` 通过区域局部交互点接受残稿、摆渡人和已选分支交互。弹窗只产生意图；选择和灯下休息在稳定 tick 时由 saveSlots 持久化完整候选快照，成功后提交 quest/vitals owner。失败保留确认框或原生命/魔力，不写其他领域。完成结果和选项从只读 quest 快照生成，无第二个故事会话和完成状态。
 
 P3-B 同区域地形 revision：valleyStory.repairValleyBridge 在稳定 tick 先准备真实修复 surface，验证玩家落点与整段横跨，再通过 saveSlots 写入包含永久 mark 的未来完整快照。Pages.restoreValleyBridge 和 ActiveArea.restoreValleyBridge(expectedVisit,data) 同步提交；expected identity、地图 ID/尺寸、旧 draft/新 restored 守卫，保持 returnPos、monsters、场景 generation 和短期历史。无额外布尔状态、没有新的跨区生命周期。
+
+P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 visit 守卫，spawn 只能在安全北岸候选、容量不足不堆实体；现有 monsterTurn/worldTurn 与本地碰撞，北岸 home 半径100的感知限制保证南路撤退无持续追击；低压已有eliteWindup。injuryAndLoot 的 valley 分支交给 encounter 结算永久 defeat 和 Pages 一次性事实、固定库存奖励，禁跨第一页任务/收益/XP变更。进入/退出/读取/死亡释放域一致；saveNow 在稳定 tick 将 mark 与实际奖励写成完整快照。

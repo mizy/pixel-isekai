@@ -153,6 +153,9 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   commitValleyChoice(choice: import('../../data').ValleyChoice): boolean;
   restAtValleyLamp(): boolean;
   repairValleyBridge(): boolean;
+  populateValleyEncounter(): boolean;
+  updateValleyGuard(dt:number): void;
+  settleValleyGuard(monster:Readonly<Monster>): boolean;
   prepareValley(returnPos: Readonly<{x:number;y:number}>, bridgeRestored?:boolean): import('./activeArea').ValleyVisit;
   restoreValley(visit: import('./activeArea').ValleyVisit, region: import('../../saves').RegionSave): boolean;
   discardValley(): boolean;

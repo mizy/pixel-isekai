@@ -43,3 +43,5 @@ v7 可选 skills.power 和 skills.guard 限 0 到 3，equipment.sheathed 只在�
 v8 增量 `quest.valleyChoice` 仅接受有效 lamp/memory、stage10、epilogue、portalUsed；旧 v1–v7、未知选择或未有合法前提一律不继承该字段。它是一次性完成终态，未选不生成假默认。选择确认前写未来完整快照，写成功后同步提交 owner；取消/写拒绝不改变终态；重载只恢复已持久化结果。槽位摘要明确区分「失色河谷」「二章已落笔」与普通后日谈。灯下休息先保存未来 hp/mp 再回满，不修改资源。
 
 v8 本页永久 mark valley_bridge 只有在 stage10/epilogue/portalUsed 的合法 v8 中接受。旧版本/非法阶段去掉保留 mark，其他第一页画册标记保持。桥上正常读档使用修复 terrain 保留位置；若合法 region 的 mark 缺失导致局部落点变为阻塞，restoreValley 使用安全入口恢复，v7 仍回第一页。米拉等原页 learn_bridge 不被第二页修复命令改变。
+
+v8 增量 valley_guard_defeated 永久 mark 与固定资源奖励一并写入既有稳定快照。普通读档不序列化活怪物，只根据该 mark 恢复“未击败重建一只/已击败不再生成”；旧版本或非法前提不认该 mark。死亡、返回、场景解除必须释放本页敌人，不修改第一章夜潮/任务事实。
