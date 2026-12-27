@@ -283,3 +283,49 @@ test('production player views reject direct writes to owned state', () => {
   assert.equal(live.motion.face('up'),true);
   assert.equal(live.player.dir,'up');
 });
+
+test('镇外读档只修复受阻陆地，选择离原像素最近且与主路连通的安全格', t => {
+  const g = game(t);
+  const save = g.collectSave(0);
+  const x = 202 * 16 + 8, y = 70 * 16 + 8;
+  const restore = () => { g.applySave(save); return pos(g.player); };
+  Object.assign(save.player, { x: x + 6.25, y: y + 1.5 });
+  assert.deepEqual(restore(), [x + 6.25, y + 1.5]);
+  g.world.circleBlocked = (a,b) => Math.abs(a-x)<24 && Math.abs(b-y)<24;
+  g.world.navigation = { dispose: noop, reachable: (sx,sy) => sx===spawn.x && sy===spawn.y };
+  assert.deepEqual(restore(), [x+32,y]);
+  assert.deepEqual(pos(save.player), [x+6.25,y+1.5]);
+  g.world.navigation.reachable = (_sx,_sy,a) => a < x+32;
+  assert.deepEqual(restore(), [x,y+32]);
+  g.world.tileKindAt = (a,b) => b>71 ? 'water' : b<69 ? 'void' : 'grass';
+  assert.deepEqual(restore(), [x-32,y]);
+  g.world.navigation.reachable = () => false;
+  assert.deepEqual(restore(), pos(spawn));
+  g.dispose();
+});
+
+test('不跨水面找落点，不搜索八格以外，不改变月光渡湖及白天回退', t => {
+  const g = game(t), save = g.collectSave(0);
+  const x = 201 * 16 + 8, y = 74 * 16 + 8;
+  Object.assign(save.player,{x,y});
+  g.world.navigation = { dispose: noop, reachable: () => true };
+  g.world.circleBlocked = a => a < x + 8*16;
+  g.applySave(save);
+  assert.deepEqual(pos(g.player),[x+128,y]);
+  g.world.tileKindAt = a => a===202 ? 'water' : 'grass';
+  g.applySave(save);
+  assert.deepEqual(pos(g.player),pos(spawn));
+  g.world.tileKindAt = () => 'grass';
+  g.world.circleBlocked = a => a < x + 9*16;
+  g.applySave(save);
+  assert.deepEqual(pos(g.player),pos(spawn));
+  Object.assign(save.player,{x:3080,y:1000});
+  g.world.circleBlocked = a => a===3080;
+  save.day=1; save.hours=20;
+  g.applySave(save);
+  assert.deepEqual(pos(g.player),[3080,1000]);
+  save.day=2; save.hours=5;
+  g.applySave(save);
+  assert.deepEqual(pos(g.player),pos(spawn));
+  g.dispose();
+});

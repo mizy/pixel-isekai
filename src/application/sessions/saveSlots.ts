@@ -1,3 +1,4 @@
+import { nearbySaveLanding } from './saveLanding';
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
 import {
@@ -128,6 +129,9 @@ export function createSaveSlots(
     } else if (px >= 128 * TILE && px < 192 * TILE && py >= 128 * TILE && py < 191 * TILE) {
       const safe = session.openSpawnPos(Math.floor(px / TILE), Math.floor(py / TILE));
       session.motion.relocate(safe);
+    } else if (!data.region && !onLake(px, py)) {
+      const nearby = nearbySaveLanding(session.world, px, py);
+      if (nearby) session.motion.relocate(nearby);
     }
     session.worldClock.set(data.day,data.hours);
     session.playTime = data.playTime;
