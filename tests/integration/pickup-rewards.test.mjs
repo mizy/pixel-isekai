@@ -129,3 +129,62 @@ test('invalid rewards leave the snapshot, quest and feedback untouched', () => {
   assert.deepEqual([s.sounds, s.toasts, s.floaters], [[], [], []]);
   assert.equal(s.grantReward({ coin: 2, herb: -1, ink: 3 }), '金币 +2 · 墨 +3');
 });
+
+const { createEquipment } = await load('equipment');
+const { createInjuryAndLoot } = (
+  await runnerImport(resolve('src/application/sessions/injuryAndLoot.ts'), {configFile:false})
+).module;
+
+function fieldLoot(fieldBoss, count, gel=0, inDungeon=false, unlocked=true) {
+  const s=run(),gear=createEquipment(),saves=[];
+  gear.grantWeapon();
+  for(let i=0;i<count;i++)gear.collectSpear(()=>0,'elite');
+  if(count)gear.cycleWeapon(0);
+  if(!unlocked)gear.restore({...gear.read(),ownedWeapons:['traveler_spear']});
+  const before=gear.read();
+  s.inventory.grant({gel});
+  let rolls=0,defeated=false;
+  Object.assign(s,{
+    gear,inDungeon,story:{recordKill:()=>false},gainExp(){},burst(){},
+    rng:{loot:()=>{rolls++;return 0.99},dropPhase:()=>0.5,effects:()=>0.5},
+    entities:{defeatMonster(){if(defeated)return false;defeated=true;return true}},
+    saveNow(){saves.push([s.inventory.read().gel,gear.read()])},
+  });
+  const {killMonster}=Object.assign(s,createInjuryAndLoot(s));
+  const m={fieldBoss,kind:fieldBoss==='slime_king'?'slime':'goblin',elite:true,x:0,y:0,exp:5};
+  killMonster(m);
+  killMonster(m);
+  return {s,before,saves,rolls};
+}
+
+for(const [id,material] of [['slime_king','gel'],['stone_guardian','ear']]){
+  test(id+' 满栏仅回收新掉落，原材料仍需拾取，拒绝重复结算',()=>{
+    const {s,before,saves,rolls}=fieldLoot(id,6);
+    assert.equal(rolls,3);
+    assert.equal(s.gear.read(),before);
+    assert.deepEqual(saves,[[1,before]]);
+    assert.equal(s.inventory.read().gel,1);
+    assert.deepEqual(s.pickups.map(p=>[p.kind,p.amount]),[[material,2]]);
+    assert.match(s.toasts.join(''),/新掉落分解.*凝胶 \+1/);
+    s.updatePickups(0.01);s.updatePickups(0.01);
+    assert.equal(s.inventory.read()[material],material==='gel'?3:2);
+  });
+  test(id+' 剩一格只入枪，凝胶达上限不溢出',()=>{
+    const {s,rolls,saves}=fieldLoot(id,5);
+    assert.equal(rolls,4);
+    assert.equal(s.gear.read().equipment.finds.instances.length,6);
+    assert.equal(s.inventory.read().gel,0);
+    assert.equal(saves.length,1);
+    const cap=fieldLoot(id,6,ITEM_LIMITS.gel);
+    assert.equal(cap.s.inventory.read().gel,ITEM_LIMITS.gel);
+    assert.match(cap.s.toasts.join(''),/已满.*未收下/);
+    const last=fieldLoot(id,6,ITEM_LIMITS.gel-1);
+    assert.equal(last.s.inventory.read().gel,ITEM_LIMITS.gel);
+  });
+}
+test('普通精英、地牢击杀和未解锁旧档不触发定向长枪满栏补偿',()=>{
+  for(const {s,saves} of [fieldLoot(undefined,6),fieldLoot('slime_king',6,0,true),fieldLoot('stone_guardian',6,0,false,false)]){
+    assert.equal(s.inventory.read().gel,0);
+    assert.deepEqual(saves,[]);
+  }
+});

@@ -2,7 +2,7 @@ import { sessionPort } from './ports';
 import { present, type DamageListener } from './battleFeedback';
 import { shellDamage, monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
@@ -218,12 +218,18 @@ export function createInjuryAndLoot(
       : m.fieldBoss === 'stone_guardian' ? 'edge'
       : m.wolfKing ? 'wolfKing' : 'elite';
     const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot, pool) : undefined;
-    if (!find && m.elite && !inDungeon && session.gear.spearFull())
-      defer(() => session.addToast('长枪栏已满 · 未收取新长枪', COLOR.gold));
+    const full = !find && m.elite && !inDungeon && session.gear.spearFull();
+    // Only these pools guarantee a duplicate-eligible ordinary spear. Never remove an owned item.
+    const salvage = full && (pool === 'wind' || pool === 'edge') &&
+      session.gear.read().ownedWeapons.includes('apprentice_sword');
+    if (salvage) {
+      const gained = session.grantReward(SPEAR_SALVAGE);
+      defer(() => session.addToast('枪栏已满 · 新掉落分解 · ' + gained, COLOR.gold));
+    } else if (full) defer(() => session.addToast('长枪栏已满 · 未收取新长枪', COLOR.gold));
     if (find) defer(() => session.addToast((m.wolfKing ? '狼王拾取 · ' : m.fieldBoss ? m.name + ' · ' : '精英掉落 · ') + find.name + ' · 行囊查看', COLOR.gold));
     if (m.kind === 'forest_wolf' && m.elite && !m.wolfKing)
       defer(() => session.addToast('北偏东有银鬃狼王 · 连闪两次', COLOR.cyan));
-    if (recovered || find) session.saveNow();
+    if (recovered || find || salvage) session.saveNow();
     effects.forEach(present);
   }
 
