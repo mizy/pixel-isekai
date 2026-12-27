@@ -1,3 +1,4 @@
+import { wildKind } from '../../data';
 import type { Monster } from '../../data';
 import { facing } from '../appearance/facing';
 import { monsterStride, type MonsterStep } from '../behavior/actions/travel';
@@ -50,7 +51,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   // Outside perception range, an idle actor still consumes the same fixed
   // ticks. Leave the decision tick and any movement to the regular planner.
   function advanceIdle(dt: number) {
-    if (m.fieldBoss || !live() || !duration(dt) || !(m.idleT > dt) ||
+    if (wildKind(m.kind) || m.fieldBoss || !live() || !duration(dt) || !(m.idleT > dt) ||
         Math.hypot(m.targetX - m.x, m.targetY - m.y) > 3) return false;
     write('idleT', m.idleT - dt);
     if (m.attackCd !== 0) write('attackCd', Math.max(0, m.attackCd - dt));
@@ -130,7 +131,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
 
   function finishHit(displacement: Offset | null, stunT: number | null, collision: Collision | null, expectedHp?: number) {
     if (!live() || (stunT !== null && !duration(stunT))) return false;
-    if (displacement && !(m.fieldBoss && (m.castT > 0 || m.attackT > 0))) {
+    if (displacement && !((wildKind(m.kind) || m.fieldBoss) && (m.castT > 0 || m.attackT > 0))) {
       if (!collision) return false;
       const point = resolve(collision, displacement.dx, displacement.dy, 4.5);
       // Invalid terrain cancels knockback alone. A changed enrollment or HP rejects the hit.
@@ -149,7 +150,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   }
 
   function interruptStrike() {
-    if (m.kind !== 'forest_wolf' && !m.fieldBoss) return;
+    if (m.kind !== 'forest_wolf' && !m.fieldBoss && !wildKind(m.kind)) return;
     if (m.secondPounce) m.secondPounce = false;
     write('castT',0);
     write('attackT',0);

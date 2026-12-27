@@ -8,6 +8,7 @@ export * from './maps/places';
 export { createCatalog, type Definition } from './schemas/catalog';
 export * from './skills/catalog';
 export { itemLimits, type ItemId } from './items/limits';
+export { WILD, wildKind, wildZone, wildContact, type WildKind } from './monsters/wild';
 export { FIELD_BOSSES, fieldStrike, monsterBase, ELITE_STRIKE, WOLF_POUNCE } from './monsters/base';
 export { recipeDefinitions, RECIPE_COSTS, FERRY_REWARDS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
 export { SHOP } from './shops/trade';

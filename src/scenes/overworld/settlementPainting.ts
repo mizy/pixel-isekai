@@ -1,3 +1,4 @@
+import { wildKind } from '../../data';
 import { drawSpriteFrame, monsterSheetKey } from '../../assets';
 import { PLACES, STABILITY_MAX, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { ST } from '../../data';
@@ -134,7 +135,7 @@ export function createSettlementPainting(
   function renderRespawnFx(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     for (const m of session.monsters) {
       if (!m.dead || m.respawnT === Infinity || m.respawnT > 1.15 || m.respawnT <= 0) continue;
-      if (m.kind !== 'slime' && m.kind !== 'goblin' && m.kind !== 'forest_wolf') continue;
+      if (m.kind !== 'slime' && m.kind !== 'goblin' && m.kind !== 'forest_wolf' && !wildKind(m.kind)) continue;
       const sx = Math.round(m.homeX - camX);
       const sy = Math.round(m.homeY - camY);
       if (sx < -30 || sy < -50 || sx > session.viewW + 30 || sy > session.viewH + 50) continue;

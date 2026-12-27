@@ -1,3 +1,5 @@
+import { wildKind } from '../../data';
+import { wildWarning } from './wildWarning';
 import { drawDiscoveryName, fieldWarning } from './fieldWarning';
 import { wolfWarning } from './wolfWarning';
 import { townWeather } from '../../data';
@@ -203,6 +205,10 @@ export function createActorPainting(
     // Draw on both Canvas and GPU overlay after depth ordering: dense
     // foliage cannot hide the danger radius or the explicit action prompt.
     for (const m of monsters) {
+      if (wildKind(m.kind)) {
+        wildWarning(ctx,m.kind,m,camX,camY);
+        continue;
+      }
       if (m.fieldBoss) {
         fieldWarning(ctx,m,camX,camY);
         continue;

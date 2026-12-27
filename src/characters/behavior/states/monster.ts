@@ -1,3 +1,5 @@
+import { wildTurn } from './wild';
+import { wildKind } from '../../../data';
 import { fieldBossTurn } from './fieldBoss';
 import { wolfTurn } from './wolf';
 import { ELITE_STRIKE, type Monster } from '../../../data';
@@ -21,6 +23,10 @@ export function planTurn(m: Wanderer, player: PlayerSight | null, dt: number, rn
   candidate?: ReturnType<typeof monsterIntent>) {
   if (m.dead || !Number.isFinite(dt) || dt < 0) return null;
   const timers = { attackCd: remaining(m.attackCd, dt), idleT: m.idleT - dt };
+  if (wildKind(m.kind)) {
+    const turn = wildTurn(m.kind,m,player,dt,timers,blocked);
+    if (turn) return turn;
+  }
   if (m.fieldBoss) {
     const turn = fieldBossTurn(m.fieldBoss,m,player,dt,timers,blocked);
     if (turn) return turn;

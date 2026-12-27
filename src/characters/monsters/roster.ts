@@ -1,3 +1,4 @@
+import { wildKind } from '../../data';
 import { createMonsterActions, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
 import { createEnrollments } from './enrollment';
@@ -99,7 +100,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || (scene === 'dungeon' && monster.dead))
       return false;
     // Committed strikes sample both sides of the landing threshold before committing timers.
-    if ((monster.kind !== 'forest_wolf' && !monster.fieldBoss) || scene !== 'world') {
+    if ((monster.kind !== 'forest_wolf' && !monster.fieldBoss && !wildKind(monster.kind)) || scene !== 'world') {
       pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
       if (scene === 'world') pool.write(monster, 'castT', 0);
     }
@@ -192,7 +193,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         pool.write(monster, 'y', monster.homeY);
         pool.row(monster).moving = false;
         pool.write(monster, 'flashT', 0.25);
-        if (monster.kind === 'forest_wolf' || monster.fieldBoss) {
+        if (monster.kind === 'forest_wolf' || monster.fieldBoss || wildKind(monster.kind)) {
           pool.write(monster,'attackT',0);
           pool.write(monster,'castT',0);
           pool.write(monster,'idleT',0);

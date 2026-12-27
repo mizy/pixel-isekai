@@ -138,7 +138,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
+  sprites: Record<'cave_bat' | 'bristle_boar' | 'spore_mushroom' | 'marsh_crab' | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -294,6 +294,7 @@ async function loadBundle(
     modernWindow,
     slime,
     goblin,
+    cave_bat, bristle_boar, spore_mushroom, marsh_crab,
     forest_wolf,
     wolf_king,
     slime_king,
@@ -324,6 +325,10 @@ async function loadBundle(
     loadOptional(`${base}web/window.webp`),
     loadFirst([`${base}monsters/slime.png`, `${base}sprites/slime.png`]),
     loadFirst([`${base}monsters/goblin.png`, `${base}sprites/goblin.png`]),
+    loadImage(base + 'monsters/cave_bat.png'),
+    loadImage(base + 'monsters/bristle_boar.png'),
+    loadImage(base + 'monsters/spore_mushroom.png'),
+    loadImage(base + 'monsters/marsh_crab.png'),
     loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'monsters/wolf_king.png'),
     fieldSheet('slime_king'),
@@ -346,7 +351,7 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
-  const sprites = { slime, goblin, forest_wolf,
+  const sprites = { cave_bat, bristle_boar, spore_mushroom, marsh_crab, slime, goblin, forest_wolf,
     ...(slime_king && { slime_king }), ...(stone_guardian && { stone_guardian }),
     wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;

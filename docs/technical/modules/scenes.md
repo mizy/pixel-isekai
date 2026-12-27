@@ -98,3 +98,5 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 ### 野外首领
 
 外观快照保留 fieldBoss，按身份选择图集。世界层按锁定距离绘制预警，探索名称相交时淡化，横屏通知避让，不修改命中与交互。
+
+普通怪预警从 wildZone 读取命中几何，在世界角色深度绘制后叠加。Canvas 和 WebGPU 共用图集身份及各自的蓄力时长。

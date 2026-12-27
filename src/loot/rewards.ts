@@ -24,6 +24,11 @@ export function rollMonsterDrops(subject: DropSubject, rng: () => number): Drop[
 
   if (kind === 'eraser' || kind === 'goblin_king') return drops;
 
+  if (kind === 'cave_bat' || kind === 'bristle_boar' || kind === 'spore_mushroom' || kind === 'marsh_crab') {
+    if (kind === 'spore_mushroom' || kind === 'marsh_crab') add('herb',1);
+    if (rng() < 0.35) add('coin',kind === 'bristle_boar' ? 4 : 2);
+    return drops;
+  }
   if (kind === 'forest_wolf') {
     if (elite) {
       add('herb', 2);

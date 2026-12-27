@@ -1,3 +1,4 @@
+import type { WildKind } from '../monsters/wild';
 export type Dir = 'down' | 'up' | 'left' | 'right';
 export type SpriteName =
   | 'hero'
@@ -71,7 +72,7 @@ export interface Npc extends AnimState {
   speed: number;
 }
 
-export type MonsterKind = 'forest_wolf' | 'slime' | 'goblin' | 'eraser' | 'goblin_king';
+export type MonsterKind = WildKind | 'forest_wolf' | 'slime' | 'goblin' | 'eraser' | 'goblin_king';
 export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
 export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 

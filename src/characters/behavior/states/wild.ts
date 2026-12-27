@@ -1,0 +1,49 @@
+import { WILD, wildZone, wildContact, type WildKind, type Monster } from '../../../data';
+import { clearPath, offset, type Blocked } from '../../movement/step';
+import { facing } from '../../appearance/facing';
+import { advance } from '../actions/travel';
+import type { PlayerSight } from '../perception/range';
+
+type Actor = Readonly<Pick<Monster,'x'|'y'|'speed'|'targetX'|'targetY'|'attackT'|'castT'|'aggroR'>>;
+
+export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number,
+  timers:{attackCd:number;idleT:number},blocked:Blocked) {
+  const spec=WILD[kind];
+  const rest=(attackCd:number)=>({state:{attackCd,idleT:0,castT:0,attackT:0,targetX:m.x,targetY:m.y},
+    step:null,hit:false});
+  if(m.castT>0){
+    const castT=m.castT-dt<1e-8?0:m.castT-dt;
+    return {state:{...timers,castT,attackT:castT?0:0.4},step:null,hit:false};
+  }
+  if(m.attackT>0){
+    const next=m.attackT-dt;
+    const attackT=next<1e-8?0:Math.abs(next-0.1)<1e-8?0.1:next;
+    if(m.attackT<=0.1) return attackT?{state:{...timers,attackT},step:null,hit:false}:rest(spec.rest);
+    const moving=kind==='bristle_boar'||kind==='cave_bat';
+    const fraction=moving?Math.min(1,dt/(m.attackT-0.1)):0;
+    const vx=(m.targetX-m.x)*fraction,vy=(m.targetY-m.y)*fraction;
+    if(moving&&!clearPath(m,{x:m.x+vx,y:m.y+vy},blocked,4.5))
+      return rest(kind==='bristle_boar'?1.8:spec.rest);
+    const zone=wildZone(kind,m);
+    const hit=attackT<=0.1 && !!player && wildContact(zone,player) && clearPath(zone,player,blocked,0);
+    return {state:{...timers,attackT,attackCd:attackT?0:spec.rest},hit,
+      step:moving?{vx,vy,radius:4.5 as const,animation:0}:null};
+  }
+  if(timers.attackCd>0)return rest(timers.attackCd);
+  if(!player)return null;
+  const delta=offset(m,player);
+  if(delta.distance>spec.reach){
+    if(kind==='marsh_crab' && delta.distance<m.aggroR){
+      const {dx,dy,distance}=delta;
+      const side={dx:0.8*dx-0.6*dy,dy:0.8*dy+0.6*dx,distance};
+      const step=advance(side,m.speed,dt,1.2);
+      if(!blocked(m.x+step.vx,m.y+step.vy,4.5)) return {state:timers,step,hit:false};
+    }
+    return null;
+  }
+  if(player.invulnT>=1.5||!clearPath(m,player,blocked,kind==='cave_bat'?4.5:0))return rest(0);
+  const angle=Math.atan2(delta.dy,delta.dx);
+  const targetX=kind==='bristle_boar'?m.x+spec.reach*Math.cos(angle):player.x;
+  const targetY=kind==='bristle_boar'?m.y+spec.reach*Math.sin(angle):player.y;
+  return {state:{...timers,targetX,targetY,dir:facing(delta.dx,delta.dy),castT:spec.windup},step:null,hit:false};
+}

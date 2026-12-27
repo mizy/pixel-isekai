@@ -80,3 +80,5 @@ MonsterSpawn 与 Monster 的 wolfKing 标志表示银鬃狼王变体，沿用森
 ### 野外首领
 
 可选 fieldBoss 表明野外首领身份。FIELD_BOSSES 提供基础属性和时序，fieldStrike(id, lockDistance) 返回冻结的内外半径与提示，供行为与预警共用。
+
+普通怪通过 WildKind 和 WILD 查询时序。wildZone(kind, actor) 从锁定坐标生成圆、直道或扇形，wildContact(zone, player) 判定含边界的接触。
