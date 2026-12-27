@@ -3,10 +3,31 @@ import { freezeData } from '../schemas/catalog';
  * 武器表（v1.6）：玩家已装备/持有的武器决定普攻 3 段连击的数值、速度、范围、击退与特效颜色。
  * 只描述数据，不持有状态；持有/装备状态存于 Game（并进入存档 v5 的 ownedWeapons / equipment.weapon）。
  */
-export type WeaponId = 'apprentice_sword' | 'iron_sword' | 'gale_dualblade';
+export type WeaponId = 'apprentice_sword' | 'iron_sword' | 'gale_dualblade' | 'traveler_spear';
+
+export type WeaponFamily = 'sword' | 'spear';
+export type WeaponStage = Readonly<{
+  dur: number; hitAt: number; reach: number; dmg: number; kb: number; heavy: boolean;
+  dot: number; sweep: number; lunge: number; thrustWidth?: number;
+}>;
+const swordStages: readonly WeaponStage[] = Object.freeze([
+  Object.freeze({ dur: 0.34, hitAt: 0.1, reach: 1.0, dmg: 1.0, kb: 5, heavy: false, dot: 0.05, sweep: 1.9, lunge: 4 }),
+  Object.freeze({ dur: 0.36, hitAt: 0.11, reach: 1.06, dmg: 1.15, kb: 6, heavy: false, dot: -0.15, sweep: 2.5, lunge: 6 }),
+  Object.freeze({ dur: 0.52, hitAt: 0.17, reach: 1.24, dmg: 1.7, kb: 15, heavy: true, dot: -0.5, sweep: 3.6, lunge: 10 }),
+]);
+const spearStages: readonly WeaponStage[] = Object.freeze([
+  Object.freeze({ dur: 0.42, hitAt: 0.14, reach: 1.60, dmg: 0.92, kb: 3, heavy: false, dot: 0, sweep: 0.30, lunge: 3, thrustWidth: 8 }),
+  Object.freeze({ dur: 0.45, hitAt: 0.16, reach: 1.68, dmg: 1.06, kb: 4, heavy: false, dot: 0, sweep: 0.34, lunge: 4, thrustWidth: 9 }),
+  Object.freeze({ dur: 0.64, hitAt: 0.24, reach: 1.18, dmg: 1.42, kb: 13, heavy: true, dot: -0.32, sweep: 2.7, lunge: 5 }),
+]);
+export function weaponStage(weapon: Pick<WeaponDef, 'family'> | null | undefined, index: number): WeaponStage {
+  const stages = weapon?.family === 'spear' ? spearStages : swordStages;
+  return stages[index] ?? stages[0]!;
+}
 
 export interface WeaponDef {
   readonly id: WeaponId;
+  readonly family: WeaponFamily;
   readonly name: string;
   /** 行囊/图标表索引（assets/ui/icons.png，16×16/格） */
   readonly icon: number;
@@ -37,6 +58,7 @@ export interface WeaponDef {
 export const WEAPONS: readonly WeaponDef[] = freezeData([
   {
     id: 'apprentice_sword',
+    family: 'sword',
     name: '学徒短剑',
     icon: 4,
     price: 12,
@@ -54,6 +76,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
   },
   {
     id: 'iron_sword',
+    family: 'sword',
     name: '铁剑',
     icon: 4,
     price: 30,
@@ -71,6 +94,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
   },
   {
     id: 'gale_dualblade',
+    family: 'sword',
     name: '疾风双刃',
     icon: 4,
     price: 24,
@@ -85,6 +109,24 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     color: '#dcffd4',
     accent: '#9af0a0',
     desc: '轻双刃 · 攻速快、暴击高，适合快速接连段',
+  },
+  {
+    id: 'traveler_spear',
+    family: 'spear',
+    name: '旅者长枪',
+    icon: 4,
+    price: 18,
+    atkBonus: 2,
+    speed: 1,
+    comboScale: [1, 1, 1.35],
+    reach: 1,
+    arcDot: [0, 0, -0.32],
+    knockback: 1,
+    stagger: 0,
+    crit: 0.1,
+    color: '#d7efb0',
+    accent: '#8ee5d2',
+    desc: '长枪 · 两次窄刺控距，第三段横扫；贴身侧面不如剑灵活',
   },
 ]);
 
@@ -101,6 +143,10 @@ export function isWeaponId(v: unknown): v is WeaponId {
 export type ForgeWeapon = Exclude<WeaponId, 'apprentice_sword'>;
 export type WeaponLevels = Record<ForgeWeapon, number>;
 export const MAX_REFINE = 2;
+export const FORGE_WEAPON_IDS = Object.freeze(WEAPONS.map(w => w.id).filter((id): id is ForgeWeapon => id !== DEFAULT_WEAPON_ID));
+export function defaultWeaponLevels(): WeaponLevels {
+  return Object.fromEntries(FORGE_WEAPON_IDS.map(id => [id, 0])) as WeaponLevels;
+}
 
 export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels): WeaponDef {
   const base = WEAPON_BY_ID[id];
@@ -109,7 +155,7 @@ export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels): WeaponDe
   return {
     ...base,
     name: `${base.name} +${level}`,
-    atkBonus: base.atkBonus + (id === 'iron_sword' ? 2 * level : 0),
+    atkBonus: base.atkBonus + (id === 'iron_sword' ? 2 * level : id === 'traveler_spear' ? level : 0),
     crit: base.crit + (id === 'gale_dualblade' ? 0.08 * level : 0),
   };
 }

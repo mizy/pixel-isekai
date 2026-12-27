@@ -70,6 +70,7 @@ const blades = Object.freeze({
   apprentice_sword: Object.freeze(['#4d6282', '#c6e5ed', '#f5ffff', 24] as const),
   iron_sword: Object.freeze(['#594760', '#d89956', '#fff1bc', 28] as const),
   gale_dualblade: Object.freeze(['#196971', '#46c9ab', '#e2ffbf', 20] as const),
+  traveler_spear: Object.freeze(['#41716a', '#a8ddc7', '#f0fbc5', 28] as const),
 } as const);
 
 function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
@@ -78,6 +79,18 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
     c.fillStyle = color;
     c.fillRect(x, y, w, h);
   };
+  if (id === 'traveler_spear') {
+    // Procedural pixel-game art, append after the baked body atlas.
+    box('#251d2c', -2, -22, 4, 35);
+    box('#8a5f43', -1, -21, 2, 33);
+    box('#cead76', -1, -20, 1, 30);
+    box(edge, -3, -len + 3, 7, 7);
+    box(core, -2, -len + 1, 5, 8);
+    box(light, 0, -len - 2, 1, 9);
+    box('#d7b96f', -2, -17, 4, 2);
+    box('#71514b', -2, 9, 4, 3);
+    return;
+  }
   box('#1c192e', -2, -len, 5, len + 5);
   box('#ba6d3b', 0, 0, 1, 5);
   box(edge, -2, -len, 5, len - 4);
@@ -94,7 +107,7 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
 }
 
 function buildView(c: CanvasRenderingContext2D, source: CanvasImageSource, row: number, bind: Palette) {
-  let slot = Object.keys(blades).length;
+  let slot = 3; // baked original body slots stay exactly where they were
   function part(key: keyof Palette, reflect = false): HeroPart {
     const [x, y, r, b, u, v] = bind[key];
     const w = r - x,
@@ -165,11 +178,11 @@ function buildView(c: CanvasRenderingContext2D, source: CanvasImageSource, row: 
 }
 
 function buildWeapons(c: CanvasRenderingContext2D, row: number) {
-  let slot = 0;
   return Object.freeze(
     Object.fromEntries(
-      (Object.keys(blades) as WeaponId[]).map((id) => {
-        const x = slot++ * 48;
+      (Object.keys(blades) as WeaponId[]).map((id, slot) => {
+        // First three original weapon cells; new cells start after all 15 old atlas slots.
+        const x = (slot < 3 ? slot : 15 + slot - 3) * 48;
         c.save();
         c.translate(x + 7, 32);
         weapon(c, id);
@@ -177,7 +190,7 @@ function buildWeapons(c: CanvasRenderingContext2D, row: number) {
         return [
           id,
           Object.freeze({
-            x, y: row * 48, width: 15, height: 39, pivotX: 7, pivotY: 32, u: 0, v: 0,
+            x, y: row * 48, width: 15, height: id === 'traveler_spear' ? 46 : 39, pivotX: 7, pivotY: 32, u: 0, v: 0,
             tipLength: blades[id][3] + 2,
           }),
         ];
@@ -209,7 +222,7 @@ function bindSheet(
   image?: HTMLImageElement,
 ) {
   const sheet = document.createElement('canvas');
-  sheet.width = 48 * 15;
+  sheet.width = 48 * (15 + Object.keys(blades).length - 3);
   sheet.height = 48 * 3 + 12;
   const c = sheet.getContext('2d');
   if (!c || typeof c.clip !== 'function') return;

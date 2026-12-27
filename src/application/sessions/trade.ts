@@ -8,7 +8,7 @@ import { getQuestView } from '../../quests';
 import { ST } from '../../story';
 import * as UI from '../../ui';
 import { panelInput } from './menuInput';
-import { BOOTS_SPEED_BONUS, OUTFIT_PRICE, SWORD_PRICE } from './rules';
+import { BOOTS_SPEED_BONUS, OUTFIT_PRICE, SWORD_PRICE, weaponChangeBlocked } from './rules';
 import type { PlayState } from './state';
 
 export function createTrade(
@@ -29,6 +29,10 @@ export function createTrade(
     | 'inventory'
     | 'gear'
     | 'saveNow'
+    | 'player'
+    | 'pendingSkill'
+    | 'jump'
+    | 'dash'
   >,
   commit: (changes: readonly Change[]) => boolean,
 ) {
@@ -50,6 +54,8 @@ export function createTrade(
   }
 
   function transact(action: Action, anchorId?: StrongholdId): string {
+    if ((action.kind === 'buy' || action.kind === 'forge' || action.kind === 'upgrade') && weaponChangeBlocked(session))
+      return '连段或技能结束后再换装';
     const { next, error, result } = quoteAction(economy(anchorId), action);
     if (!next) {
       session.audio.play('menu');

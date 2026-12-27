@@ -106,13 +106,6 @@ export const SKILL_KEYS: readonly SkillKey[] = Object.freeze([
   'step',
 ]);
 
-/** 3 段普攻基础参数（会被武器 speed / comboScale / reach / knockback 修正） */
-export const COMBO_BASE = [
-  { dur: 0.34, hitAt: 0.1, reach: 1.0, dmg: 1.0, kb: 5, heavy: false, dot: 0.05, sweep: 1.9, lunge: 4 },
-  { dur: 0.36, hitAt: 0.11, reach: 1.06, dmg: 1.15, kb: 6, heavy: false, dot: -0.15, sweep: 2.5, lunge: 6 },
-  { dur: 0.52, hitAt: 0.17, reach: 1.24, dmg: 1.7, kb: 15, heavy: true, dot: -0.5, sweep: 3.6, lunge: 10 },
-] as const;
-
 /** 连段窗口（秒）：上一段收招后仍可继续下一段 */
 export const COMBO_WINDOW = 0.62;
 
@@ -155,6 +148,16 @@ export interface PlayerState extends PlayerVitals, PlayerMotion, ExperienceSnaps
   readonly castCd: number;
   readonly rewriteCd: number;
   readonly skillCd: Readonly<Record<ActiveSkillId, number>>;
+}
+
+/** Equipment is selected between actions, not during an existing combo/skill commitment. */
+export function weaponChangeBlocked(session: Readonly<{
+  player: Pick<PlayerState, 'attackT' | 'recoverT' | 'comboT' | 'castT'>;
+  pendingSkill: unknown; jump: unknown; dash: unknown;
+}>): boolean {
+  const p = session.player;
+  return p.attackT > 0 || p.recoverT > 0 || p.comboT > 0 || p.castT > 0 ||
+    !!(session.pendingSkill || session.jump || session.dash);
 }
 
 export function dirFromVec(dx: number, dy: number): Dir {

@@ -63,15 +63,19 @@ test('weapon preview and plans agree on alternate and wraparound choices', () =>
   const input = {
     sword: true,
     current: 'iron_sword',
-    alternate: false,
+    option: 0,
     owned: Object.freeze(['iron_sword']),
   };
   assert.equal(planWeaponChange({ ...input, sword: false, current: '' }).kind, 'needsSword');
-  assert.equal(nextWeaponId(input.current, false), 'gale_dualblade');
+  assert.equal(nextWeaponId(input.current, 0), 'gale_dualblade');
   assert.deepEqual(planWeaponChange(input), { kind: 'buy', id: 'gale_dualblade' });
-  assert.equal(nextWeaponId(input.current, true), 'apprentice_sword');
-  assert.equal(planWeaponChange({ ...input, alternate: true }).kind, 'unchanged');
-  assert.deepEqual(planWeaponChange({ ...input, alternate: true, owned: ['apprentice_sword'] }), {
+  assert.equal(nextWeaponId(input.current, 2), 'traveler_spear');
+  assert.deepEqual(planWeaponChange({ ...input, option: 2 }), { kind: 'buy', id: 'traveler_spear' });
+  assert.equal(nextWeaponId(input.current, 3), 'gale_dualblade');
+  assert.equal(nextWeaponId('apprentice_sword', 2), 'traveler_spear');
+  assert.equal(nextWeaponId(input.current, 1), 'apprentice_sword');
+  assert.equal(planWeaponChange({ ...input, option: 1 }).kind, 'unchanged');
+  assert.deepEqual(planWeaponChange({ ...input, option: 1, owned: ['apprentice_sword'] }), {
     kind: 'equip',
     id: 'apprentice_sword',
   });
@@ -88,7 +92,7 @@ function menu() {
   const session = {
     gear,
     progression,
-    alternateWeapon: true,
+    weaponChoice: 1,
     get equipment() {
       return gear.read().equipment;
     },
@@ -160,14 +164,14 @@ test('a failed purchase preserves alternate selection, a successful trade owns i
   };
   session.cycleWeapon();
   assert.equal(session.panelMsg, '不足');
-  assert.equal(session.alternateWeapon, true);
+  assert.equal(session.weaponChoice, 1);
   assert.equal(session.equipment.weapon, 'apprentice_sword');
   session.transact = ({ id }) => {
     session.gear.grantWeapon(id);
     events.push('transaction');
   };
   session.cycleWeapon();
-  assert.equal(session.alternateWeapon, false);
+  assert.equal(session.weaponChoice, 0);
   assert.equal(session.equipment.weapon, 'gale_dualblade');
   assert.deepEqual(events, ['toast', 'transaction']);
   session.cycleWeapon();

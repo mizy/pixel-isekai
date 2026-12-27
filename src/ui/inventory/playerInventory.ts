@@ -112,11 +112,11 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const skills: InventoryView['skills'] = [
     inventorySkillRow(
       facts.skill('slash'),
-      '基础斩击',
+      weapon?.family === 'spear' ? '基础枪术' : '基础斩击',
       CONTROL_ICONS.attack,
       'J · 3 段连击',
       facts.equipment.sword && weapon
-        ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · 第 3 段重击击退`
+        ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · ${weapon.family === 'spear' ? '两段窄刺，第 3 段横扫' : '第 3 段重击击退'}`
         : '未持剑 · 先在格伦处购置学徒短剑（12 金币）',
       { kind: 'basic', equippedSlot: -1 },
     ),

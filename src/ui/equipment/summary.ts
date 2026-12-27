@@ -1,7 +1,7 @@
-import { CONTROL_ICONS, OUTFIT_BY_ID } from '../../data';
+import { CONTROL_ICONS, OUTFIT_BY_ID, type WeaponFamily } from '../../data';
 import type { InventoryView } from '../inventory/view';
 
-type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number }>;
+type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number; family?: WeaponFamily }>;
 
 export type EquipmentFacts = Readonly<{
   outfit: keyof typeof OUTFIT_BY_ID;
@@ -83,7 +83,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
     ],
     stats: [
       { label: '觉醒度', value: `Lv.${level}` },
-      { label: `剑攻 · 武器 +${weapon?.atkBonus ?? 0}`, value: weapon ? String(facts.swordDamage) : '未持剑' },
+      { label: `${weapon?.family === 'spear' ? '枪攻' : '剑攻'} · 武器 +${weapon?.atkBonus ?? 0}`, value: weapon ? String(facts.swordDamage) : '未持剑' },
       { label: '武器 · R', value: weapon ? '卸下' : facts.equipment.sheathed ? '装备' : '未获得' },
       { label: '防御 / 套装追伤', value: `${facts.guard ?? 0} / +${facts.setBonus ?? 0}` },
     ],

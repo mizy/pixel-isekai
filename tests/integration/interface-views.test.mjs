@@ -114,6 +114,10 @@ test('熔炉预览、确认、取消互斥，空配方不确认，触摸右下�
   assert.equal(choose(tap(382, 12, 'enter')), 'close');
   assert.equal(choose(keys('escape', '1')), 'close');
   assert.equal(ui.forgeIntent(0, 0, keys('enter')), null);
+  assert.equal(ui.forgeIntent(0, 9, keys('w')), 8);
+  assert.equal(ui.forgeIntent(8, 9, keys('s')), 0);
+  assert.equal(ui.forgeIntent(0, 9, keys('9')), 8);
+  assert.equal(ui.forgeIntent(0, 9, tap(34, 44 + 8 * 21)), 8);
 });
 
 test('熔炉按报价展示库存与缺省说明，不修改材料或代为裁决', () => {

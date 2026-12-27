@@ -84,3 +84,27 @@ test('guard and dodge pose inputs are reversible, isolated from attack and never
   assert.equal(rig(3, { strike: 0 }).live, undefined);
   assert.equal(rig(2, { weapon: undefined, moving: true }).live, undefined);
 });
+
+test('spear thrusts share live rig and contact clock while retaining straight tip and sweep distinction', t => {
+  const rig = setup(t);
+  for (const [dir, x, y] of [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]]) {
+    const thrust = phase => rig(0, { weapon: 'traveler_spear', dir, stage: 0, strike: phase }).live;
+    const second = phase => rig(0, { weapon: 'traveler_spear', dir, stage: 1, strike: phase }).live;
+    const first = thrust(0), contact2 = second(0);
+    for (const frame of [first, contact2]) {
+      const blade = frame.layers.find(b => b.name === 'near-blade');
+      assert.equal(blade.part.x, 720);
+      close(frame.tip.x - blade.x, x * blade.scaleY * blade.part.tipLength);
+      close(frame.tip.y - blade.y, y * blade.scaleY * blade.part.tipLength);
+      assert.ok(frame.tip.y <= feet.y);
+    }
+    for (const phase of [-1, -0.5, 0, 0.2, 0.6, 1]) {
+      const frame = thrust(phase);
+      assert.ok(frame.tip.y <= feet.y);
+      assert.ok(frame.layers.every(b => Number.isFinite(b.rotation) && b.scaleY > 0));
+    }
+  }
+  const jabAfter = rig(0, { weapon: 'traveler_spear', dir: 'right', stage: 0, strike: 0.2 }).live;
+  const sweepAfter = rig(0, { weapon: 'traveler_spear', dir: 'right', stage: 2, strike: 0.2 }).live;
+  assert.notEqual(jabAfter.layers.find(b => b.name === 'near-blade').rotation, sweepAfter.layers.find(b => b.name === 'near-blade').rotation);
+});

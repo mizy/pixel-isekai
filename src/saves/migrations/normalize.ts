@@ -9,7 +9,7 @@ import {
   isOutfitId,
   isWeaponId,
   MAP_TILES,
-  MAX_REFINE,
+  MAX_REFINE, FORGE_WEAPON_IDS,
   POI_BY_ID, FOREST_TRAVELER_ID, forestTravelerOutcome,
   STABILITY_MAX,
   STRONGHOLDS,
@@ -152,7 +152,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   };
   if (raw.version >= 6) {
     const ranks = rec(raw.levels);
-    for (const id of ['iron_sword', 'gale_dualblade'] as const) {
+    for (const id of FORGE_WEAPON_IDS) {
       if (ownedWeapons.includes(id)) d.levels[id] = int(ranks[id], 0, 0, MAX_REFINE);
     }
     d.side = normalizeQuest(raw.side, d.quest.stage);

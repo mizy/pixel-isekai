@@ -13,8 +13,7 @@ import {
   swingImpact,
   swingStage,
 } from '../../combat';
-import { FIREBALL_LIFETIME, SPELL_EFFECTS, type Projectile } from '../../data';
-import { COMBO_BASE } from './rules';
+import { FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Projectile } from '../../data';
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
@@ -137,7 +136,7 @@ export function createAttackResolution(
     const def = session.weaponDef();
     if (!def) return;
     const stageIdx = swingStage(p.attackStage);
-    const base = COMBO_BASE[stageIdx]!;
+    const base = weaponStage(def, stageIdx);
     const aim = session.aimVec();
     const fx = aim.x;
     const fy = aim.y;
@@ -148,7 +147,7 @@ export function createAttackResolution(
       session.swordDamage(),
       session.rng.combat(),
     );
-    const strike = { x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot };
+    const strike = { x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot, ...(base.thrustWidth ? { thrustWidth: base.thrustWidth } : {}) };
     const targets = selectSwordTargets(strike, distinctTargets(session.activeMonsters()), (m) => ({
       x: m.x,
       centerY: session.monsterCenterY(m),

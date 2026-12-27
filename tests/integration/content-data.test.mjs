@@ -92,12 +92,12 @@ function economy() {
   return {
     items: { ...defaultSave(1).items, coin: 40, gel: 4, ear: 3, herb: 2 },
     ownedWeapons: ['apprentice_sword'],
-    levels: { iron_sword: 1, gale_dualblade: 1 },
+    levels: { iron_sword: 1, gale_dualblade: 1, traveler_spear: 0 },
     reserve: 0, stage: ST.DUNGEON, side: 'forge', pondUnderAttack: false,
   };
 }
 
-test('七个制作槽位沿用原消耗，报价副本可修改，材料不足及非法索引均拒绝', () => {
+test('原七个制作槽位沿用原消耗，长枪附加两个槽位，报价副本、材料及索引受约束', () => {
   const costs = [
     { gel: 1, herb: 1 },
     { ear: 3, gel: 2, coin: 2 },
@@ -106,11 +106,14 @@ test('七个制作槽位沿用原消耗，报价副本可修改，材料不足�
     { herb: 2, gel: 2, coin: 16 },
     { gel: 2, herb: 1 },
     { gel: 1, ear: 2 },
+    { herb: 1, gel: 1, coin: 4 },
+    { ear: 1, gel: 2, coin: 8 },
   ];
   assert.equal(RECIPES.length, costs.length);
   for (const [i, cost] of costs.entries()) {
     const state = economy();
     if (i === 3 || i === 4) state.ownedWeapons.push('iron_sword', 'gale_dualblade');
+    if (i === 8) state.ownedWeapons.push('traveler_spear');
     const { quote } = planCraft(state, i);
     assert.ok(quote.next);
     assert.deepEqual(quote.cost, cost);
@@ -120,7 +123,7 @@ test('七个制作槽位沿用原消耗，报价副本可修改，材料不足�
     assert.equal(planCraft(state, i).quote.next, null);
     assert.equal(state.items.coin, 40);
   }
-  for (const index of [-1, 1.5, 7]) assert.throws(() => planCraft(economy(), index), RangeError);
+  for (const index of [-1, 1.5, 9]) assert.throws(() => planCraft(economy(), index), RangeError);
 });
 
 test('商店保持买卖差价、修补消耗和非法交易拒绝行为', () => {

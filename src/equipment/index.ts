@@ -1,6 +1,7 @@
 import {
   DEFAULT_OUTFIT_ID,
   DEFAULT_WEAPON_ID,
+  defaultWeaponLevels,
   MAX_REFINE,
   WEAPONS,
   isOutfitId,
@@ -14,9 +15,17 @@ export function resolveOutfit(id: unknown, ownsAdventurer: boolean): OutfitId {
   return isOutfitId(id) ? id : DEFAULT_OUTFIT_ID;
 }
 
-export function nextWeaponId(current: WeaponId | '', alternate: boolean): WeaponId {
-  const index = WEAPONS.findIndex((weapon) => weapon.id === current);
-  return WEAPONS[(index + (alternate ? 2 : 1)) % WEAPONS.length]!.id;
+/** Preserve the local family rotation, then expose every other weapon family. */
+export function weaponCandidates(current: WeaponId | ''): readonly WeaponId[] {
+  const index = WEAPONS.findIndex(w => w.id === current);
+  if (index < 0) return WEAPONS.map(w => w.id);
+  const family = WEAPONS[index]!.family;
+  const rest = [...WEAPONS.slice(index + 1), ...WEAPONS.slice(0, index)];
+  return [...rest.filter(w => w.family === family), ...rest.filter(w => w.family !== family)].map(w => w.id);
+}
+export function nextWeaponId(current: WeaponId | '', option: number): WeaponId {
+  const candidates = weaponCandidates(current);
+  return candidates[Number.isInteger(option) && option >= 0 ? option % candidates.length : 0] ?? DEFAULT_WEAPON_ID;
 }
 
 export type WeaponChangePlan =
@@ -28,11 +37,11 @@ export type WeaponChangePlan =
 export function planWeaponChange(input: Readonly<{
   sword: boolean;
   current: WeaponId | '';
-  alternate: boolean;
+  option: number;
   owned: readonly WeaponId[];
 }>): WeaponChangePlan {
   if (!input.sword) return { kind: 'needsSword' };
-  const next = nextWeaponId(input.current, input.alternate);
+  const next = nextWeaponId(input.current, input.option);
   if (input.owned.includes(next)) return { kind: 'equip', id: next };
   // 初始短剑只经铁匠铺解锁，轮换时不重复购买。
   if (next === 'apprentice_sword') return { kind: 'unchanged', id: next };
@@ -76,7 +85,7 @@ function startingGear(): EquipmentSnapshot {
       weapon: '', outfit: DEFAULT_OUTFIT_ID,
     },
     ownedWeapons: [],
-    levels: { iron_sword: 0, gale_dualblade: 0 },
+    levels: defaultWeaponLevels(),
   });
 }
 
@@ -98,9 +107,9 @@ export function createEquipment() {
     return true;
   }
 
-  function cycleWeapon(alternate: boolean) {
+  function cycleWeapon(option: number) {
     const { sword, weapon } = state.equipment;
-    const plan = planWeaponChange({ sword, current: weapon, alternate, owned: state.ownedWeapons });
+    const plan = planWeaponChange({ sword, current: weapon, option, owned: state.ownedWeapons });
     if (plan.kind === 'equip') equip({ weapon: plan.id, sheathed: false });
     return plan;
   }

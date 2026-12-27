@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
-import { COLOR } from '../../data';
-import { COMBO_BASE, COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
+import { COLOR, weaponStage } from '../../data';
+import { COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
 
 export const playerActionsPort = sessionPort(
   ['motion', 'actions', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
@@ -17,7 +17,7 @@ export function createPlayerActions(
     const def = session.weaponDef();
     if (!def) return;
     const stage = Math.max(0, Math.min(2, p.comboNext));
-    const base = COMBO_BASE[stage]!;
+    const base = weaponStage(def, stage);
     const duration = base.dur / def.speed;
     const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
     if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;

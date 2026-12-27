@@ -194,7 +194,7 @@ export function initialState(
     get side() { return quests.readSide(); },
     get forgeSel() { return focus.read('forge'); },
     forgeMsg: '',
-    alternateWeapon: false,
+    weaponChoice: 0,
     saveFailed: false,
     shopNpc: '',
     shopMsg: '',

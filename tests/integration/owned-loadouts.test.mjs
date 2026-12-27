@@ -48,13 +48,13 @@ test('equipment rejects stale and unowned trades and isolates old snapshots', ()
   gear.grantWeapon();
   const start = gear.read();
   assert.deepEqual(empty, createEquipment().read());
-  assert.equal(gear.cycleWeapon(false).kind, 'buy');
+  assert.equal(gear.cycleWeapon(0).kind, 'buy');
   assert.equal(gear.cycleOutfit(false), null);
   assert.equal(gear.read(), start);
   const unowned = gear.prepare({ ...start, equip: 'iron_sword' });
   assert.equal(unowned.valid(), false);
   assert.throws(unowned.apply);
-  for (const levels of [{ iron_sword: 1, gale_dualblade: 0 }, { iron_sword: 0, gale_dualblade: -1 }]) {
+  for (const levels of [{ iron_sword: 1, gale_dualblade: 0, traveler_spear: 0 }, { iron_sword: 0, gale_dualblade: -1, traveler_spear: 0 }]) {
     assert.equal(gear.prepare({ ...start, levels }).valid(), false);
   }
   assert.equal(gear.prepare({ ...start, ownedWeapons: ['apprentice_sword', 'apprentice_sword'] }).valid(), false);
@@ -79,14 +79,14 @@ test('purchase failure keeps alternate selection, success and refinement save ex
   g.cycleOutfit();
   assert.equal(g.currentOutfit(), 'civil');
   const saves = g.saveNow.mock.callCount();
-  g.alternateWeapon = true;
+  g.weaponChoice = 1;
   g.cycleWeapon();
-  assert.equal(g.alternateWeapon, true);
+  assert.equal(g.weaponChoice, 1);
   assert.equal(g.equipment.weapon, 'apprentice_sword');
   assert.equal(g.saveNow.mock.callCount(), saves);
   g.inventory.grant({ coin: 200, gel: 4, herb: 3 });
   g.cycleWeapon();
-  assert.equal(g.alternateWeapon, false);
+  assert.equal(g.weaponChoice, 0);
   assert.equal(g.equipment.weapon, 'gale_dualblade');
   assert.equal(g.saveNow.mock.callCount(), saves + 1);
   g.transact({ kind: 'upgrade', id: 'gale_dualblade' });
@@ -257,4 +257,26 @@ test('旧档默认属性与装备，卸下保留所有权，冷却按技能限�
   assert.deepEqual(gear.read().ownedWeapons,['apprentice_sword']);
   assert.equal(gear.toggleWeapon(),true);
   assert.equal(gear.read().equipment.sheathed,false);
+});
+
+test('a committed long-weapon swing cannot switch geometry, purchase or upgrade mid-combo', t => {
+  const g = game(t);
+  g.gear.grantWeapon();
+  g.gear.grantWeapon('traveler_spear');
+  g.inventory.grant({ coin: 100, gel: 3, ear: 2 });
+  const saves = g.saveNow.mock.callCount(), before = g.gear.read(), items = g.items;
+  g.motion.startSwing(0, 0.42, 0.14, 0.62);
+  g.cycleWeapon();
+  assert.equal(g.gear.read(), before);
+  assert.equal(g.panelMsg, '连段或技能结束后再换装');
+  assert.equal(g.transact({kind: 'upgrade',id: 'traveler_spear'}),'连段或技能结束后再换装');
+  assert.equal(g.items, items);
+  assert.equal(g.saveNow.mock.callCount(), saves);
+  g.motion.advanceTimers(0.43); // the existing combo window still owns the action
+  g.cycleWeapon();
+  assert.equal(g.gear.read(), before);
+  g.motion.advanceTimers(1);
+  g.cycleWeapon();
+  assert.equal(g.equipment.weapon,'apprentice_sword');
+  assert.equal(g.saveNow.mock.callCount(), saves + 1);
 });

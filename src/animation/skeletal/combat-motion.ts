@@ -1,4 +1,5 @@
 import type { FramePose, sampleAction } from '../transitions/action';
+import { WEAPON_BY_ID, weaponStage } from '../../data';
 
 type Action = ReturnType<typeof sampleAction>;
 type Key = readonly [
@@ -45,6 +46,18 @@ const cuts = Object.freeze([
   ]),
 ]);
 
+// Fictional long-reach attack: a brief retraction, straight extension at contact,
+// then return. The sweeping finisher continues to use the existing third curve.
+const thrust = Object.freeze([
+  key(-1, 0, 0, 0, 0, 2.2, 0),
+  key(-0.55, -0.5, 1, -0.5, -1.6, 1.47, 0.42),
+  key(-0.2, -0.15, 0, -1.1, -0.8, 1.52, 0.68),
+  key(0, 1.15, 0.5, -1.48, -0.08, Math.PI / 2, 0.9),
+  key(0.19, 1.05, 1, -1.35, -0.14, Math.PI / 2, 0.85),
+  key(0.58, 0.15, 0, -0.7, -0.85, 1.65, 0.32),
+  key(1, 0, 0, 0, 0, 2.2, 0),
+]);
+
 function curve(keys: readonly Key[], t: number) {
   let index = 1;
   while (index < keys.length - 1 && t > keys[index][0]) index++;
@@ -79,11 +92,12 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
   if (a.action !== 'strike') return null;
   const stage = p.stage === 2 ? 2 : p.stage === 1 ? 1 : 0;
   const t = Math.max(-1, Math.min(1, p.strike ?? 0));
-  const channel = curve(cuts[stage], t);
+  const isThrust = !!weaponStage(p.weapon ? WEAPON_BY_ID[p.weapon] : null, stage).thrustWidth;
+  const channel = curve(isThrust ? thrust : cuts[stage], t);
   const weight = Math.min(1, (1 + t) * 2.4, (1 - t) * 2.4);
   const aim = back ? 0 : side ? Math.PI / 2 : Math.PI;
   const follow = channel(5) - Math.PI / 2;
-  const direction = stage === 1 ? -1 : 1;
+  const direction = stage === 1 && !isThrust ? -1 : 1;
   return {
     load: channel(1),
     dip: channel(2),
@@ -92,7 +106,7 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
     shoulder: side ? channel(3) : back ? channel(3) * 1.6 : channel(3) * 0.25 + direction * 0.52 * channel(1),
     elbow: side ? channel(4) : back ? channel(4) * 0.67 : channel(4) * 0.48,
     blade: channel(5) + (aim - Math.PI / 2) * weight + (rest - 2.2) * (1 - weight),
-    farArm: stage === 2 ? channel(3) * 0.78 : 0.64 * channel(1) - 0.24 * weight,
+    farArm: stage === 2 || isThrust ? channel(3) * 0.78 : 0.64 * channel(1) - 0.24 * weight,
     advance: side ? channel(6) * (stage === 2 ? 6 : 3) : direction * Math.sin(follow) * weight * 3,
   };
 }

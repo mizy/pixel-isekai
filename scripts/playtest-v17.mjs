@@ -331,22 +331,30 @@ export async function checkForgeTouch(page, check, shot) {
     await page.touchscreen.tap(box.x + x * box.width / 480, box.y + y * box.height / 270);
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   };
+  // Previous touch test intentionally starts a jump slash and opens dialogue.
+  // Return to play and let existing simulation finish the committed action;
+  // an immediate debug forge would freeze the recovery and correctly reject a trade.
+  await page.evaluate(() => window.__pixelIsekai.game.debugPlay());
+  await page.waitForFunction(() => {
+    const g = window.__pixelIsekai.game, p = g.player;
+    return g.mode === 'play' && !g.pendingSkill && !g.jump && !g.dash &&
+      p.attackT <= 0 && p.comboT <= 0 && p.recoverT <= 0 && p.castT <= 0;
+  }, {}, { timeout: 5000 });
   await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
-    g.debugPlay();
     g.debugGiveWeapon('apprentice_sword');
     Object.assign(g.items, { gel: 2, herb: 2, coin: 4 });
     g.debugObject('anvil');
   });
   await page.waitForSelector('body[data-game-mode="forge"]');
-  await tap(80, 82);
+  await tap(80, 76);
   check('touch forge shortage and no controls over panel', await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     return g.forgeSel === 1 && g.forgeView().error.includes('哥布林耳') && !document.querySelector('#touch-controls').getClientRects().length;
   }));
   await shot('forge-shortage');
   await tap(310, 222);
-  await tap(80, 111);
+  await tap(80, 96);
   await tap(416, 23);
   check('touch failed confirmation and cancelled preview cost nothing', await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
@@ -354,7 +362,8 @@ export async function checkForgeTouch(page, check, shot) {
   }));
   await page.evaluate(() => window.__pixelIsekai.game.debugObject('anvil'));
   await page.waitForSelector('body[data-game-mode="forge"]');
-  await tap(80, 111);
+  await tap(80, 96);
+  check('touch nine-row forge selects the visible dual-blade recipe', await page.evaluate(() => window.__pixelIsekai.game.forgeSel === 2));
   await shot('forge-compare');
   await tap(310, 222);
   await tap(310, 222);
@@ -362,5 +371,21 @@ export async function checkForgeTouch(page, check, shot) {
     const g = window.__pixelIsekai.game;
     return g.equipment.weapon === 'gale_dualblade' && !g.items.coin && !g.items.gel && !g.items.herb &&
       g.ownedWeapons.filter(w => w === 'gale_dualblade').length === 1;
+  }));
+  // Same isolated touch test fixture, new rows appended below the old seven.
+  await page.evaluate(() => {
+    const g=window.__pixelIsekai.game;
+    Object.assign(g.items,{ gel:3, herb:1, ear:1, coin:12 });
+  });
+  await tap(80,201);
+  check('touch eighth visible recipe previews the traveler spear', await page.evaluate(() => window.__pixelIsekai.game.forgeSel === 7));
+  await tap(310,222);
+  await tap(80,222);
+  await tap(310,222);
+  check('touch ninth visible recipe upgrades the same spear once', await page.evaluate(() => {
+    const g=window.__pixelIsekai.game;
+    return g.forgeSel===8 && g.equipment.weapon==='traveler_spear' && g.levels.traveler_spear===1 &&
+      !g.items.coin && !g.items.gel && !g.items.herb && !g.items.ear &&
+      g.ownedWeapons.filter(w=>w==='traveler_spear').length===1;
   }));
 }

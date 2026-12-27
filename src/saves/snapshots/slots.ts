@@ -12,6 +12,7 @@ import {
   type ValleyChoice,
   type StrongholdId,
   type WeaponId,
+  defaultWeaponLevels,
   type WeaponLevels,
 } from '../../data';
 import { type Inventory } from '../../inventory';
@@ -206,7 +207,7 @@ export function defaultSave(slot = 0): SaveData {
       outfit: DEFAULT_OUTFIT_ID,
     },
     ownedWeapons: [],
-    levels: { iron_sword: 0, gale_dualblade: 0 },
+    levels: defaultWeaponLevels(),
     side: 'idle',
     skillSlots: [...DEFAULT_SKILL_SLOTS],
     items: { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 },

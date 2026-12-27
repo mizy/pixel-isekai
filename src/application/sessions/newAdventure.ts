@@ -21,7 +21,7 @@ export const newAdventurePort = sessionPort(
     'panelTab', 'focus', 'pauseSel', 'inventory', 'quests', 'progression', 'skillSel',
     'strongholds', 'freshStrongholds', 'nightTide', 'story', 'endingSel', 'resetScene',
     'audio', 'openSpawnPos', 'createMonster', 'createGuard', 'cam'],
-  ['arcFx', 'floaters', 'npcs', 'forgeMsg', 'alternateWeapon',
+  ['arcFx', 'floaters', 'npcs', 'forgeMsg', 'weaponChoice',
     'saveFailed', 'playTime', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
     'shopMsg', 'bannerT', 'bannerTitle', 'bannerSub', 'hintBarT', 'glitchT', 'deathT',
     'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT', 'nextTideAbs',
@@ -47,7 +47,7 @@ export function createNewAdventure(
     session.gear.reset();
     session.progression.reset();
     session.forgeMsg = '';
-    session.alternateWeapon = false;
+    session.weaponChoice = 0;
     session.saveFailed = false;
     session.resetPlayer();
     session.actions.reset();

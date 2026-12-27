@@ -5,6 +5,7 @@ import { COLOR, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
 export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
+const rowStep = (count: number) => Math.min(FORGE_UI.step, Math.floor(196 / Math.max(1, count)));
 export interface ForgeView {
   labels: readonly string[];
   sel: number;
@@ -57,17 +58,18 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   ctx.fillRect(0, 0, W, H);
   drawPanel(ctx, assets.panel, 20, 8, 440, 254);
   drawText(ctx, '格伦的熔炉', f.x, 17, 15, COLOR.gold, 'left', 800);
-  drawText(ctx, v.touch ? '点配方预览，再点确认' : '1–7 / W S 预览 · Enter 确认', 250, 20, 10, COLOR.textDim, 'center', 600);
+  drawText(ctx, v.touch ? '点配方预览，再点确认' : `1–${Math.min(9,v.labels.length)} / W S 预览 · Enter 确认`, 250, 20, 10, COLOR.textDim, 'center', 600);
   drawInnerBox(ctx, f.closeX, 12, 64, 26);
   drawText(ctx, v.touch ? '关闭' : 'Esc 离开', f.closeX + 32, 19, 11, COLOR.text, 'center', 700);
+  const step = rowStep(v.labels.length);
   v.labels.forEach((label, i) => {
-    const y = f.y + i * f.step;
-    drawInnerBox(ctx, f.x, y, f.w, 26, i === v.sel ? 0.95 : 0.45);
+    const y = f.y + i * step;
+    drawInnerBox(ctx, f.x, y, f.w, step - 2, i === v.sel ? 0.95 : 0.45);
     if (i === v.sel) {
       ctx.fillStyle = COLOR.gold;
-      ctx.fillRect(f.x, y, 3, 26);
+      ctx.fillRect(f.x, y, 3, step - 2);
     }
-    drawText(ctx, String(i + 1), f.x + 11, y + 6, 11, i >= 5 ? '#ddaaff' : COLOR.cyan);
+    drawText(ctx, String(i + 1), f.x + 11, y + 6, 11, (i === 5 || i === 6) ? '#ddaaff' : COLOR.cyan);
     drawText(ctx, label, f.x + 28, y + 6, 11, i === v.sel ? COLOR.gold : COLOR.text);
   });
   drawInnerBox(ctx, 188, 44, 258, 162, 0.6);
@@ -101,7 +103,7 @@ export function forgeIntent(
     click && click.x >= x && click.x < x + w && click.y >= y && click.y < y + h;
   if (pressed('escape') || pressed('e') || hit(f.closeX, 12, 64, 26)) return 'close';
   for (let i = 0; i < count; i++) {
-    if (pressed(String(i + 1)) || hit(f.x, f.y + i * f.step, f.w, f.step)) return i;
+    if (pressed(String(i + 1)) || hit(f.x, f.y + i * rowStep(count), f.w, rowStep(count))) return i;
   }
   if (count <= 0) return null;
   if (pressed('w') || pressed('arrowup')) return (sel + count - 1) % count;

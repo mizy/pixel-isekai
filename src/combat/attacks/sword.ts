@@ -11,6 +11,8 @@ export interface SwordAim {
   readonly range: number;
   /** Minimum facing dot product for targets outside the close radius. */
   readonly dot: number;
+  /** Narrow forward stab half-width; if absent, retain the old arc. */
+  readonly thrustWidth?: number;
 }
 
 export interface SwordCandidate {
@@ -36,6 +38,11 @@ export function inSwordArc(strike: SwordAim, target: SwordCandidate): boolean {
   const dist = Math.hypot(dx, dy);
   const dot = dist > 0 ? (dx * strike.aimX + dy * strike.aimY) / dist : 1;
   const reach = strike.range + (boss ? 14 : 0);
+  if (strike.thrustWidth !== undefined) {
+    const along = dx * strike.aimX + dy * strike.aimY;
+    const lateral = Math.abs(dx * strike.aimY - dy * strike.aimX);
+    return along > 0 && along < reach && lateral < strike.thrustWidth + (boss ? 8 : 0);
+  }
   return dist < reach && (dot > strike.dot || dist < (boss ? 26 : 18));
 }
 

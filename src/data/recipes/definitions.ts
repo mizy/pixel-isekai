@@ -21,11 +21,13 @@ export const RECIPE_COSTS = Object.freeze({
   forge: Object.freeze({
     iron_sword: Object.freeze({ ear: 3, gel: 2, coin: 2 }),
     gale_dualblade: Object.freeze({ herb: 2, gel: 2, coin: 4 }),
+    traveler_spear: Object.freeze({ herb: 1, gel: 1, coin: 4 }),
   } satisfies Record<ForgeWeapon, Materials>),
   upgrade: Object.freeze({
     material: Object.freeze({
       iron_sword: 'ear',
       gale_dualblade: 'herb',
+      traveler_spear: 'ear',
     } as const satisfies Record<ForgeWeapon, TradeResource>),
     gel: 2,
     coinPerLevel: 8,
@@ -64,6 +66,8 @@ const definitions = Object.freeze(([
     action: { kind: 'story', branch: 'stone' },
     tip: '保留小芦的名字 · 夜里的渡口无灯',
   },
+  { label: '锻造 · 旅者长枪', action: { kind: 'forge', id: 'traveler_spear' }, tip: '控距 · 两段窄刺、第三段横扫' },
+  { label: '强化 · 旅者长枪', action: { kind: 'upgrade', id: 'traveler_spear' }, tip: '每级攻击 +1 · 上限 +2 级' },
 ] satisfies RecipeDefinition[]).map(freezeRecipe));
 
 function itemRefs(cost: Materials) {

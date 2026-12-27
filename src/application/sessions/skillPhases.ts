@@ -8,8 +8,8 @@ import {
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
-import { ACTIVE_SKILL_BY_ID, DIR_VEC } from '../../data';
-import { COMBO_BASE, COMBO_CANCEL_GRACE, dirFromVec } from './rules';
+import { ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
+import { COMBO_CANCEL_GRACE, dirFromVec } from './rules';
 
 export const skillPhasesPort = sessionPort(
   ['lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
@@ -203,7 +203,7 @@ export function createSkillPhases(
     if (p.attackT > 0) {
       session.motion.advanceSwing(dt);
       const def = session.weaponDef();
-      const base = COMBO_BASE[p.attackStage] ?? COMBO_BASE[0];
+      const base = weaponStage(def, p.attackStage);
       if (!p.attackHitDone && def) {
         const [fx, fy] = DIR_VEC[p.dir];
         const lunge = swingLunge(base.lunge, def.speed, dt);

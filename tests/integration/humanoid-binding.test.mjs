@@ -57,6 +57,10 @@ for (const cell of residentCells) {
       assert.deepEqual(weapons, hero[name].weapons);
       assert.deepEqual([weapons.apprentice_sword.tipLength, weapons.iron_sword.tipLength,
         weapons.gale_dualblade.tipLength], [26, 30, 22]);
+      assert.equal(weapons.traveler_spear.x, 720);
+      assert.equal(weapons.traveler_spear.tipLength, 30);
+      assert.ok(weapons.traveler_spear.y % 48 + weapons.traveler_spear.height <= 48);
+      assert.equal(skin.sheet.width, 768);
       assert.equal(torso.v, description(cell).dress ? 68 : 67);
       assert.equal(coat.v, torso.v);
       assert.equal(coat.height > 20, description(cell).dress);

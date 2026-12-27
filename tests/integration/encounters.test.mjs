@@ -257,3 +257,24 @@ test('dungeon melee cooldown advances during busy frames and requires aggro and 
   assert.deepEqual(turn(17, 0.25).attack, { duration: 0.4, damage: 8 });
   assert.equal(turn(17, 0.25).attackCd, 1.15);
 });
+
+test('long thrust reaches the target but existing wall collision still blocks it', async () => {
+  const { WEAPON_BY_ID } = await load('data/index');
+  const front = { x: 50, y: 8, dead: false }, side = { x: 15, y: 20, dead: false };
+  const hits=[];
+  const s = {
+    player: { ...origin, level: 2, attackStage: 0, attackElapsed: 0.15 }, actions: combat.createBattleActions(),
+    activeCollision: () => ({isSolidAt: x => x > 23 && x < 30}),
+    activeMonsters: () => [front, side], monsterCenterY: m => m.y - 8,
+    aimVec: () => ({x:1,y:0}), weaponDef: () => WEAPON_BY_ID.traveler_spear,
+    particles: {setDetail: noop, spawn: noop}, rng: { effects: () => 0, combat: () => 1 }, swordDamage: () => 6,
+    spawnSlashArc: noop, burst: noop, addHitstop: noop, addShake: noop, addFloater: noop,
+    audio: { play: noop }, damageMonster: (...args) => { hits.push(args); return 1; },
+  };
+  const attacks = createAttackResolution(s);
+  attacks.applySwordHit();
+  assert.equal(hits.length, 0);
+  s.activeCollision = () => ({isSolidAt: () => false});
+  attacks.applySwordHit();
+  assert.deepEqual(hits.map(a => a[0]), [front]);
+});

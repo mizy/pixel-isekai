@@ -1,4 +1,4 @@
-import { ACTOR_ATLAS } from '../../data';
+import { ACTOR_ATLAS, isWeaponId } from '../../data';
 import type { ActorRigSource, RigBinding, RigBone, RigMotion } from './rig-model';
 
 export const parents: Readonly<Record<string, string | null>> = Object.freeze({
@@ -157,7 +157,7 @@ function copySource(source: ActorRigSource): ActorRigSource {
   check(source.version === 1 && typeof source.resident === 'boolean', 'version or resident');
   integer(source.cell, source.resident ? ACTOR_ATLAS.castCells : 0, Number.MAX_SAFE_INTEGER, 'cell');
   integer(source.baseCell, 0, ACTOR_ATLAS.castCells - 1, 'baseCell');
-  check(['none', 'apprentice_sword', 'iron_sword', 'gale_dualblade'].includes(source.weapon), 'weapon');
+  check(source.weapon === 'none' || isWeaponId(source.weapon), 'weapon');
   if (Object.hasOwn(source, 'image')) {
     check(
       typeof source.image === 'string' &&
