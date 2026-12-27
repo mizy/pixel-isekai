@@ -1,0 +1,134 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  builds,
+  scenes,
+  levels,
+  rank,
+  checkSave,
+  fire,
+  replay,
+  range,
+  powerOf,
+  data,
+  combat,
+  levelBoundary,
+} from '../../scripts/balance/runtime.mjs';
+import { coverage, kill, rolls, measure } from '../../scripts/balance/metrics.mjs';
+import { compare, percentile } from '../../scripts/balance/scan.mjs';
+
+const fang = builds.find((b) => b.refine === 2 && b.roll === 'fang');
+const far = scenes.find((s) => s.key === 'far');
+const king = scenes.find((s) => s.key === 'king');
+test('平衡分析只生成规范化后不变的武器、强化与单词条', () => {
+  assert.equal(new Set(builds.map((b) => b.key)).size, 31);
+  assert.deepEqual([levels, rank], [99, 3]);
+  builds.forEach(checkSave);
+  assert.throws(() => checkSave({ ...fang, refine: data.MAX_REFINE + 1 }));
+  assert.throws(() => checkSave({ ...fang, roll: 'invalid' }));
+  assert.equal(levelBoundary()[1], levels);
+});
+
+test('真实连段命中帧、暴击门槛、二次取整和强制收招与分析器一致', () => {
+  for (const b of builds) {
+    const atk = powerOf(b, 10, 3, 3);
+    const trace = (roll) => replay(b, king, { roll, level: 10, power: 3, slash: 3 });
+    const base = trace(0.99),
+      crit = trace(0);
+    assert.equal(base.period, crit.period);
+    assert.ok(base.period < replay(b, king, { blocked: true }).period);
+    for (const i of range(2)) {
+      const v = rolls(b, i, atk);
+      assert.equal(v.lo, base.hits[i].damage);
+      assert.equal(v.hi, crit.hits[i].damage);
+      assert.equal(v.hi, Math.round(v.lo * 1.5));
+      const at = (r) => combat.swingImpact(i, data.weaponStage(b.stats, i), b.stats, atk, r).options.crit;
+      assert.ok(at(v.p - 1e-8) && !at(v.p));
+    }
+  }
+});
+
+test('72px 狼牙静态边界、前踏、画笔失效和墙体负例', () => {
+  const mask = (scene, opts) =>
+    replay(fang, scene, opts)
+      .hits.slice(0, 3)
+      .map((h) => !!h.damage);
+  assert.deepEqual(mask(far), [false, true, false]);
+  assert.deepEqual(mask(far, { approach: true }), [true, true, true]);
+  assert.deepEqual(mask(far, { brush: 0 }), [true, true, false]);
+  assert.deepEqual(mask(far, { blocked: true, brush: 3 }), [false, false, false]);
+  const ink = replay(fang, far, { brush: 3 });
+  assert.equal(ink.hits[ink.prefix].damage, 0);
+  assert.equal(coverage(fang, false).all, 6);
+  assert.equal(coverage(fang, true).any, 35);
+  assert.equal(replay(fang, { ...king, x: 60 }, { approach: true }).hits[0].distance < 58, true);
+});
+
+test('击杀时间以死亡首达概率计算，短时可击杀不等于保证击杀', () => {
+  const values = [{ lo: 2, hi: 3, p: 0.25, mean: 2.25 }];
+  const h = { frame: 1, stage: 0, damage: 2 };
+  const trace = { hits: [h], prefix: 0, hz: 1, period: 1 };
+  assert.deepEqual(kill(trace, values, 3), { min: 1, mean: 1.75, max: 2, killChance: 1 });
+  const miss = { ...h, frame: 2, damage: 0 };
+  assert.deepEqual(kill({ ...trace, prefix: 1, hits: [h, miss] }, values, 3), {
+    min: 1,
+    mean: null,
+    max: null,
+    killChance: 0.25,
+  });
+  assert.equal(measure({ ...trace, hits: [miss] }, values, 3).ttk.killChance, 0);
+  assert.deepEqual(measure(trace, values, 3).five, { lo: 10, mean: 11.25, hi: 15 });
+});
+
+test('火球在射程内可命中，墙和寿命限制射程，暴击标记不额外乘算', () => {
+  const normal = fire(90, 10, 3),
+    crit = fire(90, 10, 3, { roll: 0 });
+  assert.deepEqual(normal, { frame: 18, amount: 17, critical: false });
+  assert.deepEqual(crit, { ...normal, critical: true });
+  assert.equal(fire(90, 10, 3, { blocked: true }), null);
+  assert.equal(fire(350, 10, 3), null);
+});
+test('套装按每次直接伤害结算，延迟斩不递归，运行间状态独立', () => {
+  const seq = (relics) => replay(fang, king, { seconds: 2, relics, roll: 0.99 });
+  const base = seq([]),
+    blade = seq(['blade']),
+    set = seq(['blade', 'brush']);
+  assert.ok(blade.length > base.length);
+  assert.equal(set.length, blade.length);
+  assert.equal(set[0].amount, base[0].amount + 2);
+  assert.deepEqual(seq([]), base);
+});
+test('严格支配、弱支配、互有优势与分位数分开', () => {
+  assert.deepEqual(compare([3, 3], [2, 2]), { strict: true, pareto: true });
+  assert.deepEqual(compare([3, 2], [2, 2]), { strict: false, pareto: true });
+  assert.ok(!compare([3, 1], [2, 2]).pareto && !compare([2, 2], [2, 2]).pareto);
+  assert.equal(percentile(range(99), 0.99), 98);
+});
+test('狼牙贴身上下界可由全部暴击分支独立复核，挥空时不复用贴身结果', () => {
+  const opts = { level: 10, slash: 3, power: 3 };
+  const atk = powerOf(fang, 10, 3, 3);
+  const values = range(2).map((i) => rolls(fang, i, atk));
+  const trace = replay(fang, king, opts);
+  const result = measure(trace, values, king.hp);
+  assert.deepEqual([result.burst.lo, result.burst.hi], [89, 134]);
+  assert.equal(result.ttk.min, 46 / 60);
+  assert.equal(result.ttk.max, 98 / 60);
+  let expected = 0;
+  for (let bits = 0; bits < 32; bits++) {
+    let hp = king.hp,
+      prob = 1,
+      death = null;
+    for (let i = 0; i < 5; i++) {
+      const hit = trace.hits[i % 3],
+        v = values[hit.stage],
+        crit = !!(bits & (1 << i));
+      prob *= crit ? v.p : 1 - v.p;
+      hp -= crit ? v.hi : v.lo;
+      if (hp <= 0 && death === null) death = (hit.frame + (i >= 3 ? trace.period : 0)) / 60;
+    }
+    assert.notEqual(death, null);
+    expected += prob * death;
+  }
+  assert.ok(Math.abs(result.ttk.mean - expected) < 1e-10);
+  assert.ok(result.dps > measure(replay(fang, far, opts), values, king.hp).dps);
+});

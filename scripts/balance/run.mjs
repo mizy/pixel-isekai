@@ -1,0 +1,11 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { scan } from './scan.mjs';
+import { report } from './report.mjs';
+const dir = '.verify/balance';
+const result = scan();
+const markdown = report(result);
+await mkdir(dir, { recursive: true });
+await writeFile(dir + '/results.json', JSON.stringify(result, null, 2) + '\n');
+await writeFile(dir + '/report.md', markdown);
+console.log(result.loadouts, 'loadouts,', result.evaluations, 'evaluations');
+console.log(dir + '/report.md', dir + '/results.json');

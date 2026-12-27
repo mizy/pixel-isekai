@@ -1,0 +1,306 @@
+// Offline ports only. No browser, save writes, global RNG or gameplay modifications.
+import { runnerImport } from 'vite';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+async function load(file) {
+  return (await runnerImport(resolve('src', file + '.ts'), { configFile: false })).module;
+}
+export const data = await load('data/index');
+export const combat = await load('combat/index');
+const chars = await load('characters/index');
+const { createCpuArena } = await load('memory/index');
+const { defaultSave, normalizeSave } = await load('saves/index');
+const { createRelics } = await load('application/sessions/relics');
+const { createInjuryAndLoot } = await load('application/sessions/injuryAndLoot');
+const { SKILL_MAX_RANK, gainExperience, createProgression } = await load('progression/index');
+const { createPlayerActions } = await load('application/sessions/playerActions');
+const { createBattleControls } = await load('application/sessions/battleControls');
+const { createAttackResolution } = await load('application/sessions/attackResolution');
+const { createSkillPhases } = await load('application/sessions/skillPhases');
+const noop = () => {};
+const rng = { effects: () => 0.5, behavior: () => 0.5 };
+const save = defaultSave();
+const cap = normalizeSave({
+  ...save,
+  player: { ...save.player, level: 1e6 },
+  skills: { slash: 99, power: 99, rewrite: 99 },
+});
+export const levels = cap.player.level;
+export const rank = SKILL_MAX_RANK;
+for (const k of ['slash', 'power', 'rewrite']) assert.equal(cap.skills[k], rank);
+export const range = (n) => Array.from({ length: n + 1 }, (_, i) => i);
+export const builds = data.WEAPONS.flatMap(({ id }) =>
+  range(id === data.DEFAULT_WEAPON_ID ? 0 : data.MAX_REFINE).flatMap((refine) =>
+    [undefined, ...(id === 'traveler_spear' ? data.SPEAR_ROLLS.map((r) => r.id) : [])].map((roll) => {
+      const stats = data.resolveWeaponStats(id, { ...data.defaultWeaponLevels(), [id]: refine }, roll);
+      return { key: [id, refine, roll].filter((v) => v !== undefined).join('/'), id, refine, roll, stats };
+    }),
+  ),
+);
+export function powerOf(build, level, slash, power) {
+  return createPlayerActions({
+    equipment: { sword: true },
+    player: { level },
+    skills: { slash, power },
+  }).swordDamage(build.stats);
+}
+export const barrier = (r) => createBattleControls({ skills: { rewrite: r } }).rewriteBarrierDur();
+export const enemy = (kind) =>
+  chars.spawnMonster(
+    rng,
+    kind === 'wolfKing' ? 'forest_wolf' : kind,
+    0,
+    0,
+    kind === 'goblin_king' ? 'boss' : 'normal',
+    kind === 'wolfKing' ? { elite: true, wolfKing: true } : {},
+  );
+export const scenes = [
+  ['close', 'goblin', 16],
+  ['king', 'wolfKing', 16],
+  ['outside', 'wolfKing', 60],
+  ['far', 'wolfKing', 72],
+  ['long', 'wolfKing', 90],
+  ['boss', 'goblin_king', 48],
+  ['rear', 'goblin', -32],
+].map(([key, kind, x]) => ({ key, kind, x, hp: enemy(kind).hp }));
+
+// Fixed spacing at impact. Replay actual session methods against one stationary target.
+// Zero displacement models maintained separation, not a pathfinding or survival simulation.
+export function replay(
+  build,
+  scene,
+  {
+    hz = 60,
+    brush = -1,
+    roll = 0.99,
+    level = 1,
+    slash = 0,
+    power = 0,
+    blocked = false,
+    seconds = 0,
+    relics = [],
+    approach = false,
+  } = {},
+) {
+  const arena = createCpuArena(8192);
+  const motions = chars.createPlayerMotion(arena),
+    cds = combat.createPlayerCooldowns(arena);
+  const motion = motions.reset({ x: 0, y: 0 }),
+    cooldowns = cds.reset(),
+    actions = combat.createBattleActions();
+  motion.face('right');
+  if (brush >= 0) motion.barrier(barrier(brush));
+  const target = { ...enemy(scene.kind), x: scene.x };
+  const player = {
+    level,
+    get attackCd() {
+      return cooldowns.remaining('attack');
+    },
+  };
+  for (const key of chars.PLAYER_MOTION_FIELDS) Object.defineProperty(player, key, { get: () => motion.read(key) });
+  const session = {
+    player,
+    actions,
+    motion,
+    cooldowns,
+    skills: { slash, power, rewrite: Math.max(0, brush) },
+    equipment: { sword: true },
+    weaponDef: () => build.stats,
+    activeMonsters: () => [target],
+    aimVec: () => ({ x: 1, y: 0 }),
+    activeCollision: () => ({ isSolidAt: () => blocked, moveWithCollision: noop }),
+    rng: { ...rng, combat: typeof roll === 'function' ? roll : () => roll },
+    audio: { play: noop },
+    faceLock: noop,
+    casting: { advance: noop },
+    sceneGeneration: () => 1,
+    updateAutoLock: noop,
+    spawnSlashArc: noop,
+    addShake: noop,
+    burst: noop,
+    addFloater: noop,
+    particles: { setDetail: noop, spawn: noop },
+    get jBuffered() {
+      return actions.buffered;
+    },
+  };
+  const controls = createBattleControls(session);
+  Object.assign(session, createPlayerActions(session), {
+    addHitstop: controls.addHitstop,
+    monsterCenterY: controls.monsterCenterY,
+  });
+  const log = [];
+  if (seconds) {
+    session.pages = { relics: createRelics((id) => relics.includes(id), noop) };
+    session.entities = {
+      damageMonster: (_m, amount) => {
+        log.push({ frame, amount });
+        return true;
+      },
+    };
+    target.hp = 1e9;
+    session.projectiles = [];
+  }
+  const injury = seconds ? createInjuryAndLoot(session) : null;
+  if (approach) {
+    const space = {
+      isSolidAt: () => blocked,
+      moveWithCollision: (p, dx, dy) => {
+        p.x += dx;
+        p.y += dy;
+      },
+    };
+    session.dungeon = { monsters: [target], data: space };
+    Object.assign(session, {
+      updateAutoLock: controls.updateAutoLock,
+      aimVec: controls.aimVec,
+      faceLock: controls.faceLock,
+      activeCollision: () => space,
+    });
+    Object.defineProperties(session, {
+      lockTarget: { get: () => actions.target },
+      lockT: { get: () => actions.remaining },
+    });
+  }
+  const attack = createAttackResolution(session);
+  const { updateCombat } = createSkillPhases(session);
+  const hits = [],
+    dt = 1 / hz;
+  let frame = 0,
+    cycleStart = 0,
+    prefix = 0;
+  session.damageMonster = (_m, dmg, _source, options) => {
+    if (_source === 'sword') Object.assign(hits.at(-1), { damage: dmg, crit: options.crit });
+    return injury ? injury.damageMonster(_m, dmg, _source, options) : dmg;
+  };
+  session.applySwordHit = () => {
+    hits.push({
+      frame,
+      distance: target.x - player.x,
+      stage: player.attackStage,
+      shield: player.barrierT > 0,
+      damage: 0,
+    });
+    attack.applySwordHit();
+  };
+  const start = session.startSwing;
+  let complete = false;
+  session.startSwing = () => {
+    if (player.comboNext === 0 && player.barrierT === 0) {
+      if (hits.length > prefix) complete = true;
+      else cycleStart = frame;
+    }
+    if (approach) motion.relocate({ x: 0, y: 0 });
+    start();
+  };
+  try {
+    let seenNeutral = brush < 0;
+    session.startSwing();
+    for (frame = 1; frame <= hz * (seconds || 15); frame++) {
+      if (actions.freeze > 0) {
+        actions.resume(dt);
+        continue;
+      }
+      motion.advanceTimers(dt);
+      cooldowns.advance(dt);
+      actions.buffer(true);
+      updateCombat(dt);
+      if (seconds) {
+        attack.updateProjectiles(dt);
+        continue;
+      }
+      if (!seenNeutral) {
+        complete = false;
+        if (!player.barrierT && player.attackStage === 0 && player.attackElapsed === 0) {
+          seenNeutral = true;
+          prefix = hits.length;
+          cycleStart = frame;
+        }
+      }
+      if (complete) {
+        assert.deepEqual(
+          hits.slice(prefix).map((h) => h.stage),
+          [0, 1, 2],
+        );
+        return { hits, prefix, cycleStart, period: frame - cycleStart, hz };
+      }
+    }
+    if (seconds) return log;
+    throw Error('No repeating combo: ' + build.key);
+  } finally {
+    injury?.resetDamageFeedback(false);
+    actions.dispose();
+    motions.dispose();
+    cds.dispose();
+  }
+}
+
+export function checkSave(build) {
+  const { id, refine, roll } = build;
+  const equipment = {
+    ...save.equipment,
+    sword: true,
+    weapon: id,
+    finds: roll ? { rolls: [roll], selected: roll } : undefined,
+  };
+  const safe = normalizeSave({ ...save, equipment, ownedWeapons: [id], levels: { [id]: refine } });
+  assert.equal(safe.equipment.weapon, id);
+  assert.equal(safe.levels[id] ?? 0, refine);
+  assert.equal(safe.equipment.finds?.selected, roll);
+}
+export function levelBoundary() {
+  const state = gainExperience({ level: 1, exp: 0, expNext: 40, maxHp: 60, maxMp: 30 }, 100000);
+  const normalized = normalizeSave({ ...save, player: { ...save.player, ...state } });
+  const progress = createProgression();
+  progress.restore({ ...progress.read(), level: normalized.player.level, exp: normalized.player.exp });
+  return [state.level, normalized.player.level, progress.read().level];
+}
+
+export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60 } = {}) {
+  const roster = combat.createProjectileRoster(createCpuArena(4096), 3),
+    flight = combat.createFlight();
+  const target = { ...enemy('wolfKing'), x };
+  const player = { x: 0, y: 0, level };
+  const session = {
+    player,
+    skills: { fire: fireRank },
+    rng: { ...rng, combat: () => roll },
+    heroCastOrigin: () => player,
+    aimVec: () => ({ x: 1, y: 0 }),
+    activeMonsters: () => [target],
+    activeCollision: () => ({ isSolidAt: () => blocked }),
+    flight,
+    get projectiles() {
+      return flight.read();
+    },
+    entities: {
+      monsterId: () => 1,
+      advanceProjectile: roster.advance,
+      contactProjectile: roster.contact,
+      spawnProjectiles: (n, make) => Array.from({ length: n }, (_, i) => roster.attach(make(i))),
+    },
+    particles: { sampleTrail: noop, setDetail: noop, cancelTrail: noop },
+    audio: { play: noop },
+    burst: noop,
+  };
+  let frame = 0,
+    hit = null;
+  session.combatEvents = {
+    resolveFire: (_p, _m, _pos, amount, critical) => {
+      hit = { frame, amount, critical };
+    },
+  };
+  Object.assign(session, createPlayerActions(session));
+  const attack = createAttackResolution(session);
+  try {
+    attack.castFireball();
+    while (flight.read().length && frame < hz * 3) {
+      frame++;
+      attack.updateProjectiles(1 / hz);
+    }
+    return hit;
+  } finally {
+    roster.releaseAll();
+    flight.dispose();
+  }
+}
