@@ -1,5 +1,7 @@
 
 export const WILD = Object.freeze({
+  cave_scorpion: Object.freeze({windup:0.55,reach:24,radius:6,rest:1.15}),
+  joint_puppet: Object.freeze({windup:0.8,reach:20,radius:24,rest:1.35}),
   lantern_wisp: Object.freeze({windup:0.85,reach:84,radius:13,rest:1.4,speed:68,life:1.5}),
   thorn_vine: Object.freeze({windup:0.7, reach:60, radius:13, rest:1.2}),
   reed_serpent: Object.freeze({windup:0.5, reach:36, radius:6, rest:0.95}),
@@ -28,16 +30,16 @@ export function wildZone(kind:WildKind,m:Lock) {
       radius,angle,length:reach} as const;
   }
   if(kind==='shell_beetle') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/2} as const;
-  if(kind==='marsh_crab') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/3} as const;
-  const locked=kind==='cave_bat'||kind==='thorn_vine';
+  if(kind==='marsh_crab'||kind==='joint_puppet') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/3} as const;
+  const locked=kind==='cave_scorpion'||kind==='cave_bat'||kind==='thorn_vine';
   return {shape:'disk',x:locked?m.targetX:m.x,y:locked?m.targetY:m.y,radius} as const;
 }
 export function wildContact(zone:ReturnType<typeof wildZone>,p:Point) {
   const dx=p.x-zone.x,dy=p.y-zone.y;
   if(zone.shape==='aim')return false;
-  if(zone.shape==='disk') return Math.hypot(dx,dy)<=zone.radius;
+  if(zone.shape==='disk') return Math.hypot(dx,dy)<=zone.radius+1e-9;
   const along=dx*Math.cos(zone.angle)+dy*Math.sin(zone.angle);
-  if(zone.shape==='fan') return Math.hypot(dx,dy)<=zone.radius && along+1e-9>=Math.hypot(dx,dy)*Math.cos(zone.half);
+  if(zone.shape==='fan') return Math.hypot(dx,dy)<=zone.radius+1e-9 && along+1e-9>=Math.hypot(dx,dy)*Math.cos(zone.half);
   return along>=-1e-9 && along<=zone.length+1e-9 &&
     Math.abs(dy*Math.cos(zone.angle)-dx*Math.sin(zone.angle))<=zone.radius+1e-9;
 }

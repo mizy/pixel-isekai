@@ -25,6 +25,8 @@ function scene(kind){
   return {m,p,tick,actions,roster,shots};
 }
 for(const [kind,frames,inside,outside] of [
+  ['cave_scorpion',33,[12,0],[11.99,0]],
+  ['joint_puppet',48,[24,0],[-1,0]],
   ['thorn_vine',42,[33,0],[33.01,0]],
   ['reed_serpent',30,[36,6],[36,6.01]],
   ['shell_beetle',36,[26,0],[-1,0]],
@@ -126,4 +128,43 @@ test('光弹起手检查弹道高度，打断后旧弹不发射',()=>{
   actions.rewrite(0.5,true);
   for(let i=0;i<75;i++)tick(()=>true);
   assert.equal(shots.length,0);
+});
+test('尾刺锁在身前 18 像素，贴身、侧移、隔墙均无伤',()=>{
+  for(const [x,y,wall,hit] of [[1,0,false,false],[18,6.01,false,false],[18,6,false,true],[18,0,true,false]]){
+    const s=scene('cave_scorpion');
+    s.p.x=4;
+    s.tick();
+    assert.deepEqual([s.m.targetX,s.m.targetY],[18,0]);
+    s.p.x=x;s.p.y=y;
+    for(let i=1;i<=55;i++)assert.equal(s.tick(px=>wall&&px>8&&px<12),hit&&i===51);
+  }
+  const s=scene('cave_scorpion');
+  s.p.x=5;
+  s.tick(x=>x>=12);
+  assert.equal(s.m.castT,0);
+});
+test('木偶用背面锁住起手位置，四向均能移到正面或侧边闪避',()=>{
+  for(const [x,y,dir] of [[16,0,'left'],[-16,0,'right'],[0,16,'up'],[0,-16,'down']]){
+    for(const [px,py,hit] of [[x,y,true],[-x,-y,false],[-y,x,false]]){
+      const s=scene('joint_puppet');
+      s.p.x=x;s.p.y=y;s.tick();
+      s.p.x=px;s.p.y=py;
+      for(let i=1;i<=66;i++){
+        assert.equal(s.tick(),hit&&i===66);
+        assert.equal(s.m.dir,dir);
+      }
+    }
+  }
+});
+test('斜向尾刺外缘与圈外分离，浮点误差不丢失正好 24 像素的目标',()=>{
+  for(const x of [5,8,11,12,18,21]){
+    const s=scene('cave_scorpion');
+    s.p.x=x;s.p.y=Math.sqrt(24**2-x**2);
+    s.tick();
+    const zone=wildZone(s.m.kind,s.m);
+    assert.equal(s.m.castT,0.55);
+    assert.equal(wildContact(zone,s.p),true);
+    assert.equal(wildContact(zone,{x,y:s.p.y+0.001}),false);
+    for(let i=1;i<=51;i++)assert.equal(s.tick(),i===51);
+  }
 });

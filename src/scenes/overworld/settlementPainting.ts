@@ -144,7 +144,9 @@ export function createSettlementPainting(
       if (!fctx) return;
       fctx.clearRect(0, 0, 24, 32);
       fctx.imageSmoothingEnabled = false;
-      drawSpriteFrame(fctx, session.assets.sprites[monsterSheetKey(m.kind, m.wolfKing, m.fieldBoss)] ?? session.assets.sprites[m.kind], 4, 0, 0, 0, 24, 32);
+      const sheet = session.assets.sprites[monsterSheetKey(m.kind, m.wolfKing, m.fieldBoss)] ?? session.assets.sprites[m.kind];
+      if (!sheet) continue;
+      drawSpriteFrame(fctx, sheet, 4, 0, 0, 0, 24, 32);
       const dx = sx - 12;
       const dy = sy - 28;
       const seed = Math.abs(Math.floor(m.homeX + m.homeY)) % 23;

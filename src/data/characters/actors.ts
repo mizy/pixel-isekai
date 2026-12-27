@@ -78,8 +78,12 @@ export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 
 export type FieldBoss = 'slime_king' | 'stone_guardian';
 
+// Combat fixtures may exercise these families before their atlases ship.
+// Removing a family from this list also makes its production sheet mandatory.
+export type PendingAtlas = 'cave_scorpion' | 'joint_puppet';
+
 export interface MonsterSpawn {
-  kind: MonsterKind;
+  kind: Exclude<MonsterKind,PendingAtlas>;
   tx: number;
   tz: number;
   /** 精英 / 头目（血量与伤害更高，掉落更多墨） */

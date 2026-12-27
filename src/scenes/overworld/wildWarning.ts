@@ -2,6 +2,7 @@ import { wildZone, WILD, type WildKind, type Monster } from '../../data';
 import { drawText } from '../../ui';
 
 const prompt = Object.freeze({
+  cave_scorpion:'尾刺 · 贴近',joint_puppet:'回扫 · 去正面',
   lantern_wisp:'光弹 · 侧移',
   thorn_vine:'破土 · 移开',reed_serpent:'直咬 · 侧闪',shell_beetle:'合甲 · 绕背',
   cave_bat:'俯冲 · 移开',bristle_boar:'冲锋 · 侧闪',marsh_crab:'夹击 · 绕背',spore_mushroom:'孢子 · 出圈'});

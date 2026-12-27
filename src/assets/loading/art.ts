@@ -1,4 +1,4 @@
-import type { WildKind } from '../../data';
+import type { WildKind, PendingAtlas } from '../../data';
 declare const __FIELD_BOSS_SHEETS__: readonly string[];
 import { monsterLight, lighting } from '../atlases/monster-light';
 import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
@@ -139,7 +139,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
+  sprites: Partial<Record<PendingAtlas,never>> & Record<Exclude<WildKind,PendingAtlas> | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */

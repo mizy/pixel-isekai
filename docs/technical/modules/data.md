@@ -84,3 +84,5 @@ MonsterSpawn 与 Monster 的 wolfKing 标志表示银鬃狼王变体，沿用森
 普通怪通过 WildKind 和 WILD 查询时序。wildZone(kind, actor) 从锁定坐标生成圆、直道或扇形，wildContact(zone, player) 判定含边界的接触。
 
 wildZone 对直咬返回固定直道，对破土返回锁定圆，对前砸返回半圆。光弹的 aim 只用于发射方向与预警，wildContact 对它恒为 false。
+
+PendingAtlas 标记可做战斗模拟、尚不可放入地图的种类。MonsterSpawn.kind 排除这些种类，资源加载器也禁止声明对应图集。交接时先移除对应标记，同一批补齐必需的 sprites 键、真实资源与出生点。现有地图种类仍全部强制提供资源。角色行为拥有朝向和锁点，预警只读 wildZone，无新增事件或订阅。

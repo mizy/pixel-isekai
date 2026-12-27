@@ -109,6 +109,7 @@ export function createPages() {
       : '桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
   }
   const creatures:Record<MonsterKind,string>={
+    cave_scorpion:'洞穴蝎 · 贴身避开尾刺',joint_puppet:'木偶 · 转到正面避开回扫',
     lantern_wisp:'提灯幽灵 · 横移躲开慢速光弹',
     thorn_vine:'荆棘藤兽 · 离开脚下根刺',reed_serpent:'芦苇水蛇 · 横移避开直咬',
     shell_beetle:'甲壳虫 · 合甲时绕背，下砸后反击',
