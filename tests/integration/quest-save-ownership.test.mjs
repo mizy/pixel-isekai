@@ -21,6 +21,7 @@ function setup(t, seed = 41) {
   const writes = [];
   g.slots = { writeSlot(slot, data) { writes.push(data); return true; } };
   g.mode = 'play';
+  g.input = { isDown: () => false };
   g.activeSlot = 0;
   return { g, runtime, writes };
 }

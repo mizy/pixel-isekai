@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
+const { createPages } = (await runnerImport(resolve('src/application/sessions/pages.ts'), { configFile: false })).module;
 const { createExploration } = (await runnerImport(resolve('src/application/sessions/exploration.ts'), { configFile: false })).module;
 const { freezesWorld } = (await runnerImport(resolve('src/application/sessions/menuEnvironment.ts'), { configFile: false })).module;
 const { createInventory } = await load('inventory');
@@ -19,7 +20,7 @@ function scene({ initial = {}, potions = 2, stage = ST.EPILOGUE, epilogue = true
   const messages = [], notices = [];
   const session = {
     mode: 'play', poiFound: structuredClone(initial), quest: {stage}, flags: {epilogue},
-    inventory, player: {hp: 70, maxHp: 100, mp: 20, maxMp: 40}, motion: {stop() {}},
+    pages: createPages(), inventory, player: {hp: 70, maxHp: 100, mp: 20, maxMp: 40}, motion: {stop() {}},
     absTime: () => 123, heroPortrait: () => 0,
     audio: {play() {}}, addToast(text) { notices.push(text); }, addFloater() {}, burst() {},
     saveNow() { saves++; },
@@ -46,6 +47,7 @@ test('legacy first four coins are paid once before voluntary choice; leaving doe
   assert.equal(f.session.mode, 'traveler_choice');
   assert.equal(f.session.travelerChoiceView().potions, 2);
   assert.equal(f.read().opened,true);
+  assert.equal(f.session.pages.has('rescued'), false);
   f.choose('escape');
   assert.equal(f.session.mode,'play');
   assert.equal(f.read().travelerOutcome,undefined);
@@ -54,6 +56,7 @@ test('legacy first four coins are paid once before voluntary choice; leaving doe
   assert.equal(f.inventory.read().coin,24);
   f.choose('2');
   assert.equal(f.read().travelerOutcome,'directed');
+  assert.equal(f.session.pages.has('rescued'), true);
   f.finish();
   f.session.handlePoi(id); f.finish();
   assert.equal(f.inventory.read().coin,24);
@@ -67,6 +70,7 @@ test('help consumes precisely one real potion; future one-time rest works only w
   f.session.handlePoi(id);f.finish();
   f.choose('1');
   assert.equal(f.read().travelerOutcome,'helped');
+  assert.equal(f.session.pages.has('rescued'), false);
   assert.equal(f.inventory.read().potion,1);
   assert.equal(f.heals(),0);
   f.choose('1'); // dialogue, not a fresh choice
@@ -81,6 +85,7 @@ test('help consumes precisely one real potion; future one-time rest works only w
   assert.equal(f.heals(),1);
   assert.equal(f.session.player.mp,40);
   assert.equal(f.read().travelerOutcome,'rested');
+  assert.equal(f.session.pages.has('rescued'), true);
   old();
   f.session.handlePoi(id);f.finish();
   assert.equal(f.heals(),1);
@@ -115,7 +120,7 @@ test('normalized v6 outcomes preserve only valid opened forest traveler; sign an
     assert.equal(round.discoveries[id].travelerOutcome,outcome);
     const f=scene({initial:round.discoveries});
     f.session.handlePoi(id);
-    assert.equal(f.messages.at(-1).name,outcome==='directed'?'旅人路标':'受助旅人');
+    assert.equal(f.messages.at(-1).name,outcome==='helped'?'受助旅人':'旅人路标');
     assert.equal(f.inventory.read().coin,20);
   }
   const s=defaultSave();
@@ -125,6 +130,7 @@ test('normalized v6 outcomes preserve only valid opened forest traveler; sign an
   assert.equal(normalized.discoveries[id].travelerOutcome,undefined);
   assert.equal(normalized.discoveries.traveler_north.travelerOutcome,undefined);
   assert.equal(forestTravelerPresentation('directed').kind,'stele');
+  assert.equal(forestTravelerPresentation('rested').kind,'stele');
   assert.equal(forestTravelerPresentation('helped').kind,'traveler');
   const facts={point:{kind:'object',id:'poi_'+id,label:POI_BY_ID[id].name},touch:false,guards:()=>0,ink:0};
   assert.equal(playerPrompt({...facts,forestTraveler:'directed'}),'[E] 查看 旅人路标');
@@ -138,4 +144,22 @@ test('choice click hit zones and cancellation priority freeze the world, without
   assert.equal(travelerChoiceIntent(k=>k==='e',null),null);
   assert.equal(travelerChoiceIntent(k=>k==='escape'||k==='1',{x:200,y:100}),'later');
   assert.equal(freezesWorld('traveler_choice'),true);
+});
+
+test('legacy v6 traveler homecoming migrates prior departures, not a waiting helper; v7 pending choice stays pending', () => {
+  for (const outcome of [undefined,'helped','rested','directed']) {
+    const save=defaultSave();
+    save.version=6;
+    save.flags.epilogue=true;
+    save.discoveries[id]={found:true,opened:true,usedAbs:-999,travelerOutcome:outcome};
+    const migrated=normalizeSave(save);
+    assert.equal(migrated.pages.includes('rescued'),outcome==='rested'||outcome==='directed');
+    assert.deepEqual(normalizeSave(migrated).pages,migrated.pages);
+  }
+  const old=defaultSave();old.version=6;old.discoveries[id]={found:true,opened:true,usedAbs:-999};
+  assert.deepEqual(normalizeSave(old).pages,['rescued']);
+  const next=defaultSave();
+  next.flags.epilogue=true;
+  next.discoveries[id]={found:true,opened:true,usedAbs:-999};
+  assert.deepEqual(normalizeSave(next).pages,[]);
 });

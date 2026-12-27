@@ -93,6 +93,12 @@ export function createExploration(
     return { potions: session.inventory.read().potion, message: travelerMessage };
   }
 
+  function markTravelerHomecoming(): void {
+    if (session.pages.has('rescued')) return;
+    session.pages.rescueTraveler();
+    session.addToast('旅人回到酒馆西侧 · 林缘旅人东四格有藤蔓，营地东四格夜里十点开市');
+  }
+
   function updateTravelerChoice(): void {
     if (session.mode !== 'traveler_choice') return;
     const st = session.poiState(FOREST_TRAVELER_ID);
@@ -106,6 +112,7 @@ export function createExploration(
     }
     // Resource spend and the once-only outcome are synchronous owner commands.
     st.travelerOutcome = intent === 'help' ? 'helped' : 'directed';
+    if (intent === 'direct') markTravelerHomecoming();
     session.mode = 'play';
     session.saveNow();
     if (intent === 'help') {
@@ -128,19 +135,21 @@ export function createExploration(
 
   function forestTraveler(def: PoiDef, st: PoiSave): boolean {
     if (def.id !== FOREST_TRAVELER_ID || !travelerAvailable()) return false;
-    if (st.travelerOutcome === 'directed') {
-      session.say('旅人路标', session.heroPortrait(), ['木牌上是熟悉的笔迹：「沿官道向西，晨星镇就在前面。谢谢那位给我指路的人。」']);
-    } else if (st.travelerOutcome === 'rested') {
-      session.say('受助旅人', session.heroPortrait(), ['「这次能帮上你，太好了。下回见面，别忘了给我说说画布外的故事。」']);
+    if (st.travelerOutcome === 'directed' || st.travelerOutcome === 'rested') {
+      const line = st.travelerOutcome === 'rested'
+        ? '木牌上是熟悉的笔迹：「这次能帮上你，太好了。我也该回城了，酒馆见。」'
+        : '木牌上是熟悉的笔迹：「沿官道向西，晨星镇就在前面。谢谢那位给我指路的人。」';
+      session.say('旅人路标', session.heroPortrait(), [line]);
     } else if (st.travelerOutcome === 'helped') {
       if (!travelerRestMissing()) {
         session.say('受助旅人', session.heroPortrait(), ['「你现在状态很好，把这次补给留到需要的时候吧。」']);
       } else {
-        session.say('受助旅人', session.heroPortrait(), ['「你可算回来了！这些水和干粮留给你的，坐下来歇一歇吧。」'], () => {
+        session.say('受助旅人', session.heroPortrait(), ['「你可算回来了！这些水和干粮留给你的，坐下来歇一歇吧。我也收拾好了，等你休息完，咱们回镇再见。」'], () => {
           const current = session.poiState(def.id);
           if (!travelerAvailable() || current.travelerOutcome !== 'helped' || !travelerRestMissing()) return;
           session.vitals.refill();
           current.travelerOutcome = 'rested';
+          markTravelerHomecoming();
           session.saveNow();
           session.addToast('旅人的回礼 · 生命与魔力回满（已使用）', COLOR.gold);
         });
@@ -281,10 +290,9 @@ export function createExploration(
       session.vitals.refill();
       gained.push('生命与魔力回满');
     }
-    if(def.kind==='traveler'){
-      session.pages.rescueTraveler();
-      session.addToast('旅人回到酒馆西侧 · 林缘旅人东四格有藤蔓，营地东四格夜里十点开市');
-    }
+    // The postgame forest choice is still unresolved when its original coins are paid.
+    // Only actual departure unlocks homecoming; other original travelers retain main's behavior.
+    if (def.kind === 'traveler' && !(def.id === FOREST_TRAVELER_ID && travelerAvailable())) markTravelerHomecoming();
     st.opened = true;
     if ((def.cooldownHours ?? 0) > 0) st.usedAbs = session.absTime() + (def.cooldownHours ?? 0);
     if (gained.length) {

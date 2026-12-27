@@ -22,7 +22,7 @@ function hud(overrides = {}) {
     player, cam, strongholds, portal: { x: 4, y: 5 }, attack: null, poiFound: {}, side: '',
     sideTarget: null, target: null,
     quest: { title: '启程', lines: ['出发'], progress: '1/2' },
-    playing: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
+    playing: true, navigation: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
     currentPrompt: () => '调查', buildGuide: () => guide, sideGoal: () => '池岸',
     captured: [], nextTideAbs: 26, now: 25.75, timeLeft: 4.1, waveLeft: 2, tideExpiry: null,
     clockLabel: '01:45', regionName: '镇北', herb: 2, potions: 2, ink: 3, minimap: {},
@@ -43,7 +43,7 @@ test('键鼠主世界与地牢绘制同一药水余量，空瓶变灰，触控�
   const rendered = (draw, view) => {
     const rows = [];
     const ctx = {
-      globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
+      globalAlpha: 1, save() {}, restore() {}, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
       createLinearGradient: () => ({ addColorStop() {} }),
       measureText: text => ({ width: text.length * 8 }),
       fillText(text, x, y) { rows.push({ text, x, y, color: this.fillStyle }); },
@@ -101,7 +101,7 @@ test('夜潮方位取同一红色墨锚标记，区分超时扣稳、已扣和�
 test('夜潮额外两行在桌面与触控绘制同一实时提示，结束不留残影', () => {
   const rows = [];
   const ctx = {
-    globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
+    globalAlpha: 1, save() {}, restore() {}, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
     createLinearGradient: () => ({ addColorStop() {} }),
     measureText: text => ({ width: text.length * 8 }),
     fillText(text, x, y) { rows.push({ text, x, y }); },
@@ -351,7 +351,7 @@ test('后日谈已发现未完成地点：只显示可选最近目标，已使�
 });
 test('桌面/触控用同一可选待访事实；2像素已知点不被白高光覆盖', () => {
   const rows=[], rects=[];
-  const ctx={globalAlpha:1,fillRect(x,y,w,h){rects.push({x,y,w,h,color:this.fillStyle})},strokeRect(){},drawImage(){},strokeText(){},
+  const ctx={globalAlpha:1,save(){},restore(){},fillRect(x,y,w,h){rects.push({x,y,w,h,color:this.fillStyle})},strokeRect(){},drawImage(){},strokeText(){},
     createLinearGradient:()=>({addColorStop(){}}),measureText:text=>({width:[...text].length*8}),fillText(text){rows.push(text)}};
   for(const touch of [false,true]) {
     const data=hud({epilogue:true,touch,side:'lit',skillSlots:[],currentPrompt:()=>null,

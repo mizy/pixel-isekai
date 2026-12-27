@@ -125,7 +125,9 @@ export function createSaveSlots(
     session.occupation.restore(data.strongholds);
     session.nightTide.restore(data.tide);
     session.nextTideAbs = data.nextTideAbs;
-    if(data.discoveries?.traveler_north?.opened||data.discoveries?.traveler_forest?.opened)
+    const forest = data.discoveries?.traveler_forest;
+    if (data.discoveries?.traveler_north?.opened || (forest?.opened && (
+      forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' || (!data.flags.epilogue && !forest.travelerOutcome))))
       session.pages.rescueTraveler();
     session.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
     session.exploredRows =

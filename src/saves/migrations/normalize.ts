@@ -234,5 +234,11 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.pageCooldowns={ring:num(timers.ring,0,0,90),undo:num(timers.undo,0,0,15)};
   d.pages = raw.version>=7 && Array.isArray(raw.pages) ? [...new Set(raw.pages.filter((v):v is string=>
     typeof v==='string' && /^[a-z0-9_]{1,48}$/.test(v)))].slice(0,256) : [];
+  // Legacy saves lacked the page homecoming mark. Preserve confirmed departures
+  // and original pre-epilogue visits; an undecided epilogue visit is not proof of return.
+  const forest = d.discoveries[FOREST_TRAVELER_ID];
+  if (raw.version < 7 && (d.discoveries.traveler_north?.opened ||
+    (forest?.opened && (forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' ||
+      (!d.flags.epilogue && !forest.travelerOutcome))))) d.pages = ['rescued'];
   return d;
 }

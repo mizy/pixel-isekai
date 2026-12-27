@@ -309,8 +309,8 @@ export function forestTravelerOutcome(value: unknown): ForestTravelerOutcome | u
   return value === 'helped' || value === 'rested' || value === 'directed' ? value : undefined;
 }
 export function forestTravelerPresentation(outcome: ForestTravelerOutcome | undefined) {
-  if (outcome === 'directed') return { name: '旅人路标', verb: '查看', kind: 'stele' as const };
-  if (outcome === 'helped' || outcome === 'rested') return { name: '受助旅人', verb: '交谈', kind: 'traveler' as const };
+  if (outcome === 'directed' || outcome === 'rested') return { name: '旅人路标', verb: '查看', kind: 'stele' as const };
+  if (outcome === 'helped') return { name: '受助旅人', verb: '交谈', kind: 'traveler' as const };
   return { name: '迷路旅人', verb: '交谈', kind: 'traveler' as const };
 }
 
