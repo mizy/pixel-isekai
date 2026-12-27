@@ -71,6 +71,8 @@ test('Aila grants rewrite at one stage and reports current progress afterwards',
   const meeting = talk('aila', { stage: ST.AILA });
   assert.equal(meeting.lines.length, 9);
   assert.equal(meeting.after, 'unlockRewrite');
+  assert.match(meeting.lines.at(-1), /点画笔或按 F/);
+  assert.doesNotMatch(meeting.lines.join(''), /按 L/);
   for (const [stage, hint] of [[ST.ANCHORS, /先占下两处/], [ST.WATCH, /擦除潮/], [ST.DUNGEON, /哥布林王/]]) {
     const plan = talk('aila', { stage, captured: 2, tidesDefended: 1 });
     assert.equal(plan.after, null);
@@ -86,6 +88,8 @@ test('optional lines append in story order without leaking into later calls', ()
   const lesson = talk('luna', { fireLearned: true, rewriteUnlocked: true, epilogue: true });
   assert.equal(lesson.after, null);
   assert.match(lesson.lines[3], /像素改写/);
+  assert.match(lesson.lines[3], /点画笔或按 F/);
+  assert.doesNotMatch(lesson.lines[3], /按 L/);
   assert.match(lesson.lines[4], /老师今天/);
   assert.equal(talk('luna', { fireLearned: true }).lines.length, 3);
   const soup = talk('rosa', { firstPageFinalized: true, epilogue: true });

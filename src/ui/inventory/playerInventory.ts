@@ -176,8 +176,9 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const activeRow = (id: ActiveSkillId, desc: string): InventoryView['skills'][number] => {
     const def = ACTIVE_SKILL_BY_ID[id];
     const slot = facts.skillSlots.indexOf(id);
-    const cost =
-      slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
+    const cost = id === 'rewrite'
+      ? `${facts.touch ? '点画笔' : '画笔 F'} · 无需装槽 · ${def.mp} MP`
+      : slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
     return inventorySkillRow(facts.skill(ACTIVE_SKILL_RANK_KEY[id]), def.name, def.icon, cost, desc, {
       id,
       kind: 'active',

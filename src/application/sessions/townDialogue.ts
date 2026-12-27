@@ -153,7 +153,7 @@ export function createTownDialogue(
           session.bannerTitle = '第一页 · 落墨定稿';
           session.bannerSub = '去 4 处墨锚落墨（需占 2 处）· 获得 1 技能点';
           session.addToast(`${gained} · 技能点 ×1`, COLOR.cyan);
-          session.addToast('解锁「像素改写」（L）：6 MP · 屏障 + 定身周围小怪', '#c9b8ff');
+          session.addToast('点画笔或按 F 释放「像素改写」· 6 MP', '#c9b8ff');
           session.burst(n.x, n.y - 26, '#7fe7ff', 18);
           session.audio.play('quest');
           session.saveNow();

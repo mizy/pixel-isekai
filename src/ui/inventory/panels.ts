@@ -16,8 +16,9 @@ function skills(p: Paint, v: InventoryView) {
     p.icon(s.icon, x + 21, y + 2, 2, s.name);
     p.label(s.name, x + 37, y + 34, 11, s.locked ? dim : white, 'center');
     const slot = s.equippedSlot ?? -1;
+    const key = s.id === 'rewrite' ? (v.touch ? '画笔' : 'F') : SKILL_SLOT_LABELS[slot];
     p.label(
-      s.locked ? '未解锁' : (slot < 0 ? '' : SKILL_SLOT_LABELS[slot] + ' · ') + 'Lv.' + s.rank,
+      s.locked ? '未解锁' : (key ? key + ' · ' : '') + 'Lv.' + s.rank,
       x + 37,
       y + 49,
       10,

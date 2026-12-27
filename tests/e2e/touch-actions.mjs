@@ -74,6 +74,17 @@ try {
     await page.waitForTimeout(180);
     assert.ok(await page.evaluate(()=>window.__pixelIsekai.game.player.mp)>=mp);
     console.log(width,await read());
+    const brushRow = await page.evaluate(() => {
+      const g = window.__pixelIsekai.game;
+      g.debugPanel(1);
+      g.skillSel = 2;
+      return g.buildInventory().skills[g.skillSel];
+    });
+    assert.equal(brushRow.id, 'rewrite');
+    assert.equal(brushRow.equippedSlot, -1);
+    assert.equal(brushRow.cost, (touch ? '点画笔' : '画笔 F') + ' · 无需装槽 · 6 MP');
+    await page.waitForTimeout(350);
+    await page.screenshot({path:dir+'/'+width+'-brush-guide.png'});
     await page.close();
   }
   assert.deepEqual(errors,[]);
