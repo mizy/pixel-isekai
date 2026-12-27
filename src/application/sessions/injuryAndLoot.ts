@@ -215,6 +215,8 @@ export function createInjuryAndLoot(
       }
     }
     const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot, m.wolfKing ? 'wolfKing' : 'elite') : undefined;
+    if (!find && m.elite && !inDungeon && session.gear.spearFull())
+      defer(() => session.addToast('长枪栏已满 · 未收取新长枪', COLOR.gold));
     if (find) defer(() => session.addToast((m.wolfKing ? '狼王拾取 · ' : '精英掉落 · ') + find.name + ' · 行囊查看', COLOR.gold));
     if (m.kind === 'forest_wolf' && m.elite && !m.wolfKing)
       defer(() => session.addToast('北偏东有银鬃狼王 · 连闪两次', COLOR.cyan));

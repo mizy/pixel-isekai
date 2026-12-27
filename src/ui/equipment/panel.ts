@@ -1,3 +1,4 @@
+import { SPEAR_CAPACITY } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
 import { INV_UI as A, type InventoryView, type GearCard } from '../inventory/view';
 
@@ -7,12 +8,12 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   const purchase = bag || same ? null : v.weaponBudget?.purchase;
   p.heading(
     g.icon,
-    g.name,
+    g.name + (g.serial ? ' #' + g.serial : ''),
     (g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
       (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
   );
-  p.label(same ? '当前属性' : '对比  ' + (old?.name ?? '空手'), 263, 108, 11, cyan);
+  p.label(same ? '当前属性' : '对比  ' + (old?.name ?? '空手') + (old?.serial ? ' #' + old.serial : ''), 263, 108, 11, cyan);
   const row = (i: number, title: string, before: number, after: number, unit = '') => {
     const y = 128 + i * 18;
     p.label(title, 263, y, 11, dim);
@@ -70,12 +71,15 @@ export function drawEquipment(p: Paint, v: InventoryView) {
       'center',
     );
   });
+  const used = [v.current, ...choices].filter(g => g?.serial && g.serial <= SPEAR_CAPACITY).length;
   p.label(v.touch ? '选择武器' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 120, 10, cyan);
+  if (used) p.label((v.touch ? '普通长枪 ' : '长枪 ') + used + '/' + SPEAR_CAPACITY, 239, 120, 10, used === SPEAR_CAPACITY ? gold : dim, 'right');
   choices.forEach((g, i) => {
     const r = A.option(i),
       [x, y] = r;
     p.box(r, index === 0 && i === v.choice);
     p.icon(g.icon, x + 10, y + 3, 1.5, g.name);
+    if (g.serial) p.label('#' + g.serial, x + 42, y + 4, 9, white, 'right');
     p.label(
       g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',
       x + 22,

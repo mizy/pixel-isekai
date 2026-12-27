@@ -157,7 +157,7 @@ export function defaultWeaponLevels(): WeaponLevels {
   return Object.fromEntries(FORGE_WEAPON_IDS.map(id => [id, 0])) as WeaponLevels;
 }
 
-// A drop is identified by its immutable roll, so equal rolls never fill the bag.
+// Affixes describe stats. Slot identity is independent of the affix.
 export const SPEAR_ROLLS = freezeData([
   { id: 'edge1', label: '锋锐Ⅰ', attack: 1, speed: 0 },
   { id: 'edge2', label: '锋锐Ⅱ', attack: 2, speed: 0 },
@@ -168,15 +168,39 @@ export const SPEAR_ROLLS = freezeData([
   { id: 'wind3', label: '疾风Ⅲ', attack: 0, speed: 18 },
 ] as const);
 export type SpearRoll = typeof SPEAR_ROLLS[number]['id'];
-export type WeaponFinds = Readonly<{ rolls: readonly SpearRoll[]; selected?: SpearRoll }>;
+export const SPEAR_CAPACITY = 6;
+export type SpearInstance = Readonly<{ serial: number; roll: SpearRoll }>;
+export type WeaponFinds = Readonly<{
+  rolls: readonly SpearRoll[]; selected?: SpearRoll;
+  instances?: readonly SpearInstance[]; selectedSerial?: number;
+}>;
+
+function validRoll(id: unknown): id is SpearRoll {
+  return SPEAR_ROLLS.some(r => r.id === id);
+}
 
 export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds | undefined {
   if (!raw || typeof raw !== 'object') return;
-  const { rolls, selected } = raw as Partial<WeaponFinds>;
+  const { rolls, selected, instances, selectedSerial } = raw as Partial<WeaponFinds>;
+  if (instances !== undefined) {
+    if (!Array.isArray(instances)) return;
+    const items: SpearInstance[] = [];
+    for (const item of instances.slice(0, SPEAR_CAPACITY + 1)) {
+      if (!item || !validRoll(item.roll) || !Number.isInteger(item.serial)) continue;
+      const { serial, roll } = item;
+      if (roll === 'fang' ? serial !== SPEAR_CAPACITY + 1 : serial < 1 || serial > SPEAR_CAPACITY) continue;
+      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll }));
+    }
+    if (!items.length) return;
+    const worn = current === 'traveler_spear' && items.find(i => i.serial === selectedSerial);
+    return Object.freeze({
+      instances: Object.freeze(items), rolls: Object.freeze(items.map(i => i.roll)),
+      ...(worn ? { selectedSerial: worn.serial, selected: worn.roll } : {}),
+    });
+  }
+  // Legacy saves stored a unique set. Duplicated legacy strings are not extra loot.
   if (!Array.isArray(rolls)) return;
-  const valid = [...new Set(rolls.slice(0, SPEAR_ROLLS.length).filter(
-    (id): id is SpearRoll => SPEAR_ROLLS.some(r => r.id === id),
-  ))];
+  const valid = [...new Set<SpearRoll>(rolls.slice(0, SPEAR_ROLLS.length).filter(validRoll))];
   if (!valid.length) return;
   return Object.freeze({
     rolls: Object.freeze(valid),

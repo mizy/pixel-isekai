@@ -342,3 +342,58 @@ test('spear finds reject orphan selections and duplicate rolls, exhaust the pool
   save.equipment.weapon = 'apprentice_sword';
   assert.equal(normalizeSave(save).equipment.finds.selected, undefined);
 });
+
+test('equal field rolls keep separate serials across swaps, save slots and full capacity', async (t) => {
+  const { parseSaveJson } = await load('saves');
+  const g = game(t);
+  g.gear.grantWeapon();
+  const drop = () => g.gear.collectSpear(() => 0, 'elite');
+  drop();
+  g.cycleWeapon();
+  const damage = g.swordDamage();
+  drop();
+  assert.equal(g.equipment.finds.selectedSerial, 1);
+  assert.equal(g.gear.optionSerial(0), 2);
+  const first = g.collectSave(0);
+  g.cycleWeapon();
+  assert.equal(g.equipment.finds.selectedSerial, 2);
+  assert.equal(g.swordDamage(), damage);
+  for (let i = 0; i < 4; i++) assert.ok(drop());
+  assert.equal(g.gear.spearFull(), true);
+  assert.equal(g.gear.collectSpear(() => assert.fail('full'), 'elite'), undefined);
+  assert.ok(g.gear.collectSpear(() => 0, 'wolfKing'));
+  assert.equal(g.gear.optionCount(), 10);
+  assert.equal(g.gear.optionSerial(0), 7);
+  const second = g.collectSave(1);
+  for (const [save, serial, size] of [[first, 1, 2], [second, 2, 7]]) {
+    const parsed = parseSaveJson(JSON.stringify(save));
+    assert.ok(parsed.ok);
+    g.applySave(parsed.data);
+    const finds = g.equipment.finds;
+    assert.equal(finds.selectedSerial, serial);
+    assert.equal(new Set(finds.instances.map(i => i.serial)).size, size);
+    assert.ok(Object.isFrozen(finds.instances) && finds.instances.every(Object.isFrozen));
+    assert.equal(g.swordDamage(), damage);
+  }
+});
+
+test('legacy spear migration preserves selection and rejects spoofed or repeated identities', async () => {
+  const { weaponFinds } = await load('data');
+  const gear = createEquipment();
+  gear.grantWeapon();
+  gear.grantWeapon('traveler_spear');
+  const state = gear.read();
+  gear.restore({ ...state, equipment: { ...state.equipment,
+    finds: { rolls: ['fang','wind3','wind3'], selected: 'wind3' } } });
+  const migrated = gear.read();
+  assert.equal(migrated.equipment.finds.selectedSerial, 1);
+  assert.equal(migrated.equipment.finds.selected, 'wind3');
+  gear.restore(migrated);
+  assert.deepEqual(gear.read(), migrated);
+  const bad = weaponFinds({ instances: [null, {serial:1,roll:'edge1'}, {serial:1,roll:'wind3'},
+    {serial:7,roll:'edge3'}, {serial:2,roll:'fang'}, {serial:3.1,roll:'edge1'}],
+    selectedSerial:2, selected:'fang', rolls:['fang'] }, 'traveler_spear');
+  assert.deepEqual(bad.rolls, ['edge1']);
+  assert.equal(bad.selected, undefined);
+  assert.equal(weaponFinds(migrated.equipment.finds, 'iron_sword').selectedSerial, undefined);
+});

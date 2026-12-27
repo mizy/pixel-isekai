@@ -153,10 +153,10 @@ export function createPlayerPanels(
     const choices = session.equipment.sword && (session.panelTab === 0 || session.panelTab === 2)
       ? Array.from({length:session.gear.optionCount()}, (_, option) => {
           const def = session.gear.preview(option);
-          return {...def, option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
+          return {...def, serial: session.gear.optionSerial(option), option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
         }) : [];
     return playerInventory({
-      current:weapon ? {...weapon, owned:true, damage:session.swordDamage(weapon)} : undefined,
+      current:weapon ? {...weapon, serial: session.equipment.finds?.selectedSerial, owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),
       power: session.skills.power ?? 0,

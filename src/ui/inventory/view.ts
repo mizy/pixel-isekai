@@ -18,6 +18,7 @@ export interface InventorySkillRow {
 export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: number | null }>;
 
 export type GearCard = Readonly<{
+  serial?: number;
   name: string;
   icon: number;
   desc: string;

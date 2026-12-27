@@ -3,7 +3,7 @@ import {
   DEFAULT_WEAPON_ID,
   defaultWeaponLevels,
   MAX_REFINE,
-  SPEAR_ROLLS, weaponFinds, resolveWeaponStats,
+  SPEAR_ROLLS, SPEAR_CAPACITY, weaponFinds, resolveWeaponStats,
   type WeaponFinds, type SpearRoll,
   WEAPONS,
   isOutfitId,
@@ -77,7 +77,13 @@ type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly
 
 function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): EquipmentSnapshot {
   const { finds: raw, ...base } = equipment;
-  const finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(raw, base.weapon) : undefined;
+  let finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(raw, base.weapon) : undefined;
+  if (finds && !finds.instances) {
+    let serial = 0;
+    const instances = finds.rolls.map(roll => ({ roll, serial: roll === 'fang' ? SPEAR_CAPACITY + 1 : ++serial }));
+    const selectedSerial = instances.find(i => i.roll === finds?.selected)?.serial;
+    finds = weaponFinds({ instances, selectedSerial }, base.weapon);
+  }
   return Object.freeze({
     equipment: Object.freeze({ ...base, ...(finds ? { finds } : {}) }),
     ownedWeapons: Object.freeze([...ownedWeapons]),
@@ -114,28 +120,39 @@ export function createEquipment() {
     return true;
   }
 
-  function collectSpear(random: () => number, source: 'elite' | 'wolfKing' = 'elite') {
+  function freeSpearSlot() {
+    const items = state.equipment.finds?.instances ?? [];
+    for (let i = 1; i <= SPEAR_CAPACITY; i++) if (!items.some(item => item.serial === i)) return i;
+    return undefined;
+  }
+
+  function collectSpear(random: () => number, source: 'elite' | 'wolfKing' | 'collection' = 'collection') {
     if (!state.ownedWeapons.includes(DEFAULT_WEAPON_ID)) return;
     const { equipment, ownedWeapons } = state;
     const rolls = equipment.finds?.rolls ?? [];
     const firstFang = source === 'wolfKing' && !rolls.includes('fang');
-    const pool = SPEAR_ROLLS.filter(r => (r.id === 'fang') === firstFang && !rolls.includes(r.id));
+    const instances = equipment.finds?.instances ?? [];
+    const serial = firstFang ? SPEAR_CAPACITY + 1 : freeSpearSlot();
+    if (!serial) return;
+    // Field elites roll independently. Collection rewards fill missing affixes first.
+    const pool = SPEAR_ROLLS.filter(r => (r.id === 'fang') === firstFang &&
+      (source === 'elite' || !rolls.includes(r.id)));
     if (!pool.length) return;
     const hit = pool[Math.floor(random() * pool.length)];
     if (!hit) return;
     state = snapshot({
       ...state,
       ownedWeapons: ownedWeapons.includes('traveler_spear') ? ownedWeapons : [...ownedWeapons, 'traveler_spear'],
-      equipment: { ...equipment, finds: { ...equipment.finds, rolls: [hit.id, ...rolls] } },
+      equipment: { ...equipment, finds: { ...equipment.finds, rolls: [hit.id, ...rolls], instances: [{ serial, roll: hit.id }, ...instances] } },
     });
     return resolveWeaponStats('traveler_spear', state.levels, hit.id);
   }
 
   function options() {
     const { weapon, finds } = state.equipment;
-    const list: { id: WeaponId; roll?: SpearRoll }[] = [];
-    for (const roll of finds?.rolls ?? []) {
-      if (roll !== finds?.selected) list.push({ id: 'traveler_spear', roll });
+    const list: { id: WeaponId; roll?: SpearRoll; serial?: number }[] = [];
+    for (const { roll, serial } of finds?.instances ?? []) {
+      if (serial !== finds?.selectedSerial) list.push({ id: 'traveler_spear', roll, serial });
     }
     if (finds?.selected) list.push({ id: 'traveler_spear' });
     for (const id of weaponCandidates(weapon)) list.push({ id });
@@ -149,11 +166,11 @@ export function createEquipment() {
 
   function cycleWeapon(option: number) {
     const { sword, finds } = state.equipment;
-    const { id, roll } = choice(option);
+    const { id, serial } = choice(option);
     const plan = changeTo(sword, id, state.ownedWeapons);
     if (plan.kind === 'equip') equip({
       weapon: plan.id, sheathed: false,
-      ...(finds ? { finds: weaponFinds({ rolls: finds.rolls, selected: roll }, id) } : {}),
+      ...(finds ? { finds: weaponFinds({ instances: finds.instances, selectedSerial: serial }, id) } : {}),
     });
     return plan;
   }
@@ -202,6 +219,8 @@ export function createEquipment() {
     restore(value: EquipmentSnapshot) { state = snapshot(value); },
     grantWeapon,
     collectSpear,
+    spearFull: () => !freeSpearSlot(),
+    optionSerial: (option: number) => choice(option).serial,
     optionCount: () => options().length,
     preview(option: number) {
       const { id, roll } = choice(option);
