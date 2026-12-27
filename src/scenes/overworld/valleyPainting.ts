@@ -6,6 +6,39 @@ type Point=Readonly<{x:number;y:number}>;
 function art(ctx:CanvasRenderingContext2D,x:number,y:number,color:string,w:number,h:number){
   ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h);
 }
+// A worn, flat mural in the existing stone terrace. Only the chosen half
+// regains coloured tesserae; the other is always the same faded stone.
+// Everything is local to the dry inner court and below actors and labels.
+const COURT_SLABS = [
+  [-48,-22,18,12],[-28,-22,16,12],[12,-22,17,12],[31,-22,18,12],
+  [-51,-8,21,11],[-28,-8,16,11],[12,-8,16,11],[30,-8,21,11],
+  [-43,10,20,13],[-20,10,18,13],[2,10,18,13],[23,10,20,13],
+  [-31,25,19,10],[-10,25,20,10],[12,25,19,10],
+] as const;
+const MURAL_FRAGMENTS = [
+  [18,-18,4,3],[24,-18,5,3],[31,-15,4,3],[37,-12,5,3],
+  [42,-8,3,4],[36,-4,5,3],[29,0,4,3],[21,2,5,3],
+  [13,4,4,3],[9,8,5,3],
+] as const;
+const FADED_INLAY = ['#777c87','#92939a','#686e7c'] as const;
+const LAMP_INLAY = ['#b68d63','#ddbd87','#947361'] as const;
+const MEMORY_INLAY = ['#65949c','#94c8c6','#507d8b'] as const;
+function paintFerryCourt(ctx:CanvasRenderingContext2D,x:number,y:number,choice:ValleyChoice|undefined){
+  for(const [i,[dx,dy,w,h]] of COURT_SLABS.entries()){
+    // Broken patches of pigment rubbed into the old pavement, not raised
+    // stepping stones. Keep the original seams and worn texture visible.
+    const pigment=i%3===1?'rgba(163,159,170,.20)':'rgba(151,152,168,.16)';
+    art(ctx,x+dx+3,y+dy,pigment,w-7,2);
+    art(ctx,x+dx,y+dy+2,pigment,w,h-5);
+    art(ctx,x+dx+2,y+dy+h-3,pigment,w-6,3);
+    if(i%3===0)art(ctx,x+dx+4,y+dy+5,'rgba(176,177,184,.22)',5,1);
+  }
+  for(const side of [-1,1] as const){
+    const colors=side===-1&&choice==='lamp'?LAMP_INLAY:side===1&&choice==='memory'?MEMORY_INLAY:FADED_INLAY;
+    for(const [i,[dx,dy,w,h]] of MURAL_FRAGMENTS.entries())
+      art(ctx,x+(side===-1?-dx-w:dx),y+dy,colors[i%colors.length]!,w,h);
+  }
+}
 export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,time:number,bridgeRestored:boolean){
   const local=(p:Readonly<{tx:number;tz:number}>)=>{const v=center(p);return {x:v.x-cam.x,y:v.y-cam.y}};
   const visible=(p:Point,r=75)=>p.x>-r&&p.y>-r&&p.x<view.x+r&&p.y<view.y+r;
@@ -37,9 +70,7 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
   }
   if(visible(ferry,110)){
     const {x,y}=ferry;
-    // Color stays in one recognizable place rather than tinting the entire HUD.
-    ctx.fillStyle=choice==='lamp'?'rgba(238,174,72,.15)':choice==='memory'?'rgba(90,210,231,.15)':'rgba(113,127,139,.23)';
-    ctx.fillRect(x-62,y-56,124,62);
+    paintFerryCourt(ctx,x,y,choice);
     paintFerryman(ctx,x,y);
     drawText(ctx,choice?'摆渡人':'！ 摆渡人',x,y-42,10,choice?'#dbefdf':'#f5d579','center',800);
   }
@@ -50,20 +81,29 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
       glow.addColorStop(0,'rgba(255,203,105,.72)');glow.addColorStop(1,'rgba(255,203,105,0)');
       ctx.fillStyle=glow;ctx.fillRect(x-40,y-56,80,80);
     }
-    art(ctx,x-2,y-15,'#544d51',4,18);art(ctx,x-7,y+1,'#514858',14,4);
-    art(ctx,x-7,y-27,lit?'#efb65e':'#5d6876',14,12);
-    art(ctx,x-5,y-25,lit?'#fff2b0':'#9ba5ac',10,8);art(ctx,x-8,y-29,'#5b5364',16,3);
+    art(ctx,x-2,y-15,'#544d51',4,18);art(ctx,x-1,y-14,lit?'#b18b61':'#77808a',1,14);
+    art(ctx,x-7,y+1,'#514858',14,4);art(ctx,x-5,y+1,'#85828a',10,1);
+    art(ctx,x-7,y-27,lit?'#b47e4e':'#5d6876',14,12);
+    art(ctx,x-5,y-25,lit?'#fff2b0':'#9ba5ac',10,8);
+    art(ctx,x-1,y-25,lit?'#e6a65f':'#687582',2,8);
+    art(ctx,x-8,y-29,'#5b5364',16,3);art(ctx,x-5,y-31,'#787382',10,2);
+    art(ctx,x-6,y-15,'#625965',12,2);
     if(lit)drawText(ctx,'灯下休息',x,y-40,9,'#ffe4a0','center',700);
     else if(!choice)drawText(ctx,'灯的轮廓',x,y-40,9,'#aab7c2','center');
   }
   if(visible(memory)){
     const {x,y}=memory,restored=choice==='memory';
     const blue=restored?'#78cbd7':'#596875',hull=restored?'#b28b64':'#626979';
-    art(ctx,x-16,y-4,hull,32,6);art(ctx,x-12,y+2,hull,24,4);
-    art(ctx,x-14,y-5,'#3b515e',28,2);
-    art(ctx,x-9,y-23,'#725c53',2,18);art(ctx,x+8,y-23,'#725c53',2,18);
+    const rim=restored?'#d3aa79':'#8b929a',keel=restored?'#6f594c':'#505968';
+    const mast=restored?'#725c53':'#686f7b';
+    art(ctx,x-17,y-5,keel,34,4);art(ctx,x-15,y-3,hull,30,6);
+    art(ctx,x-12,y+3,keel,24,3);art(ctx,x-13,y-4,rim,26,2);
+    art(ctx,x-10,y,rim,19,1);art(ctx,x-5,y+1,keel,2,2);
+    art(ctx,x-9,y-23,mast,2,18);art(ctx,x+8,y-23,mast,2,18);
     const wave=restored?Math.round(Math.sin(time*3)*2):0;
     art(ctx,x-7,y-23,blue,9,5+wave);art(ctx,x+10,y-23,blue,9,5-wave);
+    art(ctx,x-6,y-22,restored?'#c2e8e8':'#87929d',6,1);
+    art(ctx,x+11,y-22,restored?'#c2e8e8':'#87929d',6,1);
     if(restored){
       for(const [dx,dy] of [[-24,8],[-16,11],[10,13],[24,10],[-25,-9],[27,-7]]){
         art(ctx,x+dx,y+dy,'#4d755c',2,4);art(ctx,x+dx-1,y+dy-2,'#83e0dd',4,3);
