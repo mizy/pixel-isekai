@@ -97,9 +97,9 @@ try {
   await page.waitForTimeout(200);
   await page.waitForSelector('#journal:visible');
   await shot('speech');
-  await tap('跳过序章');
+  await tap('跳过看摘要');
   await page.waitForTimeout(650);
-  await tap('互动 / 继续');
+  await tap('继续');
   await mode('play');
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.__pixelIsekai.game.debugWarp(161, 156.3));
