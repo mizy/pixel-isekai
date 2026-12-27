@@ -11,6 +11,8 @@ type MonsterBase = Readonly<{
 }>;
 
 const bases = Object.freeze({
+  paper_crane: Object.freeze({name:'纸鹤',hp:16,dmg:6,speed:51,exp:14,aggroR:82,ink:1}),
+  ruin_acolyte: Object.freeze({name:'遗迹石侍',hp:21,dmg:8,speed:24,exp:19,aggroR:110,ink:2}),
   cave_scorpion: Object.freeze({name:'洞穴蝎',hp:20,dmg:8,speed:39,exp:16,aggroR:76,ink:1}),
   joint_puppet: Object.freeze({name:'木偶',hp:26,dmg:8,speed:31,exp:18,aggroR:72,ink:2}),
   lantern_wisp: Object.freeze({name:'提灯幽灵',hp:21,dmg:8,speed:24,exp:19,aggroR:110,ink:2}),

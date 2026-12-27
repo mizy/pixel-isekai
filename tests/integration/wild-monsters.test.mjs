@@ -19,12 +19,14 @@ function scene(kind){
     roster.advanceTimers(m,1/60,'world');
     const turn=monsterTurn(m,p,1/60,rng,blocked);
     assert.equal(actions.worldTurn(turn,lane),true);
-    if(turn.shot)shots.push(turn.shot);
+    if(turn.shot)assert.equal(turn.shots.length,1);
+    if(turn.shots)shots.push(...turn.shots);
     return turn.hit;
   }
   return {m,p,tick,actions,roster,shots};
 }
 for(const [kind,frames,inside,outside] of [
+  ['paper_crane',27,[29,0],[29.01,0]],
   ['cave_scorpion',33,[12,0],[11.99,0]],
   ['joint_puppet',48,[24,0],[-1,0]],
   ['thorn_vine',42,[33,0],[33.01,0]],
@@ -167,4 +169,76 @@ test('斜向尾刺外缘与圈外分离，浮点误差不丢失正好 24 像素�
     assert.equal(wildContact(zone,{x,y:s.p.y+0.001}),false);
     for(let i=1;i<=51;i++)assert.equal(s.tick(),i===51);
   }
+});
+test('纸鹤四向斜掠，锁点不跟随，收翼侧与飞行途中无伤',()=>{
+  for(const [x,y,bx,by,dir] of [[10,0,10,-12,'right'],[-10,0,-10,12,'left'],[0,10,12,10,'down'],[0,-10,-12,-10,'up']]){
+    for(const avoid of [false,true]){
+      const s=scene('paper_crane');
+      s.p.x=x;s.p.y=y;
+      s.tick();
+      if(avoid){s.p.x=2*bx-x;s.p.y=2*by-y;}
+      for(let i=1;i<=45;i++){
+        assert.equal(s.tick(),!avoid&&i===45);
+        assert.equal(s.m.dir,dir);
+        assert.deepEqual([s.m.targetX,s.m.targetY],[x,y]);
+        if(i<=27)assert.equal(Math.hypot(s.m.x,s.m.y),0);
+      }
+      assert.ok(Math.hypot(s.m.x-bx,s.m.y-by)<1e-4);
+    }
+  }
+});
+test('纸鹤斜掠中遇墙取消，起手不选择无法降落的侧面',()=>{
+  const wall=(x,y)=>y<=-7;
+  const s=scene('paper_crane');
+  s.tick(wall);
+  assert.equal(s.m.castT,0);
+  const t=scene('paper_crane');
+  t.tick();
+  for(let i=1;i<=50;i++)assert.equal(t.tick(wall),false);
+  assert.ok(t.m.y<0 && t.m.y>-7);
+  assert.ok(t.m.attackCd>0);
+});
+test('石侍只在第57帧发射两枚平行石片，弹道中缝、接触边缘、墙体按真实扫掠判定',async()=>{
+  const {createProjectileSweep}=await load('combat');
+  const sweep=createProjectileSweep(()=>1);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[0.6,0.8]]){
+    const s=scene('ruin_acolyte');
+    s.p.x=dx*60;s.p.y=dy*60;
+    s.tick();
+    const z=wildZone(s.m.kind,s.m);
+    assert.equal(z.shape,'aim');
+    s.p.x=30;s.p.y=45;
+    for(let i=1;i<=80;i++){
+      assert.equal(s.tick(),false);
+      assert.equal(s.shots.length,i<57?0:2);
+      if(i===57)assert.equal(sampleMonsterAtlas(s.m.kind,s.m,0).column,9);
+    }
+    for(const [j,shot] of s.shots.entries()){
+      assert.deepEqual([shot.x,shot.y],[z.origins[j].x,z.origins[j].y]);
+      const end={x:shot.x+shot.vx*shot.life,y:shot.y+shot.vy*shot.life};
+      const trace=(side,solid=()=>false)=>sweep.trace(shot,end,{x:dx*60-dy*side,y:dy*60+dx*side},()=>false,solid);
+      const sign=j===0?-1:1;
+      assert.equal(trace(0),null);
+      assert.equal(trace(sign*5.99),null);
+      assert.equal(trace(sign*6.01)?.kind,'actor');
+      assert.equal(trace(sign*19,(x,y)=>dx*x+dy*(y+10)>24)?.kind,'terrain');
+    }
+  }
+});
+test('石侍一侧发射点被墙挡住不蓄力，打断后不残留半轮弹道',()=>{
+  const s=scene('ruin_acolyte');
+  s.tick((x,y)=>y<-24);
+  assert.equal(s.m.castT,0);
+  const t=scene('ruin_acolyte');
+  t.tick();
+  t.actions.rewrite(0.4,true);
+  for(let i=0;i<70;i++)t.tick(()=>true);
+  assert.equal(t.shots.length,0);
+});
+test('石侍蓄力后侧面出现障碍时整轮取消，避免隔墙生成石片',()=>{
+  const s=scene('ruin_acolyte');
+  s.tick();
+  for(let i=1;i<=57;i++)assert.equal(s.tick((x,y)=>y<-16&&y>-23),false);
+  assert.equal(s.shots.length,0);
+  assert.equal(s.m.attackCd,WILD.ruin_acolyte.rest);
 });

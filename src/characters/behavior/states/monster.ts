@@ -11,15 +11,17 @@ import { perceive, type PlayerSight } from '../perception/range';
 import { attention } from '../scheduling/attention';
 
 type Actor = Readonly<Pick<Monster, 'x' | 'y' | 'speed' | 'attackCd' | 'dead'>>;
-type Wanderer = Actor & Readonly<Pick<Monster, 'kind' | 'castT' | 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT' | 'wolfKing' | 'secondPounce' | 'fieldBoss'>>;
+type Wanderer = Actor & Readonly<Pick<Monster, 'kind' | 'dir' | 'castT' | 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT' | 'wolfKing' | 'secondPounce' | 'fieldBoss'>>;
 type Samples = Readonly<{ behavior(): number }>;
 
 export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
   return planTurn(m, player, dt, rng, blocked);
 }
 
+type Shot = Readonly<Pick<Projectile,'x'|'y'|'vx'|'vy'|'life'>>;
 type PlannedTurn = NonNullable<ReturnType<typeof decide>> & {
-  readonly shot?: Readonly<Pick<Projectile,'x'|'y'|'vx'|'vy'|'life'>>;
+  readonly shot?: Shot;
+  readonly shots?: readonly Shot[];
 };
 export const planTurn: (...args: Parameters<typeof decide>) => PlannedTurn | null = decide;
 

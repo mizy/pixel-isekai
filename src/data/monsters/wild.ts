@@ -1,5 +1,7 @@
 
 export const WILD = Object.freeze({
+  paper_crane: Object.freeze({windup:0.45,reach:42,radius:9,rest:1.1,wing:12}),
+  ruin_acolyte: Object.freeze({windup:0.65,reach:84,radius:13,rest:1.5,speed:72,life:1.5,spread:19}),
   cave_scorpion: Object.freeze({windup:0.55,reach:24,radius:6,rest:1.15}),
   joint_puppet: Object.freeze({windup:0.8,reach:20,radius:24,rest:1.35}),
   lantern_wisp: Object.freeze({windup:0.85,reach:84,radius:13,rest:1.4,speed:68,life:1.5}),
@@ -21,8 +23,12 @@ export function wildZone(kind:WildKind,m:Lock) {
   const {radius,reach}=WILD[kind];
   const dx=m.targetX-m.x, dy=m.targetY-m.y;
   const angle=Math.atan2(dy,dx);
-  if(kind==='lantern_wisp') return {shape:'aim',x:m.x,y:m.y-10,radius,angle,
-    length:WILD.lantern_wisp.speed*WILD.lantern_wisp.life} as const;
+  if(kind==='lantern_wisp'||kind==='ruin_acolyte'){
+    const {speed,life}=WILD[kind];
+    const offsets=kind==='lantern_wisp'?[0]:[-WILD.ruin_acolyte.spread,WILD.ruin_acolyte.spread];
+    const origins=offsets.map(d=>({x:m.x-d*Math.sin(angle),y:m.y-10+d*Math.cos(angle)}));
+    return {shape:'aim',x:m.x,y:m.y-10,radius,angle,length:speed*life,origins,speed,life} as const;
+  }
   if(kind==='reed_serpent') return {shape:'lane',x:m.x,y:m.y,radius,angle,length:reach} as const;
   if(kind==='bristle_boar'){
     // Reconstruct the fixed starting point while traversing the locked lane.
@@ -31,7 +37,7 @@ export function wildZone(kind:WildKind,m:Lock) {
   }
   if(kind==='shell_beetle') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/2} as const;
   if(kind==='marsh_crab'||kind==='joint_puppet') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/3} as const;
-  const locked=kind==='cave_scorpion'||kind==='cave_bat'||kind==='thorn_vine';
+  const locked=kind==='paper_crane'||kind==='cave_scorpion'||kind==='cave_bat'||kind==='thorn_vine';
   return {shape:'disk',x:locked?m.targetX:m.x,y:locked?m.targetY:m.y,radius} as const;
 }
 export function wildContact(zone:ReturnType<typeof wildZone>,p:Point) {

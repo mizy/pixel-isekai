@@ -2,6 +2,7 @@ import { wildZone, WILD, type WildKind, type Monster } from '../../data';
 import { drawText } from '../../ui';
 
 const prompt = Object.freeze({
+  paper_crane:'翼扫 · 出圈',ruin_acolyte:'双石 · 走中缝',
   cave_scorpion:'尾刺 · 贴近',joint_puppet:'回扫 · 去正面',
   lantern_wisp:'光弹 · 侧移',
   thorn_vine:'破土 · 移开',reed_serpent:'直咬 · 侧闪',shell_beetle:'合甲 · 绕背',
@@ -59,10 +60,12 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
   ctx.translate(x,y);
   ctx.beginPath();
   if(zone.shape==='aim'){
-    ctx.rotate(zone.angle);
     ctx.setLineDash([3,3]);
-    ctx.moveTo(0,0);
-    ctx.lineTo(zone.length,0);
+    for(const o of zone.origins){
+      const ox=o.x-zone.x,oy=o.y-zone.y;
+      ctx.moveTo(ox,oy);
+      ctx.lineTo(ox+zone.length*Math.cos(zone.angle),oy+zone.length*Math.sin(zone.angle));
+    }
     ctx.strokeStyle='#ffe390';
     ctx.lineWidth=1;
     ctx.stroke();

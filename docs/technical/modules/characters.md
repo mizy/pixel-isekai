@@ -118,3 +118,5 @@ spawnMonster 校验 fieldBoss 与基础种类。monsterTurn 锁定起手距离�
 野外普通怪由 monsterTurn 选择蓄力、位移、命中与收招，名册应用变更。冲刺途中检查碰撞，击退不移动已锁定的施法者，眩晕与重生清理攻击。
 
 monsterTurn 可返回只读 shot 发射参数。提灯幽灵在攻击进入第 9 列时给出一次初始位置、速度和寿命，hit 保持 false。应用层在 worldTurn 成功后申请弹道名额并交给 flight 管理，申请失败不补发直接伤害。
+
+多发时应用层统一消费 monsterTurn 的只读 shots 数组，一次 spawnProjectiles(shots.length, ...) 申请整轮，不能再消费旧 shot。兼容字段 shot 仅在单发时指向唯一一项。遗迹石侍在起手、发射都检查两侧通路，任一侧无法生成时整轮取消。飞行命中仍由应用层调用战斗扫掠。纸鹤的起手朝向由角色名册在斜掠时保持，锁点对应翼尖，落点由该朝向偏移得出。

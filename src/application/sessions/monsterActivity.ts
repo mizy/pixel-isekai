@@ -76,10 +76,10 @@ export function createMonsterActivity(
       const turn = batch ? batch.turn(index, actions, m, player, dt, samples, blocked)
         : monsterTurn(m, player, dt, samples, blocked);
       if (!turn || !actions.worldTurn(turn, session.world)) continue;
-      if ('shot' in turn && turn.shot) {
-        const shot = turn.shot;
-        const volley = session.entities.spawnProjectiles(1, () => ({
-          ...shot, trail:0, owner:'enemy', kind:'orb', dmg:m.dmg,
+      const shots = turn.shots;
+      if (shots?.length) {
+        const volley = session.entities.spawnProjectiles(shots.length, index => ({
+          ...shots[index]!, trail:0, owner:'enemy', kind:'orb', dmg:m.dmg,
         }));
         if (volley) session.flight.append(...volley);
       }

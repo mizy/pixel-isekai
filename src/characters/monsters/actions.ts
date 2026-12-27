@@ -43,7 +43,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     m.moving = stride.moving;
     if (stride.moving) {
       write('animT', stride.animT);
-      m.dir = stride.dir;
+      if (m.kind !== 'paper_crane' || !m.attackT) m.dir = stride.dir;
     }
     return true;
   }
