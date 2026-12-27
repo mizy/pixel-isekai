@@ -1,3 +1,4 @@
+import type { WildKind } from '../../data';
 declare const __FIELD_BOSS_SHEETS__: readonly string[];
 import { monsterLight, lighting } from '../atlases/monster-light';
 import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
@@ -138,7 +139,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<'cave_bat' | 'bristle_boar' | 'spore_mushroom' | 'marsh_crab' | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
+  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -295,6 +296,7 @@ async function loadBundle(
     slime,
     goblin,
     cave_bat, bristle_boar, spore_mushroom, marsh_crab,
+    thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     forest_wolf,
     wolf_king,
     slime_king,
@@ -329,6 +331,10 @@ async function loadBundle(
     loadImage(base + 'monsters/bristle_boar.png'),
     loadImage(base + 'monsters/spore_mushroom.png'),
     loadImage(base + 'monsters/marsh_crab.png'),
+    loadImage(base + 'monsters/thorn_vine.png'),
+    loadImage(base + 'monsters/reed_serpent.png'),
+    loadImage(base + 'monsters/shell_beetle.png'),
+    loadImage(base + 'monsters/lantern_wisp.png'),
     loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'monsters/wolf_king.png'),
     fieldSheet('slime_king'),
@@ -351,7 +357,8 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
-  const sprites = { cave_bat, bristle_boar, spore_mushroom, marsh_crab, slime, goblin, forest_wolf,
+  const sprites = { thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
+    cave_bat, bristle_boar, spore_mushroom, marsh_crab, slime, goblin, forest_wolf,
     ...(slime_king && { slime_king }), ...(stone_guardian && { stone_guardian }),
     wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;

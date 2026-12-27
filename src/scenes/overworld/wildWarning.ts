@@ -1,7 +1,10 @@
 import { wildZone, WILD, type WildKind, type Monster } from '../../data';
 import { drawText } from '../../ui';
 
-const prompt = Object.freeze({cave_bat:'俯冲 · 移开',bristle_boar:'冲锋 · 侧闪',marsh_crab:'夹击 · 绕背',spore_mushroom:'孢子 · 出圈'});
+const prompt = Object.freeze({
+  lantern_wisp:'光弹 · 侧移',
+  thorn_vine:'破土 · 移开',reed_serpent:'直咬 · 侧闪',shell_beetle:'合甲 · 绕背',
+  cave_bat:'俯冲 · 移开',bristle_boar:'冲锋 · 侧闪',marsh_crab:'夹击 · 绕背',spore_mushroom:'孢子 · 出圈'});
 export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonly<Monster>,camX:number,camY:number){
   if(m.dead)return;
   if(!m.castT && m.attackT<=0.1){
@@ -19,6 +22,18 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
   ctx.save();
   ctx.translate(x,y);
   ctx.beginPath();
+  if(zone.shape==='aim'){
+    ctx.rotate(zone.angle);
+    ctx.setLineDash([3,3]);
+    ctx.moveTo(0,0);
+    ctx.lineTo(zone.length,0);
+    ctx.strokeStyle='#ffe390';
+    ctx.lineWidth=1;
+    ctx.stroke();
+    ctx.restore();
+    drawText(ctx,prompt[kind],x,y+14,9,'#fff3ce','center',700);
+    return;
+  }
   if(zone.shape==='lane'){
     ctx.rotate(zone.angle);
     ctx.rect(0,-r,zone.length,2*r);

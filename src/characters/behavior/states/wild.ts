@@ -25,7 +25,14 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     if(moving&&!clearPath(m,{x:m.x+vx,y:m.y+vy},blocked,4.5))
       return rest(kind==='bristle_boar'?1.8:spec.rest);
     const zone=wildZone(kind,m);
-    const hit=attackT<=0.1 && !!player && wildContact(zone,player) && clearPath(zone,player,blocked,0);
+    if(zone.shape==='aim' && attackT<=0.1){
+      const {speed,life}=WILD.lantern_wisp;
+      const shot={x:zone.x,y:zone.y,vx:speed*Math.cos(zone.angle),vy:speed*Math.sin(zone.angle),life};
+      return {state:{...timers,attackT,attackCd:attackT?0:spec.rest},hit:false,step:null,shot};
+    }
+    const hit=attackT<=0.1 && !!player && wildContact(zone,player)
+      && clearPath(zone,player,blocked,0)
+      && (kind!=='thorn_vine' || clearPath(m,zone,blocked,0));
     return {state:{...timers,attackT,attackCd:attackT?0:spec.rest},hit,
       step:moving?{vx,vy,radius:4.5 as const,animation:0}:null};
   }
@@ -42,8 +49,12 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     return null;
   }
   if(player.invulnT>=1.5||!clearPath(m,player,blocked,kind==='cave_bat'?4.5:0))return rest(0);
+  // The orb flies ten pixels above the feet. A clear walking lane need not be a clear shot.
+  if(kind==='lantern_wisp' && (blocked(m.x,m.y-10,0) ||
+      !clearPath({x:m.x,y:m.y-10},{x:player.x,y:player.y-10},blocked,0)))return null;
   const angle=Math.atan2(delta.dy,delta.dx);
-  const targetX=kind==='bristle_boar'?m.x+spec.reach*Math.cos(angle):player.x;
-  const targetY=kind==='bristle_boar'?m.y+spec.reach*Math.sin(angle):player.y;
+  const straight=kind==='bristle_boar'||kind==='reed_serpent';
+  const targetX=straight?m.x+spec.reach*Math.cos(angle):player.x;
+  const targetY=straight?m.y+spec.reach*Math.sin(angle):player.y;
   return {state:{...timers,targetX,targetY,dir:facing(delta.dx,delta.dy),castT:spec.windup},step:null,hit:false};
 }

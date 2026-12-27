@@ -1,6 +1,6 @@
 // 魔物掉落表（v1.5）：普通怪以素材为主，只有少数怪会直接掉金币；素材卖给行商换金币。
 // 纯函数 + 传入 rng，便于试玩脚本用固定种子统计掉落率。
-import type { MonsterKind, MonsterRole } from '../data';
+import { wildKind, type MonsterKind, type MonsterRole } from '../data';
 
 export type DropKind = 'coin' | 'herb' | 'gel' | 'ear';
 
@@ -24,8 +24,8 @@ export function rollMonsterDrops(subject: DropSubject, rng: () => number): Drop[
 
   if (kind === 'eraser' || kind === 'goblin_king') return drops;
 
-  if (kind === 'cave_bat' || kind === 'bristle_boar' || kind === 'spore_mushroom' || kind === 'marsh_crab') {
-    if (kind === 'spore_mushroom' || kind === 'marsh_crab') add('herb',1);
+  if (wildKind(kind)) {
+    if (kind === 'spore_mushroom' || kind === 'marsh_crab' || kind === 'thorn_vine') add('herb',1);
     if (rng() < 0.35) add('coin',kind === 'bristle_boar' ? 4 : 2);
     return drops;
   }

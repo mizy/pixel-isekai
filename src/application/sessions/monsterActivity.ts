@@ -12,7 +12,7 @@ import {
 import { createActivitySchedule, type createDecisionBatch, monsterTurn, eraserTurn } from '../../characters';
 
 export const monsterActivityPort = sessionPort(
-  ['world', 'entities', 'simTick', 'player', 'rng', 'strongholds', 'story', 'monsters', 'mode', 'addToast',
+  ['world', 'flight', 'entities', 'simTick', 'player', 'rng', 'strongholds', 'story', 'monsters', 'mode', 'addToast',
     'saveNow', 'burst', 'setThought', 'updateEraser', 'monsterSuppressed', 'onFirstRespawn',
     'damagePlayer', 'damageAnchor'],
   [],
@@ -76,6 +76,13 @@ export function createMonsterActivity(
       const turn = batch ? batch.turn(index, actions, m, player, dt, samples, blocked)
         : monsterTurn(m, player, dt, samples, blocked);
       if (!turn || !actions.worldTurn(turn, session.world)) continue;
+      if ('shot' in turn && turn.shot) {
+        const shot = turn.shot;
+        const volley = session.entities.spawnProjectiles(1, () => ({
+          ...shot, trail:0, owner:'enemy', kind:'orb', dmg:m.dmg,
+        }));
+        if (volley) session.flight.append(...volley);
+      }
       if (turn.hit && (m.kind !== 'forest_wolf' || Math.hypot(m.x-m.targetX,m.y-m.targetY)<0.1))
         session.damagePlayer(m.dmg, m);
     }

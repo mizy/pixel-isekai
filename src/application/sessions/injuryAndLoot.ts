@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import { present, type DamageListener } from './battleFeedback';
-import { monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
+import { shellDamage, monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
 import { SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
@@ -116,6 +116,7 @@ export function createInjuryAndLoot(
     }
     if (source === 'sword') dmg += session.pages?.relics.setBonus() ?? 0;
     const { x, y } = m;
+    if (source === 'sword') dmg = shellDamage(m, session.player, dmg);
     const impact = monsterImpact(m, session.player, source, opts, m.hp <= dmg);
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision })) return null;

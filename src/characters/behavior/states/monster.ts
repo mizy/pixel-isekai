@@ -1,8 +1,7 @@
 import { wildTurn } from './wild';
-import { wildKind } from '../../../data';
 import { fieldBossTurn } from './fieldBoss';
 import { wolfTurn } from './wolf';
-import { ELITE_STRIKE, type Monster } from '../../../data';
+import { wildKind, ELITE_STRIKE, type Monster, type Projectile } from '../../../data';
 import { facing } from '../../appearance/facing';
 import { offset, type Position, type Blocked } from '../../movement/step';
 import { remaining } from '../../status/timers';
@@ -19,7 +18,12 @@ export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number,
   return planTurn(m, player, dt, rng, blocked);
 }
 
-export function planTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked,
+type PlannedTurn = NonNullable<ReturnType<typeof decide>> & {
+  readonly shot?: Readonly<Pick<Projectile,'x'|'y'|'vx'|'vy'|'life'>>;
+};
+export const planTurn: (...args: Parameters<typeof decide>) => PlannedTurn | null = decide;
+
+function decide(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked,
   candidate?: ReturnType<typeof monsterIntent>) {
   if (m.dead || !Number.isFinite(dt) || dt < 0) return null;
   const timers = { attackCd: remaining(m.attackCd, dt), idleT: m.idleT - dt };
@@ -58,7 +62,7 @@ export function planTurn(m: Wanderer, player: PlayerSight | null, dt: number, rn
   }
   if (intent.kind === 'face') {
     const { target } = intent;
-    const hit = !m.fieldBoss && intent.hit;
+    const hit = !m.fieldBoss && !wildKind(m.kind) && intent.hit;
     if (elite && hit) {
       return { state: { ...timers, eliteWindup: ELITE_STRIKE.windup, dir: facing(target.dx, target.dy) },
         step: null, hit: false } as const;

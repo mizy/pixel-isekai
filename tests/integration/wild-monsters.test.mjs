@@ -14,15 +14,20 @@ function scene(kind){
   const m=roster.attach(spawnMonster(rng,kind,0,0));
   const actions=roster.actions(m);
   const p={x:20,y:0,invulnT:0};
+  const shots=[];
   function tick(blocked=()=>false){
     roster.advanceTimers(m,1/60,'world');
     const turn=monsterTurn(m,p,1/60,rng,blocked);
     assert.equal(actions.worldTurn(turn,lane),true);
+    if(turn.shot)shots.push(turn.shot);
     return turn.hit;
   }
-  return {m,p,tick,actions,roster};
+  return {m,p,tick,actions,roster,shots};
 }
 for(const [kind,frames,inside,outside] of [
+  ['thorn_vine',42,[33,0],[33.01,0]],
+  ['reed_serpent',30,[36,6],[36,6.01]],
+  ['shell_beetle',36,[26,0],[-1,0]],
   ['cave_bat',27,[20,11],[20,11.01]],
   ['bristle_boar',45,[12,9],[12,9.01]],
   ['spore_mushroom',39,[0,32],[0,32.01]],
@@ -81,4 +86,44 @@ test('沼泽蟹斜向侧移，举螯后不跟踪，扇形外无伤',()=>{
   const z=wildZone('marsh_crab',{x:0,y:0,targetX:20,targetY:0});
   assert.equal(wildContact(z,{x:5,y:9}),false);
   assert.equal(wildContact(z,{x:5,y:8}),true);
+});
+test('甲壳虫合甲只防正面近战，转到背面、侧面或放下甲壳后恢复全伤',async()=>{
+  const {shellDamage}=await load('combat');
+  const {m,p,tick}=scene('shell_beetle');
+  assert.equal(shellDamage(m,p,9),9);
+  tick();
+  assert.equal(shellDamage(m,p,9),5);
+  assert.equal(shellDamage(m,{x:-1,y:0},9),9);
+  assert.equal(shellDamage(m,{x:0,y:10},9),9);
+  for(let i=0;i<36;i++)tick();
+  assert.equal(shellDamage(m,p,9),9);
+});
+test('藤兽与水蛇不追踪、不位移，锁定后通路受阻也不穿墙',()=>{
+  for(const kind of ['thorn_vine','reed_serpent']){
+    const {m,tick}=scene(kind);
+    tick();
+    for(let i=0;i<70;i++)assert.equal(tick(x=>x>5&&x<10),false);
+    assert.deepEqual([m.x,m.y],[0,0]);
+  }
+});
+test('提灯幽灵锁向后只在第 69 帧发出一颗光弹，发射本身不扣血',()=>{
+  const {tick,m,p,shots}=scene('lantern_wisp');
+  tick();
+  p.y=30;
+  for(let i=1;i<=90;i++){
+    assert.equal(tick(),false);
+    assert.equal(shots.length,i<69?0:1);
+    if(i===69)assert.equal(sampleMonsterAtlas(m.kind,m,0).column,9);
+  }
+  assert.deepEqual(shots[0],{x:0,y:-10,vx:68,vy:0,life:1.5});
+});
+test('光弹起手检查弹道高度，打断后旧弹不发射',()=>{
+  const {tick,m,shots,actions}=scene('lantern_wisp');
+  tick((x,y)=>y===-10&&x>5);
+  assert.equal(m.castT,0);
+  tick();
+  assert.equal(m.castT,0.85);
+  actions.rewrite(0.5,true);
+  for(let i=0;i<75;i++)tick(()=>true);
+  assert.equal(shots.length,0);
 });
