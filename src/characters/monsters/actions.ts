@@ -47,6 +47,17 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
+  // Outside perception range, an idle actor still consumes the same fixed
+  // ticks. Leave the decision tick and any movement to the regular planner.
+  function advanceIdle(dt: number) {
+    if (!live() || !duration(dt) || !(m.idleT > dt) ||
+        Math.hypot(m.targetX - m.x, m.targetY - m.y) > 3) return false;
+    write('idleT', m.idleT - dt);
+    if (m.attackCd !== 0) write('attackCd', Math.max(0, m.attackCd - dt));
+    m.moving = false;
+    return true;
+  }
+
   function worldTurn({ state, step }: WorldTurn, collision: Collision) {
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
@@ -141,7 +152,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || (m.role !== 'boss' && m.kind !== 'goblin_king' && m.bossPhase === undefined)) return null;
     return boss ??= createBossActions(m, live, resolve, write);
   }
-  return Object.freeze({ worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
+  return Object.freeze({ advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }
 
 export type MonsterActions = ReturnType<typeof createMonsterActions>;

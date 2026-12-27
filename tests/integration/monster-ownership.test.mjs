@@ -252,3 +252,39 @@ test('a new wander destination survives a blocked step, then eraser stops before
   assert.equal(actions.finishEraser(attack, collision), true);
   assert.deepEqual([eraser.attackT, eraser.attackCd, eraser.dir, eraser.moving], [0.4, 1.25, 'left', false]);
 });
+
+test('perception cadence preserves patrol collisions and behavior samples before engagement', () => {
+  function run(distance) {
+    const entities = entitiesForGame();
+    const m = entities.monster({ ...spawn(), idleT: 0.125 });
+    let samples = 0, collisions = 0, hits = 0;
+    const s = {
+      entities, player: { ...player, x: distance }, monsters: [m], mode: 'play',
+      world: {
+        circleBlocked: x => x < 0,
+        moveWithCollision(point, dx, dy) {
+          collisions++;
+          point.x = Math.min(15, point.x + dx);
+          point.y += dy;
+        },
+      },
+      rng: { behavior: () => (++samples * 0.17) % 1 },
+      monsterSuppressed: () => false,
+      damagePlayer() { hits++; },
+    };
+    const { updateMonsters } = createMonsterActivity(s);
+    for (let i = 0; i < 600; i++) updateMonsters(1 / 60);
+    const before = { ...m };
+    s.player.x = m.x + 5;
+    s.player.y = m.y;
+    updateMonsters(1 / 60);
+    const result = { before, after: { ...m }, samples, collisions, hits };
+    entities.dispose();
+    return result;
+  }
+  const full = run(210);
+  assert.ok(full.samples > 0 && full.collisions > 0);
+  assert.equal(full.hits, 1);
+  assert.deepEqual(run(600), full);
+  assert.deepEqual(run(1800), full);
+});

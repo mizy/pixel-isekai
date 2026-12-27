@@ -1,3 +1,4 @@
+import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import {
   COLOR,
@@ -45,9 +46,11 @@ export function createMonsterActivity(
       const m = enemies[index];
       const urgent = m.role === 'tide' || m.role === 'boss' || m.dead ||
         m.hurtT > 0 || m.attackT > 0 || (m.stunT ?? 0) > 0;
-      const dt = schedule(m, p, elapsed, urgent, m.aggroR);
-      if (dt === null) continue;
-      if (!session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
+      // Throttle perception only. Patrol choices share a deterministic stream
+      // with residents, so their decision ticks and collisions must stay exact.
+      const perceive = schedule(m, p, elapsed, urgent, m.aggroR) !== null;
+      const dt = elapsed;
+      if ((urgent || m.flashT || m.castT) && !session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
       if (m.role === 'tide') {
         if (!m.dead) session.updateEraser(m, dt);
         continue;
@@ -56,25 +59,20 @@ export function createMonsterActivity(
       // 这里只读取冻结结果并触发剧情与特效。
       const maySuppress = m.dead ? m.respawnT <= dt : m.role !== 'guard';
       const suppressed = maySuppress && session.monsterSuppressed(m);
-      const life = session.entities.advanceMonsterLife(m, dt, suppressed, m.role !== 'guard');
-      if (life === null) continue;
-      if (life.outcome === 'dead') continue;
-      if (life.outcome === 'respawned') {
-        session.burst(life.x, life.y - 8, '#b58cff', 8);
-        if (m.role === 'normal' || m.role === 'guard') {
-          session.onFirstRespawn(m);
+      if (m.dead || suppressed) {
+        const life = session.entities.advanceMonsterLife(m, dt, suppressed, m.role !== 'guard');
+        if (life?.outcome === 'respawned') {
+          present(() => session.burst(life.x, life.y - 8, '#b58cff', 8));
+          if (m.role === 'normal' || m.role === 'guard') session.onFirstRespawn(m);
         }
-        continue;
+        if (life?.outcome === 'suppressed') present(() => session.burst(life.x, life.y - 8, '#7fe7ff', 6));
+        if (life?.outcome !== 'active') continue;
       }
-      if (life.outcome === 'suppressed') {
-        session.burst(life.x, life.y - 8, '#7fe7ff', 6);
-        continue;
-      }
-      if (life.outcome !== 'active') continue;
       if (session.entities.consumeMonsterStun(m, dt)) continue;
       const actions = session.entities.monsterActions(m);
       if (!actions) continue;
-      const player = session.mode === 'play' ? p : null;
+      if (!perceive && actions.advanceIdle(dt)) continue;
+      const player = perceive && session.mode === 'play' ? p : null;
       const turn = batch ? batch.turn(index, actions, m, player, dt, samples, blocked)
         : monsterTurn(m, player, dt, samples, blocked);
       if (!turn || !actions.worldTurn(turn, session.world)) continue;
@@ -109,8 +107,8 @@ export function createMonsterActivity(
   function onFirstRespawn(m: Readonly<Monster>): void {
     if (!session.story.recordRespawn()) return;
     session.setThought('我怎么没被刷回去？', 3.6);
-    session.addToast('镇民见怪不怪：「魔物嘛，过一会儿就刷新了。」', COLOR.text);
-    session.burst(m.x, m.y - 8, '#b58cff', 12);
+    present(() => session.addToast('镇民见怪不怪：「魔物嘛，过一会儿就刷新了。」', COLOR.text));
+    present(() => session.burst(m.x, m.y - 8, '#b58cff', 12));
     session.saveNow();
   }
 

@@ -210,6 +210,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     attach,
     id: pool.id,
     resetRun() { releaseAll(); pool.resetIds(); },
+    revokeActions() { commands.clear(); },
     sync,
     release,
     releaseAll,

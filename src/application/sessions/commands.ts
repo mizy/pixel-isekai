@@ -212,6 +212,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   monsterId(m: Monster): number;
   projectileId(pr: Projectile): number;
   notifying(): boolean;
+  /** Bound to the acquired scene. Stale or non-member targets return null.
+   * Observer follow-ups return 'queued' and revalidate enrollment before settlement. */
   damageMonster(
     m: Monster,
     dmg: number,

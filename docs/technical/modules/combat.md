@@ -96,3 +96,7 @@ createCombat 的 accept 可注入弹道与目标的所属关系检查。生产�
 `const source = battle.events` 只代表此刻的场景。换场后通过新的 `battle.events.onHit(fn)` 订阅。旧 source 的 on、off、返回的退订函数和旧 resolveFire 都失效，即使新场景使用同一个 fn。销毁重复调用无效。弹道视图的阵营、元素、伤害及数值列均不可改写或重定义。跟踪对象留在应用的局内登记表中。施法前摇和飞行寿命由 data 的技能规则提供，表现预设只控制反馈。
 
 预测任务的 `ProjectileCompute` 仍只收容量、有效长度和按索引读取的函数。每台设备的执行器共享 compute 提供的三组槽位，每页保留自己的 CPU 掩码。取消先让所有旧任务失效，再逐页释放。某一页释放失败时继续释放其余页，最后上抛 AggregateError。迟到的初始化结果就地释放，异步清理异常记入控制台。
+
+### 弹道登记输入
+
+`roster.validateIncoming(rows)` 在获取容量前验证整批。只接受普通或空原型的自有数据字段，阵营、种类、元素、有限伤害与暴击标志按 Projectile 类型检查。访问器、继承模板和可变伤害对象抛出 TypeError。调用方可以先把模板展开到自有字段再生成弹道。直接 attach 和 sync 同样校验，错误输入不挤出旧成员。数值仍由 memory 的行池保存，未新增依赖。

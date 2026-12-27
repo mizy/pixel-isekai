@@ -1,3 +1,4 @@
+import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import {
   COLOR,
@@ -70,10 +71,10 @@ export function createExploration(
     const x = (def.tx + 0.5) * TILE;
     const y = (def.tz + 0.5) * TILE;
     const n = session.foundPoiCount();
-    session.addToast(`发现 · ${def.name}（${n}/${POI_TOTAL}）`, COLOR.gold);
-    session.addFloater(x, y - 32, '发现！', '#ffe89a');
-    session.burst(x, y - 8, '#ffe89a', 10);
-    session.audio.play('pickup');
+    present(() => session.addToast(`发现 · ${def.name}（${n}/${POI_TOTAL}）`, COLOR.gold));
+    present(() => session.addFloater(x, y - 32, '发现！', '#ffe89a'));
+    present(() => session.burst(x, y - 8, '#ffe89a', 10));
+    present(() => session.audio.play('pickup'));
   }
 
   function updateExploration(dt: number): void {
@@ -85,14 +86,14 @@ export function createExploration(
     const region = session.regionName();
     if (!session.seenRegions.includes(region)) {
       session.seenRegions.push(region);
-      session.addToast(`首次踏足 · ${region}`, COLOR.cyan);
       if (region !== '晨星镇') {
         session.bannerT = 2.8;
         session.bannerTitle = `首次踏足 · ${region}`;
         session.bannerSub = `发现点 ${session.foundPoiCount()}/${POI_TOTAL} · 区域 ${session.seenRegions.length}/${REGION_NAMES.length}`;
-        session.audio.play('quest');
       }
       session.saveNow();
+      present(() => session.addToast(`首次踏足 · ${region}`, COLOR.cyan));
+      if (region !== '晨星镇') present(() => session.audio.play('quest'));
     }
     // 靠近沿路发现点即记录（不必先交互）
     const p = session.player;
@@ -131,17 +132,17 @@ export function createExploration(
     }
     if(def.kind==='traveler'){
       session.pages.rescueTraveler();
-      session.addToast('旅人回到酒馆西侧 · 林缘旅人东四格有藤蔓，营地东四格夜里十点开市');
+      present(() => session.addToast('旅人回到酒馆西侧 · 林缘旅人东四格有藤蔓，营地东四格夜里十点开市'));
     }
     st.opened = true;
     if ((def.cooldownHours ?? 0) > 0) st.usedAbs = session.absTime() + (def.cooldownHours ?? 0);
     if (gained.length) {
-      session.addToast(`${def.name}：${gained.join(' · ')}`, COLOR.gold);
-      session.addFloater(x, y - 28, '收获', '#ffe89a');
-      session.burst(x, y - 8, '#ffe89a', 14);
-      session.audio.play('pickup');
+      present(() => session.addToast(`${def.name}：${gained.join(' · ')}`, COLOR.gold));
+      present(() => session.addFloater(x, y - 28, '收获', '#ffe89a'));
+      present(() => session.burst(x, y - 8, '#ffe89a', 14));
+      present(() => session.audio.play('pickup'));
     } else {
-      session.audio.play('menu');
+      present(() => session.audio.play('menu'));
     }
     session.saveNow();
   }

@@ -2,8 +2,80 @@ import { createWorldDetails, type Presentation, type WorldSceneQuery } from '../
 import { ACTIVE_SKILL_BY_ID, SPELL_EFFECTS } from '../../data';
 import type { PlayState } from './state';
 
+// Actors have owner-controlled getters. Copy membership only when it changes,
+// including same-length replacements. Never give a painter the owner's array.
+function membership<T>() {
+  let last: readonly T[] = Object.freeze([]);
+  return (rows: readonly T[]) => {
+    if (last.length === rows.length) {
+      let i = 0;
+      while (i < rows.length && last[i] === rows[i]) i++;
+      if (i === rows.length) return last;
+    }
+    return last = Object.freeze(rows.slice());
+  };
+}
+
+const empty = Object.freeze([]);
+function frozenCopies<T extends object>(rows: readonly T[]) {
+  if (!rows.length) return empty;
+  return Object.freeze(rows.map(row => Object.freeze({ ...row })));
+}
+
+function dungeonReader(game: PlayState) {
+  const members = membership<PlayState['monsters'][number]>();
+  let source: PlayState['dungeon'] = null;
+  let view: Presentation['dungeon'] = null;
+  return () => {
+    const dungeon = game.dungeon;
+    if (!dungeon) {
+      source = view = null;
+      return null;
+    }
+    const monsters = members(dungeon.monsters);
+    if (!view || source !== dungeon || view.monsters !== monsters || view.boss !== dungeon.boss) {
+      const { width, height, staticCanvas, roomAt, lamps } = dungeon.data;
+      const data = source === dungeon && view ? view.data :
+        Object.freeze({ width, height, staticCanvas, roomAt, lamps: frozenCopies(lamps) });
+      view = Object.freeze({ data, monsters, boss: dungeon.boss });
+      source = dungeon;
+    }
+    return view;
+  };
+}
+
+// The localhost preview owns debug setters, even on frozen objects. Strip
+// those setters from the player and the nested cooldown view before drawing.
+function playerReader(game: PlayState) {
+  let actor: PlayState['player'] | undefined;
+  let view: Presentation['player'];
+  function readOnly<T extends object>(source: T): Readonly<T> {
+    const fields = Object.getOwnPropertyDescriptors(source);
+    for (const field of Object.values<PropertyDescriptor>(fields)) {
+      if (field.set) field.set = undefined;
+    }
+    if ('skillCd' in fields) fields.skillCd.value = readOnly(fields.skillCd.value);
+    return Object.freeze(Object.create(null, fields));
+  }
+  return () => {
+    if (game.player !== actor) {
+      actor = game.player;
+      view = readOnly(actor);
+    }
+    return view;
+  };
+}
+
 // A stable port per game. Getters always see the current run, including after load.
 export function presentationFor(game: PlayState): Presentation {
+  const player = playerReader(game);
+  const monsters = membership<PlayState['monsters'][number]>();
+  const dungeon = dungeonReader(game);
+  let interactions: PlayState['interactables'] | undefined;
+  let points: Presentation['interactables'] = Object.freeze([]);
+  let discoveries: Presentation['poiFound'] = Object.freeze({});
+  let count = 0;
+  const landmarks = frozenCopies(game.landmarks);
   const input = Object.freeze({
     get touchMode() { return game.input.touchMode; },
     get panelOffset() { return game.input.panelOffset; },
@@ -44,18 +116,43 @@ export function presentationFor(game: PlayState): Presentation {
     set viewH(value: Presentation['viewH']) { game.viewH = value; },
     get assets() { return game.assets; },
     get cam() { return game.cam; },
-    get player() { return game.player; },
+    get player() { return player(); },
     get npcs() { return game.npcs; },
-    get monsters() { return game.monsters; },
+    get monsters() { return monsters(game.monsters); },
     get lockTarget() { return game.lockTarget; },
     get pickups() { return game.pickups; },
     get projectiles() { return game.projectiles; },
-    get floaters() { return game.floaters; },
-    get interactables() { return game.interactables; },
+    get floaters() { return frozenCopies(game.floaters); },
+    get interactables() {
+      if (interactions !== game.interactables) {
+        interactions = game.interactables;
+        points = Object.freeze(interactions.map(it => Object.freeze({
+          ...it, get x() { return it.x; }, get y() { return it.y; },
+          get herbActive() { return it.herbActive; }, get herbTimer() { return it.herbTimer; },
+        })));
+      }
+      return points;
+    },
     get equipment() { return game.equipment; },
     get strongholds() { return game.strongholds; },
     get tide() { return game.tide; },
-    get poiFound() { return game.poiFound; },
+    get poiFound() {
+      const rows = game.poiFound;
+      let size = 0;
+      for (const key in rows) {
+        const a = rows[key], b = discoveries[key];
+        if (!b || a.found !== b.found || a.opened !== b.opened || a.usedAbs !== b.usedAbs) { size = -1; break; }
+        size++;
+      }
+      if (size === count) return discoveries;
+      const next: PlayState['poiFound'] = Object.create(null);
+      count = 0;
+      for (const key of Object.keys(rows)) {
+        next[key] = Object.freeze({ ...rows[key] });
+        count++;
+      }
+      return discoveries = Object.freeze(next);
+    },
     get quest() { return game.quest; },
     get flags() { return game.flags; },
     get side() { return game.side; },
@@ -67,12 +164,12 @@ export function presentationFor(game: PlayState): Presentation {
     get shopMsg() { return game.shopMsg; },
     get items() { return game.items; },
     get skillSlots() { return game.skillSlots; },
-    get landmarks() { return game.landmarks; },
+    landmarks,
     get respawnCanvas() { return game.respawnCanvas; },
     get prologue() { return game.prologue; },
     get dialogue() { return game.dialogue; },
-    get thought() { return game.thought; },
-    get toasts() { return game.toasts; },
+    get thought() { return game.thought && Object.freeze({ ...game.thought }); },
+    get toasts() { return frozenCopies(game.toasts); },
     get bannerTitle() { return game.bannerTitle; },
     get bannerSub() { return game.bannerSub; },
     get bannerT() { return game.bannerT; },
@@ -89,11 +186,11 @@ export function presentationFor(game: PlayState): Presentation {
     get lowDetail() { return game.lowDetail; },
     get suppressImpacts() { return game.suppressImpacts; },
     get inDungeon() { return game.inDungeon; },
-    get dungeon() { return game.dungeon; },
+    get dungeon() { return dungeon(); },
     get jump() { return game.jump; },
     get dash() { return game.dash; },
     get pendingSkill() { return game.pendingSkill; },
-    get arcFx() { return game.arcFx; },
+    get arcFx() { return frozenCopies(game.arcFx); },
     playTimeLabel() { return game.playTimeLabel(); },
     get activeSkillUnlocked() { return game.activeSkillUnlocked; },
     get skillCooldown() { return game.skillCooldown; },
@@ -109,7 +206,7 @@ export function presentationFor(game: PlayState): Presentation {
     get clockLabel() { return game.clockLabel; },
     get regionName() { return game.regionName; },
     get nightFactor() { return game.nightFactor; },
-    get buildHud() { return game.buildHud; },
+    buildHud() { return game.hudView().data; },
     get buildInventory() { return game.buildInventory; },
     get titleView() { return game.titleView; },
     get slotsView() { return game.slotsView; },
@@ -149,6 +246,7 @@ export function presentationFor(game: PlayState): Presentation {
 }
 
 export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
+  const dungeon = dungeonReader(game);
   return Object.freeze({
     world: Object.freeze({
       get lamps() { return game.world.lamps; },
@@ -157,7 +255,7 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
       get npcSpawns() { return game.world.npcSpawns; },
     }),
     get mode() { return game.mode; },
-    get dungeon() { return game.dungeon; },
+    get dungeon() { return dungeon(); },
     get lowDetail() { return game.lowDetail; },
     get flags() { return game.flags; },
     get nightFactor() { return game.nightFactor; },

@@ -12,6 +12,7 @@ import {
   type StrongholdId,
 } from '../../data';
 import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } from '../../saves';
+import { explorationRowsAt } from '../../world';
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
@@ -138,7 +139,8 @@ export function createSaveSlots(
         ? [...data.explored]
         : Array.from({ length: EXPLORE_GRID }, () => 0);
     session.seenRegions = Array.isArray(data.seenRegions) ? [...data.seenRegions] : [];
-    if (!Array.isArray(data.explored) || data.explored.length !== EXPLORE_GRID) session.markExplored(true);
+    // Match the published game even before the first simulation step.
+    session.markExplored(true);
     session.applyStrongholdOccupation();
     if (session.tide.active && session.tide.strongholdId) {
       session.spawnTideWave(session.tide.strongholdId, session.tide.waveLeft, false);
@@ -241,7 +243,11 @@ export function createSaveSlots(
       return false;
     }
     if (!available(slot)) return false;
-    if (!session.slots.writeSlot(slot, res.data)) {
+    // A file import is immediately observable through the slot, even before load.
+    const { player, explored } = res.data;
+    const rows = [...explored];
+    for (const { row, bits } of explorationRowsAt(player.x, player.y, rows)) rows[row] = bits;
+    if (!session.slots.writeSlot(slot, { ...res.data, explored: rows })) {
       session.slotMsg = '导入失败：浏览器无法写入本地存档（localStorage 不可用）';
       return false;
     }

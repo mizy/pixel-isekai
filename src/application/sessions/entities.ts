@@ -45,14 +45,20 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
   // volley is visible to the scene or to a nested spawn.
   function spawnProjectiles(count: number, make: (index: number) => Projectile) {
     if (!canSpawnProjectiles(count)) return null;
+    const scene = generation();
     reserved += count;
     let batch: Projectile[];
     try {
-      batch = Array.from({ length: count }, (_, i) => make(i));
+      const inputs = Array.from({ length: count }, (_, i) => make(i));
+      shots.validateIncoming(inputs);
+      // Stage the entire volley before acquiring a single slot. The producer
+      // cannot retain access to a live shot or alter its defaults after spawn.
+      batch = inputs.map(({ x, y, vx, vy, life, trail, owner, element, kind, dmg, crit, target }) =>
+        ({ x, y, vx, vy, life, trail, owner, element, kind, dmg, crit, target }));
     } finally {
       reserved -= count;
     }
-    if (disposed) return null;
+    if (disposed || generation() !== scene || !canSpawnProjectiles(count)) return null;
     return batch.map(projectile);
   }
   let monsterPeak = 0,
@@ -65,6 +71,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
   function projectile(value: Projectile) {
     if (!shots.has(value) && !canSpawnProjectiles(1)) throw new RangeError('Session entity capacity exceeded');
     const fresh = !shots.has(value);
+    if (fresh) shots.validateIncoming([value]);
     const target = value.target;
     // Target identity stays in this run. Never publish the actor through a shot.
     const result = shots.attach(target ? { ...value, target: undefined } : value);
@@ -85,6 +92,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
       nextProjectileId = 1;
       pendingFire = undefined;
     },
+    revokeMonsterActions: monsters.revokeActions,
     releaseMonster: monsters.release,
     monster,
     monsterId: monsters.id,

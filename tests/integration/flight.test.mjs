@@ -288,3 +288,34 @@ test('session skips stale shots and settles a final-step hit at first contact on
   assert.equal(live.x, 26);
   assert.equal(stale.x, 4);
 });
+
+test('inherited defaults, accessors and malformed rows cannot partially enroll a volley', () => {
+  const { roster } = shotRoster(3);
+  const original = roster.attach(shot());
+  const entities = createEntities(createCpuArena(192 * 1024));
+  const defaults = { owner: 'player', dmg: 7, element: 'fire' };
+  const inherited = Object.assign(Object.create(defaults), numbersOnly());
+  let reads = 0;
+  function numbersOnly() { return { x: 4, y: 6, vx: 30, vy: 0, life: 1, trail: 0 }; }
+  for (const invalid of [inherited, shot({ dmg: { valueOf: () => 91 } }),
+    { ...shot(), get target() { reads++; return {}; } }, shot({ life: '1' })]) {
+    const good = shot({ dmg: 7 });
+    assert.throws(() => roster.attach(invalid), TypeError);
+    assert.throws(() => roster.sync([good, invalid]), TypeError);
+    assert.ok(roster.has(original));
+    assert.equal(roster.size(), 1);
+    assert.throws(() => entities.spawnProjectiles(2, i => i ? invalid : good), TypeError);
+    assert.equal(entities.projectileCount(), 0);
+    assert.equal(Object.isFrozen(good), false);
+  }
+  assert.equal(reads, 0);
+  const input = { ...numbersOnly(), ...defaults };
+  const [live] = entities.spawnProjectiles(1, () => input);
+  defaults.owner = input.owner = 'enemy';
+  defaults.dmg = input.dmg = 91;
+  assert.deepEqual([live.owner, live.element, live.dmg], ['player', 'fire', 7]);
+  assert.equal(Reflect.set(live, 'dmg', 91), false);
+  assert.equal(entities.projectileCount(), 1);
+  roster.releaseAll();
+  entities.dispose();
+});

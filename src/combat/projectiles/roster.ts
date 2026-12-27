@@ -14,7 +14,37 @@ export interface ProjectileAdvanceReceipt extends FlightStep {
 
 export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
   const pool = createRowPool<ProjectileNumericField, Projectile>(arena, capacity, PROJECTILE_NUMERIC_FIELDS, 'immutable');
-  const { attach, sync, release, releaseAll, has, size } = pool;
+  const { release, releaseAll, has, size } = pool;
+
+  // A frozen row must never inherit mutable defaults. Check descriptors before
+  // reading any producer fields, including optional homing and damage metadata.
+  function validateIncoming(group: readonly Projectile[]) {
+    pool.validateIncoming(group);
+    for (const value of group) {
+      if (has(value)) continue;
+      const prototype = Object.getPrototypeOf(value);
+      if (prototype !== Object.prototype && prototype !== null)
+        throw new TypeError('Inherited projectile configuration');
+      for (const key of ['owner', 'element', 'kind', 'dmg', 'crit', 'target'] as const) {
+        if (key in value && !Object.hasOwn(value, key)) throw new TypeError('Inherited projectile field');
+      }
+      if ((value.dmg !== undefined && !Number.isFinite(value.dmg)) ||
+          (value.crit !== undefined && typeof value.crit !== 'boolean') ||
+          (value.owner !== undefined && value.owner !== 'player' && value.owner !== 'enemy') ||
+          (value.element !== undefined && value.element !== 'fire' && value.element !== 'ice') ||
+          (value.kind !== undefined && value.kind !== 'fireball' && value.kind !== 'orb'))
+        throw new TypeError('Invalid projectile configuration');
+    }
+  }
+  function attach(value: Projectile): Readonly<Projectile> {
+    if (!has(value)) validateIncoming([value]);
+    return pool.attach(value);
+  }
+  function sync(first: readonly Projectile[], second?: readonly Projectile[]) {
+    validateIncoming(first);
+    if (second) validateIncoming(second);
+    pool.sync(first, second);
+  }
   /**
    * Advance one enrolled shot by `dt`: life, optional homing steering toward
    * `steerToward`, position and trail. Returns a frozen receipt, or null when
@@ -60,7 +90,7 @@ export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
     pool.write(projectile, 'y', y);
     return Object.freeze({ x, y });
   }
-  return Object.freeze({ attach: (value: Projectile): Readonly<Projectile> => attach(value), sync, validateIncoming: pool.validateIncoming, release, releaseAll, has, size, advance, contact });
+  return Object.freeze({ attach, sync, validateIncoming, release, releaseAll, has, size, advance, contact });
 }
 
 export type ProjectileRoster = ReturnType<typeof createProjectileRoster>;

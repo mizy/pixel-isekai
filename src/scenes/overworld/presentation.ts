@@ -83,7 +83,11 @@ type Frame = Readonly<{
   lowDetail: boolean;
   suppressImpacts: boolean;
   inDungeon: boolean;
-  dungeon: Readonly<{data: DungeonData; boss: Monster | null; monsters: readonly Monster[]}> | null;
+  dungeon: Readonly<{
+    data: Readonly<Pick<DungeonData, 'width' | 'height' | 'staticCanvas' | 'roomAt' | 'lamps'>>;
+    boss: Readonly<Monster> | null;
+    monsters: readonly Readonly<Monster>[];
+  }> | null;
   jump: Readonly<{t: number; total: number}> | null;
   dash: Readonly<{vx: number; vy: number}> | null;
   pendingSkill: PendingSkill | null;

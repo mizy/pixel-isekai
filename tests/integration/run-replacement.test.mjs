@@ -389,3 +389,95 @@ test('in-flight and retired projectile queries cannot change authoritative conta
   assert.deepEqual({ ...shot }, last);
   assert.equal(next.element, 'ice');
 });
+
+test('two presentation readers cannot change membership, interaction state or discoveries', async t => {
+  const { presentationFor } = (await runnerImport(resolve('src/application/sessions/presentation.ts'), { configFile: false })).module;
+  const { game: g } = setup(t).current();
+  const point = g.poiState('camp_north');
+  const view = presentationFor(g), second = presentationFor(g);
+  const first = view.monsters, before = view.poiFound;
+  const prior = g.collectSave(0).discoveries;
+  const events = [];
+  g.onDamage(e => events.push(e));
+  assert.equal(first, view.monsters);
+  assert.equal(Reflect.set(first, 'length', 0), false);
+  assert.equal(Reflect.set(first, 0, first[1]), false);
+  assert.equal(Reflect.deleteProperty(second.monsters, '0'), false);
+  assert.equal(Reflect.set(view.interactables[0], 'x', -1), false);
+  assert.equal(Reflect.set(before, 'camp_north', {}), false);
+  assert.equal(Reflect.set(second.poiFound.camp_north, 'opened', true), false);
+  assert.equal(Reflect.deleteProperty(before, 'camp_north'), false);
+  assert.deepEqual(g.collectSave(0).discoveries, prior);
+  assert.deepEqual(g.activeMonsters(), first);
+  assert.deepEqual(events, []);
+  point.opened = true;
+  assert.equal(before.camp_north.opened, false);
+  assert.equal(view.poiFound.camp_north.opened, true);
+  assert.equal(second.poiFound.camp_north.opened, true);
+  g.monsters.reverse();
+  assert.equal(first[0], view.monsters.at(-1));
+  assert.notEqual(first[0], view.monsters[0]);
+});
+
+test('returning to an identical roster never revives combat commands or queued target actions', async t => {
+  const { game: g, runtime } = setup(t).current();
+  const m = g.monsters[0], hp = m.hp, original = g.monsters;
+  const hit = g.damageMonster, kill = g.killMonster, cast = g.castFireball, skill = g.tryActiveSkill;
+  const action = g.entities.monsterActions(m);
+  const state = () => [m.hp, m.dead, g.player.exp, g.quest.totalKills, g.items.ink, g.projectiles.length];
+  const events = [];
+  g.onDamage(() => events.push('old'));
+  const before = state();
+  g.monsters = original.slice(1);
+  g.resetScene();
+  assert.equal(g.damageMonster(m, 50, 'sword'), null);
+  g.killMonster(m);
+  g.monsters = original;
+  g.resetScene();
+  g.onDamage(e => events.push(e.dmg));
+  await Promise.resolve();
+  assert.equal(hit(m, 50, 'sword'), null);
+  assert.equal(skill('fire', 0), 'inactive');
+  kill(m);
+  cast('ice');
+  assert.equal(action.rewrite(2, false), false);
+  assert.deepEqual(state(), before);
+  assert.deepEqual(events, []);
+  g.onDamage(() => g.damageMonster(m, 50, 'skill'));
+  assert.equal(g.damageMonster(m, 1, 'sword'), 1);
+  g.monsters = original.slice(1);
+  runtime.advance(1 / 60, () => {});
+  assert.deepEqual(events, [1]);
+  assert.equal(m.hp, hp - 1);
+});
+
+test('first visit commits once despite failed feedback and lets later simulation continue', t => {
+  const { game: g } = setup(t).current();
+  const log = t.mock.method(console, 'error', () => {});
+  let visits = 0;
+  g.addToast = text => { if (text.startsWith('首次踏足')) { visits++; throw Error('toast'); } };
+  g.updateExploration(1);
+  g.updateExploration(1);
+  assert.equal(g.seenRegions.length, 1);
+  assert.equal(visits, 1);
+  assert.equal(log.mock.callCount(), 1);
+  assert.equal(g.damageMonster(g.monsters[0], 1, 'sword'), 1);
+});
+
+test('v6 and v7 loads reveal the player neighborhood before a tick, including absent and empty rows', t => {
+  for (const version of [6, 7]) for (const missing of [true, false]) {
+    const runs = setup(t);
+    const data = defaultSave(1);
+    data.version = version;
+    data.player.x = data.player.y = 320;
+    if (missing) delete data.explored;
+    runs.saves.set(1, data);
+    assert.ok(runs.current().game.loadSlot(1));
+    const g = runs.current().game;
+    assert.equal(g.simTick, 0);
+    const rows = g.collectSave(1).explored;
+    assert.equal(rows.reduce((n, bits) => n + bits.toString(2).split('1').length - 1, 0), 9);
+    assert.equal(g.markExplored(), false);
+    assert.deepEqual(g.collectSave(1).explored, rows);
+  }
+});

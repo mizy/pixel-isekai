@@ -1,3 +1,4 @@
+import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
@@ -35,11 +36,11 @@ export function createMovement(
       x: Math.max(margin, Math.min(WORLD - margin, p.x)),
       y: Math.max(margin, Math.min(WORLD - margin, p.y)),
     });
-    session.addToast(
+    present(() => session.addToast(
       '卫兵·罗兰拦住你：「世界边缘不是新人该去的——先去西北边蓝顶的公会找米拉登记！」',
       COLOR.gold,
-    );
-    session.addToast('你退了回来。……这地方连边缘都像没画完。', COLOR.textDim);
+    ));
+    present(() => session.addToast('你退了回来。……这地方连边缘都像没画完。', COLOR.textDim));
   }
 
   function movePlayer(dt: number): void {
@@ -108,13 +109,13 @@ export function createMovement(
     session.input.takeClick();
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
     if (session.worldClock.advance(dt)) {
-      if(session.pages.midnight())session.addToast('午夜 · 未定稿的笔迹褪去了');
+      if(session.pages.midnight())present(() => session.addToast('午夜 · 未定稿的笔迹褪去了'));
       session.onNewDay();
     }
     if(onLake(session.player.x,session.player.y)&&session.player.y<1088&&!moonlit(session.day,session.hours)){
       session.motion.teleport({x:3080,y:1096});
       session.pages.clear();
-      session.addToast('月色褪去，浪花将你送回岸边。');
+      present(() => session.addToast('月色褪去，浪花将你送回岸边。'));
     }
     session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);
@@ -142,13 +143,13 @@ export function createMovement(
     ) {
       const { name, gained, count } = session.pendingIncome.shift()!;
       const detail = count > 1 ? ` ${count} 次\n每次 ${gained}` : `\n${gained}`;
-      session.addToast(`${name} · 据点产出${detail}`, '#b9b2ff');
+      present(() => session.addToast(`${name} · 据点产出${detail}`, '#b9b2ff'));
     }
 
     // 按键：面板 / 暂停 / 药水
     if (session.pressed('b') || session.pressed('tab')) {
       session.mode = 'panel';
-      session.audio.play('menu');
+      present(() => session.audio.play('menu'));
       return;
     }
     if (session.pressed('escape') || session.pressed('p')) {
@@ -156,7 +157,7 @@ export function createMovement(
       session.mode = 'pause';
       session.focus.select('pause', 0);
       session.pauseConfirm = null;
-      session.audio.play('menu');
+      present(() => session.audio.play('menu'));
       return;
     }
     if (session.pressed('h')) session.drinkPotion();
@@ -181,10 +182,10 @@ export function createMovement(
       session.regionName() !== '晨星镇' &&
       session.regionName() !== '世界边缘'
     ) {
-      session.addToast(
+      present(() => session.addToast(
         '还没置办齐行头——回晨星镇找格伦（短剑）/莉莉（旧冒险装）/露娜（火球）补齐，米拉才给清剿委托。',
         COLOR.gold,
-      );
+      ));
     }
 
     session.updateNpcs(dt);
@@ -198,7 +199,7 @@ export function createMovement(
         it.herbTimer = (it.herbTimer ?? 0) - dt;
         if ((it.herbTimer ?? 0) <= 0) {
           it.herbActive = true;
-          session.burst(it.x, it.y - 4, '#b8ffd0', 6);
+          present(() => session.burst(it.x, it.y - 4, '#b8ffd0', 6));
         }
       }
     }
@@ -224,7 +225,7 @@ export function createMovement(
       if(frame){
         session.motion.teleport(frame);
         session.vitals.heal(Math.max(0,frame.hp-session.player.hp));
-        session.addToast('撤销 · 伤势与位置已恢复');
+        present(() => session.addToast('撤销 · 伤势与位置已恢复'));
         session.saveNow();
         return true;
       }
@@ -247,7 +248,7 @@ export function createMovement(
 
     if (session.pressed('b') || session.pressed('tab')) {
       session.mode = 'panel';
-      session.audio.play('menu');
+      present(() => session.audio.play('menu'));
       return;
     }
     if (session.pressed('escape') || session.pressed('p')) {
@@ -255,7 +256,7 @@ export function createMovement(
       session.mode = 'pause';
       session.focus.select('pause', 0);
       session.pauseConfirm = null;
-      session.audio.play('menu');
+      present(() => session.audio.play('menu'));
       return;
     }
     if (session.pressed('h')) session.drinkPotion();

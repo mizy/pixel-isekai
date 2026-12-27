@@ -40,7 +40,8 @@ export function createNpcActivity(
     if (!Number.isFinite(elapsed) || elapsed < 0) return;
     const { rain } = townWeather(session.hours);
     for (const n of session.npcs) {
-      const dt = schedule(n, session.player, elapsed);
+      // A walker can choose a new destination and consume behavior RNG this tick.
+      const dt = schedule(n, session.player, elapsed, !!(n.wander || n.customClip || n.animT || n.hurtT || n.flashT));
       if (dt === null) continue;
       session.residents.advance(n, session.player, dt, rain ? (n.id === "pip" ? 20 : 10) : session.hours, navigation);
     }

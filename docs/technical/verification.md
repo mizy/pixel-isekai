@@ -143,3 +143,7 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 先运行 `pnpm test` 和 `pnpm build`。再用 `node tests/e2e/foundation.mjs` 和 `node tests/e2e/living-pages.mjs` 在正式构建的独立 Chrome 预览中检查基础玩法和补绘。街道往返先通过交互完成断桥。两条路线的等待上界按距离和初始步速 24 像素每秒计算，保持原落点、碰撞、缓存和对白断言。
 
 `tests/integration/gameplay-presets.test.mjs` 对照真实与替换的表现预设，检查命中时刻和次数。run-replacement 覆盖旧场景订阅与只读弹道，forecast-backend 和 forecast-lease 覆盖释放异常、逆序完成、三组槽位及满槽拒绝。桌面降速和触屏模拟单独记录，真机与独立验收仍需单独取证。
+
+### v1.15.2 场景与跨版本复核
+
+运行 `node --test tests/integration/{flight,run-replacement,monster-ownership,streaming}.test.mjs` 检查继承与批内坏行、双展示读者、当前成员、跨场命令、故障提示、读档首步、远距巡逻及跨帧快照。再运行完整验证。正式构建使用 `GITHUB_SHA=$(git rev-parse HEAD) pnpm build`。用相同输入和种子分开比较 v6 和 v7 来源三槽的即时保存、重载、下一步，以及 0、1、60、180、600 步时的行为流、位置和结算。保留版本字段和原始差异。

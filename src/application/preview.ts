@@ -77,8 +77,9 @@ export function exposePreview(
         if (key === 'items' || key === 'flags' || key === 'quest') return fixture[key];
         const value = Reflect.get(target, key);
         if (typeof value !== 'function') return value;
+        const scene = target.sceneGeneration();
         return (...args: unknown[]) => {
-          if (target !== current().game) return false;
+          if (target !== current().game || target.sceneGeneration() !== scene) return false;
           return Reflect.apply(value, target, args);
         };
       },

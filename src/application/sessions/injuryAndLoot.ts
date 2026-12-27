@@ -9,7 +9,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['pages', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['activeMonsters', 'pages', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
@@ -30,6 +30,7 @@ export function createInjuryAndLoot(
     | 'player'
     | 'motion'
     | 'vitals'
+    | 'activeMonsters'
     | 'activeCollision'
     | 'onBossDefeated'
     | 'killMonster'
@@ -104,7 +105,7 @@ export function createInjuryAndLoot(
       const copy = { ...opts };
       if (!enrollment || !enqueue) return null;
       enqueue(() => {
-        if (scene === listeners && enrollment === session.entities.monsterActions(m))
+        if (scene === listeners && enrollment === session.entities.monsterActions(m) && session.activeMonsters().includes(m))
           damageMonster(m, dmg, source, copy);
       });
       return 'queued';

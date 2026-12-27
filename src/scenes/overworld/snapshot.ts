@@ -136,31 +136,37 @@ export function createSceneSnapshot(source: SceneSnapshotSource): SceneSnapshot 
   return collect(source);
 }
 
-/** The cache holds frozen values only. Unchanged sleeping monsters share their last snapshot. */
+/** Cache only complete frozen values. A retained frame never points at a live actor. */
 export function createSnapshotReader() {
-  const cached = new WeakMap<Monster, SceneActorSnapshot>();
+  const cached = new WeakMap<AnimState, SceneActorSnapshot>();
   return (source: SceneSnapshotSource) => collect(source, cached);
 }
 
-function collect(source: SceneSnapshotSource, cached?: WeakMap<Monster, SceneActorSnapshot>): SceneSnapshot {
-  const actors: SceneActorSnapshot[] = [snapshotActor('player', 'player', 'player', source.player)];
-  for (const n of source.npcs) actors.push(snapshotActor('npc:' + n.id, 'npc', n.sprite, n));
+type ActorCache = WeakMap<AnimState, SceneActorSnapshot>;
+
+function readActor(
+  cache: ActorCache | undefined, actor: Readonly<AnimState>, id: string, kind: SnapshotActorKind,
+  type: string, telegraph = false,
+) {
+  const prior = cache?.get(actor);
+  const a = prior?.animation;
+  if (prior && a && !actor.customClip && !a.customClip && prior.id === id && prior.kind === kind &&
+      prior.type === type && prior.x === actor.x && prior.y === actor.y && prior.facing === actor.dir &&
+      !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
+      a.attackT === actor.attackT && a.castT === actor.castT && a.hurtT === actor.hurtT &&
+      a.flashT === actor.flashT && a.phase === actor.phase) return prior;
+  const value = snapshotActor(id, kind, type, actor, telegraph);
+  cache?.set(actor, value);
+  return value;
+}
+
+function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapshot {
+  const actors: SceneActorSnapshot[] = [readActor(cached, source.player, 'player', 'player', 'player')];
+  for (const n of source.npcs) actors.push(readActor(cached, n, 'npc:' + n.id, 'npc', n.sprite));
   for (const m of source.monsters) {
     if (m.dead) continue;
-    const id = 'monster:' + source.monsterId(m);
     const telegraph = m.bossTelegraph !== undefined && m.bossTelegraph > 0;
-    const prior = cached?.get(m);
-    const a = prior?.animation;
-    if (prior && a && !m.customClip && !a.customClip && prior.id === id && prior.type === m.kind &&
-        prior.x === m.x && prior.y === m.y && prior.facing === m.dir && !!prior.telegraph === telegraph &&
-        a.moving === m.moving && a.animT === m.animT && a.attackT === m.attackT && a.castT === m.castT &&
-        a.hurtT === m.hurtT && a.flashT === m.flashT && a.phase === m.phase) {
-      actors.push(prior);
-    } else {
-      const value = snapshotActor(id, 'monster', m.kind, m, telegraph);
-      cached?.set(m, value);
-      actors.push(value);
-    }
+    actors.push(readActor(cached, m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph));
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({

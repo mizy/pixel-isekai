@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { load } from './load.mjs';
-import { scenes, FAKE_ASSETS, queryOf, snapshotOf, monster } from './visual-fixtures.mjs';
+import { scenes, FAKE_ASSETS, queryOf, snapshotOf, monster, playerAt } from './visual-fixtures.mjs';
 
 const { createTerrainChunks, MAX_CHUNK_CACHE, CHUNK_PX: size, createWorldQuery, strongholdIncome } = await load('world');
 
@@ -235,4 +235,27 @@ test('wind glyphs keep earlier frames and reuse their texture after camera and p
   assert.equal(at(0.25, 130).texture.source, first.texture.source);
   assert.notEqual(at(0.25, 0, 2), first);
   assert.deepEqual([first.x, first.y, first.width, bakes], [8, 16, 8, 2]);
+});
+
+test('unchanged actors share only frozen snapshots, motion and membership cannot overwrite old frames', () => {
+  const read = scenes.createSnapshotReader();
+  const player = playerAt(), npc = { ...playerAt(), id: 'guest', sprite: 'mira' };
+  const source = {
+    player, npcs: [npc], monsters: [], projectiles: [], sceneId: 'world', tick: 0, time: 0,
+    camera: { x: 0, y: 0 }, viewport: { width: 480, height: 270 },
+  };
+  const first = read(source), same = read(source);
+  assert.equal(first.actors[1], same.actors[1]);
+  assert.equal(Reflect.set(first.actors[1].animation, 'animT', 7), false);
+  const oldX = npc.x;
+  npc.x++;
+  npc.customClip = { id: 'gesture', seconds: 0.1 };
+  const moving = read(source);
+  npc.customClip.seconds = 0.3;
+  assert.equal(moving.actors[1].animation.customClip.seconds, 0.1);
+  assert.equal(read(source).actors[1].animation.customClip.seconds, 0.3);
+  assert.equal(first.actors[1].x, oldX);
+  assert.equal(moving.actors[1].x, oldX + 1);
+  assert.equal(read({ ...source, npcs: [], sceneId: 'dungeon' }).actors.length, 1);
+  assert.equal(first.actors.length, 2);
 });
