@@ -327,6 +327,25 @@ export async function playNightTide({
     g.items.coin = Math.max(g.items.coin, 100);
     g.skillSel = 0;
   });
+  // Elite finds precede shop weapons. Navigate the visible choices again after each equip.
+  async function selectOffer(id) {
+    const count = await page.evaluate(() => window.__pixelIsekai.game.buildInventory().choices.length);
+    for (let i = 0; i < count; i++) {
+      const selected = await page.evaluate(() => {
+        const inv = window.__pixelIsekai.game.buildInventory();
+        const card = inv.choices[inv.choice];
+        return { id: card.id, owned: card.owned, purchase: inv.weaponBudget.purchase };
+      });
+      if (selected.owned && selected.purchase !== null) throw Error('Owned weapon quoted for purchase');
+      if (selected.id === id) {
+        if (selected.owned) throw Error('Expected unowned offer: ' + id);
+        return;
+      }
+      await press('d', 160);
+    }
+    throw Error('Unreachable weapon offer: ' + id);
+  }
+  await selectOffer('iron_sword');
   const quoteBeforePurchase = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     const coin = g.items.coin;
@@ -351,6 +370,7 @@ export async function playNightTide({
     s.equipment.weapon === 'iron_sword' && s.ownedWeapons.includes('iron_sword') && s.swordDmg > 6,
     { eq: s.equipment, owned: s.ownedWeapons, dmg: s.swordDmg },
   );
+  await selectOffer('gale_dualblade');
   await press('Enter', 300);
   s = await state();
   check(
