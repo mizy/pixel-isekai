@@ -40,8 +40,7 @@ type Decoration = {
 };
 export function decorateLakeShore({props,addLamp}: Decoration): void {
   // Passable markers use the same small roadside scenery convention as the
-  // original world. Do not place solid-looking buildings until safe old-save
-  // relocation in the region is available.
+  // original world. The separate lake-village placement owns solid dwellings.
   props.push(
     {kind:'sign',x:tileToWorld(169),y:tileToWorld(96)+8,variant:1},
     {kind:'sign',x:tileToWorld(189.5),y:tileToWorld(71)+8,variant:1},

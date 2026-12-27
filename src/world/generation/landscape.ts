@@ -3,6 +3,7 @@ import { FOREST_TRAIL_POINTS, PLACES } from '../../data';
 import { NS, T, hash2, tileToWorld } from './tiles';
 import { paintNorthRoad } from './north-road';
 import { paintLakeShore } from './lake-shore';
+import { paintLakeVillage } from './lake-village';
 
 // Version, dimensions and bridge presence precede two contiguous byte planes.
 // This buffer is exclusively owned by a single region, never by a live arena.
@@ -248,6 +249,7 @@ export function generateLandscape(): ArrayBuffer {
   fillG(186, 70, 3, 25, T.DIRT);
   paintNorthRoad({ getG, setG });
   paintLakeShore({ getG, setG });
+  paintLakeVillage({ getG, setG });
   // 镇东农田：田埂土路（与东西官道、南北田道分开）
   fillG(219, 146, 5, 62, T.DIRT);
   fillG(190, 174, 62, 3, T.DIRT);
