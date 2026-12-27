@@ -15,7 +15,9 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
   const arena = createCpuArena(bytes);
   const scheduler = createScheduler();
   const region = prepareWorld();
-  const forecast = createProjectileForecast(scheduler, compute);
+  // A microtask cannot complete a next-step readback inside this synchronous loop.
+  let finalStep = true;
+  const forecast = createProjectileForecast(scheduler, compute, () => finalStep);
   const intents = createIntentQueue<Intent>();
   let nextStep: Array<() => void> = [];
   const deferred = new Set<() => void>();
@@ -30,10 +32,12 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
     if (disposed || running) throw new Error('Invalid session step');
     running = true;
     try {
-      clock.advance(seconds, (dt, tick) => {
+      clock.advance(seconds, (dt, tick, last) => {
+        finalStep = last;
         intents.consume(tick, dt, step);
       });
     } finally {
+      finalStep = true;
       running = false;
     }
     function step(tick: number, dt: number, commands: readonly Intent[]) {

@@ -343,6 +343,10 @@ function convertWorldScene(
   };
 }
 
+export function worldSceneId(scene: SceneSnapshot['sceneId'], generation: number, run?: number) {
+  return scene + '-' + generation + (run ? '-' + run : '');
+}
+
 /** One cache per run. Only immutable patches and content bindings span frames. */
 export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAtlasAssets) {
   let atlas: ActorSheets | undefined;
@@ -399,7 +403,7 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
       snapshot, assets, source.heroCell(), source.heroPose(), cells, ground, sprites, source.monsterFrame,
     );
     if (!scene) return null;
-    const sceneId = snapshot.sceneId + '-' + next + (source.run ? '-' + source.run : '');
+    const sceneId = worldSceneId(snapshot.sceneId, next, source.run);
     const lighting = worldLighting(snapshot, source, source.world.lamps);
     if (source.details) for (const detail of source.details(snapshot, generation, !!lighting, source.lightBlocked)) sprites.push(detail);
     const refraction = !source.lowDetail;

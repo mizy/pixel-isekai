@@ -21,12 +21,12 @@ export interface TitleMenuView {
 }
 
 /** 行数变化时保持菜单居中。场景命中和绘制共用逻辑像素。 */
-export const TITLE_UI = {
+export const TITLE_UI = Object.freeze({
   x: 118, y: 94, w: 244, h: 36, gap: 5,
   rowY(index: number, count: number) {
     return this.y + index * (this.h + this.gap) + (count < 3 ? 16 : 0);
   },
-} as const;
+} as const);
 
 export function drawTitleBackdrop(ctx: CanvasRenderingContext2D, a: Assets, time: number): void {
   const aiTitle = a.env?.title ?? null;

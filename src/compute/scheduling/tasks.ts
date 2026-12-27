@@ -19,7 +19,7 @@ export type Task<T> = Access & (Schedule | { [K in keyof Schedule]?: never }) & 
 type Pending = {
   scope?: symbol;
   poll: (tick: number) => void;
-  cancel: () => void;
+  revoke: () => (() => void) | undefined;
   invalidate: () => void;
 };
 
@@ -29,7 +29,7 @@ export function createScheduler() {
   let disposed = false;
   function dispatch<T>(task: Task<T>) {
     if (disposed) throw new Error('Scheduler disposed');
-    const { scope, tick, version, count, kernel, deadline, cpu, commit, release } = task;
+    const { scope, tick, version, count, kernel, deadline, cpu, gpu, commit, release } = task;
     if (!natural(deadline)) throw new RangeError('Invalid deadline');
     if ([scope, tick, version, count, kernel].some((v) => v !== undefined) &&
         (typeof scope !== 'symbol' || tick === undefined || !natural(tick) || tick > deadline ||
@@ -37,6 +37,7 @@ export function createScheduler() {
          !count || typeof kernel !== 'string' || !kernel.trim()))
       throw new RangeError('Invalid compute schedule');
     const ranges = accessOf(task);
+    if (disposed) throw new Error('Scheduler disposed');
     for (const other of leased) {
       if (conflicts(other, ranges)) throw new Error('Pending compute range conflict');
     }
@@ -48,37 +49,40 @@ export function createScheduler() {
       running = false;
       if (!pending.has(entry)) leased.delete(ranges);
     }
-    function finish(produce?: () => T) {
-      if (finishing || !pending.has(entry)) return;
-      finishing = true;
-      try {
-        if (produce && !disposed) {
-          const result = produce();
-          if (!disposed) commit(result);
-        }
-      } finally {
-        candidate.cancel();
-        pending.delete(entry);
-        if (!running) leased.delete(ranges);
-        release();
-      }
+    function cleanup() {
+      if (!running) leased.delete(ranges);
+      release();
+    }
+    // A CPU producer can cancel itself. Revoke immediately, but keep its
+    // ranges until it unwinds. No user code runs during batch revocation.
+    function revoke() {
+      if (!pending.delete(entry)) return;
+      candidate.cancel();
+      if (!finishing) return cleanup;
     }
     const entry: Pending = {
-      scope,
-      cancel: () => finish(),
+      scope, revoke,
       invalidate: candidate.invalidate,
       poll(now) {
-        if (now >= deadline) finish(candidate.take);
+        if (now < deadline || finishing || !pending.has(entry)) return;
+        finishing = true;
+        try {
+          const result = candidate.take();
+          if (pending.has(entry) && !disposed) commit(result);
+        } finally {
+          revoke();
+          cleanup();
+        }
       },
     };
     pending.add(entry);
     leased.add(ranges);
     // Claim the ranges before the executor can write anything. At the current
     // tick there is no time for a round trip, so leave the CPU path selected.
-    if (task.gpu && tick !== deadline) {
+    if (gpu && tick !== deadline) {
       running = true;
       try {
-        void task.gpu().then(
+        void gpu.call(task).then(
           (value) => {
             settled();
             candidate.resolve(value);
@@ -93,12 +97,21 @@ export function createScheduler() {
         candidate.invalidate();
       }
     }
-    return Object.freeze({ cancel: entry.cancel, resolve: candidate.resolve });
+    return Object.freeze({ cancel: () => { revoke()?.(); }, resolve: candidate.resolve });
   }
-  function consume(action: (task: Pending) => void) {
-    if (!pending.size) return;
+  function cancelAll(scope?: symbol) {
+    const releases: Array<() => void> = [];
+    for (const task of pending) {
+      if (scope !== undefined && task.scope !== scope) continue;
+      const cleanup = task.revoke();
+      if (cleanup) releases.push(cleanup);
+    }
+    consume(releases, cleanup => cleanup());
+  }
+  function consume<T>(batch: readonly T[], action: (task: T) => void) {
+    if (!batch.length) return;
     const errors: unknown[] = [];
-    for (const task of [...pending]) {
+    for (const task of batch) {
       try {
         action(task);
       } catch (error) {
@@ -112,22 +125,21 @@ export function createScheduler() {
     advance(tick: number, scope?: symbol) {
       if (disposed) return;
       if (!natural(tick)) throw new RangeError('Invalid compute tick');
-      consume((task) => {
+      if (!pending.size) return;
+      consume([...pending], (task) => {
         if (scope === undefined || task.scope === scope) task.poll(tick);
       });
     },
     cancelScope(scope: symbol) {
       if (typeof scope !== 'symbol') throw new TypeError('Invalid compute scope');
-      consume((task) => {
-        if (task.scope === scope) task.cancel();
-      });
+      cancelAll(scope);
     },
     deviceLost() {
       for (const task of pending) task.invalidate();
     },
     dispose() {
       disposed = true;
-      consume((task) => task.cancel());
+      cancelAll();
     },
   });
 }

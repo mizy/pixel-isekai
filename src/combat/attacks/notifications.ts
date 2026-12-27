@@ -43,34 +43,32 @@ export function createCombat<T>(rules: {
     if (
       destroyed || dispatching || settling || scene !== epoch || (element !== 'fire' && element !== 'ice') ||
       resolved.has(projectile) ||
-      !Number.isFinite(position.x) ||
-      !Number.isFinite(position.y) ||
       !Number.isSafeInteger(damage) ||
       damage <= 0 || !projectile || typeof projectile !== 'object'
     ) return false;
     let targetId: number;
-    let applied: number | null;
+    let event: HitEvent;
     settling = true;
     try {
-      if (rules.accept?.(projectile, target) === false) return false;
+      const { x, y } = position;
+      if (!Number.isFinite(x) || !Number.isFinite(y) || destroyed || scene !== epoch) return false;
+      if (rules.accept?.(projectile, target) === false || destroyed || scene !== epoch) return false;
       targetId = rules.identify(target);
       if (destroyed || scene !== epoch || resolved.has(projectile)) return false;
-      applied = rules.damage(target, damage, critical, element);
+      const applied = rules.damage(target, damage, critical, element);
       if (applied === null || !Number.isFinite(applied) || applied <= 0) return false;
       resolved.add(projectile);
+      if (epoch !== scene || destroyed) return true;
+      const tick = rules.tick();
+      if (epoch !== scene || destroyed) return true;
+      event = Object.freeze({
+        element, position: Object.freeze({ x, y }), damage: applied, id: ++sequence, targetId, tick,
+      });
     } finally {
       settling = false;
     }
-    if (epoch !== scene || destroyed) return true;
-    const event: HitEvent = Object.freeze({
-      element,
-      position: Object.freeze({ x: position.x, y: position.y }),
-      damage: applied,
-      id: ++sequence,
-      targetId,
-      tick: rules.tick(),
-    });
     for (const [listener, token] of [...listeners]) {
+      if (epoch !== scene || destroyed) break;
       if (listeners.get(listener) !== token) continue;
       try {
         dispatching = true;

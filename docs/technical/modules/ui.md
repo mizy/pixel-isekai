@@ -61,3 +61,7 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 ## 基础系统 v1.15.0
 
 inventoryIntents 读取分类焦点和可见物品的 action，返回 potion、read、outfit、inspect、attribute、upgrade、cancel 或 toggleWeapon 等意图。playerInventory 只读取经验、属性、装备及 pending 预览快照。点击独占本帧，无资源写入。
+
+## 布局所有权
+
+公开的 `*_UI` 对象和 `SLOTS_UI.footX` 元组在模块初始化时冻结。应用只读布局并调用 `shopIntent(input)`、`pauseIntent(view, input)` 等查询。写入、删除或重定义热区会被拒绝，交易余额、存档与事件均由应用及相关领域处理。依赖不变。

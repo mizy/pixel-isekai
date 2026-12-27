@@ -99,3 +99,9 @@ sessions 接收面板意图并调用成长和装备命令。确认才持久化�
 换图前持有的 `const exit = game.exitDungeon` 和旧弹道对象都在切场时失效。重新进入同一地牢后，使用 `game.exitDungeon(false)`。旧 exit、返回标题、重置和步末排队操作无副作用，旧 saveNow 返回 false。弹道由场景独占，切场后旧查询为空，旧写入不影响新批次。预览不能替换 flight。序章命令由应用调用，展示端仅能绘制。
 
 销毁首先撤销存档写入、订阅和调度权限。外部取消或释放抛错仍继续清理其余资源，直接 dispose 在最后抛出 AggregateError，重复调用无操作。换局准备失败保留原局。切换成功后，旧局清理错误记入控制台，新局继续激活。依赖方向不变。
+
+## 固定步和首次绘制
+
+`createClock().advance(seconds, (dt, tick, last) => …)` 的 last 指本次最多五步中的末步。每步仍以 60 Hz 消费输入及到期任务。会话向战斗预测传入末步查询，避免同一同步循环中提交必然来不及回读的任务。浏览器在仍有预测在途时让出一次任务队列，使用原 rAF 时间戳，不等待设备。换局、换场、恢复或关闭后丢弃旧帧。预览查询 `forecastStatistics()` 只读本局统计，见战斗协议。
+
+新局与读档准备期间不接管显示。发布及当前实例切场时调用 `host.enterScene(worldSceneId(game.activeSceneId(), game.sceneGeneration(), runNumber))`，故允许同一任务内立即施法。读档失败不变更来源。重开从独立的 tick 0 开始，掉落浮动使用 dropPhase，不消耗战斗或掉落抽样。依赖方向不变。

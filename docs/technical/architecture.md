@@ -1222,11 +1222,12 @@ src/
 
 ```mermaid
 flowchart LR
-  App[application 每局] -->|当前场景命中订阅来源| Host[graphics WebGPU]
+  App[application 每局] -->|发布时 enterScene 并绑定本场订阅| Host[graphics WebGPU]
+  App -->|读取冻结热区和操作意图| UI[ui 面板]
   App -->|技能前摇与弹道寿命| Data[data 冻结目录]
-  App -->|每场独立弹道与整批登记| Combat[combat 只读弹道]
+  App -->|每步扫掠，追帧末步提交预测| Combat[combat 只读弹道]
   App -->|切场撤销动作与重取命令| Actors[characters 登记表]
-  App -->|序章绘制与只读遮挡查询| Scenes[scenes 场景展示]
+  App -->|查询 worldSceneId 和只读遮挡| Scenes[scenes 场景展示]
   App -->|实际落点揭雾| World[world 探索查询]
   App -->|导入保留探索位| Saves[saves 三槽]
   App -->|可撤销文件选择| Platform[platform web]
@@ -1234,6 +1235,8 @@ flowchart LR
   Compute --> Memory[memory Arena]
   Combat --> Memory
 ```
+
+目录树中的 `application/clocks` 决定一批固定步的末步，`application/sessions` 注入提交条件，`combat/projectiles` 仍在下一步校验，`compute/scheduling` 统一撤权后释放。`memory/pool` 在取完输入后检查行身份。`scenes/overworld` 提供场景标识，`graphics/webgpu` 在绘制前即可按此标识切换订阅。面板热区由 `ui` 各面板定义并在加载时冻结。
 
 目录与允许依赖保持不变。场景标识包含会话与场景代次。重新进入同一张地图也会换订阅来源和战斗命令。目录树沿用上文的 application/sessions、characters/monsters、combat/projectiles 和 scenes/overworld。远处感知可降频，巡逻的随机决策、逐步碰撞和收益仍按固定步推进。调度器先失效再释放，读档候选准备失败时不替换原局。具体调用和错误处理见 [战斗](modules/combat.md)、[计算](modules/compute.md) 和 [应用](modules/application.md)。
 

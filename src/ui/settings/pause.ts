@@ -3,8 +3,8 @@ import type { Assets } from '../../assets';
 import { COLOR, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
-export const PAUSE_UI = { px: 108, py: 28, pw: 264, ph: 214 } as const;
-export const HELP_UI = { px: 36, py: 12, pw: 408, ph: 246 } as const;
+export const PAUSE_UI = Object.freeze({ px: 108, py: 28, pw: 264, ph: 214 } as const);
+export const HELP_UI = Object.freeze({ px: 36, py: 12, pw: 408, ph: 246 } as const);
 
 export interface PauseView {
   sel: number;

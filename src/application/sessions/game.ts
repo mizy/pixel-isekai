@@ -53,6 +53,7 @@ export function Game(
   story?: PlayState['story'],
   preview = false,
   suppressImpacts = false,
+  sceneReady?: () => void,
 ): Game {
   const session: PlayState = initialState(
     inventory,
@@ -210,6 +211,7 @@ export function Game(
     commands.clearCollision();
     commands.resetScene();
     bindScene();
+    sceneReady?.();
   }
   session.resetScene = resetScene;
   session.dispose = () => {

@@ -5,7 +5,7 @@ export const TILE = 16;
 export const MAP_TILES = 384;
 export const WORLD = MAP_TILES * TILE;
 export const TITLE = '像素尽头';
-export const VERSION = 'v1.15.4';
+export const VERSION = 'v1.15.5';
 
 /** icons.png 的固定操作图标。技能随装备槽切换，取自 ACTIVE_SKILLS。 */
 export const CONTROL_ICONS = Object.freeze({ attack: 4, potion: 6, bag: 15, interact: 22, pause: 23 });

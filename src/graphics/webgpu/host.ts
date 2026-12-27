@@ -52,6 +52,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
       backend: string | null;
       readonly isInitialized: boolean;
       init(): Promise<void>;
+      enterScene(id: string): void;
       render(scene: SceneInput): void;
       readonly battleParticlesDrawn?: boolean;
       readonly drawFireflies?: OverlayDraw;
@@ -178,6 +179,11 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
       });
       return this.currentStatus;
     },
+    enterScene(id: string): void {
+      if (!this.isReady) return;
+      try { this.renderer?.enterScene(id); }
+      catch (error) { this.fail('render', errorMessage(error)); }
+    },
     render(scene: SceneInput | null): void {
       if (this.destroyed) return;
       if (scene && this.isReady && this.renderer) {
@@ -256,6 +262,7 @@ export function WebGpuRendererHost(options: WebGpuHostOptions) {
 
   return Object.freeze({
     start: self.start.bind(self),
+    enterScene: self.enterScene.bind(self),
     render: self.render.bind(self),
     get battleParticlesDrawn(): boolean {
       return self.isReady && (self.renderer?.battleParticlesDrawn ?? false);

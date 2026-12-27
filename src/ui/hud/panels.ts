@@ -73,7 +73,7 @@ export interface DungeonHudView {
   comboActive?: boolean;
 }
 
-export const SLOTS_UI = {
+export const SLOTS_UI = Object.freeze({
   px: 44,
   py: 12,
   pw: 392,
@@ -89,7 +89,7 @@ export const SLOTS_UI = {
   delBtnW: 40,
   btnH: 32,
   btnOffY: 2,
-  footX: [66, 184, 302],
+  footX: Object.freeze([66, 184, 302] as const),
   footY: 192,
   footW: 112,
   footH: 32,
@@ -100,8 +100,8 @@ export const SLOTS_UI = {
   confirmBtnY: 66,
   confirmBtnH: 32,
   confirmBtnGap: 16,
-} as const;
-export const ANCHOR_UI = {
+} as const);
+export const ANCHOR_UI = Object.freeze({
   px: 96,
   py: 20,
   pw: 288,
@@ -111,8 +111,8 @@ export const ANCHOR_UI = {
   rowStep: 23,
   rowW: 256,
   rowH: 22,
-} as const;
-export const ENDING_UI = { btnY: 228, btnH: 26, btnW: 136, btnGap: 16 } as const;
+} as const);
+export const ENDING_UI = Object.freeze({ btnY: 228, btnH: 26, btnW: 136, btnGap: 16 } as const);
 
 export { drawBanner, drawToasts, type BannerView } from './notices';
 

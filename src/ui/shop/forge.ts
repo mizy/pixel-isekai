@@ -4,7 +4,7 @@ import type { Assets } from '../../assets';
 import { COLOR, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
-export const FORGE_UI = { x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const;
+export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
 export interface ForgeView {
   labels: readonly string[];
   sel: number;

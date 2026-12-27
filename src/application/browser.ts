@@ -5,7 +5,7 @@ import { worldSceneFor } from './sessions/presentation';
 import { step as simulationStep } from './clocks/clock';
 import { playerStep } from './simulation-steps/player';
 import { exposePreview, localPreview } from './preview';
-import { paintGpuOverlay } from '../scenes';
+import { createWorldSceneBuilder, paintGpuOverlay, worldSceneId } from '../scenes';
 import { createWeatherKernel, createSparkKernel } from '../effects';
 import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
 import { CONTROL_ICONS, H, W, SPELL_EFFECTS } from '../data';
@@ -19,12 +19,10 @@ import {
 import { bindWebPage, registerServiceWorker } from '../platform';
 import { Game } from './sessions/game';
 import { HudOverlay, WebGpuRendererHost } from '../graphics';
-import { createWorldSceneBuilder } from '../scenes';
 import { ownRuns } from './sessions/runs';
 import { createSession } from './sessions/session';
 
 export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSource[] }> = {}) {
-
   const status = document.getElementById('status')!;
   const meter = document.getElementById('meter')!;
   const bar = document.getElementById('progress')!;
@@ -381,12 +379,16 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   let computeDevice: GPUDevice | undefined;
   let runNumber = 0;
   let runs: ReturnType<typeof ownRuns<ReturnType<typeof makeRun>>> | undefined;
+  function bindWorld(next: typeof runtime) {
+    if (game && runtime === next && gpuReady)
+      gpuHost?.enterScene(worldSceneId(game.activeSceneId(), game.sceneGeneration(), runNumber));
+  }
   function makeRun(next = newRuntime()) {
     try {
       const fixture = localPreview();
       const suppress = new URLSearchParams(window.location.search).get('impacts') === 'off';
       const instance = Game(loadedAssets!, ctx, input, next, fixture?.inventory,
-        fixture?.quests, fixture?.story, !!fixture, suppress);
+        fixture?.quests, fixture?.story, !!fixture, suppress, () => bindWorld(next));
       return { game: instance, runtime: next, fixture };
     } catch (error) {
       next.dispose();
@@ -399,6 +401,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     runtime = next.runtime;
     runNumber++;
     worldScene = null;
+    bindWorld(runtime);
     runtime.forecast.connect(computeDevice);
     runtime.pause(document.hidden || !gpuReady);
     game.audio.setHidden(document.hidden || !gpuReady);
@@ -444,6 +447,15 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   }
 
   function frame(now: number): void {
+    // Give pending WebGPU callbacks a task turn without awaiting a result or changing the rAF time.
+    if (!runtime.forecast.inFlight()) return advanceFrame(now);
+    const source = game?.combatEvents.events;
+    setTimeout(() => {
+      if (source === game?.combatEvents.events && now >= last) advanceFrame(now);
+      else if (!closed) requestAnimationFrame(frame);
+    }, 0);
+  }
+  function advanceFrame(now: number): void {
     if (!game) return;
     if (!gpuReady) {
       if (!gpuHost && !gpuFailed && !document.hidden) startGpuHost();

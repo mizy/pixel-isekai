@@ -38,6 +38,7 @@ export function exposePreview(
       return live.joints;
     },
     get terrainBackend() { return current().runtime.region.backend(); },
+    forecastStatistics: () => current().runtime.forecast.statistics(),
     forecastAccepted: () => current().runtime.forecast.accepted(),
     diagnostics: () => {
       const { game, runtime } = current();

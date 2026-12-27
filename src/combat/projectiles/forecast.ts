@@ -29,7 +29,12 @@ function range(view: ArrayBufferView, version: number): ComputeRange {
   return { resource: view.buffer, offset: view.byteOffset, size: view.byteLength, version };
 }
 
-function page(open: ProjectileCompute, shots: number, actors: number, scheduler: Scheduler) {
+type Counts = {
+  submitted: number; completed: number; late: number; fallback: number;
+  rejected: number; coalesced: number; invalidTargets: number;
+};
+
+function page(open: ProjectileCompute, shots: number, actors: number, scheduler: Scheduler, counts: Counts) {
   const columns = Math.ceil(actors / 32), words = shots * columns;
   const storage = createCpuArena((shots + actors) * 16 + words * 4);
   const paths = storage.column(Float32Array, shots * 4);
@@ -92,6 +97,7 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
     step = tick;
     const submitted = ++version;
     const executor = batch;
+    pending = true;
     scheduler.dispatch<Uint32Array | undefined>({
       kernel: 'projectileCandidates',
       scope, tick, version: submitted, count: i,
@@ -99,8 +105,9 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
       reads: [range(paths, submitted), range(circles, submitted)],
       writes: [range(masks, submitted)],
       // The sweep already indexes this step's actors. Undefined selects its exact CPU grid query.
-      cpu: () => undefined,
+      cpu: () => { counts.fallback++; return undefined; },
       async gpu() {
+        counts.submitted++;
         busy = true;
         try {
           const read = (column: Float32Array, index: number, count: number) => {
@@ -110,10 +117,13 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
           const result = await executor.run(
             index => read(paths, index, i), index => read(circles, index, actorCount), i, actorCount,
           );
-          if (closed || version !== submitted || !pending || result === 'overflow' || result.length !== words) return undefined;
+          counts.completed++;
+          if (closed || version !== submitted || !pending) { counts.late++; return undefined; }
+          if (result === 'overflow' || result.length !== words) { counts.rejected++; return undefined; }
           masks.set(result);
           return masks;
         } catch (error) {
+          counts.rejected++;
           if (version === submitted && !closed) fail();
           throw error;
         } finally {
@@ -128,7 +138,6 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
         pending = false;
       },
     });
-    pending = true;
   }
   function advance(tick: number, scene: number) {
     if (!pending) return;
@@ -141,7 +150,10 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
     for (let j = 0; j < targets.length; j++) {
       const { x, y, radius } = targets[j];
       const delta = Math.max(Math.abs(x - circles[j * 4]), Math.abs(y - circles[j * 4 + 1]));
-      if (targets[j].id !== ids[j] || !(delta + radius <= circles[j * 4 + 2])) return false;
+      if (targets[j].id !== ids[j] || !(delta + radius <= circles[j * 4 + 2])) {
+        counts.invalidTargets++;
+        return false;
+      }
     }
     return true;
   }
@@ -177,6 +189,7 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
   }
   function cancel() {
     if (pending) scheduler.cancelScope(scope);
+    pending = false;
     ready = false;
     rows.clear();
   }
@@ -200,7 +213,10 @@ function page(open: ProjectileCompute, shots: number, actors: number, scheduler:
 }
 
 /** Only the current scene's verified proposals can replace the exact grid query. */
-export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute) {
+export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute, canSubmit = () => true) {
+  const counts: Counts = {
+    submitted: 0, completed: 0, late: 0, fallback: 0, rejected: 0, coalesced: 0, invalidTargets: 0,
+  };
   let open = initial;
   // One eligible result. Retired pages may still be mapped or executing.
   const pages: ReturnType<typeof page>[] = [];
@@ -214,7 +230,7 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     return count;
   }
   function addPage(factory: ProjectileCompute) {
-    const slot = page(factory, 1024, 1024, scheduler);
+    const slot = page(factory, 1024, 1024, scheduler, counts);
     pages.push(slot);
     return slot;
   }
@@ -295,6 +311,11 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     usable = false;
     if (active && targets.length && shots.length * targets.length >= minPairs)
       try {
+        if (!canSubmit()) {
+          counts.coalesced++;
+          targets.length = 0;
+          return;
+        }
         const cursor = pages.indexOf(active);
         let selected: typeof active | undefined;
         for (let i = 1; i <= pages.length; i++) {
@@ -326,6 +347,7 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     inFlight: () => occupied() ? 1 : 0,
     usage: () => Object.freeze({ capacity, allocated: pages.length, occupied: occupied(), peak, skippedBusy }),
     accepted: () => accepted,
+    statistics: () => Object.freeze({ ...counts, accepted }),
     dispose() {
       if (disposed) return;
       disposed = true;

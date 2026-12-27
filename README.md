@@ -1,4 +1,4 @@
-# 像素尽头 · Pixel's End（v1.15.4 · 守住这一页）
+# 像素尽头 · Pixel's End（v1.15.5 · 守住这一页）
 
 本地基础版用 `pnpm dev` 启动。B 打开行囊，装备页 R 卸下或装备武器，角色页 A / D 和技能页 Enter 先预览再确认，X 撤销。详见[玩家指南](docs/design/player-guide.md)。
 

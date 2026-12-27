@@ -1,5 +1,5 @@
 import type { CpuArena } from '../arena/cpu/arena';
-import { createHandle, matchesSlot, type Handle } from '../handles/identity';
+import { createHandle, matchingSlot, type Handle } from '../handles/identity';
 import { positive } from '../layout/bytes';
 
 // Positions use zero as the inactive sentinel and store dense index + 1.
@@ -19,8 +19,13 @@ export function createPool(arena: CpuArena, capacity: number, compact = false) {
   let count = 0;
   let remaining = capacity;
   for (let i = 0; i < capacity; i++) available[i] = capacity - i - 1;
+  function slotOf(h: Handle) {
+    // Snapshot external properties before checking the Arena epoch.
+    const slot = matchingSlot(h, pool, generation);
+    return epoch === arena.generation() && slot >= 0 && position[slot] > 0 ? slot : -1;
+  }
   function has(h: Handle) {
-    return epoch === arena.generation() && matchesSlot(h, pool, generation) && position[h.slot] > 0;
+    return slotOf(h) >= 0;
   }
   function acquire(): Handle | null {
     if (!remaining || epoch !== arena.generation()) return null;
@@ -30,8 +35,8 @@ export function createPool(arena: CpuArena, capacity: number, compact = false) {
     return createHandle(pool, slot, generation[slot]);
   }
   function release(h: Handle) {
-    if (!has(h)) return false;
-    const slot = h.slot;
+    const slot = slotOf(h);
+    if (slot < 0) return false;
     const i = position[slot] - 1;
     const last = dense[--count];
     dense[i] = last;
@@ -45,12 +50,13 @@ export function createPool(arena: CpuArena, capacity: number, compact = false) {
   }
   function forEach(visit: (slot: number) => void) {
     if (epoch !== arena.generation()) return;
-    for (let i = 0; i < count; i++) visit(dense[i]);
+    for (let i = 0; i < count && epoch === arena.generation(); i++) visit(dense[i]);
   }
   return Object.freeze({
     acquire,
     release,
     has,
+    slotOf,
     forEach,
     size: () => (epoch === arena.generation() ? count : 0),
   });

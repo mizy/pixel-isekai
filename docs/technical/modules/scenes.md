@@ -75,3 +75,7 @@ undoReady 由会话按三秒窗口、学习进度、冷却和剩余墨派生。�
 序章 `update(dt, input, finish, screenH)` 按逻辑屏高计算点击位置。展示层只取得冻结的 `presentation.render`，绘制不缓存输入变换，也不推进跳过、结束或写档。旧绘制句柄不能修改当前剧情。
 
 `details(snapshot, generation, lit, lightBlocked)` 可传入现有世界坐标遮挡查询。缺省时保留完整尾迹。有墙时按弹道方向反向采样，按可见长度复用局部纹理，既有帧不重绘。街景保留原脚底排序，风动图块保留一格余量。无命中、存档和随机流副作用，依赖不变。
+
+## 首帧标识
+
+`worldSceneId(scene, generation, run?)` 用地图名、场景代次和可选局号生成与 createWorldSceneBuilder 一致的标识。应用可在提交新局后、首次绘制前取得同一标识，无需提前提取精灵或请求地形。纯查询，无新增依赖。

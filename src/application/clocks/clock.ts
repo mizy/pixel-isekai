@@ -6,7 +6,7 @@ export function createClock() {
   let droppedSteps = 0;
   let tick = 0;
   let paused = false;
-  function advance(seconds: number, simulate: (dt: number, tick: number) => void) {
+  function advance(seconds: number, simulate: (dt: number, tick: number, last: boolean) => void) {
     if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('Invalid elapsed time');
     if (paused) return;
     pendingSteps = Math.min(Number.MAX_SAFE_INTEGER, pendingSteps + seconds * rate);
@@ -17,7 +17,7 @@ export function createClock() {
     while (!paused && pendingSteps >= 1 && steps < 5) {
       pendingSteps--;
       steps++;
-      simulate(step, ++tick);
+      simulate(step, ++tick, steps === 5 || pendingSteps < 1);
     }
     const excess = Math.floor(pendingSteps);
     droppedSteps += excess;

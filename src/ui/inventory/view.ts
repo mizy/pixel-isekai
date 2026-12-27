@@ -57,7 +57,7 @@ export interface InventoryView {
 }
 
 /** 行囊 / 技能 / 装备 / 角色 四页签面板布局（点击热区与绘制共用） */
-export const INV_UI = {
+export const INV_UI = Object.freeze({
   px: 24,
   py: 4,
   pw: 432,
@@ -87,4 +87,4 @@ export const INV_UI = {
   upgradeBtnY: 196,
   upgradeBtnW: 192,
   upgradeBtnH: 22,
-} as const;
+} as const);

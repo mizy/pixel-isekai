@@ -1,3 +1,4 @@
+import { verifyFirstImpact } from './first-impact.mjs';
 import { verifySoftwareDungeon } from './canvas-monsters.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { observeLights } from '../visual/light-passes.mjs';
@@ -342,7 +343,9 @@ try {
           });
           throw Error([error.message, ...errors, JSON.stringify(stats)].join('\n'));
         });
-      console.log('PASS large projectile batch on Pixi device');
+      const stats = await page.evaluate(() => window.__pixelIsekai.forecastStatistics());
+      assert.ok(stats.accepted > 0 && stats.completed > stats.late && stats.submitted >= stats.completed);
+      console.log('PASS large projectile batch on Pixi device', stats);
       const lighting = await page.evaluate(() => window.lightPasses);
       assert.deepEqual(Object.keys(lighting).sort(), [
         'ambient',
@@ -461,6 +464,7 @@ try {
       });
       assert.deepEqual(detached, [0, 0, true, 4, null]);
     }
+    if (mode === 'webgpu') await verifyFirstImpact(page);
     await page.close();
     assert.deepEqual(errors, []);
     console.log('PASS renderer', mode);

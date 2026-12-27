@@ -58,3 +58,7 @@ scheduler.advance(tick + 1, scope)
 `batch.runPadded(paths, circles, masks)` 允许非空的活动输入前缀，编码时先清零上次有效而本次退出的范围，输出仍定长。普通 run 继续拒绝短输入。错误关闭批次并等待资源栅栏。`pool.run(kernel, input, signal, deadline)` 可传截止模拟步，默认无限。相同期限先进先出，早到期优先。所有者用 `pool.advance(tick)` 淘汰已到期任务并拒绝其 Promise，回包前仍占用执行槽。取消和过期均不提交玩法，无新增领域依赖。
 
 `createComputeConnection` 在释放旧资源前切换设备和丢失通知。旧回调不能断开在 onLoss 中重新接入的设备。同步清理失败向调用者抛错，异步丢设备时记录错误。dispose 先永久关闭再释放，抛错或回调重入也不能复活连接。沿用现有设备端口。
+
+## 取消与重入
+
+`scheduler.cancelScope(scope)` 先移除本次选中的全部票据并关闭 resolve，再逐项执行 release。释放中调用 advance 看不到已撤销任务，其他作用域不受影响。若已有 CPU 生产者正在执行，取消立即生效，生产者返回时复核资格并在 finally 释放。重复取消无效，已发起的异步读写保留范围至完成。批量清理抛出 AggregateError 时其余项已经尝试释放。没有新增依赖。

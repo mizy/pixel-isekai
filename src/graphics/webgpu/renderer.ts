@@ -342,6 +342,15 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     get battleParticlesDrawn(): boolean {
       return this.isInitialized && submittedBattle;
     },
+    enterScene(id: string): void {
+      if (!this.isInitialized || id === this.sceneId) return;
+      this.spriteLayer?.clear();
+      this.clearEffects();
+      this.impacts?.clear();
+      this.sceneId = id;
+      if (typeof this.hitSource === 'function') this.hitSubscription.bind(this.hitSource(id));
+      else this.hitSubscription.reset();
+    },
     renderFirstFrame(scene: SceneInput): Promise<void> {
       return checked(() => drawScene(scene));
     },
@@ -426,14 +435,7 @@ export function WebGpuSceneRenderer(options: WebGpuSceneRendererOptions) {
     const pixi = self.pixi;
     const spriteLayer = self.spriteLayer;
 
-    if (scene.sceneId !== undefined && scene.sceneId !== self.sceneId) {
-      spriteLayer.clear();
-      self.clearEffects();
-      if (typeof self.hitSource === 'function') self.hitSubscription.bind(self.hitSource(scene.sceneId));
-      else self.hitSubscription.reset();
-      self.impacts?.clear();
-      self.sceneId = scene.sceneId;
-    }
+    if (scene.sceneId !== undefined) self.enterScene(scene.sceneId);
 
     try {
       const frame = frames.extract(scene, self.width, self.height);

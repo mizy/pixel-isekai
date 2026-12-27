@@ -6,8 +6,9 @@ import { createBatches } from './shaders/batch';
 export function createProjectileForecast(
   scheduler: Scheduler = createScheduler(),
   compute?: ProjectileCompute,
+  canSubmit?: () => boolean,
 ) {
-  const forecast = createForecast(scheduler, compute);
+  const forecast = createForecast(scheduler, compute, canSubmit);
   const connection = createComputeConnection((device) => {
     forecast.setCompute(createBatches(device));
     return { dispose: () => forecast.setCompute() };
@@ -18,6 +19,7 @@ export function createProjectileForecast(
     first: forecast.first,
     cancel: forecast.cancel,
     accepted: forecast.accepted,
+    statistics: forecast.statistics,
     inFlight: forecast.inFlight,
     usage: forecast.usage,
     connect(device?: GPUDevice) {

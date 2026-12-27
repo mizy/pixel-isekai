@@ -151,3 +151,7 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ### v1.15.3 换局与读档
 
 运行 `node --test tests/integration/{scene-lifetime,run-replacement,import-lifetime,streaming,forecast-lease,owned-loadouts}.test.mjs`。检查保留的弹道和地牢命令、同一步内切场、序章双读者、清理抛错与重入、迟到设备回调、尾迹遮挡。对照 v1.15.0 分开记录文件导入、实际落点、重载和首步，覆盖三槽、v6/v7、空记录和阻挡坐标。正式 Chrome 另测四个正向和四个斜向的遮挡，并在相同模拟步和相同输入下比较预热后分配、堆、上传和帧耗时。保留未对齐的原始结果。
+
+### v1.15.5 取消、换场与密集预测
+
+运行 `node --test tests/integration/reentrant-boundaries.test.mjs` 复核取消中推进、事件构造中换场、订阅中销毁及退订抛错、行池跨代、热区双读者和五步追帧。运行完整 `pnpm test` 和生产构建后，在隔离 Chrome 重复运行 `pnpm test:renderer`。原生帧的 740×740 检查仍限 8 秒，需看到真实回读和采纳。另查新局、读档和往返地牢后同步命中一次的 HP、订阅与绘制，首帧前再次离开不得显示旧命中。按上文用本次生成的两份帧快照重建诊断。

@@ -5,7 +5,7 @@ import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 import { drawIcon } from '../../assets';
 import { POTION_PRICE, SELL_PRICES } from '../../economy';
 
-export const SHOP_UI = { px: 70, py: 38, pw: 340, ph: 196, rowY0: 88, rowStep: 27, rowH: 25 } as const;
+export const SHOP_UI = Object.freeze({ px: 70, py: 38, pw: 340, ph: 196, rowY0: 88, rowStep: 27, rowH: 25 } as const);
 
 export interface ShopView {
   npcName: string;
