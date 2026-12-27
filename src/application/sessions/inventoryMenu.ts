@@ -6,11 +6,9 @@ import {
   COLOR,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
-  resolveWeaponStats,
   type ActiveSkillId,
   type WeaponDef,
 } from '../../data';
-import { nextWeaponId, weaponCandidates } from '../../equipment';
 import { skillUnlocked as isSkillUnlocked } from '../../progression';
 import * as UI from '../../ui';
 import { NEXT_CANVAS_LINE } from '../../data';
@@ -86,7 +84,7 @@ export function createInventoryMenu(
           else session.setPanelMsg(result === 'max' ? '属性已满级' : '技能点不足');
           break;
         }
-        case 'alternate': session.weaponChoice = (session.weaponChoice + 1) % weaponCandidates(session.equipment.weapon).length; break;
+        case 'alternate': session.weaponChoice = (session.weaponChoice + 1) % session.gear.optionCount(); break;
         case 'toggleWeapon':
           if (weaponChangeBlocked(session)) { session.setPanelMsg('连段或技能结束后再换装'); break; }
           if (!session.gear.toggleWeapon()) session.setPanelMsg('尚未获得武器');
@@ -199,10 +197,7 @@ export function createInventoryMenu(
   }
 
   function nextWeapon(): WeaponDef {
-    return resolveWeaponStats(
-      nextWeaponId(session.equipment.weapon, session.weaponChoice),
-      session.levels,
-    );
+    return session.gear.preview(session.weaponChoice);
   }
 
   function cycleWeapon(): void {
@@ -211,12 +206,12 @@ export function createInventoryMenu(
       if (session.gear.toggleWeapon()) session.saveNow();
       return;
     }
+    const next = nextWeapon();
     const plan = session.gear.cycleWeapon(session.weaponChoice);
     if (plan.kind === 'needsSword') {
       session.addToast('去铁匠铺找格伦买学徒短剑（12 金币）', COLOR.gold);
       return;
     }
-    const next = resolveWeaponStats(plan.id, session.levels);
     if (plan.kind === 'equip') {
       session.audio.play('trade');
       session.saveNow();

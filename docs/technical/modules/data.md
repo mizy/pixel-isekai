@@ -68,3 +68,5 @@ sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,
 技能规则直接给出火球前摇与 `FIREBALL_LIFETIME`，单位为秒。修改表现时长不改变结算。目录、索引、方向向量及其嵌套记录在导出前冻结，局内进度由调用方独立持有。拒绝以写共享配置的方式调节某一局的奖励。
 
 `VALLEY` 仅定义第二页稳定区域 ID `faded-valley`，尺寸沿用 PAGE_TILES=96，入口、返回门、目的地、断桥与南侧石道端点用局部格坐标。矩形和点记录逐层冻结；地形、碰撞、地图坐标换算归 world，当前不写入用户存档或开启传送门。
+
+旅者长枪的精英掉落使用冻结的 `SPEAR_ROLLS`。每档有唯一标识，`weaponFinds(raw, current)` 规范化收集记录，`resolveWeaponStats(id, levels, roll?)` 在强化基础上只应用一个匹配的词条。传入其他武器时忽略长枪词条。

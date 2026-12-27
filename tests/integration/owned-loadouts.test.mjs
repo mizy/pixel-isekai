@@ -280,3 +280,65 @@ test('a committed long-weapon swing cannot switch geometry, purchase or upgrade 
   assert.equal(g.equipment.weapon,'apprentice_sword');
   assert.equal(g.saveNow.mock.callCount(), saves + 1);
 });
+
+test('elite finds compare, switch without stacking, refine, save and reload with their rolled stats', async (t) => {
+  const { parseSaveJson } = await load('saves');
+  const g = game(t);
+  assert.equal(g.gear.collectSpear(() => assert.fail('locked')), undefined);
+  g.gear.grantWeapon();
+  const sword = g.weaponDef();
+  const edge = g.gear.collectSpear(() => 0);
+  const wind = g.gear.collectSpear(() => 0.999);
+  assert.deepEqual(g.weaponDef(), sword);
+  assert.equal(edge.atkBonus, 3);
+  assert.equal(wind.speed, 1.18);
+  assert.deepEqual(g.nextWeapon(), wind);
+  g.cycleWeapon();
+  assert.deepEqual(g.weaponDef(), wind);
+  const base = g.swordDamage();
+  for (let i = 0; i < 3; i++) {
+    assert.deepEqual(g.nextWeapon(), edge);
+    g.cycleWeapon();
+    assert.equal(g.swordDamage(), base + 1);
+    assert.equal(g.weaponDef().speed, 1);
+    g.cycleWeapon();
+    assert.deepEqual(g.weaponDef(), wind);
+  }
+  g.inventory.grant({ coin: 100, ear: 10, gel: 10, herb: 10 });
+  g.transact({ kind: 'upgrade', id: wind.id });
+  assert.equal(g.levels.traveler_spear, 1);
+  assert.equal(g.weaponDef().speed, 1.18);
+  const before = g.gear.read();
+  assert.ok(Object.isFrozen(before.equipment.finds.rolls));
+  const parsed = parseSaveJson(JSON.stringify(g.collectSave(0)));
+  assert.ok(parsed.ok);
+  g.resetRun();
+  assert.equal(g.equipment.finds, undefined);
+  g.applySave(parsed.data);
+  assert.deepEqual(g.gear.read(), before);
+  assert.equal(g.swordDamage(), base + 1);
+  g.weaponChoice = 1;
+  g.cycleWeapon();
+  assert.equal(g.weaponDef().speed, 1);
+  assert.equal(g.equipment.finds.selected, undefined);
+  assert.equal(before.equipment.finds.selected, 'wind3');
+});
+
+test('spear finds reject orphan selections and duplicate rolls, exhaust the pool and isolate slots', async () => {
+  const { normalizeSave, defaultSave } = await load('saves');
+  const old = defaultSave(0);
+  const gear = createEquipment();
+  gear.grantWeapon();
+  for (let i = 0; i < 6; i++) assert.ok(gear.collectSpear(() => 0));
+  assert.equal(gear.collectSpear(() => assert.fail('pool exhausted')), undefined);
+  assert.equal(new Set(gear.read().equipment.finds.rolls).size, 6);
+  assert.equal(normalizeSave(old).equipment.finds, undefined);
+  old.equipment.finds = { rolls: ['wind3', 'wind3', null, 'invalid'], selected: 'edge2' };
+  assert.equal(normalizeSave(old).equipment.finds, undefined);
+  const save = { ...old, ownedWeapons: ['apprentice_sword', 'traveler_spear'] };
+  save.equipment.weapon = 'traveler_spear';
+  assert.deepEqual(normalizeSave(save).equipment.finds, { rolls: ['wind3'] });
+  save.equipment.finds.selected = 'wind3';
+  save.equipment.weapon = 'apprentice_sword';
+  assert.equal(normalizeSave(save).equipment.finds.selected, undefined);
+});

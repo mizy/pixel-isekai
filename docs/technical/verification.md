@@ -164,3 +164,7 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ### v1.15.7 河谷与场景合流
 
 运行 `pnpm test` 检查 v1–v7 旧档和 v8 区域数据、河谷指令的场景代次、地形替换与展示快照。用 `pnpm build` 生成生产包，启动本地预览后运行 `pnpm playtest <预览地址>` 和 `node tests/e2e/prologue-onboarding.mjs <预览地址>`。另运行 `node tests/e2e/valley-terrain.mjs` 检查真实地形与小地图，运行 `node tests/e2e/foundation.mjs`、`node tests/e2e/living-pages.mjs` 复查基础操作和补绘。
+
+### 精英长枪掉落与换装
+
+`pnpm build` 后运行 `node tests/e2e/elite-spears.mjs`。使用隔离的 Chrome 桌面和触屏模拟上下文，以本地夹具定位普通怪和精英，核对重复结算保护、两件词条长枪比较、实际按键和触屏换装、读档与桌面攻击命中。截图保存在 `.verify/elite-spears/`。这组专项检查不衡量自然探索耗时和掉率体验。

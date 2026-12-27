@@ -9,7 +9,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['activeMonsters', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
@@ -20,6 +20,7 @@ export const injuryAndLootPort = sessionPort(
 export function createInjuryAndLoot(
   session: Pick<
     PlayState,
+    | 'gear'
     | 'particles'
     | 'pages'
     | 'valley'
@@ -212,7 +213,9 @@ export function createInjuryAndLoot(
         defer(() => session.addToast(`清剿魔物 ${clear.kills}/3`, COLOR.text));
       }
     }
-    if (recovered) session.saveNow();
+    const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot) : undefined;
+    if (find) defer(() => session.addToast('精英掉落 · ' + find.name + ' · 行囊查看', COLOR.gold));
+    if (recovered || find) session.saveNow();
     effects.forEach(present);
   }
 

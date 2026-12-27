@@ -148,7 +148,41 @@ export function defaultWeaponLevels(): WeaponLevels {
   return Object.fromEntries(FORGE_WEAPON_IDS.map(id => [id, 0])) as WeaponLevels;
 }
 
-export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels): WeaponDef {
+// A drop is identified by its immutable roll, so equal rolls never fill the bag.
+export const SPEAR_ROLLS = freezeData([
+  { id: 'edge1', label: '锋锐Ⅰ', attack: 1, speed: 0 },
+  { id: 'edge2', label: '锋锐Ⅱ', attack: 2, speed: 0 },
+  { id: 'edge3', label: '锋锐Ⅲ', attack: 3, speed: 0 },
+  { id: 'wind1', label: '疾风Ⅰ', attack: 0, speed: 6 },
+  { id: 'wind2', label: '疾风Ⅱ', attack: 0, speed: 12 },
+  { id: 'wind3', label: '疾风Ⅲ', attack: 0, speed: 18 },
+] as const);
+export type SpearRoll = typeof SPEAR_ROLLS[number]['id'];
+export type WeaponFinds = Readonly<{ rolls: readonly SpearRoll[]; selected?: SpearRoll }>;
+
+export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds | undefined {
+  if (!raw || typeof raw !== 'object') return;
+  const { rolls, selected } = raw as Partial<WeaponFinds>;
+  if (!Array.isArray(rolls)) return;
+  const valid = [...new Set(rolls.slice(0, SPEAR_ROLLS.length).filter(
+    (id): id is SpearRoll => SPEAR_ROLLS.some(r => r.id === id),
+  ))];
+  if (!valid.length) return;
+  return Object.freeze({
+    rolls: Object.freeze(valid),
+    ...(current === 'traveler_spear' && selected && valid.includes(selected) ? { selected } : {}),
+  });
+}
+
+export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: SpearRoll): WeaponDef {
+  if (id === 'traveler_spear' && roll) {
+    const mod = SPEAR_ROLLS.find(r => r.id === roll);
+    if (mod) {
+      const plain = resolveWeaponStats(id, levels);
+      return { ...plain, name: mod.label + '·' + plain.name,
+        atkBonus: plain.atkBonus + mod.attack, speed: (100 + mod.speed) / 100 };
+    }
+  }
   const base = WEAPON_BY_ID[id];
   if (id === 'apprentice_sword' || !levels[id]) return base;
   const level = levels[id];

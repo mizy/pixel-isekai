@@ -11,7 +11,7 @@ import {
   type PoiSave,
   type ValleyChoice,
   type StrongholdId,
-  type WeaponId,
+  type WeaponId, type WeaponFinds,
   defaultWeaponLevels,
   type WeaponLevels,
 } from '../../data';
@@ -96,6 +96,7 @@ export interface SaveData {
   equipment: {
     sword: boolean;
     sheathed?: boolean;
+    finds?: WeaponFinds;
     cloak: boolean;
     amulet: boolean;
     boots: boolean;

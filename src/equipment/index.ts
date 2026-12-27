@@ -3,6 +3,8 @@ import {
   DEFAULT_WEAPON_ID,
   defaultWeaponLevels,
   MAX_REFINE,
+  SPEAR_ROLLS, weaponFinds, resolveWeaponStats,
+  type WeaponFinds, type SpearRoll,
   WEAPONS,
   isOutfitId,
   isWeaponId,
@@ -40,9 +42,11 @@ export function planWeaponChange(input: Readonly<{
   option: number;
   owned: readonly WeaponId[];
 }>): WeaponChangePlan {
-  if (!input.sword) return { kind: 'needsSword' };
-  const next = nextWeaponId(input.current, input.option);
-  if (input.owned.includes(next)) return { kind: 'equip', id: next };
+  return changeTo(input.sword, nextWeaponId(input.current, input.option), input.owned);
+}
+function changeTo(sword: boolean, next: WeaponId, owned: readonly WeaponId[]): WeaponChangePlan {
+  if (!sword) return { kind: 'needsSword' };
+  if (owned.includes(next)) return { kind: 'equip', id: next };
   // 初始短剑只经铁匠铺解锁，轮换时不重复购买。
   if (next === 'apprentice_sword') return { kind: 'unchanged', id: next };
   return { kind: 'buy', id: next };
@@ -57,6 +61,7 @@ export type EquipmentSnapshot = Readonly<{
   equipment: Readonly<{
     sword: boolean;
     sheathed?: boolean;
+    finds?: WeaponFinds;
     cloak: boolean;
     amulet: boolean;
     boots: boolean;
@@ -71,8 +76,10 @@ export type EquipmentSnapshot = Readonly<{
 type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId }>;
 
 function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): EquipmentSnapshot {
+  const { finds: raw, ...base } = equipment;
+  const finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(raw, base.weapon) : undefined;
   return Object.freeze({
-    equipment: Object.freeze({ ...equipment }),
+    equipment: Object.freeze({ ...base, ...(finds ? { finds } : {}) }),
     ownedWeapons: Object.freeze([...ownedWeapons]),
     levels: Object.freeze({ ...levels }),
   });
@@ -107,10 +114,46 @@ export function createEquipment() {
     return true;
   }
 
+  function collectSpear(random: () => number) {
+    if (!state.ownedWeapons.includes(DEFAULT_WEAPON_ID)) return;
+    const { equipment, ownedWeapons } = state;
+    const rolls = equipment.finds?.rolls ?? [];
+    const pool = SPEAR_ROLLS.filter(r => !rolls.includes(r.id));
+    if (!pool.length) return;
+    const hit = pool[Math.floor(random() * pool.length)];
+    if (!hit) return;
+    state = snapshot({
+      ...state,
+      ownedWeapons: ownedWeapons.includes('traveler_spear') ? ownedWeapons : [...ownedWeapons, 'traveler_spear'],
+      equipment: { ...equipment, finds: { ...equipment.finds, rolls: [hit.id, ...rolls] } },
+    });
+    return resolveWeaponStats('traveler_spear', state.levels, hit.id);
+  }
+
+  function options() {
+    const { weapon, finds } = state.equipment;
+    const list: { id: WeaponId; roll?: SpearRoll }[] = [];
+    for (const roll of finds?.rolls ?? []) {
+      if (roll !== finds?.selected) list.push({ id: 'traveler_spear', roll });
+    }
+    if (finds?.selected) list.push({ id: 'traveler_spear' });
+    for (const id of weaponCandidates(weapon)) list.push({ id });
+    return list;
+  }
+
+  function choice(option: number) {
+    const list = options();
+    return list[Number.isInteger(option) && option >= 0 ? option % list.length : 0]!;
+  }
+
   function cycleWeapon(option: number) {
-    const { sword, weapon } = state.equipment;
-    const plan = planWeaponChange({ sword, current: weapon, option, owned: state.ownedWeapons });
-    if (plan.kind === 'equip') equip({ weapon: plan.id, sheathed: false });
+    const { sword, finds } = state.equipment;
+    const { id, roll } = choice(option);
+    const plan = changeTo(sword, id, state.ownedWeapons);
+    if (plan.kind === 'equip') equip({
+      weapon: plan.id, sheathed: false,
+      ...(finds ? { finds: weaponFinds({ rolls: finds.rolls, selected: roll }, id) } : {}),
+    });
     return plan;
   }
 
@@ -157,6 +200,12 @@ export function createEquipment() {
     reset() { state = startingGear(); },
     restore(value: EquipmentSnapshot) { state = snapshot(value); },
     grantWeapon,
+    collectSpear,
+    optionCount: () => options().length,
+    preview(option: number) {
+      const { id, roll } = choice(option);
+      return resolveWeaponStats(id, state.levels, roll);
+    },
     grantCloak() { equip({ cloak: true, outfit: 'adventurer' }); },
     grantAccessory(id: 'amulet' | 'boots') {
       if (id === 'amulet') equip({ amulet: true });

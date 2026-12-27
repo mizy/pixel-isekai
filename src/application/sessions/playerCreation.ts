@@ -40,7 +40,7 @@ export function createPlayerCreation(
   function weaponDef(): WeaponDef | null {
     if (session.equipment.sheathed) return null;
     const id = session.equipment.weapon;
-    return id && isWeaponId(id) ? resolveWeaponStats(id, session.levels) : null;
+    return id && isWeaponId(id) ? resolveWeaponStats(id, session.levels, session.equipment.finds?.selected) : null;
   }
 
   function skillRank(id: ActiveSkillId): number {

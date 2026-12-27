@@ -130,6 +130,7 @@ export function createForgeMenu(
     | 'economy'
     | 'levels'
     | 'items'
+    | 'equipment'
     | 'weaponDef'
     | 'transact'
   >,
@@ -152,12 +153,13 @@ export function createForgeMenu(
     if ('id' in action) {
       const levels = { ...snapshot.levels };
       if (action.kind === 'upgrade') {
-        const before = snapshot.ownedWeapons.includes(action.id) ? resolveWeaponStats(action.id, levels) : null;
+        const roll = session.equipment?.finds?.selected;
+        const before = snapshot.ownedWeapons.includes(action.id) ? resolveWeaponStats(action.id, levels, roll) : null;
         const capped = levels[action.id] >= MAX_REFINE;
         // Valid plans use the authoritative quote; a missing resource may still show the intended next rank.
         if (!capped) levels[action.id]++;
         preview = {
-          next: resolveWeaponStats(action.id, q.next?.levels ?? levels),
+          next: resolveWeaponStats(action.id, q.next?.levels ?? levels, roll),
           upgrade: { before, capped, equipped: session.weaponDef()?.id === action.id },
         };
       } else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };

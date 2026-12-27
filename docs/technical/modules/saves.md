@@ -52,3 +52,5 @@ v8 增量 `quest.valleyChoice` 仅接受有效 lamp/memory、stage10、epilogue�
 v8 本页永久 mark valley_bridge 只有在 stage10/epilogue/portalUsed 的合法 v8 中接受。旧版本/非法阶段去掉保留 mark，其他第一页画册标记保持。桥上正常读档使用修复 terrain 保留位置；若合法 region 的 mark 缺失导致局部落点变为阻塞，restoreValley 使用安全入口恢复，v7 仍回第一页。米拉等原页 learn_bridge 不被第二页修复命令改变。
 
 v8 增量 valley_guard_defeated 永久 mark 与固定资源奖励一并写入既有稳定快照。普通读档不序列化活怪物，只根据该 mark 恢复“未击败重建一只/已击败不再生成”；旧版本或非法前提不认该 mark。死亡、返回、场景解除必须释放本页敌人，不修改第一章夜潮/任务事实。
+
+v8 的可选字段 `equipment.finds` 保存已获得长枪词条的 rolls 和可选 selected。无此字段沿用基础武器。读档时仅持有长枪才保留收集记录，去重并丢弃未知档位，选中值须属于已收集列表且当前武器为长枪。保存不包含可篡改的加成数值。
