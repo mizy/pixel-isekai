@@ -16,6 +16,14 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400) errors.push(r.url());});
     page.on('requestfailed',r=>errors.push(r.url()));
+    await page.addInitScript(()=>{
+      const proto=CanvasRenderingContext2D.prototype;
+      const fill=proto.fillText;
+      proto.fillText=function(text,...args){
+        if(text==='反击' && window.field)window.counterDrawn=true;
+        return fill.call(this,text,...args);
+      };
+    });
     await page.goto(server.resolvedUrls.local[0]);
     await page.waitForSelector('body[data-ready="1"]');
     const wait=fn=>page.waitForFunction(fn,null,{timeout:4500});
@@ -28,6 +36,16 @@ try {
           const enemies=g.monsters.filter(m=>m.kind===id);
           if(enemies.length!==1) throw Error('Spawn count '+id+': '+enemies.length);
           const m=window.field=enemies[0];
+          window.counterDrawn=false;
+          window.firstSwing=null;
+          // Sample inside the page so a slow host round trip cannot skip the first swing.
+          function frame(){
+            if(window.field!==m || m.dead || window.counterDrawn)return;
+            if(m.attackT>0.1 && !window.firstSwing)
+              window.firstSwing={hp:g.player.hp,earlyCue:window.counterDrawn};
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
           const sheet=g.assets.sprites[id];
           if (!sheet || sheet.naturalWidth!==1152 || sheet.naturalHeight!==384 ||
             !sheet.src.endsWith('/monsters/'+id+'.png')) throw Error('Missing atlas '+id);
@@ -60,9 +78,9 @@ try {
           if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
           else await page.keyboard.up(key);
         }
-        await wait(()=>window.field.attackT>0.1);
-        assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.player.hp),start.hero);
-        await wait(()=>window.field.attackCd>0.8 && !window.field.attackT);
+        await wait(()=>window.counterDrawn);
+        assert.deepEqual(await page.evaluate(()=>window.firstSwing),{hp:start.hero,earlyCue:false});
+        if(!avoid)await page.screenshot({path:dir+'/'+width+'-'+id+'-rest.png'});
         const result=await page.evaluate(()=>{
           const g=window.__pixelIsekai.game,m=window.field;
           return {hp:g.player.hp,anchor:[m.x,m.y],at:[g.player.x,g.player.y],
@@ -76,18 +94,29 @@ try {
         }else assert.deepEqual(result.anchor,start.anchor);
         assert.equal(result.hp,start.hero-(avoid?0:dmg));
         if (avoid) {
+          const cdp=touch?await page.context().newCDPSession(page):null;
+          if(touch){
+            const r=await page.locator('[data-act="attack"]').boundingBox();
+            await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r.x+r.width/2,y:r.y+r.height/2}]});
+          }else await page.keyboard.down('j');
+          try{
+            await wait(()=>window.field.hp<window.field.maxHp);
+            const first=await page.evaluate(()=>[window.field.hp,window.field.attackCd]);
+            console.log('counter',first);
+            assert.ok(first[1]>0);
+            await page.waitForFunction(()=>window.field.dead,null,{timeout:10000});
+          }finally{
+            if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+            else await page.keyboard.up('j');
+          }
           const loot=await page.evaluate(()=>{
             const g=window.__pixelIsekai.game,m=window.field;
-            const hp=m.hp;
-            g.damageMonster(m,7,'sword',{kb:0,stun:0});
-            const counter=hp-m.hp;
-            g.damageMonster(m,m.hp,'sword');
-            const first=g.equipment.finds?.rolls?.length;
-            g.damageMonster(m,99,'sword');
-            return {counter,dead:m.dead,respawn:m.respawnT,first,repeat:g.equipment.finds?.rolls?.length};
+            return {dead:m.dead,respawn:m.respawnT,rolls:g.equipment.finds?.rolls?.length??0,hp:g.player.hp};
           });
-          console.log('counter / finish probe',loot);
-          assert.deepEqual(loot,{counter:7,dead:true,respawn:17,first:undefined,repeat:undefined});
+          console.log('defeat',loot);
+          assert.ok(loot.dead && loot.respawn>15 && loot.respawn<=17);
+          assert.equal(loot.rolls,0);
+          assert.equal(loot.hp,start.hero);
         }
       }
     }

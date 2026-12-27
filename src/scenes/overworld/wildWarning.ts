@@ -3,7 +3,15 @@ import { drawText } from '../../ui';
 
 const prompt = Object.freeze({cave_bat:'俯冲 · 移开',bristle_boar:'冲锋 · 侧闪',marsh_crab:'夹击 · 绕背',spore_mushroom:'孢子 · 出圈'});
 export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonly<Monster>,camX:number,camY:number){
-  if(m.dead || (!m.castT && m.attackT<=0.1))return;
+  if(m.dead)return;
+  if(!m.castT && m.attackT<=0.1){
+    // Leave the last 0.6s for input and the swing. Respawn protection also starts at 0.6s.
+    if(!m.attackT && m.attackCd>0.6){
+      const crash=kind==='bristle_boar' && m.attackCd>WILD.bristle_boar.rest;
+      drawText(ctx,crash?'撞晕 · 反击':'反击',m.x-camX,m.y-camY+5,9,'#90ffcb','center',800);
+    }
+    return;
+  }
   const zone=wildZone(kind,m);
   const {radius:r}=zone;
   const x=zone.x-camX,y=zone.y-camY;
