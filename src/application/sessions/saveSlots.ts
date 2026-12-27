@@ -12,7 +12,6 @@ import {
   type StrongholdId,
 } from '../../data';
 import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } from '../../saves';
-import { explorationRowsAt } from '../../world';
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
@@ -22,7 +21,7 @@ export const saveSlotsPort = sessionPort(
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
     'progression', 'strongholds', 'nightTide', 'story', 'endingSel', 'audio', 'openSpawnPos',
     'cam', 'addToast', 'clockLabel', 'slotMode', 'slotSel', 'slotConfirm', 'resetRun',
-    'vitals', 'dungeonReturnPos', 'side', 'items', 'collectSave', 'markExplored',
+    'vitals', 'dungeonReturnPos', 'side', 'items', 'collectSave', 'saveNow', 'markExplored',
     'applyStrongholdOccupation', 'spawnTideWave', 'reconcileProgress', 'applySave',
     'capturedStrongholds', 'importSaveText'],
   ['saveFailed', 'playTime', 'hintBarT', 'prologueSeen', 'prologueMode', 'prologue',
@@ -80,7 +79,7 @@ export function createSaveSlots(
   function saveNow(): boolean {
     if (session.activeSlot === null || !available(session.activeSlot) || session.mode === 'dead') return false;
     if (session.mode === 'title' || session.mode === 'slots') return false;
-    if (session.deferUntilStable(saveNow)) return false;
+    if (session.deferUntilStable(session.saveNow)) return false;
     try {
       const slot = session.activeSlot;
       const data = session.collectSave(slot);
@@ -243,11 +242,8 @@ export function createSaveSlots(
       return false;
     }
     if (!available(slot)) return false;
-    // A file import is immediately observable through the slot, even before load.
-    const { player, explored } = res.data;
-    const rows = [...explored];
-    for (const { row, bits } of explorationRowsAt(player.x, player.y, rows)) rows[row] = bits;
-    if (!session.slots.writeSlot(slot, { ...res.data, explored: rows })) {
+    // Import has no scene or safe spawn. Only applySave can reveal a location.
+    if (!session.slots.writeSlot(slot, res.data)) {
       session.slotMsg = '导入失败：浏览器无法写入本地存档（localStorage 不可用）';
       return false;
     }

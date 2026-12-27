@@ -56,3 +56,5 @@ scheduler.advance(tick + 1, scope)
 - 预测按设备页与场景创建独立作用域，按提交递增版本。回读仅提供保守掩码，采纳时再检查场景、下一步、目标标识与位置界限、弹道对象和线段。逾期或失败时 CPU 分支返回 `undefined`，由已有的 `sweep.trace` 对同一条实际线段执行 `grid.first`，避免重复建立索引。空命中 `null` 只用于已验证的掩码。取消只释放票据。设备丢失时 `createComputeConnection(create, onLoss)` 通知调度器失效候选并断开旧页，新连接重新编译，旧回读不能进入新页。
 
 `batch.runPadded(paths, circles, masks)` 允许非空的活动输入前缀，编码时先清零上次有效而本次退出的范围，输出仍定长。普通 run 继续拒绝短输入。错误关闭批次并等待资源栅栏。`pool.run(kernel, input, signal, deadline)` 可传截止模拟步，默认无限。相同期限先进先出，早到期优先。所有者用 `pool.advance(tick)` 淘汰已到期任务并拒绝其 Promise，回包前仍占用执行槽。取消和过期均不提交玩法，无新增领域依赖。
+
+`createComputeConnection` 在释放旧资源前切换设备和丢失通知。旧回调不能断开在 onLoss 中重新接入的设备。同步清理失败向调用者抛错，异步丢设备时记录错误。dispose 先永久关闭再释放，抛错或回调重入也不能复活连接。沿用现有设备端口。

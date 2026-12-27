@@ -12,9 +12,10 @@ export function webSaveImport(host: Pick<typeof globalThis, 'document' | 'FileRe
 
     function detachInput() {
       if (!input) return;
-      input.onchange = input.oncancel = null;
-      input.remove();
+      const element = input;
       input = undefined;
+      element.onchange = element.oncancel = null;
+      element.remove();
     }
 
     function cancel() {
@@ -22,9 +23,10 @@ export function webSaveImport(host: Pick<typeof globalThis, 'document' | 'FileRe
       complete = undefined;
       detachInput();
       if (reader) {
-        reader.onload = reader.onerror = reader.onabort = null;
-        if (reader.readyState === 1) reader.abort();
+        const pending = reader;
         reader = undefined;
+        pending.onload = pending.onerror = pending.onabort = null;
+        if (pending.readyState === 1) pending.abort();
       }
     }
 

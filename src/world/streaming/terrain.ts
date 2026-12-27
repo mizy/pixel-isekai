@@ -42,7 +42,9 @@ export function createTerrainChunks(
     const request = ++generation;
     const stop = cancel;
     cancel = undefined;
-    stop?.();
+    // A failed idle cancellation cannot retain a visible cache or authorize
+    // the old callback. It already carries an obsolete request number.
+    try { stop?.(); } catch (error) { console.error('Terrain cancellation failed', error); }
     return request;
   }
   function clear() {

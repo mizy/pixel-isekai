@@ -147,3 +147,7 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ### v1.15.2 场景与跨版本复核
 
 运行 `node --test tests/integration/{flight,run-replacement,monster-ownership,streaming}.test.mjs` 检查继承与批内坏行、双展示读者、当前成员、跨场命令、故障提示、读档首步、远距巡逻及跨帧快照。再运行完整验证。正式构建使用 `GITHUB_SHA=$(git rev-parse HEAD) pnpm build`。用相同输入和种子分开比较 v6 和 v7 来源三槽的即时保存、重载、下一步，以及 0、1、60、180、600 步时的行为流、位置和结算。保留版本字段和原始差异。
+
+### v1.15.3 换局与读档
+
+运行 `node --test tests/integration/{scene-lifetime,run-replacement,import-lifetime,streaming,forecast-lease,owned-loadouts}.test.mjs`。检查保留的弹道和地牢命令、同一步内切场、序章双读者、清理抛错与重入、迟到设备回调、尾迹遮挡。对照 v1.15.0 分开记录文件导入、实际落点、重载和首步，覆盖三槽、v6/v7、空记录和阻挡坐标。正式 Chrome 另测四个正向和四个斜向的遮挡，并在相同模拟步和相同输入下比较预热后分配、堆、上传和帧耗时。保留未对齐的原始结果。

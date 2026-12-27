@@ -48,3 +48,5 @@ node tests/e2e/android.mjs --serial SERIAL --confirm-device
 `node --test tests/unit/android-probe.test.mjs` 使用注入的 ADB、服务和 CDP 替身，不接触设备或浏览器。该结果不能代替实机报告。
 
 游戏和工坊共用站点子路径，游戏根目录与 index.html 的导航才能命中离线游戏外壳。工坊是独立的在线入口，草稿与游戏存档使用独立键名。缓存按作用域与构建批次隔离。换版不清理玩家存档、工坊草稿或同源其他站点的缓存。见[离线升级测试](../../../tests/e2e/offline.mjs)。
+
+webSaveImport 返回的取消函数先移除对选择器或读取器的引用和事件，再执行 remove 或 abort。外部清理错误向应用传播，重复取消不再访问已释放对象。应用负责在取消前撤销对存档的写入权限。依赖不变。

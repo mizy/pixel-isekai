@@ -2,7 +2,7 @@
 function watchLoss(device: GPUDevice, disconnect: () => void) {
   let listener: (() => void) | undefined = disconnect;
   const lost = () => listener?.();
-  void device.lost.then(lost, lost);
+  void device.lost.then(lost, lost).catch(error => console.error('Compute disconnect failed', error));
   return () => {
     listener = undefined;
   };
@@ -18,28 +18,32 @@ export function createComputeConnection<T extends { dispose(): void }>(
   let resource: T | undefined;
   let closed = false;
 
-  function connect(next?: GPUDevice) {
-    if (closed || device === next) return;
+  function replace(next?: GPUDevice) {
+    const previous = resource;
     detach?.();
-    resource?.dispose();
     resource = undefined;
     device = next;
     detach = next && watchLoss(next, () => {
       try {
         onLoss?.();
       } finally {
-        connect();
+        if (device === next) replace();
       }
     });
+    // Cleanup may re-enter or throw. It can never reacquire the retired device.
+    previous?.dispose();
   }
   return Object.freeze({
-    connect,
+    connect(next?: GPUDevice) {
+      if (!closed && device !== next) replace(next);
+    },
     connected: () => !!device,
     current: () => resource,
     ensure: () => (device ? (resource ??= create(device)) : undefined),
     dispose() {
-      connect();
+      if (closed) return;
       closed = true;
+      replace();
     },
   });
 }

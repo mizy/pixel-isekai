@@ -1218,22 +1218,26 @@ src/
 
 命中通知只读本次结果，衍生攻击延到下一模拟步，取消、换代和资源复用沿用会话身份。详见 [application](modules/application.md)、[characters](modules/characters.md) 和 [compute](modules/compute.md)。以下验收条件仍须分别举证。
 
-### v1.15.2 接线与寿命
+### v1.15.3 接线与寿命
 
 ```mermaid
 flowchart LR
   App[application 每局] -->|当前场景命中订阅来源| Host[graphics WebGPU]
   App -->|技能前摇与弹道寿命| Data[data 冻结目录]
-  App -->|整批预检与登记| Combat[combat 只读弹道]
+  App -->|每场独立弹道与整批登记| Combat[combat 只读弹道]
   App -->|切场撤销动作与重取命令| Actors[characters 登记表]
-  App -->|冻结成员与发现记录| Scenes[scenes 场景展示]
-  App -->|恢复落点雾格| World[world 探索查询]
+  App -->|序章绘制与只读遮挡查询| Scenes[scenes 场景展示]
+  App -->|实际落点揭雾| World[world 探索查询]
+  App -->|导入保留探索位| Saves[saves 三槽]
+  App -->|可撤销文件选择| Platform[platform web]
   Combat -->|候选掩码| Compute[compute 上传、临时区、回读各三槽]
   Compute --> Memory[memory Arena]
   Combat --> Memory
 ```
 
 目录与允许依赖保持不变。场景标识包含会话与场景代次。重新进入同一张地图也会换订阅来源和战斗命令。目录树沿用上文的 application/sessions、characters/monsters、combat/projectiles 和 scenes/overworld。远处感知可降频，巡逻的随机决策、逐步碰撞和收益仍按固定步推进。调度器先失效再释放，读档候选准备失败时不替换原局。具体调用和错误处理见 [战斗](modules/combat.md)、[计算](modules/compute.md) 和 [应用](modules/application.md)。
+
+沿用目录树中的 application/sessions、platform/web、scenes/prologue、scenes/overworld、compute/webgpu 和 world/streaming。sessions/cleanup.ts 是应用内部的同步清理函数。换局先撤销监听、写入和调度提交权限，再释放文件、地形和导航资源。换图重取命令，延迟动作在模拟步末复核场景。序章更新接收逻辑屏高，绘制不写剧情状态。场景只用已有碰撞查询裁剪尾迹，命中由 combat 决定。
 
 ## 系统验收标准
 

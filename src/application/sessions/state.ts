@@ -58,6 +58,11 @@ function createSaveImport(pick: PickSaveFile) {
     stop?.();
   }
 
+  function revoke() {
+    disposed = true;
+    generation++;
+  }
+
   function start(complete: Parameters<PickSaveFile>[0]) {
     if (disposed) return;
     cancel();
@@ -73,9 +78,9 @@ function createSaveImport(pick: PickSaveFile) {
   }
 
   return {
-    start, cancel, active: () => !disposed,
+    start, cancel, revoke, active: () => !disposed,
     dispose() {
-      disposed = true;
+      revoke();
       cancel();
     },
   };
@@ -88,7 +93,7 @@ export function initialState(
   world: World,
   input: Input,
   runtime: Pick<ReturnType<typeof createSession>, 'arena' | 'streams' | 'snapshot' | 'deferUntilStable'>,
-  current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster' | 'activeMonsters' | 'notifying'> & { simTick: number },
+  current: () => Pick<SessionCommands, 'monsterId' | 'damageMonster' | 'activeMonsters' | 'notifying'> & { simTick: number; flight: ReturnType<typeof createFlight> },
   quests = createQuests(),
   story = createStory(),
   devices?: SessionDevices,
@@ -108,12 +113,11 @@ export function initialState(
   const conversation = createConversation();
   const occupation = createOccupation();
   const camera = createCamera();
-  const flight = createFlight();
   const entities = createEntities(arena, () => combatEvents.sceneGeneration());
   const combatEvents = createCombat<Monster>({
     tick: () => current().simTick,
     accept: (shot, target): boolean => !current().notifying() && entities.currentShot(shot) && shot.owner !== 'enemy' &&
-      flight.read().includes(shot) && entities.monsterTracked(target) && !target.dead &&
+      current().flight.read().includes(shot) && entities.monsterTracked(target) && !target.dead &&
       current().activeMonsters().includes(target),
     identify: (m) => current().monsterId(m),
     damage: (m, amount, critical, element) => {
@@ -167,8 +171,8 @@ export function initialState(
     monsters: [] as Monster[],
     drops,
     get pickups() { return drops.read(); },
-    flight,
-    get projectiles() { return flight.read(); },
+    flight: createFlight(),
+    get projectiles() { return this.flight.read(); },
     disposePlayer: actors.dispose,
     entities,
     particles, offCharge,

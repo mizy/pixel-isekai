@@ -2,13 +2,14 @@ import { paintPages, paintRelics } from './pagePainting';
 import { paintRain, street } from './town';
 import { moonlit, townWeather } from '../../data';
 import { drawPickup } from '../../assets';
-import { PLACES, POIS, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
+import { PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
 import { drawPoiSprite, paintMotion } from '../../world';
 import { drawWarning } from '../dungeon/level';
 import type { Presentation } from './presentation';
-import type { SceneSnapshot } from './snapshot';
+import type { SceneSnapshot, SnapshotProjectile } from './snapshot';
+import type { LightQuery } from './lights';
 
 const sketchFlags = Object.freeze(['bridge','stone','tree','lamp','learn_bridge','learn_stone','learn_tree']);
 const relicFlags = Object.freeze(['pet','tail','blade','brush','ring','staff','cloak']);
@@ -33,6 +34,19 @@ function bake(width: number, height: number, paint: Paint, left = 0, top = 0): S
   return Object.freeze({ source });
 }
 
+// The trail is baked facing right, then rotated with the projectile. Clip at
+// the first blocked segment in world space before caching the local texture.
+function trailLength(shot: SnapshotProjectile, blocked: LightQuery['lightBlocked']) {
+  const { segments, spacing } = PROJECTILE_TRAIL;
+  const length = segments * spacing;
+  if (!blocked || shot.type !== 'fireball') return length;
+  const dx = Math.cos(shot.rotation), dy = Math.sin(shot.rotation);
+  for (let d = spacing; d <= length; d += spacing) {
+    if (blocked(shot.x - dx * d, shot.y - dy * d)) return d - spacing;
+  }
+  return length;
+}
+
 export function createWorldDetails(view: Pick<Presentation,
   'assets' | 'day' | 'world' | 'lowDetail' | 'dungeon' | 'player' | 'flags' | 'poiFound' | 'interactables' |
   'monsters' | 'pickups' | 'arcFx' | 'reviveFxT' | 'suppressImpacts' | 'hours' | 'nightFactor' |
@@ -49,7 +63,7 @@ export function createWorldDetails(view: Pick<Presentation,
   let previousTime = -1;
   let previousArea = '';
 
-  function frame(snapshot: SceneSnapshot, generation: number, lit: boolean): readonly WorldSprite[] {
+  function frame(snapshot: SceneSnapshot, generation: number, lit: boolean, blocked?: LightQuery['lightBlocked']): readonly WorldSprite[] {
     const { camera, viewport, time, sceneId } = snapshot;
     const sprites: WorldSprite[] = [];
     const right = camera.x + viewport.width, bottom = camera.y + viewport.height;
@@ -80,13 +94,13 @@ export function createWorldDetails(view: Pick<Presentation,
       if (view.drawn) {
         const { drawn, hours, day, assets } = view;
         // Small world-space textures. Never bake the whole viewport or the player into a tile.
-        const tile = (id: string, x: number, y: number, size: number, key: string, paint: Paint, sortY = -1) => {
-          if (!visible(x, y, size / 2)) return;
+        const tile = (id: string, x: number, y: number, width: number, key: string, paint: Paint, sortY = -1, height = width) => {
+          if (!visible(x, y, Math.max(width, height) / 2)) return;
           const old = pages.get(id);
           if (old?.key !== key) {
-            pages.set(id, { key, texture: bake(size, size, paint, x - size / 2, y - size / 2) });
+            pages.set(id, { key, texture: bake(width, height, paint, x - width / 2, y - height / 2) });
           }
-          sprites.push({ id, x, y, sortY, width: size, height: size, anchorY: 0.5, texture: pages.get(id)!.texture });
+          sprites.push({ id, x, y, sortY, width, height, anchorY: 0.5, texture: pages.get(id)!.texture });
         };
         const page: Paint = (ctx, left, top) => paintPages(ctx, left, top, drawn, day, hours, assets, time);
         tile('sketches', 2548, 2528, 144, pageKey(drawn, sketchFlags), page);
@@ -96,8 +110,10 @@ export function createWorldDetails(view: Pick<Presentation,
         if (hours >= 22 || hours < 4) tile('vendor', 4424, 3192, 64, phase, page, 3208);
         if (drawn('rescued')) tile('traveler', 2680, 2888, 64, phase, page, 2904);
         const { rain, open } = townWeather(hours);
-        tile('street', 2568, 2640, 168, phase + rain + open,
-          (ctx, x, y) => street(ctx, x, y, hours, time, 168, 168, assets), 2654);
+        // Include both walkers and the rain shelter at x + 60. Preserve
+        // world-space coordinates and foot sorting while trimming blank rows.
+        tile('street', 2568, 2632, 144, phase + rain + open,
+          (ctx, x, y) => street(ctx, x, y, hours, time, 144, 64, assets), 2654, 64);
         if (rain) {
           const size = 128;
           const rainKey = 'rain:' + phase;
@@ -159,7 +175,11 @@ export function createWorldDetails(view: Pick<Presentation,
           visibleWind = patches;
           area = bounds;
         }
-        for (const patch of visibleWind) sprites.push(patch);
+        for (const patch of visibleWind) {
+          // Retain one extra tile at the edge for subpixel camera motion.
+          if (!visible(patch.x + 4, patch.y + 4, TILE + 4)) continue;
+          sprites.push(patch);
+        }
       } else {
         const size = 256;
         for (let y = Math.floor(camera.y / size) * size; y < bottom; y += size) {
@@ -293,12 +313,17 @@ export function createWorldDetails(view: Pick<Presentation,
       if (!visible(shot.x, shot.y, 48)) continue;
       const orb = shot.type === 'orb';
       const kind = orb ? 'orb' : 'fireball';
-      const key = kind + ':' + shot.enemy + ':' + shot.element;
+      const length = trailLength(shot, blocked);
+      const key = kind + ':' + shot.enemy + ':' + shot.element + ':' + length;
       let texture = trails.get(key);
       if (!texture) {
-        texture = bake(96, 96, ctx => paintProjectiles(ctx, [{
-          x: 48, y: 48, vx: 1, vy: 0, kind, element: shot.element, owner: orb || shot.enemy ? 'enemy' : 'player',
-        }], time, 0, 0, true, true));
+        texture = bake(96, 96, ctx => {
+          paintProjectiles(ctx, [{
+            x: 48, y: 48, vx: 1, vy: 0, kind, element: shot.element, owner: orb || shot.enemy ? 'enemy' : 'player',
+          }], time, 0, 0, true, true);
+          if (!orb && length < PROJECTILE_TRAIL.segments * PROJECTILE_TRAIL.spacing)
+            ctx.clearRect(0, 0, 48 - length, 96);
+        });
         trails.set(key, texture);
       }
       sprites.push({ id: 'tail:' + shot.id, texture, x: shot.x, y: shot.y,

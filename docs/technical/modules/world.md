@@ -102,3 +102,5 @@ createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的
 调用方每批执行 grid.begin()，逐目标 grid.update(id, x, y, radius)，最后 grid.end()。原格内只更新数值，跨格迁移，缺席目标移除。first 仍按时间与登记编号决胜，clear 清场。旧 collisionView 返回独立冻结值。
 
 `world.visitMotion(emit, x, y, time, low, width, height)` 只遍历当前区域的水面、草叶与芦苇，按相位同步发出相对坐标和 0 到 19 的图案编号。公开 paintMotion 将指定图案写到调用方的离屏 8×8 区域。drawMotion 复用同一算法。世界域不持有 Pixi 资源，不更改碰撞和收益。
+
+切图、清空及销毁先递增请求代次。外部预取取消函数抛错时记录错误，继续清空地形缓存。已销毁的 visible 返回空列表，旧任务乱序完成不能发布。接口和依赖不变。

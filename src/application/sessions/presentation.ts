@@ -166,7 +166,7 @@ export function presentationFor(game: PlayState): Presentation {
     get skillSlots() { return game.skillSlots; },
     landmarks,
     get respawnCanvas() { return game.respawnCanvas; },
-    get prologue() { return game.prologue; },
+    get prologue() { return game.prologue?.presentation ?? null; },
     get dialogue() { return game.dialogue; },
     get thought() { return game.thought && Object.freeze({ ...game.thought }); },
     get toasts() { return frozenCopies(game.toasts); },

@@ -259,3 +259,52 @@ test('unchanged actors share only frozen snapshots, motion and membership cannot
   assert.equal(read({ ...source, npcs: [], sceneId: 'dungeon' }).actors.length, 1);
   assert.equal(first.actors.length, 2);
 });
+
+test('a throwing cancellation still drops visible terrain and rejected idle results', t => {
+  const log = t.mock.method(console, 'error', () => {});
+  const jobs = [], paints = [];
+  const chunks = createTerrainChunks((x, z) => { paints.push(x); return { x, z }; }, work => {
+    jobs.push(work);
+    return () => { throw Error('idle cancellation'); };
+  });
+  chunks.visible(0, 0, size, size);
+  chunks.clear();
+  assert.equal(chunks.cachedChunks, 0);
+  chunks.visible(4 * size, 0, size, size);
+  chunks.dispose();
+  chunks.dispose();
+  for (const work of jobs.reverse()) work();
+  assert.deepEqual(paints, [0, 4]);
+  assert.deepEqual(chunks.visible(0, 0), []);
+  assert.equal(chunks.cachedChunks, 0);
+  assert.equal(log.mock.callCount(), 2);
+});
+
+test('fire tails stop at the wall behind the shot without mutating the open frame', t => {
+  const original = globalThis.document;
+  t.after(() => {
+    if (original === undefined) delete globalThis.document;
+    else globalThis.document = original;
+  });
+  globalThis.document = { createElement() {
+    const clipped = [];
+    return { clipped, getContext: () => ({
+      save() {}, restore() {}, rotate() {}, translate() {}, fillRect() {},
+      clearRect(...rect) { clipped.push(rect); },
+    }) };
+  } };
+  const frame = scenes.createWorldDetails({
+    player: {}, flags: {}, world: { visitMotion() {} }, hours: 12, nightFactor: () => 0,
+    pickups: [], interactables: [], monsters: [], arcFx: [],
+  });
+  const shot = { type: 'fireball', element: 'fire', id: 'fire', x: 50, y: 50, rotation: 0 };
+  const snap = { ...snapshotOf([]), camera: { x: 0, y: 0 }, projectiles: [shot] };
+  const tail = blocked => frame(snap, 1, true, blocked).find(item => item.id === 'tail:fire').texture.source;
+  const clear = tail(() => false);
+  const wall = tail(x => x < 48);
+  assert.deepEqual(wall.clipped, [[0, 0, 48, 96]]);
+  assert.equal(tail(x => x > 52), clear);
+  shot.rotation = Math.PI / 2;
+  assert.equal(tail((_, y) => y < 48), wall);
+  assert.deepEqual(clear.clipped, []);
+});

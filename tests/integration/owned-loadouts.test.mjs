@@ -20,7 +20,8 @@ for (const file of [
   'advancement', 'playerActions', 'npcActivity', 'menus', 'playtestControls', 'townDialogue', 'pickupRewards', 'monsterActivity', 'nightTides', 'anchorActions',
 ]) {
   const module = await application('sessions/' + file);
-  factories.push(module['create' + file[0].toUpperCase() + file.slice(1)]);
+  const create = module['create' + file[0].toUpperCase() + file.slice(1)];
+  factories.push(file === 'menus' ? create : g => create(g));
 }
 
 const noop = () => {};

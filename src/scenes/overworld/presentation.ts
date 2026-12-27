@@ -63,7 +63,7 @@ type Frame = Readonly<{
   skillSlots: DungeonHudFacts['skillSlots'];
   landmarks: readonly Landmark[];
   respawnCanvas?: { get(): CanvasRenderingContext2D | null };
-  prologue: Pick<PrologueScene, 'render'> | null;
+  prologue: PrologueScene['presentation'] | null;
   dialogue: ReturnType<ReturnType<typeof createConversation>['read']>;
   thought: Readonly<{text: string; t: number}> | null;
   toasts: readonly Toast[];

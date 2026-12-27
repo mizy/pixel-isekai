@@ -1,3 +1,4 @@
+import { releaseAll } from './cleanup';
 import { createProjectileForecast, type ProjectileCompute } from '../../combat';
 import { createIntentQueue } from '../player-intents/queue';
 import { prepareWorld } from '../../world';
@@ -72,12 +73,7 @@ export function createSession<Intent>(seed: number, bytes: number, compute?: Pro
     disposed = true;
     nextStep.length = 0;
     deferred.clear();
-    const errors: unknown[] = [];
-    // Revoke commit authority before calling any external backend.
-    for (const release of [scheduler.dispose, region.dispose, forecast.dispose, arena.reset]) {
-      try { release(); } catch (error) { errors.push(error); }
-    }
-    if (errors.length) throw new AggregateError(errors, 'Session cleanup failed');
+    releaseAll('Session cleanup failed', scheduler.dispose, region.dispose, forecast.dispose, arena.reset);
   }
   return Object.freeze({
     streams,

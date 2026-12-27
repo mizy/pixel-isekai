@@ -1,3 +1,4 @@
+import { releaseAll } from './cleanup';
 import { validSlot } from '../../saves';
 import type { PressIntent } from '../../input';
 import type { Game } from './game';
@@ -6,17 +7,7 @@ import type { createSession } from './session';
 type Run = Readonly<{ game: Game; runtime: ReturnType<typeof createSession<PressIntent>> }>;
 
 function release({ game, runtime }: Run) {
-  game.saveImport.dispose();
-  runtime.pause(true);
-  try {
-    game.dispose();
-  } finally {
-    try {
-      game.audio.dispose();
-    } finally {
-      runtime.dispose();
-    }
-  }
+  releaseAll('Run cleanup failed', game.dispose, () => game.audio.dispose(), runtime.dispose);
 }
 
 /** Construct and restore in isolation. Only a prepared run can take over shared inputs. */
@@ -28,7 +19,7 @@ export function ownRuns<T extends Run>(first: T, create: () => T, activate: (nex
   function bind(owner: T) {
     const game = owner.game;
     function replace(prepare: (candidate: Game) => boolean) {
-      if (closed || replacing || current !== owner) return false;
+      if (closed || replacing || current !== owner || !game.saveImport.active()) return false;
       replacing = true;
       let next: T | undefined;
       try {
@@ -42,9 +33,13 @@ export function ownRuns<T extends Run>(first: T, create: () => T, activate: (nex
         current = next;
         try {
           release(owner);
-        } finally {
-          if (!closed) activate(next);
+        } catch (error) {
+          // The old run is already revoked. A cleanup fault cannot roll back
+          // a prepared replacement or abort the next animation frame.
+          console.error(error);
         }
+        if (closed) return false;
+        activate(next);
         return true;
       } finally {
         replacing = false;

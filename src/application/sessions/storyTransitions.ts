@@ -7,7 +7,7 @@ import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } 
 
 export const storyTransitionsPort = sessionPort(
   ['world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
-    'endingSel', 'audio', 'input', 'addToast', 'titleSel', 'pressed', 'resetRun', 'saveNow',
+    'endingSel', 'audio', 'input', 'screenH', 'addToast', 'titleSel', 'pressed', 'resetRun', 'saveNow',
     'finishPrologue', 'leaveDungeon', 'clampPlayerToSpawn', 'enterEpilogue', 'backToTitle'],
   ['pauseConfirm', 'hintBarT', 'glitchT', 'prologueSeen', 'prologueMode', 'prologue', 'mode',
     'fadeIn', 'activeSlot'],
@@ -56,7 +56,7 @@ export function createStoryTransitions(
       session.finishPrologue(false);
       return;
     }
-    session.prologue.update(dt, session.input, (skipped) => session.finishPrologue(skipped));
+    session.prologue.update(dt, session.input, (skipped) => session.finishPrologue(skipped), session.screenH);
   }
 
   function backToTitle(): void {

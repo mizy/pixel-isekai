@@ -4,37 +4,8 @@ import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
-const { createSession } = await load('application');
+import { setup } from './run-fixture.mjs';
 const { defaultSave } = await load('saves');
-const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile: false })).module;
-const { ownRuns } = (await runnerImport(resolve('src/application/sessions/runs.ts'), { configFile: false })).module;
-
-function setup(t) {
-  const created = [], activated = [], saves = new Map();
-  function create() {
-    const runtime = createSession(99173, 192 * 1024);
-    const releases = [];
-    const world = {
-      playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
-      moveWithCollision() {}, isSolidAt: () => false,
-      tileKindAt: () => 'grass', circleBlocked: () => false,
-      navigation: { start() {}, dispose() { releases.push('navigation'); } },
-      disposeTerrain: () => releases.push('terrain'),
-    };
-    const game = Game({}, {}, {}, { ...runtime, region: { create: () => world } });
-    game.slots = {
-      readSlot: slot => saves.get(slot),
-      writeSlot(slot, data) { saves.set(slot, data); return true; },
-    };
-    const run = { game, runtime, releases };
-    created.push(run);
-    return run;
-  }
-  const runs = ownRuns(create(), create, next => activated.push(next));
-  t.after(runs.dispose);
-  return { ...runs, created, activated, saves };
-}
-
 for (const entry of ['startNewGame', 'loadSlot', 'resetRun', 'applySave']) {
   test(entry + ' retires one live run before reusing entity numbers', async t => {
     const runs = setup(t);
@@ -123,7 +94,9 @@ test('empty, oversized and late restore failures preserve the running session an
 test('only a live run with an integer slot may import, overwrite or replace a game', async t => {
   const runs = setup(t);
   const prior = runs.current().game;
-  const data = { ...defaultSave(0), day: 11, prologueSeen: true };
+  // A played save already contains its landing neighborhood.
+  prior.updateExploration(1);
+  const data = { ...prior.collectSave(0), day: 11, prologueSeen: true };
   const text = JSON.stringify(data);
   const stale = prior.importSaveText;
   for (const key of [-1, 3, 1.1, NaN, Infinity, '0', null]) {

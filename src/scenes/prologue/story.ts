@@ -47,6 +47,13 @@ function inRect(x: number, y: number, r: { x: number; y: number; w: number; h: n
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 }
 
+function projection(height: number, index: number, centered: boolean) {
+  const zoom = height / H;
+  const selected = HOTSPOTS[index]!;
+  const focus = centered ? W / 2 : selected.x + selected.w / 2;
+  return { zoom, cropX: Math.max(0, Math.min(W - W / zoom, focus - W / (2 * zoom))) };
+}
+
 export type PrologueScene = ReturnType<typeof PrologueScene>;
 export function PrologueScene() {
   const self = {
@@ -61,8 +68,6 @@ export function PrologueScene() {
     strokeT: 0,
     figureT: 0,
     sel: 0,
-    zoom: 1,
-    cropX: 0,
     get selectedLabel(): string {
       const hp = HOTSPOTS[this.sel];
       return (this.visited[hp.id] ? '✓ ' : '') + hp.label;
@@ -158,7 +163,7 @@ export function PrologueScene() {
         },
       );
     },
-    update(dt: number, input: Input, onFinish: (skipped: boolean) => void): void {
+    update(dt: number, input: Input, onFinish: (skipped: boolean) => void, height: number = H): void {
       this.time += dt;
       const click = input.takeClick();
       const advanceKey = input.wasPressed('e') || input.wasPressed('space') || input.wasPressed('enter');
@@ -189,7 +194,7 @@ export function PrologueScene() {
       if (this.canvasBeat >= 1) this.figureT += dt * (this.canvasBeat >= 2 ? 1 : 0.6);
 
       // 跳过序章：S 键或点击右上角按钮（任何阶段都可用）→ 回放卡 → 转场
-      if (skipKey || (this.zoom === 1 && click && inRect(click.x, click.y, SKIP_RECT))) {
+      if (skipKey || (height === H && click && inRect(click.x, click.y, SKIP_RECT))) {
         this.startRecap();
         return;
       }
@@ -231,9 +236,10 @@ export function PrologueScene() {
         this.sel = (this.sel + 1) % HOTSPOTS.length;
       }
       if (click) {
+        const { zoom, cropX } = projection(height, this.sel, false);
         for (const hp of HOTSPOTS) {
-          const x = this.cropX + click.x / this.zoom;
-          const y = (click.y - H / 2) / this.zoom + H / 2;
+          const x = cropX + click.x / zoom;
+          const y = (click.y - H / 2) / zoom + H / 2;
           if (inRect(x, y, hp)) {
             this.sel = HOTSPOTS.indexOf(hp);
             this.interact(hp.id);
@@ -248,13 +254,8 @@ export function PrologueScene() {
       }
     },
     render(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean, height: number = H): void {
-      this.zoom = height / H;
-      const selected = HOTSPOTS[this.sel]!;
-      const focus = this.introT > 0 || this.phase !== 'explore' ? W / 2 : selected.x + selected.w / 2;
-      this.cropX = Math.max(0, Math.min(W - W / this.zoom, focus - W / (2 * this.zoom)));
       drawProloguePresentation(ctx, a, touch, height, {
-        zoom: this.zoom,
-        cropX: this.cropX,
+        ...projection(height, this.sel, this.introT > 0 || this.phase !== 'explore'),
         selectedIndex: this.sel,
         hotspots: HOTSPOTS,
         visited: this.visited,
@@ -279,5 +280,7 @@ export function PrologueScene() {
     },
   };
 
-  return self;
+  return Object.assign(self, {
+    presentation: Object.freeze({ render: self.render.bind(self) }),
+  });
 }

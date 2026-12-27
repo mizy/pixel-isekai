@@ -1,21 +1,25 @@
+import { present } from './battleFeedback';
+import { releaseAll } from './cleanup';
+import { createFlight } from '../../combat';
 import { sessionPort } from './ports';
 import type { HudData } from '../../ui';
 import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['pages', 'audio', 'offCharge', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
+  ['pages', 'audio', 'offCharge', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
     'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'residents', 'activeMonsters',
     'projectiles', 'projectileId', 'buildHud', 'hudTop', 'portrait', 'screenH', 'inDungeon',
     'dungeon'],
-  [],
+  ['flight'],
 );
 
 export function createSceneQueries(
   session: ReturnType<typeof sceneQueriesPort>,
+  revokeTasks?: () => void,
 ) {
   const collect = createSnapshotReader();
   /** Read-only presentation snapshot for the active world or dungeon scene. */
@@ -70,25 +74,30 @@ export function createSceneQueries(
   function dispose(): void {
     if (closed) return;
     closed = true;
-    session.saveImport.dispose();
-    session.occupation.dispose();
-    session.actions.dispose();
-    session.offCharge?.();
-    session.casting.dispose();
-    session.flight.dispose();
-    session.drops.clear();
-    session.camera.dispose();
-    session.world.disposeTerrain?.();
-    session.world.navigation?.dispose();
-    session.respawnCanvas?.dispose();
-    session.conversation.close();
-    session.combatEvents.destroy();
-    session.clearMonsterFrames();
-    session.world.clearDecorationFrames?.();
-    session.particles.dispose();
-    session.residents.dispose();
-    session.disposePlayer();
-    session.entities.dispose();
+    // Invalidate writers and listeners before any caller-controlled cleanup.
+    releaseAll('Scene cleanup failed',
+      () => session.saveImport.revoke(),
+      () => session.combatEvents.destroy(),
+      () => session.flight.dispose(),
+      () => revokeTasks?.(),
+      () => session.saveImport.dispose(),
+      () => session.occupation.dispose(),
+      () => session.actions.dispose(),
+      () => session.offCharge?.(),
+      () => session.casting.dispose(),
+      () => session.drops.clear(),
+      () => session.camera.dispose(),
+      () => session.world.disposeTerrain?.(),
+      () => session.world.navigation?.dispose(),
+      () => session.respawnCanvas?.dispose(),
+      () => session.conversation.close(),
+      () => session.clearMonsterFrames(),
+      () => session.world.clearDecorationFrames?.(),
+      () => session.particles.dispose(),
+      () => session.residents.dispose(),
+      () => session.disposePlayer(),
+      () => session.entities.dispose(),
+    );
   }
 
   function activeSceneId(): SceneSnapshotId {
@@ -96,14 +105,16 @@ export function createSceneQueries(
   }
   return {
     resetScene() {
-      session.audio?.stopScene?.();
-      session.pages.clear();
+      if (closed) return;
       session.combatEvents.enterScene();
-      session.flight.clear();
+      session.flight.dispose();
+      session.flight = createFlight();
+      present(() => session.audio?.stopScene?.());
+      session.pages.clear();
       session.drops.clear();
-      session.world.clearTerrain?.();
-      session.world.clearDecorationFrames?.();
-      session.clearMonsterFrames();
+      present(() => session.world.clearTerrain?.());
+      present(() => session.world.clearDecorationFrames?.());
+      present(() => session.clearMonsterFrames());
       session.residents.clearMotions();
       session.particles.clear();
       session.floaters.length = 0;

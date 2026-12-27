@@ -309,3 +309,43 @@ test('three GPU rings release upload and compute at queue completion, keep mappi
   assert.deepEqual(counts(), [0, 0, 0]);
   f.released();
 });
+
+test('throwing device cleanup cannot revive the retired connection or detach its successor', async () => {
+  const first = Promise.withResolvers(), next = Promise.withResolvers();
+  const a = { lost: first.promise }, b = { lost: next.promise };
+  const released = [];
+  const connection = createComputeConnection(device => ({
+    device,
+    dispose() {
+      released.push(device);
+      if (device === b) connection.connect(a);
+      throw Error('release failed');
+    },
+  }));
+  connection.connect(a);
+  connection.ensure();
+  assert.throws(() => connection.connect(b), /release failed/);
+  assert.equal(connection.ensure().device, b);
+  first.resolve();
+  await flush();
+  assert.equal(connection.current().device, b);
+  assert.throws(connection.dispose, /release failed/);
+  connection.dispose();
+  next.resolve();
+  await flush();
+  assert.equal(connection.connected(), false);
+  assert.equal(connection.ensure(), undefined);
+  assert.deepEqual(released, [a, b]);
+});
+
+test('loss notification may reconnect synchronously without the old callback closing the new device', async () => {
+  const first = Promise.withResolvers(), next = Promise.withResolvers();
+  const a = { lost: first.promise }, b = { lost: next.promise };
+  const connection = createComputeConnection(device => ({ device, dispose() {} }), () => connection.connect(b));
+  connection.connect(a);
+  assert.equal(connection.ensure().device, a);
+  first.resolve();
+  await flush();
+  assert.equal(connection.ensure().device, b);
+  connection.dispose();
+});

@@ -1,3 +1,4 @@
+import { releaseAll } from './cleanup';
 import { presentationFor } from './presentation';
 import { createAdvancement, advancementPort } from './advancement';
 import { createPlayerActions, playerActionsPort } from './playerActions';
@@ -74,7 +75,15 @@ export function Game(
   );
   const { notifying, resetDamageFeedback, ...damageCommands } = injuries;
   const decisions = createDecisionBatch();
-  const queries = createSceneQueries(sceneQueriesPort(session));
+  const queries = createSceneQueries(sceneQueriesPort(session), () => {
+    releaseAll('Simulation cleanup failed',
+      () => resetDamageFeedback(false),
+      () => runtime.pause(true),
+      runtime.scheduler.dispose,
+      decisions.dispose,
+      runtime.forecast.cancel,
+    );
+  });
   const commands = {
     ...queries,
     ...createPlayerCreation(playerCreationPort(session)),
@@ -118,28 +127,43 @@ export function Game(
   } satisfies SessionCommands;
   // Install the local command surface once. Domain factories receive only their ports.
   Object.defineProperties(session, Object.getOwnPropertyDescriptors(commands));
-  // Keep each exit and its synchronous write together at the stable tick boundary.
-  const returnToTitle = () => {
-    const leavingWorld = session.mode !== 'title' && !session.inDungeon;
-    commands.backToTitle();
-    if (session.mode === 'title') {
-      if (leavingWorld) session.resetScene();
-      session.focus.select('pause', 0);
-    }
-  };
-  session.backToTitle = () => {
-    if (!session.deferUntilStable(returnToTitle)) returnToTitle();
-  };
-  session.exitDungeon = (showToast) => {
-    const exit = () => commands.exitDungeon(showToast);
-    if (!session.deferUntilStable(exit)) exit();
-  };
   let closed = false;
-  // Capture the scene when issuing a command, including calls retained across
-  // a world → dungeon → world round trip. Ports look up the new command lazily.
-  function bindBattle() {
+  // Ports resolve these commands lazily. A retained command cannot acquire
+  // authority over a later visit, even if it runs at the end of this tick.
+  function bindScene() {
     const scene = session.sceneGeneration();
     const current = () => !closed && session.sceneGeneration() === scene;
+    function scoped<A extends unknown[]>(command: (...args: A) => void) {
+      return (...args: A) => { if (current()) command(...args); };
+    }
+    const returnToTitle = scoped(() => {
+      const leavingWorld = session.mode !== 'title' && !session.inDungeon;
+      commands.backToTitle();
+      if (session.mode === 'title') {
+        if (leavingWorld) session.resetScene();
+        session.focus.select('pause', 0);
+      }
+    });
+    session.backToTitle = scoped(() => {
+      if (!session.deferUntilStable(returnToTitle)) returnToTitle();
+    });
+    session.exitDungeon = scoped((showToast) => {
+      const exit = scoped(() => commands.exitDungeon(showToast));
+      if (!session.deferUntilStable(exit)) exit();
+    });
+    session.enterDungeon = scoped(commands.enterDungeon);
+    session.debugEnterDungeon = scoped(commands.debugEnterDungeon);
+    session.debugExitDungeon = scoped(commands.debugExitDungeon);
+    session.debugBossHp = scoped(commands.debugBossHp);
+    session.debugKillBoss = scoped(commands.debugKillBoss);
+    session.updateDungeonPlay = scoped(commands.updateDungeonPlay);
+    session.leaveDungeon = scoped(commands.leaveDungeon);
+    session.resetDungeonMonsters = scoped(commands.resetDungeonMonsters);
+    session.updateDungeonMonsters = scoped(commands.updateDungeonMonsters);
+    session.updateBoss = scoped(commands.updateBoss);
+    session.bossPhaseShift = scoped(commands.bossPhaseShift);
+    session.saveNow = () => current() && commands.saveNow();
+    session.resetScene = scoped(resetScene);
     type Actor = Parameters<typeof session.entities.monsterActions>[0];
     const member = (m: Actor) => session.entities.monsterTracked(m) && session.activeMonsters().includes(m);
     function battleCommand<A extends unknown[]>(command: (...args: A) => void, actor?: (...args: A) => Actor | null) {
@@ -178,25 +202,20 @@ export function Game(
     session.executeRewrite = battleCommand(commands.executeRewrite);
     session.updateProjectiles = dt => { if (current() && !notifying()) commands.updateProjectiles(dt); };
   }
-  session.resetScene = () => {
-    if (closed) return;
+  function resetScene() {
     session.entities.revokeMonsterActions();
     decisions.cancel();
     resetDamageFeedback(true);
     runtime.forecast.cancel();
     commands.clearCollision();
     commands.resetScene();
-    bindBattle();
-  };
+    bindScene();
+  }
+  session.resetScene = resetScene;
   session.dispose = () => {
     if (closed) return;
     closed = true;
-    session.saveImport.dispose();
-    decisions.dispose();
-    resetDamageFeedback(false);
-    runtime.forecast.cancel();
-    commands.clearCollision();
-    commands.dispose();
+    releaseAll('Game cleanup failed', commands.dispose, commands.clearCollision);
   };
   const update = session.update;
   session.update = (dt) => {
@@ -208,8 +227,11 @@ export function Game(
     if (!session.resetRun()) throw new Error('Initial monster population exceeds session capacity');
     session.world.navigation.start();
   } catch (error) {
-    session.dispose();
-    session.audio.dispose();
+    try {
+      releaseAll('Game cleanup failed', session.dispose, () => session.audio.dispose());
+    } catch (cleanup) {
+      throw new AggregateError([error, cleanup], 'Game initialization failed');
+    }
     throw error;
   }
   return session;

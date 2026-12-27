@@ -1,3 +1,4 @@
+import { releaseAll } from './sessions/cleanup';
 import { updateJournal } from './journal';
 import { statusReader } from './sessions/statusReader';
 import { worldSceneFor } from './sessions/presentation';
@@ -131,7 +132,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   function teardownGpuHost(): void {
     gpuGeneration++;
     computeDevice = undefined;
-    runtime.forecast.connect();
+    try { runtime.forecast.connect(); }
+    catch (error) { console.error('Forecast disconnect failed', error); }
     gpuReady = false;
     gpuCanvas = null;
     gpuHud.destroy();
@@ -425,20 +427,20 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   let hidePreview: (() => void) | undefined;
   function close() {
-    summary.remove();
-    hidePreview?.();
-    hidePreview = undefined;
+    if (closed) return;
     closed = true;
-    fullscreen.onclick = null;
-    touchControls?.destroy();
-    input.dispose();
-    runs?.dispose();
+    const previous = runs, hide = hidePreview;
     runs = undefined;
-    bundle.release();
-    loadedAssets = null;
-    runtime.dispose();
+    hidePreview = undefined;
     worldScene = null;
     game = null;
+    loadedAssets = null;
+    fullscreen.onclick = null;
+    releaseAll('Browser cleanup failed',
+      () => summary.remove(), () => hide?.(), () => touchControls?.destroy(),
+      () => input.dispose(), () => previous?.dispose(), () => bundle.release(),
+      () => runtime.dispose(),
+    );
   }
 
   function frame(now: number): void {

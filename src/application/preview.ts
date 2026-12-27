@@ -86,6 +86,7 @@ export function exposePreview(
       set(_, key, value) {
         const { game: target, fixture } = current();
         if (!fixture) throw Error('Preview closed');
+        if (key === 'flight') return false;
         if (key === 'pauseSel') return target.focus.select('pause', value);
         if (key === 'forgeSel') return target.focus.select('forge', value);
         if (key === 'titleSel') return target.focus.select('title', value);
