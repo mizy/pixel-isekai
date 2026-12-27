@@ -121,7 +121,7 @@ createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的
 
 从公开入口调用 `createValleyQuery(bridgeRestored = false)`，得到局部像素 1536×1536、区域 ID、冻结入口/出口/目标及两处过河端点，`tileKindAt` 用局部格坐标；碰撞和导航沿用现有世界 tileCollision/connectedTiles，没有另建碰撞引擎。导航是四邻域中心格连通查询，不替代人物半径；玩家路径验证必须另采样 `circleBlocked(...,6)`。生成一次的私有地面数组决定水和 void 的实体阻挡，不暴露数组或修改命令。修桥通过明确的只读构建参数重建区域，仅桥位 24 格改变；未修状态、已修状态和第一页实例互不污染。P1 不新增场景或存档状态。
 
-`createValleyWorld(tileset, bridgeRestored, paving)` 将同一布局接入原 `terrainSurface`，提供 `{query,surface}`，其 surface 复用主世界瓦片细节、动态水/草、HD 分块、12块 LRU 与小地图；6×6区域分块，按区域/已修状态命名，不使用第一页 24×24 上界。主世界默认保持原分块ID、尺寸和 worker 协议，小区域导航使用同一 CPU 连通算法（原 worker 只接受384格）。 主世界西北遗迹地表通过同一个 `paintGroundArt` 绘制入口，在世界构建时预选干地且半径6不阻塞的固定单元，不新增深度对象、纹理缓存、动态绘制或地形状态。P2 由 application 负责真实区域进出、资源失效和保存，不让 UI 直接切换查询。
+`createValleyWorld(tileset, bridgeRestored, paving)` 将同一布局接入原 `terrainSurface`，提供 `{query,surface}`，其 surface 复用主世界瓦片细节、动态水/草、HD 分块、12块 LRU 与小地图；6×6区域分块，按区域/已修状态命名，不使用第一页 24×24 上界。主世界默认保持原分块ID、尺寸和 worker 协议，小区域导航使用同一 CPU 连通算法（原 worker 只接受384格）。 主世界西北遗迹地表通过同一个 `paintGroundArt` 绘制入口，在世界构建时预选干地且半径6不阻塞的固定单元，不新增深度对象、纹理缓存、动态绘制或地形状态。 河谷旧水墩以原已有阻塞水格为完整组门控，复用同一静态分块回调，区域可选 `occludesGroundMotion` 仅按水纹7×2像素轮廓与不透明石面相交抑制原水纹，未修改 tile/collision、连通或存档。P2 由 application 负责真实区域进出、资源失效和保存，不让 UI 直接切换查询。
 
 独立无 DOM 验收 [valley.test.mjs](../../../tests/integration/valley.test.mjs) 检查 96格边界、精确路线 123→93格（半径6连续采样），只封南/北通道和同时封两通道、实体与地面一致以及缓存隔离。[valley-terrain.mjs](../../../tests/e2e/valley-terrain.mjs) 在本地 Chromium 使用实际项目 atlas/paving 对同机位修桥前后、南石道、入口和台地出图，不是可玩入口。
 
