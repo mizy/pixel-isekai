@@ -99,7 +99,7 @@ export function createSaveSlots(
       session.world.circleBlocked(home.x,home.y,6) ? session.world.playerSpawn : home,
       data.pages?.includes(VALLEY_BRIDGE_MARK) === true,
     ) : null;
-    if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
+    if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0, true) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
     session.pages.restore(data.pages,data.pageCooldowns);
@@ -188,7 +188,9 @@ export function createSaveSlots(
       session.audio.setMusic(true);
     } else {
       session.mode = 'play';
-      session.fadeIn = 1;
+      // A continuing world is immediately visible; do not hide live enemies
+      // under a transition fade after controls and simulation have resumed.
+      session.fadeIn = 0;
       session.hintBarT = 10;
       session.audio.setMusic(true);
       if (session.areas.id()==='faded-valley') {

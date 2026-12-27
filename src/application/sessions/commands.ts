@@ -57,7 +57,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   makePlayer(): PlayerState;
   freshStrongholds(): Record<StrongholdId, StrongholdSave>;
   freshFlags(): SaveFlags;
-  resetRun(extraMonsters?: number): boolean;
+  resetRun(extraMonsters?: number, restoring?: boolean): boolean;
   openSpawnPos(tx: number, tz: number): { x: number; y: number };
   createMonster(
     kind: MonsterKind,
@@ -66,7 +66,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
     role?: MonsterRole,
     over?: Partial<Monster>,
   ): Monster;
-  createGuard(def: StrongholdDef, px: number, py: number): Monster;
+  createGuard(def: StrongholdDef, px: number, py: number, attackCd?: number): Monster;
 
   startRun(): void;
   unlockAudio(): void;

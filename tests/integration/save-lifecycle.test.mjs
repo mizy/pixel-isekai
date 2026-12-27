@@ -114,6 +114,24 @@ test('旧档需要确认才能覆盖，管理页可直接恢复且不回写', (t
   assert.equal(writes.length, 0);
 });
 
+test('继续存档立即可见且新建普通敌人短暂蓄势，不授予玩家无敌', (t) => {
+  const { g, writes } = game(t, JSON.stringify({ ...defaultSave(0), prologueSeen: true }));
+  g.world.monsterSpawns.push({ tx: 4, tz: 6, kind: 'slime' },
+    { tx: 5, tz: 6, kind: 'slime', elite: true });
+  assert.equal(g.loadSlot(0), true);
+  assert.equal(g.mode, 'play');
+  assert.equal(g.fadeIn, 0);
+  assert.equal(g.player.invulnT, 0);
+  const [normal, elite, ...guards] = g.monsters;
+  assert.equal(normal.attackCd, 0.6);
+  assert.equal(elite.attackCd, 0);
+  assert.ok(guards.length > 0);
+  assert.ok(guards.every(m => m.role === 'guard' && m.attackCd === 0.6));
+  assert.equal(writes.length, 0);
+  assert.equal(g.resetRun(), true);
+  assert.ok(g.monsters.every(m => m.attackCd === 0));
+});
+
 test('恢复中断时不写回半成品，重试成功后才允许保存', (t) => {
   const { g, writes } = game(t, JSON.stringify({ ...defaultSave(0), prologueSeen: true }));
   assert.equal(g.loadSlot(0), true);
