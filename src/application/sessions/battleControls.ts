@@ -26,7 +26,7 @@ import {
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['day','hours','pages','lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['areas','valley','day','hours','pages','lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -42,15 +42,17 @@ export function createBattleControls(
   session: ReturnType<typeof battleControlsPort>,
 ) {
   // ---------- 探索 / 战斗 ----------
-  function activeMonsters(): Monster[] {
-    return session.inDungeon && session.dungeon ? session.dungeon.monsters : session.monsters;
+  function activeMonsters(): readonly Monster[] {
+    return session.dungeon?.monsters ?? session.valley?.monsters ?? session.monsters;
   }
 
   function activeCollision(): {
     moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;
     isSolidAt: (x: number, y: number) => boolean;
   } {
-    if(session.inDungeon && session.dungeon)return session.dungeon.data;
+    if(session.dungeon)return session.dungeon.data;
+    const valley=session.valley?.data;
+    if(valley)return {isSolidAt:valley.query.isSolidAt,moveWithCollision:valley.moveWithCollision};
     const w=session.world;
     return {
       isSolidAt:(x,y)=>w.isSolidAt(x,y)||session.pages.blocked(x,y,0),

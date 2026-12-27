@@ -72,3 +72,8 @@ sessions 接收面板意图并调用成长和装备命令。确认才持久化�
 断碑·林道 / 藤蔓宝箱·林间在原 `handlePoi` 内通过 data 的只读 `forestTrailClue`，根据另一 POI 的 opened 收据提供顺序无关的线索及合读文本；没有新的可写故事进度，原第一次奖励仍由原 `resolvePoi` 提交。取消对话不结算，旧档已开启者只读线索，阅读不揭开远处未发现的探索点。
 
 墨锚维护面板在 application 的 `anchorView` 读取实际库存、economy 修补报价 next.stability（现有所有者结算）、data 的加固上限/未来波次/产出常量；当升级或修补完成时重新投影，不预扣资源。传送目标保留原数字键及地点对象，只补可选 `strongholdId` 供读取目标稳定度、夜潮秒数及 world `tideExpiryImpact` 的结算风险，仍只有已占墨锚/晨星镇免费传送，不改传送结算或进行中的波次。
+
+
+## 单一活动区域（第二页 P2）
+
+`sessions/activeArea` 是每局唯一 world/dungeon/faded-valley 选择；旧 inDungeon/dungeon 与 valley 均为只读派生。区域 owner 持有当前场景的数据引用，不直接写玩家坐标。sceneQueries、battleControls、camera、presentation 选用同一活动区域。valleyTravel 执行确认→准备目标和快照→通过 saveSlots 持久化成功→resetScene→提交移动/切换；退出同样事务化。进入/退出成功清除短期撤销及命中/延迟动作历史，失败和取消不重置。第二页使用局部 movement/skill/projectile 时钟，保持第一页 calendar/tide/occupation/fog/residents 不推进。普通返回标题保存 region 后释放活动区域，读取再重建。

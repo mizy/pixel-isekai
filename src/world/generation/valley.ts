@@ -89,7 +89,7 @@ function valleyLayout(bridgeRestored: boolean) {
     const kind = tileKind(ground[i]!);
     solid[i] = kind === 'water' || kind === 'void' ? 1 : 0;
   }
-  const { isSolidAt, circleBlocked } = tileCollision(solid, length, length);
+  const { isSolidAt, circleBlocked, moveWithCollision } = tileCollision(solid, length, length);
   const navigation = createNavigation(solid, size);
   const query = Object.freeze({
     id: VALLEY.id, width: length, height: length, bridgeRestored,
@@ -101,7 +101,7 @@ function valleyLayout(bridgeRestored: boolean) {
     tileKindAt: (tx: number, tz: number) => tileKind(getG(tx, tz)),
     reachable: navigation.reachable,
   });
-  return { ground, getG, query };
+  return { ground, getG, query, moveWithCollision };
 }
 
 /** DOM-free queries have no subscriptions, mutable storage, or actor commands. */
@@ -111,16 +111,18 @@ export function createValleyQuery(bridgeRestored = false) {
 export type ValleyQuery = ReturnType<typeof createValleyQuery>;
 
 /** Same atlas, terrain detail, chunk cache and minimap as the first page.
- * Deliberately no session entry point, dialogue, rewards or new save state yet. */
+ * Area selection, dialogue and persistence remain application responsibilities. */
 export function createValleyWorld(
   tileset: HTMLImageElement,
   bridgeRestored = false,
   paving?: Assets['paving'],
 ) {
-  const { ground, getG, query } = valleyLayout(bridgeRestored);
+  const { ground, getG, query, moveWithCollision } = valleyLayout(bridgeRestored);
   const surface = terrainSurface({
     ...terrainArt(tileset), tileset, ground, getG, paving,
     decor: undefined, walls: [], buildings: [], stalls: [], entries: [], fronts: [], districts: [],
   }, size, VALLEY.id + (bridgeRestored ? ':restored' : ':draft'));
-  return Object.freeze({ query, surface: Object.freeze(surface) });
+  return Object.freeze({ query, surface: Object.freeze(surface), moveWithCollision });
 }
+
+export type ValleyWorld = ReturnType<typeof createValleyWorld>;

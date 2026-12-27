@@ -14,14 +14,14 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['pages','jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world', 'saveImport',
+  ['areas','pages','jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
     'panelTab', 'focus', 'pauseSel', 'inventory', 'quests', 'progression', 'skillSel',
     'strongholds', 'freshStrongholds', 'nightTide', 'story', 'endingSel', 'resetScene',
     'audio', 'openSpawnPos', 'createMonster', 'createGuard', 'cam'],
-  ['arcFx', 'floaters', 'npcs', 'inDungeon', 'dungeon', 'forgeMsg', 'alternateWeapon',
+  ['arcFx', 'floaters', 'npcs', 'forgeMsg', 'alternateWeapon',
     'saveFailed', 'playTime', 'pickups', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
     'shopMsg', 'bannerT', 'bannerTitle', 'bannerSub', 'hintBarT', 'glitchT', 'deathT',
     'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT', 'nextTideAbs',
@@ -91,8 +91,7 @@ export function createNewAdventure(
     session.thought = null;
     session.reviveFxT = 0;
     session.cutsceneFlash = false;
-    session.inDungeon = false;
-    session.dungeon = null;
+    session.areas.reset();
     session.deathInDungeon = false;
     session.resetScene();
     present(() => session.audio.setMusic(false));

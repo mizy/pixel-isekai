@@ -11,10 +11,10 @@ export function presentationFor(game: PlayState): Presentation {
   });
   const audio = Object.freeze({ get isEnabled() { return game.audio.isEnabled; } });
   const world = Object.freeze({
-    get lamps() { return game.world.lamps; },
+    get lamps() { return game.valley ? [] : game.world.lamps; },
     get portal() { return game.world.portal; },
-    scenery: game.world.scenery,
-    drawMotion: game.world.drawMotion,
+    get scenery() { return game.valley ? () => [] : game.world.scenery; },
+    get drawMotion() { return game.valley?.data.surface.drawMotion ?? game.world.drawMotion; },
   });
   const particles = Object.freeze({ visit: game.particles.visit });
   return Object.freeze({
@@ -43,8 +43,8 @@ export function presentationFor(game: PlayState): Presentation {
     get assets() { return game.assets; },
     get cam() { return game.cam; },
     get player() { return game.player; },
-    get npcs() { return game.npcs; },
-    get monsters() { return game.monsters; },
+    get npcs() { return game.valley ? [] : game.npcs; },
+    get monsters() { return game.valley?.monsters ?? game.monsters; },
     get lockTarget() { return game.lockTarget; },
     get pickups() { return game.pickups; },
     get projectiles() { return game.projectiles; },
@@ -86,6 +86,9 @@ export function presentationFor(game: PlayState): Presentation {
     get saveFailed() { return game.saveFailed; },
     get lowDetail() { return game.lowDetail; },
     get suppressImpacts() { return game.suppressImpacts; },
+    get areaId() { return game.areas.id(); },
+    get areaBounds() { return game.areas.bounds(); },
+    get valleyExit() { return game.valley?.data.query.exit ?? null; },
     get inDungeon() { return game.inDungeon; },
     get dungeon() { return game.dungeon; },
     get jump() { return game.jump; },
@@ -151,10 +154,10 @@ export function presentationFor(game: PlayState): Presentation {
 export function worldSceneFor(game: PlayState): WorldSceneQuery {
   return Object.freeze({
     world: Object.freeze({
-      get lamps() { return game.world.lamps; },
-      get visibleDecorations() { return game.world.visibleDecorations; },
-      get visibleTerrainChunks() { return game.world.visibleTerrainChunks; },
-      get npcSpawns() { return game.world.npcSpawns; },
+      get lamps() { return game.valley ? [] : game.world.lamps; },
+      get visibleDecorations() { return game.valley ? () => [] : game.world.visibleDecorations; },
+      get visibleTerrainChunks() { return game.valley?.data.surface.visibleTerrainChunks ?? game.world.visibleTerrainChunks; },
+      get npcSpawns() { return game.valley ? [] : game.world.npcSpawns; },
     }),
     get mode() { return game.mode; },
     get dungeon() { return game.dungeon; },

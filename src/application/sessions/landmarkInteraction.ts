@@ -5,7 +5,7 @@ import { ST } from '../../story';
 import { NEXT_CANVAS_LINE } from '../../data';
 
 export const landmarkInteractionPort = sessionPort(
-  ['quest', 'player', 'equipment', 'flags', 'heroPortrait', 'focus', 'quests', 'story',
+  ['openValleyGate','quest', 'player', 'equipment', 'flags', 'heroPortrait', 'focus', 'quests', 'story',
     'endingSel', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'capturedStrongholds',
     'burst', 'say', 'openForge', 'handlePoi', 'enterDungeon'],
   ['bannerT', 'glitchT', 'cutsceneFlash', 'mode'],
@@ -87,7 +87,9 @@ export function createLandmarkInteraction(
         ]);
         return;
       case 'portal':
-        if (session.flags.endingSeen || session.flags.epilogue) {
+        if (session.flags.epilogue && session.quest.stage===ST.EPILOGUE) {
+          session.openValleyGate();
+        } else if (session.flags.endingSeen || session.flags.epilogue) {
           session.say(
             '星界传送门',
             4,

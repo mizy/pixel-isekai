@@ -81,7 +81,7 @@ export async function checkGrowth(page, check, shot) {
     test('premature ending cannot enter old stage', g.debugNormalizeSave({ ...save, side: 'lit' }).side === 'idle');
     for (const version of [2,3,4,5]) {
       const old = g.debugNormalizeSave({ ...save, version, player: { ...save.player, x: 990 }, side: 'lit' });
-      test('v' + version + ' migration keeps stage and correct map', old.version === 7 && old.quest.stage === 3 && old.side === 'idle' && old.levels.iron_sword === 0 && old.player.x === (version === 2 ? 2568 : 990));
+      test('v' + version + ' migration keeps stage and correct map', old.version === 8 && old.quest.stage === 3 && old.side === 'idle' && old.levels.iron_sword === 0 && old.player.x === (version === 2 ? 2568 : 990));
     }
     test('future save rejected', !g.importSaveText(JSON.stringify({version:save.version+1}), 2));
     const write = Storage.prototype.setItem;

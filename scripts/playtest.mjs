@@ -23,7 +23,6 @@ const ANCHORS = {
   ruins: { tx: 82, tz: 76 },
   gate: { tx: 324.6, tz: 159.6 },
 };
-const NEXT_CANVAS_V12 = 'NEXT CANVAS: ? / 96×96 GRID · 1536×1536 / UNTITLED';
 
 const browser = await chromium.launch({
   channel: 'chrome',
@@ -393,7 +392,6 @@ try {
     fs,
     VERIFY,
     sleep,
-    NEXT_CANVAS_V12,
     page,
     report,
     shot,

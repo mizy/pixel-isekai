@@ -40,6 +40,7 @@ import { initialState, type PlayState } from './state';
 import { createStoryTransitions, storyTransitionsPort } from './storyTransitions';
 import { createTitleMenu, titleMenuPort } from './titleMenu';
 import { createTownDialogue, townDialoguePort } from './townDialogue';
+import { createValleyTravel, valleyTravelPort } from './valleyTravel';
 export type Game = PlayState;
 export function Game(
   assets: Assets,
@@ -71,6 +72,7 @@ export function Game(
   const view = presentationFor(session);
   const commands = {
     ...createSceneQueries(sceneQueriesPort(session)),
+    ...createValleyTravel(valleyTravelPort(session)),
     ...createPlayerCreation(playerCreationPort(session)),
     ...createNewAdventure(newAdventurePort(session)),
     ...createTitleMenu(titleMenuPort(session)),
@@ -119,10 +121,15 @@ export function Game(
     const exit = () => commands.exitDungeon(showToast);
     if (!session.deferUntilStable(exit)) exit();
   };
+  // Region writes are deferred to the same stable simulation boundary as dungeon exits.
+  const enterValley=()=>commands.enterValley();
+  session.enterValley=()=>session.deferUntilStable(enterValley) ? true : enterValley();
+  const exitValley=()=>commands.exitValley();
+  session.exitValley=()=>session.deferUntilStable(exitValley) ? true : exitValley();
   const update = session.update;
   session.update = (dt) => {
     update(dt);
-    session.entities.sync(session.monsters, session.projectiles, session.dungeon?.monsters);
+    session.entities.sync(session.monsters, session.projectiles, session.dungeon?.monsters ?? session.valley?.monsters);
   };
   if (!session.resetRun()) {
     session.dispose();

@@ -12,6 +12,7 @@ import type * as UI from '../../ui';
 import type { World, DungeonData } from '../../world';
 import type { PrologueScene } from '../prologue/story';
 import type { DungeonHudFacts } from '../dungeon/hud';
+import type { SceneSnapshotId } from './snapshot';
 
 export interface Landmark { readonly x: number; readonly y: number; readonly name: string; readonly r: number }
 interface Viewport {
@@ -82,6 +83,9 @@ type Frame = Readonly<{
   saveFailed: boolean;
   lowDetail: boolean;
   suppressImpacts: boolean;
+  areaId: SceneSnapshotId;
+  areaBounds: Readonly<{width:number;height:number}>;
+  valleyExit: Readonly<{x:number;y:number}> | null;
   inDungeon: boolean;
   dungeon: Readonly<{data: DungeonData; boss: Monster | null; monsters: readonly Monster[]}> | null;
   jump: Readonly<{t: number; total: number}> | null;

@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['areas','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -20,7 +20,7 @@ export function createControls(
   function touchKeys(id: TouchButtonId): string[] {
     const mode = session.mode;
     const binding =
-      mode === 'title' || mode === 'dialogue' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'pause' || mode === 'help' || mode === 'forge'
+      mode === 'title' || mode === 'dialogue' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'valley_gate' || mode === 'pause' || mode === 'help' || mode === 'forge'
         ? 'menu'
         : mode;
     return touchActions(id, binding, session.panelTab, SKILL_SLOT_KEYS);
@@ -98,20 +98,26 @@ export function createControls(
       case 'slots':
         session.updateSlots();
         break;
-      case 'play':
-        if (session.inDungeon) session.updateDungeonPlay(dt);
+      case 'play': {
+        const area=session.areas.id();
+        if (area==='dungeon') session.updateDungeonPlay(dt);
+        else if (area==='faded-valley') session.updateValleyPlay(dt);
         else session.updatePlay(dt);
         // Only repeat at rest. A held key never queues a hit after release.
         if (session.mode === 'play' && repeating && !session.pressed('j') && session.weaponDef() &&
             session.player.attackT <= 0 && session.player.attackCd <= 0 && session.player.recoverT <= 0 &&
             !session.pendingSkill && !session.jump && !session.dash) session.pressAttack();
         break;
+      }
       case 'dialogue':
-        if (!session.inDungeon) session.residents.advanceMotions(dt);
+        if (session.areas.id()==='world') session.residents.advanceMotions(dt);
         session.updateDialogue(dt);
         break;
       case 'fishing':
         session.updateFishing(dt);
+        break;
+      case 'valley_gate':
+        session.updateValleyGate();
         break;
       case 'traveler_choice':
         session.updateTravelerChoice();

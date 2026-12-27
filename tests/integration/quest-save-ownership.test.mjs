@@ -123,8 +123,7 @@ test('failure keeps pause confirmation and dungeon until a synchronous write suc
   g.mode = 'pause';
   g.focus.select('pause', 2);
   g.pauseConfirm = 1;
-  g.inDungeon = true;
-  g.dungeon = { monsters: [] };
+  assert.ok(g.areas.enterDungeon({ monsters: [], data:{width:512,height:320} }));
   g.slots.writeSlot = () => { throw Error('storage'); };
   runtime.advance(1 / 60, () => g.backToTitle());
   assert.deepEqual([g.mode, g.pauseConfirm, g.inDungeon, g.saveFailed], ['pause', 1, true, true]);

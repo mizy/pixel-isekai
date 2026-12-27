@@ -10,7 +10,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['valley','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -35,7 +35,7 @@ export function createPlayerPanels(
     const sideTarget = goal && point ? { x: point.x, y: point.y + goal.offsetY } : null;
     const attack = session.tide.active ? session.tide.strongholdId : null;
     const tideExpiry = attack ? tideExpiryImpact(session.strongholds[attack].stability, session.tide.damaged) : null;
-    return playerHud({
+    const base = playerHud({
       combatAlpha: session.attention.combat,
       navigation: session.attention.idle > 12 || session.down('v'),
       portraitIndex: session.heroPortrait(),
@@ -81,10 +81,23 @@ export function createPlayerPanels(
       weaponName: session.weaponDef()?.name,
       lockTarget: session.lockTarget,
     });
+    const valley=session.valley;
+    if(!valley)return base;
+    const {query,surface}=valley.data;
+    return {
+      ...base, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
+      questTitle:'第二章 · 失色河谷', questLines:['从西岸到东岸台地。','南侧石道可以绕过断桥。'], questProgress:'探索河谷 · 可返回',
+      sideGoal:'', sideHint:undefined, knownPoi:null, guide:null,
+      minimap:surface.miniCanvas,worldSize:query.width,exploreGrid:0,exploredRows:[],
+      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:'#ffd45a',size:3}], discoveryLine:'第一页暂停 · 青返程 · 金台地', captured:0, strongholdTotal:0,
+      territoryLine:'墨 '+session.items.ink,tideLine:'',tideAlert:false,tideDirection:'',tideRisk:'',
+      strongholdLine:'',defending:false,prompt:currentPrompt(),
+    };
   }
 
   function currentPrompt(): string | null {
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
+    if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : null;
     const point = session.findInteractable();
     if (!point) return null;
     const strongholdId = point.kind === 'anchor'

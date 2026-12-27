@@ -7,6 +7,7 @@ import {
   PLACES,
   STRONGHOLDS,
   TILE,
+  VALLEY,
   type PoiSave,
   type StrongholdId,
   type WeaponId,
@@ -21,7 +22,7 @@ import { type QuestState } from '../../quests';
  * v4（2026-12-22）：沿路发现点 / 探索雾格 / 首次踏足区域；v3 旧档缺省为空，不影响进度。
  * v3（2026-12-22）：真实比例 4×4 页世界（384×384 格）；v1/v2 旧档自动迁移，旧坐标落到新晨星广场。
  */
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 export const SLOT_COUNT = 3;
 
 export interface SkillRanks {
@@ -71,6 +72,8 @@ export interface SaveFlags {
   fireLearned: boolean;
 }
 
+export type RegionSave = Readonly<{ id: typeof VALLEY.id; x: number; y: number }>;
+
 export interface SaveData {
   version: number;
   savedAt: number;
@@ -81,6 +84,8 @@ export interface SaveData {
   day: number;
   hours: number;
   player: { x: number; y: number; dir: string; level: number; exp: number; hp: number; mp: number };
+  /** For a visit, player.x/y continue to be the safe first-page return point. */
+  region?: RegionSave;
   skillPoints: number;
   skills: SkillRanks;
   equipment: {

@@ -15,6 +15,7 @@ import {
   STRONGHOLDS,
   TIDE_DURATION,
   TILE,
+  VALLEY, ST,
   type StrongholdId,
   type WeaponId,
 } from '../../data';
@@ -240,5 +241,12 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (raw.version < 7 && (d.discoveries.traveler_north?.opened ||
     (forest?.opened && (forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' ||
       (!d.flags.epilogue && !forest.travelerOutcome))))) d.pages = ['rescued'];
+  // Old coordinates always describe the first page; no implicit migration into a new region.
+  const region = rec(raw.region);
+  if (raw.version >= 8 && d.prologueSeen && d.quest.stage === ST.EPILOGUE && d.flags.epilogue &&
+      region.id === VALLEY.id && typeof region.x === 'number' && typeof region.y === 'number' &&
+      Number.isFinite(region.x) && Number.isFinite(region.y) &&
+      region.x >= 0 && region.y >= 0 && region.x < VALLEY.size * TILE && region.y < VALLEY.size * TILE)
+    d.region = { id: VALLEY.id, x: region.x, y: region.y };
   return d;
 }

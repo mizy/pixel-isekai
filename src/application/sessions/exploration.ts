@@ -21,7 +21,7 @@ import { ST } from '../../story';
 import { REGION_NAMES, clockText } from './rules';
 
 export const explorationPort = sessionPort(
-  ['pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
+  ['areas','pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
     'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
     'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
     'discoverPoi', 'resolvePoi', 'input', 'pressed', 'motion', 'quest', 'flags', 'inventory'],
@@ -167,7 +167,7 @@ export function createExploration(
 
   // ---------- 视图数据 ----------
   function clockLabel(): string {
-    return clockText(session.hours);
+    return session.areas.id()==='faded-valley' ? '第二页 · 第一页时间暂停' : clockText(session.hours);
   }
 
   function nightFactor(): number {
@@ -176,7 +176,7 @@ export function createExploration(
 
   /** 玩家当前所在区域（小地图标题 / 暂停菜单显示） */
   function regionName(): string {
-    return regionNameAt(session.player.x, session.player.y, session.inDungeon);
+    return session.areas.id()==='faded-valley' ? '失色河谷' : regionNameAt(session.player.x, session.player.y, session.inDungeon);
   }
 
   // ---------- v1.4 探索：沿路发现点 / 探索雾格 / 首次踏足区域 ----------

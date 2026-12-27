@@ -70,11 +70,10 @@ function bossRoom(g, overrides = {}) {
   if (overrides.bossMove) {
     actions.act({ kind: 'windup', delta: { dx: 0, dy: 1 }, move: { bossActT: 1, ...overrides } }, 0, {});
   }
-  g.inDungeon = true;
-  g.dungeon = {
+  assert.ok(g.areas.enterDungeon({
     monsters: [boss], boss,
     data: { ...g.world, rooms: [{}, {}, { x: 0 }], bossSpawn: { x: 80, y: 130 } },
-  };
+  }));
   return boss;
 }
 

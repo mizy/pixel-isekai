@@ -104,3 +104,5 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 `createValleyWorld(tileset, bridgeRestored, paving)` 将同一布局接入原 `terrainSurface`，提供 `{query,surface}`，其 surface 复用主世界瓦片细节、动态水/草、HD 分块、12块 LRU 与小地图；6×6区域分块，按区域/已修状态命名，不使用第一页 24×24 上界。主世界默认保持原分块ID、尺寸和 worker 协议，小区域导航使用同一 CPU 连通算法（原 worker 只接受384格）。P2 由 application 负责真实区域进出、资源失效和保存，不让 UI 直接切换查询。
 
 独立无 DOM 验收 [valley.test.mjs](../../../tests/integration/valley.test.mjs) 检查 96格边界、精确路线 123→93格（半径6连续采样），只封南/北通道和同时封两通道、实体与地面一致以及缓存隔离。[valley-terrain.mjs](../../../tests/e2e/valley-terrain.mjs) 在本地 Chromium 使用实际项目 atlas/paving 对同机位修桥前后、南石道、入口和台地出图，不是可玩入口。
+
+失色河谷 P2：`createValleyWorld` 为活动区域返回只读 query、复用的 terrain surface 与相同瓦片碰撞的 moveWithCollision；区域选择、真实切换与 v8 保存位于 application/saves。地图为 96×96，独立入口/出口与北桥、南石道两条拓扑，禁止将局部坐标解释为第一页坐标。

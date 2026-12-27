@@ -315,7 +315,7 @@ test('world dialogue advances gestures alone and pause consumes no gesture time'
   const [a, b] = residents.reset([spawn, { ...spawn, id: 'courier' }], rng);
   const initial = { ...a };
   const g = {
-    residents, conversation: createConversation(), inDungeon: false,
+    residents, conversation: createConversation(), inDungeon: false, areas:{id:()=> 'world'},
     mode: 'play', time: 0, uiTime: 0, simTick: 0, playTime: 0, saveTimer: 9,
     input: { wasPressed: () => false, takeClick: () => null, endFrame() {} },
     audio: { updateMusic() {}, play() {} }, motion: { stop() {} },

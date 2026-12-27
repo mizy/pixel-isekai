@@ -1,4 +1,4 @@
-import { H, W, WORLD } from '../../data';
+import { H, W } from '../../data';
 import type { PlayState } from './state';
 
 // Keep the order of overlapping effects and reuse the same session list.
@@ -8,11 +8,12 @@ function compact<T>(list: T[], keep: (value: T) => boolean) {
   list.length = end;
 }
 
-export function createCamera(session: Pick<PlayState, 'player' | 'camera'>) {
+export function createCamera(session: Pick<PlayState, 'player' | 'camera' | 'areas'>) {
   function camToPlayer(instant = false): void {
     const p = session.player;
-    const tx = Math.max(0, Math.min(WORLD - W, p.x - W / 2));
-    const ty = Math.max(0, Math.min(WORLD - H, p.y - H / 2));
+    const {width,height}=session.areas.bounds();
+    const tx = Math.max(0, Math.min(width - W, p.x - W / 2));
+    const ty = Math.max(0, Math.min(height - H, p.y - H / 2));
     if (instant) {
       session.camera.move(tx, ty);
     }
@@ -23,7 +24,7 @@ export function createCamera(session: Pick<PlayState, 'player' | 'camera'>) {
 
 export function freezesWorld(mode: PlayState['mode']) {
   return mode === 'pause' || mode === 'help' || mode === 'panel' ||
-    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots' || mode === 'fishing' || mode === 'traveler_choice';
+    mode === 'forge' || mode === 'shop' || mode === 'anchor' || mode === 'slots' || mode === 'fishing' || mode === 'traveler_choice' || mode === 'valley_gate';
 }
 
 export function createMenuEnvironment(

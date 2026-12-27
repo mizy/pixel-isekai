@@ -88,6 +88,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateEnding(): void;
   collectSave(slot: number): SaveData;
   saveNow(): boolean;
+  persistSnapshot(data: SaveData): boolean;
   applySave(data: SaveData): void;
   loadSlot(slot: number): boolean;
   exportSlot(slot: number): boolean;
@@ -141,6 +142,15 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   openDialogue(lines: readonly DialogueLine[], onDone?: () => void): void;
   closeDialogue(runDone: boolean): void;
   openShop(npcId: string): void;
+  openValleyGate(): boolean;
+  updateValleyGate(): void;
+  enterValley(): boolean;
+  exitValley(): boolean;
+  valleyExitPrompt(): boolean;
+  prepareValley(returnPos: Readonly<{x:number;y:number}>, bridgeRestored?:boolean): import('./activeArea').ValleyVisit;
+  restoreValley(visit: import('./activeArea').ValleyVisit, region: import('../../saves').RegionSave): boolean;
+  discardValley(): boolean;
+  updateValleyPlay(dt: number): void;
   activeMonsters(): readonly Monster[];
   activeCollision(): {
     moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;

@@ -93,7 +93,7 @@ export const MAIN_QUEST = Object.freeze({
   }),
   epilogue: Object.freeze({
     title: '后日谈 · 把这页继续养着',
-    lines: Object.freeze(['自由占点、守夜、刷怪。夜里仍有擦除潮。', '「下一页」还在画布之外等着。']),
+    lines: Object.freeze(['自由占点、守夜、刷怪。夜里仍有擦除潮。', '星界传送门可前往失色河谷。']),
     progress: (caps: number, tides: number, lost: number) =>
       `已占 ${caps}/${sites} · 守夜成功 ${tides}\n丢失据点 ${lost}`,
   }),

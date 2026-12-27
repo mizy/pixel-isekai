@@ -6,15 +6,14 @@ import { createCamera, createMenuEnvironment, createWorldAmbient } from './menuE
 import { createPauseMenu } from './pauseMenu';
 import { createRevival } from './revival';
 export const menusPort = sessionPort(
-  ['quest', 'tide', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
+  ['areas', 'inDungeon', 'dungeon', 'quest', 'tide', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
     'gear', 'inventory', 'quests', 'strongholds', 'audio', 'saveNow', 'side', 'items',
     'motion', 'input', 'pressed', 'transact', 'forgeSel', 'focus', 'economy', 'weaponDef',
     'conversation', 'updateWorldAmbient', 'pauseSel', 'addToast', 'backToTitle', 'actions',
     'flight', 'world', 'jBuffered', 'projectiles', 'lockT', 'story', 'resetScene', 'vitals',
     'resetDungeonMonsters', 'camToPlayer', 'setThought', 'camera', 'player', 'floaters',
     'toasts', 'particles', 'arcFx'],
-  ['shopNpc', 'shopMsg', 'mode', 'forgeMsg', 'cutsceneFlash', 'pauseConfirm', 'inDungeon',
-    'dungeon', 'deathT', 'reviveFxT', 'deathInDungeon', 'fadeIn', 'panelMsg', 'panelMsgT',
+  ['shopNpc', 'shopMsg', 'mode', 'forgeMsg', 'cutsceneFlash', 'pauseConfirm', 'deathT', 'reviveFxT', 'deathInDungeon', 'fadeIn', 'panelMsg', 'panelMsgT',
     'thought', 'glitchT'],
 );
 

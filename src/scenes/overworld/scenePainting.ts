@@ -45,6 +45,9 @@ export function createScenePainting(
     | 'flags'
     | 'playTimeLabel'
     | 'endingSel'
+    | 'areaId'
+    | 'areaBounds'
+    | 'valleyExit'
     | 'inDungeon'
     | 'renderDungeon'
     | 'worldTransform'
@@ -199,15 +202,25 @@ export function createScenePainting(
       session.renderDungeon(ctx, overlay);
       return;
     }
-    session.worldTransform();
+    const valley=session.areaId==='faded-valley';
+    session.worldTransform(session.areaBounds?.width,session.areaBounds?.height);
     const camX = session.viewX,
       camY = session.viewY;
 
     // 静态世界（3× HD 分块预渲染，按需绘制可见块）
     session.world.drawMotion(ctx, camX, camY, session.time, session.lowDetail, session.viewW, session.viewH);
-    session.renderHerbMarkers(ctx, camX, camY);
-    paintPages(ctx,camX,camY,session.drawn,session.day,session.hours,session.assets,session.time);
-    if(overlay&&coversHero(session.player))session.drawHeroSprite(ctx,camX,camY);
+    if (!valley) {
+      session.renderHerbMarkers(ctx, camX, camY);
+      paintPages(ctx,camX,camY,session.drawn,session.day,session.hours,session.assets,session.time);
+      if(overlay&&coversHero(session.player))session.drawHeroSprite(ctx,camX,camY);
+    } else if (session.valleyExit) {
+      const x=session.valleyExit.x-camX,y=session.valleyExit.y-camY;
+      ctx.save();
+      ctx.strokeStyle='#91e5df';ctx.fillStyle='#21384b';ctx.lineWidth=2;
+      ctx.beginPath();ctx.ellipse(x,y,13,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+      UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
+      ctx.restore();
+    }
     session.renderDepthEntities(ctx, camX, camY, overlay);
     session.renderSlash(ctx, camX, camY);
     session.renderLockOn(ctx, camX, camY);
@@ -215,13 +228,15 @@ export function createScenePainting(
     session.renderPickups(ctx, camX, camY);
     session.renderProjectiles(ctx, camX, camY, overlay);
     session.renderParticles(ctx, camX, camY);
-    street(ctx,camX,camY,session.hours,session.time,session.viewW,session.viewH,session.assets);
-    session.renderNight(ctx, camX, camY);
+    if(!valley){
+      street(ctx,camX,camY,session.hours,session.time,session.viewW,session.viewH,session.assets);
+      session.renderNight(ctx, camX, camY);
+    }
     paintRelics(ctx,session.player.x-camX,session.player.y-camY,session.drawn,session.hours,session.time);
-    session.renderFinaleOmen(ctx, camX, camY);
+    if(!valley)session.renderFinaleOmen(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();
-    if (!hud.defending) session.renderLandmarks(ctx, camX, camY);
+    if (!valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
     if (session.reviveFxT > 0) session.renderReviveFx(ctx, camX, camY);
     if (hud.guide && session.portrait)
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
@@ -268,6 +283,7 @@ export function createScenePainting(
       const fishing = session.fishingView();
       if (fishing) UI.drawFishing(ctx, session.assets, fishing, session.input.touchMode);
     }
+    if (session.mode === 'valley_gate') UI.drawValleyGate(ctx,session.assets,session.input.touchMode);
     if (session.mode === 'traveler_choice') {
       const choice = session.travelerChoiceView();
       if (choice) UI.drawTravelerChoice(ctx, session.assets, choice, session.input.touchMode);

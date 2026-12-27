@@ -1,9 +1,10 @@
+import { playValley } from './playValley.mjs';
+
 export async function playSaves({
   path,
   fs,
   VERIFY,
   sleep,
-  NEXT_CANVAS_V12,
   page,
   report,
   shot,
@@ -64,9 +65,9 @@ export async function playSaves({
     }
   });
   check(
-    'exported JSON is save version 7 with gear/flags/weapons/slots/exploration',
+    'exported JSON is save version 8 with gear/flags/weapons/slots/exploration',
     !!exported &&
-      exported.version === 7 &&
+      exported.version === 8 &&
       exported.equipment.sword === true &&
       exported.equipment.cloak === true &&
       exported.equipment.weapon === 'apprentice_sword' &&
@@ -191,9 +192,9 @@ export async function playSaves({
     return { ok, msg: g.slotMsg, raw, stageMap };
   });
   check(
-    'v1.1 save imports + migrates to v7 stage 6, flags/equipment kept + weapon/outfit/slots derived',
+    'v1.1 save imports + migrates to v8 stage 6, flags/equipment kept + weapon/outfit/slots derived',
     v1Import.ok &&
-      v1Import.raw.version === 7 &&
+      v1Import.raw.version === 8 &&
       v1Import.raw.quest.stage === 6 &&
       v1Import.raw.flags.swordBought === true &&
       v1Import.raw.flags.outfitBought === true &&
@@ -376,18 +377,7 @@ export async function playSaves({
     s.dialogue && s.dialogue.lines,
   );
   await advanceDialogue(12, 130);
-  await page.evaluate(() => window.__pixelIsekai.game.debugObject('portal'));
-  await sleep(350);
-  s = await state();
-  check(
-    'portal shows v1.2 NEXT CANVAS (96×96 grid, not 480×270 world)',
-    s.mode === 'dialogue' &&
-      s.dialogue.lines.join('').includes(NEXT_CANVAS_V12) &&
-      s.dialogue.lines.join('').includes('96×96 GRID'),
-    s.dialogue && s.dialogue.lines,
-  );
-  await shot('portal-next');
-  await advanceDialogue(12, 130);
+  await playValley({page, warps, state, press, check, shot, sleep});
   await press('b', 320);
   await press('r', 420);
   s = await state();
@@ -467,8 +457,8 @@ export async function playSaves({
     hours: Number(finalSave.hours.toFixed(2)),
   };
   check(
-    'final save v7 has all required fields incl weapon/outfit/skillSlots',
-    finalSave.version === 7 &&
+    'final save v8 has all required fields incl weapon/outfit/skillSlots',
+    finalSave.version === 8 &&
       finalSave.prologueSeen === true &&
       finalSave.quest.stage === 10 &&
       finalSave.flags.endingSeen === true &&

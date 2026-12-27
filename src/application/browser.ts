@@ -165,8 +165,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         viewport: { logicalWidth: W, logicalHeight: H }, ground: [], sprites: [],
       };
     }
-    const bounds = current.inDungeon ? current.dungeon?.data : undefined;
-    current.worldTransform(bounds?.width, bounds?.height);
+    const bounds = current.areas.bounds();
+    current.worldTransform(bounds.width, bounds.height);
     return loadedAssets && worldScene ? buildGpuScene(worldScene, loadedAssets) : null;
   }
 

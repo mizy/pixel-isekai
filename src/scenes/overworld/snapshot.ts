@@ -6,7 +6,7 @@ import type { BattleParticles } from '../../graphics';
 import { projectileKind } from '../../data';
 import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
 
-export type SceneSnapshotId = 'world' | 'dungeon';
+export type SceneSnapshotId = 'world' | 'dungeon' | 'faded-valley';
 export type SnapshotActorKind = 'player' | 'npc' | 'monster';
 
 export interface SnapshotVec2 {

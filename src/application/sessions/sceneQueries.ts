@@ -5,7 +5,7 @@ import { HudView } from './rules';
 import { createSceneSnapshot, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['pages','jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
+  ['areas','pages','jump', 'dash', 'monsterId', 'actions', 'occupation', 'casting', 'flight', 'camera', 'world',
     'saveImport', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
@@ -40,7 +40,7 @@ export function createSceneQueries(
       camera: { x: session.viewX, y: session.viewY },
       viewport: { width: session.viewW, height: session.viewH },
       player: session.player,
-      npcs: sceneId === 'dungeon' ? [] : session.npcs,
+      npcs: sceneId === 'world' ? session.npcs : [],
       monsters: session.activeMonsters(),
       monsterId: (m) => session.monsterId(m),
       projectiles: session.projectiles,
@@ -101,7 +101,7 @@ export function createSceneQueries(
   }
 
   function activeSceneId(): SceneSnapshotId {
-    return session.inDungeon && session.dungeon !== null ? 'dungeon' : 'world';
+    return session.areas.id();
   }
   return {
     resetScene() {

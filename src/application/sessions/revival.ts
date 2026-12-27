@@ -11,6 +11,7 @@ export function createRevival(
     | 'vitals'
     | 'projectiles'
     | 'deathInDungeon'
+    | 'areas'
     | 'inDungeon'
     | 'dungeon'
     | 'motion'
@@ -54,8 +55,7 @@ export function createRevival(
       return;
     }
     // 主世界：第一次/每次死亡都在南街一格一格拼合复活
-    session.inDungeon = false;
-    session.dungeon = null;
+    session.areas.reset();
     session.motion.respawn(session.world.playerSpawn);
     session.camToPlayer(true);
     session.mode = 'play';
