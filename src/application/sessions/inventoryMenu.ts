@@ -181,14 +181,14 @@ export function createInventoryMenu(
             {
               speaker: '旧卷轴',
               portrait: 12,
-              text: '「石门上的「开」字缺了最后一竖。用「像素改写」补全它。」',
+              text: '石门的「开」字缺一竖。用「像素改写」补全它，或在两枚墨锚落墨后守夜一次。',
             },
             { speaker: '旧卷轴', portrait: 12, text: '（背面似乎还有一行字，被墨迹盖住了。）' },
           ],
       () => {
         session.audio.play('scroll');
         session.addToast(
-          ended ? '旧卷轴背面：第 0 笔 · 把它画完。' : '旧卷轴已阅毕：先去墨锚落墨定稿',
+          ended ? '旧卷轴背面：第 0 笔 · 把它画完。' : '旧卷轴已阅毕 · 画术补笔或墨锚守夜',
           COLOR.cyan,
         );
       },
