@@ -1,57 +1,83 @@
 import type { PanelInput } from '../components/input';
 import { equipmentIntents, type EquipmentIntent } from '../equipment/selection';
-import { INV_UI as A } from './view';
+import { INV_UI as A, type InventoryView, type Rect } from './view';
 
 type Tab = 0 | 1 | 2 | 3;
-export type InventoryFocus = Readonly<{ tab: Tab; index: number; skills: number; hasScroll: boolean; items?: readonly {action?: string}[] }>;
-export type InventoryIntent = EquipmentIntent
+export type InventoryFocus = Readonly<{
+  tab: Tab;
+  index: number;
+  skills: number;
+  hasScroll: boolean;
+  panel?: InventoryView;
+}>;
+export type InventoryIntent =
+  | EquipmentIntent
+  | { kind: 'bag' | 'filter'; index: number }
   | { kind: 'attribute'; key: 'power' | 'guard' }
-  | { kind: 'potion' | 'cancel' | 'inspect' }
+  | { kind: 'potion' | 'cancel' }
   | { kind: 'close' | 'read' | 'upgrade' }
   | { kind: 'tab'; tab: Tab; index: number }
   | { kind: 'slot'; slot: number };
 
-function inventoryClick(
-  { tab, index, skills, hasScroll, items }: InventoryFocus,
-  input: PanelInput,
-): InventoryIntent[] {
+function activate(panel?: InventoryView): InventoryIntent[] {
+  const item = panel?.grid?.[panel.cursor ?? 0];
+  if (!item || !panel) return [];
+  const { action, gear } = item;
+  if (action === 'weapon' && gear?.option !== undefined)
+    return panel.sheathed
+      ? [{ kind: 'toggleWeapon' }]
+      : [{ kind: 'choose', option: gear.option }, { kind: 'weapon' }];
+  if (action === 'potion' && panel.hero && panel.hero.hp >= panel.hero.maxHp) return [];
+  if (action === 'potion' || action === 'outfit' || action === 'toggleWeapon' || action === 'read')
+    return [{ kind: action }];
+  return [];
+}
+
+function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: PanelInput): InventoryIntent[] {
   const click = input.click;
   if (!click) return [];
-  const hit = (x: number, y: number, w: number, h: number) =>
-    click.x >= x && click.x <= x + w && click.y >= y && click.y <= y + h;
-  if (!hit(A.px, A.py, A.pw, A.ph) || hit(A.px + A.pw - 82, A.py, 72, 26)) return [{ kind: 'close' }];
-  for (let i = 0; i < A.tabCount; i++) {
-    if (hit(A.tabX + i * A.tabStep, A.tabY, A.tabW, A.tabH))
-      return [{ kind: 'tab', tab: i as Tab, index: 0 }];
-  }
+  const hit = ([x, y, w, h]: Rect) => click.x >= x && click.x < x + w && click.y >= y && click.y < y + h;
+  if (!hit([A.px, A.py, A.pw, A.ph]) || hit(A.close)) return [{ kind: 'close' }];
+  for (let i = 0; i < 4; i++) if (hit(A.tab(i))) return [{ kind: 'tab', tab: i as Tab, index: 0 }];
   if (tab === 0) {
-    for (let i = 0; i < 4; i++)
-      if (hit(A.cx + i * 98, 56, 94, 20)) return [{ kind: 'focus', index: i, sound: true }];
-    for (const [i, item] of (items ?? []).entries()) {
-      if (!hit(A.cx + i % 2 * 200, 78 + Math.floor(i / 2) * 28, 192, 26)) continue;
-      const action = item.action;
-      if (action === 'read' || action === 'potion' || action === 'outfit') return [{ kind: action }];
-      return [{kind: 'inspect'}];
+    for (let i = 0; i < 5; i++) if (hit(A.filter(i))) return [{ kind: 'filter', index: i }];
+    const count = panel?.grid?.length ?? 0;
+    const start = Math.floor((panel?.cursor ?? 0) / 15) * 15;
+    for (let i = 0; i < 15 && i + start < count; i++)
+      if (hit(A.cell(i))) return [{ kind: 'bag', index: i + start }];
+    if (start && hit(A.page(0))) return [{ kind: 'bag', index: start - 15 }];
+    if (start + 15 < count && hit(A.page(1))) return [{ kind: 'bag', index: start + 15 }];
+    if (hit(A.action)) return activate(panel);
+  }
+  if (tab === 2) {
+    for (let i = 0; i < 5; i++) if (hit(A.gear(i))) return [{ kind: 'focus', index: i || 5, sound: true }];
+    for (const [i] of (panel?.choices ?? []).entries())
+      if (hit(A.option(i))) return [{ kind: 'choose', option: i }];
+    if (index === 5 && panel?.current && hit(A.cancel)) return [{ kind: 'toggleWeapon' }];
+    if (hit(A.action)) {
+      if ((index === 5 || index === 0) && panel?.sheathed) return [{ kind: 'toggleWeapon' }];
+      if (
+        index === 0 &&
+        panel?.choices?.length &&
+        (panel.choices[panel.choice ?? 0]?.owned || panel.weaponBudget?.purchase?.remainingCoins != null) &&
+        !panel.weaponBudget?.purchase?.error
+      )
+        return [{ kind: 'weapon' }];
+      if ((index === 1 || index === 4) && panel?.equips[4]?.slot !== '未获得') return [{ kind: 'outfit' }];
     }
   }
+  if ((tab === 1 || tab === 3) && panel?.pending && hit(A.cancel)) return [{ kind: 'cancel' }];
   if (tab === 3) {
-    if (hit(194, 177, 116, 32)) return [{kind:'attribute', key:'power'}];
-    if (hit(316, 177, 116, 32)) return [{kind:'attribute', key:'guard'}];
+    for (let i = 0; i < 2; i++)
+      if (hit(A.attribute(i))) return [{ kind: 'attribute', key: i ? 'guard' : 'power' }];
   }
-  if ((tab === 1 || tab === 3) && hit(240, 222, 192, 20)) return [{kind:'cancel'}];
   if (tab === 1) {
-    for (let i = 0; i < skills; i++) {
-      if (hit(A.cx, A.cy + i * A.skillStep, A.skillListW, A.skillH))
-        return [{ kind: 'focus', index: i, sound: true }];
-    }
-    for (let i = 0; i < 3; i++) {
-      if (hit(A.detailX + i * A.slotBtnStep, A.slotBtnY, A.slotBtnW, A.slotBtnH))
+    for (let i = 0; i < skills; i++) if (hit(A.skill(i))) return [{ kind: 'focus', index: i, sound: true }];
+    for (let i = 0; i < 3; i++)
+      if (hit(A.slot(i)) && panel?.skills[index]?.kind === 'active' && !panel.skills[index].locked)
         return [{ kind: 'slot', slot: i }];
-    }
-    if (hit(A.detailX, A.upgradeBtnY, A.upgradeBtnW, A.upgradeBtnH)) return [{ kind: 'upgrade' }];
+    if (hit(panel?.pending ? A.confirm : A.action)) return [{ kind: 'upgrade' }];
   }
-  if (tab === 2) return equipmentIntents(index, input);
-  if (tab === 0 && hasScroll && hit(A.cx, 218, A.cw, 24)) return [{ kind: 'read' }];
   return [];
 }
 
@@ -85,12 +111,20 @@ export function inventoryIntents(view: InventoryFocus, input: PanelInput): reado
     intents.push({ kind: 'tab', tab, index });
   }
   if (tab === 0) {
-    if (pressed('h')) intents.push({kind:'potion'});
-    if (pressed('w') || pressed('s')) intents.push({kind:'focus',index:(index + (pressed('w') ? 3 : 1)) % 4,sound:true});
+    if (pressed('h')) intents.push({ kind: 'potion' });
+    const count = view.panel?.grid?.length ?? 0;
+    if (pressed('w') || pressed('s'))
+      intents.push({ kind: 'filter', index: ((view.panel?.filter ?? 0) + (pressed('w') ? 4 : 1)) % 5 });
+    else if (count && (pressed('a') || pressed('d')))
+      intents.push({
+        kind: 'bag',
+        index: ((view.panel?.cursor ?? 0) + (pressed('a') ? count - 1 : 1)) % count,
+      });
+    else if (view.tab === 0 && (pressed('enter') || pressed('space'))) intents.push(...activate(view.panel));
   }
-  if ((tab === 1 || tab === 3) && pressed('x')) return [{kind:'cancel'}];
+  if ((tab === 1 || tab === 3) && pressed('x')) return [{ kind: 'cancel' }];
   if (tab === 3 && (pressed('a') || pressed('d')))
-    intents.push({kind:'attribute', key:pressed('a') ? 'power' : 'guard'});
+    intents.push({ kind: 'attribute', key: pressed('a') ? 'power' : 'guard' });
   if (tab === 1 && view.skills > 0) {
     if (pressed('w') || pressed('arrowup')) {
       index = (index + view.skills - 1) % view.skills;

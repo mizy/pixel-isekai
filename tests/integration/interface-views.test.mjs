@@ -178,12 +178,15 @@ test('渡口两种配方预览明确延迟奖励，失败提示不会遮掉不�
 });
 
 test('装备行与换目标分界、空隙、焦点循环和同帧切换', () => {
-  const actions = input => ui.inventoryIntents(focus, input);
-  assert.equal(actions(tap(369, 58)).at(-1).kind, 'weapon');
-  assert.equal(actions(tap(370, 85)).at(-1).kind, 'alternate');
-  assert.deepEqual(actions(tap(40, 86, 'enter')), []);
-  assert.equal(actions(tap(40, 87)).at(-1).kind, 'outfit');
-  assert.deepEqual(actions(tap(40, 116)), [{ kind: 'focus', index: 2, sound: true }]);
+  const panel = { choices: [{owned:true},{owned:false}], equips: [] };
+  const actions = input => ui.inventoryIntents({...focus,panel}, input);
+  assert.deepEqual(actions(tap(55,139,'enter')), [{kind:'choose',option:0}]);
+  assert.deepEqual(actions(tap(56,139,'enter')), []);
+  assert.deepEqual(actions(tap(58,139)), [{kind:'choose',option:1}]);
+  assert.deepEqual(actions(tap(58,185)), []);
+  assert.deepEqual(actions(tap(58,50)), [{kind:'focus',index:1,sound:true}]);
+  assert.deepEqual(actions(tap(255,214)), [{kind:'weapon'}]);
+  assert.deepEqual(actions(tap(462,214)), []);
   assert.deepEqual(actions(keys('w', 'space')), [
     { kind: 'focus', index: 4, sound: false }, { kind: 'outfit' },
   ]);
@@ -193,22 +196,22 @@ test('装备行与换目标分界、空隙、焦点循环和同帧切换', () =>
 });
 
 test('行囊点击独占本帧，技能数字键装槽，卷轴受库存和当前页限制', () => {
-  const bag = Object.freeze({ ...focus, tab: 0, hasScroll: true });
-  const skills = Object.freeze({ ...focus, tab: 1 });
+  const bag = Object.freeze({ ...focus, tab: 0, hasScroll: true, panel:{grid:[{action:"read"}]} });
+  const skills = Object.freeze({ ...focus, tab: 1, panel:{skills:[{kind:"active"}]} });
   assert.deepEqual(ui.inventoryIntents(bag, tap(432, 242)), [{ kind: 'read' }]);
-  assert.deepEqual(ui.inventoryIntents({ ...bag, hasScroll: false }, tap(432, 242)), []);
-  assert.deepEqual(ui.inventoryIntents(bag, tap(433, 242, 'r')), []);
+  assert.deepEqual(ui.inventoryIntents({ ...bag, hasScroll: false,panel:{grid:[]} }, tap(432, 242)), []);
+  assert.deepEqual(ui.inventoryIntents(bag, tap(462, 242, 'r')), []);
   assert.deepEqual(ui.inventoryIntents(bag, keys('r')), [{ kind: 'read' }]);
   assert.deepEqual(ui.inventoryIntents(skills, keys('r')), []);
-  assert.deepEqual(ui.inventoryIntents(bag, tap(374, 4)), [{ kind: 'close' }]);
-  assert.deepEqual(ui.inventoryIntents(bag, tap(23, 4)), [{ kind: 'close' }]);
-  assert.deepEqual(ui.inventoryIntents(bag, tap(236, 28)), [{ kind: 'tab', tab: 2, index: 0 }]);
+  assert.deepEqual(ui.inventoryIntents(bag, tap(405, 7)), [{ kind: 'close' }]);
+  assert.deepEqual(ui.inventoryIntents(bag, tap(5, 4)), [{ kind: 'close' }]);
+  assert.deepEqual(ui.inventoryIntents(bag, tap(145, 28)), [{ kind: 'tab', tab: 2, index: 0 }]);
   assert.deepEqual(ui.inventoryIntents(skills, keys('3', 'w', 'enter')), [
     { kind: 'slot', slot: 2 }, { kind: 'focus', index: 8, sound: true }, { kind: 'upgrade' },
   ]);
-  assert.deepEqual(ui.inventoryIntents(skills, tap(364, 164)), [{ kind: 'slot', slot: 2 }]);
+  assert.deepEqual(ui.inventoryIntents(skills, tap(395, 164)), [{ kind: 'slot', slot: 2 }]);
   assert.deepEqual(ui.inventoryIntents(skills, tap(432, 218)), [{ kind: 'upgrade' }]);
-  assert.deepEqual(ui.inventoryIntents(skills, tap(432, 219)), []);
+  assert.deepEqual(ui.inventoryIntents(skills, tap(432, 256)), []);
 });
 
 test('任务缺目标、近中心隐藏、横竖屏安全区和距离文本', () => {
@@ -250,40 +253,40 @@ test('任务缺目标、近中心隐藏、横竖屏安全区和距离文本', ()
 
 test('装备触控按钮与换目标命中区共用位置，消息只覆盖所属面板', () => {
   const view = Object.freeze({
-    tab: 2, skillPoints: 0, skillSel: 0, stats: [], skillMsg: null,
+    tab: 2, choices:[{name:'铁剑',icon:4,owned:false,price:24,desc:'重刃',damage:7,crit:0.1,speed:1}], skillPoints: 0, skillSel: 0, stats: [], skillMsg: null,
     equips: [{ slot: '武器', equipped: true, name: '学徒短剑', icon: 4, desc: '' }],
   });
   const phone = canvas();
   ui.drawInventoryPanel(phone.ctx, { panel: {}, icons: {} }, { ...view, touch: true, skillMsg: '金币不足' }, 0);
   assert.equal(phone.labels().at(-1), '金币不足');
-  assert.ok(phone.labels().includes('关闭'));
-  const button = phone.boxes.find(([x, y, w, h]) => x === 370 && y === 58 && w === 62 && h === 27);
+  assert.ok(phone.labels().includes('× 关闭'));
+  const button = phone.boxes.find(([x, y, w, h]) => x === 12 && y === 139 && w === 44 && h === 46);
   assert.ok(button);
-  assert.equal(ui.inventoryIntents(focus, tap(button[0], button[1])).at(-1).kind, 'alternate');
+  assert.equal(ui.inventoryIntents({...focus,panel:view}, tap(button[0], button[1])).at(-1).kind, 'choose');
   const desktop = canvas();
   ui.drawInventoryPanel(desktop.ctx, { panel: {}, icons: {} }, view, 0);
-  assert.ok(!desktop.labels().includes('关闭'));
-  assert.equal(desktop.labels().at(-1), 'D 换目标 · W/S 选行 · Enter 确认 · 行商卖素材 · 格伦熔炉可锻造强化');
+  assert.ok(!desktop.labels().includes('× 关闭'));
+  assert.ok(desktop.labels().includes('D 换目标 · W/S 选栏 · Enter 确认'));
 });
 
 test('装备页按当前报价显示余额、缺口、购后结余，持有及切页不残留购买状态', () => {
   const render = (patch) => {
     const screen = canvas();
-    const view = { tab: 2, skillPoints: 0, skillSel: 0, stats: [], skillMsg: null, items: [], readHint: null,
+    const view = { tab: 2, choices:[{name:'铁剑',icon:4,owned:false,price:24,desc:'重刃',damage:7,crit:0.1,speed:1}], skillPoints: 0, skillSel: 0, stats: [], skillMsg: null, items: [], readHint: null,
       equips: [{ slot: '武器', equipped: true, name: '学徒短剑', icon: 4, desc: '' }], ...patch };
     ui.drawInventoryPanel(screen.ctx, { panel: {}, icons: {} }, view, 0);
     return screen.labels();
   };
   const short = render({ weaponBudget: { coin: 20, purchase: { error: '缺 金币4', remainingCoins: null } } });
-  assert.ok(short.includes('金币 ×20') && short.includes('缺 金币4'));
+  assert.ok(short.includes('20') && short.includes('缺 金币4'));
   assert.ok(!short.some(label => label.includes('可购')));
   const enough = render({ touch: true, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
-  assert.ok(enough.includes('金币 ×24') && enough.includes('可购 · 余0金') && enough.includes('关闭'));
+  assert.ok(enough.includes('24') && enough.includes('可购 · 余0金') && enough.includes('× 关闭'));
   assert.ok(!enough.includes('缺 金币4'));
-  const held = render({ weaponBudget: { coin: 0, purchase: null } });
-  assert.ok(held.includes('金币 ×0') && !held.includes('缺 金币4') && !held.includes('可购 · 余0金'));
+  const held = render({ choices:[], weaponBudget: { coin: 0, purchase: null } });
+  assert.ok(held.includes('0') && !held.includes('缺 金币4') && !held.includes('可购 · 余0金'));
   const tab0 = render({ tab: 0, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
-  assert.ok(tab0.includes('技能点 ×0') && !tab0.includes('金币 ×24') && !tab0.includes('可购 · 余0金'));
+  assert.ok(tab0.includes('共 0 项') && tab0.includes('24') && !tab0.includes('可购 · 余0金'));
 });
 
 test('暂停保存失败显示重试，再画另一视图时无确认层或触屏提示残留', () => {

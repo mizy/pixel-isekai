@@ -34,7 +34,8 @@ export function createInventoryMenu(
       index: session.skillSel,
       skills: SKILL_KEYS.length,
       hasScroll: session.items.scroll > 0,
-      items: click && session.panelTab === 0 ? session.buildInventory().items : undefined,
+      panel: click || (session.panelTab === 0 && ['a','d','w','s','enter','space'].some(k=>session.pressed(k)))
+        ? session.buildInventory() : undefined,
     }, { click, pressed: (key) => session.pressed(key) });
     for (const intent of intents) {
       if (intent.kind !== 'upgrade' && intent.kind !== 'attribute') {
@@ -51,12 +52,21 @@ export function createInventoryMenu(
           session.focus.select('skill', intent.index);
           session.audio.play('menu');
           break;
+        case 'bag':
+        case 'filter':
+          session.focus.select(intent.kind,intent.index);
+          session.audio.play('menu');
+          break;
+        case 'choose':
+          session.weaponChoice = intent.option;
+          if(session.panelTab === 2) session.focus.select('skill',0);
+          session.audio.play('menu');
+          break;
         case 'focus':
           session.focus.select('skill', intent.index);
           if (intent.sound) session.audio.play('menu');
           break;
         case 'slot': session.assignSkillSlot(session.skillSel, intent.slot); break;
-        case 'inspect': session.setPanelMsg('材料与凭证不可直接消耗'); break;
         case 'cancel': session.setPanelMsg('已撤销预览'); break;
         case 'potion': {
           const hp = session.player.hp;
@@ -93,14 +103,18 @@ export function createInventoryMenu(
             session.saveNow();
           }
           break;
-        case 'weapon': session.cycleWeapon(); break;
+        case 'weapon':
+          session.cycleWeapon();
+          if (session.panelTab === 0) session.focus.select('bag',0);
+          else if (click) session.focus.select('skill',5);
+          break;
         case 'outfit': session.cycleOutfit(); break;
         case 'read': session.openScrollReader(); break;
       }
     }
   }
 
-  /** 展开旧卷轴对话（键盘 R / 触屏点击背包页提示条均可触发） */
+  /** 展开旧卷轴对话（键盘 R / 触屏选中卷轴后点阅读均可触发） */
   function openScrollReader(): void {
     session.mode = 'play';
     session.audio.play('scroll');

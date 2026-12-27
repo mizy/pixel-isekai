@@ -10,7 +10,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['focus','gear','weaponChoice','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -149,7 +149,15 @@ export function createPlayerPanels(
     const quote = session.panelTab === 2 && session.equipment.sword && !nextOwned && nextWeapon.id !== 'apprentice_sword'
       ? quoteAction(session.economy(), { kind: 'buy', id: nextWeapon.id })
       : null;
+    const weapon = session.weaponDef();
+    const choices = session.equipment.sword && (session.panelTab === 0 || session.panelTab === 2)
+      ? Array.from({length:session.gear.optionCount()}, (_, option) => {
+          const def = session.gear.preview(option);
+          return {...def, option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
+        }) : [];
     return playerInventory({
+      current:weapon ? {...weapon, owned:true, damage:session.swordDamage(weapon)} : undefined,
+      choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),
       power: session.skills.power ?? 0,
       guard: session.skills.guard ?? 0,

@@ -1,5 +1,10 @@
 import {
-  ACTIVE_SKILL_BY_ID, ACTIVE_SKILL_RANK_KEY, CONTROL_ICONS, OUTFIT_BY_ID, SKILL_SLOT_LABELS, type ActiveSkillId,
+  ACTIVE_SKILL_BY_ID,
+  ACTIVE_SKILL_RANK_KEY,
+  CONTROL_ICONS,
+  OUTFIT_BY_ID,
+  SKILL_SLOT_LABELS,
+  type ActiveSkillId,
 } from '../../data';
 import { SELL_PRICES } from '../../economy';
 import type { InventoryView, WeaponPurchasePreview } from './view';
@@ -8,31 +13,39 @@ import { equipmentSummary, type EquipmentFacts } from '../equipment/summary';
 type SkillFacts = Readonly<{ rank: number; locked: boolean; points: number; maxRank: number }>;
 type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId];
 
-export type InventoryFacts = EquipmentFacts & Readonly<{
-  pending?: string;
-  power?: number;
-  guard?: number;
-  setBonus?: number;
-  player: Readonly<Pick<NonNullable<InventoryView['hero']>, 'exp' | 'expNext' | 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>>;
-  items: Readonly<Record<'potion' | 'coin' | 'ink' | 'herb' | 'gel' | 'ear' | 'scroll' | 'crown', number>>;
-  skillSlots: readonly ActiveSkillId[];
-  skill: (key: RankKey) => SkillFacts;
-  skillRank: (id: ActiveSkillId) => number;
-  skillCooldown: (id: ActiveSkillId) => number;
-  fireLearned: boolean;
-  fireballDamage: number;
-  rewriteUnlocked: boolean;
-  rewriteBarrierDur: number;
-  rewriteStunDur: number;
-  panelTab: number;
-  nextPurchase: WeaponPurchasePreview | null;
-  touch: boolean;
-  skillPoints: number;
-  skillSel: number;
-  panelMsg: string | null;
-  heroCell: number;
-  captured: number;
-}>;
+export type InventoryFacts = EquipmentFacts &
+  Readonly<{
+    current?: InventoryView['current'];
+    choices?: InventoryView['choices'];
+    choice?: number;
+    cursor?: number;
+    filter?: number;
+    pending?: string;
+    power?: number;
+    guard?: number;
+    setBonus?: number;
+    player: Readonly<
+      Pick<NonNullable<InventoryView['hero']>, 'exp' | 'expNext' | 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>
+    >;
+    items: Readonly<Record<'potion' | 'coin' | 'ink' | 'herb' | 'gel' | 'ear' | 'scroll' | 'crown', number>>;
+    skillSlots: readonly ActiveSkillId[];
+    skill: (key: RankKey) => SkillFacts;
+    skillRank: (id: ActiveSkillId) => number;
+    skillCooldown: (id: ActiveSkillId) => number;
+    fireLearned: boolean;
+    fireballDamage: number;
+    rewriteUnlocked: boolean;
+    rewriteBarrierDur: number;
+    rewriteStunDur: number;
+    panelTab: number;
+    nextPurchase: WeaponPurchasePreview | null;
+    touch: boolean;
+    skillPoints: number;
+    skillSel: number;
+    panelMsg: string | null;
+    heroCell: number;
+    captured: number;
+  }>;
 
 export function inventorySkillRow(
   skill: SkillFacts,
@@ -62,14 +75,35 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const outfitDef = OUTFIT_BY_ID[outfitId];
   const weapon = facts.weapon;
   const allItems = [
-    { category: 1, action: 'potion', name: '回复药水', icon: CONTROL_ICONS.potion, count: facts.items.potion, desc: p.hp >= p.maxHp ? '生命已满' : '点击 / H · 回复 40 生命' },
+    {
+      category: 1,
+      action: 'potion',
+      name: '回复药水',
+      icon: CONTROL_ICONS.potion,
+      count: facts.items.potion,
+      desc: p.hp >= p.maxHp ? '生命已满' : '使用 / H · 回复 40 生命',
+    },
     { name: '金币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
     { name: '墨', icon: 1, count: facts.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
     ...(facts.hasOutfit
       ? [
           outfitId === 'civil'
-            ? { category: 1, action: 'outfit', name: '旧冒险装（已收纳）', icon: 12, count: 1, desc: '可在装备页切换的时装' }
-            : { category: 1, action: 'outfit', name: '现代冲锋衣（已换下）', icon: 12, count: 1, desc: '青黑拼色 · 可在装备页切换' },
+            ? {
+                category: 1,
+                action: 'outfit',
+                name: '旧冒险装（已收纳）',
+                icon: 12,
+                count: 1,
+                desc: '可在装备页切换的时装',
+              }
+            : {
+                category: 1,
+                action: 'outfit',
+                name: '现代冲锋衣（已换下）',
+                icon: 12,
+                count: 1,
+                desc: '青黑拼色 · 可在装备页切换',
+              },
         ]
       : []),
     {
@@ -90,9 +124,50 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       count: facts.items.ear,
       desc: `哥布林 · 铁剑、修锚或卖${SELL_PRICES.ear}金`,
     },
-    { category: 3, action: 'read', name: '旧卷轴', icon: 10, count: facts.items.scroll, desc: '按 R 阅读 · 第 0 笔的线索' },
+    {
+      category: 3,
+      action: 'read',
+      name: '旧卷轴',
+      icon: 10,
+      count: facts.items.scroll,
+      desc: '按 R 阅读 · 第 0 笔的线索',
+    },
     { category: 3, name: '哥布林王冠', icon: 14, count: facts.items.crown, desc: '任务凭证 · 不可消耗' },
   ];
+  const summary = equipmentSummary(facts, p.level);
+  const grid: NonNullable<InventoryView['grid']>[number][] = [];
+  const add = (cell: (typeof grid)[number]) => {
+    if (cell.count > 0 && (!facts.filter || facts.filter === cell.category)) grid.push(cell);
+  };
+  for (const gear of [facts.current, ...(facts.choices ?? [])]) {
+    if (gear?.owned)
+      add({
+        ...gear,
+        gear,
+        category: 1,
+        count: 1,
+        equipped: gear === facts.current,
+        action: gear === facts.current ? undefined : 'weapon',
+      });
+  }
+  if (facts.equipment.sheathed)
+    add({
+      name: '已卸下的武器',
+      icon: 4,
+      count: 1,
+      category: 1,
+      desc: '重新装备后可切换其他武器',
+      action: 'toggleWeapon',
+    });
+  for (const item of summary.equips.slice(1, 4)) {
+    if (item.equipped) add({ ...item, category: 1, count: 1 });
+  }
+  for (const item of allItems) {
+    if (item.icon === 1 || item.icon === 3) continue;
+    const category =
+      item.action === 'outfit' ? 1 : item.action === 'potion' ? 2 : item.category === 3 ? 4 : 3;
+    add({ ...item, category, name: item.name.split('（')[0] });
+  }
   const wardUnlocked = p.level >= 2;
   const ward = facts.skill('ward');
   const step = facts.skill('step');
@@ -117,7 +192,9 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       'J · 3 段连击',
       facts.equipment.sword && weapon
         ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · ${weapon.family === 'spear' ? '两段窄刺，第 3 段横扫' : '第 3 段重击击退'}`
-        : '未持剑 · 先在格伦处购置学徒短剑（12 金币）',
+        : facts.equipment.sheathed
+          ? '武器已卸下，前往装备页重新装备'
+          : '先在格伦处购置学徒短剑（12 金币）',
       { kind: 'basic', equippedSlot: -1 },
     ),
     activeRow(
@@ -168,7 +245,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const readHint =
     facts.panelTab === 0 && facts.items.scroll > 0
       ? facts.touch
-        ? '旧卷轴：点击此提示条展开阅读（无消耗）'
+        ? '选中旧卷轴后点阅读（无消耗）'
         : '旧卷轴：按 R 展开阅读（第 0 笔的线索 · 无消耗）'
       : facts.panelTab === 0
         ? '行商可买卖药水与素材 · 墨用于落墨定稿与加固墨锚'
@@ -182,14 +259,24 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     preview: [
       `攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}`,
       `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}`,
-      '屏障、定身各 +0.4 秒', '落地伤害 +3',
+      '屏障、定身各 +0.4 秒',
+      '落地伤害 +3',
       rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
-      '路径伤害 +2', '伤害 +4 · 范围 +6px', '无敌 +0.25 秒', '疾行 +6%',
+      '路径伤害 +2',
+      '伤害 +4 · 范围 +6px',
+      '无敌 +0.25 秒',
+      '疾行 +6%',
     ][facts.skillSel],
-    items: allItems.filter(it => it.count > 0 &&
-      (facts.panelTab !== 0 || !facts.skillSel || (it.category ?? 2) === facts.skillSel)),
+    items: allItems.filter((it) => it.count > 0),
     skills,
-    ...equipmentSummary(facts, p.level),
+    ...summary,
+    grid,
+    cursor: Math.min(facts.cursor ?? 0, Math.max(0, grid.length - 1)),
+    filter: facts.filter ?? 0,
+    current: facts.current,
+    choices: facts.choices,
+    choice: facts.choice ?? 0,
+    sheathed: facts.equipment.sheathed,
     weaponBudget: { coin: facts.items.coin, purchase: facts.nextPurchase },
     readHint,
     skillPoints: facts.skillPoints,
@@ -198,7 +285,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     touch: facts.touch,
     skillSlots: [...facts.skillSlots],
     hero: {
-      exp: p.exp, expNext: p.expNext,
+      exp: p.exp,
+      expNext: p.expNext,
       level: p.level,
       hp: Math.ceil(p.hp),
       maxHp: p.maxHp,

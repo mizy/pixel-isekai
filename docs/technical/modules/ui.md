@@ -32,7 +32,7 @@
 
 - `dialogue/` 负责头像回退、逐字正文、继续提示和 `dialogueIntent(pressed, clicked)`。推进键短路点击查询，点击优先于 Esc 补全。应用提供按需取点击的函数并将结果交给对话领域推进，结束回调仍归应用执行。
 - `shop/` 按同一商品表绘制和命中行。`shopIntent(input)` 返回商品标识、关闭或空操作。`forgeIntent(sel, count, input)` 返回配方下标、确认、关闭或空操作，下标 0 有效。`forgePreview(facts)` 展示已有报价、库存和属性对比，渡口配方明确选择代价、守夜后奖励及不可改铸提示。应用选取配方、取得报价并提交交易，UI 只显示拒绝原因。
-- `inventory/` 的 `inventoryIntents(focus, input)` 返回按序执行的操作列表。点击独占本帧，键盘可同帧切页、移动和确认。`equipment/` 负责装备摘要、属性、行焦点和换目标热区。持有判定、购买、切换、加点与装槽结果由应用调用领域命令取得。
+- `inventory/` 的 `inventoryIntents(focus, input)` 返回按序执行的操作列表。点击独占本帧，键盘可同帧切页、移动和确认。`equipment/` 负责装备摘要、属性、装备槽和武器比较绘制。持有判定、购买、切换、加点与装槽结果由应用调用领域命令取得。
 - `quests/` 负责紧凑标题、桌面追踪框和任务箭头。`questGuideView(guide)` 保留空目标，绘制时按横竖屏避开 HUD；边缘箭头与可见距离标记显示同一查询返回的目标名称和格数，不能另按任务阶段猜测身份。目标选择与世界坐标投影由应用查询任务领域。
 - `settings/` 负责暂停、帮助与返回标题确认层。`pauseIntent(view, input)` 返回选择行、确认焦点、菜单反馈次数和操作。确认层默认选择取消，取消只退出该层。音效开关、恢复、进入帮助和返回标题由应用执行。
 
@@ -60,7 +60,7 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 
 ## 基础系统 v1.15.0
 
-inventoryIntents 读取分类焦点和可见物品的 action，返回 potion、read、outfit、inspect、attribute、upgrade、cancel 或 toggleWeapon 等意图。playerInventory 只读取经验、属性、装备及 pending 预览快照。点击独占本帧，无资源写入。
+行囊使用 INV_UI 共享图标格和操作区。inventoryIntents 读取 panel 快照的 grid、cursor、filter、choices 与当前报价，返回 potion、read、outfit、choose、bag、filter、attribute、upgrade、cancel 或 toggleWeapon 等意图。playerInventory 只读取经验、属性、装备及 pending 预览快照。点击独占本帧，无资源写入。
 
 ## 布局所有权
 

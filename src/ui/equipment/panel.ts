@@ -1,82 +1,186 @@
-import { drawIcon, type Assets } from '../../assets';
-import { COLOR } from '../../data';
-import { drawInnerBox, drawText } from '../components/paint';
-import { INV_UI, type InventoryView } from '../inventory/view';
+import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
+import { INV_UI as A, type InventoryView, type GearCard } from '../inventory/view';
 
-export const equipmentRows = 5;
-export const rowStep = 29;
-export const rowHeight = 27;
-export const targetWidth = 62;
-
-export function drawEquipment(
-  ctx: CanvasRenderingContext2D,
-  a: Assets,
-  view: Readonly<Pick<InventoryView, 'equips' | 'skillSel' | 'stats'>>,
-) {
-  const { cx, cy, cw } = INV_UI;
-  // 装备页 + 属性汇总（武器/时装可点击或 Enter 购买/切换）
-  view.equips.slice(0, equipmentRows).forEach((eq, i) => {
-    const iy = cy + i * rowStep;
-    const selRow = view.skillSel === i;
-    drawInnerBox(ctx, cx, iy, cw, rowHeight, eq.equipped ? 0.62 : selRow ? 0.58 : 0.44);
-    if (selRow) {
-      ctx.strokeStyle = 'rgba(240,199,90,0.65)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(cx + 0.5, iy + 0.5, cw - 1, 26);
+function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
+  const old = v.current;
+  const same = g === old;
+  const purchase = bag || same ? null : v.weaponBudget?.purchase;
+  p.heading(
+    g.icon,
+    g.name,
+    (g.family === 'spear' ? '长枪' : '近战武器') +
+      '  ·  ' +
+      (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
+  );
+  p.label(same ? '当前属性' : '对比  ' + (old?.name ?? '空手'), 263, 108, 11, cyan);
+  const row = (i: number, title: string, before: number, after: number, unit = '') => {
+    const y = 128 + i * 18;
+    p.label(title, 263, y, 11, dim);
+    p.label(before + unit, same ? 453 : 354, y, 12, white, 'right');
+    if (!same) {
+      p.label('→', 366, y, 12, dim);
+      const dir = after > before ? ' ↑' : after < before ? ' ↓' : '';
+      p.label(
+        after + unit + dir,
+        453,
+        y,
+        12,
+        dir ? (after > before ? '#8dedb0' : '#ff938b') : white,
+        'right',
+      );
     }
-    drawIcon(ctx, a.icons, eq.icon, cx + 10, iy + 6);
-    drawText(ctx, eq.slot, cx + 32, iy + 8, 10, COLOR.gold, 'left', 700);
-    drawText(
-      ctx,
-      eq.name,
-      cx + 76,
-      iy + 2,
-      11,
-      eq.equipped ? COLOR.text : 'rgba(222,226,240,0.92)',
-      'left',
-      700,
-    );
-    if (eq.slot === '武器' && eq.equipped) drawInnerBox(ctx, cx + cw - targetWidth, iy, targetWidth, rowHeight, 0.85);
-    const status =
-      eq.slot === '武器' && eq.equipped
-        ? '换目标'
-        : eq.equipped
-          ? eq.slot === '时装'
-            ? '着装'
-            : '已装备'
-          : eq.slot === '武器'
-            ? '点击购买/切换'
-            : eq.slot === '时装'
-              ? '点击切换'
-              : eq.slot === '已换下' || eq.slot === '已收纳'
-                ? '收在行囊'
-                : eq.slot === '未获得'
-                  ? '未获得'
-                  : '未持有';
-    drawText(
-      ctx,
-      status,
-      cx + cw - 10,
-      iy + 4,
+  };
+  row(0, '攻击', old?.damage ?? 0, g.damage);
+  row(1, '攻速', old?.speed ?? 0, g.speed, '×');
+  row(2, '暴击', Math.round((old?.crit ?? 0) * 100), Math.round(g.crit * 100), '%');
+  if (purchase)
+    p.lines(
+      purchase.error || '可购 · 余' + purchase.remainingCoins + '金',
+      185,
+      2,
       10,
-      eq.equipped
-        ? COLOR.cyan
-        : eq.slot === '武器' || eq.slot === '时装'
-          ? '#ffe89a'
-          : eq.slot === '已换下' || eq.slot === '已收纳'
-            ? '#c9b8ff'
-            : '#9aa2c4',
-      'right',
-      700,
+      purchase.error ? '#ffad99' : cyan,
     );
-    drawText(ctx, eq.desc, cx + 76, iy + 15, 10, COLOR.textDim, 'left', 500, false);
+  else p.lines(g.desc.replace('裂痕短剑 · ', '').replace('长枪 · ', ''), 182, 2, 10);
+  if (same) {
+    p.button(bag ? A.action : A.confirm, '已装备', false);
+    if (!bag) p.button(A.cancel, '卸下');
+  } else if (v.sheathed) p.button(A.action, '先重新装备当前武器');
+  else if (!g.owned && !purchase) p.button(A.action, '前往铁匠铺', false);
+  else p.button(A.action, g.owned ? '装备此武器' : '购买并装备  ·  ' + g.price + ' 金币', !purchase?.error);
+}
+
+export function drawEquipment(p: Paint, v: InventoryView) {
+  const index = v.skillSel;
+  const choices = v.choices ?? [];
+  v.equips.forEach((item, i) => {
+    const r = A.gear(i),
+      x = r[0];
+    p.box(r, index === (i || 5));
+    p.icon(item.icon, x + 6, 56, 2, i ? item.name : v.current?.name);
+    p.label(
+      ['武器', '时装', '饰品', '靴子', '衣柜'][i],
+      x + 22,
+      94,
+      11,
+      item.equipped ? gold : dim,
+      'center',
+    );
   });
-  const sy = 204;
-  drawInnerBox(ctx, cx, sy, cw, 34, 0.58);
-  view.stats.forEach((st, i) => {
-    const sx = cx + 12 + i * 96;
-    if (i === 2) drawInnerBox(ctx, sx-8, sy, 92, 34, 0.85);
-    drawText(ctx, st.label, sx, sy + 3, 10, COLOR.textDim, 'left', 500, false);
-    drawText(ctx, st.value, sx, sy + 16, 12, COLOR.text, 'left', 700, false);
+  p.label(v.touch ? '选择武器' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 120, 10, cyan);
+  choices.forEach((g, i) => {
+    const r = A.option(i),
+      [x, y] = r;
+    p.box(r, index === 0 && i === v.choice);
+    p.icon(g.icon, x + 10, y + 3, 1.5, g.name);
+    p.label(
+      g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',
+      x + 22,
+      y + 32,
+      10,
+      g.owned ? cyan : gold,
+      'center',
+    );
   });
+  p.label(
+    '攻击 ' + (v.hero?.swordDmg ?? 0) + '    防御 ' + (v.guard ?? 0) + '    套装追伤 +' + (v.setBonus ?? 0),
+    14,
+    243,
+    11,
+    dim,
+  );
+  const g = index === 5 ? v.current : index === 0 ? choices[v.choice ?? 0] : null;
+  if (g) return compare(p, v, g, false);
+  const item = v.equips[index === 5 ? 0 : index];
+  if (!item) return;
+  p.heading(item.icon, item.name, item.slot);
+  p.lines(item.desc, 119, 4);
+  const outfit = index === 1 || index === 4;
+  if (outfit && v.equips[4]?.slot !== '未获得') p.button(A.action, '换上' + v.equips[4].name.split('（')[0]);
+  else if (v.sheathed && (index === 5 || index === 0)) p.button(A.action, '重新装备');
+  else p.button(A.action, item.equipped ? '已装备' : '尚未获得', false);
+}
+
+export function drawBag(p: Paint, v: InventoryView) {
+  const grid = v.grid ?? [],
+    cursor = v.cursor ?? 0,
+    start = Math.floor(cursor / 15) * 15;
+  ['全部', '装备', '消耗', '材料', '任务'].forEach((s, i) => {
+    const r = A.filter(i),
+      on = i === (v.filter ?? 0);
+    if (on) {
+      p.fill(...r, '#183c50');
+      p.fill(r[0], 83, r[2], 3, cyan);
+    }
+    p.label(s, r[0] + 22, 60, 11, on ? cyan : dim, 'center');
+  });
+  for (let i = 0; i < 15; i++) {
+    const r = A.cell(i),
+      [x, y] = r,
+      item = grid[start + i];
+    p.box(r, !!item && cursor === start + i, item ? '#1a304d' : '#101e33');
+    if (!item) continue;
+    p.icon(item.icon, x + 6, y + 6, 2, item.name);
+    if (item.equipped) {
+      p.fill(x + 2, y + 2, 13, 13, '#19505f');
+      p.label('✓', x + 8, y + 2, 11, cyan, 'center');
+    }
+    if (item.gear?.name.includes('·')) {
+      p.fill(x + 3, y + 30, 38, 12, navy);
+      p.label(item.gear.name.split('·')[0], x + 22, y + 30, 10, cyan, 'center');
+    }
+    if (item.count > 1) {
+      const w = String(item.count).length * 7 + 4;
+      p.fill(x + 42 - w, y + 29, w, 13, '#0a162a');
+      p.label(String(item.count), x + 40, y + 29, 11, white, 'right');
+    }
+  }
+  p.label(
+    '共 ' +
+      grid.length +
+      ' 项' +
+      (grid.length > 15 ? '   ' + (start / 15 + 1) + ' / ' + Math.ceil(grid.length / 15) : ''),
+    15,
+    237,
+    11,
+    dim,
+  );
+  if (grid.length > 15) {
+    p.button(A.page(0), '‹', start > 0);
+    p.button(A.page(1), '›', start + 15 < grid.length);
+  } else if (!v.touch) p.label('A/D 选择 · Enter 确认', 238, 238, 10, dim, 'right');
+  const item = grid[cursor];
+  if (!item) {
+    p.icon(15, 334, 107, 3);
+    p.label('这个分类还没有物品', 358, 167, 12, dim, 'center');
+    return;
+  }
+  if (item.gear) return compare(p, v, item.gear, true);
+  p.heading(
+    item.icon,
+    item.name,
+    ['', '装备', '消耗品', '材料', '任务'][item.category] + '  ·  持有 ' + item.count,
+  );
+  if (item.action === 'potion' && v.hero) {
+    const h = v.hero;
+    p.label('生命恢复', 263, 116, 11, dim);
+    p.label(h.hp + ' → ' + Math.min(h.maxHp, h.hp + 40) + ' / ' + h.maxHp, 263, 137, 16, '#8dedb0');
+    p.lines('每瓶最多恢复 40 点生命', 174);
+    p.button(A.action, h.hp >= h.maxHp ? '生命已满' : '使用 1 瓶', h.hp < h.maxHp);
+  } else {
+    p.lines(item.action === 'read' ? '第 0 笔的线索，阅读后保留。' : item.desc, 118, 5);
+    const action =
+      item.action === 'read'
+        ? '阅读卷轴'
+        : item.action === 'outfit'
+          ? '换上时装'
+          : item.action === 'toggleWeapon'
+            ? '重新装备'
+            : '';
+    p.button(
+      A.action,
+      action || (item.equipped ? '已装备' : item.category === 3 ? '材料 · 不可直接使用' : '任务凭证'),
+      !!action,
+    );
+  }
 }

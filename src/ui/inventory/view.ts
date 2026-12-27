@@ -17,14 +17,50 @@ export interface InventorySkillRow {
 
 export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: number | null }>;
 
+export type GearCard = Readonly<{
+  name: string;
+  icon: number;
+  desc: string;
+  speed: number;
+  crit: number;
+  damage: number;
+  family?: string;
+  option?: number;
+  price?: number;
+  owned: boolean;
+}>;
+export type BagCell = Readonly<{
+  name: string;
+  icon: number;
+  desc: string;
+  category: number;
+  count: number;
+  action?: string;
+  gear?: GearCard;
+  equipped?: boolean;
+}>;
 export interface InventoryView {
+  grid?: readonly BagCell[];
+  cursor?: number;
+  filter?: number;
+  current?: GearCard;
+  choices?: readonly GearCard[];
+  choice?: number;
+  sheathed?: boolean;
   pending?: string;
   power?: number;
   guard?: number;
   setBonus?: number;
   preview?: string;
   tab: number;
-  items: readonly { category?: number; action?: string; name: string; icon: number; count: number; desc: string }[];
+  items: readonly {
+    category?: number;
+    action?: string;
+    name: string;
+    icon: number;
+    count: number;
+    desc: string;
+  }[];
   skills: readonly InventorySkillRow[];
   equips: readonly { slot: string; name: string; icon: number; desc: string; equipped?: boolean }[];
   stats: readonly { label: string; value: string }[];
@@ -60,35 +96,24 @@ export interface InventoryView {
   };
 }
 
-/** 行囊 / 技能 / 装备 / 角色 四页签面板布局（点击热区与绘制共用） */
+export type Rect = readonly [number, number, number, number];
 export const INV_UI = Object.freeze({
-  px: 24,
+  px: 6,
   py: 4,
-  pw: 432,
+  pw: 468,
   ph: 262,
-  tabX: 40,
-  tabY: 28,
-  tabW: 92,
-  tabH: 22,
-  tabStep: 98,
   tabCount: 4,
-  cx: 40,
-  cy: 58,
-  cw: 392,
-  ch: 188,
-  /** v1.6 技能页：左列 9 行 + 右侧详情/槽位/加点 */
-  skillStep: 20,
-  skillH: 19,
-  skillListW: 190,
-  detailX: 240,
-  detailY: 58,
-  detailW: 192,
-  detailH: 188,
-  slotBtnY: 164,
-  slotBtnW: 58,
-  slotBtnH: 24,
-  slotBtnStep: 62,
-  upgradeBtnY: 196,
-  upgradeBtnW: 192,
-  upgradeBtnH: 22,
+  tab: (i: number): Rect => [10 + i * 65, 7, 64, 39],
+  close: [405, 7, 64, 39],
+  filter: (i: number): Rect => [12 + i * 46, 47, 45, 39],
+  cell: (i: number): Rect => [12 + (i % 5) * 46, 86 + Math.floor(i / 5) * 46, 44, 44],
+  page: (i: number): Rect => [150 + i * 47, 224, 44, 39],
+  skill: (i: number): Rect => [12 + (i % 3) * 77, 50 + Math.floor(i / 3) * 70, 74, 67],
+  slot: (i: number): Rect => [255 + i * 70, 164, 67, 41],
+  action: [255, 214, 207, 42],
+  confirm: [328, 214, 134, 42],
+  cancel: [255, 214, 69, 42],
+  attribute: (i: number): Rect => [216 + i * 125, 166, 121, 42],
+  gear: (i: number): Rect => [12 + i * 46, 50, 44, 65],
+  option: (i: number): Rect => [12 + (i % 5) * 46, 139 + Math.floor(i / 5) * 48, 44, 46],
 } as const);

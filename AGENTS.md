@@ -1,5 +1,9 @@
 # Pixel Isekai 项目约束
 
+## 游戏 UI
+
+- 后续所有游戏 UI 参考 Apple [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/) 和 [Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls/)，遵循[项目交互规范](docs/design/game-ui.md)。优先模拟手机横屏，保留像素美术与键鼠操作。验收检查实际触控尺寸、安全区、可读性、反馈和误触恢复。
+
 ## 模块架构与代码规模
 
 - 按职责划分模块。每个模块明确公开入口、类型协议、输入、输出、副作用、允许依赖和状态归属。协议保持兼容时，模块内部的修改无需调用方配合。

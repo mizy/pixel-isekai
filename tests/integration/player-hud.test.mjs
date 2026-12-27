@@ -276,7 +276,7 @@ test('行囊隐藏零库存，卷轴提示随页签、设备与持有情况变�
   const view = inventory();
   assert.deepEqual(view.items.map((it) => it.name), ['金币', '旧卷轴']);
   assert.equal(view.readHint, '旧卷轴：按 R 展开阅读（第 0 笔的线索 · 无消耗）');
-  assert.equal(inventory({ touch: true }).readHint, '旧卷轴：点击此提示条展开阅读（无消耗）');
+  assert.equal(inventory({ touch: true }).readHint, '选中旧卷轴后点阅读（无消耗）');
   assert.equal(inventory({ panelTab: 1 }).readHint, null);
   assert.equal(inventory({ items: { ...items, scroll: 0 } }).readHint, '行商可买卖药水与素材 · 墨用于落墨定稿与加固墨锚');
   assert.equal(view.equips[0].name, '未持武器');

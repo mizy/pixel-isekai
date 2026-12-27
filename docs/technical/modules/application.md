@@ -138,3 +138,5 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 ### 河谷与场景生命周期
 
 进入、返回、修桥、渡口选择和灯下休息沿用当前场景的命令绑定。调用 `game.enterValley()` 返回成功后重新读取本次访问的命令。模拟步内接受的操作在存档稳定时再次确认场景，离开或销毁后保留的旧调用返回 false。换桥只替换地形并释放旧缓存，保留当前访问的守卫和战斗订阅。离开、换局或销毁释放当前区域的地形。
+
+行囊通过 gear.preview(option) 和 swordDamage(def) 投影每个武器候选。点选只改变菜单焦点与 weaponChoice，确认事件才调用 cycleWeapon、transact 或成长命令。卸下与购买分开命中，避免连续点击购买后立即卸下。

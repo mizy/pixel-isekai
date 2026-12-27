@@ -40,7 +40,9 @@ try {
     async function equip(name) {
       if (touch) {
         const box = await page.locator('canvas').first().boundingBox();
-        await page.touchscreen.tap(box.x + box.width * 155 / 480, box.y + box.height * 68 / 270);
+        await page.touchscreen.tap(box.x + box.width * 34 / 480, box.y + box.height * 159 / 270);
+        await page.waitForTimeout(180);
+        await page.touchscreen.tap(box.x + box.width * 356 / 480, box.y + box.height * 235 / 270);
       } else await page.keyboard.press('Enter', { delay: 90 });
       await page.waitForFunction(n => window.__pixelIsekai.game.weaponDef()?.name === n, name, { timeout: 5000 });
     }
