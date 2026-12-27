@@ -227,3 +227,29 @@ test('disposing the game directly prevents a detached run from requesting a new 
   assert.equal(runs.created.length, 1);
   assert.equal(runs.writes.length, 0);
 });
+
+test('portrait prologue hits the visible crop before dismissing the intro or switching focus', async () => {
+  const { PrologueScene } = await load('scenes');
+  const scene = PrologueScene();
+  const scale = 480 / 390;
+  const height = 844 * scale;
+  function step(key, x, y) {
+    scene.update(1 / 60, {
+      wasPressed: k => k === key,
+      takeClick: () => x === undefined ? null : { x: x * scale, y: (y - 422) * scale + 135 },
+    }, assert.fail, height);
+  }
+  for (let i = 0; i < 30; i++) step();
+  step(null, 190, 350);
+  assert.equal(scene.introT, 0);
+  assert.equal(scene.dlg, null);
+  assert.equal(scene.visited.window, false);
+  step('d');
+  assert.equal(scene.sel, 1);
+  step(null, 230, 640);
+  assert.ok(scene.visited.note && scene.dlg);
+
+  const wide = PrologueScene();
+  wide.update(0.3, { wasPressed: () => false, takeClick: () => ({ x: 430, y: 220 }) }, assert.fail);
+  assert.ok(wide.visited.note && wide.dlg);
+});

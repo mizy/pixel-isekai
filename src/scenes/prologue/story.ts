@@ -199,6 +199,8 @@ export function PrologueScene() {
         return;
       }
 
+      // 点击属于输入时的画面，关闭片头或同一步切换选择不能改变命中坐标。
+      const hitView = click && projection(height, this.sel, this.introT > 0);
       if (this.introT > 0) {
         this.introT -= dt;
         if (this.introT <= 0) this.introT = 0;
@@ -235,8 +237,8 @@ export function PrologueScene() {
       if (input.wasPressed('d') || input.wasPressed('arrowright')) {
         this.sel = (this.sel + 1) % HOTSPOTS.length;
       }
-      if (click) {
-        const { zoom, cropX } = projection(height, this.sel, false);
+      if (click && hitView) {
+        const { zoom, cropX } = hitView;
         for (const hp of HOTSPOTS) {
           const x = cropX + click.x / zoom;
           const y = (click.y - H / 2) / zoom + H / 2;
