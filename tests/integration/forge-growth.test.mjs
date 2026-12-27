@@ -68,3 +68,32 @@ test('未持有的强化目标不展示虚假的升级收益；实际绘制保�
   assert.ok(drawn.some(x=>x.includes('当前目标：未持有')));
   assert.equal(g.weaponDef().id,'gale_dualblade');
 });
+
+test('狼牙强化保留编号，共享长枪等级，复战不重复发狼牙，满级不扣料',t=>{
+  const g=setup(t);
+  g.gear.collectSpear(()=>0,'wolfKing');
+  g.gear.cycleWeapon(0);
+  g.focus.select('forge',8);
+  const view=g.forgeView();
+  assert.match(view.tip,/所有长枪共享/);
+  assert.match(view.details[1],/狼牙·旅者长枪 \+1/);
+  const upgrade={kind:'upgrade',id:'traveler_spear'};
+  const power=g.weaponDef().atkBonus;
+  const serial=g.equipment.finds.selectedSerial;
+  g.transact(upgrade);
+  assert.equal(g.weaponDef().atkBonus,power+1);
+  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[92,10,10]);
+  g.gear.collectSpear(()=>0,'wolfKing');
+  assert.equal(g.equipment.finds.selectedSerial,serial);
+  assert.deepEqual(g.equipment.finds.rolls.filter(r=>r==='fang'),['fang']);
+  assert.equal(g.equipment.finds.rolls.length,2);
+  g.gear.cycleWeapon(0);
+  assert.notEqual(g.equipment.finds.selectedSerial,serial);
+  assert.match(g.weaponDef().name,/\+1/);
+  g.transact(upgrade);
+  g.gear.cycleWeapon(0);
+  assert.equal(g.equipment.finds.selectedSerial,serial);
+  assert.equal(g.weaponDef().atkBonus,power+2);
+  assert.equal(g.transact(upgrade),'已强化至满级');
+  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[76,8,8]);
+});

@@ -185,6 +185,60 @@ try {
     const basePower=await equip(false);
     assert.equal(fangPower-basePower,2);
     await strike(basePower,false);
+    // Return to the saved plain spear after the range probes. Re-equip the
+    // actual first kill reward, then use the forge panel and reload its save.
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      if(!g.debugLoadSlot(2)) throw Error('plain spear save');
+      g.debugPlay();g.fadeIn=0;
+    });
+    assert.equal(await equip(true),fangPower);
+    const before=await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.inventory.grant({ear:1,gel:2,coin:8});
+      g.openForge();
+      return [g.items.ear,g.items.gel,g.items.coin,g.equipment.finds.selectedSerial];
+    });
+    if(touch)await tap(96,222);else await page.keyboard.press('9');
+    await wait(()=>window.__pixelIsekai.game.forgeSel===8);
+    const preview=await page.evaluate(()=>window.__pixelIsekai.game.forgeView());
+    assert.match(preview.tip,/所有长枪共享/);
+    assert.match(preview.details[1],/狼牙·旅者长枪 \+1/);
+    await shot('upgrade');
+    if(touch)await tap(320,224);else await page.keyboard.press('Enter');
+    await wait(()=>window.__pixelIsekai.game.levels.traveler_spear===1);
+    const resumed=await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      if(!g.debugLoadSlot(2))throw Error('upgrade save');
+      g.debugPlay();g.fadeIn=0;
+      const m=window.king=g.monsters.find(m=>m.wolfKing);
+      g.debugWarp((m.homeX-8)/16-2,(m.homeY-8)/16);
+      return [g.items.ear,g.items.gel,g.items.coin,g.equipment.finds.selectedSerial,
+        g.buildInventory().current.damage,g.swordDamage(),g.weaponDef().reach,m.dead,m.respawnT];
+    });
+    console.log(width,'resumed',resumed);
+    assert.deepEqual(resumed.slice(0,7),[before[0]-1,before[1]-2,before[2]-8,before[3],
+      fangPower+1,fangPower+1,1.25]);
+    await page.waitForFunction(()=>!window.king.dead,null,{timeout:30000});
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game,m=window.king;
+      g.debugWarp((m.x-8)/16-2,(m.y-8)/16);
+    });
+    if(touch){
+      const r=await page.locator('[data-act="attack"]').boundingBox();
+      await send('touchStart',[{x:r.x+r.width/2,y:r.y+r.height/2}]);
+    }else await page.keyboard.down('j');
+    await wait(()=>window.king.hp<112);
+    const hit=await page.evaluate(()=>[112-window.king.hp,!!window.king.lastCrit]);
+    console.log(width,'rematch',fangPower+1,hit);
+    assert.equal(hit[0],Math.round(Math.round((fangPower+1)*0.92)*(hit[1]?1.5:1)));
+    await page.waitForFunction(()=>window.king.dead,null,{timeout:14000});
+    if(touch)await send('touchEnd');else await page.keyboard.up('j');
+    const repeat=await page.evaluate(()=>window.__pixelIsekai.game.equipment.finds);
+    console.log(width,'repeat',repeat.instances);
+    assert.equal(repeat.selectedSerial,before[3]);
+    assert.equal(repeat.rolls.length,2);
+    assert.equal(repeat.rolls.filter(r=>r==='fang').length,1);
     await page.close();
   }
   assert.deepEqual(errors,[]);

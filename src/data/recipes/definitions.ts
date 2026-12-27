@@ -67,7 +67,7 @@ const definitions = Object.freeze(([
     tip: '保留小芦的名字 · 夜里的渡口无灯',
   },
   { label: '锻造 · 旅者长枪', action: { kind: 'forge', id: 'traveler_spear' }, tip: '控距 · 两段窄刺、第三段横扫' },
-  { label: '强化 · 旅者长枪', action: { kind: 'upgrade', id: 'traveler_spear' }, tip: '每级攻击 +1 · 上限 +2 级' },
+  { label: '强化 · 旅者长枪', action: { kind: 'upgrade', id: 'traveler_spear' }, tip: '所有长枪共享 · 每级攻击 +1 · 上限 +2' },
 ] satisfies RecipeDefinition[]).map(freezeRecipe));
 
 function itemRefs(cost: Materials) {
