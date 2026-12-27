@@ -1,8 +1,14 @@
 import { createRelics } from './relics';
-import { type MonsterKind,secrets,moonlit,sketches, type Interactable } from '../../data';
+import { type MonsterKind,secrets,moonlit,sketches, ST, type Interactable } from '../../data';
 
 type Point = Readonly<{x:number;y:number}>;
 type Frame = Point & {hp:number; at:number};
+
+// The first bridge is the novice's only free stroke. Preserve it until the
+// first outdoor kill, while the character is still in the initial quest loop.
+export function protectsStarterBridge(stage: number, firstKill: boolean): boolean {
+  return stage >= ST.WAKE && stage <= ST.CLEAR && firstKill === false;
+}
 export function createPages() {
   const marks = new Set<string>();
   const has = (id:string)=>marks.has(id);
@@ -41,7 +47,7 @@ export function createPages() {
     cooldown=clock+15;
     return frame;
   }
-  function nearest(p:Point,anchors:number,day=1,h=12):Interactable|null {
+  function nearest(p:Point,anchors:number,day=1,h=12,protectBridge=false):Interactable|null {
     let best: Interactable | null = null;
     let bestD = Infinity;
     for (const s of secrets) {
@@ -56,17 +62,18 @@ export function createPages() {
     }
     for (const [i,s] of sketches.entries()) {
       if (i && !has('learn_' + sketches[i-1].id)) continue;
-      const reach = i === 0 && !has('learn_bridge') ? 50 : 29;
+      const freeTrial = i === 0 && (!has('learn_bridge') || protectBridge);
+      const reach = freeTrial && !drawn(s.id) ? 50 : 29;
       const d = Math.hypot(s.x - p.x, s.y - p.y);
       if (d > reach || d >= bestD) continue;
       const label = has(s.id) ? '翻看画册' : drawn(s.id) ?
-        (anchors ? '定稿 · 2 墨' : '草稿 · 占领墨锚后定稿') : s.label + (i || has('learn_bridge') ? ' · 1 墨' : ' · 试笔');
+        (anchors ? '定稿 · 2 墨' : '草稿 · 占领墨锚后定稿') : s.label + (freeTrial ? ' · 试笔' : ' · 1 墨');
       best = { ...s, kind:'object', r:reach, id:'page_' + s.id, label };
       bestD = d;
     }
     return best;
   }
-  function paint(id:string,anchors:number,pay:(ink:number)=>boolean){
+  function paint(id:string,anchors:number,pay:(ink:number)=>boolean,protectBridge=false){
     if(id==='return')return '谢谢你带我回来。第一夜起，每三夜月圆，月影湖南岸正中有路。';
     if(id==='vine'){
       if(has(id))return '已开';
@@ -86,16 +93,20 @@ export function createPages() {
     if(i<0 || (i && !has('learn_'+sketches[i-1].id)))return '这一笔还没学会';
     if(has(id))return '画册 · '+sketches.filter(s=>has(s.id)).map(s=>s.label).join('、');
     if(drawn(id)){
-      if(!anchors)return '午夜草稿会褪色。占领墨锚后再来，用两滴墨定稿。';
+      if(!anchors)return id==='bridge' && protectBridge
+        ? '首战前，练习的断桥不会褪色。以后的草稿会在午夜消失，占领墨锚再用两墨定稿。'
+        : '午夜草稿会褪色。占领墨锚后再来，用两滴墨定稿。';
       if(!pay(2))return '定稿还需两滴墨';
       marks.delete('wet_'+id);
       marks.add(id);
       return '墨锚已锁住这一页，往后每一夜都会留下。';
     }
-    if((i || has('learn_bridge')) && !pay(1))return '缺墨了，镇外击败魔物再来。';
+    if((i || has('learn_bridge')) && !(id==='bridge' && protectBridge) && !pay(1))return '缺墨了，镇外击败魔物再来。';
     marks.add('wet_'+id);
     marks.add('learn_'+id);
-    return ['桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
+    return [protectBridge
+      ? '桥通了！首战前它不会褪色。击败镇外魔物获得墨后，可以擦去西边三格的巨石。'
+      : '桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
   }
   const creatures:Record<MonsterKind,string>={
     slime:'史莱姆 · 跃起后侧闪',goblin:'哥布林 · 绕过正面挥砍',
@@ -132,10 +143,10 @@ export function createPages() {
     if(items.length)lines.push(items.join('　')+(relics.setBonus()?'　残墨套装 · 剑伤 +2':''));
     return lines;
   }
-  function midnight(){
+  function midnight(protectBridge=false){
     for(const id of marks) if(id.startsWith('today_'))marks.delete(id);
     let faded=false;
-    for(const id of marks) if(id.startsWith('wet_')) { marks.delete(id); faded=true; }
+    for(const id of marks) if(id.startsWith('wet_') && !(id==='wet_bridge' && protectBridge)) { marks.delete(id); faded=true; }
     clear();
     return faded;
   }

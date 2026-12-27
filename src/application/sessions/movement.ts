@@ -2,9 +2,10 @@ import { sessionPort } from './ports';
 import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { BOOTS_SPEED_BONUS } from './rules';
+import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -108,7 +109,10 @@ export function createMovement(
     session.input.takeClick();
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
     if (session.worldClock.advance(dt)) {
-      if(session.pages.midnight())session.addToast('午夜 · 未定稿的笔迹褪去了');
+      const protect = protectsStarterBridge(session.quest.stage, session.flags.firstKill);
+      if(session.pages.midnight(protect))session.addToast('午夜 · 未定稿的笔迹褪去了');
+      if(protect && session.pages.has('wet_bridge'))
+        session.addToast('初次试笔的桥仍在 · 先完成首战', COLOR.textDim);
       session.onNewDay();
     }
     if(onLake(session.player.x,session.player.y)&&session.player.y<1088&&!moonlit(session.day,session.hours)){

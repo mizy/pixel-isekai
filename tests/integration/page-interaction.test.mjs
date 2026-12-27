@@ -9,7 +9,7 @@ const { createNpcActivity } = (await runnerImport(resolve('src/application/sessi
 const merchant = (x,y) => ({id:'npc_barlo',kind:'npc',x,y,r:28,label:'行商·巴洛'});
 function scene(player, interactables, marks = [], day=8, hours=4.65) {
   const pages=createPages();pages.restore(marks);
-  const session={player,interactables,pages,day,hours,capturedStrongholds:()=>['camp']};
+  const session={player,interactables,pages,day,hours,quest:{stage:10},flags:{firstKill:true},capturedStrongholds:()=>['camp']};
   return {...createNpcActivity(session), pages, session};
 }
 

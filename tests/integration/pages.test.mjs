@@ -148,3 +148,51 @@ test('committed scene reset invalidates old spatial history and pending relic ta
   assert.deepEqual(a.timers(),timers);
   assert.ok(a.has('learn_lamp') && a.has('ring') && a.has('bridge'));
 });
+
+test('novice practice bridge survives midnight until first outdoor kill, without granting ink or preserving other drafts', async () => {
+  const { protectsStarterBridge }=(await runnerImport(resolve('src/application/sessions/pages.ts'),{configFile:false})).module;
+  const { ST }=await load('data');
+  const a=createPages();
+  const pay=()=>assert.fail('a protected trial or midnight must not debit ink');
+  const keep=protectsStarterBridge(ST.GEAR,false);
+  assert.equal(keep,true);
+  assert.match(a.paint('bridge',0,pay,keep),/首战前.*不会褪色/);
+  assert.equal(a.drawn('bridge'),true);
+  assert.match(a.paint('bridge',0,pay,keep),/首战前/);
+  assert.equal(a.midnight(keep),false);
+  assert.equal(a.midnight(keep),false);
+  assert.equal(a.blocked(2568,2568,5),false);
+  assert.deepEqual(a.save(),['wet_bridge','learn_bridge']);
+  // Other drafts and daily greetings still expire, and the saved version only uses existing marks.
+  a.restore(['wet_bridge','learn_bridge','wet_stone','learn_stone','today_mira']);
+  assert.equal(a.midnight(keep),true);
+  assert.deepEqual(a.save(),['wet_bridge','learn_bridge','learn_stone']);
+  const resumed=createPages();resumed.restore(normalizeSave({...defaultSave(),pages:a.save()}).pages);
+  assert.equal(resumed.drawn('bridge'),true);
+  const afterKill=protectsStarterBridge(ST.CLEAR,true);
+  assert.equal(afterKill,false);
+  assert.equal(protectsStarterBridge(ST.EPILOGUE,false),false);
+  assert.equal(resumed.midnight(afterKill),true);
+  assert.equal(resumed.drawn('bridge'),false);
+  assert.match(resumed.paint('bridge',0,()=>false,afterKill),/缺墨/);
+  let spent=0;
+  resumed.paint('bridge',0,n=>{spent+=n;return true},afterKill);
+  resumed.paint('bridge',1,n=>{spent+=n;return true},afterKill);
+  assert.equal(spent,3);
+  resumed.midnight(false);
+  assert.ok(resumed.has('bridge'));
+});
+
+test('pre-fix novice lost-bridge save can retry free; other strokes and normal post-kill retries cost ink', async () => {
+  const a=createPages();
+  a.restore(['learn_bridge']);
+  const point={x:2568,y:2616};
+  assert.equal(a.nearest(point,0,2,12,true).label,'补绘断桥 · 试笔');
+  assert.match(a.paint('bridge',0,()=>assert.fail('no resource gift or debit'),true),/首战前/);
+  assert.equal(a.midnight(true),false);
+  assert.match(a.paint('stone',0,()=>false,true),/缺墨/);
+  a.midnight(false);
+  assert.equal(a.nearest(point,0,2,12,false),null);
+  assert.equal(a.nearest({x:2568,y:2580},0,2,12,false).label,'补绘断桥 · 1 墨');
+  assert.ok(a.has('learn_bridge')&&!a.drawn('bridge'));
+});

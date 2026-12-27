@@ -1,9 +1,10 @@
 import { sessionPort } from './ports';
 import { townWeather, townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
+import { protectsStarterBridge } from './pages';
 
 export const npcActivityPort = sessionPort(
-  ['day','pages','capturedStrongholds','hours', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
@@ -24,7 +25,8 @@ export function createNpcActivity(
     }
     // A close page object should not lose to any ordinary object merely because its source is different.
     // Preserve the old ordinary pick on exact ties and each owner's eligibility/radius.
-    const page = session.pages.nearest(p, session.capturedStrongholds().length, session.day, session.hours);
+    const page = session.pages.nearest(p, session.capturedStrongholds().length, session.day, session.hours,
+      protectsStarterBridge(session.quest.stage, session.flags.firstKill));
     return page && Math.hypot(page.x - p.x, page.y - p.y) < bestD ? page : best;
   }
 

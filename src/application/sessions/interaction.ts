@@ -5,6 +5,7 @@ import { ST } from '../../story';
 import { CLOAK_HP_BONUS } from '../../characters';
 import { OUTFIT_PRICE, RECAPTURE_STAGE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
+import { protectsStarterBridge } from './pages';
 
 export const interactionPort = sessionPort(
   ['hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
@@ -22,14 +23,16 @@ export function createInteraction(
   function interact(target: PlayState['interactables'][number]): void {
     if(target.id.startsWith('page_')){
       const anchors=session.capturedStrongholds().length;
-      if(session.pages.nearest(session.player,anchors,session.day,session.hours)?.id!==target.id)return;
+      const protect=protectsStarterBridge(session.quest.stage, session.flags.firstKill);
+      if(session.pages.nearest(session.player,anchors,session.day,session.hours,protect)?.id!==target.id)return;
       if(target.id==='page_home'){
         session.vitals.refill();
         session.say('窗台上的小满',21,session.pages.home());
         session.saveNow();
         return;
       }
-      const line=session.pages.paint(target.id.slice(5),anchors,ink=>session.inventory.spend({ink}));
+      const line=session.pages.paint(target.id.slice(5),anchors,ink=>session.inventory.spend({ink}),
+        protect);
       session.burst(target.x,target.y,'#72ffe0',14);
       session.say('童年画册 · 墨 '+session.items.ink,8,[line]);
       session.saveNow();

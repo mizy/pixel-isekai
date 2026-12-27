@@ -21,6 +21,7 @@ import { tideExpiryImpact } from '../../world';
 import type { AnchorView } from '../../ui';
 import * as UI from '../../ui';
 import { RECAPTURE_STAGE } from './rules';
+import { protectsStarterBridge } from './pages';
 
 export const anchorActionsPort = sessionPort(
   ['pages','quest', 'tide', 'occupation', 'camera', 'world', 'motion', 'player', 'flags', 'worldClock',
@@ -262,7 +263,8 @@ export function createAnchorActions(
     if (i === 4 && captured) session.repairStronghold(id, true);
     else if (i === 5 && captured && id === 'pond' && session.waitingForPond() && !session.tide.active) {
       const next = session.nextTideAbsTime();
-      if(Math.floor(next/24)+1>session.worldClock.day())session.pages.midnight();
+      if(Math.floor(next/24)+1>session.worldClock.day())
+        session.pages.midnight(protectsStarterBridge(session.quest.stage, session.flags.firstKill));
       else session.pages.clear();
       session.worldClock.set(Math.floor(next / 24) + 1, next % 24);
       session.mode = 'play';
