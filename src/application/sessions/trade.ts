@@ -140,12 +140,21 @@ export function createForgeMenu(
   }
 
   function forgeView(): UI.ForgeView {
-    const { tip, action, quote: q } = planCraft(session.economy(), session.forgeSel);
+    const snapshot = session.economy();
+    const { tip, action, quote: q } = planCraft(snapshot, session.forgeSel);
     let preview: UI.ForgeFacts['preview'];
     if ('id' in action) {
-      const levels = { ...session.levels };
-      if (action.kind === 'upgrade' && levels[action.id] < MAX_REFINE) levels[action.id]++;
-      preview = { next: resolveWeaponStats(action.id, levels) };
+      const levels = { ...snapshot.levels };
+      if (action.kind === 'upgrade') {
+        const before = snapshot.ownedWeapons.includes(action.id) ? resolveWeaponStats(action.id, levels) : null;
+        const capped = levels[action.id] >= MAX_REFINE;
+        // Valid plans use the authoritative quote; a missing resource may still show the intended next rank.
+        if (!capped) levels[action.id]++;
+        preview = {
+          next: resolveWeaponStats(action.id, q.next?.levels ?? levels),
+          upgrade: { before, capped, equipped: session.weaponDef()?.id === action.id },
+        };
+      } else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
     } else if (action.kind === 'story') {
       preview = {
         goal: sideGoal(),

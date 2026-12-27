@@ -11,7 +11,7 @@ export const SHOP = Object.freeze({
   sources: Object.freeze({
     gel: '农田史莱姆',
     ear: '遗迹哥布林',
-    herb: '镇西南药草园',
+    herb: '镇西南药园 / 钓鱼',
     coin: '行商卖素材',
   } as const satisfies Labels),
   repair: Object.freeze({ gel: 1, ear: 1 } satisfies Partial<Record<TradeResource, number>>),

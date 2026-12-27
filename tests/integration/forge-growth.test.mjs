@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+import { load } from './load.mjs';
+const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile:false })).module;
+const { createSession } = await load('application');
+const { ST } = await load('story');
+const { drawForge } = await load('ui');
+
+function setup(t, both=true) {
+  const runtime=createSession(44,1024*1024);
+  const world={playerSpawn:{x:80,y:100},portal:{x:80,y:100},miniCanvas:{},
+    npcSpawns:[],monsterSpawns:[],objectInteractables:[],tileKindAt:()=> 'grass',circleBlocked:()=>false,navigation:{start(){},dispose(){}}};
+  const g=Game({}, {}, {}, {...runtime,region:{create:()=>world}});
+  t.after(()=>{g.dispose();runtime.dispose()});
+  g.slots={writeSlot(){return true}};g.mode='play';g.activeSlot=0;
+  g.quests.restore({...g.quest,stage:ST.ANCHORS});g.gear.grantWeapon();
+  if(both)g.gear.grantWeapon('iron_sword',false);
+  g.gear.grantWeapon('gale_dualblade');
+  g.inventory.grant({coin:100,herb:2,gel:12,ear:11});g.openForge();
+  return g;
+}
+test('强化非当前装备：同一目标前后数值，不把换武器显示成升级，显示成功后自动换装',t=>{
+  const g=setup(t);
+  g.focus.select('forge',3);
+  const view=g.forgeView();
+  assert.equal(view.details[0],'当前目标：铁剑  攻+5  速×0.86  暴12%');
+  assert.equal(view.details[1],'强化后：铁剑 +1  攻+7  速×0.86  暴12%');
+  assert.match(view.footer,/现装备：疾风双刃 · 成功后切换至目标武器/);
+  assert.equal(g.weaponDef().id,'gale_dualblade'); assert.equal(g.levels.iron_sword,0);
+  assert.equal(g.transact({kind:'upgrade',id:'iron_sword'}),'铁剑 +1 · 已装备');
+  assert.equal(g.weaponDef().id,'iron_sword');assert.equal(g.weaponDef().atkBonus,7);
+  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[92,10,10]);
+});
+test('双刃先升一级，缺草保留理论预览但不消费，取得材料后再升且封顶不虚报',t=>{
+  const g=setup(t);
+  g.focus.select('forge',4);
+  const start=g.forgeView();
+  assert.equal(start.details[0],'当前目标：疾风双刃  攻+3  速×1.28  暴22%');
+  assert.match(start.details[1],/强化后：疾风双刃 \+1 .*暴30%/);
+  assert.match(start.rows.find(r=>r.name==='月光草').source,/药园.*钓鱼/);
+  g.transact({kind:'upgrade',id:'gale_dualblade'});
+  assert.equal(g.levels.gale_dualblade,1);
+  assert.equal(Math.round(g.weaponDef().crit*100),30);
+  const missing=g.forgeView();
+  assert.match(missing.details[1],/疾风双刃 \+2 .*暴38%/);
+  assert.equal(missing.error,'缺 月光草1');
+  const before={...g.items};
+  assert.equal(g.transact({kind:'upgrade',id:'gale_dualblade'}),'缺 月光草1');
+  assert.deepEqual(g.items,before);
+  g.inventory.grant({herb:1});
+  assert.equal(g.forgeView().error,'');
+  g.transact({kind:'upgrade',id:'gale_dualblade'});
+  assert.equal(g.levels.gale_dualblade,2);
+  assert.equal(Math.round(g.weaponDef().crit*100),38);
+  assert.deepEqual([g.items.coin,g.items.herb,g.items.gel],[76,0,8]);
+  const max=g.forgeView();assert.equal(max.details[1],'已满级 · 无下一等级');assert.equal(max.error,'已强化至满级');assert.deepEqual(max.rows,[]);assert.equal(max.footer,'已满级 · 不会消耗材料');
+  const final={...g.items};g.transact({kind:'upgrade',id:'gale_dualblade'});assert.deepEqual(g.items,final);
+});
+test('未持有的强化目标不展示虚假的升级收益；实际绘制保持缺料和切换目标提醒',t=>{
+  const g=setup(t,false);g.focus.select('forge',3);
+  const view=g.forgeView();assert.equal(view.details[0],'当前目标：未持有');assert.equal(view.details[1],'先取得该武器');assert.equal(view.error,'先取得这把武器');
+  const drawn=[];
+  const ctx={globalAlpha:1,fillRect(){},strokeRect(){},drawImage(){},strokeText(){},measureText:text=>({width:[...text].length*5}),fillText(text){drawn.push(text)}};
+  drawForge(ctx,{panel:{}},view);
+  assert.ok(drawn.includes('暂不可制作'));assert.ok(drawn.includes('先取得该武器'));
+  assert.ok(drawn.some(x=>x.includes('当前目标：未持有')));
+  assert.equal(g.weaponDef().id,'gale_dualblade');
+});

@@ -23,7 +23,7 @@ export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'>
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ next: WeaponStats } | { goal: string; reward: string } | { potions: number }>;
+  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -31,17 +31,23 @@ function compare(w: WeaponStats | null): string {
 }
 
 export function forgePreview({ cost, items, weapon, preview, ...view }: ForgeFacts): ForgeView {
-  const rows = (Object.keys(cost) as Material[]).map((key) => ({
+  const upgrade = 'next' in preview ? preview.upgrade : undefined;
+  const rows = upgrade?.capped ? [] : (Object.keys(cost) as Material[]).map((key) => ({
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   const details = 'goal' in preview
     ? [preview.reward, '守住池岸夜潮后领取 · 名钉唯一，不可改铸']
-    : [compare(weapon), 'next' in preview
-      ? '→ ' + compare(preview.next)
-      : `药水库存 ${preview.potions} → ${preview.potions + 1}`];
+    : 'next' in preview && upgrade
+      ? [upgrade.before ? '当前目标：' + compare(upgrade.before) : '当前目标：未持有',
+        !upgrade.before ? '先取得该武器' : upgrade.capped ? '已满级 · 无下一等级' : '强化后：' + compare(preview.next)]
+      : [compare(weapon), 'next' in preview ? '→ ' + compare(preview.next) : `药水库存 ${preview.potions} → ${preview.potions + 1}`];
   const footer = 'goal' in preview
     ? `${preview.goal || '接到清剿后，找格伦'} · 预览不消耗材料`
-    : '锻造和强化后自动装备 · 离开预览不消耗材料';
+    : upgrade?.capped ? '已满级 · 不会消耗材料'
+    : upgrade && !upgrade.before ? '先取得目标武器 · 预览不消耗材料'
+    : upgrade && !upgrade.equipped && weapon
+      ? `现装备：${weapon.name} · 成功后切换至目标武器 · 预览不消耗材料`
+      : '锻造和强化后自动装备 · 离开预览不消耗材料';
   return { ...view, rows, details, footer };
 }
 
@@ -72,6 +78,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   drawText(ctx, '材料', 200, 110, 10, COLOR.textDim);
   drawText(ctx, '持有 / 所需', 295, 110, 10, COLOR.textDim, 'center');
   drawText(ctx, '来源', 356, 110, 10, COLOR.textDim);
+  if (!v.rows.length) drawText(ctx, '无进一步强化材料', 200, 128, 11, COLOR.textDim);
   v.rows.forEach((r, i) => {
     const y = 128 + i * 18;
     drawText(ctx, r.name, 200, y, 11, COLOR.text);
