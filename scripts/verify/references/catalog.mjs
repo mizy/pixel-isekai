@@ -16,6 +16,7 @@ export function references(d) {
   add('loadout', 'weapon_' + d.DEFAULT_WEAPON_ID, 'outfit_' + d.DEFAULT_OUTFIT_ID);
   add('brew', 'item_potion', ...materials(costs.brew));
   for (const [id, cost] of Object.entries(costs.forge)) add('forge_' + id, 'weapon_' + id, ...materials(cost));
+  for (const [id, cost] of Object.entries(costs.temper)) add('temper_' + id, 'weapon_traveler_spear', ...materials(cost));
   for (const [id, material] of Object.entries(costs.upgrade.material)) {
     add('upgrade_' + id, 'forge_' + id, 'item_' + material,
       ...materials({ gel: costs.upgrade.gel, coin: costs.upgrade.coinPerLevel }));

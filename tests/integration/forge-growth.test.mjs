@@ -133,3 +133,49 @@ test('分解两把备用长枪可支付一次强化的凝胶，满库存保留�
   assert.equal(g.gear.read(),before);
   assert.equal(g.gear.pendingRemoval(),undefined);
 });
+
+test('定向打造检查资格、满栏和存档，失败保留材料与原装备',t=>{
+  const g=setup(t);
+  const action={kind:'temper',branch:'edge'};
+  const funds=g.items;
+  assert.equal(g.transact(action),'先取得旅者长枪');
+  assert.equal(g.items,funds);
+  g.gear.grantWeapon('traveler_spear',false);
+  g.focus.select('forge',10);
+  const before=g.gear.read();
+  assert.deepEqual(g.forgeView().rows.map(r=>r.need),[2,2,12]);
+  assert.equal(g.items,funds);
+  assert.equal(g.gear.read(),before);
+  g.slots={writeSlot:()=>false};
+  assert.equal(g.transact(action),'保存失败，已退还材料');
+  assert.deepEqual(g.items,funds);
+  assert.deepEqual(g.gear.read(),before);
+  g.slots={writeSlot:()=>true};
+  assert.match(g.transact(action),/锋锐/);
+  assert.equal(g.weaponDef().id,'gale_dualblade');
+  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[88,9,10]);
+  for(let i=0;i<5;i++)g.gear.collectSpear(()=>0,'wind');
+  const full=g.gear.read(),items=g.items;
+  assert.match(g.forgeView().error,/已满/);
+  assert.match(g.transact(action),/已满/);
+  assert.equal(g.gear.read(),full);
+  assert.equal(g.items,items);
+});
+
+test('定向预览与拒绝不抽品阶，打造不改变下一次战斗或掉落',t=>{
+  const g=setup(t);
+  const control=setup(t);
+  const action={kind:'temper',branch:'wind'};
+  g.focus.select('forge',9);
+  g.forgeView();
+  assert.equal(g.transact(action),'先取得旅者长枪');
+  g.gear.grantWeapon('traveler_spear',false);
+  g.forgeView();
+  g.forgeView();
+  const rank=Math.floor(control.rng.forge()*3)+1;
+  g.transact(action);
+  assert.equal(g.equipment.finds.rolls[0],'wind'+rank);
+  assert.equal(g.rng.forge(),control.rng.forge());
+  assert.equal(g.rng.loot(),control.rng.loot());
+  assert.equal(g.rng.combat(),control.rng.combat());
+});

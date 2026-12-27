@@ -21,6 +21,7 @@ export const RESOURCE = SHOP.names;
 export const SOURCE = SHOP.sources;
 export type Cost = Partial<Record<Resource, number>>;
 export type Action =
+  | { kind: 'temper'; branch: 'wind' | 'edge' }
   | { kind: 'sell'; item: Material }
   | { kind: 'potion' | 'brew' }
   | { kind: 'buy' | 'forge' | 'upgrade'; id: ForgeWeapon }
@@ -32,6 +33,7 @@ export interface Economy {
   ownedWeapons: readonly WeaponId[];
   levels: Readonly<WeaponLevels>;
   reserve: number;
+  spearFull?: boolean;
   stage: number;
   side: QuestState;
   pondUnderAttack: boolean;
@@ -52,6 +54,17 @@ export function quoteAction(s: Economy, a: Action) {
   let error = '';
   let result = '';
   switch (a.kind) {
+    case 'temper':
+      if (a.branch !== 'wind' && a.branch !== 'edge') {
+        error = '未知长枪词条';
+        break;
+      }
+      cost = { ...RECIPE_COSTS.temper[a.branch] };
+      if (!ownedWeapons.includes('traveler_spear') || !ownedWeapons.includes('apprentice_sword'))
+        error = '先取得旅者长枪';
+      else if (s.spearFull) error = '普通长枪栏已满，请先分解';
+      result = '打造长枪';
+      break;
     case 'sell':
       if (!Object.hasOwn(SELL_PRICES, a.item)) {
         error = '只能出售素材';

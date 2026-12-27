@@ -47,7 +47,9 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const ctx = canvas.getContext('2d')!;
   document.body.dataset.gameMode = 'title';
 
-  const newRuntime = () => createSession<PressIntent>(99173, 192 * 1024);
+  // A fresh forge sequence per run, independent of the replayable world seed.
+  const newRuntime = () => createSession<PressIntent>(99173, 192 * 1024, undefined,
+    crypto.getRandomValues(new Uint32Array(1))[0]);
   let runtime = newRuntime();
   const input = Input(intent => runtime.enqueue(intent), () => game?.mode === 'play');
   input.attach(canvas, W, H);

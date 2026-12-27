@@ -12,8 +12,9 @@ function resettable(seed: number) {
   return { sample: () => draw(), reset: () => { draw = stream(seed); } };
 }
 
-export function createRandomStreams(seed: number) {
+export function createRandomStreams(seed: number, forgeSeed = seed) {
   const combat = resettable(seed ^ 0x39d3);
+  const forge = resettable(forgeSeed ^ 0x2bcd);
   const loot = resettable(seed ^ 0x954a);
   const behavior = resettable(seed ^ 0xb073);
   const dropPhase = resettable(seed ^ 0xa15c);
@@ -22,12 +23,14 @@ export function createRandomStreams(seed: number) {
     // Independent repeatable drop audit, never consumes a live stream.
     dropProbe: () => stream(4242),
     combat: combat.sample,
+    forge: forge.sample,
     loot: loot.sample,
     dropPhase: dropPhase.sample,
     behavior: behavior.sample,
     effects: effects.sample,
     reset() {
       combat.reset();
+      forge.reset();
       loot.reset();
       dropPhase.reset();
       behavior.reset();

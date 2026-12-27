@@ -6,6 +6,7 @@ import { SHOP, type TradeResource } from '../shops/trade';
 type Materials = Readonly<Partial<Record<TradeResource, number>>>;
 type RecipeAction =
   | { readonly kind: 'brew' }
+  | { readonly kind: 'temper'; readonly branch: 'wind' | 'edge' }
   | { readonly kind: 'forge' | 'upgrade'; readonly id: ForgeWeapon }
   | { readonly kind: 'story'; readonly branch: 'light' | 'stone' };
 export type RecipeDefinition = Readonly<{ label: string; action: RecipeAction; tip: string }>;
@@ -25,6 +26,10 @@ export const RECIPE_COSTS = Object.freeze({
     gale_dualblade: Object.freeze({ herb: 2, gel: 2, coin: 4 }),
     traveler_spear: Object.freeze({ herb: 1, gel: 1, coin: 4 }),
   } satisfies Record<ForgeWeapon, Materials>),
+  temper: Object.freeze({
+    wind: Object.freeze({ herb: 2, gel: 2, coin: 12 }),
+    edge: Object.freeze({ ear: 2, gel: 2, coin: 12 }),
+  }),
   upgrade: Object.freeze({
     material: Object.freeze({
       iron_sword: 'ear',
@@ -70,6 +75,8 @@ const definitions = Object.freeze(([
   },
   { label: '锻造 · 旅者长枪', action: { kind: 'forge', id: 'traveler_spear' }, tip: '词条掉落 · 史莱姆王出疾风，石像守护者出锋锐' },
   { label: '强化 · 旅者长枪', action: { kind: 'upgrade', id: 'traveler_spear' }, tip: '所有长枪共享 · 每级攻击 +1 · 上限 +2' },
+  { label: '疾风长枪', action: { kind: 'temper', branch: 'wind' }, tip: '疾风 · 攻速提高 6%、12% 或 18%' },
+  { label: '锋锐长枪', action: { kind: 'temper', branch: 'edge' }, tip: '锋锐 · 攻击增加 1、2 或 3 点' },
 ] satisfies RecipeDefinition[]).map(freezeRecipe));
 
 function itemRefs(cost: Materials) {
@@ -89,6 +96,9 @@ export function createTradeCatalog(recipes: readonly RecipeDefinition[]) {
       switch (action.kind) {
         case 'brew':
           return { id: 'brew', references: itemRefs(costs.brew).concat('item:potion') };
+        case 'temper':
+          if (!Object.hasOwn(costs.temper, action.branch)) throw new RangeError('Unknown temper branch');
+          return { id: 'temper:' + action.branch, references: ['weapon:traveler_spear', ...itemRefs(costs.temper[action.branch])] };
         case 'story':
           if (!Object.hasOwn(costs.story, action.branch)) throw new RangeError('Unknown story branch');
           return { id: 'story:' + action.branch, references: itemRefs(costs.story[action.branch]) };

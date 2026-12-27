@@ -14,4 +14,6 @@
 
 ## 制作菜单
 
-`RECIPES` 从 data 的 `recipeDefinitions()` 一次读取，按原顺序提供七个槽位，保留 economy 的 Action 调用类型。行和嵌套动作均冻结。`planCraft(economy, 0)` 对当前快照请求炼药报价，整数索引越界或非整数抛出 RangeError。材料和产出校验由 economy 报价统一执行。
+`RECIPES` 从 data 的 `recipeDefinitions()` 一次读取，保留常规九个槽位，追加两项定向配方，保留 economy 的 Action 调用类型。行和嵌套动作均冻结。`planCraft(economy, 0)` 对当前快照请求炼药报价，整数索引越界或非整数抛出 RangeError。材料和产出校验由 economy 报价统一执行。
+
+`planCraft(economy, 9)` 预览疾风，10 预览锋锐。界面按九项分页，使用全局索引提交，页内数字键只选当前页。选择不抽品阶。定向配方生成独立长枪，保留当前装备，须重新选配方才允许继续确认。

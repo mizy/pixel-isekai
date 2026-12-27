@@ -8,10 +8,10 @@ import { createRandomStreams } from '../random-streams/random';
 import { createSettlements } from '../settlements/settle';
 import { createClock } from '../clocks/clock';
 
-export function createSession<Intent>(seed: number, bytes: number, compute?: ProjectileCompute) {
+export function createSession<Intent>(seed: number, bytes: number, compute?: ProjectileCompute, forgeSeed = seed) {
   const clock = createClock();
   const settlement = createSettlements();
-  const streams = createRandomStreams(seed);
+  const streams = createRandomStreams(seed, forgeSeed);
   const arena = createCpuArena(bytes);
   const scheduler = createScheduler();
   const region = prepareWorld();

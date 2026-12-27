@@ -27,6 +27,7 @@ export function createTrade(
     | 'strongholds'
     | 'audio'
     | 'inventory'
+    | 'rng'
     | 'gear'
     | 'saveNow'
     | 'player'
@@ -46,6 +47,7 @@ export function createTrade(
       ownedWeapons: [...session.ownedWeapons],
       levels: { ...session.levels },
       reserve,
+      spearFull: session.gear.spearFull(),
       stage: session.quest.stage,
       side: session.side,
       pondUnderAttack: session.tide.active && session.tide.strongholdId === 'pond',
@@ -54,12 +56,25 @@ export function createTrade(
   }
 
   function transact(action: Action, anchorId?: StrongholdId): string {
-    if ((action.kind === 'buy' || action.kind === 'forge' || action.kind === 'upgrade') && weaponChangeBlocked(session))
+    if ((action.kind === 'temper' || action.kind === 'buy' || action.kind === 'forge' || action.kind === 'upgrade') && weaponChangeBlocked(session))
       return '连段或技能结束后再换装';
     const { next, error, result } = quoteAction(economy(anchorId), action);
     if (!next) {
       session.audio.play('menu');
       return error;
+    }
+    if (action.kind === 'temper') {
+      const payment = session.inventory.prepare(next.items);
+      const before = session.gear.read();
+      if (!commit([payment])) return '交易状态已变化，请重试';
+      const made = session.gear.collectSpear(session.rng.forge, action.branch);
+      if (!made || !session.saveNow()) {
+        payment.rollback();
+        if (made) session.gear.restore(before);
+        return made ? '保存失败，已退还材料' : '打造失败，已退还材料';
+      }
+      present(() => session.audio.play('trade'));
+      return '已入行囊 · ' + made.name;
     }
     const changes: Change[] = [
       session.inventory.prepare(next.items),
@@ -117,6 +132,7 @@ export function createShopMenu(
 export function createForgeMenu(
   session: Pick<
     PlayState,
+    | 'deferUntilStable'
     | 'input'
     | 'pressed'
     | 'focus'
@@ -163,6 +179,8 @@ export function createForgeMenu(
           upgrade: { before, capped, equipped: session.weaponDef()?.id === action.id },
         };
       } else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
+    } else if (action.kind === 'temper') {
+      preview = { temper: true, rank: snapshot.levels.traveler_spear };
     } else if (action.kind === 'story') {
       preview = {
         goal: sideGoal(),
@@ -180,6 +198,7 @@ export function createForgeMenu(
       preview,
       tip,
       error: q.error,
+      reselect: action.kind === 'temper' && !!session.forgeMsg,
       msg: session.forgeMsg,
       touch: session.input.touchMode,
     });
@@ -197,7 +216,13 @@ export function createForgeMenu(
       session.focus.select('forge', intent);
       session.forgeMsg = '';
     } else if (intent === 'confirm') {
-      session.forgeMsg = session.transact(RECIPES[session.forgeSel]!.action);
+      const action = RECIPES[session.forgeSel]!.action;
+      if (action.kind === 'temper' && session.forgeMsg) return;
+      const submit = () => {
+        if (session.mode === 'forge' && RECIPES[session.forgeSel]?.action === action)
+          session.forgeMsg = session.transact(action);
+      };
+      if (action.kind !== 'temper' || !session.deferUntilStable(submit)) submit();
     }
   }
 
