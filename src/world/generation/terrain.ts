@@ -8,6 +8,7 @@ import {
 } from '../chunks/terrain';
 import { createPaving } from '../terrain/paving';
 import type { districts } from './districts';
+import { createRuinsGroundPainter } from './ruins-ground-art';
 import { NS, T, World, hash2, tileToWorld } from './tiles';
 
 // Six wind silhouettes followed by seven wave stages for shallow and deep water.
@@ -400,7 +401,7 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
 }
 
 export function terrain(context: ReturnType<typeof districts>): World {
-  const surface = terrainSurface(context);
+  const surface = terrainSurface({ ...context, paintGroundArt:createRuinsGroundPainter(context) });
   const { lamps, buildings, stalls, props, query, navigation, moveWithCollision,
     visibleDecorations, clearDecorationFrames, scenery } = context;
   return {
