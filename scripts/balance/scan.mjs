@@ -1,3 +1,4 @@
+import { wardMatrix } from './ward.mjs';
 import assert from 'node:assert/strict';
 import {
   builds,
@@ -225,5 +226,6 @@ export function scan() {
     fireball,
     brush: ranks.map((r) => [barrier(r), combat.skillCooldownDuration('rewrite', r)]),
     pounce: data.WOLF_POUNCE.reach,
+    wardTrials: wardMatrix(),
   };
 }

@@ -12,7 +12,7 @@ const { createCpuArena } = await load('memory/index');
 const { defaultSave, normalizeSave } = await load('saves/index');
 const { createRelics } = await load('application/sessions/relics');
 const { createInjuryAndLoot } = await load('application/sessions/injuryAndLoot');
-const { SKILL_MAX_RANK, gainExperience, createProgression } = await load('progression/index');
+const { SKILL_MAX_RANK, gainExperience, createProgression, planSkillUpgrade } = await load('progression/index');
 const { createPlayerActions } = await load('application/sessions/playerActions');
 const { createBattleControls } = await load('application/sessions/battleControls');
 const { createAttackResolution } = await load('application/sessions/attackResolution');
@@ -303,4 +303,55 @@ export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60 } 
     roster.releaseAll();
     flight.dispose();
   }
+}
+
+export function wardRanks(level) {
+  const result = [0];
+  let points = level - 1;
+  while (points > 0) {
+    const next = planSkillUpgrade('ward', {level}, result.at(-1), points, rank);
+    if (next.kind !== 'upgrade') break;
+    result.push(next.rank);
+    points = next.points;
+  }
+  return result;
+}
+
+// A flat lane keeps reach and line of sight independent of ward.
+export function kingLane(level, ward) {
+  const arena = createCpuArena(8192);
+  const roster = chars.createMonsterRoster(arena, 1);
+  const wolf = roster.attach(enemy('wolfKing'));
+  const commands = roster.actions(wolf);
+  const motions = chars.createPlayerMotion(arena);
+  const health = chars.createPlayerVitals(arena);
+  const vitals = health.reset();
+  vitals.restore(level, false, 9999, 0);
+  const motion = motions.reset({x:32,y:0});
+  const player = {level, get hp() { return vitals.read('hp'); }};
+  for (const key of chars.PLAYER_MOTION_FIELDS) Object.defineProperty(player,key,{ get:()=>motion.read(key) });
+  const lane = {moveWithCollision(p,x,y) { p.x += x; p.y += y; }};
+  const injury = createInjuryAndLoot({
+    mode:'play', skills:{ward}, player, motion, vitals, activeCollision:()=>lane,
+    audio:{play:noop}, addFloater:noop, burst:noop,
+  });
+  return {
+    wolf, player,
+    step(dt) {
+      motion.advanceProtection(dt);
+      motion.advanceTimers(dt);
+      roster.advanceTimers(wolf,dt,'world');
+      const turn = chars.monsterTurn(wolf,player,dt,rng,()=>false);
+      assert.ok(commands.worldTurn(turn,lane));
+      if (turn.hit) injury.damagePlayer(wolf.dmg,wolf);
+      return turn.hit;
+    },
+    shift(dy) { motion.displace(lane,0,dy); },
+    dispose() {
+      injury.resetDamageFeedback(false);
+      roster.revokeActions();
+      health.dispose();
+      motions.dispose();
+    },
+  };
 }

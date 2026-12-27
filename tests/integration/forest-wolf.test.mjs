@@ -168,3 +168,17 @@ test('狼王二扑遇墙或越界取消，打断、重生均不残留连扑',()=
     assert.deepEqual([wolf.castT,wolf.attackT,wolf.secondPounce],[0,0,false]);
   }
 });
+
+test('狼王首扑结束时严格按剩余保护时间判断二扑，保护恰好 1.5 秒时不追扑',()=>{
+  for (const remaining of [1.49999,1.5,1.50001]) {
+    const {wolf,player,tick}=fight(true,true);
+    tick(0.01);
+    tick(P.windup);
+    assert.equal(tick(P.animation-P.landing+0.001),true);
+    player.invulnT=remaining;
+    tick(P.landing);
+    assert.equal(wolf.secondPounce,remaining<1.5);
+    assert.equal(wolf.castT,remaining<1.5?P.windup:0);
+    assert.equal(wolf.attackCd,remaining<1.5?0:P.kingCooldown);
+  }
+});
