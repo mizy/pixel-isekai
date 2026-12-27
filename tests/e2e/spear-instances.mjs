@@ -82,6 +82,7 @@ try {
       await tapPanel(page,box,x,y,mouse);
       await page.waitForTimeout(170);
     };
+    const gel=()=>page.evaluate(()=>window.__pixelIsekai.game.items.gel);
     const state=()=>page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
       return [g.gear.pendingRemoval()??0,g.equipment.finds.instances.length,g.equipment.finds.selectedSerial];
@@ -99,6 +100,7 @@ try {
     await tap(80,159);
     await tap(286,235);
     assert.deepEqual(await state(),[6,7,2]);
+    assert.equal(await gel(),0);
     // Simulate quota exhaustion in this isolated browser context.
     await page.evaluate(()=>{
       window.writeSlotNormally = Storage.prototype.setItem;
@@ -110,9 +112,11 @@ try {
       Storage.prototype.setItem = window.writeSlotNormally;
       return window.__pixelIsekai.game.panelMsg;
     }),'保存失败，已保留长枪');
+    assert.equal(await gel(),0);
     await tap(286,235);
     await tap(372,176);
     assert.deepEqual(await state(),[0,6,2]);
+    assert.equal(await gel(),1);
     assert.deepEqual(await page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
       g.gear.reset();
@@ -122,6 +126,30 @@ try {
       return [before.instances.length,before.selectedSerial,before.rolls.includes('fang'),
         g.gear.spearFull(),g.gear.optionSerial(0),g.equipment.finds.rolls[0]];
     }),[6,2,true,true,6,'wind3']);
+    assert.equal(await gel(),1);
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.fadeIn=0;g.debugPanel(2);g.skillSel=0;
+    });
+    await tap(34,159); // Newest drop #6 now precedes the protected fang.
+    await tap(286,235);
+    await tap(372,176);
+    assert.equal(await gel(),2);
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.inventory.grant({coin:16,ear:2});
+      g.openForge();
+    });
+    await tap(96,222);
+    await page.screenshot({path:out+'/'+width+'-recycle.png'});
+    await tap(320,224);
+    assert.deepEqual(await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      if(!g.debugLoadSlot(0))throw Error('upgrade reload');
+      return [g.items.gel,g.items.coin,g.items.ear,g.levels.traveler_spear,
+        g.equipment.finds.selectedSerial,g.equipment.finds.instances.length,g.equipment.finds.rolls.includes('fang')];
+    }),[0,0,0,2,2,6,true]);
+    console.log(width,'salvage x2, rank +2 restored');
     console.log(width,'full slot: cancel, tab, confirm, reload and refill');
     console.log(width,'old save, equal rolls 1→2→1→2, slot restored #2');
     await page.close();

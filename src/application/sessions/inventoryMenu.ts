@@ -4,6 +4,7 @@ import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
   COLOR,
+  SPEAR_SALVAGE,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
   type ActiveSkillId,
@@ -17,7 +18,7 @@ import { SKILL_KEYS, SkillKey, weaponChangeBlocked } from './rules';
 export const inventoryMenuPort = sessionPort(
   ['deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
-    'input', 'addToast', 'pressed', 'saveNow', 'items', 'assignSkillSlot', 'tryUpgradeSkill',
+    'input', 'addToast', 'pressed', 'saveNow', 'items', 'inventory', 'assignSkillSlot', 'tryUpgradeSkill',
     'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
     'skillNames', 'pendingSkill', 'jump', 'dash'],
   ['weaponChoice', 'panelMsg', 'panelMsgT', 'mode'],
@@ -60,24 +61,32 @@ export function createInventoryMenu(
             session.gear.requestRemoval(intent.serial);
             break;
           }
-          const discard = () => {
+          const salvage = () => {
             if (session.mode !== 'panel' || session.panelTab !== 2 ||
                 session.gear.optionSerial(session.weaponChoice) !== intent.serial) {
               session.gear.cancelRemoval();
               return;
             }
+            const gain = session.inventory.prepare({ ...session.items, gel: session.items.gel + SPEAR_SALVAGE.gel });
+            if (!gain.valid()) {
+              session.gear.cancelRemoval();
+              session.setPanelMsg('凝胶已满，已保留长枪');
+              return;
+            }
             const before = session.gear.read();
             if (!session.gear.confirmRemoval(intent.serial)) return;
+            gain.apply();
             if (!session.saveNow()) {
+              gain.rollback();
               session.gear.restore(before);
               session.setPanelMsg('保存失败，已保留长枪');
               return;
             }
             session.weaponChoice = 0;
             session.focus.select('skill', 5);
-            session.setPanelMsg('已腾出 1 个长枪位');
+            session.setPanelMsg('凝胶 +' + SPEAR_SALVAGE.gel + ' · 腾出 1 个长枪位');
           };
-          if (!session.deferUntilStable(discard)) discard();
+          if (!session.deferUntilStable(salvage)) salvage();
           break;
         }
         case 'close':

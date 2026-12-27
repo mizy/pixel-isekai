@@ -1,4 +1,4 @@
-import { SPEAR_CAPACITY } from '../../data';
+import { SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
 import { INV_UI as A, type InventoryView, type GearCard } from '../inventory/view';
 
@@ -14,9 +14,9 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
       (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
-    p.label('丢弃后无法找回', 263, 111, 13, '#ffad99');
-    p.label('不影响当前装备与强化等级', 263, 133, 11, dim);
-    p.button(A.discard, '确认丢弃 #' + g.serial);
+    p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 13, '#ffad99');
+    p.label('长枪无法找回，保留强化等级', 263, 133, 11, dim);
+    p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;
   }
@@ -58,7 +58,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     if (!bag) p.button(A.cancel, '卸下');
   } else if (v.sheathed) p.button(A.action, '先重新装备当前武器');
   else if (!bag && g.serial && g.serial <= SPEAR_CAPACITY) {
-    p.button(A.cancel, '丢弃');
+    p.button(A.cancel, '分解');
     p.button(A.confirm, '装备此武器');
   }
   else if (!g.owned && !purchase) p.button(A.action, '前往铁匠铺', false);

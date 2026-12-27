@@ -8,11 +8,11 @@ const { createSession } = await load('application');
 const { ST } = await load('story');
 const { drawForge } = await load('ui');
 
-function setup(t, both=true) {
+function setup(t, both=true, input={}) {
   const runtime=createSession(44,1024*1024);
   const world={playerSpawn:{x:80,y:100},portal:{x:80,y:100},miniCanvas:{},
     npcSpawns:[],monsterSpawns:[],objectInteractables:[],tileKindAt:()=> 'grass',circleBlocked:()=>false,navigation:{start(){},dispose(){}}};
-  const g=Game({}, {}, {}, {...runtime,region:{create:()=>world}});
+  const g=Game({}, {}, input, {...runtime,region:{create:()=>world}});
   t.after(()=>{g.dispose();runtime.dispose()});
   g.slots={writeSlot(){return true}};g.mode='play';g.activeSlot=0;
   g.quests.restore({...g.quest,stage:ST.ANCHORS});g.gear.grantWeapon();
@@ -96,4 +96,40 @@ test('狼牙强化保留编号，共享长枪等级，复战不重复发狼牙�
   assert.equal(g.weaponDef().atkBonus,power+2);
   assert.equal(g.transact(upgrade),'已强化至满级');
   assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[76,8,8]);
+});
+
+test('分解两把备用长枪可支付一次强化的凝胶，满库存保留原枪',t=>{
+  let click;
+  const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false});
+  g.inventory.spend({gel:12});
+  g.gear.collectSpear(()=>0,'wind');
+  g.gear.cycleWeapon(0);
+  g.gear.collectSpear(()=>0,'wind');
+  g.gear.collectSpear(()=>0,'edge');
+  g.debugPanel(2);
+  function tap(x,y){click={x,y};g.updatePanel(0);}
+  function salvage(){
+    tap(34,159);
+    tap(286,235);
+    assert.ok(g.gear.pendingRemoval());
+    tap(372,176);
+  }
+  const upgrade={kind:'upgrade',id:'traveler_spear'};
+  for(const count of [1,2]){
+    assert.match(g.transact(upgrade),/缺.*凝胶/);
+    salvage();
+    assert.equal(g.items.gel,count);
+    assert.equal(g.equipment.finds.selectedSerial,1);
+    assert.equal(g.equipment.finds.instances.length,3-count);
+  }
+  g.transact(upgrade);
+  assert.deepEqual([g.items.gel,g.items.coin,g.items.ear,g.levels.traveler_spear],[0,92,10,1]);
+  g.gear.collectSpear(()=>0,'elite');
+  g.inventory.grant({gel:9999});
+  const before=g.gear.read();
+  salvage();
+  assert.equal(g.panelMsg,'凝胶已满，已保留长枪');
+  assert.equal(g.items.gel,9999);
+  assert.equal(g.gear.read(),before);
+  assert.equal(g.gear.pendingRemoval(),undefined);
 });

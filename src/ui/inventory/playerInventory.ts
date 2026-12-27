@@ -135,7 +135,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       name: '史莱姆凝胶',
       icon: 8,
       count: facts.items.gel,
-      desc: `史莱姆 · 锻造、修锚或卖${SELL_PRICES.gel}金`,
+      desc: `史莱姆或分解长枪 · 锻造、修锚或卖${SELL_PRICES.gel}金`,
     },
     {
       name: '哥布林耳',

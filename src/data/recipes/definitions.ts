@@ -16,6 +16,8 @@ export const FERRY_REWARDS = Object.freeze({
   stone: Object.freeze({ ink: 8 }),
 });
 
+export const SPEAR_SALVAGE = Object.freeze({ gel: 1 } satisfies Materials);
+
 export const RECIPE_COSTS = Object.freeze({
   brew: Object.freeze({ gel: 1, herb: 1 } satisfies Materials),
   forge: Object.freeze({

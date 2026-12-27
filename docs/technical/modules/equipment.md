@@ -40,4 +40,4 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 
 `gear.preview(option)`、`gear.optionSerial(option)` 和 `gear.cycleWeapon(option)` 使用相同的候选顺序。最多十个候选。存档以冻结的 instances、selectedSerial 为准，rolls 和 selected 为兼容投影。旧档按原列表去重，恢复时确定编号并保留已选词条。编号只在当前存档的实例存续期间有效，空位可复用。
 
-装备页调用 `gear.requestRemoval(serial)` 预览，`gear.pendingRemoval()` 查询。只允许未装备的普通长枪，保护狼牙、当前武器和基础款。预览绑定当时的装备快照，不入档，切换面板或目标时调用 `gear.cancelRemoval()`。在模拟步结束的稳定写档阶段，应用检查选中位置并调用 `gear.confirmRemoval(serial)`，过期及重复确认无效。写入失败时应用通过 `gear.restore(before)` 恢复原装备。此流程使用直接命令和查询，无新增订阅。
+装备页调用 `gear.requestRemoval(serial)` 预览，`gear.pendingRemoval()` 查询。只允许未装备的普通长枪，保护狼牙、当前武器和基础款。预览绑定当时的装备快照，不入档，切换面板或目标时调用 `gear.cancelRemoval()`。在模拟步结束的稳定写档阶段，应用检查选中位置并调用 `gear.confirmRemoval(serial)`，过期及重复确认无效。分解前通过 `inventory.prepare` 校验凝胶容量，确认成功才应用回收，奖励数量与确认页共用 `SPEAR_SALVAGE.gel`。写入失败时应用调用该次库存变更的 `rollback()` 与 `gear.restore(before)`，同时恢复库存和装备。此流程使用直接命令和查询，无新增订阅。
