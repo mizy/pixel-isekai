@@ -1,5 +1,6 @@
 import { WOLF_POUNCE, FIELD_BOSSES, fieldStrike, type Monster } from '../../data';
 import { drawText, textWidth } from '../../ui';
+import { fieldWarningTexture } from './fieldWarningTexture';
 
 export function fieldWarning(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,camX:number,camY:number) {
   if (!m.fieldBoss || m.dead) return;
@@ -25,6 +26,7 @@ export function fieldWarning(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,ca
   ctx.lineWidth=1;
   ctx.strokeStyle='#ffdb93';
   ctx.stroke();
+  fieldWarningTexture(ctx,m.fieldBoss,x,y,inner,outer,progress);
   ctx.beginPath();
   ctx.arc(x,y,outer-2,-Math.PI/2,Math.PI*(2*progress-0.5));
   ctx.strokeStyle='#ff6136';
