@@ -37,13 +37,14 @@ type SurfaceContext = Pick<ReturnType<typeof districts>,
   'decor' | 'walls' | 'paving' | 'ground' | 'buildings' | 'stalls' | 'getG' |
   'tileset' | 'tileSrcPx' | 'turf' | 'entries' | 'fronts' | 'districts'> & {
   paintGroundArt?: (ctx: CanvasRenderingContext2D, tx: number, tz: number, tile: number) => void;
+  occludesGroundMotion?: (tx: number, tz: number, tile: number, x: number, y: number, w: number, h: number) => boolean;
 };
 
 export type TerrainSurface = Pick<World, 'visitMotion' | 'clearTerrain' | 'disposeTerrain' | 'drawMotion' | 'drawStatic' | 'visibleTerrainChunks' | 'miniCanvas' | 'cachedChunks'>;
 
 export function terrainSurface(context: SurfaceContext, size = NS, regionId = 'terrain'): TerrainSurface {
   const { decor, walls, paving, ground, buildings, stalls, getG,
-    tileset, tileSrcPx, turf, entries, fronts, districts, paintGroundArt } = context;
+    tileset, tileSrcPx, turf, entries, fronts, districts, paintGroundArt, occludesGroundMotion } = context;
   if (!Number.isSafeInteger(size) || size < 1 || size % CHUNK_TILES || ground.length !== size * size)
     throw new RangeError('Invalid terrain surface grid');
 
@@ -152,7 +153,10 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
           const u = x + 4 + Math.round(wave * 3);
           const v = y + 3 + Math.floor(h * 13);
           const shape = wave > 0.93 ? 6 : wave > 0.75 ? 5 : 2 + Math.round(wave * 2);
-          emit(u, v - 2, (t === T.WATER ? 6 : 13) + shape);
+          // Water ripple covers a 7×2 logical pixel glyph. Skip only a
+          // glyph intersecting an opaque regional ground structure.
+          if (!occludesGroundMotion?.(tx,tz,t,u-x,v-y+1,7,2))
+            emit(u, v - 2, (t === T.WATER ? 6 : 13) + shape);
         } else if ((meadow(t) || (t === T.SAND && water(getG(tx, tz - 1)))) && h < (low ? 0.06 : 0.24)) {
           const reed = t === T.SAND;
           const wind = Math.round(Math.sin(phase * 0.38 + tx * 0.58 + tz * 0.28));
