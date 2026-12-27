@@ -1,4 +1,4 @@
-import { monsterBase, type Monster, type MonsterKind, type MonsterRole } from '../../data';
+import { FIELD_BOSSES, monsterBase, type Monster, type MonsterKind, type MonsterRole } from '../../data';
 export const TIDE_WAVE_HP = monsterBase('eraser').hp;
 export function spawnMonster(
   rng: { effects: () => number; behavior: () => number },
@@ -54,6 +54,12 @@ export function spawnMonster(
     m.hp = m.maxHp = 112;
     m.dmg = 16;
     m.secondPounce = false;
+  }
+  if (m.fieldBoss) {
+    const spec = FIELD_BOSSES[m.fieldBoss];
+    if (!m.elite || role !== 'normal' || spec.kind !== kind) throw new Error('Invalid field boss spawn');
+    m.hp = m.maxHp = spec.hp;
+    m.dmg = spec.damage;
   }
   if (over.hp !== undefined) {
     m.hp = over.hp;

@@ -1,3 +1,4 @@
+declare const __FIELD_BOSS_SHEETS__: readonly string[];
 import { monsterLight, lighting } from '../atlases/monster-light';
 import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
 import { actorClips, loadActorClips } from '../atlases/clips';
@@ -137,7 +138,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement>;
+  sprites: Record<'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -268,6 +269,10 @@ async function loadBundle(
   report: AssetProgress,
 ): Promise<Assets> {
   const { loadImage, loadFirst, loadOptional } = images;
+  const fieldSheet = (id: string) =>
+    typeof __FIELD_BOSS_SHEETS__ !== 'undefined' && __FIELD_BOSS_SHEETS__.includes(id)
+      ? loadOptional(base + 'monsters/' + id + '.png')
+      : Promise.resolve(null);
   const base = `${import.meta.env.BASE_URL}assets/`;
   function track<T extends readonly Promise<unknown>[]>(tasks: T) {
     let done = 0;
@@ -291,6 +296,8 @@ async function loadBundle(
     goblin,
     forest_wolf,
     wolf_king,
+    slime_king,
+    stone_guardian,
     people,
     hero,
     skill,
@@ -319,6 +326,8 @@ async function loadBundle(
     loadFirst([`${base}monsters/goblin.png`, `${base}sprites/goblin.png`]),
     loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'monsters/wolf_king.png'),
+    fieldSheet('slime_king'),
+    fieldSheet('stone_guardian'),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
     loadOptional(base + 'web/dawn-skill.webp'),
@@ -337,7 +346,9 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
-  const sprites = { slime, goblin, forest_wolf, wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
+  const sprites = { slime, goblin, forest_wolf,
+    ...(slime_king && { slime_king }), ...(stone_guardian && { stone_guardian }),
+    wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];
   for (const { cell, skin } of residents) skins[cell] = skin;

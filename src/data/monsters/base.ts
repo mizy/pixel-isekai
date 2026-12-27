@@ -29,3 +29,16 @@ export const WOLF_POUNCE = Object.freeze({
 
 // Shared physical radius and timing for overworld elite telegraphs.
 export const ELITE_STRIKE = Object.freeze({ windup: 0.9, radius: 26, cooldown: 1.15, animation: 0.4 });
+
+// Durations are simulation seconds. Impact starts with column 9 of 6–9.
+export const FIELD_BOSSES = Object.freeze({
+  slime_king: Object.freeze({ kind:'slime', hp:84, damage:11, reach:30, windup:0.8, recovery:1.2 }),
+  stone_guardian: Object.freeze({ kind:'goblin', hp:148, damage:15, reach:48, windup:1, recovery:1.4 }),
+});
+const crush = Object.freeze({ inner:0, outer:36, label:'震地 · 出圈' });
+const ring = Object.freeze({ inner:18, outer:54, label:'震环 · 入心或远离' });
+const core = Object.freeze({ inner:0, outer:30, label:'重砸 · 后撤' });
+export function fieldStrike(id: keyof typeof FIELD_BOSSES, lockDistance: number) {
+  if (id === 'slime_king') return crush;
+  return lockDistance < ring.inner ? core : ring;
+}

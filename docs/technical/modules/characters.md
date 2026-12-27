@@ -110,3 +110,7 @@
 精英灰狼落地收势后使用已有 eliteWindup 预警，范围重击只结算一次，随后进入反击窗口。
 
 狼王共用 wolfTurn，secondPounce 由怪物行动命令更新。仅首扑收势后可再次锁定，阻挡、重击、改写或死亡会终止追扑。第二次收势后使用 WOLF_POUNCE.kingCooldown，预警与行动共用恢复结束阈值。
+
+### 野外首领
+
+spawnMonster 校验 fieldBoss 与基础种类。monsterTurn 锁定起手距离，命中时复核当前位置与路径，由名册统一应用，复活清空攻击阶段。

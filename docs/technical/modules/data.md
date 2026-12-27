@@ -76,3 +76,7 @@ sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,
 MonsterKind 新增 forest_wolf，monsterBase 提供灰狼属性，WOLF_POUNCE 是扑击动画、预警与落地判定共用的冻结时间和尺寸表。
 
 MonsterSpawn 与 Monster 的 wolfKing 标志表示银鬃狼王变体，沿用森林灰狼图集。secondPounce 只属于本场战斗。狼牙词条由 fang 标识，不新建武器类别。
+
+### 野外首领
+
+可选 fieldBoss 表明野外首领身份。FIELD_BOSSES 提供基础属性和时序，fieldStrike(id, lockDistance) 返回冻结的内外半径与提示，供行为与预警共用。

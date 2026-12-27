@@ -1,19 +1,10 @@
 import { ELITE_STRIKE, WOLF_POUNCE as P, type Monster } from '../../../data';
 import { facing } from '../../appearance/facing';
-import { offset, type Blocked, type Position } from '../../movement/step';
+import { offset, clearPath as clear, type Blocked } from '../../movement/step';
 import { remaining } from '../../status/timers';
 import type { PlayerSight } from '../perception/range';
 
 type Wolf = Readonly<Pick<Monster, 'x' | 'y' | 'castT' | 'attackT' | 'targetX' | 'targetY' | 'aggroR' | 'elite' | 'eliteWindup' | 'wolfKing' | 'secondPounce'>>;
-
-function clear(from: Position, to: Position, blocked: Blocked, radius: number) {
-  const { dx, dy, distance } = offset(from, to);
-  const steps = Math.max(1, Math.ceil(distance / 2));
-  for (let i = 1; i <= steps; i++) {
-    if (blocked(from.x + (dx * i) / steps, from.y + (dy * i) / steps, radius)) return false;
-  }
-  return true;
-}
 
 // targetX/Y belong to the pounce until recovery ends. A miss never retargets.
 export function wolfTurn(

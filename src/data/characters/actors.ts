@@ -75,6 +75,8 @@ export type MonsterKind = 'forest_wolf' | 'slime' | 'goblin' | 'eraser' | 'gobli
 export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
 export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 
+export type FieldBoss = 'slime_king' | 'stone_guardian';
+
 export interface MonsterSpawn {
   kind: MonsterKind;
   tx: number;
@@ -82,6 +84,7 @@ export interface MonsterSpawn {
   /** 精英 / 头目（血量与伤害更高，掉落更多墨） */
   elite?: boolean;
   wolfKing?: boolean;
+  fieldBoss?: FieldBoss;
   /** 覆盖默认名字（如「山贼头目」） */
   name?: string;
 }
@@ -110,6 +113,7 @@ export interface Monster extends AnimState {
   /** 精英 / 头目标记（渲染名牌与血条颜色） */
   elite?: boolean;
   wolfKing?: boolean;
+  fieldBoss?: FieldBoss;
   /** 普通世界精英蓄力重击的剩余模拟秒。由怪物登记/行为命令维护。 */
   eliteWindup?: number;
   secondPounce?: boolean;

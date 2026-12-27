@@ -61,3 +61,7 @@
 Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和固定脚底 84/96，Canvas 不额外施加起伏。
 
 银鬃狼王使用 `monsterSheetKey('forest_wolf', true)` 选择 `Assets.sprites.wolf_king`。加载例程通过同一图片缓存读取 `monsters/wolf_king.png`，缺图时沿用灰狼图。普通灰狼和裂爪灰狼始终选 `forest_wolf`。两张表共用 16 列、4 行、72×96 源格与 24×32 逻辑格，脚底固定在 84/96，腾空由原图表达。
+
+### 野外首领
+
+构建时检测 public/assets/monsters 下的 slime_king.png、stone_guardian.png，交接后重新构建。缺图回退基础怪。每格 72×96，脚底 84，行序下上左右，列 0–3 走、4–5 待机、6–9 攻击、10–13 蓄力、14–15 受击。图集不绘制范围。

@@ -172,9 +172,9 @@ function monsterSprite(
   assets: WorldAtlasAssets,
 ): WorldSprite | null {
   if (actor.type !== 'slime' && actor.type !== 'goblin' && actor.type !== 'forest_wolf') return null;
-  const image = assets.sprites[monsterSheetKey(actor.type, actor.wolfKing)] ?? assets.sprites[actor.type];
+  const image = assets.sprites[monsterSheetKey(actor.type, actor.wolfKing, actor.fieldBoss)] ?? assets.sprites[actor.type];
   if (!image) return null;
-  const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time);
+  const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time, actor.fieldBoss);
   const size = monsterFrameSize(image);
   return {
     id: actor.id,

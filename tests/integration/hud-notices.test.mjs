@@ -107,3 +107,12 @@ test('实际画布调用仅绘制布局中的行一次，保留上层透明度',
     assert.equal(items.filter((i) => x >= i.x && x < i.x + i.w && y >= i.y && y < i.y + i.h).length, 1);
   assert.equal(ctx.globalAlpha, 0.7);
 });
+
+test('Boss 蓄力时首次探索横幅避让预警，远处攻击不改变排版',()=>{
+  const warning=rect(186,42,108,124);
+  const touch={...map,touch:true};
+  const shifted=view({...touch,warning});
+  assert.ok(shifted.some(n=>n.kind==='banner'));
+  safe(shifted,[warning]);
+  assert.deepEqual(view({...touch,warning:rect(600,0,100,120)}),view(touch));
+});

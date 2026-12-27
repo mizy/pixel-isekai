@@ -1,3 +1,4 @@
+import { drawDiscoveryName, fieldWarning } from './fieldWarning';
 import { wolfWarning } from './wolfWarning';
 import { townWeather } from '../../data';
 import {
@@ -159,18 +160,7 @@ export function createActorPainting(
         draw: () => {
           if (!overlay) drawPoiSprite(ctx, display.kind, x, y + 8, opened, session.time);
           const near = Math.hypot(x - session.player.x, y - session.player.y) < 56;
-          if (near)
-            UI.drawText(
-              ctx,
-              display.name,
-              Math.round(x - camX),
-              Math.round(y - camY - 38),
-              10,
-              '#fff2c0',
-              'center',
-              700,
-              false,
-            );
+          if (near) drawDiscoveryName(ctx,display.name,x,y-38,monsters,camX,camY);
         },
       });
     }
@@ -213,6 +203,10 @@ export function createActorPainting(
     // Draw on both Canvas and GPU overlay after depth ordering: dense
     // foliage cannot hide the danger radius or the explicit action prompt.
     for (const m of monsters) {
+      if (m.fieldBoss) {
+        fieldWarning(ctx,m,camX,camY);
+        continue;
+      }
       if (m.kind === 'forest_wolf' && !m.eliteWindup) {
         wolfWarning(ctx,m,camX,camY);
         continue;

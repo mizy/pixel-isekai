@@ -2,10 +2,11 @@ import { directLight, lighting, type MonsterSheets } from './monster-light';
 import type { AnimState, Monster } from '../../data';
 import { drawRegalia, drawMantle } from './goblin-king';
 import { drawRift } from './eraser';
-import { WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
+import { FIELD_BOSSES, WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 
 // Visual variant only. Keep forest_wolf as the combat and animation kind.
-export function monsterSheetKey(kind: 'slime' | 'goblin' | 'forest_wolf', wolfKing = false) {
+export function monsterSheetKey(kind: 'slime' | 'goblin' | 'forest_wolf', wolfKing = false, fieldBoss?: Monster['fieldBoss']) {
+  if (fieldBoss && FIELD_BOSSES[fieldBoss].kind === kind) return fieldBoss;
   return kind === 'forest_wolf' && wolfKing ? 'wolf_king' : kind;
 }
 
@@ -278,15 +279,15 @@ export function drawMonsterSprite(
     drawGoblinKing(ctx, sprites, m, sx, sy, opts.time, night);
     return;
   }
-  const img = sprites[monsterSheetKey(m.kind, m.wolfKing)] ?? sprites[m.kind];
+  const img = sprites[monsterSheetKey(m.kind, m.wolfKing, m.fieldBoss)] ?? sprites[m.kind];
   if (!img) return;
   const frameOpts = {
-    fixedFeet: m.kind === 'forest_wolf',
+    fixedFeet: m.kind === 'forest_wolf' || !!m.fieldBoss,
     time: opts.time,
     camX: opts.camX,
     camY: opts.camY,
     attackDuration: 0.4,
-    castDuration: m.kind === 'forest_wolf' ? WOLF_POUNCE.windup : 0.4,
+    castDuration: m.fieldBoss ? FIELD_BOSSES[m.fieldBoss].windup : m.kind === 'forest_wolf' ? WOLF_POUNCE.windup : 0.4,
     hurtDuration: 0.22,
     walkRate: m.kind === 'slime' ? 6 : 9,
   };

@@ -24,3 +24,12 @@ export function playerStride(distance: number, animT: number, sprint: boolean) {
   const cycle = sprint ? ACTION_SAMPLING.runCycle : ACTION_SAMPLING.walkCycle;
   return { moving: distance > 0.001, animT: animT + distance / cycle } as const;
 }
+
+export function clearPath(from: Position, to: Position, blocked: Blocked, radius: number) {
+  const { dx, dy, distance } = offset(from, to);
+  const steps = Math.max(1, Math.ceil(distance / 2));
+  for (let i = 1; i <= steps; i++) {
+    if (blocked(from.x + (dx * i) / steps, from.y + (dy * i) / steps, radius)) return false;
+  }
+  return true;
+}

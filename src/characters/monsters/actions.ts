@@ -16,7 +16,7 @@ type Offset = Readonly<{ dx: number; dy: number }>;
 const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
-type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
+type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'fieldBoss' | 'castT'>> &
   Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
@@ -50,7 +50,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   // Outside perception range, an idle actor still consumes the same fixed
   // ticks. Leave the decision tick and any movement to the regular planner.
   function advanceIdle(dt: number) {
-    if (!live() || !duration(dt) || !(m.idleT > dt) ||
+    if (m.fieldBoss || !live() || !duration(dt) || !(m.idleT > dt) ||
         Math.hypot(m.targetX - m.x, m.targetY - m.y) > 3) return false;
     write('idleT', m.idleT - dt);
     if (m.attackCd !== 0) write('attackCd', Math.max(0, m.attackCd - dt));
@@ -130,7 +130,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
 
   function finishHit(displacement: Offset | null, stunT: number | null, collision: Collision | null, expectedHp?: number) {
     if (!live() || (stunT !== null && !duration(stunT))) return false;
-    if (displacement) {
+    if (displacement && !(m.fieldBoss && (m.castT > 0 || m.attackT > 0))) {
       if (!collision) return false;
       const point = resolve(collision, displacement.dx, displacement.dy, 4.5);
       // Invalid terrain cancels knockback alone. A changed enrollment or HP rejects the hit.
@@ -142,14 +142,14 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     }
     if (stunT !== null) {
       write('stunT', stunT);
-      if (stunT > 0) interruptWolf();
+      if (stunT > 0) interruptStrike();
       if (stunT > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     }
     return true;
   }
 
-  function interruptWolf() {
-    if (m.kind !== 'forest_wolf') return;
+  function interruptStrike() {
+    if (m.kind !== 'forest_wolf' && !m.fieldBoss) return;
     if (m.secondPounce) m.secondPounce = false;
     write('castT',0);
     write('attackT',0);
@@ -161,7 +161,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   function rewrite(stun: number, interrupt: boolean) {
     if (!live() || !duration(stun)) return false;
     write('stunT', Math.max(m.stunT ?? 0, stun));
-    if (stun > 0) interruptWolf();
+    if (stun > 0) interruptStrike();
     if (stun > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (interrupt) {
       m.bossTelegraph = 0;

@@ -13,6 +13,7 @@ export type HudNoticeFacts = Readonly<{
   touch: boolean;
   prompt?: string | null;
   portrait?: Readonly<{ height: number; hudTop: number }>;
+  warning?: Readonly<Rect>;
   hero?: Readonly<{ x: number; y: number }>;
   banner?: Readonly<BannerView> | null;
   thought?: Readonly<{ text: string; t: number }> | null;
@@ -59,7 +60,9 @@ function lanes(f: HudNoticeFacts): Rect[] {
       else Object.assign(area, { y: below, h: end - below });
     }
   }
-  return areas.filter((area) => area.h >= 20);
+  const danger = f.warning;
+  return areas.filter(a => a.h >= 20 && (!danger || a.x + a.w <= danger.x || danger.x + danger.w <= a.x ||
+    a.y + a.h <= danger.y || danger.y + danger.h <= a.y));
 }
 
 export function bossLabels({ name, phase }: Readonly<{ name: string; phase: number }>) {

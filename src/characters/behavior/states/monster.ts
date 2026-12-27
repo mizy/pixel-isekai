@@ -1,3 +1,4 @@
+import { fieldBossTurn } from './fieldBoss';
 import { wolfTurn } from './wolf';
 import { ELITE_STRIKE, type Monster } from '../../../data';
 import { facing } from '../../appearance/facing';
@@ -9,7 +10,7 @@ import { perceive, type PlayerSight } from '../perception/range';
 import { attention } from '../scheduling/attention';
 
 type Actor = Readonly<Pick<Monster, 'x' | 'y' | 'speed' | 'attackCd' | 'dead'>>;
-type Wanderer = Actor & Readonly<Pick<Monster, 'kind' | 'castT' | 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT' | 'wolfKing' | 'secondPounce'>>;
+type Wanderer = Actor & Readonly<Pick<Monster, 'kind' | 'castT' | 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT' | 'wolfKing' | 'secondPounce' | 'fieldBoss'>>;
 type Samples = Readonly<{ behavior(): number }>;
 
 export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
@@ -20,11 +21,15 @@ export function planTurn(m: Wanderer, player: PlayerSight | null, dt: number, rn
   candidate?: ReturnType<typeof monsterIntent>) {
   if (m.dead || !Number.isFinite(dt) || dt < 0) return null;
   const timers = { attackCd: remaining(m.attackCd, dt), idleT: m.idleT - dt };
+  if (m.fieldBoss) {
+    const turn = fieldBossTurn(m.fieldBoss,m,player,dt,timers,blocked);
+    if (turn) return turn;
+  }
   if (m.kind === 'forest_wolf') {
     const turn = wolfTurn(m,player,dt,timers,blocked);
     if (turn) return turn;
   }
-  const elite = m.elite === true && (m.role ?? 'normal') === 'normal';
+  const elite = !m.fieldBoss && m.elite === true && (m.role ?? 'normal') === 'normal';
   if (elite && (m.eliteWindup ?? 0) > 0) {
     const windup = remaining(m.eliteWindup!, dt);
     if (windup > 0) return { state: { ...timers, eliteWindup: windup }, step: null, hit: false } as const;
@@ -46,7 +51,8 @@ export function planTurn(m: Wanderer, player: PlayerSight | null, dt: number, rn
     return { state: timers, step: advance(intent.target, m.speed, dt, 1.2), hit: false } as const;
   }
   if (intent.kind === 'face') {
-    const { target, hit } = intent;
+    const { target } = intent;
+    const hit = !m.fieldBoss && intent.hit;
     if (elite && hit) {
       return { state: { ...timers, eliteWindup: ELITE_STRIKE.windup, dir: facing(target.dx, target.dy) },
         step: null, hit: false } as const;

@@ -1,4 +1,5 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
+import { warningBounds } from './fieldWarning';
 import { homeWindow } from './pagePainting';
 import { paintValleyStory } from './valleyPainting';
 import { H, W, WORLD } from '../../data';
@@ -56,6 +57,7 @@ export function createScenePainting(
     | 'lowDetail'
     | 'renderDepthEntities'
     | 'renderLockOn'
+    | 'monsters'
     | 'renderNight'
     | 'renderFloaters'
     | 'buildHud'
@@ -247,7 +249,12 @@ export function createScenePainting(
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
     );
     if (!session.portrait) panelTransform();
+    const warning = !session.portrait && (session.bannerT > 0 || session.thought || session.toasts.length)
+      ? session.monsters.find(m => !m.dead && (m.fieldBoss || m.wolfKing) && (m.castT || m.attackT > 0.1))
+      : null;
+    const box = warning && warningBounds(warning);
     UI.drawHudNotices(ctx, session.assets, {
+      warning: box ? {...box,x:box.x-camX-left,y:box.y-camY-panelTop} : undefined,
       scene: 'map', touch: !!hud.touch, prompt: hud.prompt, time: session.time,
       portrait: session.portrait ? { height: session.screenH, hudTop: session.hudTop } : undefined,
       hero: {
