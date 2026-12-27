@@ -42,6 +42,13 @@ test('pointer rebinding cancels old presses and disposal detaches both devices',
   assert.equal(input.takeClick(), null);
   press(b);
   assert.deepEqual(input.takeClick(), { x: 240, y: 60 });
+  press(b);
+  input.setPanelOffset(0,80);
+  assert.equal(input.takeClick(),null);
+  b.dispatchEvent(Object.assign(new Event('pointerdown'), {clientX: 90, clientY:225}));
+  assert.deepEqual(input.takeClick(), { x:0, y:135 });
+  b.dispatchEvent(Object.assign(new Event('pointerdown'), {clientX: 50, clientY:225}));
+  assert.deepEqual(input.takeClick(), { x:-40, y:135 });
   assert.equal(input.takeClick(), null);
   assert.equal(key(), false);
   assert.equal(input.wasPressed('space'), true);

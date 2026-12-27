@@ -1,3 +1,4 @@
+import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
@@ -112,7 +113,7 @@ try {
     assert.deepEqual(loot[1],['fang']);
     const tap = async(x,y)=>{
       const r=await page.locator('canvas').first().boundingBox();
-      await page.touchscreen.tap(r.x+r.width*x/480,r.y+r.height*y/270);
+      await tapPanel(page,r,x,y);
     };
     async function equip(fang){
       if(touch)await page.locator('[data-act="bag"]').tap();

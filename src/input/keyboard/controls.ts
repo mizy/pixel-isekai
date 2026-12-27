@@ -139,8 +139,8 @@ export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () =>
     setTouchMode(value: boolean) {
       self.touchMode = value;
     },
-    setPanelOffset(offset: number) {
-      pointer.setOffset(offset);
+    setPanelOffset(offset: number, left = 0) {
+      pointer.setOffset(offset, left);
     },
     dispose() {
       window.removeEventListener('keydown', self.onKeyDown);

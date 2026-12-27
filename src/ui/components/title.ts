@@ -29,6 +29,15 @@ export const TITLE_UI = Object.freeze({
 } as const);
 
 export function drawTitleBackdrop(ctx: CanvasRenderingContext2D, a: Assets, time: number): void {
+  ctx.save();
+  // 只有全景按 cover 缩放，菜单仍复用安全区内的交互坐标。
+  const k = ctx.getTransform?.().a;
+  if (k && ctx.canvas.width >= ctx.canvas.height) {
+    const cover = Math.max(ctx.canvas.width / W, ctx.canvas.height / H) / k;
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(cover, cover);
+    ctx.translate(-W / 2, -H / 2);
+  }
   const aiTitle = a.env?.title ?? null;
   if (aiTitle) {
     // AI 标题全景（豆包 Seedream 5.0 Flash → 480×270，最近邻 1:1）：晨星镇夜景 + 右侧未加载故障区
@@ -169,6 +178,7 @@ export function drawTitleBackdrop(ctx: CanvasRenderingContext2D, a: Assets, time
     ctx.fillStyle = `rgba(170,255,210,${fa.toFixed(2)})`;
     ctx.fillRect(Math.round(fx), Math.round(fy), 2, 2);
   }
+  ctx.restore();
 }
 
 export function drawTitleScreen(

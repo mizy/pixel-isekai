@@ -79,7 +79,7 @@ export function presentationFor(game: PlayState): Presentation {
   const input = Object.freeze({
     get touchMode() { return game.input.touchMode; },
     get panelOffset() { return game.input.panelOffset; },
-    setPanelOffset(value: number) { game.input.setPanelOffset(value); },
+    setPanelOffset(value: number, left = 0) { game.input.setPanelOffset(value, left); },
     isSprinting() { return game.input.isSprinting(); },
   });
   const audio = Object.freeze({ get isEnabled() { return game.audio.isEnabled; } });

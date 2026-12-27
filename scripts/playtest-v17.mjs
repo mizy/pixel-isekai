@@ -325,10 +325,12 @@ async function checkSaveExit(page, check, shot) {
   }));
 }
 
+import { tapPanel } from './verify/panelPoint.mjs';
+
 export async function checkForgeTouch(page, check, shot) {
   const box = await page.locator('#game-canvas-webgpu').boundingBox();
   const tap = async (x, y) => {
-    await page.touchscreen.tap(box.x + x * box.width / 480, box.y + y * box.height / 270);
+    await tapPanel(page, box, x, y);
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   };
   // Previous touch test intentionally starts a jump slash and opens dialogue.

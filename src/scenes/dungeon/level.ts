@@ -18,6 +18,7 @@ export type DungeonLevelView = Readonly<{
   time: number;
   overlay: boolean;
   hudOnly?: boolean;
+  width?: number;
   height: number;
   staticCanvas: () => CanvasImageSource;
   lamps: readonly Lamp[];
@@ -37,7 +38,7 @@ export function drawDungeonLevel(
     camY,
     viewW,
     viewH,
-    portrait,
+    width = Infinity,
     time,
     overlay,
     height,
@@ -48,18 +49,26 @@ export function drawDungeonLevel(
     monsters,
     sprites,
   } = view;
-  if (!view.hudOnly) {
-  if (portrait) {
-    // 地牢仅有 320 格像素高，边界外延续暗色砖墙，保持战斗视距。
+  // Short rooms may expose both axes. Clip to the exterior so HUD compositing
+  // never paints bricks over terrain, characters or telegraphs.
+  if (viewW > width || viewH > height) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, viewW, viewH);
+    ctx.rect(-camX, -camY, Number.isFinite(width) ? width : viewW + camX, height);
+    ctx.clip('evenodd');
     ctx.fillStyle = '#101025';
-    if (!overlay) ctx.fillRect(0, 0, viewW, viewH);
-    ctx.fillStyle = '#191932';
+    ctx.fillRect(0, 0, viewW, viewH);
     for (let row = Math.floor(camY / 12); row * 12 < camY + viewH; row++) {
-      if (row >= 0 && row * 12 + 12 <= height) continue;
-      for (let x = -(camX % 24) - 24; x < viewW; x += 24)
-        ctx.fillRect(x + (row & 1) * 12, row * 12 - camY, 23, 11);
+      for (let x = Math.floor(camX / 24) * 24 - 24 + (row & 1) * 12; x < camX + viewW; x += 24) {
+        if (x >= 0 && x + 24 <= width && row >= 0 && row * 12 + 12 <= height) continue;
+        ctx.fillStyle = (row + Math.floor(x / 24)) % 3 === 0 ? '#22213d' : '#191932';
+        ctx.fillRect(x - camX, row * 12 - camY, 23, 11);
+      }
     }
+    ctx.restore();
   }
+  if (!view.hudOnly) {
   if (!overlay) ctx.drawImage(staticCanvas(), -camX, -camY);
   // GPU 场景已在底层画好角色，玩家附近为战斗保留明度。
   const shade = ctx.createRadialGradient(

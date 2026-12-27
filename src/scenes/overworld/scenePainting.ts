@@ -93,23 +93,29 @@ export function createScenePainting(
     return monsterFrames.resolve(selection);
   }
 
+  let left = 0, panelTop = 0;
   function setRenderScale(scale: number, portrait = false, top = 0): void {
     session.renderScale = scale;
     session.portrait = portrait;
     session.hudTop = top;
     session.screenH = portrait ? session.ctx.canvas.height / scale : H;
-    session.input.setPanelOffset((session.screenH - H) / 2);
+    const full = !portrait && session.input.touchMode;
+    left = full ? (session.ctx.canvas.width / scale - W) / 2 : 0;
+    const height = full ? session.ctx.canvas.height / scale : session.screenH;
+    panelTop = (height - H) / 2;
+    session.input.setPanelOffset(panelTop, left);
   }
 
   function panelTransform(): void {
     const k = session.renderScale;
-    session.ctx.setTransform(k, 0, 0, k, 0, session.input.panelOffset * k);
+    session.ctx.setTransform(k, 0, 0, k, left * k, panelTop * k);
   }
 
   function worldTransform(width = WORLD, height = WORLD): void {
     const { viewW, viewH, viewX, viewY, zoom } = sceneCamera({
       shake: session.suppressImpacts ? { x: 0, y: 0 } : session.shakeOffset(), cam: session.cam, player: session.player,
-      width, height, portrait: session.portrait, screenH: session.screenH, renderScale: session.renderScale,
+      width, height, portrait: session.portrait, screenW: W + left * 2,
+      screenH: session.portrait ? session.screenH : H + panelTop * 2, renderScale: session.renderScale,
     });
     session.viewW = viewW;
     session.viewH = viewH;
@@ -120,7 +126,7 @@ export function createScenePainting(
 
   function hudTransform(): void {
     const k = session.renderScale;
-    session.ctx.setTransform(k, 0, 0, k, 0, session.hudTop * k);
+    session.ctx.setTransform(k, 0, 0, k, left * k, session.hudTop * k);
   }
 
   // ---------- 渲染 ----------
@@ -169,6 +175,18 @@ export function createScenePainting(
       drawSlotsPanel(ctx, session.assets, session.slotsView(), session.uiTime);
       return;
     }
+    if (!session.portrait && (left > 0 || panelTop > 0)) {
+      if (session.mode === 'prologue' || session.mode === 'ending') {
+        UI.drawTitleBackdrop(ctx, session.assets, session.uiTime);
+        UI.drawFade(ctx, 0.64);
+      } else if (session.mode === 'panel' || session.mode === 'pause') {
+        ctx.fillStyle = session.mode === 'panel' ? 'rgba(5,10,21,.85)' : 'rgba(5,7,18,.74)';
+        ctx.beginPath();
+        ctx.rect(-left, -panelTop, W + 2 * left, H + 2 * panelTop);
+        ctx.rect(0, 0, W, H);
+        ctx.fill('evenodd');
+      }
+    }
     if (session.mode === 'prologue') {
       if (session.prologue)
         session.prologue.render(ctx, session.assets, session.input.touchMode, session.screenH);
@@ -213,13 +231,13 @@ export function createScenePainting(
     session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();
     if (!valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
-    if (hud.guide && session.portrait)
+    if (hud.guide && (session.portrait || session.input.touchMode))
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
     session.panelTransform();
     if (session.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, session.glitchT) * 0.9, session.time);
 
     // UI
-    if (hud.guide && !session.portrait) UI.drawQuestGuide(ctx, hud.guide, session.time);
+    if (hud.guide && !session.portrait && !session.input.touchMode) UI.drawQuestGuide(ctx, hud.guide, session.time);
     session.hudTransform();
     UI.drawHud(
       ctx,
@@ -228,12 +246,14 @@ export function createScenePainting(
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
     );
+    if (!session.portrait) panelTransform();
     UI.drawHudNotices(ctx, session.assets, {
       scene: 'map', touch: !!hud.touch, prompt: hud.prompt, time: session.time,
       portrait: session.portrait ? { height: session.screenH, hudTop: session.hudTop } : undefined,
       hero: {
-        x: (session.player.x - camX) * W / session.viewW,
-        y: (session.player.y - camY) * session.screenH / session.viewH - session.hudTop,
+        x: session.portrait ? (session.player.x - camX) * W / session.viewW : session.player.x - camX - left,
+        y: session.portrait ? (session.player.y - camY) * session.screenH / session.viewH - session.hudTop
+          : session.player.y - camY - panelTop,
       },
       banner: !hud.defending && session.bannerT > 0 && session.mode === 'play' ? {
         title: session.bannerTitle, sub: session.bannerSub, alpha: Math.min(1, session.bannerT * 2),

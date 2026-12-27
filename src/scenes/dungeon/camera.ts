@@ -10,14 +10,15 @@ export type CameraQuery = Readonly<{
   height: number;
   portrait: boolean;
   screenH: number;
+  screenW?: number;
   renderScale: number;
 }>;
 
 // 主世界和地牢使用相同的像素对齐与竖屏限位。
-export function sceneCamera({ cam, player, shake, width, height, portrait, screenH, renderScale: k }: CameraQuery) {
-  const viewW = portrait ? Math.max(240, Math.min(360, (570 * W) / screenH)) : W;
-  const viewH = (viewW * screenH) / W;
-  const zoom = (k * W) / viewW;
+export function sceneCamera({ cam, player, shake, width, height, portrait, screenH, screenW = W, renderScale: k }: CameraQuery) {
+  const viewW = portrait ? Math.max(240, Math.min(360, (570 * W) / screenH)) : screenW;
+  const viewH = portrait ? (viewW * screenH) / W : screenH;
+  const zoom = portrait ? (k * W) / viewW : k;
   const axis = (
     base: number,
     player: number,
@@ -26,7 +27,7 @@ export function sceneCamera({ cam, player, shake, width, height, portrait, scree
     bound: number,
     offset: number,
   ) => {
-    if (!portrait) return Math.round((base + offset) * k) / k;
+    if (!portrait && span === original) return Math.round((base + offset) * k) / k;
     // 保留跟随镜头的缓动，靠近边界时根据实际视野重新限位。
     const follow = player - original / 2;
     const focus = follow <= 0 || follow >= bound - original ? player : base + original / 2;

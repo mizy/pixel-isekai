@@ -63,7 +63,7 @@ export function createDungeonPainting(
     drawDungeonLevel(ctx, {
       camX, camY, viewW: session.viewW, viewH: session.viewH,
       portrait: session.portrait, time: session.time, overlay, hudOnly: overlay,
-      height: d.data.height, staticCanvas: () => d.data.staticCanvas, lamps: d.data.lamps,
+      width: d.data.width, height: d.data.height, staticCanvas: () => d.data.staticCanvas, lamps: d.data.lamps,
       player: session.player, boss: d.boss, monsters: d.monsters, sprites: session.assets.sprites,
     }, () => session.drawHeroSprite(ctx, camX, camY));
     session.renderLockOn(ctx, camX, camY);
@@ -94,12 +94,14 @@ export function createDungeonPainting(
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
     );
+    if (!session.portrait) session.panelTransform();
     UI.drawHudNotices(ctx, session.assets, {
       scene: 'dungeon', boss: hud.boss, touch: hud.touch, prompt: hud.prompt, time: session.time,
       portrait: session.portrait ? { height: session.screenH, hudTop: session.hudTop } : undefined,
       hero: {
-        x: (session.player.x - camX) * W / session.viewW,
-        y: (session.player.y - camY) * session.screenH / session.viewH - session.hudTop,
+        x: session.portrait ? (session.player.x - camX) * W / session.viewW : session.player.x - camX - (session.viewW - W) / 2,
+        y: session.portrait ? (session.player.y - camY) * session.screenH / session.viewH - session.hudTop
+          : session.player.y - camY - (session.viewH - H) / 2,
       },
       toasts: session.toasts,
     });

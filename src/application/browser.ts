@@ -60,8 +60,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     'ontouchstart' in window;
   input.setTouchMode(isTouchDevice);
 
-  const MAX_RENDER_SCALE = 6; // ≤ 2880×1620 backing，防止爆内存
-  let currentScale = 3;
   let game: Game | null = null;
   let loadedAssets: Assets | null = null;
 
@@ -71,35 +69,32 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     const portrait = vh > vw;
     document.body.classList.toggle('portrait', portrait);
     const tall = portrait && isTouchDevice;
-    const margin = isTouchDevice && !tall ? 8 : 0;
-    // 横屏画布居中在 #app 的安全区内。指针和 HUD 均从同一画布读取实际边界。
+    // 地图铺满设备。可交互的 480×270 面板等比放在安全区中心。
     const pad = getComputedStyle(app);
-    const width = vw - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
-    const height = vh - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
-    const raw = Math.min((width - margin) / W, (height - margin) / H);
-    const cssScale = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
-    const cssW = tall ? vw : Math.max(1, Math.floor(W * cssScale));
-    const cssH = tall ? vh : Math.max(1, Math.floor(H * cssScale));
-    document.body.classList.toggle('narrow-sides', !tall && width - cssW < 144);
+    const width = Math.max(1, vw - 2 * Math.max(parseFloat(pad.paddingLeft), parseFloat(pad.paddingRight)));
+    const height = Math.max(1, vh - 2 * Math.max(parseFloat(pad.paddingTop), parseFloat(pad.paddingBottom)));
+    const raw = Math.min(width / W, height / H);
+    const fit = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
+    const cssW = isTouchDevice ? vw : Math.max(1, Math.floor(W * fit));
+    const cssH = isTouchDevice ? vh : Math.max(1, Math.floor(H * fit));
+    document.body.classList.toggle('narrow-sides', !tall && width - W * fit < 144);
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;
-    const dpr = window.devicePixelRatio || 1;
-    const scale = Math.min(
-      MAX_RENDER_SCALE,
-      Math.max(1, (cssW * dpr) / W),
-      tall ? (2880 * cssW) / (cssH * W) : MAX_RENDER_SCALE,
-    );
-    const bw = Math.round(W * scale);
-    const bh = Math.round(tall ? (bw * cssH) / cssW : H * scale);
+    const panelScale = tall ? cssW / W : fit;
+    const density = Math.min(2880 / Math.max(cssW, cssH), 6 / panelScale,
+      Math.max(1 / panelScale, window.devicePixelRatio || 1));
+    const bw = Math.max(1, Math.round(cssW * density));
+    const bh = Math.max(1, Math.round(cssH * density));
     if (canvas.width !== bw || canvas.height !== bh) {
       canvas.width = bw;
       canvas.height = bh;
     }
-    currentScale = bw / W;
+    const currentScale = isTouchDevice && !tall
+      ? panelScale * Math.min(bw / cssW, bh / cssH) : bw / W;
     ctx.setTransform(currentScale, 0, 0, currentScale, 0, 0);
     ctx.imageSmoothingEnabled = false;
-    const top = tall ? parseFloat(getComputedStyle(zone).top) + 40 : 0;
-    game?.setRenderScale(currentScale, tall, (top * W) / cssW);
+    const top = tall ? parseFloat(getComputedStyle(zone).top) + 40 : parseFloat(pad.paddingTop);
+    game?.setRenderScale(currentScale, tall, top / panelScale);
     if (gpuHost && gpuReady) {
       gpuHost.resize(canvas.width, canvas.height, cssW, cssH);
     }

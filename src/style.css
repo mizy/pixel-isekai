@@ -43,6 +43,13 @@ body.touch:not(.portrait) #app {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+body.touch:not(.portrait) #app canvas {
+  position: absolute;
+  inset: 0;
+  flex: none;
+  box-shadow: none;
+}
+
 /* ---------- 触屏虚拟摇杆、战斗与面板按键 ---------- */
 body.touch {
   -webkit-touch-callout: none;

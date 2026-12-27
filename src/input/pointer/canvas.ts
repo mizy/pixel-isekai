@@ -3,7 +3,7 @@ export function createPointer(attack?: () => boolean) {
   let target: HTMLCanvasElement | undefined;
   let width = 480;
   let height = 270;
-  let offset = 0;
+  let offset = 0, left = 0;
   let pending: { x: number; y: number } | null = null;
   let mouse: number | null = null;
   function release(event: PointerEvent) {
@@ -24,7 +24,7 @@ export function createPointer(attack?: () => boolean) {
     const rect = target.getBoundingClientRect();
     if (!(rect.width > 0 && rect.height > 0)) return;
     pending = {
-      x: ((event.clientX - rect.left) / rect.width) * width,
+      x: ((event.clientX - rect.left) / rect.width) * (width + 2 * left) - left,
       y: ((event.clientY - rect.top) / rect.height) * (height + 2 * offset) - offset,
     };
   }
@@ -56,7 +56,9 @@ export function createPointer(attack?: () => boolean) {
     dispose,
     cancel,
     offset: () => offset,
-    setOffset(value: number) {
+    setOffset(value: number, x = 0) {
+      if (left !== x || offset !== value) pending = null;
+      left = x;
       offset = value;
     },
     takeClick() {

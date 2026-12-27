@@ -1,3 +1,4 @@
+import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
 // Production Chrome with local fixtures for enemy selection, real input for swaps and combat.
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
@@ -40,9 +41,9 @@ try {
     async function equip(name) {
       if (touch) {
         const box = await page.locator('canvas').first().boundingBox();
-        await page.touchscreen.tap(box.x + box.width * 34 / 480, box.y + box.height * 159 / 270);
+        await tapPanel(page,box,34,159);
         await page.waitForTimeout(180);
-        await page.touchscreen.tap(box.x + box.width * 356 / 480, box.y + box.height * 235 / 270);
+        await tapPanel(page,box,356,235);
       } else await page.keyboard.press('Enter', { delay: 90 });
       await page.waitForFunction(n => window.__pixelIsekai.game.weaponDef()?.name === n, name, { timeout: 5000 });
     }

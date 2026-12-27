@@ -1,3 +1,4 @@
+import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
 import {chromium} from 'playwright-core';
 import {preview} from 'vite';
 import {mkdirSync,writeFileSync} from 'node:fs';
@@ -22,8 +23,7 @@ try{
  const key=async k=>{await page.keyboard.press(k);await wait(240)};
  const tap=async(x,y)=>{
    const box=await page.locator('#game-canvas-webgpu').boundingBox();
-   const offset=await run(()=>window.__pixelIsekai.game.input.panelOffset || 0);
-   await page.touchscreen.tap(box.x+x/480*box.width,box.y+(y+offset)/(270+2*offset)*box.height);
+   await tapPanel(page,box,x,y);
    await wait(270);
  };
  report.states={};
@@ -125,7 +125,7 @@ try{
  await wait(850);
  check('touch release after finisher',(await state('released')).attackT<=0);
  await key('b');const canvas=await page.locator('#game-canvas-webgpu').boundingBox();
- await page.mouse.click(canvas.x+canvas.width*172/480,canvas.y+canvas.height*38/270);await wait(300);
+ await tapPanel(page,canvas,172,38,true);await wait(300);
  const menu=await state('mouse-panel');
  check('mouse selects gear',menu.mode==='panel' && menu.tab===2 && menu.attackT<=0);
  await key('b');

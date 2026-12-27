@@ -1,3 +1,5 @@
+import { tapPanel } from './panelPoint.mjs';
+
 export async function playTouch({
   checkGrowth,
   checkForgeTouch,
@@ -95,13 +97,14 @@ export async function playTouch({
   };
   const resize = async (width, height) => {
     await tpage.setViewportSize({ width, height });
-    await tpage.waitForFunction((h) => Math.abs(
-      document.querySelector('#game-canvas-webgpu').getBoundingClientRect().height - (h - 8),
-    ) <= 1, height);
+    await tpage.waitForFunction(([w,h]) => ['#game-canvas-webgpu','#game-hud-overlay'].every(selector => {
+      const r = document.querySelector(selector)?.getBoundingClientRect();
+      return r && r.x === 0 && r.y === 0 && r.width === w && r.height === h;
+    }), [width,height]);
   };
   const tclick = async (lx, ly) => {
     const tbox = await tpage.locator('#game-canvas-webgpu').boundingBox();
-    await tpage.touchscreen.tap(tbox.x + (lx / 480) * tbox.width, tbox.y + (ly / 270) * tbox.height);
+    await tapPanel(tpage, tbox, lx, ly);
   };
   await resize(568, 320);
   await checkHidden('title');
@@ -240,6 +243,9 @@ export async function playTouch({
     L,
   );
   const checkBounds = (layout, w, h) => {
+    check('full landscape world without stretching ' + w + '×' + h,
+      layout.canvas.x === 0 && layout.canvas.y === 0 && layout.canvas.w === w && layout.canvas.h === h,
+      layout.canvas);
     const controls = Object.values(layout).filter((rect) => rect !== layout.canvas);
     check('touch targets stay on screen and separated at ' + w + '×' + h,
       controls.every((r, i) => r && r.w >= 44 && r.h >= 44 && r.x >= 0 && r.y >= 0 &&

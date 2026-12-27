@@ -150,6 +150,12 @@ test('横屏震动按设备像素取整，竖屏短地牢居中，切回大地�
     player: { x: 959, y: 5 }, cam: { x: 20, y: 8 }, shake: { x: 0.26, y: -0.26 },
   });
   assert.deepEqual(scenes.sceneCamera(facts), { viewX: 20.5, viewY: 7.5, viewW: W, viewH: H, zoom: 2 });
+  const wide = { ...facts, screenW: 600, shake: { x: 0, y: 0 } };
+  assert.deepEqual(scenes.sceneCamera(wide), { viewW:600,viewH:H,zoom:2,viewX:360,viewY:8 });
+  assert.equal(scenes.sceneCamera({ ...wide, width:512 }).viewX,-44);
+  const interior = {...wide,player:{x:501,y:151},cam:{x:260,y:16}};
+  assert.equal(scenes.sceneCamera(interior).viewX,200);
+  assert.equal(scenes.sceneCamera({...interior, screenH:360}).viewY,-20);
   const vertical = { ...facts, portrait: true, screenH: 1140 };
   const dungeon = scenes.sceneCamera(vertical);
   assert.equal(dungeon.viewH, 570);

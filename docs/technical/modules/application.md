@@ -80,7 +80,7 @@ ownRuns 在创建候选前检查槽位。恢复失败保留原局，成功后先
 
 装配时把 data 的元素预设查询注入 graphics，通过 combat 的施法结束订阅释放 effects 的蓄力实例。切场先停止本场景音效，清空空间索引和旧订阅，再接受新事件。销毁时执行退订和资源释放。依赖方向不变。
 
-触屏设备在首次测量前设置触屏样式。横屏从视口扣除安全区和边距，按 480×270 等比居中。浏览器用 `mountTouchControls(handlers, CONTROL_ICONS)` 注入 data 的图标映射，仅在游玩时调用 `update(game.touchHudState())`。快照包含 `attackLocked`、`potions` 和三个技能槽，销毁时调用 `destroy()`。
+触屏设备在首次测量前设置触屏样式。横屏触控的世界与 HUD 两层画布铺满可用视口。480×270 面板在对称安全区内等比居中，地图补足两侧或上下的视野。桌面保留像素整数缩放，竖屏保留独立镜头。浏览器用 `mountTouchControls(handlers, CONTROL_ICONS)` 注入 data 的图标映射，仅在游玩时调用 `update(game.touchHudState())`。快照包含 `attackLocked`、`potions` 和三个技能槽，销毁时调用 `destroy()`。
 
 会话内 createPages 独占画册，按当前位置选择最近且满足原可用条件的画册交互，支付成功才改写。npcActivity 将同一像素距离用于比较最近普通交互和画册交互，等距保留普通交互；不改变各对象原有距离阈值、时段、采集和画法前置条件，实际按键与提示使用同一选择。距离不是视线或寻路可达性判定。resetScene 清理战斗历史，午夜清草稿。首次镇外击杀前且阶段仍为 WAKE..CLEAR 时，唯一教学断桥的 wet_bridge 保留；保护条件由现有阶段和 firstKill 只读事实计算，旧新手档已褪色的断桥可一次恢复免费草稿（不奖励墨），其它草稿、原支付、定稿和日常关系清理规则不变。真实午夜与墨锚主动等候使用同一个保护条件。场景只通过 drawn 查询。
 
