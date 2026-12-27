@@ -1,5 +1,8 @@
 
 export const WILD = Object.freeze({
+  ink_moth: Object.freeze({windup:0.6,reach:26,radius:11,spread:16,rest:1.1}),
+  brush_imp: Object.freeze({windup:0.5,reach:25,radius:5,span:15,rest:1}),
+  hourglass: Object.freeze({windup:0.9,reach:60,radius:24,inner:10,rest:1.4}),
   paper_crane: Object.freeze({windup:0.45,reach:42,radius:9,rest:1.1,wing:12}),
   ruin_acolyte: Object.freeze({windup:0.65,reach:84,radius:13,rest:1.5,speed:72,life:1.5,spread:19}),
   cave_scorpion: Object.freeze({windup:0.55,reach:24,radius:6,rest:1.15}),
@@ -23,6 +26,16 @@ export function wildZone(kind:WildKind,m:Lock) {
   const {radius,reach}=WILD[kind];
   const dx=m.targetX-m.x, dy=m.targetY-m.y;
   const angle=Math.atan2(dy,dx);
+  if(kind==='hourglass')return {shape:'ring',x:m.targetX,y:m.targetY,radius,inner:WILD.hourglass.inner} as const;
+  if(kind==='ink_moth'){
+    const {spread}=WILD.ink_moth;
+    const centers=[-spread,spread].map(d=>({x:m.x-d*Math.sin(angle),y:m.y+d*Math.cos(angle)}));
+    return {shape:'wings',x:m.x,y:m.y,radius,centers,extent:spread+radius} as const;
+  }
+  if(kind==='brush_imp'){
+    const {span}=WILD.brush_imp;
+    return {shape:'crossbar',x:m.x,y:m.y,radius,angle,span,near:reach-2*radius,far:reach} as const;
+  }
   if(kind==='lantern_wisp'||kind==='ruin_acolyte'){
     const {speed,life}=WILD[kind];
     const offsets=kind==='lantern_wisp'?[0]:[-WILD.ruin_acolyte.spread,WILD.ruin_acolyte.spread];
@@ -43,8 +56,15 @@ export function wildZone(kind:WildKind,m:Lock) {
 export function wildContact(zone:ReturnType<typeof wildZone>,p:Point) {
   const dx=p.x-zone.x,dy=p.y-zone.y;
   if(zone.shape==='aim')return false;
+  if(zone.shape==='ring'){
+    const d=Math.hypot(dx,dy);
+    return d+1e-9>=zone.inner && d<=zone.radius+1e-9;
+  }
+  if(zone.shape==='wings')return zone.centers.some(c=>Math.hypot(p.x-c.x,p.y-c.y)<=zone.radius+1e-9);
   if(zone.shape==='disk') return Math.hypot(dx,dy)<=zone.radius+1e-9;
   const along=dx*Math.cos(zone.angle)+dy*Math.sin(zone.angle);
+  if(zone.shape==='crossbar')return along+1e-9>=zone.near && along<=zone.far+1e-9 &&
+    Math.abs(dy*Math.cos(zone.angle)-dx*Math.sin(zone.angle))<=zone.span+1e-9;
   if(zone.shape==='fan') return Math.hypot(dx,dy)<=zone.radius+1e-9 && along+1e-9>=Math.hypot(dx,dy)*Math.cos(zone.half);
   return along>=-1e-9 && along<=zone.length+1e-9 &&
     Math.abs(dy*Math.cos(zone.angle)-dx*Math.sin(zone.angle))<=zone.radius+1e-9;

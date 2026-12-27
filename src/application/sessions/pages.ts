@@ -109,6 +109,8 @@ export function createPages() {
       : '桥通了！西边三格的巨石也能擦去。','石后往北三格，有棵枯树。','新芽冒出来了！向东临摹路灯。','灯火落纸。受伤后三秒内交互可耗一墨撤销，冷却十五秒。'][i];
   }
   const creatures:Record<MonsterKind,string>={
+    ink_moth:'墨蛾 · 翅膀两侧有墨粉，留在正前方',brush_imp:'画笔小鬼 · 贴近避开横扫',
+    hourglass:'沙漏怪 · 留在空心环中央或退出外圈',
     paper_crane:'纸鹤 · 向收翼侧闪避',ruin_acolyte:'遗迹石侍 · 从双石片中间穿过',
     cave_scorpion:'洞穴蝎 · 贴身避开尾刺',joint_puppet:'木偶 · 转到正面避开回扫',
     lantern_wisp:'提灯幽灵 · 横移躲开慢速光弹',

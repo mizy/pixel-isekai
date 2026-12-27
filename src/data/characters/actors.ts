@@ -80,7 +80,7 @@ export type FieldBoss = 'slime_king' | 'stone_guardian';
 
 // Combat fixtures may exercise these families before their atlases ship.
 // Removing a family from this list also makes its production sheet mandatory.
-export type PendingAtlas = never;
+export type PendingAtlas = 'ink_moth' | 'brush_imp' | 'hourglass';
 
 export interface MonsterSpawn {
   kind: Exclude<MonsterKind,PendingAtlas>;

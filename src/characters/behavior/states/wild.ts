@@ -49,7 +49,7 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     const hit=attackT<=0.1 && !!player && wildContact(zone,player)
       && clearPath(zone,player,blocked,0)
       && (!body || clearPath(body,player,blocked,0))
-      && ((kind!=='thorn_vine' && kind!=='cave_scorpion') || clearPath(m,zone,blocked,0));
+      && ((kind!=='thorn_vine' && kind!=='cave_scorpion' && kind!=='hourglass') || clearPath(m,zone,blocked,0));
     return {state:{...timers,attackT,attackCd:attackT?0:spec.rest},hit,
       step:moving?{vx,vy,radius:4.5 as const,animation:0}:null};
   }

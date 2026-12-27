@@ -88,3 +88,5 @@ wildZone 对直咬返回固定直道，对破土返回锁定圆，对前砸返�
 PendingAtlas 标记可做战斗模拟、尚不可放入地图的种类。MonsterSpawn.kind 排除这些种类，资源加载器也禁止声明对应图集。交接时先移除对应标记，同一批补齐必需的 sprites 键、真实资源与出生点。现有地图种类仍全部强制提供资源。角色行为拥有朝向和锁点，预警只读 wildZone，无新增事件或订阅。
 
 ProjectileKind 新增 shard 表示石侍的独立石片。只有 enemy 可登记此类弹道，位置、速度、寿命与已有弹道共用数值字段。石片不写入长期存档。PendingAtlas 在 5a786b2 到图后清空，所有已注册野怪均要求实际图集。
+
+wildZone 的 wings 返回两翼圆心和半径，crossbar 返回沿锁定方向的近边、远边和横向半长，ring 返回起手锁点与内外半径。绘制方只读这些字段，命中方用 wildContact(zone, player)；环的内外边缘均命中，中心安全。PendingAtlas 重新列入 ink_moth、brush_imp、hourglass，图集交接前不允许地图出生。

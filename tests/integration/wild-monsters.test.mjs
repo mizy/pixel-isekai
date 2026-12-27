@@ -26,6 +26,9 @@ function scene(kind){
   return {m,p,tick,actions,roster,shots};
 }
 for(const [kind,frames,inside,outside] of [
+  ['ink_moth',36,[0,-27],[0,-27.01]],
+  ['brush_imp',30,[15,15],[14.99,15]],
+  ['hourglass',54,[20,10],[20,9.99]],
   ['paper_crane',27,[29,0],[29.01,0]],
   ['cave_scorpion',33,[12,0],[11.99,0]],
   ['joint_puppet',48,[24,0],[-1,0]],
@@ -241,4 +244,32 @@ test('石侍蓄力后侧面出现障碍时整轮取消，避免隔墙生成石�
   for(let i=1;i<=57;i++)assert.equal(s.tick((x,y)=>y<-16&&y>-23),false);
   assert.equal(s.shots.length,0);
   assert.equal(s.m.attackCd,WILD.ruin_acolyte.rest);
+});
+test('墨粉双翼与笔尾横扫按起手方向旋转，斜向几何与四向一致',()=>{
+  for(const [c,s] of [[1,0],[-1,0],[0,1],[0,-1],[0.6,0.8]]){
+    const point=(x,y)=>({x:c*x-s*y,y:s*x+c*y});
+    for(const [kind,cases] of [
+      ['ink_moth',[[20,0,false],[0,0,false],[0,5,true],[0,-5,true],[0,4.99,false],[11,16,true],[11.01,16,false]]],
+      ['brush_imp',[[20,0,true],[25,-15,true],[25.01,-15,false],[20,15.01,false],[2,0,false],[-20,0,false]]],
+    ]){
+      for(const [x,y,hit] of cases){
+        const a=scene(kind);
+        Object.assign(a.p,point(20,0));
+        a.tick();
+        const zone=wildZone(kind,a.m);
+        Object.assign(a.p,point(x,y));
+        assert.equal(wildContact(zone,a.p),hit);
+        const end=Math.round(WILD[kind].windup*60)+18;
+        for(let i=1;i<=end;i++)assert.equal(a.tick(),hit&&i===end);
+      }
+    }
+  }
+});
+test('沙环内外边缘均命中，锁点中心及外侧安全，施法者到锁点与锁点到目标都不可穿墙',()=>{
+  for(const [x,wall,hit] of [[20,null,false],[30,null,true],[44,null,true],[44.01,null,false],[40,10,false],[40,30,false]]){
+    const a=scene('hourglass');
+    a.tick();
+    a.p.x=x;
+    for(let i=1;i<=72;i++)assert.equal(a.tick(px=>wall!==null&&Math.abs(px-wall)<1),hit&&i===72);
+  }
 });

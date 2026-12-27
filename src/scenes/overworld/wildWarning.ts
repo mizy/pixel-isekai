@@ -2,6 +2,7 @@ import { wildZone, WILD, type WildKind, type Monster } from '../../data';
 import { drawText } from '../../ui';
 
 const prompt = Object.freeze({
+  ink_moth:'墨粉 · 留正面',brush_imp:'横扫 · 贴近',hourglass:'沙环 · 留中心',
   paper_crane:'翼扫 · 出圈',ruin_acolyte:'双石 · 走中缝',
   cave_scorpion:'尾刺 · 贴近',joint_puppet:'回扫 · 去正面',
   lantern_wisp:'光弹 · 侧移',
@@ -88,7 +89,20 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
     drawText(ctx,prompt[kind],x,pair?y+(down?-49:32):y+14,9,'#fff3ce','center',700);
     return;
   }
-  if(zone.shape==='lane'){
+  if(zone.shape==='ring'){
+    ctx.arc(0,0,r,0,2*Math.PI);
+    ctx.moveTo(zone.inner,0);
+    ctx.arc(0,0,zone.inner,0,2*Math.PI,true);
+  }else if(zone.shape==='wings'){
+    for(const c of zone.centers){
+      const ox=c.x-zone.x,oy=c.y-zone.y;
+      ctx.moveTo(ox+r,oy);
+      ctx.arc(ox,oy,r,0,2*Math.PI);
+    }
+  }else if(zone.shape==='crossbar'){
+    ctx.rotate(zone.angle);
+    ctx.rect(zone.near,-zone.span,zone.far-zone.near,2*zone.span);
+  }else if(zone.shape==='lane'){
     ctx.rotate(zone.angle);
     ctx.rect(0,-r,zone.length,2*r);
   }else if(zone.shape==='fan'){
@@ -108,7 +122,8 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
   ctx.stroke();
   ctx.restore();
   const lane=zone.shape==='lane';
+  const extent=zone.shape==='wings'?zone.extent:zone.shape==='crossbar'?Math.hypot(zone.span,zone.far):r;
   const cue=kind==='shell_beetle' && !m.castT?'开甲 · 避砸':prompt[kind];
   drawText(ctx,cue,lane?(x+m.targetX-camX)/2:x,
-    (lane?Math.max(y,m.targetY-camY):y)+r+3,9,'#fff3ce','center',700);
+    (lane?Math.max(y,m.targetY-camY):y)+extent+3,9,'#fff3ce','center',700);
 }
