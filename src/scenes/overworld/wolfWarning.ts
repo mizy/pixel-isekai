@@ -30,6 +30,7 @@ export function wolfWarning(ctx: CanvasRenderingContext2D, m: Readonly<Monster>,
   ctx.strokeStyle = '#ff6646';
   ctx.lineWidth = 3;
   ctx.stroke();
-  drawText(ctx, '扑击 · 侧闪', x, y + P.radius + 2, 10, '#ffe4a2', 'center', 800);
+  const label = m.wolfKing ? (m.secondPounce ? '二扑 · 再闪' : '一扑 · 侧闪') : '扑击 · 侧闪';
+  drawText(ctx, label, x, y + P.radius + 2, 10, '#ffe4a2', 'center', 800);
   ctx.restore();
 }

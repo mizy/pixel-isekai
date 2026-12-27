@@ -41,6 +41,8 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
       10,
       purchase.error ? '#ffad99' : cyan,
     );
+  else if (g.family === 'spear' && g.reach && g.reach > 1)
+    p.lines('射程 +' + Math.round((g.reach - 1) * 100) + '% · 屏障前两刺 +18 像素', 182, 2, 10, cyan);
   else if (g.stroke) p.lines('改写屏障 · ' + g.stroke.name + '  ' + g.stroke.hint, 182, 2, 10, cyan);
   else p.lines(g.desc.replace('裂痕短剑 · ', '').replace('长枪 · ', ''), 182, 2, 10);
   if (same) {

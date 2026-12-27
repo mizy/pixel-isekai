@@ -164,6 +164,7 @@ export const SPEAR_ROLLS = freezeData([
   { id: 'edge3', label: '锋锐Ⅲ', attack: 3, speed: 0 },
   { id: 'wind1', label: '疾风Ⅰ', attack: 0, speed: 6 },
   { id: 'wind2', label: '疾风Ⅱ', attack: 0, speed: 12 },
+  { id: 'fang', label: '狼牙', attack: 2, speed: 0 },
   { id: 'wind3', label: '疾风Ⅲ', attack: 0, speed: 18 },
 ] as const);
 export type SpearRoll = typeof SPEAR_ROLLS[number]['id'];
@@ -188,6 +189,9 @@ export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: Sp
     const mod = SPEAR_ROLLS.find(r => r.id === roll);
     if (mod) {
       const plain = resolveWeaponStats(id, levels);
+      if (mod.id === 'fang') return { ...plain, name: '狼牙·' + plain.name,
+        atkBonus: plain.atkBonus + mod.attack, reach: 1.25, color: '#b1eaff',
+        desc: '狼王遗珍 · 攻击 +2，攻击距离 +25%' };
       return { ...plain, name: mod.label + '·' + plain.name,
         atkBonus: plain.atkBonus + mod.attack, speed: (100 + mod.speed) / 100 };
     }

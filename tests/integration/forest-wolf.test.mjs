@@ -10,9 +10,9 @@ const { drawMonsterSprite }=await load('assets');
 const { rollMonsterDrops }=await load('loot');
 const rng={behavior:()=>0.5,effects:()=>0.5};
 const collision={moveWithCollision(p,x,y){p.x+=x;p.y+=y}};
-function fight(elite=false){
+function fight(elite=false,wolfKing=false){
   const roster=createMonsterRoster(createCpuArena(4096),1);
-  const wolf=roster.attach(spawnMonster(rng,'forest_wolf',100,100,'normal',{elite}));
+  const wolf=roster.attach(spawnMonster(rng,'forest_wolf',100,100,'normal',{elite,wolfKing}));
   const player={x:150,y:100,invulnT:0};
   const actions=roster.actions(wolf);
   function tick(dt,blocked=()=>false){
@@ -120,5 +120,51 @@ test('裂爪灰狼扑空后原地追加一次范围重击，出圈、隔墙或�
     assert.equal(wolf.attackCd,P.cooldown);
     assert.equal(tick(0.1),false);
     assert.deepEqual(rollMonsterDrops(wolf,()=>0),[{kind:'herb',amount:2},{kind:'coin',amount:6}]);
+  }
+});
+
+test('银鬃狼王只在两扑之间重新锁定，边界命中一次，二扑后才可反击',()=>{
+  for(const distance of [14,14.01]){
+    const {wolf,player,tick}=fight(true,true);
+    assert.deepEqual([wolf.hp,wolf.dmg],[112,16]);
+    tick(0.01);
+    player.y+=20;
+    tick(0.81);
+    assert.equal(tick(0.31),false);
+    assert.deepEqual([wolf.x,wolf.y],[150,100]);
+    tick(0.1);
+    assert.deepEqual([wolf.secondPounce,wolf.castT,wolf.targetY],[true,0.8,120]);
+    player.x+=distance;
+    tick(0.81);
+    assert.equal(tick(0.29),false);
+    assert.equal(tick(0.02),distance===14);
+    assert.equal(tick(0.1),false);
+    assert.deepEqual([wolf.secondPounce,wolf.attackCd,wolf.y],[false,1.95,120]);
+    player.x+=60;
+    tick(1.29);
+    assert.equal(wolf.x,150);
+    tick(0.02);
+    assert.ok(wolf.x>150);
+  }
+});
+
+test('狼王二扑遇墙或越界取消，打断、重生均不残留连扑',()=>{
+  for(const scenario of ['blocked','far','stun','death']){
+    const {wolf,player,tick,actions,roster}=fight(true,true);
+    tick(0.01);
+    player.y+=scenario==='far'?59:20;
+    tick(0.81);tick(0.31);
+    tick(0.1,(_,y)=>scenario==='blocked'&&y>=109);
+    if(scenario==='blocked'||scenario==='far'){
+      assert.deepEqual([wolf.castT,wolf.secondPounce,wolf.attackCd],[0,false,1.95]);
+      continue;
+    }
+    assert.equal(wolf.secondPounce,true);
+    if(scenario==='stun') actions.finishHit(null,0.4,null);
+    else {
+      roster.defeat(wolf,false);
+      assert.equal(roster.advanceLife(wolf,17,false,true).outcome,'respawned');
+    }
+    assert.deepEqual([wolf.castT,wolf.attackT,wolf.secondPounce],[0,0,false]);
   }
 });

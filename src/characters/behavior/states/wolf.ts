@@ -4,7 +4,7 @@ import { offset, type Blocked, type Position } from '../../movement/step';
 import { remaining } from '../../status/timers';
 import type { PlayerSight } from '../perception/range';
 
-type Wolf = Readonly<Pick<Monster, 'x' | 'y' | 'castT' | 'attackT' | 'targetX' | 'targetY' | 'aggroR' | 'elite' | 'eliteWindup'>>;
+type Wolf = Readonly<Pick<Monster, 'x' | 'y' | 'castT' | 'attackT' | 'targetX' | 'targetY' | 'aggroR' | 'elite' | 'eliteWindup' | 'wolfKing' | 'secondPounce'>>;
 
 function clear(from: Position, to: Position, blocked: Blocked, radius: number) {
   const { dx, dy, distance } = offset(from, to);
@@ -23,8 +23,9 @@ export function wolfTurn(
   timers: { attackCd: number; idleT: number },
   blocked: Blocked,
 ) {
+  const cooldownAfter = m.wolfKing ? P.kingCooldown : P.cooldown;
   const rest = (cooldown: number) => ({
-    state: { attackCd: cooldown, idleT: 0, castT: 0, attackT: 0, targetX: m.x, targetY: m.y },
+    state: { ...(m.wolfKing ? { secondPounce: false } : {}), attackCd: cooldown, idleT: 0, castT: 0, attackT: 0, targetX: m.x, targetY: m.y },
     step: null,
     hit: false,
   });
@@ -45,13 +46,25 @@ export function wolfTurn(
   if (m.attackT > 0) {
     const attackT = remaining(m.attackT, dt);
     if (m.attackT <= P.landing) {
+      // A follow-up samples a fresh target only once, after the first landing frame.
+      if (!attackT && m.wolfKing) {
+        if (!m.secondPounce && player && player.invulnT < 1.5) {
+          const delta = offset(m, player);
+          if (delta.distance <= P.reach && clear(m, player, blocked, 4.5)) {
+            const state = { ...timers, secondPounce: true, dir: facing(delta.dx, delta.dy),
+              castT: P.windup, attackT: 0, targetX: player.x, targetY: player.y };
+            return { state, step: null, hit: false };
+          }
+        }
+        return rest(cooldownAfter);
+      }
       if (!attackT) return m.elite ? followUp(ELITE_STRIKE.windup) : rest(P.cooldown);
       return { state: { ...timers, attackT }, step: null, hit: false };
     }
     const ratio = Math.min(1, dt / (m.attackT - P.landing));
     const vx = (target.x - m.x) * ratio,
       vy = (target.y - m.y) * ratio;
-    if (!clear(m, { x: m.x + vx, y: m.y + vy }, blocked, 4.5)) return rest(P.cooldown);
+    if (!clear(m, { x: m.x + vx, y: m.y + vy }, blocked, 4.5)) return rest(cooldownAfter);
     const hit =
       attackT <= P.landing &&
       !!player &&

@@ -50,6 +50,11 @@ export function spawnMonster(
     m.aggroR += 16;
     m.inkDrop = (m.inkDrop ?? 1) + 3;
   }
+  if (kind === 'forest_wolf' && over.wolfKing) {
+    m.hp = m.maxHp = 112;
+    m.dmg = 16;
+    m.secondPounce = false;
+  }
   if (over.hp !== undefined) {
     m.hp = over.hp;
     m.maxHp = over.maxHp ?? over.hp;

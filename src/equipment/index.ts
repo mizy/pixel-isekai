@@ -114,11 +114,12 @@ export function createEquipment() {
     return true;
   }
 
-  function collectSpear(random: () => number) {
+  function collectSpear(random: () => number, source: 'elite' | 'wolfKing' = 'elite') {
     if (!state.ownedWeapons.includes(DEFAULT_WEAPON_ID)) return;
     const { equipment, ownedWeapons } = state;
     const rolls = equipment.finds?.rolls ?? [];
-    const pool = SPEAR_ROLLS.filter(r => !rolls.includes(r.id));
+    const firstFang = source === 'wolfKing' && !rolls.includes('fang');
+    const pool = SPEAR_ROLLS.filter(r => (r.id === 'fang') === firstFang && !rolls.includes(r.id));
     if (!pool.length) return;
     const hit = pool[Math.floor(random() * pool.length)];
     if (!hit) return;

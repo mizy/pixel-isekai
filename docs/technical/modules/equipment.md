@@ -39,3 +39,5 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 应用只在主世界精英首次结算时调用 `gear.collectSpear(rng.loot)`。已取得学徒短剑时，从尚未收集的六个词条档位等概率抽一个，返回本次武器预览，当前装备保持不变。未解锁或收齐时返回 undefined 且不消耗随机数。首次获得同时解锁基础长枪。基础款和词条款共享原有长枪强化等级。
 
 `gear.optionCount()`、`gear.preview(option)` 和 `gear.cycleWeapon(option)` 使用同一顺序。最新掉落优先，其后是其他未装备词条、可切回的基础枪与原有武器。只有当前选择生效。切换武器清除选中词条，卸下再佩戴同一件则保留。存档只保存不可变的词条标识列表和选中标识。
+
+在主世界银鬃狼王结算时调用 `gear.collectSpear(rng.loot, 'wolfKing')`。首次有效掉落定向选择 fang，之后复用普通池。基础款与七个词条共用原来的装备所有者，最多十个候选格，不增加背包或存档结构。面板和实际挥击从 resolveWeaponStats 获取同一 reach 与 atkBonus。

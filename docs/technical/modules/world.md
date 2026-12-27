@@ -130,3 +130,5 @@ createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的
 P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新地形、碰撞、导航与区块 ID (:restored)；application 的活动区域 owner 只替换该 visit 的 data，旧 :draft 视图不再使用。验证连续穿过整段 x44–51/z48–50，而不只是通过南路的总体可达性；南路始终独立通行。
 
 东部森林灰狼出生格 (278,156)、(288,181，精英裂爪灰狼) 通过原有 monsterSpawns 输出，沿用出生点避障与清场规则。
+
+银鬃狼王位于 (292,163)，按主世界精英规则生成。wolfKing 变体不触发地牢结局。

@@ -213,8 +213,10 @@ export function createInjuryAndLoot(
         defer(() => session.addToast(`清剿魔物 ${clear.kills}/3`, COLOR.text));
       }
     }
-    const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot) : undefined;
-    if (find) defer(() => session.addToast('精英掉落 · ' + find.name + ' · 行囊查看', COLOR.gold));
+    const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot, m.wolfKing ? 'wolfKing' : 'elite') : undefined;
+    if (find) defer(() => session.addToast((m.wolfKing ? '狼王拾取 · ' : '精英掉落 · ') + find.name + ' · 行囊查看', COLOR.gold));
+    if (m.kind === 'forest_wolf' && m.elite && !m.wolfKing)
+      defer(() => session.addToast('北偏东有银鬃狼王 · 连闪两次', COLOR.cyan));
     if (recovered || find) session.saveNow();
     effects.forEach(present);
   }

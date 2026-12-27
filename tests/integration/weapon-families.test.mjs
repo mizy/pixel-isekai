@@ -76,3 +76,27 @@ test('normal priced purchase and refinement share gear owner and preserve old sa
   assert.equal(recovered.data.levels.traveler_spear, 1);
   assert.deepEqual(recovered.data.ownedWeapons, ['apprentice_sword', 'traveler_spear']);
 });
+
+test('狼牙定向首掉独立于普通六词条，复战不重复，攻击距离和屏障按同一武器结算',()=>{
+  const gear=createEquipment();
+  assert.equal(gear.collectSpear(()=>0,'wolfKing'),undefined);
+  gear.grantWeapon();
+  const fang=gear.collectSpear(()=>0.99,'wolfKing');
+  assert.equal(fang.name,'狼牙·旅者长枪');
+  assert.equal(gear.read().equipment.weapon,'apprentice_sword');
+  const stage=weaponStage(fang,0);
+  const hit=(weapon,shield=0)=>swingImpact(0,stage,weapon,4+weapon.atkBonus,1,shield);
+  assert.equal(hit(spear).damage,6);
+  assert.equal(hit(fang).damage,7);
+  assert.ok(Math.abs(hit(fang).range-72)<1e-6);
+  assert.equal(hit(fang,1).range,90);
+  assert.equal(hit(fang).range/hit(spear).range,1.25);
+  for(let i=0;i<6;i++)assert.notEqual(gear.collectSpear(()=>0,'wolfKing').name,fang.name);
+  assert.equal(gear.optionCount(),10);
+  assert.equal(gear.collectSpear(()=>assert.fail('exhausted'),'wolfKing'),undefined);
+  const other=createEquipment();
+  other.grantWeapon();
+  for(let i=0;i<6;i++)assert.notEqual(other.collectSpear(()=>0.5).name,fang.name);
+  assert.equal(other.collectSpear(()=>0),undefined);
+  assert.equal(other.collectSpear(()=>0,'wolfKing').name,fang.name);
+});

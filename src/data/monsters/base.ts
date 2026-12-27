@@ -24,7 +24,7 @@ export function monsterBase<K extends MonsterKind>(kind: K): (typeof bases)[K] {
 
 // Impact begins on atlas column 9, after the two airborne frames.
 export const WOLF_POUNCE = Object.freeze({
-  windup: 0.8, animation: 0.4, landing: 0.1, reach: 58, radius: 14, recovery: 0.7, cooldown: 1.35,
+  kingCooldown: 1.95, windup: 0.8, animation: 0.4, landing: 0.1, reach: 58, radius: 14, recovery: 0.7, cooldown: 1.35,
 });
 
 // Shared physical radius and timing for overworld elite telegraphs.

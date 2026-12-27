@@ -17,7 +17,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
-  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup'>;
+  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
@@ -65,6 +65,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     const cast = 'castT' in state ? state.castT : undefined;
     if (cast !== undefined && (typeof cast !== 'number' || !duration(cast))) return false;
     if ('eliteWindup' in state && !duration(state.eliteWindup)) return false;
+    if ('secondPounce' in state && typeof state.secondPounce !== 'boolean') return false;
     if (step && !walk(collision, step)) return false;
     write('attackCd', state.attackCd);
     write('idleT', state.idleT);
@@ -75,6 +76,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if ('dir' in state && (!step || !m.moving)) m.dir = state.dir;
     if ('attackT' in state && state.attackT !== undefined) write('attackT', state.attackT);
     if (cast !== undefined) write('castT',cast);
+    if ('secondPounce' in state) m.secondPounce = state.secondPounce === true;
     if (!step) m.moving = false;
     if ('eliteWindup' in state) m.eliteWindup = state.eliteWindup;
     return true;
@@ -148,6 +150,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
 
   function interruptWolf() {
     if (m.kind !== 'forest_wolf') return;
+    if (m.secondPounce) m.secondPounce = false;
     write('castT',0);
     write('attackT',0);
     write('idleT',0);

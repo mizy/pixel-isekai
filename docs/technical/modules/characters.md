@@ -108,3 +108,5 @@
 主世界灰狼由 wolfTurn 在普通决策与批处理路径共用。worldTurn 提交 castT、attackT、目标点和位移，计时仅推进一次。改写或重击中断动作，复活清空扑击状态。
 
 精英灰狼落地收势后使用已有 eliteWindup 预警，范围重击只结算一次，随后进入反击窗口。
+
+狼王共用 wolfTurn，secondPounce 由怪物行动命令更新。仅首扑收势后可再次锁定，阻挡、重击、改写或死亡会终止追扑。第二次收势后使用 WOLF_POUNCE.kingCooldown，预警与行动共用恢复结束阈值。

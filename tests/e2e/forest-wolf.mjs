@@ -57,7 +57,7 @@ try {
         g.debugGiveWeapon('iron_sword');
         g.fadeIn = 0;
         g.debugSetDayHour(1, 11);
-        const wolves = g.monsters.filter((m) => m.kind === 'forest_wolf');
+        const wolves = g.monsters.filter((m) => m.kind === 'forest_wolf' && !m.wolfKing);
         if (wolves.length !== 2) throw Error('Expected natural wolves');
         const m = (window.wolf = wolves[0]);
         for (const sign of [-1, 1]) {
@@ -135,7 +135,7 @@ try {
       g.debugPlay();
       g.fadeIn = 0;
       g.debugSetDayHour(1, 11);
-      const m = window.wolf = g.monsters.find(m => m.kind === 'forest_wolf' && m.elite);
+      const m = window.wolf = g.monsters.find(m => m.kind === 'forest_wolf' && m.elite && !m.wolfKing);
       if (!m || m.hp !== 73) throw Error('Missing elite wolf');
       g.debugWarp((m.x - 8) / 16, (m.y - 8) / 16);
     });

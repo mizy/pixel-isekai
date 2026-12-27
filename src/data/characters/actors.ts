@@ -81,6 +81,7 @@ export interface MonsterSpawn {
   tz: number;
   /** 精英 / 头目（血量与伤害更高，掉落更多墨） */
   elite?: boolean;
+  wolfKing?: boolean;
   /** 覆盖默认名字（如「山贼头目」） */
   name?: string;
 }
@@ -108,8 +109,10 @@ export interface Monster extends AnimState {
   strongholdId?: string;
   /** 精英 / 头目标记（渲染名牌与血条颜色） */
   elite?: boolean;
+  wolfKing?: boolean;
   /** 普通世界精英蓄力重击的剩余模拟秒。由怪物登记/行为命令维护。 */
   eliteWindup?: number;
+  secondPounce?: boolean;
   /** 被「像素改写」定身的剩余时间 */
   stunT?: number;
   /** v1.6：重击踉跄/击倒（剩余时间，暂停行动） */

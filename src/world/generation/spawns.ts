@@ -224,6 +224,7 @@ export function spawns(context: ReturnType<typeof settlement>) {
     { kind: 'goblin', tx: 68, tz: 60, elite: true, name: '遗迹守卫' },
     { kind: 'goblin', tx: 336, tz: 172, elite: true, name: '森林巨哥布林' },
     { kind: 'slime', tx: 216, tz: 196, elite: true, name: '巨型史莱姆' },
+    { kind: 'forest_wolf', tx: 292, tz: 163, elite: true, wolfKing: true, name: '银鬃狼王' },
   ];
 
   // 地牢入口前方清空树木（让石拱门在夜景里清晰可读）

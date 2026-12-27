@@ -106,6 +106,7 @@ export function createNewAdventure(
       const pos = session.openSpawnPos(m.tx, m.tz);
       const over: Partial<Monster> = { attackCd: restoring && !m.elite ? restoredAttackDelay : 0 };
       if (m.elite) over.elite = true;
+      if (m.wolfKing) over.wolfKing = true;
       if (m.name) over.name = m.name;
       session.monsters.push(session.createMonster(m.kind, pos.x, pos.y, 'normal', over));
     }
