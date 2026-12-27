@@ -1,4 +1,4 @@
-import type { createProjectileSweep, HitEvent } from '../../combat';
+import type { createProjectileSweep, HitEvent, PendingSkill } from '../../combat';
 import type {
   DialogueLine,
   Interactable,
@@ -191,12 +191,12 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   handleCombatInputs(): void;
   pressAttack(): void;
   tryActiveSkill(id: ActiveSkillId, slot: number): void;
-  executeSkill(id: ActiveSkillId, target: Monster | null): void;
+  executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void;
   executeRewrite(): void;
   startJumpSlash(target: Monster | null): void;
   landJumpSlash(): void;
   executeStarlight(): void;
-  startGust(): void;
+  startGust(direction?: PendingSkill['gustDirection']): void;
   executeCrescent(): void;
   updateCombat(dt: number): void;
   guardWorldEdge(): void;

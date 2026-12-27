@@ -100,3 +100,22 @@ test('camera position has stable identity and disposal revokes movement and shak
   assert.deepEqual(view, { x: 0, y: 0 });
   assert.equal(camera.duration, 0);
 });
+
+test('casting owns and normalizes a directional Gust snapshot, discarding invalid input', () => {
+  const owner = createCasting();
+  const direction = { x: 3, y: 4 };
+  const cast = owner.begin({ id: 'gust', t: 0.1, windup: 0.1, recover: 0.1, target: null, gustDirection: direction });
+  direction.x = -10;
+  assert.deepEqual(cast.gustDirection, { x: 0.6, y: 0.8 });
+  assert.ok(Object.isFrozen(cast.gustDirection));
+  assert.deepEqual(owner.advance(0.1).gustDirection, { x: 0.6, y: 0.8 });
+  const invalid = owner.begin({ id: 'gust', t: 0.1, windup: 0.1, recover: 0.1, target: null, gustDirection: { x: NaN, y: 0 } });
+  assert.equal(invalid.gustDirection, undefined);
+  assert.ok(owner.cancel(invalid));
+  const canceled = owner.begin({ id: 'gust', t: 0.1, windup: 0.1, recover: 0.1, target: null, gustDirection: { x: -1, y: 0 } });
+  assert.ok(owner.cancel(canceled));
+  const neutral = owner.begin({ id: 'gust', t: 0.1, windup: 0.1, recover: 0.1, target: null });
+  assert.equal(neutral.gustDirection, undefined);
+  assert.ok(owner.cancel(neutral));
+  assert.equal(owner.begin({ id: 'fire', t: 0.1, windup: 0.1, recover: 0.1, target: null, gustDirection: { x: 1, y: 0 } }).gustDirection, undefined);
+});

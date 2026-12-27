@@ -81,3 +81,12 @@ export function touchActions(
   }
   return [];
 }
+
+/** Same explicit locomotion intent for walking and direction-sensitive skills. */
+export function movementVector(down: (key: string) => boolean, axis: Readonly<{ x: number; y: number; mag: number }>) {
+  if (axis.mag > 0) return { x: axis.x, y: axis.y };
+  return {
+    x: Number(down('d') || down('arrowright')) - Number(down('a') || down('arrowleft')),
+    y: Number(down('s') || down('arrowdown')) - Number(down('w') || down('arrowup')),
+  };
+}

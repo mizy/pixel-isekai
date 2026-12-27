@@ -1,10 +1,11 @@
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
+import { movementVector } from '../../input';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
 import {
   distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
-  skillCooldownDuration, stepLock, targetCenterY,
+  skillCooldownDuration, stepLock, targetCenterY, type PendingSkill,
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
@@ -30,7 +31,7 @@ export const battleControlsPort = sessionPort(
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
-    'audio', 'monsters', 'addToast', 'pressed', 'vitals', 'skillCooldown',
+    'audio', 'monsters', 'addToast', 'pressed', 'down', 'input', 'vitals', 'skillCooldown',
     'activeSkillUnlocked', 'weaponDef', 'cooldowns', 'monsterCenterY', 'pressAttack',
     'tryActiveSkill', 'addFloater', 'faceLock', 'castFireball', 'executeRewrite',
     'startJumpSlash', 'executeStarlight', 'startGust', 'executeCrescent', 'rewriteBarrierDur',
@@ -228,12 +229,14 @@ export function createBattleControls(
       present(() => session.audio.play('menu'));
       return;
     }
+    const direction = id === 'gust' ? movementVector(k => session.down(k), session.input.axis()) : undefined;
     const pending = {
       id,
       t: def.windup,
       windup: def.windup,
       recover: def.recover,
       target: session.lockTarget,
+      ...(direction && (direction.x || direction.y) ? { gustDirection: direction } : {}),
     };
     const cast = session.casting.begin(pending);
     if (!cast) return;
@@ -252,12 +255,13 @@ export function createBattleControls(
     }
     const cdDur = session.skillCooldown(id);
     session.cooldowns.start(id, cdDur);
-    session.faceLock();
+    if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
+    else session.faceLock();
     if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);
     void slot;
   }
 
-  function executeSkill(id: ActiveSkillId, target: Monster | null): void {
+  function executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void {
     switch (id) {
       case 'fire':
         session.castFireball();
@@ -272,7 +276,7 @@ export function createBattleControls(
         session.executeStarlight();
         break;
       case 'gust':
-        session.startGust();
+        session.startGust(gustDirection);
         break;
       case 'crescent':
         session.executeCrescent();

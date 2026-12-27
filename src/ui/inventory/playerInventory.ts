@@ -142,7 +142,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     ),
     activeRow(
       'gust',
-      `向目标方向疾冲（无敌）· 路径 ${5 + rankOf('gust') * 2 + Math.floor((p.level - 1) / 2)} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
+      `持方向疾冲，静止自动瞄准（无敌）· 路径 ${5 + rankOf('gust') * 2 + Math.floor((p.level - 1) / 2)} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
     ),
     activeRow(
       'crescent',

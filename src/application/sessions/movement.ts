@@ -1,6 +1,7 @@
 import { sessionPort } from './ports';
 import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
+import { movementVector } from '../../input';
 import { BOOTS_SPEED_BONUS } from './rules';
 import { protectsStarterBridge } from './pages';
 
@@ -49,17 +50,7 @@ export function createMovement(
       session.motion.stop();
       return;
     }
-    let mx = 0;
-    let my = 0;
-    if (session.down('w') || session.down('arrowup')) my -= 1;
-    if (session.down('s') || session.down('arrowdown')) my += 1;
-    if (session.down('a') || session.down('arrowleft')) mx -= 1;
-    if (session.down('d') || session.down('arrowright')) mx += 1;
-    const axis = session.input.axis();
-    if (axis.mag > 0) {
-      mx = axis.x;
-      my = axis.y;
-    }
+    const { x: mx, y: my } = movementVector(k => session.down(k), session.input.axis());
     if (!mx && !my) {
       session.motion.stop();
       return;
