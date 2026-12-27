@@ -1,7 +1,7 @@
 import type { PanelInput } from '../components/input';
-import { RESOURCE, SOURCE } from '../../economy';
+import { RESOURCE, SOURCE, type Cost } from '../../economy';
 import type { Assets } from '../../assets';
-import { COLOR, H, W } from '../../data';
+import { COLOR, H, W, MAX_REFINE } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
 export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
@@ -25,6 +25,7 @@ export interface ForgeView {
 type Material = keyof typeof RESOURCE;
 type WeaponStats = Readonly<{ name: string; atkBonus: number; speed: number; crit: number }>;
 export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'> & {
+  budget?: Readonly<{ total: Readonly<Cost>; missing: Readonly<Cost> }>;
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
@@ -35,20 +36,31 @@ function compare(w: WeaponStats | null): string {
   return w ? `${w.name}  攻+${w.atkBonus}  速×${w.speed}  暴${Math.round(w.crit * 100)}%` : '无武器';
 }
 
-export function forgePreview({ cost, items, weapon, preview, ...view }: ForgeFacts): ForgeView {
+function budgetLine(budget: NonNullable<ForgeFacts['budget']>, temper: boolean) {
+  const labels = { coin: '金', gel: '凝胶', ear: RESOURCE.ear, herb: RESOURCE.herb };
+  const list = (cost: Readonly<Cost>) => (Object.keys(labels) as Material[])
+    .filter(k => cost[k]).map(k => cost[k] + labels[k]).join(' ');
+  const missing = list(budget.missing);
+  return (temper ? '打造并升' : '升') + '至 +' + MAX_REFINE + ' 共需 ' + list(budget.total) +
+    (missing ? ' · 缺 ' + missing : ' · 材料足够');
+}
+
+export function forgePreview({ cost, items, weapon, preview, budget, ...view }: ForgeFacts): ForgeView {
   const upgrade = 'next' in preview ? preview.upgrade : undefined;
   const rows = upgrade?.capped ? [] : (Object.keys(cost) as Material[]).map((key) => ({
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   const details = 'temper' in preview
-    ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '新长枪从 +0 开始 · 单把强化']
+    ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '新枪 +0 放入行囊 · 保留当前装备']
     : 'goal' in preview
     ? [preview.reward, '守住池岸夜潮后领取 · 名钉唯一，不可改铸']
     : 'next' in preview && upgrade
       ? [upgrade.before ? '当前目标：' + compare(upgrade.before) : '当前目标：未持有',
         !upgrade.before ? '先取得该武器' : upgrade.capped ? '已满级 · 无下一等级' : '强化后：' + compare(preview.next)]
       : [compare(weapon), 'next' in preview ? '→ ' + compare(preview.next) : `药水库存 ${preview.potions} → ${preview.potions + 1}`];
-  const footer = 'temper' in preview
+  const footer = budget && ('temper' in preview || upgrade?.equipped)
+    ? budgetLine(budget, 'temper' in preview)
+    : 'temper' in preview
     ? '打造后放入行囊，保留当前装备 · 在装备页比较'
     : 'goal' in preview
     ? `${preview.goal || '接到清剿后，找格伦'} · 预览不消耗材料`
@@ -95,7 +107,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   ctx.fillStyle = '#494969';
   ctx.fillRect(200, 103, 234, 1);
   drawText(ctx, '材料', 200, 110, 10, COLOR.textDim);
-  drawText(ctx, '持有 / 所需', 295, 110, 10, COLOR.textDim, 'center');
+  drawText(ctx, '持有 / 本次', 295, 110, 10, COLOR.textDim, 'center');
   drawText(ctx, '来源', 356, 110, 10, COLOR.textDim);
   if (!v.rows.length) drawText(ctx, '无进一步强化材料', 200, 128, 11, COLOR.textDim);
   v.rows.forEach((r, i) => {
@@ -104,7 +116,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
     drawText(ctx, `${r.have} / ${r.need}`, 295, y, 11, r.have < r.need ? '#ff9480' : COLOR.green, 'center');
     drawText(ctx, r.source, 356, y, 10, COLOR.textDim);
   });
-  drawText(ctx, v.error || '材料齐全', 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
+  drawText(ctx, v.error || '本次材料齐全', 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
   drawInnerBox(ctx, f.okX, f.okY, f.okW, 28, 0.85);
   const disabled = v.error || v.reselect;
   ctx.strokeStyle = disabled ? '#68667e' : COLOR.gold;

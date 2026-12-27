@@ -40,8 +40,10 @@ try {
       return [g.forgeSel,g.items.herb,g.items.ear,g.items.gel,g.items.coin,g.weaponDef().id,
         g.equipment.finds?.instances??[],g.forgeMsg,g.forgeView().error];
     });
+    const footer=()=>page.evaluate(()=>window.__pixelIsekai.game.forgeView().footer);
     await input(243,24,'d');
     assert.deepEqual((await read()).slice(0,7),[9,4,4,8,48,'iron_sword',[]]);
+    assert.equal(await footer(),'打造并升至 +2 共需 36金 6凝胶 3哥布林耳 2月光草 · 材料足够');
     await page.screenshot({path:dir+'/'+width+'-preview.png'});
     await input(310,226,'Enter');
     const first=await read();
@@ -51,6 +53,9 @@ try {
     await input(310,226,'Enter');
     assert.deepEqual(await read(),first);
     await input(90,105,'2');
+    assert.equal(await footer(),'打造并升至 +2 共需 36金 6凝胶 5哥布林耳 · 缺 1哥布林耳');
+    assert.equal((await read())[8],'');
+    await page.screenshot({path:dir+'/'+width+'-short.png'});
     await input(310,226,'Enter');
     const next=await read();
     console.log(width,next);
@@ -66,6 +71,17 @@ try {
       if(!g.debugLoadSlot(2))throw Error('load');
       return [g.items.herb,g.items.ear,g.items.gel,g.items.coin,g.weaponDef().id,g.equipment.finds.instances];
     }),next.slice(1,7));
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.debugPlay();g.fadeIn=0;
+      const {herb,ear,gel,coin}=g.items;
+      g.inventory.spend({herb,ear,gel,coin});
+      g.openForge();
+    });
+    await input(243,24,'d');
+    assert.equal(await footer(),'打造并升至 +2 共需 36金 6凝胶 3哥布林耳 2月光草 · 缺 36金 6凝胶 3哥布林耳 2月光草');
+    assert.ok((await read())[8]);
+    await page.screenshot({path:dir+'/'+width+'-empty.png'});
     await page.close();
   }
   assert.deepEqual(errors,[]);

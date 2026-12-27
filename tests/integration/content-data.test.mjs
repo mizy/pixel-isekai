@@ -156,3 +156,43 @@ test('任务文本快照独立，守夜和封印门槛保持原有显示', () =>
   facts.tidesDefended = 1;
   assert.equal(mainQuestView(facts).lines[1], '封印已解 · 守夜 1 次。');
 });
+
+test('定向打造预算按新枪 +0 逐级累计，已有强化和预留金不抵扣配方',()=>{
+  const state=economy();
+  state.ownedWeapons.push('traveler_spear');
+  state.levels.traveler_spear=2;
+  state.reserve=8;
+  const before=structuredClone(state);
+  for(const [i,total,missing] of [
+    [9,{coin:36,gel:6,ear:3,herb:2},{coin:4,gel:2}],
+    [10,{coin:36,gel:6,ear:5},{coin:4,gel:2,ear:2}],
+  ]){
+    const {quote,budget}=planCraft(state,i);
+    assert.ok(quote.next);
+    assert.equal(quote.next.items.coin,28);
+    assert.deepEqual(budget,{total,missing});
+    assert.ok(Object.isFrozen(budget.total)&&Object.isFrozen(budget.missing));
+  }
+  assert.equal(planCraft(state,8).budget,undefined);
+  assert.equal(planCraft(state,0).budget,undefined);
+  assert.deepEqual(state,before);
+});
+
+test('自然档药园预算回放，缺料不阻止当次可支付的交易',()=>{
+  const state=economy();
+  state.ownedWeapons.push('traveler_spear');
+  state.levels.traveler_spear=1;
+  Object.assign(state.items,{coin:466,herb:2,gel:5,ear:11});
+  assert.deepEqual(planCraft(state,8).budget,{total:{coin:16,gel:2,ear:2},missing:{}});
+  for(const [i,gel] of [[9,1],[10,3]]){
+    const plan=planCraft(state,i);
+    assert.deepEqual(plan.budget.missing,{gel});
+    state.items=plan.quote.next.items;
+  }
+  assert.deepEqual([state.items.coin,state.items.gel,state.items.ear,state.items.herb],[442,1,9,0]);
+  state.levels.traveler_spear=0;
+  const upgrade=planCraft(state,8);
+  assert.deepEqual(upgrade.budget,{total:{coin:24,gel:4,ear:3},missing:{gel:3}});
+  assert.equal(upgrade.quote.next,null);
+  assert.match(upgrade.quote.error,/凝胶1/);
+});

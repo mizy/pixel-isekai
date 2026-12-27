@@ -168,7 +168,7 @@ export function createForgeMenu(
 
   function forgeView(): UI.ForgeView {
     const snapshot = session.economy();
-    const { tip, action, quote: q } = planCraft(snapshot, session.forgeSel);
+    const { tip, action, quote: q, budget } = planCraft(snapshot, session.forgeSel);
     let preview: UI.ForgeFacts['preview'];
     if ('id' in action) {
       const levels = { ...snapshot.levels };
@@ -197,6 +197,7 @@ export function createForgeMenu(
       labels: RECIPES.map((r) => r.label),
       sel: session.forgeSel,
       cost: q.cost,
+      budget,
       items: session.items,
       weapon: session.weaponDef(),
       preview,
