@@ -1,4 +1,5 @@
 import { drawMonsterSprite } from '../../assets';
+import { bossSlamHitRadius } from '../../combat';
 
 type Monster = Readonly<Parameters<typeof drawMonsterSprite>[2]>;
 type Lamp = Readonly<{
@@ -170,10 +171,11 @@ export function drawWarning(ctx: CanvasRenderingContext2D,
     const ph = b.bossPhase ?? 1;
     const pulse = 0.3 + 0.22 * Math.sin(time * 20);
     if (b.bossMove === 'slam') {
-      const r = ph >= 3 ? 50 : 44;
+      // Use the exact center-distance hit radius (already includes the margin).
+      const r = bossSlamHitRadius(ph);
       ctx.fillStyle = `rgba(255,80,80,${pulse.toFixed(2)})`;
       ctx.beginPath();
-      ctx.ellipse(bx, by, r, r * 0.72, 0, 0, Math.PI * 2);
+      ctx.arc(bx, by, r, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = 'rgba(255,170,120,0.9)';
       ctx.lineWidth = 2;

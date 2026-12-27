@@ -170,7 +170,7 @@ test('地牢叠加层保留灯光和预警，跳过底图和角色，死亡后�
   const ctx = {
     drawImage: (image, x, y) => calls.push([image, x, y]),
     fillRect() {}, beginPath() {}, stroke() {}, fill() {},
-    ellipse: (x, y, radius) => calls.push(['slam', x, y, radius]),
+    arc: (x, y, radius, start, end) => calls.push(['slam-circle', x, y, radius, start, end]),
     createRadialGradient(x, y) {
       calls.push(['light', x, y]);
       return { addColorStop() {} };
@@ -184,7 +184,7 @@ test('地牢叠加层保留灯光和预警，跳过底图和角色，死亡后�
     staticCanvas: forbidden, overlay: true,
   });
   scenes.drawDungeonLevel(ctx, level, forbidden);
-  assert.deepEqual(calls, [['light', 20, 40], ['light', 40, 20], ['light', 20, 40], ['slam', 15, 40, 50]]);
+  assert.deepEqual(calls, [['light', 20, 40], ['light', 40, 20], ['light', 20, 40], ['slam-circle', 15, 40, 54, 0, 2 * Math.PI]]);
   assert.equal(ctx.globalCompositeOperation, 'source-over');
   calls.length = 0;
   scenes.drawDungeonLevel(ctx, {

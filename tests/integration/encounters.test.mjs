@@ -326,3 +326,19 @@ test('改写屏障按命中帧与当前武器改变范围，仍受墙体、去�
   weapon = spear;
   assert.deepEqual(strike(0,1),[front]);
 });
+
+test('重砸公开半径与结算一致，纵向旧椭圆外仍可命中，圆周安全', () => {
+  const boss = Object.freeze({ x: 128, y: 256 });
+  for (const [phase, radius, damage] of [[1,48,15],[2,48,15],[3,54,18]]) {
+    assert.equal(combat.bossSlamHitRadius(phase), radius);
+    const hit = (dx,dy) => combat.bossMoveEffect('slam',phase,boss,{x:boss.x+dx,y:boss.y+dy}).damage;
+    assert.equal(hit(0,40), damage);
+    for (const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      assert.equal(hit(x*(radius-0.001),y*(radius-0.001)), damage);
+      assert.equal(hit(x*radius,y*radius), null);
+      assert.equal(hit(x*(radius+0.001),y*(radius+0.001)), null);
+    }
+    assert.equal(hit(0.7*radius,0.7*radius), damage);
+    assert.equal(hit(0.71*radius,0.71*radius), null);
+  }
+});
