@@ -47,6 +47,8 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 
 ## 锁定、受击与地牢遭遇
 
+- 重砸预警从 combat 公开入口读取 `const r = bossSlamHitRadius(phase)`。返回世界像素下的完整中心距半径，阶段 1、2 为 48，阶段 3 为 54。绘制时以首领世界坐标减相机偏移作圆心，两轴均取 r，无需再加角色半径。查询无状态、无副作用。命中只由 `bossMoveEffect` 在结算时按中心距严格小于 r 判定，圆周安全。
+
 以下纯函数从 `src/combat/index.ts` 导出。应用持有本局引用和随机流，按返回结果执行移动、角色命令、音效及掉落。函数不保存引用，无需退订或销毁。
 
 - `stepLock(player, facing, candidates, view, current, remaining, dt, rules)` 先按存活、列表成员和取消距离校验旧锁，再处理保持时间、朝向、精英和切换权重。返回原候选引用、剩余秒数与新锁标记，平分时保留列表先后顺序。`lockDirection` 保留转身所需的原始偏移，`lockAim` 在目标重合或失效时回退到面向。`distinctTargets` 按对象身份去重一次挥砍或范围技能，疾冲继续用本次施法的跨帧命中集合。

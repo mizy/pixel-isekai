@@ -118,12 +118,16 @@ export function bossAction(boss: Boss, player: SkillPoint, dt: number, roll: num
   } as const;
 }
 
+/** World pixels between centers. The boundary itself is safe. */
+export function bossSlamHitRadius(phase: number) {
+  return (phase >= 3 ? 50 : 44) + 4;
+}
+
 export function bossMoveEffect(
   move: 'slam' | 'volley' | 'charge' | 'summon' | null, phase: number, boss: SkillPoint, player: SkillPoint,
 ) {
   if (move === 'slam') {
-    const radius = phase >= 3 ? 50 : 44;
-    const hit = toward(boss, player).distance < radius + 4;
+    const hit = toward(boss, player).distance < bossSlamHitRadius(phase);
     return { kind: move, damage: hit ? (phase >= 3 ? 18 : 15) : null } as const;
   }
   if (move === 'volley') return { kind: move, count: phase >= 3 ? 12 : 8 } as const;

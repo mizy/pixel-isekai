@@ -9,6 +9,7 @@ import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
 import { addForestTrailScenery } from './forest-trail-art';
 import { addFarmsteadScenery } from './farmstead-art';
+import { addRiverRestScenery } from './river-rest-art';
 
 export function districts(context: ReturnType<typeof townScenery>) {
   const { decor, lamps, stalls, props, getG, env, envHd, jobs, market } = context;
@@ -228,6 +229,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
   addLakeVillageWorkScenery(jobs,context.buildings);
   addForestTrailScenery(jobs);
   addFarmsteadScenery(jobs,context.buildings);
+  addRiverRestScenery(jobs,context.buildings);
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
   const cache = new Map<string, HTMLCanvasElement>();
