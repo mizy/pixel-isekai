@@ -11,9 +11,7 @@ async function loadPath(path) {
 const { SceneSpriteLayer } = await loadPath('src/graphics/sprites/layer.ts');
 const { createActorPainting } = await loadPath('src/scenes/index.ts');
 const { createDungeonPainting } = await loadPath('src/scenes/index.ts');
-
 const {drawMonsterSprite}=await loadPath('src/assets/index.ts');
-
 function verifySinglePass(actual,monsters,session){
   const expected=recorder();
   for (const monster of monsters.slice(0,2)) {
@@ -250,7 +248,7 @@ test('sprite layer keeps active frames and trims inactive textures above the cap
 function recorder() {
   const state = {};
   const colors = new Map();
-  const calls = { fillRect: 0, images: [] };
+  const calls = { fillRect: 0, images: [], texts: [], arcs: [] };
   const gradient = { addColorStop() {} };
   const methods = {
     fillRect() {
@@ -261,7 +259,8 @@ function recorder() {
     drawImage(...args) {
       calls.images.push(args[0]);
     },
-    fillText() {},
+    fillText(text, ...rest) { calls.texts.push([text, ...rest]); },
+    arc(...args) { calls.arcs.push(args); },
     strokeText() {},
     measureText() {
       return { width: 0 };
@@ -293,9 +292,7 @@ function recorder() {
 
 const GOBLIN_SHEET = { naturalWidth: 384, naturalHeight: 128, width: 384, height: 128 };
 const SLIME_SHEET = { naturalWidth: 384, naturalHeight: 128, width: 384, height: 128 };
-const CAM_X = 1000000;
-const CAM_Y = 1000000;
-
+const CAM_X = 1000000, CAM_Y = 1000000;
 function monster(kind, over = {}) {
   return {
     kind,
@@ -379,6 +376,32 @@ test('actor overlay pass skips procedural monsters while the Canvas fallback dra
   assert.equal(heroDrawn, 1);
 });
 
+test('elite warning is painted once on both Canvas and GPU overlays at the exact hit radius', () => {
+  const elite = monster('goblin', { name: '山贼头目', role: 'normal', elite: true, eliteWindup: 0.45, x: CAM_X + 220, y: CAM_Y + 120 });
+  const normal = monster('goblin', { role: 'normal', elite: false, eliteWindup: 0.45, x: CAM_X + 80, y: CAM_Y + 80 });
+  const dead = monster('goblin', { role: 'normal', elite: true, dead: true, eliteWindup: 0.45 });
+  const session = {
+    viewW: 480, viewH: 270, npcs: [], monsters: [elite, normal, dead],
+    player: { x: CAM_X + 60, y: CAM_Y + 70, barrierT: 0, starlightT: 0, starlightCharges: 0 },
+    hours: 12, world: { scenery: () => [] }, renderStrongholdAnchors() {}, lockTarget: elite,
+    monsterCenterY: m => m.y - 12, assets: { sprites: { slime: SLIME_SHEET, goblin: GOBLIN_SHEET } }, time: 1.2,
+    renderNpcDecor() {}, nightFactor: () => 0, poiFound: {}, drawHeroSprite() {},
+  };
+  const painter = createActorPainting(session);
+  for (const overlay of [true, false]) {
+    const record = recorder();
+    painter.renderDepthEntities(record.ctx, CAM_X, CAM_Y, overlay);
+    painter.renderLockOn(record.ctx, CAM_X, CAM_Y);
+    assert.equal(record.calls.texts.filter(([s]) => s === '蓄力重击 · 闪避').length, 1);
+    assert.equal(record.calls.texts.filter(([s]) => s === '山贼头目').length, 1);
+    assert.deepEqual(record.calls.arcs.filter(([x,y,r]) => x===220 && y===120 && r===26), [[220,120,26,0,Math.PI*2]]);
+  }
+  elite.eliteWindup = 0;
+  const after = recorder();
+  painter.renderDepthEntities(after.ctx, CAM_X, CAM_Y, true);
+  assert.equal(after.calls.texts.some(([s]) => s === '蓄力重击 · 闪避'), false);
+});
+
 test('dungeon overlay pass skips procedural monsters while the Canvas fallback draws each once', () => {
   const monsters = [
     monster('eraser', { x: CAM_X + 100, y: CAM_Y + 100, hp: 5, maxHp: 10 }),
@@ -387,6 +410,7 @@ test('dungeon overlay pass skips procedural monsters while the Canvas fallback d
   const staticCanvas = { vault: true };
   let heroDrawn = 0;
   const session = {
+    items: Object.freeze({ potion: 1, coin: 0, gel: 0, ear: 0, herb: 0 }),
     dungeon: {
       data: { width: 320, height: 320, staticCanvas, lamps: [], roomAt: () => 'room' },
       monsters,

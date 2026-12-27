@@ -431,8 +431,8 @@ export async function playBattle({
   // ================= 存档：自动保存（v4）→ reload → 继续游戏 =================
   const savedBefore = await page.evaluate(() => JSON.parse(window.localStorage.getItem('pixel-isekai-save-slot-0')));
   check(
-    'autosave v7 contains equipment/flags/gear state + weapons/slots + exploration',
-    savedBefore.version === 7 &&
+    'autosave v8 contains equipment/flags/gear state + weapons/slots + exploration',
+    savedBefore.version === 8 &&
       savedBefore.equipment.sword === true &&
       savedBefore.equipment.cloak === true &&
       savedBefore.equipment.weapon === 'apprentice_sword' &&

@@ -1,6 +1,8 @@
 import { sessionPort } from './ports';
 import { residentCell } from '../../assets';
-import { townWeather, COLOR } from '../../data';
+import { townWeather, ANCHOR_PATROL_REWARD_POINTS, COLOR } from '../../data';
+import { anchorPatrolStatus, ST } from '../../story';
+import type { Change } from '../settlements/settle';
 import { planTownDialogue } from '../../dialogue';
 import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
@@ -16,6 +18,7 @@ export const townDialoguePort = sessionPort(
 
 export function createTownDialogue(
   session: ReturnType<typeof townDialoguePort>,
+  commit: (changes: readonly Change[]) => boolean,
 ) {
   function openNpcDialogue(n: PlayState['npcs'][number]): void {
     if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：桥修好了！北门东边蓝顶小屋的猫一直等你。');
@@ -27,11 +30,13 @@ export function createTownDialogue(
       stage,
       kills,
       epilogue,
+      anchorPatrolRewarded: session.flags.anchorPatrolRewarded,
       firstPageFinalized,
       fireLearned: fireLearned satisfies boolean,
       rewriteUnlocked,
       tidesDefended,
-      captured: n.id === 'aila' ? session.capturedStrongholds().length : 0,
+      captured: n.id === 'aila' || (n.id === 'mira' && stage === ST.EPILOGUE && epilogue)
+        ? session.capturedStrongholds().length : 0,
       coin,
       reserve: owed,
       gearStatus: n.id === 'mira' ? session.gearStatusLine() : '',
@@ -121,6 +126,21 @@ export function createTownDialogue(
           session.burst(n.x, n.y - 28, '#7fe7ff', 16);
           session.audio.play('levelup');
           session.reconcileProgress();
+          session.saveNow();
+          return;
+        }
+        case 'claimAnchorPatrol': {
+          const stage = session.quest.stage;
+          const captured = session.capturedStrongholds().length;
+          if (anchorPatrolStatus({ stage, captured, epilogue: session.flags.epilogue,
+            rewarded: session.flags.anchorPatrolRewarded }) !== 'ready') return;
+          if (!commit([session.story.prepareAnchorPatrol(stage, captured),
+            session.progression.preparePoints(ANCHOR_PATROL_REWARD_POINTS)])) {
+            session.addToast('巡守领奖未完成：请先使用技能点再试。', COLOR.gold);
+            return;
+          }
+          session.addToast(`巡守委托结清 · 技能点 +${ANCHOR_PATROL_REWARD_POINTS}`, COLOR.gold);
+          session.audio.play('quest');
           session.saveNow();
           return;
         }

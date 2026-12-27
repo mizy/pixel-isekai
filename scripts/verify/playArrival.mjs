@@ -76,13 +76,13 @@ export async function playArrival({
     activeSlot: s.activeSlot,
   });
   check(
-    'v7 save created at prologue start (stage 0, no gear, 0 coin, default slots)',
+    'v8 save created at prologue start (stage 0, no gear, 0 coin, default slots)',
     await page.evaluate(() => {
       const raw = window.localStorage.getItem('pixel-isekai-save-slot-0');
       const d = raw ? JSON.parse(raw) : null;
       return (
         !!d &&
-        d.version === 7 &&
+        d.version === 8 &&
         d.prologueSeen === false &&
         d.quest.stage === 0 &&
         d.items.coin === 0 &&
@@ -201,7 +201,7 @@ export async function playArrival({
     'prologue watched flag saved (v2)',
     await page.evaluate(() => {
       const d = JSON.parse(window.localStorage.getItem('pixel-isekai-save-slot-0'));
-      return d.version === 7 && d.prologueSeen === true && d.prologueMode === 'watched';
+      return d.version === 8 && d.prologueSeen === true && d.prologueMode === 'watched';
     }),
     null,
   );

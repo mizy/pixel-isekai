@@ -67,7 +67,7 @@ test('sword and area casts each settle duplicate live candidates once, ignoring 
   const m = { x: 10, y: 8, dead: false };
   const hits = [];
   const s = {
-    player: { ...origin, level: 1, attackStage: 2 }, actions: combat.createBattleActions(), get comboHits() { return this.actions.hits; }, skillRank: () => 1,
+    player: { ...origin, level: 1, attackStage: 2, attackElapsed: 0.2 }, actions: combat.createBattleActions(), get comboHits() { return this.actions.hits; }, skillRank: () => 1,
     activeCollision: () => ({isSolidAt: () => false}),
     activeMonsters: () => [m, m, { ...m, dead: true }], monsterCenterY: () => 0,
     weaponDef: () => ({ reach: 1, crit: 0, knockback: 1, comboScale: [1, 1, 1] }),
@@ -81,11 +81,14 @@ test('sword and area casts each settle duplicate live candidates once, ignoring 
   assert.equal(hits[0][3].crit, true);
   assert.equal(hits[0][3].stun, 0.45);
   assert.equal(s.comboHits, 1);
+  assert.equal(s.actions.swingContactAt, 0.2);
+  s.actions.beginSwing();
   s.activeCollision = () => ({isSolidAt: x => x > 3 && x < 7});
   createAttackResolution(s).applySwordHit();
   createSkillPhases(s).executeCrescent();
   assert.equal(hits.length, 2, 'wall shields both attacks');
   assert.equal(s.comboHits, 1);
+  assert.equal(s.actions.swingContactAt, null);
 });
 
 test('impact preserves immunity, tide knockback cap, stun and ward thresholds', () => {
@@ -146,7 +149,7 @@ function encounter(overrides = {}) {
   const roster = createMonsterRoster(createCpuArena(256), 1);
   roster.attach(boss);
   const s = {
-    dungeon: { monsters: [boss], data: { rooms: [{}, {}, { x: 0 }], width: 500, height: 500,
+    dungeon: { boss, monsters: [boss], data: { rooms: [{}, {}, { x: 0 }], width: 500, height: 500,
       bossSpawn: { x: 100, y: 100 }, moveWithCollision: noop } },
     player: { x: 170, y: 100 }, audio: { play: noop }, addFloater: noop, burst: noop,
     damagePlayer: amount => calls.push(amount), projectiles: [], entities: { projectile: shot => shot, monsterActions: roster.actions },

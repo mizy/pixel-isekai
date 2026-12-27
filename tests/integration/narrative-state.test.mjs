@@ -11,6 +11,7 @@ const { defaultSave, parseSaveJson } = await load('saves');
 const { createNightTides } = (
   await runnerImport(resolve('src/application/sessions/nightTides.ts'), { configFile: false })
 ).module;
+const { createSettlements } = (await runnerImport(resolve('src/application/settlements/settle.ts'), { configFile: false })).module;
 const { createTownDialogue } = (
   await runnerImport(resolve('src/application/sessions/townDialogue.ts'), { configFile: false })
 ).module;
@@ -64,7 +65,7 @@ test('Mira commits once per dialogue and clear rewards survive a save round trip
     items: { coin: 20 }, equipment: { sword: true }, side: 'idle',
     addToast() {}, burst() {}, audio: { play() {} }, saveNow() {},
   });
-  const { openNpcDialogue } = createTownDialogue(session);
+  const { openNpcDialogue } = createTownDialogue(session, createSettlements().commit);
   openNpcDialogue({ id: 'mira' });
   assert.equal(session.quest.stage, ST.WAKE);
   assert.equal(quests.startClear(), false);

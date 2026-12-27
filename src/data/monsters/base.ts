@@ -20,3 +20,6 @@ const bases = Object.freeze({
 export function monsterBase<K extends MonsterKind>(kind: K): (typeof bases)[K] {
   return bases[kind];
 }
+
+// Shared physical radius and timing for overworld elite telegraphs.
+export const ELITE_STRIKE = Object.freeze({ windup: 0.9, radius: 26, cooldown: 1.15, animation: 0.4 });

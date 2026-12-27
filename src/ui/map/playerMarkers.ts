@@ -1,5 +1,5 @@
 import {
-  H, PLACES, POIS, STRONGHOLDS, STRONGHOLD_BY_ID, TILE, W, strongholdAnchorPos, type StrongholdId,
+  COLOR, H, PLACES, POIS, STRONGHOLDS, STRONGHOLD_BY_ID, TILE, W, strongholdAnchorPos, type StrongholdId,
 } from '../../data';
 import type { UiMarker } from '../hud/status';
 
@@ -17,9 +17,9 @@ export type MapFacts = Readonly<{
   }>>>;
   poiFound: Readonly<Record<string, Readonly<{ found: boolean; opened: boolean }> | undefined>>;
   side: string;
-  waitingForPond: () => boolean;
-  point: (goal: 'pond' | 'anvil') => Point | undefined;
+  sideTarget: Point | null;
   target: Point | null;
+  patrolTarget?: Point | null;
 }>;
 
 export function playerMarkers(facts: MapFacts) {
@@ -48,35 +48,27 @@ export function playerMarkers(facts: MapFacts) {
       pos.y < facts.cam.y + H;
     markers.push({ x: pos.x, y: pos.y, color: '#ff5a6e', size: 4, blink: true });
   }
-  // 已发现的沿路发现点（v1.4）：未领奖励金色、已领取灰紫
+  // Gold = known and unfinished; green = visited repeatable; grey = completed once.
   for (const def of POIS) {
     const st = facts.poiFound[def.id];
     if (!st?.found) continue;
-    const done = st.opened && !((def.cooldownHours ?? 0) > 0);
+    const color = !st.opened ? '#ffd45a' : (def.cooldownHours ?? 0) > 0 ? '#a7e888' : '#8a86a0';
     markers.push({
       x: (def.tx + 0.5) * TILE,
       y: (def.tz + 0.5) * TILE,
-      color: done ? '#8a86a0' : '#ffd45a',
+      color,
       size: 2,
     });
   }
-  if (
-    facts.side === 'shore' ||
-    facts.side === 'hunt' ||
-    facts.side === 'forge' ||
-    facts.waitingForPond()
-  ) {
-    const goal = facts.side === 'forge' ? 'anvil' : 'pond';
-    const point = facts.point(goal);
-    if (point)
-      markers.push({
-        x: point.x,
-        y: point.y + (facts.side === 'hunt' ? 8 * TILE : 0),
-        color: '#ff9acb',
-        size: 3,
-        blink: true,
-      });
+  const sharedTarget = (facts.side === 'light' || facts.side === 'stone') && !!target && !!facts.sideTarget
+    && target.x === facts.sideTarget.x && target.y === facts.sideTarget.y;
+  if (facts.sideTarget && !sharedTarget) {
+    markers.push({ ...facts.sideTarget, color: COLOR.sideQuest, size: 3, blink: true });
   }
-  if (target) markers.push({ x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true });
-  return { markers, defending };
+  if (facts.patrolTarget) markers.push({ x: facts.patrolTarget.x, y: facts.patrolTarget.y, color: '#a7e888', size: 4, blink: true });
+  if (target) markers.push({
+    x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true,
+    ...(sharedTarget ? { outline: COLOR.sideQuest } : {}),
+  });
+  return { markers, defending, sharedTarget };
 }

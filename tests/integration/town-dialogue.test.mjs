@@ -8,13 +8,16 @@ const { createQuestFixture } = await load('quests');
 
 const { planTownDialogue } = await load('dialogue');
 const { ST } = await load('story');
+const { createProgression } = await load('progression');
+const { defaultSave, normalizeSave } = await load('saves');
+const { createSettlements } = (await runnerImport(resolve('src/application/settlements/settle.ts'), { configFile: false })).module;
 const { createTownDialogue } = (
   await runnerImport(resolve('src/application/sessions/townDialogue.ts'), { configFile: false })
 ).module;
 
 function talk(id, changes = {}) {
   return planTownDialogue(id, Object.freeze({
-    stage: ST.GEAR, kills: 0, epilogue: false, firstPageFinalized: false,
+    stage: ST.GEAR, kills: 0, epilogue: false, anchorPatrolRewarded: false, firstPageFinalized: false,
     fireLearned: false, rewriteUnlocked: false, captured: 0, tidesDefended: 0,
     coin: 20, reserve: 20, gearStatus: '缺短剑', hasSword: false, swordPrice: 12,
     hasOutfit: false, outfitPrice: 8, side: 'idle', sideGoal: '', ...changes,
@@ -33,7 +36,9 @@ test('Mira distinguishes registration, exact reserve, shortfall and active commi
   const short = talk('mira', { coin: 19 });
   assert.equal(short.after, 'coverGap');
   assert.deepEqual(short.lines.slice(1), exact.lines.slice(1));
-  assert.equal(talk('mira', { stage: ST.REPORT }).after, 'startClear');
+  const report = talk('mira', { stage: ST.REPORT });
+  assert.equal(report.after, 'startClear');
+  assert.match(report.lines[1], /镇东农田.*史莱姆.*金箭头/);
   const active = talk('mira', { stage: ST.CLEAR, kills: 2 });
   assert.equal(active.after, null);
   assert.equal(active.lines[0], '清剿委托还在：魔物 2/3。J 挥剑，K 火球；别硬扛。');
@@ -96,7 +101,7 @@ test('optional lines append in story order without leaking into later calls', ()
   assert.deepEqual(talk('unknown'), { kind: 'say', lines: ['……（对方朝你点了点头）'], after: null });
 });
 
-function scene(stage, coin = 20) {
+function scene(stage, coin = 20, commit = createSettlements().commit) {
   const events = [];
   const progress = createQuestFixture();
   Object.assign(progress.quest, { stage, kills: 2 });
@@ -104,6 +109,7 @@ function scene(stage, coin = 20) {
     ...progress, ...createStoryFixture(), items: { coin }, equipment: { sword: false },
     heroPortrait: () => 'hero', gearStatusLine: () => '缺短剑', economy: () => ({ reserve: 20 }),
     side: 'idle', sideGoal: () => '', hasAdventurerOutfit: () => true,
+    progression: createProgression(), capturedStrongholds: () => [],
     say: (name, portrait, lines, finish) => events.push({ name, portrait, lines, finish }),
     openShop: id => events.push(id),
     buySwordFromGeln: () => events.push('buy'),
@@ -111,7 +117,7 @@ function scene(stage, coin = 20) {
     inventory: { grant: reward => events.push(reward) },
     addToast() {}, burst() {}, audio: { play() {} }, saveNow: () => events.push('save'),
   };
-  const { openNpcDialogue } = createTownDialogue(session);
+  const { openNpcDialogue } = createTownDialogue(session, commit);
   return { session, events, open: id => openNpcDialogue({ id, name: 'NPC', portrait: 'face', x: 3, y: 4 }) };
 }
 
@@ -153,4 +159,74 @@ test('Mira settles only after speech and uses the current balance for the top-up
     stage: ST.CLEAR, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false,
   });
   assert.deepEqual(events.slice(7), [{ potion: 1 }, 'save']);
+});
+
+test('Mira offers the voluntary four-anchor patrol only in epilogue, ready reward is explicit', () => {
+  const active = talk('mira', { stage: ST.EPILOGUE, epilogue: true, captured: 2 });
+  assert.equal(active.after, null);
+  assert.match(active.lines.join(''), /2\/4.*2 技能点/);
+  assert.match(active.lines.join(''), /下一页还没画出来/);
+  assert.equal(talk('mira', { stage: ST.FINALE, captured: 4 }).after, null);
+  assert.equal(talk('mira', { stage: ST.EPILOGUE, epilogue: true, captured: 4 }).after, 'claimAnchorPatrol');
+  assert.equal(talk('mira', { stage: ST.EPILOGUE, epilogue: true, captured: 4, anchorPatrolRewarded: true }).after, null);
+});
+
+test('patrol reward rechecks loss before dialogue settles, then commits two points and flag once', () => {
+  const { open, events, session } = scene(ST.EPILOGUE);
+  session.story.enterEpilogue();
+  let owned = ['camp', 'gate', 'pond', 'ruins'];
+  session.capturedStrongholds = () => owned;
+  open('mira');
+  const claim = events.at(-1).finish;
+  owned = owned.slice(0, 3);
+  claim();
+  assert.equal(session.progression.read().skillPoints, 0);
+  assert.equal(session.flags.anchorPatrolRewarded, false);
+  assert.equal(events.filter(e => e === 'save').length, 0);
+  owned = ['camp', 'gate', 'pond', 'ruins'];
+  open('mira');
+  const finish = events.at(-1).finish;
+  finish();
+  finish();
+  assert.equal(session.progression.read().skillPoints, 2);
+  assert.equal(session.flags.anchorPatrolRewarded, true);
+  assert.equal(events.filter(e => e === 'save').length, 1);
+  const save = defaultSave();
+  save.flags = { ...session.flags };
+  save.skillPoints = session.progression.read().skillPoints;
+  const roundTrip = normalizeSave(JSON.parse(JSON.stringify(save)));
+  assert.equal(roundTrip.flags.anchorPatrolRewarded, true);
+  assert.equal(roundTrip.skillPoints, 2);
+  const restored = scene(ST.EPILOGUE);
+  restored.session.story.restore(roundTrip.flags);
+  restored.session.capturedStrongholds = () => owned;
+  restored.session.progression.restore({ ...restored.session.progression.read(), skillPoints: roundTrip.skillPoints });
+  restored.open('mira');
+  assert.equal(restored.events.at(-1).finish, undefined);
+  assert.equal(restored.session.progression.read().skillPoints, 2);
+  delete save.flags.anchorPatrolRewarded;
+  assert.equal(normalizeSave(save).flags.anchorPatrolRewarded, false);
+});
+
+test('patrol transaction refuses a full points balance and rolls both owners back on a failed settlement', () => {
+  const full = scene(ST.EPILOGUE);
+  full.session.story.enterEpilogue();
+  full.session.capturedStrongholds = () => ['camp', 'gate', 'pond', 'ruins'];
+  full.session.progression.grantPoints(998);
+  full.open('mira');
+  full.events.at(-1).finish();
+  assert.equal(full.session.flags.anchorPatrolRewarded, false);
+  assert.equal(full.session.progression.read().skillPoints, 998);
+  assert.equal(full.events.filter(e => e === 'save').length, 0);
+  const { commit } = createSettlements();
+  const failure = scene(ST.EPILOGUE, 20, changes => commit([...changes, {
+    valid: () => true, apply() { throw new Error('settlement failure'); }, rollback() {},
+  }]));
+  failure.session.story.enterEpilogue();
+  failure.session.capturedStrongholds = () => ['camp', 'gate', 'pond', 'ruins'];
+  failure.open('mira');
+  assert.throws(() => failure.events.at(-1).finish(), /settlement failure/);
+  assert.equal(failure.session.progression.read().skillPoints, 0);
+  assert.equal(failure.session.flags.anchorPatrolRewarded, false);
+  assert.equal(failure.events.filter(e => e === 'save').length, 0);
 });

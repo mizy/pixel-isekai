@@ -12,13 +12,14 @@ pnpm ai-art:generate / pnpm ai-art:build / pnpm ai-env:generate / pnpm ai-env:bu
 pnpm typecheck && pnpm build
 pnpm preview --port 5184 --strictPort
 pnpm playtest                # node scripts/playtest.mjs http://localhost:5184
+node tests/e2e/valley-terrain.mjs # P1 第二页真实 atlas/canvas 区块研发验收，非玩家入口
 node scripts/ai-art/generate.mjs --only hero,hero-civil --asset actions  # v1.6 动作表（豆包）
 pnpm ai-art:build -- --only hero,hero-civil                              # 切片动作表 + 行走表/头像
 ```
 
 回归依赖本机 Chrome 和项目内的 playwright-core。`scripts/playtest-v17.mjs` 使用隔离槽位覆盖交易、支线、存档异常、地图分块与碰撞。回归中使用测试夹具，正常输入 E2E 独立验收。
 
-`scripts/playtest.mjs` 覆盖：标题（v1.2 菜单 + v1.6 动作表加载）→ 新游戏/槽位（v7 存档默认字段）→ 现代幕 key art/热点/手机相机特写/便签/窗/画布/转场（或跳过回放卡）→ 落镇冲锋衣（J/K 拦截、0 金币、0 药水、无剑无魔法）→ 罗兰/世界边缘劝回 → 米拉登记预支 20 → 格伦买剑（J 解锁）→ 莉莉买衣（换装、0 金币、冲锋衣入包）→ 露娜学火球（K 解锁）→ 米拉接清剿 + 试用药 → 首次击杀/17 秒刷新 → 3 杀尾款 → **v1.6 自动锁定/3 段连击/跳斩/火球自动瞄准** → 地牢入口 → 艾拉 → 技能点/像素改写 → **技能页 3 槽切换与技能升级数值** → 两处据点 → reload → 夜潮守住/失败/加固/修补/补给 → 地牢/哥布林王三阶段/镇子定稿 → 行囊/卷轴/**装备页武器购买切换与时装切换**/商店/暂停/帮助/音效/药水/采药 → 存档导出/非法导入/v1 旧档迁移（推导 v5 武器/时装/技能槽）/合法导入/删除/读取 → 终章（8:47 惊醒）→ 通关画面 → 后日谈（传送门/卷轴 v1.2 口径）→ reload → 触屏 844×390（8 键布局/紧凑 HUD/触屏跳斩/跳过回放卡/对话隐藏控件）。报告：`.shots/playtest-v17-report.json`、`.verify/v17-playtest-report.json`、`.verify/v17-exported-save-slot1.json`；截图 `.shots/v17-*.png`。
+`scripts/playtest.mjs` 覆盖：标题（v1.2 菜单 + v1.6 动作表加载）→ 新游戏/槽位（v8 存档默认字段）→ 现代幕 key art/热点/手机相机特写/便签/窗/画布/转场（或跳过回放卡）→ 落镇冲锋衣（J/K 拦截、0 金币、0 药水、无剑无魔法）→ 罗兰/世界边缘劝回 → 米拉登记预支 20 → 格伦买剑（J 解锁）→ 莉莉买衣（换装、0 金币、冲锋衣入包）→ 露娜学火球（K 解锁）→ 米拉接清剿 + 试用药 → 首次击杀/17 秒刷新 → 3 杀尾款 → **v1.6 自动锁定/3 段连击/跳斩/火球自动瞄准** → 地牢入口 → 艾拉 → 技能点/像素改写 → **技能页 3 槽切换与技能升级数值** → 两处据点 → reload → 夜潮守住/失败/加固/修补/补给 → 地牢/哥布林王三阶段/镇子定稿 → 行囊/卷轴/**装备页武器购买切换与时装切换**/商店/暂停/帮助/音效/药水/采药 → 存档导出/非法导入/v1 旧档迁移（推导 v5 武器/时装/技能槽）/合法导入/删除/读取 → 终章（8:47 惊醒）→ 通关画面 → 后日谈（传送门、河谷往返、北桥修复、渡口选择与守卫）→ reload → 触屏 844×390（8 键布局/紧凑 HUD/触屏跳斩/跳过回放卡/对话隐藏控件）。报告：`.shots/playtest-v17-report.json`、`.verify/v17-playtest-report.json`、`.verify/v17-exported-save-slot1.json`；截图 `.shots/v17-*.png`。
 
 ## 架构约束与夹具
 
@@ -159,3 +160,7 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ### v1.15.6 场景切换
 
 运行 `node --test tests/integration/{scene-commit,skill-phases}.test.mjs` 及完整 `pnpm test`。正式构建按上文验证主线、基础玩法、补绘、地牢往返、存档和工坊。记录环境、正常游戏操作与实际结果，单列模拟环境和未覆盖设备。
+
+### v1.15.7 河谷与场景合流
+
+运行 `pnpm test` 检查 v1–v7 旧档和 v8 区域数据、河谷指令的场景代次、地形替换与展示快照。用 `pnpm build` 生成生产包，启动本地预览后运行 `pnpm playtest <预览地址>` 和 `node tests/e2e/prologue-onboarding.mjs <预览地址>`。另运行 `node tests/e2e/valley-terrain.mjs` 检查真实地形与小地图，运行 `node tests/e2e/foundation.mjs`、`node tests/e2e/living-pages.mjs` 复查基础操作和补绘。

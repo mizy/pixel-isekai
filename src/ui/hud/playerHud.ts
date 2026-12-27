@@ -1,6 +1,6 @@
 import {
-  ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
-  STRONGHOLDS, STRONGHOLD_BY_ID, WORLD, type ActiveSkillId, type StrongholdId,
+  ACTIVE_SKILL_BY_ID, EXPLORE_GRID, POIS, POI_TOTAL, SKILL_SLOT_LABELS, STABILITY_MAX,
+  STRONGHOLDS, STRONGHOLD_BY_ID, TILE, WORLD, strongholdAnchorPos, type ActiveSkillId, type StrongholdId,
 } from '../../data';
 import { playerMarkers, type MapFacts } from '../map/playerMarkers';
 import type { HudData } from './status';
@@ -19,6 +19,8 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   playing: boolean;
   navigation?: boolean;
   combatAlpha?: number;
+  /** Only the finalized first page may surface optional known unfinished POIs. */
+  epilogue?: boolean;
   touch: boolean;
   hintBarT: number;
   bannerT: number;
@@ -30,10 +32,12 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   now: number;
   timeLeft: number;
   waveLeft: number;
+  tideExpiry: Readonly<{ additionalLoss: number; lost: boolean }> | null;
   clockLabel: string;
   regionName: string;
   portraitIndex?: number;
   herb: number;
+  potions: number;
   ink: number;
   minimap: HudData['minimap'];
   tidesDefended: number;
@@ -48,9 +52,37 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   lockTarget: Readonly<{ dead: boolean; name: string }> | null;
 }>;
 
+function directionDistance(player: MapFacts['cam'], target: NonNullable<MapFacts['sideTarget']>) {
+  const dx = target.x - player.x;
+  const dy = target.y - player.y;
+  const distance = Math.round(Math.hypot(dx, dy) / TILE);
+  if (distance <= 1) return '附近';
+  const directions = ['东', '东南', '南', '西南', '西', '西北', '北', '东北'] as const;
+  const index = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+  return `${directions[index]} ${distance} 格`;
+}
+
+function knownPendingPoi(facts: PlayerHudFacts): HudData['knownPoi'] {
+  if (!facts.epilogue || !facts.playing || facts.attack || facts.target || facts.patrolTarget) return null;
+  let best: { name: string; x: number; y: number; distance: number } | null = null;
+  let count = 0;
+  for (const def of POIS) {
+    const state = facts.poiFound[def.id];
+    if (!state?.found || state.opened) continue;
+    count++;
+    const x = (def.tx + 0.5) * TILE, y = (def.tz + 0.5) * TILE;
+    const distance = Math.round(Math.hypot(x - facts.player.x, y - facts.player.y) / TILE);
+    // Ties in displayed whole tiles use the fixed authored order, not object/save key order.
+    if (!best || distance < best.distance) best = { name: def.name, x, y, distance };
+  }
+  if (!best) return null;
+  const direction = directionDistance(facts.player, best);
+  return { count, name: best.name, direction: direction === '附近' ? direction : direction + '（直线）' };
+}
+
 export function playerHud(facts: PlayerHudFacts): HudData {
   const { player: p, quest: q } = facts;
-  const { markers, defending } = playerMarkers(facts);
+  const { markers, defending, sharedTarget } = playerMarkers(facts);
   const prompt = facts.playing && !defending ? facts.currentPrompt() : null;
   const caps = facts.captured;
   const nextIn = Math.max(0, (facts.nextTideAbs - facts.now) * 14);
@@ -58,6 +90,8 @@ export function playerHud(facts: PlayerHudFacts): HudData {
   const nextLabel = `${String(nh).padStart(2, '0')}:00`;
   let tideLine = `下一夜潮 ${nextLabel} · ${Math.ceil(nextIn)}秒`;
   let tideAlert = false;
+  let tideDirection = '';
+  let tideRisk = '';
   let strongholdLine = '暂无据点 · 落墨定稿可定住一方';
   if (facts.attack) {
     const def = STRONGHOLD_BY_ID[facts.attack];
@@ -66,6 +100,14 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     tideAlert = true;
     tideLine = `夜潮！${def.name} · ${Math.ceil(facts.timeLeft)}秒`;
     strongholdLine = `擦除团剩 ${facts.waveLeft} 只 · 稳定 ${st.stability}/${maxStab}`;
+    const direction = directionDistance(p, strongholdAnchorPos(def));
+    tideDirection = direction === '附近' ? '墨锚附近' : `墨锚 ${direction}（直线）`;
+    if (facts.tideExpiry) {
+      const { lost, additionalLoss } = facts.tideExpiry;
+      tideRisk = lost ? '超时失守 · 清完可守住'
+        : additionalLoss === 0 ? '已受损 · 超时不再扣 · 守住恢复'
+        : '超时稳定度 -1 · 清完可守住';
+    }
   } else if (caps.length > 0) {
     let pick = caps[0]!;
     for (const id of caps) {
@@ -78,6 +120,7 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     const st = facts.strongholds[pick]!;
     strongholdLine = `${STRONGHOLD_BY_ID[pick].name} 稳定 ${st.stability}/${STABILITY_MAX[st.anchorLevel as 1 | 2]}`;
   }
+  const sideGoal = tideAlert || facts.side === 'lit' || facts.side === 'engraved' ? '' : facts.sideGoal();
   return {
     navigation: facts.navigation || tideAlert,
     combatAlpha: defending || facts.lockTarget ? 1 : facts.combatAlpha,
@@ -91,11 +134,15 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     clockLabel: facts.clockLabel,
     regionName: facts.regionName,
     portraitIndex: facts.portraitIndex,
-    sideGoal: tideAlert || facts.side === 'lit' || facts.side === 'engraved' ? '' : facts.sideGoal(),
+    sideGoal,
+    sideHint: sideGoal && facts.sideTarget ? directionDistance(p, facts.sideTarget) : '',
+    sideShared: !!sideGoal && sharedTarget,
+    knownPoi: knownPendingPoi(facts),
     questTitle: q.title,
     questLines: q.lines,
     questProgress: q.progress,
     herbs: facts.herb,
+    potions: facts.potions,
     prompt,
     minimap: facts.minimap,
     playerX: p.x,
@@ -111,6 +158,8 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     territoryLine: `据点 ${caps.length}/${STRONGHOLDS.length} · 墨 ${facts.ink} · 守夜 ${facts.tidesDefended}`,
     tideLine,
     tideAlert,
+    tideDirection,
+    tideRisk,
     defending,
     strongholdLine,
     exploredRows: facts.exploredRows,

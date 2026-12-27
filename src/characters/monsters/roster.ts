@@ -110,6 +110,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       return false;
     pool.write(monster, 'stunT', Math.max(0, monster.stunT - dt));
     pool.row(monster).moving = false;
+    if ((monster.eliteWindup ?? 0) > 0) pool.row(monster).eliteWindup = 0;
     if (monster.role === 'boss') {
       pool.row(monster).bossTelegraph = 0;
       pool.row(monster).bossMove = null;
@@ -120,6 +121,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (!has(monster) || monster.dead) return false;
     commands.delete(pool.row(monster));
     pool.row(monster).dead = true;
+    if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
     pool.write(monster, 'hp', 0);
     pool.row(monster).respawnT =
       permanent || monster.role === 'tide' || monster.role === 'boss'
@@ -134,6 +136,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     const alive = !monster.dead;
     commands.delete(pool.row(monster));
     pool.row(monster).dead = true;
+    if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
     pool.write(monster, 'hp', 0);
     pool.row(monster).respawnT = Infinity;
     return alive;
@@ -187,6 +190,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         pool.write(monster, 'flashT', 0.25);
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
+        if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
         return snapshot('respawned', monster);
       }
       return snapshot('dead', monster);

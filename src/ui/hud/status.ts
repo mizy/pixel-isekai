@@ -1,6 +1,6 @@
 import { drawVitals, plaque } from './vitals';
 import type { QuestGuide } from '../quests/guide';
-import { drawQuestTracker } from '../quests/tracker';
+import { drawQuestTracker, type KnownPoiView } from '../quests/tracker';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
 import { COLOR, CONTROL_ICONS, W } from '../../data';
@@ -12,6 +12,7 @@ export interface UiMarker {
   color: string;
   size?: number;
   blink?: boolean;
+  outline?: string;
 }
 
 export interface HudSkillSlot {
@@ -43,10 +44,16 @@ export interface HudData {
   clockLabel: string;
   regionName: string;
   sideGoal: string;
+  /** 与小地图粉色支线标记同一目标的方位和直线距离，不是可通行路径。 */
+  sideHint?: string;
+  sideShared?: boolean;
+  /** Only already discovered, not yet completed POIs; no route claim or undiscovered coordinates. */
+  knownPoi?: KnownPoiView | null;
   questTitle: string;
   questLines: readonly string[];
   questProgress: string;
   herbs: number;
+  potions: number;
   prompt: string | null;
   minimap: HTMLCanvasElement;
   playerX: number;
@@ -64,6 +71,9 @@ export interface HudData {
   territoryLine: string;
   tideLine: string;
   tideAlert: boolean;
+  /** 与受袭墨锚红标一致的方位、直线距离和当前失败后果。 */
+  tideDirection: string;
+  tideRisk: string;
   /** 受袭的墨锚在玩家视野内，收起探索提示。 */
   defending: boolean;
   strongholdLine: string;
@@ -127,6 +137,18 @@ export function drawSkillBar(
   }
 }
 
+function drawFerryClue(ctx: CanvasRenderingContext2D, d: HudData, touch: boolean): void {
+  if (!d.sideGoal || d.tideAlert) return;
+  // 两行只占原HUD顶部安全区，粉标/方位来自同一支线目标，金色主线箭头保持不变。
+  const x = touch ? 164 : 174;
+  const w = touch ? 206 : 178;
+  const center = x + w / 2;
+  drawInnerBox(ctx, x, 7, w, 28, 0.75);
+  const title = `渡口支线 · ${d.sideShared ? '与主线同一墨锚' : d.sideHint || '可选'}`;
+  drawText(ctx, title, center, 9, 9, COLOR.sideQuest, 'center', 800);
+  drawText(ctx, d.sideGoal, center, 21, 10, COLOR.text, 'center', 600);
+}
+
 function drawMinimap(
   ctx: CanvasRenderingContext2D,
   d: HudData,
@@ -177,8 +199,16 @@ function drawMinimap(
     }
     ctx.fillStyle = m.color;
     ctx.fillRect(cx, cy, sz, sz);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillRect(cx, cy, Math.min(2, sz), Math.min(2, sz));
+    // A two-pixel POI must retain its own color rather than turn entirely white.
+    if (sz >= 3) {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillRect(cx, cy, Math.min(2, sz), Math.min(2, sz));
+    }
+    if (m.outline) {
+      ctx.strokeStyle = m.outline;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - 1.5, cy - 1.5, sz + 3, sz + 3);
+    }
   }
   const ppx = Math.round(mx + d.playerX * sc);
   const ppy = Math.round(my + d.playerY * sc);
@@ -188,6 +218,20 @@ function drawMinimap(
   ctx.fillRect(ppx - 3, ppy - 3, 7, 7);
   ctx.fillStyle = COLOR.cyan;
   ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
+  // 全局小地图在镇内尺度下，支线点会与玩家方框重叠。按真实坐标保留粉色轮廓，
+  // 不挪动点、不遮盖玩家中心，远处仍沿用原有方块与脉冲。
+  for (const m of d.markers) {
+    if (m.color !== COLOR.sideQuest && m.outline !== COLOR.sideQuest) continue;
+    const sx = Math.round(mx + m.x * sc);
+    const sy = Math.round(my + m.y * sc);
+    if (Math.abs(sx - ppx) > 5 || Math.abs(sy - ppy) > 5) continue;
+    ctx.strokeStyle = COLOR.sideQuest;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(sx - 4.5, sy - 4.5, 9, 9);
+    // 如果支线轮廓穿过玩家中心，重绘其原有青色定位点。
+    ctx.fillStyle = COLOR.cyan;
+    ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
+  }
   if (showDiscovery)
     drawText(ctx, d.discoveryLine, mx + ms / 2, my + ms + 4, 8, COLOR.textDim, 'center', 600, false);
 }
@@ -214,24 +258,25 @@ function drawTouchHud(
 
   if (d.navigation) {
   // 右上：小地图 + 任务标题一行
-  drawPanel(ctx, a.panel, 378, 6, 96, 112);
+  drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : 112);
   drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
   drawMinimap(ctx, d, 386, 23, 80, time, false);
   drawQuestTracker(ctx, a, d, true);
 
-  if (d.sideGoal && !d.tideAlert) {
-    drawInnerBox(ctx, 164, 9, 160, 20, 0.75);
-    drawText(ctx, '渡口 · ' + d.sideGoal, 244, 13, 10, '#ffd494', 'center');
-  }
+  drawFerryClue(ctx, d, true);
   }
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
     const blink = Math.floor(time * 4) % 2 === 0;
-    drawPanel(ctx, a.panel, 160, 6, 160, 38);
+    // Use the gap between the left status bars and right minimap; no extra floating panel.
+    const tideCenter = 264;
+    drawPanel(ctx, a.panel, 160, 6, 208, 65);
     ctx.fillStyle = blink ? 'rgba(255,107,107,0.3)' : 'rgba(255,107,107,0.12)';
-    ctx.fillRect(164, 10, 152, 14);
-    drawText(ctx, d.tideLine, W / 2, 11, 10, '#ffd0d0', 'center', 700, false);
-    drawText(ctx, d.strongholdLine, W / 2, 26, 10, COLOR.text, 'center', 600, false);
+    ctx.fillRect(164, 10, 200, 14);
+    drawText(ctx, d.tideLine, tideCenter, 11, 11, '#ffd0d0', 'center', 700, false);
+    drawText(ctx, d.strongholdLine, tideCenter, 26, 11, COLOR.text, 'center', 600, false);
+    if (d.tideDirection) drawText(ctx, d.tideDirection, tideCenter, 40, 10, COLOR.text, 'center', 700, false);
+    if (d.tideRisk) drawText(ctx, d.tideRisk, tideCenter, 53, 11, '#ffe4a3', 'center', 600, false);
   }
 
   // 交互提示（紧凑）
@@ -263,10 +308,12 @@ export function drawHud(
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
   if (d.navigation) {
   if (d.captured > 0 || d.tideAlert || d.ink > 0) {
-    plaque(ctx, 6, 54, 166, 43);
-    drawText(ctx, d.territoryLine, 13, 59, 9, COLOR.gold, 'left', 700, false);
-    drawText(ctx, d.tideLine, 13, 71, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
-    drawText(ctx, d.strongholdLine, 13, 83, 9, COLOR.textDim, 'left', 500, false);
+    plaque(ctx, 6, 67, 166, d.tideAlert ? 67 : 43);
+    drawText(ctx, d.territoryLine, 13, 72, 9, COLOR.gold, 'left', 700, false);
+    drawText(ctx, d.tideLine, 13, 84, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
+    drawText(ctx, d.strongholdLine, 13, 96, 9, COLOR.textDim, 'left', 500, false);
+    if (d.tideAlert && d.tideDirection) drawText(ctx, d.tideDirection, 13, 108, 9, COLOR.text, 'left', 700, false);
+    if (d.tideAlert && d.tideRisk) drawText(ctx, d.tideRisk, 13, 120, 9, '#ffe4a3', 'left', 600, false);
   }
 
   plaque(ctx, 360, 6, 114, 116);
@@ -276,10 +323,7 @@ export function drawHud(
 
   drawQuestTracker(ctx, a, d, false);
 
-  if (d.sideGoal) {
-    drawInnerBox(ctx, 188, 10, 148, 22, 0.75);
-    drawText(ctx, '渡口 · ' + d.sideGoal, 262, 15, 10, '#ffd494', 'center');
-  }
+  drawFerryClue(ctx, d, false);
   } else drawText(ctx, d.clockLabel, 460, 12, 10, COLOR.gold, 'right');
   ctx.save();
   ctx.globalAlpha = d.combatAlpha ?? 1;

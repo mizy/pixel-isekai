@@ -10,6 +10,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let target: Monster | null = null;
   let remaining = 0, freeze = 0, hits = 0;
   let buffered = false;
+  let contactAt: number | null = null;
   let jumpTime = 0, dashTime = 0;
   let jump: Readonly<Jump> | null = null;
   let dash: Readonly<Dash> | null = null;
@@ -19,6 +20,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     target = jump = dash = null;
     remaining = freeze = 0;
     buffered = false;
+    contactAt = null;
     contacts.clear();
   }
   let closed = false;
@@ -29,6 +31,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get buffered() { return buffered; },
     get freeze() { return freeze; },
     get hits() { return hits; },
+    get swingContactAt() { return contactAt; },
     get jump() { return jump; },
     get dash() { return dash; },
     lock(next: Monster | null, seconds = 0) {
@@ -38,7 +41,12 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
       remaining = next ? seconds : 0;
     },
     buffer(value: boolean) { if (!closed) buffered = value; },
-    hit() { if (!closed) hits++; },
+    beginSwing() { if (!closed) contactAt = null; },
+    hit(elapsed?: number) {
+      if (closed) return;
+      hits++;
+      if (contactAt === null && elapsed !== undefined && Number.isFinite(elapsed) && elapsed >= 0) contactAt = elapsed;
+    },
     resetHits() { hits = 0; },
     stop(seconds: number, stagger: number) {
       if (closed) return;

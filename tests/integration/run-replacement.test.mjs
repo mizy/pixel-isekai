@@ -454,3 +454,19 @@ test('v6 and v7 loads reveal the player neighborhood before a tick, including ab
     assert.deepEqual(g.collectSave(1).explored, rows);
   }
 });
+
+test('a traveler choice refreshes a frozen discovery view without reopening or changing the reward', async t => {
+  const { presentationFor } = (await runnerImport(resolve('src/application/sessions/presentation.ts'), { configFile: false })).module;
+  const { game } = setup(t).current();
+  const row = game.poiState('traveler_forest');
+  row.found = row.opened = true;
+  const read = presentationFor(game);
+  const initial = read.poiFound;
+  row.travelerOutcome = 'directed';
+  const current = read.poiFound;
+  assert.equal(initial.traveler_forest.travelerOutcome, undefined);
+  assert.equal(current.traveler_forest.travelerOutcome, 'directed');
+  assert.equal(current.traveler_forest.opened, true);
+  assert.equal(Reflect.set(current.traveler_forest, 'travelerOutcome', 'helped'), false);
+  assert.equal(read.poiFound, current);
+});

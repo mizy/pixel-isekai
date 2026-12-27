@@ -93,7 +93,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     tx: 202,
     tz: 66,
     verb: '垂钓',
-    text: ['南岸的浅滩上搁着一截旧木栈桥，湖面浮着两轮月亮。', '你甩下鱼线，水波一圈圈荡开。'],
+    text: ['南岸的浅滩上搁着一截旧木栈桥，湖面浮着两轮月亮。', '你甩下鱼线，等鱼漂有动静再收竿。'],
     repeatReward: { herb: 1 },
     cooldownHours: 2,
     oneTimeReward: { coin: 2 },
@@ -125,7 +125,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     tx: 114,
     tz: 82,
     verb: '垂钓',
-    text: ['溪水清得能看见底下的鹅卵石，一根木桩上还拴着半截鱼线。', '你借了那根鱼线，在溪边坐了一会儿。'],
+    text: ['溪水清得能看见底下的鹅卵石，一根木桩上还拴着半截鱼线。', '你借了那根鱼线，等鱼漂有动静再收竿。'],
     repeatReward: { herb: 1 },
     cooldownHours: 2,
     oneTimeReward: { coin: 2 },
@@ -233,7 +233,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     verb: '垂钓',
     text: [
       '木桥下游的河湾水势平缓，岸边插着一根不知道谁留下的钓竿。',
-      '你握着钓竿等了一会儿，河面映着这一页的尽头。',
+      '河面映着这一页的尽头。你握住钓竿，观察鱼漂。',
     ],
     repeatReward: { herb: 1 },
     cooldownHours: 2,
@@ -273,10 +273,54 @@ export const POIS: readonly PoiDef[] = freezeData([
 export const POI_BY_ID: Readonly<Record<string, PoiDef>> = Object.freeze(Object.fromEntries(POIS.map((p) => [p.id, p])));
 export const POI_TOTAL = POIS.length;
 
+// The former watchkeeper's two authored POIs share one narrow, visible trail.
+// Waypoints use tile coordinates; endpoints stay bound to the actual POI definitions.
+export const FOREST_TRAIL_POINTS = Object.freeze([
+  Object.freeze({ tx: POI_BY_ID.stele_forest!.tx, tz: 162 }),
+  Object.freeze({ tx: POI_BY_ID.stele_forest!.tx, tz: POI_BY_ID.stele_forest!.tz }),
+  Object.freeze({ tx: POI_BY_ID.stele_forest!.tx, tz: 173 }),
+  Object.freeze({ tx: 288, tz: 173 }),
+  Object.freeze({ tx: 288, tz: 180 }),
+  Object.freeze({ tx: POI_BY_ID.chest_forest!.tx, tz: 180 }),
+  Object.freeze({ tx: POI_BY_ID.chest_forest!.tx, tz: POI_BY_ID.chest_forest!.tz }),
+]);
+
+/** The order-independent story uses the existing opened receipts, never a new reward or quest flag. */
+export function forestTrailClue(id: string, steleOpened: boolean, chestOpened: boolean): readonly string[] | null {
+  if (id === 'stele_forest') return chestOpened ? [
+    '你把箱底的油纸与碑脚的墨滴对上了。这里曾有一名守夜人，留下记号，怕归来的伙伴认不出林道。',
+    '原来这不是藏宝图，而是一条留给后来人的归路。',
+  ] : [
+    '碑脚还有一行浅刻：「沿碑旁的旧土路南行，转弯入林。老树根下，备着给归人的补给。」',
+  ];
+  if (id === 'chest_forest') return steleOpened ? [
+    '箱底油纸上印着与断碑脚下一样的墨滴。',
+    '「若我没能回镇，至少把归路留给后来的人。」原来守夜人留下的是一份不求回报的补给。',
+  ] : [
+    '箱底夹着张油纸：「若我没能回镇，至少把归路留给后来的人。」',
+    '纸背画着断碑和一滴墨，旁注「林道旧土路北端」。也许那里有这段故事的前半句。',
+  ];
+  return null;
+}
+
+
+export type ForestTravelerOutcome = 'helped' | 'rested' | 'directed';
+export const FOREST_TRAVELER_ID = 'traveler_forest';
+export function forestTravelerOutcome(value: unknown): ForestTravelerOutcome | undefined {
+  return value === 'helped' || value === 'rested' || value === 'directed' ? value : undefined;
+}
+export function forestTravelerPresentation(outcome: ForestTravelerOutcome | undefined) {
+  if (outcome === 'directed' || outcome === 'rested') return { name: '旅人路标', verb: '查看', kind: 'stele' as const };
+  if (outcome === 'helped') return { name: '受助旅人', verb: '交谈', kind: 'traveler' as const };
+  return { name: '迷路旅人', verb: '交谈', kind: 'traveler' as const };
+}
+
 export interface PoiSave {
   found: boolean;
   /** 一次性内容是否已领取（可重复交互点：首次奖励是否已拿） */
   opened: boolean;
   /** 可重复交互点的下次可用时间（绝对游戏小时） */
   usedAbs: number;
+  /** 林道旅人的可选后日谈结果，旧档未选择则省略。 */
+  travelerOutcome?: ForestTravelerOutcome;
 }

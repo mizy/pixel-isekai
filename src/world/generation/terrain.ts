@@ -32,29 +32,17 @@ export function paintMotion(ctx: CanvasRenderingContext2D, x: number, y: number,
   }
 }
 
-export function terrain(context: ReturnType<typeof districts>): World {
-  const {
-    decor,
-    walls,
-    paving,
-    ground,
-    query,
-    moveWithCollision,
-    lamps,
-    buildings,
-    stalls,
-    props,
-    getG,
-    tileset,
-    tileSrcPx,
-    turf,
-    entries,
-    fronts,
-    districts,
-    clearDecorationFrames,
-    visibleDecorations,
-    scenery,
-  } = context;
+type SurfaceContext = Pick<ReturnType<typeof districts>,
+  'decor' | 'walls' | 'paving' | 'ground' | 'buildings' | 'stalls' | 'getG' |
+  'tileset' | 'tileSrcPx' | 'turf' | 'entries' | 'fronts' | 'districts'>;
+
+export type TerrainSurface = Pick<World, 'visitMotion' | 'clearTerrain' | 'disposeTerrain' | 'drawMotion' | 'drawStatic' | 'visibleTerrainChunks' | 'miniCanvas' | 'cachedChunks'>;
+
+export function terrainSurface(context: SurfaceContext, size = NS, regionId = 'terrain'): TerrainSurface {
+  const { decor, walls, paving, ground, buildings, stalls, getG,
+    tileset, tileSrcPx, turf, entries, fronts, districts } = context;
+  if (!Number.isSafeInteger(size) || size < 1 || size % CHUNK_TILES || ground.length !== size * size)
+    throw new RangeError('Invalid terrain surface grid');
 
   const water = (t: number) => t === T.WATER || t === T.WATER_DEEP;
   const meadow = (t: number) => t <= T.FOREST || t === T.FLOWERS;
@@ -148,11 +136,11 @@ export function terrain(context: ReturnType<typeof districts>): World {
     const phase = Math.floor(time * (low ? 3 : 8));
     for (
       let tz = Math.max(0, Math.floor((camY - 4) / TILE));
-      tz <= Math.min(NS - 1, (camY + H + 4) / TILE);
+      tz <= Math.min(size - 1, (camY + H + 4) / TILE);
       tz++
     ) {
-      for (let tx = Math.max(0, Math.floor(camX / TILE)); tx <= Math.min(NS - 1, (camX + W) / TILE); tx++) {
-        const t = ground[tz * NS + tx]!;
+      for (let tx = Math.max(0, Math.floor(camX / TILE)); tx <= Math.min(size - 1, (camX + W) / TILE); tx++) {
+        const t = ground[tz * size + tx]!;
         const h = hash2(tx * 11, tz * 7);
         const x = tx * TILE - camX,
           y = tz * TILE - camY;
@@ -221,12 +209,12 @@ export function terrain(context: ReturnType<typeof districts>): World {
     c.clip();
     const tx0 = cx * CHUNK_TILES,
       tz0 = cz * CHUNK_TILES;
-    const tx1 = Math.min(NS, tx0 + CHUNK_TILES),
-      tz1 = Math.min(NS, tz0 + CHUNK_TILES);
+    const tx1 = Math.min(size, tx0 + CHUNK_TILES),
+      tz1 = Math.min(size, tz0 + CHUNK_TILES);
     // 地面贴图（HD 48×48 → 逻辑 16×16，3× 下 1:1）
     for (let tz = tz0; tz < tz1; tz++) {
       for (let tx = tx0; tx < tx1; tx++) {
-        const t = ground[tz * NS + tx]!;
+        const t = ground[tz * size + tx]!;
         if (surface?.tile(c, tx, tz)) continue;
         const tt = meadow(t) ? T.GRASS : t === T.COBBLE_DARK ? T.COBBLE : t === T.DIRT_DARK ? T.DIRT : t;
         const sx = (tt % 8) * tileSrcPx;
@@ -269,7 +257,7 @@ export function terrain(context: ReturnType<typeof districts>): World {
     // 未加载格子的故障像素 + 符文微光
     for (let tz = tz0; tz < tz1; tz++) {
       for (let tx = tx0; tx < tx1; tx++) {
-        const t = ground[tz * NS + tx]!;
+        const t = ground[tz * size + tx]!;
         const px = tx * TILE;
         const py = tz * TILE;
         if (t === T.RUNE) {
@@ -288,8 +276,8 @@ export function terrain(context: ReturnType<typeof districts>): World {
             [tx, tz + 1],
             [tx, tz - 1],
           ].some(([nx, nz]) => {
-            if (nx < 0 || nz < 0 || nx >= NS || nz >= NS) return false;
-            const ng = ground[nz * NS + nx]!;
+            if (nx < 0 || nz < 0 || nx >= size || nz >= size) return false;
+            const ng = ground[nz * size + nx]!;
             return ng !== T.VOID_A && ng !== T.VOID_B && ng !== T.VOID_EDGE;
           });
           if (nearWalk) {
@@ -306,7 +294,7 @@ export function terrain(context: ReturnType<typeof districts>): World {
     return cvs;
   };
 
-  const terrainChunks = createTerrainChunks(paintChunk);
+  const terrainChunks = createTerrainChunks(paintChunk, size / CHUNK_TILES, regionId);
   const visibleTerrainChunks = (
     camX: number,
     camY: number,
@@ -340,8 +328,8 @@ export function terrain(context: ReturnType<typeof districts>): World {
 
   // ---------- 14. 小地图 ----------
   const miniCanvas = document.createElement('canvas');
-  miniCanvas.width = NS;
-  miniCanvas.height = NS;
+  miniCanvas.width = size;
+  miniCanvas.height = size;
   const mctx = miniCanvas.getContext('2d')!;
   const miniColor: Record<number, string> = {
     [T.GRASS]: '#2c5b43',
@@ -369,9 +357,9 @@ export function terrain(context: ReturnType<typeof districts>): World {
     [T.FLOWERS]: '#4a7d54',
     [T.RUNE]: '#6fd8f2',
   };
-  for (let tz = 0; tz < NS; tz++) {
-    for (let tx = 0; tx < NS; tx++) {
-      mctx.fillStyle = miniColor[ground[tz * NS + tx]!] ?? '#2c5b43';
+  for (let tz = 0; tz < size; tz++) {
+    for (let tx = 0; tx < size; tx++) {
+      mctx.fillStyle = miniColor[ground[tz * size + tx]!] ?? '#2c5b43';
       mctx.fillRect(tx, tz, 1, 1);
     }
   }
@@ -397,24 +385,25 @@ export function terrain(context: ReturnType<typeof districts>): World {
   }
 
   return {
-    lamps,
-    buildings,
-    stalls,
-    props,
-    ...query,
-    navigation: context.navigation,
-    drawStatic,
-    visibleTerrainChunks,
-    clearTerrain: terrainChunks.clear,
-    disposeTerrain: terrainChunks.dispose,
-    drawMotion, visitMotion,
-    clearDecorationFrames,
-    visibleDecorations,
-    scenery,
-    get cachedChunks() {
-      return terrainChunks.cachedChunks;
-    },
+    drawStatic, visibleTerrainChunks, drawMotion,
+    get cachedChunks() { return terrainChunks.cachedChunks; },
+    visitMotion, clearTerrain: terrainChunks.clear, disposeTerrain: terrainChunks.dispose,
     miniCanvas,
-    moveWithCollision,
+  };
+}
+
+export function terrain(context: ReturnType<typeof districts>): World {
+  const surface = terrainSurface(context);
+  const { lamps, buildings, stalls, props, query, navigation, moveWithCollision,
+    visibleDecorations, clearDecorationFrames, scenery } = context;
+  return {
+    lamps, buildings, stalls, props, ...query, navigation,
+    visibleDecorations, clearDecorationFrames, scenery, moveWithCollision,
+    drawStatic: surface.drawStatic,
+    visibleTerrainChunks: surface.visibleTerrainChunks,
+    drawMotion: surface.drawMotion, visitMotion: surface.visitMotion,
+    clearTerrain: surface.clearTerrain, disposeTerrain: surface.disposeTerrain,
+    get cachedChunks() { return surface.cachedChunks; },
+    miniCanvas: surface.miniCanvas,
   };
 }

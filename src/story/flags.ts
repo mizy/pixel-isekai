@@ -1,3 +1,5 @@
+import { anchorPatrolStatus } from './patrol';
+
 export function freshFlags() {
   return {
     firstKill: false,
@@ -9,6 +11,7 @@ export function freshFlags() {
     firstPageFinalized: false,
     endingSeen: false,
     epilogue: false,
+    anchorPatrolRewarded: false,
     tidesDefended: 0,
     tidesFailed: 0,
     strongholdsLost: 0,
@@ -35,7 +38,27 @@ function storyCommands(flags: ReturnType<typeof freshFlags>) {
     Object.assign(flags, snapshot);
   }
 
+  function prepareAnchorPatrol(stage: number, captured: number) {
+    const valid = () => anchorPatrolStatus({
+      stage, captured, epilogue: flags.epilogue, rewarded: flags.anchorPatrolRewarded,
+    }) === 'ready';
+    let applied = false;
+    return {
+      valid,
+      apply() {
+        if (!valid()) throw new Error('Anchor patrol not ready');
+        flags.anchorPatrolRewarded = true;
+        applied = true;
+      },
+      rollback() {
+        if (applied) flags.anchorPatrolRewarded = false;
+        applied = false;
+      },
+    };
+  }
+
   return {
+    prepareAnchorPatrol,
     read: (): StorySnapshot => Object.freeze({ ...flags }),
     restore,
     reset: () => restore(freshFlags()),

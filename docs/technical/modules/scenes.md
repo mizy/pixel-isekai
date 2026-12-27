@@ -18,7 +18,7 @@
 
 ## 运行时调用
 
-createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildWorldSceneInput 将快照、图集和区块查询转换为 SceneInput。场景只向渲染层交付画面描述，无法发出战斗事件。切换区域时先让旧命中订阅失效，再清理粒子、飘字、弧光、目标和待执行动作。图形宿主的首帧提交前重新查询当前场景，避免异步初始化完成后显示旧区域。
+createSceneSnapshot 复制世界、地牢或失色河谷的相机、角色与投射物。buildWorldSceneInput 将快照、图集和区块查询转换为 SceneInput。场景只向渲染层交付画面描述，无法发出战斗事件。切换区域时先让旧命中订阅失效，再清理粒子、飘字、弧光、目标和待执行动作。图形宿主的首帧提交前重新查询当前场景，避免异步初始化完成后显示旧区域。
 
 主世界和地牢共享 `monsterFrame(selection)` 查询。快照携带预警状态，场景将擦除团（eraser）和哥布林王的可用帧放入按深度排序的精灵列表。缺少查询或返回 null 时由原画布绘制，避免漏画和重复绘制。新增场景只需提供同一查询，无需拥有帧缓存或访问角色实例。
 
@@ -27,6 +27,7 @@ createSceneSnapshot 复制世界或地牢的相机、角色与投射物。buildW
 应用从 `src/scenes/index.ts` 导入以下接口。它持有会话、选择位置和确认框，每步只消费一次点击。场景函数使用当步参数，不保存回调或注册命中监听。
 
 - `title/` 的 `titleMenu(selection, timestamps, summary)` 只为最新槽位查询摘要。同一时间优先首槽。应用先取 `titleKeys(pressed)`，再把按键和点击交给 `titleNavigation`。`slotNavigation` 返回按输入顺序执行的操作，确认框打开时只处理切换和确认或取消。`slotAction` 根据模式和占用情况决定读取、新建、提示或请求确认。读写、导入导出、音效和切换仍由应用执行。
+- `prologue/` 的 `PrologueScene.dialogueReadout` 是由序章独占的只读冻结快照，提供说话人、完整文本、当前可见文本、是否可翻页。画布渲染和竖屏应用读取同一快照，不自行推进字符时间或重复持有场景状态；首次输入补全、再次翻页，回放防误触与自动继续由场景处理。验收见 [序章状态测试](../../../tests/integration/prologue-readout.test.mjs) 和 [真实入口试玩](../../../tests/e2e/prologue-onboarding.mjs)。
 - `dungeon/` 的 `sceneCamera(query)` 对主世界和地牢共用同一限位与像素对齐规则。应用写回视口并设置变换。`drawDungeonLevel(ctx, view, drawHero)` 只绘制当前帧，按背景、灯光、预警、屏障、深度排序实体的顺序执行。叠加层跳过静态画布查询和角色精灵，保留血条。应用随后绘制斩击、锁定、掉落、投射物、粒子和飘字，再用 `dungeonHud(facts)` 生成 UI 视图。暂停时不查询出口。
 - `ending/` 只适配方向键、确认、取消和按钮命中。应用调用 `decideEnding(selection, { ...endingKeys(pressed), clicked: endingButton(click) })`，由 story 处理同帧优先级。应用执行后日谈或保存后返回标题。
 
@@ -79,3 +80,11 @@ undoReady 由会话按三秒窗口、学习进度、冷却和剩余墨派生。�
 ## 首帧标识
 
 `worldSceneId(scene, generation, run?)` 用地图名、场景代次和可选局号生成与 createWorldSceneBuilder 一致的标识。应用可在提交新局后、首次绘制前取得同一标识，无需提前提取精灵或请求地形。纯查询，无新增依赖。
+
+两种表现后端均在原野外深度实体列表之后读取存活精英的 `eliteWindup`，用 data 正式半径在世界空间绘制半透明橙红圆、进度弧及不只依赖颜色的「蓄力重击 · 闪避」。安全圈与判定中心一致；密林树冠不再盖住警告。锁定选中的精英名称和血条只归锁定层绘制，常规精英标记不重复出现；警告不参与伤害结算。
+
+第二页通过同一 scene snapshot、terrain surface、地图和 camera query 提供绘制输入；独立局部地形 1536×1536，隐藏第一页居民、地标、夜潮与笔迹叠加，只绘制本区域返程门与导航。确认面板只回传进入/取消意图，无坐标和存档写权限。
+
+P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoice 快照绘制残稿、摆渡人、灯与渡船；灯或记忆分别生成局部暖光或蓝色复色结果，不持有存档或任务。原创像素摆渡人共享 UI painter，选择 UI 只回传键盘/触屏 intent。HUD、渲染、返程均不伪造已选标记。
+
+河谷与主世界共用动态水面和植被绘制。第一页面的发现点只在主世界提交，旅人抉择变化会刷新只读快照并按人物或路标选择纹理。地形替换沿用区域内的角色与镜头。

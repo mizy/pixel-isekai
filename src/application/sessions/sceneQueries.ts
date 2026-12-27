@@ -7,7 +7,7 @@ import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
+  ['areas', 'pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
@@ -32,7 +32,7 @@ export function createSceneQueries(
       camera: { x: session.viewX, y: session.viewY },
       viewport: { width: session.viewW, height: session.viewH },
       player: session.player,
-      npcs: sceneId === 'dungeon' ? [] : session.npcs,
+      npcs: sceneId === 'world' ? session.npcs : [],
       monsters: session.activeMonsters(),
       monsterId: (m) => session.monsterId(m),
       projectiles: session.projectiles,
@@ -87,6 +87,7 @@ export function createSceneQueries(
       () => session.casting.dispose(),
       () => session.drops.clear(),
       () => session.camera.dispose(),
+      () => session.areas.reset(),
       () => session.world.disposeTerrain?.(),
       () => session.world.navigation?.dispose(),
       () => session.respawnCanvas?.dispose(),
@@ -101,7 +102,7 @@ export function createSceneQueries(
   }
 
   function activeSceneId(): SceneSnapshotId {
-    return session.inDungeon && session.dungeon !== null ? 'dungeon' : 'world';
+    return session.areas.id();
   }
   return {
     resetScene() {

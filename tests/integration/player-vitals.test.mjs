@@ -125,6 +125,41 @@ test('potion and outfit commands spend once and a fresh run drops the old outfit
   assert.deepEqual([g.player.hp, g.player.maxHp], [60, 60]);
 });
 
+test('回复药水真实恢复、剩余瓶数与触控状态同步，满血和零库存拒绝', (t) => {
+  const g = game(t);
+  const toasts = [], floaters = [];
+  g.addToast = text => toasts.push(text);
+  g.addFloater = (_x, _y, text) => floaters.push(text);
+  const assertStock = (n) => {
+    assert.equal(g.items.potion, n);
+    assert.equal(g.touchHudState().potions, n);
+  };
+  g.inventory.grant({ potion: 2 });
+  assertStock(2);
+  g.drinkPotion();
+  assert.equal(g.player.hp, 60);
+  assertStock(2);
+  assert.equal(toasts.at(-1), '生命已满，不需要喝药');
+
+  g.debugSetPlayerHp(47);
+  g.drinkPotion();
+  assert.equal(g.player.hp, 60);
+  assertStock(1);
+  assert.equal(toasts.at(-1), '饮下回复药水：生命 +13 · 剩余 1 瓶');
+  assert.equal(floaters.at(-1), '+13');
+
+  g.debugSetPlayerHp(10);
+  g.drinkPotion();
+  assert.equal(g.player.hp, 50);
+  assertStock(0);
+  assert.equal(toasts.at(-1), '饮下回复药水：生命 +40 · 剩余 0 瓶');
+  g.debugSetPlayerHp(10);
+  g.drinkPotion();
+  assert.equal(g.player.hp, 10);
+  assertStock(0);
+  assert.equal(toasts.at(-1), '行囊里没有回复药水了');
+});
+
 test('level gains, save projection, load, reset and dispose use one generation per run', (t) => {
   const g = game(t);
   const old = g.player;

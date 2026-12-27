@@ -6,7 +6,7 @@ import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } 
 
 
 export const storyTransitionsPort = sessionPort(
-  ['world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
+  ['areas', 'discardValley', 'world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
     'endingSel', 'audio', 'input', 'screenH', 'addToast', 'titleSel', 'pressed', 'resetRun', 'saveNow',
     'finishPrologue', 'leaveDungeon', 'clampPlayerToSpawn', 'enterEpilogue', 'backToTitle'],
   ['pauseConfirm', 'hintBarT', 'glitchT', 'prologueSeen', 'prologueMode', 'prologue', 'mode',
@@ -63,6 +63,7 @@ export function createStoryTransitions(
     // collectSave 已使用地牢出口坐标。写入成功前保留房间、战斗和确认框。
     if (!session.saveNow()) return;
     if (session.inDungeon) session.leaveDungeon();
+    else if (session.areas.id()==='faded-valley') session.discardValley();
     session.pauseConfirm = null;
     session.prologue = null;
     session.clampPlayerToSpawn();

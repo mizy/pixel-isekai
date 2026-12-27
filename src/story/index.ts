@@ -48,3 +48,5 @@ export function advanceToEpilogue(stage: number) {
   return { stage: ST.EPILOGUE, epilogue: true, mode: 'play' } as const;
 }
 export * from './flags';
+
+export * from './patrol';

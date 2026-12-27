@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { mainQuestGuide, mainQuestTarget, mainQuestView } from '../../quests';
+import { anchorPatrol, mainQuestGuide, mainQuestTarget, mainQuestView } from '../../quests';
 import { questGuideView, type QuestGuide } from '../../ui';
 
 
@@ -38,8 +38,18 @@ export function createQuestGuide(
     });
   }
 
+  function postgamePatrol() {
+    if (!session.flags.epilogue || session.flags.anchorPatrolRewarded) return null;
+    return anchorPatrol({
+      stage: session.quest.stage, epilogue: session.flags.epilogue,
+      rewarded: session.flags.anchorPatrolRewarded, player: session.player,
+      captured: session.capturedStrongholds(), mira: session.npcs.find(n => n.id === 'mira') ?? null,
+      tidesDefended: session.flags.tidesDefended, strongholdsLost: session.flags.strongholdsLost,
+    });
+  }
+
   function questView() {
-    return mainQuestView({
+    return postgamePatrol()?.view ?? mainQuestView({
       ...facts(),
       capturedCount: session.capturedStrongholds().length,
       kills: session.quest.kills,
@@ -60,5 +70,5 @@ export function createQuestGuide(
     return questGuideView(guide);
   }
 
-  return { questTargetPos, questView, buildGuide };
+  return { questTargetPos, questView, buildGuide, postgamePatrol };
 }

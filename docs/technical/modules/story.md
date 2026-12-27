@@ -32,3 +32,5 @@ story 决定序章进度、结局选择和后日谈阶段的合法变化。序�
 例如，`decideEnding(1, { toggle: true, confirm: true, cancel: false, clicked: null })` 返回焦点 0 和 epilogue 意图。执行时由 quests 调用 `advanceToEpilogue(stage)`，防止直接调用绕过校验。title 意图沿用应用的先保存再退出流程，保存失败保留当前场景。命令同步返回结果，无订阅或清理要求。
 
 验收见 [序章与结局集成测试](../../../tests/integration/story-transitions.test.mjs)。
+
+阶段 10 且 epilogue 已解锁时，`anchorPatrolStatus` 按四处真实占领数与持久 `anchorPatrolRewarded` 标记计算可选巡守委托的状态。失守会回退尚未领取的进度；已经领取永久结清。米拉对话完成时重新验证并由应用事务同时提交该标记与 2 技能点，失败完整回滚。v6 旧存档缺字段默认为 false，不重复发放已持久结算的奖励。

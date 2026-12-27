@@ -42,6 +42,9 @@ import { initialState, type PlayState } from './state';
 import { createStoryTransitions, storyTransitionsPort } from './storyTransitions';
 import { createTitleMenu, titleMenuPort } from './titleMenu';
 import { createTownDialogue, townDialoguePort } from './townDialogue';
+import { createValleyTravel, valleyTravelPort } from './valleyTravel';
+import { createValleyStory, valleyStoryPort } from './valleyStory';
+import { createValleyEncounter, valleyEncounterPort } from './valleyEncounter';
 export type Game = PlayState;
 export function Game(
   assets: Assets,
@@ -87,6 +90,9 @@ export function Game(
   });
   const commands = {
     ...queries,
+    ...createValleyTravel(valleyTravelPort(session)),
+    ...createValleyStory(valleyStoryPort(session)),
+    ...createValleyEncounter(valleyEncounterPort(session)),
     ...createPlayerCreation(playerCreationPort(session)),
     ...createNewAdventure(newAdventurePort(session)),
     ...createTitleMenu(titleMenuPort(session)),
@@ -112,7 +118,7 @@ export function Game(
     get offDamage() { return injuries.offDamage; },
     notifying,
     ...createInteraction(interactionPort(session)),
-    ...createTownDialogue(townDialoguePort(session)),
+    ...createTownDialogue(townDialoguePort(session), runtime.commit),
     ...createLandmarkInteraction(landmarkInteractionPort(session)),
     ...createNightTides(nightTidesPort(session)),
     ...createDungeonEncounter(dungeonEncounterPort(session)),
@@ -137,8 +143,22 @@ export function Game(
     function scoped<A extends unknown[]>(command: (...args: A) => void) {
       return (...args: A) => { if (current()) command(...args); };
     }
+    // Check the visit both at input and when the stable save boundary is reached.
+    function atStableStep(action: () => boolean) {
+      const run = () => current() && action();
+      return () => current() && (session.deferUntilStable(run) || run());
+    }
+    session.enterValley = atStableStep(commands.enterValley);
+    session.exitValley = atStableStep(commands.exitValley);
+    session.commitValleyChoice = choice => atStableStep(() => commands.commitValleyChoice(choice))();
+    session.restAtValleyLamp = atStableStep(commands.restAtValleyLamp);
+    session.repairValleyBridge = atStableStep(commands.repairValleyBridge);
+    session.updateValleyGuard = scoped(commands.updateValleyGuard);
+    session.updateValleyPlay = scoped(commands.updateValleyPlay);
+    session.updateValleyChoice = scoped(commands.updateValleyChoice);
+    session.updateValleyGate = scoped(commands.updateValleyGate);
     const returnToTitle = scoped(() => {
-      const leavingWorld = session.mode !== 'title' && !session.inDungeon;
+      const leavingWorld = session.mode !== 'title' && session.areas.id() === 'world';
       commands.backToTitle();
       if (session.mode === 'title') {
         if (leavingWorld) session.resetScene();
@@ -224,7 +244,7 @@ export function Game(
   session.update = (dt) => {
     if (closed) return;
     update(dt);
-    if (!closed) session.entities.sync(session.monsters, session.projectiles, session.dungeon?.monsters);
+    if (!closed) session.entities.sync(session.monsters, session.projectiles, session.dungeon?.monsters ?? session.valley?.monsters);
   };
   try {
     if (!session.resetRun()) throw new Error('Initial monster population exceeds session capacity');

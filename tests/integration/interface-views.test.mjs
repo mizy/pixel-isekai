@@ -126,8 +126,51 @@ test('熔炉按报价展示库存与缺省说明，不修改材料或代为裁�
   assert.equal(view.rows[0].need, 3);
   assert.equal(view.rows[0].have, 1);
   assert.equal(view.error, '材料不足');
-  assert.equal(ui.forgePreview({ ...facts, preview: { goal: '' } }).details[0], '接到清剿后，找格伦');
+  assert.match(ui.forgePreview({ ...facts, preview: { goal: '', reward: '旅人靴' } }).footer, /接到清剿后，找格伦/);
   assert.equal(ui.forgePreview({ ...facts, preview: { potions: 3 } }).details[1], '药水库存 3 → 4');
+});
+
+test('渡口两种配方预览明确延迟奖励，失败提示不会遮掉不可逆警告', () => {
+  const labels = ['引路灯', '刻名碑'];
+  const items = Object.freeze({ gel: 6, herb: 0, ear: 2 });
+  const fact = Object.freeze({
+    labels, sel: 0, tip: '照亮渡口', msg: '材料不足', error: '缺 月光草1',
+    touch: false, cost: Object.freeze({ gel: 2, herb: 1 }), items, weapon: null,
+    preview: Object.freeze({ goal: '镇东北熔炉 · 灯或碑', reward: '旅人靴 · 移速 +10% / 药水 ×3' }),
+  });
+  const light = ui.forgePreview(fact);
+  assert.deepEqual(light.rows.map(({ have, need }) => [have, need]), [[6, 2], [0, 1]]);
+  assert.equal(light.footer, '镇东北熔炉 · 灯或碑 · 预览不消耗材料');
+  const draw = view => {
+    const c = canvas();
+    ui.drawForge(c.ctx, { panel: {} }, view);
+    return c.labels();
+  };
+  const warning = '守住池岸夜潮后领取 · 名钉唯一，不可改铸';
+  const missingText = draw(light);
+  assert.ok(missingText.includes(fact.preview.reward));
+  assert.ok(missingText.includes(warning));
+  assert.ok(missingText.includes('暂不可制作'));
+  assert.ok(missingText.includes(fact.msg));
+  assert.ok(!missingText.includes('确认 · 引路灯'));
+
+  const stone = ui.forgePreview({
+    ...fact, sel: 1, tip: '保留名字', cost: { gel: 1, ear: 2 }, error: '', touch: true,
+    preview: { goal: fact.preview.goal, reward: '星辉护符 · 回魔 +0.4/秒 / 墨 ×8' },
+  });
+  const enoughText = draw(stone);
+  assert.deepEqual(stone.rows.map(({ have, need }) => [have, need]), [[6, 1], [2, 2]]);
+  assert.ok(enoughText.includes('星辉护符 · 回魔 +0.4/秒 / 墨 ×8'));
+  assert.ok(enoughText.includes(warning));
+  assert.ok(enoughText.includes('确认 · 刻名碑'));
+  assert.ok(!enoughText.includes(fact.preview.reward));
+  assert.deepEqual(items, { gel: 6, herb: 0, ear: 2 });
+
+  const brew = ui.forgePreview({ ...fact, labels: ['炼制'], msg: '', preview: { potions: 0 } });
+  const normalText = draw(brew);
+  assert.ok(normalText.includes('药水库存 0 → 1'));
+  assert.ok(normalText.includes('锻造和强化后自动装备 · 离开预览不消耗材料'));
+  assert.ok(!normalText.includes(warning));
 });
 
 test('装备行与换目标分界、空隙、焦点循环和同帧切换', () => {
@@ -166,17 +209,34 @@ test('行囊点击独占本帧，技能数字键装槽，卷轴受库存和当�
 
 test('任务缺目标、近中心隐藏、横竖屏安全区和距离文本', () => {
   assert.equal(ui.questGuideView(null), null);
-  const target = Object.freeze({ sx: 500, sy: -100, angle: 0, distTiles: 8, onScreen: false });
+  const target = Object.freeze({ sx: 500, sy: -100, angle: 0, distTiles: 8, label: '铁匠·格伦', onScreen: false });
   const guide = ui.questGuideView(target);
   assert.equal(guide.color, '#ffd45a');
   const desktop = canvas();
   const phone = canvas();
   ui.drawQuestGuide(desktop.ctx, guide, 0);
   ui.drawQuestGuide(phone.ctx, guide, 0, 270, 480);
-  assert.deepEqual(desktop.translations, [[338, 114]]);
+  assert.deepEqual(desktop.translations, [[326, 114]]);
   assert.deepEqual(phone.translations, [[252, 106]]);
-  assert.deepEqual(desktop.labels(), ['任务目标 8 格']);
-  assert.deepEqual(phone.labels(), ['8 格']);
+  assert.deepEqual(desktop.labels(), ['铁匠·格伦 · 8 格']);
+  assert.deepEqual(phone.labels(), ['铁匠·格伦 · 8 格']);
+  const [dx, dy, dw] = desktop.boxes[0];
+  const [px, py, pw] = phone.boxes[0];
+  assert.ok(dx >= 6 && dx + dw <= 338 && dy >= 127);
+  assert.ok(px >= 6 && px + pw <= 264 && py >= 119);
+  const southern = canvas();
+  ui.drawQuestGuide(southern.ctx, { ...guide, sx: 800, sy: 900, angle: Math.PI / 2 }, 0);
+  const [sx, sy, sw, sh] = southern.boxes[0];
+  assert.ok(sx >= 6 && sx + sw <= 338 && sy + sh <= 174);
+  const next = canvas();
+  ui.drawQuestGuide(next.ctx, { ...guide, label: '杂货商·莉莉', sx: -120, angle: Math.PI }, 0);
+  assert.deepEqual(next.labels(), ['杂货商·莉莉 · 8 格']);
+  assert.deepEqual(next.translations, [[18, 124]]);
+  assert.ok(!next.labels().some(label => label.includes('格伦')));
+  const screen = canvas();
+  ui.drawQuestGuide(screen.ctx, { ...guide, label: '学徒·露娜', sx: 338, sy: 150, onScreen: true }, 0);
+  assert.deepEqual(screen.labels(), ['学徒·露娜 · 8 格']);
+  assert.ok(screen.text[0][1] + screen.text[0][0].length * 5 <= 338);
   const center = canvas();
   ui.drawQuestGuide(center.ctx, { ...guide, sx: 265, sy: 135, onScreen: true }, 0);
   assert.deepEqual(center.boxes, []);
@@ -199,7 +259,27 @@ test('装备触控按钮与换目标命中区共用位置，消息只覆盖所�
   const desktop = canvas();
   ui.drawInventoryPanel(desktop.ctx, { panel: {}, icons: {} }, view, 0);
   assert.ok(!desktop.labels().includes('关闭'));
-  assert.equal(desktop.labels().at(-1), 'D 换目标 · W/S 选行 · Enter 确认 · 格伦熔炉可锻造强化');
+  assert.equal(desktop.labels().at(-1), 'D 换目标 · W/S 选行 · Enter 确认 · 行商卖素材 · 格伦熔炉可锻造强化');
+});
+
+test('装备页按当前报价显示余额、缺口、购后结余，持有及切页不残留购买状态', () => {
+  const render = (patch) => {
+    const screen = canvas();
+    const view = { tab: 2, skillPoints: 0, skillSel: 0, stats: [], skillMsg: null, items: [], readHint: null,
+      equips: [{ slot: '武器', equipped: true, name: '学徒短剑', icon: 4, desc: '' }], ...patch };
+    ui.drawInventoryPanel(screen.ctx, { panel: {}, icons: {} }, view, 0);
+    return screen.labels();
+  };
+  const short = render({ weaponBudget: { coin: 20, purchase: { error: '缺 金币4', remainingCoins: null } } });
+  assert.ok(short.includes('金币 ×20') && short.includes('缺 金币4'));
+  assert.ok(!short.some(label => label.includes('可购')));
+  const enough = render({ touch: true, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
+  assert.ok(enough.includes('金币 ×24') && enough.includes('可购 · 余0金') && enough.includes('关闭'));
+  assert.ok(!enough.includes('缺 金币4'));
+  const held = render({ weaponBudget: { coin: 0, purchase: null } });
+  assert.ok(held.includes('金币 ×0') && !held.includes('缺 金币4') && !held.includes('可购 · 余0金'));
+  const tab0 = render({ tab: 0, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
+  assert.ok(tab0.includes('技能点 ×0') && !tab0.includes('金币 ×24') && !tab0.includes('可购 · 余0金'));
 });
 
 test('暂停保存失败显示重试，再画另一视图时无确认层或触屏提示残留', () => {

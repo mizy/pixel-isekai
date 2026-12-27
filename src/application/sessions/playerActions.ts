@@ -3,7 +3,7 @@ import { COLOR } from '../../data';
 import { COMBO_BASE, COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
 
 export const playerActionsPort = sessionPort(
-  ['motion', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
+  ['motion', 'actions', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
     'items', 'burst', 'weaponDef', 'cooldowns', 'addFloater', 'faceLock'],
   [],
 );
@@ -21,13 +21,13 @@ export function createPlayerActions(
     const duration = base.dur / def.speed;
     const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
     if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;
+    session.actions.beginSwing();
     session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
     session.faceLock();
     session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
   }
 
-  function swordDamage(): number {
-    const def = session.weaponDef();
+  function swordDamage(def = session.weaponDef()): number {
     if (!session.equipment.sword || !def) return 0;
     return (
       SWORD_BASE_DMG + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
@@ -49,10 +49,11 @@ export function createPlayerActions(
       return;
     }
     if (!session.inventory.spend({ potion: 1 })) return;
-    const amount = Math.min(40, p.maxHp - p.hp);
-    session.vitals.heal(amount);
-    session.addFloater(p.x, p.y - 34, `+${amount}`, COLOR.green);
-    session.addToast(`饮下回复药水 · 生命 +${amount}`, COLOR.green);
+    const before = Math.ceil(p.hp);
+    session.vitals.heal(40);
+    const restored = Math.ceil(p.hp) - before;
+    session.addFloater(p.x, p.y - 34, `+${restored}`, COLOR.green);
+    session.addToast(`饮下回复药水：生命 +${restored} · 剩余 ${session.items.potion} 瓶`, COLOR.green);
     session.burst(p.x, p.y - 14, '#ff9aa6', 8);
     session.audio.play('potion');
   }

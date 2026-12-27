@@ -193,10 +193,10 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
   const { px, py, pw, ph, rowX, rowY0, rowStep, rowW, rowH } = ANCHOR_UI;
   drawPanel(ctx, a.panel, px, py, pw, ph);
   drawText(ctx, `墨锚 · ${view.name}`, W / 2, py + 8, 15, view.captured ? '#9be6ff' : COLOR.gold, 'center', 800);
-  // 说明（最多 2 行，10px / 11 行高）
-  wrapText(ctx, view.blurb, pw - 28, 10, 500)
-    .slice(0, 2)
-    .forEach((line, i) => drawText(ctx, line, W / 2, py + 27 + i * 11, 10, COLOR.textDim, 'center', 500, false));
+  // 已落墨时展示真实预算、投资收益与传送决策；未落墨保留地点描述。
+  const summary = view.decision ?? wrapText(ctx, view.blurb, pw - 28, 10, 500).slice(0, 2);
+  summary.forEach((line, i) => drawText(ctx, fitText(ctx, line, pw - 28, 10, 600), W / 2,
+    py + 27 + i * 11, 10, i === 1 && view.decision ? '#ffe4a3' : COLOR.text, 'center', 600, false));
   ctx.fillStyle = 'rgba(240,199,90,0.32)';
   ctx.fillRect(px + 18, py + 51, pw - 36, 1);
   // 状态行
@@ -247,7 +247,8 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
     }
     drawText(ctx, view.touch ? '·' : `[${row.key}]`, rowX + 8, ry + 7, 10, row.disabled ? COLOR.textDim : COLOR.cyan, 'left', 700);
     drawText(ctx, row.label, rowX + (view.touch ? 18 : 30), ry + 6, 11, row.disabled ? COLOR.textDim : '#fff6d8', 'left', 700);
-    drawText(ctx, row.cost, rowX + rowW - 8, ry + 7, 10, row.disabled ? 'rgba(170,180,210,0.9)' : COLOR.gold, 'right', 700);
+    const receipt = row.detail ? `${row.detail} · ${row.cost}` : row.cost;
+    drawText(ctx, receipt, rowX + rowW - 8, ry + 7, 10, row.disabled ? 'rgba(170,180,210,0.9)' : row.alert ? '#ffb0ac' : COLOR.gold, 'right', 700);
   });
   const msg = view.msg || (view.touch ? `点击选项 · 点面板外离开` : '按对应数字选择 · Esc / E 离开');
   wrapText(ctx, msg, pw - 20, 10, 600)
@@ -387,7 +388,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
     ['觉醒度', `Lv.${view.level}`],
     ['已占据点', `${view.captured} / 4`],
     ['累计击杀', String(view.totalKills)],
-    ['守夜', `成功 ${view.tidesDefended} · 失守 ${view.tidesFailed}`],
+    ['守夜', `成功 ${view.tidesDefended} · 失败 ${view.tidesFailed}`],
     ['游玩时间', view.playTime],
   ];
   lines.forEach(([k, v], i) => {

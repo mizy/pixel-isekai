@@ -9,9 +9,9 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['activeMonsters', 'pages', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['activeMonsters', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
-    'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'onBossDefeated',
+    'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
     'grantReward', 'rng', 'gainExp', 'addInk'],
   ['deathT', 'deathInDungeon', 'mode'],
@@ -22,6 +22,8 @@ export function createInjuryAndLoot(
     PlayState,
     | 'particles'
     | 'pages'
+    | 'valley'
+    | 'settleValleyGuard'
     | 'flight'
     | 'audio'
     | 'entities'
@@ -32,6 +34,7 @@ export function createInjuryAndLoot(
     | 'vitals'
     | 'activeMonsters'
     | 'activeCollision'
+    | 'engageBoss'
     | 'onBossDefeated'
     | 'killMonster'
     | 'inDungeon'
@@ -116,8 +119,9 @@ export function createInjuryAndLoot(
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision })) return null;
     if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
-    const note = impact.defeat ? session.pages?.observe(m.kind) : undefined;
+    const note = impact.defeat && !session.valley ? session.pages?.observe(m.kind) : undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
+    else if (session.inDungeon && m.role === 'boss' && !m.bossActive) session.engageBoss(m);
     if (impact.defeat === 'monster') session.killMonster(m);
     if (scene === listeners && scene) {
       if (note) present(() => session.addToast('画册收录 · ' + note));
@@ -136,6 +140,7 @@ export function createInjuryAndLoot(
   }
 
   function killMonster(m: Readonly<Monster>): void {
+    if(session.valley){session.settleValleyGuard(m);return;}
     const permanent =
       session.inDungeon ||
       Boolean(m.strongholdId && session.strongholds[m.strongholdId as StrongholdId]?.captured);

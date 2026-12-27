@@ -1,10 +1,11 @@
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
+import { movementVector } from '../../input';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
 import {
   distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
-  skillCooldownDuration, stepLock, targetCenterY,
+  skillCooldownDuration, stepLock, targetCenterY, type PendingSkill,
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
@@ -26,11 +27,11 @@ import {
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['areas', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
-    'audio', 'monsters', 'addToast', 'pressed', 'vitals', 'skillCooldown',
+    'audio', 'monsters', 'addToast', 'pressed', 'down', 'input', 'vitals', 'skillCooldown',
     'activeSkillUnlocked', 'weaponDef', 'cooldowns', 'monsterCenterY', 'pressAttack',
     'tryActiveSkill', 'addFloater', 'faceLock', 'castFireball', 'executeRewrite',
     'startJumpSlash', 'executeStarlight', 'startGust', 'executeCrescent', 'rewriteBarrierDur',
@@ -42,15 +43,17 @@ export function createBattleControls(
   session: ReturnType<typeof battleControlsPort>,
 ) {
   // ---------- 探索 / 战斗 ----------
-  function activeMonsters(): Monster[] {
-    return session.inDungeon && session.dungeon ? session.dungeon.monsters : session.monsters;
+  function activeMonsters(): readonly Monster[] {
+    return session.dungeon?.monsters ?? session.valley?.monsters ?? session.monsters;
   }
 
   function activeCollision(): {
     moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;
     isSolidAt: (x: number, y: number) => boolean;
   } {
-    if(session.inDungeon && session.dungeon)return session.dungeon.data;
+    if(session.dungeon)return session.dungeon.data;
+    const valley=session.valley?.data;
+    if(valley)return {isSolidAt:valley.query.isSolidAt,moveWithCollision:valley.moveWithCollision};
     const w=session.world;
     return {
       isSolidAt:(x,y)=>w.isSolidAt(x,y)||session.pages.blocked(x,y,0),
@@ -175,7 +178,7 @@ export function createBattleControls(
       return;
     }
     if (p.attackT > 0 || session.pendingSkill || session.jump || session.dash || p.recoverT > 0) {
-      // 连段/收招窗口内先缓冲，命中后立即接下一段（取消后摇）
+      // 连段/收招窗口内先缓冲；轻击命中确认后才允许提前接下一段
       session.actions.buffer(true);
       return;
     }
@@ -226,12 +229,14 @@ export function createBattleControls(
       present(() => session.audio.play('menu'));
       return 'mana';
     }
+    const direction = id === 'gust' ? movementVector(k => session.down(k), session.input.axis()) : undefined;
     const pending = {
       id,
       t: def.windup,
       windup: def.windup,
       recover: def.recover,
       target: session.lockTarget,
+      ...(direction && (direction.x || direction.y) ? { gustDirection: direction } : {}),
     };
     const cast = session.casting.begin(pending);
     if (!cast) return 'busy';
@@ -250,14 +255,15 @@ export function createBattleControls(
     }
     const cdDur = session.skillCooldown(id);
     session.cooldowns.start(id, cdDur);
-    session.faceLock();
+    if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
+    else session.faceLock();
     if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);
     if (def.presentation && session.heroCastOrigin && !session.suppressImpacts) present(() =>
       session.particles?.charge?.(cast, session.heroCastOrigin(), def.presentation!, session.lowDetail));
     return 'accepted';
   }
 
-  function executeSkill(id: ActiveSkillId, target: Monster | null): void {
+  function executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void {
     switch (id) {
       case 'fire':
         session.castFireball(ACTIVE_SKILL_BY_ID[id].presentation);
@@ -272,7 +278,7 @@ export function createBattleControls(
         session.executeStarlight();
         break;
       case 'gust':
-        session.startGust();
+        session.startGust(gustDirection);
         break;
       case 'crescent':
         session.executeCrescent();

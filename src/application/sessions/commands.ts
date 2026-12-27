@@ -1,4 +1,4 @@
-import type { createProjectileSweep, HitEvent } from '../../combat';
+import type { createProjectileSweep, HitEvent, PendingSkill } from '../../combat';
 import type {
   DialogueLine,
   Interactable,
@@ -61,7 +61,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   makePlayer(): PlayerState;
   freshStrongholds(): Record<StrongholdId, StrongholdSave>;
   freshFlags(): SaveFlags;
-  resetRun(extraMonsters?: number): boolean;
+  resetRun(extraMonsters?: number, restoring?: boolean): boolean;
   openSpawnPos(tx: number, tz: number): { x: number; y: number };
   createMonster(
     kind: MonsterKind,
@@ -70,7 +70,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
     role?: MonsterRole,
     over?: Partial<Monster>,
   ): Monster;
-  createGuard(def: StrongholdDef, px: number, py: number): Monster;
+  createGuard(def: StrongholdDef, px: number, py: number, attackCd?: number): Monster;
 
   startRun(): void;
   unlockAudio(): void;
@@ -92,6 +92,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateEnding(): void;
   collectSave(slot: number): SaveData;
   saveNow(): boolean;
+  persistSnapshot(data: SaveData): boolean;
   applySave(data: SaveData): void;
   loadSlot(slot: number): boolean;
   exportSlot(slot: number): boolean;
@@ -118,7 +119,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   absTime(): number;
   supplyWait(): number;
   openAnchor(id: StrongholdId): void;
-  teleportTargets(id: StrongholdId): readonly { key: string; label: string; x: number; y: number }[];
+  teleportTargets(id: StrongholdId): readonly { key: string; label: string; x: number; y: number; strongholdId?: StrongholdId }[];
   anchorView(): AnchorView;
   updateAnchor(): void;
   anchorRowAction(id: StrongholdId, i: number): void;
@@ -145,6 +146,24 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   openDialogue(lines: readonly DialogueLine[], onDone?: () => void): void;
   closeDialogue(runDone: boolean): void;
   openShop(npcId: string): void;
+  openValleyGate(): boolean;
+  updateValleyGate(): void;
+  enterValley(): boolean;
+  exitValley(): boolean;
+  valleyExitPrompt(): boolean;
+  valleyStoryPrompt(): string | null;
+  interactValleyStory(): boolean;
+  updateValleyChoice(): void;
+  commitValleyChoice(choice: import('../../data').ValleyChoice): boolean;
+  restAtValleyLamp(): boolean;
+  repairValleyBridge(): boolean;
+  populateValleyEncounter(): boolean;
+  updateValleyGuard(dt:number): void;
+  settleValleyGuard(monster:Readonly<Monster>): boolean;
+  prepareValley(returnPos: Readonly<{x:number;y:number}>, bridgeRestored?:boolean): import('./activeArea').ValleyVisit;
+  restoreValley(visit: import('./activeArea').ValleyVisit, region: import('../../saves').RegionSave): boolean;
+  discardValley(): boolean;
+  updateValleyPlay(dt: number): void;
   activeMonsters(): readonly Monster[];
   activeCollision(): {
     moveWithCollision: (e: { x: number; y: number }, dx: number, dy: number, r: number) => void;
@@ -176,12 +195,12 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   handleCombatInputs(): void;
   pressAttack(): void;
   tryActiveSkill(id: ActiveSkillId, slot: number): SkillResult;
-  executeSkill(id: ActiveSkillId, target: Monster | null): void;
+  executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void;
   executeRewrite(): void;
   startJumpSlash(target: Monster | null): void;
   landJumpSlash(): void;
   executeStarlight(): void;
-  startGust(): void;
+  startGust(direction?: PendingSkill['gustDirection']): void;
   executeCrescent(): void;
   updateCombat(dt: number): void;
   guardWorldEdge(): void;
@@ -191,7 +210,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateDungeonPlay(dt: number): void;
   dungeonExitPrompt(): boolean;
   startSwing(): void;
-  swordDamage(): number;
+  swordDamage(weapon?: WeaponDef | null): number;
   fireballDamage(): number;
   drinkPotion(): void;
   gainExp(amount: number): void;
@@ -264,6 +283,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   resetDungeonMonsters(): void;
   updateDungeonMonsters(dt: number): void;
   updateBoss(m: Monster, dt: number, busy: boolean): void;
+  engageBoss(m: Readonly<Monster>): boolean;
   bossPhaseShift(m: Monster): void;
   execBossMove(m: Monster): void;
   onBossDefeated(m: Monster): void;
@@ -277,9 +297,14 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateExploration(dt: number): void;
   handlePoi(id: string): void;
   resolvePoi(def: PoiDef): void;
+  updateFishing(dt: number): void;
+  fishingView(): import('../../ui').FishingView | null;
+  travelerChoiceView(): import('../../ui').TravelerChoiceView | null;
+  updateTravelerChoice(): void;
   nearestAnchorPos(onlyUncaptured: boolean): { x: number; y: number; label: string } | null;
   questTargetPos(): { x: number; y: number; label: string } | null;
   questView(): { title: string; lines: readonly string[]; progress: string };
+  postgamePatrol(): ReturnType<typeof import('../../quests').anchorPatrol>;
   buildGuide(): QuestGuide | null;
   buildHud(): HudData;
   currentPrompt(): string | null;

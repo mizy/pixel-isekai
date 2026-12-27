@@ -9,12 +9,12 @@ import { COLOR, H, PLACES, TILE, W } from '../../data';
 import { createDungeon } from '../../world';
 
 export const dungeonEncounterPort = sessionPort(
-  ['flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
+  ['areas', 'inDungeon', 'dungeon', 'flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
     'quests', 'story', 'resetScene', 'audio', 'createMonster', 'cam', 'addToast', 'activeSlot',
     'saveNow', 'leaveDungeon', 'burst', 'resetDungeonMonsters', 'camToPlayer', 'addFloater',
     'damagePlayer', 'grantReward', 'say', 'updateBoss', 'bossPhaseShift', 'execBossMove',
     'gainExp'],
-  ['inDungeon', 'dungeon', 'toasts', 'bannerT', 'bannerTitle', 'bannerSub',
+  ['toasts', 'bannerT', 'bannerTitle', 'bannerSub',
     'hintBarT', 'glitchT', 'thought', 'cutsceneFlash', 'deathInDungeon', 'mode', 'fadeIn',
     'dungeonReturnPos'],
 );
@@ -30,19 +30,18 @@ export function createDungeonEncounter(
 
   // ---------- 第四幕：腐朽地牢内部 / 哥布林王 ----------
   function enterDungeon(): void {
-    if (session.inDungeon) return;
+    if (session.areas.id() !== 'world') return;
     const data = createDungeon();
     if (!session.entities.canSpawnMonsters(data.monsterSpawns.length + 1)) return;
     session.dungeonReturnPos = { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE };
-    session.dungeon = {
+    if (!session.areas.enterDungeon({
       data,
       monsters: [],
       boss: null,
       bossStarted: false,
       bossDefeatedHere: false,
       entered: false,
-    };
-    session.inDungeon = true;
+    })) return;
     session.resetScene();
     session.mode = 'play';
     session.drops.clear();
@@ -82,8 +81,7 @@ export function createDungeonEncounter(
   function leaveDungeon(): void {
     session.toasts = [];
     for (const m of session.dungeon?.monsters ?? []) session.entities.releaseMonster(m);
-    session.inDungeon = false;
-    session.dungeon = null;
+    session.areas.leave('dungeon');
     session.deathInDungeon = false;
     session.resetScene();
     session.flight.clear();
@@ -148,6 +146,21 @@ export function createDungeonEncounter(
     if (d.boss && d.boss.dead) d.boss = null;
   }
 
+  // Either crossing the chamber threshold or a settled hostile hit starts the same encounter.
+  // A ranged player may open the fight from the corridor; damage can never accrue to a dormant boss.
+  function engageBoss(m: Readonly<Monster>): boolean {
+    const d = session.dungeon;
+    if (!d || d.boss !== m || m.dead || m.hp <= 0) return false;
+    const boss = bossActions(m);
+    if (!boss) return false;
+    if (m.bossActive) return true;
+    if (!boss.activate()) return false;
+    d.bossStarted = true;
+    d.entered = true;
+    present(() => session.audio.play('hurt'));
+    return true;
+  }
+
   function updateBoss(m: Readonly<Monster>, dt: number, busy: boolean): void {
     const d = session.dungeon;
     if (!d) return;
@@ -165,12 +178,7 @@ export function createDungeonEncounter(
       if (effect?.kind === 'volley' && session.entities.canSpawnProjectiles?.(effect.count) === false) return;
     }
     if (step.shifted && !canReinforce(d.monsters)) return;
-    if (step.activate) {
-      if (!boss.activate()) return;
-      d.bossStarted = true;
-      d.entered = true;
-      present(() => session.audio.play('hurt'));
-    }
+    if (step.activate && !engageBoss(m)) return;
     if (step.shifted) {
       if (!boss.shift(step.phase)) return;
       session.bossPhaseShift(m);
@@ -313,6 +321,7 @@ export function createDungeonEncounter(
     resetDungeonMonsters,
     updateDungeonMonsters,
     updateBoss,
+    engageBoss,
     bossPhaseShift,
     execBossMove,
     onBossDefeated,

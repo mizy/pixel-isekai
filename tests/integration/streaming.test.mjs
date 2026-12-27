@@ -308,3 +308,34 @@ test('fire tails stop at the wall behind the shot without mutating the open fram
   assert.equal(tail((_, y) => y < 48), wall);
   assert.deepEqual(clear.clipped, []);
 });
+
+test('the GPU switches the departed traveler to a sign and isolates first-page markers from valley motion', async t => {
+  const { POI_BY_ID, FOREST_TRAVELER_ID: id, TILE } = await load('data');
+  const point = POI_BY_ID[id];
+  const previous = globalThis.document;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+  globalThis.document = { createElement() {
+    const ctx = { rects: [], fillRect(...rect) { this.rects.push(rect); } };
+    return { getContext: () => ctx };
+  } };
+  const row = { opened: true, travelerOutcome: 'helped' };
+  const build = scenes.createWorldDetails({
+    player: {}, flags: {}, world: { visitMotion(emit) { emit(64, 64, 1); } },
+    poiFound: { [id]: row }, hours: 12, nightFactor: () => 0, lowDetail: false,
+    pickups: [], interactables: [], monsters: [], arcFx: [],
+  });
+  const snapshot = { ...snapshotOf([]), camera: { x: point.tx * TILE - 24, y: point.tz * TILE - 24 },
+    viewport: { width: 96, height: 96 } };
+  const poi = () => build(snapshot, 1, false).find(s => s.id === 'poi:' + id).texture.source;
+  const traveler = poi();
+  row.travelerOutcome = 'directed';
+  const sign = poi();
+  assert.notDeepEqual(sign.getContext().rects, traveler.getContext().rects);
+  assert.equal(poi(), sign);
+  const valley = build({ ...snapshot, sceneId: 'faded-valley' }, 2, false);
+  assert.ok(valley.some(s => s.id.startsWith('wind:')));
+  assert.ok(!valley.some(s => s.id.startsWith('poi:')));
+});

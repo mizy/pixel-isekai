@@ -27,7 +27,7 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 ## 物品、怪物、交易与主线
 
 - `itemLimits()` 返回以 `ItemId` 为键的冻结上限表。`monsterBase('slime')` 直接读取共享冻结行，重复查询不分配新表。角色领域按行创建独立实例，夜潮基础生命来自 eraser 行。
-- `recipeDefinitions()` 按制作菜单顺序返回只读 `RecipeDefinition`。动作只记录内容 ID、种类或分支。配方消耗见 `RECIPE_COSTS`，商店价格、素材名、来源和修补材料见 `SHOP`。定义不引用库存、交易或任务运行时类型。
+- `recipeDefinitions()` 按制作菜单顺序返回只读 `RecipeDefinition`。动作只记录内容 ID、种类或分支。配方消耗见 `RECIPE_COSTS`，渡口支线消耗品奖励 `FERRY_REWARDS` 由预览与池岸守夜结算共用（不含常规守夜收入），商店价格、素材名、来源和修补材料见 `SHOP`。定义不引用库存、交易或任务运行时类型。
 - 初始化调用 `createTradeCatalog(recipeDefinitions())`，以物品和武器为引用目标，用已有 `createCatalog` 校验交易关系。调用方也可传入候选配方，重复动作、未知武器、无效分支或缺失引用会抛错。查询示例为 `catalog.get('forge:iron_sword')`。菜单索引变化不改变引用 ID。
 - `MAIN_QUEST` 提供主线目标、提示、进度文案格式化函数、封印条件和引导显示参数。格式化函数只接收标量。阶段选择和目标搜索由 quests 负责。
 
@@ -66,3 +66,5 @@ townWeather(hours) 纯查询，14–16 时下雨，7–21 时开市。任务商�
 sketches、secrets 是冻结的交互点定义。moonlit(day,hour) 与 onLake(x,y) 是时段和几何查询，不写入地图。
 
 技能规则直接给出火球前摇与 `FIREBALL_LIFETIME`，单位为秒。修改表现时长不改变结算。目录、索引、方向向量及其嵌套记录在导出前冻结，局内进度由调用方独立持有。拒绝以写共享配置的方式调节某一局的奖励。
+
+`VALLEY` 仅定义第二页稳定区域 ID `faded-valley`，尺寸沿用 PAGE_TILES=96，入口、返回门、目的地、断桥与南侧石道端点用局部格坐标。矩形和点记录逐层冻结；地形、碰撞、地图坐标换算归 world，当前不写入用户存档或开启传送门。

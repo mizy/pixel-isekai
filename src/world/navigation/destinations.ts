@@ -1,10 +1,10 @@
 import { createDeadlineResult, createWorkerPool } from '../../compute';
-import { MAP_TILES, TILE, WORLD } from '../../data';
+import { MAP_TILES, TILE } from '../../data';
 import { connectedTiles } from './reachability';
 
-export function createNavigation(solid: Uint8Array) {
-  if (solid.length !== MAP_TILES ** 2) throw new RangeError('Invalid world navigation grid');
-  const ready = createDeadlineResult(() => ({ source: 'cpu', labels: connectedTiles(solid, MAP_TILES) }));
+export function createNavigation(solid: Uint8Array, columns = MAP_TILES) {
+  if (!Number.isSafeInteger(columns) || columns < 1 || solid.length !== columns ** 2) throw new RangeError('Invalid world navigation grid');
+  const ready = createDeadlineResult(() => ({ source: 'cpu', labels: connectedTiles(solid, columns) }));
   let pool: ReturnType<typeof createWorkerPool> | undefined;
   let result: ReturnType<typeof ready.take> | undefined;
   let closed = false,
@@ -16,7 +16,8 @@ export function createNavigation(solid: Uint8Array) {
   function start(spawn?: () => Worker) {
     if (started || closed || result) return;
     started = true;
-    if (!spawn && typeof Worker === 'undefined') return;
+    // The existing worker protocol accepts only the main-world plane. Smaller regions use the same CPU query.
+    if (columns !== MAP_TILES || (!spawn && typeof Worker === 'undefined')) return;
     try {
       pool = createWorkerPool(
         spawn ??
@@ -40,8 +41,8 @@ export function createNavigation(solid: Uint8Array) {
     }
   }
   function index(x: number, y: number) {
-    if (!(x >= 0 && x < WORLD && y >= 0 && y < WORLD)) return -1;
-    return Math.floor(y / TILE) * MAP_TILES + Math.floor(x / TILE);
+    if (!(x >= 0 && x < columns * TILE && y >= 0 && y < columns * TILE)) return -1;
+    return Math.floor(y / TILE) * columns + Math.floor(x / TILE);
   }
   function reachable(fromX: number, fromY: number, x: number, y: number) {
     if (closed) return false;

@@ -1,20 +1,24 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
-import { STRONGHOLDS } from '../../data';
+import { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
+import { quoteAction } from '../../economy';
+import { ferryMapGoal } from '../../quests';
+import { tideExpiryImpact } from '../../world';
+import { ST } from '../../story';
 import type { HudData, InventoryView } from '../../ui';
 import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
-    'exploredRows', 'seenRegions', 'monsters', 'interactables', 'cam', 'input', 'mode',
+    'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
     'clockLabel', 'side', 'items', 'capturedStrongholds', 'skillRank', 'skillCooldown',
-    'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'waitingForPond', 'weaponDef',
+    'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'weaponDef',
     'rewriteBarrierDur', 'rewriteStunDur', 'regionName', 'mpRegenRate', 'findInteractable',
     'fireballDamage', 'swordDamage', 'currentOutfit', 'sideGoal', 'foundPoiCount',
-    'questTargetPos', 'questView', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell'],
+    'questTargetPos', 'questView', 'postgamePatrol', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell', 'economy'],
   [],
 );
 
@@ -22,24 +26,36 @@ export function createPlayerPanels(
   session: ReturnType<typeof playerPanelsPort>,
 ) {
   function buildHud(): HudData {
-    return playerHud({
+    const goal = ferryMapGoal(session.side, session.quest.stage);
+    const point = goal?.kind === 'npc'
+      ? session.npcs.find((n) => n.id === goal.id)
+      : goal?.kind === 'anchor'
+        ? strongholdAnchorPos(STRONGHOLD_BY_ID[goal.id])
+        : goal ? session.interactables.find((it) => it.id === goal.id) : undefined;
+    const sideTarget = goal && point ? { x: point.x, y: point.y + goal.offsetY } : null;
+    const attack = session.tide.active ? session.tide.strongholdId : null;
+    const tideExpiry = attack ? tideExpiryImpact(session.strongholds[attack].stability, session.tide.damaged) : null;
+    const base = playerHud({
       combatAlpha: session.attention.combat,
-      navigation: session.attention.idle > 12 || session.down('v'),
+      navigation: (session.quest.stage === ST.WAKE && session.hintBarT > 1) ||
+        session.attention.idle > 12 || session.down('v'),
       portraitIndex: session.heroPortrait(),
       player: session.player,
       quest: session.questView(),
       target: session.questTargetPos(),
+      patrolTarget: session.postgamePatrol()?.target ?? null,
       portal: session.world.portal,
       cam: session.cam,
       strongholds: session.strongholds,
-      attack: session.tide.active ? session.tide.strongholdId : null,
+      attack,
+      tideExpiry,
       timeLeft: session.tide.timeLeft,
       waveLeft: session.tide.waveLeft,
       poiFound: session.poiFound,
       side: session.side,
-      waitingForPond: () => session.waitingForPond(),
-      point: (goal) => session.interactables.find((it) => it.id === goal),
+      sideTarget,
       playing: session.mode === 'play',
+      epilogue: session.quest.stage === ST.EPILOGUE && session.flags.epilogue,
       currentPrompt: () => session.currentPrompt(),
       captured: session.capturedStrongholds(),
       nextTideAbs: session.nextTideAbs,
@@ -48,6 +64,7 @@ export function createPlayerPanels(
       regionName: session.regionName(),
       sideGoal: () => session.sideGoal(),
       herb: session.items.herb,
+      potions: session.items.potion,
       ink: session.items.ink,
       minimap: session.world.miniCanvas,
       touch: session.input.touchMode,
@@ -65,10 +82,27 @@ export function createPlayerPanels(
       weaponName: session.weaponDef()?.name,
       lockTarget: session.lockTarget,
     });
+    const valley=session.valley;
+    if(!valley)return base;
+    const {query,surface}=valley.data;
+    const choice=session.quest.valleyChoice;
+    const danger=valley.monsters.find(m=>!m.dead);
+    return {
+      ...base, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
+      questTitle:'第二章 · 失色河谷',
+      questLines:choice==='lamp'?['落笔完成：灯火已复色。','可在东岸灯下休息。']:choice==='memory'?['落笔完成：渡口已复色。','蓝旗与渡船记得归途。']:['寻找东岸摆渡人（金点）。',danger?(query.bridgeRestored?'北桥已通·守卫，南路安全。':'北桥可补绘·守卫，南路安全。'):query.bridgeRestored?'北桥已通 · 南石路仍可走。':'北断桥可补绘，或走南路。'],
+      questProgress:choice?'第二章 · 已落笔':'还剩一笔颜色 · 可返回',
+      sideGoal:'', sideHint:undefined, knownPoi:null, guide:null,
+      minimap:surface.miniCanvas,worldSize:query.width,exploreGrid:0,exploredRows:[],
+      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:choice?'#a7e888':'#ffd45a',size:3},{...query.bridgeWest,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2},{...query.bridgeEast,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2},...(danger?[{x:danger.x,y:danger.y,color:'#ff6578',size:3,blink:true}]:[])], discoveryLine:choice?'第一页暂停 · 青返程 · 绿渡口':'第一页暂停 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
+      territoryLine:'墨 '+session.items.ink,tideLine:'',tideAlert:false,tideDirection:'',tideRisk:'',
+      strongholdLine:'',defending:false,prompt:currentPrompt(),
+    };
   }
 
   function currentPrompt(): string | null {
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
+    if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : session.valleyStoryPrompt();
     const point = session.findInteractable();
     if (!point) return null;
     const strongholdId = point.kind === 'anchor'
@@ -77,8 +111,10 @@ export function createPlayerPanels(
     return playerPrompt({
       point: { id: point.id, kind: point.kind, label: point.label, strongholdId },
       touch: session.input.touchMode,
+      forestTraveler: session.poiFound.traveler_forest?.travelerOutcome,
       side: session.side,
       recapture: session.quest.stage >= RECAPTURE_STAGE,
+      canFinishFinale: session.quest.stage === ST.FINALE && !session.flags.endingSeen && !session.flags.epilogue,
       captured: !!strongholdId && session.strongholds[strongholdId].captured,
       guards: (id) => session.monsters.filter(
         (m) => !m.dead && m.role === 'guard' && m.strongholdId === id,
@@ -109,6 +145,10 @@ export function createPlayerPanels(
 
   function buildInventory(): InventoryView {
     const nextWeapon = session.nextWeapon();
+    const nextOwned = session.ownedWeapons.includes(nextWeapon.id);
+    const quote = session.panelTab === 2 && session.equipment.sword && !nextOwned && nextWeapon.id !== 'apprentice_sword'
+      ? quoteAction(session.economy(), { kind: 'buy', id: nextWeapon.id })
+      : null;
     return playerInventory({
       pending: session.progression.pending(),
       power: session.skills.power ?? 0,
@@ -119,7 +159,9 @@ export function createPlayerPanels(
       hasOutfit: session.hasAdventurerOutfit(),
       weapon: session.weaponDef(),
       nextWeapon,
-      nextOwned: session.ownedWeapons.includes(nextWeapon.id),
+      nextOwned,
+      nextSwordDamage: session.swordDamage(nextWeapon),
+      nextPurchase: quote ? { error: quote.error, remainingCoins: quote.next?.items.coin ?? null } : null,
       items: session.items,
       equipment: session.equipment,
       skillSlots: session.skillSlots,

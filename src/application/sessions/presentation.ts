@@ -84,11 +84,11 @@ export function presentationFor(game: PlayState): Presentation {
   });
   const audio = Object.freeze({ get isEnabled() { return game.audio.isEnabled; } });
   const world = Object.freeze({
-    get lamps() { return game.world.lamps; },
+    get lamps() { return game.valley ? empty : game.world.lamps; },
     get portal() { return game.world.portal; },
-    scenery: game.world.scenery,
-    drawMotion: game.world.drawMotion,
-    visitMotion: game.world.visitMotion,
+    get scenery() { return game.valley ? () => [] : game.world.scenery; },
+    get drawMotion() { return game.valley?.data.surface.drawMotion ?? game.world.drawMotion; },
+    get visitMotion() { return game.valley?.data.surface.visitMotion ?? game.world.visitMotion; },
   });
   const particles = Object.freeze({ visit: game.particles.visit });
   return Object.freeze({
@@ -117,8 +117,8 @@ export function presentationFor(game: PlayState): Presentation {
     get assets() { return game.assets; },
     get cam() { return game.cam; },
     get player() { return player(); },
-    get npcs() { return game.npcs; },
-    get monsters() { return monsters(game.monsters); },
+    get npcs() { return game.valley ? empty : game.npcs; },
+    get monsters() { return monsters(game.valley?.monsters ?? game.monsters); },
     get lockTarget() { return game.lockTarget; },
     get pickups() { return game.pickups; },
     get projectiles() { return game.projectiles; },
@@ -141,7 +141,8 @@ export function presentationFor(game: PlayState): Presentation {
       let size = 0;
       for (const key in rows) {
         const a = rows[key], b = discoveries[key];
-        if (!b || a.found !== b.found || a.opened !== b.opened || a.usedAbs !== b.usedAbs) { size = -1; break; }
+        if (!b || a.found !== b.found || a.opened !== b.opened || a.usedAbs !== b.usedAbs ||
+            a.travelerOutcome !== b.travelerOutcome) { size = -1; break; }
         size++;
       }
       if (size === count) return discoveries;
@@ -185,6 +186,10 @@ export function presentationFor(game: PlayState): Presentation {
     get saveFailed() { return game.saveFailed; },
     get lowDetail() { return game.lowDetail; },
     get suppressImpacts() { return game.suppressImpacts; },
+    get areaId() { return game.areas.id(); },
+    get areaBounds() { return game.areas.bounds(); },
+    get valleyExit() { return game.valley?.data.query.exit ?? null; },
+    get valleyBridgeRestored(){return game.valley?.data.query.bridgeRestored??false;},
     get inDungeon() { return game.inDungeon; },
     get dungeon() { return dungeon(); },
     get jump() { return game.jump; },
@@ -208,6 +213,8 @@ export function presentationFor(game: PlayState): Presentation {
     get nightFactor() { return game.nightFactor; },
     buildHud() { return game.hudView().data; },
     get buildInventory() { return game.buildInventory; },
+    get fishingView() { return game.fishingView; },
+    get travelerChoiceView() { return game.travelerChoiceView; },
     get titleView() { return game.titleView; },
     get slotsView() { return game.slotsView; },
     get anchorView() { return game.anchorView; },
@@ -249,10 +256,10 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
   const dungeon = dungeonReader(game);
   return Object.freeze({
     world: Object.freeze({
-      get lamps() { return game.world.lamps; },
-      get visibleDecorations() { return game.world.visibleDecorations; },
-      get visibleTerrainChunks() { return game.world.visibleTerrainChunks; },
-      get npcSpawns() { return game.world.npcSpawns; },
+      get lamps() { return game.valley ? empty : game.world.lamps; },
+      get visibleDecorations() { return game.valley ? () => [] : game.world.visibleDecorations; },
+      get visibleTerrainChunks() { return game.valley?.data.surface.visibleTerrainChunks ?? game.world.visibleTerrainChunks; },
+      get npcSpawns() { return game.valley ? empty : game.world.npcSpawns; },
     }),
     get mode() { return game.mode; },
     get dungeon() { return dungeon(); },

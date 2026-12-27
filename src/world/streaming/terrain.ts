@@ -29,8 +29,12 @@ function idle(work: () => void) {
 
 export function createTerrainChunks(
   paintChunk: (cx: number, cz: number) => HTMLCanvasElement,
-  schedule: Schedule = idle,
+  scheduleOrColumns: Schedule | number = idle,
+  regionId = 'terrain',
 ): TerrainChunks {
+  const columns = typeof scheduleOrColumns === 'number' ? scheduleOrColumns : WORLD_CHUNKS;
+  const schedule = typeof scheduleOrColumns === 'function' ? scheduleOrColumns : idle;
+  if (!Number.isSafeInteger(columns) || columns < 1) throw new RangeError('Invalid terrain bounds');
   const cache = new Map<number, TerrainChunkHandle>();
   let previous: ReturnType<typeof chunkRange> | undefined;
   let visibleNow: readonly TerrainChunkHandle[] = Object.freeze([]);
@@ -61,7 +65,7 @@ export function createTerrainChunks(
   }
   function paint(x: number, z: number) {
     return Object.freeze({
-      id: 'terrain:' + x + ',' + z, source: paintChunk(x, z),
+      id: regionId + ':' + x + ',' + z, source: paintChunk(x, z),
       x: x * CHUNK_PX, y: z * CHUNK_PX, width: CHUNK_PX, height: CHUNK_PX,
     });
   }
@@ -80,14 +84,14 @@ export function createTerrainChunks(
     const vertical = dz !== 0 && Math.abs(dz) >= Math.abs(dx);
     const edge = vertical ? (dz < 0 ? range.top - 1 : range.bottom + 1)
       : (dx < 0 ? range.left - 1 : range.right + 1);
-    if (edge < 0 || edge >= WORLD_CHUNKS) return;
+    if (edge < 0 || edge >= columns) return;
     let cursor = vertical ? range.left : range.top;
     const end = vertical ? range.right : range.bottom;
     function next() {
       while (cursor <= end && spare > 0 && generation === request) {
         const offset = cursor++;
         const x = vertical ? offset : edge, z = vertical ? edge : offset;
-        const key = z * WORLD_CHUNKS + x;
+        const key = z * columns + x;
         if (cache.has(key)) continue;
         spare--;
         let ran = false;
@@ -120,8 +124,8 @@ export function createTerrainChunks(
     const range = chunkRange(camX, camY, width, height);
     range.left = Math.max(0, range.left);
     range.top = Math.max(0, range.top);
-    range.right = Math.min(WORLD_CHUNKS - 1, range.right);
-    range.bottom = Math.min(WORLD_CHUNKS - 1, range.bottom);
+    range.right = Math.min(columns - 1, range.right);
+    range.bottom = Math.min(columns - 1, range.bottom);
     const { left, top, right, bottom } = range;
     const last = previous;
     if (last && last.left === left && last.top === top && last.right === right && last.bottom === bottom)
@@ -132,7 +136,7 @@ export function createTerrainChunks(
     const handles: TerrainChunkHandle[] = [];
     for (let z = top; z <= bottom; z++) {
       for (let x = left; x <= right; x++) {
-        const key = z * WORLD_CHUNKS + x;
+        const key = z * columns + x;
         const handle = cache.get(key) ?? paint(x, z);
         if (request !== generation || closed) return visibleNow;
         retain(key, handle);

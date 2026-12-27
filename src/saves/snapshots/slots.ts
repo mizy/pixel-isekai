@@ -7,7 +7,9 @@ import {
   PLACES,
   STRONGHOLDS,
   TILE,
+  VALLEY,
   type PoiSave,
+  type ValleyChoice,
   type StrongholdId,
   type WeaponId,
   type WeaponLevels,
@@ -21,7 +23,7 @@ import { type QuestState } from '../../quests';
  * v4（2026-12-22）：沿路发现点 / 探索雾格 / 首次踏足区域；v3 旧档缺省为空，不影响进度。
  * v3（2026-12-22）：真实比例 4×4 页世界（384×384 格）；v1/v2 旧档自动迁移，旧坐标落到新晨星广场。
  */
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 export const SLOT_COUNT = 3;
 export function validSlot(index: number) {
   return Number.isSafeInteger(index) && index >= 0 && index < SLOT_COUNT;
@@ -62,6 +64,7 @@ export interface SaveFlags {
   firstPageFinalized: boolean;
   endingSeen: boolean;
   epilogue: boolean;
+  anchorPatrolRewarded: boolean;
   tidesDefended: number;
   tidesFailed: number;
   strongholdsLost: number;
@@ -73,6 +76,8 @@ export interface SaveFlags {
   fireLearned: boolean;
 }
 
+export type RegionSave = Readonly<{ id: typeof VALLEY.id; x: number; y: number }>;
+
 export interface SaveData {
   version: number;
   savedAt: number;
@@ -83,6 +88,8 @@ export interface SaveData {
   day: number;
   hours: number;
   player: { x: number; y: number; dir: string; level: number; exp: number; hp: number; mp: number };
+  /** For a visit, player.x/y continue to be the safe first-page return point. */
+  region?: RegionSave;
   skillPoints: number;
   skills: SkillRanks;
   equipment: {
@@ -112,6 +119,7 @@ export interface SaveData {
     totalKills: number;
     edgeTouched: number;
     portalUsed: boolean;
+    valleyChoice?: ValleyChoice;
   };
   strongholds: Record<StrongholdId, StrongholdSave>;
   tide: TideSave;
@@ -216,6 +224,7 @@ export function defaultSave(slot = 0): SaveData {
       firstPageFinalized: false,
       endingSeen: false,
       epilogue: false,
+      anchorPatrolRewarded: false,
       tidesDefended: 0,
       tidesFailed: 0,
       strongholdsLost: 0,
@@ -259,6 +268,6 @@ export function capturedCount(data: SaveData): number {
 export function summarizeSave(data: SaveData): string {
   const caps = capturedCount(data);
   const stage = STAGE_LABELS[Math.max(0, Math.min(STAGE_LABELS.length - 1, data.quest.stage))] ?? '';
-  const tag = data.flags.epilogue ? '后日谈' : data.flags.endingSeen ? '已通关' : stage;
+  const tag = data.quest.valleyChoice ? '二章已落笔' : data.region?.id===VALLEY.id ? '失色河谷' : data.flags.epilogue ? '后日谈' : data.flags.endingSeen ? '已通关' : stage;
   return `觉醒 Lv.${data.player.level} · 据点 ${caps}/4 · ${tag} · ${formatPlayTime(data.playTime)} · ${formatSavedAt(data.savedAt)}`;
 }

@@ -27,7 +27,7 @@ function menus() {
   let keys = [];
   const focus = createMenuFocus();
   const g = {
-    inventory, gear, sounds, protection, camera: createCamera(),
+    inventory, gear, sounds, protection, camera: createCamera(), areas:{id:()=> 'world'},
     get items() { return inventory.read(); },
     get ownedWeapons() { return gear.read().ownedWeapons; },
     get levels() { return gear.read().levels; },
@@ -174,7 +174,7 @@ test('暂停中短提示到期，通知和飘字仅在恢复后继续计时', ()
 test('暂停和二级帮助只推进界面时钟，恢复不追赶暂停时间', async () => {
   const { createControls } = await application('sessions/controls');
   const g = {
-    mode: 'pause', time: 1, uiTime: 1, simTick: 0, playTime: 0, saveTimer: 9,
+    areas:{id:()=> 'world'}, mode: 'pause', time: 1, uiTime: 1, simTick: 0, playTime: 0, saveTimer: 9,
     input: { isDown: () => false, wasPressed: () => false, takeClick: () => null, endFrame() {} },
     audio: { updateMusic() {} }, updateEffectsInMenus() {}, updatePause() {}, updatePlay() {},
   };

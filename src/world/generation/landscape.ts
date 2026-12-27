@@ -1,5 +1,5 @@
 import type { Building, Interactable, Lamp, Stall, WorldProp } from '../../data';
-import { PLACES } from '../../data';
+import { FOREST_TRAIL_POINTS, PLACES } from '../../data';
 import { NS, T, hash2, tileToWorld } from './tiles';
 
 // Version, dimensions and bridge presence precede two contiguous byte planes.
@@ -252,6 +252,17 @@ export function generateLandscape(): ArrayBuffer {
   fillG(150, 188, 9, 2, T.DIRT);
   // 南北主路 → 森林营地（林道）
   fillG(270, 162, 3, 39, T.DIRT);
+  // Beaten two-tile track from the forest stele to the old tree-root chest.
+  // Paint the actual ground before tree placement, not a visual arrow over collisions.
+  for (let i = 1; i < FOREST_TRAIL_POINTS.length; i++) {
+    const a = FOREST_TRAIL_POINTS[i - 1]!, b = FOREST_TRAIL_POINTS[i]!;
+    for (let z = Math.min(a.tz, b.tz); z <= Math.max(a.tz, b.tz) + 1; z++) {
+      for (let x = Math.min(a.tx, b.tx); x <= Math.max(a.tx, b.tx) + 1; x++) {
+        const ground = getG(x, z);
+        if (ground === T.GRASS || ground === T.FOREST) setG(x, z, T.DIRT_DARK);
+      }
+    }
+  }
   // 农田地块（田埂与土路分开，麦田/菜畦相间）
   {
     const plots: [number, number, number, number][] = [

@@ -9,7 +9,7 @@ import {
   sampleHeroCast,
 } from '../../animation';
 import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
-import { POIS, TILE } from '../../data';
+import { COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, POIS, TILE } from '../../data';
 import { bloom, impact, sigil } from '../../effects';
 import { ST } from '../../data';
 import * as UI from '../../ui';
@@ -23,6 +23,7 @@ import type { Presentation } from '../overworld/presentation';
 export function createActorPainting(
   session: Pick<
     Presentation,
+    | 'areaId'
     | 'viewW'
     | 'viewH'
     | 'npcs'
@@ -119,7 +120,9 @@ export function createActorPainting(
               camY,
               night,
             });
-          if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
+          const eliteLocked = m.elite && m === session.lockTarget;
+          // The lock overlay already owns the selected elite's name and HP bar.
+          if (!eliteLocked && m.kind !== 'goblin_king' && m.hp < m.maxHp) {
             const sx = Math.round(m.x - camX) - 11;
             const sy = Math.round(m.y - camY) - (m.kind === 'eraser' ? 40 : 38);
             ctx.fillStyle = 'rgba(8,9,20,0.85)';
@@ -131,7 +134,7 @@ export function createActorPainting(
             ctx.fillStyle = '#ffb3b3';
             ctx.fillRect(sx, sy, Math.round((22 * Math.max(0, m.hp)) / m.maxHp), 1);
           }
-          if (m.elite) {
+          if (m.elite && !eliteLocked) {
             const esx = Math.round(m.x - camX);
             const esy =
               Math.round(m.y - camY) -
@@ -143,21 +146,22 @@ export function createActorPainting(
       });
     }
     // 沿路发现点（v1.4）：动态绘制，宝箱/旅人随状态换外观
-    for (const def of POIS) {
+    if (session.areaId !== 'faded-valley') for (const def of POIS) {
       const x = (def.tx + 0.5) * TILE;
       const y = (def.tz + 0.5) * TILE;
       if (x < camX - 90 || x > camX + session.viewW + 90 || y < camY - 90 || y > camY + session.viewH + 90)
         continue;
       const opened = !!session.poiFound[def.id]?.opened;
+      const display = def.id === FOREST_TRAVELER_ID ? forestTravelerPresentation(session.poiFound[def.id]?.travelerOutcome) : def;
       list.push({
         y,
         draw: () => {
-          if (!overlay) drawPoiSprite(ctx, def.kind, x, y + 8, opened, session.time);
+          if (!overlay) drawPoiSprite(ctx, display.kind, x, y + 8, opened, session.time);
           const near = Math.hypot(x - session.player.x, y - session.player.y) < 56;
           if (near)
             UI.drawText(
               ctx,
-              def.name,
+              display.name,
               Math.round(x - camX),
               Math.round(y - camY - 38),
               10,
@@ -205,6 +209,28 @@ export function createActorPainting(
     });
     list.sort((a, b) => a.y - b.y);
     for (const d of list) d.draw();
+    // Draw on both Canvas and GPU overlay after depth ordering: dense
+    // foliage cannot hide the danger radius or the explicit action prompt.
+    for (const m of monsters) {
+      if (!m.elite || (m.role ?? 'normal') !== 'normal' || !(m.eliteWindup && m.eliteWindup > 0)) continue;
+      const x = m.x - camX, y = m.y - camY;
+      const progress = Math.max(0, Math.min(1, 1 - m.eliteWindup / ELITE_STRIKE.windup));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, ELITE_STRIKE.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(239,93,67,0.18)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffb675';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, ELITE_STRIKE.radius - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ff634e';
+      ctx.stroke();
+      UI.drawText(ctx, '蓄力重击 · 闪避', x, y + ELITE_STRIKE.radius + 2, 10, '#ffe4a2', 'center', 800);
+      ctx.restore();
+    }
   }
 
   function renderNpcDecor(
@@ -235,7 +261,8 @@ export function createActorPainting(
     if (n.id === 'mira' && (session.quest.stage === ST.WAKE || session.quest.stage === ST.REPORT)) mark = '!';
     if (n.id === 'aila' && session.quest.stage === ST.AILA) mark = '!';
     if (n.id === 'geln' && session.quest.stage === ST.GEAR && !session.equipment.sword) mark = '!';
-    if (n.id === 'geln' && session.quest.stage >= ST.CLEAR && session.side === 'idle') mark = '!';
+    const ferryQuest = n.id === 'geln' && session.quest.stage >= ST.CLEAR && session.side === 'idle';
+    if (ferryQuest) mark = '!';
     if (n.id === 'lily' && session.quest.stage === ST.GEAR && !session.hasAdventurerOutfit()) mark = '!';
     if (n.id === 'luna' && session.quest.stage === ST.GEAR && !session.flags.fireLearned) mark = '!';
     if (n.id === 'rosa' && session.player.hp < session.player.maxHp && !mark) mark = '…';
@@ -244,7 +271,7 @@ export function createActorPainting(
       const my = sy - 43 + bob;
       ctx.fillStyle = '#0b0c1a';
       ctx.fillRect(sx - 6, my - 1, 12, 14);
-      ctx.fillStyle = '#f0c75a';
+      ctx.fillStyle = ferryQuest ? COLOR.sideQuest : COLOR.gold;
       ctx.fillRect(sx - 5, my, 10, 12);
       ctx.fillStyle = '#3a2a10';
       ctx.fillRect(sx - 4, my + 1, 8, 10);
@@ -254,7 +281,7 @@ export function createActorPainting(
         sx,
         my + 1,
         10,
-        mark === '!' ? '#ffe89a' : '#ffc4cc',
+        ferryQuest ? COLOR.sideQuest : mark === '!' ? '#ffe89a' : '#ffc4cc',
         'center',
         800,
         false,

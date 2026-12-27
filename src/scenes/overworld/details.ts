@@ -1,6 +1,6 @@
 import { paintPages, paintRelics } from './pagePainting';
 import { paintRain, street } from './town';
-import { moonlit, townWeather } from '../../data';
+import { FOREST_TRAVELER_ID, forestTravelerPresentation, moonlit, townWeather } from '../../data';
 import { drawPickup } from '../../assets';
 import { PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintProjectiles } from '../../effects';
@@ -158,6 +158,8 @@ export function createWorldDetails(view: Pick<Presentation,
         }
         cover(id, tint, alpha);
       }
+    }
+    if (sceneId !== 'dungeon') {
       if (view.world.visitMotion) {
         const x = Math.floor(camera.x / 64) * 64, y = Math.floor(camera.y / 64) * 64;
         const bounds = x + ',' + y + ',' + viewport.width + ',' + viewport.height;
@@ -198,15 +200,20 @@ export function createWorldDetails(view: Pick<Presentation,
           }
         }
       }
+    }
+    if (sceneId === 'world') {
       for (const def of POIS) {
         const x = (def.tx + 0.5) * TILE, y = (def.tz + 0.5) * TILE;
         if (!visible(x, y, 48)) continue;
-        const opened = !!view.poiFound[def.id]?.opened;
+        const discovery = view.poiFound[def.id];
+        const opened = !!discovery?.opened;
+        const kind = def.id === FOREST_TRAVELER_ID
+          ? forestTravelerPresentation(discovery?.travelerOutcome).kind : def.kind;
         const id = 'poi:' + def.id;
-        const key = id + ':' + opened;
+        const key = id + ':' + kind + ':' + opened;
         let texture = trails.get(key);
         if (!texture) {
-          texture = bake(80, 80, ctx => drawPoiSprite(ctx, def.kind, 40, 48, opened, time));
+          texture = bake(80, 80, ctx => drawPoiSprite(ctx, kind, 40, 48, opened, time));
           trails.set(key, texture);
         }
         sprites.push({ id, x, y, sortY: y, width: 80, height: 80, texture, anchorY: 0.5 });

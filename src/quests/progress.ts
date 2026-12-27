@@ -1,8 +1,9 @@
 import { advanceQuest, normalizeQuest, type Branch, type QuestEvent, type QuestState } from './pond';
-import type { MonsterRole } from '../data';
+import { isValleyChoice, type ValleyChoice, type MonsterRole } from '../data';
 import { advanceToEpilogue, ST } from '../story';
 
-function initialQuest() {
+type QuestProgress = { stage:number; kills:number; herbsPicked:number; totalKills:number; edgeTouched:number; portalUsed:boolean; valleyChoice?:ValleyChoice };
+function initialQuest(): QuestProgress {
   return { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false };
 }
 
@@ -112,6 +113,14 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
     },
     usePortal() {
       state.portalUsed = true;
+    },
+    canChooseValley(choice:ValleyChoice) {
+      return state.stage===ST.EPILOGUE && state.portalUsed && state.valleyChoice===undefined && isValleyChoice(choice);
+    },
+    chooseValley(choice:ValleyChoice) {
+      if(state.stage!==ST.EPILOGUE || !state.portalUsed || state.valleyChoice!==undefined || !isValleyChoice(choice))return false;
+      state.valleyChoice=choice;
+      return true;
     },
     touchEdge() {
       state.edgeTouched++;

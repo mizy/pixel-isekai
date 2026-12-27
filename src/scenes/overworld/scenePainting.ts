@@ -1,5 +1,6 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { homeWindow } from './pagePainting';
+import { paintValleyStory } from './valleyPainting';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
@@ -44,6 +45,10 @@ export function createScenePainting(
     | 'flags'
     | 'playTimeLabel'
     | 'endingSel'
+    | 'areaId'
+    | 'areaBounds'
+    | 'valleyExit'
+    | 'valleyBridgeRestored'
     | 'inDungeon'
     | 'renderDungeon'
     | 'worldTransform'
@@ -65,6 +70,8 @@ export function createScenePainting(
     | 'dialogue'
     | 'cutsceneFlash'
     | 'buildInventory'
+    | 'fishingView'
+    | 'travelerChoiceView'
     | 'forgeView'
     | 'buildShopView'
     | 'anchorView'
@@ -186,16 +193,26 @@ export function createScenePainting(
       session.renderDungeon(ctx, overlay);
       return;
     }
-    session.worldTransform();
+    const valley=session.areaId==='faded-valley';
+    session.worldTransform(session.areaBounds?.width,session.areaBounds?.height);
     const camX = session.viewX,
       camY = session.viewY;
 
+    if (valley && session.valleyExit) {
+      const x=session.valleyExit.x-camX,y=session.valleyExit.y-camY;
+      ctx.save();
+      ctx.strokeStyle='#91e5df';ctx.fillStyle='#21384b';ctx.lineWidth=2;
+      ctx.beginPath();ctx.ellipse(x,y,13,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+      UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
+      ctx.restore();
+    }
+    if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
     session.renderDepthEntities(ctx, camX, camY, overlay);
     session.renderLockOn(ctx, camX, camY);
-    session.renderNight(ctx, camX, camY, true);
+    if (!valley) session.renderNight(ctx, camX, camY, true);
     session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();
-    if (!hud.defending) session.renderLandmarks(ctx, camX, camY);
+    if (!valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
     if (hud.guide && session.portrait)
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
     session.panelTransform();
@@ -236,6 +253,16 @@ export function createScenePainting(
       if(session.dialogue.lines[0]?.speaker==='窗台上的小满')
         homeWindow(ctx,session.hours,session.uiTime,session.drawn('tail'));
       UI.drawDialogue(ctx, session.assets, session.dialogue, session.uiTime, session.input.touchMode);
+    }
+    if (session.mode === 'fishing') {
+      const fishing = session.fishingView();
+      if (fishing) UI.drawFishing(ctx, session.assets, fishing, session.input.touchMode);
+    }
+    if (session.mode === 'valley_gate') UI.drawValleyGate(ctx,session.assets,session.input.touchMode);
+    if (session.mode === 'valley_choice') UI.drawValleyChoice(ctx,session.assets,session.input.touchMode,session.saveFailed);
+    if (session.mode === 'traveler_choice') {
+      const choice = session.travelerChoiceView();
+      if (choice) UI.drawTravelerChoice(ctx, session.assets, choice, session.input.touchMode);
     }
     if (session.mode === 'panel')
       UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.uiTime);

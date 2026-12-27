@@ -14,7 +14,16 @@ export async function checkGrowth(page, check, shot) {
       test(name, snapshot() === before);
     };
     g.debugNewGame(2, true);
+    g.items.potion = 1;
+    g.debugSetPlayerHp(47);
+    test('potion stock agrees between world HUD and touch controls', g.buildHud().potions === 1 && g.touchHudState().potions === 1);
+    g.drinkPotion();
+    test('clamped potion restores actual health and both HUD stocks become zero', g.player.hp === 60
+      && g.items.potion === 0 && g.buildHud().potions === 0 && g.touchHudState().potions === 0
+      && g.toasts.some(t => t.text === '饮下回复药水：生命 +13 · 剩余 0 瓶'));
+    g.debugNewGame(2, true);
     g.debugSetStage(1);
+    test('ferry map target is hidden before commission', !g.buildHud().markers.some(m => m.color === '#ff9acb'));
     g.items.coin = 20;
     unchanged('reserve protects starter funds', () => g.transact({ kind: 'potion' }));
     g.items.coin = 0;
@@ -26,6 +35,12 @@ export async function checkGrowth(page, check, shot) {
     g.buySwordFromGeln();
     g.buyOutfitFromLily();
     g.debugSetStage(3);
+    const giver = g.npcs.find(n => n.id === 'geln');
+    const ferryHud = g.buildHud();
+    const sideDot = ferryHud.markers.find(m => m.color === '#ff9acb');
+    test('available ferry points to actual blacksmith with separate main tracking', !!giver && !!sideDot
+      && sideDot.x === giver.x && sideDot.y === giver.y && ferryHud.sideGoal.includes('铁匠铺')
+      && !!ferryHud.sideHint && ferryHud.markers.at(-1)?.color === '#ffd45a');
     const iron = { kind: 'forge', id: 'iron_sword' };
     const gale = { kind: 'forge', id: 'gale_dualblade' };
     const upgrade = { kind: 'upgrade', id: iron.id };
@@ -66,7 +81,7 @@ export async function checkGrowth(page, check, shot) {
     test('premature ending cannot enter old stage', g.debugNormalizeSave({ ...save, side: 'lit' }).side === 'idle');
     for (const version of [2,3,4,5]) {
       const old = g.debugNormalizeSave({ ...save, version, player: { ...save.player, x: 990 }, side: 'lit' });
-      test('v' + version + ' migration keeps stage and correct map', old.version === 7 && old.quest.stage === 3 && old.side === 'idle' && old.levels.iron_sword === 0 && old.player.x === (version === 2 ? 2568 : 990));
+      test('v' + version + ' migration keeps stage and correct map', old.version === 8 && old.quest.stage === 3 && old.side === 'idle' && old.levels.iron_sword === 0 && old.player.x === (version === 2 ? 2568 : 990));
     }
     test('future save rejected', !g.importSaveText(JSON.stringify({version:save.version+1}), 2));
     const write = Storage.prototype.setItem;
@@ -106,18 +121,43 @@ export async function checkGrowth(page, check, shot) {
     g.debugTalk('geln');
     g.closeDialogue(true);
     test('epilogue can accept ferry story', g.side === 'shore' && g.mode === 'forge');
+    const pondPoint = g.interactables.find(it => it.id === 'pond');
+    const shoreHud = g.buildHud();
+    test('ferry after acceptance moves pink marker and clue to same shore', !!pondPoint
+      && shoreHud.markers.some(m => m.color === '#ff9acb' && m.x === pondPoint.x && m.y === pondPoint.y)
+      && shoreHud.sideGoal.includes('池塘南岸') && !!shoreHud.sideHint);
     g.debugObject('pond');
     g.closeDialogue(true);
     test('pond investigation required', g.side === 'hunt');
     const slime = g.monsters.find(m => m.kind === 'slime' && !m.dead && Math.abs(m.y - 76 * 16) < 90);
     g.killMonster(slime);
     test('pond combat restores name', g.side === 'forge');
+    g.openForge();
+    const lightPreview = g.forgeView();
+    test('ferry light preview states exact cost, delayed reward and name consequence', lightPreview.tip.includes('格伦忘记小芦的名字')
+      && lightPreview.details[0].includes('移速 +10% / 药水 ×3')
+      && lightPreview.details[1].includes('守住池岸夜潮后领取')
+      && lightPreview.details[1].includes('不可改铸')
+      && lightPreview.rows.some(r => r.name === '月光草' && r.need === 1));
+    g.forgeSel = 6;
+    const stonePreview = g.forgeView();
+    test('ferry stone preview states alternative delayed reward, no mutation or instant equip', stonePreview.tip.includes('保留小芦的名字')
+      && stonePreview.details[0].includes('回魔 +0.4/秒 / 墨 ×8')
+      && stonePreview.details[1] === lightPreview.details[1]
+      && stonePreview.rows.some(r => r.name === '哥布林耳' && r.need === 2)
+      && g.side === 'forge' && !g.equipment.boots && !g.equipment.amulet);
+    g.debugPlay();
     const both = g.collectSave(2);
     for (const branch of ['light', 'stone']) {
       g.applySave(both);
       g.debugPlay();
       g.transact({ kind: 'story', branch });
       test(branch + ' waits for a fresh tide', g.side === branch && !g.equipment.boots && !g.equipment.amulet);
+      const anchor = g.interactables.find(it => it.kind === 'anchor' && it.strongholdId === 'pond');
+      const branches = g.buildHud().markers.filter(m => m.color === '#ff9acb' || m.outline === '#ff9acb');
+      test(branch + ' crafted branch points to actual pond anchor, not the earlier shore', !!anchor && !!pondPoint
+        && anchor.y !== pondPoint.y && branches.length === 1
+        && branches[0].x === anchor.x && branches[0].y === anchor.y);
       unchanged(branch + ' choice locked', () => g.transact({ kind: 'story', branch: branch === 'light' ? 'stone' : 'light' }));
       g.debugTideNow();
       g.debugResolveTide(false);

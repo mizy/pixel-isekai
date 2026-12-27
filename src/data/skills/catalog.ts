@@ -94,7 +94,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     recover: 0.1,
     color: '#a6ffd0',
     unlockHint: '觉醒度 Lv.2 解锁',
-    desc: '向目标方向疾冲，穿过并斩击路径上的魔物，短暂无敌',
+    desc: '按住方向疾冲；不推方向时自动对准锁定目标。路径斩击，短暂无敌',
   },
   {
     id: 'crescent',

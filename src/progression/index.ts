@@ -183,6 +183,28 @@ export function createProgression() {
     return true;
   }
 
+  /** Prepare a reversible one-time skill point settlement for an application transaction. */
+  function preparePoints(amount: number) {
+    const before = state;
+    const skillPoints = before.skillPoints + amount;
+    const valid = () => state === before && Number.isSafeInteger(amount) && amount > 0
+      && Number.isSafeInteger(before.skillPoints) && before.skillPoints >= 0
+      && Number.isSafeInteger(skillPoints) && skillPoints <= 999;
+    let applied: ProgressionSnapshot | undefined;
+    return {
+      valid,
+      apply() {
+        if (!valid()) throw new Error('Invalid skill point reward');
+        applied = Object.freeze({ ...before, skillPoints });
+        state = applied;
+      },
+      rollback() {
+        if (applied && state === applied) state = before;
+        applied = undefined;
+      },
+    };
+  }
+
   function assign(key: SkillRankKey | undefined, slot: number, access: SkillAccess) {
     const plan = planSkillSlot(key, slot, state.skillSlots, access);
     if (plan.kind === 'assign') state = Object.freeze({ ...state, skillSlots: Object.freeze(plan.slots) });
@@ -215,6 +237,7 @@ export function createProgression() {
     cancel() { preview = undefined; },
     prepareExperience,
     grantPoints,
+    preparePoints,
     assign,
     upgrade,
     debugSetSlot,

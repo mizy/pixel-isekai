@@ -1,6 +1,7 @@
 import { createAccount } from '../../economy';
 import { createDrops } from '../../loot';
 import { createPages } from './pages';
+import { createActiveArea } from './activeArea';
 import { createOccupation } from '../../world';
 import { createBattleActions, createFlight, createCasting } from '../../combat';
 import { createCamera } from '../../graphics';
@@ -35,7 +36,6 @@ import type { SessionCommands } from './commands';
 import { createEntities } from './entities';
 import { createPlayerRuntime } from './initialActors';
 import {
-  DungeonState,
   Landmark,
   Mode,
   PrologueMode,
@@ -130,6 +130,7 @@ export function initialState(
   const particles = createParticleCloud(arena, 512);
   const offCharge = casting.onEnd(particles.stopCharge);
   const nightTide = createNightTide();
+  const areas = createActiveArea();
   return {
     assets,
     ctx,
@@ -279,8 +280,10 @@ export function initialState(
     dungeonReturnPos: { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE },
     get endingSel() { return focus.read('ending'); },
     cutsceneFlash: false,
-    inDungeon: false,
-    dungeon: null as DungeonState | null,
+    areas,
+    get inDungeon() { return areas.id() === 'dungeon'; },
+    get dungeon() { return areas.dungeon(); },
+    get valley() { return areas.valley(); },
     deathInDungeon: false,
     debugCamPos: null as { x: number; y: number } | null,
     landmarks: [

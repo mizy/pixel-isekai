@@ -157,8 +157,8 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         viewport: { logicalWidth: W, logicalHeight: H }, ground: [], sprites: [],
       };
     }
-    const bounds = current.inDungeon ? current.dungeon?.data : undefined;
-    current.worldTransform(bounds?.width, bounds?.height);
+    const bounds = current.areas.bounds();
+    current.worldTransform(bounds.width, bounds.height);
     worldScene ??= createWorldSceneBuilder(worldSceneFor(current, runNumber), loadedAssets!);
     return worldScene();
   }
@@ -354,9 +354,9 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         action('确认', 'enter');
         break;
       case 'prologue':
-        action('跳过序章', 's');
+        action('跳过看摘要', 's');
         action('切换物件', 'd');
-        action('互动 / 继续', 'e');
+        action('互动', 'e');
         break;
       case 'dialogue':
         action('继续', 'enter');
@@ -466,7 +466,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     last = now;
     if (document.body.dataset.gameMode !== game.mode) syncMode(game);
     if (touchControls && document.body.classList.contains('portrait') && now - lastJournal > 120) {
-      updateJournal(game, zone, journal);
+      updateJournal(game, zone, journal, actions);
       lastJournal = now;
     }
     if (touchControls && game.mode === 'play') touchControls.update(game.touchHudState());

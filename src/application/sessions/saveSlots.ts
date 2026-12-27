@@ -7,7 +7,7 @@ import {
   STRONGHOLDS,
   TILE,
   W,
-  WORLD,
+  WORLD, VALLEY, VALLEY_BRIDGE_MARK,
   type PoiSave,
   type StrongholdId,
 } from '../../data';
@@ -15,7 +15,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['areas','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -42,7 +42,8 @@ export function createSaveSlots(
 
   function capture(slot: number): SaveData {
     const p = session.player;
-    const pos = session.inDungeon ? session.dungeonReturnPos : { x: p.x, y: p.y };
+    const valley = session.valley;
+    const pos = valley?.returnPos ?? (session.inDungeon ? session.dungeonReturnPos : { x: p.x, y: p.y });
     return {
       version: SAVE_VERSION,
       savedAt: Date.now(),
@@ -53,6 +54,7 @@ export function createSaveSlots(
       day: session.day,
       hours: session.hours,
       player: { x: pos.x, y: pos.y, dir: p.dir, level: p.level, exp: p.exp, hp: p.hp, mp: p.mp },
+      ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y}} : {}),
       skillPoints: session.skillPoints,
       skills: { ...session.skills },
       equipment: { ...session.equipment, crown: session.equipment.crown || session.flags.bossDefeated },
@@ -80,20 +82,26 @@ export function createSaveSlots(
     if (session.activeSlot === null || !available(session.activeSlot) || session.mode === 'dead') return false;
     if (session.mode === 'title' || session.mode === 'slots') return false;
     if (session.deferUntilStable(session.saveNow)) return false;
-    try {
-      const slot = session.activeSlot;
-      const data = session.collectSave(slot);
-      if (!available(slot)) return false;
-      session.saveFailed = !session.slots.writeSlot(slot, data);
-    } catch {
-      session.saveFailed = true;
-    }
+    try { return persistSnapshot(session.collectSave(session.activeSlot)); }
+    catch { session.saveFailed = true; return false; }
+  }
+
+  function persistSnapshot(data: SaveData): boolean {
+    if (!available(data.slot) || data.slot !== session.activeSlot) return false;
+    try { session.saveFailed = !session.slots.writeSlot(session.activeSlot, data); }
+    catch { session.saveFailed = true; }
     return !session.saveFailed;
   }
 
   function applySave(data: SaveData): void {
     if (!available(data.slot)) throw new RangeError('无效存档槽位或会话');
-    if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0) === false)
+    const home = {x:data.player.x,y:data.player.y};
+    // An invalid or unavailable destination must not destroy the current running slot.
+    const visit = data.region ? session.prepareValley(
+      session.world.circleBlocked(home.x,home.y,6) ? session.world.playerSpawn : home,
+      data.pages?.includes(VALLEY_BRIDGE_MARK) === true,
+    ) : null;
+    if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0, true) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
     session.pages.restore(data.pages,data.pageCooldowns);
@@ -130,7 +138,9 @@ export function createSaveSlots(
     session.occupation.restore(data.strongholds);
     session.nightTide.restore(data.tide);
     session.nextTideAbs = data.nextTideAbs;
-    if(data.discoveries?.traveler_north?.opened||data.discoveries?.traveler_forest?.opened)
+    const forest = data.discoveries?.traveler_forest;
+    if (data.discoveries?.traveler_north?.opened || (forest?.opened && (
+      forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' || (!data.flags.epilogue && !forest.travelerOutcome))))
       session.pages.rescueTraveler();
     session.poiFound = JSON.parse(JSON.stringify(data.discoveries ?? {})) as Record<string, PoiSave>;
     session.exploredRows =
@@ -147,6 +157,7 @@ export function createSaveSlots(
     session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.reconcileProgress(true);
     session.activeSlot = data.slot;
+    if (visit && data.region) session.restoreValley(visit,data.region);
   }
 
   function loadSlot(slot: number): boolean {
@@ -181,10 +192,14 @@ export function createSaveSlots(
       session.audio.setMusic(true);
     } else {
       session.mode = 'play';
-      session.fadeIn = 1;
+      // A continuing world is immediately visible; do not hide live enemies
+      // under a transition fade after controls and simulation have resumed.
+      session.fadeIn = 0;
       session.hintBarT = 10;
       session.audio.setMusic(true);
-      if (!session.tide.active) {
+      if (session.areas.id()==='faded-valley') {
+        session.addToast('继续探索失色河谷 · 返程门仍在西岸', COLOR.cyan);
+      } else if (!session.tide.active) {
         session.addToast(
           `继续冒险 · 第 ${session.day} 天 ${session.clockLabel()} · 据点 ${session.capturedStrongholds().length}/${STRONGHOLDS.length}`,
           COLOR.gold,
@@ -252,5 +267,5 @@ export function createSaveSlots(
     session.audio.play('trade');
     return true;
   }
-  return { collectSave, saveNow, applySave, loadSlot, exportSlot, triggerImport, importSaveText };
+  return { collectSave, saveNow, persistSnapshot, applySave, loadSlot, exportSlot, triggerImport, importSaveText };
 }

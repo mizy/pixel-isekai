@@ -158,7 +158,7 @@ export function createBattlePainting(
       const px = session.world.portal.x - camX;
       const py = session.world.portal.y - camY - 52;
       if (px > -120 && py > -20 && px < session.viewW + 120 && py < session.viewH + 20) {
-        UI.drawText(ctx, NEXT_CANVAS_LINE, px, py, 10, '#9be6ff', 'center', 700);
+        UI.drawText(ctx, session.flags.epilogue ? '第二页 · 失色河谷' : NEXT_CANVAS_LINE, px, py, 10, '#9be6ff', 'center', 700);
       }
     }
     // 萤火虫（夜里从森林/草地飘出）

@@ -5,14 +5,15 @@ import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
 const { createSession } = await load('application');
-const { createQuests } = await load('quests');
+const { createQuests, ferryMapGoal, getQuestView } = await load('quests');
+const { TILE } = await load('data');
 const { ST } = await load('story');
 const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile: false })).module;
 
 function setup(t, seed = 41) {
   const runtime = createSession(seed, 1024 * 1024);
   const world = {
-    playerSpawn: { x: 80, y: 100 }, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
+    playerSpawn: { x: 80, y: 100 }, portal: { x: 80, y: 100 }, miniCanvas: {}, npcSpawns: [], monsterSpawns: [], objectInteractables: [],
     tileKindAt: () => 'grass', circleBlocked: () => false, navigation: { start() {}, dispose() {} },
   };
   const g = Game({}, {}, {}, { ...runtime, region: { create: () => world } });
@@ -20,6 +21,7 @@ function setup(t, seed = 41) {
   const writes = [];
   g.slots = { writeSlot(slot, data) { writes.push(data); return true; } };
   g.mode = 'play';
+  g.input = { isDown: () => false };
   g.activeSlot = 0;
   return { g, runtime, writes };
 }
@@ -43,6 +45,24 @@ test('side transitions reject early events, stale branches and duplicate rewards
   assert.equal(q.advanceSide('defendPond'), true);
   assert.equal(q.readSide(), 'lit');
   assert.equal(q.advanceSide('defendPond'), false);
+});
+
+test('渡口支线地图目标随阶段和地点切换，未解锁或先随主线时不误导导航', () => {
+  assert.equal(ferryMapGoal('idle', ST.GEAR), null);
+  assert.equal(getQuestView('idle', ST.GEAR, false), '');
+  assert.deepEqual(ferryMapGoal('idle', ST.CLEAR), { kind: 'npc', id: 'geln', offsetY: 0 });
+  assert.equal(getQuestView('idle', ST.CLEAR, false), '镇东北铁匠铺找格伦');
+  const targets = [['shore', 'pond', 0], ['hunt', 'pond', 8 * TILE], ['forge', 'anvil', 0]];
+  for (const [state, id, offsetY] of targets) {
+    assert.deepEqual(ferryMapGoal(state, ST.DUNGEON_DOOR), { kind: 'object', id, offsetY });
+    assert.equal(ferryMapGoal(state, ST.GEAR), null);
+  }
+  for (const branch of ['light', 'stone']) {
+    assert.equal(getQuestView(branch, ST.DUNGEON_DOOR, false), '先随主线唤醒墨锚');
+    assert.equal(ferryMapGoal(branch, ST.DUNGEON_DOOR), null);
+    assert.deepEqual(ferryMapGoal(branch, ST.ANCHORS), { kind: 'anchor', id: 'pond', offsetY: 0 });
+  }
+  for (const terminal of ['lit', 'engraved']) assert.equal(ferryMapGoal(terminal, ST.EPILOGUE), null);
 });
 
 test('Game consumes session streams, resets each run and keeps side read-only', (t) => {
@@ -103,8 +123,7 @@ test('failure keeps pause confirmation and dungeon until a synchronous write suc
   g.mode = 'pause';
   g.focus.select('pause', 2);
   g.pauseConfirm = 1;
-  g.inDungeon = true;
-  g.dungeon = { monsters: [] };
+  assert.ok(g.areas.enterDungeon({ monsters: [], data:{width:512,height:320} }));
   g.slots.writeSlot = () => { throw Error('storage'); };
   runtime.advance(1 / 60, () => g.backToTitle());
   assert.deepEqual([g.mode, g.pauseConfirm, g.inDungeon, g.saveFailed], ['pause', 1, true, true]);
@@ -214,4 +233,43 @@ test('real command and scene ports preserve live queries without leaking the ses
   g.dispose();
   g.actions.buffer(true);
   assert.equal(g.jBuffered, false);
+});
+
+test('night tide expiry uses the same projected risk and never subtracts twice after contact', (t) => {
+  const { g, writes } = setup(t);
+  g.occupation.capture('pond', 0);
+  g.quests.restore({ ...g.quest, stage: ST.ANCHORS });
+  g.startTide();
+  assert.equal(g.tide.active, true);
+  assert.equal(g.buildHud().tideRisk, '超时稳定度 -1 · 清完可守住');
+  assert.equal(g.nightTide.damage('pond'), true);
+  g.occupation.adjust('pond', -1);
+  const n = writes.length;
+  assert.equal(g.strongholds.pond.stability, 2);
+  assert.equal(g.buildHud().tideRisk, '已受损 · 超时不再扣 · 守住恢复');
+  g.resolveTide(false);
+  assert.equal(g.strongholds.pond.stability, 2);
+  assert.equal(g.tide.active, false);
+  assert.equal(g.buildHud().tideRisk, '');
+  assert.match(g.bannerSub, /结算不再扣/);
+  assert.equal(writes.length, n + 1);
+  g.resolveTide(false);
+  assert.equal(g.strongholds.pond.stability, 2);
+  assert.equal(writes.length, n + 1);
+
+  const last = setup(t, 99).g;
+  last.occupation.capture('pond', 0);
+  last.occupation.adjust('pond', -1);
+  last.occupation.adjust('pond', -1);
+  last.quests.restore({ ...last.quest, stage: ST.ANCHORS });
+  last.startTide();
+  assert.equal(last.tide.damaged, false);
+  assert.equal(last.buildHud().tideRisk, '超时失守 · 清完可守住');
+  last.resolveTide(false);
+  assert.equal(last.strongholds.pond.captured, false);
+  assert.equal(last.flags.strongholdsLost, 1);
+  assert.equal(last.tide.active, false);
+  assert.equal(last.buildHud().tideRisk, '');
+  last.resolveTide(false);
+  assert.equal(last.flags.strongholdsLost, 1);
 });

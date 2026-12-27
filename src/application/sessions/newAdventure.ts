@@ -14,14 +14,14 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
+  ['areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
     'panelTab', 'focus', 'pauseSel', 'inventory', 'quests', 'progression', 'skillSel',
     'strongholds', 'freshStrongholds', 'nightTide', 'story', 'endingSel', 'resetScene',
     'audio', 'openSpawnPos', 'createMonster', 'createGuard', 'cam'],
-  ['arcFx', 'floaters', 'npcs', 'inDungeon', 'dungeon', 'forgeMsg', 'alternateWeapon',
+  ['arcFx', 'floaters', 'npcs', 'forgeMsg', 'alternateWeapon',
     'saveFailed', 'playTime', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
     'shopMsg', 'bannerT', 'bannerTitle', 'bannerSub', 'hintBarT', 'glitchT', 'deathT',
     'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT', 'nextTideAbs',
@@ -33,7 +33,10 @@ export const newAdventurePort = sessionPort(
 export function createNewAdventure(
   session: ReturnType<typeof newAdventurePort>,
 ) {
-  function resetRun(extraMonsters = 0): boolean {
+  // Restored world enemies are newly instantiated, not mid-strike actors. A
+  // brief initial cooldown lets the player see and react before their first hit.
+  const restoredAttackDelay = 0.6;
+  function resetRun(extraMonsters = 0, restoring = false): boolean {
     const count = STRONGHOLDS.reduce((n, def) => n + def.guardCount, session.world.monsterSpawns.length);
     if (!Number.isSafeInteger(extraMonsters) || extraMonsters < 0 ||
         !session.entities.canSpawnMonsters(count + extraMonsters, 'all')) return false;
@@ -91,8 +94,7 @@ export function createNewAdventure(
     session.thought = null;
     session.reviveFxT = 0;
     session.cutsceneFlash = false;
-    session.inDungeon = false;
-    session.dungeon = null;
+    session.areas.reset();
     session.deathInDungeon = false;
     session.resetScene();
     present(() => session.audio.setMusic(false));
@@ -102,7 +104,7 @@ export function createNewAdventure(
     session.monsters = [];
     for (const m of session.world.monsterSpawns) {
       const pos = session.openSpawnPos(m.tx, m.tz);
-      const over: Partial<Monster> = {};
+      const over: Partial<Monster> = { attackCd: restoring && !m.elite ? restoredAttackDelay : 0 };
       if (m.elite) over.elite = true;
       if (m.name) over.name = m.name;
       session.monsters.push(session.createMonster(m.kind, pos.x, pos.y, 'normal', over));
@@ -112,7 +114,7 @@ export function createNewAdventure(
       for (let i = 0; i < def.guardCount; i++) {
         const off = def.guardOffsets[i] ?? [0, 1.2];
         const pos = session.openSpawnPos(def.tx + off[0], def.tz + off[1]);
-        session.monsters.push(session.createGuard(def, pos.x, pos.y));
+        session.monsters.push(session.createGuard(def, pos.x, pos.y, restoring ? restoredAttackDelay : 0));
       }
     }
 
@@ -183,10 +185,11 @@ export function createNewAdventure(
   ): Monster {
     return session.entities.monster(spawnMonster(session.rng, kind, px, py, role, over));
   }
-  function createGuard(def: StrongholdDef, px: number, py: number): Monster {
+  function createGuard(def: StrongholdDef, px: number, py: number, attackCd = 0): Monster {
     const isSlime = def.guardKind === 'slime';
     return session.createMonster(def.guardKind, px, py, 'guard', {
       name: `${def.name}守卫`,
+      attackCd,
       hp: isSlime ? 20 : 30,
       dmg: isSlime ? 7 : 9,
       exp: isSlime ? 13 : 19,

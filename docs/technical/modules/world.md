@@ -38,7 +38,7 @@ const ids = nearbyUndiscoveredPois(x, y, poiFound);
 
 `chunks/range.ts` 按右下开区间计算视口块范围。`streaming/terrain.ts` 将地形范围裁至地图内，按行加载并维护每实例的 12 块最近使用缓存。`spatial/visibility/scenery.ts` 保留越界景物边距，按首次遇到顺序去重，绘制与景物查询共用遮挡规则。`collision/broadphase/sweep.ts` 只遍历候选桶，超大扫掠改为遍历已占用桶。目标网格继续管理桶、复用和清空，窄阶段复核命中。
 
-`createTerrainChunks(paint, schedule?)` 使用实例私有的请求代次。调用 `visible(x, y, width, height)` 同步补齐可见块并返回冻结的有序句柄列表，范围不变时复用。12 块 LRU 优先保留当前视口，剩余额度按移动前缘逐块预绘。大视口仍交付全部可见块，不预取额外块。调用方持有的画面可独立于 LRU 存活。
+`createTerrainChunks(paint, schedule?)` 使用实例私有的请求代次。局部地图可调用 `createTerrainChunks(paint, 6, regionId)`，第二个参数传列数时沿用默认空闲调度。调用 `visible(x, y, width, height)` 同步补齐可见块并返回冻结的有序句柄列表，范围不变时复用。12 块 LRU 优先保留当前视口，剩余额度按移动前缘逐块预绘。大视口仍交付全部可见块，不预取额外块。调用方持有的画面可独立于 LRU 存活。
 
 schedule 接收回调并返回取消函数，默认使用浏览器空闲回调，缺少能力时只按需绘制。换范围、清空和销毁时取消排队任务，绘制前后都核对代次，预取失败由下次可见请求重试。`world.clearTerrain()` 在切图时清空并允许重建，`world.disposeTerrain()` 后查询为空。缓存只持有美术资源，碰撞和据点收益始终使用领域数据。
 
@@ -108,3 +108,23 @@ createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的
 ### 地形清场
 
 `clear()` 先清空可见列表和缓存，再撤销排队任务。清理期间的 `visible()` 返回空列表，清理结束后可以再次访问。每个预取回调最多执行一次。晚到的取消函数只撤销原请求，旧代次不能写入新缓存。销毁后永久返回空列表。碰撞、收益和依赖方向不变。
+
+垂钓的 Scoped Cast 由 `createFishingCast()` 创建，私有累计模拟秒；`advance(dt)` 仅接受正且有限的步长，等待1.4秒进入咬钩，2秒有效窗口结束即错过，`reel()` 只接受咬钩时一次成功。只读冻结快照供展示，终态不再被推进，不持有奖励、场景、存档或输入。应用 owns cast 生命周期、重试、取消及成功后 POI 原有结算。
+
+夜潮公开只读查询 `tideExpiryImpact(stability, damaged)` 计算当前若超时的额外稳定度损失（0/1）和是否失守；已经由接触扣过稳定度的夜潮不会在结算时重复扣。应用层实际失败结算与 HUD 预告共用该纯查询，不增加新的可写状态或存档字段。
+
+东部森林的林道断碑与藤蔓宝箱通过 data 的 `FOREST_TRAIL_POINTS` 共用实际地形路线。landscape 在树木等物件布置之前铺设两格宽的曲折旧土路；仅改草地/森林地块，保留道路、水域、据点、交互点与旧存档坐标。土路通过原有树木布置规则自然获得实际碰撞净空，并非额外导览系统；测试对每段中心与两格净宽使用同一世界碰撞查询验证。
+
+夜潮未来波次由 data 的 `TIDE_WAVE_COUNT`（Lv1 三只、Lv2 两只）与实际开始时等级共同确定，墨锚维护预览复用同一常量。已开始的波次不随加固追溯修改。稳定风险仍由 `tideExpiryImpact` 同一只读查询提供给 HUD、传送目的地以及实际失败结算。
+
+## 第二页区域布局（P1，尚未接入正式传送）
+
+从公开入口调用 `createValleyQuery(bridgeRestored = false)`，得到局部像素 1536×1536、区域 ID、冻结入口/出口/目标及两处过河端点，`tileKindAt` 用局部格坐标；碰撞和导航沿用现有世界 tileCollision/connectedTiles，没有另建碰撞引擎。导航是四邻域中心格连通查询，不替代人物半径；玩家路径验证必须另采样 `circleBlocked(...,6)`。生成一次的私有地面数组决定水和 void 的实体阻挡，不暴露数组或修改命令。修桥通过明确的只读构建参数重建区域，仅桥位 24 格改变；未修状态、已修状态和第一页实例互不污染。P1 不新增场景或存档状态。
+
+`createValleyWorld(tileset, bridgeRestored, paving)` 将同一布局接入原 `terrainSurface`，提供 `{query,surface}`，其 surface 复用主世界瓦片细节、动态水/草、HD 分块、12块 LRU 与小地图；6×6区域分块，按区域/已修状态命名，不使用第一页 24×24 上界。主世界默认保持原分块ID、尺寸和 worker 协议，小区域导航使用同一 CPU 连通算法（原 worker 只接受384格）。P2 由 application 负责真实区域进出、资源失效和保存，不让 UI 直接切换查询。
+
+独立无 DOM 验收 [valley.test.mjs](../../../tests/integration/valley.test.mjs) 检查 96格边界、精确路线 123→93格（半径6连续采样），只封南/北通道和同时封两通道、实体与地面一致以及缓存隔离。[valley-terrain.mjs](../../../tests/e2e/valley-terrain.mjs) 在本地 Chromium 使用实际项目 atlas/paving 对同机位修桥前后、南石道、入口和台地出图，不是可玩入口。
+
+失色河谷 P2：`createValleyWorld` 为活动区域返回只读 query、复用的 terrain surface 与相同瓦片碰撞的 moveWithCollision；区域选择、真实切换与 v8 保存位于 application/saves。地图为 96×96，独立入口/出口与北桥、南石道两条拓扑，禁止将局部坐标解释为第一页坐标。
+
+P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新地形、碰撞、导航与区块 ID (:restored)；application 的活动区域 owner 只替换该 visit 的 data，旧 :draft 视图不再使用。验证连续穿过整段 x44–51/z48–50，而不只是通过南路的总体可达性；南路始终独立通行。

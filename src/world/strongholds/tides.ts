@@ -1,4 +1,4 @@
-import { TIDE_DURATION, TIDE_HOURS, type StrongholdId } from '../../data';
+import { TIDE_DURATION, TIDE_HOURS, TIDE_WAVE_COUNT, type StrongholdId } from '../../data';
 
 export interface TideState {
   readonly active: boolean;
@@ -18,6 +18,12 @@ const idle: TideState = Object.freeze({
   waveLeft: 0,
   damaged: false,
 });
+
+/** Projection of the failure settlement on the current stable/previously damaged anchor. */
+export function tideExpiryImpact(stability: number, damaged: boolean) {
+  const additionalLoss = damaged ? 0 : 1;
+  return Object.freeze({ additionalLoss, lost: stability <= additionalLoss });
+}
 
 export function nextTideTime(day: number, now: number): number {
   const base = (day - 1) * 24;
@@ -53,7 +59,7 @@ export function createNightTide() {
       return anchors[a].stability - anchors[b].stability;
     });
     const id = pondFirst && ordered.includes('pond') ? 'pond' : ordered[0]!;
-    const count = anchors[id].anchorLevel >= 2 ? 2 : 3;
+    const count = TIDE_WAVE_COUNT[anchors[id].anchorLevel >= 2 ? 2 : 1];
     if (!canSpawn(count)) return null;
     state = Object.freeze({
       active: true,

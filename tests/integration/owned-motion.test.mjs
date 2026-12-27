@@ -205,6 +205,53 @@ test('dash interrupts the swing, uses full final displacement and leaves walking
   g.dispose();
 });
 
+test('Gust commits explicit keyboard direction instead of lock, even when released during windup', t => {
+  const g = game(t);
+  Object.assign(g, {
+    activeSkillUnlocked: () => true, skillCooldown: () => 3.2, skillRank: () => 0,
+    aimVec: () => ({ x: -1, y: 0 }), faceLock: () => g.motion.face('left'),
+    activeMonsters: () => [], updateAutoLock: noop,
+  });
+  const mp = g.player.mp;
+  g.tryActiveSkill('gust', 0);
+  assert.deepEqual(g.pendingSkill.gustDirection, { x: 1, y: 0 });
+  assert.equal(g.player.dir, 'right');
+  assert.equal(g.player.mp, mp - 4);
+  g.down = () => false;
+  g.updateCombat(0.05);
+  assert.ok(g.dash.vx > 0);
+  assert.equal(g.dash.vy, 0);
+  assert.equal(g.player.dir, 'right');
+  assert.ok(g.player.x > spawn.x);
+  g.dispose();
+});
+
+test('Gust uses normalized touch direction and neutral input keeps lock assist', t => {
+  const g = game(t);
+  Object.assign(g, {
+    activeSkillUnlocked: () => true, skillCooldown: () => 3.2, skillRank: () => 0,
+    aimVec: () => ({ x: -1, y: 0 }), faceLock: () => g.motion.face('left'),
+    activeMonsters: () => [], updateAutoLock: noop,
+  });
+  // Joystick overrides keyboard as it does for walking.
+  g.input.axis = () => ({ x: 0, y: -0.5, mag: 0.5 });
+  g.tryActiveSkill('gust', 0);
+  assert.deepEqual(g.pendingSkill.gustDirection, { x: 0, y: -1 });
+  g.input.axis = () => ({ x: 0, y: 0, mag: 0 });
+  g.updateCombat(0.05);
+  assert.equal(g.dash.vx, 0);
+  assert.ok(g.dash.vy < 0);
+  assert.equal(g.player.dir, 'up');
+  g.resetRun();
+  g.down = k => k === 'a' || k === 'd';
+  g.tryActiveSkill('gust', 0);
+  assert.equal(g.pendingSkill.gustDirection, undefined);
+  g.updateCombat(0.05);
+  assert.ok(g.dash.vx < 0);
+  assert.equal(g.player.dir, 'left');
+  g.dispose();
+});
+
 test('jump collision sees only a scratch point and the pre-landing recovery stays observable', t => {
   const g = game(t);
   let steps = 0;

@@ -10,11 +10,12 @@ import {
   isWeaponId,
   MAP_TILES,
   MAX_REFINE,
-  POI_BY_ID,
+  POI_BY_ID, FOREST_TRAVELER_ID, forestTravelerOutcome,
   STABILITY_MAX,
   STRONGHOLDS,
   TIDE_DURATION,
   TILE,
+  VALLEY, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, ST, isValleyChoice,
   type StrongholdId,
   type WeaponId,
 } from '../../data';
@@ -196,6 +197,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     firstPageFinalized: bool(f.firstPageFinalized, def.firstPageFinalized),
     endingSeen: bool(f.endingSeen, def.endingSeen),
     epilogue: bool(f.epilogue, def.epilogue),
+    anchorPatrolRewarded: bool(f.anchorPatrolRewarded, def.anchorPatrolRewarded),
     tidesDefended: int(f.tidesDefended, 0, 0, 1e6),
     tidesFailed: int(f.tidesFailed, 0, 0, 1e6),
     strongholdsLost: int(f.strongholdsLost, 0, 0, 1e6),
@@ -214,6 +216,11 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
       opened: bool(src.opened, false),
       usedAbs: num(src.usedAbs, -999, -1e6, 1e6),
     };
+    if (id === FOREST_TRAVELER_ID) {
+      const outcome = forestTravelerOutcome(src.travelerOutcome);
+      if (outcome && d.discoveries[id]!.found && d.discoveries[id]!.opened)
+        d.discoveries[id]!.travelerOutcome = outcome;
+    }
   }
   const explored = Array.from({ length: EXPLORE_GRID }, () => 0);
   d.explored = explored;
@@ -229,5 +236,25 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.pageCooldowns={ring:num(timers.ring,0,0,90),undo:num(timers.undo,0,0,15)};
   d.pages = raw.version>=7 && Array.isArray(raw.pages) ? [...new Set(raw.pages.filter((v):v is string=>
     typeof v==='string' && /^[a-z0-9_]{1,48}$/.test(v)))].slice(0,256) : [];
+  // Legacy saves lacked the page homecoming mark. Preserve confirmed departures
+  // and original pre-epilogue visits; an undecided epilogue visit is not proof of return.
+  const forest = d.discoveries[FOREST_TRAVELER_ID];
+  if (raw.version < 7 && (d.discoveries.traveler_north?.opened ||
+    (forest?.opened && (forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' ||
+      (!d.flags.epilogue && !forest.travelerOutcome))))) d.pages = ['rescued'];
+  // This mark was introduced with actual v8 valley travel; do not let
+  // a legacy or unrelated first-page record invent a repaired second-page bridge.
+  if(!(raw.version>=8 && d.quest.stage===ST.EPILOGUE && d.flags.epilogue && d.quest.portalUsed))
+    d.pages=d.pages?.filter(mark=>mark!==VALLEY_BRIDGE_MARK && mark!==VALLEY_GUARD_MARK);
+  // A choice is a completed second-page event, not a fabricated legacy unlock.
+  if(raw.version>=8 && d.quest.stage===ST.EPILOGUE && d.flags.epilogue && d.quest.portalUsed &&
+    isValleyChoice(q.valleyChoice))d.quest.valleyChoice=q.valleyChoice;
+  // Old coordinates always describe the first page; no implicit migration into a new region.
+  const region = rec(raw.region);
+  if (raw.version >= 8 && d.prologueSeen && d.quest.stage === ST.EPILOGUE && d.flags.epilogue &&
+      region.id === VALLEY.id && typeof region.x === 'number' && typeof region.y === 'number' &&
+      Number.isFinite(region.x) && Number.isFinite(region.y) &&
+      region.x >= 0 && region.y >= 0 && region.x < VALLEY.size * TILE && region.y < VALLEY.size * TILE)
+    d.region = { id: VALLEY.id, x: region.x, y: region.y };
   return d;
 }

@@ -175,21 +175,57 @@ test('shield and crescent apply distinct impact and feedback to live targets', (
 test('hit and cancel thresholds are inclusive, with a single hit before buffered swing', () => {
   const swing = { elapsed: 0.25, hitAt: 0.25, hitDone: false };
   assert.equal(combat.swordHitDue(swing), true);
-  const chain = changes => combat.canChainSwing({ active: true, swing: { ...swing, ...changes }, grace: 0.125 });
+  const chain = (changes, stage = 0, contactAt = 0.25) => combat.canChainSwing({
+    active: true, swing: { ...swing, ...changes }, stage, contactAt, grace: 0.125,
+  });
   assert.equal(chain({ elapsed: 1 }), false);
   assert.equal(chain({ hitDone: true, elapsed: 0.374 }), false);
   assert.equal(chain({ hitDone: true, elapsed: 0.375 }), true);
-  const { session, player, names } = fixture();
+  assert.equal(chain({ hitDone: true, elapsed: 1 }, 0, null), false);
+  assert.equal(chain({ hitDone: true, elapsed: 1 }, 2), false);
+  assert.equal(chain({ hitDone: true, elapsed: 0.5 }, 1, 0.4), false);
+  assert.equal(chain({ hitDone: true, elapsed: 0.525 }, 1, 0.4), true);
+  const { session, player, names, log } = fixture();
   session.weaponDef = () => null;
+  session.applySwordHit = () => { log.push(['hit']); session.actions.hit(player.attackElapsed); };
   session.actions.buffer(true);
   Object.assign(player, { attackT: 1, attackElapsed: 0, attackStage: 0, attackHitAt: 0.25, attackHitDone: false });
   session.updateCombat(0.125);
   assert.equal(player.attackHitDone, false);
   session.updateCombat(0.5);
-  assert.deepEqual(names(), ['lock', 'lock', 'hit', 'swing']);
+  assert.deepEqual(names(), ['lock', 'lock', 'hit']);
+  assert.equal(session.jBuffered, true);
+  session.updateCombat(0.1);
+  assert.deepEqual(names(), ['lock', 'lock', 'hit', 'lock', 'swing']);
   assert.equal(session.jBuffered, false);
   session.updateCombat(0.1);
   assert.equal(names().filter(name => name === 'hit').length, 1);
+});
+
+test('buffered whiff and confirmed finisher retain full duration before the next swing', () => {
+  for (const stage of [0, 2]) {
+    const { session, player, log, names } = fixture();
+    session.weaponDef = () => null;
+    session.actions.beginSwing();
+    session.applySwordHit = () => {
+      log.push(['hit']);
+      if (stage === 2) session.actions.hit(player.attackElapsed);
+    };
+    Object.assign(player, { attackT: 0.5, attackElapsed: 0, attackStage: stage, attackHitAt: 0.1, attackHitDone: false });
+    session.actions.buffer(true);
+    const tick = dt => { session.motion.advanceTimers(dt); session.updateCombat(dt); };
+    tick(0.1);
+    tick(0.15);
+    assert.equal(names().includes('swing'), false);
+    assert.equal(session.jBuffered, true);
+    tick(0.24);
+    assert.equal(names().includes('swing'), false);
+    tick(0.02);
+    assert.equal(names().filter(n => n === 'swing').length, 1);
+    assert.equal(session.jBuffered, false);
+    session.actions.beginSwing();
+    assert.equal(session.actions.swingContactAt, null);
+  }
 });
 
 test('idle buffer survives cooldown, recovery, pending cast and missing sword', () => {

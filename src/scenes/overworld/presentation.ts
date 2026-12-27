@@ -2,7 +2,7 @@ import type { Assets } from '../../assets';
 import type { PlayerMotion, PlayerVitals } from '../../characters';
 import type { PendingSkill } from '../../combat';
 import type {
-  Monster, Npc, Pickup, Projectile, Toast, FloatingText, Interactable, ActiveSkillId, StrongholdSave,
+  Monster, Npc, Pickup, Projectile, Toast, FloatingText, Interactable, ActiveSkillId, StrongholdSave, ValleyChoice,
   StrongholdId, WeaponDef, PoiSave,
 } from '../../data';
 import type { createConversation } from '../../dialogue';
@@ -12,6 +12,7 @@ import type * as UI from '../../ui';
 import type { World, DungeonData } from '../../world';
 import type { PrologueScene } from '../prologue/story';
 import type { DungeonHudFacts } from '../dungeon/hud';
+import type { SceneSnapshotId } from './snapshot';
 
 export interface Landmark { readonly x: number; readonly y: number; readonly name: string; readonly r: number }
 interface Viewport {
@@ -46,7 +47,7 @@ type Frame = Readonly<{
   strongholds: Readonly<Record<StrongholdId, Readonly<StrongholdSave>>>;
   tide: Readonly<{active:boolean; strongholdId: StrongholdId | null}>;
   poiFound: Readonly<Record<string, Readonly<PoiSave>>>;
-  quest: Readonly<{ stage: number; totalKills: number }>;
+  quest: Readonly<{ stage: number; totalKills: number; valleyChoice?: ValleyChoice }>;
   flags: Readonly<{ fireLearned: boolean; firstPageFinalized: boolean; endingSeen: boolean; epilogue: boolean;
     tidesDefended: number; tidesFailed: number }>;
   side: string;
@@ -82,6 +83,10 @@ type Frame = Readonly<{
   saveFailed: boolean;
   lowDetail: boolean;
   suppressImpacts: boolean;
+  areaId: SceneSnapshotId;
+  areaBounds: Readonly<{width:number;height:number}>;
+  valleyExit: Readonly<{x:number;y:number}> | null;
+  valleyBridgeRestored: boolean;
   inDungeon: boolean;
   dungeon: Readonly<{
     data: Readonly<Pick<DungeonData, 'width' | 'height' | 'staticCanvas' | 'roomAt' | 'lamps'>>;
@@ -110,6 +115,8 @@ type Frame = Readonly<{
   nightFactor(): number;
   buildHud(): UI.HudData;
   buildInventory(): UI.InventoryView;
+  fishingView(): UI.FishingView | null;
+  travelerChoiceView(): UI.TravelerChoiceView | null;
   titleView(): UI.TitleMenuView;
   slotsView(): UI.SlotsView;
   anchorView(): UI.AnchorView;

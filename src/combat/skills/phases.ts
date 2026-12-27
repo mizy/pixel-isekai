@@ -35,12 +35,14 @@ export function swordHitDue(swing: SwingTiming): boolean {
 }
 
 export type SwingWindow = Readonly<
-  | { active: true; swing: SwingTiming; grace: number }
+  | { active: true; swing: SwingTiming; stage: number; contactAt: number | null; grace: number }
   | { active: false; cooldown: number; recovery: number; skillBusy: boolean }
 >;
 
 export function canChainSwing(window: SwingWindow): boolean {
   if (!window.active) return window.cooldown <= 0 && window.recovery <= 0 && !window.skillBusy;
-  const { swing, grace } = window;
-  return swing.hitDone && swing.elapsed >= swing.hitAt + grace;
+  const { swing, stage, contactAt, grace } = window;
+  // Only confirmed light hits may shorten recovery. Whiffs and the finisher keep their full duration.
+  return (stage === 0 || stage === 1) && contactAt !== null && Number.isFinite(contactAt) &&
+    swing.hitDone && swing.elapsed >= Math.max(swing.hitAt, contactAt) + grace;
 }

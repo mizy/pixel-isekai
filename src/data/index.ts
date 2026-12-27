@@ -8,8 +8,8 @@ export * from './maps/places';
 export { createCatalog, type Definition } from './schemas/catalog';
 export * from './skills/catalog';
 export { itemLimits, type ItemId } from './items/limits';
-export { monsterBase } from './monsters/base';
-export { recipeDefinitions, RECIPE_COSTS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
+export { monsterBase, ELITE_STRIKE } from './monsters/base';
+export { recipeDefinitions, RECIPE_COSTS, FERRY_REWARDS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
 export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';
 export { STEP as NIGHT_STEP, melody as NIGHT_MELODY, bass as NIGHT_BASS } from './audio/score';
@@ -19,3 +19,5 @@ export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL, SPELL_EFFECTS, type SpellEl
 export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
+
+export { VALLEY, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, type ValleyChoice } from './maps/valley';

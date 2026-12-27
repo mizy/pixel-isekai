@@ -2,10 +2,12 @@ import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
+import { movementVector } from '../../input';
 import { BOOTS_SPEED_BONUS } from './rules';
+import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -14,7 +16,7 @@ export const movementPort = sessionPort(
     'handleCombatInputs', 'movePlayer', 'guardWorldEdge', 'updateExploration', 'updateNpcs',
     'updateMonsters', 'updatePickups', 'updateProjectiles', 'debugCamPos', 'dungeonExitPrompt',
     'exitDungeon', 'updateDungeonMonsters'],
-  ['inDungeon', 'pauseConfirm', 'bannerT', 'hintBarT', 'mode'],
+  ['pauseConfirm', 'bannerT', 'hintBarT', 'mode'],
 );
 
 export function createMovement(
@@ -49,17 +51,7 @@ export function createMovement(
       session.motion.stop();
       return;
     }
-    let mx = 0;
-    let my = 0;
-    if (session.down('w') || session.down('arrowup')) my -= 1;
-    if (session.down('s') || session.down('arrowdown')) my += 1;
-    if (session.down('a') || session.down('arrowleft')) mx -= 1;
-    if (session.down('d') || session.down('arrowright')) mx += 1;
-    const axis = session.input.axis();
-    if (axis.mag > 0) {
-      mx = axis.x;
-      my = axis.y;
-    }
+    const { x: mx, y: my } = movementVector(k => session.down(k), session.input.axis());
     if (!mx && !my) {
       session.motion.stop();
       return;
@@ -109,7 +101,10 @@ export function createMovement(
     session.input.takeClick();
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
     if (session.worldClock.advance(dt)) {
-      if(session.pages.midnight())present(() => session.addToast('午夜 · 未定稿的笔迹褪去了'));
+      const protect = protectsStarterBridge(session.quest.stage, session.flags.firstKill);
+      if (session.pages.midnight(protect)) present(() => session.addToast('午夜 · 未定稿的笔迹褪去了'));
+      if(protect && session.pages.has('wet_bridge'))
+        present(() => session.addToast('初次试笔的桥仍在 · 先完成首战', COLOR.textDim));
       session.onNewDay();
     }
     if(onLake(session.player.x,session.player.y)&&session.player.y<1088&&!moonlit(session.day,session.hours)){
@@ -235,7 +230,7 @@ export function createMovement(
 
   function updateDungeonPlay(dt: number): void {
     if (!session.dungeon) {
-      session.inDungeon = false;
+      session.areas.reset();
       session.flight.clear();
       session.resetScene();
       session.mode = 'play';
@@ -281,6 +276,36 @@ export function createMovement(
     session.camera.move(Math.max(0, Math.min(maxX, p.x - W / 2)), Math.max(0, Math.min(maxY, p.y - H / 2)), k);
   }
 
+  function updateValleyPlay(dt: number): void {
+    if (!session.valley) return;
+    session.updateWorldAmbient(dt);
+    session.input.takeClick();
+    // Home calendar, anchors, fog, NPCs and tide are frozen during a valley visit.
+    session.pages.advance(dt,session.player);
+    session.tickPlayerTimers(dt);
+    if (session.pressed('b') || session.pressed('tab')) {
+      session.mode='panel'; session.audio.play('menu'); return;
+    }
+    if (session.pressed('escape') || session.pressed('p')) {
+      session.saveNow(); session.mode='pause'; session.focus.select('pause',0);
+      session.pauseConfirm=null; session.audio.play('menu'); return;
+    }
+    if (session.pressed('h')) session.drinkPotion();
+    if (undoWound()) return;
+    if (session.pressed('e') || session.pressed('space')) {
+      if(session.valleyExitPrompt()){session.exitValley();return;}
+      if(session.interactValleyStory())return;
+    }
+    session.updateCombat(dt);
+    session.handleCombatInputs();
+    session.movePlayer(dt);
+    session.updateValleyGuard(dt);
+    if(session.mode!=='play')return;
+    session.updateProjectiles(dt);
+    const {width,height}=session.areas.bounds(), p=session.player;
+    session.camera.move(Math.max(0,Math.min(width-W,p.x-W/2)),Math.max(0,Math.min(height-H,p.y-H/2)),1-Math.exp(-dt*8));
+  }
+
   function dungeonExitPrompt(): boolean {
     if (!session.dungeon) return false;
     return (
@@ -290,5 +315,5 @@ export function createMovement(
       ) < 26
     );
   }
-  return { guardWorldEdge, movePlayer, tickPlayerTimers, updatePlay, updateDungeonPlay, dungeonExitPrompt };
+  return { guardWorldEdge, movePlayer, tickPlayerTimers, updatePlay, updateDungeonPlay, updateValleyPlay, dungeonExitPrompt };
 }

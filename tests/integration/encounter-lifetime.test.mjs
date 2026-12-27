@@ -73,6 +73,53 @@ function launch(g, owner, target = g.dungeon.boss) {
   return shot;
 }
 
+test('a settled ranged hit engages the current live boss before crossing its chamber', t => {
+  const { g } = encounter(t);
+  const boss = g.dungeon.boss;
+  const originalX = g.player.x;
+  const sounds = [];
+  g.audio.play = sound => sounds.push(sound);
+  assert.ok(originalX <= g.dungeon.data.rooms[2].x + 16);
+  assert.equal(boss.bossActive, false);
+  assert.equal(g.dungeon.bossStarted, false);
+  assert.equal(g.engageBoss(g.dungeon.monsters[0]), false);
+  assert.equal(g.engageBoss({ ...boss }), false);
+  const hp = boss.hp;
+  assert.equal(g.damageMonster(boss, NaN, 'fire'), null);
+  assert.equal(boss.bossActive, false);
+  launch(g, 'player', boss);
+  g.updateProjectiles(1 / 60);
+  assert.ok(boss.hp < hp && boss.hp > 0);
+  assert.equal(g.player.x, originalX);
+  assert.deepEqual([boss.bossActive, g.dungeon.bossStarted, g.dungeon.entered], [true, true, true]);
+  const activationSounds = sounds.filter(s => s === 'hurt').length;
+  assert.equal(activationSounds, 1);
+  assert.equal(g.engageBoss(boss), true);
+  assert.equal(sounds.filter(s => s === 'hurt').length, activationSounds);
+  g.damageMonster(boss, 1, 'sword');
+  assert.equal(boss.bossActive, true);
+  assert.equal(sounds.filter(s => s === 'hurt').length, activationSounds);
+  g.resetDungeonMonsters();
+  assert.equal(g.engageBoss(boss), false);
+  assert.equal(g.dungeon.boss.bossActive, false);
+  assert.equal(g.dungeon.bossStarted, false);
+});
+
+test('an immediately lethal out-of-chamber hit settles victory without starting a dead boss', t => {
+  const { g } = encounter(t);
+  const boss = g.dungeon.boss;
+  const coins = g.items.coin;
+  assert.equal(g.damageMonster(boss, boss.hp, 'fire'), 260);
+  assert.equal(boss.dead, true);
+  assert.equal(boss.bossActive, false);
+  assert.equal(g.dungeon.bossStarted, false);
+  assert.equal(g.dungeon.boss, null);
+  assert.equal(g.items.coin, coins + 60);
+  assert.equal(g.engageBoss(boss), false);
+  assert.equal(g.damageMonster(boss, 1, 'fire'), null);
+  assert.equal(g.items.coin, coins + 60);
+});
+
 test('lethal fire cancels earlier survivors and later shots, then saves only the completed finale', t => {
   const { g, writes, predictions } = encounter(t);
   const boss = g.dungeon.boss;

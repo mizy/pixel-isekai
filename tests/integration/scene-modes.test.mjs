@@ -191,7 +191,7 @@ test('地牢 HUD 区分键盘和触摸，暂停不查出口，隐藏未激活或
   const facts = Object.freeze({
     player: { hp: 4.5, mp: 7.9, comboT: 1, comboNext: 0, skillCd: { fire: 2 } },
     enemy: { hp: 3, maxHp: 10, bossActive: true, dead: false },
-    roomName: '入口', playing: true, touch: false, hintBarT: 0.25,
+    roomName: '入口', playing: true, touch: false, potions: 2, hintBarT: 0.25,
     dungeonExitPrompt: () => true, weaponName: () => undefined,
     skillSlots: ['fire', 'rewrite', 'gust', 'crescent'],
     skillCooldown: () => 3, activeSkillUnlocked: (id) => id === 'fire',
@@ -199,11 +199,13 @@ test('地牢 HUD 区分键盘和触摸，暂停不查出口，隐藏未激活或
   const hud = scenes.dungeonHud(facts);
   assert.equal(hud.prompt, '[E] 离开地牢');
   assert.equal(hud.showKeybar, true);
+  assert.equal(hud.potions, 2);
   assert.deepEqual([hud.hp, hud.mp, hud.comboStage, hud.keybarAlpha, hud.boss.phase], [5, 7, 2, 0.5, 1]);
   assert.deepEqual(hud.skillSlots.map((s) => [s.cd, s.locked]), [[2, false], [0, true], [0, true]]);
-  const touch = scenes.dungeonHud({ ...facts, touch: true, enemy: { ...facts.enemy, bossActive: false } });
+  const touch = scenes.dungeonHud({ ...facts, touch: true, potions: 0, enemy: { ...facts.enemy, bossActive: false } });
   assert.equal(touch.prompt, '点击「交互」离开地牢');
   assert.equal(touch.showKeybar, false);
+  assert.equal(touch.potions, 0);
   assert.equal(touch.boss, null);
   const paused = scenes.dungeonHud({
     ...facts, playing: false, dungeonExitPrompt: forbidden, enemy: { ...facts.enemy, dead: true },

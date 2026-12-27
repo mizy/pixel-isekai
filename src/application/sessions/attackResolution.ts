@@ -176,7 +176,7 @@ export function createAttackResolution(
     const cx = p.x + fx * (range * 0.55);
     const cy = p.y - 10 + fy * (range * 0.5);
     if (hits > 0) {
-      session.actions.hit();
+      session.actions.hit(p.attackElapsed);
       present(() => session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger));
       present(() => session.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09));
       present(() => session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7));

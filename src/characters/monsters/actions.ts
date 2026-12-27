@@ -17,7 +17,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead'>> &
-  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY'>;
+  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
@@ -62,6 +62,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
+    if ('eliteWindup' in state && !duration(state.eliteWindup)) return false;
     if (step && !walk(collision, step)) return false;
     write('attackCd', state.attackCd);
     write('idleT', state.idleT);
@@ -72,6 +73,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if ('dir' in state && (!step || !m.moving)) m.dir = state.dir;
     if ('attackT' in state && state.attackT !== undefined) write('attackT', state.attackT);
     if (!step) m.moving = false;
+    if ('eliteWindup' in state) m.eliteWindup = state.eliteWindup;
     return true;
   }
 
@@ -133,13 +135,17 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
         write('y', point.y);
       }
     }
-    if (stunT !== null) write('stunT', stunT);
+    if (stunT !== null) {
+      write('stunT', stunT);
+      if (stunT > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
+    }
     return true;
   }
 
   function rewrite(stun: number, interrupt: boolean) {
     if (!live() || !duration(stun)) return false;
     write('stunT', Math.max(m.stunT ?? 0, stun));
+    if (stun > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (interrupt) {
       m.bossTelegraph = 0;
       m.bossMove = null;

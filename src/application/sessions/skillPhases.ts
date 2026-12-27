@@ -4,12 +4,12 @@ import { present } from './battleFeedback';
 import {
   canChainSwing, distinctTargets, inSkillArea, interruptSwing, jumpApproach, jumpImpact, JUMP_RECOVERY,
   liveTarget,
-  planCrescent, planGust, planJumpSlash, planStarlight,
+  planCrescent, planGust, planJumpSlash, planStarlight, type PendingSkill,
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
 import { ACTIVE_SKILL_BY_ID, DIR_VEC } from '../../data';
-import { COMBO_BASE, COMBO_CANCEL_GRACE } from './rules';
+import { COMBO_BASE, COMBO_CANCEL_GRACE, dirFromVec } from './rules';
 
 export const skillPhasesPort = sessionPort(
   ['lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
@@ -109,11 +109,12 @@ export function createSkillPhases(
     present(() => session.audio.play('shield'));
   }
 
-  /** 疾风步：向目标方向疾冲，穿过的魔物受击 */
-  function startGust(): void {
+  /** 疾风步：显式方向优先，静止时保留目标辅助，路径魔物受击。 */
+  function startGust(direction?: PendingSkill['gustDirection']): void {
     const p = session.player;
     const rank = session.skillRank('gust');
-    const aim = session.aimVec();
+    const aim = direction ?? session.aimVec();
+    if (direction) session.motion.face(dirFromVec(direction.x, direction.y));
     session.actions.gust({
       ...planGust({ x: aim.x, y: aim.y }, rank, p.level),
       color: '#a6ffd0',
@@ -161,7 +162,7 @@ export function createSkillPhases(
     const ready = session.casting.advance(dt);
     if (session.sceneGeneration() !== scene) return;
     if (ready) {
-      session.executeSkill(ready.id, ready.target);
+      session.executeSkill(ready.id, ready.target, ready.gustDirection);
       if (session.sceneGeneration() !== scene || session.pendingSkill) return;
       session.motion.recover(ready.recover);
     } else if (session.pendingSkill && !session.suppressImpacts) {
@@ -216,7 +217,10 @@ export function createSkillPhases(
       if (
         session.jBuffered &&
         session.equipment.sword &&
-        canChainSwing({ active: true, swing: timing(), grace: COMBO_CANCEL_GRACE })
+        canChainSwing({
+          active: true, swing: timing(), stage: p.attackStage,
+          contactAt: session.actions.swingContactAt, grace: COMBO_CANCEL_GRACE,
+        })
       ) {
         session.actions.buffer(false);
         session.startSwing();

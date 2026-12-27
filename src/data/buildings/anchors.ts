@@ -20,6 +20,8 @@ export interface StrongholdDef {
 
 /** 落墨定稿消耗的墨 */
 export const INK_CAPTURE_COST = 8;
+/** 后日谈四锚巡守委托的一次性成长奖励。 */
+export const ANCHOR_PATROL_REWARD_POINTS = 2;
 /** 锚点强化（等级 2）消耗 */
 export const FORTIFY_COST = freezeData({ coin: 20, ink: 4 } as const);
 /** 修补 1 点稳定度消耗 */
@@ -36,6 +38,8 @@ export const YIELD_AMOUNT = freezeData({
 export const TIDE_HOURS = freezeData([21, 23, 1, 3] as const);
 /** 夜潮持续真实秒数（玩家可从任意位置赶来） */
 export const TIDE_DURATION = 60;
+/** 夜潮波次规模由墨锚等级决定（已开始的波次不追溯改变）。 */
+export const TIDE_WAVE_COUNT = Object.freeze({ 1: 3, 2: 2 });
 /** 补给点冷却（游戏小时） */
 export const SUPPLY_COOLDOWN_HOURS = 1;
 /** 据点压制普通魔物的半径（px） */

@@ -1,5 +1,6 @@
 import type { ActiveSkillId, Monster } from '../../data';
 import { stepSkillTimer } from './phases';
+import type { SkillPoint } from './strikes';
 
 export interface PendingSkill {
   readonly id: ActiveSkillId;
@@ -7,6 +8,7 @@ export interface PendingSkill {
   readonly windup: number;
   readonly recover: number;
   readonly target: Monster | null;
+  readonly gustDirection?: SkillPoint;
 }
 
 export function createCasting() {
@@ -39,8 +41,14 @@ export function createCasting() {
       if (closed || current) return null;
       const before = revision;
       const duration = skill.t;
+      const direction = skill.gustDirection;
+      const magnitude = direction ? Math.hypot(direction.x, direction.y) : 0;
+      // Commit explicit dash aim at acceptance; later input cannot mutate it.
+      const gustDirection = skill.id === 'gust' && direction && Number.isFinite(magnitude) && magnitude > 0
+        ? Object.freeze({ x: direction.x / magnitude, y: direction.y / magnitude }) : undefined;
       const view: PendingSkill = Object.freeze({
         id: skill.id, windup: skill.windup, recover: skill.recover, target: skill.target,
+        ...(gustDirection ? { gustDirection } : {}),
         get t(): number { return current === view ? remaining : 0; },
       });
       if (closed || revision !== before || !Number.isFinite(duration) || duration < 0) return null;

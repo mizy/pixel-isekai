@@ -46,6 +46,8 @@ Game 装配玩家动作、经验结算、NPC 行动、拾取、菜单与场景�
 
 ## 同步命令和稳定状态
 
+地牢首领接战通过同一个会话命令：进入王座石室的既有范围判定，或当前活首领首次实际结算非致死伤害，都会委托角色所有者激活并同步遭遇及 HUD。远程开战不需要先走过门槛，重复命中不重放激活；拒绝旧实例、无效命中，致死攻击仍直接按既有胜利结算。
+
 调用方用 `session.saveNow()` 请求保存。模拟步内由 `runtime.deferUntilStable(flush)` 合并同一个回调，步末按登记顺序采集完整快照，异常步取消待写项。销毁会清空余下回调。返回标题和退出地牢需要持久化结果，写入失败时保留原界面与场景。只有 saveSlots 调用槽位写入。随机序列由会话创建，支线进度从 quests 查询。
 
 例如第二个任务也需要在击杀后保存时，它可以调用同一命令，无需引用存储实现。对话取消使用 `closeDialogue(false)`，正常完成只调用一次完成回调。声音失败不影响结果。
@@ -80,7 +82,7 @@ ownRuns 在创建候选前检查槽位。恢复失败保留原局，成功后先
 
 触屏设备在首次测量前设置触屏样式。横屏从视口扣除安全区和边距，按 480×270 等比居中。浏览器用 `mountTouchControls(handlers, CONTROL_ICONS)` 注入 data 的图标映射，仅在游玩时调用 `update(game.touchHudState())`。快照包含 `attackLocked`、`potions` 和三个技能槽，销毁时调用 `destroy()`。
 
-会话内 createPages 独占画册，按位置生成交互，支付成功才改写。resetScene 清理战斗历史，午夜清草稿。场景只通过 drawn 查询。
+会话内 createPages 独占画册，按当前位置选择最近且满足原可用条件的画册交互，支付成功才改写。npcActivity 将同一像素距离用于比较最近普通交互和画册交互，等距保留普通交互；不改变各对象原有距离阈值、时段、采集和画法前置条件，实际按键与提示使用同一选择。距离不是视线或寻路可达性判定。resetScene 清理战斗历史，午夜清草稿。首次镇外击杀前且阶段仍为 WAKE..CLEAR 时，唯一教学断桥的 wet_bridge 保留；保护条件由现有阶段和 firstKill 只读事实计算，旧新手档已褪色的断桥可一次恢复免费草稿（不奖励墨），其它草稿、原支付、定稿和日常关系清理规则不变。真实午夜与墨锚主动等候使用同一个保护条件。场景只通过 drawn 查询。
 
 ## 基础系统 v1.15.0
 
@@ -111,3 +113,28 @@ sessions 接收面板意图并调用成长和装备命令。确认才持久化�
 `resetScene()` 先让旧场景代次失效，注销蓄力特效并销毁旧施法和飞行列表。新场景独立订阅自己的结束通知。离开整局时只释放。保留的 `updateCombat(dt)` 不能推进下一场。技能前摇完成和执行技能后都核对场景代次，过期时直接结束本步的战斗更新，既不发射也不追加后摇。失败的读档保留原局并继续当前动作。
 
 实体适配器以 `shots.validateIncoming(flight)` 返回的固定成员列表检查容量、同步和登记编号。生成多发弹道时先复制并核验整批初值，追踪目标仍由本局持有。继续仅依赖 combat 和 memory 的公开能力。
+
+`createExploration` 的钓鱼交互从原地点对话或冷却已结束的已开启钓点进入独立 `fishing` 模式，冻结世界与夜潮。Cast 仅在当前模式内读取和推进，不随存档保存；离开/失败均无奖励，重试替换旧 cast。成功后先销毁当前 cast 并回到 play，复核该点旧冷却，按原首次/重复规则一次提交库存增量、写入同一 POI opened 和下次可用绝对时间，再保存；通用对话完成命令不能跳过钓鱼。读档始终恢复探索而非临时 cast。各钓点原 v6 状态结构不变、冷却独立。
+
+`createExploration` 同时拥有后日谈旅人抉择的临时提示和交互状态。对话接入只在 stage 10+ 且后日谈标志存在时打开 `traveler_choice`；首次原金币先按 POI 规则提交，旧已开启档仅打开选择。离开不消费资源也不结算抉择，给药通过库存 spend，指路无支出。结算后更新所属 POI outcome 并保存；受助旅人回满由 vitals 所有者执行，只有实际不足时才标为 rested，重复对话不能再次回满。与 main 的画册返城联动：森林后日谈首次金币及暂缓/给药等待不产生返城标记；选择指路或实际一次回礼完成后，通过同一 pages 所有者记录返城，原地点变路标；北山道和非后日谈访客保持 main 原有返城语义。先提交资源、结果和返城标记再请求同一存档。
+
+夜潮失败结算通过 world 的 `tideExpiryImpact` 判断是否需要生成据点守卫以及是否追加一次稳定扣减；`playerPanels` 只读当前受袭锚的稳定度与夜潮 damaged，使用同一查询投影超时影响。若此前已扣，结算文案明确不再扣；若本次未扣，则正常扣1。守夜胜利、失败/失守计数、延迟结算及存档时机不变。
+
+断碑·林道 / 藤蔓宝箱·林间在原 `handlePoi` 内通过 data 的只读 `forestTrailClue`，根据另一 POI 的 opened 收据提供顺序无关的线索及合读文本；没有新的可写故事进度，原第一次奖励仍由原 `resolvePoi` 提交。取消对话不结算，旧档已开启者只读线索，阅读不揭开远处未发现的探索点。
+
+墨锚维护面板在 application 的 `anchorView` 读取实际库存、economy 修补报价 next.stability（现有所有者结算）、data 的加固上限/未来波次/产出常量；当升级或修补完成时重新投影，不预扣资源。传送目标保留原数字键及地点对象，只补可选 `strongholdId` 供读取目标稳定度、夜潮秒数及 world `tideExpiryImpact` 的结算风险，仍只有已占墨锚/晨星镇免费传送，不改传送结算或进行中的波次。
+
+
+## 单一活动区域（第二页 P2）
+
+`sessions/activeArea` 是每局唯一 world/dungeon/faded-valley 选择；旧 inDungeon/dungeon 与 valley 均为只读派生。区域 owner 持有当前场景的数据引用，不直接写玩家坐标。sceneQueries、battleControls、camera、presentation 选用同一活动区域。valleyTravel 执行确认→准备目标和快照→通过 saveSlots 持久化成功→resetScene→提交移动/切换；退出同样事务化。进入/退出成功清除短期撤销及命中/延迟动作历史，失败和取消不重置。第二页使用局部 movement/skill/projectile 时钟，保持第一页 calendar/tide/occupation/fog/residents 不推进。普通返回标题保存 region 后释放活动区域，读取再重建。
+
+P3-A：`valleyStory` 通过区域局部交互点接受残稿、摆渡人和已选分支交互。弹窗只产生意图；选择和灯下休息在稳定 tick 时由 saveSlots 持久化完整候选快照，成功后提交 quest/vitals owner。失败保留确认框或原生命/魔力，不写其他领域。完成结果和选项从只读 quest 快照生成，无第二个故事会话和完成状态。
+
+P3-B 同区域地形 revision：valleyStory.repairValleyBridge 在稳定 tick 先准备真实修复 surface，验证玩家落点与整段横跨，再通过 saveSlots 写入包含永久 mark 的未来完整快照。Pages.restoreValleyBridge 和 ActiveArea.restoreValleyBridge(expectedVisit,data) 同步提交；expected identity、地图 ID/尺寸、旧 draft/新 restored 守卫，保持 returnPos、monsters、场景 generation 和短期历史。无额外布尔状态、没有新的跨区生命周期。
+
+P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 visit 守卫，spawn 只能在安全北岸候选、容量不足不堆实体；现有 monsterTurn/worldTurn 与本地碰撞，北岸 home 半径100的感知限制保证南路撤退无持续追击；低压已有eliteWindup。injuryAndLoot 的 valley 分支交给 encounter 结算永久 defeat 和 Pages 一次性事实、固定库存奖励，禁跨第一页任务/收益/XP变更。进入/退出/读取/死亡释放域一致；saveNow 在稳定 tick 将 mark 与实际奖励写成完整快照。
+
+### 河谷与场景生命周期
+
+进入、返回、修桥、渡口选择和灯下休息沿用当前场景的命令绑定。调用 `game.enterValley()` 返回成功后重新读取本次访问的命令。模拟步内接受的操作在存档稳定时再次确认场景，离开或销毁后保留的旧调用返回 false。换桥只替换地形并释放旧缓存，保留当前访问的守卫和战斗订阅。离开、换局或销毁释放当前区域的地形。
