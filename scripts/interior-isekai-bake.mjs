@@ -8,7 +8,7 @@ const root='art-source/interior-isekai-v1';
 // Widths are logical pixels (16px / tile); keep the sprite aspect ratio.
 const arch=[['wall_plain',64],['wall_window',64],['wall_open_arch',64],['column',18],['rail',64],['rail_corner',56],['stair_up_north',64],['stair_landing',64],['high_arch_moon_deer',72],['wood_door',32],['crystal_pendant',19],['wall_lantern',18]];
 const furniture=[['round_table',40],['chair_front',22],['bench',48],['double_bed',55],['bookcase',47],['potion_cabinet',47],['bar_counter',96],['chest_drawer',40],['hearth',52],['chest_small',20],['chest_large',34],['flower_planter',23],['writing_desk',64]];
-const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png'];
+const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png'];
 const encode=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 export async function bakeInterior(out=path.join(root,'baked'),source=root){
@@ -51,8 +51,23 @@ export async function bakeInterior(out=path.join(root,'baked'),source=root){
    }
    rows.push({id,kind:'floor-pattern',source:null,logicalWidth:w,logicalHeight:h,pad:0,anchor:{x:0,y:0},artWidth:w,artHeight:h,data:out.cv.toDataURL()});
   }
+  // A stair is a fixed architectural floor cutaway. The paired source was
+  // generated together so silhouette, style and ascent/descent agree. Both
+  // states preserve aspect ratio inside the same 4×6 tile art rectangle.
+  const stair=a[2],sc=canvas(stair.width,stair.height);sc.cx.drawImage(stair,0,0);const p=sc.cx.getImageData(0,0,stair.width,stair.height);
+  for(let i=3;i<p.data.length;i+=4)if(p.data[i]<16)p.data[i]=0;sc.cx.putImageData(p,0,0);
+  for(let n=0;n<2;n++){
+   const id=n?'stair_link_upper':'stair_link_lower',l=Math.floor(n*stair.width/2),r=Math.floor((n+1)*stair.width/2),w=64,h=96,pad=2;
+   let x0=r,y0=stair.height,x1=-1,y1=-1,edge=0;
+   for(let y=0;y<stair.height;y++)for(let x=l;x<r;x++)if(p.data[(y*stair.width+x)*4+3]>=16){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);if(x===l||x===r-1||y===0||y===stair.height-1)edge++;}
+   if(edge||x1<=x0||y1<=y0)throw Error('cut stair module '+id);
+   const bw=x1-x0+1,bh=y1-y0+1,fit=Math.min(w/bw,h/bh),dw=Math.round(bw*fit),dh=Math.round(bh*fit),dx=Math.floor((w-dw)/2),dy=h-dh;
+   if(dh>h||dw>w)throw Error('stair aspect');
+   const out=canvas((w+4)*3,(h+4)*3);out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(sc.cv,x0,y0,bw,bh,(pad+dx)*3,(pad+dy)*3,dw*3,dh*3);
+   rows.push({id,kind:'architecture',source:3,sourceBBox:[x0,y0,bw,bh],logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:w/2+pad,y:h+pad},artWidth:w,artHeight:h,profile:{footprint:[4,6],entry:n?'north':'south',guarded:n?'south':'sides',pairedWith:n?'stair_link_lower':'stair_link_upper',content:[dx,dy,dw,dh]},data:out.cv.toDataURL()});
+  }
   return rows;
- },{urls:sources.slice(0,2).map(f=>encode(path.join(source,f))),arch,furniture});
+ },{urls:[sources[0],sources[1],sources[3]].map(f=>encode(path.join(source,f))),arch,furniture});
  const assets=rows.map(({data,...a})=>{const file=a.id+'.png';fs.writeFileSync(path.join(out,file),Buffer.from(data.split(',')[1],'base64'));return {...a,file,hdScale:3,collision:'not-defined',...(a.kind==='floor-pattern'?{repeat:true}:{})}});
  fs.writeFileSync(path.join(out,'interior-art.json'),JSON.stringify({schema:'pixel-isekai.interior-isekai-art-v1',scope:'standalone-art-only',logicalTileSize:16,hdScale:3,sources:sources.map(file=>({file,sha256:sha(path.join(source,file))})),assets},null,2)+'\n');
  return assets;

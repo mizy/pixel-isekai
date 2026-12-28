@@ -15,6 +15,10 @@
     {
       "file": "style-reference.png",
       "sha256": "f9b24ae59c8b09ba8f14d01d030145667a69ae705bffcccff7966b76476a1048"
+    },
+    {
+      "file": "stair-link-atlas.png",
+      "sha256": "e670c03528aec29471d9fac064119cde8b5642fee9e5c8372dbff2c03f7ff550"
     }
   ],
   "assets": [
@@ -682,6 +686,82 @@
       "hdScale": 3,
       "collision": "not-defined",
       "repeat": true
+    },
+    {
+      "id": "stair_link_lower",
+      "kind": "architecture",
+      "source": 3,
+      "sourceBBox": [
+        146,
+        100,
+        461,
+        875
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 100,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 98
+      },
+      "artWidth": 64,
+      "artHeight": 96,
+      "profile": {
+        "footprint": [
+          4,
+          6
+        ],
+        "entry": "south",
+        "guarded": "sides",
+        "pairedWith": "stair_link_upper",
+        "content": [
+          6,
+          0,
+          51,
+          96
+        ]
+      },
+      "file": "stair_link_lower.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stair_link_upper",
+      "kind": "architecture",
+      "source": 3,
+      "sourceBBox": [
+        842,
+        101,
+        462,
+        874
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 100,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 98
+      },
+      "artWidth": 64,
+      "artHeight": 96,
+      "profile": {
+        "footprint": [
+          4,
+          6
+        ],
+        "entry": "north",
+        "guarded": "south",
+        "pairedWith": "stair_link_lower",
+        "content": [
+          6,
+          0,
+          51,
+          96
+        ]
+      },
+      "file": "stair_link_upper.png",
+      "hdScale": 3,
+      "collision": "not-defined"
     }
   ]
 }
