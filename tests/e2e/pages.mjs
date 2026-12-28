@@ -7,6 +7,18 @@ import { chromium } from 'playwright-core';
 const [target, expected] = process.argv.slice(2);
 if (!target) throw Error('Provide a built site URL and, for a release, its expected Git SHA');
 const root = new URL(target);
+// The game also ships environment metadata named studio-art.json. Only
+// the actual editor directory and root Vite chunks belong to the workshop.
+function workshopFile(path) {
+  return /\/tools\/skeleton\/studio\/|\/assets\/(?:studio|courier|actor-pack)-[^/]+$/.test(path);
+}
+for (const file of ['tools/skeleton/studio/index.html', 'assets/studio-X.css',
+  'assets/studio-X.js', 'assets/courier-X.js', 'assets/actor-pack-X.js']) {
+  assert.ok(workshopFile(new URL(file, root).pathname), file);
+}
+for (const file of ['assets/environments/forgotten-studio/studio-art.json', 'assets/game-X.js']) {
+  assert.equal(workshopFile(new URL(file, root).pathname), false, file);
+}
 const local = ['localhost', '127.0.0.1', '[::1]'].includes(root.hostname);
 assert.ok(root.pathname.endsWith('/'));
 if (!local || expected) assert.match(expected ?? '', /^[0-9a-f]{40}$/);
@@ -104,17 +116,13 @@ try {
     game.movement = result.savedPlayer.x - before.player.x;
     assert.ok(Math.abs(game.movement) > 1);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-    const cache = await page.evaluate(async () => {
+    const paths = await page.evaluate(async () => {
       const shell = (await caches.keys()).find((key) => key.includes(':shell-'));
-      const paths = (await (await caches.open(shell)).keys()).map((r) => new URL(r.url).pathname);
-      return {
-        count: paths.length,
-        studio: paths.filter((p) => /\/studio\/|\/(studio|courier|actor-pack)-/.test(p)),
-      };
+      return (await (await caches.open(shell)).keys()).map((r) => new URL(r.url).pathname);
     });
-    assert.ok(cache.count > 10);
-    assert.deepEqual(cache.studio, []);
-    game.offline = cache.count;
+    assert.ok(paths.length > 10);
+    assert.deepEqual(paths.filter(workshopFile), []);
+    game.offline = paths.length;
     const editor = await open('tools/skeleton/studio/' + query);
     await page.waitForSelector('#track img');
     await page.click('#demo');
