@@ -11,6 +11,7 @@ import type { districts } from './districts';
 import { createRuinsGroundPainter } from './ruins-ground-art';
 import { createForestCampGroundPainter } from './forest-camp-ground';
 import { createBanditCampGroundPainter } from './bandit-camp-ground';
+import { createCreekRestGroundPainter } from './creek-rest-ground';
 import { createDungeonForecourtPainter } from './dungeon-forecourt-ground';
 import { createHerbWorkshopGroundPainter } from './herb-workshop-ground';
 import { NS, T, World, hash2, tileToWorld } from './tiles';
@@ -411,8 +412,8 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
 export function terrain(context: ReturnType<typeof districts>): World {
   const paintRuins=createRuinsGroundPainter(context),paintCamp=createForestCampGroundPainter(context);
   const paintBandit=createBanditCampGroundPainter(context),paintDungeonCourt=createDungeonForecourtPainter(context);
-  const paintHerbWorkshop=createHerbWorkshopGroundPainter(context);
-  const surface = terrainSurface({ ...context, paintGroundArt:(c,x,z,tile)=>{paintRuins(c,x,z,tile);paintCamp(c,x,z,tile);paintBandit(c,x,z,tile);paintDungeonCourt(c,x,z,tile);paintHerbWorkshop(c,x,z,tile);} });
+  const paintHerbWorkshop=createHerbWorkshopGroundPainter(context),paintCreekRest=createCreekRestGroundPainter(context);
+  const surface = terrainSurface({ ...context, paintGroundArt:(c,x,z,tile)=>{paintRuins(c,x,z,tile);paintCamp(c,x,z,tile);paintBandit(c,x,z,tile);paintDungeonCourt(c,x,z,tile);paintHerbWorkshop(c,x,z,tile);paintCreekRest(c,x,z,tile);} });
   const { lamps, buildings, stalls, props, query, navigation, moveWithCollision,
     visibleDecorations, clearDecorationFrames, scenery } = context;
   return {
