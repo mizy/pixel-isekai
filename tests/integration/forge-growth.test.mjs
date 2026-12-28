@@ -247,14 +247,21 @@ for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两
   g.applySave(normalizeSave(old));
   g.inventory.grant({herb:20,gel:20,ear:20});
   const base=g.weaponDef();
-  const forge={kind:'forge',id}, upgrade={kind:'upgrade',id};
+  const {planCraft}=await load('crafting');
+  const forge=()=>planCraft(g.economy(),id==='iron_sword'?1:2).action;
+  const upgrade={kind:'upgrade',id};
   const before=g.gear.read(), funds=g.items;
   g.slots={writeSlot:()=>false};
-  assert.match(g.transact(forge),/已撤销锻造/);
+  assert.match(g.transact({kind:'forge',id}),/已经持有/);
+  const firstOrder=forge();
+  assert.match(g.transact(firstOrder),/已撤销锻造/);
   assert.equal(g.gear.read(),before);
   assert.deepEqual(g.items,funds);
   g.slots={writeSlot:()=>true};
-  assert.match(g.transact(forge),/#8/);
+  assert.match(g.transact(firstOrder),/#8/);
+  const remaining=g.items;
+  assert.match(g.transact(firstOrder),/备用格已变化/);
+  assert.deepEqual(g.items,remaining);
   assert.equal(g.levels[id],0);
   const first=g.weaponDef();
   g.transact(upgrade);
@@ -262,7 +269,7 @@ for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两
   assert.equal(g.levels[id],1);
   if(id==='iron_sword')assert.equal(improved.atkBonus,first.atkBonus+2);
   else assert.equal(improved.crit,first.crit+.08);
-  assert.match(g.transact(forge),/#9/);
+  assert.match(g.transact(forge()),/#9/);
   assert.deepEqual(g.weaponDef(),first);
   const saved=g.collectSave(0);
   saved.levels[id]=2;
@@ -288,7 +295,7 @@ for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两
 test('备用格满拒绝交易，旧确认失效，分解后复用空位，不占长枪格',t=>{
   const g=setup(t);
   g.inventory.grant({ear:30,gel:20});
-  const make=()=>g.transact({kind:'forge',id:'iron_sword'});
+  const make=()=>g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
   for(let i=0;i<6;i++)assert.match(make(),/新铸/);
   const funds=g.items;
   assert.match(make(),/栏已满/);
@@ -319,7 +326,7 @@ test('分解备用铁剑只返一份凝胶，原铁剑、狼牙和当前武器�
   const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false});
   const tap=(x,y)=>{click={x,y};g.updatePanel(0);};
   g.transact({kind:'upgrade',id:'iron_sword'});
-  g.transact({kind:'forge',id:'iron_sword'});
+  g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
   g.gear.collectSpear(()=>0,'wolfKing');
   g.gear.cycleWeapon(0);
   g.debugPanel(2);

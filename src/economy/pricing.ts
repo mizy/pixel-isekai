@@ -24,7 +24,8 @@ export type Action =
   | { kind: 'temper'; branch: 'wind' | 'edge' }
   | { kind: 'sell'; item: Material }
   | { kind: 'potion' | 'brew' }
-  | { kind: 'buy' | 'forge' | 'upgrade'; id: ForgeWeapon }
+  | { kind: 'buy' | 'upgrade'; id: ForgeWeapon }
+  | { kind: 'forge'; id: ForgeWeapon; copySlot?: number | null }
   | { kind: 'repair'; material: boolean }
   | { kind: 'story'; branch: Branch };
 
@@ -111,8 +112,9 @@ export function quoteAction(s: Economy, a: Action) {
         };
         levels[a.id]++;
         result = `${def.name} +${lv + 1} · 已装备`;
-      } else if (has && a.kind === 'forge' && a.id !== 'traveler_spear' && s.copySlot !== undefined) {
+      } else if (a.kind === 'forge' && a.copySlot !== undefined && a.id !== 'traveler_spear') {
         if (!s.copySlot) error = '备用武器栏已满，请先分解';
+        else if (!has || a.copySlot !== s.copySlot) error = '备用格已变化，请重新选择配方';
         duplicate = a.id;
         levels[a.id] = 0;
         cost = { ...forgeCosts[a.id] };

@@ -177,7 +177,7 @@ export function createForgeMenu(
     const { tip, action, quote: q, budget } = planCraft(snapshot, session.forgeSel);
     const repeat = action.kind === 'forge' && action.id !== 'traveler_spear' && snapshot.ownedWeapons.includes(action.id);
     let target = tip;
-    if (repeat) target = '新铸 +0 · 独立强化，保留原武器';
+    if (repeat) target = '新铸 ' + (action.copySlot ? '#' + action.copySlot : '备用款') + ' · +0 独立强化，保留原武器';
     if (action.kind === 'upgrade') {
       const serial = action.id === 'traveler_spear' ? session.equipment?.finds?.selectedSerial
         : session.equipment?.weapon === action.id ? session.equipment.copies?.selected : undefined;
@@ -237,10 +237,12 @@ export function createForgeMenu(
       session.focus.select('forge', intent);
       session.forgeMsg = '';
     } else if (intent === 'confirm') {
-      const action = RECIPES[session.forgeSel]!.action;
+      const recipe = RECIPES[session.forgeSel]!;
+      const action = recipe.action.kind === 'forge'
+        ? planCraft(session.economy(), session.forgeSel).action : recipe.action;
       if (needsReselect(action)) return;
       const submit = () => {
-        if (session.mode === 'forge' && RECIPES[session.forgeSel]?.action === action &&
+        if (session.mode === 'forge' && RECIPES[session.forgeSel] === recipe &&
             !needsReselect(action))
           session.forgeMsg = session.transact(action);
       };

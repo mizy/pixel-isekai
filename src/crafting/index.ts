@@ -5,13 +5,16 @@ export const RECIPES: readonly { label: string; action: Action; tip: string }[] 
 export function planCraft(economy: Economy, index: number) {
   const recipe = Number.isInteger(index) ? RECIPES[index] : undefined;
   if (!recipe) throw new RangeError('Unknown recipe');
-  const quote = quoteAction(economy, recipe.action);
-  const action = recipe.action;
+  const base = recipe.action;
+  // Replaying the original purchase must never consume materials for an additional weapon.
+  const action = base.kind === 'forge' && base.id !== 'traveler_spear' && economy.ownedWeapons.includes(base.id)
+    ? { ...base, copySlot: economy.copySlot } : base;
+  const quote = quoteAction(economy, action);
   const budget = action.kind === 'temper' ? spearBudget(economy, 0, quote.cost)
     : action.kind === 'upgrade' && action.id === 'traveler_spear' &&
       economy.ownedWeapons.includes(action.id) && economy.levels.traveler_spear < MAX_REFINE
       ? spearBudget(economy, economy.levels.traveler_spear, {}) : undefined;
-  return { ...recipe, quote, budget };
+  return { ...recipe, action, quote, budget };
 }
 
 // Use each step's quoted cost even when stock is insufficient. Only quote.next authorizes a purchase.
