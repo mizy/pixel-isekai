@@ -1,0 +1,7 @@
+{
+ "31-forest-traveler":{"points":[["trail_north",259,163],["traveler_approach",259,168],["trail_west",258,169]],"routes":[["trail_north","traveler_approach"],["traveler_approach","trail_west"]],"rect":[251,157,20,21]},
+ "32-forest-camp":{"points":[["road",272,191],["watchpost",283,193],["torch",269,194],["camp",272,200]],"routes":[["road","watchpost"],["watchpost","camp"],["camp","torch"]],"night":true,"rect":[264,185,26,22]},
+ "33-bandit-camp":{"points":[["west",296,176],["north",300,163],["camp_approach",300,175]],"routes":[["west","camp_approach"],["north","camp_approach"]],"rect":[289,157,24,27]},
+ "35-northwest-ruins":{"points":[["stele_approach",72,69],["stone_court",76,72],["anchor_approach",81,76],["east_terrace",84,76]],"routes":[["stele_approach","stone_court"],["stone_court","anchor_approach"],["anchor_approach","east_terrace"]],"rect":[64,62,29,22]},
+ "36-dungeon-forecourt":{"points":[["road",318,161],["arch_front",318,159],["anchor",325,159]],"routes":[["road","arch_front"],["arch_front","anchor"]],"night":true,"rect":[309,149,24,20]}
+}

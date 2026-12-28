@@ -1,0 +1,211 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "west",
+      "actualTile": [
+        296,
+        176
+      ],
+      "center": [
+        4744,
+        2824
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        4504,
+        2689,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "north",
+      "actualTile": [
+        300,
+        163
+      ],
+      "center": [
+        4808,
+        2616
+      ],
+      "kind": "forest",
+      "free": true,
+      "camera": [
+        4568,
+        2481,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "camp_approach",
+      "actualTile": [
+        300,
+        175
+      ],
+      "center": [
+        4808,
+        2808
+      ],
+      "kind": "forest",
+      "free": true,
+      "camera": [
+        4568,
+        2673,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "west",
+      "to": "camp_approach",
+      "found": true,
+      "cells": [
+        [
+          296,
+          176
+        ],
+        [
+          296,
+          175
+        ],
+        [
+          297,
+          175
+        ],
+        [
+          298,
+          175
+        ],
+        [
+          299,
+          175
+        ],
+        [
+          300,
+          175
+        ]
+      ],
+      "steps": 5,
+      "samples": 45,
+      "blockedSamples": 0
+    },
+    {
+      "from": "north",
+      "to": "camp_approach",
+      "found": true,
+      "cells": [
+        [
+          300,
+          163
+        ],
+        [
+          300,
+          164
+        ],
+        [
+          300,
+          165
+        ],
+        [
+          300,
+          166
+        ],
+        [
+          300,
+          167
+        ],
+        [
+          300,
+          168
+        ],
+        [
+          300,
+          169
+        ],
+        [
+          300,
+          170
+        ],
+        [
+          300,
+          171
+        ],
+        [
+          300,
+          172
+        ],
+        [
+          300,
+          173
+        ],
+        [
+          300,
+          174
+        ],
+        [
+          300,
+          175
+        ]
+      ],
+      "steps": 12,
+      "samples": 108,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "poi_camp_bandit",
+      "x": 4808,
+      "y": 2824,
+      "label": "山贼营地",
+      "r": 26
+    }
+  ],
+  "buildings": [],
+  "monsterSpawns": [
+    {
+      "kind": "goblin",
+      "tx": 310,
+      "tz": 162,
+      "elite": false
+    },
+    {
+      "kind": "thorn_vine",
+      "tx": 306,
+      "tz": 178,
+      "elite": false
+    },
+    {
+      "kind": "goblin",
+      "tx": 300,
+      "tz": 180,
+      "elite": true
+    },
+    {
+      "kind": "forest_wolf",
+      "tx": 292,
+      "tz": 163,
+      "elite": true
+    }
+  ],
+  "npcSpawns": [],
+  "rect": [
+    289,
+    157,
+    24,
+    27
+  ],
+  "night": false,
+  "errors": [],
+  "selectedEvidence": [
+    "west-day",
+    "north-day",
+    "camp_approach-day"
+  ],
+  "fullRenderCount": 3
+}

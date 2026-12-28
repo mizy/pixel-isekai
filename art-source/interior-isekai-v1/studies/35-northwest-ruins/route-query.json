@@ -1,0 +1,246 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "stele_approach",
+      "actualTile": [
+        72,
+        69
+      ],
+      "center": [
+        1160,
+        1112
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        920,
+        977,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "stone_court",
+      "actualTile": [
+        76,
+        72
+      ],
+      "center": [
+        1224,
+        1160
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        984,
+        1025,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "anchor_approach",
+      "actualTile": [
+        81,
+        76
+      ],
+      "center": [
+        1304,
+        1224
+      ],
+      "kind": "ruin",
+      "free": true,
+      "camera": [
+        1064,
+        1089,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "east_terrace",
+      "actualTile": [
+        84,
+        76
+      ],
+      "center": [
+        1352,
+        1224
+      ],
+      "kind": "ruin",
+      "free": true,
+      "camera": [
+        1112,
+        1089,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "stele_approach",
+      "to": "stone_court",
+      "found": true,
+      "cells": [
+        [
+          72,
+          69
+        ],
+        [
+          73,
+          69
+        ],
+        [
+          74,
+          69
+        ],
+        [
+          75,
+          69
+        ],
+        [
+          76,
+          69
+        ],
+        [
+          76,
+          70
+        ],
+        [
+          76,
+          71
+        ],
+        [
+          76,
+          72
+        ]
+      ],
+      "steps": 7,
+      "samples": 63,
+      "blockedSamples": 0
+    },
+    {
+      "from": "stone_court",
+      "to": "anchor_approach",
+      "found": true,
+      "cells": [
+        [
+          76,
+          72
+        ],
+        [
+          77,
+          72
+        ],
+        [
+          78,
+          72
+        ],
+        [
+          79,
+          72
+        ],
+        [
+          80,
+          72
+        ],
+        [
+          81,
+          72
+        ],
+        [
+          81,
+          73
+        ],
+        [
+          81,
+          74
+        ],
+        [
+          81,
+          75
+        ],
+        [
+          81,
+          76
+        ]
+      ],
+      "steps": 9,
+      "samples": 81,
+      "blockedSamples": 0
+    },
+    {
+      "from": "anchor_approach",
+      "to": "east_terrace",
+      "found": true,
+      "cells": [
+        [
+          81,
+          76
+        ],
+        [
+          82,
+          76
+        ],
+        [
+          83,
+          76
+        ],
+        [
+          84,
+          76
+        ]
+      ],
+      "steps": 3,
+      "samples": 27,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "stele",
+      "x": 1160,
+      "y": 1118.4,
+      "label": "古代石碑",
+      "r": 24
+    }
+  ],
+  "buildings": [],
+  "monsterSpawns": [
+    {
+      "kind": "joint_puppet",
+      "tx": 88,
+      "tz": 82,
+      "elite": false
+    }
+  ],
+  "npcSpawns": [
+    {
+      "id": "aila",
+      "name": "觉醒者·艾拉",
+      "tx": 74,
+      "tz": 71.7
+    }
+  ],
+  "rect": [
+    64,
+    62,
+    29,
+    22
+  ],
+  "night": false,
+  "errors": [],
+  "selectedEvidence": [
+    "stele_approach-day",
+    "stone_court-day",
+    "anchor_approach-day"
+  ],
+  "fullRenderCount": 4,
+  "sourceAnchor": {
+    "id": "ruins",
+    "x": 1320,
+    "y": 1224
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "road",
+      "actualTile": [
+        318,
+        161
+      ],
+      "center": [
+        5096,
+        2584
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        4856,
+        2449,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4856,
+        2449,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "arch_front",
+      "actualTile": [
+        318,
+        159
+      ],
+      "center": [
+        5096,
+        2552
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        4856,
+        2417,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4856,
+        2417,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "anchor",
+      "actualTile": [
+        325,
+        159
+      ],
+      "center": [
+        5208,
+        2552
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        4968,
+        2417,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4968,
+        2417,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "road",
+      "to": "arch_front",
+      "found": true,
+      "cells": [
+        [
+          318,
+          161
+        ],
+        [
+          318,
+          160
+        ],
+        [
+          318,
+          159
+        ]
+      ],
+      "steps": 2,
+      "samples": 18,
+      "blockedSamples": 0
+    },
+    {
+      "from": "arch_front",
+      "to": "anchor",
+      "found": true,
+      "cells": [
+        [
+          318,
+          159
+        ],
+        [
+          319,
+          159
+        ],
+        [
+          320,
+          159
+        ],
+        [
+          321,
+          159
+        ],
+        [
+          322,
+          159
+        ],
+        [
+          323,
+          159
+        ],
+        [
+          324,
+          159
+        ],
+        [
+          325,
+          159
+        ]
+      ],
+      "steps": 7,
+      "samples": 63,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "dungeon",
+      "x": 5096,
+      "y": 2534.4,
+      "label": "腐朽地牢入口",
+      "r": 26
+    }
+  ],
+  "buildings": [
+    {
+      "tx": 315,
+      "tz": 151,
+      "tw": 7,
+      "th": 6,
+      "kind": "dungeon"
+    }
+  ],
+  "monsterSpawns": [
+    {
+      "kind": "goblin",
+      "tx": 310,
+      "tz": 162,
+      "elite": false
+    },
+    {
+      "kind": "shell_beetle",
+      "tx": 332,
+      "tz": 162,
+      "elite": false
+    }
+  ],
+  "npcSpawns": [],
+  "rect": [
+    309,
+    149,
+    24,
+    20
+  ],
+  "night": true,
+  "errors": [],
+  "selectedEvidence": [
+    "arch_front-day",
+    "arch_front-night",
+    "anchor-day"
+  ],
+  "fullRenderCount": 6,
+  "sourceAnchor": {
+    "id": "gate",
+    "x": 5201.6,
+    "y": 2561.6
+  }
+}

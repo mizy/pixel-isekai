@@ -1,0 +1,153 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "trail_north",
+      "actualTile": [
+        259,
+        163
+      ],
+      "center": [
+        4152,
+        2616
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3912,
+        2481,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "traveler_approach",
+      "actualTile": [
+        259,
+        168
+      ],
+      "center": [
+        4152,
+        2696
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3912,
+        2561,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "trail_west",
+      "actualTile": [
+        258,
+        169
+      ],
+      "center": [
+        4136,
+        2712
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3896,
+        2577,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "trail_north",
+      "to": "traveler_approach",
+      "found": true,
+      "cells": [
+        [
+          259,
+          163
+        ],
+        [
+          259,
+          164
+        ],
+        [
+          259,
+          165
+        ],
+        [
+          259,
+          166
+        ],
+        [
+          259,
+          167
+        ],
+        [
+          259,
+          168
+        ]
+      ],
+      "steps": 5,
+      "samples": 45,
+      "blockedSamples": 0
+    },
+    {
+      "from": "traveler_approach",
+      "to": "trail_west",
+      "found": true,
+      "cells": [
+        [
+          259,
+          168
+        ],
+        [
+          258,
+          168
+        ],
+        [
+          258,
+          169
+        ]
+      ],
+      "steps": 2,
+      "samples": 18,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "poi_traveler_forest",
+      "x": 4136,
+      "y": 2696,
+      "label": "迷路旅人",
+      "r": 26
+    }
+  ],
+  "buildings": [],
+  "monsterSpawns": [
+    {
+      "kind": "slime",
+      "tx": 260,
+      "tz": 172,
+      "elite": false
+    }
+  ],
+  "npcSpawns": [],
+  "rect": [
+    251,
+    157,
+    20,
+    21
+  ],
+  "night": false,
+  "errors": [],
+  "selectedEvidence": [
+    "trail_north-day",
+    "traveler_approach-day",
+    "trail_west-day"
+  ],
+  "fullRenderCount": 3
+}

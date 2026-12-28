@@ -1,0 +1,348 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "road",
+      "actualTile": [
+        272,
+        191
+      ],
+      "center": [
+        4360,
+        3064
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        4120,
+        2929,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4120,
+        2929,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "watchpost",
+      "actualTile": [
+        283,
+        193
+      ],
+      "center": [
+        4536,
+        3096
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        4296,
+        2961,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4296,
+        2961,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "torch",
+      "actualTile": [
+        269,
+        194
+      ],
+      "center": [
+        4312,
+        3112
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        4072,
+        2977,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4072,
+        2977,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "camp",
+      "actualTile": [
+        272,
+        200
+      ],
+      "center": [
+        4360,
+        3208
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        4120,
+        3073,
+        480,
+        270
+      ],
+      "nightCamera": [
+        4120,
+        3073,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "road",
+      "to": "watchpost",
+      "found": true,
+      "cells": [
+        [
+          272,
+          191
+        ],
+        [
+          273,
+          191
+        ],
+        [
+          274,
+          191
+        ],
+        [
+          275,
+          191
+        ],
+        [
+          275,
+          192
+        ],
+        [
+          276,
+          192
+        ],
+        [
+          277,
+          192
+        ],
+        [
+          278,
+          192
+        ],
+        [
+          279,
+          192
+        ],
+        [
+          280,
+          192
+        ],
+        [
+          280,
+          193
+        ],
+        [
+          281,
+          193
+        ],
+        [
+          282,
+          193
+        ],
+        [
+          283,
+          193
+        ]
+      ],
+      "steps": 13,
+      "samples": 117,
+      "blockedSamples": 0
+    },
+    {
+      "from": "watchpost",
+      "to": "camp",
+      "found": true,
+      "cells": [
+        [
+          283,
+          193
+        ],
+        [
+          282,
+          193
+        ],
+        [
+          281,
+          193
+        ],
+        [
+          280,
+          193
+        ],
+        [
+          279,
+          193
+        ],
+        [
+          278,
+          193
+        ],
+        [
+          277,
+          193
+        ],
+        [
+          276,
+          193
+        ],
+        [
+          276,
+          194
+        ],
+        [
+          275,
+          194
+        ],
+        [
+          275,
+          195
+        ],
+        [
+          274,
+          195
+        ],
+        [
+          273,
+          195
+        ],
+        [
+          272,
+          195
+        ],
+        [
+          272,
+          196
+        ],
+        [
+          272,
+          197
+        ],
+        [
+          272,
+          198
+        ],
+        [
+          272,
+          199
+        ],
+        [
+          272,
+          200
+        ]
+      ],
+      "steps": 18,
+      "samples": 162,
+      "blockedSamples": 0
+    },
+    {
+      "from": "camp",
+      "to": "torch",
+      "found": true,
+      "cells": [
+        [
+          272,
+          200
+        ],
+        [
+          271,
+          200
+        ],
+        [
+          270,
+          200
+        ],
+        [
+          269,
+          200
+        ],
+        [
+          269,
+          199
+        ],
+        [
+          269,
+          198
+        ],
+        [
+          269,
+          197
+        ],
+        [
+          269,
+          196
+        ],
+        [
+          269,
+          195
+        ],
+        [
+          269,
+          194
+        ]
+      ],
+      "steps": 9,
+      "samples": 81,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [],
+  "buildings": [
+    {
+      "tx": 281,
+      "tz": 190,
+      "tw": 4,
+      "th": 3,
+      "kind": "house"
+    }
+  ],
+  "monsterSpawns": [],
+  "npcSpawns": [
+    {
+      "id": "ranger",
+      "name": "巡林客·芬",
+      "tx": 272,
+      "tz": 197
+    }
+  ],
+  "rect": [
+    264,
+    185,
+    26,
+    22
+  ],
+  "night": true,
+  "errors": [],
+  "selectedEvidence": [
+    "watchpost-day",
+    "camp-day",
+    "camp-night",
+    "torch-night"
+  ],
+  "fullRenderCount": 8,
+  "sourceAnchor": {
+    "id": "camp",
+    "x": 4360,
+    "y": 3208
+  }
+}
