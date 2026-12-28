@@ -1,0 +1,114 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "fish_lake",
+      "actualTile": [
+        202,
+        67
+      ],
+      "center": [
+        3240,
+        1080
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        3000,
+        945,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "nearby",
+      "actualTile": [
+        204,
+        69
+      ],
+      "center": [
+        3272,
+        1112
+      ],
+      "kind": "grass",
+      "free": true,
+      "camera": [
+        3032,
+        977,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "fish_lake",
+      "to": "nearby",
+      "found": true,
+      "cells": [
+        [
+          202,
+          67
+        ],
+        [
+          203,
+          67
+        ],
+        [
+          204,
+          67
+        ],
+        [
+          204,
+          68
+        ],
+        [
+          204,
+          69
+        ]
+      ],
+      "steps": 4,
+      "samples": 36,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "poi_fishing_lake",
+      "x": 3240,
+      "y": 1064,
+      "label": "月影湖钓鱼点",
+      "r": 26
+    }
+  ],
+  "buildings": [
+    {
+      "tx": 208,
+      "tz": 70,
+      "tw": 7,
+      "th": 6,
+      "kind": "house"
+    }
+  ],
+  "monsterSpawns": [
+    {
+      "kind": "slime",
+      "tx": 202,
+      "tz": 76,
+      "elite": false
+    }
+  ],
+  "rect": [
+    190,
+    54,
+    23,
+    24
+  ],
+  "night": false,
+  "errors": [],
+  "selectedEvidence": [
+    "fish_lake-day",
+    "nearby-day"
+  ],
+  "fullRenderCount": 2
+}

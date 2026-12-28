@@ -1,0 +1,243 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "south_fork",
+      "actualTile": [
+        159,
+        124
+      ],
+      "center": [
+        2552,
+        1992
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        2312,
+        1857,
+        480,
+        270
+      ],
+      "nightCamera": [
+        2312,
+        1857,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "stele",
+      "actualTile": [
+        166,
+        123
+      ],
+      "center": [
+        2664,
+        1976
+      ],
+      "kind": "ruin",
+      "free": true,
+      "camera": [
+        2424,
+        1841,
+        480,
+        270
+      ],
+      "nightCamera": [
+        2424,
+        1841,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "north_fork",
+      "actualTile": [
+        159,
+        115
+      ],
+      "center": [
+        2552,
+        1848
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        2312,
+        1713,
+        480,
+        270
+      ],
+      "nightCamera": [
+        2312,
+        1713,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "south_fork",
+      "to": "stele",
+      "found": true,
+      "cells": [
+        [
+          159,
+          124
+        ],
+        [
+          160,
+          124
+        ],
+        [
+          161,
+          124
+        ],
+        [
+          162,
+          124
+        ],
+        [
+          163,
+          124
+        ],
+        [
+          164,
+          124
+        ],
+        [
+          165,
+          124
+        ],
+        [
+          166,
+          124
+        ],
+        [
+          166,
+          123
+        ]
+      ],
+      "steps": 8,
+      "samples": 72,
+      "blockedSamples": 0
+    },
+    {
+      "from": "stele",
+      "to": "north_fork",
+      "found": true,
+      "cells": [
+        [
+          166,
+          123
+        ],
+        [
+          165,
+          123
+        ],
+        [
+          164,
+          123
+        ],
+        [
+          163,
+          123
+        ],
+        [
+          162,
+          123
+        ],
+        [
+          161,
+          123
+        ],
+        [
+          160,
+          123
+        ],
+        [
+          159,
+          123
+        ],
+        [
+          159,
+          122
+        ],
+        [
+          159,
+          121
+        ],
+        [
+          159,
+          120
+        ],
+        [
+          159,
+          119
+        ],
+        [
+          159,
+          118
+        ],
+        [
+          159,
+          117
+        ],
+        [
+          159,
+          116
+        ],
+        [
+          159,
+          115
+        ]
+      ],
+      "steps": 15,
+      "samples": 135,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "poi_stele_north",
+      "x": 2664,
+      "y": 1960,
+      "label": "断碑·北山道",
+      "r": 26
+    }
+  ],
+  "buildings": [
+    {
+      "tx": 172,
+      "tz": 133,
+      "tw": 7,
+      "th": 7,
+      "kind": "house"
+    },
+    {
+      "tx": 162,
+      "tz": 133,
+      "tw": 7,
+      "th": 6,
+      "kind": "house"
+    }
+  ],
+  "monsterSpawns": [],
+  "rect": [
+    150,
+    106,
+    28,
+    28
+  ],
+  "night": true,
+  "errors": [],
+  "selectedEvidence": [
+    "south_fork-night",
+    "stele-day",
+    "stele-night",
+    "north_fork-night"
+  ],
+  "fullRenderCount": 6
+}

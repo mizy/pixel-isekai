@@ -1,0 +1,413 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "west_lane",
+      "actualTile": [
+        207,
+        77
+      ],
+      "center": [
+        3320,
+        1240
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3080,
+        1105,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "middle_lane",
+      "actualTile": [
+        224,
+        77
+      ],
+      "center": [
+        3592,
+        1240
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3352,
+        1105,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "east_lane",
+      "actualTile": [
+        235,
+        77
+      ],
+      "center": [
+        3768,
+        1240
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3528,
+        1105,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "north_lane",
+      "actualTile": [
+        226,
+        69
+      ],
+      "center": [
+        3624,
+        1112
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3384,
+        977,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "west_lane",
+      "to": "middle_lane",
+      "found": true,
+      "cells": [
+        [
+          207,
+          77
+        ],
+        [
+          208,
+          77
+        ],
+        [
+          209,
+          77
+        ],
+        [
+          210,
+          77
+        ],
+        [
+          211,
+          77
+        ],
+        [
+          212,
+          77
+        ],
+        [
+          213,
+          77
+        ],
+        [
+          214,
+          77
+        ],
+        [
+          215,
+          77
+        ],
+        [
+          216,
+          77
+        ],
+        [
+          217,
+          77
+        ],
+        [
+          218,
+          77
+        ],
+        [
+          219,
+          77
+        ],
+        [
+          220,
+          77
+        ],
+        [
+          221,
+          77
+        ],
+        [
+          222,
+          77
+        ],
+        [
+          223,
+          77
+        ],
+        [
+          224,
+          77
+        ]
+      ],
+      "steps": 17,
+      "samples": 153,
+      "blockedSamples": 0
+    },
+    {
+      "from": "middle_lane",
+      "to": "east_lane",
+      "found": true,
+      "cells": [
+        [
+          224,
+          77
+        ],
+        [
+          225,
+          77
+        ],
+        [
+          226,
+          77
+        ],
+        [
+          227,
+          77
+        ],
+        [
+          228,
+          77
+        ],
+        [
+          229,
+          77
+        ],
+        [
+          230,
+          77
+        ],
+        [
+          231,
+          77
+        ],
+        [
+          232,
+          77
+        ],
+        [
+          233,
+          77
+        ],
+        [
+          234,
+          77
+        ],
+        [
+          235,
+          77
+        ]
+      ],
+      "steps": 11,
+      "samples": 99,
+      "blockedSamples": 0
+    },
+    {
+      "from": "middle_lane",
+      "to": "north_lane",
+      "found": true,
+      "cells": [
+        [
+          224,
+          77
+        ],
+        [
+          225,
+          77
+        ],
+        [
+          226,
+          77
+        ],
+        [
+          226,
+          76
+        ],
+        [
+          226,
+          75
+        ],
+        [
+          226,
+          74
+        ],
+        [
+          226,
+          73
+        ],
+        [
+          226,
+          72
+        ],
+        [
+          226,
+          71
+        ],
+        [
+          226,
+          70
+        ],
+        [
+          226,
+          69
+        ]
+      ],
+      "steps": 10,
+      "samples": 90,
+      "blockedSamples": 0
+    },
+    {
+      "from": "north_lane",
+      "to": "east_lane",
+      "found": true,
+      "cells": [
+        [
+          226,
+          69
+        ],
+        [
+          227,
+          69
+        ],
+        [
+          228,
+          69
+        ],
+        [
+          229,
+          69
+        ],
+        [
+          230,
+          69
+        ],
+        [
+          231,
+          69
+        ],
+        [
+          232,
+          69
+        ],
+        [
+          233,
+          69
+        ],
+        [
+          234,
+          69
+        ],
+        [
+          235,
+          69
+        ],
+        [
+          235,
+          70
+        ],
+        [
+          235,
+          71
+        ],
+        [
+          235,
+          72
+        ],
+        [
+          235,
+          73
+        ],
+        [
+          235,
+          74
+        ],
+        [
+          235,
+          75
+        ],
+        [
+          235,
+          76
+        ],
+        [
+          235,
+          77
+        ]
+      ],
+      "steps": 17,
+      "samples": 153,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "poi_fishing_lake",
+      "x": 3240,
+      "y": 1064,
+      "label": "月影湖钓鱼点",
+      "r": 26
+    }
+  ],
+  "buildings": [
+    {
+      "tx": 208,
+      "tz": 70,
+      "tw": 7,
+      "th": 6,
+      "kind": "house"
+    },
+    {
+      "tx": 219,
+      "tz": 70,
+      "tw": 6,
+      "th": 5,
+      "kind": "house"
+    },
+    {
+      "tx": 229,
+      "tz": 71,
+      "tw": 6,
+      "th": 5,
+      "kind": "house"
+    }
+  ],
+  "monsterSpawns": [
+    {
+      "kind": "slime",
+      "tx": 202,
+      "tz": 76,
+      "elite": false
+    }
+  ],
+  "rect": [
+    202,
+    64,
+    40,
+    20
+  ],
+  "night": false,
+  "errors": [],
+  "selectedEvidence": [
+    "west_lane-day",
+    "middle_lane-day",
+    "north_lane-day"
+  ],
+  "fullRenderCount": 4
+}

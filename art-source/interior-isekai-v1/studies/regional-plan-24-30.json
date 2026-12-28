@@ -1,0 +1,272 @@
+{
+  "24-farm": {
+    "points": [
+      [
+        "farm_north",
+        222,
+        146
+      ],
+      [
+        "farm_house",
+        212,
+        144
+      ],
+      [
+        "farm_road",
+        221,
+        155
+      ]
+    ],
+    "routes": [
+      [
+        "farm_house",
+        "farm_north"
+      ],
+      [
+        "farm_north",
+        "farm_road"
+      ]
+    ],
+    "rect": [
+      194,
+      130,
+      55,
+      72
+    ]
+  },
+  "25-north-road": {
+    "points": [
+      [
+        "south_fork",
+        159,
+        124
+      ],
+      [
+        "stele",
+        166,
+        123
+      ],
+      [
+        "north_fork",
+        159,
+        115
+      ]
+    ],
+    "routes": [
+      [
+        "south_fork",
+        "stele"
+      ],
+      [
+        "stele",
+        "north_fork"
+      ]
+    ],
+    "night": true,
+    "rect": [
+      150,
+      106,
+      28,
+      28
+    ]
+  },
+  "26-lake-village": {
+    "points": [
+      [
+        "west_lane",
+        207,
+        77
+      ],
+      [
+        "middle_lane",
+        224,
+        77
+      ],
+      [
+        "east_lane",
+        235,
+        77
+      ],
+      [
+        "north_lane",
+        226,
+        69
+      ]
+    ],
+    "routes": [
+      [
+        "west_lane",
+        "middle_lane"
+      ],
+      [
+        "middle_lane",
+        "east_lane"
+      ],
+      [
+        "middle_lane",
+        "north_lane"
+      ],
+      [
+        "north_lane",
+        "east_lane"
+      ]
+    ],
+    "rect": [
+      202,
+      64,
+      40,
+      20
+    ]
+  },
+  "27-lake-fishing": {
+    "points": [
+      [
+        "fish_lake",
+        202,
+        67
+      ],
+      [
+        "nearby",
+        204,
+        69
+      ]
+    ],
+    "routes": [
+      [
+        "fish_lake",
+        "nearby"
+      ]
+    ],
+    "rect": [
+      190,
+      54,
+      23,
+      24
+    ]
+  },
+  "28-waystation": {
+    "points": [
+      [
+        "inn",
+        166,
+        223
+      ],
+      [
+        "shed",
+        173,
+        223
+      ],
+      [
+        "north_entry",
+        169,
+        217
+      ]
+    ],
+    "routes": [
+      [
+        "north_entry",
+        "inn"
+      ],
+      [
+        "inn",
+        "shed"
+      ],
+      [
+        "shed",
+        "north_entry"
+      ]
+    ],
+    "night": true,
+    "rect": [
+      155,
+      212,
+      27,
+      20
+    ]
+  },
+  "29-river": {
+    "points": [
+      [
+        "camp",
+        176,
+        298
+      ],
+      [
+        "fishing",
+        146,
+        311
+      ],
+      [
+        "bridge",
+        160,
+        313
+      ],
+      [
+        "chest",
+        148,
+        282
+      ]
+    ],
+    "routes": [
+      [
+        "camp",
+        "bridge"
+      ],
+      [
+        "bridge",
+        "fishing"
+      ]
+    ],
+    "rect": [
+      140,
+      277,
+      43,
+      44
+    ]
+  },
+  "30-creek": {
+    "points": [
+      [
+        "bridge",
+        123,
+        70
+      ],
+      [
+        "creek_fishing",
+        114,
+        82
+      ],
+      [
+        "creek_camp",
+        96,
+        81
+      ],
+      [
+        "creek_fork",
+        111,
+        77
+      ]
+    ],
+    "routes": [
+      [
+        "bridge",
+        "creek_fishing"
+      ],
+      [
+        "creek_fishing",
+        "creek_camp"
+      ],
+      [
+        "creek_camp",
+        "creek_fork"
+      ]
+    ],
+    "night": true,
+    "rect": [
+      89,
+      61,
+      43,
+      30
+    ]
+  }
+}

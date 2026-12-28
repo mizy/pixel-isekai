@@ -1,0 +1,249 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "farm_north",
+      "actualTile": [
+        222,
+        146
+      ],
+      "center": [
+        3560,
+        2344
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3320,
+        2209,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "farm_house",
+      "actualTile": [
+        212,
+        144
+      ],
+      "center": [
+        3400,
+        2312
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3160,
+        2177,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "farm_road",
+      "actualTile": [
+        221,
+        155
+      ],
+      "center": [
+        3544,
+        2488
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        3304,
+        2353,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "farm_house",
+      "to": "farm_north",
+      "found": true,
+      "cells": [
+        [
+          212,
+          144
+        ],
+        [
+          213,
+          144
+        ],
+        [
+          214,
+          144
+        ],
+        [
+          215,
+          144
+        ],
+        [
+          216,
+          144
+        ],
+        [
+          217,
+          144
+        ],
+        [
+          218,
+          144
+        ],
+        [
+          219,
+          144
+        ],
+        [
+          220,
+          144
+        ],
+        [
+          221,
+          144
+        ],
+        [
+          222,
+          144
+        ],
+        [
+          222,
+          145
+        ],
+        [
+          222,
+          146
+        ]
+      ],
+      "steps": 12,
+      "samples": 108,
+      "blockedSamples": 0
+    },
+    {
+      "from": "farm_north",
+      "to": "farm_road",
+      "found": true,
+      "cells": [
+        [
+          222,
+          146
+        ],
+        [
+          221,
+          146
+        ],
+        [
+          221,
+          147
+        ],
+        [
+          221,
+          148
+        ],
+        [
+          221,
+          149
+        ],
+        [
+          221,
+          150
+        ],
+        [
+          221,
+          151
+        ],
+        [
+          221,
+          152
+        ],
+        [
+          221,
+          153
+        ],
+        [
+          221,
+          154
+        ],
+        [
+          221,
+          155
+        ]
+      ],
+      "steps": 10,
+      "samples": 90,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [],
+  "buildings": [
+    {
+      "tx": 209,
+      "tz": 138,
+      "tw": 6,
+      "th": 5,
+      "kind": "house"
+    },
+    {
+      "tx": 226,
+      "tz": 138,
+      "tw": 6,
+      "th": 5,
+      "kind": "house"
+    }
+  ],
+  "monsterSpawns": [
+    {
+      "kind": "slime",
+      "tx": 200,
+      "tz": 156,
+      "elite": false
+    },
+    {
+      "kind": "slime",
+      "tx": 212,
+      "tz": 170,
+      "elite": false
+    },
+    {
+      "kind": "slime",
+      "tx": 206,
+      "tz": 184,
+      "elite": false
+    },
+    {
+      "kind": "slime",
+      "tx": 230,
+      "tz": 170,
+      "elite": false
+    },
+    {
+      "kind": "slime",
+      "tx": 236,
+      "tz": 184,
+      "elite": false
+    },
+    {
+      "kind": "slime",
+      "tx": 216,
+      "tz": 196,
+      "elite": true,
+      "fieldBoss": "slime_king"
+    }
+  ],
+  "rect": [
+    194,
+    130,
+    55,
+    72
+  ],
+  "night": false,
+  "errors": [],
+  "selectedEvidence": [
+    "farm_north-day",
+    "farm_road-day"
+  ],
+  "fullRenderCount": 3
+}
