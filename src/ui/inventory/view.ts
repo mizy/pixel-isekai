@@ -1,3 +1,5 @@
+import type { ForgeTraits } from '../../data';
+
 export interface InventorySkillRow {
   name: string;
   icon: number;
@@ -19,6 +21,7 @@ export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: nu
 
 export type GearCard = Readonly<{
   serial?: number;
+  traits?: ForgeTraits;
   name: string;
   icon: number;
   desc: string;

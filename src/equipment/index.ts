@@ -4,7 +4,7 @@ import {
   defaultWeaponLevels,
   MAX_REFINE,
   SPEAR_ROLLS, SPEAR_CAPACITY, weaponFinds, resolveWeaponStats,
-  weaponCopies, COPY_START, COPY_CAPACITY, type WeaponCopies, type CopyId,
+  weaponCopies, COPY_START, COPY_CAPACITY, type ForgeTraits, type WeaponCopies, type CopyId,
   type WeaponFinds, type SpearRoll,
   WEAPONS,
   isOutfitId,
@@ -75,7 +75,7 @@ export type EquipmentSnapshot = Readonly<{
   levels: Readonly<Record<Exclude<WeaponId, 'apprentice_sword'>, number>>;
 }>;
 
-type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId; duplicate?: CopyId }>;
+type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId; duplicate?: CopyId; traits?: ForgeTraits }>;
 
 // The existing combat and quote APIs consume the equipped rank (plain spear when unequipped).
 function spearRank(finds: WeaponFinds, serial?: number) {
@@ -249,7 +249,7 @@ export function createEquipment() {
     return outfit;
   }
 
-  function prepare({ ownedWeapons, levels, equip: selected, duplicate }: WeaponTrade) {
+  function prepare({ ownedWeapons, levels, equip: selected, duplicate, traits }: WeaponTrade) {
     const before = state;
     const { finds } = before.equipment;
     const rank = levels.traveler_spear;
@@ -266,7 +266,7 @@ export function createEquipment() {
       const { iron_sword, gale_dualblade } = before.levels;
       equipment = { ...equipment, copies: {
         base: copies?.base ?? {iron_sword, gale_dualblade},
-        items: [{id:duplicate, serial:slot, rank:0}, ...(copies?.items ?? [])], selected:slot,
+        items: [{id:duplicate, serial:slot, rank:0, traits}, ...(copies?.items ?? [])], selected:slot,
       }};
     } else if (copies && (selected === 'iron_sword' || selected === 'gale_dualblade')) {
       const rank = levels[selected];
@@ -323,8 +323,8 @@ export function createEquipment() {
       const finds = state.equipment.finds;
       const copies = state.equipment.copies;
       if (copies && (id === 'iron_sword' || id === 'gale_dualblade')) {
-        const rank = copies.items.find(i => i.serial === serial)?.rank ?? copies.base[id];
-        return resolveWeaponStats(id, {...state.levels, [id]:rank});
+        const copy = copies.items.find(i => i.serial === serial);
+        return resolveWeaponStats(id, {...state.levels, [id]:copy?.rank ?? copies.base[id]}, undefined, copy);
       }
       const levels = id === 'traveler_spear' && finds
         ? { ...state.levels, traveler_spear: spearRank(finds, serial) } : state.levels;

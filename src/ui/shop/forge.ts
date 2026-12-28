@@ -29,7 +29,7 @@ export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'>
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { temper: true } | { potions: number }>;
+  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: readonly number[] } | { temper: true } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -50,7 +50,10 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
   const rows = upgrade?.capped ? [] : (Object.keys(cost) as Material[]).map((key) => ({
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
-  const details = 'temper' in preview
+  const details = 'odds' in preview
+    ? [`精良 ${preview.odds[0]}% · 稀有 ${preview.odds[1]}% · 史诗 ${preview.odds[2]}%`,
+      '分别随机 1 / 2 / 3 条 · 同属性不重复']
+    : 'temper' in preview
     ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '新枪 +0 放入行囊 · 保留当前装备']
     : 'goal' in preview
     ? [preview.reward, '守住池岸夜潮后领取 · 名钉唯一，不可改铸']
@@ -58,7 +61,9 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
       ? [upgrade.before ? '当前目标：' + compare(upgrade.before) : '当前目标：未持有',
         !upgrade.before ? '先取得该武器' : upgrade.capped ? '已满级 · 无下一等级' : '强化后：' + compare(preview.next)]
       : [compare(weapon), 'next' in preview ? '→ ' + compare(preview.next) : `药水库存 ${preview.potions} → ${preview.potions + 1}`];
-  const footer = budget && ('temper' in preview || upgrade?.equipped)
+  const footer = 'odds' in preview
+    ? '攻击 +1/2 · 攻速 +0.04/0.08 · 暴击 +3%/6% · 强化保留词条'
+    : budget && ('temper' in preview || upgrade?.equipped)
     ? budgetLine(budget, 'temper' in preview)
     : 'temper' in preview
     ? '打造后放入行囊，保留当前装备 · 在装备页比较'

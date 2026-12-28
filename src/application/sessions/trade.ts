@@ -1,7 +1,7 @@
 import { present } from './battleFeedback';
 import { type Change } from '../settlements/settle';
 import { RECIPES, planCraft } from '../../crafting';
-import { FERRY_REWARDS, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
+import { FERRY_REWARDS, forgeTraits, forgeQuality, FORGE_ODDS, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
 import { quoteAction, type Action, type Economy } from '../../economy';
 import { AMULET_MP_REGEN } from '../../characters';
 import { getQuestView } from '../../quests';
@@ -77,9 +77,10 @@ export function createTrade(
       present(() => session.audio.play('trade'));
       return '已入行囊 · ' + made.name;
     }
+    const traits = next.duplicate ? forgeTraits(session.rng.forge()) : undefined;
     const changes: Change[] = [
       session.inventory.prepare(next.items),
-      session.gear.prepare({ ownedWeapons: next.ownedWeapons, levels: next.levels, equip: next.equip, duplicate: next.duplicate }),
+      session.gear.prepare({ ownedWeapons: next.ownedWeapons, levels: next.levels, equip: next.equip, duplicate: next.duplicate, traits }),
     ];
     if (action.kind === 'story') changes.push(session.quests.prepareSide(action.branch));
     if (anchorId && next.stability !== undefined)
@@ -91,7 +92,7 @@ export function createTrade(
       return action.kind === 'forge' ? '保存失败，已撤销锻造并退还材料' : '保存失败，已撤销强化并退还材料';
     }
     present(() => session.audio.play('trade'));
-    return result;
+    return traits ? forgeQuality(traits) + ' · ' + result : result;
   }
 
   return { economy, transact };
@@ -177,7 +178,7 @@ export function createForgeMenu(
     const { tip, action, quote: q, budget } = planCraft(snapshot, session.forgeSel);
     const repeat = action.kind === 'forge' && action.id !== 'traveler_spear' && snapshot.ownedWeapons.includes(action.id);
     let target = tip;
-    if (repeat) target = '新铸 ' + (action.copySlot ? '#' + action.copySlot : '备用款') + ' · +0 独立强化，保留原武器';
+    if (repeat) target = '新铸 ' + (action.copySlot ? '#' + action.copySlot : '备用款') + ' · +0 自动装备，保留原武器';
     if (action.kind === 'upgrade') {
       const serial = action.id === 'traveler_spear' ? session.equipment?.finds?.selectedSerial
         : session.equipment?.weapon === action.id ? session.equipment.copies?.selected : undefined;
@@ -190,15 +191,18 @@ export function createForgeMenu(
       if (repeat) levels[action.id] = 0;
       if (action.kind === 'upgrade') {
         const roll = session.equipment?.finds?.selected;
-        const before = snapshot.ownedWeapons.includes(action.id) ? resolveWeaponStats(action.id, levels, roll) : null;
+        const copies = session.equipment?.copies;
+        const copy = copies?.items.find(i => i.serial === copies.selected && i.id === action.id);
+        const before = snapshot.ownedWeapons.includes(action.id) ? resolveWeaponStats(action.id, levels, roll, copy) : null;
         const capped = levels[action.id] >= MAX_REFINE;
         // Valid plans use the authoritative quote; a missing resource may still show the intended next rank.
         if (!capped) levels[action.id]++;
         preview = {
-          next: resolveWeaponStats(action.id, q.next?.levels ?? levels, roll),
+          next: resolveWeaponStats(action.id, q.next?.levels ?? levels, roll, copy),
           upgrade: { before, capped, equipped: session.weaponDef()?.id === action.id },
         };
-      } else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
+      } else if (repeat) preview = { odds: FORGE_ODDS };
+      else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
     } else if (action.kind === 'temper') {
       preview = { temper: true };
     } else if (action.kind === 'story') {

@@ -36,16 +36,20 @@ try {
     });
     const state=()=>page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
-      return {serial:g.equipment.copies?.selected,rank:g.levels[g.equipment.weapon],name:g.weaponDef().name,
+      return {traits:g.weaponDef().traits,serial:g.equipment.copies?.selected,rank:g.levels[g.equipment.weapon],name:g.weaponDef().name,
         coins:g.items.coin,choice:g.weaponChoice,msg:g.forgeMsg};
     });
     await page.waitForTimeout(250);
+    const rolled={};
     for(const [row,id,serial] of [[1,'铁剑',8],[2,'疾风双刃',9]]){
       await tap(91,54+row*21);
+      await page.screenshot({path:out+'/'+width+'-odds-'+serial+'.png'});
       await tap(350,221);
       const made=await state();
       console.log(width,made);
       assert.equal(made.serial,serial);
+      assert.ok(made.traits);
+      rolled[serial]=made.traits;
       assert.equal(made.rank,0);
       assert.ok(made.name.includes(id));
       await tap(350,221);
@@ -54,6 +58,7 @@ try {
       await page.screenshot({path:out+'/'+width+'-upgrade-'+serial+'.png'});
       await tap(350,221);
       assert.equal((await state()).rank,1);
+      assert.deepEqual((await state()).traits,made.traits);
     }
     await page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
@@ -63,6 +68,7 @@ try {
       g.debugPanel(2);g.skillSel=0;
     });
     assert.equal((await state()).serial,9);
+    assert.deepEqual((await state()).traits,rolled[9]);
     assert.equal((await state()).rank,1);
     await tap(216,209);
     assert.equal((await state()).choice,9);
@@ -74,11 +80,67 @@ try {
     await tap(390,232);
     assert.equal((await state()).serial,8);
     assert.equal((await state()).rank,1);
-    await page.close();
+    assert.deepEqual((await state()).traits,rolled[8]);
+    // Isolate the first hit of each weapon using the actual auto-save, not injected damage.
+    // Also verify a synthetic maximum roll in isolation, regardless of this run's random affixes.
+    for(const [serial,maximum] of [[8,false],[9,false],[8,true],[9,true]]){
+      if(maximum){
+        await page.evaluate(serial=>{
+          const g=window.__pixelIsekai.game;
+          if(!g.debugLoadSlot(2))throw Error('load failed');
+          const fixture=JSON.parse(JSON.stringify(g.collectSave(2)));
+          const copies=fixture.equipment.copies;
+          const item=copies.items.find(i=>i.serial===serial);
+          item.traits={attack:2,haste:8,critical:6};
+          copies.selected=serial;
+          fixture.equipment.weapon=item.id;
+          g.applySave(fixture);
+          g.debugPanel(2);g.skillSel=5;g.fadeIn=0;
+        },serial);
+        await page.waitForTimeout(220);
+        await page.screenshot({path:out+'/'+width+'-maximum-'+serial+'.png'});
+      }
+      const card=await page.evaluate(({serial,maximum})=>{
+        const g=window.__pixelIsekai.game;
+        if(!maximum&&!g.debugLoadSlot(2))throw Error('load failed');
+        if(g.equipment.copies.selected!==serial){
+          const i=Array.from({length:g.gear.optionCount()},(_,i)=>i).find(i=>g.gear.optionSerial(i)===serial);
+          if(i===undefined)throw Error('copy lost');
+          g.gear.cycleWeapon(i);
+        }
+        g.debugPanel(2);
+        const current=g.buildInventory().current;
+        g.debugPlay();g.fadeIn=0;
+        const {isSolidAt}=g.activeCollision();
+        const y=Array.from({length:17},(_,i)=>163+i).find(y=>[-6,0,6].every(dy=>
+          Array.from({length:65},(_,i)=>2520+2*i).every(x=>!isSolidAt(x,y*16+8+dy))));
+        if(!y)throw Error('no open road');
+        g.debugWarp(160,y);
+        window.target=g.debugSpawnMonster('goblin',22,-2,100);
+        return current;
+      },{serial,maximum});
+      assert.deepEqual(card.traits,maximum?{attack:2,haste:8,critical:6}:rolled[serial]);
+      assert.equal(card.speed,((serial===8?86:128)+card.traits.haste)/100);
+      assert.equal(card.crit,((serial===8?12:30)+card.traits.critical)/100);
+      assert.equal(card.serial,serial);
+      assert.equal(card.damage,(serial===8?11:7)+card.traits.attack);
+      if(mouse)await page.keyboard.press('j',{delay:70});
+      else await page.locator('[data-act="attack"]').tap();
+      await page.waitForFunction(()=>window.target.hp<100,null,{timeout:5000});
+      const hit=await page.evaluate(()=>({damage:100-window.target.hp,duration:window.__pixelIsekai.game.player.attackDur}));
+      const normal=Math.round(card.damage*(serial===8?1.1:.92));
+      assert.ok([normal,Math.round(normal*1.5)].includes(hit.damage),JSON.stringify({hit,card}));
+      assert.ok(Math.abs(hit.duration-.34/card.speed)<1e-6);
+      console.log({width,serial,maximum,power:card.damage,normal,...hit});
+    }
+    await page.context().close();
   }
   assert.deepEqual(errors,[]);
 } finally {
-  await browser?.close();
-  server.httpServer.closeAllConnections();
-  await server.close();
+  try {
+    await browser?.close();
+  } finally {
+    server.httpServer.closeAllConnections();
+    await server.close();
+  }
 }

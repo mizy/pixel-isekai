@@ -32,6 +32,7 @@ export type BrushStroke = Readonly<{
 } & ({ kind: 'line'; extension: number } | { kind: 'circle' })>;
 
 export interface WeaponDef {
+  readonly traits?: ForgeTraits;
   readonly stroke?: BrushStroke;
   readonly id: WeaponId;
   readonly family: WeaponFamily;
@@ -213,7 +214,14 @@ export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds |
   });
 }
 
-export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: SpearRoll): WeaponDef {
+export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: SpearRoll, copy?: WeaponCopy): WeaponDef {
+  if (copy?.traits && id === copy.id) {
+    const plain = resolveWeaponStats(id, levels);
+    const {attack, haste, critical} = copy.traits;
+    return { ...plain, traits: copy.traits, atkBonus: plain.atkBonus + attack,
+      speed: (Math.round(plain.speed * 100) + haste) / 100,
+      crit: (Math.round(plain.crit * 100) + critical) / 100 };
+  }
   if (id === 'traveler_spear' && roll) {
     const mod = SPEAR_ROLLS.find(r => r.id === roll);
     if (mod) {
@@ -240,9 +248,44 @@ export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: Sp
 export const COPY_CAPACITY = 6;
 export const COPY_START = SPEAR_CAPACITY + 2;
 export type CopyId = Exclude<ForgeWeapon, 'traveler_spear'>;
-type Copy = Readonly<{ id: CopyId; serial: number; rank: number }>;
+// Save concrete bonuses, never a roll index: changing future odds cannot reroll an old weapon.
+export type ForgeTraits = Readonly<{ attack: number; haste: number; critical: number }>;
+export const FORGE_ODDS = Object.freeze([60, 30, 10] as const);
+
+function readTraits(raw: unknown): ForgeTraits | undefined {
+  if (!raw || typeof raw !== 'object') return;
+  const {attack, haste, critical} = raw as ForgeTraits;
+  if (![0,1,2].includes(attack) || ![0,4,8].includes(haste) ||
+      ![0,3,6].includes(critical) || !(attack || haste || critical)) return;
+  return Object.freeze({attack, haste, critical});
+}
+
+// 240 equal buckets. Within each tier, distribute uniformly over 6, 12 or 8 combinations.
+export function forgeTraits(sample: number): ForgeTraits {
+  if (!(sample >= 0 && sample < 1)) throw new RangeError('Invalid forge roll');
+  const bucket = Math.floor(sample * 240);
+  const single = bucket < FORGE_ODDS[0] * 240 / 100;
+  const triple = bucket >= (100 - FORGE_ODDS[2]) * 240 / 100;
+  const mask = triple ? 7 : [1,2,4][bucket % 3]!;
+  const active = single || triple ? mask : 7 ^ mask;
+  let values = triple ? bucket % 8 : Math.floor(bucket / 3);
+  const pick = (bit: number, step: number) => {
+    if (!(active & bit)) return 0;
+    const value = step * (1 + values % 2);
+    values >>= 1;
+    return value;
+  };
+  return Object.freeze({attack:pick(1,1), haste:pick(2,4), critical:pick(4,3)});
+}
+
+export function forgeQuality({attack, haste, critical}: ForgeTraits) {
+  const count = Number(!!attack) + Number(!!haste) + Number(!!critical);
+  return count === 3 ? '史诗' : count === 2 ? '稀有' : '精良';
+}
+
+export type WeaponCopy = Readonly<{ id: CopyId; serial: number; rank: number; traits?: ForgeTraits }>;
 export type WeaponCopies = Readonly<{
-  items: readonly Copy[];
+  items: readonly WeaponCopy[];
   base: Readonly<Record<CopyId, number>>;
   selected?: number;
 }>;
@@ -252,14 +295,15 @@ export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: 
   const {items, base, selected} = raw as Partial<WeaponCopies>;
   if (!Array.isArray(items) || !base) return;
   const rank = (n: number) => Number.isInteger(n) && n >= 0 && n <= MAX_REFINE ? n : 0;
-  const valid: Copy[] = [];
+  const valid: WeaponCopy[] = [];
   for (const entry of items.slice(0, COPY_CAPACITY)) {
     if (!entry) continue;
     const {id, serial} = entry;
     if ((id !== 'iron_sword' && id !== 'gale_dualblade') || !owned.includes(id) ||
         !Number.isInteger(serial) || serial < COPY_START || serial >= COPY_START + COPY_CAPACITY ||
         valid.some(item => item.serial === serial)) continue;
-    valid.push(Object.freeze({id, serial, rank: rank(entry.rank)}));
+    const traits = readTraits(entry.traits);
+    valid.push(Object.freeze({id, serial, rank: rank(entry.rank), ...(traits ? {traits} : {})}));
   }
   if (!valid.length) return;
   return Object.freeze({

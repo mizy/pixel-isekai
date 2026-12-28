@@ -1,7 +1,17 @@
 import { relicLabel } from './summary';
-import { SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
+import { forgeQuality, type ForgeTraits, SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
 import { INV_UI as A, weaponPage, type InventoryView, type GearCard } from '../inventory/view';
+
+function tint(traits: ForgeTraits) {
+  const quality = forgeQuality(traits);
+  return quality === '史诗' ? '#e9aaff' : quality === '稀有' ? '#91caff' : '#90edb1';
+}
+
+function bonuses(t: ForgeTraits) {
+  return [t.attack && '攻击+' + t.attack, t.haste && '攻速+' + t.haste / 100,
+    t.critical && '暴击+' + t.critical + '%'].filter(Boolean).join('  ');
+}
 
 function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   const old = v.current;
@@ -10,13 +20,13 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   p.heading(
     g.icon,
     g.name + (g.serial ? ' #' + g.serial : ''),
-    (g.family === 'spear' ? '长枪' : '近战武器') +
+    (g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
       (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 13, '#ffad99');
-    p.label('武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
+    p.label(g.traits ? forgeQuality(g.traits) + '词条和强化将永久丢失' : '武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
     p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;
@@ -50,6 +60,10 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
       10,
       purchase.error ? '#ffad99' : cyan,
     );
+  else if (g.traits) {
+    p.label(bonuses(g.traits), 263, 181, 10, tint(g.traits));
+    p.label(g.stroke ? g.stroke.name + ' · ' + g.stroke.hint : '重刃 · 第三击强力击退', 263, 196, 10, dim);
+  }
   else if (g.family === 'spear' && g.reach && g.reach > 1)
     p.lines('射程 +' + Math.round((g.reach - 1) * 100) + '% · 屏障前两刺 +18 像素', 182, 2, 10, cyan);
   else if (g.stroke) p.lines('改写屏障 · ' + g.stroke.name + '  ' + g.stroke.hint, 182, 2, 10, cyan);
@@ -95,11 +109,11 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     p.icon(g.icon, x + 10, y + 3, 1.5, g.name);
     if (g.serial) p.label('#' + g.serial, x + 42, y + 4, 9, white, 'right');
     p.label(
-      g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',
+      g.traits ? forgeQuality(g.traits) : g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',
       x + 22,
       y + 32,
       10,
-      g.owned ? cyan : gold,
+      g.traits ? tint(g.traits) : g.owned ? cyan : gold,
       'center',
     );
   });
@@ -146,7 +160,10 @@ export function drawBag(p: Paint, v: InventoryView) {
       p.fill(x + 2, y + 2, 13, 13, '#19505f');
       p.label('✓', x + 8, y + 2, 11, cyan, 'center');
     }
-    if (item.gear?.name.includes('·')) {
+    if (item.gear?.traits) {
+      p.fill(x + 3, y + 30, 38, 12, navy);
+      p.label(forgeQuality(item.gear.traits), x + 22, y + 30, 10, tint(item.gear.traits), 'center');
+    } else if (item.gear?.name.includes('·')) {
       p.fill(x + 3, y + 30, 38, 12, navy);
       p.label(item.gear.name.split('·')[0], x + 22, y + 30, 10, cyan, 'center');
     }
