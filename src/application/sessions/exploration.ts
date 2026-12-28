@@ -1,7 +1,7 @@
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import {
-  COLOR, FOREST_TRAVELER_ID, forestTrailClue, forestTravelerPresentation,
+  COLOR, INTERIORS,isInteriorId, FOREST_TRAVELER_ID, forestTrailClue, forestTravelerPresentation,
   POI_BY_ID,
   POI_TOTAL,
   TILE,
@@ -177,7 +177,7 @@ export function createExploration(
 
   /** 玩家当前所在区域（小地图标题 / 暂停菜单显示） */
   function regionName(): string {
-    if(session.areas.id()==='moon-deer-tavern')return '醉月鹿酒馆';
+    const area=session.areas.id();if(isInteriorId(area))return INTERIORS[area].name;
     return session.areas.id()==='faded-valley' ? '失色河谷' : regionNameAt(session.player.x, session.player.y, session.inDungeon);
   }
 

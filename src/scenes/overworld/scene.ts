@@ -1,4 +1,4 @@
-import { wildKind } from '../../data';
+import { wildKind,isInteriorId } from '../../data';
 import {
   visitSkin,
   sampleActorRig,
@@ -365,7 +365,7 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
     try {
       snapshot = source.sceneSnapshot();
       // The room painter composites the real actors with furniture in foot order.
-      if(snapshot.sceneId==='moon-deer-tavern')return {
+      if(isInteriorId(snapshot.sceneId))return {
         sceneId:worldSceneId(snapshot.sceneId,source.sceneGeneration(),source.run),
         time:snapshot.time,camera:{x:0,y:0,zoom:1},
         viewport:{logicalWidth:snapshot.viewport.width,logicalHeight:snapshot.viewport.height},

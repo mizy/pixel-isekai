@@ -3,7 +3,7 @@ import { warningBounds } from './fieldWarning';
 import { homeWindow } from './pagePainting';
 import { paintValleyStory } from './valleyPainting';
 import { paintInn } from './innPainting';
-import { H, W, WORLD } from '../../data';
+import { H, W, WORLD,isInteriorId } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
 import type { EndingView, PauseView, ShopView } from '../../ui';
@@ -218,10 +218,10 @@ export function createScenePainting(
     }
     const valley=session.areaId==='faded-valley';
     session.worldTransform(session.areaBounds?.width,session.areaBounds?.height);
-    const indoor=session.areaId==='moon-deer-tavern';
+    const indoor=isInteriorId(session.areaId);
     const camX = indoor ? ((session.areaBounds?.width ?? W)-session.viewW)/2 : session.viewX,
       camY = indoor ? ((session.areaBounds?.height ?? H)-session.viewH)/2 : session.viewY;
-    if(indoor)paintInn(ctx,session,camX,camY);
+    if(indoor)paintInn(ctx,session,camX,camY,session.areaId);
     else {
       if (valley && session.valleyExit) {
         const x=session.valleyExit.x-camX,y=session.valleyExit.y-camY;

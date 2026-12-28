@@ -1,4 +1,5 @@
 import type { createImageBatch } from './images';
+import type { InteriorId } from '../../data';
 
 type Picture = Readonly<{
   id:string; file:string; logicalWidth:number; logicalHeight:number;
@@ -25,4 +26,11 @@ export async function loadRoom(images:ReturnType<typeof createImageBatch>,source
     // An unavailable room must not prevent starting the game or loading a town save.
     return;
   }
+}
+
+export type RoomSources=Readonly<Partial<Record<InteriorId,RoomSource>>>;
+export type RoomArtMap=Readonly<Partial<Record<InteriorId,RoomImages>>>;
+export async function loadRooms(images:ReturnType<typeof createImageBatch>,sources?:RoomSources):Promise<RoomArtMap>{
+  const rows=await Promise.all(Object.entries(sources??{}).map(async ([id,source])=>[id,await loadRoom(images,source)] as const));
+  return Object.freeze(Object.fromEntries(rows));
 }

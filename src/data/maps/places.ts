@@ -62,3 +62,16 @@ export function placeBuildingCenter(
 ): { x: number; y: number } {
   return { x: (tx + tw / 2) * 16, y: (tz + th / 2) * 16 };
 }
+
+/** Stable saved region identifiers and existing exterior door bindings. */
+export const INTERIORS = freezeData({
+  'moon-deer-tavern': { door: 'tavern_door', name: '醉月鹿酒馆' },
+  'morningstar-guild': { door: 'guild_door', name: '晨星冒险者公会' },
+} as const);
+export type InteriorId = keyof typeof INTERIORS;
+export function isInteriorId(value: unknown): value is InteriorId {
+  return typeof value === 'string' && Object.hasOwn(INTERIORS,value);
+}
+export function interiorAtDoor(door:string): InteriorId|undefined {
+  return (Object.keys(INTERIORS) as InteriorId[]).find(id=>INTERIORS[id].door===door);
+}

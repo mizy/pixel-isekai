@@ -1,7 +1,7 @@
 import { dungeonSeal } from '../../quests';
 import { sessionPort } from './ports';
 import type { Interactable } from '../../data';
-import { COLOR } from '../../data';
+import { COLOR,interiorAtDoor } from '../../data';
 import { ST } from '../../story';
 import { NEXT_CANVAS_LINE } from '../../data';
 
@@ -20,6 +20,7 @@ export function createLandmarkInteraction(
       session.handlePoi(target.id.slice(4));
       return;
     }
+    const room=interiorAtDoor(target.id);if(room){session.enterInn(room);return;}
     switch (target.id) {
       case 'fountain':
         session.say(
@@ -55,14 +56,6 @@ export function createLandmarkInteraction(
           ]);
         }
         return;
-      case 'guild_door':
-        session.say('冒险者公会', 14, [
-          '木门上挂着蓝金相间的公会徽记，门内传来翻动羊皮纸的声音。',
-          session.quest.stage === ST.WAKE
-            ? '接待员米拉就在门前的石阶旁——过去和她打个招呼吧。'
-            : '米拉在门外忙着登记，她总能一眼看出谁是刚来这个世界的人。',
-        ]);
-        return;
       case 'anvil':
         if (session.equipment.sword) return session.openForge();
         session.say('铁匠铺熔炉', 1, [
@@ -74,9 +67,6 @@ export function createLandmarkInteraction(
             ? '「墨锚加固」在墨锚面板里就能做：20 金币 + 4 墨，稳定度上限 5、夜潮减弱，还带一个补给点。'
             : '铁砧上的火星落在石板上，烫出一个方方正正的小坑。',
         ]);
-        return;
-      case 'tavern_door':
-        session.enterInn();
         return;
       case 'tower_door':
         session.say('星辉魔法塔', 4, [

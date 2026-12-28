@@ -8,6 +8,7 @@ import {
   STRONGHOLDS,
   TILE,
   VALLEY,
+  INTERIORS,isInteriorId,type InteriorId,
   type PoiSave,
   type ValleyChoice,
   type StrongholdId,
@@ -79,7 +80,7 @@ export interface SaveFlags {
   fireLearned: boolean;
 }
 
-export type RegionSave = Readonly<{ id: typeof VALLEY.id | 'moon-deer-tavern'; x: number; y: number }>;
+export type RegionSave = Readonly<{ id: typeof VALLEY.id | InteriorId; x: number; y: number }>;
 
 export interface SaveData {
   version: number;
@@ -274,6 +275,6 @@ export function capturedCount(data: SaveData): number {
 export function summarizeSave(data: SaveData): string {
   const caps = capturedCount(data);
   const stage = STAGE_LABELS[Math.max(0, Math.min(STAGE_LABELS.length - 1, data.quest.stage))] ?? '';
-  const tag = data.region?.id==='moon-deer-tavern' ? '醉月鹿酒馆' : data.quest.valleyChoice ? '二章已落笔' : data.region?.id===VALLEY.id ? '失色河谷' : data.flags.epilogue ? '后日谈' : data.flags.endingSeen ? '已通关' : stage;
+  const tag = data.region&&isInteriorId(data.region.id) ? INTERIORS[data.region.id].name : data.quest.valleyChoice ? '二章已落笔' : data.region?.id===VALLEY.id ? '失色河谷' : data.flags.epilogue ? '后日谈' : data.flags.endingSeen ? '已通关' : stage;
   return `觉醒 Lv.${data.player.level} · 据点 ${caps}/4 · ${tag} · ${formatPlayTime(data.playTime)} · ${formatSavedAt(data.savedAt)}`;
 }
