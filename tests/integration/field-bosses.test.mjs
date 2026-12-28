@@ -23,6 +23,8 @@ function setup(id,distance=24) {
   return {m,player,actions,roster,tick,spec};
 }
 for(const [id,lock,windup,inside,outside] of [
+  ['moon_water_demon',24,54,[-42,-6,6,42],[-42.001,-5.999,0,5.999,42.001]],
+  ['moon_water_demon',8,54,[-26,0,26],[-26.001,26.001]],
   ['slime_king',24,48,[0,36],[36.001]],
   ['stone_guardian',24,60,[18,54],[17.999,54.001]],
   ['stone_guardian',12,60,[0,30],[30.001]],
@@ -73,7 +75,7 @@ test('打断、改写和复活清除攻击，普通精英不会自动变成首�
   assert.throws(()=>spawnMonster(rng,'slime',0,0,'normal',{fieldBoss:'stone_guardian',elite:true}));
   assert.equal(spawnMonster(rng,'slime',0,0,'normal',{elite:true}).fieldBoss,undefined);
 });
-test('两种图集独立选图，未交接时使用原图；Canvas 与 WebGPU 同一帧和脚底',()=>{
+test('野外首领图集独立选图，未交接时使用原图；Canvas 与 WebGPU 同一帧和脚底',()=>{
   for (const [id,spec] of Object.entries(FIELD_BOSSES)) {
     const picture={naturalWidth:1152,naturalHeight:384};
     const m=monster(8,spec.kind,{fieldBoss:id,elite:true,castT:spec.windup-0.01,dir:'right'});
@@ -91,5 +93,19 @@ test('两种图集独立选图，未交接时使用原图；Canvas 与 WebGPU �
       assert.equal(calls[0][1],s.texture.frame.x);
       assert.deepEqual(calls[0].slice(-4),[118,112,24,32]);
     }
+  }
+});
+
+test('月影水妖位于湖西，原池塘往西再向北可达，留足侧闪空间',async()=>{
+  const {createWorldQuery}=await load('world');
+  const world=createWorldQuery();
+  const spawns=world.monsterSpawns.filter(m=>m.fieldBoss==='moon_water_demon');
+  assert.deepEqual(spawns.map(m=>[m.tx,m.tz]),[[170,56]]);
+  const free=(x,y)=>assert.ok(!world.circleBlocked(x,y,6),x+','+y);
+  for(let x=188*16+8;x>=170*16+8;x--) free(x,68*16+8);
+  for(let y=68*16+8;y>=56*16+8;y--) free(170*16+8,y);
+  for(let d=-48;d<=48;d++) {
+    free(170*16+8+d,56*16+8);
+    free(170*16+8,56*16+8+d);
   }
 });

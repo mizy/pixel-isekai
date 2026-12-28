@@ -11,7 +11,7 @@ export { createCatalog, type Definition } from './schemas/catalog';
 export * from './skills/catalog';
 export { itemLimits, type ItemId } from './items/limits';
 export { WILD, wildKind, wildZone, wildContact, type WildKind } from './monsters/wild';
-export { FIELD_BOSSES, fieldStrike, monsterBase, ELITE_STRIKE, WOLF_POUNCE } from './monsters/base';
+export { FIELD_BOSSES, fieldStrike, fieldZones, monsterBase, ELITE_STRIKE, WOLF_POUNCE } from './monsters/base';
 export { recipeDefinitions, SPEAR_SALVAGE, RECIPE_COSTS, FERRY_REWARDS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
 export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';

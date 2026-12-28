@@ -73,3 +73,13 @@ test('Impact boundary, recovery, dead and unrelated actors never draw material',
     }
   }
 });
+
+test('镜潮在相对机位的锁点和倒影各画一次，文字与遮挡范围包含两圈',()=>{
+  const m={x:100,y:200,targetX:130,targetY:160,fieldBoss:'moon_water_demon',castT:.9,attackT:0};
+  const {ctx,calls}=recorder();
+  fieldWarning(ctx,m,10,20);
+  assert.deepEqual(calls.filter(c=>c.op==='fill').map(c=>c.path[0].slice(1,4)),[[120,140,18],[60,220,18]]);
+  assert.equal(calls.filter(c=>c.op==='label').length,1);
+  assert.deepEqual(warningBounds(m),{x:22,y:142,w:156,h:132});
+  assert.equal(warningBounds({...m,castT:0,attackT:.1}),null);
+});

@@ -8,7 +8,15 @@ export function fieldWarningTexture(ctx:CanvasRenderingContext2D,id:FieldBoss,
   ctx.clip('evenodd');
   ctx.globalAlpha *= 0.48 + 0.32 * Math.max(0,Math.min(1,progress));
   ctx.beginPath();
-  if (id === 'slime_king') {
+  if (id === 'moon_water_demon') {
+    ctx.strokeStyle='#93eeff';
+    ctx.lineWidth=1.5;
+    for (const row of [-6,0,6]) {
+      ctx.moveTo(x-9,y+row);
+      for (let i=1;i<=6;i++) ctx.lineTo(x-9+i*3,y+row+Math.sin(i*Math.PI/2)*2);
+    }
+    ctx.stroke();
+  } else if (id === 'slime_king') {
     // Sparse, stepped gel droplets, with no continuous secondary boundary.
     ctx.fillStyle='#ffce8e';
     for (let i=0;i<7;i++) {

@@ -1,4 +1,4 @@
-import { WOLF_POUNCE, FIELD_BOSSES, fieldStrike, type Monster } from '../../data';
+import { WOLF_POUNCE, FIELD_BOSSES, fieldZones, type Monster } from '../../data';
 import { drawText, textWidth } from '../../ui';
 import { fieldWarningTexture } from './fieldWarningTexture';
 
@@ -10,29 +10,36 @@ export function fieldWarning(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,ca
       drawText(ctx,'反击',x+28,y-9,10,'#90ffcb','center',800);
     return;
   }
-  const {inner,outer,label} = fieldStrike(m.fieldBoss, Math.hypot(m.targetX-m.x,m.targetY-m.y));
+  const zones = fieldZones(m.fieldBoss,m);
   const windup = FIELD_BOSSES[m.fieldBoss].windup;
   const left = m.castT > 0 ? m.castT + 0.3 : m.attackT - 0.1;
   const progress = 1 - left / (windup+0.3);
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x,y,outer,0,2*Math.PI);
-  if (inner) {
-    ctx.moveTo(x+inner,y);
-    ctx.arc(x,y,inner,0,2*Math.PI);
+  for (const zone of zones) {
+    const {inner,outer} = zone;
+    const x=zone.x-camX,y=zone.y-camY;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x,y,outer,0,2*Math.PI);
+    if (inner) {
+      ctx.moveTo(x+inner,y);
+      ctx.arc(x,y,inner,0,2*Math.PI);
+    }
+    ctx.fillStyle='rgba(230,54,39,.29)';
+    ctx.fill('evenodd');
+    ctx.lineWidth=1;
+    ctx.strokeStyle='#ffdb93';
+    ctx.stroke();
+    fieldWarningTexture(ctx,m.fieldBoss,x,y,inner,outer,progress);
+    ctx.beginPath();
+    ctx.arc(x,y,outer-2,-Math.PI/2,Math.PI*(2*progress-0.5));
+    ctx.strokeStyle='#ff6136';
+    ctx.lineWidth=3;
+    ctx.stroke();
+    ctx.restore();
   }
-  ctx.fillStyle='rgba(230,54,39,.29)';
-  ctx.fill('evenodd');
-  ctx.lineWidth=1;
-  ctx.strokeStyle='#ffdb93';
-  ctx.stroke();
-  fieldWarningTexture(ctx,m.fieldBoss,x,y,inner,outer,progress);
-  ctx.beginPath();
-  ctx.arc(x,y,outer-2,-Math.PI/2,Math.PI*(2*progress-0.5));
-  ctx.strokeStyle='#ff6136';
-  ctx.lineWidth=3;
-  ctx.stroke();
-  drawText(ctx,label,x,y+outer+2,10,'#fff1c0','center',800);
+  ctx.save();
+  const primary=zones[0]!;
+  drawText(ctx,primary.label,primary.x-camX,Math.max(...zones.map(z=>z.y+z.outer))-camY+2,10,'#fff1c0','center',800);
   ctx.restore();
 }
 
@@ -40,9 +47,10 @@ export function fieldWarning(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,ca
 export function warningBounds(m:Readonly<Monster>) {
   if (m.dead || (!m.castT && m.attackT <= 0.1)) return null;
   if (m.fieldBoss) {
-    const {outer} = fieldStrike(m.fieldBoss,Math.hypot(m.targetX-m.x,m.targetY-m.y));
-    const r = Math.max(outer,48);
-    return {x:m.x-r,y:m.y-outer,w:r*2,h:outer*2+16};
+    const zones=fieldZones(m.fieldBoss,m);
+    const r=Math.max(zones[0]!.outer,48);
+    const x=Math.min(...zones.map(z=>z.x))-r, y=Math.min(...zones.map(z=>z.y-z.outer));
+    return {x,y,w:Math.max(...zones.map(z=>z.x))+r-x,h:Math.max(...zones.map(z=>z.y+z.outer))+16-y};
   }
   if (m.kind !== 'forest_wolf') return null;
   const r = WOLF_POUNCE.radius;

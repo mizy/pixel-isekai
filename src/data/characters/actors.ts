@@ -76,7 +76,7 @@ export type MonsterKind = WildKind | 'forest_wolf' | 'slime' | 'goblin' | 'erase
 export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
 export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 
-export type FieldBoss = 'slime_king' | 'stone_guardian';
+export type FieldBoss = 'slime_king' | 'stone_guardian' | 'moon_water_demon';
 
 export interface MonsterSpawn {
   kind: MonsterKind;

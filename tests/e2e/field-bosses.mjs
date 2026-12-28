@@ -19,7 +19,7 @@ try {
     await page.goto(server.resolvedUrls.local[0]);
     await page.waitForSelector('body[data-ready="1"]');
     const wait=fn=>page.waitForFunction(fn,null,{timeout:4500});
-    for(const [id,dmg,life] of [['slime_king',11,84],['stone_guardian',15,148]]) {
+    for(const [id,dmg,life] of [['slime_king',11,84],['stone_guardian',15,148],['moon_water_demon',13,124]]) {
       for (const avoid of [false,true]) {
         const start=await page.evaluate(id=>{
           const g=window.__pixelIsekai.game;
@@ -43,7 +43,7 @@ try {
         await wait(()=>window.field.castT>0);
         if (!avoid) await page.screenshot({path:dir+'/'+width+'-'+id+'.png'});
         else {
-          const sign=start.direction*(id==='slime_king'?1:-1);
+          const sign=start.direction*(id==='stone_guardian'?-1:1);
           const cdp=touch?await page.context().newCDPSession(page):null;
           const vertical=id==='stone_guardian';
           const key=vertical?(sign===1?'s':'w'):(sign===1?'d':'a');
@@ -56,7 +56,7 @@ try {
           await wait(()=>{
             const p=window.__pixelIsekai.game.player,m=window.field;
             const d=Math.hypot(p.x-m.x,p.y-m.y);
-            return m.fieldBoss==='slime_king'?d>39:d<13;
+            return m.fieldBoss==='stone_guardian'?d<13:d>45;
           });
           if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
           else await page.keyboard.up(key);
@@ -84,6 +84,11 @@ try {
             g.damageMonster(m,99,'sword');
             return {counter,dead:m.dead,respawn:m.respawnT,first,repeat:g.equipment.finds?.rolls?.length};
           });
+          if (id==='moon_water_demon') {
+            const bag=await page.evaluate(()=>window.__pixelIsekai.game.buildInventory().kit.bag);
+            assert.deepEqual(bag.items.map(item=>item.style),['银鬃戒']);
+            assert.equal(bag.marks,1);
+          }
           console.log('counter / finish probe',loot);
           assert.deepEqual(loot,{counter:7,dead:true,respawn:17,first:1,repeat:1});
         }

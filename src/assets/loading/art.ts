@@ -139,7 +139,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
+  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian' | 'moon_water_demon', HTMLImageElement>>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -302,6 +302,7 @@ async function loadBundle(
     forest_wolf,
     wolf_king,
     slime_king,
+    moon_water_demon,
     stone_guardian,
     people,
     hero,
@@ -350,6 +351,7 @@ async function loadBundle(
     loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'monsters/wolf_king.png'),
     fieldSheet('slime_king'),
+    fieldSheet('moon_water_demon'),
     fieldSheet('stone_guardian'),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
@@ -373,6 +375,7 @@ async function loadBundle(
     ruin_acolyte, cave_scorpion, paper_crane, joint_puppet,
     thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     cave_bat, bristle_boar, spore_mushroom, marsh_crab, slime, goblin, forest_wolf,
+    ...(moon_water_demon && { moon_water_demon }),
     ...(slime_king && { slime_king }), ...(stone_guardian && { stone_guardian }),
     wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;

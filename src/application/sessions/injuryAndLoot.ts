@@ -214,7 +214,7 @@ export function createInjuryAndLoot(
         defer(() => session.addToast(`清剿魔物 ${clear.kills}/3`, COLOR.text));
       }
     }
-    const pool = m.fieldBoss === 'slime_king' ? 'wind'
+    const pool = m.fieldBoss === 'slime_king' || m.fieldBoss === 'moon_water_demon' ? 'wind'
       : m.fieldBoss === 'stone_guardian' ? 'edge'
       : m.wolfKing ? 'wolfKing' : 'elite';
     const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot, pool) : undefined;
@@ -231,7 +231,7 @@ export function createInjuryAndLoot(
       defer(() => session.addToast('北偏东有银鬃狼王 · 连闪两次', COLOR.cyan));
     const bossKit = m.elite && !inDungeon && pool !== 'elite' && session.gear.read().ownedWeapons.includes('apprentice_sword');
     if (bossKit) {
-      const style = pool === 'wind' ? '星火戒' : pool === 'edge' ? '星火甲' : '银鬃甲';
+      const style = m.fieldBoss === 'moon_water_demon' ? '银鬃戒' : pool === 'wind' ? '星火戒' : pool === 'edge' ? '星火甲' : '银鬃甲';
       const reward = session.gear.collectKit(style,session.rng.forge);
       defer(()=>session.addToast(reward+' · 装备→战装',COLOR.gold));
     }

@@ -51,12 +51,26 @@ export const ELITE_STRIKE = Object.freeze({ windup: 0.9, radius: 26, cooldown: 1
 // Durations are simulation seconds. Impact starts with column 9 of 6–9.
 export const FIELD_BOSSES = Object.freeze({
   slime_king: Object.freeze({ kind:'slime', hp:84, damage:11, reach:30, windup:0.8, recovery:1.2 }),
+  moon_water_demon: Object.freeze({ kind:'slime', hp:124, damage:13, reach:64, windup:0.9, recovery:1.5 }),
   stone_guardian: Object.freeze({ kind:'goblin', hp:148, damage:15, reach:48, windup:1, recovery:1.4 }),
 });
+const tide = Object.freeze({ inner:0, outer:18, label:'镜潮 · 侧闪' });
 const crush = Object.freeze({ inner:0, outer:36, label:'震地 · 出圈' });
 const ring = Object.freeze({ inner:18, outer:54, label:'震环 · 入心或远离' });
 const core = Object.freeze({ inner:0, outer:30, label:'重砸 · 后撤' });
 export function fieldStrike(id: keyof typeof FIELD_BOSSES, lockDistance: number) {
+  if (id === 'moon_water_demon') return tide;
   if (id === 'slime_king') return crush;
   return lockDistance < ring.inner ? core : ring;
+}
+
+type Lock = Readonly<{ x:number; y:number; targetX:number; targetY:number }>;
+
+// Both warning and impact use the original lock. Overlapping reflections hit only once.
+export function fieldZones(id:keyof typeof FIELD_BOSSES, m:Lock) {
+  const dx=m.targetX-m.x, dy=m.targetY-m.y;
+  const zone=fieldStrike(id,Math.hypot(dx,dy));
+  if (id !== 'moon_water_demon') return [{...zone,x:m.x,y:m.y}];
+  const first={...zone,x:m.targetX,y:m.targetY};
+  return dx || dy ? [first,{...zone,x:m.x-dx,y:m.y-dy}] : [first];
 }

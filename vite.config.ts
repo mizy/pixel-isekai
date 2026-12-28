@@ -7,7 +7,7 @@ import { serviceWorkerPlugin } from "./scripts/build/offline";
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
   define: {
-    __FIELD_BOSS_SHEETS__: JSON.stringify(["slime_king", "stone_guardian"].filter(id =>
+    __FIELD_BOSS_SHEETS__: JSON.stringify(["slime_king", "stone_guardian", "moon_water_demon"].filter(id =>
       existsSync(new URL(`./public/assets/monsters/${id}.png`, import.meta.url)))),
   },
   build: {
