@@ -1,0 +1,117 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_pale_wood",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    128,
+    198
+  ],
+  "deskView": [
+    66,
+    168
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ],
+  "wallHangs": [
+    {
+      "id": "wall_lantern",
+      "at": [
+        103,
+        70
+      ],
+      "scale": 0.82
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        47,
+        111
+      ],
+      "radius": 48,
+      "color": "rgba(119,181,205,.17)"
+    },
+    {
+      "at": [
+        97,
+        116
+      ],
+      "radius": 37,
+      "color": "rgba(227,175,106,.11)"
+    }
+  ],
+  "props": [
+    {
+      "id": "writing_desk",
+      "x": 64,
+      "y": 133,
+      "layer": "furniture"
+    },
+    {
+      "id": "chair_front",
+      "x": 97,
+      "y": 159,
+      "layer": "furniture"
+    },
+    {
+      "id": "tower_quill_scroll",
+      "x": 83,
+      "y": 110,
+      "layer": "top"
+    },
+    {
+      "id": "bookcase",
+      "x": 246,
+      "y": 139,
+      "layer": "furniture"
+    },
+    {
+      "id": "chest_drawer",
+      "x": 198,
+      "y": 125,
+      "layer": "furniture"
+    },
+    {
+      "id": "tower_scroll_crate",
+      "x": 198,
+      "y": 170,
+      "layer": "furniture"
+    }
+  ]
+}
