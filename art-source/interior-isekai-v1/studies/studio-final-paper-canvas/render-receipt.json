@@ -1,0 +1,333 @@
+{
+  "scope": "offline-art-study-only",
+  "originalKit": 19,
+  "extraArt": 6,
+  "visualClearRect": [
+    160,
+    104,
+    160,
+    120
+  ],
+  "tallArtRects": [
+    {
+      "id": "large_canvas",
+      "x": 207,
+      "y": 38,
+      "w": 66,
+      "h": 58
+    },
+    {
+      "id": "paper_cabinet",
+      "x": 73,
+      "y": 66,
+      "w": 42,
+      "h": 48
+    },
+    {
+      "id": "drawing_table",
+      "x": 83,
+      "y": 131,
+      "w": 54,
+      "h": 34
+    },
+    {
+      "id": "stool",
+      "x": 99,
+      "y": 164,
+      "w": 24,
+      "h": 24
+    },
+    {
+      "id": "canvases",
+      "x": 75,
+      "y": 186,
+      "w": 40,
+      "h": 40
+    },
+    {
+      "id": "atelier_easel_blank",
+      "x": 342,
+      "y": 69,
+      "w": 48,
+      "h": 68
+    },
+    {
+      "id": "atelier_supply_chest",
+      "x": 357,
+      "y": 165,
+      "w": 56,
+      "h": 50
+    },
+    {
+      "id": "canvases",
+      "x": 324,
+      "y": 185,
+      "w": 40,
+      "h": 40
+    }
+  ],
+  "assertion": "No art bounding rectangle intersects reserved center; this is a visual check, not runtime collision.",
+  "shots": [
+    {
+      "name": "cold-day-entry-844x390.png",
+      "state": "cold",
+      "time": "day",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.11918265337571075,
+        "meanValue": 0.49708607933872523,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.12649955625468587,
+        "meanValue": 0.41659136297615246,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.11880262959197155,
+        "meanValue": 0.4337631833036679,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.07521446701297627,
+        "meanValue": 0.4490961809560595,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "cold-night-entry-844x390.png",
+      "state": "cold",
+      "time": "night",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.17238228091065846,
+        "meanValue": 0.43081250000030996,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.18346464944819393,
+        "meanValue": 0.36317324593995665,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.16773801119326917,
+        "meanValue": 0.374974881577408,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.12498353911167041,
+        "meanValue": 0.3854448075527345,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "restored-day-entry-844x390.png",
+      "state": "restored",
+      "time": "day",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.12088855636544593,
+        "meanValue": 0.49762937999230494,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.13857518979302857,
+        "meanValue": 0.42265493476428423,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.19047618474868278,
+        "meanValue": 0.4624980142519104,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.17214474508224623,
+        "meanValue": 0.5827689136655761,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "restored-night-entry-844x390.png",
+      "state": "restored",
+      "time": "night",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.17323609681993565,
+        "meanValue": 0.4311589052290989,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.18304498762375454,
+        "meanValue": 0.3656561530337761,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.21266138587555417,
+        "meanValue": 0.3942252127072534,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.18219888466329573,
+        "meanValue": 0.4891505403905356,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "restored-day-west-844x390.png",
+      "state": "restored",
+      "time": "day",
+      "view": "west",
+      "center": {
+        "meanSaturation": 0.1209117602343696,
+        "meanValue": 0.49760502904822185,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.13857488489955372,
+        "meanValue": 0.4226541610962312,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.19047618474868278,
+        "meanValue": 0.4624980142519104,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.17214474508224623,
+        "meanValue": 0.5827689136655761,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "restored-day-east-844x390.png",
+      "state": "restored",
+      "time": "day",
+      "view": "east",
+      "center": {
+        "meanSaturation": 0.12091499586042587,
+        "meanValue": 0.49762888071851885,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.13857518979302857,
+        "meanValue": 0.42265493476428423,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.19047412423851154,
+        "meanValue": 0.462496827960896,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.17214474508224623,
+        "meanValue": 0.5827689136655761,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "cold-day-entry-568x320.png",
+      "state": "cold",
+      "time": "day",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.11918265337571075,
+        "meanValue": 0.49708607933872523,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.12649955625468587,
+        "meanValue": 0.41659136297615246,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.11880262959197155,
+        "meanValue": 0.4337631833036679,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.07521446701297627,
+        "meanValue": 0.4490961809560595,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "cold-night-entry-568x320.png",
+      "state": "cold",
+      "time": "night",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.17238228091065846,
+        "meanValue": 0.43081250000030996,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.18346464944819393,
+        "meanValue": 0.36317324593995665,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.16773801119326917,
+        "meanValue": 0.374974881577408,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.12498353911167041,
+        "meanValue": 0.3854448075527345,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "restored-day-entry-568x320.png",
+      "state": "restored",
+      "time": "day",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.12088855636544593,
+        "meanValue": 0.49762937999230494,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.13857518979302857,
+        "meanValue": 0.42265493476428423,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.19047618474868278,
+        "meanValue": 0.4624980142519104,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.17214474508224623,
+        "meanValue": 0.5827689136655761,
+        "pixels": 36720
+      }
+    },
+    {
+      "name": "restored-night-entry-568x320.png",
+      "state": "restored",
+      "time": "night",
+      "view": "entry",
+      "center": {
+        "meanSaturation": 0.17323609681993565,
+        "meanValue": 0.4311589052290989,
+        "pixels": 172800
+      },
+      "left": {
+        "meanSaturation": 0.18304498762375454,
+        "meanValue": 0.3656561530337761,
+        "pixels": 152064
+      },
+      "right": {
+        "meanSaturation": 0.21266138587555417,
+        "meanValue": 0.3942252127072534,
+        "pixels": 152064
+      },
+      "canvasFocus": {
+        "meanSaturation": 0.18219888466329573,
+        "meanValue": 0.4891505403905356,
+        "pixels": 36720
+      }
+    }
+  ],
+  "errors": []
+}
