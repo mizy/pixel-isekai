@@ -3,14 +3,14 @@ import { forgeQuality, type ForgeTraits, SPEAR_CAPACITY, SPEAR_SALVAGE } from '.
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
 import { INV_UI as A, weaponPage, type InventoryView, type GearCard } from '../inventory/view';
 
+const qualityColors = Object.freeze({普通: white, 精良: '#90edb1', 稀有: '#91caff', 史诗: '#e9aaff', 传奇: '#ffb44d'});
 function tint(traits: ForgeTraits) {
-  const quality = forgeQuality(traits);
-  return quality === '史诗' ? '#e9aaff' : quality === '稀有' ? '#91caff' : '#90edb1';
+  return qualityColors[forgeQuality(traits)];
 }
 
 function bonuses(t: ForgeTraits) {
-  return [t.attack && '攻击+' + t.attack, t.haste && '攻速+' + t.haste / 100,
-    t.critical && '暴击+' + t.critical + '%'].filter(Boolean).join('  ');
+  return [t.attack && '攻击+' + t.attack, t.haste && '攻速+' + (t.haste / 100).toFixed(2),
+    t.critical && '暴击+' + t.critical + '%'].filter(Boolean).join('  ') || '普通 · 无额外词条';
 }
 
 function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
@@ -26,7 +26,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 13, '#ffad99');
-    p.label(g.traits ? forgeQuality(g.traits) + '词条和强化将永久丢失' : '武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
+    p.label(g.traits ? forgeQuality(g.traits) + '武器与强化将永久丢失' : '武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
     p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;

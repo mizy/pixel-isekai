@@ -250,22 +250,27 @@ export const COPY_START = SPEAR_CAPACITY + 2;
 export type CopyId = Exclude<ForgeWeapon, 'traveler_spear'>;
 // Save concrete bonuses, never a roll index: changing future odds cannot reroll an old weapon.
 export type ForgeTraits = Readonly<{ attack: number; haste: number; critical: number }>;
-export const FORGE_ODDS = Object.freeze([60, 30, 10] as const);
+export const FORGE_ODDS = Object.freeze({普通:10, 精良:50, 稀有:30, 史诗:9, 传奇:1});
+const ordinary = Object.freeze({attack:0, haste:0, critical:0});
+const legendary = Object.freeze({attack:2, haste:10, critical:6});
 
 function readTraits(raw: unknown): ForgeTraits | undefined {
   if (!raw || typeof raw !== 'object') return;
   const {attack, haste, critical} = raw as ForgeTraits;
+  if (attack === legendary.attack && haste === legendary.haste && critical === legendary.critical) return legendary;
   if (![0,1,2].includes(attack) || ![0,4,8].includes(haste) ||
-      ![0,3,6].includes(critical) || !(attack || haste || critical)) return;
+      ![0,3,6].includes(critical)) return;
   return Object.freeze({attack, haste, critical});
 }
 
-// 240 equal buckets. Within each tier, distribute uniformly over 6, 12 or 8 combinations.
+// 24 buckets per percentage point keeps all 6, 12 and 8 combinations equiprobable within a tier.
 export function forgeTraits(sample: number): ForgeTraits {
   if (!(sample >= 0 && sample < 1)) throw new RangeError('Invalid forge roll');
-  const bucket = Math.floor(sample * 240);
-  const single = bucket < FORGE_ODDS[0] * 240 / 100;
-  const triple = bucket >= (100 - FORGE_ODDS[2]) * 240 / 100;
+  const bucket = Math.floor(sample * 2400);
+  if (bucket < FORGE_ODDS.普通 * 24) return ordinary;
+  if (bucket >= (100 - FORGE_ODDS.传奇) * 24) return legendary;
+  const single = bucket < (FORGE_ODDS.普通 + FORGE_ODDS.精良) * 24;
+  const triple = bucket >= (100 - FORGE_ODDS.传奇 - FORGE_ODDS.史诗) * 24;
   const mask = triple ? 7 : [1,2,4][bucket % 3]!;
   const active = single || triple ? mask : 7 ^ mask;
   let values = triple ? bucket % 8 : Math.floor(bucket / 3);
@@ -280,7 +285,8 @@ export function forgeTraits(sample: number): ForgeTraits {
 
 export function forgeQuality({attack, haste, critical}: ForgeTraits) {
   const count = Number(!!attack) + Number(!!haste) + Number(!!critical);
-  return count === 3 ? '史诗' : count === 2 ? '稀有' : '精良';
+  if (haste === legendary.haste && attack === legendary.attack && critical === legendary.critical) return '传奇';
+  return count === 3 ? '史诗' : count === 2 ? '稀有' : count === 1 ? '精良' : '普通';
 }
 
 export type WeaponCopy = Readonly<{ id: CopyId; serial: number; rank: number; traits?: ForgeTraits }>;

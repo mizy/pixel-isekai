@@ -83,22 +83,22 @@ try {
     assert.deepEqual((await state()).traits,rolled[8]);
     // Isolate the first hit of each weapon using the actual auto-save, not injected damage.
     // Also verify a synthetic maximum roll in isolation, regardless of this run's random affixes.
-    for(const [serial,maximum] of [[8,false],[9,false],[8,true],[9,true]]){
+    for(const [serial,maximum] of [[8,0],[9,0],[8,8],[9,8],[8,10],[9,10]]){
       if(maximum){
-        await page.evaluate(serial=>{
+        await page.evaluate(({serial,maximum})=>{
           const g=window.__pixelIsekai.game;
           if(!g.debugLoadSlot(2))throw Error('load failed');
           const fixture=JSON.parse(JSON.stringify(g.collectSave(2)));
           const copies=fixture.equipment.copies;
           const item=copies.items.find(i=>i.serial===serial);
-          item.traits={attack:2,haste:8,critical:6};
+          item.traits={attack:2,haste:maximum,critical:6};
           copies.selected=serial;
           fixture.equipment.weapon=item.id;
           g.applySave(fixture);
           g.debugPanel(2);g.skillSel=5;g.fadeIn=0;
-        },serial);
+        },{serial,maximum});
         await page.waitForTimeout(220);
-        await page.screenshot({path:out+'/'+width+'-maximum-'+serial+'.png'});
+        await page.screenshot({path:out+'/'+width+'-maximum-'+maximum+'-'+serial+'.png'});
       }
       const card=await page.evaluate(({serial,maximum})=>{
         const g=window.__pixelIsekai.game;
@@ -119,7 +119,7 @@ try {
         window.target=g.debugSpawnMonster('goblin',22,-2,100);
         return current;
       },{serial,maximum});
-      assert.deepEqual(card.traits,maximum?{attack:2,haste:8,critical:6}:rolled[serial]);
+      assert.deepEqual(card.traits,maximum?{attack:2,haste:maximum,critical:6}:rolled[serial]);
       assert.equal(card.speed,((serial===8?86:128)+card.traits.haste)/100);
       assert.equal(card.crit,((serial===8?12:30)+card.traits.critical)/100);
       assert.equal(card.serial,serial);
@@ -133,6 +133,27 @@ try {
       assert.ok(Math.abs(hit.duration-.34/card.speed)<1e-6);
       console.log({width,serial,maximum,power:card.damage,normal,...hit});
     }
+    // Compare all tiers in a synthetic five-copy inventory without changing the auto-save.
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      const row=JSON.parse(JSON.stringify(g.collectSave(2)));
+      row.equipment.weapon='iron_sword';
+      const copies=row.equipment.copies;
+      delete copies.selected;
+      delete row.equipment.finds;
+      copies.items=[[0,0,0],[1,0,0],[2,4,0],[2,8,6],[2,10,6]].map(([attack,haste,critical],i)=>({
+        serial:i+8,id:'iron_sword',rank:0,traits:{attack,haste,critical}
+      }));
+      g.applySave(row);
+      g.fadeIn=0;
+      g.debugPanel(2);
+      g.skillSel=0;
+    });
+    await tap(216,160);
+    await page.screenshot({path:out+'/'+width+'-five.png'});
+    assert.equal((await state()).choice,4);
+    await tap(38,26);
+    await page.screenshot({path:out+'/'+width+'-bag.png'});
     await page.context().close();
   }
   assert.deepEqual(errors,[]);

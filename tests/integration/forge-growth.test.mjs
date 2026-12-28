@@ -241,7 +241,7 @@ test('实例档不信任伪造的投影等级和越界强化',t=>{
 
 for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两把新铸实例分别强化、换装、恢复',async t=>{
   // Identical affixes still need independent identities and ranks.
-  const g=setup(t,true,{},()=>0);
+  const g=setup(t,true,{},()=>.2);
   const {normalizeSave}=await load('saves');
   const old=g.collectSave(0);
   old.levels[id]=2;
@@ -346,18 +346,19 @@ test('分解备用铁剑只返一份凝胶，原铁剑、狼牙和当前武器�
   assert.ok(g.ownedWeapons.includes('iron_sword'));
 });
 
-test('精良、稀有和史诗的全部区间、组合分布、极值及实战暴击阈值',async()=>{
+test('五级品质的全部区间、组合分布、极值及实战暴击阈值',async()=>{
   const {forgeTraits,forgeQuality,weaponStage,resolveWeaponStats}=await load('data');
   const {swingImpact}=await load('combat');
-  const counts={精良:0,稀有:0,史诗:0}, combinations=new Map();
-  for(let i=0;i<240;i++){
-    const traits=forgeTraits((i+.5)/240);
+  const counts={普通:0,精良:0,稀有:0,史诗:0,传奇:0}, combinations=new Map();
+  for(let i=0;i<2400;i++){
+    const traits=forgeTraits((i+.5)/2400);
     assert.ok(Object.isFrozen(traits));
     const {attack,haste,critical}=traits;
-    assert.ok([0,1,2].includes(attack)&&[0,4,8].includes(haste)&&[0,3,6].includes(critical));
+    assert.ok([0,1,2].includes(attack)&&[0,4,8,10].includes(haste)&&[0,3,6].includes(critical));
     const count=Object.values(traits).filter(Boolean).length;
     const quality=forgeQuality(traits);
-    assert.equal(quality,['精良','稀有','史诗'][count-1]);
+    assert.equal(quality,haste===10?'传奇':['普通','精良','稀有','史诗'][count]);
+    if(quality==='传奇')assert.deepEqual(traits,{attack:2,haste:10,critical:6});
     counts[quality]++;
     const key=JSON.stringify(traits);
     combinations.set(key,(combinations.get(key)??0)+1);
@@ -368,15 +369,22 @@ test('精良、稀有和史诗的全部区间、组合分布、极值及实战�
       assert.equal(w.atkBonus,plain.atkBonus+attack);
       assert.ok(Math.abs(w.speed-plain.speed-haste/100)<1e-9);
       assert.ok(Math.abs(w.crit-plain.crit-critical/100)<1e-9);
-      assert.ok(w.atkBonus<=11&&w.crit<=.44&&w.speed<=1.36);
+      assert.ok(w.atkBonus<=11&&w.crit<=.44&&w.speed<=(quality==='传奇'?1.38:1.36));
       const stage=weaponStage(w,0);
       assert.equal(swingImpact(0,stage,w,10,w.crit).options.crit,false);
       assert.equal(swingImpact(0,stage,w,10,w.crit-1e-6).options.crit,true);
     }
   }
-  assert.deepEqual(counts,{精良:144,稀有:72,史诗:24});
-  assert.equal(combinations.size,26);
-  for(const [key,n] of combinations)assert.equal(n,[0,24,6,3][Object.values(JSON.parse(key)).filter(Boolean).length]);
+  assert.deepEqual(counts,{普通:240,精良:1200,稀有:720,史诗:216,传奇:24});
+  assert.equal(combinations.size,28);
+  for(const [key,n] of combinations){
+    const item=JSON.parse(key);
+    assert.equal(n,item.haste===10?24:[240,200,60,27][Object.values(item).filter(Boolean).length]);
+  }
+  for(const [start,name] of [[0,'普通'],[.1,'精良'],[.6,'稀有'],[.9,'史诗'],[.99,'传奇']]){
+    assert.equal(forgeQuality(forgeTraits(start)),name);
+    if(start)assert.notEqual(forgeQuality(forgeTraits(start-1e-8)),name);
+  }
   for(const n of [-1,1,NaN])assert.throws(()=>forgeTraits(n),RangeError);
 });
 
@@ -387,15 +395,15 @@ test('再铸单次抽取，预览与过期订单不抽，强化预览与读档�
   const {normalizeSave}=await load('saves');
   const order={kind:'forge',id:'iron_sword',copySlot:8};
   g.focus.select('forge',1);
-  assert.match(g.forgeView().details[0],/精良 60% · 稀有 30% · 史诗 10%/);
+  assert.match(g.forgeView().details[0],/普通10% +精良50% +稀有30% +史诗9% +传奇1%/);
   assert.equal(draws,0);
-  assert.match(g.transact(order),/史诗/);
+  assert.match(g.transact(order),/传奇/);
   g.transact(order);
   g.focus.select('forge',3);
-  assert.match(g.forgeView().details[1],/攻\+9.*0\.94.*18%/);
+  assert.match(g.forgeView().details[1],/攻\+9.*0\.96.*18%/);
   g.transact({kind:'upgrade',id:'iron_sword'});
   const w=g.weaponDef();
-  assert.deepEqual(w.traits,{attack:2,haste:8,critical:6});
+  assert.deepEqual(w.traits,{attack:2,haste:10,critical:6});
   assert.equal(w.atkBonus,9);
   assert.equal(draws,1);
   assert.equal(g.rng.combat(),control.rng.combat());
@@ -406,12 +414,31 @@ test('再铸单次抽取，预览与过期订单不抽，强化预览与读档�
   g.gear.cycleWeapon(0);
   assert.equal(g.weaponDef().traits,undefined);
   assert.deepEqual(g.gear.preview(0),w);
-  for(const traits of [undefined,{attack:3,haste:8,critical:6},{attack:1,haste:-1,critical:0},null]){
+  for(const traits of [undefined,{attack:1,haste:10,critical:6},{attack:3,haste:8,critical:6},{attack:1,haste:-1,critical:0},null]){
     const legacy=JSON.parse(JSON.stringify(save));
     legacy.equipment.copies.items[0].traits=traits;
     g.applySave(normalizeSave(legacy));
     assert.equal(g.weaponDef().traits,undefined);
     assert.equal(g.weaponDef().atkBonus,7);
     assert.equal(g.equipment.copies.selected,8);
+  }
+});
+
+test('五级再铸保存后保持属性，旧满值史诗不重掷或升级',async t=>{
+  const g=setup(t);
+  const {normalizeSave}=await load('saves');
+  const {forgeQuality}=await load('data');
+  g.transact({kind:'forge',id:'iron_sword',copySlot:8});
+  const fixture=JSON.stringify(g.collectSave(0));
+  for(const [quality,attack,haste,critical] of [
+    ['普通',0,0,0],['精良',0,4,0],['稀有',2,0,6],['史诗',2,8,6],['传奇',2,10,6],
+  ]){
+    const old=JSON.parse(fixture);
+    old.equipment.copies.items[0].traits={attack,haste,critical,quality:'传奇'};
+    g.applySave(normalizeSave(old));
+    g.applySave(normalizeSave(g.collectSave(0)));
+    const traits=g.weaponDef().traits;
+    assert.equal(forgeQuality(traits),quality);
+    assert.deepEqual(traits,{attack,haste,critical});
   }
 });

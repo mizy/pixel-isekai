@@ -1,7 +1,7 @@
 import type { PanelInput } from '../components/input';
 import { RESOURCE, SOURCE, type Cost } from '../../economy';
 import type { Assets } from '../../assets';
-import { COLOR, H, W, MAX_REFINE } from '../../data';
+import { COLOR, H, W, MAX_REFINE, type FORGE_ODDS } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
 export const FORGE_UI = Object.freeze({ x: 34, y: 44, step: 28, w: 146, okX: 202, okY: 210, okW: 236, closeX: 382 } as const);
@@ -29,7 +29,7 @@ export type ForgeFacts = Readonly<Omit<ForgeView, 'rows' | 'details' | 'footer'>
   cost: Readonly<Partial<Record<Material, number>>>;
   items: Readonly<Record<Material, number>>;
   weapon: WeaponStats | null;
-  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: readonly number[] } | { temper: true } | { potions: number }>;
+  preview: Readonly<{ next: WeaponStats; upgrade?: Readonly<{ before: WeaponStats | null; capped: boolean; equipped: boolean }> } | { goal: string; reward: string } | { odds: typeof FORGE_ODDS } | { temper: true } | { potions: number }>;
 }>;
 
 function compare(w: WeaponStats | null): string {
@@ -51,8 +51,8 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
     name: RESOURCE[key], need: cost[key]!, have: items[key], source: SOURCE[key],
   }));
   const details = 'odds' in preview
-    ? [`精良 ${preview.odds[0]}% · 稀有 ${preview.odds[1]}% · 史诗 ${preview.odds[2]}%`,
-      '分别随机 1 / 2 / 3 条 · 同属性不重复']
+    ? [Object.entries(preview.odds).map(([quality, chance]) => quality + chance + '%').join('  '),
+      '依次 0 / 1 / 2 / 3 / 3 条 · 传奇固定满值']
     : 'temper' in preview
     ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '新枪 +0 放入行囊 · 保留当前装备']
     : 'goal' in preview
@@ -62,7 +62,7 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
         !upgrade.before ? '先取得该武器' : upgrade.capped ? '已满级 · 无下一等级' : '强化后：' + compare(preview.next)]
       : [compare(weapon), 'next' in preview ? '→ ' + compare(preview.next) : `药水库存 ${preview.potions} → ${preview.potions + 1}`];
   const footer = 'odds' in preview
-    ? '攻击 +1/2 · 攻速 +0.04/0.08 · 暴击 +3%/6% · 强化保留词条'
+    ? '攻击 +1/2 · 攻速 +0.04/0.08（传奇 +0.10）· 暴击 +3%/6% · 强化保留词条'
     : budget && ('temper' in preview || upgrade?.equipped)
     ? budgetLine(budget, 'temper' in preview)
     : 'temper' in preview
