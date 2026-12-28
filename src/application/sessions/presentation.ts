@@ -181,6 +181,7 @@ export function presentationFor(game: PlayState): Presentation {
     get deathT() { return game.deathT; },
     get reviveFxT() { return game.reviveFxT; },
     get cutsceneFlash() { return game.cutsceneFlash; },
+    get mapVisible() { return game.mapVisible; },
     get pauseSel() { return game.pauseSel; },
     get pauseConfirm() { return game.pauseConfirm; },
     get endingSel() { return game.endingSel; },

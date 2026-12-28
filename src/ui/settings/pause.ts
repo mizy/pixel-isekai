@@ -3,11 +3,12 @@ import type { Assets } from '../../assets';
 import { COLOR, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
-export const PAUSE_UI = Object.freeze({ px: 108, py: 28, pw: 264, ph: 214 } as const);
+export const PAUSE_UI = Object.freeze({ px: 108, py: 6, pw: 264, ph: 236, rows: 85, bagX: 130, mapX: 244, quickY: 40, quickW: 106, quickH: 38 } as const);
 export const HELP_UI = Object.freeze({ px: 36, py: 12, pw: 408, ph: 246 } as const);
 
 export interface PauseView {
   sel: number;
+  mapVisible?: boolean;
   saveFailed: boolean;
   clockLabel: string;
   regionName: string;
@@ -21,7 +22,7 @@ export interface PauseView {
 // ---------- 暂停菜单 ----------
 export function pauseChoiceAt(x: number, y: number, confirm: boolean): number | null {
   const left = confirm ? W / 2 - 121 : PAUSE_UI.px + 22;
-  const dy = y - (confirm ? H / 2 - 7 : PAUSE_UI.py + 57);
+  const dy = y - (confirm ? H / 2 - 7 : PAUSE_UI.rows);
   const step = confirm ? 28 : 30;
   if (x < left || x > W - left || dy < 0 || dy % step >= (confirm ? 24 : 25)) return null;
   const row = Math.floor(dy / step);
@@ -33,13 +34,22 @@ export function drawPauseMenu(ctx: CanvasRenderingContext2D, a: Assets, view: Pa
   ctx.fillRect(0, 0, W, H);
   const { px, py, pw, ph } = PAUSE_UI;
   drawPanel(ctx, a.panel, px, py, pw, ph);
-  drawText(ctx, '暂 停', W / 2, py + 9, 18, COLOR.gold, 'center', 800);
-  drawText(ctx, `${view.regionName} · ${view.clockLabel}`, W / 2, py + 33, 11, COLOR.textDim, 'center', 600);
-  ctx.fillStyle = 'rgba(240,199,90,0.32)';
-  ctx.fillRect(px + 22, py + 49, pw - 44, 1);
+  drawText(ctx, '菜单 · 已暂停', 130, py + 10, 13, COLOR.gold, 'left', 800);
+  drawText(ctx, view.regionName + ' · ' + view.clockLabel, 350, py + 13, 10, COLOR.textDim, 'right', 600);
+  const { quickY, quickW, quickH } = PAUSE_UI;
+  function quick(x: number, text: string, hint: string, accent: string) {
+    drawInnerBox(ctx, x, quickY, quickW, quickH, 0.72);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = accent;
+    ctx.strokeRect(x + .5, quickY + .5, quickW - 1, quickH - 1);
+    drawText(ctx, text, x + quickW/2, quickY + 5, 13, accent, 'center', 800);
+    drawText(ctx, hint, x + quickW/2, quickY + 22, 10, COLOR.text, 'center', 600);
+  }
+  quick(PAUSE_UI.bagX, view.touch ? '行囊' : '行囊  B', '装备 · 技能 · 角色', COLOR.gold);
+  quick(PAUSE_UI.mapX, view.touch ? '小地图' : '小地图  M', view.mapVisible ? '已开启 · 可关闭' : '已关闭 · 可开启', COLOR.cyan);
   const options = ['继续冒险', '操作说明', `音效：${view.audioOn ? '开' : '关'}`, '返回标题'];
   for (let i = 0; i < options.length; i++) {
-    const oy = py + 57 + i * 30;
+    const oy = PAUSE_UI.rows + i * 30;
     const sel = view.sel === i;
     drawInnerBox(ctx, px + 22, oy, pw - 44, 25, sel ? 0.88 : 0.42);
     if (sel) {
@@ -109,7 +119,7 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
         ['右下主键', '长按普攻连击，靠近可交互目标时变为「交互」'],
         ['技能 / 画笔', '右侧圆键施放技能，画笔单独施放像素改写'],
         ['交互 / 药水', '交谈、调查、采集、落墨、推进对话 / 回复药水 +40'],
-        ['行囊 / 暂停', '轻点图标打开面板，再点选菜单或标签页'],
+        ['菜单', '暂停冒险，进入行囊、切换小地图或调整音效'],
         ['自动锁定', '技能与普攻自动对准锁定目标；离远或目标死亡自动取消'],
         ['技能页', '点技能行选择 · 点槽位装备 · 点加点按钮（技能点升级）'],
         ['装备页', '点武器行购买/切换武器 · 点时装行切换外观'],
@@ -126,7 +136,7 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
         ['B / Tab', '行囊：Q/E 切页 · W/S 选行 · Enter 加点/切换 · 1/2/3 装技能槽'],
         ['R', '行囊背包页：阅读旧卷轴（第 0 笔的线索）'],
         ['1 2 3 4', '行商交易：买药水 / 卖凝胶 / 卖耳朵 / 卖月光草'],
-        ['Esc / P', '暂停（操作说明 / 音效 / 返回标题，进度自动保存）'],
+        ['Esc / P', '打开菜单并暂停 · M 切换小地图 · B 打开行囊'],
       ];
   rows.forEach(([k, v], i) => {
     const y = py + 33 + i * 16;
@@ -148,7 +158,7 @@ export function drawHelpOverlay(ctx: CanvasRenderingContext2D, a: Assets, touch 
 export type PauseResult = Readonly<{
   sel: number;
   confirm: 0 | 1 | null;
-  action: 'resume' | 'help' | 'audio' | 'title' | null;
+  action: 'bag' | 'map' | 'resume' | 'help' | 'audio' | 'title' | null;
   /** 激活命令之前的菜单音次数，包括方向键移动、开启和取消确认。 */
   moves: number;
 }>;
@@ -173,6 +183,12 @@ export function pauseIntent(
     return confirm === 1
       ? { sel, confirm, action: 'title', moves: 0 }
       : { sel, confirm: null, action: null, moves: 1 };
+  }
+  if (!cancel) {
+    const hit = (x: number) => click && click.x >= x && click.x < x + PAUSE_UI.quickW &&
+      click.y >= PAUSE_UI.quickY && click.y < PAUSE_UI.quickY + PAUSE_UI.quickH;
+    if (hit(PAUSE_UI.bagX) || pressed('b')) return { sel, confirm: null, action: 'bag', moves: 0 };
+    if (hit(PAUSE_UI.mapX) || pressed('m')) return { sel, confirm: null, action: 'map', moves: 0 };
   }
   sel = choice ?? sel;
   if (cancel) return { sel, confirm: null, action: 'resume', moves: 0 };

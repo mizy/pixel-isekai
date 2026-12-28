@@ -58,3 +58,7 @@ v8 的可选字段 `equipment.finds` 保存已获得长枪词条的 rolls 和可
 ### 战装与传奇
 
 可选 equipment.kit 记录 items、marks、armor、ring。读档经 readKit 过滤非法词条、错槽和重复实例，无字段按空仓。派生加成及临时确认不写档，既有档无需升级。
+
+### 横屏战斗界面
+
+读档用 combatSlots 迁移旧画笔槽，技能冷却仍按原 ID 读取。

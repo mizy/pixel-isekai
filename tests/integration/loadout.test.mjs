@@ -13,7 +13,7 @@ const { createInventoryMenu } = (
 ).module;
 const start = Object.freeze({ sword: false, hasFireball: false, rewriteUnlocked: false, level: 1 });
 const armed = Object.freeze({ ...start, sword: true });
-const slots = Object.freeze(['fire', 'rewrite', 'jump_slash']);
+const slots = Object.freeze(['fire', 'starlight', 'jump_slash']);
 
 test('skill gates depend independently on equipment, level and story flags', () => {
   for (const key of ['slash', 'jumpSlash']) {
@@ -43,7 +43,7 @@ test('slot plans swap, replace or reject without mutating the source', () => {
   for (const key of ['slash', 'ward', 'step'])
     assert.equal(planSkillSlot(key, 0, slots, start).kind, 'fixed');
   assert.deepEqual(planSkillSlot('jumpSlash', 0, slots, start), { kind: 'locked', id: 'jump_slash' });
-  assert.deepEqual(planSkillSlot('jumpSlash', 0, slots, armed).slots, ['jump_slash', 'rewrite', 'fire']);
+  assert.deepEqual(planSkillSlot('jumpSlash', 0, slots, armed).slots, ['jump_slash', 'starlight', 'fire']);
   assert.deepEqual(planSkillSlot('jumpSlash', 2, slots, armed).slots, slots);
   assert.deepEqual(planSkillSlot('gust', 1, slots, { ...start, level: 2 }).slots, [
     'fire',
@@ -143,7 +143,7 @@ test('menu commits accepted slots and ranks once and preserves previous frozen s
   assert.notEqual(session.skillSlots, original);
   assert.equal(Object.isFrozen(original), true);
   assert.deepEqual(original, slots);
-  assert.deepEqual(session.skillSlots, ['rewrite', 'fire', 'jump_slash']);
+  assert.deepEqual(session.skillSlots, ['starlight', 'fire', 'jump_slash']);
   assert.equal(session.tryUpgradeSkill(1), true);
   assert.equal(session.tryUpgradeSkill(1), false);
   assert.equal(session.skills.fire, 1);
@@ -189,4 +189,23 @@ test('outfit ownership gates the switch and its visual feedback', () => {
   session.cycleOutfit();
   assert.equal(session.equipment.outfit, 'adventurer');
   assert.deepEqual(events.slice(2), ['toast', [1, 6, '#7fe7ff', 12], 'trade', 'save']);
+});
+
+test('旧档画笔独立，保留其余位置和独立冷却，重复读写不会再交换',async()=>{
+  const {normalizeSave}=await load('saves');
+  const {combatSlots}=await load('data');
+  const p=createProgression();
+  for(const raw of [['rewrite','gust','crescent'],['fire','rewrite','jump_slash'],['starlight','gust','rewrite'],['gust','crescent','fire']]){
+    const data=normalizeSave({...p.read(),version:2,skillSlots:raw,skillCooldowns:{rewrite:2}});
+    assert.equal(new Set(data.skillSlots).size,3);
+    assert.ok(!data.skillSlots.includes('rewrite'));
+    raw.forEach((id,i)=>{if(id!=='rewrite')assert.equal(data.skillSlots[i],id)});
+    assert.equal(data.skillCooldowns.rewrite,2);
+    assert.deepEqual(combatSlots(data.skillSlots),data.skillSlots);
+    p.restore({...p.read(),skillSlots:raw});
+    assert.deepEqual(p.read().skillSlots,data.skillSlots);
+    const before=p.read();
+    assert.equal(p.assign('rewrite',1,{...armed,rewriteUnlocked:true}).kind,'fixed');
+    assert.equal(p.read(),before);
+  }
 });

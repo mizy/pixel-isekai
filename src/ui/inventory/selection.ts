@@ -94,7 +94,7 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
   if (tab === 1) {
     for (let i = 0; i < skills; i++) if (hit(A.skill(i))) return [{ kind: 'focus', index: i, sound: true }];
     for (let i = 0; i < 3; i++)
-      if (hit(A.slot(i)) && panel?.skills[index]?.kind === 'active' && !panel.skills[index].locked)
+      if (hit(A.slot(i)) && panel?.skills[index]?.kind === 'active' && panel.skills[index].id !== 'rewrite' && !panel.skills[index].locked)
         return [{ kind: 'slot', slot: i }];
     if (hit(panel?.pending ? A.confirm : A.action)) return [{ kind: 'upgrade' }];
   }

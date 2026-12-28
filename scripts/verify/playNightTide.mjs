@@ -248,7 +248,7 @@ export async function playNightTide({
     g.player.x = b.x - 30;
     g.player.y = b.y;
   });
-  await press('l', 150);
+  await press('f', 150);
   const bossStun = await page.evaluate(() => {
     const b = window.__pixelIsekai.game.dungeon?.boss;
     return b ? (b.stunT ?? 0) : 0;

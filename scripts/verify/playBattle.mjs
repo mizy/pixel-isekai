@@ -267,7 +267,7 @@ export async function playBattle({
     'v1.6 HUD exposes 3 skill slots (K/L/U) + weapon name',
     hudCheck.slots.length === 3 &&
       hudCheck.slots[0] === 'K:火球术' &&
-      hudCheck.slots[1] === 'L:像素改写' &&
+      hudCheck.slots[1] === 'L:星辉护体' &&
       hudCheck.slots[2] === 'U:跳斩' &&
       hudCheck.weapon === '学徒短剑' &&
       hudCheck.touch === false,
@@ -282,7 +282,7 @@ export async function playBattle({
     g.player.rewriteCd = 0;
   });
   const mpRwBefore = (await state()).player.mp;
-  await press('l', 220);
+  await press('f', 220);
   await sleep(120);
   const rwInfo = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;

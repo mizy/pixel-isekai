@@ -190,6 +190,7 @@ export function initialState(
     get pauseSel() { return focus.read('pause'); },
     renderScale: 3,
     lowDetail: devices?.lowDetail() ?? false,
+    mapVisible: true,
     pauseConfirm: null as number | null,
     get side() { return quests.readSide(); },
     get forgeSel() { return focus.read('forge'); },

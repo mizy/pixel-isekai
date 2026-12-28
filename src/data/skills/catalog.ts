@@ -117,7 +117,7 @@ export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
 
 export const ACTIVE_SKILL_IDS = Object.freeze(ACTIVE_SKILLS.map((s) => s.id));
 
-export const DEFAULT_SKILL_SLOTS: readonly ActiveSkillId[] = Object.freeze(['fire', 'rewrite', 'jump_slash']);
+export const DEFAULT_SKILL_SLOTS: readonly ActiveSkillId[] = Object.freeze(['fire', 'starlight', 'jump_slash']);
 
 /** 3 个技能槽对应的键盘按键（K / L / U） */
 export const SKILL_SLOT_KEYS = Object.freeze(['k', 'l', 'u'] as const);
@@ -135,4 +135,22 @@ export const ACTIVE_SKILL_RANK_KEY = Object.freeze({
 
 export function isActiveSkillId(v: unknown): v is ActiveSkillId {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(ACTIVE_SKILL_BY_ID, v);
+}
+
+// Preserve valid slot positions when loading a legacy brush or duplicate.
+export function combatSlots(raw: readonly unknown[]): ActiveSkillId[] {
+  const used = new Set<ActiveSkillId>();
+  const slots = DEFAULT_SKILL_SLOTS.map((_, i) => {
+    const id = raw[i];
+    if (!isActiveSkillId(id) || id === 'rewrite' || used.has(id)) return;
+    used.add(id);
+    return id;
+  });
+  return slots.map((id, i) => {
+    if (id) return id;
+    const preferred = DEFAULT_SKILL_SLOTS[i]!;
+    const next = used.has(preferred) ? DEFAULT_SKILL_SLOTS.find(s => !used.has(s))! : preferred;
+    used.add(next);
+    return next;
+  });
 }

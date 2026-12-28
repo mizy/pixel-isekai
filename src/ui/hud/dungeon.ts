@@ -2,11 +2,9 @@
 import { drawCombatKeys } from './status';
 import { bossLabels } from './notices';
 import { drawIcon, type Assets } from '../../assets';
-import { drawVitals, plaque } from './vitals';
+import { drawTouchVitals, drawVitals, plaque } from './vitals';
 import { COLOR, CONTROL_ICONS, H, W } from '../../data';
 import {
-  drawBar,
-  drawInnerBox,
   drawPanel,
   drawText,
   textWidth,
@@ -62,12 +60,7 @@ export function drawDungeonHud(
   }
   if (d.touch) {
     // 移动端紧凑地牢 HUD：血/魔条 + 房间名或 Boss 血条 + 3 技能槽
-    drawPanel(ctx, a.panel, 6, 6, 150, 38);
-    drawInnerBox(ctx, 11, 10, 26, 28, 0.55);
-    drawText(ctx, 'Lv', 24, 12, 8, COLOR.gold, 'center', 700, false);
-    drawText(ctx, String(d.level), 24, 22, 12, '#ffffff', 'center', 800);
-    drawBar(ctx, 42, 10, 108, 11, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`);
-    drawBar(ctx, 42, 23, 108, 10, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`);
+    drawTouchVitals(ctx, a, d);
     if (!d.boss) drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 8, 10, 10, COLOR.gold, 'right', 700);
     if (d.prompt) {
       const tw = textWidth(ctx, d.prompt, 10, 700);

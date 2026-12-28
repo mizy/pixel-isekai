@@ -79,6 +79,7 @@ export function createScenePainting(
     | 'anchorView'
     | 'renderPause'
     | 'deathT'
+    | 'mapVisible'
     | 'pauseSel'
     | 'clockLabel'
     | 'regionName'
@@ -305,6 +306,7 @@ export function createScenePainting(
   function renderPause(ctx: CanvasRenderingContext2D): void {
     const pause: PauseView = {
       sel: session.pauseSel,
+      mapVisible: session.mapVisible,
       clockLabel: session.clockLabel(),
       regionName: session.inDungeon ? '腐朽地牢' : session.regionName(),
       audioOn: session.audio.isEnabled,

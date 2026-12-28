@@ -1,3 +1,4 @@
+import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
@@ -25,6 +26,7 @@ try {
       g.debugGiveWeapon('apprentice_sword');
       g.flags.rewriteUnlocked = true;
       g.flags.fireLearned = true;
+      g.progression.restore({...g.progression.read(), level: 2});
       g.player.hp = 10;
       g.items.potion = 2;
       g.fadeIn = 0;
@@ -53,6 +55,26 @@ try {
     await page.waitForTimeout(400);
     const brush = touch && await layout(8);
     await page.screenshot({path:dir+'/'+width+'-default.png'});
+    const quick=async(x,key)=>{
+      if(touch)await tapPanel(page,await page.locator('canvas').first().boundingBox(),x,59);
+      else await page.keyboard.press(key);
+    };
+    await press('pause','Escape');
+    await wait(()=>window.__pixelIsekai.game.mode==='pause');
+    await page.screenshot({path:dir+'/'+width+'-menu.png'});
+    await quick(295,'m');
+    await wait(()=>window.__pixelIsekai.game.buildHud().mapVisible===false);
+    await page.keyboard.press('Escape');
+    await wait(()=>window.__pixelIsekai.game.mode==='play');
+    await page.screenshot({path:dir+'/'+width+'-nomap.png'});
+    await press('pause','Escape');
+    await wait(()=>window.__pixelIsekai.game.mode==='pause');
+    await quick(295,'m');
+    await wait(()=>window.__pixelIsekai.game.buildHud().mapVisible===true);
+    await quick(180,'b');
+    await wait(()=>window.__pixelIsekai.game.mode==='panel'&&window.__pixelIsekai.game.panelTab===0);
+    await page.keyboard.press('b');
+    await wait(()=>window.__pixelIsekai.game.mode==='play');
     await press('potion','h');
     await wait(()=>window.__pixelIsekai.game.items.potion===1);
     assert.deepEqual(await read(),[50,1,false,false,false]);
@@ -60,9 +82,13 @@ try {
     await wait(()=>window.__pixelIsekai.game.player.skillCd.fire>0);
     assert.deepEqual(await read(),[50,1,true,false,false]);
     await page.waitForTimeout(800);
+    await press('skill2','l');
+    await wait(()=>window.__pixelIsekai.game.player.skillCd.starlight>0);
+    assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.player.skillCd.rewrite??0),0);
+    await page.waitForTimeout(550);
     await page.evaluate(()=>window.__pixelIsekai.game.debugSetSlot(1,'gust'));
     await page.waitForTimeout(150);
-    if(touch)assert.deepEqual(await layout(9),brush);
+    if(touch)assert.deepEqual(await layout(8),brush);
     await page.screenshot({path:dir+'/'+width+'-full.png'});
     await press('brush','f');
     await wait(()=>window.__pixelIsekai.game.player.barrierT>0);

@@ -123,7 +123,7 @@ test('skill commands preserve earlier snapshots through lock, swap, cap and exha
   assert.equal(g.skillPoints, 1);
   g.story.learnFire();
   assert.equal(g.assignSkillSlot(1, 1), true);
-  assert.deepEqual(g.skillSlots, ['rewrite', 'fire', 'jump_slash']);
+  assert.deepEqual(g.skillSlots, ['starlight', 'fire', 'jump_slash']);
   assert.equal(g.tryUpgradeSkill(1), true);
   assert.equal(g.tryUpgradeSkill(1), false);
   g.gainExp(106);

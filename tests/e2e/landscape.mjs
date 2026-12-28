@@ -55,7 +55,11 @@ try {
   for (const [w,h] of [[844,390],[568,320],[1024,768],[390,844],[932,430],[896,384],[844,390]]) {
     await measure(w,h,'world-'+w);
   }
-  await page.locator('.tbtn.bag').tap();
+  {
+        await page.locator('.tbtn.pause').tap();
+        await page.waitForSelector('body[data-game-mode="pause"]');
+        await tapPanel(page,await page.locator('canvas').first().boundingBox(),180,59);
+      }
   await page.waitForSelector('body[data-game-mode="panel"]');
   await shot('bag');
   const box = await page.locator('#game-canvas-webgpu').boundingBox();

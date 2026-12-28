@@ -33,7 +33,7 @@ function skills(p: Paint, v: InventoryView) {
   p.heading(s.icon, s.name + '  Lv.' + s.rank, s.cost);
   p.lines(s.desc, 106, 3, 10, white);
   if (!s.locked && s.rank < s.maxRank) p.label('升级  ' + v.preview, 263, 148, 10, gold);
-  if (s.kind === 'active' && !s.locked) {
+  if (s.kind === 'active' && s.id !== 'rewrite' && !s.locked) {
     SKILL_SLOT_LABELS.forEach((key, i) => {
       const r = A.slot(i),
         x = r[0] + 33;
@@ -44,7 +44,7 @@ function skills(p: Paint, v: InventoryView) {
     });
   } else
     p.label(
-      s.locked ? '解锁后可用' : s.kind === 'basic' ? '基础攻击 · 无需装槽' : '被动技能 · 无需装槽',
+      s.locked ? '解锁后可用' : s.id === 'rewrite' ? '画笔独立使用 · 无需装槽' : s.kind === 'basic' ? '基础攻击 · 无需装槽' : '被动技能 · 无需装槽',
       263,
       178,
       11,

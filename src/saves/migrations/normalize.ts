@@ -1,11 +1,10 @@
-import { type ActiveSkillId, type OutfitId } from '../../data';
+import { type OutfitId } from '../../data';
 import {
   ACTIVE_SKILL_IDS, ACTIVE_SKILL_BY_ID,
   DEFAULT_OUTFIT_ID,
-  DEFAULT_SKILL_SLOTS,
+  combatSlots,
   DEFAULT_WEAPON_ID,
   EXPLORE_GRID,
-  isActiveSkillId,
   isOutfitId,
   isWeaponId, weaponFinds, weaponCopies, readKit,
   MAP_TILES,
@@ -120,15 +119,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   };
   d.ownedWeapons = ownedWeapons;
   const rawSlots = Array.isArray(raw.skillSlots) ? raw.skillSlots : [];
-  const slots: ActiveSkillId[] = [];
-  for (const s of rawSlots) {
-    if (isActiveSkillId(s) && !slots.includes(s) && slots.length < 3) slots.push(s);
-  }
-  for (const s of DEFAULT_SKILL_SLOTS) {
-    if (slots.length >= 3) break;
-    if (!slots.includes(s)) slots.push(s);
-  }
-  d.skillSlots = slots;
+  d.skillSlots = combatSlots(rawSlots);
   const skillTimers = rec(raw.skillCooldowns);
   for (const id of ACTIVE_SKILL_IDS) {
     const remaining = num(skillTimers[id], 0, 0, ACTIVE_SKILL_BY_ID[id].cooldown);

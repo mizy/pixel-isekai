@@ -112,7 +112,7 @@ export interface SaveData {
   ownedWeapons: readonly WeaponId[];
   levels: WeaponLevels;
   side: QuestState;
-  /** v1.6：3 个主动技能槽（默认火球 / 像素改写 / 跳斩） */
+  /** v1.6：3 个主动技能槽（默认火球 / 星辉护体 / 跳斩，画笔独立） */
   skillCooldowns?: Partial<Record<ActiveSkillId, number>>;
   skillSlots: readonly ActiveSkillId[];
   items: Inventory;

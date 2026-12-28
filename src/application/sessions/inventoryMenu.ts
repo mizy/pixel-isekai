@@ -285,7 +285,7 @@ export function createInventoryMenu(
     if (plan.kind === 'invalid') return false;
     session.focus.select('skill', index);
     if (plan.kind === 'fixed') {
-      session.setPanelMsg('基础斩击与被动技能固定在身上，不占主动技能槽');
+      session.setPanelMsg(SKILL_KEYS[index] === 'rewrite' ? '画笔独立使用，不占主动技能槽' : '基础斩击与被动技能固定在身上，不占主动技能槽');
       session.audio.play('menu');
       return false;
     }

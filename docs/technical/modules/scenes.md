@@ -106,3 +106,7 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 ### 河谷狩猎
 
 破面幽灵的三条虚线逐条读取 wildZone 的发射原点与角度，提示方向，命中由飞行物决定。
+
+### 横屏战斗界面
+
+暂停视图透传 mapVisible，只读展示本会话小地图开关。

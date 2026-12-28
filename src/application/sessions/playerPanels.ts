@@ -10,7 +10,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -84,13 +84,13 @@ export function createPlayerPanels(
       lockTarget: session.lockTarget,
     });
     const valley=session.valley;
-    if(!valley)return base;
+    if(!valley)return {...base, mapVisible:session.mapVisible};
     const {query,surface}=valley.data;
     const choice=session.quest.valleyChoice;
     const danger=valley.monsters.find(m=>m.elite&&!m.dead);
     const hunts=VALLEY_HUNTS.filter(h=>!valley.monsters.some(m=>m.kind===h.kind&&m.dead));
     return {
-      ...base, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
+      ...base, mapVisible:session.mapVisible, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
       questTitle:'第二章 · 失色河谷',
       questLines:choice==='lamp'?['落笔完成：灯火已复色。','可在东岸灯下休息。']:choice==='memory'?['落笔完成：渡口已复色。','蓝旗与渡船记得归途。']:['寻找东岸摆渡人（金点）。',danger?(query.bridgeRestored?'北桥已通·守卫，南路安全。':'北桥可补绘·守卫，南路安全。'):query.bridgeRestored?'北桥已通 · 南石路仍可走。':'北断桥可补绘，或走南路。'],
       questProgress:choice?'第二章 · 已落笔':'还剩一笔颜色 · 可返回',

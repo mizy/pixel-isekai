@@ -10,6 +10,7 @@ export function createPauseMenu(
     | 'pressed'
     | 'mode'
     | 'focus'
+    | 'mapVisible'
     | 'pauseSel'
     | 'pauseConfirm'
     | 'audio'
@@ -23,7 +24,14 @@ export function createPauseMenu(
     session.focus.select('pause', result.action === 'resume' ? 0 : result.sel);
     session.pauseConfirm = result.confirm;
     for (let i = 0; i < result.moves; i++) session.audio.play('menu');
-    if (result.action === 'title') {
+    if (result.action === 'bag') {
+      session.focus.select('panel', 0);
+      session.mode = 'panel';
+      session.audio.play('menu');
+    } else if (result.action === 'map') {
+      session.mapVisible = !session.mapVisible;
+      session.audio.play('menu');
+    } else if (result.action === 'title') {
       session.backToTitle();
       if (session.mode !== 'pause') session.focus.select('pause', 0);
     } else if (result.action === 'audio') {

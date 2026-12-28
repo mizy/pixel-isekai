@@ -93,7 +93,7 @@ export async function playArrival({
         d.equipment.outfit === 'civil' &&
         Array.isArray(d.ownedWeapons) &&
         d.ownedWeapons.length === 0 &&
-        JSON.stringify(d.skillSlots) === JSON.stringify(['fire', 'rewrite', 'jump_slash']) &&
+        JSON.stringify(d.skillSlots) === JSON.stringify(['fire', 'starlight', 'jump_slash']) &&
         d.flags.swordBought === false &&
         Array.isArray(d.explored) &&
         d.explored.length === 24 &&

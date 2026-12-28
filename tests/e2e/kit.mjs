@@ -42,7 +42,11 @@ try{
     await attack();
     await page.waitForFunction(()=>window.king.dead,null,{timeout:6000});
     await page.waitForTimeout(1200);
-    if(mouse)await page.keyboard.press('b');else await page.locator('[data-act="bag"]').tap();
+    if(mouse)await page.keyboard.press('b');else {
+        await page.locator('.tbtn.pause').tap();
+        await page.waitForSelector('body[data-game-mode="pause"]');
+        await tapPanel(page,await page.locator('canvas').first().boundingBox(),180,59);
+      }
     await page.waitForFunction(()=>window.__pixelIsekai.game.mode==='panel');
     await tap(166,26);await tap(217,81);
     await shot('forge');

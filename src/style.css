@@ -253,10 +253,9 @@ body.touch {
   flex-direction: row;
   gap: 3px;
 }
-.tbtn.mini.bag { left: calc(var(--sa-l) + 8px); }
 .tbtn.mini.pause { right: calc(var(--sa-r) + 8px); }
 
-/* 两侧留白不足时避开状态栏和地图，成对放在摇杆上方。 */
+/* 两侧留白不足时避开状态栏和地图，菜单放在摇杆上方。 */
 .narrow-sides .tbtn.mini {
   top: auto;
   bottom: calc(var(--sa-b) + clamp(92px, 22vmin, 128px) + 24px);
@@ -265,7 +264,7 @@ body.touch {
   gap: 0;
   font-size: 11px;
 }
-.narrow-sides .tbtn.pause { left: calc(var(--sa-l) + 64px); right: auto; }
+.narrow-sides .tbtn.pause { left: calc(var(--sa-l) + 12px); right: auto; }
 
 @media (max-height: 430px) {
   .tbtn { --icon-size: 24px; font-size: 11px; }

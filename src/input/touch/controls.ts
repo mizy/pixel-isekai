@@ -1,5 +1,5 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
-// v1.6：右下大普攻与交互共用主键，技能、画笔、药水独立；「行囊」「暂停」随两侧空白调整；适配安全区与横屏手机。
+// v1.6：右下大普攻与交互共用主键，技能、画笔、药水独立；菜单统一收纳行囊与暂停；适配安全区与横屏手机。
 export type TouchButtonId =
   'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'brush' | 'bag' | 'pause';
 
@@ -20,7 +20,6 @@ export interface TouchHudState {
   readonly attackLocked: boolean;
   readonly potions: number;
   readonly brush: TouchSkillState;
-  readonly brushSlot: number;
   skills: [TouchSkillState, TouchSkillState, TouchSkillState];
   /** 当前连段（0–2，-1 表示无连段） */
   combo?: number;
@@ -43,12 +42,11 @@ export interface TouchControlHandle {
 const ICON_SHEET = `${import.meta.env.BASE_URL}assets/ui/icons.png`;
 
 const BUTTONS: readonly { id: Exclude<TouchButtonId, 'interact'>; label: string; cls: string }[] = Object.freeze([
-  { id: 'bag', label: '行囊', cls: 'mini bag' },
-  { id: 'pause', label: '暂停', cls: 'mini pause' },
+  { id: 'pause', label: '菜单', cls: 'mini pause' },
   { id: 'attack', label: '普攻', cls: 'a' },
   { id: 'brush', label: '画笔', cls: 'brush' },
   { id: 'skill1', label: '火球', cls: 's1' },
-  { id: 'skill2', label: '改写', cls: 's2' },
+  { id: 'skill2', label: '护体', cls: 's2' },
   { id: 'skill3', label: '跳斩', cls: 's3' },
   { id: 'potion', label: '药水', cls: 'h' },
 ]);
@@ -213,13 +211,9 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     const count = String(state.potions);
     if (potion.cd.textContent !== count) potion.cd.textContent = count;
     updateSkill('brush', state.brush);
-    let position = 0;
     for (const [i, id] of (['skill1', 'skill2', 'skill3'] as const).entries()) {
       const button = buttons[id].btn;
-      const duplicate = i === state.brushSlot;
-      if (button.hidden !== duplicate) button.hidden = duplicate;
-      if (duplicate) continue;
-      const slot = String(++position);
+      const slot = String(i + 1);
       if (button.dataset.position !== slot) button.dataset.position = slot;
       updateSkill(id, state.skills[i]!);
     }

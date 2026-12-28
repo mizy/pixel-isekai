@@ -2,6 +2,7 @@ import {
   ACTIVE_SKILL_IDS,
   ACTIVE_SKILL_RANK_KEY,
   DEFAULT_SKILL_SLOTS,
+  combatSlots,
   SKILL_SLOT_KEYS,
   isActiveSkillId,
   type ActiveSkillId,
@@ -82,7 +83,7 @@ export function planSkillSlot(
   if (!key || !Number.isInteger(slot) || slot < 0 || slot >= SKILL_SLOT_KEYS.length || !slots[slot])
     return { kind: 'invalid' };
   const id = activeSkill(key);
-  if (!id) return { kind: 'fixed' };
+  if (!id || id === 'rewrite') return { kind: 'fixed' };
   if (!skillUnlocked(key, access)) return { kind: 'locked', id };
   const next = slots.slice();
   const previous = slots.indexOf(id);
@@ -128,7 +129,7 @@ function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0 }: Saved
     ...next,
     skills: Object.freeze({ ...skills }),
     skillPoints: skillPoints + (next.level - level),
-    skillSlots: Object.freeze([...skillSlots]),
+    skillSlots: Object.freeze(combatSlots(skillSlots)),
   });
 }
 
@@ -221,7 +222,7 @@ export function createProgression() {
   }
 
   function debugSetSlot(slot: number, id: ActiveSkillId) {
-    if (!Number.isInteger(slot) || slot < 0 || slot >= SKILL_SLOT_KEYS.length || !isActiveSkillId(id)) return;
+    if (!Number.isInteger(slot) || slot < 0 || slot >= SKILL_SLOT_KEYS.length || !isActiveSkillId(id) || id === 'rewrite') return;
     const slots = state.skillSlots.map((current, i) => i === slot ? id : current);
     state = Object.freeze({ ...state, skillSlots: Object.freeze(slots) });
   }

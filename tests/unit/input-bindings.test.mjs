@@ -132,7 +132,7 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
   }
   const skill = {label:'技能',icon:1,cd:0,cdMax:1,locked:false,ready:true};
   const refresh = canInteract => controls.update({
-    canInteract, attackLocked:true, potions:1, brush:skill, brushSlot:-1, skills:[skill,skill,skill],
+    canInteract, attackLocked:true, potions:1, brush:skill, skills:[skill,skill,skill],
   });
   assert.equal(elements.filter(e => e.dataset.act === 'interact').length, 0);
   refresh(true);

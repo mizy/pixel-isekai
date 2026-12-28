@@ -11,7 +11,7 @@ export const controlsPort = sessionPort(
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
     'updatePanel', 'updatePause', 'updateForge', 'updateShop', 'updateAnchor', 'updateEnding',
     'updateDead'],
-  ['simTick', 'time', 'playTime', 'mode', 'uiTime', 'saveTimer'],
+  ['mapVisible', 'simTick', 'time', 'playTime', 'mode', 'uiTime', 'saveTimer'],
 );
 
 export function createControls(
@@ -68,7 +68,6 @@ export function createControls(
       attackLocked: !session.equipment.sword || !session.weaponDef(),
       potions: session.items.potion,
       brush: { ...skillState('rewrite'), label: '画笔' },
-      brushSlot: session.skillSlots.indexOf('rewrite'),
     };
   }
 
@@ -106,6 +105,7 @@ export function createControls(
         break;
       case 'play': {
         const area=session.areas.id();
+        if (session.pressed('m')) session.mapVisible = !session.mapVisible;
         if (area==='dungeon') session.updateDungeonPlay(dt);
         else if (area==='faded-valley') session.updateValleyPlay(dt);
         else session.updatePlay(dt);

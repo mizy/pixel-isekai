@@ -1,10 +1,10 @@
-import { drawVitals, plaque } from './vitals';
+import { drawTouchVitals, drawVitals, plaque } from './vitals';
 import type { QuestGuide } from '../quests/guide';
 import { drawQuestTracker, type KnownPoiView } from '../quests/tracker';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
 import { COLOR, CONTROL_ICONS, W } from '../../data';
-import { drawBar, drawInnerBox, drawPanel, drawText, textWidth } from '../components/paint';
+import { drawInnerBox, drawPanel, drawText, textWidth } from '../components/paint';
 
 export interface UiMarker {
   x: number;
@@ -32,6 +32,7 @@ export interface HudSkillSlot {
 
 export interface HudData {
   navigation?: boolean;
+  mapVisible?: boolean;
   combatAlpha?: number;
   portraitIndex?: number;
   hp: number;
@@ -258,25 +259,14 @@ function drawTouchHud(
   promptY?: number,
 ): void {
   // 左上：紧凑状态条
-  drawPanel(ctx, a.panel, 6, 6, 150, 38);
-  drawInnerBox(ctx, 11, 10, 26, 28, 0.55);
-  drawText(ctx, 'Lv', 24, 12, 8, COLOR.gold, 'center', 700, false);
-  drawText(ctx, String(d.level), 24, 22, 12, '#ffffff', 'center', 800);
-  drawBar(ctx, 42, 10, 108, 11, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`);
-  drawBar(ctx, 42, 23, 108, 10, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`);
-  ctx.fillStyle = '#0b0c1a';
-  ctx.fillRect(42, 35, 108, 3);
-  ctx.fillStyle = '#ffe89a';
-  ctx.fillRect(42, 35, Math.round(108 * Math.max(0, Math.min(1, d.exp / d.expNext))), 3);
-
-  if (d.navigation) {
-  // 右上：小地图 + 任务标题一行
-  drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : d.valleyDirection ? 136 : 112);
-  drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
-  drawMinimap(ctx, d, 386, 23, 80, time, false);
-  drawQuestTracker(ctx, a, d, true);
-
-  drawFerryClue(ctx, d, true);
+  drawTouchVitals(ctx, a, d);
+  if (d.mapVisible ?? d.navigation) {
+    // 右上：小地图 + 任务标题一行
+    drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : d.valleyDirection ? 136 : 112);
+    drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
+    drawMinimap(ctx, d, 386, 23, 80, time, false);
+    drawQuestTracker(ctx, a, d, true);
+    drawFerryClue(ctx, d, true);
   }
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
@@ -304,7 +294,7 @@ function drawTouchHud(
   if (d.comboActive && d.comboStage !== undefined) {
     drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
   }
-  if (!d.navigation) drawText(ctx, d.clockLabel, 370, 12, 10, COLOR.gold);
+  if (!(d.mapVisible ?? d.navigation)) drawText(ctx, d.clockLabel, 370, 12, 10, COLOR.gold);
 }
 
 export function drawHud(
@@ -319,8 +309,7 @@ export function drawHud(
     return;
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
-  if (d.navigation) {
-  if (d.captured > 0 || d.tideAlert || d.ink > 0) {
+  if (d.navigation && (d.captured > 0 || d.tideAlert || d.ink > 0)) {
     plaque(ctx, 6, 67, 166, d.tideAlert ? 67 : 43);
     drawText(ctx, d.territoryLine, 13, 72, 9, COLOR.gold, 'left', 700, false);
     drawText(ctx, d.tideLine, 13, 84, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
@@ -328,15 +317,13 @@ export function drawHud(
     if (d.tideAlert && d.tideDirection) drawText(ctx, d.tideDirection, 13, 108, 9, COLOR.text, 'left', 700, false);
     if (d.tideAlert && d.tideRisk) drawText(ctx, d.tideRisk, 13, 120, 9, '#ffe4a3', 'left', 600, false);
   }
-
-  plaque(ctx, 360, 6, 114, 116);
-  drawText(ctx, d.regionName, 366, 11, 9, COLOR.gold, 'left', 700, false);
-  drawText(ctx, d.clockLabel, 468, 11, 8, COLOR.textDim, 'right', 600, false);
-  drawMinimap(ctx, d, 376, 23, 82, time, true);
-
-  drawQuestTracker(ctx, a, d, false);
-
-  drawFerryClue(ctx, d, false);
+  if (d.mapVisible ?? d.navigation) {
+    plaque(ctx, 360, 6, 114, 116);
+    drawText(ctx, d.regionName, 366, 11, 9, COLOR.gold, 'left', 700, false);
+    drawText(ctx, d.clockLabel, 468, 11, 8, COLOR.textDim, 'right', 600, false);
+    drawMinimap(ctx, d, 376, 23, 82, time, true);
+    drawQuestTracker(ctx, a, d, false);
+    drawFerryClue(ctx, d, false);
   } else drawText(ctx, d.clockLabel, 460, 12, 10, COLOR.gold, 'right');
   ctx.save();
   ctx.globalAlpha = d.combatAlpha ?? 1;

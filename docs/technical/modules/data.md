@@ -108,3 +108,7 @@ wildZone 的 wings 返回两翼圆心和半径，crossbar 返回沿锁定方向�
 ### 河谷狩猎
 
 VALLEY_HUNTS 公开只读局部格坐标与种类。wildZone 的 aim.origins 各自提供发射位置和 angle 弧度，平行和散射共用。
+
+### 横屏战斗界面
+
+combatSlots(raw) 保留前三位有效且不重复的普通技能，空缺优先填对应默认技能，再填未占用默认项。

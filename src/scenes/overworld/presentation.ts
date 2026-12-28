@@ -77,6 +77,7 @@ type Frame = Readonly<{
   deathT: number;
   reviveFxT: number;
   cutsceneFlash: boolean;
+  mapVisible: boolean;
   pauseSel: number;
   pauseConfirm: number | null;
   endingSel: number;

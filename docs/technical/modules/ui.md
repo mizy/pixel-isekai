@@ -89,3 +89,7 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 ### 战装与传奇
 
 装备页第五格进入战装，原换装在时装栏。equipment/kit.ts 用同一组矩形绘制与判定，按 kitView 快照生成 kitSelect、kitWork 意图，穿戴比较用 kitBonus(kitSwap(bag,item))。制作、淬炼、分解和强化使用异位确认。
+
+### 横屏战斗界面
+
+菜单用 pauseIntent 返回 bag、map 或原有命令，确认层优先。触控主世界和地牢共用 drawTouchVitals。

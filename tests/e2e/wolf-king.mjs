@@ -116,7 +116,11 @@ try {
       await tapPanel(page,r,x,y);
     };
     async function equip(fang){
-      if(touch)await page.locator('[data-act="bag"]').tap();
+      if(touch){
+        await page.locator('.tbtn.pause').tap();
+        await page.waitForSelector('body[data-game-mode="pause"]');
+        await tapPanel(page,await page.locator('canvas').first().boundingBox(),180,59);
+      }
       else await page.keyboard.press('b');
       await wait(()=>window.__pixelIsekai.game.mode==='panel');
       if(touch)await tap(166,26);else await page.keyboard.press('3');

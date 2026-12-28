@@ -13,7 +13,7 @@ export const menusPort = sessionPort(
     'flight', 'world', 'jBuffered', 'projectiles', 'lockT', 'story', 'resetScene', 'vitals',
     'resetDungeonMonsters', 'camToPlayer', 'setThought', 'camera', 'player', 'floaters',
     'toasts', 'particles', 'arcFx'],
-  ['shopNpc', 'shopMsg', 'mode', 'forgeMsg', 'cutsceneFlash', 'pauseConfirm', 'deathT', 'reviveFxT', 'deathInDungeon', 'fadeIn', 'panelMsg', 'panelMsgT',
+  ['mapVisible', 'shopNpc', 'shopMsg', 'mode', 'forgeMsg', 'cutsceneFlash', 'pauseConfirm', 'deathT', 'reviveFxT', 'deathInDungeon', 'fadeIn', 'panelMsg', 'panelMsgT',
     'thought', 'glitchT'],
 );
 

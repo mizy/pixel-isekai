@@ -1,5 +1,5 @@
 import { drawHdPortrait, portraitHdImage, type Assets } from '../../assets';
-import { drawText } from '../components/paint';
+import { drawBar, drawPanel, drawText } from '../components/paint';
 
 type Vitals = Readonly<{
   hp: number;
@@ -57,4 +57,21 @@ export function drawVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals, po
   meter(36, 'EXP', d.exp, d.expNext, '#ffe49e', '#ad703a');
   // 键鼠常驻耗材余量；触屏已有药水按钮实时库存，不重复绘制。
   drawText(c, `H 药水 ×${d.potions}`, 53, 50, 9, d.potions > 0 ? '#ffe4a3' : '#a0a4ba', 'left', 700);
+}
+
+export function drawTouchVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals & { portraitIndex?: number }) {
+  drawPanel(c, a.panel, 6, 6, 156, 44);
+  const face = portraitHdImage(a, d.portraitIndex ?? 0);
+  c.fillStyle = '#d9ac62';
+  c.fillRect(11, 10, 28, 27);
+  c.fillStyle = '#22253b';
+  c.fillRect(12, 11, 26, 25);
+  if (face) drawHdPortrait(c, face, 12, 11, 26);
+  drawText(c, 'Lv.' + d.level, 25, 37, 9, '#ffe4a3', 'center', 800, false);
+  drawBar(c, 44, 11, 112, 12, d.hp / d.maxHp, '#ff8b92', '#c93345', `HP ${d.hp}/${d.maxHp}`);
+  drawBar(c, 44, 26, 112, 11, d.mp / d.maxMp, '#9be6ff', '#3b7fd4', `MP ${d.mp}/${d.maxMp}`);
+  c.fillStyle = '#0b0c1a';
+  c.fillRect(44, 40, 112, 4);
+  c.fillStyle = '#ffe89a';
+  c.fillRect(44, 40, Math.round(112 * Math.max(0, Math.min(1, d.exp / d.expNext))), 4);
 }
