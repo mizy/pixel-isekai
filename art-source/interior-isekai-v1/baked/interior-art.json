@@ -27,6 +27,10 @@
     {
       "file": "tavern-specialty-atlas.png",
       "sha256": "773dd92950bbcda8a5ad962e3abf9d096dff403d76a67602c9492fa19e35ec11"
+    },
+    {
+      "file": "guild-specialty-atlas.png",
+      "sha256": "f3459524b7a2b0afeedd0d0641a46c20ed87f6db1688e2b20f1b7fb3a4daa088"
     }
   ],
   "assets": [
@@ -1333,6 +1337,294 @@
       "artWidth": 22,
       "artHeight": 23,
       "file": "tavern_traveler_pack.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_shield_crest",
+      "kind": "wall-decor",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        71,
+        42,
+        236,
+        292
+      ],
+      "logicalWidth": 31,
+      "logicalHeight": 37,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 35
+      },
+      "artWidth": 27,
+      "artHeight": 33,
+      "file": "guild_shield_crest.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_quest_board",
+      "kind": "wall-decor",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        397,
+        44,
+        290,
+        288
+      ],
+      "logicalWidth": 54,
+      "logicalHeight": 54,
+      "pad": 2,
+      "anchor": {
+        "x": 27,
+        "y": 52
+      },
+      "artWidth": 50,
+      "artHeight": 50,
+      "file": "guild_quest_board.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_reception_counter",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        732,
+        140,
+        356,
+        184
+      ],
+      "logicalWidth": 108,
+      "logicalHeight": 58,
+      "pad": 2,
+      "anchor": {
+        "x": 54,
+        "y": 56
+      },
+      "artWidth": 104,
+      "artHeight": 54,
+      "file": "guild_reception_counter.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_scroll_archive",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        1133,
+        18,
+        279,
+        321
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 51
+      },
+      "artWidth": 43,
+      "artHeight": 49,
+      "file": "guild_scroll_archive.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_strategy_table",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        31,
+        420,
+        339,
+        268
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 55,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 53
+      },
+      "artWidth": 64,
+      "artHeight": 51,
+      "file": "guild_strategy_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_registration_ledger",
+      "kind": "prop",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        400,
+        427,
+        313,
+        227
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 21,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 19
+      },
+      "artWidth": 24,
+      "artHeight": 17,
+      "file": "guild_registration_ledger.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_sealed_dispatch",
+      "kind": "prop",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        753,
+        459,
+        301,
+        201
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 14
+      },
+      "artWidth": 18,
+      "artHeight": 12,
+      "file": "guild_sealed_dispatch.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_compass_banner",
+      "kind": "wall-decor",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        1144,
+        400,
+        230,
+        287
+      ],
+      "logicalWidth": 27,
+      "logicalHeight": 33,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 31
+      },
+      "artWidth": 23,
+      "artHeight": 29,
+      "file": "guild_compass_banner.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_training_display",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        62,
+        753,
+        257,
+        296
+      ],
+      "logicalWidth": 38,
+      "logicalHeight": 43,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 41
+      },
+      "artWidth": 34,
+      "artHeight": 39,
+      "file": "guild_training_display.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_dispatch_chest",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        419,
+        801,
+        273,
+        219
+      ],
+      "logicalWidth": 33,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 25
+      },
+      "artWidth": 29,
+      "artHeight": 23,
+      "file": "guild_dispatch_chest.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_floor_lantern",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        845,
+        720,
+        125,
+        333
+      ],
+      "logicalWidth": 18,
+      "logicalHeight": 41,
+      "pad": 2,
+      "anchor": {
+        "x": 9,
+        "y": 39
+      },
+      "artWidth": 14,
+      "artHeight": 37,
+      "file": "guild_floor_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_map_basket",
+      "kind": "prop",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        1116,
+        763,
+        277,
+        280
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 29,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 27
+      },
+      "artWidth": 25,
+      "artHeight": 25,
+      "file": "guild_map_basket.png",
       "hdScale": 3,
       "collision": "not-defined"
     }

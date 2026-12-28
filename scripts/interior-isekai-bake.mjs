@@ -8,7 +8,7 @@ const root='art-source/interior-isekai-v1';
 // Widths are logical pixels (16px / tile); keep the sprite aspect ratio.
 const arch=[['wall_plain',64],['wall_window',64],['wall_open_arch',64],['column',18],['rail',64],['rail_corner',56],['stair_up_north',64],['stair_landing',64],['high_arch_moon_deer',72],['wood_door',32],['crystal_pendant',19],['wall_lantern',18]];
 const furniture=[['round_table',40],['chair_front',22],['bench',48],['double_bed',55],['bookcase',47],['potion_cabinet',47],['bar_counter',96],['chest_drawer',40],['hearth',52],['chest_small',20],['chest_large',34],['flower_planter',23],['writing_desk',64]];
-const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png','compact-wall-atlas.png','tavern-specialty-atlas.png'];
+const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png','compact-wall-atlas.png','tavern-specialty-atlas.png','guild-specialty-atlas.png'];
 const encode=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 export async function bakeInterior(out=path.join(root,'baked'),source=root){
@@ -100,8 +100,19 @@ export async function bakeInterior(out=path.join(root,'baked'),source=root){
    out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(ic.cv,x0,y0,bw,bh,6,6,w*3,h*3);
    innRows.push({id,kind,family:'moon-deer-tavern',source:5,sourceBBox:[x0,y0,bw,bh],logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:Math.floor(w/2)+pad,y:h+pad},artWidth:w,artHeight:h,data:out.cv.toDataURL()});
   }
-  return [...rows.filter(a=>a.role!=='foreground-cutout'),...rows.filter(a=>a.role==='foreground-cutout'),...innRows];
- },{urls:[sources[0],sources[1],sources[3],sources[4],sources[5]].map(f=>encode(path.join(source,f))),arch,furniture});
+  // Guild heraldry is a separate identity family: compass star and blue/gold,
+  // shared material scale, and a separate registry desk and tabletop ledger.
+  const guild=a[5],gc=canvas(guild.width,guild.height);gc.cx.drawImage(guild,0,0);const gi=gc.cx.getImageData(0,0,guild.width,guild.height);
+  if(guild.width!==1448||guild.height!==1086)throw Error('guild atlas size');for(let i=3;i<gi.data.length;i+=4)if(gi.data[i]<16)gi.data[i]=0;gc.cx.putImageData(gi,0,0);
+  const guildSpecs=[['guild_shield_crest',27,'wall-decor'],['guild_quest_board',50,'wall-decor'],['guild_reception_counter',104,'furniture'],['guild_scroll_archive',43,'furniture'],['guild_strategy_table',64,'furniture'],['guild_registration_ledger',24,'prop'],['guild_sealed_dispatch',18,'prop'],['guild_compass_banner',23,'wall-decor'],['guild_training_display',34,'furniture'],['guild_dispatch_chest',29,'furniture'],['guild_floor_lantern',14,'furniture'],['guild_map_basket',25,'prop']];
+  const guildRows=[];for(let n=0;n<guildSpecs.length;n++){
+   const [id,w,kind]=guildSpecs[n],row=Math.floor(n/4),col=n%4,xs=row===0?[0,362,724,1105,1448]:row===1?[0,375,725,1086,1448]:[0,362,724,1086,1448],ys=[0,362,710,1086],l=xs[col],t=ys[row],r=xs[col+1],b=ys[row+1];let x0=r,y0=b,x1=-1,y1=-1,edge=0,opaque=0;
+   for(let y=t;y<b;y++)for(let x=l;x<r;x++)if(gi.data[(y*guild.width+x)*4+3]>=16){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);opaque++;if(x===l||x===r-1||y===t||y===b-1)edge++;}
+   if(edge||opaque<1000)throw Error('cut guild specialty '+id);const bw=x1-x0+1,bh=y1-y0+1,h=Math.round(w*bh/bw),pad=2,out=canvas((w+4)*3,(h+4)*3);out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(gc.cv,x0,y0,bw,bh,6,6,w*3,h*3);
+   guildRows.push({id,kind,family:'morningstar-guild',source:6,sourceBBox:[x0,y0,bw,bh],logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:Math.floor(w/2)+pad,y:h+pad},artWidth:w,artHeight:h,data:out.cv.toDataURL()});
+  }
+  return [...rows.filter(a=>a.role!=='foreground-cutout'),...rows.filter(a=>a.role==='foreground-cutout'),...innRows,...guildRows];
+ },{urls:[sources[0],sources[1],sources[3],sources[4],sources[5],sources[6]].map(f=>encode(path.join(source,f))),arch,furniture});
  const assets=rows.map(({data,...a})=>{const file=a.id+'.png';fs.writeFileSync(path.join(out,file),Buffer.from(data.split(',')[1],'base64'));return {...a,file,hdScale:3,collision:'not-defined',...(a.kind==='floor-pattern'?{repeat:true}:{})}});
  fs.writeFileSync(path.join(out,'interior-art.json'),JSON.stringify({schema:'pixel-isekai.interior-isekai-art-v1',scope:'standalone-art-only',logicalTileSize:16,hdScale:3,sources:sources.map(file=>({file,sha256:sha(path.join(source,file))})),assets},null,2)+'\n');
  return assets;
