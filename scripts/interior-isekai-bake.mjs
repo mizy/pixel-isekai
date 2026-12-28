@@ -8,7 +8,7 @@ const root='art-source/interior-isekai-v1';
 // Widths are logical pixels (16px / tile); keep the sprite aspect ratio.
 const arch=[['wall_plain',64],['wall_window',64],['wall_open_arch',64],['column',18],['rail',64],['rail_corner',56],['stair_up_north',64],['stair_landing',64],['high_arch_moon_deer',72],['wood_door',32],['crystal_pendant',19],['wall_lantern',18]];
 const furniture=[['round_table',40],['chair_front',22],['bench',48],['double_bed',55],['bookcase',47],['potion_cabinet',47],['bar_counter',96],['chest_drawer',40],['hearth',52],['chest_small',20],['chest_large',34],['flower_planter',23],['writing_desk',64]];
-const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png'];
+const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png','compact-wall-atlas.png'];
 const encode=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 export async function bakeInterior(out=path.join(root,'baked'),source=root){
@@ -66,8 +66,29 @@ export async function bakeInterior(out=path.join(root,'baked'),source=root){
    const out=canvas((w+4)*3,(h+4)*3);out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(sc.cv,x0,y0,bw,bh,(pad+dx)*3,(pad+dy)*3,dw*3,dh*3);
    rows.push({id,kind:'architecture',source:3,sourceBBox:[x0,y0,bw,bh],logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:w/2+pad,y:h+pad},artWidth:w,artHeight:h,profile:{footprint:[4,6],entry:n?'north':'south',guarded:n?'south':'sides',pairedWith:n?'stair_link_lower':'stair_link_upper',content:[dx,dy,dw,dh]},data:out.cv.toDataURL()});
   }
-  return rows;
- },{urls:[sources[0],sources[1],sources[3]].map(f=>encode(path.join(source,f))),arch,furniture});
+  // Compact floor-link doorways and continuous wall runs. Crop whole sprites
+  // separately, then derive repeat strips from the matching wall art itself.
+  const wall=a[3],wc=canvas(wall.width,wall.height);wc.cx.drawImage(wall,0,0);const wd=wc.cx.getImageData(0,0,wall.width,wall.height);
+  if(wall.width!==1536||wall.height!==1024)throw Error('compact atlas changed size');
+  for(let i=3;i<wd.data.length;i+=4)if(wd.data[i]<16)wd.data[i]=0;wc.cx.putImageData(wd,0,0);
+  const wallSpecs=[['short_stair_portal_up',64],['short_stair_portal_down',64],['wall_north_panel',64],['wall_west_end',18],['wall_east_end',18],['wall_foreground_cutaway',64]];
+  for(let n=0;n<wallSpecs.length;n++){
+   const [id,w]=wallSpecs[n],l=n%3*512,t=Math.floor(n/3)*512,r=l+512,b=t+512;let x0=r,y0=b,x1=-1,y1=-1,edge=0;
+   for(let y=t;y<b;y++)for(let x=l;x<r;x++)if(wd.data[(y*wall.width+x)*4+3]>=16){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);if(x===l||x===r-1||y===t||y===b-1)edge++;}
+   if(edge||x1<x0||y1<y0)throw Error('cut compact wall module '+id);
+   const bw=x1-x0+1,bh=y1-y0+1,h=Math.round(w*bh/bw),pad=2,out=canvas((w+4)*3,(h+4)*3);
+   out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(wc.cv,x0,y0,bw,bh,6,6,w*3,h*3);
+   rows.push({id,kind:'architecture',source:4,sourceBBox:[x0,y0,bw,bh],logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:w/2+pad,y:h+pad},artWidth:w,artHeight:h,...(n<2?{profile:{visual:'north-wall-short-stair-portal',frameWidth:64,clearWidth:28,approach:'south',pairedWith:n?'short_stair_portal_up':'short_stair_portal_down'}}:{}),data:out.cv.toDataURL()});
+   if(n<2){const frame=canvas((w+4)*3,(h+4)*3);frame.cx.drawImage(out.cv,0,0);frame.cx.setTransform(3,0,0,3,6,6);frame.cx.globalCompositeOperation='destination-out';frame.cx.beginPath();frame.cx.moveTo(19,32);frame.cx.quadraticCurveTo(20,24,32,21);frame.cx.quadraticCurveTo(44,24,45,32);frame.cx.lineTo(45,67);frame.cx.lineTo(19,67);frame.cx.closePath();frame.cx.fill();frame.cx.globalCompositeOperation='source-over';rows.push({id:n?'short_stair_frame_down':'short_stair_frame_up',kind:'architecture',source:4,sourceBBox:[x0,y0,bw,bh],derivedFrom:id,role:'foreground-cutout',logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:w/2+pad,y:h+pad},artWidth:w,artHeight:h,data:frame.cv.toDataURL()});}
+  }
+  // The repeat pieces are intentionally derived from inside the whole wall
+  // source bounds: each has exactly one modular 16px increment. They are
+  // opaque to the joining axis instead of including end columns.
+  const repeat=[['wall_north_run',[1160,67,183,366],32,64,'x','wall_north_panel'],['wall_west_run',[225,675,92,92],16,16,'y','wall_west_end'],['wall_east_run',[708,675,92,92],16,16,'y','wall_east_end']];
+  for(const [id,box,w,h,axis,parent] of repeat){const out=canvas((w+4)*3,(h+4)*3);out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(wc.cv,...box,6,6,w*3,h*3);
+   rows.push({id,kind:'architecture',source:4,sourceBBox:box,derivedFrom:parent,repeatAxis:axis,logicalWidth:w+4,logicalHeight:h+4,pad:2,anchor:{x:w/2+2,y:h+2},artWidth:w,artHeight:h,data:out.cv.toDataURL()});}
+  return [...rows.filter(a=>a.role!=='foreground-cutout'),...rows.filter(a=>a.role==='foreground-cutout')];
+ },{urls:[sources[0],sources[1],sources[3],sources[4]].map(f=>encode(path.join(source,f))),arch,furniture});
  const assets=rows.map(({data,...a})=>{const file=a.id+'.png';fs.writeFileSync(path.join(out,file),Buffer.from(data.split(',')[1],'base64'));return {...a,file,hdScale:3,collision:'not-defined',...(a.kind==='floor-pattern'?{repeat:true}:{})}});
  fs.writeFileSync(path.join(out,'interior-art.json'),JSON.stringify({schema:'pixel-isekai.interior-isekai-art-v1',scope:'standalone-art-only',logicalTileSize:16,hdScale:3,sources:sources.map(file=>({file,sha256:sha(path.join(source,file))})),assets},null,2)+'\n');
  return assets;

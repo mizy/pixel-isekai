@@ -19,6 +19,10 @@
     {
       "file": "stair-link-atlas.png",
       "sha256": "e670c03528aec29471d9fac064119cde8b5642fee9e5c8372dbff2c03f7ff550"
+    },
+    {
+      "file": "compact-wall-atlas.png",
+      "sha256": "d90cc1db9637e7aa1ee1f20e577e556af00bc10193267cad4079f2815ebe950b"
     }
   ],
   "assets": [
@@ -760,6 +764,283 @@
         ]
       },
       "file": "stair_link_upper.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_portal_up",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        88,
+        66,
+        367,
+        367
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "profile": {
+        "visual": "north-wall-short-stair-portal",
+        "frameWidth": 64,
+        "clearWidth": 28,
+        "approach": "south",
+        "pairedWith": "short_stair_portal_down"
+      },
+      "file": "short_stair_portal_up.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_portal_down",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        585,
+        66,
+        367,
+        367
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "profile": {
+        "visual": "north-wall-short-stair-portal",
+        "frameWidth": 64,
+        "clearWidth": 28,
+        "approach": "south",
+        "pairedWith": "short_stair_portal_up"
+      },
+      "file": "short_stair_portal_down.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_north_panel",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        1081,
+        67,
+        369,
+        366
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 67,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 65
+      },
+      "artWidth": 64,
+      "artHeight": 63,
+      "file": "wall_north_panel.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_west_end",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        215,
+        558,
+        103,
+        402
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 74,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 72
+      },
+      "artWidth": 18,
+      "artHeight": 70,
+      "file": "wall_west_end.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_east_end",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        705,
+        558,
+        104,
+        402
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 74,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 72
+      },
+      "artWidth": 18,
+      "artHeight": 70,
+      "file": "wall_east_end.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_foreground_cutaway",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        1084,
+        734,
+        367,
+        153
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 31,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 29
+      },
+      "artWidth": 64,
+      "artHeight": 27,
+      "file": "wall_foreground_cutaway.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_north_run",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        1160,
+        67,
+        183,
+        366
+      ],
+      "derivedFrom": "wall_north_panel",
+      "repeatAxis": "x",
+      "logicalWidth": 36,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 66
+      },
+      "artWidth": 32,
+      "artHeight": 64,
+      "file": "wall_north_run.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_west_run",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        225,
+        675,
+        92,
+        92
+      ],
+      "derivedFrom": "wall_west_end",
+      "repeatAxis": "y",
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 18
+      },
+      "artWidth": 16,
+      "artHeight": 16,
+      "file": "wall_west_run.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_east_run",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        708,
+        675,
+        92,
+        92
+      ],
+      "derivedFrom": "wall_east_end",
+      "repeatAxis": "y",
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 18
+      },
+      "artWidth": 16,
+      "artHeight": 16,
+      "file": "wall_east_run.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_frame_up",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        88,
+        66,
+        367,
+        367
+      ],
+      "derivedFrom": "short_stair_portal_up",
+      "role": "foreground-cutout",
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "file": "short_stair_frame_up.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_frame_down",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        585,
+        66,
+        367,
+        367
+      ],
+      "derivedFrom": "short_stair_portal_down",
+      "role": "foreground-cutout",
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "file": "short_stair_frame_down.png",
       "hdScale": 3,
       "collision": "not-defined"
     }
