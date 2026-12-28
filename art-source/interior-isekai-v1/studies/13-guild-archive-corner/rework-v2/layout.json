@@ -1,0 +1,284 @@
+{
+  "scope": "offline-art-study-only",
+  "id": "morningstar-guild-archive-v2",
+  "canvas": [
+    480,
+    270
+  ],
+  "floor": [
+    64,
+    80,
+    352,
+    152
+  ],
+  "floorMaterial": "floor_pale_wood",
+  "door": {
+    "at": [
+      376,
+      232
+    ],
+    "width": 40
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "rugs": [
+    {
+      "rect": [
+        78,
+        150,
+        90,
+        70
+      ],
+      "color": "#35686c"
+    },
+    {
+      "rect": [
+        191,
+        153,
+        110,
+        66
+      ],
+      "color": "#586e92"
+    },
+    {
+      "rect": [
+        355,
+        173,
+        48,
+        53
+      ],
+      "color": "#637d79"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "guild_compass_banner",
+      "at": [
+        157,
+        77
+      ],
+      "scale": 1
+    },
+    {
+      "id": "guild_shield_crest",
+      "at": [
+        232,
+        75
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        337,
+        76
+      ],
+      "scale": 0.85
+    }
+  ],
+  "props": [
+    {
+      "id": "guild_scroll_archive",
+      "at": [
+        94,
+        135
+      ]
+    },
+    {
+      "id": "guild_scroll_archive",
+      "at": [
+        147,
+        135
+      ]
+    },
+    {
+      "id": "bookcase",
+      "at": [
+        201,
+        129
+      ]
+    },
+    {
+      "id": "guild_map_basket",
+      "at": [
+        234,
+        140
+      ]
+    },
+    {
+      "id": "guild_dispatch_chest",
+      "at": [
+        81,
+        160
+      ]
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        170,
+        156
+      ]
+    },
+    {
+      "id": "guild_reception_counter",
+      "at": [
+        121,
+        213
+      ],
+      "top": [
+        {
+          "id": "guild_registration_ledger",
+          "at": [
+            121,
+            183
+          ]
+        },
+        {
+          "id": "guild_sealed_dispatch",
+          "at": [
+            149,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guild_strategy_table",
+      "at": [
+        245,
+        193
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        213,
+        208
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        278,
+        208
+      ]
+    },
+    {
+      "id": "guild_scroll_archive",
+      "at": [
+        293,
+        132
+      ]
+    },
+    {
+      "id": "writing_desk",
+      "at": [
+        363,
+        138
+      ],
+      "top": [
+        {
+          "id": "guild_registration_ledger",
+          "at": [
+            355,
+            113
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        363,
+        160
+      ]
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        326,
+        211
+      ]
+    },
+    {
+      "id": "flower_planter",
+      "at": [
+        403,
+        128
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        170,
+        152
+      ],
+      "radius": 63,
+      "color": "rgba(238,182,112,.16)"
+    },
+    {
+      "at": [
+        251,
+        98
+      ],
+      "radius": 70,
+      "color": "rgba(108,167,224,.15)"
+    },
+    {
+      "at": [
+        337,
+        106
+      ],
+      "radius": 57,
+      "color": "rgba(233,171,106,.13)"
+    }
+  ],
+  "entry": [
+    377,
+    216
+  ],
+  "bedside": [
+    188,
+    192
+  ],
+  "writing": [
+    343,
+    164
+  ],
+  "layoutIntent": {
+    "administration": "左侧档案柜列和文书前台",
+    "central": "中央战略桌和两侧讨论席",
+    "reading": "右侧独立阅读写作位",
+    "walkway": "偏右入口进入，从桌间斜向贯通"
+  },
+  "caption": "晨星公会档案室 · 装潢返工 · 离线组合预览"
+}

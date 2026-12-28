@@ -1,0 +1,251 @@
+{
+  "scope": "offline-art-study-only",
+  "id": "moon-deer-guest-suite-v2",
+  "canvas": [
+    480,
+    270
+  ],
+  "floor": [
+    112,
+    80,
+    256,
+    152
+  ],
+  "floorMaterial": "floor_honey_wood",
+  "door": {
+    "at": [
+      240,
+      232
+    ],
+    "width": 40
+  },
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ]
+  ],
+  "rugs": [
+    {
+      "rect": [
+        124,
+        124,
+        83,
+        53
+      ],
+      "color": "#617b8e"
+    },
+    {
+      "rect": [
+        221,
+        103,
+        32,
+        122
+      ],
+      "color": "#6d576e"
+    },
+    {
+      "rect": [
+        267,
+        177,
+        87,
+        40
+      ],
+      "color": "#587b80"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "wall_lantern",
+      "at": [
+        197,
+        76
+      ],
+      "scale": 0.85
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        349,
+        76
+      ],
+      "scale": 0.85
+    }
+  ],
+  "props": [
+    {
+      "id": "double_bed",
+      "at": [
+        152,
+        148
+      ]
+    },
+    {
+      "id": "chest_drawer",
+      "at": [
+        196,
+        126
+      ]
+    },
+    {
+      "id": "flower_planter",
+      "at": [
+        126,
+        117
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        149,
+        211
+      ]
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "at": [
+        183,
+        204
+      ]
+    },
+    {
+      "id": "chest_small",
+      "at": [
+        202,
+        219
+      ]
+    },
+    {
+      "id": "bookcase",
+      "at": [
+        277,
+        128
+      ]
+    },
+    {
+      "id": "writing_desk",
+      "at": [
+        330,
+        142
+      ],
+      "top": [
+        {
+          "id": "tower_open_spellbook",
+          "at": [
+            322,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        330,
+        165
+      ]
+    },
+    {
+      "id": "round_table",
+      "at": [
+        295,
+        196
+      ],
+      "top": [
+        {
+          "id": "tavern_ale_mugs",
+          "at": [
+            295,
+            176
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        269,
+        210
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        322,
+        216
+      ]
+    },
+    {
+      "id": "flower_planter",
+      "at": [
+        350,
+        218
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        197,
+        105
+      ],
+      "radius": 67,
+      "color": "rgba(243,179,102,.19)"
+    },
+    {
+      "at": [
+        348,
+        106
+      ],
+      "radius": 52,
+      "color": "rgba(243,179,102,.16)"
+    },
+    {
+      "at": [
+        144,
+        95
+      ],
+      "radius": 48,
+      "color": "rgba(116,178,211,.11)"
+    }
+  ],
+  "entry": [
+    240,
+    216
+  ],
+  "bedside": [
+    210,
+    154
+  ],
+  "writing": [
+    311,
+    155
+  ],
+  "layoutIntent": {
+    "bedroom": "西侧就寝、收纳与出行换装",
+    "office": "东北角书写及阅读",
+    "lounge": "东南角双人茶歇",
+    "walkway": "中部南北40px视觉通路贯通"
+  },
+  "caption": "醉月鹿客房 · 装潢返工 · 离线组合预览",
+  "visualAisle": [
+    218,
+    254
+  ]
+}
