@@ -1,0 +1,368 @@
+{
+  "schema": "pixel-isekai.town-interior-art.v1",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "scope": "standalone-art-only",
+  "assets": [
+    {
+      "id": "wood_floor",
+      "file": "wood_floor.png",
+      "kind": "tile",
+      "group": "town_common",
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "ox": 0,
+      "oy": 0,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wood_floor_worn",
+      "file": "wood_floor_worn.png",
+      "kind": "tile",
+      "group": "town_common",
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "ox": 0,
+      "oy": 0,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wood_floor_knot",
+      "file": "wood_floor_knot.png",
+      "kind": "tile",
+      "group": "town_common",
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "ox": 0,
+      "oy": 0,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stone_floor",
+      "file": "stone_floor.png",
+      "kind": "tile",
+      "group": "town_common",
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "ox": 0,
+      "oy": 0,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stone_floor_crack",
+      "file": "stone_floor_crack.png",
+      "kind": "tile",
+      "group": "town_common",
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "ox": 0,
+      "oy": 0,
+      "collision": "not-defined"
+    },
+    {
+      "id": "timber_wall",
+      "file": "timber_wall.png",
+      "kind": "wall-tile",
+      "group": "town_common",
+      "logicalWidth": 16,
+      "logicalHeight": 32,
+      "anchor": {
+        "x": 0,
+        "y": 32
+      },
+      "ox": 0,
+      "oy": -32,
+      "collision": "not-defined"
+    },
+    {
+      "id": "timber_post",
+      "file": "timber_post.png",
+      "kind": "wall-overlay",
+      "group": "town_common",
+      "logicalWidth": 14,
+      "logicalHeight": 35,
+      "anchor": {
+        "x": 7,
+        "y": 33
+      },
+      "ox": -7,
+      "oy": -33,
+      "collision": "not-defined"
+    },
+    {
+      "id": "warm_window",
+      "file": "warm_window.png",
+      "kind": "wall-overlay",
+      "group": "town_common",
+      "logicalWidth": 36,
+      "logicalHeight": 34,
+      "anchor": {
+        "x": 18,
+        "y": 32
+      },
+      "ox": -18,
+      "oy": -32,
+      "collision": "not-defined"
+    },
+    {
+      "id": "arch_trim",
+      "file": "arch_trim.png",
+      "kind": "wall-overlay",
+      "group": "town_common",
+      "logicalWidth": 48,
+      "logicalHeight": 42,
+      "anchor": {
+        "x": 24,
+        "y": 40
+      },
+      "ox": -24,
+      "oy": -40,
+      "collision": "not-defined"
+    },
+    {
+      "id": "long_table",
+      "file": "long_table.png",
+      "kind": "prop",
+      "group": "town_common",
+      "logicalWidth": 66,
+      "logicalHeight": 36,
+      "anchor": {
+        "x": 33,
+        "y": 34
+      },
+      "ox": -33,
+      "oy": -34,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bench",
+      "file": "bench.png",
+      "kind": "prop",
+      "group": "town_common",
+      "logicalWidth": 52,
+      "logicalHeight": 22,
+      "anchor": {
+        "x": 26,
+        "y": 20
+      },
+      "ox": -26,
+      "oy": -20,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stool",
+      "file": "stool.png",
+      "kind": "prop",
+      "group": "town_common",
+      "logicalWidth": 24,
+      "logicalHeight": 24,
+      "anchor": {
+        "x": 12,
+        "y": 22
+      },
+      "ox": -12,
+      "oy": -22,
+      "collision": "not-defined"
+    },
+    {
+      "id": "book_cabinet",
+      "file": "book_cabinet.png",
+      "kind": "prop",
+      "group": "town_common",
+      "logicalWidth": 44,
+      "logicalHeight": 48,
+      "anchor": {
+        "x": 22,
+        "y": 46
+      },
+      "ox": -22,
+      "oy": -46,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wood_crate",
+      "file": "wood_crate.png",
+      "kind": "prop",
+      "group": "town_common",
+      "logicalWidth": 32,
+      "logicalHeight": 28,
+      "anchor": {
+        "x": 16,
+        "y": 26
+      },
+      "ox": -16,
+      "oy": -26,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_sconce",
+      "file": "wall_sconce.png",
+      "kind": "wall-overlay",
+      "group": "town_common",
+      "logicalWidth": 18,
+      "logicalHeight": 28,
+      "anchor": {
+        "x": 9,
+        "y": 25
+      },
+      "ox": -9,
+      "oy": -25,
+      "collision": "not-defined"
+    },
+    {
+      "id": "notice_papers",
+      "file": "notice_papers.png",
+      "kind": "floor-decal",
+      "group": "town_common",
+      "logicalWidth": 28,
+      "logicalHeight": 18,
+      "anchor": {
+        "x": 14,
+        "y": 16
+      },
+      "ox": -14,
+      "oy": -16,
+      "collision": "not-defined"
+    },
+    {
+      "id": "mug_set",
+      "file": "mug_set.png",
+      "kind": "prop-overlay",
+      "group": "town_common",
+      "logicalWidth": 28,
+      "logicalHeight": 18,
+      "anchor": {
+        "x": 14,
+        "y": 17
+      },
+      "ox": -14,
+      "oy": -17,
+      "collision": "not-defined"
+    },
+    {
+      "id": "cloak_rack",
+      "file": "cloak_rack.png",
+      "kind": "wall-overlay",
+      "group": "town_common",
+      "logicalWidth": 38,
+      "logicalHeight": 35,
+      "anchor": {
+        "x": 19,
+        "y": 33
+      },
+      "ox": -19,
+      "oy": -33,
+      "collision": "not-defined"
+    },
+    {
+      "id": "blue_rug",
+      "file": "blue_rug.png",
+      "kind": "floor-decal",
+      "group": "guild",
+      "logicalWidth": 48,
+      "logicalHeight": 112,
+      "anchor": {
+        "x": 24,
+        "y": 110
+      },
+      "ox": -24,
+      "oy": -110,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_crest",
+      "file": "guild_crest.png",
+      "kind": "wall-overlay",
+      "group": "guild",
+      "logicalWidth": 30,
+      "logicalHeight": 34,
+      "anchor": {
+        "x": 15,
+        "y": 31
+      },
+      "ox": -15,
+      "oy": -31,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_banner",
+      "file": "guild_banner.png",
+      "kind": "wall-overlay",
+      "group": "guild",
+      "logicalWidth": 36,
+      "logicalHeight": 49,
+      "anchor": {
+        "x": 18,
+        "y": 47
+      },
+      "ox": -18,
+      "oy": -47,
+      "collision": "not-defined"
+    },
+    {
+      "id": "quest_board",
+      "file": "quest_board.png",
+      "kind": "prop",
+      "group": "guild",
+      "logicalWidth": 50,
+      "logicalHeight": 52,
+      "anchor": {
+        "x": 25,
+        "y": 50
+      },
+      "ox": -25,
+      "oy": -50,
+      "collision": "not-defined"
+    },
+    {
+      "id": "reception_counter",
+      "file": "reception_counter.png",
+      "kind": "prop",
+      "group": "guild",
+      "logicalWidth": 86,
+      "logicalHeight": 42,
+      "anchor": {
+        "x": 43,
+        "y": 40
+      },
+      "ox": -43,
+      "oy": -40,
+      "collision": "not-defined"
+    },
+    {
+      "id": "ledger",
+      "file": "ledger.png",
+      "kind": "prop-overlay",
+      "group": "guild",
+      "logicalWidth": 28,
+      "logicalHeight": 18,
+      "anchor": {
+        "x": 14,
+        "y": 16
+      },
+      "ox": -14,
+      "oy": -16,
+      "collision": "not-defined"
+    }
+  ]
+}
