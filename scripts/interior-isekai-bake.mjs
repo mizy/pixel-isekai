@@ -8,7 +8,7 @@ const root='art-source/interior-isekai-v1';
 // Widths are logical pixels (16px / tile); keep the sprite aspect ratio.
 const arch=[['wall_plain',64],['wall_window',64],['wall_open_arch',64],['column',18],['rail',64],['rail_corner',56],['stair_up_north',64],['stair_landing',64],['high_arch_moon_deer',72],['wood_door',32],['crystal_pendant',19],['wall_lantern',18]];
 const furniture=[['round_table',40],['chair_front',22],['bench',48],['double_bed',55],['bookcase',47],['potion_cabinet',47],['bar_counter',96],['chest_drawer',40],['hearth',52],['chest_small',20],['chest_large',34],['flower_planter',23],['writing_desk',64]];
-const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png','compact-wall-atlas.png'];
+const sources=['architecture-atlas.png','furniture-atlas.png','style-reference.png','stair-link-atlas.png','compact-wall-atlas.png','tavern-specialty-atlas.png'];
 const encode=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 export async function bakeInterior(out=path.join(root,'baked'),source=root){
@@ -87,8 +87,21 @@ export async function bakeInterior(out=path.join(root,'baked'),source=root){
   const repeat=[['wall_north_run',[1160,67,183,366],32,64,'x','wall_north_panel'],['wall_west_run',[225,675,92,92],16,16,'y','wall_west_end'],['wall_east_run',[708,675,92,92],16,16,'y','wall_east_end']];
   for(const [id,box,w,h,axis,parent] of repeat){const out=canvas((w+4)*3,(h+4)*3);out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(wc.cv,...box,6,6,w*3,h*3);
    rows.push({id,kind:'architecture',source:4,sourceBBox:box,derivedFrom:parent,repeatAxis:axis,logicalWidth:w+4,logicalHeight:h+4,pad:2,anchor:{x:w/2+2,y:h+2},artWidth:w,artHeight:h,data:out.cv.toDataURL()});}
-  return [...rows.filter(a=>a.role!=='foreground-cutout'),...rows.filter(a=>a.role==='foreground-cutout')];
- },{urls:[sources[0],sources[1],sources[3],sources[4]].map(f=>encode(path.join(source,f))),arch,furniture});
+  // Tavern specialty assets belong to the same library, with independent
+  // props for tabletop composition and wall decoration separate from furniture.
+  const inn=a[4],ic=canvas(inn.width,inn.height);ic.cx.drawImage(inn,0,0);const ink=ic.cx.getImageData(0,0,inn.width,inn.height);
+  if(inn.width!==1448||inn.height!==1086)throw Error('tavern specialty atlas changed');
+  for(let i=3;i<ink.data.length;i+=4)if(ink.data[i]<16)ink.data[i]=0;ic.cx.putImageData(ink,0,0);
+  const innSpecs=[['tavern_moon_deer_sign',30,'wall-decor'],['tavern_soup_cauldron',35,'furniture'],['tavern_soup_bowl',11,'prop'],['tavern_serving_tray',25,'prop'],['tavern_ale_mugs',17,'prop'],['tavern_barrel_rack',43,'furniture'],['tavern_ingredient_sacks',26,'prop'],['tavern_prep_table',53,'furniture'],['tavern_bread_basket',21,'prop'],['tavern_pantry_shelf',38,'wall-decor'],['tavern_firewood_basket',27,'prop'],['tavern_traveler_pack',22,'prop']];
+  const innRows=[];for(let n=0;n<innSpecs.length;n++){
+   const [id,w,kind]=innSpecs[n],l=n%4*362,t=Math.floor(n/4)*362,r=l+362,b=t+362;let x0=r,y0=b,x1=-1,y1=-1,edge=0,opaque=0;
+   for(let y=t;y<b;y++)for(let x=l;x<r;x++)if(ink.data[(y*inn.width+x)*4+3]>=16){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);opaque++;if(x===l||x===r-1||y===t||y===b-1)edge++;}
+   if(edge||opaque<1000)throw Error('cut tavern specialty '+id);const bw=x1-x0+1,bh=y1-y0+1,h=Math.round(w*bh/bw),pad=2,out=canvas((w+4)*3,(h+4)*3);
+   out.cx.imageSmoothingEnabled=true;out.cx.imageSmoothingQuality='high';out.cx.drawImage(ic.cv,x0,y0,bw,bh,6,6,w*3,h*3);
+   innRows.push({id,kind,family:'moon-deer-tavern',source:5,sourceBBox:[x0,y0,bw,bh],logicalWidth:w+4,logicalHeight:h+4,pad,anchor:{x:Math.floor(w/2)+pad,y:h+pad},artWidth:w,artHeight:h,data:out.cv.toDataURL()});
+  }
+  return [...rows.filter(a=>a.role!=='foreground-cutout'),...rows.filter(a=>a.role==='foreground-cutout'),...innRows];
+ },{urls:[sources[0],sources[1],sources[3],sources[4],sources[5]].map(f=>encode(path.join(source,f))),arch,furniture});
  const assets=rows.map(({data,...a})=>{const file=a.id+'.png';fs.writeFileSync(path.join(out,file),Buffer.from(data.split(',')[1],'base64'));return {...a,file,hdScale:3,collision:'not-defined',...(a.kind==='floor-pattern'?{repeat:true}:{})}});
  fs.writeFileSync(path.join(out,'interior-art.json'),JSON.stringify({schema:'pixel-isekai.interior-isekai-art-v1',scope:'standalone-art-only',logicalTileSize:16,hdScale:3,sources:sources.map(file=>({file,sha256:sha(path.join(source,file))})),assets},null,2)+'\n');
  return assets;

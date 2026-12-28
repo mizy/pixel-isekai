@@ -23,6 +23,10 @@
     {
       "file": "compact-wall-atlas.png",
       "sha256": "d90cc1db9637e7aa1ee1f20e577e556af00bc10193267cad4079f2815ebe950b"
+    },
+    {
+      "file": "tavern-specialty-atlas.png",
+      "sha256": "773dd92950bbcda8a5ad962e3abf9d096dff403d76a67602c9492fa19e35ec11"
     }
   ],
   "assets": [
@@ -1041,6 +1045,294 @@
       "artWidth": 64,
       "artHeight": 64,
       "file": "short_stair_frame_down.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_moon_deer_sign",
+      "kind": "wall-decor",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        34,
+        39,
+        302,
+        300
+      ],
+      "logicalWidth": 34,
+      "logicalHeight": 34,
+      "pad": 2,
+      "anchor": {
+        "x": 17,
+        "y": 32
+      },
+      "artWidth": 30,
+      "artHeight": 30,
+      "file": "tavern_moon_deer_sign.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_soup_cauldron",
+      "kind": "furniture",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        420,
+        39,
+        247,
+        279
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 42
+      },
+      "artWidth": 35,
+      "artHeight": 40,
+      "file": "tavern_soup_cauldron.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_soup_bowl",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        801,
+        105,
+        185,
+        189
+      ],
+      "logicalWidth": 15,
+      "logicalHeight": 15,
+      "pad": 2,
+      "anchor": {
+        "x": 7,
+        "y": 13
+      },
+      "artWidth": 11,
+      "artHeight": 11,
+      "file": "tavern_soup_bowl.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_serving_tray",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        1087,
+        89,
+        332,
+        209
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "artWidth": 25,
+      "artHeight": 16,
+      "file": "tavern_serving_tray.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_ale_mugs",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        32,
+        443,
+        304,
+        194
+      ],
+      "logicalWidth": 21,
+      "logicalHeight": 15,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 13
+      },
+      "artWidth": 17,
+      "artHeight": 11,
+      "file": "tavern_ale_mugs.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_barrel_rack",
+      "kind": "furniture",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        386,
+        382,
+        313,
+        318
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 48,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 46
+      },
+      "artWidth": 43,
+      "artHeight": 44,
+      "file": "tavern_barrel_rack.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_ingredient_sacks",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        756,
+        450,
+        278,
+        202
+      ],
+      "logicalWidth": 30,
+      "logicalHeight": 23,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 21
+      },
+      "artWidth": 26,
+      "artHeight": 19,
+      "file": "tavern_ingredient_sacks.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_prep_table",
+      "kind": "furniture",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        1096,
+        390,
+        323,
+        299
+      ],
+      "logicalWidth": 57,
+      "logicalHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "artWidth": 53,
+      "artHeight": 49,
+      "file": "tavern_prep_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_bread_basket",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        24,
+        811,
+        321,
+        199
+      ],
+      "logicalWidth": 25,
+      "logicalHeight": 17,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 15
+      },
+      "artWidth": 21,
+      "artHeight": 13,
+      "file": "tavern_bread_basket.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_pantry_shelf",
+      "kind": "wall-decor",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        390,
+        741,
+        316,
+        306
+      ],
+      "logicalWidth": 42,
+      "logicalHeight": 41,
+      "pad": 2,
+      "anchor": {
+        "x": 21,
+        "y": 39
+      },
+      "artWidth": 38,
+      "artHeight": 37,
+      "file": "tavern_pantry_shelf.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_firewood_basket",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        755,
+        793,
+        290,
+        222
+      ],
+      "logicalWidth": 31,
+      "logicalHeight": 25,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 23
+      },
+      "artWidth": 27,
+      "artHeight": 21,
+      "file": "tavern_firewood_basket.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        1123,
+        754,
+        278,
+        289
+      ],
+      "logicalWidth": 26,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 25
+      },
+      "artWidth": 22,
+      "artHeight": 23,
+      "file": "tavern_traveler_pack.png",
       "hdScale": 3,
       "collision": "not-defined"
     }
