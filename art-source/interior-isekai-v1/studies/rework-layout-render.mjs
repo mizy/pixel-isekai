@@ -15,6 +15,8 @@ assert.equal(layout.walls.reduce((a,[,w])=>a+w,0),fw);
 for(const p of layout.props){const a=lookup.get(p.id);assert(a,p.id);assert(p.at[0]>=fx&&p.at[0]<=fx+fw&&p.at[1]>=fy&&p.at[1]<=fy+fh,p.id);for(const t of p.top??[])assert(lookup.has(t.id),t.id);}
 if(layout.visualAisle)for(const p of layout.props){const a=lookup.get(p.id),left=p.at[0]-a.anchor.x+a.pad,right=left+a.artWidth;assert(right<=layout.visualAisle[0]||left>=layout.visualAisle[1],'visual central aisle blocked: '+p.id);}
 for(const marker of [layout.entry,layout.bedside,layout.writing])assert(marker[0]>=fx&&marker[0]<=fx+fw&&marker[1]>=fy&&marker[1]<=fy+fh,'viewpoint outside floor');
+for(const p of layout.floorPatches??[]){const [x,y,w,h]=p.rect;assert(lookup.has(p.material)&&x>=fx&&y>=fy&&x+w<=fx+fw&&y+h<=fy+fh,'floor patch outside floor');}
+for(const p of layout.floorMarks??[]){const [x,y]=p.at;const r=p.radius;assert(r>5&&x-r>=fx&&x+r<=fx+fw&&y-r>=fy&&y+r<=fy+fh,'floor mark outside floor');}
 const all=spec.assets.map(a=>({...a,data:'data:image/png;base64,'+fs.readFileSync(path.join(root,a.file)).toString('base64')}));
 let html=compactIsekaiHTML(root,repo,'ground');
 html=html.replace(/const assets=\[.*?\],sources=/s,'const assets='+JSON.stringify(all)+',sources=');
@@ -24,6 +26,8 @@ const refined=${JSON.stringify(layout)};
 function drawRefined(mode){
  const [x,y,w,h]=refined.floor, space={x,y,w,h,material:refined.floorMaterial,door:{x:refined.door.at[0],y:refined.door.at[1],width:refined.door.width}};
  build(1,false,space,refined.walls);
+ for(const patch of refined.floorPatches??[])tile(patch.material,...patch.rect);
+ for(const mark of refined.floorMarks??[]){const [x,y]=mark.at;const r=mark.radius;c.save();c.strokeStyle=mark.color;c.lineWidth=1;for(const rr of [r,r-5]){c.beginPath();c.arc(x,y,rr,0,2*Math.PI);c.stroke()}for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(x+Math.cos(a)*(r-13),y+Math.sin(a)*(r-13));c.lineTo(x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5));c.stroke()}c.restore();}
  for(const g of refined.rugs)rug(...g.rect,g.color);
  for(const p of refined.wallHangs)put(p.id,...p.at,p.scale??1);
  const pos=mode==='refinedEntry'?refined.entry:mode==='refinedBed'?refined.bedside:refined.writing;

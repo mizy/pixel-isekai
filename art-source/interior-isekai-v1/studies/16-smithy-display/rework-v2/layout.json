@@ -1,0 +1,27 @@
+{
+  "scope":"offline-art-study-only","id":"morningstar-smithy-workshop-v2","caption":"晨星铁匠铺 · 工艺与陈列 · 离线组合预览",
+  "canvas":[480,270],"floor":[80,80,320,152],"floorMaterial":"floor_smithy_worn_stone",
+  "door":{"at":[311,232],"width":48},
+  "walls":[["wall_north_panel",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32],["wall_north_panel",64],["wall_north_run",32],["wall_north_run",32]],
+  "floorPatches":[{"rect":[88,93,114,130],"material":"floor_gray_stone"},{"rect":[332,90,60,132],"material":"floor_gray_stone"}],
+  "rugs":[],
+  "wallHangs":[{"id":"smithy_anvil_sign","at":[112,79],"scale":1},{"id":"smithy_tool_rack","at":[233,78],"scale":1},{"id":"wall_lantern","at":[360,79],"scale":0.85}],
+  "props":[
+    {"id":"smithy_hearth_forge","at":[132,143]},
+    {"id":"smithy_charcoal_bin","at":[94,174]},
+    {"id":"smithy_closed_bellows","at":[130,181]},
+    {"id":"smithy_water_barrel","at":[183,144]},
+    {"id":"smithy_ore_crate","at":[94,212]},
+    {"id":"smithy_anvil_stump","at":[181,211]},
+    {"id":"smithy_workbench","at":[244,144],"top":[{"id":"smithy_iron_ingots","at":[231,117]},{"id":"smithy_utility_tray","at":[254,118]}]},
+    {"id":"smithy_ore_crate","at":[224,178]},
+    {"id":"smithy_copper_lantern","at":[258,203]},
+    {"id":"smithy_workbench","at":[358,144],"top":[{"id":"smithy_utility_tray","at":[358,119]},{"id":"smithy_iron_ingots","at":[378,118]}]},
+    {"id":"chair_front","at":[358,178]},
+    {"id":"chest_large","at":[381,209]},
+    {"id":"bench","at":[348,219]}
+  ],
+  "lights":[{"at":[131,126],"radius":75,"color":"rgba(249,113,36,.34)"},{"at":[245,115],"radius":45,"color":"rgba(232,164,83,.12)"},{"at":[360,105],"radius":52,"color":"rgba(236,171,91,.16)"}],
+  "entry":[310,216],"bedside":[208,210],"writing":[307,151],
+  "layoutIntent":{"hotZone":"西侧炉、风箱、炭箱、水桶和砧座成一条工艺链","workbench":"中部工作台整理金属原料","shop":"东侧陈列、检查与收纳","walkway":"从偏右门进入，避开炉火，能靠近两个工作区"}
+}

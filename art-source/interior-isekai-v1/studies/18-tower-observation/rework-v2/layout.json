@@ -1,0 +1,26 @@
+{
+  "scope":"offline-art-study-only","id":"star-tower-observatory-v2","caption":"星辉魔法塔 · 星象观测层 · 离线组合预览",
+  "canvas":[480,270],"floor":[96,80,288,152],"floorMaterial":"floor_tower_lavender_stone",
+  "door":{"at":[240,232],"width":48},
+  "walls":[["wall_north_panel",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32],["wall_north_panel",64],["wall_north_run",32]],
+  "floorPatches":[{"rect":[189,111,102,100],"material":"floor_teal_tile"}],
+  "floorMarks":[{"at":[240,162],"radius":46,"color":"#c9b682"}],
+  "rugs":[{"rect":[108,165,75,51],"color":"#576591"},{"rect":[300,165,75,52],"color":"#615987"}],
+  "wallHangs":[{"id":"tower_celestial_relief","at":[128,76],"scale":1},{"id":"crystal_pendant","at":[240,82],"scale":0.85},{"id":"tower_celestial_relief","at":[349,76],"scale":1}],
+  "props":[
+    {"id":"tower_spellbook_shelf","at":[125,129]},
+    {"id":"potion_cabinet","at":[170,131]},
+    {"id":"tower_teaching_lectern","at":[143,173]},
+    {"id":"tower_scroll_crate","at":[119,207]},
+    {"id":"tower_gem_lantern","at":[177,215]},
+    {"id":"tower_armillary","at":[240,166]},
+    {"id":"tower_crystal_pedestal","at":[311,134]},
+    {"id":"tower_vial_shelf","at":[355,132]},
+    {"id":"tower_study_table","at":[336,188],"top":[{"id":"tower_crystal_tray","at":[349,166]},{"id":"tower_quill_scroll","at":[320,164]}]},
+    {"id":"chair_front","at":[334,215]},
+    {"id":"tower_gem_lantern","at":[374,217]}
+  ],
+  "lights":[{"at":[240,132],"radius":85,"color":"rgba(111,163,222,.19)"},{"at":[312,110],"radius":55,"color":"rgba(95,202,231,.26)"},{"at":[174,185],"radius":40,"color":"rgba(155,131,241,.14)"}],
+  "entry":[240,217],"bedside":[208,178],"writing":[302,209],
+  "layoutIntent":{"center":"星象仪与石地嵌饰是视觉核心","study":"西侧法术讲习、书籍与药柜","experiment":"东侧晶石、药剂与观测记录台","walkway":"由中央入口靠近仪器，两侧分流至书区与实验区"}
+}
