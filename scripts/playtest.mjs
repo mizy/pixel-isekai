@@ -50,7 +50,7 @@ page.on('console', (m) => {
 });
 page.on('pageerror', (e) => pageErrors.push(String(e)));
 
-const report = { base: BASE, version: 'v1.15.7', viewport, steps: [], checks: [], consoleErrors, pageErrors };
+const report = { base: BASE, version: 'v1.15.8', viewport, steps: [], checks: [], consoleErrors, pageErrors };
 let shotNo = 0;
 const shot = async (name) => {
   shotNo++;

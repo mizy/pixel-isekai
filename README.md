@@ -1,4 +1,4 @@
-# 像素尽头 · Pixel's End（v1.15.7 · 守住这一页）
+# 像素尽头 · Pixel's End（v1.15.8 · 守住这一页）
 
 本地基础版用 `pnpm dev` 启动。B 打开行囊，装备页 R 卸下或装备武器，角色页 A / D 和技能页 Enter 先预览再确认，X 撤销。详见[玩家指南](docs/design/player-guide.md)。
 
@@ -51,4 +51,5 @@ pnpm build && pnpm preview   # 或 pnpm preview --port 5184 --strictPort
 ### 项目管理
 
 - [版本记录](docs/project/releases.md) · [进度日志](docs/project/progress-log.md)
-- [任务计划](docs/project/task-plan.md) · [假设与决策记录](docs/project/assumptions.md)
+- [二级架构图](docs/project/game-system-map.md) · [唯一待办清单](docs/project/pixel-isekai-todo.md) · [两章目标与验收](docs/project/next-stage-goals.md)
+- [历版验收记录](docs/project/task-plan.md) · [假设与决策记录](docs/project/assumptions.md)

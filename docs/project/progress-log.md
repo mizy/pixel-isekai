@@ -181,7 +181,7 @@
   - `docs/design/world-bible.md`：魔力自然恢复由「1.6/s」更正为「基础 1.6/s，装备星辉护符后 2.0/s」。
   - `README.md`：头像 8→16（4×4 格），补充音效/BGM 由 WebAudio 实时合成、无外部音频文件。
   - `docs/art/asset-manifest.md`：补充 `.shots/player1-*.png`、`.shots/player2-*.png` 与两份玩家报告路径，标注 `99-failure.png` 为旧残留。
-  - `docs/project/task-plan.md`：新增 Round 5–7 状态；后续待办按 Round 5/6 剩余观察更新。
+  - `docs/project/task-plan.md`：新增 Round 5–7 状态，记录 Round 5/6 的观察结果。
   - `docs/project/progress-log.md`：新增 Round 5（verify）、Round 6（player_replay）、Round 7（交付收尾）并更新已知问题。
 - 本节点实际重跑验证（2026-12-20 21:20–21:21，工作目录 `/Users/mizy/projects/pixel-isekai`）：
   - `pnpm typecheck` → 退出 0，0 error。
