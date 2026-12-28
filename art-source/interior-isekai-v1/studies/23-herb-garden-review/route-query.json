@@ -1,0 +1,145 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "source": "createWorld full with actual loaded tileset/env/decor/lanes/guild/paving",
+  "tile": 16,
+  "sourceMain": "3c79f867c5cd5ab4c545b3e2ecbe174f0832bc33",
+  "objects": [
+    {
+      "id": "herb_garden",
+      "x": 2328,
+      "y": 3016,
+      "r": 44,
+      "label": "药草园"
+    },
+    {
+      "id": "herb_0",
+      "x": 2296,
+      "y": 2986,
+      "r": 16,
+      "label": "月光草"
+    },
+    {
+      "id": "herb_1",
+      "x": 2344,
+      "y": 3018,
+      "r": 16,
+      "label": "月光草"
+    },
+    {
+      "id": "herb_2",
+      "x": 2312,
+      "y": 3050,
+      "r": 16,
+      "label": "月光草"
+    }
+  ],
+  "views": {
+    "herb_south_gate": {
+      "camera": [
+        2088,
+        2993,
+        480,
+        270
+      ],
+      "cachedChunks": 12
+    },
+    "herb_east_gate": {
+      "camera": [
+        2184,
+        2881,
+        480,
+        270
+      ],
+      "cachedChunks": 12
+    }
+  },
+  "errors": [],
+  "coordinates": [
+    {
+      "tile": [
+        145,
+        194
+      ],
+      "center": [
+        2328,
+        3112
+      ],
+      "kind": "grass",
+      "free": true
+    },
+    {
+      "tile": [
+        146,
+        194
+      ],
+      "center": [
+        2344,
+        3112
+      ],
+      "kind": "grass",
+      "free": true
+    },
+    {
+      "tile": [
+        145,
+        195
+      ],
+      "center": [
+        2328,
+        3128
+      ],
+      "kind": "grass",
+      "free": true
+    },
+    {
+      "tile": [
+        150,
+        188
+      ],
+      "center": [
+        2408,
+        3016
+      ],
+      "kind": "dirt",
+      "free": true
+    },
+    {
+      "tile": [
+        150,
+        189
+      ],
+      "center": [
+        2408,
+        3032
+      ],
+      "kind": "dirt",
+      "free": true
+    },
+    {
+      "tile": [
+        151,
+        188
+      ],
+      "center": [
+        2424,
+        3016
+      ],
+      "kind": "dirt",
+      "free": true
+    }
+  ],
+  "herbNpcs": [
+    {
+      "id": "vera",
+      "name": "草药师·薇拉",
+      "tx": 151.8,
+      "tz": 190.2
+    },
+    {
+      "id": "nico",
+      "name": "采药少女·妮可",
+      "tx": 147.5,
+      "tz": 192.5
+    }
+  ]
+}
