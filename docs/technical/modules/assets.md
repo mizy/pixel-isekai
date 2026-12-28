@@ -72,4 +72,10 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 
 河谷六种图集沿用 72×96 四向十六列，固定脚底或投影 84。
 
-浏览器通过 `createAssetLibrary(0,{ids,path})` 传入世界公开的酒馆图片清单和路径。可选 `Assets.innArt` 仅在整套加载完成后可用。清单请求绑定同一批次的中止信号，图片复用已有缓存与释放机制。资源失败保留室外流程。
+浏览器通过 `createAssetLibrary(0,roomSources)` 传入世界公开的各室内图片清单和路径。可选 `Assets.innArt` 仅在整套加载完成后可用。清单请求绑定同一批次的中止信号，图片复用已有缓存与释放机制。资源失败保留室外流程。
+
+`createAssetLibrary(0,roomSources)` 读取按 InteriorId 索引的房间描述，`Assets.roomArt` 每个房间独立完整成功后可用；失败不阻断室外或其他房间，旧 `innArt` 为同一酒馆资源映射的兼容引用。公会选择性发布26图，不将未使用的源素材打进运行包。
+
+`INTERIOR_ART_SOURCES` 统一登记三室ID/路径/实际引用列表供浏览器初始化，晨星铁匠铺新增23图；其他房间加载策略不变。
+
+`INTERIOR_ART_SOURCES` 增加星辉魔法塔ID与23件选用资源，沿用同批次加载及缺图退回原场景策略。

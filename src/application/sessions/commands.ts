@@ -1,6 +1,7 @@
 import type { createProjectileSweep, HitEvent, PendingSkill } from '../../combat';
 import type {
   DialogueLine,
+  InteriorId,
   Interactable,
   Monster,
   MonsterKind,
@@ -146,10 +147,10 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   openDialogue(lines: readonly DialogueLine[], onDone?: () => void): void;
   closeDialogue(runDone: boolean): void;
   openShop(npcId: string): void;
-  enterInn():boolean;
+  enterInn(id?:InteriorId):boolean;
   exitInn():boolean;
   interactInn():void;
-  restoreInn(local: Readonly<{x:number;y:number}>,home: Readonly<{x:number;y:number}>):boolean;
+  restoreInn(local: Readonly<{x:number;y:number}>,home: Readonly<{x:number;y:number}>,id?:InteriorId):boolean;
   updateInnPlay(dt:number):void;
   openValleyGate(): boolean;
   updateValleyGate(): void;

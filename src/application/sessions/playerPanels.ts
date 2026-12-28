@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
-import { TILE, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
+import { TILE, INTERIORS,interiorAtDoor, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
 import { tideExpiryImpact } from '../../world';
@@ -113,13 +113,13 @@ export function createPlayerPanels(
     const inn=session.areas.inn();
     if(inn){
       const target=inn.data.target(session.player);
-      return target?(session.input.touchMode?'':'[E] ')+({exit:'返回晨星镇',rosa:'罗莎 · 免费蘑菇汤',pip:'酒客 · 老皮'})[target]:null;
+      return target?(session.input.touchMode?'':'[E] ')+({exit:'返回晨星镇',rosa:'罗莎 · 免费蘑菇汤',pip:'酒客 · 老皮',mira:'米拉 · 公会接待',board:'委托告示板',geln:'格伦 · 铁匠',anvil:'铁匠铺熔炉',luna:'露娜 · 魔法教学'})[target]:null;
     }
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
     if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : session.valleyStoryPrompt();
     const point = session.findInteractable();
     if (!point) return null;
-    if(point.id==='tavern_door')return (session.input.touchMode?'':'[E] ')+'进入醉月鹿酒馆';
+    const room=interiorAtDoor(point.id);if(room)return (session.input.touchMode?'':'[E] ')+'进入'+INTERIORS[room].name;
     const strongholdId = point.kind === 'anchor'
       ? STRONGHOLDS.find(({ id }) => id === point.strongholdId)?.id
       : undefined;

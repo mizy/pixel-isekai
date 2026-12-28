@@ -14,5 +14,5 @@ export { strongholdIncome } from './simulation/income';
 export { createOccupation, freshStrongholds } from './strongholds/occupation';
 export { createFishingCast, FISHING_WAIT, FISHING_WINDOW, FISHING_END, type FishingPhase } from './exploration/fishing';
 export { createValleyQuery, createValleyWorld, type ValleyQuery, type ValleyWorld } from './generation/valley';
-export { MOON_DEER_ART_LAYOUT, MOON_DEER_ART_IDS, MOON_DEER_ART_PATH, paintMoonDeerBase, paintMoonDeerFurnishings, paintMoonDeerForeground, paintMoonDeerInnArt, type InteriorArtImages, type InteriorArtActor } from './interiors/moon-deer-art';
-export { createMoonDeerRoom } from './interiors/inn';
+export { MOON_DEER_ART_LAYOUT, MOON_DEER_ART_IDS, MOON_DEER_ART_PATH, MORNINGSTAR_GUILD_ART_LAYOUT, MORNINGSTAR_GUILD_ART_IDS, MORNINGSTAR_GUILD_ART_PATH, MORNINGSTAR_SMITHY_ART_LAYOUT, MORNINGSTAR_SMITHY_ART_IDS, MORNINGSTAR_SMITHY_ART_PATH, STAR_TOWER_ART_LAYOUT, STAR_TOWER_ART_IDS, STAR_TOWER_ART_PATH, INTERIOR_ART_LAYOUTS, INTERIOR_ART_SOURCES, paintInteriorArt, paintMoonDeerBase, paintMoonDeerFurnishings, paintMoonDeerForeground, paintMoonDeerInnArt, type InteriorArtImages, type InteriorArtActor } from './interiors/moon-deer-art';
+export { createMoonDeerRoom, createMorningstarGuildRoom, createMorningstarSmithyRoom, createStarTowerRoom, createInteriorRoom, type InteriorTarget } from './interiors/inn';

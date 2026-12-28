@@ -1,4 +1,4 @@
-import { loadRoom, type RoomImages, type RoomSource } from './room';
+import { loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
 import type { WildKind } from '../../data';
 declare const __FIELD_BOSS_SHEETS__: readonly string[];
 import { monsterLight, lighting } from '../atlases/monster-light';
@@ -151,6 +151,7 @@ export interface Assets {
   /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
   modern: ModernAssets | null;
   innArt?: RoomImages;
+  roomArt?: RoomArtMap;
   tileset: HTMLImageElement;
   /** AI 环境美术；缺省时世界/标题回退程序化绘制 */
   env: EnvAssets | null;
@@ -237,11 +238,11 @@ async function loadEnvAssets(
 
 type AssetProgress = (stage: 'art' | 'clips', done: number, total: number) => void;
 
-export function createAssetLibrary(idleBudget = 0, room?:RoomSource) {
+export function createAssetLibrary(idleBudget = 0, rooms?:RoomSources) {
   const cache = createImageCache(readImage, idleBudget);
   function acquire(rigSources: readonly ActorRigSource[] = [], report?: AssetProgress) {
     const images = createImageBatch(cache);
-    const ready = loadBundle(images, room, structuredClone(rigSources), (stage, done, total) => {
+    const ready = loadBundle(images, rooms, structuredClone(rigSources), (stage, done, total) => {
       if (!images.signal.aborted) report?.(stage, done, total);
     })
       .then((assets) => {
@@ -268,7 +269,7 @@ export async function loadAssets(rigSources: readonly ActorRigSource[] = []): Pr
 
 async function loadBundle(
   images: ReturnType<typeof createImageBatch>,
-  room: RoomSource|undefined, rigSources: readonly ActorRigSource[],
+  rooms: RoomSources|undefined, rigSources: readonly ActorRigSource[],
   report: AssetProgress,
 ): Promise<Assets> {
   const { loadImage, loadFirst, loadOptional } = images;
@@ -288,7 +289,7 @@ async function loadBundle(
     panel,
     icons,
     portraits,
-    innArt, tileset,
+    roomArt, tileset,
     env,
     cast,
     modernKeyart,
@@ -322,7 +323,7 @@ async function loadBundle(
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
     loadFirst([`${base}ai/portraits.png`, `${base}ui/portraits.png`]),
     // AI 地形 tileset（豆包图块 48×48 HD 拼装）优先；缺失时回退程序化 tileset
-    loadRoom(images,room), loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
+    loadRooms(images,rooms), loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
     loadEnvAssets(base, images),
     loadOptional(`${base}web/cast.webp`),
@@ -428,7 +429,7 @@ async function loadBundle(
     portraitsHd,
     cast,
     modern,
-    innArt, tileset,
+    roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
     env,
     icebolt: createFireballTexture(true),
     fireball: createFireballTexture(),

@@ -1,3 +1,4 @@
+import type { InteriorId } from '../../data';
 /**
  * DOM-free, read-only presentation snapshot contract for world and dungeon scenes.
  * Only plain values are copied; no game state, renderer, texture or DOM type is referenced.
@@ -6,7 +7,7 @@ import type { BattleParticles } from '../../graphics';
 import { launchHeight, projectileKind } from '../../data';
 import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
 
-export type SceneSnapshotId = 'world' | 'moon-deer-tavern' | 'dungeon' | 'faded-valley';
+export type SceneSnapshotId = 'world' | InteriorId | 'dungeon' | 'faded-valley';
 export type SnapshotActorKind = 'player' | 'npc' | 'monster';
 
 export interface SnapshotVec2 {

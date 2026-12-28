@@ -116,3 +116,9 @@ combatSlots(raw) 保留前三位有效且不重复的普通技能，空缺优先
 ### 猎装随机表
 
 `rollHuntWeapon(source, draw)` 接受 [0,1) 样本。按普通、精良、稀有、史诗、传奇依次分配 0–4 条，首领权重 0/20/45/30/5，精英成功掉落后 20/40/30/9/1。等概率无放回选类型，再均匀抽整数。攻击 1–3，攻速倍率加 0.03–0.12，暴击加 2–8 个百分点，普攻第三段增伤 10–30%。以上为首轮候选值。百格票面枚举只验证分段，不能证明自然游玩时长或最优配装。
+
+`INTERIORS` defines stable interior region IDs and their original exterior door/name. `isInteriorId` validates saved and scene IDs; `interiorAtDoor` provides original door lookup. No per-visit state or collision lives here.
+
+第三个稳定室内ID `morningstar-smithy` 绑定外部 `smithy_door`，不替换已有 `anvil`。所有ID通过单一表读取并校验。
+
+`star-tower` 是第四个室内 ID，绑定原 `tower_door`，原外部露娜不迁移。

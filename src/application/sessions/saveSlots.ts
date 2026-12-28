@@ -1,3 +1,4 @@
+import { INTERIORS,isInteriorId } from '../../data';
 import { nearbySaveLanding } from './saveLanding';
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
@@ -56,7 +57,7 @@ export function createSaveSlots(
       day: session.day,
       hours: session.hours,
       player: { x: pos.x, y: pos.y, dir: p.dir, level: p.level, exp: p.exp, hp: p.hp, mp: p.mp },
-      ...(inn ? {region:{id:'moon-deer-tavern' as const,x:p.x,y:p.y}} : {}),
+      ...(inn ? {region:{id:inn.id,x:p.x,y:p.y}} : {}),
       ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y}} : {}),
       skillPoints: session.skillPoints,
       skills: { ...session.skills },
@@ -163,7 +164,7 @@ export function createSaveSlots(
     session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.reconcileProgress(true);
     session.activeSlot = data.slot;
-    if(data.region?.id==='moon-deer-tavern')session.restoreInn(data.region,home);
+    if(data.region&&isInteriorId(data.region.id))session.restoreInn(data.region,home,data.region.id);
     if (visit && data.region) session.restoreValley(visit,data.region);
   }
 
@@ -204,7 +205,7 @@ export function createSaveSlots(
       session.fadeIn = 0;
       session.hintBarT = 10;
       session.audio.setMusic(true);
-      if(session.areas.inn())session.addToast('醉月鹿酒馆 · 南门回镇',COLOR.gold);
+      const inn=session.areas.inn();if(inn)session.addToast(INTERIORS[inn.id].name+' · 南门回镇',COLOR.gold);
       else if (session.areas.id()==='faded-valley') {
         session.addToast('继续探索失色河谷 · 返程门仍在西岸', COLOR.cyan);
       } else if (!session.tide.active) {

@@ -1,6 +1,6 @@
 import { validSlot } from '../../saves';
 import { sessionPort } from './ports';
-import { COLOR, TILE } from '../../data';
+import { COLOR, TILE, isInteriorId } from '../../data';
 import { endingButton, endingKeys, PrologueScene } from '../../scenes';
 import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } from '../../story';
 
@@ -64,7 +64,7 @@ export function createStoryTransitions(
     if (!session.saveNow()) return;
     if (session.inDungeon) session.leaveDungeon();
     else if (session.areas.id()==='faded-valley') session.discardValley();
-    else if(session.areas.id()==='moon-deer-tavern'){
+    else if(isInteriorId(session.areas.id())){
       const visit=session.areas.inn();
       session.areas.reset();
       session.resetScene();

@@ -27,6 +27,18 @@
     {
       "file": "tavern-specialty-atlas.png",
       "sha256": "773dd92950bbcda8a5ad962e3abf9d096dff403d76a67602c9492fa19e35ec11"
+    },
+    {
+      "file": "guild-specialty-atlas.png",
+      "sha256": "f3459524b7a2b0afeedd0d0641a46c20ed87f6db1688e2b20f1b7fb3a4daa088"
+    },
+    {
+      "file": "smithy-specialty-atlas.png",
+      "sha256": "5083c5d570be733cba6ce2802b1e82e978d1f81094878580fb54f684ba200eb5"
+    },
+    {
+      "file": "tower-specialty-atlas.png",
+      "sha256": "a7be12bb944c03eaed8732927abd1903dc1c934a79462a3b31561fcccd5438a4"
     }
   ],
   "assets": [
@@ -1335,6 +1347,906 @@
       "file": "tavern_traveler_pack.png",
       "hdScale": 3,
       "collision": "not-defined"
+    },
+    {
+      "id": "guild_shield_crest",
+      "kind": "wall-decor",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        71,
+        42,
+        236,
+        292
+      ],
+      "logicalWidth": 31,
+      "logicalHeight": 37,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 35
+      },
+      "artWidth": 27,
+      "artHeight": 33,
+      "file": "guild_shield_crest.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_quest_board",
+      "kind": "wall-decor",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        397,
+        44,
+        290,
+        288
+      ],
+      "logicalWidth": 54,
+      "logicalHeight": 54,
+      "pad": 2,
+      "anchor": {
+        "x": 27,
+        "y": 52
+      },
+      "artWidth": 50,
+      "artHeight": 50,
+      "file": "guild_quest_board.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_reception_counter",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        732,
+        140,
+        356,
+        184
+      ],
+      "logicalWidth": 108,
+      "logicalHeight": 58,
+      "pad": 2,
+      "anchor": {
+        "x": 54,
+        "y": 56
+      },
+      "artWidth": 104,
+      "artHeight": 54,
+      "file": "guild_reception_counter.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_scroll_archive",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        1133,
+        18,
+        279,
+        321
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 51
+      },
+      "artWidth": 43,
+      "artHeight": 49,
+      "file": "guild_scroll_archive.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_strategy_table",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        31,
+        420,
+        339,
+        268
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 55,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 53
+      },
+      "artWidth": 64,
+      "artHeight": 51,
+      "file": "guild_strategy_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_registration_ledger",
+      "kind": "prop",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        400,
+        427,
+        313,
+        227
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 21,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 19
+      },
+      "artWidth": 24,
+      "artHeight": 17,
+      "file": "guild_registration_ledger.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_sealed_dispatch",
+      "kind": "prop",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        753,
+        459,
+        301,
+        201
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 14
+      },
+      "artWidth": 18,
+      "artHeight": 12,
+      "file": "guild_sealed_dispatch.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_compass_banner",
+      "kind": "wall-decor",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        1144,
+        400,
+        230,
+        287
+      ],
+      "logicalWidth": 27,
+      "logicalHeight": 33,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 31
+      },
+      "artWidth": 23,
+      "artHeight": 29,
+      "file": "guild_compass_banner.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_training_display",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        62,
+        753,
+        257,
+        296
+      ],
+      "logicalWidth": 38,
+      "logicalHeight": 43,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 41
+      },
+      "artWidth": 34,
+      "artHeight": 39,
+      "file": "guild_training_display.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_dispatch_chest",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        419,
+        801,
+        273,
+        219
+      ],
+      "logicalWidth": 33,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 25
+      },
+      "artWidth": 29,
+      "artHeight": 23,
+      "file": "guild_dispatch_chest.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_floor_lantern",
+      "kind": "furniture",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        845,
+        720,
+        125,
+        333
+      ],
+      "logicalWidth": 18,
+      "logicalHeight": 41,
+      "pad": 2,
+      "anchor": {
+        "x": 9,
+        "y": 39
+      },
+      "artWidth": 14,
+      "artHeight": 37,
+      "file": "guild_floor_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "guild_map_basket",
+      "kind": "prop",
+      "family": "morningstar-guild",
+      "source": 6,
+      "sourceBBox": [
+        1116,
+        763,
+        277,
+        280
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 29,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 27
+      },
+      "artWidth": 25,
+      "artHeight": 25,
+      "file": "guild_map_basket.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_anvil_sign",
+      "kind": "wall-decor",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        38,
+        40,
+        313,
+        323
+      ],
+      "logicalWidth": 32,
+      "logicalHeight": 33,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "artWidth": 28,
+      "artHeight": 29,
+      "file": "smithy_anvil_sign.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_hearth_forge",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        404,
+        42,
+        306,
+        322
+      ],
+      "logicalWidth": 62,
+      "logicalHeight": 65,
+      "pad": 2,
+      "anchor": {
+        "x": 31,
+        "y": 63
+      },
+      "artWidth": 58,
+      "artHeight": 61,
+      "file": "smithy_hearth_forge.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_anvil_stump",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        751,
+        114,
+        290,
+        261
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 36,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 34
+      },
+      "artWidth": 35,
+      "artHeight": 32,
+      "file": "smithy_anvil_stump.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_closed_bellows",
+      "kind": "prop",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        1098,
+        126,
+        309,
+        203
+      ],
+      "logicalWidth": 40,
+      "logicalHeight": 28,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 26
+      },
+      "artWidth": 36,
+      "artHeight": 24,
+      "file": "smithy_closed_bellows.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_water_barrel",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        70,
+        430,
+        251,
+        280
+      ],
+      "logicalWidth": 34,
+      "logicalHeight": 37,
+      "pad": 2,
+      "anchor": {
+        "x": 17,
+        "y": 35
+      },
+      "artWidth": 30,
+      "artHeight": 33,
+      "file": "smithy_water_barrel.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_workbench",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        376,
+        442,
+        343,
+        260
+      ],
+      "logicalWidth": 71,
+      "logicalHeight": 55,
+      "pad": 2,
+      "anchor": {
+        "x": 35,
+        "y": 53
+      },
+      "artWidth": 67,
+      "artHeight": 51,
+      "file": "smithy_workbench.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_tool_rack",
+      "kind": "wall-decor",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        762,
+        437,
+        290,
+        252
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 41,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 39
+      },
+      "artWidth": 43,
+      "artHeight": 37,
+      "file": "smithy_tool_rack.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_iron_ingots",
+      "kind": "prop",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        1104,
+        474,
+        302,
+        206
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 14
+      },
+      "artWidth": 18,
+      "artHeight": 12,
+      "file": "smithy_iron_ingots.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_charcoal_bin",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        45,
+        791,
+        306,
+        244
+      ],
+      "logicalWidth": 36,
+      "logicalHeight": 30,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 28
+      },
+      "artWidth": 32,
+      "artHeight": 26,
+      "file": "smithy_charcoal_bin.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_ore_crate",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        397,
+        775,
+        301,
+        262
+      ],
+      "logicalWidth": 36,
+      "logicalHeight": 32,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 30
+      },
+      "artWidth": 32,
+      "artHeight": 28,
+      "file": "smithy_ore_crate.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_copper_lantern",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        801,
+        742,
+        189,
+        307
+      ],
+      "logicalWidth": 18,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 9,
+        "y": 25
+      },
+      "artWidth": 14,
+      "artHeight": 23,
+      "file": "smithy_copper_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_utility_tray",
+      "kind": "prop",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        1075,
+        812,
+        344,
+        206
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 19,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 17
+      },
+      "artWidth": 25,
+      "artHeight": 15,
+      "file": "smithy_utility_tray.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "floor_smithy_worn_stone",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_smithy_worn_stone.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "tower_celestial_relief",
+      "kind": "wall-decor",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        78,
+        51,
+        220,
+        301
+      ],
+      "logicalWidth": 32,
+      "logicalHeight": 42,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 40
+      },
+      "artWidth": 28,
+      "artHeight": 38,
+      "file": "tower_celestial_relief.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_spellbook_shelf",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        408,
+        40,
+        276,
+        348
+      ],
+      "logicalWidth": 49,
+      "logicalHeight": 61,
+      "pad": 2,
+      "anchor": {
+        "x": 24,
+        "y": 59
+      },
+      "artWidth": 45,
+      "artHeight": 57,
+      "file": "tower_spellbook_shelf.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_teaching_lectern",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        798,
+        116,
+        227,
+        261
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 42
+      },
+      "artWidth": 35,
+      "artHeight": 40,
+      "file": "tower_teaching_lectern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_armillary",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        1141,
+        36,
+        255,
+        347
+      ],
+      "logicalWidth": 40,
+      "logicalHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 51
+      },
+      "artWidth": 36,
+      "artHeight": 49,
+      "file": "tower_armillary.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_crystal_pedestal",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        110,
+        415,
+        144,
+        282
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 51,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 49
+      },
+      "artWidth": 24,
+      "artHeight": 47,
+      "file": "tower_crystal_pedestal.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_study_table",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        354,
+        463,
+        384,
+        218
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 40,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 38
+      },
+      "artWidth": 64,
+      "artHeight": 36,
+      "file": "tower_study_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_open_spellbook",
+      "kind": "prop",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        771,
+        462,
+        313,
+        203
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "artWidth": 24,
+      "artHeight": 16,
+      "file": "tower_open_spellbook.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_quill_scroll",
+      "kind": "prop",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        1154,
+        422,
+        231,
+        268
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 25,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 23
+      },
+      "artWidth": 18,
+      "artHeight": 21,
+      "file": "tower_quill_scroll.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_scroll_crate",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        61,
+        767,
+        248,
+        256
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 30,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 28
+      },
+      "artWidth": 25,
+      "artHeight": 26,
+      "file": "tower_scroll_crate.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_vial_shelf",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        405,
+        744,
+        280,
+        288
+      ],
+      "logicalWidth": 46,
+      "logicalHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 45
+      },
+      "artWidth": 42,
+      "artHeight": 43,
+      "file": "tower_vial_shelf.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_gem_lantern",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        851,
+        716,
+        113,
+        331
+      ],
+      "logicalWidth": 18,
+      "logicalHeight": 45,
+      "pad": 2,
+      "anchor": {
+        "x": 9,
+        "y": 43
+      },
+      "artWidth": 14,
+      "artHeight": 41,
+      "file": "tower_gem_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_crystal_tray",
+      "kind": "prop",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        1125,
+        812,
+        264,
+        180
+      ],
+      "logicalWidth": 26,
+      "logicalHeight": 19,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 17
+      },
+      "artWidth": 22,
+      "artHeight": 15,
+      "file": "tower_crystal_tray.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "floor_tower_lavender_stone",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_tower_lavender_stone.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
     }
   ]
 }

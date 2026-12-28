@@ -1,16 +1,16 @@
-import { VALLEY, WORLD, type Monster } from '../../data';
-import type { createMoonDeerRoom, ValleyWorld } from '../../world';
+import { VALLEY, WORLD, type Monster, type InteriorId } from '../../data';
+import type { createInteriorRoom, ValleyWorld } from '../../world';
 import type { DungeonState } from './rules';
 
-type InnVisit=Readonly<{data:ReturnType<typeof createMoonDeerRoom>;returnPos:Readonly<{x:number;y:number}>}>;
-export type AreaId = 'moon-deer-tavern' | 'world' | 'dungeon' | typeof VALLEY.id;
+type InnVisit=Readonly<{id:InteriorId;data:ReturnType<typeof createInteriorRoom>;returnPos:Readonly<{x:number;y:number}>}>;
+export type AreaId = InteriorId | 'world' | 'dungeon' | typeof VALLEY.id;
 export type ValleyVisit = {
   readonly data: ValleyWorld;
   readonly returnPos: Readonly<{ x: number; y: number }>;
   readonly monsters: readonly Monster[];
 };
 type Selection =
-  | Readonly<{id:'moon-deer-tavern';inn:InnVisit}>
+  | Readonly<{id:InteriorId;inn:InnVisit}>
   | Readonly<{ id: 'world' }>
   | Readonly<{ id: 'dungeon'; dungeon: DungeonState }>
   | Readonly<{ id: typeof VALLEY.id; valley: ValleyVisit }>;
@@ -20,10 +20,10 @@ type Selection =
 export function createActiveArea() {
   const first = Object.freeze({ id: 'world' } as const);
   let current: Selection = first;
-  const inn=()=>current.id==='moon-deer-tavern'?current.inn:null;
-  function enterInn(visit:InnVisit) {
+  const inn=()=>'inn' in current?current.inn:null;
+  function enterInn(visit:Omit<InnVisit,'id'>,id:InteriorId='moon-deer-tavern') {
     if(current.id!=='world')return false;
-    current=Object.freeze({id:'moon-deer-tavern',inn:visit});
+    current=Object.freeze({id,inn:Object.freeze({...visit,id})});
     return true;
   }
   function enterDungeon(dungeon: DungeonState): boolean {
@@ -67,7 +67,7 @@ export function createActiveArea() {
   const dungeon = () => current.id === 'dungeon' ? current.dungeon : null;
   const valley = () => current.id === VALLEY.id ? current.valley : null;
   function bounds() {
-    const dims = current.id==='moon-deer-tavern' ? current.inn.data : current.id === 'dungeon' ? current.dungeon.data
+    const dims = 'inn' in current ? current.inn.data : current.id === 'dungeon' ? current.dungeon.data
       : current.id === VALLEY.id ? current.valley.data.query : null;
     return Object.freeze({ width: dims?.width ?? WORLD, height: dims?.height ?? WORLD });
   }

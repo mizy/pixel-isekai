@@ -1,6 +1,6 @@
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
-import { moonlit,onLake,COLOR, H, TILE, W, WORLD } from '../../data';
+import { moonlit,onLake,COLOR,interiorAtDoor, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { movementVector } from '../../input';
 import { BOOTS_SPEED_BONUS } from './rules';
@@ -164,7 +164,7 @@ export function createMovement(
       const target = session.findInteractable();
       if (target) {
         session.interact(target);
-        if(target.id==='tavern_door')return;
+        if(interiorAtDoor(target.id))return;
         if (session.mode !== 'play') return;
       }
     }

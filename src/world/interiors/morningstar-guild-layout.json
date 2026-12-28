@@ -1,0 +1,338 @@
+{
+  "id": "morningstar-guild",
+  "scope": "native-interior-art",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "floor": [
+    16,
+    80,
+    384,
+    160
+  ],
+  "door": {
+    "at": [
+      184,
+      240
+    ],
+    "width": 48
+  },
+  "entry": [
+    184,
+    219
+  ],
+  "service": [
+    198,
+    180
+  ],
+  "quest": [
+    62,
+    114
+  ],
+  "exterior": {
+    "building": [
+      146,
+      142,
+      12,
+      11
+    ],
+    "entry": [
+      151.2,
+      154.4
+    ],
+    "mira": [
+      154,
+      155.2
+    ],
+    "questBoard": [
+      155,
+      158.5
+    ],
+    "note": "Original guild door and receptionist are outdoors; candidate room does not add floor transition or quest logic."
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "rugs": [
+    {
+      "rect": [
+        165,
+        163,
+        67,
+        67
+      ],
+      "color": "#385b91"
+    },
+    {
+      "rect": [
+        263,
+        149,
+        100,
+        70
+      ],
+      "color": "#6b789e"
+    },
+    {
+      "rect": [
+        37,
+        161,
+        99,
+        55
+      ],
+      "color": "#466e88"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "guild_quest_board",
+      "at": [
+        63,
+        84
+      ],
+      "scale": 1
+    },
+    {
+      "id": "guild_compass_banner",
+      "at": [
+        116,
+        86
+      ],
+      "scale": 1
+    },
+    {
+      "id": "guild_shield_crest",
+      "at": [
+        198,
+        77
+      ],
+      "scale": 1
+    },
+    {
+      "id": "guild_compass_banner",
+      "at": [
+        288,
+        85
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        28,
+        97
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        386,
+        97
+      ],
+      "scale": 0.8
+    }
+  ],
+  "props": [
+    {
+      "id": "guild_map_basket",
+      "at": [
+        31,
+        139
+      ]
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        44,
+        162
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        70,
+        195
+      ]
+    },
+    {
+      "id": "round_table",
+      "at": [
+        114,
+        211
+      ],
+      "top": [
+        {
+          "id": "guild_sealed_dispatch",
+          "at": [
+            114,
+            192
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        140,
+        218
+      ]
+    },
+    {
+      "id": "guild_reception_counter",
+      "at": [
+        198,
+        161
+      ],
+      "top": [
+        {
+          "id": "guild_registration_ledger",
+          "at": [
+            190,
+            128
+          ]
+        },
+        {
+          "id": "guild_sealed_dispatch",
+          "at": [
+            223,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guild_scroll_archive",
+      "at": [
+        303,
+        125
+      ]
+    },
+    {
+      "id": "guild_scroll_archive",
+      "at": [
+        349,
+        125
+      ]
+    },
+    {
+      "id": "guild_strategy_table",
+      "at": [
+        299,
+        177
+      ]
+    },
+    {
+      "id": "guild_training_display",
+      "at": [
+        372,
+        158
+      ]
+    },
+    {
+      "id": "guild_floor_lantern",
+      "at": [
+        376,
+        190
+      ]
+    },
+    {
+      "id": "guild_dispatch_chest",
+      "at": [
+        358,
+        227
+      ]
+    },
+    {
+      "id": "guild_map_basket",
+      "at": [
+        266,
+        227
+      ]
+    }
+  ],
+  "notes": [
+    "Main floor art proposal; do not assume upper floors or actual interactable board moved.",
+    "Retain original Mira quest/registration owner and exterior coordinates.",
+    "Main passage remains free; ground and wall props independent, table top follows parent depth.",
+    "The shield and blue-gold compass star are guild identity, not Moon Deer tavern."
+  ],
+  "canvasSize": [
+    416,
+    256
+  ],
+  "previewOffset": [
+    32,
+    0
+  ],
+  "actors": {
+    "mira": [
+      199,
+      126
+    ]
+  },
+  "floorMaterial": "floor_honey_wood",
+  "staticArchitecture": [
+    "wall_west_run",
+    "wall_east_run",
+    "wall_west_end",
+    "wall_east_end",
+    "column",
+    "wall_foreground_cutaway"
+  ],
+  "lights": [
+    {
+      "at": [
+        44,
+        146
+      ],
+      "radius": 46,
+      "color": "rgba(98,177,237,.14)"
+    },
+    {
+      "at": [
+        376,
+        178
+      ],
+      "radius": 46,
+      "color": "rgba(94,177,237,.14)"
+    },
+    {
+      "at": [
+        198,
+        119
+      ],
+      "radius": 38,
+      "color": "rgba(244,174,93,.10)"
+    }
+  ]
+}

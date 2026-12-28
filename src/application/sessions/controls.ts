@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import { skillCooldownDuration } from '../../combat';
-import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, type ActiveSkillId } from '../../data';
+import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, isInteriorId, type ActiveSkillId } from '../../data';
 import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillState } from '../../input';
 import { freezesWorld } from './menuEnvironment';
 
@@ -63,8 +63,8 @@ export function createControls(
     const combo = p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1;
     return {
       skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
-      indoor:session.areas.id()==='moon-deer-tavern',
-      objective: session.inDungeon || session.areas.id()==='moon-deer-tavern' ? undefined : session.questView(),
+      indoor:isInteriorId(session.areas.id()),
+      objective: session.inDungeon || isInteriorId(session.areas.id()) ? undefined : session.questView(),
       canInteract: session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
         ? session.dungeonExitPrompt() || (session.pages.canUndo() && session.items.ink > 0)
         : !!session.currentPrompt()),
@@ -110,7 +110,7 @@ export function createControls(
         break;
       case 'play': {
         const area=session.areas.id();
-        if(area==='moon-deer-tavern'){
+        if(isInteriorId(area)){
           repeating=false;
           session.updateInnPlay(dt);
           break;

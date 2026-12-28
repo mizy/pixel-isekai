@@ -150,7 +150,7 @@ export function Game(
       const run = () => current() && action();
       return () => current() && (session.deferUntilStable(run) || run());
     }
-    session.enterInn=atStableStep(commands.enterInn);
+    session.enterInn=(id)=>atStableStep(()=>commands.enterInn(id))();
     session.exitInn=atStableStep(commands.exitInn);
     session.updateInnPlay=scoped(commands.updateInnPlay);
     session.enterValley = atStableStep(commands.enterValley);
