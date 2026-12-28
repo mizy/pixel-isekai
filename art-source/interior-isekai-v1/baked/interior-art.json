@@ -31,6 +31,10 @@
     {
       "file": "guild-specialty-atlas.png",
       "sha256": "f3459524b7a2b0afeedd0d0641a46c20ed87f6db1688e2b20f1b7fb3a4daa088"
+    },
+    {
+      "file": "smithy-specialty-atlas.png",
+      "sha256": "5083c5d570be733cba6ce2802b1e82e978d1f81094878580fb54f684ba200eb5"
     }
   ],
   "assets": [
@@ -1627,6 +1631,312 @@
       "file": "guild_map_basket.png",
       "hdScale": 3,
       "collision": "not-defined"
+    },
+    {
+      "id": "smithy_anvil_sign",
+      "kind": "wall-decor",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        38,
+        40,
+        313,
+        323
+      ],
+      "logicalWidth": 32,
+      "logicalHeight": 33,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "artWidth": 28,
+      "artHeight": 29,
+      "file": "smithy_anvil_sign.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_hearth_forge",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        404,
+        42,
+        306,
+        322
+      ],
+      "logicalWidth": 62,
+      "logicalHeight": 65,
+      "pad": 2,
+      "anchor": {
+        "x": 31,
+        "y": 63
+      },
+      "artWidth": 58,
+      "artHeight": 61,
+      "file": "smithy_hearth_forge.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_anvil_stump",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        751,
+        114,
+        290,
+        261
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 36,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 34
+      },
+      "artWidth": 35,
+      "artHeight": 32,
+      "file": "smithy_anvil_stump.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_closed_bellows",
+      "kind": "prop",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        1098,
+        126,
+        309,
+        203
+      ],
+      "logicalWidth": 40,
+      "logicalHeight": 28,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 26
+      },
+      "artWidth": 36,
+      "artHeight": 24,
+      "file": "smithy_closed_bellows.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_water_barrel",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        70,
+        430,
+        251,
+        280
+      ],
+      "logicalWidth": 34,
+      "logicalHeight": 37,
+      "pad": 2,
+      "anchor": {
+        "x": 17,
+        "y": 35
+      },
+      "artWidth": 30,
+      "artHeight": 33,
+      "file": "smithy_water_barrel.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_workbench",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        376,
+        442,
+        343,
+        260
+      ],
+      "logicalWidth": 71,
+      "logicalHeight": 55,
+      "pad": 2,
+      "anchor": {
+        "x": 35,
+        "y": 53
+      },
+      "artWidth": 67,
+      "artHeight": 51,
+      "file": "smithy_workbench.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_tool_rack",
+      "kind": "wall-decor",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        762,
+        437,
+        290,
+        252
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 41,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 39
+      },
+      "artWidth": 43,
+      "artHeight": 37,
+      "file": "smithy_tool_rack.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_iron_ingots",
+      "kind": "prop",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        1104,
+        474,
+        302,
+        206
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 14
+      },
+      "artWidth": 18,
+      "artHeight": 12,
+      "file": "smithy_iron_ingots.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_charcoal_bin",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        45,
+        791,
+        306,
+        244
+      ],
+      "logicalWidth": 36,
+      "logicalHeight": 30,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 28
+      },
+      "artWidth": 32,
+      "artHeight": 26,
+      "file": "smithy_charcoal_bin.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_ore_crate",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        397,
+        775,
+        301,
+        262
+      ],
+      "logicalWidth": 36,
+      "logicalHeight": 32,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 30
+      },
+      "artWidth": 32,
+      "artHeight": 28,
+      "file": "smithy_ore_crate.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_copper_lantern",
+      "kind": "furniture",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        801,
+        742,
+        189,
+        307
+      ],
+      "logicalWidth": 18,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 9,
+        "y": 25
+      },
+      "artWidth": 14,
+      "artHeight": 23,
+      "file": "smithy_copper_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "smithy_utility_tray",
+      "kind": "prop",
+      "family": "morningstar-smithy",
+      "source": 7,
+      "sourceBBox": [
+        1075,
+        812,
+        344,
+        206
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 19,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 17
+      },
+      "artWidth": 25,
+      "artHeight": 15,
+      "file": "smithy_utility_tray.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "floor_smithy_worn_stone",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_smithy_worn_stone.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
     }
   ]
 }

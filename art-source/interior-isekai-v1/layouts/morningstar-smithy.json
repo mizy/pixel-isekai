@@ -1,0 +1,200 @@
+{
+  "id": "morningstar-smithy",
+  "scope": "art-proposal-ground-floor",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "floor": [
+    96,
+    80,
+    288,
+    160
+  ],
+  "floorMaterial": "floor_smithy_worn_stone",
+  "door": {
+    "at": [
+      240,
+      240
+    ],
+    "width": 48
+  },
+  "entry": [
+    240,
+    218
+  ],
+  "service": [
+    248,
+    172
+  ],
+  "forge": [
+    151,
+    166
+  ],
+  "geln": [
+    247,
+    131
+  ],
+  "exterior": {
+    "building": [
+      171,
+      142,
+      9,
+      9
+    ],
+    "anvil": [
+      172.5,
+      152.9
+    ],
+    "geln": [
+      174.5,
+      152.4
+    ],
+    "note": "Existing outdoor Geln and anvil interactable are unchanged. This is an interior entry proposal, not a registered door or a second crafting system."
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "wallHangs": [
+    {
+      "id": "smithy_anvil_sign",
+      "at": [
+        145,
+        77
+      ],
+      "scale": 1
+    },
+    {
+      "id": "smithy_tool_rack",
+      "at": [
+        323,
+        79
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        101,
+        97
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        371,
+        97
+      ],
+      "scale": 0.8
+    }
+  ],
+  "props": [
+    {
+      "id": "smithy_hearth_forge",
+      "at": [
+        151,
+        144
+      ]
+    },
+    {
+      "id": "smithy_closed_bellows",
+      "at": [
+        190,
+        132
+      ]
+    },
+    {
+      "id": "smithy_charcoal_bin",
+      "at": [
+        118,
+        192
+      ]
+    },
+    {
+      "id": "smithy_water_barrel",
+      "at": [
+        169,
+        220
+      ]
+    },
+    {
+      "id": "smithy_anvil_stump",
+      "at": [
+        222,
+        151
+      ]
+    },
+    {
+      "id": "smithy_workbench",
+      "at": [
+        328,
+        145
+      ],
+      "top": [
+        {
+          "id": "smithy_utility_tray",
+          "at": [
+            317,
+            118
+          ]
+        },
+        {
+          "id": "smithy_iron_ingots",
+          "at": [
+            348,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smithy_copper_lantern",
+      "at": [
+        371,
+        164
+      ]
+    },
+    {
+      "id": "smithy_ore_crate",
+      "at": [
+        355,
+        218
+      ]
+    },
+    {
+      "id": "smithy_ore_crate",
+      "at": [
+        124,
+        225
+      ],
+      "scale": 0.75
+    }
+  ],
+  "notes": [
+    "Firelit workshop identity: gray stone underfoot; dark iron and weathered copper rather than guild blue-gold.",
+    "The visible heat source and work surfaces are decorative sprites, not manufacturing instructions.",
+    "Keep center access and original Geln/forge ownership. Stand positions are art proposals, not real collision or new transition."
+  ]
+}

@@ -5,13 +5,13 @@ import {createHash} from 'node:crypto';
 const root='art-source/interior-isekai-v1',dir=root+'/baked',m=JSON.parse(readFileSync(dir+'/interior-art.json','utf8'));
 test('reusable Isekai interior assets have independent logical sizes and verified original sources',()=>{
  assert.equal(m.scope,'standalone-art-only');assert.equal(m.logicalTileSize,16);assert.equal(m.hdScale,3);
- assert.equal(m.assets.length,67);assert.equal(m.assets.filter(a=>a.kind==='architecture').length,25);assert.equal(m.assets.filter(a=>a.kind==='furniture').length,22);assert.equal(m.assets.filter(a=>a.kind==='floor-pattern').length,5);
- assert.equal(new Set(m.assets.map(a=>a.id)).size,67);assert.deepEqual(readdirSync(dir).sort(),['interior-art.json',...m.assets.map(a=>a.file)].sort());
+ assert.equal(m.assets.length,80);assert.equal(m.assets.filter(a=>a.kind==='architecture').length,25);assert.equal(m.assets.filter(a=>a.kind==='furniture').length,29);assert.equal(m.assets.filter(a=>a.kind==='floor-pattern').length,6);
+ assert.equal(new Set(m.assets.map(a=>a.id)).size,80);assert.deepEqual(readdirSync(dir).sort(),['interior-art.json',...m.assets.map(a=>a.file)].sort());
  for(const s of m.sources)assert.equal(createHash('sha256').update(readFileSync(root+'/'+s.file)).digest('hex'),s.sha256);
  for(const a of m.assets){const b=readFileSync(dir+'/'+a.file);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[a.logicalWidth*3,a.logicalHeight*3]);assert.equal(a.collision,'not-defined');assert.equal(a.hdScale,3);assert.ok(a.anchor.x>=0&&a.anchor.x<=a.logicalWidth&&a.anchor.y>=0&&a.anchor.y<=a.logicalHeight);if(a.kind==='floor-pattern'){assert.equal(a.repeat,true);assert.deepEqual([a.logicalWidth,a.logicalHeight],[48,32]);}else assert.deepEqual([a.logicalWidth-a.artWidth,a.logicalHeight-a.artHeight],[4,4]);}
 });
 test('sprite source rectangles are fully separated; floor pieces and stair art do not define gameplay state',()=>{
- for(const group of [0,1,3,5,6]){const items=m.assets.filter(a=>a.source===group);for(let i=0;i<items.length;i++){const [x,y,w,h]=items[i].sourceBBox;assert.ok(x>=0&&y>=0&&x+w<=1448&&y+h<=1086&&w>0&&h>0);for(const a of items.slice(i+1)){const [u,v,bw,bh]=a.sourceBBox;assert.ok(x+w<=u||u+bw<=x||y+h<=v||v+bh<=y);}}}
+ for(const group of [0,1,3,5,6,7]){const items=m.assets.filter(a=>a.source===group);for(let i=0;i<items.length;i++){const [x,y,w,h]=items[i].sourceBBox;assert.ok(x>=0&&y>=0&&x+w<=1448&&y+h<=1086&&w>0&&h>0);for(const a of items.slice(i+1)){const [u,v,bw,bh]=a.sourceBBox;assert.ok(x+w<=u||u+bw<=x||y+h<=v||v+bh<=y);}}}
  for(const id of ['stair_up_north','stair_landing','wall_open_arch','rail_corner','high_arch_moon_deer'])assert.equal(m.assets.find(a=>a.id===id).kind,'architecture');
 });
 
@@ -24,3 +24,5 @@ test('compact foreground frames share the corresponding portal anchor and source
 test('moon-deer specialty source has 12 isolated art assets and independent tabletop props',()=>{const inn=m.assets.filter(a=>a.family==='moon-deer-tavern');assert.equal(inn.length,12);assert.deepEqual([inn.filter(a=>a.kind==='furniture').length,inn.filter(a=>a.kind==='prop').length,inn.filter(a=>a.kind==='wall-decor').length],[3,7,2]);for(const a of inn)assert.equal(a.source,5);for(const id of ['tavern_soup_bowl','tavern_ale_mugs','tavern_serving_tray'])assert.equal(inn.find(a=>a.id===id).kind,'prop');});
 
 test('morningstar guild has 12 specialty sprites, distinct from the Moon Deer identity',()=>{const g=m.assets.filter(a=>a.family==='morningstar-guild');assert.equal(g.length,12);assert.deepEqual([g.filter(a=>a.kind==='furniture').length,g.filter(a=>a.kind==='prop').length,g.filter(a=>a.kind==='wall-decor').length],[6,3,3]);for(const a of g)assert.equal(a.source,6);assert.equal(g.find(a=>a.id==='guild_reception_counter').kind,'furniture');assert.equal(g.find(a=>a.id==='guild_registration_ledger').kind,'prop');});
+
+test('morningstar smithy provides 12 isolated non-guild props and a separate wall identity',()=>{const g=m.assets.filter(a=>a.family==='morningstar-smithy');assert.equal(g.length,12);assert.deepEqual([g.filter(a=>a.kind==='furniture').length,g.filter(a=>a.kind==='prop').length,g.filter(a=>a.kind==='wall-decor').length],[7,3,2]);for(const a of g)assert.equal(a.source,7);assert.equal(g.find(a=>a.id==='smithy_iron_ingots').kind,'prop');assert.equal(g.find(a=>a.id==='smithy_anvil_sign').kind,'wall-decor');});
