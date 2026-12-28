@@ -40,9 +40,9 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
       return rest(kind==='bristle_boar'?1.8:spec.rest);
     const zone=wildZone(kind,m);
     if(zone.shape==='aim' && attackT<=0.1){
-      if(kind==='ruin_acolyte' && blockedLaunch(zone,blocked))return rest(spec.rest);
-      const shots=zone.origins.map(o=>({...o,vx:zone.speed*Math.cos(zone.angle),
-        vy:zone.speed*Math.sin(zone.angle),life:zone.life}));
+      if(kind!=='lantern_wisp' && blockedLaunch(zone,blocked))return rest(spec.rest);
+      const shots=zone.origins.map(o=>({x:o.x,y:o.y,vx:zone.speed*Math.cos(o.angle),
+        vy:zone.speed*Math.sin(o.angle),life:zone.life}));
       return {state:{...timers,attackT,attackCd:attackT?0:spec.rest},hit:false,step:null,shots,
         shot:shots.length===1?shots[0]:undefined};
     }
@@ -75,7 +75,7 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     if(blockedLaunch(z,blocked))return null;
   }
   // The orb flies ten pixels above the feet. A clear walking lane need not be a clear shot.
-  if(kind==='lantern_wisp' && (blocked(m.x,m.y-10,0) ||
+  if((kind==='lantern_wisp'||kind==='broken_mask') && (blocked(m.x,m.y-10,0) ||
       !clearPath({x:m.x,y:m.y-10},{x:player.x,y:player.y-10},blocked,0)))return null;
   const angle=Math.atan2(delta.dy,delta.dx);
   // The tail lands a fixed distance away even when the player hugs the body.
@@ -92,7 +92,7 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     const targetY=m.y+(dir==='up'?1:dir==='down'?-1:0)*spec.reach;
     return {state:{...timers,targetX,targetY,dir,castT:spec.windup},step:null,hit:false};
   }
-  const straight=kind==='bristle_boar'||kind==='reed_serpent';
+  const straight=kind==='chroma_leech'||kind==='bristle_boar'||kind==='reed_serpent';
   const targetX=straight?m.x+spec.reach*Math.cos(angle):player.x;
   const targetY=straight?m.y+spec.reach*Math.sin(angle):player.y;
   return {state:{...timers,targetX,targetY,dir:facing(delta.dx,delta.dy),castT:spec.windup},step:null,hit:false};

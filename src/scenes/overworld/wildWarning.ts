@@ -2,6 +2,7 @@ import { wildZone, WILD, type WildKind, type Monster } from '../../data';
 import { drawText } from '../../ui';
 
 const prompt = Object.freeze({
+  thread_soldier:'盾推 · 绕背',chroma_leech:'吸血 · 横移',broken_mask:'三裂 · 穿隙',
   ink_moth:'墨粉 · 留正面',brush_imp:'横扫 · 贴近',hourglass:'沙环 · 留中心',
   paper_crane:'翼扫 · 出圈',ruin_acolyte:'双石 · 走中缝',
   cave_scorpion:'尾刺 · 贴近',joint_puppet:'回扫 · 去正面',
@@ -62,13 +63,13 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
   ctx.translate(x,y);
   ctx.beginPath();
   if(zone.shape==='aim'){
-    const pair=zone.origins.length===2;
-    const dx=Math.cos(zone.angle),dy=Math.sin(zone.angle);
+    const volley=zone.origins.length>1;
     ctx.setLineDash([3,3]);
     for(const o of zone.origins){
+      const dx=Math.cos(o.angle),dy=Math.sin(o.angle);
       const ox=o.x-zone.x,oy=o.y-zone.y;
       let length=zone.length;
-      if(pair&&solid){
+      if(volley&&solid){
         for(let i=0;i<=zone.length;i++){
           if(solid(o.x+dx*i,o.y+dy*i)){length=i;break;}
         }
@@ -76,7 +77,7 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
       ctx.moveTo(ox,oy);
       ctx.lineTo(ox+length*dx,oy+length*dy);
     }
-    if(pair){
+    if(volley){
       ctx.strokeStyle='#292530';
       ctx.lineWidth=2.5;
       ctx.stroke();
@@ -85,8 +86,8 @@ export function wildWarning(ctx:CanvasRenderingContext2D,kind:WildKind,m:Readonl
     ctx.lineWidth=1;
     ctx.stroke();
     ctx.restore();
-    const down=pair && dy>0.25;
-    drawText(ctx,prompt[kind],x,pair?y+(down?-49:32):y+14,9,'#fff3ce','center',700);
+    const down=volley && Math.sin(zone.angle)>0.25;
+    drawText(ctx,prompt[kind],x,volley?y+(down?-49:32):y+14,9,'#fff3ce','center',700);
     return;
   }
   if(zone.shape==='ring'){

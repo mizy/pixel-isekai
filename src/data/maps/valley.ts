@@ -4,6 +4,15 @@ const tile = (tx: number, tz: number) => Object.freeze({ tx, tz });
 export const VALLEY_BRIDGE_MARK = 'valley_bridge';
 export const VALLEY_GUARD_MARK = 'valley_guard_defeated';
 export const VALLEY_GUARD = Object.freeze({hp:42,damageBeforeElite:5,speed:22,aggroBeforeElite:52,leash:100,coin:5,ink:2});
+// Optional pockets away from both crossings. Coordinates are local tiles.
+export const VALLEY_HUNTS = Object.freeze([
+  Object.freeze({kind:'ink_moth',tx:21,tz:36}),
+  Object.freeze({kind:'chroma_leech',tx:37,tz:26}),
+  Object.freeze({kind:'thread_soldier',tx:18,tz:14}),
+  Object.freeze({kind:'brush_imp',tx:64,tz:17}),
+  Object.freeze({kind:'hourglass',tx:82,tz:15}),
+  Object.freeze({kind:'broken_mask',tx:77,tz:63}),
+] as const);
 export type ValleyChoice = 'lamp' | 'memory';
 export const isValleyChoice = (value:unknown): value is ValleyChoice => value==='lamp'||value==='memory';
 const strip = (left: number, top: number, right: number, bottom: number) =>

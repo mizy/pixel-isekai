@@ -102,3 +102,7 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 普通怪预警从 wildZone 读取命中几何，在世界角色深度绘制后叠加。Canvas 和 WebGPU 共用图集身份及各自的蓄力时长。
 
 石侍预警通过只读的 presentation.world.isSolidAt 查询当前区域碰撞，逐条截断墙后虚线。实体石片的真实接触仍由战斗扫掠决定。场景快照保留 shard 类型，细节层复用独立石片纹理，主精灵层不重复绘制火球。无新增订阅或缓存所有者。
+
+### 河谷狩猎
+
+破面幽灵的三条虚线逐条读取 wildZone 的发射原点与角度，提示方向，命中由飞行物决定。

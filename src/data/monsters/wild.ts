@@ -1,5 +1,8 @@
 
 export const WILD = Object.freeze({
+  thread_soldier: Object.freeze({windup:0.7,reach:25,radius:28,rest:1.25}),
+  chroma_leech: Object.freeze({windup:0.55,reach:34,radius:5,rest:1.2}),
+  broken_mask: Object.freeze({windup:0.75,reach:90,radius:13,rest:1.6,speed:72,life:1.5}),
   ink_moth: Object.freeze({windup:0.6,reach:26,radius:11,spread:16,rest:1.1}),
   brush_imp: Object.freeze({windup:0.5,reach:25,radius:5,span:15,rest:1}),
   hourglass: Object.freeze({windup:0.9,reach:60,radius:24,inner:10,rest:1.4}),
@@ -36,18 +39,24 @@ export function wildZone(kind:WildKind,m:Lock) {
     const {span}=WILD.brush_imp;
     return {shape:'crossbar',x:m.x,y:m.y,radius,angle,span,near:reach-2*radius,far:reach} as const;
   }
+  if(kind==='broken_mask'){
+    const {speed,life}=WILD.broken_mask;
+    const origins=[-Math.PI/6,0,Math.PI/6].map(offset=>({x:m.x,y:m.y-10,angle:angle+offset}));
+    return {shape:'aim',x:m.x,y:m.y-10,radius,angle,length:speed*life,origins,speed,life} as const;
+  }
   if(kind==='lantern_wisp'||kind==='ruin_acolyte'){
     const {speed,life}=WILD[kind];
     const offsets=kind==='lantern_wisp'?[0]:[-WILD.ruin_acolyte.spread,WILD.ruin_acolyte.spread];
-    const origins=offsets.map(d=>({x:m.x-d*Math.sin(angle),y:m.y-10+d*Math.cos(angle)}));
+    const origins=offsets.map(d=>({angle,x:m.x-d*Math.sin(angle),y:m.y-10+d*Math.cos(angle)}));
     return {shape:'aim',x:m.x,y:m.y-10,radius,angle,length:speed*life,origins,speed,life} as const;
   }
-  if(kind==='reed_serpent') return {shape:'lane',x:m.x,y:m.y,radius,angle,length:reach} as const;
+  if(kind==='reed_serpent'||kind==='chroma_leech') return {shape:'lane',x:m.x,y:m.y,radius,angle,length:reach} as const;
   if(kind==='bristle_boar'){
     // Reconstruct the fixed starting point while traversing the locked lane.
     return {shape:'lane',x:m.targetX-reach*Math.cos(angle),y:m.targetY-reach*Math.sin(angle),
       radius,angle,length:reach} as const;
   }
+  if(kind==='thread_soldier')return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/4} as const;
   if(kind==='shell_beetle') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/2} as const;
   if(kind==='marsh_crab'||kind==='joint_puppet') return {shape:'fan',x:m.x,y:m.y,radius,angle,half:Math.PI/3} as const;
   const locked=kind==='paper_crane'||kind==='cave_scorpion'||kind==='cave_bat'||kind==='thorn_vine';

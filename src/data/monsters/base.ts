@@ -11,6 +11,9 @@ type MonsterBase = Readonly<{
 }>;
 
 const bases = Object.freeze({
+  thread_soldier: Object.freeze({name:'残线小卒',hp:32,dmg:9,speed:29,exp:20,aggroR:80,ink:2}),
+  chroma_leech: Object.freeze({name:'猎色水蛭',hp:26,dmg:8,speed:34,exp:18,aggroR:82,ink:2}),
+  broken_mask: Object.freeze({name:'破面幽灵',hp:23,dmg:7,speed:24,exp:20,aggroR:106,ink:2}),
   ink_moth: Object.freeze({name:'墨蛾',hp:16,dmg:6,speed:51,exp:14,aggroR:82,ink:1}),
   brush_imp: Object.freeze({name:'画笔小鬼',hp:20,dmg:8,speed:39,exp:16,aggroR:76,ink:1}),
   hourglass: Object.freeze({name:'沙漏怪',hp:25,dmg:8,speed:18,exp:17,aggroR:84,ink:2}),

@@ -17,7 +17,7 @@ type Offset = Readonly<{ dx: number; dy: number }>;
 const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
-type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'fieldBoss' | 'castT'>> &
+type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT'>> &
   Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
@@ -176,7 +176,14 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || (m.role !== 'boss' && m.kind !== 'goblin_king' && m.bossPhase === undefined)) return null;
     return boss ??= createBossActions(m, live, resolve, write);
   }
-  return Object.freeze({ advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
+  // Caller supplies actual lost HP after shields, defense and immunity.
+  function drain(lost:number){
+    if(!live()||m.kind!=='chroma_leech'||!Number.isFinite(lost)||lost<=0||m.hp<=0)return 0;
+    const n=Math.max(0,Math.min(4,lost,m.maxHp-m.hp));
+    if(n)write('hp',m.hp+n);
+    return n;
+  }
+  return Object.freeze({ drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }
 
 export type MonsterActions = ReturnType<typeof createMonsterActions>;

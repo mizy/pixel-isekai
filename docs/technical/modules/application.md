@@ -158,3 +158,7 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 ### 战装与传奇
 
 野外首领击败后调用 gear.collectKit，制造随机流独立于长枪掉落。inventoryMenu 在稳定帧检查目标、主线预留和资源后执行战装交易，写档失败还原装备和材料，已取的随机数不回退。playerActions、playerCreation 和 injuryAndLoot 分别读取普攻与火球、回蓝和减伤。
+
+### 河谷狩猎
+
+河谷每次访问按距离登记六种怪物，每种一次。狩猎首奖以图鉴标志去重，与残线守卫、主线独立。

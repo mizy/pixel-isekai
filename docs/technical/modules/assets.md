@@ -67,3 +67,7 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 构建时检测 public/assets/monsters 下的 slime_king.png、stone_guardian.png，交接后重新构建。缺图回退基础怪。每格 72×96，脚底 84，行序下上左右，列 0–3 走、4–5 待机、6–9 攻击、10–13 蓄力、14–15 受击。图集不绘制范围。
 
 四种林缘湖岸普通怪按 WildKind 同名加载必需图集，固定锚点 y=84。蝙蝠使用投影中心对齐地面坐标。
+
+### 河谷狩猎
+
+河谷六种图集沿用 72×96 四向十六列，固定脚底或投影 84。

@@ -104,3 +104,7 @@ wildZone 的 wings 返回两翼圆心和半径，crossbar 返回沿锁定方向�
 ### 战装与传奇
 
 `equipment/kit.ts` 提供只读 Kit、四种款式和费用、readKit、kitBonus、kitSwap 与 polish。复用五档 forgeTraits，输入样本由调用方注入，计算不修改实例。甲戒的攻速和暴击原始档位分别映射火球与回蓝。
+
+### 河谷狩猎
+
+VALLEY_HUNTS 公开只读局部格坐标与种类。wildZone 的 aim.origins 各自提供发射位置和 angle 弧度，平行和散射共用。

@@ -26,6 +26,8 @@ function scene(kind){
   return {m,p,tick,actions,roster,shots};
 }
 for(const [kind,frames,inside,outside] of [
+  ['thread_soldier',42,[14,14],[14,14.01]],
+  ['chroma_leech',33,[34,5],[34,5.01]],
   ['ink_moth',36,[0,-27],[0,-27.01]],
   ['brush_imp',30,[15,15],[14.99,15]],
   ['hourglass',54,[20,10],[20,9.99]],
@@ -272,4 +274,31 @@ test('沙环内外边缘均命中，锁点中心及外侧安全，施法者到�
     a.p.x=x;
     for(let i=1;i<=72;i++)assert.equal(a.tick(px=>wall!==null&&Math.abs(px-wall)<1),hit&&i===72);
   }
+});
+
+test('破面幽灵锁定原朝向，63 步后第九列只发三枚碎片，发射无接触伤害',()=>{
+  const {m,p,tick,shots}=scene('broken_mask');
+  tick();p.x=-12;
+  for(let i=1;i<=69;i++){
+    assert.equal(tick(),false);
+    assert.equal(shots.length,i<63?0:3);
+    if(i===63)assert.equal(sampleMonsterAtlas(m.kind,m,0).column,9);
+  }
+  for(const [i,s] of shots.entries()){
+    assert.equal(s.x,0);assert.equal(s.y,-10);
+    assert.ok(Math.abs(Math.atan2(s.vy,s.vx)-(i-1)*Math.PI/6)<1e-9);
+  }
+  assert.equal(m.attackCd,1.6);
+});
+
+test('猎色水蛭吸血有上限，死后或其它家族不可调用',()=>{
+  const {m,actions,roster}=scene('chroma_leech');
+  assert.equal(actions.drain(4),0);
+  roster.damage(m,5);
+  assert.equal(actions.drain(8),4);
+  assert.equal(actions.drain(2),1);
+  assert.equal(m.hp,m.maxHp);
+  roster.defeat(m,true);
+  assert.equal(actions.drain(4),0);
+  assert.equal(scene('ink_moth').actions.drain(4),0);
 });

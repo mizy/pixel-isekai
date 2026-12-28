@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
-import { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
+import { TILE, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
 import { tideExpiryImpact } from '../../world';
@@ -87,7 +87,8 @@ export function createPlayerPanels(
     if(!valley)return base;
     const {query,surface}=valley.data;
     const choice=session.quest.valleyChoice;
-    const danger=valley.monsters.find(m=>!m.dead);
+    const danger=valley.monsters.find(m=>m.elite&&!m.dead);
+    const hunts=VALLEY_HUNTS.filter(h=>!valley.monsters.some(m=>m.kind===h.kind&&m.dead));
     return {
       ...base, navigation:true, regionName:'失色河谷', clockLabel:'第二页',
       questTitle:'第二章 · 失色河谷',
@@ -95,7 +96,14 @@ export function createPlayerPanels(
       questProgress:choice?'第二章 · 已落笔':'还剩一笔颜色 · 可返回',
       sideGoal:'', sideHint:undefined, knownPoi:null, guide:null,
       minimap:surface.miniCanvas,worldSize:query.width,exploreGrid:0,exploredRows:[],
-      markers:[{...query.exit,color:'#7fe7ff',size:3},{...query.destination,color:choice?'#a7e888':'#ffd45a',size:3},{...query.bridgeWest,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2},{...query.bridgeEast,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2},...(danger?[{x:danger.x,y:danger.y,color:'#ff6578',size:3,blink:true}]:[])], discoveryLine:choice?'第一页暂停 · 青返程 · 绿渡口':'第一页暂停 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
+      markers:[
+        {...query.exit,color:'#7fe7ff',size:3},
+        {...query.destination,color:choice?'#a7e888':'#ffd45a',size:3},
+        ...[query.bridgeWest,query.bridgeEast].map(p=>({...p,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2})),
+        ...hunts.map(h=>({x:(h.tx+.5)*TILE,y:(h.tz+.5)*TILE,color:'#e792ff',size:2})),
+        ...(danger?[{x:danger.x,y:danger.y,color:'#ff6578',size:3,blink:true}]:[]),
+      ],
+      discoveryLine:choice?'紫点狩猎 · 青返程 · 绿渡口':'紫点狩猎 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
       territoryLine:'墨 '+session.items.ink,tideLine:'',tideAlert:false,tideDirection:'',tideRisk:'',
       strongholdLine:'',defending:false,prompt:currentPrompt(),
     };

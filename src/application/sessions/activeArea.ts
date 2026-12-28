@@ -28,9 +28,9 @@ export function createActiveArea() {
     current = Object.freeze({ id: VALLEY.id, valley });
     return true;
   }
-  function enrollValleyGuard(visit:ValleyVisit,monster:Monster):boolean{
-    if(current.id!==VALLEY.id||current.valley!==visit||visit.monsters.length!==0)return false;
-    current=Object.freeze({id:VALLEY.id,valley:Object.freeze({...visit,monsters:Object.freeze([monster])})});
+  function enrollValleyMonster(visit:ValleyVisit,monster:Monster):boolean{
+    if(current.id!==VALLEY.id||current.valley!==visit||visit.monsters.some(m=>m.kind===monster.kind))return false;
+    current=Object.freeze({id:VALLEY.id,valley:Object.freeze({...visit,monsters:Object.freeze([...visit.monsters,monster])})});
     return true;
   }
   /** Same-region terrain revision, not a new encounter or scene lifetime. */
@@ -63,5 +63,5 @@ export function createActiveArea() {
       : current.id === VALLEY.id ? current.valley.data.query : null;
     return Object.freeze({ width: dims?.width ?? WORLD, height: dims?.height ?? WORLD });
   }
-  return Object.freeze({ id, dungeon, valley, bounds, enterDungeon, enterValley, enrollValleyGuard, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
+  return Object.freeze({ id, dungeon, valley, bounds, enterDungeon, enterValley, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
 }

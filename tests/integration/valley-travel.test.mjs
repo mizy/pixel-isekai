@@ -375,3 +375,71 @@ test('valley transitions and terrain handles expire with their visit, including 
   assert.equal(exit(), false);
   assert.deepEqual(restored.visibleTerrainChunks(0, 0, 32, 32), []);
 });
+
+test('六处支线在桥梁两态可达，实杀不结算守卫或一章击杀，读档再战不重复发墨',async t=>{
+  const {VALLEY_HUNTS}=await load('data');
+  const {g,runtime,writes}=setup(t);
+  assert.ok(g.enterValley());
+  const guard=g.valley.monsters[0],quest=g.quest,ink=g.items.ink;
+  const encounters=[];
+  for(const repaired of [false,true]){
+    if(repaired){
+      g.motion.relocate(g.valley.data.query.bridgeWest);
+      assert.ok(g.repairValleyBridge());
+    }
+    const q=g.valley.data.query;
+    for(const {kind,tx,tz} of VALLEY_HUNTS){
+      const x=16*tx+8,y=16*tz+8;
+      assert.ok(q.reachable(q.entry.x,q.entry.y,x,y));
+      if(repaired)continue;
+      g.motion.relocate({x,y});
+      g.updateValleyGuard(1/60);
+      const m=g.valley.monsters.find(m=>m.kind===kind);
+      assert.ok(m&&!m.dead,kind);
+      assert.ok(Math.hypot(m.x-x,m.y-y)>48);
+      assert.ok(!q.circleBlocked(m.x,m.y,6));
+      runtime.advance(1/60,()=>g.damageMonster(m,99,'sword'));
+      assert.ok(m.dead);
+      assert.ok(g.pages.has('seen_'+kind));
+      assert.ok(!g.pages.has('valley_guard_defeated'));
+      assert.ok(!guard.dead);
+      encounters.push(m);
+    }
+  }
+  assert.equal(g.valley.monsters.length,7);
+  assert.equal(g.items.ink,ink+10);
+  assert.equal(g.quest.totalKills,quest.totalKills);
+  const saved=writes.at(-1);
+  g.applySave(normalizeSave(saved));g.mode='play';
+  for(const m of encounters)assert.ok(!g.entities.monsterTracked(m));
+  const {kind,tx,tz}=VALLEY_HUNTS[0];
+  g.motion.relocate({x:16*tx+28,y:16*tz+8});g.updateValleyGuard(1/60);
+  const m=g.valley.monsters.find(m=>m.kind===kind);
+  runtime.advance(1/60,()=>g.damageMonster(m,99,'sword'));
+  assert.equal(g.items.ink,ink+10);
+  assert.ok(!g.pages.has('valley_guard_defeated'));
+});
+
+test('河谷水蛭免伤不吸血，实扣后仅回复四点，受击时序不受地牢计时器影响',t=>{
+  const {g}=setup(t);
+  assert.ok(g.enterValley());
+  const x=37*16+8,y=26*16+8;
+  g.motion.relocate({x:x+120,y});g.updateValleyGuard(1/60);
+  const m=g.valley.monsters.find(m=>m.kind==='chroma_leech');
+  g.entities.damageMonster(m,8);
+  g.motion.advanceProtection(10);
+  g.motion.relocate({x:m.x+20,y:m.y});
+  g.updateValleyGuard(1/60);
+  const hp=g.player.hp;
+  for(let i=0;i<50;i++)g.updateValleyGuard(1/60);
+  assert.equal(g.player.hp,hp);
+  g.updateValleyGuard(1/60);
+  assert.equal(g.player.hp,hp-8);
+  assert.equal(m.hp,m.maxHp-4);
+  g.motion.relocate({x:m.x+20,y:m.y});
+  g.motion.advanceProtection(10);
+  g.motion.barrier(3);
+  for(let i=0;i<152;i++)g.updateValleyGuard(1/60);
+  assert.equal(g.player.hp,hp-8);
+  assert.equal(m.hp,m.maxHp-4);
+});

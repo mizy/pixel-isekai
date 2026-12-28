@@ -1,4 +1,4 @@
-import type { WildKind, PendingAtlas } from '../../data';
+import type { WildKind } from '../../data';
 declare const __FIELD_BOSS_SHEETS__: readonly string[];
 import { monsterLight, lighting } from '../atlases/monster-light';
 import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
@@ -139,7 +139,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Partial<Record<PendingAtlas,never>> & Record<Exclude<WildKind,PendingAtlas> | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
+  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian', HTMLImageElement>>;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -296,6 +296,7 @@ async function loadBundle(
     slime,
     goblin,
     cave_bat, bristle_boar, spore_mushroom, marsh_crab,
+    ink_moth, brush_imp, hourglass, thread_soldier, chroma_leech, broken_mask,
     ruin_acolyte, cave_scorpion, paper_crane, joint_puppet,
     thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     forest_wolf,
@@ -332,6 +333,12 @@ async function loadBundle(
     loadImage(base + 'monsters/bristle_boar.png'),
     loadImage(base + 'monsters/spore_mushroom.png'),
     loadImage(base + 'monsters/marsh_crab.png'),
+    loadImage(base + 'monsters/ink_moth.png'),
+    loadImage(base + 'monsters/brush_imp.png'),
+    loadImage(base + 'monsters/hourglass.png'),
+    loadImage(base + 'monsters/thread_soldier.png'),
+    loadImage(base + 'monsters/chroma_leech.png'),
+    loadImage(base + 'monsters/broken_mask.png'),
     loadImage(base + 'monsters/ruin_acolyte.png'),
     loadImage(base + 'monsters/cave_scorpion.png'),
     loadImage(base + 'monsters/paper_crane.png'),
@@ -362,7 +369,8 @@ async function loadBundle(
     ),
     ...PORTRAIT_HD_IDS.map((id) => loadOptional(`${base}ai/portraits-hd/${id}.png`)),
   ] as const);
-  const sprites = { ruin_acolyte, cave_scorpion, paper_crane, joint_puppet,
+  const sprites = { ink_moth, brush_imp, hourglass, thread_soldier, chroma_leech, broken_mask,
+    ruin_acolyte, cave_scorpion, paper_crane, joint_puppet,
     thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     cave_bat, bristle_boar, spore_mushroom, marsh_crab, slime, goblin, forest_wolf,
     ...(slime_king && { slime_king }), ...(stone_guardian && { stone_guardian }),
