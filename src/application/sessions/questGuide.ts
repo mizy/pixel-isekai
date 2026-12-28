@@ -4,7 +4,7 @@ import { questGuideView, type QuestGuide } from '../../ui';
 
 
 export const questGuidePort = sessionPort(
-  ['quest', 'tide', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
+  ['quest', 'valley', 'tide', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
     'equipment', 'flags', 'hasAdventurerOutfit', 'strongholds', 'monsters', 'items',
     'capturedStrongholds', 'nearestAnchorPos', 'questTargetPos'],
   [],
@@ -50,6 +50,16 @@ export function createQuestGuide(
   }
 
   function questView() {
+    if (session.valley) {
+      const { query } = session.valley.data;
+      const choice = session.quest.valleyChoice;
+      const danger = session.valley.monsters.some(m => m.elite && !m.dead);
+      return {
+        title:'第二章 · 失色河谷',
+        lines:choice==='lamp'?['落笔完成：灯火已复色。','可在东岸灯下休息。']:choice==='memory'?['落笔完成：渡口已复色。','蓝旗与渡船记得归途。']:['寻找东岸摆渡人（金点）。',danger?(query.bridgeRestored?'北桥已通·守卫，南路安全。':'北桥可补绘·守卫，南路安全。'):query.bridgeRestored?'北桥已通 · 南石路仍可走。':'北断桥可补绘，或走南路。'],
+        progress:choice?'第二章 · 已落笔':'还剩一笔颜色 · 可返回',
+      };
+    }
     return postgamePatrol()?.view ?? mainQuestView({
       ...facts(),
       capturedCount: session.capturedStrongholds().length,

@@ -31,6 +31,7 @@ function game(t) {
   const g = initialState(createInventory(), {}, {}, world, {}, testSession(), () => g);
   for (const create of factories) Object.assign(g, create(g, noop));
   Object.assign(g, {
+    questView: () => ({title:'启程',lines:['前往公会'],progress:''}),
     audio: { setMusic: noop, play: noop }, addToast: noop, addFloater: noop, burst: noop,
     pressed: () => false, down: () => false, clearMonsterFrames: noop, activeSkillUnlocked: () => true,
     markExplored: noop, applyStrongholdOccupation: noop, reconcileProgress: noop,

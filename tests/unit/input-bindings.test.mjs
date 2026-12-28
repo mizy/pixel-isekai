@@ -107,7 +107,8 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
     createElement() {
       const element = Object.assign(new EventTarget(), {
         style: { setProperty() {}, removeProperty() {} }, classList: { add() {}, remove() {}, toggle() {} },
-        dataset: {}, appendChild() {}, remove() {},
+        dataset: {}, appendChild() {}, remove() {}, append(...children) { this.children=children; },
+        setAttribute(key,value) { this[key]=value; }, getAttribute(key) { return this[key]; },
         getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
       });
       elements.push(element);
@@ -131,11 +132,20 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
     target.dispatchEvent(Object.assign(new Event(type), { pointerId: 4, clientX: 100, clientY: 50 }));
   }
   const skill = {label:'技能',icon:1,cd:0,cdMax:1,locked:false,ready:true};
+  const tracker=elements.find(e=>e.id==='quest-tracker');
+  const objective={title:'第一章',lines:['前往公会'],progress:'未完成'};
+  controls.update({objective,canInteract:false,attackLocked:true,potions:1,brush:skill,skills:[skill,skill,skill]});
+  assert.equal(tracker.hidden,false);
+  assert.deepEqual(tracker.children.map(c=>c.textContent),['第一章','前往公会']);
+  tracker.onclick();
+  assert.equal(tracker.getAttribute('aria-expanded'),'false');
+  assert.deepEqual(events,[]);
   const refresh = canInteract => controls.update({
     canInteract, attackLocked:true, potions:1, brush:skill, skills:[skill,skill,skill],
   });
   assert.equal(elements.filter(e => e.dataset.act === 'interact').length, 0);
   refresh(true);
+  assert.equal(tracker.hidden,true);
   assert.equal(button.dataset.act,'interact');
   send(button);
   refresh(false);

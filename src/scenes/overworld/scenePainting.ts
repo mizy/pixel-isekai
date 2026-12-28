@@ -257,7 +257,7 @@ export function createScenePainting(
     const box = warning && warningBounds(warning);
     UI.drawHudNotices(ctx, session.assets, {
       warning: box ? {...box,x:box.x-camX-left,y:box.y-camY-panelTop} : undefined,
-      scene: 'map', touch: !!hud.touch, prompt: hud.prompt, time: session.time,
+      scene: 'map', touch: !!hud.touch, trackerVisible: !!hud.touch && !session.portrait, prompt: hud.prompt, time: session.time,
       portrait: session.portrait ? { height: session.screenH, hudTop: session.hudTop } : undefined,
       hero: {
         x: session.portrait ? (session.player.x - camX) * W / session.viewW : session.player.x - camX - left,

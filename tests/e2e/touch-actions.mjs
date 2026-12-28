@@ -69,6 +69,19 @@ try {
     }
     await page.waitForTimeout(400);
     const brush = touch && await layout(8);
+    if (touch) {
+      const tracker=page.locator('#quest-tracker');
+      const box=await tracker.boundingBox();
+      assert.ok(box.height>=44 && box.x+box.width<width/2);
+      assert.ok((await tracker.innerText()).trim().length>1);
+      await tracker.tap();
+      assert.equal(await tracker.getAttribute('aria-expanded'),'false');
+      assert.ok((await tracker.boundingBox()).width<box.width);
+      await page.screenshot({path:dir+'/'+width+'-collapsed.png'});
+      await tracker.tap();
+      assert.equal(await tracker.getAttribute('aria-expanded'),'true');
+      assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.mode),'play');
+    }
     await page.screenshot({path:dir+'/'+width+'-default.png'});
     const quick=async(x,key)=>{
       if(touch)await tapPanel(page,await page.locator('canvas').first().boundingBox(),x,59);
@@ -81,6 +94,7 @@ try {
     await wait(()=>window.__pixelIsekai.game.buildHud().mapVisible===false);
     await page.keyboard.press('Escape');
     await wait(()=>window.__pixelIsekai.game.mode==='play');
+    if (touch) assert.ok(await page.locator('#quest-tracker').isVisible());
     await page.screenshot({path:dir+'/'+width+'-nomap.png'});
     await press('pause','Escape');
     await wait(()=>window.__pixelIsekai.game.mode==='pause');

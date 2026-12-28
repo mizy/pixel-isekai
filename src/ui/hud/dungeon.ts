@@ -26,7 +26,7 @@ export function drawDungeonHud(
   if (d.boss) {
     const { hp, maxHp } = d.boss;
     const x = d.touch ? 160 : 186;
-    const w = W - x - 6;
+    const w = W - x - (d.touch ? 58 : 6);
     const { title, hint } = bossLabels(d.boss);
     drawPanel(ctx, a.panel, x, 6, w, 38);
     drawText(ctx, title, x + 10, 12, 10, '#ffd8bc', 'left', 700);
@@ -62,7 +62,7 @@ export function drawDungeonHud(
   if (d.touch) {
     // 移动端紧凑地牢 HUD：血/魔条 + 房间名或 Boss 血条 + 3 技能槽
     drawTouchVitals(ctx, a, d, viewportWidth);
-    if (!d.boss) drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 8, 10, 10, COLOR.gold, 'right', 700);
+    if (!d.boss) drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 62, 10, 10, COLOR.gold, 'right', 700);
     if (d.prompt) {
       const tw = textWidth(ctx, d.prompt, 10, 700);
       const pw = Math.min(W - 20, tw + 24);

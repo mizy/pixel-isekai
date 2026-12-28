@@ -96,7 +96,7 @@ body.touch {
   height: 42%;
   margin: -21% 0 0 -21%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(240, 199, 90, 0.95), rgba(184, 144, 63, 0.85));
+  background: radial-gradient(circle at 35% 30%, rgba(154, 209, 242, .72), rgba(49, 104, 154, .62));
   border: 2px solid rgba(255, 246, 216, 0.7);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
   pointer-events: none;
@@ -248,13 +248,48 @@ body.touch {
 .tbtn.mini {
   --icon-size: 24px;
   top: calc(var(--sa-t) + 8px);
-  left: calc(var(--sa-l) + 8px);
+  right: var(--map-clearance);
   width: 46px;
   height: 44px;
   border-radius: 9px;
   gap: 0;
   font-size: 11px;
 }
+#touch-controls:has(#quest-tracker[hidden]) .tbtn.pause,
+body.portrait .tbtn.pause { right: calc(var(--sa-r) + 8px); }
+body.portrait .tbtn.pause { top: var(--sa-t); }
+#quest-tracker {
+  --u: var(--hud-unit);
+  position: absolute;
+  top: calc(var(--sa-t) + 54 * var(--u));
+  left: calc(min(50% - 240 * var(--u), 32 * var(--u)) + 6 * var(--u));
+  width: calc(156 * var(--u));
+  min-height: 44px;
+  padding: 5px 20px 6px 9px;
+  border: 0;
+  border-left: 3px solid #f2c06a;
+  border-radius: 2px;
+  text-align: left;
+  font-size: clamp(12px, 9.5 * var(--u), 17px);
+  line-height: 1.35;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff5da;
+  background: linear-gradient(95deg,#0b1329ed,#101933ad);
+  text-shadow: 0 1px 2px #060a16;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#quest-tracker strong, #quest-tracker span { display: block; }
+#quest-tracker strong { color: #ffda88; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#quest-tracker span { margin-top: 3px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+#quest-tracker::after { content:'‹'; position:absolute; top:50%; transform:translateY(-50%); right:6px; color:#9beaff; font-size:22px; }
+#quest-tracker[aria-expanded="false"] { width:68px; }
+#quest-tracker[aria-expanded="false"] > *, body.portrait #quest-tracker { display:none; }
+#quest-tracker[aria-expanded="false"]::before { content:'任务'; color:#ffda88; }
+#quest-tracker[aria-expanded="false"]::after { content:'›'; }
+#quest-tracker:active { border-left-color:#96eeff; }
 /* 窄屏避开地图最下方的探索提示。 */
 .narrow-sides .tbtn.brush {
   right: max(calc(var(--origin-x) + var(--radius) * 1.4), var(--map-clearance));

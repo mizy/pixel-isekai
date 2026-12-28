@@ -11,6 +11,7 @@ export interface BannerView {
 export type HudNoticeFacts = Readonly<{
   scene: 'map' | 'dungeon';
   touch: boolean;
+  trackerVisible?: boolean;
   prompt?: string | null;
   portrait?: Readonly<{ height: number; hudTop: number }>;
   warning?: Readonly<Rect>;
@@ -37,13 +38,14 @@ function lanes(f: HudNoticeFacts): Rect[] {
   const topEnd = f.portrait ? Math.floor(f.portrait.height * 0.4 - f.portrait.hudTop) : 94;
   const dungeon = f.scene === 'dungeon';
   const x = f.touch ? 160 : 186;
-  const y = dungeon ? 52 : f.touch ? 48 : 36;
+  const y = dungeon ? 52 : f.touch ? 50 : 36;
   const right = dungeon ? 474 : f.touch ? 374 : 338;
   const sideY = f.touch ? 48 : dungeon ? 70 : 118;
   const areas = [
     { x, y, w: right - x, h: topEnd - y },
     { x: 6, y: sideY, w: f.touch ? 150 : 156, h: (f.touch ? 116 : 180) - sideY },
   ];
+  if (f.trackerVisible) areas.pop();
   if (!f.touch && !f.portrait && !f.prompt)
     areas.push({ x: 148, y: 184, w: right - 148, h: 58 });
 

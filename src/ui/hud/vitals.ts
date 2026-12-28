@@ -60,10 +60,9 @@ export function drawVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals, po
 }
 
 export function drawTouchVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals & { portraitIndex?: number }, viewportWidth: number) {
-  // Only reserve the part of the top-left menu that reaches into the centered HUD.
-  const inset = Math.max(0, Math.ceil(48 - (viewportWidth - 480) / 2));
-  const width = 112 - inset;
-  drawPanel(c, a.panel, inset + 6, 6, 156 - inset, 44);
+  const inset = -Math.max(0, Math.floor((viewportWidth - 480) / 2) - 32);
+  const width = 112;
+  drawPanel(c, a.panel, inset + 6, 6, 156, 44);
   const face = portraitHdImage(a, d.portraitIndex ?? 0);
   c.fillStyle = '#d9ac62';
   c.fillRect(inset + 11, 10, 28, 27);

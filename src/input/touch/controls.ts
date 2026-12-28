@@ -16,6 +16,7 @@ export interface TouchSkillState {
 }
 
 export interface TouchHudState {
+  readonly objective?: Readonly<{title:string; lines:readonly string[]; progress:string}>;
   readonly canInteract: boolean;
   readonly attackLocked: boolean;
   readonly potions: number;
@@ -65,6 +66,21 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   const root = document.createElement('div');
   root.id = 'touch-controls';
   root.style.setProperty('--icons-url', `url("${ICON_SHEET}")`);
+
+  // Local disclosure only. No game action is bound to the tracker.
+  const tracker = document.createElement('button');
+  tracker.type = 'button';
+  tracker.id = 'quest-tracker';
+  tracker.hidden = true;
+  const title = document.createElement('strong');
+  const goal = document.createElement('span');
+  tracker.append(title, goal);
+  tracker.setAttribute('aria-expanded','true');
+  tracker.onclick = () => {
+    if (destroyed) return;
+    tracker.setAttribute('aria-expanded', String(tracker.getAttribute('aria-expanded') !== 'true'));
+  };
+  root.appendChild(tracker);
 
   // 摇杆
   const joy = document.createElement('div');
@@ -196,6 +212,13 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
 
   const update = (state: TouchHudState): void => {
     const { attack, potion } = buttons;
+    const objective = state.objective;
+    if (tracker.hidden === !!objective) tracker.hidden = !objective;
+    if (objective) {
+      const line = objective.lines.find(Boolean)?.split('\n')[0] || objective.progress;
+      if (title.textContent !== objective.title) title.textContent = objective.title;
+      if (goal.textContent !== line) goal.textContent = line;
+    }
     const next = state.canInteract ? 'interact' : 'attack';
     if (primary !== next) {
       primary = next;

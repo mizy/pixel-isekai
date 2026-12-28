@@ -155,7 +155,7 @@ function drawFerryClue(ctx: CanvasRenderingContext2D, d: HudData, touch: boolean
   if (!d.sideGoal || d.tideAlert) return;
   // 两行只占原HUD顶部安全区，粉标/方位来自同一支线目标，金色主线箭头保持不变。
   const x = touch ? 164 : 174;
-  const w = touch ? 206 : 178;
+  const w = touch ? 158 : 178;
   const center = x + w / 2;
   drawInnerBox(ctx, x, 7, w, 28, 0.75);
   const title = `渡口支线 · ${d.sideShared ? '与主线同一墨锚' : d.sideHint || '可选'}`;
@@ -262,21 +262,21 @@ function drawTouchHud(
   // 左上：紧凑状态条
   drawTouchVitals(ctx, a, d, viewportWidth);
   if (d.mapVisible ?? d.navigation) {
-    // 右上：小地图 + 任务标题一行
+    // 横屏任务追踪独立显示，地图下方保留时钟与附近地点。
     drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : d.valleyDirection ? 136 : 112);
     drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
     drawMinimap(ctx, d, 386, 23, 80, time, false);
-    drawQuestTracker(ctx, a, d, true);
+    drawQuestTracker(ctx, a, d, true, promptY === undefined ? d.clockLabel : undefined);
     drawFerryClue(ctx, d, true);
   }
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
     const blink = Math.floor(time * 4) % 2 === 0;
     // Use the gap between the left status bars and right minimap; no extra floating panel.
-    const tideCenter = 264;
-    drawPanel(ctx, a.panel, 160, 6, 208, 65);
+    const tideCenter = 242;
+    drawPanel(ctx, a.panel, 162, 6, 160, 65);
     ctx.fillStyle = blink ? 'rgba(255,107,107,0.3)' : 'rgba(255,107,107,0.12)';
-    ctx.fillRect(164, 10, 200, 14);
+    ctx.fillRect(164, 10, 156, 14);
     drawText(ctx, d.tideLine, tideCenter, 11, 11, '#ffd0d0', 'center', 700, false);
     drawText(ctx, d.strongholdLine, tideCenter, 26, 11, COLOR.text, 'center', 600, false);
     if (d.tideDirection) drawText(ctx, d.tideDirection, tideCenter, 40, 10, COLOR.text, 'center', 700, false);
@@ -295,7 +295,7 @@ function drawTouchHud(
   if (d.comboActive && d.comboStage !== undefined) {
     drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
   }
-  if (!(d.mapVisible ?? d.navigation)) drawText(ctx, d.clockLabel, 370, 12, 10, COLOR.gold);
+  if (!(d.mapVisible ?? d.navigation)) drawText(ctx, d.clockLabel, 470, 12, 10, COLOR.gold, 'right');
 }
 
 export function drawHud(

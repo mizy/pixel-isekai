@@ -6,9 +6,9 @@ import { drawText, wrapText } from '../components/paint';
 export type KnownPoiView = Readonly<{ count: number; name: string; direction: string }>;
 type Tracker = Readonly<{ valleyDirection?: string; questTitle: string; questLines: readonly string[]; questProgress: string; knownPoi?: KnownPoiView | null }>;
 
-export function drawQuestTracker(ctx: CanvasRenderingContext2D, _a: Assets, d: Tracker, compact: boolean) {
+export function drawQuestTracker(ctx: CanvasRenderingContext2D, _a: Assets, d: Tracker, compact: boolean, mapCaption?: string) {
   if (compact) {
-    const qt = wrapText(ctx, d.questTitle, 86, 9, 600).slice(0, 1)[0] ?? d.questTitle;
+    const qt = wrapText(ctx, mapCaption ?? d.questTitle, 86, 9, 600)[0] ?? d.questTitle;
     drawText(ctx, qt, 426, 106, 9, COLOR.cyan, 'center', 600, false);
     const both = d.knownPoi && d.valleyDirection;
     if (d.knownPoi) {

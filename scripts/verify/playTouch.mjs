@@ -217,7 +217,7 @@ export async function playTouch({
   const overlap = (a, b) =>
     !!a && !!b && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   check(
-    'touch layout: big attack bottom-right + 3 skills and brush, potion left, menu top-left, no button overlap',
+    'touch layout: big attack bottom-right + 3 skills and brush, potion left, menu beside minimap, no button overlap',
     !!L.attack &&
       L.attack.w >= 60 &&
       L.attack.x > 700 &&
@@ -228,7 +228,7 @@ export async function playTouch({
       [L.s1, L.s2, L.brush, L.s3].every((b) => b && b.w >= 44) &&
       L.potion.x < 422 &&
       !!L.pause &&
-      L.pause.x < 60 &&
+      L.pause.x > 422 && L.pause.x + L.pause.w < 622 &&
       L.pause.y < 60 &&
       !!L.joy &&
       L.joy.x < 80 &&
@@ -255,7 +255,7 @@ export async function playTouch({
   const small = await measure();
   checkBounds(small, 568, 320);
   check('menu stays at top after resize',
-    small.pause.y < 20 && small.pause.x < 20 && small.pause.y + small.pause.h < small.joy.y, small);
+    small.pause.y < 20 && small.pause.x > 284 && small.pause.x + small.pause.w < 448 && small.pause.y + small.pause.h < small.joy.y, small);
   await tpage.locator('.tbtn.pause').tap();
   await tpage.waitForSelector('body[data-game-mode="pause"]');
   await tclick(180,59);
