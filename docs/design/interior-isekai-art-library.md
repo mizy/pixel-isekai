@@ -56,3 +56,7 @@
 新原创源图 `tavern-specialty-atlas.png`（1448×1086），12 个独立 PNG：墙挂月鹿徽、蘑菇汤锅、蘑菇汤碗、供餐托盘、酒杯、木桶架、食材袋、厨房案台、面包篮、食品壁架、柴火篮、旅行背包。3 家具、2 墙饰、7 小摆件统一在现有 manifest 中 `family:moon-deer-tavern`；PNG 不烘焙房间、地面和长投影，摆件按父家具台面组合，角色与家具脚锚排序、前景矮墙最后绘制。月鹿徽只用于酒馆身份。玩家角色/罗莎/老皮为原静态图集站位。
 
 `node scripts/interior-isekai-compact-preview.mjs /tmp/tavern.html tavern` 复用同一个共用素材库与拼接渲染，新增入门、吧台、12件图册、手机触控占位四种模式。`node tests/e2e/interior-isekai-tavern.mjs /tmp/tavern-review` 实际 Chrome 568×320、844×390、960×540：12 个组件有实际组合位置，入口与服务点中心未落在 5 个基于本分支 CSS 估算的触控圆内（非正式游戏 HUD），非响应式三种画面逐尺寸原生 SHA 相同，三类错误为零。旧紧凑房 15 与大型楼层 12 张原生画布在本次变更前后逐字节同 SHA。尚需 Codex 设计实际区域入口、角色行为、相机、交互路线和真实碰撞。
+
+## 15:53 用户批准开始正式接入
+
+保留此前全部源图与 55 件可复用资产。为准备实际游戏接入，批准酒馆所需的 28 个独立资源从原 PNG 无损转换为 `public/assets/ai/interiors/moon-deer/*.webp`（约 444KB），只发布会被实际酒馆使用的子集，未删除或重编码任何原始素材。`room-art.json` 含资源源哈希、目标哈希、逻辑尺寸及锚点；重新运行 `node scripts/interior-isekai-stage-room.mjs` 确定性复现。统一 `src/world/interiors/moon-deer-layout.json`（局部坐标、视觉布局、可建议站位）供已批准的预览与原生 world art painter 同源使用。原生 art painter 可直接接收 owner 解码的素材和角色绘制节点，不引入第二套状态/碰撞/跨区体系。此为接入资源及 native 绘制准备；仍须 Codex 在现有 area/session/scene 接口正式接上真实门/服务和区域；保留其他已完成内景源图。实际游戏交互验收前不能宣称已接入可玩。

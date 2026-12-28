@@ -78,6 +78,7 @@ src/
 │   ├── dungeons/
 │   ├── exploration/
 │   ├── generation/
+│   ├── interiors/
 │   ├── navigation/
 │   ├── regions/
 │   ├── simulation/
@@ -413,7 +414,7 @@ flowchart TD
 
 ### 世界数据与地图绘制解耦
 
-区域数据构建独立于 createWorld 的 tileset、环境图片和装饰资源。两种绘制路径共享区域 ID、世界坐标、碰撞边界和传送落点。依赖图片像素的碰撞掩码在构建时导出。渲染层按区块加载纹理，玩法查询不触发图片下载。城镇、地牢和第二页均须在无 DOM 环境查询通行、边界和出生点。第二页 P1 的 data/VALLEY 定义稳定区域 ID 与局部坐标；world/createValleyQuery 与 createValleyWorld 从同一格网提供实体碰撞与共享 terrainSurface，96格区域按6×6分块，主世界384格按原24×24分块和原 worker 协议。区域查询本身不切换会话，不写存档。
+区域数据构建独立于 createWorld 的 tileset、环境图片和装饰资源。两种绘制路径共享区域 ID、世界坐标、碰撞边界和传送落点。依赖图片像素的碰撞掩码在构建时导出。渲染层按区块加载纹理，玩法查询不触发图片下载。城镇、地牢和第二页均须在无 DOM 环境查询通行、边界和出生点。第二页 P1 的 data/VALLEY 定义稳定区域 ID 与局部坐标；world/createValleyQuery 与 createValleyWorld 从同一格网提供实体碰撞与共享 terrainSurface，96格区域按6×6分块，主世界384格按原24×24分块和原 worker 协议。区域查询本身不切换会话，不写存档。 `world/interiors` 只提供批准室内静态艺术布局、绘制与前景层次；现有区域选择、碰撞、入口和存档所有者不在美术模块内。
 
 ### 领域调用与提交边界
 

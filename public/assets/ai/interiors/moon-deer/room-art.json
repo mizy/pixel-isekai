@@ -1,0 +1,486 @@
+{
+  "schema": "pixel-isekai.moon-deer-art.v1",
+  "room": "moon-deer-tavern",
+  "scope": "static-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "layoutSha256": "cb1aa2f53bf0ca382723da5c78803cd03e819d686917ee77bbd91da355f75c14",
+  "assets": [
+    {
+      "id": "bar_counter",
+      "file": "bar_counter.webp",
+      "logicalWidth": 100,
+      "logicalHeight": 54,
+      "artWidth": 96,
+      "artHeight": 50,
+      "pad": 2,
+      "anchor": {
+        "x": 50,
+        "y": 52
+      },
+      "kind": "furniture",
+      "sourceSha256": "1849c17f3820a4f191fb4aa4e8811a4a665f29b6085902f02a7c77d4166cb8d0",
+      "sha256": "1aef146c17fa7dfa7061999a9ba430b28e103b79d5867074dc51be14888b2db1",
+      "bytes": 56498
+    },
+    {
+      "id": "chair_front",
+      "file": "chair_front.webp",
+      "logicalWidth": 26,
+      "logicalHeight": 35,
+      "artWidth": 22,
+      "artHeight": 31,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 33
+      },
+      "kind": "furniture",
+      "sourceSha256": "a8bb3306c737bd0abfbef51281429c67edf5885c9ad13856c264da21ea72a528",
+      "sha256": "c7e12e80741512b7eee03b1e0d422f193e5cff92687441266db75c47871100a1",
+      "bytes": 9422
+    },
+    {
+      "id": "column",
+      "file": "column.webp",
+      "logicalWidth": 22,
+      "logicalHeight": 73,
+      "artWidth": 18,
+      "artHeight": 69,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 71
+      },
+      "kind": "architecture",
+      "sourceSha256": "514c551d0992333f8e72cd17da39eba6ce1fe06f6216a1969d7ce22e40c495cc",
+      "sha256": "9da63f97f1f4e94ca48f3ec55c07d8e34245d876baec96b389dd389c4a51f429",
+      "bytes": 14846
+    },
+    {
+      "id": "floor_cream_tile",
+      "file": "floor_cream_tile.webp",
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "artWidth": 48,
+      "artHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "floor-pattern",
+      "sourceSha256": "9b97c9ffbe647703c2d4c04f34205f70aa4c51f2ee380d002d2d64fb656766e4",
+      "sha256": "f2f06f5675222e39dcdb9a33455dc1d6ebf4407efd89997ca5948f31248f6d3e",
+      "bytes": 138
+    },
+    {
+      "id": "floor_honey_wood",
+      "file": "floor_honey_wood.webp",
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "artWidth": 48,
+      "artHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "floor-pattern",
+      "sourceSha256": "d7e4699f1ecd2538a8a05e3c2af8819f94866a55860d061754441ee1797c3d1e",
+      "sha256": "9ea486f0e273667c11850c1cae66bfda5d25ef338b3ba2c7ae7a4488f613853d",
+      "bytes": 162
+    },
+    {
+      "id": "flower_planter",
+      "file": "flower_planter.webp",
+      "logicalWidth": 27,
+      "logicalHeight": 27,
+      "artWidth": 23,
+      "artHeight": 23,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 25
+      },
+      "kind": "furniture",
+      "sourceSha256": "773af1dc92421c8b274ef2bca3cd4aaedc587c160262e29008dd6a4c4a0eb7bd",
+      "sha256": "1f956c7ca2a0b500d4fcd12d43d205f6e93d8b316f0381dcd259123ef1bccaa9",
+      "bytes": 9558
+    },
+    {
+      "id": "round_table",
+      "file": "round_table.webp",
+      "logicalWidth": 44,
+      "logicalHeight": 40,
+      "artWidth": 40,
+      "artHeight": 36,
+      "pad": 2,
+      "anchor": {
+        "x": 22,
+        "y": 38
+      },
+      "kind": "furniture",
+      "sourceSha256": "fd3b4d09783a46f771a7f0d9e0e0e341779982307551128f92024c5af37592cb",
+      "sha256": "2e21d593115769d6a2979bc92336de8b013bacd00c990a41cd6bff2eebad6e45",
+      "bytes": 20782
+    },
+    {
+      "id": "tavern_ale_mugs",
+      "file": "tavern_ale_mugs.webp",
+      "logicalWidth": 21,
+      "logicalHeight": 15,
+      "artWidth": 17,
+      "artHeight": 11,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 13
+      },
+      "kind": "prop",
+      "sourceSha256": "1324c1af0588421551b807f62db1b002057b68ec64e060f64b62307d4f8832bf",
+      "sha256": "992efb12a23f311da5944f597ca885d907ae2e8e25f38edbe389b4728ee77277",
+      "bytes": 4218
+    },
+    {
+      "id": "tavern_barrel_rack",
+      "file": "tavern_barrel_rack.webp",
+      "logicalWidth": 47,
+      "logicalHeight": 48,
+      "artWidth": 43,
+      "artHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 46
+      },
+      "kind": "furniture",
+      "sourceSha256": "68c59509914cfe3c69deb46f203d0dcdaa0a7e817b9a5d21651f10fb71831dcd",
+      "sha256": "1bf8117a9f7ffc01169f4bd6acb62a447fcf034f3eb9978258e97728d2b477f7",
+      "bytes": 25970
+    },
+    {
+      "id": "tavern_bread_basket",
+      "file": "tavern_bread_basket.webp",
+      "logicalWidth": 25,
+      "logicalHeight": 17,
+      "artWidth": 21,
+      "artHeight": 13,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 15
+      },
+      "kind": "prop",
+      "sourceSha256": "94d4b355197c36b48b19c6c5c1a8b099db93eade5d01447f040da49e95b005cb",
+      "sha256": "ac24dbf8e98a85997852ac01001234cb5f3cfcc66b6ed49a2ec25a1291838a53",
+      "bytes": 4872
+    },
+    {
+      "id": "tavern_firewood_basket",
+      "file": "tavern_firewood_basket.webp",
+      "logicalWidth": 31,
+      "logicalHeight": 25,
+      "artWidth": 27,
+      "artHeight": 21,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 23
+      },
+      "kind": "prop",
+      "sourceSha256": "cbeb191ba53e501cc66ae1b956284b6c98974e53a30ac17cdffddb66657a9c69",
+      "sha256": "bc18a44a0bdb807e14ed1c298d7e50b73c0341a392ac760b21fd82636af31f14",
+      "bytes": 9526
+    },
+    {
+      "id": "tavern_ingredient_sacks",
+      "file": "tavern_ingredient_sacks.webp",
+      "logicalWidth": 30,
+      "logicalHeight": 23,
+      "artWidth": 26,
+      "artHeight": 19,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 21
+      },
+      "kind": "prop",
+      "sourceSha256": "995fef174115f1c5bad054a0b6fcfb20acfac6213bb078952399e376850b1417",
+      "sha256": "82227f8d3c1cc05f860bc8a5069f4ad0a554f888fc8c57d5653d92f33a189d6a",
+      "bytes": 9322
+    },
+    {
+      "id": "tavern_moon_deer_sign",
+      "file": "tavern_moon_deer_sign.webp",
+      "logicalWidth": 34,
+      "logicalHeight": 34,
+      "artWidth": 30,
+      "artHeight": 30,
+      "pad": 2,
+      "anchor": {
+        "x": 17,
+        "y": 32
+      },
+      "kind": "wall-decor",
+      "sourceSha256": "0f80c73ee29abc3450dd2b82486fc03d5222ca57fd8402340f6d1a91087d8c8f",
+      "sha256": "2404eda60db507a4140a852ccba48bf12117d3a1d40b742bc90f6889353c8cf4",
+      "bytes": 15058
+    },
+    {
+      "id": "tavern_pantry_shelf",
+      "file": "tavern_pantry_shelf.webp",
+      "logicalWidth": 42,
+      "logicalHeight": 41,
+      "artWidth": 38,
+      "artHeight": 37,
+      "pad": 2,
+      "anchor": {
+        "x": 21,
+        "y": 39
+      },
+      "kind": "wall-decor",
+      "sourceSha256": "24a9379e7dcb5ede331acc395882be302492a42ab154d764be805805863d6551",
+      "sha256": "76afd4934978714200ad7a0f9cdb1200e07e051acb7e696adab20344e8e28d2c",
+      "bytes": 21408
+    },
+    {
+      "id": "tavern_prep_table",
+      "file": "tavern_prep_table.webp",
+      "logicalWidth": 57,
+      "logicalHeight": 53,
+      "artWidth": 53,
+      "artHeight": 49,
+      "pad": 2,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "kind": "furniture",
+      "sourceSha256": "0b5960b994e33500febd23e409dab1eb1c3e8d3a46810bab4d6e9e6114a95a51",
+      "sha256": "a5a68181113b86baf33a79db716f289c0d479b0ebe66eb39cf301d3287529319",
+      "bytes": 31972
+    },
+    {
+      "id": "tavern_serving_tray",
+      "file": "tavern_serving_tray.webp",
+      "logicalWidth": 29,
+      "logicalHeight": 20,
+      "artWidth": 25,
+      "artHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "kind": "prop",
+      "sourceSha256": "593fe2279048c309cfd09f54ba8792048a30c62fc8a47e5cfa5cffa24a6ce63f",
+      "sha256": "678dab26735f01afb5a8eab333524e0c9786c7a0d02b6adfc018588671e2571e",
+      "bytes": 7964
+    },
+    {
+      "id": "tavern_soup_bowl",
+      "file": "tavern_soup_bowl.webp",
+      "logicalWidth": 15,
+      "logicalHeight": 15,
+      "artWidth": 11,
+      "artHeight": 11,
+      "pad": 2,
+      "anchor": {
+        "x": 7,
+        "y": 13
+      },
+      "kind": "prop",
+      "sourceSha256": "c68bca0b86a936559e809f557fcbaffab8552de2171cba8913e726286031fd98",
+      "sha256": "1f8c7834064fbef4ac70d93cc8d97592f04e79d763d4f5f508904047aa7295af",
+      "bytes": 2480
+    },
+    {
+      "id": "tavern_soup_cauldron",
+      "file": "tavern_soup_cauldron.webp",
+      "logicalWidth": 39,
+      "logicalHeight": 44,
+      "artWidth": 35,
+      "artHeight": 40,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 42
+      },
+      "kind": "furniture",
+      "sourceSha256": "a3e6a9e220ceadbd67ea331e530594d62b18593a5f2a0d8e587125488a499663",
+      "sha256": "32683814eeec1a5003edc9d496a9507f237689904c647b5e113c29c4874f449a",
+      "bytes": 19414
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "file": "tavern_traveler_pack.webp",
+      "logicalWidth": 26,
+      "logicalHeight": 27,
+      "artWidth": 22,
+      "artHeight": 23,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 25
+      },
+      "kind": "prop",
+      "sourceSha256": "a2dbeb92027beb85608c4245a8a5182b97b6c48c4885d2474800304b50fb84da",
+      "sha256": "867cbd61a598a0750bcd9660da093e1d108e1e74ebd5cc7304a5176244c5653b",
+      "bytes": 9286
+    },
+    {
+      "id": "wall_east_end",
+      "file": "wall_east_end.webp",
+      "logicalWidth": 22,
+      "logicalHeight": 74,
+      "artWidth": 18,
+      "artHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 72
+      },
+      "kind": "architecture",
+      "sourceSha256": "33e733bfe00d9564c85c555a966ae0b32fbcea0acd19c6b8a80095bb194abd96",
+      "sha256": "61cf73fa998560f82056ef49c86ba6b5eaaead57ff078d6728c9758ef83e5ec0",
+      "bytes": 14820
+    },
+    {
+      "id": "wall_east_run",
+      "file": "wall_east_run.webp",
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "artWidth": 16,
+      "artHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 18
+      },
+      "kind": "architecture",
+      "sourceSha256": "3f5a1b7e02398536ec6e3249af1d7864408fd58fc437a4f3e50623b325d9af09",
+      "sha256": "468df1f3a559087a90b73ddd5a01f37444b2f4fa594c2dd65f1f46cdf0adfd48",
+      "bytes": 2532
+    },
+    {
+      "id": "wall_foreground_cutaway",
+      "file": "wall_foreground_cutaway.webp",
+      "logicalWidth": 68,
+      "logicalHeight": 31,
+      "artWidth": 64,
+      "artHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 29
+      },
+      "kind": "architecture",
+      "sourceSha256": "37ee49f8055aaf91e32ea4ecf44040152998cdd9271ec48bb9059261a4d38c25",
+      "sha256": "7fae936e424d9e345832838660b5198765fd41d49efd3a192b3afa3790cd45bc",
+      "bytes": 18974
+    },
+    {
+      "id": "wall_lantern",
+      "file": "wall_lantern.webp",
+      "logicalWidth": 22,
+      "logicalHeight": 32,
+      "artWidth": 18,
+      "artHeight": 28,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 30
+      },
+      "kind": "architecture",
+      "sourceSha256": "19b0b25dc98b74878de1d6bfac9c703fcff685e1d288de22dd6375bcda711a54",
+      "sha256": "14c63f30ff27ff4e31c571e51fb8bbb1d773639cad91d47b96b0ecd379e93921",
+      "bytes": 7290
+    },
+    {
+      "id": "wall_north_panel",
+      "file": "wall_north_panel.webp",
+      "logicalWidth": 68,
+      "logicalHeight": 67,
+      "artWidth": 64,
+      "artHeight": 63,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 65
+      },
+      "kind": "architecture",
+      "sourceSha256": "d1276e7715979fbb03ae06c0b9c822f673411fa19c900dd49a4a3915fff620f0",
+      "sha256": "2fe2d11980b830b409c1389c4595fba7436815d456122ed73b9e61b60e2a54ee",
+      "bytes": 39712
+    },
+    {
+      "id": "wall_north_run",
+      "file": "wall_north_run.webp",
+      "logicalWidth": 36,
+      "logicalHeight": 68,
+      "artWidth": 32,
+      "artHeight": 64,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 66
+      },
+      "kind": "architecture",
+      "sourceSha256": "fb5354f3bd7c17ecb59a88b4afc45b86096a131842d5a219e33fc0db27f67bfd",
+      "sha256": "2f3805985475af96f08980fb361e3985be0bc8db0dec6a9fe770e92645d99452",
+      "bytes": 19264
+    },
+    {
+      "id": "wall_west_end",
+      "file": "wall_west_end.webp",
+      "logicalWidth": 22,
+      "logicalHeight": 74,
+      "artWidth": 18,
+      "artHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 72
+      },
+      "kind": "architecture",
+      "sourceSha256": "ba672306ed34282929c26d69cd3b8335715fe9e00ba3a9af65df195b77da5c07",
+      "sha256": "89a766b1a7da587e46d20ee2c34458a4077d65cdb212ef79c06163ab0ce23118",
+      "bytes": 14738
+    },
+    {
+      "id": "wall_west_run",
+      "file": "wall_west_run.webp",
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "artWidth": 16,
+      "artHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 18
+      },
+      "kind": "architecture",
+      "sourceSha256": "c5a2c7cb61f49e4e04835f68e50fe305491a4cc83277bf04a7e05c449888f4c6",
+      "sha256": "3a5206a750c42daa417f522dca2199879ca951494c2f94f4aff2b6f4b9b36b5d",
+      "bytes": 2592
+    },
+    {
+      "id": "wall_window",
+      "file": "wall_window.webp",
+      "logicalWidth": 68,
+      "logicalHeight": 71,
+      "artWidth": 64,
+      "artHeight": 67,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 69
+      },
+      "kind": "architecture",
+      "sourceSha256": "7a80e13af3d89faeb4a1662b55194983ad64ecf087eec21a519788c9844093d1",
+      "sha256": "8ffcc32d9a6490270674af2a4287917bbf55bfece999a05efd64510305ece2e3",
+      "bytes": 50884
+    }
+  ]
+}

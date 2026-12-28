@@ -1,0 +1,63 @@
+// Static scene art only. No session state, passage/interaction, NPC or save logic.
+import source from './moon-deer-layout.json';
+export type InteriorArtImage = Readonly<{ img: CanvasImageSource; logicalWidth: number; logicalHeight: number; artWidth: number; artHeight: number; pad:number; anchor: Readonly<{x:number;y:number}> }>;
+export type InteriorArtImages = Readonly<Record<string, InteriorArtImage>>;
+export type InteriorArtActor = Readonly<{ x:number; y:number; paint(ctx:CanvasRenderingContext2D):void }>;
+type Point = readonly [number,number];
+type Rect = readonly [number,number,number,number];
+type Placement = Readonly<{id:string;at:Point;scale?:number;top?:readonly Placement[]}>;
+export type MoonDeerArtLayout = Readonly<{
+ id:string;scope:string;logicalTileSize:number;hdScale:number;canvasSize:Point;previewOffset:Point;floor:Rect;door:Readonly<{at:Point;width:number}>;entry:Point;service:Point;actors:Readonly<Record<'rosa'|'pip',Point>>;
+ exterior:Readonly<{building:readonly number[];entry:Point;rosa:Point;pip:Point;note:string}>;
+ walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];designNotes:readonly string[];
+}>;
+function freeze<T>(value:T):T {
+ if(value!==null&&typeof value==='object'&&!Object.isFrozen(value)){
+  for(const child of Object.values(value))freeze(child);
+  Object.freeze(value);
+ }
+ return value;
+}
+/** Coordinate contract: visual canvas has positive north-wall headroom; proposed
+ * entry/service are foot anchors, the core owner alone decides collision/warp. */
+export const MOON_DEER_ART_LAYOUT=freeze(source as unknown as MoonDeerArtLayout);
+export const MOON_DEER_ART_PATH='assets/ai/interiors/moon-deer/';
+const layout=MOON_DEER_ART_LAYOUT;
+export const MOON_DEER_ART_IDS=Object.freeze([...new Set([layout.floorMaterial,layout.kitchen.material,...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(p=>p.id),...layout.props.flatMap(p=>[p.id,...(p.top??[]).map(t=>t.id)])])].sort());
+function asset(images:InteriorArtImages,id:string):InteriorArtImage {
+ const a=images[id];if(!a)throw Error('Missing Moon Deer interior art: '+id);return a;
+}
+function rect(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,color:string){c.fillStyle=color;c.fillRect(x,y,w,h);}
+function oval(c:CanvasRenderingContext2D,x:number,y:number,rx:number,ry:number,color:string){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();}
+function put(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,x:number,y:number,s=1){const a=asset(images,id);c.drawImage(a.img,x-a.anchor.x*s,y-a.anchor.y*s,a.logicalWidth*s,a.logicalHeight*s);}
+function tile(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,[x,y,w,h]:Rect){const a=asset(images,id);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();for(let yy=y;yy<y+h;yy+=a.logicalHeight)for(let xx=x;xx<x+w;xx+=a.logicalWidth)c.drawImage(a.img,xx,yy,a.logicalWidth,a.logicalHeight);c.restore();}
+function rug(c:CanvasRenderingContext2D,[x,y,w,h]:Rect,co:string){rect(c,x+1,y+2,w,h,'#704c3a66');rect(c,x,y,w,h,co);rect(c,x+2,y+2,w-4,h-4,'#ddbc77');rect(c,x+5,y+5,w-10,h-10,co);for(let xx=x+14;xx<x+w-8;xx+=17){rect(c,xx,y+h/2-1,7,3,'#e5c47e');rect(c,xx+2,y+h/2-3,3,7,'#e5c47e');}}
+/** Paint room base, cabinetry on the north wall and low background details. */
+export function paintMoonDeerBase(c:CanvasRenderingContext2D,images:InteriorArtImages):void{
+ const [west,north,w,h]=layout.floor,east=west+w,south=north+h;tile(c,images,layout.floorMaterial,layout.floor);
+ let x=west;for(const [id,width] of layout.walls){if(id==='wall_window'){const a=asset(images,id);c.drawImage(a.img,a.pad*3,a.pad*3,a.artWidth*3,a.artHeight*3,x,north-64,width,64);}else put(c,images,id,x+width/2,north);x+=width;}
+ for(let y=north;y<=south-16;y+=16){put(c,images,'wall_west_run',west+1,y+16);put(c,images,'wall_east_run',east-1,y+16);}
+ put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
+ rect(c,west+7,north,w-14,3,'#532d252f');tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs)put(c,images,d.id,...d.at,d.scale??1);
+}
+/** Blend caller-supplied visual actor nodes with room props by foot Y. No actor
+ * enumeration, animation, physics or game state ownership here. */
+export function paintMoonDeerFurnishings(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[]):void{
+ const nodes=[...layout.props.map(p=>({y:p.at[1],prop:p})),...actors.map(actor=>({y:actor.y,actor}))];
+ for(const n of nodes.sort((a,b)=>a.y-b.y)){
+  if('actor'in n){n.actor.paint(c);continue;}
+  const p=n.prop,[x,y]=p.at,s=p.scale??1,a=asset(images,p.id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');put(c,images,p.id,x,y,s);for(const t of p.top??[])put(c,images,t.id,...t.at,t.scale??1);
+ }
+}
+/** Front walls and a purely visual warm/cool light pass. */
+export function paintMoonDeerForeground(c:CanvasRenderingContext2D,images:InteriorArtImages):void{
+ const [west,north,w,h]=layout.floor,east=west+w,south=north+h,door=layout.door,[dx]=door.at;
+ for(const [l,r] of [[west,dx-door.width/2],[dx+door.width/2,east]]){c.save();c.beginPath();c.rect(l,south-25,r-l,35);c.clip();for(let x=l;x<r;x+=64)put(c,images,'wall_foreground_cutaway',x+32,south+7);c.restore();}
+ rect(c,dx-door.width/2,south,door.width,7,'#dbc29b');rect(c,dx-door.width/2,south,door.width,2,'#edd8b3');
+ c.save();c.globalCompositeOperation='screen';for(const light of layout.lights){const [x,y]=light.at,r=light.radius,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,light.color);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}c.restore();
+}
+/** Pixels are drawn through the caller's camera and scale. All gameplay remains
+ * with the area/session owner; this function is an art-only composition. */
+export function paintMoonDeerInnArt(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[]):void{
+ for(const id of MOON_DEER_ART_IDS)asset(images,id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintMoonDeerBase(c,images);paintMoonDeerFurnishings(c,images,actors);paintMoonDeerForeground(c,images);c.restore();
+}

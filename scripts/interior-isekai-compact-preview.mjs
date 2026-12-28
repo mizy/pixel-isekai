@@ -6,12 +6,13 @@ export function compactIsekaiHTML(dir=root,repo='.',startMode='ground'){
  const m=JSON.parse(fs.readFileSync(path.join(dir,'interior-art.json'),'utf8'));
  const ids=['short_stair_portal_up','short_stair_portal_down','short_stair_frame_up','short_stair_frame_down','wall_north_panel','wall_north_run','wall_west_end','wall_east_end','wall_west_run','wall_east_run','wall_foreground_cutaway','column','wall_window','floor_honey_wood','floor_pale_wood','floor_cream_tile','hearth','flower_planter','round_table','chair_front','double_bed','writing_desk','chest_drawer','bookcase','wall_lantern','bar_counter','bench'];
  const assets=m.assets.filter(a=>ids.includes(a.id)||a.family==='moon-deer-tavern').map(a=>({...a,data:encode(path.join(dir,a.file))}));
+ const layout=JSON.parse(fs.readFileSync(path.join(repo,'src/world/interiors/moon-deer-layout.json'),'utf8'));
  const atlas={hero:encode(path.join(repo,'public/assets/web/dawn-hero.webp'),'image/webp'),cast:encode(path.join(repo,'public/assets/web/dawn-cast.webp'),'image/webp')};
  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>像素尽头 · 共用室内美术与醉月鹿酒馆</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#14212d;color:#f2e4cf;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:1000px;margin:auto;padding:12px}h1{font-size:21px;margin:0 0 5px}p{color:#b6c8cf;margin:6px 0;line-height:1.6}nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}button{font:inherit;border:1px solid #537779;background:#203747;color:#f8e7ce;border-radius:9px;min-height:44px;padding:0 13px;cursor:pointer}button[aria-pressed=true]{background:#367879;border-color:#c0e3cf}.frame{background:#101727;border:1px solid #58797d;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:auto}.full .wrap{max-width:none;padding:0}.full h1,.full p,.full nav{display:none}.full .frame{height:100vh;display:grid;place-items:center;border:0;border-radius:0}.full canvas{width:min(100vw,calc(100vh*16/9));max-height:100vh}</style>
 <div class="wrap"><h1>异世界室内 · 共用建筑与醉月鹿酒馆</h1><p>短梯口、共用墙体与分房专用材质。同一素材库独立美术组合示范，非实际游戏房间。</p><nav id="tabs"></nav><div class="frame"><canvas id="scene" width="1440" height="810"></canvas></div><p>原角色尺度 45/42×0.85；两层独立显示，同一入口落点。角色姿态和 HUD 仅为示意，不实现互动、碰撞或楼层切换。</p></div>
 <script>
-const assets=${JSON.stringify(assets)},sources=${JSON.stringify(atlas)},map={},C=document.getElementById('scene'),c=C.getContext('2d');const params=new URLSearchParams(location.search);if(params.get('full')==='1')document.body.classList.add('full');
+const assets=${JSON.stringify(assets)},sources=${JSON.stringify(atlas)},moonDeerLayout=${JSON.stringify(layout)},map={},C=document.getElementById('scene'),c=C.getContext('2d');const params=new URLSearchParams(location.search);if(params.get('full')==='1')document.body.classList.add('full');
 const modes={ground:'1F · 短梯上行',guest:'2F · 短梯下行',threshold:'入口遮挡',shell:'建筑拼接',components:'11 个建筑模块',tavern:'醉月鹿 · 入门',service:'醉月鹿 · 领取浓汤',tavernAssets:'12 个酒馆专用件',tavernHud:'酒馆 · HUD 遮挡示意'};
 const load=async src=>{const i=new Image;i.src=src;await i.decode();return i};const B=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 function ellipse(x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
@@ -35,21 +36,17 @@ function prop(id,x,y,scale=1){const a=map[id];ellipse(x,y-1,a.artWidth*.36*scale
 function furniture(floor){if(floor===1){rug(72,153,113,55,'#6b729e');prop('hearth',365,125);prop('round_table',125,181);prop('chair_front',94,185);prop('chair_front',155,185);prop('writing_desk',337,192);prop('chair_front',337,209);prop('flower_planter',398,209)}else{rug(275,156,115,55,'#44797c');prop('double_bed',101,166);prop('chest_drawer',145,151);prop('bookcase',334,136);prop('writing_desk',332,182);prop('chair_front',332,203);prop('flower_planter',399,208)}}
 // Proposed interior geometry is independent of the existing exterior. The
 // existing exterior reference and story IDs remain explicit, not new game data.
-const tavern={x:112,y:96,w:256,h:144,door:{x:216,y:240,width:48},entry:[216,221],service:[307,196],rosa:[309,144],pip:[170,198],exterior:{building:[168,170,11,9],entry:[172.5,179.6],rosa:[175.8,179.6],pip:[170.8,181],note:'existing outdoor dialogue/landmark; interior candidate only'}};
-const tavernWalls=[['wall_north_panel',64],['wall_north_run',32],['wall_window',64],['wall_north_run',32],['wall_north_panel',64]];
-const tavernFurniture=[
- {id:'tavern_firewood_basket',x:130,y:121},{id:'tavern_soup_cauldron',x:248,y:133},{id:'tavern_prep_table',x:287,y:130},{id:'tavern_barrel_rack',x:343,y:130},
- {id:'round_table',x:155,y:164,top:[['tavern_soup_bowl',149,145],['tavern_ale_mugs',163,148]]},{id:'chair_front',x:130,y:169},{id:'chair_front',x:180,y:170},
- {id:'round_table',x:153,y:215,top:[['tavern_bread_basket',148,194],['tavern_soup_bowl',161,200]]},{id:'chair_front',x:129,y:220},{id:'chair_front',x:177,y:222},
- {id:'bar_counter',x:307,y:177,top:[['tavern_ale_mugs',277,146],['tavern_serving_tray',306,145],['tavern_bread_basket',335,145]]},
- {id:'tavern_ingredient_sacks',x:350,y:199},{id:'tavern_traveler_pack',x:132,y:231},{id:'flower_planter',x:348,y:231}
-];
-function drawTavern(mode){build(1,false,tavern,tavernWalls);tile('floor_cream_tile',224,96,144,48);rug(122,140,78,90,'#477a7b');rug(200,206,34,23,'#534c72');put('tavern_moon_deer_sign',337,81);put('tavern_pantry_shelf',284,91);put('wall_lantern',195,95,.8);put('wall_lantern',352,96,.8);
+const [offX,offY]=moonDeerLayout.previewOffset,shift=([x,y])=>[x+offX,y+offY],shiftRect=([x,y,w,h])=>[x+offX,y+offY,w,h];
+const [tx,ty,tw,th]=shiftRect(moonDeerLayout.floor),[doorX,doorY]=shift(moonDeerLayout.door.at);
+const tavern={x:tx,y:ty,w:tw,h:th,door:{x:doorX,y:doorY,width:moonDeerLayout.door.width},entry:shift(moonDeerLayout.entry),service:shift(moonDeerLayout.service),rosa:shift(moonDeerLayout.actors.rosa),pip:shift(moonDeerLayout.actors.pip),exterior:moonDeerLayout.exterior};
+const tavernWalls=moonDeerLayout.walls;
+const tavernFurniture=moonDeerLayout.props.map(p=>({id:p.id,x:p.at[0]+offX,y:p.at[1]+offY,...(p.top?{top:p.top.map(a=>[a.id,...shift(a.at)])}:{})}));
+function drawTavern(mode){build(1,false,tavern,tavernWalls);tile(moonDeerLayout.kitchen.material,...shiftRect(moonDeerLayout.kitchen.rect));for(const g of moonDeerLayout.rugs)rug(...shiftRect(g.rect),g.color);for(const d of moonDeerLayout.wallHangs)put(d.id,...shift(d.at),d.scale);
  const pos=mode==='service'||mode==='tavernHud'?tavern.service:tavern.entry;const entries=[...tavernFurniture,{actor:'cast',cell:6,x:tavern.rosa[0],y:tavern.rosa[1],dir:'down'},{actor:'cast',cell:13,x:tavern.pip[0],y:tavern.pip[1],dir:'down'},{actor:'hero',x:pos[0],y:pos[1],dir:'up'}];
  entries.sort((u,v)=>u.y-v.y);for(const e of entries){if(e.actor)person(e.x,e.y,e.dir,e.actor,e.cell);else{prop(e.id,e.x,e.y,e.scale||1);for(const [id,x,y] of e.top||[])put(id,x,y)}}
  front(tavern);
  // Warm inn light mixes with blue fabric and keeps the soup counter readable.
- c.globalCompositeOperation='screen';for(const [x,y,rad,col] of [[248,128,45,'rgba(234,152,65,.16)'],[195,108,55,'rgba(250,178,85,.12)'],[345,113,45,'rgba(220,150,75,.11)']]){let g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2)}c.globalCompositeOperation='source-over';
+ c.globalCompositeOperation='screen';for(const [x,y,rad,col] of moonDeerLayout.lights.map(l=>[...shift(l.at),l.radius,l.color])){let g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2)}c.globalCompositeOperation='source-over';
  B(0,252,480,18,'#172637');c.font='bold 9px sans-serif';c.fillStyle='#e2d7b8';c.fillText('MOON DEER INN · '+(mode==='service'||mode==='tavernHud'?'SOUP COUNTER':'ENTRY')+'   /   ART ONLY',112,263);
 }
 function drawTavernAssets(){const list=assets.filter(a=>a.family==='moon-deer-tavern');for(let n=0;n<list.length;n++){const a=list[n],x=60+n%4*120,y=74+Math.floor(n/4)*87;B(x-52,y-68,104,78,'#233a47');put(a.id,x,y-4,Math.min(1.2,58/a.artHeight));c.font='8px sans-serif';c.fillStyle='#d1c2a5';c.textAlign='center';c.fillText(['MOON DEER','CAULDRON','SOUP','SERVING TRAY','ALE MUGS','BARRELS','INGREDIENTS','PREP TABLE','BREAD','PANTRY SHELF','FIREWOOD','TRAVEL PACK'][n],x,y+7);}c.textAlign='left';}
