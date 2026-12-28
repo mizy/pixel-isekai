@@ -1,0 +1,347 @@
+{
+  "id": "moon-deer-tavern",
+  "scope": "visual-layout-and-proposed-entrances",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "canvasSize": [
+    288,
+    240
+  ],
+  "previewOffset": [
+    96,
+    16
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "door": {
+    "at": [
+      120,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    120,
+    205
+  ],
+  "service": [
+    211,
+    180
+  ],
+  "actors": {
+    "rosa": [
+      213,
+      128
+    ],
+    "pip": [
+      74,
+      182
+    ]
+  },
+  "exterior": {
+    "building": [
+      168,
+      170,
+      11,
+      9
+    ],
+    "entry": [
+      172.5,
+      179.6
+    ],
+    "rosa": [
+      175.8,
+      179.6
+    ],
+    "pip": [
+      170.8,
+      181
+    ],
+    "note": "existing outdoor dialogue/landmark; interior candidate only"
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ],
+  "floorMaterial": "floor_honey_wood",
+  "kitchen": {
+    "material": "floor_cream_tile",
+    "rect": [
+      128,
+      80,
+      144,
+      48
+    ]
+  },
+  "rugs": [
+    {
+      "rect": [
+        26,
+        124,
+        78,
+        90
+      ],
+      "color": "#477a7b"
+    },
+    {
+      "rect": [
+        104,
+        190,
+        34,
+        23
+      ],
+      "color": "#534c72"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "tavern_moon_deer_sign",
+      "at": [
+        241,
+        65
+      ],
+      "scale": 1
+    },
+    {
+      "id": "tavern_pantry_shelf",
+      "at": [
+        188,
+        75
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        99,
+        79
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        256,
+        80
+      ],
+      "scale": 0.8
+    }
+  ],
+  "props": [
+    {
+      "id": "tavern_firewood_basket",
+      "at": [
+        34,
+        105
+      ]
+    },
+    {
+      "id": "tavern_soup_cauldron",
+      "at": [
+        152,
+        117
+      ]
+    },
+    {
+      "id": "tavern_prep_table",
+      "at": [
+        191,
+        114
+      ]
+    },
+    {
+      "id": "tavern_barrel_rack",
+      "at": [
+        247,
+        114
+      ]
+    },
+    {
+      "id": "round_table",
+      "at": [
+        59,
+        148
+      ],
+      "top": [
+        {
+          "id": "tavern_soup_bowl",
+          "at": [
+            53,
+            129
+          ]
+        },
+        {
+          "id": "tavern_ale_mugs",
+          "at": [
+            67,
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        34,
+        153
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        84,
+        154
+      ]
+    },
+    {
+      "id": "round_table",
+      "at": [
+        57,
+        199
+      ],
+      "top": [
+        {
+          "id": "tavern_bread_basket",
+          "at": [
+            52,
+            178
+          ]
+        },
+        {
+          "id": "tavern_soup_bowl",
+          "at": [
+            65,
+            184
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        33,
+        204
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        81,
+        206
+      ]
+    },
+    {
+      "id": "bar_counter",
+      "at": [
+        211,
+        161
+      ],
+      "top": [
+        {
+          "id": "tavern_ale_mugs",
+          "at": [
+            181,
+            130
+          ]
+        },
+        {
+          "id": "tavern_serving_tray",
+          "at": [
+            210,
+            129
+          ]
+        },
+        {
+          "id": "tavern_bread_basket",
+          "at": [
+            239,
+            129
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tavern_ingredient_sacks",
+      "at": [
+        254,
+        183
+      ]
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "at": [
+        36,
+        215
+      ]
+    },
+    {
+      "id": "flower_planter",
+      "at": [
+        252,
+        215
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        152,
+        112
+      ],
+      "radius": 45,
+      "color": "rgba(234,152,65,.16)"
+    },
+    {
+      "at": [
+        99,
+        92
+      ],
+      "radius": 55,
+      "color": "rgba(250,178,85,.12)"
+    },
+    {
+      "at": [
+        249,
+        97
+      ],
+      "radius": 45,
+      "color": "rgba(220,150,75,.11)"
+    }
+  ],
+  "staticArchitecture": [
+    "wall_west_run",
+    "wall_east_run",
+    "wall_west_end",
+    "wall_east_end",
+    "column",
+    "wall_foreground_cutaway"
+  ],
+  "designNotes": [
+    "All coordinates are logical world pixels; floor sits inside visual canvas with north-wall headroom.",
+    "No gameplay collision, room state, dialogue, warp, save or NPC behavior specified; existing owners implement them.",
+    "Entry and service are proposed foot anchors on floor, not gameplay triggers. Keep middle walkway and service approach open.",
+    "Actor and prop ordering uses ground foot anchor; tabletop props draw with the corresponding parent prop; foreground last."
+  ]
+}

@@ -4,6 +4,7 @@ import type { Lamp, MonsterKind } from '../../data';
 import { tileCollision } from '../collision/tiles';
 import { readonlyRecords } from '../generation/records';
 import { masonry, type Paint } from './masonry';
+import { paintDungeonInterior } from './interior-art';
 import { brazier, prison, remains, stairs } from './relics';
 import { regalia } from './regalia';
 
@@ -198,6 +199,7 @@ export function createDungeon(): DungeonData {
     ctx.fillRect(x, y, w, h);
   };
   masonry(paint, GW, GH, openAt);
+  paintDungeonInterior(paint, openAt);
   stairs(paint, Math.round(exit.x), Math.round(exit.y));
   prison(paint);
   regalia(paint, Math.round(bossSpawn.x), Math.round(bossSpawn.y));

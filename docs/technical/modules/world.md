@@ -132,3 +132,11 @@ P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新
 东部森林灰狼出生格 (278,156)、(288,181，精英裂爪灰狼) 通过原有 monsterSpawns 输出，沿用出生点避障与清场规则。
 
 银鬃狼王位于 (292,163)，按主世界精英规则生成。wolfKing 变体不触发地牢结局。
+
+## 醉月鹿室内静态美术接口（分工交接）
+
+`world/index.ts` 暴露 `MOON_DEER_ART_LAYOUT`、`MOON_DEER_ART_IDS`、`MOON_DEER_ART_PATH` 以及 `paintMoonDeerBase` / `paintMoonDeerFurnishings` / `paintMoonDeerForeground` / `paintMoonDeerInnArt`。该接口仅从统一的 `world/interiors/moon-deer-layout.json` 读取冻结的静态视觉布局，接受调用者已经解码的 `InteriorArtImages`（文件和锚点由 `public/assets/ai/interiors/moon-deer/room-art.json` 给出），也接受只读的 `InteriorArtActor` 绘制节点。家具、桌面摆件与调用方实际角色按地面 foot Y 排序，前景墙与局部灯光最后绘制。无 `Image` 初始化、副作用、玩家模拟、场景选择、碰撞、NPC 行为、对话、奖励、存档数据或楼层切换；不能用于判定阻挡，坐标为逻辑像素。现有资产 owner 负责解码和生命周期、区域 owner 负责真实的上下线/门口交还以及冻结的角色视图，场景 owner 负责相机和 HUD。
+
+批准的视觉布局画布 288×240、地板 `(16,80,256,144)`、南门宽 48，玩家入门建议 `(120,205)`、罗莎服务前建议 `(211,180)`；原外部入口/罗莎/老皮坐标不改，建议返回已核验的外部门前安全落点。`node scripts/interior-isekai-stage-room.mjs` 从原 55 件不可删的完整美术库中选择本室实际使用 28 件，生成约 444KB 无损 WebP 及其清单；其余素材不进入运行包。真实接入必须沿 `createActiveArea` 的唯一选择、原存档规范与角色服务行为完成，必要时先明确过渡SOP；不能以当前静态接口替代真实区域状态。未改 `application` 或 `scenes`。
+
+验收：`node --test tests/integration/moon-deer-art.test.mjs`；`node tests/e2e/moon-deer-native-art.mjs /tmp/moon-deer-native` 启独立 Chrome / Vite，解码已进入 public 的 28 资源、检查与源透明度逐像素一致和预乘色差≤3/255，使用真实 world export 绘制原角色图集站位，三屏两个视角与批准的 PNG 美术预览对比。PNG/WebP 浏览器解码的取整导致少数通道差 5/255，平均约 0.102/255，验收保留 max≤6、>4样本≤100、每通道平均<0.2；不要宣称实际游戏入口已通过。正式运行仍需自然旧/新档进店、实际服务复原 HP/MP、离店回镇、跨区存读、PWA 缓存与性能验证。

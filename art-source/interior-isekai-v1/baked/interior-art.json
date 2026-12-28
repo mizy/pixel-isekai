@@ -1,0 +1,1340 @@
+{
+  "schema": "pixel-isekai.interior-isekai-art-v1",
+  "scope": "standalone-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "sources": [
+    {
+      "file": "architecture-atlas.png",
+      "sha256": "e6fafe97ad98edf1aa50dc8ffd3e1645a714df72fa21c15ca4adf43418624375"
+    },
+    {
+      "file": "furniture-atlas.png",
+      "sha256": "f4f32f736e53a9f0380a4eb53ae7040c42c8efa35a8f6ab1752766b1e6c581b1"
+    },
+    {
+      "file": "style-reference.png",
+      "sha256": "f9b24ae59c8b09ba8f14d01d030145667a69ae705bffcccff7966b76476a1048"
+    },
+    {
+      "file": "stair-link-atlas.png",
+      "sha256": "e670c03528aec29471d9fac064119cde8b5642fee9e5c8372dbff2c03f7ff550"
+    },
+    {
+      "file": "compact-wall-atlas.png",
+      "sha256": "d90cc1db9637e7aa1ee1f20e577e556af00bc10193267cad4079f2815ebe950b"
+    },
+    {
+      "file": "tavern-specialty-atlas.png",
+      "sha256": "773dd92950bbcda8a5ad962e3abf9d096dff403d76a67602c9492fa19e35ec11"
+    }
+  ],
+  "assets": [
+    {
+      "id": "wall_plain",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        49,
+        51,
+        269,
+        279
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 68
+      },
+      "artWidth": 64,
+      "artHeight": 66,
+      "file": "wall_plain.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_window",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        412,
+        51,
+        268,
+        279
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 71,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 69
+      },
+      "artWidth": 64,
+      "artHeight": 67,
+      "file": "wall_window.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_open_arch",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        773,
+        51,
+        270,
+        279
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 68
+      },
+      "artWidth": 64,
+      "artHeight": 66,
+      "file": "wall_open_arch.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "column",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        1224,
+        36,
+        79,
+        301
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 73,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 71
+      },
+      "artWidth": 18,
+      "artHeight": 69,
+      "file": "column.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "rail",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        33,
+        480,
+        300,
+        144
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 35,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 33
+      },
+      "artWidth": 64,
+      "artHeight": 31,
+      "file": "rail.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "rail_corner",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        405,
+        446,
+        284,
+        200
+      ],
+      "logicalWidth": 60,
+      "logicalHeight": 43,
+      "pad": 2,
+      "anchor": {
+        "x": 30,
+        "y": 41
+      },
+      "artWidth": 56,
+      "artHeight": 39,
+      "file": "rail_corner.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stair_up_north",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        762,
+        411,
+        288,
+        268
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 64,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 62
+      },
+      "artWidth": 64,
+      "artHeight": 60,
+      "file": "stair_up_north.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stair_landing",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        1122,
+        472,
+        292,
+        173
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 42,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 40
+      },
+      "artWidth": 64,
+      "artHeight": 38,
+      "file": "stair_landing.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "high_arch_moon_deer",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        29,
+        764,
+        306,
+        280
+      ],
+      "logicalWidth": 76,
+      "logicalHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 38,
+        "y": 68
+      },
+      "artWidth": 72,
+      "artHeight": 66,
+      "file": "high_arch_moon_deer.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wood_door",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        466,
+        752,
+        160,
+        300
+      ],
+      "logicalWidth": 36,
+      "logicalHeight": 64,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 62
+      },
+      "artWidth": 32,
+      "artHeight": 60,
+      "file": "wood_door.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "crystal_pendant",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        842,
+        756,
+        125,
+        281
+      ],
+      "logicalWidth": 23,
+      "logicalHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 45
+      },
+      "artWidth": 19,
+      "artHeight": 43,
+      "file": "crystal_pendant.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_lantern",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        1197,
+        797,
+        139,
+        218
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 32,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 30
+      },
+      "artWidth": 18,
+      "artHeight": 28,
+      "file": "wall_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "round_table",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        45,
+        78,
+        268,
+        244
+      ],
+      "logicalWidth": 44,
+      "logicalHeight": 40,
+      "pad": 2,
+      "anchor": {
+        "x": 22,
+        "y": 38
+      },
+      "artWidth": 40,
+      "artHeight": 36,
+      "file": "round_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chair_front",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        456,
+        80,
+        173,
+        242
+      ],
+      "logicalWidth": 26,
+      "logicalHeight": 35,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 33
+      },
+      "artWidth": 22,
+      "artHeight": 31,
+      "file": "chair_front.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bench",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        746,
+        145,
+        312,
+        150
+      ],
+      "logicalWidth": 52,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 26,
+        "y": 25
+      },
+      "artWidth": 48,
+      "artHeight": 23,
+      "file": "bench.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "double_bed",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        1125,
+        40,
+        277,
+        323
+      ],
+      "logicalWidth": 59,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 29,
+        "y": 66
+      },
+      "artWidth": 55,
+      "artHeight": 64,
+      "file": "double_bed.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bookcase",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        47,
+        389,
+        269,
+        326
+      ],
+      "logicalWidth": 51,
+      "logicalHeight": 61,
+      "pad": 2,
+      "anchor": {
+        "x": 25,
+        "y": 59
+      },
+      "artWidth": 47,
+      "artHeight": 57,
+      "file": "bookcase.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "potion_cabinet",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        408,
+        390,
+        267,
+        331
+      ],
+      "logicalWidth": 51,
+      "logicalHeight": 62,
+      "pad": 2,
+      "anchor": {
+        "x": 25,
+        "y": 60
+      },
+      "artWidth": 47,
+      "artHeight": 58,
+      "file": "potion_cabinet.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bar_counter",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        723,
+        488,
+        357,
+        187
+      ],
+      "logicalWidth": 100,
+      "logicalHeight": 54,
+      "pad": 2,
+      "anchor": {
+        "x": 50,
+        "y": 52
+      },
+      "artWidth": 96,
+      "artHeight": 50,
+      "file": "bar_counter.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chest_drawer",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        1141,
+        433,
+        252,
+        271
+      ],
+      "logicalWidth": 44,
+      "logicalHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 22,
+        "y": 45
+      },
+      "artWidth": 40,
+      "artHeight": 43,
+      "file": "chest_drawer.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "hearth",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        31,
+        788,
+        297,
+        252
+      ],
+      "logicalWidth": 56,
+      "logicalHeight": 48,
+      "pad": 2,
+      "anchor": {
+        "x": 28,
+        "y": 46
+      },
+      "artWidth": 52,
+      "artHeight": 44,
+      "file": "hearth.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chest_small",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        387,
+        885,
+        116,
+        120
+      ],
+      "logicalWidth": 24,
+      "logicalHeight": 25,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 23
+      },
+      "artWidth": 20,
+      "artHeight": 21,
+      "file": "chest_small.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chest_large",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        510,
+        846,
+        186,
+        163
+      ],
+      "logicalWidth": 38,
+      "logicalHeight": 34,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 32
+      },
+      "artWidth": 34,
+      "artHeight": 30,
+      "file": "chest_large.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "flower_planter",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        769,
+        777,
+        246,
+        251
+      ],
+      "logicalWidth": 27,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 25
+      },
+      "artWidth": 23,
+      "artHeight": 23,
+      "file": "flower_planter.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "writing_desk",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        1070,
+        770,
+        347,
+        259
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 52,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 50
+      },
+      "artWidth": 64,
+      "artHeight": 48,
+      "file": "writing_desk.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "floor_honey_wood",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_honey_wood.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_pale_wood",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_pale_wood.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_gray_stone",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_gray_stone.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_cream_tile",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_cream_tile.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_teal_tile",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_teal_tile.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "stair_link_lower",
+      "kind": "architecture",
+      "source": 3,
+      "sourceBBox": [
+        146,
+        100,
+        461,
+        875
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 100,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 98
+      },
+      "artWidth": 64,
+      "artHeight": 96,
+      "profile": {
+        "footprint": [
+          4,
+          6
+        ],
+        "entry": "south",
+        "guarded": "sides",
+        "pairedWith": "stair_link_upper",
+        "content": [
+          6,
+          0,
+          51,
+          96
+        ]
+      },
+      "file": "stair_link_lower.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stair_link_upper",
+      "kind": "architecture",
+      "source": 3,
+      "sourceBBox": [
+        842,
+        101,
+        462,
+        874
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 100,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 98
+      },
+      "artWidth": 64,
+      "artHeight": 96,
+      "profile": {
+        "footprint": [
+          4,
+          6
+        ],
+        "entry": "north",
+        "guarded": "south",
+        "pairedWith": "stair_link_lower",
+        "content": [
+          6,
+          0,
+          51,
+          96
+        ]
+      },
+      "file": "stair_link_upper.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_portal_up",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        88,
+        66,
+        367,
+        367
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "profile": {
+        "visual": "north-wall-short-stair-portal",
+        "frameWidth": 64,
+        "clearWidth": 28,
+        "approach": "south",
+        "pairedWith": "short_stair_portal_down"
+      },
+      "file": "short_stair_portal_up.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_portal_down",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        585,
+        66,
+        367,
+        367
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "profile": {
+        "visual": "north-wall-short-stair-portal",
+        "frameWidth": 64,
+        "clearWidth": 28,
+        "approach": "south",
+        "pairedWith": "short_stair_portal_up"
+      },
+      "file": "short_stair_portal_down.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_north_panel",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        1081,
+        67,
+        369,
+        366
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 67,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 65
+      },
+      "artWidth": 64,
+      "artHeight": 63,
+      "file": "wall_north_panel.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_west_end",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        215,
+        558,
+        103,
+        402
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 74,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 72
+      },
+      "artWidth": 18,
+      "artHeight": 70,
+      "file": "wall_west_end.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_east_end",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        705,
+        558,
+        104,
+        402
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 74,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 72
+      },
+      "artWidth": 18,
+      "artHeight": 70,
+      "file": "wall_east_end.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_foreground_cutaway",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        1084,
+        734,
+        367,
+        153
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 31,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 29
+      },
+      "artWidth": 64,
+      "artHeight": 27,
+      "file": "wall_foreground_cutaway.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_north_run",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        1160,
+        67,
+        183,
+        366
+      ],
+      "derivedFrom": "wall_north_panel",
+      "repeatAxis": "x",
+      "logicalWidth": 36,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 66
+      },
+      "artWidth": 32,
+      "artHeight": 64,
+      "file": "wall_north_run.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_west_run",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        225,
+        675,
+        92,
+        92
+      ],
+      "derivedFrom": "wall_west_end",
+      "repeatAxis": "y",
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 18
+      },
+      "artWidth": 16,
+      "artHeight": 16,
+      "file": "wall_west_run.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_east_run",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        708,
+        675,
+        92,
+        92
+      ],
+      "derivedFrom": "wall_east_end",
+      "repeatAxis": "y",
+      "logicalWidth": 20,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 18
+      },
+      "artWidth": 16,
+      "artHeight": 16,
+      "file": "wall_east_run.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_frame_up",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        88,
+        66,
+        367,
+        367
+      ],
+      "derivedFrom": "short_stair_portal_up",
+      "role": "foreground-cutout",
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "file": "short_stair_frame_up.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "short_stair_frame_down",
+      "kind": "architecture",
+      "source": 4,
+      "sourceBBox": [
+        585,
+        66,
+        367,
+        367
+      ],
+      "derivedFrom": "short_stair_portal_down",
+      "role": "foreground-cutout",
+      "logicalWidth": 68,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 66
+      },
+      "artWidth": 64,
+      "artHeight": 64,
+      "file": "short_stair_frame_down.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_moon_deer_sign",
+      "kind": "wall-decor",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        34,
+        39,
+        302,
+        300
+      ],
+      "logicalWidth": 34,
+      "logicalHeight": 34,
+      "pad": 2,
+      "anchor": {
+        "x": 17,
+        "y": 32
+      },
+      "artWidth": 30,
+      "artHeight": 30,
+      "file": "tavern_moon_deer_sign.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_soup_cauldron",
+      "kind": "furniture",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        420,
+        39,
+        247,
+        279
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 42
+      },
+      "artWidth": 35,
+      "artHeight": 40,
+      "file": "tavern_soup_cauldron.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_soup_bowl",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        801,
+        105,
+        185,
+        189
+      ],
+      "logicalWidth": 15,
+      "logicalHeight": 15,
+      "pad": 2,
+      "anchor": {
+        "x": 7,
+        "y": 13
+      },
+      "artWidth": 11,
+      "artHeight": 11,
+      "file": "tavern_soup_bowl.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_serving_tray",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        1087,
+        89,
+        332,
+        209
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "artWidth": 25,
+      "artHeight": 16,
+      "file": "tavern_serving_tray.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_ale_mugs",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        32,
+        443,
+        304,
+        194
+      ],
+      "logicalWidth": 21,
+      "logicalHeight": 15,
+      "pad": 2,
+      "anchor": {
+        "x": 10,
+        "y": 13
+      },
+      "artWidth": 17,
+      "artHeight": 11,
+      "file": "tavern_ale_mugs.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_barrel_rack",
+      "kind": "furniture",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        386,
+        382,
+        313,
+        318
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 48,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 46
+      },
+      "artWidth": 43,
+      "artHeight": 44,
+      "file": "tavern_barrel_rack.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_ingredient_sacks",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        756,
+        450,
+        278,
+        202
+      ],
+      "logicalWidth": 30,
+      "logicalHeight": 23,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 21
+      },
+      "artWidth": 26,
+      "artHeight": 19,
+      "file": "tavern_ingredient_sacks.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_prep_table",
+      "kind": "furniture",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        1096,
+        390,
+        323,
+        299
+      ],
+      "logicalWidth": 57,
+      "logicalHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "artWidth": 53,
+      "artHeight": 49,
+      "file": "tavern_prep_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_bread_basket",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        24,
+        811,
+        321,
+        199
+      ],
+      "logicalWidth": 25,
+      "logicalHeight": 17,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 15
+      },
+      "artWidth": 21,
+      "artHeight": 13,
+      "file": "tavern_bread_basket.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_pantry_shelf",
+      "kind": "wall-decor",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        390,
+        741,
+        316,
+        306
+      ],
+      "logicalWidth": 42,
+      "logicalHeight": 41,
+      "pad": 2,
+      "anchor": {
+        "x": 21,
+        "y": 39
+      },
+      "artWidth": 38,
+      "artHeight": 37,
+      "file": "tavern_pantry_shelf.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_firewood_basket",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        755,
+        793,
+        290,
+        222
+      ],
+      "logicalWidth": 31,
+      "logicalHeight": 25,
+      "pad": 2,
+      "anchor": {
+        "x": 15,
+        "y": 23
+      },
+      "artWidth": 27,
+      "artHeight": 21,
+      "file": "tavern_firewood_basket.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "kind": "prop",
+      "family": "moon-deer-tavern",
+      "source": 5,
+      "sourceBBox": [
+        1123,
+        754,
+        278,
+        289
+      ],
+      "logicalWidth": 26,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 25
+      },
+      "artWidth": 22,
+      "artHeight": 23,
+      "file": "tavern_traveler_pack.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    }
+  ]
+}
