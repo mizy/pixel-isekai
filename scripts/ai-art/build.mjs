@@ -6,7 +6,6 @@
 // 输出（高清 3×）：
 //   public/assets/ai/sprites/<sprite>.png   1152×384（16列×4行，72×96/帧，脚底基线 y=84）
 //   public/assets/ai/portraits-hd/<id>.png  512×512 高清对话头像（透明背景、完整头肩像，不裁脸）
-//   public/assets/ai/hero-fullbody.png      主角高清全身立绘（高 1024，透明背景）
 //   public/assets/ai/portraits.png          160×160（旧版 4×4，40×40/格；仅保留作小图标/缺图回退）
 //   .shots/ai-art-contact-sheet.png         验收联系表
 //   scripts/ai-art/manifest.json            角色配置/来源/最终文件清单
@@ -22,9 +21,9 @@
 // 依赖：@napi-rs/canvas（解析自 CAH 仓库，可用 CAH_REPO_ROOT 覆盖）。
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, createCanvas, loadImage, config, OUT_SPRITES, OUT_PORTRAITS, OUT_PORTRAITS_HD, OUT_FULLBODY, PORTRAIT_BASE, CONTACT_SHEET, REPORT_PATH, MANIFEST_PATH, SHOTS, HD, FRAME_W, FRAME_H, COLS, ROWS, FEET_Y, PORTRAIT, HD_PORTRAIT, FULLBODY_H, only, strict } from './character-settings.mjs';
+import { ROOT, createCanvas, loadImage, config, OUT_SPRITES, OUT_PORTRAITS, OUT_PORTRAITS_HD, PORTRAIT_BASE, CONTACT_SHEET, REPORT_PATH, MANIFEST_PATH, SHOTS, HD, FRAME_W, FRAME_H, COLS, ROWS, FEET_Y, PORTRAIT, HD_PORTRAIT, only, strict } from './character-settings.mjs';
 import { estimateBgHue, readImageData, createPngBuffer, writePng, sha256File, rel } from './character-keying.mjs';
-import { buildSpriteSheet, buildActionSheet, buildPortrait, buildFullbody } from './character-sheets.mjs';
+import { buildSpriteSheet, buildActionSheet, buildPortrait } from './character-sheets.mjs';
 
 
 // ---------------- contact sheet ----------------
@@ -289,40 +288,6 @@ writePng(OUT_PORTRAITS, 160, 160, portraitBaseData);
 report.portraitsFile = rel(OUT_PORTRAITS);
 report.portraitsHdDir = rel(OUT_PORTRAITS_HD);
 
-// 主角全身立绘（2048 豆包原图 → 透明 PNG，高 1024，≤32 色）
-{
-  const extra = (config.extras ?? []).find((it) => it.id === 'hero-fullbody');
-  const rawFile = path.resolve(ROOT, extra?.source ?? '.verify/ai-art/raw/hero-fullbody.png');
-  if (fs.existsSync(rawFile)) {
-    try {
-      const raw = await readImageData(rawFile);
-      const bg = config.backgrounds[extra?.bg ?? 'magenta'];
-      const bgHue = estimateBgHue(raw.data, raw.width, raw.height, bg.mode, bg.hue);
-      const fb = buildFullbody(raw, bg.mode, bgHue, FULLBODY_H);
-      writePng(OUT_FULLBODY, fb.width, fb.height, fb.data);
-      writePng(path.join(SHOTS, 'ai-art-hero-fullbody-hd.png'), fb.width, fb.height, fb.data);
-      report.heroFullbody = {
-        file: rel(OUT_FULLBODY),
-        rawSource: rel(rawFile),
-        rawSize: fb.rawSize,
-        outSize: [fb.width, fb.height],
-        sourceBbox: fb.sourceBbox,
-        paletteSize: fb.palette.length,
-        palette: fb.palette,
-        opaquePixels: fb.opaque,
-        residualKey: fb.residualKey,
-        sha256: sha256File(OUT_FULLBODY),
-      };
-      console.log(`  -> ${rel(OUT_FULLBODY)} ${fb.width}x${fb.height}, palette ${fb.palette.length}`);
-    } catch (err) {
-      report.errors.push({ id: 'hero-fullbody', error: err.message });
-      console.error(`[ERROR] hero-fullbody: ${err.message}`);
-    }
-  } else {
-    report.errors.push({ id: 'hero-fullbody', error: `missing ${rel(rawFile)}` });
-  }
-}
-
 // 联系表：读取磁盘上的最终成品，确保贴近实际游戏加载结果
 const contactResults = {};
 for (const char of config.characters) {
@@ -346,12 +311,9 @@ let prevManifest = { characters: {} };
 try { prevManifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')); } catch { /* ignore */ }
 let genLog = { runs: [] };
 try { genLog = JSON.parse(fs.readFileSync(path.join(ROOT, '.verify/ai-art/generation-log.json'), 'utf8')); } catch { /* ignore */ }
-let extraLog = { runs: [] };
-try { extraLog = JSON.parse(fs.readFileSync(path.join(ROOT, '.verify/ai-art/extra-generation-log.json'), 'utf8')); } catch { /* ignore */ }
-const folderLog = (extraLog.runs || []).find((r) => r.key === 'hero-fullbody');
 const manifest = {
   schema: 'pixel-isekai.ai-art-manifest.v2-hd',
-  title: '《像素尽头》角色美术 AI 生成清单（高清 3× + 512 头像 + 全身立绘）',
+  title: '《像素尽头》角色美术 AI 生成清单（高清 3× + 512 头像）',
   model: config.model,
   fallbackModel: config.fallbackModel,
   generatedDate: config.generatedDate,
@@ -380,7 +342,6 @@ const manifest = {
     paletteMaxPerCharacter: 32,
     portraitsHd: `${HD_PORTRAIT}x${HD_PORTRAIT} RGBA transparent PNG per character (public/assets/ai/portraits-hd/<id>.png); full head-and-shoulders re-canvas without cropping face; chosen expression cell = smile (1)`,
     portraitsLegacy: '160x160, 40x40 per cell (public/assets/ai/portraits.png); kept only for small icons / special non-character fallbacks',
-    fullbody: `public/assets/ai/hero-fullbody.png, transparent PNG height ${FULLBODY_H}, ≤32 colors`,
   },
   disclosure: 'AI-generated imagery (Doubao / Seedream 5.0 Flash) processed by scripts/ai-art/build.mjs. Source generation date 2026-12-21. Raw 2048px generations stay in .verify/ai-art/raw/ (not committed).',
   rawDir: config.rawDir,
@@ -388,14 +349,7 @@ const manifest = {
     spritesDir: config.outSpriteDir,
     portraitsHdDir: config.outPortraitHdDir,
     portraits: config.outPortraitFile,
-    heroFullbody: config.outFullbodyFile,
   },
-  heroFullbody: report.heroFullbody ? {
-    ...report.heroFullbody,
-    prompt: folderLog?.prompt ?? null,
-    provider: folderLog?.provider ?? 'doubao',
-    rawSource: folderLog?.source ?? report.heroFullbody.rawSource,
-  } : null,
   scenePortraits: {
     script: 'scripts/ai-art/build-scene-portraits.mjs',
     size: [HD_PORTRAIT, HD_PORTRAIT],
@@ -463,7 +417,6 @@ console.log(`manifest: ${rel(MANIFEST_PATH)}`);
 console.log(`contact: ${rel(CONTACT_SHEET)}`);
 console.log(`portraits: ${rel(OUT_PORTRAITS)}`);
 console.log(`portraits-hd: ${rel(OUT_PORTRAITS_HD)}`);
-if (report.heroFullbody) console.log(`hero fullbody: ${rel(OUT_FULLBODY)} ${report.heroFullbody.outSize.join('x')}`);
 if (report.errors.length) {
   console.error(`errors: ${report.errors.length}`);
   if (strict) process.exitCode = 1;

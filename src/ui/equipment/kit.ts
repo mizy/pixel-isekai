@@ -1,14 +1,15 @@
+import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
 import { KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
-import { cyan, dim, gold, white, type Paint } from '../inventory/paint';
+import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
 
-export const qualityColors=Object.freeze({普通:white,精良:'#90edb1',稀有:'#91caff',史诗:'#e9aaff',传奇:'#ffb44d'});
+export const qualityColors=j.quality;
 type Button={r:Rect;text:string;action:KitAction;disabled?:boolean};
 type Hit=(r:Rect)=>boolean;
-const cell=(i:number):Rect=>[12+i%3*56,151+Math.floor(i/3)*45,53,43];
-const craft:Rect=Object.freeze([182,151,59,43] as const),weapon:Rect=Object.freeze([182,196,59,43] as const);
+const cell=(i:number):Rect=>[12+i%3*56,110+Math.floor(i/3)*60,53,58];
+const craft:Rect=Object.freeze([182,110,59,58] as const),weapon:Rect=Object.freeze([182,170,59,58] as const);
 const confirm:Rect=Object.freeze([255,106,207,43] as const),cancel:Rect=Object.freeze([255,213,207,43] as const);
 const normal:Rect=Object.freeze([255,106,101,44] as const);
 const marked:Rect=Object.freeze([360,106,102,44] as const);
@@ -58,8 +59,8 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
   const {bag,selected,pending}=k;
   const total=kitBonus(bag);
   const list=visible(k,v);
-  p.label('衣裤 '+bag.items.length+'/6',13,135,10,gold);
-  p.label('凝胶 '+k.gel+'   印记 '+bag.marks,239,135,10,dim,'right');
+  p.label('衣裤 '+bag.items.length+'/6',13,94,10,accent);
+  p.label('凝胶 '+k.gel+'   印记 '+bag.marks,239,94,10,muted,'right');
   for(let i=0;i<6;i++){
     const rect=cell(i),[x,y]=rect;
     const item=list[i];
@@ -67,52 +68,52 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     if(!item){
       const free=i-list.length<6-bag.items.length;
       if(free){
-        p.fill(x+23,y+21,7,1,'#38506a');
-        p.fill(x+26,y+18,1,7,'#38506a');
-      }else p.label(v.skillSel===1?'裤子':'衣服',x+26,y+15,9,'#7085a1','center');
+        p.fill(x+23,y+28,7,1,muted);
+        p.fill(x+26,y+25,1,7,muted);
+      }else p.label(v.skillSel===1?'裤子':'衣服',x+26,y+23,9,muted,'center');
       continue;
     }
     const active=bag.armor===item.slot||bag.ring===item.slot;
-    p.icon(armorStyle(item.style)?12:14,x+14,y+2,1.5,clothingName(item.style));
-    p.label(clothingName(item.style)+'+'+item.rank,x+26,y+28,9,tint(item.traits),'center');
-    if(active)p.label('✓',x+4,y+3,10,cyan);
-    if(item.locked)p.label('锁',x+39,y+3,9,gold);
+    p.icon(armorStyle(item.style)?12:14,x+10,y+5,2,clothingName(item.style));
+    p.label(clothingName(item.style)+'+'+item.rank,x+26,y+40,9,tint(item.traits),'center');
+    if(active)p.label('✓',x+4,y+3,10,teal);
+    if(item.locked)p.label('锁',x+39,y+3,9,accent);
   }
   p.button(craft,'打造');
   p.button(weapon,'淬武');
-  p.label('银鬃 '+total.silver+'/2  普攻 +2',13,244,10,total.silver===2?gold:dim);
-  p.label('星火 '+total.ember+'/2  火球 +3',239,244,10,total.ember===2?gold:dim,'right');
+  p.label('银鬃 '+total.silver+'/2  普攻 +2',13,244,10,total.silver===2?accent:muted);
+  p.label('星火 '+total.ember+'/2  火球 +3',239,244,10,total.ember===2?accent:muted,'right');
   const item=current(k);
   if(pending){
     const who=item?clothingName(item.style)+' #'+selected:selected===7?v.current?.name:'';
-    p.label(name(pending)+' '+(who??''),260,61,13,gold);
-    p.label(price(pending),260,84,11,white);
+    p.label(name(pending)+' '+(who??''),260,61,13,accent);
+    p.label(price(pending),260,84,11,ink);
     if(recipe(pending)){
       p.button(normal,'常规打造');
       p.button(marked,'加 1 印记',bag.marks>0);
-      p.label('加印保底稀有 · 传奇 2.5%',260,165,11,cyan);
-      p.label('野外首领掉落印记',260,185,10,dim);
+      p.label('加印保底稀有 · 传奇 2.5%',260,165,11,teal);
+      p.label('野外首领掉落印记',260,185,10,muted);
     }else{
       p.button(confirm,'确认'+name(pending));
-      p.label(pending==='salvage'?'强化和词条不会返还':'保存后生效',260,168,11,dim);
+      p.label(pending==='salvage'?'强化和词条不会返还':'保存后生效',260,168,11,muted);
     }
     p.button(cancel,'返回');
     return;
   }
   if(selected===7){
     const w=v.current;
-    p.label('首领印记 · 淬武',260,60,14,gold);
-    p.label(w?.traits?w.name+' #'+w.serial+' · '+forgeQuality(w.traits):'先装备再铸铁剑或双刃',260,84,12,white);
+    p.label('首领印记 · 淬武',260,60,14,accent);
+    p.label(w?.traits?w.name+' #'+w.serial+' · '+forgeQuality(w.traits):'先装备再铸铁剑或双刃',260,84,12,ink);
     if(w?.traits)p.label('攻+'+w.traits.attack+'  速+'+w.traits.haste/100+'  暴+'+w.traits.critical+'%',260,105,11,tint(w.traits));
-    p.label('击败野外首领获得印记',260,127,11,dim);
-    p.label('每次提升一项，满值后升传奇',260,147,11,cyan);
-    p.label(w?.locked?'请先解锁武器':'传奇铁剑第三击 +4，双刃第二击 +3',260,169,10,gold);
+    p.label('击败野外首领获得印记',260,127,11,muted);
+    p.label('每次提升一项，满值后升传奇',260,147,11,teal);
+    p.label(w?.locked?'请先解锁武器':'传奇铁剑第三击 +4，双刃第二击 +3',260,169,10,accent);
   }else if(!selected){
-    p.label('随身锻造 · '+(v.skillSel===1?'衣服':'裤子'),260,59,13,gold);
-    p.label('每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶 · 随机五级',260,83,11,white);
-    p.label('衣服加防御，裤子加普攻，同套激活',260,104,10,cyan);
-    p.label('普10%  精50%  稀30%  史9%  传1%',260,124,10,dim);
-    p.label('野外首领掉稀有以上衣裤与印记',260,143,10,dim);
+    p.label('随身锻造 · '+(v.skillSel===1?'衣服':'裤子'),260,59,13,accent);
+    p.label('每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶 · 随机五级',260,83,11,ink);
+    p.label('衣服加防御，裤子加普攻，同套激活',260,104,10,teal);
+    p.label('普10%  精50%  稀30%  史9%  传1%',260,124,10,muted);
+    p.label('野外首领掉稀有以上衣裤与印记',260,143,10,muted);
   }else if(item){
     const stats=kitPiece(item),next=kitBonus(kitSwap(bag,item));
     const color=tint(item.traits);
@@ -120,13 +121,13 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.icon(armorStyle(item.style)?12:14,259,59,2,clothingName(item.style));
     p.label(clothingName(item.style)+' +'+item.rank,302,57,14,color);
     p.label(forgeQuality(item.traits)+' · '+(worn(k)?'已穿戴':'可穿戴'),458,60,10,color,'right');
-    p.label('攻+'+stats.attack+'  防+'+stats.guard+'  火+'+stats.spell+'  蓝+'+(stats.mana/10)+'/秒',302,80,10,white);
-    p.label((worn(k)?'卸下':'穿上')+'后',258,103,10,gold);
-    p.label('衣裤加成 · 含套装',458,103,10,dim,'right');
+    p.label('攻+'+stats.attack+'  防+'+stats.guard+'  火+'+stats.spell+'  蓝+'+(stats.mana/10)+'/秒',302,80,10,ink);
+    p.label((worn(k)?'卸下':'穿上')+'后',258,103,10,accent);
+    p.label('衣裤加成 · 含套装',458,103,10,muted,'right');
     const stat=(x:number,y:number,title:string,a:number,b:number)=>{
-      p.fill(x,y,101,19,'#192c44');
-      p.label(title,x+4,y+3,10,dim);
-      p.label(a+' → '+b,x+96,y+3,11,b>a?'#8dedb0':b<a?'#ff9b8d':white,'right');
+      p.fill(x,y,101,19,j.wash);
+      p.label(title,x+4,y+3,10,muted);
+      p.label(a+' → '+b,x+96,y+3,11,b>a?j.gain:b<a?j.loss:ink,'right');
     };
     stat(255,119,'普攻',total.attack,next.attack);
     stat(360,119,'防御',total.guard,next.guard);

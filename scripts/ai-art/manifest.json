@@ -1,6 +1,6 @@
 {
   "schema": "pixel-isekai.ai-art-manifest.v2-hd",
-  "title": "《像素尽头》角色美术 AI 生成清单（高清 3× + 512 头像 + 全身立绘）",
+  "title": "《像素尽头》角色美术 AI 生成清单（高清 3× + 512 头像）",
   "model": "Doubao web · Seedream 5.0 Flash",
   "fallbackModel": "CodeBuddy ImageGen (only when Doubao refuses the same prompt)",
   "generatedDate": "2026-12-21",
@@ -39,74 +39,14 @@
     "backgroundKey": "HSV hue + luma chroma key (magenta #FF00FF or green #00FF00) with dark-shadow catch, edge despill, connected-component denoise",
     "paletteMaxPerCharacter": 32,
     "portraitsHd": "512x512 RGBA transparent PNG per character (public/assets/ai/portraits-hd/<id>.png); full head-and-shoulders re-canvas without cropping face; chosen expression cell = smile (1)",
-    "portraitsLegacy": "160x160, 40x40 per cell (public/assets/ai/portraits.png); kept only for small icons / special non-character fallbacks",
-    "fullbody": "public/assets/ai/hero-fullbody.png, transparent PNG height 1024, ≤32 colors"
+    "portraitsLegacy": "160x160, 40x40 per cell (public/assets/ai/portraits.png); kept only for small icons / special non-character fallbacks"
   },
   "disclosure": "AI-generated imagery (Doubao / Seedream 5.0 Flash) processed by scripts/ai-art/build.mjs. Source generation date 2026-12-21. Raw 2048px generations stay in .verify/ai-art/raw/ (not committed).",
   "rawDir": ".verify/ai-art/raw",
   "finalAssets": {
     "spritesDir": "public/assets/ai/sprites",
     "portraitsHdDir": "public/assets/ai/portraits-hd",
-    "portraits": "public/assets/ai/portraits.png",
-    "heroFullbody": "public/assets/ai/hero-fullbody.png"
-  },
-  "heroFullbody": {
-    "file": "public/assets/ai/hero-fullbody.png",
-    "rawSource": ".verify/ai-art/raw/hero-fullbody.png",
-    "rawSize": [
-      2048,
-      2048
-    ],
-    "outSize": [
-      404,
-      1024
-    ],
-    "sourceBbox": {
-      "x": 637,
-      "y": 113,
-      "w": 731,
-      "h": 1853
-    },
-    "paletteSize": 32,
-    "palette": [
-      "#060811",
-      "#080c2f",
-      "#081e56",
-      "#023c99",
-      "#0548af",
-      "#025dd8",
-      "#0367e1",
-      "#06b7f9",
-      "#171f37",
-      "#552f26",
-      "#1e2a48",
-      "#29385f",
-      "#1b3875",
-      "#120b80",
-      "#24437f",
-      "#20468d",
-      "#1b499b",
-      "#267fae",
-      "#0bd5fc",
-      "#6f3d2f",
-      "#756260",
-      "#b37561",
-      "#db9f7b",
-      "#fbbb95",
-      "#1ba3db",
-      "#24dcfa",
-      "#99908c",
-      "#c8b0a9",
-      "#58d7f1",
-      "#f3f3f9",
-      "#eccfc5",
-      "#fec8aa"
-    ],
-    "opaquePixels": 220015,
-    "residualKey": 0,
-    "sha256": "9114610e5a6dc915d4bf4d7da4bafd27b07bfb99d8a04ddccdf3b4bd3477e56a",
-    "prompt": "Full-body character illustration, single character, centered, head-to-toe fully visible with generous empty margin on all four sides, square 1:1 image, no text, no labels, no watermark, no border, no UI, no extra characters. Style: unfinished ink-manuscript picture-book pixel art, bold deep indigo ink outline, flat cel color blocks with 2-3 tones per material, subtle paper grain and pencil underdrawing accents, 1-2 small unfilled sketch blocks or ink drops on the cloak hem, tiny cyan and magenta glitch accent pixels; not photorealistic, no 3D render, no painterly impasto, no oversized glossy eyes. Character: the same young wandering hero with short dark navy-blue hair and a cyan headband, blue hooded cloak with bright cyan trim, dark belted tunic, brown boots, a short apprentice sword at his belt, and a tiny ink bottle pendant hanging from the belt; stylized game character proportion about 5 heads tall, standing three-quarter pose facing slightly right, friendly resolute expression. Lean silhouette, limited palette of 24-32 colors, consistent top-left lighting, clean hard pixel edges. Solid flat pure magenta background #FF00FF, one uniform background color, no gradient, no vignette, no ground shadow, no cast shadow, no extra objects.",
-    "provider": "doubao"
+    "portraits": "public/assets/ai/portraits.png"
   },
   "scenePortraits": {
     "script": "scripts/ai-art/build-scene-portraits.mjs",

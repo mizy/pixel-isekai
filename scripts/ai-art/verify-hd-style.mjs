@@ -25,11 +25,11 @@ async function buildStyleSample({ root, shotsDir, fs, createCanvas, loadImage })
   x.fillText('《像素尽头》主角 & 米拉 · 墨稿绘本像素风样张（豆包 Seedream 5.0 Flash）', 28, 40);
   x.fillStyle = '#c6cce8';
   x.font = font(13, 500);
-  x.fillText('HD 头像 512×512 / 行走表 72×96 帧（1152×384）/ 主角全身立绘高 1024 / 粗靛蓝墨线 + 平涂 2–3 阶色块 + 青·品红故障点缀', 28, 64);
+  x.fillText('HD 头像 512×512 / 行走表 72×96 帧（1152×384）/ 角色页使用 cast.webp / 粗靛蓝墨线 + 平涂 2–3 阶色块 + 青·品红故障点缀', 28, 64);
 
   const heroPortrait = await loadImage(path.join(root, 'public/assets/ai/portraits-hd/hero.png'));
   const miraPortrait = await loadImage(path.join(root, 'public/assets/ai/portraits-hd/mira.png'));
-  const fullbody = await loadImage(path.join(root, 'public/assets/ai/hero-fullbody.png'));
+  const cast = await loadImage(path.join(root, 'public/assets/web/cast.webp'));
   const heroSheet = await loadImage(path.join(root, 'public/assets/ai/sprites/hero.png'));
   const miraSheet = await loadImage(path.join(root, 'public/assets/ai/sprites/mira.png'));
 
@@ -43,13 +43,12 @@ async function buildStyleSample({ root, shotsDir, fs, createCanvas, loadImage })
   x.fillText('主角 · 头像 512', 40, 350);
   x.fillText('米拉 · 头像 512', 300, 350);
 
-  // 主角全身立绘（保持比例，高 430）
-  const fbScale = 430 / fullbody.height;
+  const cell = cast.width / 4;
   x.fillStyle = '#0f1120';
   x.fillRect(560, 96, 240, 445);
-  x.drawImage(fullbody, 0, 0, fullbody.width, fullbody.height, 560 + (240 - fullbody.width * fbScale) / 2, 100, fullbody.width * fbScale, 430);
+  for (const i of [0, 1]) x.drawImage(cast, i * cell + 2, 2, cell - 4, cell - 4, 575, 100 + 218 * i, 210, 210);
   x.fillStyle = '#f5f3ea';
-  x.fillText('主角 · 全身立绘（高 1024，透明 PNG）', 560, 556);
+  x.fillText('角色页 · 现代装 / 冒险装', 560, 556);
 
   // 米拉行走 4 帧（放大 1.6×）
   const drawStrip = (sheet, sx0, y0, scale, row = 0) => {

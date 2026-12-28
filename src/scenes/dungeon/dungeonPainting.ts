@@ -71,6 +71,12 @@ export function createDungeonPainting(
     session.panelTransform();
     if (session.glitchT > 0) UI.drawGlitch(ctx, Math.min(1, session.glitchT) * 0.9, session.time);
 
+    if (session.mode === 'panel') {
+      session.panelTransform();
+      UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.time);
+      if (session.fadeIn > 0) UI.drawFade(ctx, Math.min(1, session.fadeIn));
+      return;
+    }
     const hud = dungeonHud({
       player: session.player,
       enemy: d.boss,
@@ -109,8 +115,6 @@ export function createDungeonPainting(
     session.panelTransform();
     if (session.mode === 'dialogue' && session.dialogue)
       UI.drawDialogue(ctx, session.assets, session.dialogue, session.time, session.input.touchMode);
-    if (session.mode === 'panel')
-      UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.time);
     if (session.mode === 'pause') session.renderPause(ctx);
     if (session.mode === 'help') UI.drawHelpOverlay(ctx, session.assets, session.input.touchMode);
     if (session.mode === 'dead') drawDungeonDeadOverlay(ctx, session.assets, session.deathT);

@@ -268,51 +268,6 @@ function buildPortrait(char, rawFaces, mode, fallbackHue) {
   };
 }
 
-/** 主角全身立绘：2048 豆包原图 → 去底/去溢色/连通域 → 等比高 1024 → ≤32 色量化 */
-function buildFullbody(raw, mode, bgHue, targetH) {
-  const keyed = keyCell(raw.data, raw.width, raw.height, mode, bgHue, { keepRatio: 0.004, minArea: 160 });
-  const b = keyed.bbox;
-  if (!b.count) throw new Error('fullbody: empty after key');
-  const outH = targetH;
-  const outW = Math.max(1, Math.round((b.w / b.h) * outH));
-  const { data: src, w, h } = keyed;
-  const out = new Uint8ClampedArray(outW * outH * 4);
-  const sxScale = b.w / outW, syScale = b.h / outH;
-  for (let ty = 0; ty < outH; ty++) {
-    const sy0 = b.y0 + ty * syScale, sy1 = b.y0 + (ty + 1) * syScale;
-    const iy0 = Math.floor(sy0), iy1 = Math.max(iy0 + 1, Math.ceil(sy1));
-    for (let tx = 0; tx < outW; tx++) {
-      const sx0 = b.x0 + tx * sxScale, sx1 = b.x0 + (tx + 1) * sxScale;
-      const ix0 = Math.floor(sx0), ix1 = Math.max(ix0 + 1, Math.ceil(sx1));
-      let sr = 0, sg = 0, sb = 0, n = 0, total = 0;
-      for (let sy = iy0; sy < iy1 && sy < h; sy++) {
-        for (let sx = ix0; sx < ix1 && sx < w; sx++) {
-          const i = (sy * w + sx) * 4;
-          total++;
-          if (src[i + 3] >= 128) { sr += src[i]; sg += src[i + 1]; sb += src[i + 2]; n++; }
-        }
-      }
-      if (n === 0 || n / total < 0.34) continue;
-      const di = (ty * outW + tx) * 4;
-      out[di] = Math.round(sr / n); out[di + 1] = Math.round(sg / n); out[di + 2] = Math.round(sb / n); out[di + 3] = 255;
-    }
-  }
-  const k = 32;
-  const freq = buildFreq(out);
-  let palette = quantize(freq, k);
-  palette = sanitizePalette(palette, mode, bgHue);
-  if (palette.length > k) palette = palette.slice(0, k);
-  mapPixelsToPalette(out, palette);
-  let residualKey = 0, opaque = 0;
-  for (let i = 0; i < out.length; i += 4) {
-    if (!out[i + 3]) continue;
-    opaque++;
-    if (strongKeyLike(out[i], out[i + 1], out[i + 2], mode, bgHue)) residualKey++;
-  }
-  if (opaque < 50000) throw new Error(`fullbody too empty (${opaque}px)`);
-  if (residualKey > 0) throw new Error(`fullbody residual key pixels: ${residualKey}`);
-  return { data: out, width: outW, height: outH, palette: paletteHex(palette), opaque, residualKey, rawSize: [raw.width, raw.height], sourceBbox: { x: b.x0, y: b.y0, w: b.w, h: b.h } };
-}
 function removeIsolated(f, w, h) {
   const copy = new Uint8ClampedArray(f);
   for (let y = 0; y < h; y++) {
@@ -333,4 +288,4 @@ function countOpaque(f) {
   for (let i = 0; i < f.length; i += 4) if (f[i + 3] >= 128) n++;
   return n;
 }
-export { buildSpriteSheet, buildActionSheet, buildPortrait, buildFullbody };
+export { buildSpriteSheet, buildActionSheet, buildPortrait };

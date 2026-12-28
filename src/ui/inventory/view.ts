@@ -134,6 +134,6 @@ export const INV_UI = Object.freeze({
   lock: [408, 214, 54, 42],
   cancel: [255, 214, 69, 42],
   attribute: (i: number): Rect => [216 + i * 125, 166, 121, 42],
-  gear: (i: number): Rect => [12 + i % 3 * 46, 50 + Math.floor(i / 3) * 42, 44, 40],
-  option: (i: number): Rect => [12 + (i % 5) * 46, 151 + Math.floor(i / 5) * 45, 44, 43],
+  gear: (i: number): Rect => [12 + i * 46, 50, 44, 40],
+  option: (i: number): Rect => [12 + (i % 5) * 46, 107 + Math.floor(i / 5) * 60, 44, 58],
 } as const);

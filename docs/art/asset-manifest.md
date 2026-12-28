@@ -8,7 +8,7 @@
 
 
 > **来源分三类（2026-12-21 高清升级）**：
-> 1. **AI 生成角色美术**：9 位角色 + 现代装主角 hero-civil（共 10 张）的 **3× 精灵表（72×96/帧，1152×384）**、**512×512 高清对话头像**与主角 **404×1024 全身立绘**由 **豆包网页版 · Seedream 5.0 Flash**（`pnpm doubao:image --new-chat`）生成，再经仓库内 `scripts/ai-art/build.mjs` 从 2048 原图重新采样：HSV 色键、去溢色/去噪、网格校验、面积均值缩放、≤32 色量化后落盘至 `public/assets/ai/`（详见 §0-HD 与 §0）。配置/提示词见 `scripts/ai-art/characters.json`，成品清单见 `scripts/ai-art/manifest.json`，流程说明见 `docs/art/ai-pipeline.md`。**AI disclosure：这部分角色图由 AI 生成**（非手绘、非程序化）；原始 2048px 生成图体积大，只留在 `.verify/ai-art/raw/`（`.gitignore`）不入库。
+> 1. **AI 生成角色美术**：9 位角色 + 现代装主角 hero-civil（共 10 张）的 **3× 精灵表（72×96/帧，1152×384）**、**512×512 高清对话头像**由 **豆包网页版 · Seedream 5.0 Flash**（`pnpm doubao:image --new-chat`）生成，再经仓库内 `scripts/ai-art/build.mjs` 从 2048 原图重新采样：HSV 色键、去溢色/去噪、网格校验、面积均值缩放、≤32 色量化后落盘至 `public/assets/ai/`（详见 §0-HD 与 §0）。配置/提示词见 `scripts/ai-art/characters.json`，成品清单见 `scripts/ai-art/manifest.json`，流程说明见 `docs/art/ai-pipeline.md`。**AI disclosure：这部分角色图由 AI 生成**（非手绘、非程序化）；原始 2048px 生成图体积大，只留在 `.verify/ai-art/raw/`（`.gitignore`）不入库。
 > 2. **AI 生成环境美术（2026-12-21，高清 3×）**：24 格 **48×48** 地形 tileset（384×192）、11 栋建筑（冒险者公会/铁匠铺/醉月鹿酒馆/星辉魔法塔/6 民居/腐朽地牢入口）、4 个集市摊位、12 类场景道具与 **1440×810** 标题全景（HD 建筑/道具为逻辑尺寸 ×3），由 **豆包网页版 · Seedream 5.0 Flash** 生成宏观概念稿/标题全景/地形表/材质表/部件表共 11 张源图，再由 `scripts/ai-art/env-build.mjs` 按 `scripts/ai-art/env-kit.json` 配方拼装（镜像无缝、HSV 色键、裁切缩放、调色板量化、部件合成）落盘至 `public/assets/ai/env/`。提示词与来源见 `scripts/ai-art/env.json`、`scripts/ai-art/env-manifest.json`，流程见 `docs/art/ai-pipeline.md`。**AI disclosure：这部分环境美术由 AI 生成并拼装**；原始图只留 `.verify/ai-env/raw/`（`.gitignore`）不入库。详见 §0B。
 > 3. **程序化原创美术**：9-slice 面板、图标、地块（16×16 回退）、旧 40×40 头像底表（仅小图标/缺图回退）、`portraits-hd/scene-12/13.png`（512 旧卷轴/世界边缘徽记）、史莱姆/哥布林精灵表（24×32 帧，3× 最近邻放大）、建筑/世界/标题背景（AI 缺图回退）、现代序章回退（key art 缺图回退）、地牢内部、擦除团/哥布林王、运行时特效与音频，仍由 `scripts/generate-assets.mjs` 与源码内 Canvas/WebAudio 程序化绘制/合成（无外部素材、无新增依赖）。
 >
@@ -30,7 +30,6 @@
   - 高清对话头像 `public/assets/ai/portraits-hd/<id>.png`：**512×512** 透明 PNG，9 位角色（hero/mira/balo/lily/luna/rosa/aila/roland/geln），取 4×2 表情表 `pick=1`（smile）格，**按完整人物 bbox 等比入 512 方图（留 3.5% 边距）**，不再裁脸/裁帽/裁肩（米拉/露娜已修复）；每张 ≤32 色。
   - 场景头像 `portraits-hd/scene-12.png`（旧卷轴）与 `scene-13.png`（世界边缘）：**512×512** 程序化高清像素徽记（由 `scripts/ai-art/build-scene-portraits.mjs` 生成），对话不再回退 40×40 小表。
   - 旧 `public/assets/ai/portraits.png`（160×160 / 40×40 格）与 `ui/portraits.png` 保留作小图标/非常规索引回退，**对话不用于 9 位主要角色与旧卷轴/世界边缘**。
-  - 主角全身立绘：豆包源图 `.verify/ai-art/raw/hero-fullbody.png`（2048×2048）→ `public/assets/ai/hero-fullbody.png`（**404×1024**，透明 PNG，≤32 色）；行囊「4 角色」页显示在 142×188 逻辑展示框内（约 70×178 逻辑像素，3× 下约 210×534 物理像素），不拉伸不遮挡。
   - 采样方法：2048 原图 → HSV chroma key（品红/纯绿）+ 暗部阴影 catch + 2px 去溢色 + 连通域去噪 → 面积均值缩小（保细节）→ alpha 二值化 → median-cut + Lloyd k-means ≤32 色。
 - **环境高清重切（`scripts/ai-art/env-build.mjs`，HD=3）**：
   - tileset **384×192**（8×4，**48×48/格**，24 格语义不变，≤64 色）；中心 24×24 镜像实现无缝（void 格不镜像）。
@@ -53,7 +52,6 @@
 - 16 格行走网格全部通过：每格有前景、bbox 不触格边、水平居中（偏移 ≤16% 格宽）、高度占比 28%–97%；9 角色共 144/144 格通过。失败重出记录：露娜首张 walk 表法杖横向触格边（12/16 格校验失败），弃用并保留在 `.verify/ai-art/raw/rejected-luna-walk-1.png`；补充“法杖竖持、格内留白”提示重生后 16/16 通过。
 - 色键策略：按边框像素估计背景色相（品红 ≈307° / 纯绿 ≈120°）→ HSV 色相+亮度 key（含暗部地面阴影偏色）→ 连通域去噪 → 边缘 2px 去溢色/清毛边。艾拉带品红/青故障像素，用纯绿 `#00FF00` 背景；红/紫/绿系角色也分别选用不冲突的绿/品红背景（见下表）。
 - 头像（HD）：4×2 表情表（neutral / smile / grin / surprised / worried / determined / hurt / angry），取 `pick=1`（smile）格 → 完整人物 bbox 等比入 512×512 透明方图（不再 40×40 裁脸）→ `public/assets/ai/portraits-hd/<id>.png`；索引 `0,1,2,4,5,6,8,9,10` 对应 9 位角色，`12/13` 对应程序化场景徽记 `scene-12/13.png`。旧 `public/assets/ai/portraits.png`（160×160，40×40 格）仍写入并保留作小图标/非常规索引回退。
-- 主角全身立绘：`public/assets/ai/hero-fullbody.png`（404×1024，透明，≤32 色），来源 `.verify/ai-art/raw/hero-fullbody.png`（豆包 Seedream 5.0 Flash，`extra-generation-log.json`）。
 
 | 角色 | AI 精灵表（`public/assets/ai/sprites/`） | 运行时映射 | 背景 key | 头像索引 | 备注 |
 |---|---|---|---|---|---|
@@ -67,7 +65,7 @@
 | 罗兰 roland | `guard.png` | `guard`（芬/贝恩复用） | 绿 | 2 | 钢盔、红罩袍金边、长矛 |
 | 格伦 geln | `villager.png` | `villager`（薇拉/托姆/妮可复用） | 品红 | 1 | 棕发/胡须/深色皮围裙黑铁匠；未单开 sprite，保留 villager 共享 |
 
-- 加载优先级（`src/assets.ts`）：上述 sprite name 先加载 `assets/ai/sprites/<name>.png`（HD 表按 naturalWidth/16 自动识别源帧 72×96；程序化表按 24×32），缺失回退 `assets/sprites/<name>.png`（`mira/balo/lily` 再回退 `merchant.png`）；对话头像优先加载 `assets/ai/portraits-hd/<id>.png`（512），场景徽记 `scene-12/13.png`，仅非常规索引回退 `assets/ai/portraits.png` / `assets/ui/portraits.png`；主角立绘加载 `assets/ai/hero-fullbody.png`（缺失时角色页显示占位）。因此 `pnpm assets` 重画程序化素材后 AI 美术仍生效。
+- 加载优先级（`src/assets.ts`）：上述 sprite name 先加载 `assets/ai/sprites/<name>.png`（HD 表按 naturalWidth/16 自动识别源帧 72×96；程序化表按 24×32），缺失回退 `assets/sprites/<name>.png`（`mira/balo/lily` 再回退 `merchant.png`）；对话头像优先加载 `assets/ai/portraits-hd/<id>.png`（512），场景徽记 `scene-12/13.png`，仅非常规索引回退 `assets/ai/portraits.png` / `assets/ui/portraits.png`；角色页按 heroCell 从 `assets/web/cast.webp` 取第 0 格（现代装）或第 1 格（冒险装），缺失时绘制场景角色。因此 `pnpm assets` 重画程序化素材后 AI 美术仍生效。
 - 保留程序化：`merchant.png`（运行时无 NPC 使用）、`slime.png`、`goblin.png` 与全部旧程序化原图作为回退；程序化角色原图仍是 `pnpm assets` 的输出。优先级 2（敌人 goblin/slime 精灵表、哥布林王、擦除团 AI 化）本轮未做，仍为程序化。
 - 已知限制：攻击/施法列仍由行走帧 + 前冲位移/前方光球衍生（未单独生成 action sheet）；主角全身立绘仅主角 1 张（米拉/艾拉等 NPC 高清立绘留作可选后续）；敌人 goblin/slime 仍为程序化 24×32 表，由 ctx 3× 最近邻放大，观感较 HD 角色略粗；原始生成图不入库，脱离 `.verify/ai-art/raw/` 时只能重跑生图或使用现有成品。
 - 实机与构建验收（2026-12-21 高清升级后）：`pnpm typecheck`、`pnpm build` 通过；`node scripts/playtest.mjs http://localhost:5184` **98/98 检查通过**、console/page errors 为空；`node scripts/ai-art/verify-hd-shots.mjs http://localhost:5184` **20 项检查/33 张截图全过**（`.verify/hd-report.json`：9 张 512 头像 + 2 张场景徽记、1152×384 精灵表、384×192 tileset、1440×810 标题、404×1024 立绘、4 种 canvas backing 实测、触屏热区实测）；历史 `verify-shots.mjs` 保持可用。`pnpm assets` 不写 `public/assets/ai/`，`pnpm ai-art:build` / `pnpm ai-env:build` 幂等可重复跑。
@@ -172,8 +170,7 @@
 |---|---|---|
 | `scripts/generate-assets.mjs` | 纯 Node（无依赖）生成程序化 PNG（9 张回退精灵表、16 格程序化头像底表、图标、面板、地块）+ 预览图 + `src/asset-meta.json`；不写 `public/assets/ai/` | `node scripts/generate-assets.mjs` / `pnpm assets` |
 | `scripts/ai-art/generate.mjs` | 串行调用 `pnpm doubao:image --new-chat`（`execFile` 参数数组，无 shell 拼接），拒图时同 prompt 调 `codebuddy:image`；复制原始图到 `.verify/ai-art/raw/` 并记日志 | `node scripts/ai-art/generate.mjs` / `pnpm ai-art:generate` |
-| `scripts/ai-art/build.mjs` | 读取 `characters.json` + 原始图：HSV 色键/清阴影/去溢色/连通域去噪 → 切格校验 → **72×96 帧 / 512 头像 / 404×1024 立绘** → ≤32 色量化 → 拼 **1152×384** 精灵表 + `ai/portraits.png`（旧 40 表）+ `portraits-hd/*.png` + `hero-fullbody.png` + 联系表 + `manifest.json` + 构建报告 | `node scripts/ai-art/build.mjs` / `pnpm ai-art:build` |
-| `scripts/ai-art/generate-extra.mjs` | 串行调用豆包/兜底生成立绘等 extras（`hero-fullbody`）→ `.verify/ai-art/raw/` | `node scripts/ai-art/generate-extra.mjs` |
+| `scripts/ai-art/build.mjs` | 读取 `characters.json` + 原始图：HSV 色键/清阴影/去溢色/连通域去噪 → 切格校验 → **72×96 帧 / 512 头像** → ≤32 色量化 → 拼 **1152×384** 精灵表 + `ai/portraits.png`（旧 40 表）+ `portraits-hd/*.png` + 联系表 + `manifest.json` + 构建报告 | `node scripts/ai-art/build.mjs` / `pnpm ai-art:build` |
 | `scripts/ai-art/build-scene-portraits.mjs` | 程序化生成旧卷轴/世界边缘 512 高清像素徽记 | `node scripts/ai-art/build-scene-portraits.mjs` |
 | `scripts/ai-art/verify-hd-shots.mjs` | Playwright 高清验收：4 种视口/DPR backing、HD 资产加载、触屏热区、`.shots/hd-*.png`、`hd-compare.png`、`hd-style-sample.png`、`.verify/hd-report.json` | `node scripts/ai-art/verify-hd-shots.mjs http://localhost:5184` |
 | `scripts/ai-art/verify-shots.mjs` | Playwright 打开实际预览：标题、开局主角、米拉/露娜/艾拉/罗莎/罗兰/格伦对话、巴洛/莉莉商店与地图小人、战斗攻击/施法；校验 AI 资源请求与控制台错误 | `node scripts/ai-art/verify-shots.mjs http://localhost:5184` |
@@ -225,7 +222,7 @@
 - 提示词（keyart 全文见 `scripts/ai-art/modern.json`）：精致二次元厚涂插画，16:9 横幅，现代都市深夜出租画室/卧室一角，暖黄台灯 vs 冷蓝雨夜城市；右侧木书桌亮屏显示器里是未画完的像素画（晨星镇红蓝屋顶/星辉塔/蓝斗篷小人）；数位板/数位笔/速写本/咖啡罐/泡面/缴费单/便签；左侧床头柜亮屏手机（聊天气泡）；大窗雨雾楼群与零星灯火；椅背灰橙拼色现代冲锋衣 + 灰色卫衣/牛仔裤；无人物正脸、无文字/水印/logo、安静疲惫又有一点温暖。
 - 提示词（hero-civil）：`16-bit pixel art RPG character sprite sheet … Same single character in every cell: a young modern freelance illustrator man, short messy dark navy-blue hair, absolutely no headband, no hairband and no sword or weapon, wearing a grey and orange color-block windbreaker jacket with the hood down over a dark charcoal hoodie, blue denim jeans, grey-white sneakers, unarmed empty hands … Solid flat chroma green background (#00FF00) …`（表情表为 4×2 8 格；完整文本见 `scripts/ai-art/generate.mjs` 日志与 `characters.json`）。
 - 生成/后处理命令：`pnpm ai-modern:generate`（仅 keyart；额度耗尽会报错停止、不自动走付费 CodeBuddy）→ `pnpm ai-modern:build`；`node scripts/ai-art/generate.mjs --only hero-civil --asset walk|faces` → `pnpm ai-art:build -- --only hero-civil`。额度记录：2026-12-21 23:58 CST 仍提示当日免费额度用完；00:00 后恢复，keyart + hero-civil 两套表均成功生成，**未使用 CodeBuddy 兜底**。
-- 运行时：`src/assets.ts` 加载 `modern.{keyart,phone,canvas,window}`（缺失→程序化出租屋回退）、`heroCivil`（`ai/sprites/hero-civil.png`，缺失回退 `hero.png`）与 `portraits-hd/hero-civil.png`；`src/game.ts` 在 `equipment.cloak=true`（已买旧冒险装）前让地图小人、对话头像（索引 16）、行囊角色立绘都使用现代装，换装后切回 `hero.png`/`portraits-hd/hero.png`/`hero-fullbody.png`，并在装备页/背包记录「现代冲锋衣（已换下）」。
+- 运行时：`src/assets.ts` 加载 `modern.{keyart,phone,canvas,window}`（缺失→程序化出租屋回退）、`heroCivil`（`ai/sprites/hero-civil.png`，缺失回退 `hero.png`）与 `portraits-hd/hero-civil.png`；`src/game.ts` 在 `equipment.cloak=true`（已买旧冒险装）前让地图小人、对话头像（索引 16）、行囊角色立绘都使用现代装，换装后切回 `hero.png`/`portraits-hd/hero.png`，并在装备页/背包记录「现代冲锋衣（已换下）」。
 - v1.2 新增/更新脚本：`scripts/ai-art/modern.json`、`modern-generate.mjs`、`modern-build.mjs`、`modern-manifest.json`；`characters.json` 新增 `hero-civil`；`manifest.json` 含 hero-civil 条目。
 
 ## v1.7.0 守住这一页

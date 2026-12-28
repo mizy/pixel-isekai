@@ -71,7 +71,7 @@ const assetInfo = await page.evaluate(() => {
     slimeSprite: dims(a.sprites.slime),
     slider: dims(a.sprites.hero),
     portraitsHd: Object.fromEntries(Object.entries(a.portraitsHd).map(([k, v]) => [k, dims(v)])),
-    fullbody: dims(a.heroFullbody),
+    cast: dims(a.cast),
     tileset: dims(a.tileset),
     title: dims(a.env?.title),
     envHdScale: a.env?.hdScale,
@@ -82,7 +82,7 @@ report.assets = assetInfo;
 check('hero HD sprite sheet 1152×384 (72×96×16×4)', assetInfo.heroSprite[0] === 1152 && assetInfo.heroSprite[1] === 384, assetInfo.heroSprite);
 check('procedural slime fallback stays 384×128', assetInfo.slimeSprite[0] === 384 && assetInfo.slimeSprite[1] === 128, assetInfo.slimeSprite);
 check('9 HD portraits loaded 512×512', Object.keys(assetInfo.portraitsHd).length >= 9 && Object.values(assetInfo.portraitsHd).every((d) => d[0] === 512 && d[1] === 512), assetInfo.portraitsHd);
-check('hero fullbody loaded height 1024', assetInfo.fullbody && assetInfo.fullbody[1] === 1024, assetInfo.fullbody);
+check('inventory cast atlas 1254×1254', assetInfo.cast?.[0] === 1254 && assetInfo.cast[1] === 1254, assetInfo.cast);
 check('AI tileset 384×192 (48×48 × 24)', assetInfo.tileset[0] === 384 && assetInfo.tileset[1] === 192, assetInfo.tileset);
 check('AI title 1440×810', assetInfo.title[0] === 1440 && assetInfo.title[1] === 810, assetInfo.title);
 check('env hdScale = 3', assetInfo.envHdScale === 3, assetInfo.envHdScale);
@@ -363,14 +363,13 @@ report.summary = {
   canvasBacking: report.canvas,
   spriteSheet: '1152×384 (16×4, 72×96/frame, 3× logical 24×32)',
   portraitHd: '512×512 per character × 9 + scene icons; dialogue drawn at 80×80 logical (240×240 @3×)',
-  heroFullbody: '404×1024 transparent PNG, 32 colors; drawn ~70×178 logical in character tab',
+  cast: 'web/cast.webp, hero cells 0 and 1',
   tileset: '384×192 (8×4, 48×48/tile = 16×16 logical ×3)',
   title: '1440×810 (480×270 ×3)',
   envBuildingSizes: Object.fromEntries(Object.entries(envManifest.buildings || {}).map(([k, v]) => [k, v.size])),
   palettes: {
     sprites: Object.fromEntries(Object.entries(charManifest.characters || {}).map(([k, v]) => [k, v.finalFiles?.paletteSize ?? null])),
     portraitHd: Object.fromEntries(Object.entries(charManifest.characters || {}).map(([k, v]) => [k, v.finalFiles?.portraitHdPaletteSize ?? null])),
-    heroFullbody: charManifest.heroFullbody?.paletteSize ?? null,
     tileset: envManifest.tileset?.palette?.length ?? null,
   },
   oldVsNew: {

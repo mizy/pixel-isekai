@@ -7,7 +7,7 @@
 > - 地形瓦片 `16×16 → 48×48`，tileset `128×64 → 384×192`（仍是 8×4、24 个索引语义不变）。
 > - 标题全景 `480×270 → 1440×810`；建筑/道具由 HD 纹理 + HD 部件在 3× 缓冲上拼装，运行时按 `naturalWidth / env.hdScale` 还原逻辑尺寸并保持逻辑锚点。
 > - 对话头像新增 `public/assets/ai/portraits-hd/<id>.png`（512×512 透明头肩像，9 位角色），对话以 80×80 逻辑像素（3× 下 240×240 物理像素）显示；旧 40×40 表仅保留作小图标/缺图回退。
-> - 主角新增 `public/assets/ai/hero-fullbody.png`（404×1024 透明 PNG，≤32 色），行囊新增「4 角色」页展示立绘 + 属性/装备摘要。
+> - 角色页统一使用 `public/assets/web/cast.webp`，通过 drawCastPortrait 绘制。
 > - 采样：原图 → HSV 色键/去溢色/连通域去噪 → 面积均值缩小（质量优先）→ alpha 二值化 → median-cut + Lloyd k-means 限色（角色 ≤32 色；环境瓦片/部件/建筑 ≤64，标题 160，材质 40）→ 运行时 `imageSmoothingEnabled=false` 1:1 / 整数倍最近邻输出（对话头像/立绘按插画高质量缩放）。
 
 ## A0. 第一幕现代幕 + 现代装主角 hero-civil（v1.2，2026-12-22）
@@ -42,10 +42,9 @@
 |---|---|
 | `characters.json` | 9 位角色的描述、背景色（品红/纯绿）、原始源图路径、表情格选择、HD 规格（`hd.scale=3`、帧 72×96、头像 512、立绘高 1024）、`extras` 立绘提示词；只含文本配置，不含大图 |
 | `generate.mjs` | 串行调用 `pnpm doubao:image --new-chat`（`execFile` 参数数组，不做 shell 拼接）；拒图时同一 prompt 立刻兜底 `pnpm codebuddy:image`；原始图复制到 `.verify/ai-art/raw/<id>-<asset>.png`，日志 `.verify/ai-art/generation-log.json` |
-| `generate-extra.mjs` | 串行生成 `extras`（主角全身立绘 `hero-fullbody` 等）→ `.verify/ai-art/raw/<id>.png`，日志 `.verify/ai-art/extra-generation-log.json`；沿用同一豆包/兜底规则 |
 | `--asset actions`（v1.6） | 用 `characters.json` 的 `actionPromptTemplate` 生成 4×4 动作表（行=down/up/left/right，列=普攻 1/2/3 段 + 跳斩）→ `.verify/ai-art/raw/{hero,hero-civil}-actions.png`；`build.mjs` 的 `buildActionSheet` 切片/量化输出 `public/assets/ai/sprites/{hero,hero-civil}-actions.png`（288×384，72×96/帧，≤32 色），并记录到 `manifest.json` / `build-report.json` |
 | `build-scene-portraits.mjs` | 生成非角色说话者（旧卷轴 12 / 世界边缘 13）的 512×512 高清像素徽记 `portraits-hd/scene-12.png`、`scene-13.png`（程序化，不调用 AI），避免对话回退 40×40 小表 |
-| `build.mjs` | 可复跑后处理：HSV chroma key → 清阴影/毛边 → 连通域去噪 → 边缘去溢色 → 4×4 / 4×2 切格校验 → **面积均值缩到 72×96 帧 / 512×512 头像**（不再裁脸，按完整 bbox 居中入方图）→ ≤32 色量化 → **1152×384 精灵表** + `portraits.png`（旧 40×40 表）+ `portraits-hd/*.png` + `hero-fullbody.png` → 联系表、`manifest.json`、`build-report.json` |
+| `build.mjs` | 可复跑后处理：HSV chroma key → 清阴影/毛边 → 连通域去噪 → 边缘去溢色 → 4×4 / 4×2 切格校验 → **面积均值缩到 72×96 帧 / 512×512 头像**（不再裁脸，按完整 bbox 居中入方图）→ ≤32 色量化 → **1152×384 精灵表** + `portraits.png`（旧 40×40 表）+ `portraits-hd/*.png` → 联系表、`manifest.json`、`build-report.json` |
 | `verify-shots.mjs` | 旧版 2026-12-21 早间角色实机截图脚本（历史记录，仍可运行） |
 | `verify-hd-shots.mjs` | **高清验收入口**：Playwright 抓 `.shots/hd-*.png`（标题、白天/夜晚、战斗/施法、米拉/露娜/艾拉/世界边缘对话、行囊 4 页签与角色立绘页、暂停/操作说明/槽位/锚点/终章、触屏 844×390）× 键盘鼠标 + 触屏各一套，并校验 canvas backing（1440×810 / 1920×1080 / 2880×1620 / 触摸 1358×764）与触屏点击热区；生成 `hd-compare.png`、`hd-style-sample.png`，报告 `.verify/hd-report.json` |
 | `manifest.json` | 角色最终清单：来源路径/sha256、提示词、HD 精灵表/头像/立绘路径、调色板色数、校验结果、采样规则 |
@@ -80,7 +79,7 @@ node scripts/ai-art/verify-env-shots.mjs http://localhost:5184   # 历史环境�
 
 - 逻辑坐标恒为 **480×270**；canvas backing 由 `main.ts` 按 `CSS 显示尺寸 × devicePixelRatio` 动态设置，上限 **6× / 2880×1620**（`Math.min(6, physW/480, physH/270)`）。
   - 1440×810 DPR1 → 1440×810（3×）；1920×1080 DPR1 → 1920×1080（4×）；1440×810 DPR2 → 2880×1620（6× 上限）；触屏 844×390 DPR2 → CSS 679×382、backing 1358×764（由 backing/480 得约 2.83× 变换，保持 16:9）。
-- 所有绘制通过 `ctx.setTransform(scale,0,0,scale,0,0)` 使用 480×270 逻辑坐标；`imageSmoothingEnabled=false` 用于像素美术 drawImage（HD 精灵/瓦片/建筑/标题在 R=3 时 1:1，在 R=4/6 时最近邻整数/非整数放大）；**对话头像与全身立绘**使用 `imageSmoothingEnabled=true` + `imageSmoothingQuality='high'` 缩小 512/1024 透明明细图，避免 nearest 丢笔画。
+- 所有绘制通过 `ctx.setTransform(scale,0,0,scale,0,0)` 使用 480×270 逻辑坐标；`imageSmoothingEnabled=false` 用于像素美术 drawImage（HD 精灵/瓦片/建筑/标题在 R=3 时 1:1，在 R=4/6 时最近邻整数/非整数放大）；**对话头像与角色页肖像**使用 `imageSmoothingEnabled=true` + `imageSmoothingQuality='high'` 缩小原图，避免 nearest 丢笔画。
 - **文字原生栅格化**：文字不再画在 480×270 低清 canvas 上再被 CSS 放大；`style.css` 已移除 `image-rendering: pixelated/crisp-edges`（改 `auto`，因 backing 已匹配物理像素）。正文/对话/提示/按钮/行囊属性提升到 10–12px（标题 15–34px），行高/换行/面板尺寸相应调整；长句自动换行不裁切。
 - 触屏弹窗（dialogue / panel / help / shop / anchor / slots / ending）通过 `body[data-game-mode]` 隐藏会遮字的虚拟摇杆/攻击键，全部支持画布点击热区：对话轻点推进、行囊 4 页签可点、右上角「关闭」、背包页点击旧卷轴提示条阅读、帮助页轻点返回、交易/锚点行可点、点击面板外离开、槽位/终章按钮可点。`pause` / `title` / `play` / `prologue` 保留触屏控件。
 
@@ -89,7 +88,6 @@ node scripts/ai-art/verify-env-shots.mjs http://localhost:5184   # 历史环境�
 ```bash
 # 1) 生成（需要 CAH 仓库的豆包链路，串行、一次一个请求；已有 raw 默认跳过）
 node scripts/ai-art/generate.mjs                # 或 pnpm ai-art:generate
-node scripts/ai-art/generate-extra.mjs          # 立绘等 extras（hero-fullbody）
 node scripts/ai-art/generate.mjs --only hero,hero-civil --asset actions  # v1.6 动作表（豆包）
 # 2) 后处理（确定性、可重复跑）
 node scripts/ai-art/build.mjs                   # 或 pnpm ai-art:build（精灵表 3× + 512 头像 + 立绘）
@@ -106,7 +104,6 @@ node scripts/ai-art/verify-hd-shots.mjs http://localhost:5184
 - 精灵表：`1152×384 = 16 列 × 4 行`，单帧 `72×96`；行顺序 `down / up / left / right`；列 `0–3` 行走、`4–5` 待机、`6–9` 攻击（逻辑前冲 0/1/2/1 ×3）、`10–13` 施法（前方光球）、`14–15` 受击；脚底基线 `y=84`（逻辑 `28×3`），水平居中 `x=36`。
 - 左行由右行水平镜像；每张表 ≤32 色；alpha 只有 0/255；量化后背景色残留为 0；网格/bbox/基线校验全部通过。
 - 高清对话头像：`portraits-hd/<id>.png` 512×512，透明背景，从 4×2 表情表选 `pick=1`（smile）格，按完整 bbox 等比入方图（留 3.5% 边距），**不裁脸/不裁帽子/不裁肩**；米拉/露娜此前的 40×40 裁切问题已修复。另有 `scene-12/13.png` 512 像素徽记。
-- 主角全身立绘：`.verify/ai-art/raw/hero-fullbody.png`（2048）→ `public/assets/ai/hero-fullbody.png`（404×1024，≤32 色，透明底）。
 - 环境：tileset 384×192（48×48/格，24 格，≤64 色）；title 1440×810（≤160 色）；建筑/道具为逻辑尺寸 ×3 的 HD PNG；`env.json` 保留逻辑 `ox/oy` 并带 `hdScale:3`。
 - 验收：`pnpm typecheck`、`pnpm build`、`node scripts/playtest.mjs` 98 项全过 + 0 console/page errors；`verify-hd-shots.mjs` 20 项检查全过、33 张截图；证据 `.verify/hd-report.json`、`.shots/hd-*.png`。
 

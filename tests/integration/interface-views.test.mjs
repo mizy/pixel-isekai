@@ -261,7 +261,9 @@ test('装备触控按钮与换目标命中区共用位置，消息只覆盖所�
   const phone = canvas();
   ui.drawInventoryPanel(phone.ctx, { panel: {}, icons: {} }, { ...view, touch: true, skillMsg: '金币不足' }, 0);
   assert.equal(phone.labels().at(-1), '金币不足');
-  assert.ok(phone.labels().includes('× 关闭'));
+  assert.ok(phone.labels().includes('×'));
+  assert.ok(!phone.labels().some(label => label.includes('关闭') || /^攻击 [0-9]/.test(label)));
+  assert.ok(phone.labels().includes('攻击') && phone.labels().some(label => label.startsWith('防御 ')));
   const [x,y,w,h]=ui.INV_UI.option(0);
   // Both intersecting bars of the chamfered outline must match the interactive bounds.
   for(const edge of [[x+2,y,w-4,h],[x,y+2,w,h-4]]){
@@ -286,7 +288,7 @@ test('装备页按当前报价显示余额、缺口、购后结余，持有及�
   assert.ok(short.includes('20') && short.includes('缺 金币4'));
   assert.ok(!short.some(label => label.includes('可购')));
   const enough = render({ touch: true, weaponBudget: { coin: 24, purchase: { error: '', remainingCoins: 0 } } });
-  assert.ok(enough.includes('24') && enough.includes('可购 · 余0金') && enough.includes('× 关闭'));
+  assert.ok(enough.includes('24') && enough.includes('可购 · 余0金') && enough.includes('×'));
   assert.ok(!enough.includes('缺 金币4'));
   const held = render({ choices:[], weaponBudget: { coin: 0, purchase: null } });
   assert.ok(held.includes('0') && !held.includes('缺 金币4') && !held.includes('可购 · 余0金'));

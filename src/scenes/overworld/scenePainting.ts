@@ -237,6 +237,12 @@ export function createScenePainting(
       if (!valley) session.renderNight(ctx, camX, camY, true);
       session.renderFloaters(ctx, camX, camY);
     }
+    if (session.mode === 'panel') {
+      session.panelTransform();
+      UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.uiTime);
+      if (session.fadeIn > 0) UI.drawFade(ctx, Math.min(1, session.fadeIn));
+      return;
+    }
     const hud = session.buildHud();
     if (!indoor && !valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
     if (hud.guide && (session.portrait || session.input.touchMode))
@@ -298,8 +304,6 @@ export function createScenePainting(
       const choice = session.travelerChoiceView();
       if (choice) UI.drawTravelerChoice(ctx, session.assets, choice, session.input.touchMode);
     }
-    if (session.mode === 'panel')
-      UI.drawInventoryPanel(ctx, session.assets, session.buildInventory(), session.uiTime);
     if (session.mode === 'forge') UI.drawForge(ctx, session.assets, session.forgeView());
     if (session.mode === 'shop') UI.drawShopPanel(ctx, session.assets, session.buildShopView(), session.uiTime);
     if (session.mode === 'anchor') drawAnchorPanel(ctx, session.assets, session.anchorView(), session.uiTime);

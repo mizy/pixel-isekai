@@ -1,12 +1,11 @@
-import { drawArmory, equipmentPaint } from '../equipment/frame';
-import { kitBonus } from '../../data';
+import { drawTraveler, portrait } from '../equipment/frame';
+import { kitBonus, SKILL_SLOT_LABELS } from '../../data';
 import { relicLabel } from '../equipment/summary';
-import { drawActor } from '../../animation';
+import { backdrop, journal as j, tile } from './journal';
 import type { Assets } from '../../assets';
-import { SKILL_SLOT_LABELS } from '../../data';
-import { drawCastPortrait } from '../components/paint';
+
 import { drawBag, drawEquipment } from '../equipment/panel';
-import { cyan, dim, gold, navy, painter, white, type Paint } from './paint';
+import { teal, muted, accent, painter, ink, type Paint } from './paint';
 import { INV_UI as A, type InventoryView } from './view';
 export { INV_UI } from './view';
 export type { InventoryView, InventorySkillRow } from './view';
@@ -15,9 +14,9 @@ function skills(p: Paint, v: InventoryView) {
   v.skills.forEach((s, i) => {
     const r = A.skill(i),
       [x, y] = r;
-    p.box(r, v.skillSel === i, s.locked ? '#151e32' : '#182d49');
-    p.icon(s.icon, x + 25, y + 1, 1.5, s.name);
-    p.label(s.name, x + 37, y + 24, 10, s.locked ? dim : white, 'center');
+    p.box(r, v.skillSel === i, s.locked ? j.shade : j.paper);
+    p.icon(s.icon, x + 26, y + 1, 1.3, s.name);
+    p.label(s.name, x + 37, y + 24, 10, s.locked ? muted : ink, 'center');
     const slot = s.equippedSlot ?? -1;
     const key = s.id === 'rewrite' ? (v.touch ? '画笔' : 'F') : SKILL_SLOT_LABELS[slot];
     p.label(
@@ -25,23 +24,23 @@ function skills(p: Paint, v: InventoryView) {
       x + 37,
       y + 36,
       10,
-      s.locked ? dim : cyan,
+      s.locked ? muted : teal,
       'center',
     );
   });
   const s = v.skills[v.skillSel];
   if (!s) return;
   p.heading(s.icon, s.name + '  Lv.' + s.rank, s.cost);
-  p.lines(s.desc, 106, 3, 10, white);
-  if (!s.locked && s.rank < s.maxRank) p.label('升级  ' + v.preview, 263, 148, 10, gold);
+  p.lines(s.desc, 106, 3, 10, ink);
+  if (!s.locked && s.rank < s.maxRank) p.label('升级  ' + v.preview, 263, 148, 10, accent);
   if (s.kind === 'active' && s.id !== 'rewrite' && !s.locked) {
     SKILL_SLOT_LABELS.forEach((key, i) => {
       const r = A.slot(i),
         x = r[0] + 33;
       const equipped = v.skills.find((row) => row.id && row.id === v.skillSlots?.[i]);
       p.box(r, s.equippedSlot === i);
-      p.label('槽 ' + key, x, 169, 10, cyan, 'center');
-      p.label(equipped?.name ?? '空', x, 184, 10, white, 'center');
+      p.label('槽 ' + key, x, 169, 10, teal, 'center');
+      p.label(equipped?.name ?? '空', x, 184, 10, ink, 'center');
     });
   } else
     p.label(
@@ -49,7 +48,7 @@ function skills(p: Paint, v: InventoryView) {
       263,
       178,
       11,
-      dim,
+      muted,
     );
   if (v.pending) p.button(A.cancel, '撤销', false);
   const msg = s.locked
@@ -65,34 +64,22 @@ function skills(p: Paint, v: InventoryView) {
 function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView) {
   const h = v.hero;
   if (!h) return;
-  p.box([12, 50, 196, 208], false, '#112540');
-  for (let i = 0; i < 8; i++) p.fill(19, 60 + i * 24, 182, 1, '#1d3855');
-  for (let i = 0; i < 22; i++)
-    p.fill(22 + ((i * 67) % 176), 63 + ((i * 29) % 153), i % 3 ? 1 : 2, 2, i % 2 ? gold : cyan);
-  if (a.cast) drawCastPortrait(c, a.cast, h.actor, 23, 57, 174);
-  else
-    drawActor(
-      c,
-      h.actor,
-      110,
-      218,
-      { sheets: a.actors, dir: 'down', time: 0, phase: 0, stride: 0, moving: false },
-      4,
-    );
-  p.fill(13, 233, 194, 24, '#1d314b');
-  p.label(h.outfitName ?? '旅者', 110, 238, 12, gold, 'center');
-  p.label('旅者  Lv.' + h.level, 219, 53, 14, gold);
-  p.label('经验 ' + h.exp + ' / ' + h.expNext, 461, 56, 11, dim, 'right');
+
+  portrait(c,a,p,h.actor,104,143,150);
+  tile(p,[36,230,136,23],j.header);
+  p.label(h.outfitName ?? '旅者',104,234,12,j.foil,'center');
+  p.label('旅者  Lv.' + h.level, 219, 53, 14, accent);
+  p.label('经验 ' + h.exp + ' / ' + h.expNext, 461, 56, 11, muted, 'right');
   const bar = (y: number, title: string, value: number, max: number, color: string) => {
-    p.label(title, 219, y, 11, white);
-    p.fill(250, y + 3, 129, 8, '#273a50');
+    p.label(title, 219, y, 11, ink);
+    p.fill(250, y + 3, 129, 8, j.shade);
     p.fill(250, y + 3, Math.round((129 * value) / max), 8, color);
-    p.label(value + ' / ' + max, 461, y, 11, white, 'right');
+    p.label(value + ' / ' + max, 461, y, 11, ink, 'right');
   };
-  bar(80, '生命', h.hp, h.maxHp, '#fa8182');
-  bar(101, '魔力', h.mp, h.maxMp, cyan);
-  p.label('攻击 ' + h.swordDmg + '     火球 ' + h.fireDmg + '     击杀 ' + h.kills, 219, 123, 11, white);
-  p.label('可用技能点  ×' + h.skillPoints, 219, 145, 11, cyan);
+  bar(80, '生命', h.hp, h.maxHp, j.loss);
+  bar(101, '魔力', h.mp, h.maxMp, teal);
+  p.label('攻击 ' + h.swordDmg + '     火球 ' + h.fireDmg + '     击杀 ' + h.kills, 219, 123, 11, ink);
+  p.label('可用技能点  ×' + h.skillPoints, 219, 145, 11, teal);
   (['power', 'guard'] as const).forEach((key, i) => {
     const rank = v[key] ?? 0;
     const title = (v.pending === key ? '确认' : v.touch ? '' : i ? 'D ' : 'A ') + (i ? '防御' : '攻击');
@@ -105,44 +92,43 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
   if (v.pending) p.button(A.cancel, '撤销', false);
   else {
     const gear = kitBonus(v.kit?.bag);
-    p.label('总防御 '+((v.guard??0)+gear.guard)+' · 最低受伤 1 · 衣裤回蓝 +'+gear.mana+'/秒', 219, 226, 10, dim);
-    p.label(relicLabel(v.relicSet, true), 219, 244, 11, v.relicSet?.bonus ? gold : cyan);
+    p.label('总防御 '+((v.guard??0)+gear.guard)+' · 最低受伤 1 · 衣裤回蓝 +'+gear.mana+'/秒', 219, 226, 10, muted);
+    p.label(relicLabel(v.relicSet, true), 219, 244, 11, v.relicSet?.bonus ? accent : teal);
   }
 }
 
 export function drawInventoryPanel(c: CanvasRenderingContext2D, a: Assets, v: InventoryView, _time: number) {
-  const p = painter(c, a);
-  p.fill(0, 0, 480, 270, 'rgba(5,10,21,.85)');
-  p.fill(6, 4, 468, 262, '#ad8855');
-  p.fill(7, 5, 466, 260, navy);
-  p.fill(10, 7, 460, 39, '#17283f');
-  p.fill(10, 46, 460, 1, '#625441');
-  ['背包', '技能', '装备', '角色'].forEach((s, i) => {
-    const r = A.tab(i),
-      x = r[0],
-      on = i === v.tab;
-    if (on) {
-      p.fill(...r, '#3b3440');
-      p.fill(x, 43, 64, 3, gold);
+  const compact = v.tab===0 || (v.tab===2 && v.skillSel!==1 && v.skillSel!==2);
+  const p = painter(c, a, compact && !v.removal);
+  const transform = v.touch ? c.getTransform?.() : undefined;
+  const margin = transform?.a ? Math.max(0,Math.ceil(transform.e/transform.a)) : 0;
+  backdrop(p,margin);
+  if(v.tab!==3)p.fill(248,49,222+margin,211,'#06101199');
+  if(compact && !v.removal)drawTraveler(c,a,v,_time,margin);
+  ['包裹', '技能', '装备', '角色'].forEach((s, i) => {
+    const [x,y,w,h] = A.tab(i), on = i === v.tab;
+    if(on){
+      p.fill(x+5,y+h-3,w-10,2,j.foil);
+      p.fill(x+w/2-2,y+h-5,4,4,j.foil);
     }
     p.icon([15, 2, 4, 14][i], x + 7, 18, 1);
-    p.label(s, x + 27, 19, 12, on ? gold : dim);
+    p.label(s, x + 28, 19, 12, on ? j.foil : muted);
   });
   p.icon(3, 278, 18, 1);
-  p.label(String(v.weaponBudget?.coin ?? 0), 298, 20, 11, gold);
+  p.label(String(v.weaponBudget?.coin ?? 0), 298, 20, 11, j.foil);
   p.icon(1, 345, 18, 1);
-  p.label(String(v.hero?.ink ?? 0), 365, 20, 11, cyan);
-  p.label(v.touch ? '× 关闭' : '× Esc', 437, 19, 12, white, 'center');
-  if (v.tab !== 3 && v.tab !== 2) p.box([248, 50, 221, 211], false, '#122139');
+  p.label(String(v.hero?.ink ?? 0), 365, 20, 11, j.pale);
+  p.fill(406,12,1,26,'#ffffff44');
+  const [x, y, w, h] = A.close;
+  p.label('×', x + w / 2, y + (h - 22) / 2, 22, j.ink, 'center');
   if (v.tab === 0) drawBag(p, v);
   if (v.tab === 1) skills(p, v);
   if (v.tab === 2) {
-    drawArmory(c,a,p,v);
-    drawEquipment(equipmentPaint(p),v);
+    drawEquipment(p,v);
   }
   if (v.tab === 3) role(c, a, p, v);
   if (v.skillMsg && !v.pending) {
-    p.box([248, 50, 221, 53], false, '#18354b');
-    p.lines(v.skillMsg, 61, 2, 11, cyan);
+    p.box([248, 50, 221, 53], false, j.header);
+    p.lines(v.skillMsg, 61, 2, 11, teal);
   }
 }

@@ -2,12 +2,9 @@ import { drawIcon, type Assets } from '../../assets';
 import { drawText, wrapText } from '../components/paint';
 import type { Rect } from './view';
 
-export const gold = '#ffdb84',
-  cyan = '#83ebef',
-  white = '#f2f6ff',
-  dim = '#b1c4da',
-  navy = '#0c1526';
-export function painter(c: CanvasRenderingContext2D, a: Assets) {
+import { journal as j, slot, tile } from './journal';
+export const { accent, teal, ink, muted, shade } = j;
+export function painter(c: CanvasRenderingContext2D, a: Assets, compact = false) {
   function fill(x: number, y: number, w: number, h: number, color: string) {
     c.fillStyle = color;
     c.fillRect(x, y, w, h);
@@ -17,28 +14,25 @@ export function painter(c: CanvasRenderingContext2D, a: Assets) {
     x: number,
     y: number,
     size = 11,
-    color = white,
+    color: string = ink,
     align: 'left' | 'center' | 'right' = 'left',
   ) {
     drawText(c, s, x, y, size, color, align, 650, false);
   }
-  function box([x, y, w, h]: Rect, on = false, bg = '#182b45') {
-    fill(x, y, w, h, on ? gold : '#364e6c');
-    const n = on ? 2 : 1;
-    fill(x + n, y + n, w - 2 * n, h - 2 * n, on ? '#403543' : bg);
-    fill(x + n, y + n, w - 2 * n, 1, on ? '#af8355' : '#263e59');
-    if (on) for (const dx of [0, w - 5]) for (const dy of [0, h - 3]) fill(x + dx, y + dy, 5, 3, '#fff1bf');
+  function box(r: Rect, on = false, bg: string = j.paper) {
+    slot({fill},r,on,on?j.selected:bg);
   }
   function button(r: Rect, s: string, active = true) {
-    const [x, y, w, h] = r;
-    if (active) {
-      fill(x, y, w, h, '#a76b35');
-      fill(x, y, w, h - 3, '#f5c96f');
-      fill(x, y, w, 2, '#ffeab0');
-    } else box(r, false, '#22334c');
-    label(s, x + w / 2, y + h / 2 - 7, 12, active ? '#392713' : dim, 'center');
+    const [x,y,w,h]=r;
+    const danger=s.includes('分解'), secondary=/^(撤销|返回|取消|卸下|锁定|解锁|‹|›|上页|下页)/.test(s);
+    const edge=!active?j.edge:danger?j.loss:secondary?j.muted:j.accent;
+    tile({fill},[x,y+2,w,h-4],edge,4);
+    tile({fill},[x+1,y+3,w-2,h-6],!active?'#132023':danger?'#4c2324':secondary?'#142525':'#fce6a4',3);
+    label(s,x+w/2,y+h/2-7,s.length>9?10:12,!active?'#9ba7a5':danger||secondary?edge:'#162220','center');
   }
   function icon(i: number, x: number, y: number, scale = 2, name = '') {
+    // Item pixels keep their original luminous palette on any journal skin.
+    const white='#f2f6ff',gold='#ffdb84',cyan='#83ebef',navy='#0c1526';
     const dot = (u: number, v: number, t: string) => fill(x + u * scale, y + v * scale, scale, scale, t);
     if (/^(银鬃|星火)[衣裤]$|^(衣服|裤子)$/.test(name)) {
       const empty=name==='衣服'||name==='裤子', silver=name.startsWith('银鬃');
@@ -118,8 +112,8 @@ export function painter(c: CanvasRenderingContext2D, a: Assets) {
       dot(8 + j, 6 + j, name.startsWith('疾风') ? cyan : '#ff7461');
     }
   }
-  function lines(s: string, y: number, n = 2, size = 11, color = dim) {
-    const rows = wrapText(c, s, 192, size, 650);
+  function lines(s: string, y: number, n = 2, size = 11, color: string = muted) {
+    const rows = wrapText(c, s, compact && y<170 ? 126 : 192, size, 650);
     rows
       .slice(0, n)
       .forEach((t, i) =>
@@ -133,11 +127,17 @@ export function painter(c: CanvasRenderingContext2D, a: Assets) {
       );
   }
   function heading(i: number, s: string, t: string) {
+    if(compact){
+      label(s,257,55,s.length>13?10:s.length>9?12:15,ink);
+      label(t,257,77,10,accent);
+      fill(257,96,134,1,j.edge);
+      return;
+    }
     box([258, 56, 40, 40]);
     icon(i, 262, 60, 2, s.replace(/ #\d+$/, ''));
-    label(s, 306, 59, s.length > 10 ? 11 : 13, gold);
-    label(t, 306, 78, 10, cyan);
-    fill(259, 101, 198, 1, '#354b65');
+    label(s, 306, 59, s.length > 13 ? 10 : s.length > 10 ? 11 : 13, accent);
+    label(t, 306, 78, 10, teal);
+    fill(259, 101, 198, 1, j.edge);
   }
   return { fill, label, box, button, icon, lines, heading };
 }

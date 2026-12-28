@@ -374,26 +374,13 @@
     ],
     "note": "portrait 3 merchant fallback, 7 goblin, 11-15 scene portraits stay procedural; slime/goblin sprite sheets stay procedural (priority 2)."
   },
-  "extras": [
-    {
-      "id": "hero-fullbody",
-      "character": "hero",
-      "kind": "fullbody",
-      "source": ".verify/ai-art/raw/hero-fullbody.png",
-      "bg": "magenta",
-      "prompt": "Full-body character illustration, single character, centered, head-to-toe fully visible with generous empty margin on all four sides, square 1:1 image, no text, no labels, no watermark, no border, no UI, no extra characters. Style: unfinished ink-manuscript picture-book pixel art, bold deep indigo ink outline, flat cel color blocks with 2-3 tones per material, subtle paper grain and pencil underdrawing accents, 1-2 small unfilled sketch blocks or ink drops on the cloak hem, tiny cyan and magenta glitch accent pixels; not photorealistic, no 3D render, no painterly impasto, no oversized glossy eyes. Character: the same young wandering hero with short dark navy-blue hair and a cyan headband, blue hooded cloak with bright cyan trim, dark belted tunic, brown boots, a short apprentice sword at his belt, and a tiny ink bottle pendant hanging from the belt; stylized game character proportion about 5 heads tall, standing three-quarter pose facing slightly right, friendly resolute expression. Lean silhouette, limited palette of 24-32 colors, consistent top-left lighting, clean hard pixel edges. Solid flat pure magenta background #FF00FF, one uniform background color, no gradient, no vignette, no ground shadow, no cast shadow, no extra objects.",
-      "animeCharacter": "hero"
-    }
-  ],
   "outPortraitHdDir": "public/assets/ai/portraits-hd",
-  "outFullbodyFile": "public/assets/ai/hero-fullbody.png",
   "hd": {
     "scale": 3,
     "frameW": 72,
     "frameH": 96,
     "feetY": 84,
     "portraitSize": 512,
-    "fullbodyHeight": 1024,
     "rawPortraitCell": 512
   },
   "anime": {
