@@ -42,7 +42,8 @@ test('真实连段命中帧、暴击门槛、二次取整和强制收招与分�
       const v = rolls(b, i, atk);
       assert.equal(v.lo, base.hits[i].damage);
       assert.equal(v.hi, crit.hits[i].damage);
-      assert.equal(v.hi, Math.round(v.lo * 1.5));
+      const extra=b.affix==='2-10-6'?(b.id==='iron_sword'?(i===2?4:0):(i===1?3:0)):0;
+      assert.equal(v.hi, Math.round((v.lo-extra) * 1.5)+extra);
       const at = (r) => combat.swingImpact(i, data.weaponStage(b.stats, i), b.stats, atk, r).options.crit;
       assert.ok(at(v.p - 1e-8) && !at(v.p));
     }
@@ -160,7 +161,8 @@ test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技�
   assert.deepEqual(Object.values(distribution).map(t=>Object.keys(t.variants).length),[1,6,12,8,1]);
   assert.deepEqual(Object.values(distribution).map(t=>t.words),[429496730,2147483648,1288490189,386547057,42949672]);
   assert.equal(order.inputs,59);
-  assert.ok(order.comparisons>0&&order.equal>0);
+  assert.ok(order.comparisons>0);
+  assert.equal(order.equal,0); // 传奇双刃第二击追加固定伤害，帧数相同也有收益
   assert.deepEqual(order.drops,[]);
   assert.equal(relicMasks,32);
   assert.deepEqual(passive.hp,[60,1540]);
@@ -173,7 +175,8 @@ test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技�
   assert.deepEqual(bounds(weapons.flatMap(w=>w.power)),[6,73]);
   assert.deepEqual(bounds(weapons.flatMap(w=>w.jump)),[12,79]);
   assert.deepEqual(bounds(weapons.flatMap(w=>w.crescent)),[13,83]);
-  assert.deepEqual(bounds(stages.flatMap(s=>[s.lo,s.hi])),[6,354]);
+  assert.deepEqual(bounds(stages.flatMap(s=>[s.lo-s.extra,s.hi-s.extra])),[6,354]);
+  assert.deepEqual(bounds(stages.flatMap(s=>[s.lo,s.hi])),[6,358]);
   assert.deepEqual(bounds(stages.map(s=>s.chance)),[0.1,0.52]);
   assert.equal(Math.max(...stages.map(s=>s.shield)),93.6);
   for(const w of weapons) for(const s of w.stages) for(const e of s.exceptions){

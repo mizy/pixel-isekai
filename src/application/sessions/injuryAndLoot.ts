@@ -2,7 +2,7 @@ import { sessionPort } from './ports';
 import { present, type DamageListener } from './battleFeedback';
 import { shellDamage, monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
@@ -54,7 +54,7 @@ export function createInjuryAndLoot(
     | 'deathInDungeon'
     | 'conversation'
     | 'projectiles'
-  > & DropContext & ReturnType<typeof createAdvancement> & Pick<ReturnType<typeof createMonsterDrops>, 'addInk'>,
+  > & Pick<PlayState, 'rng'> & DropContext & ReturnType<typeof createAdvancement> & Pick<ReturnType<typeof createMonsterDrops>, 'addInk'>,
   enqueue?: (command: () => void) => void,
   hitNotifying = () => false,
 ) {
@@ -229,14 +229,20 @@ export function createInjuryAndLoot(
     if (find) defer(() => session.addToast((m.wolfKing ? '狼王拾取 · ' : m.fieldBoss ? m.name + ' · ' : '精英掉落 · ') + find.name + ' · 行囊查看', COLOR.gold));
     if (m.kind === 'forest_wolf' && m.elite && !m.wolfKing)
       defer(() => session.addToast('北偏东有银鬃狼王 · 连闪两次', COLOR.cyan));
-    if (recovered || find || salvage) session.saveNow();
+    const bossKit = m.elite && !inDungeon && pool !== 'elite' && session.gear.read().ownedWeapons.includes('apprentice_sword');
+    if (bossKit) {
+      const style = pool === 'wind' ? '星火戒' : pool === 'edge' ? '星火甲' : '银鬃甲';
+      const reward = session.gear.collectKit(style,session.rng.forge);
+      defer(()=>session.addToast(reward+' · 装备→战装',COLOR.gold));
+    }
+    if (recovered || find || salvage || bossKit) session.saveNow();
     effects.forEach(present);
   }
 
   function damagePlayer(dmg: number, from: Monster | null): void {
     const p = session.player;
     if (session.mode !== 'play') return;
-    if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0));
+    if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0) - kitBonus(session.gear?.read().equipment.kit).guard);
     const hit = session.vitals.damage(dmg, protectionFlags(p));
     if (!hit) return;
     const impact = playerImpact(p, session.skills.ward, from, hit);

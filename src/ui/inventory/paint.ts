@@ -40,6 +40,24 @@ export function painter(c: CanvasRenderingContext2D, a: Assets) {
   }
   function icon(i: number, x: number, y: number, scale = 2, name = '') {
     const dot = (u: number, v: number, t: string) => fill(x + u * scale, y + v * scale, scale, scale, t);
+    if (/^(银鬃|星火)[甲戒]$/.test(name)) {
+      const silver=name.startsWith('银鬃'), metal=silver?'#91bcdf':'#ffab59', gem=silver?cyan:'#ff6651';
+      const rows=name.endsWith('甲')?[
+        '..mm......mm..','.mwwm....mwwm.','mwwwwmmmmwwwwm','wmmwmwwwwmwmmw',
+        'mm.mmmwwmmm.mm','...wmggggmw...','...mwmggmwm...','...mmwggwmm...',
+        '...wmmmmmmw...','...mwwmmwwm...','...mmmmmmmm...','..mwwmmmmwwm..',
+        '..mmwmwwmwmm..','.....mmmm.....',
+      ]:[
+        '.....mmmm.....','....mwgggm....','...mwgggggm...','..mmgggwggmm..',
+        '.mwmmmggmmmwm.','.wm..mmmm..mw.','mm..........mm','wm..........mw',
+        'wm..........mm','.wm........mm.','.mwm......mmm.','..mwm....mmm..',
+        '...mmwwmmmm...','.....mmmm.....',
+      ];
+      rows.forEach((row,v)=>[...row].forEach((pixel,u)=>{
+        if(pixel!=='.')dot(u+1,v+1,pixel==='w'?white:pixel==='g'?gem:metal);
+      }));
+      return;
+    }
     if (name.startsWith('铁剑') || name.startsWith('疾风双刃')) {
       const dual = name.startsWith('疾风');
       for (const dir of dual ? [1, -1] : [1]) {

@@ -1,4 +1,4 @@
-import type { ForgeTraits } from '../../data';
+import type { ForgeTraits, KitView } from '../../data';
 
 export interface InventorySkillRow {
   name: string;
@@ -58,6 +58,7 @@ export interface InventoryView {
   removal?: number;
   power?: number;
   guard?: number;
+  kit?: KitView;
   relicSet?: Readonly<{ blade: boolean; brush: boolean; bonus: number }>;
   preview?: string;
   tab: number;

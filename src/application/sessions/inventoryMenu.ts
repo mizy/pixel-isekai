@@ -3,7 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
-  COLOR,
+  COLOR, kitCost,
   SPEAR_SALVAGE, COPY_START,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
@@ -16,7 +16,7 @@ import { NEXT_CANVAS_LINE } from '../../data';
 import { SKILL_KEYS, SkillKey, weaponChangeBlocked } from './rules';
 
 export const inventoryMenuPort = sessionPort(
-  ['deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
+  ['economy','rng','deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
     'input', 'addToast', 'pressed', 'saveNow', 'items', 'inventory', 'assignSkillSlot', 'tryUpgradeSkill',
     'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
@@ -35,7 +35,7 @@ export function createInventoryMenu(
       index: session.skillSel,
       skills: SKILL_KEYS.length,
       hasScroll: session.items.scroll > 0,
-      panel: click || (session.panelTab === 0 && ['a','d','w','s','enter','space'].some(k=>session.pressed(k)))
+      panel: click || (session.panelTab===2 && (session.pressed("enter")||session.pressed("space"))) || (session.panelTab === 0 && ['a','d','w','s','enter','space'].some(k=>session.pressed(k)))
         ? session.buildInventory() : undefined,
     }, { click, pressed: (key) => session.pressed(key) });
     if (!click && intents.length && session.gear.pendingRemoval() !== undefined &&
@@ -44,12 +44,47 @@ export function createInventoryMenu(
       return;
     }
     for (const intent of intents) {
+      if (intent.kind !== 'kitWork') session.gear.cancelWork();
       if (intent.kind !== 'removeConfirm') session.gear.cancelRemoval();
       if (intent.kind !== 'upgrade' && intent.kind !== 'attribute') {
         session.progression.cancel();
         session.panelMsg = null;
       }
       switch (intent.kind) {
+        case 'kitSelect': session.gear.selectKit(intent.slot);break;
+        case 'kitWork': {
+          const {action,confirm}=intent;
+          const gear=session.gear;
+          if(confirm&&gear.pendingWork()!==action)break;
+          gear.cancelWork();
+          if(!confirm&&action!=='wear'&&action!=='lock'){
+            gear.previewWork(action);
+            break;
+          }
+          const before=gear.read(), selected=gear.kitView(0).selected;
+          const settle=()=>{
+            if(session.mode!=='panel'||session.panelTab!==2||session.skillSel!==4||
+              gear.read()!==before||gear.kitView(0).selected!==selected)return;
+            if(weaponChangeBlocked(session))return session.setPanelMsg('请等连段结束再操作');
+            const {coin,gel}=kitCost(action);
+            const items={...session.items,coin:session.items.coin-coin,gel:session.items.gel-gel};
+            if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('金币不足或需预留主线费用');
+            const payment=session.inventory.prepare(items);
+            if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留战装':'金币或凝胶不足');
+            const error=gear.workOnKit(action,session.rng.forge,intent.marked);
+            if(error)return session.setPanelMsg(error);
+            payment.apply();
+            if(!session.saveNow()){
+              payment.rollback();
+              gear.restore(before);
+              gear.selectKit(selected);
+              return session.setPanelMsg('保存失败，装备与材料已还原');
+            }
+            session.audio.play('menu');
+          };
+          if(!session.deferUntilStable(settle))settle();
+          break;
+        }
         case 'lockWeapon': {
           const before = session.gear.read();
           const changeLock = () => {

@@ -1,3 +1,4 @@
+import { kitBonus } from '../../data';
 import { relicLabel } from '../equipment/summary';
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
@@ -102,7 +103,8 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
   });
   if (v.pending) p.button(A.cancel, '撤销', false);
   else {
-    p.label('每点攻击 +1 或受伤 −1，最低受伤 1', 219, 226, 11, dim);
+    const gear = kitBonus(v.kit?.bag);
+    p.label('总防御 '+((v.guard??0)+gear.guard)+' · 最低受伤 1 · 战装回蓝 +'+gear.mana+'/秒', 219, 226, 10, dim);
     p.label(relicLabel(v.relicSet, true), 219, 244, 11, v.relicSet?.bonus ? gold : cyan);
   }
 }

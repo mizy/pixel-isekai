@@ -1,0 +1,74 @@
+import { forgeQuality, readTraits, type ForgeTraits } from './weapons';
+
+export const KIT_SIZE = 6;
+export const KIT_STYLES = Object.freeze(['银鬃甲','银鬃戒','星火甲','星火戒'] as const);
+export type KitStyle = typeof KIT_STYLES[number];
+export type KitItem = Readonly<{slot:number; style:KitStyle; traits:ForgeTraits; rank:number; locked?:true}>;
+export type Kit = Readonly<{items:readonly KitItem[]; marks:number; armor?:number; ring?:number}>;
+export const EMPTY_KIT: Kit = Object.freeze({items:Object.freeze([]),marks:0});
+export const KIT_COST = Object.freeze({craft:8, upgrade:6, gel:2, salvage:1, markLimit:999});
+export const armorStyle = (style:KitStyle) => style.endsWith('甲');
+
+export function readKit(raw:unknown):Kit|undefined {
+  if(!raw||typeof raw!=='object')return;
+  const value=raw as Kit;
+  const marks=Number.isInteger(value.marks)&&value.marks>=0&&value.marks<=KIT_COST.markLimit?value.marks:0;
+  const items:KitItem[]=[];
+  if(Array.isArray(value.items))for(const entry of value.items.slice(0,KIT_SIZE)){
+    if(!entry||!KIT_STYLES.includes(entry.style))continue;
+    const {slot,style,rank}=entry;
+    const traits=readTraits(entry.traits);
+    if(!traits||!Number.isInteger(slot)||slot<1||slot>KIT_SIZE||items.some(i=>i.slot===slot))continue;
+    items.push(Object.freeze({slot,style,traits,rank:[0,1,2].includes(rank)?rank:0,
+      ...(entry.locked===true?{locked:true as const}:{})}));
+  }
+  if(!items.length&&!marks)return;
+  const armor=items.find(i=>i.slot===value.armor&&armorStyle(i.style));
+  const ring=items.find(i=>i.slot===value.ring&&!armorStyle(i.style));
+  return Object.freeze({items:Object.freeze(items),marks,...(armor?{armor:armor.slot}:{}),...(ring?{ring:ring.slot}:{})});
+}
+
+export function kitPiece(item:KitItem){
+  const armor=armorStyle(item.style);
+  const {attack,haste,critical}=item.traits;
+  return {attack:attack+(armor?0:1+item.rank), guard:armor?1+item.rank:0,
+    spell:haste===10?3:haste/4, mana:critical/3};
+}
+
+// Mana uses integer tenths until the final projection. Never persist derived totals.
+export function kitBonus(kit:Kit=EMPTY_KIT){
+  let attack=0,guard=0,spell=0,mana=0,silver=0,ember=0;
+  for(const item of kit.items){
+    if(item.slot!==kit.armor&&item.slot!==kit.ring)continue;
+    const v=kitPiece(item);
+    attack+=v.attack; guard+=v.guard; spell+=v.spell; mana+=v.mana;
+    if(item.style.startsWith('银鬃'))silver++;else ember++;
+  }
+  if(silver===2)attack+=2;
+  if(ember===2)spell+=3;
+  return {attack,guard,spell,mana:mana/10,silver,ember};
+}
+
+export function kitSwap(kit:Kit,item:KitItem){
+  const key=armorStyle(item.style)?'armor':'ring';
+  return {...kit,[key]:kit[key]===item.slot?undefined:item.slot};
+}
+
+// One boss mark improves one unfinished stat. At full epic values the final step unlocks legendary.
+export function polish(t:ForgeTraits,sample:number):ForgeTraits {
+  if(!(sample>=0&&sample<1))throw new RangeError('Invalid polish sample');
+  const options:ForgeTraits[]=[];
+  if(t.attack<2)options.push({...t,attack:t.attack+1});
+  if(t.haste<8)options.push({...t,haste:t.haste+4});
+  if(t.critical<6)options.push({...t,critical:t.critical+3});
+  if(forgeQuality(t)==='传奇')return t;
+  return Object.freeze(options[Math.floor(sample*options.length)]??{...t,haste:10});
+}
+
+export type KitAction = 'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon'|KitStyle;
+export type KitView = Readonly<{bag:Kit; selected:number; gel:number; pending?:KitAction}>;
+export function kitCost(action:KitAction){
+  const craft=KIT_STYLES.some(s=>s===action);
+  return {coin:craft?KIT_COST.craft:action==='upgrade'?KIT_COST.upgrade:0,
+    gel:craft?KIT_COST.gel:action==='upgrade'?1:action==='salvage'?-KIT_COST.salvage:0};
+}

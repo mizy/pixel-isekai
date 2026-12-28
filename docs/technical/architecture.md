@@ -213,6 +213,8 @@ src/
 | `public/assets/`、`src/assets/`、`src/data/` | 可发布文件、运行时加载与缓存、只读玩法和表现定义三者分开 |
 | `tests/` | unit、integration、architecture、visual、performance、e2e 分别验证规则、协作、边界、画面、性能和主流程 |
 
+战装沿用 data/equipment、equipment 和 ui/equipment 三个目录，分别定义纯规则、实例状态与展示。application/sessions 协调库存提交和失败回滚，无新增跨域依赖。
+
 目录树中的 sessions 负责换局和命中订阅。economy/account.ts 持有余额，loot/pickups.ts 持有领取记录，characters/behavior/scheduling 管理激活频率，scenes/overworld/details.ts 为同一 WebGPU 场景提供局部纹理。以上均沿用各域 index.ts 入口，目录和允许依赖保持不变。
 
 目录树中的 `data/skills` 和 `data/balance` 定义技能与固定操作的图标格号。`application/sessions` 将当前槽位投影给 `input/touch` 和 `ui/hud`，行囊按相同的技能 ID 取图。
@@ -421,7 +423,7 @@ flowchart LR
   App --> Story["story · 剧情标记、序章与结局决策"]
   App --> Dialogue["dialogue · 台词、游标与完成动作"]
   App --> Progress["progression · 技能与成长计划"]
-  App --> Gear["equipment · 装备切换计划"]
+  App --> Gear["equipment · 装备实例、战装和切换计划"]
   App --> Trade["economy / crafting · 报价"]
   App -->|grant / spend / prepare| Stock["inventory · 每局库存快照"]
   App -->|start / advance / damage| Tide["world · 时钟与夜潮"]

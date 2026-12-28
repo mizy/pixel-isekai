@@ -1,4 +1,5 @@
-import { SPEAR_CAPACITY } from '../../data';
+import { kitClick } from '../equipment/kit';
+import { SPEAR_CAPACITY, type KitAction } from '../../data';
 import type { PanelInput } from '../components/input';
 import { equipmentIntents, type EquipmentIntent } from '../equipment/selection';
 import { INV_UI as A, weaponPage, type InventoryView, type Rect } from './view';
@@ -13,6 +14,8 @@ export type InventoryFocus = Readonly<{
 }>;
 export type InventoryIntent =
   | EquipmentIntent
+  | {kind:'kitSelect';slot:number}
+  | {kind:'kitWork';action:KitAction;confirm:boolean;marked?:boolean}
   | { kind: 'lockWeapon'; serial: number; locked: boolean }
   | { kind: 'removePreview' | 'removeConfirm'; serial: number }
   | { kind: 'bag' | 'filter'; index: number }
@@ -54,6 +57,7 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
   }
   if (tab === 2) {
     for (let i = 0; i < 5; i++) if (hit(A.gear(i))) return [{ kind: 'focus', index: i || 5, sound: true }];
+    if(index===4&&panel?.kit)return kitClick(panel.kit,panel,hit);
     const count = panel?.choices?.length ?? 0;
     const { start, size, next } = weaponPage(count, panel?.choice ?? 0);
     if (count > 10 && hit(A.option(9))) return [{kind:'choose', option:next}];
@@ -152,7 +156,7 @@ export function inventoryIntents(view: InventoryFocus, input: PanelInput): reado
     }
     if (pressed('enter') || pressed('space')) intents.push({ kind: 'upgrade' });
   }
-  if (tab === 2) intents.push(...equipmentIntents(index, input));
+  if (tab === 2) intents.push(...equipmentIntents(index, input, !!view.panel?.kit));
   if (pressed('r') && tab === 0 && view.hasScroll) intents.push({ kind: 'read' });
   return intents;
 }

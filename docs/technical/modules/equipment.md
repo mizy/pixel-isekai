@@ -60,3 +60,7 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 ### 按实例防误拆
 
 装备域在普通长枪与再铸武器实例上保存可选的 `locked: true`。旧档缺省为未锁定，狼牙和基础款本身不可拆。面板通过 `gear.isLocked(serial)` 查询，应用在稳定帧核对选择和快照，再调用 `gear.setLocked(serial, true)`，保存失败恢复快照。显式传目标值可避免重复请求反转锁定状态。锁定不阻止换装和强化，分解预览由装备域拒绝，状态变更会使旧确认失效。锁随实例消失，空槽复用不继承。
+
+### 战装与传奇
+
+`workshop.ts` 私有。每局 createEquipment 独占六格、甲戒穿戴、印记及确认状态。gear.collectKit(style, draw) 处理首领掉落。gear.selectKit(2) 后可查询 gear.kitView(gel)，确认后调用 gear.workOnKit(action, draw, marked)。返回空串表示成功。预览绑定原快照，切换、还原和换局清理确认。应用负责预算和持久化。

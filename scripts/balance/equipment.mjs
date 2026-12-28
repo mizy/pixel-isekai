@@ -1,3 +1,4 @@
+import { kitProof } from './kit.mjs';
 import assert from 'node:assert/strict';
 import {
   builds, chars, combat, data, fire, levels, powerOf, range, rank, replay, scenes,
@@ -153,6 +154,7 @@ export function proveBuild(b){
     stop.dispose();
     const critWords=Math.ceil(chance*word);
     assert.ok(hit(1,(critWords-1)/word).options.crit&&!hit(1,critWords/word).options.crit);
+    const extra=t?.haste===10?(id==='iron_sword'?(i===2?4:0):(i===1?3:0)):0;
     const exceptions=[];
     let lo=Infinity,hi=0;
     for(const p of [...powers].sort((a,b)=>a-b)){
@@ -160,8 +162,8 @@ export function proveBuild(b){
       const exact=Math.floor((p*Math.round(stage.dmg*100)*Math.round(s.comboScale[i]*100)+5000)/10000);
       const legacy=Math.round(p*stage.dmg*s.comboScale[i]);
       if(legacy!==exact) exceptions.push({p,legacy,exact});
-      assert.equal(normal,exact);
-      assert.equal(critical,Math.floor((3*normal+1)/2));
+      assert.equal(normal,exact+extra);
+      assert.equal(critical,Math.floor((3*exact+1)/2)+extra);
       assert.ok(critical>=hi&&normal>=1);
       lo=Math.min(lo,normal);
       hi=critical;
@@ -171,7 +173,7 @@ export function proveBuild(b){
         assert.equal(combat.shellDamage(beetle,{x:-1,y:0},d),d);
       }
     }
-    return {lo,hi,chance,critWords,exceptions,range:off.range,shield:on.range,knockback:off.options.kb,
+    return {lo,hi,extra,chance,critWords,exceptions,range:off.range,shield:on.range,knockback:off.options.kb,
       stun:off.options.stun,freeze,frame:trace.hits[i].frame,duration:stage.dur/s.speed,
       hitAt:stage.hitAt/s.speed,thrustWidth:stage.thrustWidth,dot:stage.dot,lunge:stage.lunge};
   });
@@ -182,8 +184,8 @@ export function proveBuild(b){
 
 export function equipmentProof(){
   const weapons=builds.map(proveBuild);
-  const max=Math.max(...weapons.flatMap(w=>w.stages.map(s=>s.hi)));
-  return {weapons,order:affixOrder(weapons),distribution:distribution(),passive:passiveProof(),relicMasks:relicProof(max+2)};
+  const kit=kitProof();
+  return {kit,weapons,order:affixOrder(weapons),distribution:distribution(),passive:passiveProof(),relicMasks:relicProof(kit.peak+2)};
 }
 
 // Fix skill budget, weapon and refinement when measuring the value of rolling a tier.

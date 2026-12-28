@@ -1,9 +1,11 @@
+import { drawKit, qualityColors } from './kit';
+import { kitBonus } from '../../data';
 import { relicLabel } from './summary';
 import { forgeQuality, type ForgeTraits, SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
 import { INV_UI as A, weaponPage, type InventoryView, type GearCard } from '../inventory/view';
 
-const qualityColors = Object.freeze({普通: white, 精良: '#90edb1', 稀有: '#91caff', 史诗: '#e9aaff', 传奇: '#ffb44d'});
+
 function tint(traits: ForgeTraits) {
   return qualityColors[forgeQuality(traits)];
 }
@@ -62,7 +64,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     );
   else if (g.traits) {
     p.label(bonuses(g.traits), 263, 181, 10, tint(g.traits));
-    p.label(g.stroke ? g.stroke.name + ' · ' + g.stroke.hint : '重刃 · 第三击强力击退', 263, 196, 10, dim);
+    p.label(forgeQuality(g.traits)==='传奇' ? (g.stroke?'星连 · 第二击追伤 +3':'破锋 · 第三击追伤 +4') : g.stroke ? g.stroke.name + ' · ' + g.stroke.hint : '重刃 · 第三击强力击退', 263, 196, 10, dim);
   }
   else if (g.family === 'spear' && g.reach && g.reach > 1)
     p.lines('射程 +' + Math.round((g.reach - 1) * 100) + '% · 屏障前两刺 +18 像素', 182, 2, 10, cyan);
@@ -89,9 +91,9 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     const r = A.gear(i),
       x = r[0];
     p.box(r, index === (i || 5));
-    p.icon(item.icon, x + 6, 56, 2, i ? item.name : v.current?.name);
+    p.icon(i===4?14:item.icon, x + 6, 56, 2, i===4 ? "星火甲" : i ? item.name : v.current?.name);
     p.label(
-      ['武器', '时装', '饰品', '靴子', '衣柜'][i],
+      ['武器', '时装', '饰品', '靴子', '战装'][i],
       x + 22,
       94,
       11,
@@ -99,6 +101,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
       'center',
     );
   });
+  if(index===4&&v.kit)return drawKit(p,v.kit,v);
   const used = [v.current, ...choices].filter(g => g?.serial && g.serial <= SPEAR_CAPACITY).length;
   p.label(v.touch ? '选择武器' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 120, 10, cyan);
   if (used) p.label((v.touch ? '普通长枪 ' : '长枪 ') + used + '/' + SPEAR_CAPACITY, 239, 120, 10, used === SPEAR_CAPACITY ? gold : dim, 'right');
@@ -121,7 +124,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     );
   });
   p.label(
-    '攻击 ' + (v.hero?.swordDmg ?? 0) + '    防御 ' + (v.guard ?? 0) + '    ' + relicLabel(v.relicSet),
+    '攻击 ' + (v.hero?.swordDmg ?? 0) + '    防御 ' + ( (v.guard ?? 0) + kitBonus(v.kit?.bag).guard ) + '    ' + relicLabel(v.relicSet),
     14,
     243,
     11,

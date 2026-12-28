@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { COLOR, weaponStage } from '../../data';
+import { COLOR, weaponStage, kitBonus } from '../../data';
 import { COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
 
 export const playerActionsPort = sessionPort(
@@ -30,12 +30,12 @@ export function createPlayerActions(
   function swordDamage(def = session.weaponDef()): number {
     if (!session.equipment.sword || !def) return 0;
     return (
-      SWORD_BASE_DMG + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
+      SWORD_BASE_DMG + kitBonus(session.equipment.kit).attack + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
     );
   }
 
   function fireballDamage(): number {
-    return 7 + Math.floor((session.player.level - 1) / 2) + session.skills.fire * 2;
+    return 7 + kitBonus(session.equipment?.kit).spell + Math.floor((session.player.level - 1) / 2) + session.skills.fire * 2;
   }
 
   function drinkPotion(): void {

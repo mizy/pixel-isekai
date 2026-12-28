@@ -7,7 +7,7 @@ import {
   EXPLORE_GRID,
   isActiveSkillId,
   isOutfitId,
-  isWeaponId, weaponFinds, weaponCopies,
+  isWeaponId, weaponFinds, weaponCopies, readKit,
   MAP_TILES,
   MAX_REFINE, FORGE_WEAPON_IDS,
   POI_BY_ID, FOREST_TRAVELER_ID, forestTravelerOutcome,
@@ -104,7 +104,9 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (outfit === 'adventurer' && !ownsAdventurer) outfit = DEFAULT_OUTFIT_ID;
   const finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(eq.finds, weapon) : undefined;
   const copies = weaponCopies(eq.copies, ownedWeapons, weapon);
+  const kit = readKit(eq.kit);
   d.equipment = {
+    ...(kit ? {kit} : {}),
     ...(copies ? { copies } : {}),
     ...(finds ? { finds } : {}),
     ...(weapon && typeof eq.sheathed === "boolean" ? { sheathed: eq.sheathed } : {}),

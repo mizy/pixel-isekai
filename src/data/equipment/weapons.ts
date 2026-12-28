@@ -258,7 +258,7 @@ export const FORGE_ODDS = Object.freeze({普通:10, 精良:50, 稀有:30, 史诗
 const ordinary = Object.freeze({attack:0, haste:0, critical:0});
 const legendary = Object.freeze({attack:2, haste:10, critical:6});
 
-function readTraits(raw: unknown): ForgeTraits | undefined {
+export function readTraits(raw: unknown): ForgeTraits | undefined {
   if (!raw || typeof raw !== 'object') return;
   const {attack, haste, critical} = raw as ForgeTraits;
   if (attack === legendary.attack && haste === legendary.haste && critical === legendary.critical) return legendary;

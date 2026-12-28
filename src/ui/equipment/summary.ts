@@ -1,4 +1,4 @@
-import { CONTROL_ICONS, OUTFIT_BY_ID, type WeaponFamily } from '../../data';
+import { kitBonus, type Kit, CONTROL_ICONS, OUTFIT_BY_ID, type WeaponFamily } from '../../data';
 import type { InventoryView } from '../inventory/view';
 
 type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number; family?: WeaponFamily }>;
@@ -10,7 +10,7 @@ export type EquipmentFacts = Readonly<{
   nextWeapon: Weapon & Readonly<{ price: number }>;
   nextOwned: boolean;
   nextSwordDamage: number;
-  equipment: Readonly<{ sword: boolean; sheathed?: boolean; amulet: boolean; boots: boolean }>;
+  equipment: Readonly<{ kit?:Kit; sword: boolean; sheathed?: boolean; amulet: boolean; boots: boolean }>;
   mpRegenRate: number;
   side: string;
   kills: number;
@@ -92,7 +92,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
       { label: '觉醒度', value: `Lv.${level}` },
       { label: `${weapon?.family === 'spear' ? '枪攻' : '剑攻'} · 武器 +${weapon?.atkBonus ?? 0}`, value: weapon ? String(facts.swordDamage) : '未持剑' },
       { label: '武器 · R', value: weapon ? '卸下' : facts.equipment.sheathed ? '装备' : '未获得' },
-      { label: '防御 / 套装追伤', value: `${facts.guard ?? 0} / +${facts.relicSet?.bonus ?? 0}` },
+      { label: '防御 / 遗物追伤', value: `${(facts.guard ?? 0)+kitBonus(facts.equipment.kit).guard} / +${facts.relicSet?.bonus ?? 0}` },
     ],
   };
 }

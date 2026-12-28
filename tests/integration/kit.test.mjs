@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+import { load } from './load.mjs';
+const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile:false })).module;
+const { createSession } = await load('application');
+const { ST } = await load('story');
+const { createEquipment }=await load('equipment');
+const { readKit,kitBonus,forgeQuality }=await load('data');
+
+function setup(t, both=true, input={}, forge) {
+  const runtime=createSession(44,1024*1024);
+  const world={playerSpawn:{x:80,y:100},portal:{x:80,y:100},miniCanvas:{},
+    npcSpawns:[],monsterSpawns:[],objectInteractables:[],tileKindAt:()=> 'grass',circleBlocked:()=>false,navigation:{start(){},dispose(){}}};
+  const streams=forge ? {...runtime.streams,forge} : runtime.streams;
+  const g=Game({}, {}, input, {...runtime,streams,region:{create:()=>world}});
+  t.after(()=>{g.dispose();runtime.dispose()});
+  g.slots={writeSlot(){return true}};g.mode='play';g.activeSlot=0;
+  g.quests.restore({...g.quest,stage:ST.ANCHORS});g.gear.grantWeapon();
+  if(both)g.gear.grantWeapon('iron_sword',false);
+  g.gear.grantWeapon('gale_dualblade');
+  g.inventory.grant({coin:100,herb:2,gel:12,ear:11});g.openForge();
+  return g;
+}
+const no=()=>assert.fail('unexpected draw');
+function menu(t){
+  let click;
+  const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false},()=>0);
+  g.debugPanel(2);
+  const tap=(x,y)=>{click={x,y};g.updatePanel(0)};
+  tap(216,78);
+  return {g,tap};
+}
+
+test('战装确认与支付绑定原件，切页取消，制作、强化、分解和存档失败不丢物资',t=>{
+  const {g,tap}=menu(t);
+  const funds=g.items,before=g.gear.read();
+  tap(300,180);
+  assert.equal(g.gear.pendingWork(),'银鬃甲');
+  tap(32,24);
+  assert.equal(g.gear.pendingWork(),undefined);
+  tap(165,24);tap(216,78);
+  g.slots={writeSlot:()=>false};
+  tap(300,180);tap(300,125);
+  assert.match(g.panelMsg,/保存失败/);
+  assert.deepEqual(g.items,funds);assert.deepEqual(g.gear.read(),before);
+  g.slots={writeSlot:()=>true};
+  tap(300,180);tap(300,125);
+  assert.equal(g.items.coin,funds.coin-8);
+  assert.equal(g.items.gel,funds.gel-2);
+  tap(300,230);tap(350,125);
+  assert.equal(g.equipment.kit.items[0].rank,1);
+  assert.equal(g.items.coin,funds.coin-14);
+  tap(366,185);tap(435,185);
+  assert.equal(g.gear.pendingWork(),undefined);
+  tap(366,185);tap(288,185);tap(435,185);
+  assert.equal(g.gear.pendingWork(),undefined);
+  tap(288,185);tap(435,185);
+  assert.equal(g.gear.pendingWork(),'salvage');
+  tap(350,125);
+  assert.equal(g.equipment.kit,undefined);
+  assert.equal(g.items.gel,funds.gel-2);
+});
+
+test('印记配方保底稀有，锁与切换存档不复制词条，实战护甲最低扣一',t=>{
+  const {g,tap}=menu(t);
+  g.gear.collectKit('星火戒',()=>0);
+  tap(304,232);tap(408,126);
+  const bag=g.equipment.kit;
+  assert.equal(bag.marks,0);
+  assert.equal(bag.items[1].style,'星火甲');
+  assert.equal(forgeQuality(bag.items[1].traits),'稀有');
+  for(const x of [93,36]){tap(x,160);tap(292,185)}
+  const b=kitBonus(g.equipment.kit);
+  assert.equal(b.ember,2);assert.equal(b.guard,1);
+  assert.equal(g.fireballDamage(),7+b.spell);
+  assert.ok(b.spell>=3);
+  g.mode='play';
+  for(const [d,expected] of [[12,11],[1,1]]){
+    g.motion.interrupt(0);
+    const hp=g.player.hp;
+    g.damagePlayer(d,null);
+    assert.equal(g.player.hp,hp-expected);
+  }
+});
+
+test('首领掉落完整 960 桶和满栏印记保护，拒绝错误槽号、重复、错穿和虚假传奇',()=>{
+  const counts={};
+  const gear=createEquipment();
+  for(let i=0;i<960;i++){
+    gear.reset();gear.collectKit('银鬃甲',()=>(i+0.5)/960);
+    const q=forgeQuality(gear.read().equipment.kit.items[0].traits);
+    counts[q]=(counts[q]??0)+1;
+  }
+  assert.deepEqual(counts,{稀有:720,史诗:216,传奇:24});
+  for(let i=1;i<6;i++)gear.collectKit('星火戒',()=>0);
+  const {items}=gear.read().equipment.kit;
+  gear.collectKit('银鬃甲',no);
+  assert.deepEqual(gear.read().equipment.kit,{items,marks:8});
+  assert.match(gear.workOnKit('银鬃戒',no),/满/);
+  const item=items[0];
+  const bad={items:[item,item,{...item,slot:7},{...item,slot:2,traits:{attack:1,haste:10,critical:6}}],
+    marks:1000,armor:2,ring:1};
+  assert.deepEqual(readKit(bad),{items:[item],marks:0});
+  assert.equal(readKit(null),undefined);
+});
+
+test('同名武器淬炼只提升当前实例，普通七次到传奇，满值和锁定不消耗',t=>{
+  const g=setup(t,true,{},()=>0);
+  for(let i=0;i<2;i++)g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
+  const gear=g.gear;
+  const {selected,items}=g.equipment.copies;
+  const other=items.find(i=>i.serial!==selected);
+  assert.ok(selected&&other);
+  for(let i=0;i<7;i++)gear.collectKit('银鬃甲',()=>0);
+  for(let i=0;i<7;i++)assert.equal(gear.workOnKit('weapon',()=>0),'');
+  assert.equal(forgeQuality(g.weaponDef().traits),'传奇');
+  const after=g.equipment;
+  assert.equal(after.kit.marks,1);
+  assert.deepEqual(after.copies.items.find(i=>i.serial!==selected),other);
+  assert.match(gear.workOnKit('weapon',no),/传奇/);
+  assert.equal(g.equipment,after);
+  gear.selectKit(1);gear.workOnKit('lock',no);
+  assert.match(gear.workOnKit('polish',no),/解锁/);
+  assert.match(gear.workOnKit('salvage',no),/解锁/);
+  assert.equal(g.equipment.kit.marks,1);
+});

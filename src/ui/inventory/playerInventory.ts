@@ -25,6 +25,7 @@ export type InventoryFacts = EquipmentFacts &
     pending?: string;
     removal?: number;
     power?: number;
+    kit?: InventoryView['kit'];
     guard?: number;
     player: Readonly<
       Pick<NonNullable<InventoryView['hero']>, 'exp' | 'expNext' | 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>
@@ -275,6 +276,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     pending: facts.pending,
     removal: facts.removal,
     power: facts.power,
+    kit: facts.kit,
     guard: facts.guard,
     relicSet: facts.relicSet,
     preview: [

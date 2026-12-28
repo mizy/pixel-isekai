@@ -1,3 +1,4 @@
+import { kitBonus } from '../../data';
 import { sessionPort } from './ports';
 import { freshStrongholds } from '../../world';
 import { CAST_CELL } from '../../assets';
@@ -50,7 +51,7 @@ export function createPlayerCreation(
   }
 
   function mpRegenRate(): number {
-    return playerManaRate(session.equipment.amulet);
+    return Math.round(10 * (playerManaRate(session.equipment.amulet) + kitBonus(session.equipment.kit).mana)) / 10;
   }
 
   function maxHpAt(level: number): number {

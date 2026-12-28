@@ -146,7 +146,7 @@ function fieldLoot(fieldBoss, count, gel=0, inDungeon=false, unlocked=true) {
   let rolls=0,defeated=false;
   Object.assign(s,{
     gear,inDungeon,story:{recordKill:()=>false},gainExp(){},burst(){},
-    rng:{loot:()=>{rolls++;return 0.99},dropPhase:()=>0.5,effects:()=>0.5},
+    rng:{forge:()=>0,loot:()=>{rolls++;return 0.99},dropPhase:()=>0.5,effects:()=>0.5},
     entities:{defeatMonster(){if(defeated)return false;defeated=true;return true}},
     saveNow(){saves.push([s.inventory.read().gel,gear.read()])},
   });
@@ -161,8 +161,12 @@ for(const [id,material] of [['slime_king','gel'],['stone_guardian','ear']]){
   test(id+' 满栏仅回收新掉落，原材料仍需拾取，拒绝重复结算',()=>{
     const {s,before,saves,rolls}=fieldLoot(id,6);
     assert.equal(rolls,3);
-    assert.equal(s.gear.read(),before);
-    assert.deepEqual(saves,[[1,before]]);
+    const after=s.gear.read();
+    const {kit,...equipment}=after.equipment;
+    assert.deepEqual({...after,equipment},before);
+    assert.equal(kit.marks,1);
+    assert.deepEqual(kit.items.map(i=>i.style),[id==='slime_king'?'星火戒':'星火甲']);
+    assert.deepEqual(saves,[[1,after]]);
     assert.equal(s.inventory.read().gel,1);
     assert.deepEqual(s.pickups.map(p=>[p.kind,p.amount]),[[material,2]]);
     assert.match(s.toasts.join(''),/新掉落分解.*凝胶 \+1/);

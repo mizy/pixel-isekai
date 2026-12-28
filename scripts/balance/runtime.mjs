@@ -23,6 +23,7 @@ const { createSkillPhases } = await load('application/sessions/skillPhases');
 const noop = () => {};
 const rng = { effects: () => 0.5, behavior: () => 0.5 };
 const save = defaultSave();
+export const restoreKit=kit=>normalizeSave({...save,equipment:{...save.equipment,kit}}).equipment.kit;
 const cap = normalizeSave({
   ...save,
   player: { ...save.player, level: 1e6 },
@@ -55,9 +56,9 @@ export const builds = [...baseBuilds, ...baseBuilds.flatMap(({id, refine}) => {
     return {id, refine, affix, copies, stats, label, key:[id,refine,affix].join('/')};
   });
 })];
-export function powerOf(build, level, slash, power) {
+export function powerOf(build, level, slash, power, kit) {
   return createPlayerActions({
-    equipment: { sword: true },
+    equipment: { sword: true, kit },
     player: { level },
     skills: { slash, power },
   }).swordDamage(build.stats);
@@ -280,13 +281,14 @@ export function levelBoundary() {
   return [state.level, normalized.player.level, progress.read().level];
 }
 
-export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60, staff = false } = {}) {
+export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60, staff = false, kit } = {}) {
   const roster = combat.createProjectileRoster(createCpuArena(4096), 3),
     flight = combat.createFlight();
   const target = { ...enemy('wolfKing'), x };
   const player = { x: 0, y: 0, level };
   const session = {
     player,
+    equipment:{kit},
     skills: { fire: fireRank },
     rng: { ...rng, combat: () => roll },
     heroCastOrigin: () => player,

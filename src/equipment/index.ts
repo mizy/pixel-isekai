@@ -1,10 +1,11 @@
+import { bossKit, work } from './workshop';
 import {
-  DEFAULT_OUTFIT_ID,
+  EMPTY_KIT, forgeQuality, type KitAction, type KitStyle, readKit, DEFAULT_OUTFIT_ID,
   DEFAULT_WEAPON_ID,
   defaultWeaponLevels,
   MAX_REFINE,
   SPEAR_ROLLS, SPEAR_CAPACITY, weaponFinds, resolveWeaponStats,
-  weaponCopies, COPY_START, COPY_CAPACITY, type ForgeTraits, type WeaponCopies, type CopyId,
+  weaponCopies, COPY_START, COPY_CAPACITY, type ForgeTraits, type WeaponCopies, type Kit, type CopyId,
   type WeaponFinds, type SpearRoll,
   WEAPONS,
   isOutfitId,
@@ -64,6 +65,7 @@ export type EquipmentSnapshot = Readonly<{
     sheathed?: boolean;
     finds?: WeaponFinds;
     copies?: WeaponCopies;
+    kit?: Kit;
     cloak: boolean;
     amulet: boolean;
     boots: boolean;
@@ -83,7 +85,8 @@ function spearRank(finds: WeaponFinds, serial?: number) {
 }
 
 function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): EquipmentSnapshot {
-  const { finds: raw, copies: saved, ...base } = equipment;
+  const { finds: raw, copies: saved, kit: rawKit, ...base } = equipment;
+  const kit = readKit(rawKit);
   const copies = weaponCopies(saved, ownedWeapons, base.weapon);
   if (copies) {
     const selected = copies.items.find(i => i.serial === copies.selected);
@@ -102,7 +105,7 @@ function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): Equip
   }
   if (finds) levels = { ...levels, traveler_spear: spearRank(finds, finds.selectedSerial) };
   return Object.freeze({
-    equipment: Object.freeze({ ...base, ...(copies ? {copies} : {}), ...(finds ? { finds } : {}) }),
+    equipment: Object.freeze({ ...base, ...(kit ? {kit} : {}), ...(copies ? {copies} : {}), ...(finds ? { finds } : {}) }),
     ownedWeapons: Object.freeze([...ownedWeapons]),
     levels: Object.freeze({ ...levels }),
   });
@@ -121,6 +124,23 @@ function startingGear(): EquipmentSnapshot {
 
 export function createEquipment() {
   let state = startingGear();
+  let selected=0;
+  let pending:{before:EquipmentSnapshot; action:KitAction}|undefined;
+  const pendingWork=()=>pending?.before===state?pending.action:undefined;
+  function workOnKit(action:KitAction,draw:()=>number,marked=false){
+    const {kit=EMPTY_KIT,copies}=state.equipment;
+    const update=work(kit,copies,selected,action,draw,marked);
+    if(typeof update==='string')return update;
+    state=snapshot({...state,equipment:{...state.equipment,kit:update.bag,copies:update.copies??copies}});
+    if(update.select!==undefined)selected=update.select;
+    pending=undefined;
+    return '';
+  }
+  function collectKit(style:KitStyle,draw:()=>number){
+    const {bag,item,gain}=bossKit(state.equipment.kit,style,draw);
+    state=snapshot({...state,equipment:{...state.equipment,kit:bag}});
+    return (item?forgeQuality(item.traits)+style:'战装已满')+' · 印记+'+gain;
+  }
 
   function equip(fields: Partial<EquipmentSnapshot['equipment']>) {
     state = Object.freeze({ ...state, equipment: Object.freeze({ ...state.equipment, ...fields }) });
@@ -328,8 +348,14 @@ export function createEquipment() {
 
   return Object.freeze({
     read: () => state,
-    reset() { state = startingGear(); },
-    restore(value: EquipmentSnapshot) { state = snapshot(value); },
+    reset() { state = startingGear(); selected=0; pending=undefined; },
+    collectKit, workOnKit,
+    kitView: (gel:number)=>({bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
+    selectKit(slot:number){selected=slot;pending=undefined;},
+    previewWork(action:KitAction){ pending={before:state,action}; },
+    pendingWork,
+    cancelWork(){pending=undefined;},
+    restore(value: EquipmentSnapshot) { state = snapshot(value); selected=0; pending=undefined; },
     grantWeapon,
     collectSpear,
     isLocked, setLocked, requestRemoval, pendingRemoval, confirmRemoval,

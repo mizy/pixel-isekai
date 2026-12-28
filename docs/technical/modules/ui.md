@@ -85,3 +85,7 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 地图和地牢共用 `combatHudSkills(facts)`，同时返回三个原始技能槽和独立画笔视图。画笔读取改写的解锁、耗蓝和冷却。桌面单独显示 F，技能栏省略重复图标。
 
 后日谈导航由会话提供 `valleyPending`（身处第一章大世界且尚无渡口选择）。例如 `playerHud({...facts, epilogue:true, valleyPending:true})` 在游玩且没有主目标或夜潮时产生 `valleyDirection`，复用原星门坐标与直线格距。触控和桌面共读该结果，不写回任务或存档。离开大世界、确定选择后下一次构建即撤下，无定时器或订阅。
+
+### 战装与传奇
+
+装备页第五格进入战装，原换装在时装栏。equipment/kit.ts 用同一组矩形绘制与判定，按 kitView 快照生成 kitSelect、kitWork 意图，穿戴比较用 kitBonus(kitSwap(bag,item))。制作、淬炼、分解和强化使用异位确认。

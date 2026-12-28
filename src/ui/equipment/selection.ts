@@ -5,7 +5,7 @@ export type EquipmentIntent =
   | { kind: 'choose'; option: number }
   | { kind: 'toggleWeapon' | 'alternate' | 'weapon' | 'outfit' };
 
-export function equipmentIntents(index: number, { pressed }: PanelInput): EquipmentIntent[] {
+export function equipmentIntents(index: number, { pressed }: PanelInput, hasKit=false): EquipmentIntent[] {
   const initial = index;
   const intents: EquipmentIntent[] = [];
   if (pressed('r')) return [{ kind: 'toggleWeapon' }];
@@ -19,7 +19,7 @@ export function equipmentIntents(index: number, { pressed }: PanelInput): Equipm
   if (pressed('enter') || pressed('space')) {
     if (index === 0) intents.push({ kind: 'weapon' });
     if (index === 5) intents.push({ kind: 'toggleWeapon' });
-    if (index === 1 || index === 4) intents.push({ kind: 'outfit' });
+    if (index === 1 || (index === 4 && !hasKit)) intents.push({ kind: 'outfit' });
   }
   return intents;
 }
