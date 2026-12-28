@@ -1,6 +1,8 @@
 # 《像素尽头》商业可玩性验收日志
 
-> 按当时版本保留证据。旧阶段编号、分工与排期仅作历史背景。当前以[执行清单](pixel-isekai-todo.md)和[两章范围与职责](next-stage-goals.md)为准。
+> 历史资料，仅反映记录当时的版本。当前设计与执行入口见[文档目录](../README.md)。
+
+> 按当时版本保留证据。旧阶段编号、分工与排期仅作历史背景。当前以[执行清单](../project/pixel-isekai-todo.md)和[两章范围与职责](../project/next-stage-goals.md)为准。
 
 本路线补充现有 [游戏设计](../design/game-spec.md) 与 [技术架构](../technical/architecture.md)，不另造游戏架构。目标是一个玩家愿意持续游玩、推荐并为完整体验付费的独立像素 ARPG；不等于提前增加支付、强制付费或扩大无验证的内容量。
 
@@ -17,7 +19,7 @@
 
 ## 2026-12-26 23:42 第一轮：序章体验不卡在“继续”
 
-基于 main `213ce01`（v1.13.2）。原动画迁移已完成，本轮不重复重构。旧 [26 日试玩](../design/web-playtest-2026-12-26.md) 曾提示新手入口和序章误导，且未真正走完首次委托。先使用本机 Chrome 全新存档、普通键盘动作，验证一条实际路径：标题→槽位→手机逐字文本→S 回放卡→Enter 晨星镇。没有通过调试入口改变游戏；Canvas fillText 捕获用于确认实际绘制的文字，而不是内部数据。新档未持武器和魔法。
+基于 main `213ce01`（v1.13.2）。原动画迁移已完成，本轮不重复重构。旧 [26 日试玩](web-playtest-2026-12-26.md) 曾提示新手入口和序章误导，且未真正走完首次委托。先使用本机 Chrome 全新存档、普通键盘动作，验证一条实际路径：标题→槽位→手机逐字文本→S 回放卡→Enter 晨星镇。没有通过调试入口改变游戏；Canvas fillText 捕获用于确认实际绘制的文字，而不是内部数据。新档未持武器和魔法。
 
 - 实际复现：标题把未解锁的 J/K/L 写成可直接使用；手机逐字播放和可翻页都显示“继续”；章节卡和回放卡声称“任意键”，但实际按 X 不会往下；“跳过序章”未说明会保留摘要。
 - 独立 Free-group 实际模型路由 `group/free-group`（high、think on，prompt 6,726 / completion 6,480 / total 13,206 tokens）：根据实际 HUD 文字认可任意键不符和短暂防误触，建议明确键位、回放摘要及自动继续；原建议忽略了逐字播放阶段标签，主负责人保留更严格的真实输入验证。
@@ -229,7 +231,7 @@
 - **真实旧档与新系统：** 将正式 west-after v6 正常导入组合版 v1.15.0，main-after/003 实际 Lv8/双刃+2，普通导出 v7-migration-before.json SHA256 59947b309b5305b409434a99edaf3fc2509388859734a2178c4f4376dad6323f，四锚、原武器/探索/旅人rested保留，pages rescued，正常锚产出使币294墨411。普通读槽、实际按住V显示导航。自然走到溪畔旧营地发现10/15，真实被哥布林击伤175→166、正常L/K/U/J击杀EXP24→42、墨+2并收录 main 画册 seen_goblin；正常休整回满175/65、原金币+2、哥布林耳+1。普通导出 camp-after.json SHA256 ce426db12fadd4b6130c5d7397ba289f6d67260698f86d7e28d98f0c2bcc7aca（币303墨421、耳12，pages rescued/seen_goblin、技能点1、starlight实剩7.233秒）。槽位真实回读 L 冷却仍存在。033–037 角色属性A先显示确认剑攻、点数1不动，切页取消后属性0、点数仍1；装备页同时显示旧分支真实基础伤害12→11、暴击38→10%、余额303和 main R 卸下/再装备。038–040 实际 R 卸下到未持剑，再 R 恢复疾风双刃+2、余额未变。未花玩家技能点，也没有使用调试入口。
 - **两条旅人实际合法路径：** 独立真实 v6 traveler-before 导入，首次四币228→232，取消后导出 traveler-pending-v7.json SHA256 8272efc1c9a1576995dca073556e20cd3d3f16093facc3017115a9c33c905e33，pages空、opened true、无 outcome、药7。普通读取该槽继续指路，实拍路标与酒馆提示，导出 traveler-directed-v7.json SHA256 15cc9cd5c2cf45175affb61f00ffc581e81160e6f6d84b804e483be1b5e8e0bc，pages rescued、outcome directed、币232药7，回读仍路标。另一隔离Chrome从同一真实新v7 pending导入给药，导出 traveler-helped-v7.json SHA256 d1e68f5db91c9c1feda76d97caba945d1a2dd509c2c77479f22509d91fa54748，pages空、helped、币232药6；正常重读、普通 L 消耗魔力65→57，再互动实际回满65、路标，导出 traveler-rested-v7.json SHA256 f3017efaf3b9efa8aa00f261f6f479f2a6f80f9d83d9272d0f5e209af7d98fec，pages rescued、rested、币232药6，独立重读 U 消耗后只读路标，MP58不重复回满。另真实旧 v6 traveler-legacy-opened 普通迁移 pages 空、opened 未选择、币232药7，导出 legacy-pending-migrated-v7.json SHA256 52bfab7c567bff68eafc6a518a2175cc8033bab8ebe69ba8762b7ed7a77dd89d；不会把旧接触臆测为返城。这些隔离备选均不覆盖正式续玩。
 - **真实自然夜潮策略：** 正式 camp-after 休整等到 day7 21:10，42实际月影池塘岸被袭，剩58秒2敌、稳定4/5、东93格直线、超时扣1不失守。Free-group high/think on actual completion481 选择保留探索继续钓鱼；其直线赶不到假设没有考虑可免费传送，故不宣称回援不可达。本轮验证可选策略的真实代价，而非硬预算。45途中正常可见稳定3/5此前已扣；48发现第11/15处溪边钓鱼点，51实际垂钓提示，56–60真实早收/错过无奖励、夜潮45秒被冻结；61真实咬钩后62正常收竿到账原金币+2与月光草+1。正常探索时间进入 day8 01:26，65–66夜潮结算此前已受损3/5不再扣、四锚仍在、失守0（失败4→5，守夜2），HP175 MP65 未损，正常产出额外金币和墨。普通保存导出正式 rebase-after.json SHA256 c3a0f33bb1c9564b9c314f54d75dcf2b50e2cae2ff36518e5d6cc62ee0228314：v7 day8 01:27 x1826.434 y1304.395，Lv8 HP175 MP65 EXP42/174 技能点1、币342墨465药6草1胶8耳12、铁剑0双刃2、pages rescued/seen_goblin，四锚 camp2/3 pond3/5 ruins5/5 gate2/3；守夜2失败5失守0、无活跃夜潮下一03:00约21秒、发现11/15区域9/11，旅人/碑/箱/营地/钓点真实保存。68–70普通读回复验。不是人类策略验证，只是一条可行成本/反馈路径。
-- **下一页规划**：原 main 已有四笔与家园等实际新系统，下一页仍仅预告。写入 [next-canvas-plan.md](../design/next-canvas-plan.md) 的失色河谷候选切片，10–15分钟可选新区域、两条实际路径、一项画法改变地图、预警战斗/绕行、一次永久选择及回家/重入，保护第一章终章、复用既有画册与领域所有者，分P0实际验证main新能力、P1地图进出契约/无DOM碰撞、P2持久协议、P3真正可玩切片及P4人类验证。不声称章节已开发。本轮优先安全 rebase 而非写平行实现。证据 ~/pixel-nano-followup/20261227-0912/{rebase.log,range-diff.log,rebased-test.log,final-test.log,final-build.log,rebase-review-*,actual-tide-choice-*,main-after/,traveler-actual/,traveler-help/,legacy-pending/,v7-migration-before.json,camp-after.json,traveler-*-v7.json,legacy-pending-migrated-v7.json,rebase-after.json}。下一轮从正式 v7 rebase-after 正常继续，优先真实验证 main 新画册/家园/四笔，使第二页和已有系统一脉相承。
+- **下一页规划**：原 main 已有四笔与家园等实际新系统，下一页仍仅预告。写入 [next-canvas-plan.md](next-canvas-plan.md) 的失色河谷候选切片，10–15分钟可选新区域、两条实际路径、一项画法改变地图、预警战斗/绕行、一次永久选择及回家/重入，保护第一章终章、复用既有画册与领域所有者，分P0实际验证main新能力、P1地图进出契约/无DOM碰撞、P2持久协议、P3真正可玩切片及P4人类验证。不声称章节已开发。本轮优先安全 rebase 而非写平行实现。证据 ~/pixel-nano-followup/20261227-0912/{rebase.log,range-diff.log,rebased-test.log,final-test.log,final-build.log,rebase-review-*,actual-tide-choice-*,main-after/,traveler-actual/,traveler-help/,legacy-pending/,v7-migration-before.json,camp-after.json,traveler-*-v7.json,legacy-pending-migrated-v7.json,rebase-after.json}。下一轮从正式 v7 rebase-after 正常继续，优先真实验证 main 新画册/家园/四笔，使第二页和已有系统一脉相承。
 
 ## 2026-12-27 09:42 第二十一轮：真实完成四笔与小满家园，修复相邻交互被遮挡
 

@@ -1,5 +1,7 @@
 # 进度日志（progress-log）
 
+> 历史资料，仅反映记录当时的版本。当前设计与执行入口见[文档目录](../README.md)。
+
 ## 2026-12-20 · Round 0 — 现状阅读
 
 - 读取：`index.html`、`src/style.css`、`src/main.ts`（715 行）、`package.json`、`tsconfig.json`、`.shots/v01*.png`。

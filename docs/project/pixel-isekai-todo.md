@@ -328,7 +328,7 @@
 
 - Dot 自行核对独立分支与 main 基线，保留未提交工作。确认两个 nano-agent 均明确使用可用的免费模型，记录实际模型名；禁用付费回退，不调用 Codex，不递归委派。免费额度不足就保留已完成部分并记录缺口。
 - Dot 给两人相同的素材索引、对应场景尺寸和分区风格要求。每人只写本人目录，交一版、自查一次，最多按 Dot 的具体意见修一轮。无任务时结束，不定时空转。Codex 今晚不开发、不审查、不轮询，半小时任务保持暂停。
-- 只读复用 [室内库](../design/interior-isekai-art-library.md) 和 `art-source/interior-isekai-v1/baked/interior-art.json`。使用原 PNG、尺寸、透明边与锚点。首批交付放在 Dot 分支的 `art-source/interior-isekai-v1/studies/atelier/`；后续按区域在同级 studies 目录分开保存。今晚不得改原 93 件素材、打包清单、运行时代码、地图、碰撞、任务、奖励或存档。不接门、不加楼层、不改现有四室。
+- 只读复用 [室内库](../art/interior-isekai-art-library.md) 和 `art-source/interior-isekai-v1/baked/interior-art.json`。使用原 PNG、尺寸、透明边与锚点。首批交付放在 Dot 分支的 `art-source/interior-isekai-v1/studies/atelier/`；后续按区域在同级 studies 目录分开保存。今晚不得改原 93 件素材、打包清单、运行时代码、地图、碰撞、任务、奖励或存档。不接门、不加楼层、不改现有四室。
 
 <!-- dot-night-progress:begin -->
 ### Dot 夜间执行进度（2026-12-28 21:24）
