@@ -1,0 +1,224 @@
+{
+  "schema": "pixel-isekai.tavern-art-v2",
+  "scope": "standalone-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "sources": [
+    {
+      "path": "art-source/tavern-v2/tavern-shell.png",
+      "sha256": "788ea75e29a7f7fb0381efa1037d6cb3b5b600b8d9225a1a953fb6e44e7acfab"
+    },
+    {
+      "path": "art-source/tavern-v2/tavern-props-atlas.png",
+      "sha256": "105768f10859f4003d6d5e624b22cd899631d61fd0502f04849f79d5ff3f5c53"
+    },
+    {
+      "path": "art-source/tavern-v2/tavern-concept.png",
+      "sha256": "6e215b9b3f9196818dedb51d8d019410370f5a19809472d5dfe68494e38eefe3"
+    }
+  ],
+  "assets": [
+    {
+      "id": "service_bar",
+      "file": "service_bar.png",
+      "logicalWidth": 134,
+      "logicalHeight": 74,
+      "kind": "prop",
+      "anchor": {
+        "x": 67,
+        "y": 73
+      },
+      "ox": -67,
+      "oy": -73,
+      "collision": "not-defined",
+      "sourceBBox": [
+        31,
+        136,
+        488,
+        266
+      ]
+    },
+    {
+      "id": "bottle_cabinet",
+      "file": "bottle_cabinet.png",
+      "logicalWidth": 54,
+      "logicalHeight": 67,
+      "kind": "prop",
+      "anchor": {
+        "x": 27,
+        "y": 66
+      },
+      "ox": -27,
+      "oy": -66,
+      "collision": "not-defined",
+      "sourceBBox": [
+        579,
+        41,
+        290,
+        365
+      ]
+    },
+    {
+      "id": "dining_booth",
+      "file": "dining_booth.png",
+      "logicalWidth": 79,
+      "logicalHeight": 70,
+      "kind": "prop",
+      "anchor": {
+        "x": 39,
+        "y": 69
+      },
+      "ox": -39,
+      "oy": -69,
+      "collision": "not-defined",
+      "sourceBBox": [
+        934,
+        103,
+        343,
+        303
+      ]
+    },
+    {
+      "id": "round_table",
+      "file": "round_table.png",
+      "logicalWidth": 67,
+      "logicalHeight": 41,
+      "kind": "prop",
+      "anchor": {
+        "x": 33,
+        "y": 40
+      },
+      "ox": -33,
+      "oy": -40,
+      "collision": "not-defined",
+      "sourceBBox": [
+        1360,
+        147,
+        379,
+        227
+      ]
+    },
+    {
+      "id": "armchair",
+      "file": "armchair.png",
+      "logicalWidth": 32,
+      "logicalHeight": 42,
+      "kind": "prop",
+      "anchor": {
+        "x": 16,
+        "y": 41
+      },
+      "ox": -16,
+      "oy": -41,
+      "collision": "not-defined",
+      "sourceBBox": [
+        123,
+        528,
+        211,
+        283
+      ]
+    },
+    {
+      "id": "cask_rack",
+      "file": "cask_rack.png",
+      "logicalWidth": 51,
+      "logicalHeight": 53,
+      "kind": "prop",
+      "anchor": {
+        "x": 25,
+        "y": 52
+      },
+      "ox": -25,
+      "oy": -52,
+      "collision": "not-defined",
+      "sourceBBox": [
+        490,
+        474,
+        345,
+        361
+      ]
+    },
+    {
+      "id": "wood_rack",
+      "file": "wood_rack.png",
+      "logicalWidth": 43,
+      "logicalHeight": 50,
+      "kind": "prop",
+      "anchor": {
+        "x": 21,
+        "y": 49
+      },
+      "ox": -21,
+      "oy": -49,
+      "collision": "not-defined",
+      "sourceBBox": [
+        973,
+        498,
+        263,
+        311
+      ]
+    },
+    {
+      "id": "travel_pack",
+      "file": "travel_pack.png",
+      "logicalWidth": 48,
+      "logicalHeight": 40,
+      "kind": "prop",
+      "anchor": {
+        "x": 24,
+        "y": 39
+      },
+      "ox": -24,
+      "oy": -39,
+      "collision": "not-defined",
+      "sourceBBox": [
+        1349,
+        494,
+        391,
+        326
+      ]
+    },
+    {
+      "id": "room_shell",
+      "file": "room_shell.png",
+      "logicalWidth": 480,
+      "logicalHeight": 270,
+      "kind": "architecture",
+      "anchor": {
+        "x": 240,
+        "y": 269
+      },
+      "ox": -240,
+      "oy": -269,
+      "collision": "not-defined"
+    },
+    {
+      "id": "front_cutaway",
+      "file": "front_cutaway.png",
+      "logicalWidth": 480,
+      "logicalHeight": 270,
+      "kind": "foreground",
+      "anchor": {
+        "x": 240,
+        "y": 269
+      },
+      "ox": -240,
+      "oy": -269,
+      "collision": "not-defined"
+    },
+    {
+      "id": "worn_runner",
+      "file": "worn_runner.png",
+      "logicalWidth": 42,
+      "logicalHeight": 116,
+      "kind": "floor-decal",
+      "anchor": {
+        "x": 21,
+        "y": 115
+      },
+      "ox": -21,
+      "oy": -115,
+      "collision": "not-defined"
+    }
+  ]
+}
