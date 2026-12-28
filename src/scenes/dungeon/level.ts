@@ -1,5 +1,5 @@
 import { drawMonsterSprite } from '../../assets';
-import { bossChargePreview, bossSlamHitRadius } from '../../combat';
+import { bossChargePreview, bossMoveEffect, bossSlamHitRadius, volleyOrb } from '../../combat';
 
 type Monster = Readonly<Parameters<typeof drawMonsterSprite>[2]>;
 type Lamp = Readonly<{
@@ -201,6 +201,50 @@ function paintChargeWarning(ctx: CanvasRenderingContext2D, preview: ChargePrevie
   ctx.fillRect(Math.round(end.x - camX) - 3, Math.round(end.y - camY) - 3, 6, 6);
 }
 
+// A scatter volley is a burst from the chest, not an area hit. Each shard
+// indicates the short possible launch sector, never a predicted flight lane.
+// Sampling the pure owner query does not reserve or consume combat RNG.
+function paintVolleyWarning(ctx: CanvasRenderingContext2D, boss: Monster,
+  player: DungeonLevelView['player'], camX: number, camY: number) {
+  const effect = bossMoveEffect('volley', boss.bossPhase ?? 1, boss, player);
+  if (effect?.kind !== 'volley') return;
+  // The final fixed-tick remainder may stay positive while the pool is full.
+  // Reach a stable ready pose there rather than animating a phantom release.
+  const ready = Math.max(0, Math.min(1, (0.5 - (boss.bossTelegraph ?? 0)) / 0.48));
+  const reach = 16 + ready * 6; // beyond the actual 16px spawn radius
+  const point = (index: number, roll: number, distance: number) => {
+    const shot = volleyOrb(boss, index, effect.count, roll);
+    const speed = Math.hypot(shot.vx, shot.vy);
+    return [shot.x - camX + shot.vx / speed * distance,
+      shot.y - camY + shot.vy / speed * distance] as const;
+  };
+  // Separate chevrons preserve negative space even in the twelve-shot phase.
+  // Both edges sample the actual jitter bounds; the tip lies halfway between.
+  ctx.fillStyle = `rgba(255,122,217,${(0.78 + ready * 0.22).toFixed(2)})`;
+  ctx.beginPath();
+  for (let i = 0; i < effect.count; i++) {
+    ctx.moveTo(...point(i, 0, reach - 12));
+    ctx.lineTo(...point(i, 0.5, reach));
+    ctx.lineTo(...point(i, 1, reach - 12));
+    ctx.lineTo(...point(i, 0.5, reach - 7));
+    ctx.closePath();
+  }
+  ctx.fill();
+  // Bright tips remain readable against dark terrain without adding a ring.
+  ctx.beginPath();
+  for (let i = 0; i < effect.count; i++) {
+    ctx.moveTo(...point(i, 0, reach - 12));
+    ctx.lineTo(...point(i, 0.5, reach));
+    ctx.lineTo(...point(i, 1, reach - 12));
+  }
+  ctx.strokeStyle = '#50254d';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+  ctx.strokeStyle = `rgba(255,177,232,${(0.95 + ready * 0.05).toFixed(2)})`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
 export function drawWarning(ctx: CanvasRenderingContext2D,
   { boss, player, time, camX, camY, chargePreview }:
     Pick<DungeonLevelView, 'boss' | 'player' | 'time' | 'camX' | 'camY'> & { chargePreview?: ChargePreview }) {
@@ -222,11 +266,7 @@ export function drawWarning(ctx: CanvasRenderingContext2D,
       ctx.lineWidth = 2;
       ctx.stroke();
     } else if (b.bossMove === 'volley') {
-      ctx.strokeStyle = `rgba(255,122,217,${(0.45 + pulse).toFixed(2)})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(bx, by, 32 + pulse * 24, 24 + pulse * 16, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      paintVolleyWarning(ctx, b, player, camX, camY);
     } else if (b.bossMove === 'charge' && chargePreview) {
       paintChargeWarning(ctx, chargePreview, camX, camY, pulse);
     }

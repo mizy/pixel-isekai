@@ -46,10 +46,7 @@ test('radius changes with phase in the same render call, canceled/slam-dead or a
   assert.deepEqual(record(actor),[]);
  }
 });
-test('volley and barrier retain original rendering contracts',()=>{
- const volley=record({...boss,bossMove:'volley'},0);
- assert.deepEqual(volley.map(x=>x.method),['beginPath','ellipse','stroke']);
- assert.deepEqual(volley[1].args,[111.25,155.75,32+.3*24,24+.3*16,0,0,2*Math.PI]);
+test('barrier retains original rendering contract',()=>{
  const barrier=record(null,0,{...player,barrierT:1});
  assert.deepEqual(barrier.map(x=>x.method),['setLineDash','strokeRect','setLineDash','fillRect']);
  assert.deepEqual(barrier[0].args,[[5,3]]);assert.deepEqual(barrier[2].args,[[]]);
