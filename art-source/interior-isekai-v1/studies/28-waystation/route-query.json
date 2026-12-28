@@ -1,0 +1,261 @@
+{
+  "scope": "actual-source-art-offline-review",
+  "points": [
+    {
+      "name": "inn",
+      "actualTile": [
+        166,
+        223
+      ],
+      "center": [
+        2664,
+        3576
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        2424,
+        3441,
+        480,
+        270
+      ],
+      "nightCamera": [
+        2424,
+        3441,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "shed",
+      "actualTile": [
+        173,
+        223
+      ],
+      "center": [
+        2776,
+        3576
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        2536,
+        3441,
+        480,
+        270
+      ],
+      "nightCamera": [
+        2536,
+        3441,
+        480,
+        270
+      ]
+    },
+    {
+      "name": "north_entry",
+      "actualTile": [
+        169,
+        217
+      ],
+      "center": [
+        2712,
+        3480
+      ],
+      "kind": "dirt",
+      "free": true,
+      "camera": [
+        2472,
+        3345,
+        480,
+        270
+      ],
+      "nightCamera": [
+        2472,
+        3345,
+        480,
+        270
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "north_entry",
+      "to": "inn",
+      "found": true,
+      "cells": [
+        [
+          169,
+          217
+        ],
+        [
+          169,
+          218
+        ],
+        [
+          169,
+          219
+        ],
+        [
+          169,
+          220
+        ],
+        [
+          169,
+          221
+        ],
+        [
+          169,
+          222
+        ],
+        [
+          168,
+          222
+        ],
+        [
+          167,
+          222
+        ],
+        [
+          166,
+          222
+        ],
+        [
+          166,
+          223
+        ]
+      ],
+      "steps": 9,
+      "samples": 81,
+      "blockedSamples": 0
+    },
+    {
+      "from": "inn",
+      "to": "shed",
+      "found": true,
+      "cells": [
+        [
+          166,
+          223
+        ],
+        [
+          167,
+          223
+        ],
+        [
+          168,
+          223
+        ],
+        [
+          169,
+          223
+        ],
+        [
+          170,
+          223
+        ],
+        [
+          171,
+          223
+        ],
+        [
+          172,
+          223
+        ],
+        [
+          173,
+          223
+        ]
+      ],
+      "steps": 7,
+      "samples": 63,
+      "blockedSamples": 0
+    },
+    {
+      "from": "shed",
+      "to": "north_entry",
+      "found": true,
+      "cells": [
+        [
+          173,
+          223
+        ],
+        [
+          172,
+          223
+        ],
+        [
+          171,
+          223
+        ],
+        [
+          170,
+          223
+        ],
+        [
+          169,
+          223
+        ],
+        [
+          169,
+          222
+        ],
+        [
+          169,
+          221
+        ],
+        [
+          169,
+          220
+        ],
+        [
+          169,
+          219
+        ],
+        [
+          169,
+          218
+        ],
+        [
+          169,
+          217
+        ]
+      ],
+      "steps": 10,
+      "samples": 90,
+      "blockedSamples": 0
+    }
+  ],
+  "objects": [],
+  "buildings": [
+    {
+      "tx": 163,
+      "tz": 218,
+      "tw": 6,
+      "th": 4,
+      "kind": "house"
+    },
+    {
+      "tx": 171,
+      "tz": 218,
+      "tw": 5,
+      "th": 4,
+      "kind": "house"
+    }
+  ],
+  "monsterSpawns": [],
+  "rect": [
+    155,
+    212,
+    27,
+    20
+  ],
+  "night": true,
+  "errors": [],
+  "selectedEvidence": [
+    "inn-day",
+    "shed-day",
+    "north_entry-night",
+    "inn-night"
+  ],
+  "fullRenderCount": 6
+}
