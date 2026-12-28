@@ -1,5 +1,5 @@
 import { movementCollision } from '../collision/tiles';
-import { MOON_DEER_ART_LAYOUT as room, MORNINGSTAR_GUILD_ART_LAYOUT as guild, type InteriorArtLayout } from './moon-deer-art';
+import { MOON_DEER_ART_LAYOUT as room, MORNINGSTAR_GUILD_ART_LAYOUT as guild, MORNINGSTAR_SMITHY_ART_LAYOUT as smithy, type InteriorArtLayout } from './moon-deer-art';
 import type { InteriorId } from '../../data';
 
 // Feet occupy the base of each sprite. Upper edges are deliberately walk-behind.
@@ -11,12 +11,15 @@ const bases: Readonly<Record<string, readonly [number,number]>> = Object.freeze(
 });
 
 type Point=Readonly<{x:number;y:number}>;
-export type InteriorTarget='exit'|'rosa'|'pip'|'mira'|'board';
+export type InteriorTarget='exit'|'rosa'|'pip'|'mira'|'board'|'geln'|'anvil';
 const guildBases:Readonly<Record<string, readonly [number,number]>>=Object.freeze({
  guild_map_basket:[22,13],guild_floor_lantern:[11,8],bench:[43,14],
  round_table:[39,22],chair_front:[17,13],guild_reception_counter:[104,25],
  guild_scroll_archive:[40,16],guild_strategy_table:[62,27],guild_training_display:[34,16],
  guild_dispatch_chest:[27,17],
+});
+const smithyBases:Readonly<Record<string,readonly [number,number]>>=Object.freeze({
+ smithy_hearth_forge:[55,22],smithy_closed_bellows:[32,16],smithy_charcoal_bin:[30,18],smithy_water_barrel:[28,21],smithy_anvil_stump:[32,18],smithy_workbench:[64,22],smithy_copper_lantern:[12,10],smithy_ore_crate:[30,18],
 });
 function createRoom(layout:InteriorArtLayout,footprints:typeof bases,service:(p:Point)=>InteriorTarget|null) {
   const [width,height]=layout.canvasSize, [left,top,w,h]=layout.floor;
@@ -53,6 +56,13 @@ export function createMorningstarGuildRoom(){
     return null;
   });
 }
-export function createInteriorRoom(id:InteriorId){
-  return id==='moon-deer-tavern'?createMoonDeerRoom():createMorningstarGuildRoom();
+export function createMorningstarSmithyRoom(){
+  return createRoom(smithy,smithyBases,p=>{
+    const [sx,sy]=smithy.service,[fx,fy]=smithy.forge;
+    if(p.y>=sy-13&&Math.hypot(p.x-sx,p.y-sy)<=24)return 'geln';
+    if(Math.hypot(p.x-fx,p.y-fy)<=23)return 'anvil';
+    return null;
+  });
 }
+const factories=Object.freeze({'moon-deer-tavern':createMoonDeerRoom,'morningstar-guild':createMorningstarGuildRoom,'morningstar-smithy':createMorningstarSmithyRoom});
+export function createInteriorRoom(id:InteriorId){return factories[id]();}

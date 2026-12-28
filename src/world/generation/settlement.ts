@@ -306,6 +306,8 @@ export function settlement(context: ReturnType<typeof landscape>, hasStreets: bo
   addObj('board', 155, 158.5, 24, '委托告示板');
   addObj('guild_door', 151.2, 154.4, 20, '冒险者公会');
   addObj('anvil', 172.5, 152.9, 22, '铁匠铺熔炉');
+  // Center of the existing smithy facade, clear of the original outdoor forge and Geln.
+  addObj('smithy_door', PLACES.smithy.tx + (PLACES.smithy.tw-1)/2, PLACES.smithy.tz + PLACES.smithy.th + .1, 18, '晨星铁匠铺');
   addObj('tavern_door', 172.5, 179.6, 20, '醉月鹿酒馆');
   addObj('tower_door', 146.6, 178.6, 20, '星辉魔法塔');
   addObj('portal', 184, 141.2, 30, '星界传送门');

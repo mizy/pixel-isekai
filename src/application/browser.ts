@@ -7,7 +7,7 @@ import { playerStep } from './simulation-steps/player';
 import { exposePreview, localPreview } from './preview';
 import { createWorldSceneBuilder, paintGpuOverlay, worldSceneId } from '../scenes';
 import { createWeatherKernel, createSparkKernel } from '../effects';
-import { MOON_DEER_ART_IDS, MOON_DEER_ART_PATH, MORNINGSTAR_GUILD_ART_IDS, MORNINGSTAR_GUILD_ART_PATH } from '../world';
+import { INTERIOR_ART_SOURCES } from '../world';
 import { createAssetLibrary, townRigs, type Assets, type ActorRigSource } from '../assets';
 import { CONTROL_ICONS, H, W, SPELL_EFFECTS } from '../data';
 import {
@@ -369,7 +369,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const simulate = playerStep(input, (dt) => game?.update(dt));
 
   progress(5, '正在加载场景和人物…');
-  const bundle = createAssetLibrary(0,{'moon-deer-tavern':{ids:MOON_DEER_ART_IDS,path:MOON_DEER_ART_PATH},'morningstar-guild':{ids:MORNINGSTAR_GUILD_ART_IDS,path:MORNINGSTAR_GUILD_ART_PATH}}).acquire(options.actorRigs ?? townRigs, (stage, done, total) => {
+  const bundle = createAssetLibrary(0,INTERIOR_ART_SOURCES).acquire(options.actorRigs ?? townRigs, (stage, done, total) => {
     if (stage === 'art') progress(5 + Math.floor(60 * done / total), '正在加载场景和人物…');
     else progress(65 + Math.floor(23 * done / total), '正在加载角色动作…');
   });

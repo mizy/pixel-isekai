@@ -1,0 +1,241 @@
+{
+  "id": "morningstar-smithy",
+  "scope": "native-interior-art",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "floor": [
+    16,
+    80,
+    288,
+    160
+  ],
+  "floorMaterial": "floor_smithy_worn_stone",
+  "door": {
+    "at": [
+      160,
+      240
+    ],
+    "width": 48
+  },
+  "entry": [
+    160,
+    218
+  ],
+  "service": [
+    168,
+    172
+  ],
+  "forge": [
+    71,
+    166
+  ],
+  "exterior": {
+    "building": [
+      171,
+      142,
+      9,
+      9
+    ],
+    "anvil": [
+      172.5,
+      152.9
+    ],
+    "geln": [
+      174.5,
+      152.4
+    ],
+    "note": "Exterior facade entrance, outdoor Geln and forge stay independently accessible.",
+    "entry": [
+      175,
+      151.1
+    ]
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "wallHangs": [
+    {
+      "id": "smithy_anvil_sign",
+      "at": [
+        65,
+        77
+      ],
+      "scale": 1
+    },
+    {
+      "id": "smithy_tool_rack",
+      "at": [
+        243,
+        79
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        21,
+        97
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        291,
+        97
+      ],
+      "scale": 0.8
+    }
+  ],
+  "props": [
+    {
+      "id": "smithy_hearth_forge",
+      "at": [
+        71,
+        144
+      ]
+    },
+    {
+      "id": "smithy_closed_bellows",
+      "at": [
+        110,
+        132
+      ]
+    },
+    {
+      "id": "smithy_charcoal_bin",
+      "at": [
+        38,
+        192
+      ]
+    },
+    {
+      "id": "smithy_water_barrel",
+      "at": [
+        89,
+        220
+      ]
+    },
+    {
+      "id": "smithy_anvil_stump",
+      "at": [
+        142,
+        151
+      ]
+    },
+    {
+      "id": "smithy_workbench",
+      "at": [
+        248,
+        145
+      ],
+      "top": [
+        {
+          "id": "smithy_utility_tray",
+          "at": [
+            237,
+            118
+          ]
+        },
+        {
+          "id": "smithy_iron_ingots",
+          "at": [
+            268,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smithy_copper_lantern",
+      "at": [
+        291,
+        164
+      ]
+    },
+    {
+      "id": "smithy_ore_crate",
+      "at": [
+        275,
+        218
+      ]
+    },
+    {
+      "id": "smithy_ore_crate",
+      "at": [
+        44,
+        225
+      ],
+      "scale": 0.75
+    }
+  ],
+  "notes": [
+    "Firelit workshop identity: gray stone underfoot; dark iron and weathered copper rather than guild blue-gold.",
+    "The visible heat source and work surfaces are decorative sprites, not manufacturing instructions.",
+    "Keep center access and original Geln/forge ownership. Stand points are local native entrance and service coordinates consumed by the same room collision owner."
+  ],
+  "canvasSize": [
+    320,
+    256
+  ],
+  "previewOffset": [
+    80,
+    0
+  ],
+  "actors": {
+    "geln": [
+      167,
+      131
+    ]
+  },
+  "rugs": [],
+  "staticArchitecture": [
+    "wall_west_run",
+    "wall_east_run",
+    "wall_west_end",
+    "wall_east_end",
+    "column",
+    "wall_foreground_cutaway"
+  ],
+  "lights": [
+    {
+      "at": [
+        71,
+        119
+      ],
+      "radius": 65,
+      "color": "rgba(248,123,44,.32)"
+    },
+    {
+      "at": [
+        289,
+        143
+      ],
+      "radius": 34,
+      "color": "rgba(244,171,91,.20)"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 export function roomAssets(layout){return [...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(p=>p.id),...layout.props.flatMap(p=>[p.id,...(p.top||[]).map(t=>t.id)])])].sort()}
 export function stageRoom(out=dest,source=root,plan=layoutPath){
  const layout=JSON.parse(fs.readFileSync(plan,'utf8')),library=JSON.parse(fs.readFileSync(path.join(source,'interior-art.json'),'utf8'));
- if(!['moon-deer-tavern','morningstar-guild'].includes(layout.id)||library.hdScale!==3||layout.logicalTileSize!==16)throw Error('unrecognized source');
+ if(!['moon-deer-tavern','morningstar-guild','morningstar-smithy'].includes(layout.id)||library.hdScale!==3||layout.logicalTileSize!==16)throw Error('unrecognized source');
  fs.mkdirSync(out,{recursive:true});const assets=[];
  for(const id of roomAssets(layout)){
   const a=library.assets.find(a=>a.id===id);if(!a)throw Error('missing '+id);const original=path.join(source,a.file),file=id+'.webp',target=path.join(out,file);

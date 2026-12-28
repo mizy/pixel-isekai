@@ -63,7 +63,7 @@ export function createInnTravel(s:ReturnType<typeof innTravelPort>) {
     const target=s.areas.inn()?.data.target(s.player);
     if(!target || s.mode!=='play')return;
     if(target==='exit'){s.exitInn();return;}
-    if(target==='board'){const board=s.world.objectInteractables.find(o=>o.id==='board');if(board)s.handleObject(board);return;}
+    if(target==='board'||target==='anvil'){const original=s.world.objectInteractables.find(o=>o.id===target);if(original)s.handleObject(original);return;}
     const npc=s.npcs.find(n=>n.id===target);
     if(npc)s.openNpcDialogue(npc);
   }
