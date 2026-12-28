@@ -6,7 +6,7 @@ import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } 
 
 
 export const storyTransitionsPort = sessionPort(
-  ['areas', 'discardValley', 'world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
+  ['resetScene','areas', 'discardValley', 'world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
     'endingSel', 'audio', 'input', 'screenH', 'addToast', 'titleSel', 'pressed', 'resetRun', 'saveNow',
     'finishPrologue', 'leaveDungeon', 'clampPlayerToSpawn', 'enterEpilogue', 'backToTitle'],
   ['pauseConfirm', 'hintBarT', 'glitchT', 'prologueSeen', 'prologueMode', 'prologue', 'mode',
@@ -64,6 +64,12 @@ export function createStoryTransitions(
     if (!session.saveNow()) return;
     if (session.inDungeon) session.leaveDungeon();
     else if (session.areas.id()==='faded-valley') session.discardValley();
+    else if(session.areas.id()==='moon-deer-tavern'){
+      const visit=session.areas.inn();
+      session.areas.reset();
+      session.resetScene();
+      if(visit)session.motion.teleport(visit.returnPos);
+    }
     session.pauseConfirm = null;
     session.prologue = null;
     session.clampPlayerToSpawn();

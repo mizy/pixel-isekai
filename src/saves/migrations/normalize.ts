@@ -249,6 +249,9 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     isValleyChoice(q.valleyChoice))d.quest.valleyChoice=q.valleyChoice;
   // Old coordinates always describe the first page; no implicit migration into a new region.
   const region = rec(raw.region);
+  if(raw.version>=8 && d.prologueSeen && region.id==='moon-deer-tavern' &&
+      typeof region.x==='number' && typeof region.y==='number' && Number.isFinite(region.x) && Number.isFinite(region.y))
+    d.region={id:'moon-deer-tavern',x:region.x,y:region.y};
   if (raw.version >= 8 && d.prologueSeen && d.quest.stage === ST.EPILOGUE && d.flags.epilogue &&
       region.id === VALLEY.id && typeof region.x === 'number' && typeof region.y === 'number' &&
       Number.isFinite(region.x) && Number.isFinite(region.y) &&

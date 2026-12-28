@@ -7,7 +7,7 @@ import { BOOTS_SPEED_BONUS } from './rules';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -164,6 +164,7 @@ export function createMovement(
       const target = session.findInteractable();
       if (target) {
         session.interact(target);
+        if(target.id==='tavern_door')return;
         if (session.mode !== 'play') return;
       }
     }
@@ -277,6 +278,22 @@ export function createMovement(
     session.camera.move(Math.max(0, Math.min(maxX, p.x - W / 2)), Math.max(0, Math.min(maxY, p.y - H / 2)), k);
   }
 
+  function updateInnPlay(dt:number):void {
+    if(!session.areas.inn())return;
+    session.updateWorldAmbient(dt);
+    session.input.takeClick();
+    session.tickPlayerTimers(dt);
+    if(session.pressed('escape')||session.pressed('p')){
+      session.saveNow();session.mode='pause';session.focus.select('pause',0);
+      session.pauseConfirm=null;session.audio.play('menu');return;
+    }
+    if(session.pressed('b')||session.pressed('tab')){
+      session.mode='panel';session.audio.play('menu');return;
+    }
+    if(session.pressed('e')||session.pressed('space')){session.interactInn();return;}
+    session.movePlayer(dt);
+  }
+
   function updateValleyPlay(dt: number): void {
     if (!session.valley) return;
     session.updateWorldAmbient(dt);
@@ -316,5 +333,5 @@ export function createMovement(
       ) < 26
     );
   }
-  return { guardWorldEdge, movePlayer, tickPlayerTimers, updatePlay, updateDungeonPlay, updateValleyPlay, dungeonExitPrompt };
+  return { guardWorldEdge, movePlayer, tickPlayerTimers, updatePlay, updateInnPlay, updateDungeonPlay, updateValleyPlay, dungeonExitPrompt };
 }

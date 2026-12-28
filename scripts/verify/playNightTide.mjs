@@ -311,7 +311,7 @@ export async function playNightTide({
   await shot('panel-role');
   await press('3', 300);
   await shot('panel-equip');
-  // v1.6：装备页购买/切换武器 + 时装切换（地图小人/头像/立绘一致）
+  // v1.6：装备页购买/切换武器 + 背包换穿（地图小人/头像/立绘一致）
   const eqBefore = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     return {
@@ -379,7 +379,22 @@ export async function playNightTide({
     { eq: s.equipment, owned: s.ownedWeapons },
   );
   await shot('v17-equip-weapons');
-  await press('s', 160);
+  await press('1', 220);
+  // Locate the stored garment through the same bag navigation used by players.
+  async function selectClothes() {
+    for (let i=0;i<80;i++) {
+      const cell=await page.evaluate(()=>{
+        const v=window.__pixelIsekai.game.buildInventory();
+        return {action:v.grid[v.cursor]?.action,count:v.grid.length,filter:v.filter};
+      });
+      if(cell.action==='outfit')return;
+      if(cell.filter!==0){await press('s',130);continue;}
+      if(i>=cell.count+5)break;
+      await press('d',120);
+    }
+    throw Error('换下的衣服无法从包裹选中');
+  }
+  await selectClothes();
   await press('Enter', 300);
   s = await state();
   check(
@@ -388,6 +403,7 @@ export async function playNightTide({
     { outfit: s.equipment.outfit, sheet: s.heroSheet, portrait: s.heroPortrait },
   );
   await shot('v17-outfit-civil');
+  await selectClothes();
   await press('Enter', 300);
   s = await state();
   check(

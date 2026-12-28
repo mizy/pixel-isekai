@@ -42,6 +42,7 @@ import { initialState, type PlayState } from './state';
 import { createStoryTransitions, storyTransitionsPort } from './storyTransitions';
 import { createTitleMenu, titleMenuPort } from './titleMenu';
 import { createTownDialogue, townDialoguePort } from './townDialogue';
+import { createInnTravel, innTravelPort } from './innTravel';
 import { createValleyTravel, valleyTravelPort } from './valleyTravel';
 import { createValleyStory, valleyStoryPort } from './valleyStory';
 import { createValleyEncounter, valleyEncounterPort } from './valleyEncounter';
@@ -90,6 +91,7 @@ export function Game(
   });
   const commands = {
     ...queries,
+    ...createInnTravel(innTravelPort(session)),
     ...createValleyTravel(valleyTravelPort(session)),
     ...createValleyStory(valleyStoryPort(session)),
     ...createValleyEncounter(valleyEncounterPort(session)),
@@ -148,6 +150,9 @@ export function Game(
       const run = () => current() && action();
       return () => current() && (session.deferUntilStable(run) || run());
     }
+    session.enterInn=atStableStep(commands.enterInn);
+    session.exitInn=atStableStep(commands.exitInn);
+    session.updateInnPlay=scoped(commands.updateInnPlay);
     session.enterValley = atStableStep(commands.enterValley);
     session.exitValley = atStableStep(commands.exitValley);
     session.commitValleyChoice = choice => atStableStep(() => commands.commitValleyChoice(choice))();

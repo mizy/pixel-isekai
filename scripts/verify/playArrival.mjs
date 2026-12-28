@@ -378,11 +378,11 @@ export async function playArrival({
   await press('3', 280);
   s = await state();
   check(
-    'equipment page records 现代冲锋衣（已换下）',
+    '装备页分列衣服裤子，旧冒险装生效，换下的冲锋衣保存在包裹',
     !!s.inv &&
-      s.inv.equips.some((e) => e.name.includes('现代冲锋衣（已换下）')) &&
+      s.inv.items.includes('现代冲锋衣（已换下）') && s.inv.hero.outfit && s.equipment.outfit === 'adventurer' &&
       s.inv.equips.find((e) => e.name.includes('学徒短剑')).equipped &&
-      s.inv.equips.find((e) => e.name.includes('旧冒险装')).equipped,
+      s.inv.equips.map(e=>e.slot).join('/') === '武器/衣服/裤子/饰品/靴子' && s.equipment.cloak,
     s.inv && s.inv.equips,
   );
   await shot('equip-page');

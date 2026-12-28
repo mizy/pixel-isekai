@@ -284,6 +284,7 @@ export function initialState(
     areas,
     get inDungeon() { return areas.id() === 'dungeon'; },
     get dungeon() { return areas.dungeon(); },
+    get inn() { return areas.inn(); },
     get valley() { return areas.valley(); },
     deathInDungeon: false,
     debugCamPos: null as { x: number; y: number } | null,

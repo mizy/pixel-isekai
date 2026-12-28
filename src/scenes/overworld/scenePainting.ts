@@ -2,6 +2,7 @@ import { createMonsterFrameCache, type MonsterFrameSelection } from '../../anima
 import { warningBounds } from './fieldWarning';
 import { homeWindow } from './pagePainting';
 import { paintValleyStory } from './valleyPainting';
+import { paintInn } from './innPainting';
 import { H, W, WORLD } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
@@ -13,6 +14,7 @@ import type { Presentation } from '../overworld/presentation';
 export function createScenePainting(
   session: Pick<
     Presentation,
+    | 'drawHeroSprite' | 'npcs'
     | 'renderScale'
     | 'portrait'
     | 'hudTop'
@@ -216,24 +218,27 @@ export function createScenePainting(
     }
     const valley=session.areaId==='faded-valley';
     session.worldTransform(session.areaBounds?.width,session.areaBounds?.height);
-    const camX = session.viewX,
-      camY = session.viewY;
-
-    if (valley && session.valleyExit) {
-      const x=session.valleyExit.x-camX,y=session.valleyExit.y-camY;
-      ctx.save();
-      ctx.strokeStyle='#91e5df';ctx.fillStyle='#21384b';ctx.lineWidth=2;
-      ctx.beginPath();ctx.ellipse(x,y,13,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-      UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
-      ctx.restore();
+    const indoor=session.areaId==='moon-deer-tavern';
+    const camX = indoor ? ((session.areaBounds?.width ?? W)-session.viewW)/2 : session.viewX,
+      camY = indoor ? ((session.areaBounds?.height ?? H)-session.viewH)/2 : session.viewY;
+    if(indoor)paintInn(ctx,session,camX,camY);
+    else {
+      if (valley && session.valleyExit) {
+        const x=session.valleyExit.x-camX,y=session.valleyExit.y-camY;
+        ctx.save();
+        ctx.strokeStyle='#91e5df';ctx.fillStyle='#21384b';ctx.lineWidth=2;
+        ctx.beginPath();ctx.ellipse(x,y,13,8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+        UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
+        ctx.restore();
+      }
+      if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
+      session.renderDepthEntities(ctx, camX, camY, overlay);
+      session.renderLockOn(ctx, camX, camY);
+      if (!valley) session.renderNight(ctx, camX, camY, true);
+      session.renderFloaters(ctx, camX, camY);
     }
-    if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
-    session.renderDepthEntities(ctx, camX, camY, overlay);
-    session.renderLockOn(ctx, camX, camY);
-    if (!valley) session.renderNight(ctx, camX, camY, true);
-    session.renderFloaters(ctx, camX, camY);
     const hud = session.buildHud();
-    if (!valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
+    if (!indoor && !valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
     if (hud.guide && (session.portrait || session.input.touchMode))
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
     session.panelTransform();
@@ -247,11 +252,11 @@ export function createScenePainting(
       session.assets,
       hud,
       session.time,
-      session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
+      session.portrait ? session.screenH * 0.6 - session.hudTop : indoor ? 5 : undefined,
       session.portrait ? W : session.viewW,
     );
     if (!session.portrait) panelTransform();
-    const warning = !session.portrait && (session.bannerT > 0 || session.thought || session.toasts.length)
+    const warning = !indoor && !session.portrait && (session.bannerT > 0 || session.thought || session.toasts.length)
       ? session.monsters.find(m => !m.dead && (m.fieldBoss || m.wolfKing) && (m.castT || m.attackT > 0.1))
       : null;
     const box = warning && warningBounds(warning);

@@ -17,6 +17,7 @@ export interface TouchSkillState {
 
 export interface TouchHudState {
   readonly objective?: Readonly<{title:string; lines:readonly string[]; progress:string}>;
+  readonly indoor?:boolean;
   readonly canInteract: boolean;
   readonly attackFamily?: 'fist'|'bow'|'staff'|'sword'|'spear';
   readonly attackLocked: boolean;
@@ -213,6 +214,11 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
 
   const update = (state: TouchHudState): void => {
     const { attack, potion } = buttons;
+    for(const id of ['skill1','skill2','skill3','brush','potion'] as const){
+      if(buttons[id].btn.hidden!==!!state.indoor)buttons[id].btn.hidden=!!state.indoor;
+    }
+    const hidePrimary=!!state.indoor&&!state.canInteract;
+    if(attack.btn.hidden!==hidePrimary)attack.btn.hidden=hidePrimary;
     const objective = state.objective;
     if (tracker.hidden === !!objective) tracker.hidden = !objective;
     if (objective) {

@@ -15,3 +15,4 @@ export { createOccupation, freshStrongholds } from './strongholds/occupation';
 export { createFishingCast, FISHING_WAIT, FISHING_WINDOW, FISHING_END, type FishingPhase } from './exploration/fishing';
 export { createValleyQuery, createValleyWorld, type ValleyQuery, type ValleyWorld } from './generation/valley';
 export { MOON_DEER_ART_LAYOUT, MOON_DEER_ART_IDS, MOON_DEER_ART_PATH, paintMoonDeerBase, paintMoonDeerFurnishings, paintMoonDeerForeground, paintMoonDeerInnArt, type InteriorArtImages, type InteriorArtActor } from './interiors/moon-deer-art';
+export { createMoonDeerRoom } from './interiors/inn';

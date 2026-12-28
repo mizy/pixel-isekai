@@ -146,6 +146,11 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   openDialogue(lines: readonly DialogueLine[], onDone?: () => void): void;
   closeDialogue(runDone: boolean): void;
   openShop(npcId: string): void;
+  enterInn():boolean;
+  exitInn():boolean;
+  interactInn():void;
+  restoreInn(local: Readonly<{x:number;y:number}>,home: Readonly<{x:number;y:number}>):boolean;
+  updateInnPlay(dt:number):void;
   openValleyGate(): boolean;
   updateValleyGate(): void;
   enterValley(): boolean;

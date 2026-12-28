@@ -110,3 +110,5 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 ### 横屏战斗界面
 
 暂停视图透传 mapVisible，只读展示本会话小地图开关。
+
+`moon-deer-tavern` 走现有场景快照和合成层，跳过室外地块、光照与精灵提交。房间使用区域尺寸居中，`paintInn` 以人物实时姿态、原居民图集和布局脚点向世界美术接口提交排序节点，最后复用 HUD、对话和暂停界面。

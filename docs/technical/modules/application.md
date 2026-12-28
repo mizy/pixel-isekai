@@ -166,3 +166,9 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 ### 横屏战斗界面
 
 mapVisible 由游戏会话持有，默认开启，M 或菜单切换。世界和河谷共用，不写入角色存档。
+
+### 醉月鹿首层
+
+`innTravel` 在稳定步校验当前访问、真实 `tavern_door` 的距离与可通行性，先写入目标快照，成功才切换 `activeArea`、清场并移动。进出失败留在原场景。室内保留移动、行囊、暂停和交互，冻结室外时钟及 NPC 模拟；`interactInn` 只从原居民中定位罗莎或老皮，复用 `openNpcDialogue`。回标题先保存室内位置再释放访问。无第二层、独立任务或新奖励。
+
+复验命令为 `node tests/e2e/moon-deer-visit.mjs 568`（普通新档）与 `node tests/e2e/moon-deer-visit.mjs 844 /path/to/old-slot.json`（旧档）。第三参数可指定正式构建的本机预览 URL，默认端口 5184。旧档使用晨星镇第一槽导出文件。三种宽度为 568、844、960，触屏操作的逐步截图、位置轨迹及录屏写在 `.verify/inn/`。

@@ -16,7 +16,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['areas','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -44,7 +44,8 @@ export function createSaveSlots(
   function capture(slot: number): SaveData {
     const p = session.player;
     const valley = session.valley;
-    const pos = valley?.returnPos ?? (session.inDungeon ? session.dungeonReturnPos : { x: p.x, y: p.y });
+    const inn=session.areas.inn();
+    const pos = inn?.returnPos ?? valley?.returnPos ?? (session.inDungeon ? session.dungeonReturnPos : { x: p.x, y: p.y });
     return {
       version: SAVE_VERSION,
       savedAt: Date.now(),
@@ -55,6 +56,7 @@ export function createSaveSlots(
       day: session.day,
       hours: session.hours,
       player: { x: pos.x, y: pos.y, dir: p.dir, level: p.level, exp: p.exp, hp: p.hp, mp: p.mp },
+      ...(inn ? {region:{id:'moon-deer-tavern' as const,x:p.x,y:p.y}} : {}),
       ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y}} : {}),
       skillPoints: session.skillPoints,
       skills: { ...session.skills },
@@ -98,7 +100,7 @@ export function createSaveSlots(
     if (!available(data.slot)) throw new RangeError('无效存档槽位或会话');
     const home = {x:data.player.x,y:data.player.y};
     // An invalid or unavailable destination must not destroy the current running slot.
-    const visit = data.region ? session.prepareValley(
+    const visit = data.region?.id===VALLEY.id ? session.prepareValley(
       session.world.circleBlocked(home.x,home.y,6) ? session.world.playerSpawn : home,
       data.pages?.includes(VALLEY_BRIDGE_MARK) === true,
     ) : null;
@@ -161,6 +163,7 @@ export function createSaveSlots(
     session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.reconcileProgress(true);
     session.activeSlot = data.slot;
+    if(data.region?.id==='moon-deer-tavern')session.restoreInn(data.region,home);
     if (visit && data.region) session.restoreValley(visit,data.region);
   }
 
@@ -201,7 +204,8 @@ export function createSaveSlots(
       session.fadeIn = 0;
       session.hintBarT = 10;
       session.audio.setMusic(true);
-      if (session.areas.id()==='faded-valley') {
+      if(session.areas.inn())session.addToast('醉月鹿酒馆 · 南门回镇',COLOR.gold);
+      else if (session.areas.id()==='faded-valley') {
         session.addToast('继续探索失色河谷 · 返程门仍在西岸', COLOR.cyan);
       } else if (!session.tide.active) {
         session.addToast(

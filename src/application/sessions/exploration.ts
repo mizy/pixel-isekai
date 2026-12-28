@@ -177,6 +177,7 @@ export function createExploration(
 
   /** 玩家当前所在区域（小地图标题 / 暂停菜单显示） */
   function regionName(): string {
+    if(session.areas.id()==='moon-deer-tavern')return '醉月鹿酒馆';
     return session.areas.id()==='faded-valley' ? '失色河谷' : regionNameAt(session.player.x, session.player.y, session.inDungeon);
   }
 

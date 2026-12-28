@@ -364,6 +364,13 @@ export function createWorldSceneBuilder(source: WorldSceneQuery, assets: WorldAt
     let terrain: readonly TerrainChunkHandle[];
     try {
       snapshot = source.sceneSnapshot();
+      // The room painter composites the real actors with furniture in foot order.
+      if(snapshot.sceneId==='moon-deer-tavern')return {
+        sceneId:worldSceneId(snapshot.sceneId,source.sceneGeneration(),source.run),
+        time:snapshot.time,camera:{x:0,y:0,zoom:1},
+        viewport:{logicalWidth:snapshot.viewport.width,logicalHeight:snapshot.viewport.height},
+        ground:[],sprites:[],background:sceneBackground('world'),
+      };
       if (snapshot.sceneId === 'dungeon') {
         const data = source.dungeon?.data;
         if (!data) return null;

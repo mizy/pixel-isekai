@@ -2,7 +2,10 @@ import { solidQuery } from '../navigation/passability';
 
 // 两个区域都沿用四角和四边中点采样，移动时先解 X，再按更新后的 X 解 Y。
 export function tileCollision(solid: Uint8Array, width: number, height: number) {
-  const isSolidAt = solidQuery(solid, width, height);
+  return movementCollision(solidQuery(solid, width, height));
+}
+
+export function movementCollision(isSolidAt: (x:number,y:number)=>boolean) {
   const circleBlocked = (cx: number, cy: number, r: number): boolean =>
     isSolidAt(cx - r, cy - r) ||
     isSolidAt(cx + r, cy - r) ||

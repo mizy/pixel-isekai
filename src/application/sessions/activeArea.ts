@@ -1,14 +1,16 @@
 import { VALLEY, WORLD, type Monster } from '../../data';
-import type { ValleyWorld } from '../../world';
+import type { createMoonDeerRoom, ValleyWorld } from '../../world';
 import type { DungeonState } from './rules';
 
-export type AreaId = 'world' | 'dungeon' | typeof VALLEY.id;
+type InnVisit=Readonly<{data:ReturnType<typeof createMoonDeerRoom>;returnPos:Readonly<{x:number;y:number}>}>;
+export type AreaId = 'moon-deer-tavern' | 'world' | 'dungeon' | typeof VALLEY.id;
 export type ValleyVisit = {
   readonly data: ValleyWorld;
   readonly returnPos: Readonly<{ x: number; y: number }>;
   readonly monsters: readonly Monster[];
 };
 type Selection =
+  | Readonly<{id:'moon-deer-tavern';inn:InnVisit}>
   | Readonly<{ id: 'world' }>
   | Readonly<{ id: 'dungeon'; dungeon: DungeonState }>
   | Readonly<{ id: typeof VALLEY.id; valley: ValleyVisit }>;
@@ -18,6 +20,12 @@ type Selection =
 export function createActiveArea() {
   const first = Object.freeze({ id: 'world' } as const);
   let current: Selection = first;
+  const inn=()=>current.id==='moon-deer-tavern'?current.inn:null;
+  function enterInn(visit:InnVisit) {
+    if(current.id!=='world')return false;
+    current=Object.freeze({id:'moon-deer-tavern',inn:visit});
+    return true;
+  }
   function enterDungeon(dungeon: DungeonState): boolean {
     if (current.id !== 'world') return false;
     current = Object.freeze({ id: 'dungeon', dungeon });
@@ -59,9 +67,9 @@ export function createActiveArea() {
   const dungeon = () => current.id === 'dungeon' ? current.dungeon : null;
   const valley = () => current.id === VALLEY.id ? current.valley : null;
   function bounds() {
-    const dims = current.id === 'dungeon' ? current.dungeon.data
+    const dims = current.id==='moon-deer-tavern' ? current.inn.data : current.id === 'dungeon' ? current.dungeon.data
       : current.id === VALLEY.id ? current.valley.data.query : null;
     return Object.freeze({ width: dims?.width ?? WORLD, height: dims?.height ?? WORLD });
   }
-  return Object.freeze({ id, dungeon, valley, bounds, enterDungeon, enterValley, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
+  return Object.freeze({ id, inn, enterInn, dungeon, valley, bounds, enterDungeon, enterValley, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
 }

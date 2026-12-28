@@ -10,7 +10,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['areas','mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -83,6 +83,9 @@ export function createPlayerPanels(
       weaponName: session.weaponDef()?.name,
       lockTarget: session.lockTarget,
     });
+    if(session.areas.inn())return {...base,mapVisible:false,navigation:false,clockLabel:'',showKeybar:false,
+      guide:null,markers:[],questLines:[],comboActive:false,
+      defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const valley=session.valley;
     if(!valley)return {...base, mapVisible:session.mapVisible};
     const {query,surface}=valley.data;
@@ -107,10 +110,16 @@ export function createPlayerPanels(
   }
 
   function currentPrompt(): string | null {
+    const inn=session.areas.inn();
+    if(inn){
+      const target=inn.data.target(session.player);
+      return target?(session.input.touchMode?'':'[E] ')+({exit:'返回晨星镇',rosa:'罗莎 · 免费蘑菇汤',pip:'酒客 · 老皮'})[target]:null;
+    }
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
     if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : session.valleyStoryPrompt();
     const point = session.findInteractable();
     if (!point) return null;
+    if(point.id==='tavern_door')return (session.input.touchMode?'':'[E] ')+'进入醉月鹿酒馆';
     const strongholdId = point.kind === 'anchor'
       ? STRONGHOLDS.find(({ id }) => id === point.strongholdId)?.id
       : undefined;

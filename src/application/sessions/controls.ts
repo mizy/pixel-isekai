@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -63,7 +63,8 @@ export function createControls(
     const combo = p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1;
     return {
       skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
-      objective: session.inDungeon ? undefined : session.questView(),
+      indoor:session.areas.id()==='moon-deer-tavern',
+      objective: session.inDungeon || session.areas.id()==='moon-deer-tavern' ? undefined : session.questView(),
       canInteract: session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
         ? session.dungeonExitPrompt() || (session.pages.canUndo() && session.items.ink > 0)
         : !!session.currentPrompt()),
@@ -109,6 +110,11 @@ export function createControls(
         break;
       case 'play': {
         const area=session.areas.id();
+        if(area==='moon-deer-tavern'){
+          repeating=false;
+          session.updateInnPlay(dt);
+          break;
+        }
         if (session.pressed('m')) session.mapVisible = !session.mapVisible;
         if (area==='dungeon') session.updateDungeonPlay(dt);
         else if (area==='faded-valley') session.updateValleyPlay(dt);

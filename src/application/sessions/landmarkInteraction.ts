@@ -6,7 +6,7 @@ import { ST } from '../../story';
 import { NEXT_CANVAS_LINE } from '../../data';
 
 export const landmarkInteractionPort = sessionPort(
-  ['openValleyGate','quest', 'player', 'equipment', 'flags', 'heroPortrait', 'focus', 'quests', 'story',
+  ['enterInn','openValleyGate','quest', 'player', 'equipment', 'flags', 'heroPortrait', 'focus', 'quests', 'story',
     'endingSel', 'audio', 'addToast', 'saveNow', 'vitals', 'side',
     'burst', 'say', 'openForge', 'handlePoi', 'enterDungeon'],
   ['bannerT', 'glitchT', 'cutsceneFlash', 'mode'],
@@ -76,10 +76,7 @@ export function createLandmarkInteraction(
         ]);
         return;
       case 'tavern_door':
-        session.say('醉月鹿酒馆', 5, [
-          '门楣上挂着醉月鹿的木牌，暖黄的灯光从窗缝里漏出来。',
-          '老板娘罗莎说，喝一碗蘑菇浓汤就能恢复全部生命与魔力。',
-        ]);
+        session.enterInn();
         return;
       case 'tower_door':
         session.say('星辉魔法塔', 4, [
