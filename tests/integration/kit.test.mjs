@@ -29,18 +29,18 @@ function menu(t){
   const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false},()=>0);
   g.debugPanel(2);
   const tap=(x,y)=>{click={x,y};g.updatePanel(0)};
-  tap(216,78);
+  tap(80,78);
   return {g,tap};
 }
 
-test('战装确认与支付绑定原件，切页取消，制作、强化、分解和存档失败不丢物资',t=>{
+test('衣裤确认与支付绑定原件，切页取消，制作、强化、分解和存档失败不丢物资',t=>{
   const {g,tap}=menu(t);
   const funds=g.items,before=g.gear.read();
   tap(300,180);
   assert.equal(g.gear.pendingWork(),'银鬃甲');
   tap(32,24);
   assert.equal(g.gear.pendingWork(),undefined);
-  tap(165,24);tap(216,78);
+  tap(165,24);tap(80,78);
   g.slots={writeSlot:()=>false};
   tap(300,180);tap(300,125);
   assert.match(g.panelMsg,/保存失败/);
@@ -66,12 +66,14 @@ test('战装确认与支付绑定原件，切页取消，制作、强化、分�
 test('印记配方保底稀有，锁与切换存档不复制词条，实战护甲最低扣一',t=>{
   const {g,tap}=menu(t);
   g.gear.collectKit('星火戒',()=>0);
-  tap(304,232);tap(408,126);
+  tap(405,185);tap(408,126);
   const bag=g.equipment.kit;
   assert.equal(bag.marks,0);
   assert.equal(bag.items[1].style,'星火甲');
   assert.equal(forgeQuality(bag.items[1].traits),'稀有');
-  for(const x of [93,36]){tap(x,160);tap(292,185)}
+  for(const x of [80,126]){tap(x,78);tap(36,160);tap(292,185)}
+  assert.deepEqual(g.buildInventory().equips.map(e=>e.slot),['武器','衣服','裤子','饰品','靴子']);
+  assert.deepEqual(g.buildInventory().equips.slice(1,3).map(e=>e.name),['星火衣','星火裤']);
   const b=kitBonus(g.equipment.kit);
   assert.equal(b.ember,2);assert.equal(b.guard,1);
   assert.equal(g.fireballDamage(),7+b.spell);
@@ -125,4 +127,32 @@ test('同名武器淬炼只提升当前实例，普通七次到传奇，满值�
   assert.match(gear.workOnKit('polish',no),/解锁/);
   assert.match(gear.workOnKit('salvage',no),/解锁/);
   assert.equal(g.equipment.kit.marks,1);
+});
+
+test('旧档衣裤按真实槽号分开穿脱，跨栏撤销分解且不改护符或外观',t=>{
+  const {g,tap}=menu(t);
+  const traits={attack:1,haste:4,critical:3};
+  const original=g.gear.read();
+  const kit={armor:5,ring:2,marks:3,items:[
+    {slot:2,style:'银鬃戒',traits,rank:2,locked:true},
+    {slot:5,style:'银鬃甲',traits,rank:1},
+    {slot:6,style:'星火甲',traits,rank:0},
+  ]};
+  g.gear.restore({...original,equipment:{...original.equipment,amulet:true,kit}});
+  tap(80,78);
+  assert.equal(g.buildInventory().kit.selected,5);
+  assert.deepEqual(g.buildInventory().equips.slice(1,4).map(e=>e.name),['银鬃衣','银鬃裤','星辉护符']);
+  tap(91,160);tap(435,185);
+  assert.equal(g.gear.pendingWork(),'salvage');
+  tap(126,78);
+  assert.equal(g.gear.pendingWork(),undefined);
+  assert.equal(g.buildInventory().kit.selected,2);
+  tap(350,125);
+  assert.deepEqual(g.equipment.kit,kit);
+  tap(80,78);tap(91,160);tap(292,185);
+  assert.equal(g.equipment.kit.armor,6);
+  assert.equal(g.equipment.kit.ring,2);
+  assert.equal(g.equipment.amulet,true);
+  assert.equal(g.equipment.outfit,original.equipment.outfit);
+  assert.deepEqual(g.equipment.kit.items,kit.items);
 });

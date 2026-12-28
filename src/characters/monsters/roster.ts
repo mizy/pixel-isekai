@@ -17,6 +17,7 @@ export type MonsterImpactReceipt = MonsterDamageReceipt & Pick<MonsterActions, '
 type Impact = Parameters<MonsterActions['receiveHit']>[0] & Readonly<{
   displacement: Parameters<MonsterActions['finishHit']>[0];
   stunT: number | null;
+  launch?: boolean;
   collision: Parameters<MonsterActions['finishHit']>[2];
 }>;
 
@@ -87,6 +88,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
           (displacement && (!Number.isFinite(displacement.dx) || !Number.isFinite(displacement.dy)))) return null;
       const scope = actions(monster);
       if (!scope || !scope.finishHit(displacement, stunT, collision, previous)) return null;
+      if (mode.launch && stunT && previous>amount) pool.row(monster).launchT=.55;
       scope.receiveHit({ hurtT, flashT, crit });
     }
     const hp = previous - amount;
@@ -104,6 +106,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
       if (scene === 'world') pool.write(monster, 'castT', 0);
     }
+    if (monster.launchT) pool.row(monster).launchT=Math.max(0,monster.launchT-dt);
     for (const key of ['hurtT', 'flashT'] as const) {
       pool.write(monster, key, Math.max(0, pool.read(monster, key) - dt));
     }
@@ -200,6 +203,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         }
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
+        if (monster.launchT) pool.row(monster).launchT=0;
         if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
         return snapshot('respawned', monster);
       }

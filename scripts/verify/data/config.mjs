@@ -14,7 +14,9 @@ export function validateConfig(d) {
     }
   }
   for (const skill of d.ACTIVE_SKILLS) {
-    for (const key of ['cooldown', 'windup', 'recover']) positive(skill[key], skill.id + '.' + key);
+    if (skill.id === 'parry' || skill.id === 'dodge') assert.equal(skill.windup, 0, skill.id + '.instant');
+    else positive(skill.windup, skill.id + '.windup');
+    for (const key of ['cooldown', 'recover']) positive(skill[key], skill.id + '.' + key);
     assert(Number.isSafeInteger(skill.mp) && skill.mp >= 0, skill.id + '.mp');
     assert.match(skill.color, /^#[\da-f]{6}$/i);
   }

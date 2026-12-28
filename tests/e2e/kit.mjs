@@ -10,7 +10,7 @@ const server=await preview({preview:{host:'127.0.0.1',port:0}});
 const browser=await chromium.launch({channel:'chrome'});
 const errors=[];
 try{
-  for(const [width,height] of [[568,320],[844,390],[960,540]]){
+  for(const [width,height] of (process.argv.includes("--phone")?[[568,320],[844,390]]:[[568,320],[844,390],[960,540]])){
     const mouse=width===960;
     const page=await browser.newPage({viewport:{width,height},hasTouch:!mouse});
     page.on('pageerror',e=>errors.push(e.message));
@@ -48,14 +48,14 @@ try{
         await tapPanel(page,await page.locator('canvas').first().boundingBox(),180,59);
       }
     await page.waitForFunction(()=>window.__pixelIsekai.game.mode==='panel');
-    await tap(166,26);await tap(217,81);
+    await tap(166,26);await tap(80,81);
     await shot('forge');
     const base=await read();
     assert.equal(base.kit.bag.items[0].style,'银鬃甲');
     assert.equal(base.kit.bag.marks,1);
     await tap(36,161);await tap(292,186);
     assert.equal((await read()).kit.bag.armor,1,JSON.stringify(await read()));
-    await tap(207,162);await tap(406,183);await tap(305,127);
+    await tap(126,81);await tap(207,162);await tap(300,183);await tap(305,127);
     const made=await read();
     assert.equal(made.coin,base.coin-8,JSON.stringify(made));
     assert.equal(made.kit.bag.items[1].style,'银鬃戒');
@@ -66,11 +66,11 @@ try{
     assert.equal(up.kit.bag.items[1].rank,1,JSON.stringify(up));
     const target=up.kit.bag.items.find(i=>i.traits.haste!==10);
     if(target){
-      await tap(target.slot===1?36:91,162);
+      await tap(target.slot===1?80:126,81);await tap(36,162);
       await tap(409,233);await tap(355,127);
       assert.equal((await read()).kit.bag.marks,0);
     }
-    await tap(91,162);await tap(363,185);
+    await tap(126,81);await tap(36,162);await tap(363,185);
     const worn=await read();
     assert.equal(worn.kit.bag.items[1].locked,true);
     const [a,b]=worn.kit.bag.items;
@@ -107,16 +107,16 @@ try{
       }
       g.debugPanel(2);g.skillSel=0;
     });
-    await tap(215,79);
-    await tap(148,160);await tap(287,185);
-    await tap(36,212);await tap(287,185);
+    await tap(80,79);
+    await tap(91,160);await tap(287,185);
+    await tap(126,81);await tap(91,160);await tap(287,185);
     const stars=await read();
     const bag=stars.kit.bag;
     assert.deepEqual([bag.armor,bag.ring],[3,4]);
     assert.equal(stars.fire,7+Math.floor((stars.level-1)/2)+3+
       bag.items.slice(2).reduce((s,i)=>s+Math.ceil(i.traits.haste/4),0));
     await shot('ember');
-    await tap(209,162);await tap(410,231);await tap(413,124);
+    await tap(209,162);await tap(410,185);await tap(413,124);
     const crafted=await read();
     assert.equal(crafted.kit.bag.marks,bag.marks-1);
     assert.equal(crafted.kit.bag.items[4].style,'星火戒');

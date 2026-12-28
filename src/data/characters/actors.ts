@@ -120,6 +120,7 @@ export interface Monster extends AnimState {
   secondPounce?: boolean;
   /** 被「像素改写」定身的剩余时间 */
   stunT?: number;
+  launchT?: number;
   /** v1.6：重击踉跄/击倒（剩余时间，暂停行动） */
   knockT?: number;
   /** v1.6：最近一次受击是否暴击（用于受击特效） */
@@ -184,8 +185,13 @@ export interface Pickup {
   bob: number;
 }
 
+// Vertical display offset only. The ground point remains targetable throughout the combo.
+export function launchHeight(m:Readonly<{launchT?:number}>) {
+  const t=(m.launchT??0)/.55;
+  return Math.round(72*t*(1-t));
+}
 export type ProjectileOwner = 'player' | 'enemy';
-export type ProjectileKind = 'fireball' | 'orb' | 'shard';
+export type ProjectileKind = 'fireball' | 'orb' | 'shard' | 'arrow';
 
 export interface Projectile {
   readonly element?: 'fire' | 'ice';

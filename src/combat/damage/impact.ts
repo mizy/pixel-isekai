@@ -7,6 +7,7 @@ export type ImpactOptions = Readonly<{
   color?: string;
   kb?: number;
   stun?: number;
+  launch?: boolean;
 }>;
 
 function push(from: SkillPoint, to: SkillPoint, strength: number) {

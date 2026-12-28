@@ -11,11 +11,14 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let remaining = 0, freeze = 0, hits = 0;
   let buffered = false;
   let contactAt: number | null = null;
+  let shieldTime = 0, raised = false, spent = false;
+  function lowerShield() { shieldTime = 0; raised = spent = false; }
   let jumpTime = 0, dashTime = 0;
   let jump: Readonly<Jump> | null = null;
   let dash: Readonly<Dash> | null = null;
   const contacts = new Set<Monster>();
   function clear() {
+    lowerShield();
     locked = null;
     target = jump = dash = null;
     remaining = freeze = 0;
@@ -33,6 +36,24 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get hits() { return hits; },
     get swingContactAt() { return contactAt; },
     get jump() { return jump; },
+    get shield() { return shieldTime > 0 && !spent ? 'parry' : raised && !shieldTime ? 'guard' : null; },
+    raiseShield() {
+      if (closed) return;
+      shieldTime = 0.2;
+      raised = true;
+      spent = false;
+      buffered = false;
+    },
+    lowerShield,
+    advanceShield(dt:number, held:boolean) {
+      raised = raised && held;
+      shieldTime = shieldTime - dt < 1e-9 ? 0 : shieldTime - dt;
+    },
+    parry() {
+      if (closed || spent || shieldTime <= 0) return false;
+      spent = true;
+      return true;
+    },
     get dash() { return dash; },
     lock(next: Monster | null, seconds = 0) {
       if (closed) return;

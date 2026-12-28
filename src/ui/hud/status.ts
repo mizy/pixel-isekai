@@ -263,10 +263,11 @@ function drawTouchHud(
   drawTouchVitals(ctx, a, d, viewportWidth);
   if (d.mapVisible ?? d.navigation) {
     // 横屏任务追踪独立显示，地图下方保留时钟与附近地点。
-    drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : d.valleyDirection ? 136 : 112);
+    drawPanel(ctx, a.panel, 378, 6, 96, 112);
     drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
-    drawMinimap(ctx, d, 386, 23, 80, time, false);
-    drawQuestTracker(ctx, a, d, true, promptY === undefined ? d.clockLabel : undefined);
+    const size=d.knownPoi?40:d.valleyDirection?56:80;
+    drawMinimap(ctx, d, 426-size/2, 23, size, time, false);
+    drawQuestTracker(ctx, a, d, true, promptY === undefined ? d.clockLabel : undefined, 80-size);
     drawFerryClue(ctx, d, true);
   }
   // 夜潮警示：只在夜潮时出现在顶部中央

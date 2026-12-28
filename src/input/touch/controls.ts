@@ -18,6 +18,7 @@ export interface TouchSkillState {
 export interface TouchHudState {
   readonly objective?: Readonly<{title:string; lines:readonly string[]; progress:string}>;
   readonly canInteract: boolean;
+  readonly attackFamily?: 'fist'|'bow'|'staff'|'sword'|'spear';
   readonly attackLocked: boolean;
   readonly potions: number;
   readonly brush: TouchSkillState;
@@ -223,9 +224,13 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     if (primary !== next) {
       primary = next;
       attack.btn.dataset.act = next;
-      attack.label.textContent = state.canInteract ? '交互' : '普攻';
+
       setIcon(attack.ico, icons[next]);
     }
+    const family = state.canInteract ? '' : state.attackFamily ?? 'sword';
+    const label = family ? ({fist:'连拳',staff:'横扫',bow:'射击',sword:'普攻',spear:'突刺'})[family] : '交互';
+    if (attack.ico.dataset.family !== family) attack.ico.dataset.family = family;
+    if(attack.label.textContent!==label)attack.label.textContent=label;
     const locked = !state.canInteract && state.attackLocked;
     attack.btn.classList.toggle('locked', locked);
     const lock = locked ? '锁' : '';

@@ -135,18 +135,19 @@ const { createInjuryAndLoot } = (
   await runnerImport(resolve('src/application/sessions/injuryAndLoot.ts'), {configFile:false})
 ).module;
 
-function fieldLoot(fieldBoss, count, gel=0, inDungeon=false, unlocked=true) {
+function fieldLoot(fieldBoss, count, gel=0, inDungeon=false, unlocked=true, reserve=true, hunt=()=>.5) {
   const s=run(),gear=createEquipment(),saves=[];
   gear.grantWeapon();
   for(let i=0;i<count;i++)gear.collectSpear(()=>0,'elite');
   if(count)gear.cycleWeapon(0);
+  if(reserve && unlocked)for(let i=0;i<7;i++)gear.collectHunt('oak_staff','boss',()=>0);
   if(!unlocked)gear.restore({...gear.read(),ownedWeapons:['traveler_spear']});
   const before=gear.read();
   s.inventory.grant({gel});
   let rolls=0,defeated=false;
   Object.assign(s,{
     gear,inDungeon,story:{recordKill:()=>false},gainExp(){},burst(){},
-    rng:{forge:()=>0,loot:()=>{rolls++;return 0.99},dropPhase:()=>0.5,effects:()=>0.5},
+    rng:{hunt,forge:()=>0,loot:()=>{rolls++;return 0.99},dropPhase:()=>0.5,effects:()=>0.5},
     entities:{defeatMonster(){if(defeated)return false;defeated=true;return true}},
     saveNow(){saves.push([s.inventory.read().gel,gear.read()])},
   });
@@ -191,4 +192,19 @@ test('普通精英、地牢击杀和未解锁旧档不触发定向长枪满栏�
     assert.equal(s.inventory.read().gel,0);
     assert.deepEqual(saves,[]);
   }
+});
+
+test('independent hunt stream pays once, keeps selected spear and preserves the original loot sequence',()=>{
+  for(const [boss,id] of [['slime_king','boxing_gloves'],['stone_guardian','oak_staff'],['moon_water_demon','hunting_bow']]){
+    const {s,before,saves,rolls}=fieldLoot(boss,6,0,false,true,false);
+    const after=s.gear.read();
+    assert.deepEqual(after.equipment.finds,before.equipment.finds);
+    assert.deepEqual(after.equipment.copies.items.map(i=>i.id),[id]);
+    assert.equal(rolls,fieldLoot(boss,6).rolls);
+    assert.equal(saves.length,1);
+    assert.deepEqual(saves[0][1],after);
+  }
+  const elite=r=>fieldLoot(undefined,6,0,false,true,false,()=>r).s.gear.read().equipment.copies;
+  assert.equal(elite(.2),undefined);
+  assert.equal(elite(.199).items.length,1);
 });

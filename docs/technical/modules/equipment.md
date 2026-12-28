@@ -64,3 +64,9 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 ### 战装与传奇
 
 `workshop.ts` 私有。每局 createEquipment 独占六格、甲戒穿戴、印记及确认状态。gear.collectKit(style, draw) 处理首领掉落。gear.selectKit(2) 后可查询 gear.kitView(gel)，确认后调用 gear.workOnKit(action, draw, marked)。返回空串表示成功。预览绑定原快照，切换、还原和换局清理确认。应用负责预算和持久化。
+
+### P2 猎装实例
+
+应用层判断击杀资格和掉落来源，使用独立的会话随机流调用 `gear.collectHunt('oak_staff', 'boss', rng.hunt)`。装备域只负责入栏，返回新实例或 undefined，不自动换装。首次入栏同时解锁该种基础款。沿用 copies 选择、锁定、分解与存档校验，猎装编号 14–19，20 仅供首领使用。满栏不抽词条，不替换任何装备。编号是可复用槽位，分解确认须绑定当时快照。
+
+猎装只持久化四项整数，缺项用零。品质取非零项数，传奇效果由武器类型推导。读档拒绝越界、重复编号和未拥有类型。普通再铸的 rank、traits 不参与猎装结算。

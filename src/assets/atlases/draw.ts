@@ -261,6 +261,7 @@ export interface MonsterDrawOpts {
  * 统一的魔物绘制入口：史莱姆 / 哥布林使用精灵表；擦除团（eraser）与哥布林王（goblin_king）
  * 为运行时程序化像素绘制（无新增图片文件）。
  */
+import { launchHeight } from '../../data';
 export function drawMonsterSprite(
   ctx: CanvasRenderingContext2D,
   sprites: MonsterSheets,
@@ -268,7 +269,7 @@ export function drawMonsterSprite(
   opts: MonsterDrawOpts,
 ): void {
   const sx = Math.round(m.x - opts.camX);
-  const sy = Math.round(m.y - opts.camY);
+  const sy = Math.round(m.y - opts.camY) - launchHeight(m);
   if (sx < -56 || sy < -80 || sx > (opts.width ?? 480) + 56 || sy > (opts.height ?? 270) + 80) return;
   const night = opts.night ?? 0;
   if (m.kind === 'eraser') {

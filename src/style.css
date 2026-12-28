@@ -187,21 +187,24 @@ body.touch {
 }
 .tbtn.held .ico { transform: translateY(2px); }
 
-/* 以普攻中心为圆心，三个等半径技能沿左、左上、上排布。 */
+/* 以普攻中心为圆心，首尾各展开 23°，中间两键分开 54°，紧凑排列且触控框不相交。 */
 #touch-buttons {
   --attack: clamp(60px, 17.5vmin, 76px);
   --action: clamp(44px, 12.5vmin, 54px);
-  --base: calc(var(--sa-b) + 12px);
-  --origin-x: calc(var(--sa-r) + 14px + (var(--attack) - var(--action)) / 2);
-  --origin-y: calc(var(--base) + (var(--attack) - var(--action)) / 2);
-  --radius: calc(var(--action) * 1.7);
-  --diagonal: calc(var(--radius) * .707107);
+  --origin-x: calc(var(--sa-r) + 10px + var(--outer-short));
+  --origin-y: calc(var(--sa-b) + 10px + var(--outer-short));
+  --offset: calc((var(--attack) - var(--action)) / 2);
+  --radius: calc(var(--action) * 1.61);
+  --outer-long: calc(var(--radius) * .920505);
+  --outer-short: calc(var(--radius) * .390731);
+  --inner-long: calc(var(--radius) * .951057);
+  --inner-short: calc(var(--radius) * .309017);
 }
 .tbtn.a {
   --icon-size: clamp(32px, 9vmin, 40px);
   --rim: #ffcd68;
-  right: calc(var(--sa-r) + 14px);
-  bottom: var(--base);
+  right: calc(var(--origin-x) - var(--offset));
+  bottom: calc(var(--origin-y) - var(--offset));
   width: var(--attack);
   height: var(--attack);
   font-size: 13px;
@@ -212,18 +215,18 @@ body.touch {
 }
 .tbtn[data-position="1"] {
   --rim: #ffac62;
-  right: calc(var(--origin-x) + var(--radius));
-  bottom: var(--origin-y);
+  right: calc(var(--origin-x) + var(--outer-long));
+  bottom: calc(var(--origin-y) - var(--outer-short));
 }
 .tbtn[data-position="2"] {
   --rim: #8feaff;
-  right: calc(var(--origin-x) + var(--diagonal));
-  bottom: calc(var(--origin-y) + var(--diagonal));
+  right: calc(var(--origin-x) + var(--inner-long));
+  bottom: calc(var(--origin-y) + var(--inner-short));
 }
 .tbtn[data-position="3"] {
   --rim: #8feaff;
-  right: var(--origin-x);
-  bottom: calc(var(--origin-y) + var(--radius));
+  right: calc(var(--origin-x) + var(--inner-short));
+  bottom: calc(var(--origin-y) + var(--inner-long));
 }
 .tbtn.a[data-act="interact"] {
   --rim: #93f3cf;
@@ -232,15 +235,14 @@ body.touch {
 }
 .tbtn.brush {
   --rim: #d8b5ff;
-  right: var(--origin-x);
-  bottom: calc(var(--origin-y) + var(--radius) + var(--action) + 16px);
-  border-radius: 14px;
+  right: calc(var(--origin-x) - var(--outer-short));
+  bottom: calc(var(--origin-y) + var(--outer-long));
 }
 .tbtn.brush.ready { background: linear-gradient(#563e79ef, #271839f5); }
 .tbtn.h {
   --rim: #ff979b;
   left: calc(var(--sa-l) + clamp(92px, 22vmin, 128px) + 32px);
-  bottom: calc(var(--base) + 4px);
+  bottom: calc(var(--sa-b) + 22px);
   border-radius: 12px;
 }
 .tbtn.h:not(.locked) { background: linear-gradient(#743442ef, #341b2bf5); }
@@ -290,12 +292,6 @@ body.portrait .tbtn.pause { top: var(--sa-t); }
 #quest-tracker[aria-expanded="false"]::before { content:'任务'; color:#ffda88; }
 #quest-tracker[aria-expanded="false"]::after { content:'›'; }
 #quest-tracker:active { border-left-color:#96eeff; }
-/* 窄屏避开地图最下方的探索提示。 */
-.narrow-sides .tbtn.brush {
-  right: max(calc(var(--origin-x) + var(--radius) * 1.4), var(--map-clearance));
-  bottom: calc(var(--origin-y) + var(--radius) * 1.35);
-}
-
 @media (max-height: 430px) {
   .tbtn { --icon-size: 24px; font-size: 11px; }
   .tbtn.a { --icon-size: 32px; }
@@ -446,4 +442,20 @@ body.touch.portrait[data-game-mode="prologue"] #journal.focus-label:not([hidden]
   bottom: auto;
   top: calc(var(--top) + 58px);
   pointer-events: none;
+}
+
+.tbtn .ico[data-family="fist"] {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%2370283c' d='M2 5H4V2H12V4H14V11H12V15H4V12H2Z'/><path fill='%23ed5741' d='M3 6H5V3H11V5H13V9H10V7H6V9H10V11H3Z'/><path fill='%23ffbd59' d='M4 12H12V14H4Z'/><path fill='%23fff3b5' d='M6 4H10V6H6ZM5 12H7V14H5Z'/></svg>") no-repeat 0 0 / contain;
+}
+
+.tbtn .ico[data-family="staff"] {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23713958' d='M1 13L13 1H15V4L4 15H1Z'/><path fill='%2368deb4' d='M1 13L13 1L15 3L3 15Z'/><path fill='%23ffdc71' d='M1 13L4 10L6 12L3 15ZM10 4L13 1L15 3L12 6Z'/></svg>") no-repeat 0 0 / contain;
+}
+
+.tbtn .ico[data-family="bow"] {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23f4edd4' d='M2 2H3V14H2ZM1 7H14V9H1ZM12 5L16 8L12 11Z'/><path fill='%23ffa447' d='M2 1H6V2H9V4H11V12H9V14H6V15H2V13H6V12H8V10H9V6H8V4H6V3H2Z'/></svg>") no-repeat 0 0 / contain;
+}
+
+.tbtn .ico[data-family="spear"] {
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23ffc75e' d='M1 14L12 3L13 4L2 15Z'/><path fill='%2390e6ed' d='M8 6L15 1L14 6L10 8Z'/><path fill='%23ffffff' d='M10 6L15 1L13 5Z'/><path fill='%23f97763' d='M6 6H9V9H6Z'/></svg>") no-repeat 0 0 / contain;
 }

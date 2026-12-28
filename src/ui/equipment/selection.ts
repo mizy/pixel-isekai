@@ -19,7 +19,7 @@ export function equipmentIntents(index: number, { pressed }: PanelInput, hasKit=
   if (pressed('enter') || pressed('space')) {
     if (index === 0) intents.push({ kind: 'weapon' });
     if (index === 5) intents.push({ kind: 'toggleWeapon' });
-    if (index === 1 || (index === 4 && !hasKit)) intents.push({ kind: 'outfit' });
+    if (!hasKit && (index === 1 || index === 4)) intents.push({ kind: 'outfit' });
   }
   return intents;
 }

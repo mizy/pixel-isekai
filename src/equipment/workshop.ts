@@ -25,7 +25,7 @@ export function work(bag:Kit, copies:WeaponCopies|undefined, selected:number, ac
   const style=KIT_STYLES.find(s=>s===action);
   if(style){
     const slot=emptySlot(bag);
-    if(!slot)return '战装已满 · 请分解备用件';
+    if(!slot)return '衣裤已满 · 请分解备用件';
     if(marked&&!bag.marks)return '击败野外首领获得印记';
     const traits=marked?markedTraits(draw):forgeTraits(draw());
     return {bag:{...bag,marks:bag.marks-Number(marked),items:[...bag.items,{slot,style,rank:0,traits}]},select:slot};
@@ -40,7 +40,7 @@ export function work(bag:Kit, copies:WeaponCopies|undefined, selected:number, ac
     return {bag:{...bag,marks:bag.marks-1},copies:{...copies,items:copies.items.map(w=>w===weapon?{...w,traits}:w)}};
   }
   const item=bag.items.find(i=>i.slot===selected);
-  if(!item)return '请先选择战装';
+  if(!item)return '请先选择衣裤';
   const replace=(changes:Partial<typeof item>)=>({bag:{...bag,items:bag.items.map(i=>i===item?{...i,...changes}:i)}});
   if(action==='wear')return {bag:kitSwap(bag,item)};
   if(action==='lock')return replace({locked:item.locked?undefined:true});
@@ -48,7 +48,7 @@ export function work(bag:Kit, copies:WeaponCopies|undefined, selected:number, ac
     if(item.rank>=2)return '强化已满';
     return replace({rank:item.rank+1});
   }
-  if(item.locked)return '请先解锁战装';
+  if(item.locked)return '请先解锁衣裤';
   if(action==='polish'){
     if(forgeQuality(item.traits)==='传奇')return '已达传奇';
     if(!bag.marks)return '击败野外首领获得印记';
@@ -56,6 +56,6 @@ export function work(bag:Kit, copies:WeaponCopies|undefined, selected:number, ac
     update.bag.marks--;
     return update;
   }
-  if(action!=='salvage'||bag.armor===selected||bag.ring===selected)return '请先卸下战装';
+  if(action!=='salvage'||bag.armor===selected||bag.ring===selected)return '请先卸下衣裤';
   return {bag:{...bag,items:bag.items.filter(i=>i!==item)},select:0};
 }

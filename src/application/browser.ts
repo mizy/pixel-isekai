@@ -79,7 +79,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     const fit = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
     const cssW = isTouchDevice ? vw : Math.max(1, Math.floor(W * fit));
     const cssH = isTouchDevice ? vh : Math.max(1, Math.floor(H * fit));
-    document.body.classList.toggle('narrow-sides', !tall && width - W * fit < 144);
     if (isTouchDevice) document.body.style.setProperty('--hud-unit', fit + 'px');
     if (isTouchDevice) document.body.style.setProperty('--map-clearance', (vw / 2 - (378 - W / 2) * fit + 8) + 'px');
     canvas.style.width = `${cssW}px`;

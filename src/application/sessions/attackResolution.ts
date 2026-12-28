@@ -19,7 +19,7 @@ import type { PlayState } from './state';
 export const attackResolutionPort = sessionPort(
   ['pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
-    'rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
+    'dash','rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
     'heroCastOrigin', 'fireballDamage', 'swordDamage'],
   [],
@@ -82,7 +82,7 @@ export function createAttackResolution(
       if (hit && !session.entities.contactProjectile(pr, hit.x, hit.y)) continue;
       if (hit?.kind === 'actor') {
         if (pr.owner === 'enemy') {
-          if (protectionFlags(p).barrier) {
+          if (protectionFlags(p).barrier && session.actions?.shield!=='parry' && !(session.dash?.dmg===0 && p.invulnT>0)) {
             session.motion.receiveHit(barrierImpact(p.invulnT));
             present(() => session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff'));
             present(() => session.burst(pr.x, pr.y, '#c9b8ff', 10));
@@ -93,7 +93,9 @@ export function createAttackResolution(
           }
         } else {
           const target = indexed.get(hit.id);
-          if (target)
+          if (target && pr.kind==='arrow') {
+            session.damageMonster(target,pr.dmg!,'sword',{crit:pr.crit,kb:0});
+          } else if (target)
             session.combatEvents.resolveFire(
               pr,
               target,
@@ -110,12 +112,12 @@ export function createAttackResolution(
         forecast?.end(session.simTick, generation, []);
         return;
       }
-      present(() => session.particles?.sampleTrail(
+      if (pr.kind!=='arrow') present(() => session.particles?.sampleTrail(
         pr, hit ? { ...step, to: hit } : step, () => session.rng.effects(), !!hit || step.exhausted,
       ));
       if (hit || step.exhausted) {
-        present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : SPELL_EFFECTS[pr.element ?? 'fire'].impact.burst, 10));
-        present(() => session.audio.play(SPELL_EFFECTS[pr.element ?? 'fire'].impact.sound));
+        if (pr.kind!=='arrow') present(() => session.burst(pr.x, pr.y, pr.owner === 'enemy' ? '#c9b8ff' : SPELL_EFFECTS[pr.element ?? 'fire'].impact.burst, 10));
+        if (pr.kind!=='arrow') present(() => session.audio.play(SPELL_EFFECTS[pr.element ?? 'fire'].impact.sound));
         // 首领或玩家死亡会同步替换弹道列表，登记表要到步末才回收。
         if (session.projectiles !== batch) {
           for (const shot of batch) present(() => session.particles?.cancelTrail(shot));
@@ -140,7 +142,7 @@ export function createAttackResolution(
     const aim = session.aimVec();
     const fx = aim.x;
     const fy = aim.y;
-    const { damage, range, options, stroke } = swingImpact(
+    const { damage, range, options, stroke, spin, split } = swingImpact(
       stageIdx,
       base,
       def,
@@ -148,8 +150,24 @@ export function createAttackResolution(
       session.rng.combat(),
       p.barrierT,
     );
-    const fullCircle = stroke?.kind === 'circle';
+    if (def.family==='bow') {
+      const speed=stroke?.kind==='feather'?stroke.speed:280;
+      const arrows=session.entities.spawnProjectiles(split && session.entities.canSpawnProjectiles(3)?3:1,(i=0)=>{
+        const angle=i===0?0:i===1?.28:-.28;
+        const c=Math.cos(angle),s=Math.sin(angle);
+        return {x:p.x,y:p.y-10,vx:(fx*c-fy*s)*speed,vy:(fy*c+fx*s)*speed,life:.6,trail:0,
+          owner:'player',kind:'arrow',dmg:i?Math.ceil(damage/2):damage,crit:options.crit};
+      });
+      if (arrows) {
+        session.flight.append(...arrows);
+        if(stroke)present(()=>session.addFloater(p.x,p.y-39,stroke.name,stroke.color));
+      }
+      else present(()=>session.addFloater(p.x,p.y-32,'箭道拥挤','#ffd58b'));
+      return;
+    }
+    const fullCircle = !!spin || stroke?.kind === 'circle';
     const strike = { fullCircle, x: p.x, y: p.y, aimX: fx, aimY: fy, range, dot: base.dot, ...(base.thrustWidth ? { thrustWidth: base.thrustWidth } : {}) };
+    const launch=stageIdx===2 || stroke?.kind==='lift';
     const targets = selectSwordTargets(strike, distinctTargets(session.activeMonsters()), (m) => ({
       x: m.x,
       centerY: session.monsterCenterY(m),
@@ -160,13 +178,16 @@ export function createAttackResolution(
     const solid = session.activeCollision().isSolidAt;
     for (const m of targets) {
       if (!clearStrike(p,m,solid)) continue;
-      if (session.damageMonster(m, damage, 'sword', { ...options, color: stroke?.color ?? def.accent }) !== null) hits++;
+      const control = def.family!=='fist' ? options : m.role==='boss'||m.fieldBoss||m.wolfKing
+        ? {...options,kb:0,stun:0}
+        : {...options,stun:launch?.55:stageIdx===1?.28:.22,launch};
+      if (session.damageMonster(m, damage, 'sword', { ...control, color: stroke?.color ?? def.accent }) !== null) hits++;
     }
     present(() => session.spawnSlashArc(
-      p.x + (stroke ? 0 : fx * 8),
-      p.y - 10 + (stroke ? 0 : fy * 6),
+      p.x + (stroke || spin ? 0 : fx * 8),
+      p.y - 10 + (stroke || spin ? 0 : fy * 6),
       Math.atan2(fy, fx),
-      stroke ? range : (stageIdx === 2 ? 36 : 30) * base.reach * def.reach,
+      stroke || spin ? range : (stageIdx === 2 ? 36 : 30) * base.reach * def.reach,
       fullCircle ? Math.PI * 2 : base.sweep,
       stroke?.color ?? def.color,
       stroke ? '#ffffff' : def.accent,

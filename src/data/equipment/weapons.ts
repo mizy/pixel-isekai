@@ -1,11 +1,12 @@
+import { HUNT_CAPACITY, isHuntWeapon, readHuntRoll, type HuntRoll, type HuntWeapon } from './hunt';
 import { freezeData } from '../schemas/catalog';
 /**
  * 武器表（v1.6）：玩家已装备/持有的武器决定普攻 3 段连击的数值、速度、范围、击退与特效颜色。
  * 只描述数据，不持有状态；持有/装备状态存于 Game（并进入存档 v5 的 ownedWeapons / equipment.weapon）。
  */
-export type WeaponId = 'apprentice_sword' | 'iron_sword' | 'gale_dualblade' | 'traveler_spear';
+export type WeaponId = 'apprentice_sword' | 'iron_sword' | 'gale_dualblade' | 'traveler_spear' | 'boxing_gloves' | 'oak_staff' | 'hunting_bow';
 
-export type WeaponFamily = 'sword' | 'spear';
+export type WeaponFamily = 'sword' | 'spear' | 'fist' | 'staff' | 'bow';
 export type WeaponStage = Readonly<{
   dur: number; hitAt: number; reach: number; dmg: number; kb: number; heavy: boolean;
   dot: number; sweep: number; lunge: number; thrustWidth?: number;
@@ -20,8 +21,13 @@ const spearStages: readonly WeaponStage[] = Object.freeze([
   Object.freeze({ dur: 0.45, hitAt: 0.16, reach: 1.68, dmg: 1.06, kb: 4, heavy: false, dot: 0, sweep: 0.34, lunge: 4, thrustWidth: 9 }),
   Object.freeze({ dur: 0.64, hitAt: 0.24, reach: 1.18, dmg: 1.42, kb: 13, heavy: true, dot: -0.32, sweep: 2.7, lunge: 5 }),
 ]);
+const fists = freezeData(swordStages.map((s,i)=>({...s, reach: i===2 ? .78 : .72, kb:i===2?5:0,
+  dot:.18, sweep:1.6, lunge:3, hitAt:i===2?.13:.07, dur:i===2?.54:.27})));
+const staff = freezeData(swordStages.map(s=>({...s, reach:1.35, dot:-.52, sweep:4.24, lunge:2})));
+const bow = freezeData(swordStages.map(s=>({...s,lunge:0,kb:0,hitAt:.18})));
 export function weaponStage(weapon: Pick<WeaponDef, 'family'> | null | undefined, index: number): WeaponStage {
-  const stages = weapon?.family === 'spear' ? spearStages : swordStages;
+  const stages = weapon?.family === 'spear' ? spearStages : weapon?.family === 'fist' ? fists :
+    weapon?.family === 'staff' ? staff : weapon?.family === 'bow' ? bow : swordStages;
   return stages[index] ?? stages[0]!;
 }
 
@@ -29,10 +35,11 @@ export type BrushStroke = Readonly<{
   name: string;
   hint: string;
   color: string;
-} & ({ kind: 'line'; extension: number } | { kind: 'circle' })>;
+} & ({ kind: 'line'; extension: number } | { kind: 'circle' } | { kind: 'lift' } | {kind:'sweep';extension:number} | {kind:'feather';speed:number})>;
 
 export interface WeaponDef {
   readonly traits?: ForgeTraits;
+  readonly hunt?: HuntRoll;
   readonly stroke?: BrushStroke;
   readonly id: WeaponId;
   readonly family: WeaponFamily;
@@ -142,6 +149,24 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     accent: '#8ee5d2',
     desc: '长枪 · 两次窄刺控距，第三段横扫；贴身侧面不如剑灵活',
   },
+  {
+    id:'boxing_gloves', family:'fist', name:'破空拳套', icon:4, price:16, atkBonus:1, speed:1.15,
+    stroke:{kind:'lift',name:'浮墨',hint:'第二拳提前挑飞普通敌人',color:'#ffab7e'},
+    comboScale:[.76,.76,.87], reach:1, arcDot:arcDots(fists), knockback:1, stagger:0, crit:.08,
+    color:'#ff9164',accent:'#ffe2a3',desc:'两拳硬直，第三拳挑飞普通敌人，可接技能',
+  },
+  {
+    id:'oak_staff', family:'staff', name:'青橡长棍',icon:4,price:18,atkBonus:2,speed:.87,
+    stroke:{kind:'sweep',name:'长锋',hint:'第三扫延长 12 像素',extension:12,color:'#abffd5'},
+    comboScale:[.9,.9,.9],reach:1,arcDot:arcDots(staff),knockback:1,stagger:0,crit:.07,
+    color:'#8ae4ac',accent:'#fff7ad',desc:'大范围横扫，适合同时击退多名敌人',
+  },
+  {
+    id:'hunting_bow',family:'bow',name:'林猎弓',icon:4,price:20,atkBonus:1,speed:.89,
+    stroke:{kind:'feather',name:'疾羽',hint:'箭速与射程提高 25%',speed:350,color:'#ffef91'},
+    comboScale:[.94,.94,.89],reach:1,arcDot:arcDots(bow),knockback:0,stagger:0,crit:.12,
+    color:'#ffc980',accent:'#fff2b4',desc:'直射 168 像素，首个目标或墙壁挡箭',
+  },
 ]);
 
 export const WEAPON_BY_ID: Readonly<Record<WeaponId, WeaponDef>> = Object.freeze(Object.fromEntries(
@@ -154,10 +179,13 @@ export function isWeaponId(v: unknown): v is WeaponId {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(WEAPON_BY_ID, v);
 }
 
-export type ForgeWeapon = Exclude<WeaponId, 'apprentice_sword'>;
+export type ForgeWeapon = 'iron_sword' | 'gale_dualblade' | 'traveler_spear';
+export function isForgeWeapon(id:WeaponId):id is ForgeWeapon {
+  return id==='iron_sword'||id==='gale_dualblade'||id==='traveler_spear';
+}
 export type WeaponLevels = Record<ForgeWeapon, number>;
 export const MAX_REFINE = 2;
-export const FORGE_WEAPON_IDS = Object.freeze(WEAPONS.map(w => w.id).filter((id): id is ForgeWeapon => id !== DEFAULT_WEAPON_ID));
+export const FORGE_WEAPON_IDS = Object.freeze(WEAPONS.map(w => w.id).filter(isForgeWeapon));
 export function defaultWeaponLevels(): WeaponLevels {
   return Object.fromEntries(FORGE_WEAPON_IDS.map(id => [id, 0])) as WeaponLevels;
 }
@@ -219,6 +247,12 @@ export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds |
 }
 
 export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: SpearRoll, copy?: WeaponCopy): WeaponDef {
+  if (copy?.hunt && id===copy.id && isHuntWeapon(id)) {
+    const base=WEAPON_BY_ID[id], hunt=copy.hunt;
+    return {...base,hunt,atkBonus:base.atkBonus+hunt.attack,
+      crit:(Math.round(base.crit*100)+hunt.critical)/100,
+      speed:(Math.round(base.speed*100)+hunt.haste)/100};
+  }
   if (copy?.traits && id === copy.id) {
     const plain = resolveWeaponStats(id, levels);
     const {attack, haste, critical} = copy.traits;
@@ -238,7 +272,7 @@ export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: Sp
     }
   }
   const base = WEAPON_BY_ID[id];
-  if (id === 'apprentice_sword' || !levels[id]) return base;
+  if (!isForgeWeapon(id) || !levels[id]) return base;
   const level = levels[id];
   return {
     ...base,
@@ -293,7 +327,8 @@ export function forgeQuality({attack, haste, critical}: ForgeTraits) {
   return count === 3 ? '史诗' : count === 2 ? '稀有' : count === 1 ? '精良' : '普通';
 }
 
-export type WeaponCopy = Readonly<{ id: CopyId; serial: number; locked?: true; rank: number; traits?: ForgeTraits }>;
+export const HUNT_START = COPY_START + COPY_CAPACITY;
+export type WeaponCopy = Readonly<{ id: CopyId | HuntWeapon; hunt?:HuntRoll; serial: number; locked?: true; rank: number; traits?: ForgeTraits }>;
 export type WeaponCopies = Readonly<{
   items: readonly WeaponCopy[];
   base: Readonly<Record<CopyId, number>>;
@@ -306,9 +341,16 @@ export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: 
   if (!Array.isArray(items) || !base) return;
   const rank = (n: number) => Number.isInteger(n) && n >= 0 && n <= MAX_REFINE ? n : 0;
   const valid: WeaponCopy[] = [];
-  for (const entry of items.slice(0, COPY_CAPACITY)) {
+  for (const entry of items.slice(0, COPY_CAPACITY + HUNT_CAPACITY + 1)) {
     if (!entry) continue;
     const {id, serial} = entry;
+    if (isHuntWeapon(id)) {
+      const hunt=readHuntRoll(entry.hunt);
+      if(!hunt||!owned.includes(id)||!Number.isInteger(serial)||serial<HUNT_START||
+        serial>HUNT_START+HUNT_CAPACITY||valid.some(item=>item.serial===serial))continue;
+      valid.push(Object.freeze({id,serial,hunt,rank:0,...(entry.locked===true?{locked:true as const}:{})}));
+      continue;
+    }
     if ((id !== 'iron_sword' && id !== 'gale_dualblade') || !owned.includes(id) ||
         !Number.isInteger(serial) || serial < COPY_START || serial >= COPY_START + COPY_CAPACITY ||
         valid.some(item => item.serial === serial)) continue;

@@ -3,7 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
-  COLOR, kitCost,
+  COLOR, kitCost, armorStyle,
   SPEAR_SALVAGE, COPY_START,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
@@ -61,16 +61,17 @@ export function createInventoryMenu(
             gear.previewWork(action);
             break;
           }
-          const before=gear.read(), selected=gear.kitView(0).selected;
+          const before=gear.read(), selected=gear.kitView(0).selected, section=session.skillSel;
+          if(section!==1&&section!==2)break;
           const settle=()=>{
-            if(session.mode!=='panel'||session.panelTab!==2||session.skillSel!==4||
+            if(session.mode!=='panel'||session.panelTab!==2||session.skillSel!==section||
               gear.read()!==before||gear.kitView(0).selected!==selected)return;
             if(weaponChangeBlocked(session))return session.setPanelMsg('请等连段结束再操作');
             const {coin,gel}=kitCost(action);
             const items={...session.items,coin:session.items.coin-coin,gel:session.items.gel-gel};
             if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('金币不足或需预留主线费用');
             const payment=session.inventory.prepare(items);
-            if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留战装':'金币或凝胶不足');
+            if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留衣裤':'金币或凝胶不足');
             const error=gear.workOnKit(action,session.rng.forge,intent.marked);
             if(error)return session.setPanelMsg(error);
             payment.apply();
@@ -161,6 +162,12 @@ export function createInventoryMenu(
           session.audio.play('menu');
           break;
         case 'focus':
+          if(session.panelTab===2 && (intent.index===1||intent.index===2)){
+            const {bag}=session.gear.kitView(0);
+            const top=intent.index===1;
+            const worn=top?bag.armor:bag.ring;
+            session.gear.selectKit(worn??bag.items.find(i=>armorStyle(i.style)===top)?.slot??0);
+          }
           session.focus.select('skill', intent.index);
           if (intent.sound) session.audio.play('menu');
           break;
@@ -274,6 +281,7 @@ export function createInventoryMenu(
       starlight: '星辉护体',
       gust: '疾风步',
       crescent: '月牙斩',
+      parry:'盾反', dodge:'闪避',
       ward: '星辉余韵（被动）',
       step: '疾风步·轻身（被动）',
     };
@@ -342,7 +350,7 @@ export function createInventoryMenu(
   function cycleOutfit(): void {
     const next = session.gear.cycleOutfit(session.hasAdventurerOutfit());
     if (!next) {
-      session.addToast('还没有其他时装——去莉莉处买旧冒险装（8 金币）', COLOR.gold);
+      session.addToast('还没有其他衣服——去莉莉处买旧冒险装（8 金币）', COLOR.gold);
       session.audio.play('menu');
       return;
     }

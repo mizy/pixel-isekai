@@ -59,6 +59,8 @@ export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
       return access.level >= 2;
     case 'crescent':
       return access.sword && access.level >= 2;
+    case 'parry':
+    case 'dodge':
     case 'step':
       return true;
   }
@@ -135,7 +137,7 @@ function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0 }: Saved
 
 function startingProgression(): ProgressionSnapshot {
   return snapshot({
-    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0 },
+    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0, parry: 0, dodge: 0 },
     skillPoints: 0,
     skillSlots: DEFAULT_SKILL_SLOTS,
   });

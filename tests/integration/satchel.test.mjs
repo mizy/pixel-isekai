@@ -41,7 +41,7 @@ test('横屏最小布局下的触控尺寸与热区间距', () => {
   const header=[...list(4,a.tab),a.close];
   for(const body of [
     [...list(5,a.filter),...list(15,a.cell),a.page(0),a.page(1),a.action],
-    [...list(9,a.skill),...list(3,a.slot),a.cancel,a.confirm],
+    [...list(11,a.skill),...list(3,a.slot),a.cancel,a.confirm],
     [...list(5,a.gear),...list(9,a.option),a.action],
     [a.attribute(0),a.attribute(1),a.cancel],
   ]){

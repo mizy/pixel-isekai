@@ -43,6 +43,8 @@ export interface SkillRanks {
   starlight: number;
   gust: number;
   crescent: number;
+  parry: number;
+  dodge: number;
 }
 
 export interface TideSave {
@@ -197,7 +199,7 @@ export function defaultSave(slot = 0): SaveData {
       jumpSlash: 0,
       starlight: 0,
       gust: 0,
-      crescent: 0,
+      crescent: 0, parry: 0, dodge: 0,
     },
     // 新档：只有现代冲锋衣；无剑、无防具加成、无金币、无药水
     equipment: {

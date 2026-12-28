@@ -1,15 +1,16 @@
+import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present, type DamageListener } from './battleFeedback';
 import { shellDamage, monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { armorStyle, HUNT_WEAPONS, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
@@ -20,6 +21,7 @@ export const injuryAndLootPort = sessionPort(
 export function createInjuryAndLoot(
   session: Pick<
     PlayState,
+    | 'actions'
     | 'gear'
     | 'particles'
     | 'pages'
@@ -119,7 +121,7 @@ export function createInjuryAndLoot(
     if (source === 'sword') dmg = shellDamage(m, session.player, dmg);
     const impact = monsterImpact(m, session.player, source, opts, m.hp <= dmg);
     const collision = impact.displacement ? session.activeCollision() : null;
-    if (!session.entities.damageMonster(m, dmg, { ...impact, collision })) return null;
+    if (!session.entities.damageMonster(m, dmg, { ...impact, collision, ...(opts.launch && {launch:true}) })) return null;
     if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
     const note = impact.defeat && !session.valley ? session.pages?.observe(m.kind) : undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
@@ -233,9 +235,26 @@ export function createInjuryAndLoot(
     if (bossKit) {
       const style = m.fieldBoss === 'moon_water_demon' ? '银鬃戒' : pool === 'wind' ? '星火戒' : pool === 'edge' ? '星火甲' : '银鬃甲';
       const reward = session.gear.collectKit(style,session.rng.forge);
-      defer(()=>session.addToast(reward+' · 装备→战装',COLOR.gold));
+      defer(()=>session.addToast(reward+' · 装备→'+(armorStyle(style)?'衣服':'裤子'),COLOR.gold));
     }
-    if (recovered || find || salvage || bossKit) session.saveNow();
+    const hunt=session.rng.hunt;
+    const eligible=m.elite && !inDungeon && session.gear.read().ownedWeapons.includes('apprentice_sword');
+    let collected=false;
+    if(eligible && (bossKit || hunt()<.2)) {
+      const id=!bossKit ? HUNT_WEAPONS[Math.floor(hunt()*HUNT_WEAPONS.length)]!
+        : m.fieldBoss==='moon_water_demon'?'hunting_bow'
+        : m.fieldBoss==='stone_guardian'?'oak_staff':'boxing_gloves';
+      const item=session.gear.collectHunt(id,bossKit?'boss':'elite',hunt);
+      if(item?.hunt) {
+        collected=true;
+        const quality=huntQuality(item.hunt);
+        const color=quality==='传奇'?'#ffb44d':quality==='史诗'?'#e9aaff':quality==='稀有'?'#91caff':quality==='精良'?'#90edb1':COLOR.text;
+        const name=quality+' · '+WEAPON_BY_ID[id].name+' #'+item.serial;
+        defer(()=>session.addFloater(m.x,m.y-70,name,color));
+        defer(()=>session.addToast(name+' · 行囊比较',color));
+      } else defer(()=>session.addToast('猎装栏已满 · 请分解备用猎装后再挑战',COLOR.gold));
+    }
+    if (recovered || find || salvage || bossKit || collected) session.saveNow();
     effects.forEach(present);
   }
 
@@ -243,6 +262,15 @@ export function createInjuryAndLoot(
     const p = session.player;
     if (session.mode !== 'play') return;
     if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0) - kitBonus(session.gear?.read().equipment.kit).guard);
+    if (dmg > 0 && Number.isFinite(dmg) && p.invulnT <= 0 && session.actions?.parry()) {
+      session.motion.protect(0.35);
+      present(()=>session.addFloater(p.x,p.y-38,'盾反！','#99f7ff'));
+      present(()=>session.audio.play('shield'));
+      if (from && Math.hypot(from.x-p.x,from.y-p.y)<=60 && clearStrike(p,from,session.activeCollision().isSolidAt))
+        damageMonster(from,12+4*(session.skills.parry??0),'skill',{stun:0.35,kb:5,color:'#a9edff'});
+      return;
+    }
+    if (session.actions?.shield === 'guard') dmg = Math.ceil(dmg*0.35);
     const hit = session.vitals.damage(dmg, protectionFlags(p));
     if (!hit) return;
     const impact = playerImpact(p, session.skills.ward, from, hit);

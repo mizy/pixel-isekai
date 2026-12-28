@@ -1,4 +1,4 @@
-import type { ForgeTraits, KitView } from '../../data';
+import type { HuntRoll, ForgeTraits, KitView } from '../../data';
 
 export interface InventorySkillRow {
   name: string;
@@ -23,6 +23,8 @@ export type GearCard = Readonly<{
   serial?: number;
   locked?: boolean;
   traits?: ForgeTraits;
+  id?: string;
+  hunt?: HuntRoll;
   name: string;
   icon: number;
   desc: string;
@@ -123,7 +125,7 @@ export const INV_UI = Object.freeze({
   filter: (i: number): Rect => [12 + i * 46, 47, 45, 39],
   cell: (i: number): Rect => [12 + (i % 5) * 46, 86 + Math.floor(i / 5) * 46, 44, 44],
   page: (i: number): Rect => [150 + i * 47, 224, 44, 39],
-  skill: (i: number): Rect => [12 + (i % 3) * 77, 50 + Math.floor(i / 3) * 70, 74, 67],
+  skill: (i: number): Rect => [12 + (i % 3) * 77, 50 + Math.floor(i / 3) * 52, 74, 49],
   slot: (i: number): Rect => [255 + i * 70, 164, 67, 41],
   discard: [255, 156, 207, 44],
   action: [255, 214, 207, 42],
@@ -132,6 +134,6 @@ export const INV_UI = Object.freeze({
   lock: [408, 214, 54, 42],
   cancel: [255, 214, 69, 42],
   attribute: (i: number): Rect => [216 + i * 125, 166, 121, 42],
-  gear: (i: number): Rect => [12 + i * 46, 50, 44, 65],
-  option: (i: number): Rect => [12 + (i % 5) * 46, 139 + Math.floor(i / 5) * 48, 44, 46],
+  gear: (i: number): Rect => [12 + i % 3 * 46, 50 + Math.floor(i / 3) * 42, 44, 40],
+  option: (i: number): Rect => [12 + (i % 5) * 46, 151 + Math.floor(i / 5) * 45, 44, 43],
 } as const);

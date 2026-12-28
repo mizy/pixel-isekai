@@ -1,3 +1,4 @@
+import { drawArmory, equipmentPaint } from '../equipment/frame';
 import { kitBonus } from '../../data';
 import { relicLabel } from '../equipment/summary';
 import { drawActor } from '../../animation';
@@ -15,14 +16,14 @@ function skills(p: Paint, v: InventoryView) {
     const r = A.skill(i),
       [x, y] = r;
     p.box(r, v.skillSel === i, s.locked ? '#151e32' : '#182d49');
-    p.icon(s.icon, x + 21, y + 2, 2, s.name);
-    p.label(s.name, x + 37, y + 34, 11, s.locked ? dim : white, 'center');
+    p.icon(s.icon, x + 25, y + 1, 1.5, s.name);
+    p.label(s.name, x + 37, y + 24, 10, s.locked ? dim : white, 'center');
     const slot = s.equippedSlot ?? -1;
     const key = s.id === 'rewrite' ? (v.touch ? '画笔' : 'F') : SKILL_SLOT_LABELS[slot];
     p.label(
       s.locked ? '未解锁' : (key ? key + ' · ' : '') + 'Lv.' + s.rank,
       x + 37,
-      y + 49,
+      y + 36,
       10,
       s.locked ? dim : cyan,
       'center',
@@ -104,7 +105,7 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
   if (v.pending) p.button(A.cancel, '撤销', false);
   else {
     const gear = kitBonus(v.kit?.bag);
-    p.label('总防御 '+((v.guard??0)+gear.guard)+' · 最低受伤 1 · 战装回蓝 +'+gear.mana+'/秒', 219, 226, 10, dim);
+    p.label('总防御 '+((v.guard??0)+gear.guard)+' · 最低受伤 1 · 衣裤回蓝 +'+gear.mana+'/秒', 219, 226, 10, dim);
     p.label(relicLabel(v.relicSet, true), 219, 244, 11, v.relicSet?.bonus ? gold : cyan);
   }
 }
@@ -132,10 +133,13 @@ export function drawInventoryPanel(c: CanvasRenderingContext2D, a: Assets, v: In
   p.icon(1, 345, 18, 1);
   p.label(String(v.hero?.ink ?? 0), 365, 20, 11, cyan);
   p.label(v.touch ? '× 关闭' : '× Esc', 437, 19, 12, white, 'center');
-  if (v.tab !== 3) p.box([248, 50, 221, 211], false, '#122139');
+  if (v.tab !== 3 && v.tab !== 2) p.box([248, 50, 221, 211], false, '#122139');
   if (v.tab === 0) drawBag(p, v);
   if (v.tab === 1) skills(p, v);
-  if (v.tab === 2) drawEquipment(p, v);
+  if (v.tab === 2) {
+    drawArmory(c,a,p,v);
+    drawEquipment(equipmentPaint(p),v);
+  }
   if (v.tab === 3) role(c, a, p, v);
   if (v.skillMsg && !v.pending) {
     p.box([248, 50, 221, 53], false, '#18354b');

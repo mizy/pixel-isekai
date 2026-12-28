@@ -160,7 +160,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     const joint = closest ? near : far;
     const name = closest ? 'near' : 'far';
     paint(name + '-sleeve', joint.upper, joint.shoulder);
-    if (p.weapon && !casting && (closest || p.weapon === 'gale_dualblade')) {
+    if (p.weapon && !casting && (closest || p.weapon === 'boxing_gloves' || p.weapon === 'gale_dualblade')) {
       const blade = facing.weapons[p.weapon];
       const angle = motion?.blade ?? (jump ? a.jumpPhase * 2 * Math.PI : dash ? 2.8 : side ? 2.2 : 2.35);
       // Project the blade toward the camera when the arc would cut through the floor.

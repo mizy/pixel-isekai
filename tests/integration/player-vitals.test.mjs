@@ -236,3 +236,29 @@ test('private rows reject invalid input, foreign runs and arena invalidation', (
   assert.throws(() => combat.reset());
   assert.throws(() => health.reset());
 });
+
+test('通用盾反从按下即生效，短按只挡一次，持续按住转举盾，松手与重置清理', t=>{
+  const g=game(t), p=g.player, hp=p.hp, mp=p.mp;
+  g.motion.interrupt(0);
+  assert.equal(g.tryActiveSkill('parry',0),'accepted');
+  assert.equal(g.actions.shield,'parry');
+  g.actions.advanceShield(.1,false);
+  g.damagePlayer(20,null);
+  assert.equal(p.hp,hp);
+  assert.equal(g.actions.shield,null);
+  assert.equal(g.actions.parry(),false);
+  g.actions.advanceShield(.12,true);
+  assert.equal(g.actions.shield,null);
+  g.actions.raiseShield();
+  for(let i=0;i<12;i++)g.actions.advanceShield(1/60,true);
+  assert.equal(g.actions.shield,'guard');
+  g.motion.interrupt(0);
+  g.damagePlayer(20,null);
+  assert.equal(p.hp,hp-7);
+  assert.equal(p.mp,mp);
+  g.actions.advanceShield(1/60,false);
+  assert.equal(g.actions.shield,null);
+  g.actions.raiseShield();
+  g.actions.clear();
+  assert.equal(g.actions.shield,null);
+});

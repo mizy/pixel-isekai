@@ -169,6 +169,7 @@ export function createBattleControls(
   }
 
   function pressAttack(): void {
+    if (session.actions.shield) return;
     const p = session.player;
     if (!session.equipment.sword || !session.weaponDef()) {
       session.actions.buffer(false);
@@ -218,7 +219,7 @@ export function createBattleControls(
       present(() => session.audio.play('menu'));
       return 'locked';
     }
-    if (session.pendingSkill || session.jump || session.dash) {
+    if (session.actions.shield || session.pendingSkill || session.jump || session.dash) {
       present(() => session.addFloater(p.x, p.y - 36, '动作中', '#c9d2e8'));
       return 'busy';
     }
@@ -237,7 +238,7 @@ export function createBattleControls(
       present(() => session.audio.play('menu'));
       return 'mana';
     }
-    const direction = id === 'gust' ? movementVector(k => session.down(k), session.input.axis()) : undefined;
+    const direction = id === 'gust' || id === 'dodge' ? movementVector(k => session.down(k), session.input.axis()) : undefined;
     const pending = {
       id,
       t: def.windup,
@@ -263,6 +264,23 @@ export function createBattleControls(
     }
     const cdDur = session.skillCooldown(id);
     session.cooldowns.start(id, cdDur);
+    if (id === 'parry' || id === 'dodge') {
+      session.casting.cancel(cast);
+      session.actions.buffer(false);
+      session.motion.recover(def.recover);
+      if (id === 'parry') {
+        session.actions.raiseShield();
+        present(()=>session.audio.play('shield'));
+        present(()=>session.spawnSlashArc(p.x,p.y-10,0,19,Math.PI*2,'#87eaff','#ffffff',0.2,'ring'));
+      } else {
+        const [x,y] = DIR_VEC[p.dir];
+        const aim = cast.gustDirection ?? {x:-x,y:-y};
+        session.actions.gust({vx:240*aim.x,vy:240*aim.y,t:0.15-1e-9,dmg:0,color:def.color});
+        session.motion.protect(0.3);
+        present(()=>session.audio.play('dash'));
+      }
+      return 'accepted';
+    }
     if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
     else session.faceLock();
     if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);

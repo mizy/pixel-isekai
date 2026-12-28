@@ -1,7 +1,7 @@
-import { kitBonus, type Kit, CONTROL_ICONS, OUTFIT_BY_ID, type WeaponFamily } from '../../data';
+import { clothingName, kitBonus, type Kit, CONTROL_ICONS, OUTFIT_BY_ID, type WeaponFamily } from '../../data';
 import type { InventoryView } from '../inventory/view';
 
-type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number; family?: WeaponFamily }>;
+type Weapon = Readonly<{ name: string; atkBonus: number; speed: number; crit: number; desc?:string; family?: WeaponFamily }>;
 
 export type EquipmentFacts = Readonly<{
   outfit: keyof typeof OUTFIT_BY_ID;
@@ -27,8 +27,13 @@ export function relicLabel(set: InventoryView['relicSet'], detailed = false) {
 }
 
 export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<InventoryView, 'equips' | 'stats'> {
-  const outfitId = facts.outfit;
-  const outfitDef = OUTFIT_BY_ID[outfitId];
+  const kit=facts.equipment.kit;
+  function clothing(top:boolean){
+    const slot=top?'衣服':'裤子';
+    const item=kit?.items.find(i=>i.slot===(top?kit.armor:kit.ring));
+    return {slot, name:item?clothingName(item.style):slot, icon:top?12:14,
+      desc:item?slot+' · 强化 +'+item.rank+' · 在装备页查看和更换':'尚未穿戴',equipped:!!item};
+  }
   const weapon = facts.weapon;
   const next = facts.nextWeapon;
   return {
@@ -44,13 +49,8 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
           : facts.equipment.sheathed ? '点击重新装备' : '未购置 · 铁匠铺格伦 12 金币（买后才能按 J）',
         equipped: !!weapon,
       },
-      {
-        slot: '时装',
-        name: outfitDef.name,
-        icon: 12,
-        desc: facts.hasOutfit ? '旧冒险装 · 持有生命 +10，换装保留' : outfitDef.desc,
-        equipped: true,
-      },
+      clothing(true),
+      clothing(false),
       {
         slot: '饰品',
         name: '星辉护符',
@@ -73,24 +73,10 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
             : '池岸支线 · 守住引路灯',
         equipped: facts.equipment.boots,
       },
-      {
-        slot: outfitId === 'adventurer' ? '已换下' : facts.hasOutfit ? '已收纳' : '未获得',
-        name:
-          outfitId === 'adventurer'
-            ? '现代冲锋衣（已换下）'
-            : facts.hasOutfit
-              ? '旧冒险装（已收纳）'
-              : '旧冒险装（未获得）',
-        icon: 12,
-        desc: facts.hasOutfit
-          ? '可在装备页切换时装（地图小人 / 头像 / 立绘同步）'
-          : '杂货商莉莉 8 金币（换上后可自由切换）',
-        equipped: false,
-      },
     ],
     stats: [
       { label: '觉醒度', value: `Lv.${level}` },
-      { label: `${weapon?.family === 'spear' ? '枪攻' : '剑攻'} · 武器 +${weapon?.atkBonus ?? 0}`, value: weapon ? String(facts.swordDamage) : '未持剑' },
+      { label: `${weapon?.family === 'spear' ? '枪攻' : weapon?.family==='bow'?'弓攻':weapon?.family==='fist'?'拳攻':weapon?.family==='staff'?'棍攻':'剑攻'} · 武器 +${weapon?.atkBonus ?? 0}`, value: weapon ? String(facts.swordDamage) : '未持剑' },
       { label: '武器 · R', value: weapon ? '卸下' : facts.equipment.sheathed ? '装备' : '未获得' },
       { label: '防御 / 遗物追伤', value: `${(facts.guard ?? 0)+kitBonus(facts.equipment.kit).guard} / +${facts.relicSet?.bonus ?? 0}` },
     ],

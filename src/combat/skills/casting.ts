@@ -44,7 +44,7 @@ export function createCasting() {
       const direction = skill.gustDirection;
       const magnitude = direction ? Math.hypot(direction.x, direction.y) : 0;
       // Commit explicit dash aim at acceptance; later input cannot mutate it.
-      const gustDirection = skill.id === 'gust' && direction && Number.isFinite(magnitude) && magnitude > 0
+      const gustDirection = (skill.id === 'gust' || skill.id === 'dodge') && direction && Number.isFinite(magnitude) && magnitude > 0
         ? Object.freeze({ x: direction.x / magnitude, y: direction.y / magnitude }) : undefined;
       const view: PendingSkill = Object.freeze({
         id: skill.id, windup: skill.windup, recover: skill.recover, target: skill.target,

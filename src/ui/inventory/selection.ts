@@ -57,7 +57,7 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
   }
   if (tab === 2) {
     for (let i = 0; i < 5; i++) if (hit(A.gear(i))) return [{ kind: 'focus', index: i || 5, sound: true }];
-    if(index===4&&panel?.kit)return kitClick(panel.kit,panel,hit);
+    if((index===1||index===2)&&panel?.kit)return kitClick(panel.kit,panel,hit);
     const count = panel?.choices?.length ?? 0;
     const { start, size, next } = weaponPage(count, panel?.choice ?? 0);
     if (count > 10 && hit(A.option(9))) return [{kind:'choose', option:next}];
@@ -83,7 +83,6 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
         !panel.weaponBudget?.purchase?.error
       )
         return [{ kind: 'weapon' }];
-      if ((index === 1 || index === 4) && panel?.equips[4]?.slot !== '未获得') return [{ kind: 'outfit' }];
     }
   }
   if ((tab === 1 || tab === 3) && panel?.pending && hit(A.cancel)) return [{ kind: 'cancel' }];

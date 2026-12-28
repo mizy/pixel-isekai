@@ -8,11 +8,11 @@ import {
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
-import { ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
+import { SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
 import { COMBO_CANCEL_GRACE, dirFromVec } from './rules';
 
 export const skillPhasesPort = sessionPort(
-  ['lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
+  ['down','skillSlots','lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
     'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing', 'sceneGeneration',
     'equipment', 'rng', 'audio', 'addToast', 'skillRank', 'burst', 'weaponDef',
     'monsterCenterY', 'addFloater', 'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop',
@@ -156,6 +156,11 @@ export function createSkillPhases(
   function updateCombat(dt: number): void {
     const p = session.player;
     session.updateAutoLock(dt);
+    const key = SKILL_SLOT_KEYS[session.skillSlots?.indexOf('parry')];
+    session.actions.advanceShield(dt, !!key && session.down(key));
+    if (session.actions.shield === 'guard') {
+      present(()=>session.spawnSlashArc(p.x,p.y-10,0,16,Math.PI*2,'#81cdef','#dbfaff',0.04,'ring'));
+    }
 
     // Completion listeners may replace the entire run or revisit this scene.
     const scene = session.sceneGeneration();
@@ -177,7 +182,7 @@ export function createSkillPhases(
       const d = session.dash;
       session.motion.displace(session.activeCollision(), step.dx, step.dy, 5);
       for (const m of session.activeMonsters()) {
-        if (m.dead || session.actions.hasContact(m)) continue;
+        if (!d.dmg || m.dead || session.actions.hasContact(m)) continue;
         if (inSkillArea({ kind: 'gust' }, { x: p.x, y: p.y - 10 }, candidate(m))) {
           if (!clearStrike(p, m, session.activeCollision().isSolidAt) || !session.actions.contact(d, m)) continue;
           session.damageMonster(m, d.dmg, 'skill', { kb: step.kb, color: d.color });

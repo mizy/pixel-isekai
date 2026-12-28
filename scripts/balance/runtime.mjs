@@ -33,7 +33,7 @@ export const levels = cap.player.level;
 export const rank = SKILL_MAX_RANK;
 for (const k of ['slash', 'power', 'rewrite']) assert.equal(cap.skills[k], rank);
 export const range = (n) => Array.from({ length: n + 1 }, (_, i) => i);
-export const baseBuilds = data.WEAPONS.flatMap(({ id }) =>
+export const baseBuilds = data.WEAPONS.filter(w=>w.id===data.DEFAULT_WEAPON_ID||data.isForgeWeapon(w.id)).flatMap(({ id }) =>
   range(id === data.DEFAULT_WEAPON_ID ? 0 : data.MAX_REFINE).flatMap((refine) =>
     [undefined, ...(id === 'traveler_spear' ? data.SPEAR_ROLLS.map((r) => r.id) : [])].map((roll) => {
       const stats = data.resolveWeaponStats(id, { ...data.defaultWeaponLevels(), [id]: refine }, roll);

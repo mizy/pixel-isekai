@@ -159,7 +159,7 @@ export function createInteraction(
     session.burst(p.x, p.y - 14, '#7fe7ff', 16);
     session.burst(p.x, p.y - 14, '#b9b2ff', 10);
     session.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);
-    session.addToast('现代冲锋衣已收进行囊 · 可在行囊装备页切换时装（小人/头像/立绘同步）', COLOR.text);
+    session.addToast('现代冲锋衣已收进行囊 · 可在背包中换穿（小人/头像/立绘同步）', COLOR.text);
     session.audio.play('trade');
     session.audio.play('quest');
     session.reconcileProgress();

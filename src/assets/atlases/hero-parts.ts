@@ -71,6 +71,9 @@ const blades = Object.freeze({
   iron_sword: Object.freeze(['#594760', '#d89956', '#fff1bc', 28] as const),
   gale_dualblade: Object.freeze(['#196971', '#46c9ab', '#e2ffbf', 20] as const),
   traveler_spear: Object.freeze(['#41716a', '#a8ddc7', '#f0fbc5', 28] as const),
+  boxing_gloves: ['#432339','#e15038','#ffcf73',6],
+  oak_staff: ['#3d212c','#995630','#ffd570',26],
+  hunting_bow: ['#542435','#d99746','#ffedaf',18],
 } as const);
 
 function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
@@ -79,6 +82,25 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
     c.fillStyle = color;
     c.fillRect(x, y, w, h);
   };
+  if (id==='boxing_gloves') {
+    box(edge,-5,-8,11,12); box(core,-4,-7,9,8); box(light,-3,-6,6,2);
+    box(light,-4,1,9,2); box(edge,0,-4,1,4);
+    return;
+  }
+  if (id==='oak_staff') {
+    box(edge,-2,-28,4,40); box(core,-1,-27,2,38);
+    for(const y of [-27,-23,8]) box(light,-2,y,4,2);
+    return;
+  }
+  if (id==='hunting_bow') {
+    box(light,-5,-19,1,37);
+    for(let y=-18;y<=18;y++){
+      const x=3-Math.floor(y*y/43);
+      box(edge,x-1,y,4,1); box(core,x,y,2,1);
+    }
+    box(light,2,-3,4,6);
+    return;
+  }
   if (id === 'traveler_spear') {
     // Procedural pixel-game art, append after the baked body atlas.
     box('#251d2c', -2, -22, 4, 35);
@@ -184,13 +206,13 @@ function buildWeapons(c: CanvasRenderingContext2D, row: number) {
         // First three original weapon cells; new cells start after all 15 old atlas slots.
         const x = (slot < 3 ? slot : 15 + slot - 3) * 48;
         c.save();
-        c.translate(x + 7, 32);
+        c.translate(x + 7,id==='hunting_bow'?24:32);
         weapon(c, id);
         c.restore();
         return [
           id,
           Object.freeze({
-            x, y: row * 48, width: 15, height: id === 'traveler_spear' ? 46 : 39, pivotX: 7, pivotY: 32, u: 0, v: 0,
+            x, y: row * 48, width: 15, height: slot>=3 ? 46 : 39, pivotX: 7, pivotY: id==='hunting_bow'?24:32, u: 0, v: 0,
             tipLength: blades[id][3] + 2,
           }),
         ];

@@ -40,22 +40,46 @@ export function painter(c: CanvasRenderingContext2D, a: Assets) {
   }
   function icon(i: number, x: number, y: number, scale = 2, name = '') {
     const dot = (u: number, v: number, t: string) => fill(x + u * scale, y + v * scale, scale, scale, t);
-    if (/^(银鬃|星火)[甲戒]$/.test(name)) {
-      const silver=name.startsWith('银鬃'), metal=silver?'#91bcdf':'#ffab59', gem=silver?cyan:'#ff6651';
-      const rows=name.endsWith('甲')?[
+    if (/^(银鬃|星火)[衣裤]$|^(衣服|裤子)$/.test(name)) {
+      const empty=name==='衣服'||name==='裤子', silver=name.startsWith('银鬃');
+      const metal=empty?'#435b77':silver?'#91bcdf':'#ffab59';
+      const gem=empty?'#66809c':silver?cyan:'#ff6651';
+      const rows=name.endsWith('衣')||name==='衣服'?[
         '..mm......mm..','.mwwm....mwwm.','mwwwwmmmmwwwwm','wmmwmwwwwmwmmw',
         'mm.mmmwwmmm.mm','...wmggggmw...','...mwmggmwm...','...mmwggwmm...',
         '...wmmmmmmw...','...mwwmmwwm...','...mmmmmmmm...','..mwwmmmmwwm..',
         '..mmwmwwmwmm..','.....mmmm.....',
       ]:[
-        '.....mmmm.....','....mwgggm....','...mwgggggm...','..mmgggwggmm..',
-        '.mwmmmggmmmwm.','.wm..mmmm..mw.','mm..........mm','wm..........mw',
-        'wm..........mm','.wm........mm.','.mwm......mmm.','..mwm....mmm..',
-        '...mmwwmmmm...','.....mmmm.....',
+        '..mmmmmmmmmm..','..wwmmggmmww..','..mmmmggmmmm..','..mgmmmmmmgm..',
+        '..mwmm..mmwm..','..mmm....mmm..','.mwmm....mmwm.','.mwmm....mmwm.',
+        '.mmmm....mmmm.','.mggm....mggm.','.mmmm....mmmm.','.mwmm....mmwm.',
+        '.mmmm....mmmm.','.wwww....wwww.',
       ];
       rows.forEach((row,v)=>[...row].forEach((pixel,u)=>{
-        if(pixel!=='.')dot(u+1,v+1,pixel==='w'?white:pixel==='g'?gem:metal);
+        if(pixel!=='.')dot(u+1,v+1,pixel==='w'?(empty?'#8098b3':white):pixel==='g'?gem:metal);
       }));
+      return;
+    }
+    if (name==='破空拳套'||name==='挑空连拳') {
+      const rows=['..rrrrrrr...','.roooorrro..','rowwworrroo.','roooorrrooo.',
+        'rrrrrrrrroo.','rrrddrrrroor','rrrdddddrrro','.rrrddddrrro','..rrrrrrrrr.',
+        '..gggggggg..','..gwwgggog..','..dddddddd..'];
+      const colors:Record<string,string>={r:'#d3463a',d:'#67273b',g:'#efaa47',o:'#ff7951',w:white};
+      rows.forEach((row,v)=>[...row].forEach((k,u)=>{if(k!=='.')dot(u+2,v+2,colors[k]!);}));
+      return;
+    }
+    if (name==='青橡长棍'||name==='横扫'||name==='林猎弓'||name==='连射') {
+      const bow = name==='林猎弓'||name==='连射';
+      for(let j=1;j<=14;j++){
+        if(bow){
+          const x=3+Math.round(8*Math.sin((j-1)/13*Math.PI));
+          dot(3,j,white); dot(x,j,'#a05034'); dot(x+1,j,gold);
+          dot(j,7,cyan);
+        } else {
+          dot(j,16-j,'#643939'); dot(j,15-j,j<4||j>11?gold:'#60b796'); dot(j,14-j,white);
+        }
+      }
+      if(bow){dot(13,6,white);dot(13,8,white);}
       return;
     }
     if (name.startsWith('铁剑') || name.startsWith('疾风双刃')) {
@@ -110,7 +134,7 @@ export function painter(c: CanvasRenderingContext2D, a: Assets) {
   }
   function heading(i: number, s: string, t: string) {
     box([258, 56, 40, 40]);
-    icon(i, 262, 60, 2, s);
+    icon(i, 262, 60, 2, s.replace(/ #\d+$/, ''));
     label(s, 306, 59, s.length > 10 ? 11 : 13, gold);
     label(t, 306, 78, 10, cyan);
     fill(259, 101, 198, 1, '#354b65');

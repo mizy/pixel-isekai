@@ -19,6 +19,22 @@ export function paintProjectiles(
     for (const pr of shots) {
       const sx = pr.x - camX;
       const sy = pr.y - camY;
+      if (pr.kind==='arrow') {
+        ctx.save();
+        ctx.translate(sx,sy);
+        ctx.rotate(Math.atan2(pr.vy,pr.vx));
+        ctx.fillStyle='#402738';
+        ctx.fillRect(-14,-2,16,4);
+        ctx.fillStyle='#ffcd77';
+        ctx.fillRect(-13,-1,14,2);
+        ctx.fillStyle='#eaffff';
+        ctx.fillRect(-2,-3,2,6);
+        ctx.fillRect(0,-2,2,4);
+        ctx.fillRect(-14,-3,3,2);
+        ctx.fillRect(-14,1,3,2);
+        ctx.restore();
+        continue;
+      }
       if (pr.kind === 'shard') {
         ctx.save();
         ctx.translate(sx,sy);

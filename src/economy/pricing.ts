@@ -1,6 +1,6 @@
 import type { StrongholdSave } from '../data';
 import {
-  MAX_REFINE,
+  MAX_REFINE, isForgeWeapon,
   SHOP,
   RECIPE_COSTS,
   REPAIR_COST,
@@ -24,7 +24,8 @@ export type Action =
   | { kind: 'temper'; branch: 'wind' | 'edge' }
   | { kind: 'sell'; item: Material }
   | { kind: 'potion' | 'brew' }
-  | { kind: 'buy' | 'upgrade'; id: ForgeWeapon }
+  | { kind: 'buy'; id: Exclude<WeaponId,'apprentice_sword'> }
+  | { kind: 'upgrade'; id: ForgeWeapon }
   | { kind: 'forge'; id: ForgeWeapon; copySlot?: number | null }
   | { kind: 'repair'; material: boolean }
   | { kind: 'story'; branch: Branch };
@@ -52,7 +53,7 @@ export function quoteAction(s: Economy, a: Action) {
   let side = s.side;
   let stability = s.anchor?.stability;
   let duplicate: CopyId | undefined;
-  let equip: ForgeWeapon | undefined;
+  let equip: WeaponId | undefined;
   let cost: Cost = {};
   let error = '';
   let result = '';
@@ -95,6 +96,17 @@ export function quoteAction(s: Economy, a: Action) {
     case 'buy':
     case 'forge':
     case 'upgrade': {
+      if (a.kind==='buy' && Object.hasOwn(WEAPON_BY_ID,a.id) && !isForgeWeapon(a.id)) {
+        if (ownedWeapons.includes(a.id)) error='已经持有，无需重复购买';
+        else if (!ownedWeapons.includes('apprentice_sword')) error='先找格伦买学徒短剑';
+        else {
+          cost={coin:WEAPON_BY_ID[a.id].price};
+          ownedWeapons.push(a.id);
+          equip=a.id;
+          result='取得并装备 '+WEAPON_BY_ID[a.id].name;
+        }
+        break;
+      }
       if (!Object.hasOwn(forgeCosts, a.id)) {
         error = '未知武器';
         break;

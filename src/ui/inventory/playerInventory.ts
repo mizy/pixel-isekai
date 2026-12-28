@@ -113,7 +113,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
                 name: '旧冒险装（已收纳）',
                 icon: 12,
                 count: 1,
-                desc: '可在装备页切换的时装',
+                desc: '背包换穿 · 保留已穿衣裤属性',
               }
             : {
                 category: 1,
@@ -121,7 +121,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
                 name: '现代冲锋衣（已换下）',
                 icon: 12,
                 count: 1,
-                desc: '青黑拼色 · 可在装备页切换',
+                desc: '青黑拼色 · 背包换穿保留衣裤属性',
               },
         ]
       : []),
@@ -178,7 +178,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       desc: '重新装备后可切换其他武器',
       action: 'toggleWeapon',
     });
-  for (const item of summary.equips.slice(1, 4)) {
+  for (const item of summary.equips.slice(1)) {
     if (item.equipped) add({ ...item, category: 1, count: 1 });
   }
   for (const item of allItems) {
@@ -207,11 +207,11 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const skills: InventoryView['skills'] = [
     inventorySkillRow(
       facts.skill('slash'),
-      weapon?.family === 'spear' ? '基础枪术' : '基础斩击',
+      weapon?.family==='bow'?'连射':weapon?.family==='staff'?'横扫':weapon?.family==='fist'?'挑空连拳':weapon?.family === 'spear' ? '基础枪术' : '基础斩击',
       CONTROL_ICONS.attack,
       'J · 3 段连击',
       facts.equipment.sword && weapon
-        ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · ${weapon.family === 'spear' ? '两段窄刺，第 3 段横扫' : '第 3 段重击击退'}`
+        ? `${weapon.name} · 基础攻击 ${facts.swordDamage} · ${['bow','staff','fist'].includes(weapon.family??'')?weapon.desc:weapon.family === 'spear' ? '两段窄刺，第 3 段横扫' : '第 3 段重击击退'}`
         : facts.equipment.sheathed
           ? '武器已卸下，前往装备页重新装备'
           : '先在格伦处购置学徒短剑（12 金币）',
@@ -262,6 +262,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       `移动/疾行 +${Math.round(55 + step.rank * 6)}%（每点 +6%）`,
       { kind: 'passive', equippedSlot: -1 },
     ),
+    activeRow('parry', '短按 0.2 秒挡一次，近身反击 ' + (12+rankOf('parry')*4) + ' 伤害。长按举盾减伤 65%，松开解除。冷却 2 秒。'),
+    activeRow('dodge', '按方向闪避，静止后撤。无敌 0.3 秒，不攻击。冷却 ' + facts.skillCooldown('dodge').toFixed(1) + ' 秒。'),
   ];
   const readHint =
     facts.panelTab === 0 && facts.items.scroll > 0
@@ -289,6 +291,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       '伤害 +4 · 范围 +6px',
       '无敌 +0.25 秒',
       '疾行 +6%',
+      '盾反伤害 +4', '冷却缩短 0.2 秒',
     ][facts.skillSel],
     items: allItems.filter((it) => it.count > 0),
     skills,

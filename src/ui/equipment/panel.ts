@@ -1,5 +1,6 @@
+import { socket } from './frame';
 import { drawKit, qualityColors } from './kit';
-import { kitBonus } from '../../data';
+import { HUNT_PERK, huntQuality, isHuntWeapon, kitBonus } from '../../data';
 import { relicLabel } from './summary';
 import { forgeQuality, type ForgeTraits, SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
@@ -22,13 +23,13 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   p.heading(
     g.icon,
     g.name + (g.serial ? ' #' + g.serial : ''),
-    (g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family === 'spear' ? '长枪' : '近战武器') +
+    (g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family==='bow'?'远程直射':g.family==='fist'?'连段挑飞':g.family==='staff'?'长棍横扫':g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
       (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 13, '#ffad99');
-    p.label(g.traits ? forgeQuality(g.traits) + '武器与强化将永久丢失' : '武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
+    p.label(g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + '武器与强化将永久丢失' : '武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
     p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;
@@ -36,6 +37,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   p.label(same ? '当前属性' : '对比  ' + (old?.name ?? '空手') + (old?.serial ? ' #' + old.serial : ''), 263, 108, 11, cyan);
   const row = (i: number, title: string, before: number, after: number, unit = '') => {
     const y = 128 + i * 18;
+    if(!bag && i%2===0)p.fill(255,y-1,207,17,'#1a2b42');
     p.label(title, 263, y, 11, dim);
     p.label(before + unit, same ? 453 : 354, y, 12, white, 'right');
     if (!same) {
@@ -62,6 +64,13 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
       10,
       purchase.error ? '#ffad99' : cyan,
     );
+  else if (g.hunt) {
+    const {attack,haste,critical,finisher}=g.hunt;
+    const quality=huntQuality(g.hunt);
+    const stats=[attack && '攻+'+attack, haste && '速+'+haste+'%', critical && '暴+'+critical+'%', finisher && '三击+'+finisher+'%'];
+    p.label(stats.filter(Boolean).join('  ') || '普通 · 无额外词条',263,181,10,qualityColors[quality]);
+    p.label(quality==='传奇' && isHuntWeapon(g.id) ? HUNT_PERK[g.id] : g.stroke ? '屏障 · '+g.stroke.hint : '第三击加成仅作用于普攻连段',263,196,10,dim);
+  }
   else if (g.traits) {
     p.label(bonuses(g.traits), 263, 181, 10, tint(g.traits));
     p.label(forgeQuality(g.traits)==='传奇' ? (g.stroke?'星连 · 第二击追伤 +3':'破锋 · 第三击追伤 +4') : g.stroke ? g.stroke.name + ' · ' + g.stroke.hint : '重刃 · 第三击强力击退', 263, 196, 10, dim);
@@ -89,37 +98,46 @@ export function drawEquipment(p: Paint, v: InventoryView) {
   const choices = v.choices ?? [];
   v.equips.forEach((item, i) => {
     const r = A.gear(i),
-      x = r[0];
-    p.box(r, index === (i || 5));
-    p.icon(i===4?14:item.icon, x + 6, 56, 2, i===4 ? "星火甲" : i ? item.name : v.current?.name);
+      [x,y] = r;
+    const active=index === (i || 5) || (!i && index===0);
+    socket(p,r,active,item.equipped?gold:undefined);
+    p.icon(item.icon, x + 11, y+2, 1.35, i ? item.name : v.current?.name);
     p.label(
-      ['武器', '时装', '饰品', '靴子', '战装'][i],
+      item.slot,
       x + 22,
-      94,
-      11,
-      item.equipped ? gold : dim,
+      y+25,
+      10,
+      active ? gold : item.equipped ? white : dim,
       'center',
     );
   });
-  if(index===4&&v.kit)return drawKit(p,v.kit,v);
+  if((index===1||index===2)&&v.kit)return drawKit(p,v.kit,v);
   const used = [v.current, ...choices].filter(g => g?.serial && g.serial <= SPEAR_CAPACITY).length;
-  p.label(v.touch ? '选择武器' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 120, 10, cyan);
-  if (used) p.label((v.touch ? '普通长枪 ' : '长枪 ') + used + '/' + SPEAR_CAPACITY, 239, 120, 10, used === SPEAR_CAPACITY ? gold : dim, 'right');
+  p.label(v.touch ? '随身武器' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 135, 10, gold);
+  if (used) p.label((v.touch ? '普通长枪 ' : '长枪 ') + used + '/' + SPEAR_CAPACITY, 239, 135, 10, used === SPEAR_CAPACITY ? gold : dim, 'right');
   const { start, size, next } = weaponPage(choices.length, v.choice ?? 0);
   if (choices.length > 10) p.button(A.option(9), next ? '下页' : '上页');
   choices.slice(start, start + size).forEach((g, i) => {
     const r = A.option(i),
       [x, y] = r;
-    p.box(r, index === 0 && start + i === v.choice);
-    p.icon(g.icon, x + 10, y + 3, 1.5, g.name);
-    if (g.locked) p.label('锁', x + 3, y + 4, 10, gold);
-    if (g.serial) p.label('#' + g.serial, x + 42, y + 4, 9, white, 'right');
+    const color=g.hunt ? qualityColors[huntQuality(g.hunt)] : g.traits ? tint(g.traits) : g.owned ? cyan : gold;
+    socket(p,r,index===0 && start+i===v.choice,color);
+    p.icon(g.icon, x + (g.serial ? 7 : 10), y + 3, 1.5, g.name);
+    if (g.locked) {
+      p.fill(x+2,y+3,12,12,navy);
+      p.label('锁',x+3,y+3,10,gold);
+    }
+    if (g.serial) {
+      const w=g.serial>=10?15:10;
+      p.fill(x+42-w,y+3,w,12,navy);
+      p.label(String(g.serial),x+41,y+3,9,white,'right');
+    }
     p.label(
-      g.traits ? forgeQuality(g.traits) : g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',
+      g.hunt ? huntQuality(g.hunt) : g.traits ? forgeQuality(g.traits) : g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',
       x + 22,
-      y + 32,
+      y + 28,
       10,
-      g.traits ? tint(g.traits) : g.owned ? cyan : gold,
+      color,
       'center',
     );
   });
@@ -136,9 +154,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
   if (!item) return;
   p.heading(item.icon, item.name, item.slot);
   p.lines(item.desc, 119, 4);
-  const outfit = index === 1 || index === 4;
-  if (outfit && v.equips[4]?.slot !== '未获得') p.button(A.action, '换上' + v.equips[4].name.split('（')[0]);
-  else if (v.sheathed && (index === 5 || index === 0)) p.button(A.action, '重新装备');
+  if (v.sheathed && (index === 5 || index === 0)) p.button(A.action, '重新装备');
   else p.button(A.action, item.equipped ? '已装备' : '尚未获得', false);
 }
 
@@ -166,7 +182,11 @@ export function drawBag(p: Paint, v: InventoryView) {
       p.fill(x + 2, y + 2, 13, 13, '#19505f');
       p.label('✓', x + 8, y + 2, 11, cyan, 'center');
     }
-    if (item.gear?.traits) {
+    if (item.gear?.hunt) {
+      const q=huntQuality(item.gear.hunt);
+      p.fill(x+3,y+30,38,12,navy);
+      p.label(q,x+22,y+30,10,qualityColors[q],'center');
+    } else if (item.gear?.traits) {
       p.fill(x + 3, y + 30, 38, 12, navy);
       p.label(forgeQuality(item.gear.traits), x + 22, y + 30, 10, tint(item.gear.traits), 'center');
     } else if (item.gear?.name.includes('·')) {
@@ -217,7 +237,7 @@ export function drawBag(p: Paint, v: InventoryView) {
       item.action === 'read'
         ? '阅读卷轴'
         : item.action === 'outfit'
-          ? '换上时装'
+          ? '换穿'
           : item.action === 'toggleWeapon'
             ? '重新装备'
             : '';

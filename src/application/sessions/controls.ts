@@ -40,11 +40,12 @@ export function createControls(
   function touchHudState(): TouchHudState {
     const skillState = (id: ActiveSkillId): TouchSkillState => {
       const def = ACTIVE_SKILL_BY_ID[id];
-      const cd = session.skillCdOf(id);
+      const shield = id === 'parry' && session.actions.shield;
+      const cd = shield ? 0 : session.skillCdOf(id);
       const cdMax = session.skillCooldown(id);
       const locked = !session.activeSkillUnlocked(id);
       const st: TouchSkillState = {
-        label: def.short,
+        label: shield === 'guard' ? '举盾' : def.short,
         icon: def.icon,
         cd,
         cdMax,
@@ -66,6 +67,7 @@ export function createControls(
       canInteract: session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
         ? session.dungeonExitPrompt() || (session.pages.canUndo() && session.items.ink > 0)
         : !!session.currentPrompt()),
+      attackFamily: session.weaponDef()?.family,
       attackLocked: !session.equipment.sword || !session.weaponDef(),
       potions: session.items.potion,
       brush: { ...skillState('rewrite'), label: '画笔' },
@@ -76,6 +78,7 @@ export function createControls(
   let repeating = false;
   function update(dt: number): void {
     session.simTick++;
+    if (session.mode !== 'play') session.actions?.lowerShield();
     if (session.mode !== 'play' || !session.input.isDown('j')) repeating = false;
     else if (session.pressed('j')) repeating = true;
     session.uiTime += dt;

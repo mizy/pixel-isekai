@@ -73,6 +73,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     starlight: int(sk.starlight, 0, 0, 3),
     gust: int(sk.gust, 0, 0, 3),
     crescent: int(sk.crescent, 0, 0, 3),
+    parry: int(sk.parry,0,0,3), dodge: int(sk.dodge,0,0,3),
   };
   const eq = rec(raw.equipment);
   const f0 = rec(raw.flags);

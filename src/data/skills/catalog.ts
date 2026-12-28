@@ -6,7 +6,7 @@ import type { SpellElement } from '../effects/presets';
 
 export const FIREBALL_LIFETIME = 1.15;
 
-export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent';
+export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge';
 
 export type ActiveSkillDef = Readonly<{
   id: ActiveSkillId;
@@ -109,6 +109,16 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     unlockHint: '持武器且觉醒度 Lv.2 解锁',
     desc: '大范围扇形斩击，重击退与长顿帧',
   },
+  {
+    id:'parry', name:'盾反', short:'盾反', icon:5, mp:0, cooldown:2, windup:0, recover:0.2,
+    color:'#9fefff', unlockHint:'通用 · 无武器限制',
+    desc:'短按 0.2 秒内挡一次，反击近身敌人。长按转为举盾，减伤 65%，松开解除。',
+  },
+  {
+    id:'dodge', name:'闪避', short:'闪避', icon:11, mp:0, cooldown:1.8, windup:0, recover:0.16,
+    color:'#adebff', unlockHint:'通用 · 无武器限制',
+    desc:'按方向闪避，静止时后撤。无敌 0.30 秒，无伤害。',
+  },
 ] satisfies ActiveSkillDef[]).map(skill => Object.freeze(skill)));
 
 export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
@@ -131,6 +141,7 @@ export const ACTIVE_SKILL_RANK_KEY = Object.freeze({
   starlight: 'starlight',
   gust: 'gust',
   crescent: 'crescent',
+  parry: 'parry', dodge: 'dodge',
 } as const);
 
 export function isActiveSkillId(v: unknown): v is ActiveSkillId {

@@ -1,8 +1,9 @@
 import { bossKit, work } from './workshop';
 import {
+  clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
   EMPTY_KIT, forgeQuality, type KitAction, type KitStyle, readKit, DEFAULT_OUTFIT_ID,
   DEFAULT_WEAPON_ID,
-  defaultWeaponLevels,
+  defaultWeaponLevels, isForgeWeapon, type WeaponLevels,
   MAX_REFINE,
   SPEAR_ROLLS, SPEAR_CAPACITY, weaponFinds, resolveWeaponStats,
   weaponCopies, COPY_START, COPY_CAPACITY, type ForgeTraits, type WeaponCopies, type Kit, type CopyId,
@@ -25,6 +26,9 @@ export function weaponCandidates(current: WeaponId | ''): readonly WeaponId[] {
   if (index < 0) return WEAPONS.map(w => w.id);
   const family = WEAPONS[index]!.family;
   const rest = [...WEAPONS.slice(index + 1), ...WEAPONS.slice(0, index)];
+  // Keep legacy quick-swap order even when new shop weapons are appended.
+  const shop = (w:typeof WEAPONS[number]) => w.id!==DEFAULT_WEAPON_ID && !isForgeWeapon(w.id);
+  rest.sort((a,b)=>Number(shop(a))-Number(shop(b)));
   return [...rest.filter(w => w.family === family), ...rest.filter(w => w.family !== family)].map(w => w.id);
 }
 export function nextWeaponId(current: WeaponId | '', option: number): WeaponId {
@@ -74,7 +78,7 @@ export type EquipmentSnapshot = Readonly<{
     outfit: OutfitId;
   }>;
   ownedWeapons: readonly WeaponId[];
-  levels: Readonly<Record<Exclude<WeaponId, 'apprentice_sword'>, number>>;
+  levels: Readonly<WeaponLevels>;
 }>;
 
 type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId; duplicate?: CopyId; traits?: ForgeTraits }>;
@@ -90,7 +94,7 @@ function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): Equip
   const copies = weaponCopies(saved, ownedWeapons, base.weapon);
   if (copies) {
     const selected = copies.items.find(i => i.serial === copies.selected);
-    levels = { ...levels, ...copies.base, ...(selected ? { [selected.id]: selected.rank } : {}) };
+    levels = { ...levels, ...copies.base, ...(selected && !isHuntWeapon(selected.id) ? { [selected.id]: selected.rank } : {}) };
   }
   let finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(raw, base.weapon) : undefined;
   if (finds && !finds.instances) {
@@ -139,7 +143,7 @@ export function createEquipment() {
   function collectKit(style:KitStyle,draw:()=>number){
     const {bag,item,gain}=bossKit(state.equipment.kit,style,draw);
     state=snapshot({...state,equipment:{...state.equipment,kit:bag}});
-    return (item?forgeQuality(item.traits)+style:'战装已满')+' · 印记+'+gain;
+    return (item?forgeQuality(item.traits)+clothingName(style):'衣裤栏已满')+' · 印记+'+gain;
   }
 
   function equip(fields: Partial<EquipmentSnapshot['equipment']>) {
@@ -216,6 +220,27 @@ export function createEquipment() {
     for (let i = COPY_START; i < COPY_START + COPY_CAPACITY; i++)
       if (!items.some(item => item.serial === i)) return i;
     return undefined;
+  }
+
+  // Six hunting slots and one extra boss-only slot. Do not consume a roll on overflow.
+  function collectHunt(id:HuntWeapon,source:'boss'|'elite',draw:()=>number) {
+    const before=state;
+    if(!isHuntWeapon(id)||!before.ownedWeapons.includes(DEFAULT_WEAPON_ID))return;
+    const {copies}=before.equipment;
+    const items=copies?.items??[];
+    const limit=HUNT_START+HUNT_CAPACITY+Number(source==='boss');
+    let serial=HUNT_START;
+    while(serial<limit && items.some(item=>item.serial===serial))serial++;
+    if(serial===limit)return;
+    const hunt=rollHuntWeapon(source,draw);
+    if(state!==before)return;
+    const {iron_sword,gale_dualblade}=before.levels;
+    const ownedWeapons=before.ownedWeapons.includes(id)?before.ownedWeapons:[...before.ownedWeapons,id];
+    state=snapshot({...before,ownedWeapons,equipment:{...before.equipment,copies:{
+      base:copies?.base??{iron_sword,gale_dualblade},selected:copies?.selected,
+      items:[{id,serial,hunt,rank:0},...items],
+    }}});
+    return state.equipment.copies?.items.find(item=>item.serial===serial);
   }
 
   function freeSpearSlot() {
@@ -329,7 +354,7 @@ export function createEquipment() {
       before.ownedWeapons.every((id) => owned.has(id)) &&
       (selected === undefined || owned.has(selected)) &&
       WEAPONS.every(({ id }) => {
-        if (id === 'apprentice_sword') return true;
+        if (!isForgeWeapon(id)) return true;
         const rank = levels[id];
         return Number.isInteger(rank) && rank >= 0 && rank <= MAX_REFINE && (!rank || owned.has(id));
       });
@@ -357,7 +382,7 @@ export function createEquipment() {
     cancelWork(){pending=undefined;},
     restore(value: EquipmentSnapshot) { state = snapshot(value); selected=0; pending=undefined; },
     grantWeapon,
-    collectSpear,
+    collectSpear, collectHunt,
     isLocked, setLocked, requestRemoval, pendingRemoval, confirmRemoval,
     cancelRemoval() { removal = undefined; },
     copySlot: freeCopySlot,
@@ -368,6 +393,8 @@ export function createEquipment() {
       const { id, roll, serial } = choice(option);
       const finds = state.equipment.finds;
       const copies = state.equipment.copies;
+      if (copies && isHuntWeapon(id))
+        return resolveWeaponStats(id,state.levels,undefined,copies.items.find(i=>i.serial===serial));
       if (copies && (id === 'iron_sword' || id === 'gale_dualblade')) {
         const copy = copies.items.find(i => i.serial === serial);
         return resolveWeaponStats(id, {...state.levels, [id]:copy?.rank ?? copies.base[id]}, undefined, copy);

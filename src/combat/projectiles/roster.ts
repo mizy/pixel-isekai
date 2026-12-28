@@ -34,7 +34,7 @@ export function createProjectileRoster(arena: CpuArena, capacity = 1024) {
           (crit !== undefined && typeof crit !== 'boolean') ||
           (owner !== undefined && owner !== 'player' && owner !== 'enemy') ||
           (element !== undefined && element !== 'fire' && element !== 'ice') ||
-          (kind !== undefined && kind !== 'fireball' && kind !== 'orb' && !(kind === 'shard' && owner === 'enemy')))
+          (kind !== undefined && kind !== 'fireball' && kind !== 'orb' && !(kind === 'arrow' && owner === 'player') && !(kind === 'shard' && owner === 'enemy')))
         throw new TypeError('Invalid projectile configuration');
     }
   }

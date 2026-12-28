@@ -15,6 +15,7 @@ function resettable(seed: number) {
 export function createRandomStreams(seed: number, forgeSeed = seed) {
   const combat = resettable(seed ^ 0x39d3);
   const forge = resettable(forgeSeed ^ 0x2bcd);
+  const hunt = resettable(forgeSeed ^ 0x351c);
   const loot = resettable(seed ^ 0x954a);
   const behavior = resettable(seed ^ 0xb073);
   const dropPhase = resettable(seed ^ 0xa15c);
@@ -24,6 +25,7 @@ export function createRandomStreams(seed: number, forgeSeed = seed) {
     dropProbe: () => stream(4242),
     combat: combat.sample,
     forge: forge.sample,
+    hunt: hunt.sample,
     loot: loot.sample,
     dropPhase: dropPhase.sample,
     behavior: behavior.sample,
@@ -31,6 +33,7 @@ export function createRandomStreams(seed: number, forgeSeed = seed) {
     reset() {
       combat.reset();
       forge.reset();
+      hunt.reset();
       loot.reset();
       dropPhase.reset();
       behavior.reset();

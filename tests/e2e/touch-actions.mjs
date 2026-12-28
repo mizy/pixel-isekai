@@ -10,7 +10,7 @@ const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 const errors = [];
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
-  for (const [width, height] of [[568, 320], [844, 390], [960, 540]]) {
+  for (const [width, height] of [[568, 320], [844, 390], ...(process.argv.includes("--phone") ? [] : [[960, 540]])]) {
     const touch = width !== 960;
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
     page.on('pageerror', e => errors.push(e.message));
@@ -55,16 +55,22 @@ try {
         return [r.x+r.w/2,r.y+r.h/2];
       };
       const [x,y]=center(rects.some(r=>r.id==='attack')?'attack':'interact');
-      const arc=['skill1','skill2','skill3'].map(id=>center(id));
+      const arc=['skill1','skill2','skill3','brush'].map(id=>center(id));
       const radii=arc.map(([u,v])=>Math.hypot(x-u,y-v));
       assert.ok(Math.max(...radii)-Math.min(...radii)<1);
-      assert.ok(Math.abs(arc[0][1]-y)<1 && Math.abs(arc[2][0]-x)<1);
-      assert.ok(arc[1][0]<x && arc[1][1]<y && Math.abs(x-arc[1][0]-y+arc[1][1])<1);
-      assert.ok(center('brush')[1]<arc[2][1]-12 && center('pause')[1]<55);
+      const angles=arc.map(([u,v])=>Math.atan2(y-v,x-u)*180/Math.PI);
+      angles.forEach((a,i)=>assert.ok(Math.abs(a-[-23,18,72,113][i])<.1,angles));
+      assert.ok(center('pause')[1]<55);
+      console.log(width, 'wheel', radii.map(Math.round), angles.map(Math.round));
       const brush = rects.find(r=>r.id==='brush');
       const scale = Math.min(width/480,height/270);
       const mapLeft = width/2 + 138*scale, mapRight = width/2 + 234*scale;
-      assert.ok(brush.x+brush.w<=mapLeft || brush.x>=mapRight || brush.y>=height/2+22*scale);
+      assert.ok(brush.x+brush.w<=mapLeft || brush.x>=mapRight || brush.y>=height/2-17*scale);
+      const size = rects.find(r=>r.id==='skill1').w;
+      assert.ok(radii.every(r=>r<=size*1.63));
+      for(const [i,[u,v]] of arc.entries()){
+        for(const [a,b] of arc.slice(i+1))assert.ok(Math.hypot(u-a,v-b)>=size+5);
+      }
       return brush;
     }
     await page.waitForTimeout(400);

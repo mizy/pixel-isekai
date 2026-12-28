@@ -4,6 +4,7 @@ export * from './buildings/anchors';
 export * from './characters/actors';
 export * from './equipment/outfits';
 export * from './equipment/weapons';
+export * from './equipment/hunt';
 export * from './equipment/kit';
 export * from './maps/discoveries';
 export * from './maps/places';

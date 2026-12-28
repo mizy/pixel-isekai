@@ -9,6 +9,11 @@ export const EMPTY_KIT: Kit = Object.freeze({items:Object.freeze([]),marks:0});
 export const KIT_COST = Object.freeze({craft:8, upgrade:6, gel:2, salvage:1, markLimit:999});
 export const armorStyle = (style:KitStyle) => style.endsWith('甲');
 
+// Save keys 甲/戒 and armor/ring predate the clothing slots. Keep old saves lossless.
+export function clothingName(style:KitStyle){
+  return style.slice(0,-1)+(armorStyle(style)?'衣':'裤');
+}
+
 export function readKit(raw:unknown):Kit|undefined {
   if(!raw||typeof raw!=='object')return;
   const value=raw as Kit;

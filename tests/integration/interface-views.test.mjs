@@ -180,10 +180,12 @@ test('渡口两种配方预览明确延迟奖励，失败提示不会遮掉不�
 test('装备行与换目标分界、空隙、焦点循环和同帧切换', () => {
   const panel = { choices: [{owned:true},{owned:false}], equips: [] };
   const actions = input => ui.inventoryIntents({...focus,panel}, input);
-  assert.deepEqual(actions(tap(55,139,'enter')), [{kind:'choose',option:0}]);
-  assert.deepEqual(actions(tap(56,139,'enter')), []);
-  assert.deepEqual(actions(tap(58,139)), [{kind:'choose',option:1}]);
-  assert.deepEqual(actions(tap(58,185)), []);
+  const [x,y,w,h]=ui.INV_UI.option(0),[next]=ui.INV_UI.option(1);
+  assert.deepEqual(actions(tap(x+w-1,y,'enter')), [{kind:'choose',option:0}]);
+  assert.deepEqual(actions(tap(x+w,y,'enter')), []);
+  assert.deepEqual(actions(tap(next,y)), [{kind:'choose',option:1}]);
+  assert.deepEqual(actions(tap(next,y+h)), []);
+  assert.deepEqual(actions(tap(next,y-1)), []);
   assert.deepEqual(actions(tap(58,50)), [{kind:'focus',index:1,sound:true}]);
   assert.deepEqual(actions(tap(255,214)), [{kind:'weapon'}]);
   assert.deepEqual(actions(tap(462,214)), []);
@@ -260,9 +262,12 @@ test('装备触控按钮与换目标命中区共用位置，消息只覆盖所�
   ui.drawInventoryPanel(phone.ctx, { panel: {}, icons: {} }, { ...view, touch: true, skillMsg: '金币不足' }, 0);
   assert.equal(phone.labels().at(-1), '金币不足');
   assert.ok(phone.labels().includes('× 关闭'));
-  const button = phone.boxes.find(([x, y, w, h]) => x === 12 && y === 139 && w === 44 && h === 46);
-  assert.ok(button);
-  assert.equal(ui.inventoryIntents({...focus,panel:view}, tap(button[0], button[1])).at(-1).kind, 'choose');
+  const [x,y,w,h]=ui.INV_UI.option(0);
+  // Both intersecting bars of the chamfered outline must match the interactive bounds.
+  for(const edge of [[x+2,y,w-4,h],[x,y+2,w,h-4]]){
+    assert.ok(phone.boxes.some(box=>edge.every((v,i)=>box[i]===v)));
+    assert.equal(ui.inventoryIntents({...focus,panel:view},tap(edge[0],edge[1])).at(-1).kind,'choose');
+  }
   const desktop = canvas();
   ui.drawInventoryPanel(desktop.ctx, { panel: {}, icons: {} }, view, 0);
   assert.ok(!desktop.labels().includes('× 关闭'));

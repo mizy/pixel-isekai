@@ -7,7 +7,7 @@ import { BOOTS_SPEED_BONUS } from './rules';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -60,7 +60,7 @@ export function createMovement(
       sprint: session.down('shift') || session.input.isSprinting(),
       boots: session.equipment.boots ? BOOTS_SPEED_BONUS : 0,
       stepBonus: session.stepBonus(),
-      attacking: p.attackT > 0,
+      attacking: p.attackT > 0 || session.actions.shield === 'guard',
     }, dt);
   }
 
