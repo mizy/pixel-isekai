@@ -1,0 +1,687 @@
+{
+  "schema": "pixel-isekai.interior-isekai-art-v1",
+  "scope": "standalone-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "sources": [
+    {
+      "file": "architecture-atlas.png",
+      "sha256": "e6fafe97ad98edf1aa50dc8ffd3e1645a714df72fa21c15ca4adf43418624375"
+    },
+    {
+      "file": "furniture-atlas.png",
+      "sha256": "f4f32f736e53a9f0380a4eb53ae7040c42c8efa35a8f6ab1752766b1e6c581b1"
+    },
+    {
+      "file": "style-reference.png",
+      "sha256": "f9b24ae59c8b09ba8f14d01d030145667a69ae705bffcccff7966b76476a1048"
+    }
+  ],
+  "assets": [
+    {
+      "id": "wall_plain",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        49,
+        51,
+        269,
+        279
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 68
+      },
+      "artWidth": 64,
+      "artHeight": 66,
+      "file": "wall_plain.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_window",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        412,
+        51,
+        268,
+        279
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 71,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 69
+      },
+      "artWidth": 64,
+      "artHeight": 67,
+      "file": "wall_window.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_open_arch",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        773,
+        51,
+        270,
+        279
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 68
+      },
+      "artWidth": 64,
+      "artHeight": 66,
+      "file": "wall_open_arch.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "column",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        1224,
+        36,
+        79,
+        301
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 73,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 71
+      },
+      "artWidth": 18,
+      "artHeight": 69,
+      "file": "column.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "rail",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        33,
+        480,
+        300,
+        144
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 35,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 33
+      },
+      "artWidth": 64,
+      "artHeight": 31,
+      "file": "rail.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "rail_corner",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        405,
+        446,
+        284,
+        200
+      ],
+      "logicalWidth": 60,
+      "logicalHeight": 43,
+      "pad": 2,
+      "anchor": {
+        "x": 30,
+        "y": 41
+      },
+      "artWidth": 56,
+      "artHeight": 39,
+      "file": "rail_corner.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stair_up_north",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        762,
+        411,
+        288,
+        268
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 64,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 62
+      },
+      "artWidth": 64,
+      "artHeight": 60,
+      "file": "stair_up_north.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stair_landing",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        1122,
+        472,
+        292,
+        173
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 42,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 40
+      },
+      "artWidth": 64,
+      "artHeight": 38,
+      "file": "stair_landing.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "high_arch_moon_deer",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        29,
+        764,
+        306,
+        280
+      ],
+      "logicalWidth": 76,
+      "logicalHeight": 70,
+      "pad": 2,
+      "anchor": {
+        "x": 38,
+        "y": 68
+      },
+      "artWidth": 72,
+      "artHeight": 66,
+      "file": "high_arch_moon_deer.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wood_door",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        466,
+        752,
+        160,
+        300
+      ],
+      "logicalWidth": 36,
+      "logicalHeight": 64,
+      "pad": 2,
+      "anchor": {
+        "x": 18,
+        "y": 62
+      },
+      "artWidth": 32,
+      "artHeight": 60,
+      "file": "wood_door.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "crystal_pendant",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        842,
+        756,
+        125,
+        281
+      ],
+      "logicalWidth": 23,
+      "logicalHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 45
+      },
+      "artWidth": 19,
+      "artHeight": 43,
+      "file": "crystal_pendant.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "wall_lantern",
+      "kind": "architecture",
+      "source": 0,
+      "sourceBBox": [
+        1197,
+        797,
+        139,
+        218
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 32,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 30
+      },
+      "artWidth": 18,
+      "artHeight": 28,
+      "file": "wall_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "round_table",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        45,
+        78,
+        268,
+        244
+      ],
+      "logicalWidth": 44,
+      "logicalHeight": 40,
+      "pad": 2,
+      "anchor": {
+        "x": 22,
+        "y": 38
+      },
+      "artWidth": 40,
+      "artHeight": 36,
+      "file": "round_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chair_front",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        456,
+        80,
+        173,
+        242
+      ],
+      "logicalWidth": 26,
+      "logicalHeight": 35,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 33
+      },
+      "artWidth": 22,
+      "artHeight": 31,
+      "file": "chair_front.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bench",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        746,
+        145,
+        312,
+        150
+      ],
+      "logicalWidth": 52,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 26,
+        "y": 25
+      },
+      "artWidth": 48,
+      "artHeight": 23,
+      "file": "bench.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "double_bed",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        1125,
+        40,
+        277,
+        323
+      ],
+      "logicalWidth": 59,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 29,
+        "y": 66
+      },
+      "artWidth": 55,
+      "artHeight": 64,
+      "file": "double_bed.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bookcase",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        47,
+        389,
+        269,
+        326
+      ],
+      "logicalWidth": 51,
+      "logicalHeight": 61,
+      "pad": 2,
+      "anchor": {
+        "x": 25,
+        "y": 59
+      },
+      "artWidth": 47,
+      "artHeight": 57,
+      "file": "bookcase.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "potion_cabinet",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        408,
+        390,
+        267,
+        331
+      ],
+      "logicalWidth": 51,
+      "logicalHeight": 62,
+      "pad": 2,
+      "anchor": {
+        "x": 25,
+        "y": 60
+      },
+      "artWidth": 47,
+      "artHeight": 58,
+      "file": "potion_cabinet.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bar_counter",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        723,
+        488,
+        357,
+        187
+      ],
+      "logicalWidth": 100,
+      "logicalHeight": 54,
+      "pad": 2,
+      "anchor": {
+        "x": 50,
+        "y": 52
+      },
+      "artWidth": 96,
+      "artHeight": 50,
+      "file": "bar_counter.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chest_drawer",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        1141,
+        433,
+        252,
+        271
+      ],
+      "logicalWidth": 44,
+      "logicalHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 22,
+        "y": 45
+      },
+      "artWidth": 40,
+      "artHeight": 43,
+      "file": "chest_drawer.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "hearth",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        31,
+        788,
+        297,
+        252
+      ],
+      "logicalWidth": 56,
+      "logicalHeight": 48,
+      "pad": 2,
+      "anchor": {
+        "x": 28,
+        "y": 46
+      },
+      "artWidth": 52,
+      "artHeight": 44,
+      "file": "hearth.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chest_small",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        387,
+        885,
+        116,
+        120
+      ],
+      "logicalWidth": 24,
+      "logicalHeight": 25,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 23
+      },
+      "artWidth": 20,
+      "artHeight": 21,
+      "file": "chest_small.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "chest_large",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        510,
+        846,
+        186,
+        163
+      ],
+      "logicalWidth": 38,
+      "logicalHeight": 34,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 32
+      },
+      "artWidth": 34,
+      "artHeight": 30,
+      "file": "chest_large.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "flower_planter",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        769,
+        777,
+        246,
+        251
+      ],
+      "logicalWidth": 27,
+      "logicalHeight": 27,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 25
+      },
+      "artWidth": 23,
+      "artHeight": 23,
+      "file": "flower_planter.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "writing_desk",
+      "kind": "furniture",
+      "source": 1,
+      "sourceBBox": [
+        1070,
+        770,
+        347,
+        259
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 52,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 50
+      },
+      "artWidth": 64,
+      "artHeight": 48,
+      "file": "writing_desk.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "floor_honey_wood",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_honey_wood.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_pale_wood",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_pale_wood.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_gray_stone",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_gray_stone.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_cream_tile",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_cream_tile.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "floor_teal_tile",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_teal_tile.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    }
+  ]
+}
