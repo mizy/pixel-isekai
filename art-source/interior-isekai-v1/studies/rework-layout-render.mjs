@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
 import { compactIsekaiHTML } from '../../../scripts/interior-isekai-compact-preview.mjs';
 import { chromium } from 'playwright-core';
 export async function renderStudy(dir) {
-const repo=path.resolve(dir,'../../../../..');
+const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const layout=JSON.parse(fs.readFileSync(path.join(dir,'layout.json'),'utf8'));
 const root=path.join(repo,'art-source/interior-isekai-v1/baked');
 const spec=JSON.parse(fs.readFileSync(path.join(root,'interior-art.json'),'utf8'));
@@ -37,7 +38,8 @@ function drawRefined(mode){
  const entries=[...refined.props.map(p=>({...p,x:p.at[0],y:p.at[1]})),{actor:'hero',x:pos[0],y:pos[1],dir:'up'}].sort((a,b)=>a.y-b.y);
  for(const e of entries){if(e.actor)person(e.x,e.y,e.dir);else{prop(e.id,e.x,e.y);for(const p of e.top??[])put(p.id,...p.at)}}
  front(space);
- if(refined.atmosphere){c.fillStyle=refined.atmosphere;c.fillRect(x-12,y-68,w+24,h+79)}
+ if(refined.desaturate){c.save();c.globalCompositeOperation='saturation';c.globalAlpha=refined.desaturate;c.fillStyle='#888';c.fillRect(0,0,480,252);c.restore()}
+ if(refined.atmosphere){c.fillStyle=refined.atmosphere;c.fillRect(0,0,480,252)}
  c.globalCompositeOperation='screen';
  for(const l of refined.lights){const [x,y]=l.at,r=l.radius,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,l.color);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
  c.globalCompositeOperation='source-over';

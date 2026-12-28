@@ -1,0 +1,201 @@
+{
+  "scope": "offline-art-study-only",
+  "id": "forgotten-atelier-color-hall-v2",
+  "atelierProps": true,
+  "canvas": [
+    480,
+    270
+  ],
+  "floor": [
+    80,
+    80,
+    320,
+    152
+  ],
+  "floorMaterial": "floor_tower_lavender_stone",
+  "door": {
+    "at": [
+      240,
+      232
+    ],
+    "width": 44
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "rugs": [
+    {
+      "rect": [
+        198,
+        103,
+        84,
+        118
+      ],
+      "color": "#596c91"
+    },
+    {
+      "rect": [
+        93,
+        171,
+        78,
+        46
+      ],
+      "color": "#786487"
+    },
+    {
+      "rect": [
+        309,
+        171,
+        79,
+        46
+      ],
+      "color": "#557b81"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "wall_lantern",
+      "at": [
+        135,
+        78
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "crystal_pendant",
+      "at": [
+        241,
+        82
+      ],
+      "scale": 0.85
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        345,
+        78
+      ],
+      "scale": 0.82
+    }
+  ],
+  "props": [
+    {
+      "id": "atelier_easel_blank",
+      "at": [
+        125,
+        150
+      ]
+    },
+    {
+      "id": "atelier_canvas_stack",
+      "at": [
+        177,
+        136
+      ]
+    },
+    {
+      "id": "atelier_easel_landscape",
+      "at": [
+        240,
+        157
+      ]
+    },
+    {
+      "id": "atelier_pigment_rack",
+      "at": [
+        305,
+        136
+      ]
+    },
+    {
+      "id": "atelier_easel_blank",
+      "at": [
+        355,
+        148
+      ]
+    },
+    {
+      "id": "atelier_supply_chest",
+      "at": [
+        131,
+        197
+      ]
+    },
+    {
+      "id": "chair_front",
+      "at": [
+        130,
+        219
+      ]
+    },
+    {
+      "id": "atelier_drawing_mannequins",
+      "at": [
+        346,
+        197
+      ]
+    },
+    {
+      "id": "flower_planter",
+      "at": [
+        385,
+        218
+      ]
+    }
+  ],
+  "entry": [
+    240,
+    216
+  ],
+  "bedside": [
+    240,
+    184
+  ],
+  "writing": [
+    296,
+    205
+  ],
+  "layoutIntent": {
+    "hall": "中央完成画幅为恢复色彩的视觉信标，两侧展示未完成画框、颜料与人偶。两态只改变场景颜色与光照，不改变原素材、几何、摆件、入口、站位。"
+  },
+  "caption": "遗忘画室 · 吞色厅 · 褪色态",
+  "desaturate": 0.82,
+  "atmosphere": "rgba(40,49,79,.22)",
+  "lights": [
+    {
+      "at": [
+        240,
+        116
+      ],
+      "radius": 72,
+      "color": "rgba(113,154,205,.15)"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "scope": "offline-art-study-only",
+  "id": "forgotten-atelier-gallery-corridor-v2",
+  "caption": "遗忘画室 · 深处画廊 · 离线组合预览",
+  "atelierProps": true,
+  "canvas": [
+    480,
+    270
+  ],
+  "floor": [
+    48,
+    104,
+    384,
+    128
+  ],
+  "floorMaterial": "floor_tower_lavender_stone",
+  "door": {
+    "at": [
+      104,
+      232
+    ],
+    "width": 44
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "rugs": [
+    {
+      "rect": [
+        77,
+        170,
+        335,
+        38
+      ],
+      "color": "#595d7b"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "wall_lantern",
+      "at": [
+        126,
+        100
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        251,
+        100
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        407,
+        100
+      ],
+      "scale": 0.82
+    }
+  ],
+  "props": [
+    {
+      "id": "atelier_canvas_stack",
+      "at": [
+        83,
+        151
+      ]
+    },
+    {
+      "id": "atelier_easel_blank",
+      "at": [
+        140,
+        161
+      ]
+    },
+    {
+      "id": "atelier_easel_landscape",
+      "at": [
+        203,
+        163
+      ]
+    },
+    {
+      "id": "atelier_supply_chest",
+      "at": [
+        265,
+        151
+      ]
+    },
+    {
+      "id": "atelier_drawing_mannequins",
+      "at": [
+        327,
+        161
+      ]
+    },
+    {
+      "id": "atelier_pigment_rack",
+      "at": [
+        398,
+        156
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        203,
+        216
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        322,
+        216
+      ]
+    },
+    {
+      "id": "flower_planter",
+      "at": [
+        406,
+        217
+      ]
+    }
+  ],
+  "atmosphere": "rgba(47,43,76,.16)",
+  "lights": [
+    {
+      "at": [
+        128,
+        125
+      ],
+      "radius": 50,
+      "color": "rgba(235,172,98,.13)"
+    },
+    {
+      "at": [
+        250,
+        125
+      ],
+      "radius": 43,
+      "color": "rgba(232,158,90,.14)"
+    },
+    {
+      "at": [
+        379,
+        124
+      ],
+      "radius": 57,
+      "color": "rgba(109,164,229,.17)"
+    }
+  ],
+  "entry": [
+    104,
+    216
+  ],
+  "bedside": [
+    241,
+    190
+  ],
+  "writing": [
+    389,
+    190
+  ],
+  "layoutIntent": {
+    "corridor": "不同于方形室内：宽浅横向画廊，墙边依次展示习作、绘画模型与画材。横向紫灰地毯引导长距离视线，南墙边休息长椅不遮住中轴。"
+  }
+}
