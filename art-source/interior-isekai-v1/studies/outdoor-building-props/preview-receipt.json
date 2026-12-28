@@ -1,0 +1,451 @@
+{
+  "scope": "offline candidate replaces exactly one source decoration job per footprint; no world mutation",
+  "cases": [
+    {
+      "id": "waystation",
+      "tile": [
+        166,
+        223
+      ],
+      "assets": [
+        "wayside_inn_blue",
+        "wayside_freight_shed"
+      ],
+      "night": true,
+      "modes": [
+        {
+          "name": "waystation-day-source.png",
+          "after": false,
+          "night": false,
+          "camera": [
+            2424,
+            3441,
+            480,
+            270
+          ],
+          "replacements": [
+            {
+              "id": "wayside_inn_blue",
+              "job": "scenery:18",
+              "x": 2656,
+              "y": 3552,
+              "source": {
+                "id": "scenery:18",
+                "x": 2598,
+                "y": 3466,
+                "width": 119,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                163,
+                218,
+                6,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 163,
+                "tz": 218,
+                "tw": 6,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 100,
+                "artHeight": 69,
+                "anchor": {
+                  "x": 52,
+                  "y": 71
+                }
+              }
+            },
+            {
+              "id": "wayside_freight_shed",
+              "job": "scenery:19",
+              "x": 2776,
+              "y": 3552,
+              "source": {
+                "id": "scenery:19",
+                "x": 2726,
+                "y": 3466,
+                "width": 103,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                171,
+                218,
+                5,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 171,
+                "tz": 218,
+                "tw": 5,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 84,
+                "artHeight": 63,
+                "anchor": {
+                  "x": 44,
+                  "y": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "waystation-day-candidate.png",
+          "after": true,
+          "night": false,
+          "camera": [
+            2424,
+            3441,
+            480,
+            270
+          ],
+          "replacements": [
+            {
+              "id": "wayside_inn_blue",
+              "job": "scenery:18",
+              "x": 2656,
+              "y": 3552,
+              "source": {
+                "id": "scenery:18",
+                "x": 2598,
+                "y": 3466,
+                "width": 119,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                163,
+                218,
+                6,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 163,
+                "tz": 218,
+                "tw": 6,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 100,
+                "artHeight": 69,
+                "anchor": {
+                  "x": 52,
+                  "y": 71
+                }
+              }
+            },
+            {
+              "id": "wayside_freight_shed",
+              "job": "scenery:19",
+              "x": 2776,
+              "y": 3552,
+              "source": {
+                "id": "scenery:19",
+                "x": 2726,
+                "y": 3466,
+                "width": 103,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                171,
+                218,
+                5,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 171,
+                "tz": 218,
+                "tw": 5,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 84,
+                "artHeight": 63,
+                "anchor": {
+                  "x": 44,
+                  "y": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "waystation-night-source.png",
+          "after": false,
+          "night": true,
+          "camera": [
+            2424,
+            3441,
+            480,
+            270
+          ],
+          "replacements": [
+            {
+              "id": "wayside_inn_blue",
+              "job": "scenery:18",
+              "x": 2656,
+              "y": 3552,
+              "source": {
+                "id": "scenery:18",
+                "x": 2598,
+                "y": 3466,
+                "width": 119,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                163,
+                218,
+                6,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 163,
+                "tz": 218,
+                "tw": 6,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 100,
+                "artHeight": 69,
+                "anchor": {
+                  "x": 52,
+                  "y": 71
+                }
+              }
+            },
+            {
+              "id": "wayside_freight_shed",
+              "job": "scenery:19",
+              "x": 2776,
+              "y": 3552,
+              "source": {
+                "id": "scenery:19",
+                "x": 2726,
+                "y": 3466,
+                "width": 103,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                171,
+                218,
+                5,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 171,
+                "tz": 218,
+                "tw": 5,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 84,
+                "artHeight": 63,
+                "anchor": {
+                  "x": 44,
+                  "y": 65
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "waystation-night-candidate.png",
+          "after": true,
+          "night": true,
+          "camera": [
+            2424,
+            3441,
+            480,
+            270
+          ],
+          "replacements": [
+            {
+              "id": "wayside_inn_blue",
+              "job": "scenery:18",
+              "x": 2656,
+              "y": 3552,
+              "source": {
+                "id": "scenery:18",
+                "x": 2598,
+                "y": 3466,
+                "width": 119,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                163,
+                218,
+                6,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 163,
+                "tz": 218,
+                "tw": 6,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 100,
+                "artHeight": 69,
+                "anchor": {
+                  "x": 52,
+                  "y": 71
+                }
+              }
+            },
+            {
+              "id": "wayside_freight_shed",
+              "job": "scenery:19",
+              "x": 2776,
+              "y": 3552,
+              "source": {
+                "id": "scenery:19",
+                "x": 2726,
+                "y": 3466,
+                "width": 103,
+                "height": 97,
+                "sortY": 3552
+              },
+              "footprint": [
+                171,
+                218,
+                5,
+                4
+              ],
+              "sourceBuilding": {
+                "tx": 171,
+                "tz": 218,
+                "tw": 5,
+                "th": 4
+              },
+              "asset": {
+                "artWidth": 84,
+                "artHeight": 63,
+                "anchor": {
+                  "x": 44,
+                  "y": 65
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herb-shed",
+      "tile": [
+        145,
+        195
+      ],
+      "assets": [
+        "herb_drying_shed"
+      ],
+      "night": false,
+      "modes": [
+        {
+          "name": "herb-shed-day-source.png",
+          "after": false,
+          "night": false,
+          "camera": [
+            2088,
+            2993,
+            480,
+            270
+          ],
+          "replacements": [
+            {
+              "id": "herb_drying_shed",
+              "job": "scenery:20",
+              "x": 2448,
+              "y": 3184,
+              "source": {
+                "id": "scenery:20",
+                "x": 2406,
+                "y": 3121,
+                "width": 86,
+                "height": 73,
+                "sortY": 3184
+              },
+              "footprint": [
+                151,
+                196,
+                4,
+                3
+              ],
+              "sourceBuilding": {
+                "tx": 151,
+                "tz": 196,
+                "tw": 4,
+                "th": 3
+              },
+              "asset": {
+                "artWidth": 68,
+                "artHeight": 46,
+                "anchor": {
+                  "x": 36,
+                  "y": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "herb-shed-day-candidate.png",
+          "after": true,
+          "night": false,
+          "camera": [
+            2088,
+            2993,
+            480,
+            270
+          ],
+          "replacements": [
+            {
+              "id": "herb_drying_shed",
+              "job": "scenery:20",
+              "x": 2448,
+              "y": 3184,
+              "source": {
+                "id": "scenery:20",
+                "x": 2406,
+                "y": 3121,
+                "width": 86,
+                "height": 73,
+                "sortY": 3184
+              },
+              "footprint": [
+                151,
+                196,
+                4,
+                3
+              ],
+              "sourceBuilding": {
+                "tx": 151,
+                "tz": 196,
+                "tw": 4,
+                "th": 3
+              },
+              "asset": {
+                "artWidth": 68,
+                "artHeight": 46,
+                "anchor": {
+                  "x": 36,
+                  "y": 48
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
