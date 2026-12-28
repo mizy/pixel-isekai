@@ -68,12 +68,6 @@ export function createLandmarkInteraction(
             : '铁砧上的火星落在石板上，烫出一个方方正正的小坑。',
         ]);
         return;
-      case 'tower_door':
-        session.say('星辉魔法塔', 4, [
-          '星辉魔法塔的符文门泛着微光，门内传来书页翻动的声音。',
-          '学徒法师露娜就在塔前的石阶旁，她愿意教你火球——不过得先让她看看星辉认不认你。',
-        ]);
-        return;
       case 'portal':
         if (session.flags.epilogue && session.quest.stage===ST.EPILOGUE) {
           session.openValleyGate();

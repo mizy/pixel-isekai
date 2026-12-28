@@ -1,0 +1,43 @@
+{
+  "id": "star-tower",
+  "scope": "native-interior-art",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "canvasSize": [320, 256],
+  "previewOffset": [80, 0],
+  "floor": [16, 80, 288, 160],
+  "floorMaterial": "floor_tower_lavender_stone",
+  "door": {"at": [160, 240], "width": 48},
+  "entry": [160, 218],
+  "service": [196, 178],
+  "actors": {"luna": [196, 142]},
+  "exterior": {"building":[144,170,6,8],"entry":[146.6,178.6],"luna":[151,179.2],"note":"Existing exterior tower door and Luna. Teaching uses the original resident and spell owner."},
+  "walls": [["wall_north_panel",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32],["wall_north_panel",64],["wall_north_run",32]],
+  "staticArchitecture": ["wall_west_run","wall_east_run","wall_west_end","wall_east_end","column","wall_foreground_cutaway"],
+  "rugs": [
+    {"rect":[121,162,78,67],"color":"#756399"},
+    {"rect":[204,154,84,55],"color":"#5e8296"}
+  ],
+  "wallHangs": [
+    {"id":"tower_celestial_relief","at":[210,79],"scale":1},
+    {"id":"tower_vial_shelf","at":[265,90],"scale":1},
+    {"id":"wall_lantern","at":[20,97],"scale":0.8},
+    {"id":"wall_lantern","at":[295,97],"scale":0.8}
+  ],
+  "props": [
+    {"id":"tower_spellbook_shelf","at":[53,142]},
+    {"id":"tower_teaching_lectern","at":[148,155],"top":[{"id":"tower_open_spellbook","at":[148,121]}]},
+    {"id":"tower_armillary","at":[252,140]},
+    {"id":"tower_crystal_pedestal","at":[87,195]},
+    {"id":"tower_study_table","at":[248,186],"top":[{"id":"tower_quill_scroll","at":[231,159]},{"id":"tower_crystal_tray","at":[263,161]}]},
+    {"id":"tower_scroll_crate","at":[43,220]},
+    {"id":"tower_gem_lantern","at":[291,220]},
+    {"id":"tower_gem_lantern","at":[28,162],"scale":0.8}
+  ],
+  "lights": [
+    {"at":[87,166],"radius":50,"color":"rgba(69,218,222,.20)"},
+    {"at":[291,190],"radius":42,"color":"rgba(74,219,229,.16)"},
+    {"at":[28,144],"radius":46,"color":"rgba(114,177,245,.14)"}
+  ],
+  "notes":["Accessible introductory teaching hall; no fake stair or extra floors. Teacher, spell entitlement and state belong to original Luna dialogue."]
+}

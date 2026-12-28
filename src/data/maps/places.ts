@@ -68,6 +68,7 @@ export const INTERIORS = freezeData({
   'moon-deer-tavern': { door: 'tavern_door', name: '醉月鹿酒馆' },
   'morningstar-guild': { door: 'guild_door', name: '晨星冒险者公会' },
   'morningstar-smithy': { door: 'smithy_door', name: '晨星铁匠铺' },
+  'star-tower': { door: 'tower_door', name: '星辉魔法塔' },
 } as const);
 export type InteriorId = keyof typeof INTERIORS;
 export function isInteriorId(value: unknown): value is InteriorId {

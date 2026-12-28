@@ -26,7 +26,8 @@ export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
   paintInteriorArt(ctx,art,room,actors);
   if(room.id==='moon-deer-tavern'){const [rx,ry]=room.actors.rosa;drawText(ctx,'罗莎 · 热汤',rx,ry-42,9,'#ffedbf','center',700);}
   else if(room.id==='morningstar-guild'){const [mx,my]=room.actors.mira;drawText(ctx,'米拉 · 接待',mx,my-42,9,'#ffedbf','center',700);}
-  else {const [gx,gy]=room.actors.geln;drawText(ctx,'格伦 · 铁匠',gx,gy-42,9,'#ffedbf','center',700);}
+  else if(room.id==='morningstar-smithy'){const [gx,gy]=room.actors.geln;drawText(ctx,'格伦 · 铁匠',gx,gy-42,9,'#ffedbf','center',700);}
+  else {const [lx,ly]=room.actors.luna;drawText(ctx,'露娜 · 魔法教学',lx,ly-42,9,'#ffedbf','center',700);}
   drawText(ctx,'▼ 回镇',room.door.at[0],room.door.at[1]+7,9,'#ffedbf','center',700);
   ctx.restore();
 }

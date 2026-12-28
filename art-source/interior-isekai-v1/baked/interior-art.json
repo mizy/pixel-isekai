@@ -35,6 +35,10 @@
     {
       "file": "smithy-specialty-atlas.png",
       "sha256": "5083c5d570be733cba6ce2802b1e82e978d1f81094878580fb54f684ba200eb5"
+    },
+    {
+      "file": "tower-specialty-atlas.png",
+      "sha256": "a7be12bb944c03eaed8732927abd1903dc1c934a79462a3b31561fcccd5438a4"
     }
   ],
   "assets": [
@@ -1934,6 +1938,312 @@
       "artWidth": 48,
       "artHeight": 32,
       "file": "floor_smithy_worn_stone.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "repeat": true
+    },
+    {
+      "id": "tower_celestial_relief",
+      "kind": "wall-decor",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        78,
+        51,
+        220,
+        301
+      ],
+      "logicalWidth": 32,
+      "logicalHeight": 42,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 40
+      },
+      "artWidth": 28,
+      "artHeight": 38,
+      "file": "tower_celestial_relief.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_spellbook_shelf",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        408,
+        40,
+        276,
+        348
+      ],
+      "logicalWidth": 49,
+      "logicalHeight": 61,
+      "pad": 2,
+      "anchor": {
+        "x": 24,
+        "y": 59
+      },
+      "artWidth": 45,
+      "artHeight": 57,
+      "file": "tower_spellbook_shelf.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_teaching_lectern",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        798,
+        116,
+        227,
+        261
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 42
+      },
+      "artWidth": 35,
+      "artHeight": 40,
+      "file": "tower_teaching_lectern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_armillary",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        1141,
+        36,
+        255,
+        347
+      ],
+      "logicalWidth": 40,
+      "logicalHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 51
+      },
+      "artWidth": 36,
+      "artHeight": 49,
+      "file": "tower_armillary.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_crystal_pedestal",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        110,
+        415,
+        144,
+        282
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 51,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 49
+      },
+      "artWidth": 24,
+      "artHeight": 47,
+      "file": "tower_crystal_pedestal.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_study_table",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        354,
+        463,
+        384,
+        218
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 40,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 38
+      },
+      "artWidth": 64,
+      "artHeight": 36,
+      "file": "tower_study_table.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_open_spellbook",
+      "kind": "prop",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        771,
+        462,
+        313,
+        203
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "artWidth": 24,
+      "artHeight": 16,
+      "file": "tower_open_spellbook.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_quill_scroll",
+      "kind": "prop",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        1154,
+        422,
+        231,
+        268
+      ],
+      "logicalWidth": 22,
+      "logicalHeight": 25,
+      "pad": 2,
+      "anchor": {
+        "x": 11,
+        "y": 23
+      },
+      "artWidth": 18,
+      "artHeight": 21,
+      "file": "tower_quill_scroll.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_scroll_crate",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        61,
+        767,
+        248,
+        256
+      ],
+      "logicalWidth": 29,
+      "logicalHeight": 30,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 28
+      },
+      "artWidth": 25,
+      "artHeight": 26,
+      "file": "tower_scroll_crate.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_vial_shelf",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        405,
+        744,
+        280,
+        288
+      ],
+      "logicalWidth": 46,
+      "logicalHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 45
+      },
+      "artWidth": 42,
+      "artHeight": 43,
+      "file": "tower_vial_shelf.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_gem_lantern",
+      "kind": "furniture",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        851,
+        716,
+        113,
+        331
+      ],
+      "logicalWidth": 18,
+      "logicalHeight": 45,
+      "pad": 2,
+      "anchor": {
+        "x": 9,
+        "y": 43
+      },
+      "artWidth": 14,
+      "artHeight": 41,
+      "file": "tower_gem_lantern.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tower_crystal_tray",
+      "kind": "prop",
+      "family": "star-tower",
+      "source": 8,
+      "sourceBBox": [
+        1125,
+        812,
+        264,
+        180
+      ],
+      "logicalWidth": 26,
+      "logicalHeight": 19,
+      "pad": 2,
+      "anchor": {
+        "x": 13,
+        "y": 17
+      },
+      "artWidth": 22,
+      "artHeight": 15,
+      "file": "tower_crystal_tray.png",
+      "hdScale": 3,
+      "collision": "not-defined"
+    },
+    {
+      "id": "floor_tower_lavender_stone",
+      "kind": "floor-pattern",
+      "source": null,
+      "logicalWidth": 48,
+      "logicalHeight": 32,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "artWidth": 48,
+      "artHeight": 32,
+      "file": "floor_tower_lavender_stone.png",
       "hdScale": 3,
       "collision": "not-defined",
       "repeat": true

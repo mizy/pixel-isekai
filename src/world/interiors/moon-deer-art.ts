@@ -2,6 +2,7 @@
 import source from './moon-deer-layout.json';
 import guildSource from './morningstar-guild-layout.json';
 import smithySource from './morningstar-smithy-layout.json';
+import towerSource from './star-tower-layout.json';
 import type { InteriorId } from '../../data';
 export type InteriorArtImage = Readonly<{ img: CanvasImageSource; logicalWidth: number; logicalHeight: number; artWidth: number; artHeight: number; pad:number; anchor: Readonly<{x:number;y:number}> }>;
 export type InteriorArtImages = Readonly<Record<string, InteriorArtImage>>;
@@ -16,6 +17,7 @@ export type InteriorArtLayout = Readonly<{
 export type MoonDeerArtLayout = InteriorArtLayout & Readonly<{id:'moon-deer-tavern';actors:Readonly<Record<'rosa'|'pip',Point>>;kitchen:NonNullable<InteriorArtLayout['kitchen']>;exterior:Readonly<{building:readonly number[];entry:Point;rosa:Point;pip:Point;note:string}>;designNotes:readonly string[]}>;
 export type GuildArtLayout = InteriorArtLayout & Readonly<{id:'morningstar-guild';actors:Readonly<Record<'mira',Point>>;quest:Point}>;
 export type SmithyArtLayout = InteriorArtLayout & Readonly<{id:'morningstar-smithy';actors:Readonly<Record<'geln',Point>>;forge:Point}>;
+export type TowerArtLayout = InteriorArtLayout & Readonly<{id:'star-tower';actors:Readonly<Record<'luna',Point>>}>;
 function freeze<T>(value:T):T {
  if(value!==null&&typeof value==='object'&&!Object.isFrozen(value)){
   for(const child of Object.values(value))freeze(child);
@@ -31,13 +33,16 @@ export const MORNINGSTAR_GUILD_ART_LAYOUT=freeze(guildSource as unknown as Guild
 export const MORNINGSTAR_GUILD_ART_PATH='assets/ai/interiors/morningstar-guild/';
 export const MORNINGSTAR_SMITHY_ART_LAYOUT=freeze(smithySource as unknown as SmithyArtLayout);
 export const MORNINGSTAR_SMITHY_ART_PATH='assets/ai/interiors/morningstar-smithy/';
+export const STAR_TOWER_ART_LAYOUT=freeze(towerSource as unknown as TowerArtLayout);
+export const STAR_TOWER_ART_PATH='assets/ai/interiors/star-tower/';
 export function interiorArtIds(layout:InteriorArtLayout){return Object.freeze([...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(p=>p.id),...layout.props.flatMap(p=>[p.id,...(p.top??[]).map(t=>t.id)])])].sort())}
 export const MOON_DEER_ART_IDS=interiorArtIds(MOON_DEER_ART_LAYOUT);
 export const MORNINGSTAR_GUILD_ART_IDS=interiorArtIds(MORNINGSTAR_GUILD_ART_LAYOUT);
 export const MORNINGSTAR_SMITHY_ART_IDS=interiorArtIds(MORNINGSTAR_SMITHY_ART_LAYOUT);
-const idsByRoom=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_IDS,'morningstar-guild':MORNINGSTAR_GUILD_ART_IDS,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_IDS});
-export const INTERIOR_ART_LAYOUTS=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_LAYOUT,'morningstar-guild':MORNINGSTAR_GUILD_ART_LAYOUT,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_LAYOUT});
-export const INTERIOR_ART_SOURCES=freeze({'moon-deer-tavern':{ids:MOON_DEER_ART_IDS,path:MOON_DEER_ART_PATH},'morningstar-guild':{ids:MORNINGSTAR_GUILD_ART_IDS,path:MORNINGSTAR_GUILD_ART_PATH},'morningstar-smithy':{ids:MORNINGSTAR_SMITHY_ART_IDS,path:MORNINGSTAR_SMITHY_ART_PATH}});
+export const STAR_TOWER_ART_IDS=interiorArtIds(STAR_TOWER_ART_LAYOUT);
+const idsByRoom=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_IDS,'morningstar-guild':MORNINGSTAR_GUILD_ART_IDS,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_IDS,'star-tower':STAR_TOWER_ART_IDS});
+export const INTERIOR_ART_LAYOUTS=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_LAYOUT,'morningstar-guild':MORNINGSTAR_GUILD_ART_LAYOUT,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_LAYOUT,'star-tower':STAR_TOWER_ART_LAYOUT});
+export const INTERIOR_ART_SOURCES=freeze({'moon-deer-tavern':{ids:MOON_DEER_ART_IDS,path:MOON_DEER_ART_PATH},'morningstar-guild':{ids:MORNINGSTAR_GUILD_ART_IDS,path:MORNINGSTAR_GUILD_ART_PATH},'morningstar-smithy':{ids:MORNINGSTAR_SMITHY_ART_IDS,path:MORNINGSTAR_SMITHY_ART_PATH},'star-tower':{ids:STAR_TOWER_ART_IDS,path:STAR_TOWER_ART_PATH}});
 
 function asset(images:InteriorArtImages,id:string):InteriorArtImage {
  const a=images[id];if(!a)throw Error('Missing interior art: '+id);return a;

@@ -1,5 +1,5 @@
 import { movementCollision } from '../collision/tiles';
-import { MOON_DEER_ART_LAYOUT as room, MORNINGSTAR_GUILD_ART_LAYOUT as guild, MORNINGSTAR_SMITHY_ART_LAYOUT as smithy, type InteriorArtLayout } from './moon-deer-art';
+import { MOON_DEER_ART_LAYOUT as room, MORNINGSTAR_GUILD_ART_LAYOUT as guild, MORNINGSTAR_SMITHY_ART_LAYOUT as smithy, STAR_TOWER_ART_LAYOUT as tower, type InteriorArtLayout } from './moon-deer-art';
 import type { InteriorId } from '../../data';
 
 // Feet occupy the base of each sprite. Upper edges are deliberately walk-behind.
@@ -11,7 +11,7 @@ const bases: Readonly<Record<string, readonly [number,number]>> = Object.freeze(
 });
 
 type Point=Readonly<{x:number;y:number}>;
-export type InteriorTarget='exit'|'rosa'|'pip'|'mira'|'board'|'geln'|'anvil';
+export type InteriorTarget='exit'|'rosa'|'pip'|'mira'|'board'|'geln'|'anvil'|'luna';
 const guildBases:Readonly<Record<string, readonly [number,number]>>=Object.freeze({
  guild_map_basket:[22,13],guild_floor_lantern:[11,8],bench:[43,14],
  round_table:[39,22],chair_front:[17,13],guild_reception_counter:[104,25],
@@ -20,6 +20,9 @@ const guildBases:Readonly<Record<string, readonly [number,number]>>=Object.freez
 });
 const smithyBases:Readonly<Record<string,readonly [number,number]>>=Object.freeze({
  smithy_hearth_forge:[55,22],smithy_closed_bellows:[32,16],smithy_charcoal_bin:[30,18],smithy_water_barrel:[28,21],smithy_anvil_stump:[32,18],smithy_workbench:[64,22],smithy_copper_lantern:[12,10],smithy_ore_crate:[30,18],
+});
+const towerBases:Readonly<Record<string,readonly [number,number]>>=Object.freeze({
+ tower_spellbook_shelf:[43,15],tower_teaching_lectern:[30,18],tower_armillary:[30,17],tower_crystal_pedestal:[23,16],tower_study_table:[61,20],tower_scroll_crate:[23,16],tower_gem_lantern:[12,9],
 });
 function createRoom(layout:InteriorArtLayout,footprints:typeof bases,service:(p:Point)=>InteriorTarget|null) {
   const [width,height]=layout.canvasSize, [left,top,w,h]=layout.floor;
@@ -64,5 +67,11 @@ export function createMorningstarSmithyRoom(){
     return null;
   });
 }
-const factories=Object.freeze({'moon-deer-tavern':createMoonDeerRoom,'morningstar-guild':createMorningstarGuildRoom,'morningstar-smithy':createMorningstarSmithyRoom});
+export function createStarTowerRoom(){
+ return createRoom(tower,towerBases,p=>{
+   const [sx,sy]=tower.service;
+   return p.y>=sy-13&&Math.hypot(p.x-sx,p.y-sy)<=24?'luna':null;
+ });
+}
+const factories=Object.freeze({'moon-deer-tavern':createMoonDeerRoom,'morningstar-guild':createMorningstarGuildRoom,'morningstar-smithy':createMorningstarSmithyRoom,'star-tower':createStarTowerRoom});
 export function createInteriorRoom(id:InteriorId){return factories[id]();}

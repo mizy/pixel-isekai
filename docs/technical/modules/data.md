@@ -120,3 +120,5 @@ combatSlots(raw) 保留前三位有效且不重复的普通技能，空缺优先
 `INTERIORS` defines stable interior region IDs and their original exterior door/name. `isInteriorId` validates saved and scene IDs; `interiorAtDoor` provides original door lookup. No per-visit state or collision lives here.
 
 第三个稳定室内ID `morningstar-smithy` 绑定外部 `smithy_door`，不替换已有 `anvil`。所有ID通过单一表读取并校验。
+
+`star-tower` 是第四个室内 ID，绑定原 `tower_door`，原外部露娜不迁移。

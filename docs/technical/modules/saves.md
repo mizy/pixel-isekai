@@ -70,3 +70,5 @@ v8 的可选字段 `equipment.finds` 保存已获得长枪词条的 rolls 和可
 v8 同一 `region` 支持 `morningstar-guild`。既有门外坐标、房内脚点、有效ID校验和缺资源退回室外规则不变；不会从未标记的旧档推断进入室内。
 
 同一 v8 可选 `region` 增加合法 `morningstar-smithy` ID，无新增字段；门外返回点仍在主世界坐标，武器和金币仍由原会话持久化。
+
+v8 可选 region 支持 `star-tower`；露娜教学状态仍由原 fireLearned 字段持久化。室内脚点、朝向和门外坐标使用原控制流程，未增加存档版本。
