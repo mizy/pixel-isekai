@@ -1,0 +1,76 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_tower_lavender_stone",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    144,
+    205
+  ],
+  "deskView": [
+    144,
+    156
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ],
+  "wallHangs": [],
+  "lights": [
+    {
+      "at": [
+        48,
+        111
+      ],
+      "radius": 32,
+      "color": "rgba(107,148,171,.12)"
+    }
+  ],
+  "props": [
+    {
+      "id": "writing_desk",
+      "x": 52,
+      "y": 138,
+      "layer": "furniture"
+    },
+    {
+      "id": "chair_front",
+      "x": 86,
+      "y": 166,
+      "layer": "furniture"
+    }
+  ]
+}

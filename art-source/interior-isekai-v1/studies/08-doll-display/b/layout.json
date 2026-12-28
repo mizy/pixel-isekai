@@ -1,0 +1,78 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_pale_wood",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    144,
+    205
+  ],
+  "deskView": [
+    144,
+    156
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ],
+  "wallHangs": [
+    {
+      "id": "wall_lantern",
+      "at": [
+        88,
+        80
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        200,
+        80
+      ],
+      "scale": 0.82
+    }
+  ],
+  "lights": [],
+  "props": [
+    {
+      "id": "bookcase",
+      "x": 50,
+      "y": 139,
+      "layer": "furniture"
+    }
+  ]
+}

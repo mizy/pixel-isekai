@@ -1,0 +1,88 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_tower_lavender_stone",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    144,
+    205
+  ],
+  "deskView": [
+    144,
+    156
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ],
+  "wallHangs": [],
+  "lights": [
+    {
+      "at": [
+        48,
+        113
+      ],
+      "radius": 36,
+      "color": "rgba(104,153,179,.13)"
+    }
+  ],
+  "props": [
+    {
+      "id": "bookcase",
+      "x": 56,
+      "y": 139,
+      "layer": "furniture"
+    },
+    {
+      "id": "chair_front",
+      "x": 88,
+      "y": 158,
+      "layer": "furniture"
+    },
+    {
+      "id": "chest_drawer",
+      "x": 228,
+      "y": 132,
+      "layer": "furniture"
+    },
+    {
+      "id": "bench",
+      "x": 232,
+      "y": 166,
+      "layer": "furniture"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "pieces": [
+    {
+      "id": "writing_desk",
+      "x": 52,
+      "y": 138,
+      "layer": "furniture"
+    },
+    {
+      "id": "chair_front",
+      "x": 86,
+      "y": 166,
+      "layer": "furniture"
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        48,
+        111
+      ],
+      "radius": 32,
+      "color": "rgba(107,148,171,.12)"
+    }
+  ],
+  "wallSequence": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ]
+}
