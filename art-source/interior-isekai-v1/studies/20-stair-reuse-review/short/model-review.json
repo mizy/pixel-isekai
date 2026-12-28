@@ -1,0 +1,281 @@
+{
+  "reuse": {
+    "mode": "reuse_existing_approved_short_stair_only",
+    "no_new_entrance": true,
+    "no_new_asset_id": true,
+    "not_implemented": [
+      "actual_stair_geometry",
+      "collision",
+      "state_or_transition",
+      "new_portal"
+    ],
+    "template": {
+      "name": "compact",
+      "portal": {
+        "x": 176,
+        "y": 96
+      },
+      "portalWidth": 64,
+      "clearWidth": 28,
+      "approach": [
+        176,
+        112
+      ],
+      "floorBinding": "1F_up_and_2F_down_share_same_anchor"
+    },
+    "activeShortStairAssets": [
+      {
+        "id": "short_stair_portal_up",
+        "logicalWidth": 68,
+        "logicalHeight": 68,
+        "anchor": {
+          "x": 34,
+          "y": 66
+        }
+      },
+      {
+        "id": "short_stair_portal_down",
+        "logicalWidth": 68,
+        "logicalHeight": 68,
+        "anchor": {
+          "x": 34,
+          "y": 66
+        }
+      },
+      {
+        "id": "short_stair_frame_up",
+        "logicalWidth": 68,
+        "logicalHeight": 68,
+        "anchor": {
+          "x": 34,
+          "y": 66
+        }
+      },
+      {
+        "id": "short_stair_frame_down",
+        "logicalWidth": 68,
+        "logicalHeight": 68,
+        "anchor": {
+          "x": 34,
+          "y": 66
+        }
+      }
+    ],
+    "preservedOriginalAssets": [
+      {
+        "id": "rail",
+        "logicalWidth": 68,
+        "logicalHeight": 35,
+        "anchor": {
+          "x": 34,
+          "y": 33
+        }
+      },
+      {
+        "id": "rail_corner",
+        "logicalWidth": 60,
+        "logicalHeight": 43,
+        "anchor": {
+          "x": 30,
+          "y": 41
+        }
+      },
+      {
+        "id": "stair_up_north",
+        "logicalWidth": 68,
+        "logicalHeight": 64,
+        "anchor": {
+          "x": 34,
+          "y": 62
+        }
+      },
+      {
+        "id": "stair_landing",
+        "logicalWidth": 68,
+        "logicalHeight": 42,
+        "anchor": {
+          "x": 34,
+          "y": 40
+        }
+      },
+      {
+        "id": "stair_link_lower",
+        "logicalWidth": 68,
+        "logicalHeight": 100,
+        "anchor": {
+          "x": 34,
+          "y": 98
+        }
+      },
+      {
+        "id": "stair_link_upper",
+        "logicalWidth": 68,
+        "logicalHeight": 100,
+        "anchor": {
+          "x": 34,
+          "y": 98
+        }
+      },
+      {
+        "id": "wall_north_panel",
+        "logicalWidth": 68,
+        "logicalHeight": 67,
+        "anchor": {
+          "x": 34,
+          "y": 65
+        }
+      },
+      {
+        "id": "wall_north_run",
+        "logicalWidth": 36,
+        "logicalHeight": 68,
+        "anchor": {
+          "x": 18,
+          "y": 66
+        }
+      }
+    ],
+    "drawOrder": [
+      "floor_portal",
+      "character_at_approach",
+      "separate_transparent_foreground_frame"
+    ],
+    "foregroundFramePolicy": "keep_alpha_and_separate_layer; never_bake_into_portal_or_background"
+  },
+  "up": {
+    "floor": "1F",
+    "direction": "up_north",
+    "portal": "short_stair_portal_up",
+    "foregroundFrame": "short_stair_frame_up",
+    "anchorWorld": {
+      "x": 176,
+      "y": 96
+    },
+    "assetRect": {
+      "x": 142,
+      "y": 30,
+      "width": 68,
+      "height": 68
+    },
+    "approach": [
+      176,
+      112
+    ],
+    "approachOffsetFromAnchor": {
+      "dx": 0,
+      "dy": 16
+    },
+    "approachOffsetBelowAssetBottom": 14,
+    "sameAnchorConfirmedByMetadata": true,
+    "renderNote": "portal_up -> character at [176,112] -> frame_up on top; reuse approved short stair render as-is"
+  },
+  "down": {
+    "floor": "2F",
+    "direction": "down_reverse_of_up",
+    "portal": "short_stair_portal_down",
+    "foregroundFrame": "short_stair_frame_down",
+    "anchorWorld": {
+      "x": 176,
+      "y": 96
+    },
+    "assetRect": {
+      "x": 142,
+      "y": 30,
+      "width": 68,
+      "height": 68
+    },
+    "approach": [
+      176,
+      112
+    ],
+    "approachOffsetFromAnchor": {
+      "dx": 0,
+      "dy": 16
+    },
+    "sameAnchorConfirmedByMetadata": true,
+    "renderNote": "same anchor and same template approach point as 1F; select down portal/frame exclusively by floor, no second entrance"
+  },
+  "checkViews": [
+    {
+      "id": "anchor_coincidence",
+      "scope": [
+        "short_stair_portal_up",
+        "short_stair_portal_down",
+        "short_stair_frame_up",
+        "short_stair_frame_down"
+      ],
+      "check": "all four assets are 68x68 with anchor (34,66); at world portal (176,96) all resolve to rect [142,30,68,68] with zero offset",
+      "status": "metadata_confirmed_visual_pending"
+    },
+    {
+      "id": "up_character_approach",
+      "scope": [
+        "1F",
+        "short_stair_portal_up",
+        "short_stair_frame_up"
+      ],
+      "check": "character drawn at [176,112] (16px below anchor, 14px below sprite bottom), clearWidth 28 fits character, frame_up transparent foreground does not hide head/body and does not replace the portal",
+      "status": "visual_pending_against_approved_short_stair"
+    },
+    {
+      "id": "down_reverse_sightline",
+      "scope": [
+        "2F",
+        "short_stair_portal_down",
+        "short_stair_frame_down"
+      ],
+      "check": "at same anchor (176,96) and approach [176,112], reverse view shows down portal + down frame with correct rail orientation, no mirrored or uncapped edge, character remains visible under the separate foreground frame",
+      "status": "visual_pending_against_approved_short_stair"
+    },
+    {
+      "id": "mutual_exclusion_by_floor",
+      "scope": [
+        "1F",
+        "2F"
+      ],
+      "check": "only one of portal_up/portal_down and its matching frame is visible per floor at (176,96); no double entrance or overlap",
+      "status": "checklist"
+    },
+    {
+      "id": "original_assets_unchanged",
+      "scope": "all 12 listed assets",
+      "check": "logicalWidth, logicalHeight and anchor match the given table exactly; lobby long stair pieces (stair_up_north, stair_landing, stair_link_lower, stair_link_upper) stay in their own template and are not spliced into the compact short stair",
+      "status": "metadata_confirmed"
+    },
+    {
+      "id": "foreground_alpha_preserved",
+      "scope": [
+        "short_stair_frame_up",
+        "short_stair_frame_down"
+      ],
+      "check": "transparent foreground frames remain independent layers drawn after the character; no flattening, no opaque fill over the approach area",
+      "status": "checklist"
+    }
+  ],
+  "risks": [
+    {
+      "id": "same_anchor_double_render",
+      "detail": "up and down portals/frames share identical 68x68 anchor (34,66); rendering both at once creates a duplicate entrance and z-order conflict. Must switch by floor only."
+    },
+    {
+      "id": "clear_width_clipping",
+      "detail": "portalWidth 64 but clearWidth 28; a wider character or an opaque frame opening narrower than 28px clips or hides the character at approach [176,112]."
+    },
+    {
+      "id": "approach_drift",
+      "detail": "any change to anchor (34,66), world portal (176,96) or approach [176,112] breaks the previously approved short stair alignment; do not add a new approach point for 2F."
+    },
+    {
+      "id": "reverse_view_frame_occlusion",
+      "detail": "down frame may occlude the character or show mismatched rail/wall trim on the reverse sightline; verify against the approved original render instead of authoring new art."
+    },
+    {
+      "id": "trim_alignment",
+      "detail": "wall_north_run is only 36 wide versus 68 portal width, so surrounding trim must stay exactly as in the approved template; moving rail/rail_corner/wall_north_panel/wall_north_run would read as a new entrance frame."
+    },
+    {
+      "id": "scope_creep",
+      "detail": "this library entry is a placement/verification mapping only; adding stair geometry, collision boxes or traversal state, or mixing lobby long stair assets into the compact short stair, is out of scope and forbidden."
+    }
+  ]
+}
