@@ -1,0 +1,590 @@
+{
+  "dpoints": [
+    {
+      "name": "entry",
+      "x": 88,
+      "y": 168,
+      "tx": 5,
+      "tz": 10,
+      "view": {
+        "camera": [
+          -72,
+          78,
+          320,
+          180
+        ],
+        "room": "入口大厅"
+      }
+    },
+    {
+      "name": "exit-near",
+      "x": 72,
+      "y": 168,
+      "tx": 4,
+      "tz": 10,
+      "view": {
+        "camera": [
+          -88,
+          78,
+          320,
+          180
+        ],
+        "room": "入口大厅"
+      }
+    },
+    {
+      "name": "hall-mouth",
+      "x": 168,
+      "y": 168,
+      "tx": 10,
+      "tz": 10,
+      "view": {
+        "camera": [
+          8,
+          78,
+          320,
+          180
+        ],
+        "room": "入口大厅"
+      }
+    },
+    {
+      "name": "prison-mouth",
+      "x": 232,
+      "y": 168,
+      "tx": 14,
+      "tz": 10,
+      "view": {
+        "camera": [
+          72,
+          78,
+          320,
+          180
+        ],
+        "room": "囚牢回廊"
+      }
+    },
+    {
+      "name": "prison-north",
+      "x": 280,
+      "y": 88,
+      "tx": 17,
+      "tz": 5,
+      "view": {
+        "camera": [
+          120,
+          -2,
+          320,
+          180
+        ],
+        "room": "囚牢回廊"
+      }
+    },
+    {
+      "name": "prison-south",
+      "x": 280,
+      "y": 232,
+      "tx": 17,
+      "tz": 14,
+      "view": {
+        "camera": [
+          120,
+          142,
+          320,
+          180
+        ],
+        "room": "囚牢回廊"
+      }
+    },
+    {
+      "name": "prison-end",
+      "x": 344,
+      "y": 168,
+      "tx": 21,
+      "tz": 10,
+      "view": {
+        "camera": [
+          184,
+          78,
+          320,
+          180
+        ],
+        "room": "囚牢回廊"
+      }
+    }
+  ],
+  "vpoints": [
+    {
+      "name": "west-foundation",
+      "x": 376,
+      "y": 920,
+      "tx": 23,
+      "tz": 57,
+      "views": [
+        {
+          "choice": "draft",
+          "camera": [
+            136,
+            785,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        },
+        {
+          "choice": "lamp",
+          "camera": [
+            136,
+            785,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        },
+        {
+          "choice": "memory",
+          "camera": [
+            136,
+            785,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        }
+      ]
+    },
+    {
+      "name": "east-court",
+      "x": 1144,
+      "y": 728,
+      "tx": 71,
+      "tz": 45,
+      "views": [
+        {
+          "choice": "draft",
+          "camera": [
+            904,
+            593,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        },
+        {
+          "choice": "lamp",
+          "camera": [
+            904,
+            593,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        },
+        {
+          "choice": "memory",
+          "camera": [
+            904,
+            593,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        }
+      ]
+    },
+    {
+      "name": "ferry",
+      "x": 1256,
+      "y": 536,
+      "tx": 78,
+      "tz": 33,
+      "views": [
+        {
+          "choice": "draft",
+          "camera": [
+            1016,
+            401,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        },
+        {
+          "choice": "lamp",
+          "camera": [
+            1016,
+            401,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        },
+        {
+          "choice": "memory",
+          "camera": [
+            1016,
+            401,
+            480,
+            270
+          ],
+          "bridgeRestored": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "from": "entry",
+      "to": "exit-near",
+      "cells": [
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "steps": 1,
+      "samples": 9,
+      "blocked": 0
+    },
+    {
+      "from": "entry",
+      "to": "hall-mouth",
+      "cells": [
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "steps": 5,
+      "samples": 45,
+      "blocked": 0
+    },
+    {
+      "from": "hall-mouth",
+      "to": "prison-mouth",
+      "cells": [
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ]
+      ],
+      "steps": 4,
+      "samples": 36,
+      "blocked": 0
+    },
+    {
+      "from": "prison-mouth",
+      "to": "prison-north",
+      "cells": [
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          17,
+          5
+        ]
+      ],
+      "steps": 8,
+      "samples": 72,
+      "blocked": 0
+    },
+    {
+      "from": "prison-north",
+      "to": "prison-south",
+      "cells": [
+        [
+          17,
+          5
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          17,
+          14
+        ]
+      ],
+      "steps": 9,
+      "samples": 81,
+      "blocked": 0
+    },
+    {
+      "from": "prison-south",
+      "to": "prison-end",
+      "cells": [
+        [
+          17,
+          14
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          21,
+          14
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          21,
+          10
+        ]
+      ],
+      "steps": 8,
+      "samples": 72,
+      "blocked": 0
+    }
+  ],
+  "dungeon": {
+    "spawn": {
+      "x": 91.2,
+      "y": 168
+    },
+    "exit": {
+      "x": 57.6,
+      "y": 168
+    },
+    "rooms": [
+      {
+        "name": "入口大厅",
+        "x": 32,
+        "y": 96,
+        "w": 144,
+        "h": 144
+      },
+      {
+        "name": "囚牢回廊",
+        "x": 208,
+        "y": 48,
+        "w": 144,
+        "h": 240
+      },
+      {
+        "name": "王座石室",
+        "x": 384,
+        "y": 32,
+        "w": 112,
+        "h": 272
+      }
+    ],
+    "bossSpawn": {
+      "x": 454.4,
+      "y": 168
+    },
+    "monsterSpawns": [
+      {
+        "kind": "slime",
+        "x": 136,
+        "y": 129.6,
+        "name": "地牢史莱姆",
+        "hp": 20,
+        "dmg": 7,
+        "speed": 30,
+        "exp": 13,
+        "ink": 1
+      },
+      {
+        "kind": "slime",
+        "x": 126.4,
+        "y": 203.2,
+        "name": "地牢史莱姆",
+        "hp": 20,
+        "dmg": 7,
+        "speed": 30,
+        "exp": 13,
+        "ink": 1
+      },
+      {
+        "kind": "goblin",
+        "x": 155.2,
+        "y": 171.2,
+        "name": "哥布林斥候",
+        "hp": 24,
+        "dmg": 8,
+        "speed": 40,
+        "exp": 17,
+        "ink": 2
+      },
+      {
+        "kind": "goblin",
+        "x": 251.2,
+        "y": 97.6,
+        "name": "哥布林守卫",
+        "hp": 26,
+        "dmg": 9,
+        "speed": 41,
+        "exp": 18,
+        "ink": 2
+      },
+      {
+        "kind": "goblin",
+        "x": 321.6,
+        "y": 113.6,
+        "name": "哥布林守卫",
+        "hp": 26,
+        "dmg": 9,
+        "speed": 41,
+        "exp": 18,
+        "ink": 2
+      },
+      {
+        "kind": "goblin",
+        "x": 276.8,
+        "y": 228.8,
+        "name": "哥布林守卫",
+        "hp": 26,
+        "dmg": 9,
+        "speed": 41,
+        "exp": 18,
+        "ink": 2
+      },
+      {
+        "kind": "goblin",
+        "x": 331.2,
+        "y": 222.4,
+        "name": "哥布林守卫",
+        "hp": 26,
+        "dmg": 9,
+        "speed": 41,
+        "exp": 18,
+        "ink": 2
+      }
+    ]
+  },
+  "valley": {
+    "bridgeRestored": true,
+    "query": {
+      "entry": {
+        "x": 248,
+        "y": 1016
+      },
+      "exit": {
+        "x": 200,
+        "y": 1016
+      },
+      "destination": {
+        "x": 1256,
+        "y": 536
+      }
+    }
+  },
+  "scope": "Actual source static art and original lighting/choice painter; hero stand-in only, no gameplay or changed session",
+  "errors": []
+}
