@@ -150,7 +150,7 @@ export function createPages() {
     lines.push('画册 · '+friends+' 位朋友，'+entries.length+' 种生物。小满跟随，生命与魔力已恢复。');
     if(entries.length)lines.push(entries.join('　'));
     const items=relics.list();
-    if(items.length)lines.push(items.join('　')+(relics.setBonus()?'　残墨套装 · 剑伤 +2':''));
+    if(items.length)lines.push(items.join('　')+(relics.setBonus()?`　残墨套装 · 普攻 +${relics.setBonus()}`:''));
     return lines;
   }
   function midnight(protectBridge=false){

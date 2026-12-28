@@ -51,7 +51,11 @@ export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
     staff=5;
     return true;
   }
+  const setBonus=()=>has('blade')&&has('brush')?2:0;
+  function setProgress(){
+    return Object.freeze({blade:has('blade'),brush:has('brush'),bonus:setBonus()});
+  }
   return Object.freeze({ringTime:()=>Math.max(0,ring),award,drop,tick,clear,reset,queue,rescue,split,
-    setBonus:()=>has('blade')&&has('brush')?2:0,
+    setBonus,setProgress,
     list:()=>Object.entries(names).filter(([id])=>has(id)).map(([,name])=>name)});
 }

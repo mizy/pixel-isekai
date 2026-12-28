@@ -54,7 +54,7 @@ export interface InventoryView {
   removal?: number;
   power?: number;
   guard?: number;
-  setBonus?: number;
+  relicSet?: Readonly<{ blade: boolean; brush: boolean; bonus: number }>;
   preview?: string;
   tab: number;
   items: readonly {

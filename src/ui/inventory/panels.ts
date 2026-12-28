@@ -1,3 +1,4 @@
+import { relicLabel } from '../equipment/summary';
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
 import { SKILL_SLOT_LABELS } from '../../data';
@@ -100,7 +101,10 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
     );
   });
   if (v.pending) p.button(A.cancel, '撤销', false);
-  else p.label('每点攻击 +1 或受伤 −1，最低受伤 1', 219, 229, 11, dim);
+  else {
+    p.label('每点攻击 +1 或受伤 −1，最低受伤 1', 219, 226, 11, dim);
+    p.label(relicLabel(v.relicSet, true), 219, 244, 11, v.relicSet?.bonus ? gold : cyan);
+  }
 }
 
 export function drawInventoryPanel(c: CanvasRenderingContext2D, a: Assets, v: InventoryView, _time: number) {

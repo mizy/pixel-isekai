@@ -164,7 +164,7 @@ export function createPlayerPanels(
       removal: session.gear.pendingRemoval(),
       power: session.skills.power ?? 0,
       guard: session.skills.guard ?? 0,
-      setBonus: session.pages?.relics.setBonus() ?? 0,
+      relicSet: session.pages?.relics.setProgress(),
       player: session.player,
       outfit: session.currentOutfit(),
       hasOutfit: session.hasAdventurerOutfit(),

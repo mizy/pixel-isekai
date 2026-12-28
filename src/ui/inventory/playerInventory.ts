@@ -26,7 +26,6 @@ export type InventoryFacts = EquipmentFacts &
     removal?: number;
     power?: number;
     guard?: number;
-    setBonus?: number;
     player: Readonly<
       Pick<NonNullable<InventoryView['hero']>, 'exp' | 'expNext' | 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>
     >;
@@ -277,7 +276,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     removal: facts.removal,
     power: facts.power,
     guard: facts.guard,
-    setBonus: facts.setBonus,
+    relicSet: facts.relicSet,
     preview: [
       `攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}`,
       `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}`,

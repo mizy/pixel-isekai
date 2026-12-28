@@ -1,3 +1,4 @@
+import { relicLabel } from './summary';
 import { SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
 import { INV_UI as A, type InventoryView, type GearCard } from '../inventory/view';
@@ -101,7 +102,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     );
   });
   p.label(
-    '攻击 ' + (v.hero?.swordDmg ?? 0) + '    防御 ' + (v.guard ?? 0) + '    套装追伤 +' + (v.setBonus ?? 0),
+    '攻击 ' + (v.hero?.swordDmg ?? 0) + '    防御 ' + (v.guard ?? 0) + '    ' + relicLabel(v.relicSet),
     14,
     243,
     11,

@@ -196,3 +196,23 @@ test('pre-fix novice lost-bridge save can retry free; other strokes and normal p
   assert.equal(a.nearest({x:2568,y:2580},0,2,12,false).label,'补绘断桥 · 1 墨');
   assert.ok(a.has('learn_bridge')&&!a.drawn('bridge'));
 });
+
+test('残墨套装按独立藏品计数，缺件、重复、读档和清空保持一致',()=>{
+  const a=createPages();
+  const before=a.relics.setProgress();
+  assert.ok(Object.isFrozen(before));
+  for(const first of ['blade','brush']){
+    a.restore([]);
+    a.relics.award(first);
+    a.relics.award(first);
+    assert.deepEqual(a.relics.setProgress(),{blade:first==='blade',brush:first==='brush',bonus:0});
+    a.relics.award(first==='blade'?'brush':'blade');
+    const saved=normalizeSave({...defaultSave(0),pages:a.save()});
+    a.restore(saved.pages);
+    assert.deepEqual(a.relics.setProgress(),{blade:true,brush:true,bonus:2});
+    assert.equal(a.relics.setBonus(),2);
+  }
+  assert.deepEqual(before,{blade:false,brush:false,bonus:0});
+  a.restore();
+  assert.deepEqual(a.relics.setProgress(),before);
+});
