@@ -151,14 +151,16 @@ export function createPlayerPanels(
       ? quoteAction(session.economy(), { kind: 'buy', id: nextWeapon.id })
       : null;
     const weapon = session.weaponDef();
+    const currentSerial = session.equipment.copies?.selected ?? session.equipment.finds?.selectedSerial;
     const choices = session.equipment.sword && (session.panelTab === 0 || session.panelTab === 2)
       ? Array.from({length:session.gear.optionCount()}, (_, option) => {
           const def = session.gear.preview(option);
-          return {...def, serial: session.gear.optionSerial(option), option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
+          const serial = session.gear.optionSerial(option);
+          return {...def, serial, locked:session.gear.isLocked(serial), option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
         }) : [];
     return playerInventory({
       ownsIronSword: session.ownedWeapons.includes('iron_sword'),
-      current:weapon ? {...weapon, serial: session.equipment.copies?.selected ?? session.equipment.finds?.selectedSerial, owned:true, damage:session.swordDamage(weapon)} : undefined,
+      current:weapon ? {...weapon, serial: currentSerial, locked: session.gear.isLocked(currentSerial), owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),
       removal: session.gear.pendingRemoval(),

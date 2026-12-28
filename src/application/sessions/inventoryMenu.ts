@@ -50,6 +50,22 @@ export function createInventoryMenu(
         session.panelMsg = null;
       }
       switch (intent.kind) {
+        case 'lockWeapon': {
+          const before = session.gear.read();
+          const changeLock = () => {
+            if (session.mode !== 'panel' || session.panelTab !== 2 || session.gear.read() !== before) return;
+            const current = session.equipment.copies?.selected ?? session.equipment.finds?.selectedSerial;
+            const serial = session.skillSel === 5 ? current : session.skillSel === 0
+              ? session.gear.optionSerial(session.weaponChoice) : undefined;
+            if (serial !== intent.serial || !session.gear.setLocked(serial, intent.locked)) return;
+            if (!session.saveNow()) {
+              session.gear.restore(before);
+              session.setPanelMsg('保存失败，锁定状态未变');
+            }
+          };
+          if (!session.deferUntilStable(changeLock)) changeLock();
+          break;
+        }
         case 'removePreview':
         case 'removeConfirm': {
           if (weaponChangeBlocked(session) || session.gear.optionSerial(session.weaponChoice) !== intent.serial) {

@@ -442,3 +442,48 @@ test('五级再铸保存后保持属性，旧满值史诗不重掷或升级',asy
     assert.deepEqual(traits,{attack,haste,critical});
   }
 });
+
+test('锁定跟随独立实例，取消旧确认，读档、解锁与重用编号不串锁',t=>{
+  const g=setup(t);
+  for(let i=0;i<2;i++)g.gear.collectSpear(()=>0,'elite');
+  for(let i=0;i<2;i++)g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
+  assert.equal(g.gear.setLocked(13,true),false);
+  for(const serial of [1,8]){
+    assert.ok(g.gear.requestRemoval(serial));
+    assert.ok(g.gear.setLocked(serial,true));
+    assert.equal(g.gear.confirmRemoval(serial),false);
+    assert.equal(g.gear.requestRemoval(serial),false);
+    assert.equal(g.gear.isLocked(serial+1),false);
+  }
+  const save=JSON.parse(JSON.stringify(g.collectSave(0)));
+  g.applySave(save);
+  for(const serial of [1,8]){
+    assert.ok(g.gear.isLocked(serial));
+    assert.equal(g.gear.requestRemoval(serial),false);
+    assert.ok(g.gear.setLocked(serial,false));
+    assert.ok(g.gear.requestRemoval(serial)&&g.gear.confirmRemoval(serial));
+  }
+  g.gear.collectSpear(()=>0,'elite');
+  assert.equal(g.gear.isLocked(1),false);
+  assert.equal(g.gear.copySlot(),8);
+});
+test('装备页锁定与解锁均在写盘失败时恢复，锁定拒绝分解',t=>{
+  let click,ok=false;
+  const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false});
+  g.slots={writeSlot(){return ok}};
+  g.gear.collectSpear(()=>0,'elite');
+  g.debugPanel(2);
+  const tap=(x,y)=>{click={x,y};g.updatePanel(0);};
+  tap(34,159);
+  assert.equal(g.gear.optionSerial(g.weaponChoice),1);
+  tap(430,235);
+  assert.equal(g.gear.isLocked(1),false);
+  ok=true;
+  tap(430,235);
+  assert.ok(g.gear.isLocked(1));
+  ok=false;
+  tap(430,235);
+  tap(286,235);
+  assert.ok(g.gear.isLocked(1));
+  assert.equal(g.gear.pendingRemoval(),undefined);
+});

@@ -142,7 +142,27 @@ export function createEquipment() {
   function pendingRemoval() {
     return removal?.before === state ? removal.serial : undefined;
   }
+  function isLocked(serial?: number) {
+    const { copies, finds } = state.equipment;
+    return !!(copies?.items.find(i => i.serial === serial)?.locked ||
+      finds?.instances?.find(i => i.serial === serial)?.locked);
+  }
+  function setLocked(serial: number, locked: boolean) {
+    const equipment = state.equipment;
+    const { copies, finds } = equipment;
+    if (isLocked(serial) === locked) return false;
+    const change = <T extends { serial: number }>(item: T) =>
+      item.serial === serial ? { ...item, locked: locked ? true as const : undefined } : item;
+    if (copies?.items.some(i => i.serial === serial)) {
+      state = snapshot({ ...state, equipment: { ...equipment, copies: { ...copies, items: copies.items.map(change) } } });
+    } else if (finds?.instances?.some(i => i.serial === serial && i.roll !== 'fang')) {
+      state = snapshot({ ...state, equipment: { ...equipment, finds: { ...finds, instances: finds.instances.map(change) } } });
+    } else return false;
+    removal = undefined;
+    return true;
+  }
   function requestRemoval(serial: number) {
+    if (isLocked(serial)) return false;
     removal = undefined;
     const { finds, sheathed, copies } = state.equipment;
     if (!sheathed && copies?.selected !== serial && copies?.items.some(i => i.serial === serial)) {
@@ -312,7 +332,7 @@ export function createEquipment() {
     restore(value: EquipmentSnapshot) { state = snapshot(value); },
     grantWeapon,
     collectSpear,
-    requestRemoval, pendingRemoval, confirmRemoval,
+    isLocked, setLocked, requestRemoval, pendingRemoval, confirmRemoval,
     cancelRemoval() { removal = undefined; },
     copySlot: freeCopySlot,
     spearFull: () => !freeSpearSlot(),

@@ -21,6 +21,7 @@ export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: nu
 
 export type GearCard = Readonly<{
   serial?: number;
+  locked?: boolean;
   traits?: ForgeTraits;
   name: string;
   icon: number;
@@ -126,6 +127,8 @@ export const INV_UI = Object.freeze({
   discard: [255, 156, 207, 44],
   action: [255, 214, 207, 42],
   confirm: [328, 214, 134, 42],
+  equip: [328, 214, 76, 42],
+  lock: [408, 214, 54, 42],
   cancel: [255, 214, 69, 42],
   attribute: (i: number): Rect => [216 + i * 125, 166, 121, 42],
   gear: (i: number): Rect => [12 + i * 46, 50, 44, 65],

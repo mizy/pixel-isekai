@@ -170,7 +170,7 @@ export const SPEAR_ROLLS = freezeData([
 ] as const);
 export type SpearRoll = typeof SPEAR_ROLLS[number]['id'];
 export const SPEAR_CAPACITY = 6;
-export type SpearInstance = Readonly<{ serial: number; roll: SpearRoll; rank?: number }>;
+export type SpearInstance = Readonly<{ serial: number; locked?: true; roll: SpearRoll; rank?: number }>;
 export type WeaponFinds = Readonly<{
   rolls: readonly SpearRoll[]; selected?: SpearRoll;
   /** Absent in legacy saves where the family shared one level. */
@@ -194,7 +194,7 @@ export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds |
       const { serial, roll } = item;
       if (roll === 'fang' ? serial !== SPEAR_CAPACITY + 1 : serial < 1 || serial > SPEAR_CAPACITY) continue;
       const rank = baseRank === undefined ? 0 : rankOf(item.rank);
-      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll, ...(rank ? { rank } : {}) }));
+      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll, ...(item.locked === true ? {locked:true as const} : {}), ...(rank ? { rank } : {}) }));
     }
     if (!items.length) return;
     const worn = current === 'traveler_spear' && items.find(i => i.serial === selectedSerial);
@@ -289,7 +289,7 @@ export function forgeQuality({attack, haste, critical}: ForgeTraits) {
   return count === 3 ? '史诗' : count === 2 ? '稀有' : count === 1 ? '精良' : '普通';
 }
 
-export type WeaponCopy = Readonly<{ id: CopyId; serial: number; rank: number; traits?: ForgeTraits }>;
+export type WeaponCopy = Readonly<{ id: CopyId; serial: number; locked?: true; rank: number; traits?: ForgeTraits }>;
 export type WeaponCopies = Readonly<{
   items: readonly WeaponCopy[];
   base: Readonly<Record<CopyId, number>>;
@@ -309,7 +309,7 @@ export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: 
         !Number.isInteger(serial) || serial < COPY_START || serial >= COPY_START + COPY_CAPACITY ||
         valid.some(item => item.serial === serial)) continue;
     const traits = readTraits(entry.traits);
-    valid.push(Object.freeze({id, serial, rank: rank(entry.rank), ...(traits ? {traits} : {})}));
+    valid.push(Object.freeze({id, serial, rank: rank(entry.rank), ...(entry.locked === true ? {locked:true as const} : {}), ...(traits ? {traits} : {})}));
   }
   if (!valid.length) return;
   return Object.freeze({

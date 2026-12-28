@@ -13,6 +13,7 @@ export type InventoryFocus = Readonly<{
 }>;
 export type InventoryIntent =
   | EquipmentIntent
+  | { kind: 'lockWeapon'; serial: number; locked: boolean }
   | { kind: 'removePreview' | 'removeConfirm'; serial: number }
   | { kind: 'bag' | 'filter'; index: number }
   | { kind: 'attribute'; key: 'power' | 'guard' }
@@ -58,12 +59,15 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
     if (count > 10 && hit(A.option(9))) return [{kind:'choose', option:next}];
     for (let i = 0; i < size && start + i < count; i++)
       if (hit(A.option(i))) return [{ kind: 'choose', option: start + i }];
-    const serial = index === 0 && !panel?.sheathed ? panel?.choices?.[panel.choice ?? 0]?.serial : undefined;
-    if (serial && serial !== SPEAR_CAPACITY + 1) {
+    const card = index === 5 ? panel?.current : index === 0 ? panel?.choices?.[panel.choice ?? 0] : undefined;
+    const serial = card?.serial;
+    if (serial && serial !== SPEAR_CAPACITY + 1 && !panel?.sheathed && !panel?.removal && hit(A.lock))
+      return [{kind:'lockWeapon', serial, locked:!card.locked}];
+    if (index === 0 && !panel?.sheathed && serial && serial !== SPEAR_CAPACITY + 1) {
       if (panel?.removal === serial) return hit(A.discard)
         ? [{ kind:'removeConfirm', serial }] : [{ kind:'cancel' }];
-      if (hit(A.cancel)) return [{ kind:'removePreview', serial }];
-      if (hit(A.action) && !hit(A.confirm)) return [];
+      if (hit(A.cancel)) return card.locked ? [] : [{ kind:'removePreview', serial }];
+      if (hit(A.action) && !hit(A.equip)) return [];
     }
     if (index === 5 && panel?.current && hit(A.cancel)) return [{ kind: 'toggleWeapon' }];
     if (hit(A.action)) {

@@ -68,13 +68,15 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     p.lines('射程 +' + Math.round((g.reach - 1) * 100) + '% · 屏障前两刺 +18 像素', 182, 2, 10, cyan);
   else if (g.stroke) p.lines('改写屏障 · ' + g.stroke.name + '  ' + g.stroke.hint, 182, 2, 10, cyan);
   else p.lines(g.desc.replace('裂痕短剑 · ', '').replace('长枪 · ', ''), 182, 2, 10);
+  if (!bag && g.serial && g.serial !== SPEAR_CAPACITY + 1 && !v.sheathed)
+    p.button(A.lock, g.locked ? '解锁' : '锁定');
   if (same) {
-    p.button(bag ? A.action : A.confirm, '已装备', false);
+    p.button(bag ? A.action : A.equip, '已装备', false);
     if (!bag) p.button(A.cancel, '卸下');
   } else if (v.sheathed) p.button(A.action, '先重新装备当前武器');
   else if (!bag && g.serial && g.serial !== SPEAR_CAPACITY + 1) {
-    p.button(A.cancel, '分解');
-    p.button(A.confirm, '装备此武器');
+    p.button(A.cancel, g.locked ? '已锁定' : '分解', !g.locked);
+    p.button(A.equip, '装备此武器');
   }
   else if (!g.owned && !purchase) p.button(A.action, '前往铁匠铺', false);
   else p.button(A.action, g.owned ? '装备此武器' : '购买并装备  ·  ' + g.price + ' 金币', !purchase?.error);
@@ -107,6 +109,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
       [x, y] = r;
     p.box(r, index === 0 && start + i === v.choice);
     p.icon(g.icon, x + 10, y + 3, 1.5, g.name);
+    if (g.locked) p.label('锁', x + 3, y + 4, 10, gold);
     if (g.serial) p.label('#' + g.serial, x + 42, y + 4, 9, white, 'right');
     p.label(
       g.traits ? forgeQuality(g.traits) : g.owned ? (g.name.includes('·') ? g.name.split('·')[0] : '持有') : g.price + '金',

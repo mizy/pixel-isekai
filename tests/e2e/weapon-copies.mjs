@@ -77,10 +77,28 @@ try {
     await tap(123,205);
     assert.equal((await state()).choice,7);
     await page.screenshot({path:out+'/'+width+'-compare.png'});
+    const protectedItem = () => page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return [g.gear.isLocked(8),g.gear.pendingRemoval()??null,g.items.gel];
+    });
+    const gel=(await protectedItem())[2];
+    await tap(434,234);
+    await tap(286,234);
+    assert.deepEqual(await protectedItem(),[true,null,gel]);
+    await page.screenshot({path:out+'/'+width+'-locked.png'});
     await tap(390,232);
     assert.equal((await state()).serial,8);
     assert.equal((await state()).rank,1);
     assert.deepEqual((await state()).traits,rolled[8]);
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      if(!g.debugLoadSlot(2))throw Error('load failed');
+      g.debugPanel(2);g.skillSel=5;g.fadeIn=0;
+    });
+    assert.equal((await state()).serial,8);
+    assert.deepEqual(await protectedItem(),[true,null,gel]);
+    await tap(434,234);
+    assert.deepEqual(await protectedItem(),[false,null,gel]);
     // Isolate the first hit of each weapon using the actual auto-save, not injected damage.
     // Also verify a synthetic maximum roll in isolation, regardless of this run's random affixes.
     for(const [serial,maximum] of [[8,0],[9,0],[8,8],[9,8],[8,10],[9,10]]){
