@@ -1,0 +1,128 @@
+{
+  "northRoute": [
+    [
+      12,
+      63
+    ],
+    [
+      15,
+      63
+    ],
+    [
+      32,
+      63
+    ],
+    [
+      32,
+      49
+    ],
+    [
+      42,
+      49
+    ],
+    [
+      53,
+      49
+    ],
+    [
+      64,
+      49
+    ],
+    [
+      64,
+      33
+    ],
+    [
+      78,
+      33
+    ]
+  ],
+  "beforeState": {
+    "state": false,
+    "blocked": 70,
+    "first": [
+      698,
+      792
+    ],
+    "route": "south",
+    "shortestSteps": 123,
+    "southRoute": [
+      [
+        12,
+        63
+      ],
+      [
+        15,
+        63
+      ],
+      [
+        29,
+        63
+      ],
+      [
+        29,
+        79
+      ],
+      [
+        42,
+        79
+      ],
+      [
+        53,
+        79
+      ],
+      [
+        60,
+        79
+      ],
+      [
+        60,
+        51
+      ],
+      [
+        64,
+        51
+      ],
+      [
+        64,
+        33
+      ],
+      [
+        78,
+        33
+      ]
+    ]
+  },
+  "afterState": {
+    "state": true,
+    "blocked": 0,
+    "first": null,
+    "route": "north",
+    "shortestSteps": 93,
+    "savingVsBeforePx": 480
+  },
+  "returnNote": "未修北桥blocked70、首阻[698,792]，退走南道123步；修后blocked0，北道93步，少480px。",
+  "overlayLabels": [
+    {
+      "kind": "blocked",
+      "label": "北桥未修阻挡",
+      "state": false,
+      "blocked": 70,
+      "first": [
+        698,
+        792
+      ]
+    },
+    {
+      "kind": "fallback",
+      "label": "南道退路",
+      "route": "south"
+    },
+    {
+      "kind": "repaired",
+      "label": "北桥修复后通行",
+      "state": true,
+      "blocked": 0
+    }
+  ]
+}
