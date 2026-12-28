@@ -1,0 +1,28 @@
+{
+  "scope":"offline-art-study-only","id":"morningstar-guild-lounge-v2","caption":"晨星公会 · 冒险者休憩间 · 离线组合预览",
+  "canvas":[480,270],"floor":[96,80,288,152],"floorMaterial":"floor_honey_wood",
+  "door":{"at":[156,232],"width":44},
+  "walls":[["wall_window",64],["wall_north_run",32],["wall_north_panel",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32]],
+  "rugs":[{"rect":[113,137,111,69],"color":"#6b718e"},{"rect":[274,147,94,70],"color":"#487678"}],
+  "wallHangs":[{"id":"wall_lantern","at":[214,77],"scale":0.85},{"id":"guild_compass_banner","at":[252,77],"scale":1},{"id":"wall_lantern","at":[373,77],"scale":0.85}],
+  "props":[
+    {"id":"hearth","at":[144,126]},
+    {"id":"tavern_firewood_basket","at":[112,146]},
+    {"id":"bench","at":[194,129]},
+    {"id":"round_table","at":[170,177],"top":[{"id":"tavern_ale_mugs","at":[169,158]}]},
+    {"id":"chair_front","at":[138,183]},
+    {"id":"chair_front","at":[200,184]},
+    {"id":"tavern_traveler_pack","at":[112,215]},
+    {"id":"guild_dispatch_chest","at":[219,218]},
+    {"id":"bookcase","at":[276,132]},
+    {"id":"guild_training_display","at":[327,126]},
+    {"id":"flower_planter","at":[372,125]},
+    {"id":"guild_strategy_table","at":[325,188]},
+    {"id":"chair_front","at":[295,204]},
+    {"id":"chair_front","at":[355,207]},
+    {"id":"guild_map_basket","at":[372,216]}
+  ],
+  "lights":[{"at":[145,115],"radius":76,"color":"rgba(248,156,83,.23)"},{"at":[324,115],"radius":61,"color":"rgba(124,178,218,.15)"}],
+  "entry":[156,217],"bedside":[244,181],"writing":[274,214],
+  "layoutIntent":{"rest":"左侧暖炉、长凳、圆桌聊天与休息，近门行李箱；右侧装备展示、地图讨论和书柜","walkway":"偏左入口通过炉边休息区后抵达中央空带，可进入右侧讨论席"}
+}

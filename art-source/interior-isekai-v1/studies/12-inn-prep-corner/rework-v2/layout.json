@@ -1,0 +1,270 @@
+{
+  "scope": "offline-art-study-only",
+  "id": "moon-deer-preparation-v2",
+  "caption": "醉月鹿厨房 · 备餐与后勤 · 离线组合预览",
+  "canvas": [
+    480,
+    270
+  ],
+  "floor": [
+    80,
+    80,
+    320,
+    152
+  ],
+  "floorMaterial": "floor_honey_wood",
+  "door": {
+    "at": [
+      345,
+      232
+    ],
+    "width": 44
+  },
+  "walls": [
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_run",
+      32
+    ]
+  ],
+  "floorPatches": [
+    {
+      "rect": [
+        87,
+        81,
+        190,
+        145
+      ],
+      "material": "floor_cream_tile"
+    }
+  ],
+  "rugs": [
+    {
+      "rect": [
+        299,
+        176,
+        90,
+        40
+      ],
+      "color": "#637e83"
+    }
+  ],
+  "wallHangs": [
+    {
+      "id": "tavern_pantry_shelf",
+      "at": [
+        142,
+        79
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wall_lantern",
+      "at": [
+        259,
+        78
+      ],
+      "scale": 0.85
+    },
+    {
+      "id": "tavern_moon_deer_sign",
+      "at": [
+        359,
+        77
+      ],
+      "scale": 0.9
+    }
+  ],
+  "props": [
+    {
+      "id": "hearth",
+      "at": [
+        121,
+        125
+      ]
+    },
+    {
+      "id": "tavern_soup_cauldron",
+      "at": [
+        163,
+        157
+      ]
+    },
+    {
+      "id": "tavern_firewood_basket",
+      "at": [
+        103,
+        156
+      ]
+    },
+    {
+      "id": "tavern_barrel_rack",
+      "at": [
+        250,
+        133
+      ]
+    },
+    {
+      "id": "tavern_prep_table",
+      "at": [
+        220,
+        173
+      ],
+      "top": [
+        {
+          "id": "tavern_bread_basket",
+          "at": [
+            207,
+            145
+          ]
+        },
+        {
+          "id": "tavern_serving_tray",
+          "at": [
+            233,
+            146
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tavern_ingredient_sacks",
+      "at": [
+        108,
+        204
+      ]
+    },
+    {
+      "id": "tavern_ingredient_sacks",
+      "at": [
+        148,
+        216
+      ]
+    },
+    {
+      "id": "tavern_prep_table",
+      "at": [
+        211,
+        218
+      ],
+      "top": [
+        {
+          "id": "tavern_soup_bowl",
+          "at": [
+            207,
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chest_drawer",
+      "at": [
+        307,
+        131
+      ]
+    },
+    {
+      "id": "bar_counter",
+      "at": [
+        347,
+        161
+      ],
+      "top": [
+        {
+          "id": "tavern_ale_mugs",
+          "at": [
+            329,
+            135
+          ]
+        },
+        {
+          "id": "tavern_serving_tray",
+          "at": [
+            363,
+            136
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "at": [
+        313,
+        207
+      ]
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "at": [
+        389,
+        218
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        121,
+        117
+      ],
+      "radius": 68,
+      "color": "rgba(242,153,64,.25)"
+    },
+    {
+      "at": [
+        259,
+        111
+      ],
+      "radius": 47,
+      "color": "rgba(237,176,99,.16)"
+    },
+    {
+      "at": [
+        360,
+        110
+      ],
+      "radius": 48,
+      "color": "rgba(233,169,91,.14)"
+    }
+  ],
+  "entry": [
+    345,
+    218
+  ],
+  "bedside": [
+    280,
+    176
+  ],
+  "writing": [
+    188,
+    185
+  ],
+  "layoutIntent": {
+    "food": "灶火-汤锅-案板-餐盘路线，瓷砖食物加工区和木地暖色后勤前台",
+    "walkway": "客人从东口进入，左侧热区集中、留中间备餐运输通道"
+  }
+}

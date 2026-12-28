@@ -1,0 +1,27 @@
+{
+  "scope":"offline-art-study-only","id":"star-tower-reading-library-v2","caption":"星辉魔法塔 · 阅览与授课层 · 离线组合预览",
+  "canvas":[480,270],"floor":[64,80,352,152],"floorMaterial":"floor_tower_lavender_stone",
+  "door":{"at":[240,232],"width":44},
+  "walls":[["wall_north_panel",64],["wall_window",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32],["wall_north_panel",64],["wall_north_run",32]],
+  "rugs":[{"rect":[78,148,114,68],"color":"#60598f"},{"rect":[288,148,114,68],"color":"#567391"},{"rect":[214,109,52,113],"color":"#515e87"}],
+  "wallHangs":[{"id":"tower_celestial_relief","at":[96,77],"scale":1},{"id":"crystal_pendant","at":[240,81],"scale":0.9},{"id":"tower_celestial_relief","at":[382,77],"scale":1}],
+  "props":[
+    {"id":"tower_spellbook_shelf","at":[95,135]},
+    {"id":"tower_spellbook_shelf","at":[150,135]},
+    {"id":"tower_scroll_crate","at":[194,130]},
+    {"id":"tower_study_table","at":[140,187],"top":[{"id":"tower_open_spellbook","at":[128,166]},{"id":"tower_quill_scroll","at":[153,161]}]},
+    {"id":"chair_front","at":[109,203]},
+    {"id":"chair_front","at":[170,207]},
+    {"id":"tower_teaching_lectern","at":[240,140]},
+    {"id":"tower_spellbook_shelf","at":[305,135]},
+    {"id":"tower_vial_shelf","at":[369,128]},
+    {"id":"tower_study_table","at":[347,185],"top":[{"id":"tower_open_spellbook","at":[333,164]},{"id":"tower_quill_scroll","at":[359,160]}]},
+    {"id":"chair_front","at":[317,203]},
+    {"id":"chair_front","at":[378,203]},
+    {"id":"tower_gem_lantern","at":[192,217]},
+    {"id":"tower_gem_lantern","at":[288,217]}
+  ],
+  "lights":[{"at":[131,112],"radius":70,"color":"rgba(138,177,231,.19)"},{"at":[240,113],"radius":50,"color":"rgba(128,168,224,.17)"},{"at":[355,111],"radius":64,"color":"rgba(146,174,229,.20)"}],
+  "entry":[240,217],"bedside":[199,174],"writing":[282,181],
+  "layoutIntent":{"study":"比观测层更宽的阅览室、左右并列四席读写区和连续藏书墙，中央讲台焦点与南北入口轴","walkway":"中央讲台前能看见入口，去两个桌边的短路线在中轴两侧"}
+}
