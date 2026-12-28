@@ -1,7 +1,7 @@
 import { SPEAR_CAPACITY } from '../../data';
 import type { PanelInput } from '../components/input';
 import { equipmentIntents, type EquipmentIntent } from '../equipment/selection';
-import { INV_UI as A, type InventoryView, type Rect } from './view';
+import { INV_UI as A, weaponPage, type InventoryView, type Rect } from './view';
 
 type Tab = 0 | 1 | 2 | 3;
 export type InventoryFocus = Readonly<{
@@ -53,10 +53,13 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
   }
   if (tab === 2) {
     for (let i = 0; i < 5; i++) if (hit(A.gear(i))) return [{ kind: 'focus', index: i || 5, sound: true }];
-    for (const [i] of (panel?.choices ?? []).entries())
-      if (hit(A.option(i))) return [{ kind: 'choose', option: i }];
+    const count = panel?.choices?.length ?? 0;
+    const { start, size, next } = weaponPage(count, panel?.choice ?? 0);
+    if (count > 10 && hit(A.option(9))) return [{kind:'choose', option:next}];
+    for (let i = 0; i < size && start + i < count; i++)
+      if (hit(A.option(i))) return [{ kind: 'choose', option: start + i }];
     const serial = index === 0 && !panel?.sheathed ? panel?.choices?.[panel.choice ?? 0]?.serial : undefined;
-    if (serial && serial <= SPEAR_CAPACITY) {
+    if (serial && serial !== SPEAR_CAPACITY + 1) {
       if (panel?.removal === serial) return hit(A.discard)
         ? [{ kind:'removeConfirm', serial }] : [{ kind:'cancel' }];
       if (hit(A.cancel)) return [{ kind:'removePreview', serial }];

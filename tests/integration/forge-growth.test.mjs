@@ -237,3 +237,102 @@ test('实例档不信任伪造的投影等级和越界强化',t=>{
     assert.equal(g.gear.prepare({...before,levels:{...before.levels,traveler_spear:rank}}).valid(),false);
   }
 });
+
+for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两把新铸实例分别强化、换装、恢复',async t=>{
+  const g=setup(t);
+  const {normalizeSave}=await load('saves');
+  const old=g.collectSave(0);
+  old.levels[id]=2;
+  old.equipment.weapon=id;
+  g.applySave(normalizeSave(old));
+  g.inventory.grant({herb:20,gel:20,ear:20});
+  const base=g.weaponDef();
+  const forge={kind:'forge',id}, upgrade={kind:'upgrade',id};
+  const before=g.gear.read(), funds=g.items;
+  g.slots={writeSlot:()=>false};
+  assert.match(g.transact(forge),/已撤销锻造/);
+  assert.equal(g.gear.read(),before);
+  assert.deepEqual(g.items,funds);
+  g.slots={writeSlot:()=>true};
+  assert.match(g.transact(forge),/#8/);
+  assert.equal(g.levels[id],0);
+  const first=g.weaponDef();
+  g.transact(upgrade);
+  const improved=g.weaponDef();
+  assert.equal(g.levels[id],1);
+  if(id==='iron_sword')assert.equal(improved.atkBonus,first.atkBonus+2);
+  else assert.equal(improved.crit,first.crit+.08);
+  assert.match(g.transact(forge),/#9/);
+  assert.deepEqual(g.weaponDef(),first);
+  const saved=g.collectSave(0);
+  saved.levels[id]=2;
+  g.applySave(normalizeSave(saved));
+  assert.equal(g.levels[id],0);
+  assert.equal(g.gear.requestRemoval(9),false);
+  assert.deepEqual(g.gear.preview(0),base);
+  g.gear.cycleWeapon(0);
+  assert.deepEqual(g.weaponDef(),base);
+  g.gear.cycleWeapon(1);
+  assert.deepEqual(g.weaponDef(),improved);
+  assert.equal(g.equipment.copies.selected,8);
+  g.gear.collectSpear(()=>0,'elite');
+  g.gear.cycleWeapon(0);
+  assert.equal(g.equipment.copies.selected,undefined);
+  assert.equal(g.levels[id],2);
+  g.gear.cycleWeapon(2);
+  assert.equal(g.equipment.copies.selected,8);
+  assert.equal(g.equipment.finds.selectedSerial,undefined);
+  assert.deepEqual(g.weaponDef(),improved);
+});
+
+test('备用格满拒绝交易，旧确认失效，分解后复用空位，不占长枪格',t=>{
+  const g=setup(t);
+  g.inventory.grant({ear:30,gel:20});
+  const make=()=>g.transact({kind:'forge',id:'iron_sword'});
+  for(let i=0;i<6;i++)assert.match(make(),/新铸/);
+  const funds=g.items;
+  assert.match(make(),/栏已满/);
+  assert.deepEqual(g.items,funds);
+  assert.equal(g.gear.spearFull(),false);
+  assert.ok(g.gear.requestRemoval(8));
+  g.gear.cycleWeapon(0);
+  assert.equal(g.gear.confirmRemoval(8),false);
+  assert.ok(g.gear.requestRemoval(8));
+  assert.ok(g.gear.confirmRemoval(8));
+  assert.match(make(),/#8/);
+  assert.equal(g.equipment.copies.items.length,6);
+});
+
+test('拒绝冲突编号、越界等级和无所有权的实例',async()=>{
+  const {weaponCopies}=await load('data');
+  const item={id:'iron_sword',serial:8,rank:9};
+  const raw={items:[item,item,{...item,serial:7},{...item,serial:9,id:'gale_dualblade'}],selected:8,base:{}};
+  const clean=weaponCopies(raw,['iron_sword'],'apprentice_sword');
+  assert.deepEqual(clean.items,[{...item,rank:0}]);
+  assert.ok(Object.isFrozen(clean.items[0]));
+  assert.equal(clean.selected,undefined);
+  assert.equal(weaponCopies(raw,[],'iron_sword'),undefined);
+});
+
+test('分解备用铁剑只返一份凝胶，原铁剑、狼牙和当前武器不变',t=>{
+  let click;
+  const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false});
+  const tap=(x,y)=>{click={x,y};g.updatePanel(0);};
+  g.transact({kind:'upgrade',id:'iron_sword'});
+  g.transact({kind:'forge',id:'iron_sword'});
+  g.gear.collectSpear(()=>0,'wolfKing');
+  g.gear.cycleWeapon(0);
+  g.debugPanel(2);
+  assert.equal(g.gear.requestRemoval(7),false);
+  const gel=g.items.gel;
+  assert.equal(g.gear.optionSerial(1),8);
+  tap(80,159);
+  tap(286,235);
+  assert.equal(g.gear.pendingRemoval(),8);
+  tap(372,176);
+  assert.equal(g.items.gel,gel+1);
+  assert.equal(g.equipment.copies,undefined);
+  assert.equal(g.equipment.finds.selectedSerial,7);
+  assert.equal(g.levels.iron_sword,1);
+  assert.ok(g.ownedWeapons.includes('iron_sword'));
+});

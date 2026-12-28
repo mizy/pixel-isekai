@@ -101,6 +101,12 @@ export interface InventoryView {
 }
 
 export type Rect = readonly [number, number, number, number];
+export function weaponPage(count: number, choice: number) {
+  const size = count > 10 ? 9 : 10;
+  const start = Math.floor(choice / size) * size;
+  return { start, size, next: start + size < count ? start + size : 0 };
+}
+
 export const INV_UI = Object.freeze({
   px: 6,
   py: 4,

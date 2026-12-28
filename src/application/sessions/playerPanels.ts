@@ -158,7 +158,7 @@ export function createPlayerPanels(
         }) : [];
     return playerInventory({
       ownsIronSword: session.ownedWeapons.includes('iron_sword'),
-      current:weapon ? {...weapon, serial: session.equipment.finds?.selectedSerial, owned:true, damage:session.swordDamage(weapon)} : undefined,
+      current:weapon ? {...weapon, serial: session.equipment.copies?.selected ?? session.equipment.finds?.selectedSerial, owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),
       removal: session.gear.pendingRemoval(),

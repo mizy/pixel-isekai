@@ -23,3 +23,5 @@
 `POTION_PRICE`、`SELL_PRICES`、`RESOURCE`、`SOURCE` 从 data 的 `SHOP` 读取。购买武器沿用武器定义的标价，制作从 `RECIPE_COSTS` 读取消耗和强化参数。调用 `quoteAction(state, { kind: 'brew' })` 得到独立的 cost 和候选结果。库存不足、容量越界或条件不满足时 next 为 null，原状态和共享定义保持不变。强化预览从同一 economy 快照读取目标武器等级和所有权；成功候选使用报价 next.levels，材料不足时只投影未达上限的理论下一等级，不修改经济状态。
 
 定向长枪报价示例为 `quoteAction(state, { kind: 'temper', branch: 'wind' })`。应用从装备域查询普通栏容量传入 spearFull，传 true 时不扣款。报价只规划消耗，应用在稳定阶段再次报价并提交账户，调用装备域 collectSpear 生成普通实例。生成失败退还材料，写盘失败同时恢复装备。独立品阶抽取不随失败回滚。
+
+铁剑与疾风双刃沿用原配方。应用传入 `copySlot: gear.copySlot() ?? null`，已有基础款时锻造消耗原材料并返回 +0 新实例计划。null 表示满栏，旧调用方省略时保留拒绝重复的约束。购买不产生副本。库存和装备一起提交，写盘失败回滚，重复锻造须重新选配方。

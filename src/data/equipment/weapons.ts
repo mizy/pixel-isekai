@@ -235,3 +235,37 @@ export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: Sp
     crit: base.crit + (id === 'gale_dualblade' ? 0.08 * level : 0),
   };
 }
+
+// Keep old spear slot numbers and the unique fang slot stable in saves and confirmations.
+export const COPY_CAPACITY = 6;
+export const COPY_START = SPEAR_CAPACITY + 2;
+export type CopyId = Exclude<ForgeWeapon, 'traveler_spear'>;
+type Copy = Readonly<{ id: CopyId; serial: number; rank: number }>;
+export type WeaponCopies = Readonly<{
+  items: readonly Copy[];
+  base: Readonly<Record<CopyId, number>>;
+  selected?: number;
+}>;
+
+export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: WeaponId | ''): WeaponCopies | undefined {
+  if (!raw || typeof raw !== 'object') return;
+  const {items, base, selected} = raw as Partial<WeaponCopies>;
+  if (!Array.isArray(items) || !base) return;
+  const rank = (n: number) => Number.isInteger(n) && n >= 0 && n <= MAX_REFINE ? n : 0;
+  const valid: Copy[] = [];
+  for (const entry of items.slice(0, COPY_CAPACITY)) {
+    if (!entry) continue;
+    const {id, serial} = entry;
+    if ((id !== 'iron_sword' && id !== 'gale_dualblade') || !owned.includes(id) ||
+        !Number.isInteger(serial) || serial < COPY_START || serial >= COPY_START + COPY_CAPACITY ||
+        valid.some(item => item.serial === serial)) continue;
+    valid.push(Object.freeze({id, serial, rank: rank(entry.rank)}));
+  }
+  if (!valid.length) return;
+  return Object.freeze({
+    items: Object.freeze(valid),
+    base: Object.freeze({iron_sword: owned.includes('iron_sword') ? rank(base.iron_sword) : 0,
+      gale_dualblade: owned.includes('gale_dualblade') ? rank(base.gale_dualblade) : 0}),
+    ...(valid.some(i => i.serial === selected && i.id === current) ? {selected} : {}),
+  });
+}

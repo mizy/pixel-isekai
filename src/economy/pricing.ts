@@ -6,7 +6,7 @@ import {
   REPAIR_COST,
   STABILITY_MAX,
   WEAPON_BY_ID,
-  type ForgeWeapon,
+  type ForgeWeapon, type CopyId,
   type WeaponId,
   type WeaponLevels,
 } from '../data';
@@ -34,6 +34,7 @@ export interface Economy {
   levels: Readonly<WeaponLevels>;
   reserve: number;
   spearFull?: boolean;
+  copySlot?: number | null;
   stage: number;
   side: QuestState;
   pondUnderAttack: boolean;
@@ -49,6 +50,7 @@ export function quoteAction(s: Economy, a: Action) {
   const ownedWeapons = [...s.ownedWeapons];
   let side = s.side;
   let stability = s.anchor?.stability;
+  let duplicate: CopyId | undefined;
   let equip: ForgeWeapon | undefined;
   let cost: Cost = {};
   let error = '';
@@ -109,6 +111,12 @@ export function quoteAction(s: Economy, a: Action) {
         };
         levels[a.id]++;
         result = `${def.name} +${lv + 1} · 已装备`;
+      } else if (has && a.kind === 'forge' && a.id !== 'traveler_spear' && s.copySlot !== undefined) {
+        if (!s.copySlot) error = '备用武器栏已满，请先分解';
+        duplicate = a.id;
+        levels[a.id] = 0;
+        cost = { ...forgeCosts[a.id] };
+        result = '新铸并装备 ' + def.name + ' #' + s.copySlot;
       } else {
         if (has) error = '已经持有，无需重复购买或锻造';
         else if (!ownedWeapons.includes('apprentice_sword')) error = '先找格伦买学徒短剑';
@@ -142,6 +150,6 @@ export function quoteAction(s: Economy, a: Action) {
     cost,
     result,
     error,
-    next: error ? null : { items, levels, ownedWeapons, side, stability, equip },
+    next: error ? null : { items, levels, ownedWeapons, side, stability, equip, ...(duplicate ? { duplicate } : {}) },
   };
 }

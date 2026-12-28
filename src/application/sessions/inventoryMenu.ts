@@ -4,7 +4,7 @@ import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
   COLOR,
-  SPEAR_SALVAGE,
+  SPEAR_SALVAGE, COPY_START,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
   type ActiveSkillId,
@@ -67,10 +67,11 @@ export function createInventoryMenu(
               session.gear.cancelRemoval();
               return;
             }
+            const kind = intent.serial >= COPY_START ? '备用武器' : '长枪';
             const gain = session.inventory.prepare({ ...session.items, gel: session.items.gel + SPEAR_SALVAGE.gel });
             if (!gain.valid()) {
               session.gear.cancelRemoval();
-              session.setPanelMsg('凝胶已满，已保留长枪');
+              session.setPanelMsg('凝胶已满，已保留' + kind);
               return;
             }
             const before = session.gear.read();
@@ -79,12 +80,12 @@ export function createInventoryMenu(
             if (!session.saveNow()) {
               gain.rollback();
               session.gear.restore(before);
-              session.setPanelMsg('保存失败，已保留长枪');
+              session.setPanelMsg('保存失败，已保留' + kind);
               return;
             }
             session.weaponChoice = 0;
             session.focus.select('skill', 5);
-            session.setPanelMsg('凝胶 +' + SPEAR_SALVAGE.gel + ' · 腾出 1 个长枪位');
+            session.setPanelMsg('凝胶 +' + SPEAR_SALVAGE.gel + ' · 腾出 1 个' + kind + '位');
           };
           if (!session.deferUntilStable(salvage)) salvage();
           break;

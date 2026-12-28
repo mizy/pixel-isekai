@@ -1,7 +1,7 @@
 import { relicLabel } from './summary';
 import { SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { cyan, dim, gold, navy, white, type Paint } from '../inventory/paint';
-import { INV_UI as A, type InventoryView, type GearCard } from '../inventory/view';
+import { INV_UI as A, weaponPage, type InventoryView, type GearCard } from '../inventory/view';
 
 function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   const old = v.current;
@@ -16,7 +16,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 13, '#ffad99');
-    p.label('此枪与强化将丢失，不返还强化材料', 263, 133, 11, dim);
+    p.label('武器与强化将丢失，不返还强化材料', 263, 133, 11, dim);
     p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;
@@ -58,7 +58,7 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
     p.button(bag ? A.action : A.confirm, '已装备', false);
     if (!bag) p.button(A.cancel, '卸下');
   } else if (v.sheathed) p.button(A.action, '先重新装备当前武器');
-  else if (!bag && g.serial && g.serial <= SPEAR_CAPACITY) {
+  else if (!bag && g.serial && g.serial !== SPEAR_CAPACITY + 1) {
     p.button(A.cancel, '分解');
     p.button(A.confirm, '装备此武器');
   }
@@ -86,10 +86,12 @@ export function drawEquipment(p: Paint, v: InventoryView) {
   const used = [v.current, ...choices].filter(g => g?.serial && g.serial <= SPEAR_CAPACITY).length;
   p.label(v.touch ? '选择武器' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 120, 10, cyan);
   if (used) p.label((v.touch ? '普通长枪 ' : '长枪 ') + used + '/' + SPEAR_CAPACITY, 239, 120, 10, used === SPEAR_CAPACITY ? gold : dim, 'right');
-  choices.forEach((g, i) => {
+  const { start, size, next } = weaponPage(choices.length, v.choice ?? 0);
+  if (choices.length > 10) p.button(A.option(9), next ? '下页' : '上页');
+  choices.slice(start, start + size).forEach((g, i) => {
     const r = A.option(i),
       [x, y] = r;
-    p.box(r, index === 0 && i === v.choice);
+    p.box(r, index === 0 && start + i === v.choice);
     p.icon(g.icon, x + 10, y + 3, 1.5, g.name);
     if (g.serial) p.label('#' + g.serial, x + 42, y + 4, 9, white, 'right');
     p.label(

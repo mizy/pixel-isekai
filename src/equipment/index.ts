@@ -4,6 +4,7 @@ import {
   defaultWeaponLevels,
   MAX_REFINE,
   SPEAR_ROLLS, SPEAR_CAPACITY, weaponFinds, resolveWeaponStats,
+  weaponCopies, COPY_START, COPY_CAPACITY, type WeaponCopies, type CopyId,
   type WeaponFinds, type SpearRoll,
   WEAPONS,
   isOutfitId,
@@ -62,6 +63,7 @@ export type EquipmentSnapshot = Readonly<{
     sword: boolean;
     sheathed?: boolean;
     finds?: WeaponFinds;
+    copies?: WeaponCopies;
     cloak: boolean;
     amulet: boolean;
     boots: boolean;
@@ -73,7 +75,7 @@ export type EquipmentSnapshot = Readonly<{
   levels: Readonly<Record<Exclude<WeaponId, 'apprentice_sword'>, number>>;
 }>;
 
-type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId }>;
+type WeaponTrade = Pick<EquipmentSnapshot, 'ownedWeapons' | 'levels'> & Readonly<{ equip?: WeaponId; duplicate?: CopyId }>;
 
 // The existing combat and quote APIs consume the equipped rank (plain spear when unequipped).
 function spearRank(finds: WeaponFinds, serial?: number) {
@@ -81,7 +83,12 @@ function spearRank(finds: WeaponFinds, serial?: number) {
 }
 
 function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): EquipmentSnapshot {
-  const { finds: raw, ...base } = equipment;
+  const { finds: raw, copies: saved, ...base } = equipment;
+  const copies = weaponCopies(saved, ownedWeapons, base.weapon);
+  if (copies) {
+    const selected = copies.items.find(i => i.serial === copies.selected);
+    levels = { ...levels, ...copies.base, ...(selected ? { [selected.id]: selected.rank } : {}) };
+  }
   let finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(raw, base.weapon) : undefined;
   if (finds && !finds.instances) {
     let serial = 0;
@@ -95,7 +102,7 @@ function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): Equip
   }
   if (finds) levels = { ...levels, traveler_spear: spearRank(finds, finds.selectedSerial) };
   return Object.freeze({
-    equipment: Object.freeze({ ...base, ...(finds ? { finds } : {}) }),
+    equipment: Object.freeze({ ...base, ...(copies ? {copies} : {}), ...(finds ? { finds } : {}) }),
     ownedWeapons: Object.freeze([...ownedWeapons]),
     levels: Object.freeze({ ...levels }),
   });
@@ -137,7 +144,11 @@ export function createEquipment() {
   }
   function requestRemoval(serial: number) {
     removal = undefined;
-    const { finds, sheathed } = state.equipment;
+    const { finds, sheathed, copies } = state.equipment;
+    if (!sheathed && copies?.selected !== serial && copies?.items.some(i => i.serial === serial)) {
+      removal = { before: state, serial };
+      return true;
+    }
     if (sheathed || !finds || finds.selectedSerial === serial ||
         !finds.instances?.some(i => i.serial === serial && i.roll !== 'fang')) return false;
     removal = { before: state, serial };
@@ -147,10 +158,24 @@ export function createEquipment() {
     const target = pendingRemoval();
     removal = undefined;
     const { finds } = state.equipment;
-    if (!finds?.instances || target === undefined || target !== serial) return false;
+    if (target === undefined || target !== serial) return false;
+    const { copies } = state.equipment;
+    if (copies?.items.some(i => i.serial === serial)) {
+      const items = copies.items.filter(i => i.serial !== serial);
+      state = snapshot({ ...state, equipment: { ...state.equipment, copies: { ...copies, items } } });
+      return true;
+    }
+    if (!finds?.instances) return false;
     const instances = finds.instances.filter(i => i.serial !== serial);
     state = snapshot({ ...state, equipment: { ...state.equipment, finds: { ...finds, instances } } });
     return true;
+  }
+
+  function freeCopySlot() {
+    const items = state.equipment.copies?.items ?? [];
+    for (let i = COPY_START; i < COPY_START + COPY_CAPACITY; i++)
+      if (!items.some(item => item.serial === i)) return i;
+    return undefined;
   }
 
   function freeSpearSlot() {
@@ -191,6 +216,11 @@ export function createEquipment() {
       if (serial !== finds?.selectedSerial) list.push({ id: 'traveler_spear', roll, serial });
     }
     if (finds?.selected) list.push({ id: 'traveler_spear' });
+    const copies = state.equipment.copies;
+    for (const { id, serial } of copies?.items ?? []) {
+      if (serial !== copies?.selected) list.push({ id, serial });
+      else list.push({ id });
+    }
     for (const id of weaponCandidates(weapon)) list.push({ id });
     return list;
   }
@@ -206,7 +236,8 @@ export function createEquipment() {
     const plan = changeTo(sword, id, state.ownedWeapons);
     if (plan.kind === 'equip') state = snapshot({
       ...state, equipment: { ...state.equipment, weapon: plan.id, sheathed: false,
-        ...(finds ? { finds: { ...finds, selectedSerial: serial } } : {}) },
+        ...(finds ? { finds: { ...finds, selectedSerial: serial } } : {}),
+        ...(state.equipment.copies ? {copies: {...state.equipment.copies, selected: serial}} : {}) },
     });
     return plan;
   }
@@ -218,7 +249,7 @@ export function createEquipment() {
     return outfit;
   }
 
-  function prepare({ ownedWeapons, levels, equip: selected }: WeaponTrade) {
+  function prepare({ ownedWeapons, levels, equip: selected, duplicate }: WeaponTrade) {
     const before = state;
     const { finds } = before.equipment;
     const rank = levels.traveler_spear;
@@ -229,6 +260,21 @@ export function createEquipment() {
         ...finds, instances: finds.instances.map(i => i.serial === serial ? { ...i, rank } : i),
       } };
     }
+    const slot = freeCopySlot();
+    const copies = before.equipment.copies;
+    if (duplicate && slot) {
+      const { iron_sword, gale_dualblade } = before.levels;
+      equipment = { ...equipment, copies: {
+        base: copies?.base ?? {iron_sword, gale_dualblade},
+        items: [{id:duplicate, serial:slot, rank:0}, ...(copies?.items ?? [])], selected:slot,
+      }};
+    } else if (copies && (selected === 'iron_sword' || selected === 'gale_dualblade')) {
+      const rank = levels[selected];
+      const active = copies.items.find(i => i.serial === copies.selected && i.id === selected);
+      equipment = { ...equipment, copies: active
+        ? {...copies, items:copies.items.map(i => i === active ? {...i, rank} : i)}
+        : {...copies, base:{...copies.base, [selected]:rank}} };
+    }
     const after = snapshot({
       equipment: selected ? { ...equipment, weapon: selected } : equipment,
       ownedWeapons,
@@ -236,6 +282,8 @@ export function createEquipment() {
     });
     const owned = new Set(after.ownedWeapons);
     const allowed =
+      (!duplicate || (!!slot && duplicate === selected && before.ownedWeapons.includes(duplicate) &&
+        (duplicate === 'iron_sword' || duplicate === 'gale_dualblade'))) &&
       owned.size === after.ownedWeapons.length &&
       after.ownedWeapons.every(isWeaponId) &&
       before.ownedWeapons.every((id) => owned.has(id)) &&
@@ -266,12 +314,18 @@ export function createEquipment() {
     collectSpear,
     requestRemoval, pendingRemoval, confirmRemoval,
     cancelRemoval() { removal = undefined; },
+    copySlot: freeCopySlot,
     spearFull: () => !freeSpearSlot(),
     optionSerial: (option: number) => choice(option).serial,
     optionCount: () => options().length,
     preview(option: number) {
       const { id, roll, serial } = choice(option);
       const finds = state.equipment.finds;
+      const copies = state.equipment.copies;
+      if (copies && (id === 'iron_sword' || id === 'gale_dualblade')) {
+        const rank = copies.items.find(i => i.serial === serial)?.rank ?? copies.base[id];
+        return resolveWeaponStats(id, {...state.levels, [id]:rank});
+      }
       const levels = id === 'traveler_spear' && finds
         ? { ...state.levels, traveler_spear: spearRank(finds, serial) } : state.levels;
       return resolveWeaponStats(id, levels, roll);
