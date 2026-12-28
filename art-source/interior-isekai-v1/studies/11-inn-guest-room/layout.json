@@ -1,0 +1,105 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_honey_wood",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    144,
+    205
+  ],
+  "deskView": [
+    106,
+    164
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ]
+  ],
+  "wallHangs": [
+    {
+      "id": "wall_lantern",
+      "at": [
+        96,
+        74
+      ],
+      "scale": 0.82
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        96,
+        114
+      ],
+      "radius": 41,
+      "color": "rgba(240,177,100,.15)"
+    },
+    {
+      "at": [
+        240,
+        108
+      ],
+      "radius": 35,
+      "color": "rgba(116,169,203,.11)"
+    }
+  ],
+  "props": [
+    {
+      "id": "double_bed",
+      "x": 46,
+      "y": 151,
+      "layer": "furniture"
+    },
+    {
+      "id": "chest_drawer",
+      "x": 90,
+      "y": 130,
+      "layer": "furniture"
+    },
+    {
+      "id": "bench",
+      "x": 240,
+      "y": 113,
+      "layer": "furniture"
+    },
+    {
+      "id": "tavern_traveler_pack",
+      "x": 195,
+      "y": 124,
+      "layer": "furniture"
+    }
+  ]
+}
