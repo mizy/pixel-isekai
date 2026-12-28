@@ -1,0 +1,100 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_tower_lavender_stone",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    144,
+    205
+  ],
+  "deskView": [
+    144,
+    164
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_window",
+      64
+    ]
+  ],
+  "wallHangs": [],
+  "lights": [
+    {
+      "at": [
+        54,
+        112
+      ],
+      "radius": 31,
+      "color": "rgba(107,181,201,.13)"
+    }
+  ],
+  "props": [
+    {
+      "id": "tower_spellbook_shelf",
+      "x": 43,
+      "y": 137,
+      "layer": "furniture"
+    },
+    {
+      "id": "tower_study_table",
+      "x": 77,
+      "y": 172,
+      "layer": "furniture"
+    },
+    {
+      "id": "tower_open_spellbook",
+      "x": 72,
+      "y": 150,
+      "layer": "top"
+    },
+    {
+      "id": "tower_study_table",
+      "x": 229,
+      "y": 145,
+      "layer": "furniture"
+    },
+    {
+      "id": "chair_front",
+      "x": 250,
+      "y": 173,
+      "layer": "furniture"
+    },
+    {
+      "id": "tower_quill_scroll",
+      "x": 223,
+      "y": 123,
+      "layer": "top"
+    }
+  ]
+}
