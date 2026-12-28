@@ -1,0 +1,162 @@
+{
+  "schema": "pixel-isekai.atelier-study-assets.v1",
+  "scope": "standalone-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "source": {
+    "file": "../atelier-atlas.png",
+    "sha256": "57c835f76931656a1fa84870c1963cfb38568e30d9b3fa2e0e6104331f245d41"
+  },
+  "assets": [
+    {
+      "id": "atelier_easel_blank",
+      "kind": "furniture",
+      "family": "forgotten-atelier",
+      "sourceBBox": [
+        123,
+        52,
+        292,
+        426
+      ],
+      "sourceOpaque": 83573,
+      "edgePixels": 0,
+      "logicalWidth": 48,
+      "logicalHeight": 68,
+      "pad": 2,
+      "anchor": {
+        "x": 24,
+        "y": 66
+      },
+      "artWidth": 44,
+      "artHeight": 64,
+      "hdScale": 3,
+      "collision": "not-defined",
+      "file": "atelier_easel_blank.png"
+    },
+    {
+      "id": "atelier_easel_landscape",
+      "kind": "furniture",
+      "family": "forgotten-atelier",
+      "sourceBBox": [
+        614,
+        51,
+        304,
+        427
+      ],
+      "sourceOpaque": 87204,
+      "edgePixels": 0,
+      "logicalWidth": 50,
+      "logicalHeight": 69,
+      "pad": 2,
+      "anchor": {
+        "x": 25,
+        "y": 67
+      },
+      "artWidth": 46,
+      "artHeight": 65,
+      "hdScale": 3,
+      "collision": "not-defined",
+      "file": "atelier_easel_landscape.png"
+    },
+    {
+      "id": "atelier_supply_chest",
+      "kind": "furniture",
+      "family": "forgotten-atelier",
+      "sourceBBox": [
+        1071,
+        124,
+        375,
+        329
+      ],
+      "sourceOpaque": 95592,
+      "edgePixels": 0,
+      "logicalWidth": 56,
+      "logicalHeight": 50,
+      "pad": 2,
+      "anchor": {
+        "x": 28,
+        "y": 48
+      },
+      "artWidth": 52,
+      "artHeight": 46,
+      "hdScale": 3,
+      "collision": "not-defined",
+      "file": "atelier_supply_chest.png"
+    },
+    {
+      "id": "atelier_canvas_stack",
+      "kind": "furniture",
+      "family": "forgotten-atelier",
+      "sourceBBox": [
+        90,
+        604,
+        357,
+        371
+      ],
+      "sourceOpaque": 117333,
+      "edgePixels": 0,
+      "logicalWidth": 48,
+      "logicalHeight": 50,
+      "pad": 2,
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "artWidth": 44,
+      "artHeight": 46,
+      "hdScale": 3,
+      "collision": "not-defined",
+      "file": "atelier_canvas_stack.png"
+    },
+    {
+      "id": "atelier_drawing_mannequins",
+      "kind": "furniture",
+      "family": "forgotten-atelier",
+      "sourceBBox": [
+        564,
+        554,
+        381,
+        430
+      ],
+      "sourceOpaque": 83246,
+      "edgePixels": 0,
+      "logicalWidth": 54,
+      "logicalHeight": 60,
+      "pad": 2,
+      "anchor": {
+        "x": 27,
+        "y": 58
+      },
+      "artWidth": 50,
+      "artHeight": 56,
+      "hdScale": 3,
+      "collision": "not-defined",
+      "file": "atelier_drawing_mannequins.png"
+    },
+    {
+      "id": "atelier_pigment_rack",
+      "kind": "furniture",
+      "family": "forgotten-atelier",
+      "sourceBBox": [
+        1067,
+        580,
+        386,
+        394
+      ],
+      "sourceOpaque": 121029,
+      "edgePixels": 0,
+      "logicalWidth": 54,
+      "logicalHeight": 55,
+      "pad": 2,
+      "anchor": {
+        "x": 27,
+        "y": 53
+      },
+      "artWidth": 50,
+      "artHeight": 51,
+      "hdScale": 3,
+      "collision": "not-defined",
+      "file": "atelier_pigment_rack.png"
+    }
+  ]
+}

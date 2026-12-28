@@ -9,7 +9,10 @@ const repo=path.resolve(dir,'../../../../..');
 const layout=JSON.parse(fs.readFileSync(path.join(dir,'layout.json'),'utf8'));
 const root=path.join(repo,'art-source/interior-isekai-v1/baked');
 const spec=JSON.parse(fs.readFileSync(path.join(root,'interior-art.json'),'utf8'));
-const lookup=new Map(spec.assets.map(a=>[a.id,a]));
+const extras=layout.atelierProps?JSON.parse(fs.readFileSync(path.join(repo,'art-source/interior-isekai-v1/studies/atelier-props/baked/interior-art-extension.json'),'utf8')).assets:[];
+const assetRows=[...spec.assets.map(a=>({...a,dir:root})),...extras.map(a=>({...a,dir:path.join(repo,'art-source/interior-isekai-v1/studies/atelier-props/baked')}))];
+const lookup=new Map(assetRows.map(a=>[a.id,a]));
+assert.equal(lookup.size,assetRows.length,'duplicate asset ID');
 const [fx,fy,fw,fh]=layout.floor;
 assert.equal(layout.walls.reduce((a,[,w])=>a+w,0),fw);
 for(const p of layout.props){const a=lookup.get(p.id);assert(a,p.id);assert(p.at[0]>=fx&&p.at[0]<=fx+fw&&p.at[1]>=fy&&p.at[1]<=fy+fh,p.id);for(const t of p.top??[])assert(lookup.has(t.id),t.id);}
@@ -17,7 +20,7 @@ if(layout.visualAisle)for(const p of layout.props){const a=lookup.get(p.id),left
 for(const marker of [layout.entry,layout.bedside,layout.writing])assert(marker[0]>=fx&&marker[0]<=fx+fw&&marker[1]>=fy&&marker[1]<=fy+fh,'viewpoint outside floor');
 for(const p of layout.floorPatches??[]){const [x,y,w,h]=p.rect;assert(lookup.has(p.material)&&x>=fx&&y>=fy&&x+w<=fx+fw&&y+h<=fy+fh,'floor patch outside floor');}
 for(const p of layout.floorMarks??[]){const [x,y]=p.at;const r=p.radius;assert(r>5&&x-r>=fx&&x+r<=fx+fw&&y-r>=fy&&y+r<=fy+fh,'floor mark outside floor');}
-const all=spec.assets.map(a=>({...a,data:'data:image/png;base64,'+fs.readFileSync(path.join(root,a.file)).toString('base64')}));
+const all=assetRows.map(({dir,...a})=>({...a,data:'data:image/png;base64,'+fs.readFileSync(path.join(dir,a.file)).toString('base64')}));
 let html=compactIsekaiHTML(root,repo,'ground');
 html=html.replace(/const assets=\[.*?\],sources=/s,'const assets='+JSON.stringify(all)+',sources=');
 html=html.replace("const modes={ground:", "const modes={refinedEntry:'入口',refinedBed:'功能区',refinedWriting:'书桌',ground:");
@@ -34,6 +37,7 @@ function drawRefined(mode){
  const entries=[...refined.props.map(p=>({...p,x:p.at[0],y:p.at[1]})),{actor:'hero',x:pos[0],y:pos[1],dir:'up'}].sort((a,b)=>a.y-b.y);
  for(const e of entries){if(e.actor)person(e.x,e.y,e.dir);else{prop(e.id,e.x,e.y);for(const p of e.top??[])put(p.id,...p.at)}}
  front(space);
+ if(refined.atmosphere){c.fillStyle=refined.atmosphere;c.fillRect(x-12,y-68,w+24,h+79)}
  c.globalCompositeOperation='screen';
  for(const l of refined.lights){const [x,y]=l.at,r=l.radius,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,l.color);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
  c.globalCompositeOperation='source-over';
@@ -62,6 +66,6 @@ for(const [w,h] of [[844,390],[568,320]]){
 await browser.close();
 fs.rmSync(tmp,{recursive:true,force:true});
 }
-fs.writeFileSync(path.join(dir,'render-receipt.json'),JSON.stringify({scope:layout.scope,screenshots:6,assets:all.length,errors},null,2)+'\n');
+fs.writeFileSync(path.join(dir,'render-receipt.json'),JSON.stringify({scope:layout.scope,screenshots:6,assets:all.length,originalAssets:spec.assets.length,extensionAssets:extras.length,errors},null,2)+'\n');
 if(errors.length)throw Error(errors.join('\n'));
 }

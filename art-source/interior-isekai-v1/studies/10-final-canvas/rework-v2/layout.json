@@ -1,0 +1,23 @@
+{
+  "scope":"offline-art-study-only","id":"forgotten-atelier-final-canvas-v2","caption":"遗忘画室 · 最终画布 · 离线组合预览",
+  "atelierProps":true,"canvas":[480,270],"floor":[112,80,256,152],"floorMaterial":"floor_tower_lavender_stone",
+  "door":{"at":[240,232],"width":44},
+  "walls":[["wall_north_panel",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32],["wall_north_panel",64]],
+  "rugs":[{"rect":[198,105,84,104],"color":"#535a7b"},{"rect":[123,175,68,44],"color":"#776379"},{"rect":[289,175,68,44],"color":"#62758a"}],
+  "wallHangs":[{"id":"wall_lantern","at":[152,78],"scale":0.82},{"id":"wall_lantern","at":[329,78],"scale":0.82}],
+  "props":[
+    {"id":"atelier_canvas_stack","at":[148,139]},
+    {"id":"atelier_easel_blank","at":[185,166]},
+    {"id":"atelier_easel_landscape","at":[240,162]},
+    {"id":"atelier_pigment_rack","at":[329,139]},
+    {"id":"atelier_supply_chest","at":[302,173]},
+    {"id":"bench","at":[150,210]},
+    {"id":"tavern_traveler_pack","at":[181,219]},
+    {"id":"writing_desk","at":[329,202]},
+    {"id":"chair_front","at":[330,222]}
+  ],
+  "atmosphere":"rgba(43,39,73,.16)",
+  "lights":[{"at":[240,121],"radius":84,"color":"rgba(145,181,230,.23)"},{"at":[151,108],"radius":40,"color":"rgba(223,161,99,.12)"},{"at":[330,107],"radius":47,"color":"rgba(237,169,105,.14)"}],
+  "entry":[240,217],"bedside":[240,185],"writing":[293,210],
+  "layoutIntent":{"focus":"完成的原创月下风景画是唯一视觉焦点；左侧保留空白画架和堆叠画框，右侧画材、记录台，冷窗光与暖壁灯衬托叙事。"}
+}

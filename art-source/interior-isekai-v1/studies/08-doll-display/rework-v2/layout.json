@@ -1,0 +1,25 @@
+{
+  "scope":"offline-art-study-only","id":"forgotten-atelier-doll-workshop-v2","caption":"遗忘画室 · 人偶与绘画习作 · 离线组合预览",
+  "atelierProps":true,"canvas":[480,270],"floor":[96,80,288,152],"floorMaterial":"floor_pale_wood",
+  "door":{"at":[240,232],"width":44},
+  "walls":[["wall_north_panel",64],["wall_north_run",32],["wall_window",64],["wall_north_run",32],["wall_north_panel",64],["wall_north_run",32]],
+  "floorPatches":[{"rect":[105,91,86,131],"material":"floor_gray_stone"}],
+  "rugs":[{"rect":[192,117,96,75],"color":"#6d6384"},{"rect":[294,168,79,49],"color":"#5b6f80"}],
+  "wallHangs":[{"id":"wall_lantern","at":[138,79],"scale":0.85},{"id":"crystal_pendant","at":[241,83],"scale":0.8}],
+  "props":[
+    {"id":"atelier_canvas_stack","at":[124,136]},
+    {"id":"atelier_supply_chest","at":[169,159]},
+    {"id":"atelier_drawing_mannequins","at":[237,162]},
+    {"id":"atelier_easel_blank","at":[311,143]},
+    {"id":"atelier_pigment_rack","at":[357,142]},
+    {"id":"chest_drawer","at":[125,216]},
+    {"id":"atelier_easel_landscape","at":[168,217]},
+    {"id":"writing_desk","at":[338,194]},
+    {"id":"chair_front","at":[338,219]},
+    {"id":"chest_small","at":[275,213]}
+  ],
+  "atmosphere":"rgba(45,42,79,.13)",
+  "lights":[{"at":[240,133],"radius":74,"color":"rgba(132,170,225,.14)"},{"at":[138,110],"radius":53,"color":"rgba(239,167,98,.13)"}],
+  "entry":[240,217],"bedside":[235,192],"writing":[303,185],
+  "layoutIntent":{"workshop":"绘画模型台为主角；左侧待处理画框和颜料、右侧写作习作区；中央保持靠近人偶的可见空间。"}
+}
