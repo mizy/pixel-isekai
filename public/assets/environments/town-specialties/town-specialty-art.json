@@ -1,0 +1,253 @@
+{
+  "schema": "pixel-isekai.town-specialty-art.v1",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "scope": "standalone-art-only",
+  "sharedKit": {
+    "manifest": "../town-interiors/town-interior-art.json",
+    "group": "town_common",
+    "exactReuse": true
+  },
+  "assets": [
+    {
+      "id": "moon_deer_sign",
+      "file": "moon_deer_sign.png",
+      "kind": "wall-overlay",
+      "group": "tavern",
+      "logicalWidth": 44,
+      "logicalHeight": 36,
+      "anchor": {
+        "x": 22,
+        "y": 35
+      },
+      "ox": -22,
+      "oy": -35,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_bar",
+      "file": "tavern_bar.png",
+      "kind": "prop",
+      "group": "tavern",
+      "logicalWidth": 112,
+      "logicalHeight": 44,
+      "anchor": {
+        "x": 56,
+        "y": 42
+      },
+      "ox": -56,
+      "oy": -42,
+      "collision": "not-defined"
+    },
+    {
+      "id": "cask",
+      "file": "cask.png",
+      "kind": "prop",
+      "group": "tavern",
+      "logicalWidth": 30,
+      "logicalHeight": 38,
+      "anchor": {
+        "x": 15,
+        "y": 36
+      },
+      "ox": -15,
+      "oy": -36,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bottle_rack",
+      "file": "bottle_rack.png",
+      "kind": "prop",
+      "group": "tavern",
+      "logicalWidth": 64,
+      "logicalHeight": 56,
+      "anchor": {
+        "x": 32,
+        "y": 54
+      },
+      "ox": -32,
+      "oy": -54,
+      "collision": "not-defined"
+    },
+    {
+      "id": "soup_pot",
+      "file": "soup_pot.png",
+      "kind": "prop-overlay",
+      "group": "tavern",
+      "logicalWidth": 39,
+      "logicalHeight": 34,
+      "anchor": {
+        "x": 19,
+        "y": 32
+      },
+      "ox": -19,
+      "oy": -32,
+      "collision": "not-defined"
+    },
+    {
+      "id": "soup_bowl",
+      "file": "soup_bowl.png",
+      "kind": "prop-overlay",
+      "group": "tavern",
+      "logicalWidth": 24,
+      "logicalHeight": 21,
+      "anchor": {
+        "x": 12,
+        "y": 19
+      },
+      "ox": -12,
+      "oy": -19,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tavern_hearth",
+      "file": "tavern_hearth.png",
+      "kind": "prop",
+      "group": "tavern",
+      "logicalWidth": 74,
+      "logicalHeight": 70,
+      "anchor": {
+        "x": 37,
+        "y": 69
+      },
+      "ox": -37,
+      "oy": -69,
+      "collision": "not-defined"
+    },
+    {
+      "id": "hanging_utensils",
+      "file": "hanging_utensils.png",
+      "kind": "wall-overlay",
+      "group": "tavern",
+      "logicalWidth": 46,
+      "logicalHeight": 34,
+      "anchor": {
+        "x": 23,
+        "y": 33
+      },
+      "ox": -23,
+      "oy": -33,
+      "collision": "not-defined"
+    },
+    {
+      "id": "stone_forge",
+      "file": "stone_forge.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 88,
+      "logicalHeight": 74,
+      "anchor": {
+        "x": 44,
+        "y": 72
+      },
+      "ox": -44,
+      "oy": -72,
+      "collision": "not-defined"
+    },
+    {
+      "id": "anvil",
+      "file": "anvil.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 54,
+      "logicalHeight": 42,
+      "anchor": {
+        "x": 27,
+        "y": 40
+      },
+      "ox": -27,
+      "oy": -40,
+      "collision": "not-defined"
+    },
+    {
+      "id": "bellows",
+      "file": "bellows.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 56,
+      "logicalHeight": 35,
+      "anchor": {
+        "x": 28,
+        "y": 33
+      },
+      "ox": -28,
+      "oy": -33,
+      "collision": "not-defined"
+    },
+    {
+      "id": "quench_tub",
+      "file": "quench_tub.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 54,
+      "logicalHeight": 34,
+      "anchor": {
+        "x": 27,
+        "y": 33
+      },
+      "ox": -27,
+      "oy": -33,
+      "collision": "not-defined"
+    },
+    {
+      "id": "ore_ingots",
+      "file": "ore_ingots.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 44,
+      "logicalHeight": 33,
+      "anchor": {
+        "x": 22,
+        "y": 31
+      },
+      "ox": -22,
+      "oy": -31,
+      "collision": "not-defined"
+    },
+    {
+      "id": "tool_rack",
+      "file": "tool_rack.png",
+      "kind": "wall-overlay",
+      "group": "smithy",
+      "logicalWidth": 64,
+      "logicalHeight": 49,
+      "anchor": {
+        "x": 32,
+        "y": 45
+      },
+      "ox": -32,
+      "oy": -45,
+      "collision": "not-defined"
+    },
+    {
+      "id": "forge_workbench",
+      "file": "forge_workbench.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 88,
+      "logicalHeight": 42,
+      "anchor": {
+        "x": 44,
+        "y": 40
+      },
+      "ox": -44,
+      "oy": -40,
+      "collision": "not-defined"
+    },
+    {
+      "id": "weapon_display",
+      "file": "weapon_display.png",
+      "kind": "prop",
+      "group": "smithy",
+      "logicalWidth": 68,
+      "logicalHeight": 56,
+      "anchor": {
+        "x": 34,
+        "y": 54
+      },
+      "ox": -34,
+      "oy": -54,
+      "collision": "not-defined"
+    }
+  ]
+}
