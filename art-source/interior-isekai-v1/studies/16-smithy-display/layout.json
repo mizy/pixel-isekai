@@ -1,0 +1,102 @@
+{
+  "scope": "offline-art-study-only",
+  "canvas": [
+    288,
+    240
+  ],
+  "floor": [
+    16,
+    80,
+    256,
+    144
+  ],
+  "floorMaterial": "floor_smithy_worn_stone",
+  "door": {
+    "at": [
+      144,
+      224
+    ],
+    "width": 48
+  },
+  "entry": [
+    144,
+    205
+  ],
+  "deskView": [
+    144,
+    164
+  ],
+  "walls": [
+    [
+      "wall_window",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ],
+    [
+      "wall_north_run",
+      32
+    ],
+    [
+      "wall_north_panel",
+      64
+    ]
+  ],
+  "wallHangs": [
+    {
+      "id": "smithy_tool_rack",
+      "at": [
+        240,
+        79
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "at": [
+        260,
+        147
+      ],
+      "radius": 35,
+      "color": "rgba(238,161,76,.18)"
+    }
+  ],
+  "props": [
+    {
+      "id": "smithy_workbench",
+      "x": 64,
+      "y": 135,
+      "layer": "furniture"
+    },
+    {
+      "id": "smithy_utility_tray",
+      "x": 50,
+      "y": 105,
+      "layer": "top"
+    },
+    {
+      "id": "smithy_iron_ingots",
+      "x": 81,
+      "y": 102,
+      "layer": "top"
+    },
+    {
+      "id": "smithy_utility_tray",
+      "x": 233,
+      "y": 158,
+      "layer": "furniture"
+    },
+    {
+      "id": "smithy_copper_lantern",
+      "x": 260,
+      "y": 166,
+      "layer": "furniture"
+    }
+  ]
+}
