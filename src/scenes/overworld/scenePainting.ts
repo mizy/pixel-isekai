@@ -248,6 +248,7 @@ export function createScenePainting(
       hud,
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
+      session.portrait ? W : session.viewW,
     );
     if (!session.portrait) panelTransform();
     const warning = !session.portrait && (session.bannerT > 0 || session.thought || session.toasts.length)

@@ -187,14 +187,15 @@ body.touch {
 }
 .tbtn.held .ico { transform: translateY(2px); }
 
-/* 药水靠摇杆，画笔固定在普攻上方。技能换槽只重排圆键。 */
+/* 以普攻中心为圆心，三个等半径技能沿左、左上、上排布。 */
 #touch-buttons {
   --attack: clamp(60px, 17.5vmin, 76px);
   --action: clamp(44px, 12.5vmin, 54px);
-  --near: calc(var(--sa-r) + var(--attack) + 30px);
-  --far: calc(var(--near) + var(--action) + 10px);
   --base: calc(var(--sa-b) + 12px);
-  --upper: calc(var(--base) + var(--attack) + 12px);
+  --origin-x: calc(var(--sa-r) + 14px + (var(--attack) - var(--action)) / 2);
+  --origin-y: calc(var(--base) + (var(--attack) - var(--action)) / 2);
+  --radius: calc(var(--action) * 1.7);
+  --diagonal: calc(var(--radius) * .707107);
 }
 .tbtn.a {
   --icon-size: clamp(32px, 9vmin, 40px);
@@ -211,18 +212,18 @@ body.touch {
 }
 .tbtn[data-position="1"] {
   --rim: #ffac62;
-  right: var(--near);
-  bottom: calc(var(--base) + 3px);
+  right: calc(var(--origin-x) + var(--radius));
+  bottom: var(--origin-y);
 }
-.tbtn[data-position="2"], .tbtn[data-position="3"] {
+.tbtn[data-position="2"] {
   --rim: #8feaff;
-  right: var(--near);
-  bottom: calc(var(--base) + var(--action) + 16px);
+  right: calc(var(--origin-x) + var(--diagonal));
+  bottom: calc(var(--origin-y) + var(--diagonal));
 }
-.tbtn[data-position="2"] { right: calc(var(--near) - 10px); }
 .tbtn[data-position="3"] {
-  right: var(--far);
-  bottom: calc(var(--base) + var(--action) * .55);
+  --rim: #8feaff;
+  right: var(--origin-x);
+  bottom: calc(var(--origin-y) + var(--radius));
 }
 .tbtn.a[data-act="interact"] {
   --rim: #93f3cf;
@@ -231,8 +232,8 @@ body.touch {
 }
 .tbtn.brush {
   --rim: #d8b5ff;
-  right: calc(var(--sa-r) + 14px + (var(--attack) - var(--action)) / 2);
-  bottom: var(--upper);
+  right: var(--origin-x);
+  bottom: calc(var(--origin-y) + var(--radius) + var(--action) + 16px);
   border-radius: 14px;
 }
 .tbtn.brush.ready { background: linear-gradient(#563e79ef, #271839f5); }
@@ -247,24 +248,18 @@ body.touch {
 .tbtn.mini {
   --icon-size: 24px;
   top: calc(var(--sa-t) + 8px);
-  width: 62px;
+  left: calc(var(--sa-l) + 8px);
+  width: 46px;
   height: 44px;
   border-radius: 9px;
-  flex-direction: row;
-  gap: 3px;
-}
-.tbtn.mini.pause { right: calc(var(--sa-r) + 8px); }
-
-/* 两侧留白不足时避开状态栏和地图，菜单放在摇杆上方。 */
-.narrow-sides .tbtn.mini {
-  top: auto;
-  bottom: calc(var(--sa-b) + clamp(92px, 22vmin, 128px) + 24px);
-  width: 48px;
-  flex-direction: column;
   gap: 0;
   font-size: 11px;
 }
-.narrow-sides .tbtn.pause { left: calc(var(--sa-l) + 12px); right: auto; }
+/* 窄屏避开地图最下方的探索提示。 */
+.narrow-sides .tbtn.brush {
+  right: max(calc(var(--origin-x) + var(--radius) * 1.4), var(--map-clearance));
+  bottom: calc(var(--origin-y) + var(--radius) * 1.35);
+}
 
 @media (max-height: 430px) {
   .tbtn { --icon-size: 24px; font-size: 11px; }
@@ -272,7 +267,6 @@ body.touch {
 }
 @media (max-height: 340px) {
   #joystick { width: 84px; height: 84px; }
-  .narrow-sides .tbtn.mini { bottom: calc(var(--sa-b) + 105px); }
   .tbtn.h { left: calc(var(--sa-l) + 114px); }
 }
 
@@ -331,7 +325,7 @@ body.touch.portrait #actions:not(:empty) {
   gap: 8px;
 }
 #actions button { flex: 1; font-size: 14px; padding: 5px; }
-body.touch.portrait .tbtn.mini { height: 40px; width: 68px; font-size: 14px; }
+
 body.touch.portrait #joystick { bottom: calc(var(--bottom) + 30px); }
 @media (max-width: 360px) {
   body.touch.portrait #joystick { left: 6px; width: 84px; height: 84px; }

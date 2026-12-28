@@ -257,9 +257,10 @@ function drawTouchHud(
   d: HudData,
   time: number,
   promptY?: number,
+  viewportWidth: number = W,
 ): void {
   // 左上：紧凑状态条
-  drawTouchVitals(ctx, a, d);
+  drawTouchVitals(ctx, a, d, viewportWidth);
   if (d.mapVisible ?? d.navigation) {
     // 右上：小地图 + 任务标题一行
     drawPanel(ctx, a.panel, 378, 6, 96, d.knownPoi ? 151 : d.valleyDirection ? 136 : 112);
@@ -303,9 +304,10 @@ export function drawHud(
   d: HudData,
   time: number,
   promptY?: number,
+  viewportWidth: number = W,
 ): void {
   if (d.touch) {
-    drawTouchHud(ctx, a, d, time, promptY);
+    drawTouchHud(ctx, a, d, time, promptY, viewportWidth);
     return;
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);

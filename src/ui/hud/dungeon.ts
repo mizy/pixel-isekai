@@ -20,6 +20,7 @@ export function drawDungeonHud(
   d: DungeonHudView & { portraitIndex?: number },
   time: number,
   promptY?: number,
+  viewportWidth: number = W,
 ): void {
   // 阶段和招式共用血条标题行，战斗时替换房间名。
   if (d.boss) {
@@ -60,7 +61,7 @@ export function drawDungeonHud(
   }
   if (d.touch) {
     // 移动端紧凑地牢 HUD：血/魔条 + 房间名或 Boss 血条 + 3 技能槽
-    drawTouchVitals(ctx, a, d);
+    drawTouchVitals(ctx, a, d, viewportWidth);
     if (!d.boss) drawText(ctx, `${d.regionName} · ${d.roomName}`, W - 8, 10, 10, COLOR.gold, 'right', 700);
     if (d.prompt) {
       const tw = textWidth(ctx, d.prompt, 10, 700);

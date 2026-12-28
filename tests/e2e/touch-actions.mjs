@@ -50,7 +50,22 @@ try {
         }
       }
       assert.ok(rects.find(r=>r.id==='potion').x<width/2);
-      return rects.find(r=>r.id==='brush');
+      const center=id=>{
+        const r=rects.find(r=>r.id===id);
+        return [r.x+r.w/2,r.y+r.h/2];
+      };
+      const [x,y]=center(rects.some(r=>r.id==='attack')?'attack':'interact');
+      const arc=['skill1','skill2','skill3'].map(id=>center(id));
+      const radii=arc.map(([u,v])=>Math.hypot(x-u,y-v));
+      assert.ok(Math.max(...radii)-Math.min(...radii)<1);
+      assert.ok(Math.abs(arc[0][1]-y)<1 && Math.abs(arc[2][0]-x)<1);
+      assert.ok(arc[1][0]<x && arc[1][1]<y && Math.abs(x-arc[1][0]-y+arc[1][1])<1);
+      assert.ok(center('brush')[1]<arc[2][1]-12 && center('pause')[1]<55);
+      const brush = rects.find(r=>r.id==='brush');
+      const scale = Math.min(width/480,height/270);
+      const mapLeft = width/2 + 138*scale, mapRight = width/2 + 234*scale;
+      assert.ok(brush.x+brush.w<=mapLeft || brush.x>=mapRight || brush.y>=height/2+22*scale);
+      return brush;
     }
     await page.waitForTimeout(400);
     const brush = touch && await layout(8);
