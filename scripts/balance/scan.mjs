@@ -99,7 +99,7 @@ export function scan() {
             if (previous.dps > dps + 1e-9) regressions++;
           }
           last.set(slot, here);
-          const groupKey = [build.id, build.roll, level, slash, power].join('/');
+          const groupKey = [build.id, build.roll, build.affix, level, slash, power].join('/');
           if (build.refine) {
             const prev = prior.get(groupKey);
             refines.push({ from: prev, to: here, ratio: dps / prev.dps });
@@ -137,7 +137,7 @@ export function scan() {
               reference.push({
                 ...here,
                 brush,
-                name: stats.name,
+                name: build.label ?? stats.name,
                 refine: build.refine,
                 plain,
                 ink,

@@ -17,8 +17,14 @@ export function swingImpact(
   const stroke = (effect?.kind === 'circle' && finisher) || (effect?.kind === 'line' && !finisher)
     ? effect : undefined;
   const crit = roll < weapon.crit + (finisher ? 0.08 : 0);
+  // Catalog multipliers have at most two decimals. Multiply their integer units
+  // before dividing once so e.g. 56 × 1.15 × 1.25 lands exactly on 80.5.
+  const scale = weapon.comboScale[stage]!;
+  const a = Math.round(base.dmg * 100), b = Math.round(scale * 100);
+  const raw = a / 100 === base.dmg && b / 100 === scale
+    ? power * a * b / 10000 : power * base.dmg * scale;
   return {
-    damage: swordDamage(power * base.dmg, weapon.comboScale[stage]!, crit),
+    damage: swordDamage(raw, 1, crit),
     stroke,
     range: (finisher ? 44 : 36) * base.reach * weapon.reach + (stroke?.kind === 'line' ? stroke.extension : 0),
     options: { crit, kb: base.kb * weapon.knockback, stun: finisher ? 0.45 : 0, heavy: base.heavy },

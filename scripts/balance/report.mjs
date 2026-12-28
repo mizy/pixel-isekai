@@ -2,7 +2,8 @@ import { scenes, builds, data } from './runtime.mjs';
 
 const fmt = (x) => (x === null ? '∞' : x.toFixed(2));
 const pct = (x) => fmt(100 * x) + '%';
-const title = (key) => builds.find((b) => b.key === key).stats.name;
+const namesByKey = new Map(builds.map(b => [b.key, b.label ?? b.stats.name]));
+const title = key => namesByKey.get(key);
 const line = (cells) => '| ' + cells.join(' | ') + ' |';
 function table(labels, rows) {
   return [line(labels), line(labels.map(() => '---')), ...rows.map(line)].join('\n');
@@ -12,11 +13,43 @@ function choice(v) {
     title(v.key) + ' · L' + v.level + ' 斩' + v.slash + ' 力' + v.power + (v.brush < 0 ? ' 无盾' : ' 笔' + v.brush)
   );
 }
+function equipmentReport(a) {
+  const {weapons,order,distribution,passive,relicMasks}=a.equipment;
+  const legacy=weapons.flatMap(w=>w.stages.flatMap(s=>s.exceptions));
+  const range=pair=>pair.join('–');
+  return [
+    '## 装备证明与适用范围',
+    '范围为当前可取得装备和可读回的等级 1–99。武器共有 1 + 2×3×(1+28) + 3×(1+7) = 199 个来源与强化组合。普通再铸和基础款数值可相同。按实例恢复后再核对战斗定义。槽号、锁定、同属性副本不额外叠加。旧档无词条副本与同强化基础款属性相同。卸下武器后普攻不可用，不计入持武器极值。',
+    '### 五档与词条概率',
+    '装备三元组依次是攻击、攻速倍率的百分之一、暴击百分点。前三个维度各有零和两种正值，恰有 k 个非零的组合数为 C(3,k) × 2ᵏ，得到 1、6、12、8，另加传奇专属 2-10-6。每个百分点分为 24 桶，同档等宽。将输入写成 j / 2³²，第 k 桶整数边界为 ⌈k × 2³² / 2400⌉ 至 ⌈(k+1) × 2³² / 2400⌉ − 1。j × 2400 小于 2⁴⁴，可精确表示。逐桶校验两端并统计输入个数。仅当输入均匀时可用个数除以 2³² 得到概率，未证明伪随机序列独立均匀。',
+    table(['品质','档内组合','桶数','32 位输入个数','设计占比'],Object.entries(distribution).map(([q,t])=>
+      [q,Object.keys(t.variants).length,t.buckets,t.words,t.buckets/24+'%'])),
+    '同为 L10 斩 3 力 3、强化 +2，维持贴身，按档内等权计算。不同品级有重叠，升级品质不保证任意一次重铸都提高输出。',
+    table(['最弱组合','最强组合','最低 DPS','均值','最高 DPS'],a.tiers.map(t=>
+      [t.lowest,t.highest,fmt(t.min),fmt(t.mean),fmt(t.max)])),
+    '额外按武器、强化相同且攻击、攻速、暴击逐项不低、至少一项提高来配对。把全部合法等级和技能组合按不含武器的面板贡献压缩为 '+order.inputs+' 个值。命中三段的重复周期只由武器和实际命中帧决定，暴击不改变时序。共比较 '+order.comparisons+' 次，贴身持续输出下降 '+order.drops.length+' 次，持平 '+order.equal+' 次。该比较未对射程、材料和敌人行为赋权。',
+    '反例可查上表。稀有 2-8-0 能超过同武器史诗 1-4-3。双刃 2-8-6 与 2-10-6 的攻速分别为 1.36、1.38，但 60 Hz 贴身命中都在第 5、15、28 帧，周期 45 帧。换成哥布林王 48 像素的命中组合后两者 TTK 会不同。不要把这个平局外推到全部距离。',
+    '按设计独立同分布抽取时，等待首件传奇的期望为 1/0.01 = 100 次再铸，n 次都未出为 0.99ⁿ，69 次至少一件的概率首次超过一半，299 次首次超过 95%。不含首铸、满栏、材料时间和读档行为。',
+    '### 伤害与属性界限',
+    '令 h = ⌊(等级−1)/2⌋。面板攻击 P = 4 + h + 2×斩击 + 力量 + 武器攻击。短剑攻击 2，铁剑 5 + 2×强化 + 词条，双刃 3 + 词条，长枪 2 + 强化 + 词条。因此 6 ≤ P ≤ 73。L1 短剑与 L99 满攻铁剑分别取等。双刃每级强化加 8 暴击百分点，疾风枪加 0.06、0.12 或 0.18 倍速，狼牙加 2 攻和 25% 距离。',
+    '以百分之一为单位记段倍率 a、武器倍率 b。普通命中 N = max(1,⌊(Pab+5000)/10000⌋)，暴击 C = ⌊(3N+1)/2⌋。Pab ≤ 73×170×190，整型乘积可精确表示。每步单调，铁剑满攻收招 N = 236、C = 354。下界需按武器族分别求最小，长枪首刺 round(6×0.92) = 6，短剑 6，双刃首击 round(7×0.92) = 6，铁剑首击 10。齐套直接命中再加 2，上界 356，蓄力甲虫正面再向上取半，背面保持。旧浮点路径与定点对照有 '+legacy.length+' 个变体与攻击值组合偏差，均是铁剑 P=56 第二段 80.5 被截低，已修复。',
+    '暴击率 p 为武器值加收招额外 8 个百分点，范围 10%–52%。独立连续均匀模型下一击期望 N+(C−N)p，未将暴击乘数应用在取整之前。固定命中时序的贴身持续 DPS = 60 × 三段期望之和 / 周期帧数。每个 32 位阈值两侧也做了实测，理想连续概率与离散均匀概率相差小于 2⁻³²。技能点、等级和攻击只改变伤害，相同武器和面板攻击可复用轨迹，时间与范围仍按真实动作逐帧模拟。',
+    '每段基础时长和命中时刻除以武器攻速，另计命中顿帧 min(0.05,(轻重击基础值+武器修正)×0.48)。普攻前两段距离 36×段距离×武器距离，第三段基准 44。勾线给前两刺另加 18，泼彩改变第三段方向。狼牙第二刺 75.6，勾线 93.6，大体型额外 14。跳斩 = 10 + h + 武器攻击 + 3×技能等级，范围 12–79。月牙斩从 L2 开放，伤害 = 11 + h + 武器攻击 + 4×技能等级，范围 13–83。两技能不叠加普攻暴击、力量、斩击和残墨普攻加成。',
+    '### 时装、饰品、靴子和遗物',
+    '旧冒险装按持有加 10 生命，换回现代冲锋衣保留，双标记只加一次。生命上限 60+15×(等级−1)+持有加成，范围 '+range(passive.hp)+'。星辉护符令基础每秒回蓝从 '+passive.mp.join(' 提高到 ')+'。旅人靴与步法加算，速度为 (24 或 48) × (1 + 0.10×靴 + 0.06×步法) × 攻击中系数，系数为 0.55 或 1，范围 13.2–61.44 像素/秒。满步法穿靴相对增益为 0.10/1.18 ≈ 8.47%。同一支线二选一，独立核算，不假设能同时获得。星辉旅装为预留，王冠为任务凭证。',
+    '检查五件遗物的 '+relicMasks+' 种持有标记，不断言所有组合都能自然获得。残墨之刃与破损画笔共享一个延迟槽，延时 0.38 秒，分别按已结算伤害的 36% 与触发反击伤害的 75% 取整、保底 1，冷却 1.6 与 8 秒。刀与笔同时持有时每次直接普攻 +2。回忆指环回溯受可用历史帧限制，触发冷却 90 秒。星辉法杖在弹池足够时每 5 秒可将火球分三发，每发 ⌈0.52×基础火球⌉，范围 '+range(passive.staff)+'，不保证三发都命中。萤火斗篷仅提供夜光，不叠加旧冒险装生命。',
+    '### 全部武器明细',
+    '以下每一行均经过存档规范化与装备恢复。命中帧来自贴身无盾，按三段顺序给出。results.json 的 equipment.weapons 另含逐段暴击阈值、距离、刺宽、位移、击退、硬直、顿帧、时长与上下界。',
+    table(['武器','攻击加成','攻速','基础暴击','面板范围','跳斩','月牙斩','命中帧','周期帧'],weapons.map(w=>
+      [w.name,w.attack,fmt(w.speed),pct(w.critical),range(w.power),range(w.jump),range(w.crescent),w.stages.map(s=>s.frame).join('/'),w.period])),
+  ].join('\n\n');
+}
+
 export function report(a) {
   const rows = a.reference.filter((r) => r.brush === 3 && r.refine === 2).sort((x, y) => y.dps - x.dps);
   const fang = rows.find((r) => r.key.endsWith('/fang'));
   const bare = a.reference.find((r) => r.key === fang.key && r.brush < 0);
-  const iron = rows.find((r) => r.key.startsWith('iron'));
+  const iron = rows.find((r) => r.key === 'iron_sword/2');
   const shot = a.fireball.find((f) => f.level === 10 && f.r === 3);
   const fire = data.ACTIVE_SKILL_BY_ID.fire;
   const wolfHP = scenes.find((s) => s.key === 'king').hp;
@@ -41,9 +74,10 @@ export function report(a) {
   };
   return (
     [
-      '# Pixel Balance Engine · 首轮离线基线',
+      '# Pixel Balance Engine · 全装备离线基线',
       '在仓库根目录运行 `pnpm balance`。报告与机器可读明细写到 `.verify/balance/report.md` 和 `results.json`。这份基线采用 60 Hz 固定步长，时间单位为秒，距离为世界像素。仅供校准，未修改游戏参数。',
-      '## 先看狼牙',
+      equipmentReport(a),
+      '## 狼牙对照',
       '以 L10、基础斩击 3、力量 3、强化 +2 为例。贴身对狼王，狼牙持续输出为 ' +
         fmt(fang.dps) +
         '，相当于铁剑的 ' +
@@ -127,7 +161,7 @@ export function report(a) {
       '画笔只预开一次，假定有足够魔力且未被打破。等级 0 至 3 的屏障时间 / 冷却为 ' +
         a.brush.map((v) => v.map(fmt).join('/')).join('、') +
         '。勾线仅延长前两刺。双刃泼彩改变第三段覆盖，固定朝前对背后 32 的次要目标，持盾双刃首 5 秒期望伤害 ' +
-        fmt(rows.find((r) => r.key.startsWith('gale')).scores.rear.five.mean) +
+        fmt(rows.find((r) => r.key === 'gale_dualblade/2').scores.rear.five.mean) +
         '。不把覆盖增益虚算成伤害倍率。',
       '## 远程独立对照',
       '同为 L10，火球 3 级发射后在 90 像素处第 ' +
@@ -158,7 +192,7 @@ export function report(a) {
         a.rank +
         '、无盾或画笔 0–' +
         a.rank +
-        '。每把枪至多一个词条，学徒短剑不可强化。只使用等级减一的技能点预算，排除未解锁前的取得过程。共 ' +
+        '。再铸名称后的三项依次是额外攻击、攻速倍率的百分之一、暴击百分点。每把枪至多一个词条，学徒短剑不可强化。只使用等级减一的技能点预算，排除未解锁前的取得过程。共 ' +
         a.loadouts +
         ' 组，乘以 7 个场景共 ' +
         a.evaluations +
@@ -189,13 +223,13 @@ export function report(a) {
         a.regressions +
         ' 次。观察到的最大跳变须结合伤害取整、少打一段与怪物血量复核。零输出跨到可命中的变化单列于距离表，避免除零。所有超线样本见 JSON 的 changes、refines、ttkChanges。',
       '同为 L10、斩 3 力 3 笔 3，按同强化有序配对。只比较狼王贴身持续、首秒、首 5 秒、平均击杀这四项，严格胜过狼牙 +2 的有 ' +
-        near.join('、') +
+        near.length + ' 种，含 ' + near.slice(0,3).join('、') +
         '。扩展到七个场景的四项和有无盾的四个射程计数后，全部严格更好的配对 ' +
         a.strict.length +
         ' 对，所有项不差且至少一项更好的配对 ' +
         a.pairs.length +
         ' 对。狼牙 +2 在此口径下支配 ' +
-        replaced.join('、') +
+        replaced.length + ' 种，含 ' + replaced.slice(0,3).join('、') +
         '。不含掉率、成本、控制或多目标收益。完整配对在 JSON 的 closeStrict、strict、pairs。',
       '边界反例可用 gainExperience 从 L1、0 经验、升级阈值 40 增加 100000 经验。成长结果 L' +
         before +

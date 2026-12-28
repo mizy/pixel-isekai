@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  builds,
+  builds, baseBuilds,
   scenes,
   levels,
   rank,
@@ -20,8 +20,9 @@ import { compare, percentile } from '../../scripts/balance/scan.mjs';
 const fang = builds.find((b) => b.refine === 2 && b.roll === 'fang');
 const far = scenes.find((s) => s.key === 'far');
 const king = scenes.find((s) => s.key === 'king');
-test('平衡分析只生成规范化后不变的武器、强化与单词条', () => {
-  assert.equal(new Set(builds.map((b) => b.key)).size, 31);
+test('平衡分析只生成规范化后不变的武器、强化与全部词条', () => {
+  assert.equal(new Set(baseBuilds.map((b) => b.key)).size, 31);
+  assert.equal(new Set(builds.map(b=>b.key)).size, 199);
   assert.deepEqual([levels, rank], [99, 3]);
   builds.forEach(checkSave);
   assert.throws(() => checkSave({ ...fang, refine: data.MAX_REFINE + 1 }));
@@ -151,4 +152,49 @@ test('狼王重锁、落地接触与实际扣血分开计数，受击保护按�
     assert.equal(t.rest,follow ? 146 : 73);
     assert.equal(t.cd,1.95);
   }
+});
+
+test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技能边界',async()=>{
+  const {equipmentProof}=await import('../../scripts/balance/equipment.mjs');
+  const {weapons,order,distribution,passive,relicMasks}=equipmentProof();
+  assert.deepEqual(Object.values(distribution).map(t=>Object.keys(t.variants).length),[1,6,12,8,1]);
+  assert.deepEqual(Object.values(distribution).map(t=>t.words),[429496730,2147483648,1288490189,386547057,42949672]);
+  assert.equal(order.inputs,59);
+  assert.ok(order.comparisons>0&&order.equal>0);
+  assert.deepEqual(order.drops,[]);
+  assert.equal(relicMasks,32);
+  assert.deepEqual(passive.hp,[60,1540]);
+  assert.deepEqual(passive.mp,[1.6,2]);
+  assert.deepEqual(passive.staff,[4,33]);
+  assert.equal(passive.speed.length,32);
+  assert.equal(weapons.length,199);
+  const stages=weapons.flatMap(w=>w.stages);
+  const bounds=xs=>[Math.min(...xs),Math.max(...xs)];
+  assert.deepEqual(bounds(weapons.flatMap(w=>w.power)),[6,73]);
+  assert.deepEqual(bounds(weapons.flatMap(w=>w.jump)),[12,79]);
+  assert.deepEqual(bounds(weapons.flatMap(w=>w.crescent)),[13,83]);
+  assert.deepEqual(bounds(stages.flatMap(s=>[s.lo,s.hi])),[6,354]);
+  assert.deepEqual(bounds(stages.map(s=>s.chance)),[0.1,0.52]);
+  assert.equal(Math.max(...stages.map(s=>s.shield)),93.6);
+  for(const w of weapons) for(const s of w.stages) for(const e of s.exceptions){
+    assert.ok(w.key.startsWith('iron_sword/'));
+    assert.deepEqual(e,{p:56,legacy:80,exact:81});
+  }
+});
+
+test('铁剑第二段半点进位再计算暴击，非百分位的自定义倍率不被截断',()=>{
+  const iron=data.WEAPON_BY_ID.iron_sword;
+  const stage=data.weaponStage(iron,1);
+  const damage=(power,roll,base=stage)=>combat.swingImpact(1,base,iron,power,roll).damage;
+  assert.deepEqual([55,56,57].map(p=>damage(p,1)),[79,81,82]);
+  assert.equal(damage(56,0),122);
+  assert.equal(damage(75,1,{...stage,dmg:1.156}),108);
+});
+
+test('旧档伪造再铸加成不得通过装备恢复校验，属性相同的锁定副本不叠加',()=>{
+  const b=builds.find(x=>x.id==='iron_sword'&&x.refine===2&&x.affix==='2-10-6');
+  const item=b.copies.items[0];
+  const withItems=items=>({...b,copies:{...b.copies,items}});
+  assert.throws(()=>checkSave(withItems([{...item,traits:{...item.traits,attack:99}}])));
+  checkSave(withItems([{...item,locked:true},{...item,serial:item.serial+1}]));
 });

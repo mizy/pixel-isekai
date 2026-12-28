@@ -47,9 +47,9 @@ export interface WeaponDef {
   readonly speed: number;
   /** 3 段连击的伤害倍率（每段乘普攻基础伤害） */
   readonly comboScale: readonly [number, number, number];
-  /** 每段攻击范围倍率（基准 34px） */
+  /** 每段攻击范围倍率（前两段基准 36px，收招 44px） */
   readonly reach: number;
-  /** 每段扇形判定阈值（单位向量点积；越小越宽） */
+  /** 武器族实际扇形阈值的兼容投影，长枪前两段使用刺宽 */
   readonly arcDot: readonly [number, number, number];
   /** 每段击退倍率 */
   readonly knockback: number;
@@ -63,6 +63,10 @@ export interface WeaponDef {
   readonly desc: string;
 }
 
+function arcDots(stages: readonly WeaponStage[]): WeaponDef['arcDot'] {
+  return Object.freeze([stages[0]!.dot, stages[1]!.dot, stages[2]!.dot] as const);
+}
+
 export const WEAPONS: readonly WeaponDef[] = freezeData([
   {
     id: 'apprentice_sword',
@@ -74,7 +78,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     speed: 1,
     comboScale: [1, 1.15, 1.65],
     reach: 1,
-    arcDot: [0.05, -0.15, -0.5],
+    arcDot: arcDots(swordStages),
     knockback: 1,
     stagger: 0,
     crit: 0.1,
@@ -92,7 +96,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     speed: 0.86,
     comboScale: [1.1, 1.25, 1.9],
     reach: 1.08,
-    arcDot: [0.1, -0.12, -0.45],
+    arcDot: arcDots(swordStages),
     knockback: 1.4,
     stagger: 0.012,
     crit: 0.12,
@@ -111,7 +115,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     speed: 1.28,
     comboScale: [0.92, 1.08, 1.45],
     reach: 0.95,
-    arcDot: [0.0, -0.2, -0.6],
+    arcDot: arcDots(swordStages),
     knockback: 0.75,
     stagger: -0.006,
     crit: 0.22,
@@ -130,7 +134,7 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     speed: 1,
     comboScale: [1, 1, 1.35],
     reach: 1,
-    arcDot: [0, 0, -0.32],
+    arcDot: arcDots(spearStages),
     knockback: 1,
     stagger: 0,
     crit: 0.1,

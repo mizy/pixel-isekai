@@ -7,14 +7,17 @@ async function load(file) {
 }
 export const data = await load('data/index');
 export const combat = await load('combat/index');
-const chars = await load('characters/index');
+export const chars = await load('characters/index');
 const { createCpuArena } = await load('memory/index');
 const { defaultSave, normalizeSave } = await load('saves/index');
-const { createRelics } = await load('application/sessions/relics');
+export const { createRelics } = await load('application/sessions/relics');
 const { createInjuryAndLoot } = await load('application/sessions/injuryAndLoot');
 const { SKILL_MAX_RANK, gainExperience, createProgression, planSkillUpgrade } = await load('progression/index');
+export const { BOOTS_SPEED_BONUS } = await load('application/sessions/rules');
+export const { createEquipment } = await load('equipment/index');
+export const { createPlayerCreation } = await load('application/sessions/playerCreation');
 const { createPlayerActions } = await load('application/sessions/playerActions');
-const { createBattleControls } = await load('application/sessions/battleControls');
+export const { createBattleControls } = await load('application/sessions/battleControls');
 const { createAttackResolution } = await load('application/sessions/attackResolution');
 const { createSkillPhases } = await load('application/sessions/skillPhases');
 const noop = () => {};
@@ -29,7 +32,7 @@ export const levels = cap.player.level;
 export const rank = SKILL_MAX_RANK;
 for (const k of ['slash', 'power', 'rewrite']) assert.equal(cap.skills[k], rank);
 export const range = (n) => Array.from({ length: n + 1 }, (_, i) => i);
-export const builds = data.WEAPONS.flatMap(({ id }) =>
+export const baseBuilds = data.WEAPONS.flatMap(({ id }) =>
   range(id === data.DEFAULT_WEAPON_ID ? 0 : data.MAX_REFINE).flatMap((refine) =>
     [undefined, ...(id === 'traveler_spear' ? data.SPEAR_ROLLS.map((r) => r.id) : [])].map((roll) => {
       const stats = data.resolveWeaponStats(id, { ...data.defaultWeaponLevels(), [id]: refine }, roll);
@@ -37,6 +40,21 @@ export const builds = data.WEAPONS.flatMap(({ id }) =>
     }),
   ),
 );
+// Enumerate concrete results, not serial numbers: a different slot cannot change attributes.
+export const forged = [...new Map(range(2399).map(i => {
+  const traits = data.forgeTraits((i + 0.5) / 2400);
+  return [[traits.attack, traits.haste, traits.critical].join('-'), traits];
+})).entries()];
+export const builds = [...baseBuilds, ...baseBuilds.flatMap(({id, refine}) => {
+  if (id !== 'iron_sword' && id !== 'gale_dualblade') return [];
+  return forged.map(([affix, traits]) => {
+    const item = {id, serial:data.COPY_START, rank:refine, traits};
+    const copies = {base:{iron_sword:0, gale_dualblade:0}, selected:item.serial, items:[item]};
+    const stats = data.resolveWeaponStats(id, {...data.defaultWeaponLevels(), [id]:refine}, undefined, item);
+    const label = stats.name + ' · ' + data.forgeQuality(traits) + ' ' + affix;
+    return {id, refine, affix, copies, stats, label, key:[id,refine,affix].join('/')};
+  });
+})];
 export function powerOf(build, level, slash, power) {
   return createPlayerActions({
     equipment: { sword: true },
@@ -241,10 +259,16 @@ export function checkSave(build) {
     ...save.equipment,
     sword: true,
     weapon: id,
+    copies: build.copies,
     finds: roll ? { rolls: [roll], selected: roll } : undefined,
   };
   const safe = normalizeSave({ ...save, equipment, ownedWeapons: [id], levels: { [id]: refine } });
   assert.equal(safe.equipment.weapon, id);
+  if (build.copies) assert.deepEqual(safe.equipment.copies, build.copies);
+  const gear = createEquipment();
+  gear.restore(safe);
+  const restored = createPlayerCreation(gear.read()).weaponDef();
+  assert.deepEqual(restored, build.stats, build.key);
   assert.equal(safe.levels[id] ?? 0, refine);
   assert.equal(safe.equipment.finds?.selected, roll);
 }
@@ -256,7 +280,7 @@ export function levelBoundary() {
   return [state.level, normalized.player.level, progress.read().level];
 }
 
-export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60 } = {}) {
+export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60, staff = false } = {}) {
   const roster = combat.createProjectileRoster(createCpuArena(4096), 3),
     flight = combat.createFlight();
   const target = { ...enemy('wolfKing'), x };
@@ -274,6 +298,7 @@ export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60 } 
       return flight.read();
     },
     entities: {
+      canSpawnProjectiles: n => n <= 3,
       monsterId: () => 1,
       advanceProjectile: roster.advance,
       contactProjectile: roster.contact,
@@ -292,8 +317,10 @@ export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60 } 
   };
   Object.assign(session, createPlayerActions(session));
   const attack = createAttackResolution(session);
+  if (staff) session.pages = {relics: createRelics(id => id === 'staff', noop)};
   try {
     attack.castFireball();
+    if (staff) return flight.read().map(p => p.dmg);
     while (flight.read().length && frame < hz * 3) {
       frame++;
       attack.updateProjectiles(1 / hz);

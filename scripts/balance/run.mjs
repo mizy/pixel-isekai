@@ -1,8 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { equipmentProof, tierReport } from './equipment.mjs';
 import { scan } from './scan.mjs';
 import { report } from './report.mjs';
 const dir = '.verify/balance';
 const result = scan();
+result.equipment = equipmentProof();
+result.tiers = tierReport(result,result.equipment.distribution);
 const markdown = report(result);
 await mkdir(dir, { recursive: true });
 await writeFile(dir + '/results.json', JSON.stringify(result, null, 2) + '\n');
