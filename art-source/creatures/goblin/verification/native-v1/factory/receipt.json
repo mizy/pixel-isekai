@@ -1,0 +1,54 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "goblin",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 3,
+            "damage": 9,
+            "clip": "attack"
+          },
+          {
+            "tick": 141,
+            "damage": 9,
+            "clip": "attack"
+          },
+          {
+            "tick": 279,
+            "damage": 9,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "goblin/bones-568.png": "78f657ab28ca5b875d8588616c2323c228836dad3c4cd117eb0a096daa4f5417",
+    "goblin/bones-844.png": "f2d84cabedc005cb9ed69713aa7ab511dfbbb730d48fb1d5ba07a631c54a36fb",
+    "goblin/creature.json": "c76cc3ff4da55964c1a677d7b7cecbb1636e33fdbd497c36aacabc20c78788b4",
+    "goblin/duel.json": "7d3bd09fae95d011e92961f6ae68f33295b791b77053062c23f33483516c3cd7",
+    "goblin/fight-568.png": "198003cac233b3483ce5c5dfc3e5effbd941090afbb8e58bfb601e33aba534bd",
+    "goblin/fight-844.png": "40a0bed8eb7e03d1f75aa143b4bacdcb44808fc995d410f2a876170a7b41e32e",
+    "goblin/parts.png": "3c0c61553ec0f64606e6039af909736cd2a4a4e7dc682a2d14f38b3037ccfc8c",
+    "goblin/review-568.png": "d336fd9fa94bfa1b7917a533e6392025914a27fb395b9525d031d93af96fc523",
+    "goblin/review-844.png": "a2f50344bdff03ce33cf5e31ffb78d44bf40a31f8c8b9e400bf85cd8f6a96684",
+    "library.json": "efa155451a239d5a59c2312b72f8896c20de73117b939a9a692b2f2d6c47f341",
+    "recipe.json": "2095782bf612590b75cd5a38b6a74a67105b9630e435366c76cbe520c6d0e078"
+  }
+}
