@@ -1,6 +1,6 @@
 import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
-import { isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,type BrushTone,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
+import { isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,type BrushTone,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
 import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
@@ -158,7 +158,10 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
       p.label('野外首领掉落印记',260,185,10,muted);
     }else{
       p.button(confirm,'确认'+name(pending));
-      if(tune(pending)&&v.current?.hunt){
+      if((pending==='useA'||pending==='useB')&&v.sheathed){
+        const set=k.loadouts?.[pending==='useA'?'A':'B'];
+        if(set)p.label('将重新装备 '+WEAPON_BY_ID[set.weapon].name+(set.serial?' #'+set.serial:''),260,165,11,teal);
+      }else if(tune(pending)&&v.current?.hunt){
         const h=v.current.hunt;
         p.label(HUNT_TUNES[pending]+' '+h[pending]+' → '+tuneHunt(h,pending)?.[pending],260,168,11,teal);
       }else if(pending==='temper'||pending==='upgrade'){
@@ -180,7 +183,18 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
   }
   if(selected===9){
     p.label('猎装来源 · 先取得学徒短剑',260,60,12,accent);
-    ['狼王 / 史莱姆王 / 残线骑士  ·  拳套','石像守护者  ·  长棍','月影水妖  ·  弓','上述首领每胜掉落 · 精良至传奇','一章野外其他精英  ·  20% 随机猎装','普通怪收集材料 · 打造衣裤','猎装满栏先分解备用武器再战','点左侧打造返回'].forEach((t,i)=>p.label(t,260,85+21*i,10,i<3?ink:muted));
+    [
+      '狼王 / 史莱姆王 / 残线骑士  ·  拳套',
+      '石像守护者  ·  长棍',
+      '月影水妖  ·  弓',
+      '以上首胜、复战必掉  ·  精良至传奇',
+      '一章其他野外精英  ·  20% 普通至传奇',
+      '史莱姆掉凝胶  ·  哥布林掉耳朵',
+      '衣裤每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶',
+      '猎装 '+HUNT_CAPACITY+' 格 + 1 首领专位',
+      '满栏不替换  ·  先分解备用猎装再战',
+      '点左侧打造返回',
+    ].forEach((t,i)=>p.label(t,260,83+17*i,10,i<3?ink:i===7?teal:muted));
     return;
   }
   if(selected===8){

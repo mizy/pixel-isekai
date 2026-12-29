@@ -276,6 +276,30 @@ test('装备触控按钮与换目标命中区共用位置，消息只覆盖所�
   assert.ok(desktop.labels().includes('D 换目标 · W/S 选栏 · Enter 确认'));
 });
 
+test('切换武器只显示对应格数，独立首领格不占普通格也不把基础款算入', () => {
+  const base={name:'短剑',icon:4,owned:true,desc:'连段',damage:7,crit:0.1,speed:1};
+  const item=serial=>({...base,serial});
+  const current={...item(14),name:'破空拳套',id:'boxing_gloves',hunt:{attack:1,haste:3,critical:5,finisher:0},
+    honor:{rank:0,source:'首领',hint:'+2 后 · 第三击击败精英或首领'}};
+  const choices=[item(1),item(7),item(8),item(20),base];
+  const render=(index,list=choices)=>{
+    const screen=canvas();
+    const view={tab:2,skillSel:index<0?5:0,choices:list,choice:index,current,touch:true,skillPoints:0,
+      equips:[{slot:'武器',equipped:true,name:'破空拳套',icon:4,desc:''}]};
+    ui.drawInventoryPanel(screen.ctx,{panel:{},icons:{}},view,0);
+    return screen.labels();
+  };
+  assert.ok(render(-1).includes('猎装 1/6 · 首领位 1/1'));
+  assert.ok(render(-1).some(s=>s.startsWith('首领掉落 · 强化+0')));
+  assert.ok(render(0).includes('长枪 1/6'));
+  assert.ok(render(1).includes('长枪 1/6 · 狼牙专位'));
+  assert.ok(render(2).includes('再铸 1/6'));
+  assert.ok(render(3).includes('猎装 1/6 · 首领位 1/1'));
+  assert.ok(!render(3).some(s=>s.startsWith('长枪 ')));
+  assert.ok(!render(4).some(s=>s.includes('/6')));
+  assert.ok(render(-1,[15,16,17,18,19].map(item)).includes('猎装 6/6 · 首领位 0/1'));
+});
+
 test('装备页按当前报价显示余额、缺口、购后结余，持有及切页不残留购买状态', () => {
   const render = (patch) => {
     const screen = canvas();

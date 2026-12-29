@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {preview} from 'vite';
+import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 const out='.verify/growth';
 await mkdir(out,{recursive:true});
 const server=await preview({preview:{host:'127.0.0.1',port:0}});
@@ -74,6 +75,42 @@ try{
       results.push({width,action,after});
       console.log('PASS',width,action,after.attack,after.spell,after.growth);
     }
+    // Controlled level-two save, then use only the equipment UI to save, stow and re-equip a weapon skill.
+    const box=await page.locator('#game-canvas-webgpu').boundingBox();
+    const panel=async(x,y)=>{await tapPanel(page,box,x,y);await page.waitForTimeout(180)};
+    const drawer=()=>page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return {sheathed:!!g.equipment.sheathed,selected:g.buildInventory().kit.selected,
+        set:g.equipment.loadouts?.A,slots:g.skillSlots,weapon:g.equipment.weapon,msg:g.panelMsg};
+    });
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.debugSetSlot(0,'crescent');g.debugPanel(2);g.fadeIn=0;
+    });
+    const prime=await read();
+    const sets=async()=>{await panel(80,79);await panel(207,157);await panel(303,231)};
+    await sets();await panel(301,185);await panel(340,126);
+    const setup=await drawer();
+    assert.equal(setup.set?.skills[0],'crescent',JSON.stringify(setup));
+    await panel(33,78);await panel(288,231);
+    assert.equal((await drawer()).sheathed,true);
+    await sets();await panel(303,230);
+    await page.screenshot({path:out+'/'+width+'-redraw.png'});
+    await panel(345,230);
+    assert.equal((await drawer()).sheathed,true);
+    await panel(303,230);await panel(340,126);
+    const equipped=await drawer();
+    assert.equal(equipped.sheathed,false,JSON.stringify(equipped));
+    assert.equal(equipped.weapon,setup.set.weapon);
+    assert.deepEqual(equipped.slots,prime.slots);
+    assert.deepEqual((await read()).history,prime.history);
+    await panel(207,157);await panel(409,230);
+    assert.equal((await drawer()).selected,9);
+    await page.screenshot({path:out+'/'+width+'-sources.png'});
+    await page.evaluate(()=>{const g=window.__pixelIsekai.game;if(!g.debugLoadSlot(2))throw Error('Missing set')});
+    assert.equal((await drawer()).sheathed,false);
+    assert.deepEqual((await drawer()).set,setup.set);
+    console.log('PASS',width,'sheathe and restore',equipped.slots);
     await page.close();
   }
   assert.deepEqual(errors,[]);

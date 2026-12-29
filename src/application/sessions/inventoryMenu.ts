@@ -90,10 +90,14 @@ export function createInventoryMenu(
               }else if(saving){
                 if(!gear.setLoadout(key,prior.skillSlots))return session.setPanelMsg('请先持有并装备武器');
               }else{
-                if(set?.tone&&set.tone!=='neutral'&&!session.flags.rewriteUnlocked)
+                if(!set)return session.setPanelMsg('配装 '+key+' 为空 · 请重新保存');
+                if(set.tone&&set.tone!=='neutral'&&!session.flags.rewriteUnlocked)
                   return session.setPanelMsg('画笔未解锁 · 配装未变');
-                if(!set||set.skills.some(id=>!activeSkillUnlocked(id))||!gear.useLoadout(key))
-                  return session.setPanelMsg('缺少装备或技能未解锁');
+                // Confirming the saved set draws its weapon. Check skills against that hand, before committing anything.
+                const access={...skillAccess(),sword:before.ownedWeapons.includes(set.weapon)};
+                const missing=set.skills.find(id=>!isSkillUnlocked(ACTIVE_SKILL_RANK_KEY[id],access));
+                if(missing)return session.setPanelMsg(ACTIVE_SKILL_BY_ID[missing].name+'未解锁 · 配装未变');
+                if(!gear.useLoadout(key))return session.setPanelMsg('装备缺失 · 请重新保存配装 '+key);
                 session.progression.restore({skills:prior.skills,skillPoints:prior.skillPoints,skillSlots:set.skills});
               }
               if(!saveEquipment()){

@@ -1,9 +1,11 @@
 import { journal as j, slot } from '../inventory/journal';
 import { socket } from './frame';
 import { drawKit, qualityColors } from './kit';
-import { HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus } from '../../data';
+import {
+  HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus, forgeQuality, type ForgeTraits,
+  HUNT_START, HUNT_CAPACITY, COPY_CAPACITY, COPY_START, SPEAR_CAPACITY, SPEAR_SALVAGE,
+} from '../../data';
 import { relicLabel } from './summary';
-import { forgeQuality, type ForgeTraits, SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { teal, muted, accent, shade, ink, type Paint } from '../inventory/paint';
 import { INV_UI as A, weaponPage, type InventoryView, type GearCard } from '../inventory/view';
 
@@ -100,6 +102,24 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   else p.button(A.action, g.owned ? '装备此武器' : '购买并装备  ·  ' + g.price + ' 金币', !purchase?.error);
 }
 
+// Count the selected instance's pool, including the equipped item exactly once.
+// A spare boss slot can remain filled after an ordinary item was dismantled.
+function drawCapacity(p: Paint, v: InventoryView, active?: GearCard) {
+  const serial = active?.serial;
+  const hunt = serial !== undefined && serial >= HUNT_START;
+  const copy = serial !== undefined && serial >= COPY_START && !hunt;
+  const fang = serial === SPEAR_CAPACITY + 1;
+  if (!v.touch) p.label(hunt || fang ? 'D 换目标 · W/S 选栏' : 'D 换目标 · W/S 选栏 · Enter 确认', 13, 92, 10, accent);
+  if (!serial) return;
+  const numbers = new Set([v.current, ...(v.choices ?? [])].map(item => item?.serial));
+  const [name, first, capacity] = hunt ? ['猎装', HUNT_START, HUNT_CAPACITY] as const
+    : copy ? ['再铸', COPY_START, COPY_CAPACITY] as const : ['长枪', 1, SPEAR_CAPACITY] as const;
+  const used = [...numbers].filter(n => n !== undefined && n >= first && n < first + capacity).length;
+  const extra = hunt ? ' · 首领位 ' + Number(numbers.has(HUNT_START + HUNT_CAPACITY)) + '/1'
+    : fang ? ' · 狼牙专位' : '';
+  p.label(name + ' ' + used + '/' + capacity + extra, 239, 92, 10, used === capacity ? accent : muted, 'right');
+}
+
 export function drawEquipment(p: Paint, v: InventoryView) {
   const index = v.skillSel;
   const choices = v.choices ?? [];
@@ -117,9 +137,8 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     if (item.equipped) p.label('✓', x + 2, y + 2, 10, teal);
   });
   if((index===1||index===2)&&v.kit)return drawKit(p,v.kit,v);
-  const used = [v.current, ...choices].filter(g => g?.serial && g.serial <= SPEAR_CAPACITY).length;
-  if (!v.touch) p.label('D 换目标 · W/S 选栏 · Enter 确认', 13, 92, 10, accent);
-  if (used) p.label('长枪 ' + used + '/' + SPEAR_CAPACITY, 239, 92, 10, used === SPEAR_CAPACITY ? accent : muted, 'right');
+  const g = index === 5 ? v.current : index === 0 ? choices[v.choice ?? 0] : undefined;
+  drawCapacity(p,v,g);
   const { start, size, next } = weaponPage(choices.length, v.choice ?? 0);
   if (choices.length > 10) p.button(A.option(9), next ? '下页' : '上页');
   choices.slice(start, start + size).forEach((g, i) => {
@@ -155,12 +174,13 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     11,
     muted,
   );
-  const g = index === 5 ? v.current : index === 0 ? choices[v.choice ?? 0] : null;
   if (g) {
     if (g.honor && !v.removal) {
       const { title, rank, hint, source } = g.honor;
       const detail = title ? '「' + title.name + '」· ' + hint : hint;
-      p.label(source + ' +' + rank + '   ' + detail, 13, 227, detail.length > 19 ? 9 : 10, title?.color ?? accent);
+      const origin = source === '首领' || source === '精英' ? source + '掉落' : source;
+      const note = origin + ' · 强化+' + rank + '   ' + detail;
+      p.label(note, 13, 227, note.length > 27 ? 9 : 10, title?.color ?? accent);
     }
     return compare(p, v, g, false);
   }

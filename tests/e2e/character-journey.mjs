@@ -9,9 +9,10 @@ const width=Number(process.argv[2]??844),height=({568:320,844:390})[width];
 assert.ok(height);
 const dir='.verify/journey';
 await mkdir(dir,{recursive:true});
-const alternate=process.argv.slice(3).find(arg=>arg!=='--fire');
+const alternate=process.argv.slice(3).find(arg=>!arg.startsWith('--'));
+const boss=process.argv.includes('--boss');
 const action=process.argv.includes('--fire')?'skill1':'attack';
-const out=dir+'/'+width+(action==='skill1'?'-fire':alternate?'-pair':'');
+const out=dir+'/'+(boss?'boss-':'')+width+(action==='skill1'?'-fire':alternate?'-pair':'');
 const server=await preview({preview:{host:'127.0.0.1',port:0}});
 const browser=await chromium.launch({channel:'chrome'});
 const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
@@ -27,9 +28,9 @@ const tap=async(x,y)=>{await tapPanel(page,await page.locator('canvas').first().
 const mode=m=>page.waitForFunction(m=>window.__pixelIsekai.game.mode===m,m);
 const view=()=>page.evaluate(()=>{
  const g=window.__pixelIsekai.game,p=g.player;
- return {area:g.activeSceneId(),mode:g.mode,hp:p.hp,max:p.maxHp,coin:g.items.coin,gel:g.items.gel,ink:g.items.ink,
+ return {area:g.activeSceneId(),mode:g.mode,seconds:g.playTime,hp:p.hp,max:p.maxHp,coin:g.items.coin,gel:g.items.gel,ink:g.items.ink,
    xp:p.exp,level:p.level,stage:g.quest.stage,x:p.x,y:p.y,prompt:g.currentPrompt(),weapon:g.equipment.weapon,spell:g.flags.fireLearned,
-   history:g.progression.read().practice, growth:p.growth,atk:g.swordDamage(),fire:g.fireballDamage(),kit:g.equipment.kit,
+   history:g.progression.read().practice, growth:p.growth,atk:g.swordDamage(),fire:g.fireballDamage(),kit:g.equipment.kit,copies:g.equipment.copies,finds:g.equipment.finds,
    appearance:g.heroPose().clothing,rolls:g.rng.gearRolls(),plans:g.equipment.loadouts,slots:g.skillSlots,stats:g.buildInventory().worn};
 });
 async function shot(name){
@@ -98,6 +99,122 @@ async function service(id,area,x,y,who,label){
   return receipt;
 }
 const guild=label=>service('guild_door','morningstar-guild',198,180,/米拉/,label);
+
+async function farmRematch(){
+ const king=()=>page.evaluate(()=>{
+   const g=window.__pixelIsekai.game,m=g.monsters.find(m=>m.fieldBoss==='slime_king'),p=g.player;
+   return {hp:m.hp,dead:m.dead,delay:m.respawnT,x:m.x,y:m.y,d:Math.hypot(m.x-p.x,m.y-p.y)};
+ });
+ const open=async()=>{
+   await page.locator('.tbtn.pause').tap();await mode('pause');
+   await tap(180,59);await mode('panel');await tap(166,26);await tap(33,78);
+ };
+ const card=()=>page.evaluate(()=>{
+   const v=window.__pixelIsekai.game.buildInventory();
+   return {worn:v.current,selected:v.choices[v.choice],options:v.kit.reforge};
+ });
+ async function fight(key){
+   const start=await king();
+   assert.ok(!start.dead&&start.hp===84,'expected a full-health Slime King');
+   await walk(start.x,start.y,13);
+   const first=await shot(key+'-start');
+   assert.equal((await king()).hp,84);
+   const health=[84];
+   for(let i=0;i<48;i++){
+     const m=await king();
+     if(m.dead)break;
+     if(m.d>22)await walk(m.x,m.y,10);
+     await page.locator('[data-act="attack"]').tap({timeout:3000});
+     await sleep(170);
+     const next=await king();
+     if(next.hp<health.at(-1)){
+       health.push(next.hp);
+       if(health.length===2)await shot(key+'-hit');
+     }
+   }
+   const end=await king();
+   assert.ok(end.dead&&end.hp===0&&end.delay>0);
+   await walk(end.x,end.y,6);
+   await sleep(350);
+   const loot=await shot(key+'-loot');
+   assert.ok(loot.hp>0);
+   assert.equal(loot.history.encounters,first.history.encounters+1);
+   const record={name:key+'-combat',weapon:first.weapon,seconds:loot.seconds-first.seconds,health,hp:[first.hp,loot.hp]};
+   trace.push(record);console.log('fight',JSON.stringify(record));
+   return loot;
+ }
+ // No reload or state writes between fights. The field timer must bring the same enemy back.
+ await sleep(950);
+ const before=await view();
+ assert.equal(before.weapon,'apprentice_sword');
+ const first=await fight('first');
+ assert.equal(first.kit.marks,before.kit.marks+1);
+ assert.equal(first.kit.items.length,before.kit.items.length+1);
+ assert.equal(first.kit.items.at(-1).style,'星火戒');
+ const item=first.copies.items.find(w=>w.hunt);
+ assert.equal(item.id,'boxing_gloves');assert.equal(item.origin,'boss');
+ assert.equal(first.weapon,before.weapon);
+ await open();
+ const index=await page.evaluate(serial=>window.__pixelIsekai.game.buildInventory().choices.findIndex(w=>w.serial===serial),item.serial);
+ assert.ok(index>=0&&index<9);
+ await tap(34+46*(index%5),136+60*Math.floor(index/5));await shot('glove-compare');
+ const preview=(await card()).selected;
+ assert.equal(preview.serial,item.serial);
+ await tap(357,232);
+ const worn=await shot('glove-on');
+ assert.equal(worn.copies.selected,item.serial);
+ assert.equal(worn.atk,preview.damage);
+ const equipped=(await card()).worn;
+ for(const k of ['id','serial','speed','crit','hunt'])assert.deepEqual(equipped[k],preview[k]);
+ await tap(33,78);await tap(357,232);
+ await tap(406,127);
+ const opts=(await card()).options;
+ const option=opts.length>1?1:0;
+ await tap(300+105*option,126);
+ const selection=await shot('reroll-preview');
+ assert.deepEqual(selection.rolls,first.rolls);
+ assert.ok(first.coin>=4&&first.gel>=1);
+ await tap(409,232);
+ const rolled=await shot('reroll');
+ assert.equal(rolled.coin,first.coin-4);assert.equal(rolled.gel,first.gel-1);
+ assert.equal(rolled.rolls.hunt,first.rolls.hunt);
+ assert.notEqual(rolled.rolls.forge,first.rolls.forge);
+ const affixes=rolled.copies.items.find(w=>w.serial===item.serial).hunt,chosen=opts[option];
+ assert.ok(affixes[chosen.key]>=chosen.low&&affixes[chosen.key]<=chosen.high);
+ for(const k of Object.keys(item.hunt))if(k!==chosen.key)assert.equal(affixes[k],item.hunt[k]);
+ // A natural weapon may already have every affix at its cap.
+ const tune=opts.find(o=>affixes[o.key]<o.high);
+ if(tune){
+   const pos=['attack','haste','critical','finisher'].indexOf(tune.key);
+   assert.ok(pos>=0);
+   await tap(300+105*(pos%2),185+48*Math.floor(pos/2));await shot('polish-preview');
+   await tap(340,126);
+   const polished=await shot('polished');
+   assert.equal(polished.kit.marks,first.kit.marks-1);
+   assert.ok(polished.copies.items.find(w=>w.serial===item.serial).hunt[tune.key]>affixes[tune.key]);
+   assert.deepEqual(polished.rolls,rolled.rolls);
+ }
+ await tap(33,78);
+ const fitted=await shot('after-training');
+ assert.equal(fitted.weapon,'boxing_gloves');
+ assert.equal(fitted.copies.selected,item.serial);
+ await tap(439,26);await mode('play');
+ await page.waitForFunction(()=>!window.__pixelIsekai.game.monsters.find(m=>m.fieldBoss==='slime_king').dead,null,{timeout:80000});
+ const second=await fight('rematch');
+ assert.equal(second.kit.items.length,first.kit.items.length+1);
+ assert.equal(second.kit.marks,fitted.kit.marks+1);
+ assert.equal(second.weapon,'boxing_gloves');
+ assert.equal(second.copies.items.length,2);
+ assert.equal(second.copies.selected,item.serial);
+ assert.deepEqual(second.copies.items.find(w=>w.serial===item.serial),fitted.copies.items.find(w=>w.serial===item.serial));
+ const spare=second.copies.items.find(w=>w.serial!==item.serial);
+ assert.equal(spare.id,item.id);
+ assert.equal(spare.origin,'boss');
+ await open();await shot('second-glove');
+ await page.reload();await ready();await tap(240,111);await mode('play');
+ const resumed=await shot('rematch-continue');
+ for(const k of ['copies','finds','weapon','kit','rolls','history','plans','slots','atk','fire'])assert.deepEqual(resumed[k],second[k],k);
+}
 
 async function battle(tx,ty,action){
  const target=()=>page.evaluate(([x,y])=>{
@@ -223,6 +340,7 @@ try {
  await page.reload();await ready();await tap(240,111);await mode('play');
  const restored=await shot('continue');
  for(const k of ['hp','max','rolls','kit','history','growth','level','coin','gel','atk','fire','appearance','stats','plans','slots','stage'])assert.deepEqual(restored[k],dressed[k],k);
+ if(boss)await farmRematch();
  assert.deepEqual(errors,[]);
  console.log('PASS',width,'samples',samples,'errors',errors);
 } catch(err) {

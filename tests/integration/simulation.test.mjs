@@ -1,3 +1,4 @@
+import { hitWindows, measureDuel, weaponDuel } from '../../scripts/simulation/weapon-trial.mjs';
 import { firstDifference } from '../../scripts/simulation/evidence.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,6 +19,40 @@ const duel = (type = 'wolf_king', player = {}, monster = {}, seconds = 3) => ({
   ],
 });
 const play = (spec) => sim.run(spec, { replay: true }).replay;
+
+test('同场对照只计实伤附近的活跃时间，跨边界截断，重叠命中去重，同帧受伤扣除', () => {
+  assert.deepEqual(hitWindows(120, 60, [], [30]), { output: 0, safe: 0 });
+  assert.deepEqual(hitWindows(120, 60, [60, 60, 70], [90]), { output: 70, safe: 30 });
+  assert.deepEqual(hitWindows(120, 60, [1, 120], [120]), { output: 61, safe: 31 });
+  assert.deepEqual(hitWindows(12, 60, [4], [4]), { output: 12, safe: 0 });
+  assert.throws(() => hitWindows(60, 60, [61], []));
+});
+
+test('五种武器用同一满血首领和有效习惯，按真实回放核实伤害、耗时与无伤输出', () => {
+  for (const weapon of ['apprentice_sword', 'traveler_spear', ...data.HUNT_WEAPONS]) {
+    const spec = weaponDuel('slime_king', weapon, 1, false);
+    const replay = play(spec), [hero, boss] = decode(replay).seek(0);
+    assert.equal(hero.hp, chars.playerMaxHp(2, true));
+    assert.equal(boss.hp, data.FIELD_BOSSES.slime_king.hp);
+    assert.equal(Math.hypot(hero.x - boss.x, hero.y - boss.y), 80);
+    const row = measureDuel(replay);
+    assert.equal(row.dealt, boss.hp - row.remaining);
+    assert.equal(row.taken, hero.hp - row.hp);
+    assert.equal(row.live, replay.frames.at(-1).clock / data.SIMULATION_HZ);
+    assert.ok(row.distance > 0 && row.finishers > 0);
+    assert.ok(row.safe > 0 && row.safe <= row.output && row.output <= row.live);
+    const pauses = replay.frames.filter((f, t) => t > 0 && f.clock === replay.frames[t - 1].clock).length;
+    assert.equal(row.live, (replay.result.ticks - pauses) / data.SIMULATION_HZ);
+    // The bow's arrows do not trigger melee contact freeze.
+    if (weapon === 'hunting_bow') assert.equal(row.live, row.seconds);
+    else assert.ok(row.live < row.seconds);
+    assert.equal(row.hits, replay.result.units[0].hits);
+  }
+  const spec = weaponDuel('slime_king', 'hunting_bow', 1, true);
+  assert.ok(spec.units[0].at[0] > spec.units[1].at[0]);
+  assert.equal(measureDuel(play({ ...spec, seconds: 1 })).end, 'timeout');
+  assert.throws(() => weaponDuel('slime_king', 'missing', 1, false));
+});
 
 test('可复算同一局，读取关键帧前后、终局与中途召唤', () => {
   const spec = duel('goblin_king', { ai: 'aggressive', weapon: 'iron_sword', level: 5 }, {}, 20);
