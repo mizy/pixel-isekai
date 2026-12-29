@@ -98,3 +98,56 @@ test('native cast and contact clocks survive hurt, transition and seek', () => {
     assert.equal(clock(0, 0, 0).clip, 'idle');
   }
 });
+
+test('factory IDs agree with actual simulator rosters, including distinct goblin variants',async()=>{
+  const {creatureId,simulationCreature,isCreatureId,FIELD_BOSSES}=await load('data');
+  const {createSimulator}=await import('../../scripts/simulation/engine.mjs');
+  const {decode}=await import('../../tools/replay/decoder.mjs');
+  const sim=createSimulator();
+  for(const id of ['goblin','slime','forest_wolf','goblin_king','eraser','rift_claw_wolf','bandit_leader','forest_giant_goblin','valley_guard','wolf_king',...Object.keys(FIELD_BOSSES)]){
+    assert.ok(isCreatureId(id));
+    const {replay}=sim.run({seed:13,map:'open',seconds:3,units:[
+      {type:'hero',team:'A',ai:'dummy',at:[218,150]},
+      {type:simulationCreature(id),team:'B',at:[236,150]},
+    ]},{replay:true});
+    const enemy=decode(replay).seek(0)[1];
+    assert.equal(creatureId(enemy),id,id);
+  }
+  assert.equal(creatureId({kind:'goblin',elite:true,name:'未知'}),undefined);
+  assert.equal(creatureId({kind:'slime',fieldBoss:'broken_thread_knight'}),undefined);
+  assert.equal(isCreatureId('constructor'),false);
+});
+
+test('第二扑仅由真实锁点状态触发，取消与缺片都能回退；骑士、精英使用各自时钟',()=>{
+  const rig=make();
+  const m={kind:'forest_wolf',wolfKing:true,secondPounce:true,castT:.4,attackT:0,hurtT:0,
+    moving:false,animT:0,dir:'down',targetX:0,targetY:18,x:0,y:0};
+  const pose=fields=>creaturePose(rig,{...m,...fields},0);
+  assert.equal(pose({}).clip,'windup');
+  for(const id of ['windup','attack'])rig.clips.push({...rig.clips.find(c=>c.id===id),id:'second_'+id});
+  assert.equal(pose({}).clip,'second_windup');
+  assert.equal(pose({}).frame,8);
+  assert.equal(pose({castT:0,attackT:.1}).clip,'second_attack');
+  assert.equal(pose({castT:0,secondPounce:false}).clip,'idle');
+  assert.equal(pose({secondPounce:false}).clip,'windup');
+  assert.equal(pose({wolfKing:false,kind:'goblin',castT:.325,fieldBoss:'broken_thread_knight'}).frame,8);
+  assert.equal(pose({wolfKing:false,kind:'goblin',castT:0,eliteWindup:.45}).frame,8);
+});
+
+test('骑士盾反失衡按眩晕时钟推进，刺空按恢复时钟推进，不循环、不跨下一次锁向',async()=>{
+  const rig=make();
+  const {FIELD_BOSSES}=await load('data');
+  const recovery=FIELD_BOSSES.broken_thread_knight.recovery;
+  const pose=fields=>creaturePose(rig,{kind:'goblin',fieldBoss:'broken_thread_knight',
+    x:0,y:0,dir:'down',castT:0,attackT:0,attackCd:recovery,animT:0,hurtT:0,moving:false,
+    thrustResult:'parried',stunT:.35,...fields},0);
+  assert.equal(pose({}).clip,'idle');
+  for(const id of ['parried','miss'])rig.clips.push({...rig.clips.find(c=>c.id==='hurt'),id,loop:false,fps:20,frames:10});
+  assert.deepEqual(pose({}),{clip:'parried',dir:'down',frame:0});
+  assert.ok(Math.abs(pose({stunT:.2}).frame-3)<1e-6);
+  assert.equal(pose({stunT:0,attackCd:recovery-.2}).clip,'idle');
+  const miss=pose({thrustResult:'miss',stunT:0,attackCd:recovery-.1});
+  assert.equal(miss.clip,'miss');assert.ok(Math.abs(miss.frame-2)<1e-6);
+  assert.equal(pose({castT:.65}).clip,'windup');
+  assert.equal(pose({thrustResult:undefined}).clip,'idle');
+});

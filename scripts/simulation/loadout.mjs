@@ -6,7 +6,10 @@ export function readGear(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('Invalid gear');
   const gear = {};
   for (const [key, value] of Object.entries(raw)) {
-    if (key === 'kit') {
+    if (key === 'tone') {
+      if (!D.isBrushTone(value)) throw Error('Invalid brush tone');
+      gear.tone=value;
+    } else if (key === 'kit') {
       const kit = D.readKit(value);
       if (!kit || !isDeepStrictEqual(kit, value)) throw Error('Invalid kit or equipped slot');
       gear.kit = kit;

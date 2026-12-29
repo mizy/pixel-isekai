@@ -1,10 +1,11 @@
-import { COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, type ValleyChoice } from '../../data';
+import { STUDIO, ENDINGS, studioProgress, endingAvailable } from '../../data';
+import { KNIGHT_MARK, COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, type ValleyChoice } from '../../data';
 import { valleyChoiceIntent } from '../../ui';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 
 export const valleyStoryPort=sessionPort(
-  ['valley','areas','pages','prepareValley','repairValleyBridge','quest','quests','player','activeSlot','input','pressed','collectSave','persistSnapshot',
+  ['chooseEnding','challengeStudio','crossStudio','challengeKnight','valley','areas','pages','prepareValley','repairValleyBridge','quest','quests','player','activeSlot','input','pressed','collectSave','persistSnapshot',
     'openDialogue','commitValleyChoice','restAtValleyLamp','motion','vitals','audio','addToast'],
   ['mode'],
 );
@@ -13,6 +14,22 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
     Math.hypot(session.player.x-(loc.tx+.5)*TILE,session.player.y-(loc.tz+.5)*TILE)<radius;
   function target(){
     if(!session.valley)return null;
+    if(session.valley.studio){
+      const room=session.valley.studio.room,key=room.key;
+      const to=room.portalAt(session.player)?.to;
+      if(to)return to==='valley'||session.pages.has(STUDIO[to].requires)?to:null;
+      const p=session.player;
+      if(key==='foyer')return null;
+      if(session.valley.monsters.some(m=>!m.dead))return null;
+      const stage=STUDIO[key];
+      if(key==='finale'&&session.pages.has('studio_self')&&ENDINGS.some(e=>Math.hypot(p.x-e.x,p.y-e.y)<22))return 'ending';
+      if(!session.valley.monsters.length&&Math.hypot(p.x-(key==='gallery'?stage.start:stage.x),p.y-(key==='gallery'?stage.y:stage.start))<24)return 'trial';
+      return null;
+    }
+    if(session.pages.has(KNIGHT_MARK)&&session.quest.valleyChoice&&
+      Math.hypot(session.player.x-VALLEY.studio.x,session.player.y-VALLEY.studio.y)<24)return 'foyer';
+    if(session.quest.valleyChoice&&near(VALLEY.knightBanner,24)&&
+      !session.valley.monsters.some(m=>m.fieldBoss==='broken_thread_knight'))return 'knight';
     if(near(VALLEY.destination,34))return 'ferry';
     if(near(VALLEY.bridgeWest,27)||near(VALLEY.bridgeEast,27))return 'bridge';
     if(session.quest.valleyChoice==='lamp'&&near(VALLEY.lamp,30))return 'lamp';
@@ -20,9 +37,34 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
     if(near(VALLEY.clue,26))return 'clue';
     return null;
   }
+  // A skipped dialogue can only preview. A fresh interaction at that canvas commits.
+  const previews=new WeakMap<object,string>();
+  const preview=()=>session.valley?.studio&&previews.get(session.valley.studio.room);
+  const endingHere=()=>ENDINGS.find(e=>Math.hypot(session.player.x-e.x,session.player.y-e.y)<22);
+  function chooseEnding(id:string){
+    if(session.mode!=='play'||target()!=='ending'||session.activeSlot===null||endingHere()?.id!==id||
+      !endingAvailable(id,session.pages.has)||studioProgress(session.pages.has).ending)return false;
+    try{
+      const data=session.collectSave(session.activeSlot);
+      if(!session.persistSnapshot({...data,pages:[...(data.pages??[]),id]}))throw Error();
+    }catch{
+      present(()=>session.addToast('保存失败 · 请重新确认结局',COLOR.red));return false;
+    }
+    if(!session.pages.recordStudio(id))return false;
+    present(()=>session.addToast('结局已记录 · 从南门返回自由探索',COLOR.gold));
+    return true;
+  }
   function valleyStoryPrompt():string|null{
     const key=session.input.touchMode?'':'[E] ';
     switch(target()){
+      case 'valley':return key+'返回河谷';
+      case 'foyer':return key+'进入画室首厅';
+      case 'gallery':return key+'进入展廊';
+      case 'deep':return key+'进入深厅';
+      case 'finale':return key+'进入终厅';
+      case 'trial':return key+'触碰画布 · 开战';
+      case 'ending':return key+(studioProgress(session.pages.has).ending?'回看结局':(preview()===endingHere()?.id?'确认落笔 · ':'阅读画布 · ')+endingHere()?.name);
+      case 'knight':return key+(session.pages.has(KNIGHT_MARK)?'再战残线骑士':'挑战残线骑士')+' · 星火衣与拳套';
       case 'clue':return key+'阅读雨洗残稿';
       case 'bridge':return session.valley?.data.query.bridgeRestored ? key+'北桥已补绘 · 可通行' : key+'沿残线补绘北桥 · 免费';
       case 'ferry':return key+(session.quest.valleyChoice?'与摆渡人重逢':'与摆渡人交谈');
@@ -40,6 +82,26 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
   function interactValleyStory():boolean{
     if(session.mode!=='play')return false;
     switch(target()){
+      case 'valley':case 'foyer':case 'gallery':case 'deep':case 'finale':session.crossStudio();return true;
+      case 'trial':session.challengeStudio();return true;
+      case 'ending':{
+        const done=studioProgress(session.pages.has).ending,e=done??endingHere()!;
+        if(!endingAvailable(e.id,session.pages.has)){
+          session.addToast('补绘北桥并击败北岸守卫后再来',COLOR.cyan);return true;
+        }
+        const room=session.valley!.studio!.room;
+        if(!done&&preview()===e.id){session.chooseEnding(e.id);return true;}
+        previews.delete(room);
+        const text=session.quest.valleyChoice==='lamp'?'渡口的灯照亮了第一页。':'渡口的记忆拼回了第一页。';
+        session.openDialogue([{speaker:'小满',portrait:12,text:text+'第零笔画的是你。那年我擦掉你的名字，才把你藏进画册。'},
+          {speaker:e.name,portrait:12,text:e.text},
+          ...done?[]:[{speaker:'落笔',portrait:12,text:'再次与画布互动确认「'+e.name+'」。走开可另选，落笔后不能更改。'}]],
+          done?undefined:()=>{previews.set(room,e.id);});
+        return true;
+      }
+      case 'knight':
+        if(!session.challengeKnight())present(()=>session.addToast('挑战未能开始，请稍后再试',COLOR.red));
+        return true;
       case 'clue':
         session.openDialogue([{speaker:'雨洗残稿',portrait:12,text:'这场雨冲去了河谷的颜色。东岸有人在等一盏灯。'},
           {speaker:'雨洗残稿',portrait:12,text:'北桥可沿残线免费补绘，但有警戒魔物。南石道安全绕行；金点是摆渡人。'},
@@ -73,7 +135,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       if(!session.quests.chooseValley(choice))return false;
     }catch{return false;}
     session.mode='play';
-    present(()=>session.addToast('第二章 · 最后一笔已落下',COLOR.gold));
+    present(()=>session.addToast('渡口已复色 · 东南断剑可挑战',COLOR.gold));
     present(()=>session.audio.play('quest'));
     ferryAfter(choice);
     return true;
@@ -119,5 +181,5 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       present(()=>session.addToast('暂时无法补绘北桥 · 保留原地',COLOR.red));return false;
     }
   }
-  return {valleyStoryPrompt,interactValleyStory,updateValleyChoice,commitValleyChoice,restAtValleyLamp,repairValleyBridge};
+  return {chooseEnding,valleyStoryPrompt,interactValleyStory,updateValleyChoice,commitValleyChoice,restAtValleyLamp,repairValleyBridge};
 }

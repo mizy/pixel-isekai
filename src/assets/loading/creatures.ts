@@ -1,11 +1,11 @@
-import { wildKind, type WildKind } from '../../data';
+import { isCreatureId, type CreatureId } from '../../data';
 import type { CreatureRig, CreatureSkin } from '../atlases/creature-model';
 import registry from '../atlases/creatures.json';
 
 // Symbol keeps Object.values(sprites) compatible with atlas-only consumers.
 const skins = Symbol('creatures');
-export type CreatureSheets = { readonly [skins]?: Readonly<Partial<Record<WildKind, CreatureSkin>>> };
-export function creatureSkin(sheets: CreatureSheets, kind: WildKind) {
+export type CreatureSheets = { readonly [skins]?: Readonly<Partial<Record<CreatureId, CreatureSkin>>> };
+export function creatureSkin(sheets: CreatureSheets, kind: CreatureId) {
   return sheets[skins]?.[kind];
 }
 
@@ -19,10 +19,10 @@ export async function loadCreatureSheets(
   base: string,
   optional: (path: string) => Promise<HTMLImageElement | null>,
 ): Promise<CreatureSheets> {
-  const library: Partial<Record<WildKind, CreatureSkin>> = {};
+  const library: Partial<Record<CreatureId, CreatureSkin>> = {};
   await Promise.all(
     Object.entries(registry).map(async ([kind, entry]) => {
-      if (!wildKind(kind)) return;
+      if (!isCreatureId(kind)) return;
       const image = await optional(base + 'monsters/rigs/' + entry.file);
       if (!image || !(image.naturalWidth > 0 && image.naturalHeight > 0)) return;
       const rig = entry.rig as CreatureRig;

@@ -1,8 +1,8 @@
 import type { FighterPort } from './fighterPort';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
-import { COLOR, weaponStage, kitBonus } from '../../data';
-import { COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
+import { COLOR, weaponStage, attackPower, spellPower } from '../../data';
+import { COMBO_WINDOW } from './rules';
 
 export const playerActionsPort = sessionPort(
   ['motion', 'actions', 'player', 'equipment', 'skills', 'inventory', 'audio', 'addToast', 'vitals',
@@ -61,13 +61,11 @@ export function createWeaponActions(session: FighterPort<
 
   function swordDamage(def = session.weaponDef()): number {
     if (!session.equipment.sword || !def) return 0;
-    return (
-      SWORD_BASE_DMG + kitBonus(session.equipment.kit).attack + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
-    );
+    return attackPower(session.player.level, session.skills.slash, session.skills.power ?? 0, def.atkBonus, session.equipment.kit);
   }
 
   function fireballDamage(): number {
-    return 7 + kitBonus(session.equipment?.kit).spell + Math.floor((session.player.level - 1) / 2) + session.skills.fire * 2;
+    return spellPower(session.player.level, session.skills.fire, session.equipment?.kit);
   }
 
   return { startSwing, swordDamage, fireballDamage };

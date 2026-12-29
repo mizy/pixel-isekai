@@ -1,4 +1,4 @@
-import { EMPTY_KIT, KIT_COST, KIT_SIZE, KIT_STYLES, forgeQuality, forgeTraits, kitSwap, polish,
+import { tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, KIT_STYLES, forgeQuality, forgeTraits, kitSwap, polish,
   type Kit, type KitAction, type KitStyle, type WeaponCopies } from '../data';
 
 export function emptySlot(kit:Kit){
@@ -29,6 +29,18 @@ export function work(bag:Kit, copies:WeaponCopies|undefined, selected:number, ac
     if(marked&&!bag.marks)return '击败野外首领获得印记';
     const traits=marked?markedTraits(draw):forgeTraits(draw());
     return {bag:{...bag,marks:bag.marks-Number(marked),items:[...bag.items,{slot,style,rank:0,traits}]},select:slot};
+  }
+  if(action==='temper'||action==='attack'||action==='haste'||action==='critical'||action==='finisher'){
+    const weapon=copies?.items.find(w=>w.serial===copies.selected);
+    if(!copies||!weapon?.hunt)return '请先装备猎装';
+    if(weapon.locked)return '请先解锁武器';
+    if(action==='temper'&&weapon.rank>=MAX_REFINE)return '强化已满';
+    if(action!=='temper'&&!bag.marks)return '首领印记不足';
+    const hunt=action==='temper'?weapon.hunt:tuneHunt(weapon.hunt,action);
+    if(!hunt)return '只能淬炼未满的已有词条';
+    const result={...weapon,hunt,rank:weapon.rank+Number(action==='temper')};
+    return {bag:{...bag,marks:bag.marks-Number(action!=='temper')},
+      copies:{...copies,items:copies.items.map(w=>w===weapon?result:w)}};
   }
   if(action==='weapon'){
     const weapon=copies?.items.find(w=>w.serial===copies.selected);

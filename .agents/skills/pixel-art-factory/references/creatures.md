@@ -10,11 +10,20 @@ pnpm art:factory verify brood-v1
 pnpm art:review
 ```
 
-审片路径为 /tools/art/factory/?batch=brood-v1&asset=scorpion&fight 。去掉 fight 检查四向关节。小屏与标准横屏各看一次。回放由仿真器在开放地图用静止主角和原生敌人生成。检查首次掉血截图、前摇、实际命中与回收，不能用静止对手证明可躲避。未进入游戏的皮肤标为审片候选。
+审片路径为 /tools/art/factory/?batch=brood-v1&asset=scorpion&fight 。去掉 fight 检查四向关节。小屏与标准横屏各看一次。回放由仿真器在开放地图用主角和原生敌人生成，主角默认静止。检查首次掉血截图、前摇、实际命中与回收，不能用静止对手证明可躲避。未进入游戏的皮肤标为审片候选。
+
+## 遗迹石侍双弹
+
+`kind: "ruin_acolyte"` 自动跑两场，不需要改配方。默认主角 (218,150)，石侍 (236,150)。可用 `duelOffset` 指定主角相对石侍的初始位移，例如 [-36,0]。工厂在相同初始条件下生成两份回放，均计入文件摘要。
+
+- `duel-center.json` 保留静止中缝，5 秒内全程不得掉血。
+- `duel.json` 在原生锁向后第 10 tick 输入垂直摇杆，第 34 tick 松开。首次两枚石片发射位置和速度须与对照一致，下一次锁定前必须有真实命中及等额扣血。此文件沿用原命中审片流程。
+
+可用战斗回放播放器打开两份 JSON 比较。缺弹、中心受伤或侧移未命中均拒绝，禁止以静止对照替代命中样本。
 
 ## 修改配方
 
-内置 form 有 bat 与 scorpion。首次构建输出每只怪的 creature.json、分件 parts.png 和可编辑 parts.svg。新体型可以复制 JSON 和 PNG 到项目素材目录，按以下方式替换。也可只给 form 配套 image 换同布局皮肤。省略 kind 可为尚无玩法的新怪单独审片。指定 kind 仅支持现有 WILD 家族，需要在 5 秒内触发一次真实扣血。不要套用错误的战斗身份。
+内置 form 有 bat 与 scorpion。首次构建输出每只怪的 creature.json、分件 parts.png 和可编辑 parts.svg。新体型可以复制 JSON 和 PNG 到项目素材目录，按以下方式替换。也可只给 form 配套 image 换同布局皮肤。省略 kind 可为尚无玩法的新怪单独审片。指定 kind 须使用已登记的战斗身份，需要在 5 秒内触发一次真实扣血。不要套用错误的战斗身份。
 
 ```json
 {"version":1,"items":[{"id":"variant","type":"creature","kind":"cave_scorpion","project":"art-source/my-creature/creature.json","image":"art-source/my-creature/parts.png","focus":"attack"}]}

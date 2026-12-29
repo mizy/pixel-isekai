@@ -58,7 +58,7 @@ export function createSaveSlots(
       hours: session.hours,
       player: { x: pos.x, y: pos.y, dir: p.dir, level: p.level, exp: p.exp, hp: p.hp, mp: p.mp },
       ...(inn ? {region:{id:inn.id,x:p.x,y:p.y}} : {}),
-      ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y}} : {}),
+      ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y,...(valley.studio?{studio:valley.studio.room.key}:{})}} : {}),
       skillPoints: session.skillPoints,
       skills: { ...session.skills },
       equipment: { ...session.equipment, crown: session.equipment.crown || session.flags.bossDefeated },
@@ -213,7 +213,7 @@ export function createSaveSlots(
       session.audio.setMusic(true);
       const inn=session.areas.inn();if(inn)session.addToast(INTERIORS[inn.id].name+' · 南门回镇',COLOR.gold);
       else if (session.areas.id()==='faded-valley') {
-        session.addToast('继续探索失色河谷 · 返程门仍在西岸', COLOR.cyan);
+        session.addToast(session.valley?.studio?'遗忘画室 · 南门可返回':'继续探索失色河谷 · 返程门仍在西岸', COLOR.cyan);
       } else if (!session.tide.active) {
         session.addToast(
           `继续冒险 · 第 ${session.day} 天 ${session.clockLabel()} · 据点 ${session.capturedStrongholds().length}/${STRONGHOLDS.length}`,

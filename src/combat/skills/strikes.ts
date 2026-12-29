@@ -1,11 +1,8 @@
+import { strikePower, starlightCharges, crescentRadius } from '../../data';
 import type { SwordCandidate } from '../attacks/sword';
 
 export type SkillPoint = Readonly<{ x: number; y: number }>;
 export type SkillPower = Readonly<{ rank: number; level: number; atkBonus: number }>;
-
-function levelBonus(level: number): number {
-  return Math.floor((level - 1) / 2);
-}
 
 export function planJumpSlash(
   origin: SkillPoint,
@@ -26,7 +23,7 @@ export function planJumpSlash(
     sy: origin.y,
     tx: origin.x + aim.x * land,
     ty: origin.y + aim.y * land,
-    dmg: Math.max(1, Math.round(10 + atkBonus + levelBonus(level) + rank * 3)),
+    dmg: strikePower('jump_slash', rank, level, atkBonus),
     radius: 36 + rank * 4,
   });
 }
@@ -47,8 +44,8 @@ export const JUMP_RECOVERY = 0.16;
 export function planStarlight(rank: number, level: number) {
   return Object.freeze({
     duration: 5 + rank * 0.8,
-    charges: 1 + (rank >= 2 ? 1 : 0),
-    dmg: 6 + rank * 3 + levelBonus(level),
+    charges: starlightCharges(rank),
+    dmg: strikePower('starlight', rank, level),
     radius: 52 + rank * 5,
     impact: Object.freeze({ kb: 14, stun: 0.35 }),
   });
@@ -60,14 +57,14 @@ export function planGust(aim: SkillPoint, rank: number, level: number) {
     t: 0.15 + rank * 0.01,
     vx: aim.x * speed,
     vy: aim.y * speed,
-    dmg: 5 + rank * 2 + levelBonus(level),
+    dmg: strikePower('gust', rank, level),
   });
 }
 
 export function planCrescent({ rank, level, atkBonus }: SkillPower, knockback: number) {
   return Object.freeze({
-    radius: 56 + rank * 6,
-    dmg: Math.max(1, Math.round(11 + atkBonus + levelBonus(level) + rank * 4)),
+    radius: crescentRadius(rank),
+    dmg: strikePower('crescent', rank, level, atkBonus),
     impact: Object.freeze({ kb: 16 * knockback, stun: 0.5, heavy: true }),
   });
 }

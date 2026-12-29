@@ -1,5 +1,7 @@
 # Pixel Isekai 项目约束
 
+新增玩法或拆分系统前，先按[核心设计原则](docs/design/game-spec.md#核心设计原则)检查玩家获得的选择和已有规则的复用方式。能组合实现就不新增独立系统。
+
 ## 游戏 UI
 
 - 后续所有游戏 UI 参考 Apple [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/) 和 [Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls/)，遵循[项目交互规范](docs/design/game-ui.md)。优先模拟手机横屏，保留像素美术与键鼠操作。验收检查实际触控尺寸、安全区、可读性、反馈和误触恢复。

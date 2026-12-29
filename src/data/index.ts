@@ -1,4 +1,7 @@
+export * from './equipment/loadouts';
+export { imitationStance, STUDIO, ENDINGS, studioProgress, endingAvailable, type StudioKey } from './maps/studio';
 export * from './balance/display';
+export * from './balance/attributes';
 export { SIMULATION_HZ } from './balance/simulation';
 export * from './buildings/anchors';
 export * from './characters/actors';
@@ -12,7 +15,8 @@ export { createCatalog, type Definition } from './schemas/catalog';
 export * from './skills/catalog';
 export { itemLimits, type ItemId } from './items/limits';
 export { WILD, wildKind, wildZone, wildContact, type WildKind } from './monsters/wild';
-export { FIELD_BOSSES, fieldStrike, fieldZones, monsterBase, ELITE_STRIKE, WOLF_POUNCE } from './monsters/base';
+export { knightThrust } from './monsters/base';
+export { eliteZone, FIELD_BOSSES, fieldStrike, fieldZones, monsterBase, ELITE_STRIKE, WOLF_POUNCE } from './monsters/base';
 export { recipeDefinitions, SPEAR_SALVAGE, RECIPE_COSTS, FERRY_REWARDS, createTradeCatalog, type RecipeDefinition } from './recipes/definitions';
 export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';
@@ -24,6 +28,7 @@ export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
 
-export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, type ValleyChoice } from './maps/valley';
+export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, type ValleyChoice } from './maps/valley';
 export type { Gardener, GardenFact, GardenHistory, GardenSave } from './characters/garden';
 export { contactSurface, strikeFeedback, type BattleSound, type ContactMaterial } from './animations/battle';
+export { creatureId, isCreatureId, simulationCreature, type CreatureId } from './monsters/identity';

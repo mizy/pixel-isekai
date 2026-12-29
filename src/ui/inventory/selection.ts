@@ -15,6 +15,7 @@ export type InventoryFocus = Readonly<{
 export type InventoryIntent =
   | EquipmentIntent
   | {kind:'kitSelect';slot:number}
+  | {kind:'brushTone';tone:import('../../data').BrushTone}
   | {kind:'kitWork';action:KitAction;confirm:boolean;marked?:boolean}
   | { kind: 'lockWeapon'; serial: number; locked: boolean }
   | { kind: 'removePreview' | 'removeConfirm'; serial: number }

@@ -1,5 +1,5 @@
 import {
-  ACTIVE_SKILL_BY_ID,
+  strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
   CONTROL_ICONS,
   OUTFIT_BY_ID,
@@ -204,6 +204,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     });
   };
   const rankOf = (id: ActiveSkillId): number => facts.skillRank(id);
+  const damage = (id: Parameters<typeof strikePower>[0]) => strikePower(id, rankOf(id), p.level, weapon?.atkBonus);
   const skills: InventoryView['skills'] = [
     inventorySkillRow(
       facts.skill('slash'),
@@ -232,19 +233,19 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     ),
     activeRow(
       'jump_slash',
-      `短位移跃斩 · 落地 ${10 + (weapon?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rankOf('jump_slash') * 3} 伤害 · 击退/踉跄 · 冷却 ${facts.skillCooldown('jump_slash').toFixed(1)}s`,
+      `短位移跃斩 · 落地 ${damage('jump_slash')} 伤害 · 击退/踉跄 · 冷却 ${facts.skillCooldown('jump_slash').toFixed(1)}s`,
     ),
     activeRow(
       'starlight',
-      `护盾 ${1 + (rankOf('starlight') >= 2 ? 1 : 0)} 层挡伤害 · 震退 ${6 + rankOf('starlight') * 3 + Math.floor((p.level - 1) / 2)} 伤害 · 冷却 ${facts.skillCooldown('starlight').toFixed(1)}s`,
+      `护盾 ${starlightCharges(rankOf('starlight'))} 层挡伤害 · 震退 ${damage('starlight')} 伤害 · 冷却 ${facts.skillCooldown('starlight').toFixed(1)}s`,
     ),
     activeRow(
       'gust',
-      `持方向疾冲，静止自动瞄准（无敌）· 路径 ${5 + rankOf('gust') * 2 + Math.floor((p.level - 1) / 2)} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
+      `持方向疾冲，静止自动瞄准（无敌）· 路径 ${damage('gust')} 伤害 · 冷却 ${facts.skillCooldown('gust').toFixed(1)}s`,
     ),
     activeRow(
       'crescent',
-      `扇形范围 ${56 + rankOf('crescent') * 6}px 重斩 · ${11 + (weapon?.atkBonus ?? 0) + Math.floor((p.level - 1) / 2) + rankOf('crescent') * 4} 伤害 · 冷却 ${facts.skillCooldown('crescent').toFixed(1)}s`,
+      `扇形范围 ${crescentRadius(rankOf('crescent'))}px 重斩 · ${damage('crescent')} 伤害 · 冷却 ${facts.skillCooldown('crescent').toFixed(1)}s`,
     ),
     inventorySkillRow(
       ward,
@@ -262,7 +263,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       `移动/疾行 +${Math.round(55 + step.rank * 6)}%（每点 +6%）`,
       { kind: 'passive', equippedSlot: -1 },
     ),
-    activeRow('parry', '短按 0.2 秒挡一次，近身反击 ' + (12+rankOf('parry')*4) + ' 伤害。长按举盾减伤 65%，松开解除。冷却 2 秒。'),
+    activeRow('parry', '短按 0.2 秒挡一次，近身反击 ' + damage('parry') + ' 伤害。长按举盾减伤 65%，松开解除。冷却 2 秒。'),
     activeRow('dodge', '按方向闪避，静止后撤。无敌 0.3 秒，不攻击。冷却 ' + facts.skillCooldown('dodge').toFixed(1) + ' 秒。'),
   ];
   const readHint =

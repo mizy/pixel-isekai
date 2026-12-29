@@ -62,7 +62,8 @@ export function wildZone(kind:WildKind,m:Lock) {
   const locked=kind==='paper_crane'||kind==='cave_scorpion'||kind==='cave_bat'||kind==='thorn_vine';
   return {shape:'disk',x:locked?m.targetX:m.x,y:locked?m.targetY:m.y,radius} as const;
 }
-export function wildContact(zone:ReturnType<typeof wildZone>,p:Point) {
+type Lane = Readonly<Point & {shape:'lane';angle:number;length:number;radius:number}>;
+export function wildContact(zone:ReturnType<typeof wildZone>|Lane,p:Point) {
   const dx=p.x-zone.x,dy=p.y-zone.y;
   if(zone.shape==='aim')return false;
   if(zone.shape==='ring'){

@@ -163,6 +163,10 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   commitValleyChoice(choice: import('../../data').ValleyChoice): boolean;
   restAtValleyLamp(): boolean;
   repairValleyBridge(): boolean;
+  crossStudio():boolean;
+  challengeStudio():boolean;
+  chooseEnding(id:string):boolean;
+  challengeKnight(): boolean;
   populateValleyEncounter(): boolean;
   updateValleyGuard(dt:number): void;
   settleValleyGuard(monster:Readonly<Monster>): boolean;

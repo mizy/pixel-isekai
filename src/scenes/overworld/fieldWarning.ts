@@ -1,10 +1,18 @@
-import { WOLF_POUNCE, FIELD_BOSSES, fieldZones, type Monster } from '../../data';
+import { WOLF_POUNCE, FIELD_BOSSES, knightThrust, fieldZones, type Monster } from '../../data';
+import { paintKnightThrust } from '../../animation';
 import { drawText, textWidth } from '../../ui';
 import { fieldWarningTexture } from './fieldWarningTexture';
 
 export function fieldWarning(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,camX:number,camY:number) {
   if (!m.fieldBoss || m.dead) return;
   const x = m.x-camX, y = m.y-camY;
+  if(m.fieldBoss==='broken_thread_knight'){
+    if(m.castT||m.attackT){
+      paintKnightThrust(ctx,m,x,y);
+      if(m.castT)drawText(ctx,'架剑 · 侧移',x,y-55,10,'#fff1c0','center',800);
+    } else if(m.attackCd>0)drawText(ctx,'反击',x+28,y-9,10,'#90ffcb','center',800);
+    return;
+  }
   if (!m.castT && m.attackT <= 0.1) {
     if (!m.attackT && m.attackCd > 0)
       drawText(ctx,'反击',x+28,y-9,10,'#90ffcb','center',800);
@@ -47,6 +55,11 @@ export function fieldWarning(ctx:CanvasRenderingContext2D,m:Readonly<Monster>,ca
 export function warningBounds(m:Readonly<Monster>) {
   if (m.dead || (!m.castT && m.attackT <= 0.1)) return null;
   if (m.fieldBoss) {
+    if(m.fieldBoss==='broken_thread_knight'){
+      const {length,angle}=knightThrust(m);
+      const dx=length*Math.cos(angle),dy=length*Math.sin(angle);
+      return {x:m.x+Math.min(0,dx)-36,y:m.y+Math.min(0,dy)-56,w:Math.abs(dx)+72,h:Math.abs(dy)+72};
+    }
     const zones=fieldZones(m.fieldBoss,m);
     const r=Math.max(zones[0]!.outer,48);
     const x=Math.min(...zones.map(z=>z.x))-r, y=Math.min(...zones.map(z=>z.y-z.outer));

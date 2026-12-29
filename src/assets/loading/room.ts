@@ -34,3 +34,11 @@ export async function loadRooms(images:ReturnType<typeof createImageBatch>,sourc
   const rows=await Promise.all(Object.entries(sources??{}).map(async ([id,source])=>[id,await loadRoom(images,source)] as const));
   return Object.freeze(Object.fromEntries(rows));
 }
+
+export async function loadStudio(images:ReturnType<typeof createImageBatch>,studio:Readonly<Record<string,{path:string}>>){
+  const rows=await Promise.all(Object.entries(studio).map(async ([id,row])=>{
+    const image=await images.loadOptional(import.meta.env.BASE_URL+row.path);
+    return image?[[id,image] as const]:[];
+  }));
+  return Object.freeze(Object.fromEntries(rows.flat()));
+}

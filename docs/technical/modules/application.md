@@ -137,6 +137,8 @@ P3-B 同区域地形 revision：valleyStory.repairValleyBridge 在稳定 tick �
 
 P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 visit 守卫，spawn 只能在安全北岸候选、容量不足不堆实体；现有 monsterTurn/worldTurn 与本地碰撞，北岸 home 半径100的感知限制保证南路撤退无持续追击；低压已有eliteWindup。injuryAndLoot 的 valley 分支交给 encounter 结算永久 defeat 和 Pages 一次性事实、固定库存奖励，禁跨第一页任务/收益/XP变更。进入/退出/读取/死亡释放域一致；saveNow 在稳定 tick 将 mark 与实际奖励写成完整快照。
 
+河谷试战通过 challengeKnight 校验玩家选择、断剑距离、名册容量与既有挑战。activeArea 按基础种类和首领身份区分守卫与骑士。离开范围或击败后只释放本次登记，重进和读档不恢复试战。
+
 ### 河谷与场景生命周期
 
 进入、返回、修桥、渡口选择和灯下休息沿用当前场景的命令绑定。调用 `game.enterValley()` 返回成功后重新读取本次访问的命令。模拟步内接受的操作在存档稳定时再次确认场景，离开或销毁后保留的旧调用返回 false。换桥只替换地形并释放旧缓存，保留当前访问的守卫和战斗订阅。离开、换局或销毁释放当前区域的地形。
@@ -197,3 +199,7 @@ sessions 在每次可操作的 play 步推进 garden.advance(dt)，跨区沿用�
 实机与离线角色共用起跳和空中普攻的动作阶段。离线 createFighter 分别接收 jump 和 jump_attack，位移经 motion.displace 提交，碰撞适配器仅修改临时坐标。
 
 `hammerContact(from, target)` 在哥布林王非弹道伤害生效后按双方位置计算火花与震动参数。地牢调用现有表现命令，仿真写入回放事件。该查询不判定伤害。
+
+crossStudio 在稳定步检查实际门口和解锁页，预备目标画布及安全位置，成功后替换河谷子场景。失败保留原访问，释放临时画布。断剑首胜和终战胜利分别记录，结局需读完后再次互动确认。
+
+画笔调整和配装切换经过面板稳定性、战斗状态与解锁校验，保存失败还原装备与技能。离线战士通过 gear.tone 传入同一种画法，使用共用的施放命令。

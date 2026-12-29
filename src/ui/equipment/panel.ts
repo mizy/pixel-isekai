@@ -1,7 +1,7 @@
 import { journal as j, slot } from '../inventory/journal';
 import { socket } from './frame';
 import { drawKit, qualityColors } from './kit';
-import { HUNT_PERK, huntQuality, isHuntWeapon, kitBonus } from '../../data';
+import { HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus } from '../../data';
 import { relicLabel } from './summary';
 import { forgeQuality, type ForgeTraits, SPEAR_CAPACITY, SPEAR_SALVAGE } from '../../data';
 import { teal, muted, accent, shade, ink, type Paint } from '../inventory/paint';
@@ -140,7 +140,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     }
   });
   p.label(
-    '防御 ' + ( (v.guard ?? 0) + kitBonus(v.kit?.bag).guard ) + '    ' + relicLabel(v.relicSet),
+    '防御 ' + ( defense(v.guard ?? 0, kitBonus(v.kit?.bag).guard) ) + '    ' + relicLabel(v.relicSet),
     14,
     243,
     11,

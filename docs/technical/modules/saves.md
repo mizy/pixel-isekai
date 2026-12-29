@@ -76,3 +76,7 @@ v8 可选 region 支持 `star-tower`；露娜教学状态仍由原 fireLearned �
 ## 药园居民
 
 SaveData.garden 可选，类型取自 data.GardenSave。normalizeSave 只接受两位居民和三株月光草的有限记录，丢弃未知来源、过期小事与无效计时。缺字段返回无药园经历的旧档，不用 savedAt 推进约定。存储副作用仍归原槽位入口。
+
+河谷存档的可选 studio 字段标识厅室，旧档无字段时仍处河谷。已过关页与唯一结局独立校验。equipment.loadouts 仅恢复仍可用的实例编号，不按同名替换。
+
+equipment.tone 和 loadouts 各项的 tone 可省略，旧档按 neutral 处理。shelter 和 bind 为另两种合法值。非法当前值回到均衡，非法方案单独剔除，防止错误替换。

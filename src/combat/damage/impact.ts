@@ -18,9 +18,9 @@ function push(from: SkillPoint, to: SkillPoint, strength: number) {
 }
 
 // Facing is locked for the entire windup. Apply before lethal checks and hit feedback.
-export function shellDamage(target: SkillPoint & Readonly<{kind:string;castT:number;targetX:number;targetY:number}>,
+export function shellDamage(target: SkillPoint & Readonly<{kind:string;fieldBoss?:string;castT:number;targetX:number;targetY:number}>,
   attacker:SkillPoint, damage:number) {
-  if(target.kind!=='shell_beetle'||target.castT<=0)return damage;
+  if((target.kind!=='shell_beetle'&&target.fieldBoss!=='broken_thread_knight')||target.castT<=0)return damage;
   const dx=target.targetX-target.x, dy=target.targetY-target.y;
   const front=(attacker.x-target.x)*dx+(attacker.y-target.y)*dy;
   return front>0 ? Math.ceil(damage/2) : damage;
@@ -97,5 +97,6 @@ export function resolveMonsterHit(
   attacker: SkillPoint, source: Parameters<typeof monsterImpact>[2], raw: number, options: ImpactOptions,
 ) {
   const amount = source === 'sword' ? shellDamage(target, attacker, raw) : raw;
-  return { amount, impact: monsterImpact(target, attacker, source, options, target.hp <= amount) };
+  const impact = monsterImpact(target, attacker, source, options, target.hp <= amount);
+  return { amount, impact: target.kind==='shell_beetle' && amount<raw ? {...impact,guarded:true} : impact };
 }

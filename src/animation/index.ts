@@ -24,6 +24,6 @@ export { rigView, rigBinding, rigDrawOrder, sampleRigKey } from './skeletal/trac
 export { solveRigMotion, RIG_REFERENCE_SIZE } from './skeletal/motion';
 export { articulateHumanoid } from './skeletal/humanoid';
 export { kingAction } from './transitions/kingAction';
-export { monsterMotion, paintMonsterAction } from './transitions/monsterMotion';
+export { paintKnightThrust, monsterMotion, paintMonsterAction } from './transitions/monsterMotion';
 export { battlePose, sampleStrike, bladePath, paintBladeTrail, wolfMotion, paintPounce } from './transitions/battle';
 export { creatureLayers, sampleCreature, paintCreature, creaturePose, type CreaturePose } from './skeletal/creature';

@@ -1,5 +1,5 @@
 import { actionFrame, exchanges } from './framing.mjs';
-import { ACTIVE_SKILL_BY_ID } from '../../src/data/index.ts';
+import { FIELD_BOSSES, ACTIVE_SKILL_BY_ID } from '../../src/data/index.ts';
 import { replayAudio, battleCues } from './sound.mjs';
 import { createAssetLibrary } from '../../src/assets/index.ts';
 import { decode, sampler, followView } from './decoder.mjs';
@@ -206,7 +206,7 @@ async function open(source) {
     const decoded = decode(next);
     if (
       next.roster.some(
-        (m) => m.fieldBoss && !['moon_water_demon', 'slime_king', 'stone_guardian'].includes(m.fieldBoss),
+        (m) => m.fieldBoss && !Object.hasOwn(FIELD_BOSSES, m.fieldBoss),
       )
     )
       throw Error('Unknown boss');
@@ -289,7 +289,7 @@ const example = new URLSearchParams(location.search).get('example');
 const cases = ['novice', 'human', 'expert'];
 const path = cases.includes(example)
   ? '/.verify/simulation/reaction/00' + cases.indexOf(example) + '.replay.json'
-  : ['formation', 'squad', 'bosses', 'stone', 'hammer'].includes(example)
+  : ['formation', 'squad', 'bosses', 'stone', 'hammer', 'knight'].includes(example)
     ? '/.verify/simulation/' + example + '/000.replay.json'
     : '/.verify/simulation/000.replay.json';
 open(fetch(path).then((r) => r.text()));

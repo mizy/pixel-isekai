@@ -104,9 +104,9 @@ try{
   if(wall.available){
    await wait(()=>window.field.castT>0);
    await wait(()=>window.field.attackCd>0&&window.field.attackT===0&&window.field.castT===0);
-   const end=await p.evaluate(()=>{const g=window.__pixelIsekai.game,m=window.field;return {hp:g.player.hp,at:[m.x,m.y],cd:m.attackCd,solid:g.world.circleBlocked(m.x,m.y,4.5)}});
+   const end=await p.evaluate(()=>{const g=window.__pixelIsekai.game,m=window.field;return {hp:g.player.hp,at:[m.x,m.y],cd:m.attackCd,reaction:m.wildReaction,solid:g.world.circleBlocked(m.x,m.y,4.5)}});
    const travel=Math.hypot(end.at[0]-wall.spawn[0],end.at[1]-wall.spawn[1]);
-   assert.ok(travel<52&&!end.solid&&end.cd>1.2);assert.equal(end.hp,wall.hp);
+   assert.ok(travel<52&&!end.solid&&end.cd>1.2);assert.equal(end.hp,wall.hp);if(expectRig)assert.equal(end.reaction,'crash_stop');
    await p.screenshot({path:out+'/'+width+'-wall-stop.png'});
    results.push({width,height,wall,end,travel});
   }else results.push({width,height,wall});

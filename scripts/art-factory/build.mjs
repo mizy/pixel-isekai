@@ -54,12 +54,19 @@ export async function assemble(file, dir) {
       });
     } else if (type === 'creature') {
       const { data } = await import('../balance/runtime.mjs');
-      if (item.kind !== undefined && !data.wildKind(item.kind)) throw Error('Expected registered wild kind');
+      if (item.kind !== undefined && (typeof item.kind!=='string'||!data.isCreatureId(item.kind))) throw Error('Expected registered creature');
+      if(item.kind)entry.simulationType=data.simulationCreature(item.kind);
+      if(item.duelOffset!==undefined){
+        if(!item.kind||!Array.isArray(item.duelOffset)||item.duelOffset.length!==2||
+          !item.duelOffset.every(n=>Number.isFinite(n)&&Math.abs(n)<=120)||Math.hypot(...item.duelOffset)<10)
+          throw Error('Invalid duel offset');
+        entry.duelOffset=item.duelOffset;
+      }
       const custom = !!item.project;
       if (custom === !!item.form) throw Error('Choose project or form');
       const { rig, svg } = custom
         ? { rig: input(item.project) }
-        : preset(item.form, data.WILD[item.kind]?.windup ?? 0.55);
+        : preset(item.form, data.WILD[item.kind]?.windup ?? data.FIELD_BOSSES[item.kind]?.windup ?? 0.55);
       validateCreature(rig);
       entry.focus = item.focus ?? 'idle';
       entry.kind = item.kind;

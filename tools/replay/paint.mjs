@@ -9,6 +9,7 @@ import {
   sampleActorRig,
   paintBladeTrail,
   paintPounce,
+  paintKnightThrust,
   paintMonsterAction,
 } from '../../src/animation/index.ts';
 import { WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
@@ -225,6 +226,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
           swingArt(c, m, motion(move, position, weapon, weaponStage(weapon, move.stage)), weapon.family, color);
         }
       } else {
+        if (m.fieldBoss==='broken_thread_knight'&&m.hp>0) paintKnightThrust(c,m);
         paintMonsterAction(c, assets.sprites, m, {
           camX: 0,
           camY: 0,

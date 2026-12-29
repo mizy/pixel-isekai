@@ -89,7 +89,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       const scope = actions(monster);
       if (!scope || !scope.finishHit(displacement, stunT, collision, previous)) return null;
       if (mode.launch && stunT && previous>amount) pool.row(monster).launchT=.55;
-      scope.receiveHit({ hurtT, flashT, crit });
+      scope.receiveHit({ hurtT, flashT, crit, guarded:mode.guarded });
     }
     const hp = previous - amount;
     pool.write(monster, 'hp', hp);
@@ -107,6 +107,12 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       if (scene === 'world') pool.write(monster, 'castT', 0);
     }
     if (monster.bossSlamT) pool.row(monster).bossSlamT = Math.max(0, monster.bossSlamT - dt);
+    if (monster.wildReaction) {
+      const age=(monster.reactionAge??0)+dt;
+      const row=pool.row(monster);
+      if(age>=1) row.wildReaction=undefined;
+      row.reactionAge=row.wildReaction?age:undefined;
+    }
     if (monster.launchT) pool.row(monster).launchT=Math.max(0,monster.launchT-dt);
     for (const key of ['hurtT', 'flashT'] as const) {
       pool.write(monster, key, Math.max(0, pool.read(monster, key) - dt));
@@ -128,6 +134,9 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function defeat(monster: MonsterEntry, permanent: boolean) {
     if (!has(monster) || monster.dead) return false;
     commands.delete(pool.row(monster));
+    pool.row(monster).wildReaction=undefined;
+    pool.row(monster).reactionAge=undefined;
+    pool.row(monster).thrustResult=undefined;
     pool.row(monster).dead = true;
     if (monster.secondPounce) pool.row(monster).secondPounce = false;
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
@@ -144,6 +153,9 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (!has(monster)) return false;
     const alive = !monster.dead;
     commands.delete(pool.row(monster));
+    pool.row(monster).wildReaction=undefined;
+    pool.row(monster).reactionAge=undefined;
+    pool.row(monster).thrustResult=undefined;
     pool.row(monster).dead = true;
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
     pool.write(monster, 'hp', 0);
@@ -204,7 +216,13 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         }
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
-        if (monster.launchT) pool.row(monster).launchT=0;
+        if (monster.wildReaction) {
+      const age=(monster.reactionAge??0)+dt;
+      const row=pool.row(monster);
+      if(age>=1) row.wildReaction=undefined;
+      row.reactionAge=row.wildReaction?age:undefined;
+    }
+    if (monster.launchT) pool.row(monster).launchT=0;
         if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
         return snapshot('respawned', monster);
       }
@@ -221,6 +239,9 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function retire(monster: MonsterEntry): MonsterLifeResult | null {
     if (!has(monster)) return null;
     commands.delete(pool.row(monster));
+    pool.row(monster).wildReaction=undefined;
+    pool.row(monster).reactionAge=undefined;
+    pool.row(monster).thrustResult=undefined;
     pool.row(monster).dead = true;
     pool.row(monster).respawnT = Infinity;
     return snapshot('retired', monster);

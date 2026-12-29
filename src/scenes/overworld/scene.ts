@@ -1,4 +1,4 @@
-import { wildKind,isInteriorId } from '../../data';
+import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
   visitSkin, monsterMotion, creatureLayers, creaturePose,
   sampleActorRig,
@@ -318,11 +318,14 @@ function convertWorldScene(
         return null;
       continue;
     } else if (actor.kind === 'monster') {
-      if (wildKind(actor.type)) {
-        const skin = creatureSkin(assets.sprites, actor.type);
+      if (actor.creature) {
+        const skin = creatureSkin(assets.sprites, actor.creature);
         if (skin) {
           const pose = creaturePose(skin.rig, {
-            ...actor.animation, kind: actor.type, dir: actor.facing, x: 0, y: 0,
+            ...actor.animation, kind: actor.type as MonsterKind, fieldBoss:actor.fieldBoss,
+            wildReaction:actor.wildReaction, reactionAge:actor.reactionAge,
+            thrustResult:actor.thrustResult, stunT:actor.stunT, attackCd:actor.attackCd, eliteWindup:actor.eliteWindup, wolfKing:actor.wolfKing, secondPounce:actor.secondPounce,
+            dir: actor.facing, x: 0, y: 0,
             targetX: actor.lockX ?? 0, targetY: actor.lockY ?? 0,
           }, snapshot.time);
           // The renderer sorts equal feet by id. Keep all body parts together in authored order.

@@ -23,6 +23,10 @@ function setup(id,distance=24) {
   return {m,player,actions,roster,tick,spec};
 }
 for(const [id,lock,windup,inside,outside] of [
+  ['faceless_puppet',24,42,[7,24,41],[6.999,41.001]],
+  ['chroma_devourer',36,60,[26,60],[25.999,60.001]],
+  ['unfinished_self',24,48,[0,38],[38.001]],
+  ['broken_thread_knight',24,39,[0,24,108],[-0.001,108.001]],
   ['moon_water_demon',24,54,[-42,-6,6,42],[-42.001,-5.999,0,5.999,42.001]],
   ['moon_water_demon',8,54,[-26,0,26],[-26.001,26.001]],
   ['slime_king',24,48,[0,36],[36.001]],
@@ -107,5 +111,82 @@ test('月影水妖位于湖西，原池塘往西再向北可达，留足侧闪�
   for(let d=-48;d<=48;d++) {
     free(170*16+8+d,56*16+8);
     free(170*16+8,56*16+8+d);
+  }
+});
+
+test('残线骑士锁斜线，架势只挡正面，侧面和背后全伤，剑路两边与剑尖闭合',async()=>{
+  const {shellDamage}=await load('combat');
+  const {knightThrust,wildContact}=await load('data');
+  const {m,player,tick}=setup('broken_thread_knight',30);
+  player.y=40;tick();
+  assert.equal(shellDamage(m,player,11),6);
+  assert.equal(shellDamage(m,{x:-4,y:3},11),11);
+  assert.equal(shellDamage(m,{x:-3,y:-4},11),11);
+  const ray=knightThrust(m);
+  for(const along of [-.001,0,20,108,108.001])for(const lateral of [-10.001,-10,0,10,10.001]){
+    assert.equal(wildContact(ray,{x:.6*along-.8*lateral,y:.8*along+.6*lateral}),
+      along>=0&&along<=108&&Math.abs(lateral)<=10);
+  }
+  player.y=-40;
+  for(let i=0;i<57;i++){assert.equal(tick(),false);assert.deepEqual(knightThrust(m),ray)}
+  assert.equal(shellDamage(m,{x:30,y:40},11),11);
+});
+
+test('残线骑士普通横移安全输入的相邻固定步，直退须离开剑尖',()=>{
+  function lands(start,side){
+    const {player,tick}=setup('broken_thread_knight',80);
+    tick();
+    for(let i=1;i<=57;i++){
+      if(i>=start)player[side]+=1; // controlled 60 px/s, no dash or i-frames
+      const hit=tick();
+      if(i===57)return hit;
+      assert.equal(hit,false);
+    }
+  }
+  assert.equal(lands(47,'y'),false);
+  assert.equal(lands(48,'y'),true);
+  assert.equal(lands(29,'x'),false);
+  assert.equal(lands(30,'x'),true);
+});
+
+test('河谷两桥态下断剑往返与四向试战场，常规半径 5 与存档余量 6 均可走',async()=>{
+  const {createValleyQuery}=await load('world');
+  const {VALLEY,TILE}=await load('data');
+  const point=p=>({x:(p.tx+.5)*TILE,y:(p.tz+.5)*TILE});
+  const home=point(VALLEY.knight),flag=point(VALLEY.knightBanner);
+  for(const repaired of [false,true]){
+    const q=createValleyQuery(repaired);
+    assert.equal(Math.hypot(home.x-flag.x,home.y-flag.y),80);
+    for(const radius of [5,6]){
+      for(let y=-148;y<=148;y+=4)for(let x=-148;x<=148;x+=4){
+        if(Math.hypot(x,y)<=148)assert.equal(q.circleBlocked(home.x+x,home.y+y,radius),false);
+      }
+      for(let step=0;step<=160;step++){
+        const t=step/160;
+        assert.equal(q.circleBlocked(flag.x*t+q.destination.x*(1-t),flag.y*t+q.destination.y*(1-t),radius),false);
+      }
+    }
+  }
+});
+
+test('守卫锁首次位置，山贼前段追踪后锁，巨哥布林范围和恢复独立',async()=>{
+  const {eliteZone}=await load('data');
+  for(const [name,expected,radius,cd] of [['残线守卫',12,15,1.15],['山贼头目',-12,17,1.25],['森林巨哥布林',0,34,1.85]]){
+    const roster=createMonsterRoster(createCpuArena(4096),1);
+    const m=roster.attach(spawnMonster(rng,'goblin',0,0,'normal',{elite:true,name,attackCd:0}));
+    const actions=roster.actions(m),player={x:12,y:0,invulnT:0};
+    const step=()=>{
+      roster.advanceTimers(m,1/60,'world');
+      const t=monsterTurn(m,player,1/60,rng,()=>false);
+      assert.ok(actions.worldTurn(t,lane));return t.hit;
+    };
+    step();assert.ok(m.eliteWindup);
+    player.x=-12;
+    for(let i=0;i<30;i++)assert.ok(!step());
+    assert.equal(eliteZone(m).x,expected);
+    assert.equal(eliteZone(m).radius,radius);
+    player.x=expected+radius+1;
+    for(let i=0;i<25;i++)assert.ok(!step());
+    assert.ok(m.attackCd<=cd&&m.attackCd>=cd-.02);
   }
 });

@@ -13,7 +13,7 @@ import {
   battlePose, paintMonsterAction, paintPounce,
 } from '../../animation';
 import { residentCell, drawPickup } from '../../assets';
-import { COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, POIS, TILE } from '../../data';
+import { eliteZone, COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, POIS, TILE } from '../../data';
 import { createBladePainting } from './bladePainting';
 import { ST } from '../../data';
 import * as UI from '../../ui';
@@ -198,22 +198,23 @@ export function createActorPainting(
         continue;
       }
       if (!m.elite || (m.role ?? 'normal') !== 'normal' || !(m.eliteWindup && m.eliteWindup > 0)) continue;
-      const x = m.x - camX, y = m.y - camY;
+      const zone=eliteZone(m);
+      const x=zone.x-camX,y=zone.y-camY;
       const progress = Math.max(0, Math.min(1, 1 - m.eliteWindup / ELITE_STRIKE.windup));
       ctx.save();
       ctx.beginPath();
-      ctx.arc(x, y, ELITE_STRIKE.radius, 0, Math.PI * 2);
+      ctx.arc(x, y, zone.radius, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(239,93,67,0.18)';
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = '#ffb675';
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(x, y, ELITE_STRIKE.radius - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+      ctx.arc(x, y, zone.radius - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#ff634e';
       ctx.stroke();
-      UI.drawText(ctx, '蓄力重击 · 闪避', x, y + ELITE_STRIKE.radius + 2, 10, '#ffe4a2', 'center', 800);
+      UI.drawText(ctx, zone.label, x, y + zone.radius + 2, 10, '#ffe4a2', 'center', 800);
       ctx.restore();
     }
   }

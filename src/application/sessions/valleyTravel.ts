@@ -1,5 +1,6 @@
-import { COLOR, ST, VALLEY, VALLEY_BRIDGE_MARK } from '../../data';
-import { createValleyWorld } from '../../world';
+import { STUDIO } from '../../data';
+import { KNIGHT_MARK, COLOR, ST, VALLEY, VALLEY_BRIDGE_MARK } from '../../data';
+import { createAtelierRoom, prepareAtelierArt, createValleyWorld } from '../../world';
 import type { SaveData, RegionSave } from '../../saves';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
@@ -7,7 +8,7 @@ import type { ValleyVisit } from './activeArea';
 import { valleyGateIntent } from '../../ui';
 
 export const valleyTravelPort = sessionPort(
-  ['areas','quest','quests','flags','input','pressed','enterValley','assets','pages','player','world','activeSlot','collectSave','persistSnapshot',
+  ['scratchCanvas','areas','quest','quests','flags','input','pressed','enterValley','assets','pages','player','world','activeSlot','collectSave','persistSnapshot',
     'motion','camToPlayer','populateValleyEncounter','resetScene','conversation','entities','audio','addToast'],
   ['mode','fadeIn','hintBarT','toasts','thought','bannerT','cutsceneFlash'],
 );
@@ -82,9 +83,56 @@ export function createValleyTravel(session: ReturnType<typeof valleyTravelPort>)
       return false;
     }
   }
+  function prepareStudio(key:NonNullable<RegionSave['studio']>){
+    const make=session.scratchCanvas;
+    if(!session.assets.atelier||!make)return;
+    const allocated:ReturnType<typeof make>[]=[];
+    const dispose=()=>allocated.splice(0).forEach(c=>c.dispose());
+    try{
+      const room=createAtelierRoom(key);
+      const art=prepareAtelierArt(room,session.assets.atelier,(w,h)=>{
+        const surface=make(w,h);
+        allocated.push(surface);
+        const canvas=surface.get()?.canvas;
+        if(!canvas)throw Error('画室画布不可用');
+        return canvas;
+      });
+      return Object.freeze({room,art,dispose});
+    }catch{dispose();return;}
+  }
+  function crossStudio():boolean{
+    const visit=session.areas.valley(),slot=session.activeSlot;
+    if(!visit||slot===null||session.mode!=='play'||!session.quest.valleyChoice||!session.pages.has(KNIGHT_MARK))return false;
+    const from=visit.studio?.room;
+    const door=VALLEY.studio;
+    if(!from&&Math.hypot(session.player.x-door.x,session.player.y-door.y)>=24)return false;
+    const to=from?from.portalAt(session.player)?.to:'foyer';
+    if(!to||to!=='valley'&&!session.pages.has(STUDIO[to].requires))return false;
+    const studio=to==='valley'?undefined:prepareStudio(to);
+    const point=to==='valley'?door:studio?.room.entryFrom(from?.key??'valley');
+    if(!point||(studio?.room??visit.data.query).circleBlocked(point.x,point.y,6)){
+      studio?.dispose();
+      present(()=>session.addToast('画室暂不可用 · 仍在原地',COLOR.red));
+      return false;
+    }
+    const region:RegionSave={id:VALLEY.id,x:point.x,y:point.y,...(to==='valley'?{}:{studio:to})};
+    try{
+      if(!write({...session.collectSave(slot),region})||!session.areas.changeStudio(visit,studio)){
+        studio?.dispose();return false;
+      }
+    }catch{studio?.dispose();return false;}
+    for(const monster of visit.monsters)session.entities.releaseMonster(monster);
+    session.resetScene();
+    session.motion.respawn(point);
+    session.camToPlayer(true);
+    session.fadeIn=.5;
+    if(!studio)session.populateValleyEncounter();
+    present(()=>session.addToast(to==='valley'?'失色河谷 · 东岸':'遗忘画室 · '+STUDIO[to].title,COLOR.cyan));
+    return true;
+  }
   function valleyExitPrompt(): boolean {
     const visit = session.areas.valley();
-    return !!visit && Math.hypot(session.player.x-visit.data.query.exit.x,session.player.y-visit.data.query.exit.y)<26;
+    return !!visit && !visit.studio && Math.hypot(session.player.x-visit.data.query.exit.x,session.player.y-visit.data.query.exit.y)<26;
   }
   function discardValley(): boolean {
     const visit = session.areas.valley();
@@ -114,8 +162,16 @@ export function createValleyTravel(session: ReturnType<typeof valleyTravelPort>)
   }
   // A load uses the same prepared geometry but does not debit, re-save or replay entrance dialogue.
   function restoreValley(visit: ValleyVisit, region: RegionSave): boolean {
+    if(region.studio){
+      const studio=session.pages.has(KNIGHT_MARK)&&prepareStudio(region.studio);
+      if(studio){
+        const point=studio.room.circleBlocked(region.x,region.y,6)?studio.room.entryFrom(STUDIO[region.studio].back):region;
+        if(point)return activate({...visit,studio},point);
+      }
+      return activate(visit,VALLEY.studio);
+    }
     const local = visit.data.query.circleBlocked(region.x,region.y,6) ? visit.data.query.entry : region;
     return activate(visit,local);
   }
-  return { openValleyGate,updateValleyGate,enterValley, exitValley, valleyExitPrompt, prepareValley, restoreValley, discardValley };
+  return { crossStudio,openValleyGate,updateValleyGate,enterValley, exitValley, valleyExitPrompt, prepareValley, restoreValley, discardValley };
 }

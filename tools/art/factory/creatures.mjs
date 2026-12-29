@@ -1,4 +1,5 @@
 import { sampleCreature, creaturePose } from '../../../src/animation/index.ts';
+import { creatureId } from '../../../src/data/index.ts';
 import { decode } from '../../replay/decoder.mjs';
 
 export function previewTarget(dir, reach) {
@@ -64,7 +65,7 @@ export function auditCreature(item) {
     let hp = r.seek(0)[0].hp;
     for (let tick = 0; tick < item.duel.frames.length; tick++) {
       const [hero, enemy] = r.seek(tick);
-      if (enemy.kind !== item.kind) throw Error('Wrong replay creature');
+      if (creatureId(enemy) !== item.kind) throw Error('Wrong replay creature');
       const pose = creaturePose(rig, enemy, tick / item.duel.hz);
       sample(pose);
       if (hero.hp < hp) hits.push({ tick, damage: hp - hero.hp, clip: pose.clip });

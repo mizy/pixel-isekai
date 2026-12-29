@@ -87,3 +87,5 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 工厂审片并核对命中后执行 `pnpm art:factory stage-creatures <批次名>`。该命令核验文件摘要、实战命中和骨架协议，按野怪种类更新 [本地登记表](../../../src/assets/atlases/creatures.json)，把分件图写入 `public/assets/monsters/rigs/`。文件名含内容摘要。仅更新该批次的种类，保留旧图集。此操作不部署。首批配方为 [creatures.json](../../../scripts/art-factory/recipes/creatures.json)。
 
 `creatureSkin(assets.sprites, 'cave_bat')` 返回只读骨架和图片，查无注册、解码失败或分件超出图片边界时返回 undefined。资产批次持有图片租约，场景和回放直接复用。添加同类新蒙皮只需登记数据，战斗逻辑不依赖图片。首批采用启动时加载两张约 27 KiB 的分件图，旧图集继续作为回退。
+
+断剑与穗带分层解码。画室图像以世界模块公布的 ATELIER_ART_SOURCES 为准，缺图时切区失败，调用方保留当前场景。

@@ -294,11 +294,11 @@ test('actor overlay pass skips procedural monsters while the Canvas fallback dra
 });
 
 test('elite warning is painted once on both Canvas and GPU overlays at the exact hit radius', () => {
-  const elite = monster('goblin', { name: '山贼头目', role: 'normal', elite: true, eliteWindup: 0.45, x: CAM_X + 220, y: CAM_Y + 120 });
+  const elite = monster('goblin', { name: '山贼头目', targetX:CAM_X+231,targetY:CAM_Y+125,role: 'normal', elite: true, eliteWindup: 0.45, x: CAM_X + 220, y: CAM_Y + 120 });
   const normal = monster('goblin', { role: 'normal', elite: false, eliteWindup: 0.45, x: CAM_X + 80, y: CAM_Y + 80 });
   const dead = monster('goblin', { role: 'normal', elite: true, dead: true, eliteWindup: 0.45 });
   const session = {
-    viewW: 480, viewH: 270, npcs: [], monsters: [elite, normal, dead],
+    viewW: 480, viewH: 270, npcs: [], monsters: [elite, normal, dead, {...elite,x:CAM_X+190,name:'常规精英'}],
     player: { x: CAM_X + 60, y: CAM_Y + 70, barrierT: 0, starlightT: 0, starlightCharges: 0 },
     hours: 12, world: { scenery: () => [] }, renderStrongholdAnchors() {}, lockTarget: elite,
     monsterCenterY: m => m.y - 12, assets: { sprites: { slime: SLIME_SHEET, goblin: GOBLIN_SHEET } }, time: 1.2,
@@ -311,12 +311,16 @@ test('elite warning is painted once on both Canvas and GPU overlays at the exact
     painter.renderLockOn(record.ctx, CAM_X, CAM_Y);
     assert.equal(record.calls.texts.filter(([s]) => s === '蓄力重击 · 闪避').length, 1);
     assert.equal(record.calls.texts.filter(([s]) => s === '山贼头目').length, 1);
-    assert.deepEqual(record.calls.arcs.filter(([x,y,r]) => x===220 && y===120 && r===26), [[220,120,26,0,Math.PI*2]]);
+    assert.deepEqual(record.calls.arcs.filter(([x,y,r]) => x===190 && y===120 && r===26), [[190,120,26,0,Math.PI*2]]);
+    assert.equal(record.calls.texts.filter(([s])=>s==='落刀 · 离开').length,1);
+    assert.deepEqual(record.calls.arcs.filter(([x,y,r])=>x===231&&y===125&&r===17),[[231,125,17,0,Math.PI*2]]);
+    assert.equal(record.calls.arcs.some(([x,y,r])=>x===220&&y===120&&r===26),false);
   }
   elite.eliteWindup = 0;
+  session.monsters[3].eliteWindup=0;
   const after = recorder();
   painter.renderDepthEntities(after.ctx, CAM_X, CAM_Y, true);
-  assert.equal(after.calls.texts.some(([s]) => s === '蓄力重击 · 闪避'), false);
+  assert.equal(after.calls.texts.some(([s]) => s === '蓄力重击 · 闪避'||s==='落刀 · 离开'), false);
 });
 
 test('dungeon overlay pass skips procedural monsters while the Canvas fallback draws each once', () => {

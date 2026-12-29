@@ -104,4 +104,15 @@ test('actual restored lamp glass and memory flags animate original textures; abs
  const c=record('memory',0,cam,false,routeEnv),d=record('memory',.5,cam,false,routeEnv);assert.equal(has(c,'memory-cloth').length,6);assert.notDeepEqual(has(c,'memory-cloth'),has(d,'memory-cloth'));assert.equal(has(c,'lamp-glass').length,0);
  const gradientParameters=r=>r.gradients.map(({args,stops})=>({args,stops}));assert.deepEqual(gradientParameters(a),gradientParameters(b));assert.deepEqual(a.court,b.court);assert.deepEqual(a.labels,b.labels);const staticPixels=s=>s.rects.filter(r=>typeof r.color==='string');assert.deepEqual(staticPixels(record('lamp',0)),staticPixels(record('lamp',.4)));
 });
+
+test('挑战提示只保留一个完整标签，断剑在屏幕上缘时不露出半行字',async()=>{
+  const {paintKnightApproach}=(await runnerImport(resolve('src/scenes/overworld/valleyPainting.ts'),{configFile:false})).module;
+  const x=(VALLEY.knightBanner.tx+.5)*TILE,y=(VALLEY.knightBanner.tz+.5)*TILE;
+  for(const [dy,label] of [[26,[]],[134,['断剑 · 挑战']],[315,['东南 ↓ 挑战']]]){
+    const labels=[];
+    const ctx={save(){},restore(){},fillRect(){},strokeText(){},fillText(t){labels.push(t)}};
+    paintKnightApproach(ctx,{x:x-240,y:y-dy},{x:480,y:270});
+    assert.deepEqual(labels,label);
+  }
+});
 test('229–230: only the selected original texture near the actual eastward cobble approach; no extra prompt',()=>{const near={x:67*TILE-100,y:32*TILE-70};const a=record(undefined,0,near,false,routeEnv),b=record('lamp',0,near,false,routeEnv),c=record('memory',0,near,false,routeEnv);const cue=s=>s.textures.filter(t=>t.id==='lamp'||t.id==='memory');assert.deepEqual(cue(a),[]);assert.equal(cue(b)[0].id,'lamp');assert.equal(cue(c)[0].id,'memory');assert.deepEqual(cue(b)[0].args,cue(c)[0].args);assert.deepEqual(cue(b)[0].args,[100,70,32,32]);for(const restored of [false,true])for(const x of [67,68])for(const z of [32,33]){const q=createValleyQuery(restored);assert.equal(q.tileKindAt(x,z),'cobble');assert.equal(q.circleBlocked(x*16+8,z*16+8,6),false);}});

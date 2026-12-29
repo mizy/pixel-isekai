@@ -1,4 +1,4 @@
-import { FIELD_BOSSES, fieldZones, type Monster, type FieldBoss } from '../../../data';
+import { FIELD_BOSSES, knightThrust, wildContact, fieldZones, type Monster, type FieldBoss } from '../../../data';
 import { clearPath, offset, type Blocked } from '../../movement/step';
 import { facing } from '../../appearance/facing';
 import type { PlayerSight } from '../perception/range';
@@ -23,7 +23,9 @@ export function fieldBossTurn(id: FieldBoss, m: Actor, player: PlayerSight | nul
     const attackT = countdown(m.attackT,dt);
     let hit = false;
     if (m.attackT > 0.1 && attackT <= 0.1 && player) {
-      hit = fieldZones(id,m).some(zone => {
+      hit = id==='broken_thread_knight'
+        ? wildContact(knightThrust(m),player) && clearPath(m,player,blocked,0)
+        : fieldZones(id,m).some(zone => {
         const distance = Math.hypot(zone.x-player.x,zone.y-player.y);
         return distance >= zone.inner && distance <= zone.outer;
       }) && clearPath(m,player,blocked,0);

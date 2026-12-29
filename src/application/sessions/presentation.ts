@@ -1,3 +1,4 @@
+import { KNIGHT_MARK, studioProgress } from '../../data';
 import { createWorldDetails, type Presentation, type WorldSceneQuery } from '../../scenes';
 import { ACTIVE_SKILL_BY_ID, SPELL_EFFECTS } from '../../data';
 import type { PlayState } from './state';
@@ -194,6 +195,11 @@ export function presentationFor(game: PlayState): Presentation {
     get suppressImpacts() { return game.suppressImpacts; },
     get areaId() { return game.areas.id(); },
     get areaBounds() { return game.areas.bounds(); },
+    get studio(){
+      const studio=game.valley?.studio;
+      if(studio)return {room:studio.room,art:studio.art,progress:studioProgress(game.pages.has)};
+    },
+    get studioUnlocked(){return game.pages.has(KNIGHT_MARK);},
     get valleyExit() { return game.valley?.data.query.exit ?? null; },
     get valleyBridgeRestored(){return game.valley?.data.query.bridgeRestored??false;},
     get inDungeon() { return game.inDungeon; },

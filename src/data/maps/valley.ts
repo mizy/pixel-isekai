@@ -2,6 +2,7 @@ import { PAGE_TILES } from './places';
 
 const tile = (tx: number, tz: number) => Object.freeze({ tx, tz });
 export const VALLEY_BRIDGE_MARK = 'valley_bridge';
+export const KNIGHT_MARK = 'valley_knight_defeated';
 export const VALLEY_GUARD_MARK = 'valley_guard_defeated';
 export const VALLEY_GUARD = Object.freeze({hp:42,damageBeforeElite:5,speed:22,aggroBeforeElite:52,leash:100,coin:5,ink:2});
 // Optional pockets away from both crossings. Coordinates are local tiles.
@@ -27,6 +28,9 @@ export const VALLEY = Object.freeze({
   exit: tile(12, 63),
   destination: tile(78, 33),
   clue: tile(19, 63),
+  studio: Object.freeze({x:1144,y:776}),
+  knightBanner: tile(80,43),
+  knight: tile(80,48),
   guard: tile(37, 49),
   lamp: tile(76, 31),
   memory: tile(80, 31),

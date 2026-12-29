@@ -4,7 +4,7 @@
 
 **架构决策已确认。** 首发平台为网页端，使用 TypeScript、Vite、PixiJS 8、WebGPU 和 WGSL。正式游戏与工坊的游戏试播只支持 WebGPU。主循环由游戏入口驱动，PixiJS 负责场景绘制。
 
-**显示边界。** 只有通过首帧校验的 WebGPU 宿主能够启动游戏。Canvas 2D 可用于图集、离屏素材加工、编辑器标注及 HUD、菜单、剧情等界面绘制，不提供独立运行游戏的后端。详见[验收记录](../archive/architecture-review.md)。
+**显示边界。** 只有通过首帧校验的 WebGPU 宿主能够启动游戏。Canvas 2D 可用于图集、离屏素材加工、编辑器标注及 HUD、菜单、剧情等界面绘制，不提供独立运行游戏的后端。详见[验收记录](https://github.com/mizy/pixel-isekai/blob/d5bab70766a79c1f31f62b2516e44568d2aa76c5/docs/archive/architecture-review.md)。
 
 - [目录结构即架构](#目录结构即架构)
 - [领域模块协议](modules/README.md)
@@ -1168,7 +1168,7 @@ fx.destroy()
 
 ### 特效验收
 
-- 同一设备、分辨率和随机种子，比较无特效、单发、十发同时命中。记录桌面和手机的帧耗时中位数、P95、峰值粒子数与渲染目标尺寸。目标为桌面 60 FPS、手机低档 30 FPS。桌面 Chrome 和触屏模拟结果见[生产构建实测](../archive/architecture-review.md#生产构建实测)，尚未测量手机真机。
+- 同一设备、分辨率和随机种子，比较无特效、单发、十发同时命中。记录桌面和手机的帧耗时中位数、P95、峰值粒子数与渲染目标尺寸。目标为桌面 60 FPS、手机低档 30 FPS。桌面 Chrome 和触屏模拟结果见[生产构建实测](https://github.com/mizy/pixel-isekai/blob/d5bab70766a79c1f31f62b2516e44568d2aa76c5/docs/archive/architecture-review.md#生产构建实测)，尚未测量手机真机。
 - 验证移动镜头下手部对齐、墙体遮挡和 HUD 清晰度。取消蓄力不残留，重复进出场景不重复触发，关闭特效后命中结果一致。
 
 ## 网页平台与发布

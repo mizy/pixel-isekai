@@ -89,6 +89,8 @@ type Frame = Readonly<{
   suppressImpacts: boolean;
   areaId: SceneSnapshotId;
   areaBounds: Readonly<{width:number;height:number}>;
+  studio?:Readonly<{room:import('../../world').AtelierRoom;art:import('../../world').AtelierPreparedArt;progress:ReturnType<typeof import('../../data').studioProgress>}>;
+  studioUnlocked?:boolean;
   valleyExit: Readonly<{x:number;y:number}> | null;
   valleyBridgeRestored: boolean;
   inDungeon: boolean;

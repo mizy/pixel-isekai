@@ -25,6 +25,7 @@ export type GearCard = Readonly<{
   traits?: ForgeTraits;
   id?: string;
   hunt?: HuntRoll;
+  huntRank?:number;
   name: string;
   icon: number;
   desc: string;

@@ -1,3 +1,5 @@
+import {isBrushTone,readLoadouts} from '../../data';
+import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
 import { normalizeGarden } from './garden';
 import { type OutfitId } from '../../data';
 import {
@@ -15,7 +17,7 @@ import {
   STRONGHOLDS,
   TIDE_DURATION,
   TILE,
-  VALLEY, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, ST, isValleyChoice,
+  VALLEY, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, ST, isValleyChoice,
   type StrongholdId,
   type WeaponId,
 } from '../../data';
@@ -108,7 +110,10 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const finds = ownedWeapons.includes('traveler_spear') ? weaponFinds(eq.finds, weapon) : undefined;
   const copies = weaponCopies(eq.copies, ownedWeapons, weapon);
   const kit = readKit(eq.kit);
+  const loadouts=readLoadouts(eq.loadouts,ownedWeapons,{kit,copies,finds});
   d.equipment = {
+    ...(isBrushTone(eq.tone)?{tone:eq.tone}:{}),
+    ...(loadouts?{loadouts}:{}),
     ...(kit ? {kit} : {}),
     ...(copies ? { copies } : {}),
     ...(finds ? { finds } : {}),
@@ -250,6 +255,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   // A choice is a completed second-page event, not a fabricated legacy unlock.
   if(raw.version>=8 && d.quest.stage===ST.EPILOGUE && d.flags.epilogue && d.quest.portalUsed &&
     isValleyChoice(q.valleyChoice))d.quest.valleyChoice=q.valleyChoice;
+  if(!d.quest.valleyChoice)d.pages=d.pages?.filter(mark=>mark!==KNIGHT_MARK);
   // Old coordinates always describe the first page; no implicit migration into a new region.
   const region = rec(raw.region);
   if(raw.version>=8 && d.prologueSeen && isInteriorId(region.id) &&
@@ -260,5 +266,15 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
       Number.isFinite(region.x) && Number.isFinite(region.y) &&
       region.x >= 0 && region.y >= 0 && region.x < VALLEY.size * TILE && region.y < VALLEY.size * TILE)
     d.region = { id: VALLEY.id, x: region.x, y: region.y };
+  const has=(id:string)=>!!d.pages?.includes(id);
+  for(const stage of [STUDIO.gallery,STUDIO.deep,STUDIO.finale])
+    if(!has(stage.requires))d.pages=d.pages?.filter(v=>v!==stage.mark);
+  const ending=ENDINGS.find(e=>has(e.id));
+  d.pages=d.pages?.filter(v=>!ENDINGS.some(e=>e.id===v)||v===ending?.id&&endingAvailable(v,has));
+  if(d.region?.id===VALLEY.id&&region.studio!==undefined){
+    if(typeof region.studio==='string'&&Object.hasOwn(STUDIO,region.studio)&&has(STUDIO[region.studio as StudioKey].requires))
+      d.region={...d.region,studio:region.studio as StudioKey};
+    else d.region={id:VALLEY.id,x:VALLEY.entry.tx*TILE+8,y:VALLEY.entry.tz*TILE+8};
+  }
   return d;
 }

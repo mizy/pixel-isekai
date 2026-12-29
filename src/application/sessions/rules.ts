@@ -52,7 +52,7 @@ interface ActiveDungeon {
 // 装备真实加成（目标：行囊/装备页描述、属性栏、HUD 与实战数值一致）
 // v1.2：新档 60 HP / 0 金币 / 现代冲锋衣；学徒短剑 +2 攻（12 金币，格伦）；旧冒险装 +10 HP（8 金币，莉莉）
 
-export const SWORD_BASE_DMG = 4;
+
 
 export const BOOTS_SPEED_BONUS = 0.1;
 

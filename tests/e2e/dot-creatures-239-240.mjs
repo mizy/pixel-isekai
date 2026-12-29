@@ -62,11 +62,11 @@ try{
   }
   // Controlled equal incoming damage during the same actual beetle windup,
   // not an assertion that a player attack necessarily did nine damage.
-  await p.evaluate(()=>{const g=window.__pixelIsekai.game;g.debugNewGame(2,true);g.debugPlay();g.debugGiveWeapon('apprentice_sword');const m=window.field=g.monsters.find(e=>e.kind==='shell_beetle');g.debugWarp(m.x/16,(m.y-8)/16);window.flank=[];function frame(){const dx=g.player.x-m.x;if(m.castT>0&&(!window.flank.length||(window.flank.length===1&&dx< -2))){const before=m.hp;g.damageMonster(m,9,'sword',{kb:0,stun:0});window.flank.push({dx,dy:g.player.y-m.y,cast:m.castT,damage:before-m.hp})}if(window.flank.length<2&&!m.attackT)requestAnimationFrame(frame)};requestAnimationFrame(frame)});
+  await p.evaluate(()=>{const g=window.__pixelIsekai.game;g.debugNewGame(2,true);g.debugPlay();g.debugGiveWeapon('apprentice_sword');const m=window.field=g.monsters.find(e=>e.kind==='shell_beetle');g.debugWarp(m.x/16,(m.y-8)/16);window.flank=[];function frame(){const dx=g.player.x-m.x;if(m.castT>0&&(!window.flank.length||(window.flank.length===1&&dx< -2))){const before=m.hp;g.damageMonster(m,9,'sword',{kb:0,stun:0});window.flank.push({dx,dy:g.player.y-m.y,cast:m.castT,reaction:m.wildReaction??null,damage:before-m.hp})}if(window.flank.length<2&&!m.attackT)requestAnimationFrame(frame)};requestAnimationFrame(frame)});
   await wait(()=>window.flank.length>0);const c=await p.context().newCDPSession(p),b=await p.locator('#joystick').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
   await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-b.width/2,y:y+b.height/4}]});
   try{await wait(()=>window.flank.length===2||window.field.attackT>0)}finally{await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await c.detach()}
-  const flank=await p.evaluate(()=>window.flank);assert.deepEqual(flank.map(s=>s.damage),[5,9]);assert.ok(flank[0].dx>0&&flank[1].dx<0);guards.push({width,height,night,flank,scope:'controlled equal incoming damage during native windup'});
+  const flank=await p.evaluate(()=>window.flank);assert.deepEqual(flank.map(s=>s.damage),[5,9]);if(expectRig)assert.deepEqual(flank.map(s=>s.reaction),['guard_tremble',null]);assert.ok(flank[0].dx>0&&flank[1].dx<0);guards.push({width,height,night,flank,scope:'controlled equal incoming damage during native windup'});
   await wait(()=>window.field.attackCd>0);assert.equal(await p.evaluate(()=>window.__pixelIsekai.game.player.hp),60);
   await p.close();
  }
