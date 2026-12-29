@@ -34,8 +34,9 @@ try{
       knight:m&&[m.x,m.y,m.hp,m.castT,m.attackT,m.attackCd],view:[g.viewW,g.viewH]};
   });
   try{
-   await page.goto(server.resolvedUrls.local[0]);
+   await page.goto(server.resolvedUrls.local[0]+(process.env.DOT_STUDIO_LOW?'?quality=low':''));
    await page.waitForSelector('body[data-ready="1"]');
+   if(process.env.DOT_STUDIO_LOW)assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
    const wait=fn=>page.waitForFunction(fn,null,{timeout:5500});
    const press=k=>page.keyboard.press(k,{delay:95});
    await page.waitForTimeout(900);
@@ -340,6 +341,16 @@ try{
    await interact();
    const mark=i?'studio_stay':'studio_home';
    assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
+   if(process.env.DOT_STUDIO_RELOAD){
+    const pre=await sceneSnap('ending-before-reload');
+    assert.equal(pre.room,'finale');
+    await page.reload();await page.waitForSelector('body[data-ready="1"]');await page.waitForTimeout(900);
+    await page.keyboard.press('Enter');await wait(()=>window.__pixelIsekai.game.mode==='play');
+    const post=await sceneSnap('ending-after-reload');
+    assert.equal(post.room,'finale');assert.equal(post.choice,choice);assert.equal(post.mark,true);
+    assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
+    assert.ok(Math.hypot(post.at[0]-pre.at[0],post.at[1]-pre.at[1])<4);
+   }
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'deep');
    await feet(240,232);await interact();
