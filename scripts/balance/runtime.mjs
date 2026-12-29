@@ -56,10 +56,10 @@ export const builds = [...baseBuilds, ...baseBuilds.flatMap(({id, refine}) => {
     return {id, refine, affix, copies, stats, label, key:[id,refine,affix].join('/')};
   });
 })];
-export function powerOf(build, level, slash, power, kit) {
+export function powerOf(build, level, slash, power, kit, growth) {
   return createPlayerActions({
     equipment: { sword: true, kit },
-    player: { level },
+    player: { level, growth },
     skills: { slash, power },
   }).swordDamage(build.stats);
 }
@@ -281,11 +281,11 @@ export function levelBoundary() {
   return [state.level, normalized.player.level, progress.read().level];
 }
 
-export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60, staff = false, kit } = {}) {
+export function fire(x, level, fireRank, { roll = 1, blocked = false, hz = 60, staff = false, kit, growth } = {}) {
   const roster = combat.createProjectileRoster(createCpuArena(4096), 3),
     flight = combat.createFlight();
   const target = { ...enemy('wolfKing'), x };
-  const player = { x: 0, y: 0, level };
+  const player = { x: 0, y: 0, level, growth };
   const session = {
     player,
     equipment:{kit},

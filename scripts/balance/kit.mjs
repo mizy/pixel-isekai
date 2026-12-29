@@ -26,7 +26,7 @@ export function kitProof(){
     const body=style.endsWith('甲');
     (body?armor:ring).push({style,traits,rank,slot:body?1:2});
   }
-  const attacks=new Map(),spells=new Map();
+  const attacks=new Map(),spells=new Map(),pairs={};
   let states=0;
   for(const a of armor)for(const b of ring){
     const items=[a,b].filter(Boolean);
@@ -50,6 +50,13 @@ export function kitProof(){
     for(const amulet of [true,false]){
       const regen=createPlayerCreation({equipment:{amulet,kit}}).mpRegenRate();
       assert.ok(Math.abs(regen-(amulet?2:1.6)-mana)<1e-9);
+    }
+    if(a&&b){
+      const key=silver===2?'silver':ember===2?'ember':'mixed';
+      const group=pairs[key]??={count:0,attack:0,spell:0};
+      group.attack=Math.max(group.attack,attack);
+      group.spell=Math.max(group.spell,spell);
+      group.count++;
     }
     attacks.set(attack,kit);spells.set(spell,kit);states++;
   }
@@ -75,5 +82,5 @@ export function kitProof(){
     assert.deepEqual(fire(90,l,r,{kit,staff:true}),Array(3).fill(Math.ceil(dmg*0.52)));
   }
   assert.equal(peak,402);
-  return {states,peak,variants:armor.length+ring.length-2};
+  return {states,peak,pairs,variants:armor.length+ring.length-2};
 }

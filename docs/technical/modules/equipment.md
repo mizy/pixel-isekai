@@ -12,7 +12,7 @@
 | 副作用与清理 | 更新槽位，不复制物品或直接改角色属性 |
 | 验收场景 | 未持有时换装失败且原装备保留 |
 
-## 武器与时装轮换
+## 武器与旧档形象
 
 每局创建一个 `gear = createEquipment()`。应用用 getter 将 `gear.read()` 的 equipment、ownedWeapons、levels 投影到原字段。快照及子对象均冻结，后续命令不会改变旧快照。重开调用 `reset()`，读档用 `restore({ equipment, ownedWeapons, levels })` 复制规范化的字段。没有全局状态或订阅。
 
@@ -20,9 +20,9 @@
 
 - `nextWeaponId(current, option)` 按同武器族原循环顺序后接其他武器族候选；数字 option 从零开始，D 循环候选，不要求买齐中间武器。预览和提交共用该顺序。
 - `planWeaponChange({ sword, current, option, owned })` 未持剑返回 `needsSword`。已持有目标时返回 `equip`，可购买的目标返回 `buy`。若持有列表缺少初始短剑，轮换到它时返回 `unchanged`，不发起购买。
-- `planOutfitChange('civil', true)` 返回 `adventurer`，再次切换回 `civil`。没有旧冒险装时返回 `null`。读档时仍用 `resolveOutfit` 处理无效或未持有的时装。
+- `planOutfitChange('civil', true)` 返回 `adventurer`，再次切换回 `civil`。没有旧冒险装时返回 `null`。读档时仍用 `resolveOutfit` 处理无效或未持有的旧形象。衣裤材质另由当前穿戴实例决定。
 
-菜单调用 `gear.cycleWeapon(option)` 或 `gear.cycleOutfit(hasAdventurerOutfit())`。领域按上述计划提交已持有的选择。返回 buy 时由应用发起交易，失败保留跳选状态。预览直接调用纯函数，不触发命令。
+武器轮换调用 `gear.cycleWeapon(option)`。`gear.cycleOutfit(hasAdventurerOutfit())` 只保留旧形象能力，不增加装备槽。领域按上述计划提交已持有的选择。返回 buy 时由应用发起交易，失败保留跳选状态。预览直接调用纯函数，不触发命令。
 
 ## 交易
 

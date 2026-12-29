@@ -44,7 +44,7 @@
 
 ## 玩家生命与法力
 
-`createPlayerVitals(arena)` 在会话 CPU Arena 中预留一行 Float64 数值。每次 `reset()` 返回当局独立命令与标量查询，默认上限为 60 HP、30 MP。新局不继承上局的时装标记。重开会归还上一代槽位，`dispose()` 永久关闭工厂。旧命令返回 false 或 null，旧查询抛错。场景切换保留当前角色。
+`createPlayerVitals(arena)` 在会话 CPU Arena 中预留一行 Float64 数值。每次 `reset()` 返回当局独立命令与标量查询，默认上限为 60 HP、30 MP。新局不继承上局的旧冒险装标记。重开会归还上一代槽位，`dispose()` 永久关闭工厂。旧命令返回 false 或 null，旧查询抛错。场景切换保留当前角色。
 
 - `player/` 持有私有行。通过 `read('hp')` 查询，使用 `spendMana`、`regenerate`、`heal`、`refill`、`equipCloak`、`levelUp` 更新。等级与装备由调用方传入。存档只保存当前 HP、MP，`restore(level, outfit, hp, mp)` 重算上限并限制到有效范围。
 - `health/` 负责上限、回复率、恢复边界与受击判定。`damage(amount, protection)` 依次检查免疫、屏障和星辉护盾，返回冻结的抵挡类型、实际伤害、剩余生命和致死标志。应用根据结果消耗护盾、处理击退与死亡反馈。

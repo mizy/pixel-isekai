@@ -157,7 +157,27 @@ test('狼王重锁、落地接触与实际扣血分开计数，受击保护按�
 
 test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技能边界',async()=>{
   const {equipmentProof}=await import('../../scripts/balance/equipment.mjs');
-  const {weapons,order,distribution,passive,relicMasks}=equipmentProof();
+  const {weapons,order,distribution,passive,relicMasks,kit,v2}=equipmentProof();
+  const {damage,transitions}=v2;
+  assert.equal(damage.hunt,3*3*4*11*8*22);
+  assert.equal(damage.other,weapons.length);
+  assert.ok(damage.checks>0);
+  assert.deepEqual(transitions.counts,[1,41,541,2751,4410]); // [x^k] (1+3x)(1+10x)(1+7x)(1+21x)
+  assert.equal(transitions.hunt,3**2*11*8*22+10**2*4*8*22+7**2*4*11*22+21**2*4*11*8);
+  assert.equal(transitions.tune,2*11*8*22+9*4*8*22+6*4*11*22+20*4*11*8);
+  assert.equal(transitions.other,5*3*2*3*3*2+6*3);
+  assert.equal(v2.tickets.length,8);
+  assert.deepEqual(kit.pairs,{
+    silver:{count:84**2,attack:9,spell:6},ember:{count:84**2,attack:7,spell:9},
+    mixed:{count:2*84**2,attack:7,spell:6},
+  });
+  const greatest=field=>Math.max(...Object.values(damage.peaks).map(v=>v[field]));
+  assert.equal(greatest('high'),4+49+6+3+11+9+6);
+  assert.equal(greatest('critical'),Math.round(Math.round(88*1.7*1.9)*1.5)+4);
+  assert.equal(greatest('fresh'),Math.round(Math.round(85*1.7*1.9)*1.5)+4);
+  assert.equal(greatest('chance'),52);
+  assert.equal(greatest('speed'),1.38);
+  assert.deepEqual(v2.passive,{hp:60+15*98+10+12,speed:62.88,defense:9,magic:7+49+6+9+6,split:[41,41,41]});
   assert.deepEqual(Object.values(distribution).map(t=>Object.keys(t.variants).length),[1,6,12,8,1]);
   assert.deepEqual(Object.values(distribution).map(t=>t.words),[429496730,2147483648,1288490189,386547057,42949672]);
   assert.equal(order.inputs,59);

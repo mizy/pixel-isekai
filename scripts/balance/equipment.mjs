@@ -1,3 +1,4 @@
+import { equipmentV2Proof } from './v2.mjs';
 import { kitProof } from './kit.mjs';
 import assert from 'node:assert/strict';
 import {
@@ -185,7 +186,7 @@ export function proveBuild(b){
 export function equipmentProof(){
   const weapons=builds.map(proveBuild);
   const kit=kitProof();
-  return {kit,weapons,order:affixOrder(weapons),distribution:distribution(),passive:passiveProof(),relicMasks:relicProof(kit.peak+2)};
+  return {kit,v2:equipmentV2Proof(),weapons,order:affixOrder(weapons),distribution:distribution(),passive:passiveProof(),relicMasks:relicProof(kit.peak+2)};
 }
 
 // Fix skill budget, weapon and refinement when measuring the value of rolling a tier.

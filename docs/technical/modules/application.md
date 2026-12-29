@@ -155,11 +155,11 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 
 实体小屋应保留可通行的外缘并接回主路。不要覆盖月光渡湖通道或固定上岸点。新建筑若连成大块或切断主路，需要用实际足迹重测，局部搜索不保证能救出所有历史位置。
 
-浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。只有定向打造消耗 forge 流，不推进 loot 或 combat。实例以原存档协议保存，未抽的随机序列不写档。
+浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。打造、再铸、随机淬炼与重铸使用 forge 流。猎装掉落走 hunt 流，预览不推进随机流。实例以原存档协议保存，未抽的随机序列不写档。
 
 ### 衣裤与传奇
 
-野外首领击败后调用 gear.collectKit，制造随机流独立于长枪掉落。inventoryMenu 在稳定帧检查目标、主线预留和资源后执行战装交易，写档失败还原装备和材料，已取的随机数不回退。playerActions、playerCreation 和 injuryAndLoot 分别读取普攻与火球、回蓝和减伤。
+野外首领击败后调用 gear.collectKit，制造随机流独立于长枪掉落。inventoryMenu 在稳定帧检查目标、主线预留和资源后执行装备交易，写档失败还原装备和材料，已取的随机数不回退。playerActions、playerCreation 和 injuryAndLoot 分别读取普攻与火球、回蓝和减伤。
 
 ### 河谷狩猎
 
