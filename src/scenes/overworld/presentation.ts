@@ -46,7 +46,7 @@ type Frame = Readonly<{
   particles: Pick<ReturnType<typeof createParticleCloud>, 'visit'>;
   floaters: readonly Readonly<FloatingText>[];
   interactables: readonly Readonly<Interactable>[];
-  equipment: {readonly sword: unknown};
+  equipment: {readonly sword: unknown; readonly kit?: import('../../data').Kit};
   strongholds: Readonly<Record<StrongholdId, Readonly<StrongholdSave>>>;
   tide: Readonly<{active:boolean; strongholdId: StrongholdId | null}>;
   poiFound: Readonly<Record<string, Readonly<PoiSave>>>;

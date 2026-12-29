@@ -26,6 +26,8 @@ export type InventoryFacts = EquipmentFacts &
     removal?: number;
     power?: number;
     kit?: InventoryView['kit'];
+    worn?: InventoryView['worn'];
+    swap?: InventoryView['swap'];
     guard?: number;
     player: Readonly<
       Pick<NonNullable<InventoryView['hero']>, 'exp' | 'expNext' | 'level' | 'hp' | 'maxHp' | 'mp' | 'maxMp'>
@@ -280,6 +282,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     removal: facts.removal,
     power: facts.power,
     kit: facts.kit,
+    worn: facts.worn, swap: facts.swap,
     guard: facts.guard,
     attributes:equipmentAttributes(facts.equipment.kit,weapon),
     growth:facts.growth,

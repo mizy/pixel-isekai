@@ -12,7 +12,7 @@ import {
   paintKnightThrust,
   paintMonsterAction,
 } from '../../src/animation/index.ts';
-import { WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
+import { clothingLook, readKit, WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
 import { cameraImpulse } from '../../src/graphics/index.ts';
 import { targetCenterY } from '../../src/combat/index.ts';
 import { strikeTrack, motion, swingArt, impactArt } from './strikes.mjs';
@@ -71,6 +71,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
   const c = canvas.getContext('2d'),
     { map, hz, events } = data;
   const floor = ground(map);
+  const clothing = data.roster.map(m => m.npc ? undefined : clothingLook(readKit(m.gear?.kit)));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const recorded = data.keys.includes('attackElapsed');
   const track = recorded ? null : strikeTrack(data, reader, targetCenterY);
@@ -182,6 +183,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
                 {
                   time,
                   weapon: weapon?.id,
+                  clothing: clothing[m.id],
                   sprint: true,
                   castFrame,
                   jump: m.leap ?? undefined,
@@ -203,6 +205,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
               stride: m.animT,
               moving: m.moving,
               weapon: weapon?.id,
+              clothing: clothing[m.id],
               stage: move?.stage,
               aimAngle: move?.angle,
               flash: m.flashT > 0,

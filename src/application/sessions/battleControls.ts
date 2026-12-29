@@ -10,7 +10,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  brushTiming,moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -165,7 +165,7 @@ export function createCombatInput(session: FighterPort<
     | 'tryActiveSkill' | 'vitals' | 'weaponDef' | 'findInteractable'
   >) {
   function stepBonus(): number {
-    return session.skills.step * 0.06;
+    return footworkSpeed(session.skills.step);
   }
 
   function rewriteStunDur(): number {

@@ -89,3 +89,5 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 `creatureSkin(assets.sprites, 'cave_bat')` 返回只读骨架和图片，查无注册、解码失败或分件超出图片边界时返回 undefined。资产批次持有图片租约，场景和回放直接复用。添加同类新蒙皮只需登记数据，战斗逻辑不依赖图片。首批采用启动时加载两张约 27 KiB 的分件图，旧图集继续作为回退。
 
 断剑与穗带分层解码。画室图像以世界模块公布的 ATELIER_ART_SOURCES 为准，缺图时切区失败，调用方保留当前场景。
+
+主角在 `bindHero` 加载时从两套既有骨骼图各取一次亮度与透明度，预制银鬃、星火两套材质。`skin.dress(part, look)` 只读取原图及映射区域，缺失或不可读时沿用原件。两个材质区共 288 行，角色释放时随原纹理释放。居民沿用自己的绑定。

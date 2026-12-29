@@ -50,7 +50,12 @@ export type BagCell = Readonly<{
   gear?: GearCard;
   equipped?: boolean;
 }>;
+type EquipmentTotals = Readonly<{
+  attack: number; spell: number; guard: number; hp: number; mana: number; speed: number; luck: number;
+}>;
 export interface InventoryView {
+  worn?: EquipmentTotals;
+  swap?: EquipmentTotals;
   grid?: readonly BagCell[];
   cursor?: number;
   filter?: number;
@@ -106,7 +111,7 @@ export interface InventoryView {
     actor: number;
     /** true = 已换上旧冒险装；false = 还穿着现代冲锋衣（兼容旧字段） */
     outfit?: boolean;
-    /** v1.6：当前时装显示名 */
+    /** 未穿衣裤时显示存档保留的形象。 */
     outfitName?: string;
   };
 }

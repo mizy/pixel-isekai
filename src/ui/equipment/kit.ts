@@ -172,8 +172,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
           const plan=k.loadouts?.[key];return plan?.armor===selected||plan?.ring===selected;
         });
         p.label('强化和词条不会返还',260,161,11,muted);
-        if(sets.length)p.label('同时移除配装 '+sets.join('、'),260,148,10,j.loss);
-    p.label('其他词条、编号与配装不变',260,172,10,muted);
+        if(sets.length)p.label('同时移除配装 '+sets.join('、'),260,185,10,j.loss);
       }else p.label('保存后生效',260,168,11,muted);
     }
     p.button(cancel,'返回');
@@ -203,6 +202,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
       return;
     }
     p.label('武器养成',260,57,13,accent);
+    if(w?.honor)p.label('铁砧强化 +'+w.honor.rank+'/2',458,59,10,muted,'right');
     p.label(w?.serial?w.name+' #'+w.serial:'先装备有编号的武器',260,80,12,ink);
     if(w?.traits){
       p.label(forgeQuality(w.traits)+' · 攻+'+w.traits.attack+'  速+'+w.traits.haste+'%  暴+'+w.traits.critical+'%',260,103,11,tint(w.traits));
@@ -221,6 +221,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.label('野外首领掉稀有以上衣裤与印记',260,143,10,muted);
   }else if(item){
     const stats=kitPiece(item),next=kitBonus(kitSwap(bag,item));
+    const before=v.worn??total,after=v.swap??next;
     const color=tint(item.traits);
     socket(p,[256,56,39,39],false,color);
     p.icon(armorStyle(item.style)?12:14,259,59,2,clothingName(item.style));
@@ -228,18 +229,18 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.label(forgeQuality(item.traits)+' · '+(worn(k)?'已穿戴':'可穿戴'),458,60,10,color,'right');
     p.label('攻+'+stats.attack+'  防+'+stats.guard+'  火+'+stats.spell+'  蓝+'+(stats.mana/10)+'/秒',302,80,10,ink);
     p.label((worn(k)?'卸下':'穿上')+'后',258,103,10,accent);
-    const extra=armorStyle(item.style)?'生命上限 +'+total.hp+' → +'+next.hp:
-      '移速、猎装史诗 +'+total.luck+'% → +'+next.luck+'%';
+    const extra=armorStyle(item.style)?'生命上限 '+before.hp+' → '+after.hp:
+      '移速 +'+(v.worn?.speed??total.luck)+'→+'+(v.swap?.speed??next.luck)+'%   幸运 '+before.luck+'→'+after.luck;
     p.label(extra,458,103,10,muted,'right');
     const stat=(x:number,y:number,title:string,a:number,b:number)=>{
       p.fill(x,y,101,19,j.wash);
       p.label(title,x+4,y+3,10,muted);
       p.label(a+' → '+b,x+96,y+3,11,b>a?j.gain:b<a?j.loss:ink,'right');
     };
-    stat(255,119,'普攻',total.attack,next.attack);
-    stat(360,119,'防御',total.guard,next.guard);
-    stat(255,141,'火球',total.spell,next.spell);
-    stat(360,141,'回蓝',total.mana,next.mana);
+    stat(255,119,'普攻',before.attack,after.attack);
+    stat(360,119,'防御',before.guard,after.guard);
+    stat(255,141,'火球',before.spell,after.spell);
+    stat(360,141,'回蓝',before.mana,after.mana);
   }else p.lines('空位 · 点打造选择套装，或击败野外首领。',74,4,12);
   for(const b of buttons(k,v))p.button(b.r,b.text,!b.disabled);
 }

@@ -67,7 +67,8 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
 
   portrait(c,a,p,h.actor,104,122,126);
   tile(p,[20,190,168,63],j.header);
-  p.label(h.outfitName ?? '旅者',104,195,11,j.foil,'center');
+  const worn = v.equips.filter(e=>e.equipped && (e.slot==='衣服'||e.slot==='裤子')).map(e=>e.name);
+  p.label(worn.join(' · ') || (h.outfitName ?? '旅者'),104,195,11,j.foil,'center');
   if(v.attributes) {
     const {strength,agility,intellect,vitality,luck}=v.attributes;
     p.label('力量 '+strength+'   敏捷 '+agility+'   智力 '+intellect,104,214,10,ink,'center');
@@ -85,7 +86,10 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
   bar(101, '魔力', h.mp, h.maxMp, teal);
   p.label('攻击 ' + h.swordDmg + '     火球 ' + h.fireDmg + '     击杀 ' + h.kills, 219, 123, 11, ink);
   const gear = kitBonus(v.kit?.bag);
-  p.label('防御 '+((v.guard??0)+(v.growth?.guard??0)+gear.guard)+'     移速 +'+Math.round(gear.movement*100)+'%     回蓝 +'+gear.mana+'/秒',219,142,10,muted);
+  const { guard, speed, mana } = v.worn ?? {
+    guard: (v.guard??0)+(v.growth?.guard??0)+gear.guard, speed: Math.round(gear.movement*100), mana: gear.mana,
+  };
+  p.label('防御 '+guard+'     移速 +'+speed+'%     回蓝 '+mana+'/秒',219,142,10,muted);
   if(v.growth) {
     const {share,weapon,spell,guard}=v.growth;
     const top=Math.max(...share);

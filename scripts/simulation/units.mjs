@@ -1,6 +1,6 @@
 import { styles } from './formation.mjs';
 import { readGear } from './loadout.mjs';
-import { BOOTS_SPEED_BONUS } from '../balance/runtime.mjs';
+import { equipmentSpeed } from '../balance/runtime.mjs';
 import { profiles } from './human.mjs';
 import { data as D, chars, world, builds, rank, levels } from './rules.mjs';
 export const species = ['slime', 'goblin', 'forest_wolf', 'eraser', ...Object.keys(D.WILD)];
@@ -155,8 +155,8 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         0,
         {
           sprint: true,
-          boots: (gear?.boots ? BOOTS_SPEED_BONUS : 0) + clothing.movement,
-          stepBonus: ranks.step * 0.06,
+          boots: equipmentSpeed(gear?.boots, gear?.kit),
+          stepBonus: D.footworkSpeed(ranks.step),
           attacking: false,
         },
         1,

@@ -41,6 +41,19 @@ export function kitPiece(item:KitItem){
     spell:haste===10?3:haste/4, mana:critical/3};
 }
 
+export type GarmentTone = 'silver' | 'ember';
+export type ClothingLook = Readonly<{ coat?: GarmentTone; trousers?: GarmentTone }>;
+export function clothingLook(kit?: Kit): ClothingLook | undefined {
+  if (!kit?.armor && !kit?.ring) return;
+  function tone(item?: KitItem) {
+    if (item) return item.style.startsWith('银鬃') ? 'silver' as const : 'ember' as const;
+  }
+  return {
+    coat: tone(kit.items.find(i => i.slot === kit.armor && armorStyle(i.style))),
+    trousers: tone(kit.items.find(i => i.slot === kit.ring && !armorStyle(i.style))),
+  };
+}
+
 // Clothing bonuses are derived from the two worn instances. An empty slot always contributes zero.
 function grade(kit:Kit,slot:number|undefined) {
   if (!slot) return 0;

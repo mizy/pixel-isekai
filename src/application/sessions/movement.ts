@@ -1,10 +1,10 @@
 import type { FighterPort } from './fighterPort';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
-import { clothingBenefits, moonlit,onLake,COLOR,interiorAtDoor, H, TILE, W, WORLD } from '../../data';
+import { moonlit,onLake,COLOR,interiorAtDoor, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { movementVector } from '../../input';
-import { BOOTS_SPEED_BONUS } from './rules';
+import { equipmentSpeed } from './playerCreation';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
@@ -334,7 +334,7 @@ export function createFighterMovement(session: FighterPort<
     }
     session.motion.walk(session.activeCollision(), mx, my, {
       sprint: session.down('shift') || session.input.isSprinting(),
-      boots: (session.equipment.boots ? BOOTS_SPEED_BONUS : 0) + clothingBenefits(session.equipment.kit).movement,
+      boots: equipmentSpeed(session.equipment.boots, session.equipment.kit),
       stepBonus: session.stepBonus(),
       attacking: p.attackT > 0 || session.actions.shield === 'guard',
     }, dt);

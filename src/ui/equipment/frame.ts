@@ -1,3 +1,4 @@
+import { clothingLook, isWeaponId } from '../../data';
 import { drawActor } from '../../animation';
 import type { Assets } from '../../assets';
 import { drawCastPortrait } from '../components/paint';
@@ -29,13 +30,17 @@ export function portrait(c:CanvasRenderingContext2D,a:Assets,p:Paint,actor:numbe
 // Use the live actor's idle animation. Browsing a candidate never changes the outfit.
 export function drawTraveler(c:CanvasRenderingContext2D,a:Assets,v:InventoryView,time:number,margin:number){
   if(!v.hero)return;
-  const x=433+Math.min(30,margin*.5);
+  const x=425+Math.min(38,margin*.65);
   c.save();
   const glow=c.createRadialGradient(x,117,1,x,117,58);
   glow.addColorStop(0,'#7ab5a851');
   glow.addColorStop(1,'#48846a00');
   c.fillStyle=glow;
   c.fillRect(x-58,59,116,116);
-  drawActor(c,v.hero.actor,x,164,{sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false},3.6);
+  const weapon = v.current?.id;
+  drawActor(c,v.hero.actor,x,164,{
+    sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false,clothing:clothingLook(v.kit?.bag),
+    weapon: weapon && !v.sheathed && isWeaponId(weapon) ? weapon : undefined,
+  },3.6);
   c.restore();
 }
