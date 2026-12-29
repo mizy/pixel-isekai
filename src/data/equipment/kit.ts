@@ -70,10 +70,9 @@ export function polish(t:ForgeTraits,sample:number):ForgeTraits {
   return Object.freeze(options[Math.floor(sample*options.length)]??{...t,haste:10});
 }
 
-export type KitAction = 'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon'|KitStyle;
-export type KitView = Readonly<{bag:Kit; selected:number; gel:number; pending?:KitAction}>;
+export type KitAction = 'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon'|KitStyle;
 export function kitCost(action:KitAction){
   const craft=KIT_STYLES.some(s=>s===action);
-  return {coin:craft?KIT_COST.craft:action==='upgrade'?KIT_COST.upgrade:0,
-    gel:craft?KIT_COST.gel:action==='upgrade'?1:action==='salvage'?-KIT_COST.salvage:0};
+  return {coin:craft?KIT_COST.craft:action==='upgrade'||action==='temper'?KIT_COST.upgrade:0,
+    gel:craft?KIT_COST.gel:action==='upgrade'||action==='temper'?1:action==='salvage'?-KIT_COST.salvage:0};
 }

@@ -1,6 +1,6 @@
 import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
-import { KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
+import { WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
 import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
@@ -18,12 +18,26 @@ const actionRect=(i:number):Rect=>[255+(i%2)*105,165+Math.floor(i/2)*47,102,44];
 const worn=(k:KitView)=>k.bag.armor===k.selected||k.bag.ring===k.selected;
 const current=(k:KitView)=>k.bag.items.find(i=>i.slot===k.selected);
 const visible=(k:KitView,v:InventoryView)=>k.bag.items.filter(i=>armorStyle(i.style)===(v.skillSel===1));
-const name=(a:KitAction)=>a==='upgrade'?'强化':a==='salvage'?'分解':a==='polish'||a==='weapon'?'淬炼':'打造 '+(a==='wear'||a==='lock'?'':clothingName(a));
-const price=(a:KitAction)=>a==='upgrade'?KIT_COST.upgrade+' 金 · 1 凝胶':a==='salvage'?'返还 1 凝胶，永久失去此件':
+const tune=(a:KitAction):a is HuntTune=>Object.hasOwn(HUNT_TUNES,a);
+const sets={saveA:'保存 A',saveB:'保存 B',useA:'穿戴 A',useB:'穿戴 B'} as const;
+const setAction=(a:KitAction):a is keyof typeof sets=>Object.hasOwn(sets,a);
+const name=(a:KitAction)=>setAction(a)?sets[a]:tune(a)?'淬炼'+HUNT_TUNES[a]:a==='upgrade'||a==='temper'?'强化':a==='salvage'?'分解':a==='polish'||a==='weapon'?'淬炼':'打造 '+(a==='wear'||a==='lock'?'':clothingName(a));
+const price=(a:KitAction)=>setAction(a)?(a.startsWith('save')?'覆盖本组 · 武器、衣裤与三技能':'替换当前搭配 · 技能冷却保留'):tune(a)?'消耗 1 印记 · 其他词条不变':a==='upgrade'||a==='temper'?KIT_COST.upgrade+' 金 · 1 凝胶':a==='salvage'?'返还 1 凝胶，永久失去此件':
   a==='polish'||a==='weapon'?'消耗 1 印记 · 随机提升一项':KIT_COST.craft+' 金 · '+KIT_COST.gel+' 凝胶';
 const tint=(t:ForgeTraits)=>qualityColors[forgeQuality(t)];
 function buttons(k:KitView,v:InventoryView):Button[]{
+  if(k.selected===8)return (['saveA','saveB','useA','useB'] as const).map((action,i)=>({
+    action,r:actionRect(i),text:sets[action],disabled:i>=2&&!k.loadouts?.[i===2?'A':'B']}));
   if(!k.selected)return KIT_STYLES.filter(style=>armorStyle(style)===(v.skillSel===1)).map((style,i)=>({action:style,r:actionRect(i),text:'铸 '+clothingName(style)}));
+  if(k.selected===7&&v.current?.hunt){
+    const w=v.current,h=w.hunt!,rank=w.huntRank??0;
+    return [{action:'temper',r:[255,111,207,44],text:rank>=2?'强化已满':'强化 +1 · '+KIT_COST.upgrade+'金 1胶',disabled:w.locked||rank>=2},
+      ...(Object.keys(HUNT_TUNES) as HuntTune[]).map((key,i)=>{
+        const next=tuneHunt(h,key);
+        return {action:key,r:actionRect(i),text:HUNT_TUNES[key]+' '+(next?h[key]+' → '+next[key]:h[key]?'已满':'无'),
+          disabled:!next||w.locked||!k.bag.marks};
+      })];
+  }
   if(k.selected===7)return [{action:'weapon',r:cancel,text:'淬炼武器 · 1 印记',
     disabled:!v.current?.traits||v.current.locked||forgeQuality(v.current.traits)==='传奇'}];
   const item=current(k);
@@ -42,6 +56,8 @@ function buttons(k:KitView,v:InventoryView):Button[]{
 export function kitClick(k:KitView,v:InventoryView,hit:Hit){
   const select=(slot:number)=>[{kind:'kitSelect' as const,slot}];
   if(hit(craft))return select(0);
+  if(k.selected===0&&!k.pending&&hit(actionRect(2)))return select(8);
+  if(k.selected===0&&!k.pending&&hit(actionRect(3)))return select(9);
   if(hit(weapon))return select(7);
   const list=visible(k,v);
   for(let i=0;i<list.length;i++)if(hit(cell(i)))return select(list[i].slot);
@@ -95,13 +111,35 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
       p.label('野外首领掉落印记',260,185,10,muted);
     }else{
       p.button(confirm,'确认'+name(pending));
-      p.label(pending==='salvage'?'强化和词条不会返还':'保存后生效',260,168,11,muted);
+      if(tune(pending)&&v.current?.hunt){
+        const h=v.current.hunt;
+        p.label(HUNT_TUNES[pending]+' '+h[pending]+' → '+tuneHunt(h,pending)?.[pending],260,168,11,teal);
+      }else if(pending==='temper')p.label('攻击 +1 · 仅强化当前实例 #'+v.current?.serial,260,168,11,teal);
+      else p.label(pending==='salvage'?'强化和词条不会返还':'保存后生效',260,168,11,muted);
     }
     p.button(cancel,'返回');
     return;
   }
-  if(selected===7){
+  if(selected===9){
+    p.label('猎装来源 · 先取得学徒短剑',260,60,12,accent);
+    ['狼王 / 史莱姆王 / 残线骑士  ·  拳套','石像守护者  ·  长棍','月影水妖  ·  弓','上述首领每胜掉落 · 精良至传奇','一章野外其他精英  ·  20% 随机猎装','普通怪收集材料 · 打造衣裤','猎装满栏先分解备用武器再战','点左侧打造返回'].forEach((t,i)=>p.label(t,260,85+21*i,10,i<3?ink:muted));
+    return;
+  }
+  if(selected===8){
+    p.label('配装 · 画笔沿用当前画法',260,60,12,accent);
+    for(const [i,id] of (['A','B'] as const).entries()){
+      const plan=k.loadouts?.[id];
+      p.label(id+'  '+(plan?WEAPON_BY_ID[plan.weapon].name+(plan.serial?' #'+plan.serial:'')+' · 衣'+(plan.armor??'–')+' 裤'+(plan.ring??'–'):'未保存或装备缺失'),260,86+34*i,11,ink);
+      if(plan)p.label(plan.skills.map(k=>ACTIVE_SKILL_BY_ID[k].name).join(' / '),260,101+34*i,9,muted);
+    }
+  }else if(selected===7){
     const w=v.current;
+    if(w?.hunt){
+      p.label(w.name+' +'+(w.huntRank??0)+'  #'+w.serial,260,60,13,accent);
+      p.label(w.locked?'请先解锁武器':'定向淬炼 · 每项 1 印记',260,85,11,teal);
+      for(const b of buttons(k,v))p.button(b.r,b.text,!b.disabled);
+      return;
+    }
     p.label('首领印记 · 淬武',260,60,14,accent);
     p.label(w?.traits?w.name+' #'+w.serial+' · '+forgeQuality(w.traits):'先装备再铸铁剑或双刃',260,84,12,ink);
     if(w?.traits)p.label('攻+'+w.traits.attack+'  速+'+w.traits.haste/100+'  暴+'+w.traits.critical+'%',260,105,11,tint(w.traits));
@@ -109,6 +147,8 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.label('每次提升一项，满值后升传奇',260,147,11,teal);
     p.label(w?.locked?'请先解锁武器':'传奇铁剑第三击 +4，双刃第二击 +3',260,169,10,accent);
   }else if(!selected){
+    p.button(actionRect(2),'配装 A / B');
+    p.button(actionRect(3),'掉落来源');
     p.label('随身锻造 · '+(v.skillSel===1?'衣服':'裤子'),260,59,13,accent);
     p.label('每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶 · 随机五级',260,83,11,ink);
     p.label('衣服加防御，裤子加普攻，同套激活',260,104,10,teal);

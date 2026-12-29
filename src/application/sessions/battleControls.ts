@@ -56,6 +56,7 @@ export function createBattleControls(
     if(session.dungeon)return session.dungeon.data;
     const inn=session.inn;
     if(inn)return inn.data;
+    if(session.valley?.studio)return session.valley.studio.room;
     const valley=session.valley?.data;
     if(valley)return {isSolidAt:valley.query.isSolidAt,moveWithCollision:valley.moveWithCollision};
     const w=session.world;

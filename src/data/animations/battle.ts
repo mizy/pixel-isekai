@@ -10,7 +10,7 @@ export function contactSurface(target: Readonly<{ kind: string; wolfKing?: boole
       ? 'fur'
       : target.fieldBoss === 'stone_guardian'
         ? 'stone'
-        : target.kind === 'shell_beetle' || target.kind === 'goblin_king'
+        : target.fieldBoss === 'broken_thread_knight' || target.kind === 'shell_beetle' || target.kind === 'goblin_king'
           ? 'metal'
           : target.kind === 'slime'
             ? 'gel'

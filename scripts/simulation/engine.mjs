@@ -60,7 +60,9 @@ function deploy(spec, map, rng, cat) {
     const angle = Math.PI + (2 * Math.PI * teams.indexOf(team)) / teams.length;
     const [x, y] = s.at ?? [map.origin.x + 48 * Math.cos(angle), map.origin.y + 48 * Math.sin(angle)];
     const point = map.spot(x, y, units, !!s.at && !i);
-    units.push(createUnit(s, units.length, team, point, rng, cat));
+    const imitates=s.type==='faceless_puppet'||s.type==='unfinished_self';
+    const hero=imitates&&rows.find(row=>row.team!==team&&row.s.type==='hero');
+    units.push(createUnit(s, units.length, team, point, rng, cat,imitates?D.imitationStance(hero?.s?.weapon):undefined));
   }
   return units;
 }
@@ -94,6 +96,7 @@ function record() {
       'bossChargeT',
       'bossChargeX',
       'bossChargeY',
+      'thrustResult',
       'secondPounce',
       'launchT',
       'flashT',
@@ -310,6 +313,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       elite,
       wolfKing,
       fieldBoss,
+      imitation,
       maxHp,
       policy,
       gear,
@@ -333,6 +337,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       elite,
       wolfKing,
       fieldBoss,
+      imitation,
       maxHp,
       policy,
       gear,

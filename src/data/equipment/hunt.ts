@@ -52,3 +52,12 @@ export function rollHuntWeapon(source:'boss'|'elite', draw:()=>number):HuntRoll 
   }
   return Object.freeze(result);
 }
+
+// One mark improves a single existing affix. Nothing is rolled on preview or reload.
+export type HuntTune='attack'|'haste'|'critical'|'finisher';
+export const HUNT_TUNES=Object.freeze({attack:'攻击',haste:'攻速',critical:'暴击',finisher:'终段'});
+export function tuneHunt(h:HuntRoll,key:HuntTune){
+  const n=h[key],cap=HUNT_LIMITS[key][1];
+  if(!n||n>=cap)return;
+  return Object.freeze({...h,[key]:Math.min(cap,n+(key==='finisher'?5:key==='haste'?3:key==='critical'?2:1))});
+}

@@ -1,6 +1,6 @@
 import { creaturePose, paintCreature } from '../skeletal/creature';
 import { type CreatureSkin, creatureSkin, drawMonsterSprite } from '../../assets';
-import { FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
+import { creatureId, knightThrust, FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
 import { kingAction, paintHammer } from './kingAction';
 import { wolfMotion } from './battle';
 
@@ -162,8 +162,9 @@ export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2
   const x = m.x - opts.camX,
     y = m.y - opts.camY - launchHeight(m);
   const body = m.kind === 'goblin_king' ? kingAction(m) : m;
-  skin ??= sheets && wildKind(m.kind) ? creatureSkin(sheets,m.kind) : undefined;
-  if (sheets && skin && skin.kind===m.kind && wildKind(m.kind)) {
+  const id=creatureId(m);
+  skin ??= sheets && id ? creatureSkin(sheets,id) : undefined;
+  if (sheets && skin && skin.kind===id) {
     c.save();
     if(m.flashT>0)c.filter='brightness(1.7)';
     paintCreature(c,skin,creaturePose(skin.rig,m,opts.time),x,y);
@@ -182,4 +183,45 @@ export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2
   }
   if (m.kind === 'goblin_king') paintHammer(c, m, x, y);
   else accent(c, m, x, y);
+}
+
+export function paintKnightThrust(ctx:CanvasRenderingContext2D,
+  m:Readonly<Pick<Monster,'x'|'y'|'targetX'|'targetY'|'castT'|'attackT'>>,x=m.x,y=m.y){
+  if(!m.castT&&!m.attackT)return;
+  const {angle,length,radius:r}=knightThrust(m);
+  const progress=m.castT?0:Math.min(1,(.4-m.attackT)/.3);
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  if(m.attackT>.1||m.castT){
+    ctx.fillStyle='rgba(143,36,51,.25)';
+    ctx.fillRect(0,-r,length,r*2);
+    ctx.fillStyle='#ffca86';
+    ctx.fillRect(0,-r,length,1);
+    ctx.fillRect(0,r-1,length,1);
+    ctx.fillRect(length-1,-r,1,r*2);
+    const load=1-(m.castT?m.castT+.3:m.attackT-.1)/(FIELD_BOSSES.broken_thread_knight.windup+.3);
+    ctx.fillStyle='#f47250';
+    for(const side of [-1,1])ctx.fillRect(0,side*r-(side>0?2:0),load*length,2);
+  }
+  const tip=length*progress**3;
+  if(tip>5){
+    // Draw a split gold thread and a narrow, tapering steel core within the lane.
+    ctx.globalAlpha*=Math.min(1,m.attackT/.1);
+    for(const side of [-1,1]){
+      ctx.beginPath();
+      ctx.moveTo(0,side*2);
+      ctx.quadraticCurveTo(tip*.58,side*12,tip,0);
+      ctx.lineWidth=1;
+      ctx.strokeStyle='#ffb570';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(tip*.67,side*3);
+      ctx.lineTo(tip,0);
+      ctx.fillStyle=side<0?'#fff7d0':'#82c0cf';
+      ctx.fill();
+    }
+  }
+  ctx.restore();
 }

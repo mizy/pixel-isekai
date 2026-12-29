@@ -1,5 +1,5 @@
 import type { CreatureRig, CreatureSkin } from '../../assets';
-import { WILD, wildKind, type Monster, type Dir } from '../../data';
+import { ELITE_STRIKE, FIELD_BOSSES, WOLF_POUNCE, WILD, wildKind, type Monster, type Dir } from '../../data';
 import { rigView, sampleRigKey } from './tracks';
 
 type Point = Readonly<{ x: number; y: number }>;
@@ -121,24 +121,38 @@ export function paintCreature(
 export function creaturePose(
   rig: CreatureRig,
   m: Readonly<
-    Pick<
+    Partial<Pick<Monster,'attackCd'|'stunT'|'thrustResult'|'eliteWindup'|'fieldBoss'|'secondPounce'|'wolfKing'>> & Pick<
       Monster,
       'kind' | 'castT' | 'attackT' | 'hurtT' | 'moving' | 'animT' | 'dir' | 'targetX' | 'targetY' | 'x' | 'y'
     >
   >,
   time: number,
 ): CreaturePose {
-  const id =
-    m.castT > 0 ? 'windup' : m.attackT > 0 ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
-  const clip = rig.clips.find((c) => c.id === id)!;
+  const cast=m.castT || m.eliteWindup || 0;
+  const duration=m.eliteWindup?ELITE_STRIKE.windup:m.fieldBoss?FIELD_BOSSES[m.fieldBoss].windup:
+    wildKind(m.kind)?WILD[m.kind].windup:WOLF_POUNCE.windup;
+  const base =
+    cast > 0 ? 'windup' : m.attackT > 0 ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
+  if(m.fieldBoss==='broken_thread_knight'&&m.thrustResult&&!cast&&!m.attackT&&m.attackCd){
+    const reaction=rig.clips.find(c=>c.id===m.thrustResult&&!c.loop);
+    const stunElapsed=m.thrustResult==='parried'?Math.max(0,.35-(m.stunT??0)):0;
+    const elapsed=FIELD_BOSSES.broken_thread_knight.recovery-m.attackCd+stunElapsed;
+    if(reaction&&elapsed>=0&&elapsed*reaction.fps<reaction.frames)
+      return {clip:reaction.id,frame:elapsed*reaction.fps,dir:m.dir};
+  }
+  const next=m.wolfKing&&m.secondPounce
+    ? base==='windup'?'second_windup':base==='attack'?'second_attack':undefined
+    : undefined;
+  const clip = (next&&rig.clips.find(c=>c.id===next&&!c.loop)) || rig.clips.find(c=>c.id===base)!;
+  const id=base;
   const phase =
-    id === 'windup' && wildKind(m.kind)
-      ? 1 - m.castT / WILD[m.kind].windup
+    id === 'windup'
+      ? 1 - cast / duration
       : id === 'attack'
         ? 1 - m.attackT / 0.4
         : 1 - m.hurtT / 0.24;
   const frame = clip.loop
     ? (id === 'walk' ? m.animT : time) * clip.fps
     : Math.min(1, Math.max(0, phase)) * (clip.frames - 1);
-  return { clip: id, frame, dir: m.dir, target: { x: m.targetX - m.x, y: m.targetY - m.y } };
+  return { clip: clip.id, frame, dir: m.dir, target: { x: m.targetX - m.x, y: m.targetY - m.y } };
 }

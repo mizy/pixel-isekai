@@ -10,7 +10,7 @@ type Services = {
   entities: Pick<PlayState['entities'], 'spawnProjectiles' | 'canSpawnProjectiles' | 'reserveFire'> & {
     monsterActions(
       m: Monster,
-    ): Pick<NonNullable<ReturnType<PlayState['entities']['monsterActions']>>, 'rewrite'> | null;
+    ): Pick<NonNullable<ReturnType<PlayState['entities']['monsterActions']>>, 'rewrite'|'parried'> | null;
   };
   story: { tryRewrite(): void };
   flight: Pick<PlayState['flight'], 'append' | 'retain'>;

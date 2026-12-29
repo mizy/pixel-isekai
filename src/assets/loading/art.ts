@@ -1,4 +1,4 @@
-import { loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
+import { loadStudio, loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
 import type { WildKind } from '../../data';
 import {loadCreatureSheets,type CreatureSheets} from './creatures';
 import { loadBossSheets, type BossSheets } from './bossSheets';
@@ -141,6 +141,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
+  knightBanner?: readonly [HTMLImageElement,HTMLImageElement];
   sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & BossSheets & CreatureSheets;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
@@ -151,6 +152,7 @@ export interface Assets {
   cast: HTMLImageElement | null;
   /** 第一幕现代高清美术；缺失时回退程序化出租屋 */
   modern: ModernAssets | null;
+  atelier?:Readonly<Record<string,HTMLImageElement>>;
   innArt?: RoomImages;
   roomArt?: RoomArtMap;
   tileset: HTMLImageElement;
@@ -239,11 +241,12 @@ async function loadEnvAssets(
 
 type AssetProgress = (stage: 'art' | 'clips', done: number, total: number) => void;
 
-export function createAssetLibrary(idleBudget = 0, rooms?:RoomSources) {
+type StudioSources=Readonly<Record<string,Readonly<{path:string}>>>;
+export function createAssetLibrary(idleBudget = 0, rooms?:RoomSources, studio:StudioSources={}) {
   const cache = createImageCache(readImage, idleBudget);
   function acquire(rigSources: readonly ActorRigSource[] = [], report?: AssetProgress) {
     const images = createImageBatch(cache);
-    const ready = loadBundle(images, rooms, structuredClone(rigSources), (stage, done, total) => {
+    const ready = loadBundle(images, rooms, studio, structuredClone(rigSources), (stage, done, total) => {
       if (!images.signal.aborted) report?.(stage, done, total);
     })
       .then((assets) => {
@@ -270,7 +273,7 @@ export async function loadAssets(rigSources: readonly ActorRigSource[] = []): Pr
 
 async function loadBundle(
   images: ReturnType<typeof createImageBatch>,
-  rooms: RoomSources|undefined, rigSources: readonly ActorRigSource[],
+  rooms: RoomSources|undefined, studio:StudioSources, rigSources: readonly ActorRigSource[],
   report: AssetProgress,
 ): Promise<Assets> {
   const { loadImage, loadFirst, loadOptional } = images;
@@ -286,7 +289,7 @@ async function loadBundle(
     panel,
     icons,
     portraits,
-    roomArt, tileset,
+    roomArt, atelier, tileset,
     env,
     cast,
     modernKeyart,
@@ -301,7 +304,7 @@ async function loadBundle(
     thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     forest_wolf,
     wolf_king,
-    bossSheets, creatureSheets,
+    bossSheets, creatureSheets, blade, tassel,
     people,
     hero,
     skill,
@@ -318,7 +321,9 @@ async function loadBundle(
     // 旧 16 格小头像表（仅小图标 / 场景特殊头像回退；对话走 portraits-hd）
     loadFirst([`${base}ai/portraits.png`, `${base}ui/portraits.png`]),
     // AI 地形 tileset（豆包图块 48×48 HD 拼装）优先；缺失时回退程序化 tileset
-    loadRooms(images,rooms), loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
+    loadRooms(images,rooms),
+    loadStudio(images,studio),
+    loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
     loadEnvAssets(base, images),
     loadOptional(`${base}web/cast.webp`),
@@ -349,6 +354,7 @@ async function loadBundle(
     loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'monsters/wolf_king.png'),
     loadBossSheets(base,loadOptional), loadCreatureSheets(base,loadOptional),
+    loadOptional(base+'valley/blade-4x.png'), loadOptional(base+'valley/tassel-4x.png'),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
     loadOptional(base + 'web/dawn-skill.webp'),
@@ -415,13 +421,14 @@ async function loadBundle(
     guild,
     paving,
     sprites,
+    ...(blade&&tassel&&{knightBanner:[blade,tassel] as const}),
     panel,
     icons,
     portraits,
     portraitsHd,
     cast,
     modern,
-    roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
+    atelier, roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
     env,
     icebolt: createFireballTexture(true),
     fireball: createFireballTexture(),

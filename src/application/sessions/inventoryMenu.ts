@@ -16,7 +16,7 @@ import { NEXT_CANVAS_LINE } from '../../data';
 import { SKILL_KEYS, SkillKey, weaponChangeBlocked } from './rules';
 
 export const inventoryMenuPort = sessionPort(
-  ['economy','rng','deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
+  ['activeMonsters','economy','rng','deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
     'input', 'addToast', 'pressed', 'saveNow', 'items', 'inventory', 'assignSkillSlot', 'tryUpgradeSkill',
     'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
@@ -67,6 +67,27 @@ export function createInventoryMenu(
             if(session.mode!=='panel'||session.panelTab!==2||session.skillSel!==section||
               gear.read()!==before||gear.kitView(0).selected!==selected)return;
             if(weaponChangeBlocked(session))return session.setPanelMsg('请等连段结束再操作');
+            if(action==='saveA'||action==='saveB'||action==='useA'||action==='useB'){
+              const key=action==='saveA'||action==='useA'?'A':'B';
+              const saving=action==='saveA'||action==='saveB';
+              const p=session.player;
+              if(session.activeMonsters().some(m=>!m.dead&&Math.hypot(p.x-m.x,p.y-m.y)<Math.max(80,m.aggroR)))
+                return session.setPanelMsg('脱离战斗后再操作');
+              const prior=session.progression.read(),set=before.equipment.loadouts?.[key];
+              if(saving){
+                if(!gear.setLoadout(key,prior.skillSlots))return session.setPanelMsg('请先持有并装备武器');
+              }else{
+                if(!set||set.skills.some(id=>!activeSkillUnlocked(id))||!gear.useLoadout(key))
+                  return session.setPanelMsg('缺少装备或技能未解锁');
+                session.progression.restore({...prior,skillSlots:set.skills});
+              }
+              if(!session.saveNow()){
+                gear.restore(before);gear.selectKit(selected);session.progression.restore(prior);
+                return session.setPanelMsg('写盘失败 · 配装已还原');
+              }
+              session.setPanelMsg('配装 '+key+(saving?' 已保存':' 已装备'));
+              return;
+            }
             const {coin,gel}=kitCost(action);
             const items={...session.items,coin:session.items.coin-coin,gel:session.items.gel-gel};
             if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('金币不足或需预留主线费用');

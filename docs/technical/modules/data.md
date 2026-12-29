@@ -83,6 +83,8 @@ MonsterSpawn 与 Monster 的 wolfKing 标志表示银鬃狼王变体，沿用森
 
 可选 fieldBoss 表明野外首领身份。FIELD_BOSSES 提供基础属性和时序，fieldStrike(id, lockDistance) 返回冻结的内外半径与提示，供行为与预警共用。fieldZones(id, actor) 按首领坐标与蓄力锁点返回世界坐标危险区快照。镜潮取锁点及关于首领中心的倒影，重合时去重，多个区域命中同一玩家只结算一次。
 
+圆形区域使用 fieldStrike 和 fieldZones。直线突刺由 knightThrust(actor) 生成有向直道，长度 108，半宽 10。wildContact(lane, player) 按玩家中心判断，包含两端和两侧边界。
+
 普通怪通过 WildKind 和 WILD 查询时序。wildZone(kind, actor) 从锁定坐标生成圆、直道或扇形，wildContact(zone, player) 判定含边界的接触。
 
 wildZone 对直咬返回固定直道，对破土返回锁定圆，对前砸返回半圆。光弹的 aim 只用于发射方向与预警，wildContact 对它恒为 false。
@@ -132,3 +134,5 @@ characters/garden 通过 data 入口导出 Gardener、GardenFact、GardenHistory
 `strikeFeedback` 提供表现停留秒数、镜头位移与时长，`contactSurface` 区分受击材质和重量。两者不参与判定。`BattleSound` 只描述出招或接触。
 
 `hammerStep(attackT)` 量化哥布林王绘制时钟，供像素图集与程序帧缓存复用同一组下挥姿势编号。
+
+STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局条件。creatureId 优先识别首领与已知精英。eliteZone 是判定、预警和仿真避险的只读范围查询。

@@ -1,7 +1,7 @@
 import { wildTurn } from './wild';
 import { fieldBossTurn } from './fieldBoss';
 import { wolfTurn } from './wolf';
-import { wildKind, ELITE_STRIKE, type Monster, type Projectile } from '../../../data';
+import { eliteZone, wildKind, ELITE_STRIKE, type Monster, type Projectile } from '../../../data';
 import { facing } from '../../appearance/facing';
 import { offset, type Position, type Blocked } from '../../movement/step';
 import { remaining } from '../../status/timers';
@@ -11,7 +11,7 @@ import { perceive, type PlayerSight } from '../perception/range';
 import { attention } from '../scheduling/attention';
 
 type Actor = Readonly<Pick<Monster, 'x' | 'y' | 'speed' | 'attackCd' | 'dead'>>;
-type Wanderer = Actor & Readonly<Pick<Monster, 'kind' | 'dir' | 'castT' | 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT' | 'wolfKing' | 'secondPounce' | 'fieldBoss'>>;
+type Wanderer = Actor & Partial<Pick<Monster,'name'>> & Readonly<Pick<Monster, 'kind' | 'dir' | 'castT' | 'aggroR' | 'idleT' | 'homeX' | 'homeY' | 'targetX' | 'targetY' | 'elite' | 'role' | 'eliteWindup' | 'attackT' | 'wolfKing' | 'secondPounce' | 'fieldBoss'>>;
 type Samples = Readonly<{ behavior(): number }>;
 
 export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number, rng: Samples, blocked: Blocked) {
@@ -44,11 +44,16 @@ function decide(m: Wanderer, player: PlayerSight | null, dt: number, rng: Sample
   const elite = !m.fieldBoss && m.elite === true && (m.role ?? 'normal') === 'normal';
   if (elite && (m.eliteWindup ?? 0) > 0) {
     const windup = remaining(m.eliteWindup!, dt);
+    if(windup>0&&player&&m.name==='山贼头目'&&m.eliteWindup!>.48){
+      const dx=player.x-m.x,dy=player.y-m.y,k=Math.min(1,24/Math.max(.01,Math.hypot(dx,dy)));
+      return {state:{...timers,eliteWindup:windup,dir:facing(dx,dy),targetX:m.x+dx*k,targetY:m.y+dy*k},step:null,hit:false} as const;
+    }
     if (windup > 0) return { state: { ...timers, eliteWindup: windup }, step: null, hit: false } as const;
     // Resolve once at the current, telegraphed center. Player protection and
     // damage still belong to the application combat settlement.
-    const hit = !!player && offset(m, player).distance <= ELITE_STRIKE.radius;
-    return { state: { ...timers, eliteWindup: 0, attackCd: ELITE_STRIKE.cooldown,
+    const zone=eliteZone(m);
+    const hit = !!player && offset(zone, player).distance <= zone.radius;
+    return { state: { ...timers, eliteWindup: 0, attackCd: zone.cooldown,
       attackT: ELITE_STRIKE.animation }, step: null, hit } as const;
   }
   // A normal elite commits to its visible strike. Continue counting down the
@@ -66,7 +71,8 @@ function decide(m: Wanderer, player: PlayerSight | null, dt: number, rng: Sample
     const { target } = intent;
     const hit = !m.fieldBoss && !wildKind(m.kind) && intent.hit;
     if (elite && hit) {
-      return { state: { ...timers, eliteWindup: ELITE_STRIKE.windup, dir: facing(target.dx, target.dy) },
+      return { state: { ...timers, eliteWindup: ELITE_STRIKE.windup,
+        ...(m.name==='残线守卫'||m.name==='山贼头目'?{targetX:m.x+target.dx,targetY:m.y+target.dy}:{}),dir: facing(target.dx, target.dy) },
         step: null, hit: false } as const;
     }
     const state = {

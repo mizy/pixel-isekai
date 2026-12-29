@@ -35,8 +35,8 @@ if (op === 'build') {
         map: 'open',
         seconds: 5,
         units: [
-          { type: 'hero', team: 'A', ai: 'dummy', at: [218, 150] },
-          { type: item.kind, team: 'B', at: [236, 150] },
+          { type: 'hero', team: 'A', ai: 'dummy', at: [236+(item.duelOffset?.[0]??-18),150+(item.duelOffset?.[1]??0)] },
+          { type: item.simulationType, team: 'B', at: [236, 150] },
         ],
       },
       { replay: true },

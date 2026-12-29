@@ -1,3 +1,4 @@
+import { KNIGHT_MARK, VALLEY } from '../../data';
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import { TILE, INTERIORS,interiorAtDoor, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
@@ -88,6 +89,9 @@ export function createPlayerPanels(
       defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const valley=session.valley;
     if(!valley)return {...base, mapVisible:session.mapVisible};
+    if(valley.studio)return {...base,mapVisible:false,navigation:false,clockLabel:'',showKeybar:false,
+      guide:null,markers:[],questLines:[],defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,
+      knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const {query,surface}=valley.data;
     const choice=session.quest.valleyChoice;
     const danger=valley.monsters.find(m=>m.elite&&!m.dead);
@@ -97,6 +101,7 @@ export function createPlayerPanels(
       sideGoal:'', sideHint:undefined, knownPoi:null, guide:null,
       minimap:surface.miniCanvas,worldSize:query.width,exploreGrid:0,exploredRows:[],
       markers:[
+        ...(session.pages.has(KNIGHT_MARK)?[{...VALLEY.studio,color:'#fae495',size:3}]:[]),
         {...query.exit,color:'#7fe7ff',size:3},
         {...query.destination,color:choice?'#a7e888':'#ffd45a',size:3},
         ...[query.bridgeWest,query.bridgeEast].map(p=>({...p,color:query.bridgeRestored?'#b8d8f3':'#95a1ad',size:2})),

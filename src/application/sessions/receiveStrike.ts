@@ -7,7 +7,7 @@ import { clearStrike } from './sight';
 
 export function receiveStrike(
   session: FighterPort<
-    'actions' | 'activeCollision' | 'addFloater' | 'audio' | 'motion' | 'skills' | 'vitals' | 'player'
+    'entities' | 'actions' | 'activeCollision' | 'addFloater' | 'audio' | 'motion' | 'skills' | 'vitals' | 'player'
   >,
   dmg: number,
   from: Monster | null,
@@ -24,8 +24,10 @@ export function receiveStrike(
       from &&
       Math.hypot(from.x - p.x, from.y - p.y) <= 60 &&
       clearStrike(p, from, session.activeCollision().isSolidAt)
-    )
+    ){
+      if(from.fieldBoss==='broken_thread_knight')session.entities.monsterActions(from)?.parried();
       damageMonster(from, 12 + 4 * (session.skills.parry ?? 0), 'skill', { stun: 0.35, kb: 5, color: '#a9edff' });
+    }
     return { kind: 'parry' } as const;
   }
   if (session.actions?.shield === 'guard') dmg = Math.ceil(dmg * 0.35);

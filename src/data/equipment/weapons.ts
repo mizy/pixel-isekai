@@ -40,6 +40,7 @@ export type BrushStroke = Readonly<{
 export interface WeaponDef {
   readonly traits?: ForgeTraits;
   readonly hunt?: HuntRoll;
+  readonly huntRank?: number;
   readonly stroke?: BrushStroke;
   readonly id: WeaponId;
   readonly family: WeaponFamily;
@@ -249,7 +250,8 @@ export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds |
 export function resolveWeaponStats(id: WeaponId, levels: WeaponLevels, roll?: SpearRoll, copy?: WeaponCopy): WeaponDef {
   if (copy?.hunt && id===copy.id && isHuntWeapon(id)) {
     const base=WEAPON_BY_ID[id], hunt=copy.hunt;
-    return {...base,hunt,atkBonus:base.atkBonus+hunt.attack,
+    const huntRank=Number.isInteger(copy.rank)&&copy.rank>=0&&copy.rank<=MAX_REFINE?copy.rank:0;
+    return {...base,hunt,huntRank,atkBonus:base.atkBonus+hunt.attack+huntRank,
       crit:(Math.round(base.crit*100)+hunt.critical)/100,
       speed:(Math.round(base.speed*100)+hunt.haste)/100};
   }
@@ -348,7 +350,7 @@ export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: 
       const hunt=readHuntRoll(entry.hunt);
       if(!hunt||!owned.includes(id)||!Number.isInteger(serial)||serial<HUNT_START||
         serial>HUNT_START+HUNT_CAPACITY||valid.some(item=>item.serial===serial))continue;
-      valid.push(Object.freeze({id,serial,hunt,rank:0,...(entry.locked===true?{locked:true as const}:{})}));
+      valid.push(Object.freeze({id,serial,hunt,rank:rank(entry.rank),...(entry.locked===true?{locked:true as const}:{})}));
       continue;
     }
     if ((id !== 'iron_sword' && id !== 'gale_dualblade') || !owned.includes(id) ||

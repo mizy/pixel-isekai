@@ -76,7 +76,7 @@ export type MonsterKind = WildKind | 'forest_wolf' | 'slime' | 'goblin' | 'erase
 export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
 export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 
-export type FieldBoss = 'slime_king' | 'stone_guardian' | 'moon_water_demon';
+export type FieldBoss = 'faceless_puppet' | 'chroma_devourer' | 'unfinished_self' | 'broken_thread_knight' | 'slime_king' | 'stone_guardian' | 'moon_water_demon';
 
 export interface MonsterSpawn {
   kind: MonsterKind;
@@ -115,6 +115,8 @@ export interface Monster extends AnimState {
   elite?: boolean;
   wolfKing?: boolean;
   fieldBoss?: FieldBoss;
+  thrustResult?: 'miss'|'parried';
+  imitation?: '拳'|'棍'|'剑'|'弓';
   /** 普通世界精英蓄力重击的剩余模拟秒。由怪物登记/行为命令维护。 */
   eliteWindup?: number;
   secondPounce?: boolean;

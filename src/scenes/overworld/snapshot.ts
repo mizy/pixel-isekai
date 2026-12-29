@@ -5,7 +5,7 @@ import type { InteriorId } from '../../data';
  * Only plain values are copied; no game state, renderer, texture or DOM type is referenced.
  */
 import type { BattleParticles } from '../../graphics';
-import { launchHeight, projectileKind } from '../../data';
+import { creatureId, type CreatureId, launchHeight, projectileKind } from '../../data';
 import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
 
 export type SceneSnapshotId = 'world' | InteriorId | 'dungeon' | 'faded-valley';
@@ -46,6 +46,12 @@ export interface SceneActorSnapshot {
   readonly telegraph?: boolean;
   readonly lockX?:number;
   readonly lockY?:number;
+  readonly creature?: CreatureId;
+  readonly stunT?:number;
+  readonly eliteWindup?:number;
+  readonly thrustResult?:Monster['thrustResult'];
+  readonly attackCd?:number;
+  readonly secondPounce?:boolean;
   readonly wolfKing?: boolean;
   readonly fieldBoss?: Monster['fieldBoss'];
 }
@@ -120,7 +126,7 @@ function snapshotActor(
     y: e.y - (kind==='monster'?launchHeight(e as Monster):0),
     facing: e.dir,
     animation: snapshotAnimation(e),
-    ...(kind==='monster' && {lockX:(e as Monster).targetX-e.x,lockY:(e as Monster).targetY-e.y}),
+    ...(kind==='monster' && {creature:creatureId(e as Monster),stunT:(e as Monster).thrustResult?(e as Monster).stunT:undefined,thrustResult:(e as Monster).thrustResult,attackCd:(e as Monster).thrustResult?(e as Monster).attackCd:undefined,secondPounce:(e as Monster).secondPounce,eliteWindup:(e as Monster).eliteWindup,lockX:(e as Monster).targetX-e.x,lockY:(e as Monster).targetY-e.y}),
     ...(fieldBoss && { fieldBoss }),
     ...(wolfKing && { wolfKing: true }),
     ...(telegraph ? { telegraph: true } : {}),
@@ -161,7 +167,7 @@ function readActor(
   const a = prior?.animation;
   if (prior && a && !actor.customClip && !a.customClip && prior.id === id && prior.kind === kind &&
       prior.type === type && prior.x === actor.x && prior.y === actor.y - (kind==='monster'?launchHeight(actor as Monster):0) && prior.facing === actor.dir &&
-      (kind!=='monster'||(prior.lockX===(actor as Monster).targetX-actor.x && prior.lockY===(actor as Monster).targetY-actor.y)) &&
+      (kind!=='monster'||(prior.creature===creatureId(actor as Monster) && prior.thrustResult===(actor as Monster).thrustResult && (!prior.thrustResult||(prior.attackCd===(actor as Monster).attackCd&&prior.stunT===(actor as Monster).stunT)) && prior.secondPounce===(actor as Monster).secondPounce && prior.eliteWindup===(actor as Monster).eliteWindup && prior.lockX===(actor as Monster).targetX-actor.x && prior.lockY===(actor as Monster).targetY-actor.y)) &&
       prior.fieldBoss === fieldBoss && !!prior.wolfKing === wolfKing && !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
       a.attackT === actor.attackT && a.castT === actor.castT && a.hurtT === actor.hurtT &&
       a.flashT === actor.flashT && a.phase === actor.phase) return prior;

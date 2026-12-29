@@ -1,5 +1,6 @@
+import { STUDIO, ENDINGS, studioProgress, endingAvailable } from '../../data';
 import { createRelics } from './relics';
-import { type MonsterKind,secrets,moonlit,sketches, ST, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, type Interactable } from '../../data';
+import { type MonsterKind,secrets,moonlit,sketches, ST, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, type Interactable } from '../../data';
 
 type Point = Readonly<{x:number;y:number}>;
 type Frame = Point & {hp:number; at:number};
@@ -190,6 +191,18 @@ export function createPages() {
     return true;
   }
   const timers=()=>({ring:relics.ringTime(),undo:Math.max(0,cooldown-clock)});
-  return Object.freeze({timers,restoreValleyBridge,defeatValleyGuard,home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
+  function recordStudio(id:string){
+    if(has(id))return false;
+    const trial=[STUDIO.gallery,STUDIO.deep,STUDIO.finale].find(t=>t.mark===id);
+    if(trial? !has(trial.requires): !ENDINGS.some(e=>e.id===id)||studioProgress(has).ending||!endingAvailable(id,has))return false;
+    marks.add(id);
+    return true;
+  }
+  function defeatKnight(){
+    if(has(KNIGHT_MARK))return false;
+    marks.add(KNIGHT_MARK);
+    return true;
+  }
+  return Object.freeze({timers,recordStudio,defeatKnight,restoreValleyBridge,defeatValleyGuard,home,greet,observe,rescueTraveler(){marks.add("rescued");},relics,rewind,restore,save:()=>[...marks],has,drawn,nearest,paint,midnight,blocked,
     clear,advance,canUndo,undo,hurt(){hurtUntil=clock+3;}});
 }

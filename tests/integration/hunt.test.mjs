@@ -103,3 +103,72 @@ test('brush and legendary bonuses stack only at the live strike, with no extra c
     }
   }
 });
+
+for(const id of HUNT_WEAPONS)test(id+' · 独立猎装强化、定向淬炼、锁定、存档和上界',()=>{
+  const gear=setup();
+  const first=gear.collectHunt(id,'boss',high);
+  const second=gear.collectHunt(id,'boss',()=>0);
+  gear.cycleWeapon(0);
+  gear.selectKit(7);
+  const again=()=>gear.read().equipment.copies.items.find(w=>w.serial===second.serial);
+  const work=action=>gear.workOnKit(action,()=>assert.fail('no reroll on a deterministic action'));
+  gear.setLocked(second.serial,true);
+  assert.match(work('temper'),/解锁/);
+  gear.setLocked(second.serial,false);
+  assert.equal(work('temper'),'');
+  assert.equal(work('temper'),'');
+  assert.match(work('temper'),/已满/);
+  assert.equal(again().rank,2);
+  assert.match(work('attack'),/印记不足/);
+  gear.collectKit('星火甲',high);
+  assert.match(work('critical'),/已有词条/);
+  assert.equal(work('attack'),'');
+  assert.equal(again().hunt.attack,2);
+  assert.equal(gear.read().equipment.kit.marks,0);
+  const restored=parseSaveJson(JSON.stringify({...defaultSave(1),...gear.read()}),1).data;
+  assert.deepEqual(restored.equipment.copies.items.find(w=>w.serial===first.serial),first);
+  assert.equal(restored.equipment.copies.selected,second.serial);
+  assert.equal(restored.equipment.copies.items.find(w=>w.serial===second.serial).rank,2);
+});
+
+test('两套配装按实例存读，分解后清除引用，重用编号不误穿',()=>{
+  const gear=setup(),skills=['fire','parry','dodge'];
+  const first=gear.collectHunt('boxing_gloves','boss',()=>0);
+  gear.cycleWeapon(0);
+  gear.collectKit('星火甲',high);gear.selectKit(1);gear.workOnKit('wear',high);
+  assert.ok(gear.setLoadout('A',skills));
+  const other=gear.collectHunt('boxing_gloves','boss',high);
+  gear.cycleWeapon(0);gear.workOnKit('wear',high);
+  assert.ok(gear.setLoadout('B',['fire','gust','crescent']));
+  const restored=parseSaveJson(JSON.stringify({...defaultSave(1),...gear.read()}),1).data;
+  gear.restore(restored);
+  assert.ok(gear.useLoadout('A'));
+  assert.equal(gear.read().equipment.copies.selected,first.serial);
+  assert.equal(gear.read().equipment.kit.armor,1);
+  assert.deepEqual(gear.read().equipment.loadouts.A.skills,skills);
+  assert.ok(gear.useLoadout('B'));
+  assert.equal(gear.read().equipment.copies.selected,other.serial);
+  assert.equal(gear.read().equipment.kit.armor,undefined);
+  assert.ok(gear.requestRemoval(first.serial));
+  assert.ok(gear.confirmRemoval(first.serial));
+  assert.equal(gear.collectHunt('boxing_gloves','boss',high).serial,first.serial);
+  assert.equal(gear.useLoadout('A'),false);
+  assert.equal(gear.read().equipment.copies.selected,other.serial);
+  assert.equal(gear.setLoadout('B',['fire','fire','parry']),false);
+});
+
+test('猎装定向强化的所有合法单项取值有界、严格提升且与主手一致',async()=>{
+  const {HUNT_LIMITS,tuneHunt,resolveWeaponStats,defaultWeaponLevels}=await load('data');
+  for(const id of HUNT_WEAPONS)for(const [key,[lo,hi]] of Object.entries(HUNT_LIMITS)){
+    for(let n=lo;n<=hi;n++){
+      const roll={attack:0,haste:0,critical:0,finisher:0,[key]:n};
+      const next=tuneHunt(roll,key);
+      if(n===hi)assert.equal(next,undefined);
+      else assert.ok(next[key]>n&&next[key]<=hi&&readHuntRoll(next));
+      for(let rank=0;rank<=2;rank++){
+        const stats=resolveWeaponStats(id,defaultWeaponLevels(),undefined,{id,hunt:roll,rank,serial:14});
+        assert.equal(stats.atkBonus,WEAPON_BY_ID[id].atkBonus+roll.attack+rank);
+      }
+    }
+  }
+});

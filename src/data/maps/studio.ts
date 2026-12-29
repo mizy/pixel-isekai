@@ -1,0 +1,28 @@
+import { KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK } from './valley';
+
+export const STUDIO = Object.freeze({
+  foyer: Object.freeze({title:'首厅',requires:KNIGHT_MARK,back:'valley'}),
+  gallery:Object.freeze({title:'展廊',requires:KNIGHT_MARK,back:'foyer',mark:'studio_puppet',
+    boss:'faceless_puppet',x:224,y:120,start:144,hint:'击破举手的真身 · 东门通往深厅'}),
+  deep:Object.freeze({title:'深厅',requires:'studio_puppet',back:'gallery',mark:'studio_color',
+    boss:'chroma_devourer',x:240,y:126,start:190,hint:'退到环外或进入中心 · 东门通往终厅'}),
+  finale:Object.freeze({title:'终厅',requires:'studio_color',back:'deep',mark:'studio_self',
+    boss:'unfinished_self',x:240,y:126,start:190,hint:'看清临摹起手 · 胜利后走向北侧画布'}),
+} as const);
+export type StudioKey=keyof typeof STUDIO;
+export const ENDINGS=Object.freeze([
+  Object.freeze({x:176,y:104,id:'studio_home',name:'归乡',text:'小满把画册递给你。晨星镇的屋檐下，从此多了一个人的影子。'}),
+  Object.freeze({x:304,y:104,id:'studio_stay',name:'留在画中',text:'你把名字写回纸上。每个清晨，被擦去的人都会在这里醒来。'}),
+  Object.freeze({x:240,y:104,id:'studio_beyond',name:'画布之外',text:'你把断桥接在纸边。小满翻开下一页，所有被遗忘的人都能自己走出画框。'}),
+]);
+export function endingAvailable(id:string,has:(key:string)=>boolean){
+  return has('studio_self') && (id!=='studio_beyond'||has(VALLEY_BRIDGE_MARK)&&has(VALLEY_GUARD_MARK));
+}
+export function studioProgress(has:(key:string)=>boolean){
+  return {cleared:has('studio_self'),color:has('studio_color'),puppet:has('studio_puppet'),
+    ending:ENDINGS.find(e=>has(e.id)),hidden:endingAvailable('studio_beyond',has)};
+}
+
+export function imitationStance(weapon:string){
+  return weapon==='boxing_gloves'?'拳':weapon==='hunting_bow'?'弓':weapon==='oak_staff'?'棍':'剑';
+}

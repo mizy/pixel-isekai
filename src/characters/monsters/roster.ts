@@ -128,6 +128,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function defeat(monster: MonsterEntry, permanent: boolean) {
     if (!has(monster) || monster.dead) return false;
     commands.delete(pool.row(monster));
+    pool.row(monster).thrustResult=undefined;
     pool.row(monster).dead = true;
     if (monster.secondPounce) pool.row(monster).secondPounce = false;
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
@@ -144,6 +145,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (!has(monster)) return false;
     const alive = !monster.dead;
     commands.delete(pool.row(monster));
+    pool.row(monster).thrustResult=undefined;
     pool.row(monster).dead = true;
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
     pool.write(monster, 'hp', 0);
@@ -221,6 +223,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function retire(monster: MonsterEntry): MonsterLifeResult | null {
     if (!has(monster)) return null;
     commands.delete(pool.row(monster));
+    pool.row(monster).thrustResult=undefined;
     pool.row(monster).dead = true;
     pool.row(monster).respawnT = Infinity;
     return snapshot('retired', monster);

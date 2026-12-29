@@ -137,3 +137,37 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
   paintValleyCourtBreeze(ctx,cam,view,time);
   ctx.restore();
 }
+
+export function paintKnightApproach(ctx:CanvasRenderingContext2D,cam:Point,view:Point,
+  layers?:readonly [HTMLImageElement,HTMLImageElement],time=0,lowDetail=false){
+  const local=(p:typeof VALLEY.knight)=>{
+    const origin=center(p);
+    return {x:origin.x-cam.x,y:origin.y-cam.y};
+  };
+  const {x,y}=local(VALLEY.knightBanner);
+  const ferry=local(VALLEY.destination);
+  const labelFits=(x:number,y:number)=>x>=36&&x<=view.x-36&&y>=4&&y<=view.y-16;
+  ctx.save();
+  if(x>=-8&&x<=view.x+8&&y>=0&&y<=view.y+24){
+    if(layers){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(.25,.25);
+      ctx.drawImage(layers[0],-27.5,-93);
+      ctx.translate(17,-57.5);
+      if(!lowDetail)ctx.rotate(Math.sin(time*2*Math.PI/2.4)*Math.PI/20);
+      ctx.drawImage(layers[1],-5.3,-5.5);
+      ctx.restore();
+    }else{
+    art(ctx,x-3,y-18,'#34405c',6,19);
+    art(ctx,x-1,y-16,'#e2faff',2,16);
+    art(ctx,x-8,y-18,'#edbc75',16,3);
+    art(ctx,x-1,y-24,'#c87a68',3,6);
+    }
+  }
+  if(labelFits(x,y-40))
+    drawText(ctx,'断剑 · 挑战',x,y-40,10,'#ffe3ae','center',800);
+  else if(labelFits(ferry.x+36,ferry.y+49))
+    drawText(ctx,'东南 ↓ 挑战',ferry.x+36,ferry.y+49,9,'#ffe3ae','center',700);
+  ctx.restore();
+}

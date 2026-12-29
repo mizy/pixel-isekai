@@ -60,10 +60,11 @@ pnpm simulate search --config pool.json --runs 2 --out .verify/simulation/custom
 ```sh
 pnpm simulate party
 pnpm simulate melee
+pnpm simulate knight
 pnpm replay
 ```
 
-[三队遭遇](http://127.0.0.1:5192/tools/replay/)展示主角、薇拉、妮可与两股敌人交战。[五位首领混战](http://127.0.0.1:5192/tools/replay/?example=bosses)使用单独的样本目录。两局生成后可以反复播放。也可以在播放器打开本地 `*.replay.json`，文件留在浏览器本地。
+[三队遭遇](http://127.0.0.1:5192/tools/replay/)展示主角、薇拉、妮可与两股敌人交战。[六位首领混战](http://127.0.0.1:5192/tools/replay/?example=bosses)使用单独的样本目录。[拳套对残线骑士](http://127.0.0.1:5192/tools/replay/?example=knight) 使用单独的试战样本，仿真与游戏共用架剑和直刺判定。也可以在播放器打开本地 `*.replay.json`，文件留在浏览器本地。
 
 - 顶栏显示各阵营存活人数与合计生命，颜色与阵营血条一致。小屏单人队省略人数。
 - 扬声器只控制本页的[战斗音效](combat-presentation.md)。播放时触发，暂停、逐帧、拖动和回看历史帧不补播。不会改写游戏设置。
@@ -126,7 +127,7 @@ node scripts/simulation/benchmark.mjs
 
 `list` 输出角色、策略、武器实例选项、场地和预设。单局默认录制，批量默认仅存结果。每组使用同一个起始种子，随后逐局加一，按无符号 32 位回绕。`--replay 3` 录制每组第 4 局，负一关闭。录制后自动再跑一次无录制模式并断言结果相等。每次实验使用单独输出目录，同名结果会被覆盖。默认目录为 `.verify/simulation`，melee 单独放在其下的 bosses 目录。
 
-- `duel` 为拳套主角对银鬃狼王。`league` 为五位首领双循环，20 种有序配对，每种跑指定局数。
+- `duel` 为拳套主角对银鬃狼王。`league` 为六位首领双循环，30 种有序配对，每种跑指定局数。
 - `weapons` 用五级主角的七把武器分别挑战狼王，换边复测。长枪采用狼牙，其他为基础武器，未匹配稀有度、投入或取得阶段。胜率和时间只适用于这些策略、初始距离和种子。
 - 基准脚本在 large 场地生成 100、500、1000 个史莱姆与哥布林。每档计时含布阵及一秒仿真，关闭回放，再跑一次比对终态。该值不能推断游戏渲染帧率或长时间吞吐。
 
@@ -152,7 +153,7 @@ node scripts/simulation/benchmark.mjs
 | units | 任意组合，按展开顺序分配从 0 开始的 ID。队名相同免友伤，至少两队。设置顶层 `"ffa":true` 将每个初始单位独立成队，召唤物仍属召唤者一方 |
 | at / count | 世界像素脚底坐标。显式首个位置必须合法，复制单位依序在附近找空位。省略坐标时围绕场地中心或实际出生区放置。总初始单位最多 1000，狭小场地可能提前放满 |
 | seconds | 1–600 整秒，默认 60。仅剩一队胜利，全部阵亡为平局，到时尚有多队记超时。录制限制为初始人数乘帧数不超过两百万 |
-| type | hero、npc:居民ID、22 个普通家族、4 个精英预设及 5 个首领。素材候选不会进入名单 |
+| type | hero、npc:居民ID、22 个普通家族、4 个精英预设及 9 个可仿真首领（含画室三战）。素材候选不会进入名单 |
 | ai | 主角默认 aggressive，怪物默认 native，居民默认 flee。可选 dummy 静止、weakest 偏向低血、flee 撤退。人形还可用 ranged、evade、healer。所有居民战斗、治疗属性均为实验设定，未连接城镇人格或日程 |
 | 人形配装 | level 默认 5。可传 slash、power、ward、weapon、refine、roll、affix 或 hunt。合法锻造组合见 list 的 builds。狩猎实例示例为 `"hunt":{"attack":3,"haste":12,"critical":8,"finisher":30}`。显式 rewrite 为开局一次改写的等级，不扣除正式存档资源 |
 | input | 人形固定摇杆轨迹，替代自动战斗。每项为起始帧、水平及垂直方向。例 `[[10,0,1],[37,0,0],[90,0,-1],[117,0,0]]`，每次输入保持至下一项。第 0 帧为初态 |

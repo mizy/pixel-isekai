@@ -1,38 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { resolve } from 'node:path';
-import { runnerImport } from 'vite';
-import { load } from './load.mjs';
-const { createSession } = await load('application');
-const { ST, WORLD, VALLEY } = await load('data');
-const { normalizeSave, summarizeSave } = await load('saves');
-const { valleyGateIntent } = await load('ui');
-const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile: false })).module;
-const { createActiveArea } = (await runnerImport(resolve('src/application/sessions/activeArea.ts'), { configFile: false })).module;
-const noop = () => {};
-function setup(t) {
-  const old = globalThis.document;
-  globalThis.document = { createElement: () => ({ width:0,height:0,getContext:()=>({drawImage:noop,fillRect:noop}) }) };
-  t.after(()=>{if(old===undefined)delete globalThis.document;else globalThis.document=old});
-  const runtime=createSession(42,1024*1024);
-  const world={
-    playerSpawn:{x:80,y:100}, portal:{x:80,y:100}, miniCanvas:{}, npcSpawns:[],monsterSpawns:[],objectInteractables:[],
-    tileKindAt:()=> 'grass',circleBlocked:()=>false,isSolidAt:()=>false,moveWithCollision:noop,
-    navigation:{start:noop,dispose:noop},
-  };
-  const input={ takeClick:()=>null,axis:()=>({x:0,y:0,mag:0}), isSprinting:()=>false,isDown:()=>false,wasPressed:()=>false };
-  const g=Game({tileset:{naturalWidth:128}}, {}, input, {...runtime,region:{create:()=>world}});
-  t.after(()=>{g.dispose();runtime.dispose()});
-  g.mode='play';g.activeSlot=0;g.prologueSeen=true;
-  g.quests.restore({...g.quest,stage:ST.EPILOGUE},'idle');
-  g.story.restore({...g.flags,epilogue:true,endingSeen:true,bossDefeated:true});
-  g.motion.relocate(world.portal);
-  g.pages.restore(['learn_lamp','ring']);
-  g.pages.advance(.1,g.player);g.pages.advance(3,g.player);g.pages.hurt();
-  const writes=[];let success=true;
-  g.slots={writeSlot(slot,data){if(!success)return false;writes.push(structuredClone(data));return true;}};
-  return {g,writes,allowWrite:yes=>{success=yes},runtime};
-}
+import {setup,ST,WORLD,VALLEY,normalizeSave,summarizeSave,valleyGateIntent,Game,createActiveArea,createSession,load,runnerImport,resolve,noop} from './valley-fixture.mjs';
 test('area selection is exclusive and bounds belong to the selected region',()=>{
   const area=createActiveArea();
   const dungeon={data:{width:512,height:320},monsters:[]};
@@ -144,7 +112,7 @@ for(const choice of ['lamp','memory'])test('zero ink and no learned strokes: '+c
   assert.equal(writes.length,n+1);assert.deepEqual(writes[n].items,before.items);
   assert.deepEqual(writes[n].region,before.region);
   assert.equal(writes[n].quest.valleyChoice,choice);
-  assert.match(summarizeSave(writes[n]),/二章已落笔/);
+  assert.match(summarizeSave(writes[n]),/渡口已完成/);
   assert.deepEqual([g.day,g.hours,g.nextTideAbs],clock);
   const chosen=writes.at(-1);
   assert.equal(g.commitValleyChoice(choice==='lamp'?'memory':'lamp'),false);

@@ -1,4 +1,4 @@
-import { wildKind } from '../../data';
+import { FIELD_BOSSES, wildKind } from '../../data';
 import type { Monster } from '../../data';
 import { facing } from '../appearance/facing';
 import { monsterStride, type MonsterStep } from '../behavior/actions/travel';
@@ -18,7 +18,7 @@ const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT'>> &
-  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce'>;
+  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce' | 'thrustResult'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
@@ -59,7 +59,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
-  function worldTurn({ state, step }: WorldTurn, collision: Collision) {
+  function worldTurn({ state, step, hit }: WorldTurn, collision: Collision) {
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
@@ -70,7 +70,13 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (step && !walk(collision, step)) return false;
     write('attackCd', state.attackCd);
     write('idleT', state.idleT);
-    if ('targetX' in state) {
+    if(m.fieldBoss==='broken_thread_knight'){
+      if(cast||(!state.attackCd&&!m.attackT))m.thrustResult=undefined;
+      if('attackT' in state && m.attackT>.1 && state.attackT===.1 && !hit)m.thrustResult='miss';
+    }
+    if(cast && !m.castT && (m.fieldBoss==='unfinished_self'||m.fieldBoss==='chroma_devourer'))
+      m.bossPhase=m.hp*2<=m.maxHp?2:1;
+    if ('targetX' in state && state.targetX!==undefined && state.targetY!==undefined) {
       write('targetX', state.targetX);
       write('targetY', state.targetY);
     }
@@ -149,8 +155,14 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
+  function parried(){
+    if(live()&&m.fieldBoss==='broken_thread_knight'&&m.attackT===.1)m.thrustResult='parried';
+  }
+
   function interruptStrike() {
     if (m.kind !== 'forest_wolf' && !m.fieldBoss && !wildKind(m.kind)) return;
+    if (m.fieldBoss==='broken_thread_knight' && (m.castT>0||m.attackT>0))
+      write('attackCd',FIELD_BOSSES.broken_thread_knight.recovery);
     if (m.secondPounce) m.secondPounce = false;
     write('castT',0);
     write('attackT',0);
@@ -187,7 +199,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if(n)write('hp',m.hp+n);
     return n;
   }
-  return Object.freeze({ heal, drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
+  return Object.freeze({ parried, heal, drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }
 
 export type MonsterActions = ReturnType<typeof createMonsterActions>;

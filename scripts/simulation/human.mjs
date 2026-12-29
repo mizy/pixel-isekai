@@ -25,7 +25,7 @@ export function newMind(policy, seed, id) {
 // Only the sampler sees live opponents. Copy visible cues, never queue a reference to a combatant.
 function signs(b, map) {
   const disk = (x, y, radius, inner = 0) => ({ shape: inner ? 'ring' : 'disk', x, y, radius, inner });
-  if (b.eliteWindup > 0) return [disk(b.x, b.y, D.ELITE_STRIKE.radius)];
+  if (b.eliteWindup > 0) { const z=D.eliteZone(b);return [disk(z.x,z.y,z.radius)]; }
   if (b.bossTelegraph > 0) {
     if (b.bossMove === 'slam') return [disk(b.x, b.y, C.bossSlamHitRadius(b.bossPhase))];
     if (b.bossMove === 'charge') {
@@ -34,6 +34,7 @@ function signs(b, map) {
     }
   }
   if (!(b.castT > 0 || b.attackT > 0.1)) return [];
+  if (b.fieldBoss==='broken_thread_knight') return [D.knightThrust(b)];
   if (b.fieldBoss) return D.fieldZones(b.fieldBoss, b).map((z) => disk(z.x, z.y, z.outer, z.inner));
   if (b.kind === 'forest_wolf') return [disk(b.targetX, b.targetY, D.WOLF_POUNCE.radius)];
   if (D.wildKind(b.kind)) return [D.wildZone(b.kind, b)];

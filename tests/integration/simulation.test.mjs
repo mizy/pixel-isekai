@@ -89,7 +89,9 @@ test('正中安全区与偏轴命中均实算，群攻不伤队友', () => {
   }
 });
 test('所有实装家族、首领、精英及居民可独立出战', () => {
-  assert.deepEqual([bosses.length, elites.length, species.length], [5, 4, 22]);
+  assert.deepEqual(new Set(bosses),new Set(['goblin_king','wolf_king','moon_water_demon',
+    'stone_guardian','slime_king','broken_thread_knight','faceless_puppet','chroma_devourer','unfinished_self']));
+  assert.deepEqual([bosses.length, elites.length, species.length], [9, 4, 22]);
   assert.ok(sim.residents.includes('npc:vera') && sim.residents.includes('npc:nico'));
   for (const type of [...bosses, ...elites, ...species, ...sim.residents]) {
     const replay = play(duel(type));
@@ -317,5 +319,24 @@ test('哥布林王落锤保留动作，受保护目标没有命中闪光或震�
     assert.equal(after[1].bossSlamT, 0.25);
     assert.equal(before[0].hp-after[0].hp, tick === 122 ? 15 : 0);
     assert.equal(seek(tick+16)[1].bossSlamT, 0);
+  }
+});
+
+test('猎装的实例强化在仿真中同样可用，拒绝虚构的等级或无实例强化',()=>{
+  const weapon='boxing_gloves',hunt={attack:2,haste:0,critical:0,finisher:0};
+  const run=refine=>play(duel('slime',{weapon,hunt,refine,ai:'aggressive'}));
+  assert.doesNotThrow(()=>run(2));
+  for(const n of [3,-1,1.5])assert.throws(()=>run(n),/Invalid hunt weapon/);
+  assert.throws(()=>play(duel('slime',{weapon,refine:1})),/Invalid hunt weapon/);
+});
+
+test('画偶与终战用敌方主角的开战武器确定临摹，无英雄则回退基础剑',()=>{
+  for(const type of ['faceless_puppet','unfinished_self']){
+    for(const [weapon,stance] of [['boxing_gloves','拳'],['oak_staff','棍'],['hunting_bow','弓'],['traveler_spear','剑']]){
+      const spec=duel(type,{weapon});
+      spec.units.reverse();
+      assert.equal(play(spec).roster[0].imitation,stance);
+    }
+    assert.equal(play(duel(type,{type:'goblin',ai:'native'})).roster[1].imitation,'剑');
   }
 });

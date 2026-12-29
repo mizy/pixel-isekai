@@ -1,9 +1,10 @@
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { warningBounds } from './fieldWarning';
 import { homeWindow } from './pagePainting';
-import { paintValleyStory } from './valleyPainting';
+import { paintKnightApproach, paintValleyStory } from './valleyPainting';
 import { paintInn } from './innPainting';
-import { H, W, WORLD,isInteriorId } from '../../data';
+import { paintStudio } from './studioPainting';
+import { VALLEY,H, W, WORLD,isInteriorId } from '../../data';
 import { drawModernInset } from '../prologue/inset';
 import { sceneCamera } from '../dungeon/camera';
 import type { EndingView, PauseView, ShopView } from '../../ui';
@@ -50,6 +51,7 @@ export function createScenePainting(
     | 'endingSel'
     | 'areaId'
     | 'areaBounds'
+    | 'studio' | 'studioUnlocked' | 'renderParticles' | 'renderProjectiles' | 'renderSlash'
     | 'valleyExit'
     | 'valleyBridgeRestored'
     | 'inDungeon'
@@ -222,7 +224,14 @@ export function createScenePainting(
     const indoor=isInteriorId(session.areaId);
     const camX = indoor ? ((session.areaBounds?.width ?? W)-session.viewW)/2 : session.viewX,
       camY = indoor ? ((session.areaBounds?.height ?? H)-session.viewH)/2 : session.viewY;
-    if(indoor)paintInn(ctx,session,camX,camY,session.areaId);
+    if(session.studio){
+      const {room}=session.studio;
+      ctx.save();
+      ctx.fillStyle='#100e18';ctx.fillRect(0,0,session.viewW,session.viewH);
+      ctx.translate((session.viewW-room.width)/2,(session.viewH-room.height)/2);
+      paintStudio(ctx,session);
+      ctx.restore();
+    }else if(indoor)paintInn(ctx,session,camX,camY,session.areaId);
     else {
       if (valley && session.valleyExit) {
         const x=session.valleyExit.x-camX,y=session.valleyExit.y-camY;
@@ -232,7 +241,13 @@ export function createScenePainting(
         UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
         ctx.restore();
       }
+      if(valley&&session.studioUnlocked){
+        const x=VALLEY.studio.x-camX,y=VALLEY.studio.y-camY;
+        UI.drawText(ctx,'◆ 遗忘画室',x,y-18,10,'#ffe3ae','center',800);
+      }
       if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
+      if(valley&&session.quest.valleyChoice&&!session.monsters.some(m=>m.fieldBoss==='broken_thread_knight'))
+        paintKnightApproach(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.assets.knightBanner,session.time,session.lowDetail);
       session.renderDepthEntities(ctx, camX, camY, overlay);
       session.renderLockOn(ctx, camX, camY);
       if (!valley) session.renderNight(ctx, camX, camY, true);

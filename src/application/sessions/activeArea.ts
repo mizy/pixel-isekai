@@ -1,11 +1,12 @@
 import { VALLEY, WORLD, type Monster, type InteriorId } from '../../data';
-import type { createInteriorRoom, ValleyWorld } from '../../world';
+import type { AtelierRoom, AtelierPreparedArt, createInteriorRoom, ValleyWorld } from '../../world';
 import type { DungeonState } from './rules';
 
 type InnVisit=Readonly<{id:InteriorId;data:ReturnType<typeof createInteriorRoom>;returnPos:Readonly<{x:number;y:number}>}>;
 export type AreaId = InteriorId | 'world' | 'dungeon' | typeof VALLEY.id;
 export type ValleyVisit = {
   readonly data: ValleyWorld;
+  readonly studio?:Readonly<{room:AtelierRoom;art:AtelierPreparedArt;dispose:()=>void}>;
   readonly returnPos: Readonly<{ x: number; y: number }>;
   readonly monsters: readonly Monster[];
 };
@@ -36,9 +37,22 @@ export function createActiveArea() {
     current = Object.freeze({ id: VALLEY.id, valley });
     return true;
   }
+  function changeStudio(visit:ValleyVisit,studio:ValleyVisit['studio']){
+    if(valley()!==visit)return false;
+    current=Object.freeze({id:VALLEY.id,valley:Object.freeze({...visit,studio,monsters:Object.freeze([])})});
+    visit.studio?.dispose();
+    return true;
+  }
   function enrollValleyMonster(visit:ValleyVisit,monster:Monster):boolean{
-    if(current.id!==VALLEY.id||current.valley!==visit||visit.monsters.some(m=>m.kind===monster.kind))return false;
+    if(current.id!==VALLEY.id||current.valley!==visit||visit.monsters.some(m=>m.kind===monster.kind && m.fieldBoss===monster.fieldBoss))return false;
     current=Object.freeze({id:VALLEY.id,valley:Object.freeze({...visit,monsters:Object.freeze([...visit.monsters,monster])})});
+    return true;
+  }
+  function leaveKnight(visit:ValleyVisit, knight:Monster):boolean {
+    if(current.id!==VALLEY.id||current.valley!==visit||knight.fieldBoss!=='broken_thread_knight'||
+      !visit.monsters.includes(knight))return false;
+    const monsters=Object.freeze(visit.monsters.filter(m=>m!==knight));
+    current=Object.freeze({id:VALLEY.id,valley:Object.freeze({...visit,monsters})});
     return true;
   }
   /** Same-region terrain revision, not a new encounter or scene lifetime. */
@@ -61,6 +75,7 @@ export function createActiveArea() {
   function reset() {
     const previous = current;
     current = first;
+    if (previous.id === VALLEY.id) previous.valley.studio?.dispose();
     if (previous.id === VALLEY.id) previous.valley.data.surface?.disposeTerrain();
   }
   const id = (): AreaId => current.id;
@@ -68,8 +83,8 @@ export function createActiveArea() {
   const valley = () => current.id === VALLEY.id ? current.valley : null;
   function bounds() {
     const dims = 'inn' in current ? current.inn.data : current.id === 'dungeon' ? current.dungeon.data
-      : current.id === VALLEY.id ? current.valley.data.query : null;
+      : current.id === VALLEY.id ? current.valley.studio?.room ?? current.valley.data.query : null;
     return Object.freeze({ width: dims?.width ?? WORLD, height: dims?.height ?? WORLD });
   }
-  return Object.freeze({ id, inn, enterInn, dungeon, valley, bounds, enterDungeon, enterValley, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
+  return Object.freeze({ id, inn, enterInn, dungeon, valley, bounds, changeStudio, enterDungeon, enterValley, leaveKnight, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
 }

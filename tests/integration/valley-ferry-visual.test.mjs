@@ -104,3 +104,14 @@ test('only the genuine restored lamp has a living wick, but the original halo an
   const gradientParameters=r=>r.gradients.map(({args,stops})=>({args,stops}));
   assert.deepEqual(gradientParameters(a),gradientParameters(b));assert.deepEqual(a.court,b.court);assert.deepEqual(a.labels,b.labels);
 });
+
+test('挑战提示只保留一个完整标签，断剑在屏幕上缘时不露出半行字',async()=>{
+  const {paintKnightApproach}=(await runnerImport(resolve('src/scenes/overworld/valleyPainting.ts'),{configFile:false})).module;
+  const x=(VALLEY.knightBanner.tx+.5)*TILE,y=(VALLEY.knightBanner.tz+.5)*TILE;
+  for(const [dy,label] of [[26,[]],[134,['断剑 · 挑战']],[315,['东南 ↓ 挑战']]]){
+    const labels=[];
+    const ctx={save(){},restore(){},fillRect(){},strokeText(){},fillText(t){labels.push(t)}};
+    paintKnightApproach(ctx,{x:x-240,y:y-dy},{x:480,y:270});
+    assert.deepEqual(labels,label);
+  }
+});

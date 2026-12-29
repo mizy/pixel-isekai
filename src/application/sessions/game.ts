@@ -153,6 +153,8 @@ export function Game(
     session.enterInn=(id)=>atStableStep(()=>commands.enterInn(id))();
     session.exitInn=atStableStep(commands.exitInn);
     session.updateInnPlay=scoped(commands.updateInnPlay);
+    session.chooseEnding = id=>atStableStep(()=>commands.chooseEnding(id))();
+    session.crossStudio = atStableStep(commands.crossStudio);
     session.enterValley = atStableStep(commands.enterValley);
     session.exitValley = atStableStep(commands.exitValley);
     session.commitValleyChoice = choice => atStableStep(() => commands.commitValleyChoice(choice))();
@@ -253,7 +255,7 @@ export function Game(
   session.dispose = () => {
     if (closed) return;
     closed = true;
-    releaseAll('Game cleanup failed', commands.dispose, commands.clearCollision);
+    releaseAll('Game cleanup failed', commands.dispose, commands.clearCollision, ()=>session.valley?.studio?.dispose());
   };
   const update = session.update;
   session.update = (dt) => {

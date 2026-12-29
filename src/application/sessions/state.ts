@@ -314,6 +314,7 @@ export function initialState(
     screenH: H as number,
     viewX: 0,
     viewY: 0,
+    scratchCanvas:devices?.scratchCanvas,
     respawnCanvas: devices?.scratchCanvas?.(24, 32),
   };
 }

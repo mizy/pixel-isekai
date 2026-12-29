@@ -1,5 +1,5 @@
 import type { RigMotion, RigView, RigRegion } from './rig-model';
-import type { WildKind } from '../../data';
+import type { CreatureId } from '../../data';
 type Point = Readonly<{ x: number; y: number }>;
 type Joint = Point &
   Readonly<{ id: string; parent: string | null; angle: number; z: number; part?: string; flip?: boolean }>;
@@ -14,4 +14,4 @@ export type CreatureRig = Readonly<{
   // Two equal links authored along +X, with a terminal marker.
   reach?: Readonly<{ base: string; mid: string; tip: string; span: number; preview: number }>;
 }>;
-export type CreatureSkin = Readonly<{ rig: CreatureRig; image: HTMLImageElement; kind: WildKind }>;
+export type CreatureSkin = Readonly<{ rig: CreatureRig; image: HTMLImageElement; kind: CreatureId }>;

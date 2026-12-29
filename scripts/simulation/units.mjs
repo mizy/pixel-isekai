@@ -39,8 +39,8 @@ function weapon(s) {
     refine = s.refine ?? 0;
   if (D.isHuntWeapon(id)) {
     const hunt = D.readHuntRoll(s.hunt);
-    if (refine || s.roll || s.affix || (s.hunt && !hunt)) throw Error('Invalid hunt weapon');
-    return D.resolveWeaponStats(id, D.defaultWeaponLevels(), undefined, hunt ? { id, hunt } : undefined);
+    if (!Number.isInteger(refine) || refine<0 || refine>D.MAX_REFINE || (refine&&!hunt) || s.roll || s.affix || (s.hunt && !hunt)) throw Error('Invalid hunt weapon');
+    return D.resolveWeaponStats(id, D.defaultWeaponLevels(), undefined, hunt ? { id, hunt, rank:refine } : undefined);
   }
   const build = builds.find(
     (b) => b.id === id && b.refine === refine && b.roll === s.roll && b.affix === s.affix,
@@ -48,7 +48,7 @@ function weapon(s) {
   if (!build || s.hunt) throw Error('Invalid weapon build: ' + id);
   return build.stats;
 }
-export function createUnit(s, id, team, point, rng, cat) {
+export function createUnit(s, id, team, point, rng, cat, imitation) {
   const { type } = s,
     npc = cat.residents.find((n) => n.type === type);
   const hero = type === 'hero',
@@ -208,7 +208,7 @@ export function createUnit(s, id, team, point, rng, cat) {
       : special
         ? { name: special.name }
         : field || king
-          ? { name: cat.region.monsterSpawns.find((x) => (king ? x.wolfKing : x.fieldBoss === field)).name }
+          ? { name: D.FIELD_BOSSES[field]?.name ?? cat.region.monsterSpawns.find((x) => (king ? x.wolfKing : x.fieldBoss === field)).name }
           : {};
     unit = chars.spawnMonster(
       rng,
@@ -220,6 +220,7 @@ export function createUnit(s, id, team, point, rng, cat) {
         ...extra,
         elite: !!(guardian || special || field || king),
         fieldBoss: field,
+        ...(imitation ? {imitation} : {}),
         wolfKing: king,
       },
     );
