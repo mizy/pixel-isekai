@@ -1,6 +1,6 @@
 import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
-  visitSkin, monsterMotion, creatureLayers, creaturePose,
+  visitSkin, monsterMotion, creatureLayers, creaturePose, kingAction,
   sampleActorRig,
   sampleMonsterFrame,
   sampleMonsterAtlas,
@@ -173,9 +173,10 @@ function monsterSprite(
   assets: WorldAtlasAssets,
 ): WorldSprite | null {
   if (actor.type !== 'slime' && actor.type !== 'goblin' && actor.type !== 'forest_wolf' && !wildKind(actor.type)) return null;
-  const image = assets.sprites[monsterSheetKey(actor.type, actor.wolfKing, actor.fieldBoss)] ?? assets.sprites[actor.type];
+  const boss = actor.echo ? 'faceless_puppet' : actor.fieldBoss;
+  const image = assets.sprites[monsterSheetKey(actor.type, actor.wolfKing, boss)] ?? assets.sprites[actor.type];
   if (!image) return null;
-  const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time, actor.fieldBoss);
+  const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time, boss);
   const size = monsterFrameSize(image);
   const pose = monsterMotion(actor.type, actor.facing, actor.animation, actor.fieldBoss, actor.wolfKing);
   return {
@@ -197,6 +198,7 @@ function monsterSprite(
     rotation: pose?.rotation,
     anchorX: 0.5,
     anchorY: SPRITE_FEET_Y / SPRITE_H,
+    ...(actor.echo && { alpha: .48 }),
     sortY: actor.y,
   };
 }
@@ -237,17 +239,13 @@ function proceduralMonsterSprite(
   resolve: MonsterFrameResolver | undefined,
 ): WorldSprite | null {
   if (!resolve) return null;
+  const body = actor.type === 'goblin_king' ? kingAction({ ...actor, ...actor.animation }) : actor.animation;
   const selection = sampleMonsterFrame(
     actor.type,
     {
       dir: actor.facing,
-      moving: actor.animation.moving,
-      animT: actor.animation.animT,
-      attackT: actor.animation.attackT,
-      castT: actor.animation.castT,
-      hurtT: actor.animation.hurtT,
-      flashT: actor.animation.flashT,
-      phase: actor.animation.phase,
+      moving: body.moving, animT: body.animT, attackT: body.attackT, castT: body.castT,
+      hurtT: body.hurtT, flashT: body.flashT, phase: body.phase,
       telegraph: actor.telegraph === true,
     },
     time,
@@ -255,7 +253,7 @@ function proceduralMonsterSprite(
   if (!selection) return null;
   const source = resolve(selection);
   if (!source) return null;
-  const pose = monsterMotion(actor.type, actor.facing, actor.animation);
+  const pose = monsterMotion(actor.type, actor.facing, body);
   return {
     id: actor.id,
     stretch: pose,
@@ -322,9 +320,7 @@ function convertWorldScene(
         const skin = creatureSkin(assets.sprites, actor.creature);
         if (skin) {
           const pose = creaturePose(skin.rig, {
-            ...actor.animation, kind: actor.type as MonsterKind, fieldBoss:actor.fieldBoss,
-            wildReaction:actor.wildReaction, reactionAge:actor.reactionAge,
-            thrustResult:actor.thrustResult, stunT:actor.stunT, attackCd:actor.attackCd, eliteWindup:actor.eliteWindup, wolfKing:actor.wolfKing, secondPounce:actor.secondPounce,
+            ...actor, ...actor.animation, kind: actor.type as MonsterKind,
             dir: actor.facing, x: 0, y: 0,
             targetX: actor.lockX ?? 0, targetY: actor.lockY ?? 0,
           }, snapshot.time);
@@ -337,6 +333,7 @@ function convertWorldScene(
               x: actor.x + layer.x, y: actor.y + layer.y, rotation: layer.rotation, mirrorX: layer.mirrorX,
               width: p.width / skin.rig.density, height: p.height / skin.rig.density,
               anchorX: p.pivotX / p.width, anchorY: p.pivotY / p.height, sortY: actor.y,
+              ...(actor.echo && { alpha: .48 }),
             };
             sprites.push(part);
             if (actor.animation.flashT > 0 && layer.id !== 'root')

@@ -17,8 +17,9 @@ export function simulationCreature(id:CreatureId){
   return Object.hasOwn(variants,id)?variants[id as keyof typeof variants][2]:id;
 }
 // Resolve before base species. Unknown elites must retain their legacy art.
-export function creatureId(m:Readonly<Pick<Monster,'kind'> & Partial<Pick<Monster,'fieldBoss'|'wolfKing'|'elite'|'name'>>>):CreatureId|undefined{
+export function creatureId(m:Readonly<Pick<Monster,'kind'> & Partial<Pick<Monster,'fieldBoss'|'wolfKing'|'elite'|'name'|'echo'>>>):CreatureId|undefined{
   if(m.fieldBoss)return FIELD_BOSSES[m.fieldBoss]?.kind===m.kind?m.fieldBoss:undefined;
+  if(m.echo)return m.kind==='goblin'&&!m.elite?'faceless_puppet':undefined;
   if(m.wolfKing)return m.kind==='forest_wolf'?'wolf_king':undefined;
   if(m.kind==='goblin_king'||m.kind==='eraser')return m.kind;
   if(m.elite){

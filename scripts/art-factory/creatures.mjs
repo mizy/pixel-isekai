@@ -246,7 +246,9 @@ export function validateCreature(rig) {
   for (const id of ['idle', 'walk', 'attack', 'windup', 'hurt']) {
     if (rig.clips.find((c) => c.id === id)?.loop !== ['idle', 'walk'].includes(id)) fail('motion ' + id);
   }
-  for (const id of ['elite_windup', 'elite_attack']) {
-    if (rig.clips.find(c => c.id === id)?.loop) fail('motion ' + id + ' must not loop');
+  for (const { id, loop } of rig.clips) {
+    if (loop && (/^(elite|ring|slam|volley|charge|phase2|(phase2_)?(sword|staff|bow|fist))_(windup|attack)$/.test(id) ||
+        ['melee_attack','charge_stop','summon','phase_roar','recovery','stagger'].includes(id)))
+      fail('motion ' + id + ' must not loop');
   }
 }

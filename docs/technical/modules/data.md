@@ -39,6 +39,10 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 
 ## 表现定义
 
+`KING_TIMING` 汇总地牢首领的前摇、冲锋、接触与收势秒数。`isKingCue` 缩窄表现字段的类型。战斗指令与动画共读时长，选招和命中仍由战斗模块判定。
+
+`studioChallenge('gallery')` 返回挑战中心、严格交互半径及警戒距。`finishedPuppetStroke(fieldBoss, before, after)` 只识别无脸画偶的收招，名额与去重由遭遇所有者负责。`STUDIO_ECHO` 定义纸影位置和零攻击属性。`echo: true` 让普通哥布林底型取画偶皮肤，纸影不带 `fieldBoss`，也不能按名字识别。
+
 从 data 公开入口按名称读取冻结定义。静态行和嵌套数组可共享，动态台词按标量生成冻结列表。定义不保存会话、设备、资源实例或播放位置。
 
 - `TOWN_DIALOGUE.miraClear(2)` 生成带击杀进度的台词。分支和完成动作归 dialogue。

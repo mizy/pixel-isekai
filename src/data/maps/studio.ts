@@ -10,6 +10,18 @@ export const STUDIO = Object.freeze({
     boss:'unfinished_self',x:240,y:126,start:190,hint:'看清临摹起手 · 胜利后走向北侧画布'}),
 } as const);
 export type StudioKey=keyof typeof STUDIO;
+export function studioChallenge(key: Exclude<StudioKey,'foyer'>) {
+  const trial = STUDIO[key];
+  return { x: key === 'gallery' ? trial.start : trial.x, y: key === 'gallery' ? trial.y : trial.start,
+    radius: 24, aggroR: 168 } as const;
+}
+export const STUDIO_ECHO = Object.freeze({
+  x: 180, y: 120, stats: Object.freeze({ hp: 1, dmg: 0, name: '纸影', speed: 0, echo: true as const }),
+});
+/** Only the completed stroke can create a double. The encounter owns capacity and lifetime. */
+export function finishedPuppetStroke(boss: string | undefined, before: number, after: number) {
+  return boss === STUDIO.gallery.boss && before > 0 && after === 0;
+}
 export const ENDINGS=Object.freeze([
   Object.freeze({x:176,y:104,id:'studio_home',name:'归乡',text:'小满把画册递给你。晨星镇的屋檐下，从此多了一个人的影子。'}),
   Object.freeze({x:304,y:104,id:'studio_stay',name:'留在画中',text:'你把名字写回纸上。每个清晨，被擦去的人都会在这里醒来。'}),

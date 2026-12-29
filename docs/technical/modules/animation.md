@@ -106,6 +106,25 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 
 ### 异形骨架与审片
 
+<a id="boss-clips"></a>
+
+#### 首领动作
+
+调用 `creaturePose(rig, actor, time)`，传入本步原始战斗状态即可。例子见[姿态回归](../../../tests/integration/boss-poses.test.mjs)。按剩余模拟秒数或已提交的动作年龄采样非循环片段，帧数和美术预览帧率不决定命中。缺片按下表降级，缺图保留旧资源。表中 `X_*` 代表 `X_windup` 和 `X_attack` 两段。
+
+| 身份 | 动作契约 | 结算与取消 |
+| --- | --- | --- |
+| 石像 `stone_guardian` | `fieldStrike` 读取原锁距，严格小于 18 用 `slam_*`，其余用 `ring_*`，缺片走通用两段 | 前摇 1 秒。选招后玩家跨界仅影响能否命中，半径 30 或内 18 外 54。收招后恢复 1.40 秒 |
+| 哥布林王 `goblin_king` | `slam_*`、`volley_*`、`charge_*` 的前摇依次 0.62、0.50、0.45 秒，缺片走通用两段 | 重砸结算和弹幕生成各是对应 attack 的第 0 帧，随后各播 0.25 秒。冲锋按 0.42 秒剩余量采样，实际夹紧后的末步转入 `charge_stop` 0.20 秒。弹体飞抵不重播发射 |
+| 王的近战与增援 | `melee_attack` 从接触当步播放 0.40 秒，缺片退回 attack。转阶段有援军时 `summon` 优先，缺片或实际无人加入时取 `phase_roar` | 阶段片段最多 0.40 秒，下一招可以提前接管。无独立召唤前摇。容量拦截不提前释放，动作本身不画第二次伤害 |
+| 无脸画偶 `faceless_puppet` | 挑战时的 `imitation` 选 `sword_*`、`staff_*`、`bow_*` 或 `fist_*`，缺片走通用两段。带 `echo` 的纸影可循环播放同名片段，非循环则保持末帧，缺片显示基础姿势 | 前摇 0.70 秒，恢复 1.35 秒。纸影在真身首次收招后出现，1 HP、0 伤害，不共享真身攻击时钟 |
+| 吞色巨兽 `chroma_devourer` | 一阶段用通用两段，二阶段优先 `phase2_*`。受控时 `stagger` 按已失衡时间除以已过与剩余时间之和采样 | 前摇 1 秒，恢复 1.50 秒。下一次锁定才把环从 26–60 切到 16–84。被改写中断的招式不能补伤 |
+| 未完成的自己 `unfinished_self` | 模仿同画偶。二阶段例为 `phase2_bow_attack` → `phase2_attack` → `bow_attack` → `attack`，前摇同序 | 前摇 0.80 秒，恢复 1.30 秒。二阶段墨痕和模仿共用原判定，不因有两个区域重复计伤 |
+
+除地牢王外，上表攻击段共 0.40 秒，剩 0.10 秒时结算。17 帧片段接触键在第 12 帧，编号从 0 开始。正常收招后的 `recovery` 只在静止、未受创、冷却有效时使用，缺片仍能正常作战。画室读取 `fieldBoss` 和本次锁定的 `bossPhase`，半血线含等号，绝不使用随机外观相位 `phase`。具体配方见[工厂说明](../../../.agents/skills/pixel-art-factory/references/creatures.md#boss-duels)。
+
+#### 通用采样
+
 `sampleCreature(rig, pose)` 从只读关节树按父子关系求解局部运动，复用人物轨道插值，最后按深度排序。脚底是原点，左向只镜像一次。`paintCreature(ctx, skin, pose, x, y, scale, debug)` 可独立预览动作与挂点。配方与部件协议见[美术工厂](../../../.agents/skills/pixel-art-factory/references/creatures.md)。
 
 回放传入 `paintMonsterAction(ctx, sheets, m, opts, skin)`，仅匹配同种野怪时替换身体，原特效与战斗判定保留。动作来自 `creaturePose(skin.rig, m, opts.time)`，按真实蓄力、攻击、受击和步态取样。尾刺按锁点执行双节等长逆运动学。未传皮肤继续走原图集，传入空 sheets 的 GPU 覆盖层不会重复绘制身体。图片由调用者持有，切换时释放原引用，无订阅和全局注册。本地游戏和普通回放默认使用 assets 已注册的皮肤，审片时可显式传入同种候选。Canvas 与 WebGPU 均读取 `creatureLayers(rig, pose)` 的关节顺序、朝向、贴图区域和旋转。

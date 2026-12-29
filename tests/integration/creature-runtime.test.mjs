@@ -19,7 +19,7 @@ test('every registered rig has a valid hierarchy and matches the staged texture 
   }
 });
 
-async function load(t, bad) {
+async function load(t, bad, runtime = ports) {
   for (const [key, value] of Object.entries({
     __FIELD_BOSS_SHEETS__: JSON.parse(config.define.__FIELD_BOSS_SHEETS__),
     document: { createElement: () => ({ getContext: () => ({ fillRect() {} }) }) },
@@ -43,7 +43,7 @@ async function load(t, bad) {
     Object.defineProperty(globalThis, key, { value, configurable: true });
     t.after(() => (prev ? Object.defineProperty(globalThis, key, prev) : delete globalThis[key]));
   }
-  return (await ports.loadAssets()).sprites;
+  return (await runtime.loadAssets()).sprites;
 }
 const frame = (m, sprites) =>
   ports
@@ -189,4 +189,85 @@ test('snapshot cache observes a new lock even at identical position and animatio
   m.targetX = 112;
   assert.equal(read(source).actors[1].lockX, -18);
   assert.equal(first.lockX, 18);
+});
+
+test('production snapshot and canvas share boss clocks, including unregistered optional clips and hammer fallback', async t => {
+  // Use a separate Vite module graph and the existing test texture. Do not
+  // expose a skin setter or register this timing probe in the game library.
+  const entry = registry.broken_thread_knight;
+  const rig = structuredClone(entry.rig);
+  const add = (id, from) => rig.clips.push({ ...rig.clips.find(c => c.id === from), id });
+  for (const id of ['ring_windup','phase2_windup','volley_windup']) add(id,'windup');
+  for (const id of ['slam_attack','volley_attack','phase2_bow_attack','charge_attack','stagger']) add(id,'attack');
+  add('echo','idle');
+  const ids = ['goblin_king','stone_guardian','chroma_devourer','unfinished_self','faceless_puppet'];
+  const entries = Object.fromEntries(ids.map(k => [k,{ ...entry,rig }]));
+  const { module: runtime } = await runnerImport(resolve('tests/integration/creature-ports.ts'), {
+    configFile:false,
+    plugins:[{name:'clock-probe', enforce:'pre', load(id) {
+      if(id.endsWith('/src/assets/atlases/creatures.json')) return JSON.stringify(entries);
+    }}],
+  });
+  const sprites = await load(t, null, runtime);
+  const reader = runtime.createSnapshotReader();
+  const king = monster(1,'goblin_king');
+  const field = fieldBoss => monster(1,'goblin',{fieldBoss,elite:true});
+  const statue=field('stone_guardian'), self=field('unfinished_self'), beast=field('chroma_devourer');
+  const source = {
+    sceneId:'world',tick:1,time:2.5,camera:{x:0,y:0},viewport:{width:480,height:270},
+    player:playerAt(),npcs:[],monsterId:()=>1,projectiles:[],
+  };
+  let previous;
+  for (const [m, changes, clip, frame] of [
+    [king,{bossMove:'volley',bossTelegraph:.25},'volley_windup',8],
+    [king,{bossTelegraph:.125},'volley_windup',12],
+    [king,{bossTelegraph:0,bossMove:null,wildReaction:'volley_attack',reactionAge:.125},'volley_attack',8],
+    [king,{wildReaction:undefined,reactionAge:undefined,bossSlamT:.125},'slam_attack',8],
+    [king,{bossSlamT:0,bossChargeT:.105},'charge_attack',12],
+    [statue,{castT:.5,targetX:statue.x+18,targetY:statue.y},'ring_windup',8],
+    [statue,{targetX:statue.x+17.9},'windup',8],
+    [self,{attackT:.1,bossPhase:1,imitation:'弓'},'attack',12],
+    [self,{bossPhase:2},'phase2_bow_attack',12],
+    [self,{imitation:'剑'},'attack',12],
+    [beast,{bossPhase:2,castT:.5},'phase2_windup',8],
+    [beast,{castT:0,wildReaction:'stagger',reactionAge:.5,stunT:.5},'stagger',8],
+    [monster(1,'goblin'),{echo:true},'echo',null],
+  ]) {
+    for (const [key,value] of Object.entries(changes))
+      Object.defineProperty(m,key,{configurable:true,enumerable:false,value});
+    const snap=reader({...source,monsters:[m]}), actor=snap.actors[1];
+    assert.notEqual(actor,previous);
+    previous=actor;
+    assert.equal(reader({...source,monsters:[m]}).actors[1], actor);
+    const skin=runtime.creatureSkin(sprites,actor.creature);
+    assert.ok(skin,actor.creature);
+    const pose=runtime.creaturePose(skin.rig,m,source.time);
+    assert.equal(pose.clip,clip);
+    if(frame!=null)assert.ok(Math.abs(pose.frame-frame)<1e-6,clip+' frame '+pose.frame);
+    const expected=runtime.creatureLayers(skin.rig,pose);
+    const gpu=runtime.buildWorldSceneInput(queryOf(snap),{...FAKE_ASSETS,sprites}).sprites
+      .filter(s=>s.id.startsWith('monster:1')).sort((a,b)=>a.id<b.id?-1:1);
+    const angles=[], draws=[];
+    const ctx={globalAlpha:1,rotate:r=>angles.push(r),drawImage:i=>draws.push(i)};
+    for (const k of ['scale','translate','save','restore','fillRect']) ctx[k]=()=>{};
+    const opts={camX:0,camY:0,time:source.time};
+    runtime.paintMonsterAction(ctx,sprites,m,opts);
+    assert.equal(gpu.length,expected.length);
+    assert.equal(draws.length,expected.length);
+    for(const [i,layer] of expected.entries()){
+      assert.equal(draws[i],skin.image);
+      assert.equal(gpu[i].texture.source,skin.image);
+      assert.equal(angles[i],layer.rotation);
+      assert.equal(gpu[i].rotation,layer.rotation);
+      assert.equal(gpu[i].alpha??1,m.echo ? .48 : 1);
+    }
+  }
+  const slam=monster(2,'goblin_king',{bossSlamT:.25});
+  const opts={camX:0,camY:0,time:0};
+  const ops=[];
+  const canvas=new Proxy({globalAlpha:1},{get:(c,key)=>c[key]??(()=>ops.push(key))});
+  runtime.paintMonsterAction(canvas,null,slam,opts,runtime.creatureSkin(sprites,'goblin_king'));
+  assert.equal(ops.length,0,'GPU overlay cannot draw a second hammer');
+  runtime.paintMonsterAction(canvas,null,slam,opts);
+  assert.ok(ops.includes('fillRect'),'missing king layer preserves the original hammer');
 });

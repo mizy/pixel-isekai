@@ -59,19 +59,32 @@ export function auditCreature(item) {
         sample({ dir, frame: f, clip: c.id, target });
       if (c.id === 'attack') sample({ dir, frame: 0.75 * (c.frames - 1), clip: c.id, target });
     }
-  const hits = [];
+  const hits = [], motions = new Map();
   if (item.duel) {
     const r = decode(item.duel);
+    const direct = new Set(item.duel.events
+      .filter(e => e.actor === 1 && e.target === 0 && e.kind === 'hit' && e.value > 0).map(e => e.tick));
     let hp = r.seek(0)[0].hp;
     for (let tick = 0; tick < item.duel.frames.length; tick++) {
-      const [hero, enemy] = r.seek(tick);
+      const units = r.seek(tick), [hero, enemy] = units;
       if (creatureId(enemy) !== item.kind) throw Error('Wrong replay creature');
       const pose = creaturePose(rig, enemy, tick / item.duel.hz);
       sample(pose);
-      if (hero.hp < hp) hits.push({ tick, damage: hp - hero.hp, clip: pose.clip });
+      if (!motions.has(pose.clip)) motions.set(pose.clip, tick);
+      for (const actor of units) {
+        if (!actor.echo || actor.hp <= 0) continue;
+        if (creatureId(actor) !== item.kind || actor.fieldBoss) throw Error('Wrong replay echo');
+        const echo = creaturePose(rig, actor, tick / item.duel.hz);
+        sample(echo);
+        if (!motions.has(echo.clip)) motions.set(echo.clip, tick);
+      }
+      // Only count a committed strike from the reviewed actor. A summoned
+      // guard can damage the same player without proving a boss contact.
+      if (hero.hp < hp && direct.has(tick)) hits.push({ tick, damage: hp - hero.hp, clip: pose.clip });
       hp = hero.hp;
     }
     if (!hits.length) throw Error('No hit in duel ' + item.id);
   }
-  return { id: item.id, actions: rig.clips.length, checks, hits, maxError: rig.reach ? maxError : null };
+  return { id: item.id, actions: rig.clips.length, checks, hits, motions: Object.fromEntries(motions),
+    maxError: rig.reach ? maxError : null };
 }

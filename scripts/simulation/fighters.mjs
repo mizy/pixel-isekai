@@ -133,6 +133,14 @@ export function battleHost(g) {
       a.stats.kills++;
       b.meta.defeated = g.tick;
       g.event('death', a, b);
+      if (b.fieldBoss === D.STUDIO.gallery.boss) {
+        for (const echo of g.units) {
+          if (!echo.echo || echo.parent !== b.id || echo.dead) continue;
+          monsters.defeat(echo, true);
+          echo.meta.defeated = g.tick;
+          g.event('dismiss', b, echo);
+        }
+      }
     }
     return dmg;
   }

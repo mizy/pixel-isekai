@@ -173,6 +173,7 @@ test('windup holds the last volley slot across sync and frees it on scene cancel
   g.execBossMove(boss);
   assert.deepEqual([g.projectiles.length, g.entities.projectileCount(), boss.bossMove, boss.bossTelegraph],
     [1016, 1016, 'volley', 0.1]);
+  assert.equal(boss.wildReaction, undefined);
   g.resetScene();
   assert.equal(g.projectiles.length, 0);
   g.entities.sync(g.monsters, g.projectiles, g.dungeon.monsters);
@@ -182,6 +183,7 @@ test('windup holds the last volley slot across sync and frees it on scene cancel
   assert.equal(g.projectiles.length, 1024);
   assert.ok(g.projectiles.every(p => p.owner === 'enemy'));
   assert.equal(boss.bossMove, null);
+  assert.deepEqual([boss.wildReaction, boss.reactionAge], ['volley_attack', 0]);
 });
 
 test('a phase with only one free monster slot waits for both guards, then commits once', t => {
@@ -191,10 +193,12 @@ test('a phase with only one free monster slot waits for both guards, then commit
   g.updateBoss(boss, 0.1, true);
   g.bossPhaseShift(boss);
   assert.deepEqual([boss.bossPhase, g.dungeon.monsters.length, g.entities.monsterCount()], [1, 1, 1023]);
+  assert.equal(boss.wildReaction, undefined);
   g.monsters.pop();
   g.entities.sync(g.monsters, [], g.dungeon.monsters);
   g.updateBoss(boss, 0.1, true);
   assert.deepEqual([boss.bossPhase, g.dungeon.monsters.length, g.entities.monsterCount()], [2, 3, 1024]);
+  assert.deepEqual([boss.wildReaction, boss.reactionAge], ['summon', 0]);
   const previous = g.dungeon.monsters;
   g.dungeon.data.monsterSpawns = Array(3).fill({ kind: 'slime', x: 1, y: 1 });
   g.resetDungeonMonsters();
@@ -204,6 +208,7 @@ test('a phase with only one free monster slot waits for both guards, then commit
   g.resetDungeonMonsters();
   assert.equal(g.entities.monsterCount(), 1024);
   assert.equal(g.entities.monsterTracked(boss), false);
+  assert.deepEqual([boss.wildReaction, boss.reactionAge], [undefined, undefined]);
   assert.notEqual(g.dungeon.boss, boss);
 });
 

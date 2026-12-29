@@ -47,6 +47,8 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 
 ## 锁定、受击与地牢遭遇
 
+地牢 `bossAction` 和 `bossMoveEffect` 读取 `data.KING_TIMING`。冲锋预览和最终步仍使用同一固定步长，动作时长不能用来推算一次额外接触。召援归阶段切换，攻击选择不返回独立召唤招式。
+
 - 冲锋蓄力时从 combat 公开入口调用 `const { radius, centers, extent } = bossChargePreview(boss, data.width, data.height)`。传地牢世界宽高和当前首领的世界坐标、已锁定的 bossChargeX / bossChargeY。只在有效冲锋蓄力时查询，若被打断，渲染端随原预警一起撤掉。查询无状态，无需订阅或清理。
 - `centers` 是每步移动后的世界坐标，不含起点。与 `stepCharge` 共用逐轴夹紧的位移计算，保留撞墙后沿墙滑动、角落重复点和最后一个完整步。0.42 秒在 60 Hz 下产生 26 个判定中心。无阻挡水平位移约 82.33 像素。蓄力期间若起点受外力移动，应从最新坐标重算。
 - 每个中心距严格小于 `radius`（23 世界像素）才可能命中，圆周安全，同一冲锋只伤害一次。绘制离散圆盘并集可避免直线外扩掩盖夹紧后的折点。以首领为中心的方形纹理半宽取 `extent`，已含判定半径并向上取整，描边与抗锯齿余量由渲染端另加。Canvas 和 GPU 应消费同一查询结果。可运行 `node --test tests/integration/encounters.test.mjs` 核对。

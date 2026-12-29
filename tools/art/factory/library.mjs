@@ -170,14 +170,24 @@ export function replayView(canvas, { assets, replay: data }, skin) {
   return (item, seconds) => {
     if (!skin && residentCell(assets.actors, { id: item.actor, portrait: 0 }) !== item.cell)
       throw Error('Actor identity shadowed');
-    const tick = Math.min(seconds * data.hz, data.frames.length - 1);
+    // Selecting frame N converts it to seconds first. Keep exact seeks
+    // on N even when (N / hz) * hz is one floating-point step below N.
+    const atFrame = Math.min(seconds * data.hz, data.frames.length - 1);
+    const tick = Math.abs(atFrame - Math.round(atFrame)) < 1e-7 ? Math.round(atFrame) : atFrame;
     const units = skin
       ? at(tick)
       : at(tick).map((u, i) => (i ? u : { ...u, npc: true, type: 'npc:' + item.actor }));
+    // Frame the actual duel during a long kite or a charge. Keep the
+    // fixed inspection camera for the original short open-arena pairs.
+    const [hero, enemy] = units;
+    const king = item.duelCase === 'phases';
+    const follow = king || data.map.name?.startsWith('studio-');
+    const width = follow ? Math.max(210, Math.abs(hero.x - enemy.x) + 104) : 210;
+    const height = follow ? Math.max(116, Math.abs(hero.y - enemy.y) + (king ? 138 : 104)) : 116;
     paint(tick, units, {
-      x: 240,
-      y: 135,
-      scale: Math.min(canvas.clientWidth / 210, canvas.clientHeight / 116),
+      x: follow ? (hero.x + enemy.x) / 2 : 240,
+      y: follow ? (hero.y + enemy.y) / 2 - (king ? 39 : 15) : 135,
+      scale: Math.min(canvas.clientWidth / width, canvas.clientHeight / height),
       follow: 0,
     });
   };

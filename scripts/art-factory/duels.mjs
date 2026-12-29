@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { decode } from '../../tools/replay/decoder.mjs';
 import { chars, data } from '../simulation/rules.mjs';
+import { bossDuel } from './boss-duels.mjs';
 
 const pairs = Object.freeze({
   ruin_acolyte: checkShardPair,
@@ -31,6 +32,9 @@ export function validateAfterLock(kind, input) {
 // These attacks deliberately miss the locked center. Only the hero's stick
 // changes between trials. Both files come straight from the fixed-step engine.
 export function creatureDuels(simulator, item) {
+  if (item.duelAfterLock !== undefined) validateAfterLock(item.kind, item.duelAfterLock);
+  const boss = bossDuel(simulator, item);
+  if (boss) return { duel: boss };
   const [dx, dy] = item.duelOffset ?? [-18, 0];
   const play = (input) =>
     simulator.run(
@@ -46,7 +50,6 @@ export function creatureDuels(simulator, item) {
       { replay: true },
     ).replay;
   const { kind, duelAfterLock } = item;
-  if (duelAfterLock !== undefined) validateAfterLock(kind, duelAfterLock);
   if (!Object.hasOwn(pairs, kind)) return { duel: play() };
   const center = play();
   const lock = firstLock(center);

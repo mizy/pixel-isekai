@@ -1,4 +1,4 @@
-import { imitationStance, STUDIO, studioProgress } from '../../data';
+import { finishedPuppetStroke, imitationStance, STUDIO, STUDIO_ECHO, studioChallenge, studioProgress } from '../../data';
 import { huntQuality, FIELD_BOSSES, COLOR, TILE, VALLEY, VALLEY_HUNTS, wildKind, monsterBase, VALLEY_GUARD, VALLEY_GUARD_MARK, type Monster } from '../../data';
 import { monsterTurn } from '../../characters';
 import { sessionPort } from './ports';
@@ -48,13 +48,13 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
     const visit=session.valley,key=visit?.studio?.room.key;
     if(!visit||!key||key==='foyer'||visit.monsters.length||session.mode!=='play')return false;
     const trial=STUDIO[key],spec=FIELD_BOSSES[trial.boss];
-    const x=key==='gallery'?trial.start:trial.x,y=key==='gallery'?trial.y:trial.start;
-    if(Math.hypot(session.player.x-x,session.player.y-y)>=24||!session.entities.canSpawnMonsters(1))return false;
+    const {x,y,radius,aggroR}=studioChallenge(key);
+    if(Math.hypot(session.player.x-x,session.player.y-y)>=radius||!session.entities.canSpawnMonsters(1))return false;
     const weapon=session.gear.read().equipment.weapon;
     const stance=imitationStance(weapon);
     const name=key==='deep'?spec.name:spec.name+' · '+stance;
     const m=session.createMonster(spec.kind,trial.x,trial.y,'normal',{
-      elite:true,name,imitation:stance,fieldBoss:trial.boss,aggroR:168,attackCd:0,
+      elite:true,name,imitation:stance,fieldBoss:trial.boss,aggroR,attackCd:0,
     });
     if(session.areas.enrollValleyMonster(visit,m))return true;
     session.entities.releaseMonster(m);
@@ -63,7 +63,7 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
   function conjureEcho(){
     const visit=session.valley;
     if(!visit?.studio||visit.monsters.length!==1||!session.entities.canSpawnMonsters(1))return;
-    const echo=session.createMonster('goblin',180,120,'normal',{hp:1,dmg:0,name:'纸影',speed:0});
+    const echo=session.createMonster('goblin',STUDIO_ECHO.x,STUDIO_ECHO.y,'normal',STUDIO_ECHO.stats);
     if(!session.areas.enrollValleyMonster(visit,echo))session.entities.releaseMonster(echo);
   }
   // Enroll once per visit, even for a cleared pocket. Never replace the guard.
@@ -108,9 +108,9 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
         distance(session.player,home)<=VALLEY_GUARD.leash;
       const sight=near?session.player:null;
       const turn=monsterTurn(m,sight,dt,{behavior:()=>session.rng.behavior()},(visit.studio?.room??visit.data.query).circleBlocked);
-      const echo=m.fieldBoss==='faceless_puppet'&&m.attackT>0;
+      const before=m.attackT;
       if(!turn||!actions.worldTurn(turn,visit.studio?.room??visit.data))continue;
-      if(echo&&!m.attackT)conjureEcho();
+      if(finishedPuppetStroke(m.fieldBoss,before,m.attackT))conjureEcho();
       if(turn.shots?.length&&sight){
         const shots=turn.shots;
         const volley=session.entities.spawnProjectiles(shots.length,i=>({

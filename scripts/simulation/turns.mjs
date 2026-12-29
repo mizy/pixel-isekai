@@ -75,11 +75,12 @@ function king(g, a, b) {
   boss.activate();
   if (s.shifted) {
     boss.shift(s.phase);
-    boss.resetPhase(C.PHASE_RESET.bossActT);
     g.event('phase', a, b, s.phase);
+    const before = g.units.length;
     const n = C.phaseReinforcements(g.units.filter((v) => !v.dead && v.parent === a.id).length);
     for (let i = 0; i < n; i++)
       g.summon(a, C.reinforcementPoint({ x: a.homeX, y: a.homeY }, i, g.rng.behavior()));
+    boss.resetPhase(C.PHASE_RESET.bossActT, g.units.length - before);
   }
   boss.timers(s.timers);
   if (s.kind === 'telegraph') {
@@ -154,7 +155,9 @@ function monster(g, a, b) {
   if (!a.castT && turn.state.castT > 0) g.event('lock', a, b, turn.state.castT);
   const { step, shots } = turn;
   const actions = g.monsters.actions(a);
+  const before = a.attackT;
   if (!actions.worldTurn(turn, g.collision)) return;
+  if (D.finishedPuppetStroke(a.fieldBoss, before, a.attackT)) g.echo(a);
   if (shots?.length && g.capacity(shots.length))
     for (const shot of shots)
       g.launch(a, { ...shot, owner: 'enemy', kind: a.kind === 'ruin_acolyte' ? 'shard' : 'orb', dmg: a.dmg });
@@ -218,7 +221,7 @@ function command(g, a) {
   } else monster(g, a, b);
 }
 export function advance(g, a) {
-  if (a.dead) return;
+  if (a.dead || a.echo) return;
   if (a.human) {
     const cmd = command(g, a);
     a.command = cmd;

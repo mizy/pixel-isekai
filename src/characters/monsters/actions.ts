@@ -1,4 +1,4 @@
-import { FIELD_BOSSES, wildKind } from '../../data';
+import { FIELD_BOSSES, isKingCue, wildKind } from '../../data';
 import type { Monster } from '../../data';
 import { facing } from '../appearance/facing';
 import { monsterStride, type MonsterStep } from '../behavior/actions/travel';
@@ -157,7 +157,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if(m.kind==='shell_beetle') react(guarded && m.castT>0?'guard_tremble':undefined);
     else if (m.fieldBoss === 'broken_thread_knight' && m.castT > 0 && guarded !== undefined)
       react(guarded ? 'front_guard' : 'rear_hit');
-    else if(m.wildReaction && m.wildReaction !== 'elite_attack') react(undefined);
+    else if(m.wildReaction && m.wildReaction !== 'elite_attack' && m.wildReaction !== 'stagger' &&
+      !isKingCue(m.wildReaction)) react(undefined);
     m.lastCrit = crit;
     return true;
   }
@@ -186,7 +187,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   }
 
   function interruptStrike() {
-    if (m.wildReaction === 'elite_attack' || isKnightHit(m.wildReaction)) react(undefined);
+    if (m.fieldBoss === 'chroma_devourer') react('stagger');
+    if (m.wildReaction === 'elite_attack' || isKnightHit(m.wildReaction) || isKingCue(m.wildReaction)) react(undefined);
     if ((m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (m.kind !== 'forest_wolf' && !m.fieldBoss && !wildKind(m.kind)) return;
     if (m.fieldBoss==='broken_thread_knight' && (m.castT>0||m.attackT>0))
@@ -204,6 +206,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     write('stunT', Math.max(m.stunT ?? 0, stun));
     if (stun > 0) interruptStrike();
     if (interrupt) {
+      if (isKingCue(m.wildReaction)) react(undefined);
       m.bossTelegraph = 0;
       m.bossMove = null;
     }

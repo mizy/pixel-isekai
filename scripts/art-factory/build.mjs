@@ -27,6 +27,12 @@ export async function assemble(file, dir) {
     if (!Number.isSafeInteger(seed)) throw Error('Expected integer seed');
     mkdirSync(dest);
     const entry = { id: item.id, type, name: item.name };
+    if (item.duelCase !== undefined) {
+      if (type !== 'creature') throw Error('Invalid duelCase');
+      const { validateDuelCase } = await import('./boss-duels.mjs');
+      validateDuelCase(item);
+      entry.duelCase = item.duelCase;
+    }
     if (item.duelAfterLock !== undefined) {
       if (type !== 'creature') throw Error('Invalid duelAfterLock');
       const { validateAfterLock } = await import('./duels.mjs');

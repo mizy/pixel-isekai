@@ -1,4 +1,5 @@
 import type { WildKind } from '../monsters/wild';
+import type { KingCue } from '../animations/frames';
 export type Dir = 'down' | 'up' | 'left' | 'right';
 export type SpriteName =
   | 'hero'
@@ -116,7 +117,9 @@ export interface Monster extends AnimState {
   wolfKing?: boolean;
   fieldBoss?: FieldBoss;
   /** One-shot visual cue on the simulation clock. Never a damage or AI input. */
-  wildReaction?: 'crash_stop' | 'side_return' | 'guard_tremble' | 'elite_attack' | 'front_guard' | 'rear_hit';
+  wildReaction?: 'crash_stop' | 'side_return' | 'guard_tremble' | 'elite_attack' | 'front_guard' | 'rear_hit' | 'stagger' | KingCue;
+  /** The paper double has a puppet skin but stays a non-attacking ordinary target. */
+  echo?: true;
   reactionAge?: number;
   thrustResult?: 'miss'|'parried';
   imitation?: '拳'|'棍'|'剑'|'弓';

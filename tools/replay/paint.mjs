@@ -270,7 +270,9 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
     const size = Math.max(8, 10 / s);
     for (const { m, top, width } of labels.sort((a, b) => b.top - a.top)) {
       const color = colors.get(m.team);
-      const text = m.id === follow || live.length <= 5 ? m.name.split('·').at(-1) : '';
+      // In the studio the suffix is the copied weapon, not the actor's name.
+      const showName = m.id === follow || live.length <= 5;
+      const text = !showName ? '' : m.fieldBoss && m.imitation ? m.name : m.name.split('·').at(-1);
       const w = Math.max(width, text.length * size);
       const h = text ? size + 10 : 7;
       let y = top;

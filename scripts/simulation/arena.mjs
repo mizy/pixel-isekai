@@ -12,17 +12,21 @@ export const maps = [
   'valley',
   'valley-broken',
   'dungeon',
+  'studio-gallery',
+  'studio-deep',
+  'studio-finale',
 ];
 export function createArena(name, region) {
   if (!maps.includes(name)) throw Error('Unknown map: ' + name);
-  const query =
+  const room = name.startsWith('studio-') ? world.createAtelierRoom(name.slice(7)) : null;
+  const query = room ?? (
     name === 'world'
       ? region
       : name === 'dungeon'
         ? world.createDungeonQuery()
         : name.startsWith('valley')
           ? world.createValleyQuery(name === 'valley')
-          : null;
+          : null);
   const { width, height } =
     query ?? (name === 'large' ? { width: 1024, height: 640 } : { width: 512, height: 320 });
   const walls =
@@ -58,7 +62,8 @@ export function createArena(name, region) {
     const n = Math.ceil(Math.hypot(dx, dy) / 3),
       x = a.x,
       y = a.y;
-    for (let i = 0; i < n; i++) {
+    if (room) room.moveWithCollision(a, dx, dy, r);
+    else for (let i = 0; i < n; i++) {
       if (!blocked(a.x + dx / n, a.y, r)) a.x += dx / n;
       if (!blocked(a.x, a.y + dy / n, r)) a.y += dy / n;
     }
@@ -128,5 +133,5 @@ export function createArena(name, region) {
     return { name, width, height, walls, cells };
   }
   const origin = query?.entry ?? query?.bossSpawn ?? query?.playerSpawn ?? { x: width / 2, y: height / 2 };
-  return { width, height, blocked, clear, move, waypoint, spot, snapshot, origin };
+  return { width, height, studio: room?.key, blocked, clear, move, waypoint, spot, snapshot, origin };
 }

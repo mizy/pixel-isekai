@@ -161,15 +161,19 @@ function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
 export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2], opts: Draw[3], skin?:CreatureSkin) {
   const x = m.x - opts.camX,
     y = m.y - opts.camY - launchHeight(m);
-  const body = m.kind === 'goblin_king' ? kingAction(m) : m;
   const id=creatureId(m);
-  skin ??= sheets && id ? creatureSkin(sheets,id) : undefined;
+  if (skin?.kind !== id) skin = sheets && id ? creatureSkin(sheets, id) : undefined;
+  // A paper double has the same fallback sheet as the original. Opacity
+  // and the display identity apply equally to the scene and the replay.
+  if (m.echo) { c.save(); c.globalAlpha *= .48; }
   if (sheets && skin && skin.kind===id) {
     c.save();
     if(m.flashT>0)c.filter='brightness(1.7)';
     paintCreature(c,skin,creaturePose(skin.rig,m,opts.time),x,y);
     c.restore();
   } else if (sheets) {
+    const body = m.kind === 'goblin_king' ? kingAction(m)
+      : m.echo ? { ...m, fieldBoss:'faceless_puppet' as const } : m;
     const pose = monsterMotion(m.kind, m.dir, body, m.fieldBoss, m.wolfKing);
     if (pose) {
       c.save();
@@ -181,8 +185,9 @@ export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2
     drawMonsterSprite(c, sheets, body, opts);
     if (pose) c.restore();
   }
-  if (m.kind === 'goblin_king') paintHammer(c, m, x, y);
-  else accent(c, m, x, y);
+  if (m.echo) c.restore();
+  else if (m.kind !== 'goblin_king') accent(c, m, x, y);
+  else if (skin?.kind !== id) paintHammer(c, m, x, y);
 }
 
 export function paintKnightThrust(ctx:CanvasRenderingContext2D,

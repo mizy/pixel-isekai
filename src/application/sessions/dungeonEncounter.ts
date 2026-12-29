@@ -231,7 +231,7 @@ export function createDungeonEncounter(
       }));
     }
     d.monsters.push(...adds);
-    boss.resetPhase(PHASE_RESET.bossActT);
+    boss.resetPhase(PHASE_RESET.bossActT, adds.length);
     session.glitchT = 0.5;
     present(() => session.audio.play('hurt'));
     present(() => session.burst(m.x, m.y - 20, '#ff7a5a', 22));

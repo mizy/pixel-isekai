@@ -1012,7 +1012,10 @@ flowchart TD
   Registered --> Registry["assets/atlases · 按角色格号与动作登记"]
   Registry --> Library["assets · 资源租期内的图集与骨骼只读索引"]
   Enemies["assets/atlases/creatures.json · 按独立战斗身份登记"] --> Library
-  Monsters["characters/monsters · 提交动作、更新与取消"] --> Frame["只读场景快照或仿真回放帧"]
+  Core["data · 首领时钟、挑战位置和纸影条件"] --> Monsters["characters/monsters · 提交动作、更新与取消"]
+  Factory["scripts/art-factory/boss-duels.mjs · 初始配装、位置和输入"] --> Sim["scripts/simulation · 原生战斗和画室碰撞"]
+  Sim --> Monsters
+  Monsters --> Frame["只读场景快照或仿真回放帧"]
   Library --> Sampling["animation/skeletal · creaturePose"]
   Frame --> Sampling
   Sampling --> Display
