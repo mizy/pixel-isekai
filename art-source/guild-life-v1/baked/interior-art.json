@@ -1,0 +1,239 @@
+{
+  "schema": "pixel-isekai.guild-life-art.v1",
+  "scope": "standalone-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "sources": [
+    {
+      "file": "original-atlas.png",
+      "sha256": "d4e3657aa340af80cf1b2cb7a4eab53f6e2e89948f58c52e730e64a05694a71e"
+    }
+  ],
+  "assets": [
+    {
+      "id": "guild_v2_desk_bell",
+      "kind": "prop",
+      "source": 0,
+      "sourceBBox": [
+        88,
+        105,
+        260,
+        260
+      ],
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "artWidth": 12,
+      "artHeight": 12,
+      "pad": 2,
+      "anchor": {
+        "x": 8,
+        "y": 14
+      },
+      "file": "guild_v2_desk_bell.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "d7ba09e7c5a65a7975a71636b9909d8e44dbdb5a4a310c9365089677acb7bef0"
+    },
+    {
+      "id": "guild_v2_closed_ledger",
+      "kind": "prop",
+      "source": 0,
+      "sourceBBox": [
+        447,
+        74,
+        351,
+        298
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 24,
+      "artWidth": 24,
+      "artHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 22
+      },
+      "file": "guild_v2_closed_ledger.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "00145c9fc3b858813a40312d71e07c659d6a0a05d44724c1f145597c1ef7e37b"
+    },
+    {
+      "id": "guild_v2_notice_board",
+      "kind": "wall-decor",
+      "source": 0,
+      "sourceBBox": [
+        864,
+        34,
+        373,
+        347
+      ],
+      "logicalWidth": 54,
+      "logicalHeight": 51,
+      "artWidth": 50,
+      "artHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 27,
+        "y": 49
+      },
+      "file": "guild_v2_notice_board.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "20d3e14cdbb37db0a14321bf8bb0049ab53b580ec8437ccc5a93ae23301fc883"
+    },
+    {
+      "id": "guild_v2_waiting_bench",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        14,
+        509,
+        391,
+        255
+      ],
+      "logicalWidth": 52,
+      "logicalHeight": 35,
+      "artWidth": 48,
+      "artHeight": 31,
+      "pad": 2,
+      "anchor": {
+        "x": 26,
+        "y": 33
+      },
+      "file": "guild_v2_waiting_bench.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "c1b636e8a7cca56b21c5deb4ec3f6792025a329cf428bffd6586c7c223e23abe"
+    },
+    {
+      "id": "guild_v2_strategy_table",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        426,
+        474,
+        409,
+        294
+      ],
+      "logicalWidth": 68,
+      "logicalHeight": 50,
+      "artWidth": 64,
+      "artHeight": 46,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 48
+      },
+      "file": "guild_v2_strategy_table.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "01dfb781f48c37d684b9a726113daf2e4355404a2ae2359924f8facef2f918f9"
+    },
+    {
+      "id": "guild_v2_scroll_archive",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        868,
+        421,
+        367,
+        362
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 46,
+      "artWidth": 43,
+      "artHeight": 42,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 44
+      },
+      "file": "guild_v2_scroll_archive.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "e1ce3203c06c1ab454e15a6c71d5c3297f98dd957ceb0eda62010075c25d64fb"
+    },
+    {
+      "id": "guild_v2_book_archive",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        29,
+        834,
+        377,
+        390
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 48,
+      "artWidth": 43,
+      "artHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 46
+      },
+      "file": "guild_v2_book_archive.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "6dd31ccff85aaf11d063621662e794a7e133e6c5e63f9127bf75f741797c09e5"
+    },
+    {
+      "id": "guild_v2_dispatch_crate",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        442,
+        862,
+        350,
+        345
+      ],
+      "logicalWidth": 33,
+      "logicalHeight": 33,
+      "artWidth": 29,
+      "artHeight": 29,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "file": "guild_v2_dispatch_crate.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "f44a65dd62b946c6aadabcfc9af8250864e8126be19b5e76771977f30ea4846b"
+    },
+    {
+      "id": "guild_v2_wax_station",
+      "kind": "prop",
+      "source": 0,
+      "sourceBBox": [
+        839,
+        875,
+        411,
+        314
+      ],
+      "logicalWidth": 24,
+      "logicalHeight": 19,
+      "artWidth": 20,
+      "artHeight": 15,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 17
+      },
+      "file": "guild_v2_wax_station.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "morningstar-guild-v2",
+      "sourceSha256": "f7dfc524f07378c9dc7ac203a880068cfc4fba1abf6307c0e906ca479a76e828"
+    }
+  ]
+}

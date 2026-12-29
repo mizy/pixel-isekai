@@ -1,0 +1,1052 @@
+{
+  "count": 105,
+  "runtimeBytes": 1797500,
+  "newOriginalGroups": [
+    {
+      "group": "town-life-v1",
+      "assetCommit": "10129ceabb6b1dff6aac5ae81a8aa2308b5fc645",
+      "count": 9,
+      "runtimeBytes": 241104,
+      "items": [
+        {
+          "id": "bakery-cart",
+          "source": "art-source/town-life-v1/baked/bakery-cart.png",
+          "sourceSHA256": "9f6ee20c7926c27076bf120a265fb7a82f4d5e9feffe9f4124f16217b6df0b7f",
+          "runtime": "public/assets/ai/env/town-life/bakery-cart.webp",
+          "runtimeSHA256": "832b0b5cc3da50ded7f524fa5cdb396263c6a568d27bdfa84fd2cab4c239f486",
+          "runtimeBytes": 40210,
+          "binding": "props/town-life-bakery-cart"
+        },
+        {
+          "id": "alchemist-stall",
+          "source": "art-source/town-life-v1/baked/alchemist-stall.png",
+          "sourceSHA256": "d79abb335ccf98f3539ea8f7ec3b15b0e9afe2a01c267adaf38e90720ba70c11",
+          "runtime": "public/assets/ai/env/town-life/alchemist-stall.webp",
+          "runtimeSHA256": "ce9811a721301dd494ddecfc260d1856ee558eb75e18e3b36d524afd6a59c752",
+          "runtimeBytes": 50702,
+          "binding": "props/town-life-alchemist-stall"
+        },
+        {
+          "id": "florist-stall",
+          "source": "art-source/town-life-v1/baked/florist-stall.png",
+          "sourceSHA256": "51ce8c8aacacc14de825ea531aa52bf8418b856cca0adf9223706091538ce4b2",
+          "runtime": "public/assets/ai/env/town-life/florist-stall.webp",
+          "runtimeSHA256": "3c067f9430ea6e0afd7fffeb3615136ff1eca01bc23d15d6a56eb5680e770670",
+          "runtimeBytes": 53004,
+          "binding": "props/town-life-florist-stall"
+        },
+        {
+          "id": "tiered-planters",
+          "source": "art-source/town-life-v1/baked/tiered-planters.png",
+          "sourceSHA256": "ed5d9ed176163ed9748e220f77e6ba4d450bf3f04bd22a2b6ae4dafc8c48f1e7",
+          "runtime": "public/assets/ai/env/town-life/tiered-planters.webp",
+          "runtimeSHA256": "7a9a688db91d7f61449d302a9cbe0781d551274ca64cfab57a0883bad92f4ce2",
+          "runtimeBytes": 18292,
+          "binding": "props/town-life-tiered-planters"
+        },
+        {
+          "id": "guild-sign",
+          "source": "art-source/town-life-v1/baked/guild-sign.png",
+          "sourceSHA256": "4bdabf1a80ce7491602845677afdabe3b8804899d9b3b68b09841a10329159ce",
+          "runtime": "public/assets/ai/env/town-life/guild-sign.webp",
+          "runtimeSHA256": "6b1127c7f2aa83018093ee89cf2ee0e69848df0ed9eff3ee96499ff85cfa7275",
+          "runtimeBytes": 9612,
+          "binding": "props/town-life-guild-sign"
+        },
+        {
+          "id": "reading-bench",
+          "source": "art-source/town-life-v1/baked/reading-bench.png",
+          "sourceSHA256": "a954fcf2f4c8fc6e966d10e107aef341a643337930ed463f205c1b27cead813f",
+          "runtime": "public/assets/ai/env/town-life/reading-bench.webp",
+          "runtimeSHA256": "65941ca48f3b3ae44850ba17ab4d45d958f410f265927b423ca329af93eacc49",
+          "runtimeBytes": 14212,
+          "binding": "props/town-life-reading-bench"
+        },
+        {
+          "id": "apple-crate",
+          "source": "art-source/town-life-v1/baked/apple-crate.png",
+          "sourceSHA256": "3625b86c71364497e98fa921c5aad041979c4e29f04cd70f2fef1d438394eee5",
+          "runtime": "public/assets/ai/env/town-life/apple-crate.webp",
+          "runtimeSHA256": "2dc8beff10ffde674ffda6a204b754774d0fcafee8b200f7e35b368dbb89d4fd",
+          "runtimeBytes": 9828,
+          "binding": "props/town-life-apple-crate"
+        },
+        {
+          "id": "bread-barrel",
+          "source": "art-source/town-life-v1/baked/bread-barrel.png",
+          "sourceSHA256": "3503ec621219aacc25c4768b1f26ed65bd0e9c8652e38988fa5079582c8677e6",
+          "runtime": "public/assets/ai/env/town-life/bread-barrel.webp",
+          "runtimeSHA256": "d3f9186f2ee0da7cfa525b0459a9b9ef0ea6dae7d0954aae8c97805ea5332156",
+          "runtimeBytes": 28544,
+          "binding": "props/town-life-bread-barrel"
+        },
+        {
+          "id": "herb-trough",
+          "source": "art-source/town-life-v1/baked/herb-trough.png",
+          "sourceSHA256": "c60a82ccb6ea3e565e6ffe52827ba93c5ca5c97d178dd0ffb128623bf9f8074d",
+          "runtime": "public/assets/ai/env/town-life/herb-trough.webp",
+          "runtimeSHA256": "938c9ef85375caca840c8b4faa44088a9303de49acc8aa65bf01e221d8e88cdb",
+          "runtimeBytes": 16700,
+          "binding": "props/town-life-herb-trough"
+        }
+      ]
+    },
+    {
+      "group": "town-residences-v1",
+      "assetCommit": "56e1d274ff4c654c4648efeae427f2c9ebc6ba11",
+      "count": 6,
+      "runtimeBytes": 512318,
+      "items": [
+        {
+          "id": "plum-dormer",
+          "source": "art-source/town-residences-v1/baked/plum-dormer.png",
+          "sourceSHA256": "a312479668a6023e39c521d439e47acea4e9a5ef5902be0e5406b10509bb7e5b",
+          "runtime": "public/assets/ai/env/town-residences/plum-dormer.webp",
+          "runtimeSHA256": "b07a439787aa0dab2f0390f23446c4e87b2935eef5dc6cef971e22aa0af3f0e1",
+          "runtimeBytes": 81716,
+          "binding": "buildings/town-residence-plum-dormer"
+        },
+        {
+          "id": "green-herb-home",
+          "source": "art-source/town-residences-v1/baked/green-herb-home.png",
+          "sourceSHA256": "ddb635f040d1b6cad423b4332baa087c5cd3a751551f374891f54435802845d5",
+          "runtime": "public/assets/ai/env/town-residences/green-herb-home.webp",
+          "runtimeSHA256": "890225d96b2a0fd85e1e99cb7660fdc3b0b97bf852013058ddb320a57d56f5a8",
+          "runtimeBytes": 89828,
+          "binding": "buildings/town-residence-green-herb-home"
+        },
+        {
+          "id": "indigo-balcony",
+          "source": "art-source/town-residences-v1/baked/indigo-balcony.png",
+          "sourceSHA256": "891a7a75d341ce4b029e75d79037f7b8715e9512031b162faae68df520069e0c",
+          "runtime": "public/assets/ai/env/town-residences/indigo-balcony.webp",
+          "runtimeSHA256": "15bdda79aa50b63bddd301efb00b93876356d4c07e8b97c060c07e03f3b22532",
+          "runtimeBytes": 96382,
+          "binding": "buildings/town-residence-indigo-balcony"
+        },
+        {
+          "id": "terracotta-rainbarrel",
+          "source": "art-source/town-residences-v1/baked/terracotta-rainbarrel.png",
+          "sourceSHA256": "5190cfe1ac551777ca8891dc61f32e81f48e99b5f428ff643f81be17213d5e74",
+          "runtime": "public/assets/ai/env/town-residences/terracotta-rainbarrel.webp",
+          "runtimeSHA256": "11725d4f576ed7f352fb5b2222f0eb27a0cf0e7a8b4ff645d237bb1b692b7bf8",
+          "runtimeBytes": 74164,
+          "binding": "buildings/town-residence-terracotta-rainbarrel"
+        },
+        {
+          "id": "violet-bay-window",
+          "source": "art-source/town-residences-v1/baked/violet-bay-window.png",
+          "sourceSHA256": "ec2edb1f8fc615ee9969cd6a5bc6dd1a63e003348564e1f05a6d8684549ab6eb",
+          "runtime": "public/assets/ai/env/town-residences/violet-bay-window.webp",
+          "runtimeSHA256": "aed21514090bb9097444acda1c12aa9d08bdf1c99748198c0810a0c99fa3f0e1",
+          "runtimeBytes": 101492,
+          "binding": "buildings/town-residence-violet-bay-window"
+        },
+        {
+          "id": "slate-river-cottage",
+          "source": "art-source/town-residences-v1/baked/slate-river-cottage.png",
+          "sourceSHA256": "17a9bd084d730a92aa9f2ac9849a1ac54d0be41d2fb8065d8534e6118a7527ca",
+          "runtime": "public/assets/ai/env/town-residences/slate-river-cottage.webp",
+          "runtimeSHA256": "03ea593deeaa645484d2073cfaf864d62e139ffba83b9740cff05b4c8665b28e",
+          "runtimeBytes": 68736,
+          "binding": "buildings/town-residence-slate-river-cottage"
+        }
+      ]
+    },
+    {
+      "group": "guild-life-v1",
+      "assetCommit": "9bf1f920343301a7e09f56ceb629a6a9f9b5bc04",
+      "count": 9,
+      "runtimeBytes": 182484,
+      "items": [
+        {
+          "id": "guild_v2_desk_bell",
+          "source": "art-source/guild-life-v1/baked/guild_v2_desk_bell.png",
+          "sourceSHA256": "d7ba09e7c5a65a7975a71636b9909d8e44dbdb5a4a310c9365089677acb7bef0",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_desk_bell.webp",
+          "runtimeSHA256": "10faf7699188561b8d0a3e9ba385a708b62d735e5d1b7c188624da0284cc3965",
+          "runtimeBytes": 2830,
+          "binding": "morningstar-guild/guild_v2_desk_bell"
+        },
+        {
+          "id": "guild_v2_closed_ledger",
+          "source": "art-source/guild-life-v1/baked/guild_v2_closed_ledger.png",
+          "sourceSHA256": "00145c9fc3b858813a40312d71e07c659d6a0a05d44724c1f145597c1ef7e37b",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_closed_ledger.webp",
+          "runtimeSHA256": "77da835263da74dd9591170af427babf409cbe8247104c2c627ca9a073676dd6",
+          "runtimeBytes": 6520,
+          "binding": "morningstar-guild/guild_v2_closed_ledger"
+        },
+        {
+          "id": "guild_v2_notice_board",
+          "source": "art-source/guild-life-v1/baked/guild_v2_notice_board.png",
+          "sourceSHA256": "20d3e14cdbb37db0a14321bf8bb0049ab53b580ec8437ccc5a93ae23301fc883",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_notice_board.webp",
+          "runtimeSHA256": "759bcd6ed171b94dec991fc0c3fdbe76b94708e8b4bb088b847c6e371e1a687f",
+          "runtimeBytes": 33162,
+          "binding": "morningstar-guild/guild_v2_notice_board"
+        },
+        {
+          "id": "guild_v2_waiting_bench",
+          "source": "art-source/guild-life-v1/baked/guild_v2_waiting_bench.png",
+          "sourceSHA256": "c1b636e8a7cca56b21c5deb4ec3f6792025a329cf428bffd6586c7c223e23abe",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_waiting_bench.webp",
+          "runtimeSHA256": "280d3a20a41dd629f12b015f9c071352caa0d681d9b3004b13c585a1202eb758",
+          "runtimeBytes": 20488,
+          "binding": "morningstar-guild/guild_v2_waiting_bench"
+        },
+        {
+          "id": "guild_v2_strategy_table",
+          "source": "art-source/guild-life-v1/baked/guild_v2_strategy_table.png",
+          "sourceSHA256": "01dfb781f48c37d684b9a726113daf2e4355404a2ae2359924f8facef2f918f9",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_strategy_table.webp",
+          "runtimeSHA256": "20e823403881d924b11b52033d9a3d79db419a91ac2c0e813c1782c988cc6b60",
+          "runtimeBytes": 43594,
+          "binding": "morningstar-guild/guild_v2_strategy_table"
+        },
+        {
+          "id": "guild_v2_scroll_archive",
+          "source": "art-source/guild-life-v1/baked/guild_v2_scroll_archive.png",
+          "sourceSHA256": "e1ce3203c06c1ab454e15a6c71d5c3297f98dd957ceb0eda62010075c25d64fb",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_scroll_archive.webp",
+          "runtimeSHA256": "e90025dc38356d46ae9fd6374915c41a012abb6fd80e2f956468440b876cf347",
+          "runtimeBytes": 27966,
+          "binding": "morningstar-guild/guild_v2_scroll_archive"
+        },
+        {
+          "id": "guild_v2_book_archive",
+          "source": "art-source/guild-life-v1/baked/guild_v2_book_archive.png",
+          "sourceSHA256": "6dd31ccff85aaf11d063621662e794a7e133e6c5e63f9127bf75f741797c09e5",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_book_archive.webp",
+          "runtimeSHA256": "361be8e7aa769f84e6eabd799b5d46e67d2dbac30d1cfa1c4ca20758794c2f6f",
+          "runtimeBytes": 29180,
+          "binding": "morningstar-guild/guild_v2_book_archive"
+        },
+        {
+          "id": "guild_v2_dispatch_crate",
+          "source": "art-source/guild-life-v1/baked/guild_v2_dispatch_crate.png",
+          "sourceSHA256": "f44a65dd62b946c6aadabcfc9af8250864e8126be19b5e76771977f30ea4846b",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_dispatch_crate.webp",
+          "runtimeSHA256": "ef7558c05a13815c5be89aa5167a6313c9a7c44ae7fe95270a949c87a470dcc5",
+          "runtimeBytes": 13680,
+          "binding": "morningstar-guild/guild_v2_dispatch_crate"
+        },
+        {
+          "id": "guild_v2_wax_station",
+          "source": "art-source/guild-life-v1/baked/guild_v2_wax_station.png",
+          "sourceSHA256": "f7dfc524f07378c9dc7ac203a880068cfc4fba1abf6307c0e906ca479a76e828",
+          "runtime": "public/assets/ai/interiors/morningstar-guild/guild_v2_wax_station.webp",
+          "runtimeSHA256": "cf788b051db2e01233ab4998b51cffd1619af427ea1290168d91e94885128a58",
+          "runtimeBytes": 5064,
+          "binding": "morningstar-guild/guild_v2_wax_station"
+        }
+      ]
+    },
+    {
+      "group": "workshop-tower-life-v1",
+      "assetCommit": "f08adebefe5a8ffee7dcecfeff36151bf4fb0f43",
+      "count": 9,
+      "runtimeBytes": 223156,
+      "items": [
+        {
+          "id": "smithy_v2_hearth",
+          "source": "art-source/workshop-tower-life-v1/baked/smithy_v2_hearth.png",
+          "sourceSHA256": "f5d07a3d1afdcb1cd456c1adc37ec46d058527b6692e7186a22c1ebce39a9ba3",
+          "runtime": "public/assets/ai/interiors/morningstar-smithy/smithy_v2_hearth.webp",
+          "runtimeSHA256": "860d5c0cc4f883aad9fe01da0b7dccaa672665568f397dc3e6824e36a9ea63f5",
+          "runtimeBytes": 46872,
+          "binding": "morningstar-smithy/smithy_v2_hearth"
+        },
+        {
+          "id": "smithy_v2_anvil",
+          "source": "art-source/workshop-tower-life-v1/baked/smithy_v2_anvil.png",
+          "sourceSHA256": "8ea25d675f1517c90d0ccdf059e98076b9043592788e52b08e8b795303f7521d",
+          "runtime": "public/assets/ai/interiors/morningstar-smithy/smithy_v2_anvil.webp",
+          "runtimeSHA256": "b85ee471d212fc37ac8b6c48c9d07555189db67de50d920ccee62a35a84c0d31",
+          "runtimeBytes": 19158,
+          "binding": "morningstar-smithy/smithy_v2_anvil"
+        },
+        {
+          "id": "smithy_v2_bellows",
+          "source": "art-source/workshop-tower-life-v1/baked/smithy_v2_bellows.png",
+          "sourceSHA256": "79c784bf06dfd0fc02a53c3a21a985c4c64b6626f0348b00eea0437a1a4a63d9",
+          "runtime": "public/assets/ai/interiors/morningstar-smithy/smithy_v2_bellows.webp",
+          "runtimeSHA256": "042bc8f8703db359bf4a362fb771960eb6ffa8bf632252a5dc2c92d955245dc3",
+          "runtimeBytes": 12520,
+          "binding": "morningstar-smithy/smithy_v2_bellows"
+        },
+        {
+          "id": "smithy_v2_tool_rack",
+          "source": "art-source/workshop-tower-life-v1/baked/smithy_v2_tool_rack.png",
+          "sourceSHA256": "e437ae98946f249233fea91234666f36369a069a7b1a93d024fa71cc68d41682",
+          "runtime": "public/assets/ai/interiors/morningstar-smithy/smithy_v2_tool_rack.webp",
+          "runtimeSHA256": "89fe182390ca6ce83141d66db30e9f34e51cf486df3c29d850cab2e35e637b54",
+          "runtimeBytes": 23358,
+          "binding": "morningstar-smithy/smithy_v2_tool_rack"
+        },
+        {
+          "id": "smithy_v2_workbench",
+          "source": "art-source/workshop-tower-life-v1/baked/smithy_v2_workbench.png",
+          "sourceSHA256": "695e19753f8602107c250bced057fa4f8785bb9ee12ef34b618b400b3a3d227b",
+          "runtime": "public/assets/ai/interiors/morningstar-smithy/smithy_v2_workbench.webp",
+          "runtimeSHA256": "56701add9395a2e6b2c4f293721dd47bf4b057ad969854e576e15cabd7147348",
+          "runtimeBytes": 42420,
+          "binding": "morningstar-smithy/smithy_v2_workbench"
+        },
+        {
+          "id": "tower_v2_bookshelf",
+          "source": "art-source/workshop-tower-life-v1/baked/tower_v2_bookshelf.png",
+          "sourceSHA256": "ad85db105d2d3f1850b356f5590e451b57e126df39eb2e95f4994f77255886a9",
+          "runtime": "public/assets/ai/interiors/star-tower/tower_v2_bookshelf.webp",
+          "runtimeSHA256": "b458830811f910a6289c47b14e9a19836f54ea608108a86c5427cceb3dc155fe",
+          "runtimeBytes": 36016,
+          "binding": "star-tower/tower_v2_bookshelf"
+        },
+        {
+          "id": "tower_v2_open_tome",
+          "source": "art-source/workshop-tower-life-v1/baked/tower_v2_open_tome.png",
+          "sourceSHA256": "6469998bf38ab633a06786bc4e743f24d52c99117dadaba157ecbe46c8b44025",
+          "runtime": "public/assets/ai/interiors/star-tower/tower_v2_open_tome.webp",
+          "runtimeSHA256": "eec3a16b3330a9855b091fdd7fde82005fb8790152ba574987e6d8e723fabe76",
+          "runtimeBytes": 6642,
+          "binding": "star-tower/tower_v2_open_tome"
+        },
+        {
+          "id": "tower_v2_armillary",
+          "source": "art-source/workshop-tower-life-v1/baked/tower_v2_armillary.png",
+          "sourceSHA256": "de0a05f85e41150b3ce24218d3eb3a06f5a99c379d3bf3ce5db1e8d73ed31906",
+          "runtime": "public/assets/ai/interiors/star-tower/tower_v2_armillary.webp",
+          "runtimeSHA256": "e6b30c2fd5b077d59d102adc8a6463203bf7d12b665780b720069819ee89e9a1",
+          "runtimeBytes": 22742,
+          "binding": "star-tower/tower_v2_armillary"
+        },
+        {
+          "id": "tower_v2_crystal",
+          "source": "art-source/workshop-tower-life-v1/baked/tower_v2_crystal.png",
+          "sourceSHA256": "a49cba8481d9d2f9e49eff896aa2f7ca99b9a4a31be0d13f831521008efe693c",
+          "runtime": "public/assets/ai/interiors/star-tower/tower_v2_crystal.webp",
+          "runtimeSHA256": "870acac7521dee316928e29934a7cba899fd6d041094c3cc1d9e241808fcce48",
+          "runtimeBytes": 13428,
+          "binding": "star-tower/tower_v2_crystal"
+        }
+      ]
+    },
+    {
+      "group": "farm-road-life-v1",
+      "assetCommit": "564633e8eaf46f545c2f4ab32fe99bc91b0855db",
+      "count": 9,
+      "runtimeBytes": 161284,
+      "items": [
+        {
+          "id": "thatch-cottage",
+          "source": "art-source/farm-road-life-v1/baked/thatch-cottage.png",
+          "sourceSHA256": "ca30ea778b58dce0c06f12daaeb9877639e9e292b8395203c48e80c89ce8d72a",
+          "runtime": "public/assets/ai/env/farm-road-life/thatch-cottage.webp",
+          "runtimeSHA256": "0e15026d1482e8859ff19323c4526daa088d017961198fb66181ec342b35efcb",
+          "runtimeBytes": 68652,
+          "binding": "buildings/farm-road-life-thatch-cottage"
+        },
+        {
+          "id": "sage-cottage",
+          "source": "art-source/farm-road-life-v1/baked/sage-cottage.png",
+          "sourceSHA256": "f0140044b7ed8257f544345365adf119560376e4bedc6179c07fd4c6e3190a24",
+          "runtime": "public/assets/ai/env/farm-road-life/sage-cottage.webp",
+          "runtimeSHA256": "99b6d9399efb6cf8232c2daf87275dab5a76a1536e35b636a53877b091382eaf",
+          "runtimeBytes": 60314,
+          "binding": "buildings/farm-road-life-sage-cottage"
+        },
+        {
+          "id": "woven-grain-mat",
+          "source": "art-source/farm-road-life-v1/baked/woven-grain-mat.png",
+          "sourceSHA256": "1ba8e851d4285cd48c6af2b3bb537e34d4bccb6e866178a4811996eb8774e142",
+          "runtime": "public/assets/ai/env/farm-road-life/woven-grain-mat.webp",
+          "runtimeSHA256": "91291cf092d172beccda35835d717888235936f5f9751ba39dddda9d68336704",
+          "runtimeBytes": 4836,
+          "binding": "props/farm-road-life-woven-grain-mat"
+        },
+        {
+          "id": "winnowing-basket",
+          "source": "art-source/farm-road-life-v1/baked/winnowing-basket.png",
+          "sourceSHA256": "abeb6f77086b44ff25867bebb56b99f973fecaebcf4dee5e25b4753b4cf39c76",
+          "runtime": "public/assets/ai/env/farm-road-life/winnowing-basket.webp",
+          "runtimeSHA256": "e688118203cba0dea63e6dd3bc9011444812c83b5ada1c622924ab7b3eb2d288",
+          "runtimeBytes": 5546,
+          "binding": "props/farm-road-life-winnowing-basket"
+        },
+        {
+          "id": "sage-drying-cloth",
+          "source": "art-source/farm-road-life-v1/baked/sage-drying-cloth.png",
+          "sourceSHA256": "278bc3bbd51782496519b01b27ea1a5cc6e69adc904429b6cc0a890a60308dc5",
+          "runtime": "public/assets/ai/env/farm-road-life/sage-drying-cloth.webp",
+          "runtimeSHA256": "e476063af8cb6ef59f9ffba6c15a63fb917ecc0bc5d9f4faa80d2895cd46d341",
+          "runtimeBytes": 4030,
+          "binding": "props/farm-road-life-sage-drying-cloth"
+        },
+        {
+          "id": "rolled-grain-mat",
+          "source": "art-source/farm-road-life-v1/baked/rolled-grain-mat.png",
+          "sourceSHA256": "46d31ce25bc48a91b69e9a7a416306880c5cc11f8eee9c6945a9179446934735",
+          "runtime": "public/assets/ai/env/farm-road-life/rolled-grain-mat.webp",
+          "runtimeSHA256": "27f65526542e9725257f8edfe3e216b7961ec4fb9fd5ee6fc06699eb2d031bba",
+          "runtimeBytes": 5726,
+          "binding": "props/farm-road-life-rolled-grain-mat"
+        },
+        {
+          "id": "road-pebbles",
+          "source": "art-source/farm-road-life-v1/baked/road-pebbles.png",
+          "sourceSHA256": "37b8b16c3c33e8ae5fac55591d610626ed91b097186251c598cdebc20a067f0a",
+          "runtime": "public/assets/ai/env/farm-road-life/road-pebbles.webp",
+          "runtimeSHA256": "6a0a7bebea0c75c3f88fdc38dd45e8d612ef003778f66e3b13d8d1560bb92ffe",
+          "runtimeBytes": 1544,
+          "binding": "props/farm-road-life-road-pebbles"
+        },
+        {
+          "id": "stele-contact-stones",
+          "source": "art-source/farm-road-life-v1/baked/stele-contact-stones.png",
+          "sourceSHA256": "9dfa587ef705257607525d2aa905aca1f26723ced8089d0e202578bb29a46c3d",
+          "runtime": "public/assets/ai/env/farm-road-life/stele-contact-stones.webp",
+          "runtimeSHA256": "7fe3303efaa28ed72df7584da0cc19ba5368758d4276a6c18399fc9de7867e5a",
+          "runtimeBytes": 5896,
+          "binding": "props/farm-road-life-stele-contact-stones"
+        },
+        {
+          "id": "lamp-foot-stones",
+          "source": "art-source/farm-road-life-v1/baked/lamp-foot-stones.png",
+          "sourceSHA256": "9af62c7e4ebdc24cef681735623e6271c1a13acbbe8c5c4b3ad627cb28c372ee",
+          "runtime": "public/assets/ai/env/farm-road-life/lamp-foot-stones.webp",
+          "runtimeSHA256": "fec441105052f27d4194a5347c527d98608c3f3e373aa02ac0aef5a1071c76c0",
+          "runtimeBytes": 4740,
+          "binding": "props/farm-road-life-lamp-foot-stones"
+        }
+      ]
+    },
+    {
+      "group": "lake-life-v1",
+      "assetCommit": "6ea999053e2351e34a57cf1469ed024321fd4334",
+      "count": 9,
+      "runtimeBytes": 226158,
+      "items": [
+        {
+          "id": "patched-fisher-cottage",
+          "source": "art-source/lake-life-v1/baked/patched-fisher-cottage.png",
+          "sourceSHA256": "e239c62ce4b11ca48d39db24207580a4a2d9a0c80180abc360013e1966e9916d",
+          "runtime": "public/assets/ai/env/lake-life/patched-fisher-cottage.webp",
+          "runtimeSHA256": "13ea2e7085ff8f4fbb1fe9e99335cca59ec89050de95bbe1fd11d069ed723029",
+          "runtimeBytes": 78328,
+          "binding": "buildings/lake-life-patched-fisher-cottage"
+        },
+        {
+          "id": "cedar-fisher-cottage",
+          "source": "art-source/lake-life-v1/baked/cedar-fisher-cottage.png",
+          "sourceSHA256": "3cf462f57cf40c1317cc2e5c0980633f13b1aa159c6bf8c1d8f096a6dc0bf26a",
+          "runtime": "public/assets/ai/env/lake-life/cedar-fisher-cottage.webp",
+          "runtimeSHA256": "1992902d0af64dd2d8ffd65149d40daa040badb8d9dac64bdc450eaced937a01",
+          "runtimeBytes": 63400,
+          "binding": "buildings/lake-life-cedar-fisher-cottage"
+        },
+        {
+          "id": "teal-fisher-cottage",
+          "source": "art-source/lake-life-v1/baked/teal-fisher-cottage.png",
+          "sourceSHA256": "3705798accf5ed3d532702b692878670f595fff59cf4406c41e2f88e756c30a3",
+          "runtime": "public/assets/ai/env/lake-life/teal-fisher-cottage.webp",
+          "runtimeSHA256": "36003381baa4a399ed2d1610cc3f1ecac1c29389bccd2f42efbd0bab4faac77c",
+          "runtimeBytes": 61090,
+          "binding": "buildings/lake-life-teal-fisher-cottage"
+        },
+        {
+          "id": "flat-fishing-net",
+          "source": "art-source/lake-life-v1/baked/flat-fishing-net.png",
+          "sourceSHA256": "7f890964193e0a5cb8f30e2e388177f025f267a0ad7611eacada94ea25d6c423",
+          "runtime": "public/assets/ai/env/lake-life/flat-fishing-net.webp",
+          "runtimeSHA256": "c8d713d4255b16306a9106c14624924fe21cab8ea4c61ce8dbe39be5417b3226",
+          "runtimeBytes": 5790,
+          "binding": "props/lake-life-flat-fishing-net"
+        },
+        {
+          "id": "rope-and-floats",
+          "source": "art-source/lake-life-v1/baked/rope-and-floats.png",
+          "sourceSHA256": "fe20d0f72688078f7fdd4dded1140d847e69246bbbad8904d68f9f6fef64c8af",
+          "runtime": "public/assets/ai/env/lake-life/rope-and-floats.webp",
+          "runtimeSHA256": "bf6fd0bc1748bead536c187b5497dc71ddb5a197306126e231f457bc57cc0e1d",
+          "runtimeBytes": 3982,
+          "binding": "props/lake-life-rope-and-floats"
+        },
+        {
+          "id": "fish-drying-tray",
+          "source": "art-source/lake-life-v1/baked/fish-drying-tray.png",
+          "sourceSHA256": "707b6d655b681d600797372ba48e27be195c3394fee3232bb38837e87046fce2",
+          "runtime": "public/assets/ai/env/lake-life/fish-drying-tray.webp",
+          "runtimeSHA256": "f4a75ab0434850285f0a774653dc87bf1f1b45971fd8a48dc485960e969a997c",
+          "runtimeBytes": 4892,
+          "binding": "props/lake-life-fish-drying-tray"
+        },
+        {
+          "id": "covered-fish-basket",
+          "source": "art-source/lake-life-v1/baked/covered-fish-basket.png",
+          "sourceSHA256": "fcd8aed0ad0e17df13a9c06f7cc5b9b3506b02b1d4b1b10a017a957786edb872",
+          "runtime": "public/assets/ai/env/lake-life/covered-fish-basket.webp",
+          "runtimeSHA256": "e541ee50327bf75796166e89ef88048e9cc8b5bf7a92bceba03f790436bb2126",
+          "runtimeBytes": 5642,
+          "binding": "props/lake-life-covered-fish-basket"
+        },
+        {
+          "id": "plank-repair",
+          "source": "art-source/lake-life-v1/baked/plank-repair.png",
+          "sourceSHA256": "9f54a0d9e2a8493d450a2063993650c0352bfeff393cad1b8f76b8d21530c714",
+          "runtime": "public/assets/ai/env/lake-life/plank-repair.webp",
+          "runtimeSHA256": "48eeaac6a39ec55f5e6c4ef47eccede6d4c8feec11f9255b29c78f14116c6ee1",
+          "runtimeBytes": 1860,
+          "binding": "props/lake-life-plank-repair"
+        },
+        {
+          "id": "water-foam",
+          "source": "art-source/lake-life-v1/baked/water-foam.png",
+          "sourceSHA256": "de06692d72337b2a19f47b4ca87816f27fd18300f347652fdd47570e0fba2298",
+          "runtime": "public/assets/ai/env/lake-life/water-foam.webp",
+          "runtimeSHA256": "feb2e8f56fdcbc21561c9ced897cf4f4fb89d2b0080aaa826fcb866d007ba917",
+          "runtimeBytes": 1174,
+          "binding": "props/lake-life-water-foam"
+        }
+      ]
+    },
+    {
+      "group": "river-life-v1",
+      "assetCommit": "d73cdcab480ceed48e7d2d3715226ba36f29f93a",
+      "count": 9,
+      "runtimeBytes": 120204,
+      "items": [
+        {
+          "id": "river-lodge",
+          "source": "art-source/river-life-v1/baked/river-lodge.png",
+          "sourceSHA256": "2ac59a7418351fb873bd8209acef8fda691bf001972a715b990fcf286b39333a",
+          "runtime": "public/assets/ai/env/river-life/river-lodge.webp",
+          "runtimeSHA256": "f5e1a41b3b4c2c5750e682c99cb24dbb06a7d21e64a4f97f688204788064c6d4",
+          "runtimeBytes": 77916,
+          "binding": "buildings/river-life-river-lodge"
+        },
+        {
+          "id": "river-reed-mat",
+          "source": "art-source/river-life-v1/baked/river-reed-mat.png",
+          "sourceSHA256": "ea01efc6ae6910cfedef9026d7742ba3d1eaf34f2c33db25ae7c77fd6a2a3f4e",
+          "runtime": "public/assets/ai/env/river-life/river-reed-mat.webp",
+          "runtimeSHA256": "25d15db41e2e75446d82984ea1431bcb8b19158f309e38a6fc603bf8eaa765c2",
+          "runtimeBytes": 8166,
+          "binding": "props/river-life-river-reed-mat"
+        },
+        {
+          "id": "river-split-wood",
+          "source": "art-source/river-life-v1/baked/river-split-wood.png",
+          "sourceSHA256": "e785bbd57a4ef0f4765cdda7f473d623dae9192a4c4576efb71f3f2d2875d707",
+          "runtime": "public/assets/ai/env/river-life/river-split-wood.webp",
+          "runtimeSHA256": "de783b63c08d90d64b5424182f5a88534d1003a82590225c73aad847f71039ad",
+          "runtimeBytes": 4524,
+          "binding": "props/river-life-river-split-wood"
+        },
+        {
+          "id": "river-drying-fish",
+          "source": "art-source/river-life-v1/baked/river-drying-fish.png",
+          "sourceSHA256": "efc1318c6d276fc3407ddff94ce7a14535cd23c1ead93166302b80517af99dcd",
+          "runtime": "public/assets/ai/env/river-life/river-drying-fish.webp",
+          "runtimeSHA256": "5bfa37b5324f2b93a02e54ac4aeeed83cad3f0aa279d42ee1c0c279c7eebfdfc",
+          "runtimeBytes": 8692,
+          "binding": "props/river-life-river-drying-fish"
+        },
+        {
+          "id": "drainage-stones",
+          "source": "art-source/river-life-v1/baked/drainage-stones.png",
+          "sourceSHA256": "942895f4fdba593ed642625376f01595944ba7f1ced2768f74d100c9d994b117",
+          "runtime": "public/assets/ai/env/river-life/drainage-stones.webp",
+          "runtimeSHA256": "a9b8fb69b27f37c9539475f86dab550539885806cc8227e947b49363494446f4",
+          "runtimeBytes": 2602,
+          "binding": "props/river-life-drainage-stones"
+        },
+        {
+          "id": "repair-planks",
+          "source": "art-source/river-life-v1/baked/repair-planks.png",
+          "sourceSHA256": "f8ead622ba2424a36079bc035e96b4be769e52704f80f85310a6b937d305366b",
+          "runtime": "public/assets/ai/env/river-life/repair-planks.webp",
+          "runtimeSHA256": "8047ce0a6fc7acefcbf482df86a58b6f9bded879773e4920ba61b5406b0e228f",
+          "runtimeBytes": 4014,
+          "binding": "props/river-life-repair-planks"
+        },
+        {
+          "id": "campfire-ash",
+          "source": "art-source/river-life-v1/baked/campfire-ash.png",
+          "sourceSHA256": "260ec498321c473004b0ccb63408285c9af37bdc82c13a5e78a1c2793dab6777",
+          "runtime": "public/assets/ai/env/river-life/campfire-ash.webp",
+          "runtimeSHA256": "b8675413e4e75d0e331cdc40b927996391cf7f3aedeb690b8d7933b6b7d0b831",
+          "runtimeBytes": 6502,
+          "binding": "props/river-life-campfire-ash"
+        },
+        {
+          "id": "bridge-moss-stones",
+          "source": "art-source/river-life-v1/baked/bridge-moss-stones.png",
+          "sourceSHA256": "b57f8cee745bac1184d03f48abf45cca428d6861af054fa7df7e85b382a42009",
+          "runtime": "public/assets/ai/env/river-life/bridge-moss-stones.webp",
+          "runtimeSHA256": "0036b4ac36cac6bc1d56a75ac9e8cb1554806e8c70b51b87a162038cf32163f3",
+          "runtimeBytes": 2398,
+          "binding": "props/river-life-bridge-moss-stones"
+        },
+        {
+          "id": "creek-root-grass",
+          "source": "art-source/river-life-v1/baked/creek-root-grass.png",
+          "sourceSHA256": "21fbb413bcd8624398846ce5660d568341ff927f71114a2d1514274f62487e91",
+          "runtime": "public/assets/ai/env/river-life/creek-root-grass.webp",
+          "runtimeSHA256": "70ee7a2d023f9b4e419d1a2937f82735417147bfd7431b8f5da842af65151bf7",
+          "runtimeBytes": 5390,
+          "binding": "props/river-life-creek-root-grass"
+        }
+      ]
+    },
+    {
+      "group": "forest-life-v1",
+      "assetCommit": "adfa5d9ec6c75390f5dee7e824de235ab97a1ff1",
+      "count": 9,
+      "runtimeBytes": 50438,
+      "items": [
+        {
+          "id": "watchpost-cabin",
+          "source": "art-source/forest-life-v1/baked/watchpost-cabin.png",
+          "sourceSHA256": "a5979ad1ee5a8ca6dabb084e7eb172b9d04a05d0812123da7aa3862310656134",
+          "runtime": "public/assets/ai/env/forest-life/watchpost-cabin.webp",
+          "runtimeSHA256": "e8a6cdd815420638a6ce6719a3a4ac64b4739d33d465b6d693e0f2d4f0d90517",
+          "runtimeBytes": 25010,
+          "binding": "buildings/forest-life-watchpost-cabin"
+        },
+        {
+          "id": "worn-leather-mat",
+          "source": "art-source/forest-life-v1/baked/worn-leather-mat.png",
+          "sourceSHA256": "8edc8d33f1912ab33871c4b590a340b009d76e011e72f80fd761e6d80d316cc1",
+          "runtime": "public/assets/ai/env/forest-life/worn-leather-mat.webp",
+          "runtimeSHA256": "755e7b3289cfe1a6f6a1d690888d64916814c1edb1942173de7c45861fff22d5",
+          "runtimeBytes": 4538,
+          "binding": "props/forest-life-worn-leather-mat"
+        },
+        {
+          "id": "weathered-map",
+          "source": "art-source/forest-life-v1/baked/weathered-map.png",
+          "sourceSHA256": "da1d716304b23ee1241968722f1a42cc6cecbf5bd5ddb39f03ea27d419f4e7cb",
+          "runtime": "public/assets/ai/env/forest-life/weathered-map.webp",
+          "runtimeSHA256": "4369a258f353a97115f8248dcfa92d702b92602fafc187e506469a0c208ba500",
+          "runtimeBytes": 3626,
+          "binding": "props/forest-life-weathered-map"
+        },
+        {
+          "id": "flat-rag",
+          "source": "art-source/forest-life-v1/baked/flat-rag.png",
+          "sourceSHA256": "c4f986e4d39884b5ecef8f5ddeba9666b2600fb15f62241241491c65f60dbfee",
+          "runtime": "public/assets/ai/env/forest-life/flat-rag.webp",
+          "runtimeSHA256": "059ebb7d57f973a73792e579e05b594d4c2cd6d57dd3c43fdd66d34cce5f4f2c",
+          "runtimeBytes": 2574,
+          "binding": "props/forest-life-flat-rag"
+        },
+        {
+          "id": "mud-footprints",
+          "source": "art-source/forest-life-v1/baked/mud-footprints.png",
+          "sourceSHA256": "de8d4da10faffa47e428038d1b100e90c5743550500fc61038c7282c291d6b3a",
+          "runtime": "public/assets/ai/env/forest-life/mud-footprints.webp",
+          "runtimeSHA256": "f55dc475d899f047967211349ea7e1a722ce33cbc7d8aa0fce34dfeaa62d8c07",
+          "runtimeBytes": 1642,
+          "binding": "props/forest-life-mud-footprints"
+        },
+        {
+          "id": "pine-roots",
+          "source": "art-source/forest-life-v1/baked/pine-roots.png",
+          "sourceSHA256": "ec494283413aea5ed3045ccb20fcfa88057c0b46a816383105cd989679bf780f",
+          "runtime": "public/assets/ai/env/forest-life/pine-roots.webp",
+          "runtimeSHA256": "cda7430cbeb608987ecb4216653be1db2d953114c7abe0183b738a22a276c15b",
+          "runtimeBytes": 3152,
+          "binding": "props/forest-life-pine-roots"
+        },
+        {
+          "id": "pressed-grass",
+          "source": "art-source/forest-life-v1/baked/pressed-grass.png",
+          "sourceSHA256": "b513dbba19cc21d0665aed43f73f320f0d8b381593ec36bdc5d773ada8bfbb65",
+          "runtime": "public/assets/ai/env/forest-life/pressed-grass.webp",
+          "runtimeSHA256": "3506f733f64b5ee56e952225e03c712f4556bda7d750099ee30e7f875ded2f1d",
+          "runtimeBytes": 3302,
+          "binding": "props/forest-life-pressed-grass"
+        },
+        {
+          "id": "frayed-straw-mat",
+          "source": "art-source/forest-life-v1/baked/frayed-straw-mat.png",
+          "sourceSHA256": "a6c4605dcd0df2300ae05809054e529987336e525f43c5fae3aff29d9a65902d",
+          "runtime": "public/assets/ai/env/forest-life/frayed-straw-mat.webp",
+          "runtimeSHA256": "1e0f1a2f86891eca7e5c3961b767ae39675d18ea06c43f2768cbb02bc23f8e1a",
+          "runtimeBytes": 4600,
+          "binding": "props/forest-life-frayed-straw-mat"
+        },
+        {
+          "id": "trail-stones",
+          "source": "art-source/forest-life-v1/baked/trail-stones.png",
+          "sourceSHA256": "a72e2acc7d69fec458c90b9d1d0885021b255490f6afc05757936b480ca3d687",
+          "runtime": "public/assets/ai/env/forest-life/trail-stones.webp",
+          "runtimeSHA256": "ede0f5243d8221c08c5cf416ea28c137d43998735cc9e87d9d7e2914d5ec3c5d",
+          "runtimeBytes": 1994,
+          "binding": "props/forest-life-trail-stones"
+        }
+      ]
+    },
+    {
+      "group": "bandit-life-v1",
+      "assetCommit": "96be8eb35309f81f12b534a748e4e8621cd24458",
+      "count": 9,
+      "runtimeBytes": 35670,
+      "items": [
+        {
+          "id": "river-bivouac",
+          "source": "art-source/bandit-life-v1/baked/river-bivouac.png",
+          "sourceSHA256": "082678924674e304e4c91c93389455f77fcb2794e2d1c3215a76a28e6d77be86",
+          "runtime": "public/assets/ai/env/bandit-life/river-bivouac.webp",
+          "runtimeSHA256": "9a03c88fc032f206542d12bb2579224d7e4b58f94a121424762065ad41af9d0a",
+          "runtimeBytes": 5822,
+          "binding": "props/bandit-life-river-bivouac"
+        },
+        {
+          "id": "creek-bivouac",
+          "source": "art-source/bandit-life-v1/baked/creek-bivouac.png",
+          "sourceSHA256": "d54cc64514bc045e36ccdaebc2f26de77dc9033a56dab97a6b0399345094712a",
+          "runtime": "public/assets/ai/env/bandit-life/creek-bivouac.webp",
+          "runtimeSHA256": "4d1ccedd04a77a84ce375348a50f8ddbe81685a90833a1c48f1c9565e4d9b191",
+          "runtimeBytes": 6508,
+          "binding": "props/bandit-life-creek-bivouac"
+        },
+        {
+          "id": "bandit-bivouac",
+          "source": "art-source/bandit-life-v1/baked/bandit-bivouac.png",
+          "sourceSHA256": "16e9503a1416133df0783f30620d536503a1a7dd39d8dd8b141f878327f448f8",
+          "runtime": "public/assets/ai/env/bandit-life/bandit-bivouac.webp",
+          "runtimeSHA256": "c1954f1f39cd6b40a83d0f6c95d038db036fa10edb45789852ae2b06165038ec",
+          "runtimeBytes": 5984,
+          "binding": "props/bandit-life-bandit-bivouac"
+        },
+        {
+          "id": "collapsed-tent",
+          "source": "art-source/bandit-life-v1/baked/collapsed-tent.png",
+          "sourceSHA256": "b80fcca69d2ef9d6e635adbc83c1a12e4f0a61d21e1e7927b66aec2383e22842",
+          "runtime": "public/assets/ai/env/bandit-life/collapsed-tent.webp",
+          "runtimeSHA256": "f8f558bbbc741c77457345191fca465d60f745cb85f9a3534f49b21107dfe088",
+          "runtimeBytes": 6126,
+          "binding": "props/bandit-life-collapsed-tent"
+        },
+        {
+          "id": "dark-hearth",
+          "source": "art-source/bandit-life-v1/baked/dark-hearth.png",
+          "sourceSHA256": "137d4701e8ceec475b128afc24b640210021a8692b770e670a485977d3c27802",
+          "runtime": "public/assets/ai/env/bandit-life/dark-hearth.webp",
+          "runtimeSHA256": "b9f5dac11d0c459e26e0b8a8ac493da73612a3bf1da2d1cb114e4ed26d9c3922",
+          "runtimeBytes": 1834,
+          "binding": "props/bandit-life-dark-hearth"
+        },
+        {
+          "id": "broken-twigs",
+          "source": "art-source/bandit-life-v1/baked/broken-twigs.png",
+          "sourceSHA256": "2de6967d00e9dbd8be6cf2c2ccf68b4e23e01f13b93b39bdd1195f294473ddd6",
+          "runtime": "public/assets/ai/env/bandit-life/broken-twigs.webp",
+          "runtimeSHA256": "533061e4b82fbca934f8340a71c5c6480eb0c666a6d915ca93e1f1c0df51e2dd",
+          "runtimeBytes": 1530,
+          "binding": "props/bandit-life-broken-twigs"
+        },
+        {
+          "id": "wagon-ruts",
+          "source": "art-source/bandit-life-v1/baked/wagon-ruts.png",
+          "sourceSHA256": "df482f1e3a589056db74d40fe5b5160d8fe138c3118a2f988eebed910dd9b3cd",
+          "runtime": "public/assets/ai/env/bandit-life/wagon-ruts.webp",
+          "runtimeSHA256": "007519604a1da8436cc6ac2906a73ca0f221ce75dac5042a2bf4430e29579031",
+          "runtimeBytes": 4044,
+          "binding": "props/bandit-life-wagon-ruts"
+        },
+        {
+          "id": "sparse-leaves",
+          "source": "art-source/bandit-life-v1/baked/sparse-leaves.png",
+          "sourceSHA256": "4e8c910d7544f1b0ac1c7c44f58eae36e731188c1f2b9b3620f3f8cb9facde60",
+          "runtime": "public/assets/ai/env/bandit-life/sparse-leaves.webp",
+          "runtimeSHA256": "94291cd41553c62e426e067bdfa1478d8c51b5101328aacab81c67536a220803",
+          "runtimeBytes": 1264,
+          "binding": "props/bandit-life-sparse-leaves"
+        },
+        {
+          "id": "root-shadows",
+          "source": "art-source/bandit-life-v1/baked/root-shadows.png",
+          "sourceSHA256": "6ca00bb58bf34d336b455cccec39aab17ed21aa25d219bc33974e0040c921e89",
+          "runtime": "public/assets/ai/env/bandit-life/root-shadows.webp",
+          "runtimeSHA256": "4a70cf52ce4f1f65ac22966aa43f5ad8adaea4f83b1bd2b8886d5383d7335d74",
+          "runtimeBytes": 2558,
+          "binding": "props/bandit-life-root-shadows"
+        }
+      ]
+    },
+    {
+      "group": "ruin-life-v1",
+      "assetCommit": "ebfcf6d82534240912aa45887a95af84f75d1776",
+      "count": 9,
+      "runtimeBytes": 20366,
+      "items": [
+        {
+          "id": "broken-step",
+          "source": "art-source/ruin-life-v1/baked/broken-step.png",
+          "sourceSHA256": "0f5c5f4d051ddbe733f29b5099ef182a32b73bbb1da339894a6e7a40519c8c3d",
+          "runtime": "public/assets/ai/env/ruin-life/broken-step.webp",
+          "runtimeSHA256": "7f57a3114b4efe44743a6e0eaf76b257c631deed0547f823a2a4cebd52202d9e",
+          "runtimeBytes": 2134,
+          "binding": "props/ruin-life-broken-step"
+        },
+        {
+          "id": "fractured-mosaic",
+          "source": "art-source/ruin-life-v1/baked/fractured-mosaic.png",
+          "sourceSHA256": "a6fda0c2795a731385496e15092da0eea0c3c2e89ed07243d62b3bdbc9ee2589",
+          "runtime": "public/assets/ai/env/ruin-life/fractured-mosaic.webp",
+          "runtimeSHA256": "b703536cba152a285dbbe3e1e15de74aa936c480dfdcf3accd67d17927f9236c",
+          "runtimeBytes": 5560,
+          "binding": "props/ruin-life-fractured-mosaic"
+        },
+        {
+          "id": "inscription-shard",
+          "source": "art-source/ruin-life-v1/baked/inscription-shard.png",
+          "sourceSHA256": "f75f8d5fd13b06fd76f3ae190acf1c32a6447beb7e85271fbcb6ba15322ac6d0",
+          "runtime": "public/assets/ai/env/ruin-life/inscription-shard.webp",
+          "runtimeSHA256": "b38805cef4d3ec05b74d6e7f96fe67c2764db2f2d7f0d7b3471f01b8c2f5c92b",
+          "runtimeBytes": 1364,
+          "binding": "props/ruin-life-inscription-shard"
+        },
+        {
+          "id": "slate-chips",
+          "source": "art-source/ruin-life-v1/baked/slate-chips.png",
+          "sourceSHA256": "ca676408ef9b56ac018ab670309c8c66902e4efdfd45314c12af485d813b7561",
+          "runtime": "public/assets/ai/env/ruin-life/slate-chips.webp",
+          "runtimeSHA256": "b9d61f9f3c7d72a969f583e4245ee17e86ae7be6ad3b43cb09e5377b7a8a8962",
+          "runtimeBytes": 788,
+          "binding": "props/ruin-life-slate-chips"
+        },
+        {
+          "id": "paving-transition",
+          "source": "art-source/ruin-life-v1/baked/paving-transition.png",
+          "sourceSHA256": "0b3bdcc2c45b2fe4893ac9a4a1e9def13a761de6466945dd534e34a215cad026",
+          "runtime": "public/assets/ai/env/ruin-life/paving-transition.webp",
+          "runtimeSHA256": "013e6db2af3448b8fa61e71656b94b0d1af0740d416c7c18632465d9eda04244",
+          "runtimeBytes": 4242,
+          "binding": "props/ruin-life-paving-transition"
+        },
+        {
+          "id": "arch-foot-shadow",
+          "source": "art-source/ruin-life-v1/baked/arch-foot-shadow.png",
+          "sourceSHA256": "6055567e12006d1fd27f8194278485bdf1bd6c81c1d7c0b0d795a2d4a62fe7ae",
+          "runtime": "public/assets/ai/env/ruin-life/arch-foot-shadow.webp",
+          "runtimeSHA256": "82646b7cc2d9baca9b112e81e0e0be43e2461ded6d06d12119cbeb3bda897e2f",
+          "runtimeBytes": 2510,
+          "binding": "props/ruin-life-arch-foot-shadow"
+        },
+        {
+          "id": "torch-foot",
+          "source": "art-source/ruin-life-v1/baked/torch-foot.png",
+          "sourceSHA256": "21b83fb852c93d9d1df493fc0d21ff2553e56318e8f4ebae0a1cc73bcbd12010",
+          "runtime": "public/assets/ai/env/ruin-life/torch-foot.webp",
+          "runtimeSHA256": "1fcab5f1c9a4594eb9e3be8c9eff0c29fbc3870fed8bc1fdec6a9a086b922fc1",
+          "runtimeBytes": 1388,
+          "binding": "props/ruin-life-torch-foot"
+        },
+        {
+          "id": "short-curb",
+          "source": "art-source/ruin-life-v1/baked/short-curb.png",
+          "sourceSHA256": "c1af3106e8d0ab2f6b4db2db18a0287aa16d6c8936b29660c523a82b28e3a714",
+          "runtime": "public/assets/ai/env/ruin-life/short-curb.webp",
+          "runtimeSHA256": "8cb4f260d837c106de455e4f894ed7ec418e5893e25a5d31b58c60a33aaa9573",
+          "runtimeBytes": 1266,
+          "binding": "props/ruin-life-short-curb"
+        },
+        {
+          "id": "stone-moss",
+          "source": "art-source/ruin-life-v1/baked/stone-moss.png",
+          "sourceSHA256": "6ee9335b7db1a952498f350cb2940108dd8a48de3173fc77eea6b2df61f1abd7",
+          "runtime": "public/assets/ai/env/ruin-life/stone-moss.webp",
+          "runtimeSHA256": "1fe467a6d1ccc649d293d180d69178d377f2d85c4d46a22e9d721fcee5d2ec24",
+          "runtimeBytes": 1114,
+          "binding": "props/ruin-life-stone-moss"
+        }
+      ]
+    },
+    {
+      "group": "dungeon-life-v1",
+      "assetCommit": "bff94fb0e29a7e93b5a5b6777517b105104474bd",
+      "count": 9,
+      "runtimeBytes": 13864,
+      "items": [
+        {
+          "id": "stair-edge",
+          "source": "art-source/dungeon-life-v1/baked/stair-edge.png",
+          "sourceSHA256": "9f4d539945195a426ede772097710e4dfd7a42b2548eeb7cfd8f5bba38d8a8c3",
+          "runtime": "public/assets/ai/env/dungeon-life/stair-edge.webp",
+          "runtimeSHA256": "44bef958ae898faf3da33be2b67a6924591032fadb36f84608abfdc600ca2ff0",
+          "runtimeBytes": 968,
+          "binding": "props/dungeon-life-stair-edge"
+        },
+        {
+          "id": "torch-soot",
+          "source": "art-source/dungeon-life-v1/baked/torch-soot.png",
+          "sourceSHA256": "c04238ccb8b8f60d0d122c5175c8ae47606b3d176bcb5d2c832ac69af2418979",
+          "runtime": "public/assets/ai/env/dungeon-life/torch-soot.webp",
+          "runtimeSHA256": "ec09de3fcfd290f955ef36bb11610fe72e64dc459ba3f1409af5106662fd0186",
+          "runtimeBytes": 2030,
+          "binding": "props/dungeon-life-torch-soot"
+        },
+        {
+          "id": "fine-cracks",
+          "source": "art-source/dungeon-life-v1/baked/fine-cracks.png",
+          "sourceSHA256": "e03fd6ffd08529bfbc43ca5d82a803168e56a0431729b762b1de95c8f3774442",
+          "runtime": "public/assets/ai/env/dungeon-life/fine-cracks.webp",
+          "runtimeSHA256": "158041480ee9b93cbfe4ad9ef0d7bfc200932452f6c07373a6894f758441ad67",
+          "runtimeBytes": 1762,
+          "binding": "props/dungeon-life-fine-cracks"
+        },
+        {
+          "id": "wall-end",
+          "source": "art-source/dungeon-life-v1/baked/wall-end.png",
+          "sourceSHA256": "cc677cebb77619c04be78d457271f22d599ada8702832b592075121207e0bf90",
+          "runtime": "public/assets/ai/env/dungeon-life/wall-end.webp",
+          "runtimeSHA256": "ca84d1faf39bdddc896d4a17a5a195512c88a53089377e5336d1a0e91f5ed2e5",
+          "runtimeBytes": 2280,
+          "binding": "props/dungeon-life-wall-end"
+        },
+        {
+          "id": "iron-footing",
+          "source": "art-source/dungeon-life-v1/baked/iron-footing.png",
+          "sourceSHA256": "566933c7b6daaf0b0f2c1e339242eb9f175e2b563f802b2ebcb7303e77e7df47",
+          "runtime": "public/assets/ai/env/dungeon-life/iron-footing.webp",
+          "runtimeSHA256": "69b47178a493a58c6481fe9999c45726dd67ab66c269e07b726180a20fbca30b",
+          "runtimeBytes": 978,
+          "binding": "props/dungeon-life-iron-footing"
+        },
+        {
+          "id": "damp-stone",
+          "source": "art-source/dungeon-life-v1/baked/damp-stone.png",
+          "sourceSHA256": "2b0e4ec7cea7db50f1c1a5eee78337196e3f6c22bb2356c4e2df117acf888267",
+          "runtime": "public/assets/ai/env/dungeon-life/damp-stone.webp",
+          "runtimeSHA256": "94e4585b67c921f2c2e68985b51a58f25b2ac1d221b5df28370723dc7780247d",
+          "runtimeBytes": 2006,
+          "binding": "props/dungeon-life-damp-stone"
+        },
+        {
+          "id": "drain-groove",
+          "source": "art-source/dungeon-life-v1/baked/drain-groove.png",
+          "sourceSHA256": "f6797f37794e071d8f7876d0b5cf2ca16f9e4b4510e51e2315ed7504c98604d5",
+          "runtime": "public/assets/ai/env/dungeon-life/drain-groove.webp",
+          "runtimeSHA256": "cc23f73197a4167ebab83eb8e3a665da8691deedadd62784d4da111e4d955115",
+          "runtimeBytes": 1470,
+          "binding": "props/dungeon-life-drain-groove"
+        },
+        {
+          "id": "threshold-slab",
+          "source": "art-source/dungeon-life-v1/baked/threshold-slab.png",
+          "sourceSHA256": "762297a09f48a0fe09c597b88fa29f3fd2fcb4fc108354c1131074965849dcd3",
+          "runtime": "public/assets/ai/env/dungeon-life/threshold-slab.webp",
+          "runtimeSHA256": "2841f0749738abac0445e20677f60b02462dfb1ea578977fb9f26e118fc8be4d",
+          "runtimeBytes": 968,
+          "binding": "props/dungeon-life-threshold-slab"
+        },
+        {
+          "id": "inlaid-fragments",
+          "source": "art-source/dungeon-life-v1/baked/inlaid-fragments.png",
+          "sourceSHA256": "c190da40c0b385b04665e5170e1d4ae1b9c9198798d1180f0d423a9b60c3786e",
+          "runtime": "public/assets/ai/env/dungeon-life/inlaid-fragments.webp",
+          "runtimeSHA256": "f75598fca6e3ee90d664d7a028907825ba26fdde8b3288086d9badac23f185cc",
+          "runtimeBytes": 1402,
+          "binding": "props/dungeon-life-inlaid-fragments"
+        }
+      ]
+    },
+    {
+      "group": "valley-life-v1",
+      "assetCommit": "efc877018c093907a1c9cd41113874cb7cb142c8",
+      "count": 9,
+      "runtimeBytes": 10454,
+      "items": [
+        {
+          "id": "pressed-paper-edge",
+          "source": "art-source/valley-life-v1/baked/pressed-paper-edge.png",
+          "sourceSHA256": "c791965e9b7481a8242ffd82cf3833f02140dabbe3f45673e51ae2ad01486fde",
+          "runtime": "public/assets/ai/env/valley-life/pressed-paper-edge.webp",
+          "runtimeSHA256": "82f21985a06d054dd0f2e5e40847f77f1e9dcf9bb6ed9a0bfa96a60fc36af96d",
+          "runtimeBytes": 1262,
+          "binding": "props/valley-life-pressed-paper-edge"
+        },
+        {
+          "id": "old-threshold",
+          "source": "art-source/valley-life-v1/baked/old-threshold.png",
+          "sourceSHA256": "d2f6bf221a60d79fa84d6b40c4ee77ed85452c3a66a0f0971eede105dfa3b70e",
+          "runtime": "public/assets/ai/env/valley-life/old-threshold.webp",
+          "runtimeSHA256": "736b86730b3fc63f10f165403d18401f7b139a26b7bd656fb91f02386ed078d7",
+          "runtimeBytes": 828,
+          "binding": "props/valley-life-old-threshold"
+        },
+        {
+          "id": "workyard-planks",
+          "source": "art-source/valley-life-v1/baked/workyard-planks.png",
+          "sourceSHA256": "b1b382b99e62bd93c1d1a4012eea5e02b2e9cf680604372f0d8c72368e44c727",
+          "runtime": "public/assets/ai/env/valley-life/workyard-planks.webp",
+          "runtimeSHA256": "02dd788629531452f5eea6b7968d386253f6a556f5188ce6c1309ee32d52c7e8",
+          "runtimeBytes": 1582,
+          "binding": "props/valley-life-workyard-planks"
+        },
+        {
+          "id": "faded-remnants",
+          "source": "art-source/valley-life-v1/baked/faded-remnants.png",
+          "sourceSHA256": "3ffb418b952befcda7d30edc7549a8a29797f731eab581c0b62e9cc76bbce3dc",
+          "runtime": "public/assets/ai/env/valley-life/faded-remnants.webp",
+          "runtimeSHA256": "b3c0e547c73309b3d2d4b60af939b264adf4e5aa50393e81d6d456fd53fd6e16",
+          "runtimeBytes": 1238,
+          "binding": "props/valley-life-faded-remnants"
+        },
+        {
+          "id": "bridge-stump",
+          "source": "art-source/valley-life-v1/baked/bridge-stump.png",
+          "sourceSHA256": "c3358592e59b6eb0535477783190b2004d9a7e28f0ac7fd9b09396a8cf45db9d",
+          "runtime": "public/assets/ai/env/valley-life/bridge-stump.webp",
+          "runtimeSHA256": "e7f8bfdd36a137f0b78ec0c440f7ec96550e133f276a7f424e92db5a3932542f",
+          "runtimeBytes": 1192,
+          "binding": "props/valley-life-bridge-stump"
+        },
+        {
+          "id": "wood-seam",
+          "source": "art-source/valley-life-v1/baked/wood-seam.png",
+          "sourceSHA256": "448a19d99777d8e3d9fc6448b013bb875530bb69cba245a013bd8030616bf5ee",
+          "runtime": "public/assets/ai/env/valley-life/wood-seam.webp",
+          "runtimeSHA256": "5d99fc74fe5394cfd06ec80df4fde25b5bc09e867e9c56a5f05e946c6efd1cfe",
+          "runtimeBytes": 1094,
+          "binding": "props/valley-life-wood-seam"
+        },
+        {
+          "id": "waterline-slate",
+          "source": "art-source/valley-life-v1/baked/waterline-slate.png",
+          "sourceSHA256": "67500ebd335630e9594c01862050b279643d31c5fb0e8a5b5c2a854a43279beb",
+          "runtime": "public/assets/ai/env/valley-life/waterline-slate.webp",
+          "runtimeSHA256": "8773949f8ac08d70614b6f02cbde40cf0f613e0785d3926548c683e59b5bef90",
+          "runtimeBytes": 1196,
+          "binding": "props/valley-life-waterline-slate"
+        },
+        {
+          "id": "ferry-rope",
+          "source": "art-source/valley-life-v1/baked/ferry-rope.png",
+          "sourceSHA256": "3a698bc5e016b0544421fbb122b1d3b836e55151f22d6935a075ef15b594f4d2",
+          "runtime": "public/assets/ai/env/valley-life/ferry-rope.webp",
+          "runtimeSHA256": "519769398626fc2bc75df8b2bd78093c8cbc2f3f06ca3ce41669560dd5470d78",
+          "runtimeBytes": 964,
+          "binding": "props/valley-life-ferry-rope"
+        },
+        {
+          "id": "lamp-plinth",
+          "source": "art-source/valley-life-v1/baked/lamp-plinth.png",
+          "sourceSHA256": "8d7b489c7f50b61171d96dc9335dfa3183ccc285313d718cf4fcb4024335b0e9",
+          "runtime": "public/assets/ai/env/valley-life/lamp-plinth.webp",
+          "runtimeSHA256": "d1ee84242b8772ea12e84db7aec4260c2513eb600de7152176aafbd87cfaf2e7",
+          "runtimeBytes": 1098,
+          "binding": "props/valley-life-lamp-plinth"
+        }
+      ]
+    }
+  ],
+  "separateExistingAssets": {
+    "outdoor081-088": 3,
+    "note": "three previously prepared original outdoor images integrated in prior batch, not included in the new 105"
+  },
+  "notCounted": "previous 93 interior sources, reuse, previews/candidates, animation-only changes"
+}

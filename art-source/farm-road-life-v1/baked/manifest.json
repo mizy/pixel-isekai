@@ -1,0 +1,196 @@
+{
+  "schema": "pixel-isekai.farm-road-life.v1",
+  "hdScale": 3,
+  "originalSha256": "97034940d25e6d121ac13109e0e7444566bd305d3aba45e930e27e50802ff41a",
+  "assets": [
+    {
+      "id": "thatch-cottage",
+      "kind": "building",
+      "sourceBBox": [
+        7,
+        31,
+        392,
+        371
+      ],
+      "artWidth": 124,
+      "artHeight": 117,
+      "logicalWidth": 128,
+      "logicalHeight": 121,
+      "ox": -64.0,
+      "oy": -119,
+      "sourceSha256": "ca30ea778b58dce0c06f12daaeb9877639e9e292b8395203c48e80c89ce8d72a",
+      "runtimeSha256": "0e15026d1482e8859ff19323c4526daa088d017961198fb66181ec342b35efcb",
+      "alphaExact": true,
+      "compositePSNR": 39.17,
+      "bytes": 68652
+    },
+    {
+      "id": "sage-cottage",
+      "kind": "building",
+      "sourceBBox": [
+        441,
+        67,
+        401,
+        335
+      ],
+      "artWidth": 124,
+      "artHeight": 104,
+      "logicalWidth": 128,
+      "logicalHeight": 108,
+      "ox": -64.0,
+      "oy": -106,
+      "sourceSha256": "f0140044b7ed8257f544345365adf119560376e4bedc6179c07fd4c6e3190a24",
+      "runtimeSha256": "99b6d9399efb6cf8232c2daf87275dab5a76a1536e35b636a53877b091382eaf",
+      "alphaExact": true,
+      "compositePSNR": 40.27,
+      "bytes": 60314
+    },
+    {
+      "id": "woven-grain-mat",
+      "kind": "ground",
+      "sourceBBox": [
+        875,
+        197,
+        393,
+        171
+      ],
+      "artWidth": 24,
+      "artHeight": 10,
+      "logicalWidth": 28,
+      "logicalHeight": 14,
+      "ox": -14.0,
+      "oy": -7.0,
+      "sourceSha256": "1ba8e851d4285cd48c6af2b3bb537e34d4bccb6e866178a4811996eb8774e142",
+      "runtimeSha256": "91291cf092d172beccda35835d717888235936f5f9751ba39dddda9d68336704",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4836
+    },
+    {
+      "id": "winnowing-basket",
+      "kind": "ground",
+      "sourceBBox": [
+        39,
+        536,
+        332,
+        227
+      ],
+      "artWidth": 20,
+      "artHeight": 14,
+      "logicalWidth": 24,
+      "logicalHeight": 18,
+      "ox": -12.0,
+      "oy": -9.0,
+      "sourceSha256": "abeb6f77086b44ff25867bebb56b99f973fecaebcf4dee5e25b4753b4cf39c76",
+      "runtimeSha256": "e688118203cba0dea63e6dd3bc9011444812c83b5ada1c622924ab7b3eb2d288",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5546
+    },
+    {
+      "id": "sage-drying-cloth",
+      "kind": "ground",
+      "sourceBBox": [
+        441,
+        562,
+        386,
+        171
+      ],
+      "artWidth": 22,
+      "artHeight": 10,
+      "logicalWidth": 26,
+      "logicalHeight": 14,
+      "ox": -13.0,
+      "oy": -7.0,
+      "sourceSha256": "278bc3bbd51782496519b01b27ea1a5cc6e69adc904429b6cc0a890a60308dc5",
+      "runtimeSha256": "e476063af8cb6ef59f9ffba6c15a63fb917ecc0bc5d9f4faa80d2895cd46d341",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4030
+    },
+    {
+      "id": "rolled-grain-mat",
+      "kind": "ground",
+      "sourceBBox": [
+        875,
+        542,
+        394,
+        198
+      ],
+      "artWidth": 24,
+      "artHeight": 12,
+      "logicalWidth": 28,
+      "logicalHeight": 16,
+      "ox": -14.0,
+      "oy": -8.0,
+      "sourceSha256": "46d31ce25bc48a91b69e9a7a416306880c5cc11f8eee9c6945a9179446934735",
+      "runtimeSha256": "27f65526542e9725257f8edfe3e216b7961ec4fb9fd5ee6fc06699eb2d031bba",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5726
+    },
+    {
+      "id": "road-pebbles",
+      "kind": "ground",
+      "sourceBBox": [
+        90,
+        971,
+        243,
+        145
+      ],
+      "artWidth": 13,
+      "artHeight": 8,
+      "logicalWidth": 17,
+      "logicalHeight": 12,
+      "ox": -8.5,
+      "oy": -6.0,
+      "sourceSha256": "37b8b16c3c33e8ae5fac55591d610626ed91b097186251c598cdebc20a067f0a",
+      "runtimeSha256": "6a0a7bebea0c75c3f88fdc38dd45e8d612ef003778f66e3b13d8d1560bb92ffe",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1544
+    },
+    {
+      "id": "stele-contact-stones",
+      "kind": "ground",
+      "sourceBBox": [
+        450,
+        941,
+        375,
+        199
+      ],
+      "artWidth": 24,
+      "artHeight": 13,
+      "logicalWidth": 28,
+      "logicalHeight": 17,
+      "ox": -14.0,
+      "oy": -8.5,
+      "sourceSha256": "9dfa587ef705257607525d2aa905aca1f26723ced8089d0e202578bb29a46c3d",
+      "runtimeSha256": "7fe3303efaa28ed72df7584da0cc19ba5368758d4276a6c18399fc9de7867e5a",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5896
+    },
+    {
+      "id": "lamp-foot-stones",
+      "kind": "ground",
+      "sourceBBox": [
+        897,
+        941,
+        336,
+        194
+      ],
+      "artWidth": 20,
+      "artHeight": 12,
+      "logicalWidth": 24,
+      "logicalHeight": 16,
+      "ox": -12.0,
+      "oy": -8.0,
+      "sourceSha256": "9af62c7e4ebdc24cef681735623e6271c1a13acbbe8c5c4b3ad627cb28c372ee",
+      "runtimeSha256": "fec441105052f27d4194a5347c527d98608c3f3e373aa02ac0aef5a1071c76c0",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4740
+    }
+  ]
+}

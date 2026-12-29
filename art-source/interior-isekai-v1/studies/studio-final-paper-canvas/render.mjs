@@ -1,4 +1,6 @@
-import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {fileURLToPath} from 'node:url';import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {paintPaperThreshold,paintPaperMotion,paperMotionRegionHash} from '../studio-paper-motion.mjs';import path from 'node:path';import os from 'node:os';import {fileURLToPath} from 'node:url';import assert from 'node:assert/strict';
 const here=path.dirname(fileURLToPath(import.meta.url)),repo=process.env.PIXEL_REPO??path.resolve(here,'../../../..');
 const {chromium}=await import(path.join(repo,'node_modules/playwright-core/index.mjs'));
 const root=path.join(repo,'public/assets/environments/forgotten-studio'),extra=path.join(repo,'art-source/interior-isekai-v1/studies/atelier-props/baked');
@@ -12,18 +14,23 @@ const [cx,cy,cw,ch]=L.visualCombatClearRect;
 const intersect=(r)=>r.x<cx+cw&&r.x+r.w>cx&&r.y<cy+ch&&r.y+r.h>cy;
 const props=L.props.map(rect);assert.ok(props.every(p=>!intersect(p)),'A tall asset crosses the reserved visual combat rectangle');
 const hero='data:image/webp;base64,'+fs.readFileSync(path.join(repo,'public/assets/web/dawn-hero.webp')).toString('base64');
+const motionDir=process.env.STUDIO_MOTION_DIR;
 const html=`<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#141927;width:100%;height:100%;display:grid;place-items:center}canvas{width:min(100vw,calc(100vh * 16/9));height:auto;display:block}</style><canvas id="scene" width="1440" height="810"></canvas><script>
 const rows=${JSON.stringify(rows)},source=${JSON.stringify(hero)},L=${JSON.stringify(L)},C=document.getElementById('scene'),c=C.getContext('2d',{willReadFrequently:true}),map={};
+${paintPaperThreshold.toString()}
+${paintPaperMotion.toString()}
+${paperMotionRegionHash.toString()}
+let motionPhase=null;
 const load=async src=>{const i=new Image();i.src=src;await i.decode();return i};
 const B=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 function tile(id,x,y){const a=map[id];c.drawImage(a.img,x,y,a.logicalWidth,a.logicalHeight)}
 function at(id,x,y,state){const a=map[id];c.save();
  if(state==='cold')c.filter=a.paper?'saturate(0.24) brightness(0.86)':'saturate(0.10) brightness(0.79)';
  else c.filter=id==='large_canvas'?'saturate(1.12) brightness(1.09)':a.paper?'saturate(0.62) brightness(0.88)':'saturate(0.65) brightness(0.87)';
- c.drawImage(a.img,x-a.anchor.x,y-a.anchor.y,a.logicalWidth,a.logicalHeight);c.restore();}
+ if(motionPhase===null||!paintPaperMotion(c,a,id,x,y,motionPhase))c.drawImage(a.img,x-a.anchor.x,y-a.anchor.y,a.logicalWidth,a.logicalHeight);c.restore();}
 function heroAt(x,y){const w=45*.85;c.drawImage(H,0,96,96,96,x-w/2,y-w*94/96,w,w)}
 function glow(x,y,rx,ry,color){c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,color);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-rx,-rx,rx*2,rx*2);c.restore()}
-let H;function paint(state,time,view){
+let H;function paint(state,time,view,phase=null){motionPhase=phase;
  const [x0,y0,w,h]=L.floor,[dx,dy]=L.proposedSouthThreshold.at; const night=time==='night';
  c.setTransform(3,0,0,3,0,0);c.imageSmoothingEnabled=false;B(0,0,480,270,'#141927');
  for(let y=y0;y<y0+h;y+=16)for(let x=x0;x<x0+w;x+=16){
@@ -46,12 +53,12 @@ let H;function paint(state,time,view){
  for(const xx of [64,160,320,415]){B(xx-2,y0-32,4,32,'#41465b');B(xx-1,y0-32,1,32,'#777b8e')}
  B(x0-8,y0,8,h+4,'#303647');B(x0+w,y0,8,h+4,'#303647');B(x0-3,y0,3,h,'#555967');B(x0+w,y0,3,h,'#555967');
  for(const p of L.wallHangs)at(...p,state);for(const p of L.decals)at(...p,state);
+ if(motionPhase!==null)at('door_trim',dx,dy+7,state);
  const pos=L[view];const list=[...L.props.map(p=>({id:p[0],x:p[1],y:p[2]})),{hero:true,x:pos[0],y:pos[1]}].sort((a,b)=>a.y-b.y);
  for(const p of list){
   if(p.hero)heroAt(p.x,p.y);else{at(p.id,p.x,p.y,state);if(p.id==='drawing_table')for(const surface of L.surfaceProps)at(...surface,state);}
  }
- B(x0,dy,dx-24-x0,10,'#33394c');B(dx+24,dy,x0+w-dx-24,10,'#33394c');
- B(x0,dy,dx-24-x0,2,'#5b6072');B(dx+24,dy,x0+w-dx-24,2,'#5b6072');at('door_trim',dx,dy+7,state);
+ paintPaperThreshold(B,(id,x,y)=>at(id,x,y,state),x0,dy,w,dx,motionPhase===null);
  // Environmental light is distinct from attack telegraphs, deliberately never circular hard-edged.
  c.save();c.beginPath();c.rect(x0-8,y0-32,w+16,h+42);c.clip();
  if(night)B(x0-8,y0-32,w+16,h+42,'rgba(16,19,49,.22)');
@@ -70,10 +77,33 @@ let H;function paint(state,time,view){
  c.globalCompositeOperation='source-over';B(0,256,480,14,'#172337');c.fillStyle='#e5d7c5';c.textAlign='center';c.font='bold 8px sans-serif';c.fillText('遗忘画室最终画布 · '+(state==='cold'?'失色':'复色')+' · '+(night?'夜光':'日光')+' · 同空间离线候选',240,266);c.textAlign='left';
  return info;
 }
-(async()=>{for(const a of rows){a.img=await load(a.data);if(a.img.width!==a.logicalWidth*3||a.img.height!==a.logicalHeight*3)throw Error('wrong asset dimensions: '+a.id);map[a.id]=a}H=await load(source);window.__study={paint};paint('cold','day','entry');document.body.dataset.ready='1'})().catch(e=>{document.body.dataset.error=String(e);throw e});
+(async()=>{for(const a of rows){a.img=await load(a.data);if(a.img.width!==a.logicalWidth*3||a.img.height!==a.logicalHeight*3)throw Error('wrong asset dimensions: '+a.id);map[a.id]=a}H=await load(source);window.__study={paint,center:()=>paperMotionRegionHash(c,L.visualCombatClearRect)};paint('cold','day','entry');document.body.dataset.ready='1'})().catch(e=>{document.body.dataset.error=String(e);throw e});
 </script>`;
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'paper-deep-study-')),file=path.join(tmp,'preview.html');fs.writeFileSync(file,html);
 const errors=[],shots=[],browser=await chromium.launch({...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{channel:'chrome'}),headless:true});
+if(motionDir){
+ fs.mkdirSync(motionDir,{recursive:true});const frames=[];
+ try{for(const [w,h] of [[568,320],[844,390]]){
+  const page=await browser.newPage({viewport:{width:w,height:h}});
+  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  await page.goto('file://'+file);await page.waitForFunction(()=>document.body.dataset.ready==='1');
+  await page.evaluate(()=>{for(let j=0;j<3;j++){window.__study.paint('restored','night','entry',0);window.__study.center();}});
+  for(let i=0;i<8;i++){
+   const phase=i*.55;await page.evaluate(phase=>window.__study.paint('restored','night','entry',phase),phase);
+   const centerHash=await page.evaluate(()=>window.__study.center());
+   const name='motion-'+w+'x'+h+'-'+i+'.png',png=await page.screenshot({path:path.join(motionDir,name)});
+   frames.push({w,h,i,phase,centerHash,sha256:createHash('sha256').update(png).digest('hex'),name});
+  }
+  await page.close();
+ }}finally{await browser.close();fs.rmSync(tmp,{recursive:true,force:true});}
+ fs.writeFileSync(path.join(motionDir,'motion-receipt.json'),JSON.stringify({scope:'offline art candidate only, not a playable room',frames,errors},null,2)+'\n');
+ for(const w of [568,844]){
+  const f=frames.filter(v=>v.w===w);if(new Set(f.map(v=>v.sha256)).size<3||new Set(f.map(v=>v.centerHash)).size!==1)throw Error('motion or clear zone boundary failed '+w);
+ }
+ if(errors.length)throw Error(errors.join('\n'));
+
+ process.exit(0);
+}
 try{
  for(const [w,h] of [[844,390],[568,320]]){
   const p=await browser.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});await p.goto('file://'+file);await p.waitForFunction(()=>document.body.dataset.ready==='1');

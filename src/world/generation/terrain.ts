@@ -11,10 +11,14 @@ import type { districts } from './districts';
 import { createRuinsGroundPainter } from './ruins-ground-art';
 import { createForestCampGroundPainter } from './forest-camp-ground';
 import { createBanditCampGroundPainter } from './bandit-camp-ground';
+import { banditCollapsedArt,wolfKingGroundQuiet } from './bandit-life-art';
 import { createCreekRestGroundPainter } from './creek-rest-ground';
 import { createEastMarketYardPainter } from './east-market-yard';
 import { createDungeonForecourtPainter } from './dungeon-forecourt-ground';
 import { createHerbWorkshopGroundPainter } from './herb-workshop-ground';
+import { createTownThresholdPainter } from './town-threshold-art';
+import { createFarmMudPainter } from './farm-road-life';
+import { createLakeLifePainter } from './lake-life-art';
 import { NS, T, World, hash2, tileToWorld } from './tiles';
 
 // Six wind silhouettes followed by seven wave stages for shallow and deep water.
@@ -89,7 +93,7 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
         c.fillRect(u - 2, v - 2, 1, 2);
         c.fillRect(u + 1, v - 3, 1, 2);
       }
-      if (h < 0.16 && patch > 0.2) {
+      if (h < 0.16 && patch > 0.2 && !wolfKingGroundQuiet(tx,tz)) {
         c.fillStyle = h < 0.055 ? '#ffa58e' : '#ffdc7b';
         c.fillRect(u - 3, v - 3, 2, 1);
         c.fillRect(u + 1, v - 4, 2, 1);
@@ -97,13 +101,19 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
         c.fillRect(u, v - 2, 1, 1);
       }
     }
-    if (!wet && h > (green ? 0.89 : 0.69)) {
+    if (!wet && h > (wolfKingGroundQuiet(tx,tz) ? (green ? 0.96 : 0.88) : (green ? 0.89 : 0.69))) {
       c.fillStyle = green ? '#283d32' : sand ? '#bb8555' : 'rgba(36,29,31,.48)';
       c.fillRect(u - 2, v, 5, 2);
       c.fillRect(u + 3, v - 2, 2, 1);
       c.fillStyle = sand ? '#ffe5ad' : green ? '#89a182' : 'rgba(246,222,177,.52)';
       c.fillRect(u - 2, v - 1, 4, 1);
       c.fillRect(u + 3, v - 3, 1, 1);
+    }
+    // Very slight dry-soil lift on the existing north lane only; no new
+    // trail or hazard shape. The east lane keeps fewer bright chips.
+    if(tx>=291&&tx<=293&&tz===160&&t===T.DIRT){
+      c.fillStyle='rgba(153,146,118,.12)';c.fillRect(x+2,y+6,12,3);
+      c.fillStyle='rgba(168,163,135,.09)';c.fillRect(x+4,y+9,8,2);
     }
     for (const [dx, dz] of edges) {
       const other = getG(tx + dx, tz + dz);
@@ -412,10 +422,10 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
 
 export function terrain(context: ReturnType<typeof districts>): World {
   const paintRuins=createRuinsGroundPainter(context),paintCamp=createForestCampGroundPainter(context);
-  const paintBandit=createBanditCampGroundPainter(context),paintDungeonCourt=createDungeonForecourtPainter(context);
+  const paintBandit=createBanditCampGroundPainter(context,!!banditCollapsedArt(context.env,context)),paintDungeonCourt=createDungeonForecourtPainter(context);
   const paintHerbWorkshop=createHerbWorkshopGroundPainter(context),paintCreekRest=createCreekRestGroundPainter(context);
-  const paintMarketYard=createEastMarketYardPainter(context);
-  const surface = terrainSurface({ ...context, paintGroundArt:(c,x,z,tile)=>{paintRuins(c,x,z,tile);paintCamp(c,x,z,tile);paintBandit(c,x,z,tile);paintDungeonCourt(c,x,z,tile);paintHerbWorkshop(c,x,z,tile);paintCreekRest(c,x,z,tile);paintMarketYard(c,x,z,tile);} });
+  const paintMarketYard=createEastMarketYardPainter(context),paintTownThresholds=createTownThresholdPainter(context),paintFarmMud=createFarmMudPainter(context),paintLakeLife=createLakeLifePainter(context);
+  const surface = terrainSurface({ ...context, paintGroundArt:(c,x,z,tile)=>{paintRuins(c,x,z,tile);paintCamp(c,x,z,tile);paintBandit(c,x,z,tile);paintDungeonCourt(c,x,z,tile);paintHerbWorkshop(c,x,z,tile);paintCreekRest(c,x,z,tile);paintMarketYard(c,x,z,tile);paintTownThresholds(c,x,z,tile);paintFarmMud(c,x,z,tile);paintLakeLife(c,x,z,tile);} });
   const { lamps, buildings, stalls, props, query, navigation, moveWithCollision,
     visibleDecorations, clearDecorationFrames, scenery } = context;
   return {

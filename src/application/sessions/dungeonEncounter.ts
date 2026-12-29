@@ -9,7 +9,7 @@ import { COLOR, H, PLACES, TILE, W } from '../../data';
 import { createDungeon } from '../../world';
 
 export const dungeonEncounterPort = sessionPort(
-  ['areas', 'inDungeon', 'dungeon', 'flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
+  ['assets', 'areas', 'inDungeon', 'dungeon', 'flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
     'quests', 'story', 'resetScene', 'audio', 'createMonster', 'cam', 'addToast', 'activeSlot',
     'saveNow', 'leaveDungeon', 'burst', 'resetDungeonMonsters', 'camToPlayer', 'addFloater',
     'damagePlayer', 'grantReward', 'say', 'updateBoss', 'bossPhaseShift', 'execBossMove',
@@ -31,7 +31,7 @@ export function createDungeonEncounter(
   // ---------- 第四幕：腐朽地牢内部 / 哥布林王 ----------
   function enterDungeon(): void {
     if (session.areas.id() !== 'world') return;
-    const data = createDungeon();
+    const data = createDungeon(session.assets.env);
     if (!session.entities.canSpawnMonsters(data.monsterSpawns.length + 1)) return;
     session.dungeonReturnPos = { x: PLACES.dungeonReturn.tx * TILE + 8, y: PLACES.dungeonReturn.tz * TILE };
     if (!session.areas.enterDungeon({

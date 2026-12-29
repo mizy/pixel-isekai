@@ -24,6 +24,8 @@ import { ROOT, readImg, savePng, envCfg, kit, OUT, MANIFEST_PATH, REPORT_PATH, C
 import { buildTileset, buildTextures, buildTitle, buildParts, composeHouseLike, composeTower, composeDungeon, composeStall, composeFountain, composeBoard, composePortal, makeDirectProp } from './env-scenery.mjs';
 
 
+import { stageOutdoorBuildings } from './stage-outdoor-buildings.mjs';
+
 // ======================= MAIN =======================
 async function main() {
   const report = {
@@ -193,7 +195,7 @@ async function main() {
     logicalTileSize: 16,
     title: 'title.png',
     tileset: 'tileset.png',
-    buildings: runtimeBuildings,
+    buildings: { ...runtimeBuildings, ...stageOutdoorBuildings(OUT) },
     houses: runtimeHouses,
     stalls: runtimeProps.stalls,
     props: {

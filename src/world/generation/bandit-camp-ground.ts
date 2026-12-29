@@ -40,7 +40,7 @@ export function banditCampCells(input:Input):readonly Cell[]{
   return available.filter(c=>fullCloth||(c.mark!=='cloth-left'&&c.mark!=='cloth-right'));
 }
 
-export function paintBanditCampCell(c:CanvasRenderingContext2D,cell:Cell,adjacent:(dx:number,dz:number)=>boolean){
+export function paintBanditCampCell(c:CanvasRenderingContext2D,cell:Cell,adjacent:(dx:number,dz:number)=>boolean,authoredCloth=false){
   const {x,z,mark}=cell,u=x*TILE,v=z*TILE,n=Math.floor(hash2(x*17,z*11)*4);
   const B=(color:string,dx:number,dy:number,w:number,h:number)=>{
     c.fillStyle=color;c.fillRect(u+dx,v+dy,w,h);
@@ -54,7 +54,7 @@ export function paintBanditCampCell(c:CanvasRenderingContext2D,cell:Cell,adjacen
   if(r<16)B('rgba(89,104,56,.40)',r-2,t+7-(n%2),2,4);
   B('rgba(168,133,87,.39)',4+n,5,3,1);
   B('rgba(73,63,39,.44)',9,10+n%2,4,1);
-  if(mark==='cloth-left'){
+  if(mark==='cloth-left'&&!authoredCloth){
     // A torn flat sheet: subdued canvas, ragged hems, fold lines rather
     // than a roof silhouette. A fallen pole lies flush with the cloth.
     B('#655b46',3,6,13,8);B('#9b9271',4,4,12,9);
@@ -64,7 +64,7 @@ export function paintBanditCampCell(c:CanvasRenderingContext2D,cell:Cell,adjacen
     B('#7a654a',2,12,5,1);B('#967d55',7,11,7,1);
     B('#7a654a',14,10,2,1);
   }
-  if(mark==='cloth-right'){
+  if(mark==='cloth-right'&&!authoredCloth){
     B('#655b46',0,6,12,8);B('#9b9271',0,4,10,9);
     B('#aaa17f',0,3,7,2);B('#b4aa86',0,5,5,2);
     B('#766c55',4,6,2,5);B('#766c55',6,9,3,2);
@@ -79,11 +79,11 @@ export function paintBanditCampCell(c:CanvasRenderingContext2D,cell:Cell,adjacen
   }
 }
 
-export function createBanditCampGroundPainter(input:Input){
+export function createBanditCampGroundPainter(input:Input,authoredCloth=false){
   const planned=new Map(banditCampCells(input).map(c=>[c.z*NS+c.x,c]));
   return (c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
     if(x<297||x>304||z<163||z>178)return;
     const cell=planned.get(z*NS+x);
-    if(cell&&cell.tile===tile)paintBanditCampCell(c,cell,(dx,dz)=>planned.has((z+dz)*NS+x+dx));
+    if(cell&&cell.tile===tile)paintBanditCampCell(c,cell,(dx,dz)=>planned.has((z+dz)*NS+x+dx),authoredCloth);
   };
 }

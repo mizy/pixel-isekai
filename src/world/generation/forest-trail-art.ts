@@ -1,4 +1,6 @@
 import type { DrawJob } from './townScenery';
+import type { EnvAssets } from '../../assets';
+import { forestLifeGroundJob } from './forest-life-art';
 import { tileToWorld } from './tiles';
 
 type Painter = (c: CanvasRenderingContext2D, x: number, y: number) => void;
@@ -56,19 +58,20 @@ function oldArrow(c: CanvasRenderingContext2D, x: number, y: number) {
   }
 }
 
-export function addForestTrailScenery(jobs: DrawJob[]): void {
-  const place = (tx: number, tz: number, draw: Painter) => {
+export function addForestTrailScenery(jobs: DrawJob[],env:EnvAssets|null=null): void {
+  const place = (tx: number, tz: number, draw: Painter,id:string,alpha=1) => {
     const x = Math.round(tileToWorld(tx)), y = Math.round(tileToWorld(tz));
+    const art=forestLifeGroundJob(env,id,x,y,alpha);if(art){jobs.push(art);return;}
     jobs.push({x0:x-16,x1:x+16,y0:y-8,y1:y+10,y,radius:0,ground:true,draw:c=>draw(c,x,y)});
   };
-  place(259.5,163.8,trailMark);
-  place(260.2,165.3,prints);
-  place(259.8,166.5,prints);
-  place(260.2,168.7,bedroll);
-  place(258.2,167.15,chart);
-  place(259.2,169.0,pouch);
+  place(259.5,163.8,trailMark,'trail-stones',.55);
+  place(260.2,165.3,prints,'mud-footprints',.65);
+  place(259.8,166.5,prints,'mud-footprints',.42);
+  place(260.2,168.7,bedroll,'worn-leather-mat');
+  place(258.2,167.15,chart,'weathered-map',.88);
+  place(259.2,169.0,pouch,'flat-rag',.82);
   // Old hunter trail's existing elbow, away from the Wolf King encounter.
-  place(288.25,180.1,oldArrow);
-  place(289.1,180.7,pouch);
-  place(292.05,182.2,prints);
+  place(288.25,180.1,oldArrow,'trail-stones',.61);
+  place(289.1,180.7,pouch,'flat-rag',.72);
+  place(292.05,182.2,prints,'mud-footprints',.32);
 }

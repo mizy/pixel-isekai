@@ -1,0 +1,205 @@
+{
+  "schema": "pixel-isekai.town-life.v1",
+  "hdScale": 3,
+  "originalSha256": "52c2c690f2878b53077ee446c34848f177e39dc72a0a7092388a0fc22a80e8f0",
+  "assets": [
+    {
+      "id": "bakery-cart",
+      "cell": [
+        0,
+        0
+      ],
+      "bbox": [
+        24,
+        27,
+        386,
+        411
+      ],
+      "logicalWidth": 55,
+      "logicalHeight": 58,
+      "ox": -27.5,
+      "oy": -56,
+      "artWidth": 51,
+      "artHeight": 54,
+      "sourceSha256": "9f6ee20c7926c27076bf120a265fb7a82f4d5e9feffe9f4124f16217b6df0b7f",
+      "runtimeSha256": "832b0b5cc3da50ded7f524fa5cdb396263c6a568d27bdfa84fd2cab4c239f486",
+      "bytes": 40210
+    },
+    {
+      "id": "alchemist-stall",
+      "cell": [
+        0,
+        1
+      ],
+      "bbox": [
+        33,
+        27,
+        380,
+        404
+      ],
+      "logicalWidth": 59,
+      "logicalHeight": 64,
+      "ox": -29.5,
+      "oy": -62,
+      "artWidth": 55,
+      "artHeight": 60,
+      "sourceSha256": "d79abb335ccf98f3539ea8f7ec3b15b0e9afe2a01c267adaf38e90720ba70c11",
+      "runtimeSha256": "ce9811a721301dd494ddecfc260d1856ee558eb75e18e3b36d524afd6a59c752",
+      "bytes": 50702
+    },
+    {
+      "id": "florist-stall",
+      "cell": [
+        0,
+        2
+      ],
+      "bbox": [
+        38,
+        26,
+        388,
+        409
+      ],
+      "logicalWidth": 59,
+      "logicalHeight": 64,
+      "ox": -29.5,
+      "oy": -62,
+      "artWidth": 55,
+      "artHeight": 60,
+      "sourceSha256": "51ce8c8aacacc14de825ea531aa52bf8418b856cca0adf9223706091538ce4b2",
+      "runtimeSha256": "3c067f9430ea6e0afd7fffeb3615136ff1eca01bc23d15d6a56eb5680e770670",
+      "bytes": 53004
+    },
+    {
+      "id": "tiered-planters",
+      "cell": [
+        1,
+        0
+      ],
+      "bbox": [
+        46,
+        42,
+        359,
+        385
+      ],
+      "logicalWidth": 33,
+      "logicalHeight": 36,
+      "ox": -16.5,
+      "oy": -34,
+      "artWidth": 29,
+      "artHeight": 32,
+      "sourceSha256": "ed5d9ed176163ed9748e220f77e6ba4d450bf3f04bd22a2b6ae4dafc8c48f1e7",
+      "runtimeSha256": "7a9a688db91d7f61449d302a9cbe0781d551274ca64cfab57a0883bad92f4ce2",
+      "bytes": 18292
+    },
+    {
+      "id": "guild-sign",
+      "cell": [
+        1,
+        1
+      ],
+      "bbox": [
+        80,
+        18,
+        353,
+        388
+      ],
+      "logicalWidth": 27,
+      "logicalHeight": 35,
+      "ox": -13.5,
+      "oy": -33,
+      "artWidth": 23,
+      "artHeight": 31,
+      "sourceSha256": "4bdabf1a80ce7491602845677afdabe3b8804899d9b3b68b09841a10329159ce",
+      "runtimeSha256": "6b1127c7f2aa83018093ee89cf2ee0e69848df0ed9eff3ee96499ff85cfa7275",
+      "bytes": 9612
+    },
+    {
+      "id": "reading-bench",
+      "cell": [
+        1,
+        2
+      ],
+      "bbox": [
+        1,
+        69,
+        395,
+        369
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 31,
+      "ox": -19.5,
+      "oy": -29,
+      "artWidth": 35,
+      "artHeight": 27,
+      "sourceSha256": "a954fcf2f4c8fc6e966d10e107aef341a643337930ed463f205c1b27cead813f",
+      "runtimeSha256": "65941ca48f3b3ae44850ba17ab4d45d958f410f265927b423ca329af93eacc49",
+      "bytes": 14212
+    },
+    {
+      "id": "apple-crate",
+      "cell": [
+        2,
+        0
+      ],
+      "bbox": [
+        51,
+        92,
+        353,
+        363
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 26,
+      "ox": -14.0,
+      "oy": -24,
+      "artWidth": 24,
+      "artHeight": 22,
+      "sourceSha256": "3625b86c71364497e98fa921c5aad041979c4e29f04cd70f2fef1d438394eee5",
+      "runtimeSha256": "2dc8beff10ffde674ffda6a204b754774d0fcafee8b200f7e35b368dbb89d4fd",
+      "bytes": 9828
+    },
+    {
+      "id": "bread-barrel",
+      "cell": [
+        2,
+        1
+      ],
+      "bbox": [
+        33,
+        15,
+        358,
+        395
+      ],
+      "logicalWidth": 44,
+      "logicalHeight": 51,
+      "ox": -22.0,
+      "oy": -49,
+      "artWidth": 40,
+      "artHeight": 47,
+      "sourceSha256": "3503ec621219aacc25c4768b1f26ed65bd0e9c8652e38988fa5079582c8677e6",
+      "runtimeSha256": "d3f9186f2ee0da7cfa525b0459a9b9ef0ea6dae7d0954aae8c97805ea5332156",
+      "bytes": 28544
+    },
+    {
+      "id": "herb-trough",
+      "cell": [
+        2,
+        2
+      ],
+      "bbox": [
+        21,
+        15,
+        373,
+        376
+      ],
+      "logicalWidth": 34,
+      "logicalHeight": 35,
+      "ox": -17.0,
+      "oy": -33,
+      "artWidth": 30,
+      "artHeight": 31,
+      "sourceSha256": "c60a82ccb6ea3e565e6ffe52827ba93c5ca5c97d178dd0ffb128623bf9f8074d",
+      "runtimeSha256": "938c9ef85375caca840c8b4faa44088a9303de49acc8aa65bf01e221d8e88cdb",
+      "bytes": 16700
+    }
+  ]
+}

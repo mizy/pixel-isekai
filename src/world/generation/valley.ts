@@ -1,4 +1,4 @@
-import type { Assets } from '../../assets';
+import type { Assets,EnvAssets } from '../../assets';
 import { TILE, VALLEY } from '../../data';
 import { tileCollision } from '../collision/tiles';
 import { createNavigation } from '../navigation/destinations';
@@ -9,6 +9,8 @@ import { paintValleyGround } from './valley-ground-art';
 import { createValleyWaterRuins } from './valley-water-ruins';
 import { createValleyWestVillagePainter } from './valley-west-village';
 import { createValleyEastWorkshopPainter } from './valley-east-workshop';
+import { createValleyLifePainter } from './valley-life-art';
+import { createValleyApproachPainter } from './valley-d1-approach';
 
 type TileRect = Readonly<{ left: number; top: number; right: number; bottom: number }>;
 const size = VALLEY.size;
@@ -120,15 +122,18 @@ export function createValleyWorld(
   tileset: HTMLImageElement,
   bridgeRestored = false,
   paving?: Assets['paving'],
+  env:EnvAssets|null=null,
 ) {
   const { ground, getG, query, moveWithCollision } = valleyLayout(bridgeRestored);
   const ruins=createValleyWaterRuins({getG,query});
   const paintVillage=createValleyWestVillagePainter({getG,query});
   const paintWorkshop=createValleyEastWorkshopPainter({getG,query});
+  const paintLife=createValleyLifePainter(env,{getG,query},bridgeRestored);
+  const paintApproach=createValleyApproachPainter({getG,query});
   const surface = terrainSurface({
     ...terrainArt(tileset), tileset, ground, getG, paving,
     decor: undefined, walls: [], buildings: [], stalls: [], entries: [], fronts: [], districts: [],
-    paintGroundArt:(c,x,z,t)=>{paintValleyGround(c,x,z,t);ruins.paint(c,x,z,t);paintVillage(c,x,z,t);paintWorkshop(c,x,z,t);},
+    paintGroundArt:(c,x,z,t)=>{paintValleyGround(c,x,z,t);ruins.paint(c,x,z,t);paintVillage(c,x,z,t);paintWorkshop(c,x,z,t);paintLife(c,x,z,t);paintApproach(c,x,z,t);},
     occludesGroundMotion:ruins.occludesMotion,
   }, size, VALLEY.id + (bridgeRestored ? ':restored' : ':draft'));
   return Object.freeze({ query, surface: Object.freeze(surface), moveWithCollision });

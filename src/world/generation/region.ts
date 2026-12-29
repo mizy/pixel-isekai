@@ -9,12 +9,13 @@ import { townScenery } from './townScenery';
 
 export { createWorldQuery, type TownLayout, type WorldQuery } from './layout';
 export { drawPoiSprite } from './discoveries';
+export { wildernessCampPoiArt } from './camp-poi-art';
 export { drawShadow, T, type DepthLayer, type World } from './tiles';
 function buildWorld(
   prepared: ArrayBuffer | undefined,
   tileset: HTMLImageElement,
   env: EnvAssets | null = null,
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
   town: TownLayout = 'full',
 ): World {
   return terrain(districts(townScenery(worldLayout(town, prepared), tileset, env, art)));
@@ -23,7 +24,7 @@ function buildWorld(
 export function createWorld(
   tileset: HTMLImageElement,
   env: EnvAssets | null = null,
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
   town: TownLayout = 'full',
 ): World {
   return buildWorld(undefined, tileset, env, art, town);

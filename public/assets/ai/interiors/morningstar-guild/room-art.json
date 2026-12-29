@@ -4,25 +4,8 @@
   "scope": "static-art-only",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "1b39e747d5eb9ea00bcd6c0db2a54eb902d1e2dc2d9ae046d4d47990a6a4cff1",
+  "layoutSha256": "ed3d8697b66b5dbde06c35acc1dfae91264e57989dd09c4e3765bf11c1f80f0b",
   "assets": [
-    {
-      "id": "bench",
-      "file": "bench.webp",
-      "logicalWidth": 52,
-      "logicalHeight": 27,
-      "artWidth": 48,
-      "artHeight": 23,
-      "pad": 2,
-      "anchor": {
-        "x": 26,
-        "y": 25
-      },
-      "kind": "furniture",
-      "sourceSha256": "ce4338a0905fc88c953fb638f7425fb6d1dcbf44f470f7594427c1e6715c1a42",
-      "sha256": "f16c22b12e97e988637425674abdecb84908fc92ac220a7981b5a480f12a2e34",
-      "bytes": 13130
-    },
     {
       "id": "chair_front",
       "file": "chair_front.webp",
@@ -92,23 +75,6 @@
       "bytes": 10134
     },
     {
-      "id": "guild_dispatch_chest",
-      "file": "guild_dispatch_chest.webp",
-      "logicalWidth": 33,
-      "logicalHeight": 27,
-      "artWidth": 29,
-      "artHeight": 23,
-      "pad": 2,
-      "anchor": {
-        "x": 16,
-        "y": 25
-      },
-      "kind": "furniture",
-      "sourceSha256": "f20b279aeaf4960f3b405ec78308488db438af995031ab03cb0cb97e5d6f4cfe",
-      "sha256": "70e7de4cb89993e6dc45b5710c66df12528f36055a29d80b50cb0f51232f4c8b",
-      "bytes": 11718
-    },
-    {
       "id": "guild_floor_lantern",
       "file": "guild_floor_lantern.webp",
       "logicalWidth": 18,
@@ -143,23 +109,6 @@
       "bytes": 11576
     },
     {
-      "id": "guild_quest_board",
-      "file": "guild_quest_board.webp",
-      "logicalWidth": 54,
-      "logicalHeight": 54,
-      "artWidth": 50,
-      "artHeight": 50,
-      "pad": 2,
-      "anchor": {
-        "x": 27,
-        "y": 52
-      },
-      "kind": "wall-decor",
-      "sourceSha256": "f05d9bffad082a3570e26b517f232def78b71f4c0656f89ec7318d0affe5abe5",
-      "sha256": "4e05c78b3652a8939a9cb3508384602430a1fff305d74868b54c915897a6b0a2",
-      "bytes": 33808
-    },
-    {
       "id": "guild_reception_counter",
       "file": "guild_reception_counter.webp",
       "logicalWidth": 108,
@@ -175,57 +124,6 @@
       "sourceSha256": "f3958135d09a32c1a35508dc894a1060e1b790432a2a10c02291971ed07fbb1f",
       "sha256": "a1215c9d3d4382e2b78be4dde0c8d4831172b2bc6e17ecd0073c9728e1fc67ba",
       "bytes": 66924
-    },
-    {
-      "id": "guild_registration_ledger",
-      "file": "guild_registration_ledger.webp",
-      "logicalWidth": 28,
-      "logicalHeight": 21,
-      "artWidth": 24,
-      "artHeight": 17,
-      "pad": 2,
-      "anchor": {
-        "x": 14,
-        "y": 19
-      },
-      "kind": "prop",
-      "sourceSha256": "98d378589aae836d9f715a9e2c142aabbcd2ec9a16e76776affbe30075e83874",
-      "sha256": "c1ffc7979fc2a90522933af2aa57727cf9455913d2d689ae9b1a9e2850189a3e",
-      "bytes": 6762
-    },
-    {
-      "id": "guild_scroll_archive",
-      "file": "guild_scroll_archive.webp",
-      "logicalWidth": 47,
-      "logicalHeight": 53,
-      "artWidth": 43,
-      "artHeight": 49,
-      "pad": 2,
-      "anchor": {
-        "x": 23,
-        "y": 51
-      },
-      "kind": "furniture",
-      "sourceSha256": "c77b3b3b3b27fd4c692b86d295498f7fc5932f435da695abbe447e3c57d746b1",
-      "sha256": "344739a8cbd5647c86647dc8f64239ed2674f491a5f75a6dddf5f4467c9296a0",
-      "bytes": 31510
-    },
-    {
-      "id": "guild_sealed_dispatch",
-      "file": "guild_sealed_dispatch.webp",
-      "logicalWidth": 22,
-      "logicalHeight": 16,
-      "artWidth": 18,
-      "artHeight": 12,
-      "pad": 2,
-      "anchor": {
-        "x": 11,
-        "y": 14
-      },
-      "kind": "prop",
-      "sourceSha256": "1b102797eba9dccce984669f62481f06d478144c5588db31a3a4f863221e3144",
-      "sha256": "f82c674aa7e161d9764bfccf195031fd84d5e03ecd041b355b604f643eb0b2e4",
-      "bytes": 4428
     },
     {
       "id": "guild_shield_crest",
@@ -245,23 +143,6 @@
       "bytes": 14112
     },
     {
-      "id": "guild_strategy_table",
-      "file": "guild_strategy_table.webp",
-      "logicalWidth": 68,
-      "logicalHeight": 55,
-      "artWidth": 64,
-      "artHeight": 51,
-      "pad": 2,
-      "anchor": {
-        "x": 34,
-        "y": 53
-      },
-      "kind": "furniture",
-      "sourceSha256": "1a2cae8e6fe039e8fddc5f3d2ffe9d10f79ef41dc8ec13917a0a7d0081d16943",
-      "sha256": "8a7b595dee508486d1100a946c504d51f0b672e6faa6de09b4a8e7da9f9e18d0",
-      "bytes": 48082
-    },
-    {
       "id": "guild_training_display",
       "file": "guild_training_display.webp",
       "logicalWidth": 38,
@@ -277,6 +158,159 @@
       "sourceSha256": "cac1974940e79140900fa55590ca129580f200b1d80bbf1bc06b7f5b3fac049f",
       "sha256": "41e6833e6ccf3b688c8792f0d21175d0077344ac20ca35272c380c74e154cc6c",
       "bytes": 20706
+    },
+    {
+      "id": "guild_v2_book_archive",
+      "file": "guild_v2_book_archive.webp",
+      "logicalWidth": 47,
+      "logicalHeight": 48,
+      "artWidth": 43,
+      "artHeight": 44,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 46
+      },
+      "kind": "furniture",
+      "sourceSha256": "6dd31ccff85aaf11d063621662e794a7e133e6c5e63f9127bf75f741797c09e5",
+      "sha256": "361be8e7aa769f84e6eabd799b5d46e67d2dbac30d1cfa1c4ca20758794c2f6f",
+      "bytes": 29180
+    },
+    {
+      "id": "guild_v2_closed_ledger",
+      "file": "guild_v2_closed_ledger.webp",
+      "logicalWidth": 28,
+      "logicalHeight": 24,
+      "artWidth": 24,
+      "artHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 22
+      },
+      "kind": "prop",
+      "sourceSha256": "00145c9fc3b858813a40312d71e07c659d6a0a05d44724c1f145597c1ef7e37b",
+      "sha256": "77da835263da74dd9591170af427babf409cbe8247104c2c627ca9a073676dd6",
+      "bytes": 6520
+    },
+    {
+      "id": "guild_v2_desk_bell",
+      "file": "guild_v2_desk_bell.webp",
+      "logicalWidth": 16,
+      "logicalHeight": 16,
+      "artWidth": 12,
+      "artHeight": 12,
+      "pad": 2,
+      "anchor": {
+        "x": 8,
+        "y": 14
+      },
+      "kind": "prop",
+      "sourceSha256": "d7ba09e7c5a65a7975a71636b9909d8e44dbdb5a4a310c9365089677acb7bef0",
+      "sha256": "10faf7699188561b8d0a3e9ba385a708b62d735e5d1b7c188624da0284cc3965",
+      "bytes": 2830
+    },
+    {
+      "id": "guild_v2_dispatch_crate",
+      "file": "guild_v2_dispatch_crate.webp",
+      "logicalWidth": 33,
+      "logicalHeight": 33,
+      "artWidth": 29,
+      "artHeight": 29,
+      "pad": 2,
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "kind": "furniture",
+      "sourceSha256": "f44a65dd62b946c6aadabcfc9af8250864e8126be19b5e76771977f30ea4846b",
+      "sha256": "ef7558c05a13815c5be89aa5167a6313c9a7c44ae7fe95270a949c87a470dcc5",
+      "bytes": 13680
+    },
+    {
+      "id": "guild_v2_notice_board",
+      "file": "guild_v2_notice_board.webp",
+      "logicalWidth": 54,
+      "logicalHeight": 51,
+      "artWidth": 50,
+      "artHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 27,
+        "y": 49
+      },
+      "kind": "wall-decor",
+      "sourceSha256": "20d3e14cdbb37db0a14321bf8bb0049ab53b580ec8437ccc5a93ae23301fc883",
+      "sha256": "759bcd6ed171b94dec991fc0c3fdbe76b94708e8b4bb088b847c6e371e1a687f",
+      "bytes": 33162
+    },
+    {
+      "id": "guild_v2_scroll_archive",
+      "file": "guild_v2_scroll_archive.webp",
+      "logicalWidth": 47,
+      "logicalHeight": 46,
+      "artWidth": 43,
+      "artHeight": 42,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 44
+      },
+      "kind": "furniture",
+      "sourceSha256": "e1ce3203c06c1ab454e15a6c71d5c3297f98dd957ceb0eda62010075c25d64fb",
+      "sha256": "e90025dc38356d46ae9fd6374915c41a012abb6fd80e2f956468440b876cf347",
+      "bytes": 27966
+    },
+    {
+      "id": "guild_v2_strategy_table",
+      "file": "guild_v2_strategy_table.webp",
+      "logicalWidth": 68,
+      "logicalHeight": 50,
+      "artWidth": 64,
+      "artHeight": 46,
+      "pad": 2,
+      "anchor": {
+        "x": 34,
+        "y": 48
+      },
+      "kind": "furniture",
+      "sourceSha256": "01dfb781f48c37d684b9a726113daf2e4355404a2ae2359924f8facef2f918f9",
+      "sha256": "20e823403881d924b11b52033d9a3d79db419a91ac2c0e813c1782c988cc6b60",
+      "bytes": 43594
+    },
+    {
+      "id": "guild_v2_waiting_bench",
+      "file": "guild_v2_waiting_bench.webp",
+      "logicalWidth": 52,
+      "logicalHeight": 35,
+      "artWidth": 48,
+      "artHeight": 31,
+      "pad": 2,
+      "anchor": {
+        "x": 26,
+        "y": 33
+      },
+      "kind": "furniture",
+      "sourceSha256": "c1b636e8a7cca56b21c5deb4ec3f6792025a329cf428bffd6586c7c223e23abe",
+      "sha256": "280d3a20a41dd629f12b015f9c071352caa0d681d9b3004b13c585a1202eb758",
+      "bytes": 20488
+    },
+    {
+      "id": "guild_v2_wax_station",
+      "file": "guild_v2_wax_station.webp",
+      "logicalWidth": 24,
+      "logicalHeight": 19,
+      "artWidth": 20,
+      "artHeight": 15,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 17
+      },
+      "kind": "prop",
+      "sourceSha256": "f7dfc524f07378c9dc7ac203a880068cfc4fba1abf6307c0e906ca479a76e828",
+      "sha256": "cf788b051db2e01233ab4998b51cffd1619af427ea1290168d91e94885128a58",
+      "bytes": 5064
     },
     {
       "id": "round_table",

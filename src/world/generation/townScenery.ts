@@ -4,15 +4,24 @@ import { TILE } from '../../data';
 import { drawBuilding } from './buildings';
 import { isForestWatchpost } from './forest-watchpost';
 import { forestWatchpostJob } from './forest-watchpost-art';
+import { forestWatchpostArt } from './forest-life-art';
 import { isHerbWorkshop } from './herb-workshop';
 import { herbWorkshopJob } from './herb-workshop-art';
 import { southWaystationKind } from './south-waystation';
 import { southWaystationBuildingJob } from './south-waystation-art';
+import { outdoorBuildingArtJob } from './outdoor-building-art';
+import { marketCartContact } from './town-threshold-art';
+import { paintTownFountainWater } from './town-life-art';
+import { townResidenceArt } from './town-residence-art';
+import { ruralCottageArt } from './farm-road-life';
+import { lakeResidenceArt } from './lake-life-art';
+import { riverResidenceArt } from './river-life-art';
 import type { worldLayout } from './layout';
 import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
 export type DrawJob = {
   occlude?: number;
+  occludedAlpha?: number; // per-art override; walkable cart preserves hero silhouette
   radius?: number;
   ground?: true; // flat marks draw before all depth entities
   x0: number;
@@ -20,16 +29,16 @@ export type DrawJob = {
   y0: number;
   y1: number;
   y: number;
-  motion?: 'wheel' | 'laundry';
+  motion?: 'wheel' | 'laundry' | 'town';
   draw: (c: CanvasRenderingContext2D, time: number) => void;
 };
 export function townScenery(
   layout: ReturnType<typeof worldLayout>,
   tileset: HTMLImageElement,
   env: EnvAssets | null,
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
 ) {
-  const { decor, lanes, guild, paving } = art ?? {};
+  const { decor, lanes, guild, paving, roomArt } = art ?? {};
   const { buildings, fronts, walls, addLamp } = layout;
 
   // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
@@ -44,9 +53,19 @@ export function townScenery(
   const jobs: DrawJob[] = [];
   const entries: { x: number; y: number; width: number; door: number; guild: boolean }[] = [];
   for (const b of buildings) {
-    if (isForestWatchpost(b)) {jobs.push(forestWatchpostJob(b));continue;}
-    if (isHerbWorkshop(b)) {jobs.push(herbWorkshopJob(b));continue;}
-    if (southWaystationKind(b)) {jobs.push(southWaystationBuildingJob(b));continue;}
+    if (isForestWatchpost(b)) {jobs.push(forestWatchpostArt(b,env)??forestWatchpostJob(b));continue;}
+    if (isHerbWorkshop(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? herbWorkshopJob(b));continue;}
+    if (southWaystationKind(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? southWaystationBuildingJob(b));continue;}
+    const residence=townResidenceArt(b,env)??ruralCottageArt(b,env)??lakeResidenceArt(b,env)??riverResidenceArt(b,env);
+    if(residence){
+      jobs.push(residence.body);
+      if(residence.smoke)jobs.push(residence.smoke);
+      // Only the visual paving apron follows the closed decorative door.
+      // Actual building footprint, door bindings and collisions remain intact.
+      entries.push({x:(b.tx+b.tw/2)*TILE,y:(b.tz+b.th)*TILE,width:b.tw*TILE,door:residence.door,guild:false});
+      continue;
+    }
+
     const x = b.tx * TILE,
       y = b.tz * TILE;
     const aiSprite =
@@ -122,6 +141,18 @@ export function townScenery(
             facadeW,
             facadeH,
           );
+          // Use the already loaded original interior compass-sword crest
+          // over the existing exterior shield. No second image request,
+          // new facade, source edits, geometry or physical interactions.
+          if(b.kind==='guild'){
+            const crest=roomArt?.['morningstar-guild']?.guild_shield_crest;
+            if(crest&&crest.img.naturalWidth===crest.logicalWidth*3&&crest.img.naturalHeight===crest.logicalHeight*3){
+              const fx=atlasLeft+(168-facadeCell[0])*facadeW/facadeCell[2];
+              const fy=base-facadeH+facadeDrop+151*facadeH/facadeCell[3];
+              c.drawImage(crest.img,crest.pad*3,crest.pad*3,crest.artWidth*3,crest.artHeight*3,
+                fx,fy,60*facadeW/facadeCell[2],73*facadeH/facadeCell[3]);
+            }
+          }
         } else if (shopCell && lanes) {
           c.imageSmoothingEnabled = true;
           if (b.kind === 'tavern')
@@ -154,13 +185,14 @@ export function townScenery(
     });
   }
   // 同一套坐标供遮挡排序、阴影和世界分块使用。装饰集中在广场边缘，给主路让行。
-  function market(cell: number, x: number, y: number, w: number, h = w) {
+  function market(cell: number, x: number, y: number, w: number, h = w, walkableCart = false, animatedFountain = false) {
     if (!decor) return;
     const img = decor;
     const sx = (cell % 4) * 160,
       sy = Math.floor(cell / 4) * 160;
     // 按每格实际的半透明底边量出下移量，树木/货车/花丛都不再悬空。
     const drop = (solidBottomPad(img, sx, sy, 160, 160) / 160) * h;
+    if (walkableCart) jobs.push(marketCartContact(x,y,w));
     jobs.push({
       x0: x - w / 2,
       x1: x + w / 2,
@@ -168,9 +200,12 @@ export function townScenery(
       y1: y + drop,
       y,
       radius: w * 0.34,
-      draw(c) {
+      ...(walkableCart ? {occludedAlpha:0.26} : {}),
+      ...(animatedFountain ? {motion:'town' as const} : {}),
+      draw(c,t) {
         c.imageSmoothingEnabled = true;
         c.drawImage(img, sx, sy, 160, 160, x - w / 2, y - h + drop, w, h);
+        if(animatedFountain)paintTownFountainWater(c,x,y,drop,t);
       },
     });
   }

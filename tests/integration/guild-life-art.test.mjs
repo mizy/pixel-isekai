@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {runnerImport} from 'vite';
+const {MORNINGSTAR_GUILD_ART_LAYOUT:l,MORNINGSTAR_GUILD_ART_IDS:ids,paintInteriorArt}=(await runnerImport(resolve('src/world/interiors/moon-deer-art.ts'),{configFile:false})).module;
+const ext='art-source/guild-life-v1',core='art-source/interior-isekai-v1/baked',runtime='public/assets/ai/interiors/morningstar-guild';
+const m=JSON.parse(fs.readFileSync(ext+'/baked/interior-art.json','utf8')),old=JSON.parse(fs.readFileSync(core+'/interior-art.json','utf8')),staged=JSON.parse(fs.readFileSync(runtime+'/room-art.json','utf8'));
+const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+test('nine original guild art variants are all actually referenced and source library is preserved',()=>{
+ assert.equal(m.assets.length,9);assert.equal(old.assets.length,93);
+ assert.equal(sha(ext+'/original-atlas.png'),m.sources[0].sha256);
+ const png=fs.readFileSync(ext+'/original-atlas.png');assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1262,1246]);
+ assert.deepEqual(staged.assets.map(a=>a.id),ids);assert.equal(ids.length,28);
+ for(const a of m.assets){
+  const [x,y,w,h]=a.sourceBBox;assert.ok(x>=0&&y>=0&&x+w<=1262&&y+h<=1246);
+  const source=ext+'/baked/'+a.file,b=staged.assets.find(b=>b.id===a.id);assert.ok(b);
+  assert.equal(sha(source),a.sourceSha256);assert.equal(b.sourceSha256,a.sourceSha256);
+  assert.equal(sha(runtime+'/'+b.file),b.sha256);
+  assert.deepEqual([a.logicalWidth-a.artWidth,a.logicalHeight-a.artHeight],[4,4]);
+  const image=fs.readFileSync(source);assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[a.logicalWidth*3,a.logicalHeight*3]);
+  for(const other of m.assets.filter(a2=>a2.id!==a.id)){
+   const [u,v,sw,sh]=other.sourceBBox;assert.ok(x+w<=u||u+sw<=x||y+h<=v||v+sh<=y);
+  }
+ }
+});
+test('new guild visuals preserve original physical object IDs and feet; Mira central area is clear',()=>{
+ assert.deepEqual(l.props.map(p=>[p.id,...p.at]),[
+  ['guild_map_basket',31,139],['guild_floor_lantern',44,162],['bench',70,195],
+  ['round_table',114,211],['chair_front',140,218],['guild_reception_counter',198,161],
+  ['guild_scroll_archive',303,125],['guild_scroll_archive',349,125],['guild_strategy_table',299,177],
+  ['guild_training_display',372,158],['guild_floor_lantern',376,190],['guild_dispatch_chest',358,227],['guild_map_basket',266,227],
+ ]);
+ assert.deepEqual([l.service,l.quest,l.entry,l.actors.mira],[[198,180],[62,114],[184,219],[199,126]]);
+ const desk=l.props.find(p=>p.id==='guild_reception_counter');
+ assert.deepEqual(desk.top.map(p=>p.art),['guild_v2_closed_ledger','guild_v2_desk_bell']);
+ for(const t of desk.top){
+  const a=staged.assets.find(v=>v.id===t.art);
+  const left=t.at[0]-a.anchor.x+a.pad,right=left+a.artWidth;
+  assert.ok(right<=l.actors.mira[0]-5||left>=l.actors.mira[0]+5);
+ }
+ assert.equal(l.props.find(p=>p.id==='guild_dispatch_chest').art,'guild_v2_dispatch_crate');
+});
+function mock(){
+ const calls=[],c={save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(){},ellipse(){},fill(){},createRadialGradient(){return{addColorStop(){}}},drawImage(im){calls.push(im.id)},translate(){},rotate(t){calls.push(['rotate',t])}};
+ return {c,calls};
+}
+test('bell acts as pure visual reception feedback, with no separate room or service state',()=>{
+ const images=Object.fromEntries(staged.assets.map(a=>[a.id,{...a,img:{id:a.id}}]));
+ const a=mock(),b=mock(),c=mock();
+ paintInteriorArt(a.c,images,l,[],{time:.2,receptionNear:false});
+ paintInteriorArt(b.c,images,l,[],{time:.2,receptionNear:true});
+ paintInteriorArt(c.c,images,l,[],{time:1.1,receptionNear:true});
+ assert.ok(a.calls.includes('guild_v2_desk_bell'));
+ assert.ok(!a.calls.some(Array.isArray));assert.equal(b.calls.filter(Array.isArray).length,1);
+ assert.notDeepEqual(b.calls.filter(Array.isArray),c.calls.filter(Array.isArray));
+ assert.deepEqual(a.calls,b.calls.filter(v=>!Array.isArray(v)));
+});

@@ -4,7 +4,7 @@
   "scope": "static-art-only",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "d11df66c6970653ccd10b0ea6843631dd1c5732d6651b7a6550b601aa8d3a45d",
+  "layoutSha256": "142955568f3bc5eed52bd4627df3b71cf5781993a27022f7d151d3c67c625702",
   "assets": [
     {
       "id": "column",
@@ -58,23 +58,6 @@
       "bytes": 12486
     },
     {
-      "id": "smithy_anvil_stump",
-      "file": "smithy_anvil_stump.webp",
-      "logicalWidth": 39,
-      "logicalHeight": 36,
-      "artWidth": 35,
-      "artHeight": 32,
-      "pad": 2,
-      "anchor": {
-        "x": 19,
-        "y": 34
-      },
-      "kind": "furniture",
-      "sourceSha256": "f0d8a0035dbd1800edb16043fd8a10f119f3249e502f8c67ab4834e184a19062",
-      "sha256": "74a82323588c81ad1b63a19815e8687a9baa4ee29535d3d6300761ab746ef4eb",
-      "bytes": 15626
-    },
-    {
       "id": "smithy_charcoal_bin",
       "file": "smithy_charcoal_bin.webp",
       "logicalWidth": 36,
@@ -92,23 +75,6 @@
       "bytes": 12988
     },
     {
-      "id": "smithy_closed_bellows",
-      "file": "smithy_closed_bellows.webp",
-      "logicalWidth": 40,
-      "logicalHeight": 28,
-      "artWidth": 36,
-      "artHeight": 24,
-      "pad": 2,
-      "anchor": {
-        "x": 20,
-        "y": 26
-      },
-      "kind": "prop",
-      "sourceSha256": "3bf99b7a581c31e12b4234e14b8f4c105faea30f16564302f521c69f482eb8f5",
-      "sha256": "09aed04cc1532186dbda07ebf0c752d10f87c6b9e57f1c85cfaa9aa65341ad29",
-      "bytes": 10816
-    },
-    {
       "id": "smithy_copper_lantern",
       "file": "smithy_copper_lantern.webp",
       "logicalWidth": 18,
@@ -124,23 +90,6 @@
       "sourceSha256": "54b463701fbe46f74b10ce20c3da35e6aa097fc4c114a892e9869f2cb676bc43",
       "sha256": "4cc5c905c0788a012e6d1c72e64c7f090ad59509780c7b588bcb2eab8c893935",
       "bytes": 5864
-    },
-    {
-      "id": "smithy_hearth_forge",
-      "file": "smithy_hearth_forge.webp",
-      "logicalWidth": 62,
-      "logicalHeight": 65,
-      "artWidth": 58,
-      "artHeight": 61,
-      "pad": 2,
-      "anchor": {
-        "x": 31,
-        "y": 63
-      },
-      "kind": "furniture",
-      "sourceSha256": "1b191e030da8933f8b076fbb664d2741ebc0d845da9a4a0cf0dbf7350ccc3ec0",
-      "sha256": "1b8aad9be4784e97baa5899910918769a0170c641b55dd9303b68652895e1893",
-      "bytes": 48036
     },
     {
       "id": "smithy_iron_ingots",
@@ -177,23 +126,6 @@
       "bytes": 14942
     },
     {
-      "id": "smithy_tool_rack",
-      "file": "smithy_tool_rack.webp",
-      "logicalWidth": 47,
-      "logicalHeight": 41,
-      "artWidth": 43,
-      "artHeight": 37,
-      "pad": 2,
-      "anchor": {
-        "x": 23,
-        "y": 39
-      },
-      "kind": "wall-decor",
-      "sourceSha256": "bb1d3bf7b1d114c1c5285a2a6e364ac3421f299b2720f8404929de0bb962a9bd",
-      "sha256": "03f5b4b677447cfd368c13bd1b9b608e4dc1884d87ac0e1cd27afea24ca6b9fa",
-      "bytes": 20392
-    },
-    {
       "id": "smithy_utility_tray",
       "file": "smithy_utility_tray.webp",
       "logicalWidth": 29,
@@ -211,6 +143,91 @@
       "bytes": 6378
     },
     {
+      "id": "smithy_v2_anvil",
+      "file": "smithy_v2_anvil.webp",
+      "logicalWidth": 39,
+      "logicalHeight": 39,
+      "artWidth": 35,
+      "artHeight": 35,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 37
+      },
+      "kind": "furniture",
+      "sourceSha256": "8ea25d675f1517c90d0ccdf059e98076b9043592788e52b08e8b795303f7521d",
+      "sha256": "b85ee471d212fc37ac8b6c48c9d07555189db67de50d920ccee62a35a84c0d31",
+      "bytes": 19158
+    },
+    {
+      "id": "smithy_v2_bellows",
+      "file": "smithy_v2_bellows.webp",
+      "logicalWidth": 40,
+      "logicalHeight": 30,
+      "artWidth": 36,
+      "artHeight": 26,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 28
+      },
+      "kind": "prop",
+      "sourceSha256": "79c784bf06dfd0fc02a53c3a21a985c4c64b6626f0348b00eea0437a1a4a63d9",
+      "sha256": "042bc8f8703db359bf4a362fb771960eb6ffa8bf632252a5dc2c92d955245dc3",
+      "bytes": 12520
+    },
+    {
+      "id": "smithy_v2_hearth",
+      "file": "smithy_v2_hearth.webp",
+      "logicalWidth": 62,
+      "logicalHeight": 62,
+      "artWidth": 58,
+      "artHeight": 58,
+      "pad": 2,
+      "anchor": {
+        "x": 31,
+        "y": 60
+      },
+      "kind": "furniture",
+      "sourceSha256": "f5d07a3d1afdcb1cd456c1adc37ec46d058527b6692e7186a22c1ebce39a9ba3",
+      "sha256": "860d5c0cc4f883aad9fe01da0b7dccaa672665568f397dc3e6824e36a9ea63f5",
+      "bytes": 46872
+    },
+    {
+      "id": "smithy_v2_tool_rack",
+      "file": "smithy_v2_tool_rack.webp",
+      "logicalWidth": 47,
+      "logicalHeight": 42,
+      "artWidth": 43,
+      "artHeight": 38,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 40
+      },
+      "kind": "wall-decor",
+      "sourceSha256": "e437ae98946f249233fea91234666f36369a069a7b1a93d024fa71cc68d41682",
+      "sha256": "89fe182390ca6ce83141d66db30e9f34e51cf486df3c29d850cab2e35e637b54",
+      "bytes": 23358
+    },
+    {
+      "id": "smithy_v2_workbench",
+      "file": "smithy_v2_workbench.webp",
+      "logicalWidth": 71,
+      "logicalHeight": 49,
+      "artWidth": 67,
+      "artHeight": 45,
+      "pad": 2,
+      "anchor": {
+        "x": 35,
+        "y": 47
+      },
+      "kind": "furniture",
+      "sourceSha256": "695e19753f8602107c250bced057fa4f8785bb9ee12ef34b618b400b3a3d227b",
+      "sha256": "56701add9395a2e6b2c4f293721dd47bf4b057ad969854e576e15cabd7147348",
+      "bytes": 42420
+    },
+    {
       "id": "smithy_water_barrel",
       "file": "smithy_water_barrel.webp",
       "logicalWidth": 34,
@@ -226,23 +243,6 @@
       "sourceSha256": "b9d62387b92c85d9cd9178aae9f2dc5d0584e338cbf7a9c5813e592240be2216",
       "sha256": "09f20ac7452c0897838b138457803aac6be7bab54d547a075c031da4cc95d8ae",
       "bytes": 15760
-    },
-    {
-      "id": "smithy_workbench",
-      "file": "smithy_workbench.webp",
-      "logicalWidth": 71,
-      "logicalHeight": 55,
-      "artWidth": 67,
-      "artHeight": 51,
-      "pad": 2,
-      "anchor": {
-        "x": 35,
-        "y": 53
-      },
-      "kind": "furniture",
-      "sourceSha256": "12857b1943db7629d75a825be40c4ab32f504d679fc29cd0056181001090d8c8",
-      "sha256": "f3a8c1343266c1f8c335421cef776cee324f1a71cc40fd9de44bd998d96662fb",
-      "bytes": 44452
     },
     {
       "id": "wall_east_end",

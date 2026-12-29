@@ -4,13 +4,23 @@ import { drawEnvSprite, envPropVariant } from './artwork';
 import { drawLampPole, drawPortalBase } from './discoveries';
 import { drawStall } from './monuments';
 import { drawProp } from './props';
+import { herbGardenFenceJob } from './herb-garden-fence-art';
+import { walkableCartOverlapsActor } from './town-threshold-art';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
+import { lakeLandingDetails } from './lake-life-art';
+import { lakeNorthTiePeg,creekRailEndJobs } from './shore-fixtures-art';
 import { addForestTrailScenery } from './forest-trail-art';
+import { forestLifeDetails } from './forest-life-art';
+import { banditLifeDetails } from './bandit-life-art';
+import { ruinLifeDetails } from './ruin-life-art';
 import { addFarmsteadScenery } from './farmstead-art';
+import { northRoadLifeJobs } from './farm-road-life';
 import { addRiverRestScenery } from './river-rest-art';
+import { riverLifeDetails,riverReturnFlowJob } from './river-life-art';
 import { southWaystationWorkJobs } from './south-waystation-art';
+import { townLifeDistrictId,townLifeJob,townLifeStallId } from './town-life-art';
 
 export function districts(context: ReturnType<typeof townScenery>) {
   const { decor, lamps, stalls, props, getG, env, envHd, jobs, market } = context;
@@ -93,8 +103,10 @@ export function districts(context: ReturnType<typeof townScenery>) {
   ];
   if (decor) {
     for (const [cell, tx, tz, size] of districts) {
+      const originalAnchor=townLifeJob(env,townLifeDistrictId(cell,tx,tz),tileToWorld(tx),tileToWorld(tz));
+      if(originalAnchor){jobs.push(originalAnchor);continue;}
       const tree = cell === 8 || cell === 9;
-      market(cell, tileToWorld(tx), tileToWorld(tz), tree ? size * 1.26 : size, tree ? size * 1.54 : size);
+      market(cell, tileToWorld(tx), tileToWorld(tz), tree ? size * 1.26 : size, tree ? size * 1.54 : size, cell===14&&tx===175&&tz===166);
     }
     for (let i = 0; i < 68; i++) {
       const tx = 160 + (i % 2 ? 1 : -1) * (2.1 + hash2(i, 45) * 6);
@@ -114,7 +126,8 @@ export function districts(context: ReturnType<typeof townScenery>) {
       y1: y + 3,
       y,
       radius: 0,
-      draw(c) {
+      motion:'town',
+      draw(c,t) {
         c.strokeStyle = '#492735';
         c.lineWidth = 1;
         c.beginPath();
@@ -124,19 +137,24 @@ export function districts(context: ReturnType<typeof townScenery>) {
         for (let i = -5; i <= 5; i++) {
           const u = x + i * 11,
             v = y - 4.5 - 13.5 * ((i * 11) / 65) ** 2;
+          // Upper seam stays attached; the free cloth tips swing with a
+          // travelling breeze. Bounded to the original string/cell silhouette.
+          const swing=Math.sin(t*Math.PI/2+i*.5)*2.6;
           c.fillStyle = ['#bc344f', '#195a89', '#eea634', '#188c87'][Math.abs(i) % 4];
           c.beginPath();
           c.moveTo(u - 4, v);
           c.lineTo(u + 4, v);
-          c.lineTo(u, v + 9);
+          c.lineTo(u+swing, v + 9);
           c.fill();
           c.fillStyle = '#ffdc8a';
-          c.fillRect(u - 1, v + 2, 2, 2);
+          c.fillRect(u - 1+swing*.22, v + 2, 2, 2);
         }
       },
     });
   }
   stalls.forEach((s, si) => {
+    const originalAnchor=townLifeJob(env,townLifeStallId(si),(s.tx+1.5)*TILE,(s.tz+2)*TILE);
+    if(originalAnchor){jobs.push(originalAnchor);return;}
     if (decor) {
       market([0, 1, 6, 14][si], (s.tx + 1.5) * TILE, (s.tz + 2) * TILE, si < 2 ? 59 : 51);
       return;
@@ -158,6 +176,11 @@ export function districts(context: ReturnType<typeof townScenery>) {
     });
   });
   for (const p of props) {
+    const gardenFence = herbGardenFenceJob(p, env);
+    if (gardenFence !== undefined) {
+      if (gardenFence) jobs.push(gardenFence);
+      continue;
+    }
     if (decor && p.kind === 'sign') {
       market(15, p.x, p.y, 32);
       continue;
@@ -167,7 +190,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
       continue;
     }
     if (decor && p.kind === 'fountain') {
-      market(10, p.x, p.y + 13, 43);
+      market(10, p.x, p.y + 13, 43,43,false,true);
       continue;
     }
     const aiList = env?.props?.[p.kind];
@@ -226,11 +249,20 @@ export function districts(context: ReturnType<typeof townScenery>) {
       },
     });
   }
-  addLakeShoreScenery(jobs);
-  addLakeVillageWorkScenery(jobs,context.buildings);
-  addForestTrailScenery(jobs);
-  addFarmsteadScenery(jobs,context.buildings);
-  addRiverRestScenery(jobs,context.buildings);
+  addLakeShoreScenery(jobs,env);
+  addLakeVillageWorkScenery(jobs,context.buildings,env);
+  jobs.push(...lakeLandingDetails(env,context));
+  const lakePeg=lakeNorthTiePeg(context,context.buildings);if(lakePeg)jobs.push(lakePeg);
+  addForestTrailScenery(jobs,env);
+  jobs.push(...forestLifeDetails(env,context,context.buildings));
+  jobs.push(...banditLifeDetails(env,context));
+  jobs.push(...ruinLifeDetails(env,context));
+  addFarmsteadScenery(jobs,context.buildings,env);
+  jobs.push(...northRoadLifeJobs(env,context,lamps));
+  addRiverRestScenery(jobs,context.buildings,env);
+  jobs.push(...riverLifeDetails(env,context,context.buildings));
+  jobs.push(...creekRailEndJobs(context));
+  const riverFlow=riverReturnFlowJob(context);if(riverFlow)jobs.push(riverFlow);
   jobs.push(...southWaystationWorkJobs(context.buildings));
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
@@ -267,7 +299,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
         width,
         height,
         sortY: job.ground ? -0.5 : job.y,
-        alpha: !job.ground && occluded(job, actors) ? 0.48 : 1,
+        alpha: !job.ground && (occluded(job, actors)||walkableCartOverlapsActor(job,actors)) ? job.occludedAlpha ?? 0.48 : 1,
         source,
       };
     });
@@ -289,13 +321,13 @@ export function districts(context: ReturnType<typeof townScenery>) {
         ctx.fill();
         ctx.restore();
       }
-      const dim = !j.ground && occluded(j, actors);
+      const dim = !j.ground && (occluded(j, actors)||walkableCartOverlapsActor(j,actors));
       layers.push({
         y: j.ground ? -0.5 : j.y,
         draw: () => {
           ctx.save();
           ctx.translate(-camX, -camY);
-          if (dim) ctx.globalAlpha = 0.48;
+          if (dim) ctx.globalAlpha = j.occludedAlpha ?? 0.48;
           j.draw(ctx, time);
           ctx.restore();
         },

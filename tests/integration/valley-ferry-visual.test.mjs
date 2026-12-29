@@ -94,3 +94,13 @@ test('camera translation, bridge restoration and animation leave the court ancho
     }
   }
 });
+
+test('only the genuine restored lamp has a living wick, but the original halo and court never change',()=>{
+  const flame=['#fff9dc','#ffc878'];
+  const f=(state)=>state.rects.filter(r=>flame.includes(r.color));
+  for(const state of [undefined,'memory'])assert.equal(f(record(state,1)).length,0);
+  const a=record('lamp',0),b=record('lamp',.4);
+  assert.equal(f(a).length,2);assert.equal(f(b).length,2);assert.notDeepEqual(f(a),f(b));
+  const gradientParameters=r=>r.gradients.map(({args,stops})=>({args,stops}));
+  assert.deepEqual(gradientParameters(a),gradientParameters(b));assert.deepEqual(a.court,b.court);assert.deepEqual(a.labels,b.labels);
+});

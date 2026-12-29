@@ -1,0 +1,196 @@
+{
+  "schema": "pixel-isekai.lake-life.v1",
+  "hdScale": 3,
+  "originalSha256": "6be83f9bee9aab918ddd972fd705901b81689f2adcde8c51121b82bfce3b7bd4",
+  "assets": [
+    {
+      "id": "patched-fisher-cottage",
+      "kind": "building",
+      "sourceBBox": [
+        20,
+        66,
+        413,
+        407
+      ],
+      "artWidth": 134,
+      "artHeight": 132,
+      "logicalWidth": 138,
+      "logicalHeight": 136,
+      "ox": -69.0,
+      "oy": -134,
+      "sourceSha256": "e239c62ce4b11ca48d39db24207580a4a2d9a0c80180abc360013e1966e9916d",
+      "runtimeSha256": "13ea2e7085ff8f4fbb1fe9e99335cca59ec89050de95bbe1fd11d069ed723029",
+      "alphaExact": true,
+      "compositePSNR": 41.44,
+      "bytes": 78328
+    },
+    {
+      "id": "cedar-fisher-cottage",
+      "kind": "building",
+      "sourceBBox": [
+        465,
+        134,
+        384,
+        341
+      ],
+      "artWidth": 122,
+      "artHeight": 108,
+      "logicalWidth": 126,
+      "logicalHeight": 112,
+      "ox": -63.0,
+      "oy": -110,
+      "sourceSha256": "3cf462f57cf40c1317cc2e5c0980633f13b1aa159c6bf8c1d8f096a6dc0bf26a",
+      "runtimeSha256": "1992902d0af64dd2d8ffd65149d40daa040badb8d9dac64bdc450eaced937a01",
+      "alphaExact": true,
+      "compositePSNR": 41.23,
+      "bytes": 63400
+    },
+    {
+      "id": "teal-fisher-cottage",
+      "kind": "building",
+      "sourceBBox": [
+        899,
+        137,
+        383,
+        335
+      ],
+      "artWidth": 122,
+      "artHeight": 107,
+      "logicalWidth": 126,
+      "logicalHeight": 111,
+      "ox": -63.0,
+      "oy": -109,
+      "sourceSha256": "3705798accf5ed3d532702b692878670f595fff59cf4406c41e2f88e756c30a3",
+      "runtimeSha256": "36003381baa4a399ed2d1610cc3f1ecac1c29389bccd2f42efbd0bab4faac77c",
+      "alphaExact": true,
+      "compositePSNR": 41.64,
+      "bytes": 61090
+    },
+    {
+      "id": "flat-fishing-net",
+      "kind": "ground",
+      "sourceBBox": [
+        38,
+        648,
+        383,
+        179
+      ],
+      "artWidth": 26,
+      "artHeight": 12,
+      "logicalWidth": 30,
+      "logicalHeight": 16,
+      "ox": -15.0,
+      "oy": -8.0,
+      "sourceSha256": "7f890964193e0a5cb8f30e2e388177f025f267a0ad7611eacada94ea25d6c423",
+      "runtimeSha256": "c8d713d4255b16306a9106c14624924fe21cab8ea4c61ce8dbe39be5417b3226",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5790
+    },
+    {
+      "id": "rope-and-floats",
+      "kind": "ground",
+      "sourceBBox": [
+        485,
+        626,
+        334,
+        192
+      ],
+      "artWidth": 20,
+      "artHeight": 11,
+      "logicalWidth": 24,
+      "logicalHeight": 15,
+      "ox": -12.0,
+      "oy": -7.5,
+      "sourceSha256": "fe20d0f72688078f7fdd4dded1140d847e69246bbbad8904d68f9f6fef64c8af",
+      "runtimeSha256": "bf6fd0bc1748bead536c187b5497dc71ddb5a197306126e231f457bc57cc0e1d",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 3982
+    },
+    {
+      "id": "fish-drying-tray",
+      "kind": "ground",
+      "sourceBBox": [
+        899,
+        619,
+        364,
+        205
+      ],
+      "artWidth": 22,
+      "artHeight": 12,
+      "logicalWidth": 26,
+      "logicalHeight": 16,
+      "ox": -13.0,
+      "oy": -8.0,
+      "sourceSha256": "707b6d655b681d600797372ba48e27be195c3394fee3232bb38837e87046fce2",
+      "runtimeSha256": "f4a75ab0434850285f0a774653dc87bf1f1b45971fd8a48dc485960e969a997c",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4892
+    },
+    {
+      "id": "covered-fish-basket",
+      "kind": "ground",
+      "sourceBBox": [
+        93,
+        936,
+        244,
+        219
+      ],
+      "artWidth": 19,
+      "artHeight": 17,
+      "logicalWidth": 23,
+      "logicalHeight": 21,
+      "ox": -11.5,
+      "oy": -10.5,
+      "sourceSha256": "fcd8aed0ad0e17df13a9c06f7cc5b9b3506b02b1d4b1b10a017a957786edb872",
+      "runtimeSha256": "e541ee50327bf75796166e89ef88048e9cc8b5bf7a92bceba03f790436bb2126",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5642
+    },
+    {
+      "id": "plank-repair",
+      "kind": "ground",
+      "sourceBBox": [
+        467,
+        989,
+        343,
+        146
+      ],
+      "artWidth": 15,
+      "artHeight": 6,
+      "logicalWidth": 19,
+      "logicalHeight": 10,
+      "ox": -9.5,
+      "oy": -5.0,
+      "sourceSha256": "9f54a0d9e2a8493d450a2063993650c0352bfeff393cad1b8f76b8d21530c714",
+      "runtimeSha256": "48eeaac6a39ec55f5e6c4ef47eccede6d4c8feec11f9255b29c78f14116c6ee1",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1860
+    },
+    {
+      "id": "water-foam",
+      "kind": "ground",
+      "sourceBBox": [
+        927,
+        1010,
+        299,
+        103
+      ],
+      "artWidth": 18,
+      "artHeight": 6,
+      "logicalWidth": 22,
+      "logicalHeight": 10,
+      "ox": -11.0,
+      "oy": -5.0,
+      "sourceSha256": "de06692d72337b2a19f47b4ca87816f27fd18300f347652fdd47570e0fba2298",
+      "runtimeSha256": "feb2e8f56fdcbc21561c9ced897cf4f4fb89d2b0080aaa826fcb866d007ba917",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1174
+    }
+  ]
+}

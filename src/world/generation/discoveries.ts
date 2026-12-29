@@ -1,4 +1,5 @@
 import { type PoiKind } from '../../data';
+import { type CampPoiArt,paintCampPoiTent,paintCampPoiHearth } from './camp-poi-art';
 
 /** 沿路发现点的程序化精灵（动态绘制：宝箱开启后换外观、火堆随时间闪动） */
 export function drawPoiSprite(
@@ -8,6 +9,7 @@ export function drawPoiSprite(
   y: number,
   opened: boolean,
   time: number,
+  campArt?: CampPoiArt,
 ): void {
   const px = Math.round(x);
   const py = Math.round(y);
@@ -52,6 +54,8 @@ export function drawPoiSprite(
   }
   if (kind === 'camp') {
     // 帐篷
+    if(campArt)paintCampPoiTent(ctx,campArt,px,py);
+    else {
     ctx.fillStyle = '#4a3a2e';
     ctx.fillRect(px - 22, py - 14, 18, 14);
     ctx.fillStyle = '#6e5a44';
@@ -65,12 +69,16 @@ export function drawPoiSprite(
     ctx.fillRect(px - 15, py - 17, 5, 17);
     ctx.fillStyle = '#8a724f';
     ctx.fillRect(px - 22, py - 14, 18, 2);
+    }
     // 火塘
+    if(campArt?.hearth)paintCampPoiHearth(ctx,campArt,px,py);
+    else {
     ctx.fillStyle = '#5a5f7c';
     ctx.fillRect(px + 2, py - 3, 12, 3);
     ctx.fillStyle = '#7a819e';
     ctx.fillRect(px + 4, py - 5, 3, 2);
     ctx.fillRect(px + 9, py - 5, 3, 2);
+    }
     const f = Math.floor(time * 8) % 3;
     ctx.fillStyle = 'rgba(255,154,74,0.22)';
     ctx.fillRect(px + 1, py - 18, 14, 14);

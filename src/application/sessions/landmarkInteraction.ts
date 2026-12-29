@@ -41,6 +41,11 @@ export function createLandmarkInteraction(
           },
         );
         return;
+      case 'town_flower_trough':
+        // Street flowerbed decoration only, separate from fountain healing.
+        session.addToast('给花槽浇了点水，花叶轻颤', COLOR.cyan);
+        session.burst(target.x, target.y - 13, '#b9ecff', 5);
+        return;
       case 'board':
         if (session.quest.stage >= ST.DUNGEON_DOOR) {
           session.say('委托告示板', 14, [

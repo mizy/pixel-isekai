@@ -1,0 +1,17 @@
+{
+  "scope": "offline-art-study-only",
+  "workingId": "forgotten-atelier-gallery-corridor-candidate",
+  "canvas": [384,270],
+  "floorRects": [[48,64,128,176],[176,64,160,80]],
+  "visualThreshold": {"at":[112,240],"width":48},
+  "material": {"northDepth":32,"sideDepth":8,"frontLip":10,"doorWidth":48,"trimAnchor":7},
+  "clearRouteRects": [[88,104,48,120],[88,104,224,32]],
+  "entry":[112,208],
+  "turn":[112,119],
+  "gallery":[293,118],
+  "wallHangs":[["gallery_hook_strip",88,64],["empty_frame",144,64],["gallery_torn_sheet",309,64]],
+  "props":[["gallery_sealed_basket",67,187],["gallery_rail_end",161,164],["gallery_puppet_plinth",195,96],["gallery_velvet_stand",266,99]],
+  "decals":[["paper_scraps",70,221],["ink_stain",155,84]],
+  "ambientMotion":[{"id":"gallery_hook_strip","kind":"strap-edge","maxOffset":1},{"id":"gallery_torn_sheet","kind":"paper-edge","maxOffset":1},{"id":"gallery_velvet_stand","kind":"cloth-edge","maxOffset":1}],
+  "intent":"主体路线保持连续，不添加暗门、战斗预警或拾取标记；L形展廊墙角、空陈列位、裱纸残迹和前景门楣共享纸世界视觉比例。地面和预留区域仅离线视觉候选，不是正式区域、通行判定、门、存储或战斗协议。"
+}

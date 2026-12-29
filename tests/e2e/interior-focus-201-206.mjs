@@ -1,0 +1,99 @@
+// Actual original game inputs on both horizontal touch layouts. Controlled
+// exterior starts for each room; all indoor travel and service selection are
+// real joystick and interact actions. Baseline uses the previous production build.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright-core';
+import {preview} from 'vite';
+import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
+const root=fileURLToPath(new URL('../../',import.meta.url)),out=process.argv[2]??root+'/.verify/interior-focus';
+const expected=process.env.FOCUS_EXPECT==='1';fs.mkdirSync(out,{recursive:true});
+const server=await preview({root,configFile:root+'/vite.config.ts',preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({channel:'chrome',headless:true});
+const results=[],errors=[];
+try{for(const [width,height] of [[844,390],[568,320]]){
+ const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await p.addInitScript(()=>{
+  window.focusTrace=[];
+  const c=CanvasRenderingContext2D.prototype,rect=c.fillRect,draw=c.drawImage;
+  c.fillRect=function(x,y,w,h){if(this.fillStyle==='#ffe2a0'||this.fillStyle==='#f5dbad'||this.fillStyle==='#f4e6cf')window.focusTrace.push({type:'edge',color:this.fillStyle,x,y,w,h});return rect.call(this,x,y,w,h);};
+  c.drawImage=function(...args){const shadow=this.shadowColor;if(shadow==='#fce1a0'||shadow==='rgba(252, 225, 160, 1)'||shadow==='rgb(252, 225, 160)')window.focusTrace.push({type:'person'});return draw.apply(this,args);};
+ });
+ await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
+ await p.evaluate(()=>{window.__pixelIsekai.game.debugNewGame(0,true);});
+ const box=await p.locator('#game-canvas-webgpu').boundingBox(),shots=[],routes=[];
+ const read=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,q=g.areas.inn()?.data,b=g.player;
+  return {area:g.activeSceneId(),mode:g.mode,x:b.x,y:b.y,target:q?.target(b)??null,prompt:g.currentPrompt(),hp:b.hp,maxHp:b.maxHp,mp:b.mp,maxMp:b.maxMp,coins:g.items.coin,ink:g.items.ink,stage:g.quest.stage};});
+ const act=()=>p.locator('[data-act="interact"]').tap();
+ async function dialogue(who){
+  await p.waitForFunction(()=>window.__pixelIsekai.game.mode==='dialogue');
+  const lines=await p.evaluate(()=>window.__pixelIsekai.game.dialogue.lines.map(l=>({speaker:l.speaker,text:l.text})));
+  assert.match(lines[0].speaker,who);
+  for(let i=0;i<16&&(await read()).mode==='dialogue';i++){await tapPanel(p,box,240,213);await p.waitForTimeout(240);}
+  await p.waitForFunction(()=>window.__pixelIsekai.game.mode==='play');return lines;
+ }
+ async function station(label,target){
+  await p.evaluate(()=>{window.focusTrace=[];});await p.waitForTimeout(260);
+  const s=await read(),marks=await p.evaluate(()=>{const a=window.focusTrace;return [...new Map(a.map(v=>[JSON.stringify(v),v])).values()];});
+  assert.equal(s.target,target,label+' '+JSON.stringify(s));
+  if(expected){
+   if(target===null)assert.deepEqual(marks,[],label+' stale marker');
+   else if(target==='pip'||target==='geln'){assert.ok(marks.some(m=>m.type==='person'),label+' missing resident outline');assert.ok(!marks.some(m=>m.type==='edge'),label+' extra furniture highlight');}
+   else {
+    const hits=marks.filter(m=>m.type==='edge'&&m.color==='#ffe2a0');
+    assert.ok(hits.length,label+' no material edge on actual target');
+    assert.ok(!marks.some(m=>m.type==='person'),label+' double actor focus');
+    const [lo,hi,y0,y1]={
+     rosa:[195,225,147,162],mira:[216,230,116,132],board:[66,79,64,84],
+     anvil:[62,80,133,144],luna:[146,164,106,121],
+     exit:[s.area==='moon-deer-tavern'?110:s.area==='morningstar-guild'?175:150,s.area==='moon-deer-tavern'?132:s.area==='morningstar-guild'?196:172,220,246]
+    }[target];
+    assert.ok(hits.every(m=>m.x>=lo&&m.x<=hi&&m.y>=y0&&m.y<=y1),label+' wrong target '+JSON.stringify(hits));
+   }
+  }else assert.deepEqual(marks,[],label+' baseline unexpected new marker');
+  const file=width+'-'+label+'.png';await p.screenshot({path:out+'/'+file});shots.push({label,file,...s,marks});return s;
+ }
+ async function walk(x,y){
+  const path=await p.evaluate(([x,y])=>{const g=window.__pixelIsekai.game,q=g.areas.inn()?.data,b=g.player,step=2,N=1024,idx=(x,y)=>Math.round(y/step)*N+Math.round(x/step),xy=i=>[(i%N)*step,Math.floor(i/N)*step],start=idx(b.x,b.y),end=idx(x,y),open=[start],prev=new Map([[start,null]]);
+   for(let i=0;i<open.length&&!prev.has(end);i++)for(const v of [open[i]+1,open[i]-1,open[i]+N,open[i]-N])if(!prev.has(v)&&!q.circleBlocked(...xy(v),5)){prev.set(v,open[i]);open.push(v);}
+   if(!prev.has(end))throw Error('No original indoor path '+x+','+y);
+   const ids=[];for(let k=end;k!==start;k=prev.get(k))ids.push(k);ids.push(start);ids.reverse();const corners=[];
+   for(let i=1;i<ids.length-1;i++)if(ids[i]-ids[i-1]!==ids[i+1]-ids[i])corners.push(xy(ids[i]));corners.push([x,y]);return corners;
+  },[x,y]);
+  const stick=await p.locator('#joystick').boundingBox(),cdp=await p.context().newCDPSession(p);
+  assert.ok(stick,'touch stick');const send=(type,a=0,b=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:stick.x+stick.width*(1+a)/2,y:stick.y+stick.height*(1+b)/2}]});
+  await send('touchStart');try{for(const [x,y] of path){
+   let reached=false;for(let i=0;i<850;i++){const s=await read();assert.equal(s.mode,'play');const dx=x-s.x,dy=y-s.y,d=Math.hypot(dx,dy);if(d<2.8){reached=true;break;}const k=(d>11?.95:.48)/d;await send('touchMove',dx*k,dy*k);await p.waitForTimeout(15);}
+   if(!reached)throw Error('actual joystick stuck '+JSON.stringify({x,y,now:await read()}));
+  }}finally{await send('touchEnd');await cdp.detach();await p.waitForTimeout(100);}
+  routes.push({to:[x,y],end:await read(),corners:path.length});
+ }
+ async function enter(gate,id){
+  const home=await p.evaluate(gate=>{const g=window.__pixelIsekai.game,o=g.world.objectInteractables.find(o=>o.id===gate);for(const [dx,dy] of [[0,14],[0,9],[8,8],[0,12]]){const x=o.x+dx,y=o.y+dy;if(g.world.circleBlocked(x,y,6))continue;g.debugWarp((x-8)/16,(y-8)/16);if(g.currentPrompt()?.includes('进入'))return {x,y};}throw Error('no original exterior door '+gate);},gate);
+  await act();await p.waitForFunction(id=>window.__pixelIsekai.game.activeSceneId()===id,id);return home;
+ }
+ async function exit(x,y,label,home){
+  await walk(x,y);await station(label,'exit');await act();await p.waitForFunction(()=>window.__pixelIsekai.game.activeSceneId()==='world');
+  assert.deepEqual([(await read()).x,(await read()).y],[home.x,home.y]);
+ }
+ const t=await enter('tavern_door','moon-deer-tavern');await station('tavern-entry',null);
+ await walk(211,180);const rosa=await station('rosa-selected','rosa');assert.match(rosa.prompt,/罗莎/);
+ await p.evaluate(()=>window.__pixelIsekai.game.debugSetPlayerHp(15,5));await act();const rosaLines=await dialogue(/罗莎/);const soup=await read();assert.equal(soup.hp,soup.maxHp);assert.equal(soup.mp,soup.maxMp);assert.equal(soup.coins,rosa.coins);
+ await walk(160,124);await station('bar-rear-empty',null);
+ await walk(92,182);assert.match((await station('pip-selected','pip')).prompt,/皮普|老皮/);await act();const pipLines=await dialogue(/皮普|老皮/);
+ await walk(120,180);await station('tavern-clear',null);await exit(120,216,'tavern-exit',t);
+ const m=await enter('guild_door','morningstar-guild');await station('guild-entry',null);
+ await walk(198,180);const mira=await station('mira-selected','mira');assert.match(mira.prompt,/米拉/);await act();const miraLines=await dialogue(/米拉/);const reg=await read();assert.equal(reg.coins,20);assert.equal(reg.stage,1);
+ await walk(120,180);await station('guild-clear',null);await walk(62,114);const board=await station('board-selected','board');assert.match(board.prompt,/委托告示板/);
+ await act();const boardLines=await dialogue(/委托告示板/);const b=await read();assert.deepEqual([b.coins,b.ink,b.stage],[reg.coins,reg.ink,reg.stage]);
+ await walk(140,180);await station('guild-board-left',null);await exit(184,232,'guild-exit',m);
+ // Re-enter through the exact existing exterior door.
+ await act();await p.waitForFunction(()=>window.__pixelIsekai.game.activeSceneId()==='morningstar-guild');await station('guild-reentry',null);
+ await walk(62,114);await station('board-reentry','board');await act();await dialogue(/委托告示板/);const repeat=await read();assert.deepEqual([repeat.coins,repeat.ink,repeat.stage],[reg.coins,reg.ink,reg.stage]);await exit(184,232,'guild-exit-again',m);
+ const s=await enter('smithy_door','morningstar-smithy');await station('smithy-entry',null);await walk(168,172);await station('geln-selected','geln');await walk(120,180);await station('smithy-clear',null);await walk(71,166);await station('anvil-selected','anvil');await exit(160,232,'smithy-exit',s);
+ const u=await enter('tower_door','star-tower');await station('tower-entry',null);await walk(196,178);await station('luna-selected','luna');await walk(140,180);await station('tower-clear',null);await exit(160,232,'tower-exit',u);
+ assert.deepEqual(errors,[]);results.push({width,height,shots,routes,dialogs:{rosaLines,pipLines,miraLines,boardLines}});await p.close();
+ }
+ console.log('PASS real four-room focus, original Rosa/Pip/Mira/notice interactions, no stale target and original returns');
+}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({results,errors,expected,controlledExteriorStarts:true,actualInteriorJoystickAndInteraction:true},null,2)+'\n');await browser.close();await server.close();}

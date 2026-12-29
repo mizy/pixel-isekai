@@ -1,0 +1,196 @@
+{
+  "schema": "pixel-isekai.dungeon-life.v1",
+  "hdScale": 3,
+  "originalSha256": "a1c7a5d66ccd9a352f4352361878c97b67aceab39dbaafbb17ade990213e8809",
+  "assets": [
+    {
+      "id": "stair-edge",
+      "kind": "ground",
+      "sourceBBox": [
+        78,
+        194,
+        288,
+        119
+      ],
+      "artWidth": 12,
+      "artHeight": 5,
+      "logicalWidth": 16,
+      "logicalHeight": 9,
+      "ox": -8.0,
+      "oy": -4.5,
+      "sourceSha256": "9f4d539945195a426ede772097710e4dfd7a42b2548eeb7cfd8f5bba38d8a8c3",
+      "runtimeSha256": "44bef958ae898faf3da33be2b67a6924591032fadb36f84608abfdc600ca2ff0",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 968
+    },
+    {
+      "id": "torch-soot",
+      "kind": "ground",
+      "sourceBBox": [
+        499,
+        67,
+        308,
+        309
+      ],
+      "artWidth": 11,
+      "artHeight": 11,
+      "logicalWidth": 15,
+      "logicalHeight": 15,
+      "ox": -7.5,
+      "oy": -7.5,
+      "sourceSha256": "c04238ccb8b8f60d0d122c5175c8ae47606b3d176bcb5d2c832ac69af2418979",
+      "runtimeSha256": "ec09de3fcfd290f955ef36bb11610fe72e64dc459ba3f1409af5106662fd0186",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2030
+    },
+    {
+      "id": "fine-cracks",
+      "kind": "ground",
+      "sourceBBox": [
+        937,
+        74,
+        310,
+        296
+      ],
+      "artWidth": 12,
+      "artHeight": 11,
+      "logicalWidth": 16,
+      "logicalHeight": 15,
+      "ox": -8.0,
+      "oy": -7.5,
+      "sourceSha256": "e03fd6ffd08529bfbc43ca5d82a803168e56a0431729b762b1de95c8f3774442",
+      "runtimeSha256": "158041480ee9b93cbfe4ad9ef0d7bfc200932452f6c07373a6894f758441ad67",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1762
+    },
+    {
+      "id": "wall-end",
+      "kind": "ground",
+      "sourceBBox": [
+        64,
+        480,
+        316,
+        289
+      ],
+      "artWidth": 12,
+      "artHeight": 11,
+      "logicalWidth": 16,
+      "logicalHeight": 15,
+      "ox": -8.0,
+      "oy": -7.5,
+      "sourceSha256": "cc677cebb77619c04be78d457271f22d599ada8702832b592075121207e0bf90",
+      "runtimeSha256": "ca84d1faf39bdddc896d4a17a5a195512c88a53089377e5336d1a0e91f5ed2e5",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2280
+    },
+    {
+      "id": "iron-footing",
+      "kind": "ground",
+      "sourceBBox": [
+        480,
+        610,
+        349,
+        127
+      ],
+      "artWidth": 12,
+      "artHeight": 4,
+      "logicalWidth": 16,
+      "logicalHeight": 8,
+      "ox": -8.0,
+      "oy": -4.0,
+      "sourceSha256": "566933c7b6daaf0b0f2c1e339242eb9f175e2b563f802b2ebcb7303e77e7df47",
+      "runtimeSha256": "69b47178a493a58c6481fe9999c45726dd67ab66c269e07b726180a20fbca30b",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 978
+    },
+    {
+      "id": "damp-stone",
+      "kind": "ground",
+      "sourceBBox": [
+        935,
+        488,
+        315,
+        273
+      ],
+      "artWidth": 12,
+      "artHeight": 10,
+      "logicalWidth": 16,
+      "logicalHeight": 14,
+      "ox": -8.0,
+      "oy": -7.0,
+      "sourceSha256": "2b0e4ec7cea7db50f1c1a5eee78337196e3f6c22bb2356c4e2df117acf888267",
+      "runtimeSha256": "94e4585b67c921f2c2e68985b51a58f25b2ac1d221b5df28370723dc7780247d",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2006
+    },
+    {
+      "id": "drain-groove",
+      "kind": "ground",
+      "sourceBBox": [
+        57,
+        939,
+        326,
+        182
+      ],
+      "artWidth": 12,
+      "artHeight": 7,
+      "logicalWidth": 16,
+      "logicalHeight": 11,
+      "ox": -8.0,
+      "oy": -5.5,
+      "sourceSha256": "f6797f37794e071d8f7876d0b5cf2ca16f9e4b4510e51e2315ed7504c98604d5",
+      "runtimeSha256": "cc23f73197a4167ebab83eb8e3a665da8691deedadd62784d4da111e4d955115",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1470
+    },
+    {
+      "id": "threshold-slab",
+      "kind": "ground",
+      "sourceBBox": [
+        468,
+        963,
+        373,
+        128
+      ],
+      "artWidth": 12,
+      "artHeight": 4,
+      "logicalWidth": 16,
+      "logicalHeight": 8,
+      "ox": -8.0,
+      "oy": -4.0,
+      "sourceSha256": "762297a09f48a0fe09c597b88fa29f3fd2fcb4fc108354c1131074965849dcd3",
+      "runtimeSha256": "2841f0749738abac0445e20677f60b02462dfb1ea578977fb9f26e118fc8be4d",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 968
+    },
+    {
+      "id": "inlaid-fragments",
+      "kind": "ground",
+      "sourceBBox": [
+        928,
+        931,
+        331,
+        192
+      ],
+      "artWidth": 12,
+      "artHeight": 7,
+      "logicalWidth": 16,
+      "logicalHeight": 11,
+      "ox": -8.0,
+      "oy": -5.5,
+      "sourceSha256": "c190da40c0b385b04665e5170e1d4ae1b9c9198798d1180f0d423a9b60c3786e",
+      "runtimeSha256": "f75598fca6e3ee90d664d7a028907825ba26fdde8b3288086d9badac23f185cc",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1402
+    }
+  ]
+}

@@ -31,7 +31,7 @@ test('only smithy layout-referenced art is staged with exact source hashes',()=>
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
  assert.equal(manifest.room,room.id);assert.deepEqual(manifest.assets.map(a=>a.id),ids);assert.equal(manifest.layoutSha256,sha('src/world/interiors/morningstar-smithy-layout.json'));
  assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...ids.map(id=>id+'.webp')].sort());
- for(const a of manifest.assets){assert.equal(a.sourceSha256,sha(root+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
+ for(const a of manifest.assets){const source=/^(smithy|tower)_v2_/.test(a.id)?'art-source/workshop-tower-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
 });
 test('actual outside smithy facade door has a free approach, with the original forge and Geln unchanged',()=>{
  const world=createWorldQuery(),entry=world.objectInteractables.find(o=>o.id==='smithy_door'),old=world.objectInteractables.find(o=>o.id==='anvil');

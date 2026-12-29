@@ -1,0 +1,239 @@
+{
+  "schema": "pixel-isekai.workshop-tower-life.v1",
+  "scope": "standalone-art-only",
+  "logicalTileSize": 16,
+  "hdScale": 3,
+  "sources": [
+    {
+      "file": "original-atlas.png",
+      "sha256": "0b73f0d6bec968bb7b1f4118a3f22d6c90d536dfc0909f543857b45d4914b615"
+    }
+  ],
+  "assets": [
+    {
+      "id": "smithy_v2_hearth",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        32,
+        8,
+        385,
+        386
+      ],
+      "logicalWidth": 62,
+      "logicalHeight": 62,
+      "artWidth": 58,
+      "artHeight": 58,
+      "pad": 2,
+      "anchor": {
+        "x": 31,
+        "y": 60
+      },
+      "file": "smithy_v2_hearth.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "f5d07a3d1afdcb1cd456c1adc37ec46d058527b6692e7186a22c1ebce39a9ba3"
+    },
+    {
+      "id": "smithy_v2_anvil",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        473,
+        83,
+        323,
+        320
+      ],
+      "logicalWidth": 39,
+      "logicalHeight": 39,
+      "artWidth": 35,
+      "artHeight": 35,
+      "pad": 2,
+      "anchor": {
+        "x": 19,
+        "y": 37
+      },
+      "file": "smithy_v2_anvil.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "8ea25d675f1517c90d0ccdf059e98076b9043592788e52b08e8b795303f7521d"
+    },
+    {
+      "id": "smithy_v2_bellows",
+      "kind": "prop",
+      "source": 0,
+      "sourceBBox": [
+        872,
+        97,
+        380,
+        272
+      ],
+      "logicalWidth": 40,
+      "logicalHeight": 30,
+      "artWidth": 36,
+      "artHeight": 26,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 28
+      },
+      "file": "smithy_v2_bellows.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "79c784bf06dfd0fc02a53c3a21a985c4c64b6626f0348b00eea0437a1a4a63d9"
+    },
+    {
+      "id": "smithy_v2_tool_rack",
+      "kind": "wall-decor",
+      "source": 0,
+      "sourceBBox": [
+        48,
+        480,
+        333,
+        292
+      ],
+      "logicalWidth": 47,
+      "logicalHeight": 42,
+      "artWidth": 43,
+      "artHeight": 38,
+      "pad": 2,
+      "anchor": {
+        "x": 23,
+        "y": 40
+      },
+      "file": "smithy_v2_tool_rack.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "e437ae98946f249233fea91234666f36369a069a7b1a93d024fa71cc68d41682"
+    },
+    {
+      "id": "smithy_v2_workbench",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        416,
+        485,
+        431,
+        288
+      ],
+      "logicalWidth": 71,
+      "logicalHeight": 49,
+      "artWidth": 67,
+      "artHeight": 45,
+      "pad": 2,
+      "anchor": {
+        "x": 35,
+        "y": 47
+      },
+      "file": "smithy_v2_workbench.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "695e19753f8602107c250bced057fa4f8785bb9ee12ef34b618b400b3a3d227b"
+    },
+    {
+      "id": "tower_v2_bookshelf",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        894,
+        399,
+        337,
+        397
+      ],
+      "logicalWidth": 49,
+      "logicalHeight": 57,
+      "artWidth": 45,
+      "artHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 24,
+        "y": 55
+      },
+      "file": "tower_v2_bookshelf.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "ad85db105d2d3f1850b356f5590e451b57e126df39eb2e95f4994f77255886a9"
+    },
+    {
+      "id": "tower_v2_open_tome",
+      "kind": "prop",
+      "source": 0,
+      "sourceBBox": [
+        36,
+        890,
+        393,
+        262
+      ],
+      "logicalWidth": 28,
+      "logicalHeight": 20,
+      "artWidth": 24,
+      "artHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "file": "tower_v2_open_tome.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "6469998bf38ab633a06786bc4e743f24d52c99117dadaba157ecbe46c8b44025"
+    },
+    {
+      "id": "tower_v2_armillary",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        489,
+        796,
+        304,
+        402
+      ],
+      "logicalWidth": 40,
+      "logicalHeight": 52,
+      "artWidth": 36,
+      "artHeight": 48,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 50
+      },
+      "file": "tower_v2_armillary.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "de0a05f85e41150b3ce24218d3eb3a06f5a99c379d3bf3ce5db1e8d73ed31906"
+    },
+    {
+      "id": "tower_v2_crystal",
+      "kind": "furniture",
+      "source": 0,
+      "sourceBBox": [
+        968,
+        798,
+        175,
+        407
+      ],
+      "logicalWidth": 24,
+      "logicalHeight": 51,
+      "artWidth": 20,
+      "artHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 49
+      },
+      "file": "tower_v2_crystal.png",
+      "hdScale": 3,
+      "collision": "not-defined",
+      "family": "workshop-tower-v2",
+      "sourceSha256": "a49cba8481d9d2f9e49eff896aa2f7ca99b9a4a31be0d13f831521008efe693c"
+    }
+  ]
+}

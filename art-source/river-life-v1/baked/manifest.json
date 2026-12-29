@@ -1,0 +1,196 @@
+{
+  "schema": "pixel-isekai.river-life.v1",
+  "hdScale": 3,
+  "originalSha256": "c7829cc4d5fc2d7bdab053c121077a8ded73176fb63f6b6339d8a0196b07d3df",
+  "assets": [
+    {
+      "id": "river-lodge",
+      "kind": "building",
+      "sourceBBox": [
+        15,
+        20,
+        462,
+        438
+      ],
+      "artWidth": 124,
+      "artHeight": 118,
+      "logicalWidth": 128,
+      "logicalHeight": 122,
+      "ox": -64.0,
+      "oy": -120,
+      "sourceSha256": "2ac59a7418351fb873bd8209acef8fda691bf001972a715b990fcf286b39333a",
+      "runtimeSha256": "f5e1a41b3b4c2c5750e682c99cb24dbb06a7d21e64a4f97f688204788064c6d4",
+      "alphaExact": true,
+      "compositePSNR": 37.23,
+      "bytes": 77916
+    },
+    {
+      "id": "river-reed-mat",
+      "kind": "ground",
+      "sourceBBox": [
+        543,
+        200,
+        324,
+        215
+      ],
+      "artWidth": 24,
+      "artHeight": 16,
+      "logicalWidth": 28,
+      "logicalHeight": 20,
+      "ox": -14.0,
+      "oy": -10.0,
+      "sourceSha256": "ea01efc6ae6910cfedef9026d7742ba3d1eaf34f2c33db25ae7c77fd6a2a3f4e",
+      "runtimeSha256": "25d15db41e2e75446d82984ea1431bcb8b19158f309e38a6fc603bf8eaa765c2",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 8166
+    },
+    {
+      "id": "river-split-wood",
+      "kind": "ground",
+      "sourceBBox": [
+        1000,
+        252,
+        234,
+        150
+      ],
+      "artWidth": 20,
+      "artHeight": 13,
+      "logicalWidth": 24,
+      "logicalHeight": 17,
+      "ox": -12.0,
+      "oy": -8.5,
+      "sourceSha256": "e785bbd57a4ef0f4765cdda7f473d623dae9192a4c4576efb71f3f2d2875d707",
+      "runtimeSha256": "de783b63c08d90d64b5424182f5a88534d1003a82590225c73aad847f71039ad",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4524
+    },
+    {
+      "id": "river-drying-fish",
+      "kind": "ground",
+      "sourceBBox": [
+        44,
+        567,
+        317,
+        248
+      ],
+      "artWidth": 24,
+      "artHeight": 19,
+      "logicalWidth": 28,
+      "logicalHeight": 23,
+      "ox": -14.0,
+      "oy": -11.5,
+      "sourceSha256": "efc1318c6d276fc3407ddff94ce7a14535cd23c1ead93166302b80517af99dcd",
+      "runtimeSha256": "5bfa37b5324f2b93a02e54ac4aeeed83cad3f0aa279d42ee1c0c279c7eebfdfc",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 8692
+    },
+    {
+      "id": "drainage-stones",
+      "kind": "ground",
+      "sourceBBox": [
+        449,
+        615,
+        407,
+        124
+      ],
+      "artWidth": 20,
+      "artHeight": 6,
+      "logicalWidth": 24,
+      "logicalHeight": 10,
+      "ox": -12.0,
+      "oy": -5.0,
+      "sourceSha256": "942895f4fdba593ed642625376f01595944ba7f1ced2768f74d100c9d994b117",
+      "runtimeSha256": "a9b8fb69b27f37c9539475f86dab550539885806cc8227e947b49363494446f4",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2602
+    },
+    {
+      "id": "repair-planks",
+      "kind": "ground",
+      "sourceBBox": [
+        932,
+        604,
+        351,
+        173
+      ],
+      "artWidth": 20,
+      "artHeight": 10,
+      "logicalWidth": 24,
+      "logicalHeight": 14,
+      "ox": -12.0,
+      "oy": -7.0,
+      "sourceSha256": "f8ead622ba2424a36079bc035e96b4be769e52704f80f85310a6b937d305366b",
+      "runtimeSha256": "8047ce0a6fc7acefcbf482df86a58b6f9bded879773e4920ba61b5406b0e228f",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4014
+    },
+    {
+      "id": "campfire-ash",
+      "kind": "ground",
+      "sourceBBox": [
+        49,
+        947,
+        290,
+        188
+      ],
+      "artWidth": 25,
+      "artHeight": 16,
+      "logicalWidth": 29,
+      "logicalHeight": 20,
+      "ox": -14.5,
+      "oy": -10.0,
+      "sourceSha256": "260ec498321c473004b0ccb63408285c9af37bdc82c13a5e78a1c2793dab6777",
+      "runtimeSha256": "b8675413e4e75d0e331cdc40b927996391cf7f3aedeb690b8d7933b6b7d0b831",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 6502
+    },
+    {
+      "id": "bridge-moss-stones",
+      "kind": "ground",
+      "sourceBBox": [
+        416,
+        955,
+        405,
+        152
+      ],
+      "artWidth": 17,
+      "artHeight": 6,
+      "logicalWidth": 21,
+      "logicalHeight": 10,
+      "ox": -10.5,
+      "oy": -5.0,
+      "sourceSha256": "b57f8cee745bac1184d03f48abf45cca428d6861af054fa7df7e85b382a42009",
+      "runtimeSha256": "0036b4ac36cac6bc1d56a75ac9e8cb1554806e8c70b51b87a162038cf32163f3",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2398
+    },
+    {
+      "id": "creek-root-grass",
+      "kind": "ground",
+      "sourceBBox": [
+        908,
+        951,
+        364,
+        165
+      ],
+      "artWidth": 24,
+      "artHeight": 11,
+      "logicalWidth": 28,
+      "logicalHeight": 15,
+      "ox": -14.0,
+      "oy": -7.5,
+      "sourceSha256": "21fbb413bcd8624398846ce5660d568341ff927f71114a2d1514274f62487e91",
+      "runtimeSha256": "70ee7a2d023f9b4e419d1a2937f82735417147bfd7431b8f5da842af65151bf7",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5390
+    }
+  ]
+}

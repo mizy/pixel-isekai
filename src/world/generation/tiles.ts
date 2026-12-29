@@ -154,7 +154,7 @@ export interface World {
     time?: number,
     lowDetail?: boolean,
   ): readonly {
-    motion?: 'wheel' | 'laundry';
+    motion?: 'wheel' | 'laundry' | 'town';
     id: string;
     source: HTMLCanvasElement;
     x: number;

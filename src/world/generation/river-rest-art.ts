@@ -1,4 +1,6 @@
 import type { Building } from '../../data';
+import type { EnvAssets } from '../../assets';
+import { riverLifeGroundJob } from './river-life-art';
 import type { DrawJob } from './townScenery';
 import { RIVER_LODGE } from './river-rest';
 import { tileToWorld } from './tiles';
@@ -27,15 +29,16 @@ function dryingFish(c:CanvasRenderingContext2D,x:number,y:number){
     c.fillStyle='#394b50';c.fillRect(u+3,y,1,1);
   }
 }
-export function addRiverRestScenery(jobs:DrawJob[],buildings:readonly Building[]){
+export function addRiverRestScenery(jobs:DrawJob[],buildings:readonly Building[],env:EnvAssets|null=null){
   const p=RIVER_LODGE;
   if(!buildings.some(b=>b.kind==='house'&&b.tx===p.tx&&b.tz===p.tz&&b.tw===p.tw&&b.th===p.th))return;
-  const place=(tx:number,tz:number,draw:Painter)=>{
+  const place=(tx:number,tz:number,draw:Painter,id:string)=>{
     const x=Math.round(tileToWorld(tx)),y=Math.round(tileToWorld(tz));
+    const art=riverLifeGroundJob(env,id,x,y);if(art){jobs.push(art);return;}
     jobs.push({x0:x-13,x1:x+13,y0:y-7,y1:y+7,y,radius:0,ground:true,draw:c=>draw(c,x,y)});
   };
   // Flat, noninteractive board/mat/wood details, fully on the work pads.
-  place(149,310.5,reedMat);place(149,311,dryingFish);
-  place(175,300.5,reedMat);place(175.4,301,splitWood);
-  place(170,294,splitWood);place(172,294,reedMat);
+  place(149,310.5,reedMat,'river-reed-mat');place(149,311,dryingFish,'river-drying-fish');
+  place(175,300.5,reedMat,'river-reed-mat');place(175.4,301,splitWood,'river-split-wood');
+  place(170,294,splitWood,'river-split-wood');place(172,294,reedMat,'river-reed-mat');
 }
