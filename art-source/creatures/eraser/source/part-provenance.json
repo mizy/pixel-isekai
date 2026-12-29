@@ -1,0 +1,307 @@
+{
+  "scope": "three independent original chalk/ink component sheets, native fixed root and untouched fallback",
+  "parts": {
+    "down_core": {
+      "source": "source/pieces/down-core.png",
+      "crop": [
+        72,
+        79,
+        473,
+        482
+      ],
+      "pivot": [
+        32.0,
+        30.6
+      ],
+      "opacity": 1,
+      "gamma": 0.83
+    },
+    "down_upper": {
+      "source": "source/pieces/down-upper.png",
+      "crop": [
+        521,
+        97,
+        989,
+        449
+      ],
+      "pivot": [
+        36.0,
+        27.35
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "down_left": {
+      "source": "source/pieces/down-left.png",
+      "crop": [
+        1038,
+        65,
+        1490,
+        478
+      ],
+      "pivot": [
+        19.5,
+        26.6
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "down_right": {
+      "source": "source/pieces/down-right.png",
+      "crop": [
+        53,
+        523,
+        477,
+        958
+      ],
+      "pivot": [
+        19.5,
+        26.6
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "down_trail": {
+      "source": "source/pieces/down-trail.png",
+      "crop": [
+        570,
+        528,
+        943,
+        916
+      ],
+      "pivot": [
+        32.03,
+        10.75
+      ],
+      "opacity": 0.72,
+      "gamma": 0.83
+    },
+    "down_rift": {
+      "source": "source/pieces/down-rift.png",
+      "crop": [
+        1011,
+        684,
+        1501,
+        813
+      ],
+      "pivot": [
+        28.5,
+        8.5
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "right_core": {
+      "source": "source/pieces/right-core.png",
+      "crop": [
+        41,
+        129,
+        483,
+        426
+      ],
+      "pivot": [
+        32.0,
+        30.6
+      ],
+      "opacity": 1,
+      "gamma": 0.83
+    },
+    "right_upper": {
+      "source": "source/pieces/right-upper.png",
+      "crop": [
+        530,
+        111,
+        987,
+        442
+      ],
+      "pivot": [
+        36.0,
+        27.35
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "right_left": {
+      "source": "source/pieces/right-left.png",
+      "crop": [
+        1054,
+        73,
+        1494,
+        454
+      ],
+      "pivot": [
+        19.5,
+        26.6
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "right_right": {
+      "source": "source/pieces/right-right.png",
+      "crop": [
+        41,
+        550,
+        452,
+        936
+      ],
+      "pivot": [
+        19.5,
+        26.6
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "right_trail": {
+      "source": "source/pieces/right-trail.png",
+      "crop": [
+        536,
+        620,
+        963,
+        800
+      ],
+      "pivot": [
+        32.8,
+        10.55
+      ],
+      "opacity": 0.72,
+      "gamma": 0.83
+    },
+    "right_rift": {
+      "source": "source/pieces/right-rift.png",
+      "crop": [
+        1017,
+        675,
+        1495,
+        799
+      ],
+      "pivot": [
+        22.5,
+        8.5
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "up_core": {
+      "source": "source/pieces/up-core.png",
+      "crop": [
+        64,
+        75,
+        482,
+        484
+      ],
+      "pivot": [
+        32.0,
+        30.6
+      ],
+      "opacity": 1,
+      "gamma": 0.83
+    },
+    "up_upper": {
+      "source": "source/pieces/up-upper.png",
+      "crop": [
+        509,
+        87,
+        997,
+        452
+      ],
+      "pivot": [
+        36.0,
+        27.35
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "up_left": {
+      "source": "source/pieces/up-left.png",
+      "crop": [
+        1027,
+        64,
+        1493,
+        482
+      ],
+      "pivot": [
+        19.5,
+        26.6
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "up_right": {
+      "source": "source/pieces/up-right.png",
+      "crop": [
+        46,
+        518,
+        484,
+        956
+      ],
+      "pivot": [
+        19.5,
+        26.6
+      ],
+      "opacity": 1,
+      "gamma": 0.92
+    },
+    "up_trail": {
+      "source": "source/pieces/up-trail.png",
+      "crop": [
+        585,
+        561,
+        922,
+        933
+      ],
+      "pivot": [
+        32.03,
+        10.75
+      ],
+      "opacity": 0.72,
+      "gamma": 0.83
+    },
+    "up_rift": {
+      "source": "source/pieces/up-rift.png",
+      "crop": [
+        992,
+        698,
+        1490,
+        807
+      ],
+      "pivot": [
+        19.0,
+        6.0
+      ],
+      "opacity": 0.68,
+      "gamma": 0.92
+    },
+    "shadow": {
+      "source": "source/pieces/down-core.png static ground projection",
+      "pivot": [
+        35,
+        6.5
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "aaf54b5f97d35caf9681939f87d39125e186d70d32cba4df49b2a644d69a3bb1",
+    "source/right-atlas.png": "fdb80b166a79a81404f7bdf722833401f1b799afe8e1da6945196cfd11e25031",
+    "source/down-atlas.png": "d7e437a87b0b1101f2a8a8afef7cbc06f33cfde9173058dc43941a5cbb530a01",
+    "source/pieces/right-trail.png": "e1df46e6b274e736036dfa68a2f3e116fc5998f2e393a3045e8fadc62011037a",
+    "source/pieces/right-upper.png": "afe6ff17e586d8582ff7d2fecff8d5a5bf3d3b6ab382c737cbd6e0b74169c72a",
+    "source/pieces/up-rift.png": "b581e114d713ece1064a746f26c4bde1ac0b2afd9f8f9da65aab2157da098853",
+    "source/pieces/right-core.png": "53bcd7fff63a68f153f3de7feafb08d96d72e489200d5e513f32f80a0c7044cc",
+    "source/pieces/down-trail.png": "6adda4012a3f9d4acb74663a1bb8ce2a50fec8d6ad9bed7f5b78d6fc63ac917a",
+    "source/pieces/down-upper.png": "40e940886ebe21827fbcb39af78af04946107fe7cc1f45c1f059217e78ac05df",
+    "source/pieces/down-rift.png": "520b03011907e7642d8ab5698dd2dd8ef5363c5bc5f1b395ee431770a211ef09",
+    "source/pieces/up-right.png": "9eff0e4481065cdbaa87c5bf89f141ca1476c5d8b0c8905673becf9a0bc9e24b",
+    "source/pieces/right-left.png": "6077c83237e0f08333d0a27adcc2558958268bb14f5476ed04b38f3323cfc124",
+    "source/pieces/down-core.png": "badf4ad6a4b0eaed99ab85e013e2d5f0229efe90993daec4727f7ce7ed7b9977",
+    "source/pieces/up-trail.png": "461b60162e045a4d1cf232c09862d21b2528c8830b157a0472c671d0af0b1dfa",
+    "source/pieces/up-upper.png": "aa03002ffb41d5be9a343465f70821f5763f1e2879eddb6a19ad98908f6fceae",
+    "source/pieces/down-right.png": "31213d0ba2a738703d04c9568d51a458670512a365d30ce324d7189fa7bef195",
+    "source/pieces/up-left.png": "3490d5aad7f60a35d5ec06801d268015a1fdc2fa297f9d1aa71e95b05f050f88",
+    "source/pieces/up-core.png": "4abb6f9617caa826bf42a60333d114a5277019a4d946346ef0a8eed9d47e9af6",
+    "source/pieces/right-rift.png": "f73e92d486a5fd012be19e93a53ab78d59814bd66c80e714fcff5262a928c984",
+    "source/pieces/down-left.png": "df0da6d8337dd1dbed7cbc3de84ba748f13eb9b8402b6552d7c3010eed91fb80",
+    "source/pieces/right-right.png": "d6e1a6e35b9a6c4084e84b10a83ba81ffc4c6d3f162c07d69cdf6cb5288d8549",
+    "parts.png": "d2f8fcabb82a15a0b9e1617374c5f3743a91ea5c2ce0a2dc0564b22ec49b04e8",
+    "creature.json": "d4cf23a983136fd8bb054d6972385e7f4f46f1e0ef774fd3101d277eac0f71bb"
+  }
+}
