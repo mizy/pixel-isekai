@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "hourglass",
+      "type": "creature",
+      "name": "沙漏怪",
+      "simulationType": "hourglass",
+      "duelOffset": [
+        -22,
+        0
+      ],
+      "focus": "attack",
+      "kind": "hourglass",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "flip_settle"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
