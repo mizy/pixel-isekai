@@ -3,9 +3,10 @@
 // interval and main callback CPU, not independent GPU measurements.
 import fs from 'node:fs';import assert from 'node:assert/strict';import {chromium} from 'playwright-core';import {preview} from 'vite';
 const out=process.argv[2]??'.verify/dot-creatures-dense',expected=process.argv.includes('--rig');
+const kinds=(process.argv.find(a=>a.startsWith('--kinds='))?.split('=')[1]??'shell_beetle,marsh_crab').split(',');
 fs.mkdirSync(out,{recursive:true});const server=await preview({preview:{host:'127.0.0.1',port:0}});const browser=await chromium.launch({channel:'chrome'}),errors=[],results=[];
 try{
- for(const night of [false,true])for(const kind of ['shell_beetle','marsh_crab']){
+ for(const night of [false,true])for(const kind of kinds){
   const p=await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
   p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
   await p.addInitScript(()=>{const raf=window.requestAnimationFrame.bind(window),ids=new WeakMap();let serial=0;window.dotDenseCpu=[];window.requestAnimationFrame=fn=>{if(!ids.has(fn))ids.set(fn,++serial);const id=ids.get(fn);return raf(t=>{const a=performance.now();try{fn(t)}finally{if(window.dotDenseActive&&fn!==window.dotDenseTrace)window.dotDenseCpu.push({id,ms:performance.now()-a})}})}});
@@ -35,4 +36,4 @@ try{
   const dt=trace.samples.slice(1).map((s,i)=>s.t-trace.samples[i].t).sort((a,b)=>a-b);const groups={};for(const s of trace.cpu)(groups[s.id]??=[]).push(s.ms);const cpu=Object.values(groups).filter(x=>x.length>=120).sort((a,b)=>b.reduce((x,y)=>x+y,0)-a.reduce((x,y)=>x+y,0))[0];assert.ok(cpu?.length);cpu.sort((a,b)=>a-b);const q=(x,p)=>x[Math.ceil(x.length*p)-1];const file=kind+'-'+(night?'night':'day')+'.png';await p.screenshot({path:out+'/'+file});results.push({setup,file,trace,frameTiming:{samples:dt.length,rafP50:q(dt,.5),rafP95:q(dt,.95),missedOver25ms:dt.filter(v=>v>25).length,cpuP50:q(cpu,.5),cpuP95:q(cpu,.95)}});await p.close()
  }
  assert.deepEqual(errors,[]);console.log('PASS actual original-map dense native encounter and day/night');
-}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({expected,results,errors,scope:'existing native spawn roster, controlled camera position; no duplicate spawn or artificial mob insertion; CPU/RAF not GPU'},null,2)+'\n');await browser.close();await server.close()}
+}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({expected,results,errors,scope:'existing native spawn roster, controlled camera position; no duplicate spawn or artificial mob insertion; CPU/RAF not GPU'},null,2)+'\n');await browser.close();server.httpServer?.closeAllConnections();await server.close()}

@@ -1,0 +1,497 @@
+{
+  "packedMaterialGamma": 0.64,
+  "scope": "candidate real texture source/rig author data only",
+  "parts": {
+    "down_trunk": {
+      "source": "source/pieces/down-trunk.png",
+      "original": "down-atlas.png",
+      "crop": [
+        64,
+        82,
+        407,
+        374
+      ],
+      "pivot": [
+        21.0,
+        17.98
+      ]
+    },
+    "down_mid": {
+      "source": "source/pieces/down-mid.png",
+      "original": "down-atlas.png",
+      "crop": [
+        559,
+        100,
+        764,
+        374
+      ],
+      "pivot": [
+        9.5,
+        18.4
+      ]
+    },
+    "down_tip": {
+      "source": "source/pieces/down-tip.png",
+      "original": "down-atlas.png",
+      "crop": [
+        958,
+        31,
+        1193,
+        401
+      ],
+      "pivot": [
+        11.0,
+        24.1
+      ]
+    },
+    "down_head": {
+      "source": "source/pieces/down-head.png",
+      "original": "down-atlas.png",
+      "crop": [
+        118,
+        466,
+        350,
+        767
+      ],
+      "pivot": [
+        16.5,
+        23.78
+      ]
+    },
+    "down_branch": {
+      "source": "source/pieces/down-branch.png",
+      "original": "down-atlas.png",
+      "crop": [
+        499,
+        502,
+        782,
+        758
+      ],
+      "pivot": [
+        17.01,
+        10.5
+      ]
+    },
+    "down_bud": {
+      "source": "source/pieces/down-bud.png",
+      "original": "down-atlas.png",
+      "crop": [
+        967,
+        523,
+        1157,
+        731
+      ],
+      "pivot": [
+        8.5,
+        14.3
+      ]
+    },
+    "down_crown": {
+      "source": "source/pieces/down-crown.png",
+      "original": "down-atlas.png",
+      "crop": [
+        88,
+        922,
+        395,
+        1109
+      ],
+      "pivot": [
+        12.5,
+        13.2
+      ]
+    },
+    "down_leg": {
+      "source": "source/pieces/down-leg.png",
+      "original": "down-atlas.png",
+      "crop": [
+        553,
+        859,
+        713,
+        1121
+      ],
+      "pivot": [
+        8.24,
+        5.6
+      ]
+    },
+    "down_foot": {
+      "source": "source/pieces/down-foot.png",
+      "original": "down-atlas.png",
+      "crop": [
+        928,
+        940,
+        1184,
+        1115
+      ],
+      "pivot": [
+        12.56,
+        4.42
+      ]
+    },
+    "right_trunk": {
+      "source": "source/pieces/right-trunk.png",
+      "original": "right-atlas.png",
+      "crop": [
+        61,
+        61,
+        371,
+        374
+      ],
+      "pivot": [
+        20.5,
+        19.28
+      ]
+    },
+    "right_mid": {
+      "source": "source/pieces/right-mid.png",
+      "original": "right-atlas.png",
+      "crop": [
+        532,
+        58,
+        743,
+        371
+      ],
+      "pivot": [
+        9.5,
+        18.4
+      ]
+    },
+    "right_mid_far": {
+      "source": "source/pieces/right-mid.png",
+      "original": "right-atlas.png",
+      "crop": [
+        532,
+        58,
+        743,
+        371
+      ],
+      "pivot": [
+        8.0,
+        15.12
+      ]
+    },
+    "right_tip": {
+      "source": "source/pieces/right-tip.png",
+      "original": "right-atlas.png",
+      "crop": [
+        934,
+        13,
+        1202,
+        374
+      ],
+      "pivot": [
+        11.0,
+        24.1
+      ]
+    },
+    "right_tip_far": {
+      "source": "source/pieces/right-tip.png",
+      "original": "right-atlas.png",
+      "crop": [
+        934,
+        13,
+        1202,
+        374
+      ],
+      "pivot": [
+        9.5,
+        19.85
+      ]
+    },
+    "right_head": {
+      "source": "source/pieces/right-head.png",
+      "original": "right-atlas.png",
+      "crop": [
+        82,
+        445,
+        341,
+        758
+      ],
+      "pivot": [
+        12.64,
+        23.45
+      ]
+    },
+    "right_branch": {
+      "source": "source/pieces/right-branch.png",
+      "original": "right-atlas.png",
+      "crop": [
+        487,
+        478,
+        800,
+        731
+      ],
+      "pivot": [
+        5.6,
+        10.5
+      ]
+    },
+    "right_branch_far": {
+      "source": "source/pieces/right-branch.png",
+      "original": "right-atlas.png",
+      "crop": [
+        487,
+        478,
+        800,
+        731
+      ],
+      "pivot": [
+        4.88,
+        9.0
+      ]
+    },
+    "right_bud": {
+      "source": "source/pieces/right-bud.png",
+      "original": "right-atlas.png",
+      "crop": [
+        988,
+        499,
+        1172,
+        707
+      ],
+      "pivot": [
+        8.5,
+        14.3
+      ]
+    },
+    "right_crown": {
+      "source": "source/pieces/right-crown.png",
+      "original": "right-atlas.png",
+      "crop": [
+        100,
+        901,
+        368,
+        1088
+      ],
+      "pivot": [
+        12.5,
+        13.2
+      ]
+    },
+    "right_leg": {
+      "source": "source/pieces/right-leg.png",
+      "original": "right-atlas.png",
+      "crop": [
+        535,
+        847,
+        731,
+        1142
+      ],
+      "pivot": [
+        8.72,
+        5.6
+      ]
+    },
+    "right_leg_far": {
+      "source": "source/pieces/right-leg.png",
+      "original": "right-atlas.png",
+      "crop": [
+        535,
+        847,
+        731,
+        1142
+      ],
+      "pivot": [
+        7.28,
+        4.88
+      ]
+    },
+    "right_foot": {
+      "source": "source/pieces/right-foot.png",
+      "original": "right-atlas.png",
+      "crop": [
+        922,
+        913,
+        1190,
+        1121
+      ],
+      "pivot": [
+        12.08,
+        4.64
+      ]
+    },
+    "right_foot_far": {
+      "source": "source/pieces/right-foot.png",
+      "original": "right-atlas.png",
+      "crop": [
+        922,
+        913,
+        1190,
+        1121
+      ],
+      "pivot": [
+        10.16,
+        4.2
+      ]
+    },
+    "up_trunk": {
+      "source": "source/pieces/up-trunk.png",
+      "original": "up-atlas.png",
+      "crop": [
+        73,
+        82,
+        416,
+        383
+      ],
+      "pivot": [
+        21.0,
+        17.98
+      ]
+    },
+    "up_mid": {
+      "source": "source/pieces/up-mid.png",
+      "original": "up-atlas.png",
+      "crop": [
+        553,
+        70,
+        755,
+        392
+      ],
+      "pivot": [
+        9.5,
+        18.4
+      ]
+    },
+    "up_tip": {
+      "source": "source/pieces/up-tip.png",
+      "original": "up-atlas.png",
+      "crop": [
+        943,
+        43,
+        1175,
+        401
+      ],
+      "pivot": [
+        11.0,
+        24.1
+      ]
+    },
+    "up_head": {
+      "source": "source/pieces/up-head.png",
+      "original": "up-head-corrected.png",
+      "crop": [
+        183,
+        54,
+        1075,
+        1103
+      ],
+      "pivot": [
+        16.5,
+        23.78
+      ]
+    },
+    "up_branch": {
+      "source": "source/pieces/up-branch.png",
+      "original": "up-atlas.png",
+      "crop": [
+        505,
+        469,
+        800,
+        752
+      ],
+      "pivot": [
+        5.42,
+        10.5
+      ]
+    },
+    "up_bud": {
+      "source": "source/pieces/up-bud.png",
+      "original": "up-atlas.png",
+      "crop": [
+        955,
+        517,
+        1130,
+        731
+      ],
+      "pivot": [
+        8.5,
+        14.3
+      ]
+    },
+    "up_crown": {
+      "source": "source/pieces/up-crown.png",
+      "original": "up-atlas.png",
+      "crop": [
+        91,
+        922,
+        362,
+        1115
+      ],
+      "pivot": [
+        12.5,
+        13.2
+      ]
+    },
+    "up_leg": {
+      "source": "source/pieces/up-leg.png",
+      "original": "up-atlas.png",
+      "crop": [
+        544,
+        844,
+        746,
+        1172
+      ],
+      "pivot": [
+        8.24,
+        5.6
+      ]
+    },
+    "up_foot": {
+      "source": "source/pieces/up-foot.png",
+      "original": "up-atlas.png",
+      "crop": [
+        904,
+        922,
+        1208,
+        1130
+      ],
+      "pivot": [
+        12.56,
+        4.42
+      ]
+    },
+    "shadow": {
+      "source": "original old vine alpha projection static",
+      "pivot": [
+        29.5,
+        7
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "42f3a4ae95faeca9ecebcca9cbec652de6c2eae5d9e875841e3fdb891b1c5fab",
+    "source/right-atlas.png": "78fc9d970c284b1143d8217793473efaeddbdaa3123368b53755fddbf02ed3f8",
+    "source/up-head-corrected.png": "94837befcc2917ed0d1be8062daa0a631bc65f3d09a04a9bbef8fc7194a5bb0d",
+    "source/parts-v1.png": "2ee8e35b7cfdb1a39bef1f5374927ddbe7805371510f7a2a756d850c67f963a2",
+    "source/down-atlas.png": "4544c7cc57296f0ebc6b174919fe214083eeb4d2295c4ca3ca0e4c204bd4544b",
+    "source/pieces/down-branch.png": "06d43b42082eb1b6bafaedefae9a56074d3b903ddb969b27151b8c7234938b59",
+    "source/pieces/up-branch.png": "2107ad254252995bbad1a0f55c3b0b1f0cbec4e0ea1f036a83e3236c09e0b7e5",
+    "source/pieces/down-leg.png": "7c88d801a408f0995837bc35069f3bb3b1f33fdd153bd5248c4b498b8386465c",
+    "source/pieces/right-leg.png": "08ff1290b182cee1dcacbe71ecea1b88cb82e1bcda9a3f955daaa79bc9c08eb2",
+    "source/pieces/right-foot.png": "645122673beb106385e7c85c896f98c13f2af186bc2ead41573bb28dfb008321",
+    "source/pieces/right-head.png": "672127cf169e772677f6aaefdc46d55a9d2fc42b1cf8c4799f508348da0bf5eb",
+    "source/pieces/right-tip.png": "97cfa6d92db7367c3aa80464c2be4152ad8eabb51f427e6fc7d4d2b79b3b884d",
+    "source/pieces/down-mid.png": "3775d3dd56b8f568a4839a82553b982bdb983b533e54cf633ea59c936c6bc085",
+    "source/pieces/right-bud.png": "b94bc4c91002899f6a808630f7c6525c3d5ff057a672ae30533f8dc3bba7ce3a",
+    "source/pieces/down-tip.png": "efd4b9e07101bdfeb69fb6f85fe6d9cb806ba96939aa0c1f3851be1c3f18a0bf",
+    "source/pieces/up-crown.png": "795423c2ec25671e5cb73ff34f883c85814a98b1f54302a22d5b55af66250703",
+    "source/pieces/down-bud.png": "6a9942a06e50fe9e5b13d0bf99fb45bb709bd167aa2151d779b2c05ba983a78c",
+    "source/pieces/right-mid.png": "07471009754d29d316a8f04db049ed194ed63ce7f1c2375d45bf7cf9a6c89be5",
+    "source/pieces/up-trunk.png": "3b3f3e0106447f1107b67ca089bde82c5a5a9390fe005944d73b0594a543cb54",
+    "source/pieces/up-foot.png": "852861d16135c28073c4900b5e69f784a879ef1dee102bbeb4c7b6ff06c64928",
+    "source/pieces/up-leg.png": "c5d77640ce8eabe1700d1b04699185814cd9500095af542493b91066e7c3f31f",
+    "source/pieces/up-head.png": "61cafeda328d4ea44a4c23bb1b2e25100947676a59ec69d1e6b66b812e27b8b9",
+    "source/pieces/down-crown.png": "1929d9c807086f76653a5c11c83e6caf4d6af84b32c2ca6c32dee33ec2e9c511",
+    "source/pieces/down-trunk.png": "2904826ca6f5dcdadcbbc5bf781e9c555a6ea20a1434eb57925861c40851d43b",
+    "source/pieces/down-head.png": "61dd9efeba361fc4c1baae7c0d95eb07421b257e7777f857d8e17f29414d9c4f",
+    "source/pieces/up-tip.png": "1522166d7a9d288ecba380d986607f7d5132c6b5c45e14043cbb33eb6275bef0",
+    "source/pieces/down-foot.png": "2f38b712cf0c254c5847a3325a36efb8b0addb599f7a103d958cd1274dff2748",
+    "source/pieces/up-bud.png": "3a9264230d8bda12287855bc2dd3dbc0cfe9d548bceba9187ec003dd77ff46c0",
+    "source/pieces/up-mid.png": "adafa3118315af4a2dbc9f46d79e1812313d990da05a5593b22570e03a6a9fd4",
+    "source/pieces/right-branch.png": "2fce7ca5e6db5e30c6c702371f6bef6437fa55ffa998c43141aee760f1712734",
+    "source/pieces/right-crown.png": "942236b6327ba7a13f58a63bb1e0926443f07d09cb0f8f9e3c8544b0964b5d9e",
+    "source/pieces/right-trunk.png": "50e196c733de0f33d13246a468578509d8f302b84b2149e0580f1846681745cb",
+    "parts.png": "0162279c6066cda413b344aa9d74bef1706b15b27bdc20b103a2e0aea18a213e",
+    "creature.json": "b9006cca1d38d08931cff1a60b1f5e5feef554804e1803f40a4e1fff8c821a75"
+  }
+}
