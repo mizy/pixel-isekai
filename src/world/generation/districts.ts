@@ -13,6 +13,7 @@ import { lakeLandingDetails } from './lake-life-art';
 import { addForestTrailScenery } from './forest-trail-art';
 import { forestLifeDetails } from './forest-life-art';
 import { banditLifeDetails } from './bandit-life-art';
+import { ruinLifeDetails } from './ruin-life-art';
 import { addFarmsteadScenery } from './farmstead-art';
 import { northRoadLifeJobs } from './farm-road-life';
 import { addRiverRestScenery } from './river-rest-art';
@@ -253,6 +254,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
   addForestTrailScenery(jobs,env);
   jobs.push(...forestLifeDetails(env,context,context.buildings));
   jobs.push(...banditLifeDetails(env,context));
+  jobs.push(...ruinLifeDetails(env,context));
   addFarmsteadScenery(jobs,context.buildings,env);
   jobs.push(...northRoadLifeJobs(env,context,lamps));
   addRiverRestScenery(jobs,context.buildings,env);

@@ -3,6 +3,7 @@ import type { Building } from '../../data';
 import { TILE } from '../../data';
 import { drawEnvSprite } from './artwork';
 import { drawDungeon, drawTower } from './monuments';
+import { paintDungeonFootTrim } from './ruin-life-art';
 
 export function drawBuilding(
   ctx: CanvasRenderingContext2D,
@@ -17,6 +18,7 @@ export function drawBuilding(
       : env?.buildings?.[b.kind];
   if (aiSprite) {
     drawEnvSprite(ctx, aiSprite, b.tx * TILE, b.tz * TILE, env?.hdScale ?? 3);
+    if(b.kind==='dungeon')paintDungeonFootTrim(ctx,b,env);
     return;
   }
   if (b.kind === 'tower') {
