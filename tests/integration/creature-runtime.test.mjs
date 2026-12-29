@@ -2,13 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { runnerImport } from 'vite';
+import { loadConfigFromFile, runnerImport } from 'vite';
 import { FAKE_ASSETS, playerAt, monster, queryOf, snapshotOf } from './visual-fixtures.mjs';
 import { validateCreature } from '../../scripts/art-factory/creatures.mjs';
 import { digest } from '../../scripts/art-factory/checks.mjs';
 
 const ports = (await runnerImport(resolve('tests/integration/creature-ports.ts'), { configFile: false }))
   .module;
+// The Node runner does not inline the production Vite define for optional sheets.
+const { config } = await loadConfigFromFile({ command: 'build', mode: 'production' });
 const registry = JSON.parse(readFileSync('src/assets/atlases/creatures.json'));
 test('every registered rig has a valid hierarchy and matches the staged texture bytes', () => {
   for (const [kind, entry] of Object.entries(registry)) {
@@ -19,6 +21,7 @@ test('every registered rig has a valid hierarchy and matches the staged texture 
 
 async function load(t, bad) {
   for (const [key, value] of Object.entries({
+    __FIELD_BOSS_SHEETS__: JSON.parse(config.define.__FIELD_BOSS_SHEETS__),
     document: { createElement: () => ({ getContext: () => ({ fillRect() {} }) }) },
     Image: function () {
       return {
@@ -87,6 +90,52 @@ test('a truncated sheet falls back locally without disabling other rigs', async 
   assert.equal(frame(monster(1, 'cave_bat'), sprites)[0].texture.source, sprites.cave_bat);
   assert.ok(frame(monster(1, 'cave_scorpion'), sprites).length > 1);
 });
+// Higher-rank actors share a base species. A new base rig must never replace
+// their own rig or the legacy sheet they use until it becomes available.
+for (const broken of [undefined, 'forest_wolf', 'slime', 'goblin']) {
+  test('同屏普通怪、精英与首领按独立身份选图，Canvas 与 GPU 一致 · ' + (broken ?? '完整'), async (t) => {
+    const sprites = await load(t, broken && '/rigs/' + broken + '-');
+    const basic = ['forest_wolf', 'slime', 'goblin'];
+    const roster = [
+      ...basic.map(kind => [kind, {}, kind]),
+      ['forest_wolf', { elite: true, name: '裂爪灰狼' }, 'rift_claw_wolf'],
+      ['forest_wolf', { elite: true, name: '未登记精英' }, undefined],
+      ['goblin', { elite: true, name: '山贼头目' }, 'bandit_leader'],
+      ['goblin', { elite: true, name: '森林巨哥布林' }, 'forest_giant_goblin'],
+      ['goblin', { elite: true, name: '残线守卫' }, 'valley_guard'],
+      ['forest_wolf', { elite: true, wolfKing: true }, 'wolf_king', 'wolf_king'],
+      ...['slime_king', 'moon_water_demon'].map(id => ['slime', { elite: true, fieldBoss: id }, id, id]),
+      ...['stone_guardian', 'broken_thread_knight', 'faceless_puppet', 'chroma_devourer', 'unfinished_self']
+        .map(id => ['goblin', { elite: true, fieldBoss: id }, id, id]),
+    ].map(([kind, flags, identity, fallback = kind], i) => [
+      monster(i + 1, kind, { ...flags, x: 50 + (i % 4) * 100, y: 50 + Math.floor(i / 4) * 60 }),
+      identity, fallback,
+    ]);
+    const snapshot = snapshotOf(roster.map(([m]) => m));
+    const gpu = ports.buildWorldSceneInput(queryOf(snapshot), { ...FAKE_ASSETS, sprites }).sprites;
+    for (const [m, identity, fallback] of roster) {
+      const id = 'monster:' + m.id;
+      assert.equal(snapshot.actors.find(a => a.id === id).creature, identity);
+      const skin = identity && ports.creatureSkin(sprites, identity);
+      const registered = basic.includes(identity) || Object.hasOwn(registry, identity);
+      assert.equal(!!skin, identity !== broken && registered, id);
+      const image = skin ? skin.image : sprites[fallback];
+      const expectedFile = skin ? 'rigs/' + registry[identity].file : fallback + '.png';
+      assert.ok(image?.url.endsWith('/monsters/' + expectedFile), id);
+      const parts = gpu.filter(p => p.id === id || p.id.startsWith(id + ':'));
+      const layers = skin ? registry[identity].rig.views.down.filter(b => b.part).length : 1;
+      assert.equal(parts.length, layers, id);
+      assert.ok(parts.every(p => p.texture.source === image), id);
+      const drawn = [];
+      const ctx = { drawImage: img => drawn.push(img) };
+      for (const k of ['translate', 'rotate', 'scale', 'fillRect', 'save', 'restore']) ctx[k] = () => {};
+      ports.paintMonsterAction(ctx, sprites, m, { camX: 0, camY: 0, time: 2.5 });
+      assert.equal(drawn.length, parts.length, id);
+      assert.ok(drawn.every(src => src === image), id);
+    }
+  });
+}
+
 test('snapshot cache observes a new lock even at identical position and animation time', () => {
   const read = ports.createSnapshotReader(),
     m = monster(1, 'cave_scorpion', { targetX: 148, attackT: 0.1 });
