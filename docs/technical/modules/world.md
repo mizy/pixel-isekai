@@ -145,7 +145,11 @@ P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新
 
 `world/index.ts` 公开 `interiorTargetAt(id: InteriorId, feet: Readonly<{x:number;y:number}>): InteriorTarget | null`。它只读取同一冻结布局、原服务半径与前侧条件；保留原门槛优先，其余按原每房间目标顺序。 `createInteriorRoom(id).target(feet)` 直接委托此函数，场景画师每帧用同一玩家脚点查询，既不持有选中 ID 也不推动行为。原碰撞格、区域 ID、入口、对话和存档不变。正确：`const focus = interiorTargetAt(id, playerFeet)`，传给画师的瞬时视觉输入；错误：独立算铃、炉或门的距离，或把画师焦点写入玩法和存档。原 346548 个整数脚点（四室含外围一像素）目标及半径5碰撞哈希与 6062b37 提取前逐位一致，额外验非整数半径、侧边及空地。
 
-同一 visual focus 只装饰真实对应对象：吧台短边与原汤盅、接待铃、实际告示板页角、原锻造侧反光、露娜讲页、实际出口门槛；皮普/格伦由场景画师在原角色精灵的边缘短暂显出轮廓。静态对象、非命中服务点和空地不显示新增提示。局部材质反馈无新提示、碰撞、灯光来源、奖赏或网络资源。低级画师的旧 motion 形状仍可供原纯美术测试使用，生产场景不再独立判断距离。见 `tests/integration/interior-target-focus.test.mjs` 与实际触屏 `tests/e2e/interior-focus-201-206.mjs`。
+同一 visual focus 只装饰真实对应对象：吧台短边与原汤盅、接待铃、实际告示板页角、原锻造侧反光、露娜讲页、实际出口门槛；皮普/格伦由场景画师在原角色精灵的边缘短暂显出轮廓。静态对象、非命中服务点和空地不显示新增提示。局部材质反馈无新提示、碰撞、灯光来源、奖赏或网络资源。生产场景不再独立判断距离，锻造炉的环境火粒不随目标变化。见 `tests/integration/interior-target-focus.test.mjs` 与实际触屏 `tests/e2e/interior-focus-201-206.mjs`。
+
+### 四室前景与文字的局部避让（207–212）
+
+`interior-bases.ts` 共享原四室的静态家具脚底尺寸，画师只读取原碰撞基脚，不改变实心点查询。`interiorOcclusionWindow(sprite, baseTop, feetY, playerFeet)` 只对遮挡中的上部相交矩形返回裁剪区，原物件基座、相邻物件及玩家足点保持。前后层由原脚Y排序，只有玩家头与家具上部重叠才局部透明，非遮挡为原画素。`interiorLabelPoint` 与 `interiorFocusBounds` 只规划当帧原名字及原出口文字，避开玩家头部、实际当前材质焦点与彼此；若无任何安全位置，宁可不画重复场内文字，原HUD交互提示不变。错误：根据高亮写入服务或剧情，按玩家距离改变炉火强度，淡化整个室内家具，增加另一个互动标签。`tests/integration/interior-visibility.test.mjs` 验真实家具上部/碰撞基脚及文字反例；原服务、门和横屏遮挡通过 `FOCUS_EXTENDED=1 FOCUS_VISIBILITY=1 node tests/e2e/interior-focus-201-206.mjs` 走原触控路径验收。
 
 ### 醉月鹿首层可走区域
 

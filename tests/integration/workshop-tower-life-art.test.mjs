@@ -35,15 +35,15 @@ test('forge and teaching art override is independent of real collision props and
  assert.deepEqual([tower.service,tower.actors.luna],[[196,178],[196,142]]);
 });
 function mock(){
- const calls=[],c={save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(...x){calls.push(['fill',...x,this.globalAlpha])},ellipse(){},fill(){},createRadialGradient(){return{addColorStop(){}}},drawImage(im,...x){calls.push(['image',im.id,...x])},translate(){},rotate(t){calls.push(['rotate',t])}};
+ const calls=[],c={save(){},restore(){},beginPath(){},rect(){},clip(){},fillRect(...x){calls.push(['fill',...x,this.globalAlpha,this.fillStyle])},ellipse(){},fill(){},createRadialGradient(){return{addColorStop(){}}},drawImage(im,...x){calls.push(['image',im.id,...x])},translate(){},rotate(t){calls.push(['rotate',t])}};
  return {c,calls};
 }
 const images=room=>Object.fromEntries(staged[room].assets.map(a=>[a.id,{...a,img:{id:a.id}}]));
-test('furnace reacts cosmetically near the true forge, and armillary ring moves without rotating its pedestal',()=>{
+test('furnace ambient particles stay independent of actual forge focus, and armillary ring keeps pedestal static',()=>{
  const a=mock(),b=mock(),d=mock(),e=mock();
- paintInteriorArt(a.c,images('morningstar-smithy'),smithy,[],{time:.2,receptionNear:false,forgeNear:false});
- paintInteriorArt(b.c,images('morningstar-smithy'),smithy,[],{time:.2,receptionNear:false,forgeNear:true});
- assert.ok(b.calls.filter(v=>v[0]==='fill').length>a.calls.filter(v=>v[0]==='fill').length);
+ paintInteriorArt(a.c,images('morningstar-smithy'),smithy,[],{time:.2,receptionNear:false,focus:null});
+ paintInteriorArt(b.c,images('morningstar-smithy'),smithy,[],{time:.2,receptionNear:false,focus:'anvil'});
+ const flame=a=>a.calls.filter(v=>v[0]==='fill'&&['#ffd18a','#ff953e'].includes(v.at(-1)));assert.deepEqual(flame(a),flame(b));assert.equal(flame(a).length,3);assert.ok(b.calls.some(v=>v[0]==='fill'&&v.at(-1)==='#ffe2a0'));assert.ok(!a.calls.some(v=>v[0]==='fill'&&v.at(-1)==='#ffe2a0'));
  paintInteriorArt(d.c,images('star-tower'),tower,[],{time:.2,receptionNear:false});
  paintInteriorArt(e.c,images('star-tower'),tower,[],{time:1.2,receptionNear:false});
  const ring=a=>a.calls.filter(v=>v[0]==='image'&&v[1]==='tower_v2_armillary');
