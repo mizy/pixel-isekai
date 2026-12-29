@@ -1,0 +1,588 @@
+{
+  "scope": "original stitched armor shield spool texture parts and authored keyframes, packed midtone .83, no gameplay",
+  "parts": {
+    "down_head": {
+      "source": "source/pieces/down-head.png",
+      "crop": [
+        15,
+        50,
+        354,
+        338
+      ],
+      "pivot": [
+        18.0,
+        24.5
+      ]
+    },
+    "down_chest": {
+      "source": "source/pieces/down-chest.png",
+      "crop": [
+        376,
+        28,
+        715,
+        349
+      ],
+      "pivot": [
+        21.0,
+        12.73
+      ]
+    },
+    "down_pelvis": {
+      "source": "source/pieces/down-pelvis.png",
+      "crop": [
+        740,
+        111,
+        1071,
+        336
+      ],
+      "pivot": [
+        15.5,
+        6.8
+      ]
+    },
+    "down_shield": {
+      "source": "source/pieces/down-shield.png",
+      "crop": [
+        1106,
+        37,
+        1420,
+        348
+      ],
+      "pivot": [
+        21.5,
+        20.5
+      ]
+    },
+    "down_leftArm": {
+      "source": "source/pieces/down-leftArm.png",
+      "crop": [
+        69,
+        398,
+        295,
+        693
+      ],
+      "pivot": [
+        9.5,
+        5.15
+      ]
+    },
+    "down_rightArm": {
+      "source": "source/pieces/down-rightArm.png",
+      "crop": [
+        432,
+        400,
+        645,
+        693
+      ],
+      "pivot": [
+        9.5,
+        5.15
+      ]
+    },
+    "down_glove": {
+      "source": "source/pieces/down-glove.png",
+      "crop": [
+        766,
+        418,
+        1014,
+        677
+      ],
+      "pivot": [
+        9.0,
+        5.0
+      ]
+    },
+    "down_spool": {
+      "source": "source/pieces/down-spool.png",
+      "crop": [
+        1147,
+        434,
+        1416,
+        679
+      ],
+      "pivot": [
+        13.0,
+        11.0
+      ]
+    },
+    "down_thigh": {
+      "source": "source/pieces/down-thigh.png",
+      "crop": [
+        53,
+        755,
+        312,
+        1050
+      ],
+      "pivot": [
+        10.0,
+        5.2
+      ]
+    },
+    "down_shin": {
+      "source": "source/pieces/down-shin.png",
+      "crop": [
+        445,
+        751,
+        627,
+        1039
+      ],
+      "pivot": [
+        8.5,
+        4.56
+      ]
+    },
+    "down_foot": {
+      "source": "source/pieces/down-foot.png",
+      "crop": [
+        748,
+        793,
+        1023,
+        1024
+      ],
+      "pivot": [
+        11.0,
+        5.3
+      ]
+    },
+    "down_thread": {
+      "source": "source/pieces/down-thread.png",
+      "crop": [
+        1089,
+        847,
+        1438,
+        965
+      ],
+      "pivot": [
+        11.5,
+        4.45
+      ]
+    },
+    "right_head": {
+      "source": "source/pieces/right-head.png",
+      "crop": [
+        30,
+        32,
+        350,
+        352
+      ],
+      "pivot": [
+        18.0,
+        24.5
+      ]
+    },
+    "right_chest": {
+      "source": "source/pieces/right-chest.png",
+      "crop": [
+        386,
+        16,
+        666,
+        362
+      ],
+      "pivot": [
+        21.0,
+        12.73
+      ]
+    },
+    "right_pelvis": {
+      "source": "source/pieces/right-pelvis.png",
+      "crop": [
+        729,
+        122,
+        1029,
+        351
+      ],
+      "pivot": [
+        15.5,
+        6.8
+      ]
+    },
+    "right_shield": {
+      "source": "source/pieces/right-shield.png",
+      "crop": [
+        1140,
+        24,
+        1392,
+        364
+      ],
+      "pivot": [
+        21.5,
+        20.5
+      ]
+    },
+    "right_leftArm": {
+      "source": "source/pieces/right-leftArm.png",
+      "crop": [
+        54,
+        403,
+        301,
+        704
+      ],
+      "pivot": [
+        9.5,
+        5.15
+      ]
+    },
+    "right_leftArm_far": {
+      "source": "source/pieces/right-leftArm.png",
+      "crop": [
+        54,
+        403,
+        301,
+        704
+      ],
+      "pivot": [
+        8.5,
+        4.7
+      ]
+    },
+    "right_rightArm": {
+      "source": "source/pieces/right-rightArm.png",
+      "crop": [
+        391,
+        406,
+        647,
+        704
+      ],
+      "pivot": [
+        9.5,
+        5.15
+      ]
+    },
+    "right_glove": {
+      "source": "source/pieces/right-glove.png",
+      "crop": [
+        746,
+        449,
+        1015,
+        656
+      ],
+      "pivot": [
+        9.0,
+        5.0
+      ]
+    },
+    "right_glove_far": {
+      "source": "source/pieces/right-glove.png",
+      "crop": [
+        746,
+        449,
+        1015,
+        656
+      ],
+      "pivot": [
+        8.0,
+        4.6
+      ]
+    },
+    "right_spool": {
+      "source": "source/pieces/right-spool.png",
+      "crop": [
+        1115,
+        448,
+        1389,
+        681
+      ],
+      "pivot": [
+        13.0,
+        11.0
+      ]
+    },
+    "right_thigh": {
+      "source": "source/pieces/right-thigh.png",
+      "crop": [
+        34,
+        753,
+        309,
+        1050
+      ],
+      "pivot": [
+        10.0,
+        5.2
+      ]
+    },
+    "right_thigh_far": {
+      "source": "source/pieces/right-thigh.png",
+      "crop": [
+        34,
+        753,
+        309,
+        1050
+      ],
+      "pivot": [
+        8.5,
+        4.6
+      ]
+    },
+    "right_shin": {
+      "source": "source/pieces/right-shin.png",
+      "crop": [
+        414,
+        749,
+        591,
+        1048
+      ],
+      "pivot": [
+        8.5,
+        4.56
+      ]
+    },
+    "right_shin_far": {
+      "source": "source/pieces/right-shin.png",
+      "crop": [
+        414,
+        749,
+        591,
+        1048
+      ],
+      "pivot": [
+        7.5,
+        4.08
+      ]
+    },
+    "right_foot": {
+      "source": "source/pieces/right-foot.png",
+      "crop": [
+        696,
+        800,
+        1013,
+        1028
+      ],
+      "pivot": [
+        11.0,
+        5.3
+      ]
+    },
+    "right_foot_far": {
+      "source": "source/pieces/right-foot.png",
+      "crop": [
+        696,
+        800,
+        1013,
+        1028
+      ],
+      "pivot": [
+        9.5,
+        4.7
+      ]
+    },
+    "right_thread": {
+      "source": "source/pieces/right-thread.png",
+      "crop": [
+        1060,
+        847,
+        1421,
+        974
+      ],
+      "pivot": [
+        11.5,
+        4.45
+      ]
+    },
+    "up_head": {
+      "source": "source/pieces/up-head.png",
+      "crop": [
+        22,
+        39,
+        360,
+        342
+      ],
+      "pivot": [
+        18.0,
+        24.5
+      ]
+    },
+    "up_chest": {
+      "source": "source/pieces/up-chest.png",
+      "crop": [
+        364,
+        23,
+        726,
+        347
+      ],
+      "pivot": [
+        21.0,
+        12.73
+      ]
+    },
+    "up_pelvis": {
+      "source": "source/pieces/up-pelvis.png",
+      "crop": [
+        738,
+        114,
+        1069,
+        342
+      ],
+      "pivot": [
+        15.5,
+        6.8
+      ]
+    },
+    "up_shield": {
+      "source": "source/pieces/up-shield.png",
+      "crop": [
+        1101,
+        36,
+        1415,
+        348
+      ],
+      "pivot": [
+        21.5,
+        20.5
+      ]
+    },
+    "up_leftArm": {
+      "source": "source/pieces/up-leftArm.png",
+      "crop": [
+        89,
+        398,
+        282,
+        701
+      ],
+      "pivot": [
+        9.5,
+        5.15
+      ]
+    },
+    "up_rightArm": {
+      "source": "source/pieces/up-rightArm.png",
+      "crop": [
+        436,
+        399,
+        635,
+        702
+      ],
+      "pivot": [
+        9.5,
+        5.15
+      ]
+    },
+    "up_glove": {
+      "source": "source/pieces/up-glove.png",
+      "crop": [
+        796,
+        420,
+        993,
+        687
+      ],
+      "pivot": [
+        9.0,
+        5.0
+      ]
+    },
+    "up_spool": {
+      "source": "source/pieces/up-spool.png",
+      "crop": [
+        1142,
+        431,
+        1422,
+        683
+      ],
+      "pivot": [
+        13.0,
+        11.0
+      ]
+    },
+    "up_thigh": {
+      "source": "source/pieces/up-thigh.png",
+      "crop": [
+        40,
+        744,
+        328,
+        1051
+      ],
+      "pivot": [
+        10.0,
+        5.2
+      ]
+    },
+    "up_shin": {
+      "source": "source/pieces/up-shin.png",
+      "crop": [
+        446,
+        750,
+        639,
+        1047
+      ],
+      "pivot": [
+        8.5,
+        4.56
+      ]
+    },
+    "up_foot": {
+      "source": "source/pieces/up-foot.png",
+      "crop": [
+        771,
+        787,
+        993,
+        1022
+      ],
+      "pivot": [
+        11.0,
+        5.3
+      ]
+    },
+    "up_thread": {
+      "source": "source/pieces/up-thread.png",
+      "crop": [
+        1083,
+        850,
+        1430,
+        975
+      ],
+      "pivot": [
+        11.5,
+        4.45
+      ]
+    },
+    "shadow": {
+      "source": "old sprite static foot projection",
+      "pivot": [
+        27,
+        6
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "25ab55c2f384dd2314d767d817a442c398c682778bf906dce2df69f652af3218",
+    "source/right-atlas.png": "272b8b09166fbbb6de70ccc60149c890bcc65277af3e186bde7e39be422d3b1f",
+    "source/down-atlas.png": "9317224f0b86dc602ada9d5199a4ecce5c5707e9cf9612b600408e0e28caf85b",
+    "source/pieces/right-shin.png": "483d6cf3c710dc152b8793017a1e948fe1d6452217dc0c1dde484374add1153b",
+    "source/pieces/down-rightArm.png": "fd9f48a69e7f74158db002bb478ac58919aef7bf37b87605729208a63830827d",
+    "source/pieces/right-rightArm.png": "b2826b6ad396b893f7f016242dc104b23df8155195a2a2cd788ed467803394c5",
+    "source/pieces/up-glove.png": "f4c9c6c78878bfffb413931f0ca1b9563ef4b8858f6f3646c5a1f83eafd3344c",
+    "source/pieces/right-thigh.png": "3a034b8dda5d08d9a0aaf2cdd4d3d3afd8530c4d5522a210bcf8c8fd1fef74fa",
+    "source/pieces/right-spool.png": "d38767cbb172912ceaf618723f36390c5d21b4d72d4899b0f09ae583c4100a7c",
+    "source/pieces/down-chest.png": "81d091e217ce67a851f776e2a778e4e0bbfc9968162c9888b04af929397ff636",
+    "source/pieces/down-leftArm.png": "445d18ef4e086bf1e685721628b670412a78353b5bc6954f4d70d3c6d462a2ff",
+    "source/pieces/right-foot.png": "dc21d959e6a498b0008e2c5d33d6b34f0545504ea1610aa122eb9c0714266947",
+    "source/pieces/right-head.png": "9267112b232d17f46fc575aafb743110120a925e6eb1dd01ec85cb0a1a3f043b",
+    "source/pieces/right-shield.png": "9c217d5e898b97a3b14276ce8944fbdbb0a81cc0b8f9a47d9a1280d5d2550536",
+    "source/pieces/down-thigh.png": "31c4f0e315ef47847394f5cd64fdf27d46a24e2286d3a53ebb760cc977751ba2",
+    "source/pieces/up-rightArm.png": "4e03746f5acc718539d91a0344e0ce6e2299acd65513877fe8049665f6e1d0a6",
+    "source/pieces/down-spool.png": "2580420dbd7a72ffb5948b82a4aff38e4fac51ea258440fe56e09ea58ba04755",
+    "source/pieces/down-pelvis.png": "c26f35787cb6d6b71b6a4152d8045d34113e10faf7a0fa77807f1c655b2476cf",
+    "source/pieces/up-pelvis.png": "ed0bd115983f55eda0b3d709ad2d614c634bf678c4a3e3363b138f1183694fd7",
+    "source/pieces/right-chest.png": "83c641b507793092f1ecd9145dc5a0c39ac32180f8b167cf035bf98ac92c06cc",
+    "source/pieces/up-leftArm.png": "fc9c31e7896faddb978e91baa346451cb70b685160ac2daf3c7406718d3172c3",
+    "source/pieces/down-thread.png": "6c3a8c76a1341aa3452adfa4842ae5aaf99dd1618ba84ff4848321749354aeb6",
+    "source/pieces/up-thread.png": "daf7d89129a1b2e3550969a27d70f8a296a30e5f1a9cadceda3cab775902bd72",
+    "source/pieces/up-foot.png": "0859d3fbf01ed8627ed8e9a0b3d3be7277713e0dea5c6baa7d75e4175d9dd446",
+    "source/pieces/right-glove.png": "6da1aaa37d172bebe1d0c81ab9fdedd0a7ddf6c00fc5824662b8033275492b8d",
+    "source/pieces/right-leftArm.png": "9fc98bdb66fd191a1b0e22ab67dc7c2d91151d1fb726cb30fd21c7a433ff8c91",
+    "source/pieces/up-thigh.png": "52128b9d29f645a5e28f058155ca380d18021028a43a3f1d2a88cd6adec451c9",
+    "source/pieces/down-shin.png": "40b18024210ea39024c4ff8dabf29a7aead5cecf7c6c2561ad8cff0546af0991",
+    "source/pieces/up-spool.png": "bb84d5159566d1d7a0354ce226305228b22887d44f124045249fa9a8283139b1",
+    "source/pieces/down-shield.png": "b6716c16d2505a19ef16e30545ba6c6006009c13c599586372989ec8f394df62",
+    "source/pieces/up-head.png": "43293730bd6cd7502f97adf5294ead0c917c9c406bcb12e1c34400d4508c73ca",
+    "source/pieces/up-shield.png": "31c38760b19ba15bf60d33f234a84ab9b643ea94623017608659844cb490bdd0",
+    "source/pieces/right-pelvis.png": "411aa62ab76f98d7b6548dd66954b8960dd836a808f9b20f6286b60d25748a9e",
+    "source/pieces/right-thread.png": "0f58470bdc0c867464aca9e68c3b3fefadb44736d991995e7938d1716301f011",
+    "source/pieces/up-shin.png": "2ca91db62919d4ff2c07366690e0964cf1385d92f7f6be390d4d91384349b439",
+    "source/pieces/down-head.png": "0d2ae8966244fa14a09cbc475c601628a3c3c435991a4deb89069474f8ef0275",
+    "source/pieces/down-foot.png": "b9922a5b673e92522a18a95e610f992007dd35f7b81371ad9f6670ca0f25ef3b",
+    "source/pieces/down-glove.png": "65076a0a0e547c32980ba9ee8582d2875d1294c004e5516b8ebb6b0fd3d9d5b3",
+    "source/pieces/up-chest.png": "54d3dac8ecd2709e2d113fe10a5c4b96a5d9824e90103ad3737caf6099386d4e",
+    "parts.png": "f01aa9a78047a273e6327a1ac8f7b9043d36b679c3579ba19c2037adc8bfb433",
+    "creature.json": "84a71813e7cd3e063430663148b6fac62fd2559c5f82089cf4c4cda14646cce2"
+  }
+}

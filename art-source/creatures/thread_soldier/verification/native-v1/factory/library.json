@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "thread_soldier",
+      "type": "creature",
+      "name": "残线小卒",
+      "simulationType": "thread_soldier",
+      "focus": "attack",
+      "kind": "thread_soldier",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "shield_return"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

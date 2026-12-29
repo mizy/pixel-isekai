@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "thread_soldier",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 61,
+            "damage": 9,
+            "clip": "attack"
+          },
+          {
+            "tick": 225,
+            "damage": 9,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "6c68e26c1e9cef0d7e05d4ec1bce53f46a44d3d235fa3ae2a7d2d0ee58d87553",
+    "recipe.json": "a223eec889ec390caf146804c01bc60f6b6a4a086fb1a522b8d3a7698c47e566",
+    "thread_soldier/bones-568.png": "bbef0c4de799805ba643f54d3a177a1e9ba11c8a697c74796b92591aaed5b2bb",
+    "thread_soldier/bones-844.png": "aa674e2e67eedda5a861001d5e107fee8c958ad1c4c1fe6924e784ec504a3dee",
+    "thread_soldier/creature.json": "7c20e1a32b02cf7f50f6375eada37bbd821972c48c9d57d26c55b310008fba79",
+    "thread_soldier/duel.json": "29d95ca96ed6cd9d6028141e0146fd1d3569b7499508460db694ae70ea3a137c",
+    "thread_soldier/fight-568.png": "af7cc286800b98e3543f826abe3f5e9c989151dd10cd6488f19c6540e3ed65de",
+    "thread_soldier/fight-844.png": "506cbc01d6374d84e1f22bc156310dc66524b4d4b5501fc9712b7180a2bfb89a",
+    "thread_soldier/parts.png": "f01aa9a78047a273e6327a1ac8f7b9043d36b679c3579ba19c2037adc8bfb433",
+    "thread_soldier/review-568.png": "d403b129ba0e309d49e839ee17a26c33342e25e34b5c1593879b7ab0a19a35b4",
+    "thread_soldier/review-844.png": "240a3975298650a325d0f19b08e2093c42acdba521ac3f7dca7e866b66b0a116"
+  }
+}
