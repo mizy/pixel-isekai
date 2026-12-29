@@ -39,6 +39,22 @@ function paintFerryCourt(ctx:CanvasRenderingContext2D,x:number,y:number,choice:V
       art(ctx,x+(side===-1?-dx-w:dx),y+dy,colors[i%colors.length]!,w,h);
   }
 }
+// Two anchored dry-grass tufts on the existing open edge of the pigment court.
+// They are ambient vegetation: low contrast, no marker, label or state.
+const COURT_TUFTS = [[69,48,3,3],[75,47,11,7]] as const;
+export function paintValleyCourtBreeze(ctx:CanvasRenderingContext2D,cam:Point,view:Point,time:number){
+  for(const [i,[tx,tz,dx,dy]] of COURT_TUFTS.entries()){
+    const x=tx*TILE+dx-cam.x,y=tz*TILE+dy-cam.y;
+    if(x<-8||y<-8||x>view.x+8||y>view.y+8)continue;
+    const sway=Math.round(Math.sin(time*2.6+i*1.8)*1.4);
+    art(ctx,x-3,y,'rgba(52,77,59,.40)',7,1);
+    art(ctx,x-1,y-4,'#667d5b',1,5);
+    art(ctx,x-3+sway,y-6,'#81906a',1,3);
+    art(ctx,x-2+sway,y-3,'#788763',1,3);
+    art(ctx,x+2+sway,y-5,'#8b916e',1,3);
+    art(ctx,x+1+sway,y-2,'#697c5f',1,2);
+  }
+}
 export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,time:number,bridgeRestored:boolean){
   const local=(p:Readonly<{tx:number;tz:number}>)=>{const v=center(p);return {x:v.x-cam.x,y:v.y-cam.y}};
   const visible=(p:Point,r=75)=>p.x>-r&&p.y>-r&&p.x<view.x+r&&p.y<view.y+r;
@@ -118,5 +134,6 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
       drawText(ctx,'渡口记忆 · 已复色',x,y-37,9,'#b7f8f3','center',700);
     }else if(!choice)drawText(ctx,'褪色的渡船',x,y-37,9,'#aab7c2','center');
   }
+  paintValleyCourtBreeze(ctx,cam,view,time);
   ctx.restore();
 }

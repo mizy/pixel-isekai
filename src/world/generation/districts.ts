@@ -10,6 +10,7 @@ import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
 import { lakeLandingDetails } from './lake-life-art';
+import { lakeNorthTiePeg,creekRailEndJobs } from './shore-fixtures-art';
 import { addForestTrailScenery } from './forest-trail-art';
 import { forestLifeDetails } from './forest-life-art';
 import { banditLifeDetails } from './bandit-life-art';
@@ -251,6 +252,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
   addLakeShoreScenery(jobs,env);
   addLakeVillageWorkScenery(jobs,context.buildings,env);
   jobs.push(...lakeLandingDetails(env,context));
+  const lakePeg=lakeNorthTiePeg(context,context.buildings);if(lakePeg)jobs.push(lakePeg);
   addForestTrailScenery(jobs,env);
   jobs.push(...forestLifeDetails(env,context,context.buildings));
   jobs.push(...banditLifeDetails(env,context));
@@ -259,6 +261,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
   jobs.push(...northRoadLifeJobs(env,context,lamps));
   addRiverRestScenery(jobs,context.buildings,env);
   jobs.push(...riverLifeDetails(env,context,context.buildings));
+  jobs.push(...creekRailEndJobs(context));
   const riverFlow=riverReturnFlowJob(context);if(riverFlow)jobs.push(riverFlow);
   jobs.push(...southWaystationWorkJobs(context.buildings));
   const visibleJobs = indexScenery(jobs);
