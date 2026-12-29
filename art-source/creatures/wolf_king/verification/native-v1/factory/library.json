@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "wolf_king",
+      "type": "creature",
+      "name": "银鬃狼王",
+      "simulationType": "wolf_king",
+      "focus": "second_attack",
+      "kind": "wolf_king",
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "landing_slide",
+        "second_windup",
+        "second_attack",
+        "first_recover",
+        "long_pant"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
