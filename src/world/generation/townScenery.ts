@@ -8,6 +8,7 @@ import { isHerbWorkshop } from './herb-workshop';
 import { herbWorkshopJob } from './herb-workshop-art';
 import { southWaystationKind } from './south-waystation';
 import { southWaystationBuildingJob } from './south-waystation-art';
+import { outdoorBuildingArtJob } from './outdoor-building-art';
 import type { worldLayout } from './layout';
 import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
@@ -45,8 +46,8 @@ export function townScenery(
   const entries: { x: number; y: number; width: number; door: number; guild: boolean }[] = [];
   for (const b of buildings) {
     if (isForestWatchpost(b)) {jobs.push(forestWatchpostJob(b));continue;}
-    if (isHerbWorkshop(b)) {jobs.push(herbWorkshopJob(b));continue;}
-    if (southWaystationKind(b)) {jobs.push(southWaystationBuildingJob(b));continue;}
+    if (isHerbWorkshop(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? herbWorkshopJob(b));continue;}
+    if (southWaystationKind(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? southWaystationBuildingJob(b));continue;}
     const x = b.tx * TILE,
       y = b.tz * TILE;
     const aiSprite =

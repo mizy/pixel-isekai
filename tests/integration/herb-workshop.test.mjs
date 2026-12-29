@@ -71,3 +71,21 @@ test('flat working-yard art only on verified grass and custom scale walls stay i
  assert.ok(rects.length>50);assert.equal(job.y,3184);
  for(const [x,y,a,b] of rects)assert.ok(a>0&&b>0&&x>=job.x0&&y>=job.y0&&x+a<=job.x1&&y+b<=job.y1,JSON.stringify([x,y,a,b,job]));
 });
+
+test('south garden fence opening retains source props and bounds all terminal art outside the walkable cells',async()=>{
+ const {herbGardenFenceJob}=await load('src/world/generation/herb-garden-fence-art.ts');
+ for(const mode of modes){
+  const w=worldLayout(mode),fence=w.props.filter(p=>p.kind==='fence'&&p.y===c(194));
+  const at=x=>fence.find(p=>p.x===c(x));
+  assert.ok(at(145));assert.equal(herbGardenFenceJob(at(145),null),null);
+  assert.equal(herbGardenFenceJob(at(142),null),undefined);
+  const previous=herbGardenFenceJob(at(143),null);assert.equal(previous.x1,145*16);
+  const left=herbGardenFenceJob(at(144),null),right=herbGardenFenceJob(at(147),null);
+  assert.equal(left.x1,145*16);assert.equal(right.x0,147*16);
+  for(const j of [previous,left,right]){
+   const clips=[];let depth=0;const ctx={fillStyle:'',save(){depth++},restore(){depth--},beginPath(){},rect(...r){clips.push(r)},clip(){},fillRect(){}};
+   j.draw(ctx);assert.equal(depth,0);assert.deepEqual(clips,[[j.x0,j.y0,j.x1-j.x0,j.y1-j.y0]]);
+  }
+  for(const x of [145,146])for(let dy=-16;dy<=16;dy+=2)assert.ok(!w.query.circleBlocked(c(x),c(194)+dy,6));
+ }
+});

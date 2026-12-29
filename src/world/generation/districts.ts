@@ -4,6 +4,7 @@ import { drawEnvSprite, envPropVariant } from './artwork';
 import { drawLampPole, drawPortalBase } from './discoveries';
 import { drawStall } from './monuments';
 import { drawProp } from './props';
+import { herbGardenFenceJob } from './herb-garden-fence-art';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
@@ -158,6 +159,11 @@ export function districts(context: ReturnType<typeof townScenery>) {
     });
   });
   for (const p of props) {
+    const gardenFence = herbGardenFenceJob(p, env);
+    if (gardenFence !== undefined) {
+      if (gardenFence) jobs.push(gardenFence);
+      continue;
+    }
     if (decor && p.kind === 'sign') {
       market(15, p.x, p.y, 32);
       continue;
