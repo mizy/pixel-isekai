@@ -30,10 +30,10 @@ test('only guild layout-referenced original art is staged as lossless runtime fi
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
  assert.equal(manifest.room,room.id);assert.deepEqual(manifest.assets.map(a=>a.id),ids);assert.equal(manifest.layoutSha256,sha('src/world/interiors/morningstar-guild-layout.json'));
  assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...ids.map(id=>id+'.webp')].sort());
- for(const a of manifest.assets){assert.equal(a.sourceSha256,sha(root+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
+ for(const a of manifest.assets){const source=a.id.startsWith('guild_v2_')?'art-source/guild-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
 });
 test('guild physical bases, safe stations and routes use one interior collision owner',()=>{
- const q=createMorningstarGuildRoom();assert.equal(ids.length,26);assert.deepEqual([q.width,q.height],[416,256]);
+ const q=createMorningstarGuildRoom();assert.equal(ids.length,28);assert.deepEqual([q.width,q.height],[416,256]);
  for(const [x,y] of [room.entry,room.service,room.quest,[room.door.at[0],232]])assert.equal(q.circleBlocked(x,y,5),false);
  for(const {at:[x,y]} of room.props)assert.equal(q.circleBlocked(x,y-1,5),true);
  assert.equal(q.target(q.entry),null);assert.equal(q.target({x:room.service[0],y:room.service[1]}),'mira');

@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 // Run against a local production preview. Pass width and optionally a previous exported game slot.
 const base=process.argv[4]??'http://localhost:5184/';
 const dir='.verify/guild';
@@ -75,11 +76,22 @@ try{
  const gate=await page.evaluate(()=>window.__pixelIsekai.game.world.objectInteractables.find(o=>o.id==='guild_door'));
  await walk(gate.x,gate.y+14,6);
  const home=await shot('door');assert.match(home.prompt,/进入晨星冒险者公会/);
- await act();const start=await shot('inside');assert.equal(start.area,'morningstar-guild');assert.equal(start.art,26);
+ await act();const start=await shot('inside');assert.equal(start.area,'morningstar-guild');assert.equal(start.art,28);
  await walk(62,114);const board=await shot('board');assert.match(board.prompt,/委托告示板/);await act();await mode('dialogue');await shot('notice');
  for(let i=0;i<16&&(await view()).mode==='dialogue';i++)await tap(240,213);
  await mode('play');
- await walk(198,180);const before=await shot('desk');assert.match(before.prompt,/米拉/);await act();await mode('dialogue');await shot('mira');
+ // Walk both sides of the actual existing waiting bench before the service desk.
+ await walk(70,167);await shot('bench-behind');await walk(70,207);await shot('bench-front');
+ await walk(198,180);const before=await shot('desk');assert.match(before.prompt,/米拉/);
+ const viewport=await page.evaluate(()=>{const g=window.__pixelIsekai.game;return {w:g.viewW,h:g.viewH}});
+ const deskCanvas=await page.locator('#game-canvas-webgpu').boundingBox(),cx=(416-viewport.w)/2,cy=(256-viewport.h)/2;
+ const left=(215-cx)*deskCanvas.width/viewport.w+deskCanvas.x,top=(116-cy)*deskCanvas.height/viewport.h+deskCanvas.y;
+ const clip={x:Math.floor(left),y:Math.floor(top),width:Math.ceil(17*deskCanvas.width/viewport.w),height:Math.ceil(18*deskCanvas.height/viewport.h)};
+ const bellFrames=[];
+ for(let i=0;i<4;i++){await sleep(200);const pixels=await page.screenshot({path:out+'-bell-'+i+'.png',clip});bellFrames.push(createHash('sha256').update(pixels).digest('hex'));}
+ assert.ok(new Set(bellFrames).size>=2,'actual near-reception bell pixels should move');
+ trace.push({name:'bell-motion',frames:bellFrames,clip});
+ await act();await mode('dialogue');await shot('mira');
  for(let i=0;i<16&&(await view()).mode==='dialogue';i++)await tap(240,213);
  await mode('play');const after=await shot('registered');
  if(!old){assert.equal(home.stage,0);assert.equal(after.stage,1);assert.equal(after.coin,home.coin+20)}

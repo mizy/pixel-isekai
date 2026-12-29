@@ -9,7 +9,10 @@ export type InteriorArtImages = Readonly<Record<string, InteriorArtImage>>;
 export type InteriorArtActor = Readonly<{ x:number; y:number; paint(ctx:CanvasRenderingContext2D):void }>;
 type Point = readonly [number,number];
 type Rect = readonly [number,number,number,number];
-type Placement = Readonly<{id:string;at:Point;scale?:number;top?:readonly Placement[]}>;
+type Placement = Readonly<{id:string;art?:string;at:Point;scale?:number;top?:readonly Placement[]}>;
+// A visual variant never changes a physical prop ID or owner footprint.
+const visualId=(p:Placement)=>p.art??p.id;
+type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean}>;
 export type InteriorArtLayout = Readonly<{
  id:InteriorId;scope:string;logicalTileSize:number;hdScale:number;canvasSize:Point;previewOffset:Point;floor:Rect;door:Readonly<{at:Point;width:number}>;entry:Point;service:Point;actors:Readonly<Record<string,Point>>;
  walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];
@@ -35,7 +38,7 @@ export const MORNINGSTAR_SMITHY_ART_LAYOUT=freeze(smithySource as unknown as Smi
 export const MORNINGSTAR_SMITHY_ART_PATH='assets/ai/interiors/morningstar-smithy/';
 export const STAR_TOWER_ART_LAYOUT=freeze(towerSource as unknown as TowerArtLayout);
 export const STAR_TOWER_ART_PATH='assets/ai/interiors/star-tower/';
-export function interiorArtIds(layout:InteriorArtLayout){return Object.freeze([...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(p=>p.id),...layout.props.flatMap(p=>[p.id,...(p.top??[]).map(t=>t.id)])])].sort())}
+export function interiorArtIds(layout:InteriorArtLayout){return Object.freeze([...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(visualId),...layout.props.flatMap(p=>[visualId(p),...(p.top??[]).map(visualId)])])].sort())}
 export const MOON_DEER_ART_IDS=interiorArtIds(MOON_DEER_ART_LAYOUT);
 export const MORNINGSTAR_GUILD_ART_IDS=interiorArtIds(MORNINGSTAR_GUILD_ART_LAYOUT);
 export const MORNINGSTAR_SMITHY_ART_IDS=interiorArtIds(MORNINGSTAR_SMITHY_ART_LAYOUT);
@@ -58,15 +61,24 @@ function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,l
  let x=west;for(const [id,width] of layout.walls){if(id==='wall_window'){const a=asset(images,id);c.drawImage(a.img,a.pad*3,a.pad*3,a.artWidth*3,a.artHeight*3,x,north-64,width,64);}else put(c,images,id,x+width/2,north);x+=width;}
  for(let y=north;y<=south-16;y+=16){put(c,images,'wall_west_run',west+1,y+16);put(c,images,'wall_east_run',east-1,y+16);}
  put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
- rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs)put(c,images,d.id,...d.at,d.scale??1);
+ rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs)put(c,images,visualId(d),...d.at,d.scale??1);
 }
 /** Blend caller-supplied visual actor nodes with room props by foot Y. No actor
  * enumeration, animation, physics or game state ownership here. */
-function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[]):void{
+function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion):void{
  const nodes=[...layout.props.map(p=>({y:p.at[1],prop:p})),...actors.map(actor=>({y:actor.y,actor}))];
  for(const n of nodes.sort((a,b)=>a.y-b.y)){
   if('actor'in n){n.actor.paint(c);continue;}
-  const p=n.prop,[x,y]=p.at,s=p.scale??1,a=asset(images,p.id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');put(c,images,p.id,x,y,s);for(const t of p.top??[])put(c,images,t.id,...t.at,t.scale??1);
+  const p=n.prop,[x,y]=p.at,s=p.scale??1,id=visualId(p),a=asset(images,id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');put(c,images,id,x,y,s);
+  for(const t of p.top??[]){
+   const tid=visualId(t);
+   if(tid==='guild_v2_desk_bell'&&motion?.receptionNear){
+    // The real Mira reception zone gets a subtle locally animated brass bell.
+    // No new prompt, reward, interaction state or service owner.
+    const [tx,ty]=t.at,pulse=Math.sin(motion.time*Math.PI*2/1.6);
+    c.save();c.translate(tx,ty);c.rotate(pulse*.06);put(c,images,tid,0,0,t.scale??1);c.restore();
+   }else put(c,images,tid,...t.at,t.scale??1);
+  }
  }
 }
 /** Front walls and a purely visual warm/cool light pass. */
@@ -78,8 +90,8 @@ function paintInteriorForeground(c:CanvasRenderingContext2D,images:InteriorArtIm
 }
 /** Pixels are drawn through the caller's camera and scale. All gameplay remains
  * with the area/session owner; this function is an art-only composition. */
-export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[]):void{
- for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout);paintInteriorFurnishings(c,images,layout,actors);paintInteriorForeground(c,images,layout);c.restore();
+export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion):void{
+ for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout);c.restore();
 }
 export const paintMoonDeerBase=(c:CanvasRenderingContext2D,images:InteriorArtImages)=>paintInteriorBase(c,images,MOON_DEER_ART_LAYOUT);
 export const paintMoonDeerFurnishings=(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[])=>paintInteriorFurnishings(c,images,MOON_DEER_ART_LAYOUT,actors);
