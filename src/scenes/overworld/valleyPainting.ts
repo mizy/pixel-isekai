@@ -1,5 +1,6 @@
 import { TILE, VALLEY, type ValleyChoice } from '../../data';
 import { drawText, paintFerryman } from '../../ui';
+import type { EnvAssets } from '../../assets';
 
 const center=(p:Readonly<{tx:number;tz:number}>)=>({x:(p.tx+.5)*TILE,y:(p.tz+.5)*TILE});
 type Point=Readonly<{x:number;y:number}>;
@@ -55,11 +56,35 @@ export function paintValleyCourtBreeze(ctx:CanvasRenderingContext2D,cam:Point,vi
     art(ctx,x+1+sway,y-2,'#697c5f',1,2);
   }
 }
-export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,time:number,bridgeRestored:boolean){
+const routeTexture=(env:EnvAssets|null|undefined,id:string)=>env?.props['valley-route-'+id]?.[0]?.img;
+/** Existing real outcome only. The authored motif sits on the already dry
+ * cobble approach at x67–68/z32–33, with no extra service or prompt. */
+function paintOutcomeApproach(c:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,env:EnvAssets|null|undefined){
+ if(!choice)return;const img=routeTexture(env,choice==='lamp'?'lamp':'memory');if(!img)return;
+ const x=67*TILE-cam.x,y=32*TILE-cam.y,w=2*TILE;if(x+w<0||y+w<0||x>view.x||y>view.y)return;
+ c.save();c.imageSmoothingEnabled=false;c.globalAlpha=.88;c.drawImage(img,x,y,w,w);c.restore();
+}
+/** Sample the original lamp-glass texture. Its top/bottom remain anchored;
+ * only a small vertical ripple changes the real flame pixels. */
+function paintLampGlass(c:CanvasRenderingContext2D,env:EnvAssets|null|undefined,x:number,y:number,time:number){
+ const img=routeTexture(env,'lamp-glass');if(!img||img.naturalWidth!==30||img.naturalHeight!==24)return false;
+ const split=4+Math.round(Math.sin(time*5.2));c.save();c.imageSmoothingEnabled=false;
+ c.drawImage(img,0,0,30,12,x,y,10,split);c.drawImage(img,0,12,30,12,x,y+split,10,8-split);c.restore();return true;
+}
+/** Original blue cloth sampled in small strips; cloth edge follows a phase,
+ * not a rectangle height or generated fake sparkle. */
+function paintMemoryFlag(c:CanvasRenderingContext2D,env:EnvAssets|null|undefined,x:number,y:number,time:number){
+ const img=routeTexture(env,'memory-cloth');if(!img||img.naturalWidth!==27||img.naturalHeight!==18)return false;
+ c.save();c.imageSmoothingEnabled=false;
+ for(let i=0;i<9;i+=3){const dy=Math.round(Math.sin(time*3+i*.42)*(i/8)*1.5);c.drawImage(img,i*3,0,9,18,x+i,y+dy,3,6);}
+ c.restore();return true;
+}
+export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Point,choice:ValleyChoice|undefined,time:number,bridgeRestored:boolean,env?:EnvAssets|null){
   const local=(p:Readonly<{tx:number;tz:number}>)=>{const v=center(p);return {x:v.x-cam.x,y:v.y-cam.y}};
   const visible=(p:Point,r=75)=>p.x>-r&&p.y>-r&&p.x<view.x+r&&p.y<view.y+r;
   const clue=local(VALLEY.clue),ferry=local(VALLEY.destination),lamp=local(VALLEY.lamp),memory=local(VALLEY.memory);
   ctx.save();
+  paintOutcomeApproach(ctx,cam,view,choice,env);
   const heads=[VALLEY.bridgeWest,VALLEY.bridgeEast] as const;
   const distance=(point:(typeof heads)[number])=>{
     const h=local(point);return Math.hypot(h.x-view.x/2,h.y-view.y/2);
@@ -104,11 +129,7 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
     art(ctx,x-1,y-25,lit?'#e6a65f':'#687582',2,8);
     // Only the restored lamp's existing glass gets a small living wick.
     // Keep the original halo, footprint, label and choice semantics fixed.
-    if(lit){
-      const sway=Math.round(Math.sin(time*5.2)),stretch=Math.round((Math.sin(time*8.3)+1)/2);
-      art(ctx,x-2+sway,y-23-stretch,'#fff9dc',2,5+stretch);
-      art(ctx,x-1+sway,y-21,'#ffc878',1,3);
-    }
+    if(lit)paintLampGlass(ctx,env,x-5,y-25,time); // no geometric animated fallback
     art(ctx,x-8,y-29,'#5b5364',16,3);art(ctx,x-5,y-31,'#787382',10,2);
     art(ctx,x-6,y-15,'#625965',12,2);
     if(lit)drawText(ctx,'灯下休息',x,y-40,9,'#ffe4a0','center',700);
@@ -123,10 +144,11 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
     art(ctx,x-12,y+3,keel,24,3);art(ctx,x-13,y-4,rim,26,2);
     art(ctx,x-10,y,rim,19,1);art(ctx,x-5,y+1,keel,2,2);
     art(ctx,x-9,y-23,mast,2,18);art(ctx,x+8,y-23,mast,2,18);
-    const wave=restored?Math.round(Math.sin(time*3)*2):0;
-    art(ctx,x-7,y-23,blue,9,5+wave);art(ctx,x+10,y-23,blue,9,5-wave);
-    art(ctx,x-6,y-22,restored?'#c2e8e8':'#87929d',6,1);
-    art(ctx,x+11,y-22,restored?'#c2e8e8':'#87929d',6,1);
+    const first=restored&&paintMemoryFlag(ctx,env,x-7,y-23,time),second=restored&&paintMemoryFlag(ctx,env,x+10,y-23,time+.55);
+    // Historical static fallback only; no procedural geometry pretending to
+    // animate if the authored texture is missing.
+    if(!first){art(ctx,x-7,y-23,blue,9,5);art(ctx,x-6,y-22,restored?'#c2e8e8':'#87929d',6,1);}
+    if(!second){art(ctx,x+10,y-23,blue,9,5);art(ctx,x+11,y-22,restored?'#c2e8e8':'#87929d',6,1);}
     if(restored){
       for(const [dx,dy] of [[-24,8],[-16,11],[10,13],[24,10],[-25,-9],[27,-7]]){
         art(ctx,x+dx,y+dy,'#4d755c',2,4);art(ctx,x+dx-1,y+dy-2,'#83e0dd',4,3);

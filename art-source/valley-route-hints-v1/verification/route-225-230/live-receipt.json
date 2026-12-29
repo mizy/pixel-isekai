@@ -1,0 +1,5928 @@
+{
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "side": "west",
+      "start": {
+        "area": "faded-valley",
+        "mode": "play",
+        "x": 248,
+        "y": 1016,
+        "hp": 60,
+        "maxHp": 60,
+        "mp": 30,
+        "maxMp": 30,
+        "prompt": null,
+        "valleyPrompt": null,
+        "bridge": false,
+        "choice": null,
+        "stage": 10,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "controlledStarts": [
+        {
+          "x": 1112,
+          "y": 536
+        }
+      ],
+      "shots": [
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 310.0000000000003,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "阅读雨洗残稿",
+          "valleyPrompt": "阅读雨洗残稿",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "clue",
+          "file": "844-west-clue.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 501.60000000000247,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "west-fork-draft",
+          "file": "844-west-west-fork-draft.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 679.96902386497,
+          "y": 793.2282151181192,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "沿残线补绘北桥 · 免费",
+          "valleyPrompt": "沿残线补绘北桥 · 免费",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-head",
+          "file": "844-west-actual-bridge-head.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 679.96902386497,
+          "y": 793.2282151181192,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-repaired",
+          "file": "844-west-actual-bridge-repaired.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 504.0252781835661,
+          "y": 1013.9847487998658,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "west-fork-restored",
+          "file": "844-west-west-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 854.3882917705216,
+          "y": 792.0040196226711,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "north-crossed-east",
+          "file": "844-west-north-crossed-east.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 201.62107960095202,
+          "y": 1015.991408392231,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "返回晨星镇",
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "true-exit-1",
+          "file": "844-west-true-exit-1.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 502.000000000003,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "revisit-fork-restored",
+          "file": "844-west-revisit-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-unchosen",
+          "file": "844-west-approach-unchosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1113.2,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-chosen",
+          "file": "844-west-approach-chosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1226.3307907393691,
+          "y": 504.07432385557104,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "灯下休息 · 恢复生命与魔力",
+          "valleyPrompt": "灯下休息 · 恢复生命与魔力",
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "original-service-animated",
+          "file": "844-west-original-service-animated.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1226.3307907393691,
+          "y": 504.07432385557104,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "灯下休息 · 恢复生命与魔力",
+          "valleyPrompt": "灯下休息 · 恢复生命与魔力",
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-lamp-restored-vitals",
+          "file": "844-west-actual-lamp-restored-vitals.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.1211611234248,
+          "y": 533.9461056954473,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "leave-service",
+          "file": "844-west-leave-service.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.1211611234248,
+          "y": 533.9461056954473,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "refreshed-approach",
+          "file": "844-west-refreshed-approach.png"
+        }
+      ],
+      "routes": [
+        {
+          "to": [
+            19,
+            63
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 310.0000000000003,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "阅读雨洗残稿",
+            "valleyPrompt": "阅读雨洗残稿",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 24,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 501.60000000000247,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 519.9877520338514,
+            "y": 856.8179123361926,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 678.3856827341427,
+            "y": 856.0082519997839,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 679.96902386497,
+            "y": 793.2282151181192,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "沿残线补绘北桥 · 免费",
+            "valleyPrompt": "沿残线补绘北桥 · 免费",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 679.9990268806418,
+            "y": 854.0282077153134,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 522.0110236732957,
+            "y": 855.9752163325537,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 504.0252781835661,
+            "y": 1013.9847487998658,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 519.981119419524,
+            "y": 857.795897664176,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 678.3711446030384,
+            "y": 856.0182806170903,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 679.9888338691871,
+            "y": 792.4388572048113,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            49
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 854.3882917705216,
+            "y": 792.0040196226711,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 681.9882918163203,
+            "y": 792.0000463260626,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 680.0630615116077,
+            "y": 853.970147893461,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 522.0757649638423,
+            "y": 855.9736771613783,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 504.0168333122727,
+            "y": 1014.3888674860893,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            12,
+            63
+          ],
+          "steps": 38,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 201.62107960095202,
+            "y": 1015.991408392231,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "返回晨星镇",
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 32,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 502.000000000003,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            78,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1254.3999999999944,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "与摆渡人交谈",
+            "valleyPrompt": "与摆渡人交谈",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1113.2,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            80,
+            31
+          ],
+          "steps": 26,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1287.8994957281143,
+            "y": 506.0376287245871,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            76,
+            31
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1226.3307907393691,
+            "y": 504.07432385557104,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "灯下休息 · 恢复生命与魔力",
+            "valleyPrompt": "灯下休息 · 恢复生命与魔力",
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.1211611234248,
+            "y": 533.9461056954473,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 0,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.1211611234248,
+            "y": 533.9461056954473,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        }
+      ],
+      "textureTraces": [
+        {
+          "label": "approach-unchosen",
+          "choice": null,
+          "ids": [],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 0,
+            "lamp-glass": 0,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "approach-chosen",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 2,
+            "memory": 0,
+            "lamp-glass": 8,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "original-service-animated",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 3,
+            "memory": 0,
+            "lamp-glass": 12,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "leave-service",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 2,
+            "memory": 0,
+            "lamp-glass": 10,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "refreshed-approach",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 1,
+            "memory": 0,
+            "lamp-glass": 6,
+            "memory-cloth": 0
+          }
+        }
+      ],
+      "lampVitalsControlled": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "side": "east",
+      "start": {
+        "area": "faded-valley",
+        "mode": "play",
+        "x": 248,
+        "y": 1016,
+        "hp": 60,
+        "maxHp": 60,
+        "mp": 30,
+        "maxMp": 30,
+        "prompt": null,
+        "valleyPrompt": null,
+        "bridge": false,
+        "choice": null,
+        "stage": 10,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "controlledStarts": [
+        {
+          "x": 984,
+          "y": 824
+        },
+        {
+          "x": 984,
+          "y": 824
+        },
+        {
+          "x": 1112,
+          "y": 536
+        }
+      ],
+      "shots": [
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 984,
+          "y": 824,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "east-fork-draft",
+          "file": "844-east-east-fork-draft.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 968.0009270572231,
+          "y": 1029.9618665604653,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "south-guide-mid",
+          "file": "844-east-south-guide-mid.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 968.0000116744933,
+          "y": 1189.9618665578548,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "south-guide-low",
+          "file": "844-east-south-guide-low.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 682.0184740278751,
+          "y": 1271.9999130671863,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "south-crossed-zero-ink",
+          "file": "844-east-south-crossed-zero-ink.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 313.6251108970522,
+          "y": 1016.0203645189646,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "阅读雨洗残稿",
+          "valleyPrompt": "阅读雨洗残稿",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "clue",
+          "file": "844-east-clue.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 202.0251126895371,
+          "y": 1016.0003624803852,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "返回晨星镇",
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "true-exit-1",
+          "file": "844-east-true-exit-1.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 856.102592141302,
+          "y": 793.659401160481,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "沿残线补绘北桥 · 免费",
+          "valleyPrompt": "沿残线补绘北桥 · 免费",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-head",
+          "file": "844-east-actual-bridge-head.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 856.102592141302,
+          "y": 793.659401160481,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-repaired",
+          "file": "844-east-actual-bridge-repaired.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 983.8820588303361,
+          "y": 822.350825389338,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "east-fork-restored",
+          "file": "844-east-east-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 682.157188131737,
+          "y": 792.0250739311871,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "north-crossed-west",
+          "file": "844-east-north-crossed-west.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 201.6328147459172,
+          "y": 1015.9891703682409,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "返回晨星镇",
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "true-exit-2",
+          "file": "844-east-true-exit-2.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 502.00000000000307,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "revisit-fork-restored",
+          "file": "844-east-revisit-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-unchosen",
+          "file": "844-east-approach-unchosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1113.9999999999998,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-chosen",
+          "file": "844-east-approach-chosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1286.2765106890224,
+          "y": 504.04461631936977,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "观看渡口记忆",
+          "valleyPrompt": "观看渡口记忆",
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "original-service-animated",
+          "file": "844-east-original-service-animated.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.1181225398816,
+          "y": 534.3237347178455,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "leave-service",
+          "file": "844-east-leave-service.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.1181225398816,
+          "y": 534.3237347178455,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "refreshed-approach",
+          "file": "844-east-refreshed-approach.png"
+        }
+      ],
+      "routes": [
+        {
+          "to": [
+            60,
+            53
+          ],
+          "steps": 6,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.08078199055,
+            "y": 854.361884717673,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            60,
+            64
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.0009270572231,
+            "y": 1029.9618665604653,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            60,
+            74
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.0000116744933,
+            "y": 1189.9618665578548,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            60,
+            79
+          ],
+          "steps": 10,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.0000001241124,
+            "y": 1269.9618665578528,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            79
+          ],
+          "steps": 14,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 856.4184738653162,
+            "y": 1271.9923831810738,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            79
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 682.0184740278751,
+            "y": 1271.9999130671863,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            29,
+            79
+          ],
+          "steps": 26,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 473.618474027905,
+            "y": 1271.9999991229818,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            29,
+            63
+          ],
+          "steps": 32,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 472.0126764563092,
+            "y": 1018.0050751301059,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            19,
+            63
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 313.6251108970522,
+            "y": 1016.0203645189646,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "阅读雨洗残稿",
+            "valleyPrompt": "阅读雨洗残稿",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            12,
+            63
+          ],
+          "steps": 14,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 202.0251126895371,
+            "y": 1016.0003624803852,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "返回晨星镇",
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            49
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 856.102592141302,
+            "y": 793.659401160481,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "沿残线补绘北桥 · 免费",
+            "valleyPrompt": "沿残线补绘北桥 · 免费",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            61,
+            51
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 983.8820588303361,
+            "y": 822.350825389338,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            49
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 856.145434303694,
+            "y": 794.0474967361863,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 682.157188131737,
+            "y": 792.0250739311871,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 680.0677804850022,
+            "y": 853.9898572817804,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 522.0802377146448,
+            "y": 855.9738757763237,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 504.026164262455,
+            "y": 1013.9836359857547,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            12,
+            63
+          ],
+          "steps": 38,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 201.6328147459172,
+            "y": 1015.9891703682409,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "返回晨星镇",
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 32,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 502.00000000000307,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            78,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1253.999999999994,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "与摆渡人交谈",
+            "valleyPrompt": "与摆渡人交谈",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1113.9999999999998,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            76,
+            31
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1223.8974078586996,
+            "y": 505.659401160481,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            80,
+            31
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1286.2765106890224,
+            "y": 504.04461631936977,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "观看渡口记忆",
+            "valleyPrompt": "观看渡口记忆",
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 26,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.1181225398816,
+            "y": 534.3237347178455,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 0,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.1181225398816,
+            "y": 534.3237347178455,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        }
+      ],
+      "textureTraces": [
+        {
+          "label": "approach-unchosen",
+          "choice": null,
+          "ids": [],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 0,
+            "lamp-glass": 0,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "approach-chosen",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 3,
+            "lamp-glass": 0,
+            "memory-cloth": 22
+          }
+        },
+        {
+          "label": "original-service-animated",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 1,
+            "lamp-glass": 0,
+            "memory-cloth": 10
+          }
+        },
+        {
+          "label": "leave-service",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 3,
+            "lamp-glass": 0,
+            "memory-cloth": 22
+          }
+        },
+        {
+          "label": "refreshed-approach",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 1,
+            "lamp-glass": 0,
+            "memory-cloth": 11
+          }
+        }
+      ],
+      "lampVitalsControlled": false
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "side": "west",
+      "start": {
+        "area": "faded-valley",
+        "mode": "play",
+        "x": 248,
+        "y": 1016,
+        "hp": 60,
+        "maxHp": 60,
+        "mp": 30,
+        "maxMp": 30,
+        "prompt": null,
+        "valleyPrompt": null,
+        "bridge": false,
+        "choice": null,
+        "stage": 10,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "controlledStarts": [
+        {
+          "x": 1112,
+          "y": 536
+        }
+      ],
+      "shots": [
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 310.00000000000034,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "阅读雨洗残稿",
+          "valleyPrompt": "阅读雨洗残稿",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "clue",
+          "file": "568-west-clue.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 501.60000000000247,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "west-fork-draft",
+          "file": "568-west-west-fork-draft.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 679.9471167685699,
+          "y": 793.6574919252232,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "沿残线补绘北桥 · 免费",
+          "valleyPrompt": "沿残线补绘北桥 · 免费",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-head",
+          "file": "568-west-actual-bridge-head.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 679.9471167685699,
+          "y": 793.6574919252232,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-repaired",
+          "file": "568-west-actual-bridge-repaired.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 504.0253348216488,
+          "y": 1013.9841689571108,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "west-fork-restored",
+          "file": "568-west-west-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 853.9638588608475,
+          "y": 792.0143771040478,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "north-crossed-east",
+          "file": "568-west-north-crossed-east.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 202.03291070577825,
+          "y": 1015.986516341639,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "返回晨星镇",
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "true-exit-1",
+          "file": "568-west-true-exit-1.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 502.000000000003,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "revisit-fork-restored",
+          "file": "568-west-revisit-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-unchosen",
+          "file": "568-west-approach-unchosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1114,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-chosen",
+          "file": "568-west-approach-chosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1226.3046948952433,
+          "y": 504.07428203942,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "灯下休息 · 恢复生命与魔力",
+          "valleyPrompt": "灯下休息 · 恢复生命与魔力",
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "original-service-animated",
+          "file": "568-west-original-service-animated.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1226.3046948952433,
+          "y": 504.07428203942,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "灯下休息 · 恢复生命与魔力",
+          "valleyPrompt": "灯下休息 · 恢复生命与魔力",
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-lamp-restored-vitals",
+          "file": "568-west-actual-lamp-restored-vitals.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.1481423162077,
+          "y": 533.9237547861102,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "leave-service",
+          "file": "568-west-leave-service.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.1481423162077,
+          "y": 533.9237547861102,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "lamp",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "refreshed-approach",
+          "file": "568-west-refreshed-approach.png"
+        }
+      ],
+      "routes": [
+        {
+          "to": [
+            19,
+            63
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 310.00000000000034,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "阅读雨洗残稿",
+            "valleyPrompt": "阅读雨洗残稿",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 24,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 501.60000000000247,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 519.9697844519687,
+            "y": 858.017777814233,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 677.9572265105909,
+            "y": 856.025755784023,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 679.9471167685699,
+            "y": 793.6574919252232,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "沿残线补绘北桥 · 免费",
+            "valleyPrompt": "沿残线补绘北桥 · 免费",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 679.9980130779367,
+            "y": 853.6574703382686,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 522.014944708222,
+            "y": 855.9705004909005,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 504.0253348216488,
+            "y": 1013.9841689571108,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 519.9768593873257,
+            "y": 858.1957945440105,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 678.3619492537609,
+            "y": 856.0224772643516,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 679.9681967567518,
+            "y": 793.243022273411,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            49
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 853.9638588608475,
+            "y": 792.0143771040478,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 682.3638594469707,
+            "y": 792.0001942538686,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 680.0754239417382,
+            "y": 853.9579464963308,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 522.0882785547851,
+            "y": 855.9733602206563,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 504.0262678829146,
+            "y": 1013.9834634539199,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            12,
+            63
+          ],
+          "steps": 38,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 202.03291070577825,
+            "y": 1015.986516341639,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "返回晨星镇",
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 32,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 502.000000000003,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            78,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1254.3999999999944,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "与摆渡人交谈",
+            "valleyPrompt": "与摆渡人交谈",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1114,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            80,
+            31
+          ],
+          "steps": 26,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1287.8727249753224,
+            "y": 506.05863887695057,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            76,
+            31
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1226.3046948952433,
+            "y": 504.07428203942,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "灯下休息 · 恢复生命与魔力",
+            "valleyPrompt": "灯下休息 · 恢复生命与魔力",
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.1481423162077,
+            "y": 533.9237547861102,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 0,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.1481423162077,
+            "y": 533.9237547861102,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "lamp",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        }
+      ],
+      "textureTraces": [
+        {
+          "label": "approach-unchosen",
+          "choice": null,
+          "ids": [],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 0,
+            "lamp-glass": 0,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "approach-chosen",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 2,
+            "memory": 0,
+            "lamp-glass": 8,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "original-service-animated",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 2,
+            "memory": 0,
+            "lamp-glass": 8,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "leave-service",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 2,
+            "memory": 0,
+            "lamp-glass": 8,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "refreshed-approach",
+          "choice": "lamp",
+          "ids": [
+            "lamp",
+            "lamp-glass"
+          ],
+          "variantCounts": {
+            "lamp": 1,
+            "memory": 0,
+            "lamp-glass": 6,
+            "memory-cloth": 0
+          }
+        }
+      ],
+      "lampVitalsControlled": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "side": "east",
+      "start": {
+        "area": "faded-valley",
+        "mode": "play",
+        "x": 248,
+        "y": 1016,
+        "hp": 60,
+        "maxHp": 60,
+        "mp": 30,
+        "maxMp": 30,
+        "prompt": null,
+        "valleyPrompt": null,
+        "bridge": false,
+        "choice": null,
+        "stage": 10,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "controlledStarts": [
+        {
+          "x": 984,
+          "y": 824
+        },
+        {
+          "x": 984,
+          "y": 824
+        },
+        {
+          "x": 1112,
+          "y": 536
+        }
+      ],
+      "shots": [
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 984,
+          "y": 824,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "east-fork-draft",
+          "file": "568-east-east-fork-draft.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 968.0014714221189,
+          "y": 1029.9413161572577,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "south-guide-mid",
+          "file": "568-east-south-guide-mid.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 968.0000149344977,
+          "y": 1190.3413161506417,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "south-guide-low",
+          "file": "568-east-south-guide-low.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 682.0185819022271,
+          "y": 1271.9995794513936,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "south-crossed-zero-ink",
+          "file": "568-east-south-crossed-zero-ink.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 313.6121116286872,
+          "y": 1016.012141698058,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "阅读雨洗残稿",
+          "valleyPrompt": "阅读雨洗残稿",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "clue",
+          "file": "568-east-clue.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 201.6121122682832,
+          "y": 1016.0001722234947,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "返回晨星镇",
+          "valleyPrompt": null,
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "true-exit-1",
+          "file": "568-east-true-exit-1.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 856.0784196146965,
+          "y": 793.6389067509377,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "沿残线补绘北桥 · 免费",
+          "valleyPrompt": "沿残线补绘北桥 · 免费",
+          "bridge": false,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-head",
+          "file": "568-east-actual-bridge-head.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 856.0784196146965,
+          "y": 793.6389067509377,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "actual-bridge-repaired",
+          "file": "568-east-actual-bridge-repaired.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 983.8787190794633,
+          "y": 821.9699310475289,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "east-fork-restored",
+          "file": "568-east-east-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 682.1243080334885,
+          "y": 792.0198034511652,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "北桥已补绘 · 可通行",
+          "valleyPrompt": "北桥已补绘 · 可通行",
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "north-crossed-west",
+          "file": "568-east-north-crossed-west.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 202.0325547521761,
+          "y": 1015.986525957269,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "返回晨星镇",
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "true-exit-2",
+          "file": "568-east-true-exit-2.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 502.000000000003,
+          "y": 1016,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "revisit-fork-restored",
+          "file": "568-east-revisit-fork-restored.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": null,
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-unchosen",
+          "file": "568-east-approach-unchosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1113.6,
+          "y": 536,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "approach-chosen",
+          "file": "568-east-approach-chosen.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1285.840802295969,
+          "y": 504.06931657236214,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": "观看渡口记忆",
+          "valleyPrompt": "观看渡口记忆",
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "original-service-animated",
+          "file": "568-east-original-service-animated.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.0937841243149,
+          "y": 534.3503632510098,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "leave-service",
+          "file": "568-east-leave-service.png"
+        },
+        {
+          "area": "faded-valley",
+          "mode": "play",
+          "x": 1112.0937841243149,
+          "y": 534.3503632510098,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "prompt": null,
+          "valleyPrompt": null,
+          "bridge": true,
+          "choice": "memory",
+          "stage": 10,
+          "items": {
+            "herb": 0,
+            "potion": 0,
+            "gel": 0,
+            "ear": 0,
+            "coin": 0,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          },
+          "label": "refreshed-approach",
+          "file": "568-east-refreshed-approach.png"
+        }
+      ],
+      "routes": [
+        {
+          "to": [
+            60,
+            53
+          ],
+          "steps": 6,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.127274949582,
+            "y": 853.9413611189897,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            60,
+            64
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.0014714221189,
+            "y": 1029.9413161572577,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            60,
+            74
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.0000149344977,
+            "y": 1190.3413161506417,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            60,
+            79
+          ],
+          "steps": 10,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 968.000000208062,
+            "y": 1269.9413161506393,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            79
+          ],
+          "steps": 14,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 858.0185780793589,
+            "y": 1271.9628963614375,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            79
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 682.0185819022271,
+            "y": 1271.9995794513936,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            29,
+            79
+          ],
+          "steps": 26,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 473.6185819026559,
+            "y": 1271.9999967207102,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            29,
+            63
+          ],
+          "steps": 32,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 472.00761937998107,
+            "y": 1017.2050893937386,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            19,
+            63
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 313.6121116286872,
+            "y": 1016.012141698058,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "阅读雨洗残稿",
+            "valleyPrompt": "阅读雨洗残稿",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            12,
+            63
+          ],
+          "steps": 14,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 201.6121122682832,
+            "y": 1016.0001722234947,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "返回晨星镇",
+            "valleyPrompt": null,
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            49
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 856.0784196146965,
+            "y": 793.6389067509377,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "沿残线补绘北桥 · 免费",
+            "valleyPrompt": "沿残线补绘北桥 · 免费",
+            "bridge": false,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            61,
+            51
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 983.8787190794633,
+            "y": 821.9699310475289,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            53,
+            49
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 856.1167477824861,
+            "y": 793.6418115241634,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            49
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 682.1243080334885,
+            "y": 792.0198034511652,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "北桥已补绘 · 可通行",
+            "valleyPrompt": "北桥已补绘 · 可通行",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            42,
+            53
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 680.0536077514475,
+            "y": 854.3854366183361,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            32,
+            53
+          ],
+          "steps": 20,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 522.0616462097969,
+            "y": 855.9792020401253,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 22,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 504.025918777678,
+            "y": 1013.9845058386585,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            12,
+            63
+          ],
+          "steps": 38,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 202.0325547521761,
+            "y": 1015.986525957269,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "返回晨星镇",
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            31,
+            63
+          ],
+          "steps": 32,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 502.000000000003,
+            "y": 1016,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            78,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1253.9999999999943,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "与摆渡人交谈",
+            "valleyPrompt": "与摆渡人交谈",
+            "bridge": true,
+            "choice": null,
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1113.6,
+            "y": 536,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            76,
+            31
+          ],
+          "steps": 18,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1223.8727250565732,
+            "y": 506.0586388819737,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            80,
+            31
+          ],
+          "steps": 8,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1285.840802295969,
+            "y": 504.06931657236214,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": "观看渡口记忆",
+            "valleyPrompt": "观看渡口记忆",
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 26,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.0937841243149,
+            "y": 534.3503632510098,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "to": [
+            69,
+            33
+          ],
+          "steps": 0,
+          "end": {
+            "area": "faded-valley",
+            "mode": "play",
+            "x": 1112.0937841243149,
+            "y": 534.3503632510098,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "prompt": null,
+            "valleyPrompt": null,
+            "bridge": true,
+            "choice": "memory",
+            "stage": 10,
+            "items": {
+              "herb": 0,
+              "potion": 0,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        }
+      ],
+      "textureTraces": [
+        {
+          "label": "approach-unchosen",
+          "choice": null,
+          "ids": [],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 0,
+            "lamp-glass": 0,
+            "memory-cloth": 0
+          }
+        },
+        {
+          "label": "approach-chosen",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 2,
+            "lamp-glass": 0,
+            "memory-cloth": 17
+          }
+        },
+        {
+          "label": "original-service-animated",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 4,
+            "lamp-glass": 0,
+            "memory-cloth": 28
+          }
+        },
+        {
+          "label": "leave-service",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 2,
+            "lamp-glass": 0,
+            "memory-cloth": 17
+          }
+        },
+        {
+          "label": "refreshed-approach",
+          "choice": "memory",
+          "ids": [
+            "memory",
+            "memory-cloth"
+          ],
+          "variantCounts": {
+            "lamp": 0,
+            "memory": 1,
+            "lamp-glass": 0,
+            "memory-cloth": 10
+          }
+        }
+      ],
+      "lampVitalsControlled": false
+    }
+  ],
+  "errors": [],
+  "scope": "controlled scenario starts; actual game touch input and interactions"
+}

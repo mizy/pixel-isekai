@@ -232,7 +232,7 @@ export function createScenePainting(
         UI.drawText(ctx,'返回晨星镇',x,y-25,9,'#eaf9fa','center',700);
         ctx.restore();
       }
-      if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
+      if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored,session.assets.env);
       session.renderDepthEntities(ctx, camX, camY, overlay);
       session.renderLockOn(ctx, camX, camY);
       if (!valley) session.renderNight(ctx, camX, camY, true);
