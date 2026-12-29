@@ -1,0 +1,179 @@
+{
+  "scope": "main running game rAF includes simulation and CPU render submission; not GPU-only",
+  "comparisons": [
+    {
+      "width": 844,
+      "night": false,
+      "avoid": false,
+      "old": {
+        "samples": 56,
+        "p50": 16.5,
+        "p95": 22.100000008940697,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 58,
+          "p50": 2.1000000089406967,
+          "p95": 7.199999988079071
+        }
+      },
+      "native": {
+        "samples": 54,
+        "p50": 16.700000002980232,
+        "p95": 18.100000008940697,
+        "missedOver25ms": 1,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 56,
+          "p50": 2.2000000029802322,
+          "p95": 5.5
+        }
+      }
+    },
+    {
+      "width": 844,
+      "night": false,
+      "avoid": true,
+      "old": {
+        "samples": 58,
+        "p50": 16.5,
+        "p95": 20.80000001192093,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 60,
+          "p50": 2,
+          "p95": 5.4000000059604645
+        }
+      },
+      "native": {
+        "samples": 58,
+        "p50": 16.599999994039536,
+        "p95": 18,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 60,
+          "p50": 2.7000000029802322,
+          "p95": 3.4000000059604645
+        }
+      }
+    },
+    {
+      "width": 568,
+      "night": false,
+      "avoid": false,
+      "old": {
+        "samples": 55,
+        "p50": 16.700000002980232,
+        "p95": 18.69999998807907,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 57,
+          "p50": 2.5999999940395355,
+          "p95": 5.700000002980232
+        }
+      },
+      "native": {
+        "samples": 56,
+        "p50": 16.5,
+        "p95": 18,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 58,
+          "p50": 2.300000011920929,
+          "p95": 5.199999988079071
+        }
+      }
+    },
+    {
+      "width": 568,
+      "night": false,
+      "avoid": true,
+      "old": {
+        "samples": 59,
+        "p50": 16.69999998807907,
+        "p95": 18.099999994039536,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 61,
+          "p50": 2.5,
+          "p95": 3.5999999940395355
+        }
+      },
+      "native": {
+        "samples": 59,
+        "p50": 16.69999998807907,
+        "p95": 17.299999997019768,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 61,
+          "p50": 2.4000000059604645,
+          "p95": 3.0999999940395355
+        }
+      }
+    },
+    {
+      "width": 568,
+      "night": true,
+      "avoid": false,
+      "old": {
+        "samples": 57,
+        "p50": 16.599999994039536,
+        "p95": 18.299999997019768,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 59,
+          "p50": 2.5,
+          "p95": 4.799999997019768
+        }
+      },
+      "native": {
+        "samples": 54,
+        "p50": 16.600000008940697,
+        "p95": 18.099999994039536,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 56,
+          "p50": 2.800000011920929,
+          "p95": 6.600000008940697
+        }
+      }
+    },
+    {
+      "width": 568,
+      "night": true,
+      "avoid": true,
+      "old": {
+        "samples": 59,
+        "p50": 16.5,
+        "p95": 18.099999994039536,
+        "missedOver25ms": 0,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 61,
+          "p50": 2.2000000029802322,
+          "p95": 3.4000000059604645
+        }
+      },
+      "native": {
+        "samples": 57,
+        "p50": 16.600000008940697,
+        "p95": 19,
+        "missedOver25ms": 1,
+        "cpu": {
+          "kind": "main RAF CPU simulation and submission not GPU",
+          "samples": 59,
+          "p50": 2.7000000029802322,
+          "p95": 3.6000000089406967
+        }
+      }
+    }
+  ]
+}

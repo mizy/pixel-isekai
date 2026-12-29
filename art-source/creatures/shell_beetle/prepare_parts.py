@@ -21,7 +21,10 @@ for v in bounds:
   x0,y0,x1,y1=bb;rect=(max(0,x0-5),max(0,y0-5),min(im.width,x1+5),min(im.height,y1+5))
   im0=im.crop(rect);im0.putalpha(im0.getchannel('A').point(lambda a:0 if a<=8 else a));f=piece/f'{v}-{n}.png';im0.save(f,optimize=True)
   for scale,suffix in ((1,''),(.83,'_far')) if v=='right' and n in ['upper','lower'] else ((1,''),):
-   w,h,px,py=d;w=round(w*D*scale);h=round(h*D*scale);i=Image.new('RGBA',(w+4,h+4));i.alpha_composite(im0.resize((w,h),Image.Resampling.LANCZOS),(2,2));k=v+'_'+n+suffix
+   w,h,px,py=d;w=round(w*D*scale);h=round(h*D*scale);i=Image.new('RGBA',(w+4,h+4));paint=im0.resize((w,h),Image.Resampling.LANCZOS);r,g,b,a=paint.split()
+   # Material midtones for the actual night scene; keep source alpha, geometry and shadows.
+   lut=[round(255*(q/255)**0.72) for q in range(256)]
+   paint=Image.merge('RGBA',(r.point(lut),g.point(lut),b.point(lut),a));i.alpha_composite(paint,(2,2));k=v+'_'+n+suffix
    pack[k]=(i,round(2+w*px,2),round(2+h*py,2));meta[k]={'source':str(f.relative_to(root)),'crop':rect,'pivot':[round(2+w*px,2),round(2+h*py,2)],'density':4}
 legacy=Path(sys.argv[1]) if len(sys.argv)>1 else root.parents[2]/'public/assets/monsters/shell_beetle.png'
 a=Image.open(legacy).convert('RGBA').crop((0,0,72,96)).getchannel('A');a=a.crop(a.getbbox()).resize((64,10),Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(1.7)).point(lambda a:round(a*.25))
@@ -116,7 +119,7 @@ make('hurt',17,16/.24,False,[(0,t('hurt',0)),(4,t('hurt',1)),(8,t('hurt',-.4)),(
 make('death',17,24,False,[(0,t('death',0)),(4,t('death',.3)),(8,t('death',.55)),(12,t('death',.85)),(16,t('death',1))])
 make('guard_tremble',17,40,False,[(0,t('guard',0)),(3,t('guard',1)),(6,t('guard',-.7)),(10,t('guard',.35)),(16,t('guard',0))])
 rig={'version':1,'density':4,'parts':parts,'views':views,'clips':clips};(root/'creature.json').write_text(json.dumps(rig,ensure_ascii=False,indent=2)+'\n')
-(src/'part-provenance.json').write_text(json.dumps({'scope':'source art crop/author data only','parts':meta,'sha256':{f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in [*src.glob('*-atlas.png'),*piece.glob('*.png'),root/'parts.png',root/'creature.json']}},indent=2)+'\n')
+(src/'part-provenance.json').write_text(json.dumps({'scope':'source art crop/author data only; packed material midtone gamma 0.72; alpha unchanged','parts':meta,'sha256':{f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in [*src.glob('*-atlas.png'),*piece.glob('*.png'),root/'parts.png',root/'creature.json']}},indent=2)+'\n')
 for name,p in parts.items():
  c=atlas.crop((p['x'],p['y'],p['x']+p['width'],p['y']+p['height']));bb=c.getchannel('A').getbbox();assert bb and bb[0]>=1 and bb[1]>=1 and bb[2]<c.width and bb[3]<c.height,(name,bb,c.size)
  assert 0<=p['pivotX']<=p['width'] and 0<=p['pivotY']<=p['height']
