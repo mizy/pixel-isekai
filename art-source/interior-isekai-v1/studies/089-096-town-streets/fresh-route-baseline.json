@@ -1,0 +1,986 @@
+{
+  "results": [
+    {
+      "width": 568,
+      "height": 320,
+      "trace": [
+        {
+          "id": null,
+          "point": [
+            2488,
+            2600
+          ],
+          "steps": 12,
+          "gate": null,
+          "samples": 130,
+          "end": {
+            "x": 2490.3037257415112,
+            "y": 2600.1242297199474,
+            "area": "world",
+            "mode": "play",
+            "prompt": "调查 晨星喷泉",
+            "object": "fountain",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "guild_door",
+          "point": null,
+          "steps": 21,
+          "gate": {
+            "id": "guild_door",
+            "x": 2427.2,
+            "y": 2478.4,
+            "r": 20
+          },
+          "samples": 185,
+          "end": {
+            "x": 2432.2941383365132,
+            "y": 2490.295686333538,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入晨星冒险者公会",
+            "object": "guild_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 5,
+          "gate": null,
+          "samples": 22,
+          "end": {
+            "x": 184,
+            "y": 227.80000000000013,
+            "area": "morningstar-guild",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "smithy_door",
+          "point": null,
+          "steps": 53,
+          "gate": {
+            "id": "smithy_door",
+            "x": 2808,
+            "y": 2425.6,
+            "r": 18
+          },
+          "samples": 426,
+          "end": {
+            "x": 2799.8782244167987,
+            "y": 2434.130900906015,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入晨星铁匠铺",
+            "object": "smithy_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 6,
+          "gate": null,
+          "samples": 24,
+          "end": {
+            "x": 160,
+            "y": 227.60000000000014,
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "tavern_door",
+          "point": null,
+          "steps": 78,
+          "gate": {
+            "id": "tavern_door",
+            "x": 2768,
+            "y": 2881.6,
+            "r": 20
+          },
+          "samples": 704,
+          "end": {
+            "x": 2776.206607602288,
+            "y": 2885.8889601194023,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入醉月鹿酒馆",
+            "object": "tavern_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 4,
+          "gate": null,
+          "samples": 17,
+          "end": {
+            "x": 120,
+            "y": 212.2000000000001,
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "tower_door",
+          "point": null,
+          "steps": 54,
+          "gate": {
+            "id": "tower_door",
+            "x": 2353.6,
+            "y": 2865.6,
+            "r": 20
+          },
+          "samples": 467,
+          "end": {
+            "x": 2352.47365239198,
+            "y": 2882.1430826551573,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入星辉魔法塔",
+            "object": "tower_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 6,
+          "gate": null,
+          "samples": 24,
+          "end": {
+            "x": 160,
+            "y": 227.60000000000014,
+            "area": "star-tower",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": null,
+          "point": [
+            2792,
+            2664
+          ],
+          "steps": 82,
+          "gate": null,
+          "samples": 715,
+          "end": {
+            "x": 2791.9300977537855,
+            "y": 2666.0568417608843,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": null,
+          "point": [
+            2808,
+            2648
+          ],
+          "steps": 4,
+          "gate": null,
+          "samples": 44,
+          "end": {
+            "x": 2807.736168907626,
+            "y": 2650.008403380302,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": null,
+          "point": [
+            2568,
+            2616
+          ],
+          "steps": 34,
+          "gate": null,
+          "samples": 280,
+          "end": {
+            "x": 2568.1382619529286,
+            "y": 2618.0852536829566,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        }
+      ],
+      "shots": [
+        {
+          "label": "spawn",
+          "x": 2568,
+          "y": 2616,
+          "area": "world",
+          "mode": "play",
+          "prompt": "调查 补绘断桥 · 试笔",
+          "object": "page_bridge",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "fountain-north",
+          "x": 2490.3037257415112,
+          "y": 2600.1242297199474,
+          "area": "world",
+          "mode": "play",
+          "prompt": "调查 晨星喷泉",
+          "object": "fountain",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-before",
+          "x": 2432.2941383365132,
+          "y": 2490.295686333538,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星冒险者公会",
+          "object": "guild_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-inside",
+          "x": 184,
+          "y": 219,
+          "area": "morningstar-guild",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-exit",
+          "x": 184,
+          "y": 227.80000000000013,
+          "area": "morningstar-guild",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-return",
+          "x": 2432.2941383365132,
+          "y": 2490.295686333538,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星冒险者公会",
+          "object": "guild_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-before",
+          "x": 2799.8782244167987,
+          "y": 2434.130900906015,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星铁匠铺",
+          "object": "smithy_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-inside",
+          "x": 160,
+          "y": 218,
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-exit",
+          "x": 160,
+          "y": 227.60000000000014,
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-return",
+          "x": 2799.8782244167987,
+          "y": 2434.130900906015,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星铁匠铺",
+          "object": "smithy_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-before",
+          "x": 2776.206607602288,
+          "y": 2885.8889601194023,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入醉月鹿酒馆",
+          "object": "tavern_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-inside",
+          "x": 120,
+          "y": 205,
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-exit",
+          "x": 120,
+          "y": 212.2000000000001,
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-return",
+          "x": 2776.206607602288,
+          "y": 2885.8889601194023,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入醉月鹿酒馆",
+          "object": "tavern_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-before",
+          "x": 2352.47365239198,
+          "y": 2882.1430826551573,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入星辉魔法塔",
+          "object": "tower_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-inside",
+          "x": 160,
+          "y": 218,
+          "area": "star-tower",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-exit",
+          "x": 160,
+          "y": 227.60000000000014,
+          "area": "star-tower",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-return",
+          "x": 2352.47365239198,
+          "y": 2882.1430826551573,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入星辉魔法塔",
+          "object": "tower_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "east-market-cart",
+          "x": 2791.9300977537855,
+          "y": 2666.0568417608843,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "east-market-yard",
+          "x": 2807.736168907626,
+          "y": 2650.008403380302,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "town-return",
+          "x": 2568.1382619529286,
+          "y": 2618.0852536829566,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "trace": [
+        {
+          "id": null,
+          "point": [
+            2488,
+            2600
+          ],
+          "steps": 12,
+          "gate": null,
+          "samples": 130,
+          "end": {
+            "x": 2490.3839294242657,
+            "y": 2600.1575247625824,
+            "area": "world",
+            "mode": "play",
+            "prompt": "调查 晨星喷泉",
+            "object": "fountain",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "guild_door",
+          "point": null,
+          "steps": 21,
+          "gate": {
+            "id": "guild_door",
+            "x": 2427.2,
+            "y": 2478.4,
+            "r": 20
+          },
+          "samples": 201,
+          "end": {
+            "x": 2432.2323053253094,
+            "y": 2490.2256701422293,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入晨星冒险者公会",
+            "object": "guild_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 5,
+          "gate": null,
+          "samples": 21,
+          "end": {
+            "x": 184,
+            "y": 227.80000000000013,
+            "area": "morningstar-guild",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "smithy_door",
+          "point": null,
+          "steps": 53,
+          "gate": {
+            "id": "smithy_door",
+            "x": 2808,
+            "y": 2425.6,
+            "r": 18
+          },
+          "samples": 428,
+          "end": {
+            "x": 2799.919367621885,
+            "y": 2433.7006042455473,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入晨星铁匠铺",
+            "object": "smithy_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 6,
+          "gate": null,
+          "samples": 24,
+          "end": {
+            "x": 160,
+            "y": 228.00000000000014,
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "tavern_door",
+          "point": null,
+          "steps": 78,
+          "gate": {
+            "id": "tavern_door",
+            "x": 2768,
+            "y": 2881.6,
+            "r": 20
+          },
+          "samples": 676,
+          "end": {
+            "x": 2776.265181850965,
+            "y": 2885.8400809486175,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入醉月鹿酒馆",
+            "object": "tavern_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 4,
+          "gate": null,
+          "samples": 17,
+          "end": {
+            "x": 120,
+            "y": 211.8000000000001,
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "tower_door",
+          "point": null,
+          "steps": 54,
+          "gate": {
+            "id": "tower_door",
+            "x": 2353.6,
+            "y": 2865.6,
+            "r": 20
+          },
+          "samples": 470,
+          "end": {
+            "x": 2352.4915398462786,
+            "y": 2882.1520858326085,
+            "area": "world",
+            "mode": "play",
+            "prompt": "进入星辉魔法塔",
+            "object": "tower_door",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": "exit",
+          "point": null,
+          "steps": 6,
+          "gate": null,
+          "samples": 24,
+          "end": {
+            "x": 160,
+            "y": 227.60000000000014,
+            "area": "star-tower",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": null,
+          "point": [
+            2792,
+            2664
+          ],
+          "steps": 82,
+          "gate": null,
+          "samples": 639,
+          "end": {
+            "x": 2791.9436922906434,
+            "y": 2665.6570557185564,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": null,
+          "point": [
+            2808,
+            2648
+          ],
+          "steps": 4,
+          "gate": null,
+          "samples": 42,
+          "end": {
+            "x": 2807.6991421719235,
+            "y": 2650.340383318946,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "id": null,
+          "point": [
+            2568,
+            2616
+          ],
+          "steps": 34,
+          "gate": null,
+          "samples": 295,
+          "end": {
+            "x": 2568.1360680810567,
+            "y": 2618.085778304286,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        }
+      ],
+      "shots": [
+        {
+          "label": "spawn",
+          "x": 2568,
+          "y": 2616,
+          "area": "world",
+          "mode": "play",
+          "prompt": "调查 补绘断桥 · 试笔",
+          "object": "page_bridge",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "fountain-north",
+          "x": 2490.3839294242657,
+          "y": 2600.1575247625824,
+          "area": "world",
+          "mode": "play",
+          "prompt": "调查 晨星喷泉",
+          "object": "fountain",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-before",
+          "x": 2432.2323053253094,
+          "y": 2490.2256701422293,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星冒险者公会",
+          "object": "guild_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-inside",
+          "x": 184,
+          "y": 219,
+          "area": "morningstar-guild",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-exit",
+          "x": 184,
+          "y": 227.80000000000013,
+          "area": "morningstar-guild",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "guild_door-return",
+          "x": 2432.2323053253094,
+          "y": 2490.2256701422293,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星冒险者公会",
+          "object": "guild_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-before",
+          "x": 2799.919367621885,
+          "y": 2433.7006042455473,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星铁匠铺",
+          "object": "smithy_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-inside",
+          "x": 160,
+          "y": 218,
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-exit",
+          "x": 160,
+          "y": 228.00000000000014,
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "smithy_door-return",
+          "x": 2799.919367621885,
+          "y": 2433.7006042455473,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入晨星铁匠铺",
+          "object": "smithy_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-before",
+          "x": 2776.265181850965,
+          "y": 2885.8400809486175,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入醉月鹿酒馆",
+          "object": "tavern_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-inside",
+          "x": 120,
+          "y": 205,
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-exit",
+          "x": 120,
+          "y": 211.8000000000001,
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tavern_door-return",
+          "x": 2776.265181850965,
+          "y": 2885.8400809486175,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入醉月鹿酒馆",
+          "object": "tavern_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-before",
+          "x": 2352.4915398462786,
+          "y": 2882.1520858326085,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入星辉魔法塔",
+          "object": "tower_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-inside",
+          "x": 160,
+          "y": 218,
+          "area": "star-tower",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-exit",
+          "x": 160,
+          "y": 227.60000000000014,
+          "area": "star-tower",
+          "mode": "play",
+          "prompt": "返回晨星镇",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "tower_door-return",
+          "x": 2352.4915398462786,
+          "y": 2882.1520858326085,
+          "area": "world",
+          "mode": "play",
+          "prompt": "进入星辉魔法塔",
+          "object": "tower_door",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "east-market-cart",
+          "x": 2791.9436922906434,
+          "y": 2665.6570557185564,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "east-market-yard",
+          "x": 2807.6991421719235,
+          "y": 2650.340383318946,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "town-return",
+          "x": 2568.1360680810567,
+          "y": 2618.085778304286,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "real browser fresh slot via title, skip prologue, touches only for all movement and room entry/exit; no debug warp"
+}

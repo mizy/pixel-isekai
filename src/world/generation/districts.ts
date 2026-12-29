@@ -5,6 +5,7 @@ import { drawLampPole, drawPortalBase } from './discoveries';
 import { drawStall } from './monuments';
 import { drawProp } from './props';
 import { herbGardenFenceJob } from './herb-garden-fence-art';
+import { walkableCartOverlapsActor } from './town-threshold-art';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
@@ -95,7 +96,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
   if (decor) {
     for (const [cell, tx, tz, size] of districts) {
       const tree = cell === 8 || cell === 9;
-      market(cell, tileToWorld(tx), tileToWorld(tz), tree ? size * 1.26 : size, tree ? size * 1.54 : size);
+      market(cell, tileToWorld(tx), tileToWorld(tz), tree ? size * 1.26 : size, tree ? size * 1.54 : size, cell===14&&tx===175&&tz===166);
     }
     for (let i = 0; i < 68; i++) {
       const tx = 160 + (i % 2 ? 1 : -1) * (2.1 + hash2(i, 45) * 6);
@@ -273,7 +274,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
         width,
         height,
         sortY: job.ground ? -0.5 : job.y,
-        alpha: !job.ground && occluded(job, actors) ? 0.48 : 1,
+        alpha: !job.ground && (occluded(job, actors)||walkableCartOverlapsActor(job,actors)) ? job.occludedAlpha ?? 0.48 : 1,
         source,
       };
     });
@@ -295,13 +296,13 @@ export function districts(context: ReturnType<typeof townScenery>) {
         ctx.fill();
         ctx.restore();
       }
-      const dim = !j.ground && occluded(j, actors);
+      const dim = !j.ground && (occluded(j, actors)||walkableCartOverlapsActor(j,actors));
       layers.push({
         y: j.ground ? -0.5 : j.y,
         draw: () => {
           ctx.save();
           ctx.translate(-camX, -camY);
-          if (dim) ctx.globalAlpha = 0.48;
+          if (dim) ctx.globalAlpha = j.occludedAlpha ?? 0.48;
           j.draw(ctx, time);
           ctx.restore();
         },

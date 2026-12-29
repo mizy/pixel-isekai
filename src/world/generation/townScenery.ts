@@ -9,11 +9,13 @@ import { herbWorkshopJob } from './herb-workshop-art';
 import { southWaystationKind } from './south-waystation';
 import { southWaystationBuildingJob } from './south-waystation-art';
 import { outdoorBuildingArtJob } from './outdoor-building-art';
+import { marketCartContact } from './town-threshold-art';
 import type { worldLayout } from './layout';
 import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
 export type DrawJob = {
   occlude?: number;
+  occludedAlpha?: number; // per-art override; walkable cart preserves hero silhouette
   radius?: number;
   ground?: true; // flat marks draw before all depth entities
   x0: number;
@@ -155,13 +157,14 @@ export function townScenery(
     });
   }
   // 同一套坐标供遮挡排序、阴影和世界分块使用。装饰集中在广场边缘，给主路让行。
-  function market(cell: number, x: number, y: number, w: number, h = w) {
+  function market(cell: number, x: number, y: number, w: number, h = w, walkableCart = false) {
     if (!decor) return;
     const img = decor;
     const sx = (cell % 4) * 160,
       sy = Math.floor(cell / 4) * 160;
     // 按每格实际的半透明底边量出下移量，树木/货车/花丛都不再悬空。
     const drop = (solidBottomPad(img, sx, sy, 160, 160) / 160) * h;
+    if (walkableCart) jobs.push(marketCartContact(x,y,w));
     jobs.push({
       x0: x - w / 2,
       x1: x + w / 2,
@@ -169,6 +172,7 @@ export function townScenery(
       y1: y + drop,
       y,
       radius: w * 0.34,
+      ...(walkableCart ? {occludedAlpha:0.26} : {}),
       draw(c) {
         c.imageSmoothingEnabled = true;
         c.drawImage(img, sx, sy, 160, 160, x - w / 2, y - h + drop, w, h);
