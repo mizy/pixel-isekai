@@ -9,6 +9,7 @@ import { townScenery } from './townScenery';
 
 export { createWorldQuery, type TownLayout, type WorldQuery } from './layout';
 export { drawPoiSprite } from './discoveries';
+export { wildernessCampPoiArt } from './camp-poi-art';
 export { drawShadow, T, type DepthLayer, type World } from './tiles';
 function buildWorld(
   prepared: ArrayBuffer | undefined,

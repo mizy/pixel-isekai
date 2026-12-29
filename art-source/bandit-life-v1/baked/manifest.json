@@ -1,0 +1,196 @@
+{
+  "schema": "pixel-isekai.bandit-life.v1",
+  "hdScale": 3,
+  "originalSha256": "16a595184b25ffb8608bd85322c70b743d4025de62450b240680271f204a231c",
+  "assets": [
+    {
+      "id": "river-bivouac",
+      "kind": "tent",
+      "sourceBBox": [
+        49,
+        101,
+        343,
+        324
+      ],
+      "artWidth": 24,
+      "artHeight": 23,
+      "logicalWidth": 28,
+      "logicalHeight": 27,
+      "ox": -14.0,
+      "oy": -25,
+      "sourceSha256": "082678924674e304e4c91c93389455f77fcb2794e2d1c3215a76a28e6d77be86",
+      "runtimeSha256": "9a03c88fc032f206542d12bb2579224d7e4b58f94a121424762065ad41af9d0a",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5822
+    },
+    {
+      "id": "creek-bivouac",
+      "kind": "tent",
+      "sourceBBox": [
+        466,
+        116,
+        334,
+        316
+      ],
+      "artWidth": 24,
+      "artHeight": 23,
+      "logicalWidth": 28,
+      "logicalHeight": 27,
+      "ox": -14.0,
+      "oy": -25,
+      "sourceSha256": "d54cc64514bc045e36ccdaebc2f26de77dc9033a56dab97a6b0399345094712a",
+      "runtimeSha256": "4d1ccedd04a77a84ce375348a50f8ddbe81685a90833a1c48f1c9565e4d9b191",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 6508
+    },
+    {
+      "id": "bandit-bivouac",
+      "kind": "tent",
+      "sourceBBox": [
+        863,
+        118,
+        362,
+        321
+      ],
+      "artWidth": 24,
+      "artHeight": 21,
+      "logicalWidth": 28,
+      "logicalHeight": 25,
+      "ox": -14.0,
+      "oy": -23,
+      "sourceSha256": "16e9503a1416133df0783f30620d536503a1a7dd39d8dd8b141f878327f448f8",
+      "runtimeSha256": "c1954f1f39cd6b40a83d0f6c95d038db036fa10edb45789852ae2b06165038ec",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 5984
+    },
+    {
+      "id": "collapsed-tent",
+      "kind": "ground",
+      "sourceBBox": [
+        43,
+        580,
+        364,
+        198
+      ],
+      "artWidth": 26,
+      "artHeight": 14,
+      "logicalWidth": 30,
+      "logicalHeight": 18,
+      "ox": -15.0,
+      "oy": -9.0,
+      "sourceSha256": "b80fcca69d2ef9d6e635adbc83c1a12e4f0a61d21e1e7927b66aec2383e22842",
+      "runtimeSha256": "f8f558bbbc741c77457345191fca465d60f745cb85f9a3534f49b21107dfe088",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 6126
+    },
+    {
+      "id": "dark-hearth",
+      "kind": "ground",
+      "sourceBBox": [
+        487,
+        604,
+        286,
+        146
+      ],
+      "artWidth": 14,
+      "artHeight": 7,
+      "logicalWidth": 18,
+      "logicalHeight": 11,
+      "ox": -9.0,
+      "oy": -5.5,
+      "sourceSha256": "137d4701e8ceec475b128afc24b640210021a8692b770e670a485977d3c27802",
+      "runtimeSha256": "b9f5dac11d0c459e26e0b8a8ac493da73612a3bf1da2d1cb114e4ed26d9c3922",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1834
+    },
+    {
+      "id": "broken-twigs",
+      "kind": "ground",
+      "sourceBBox": [
+        890,
+        598,
+        306,
+        146
+      ],
+      "artWidth": 16,
+      "artHeight": 8,
+      "logicalWidth": 20,
+      "logicalHeight": 12,
+      "ox": -10.0,
+      "oy": -6.0,
+      "sourceSha256": "2de6967d00e9dbd8be6cf2c2ccf68b4e23e01f13b93b39bdd1195f294473ddd6",
+      "runtimeSha256": "533061e4b82fbca934f8340a71c5c6480eb0c666a6d915ca93e1f1c0df51e2dd",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1530
+    },
+    {
+      "id": "wagon-ruts",
+      "kind": "ground",
+      "sourceBBox": [
+        47,
+        918,
+        338,
+        242
+      ],
+      "artWidth": 18,
+      "artHeight": 13,
+      "logicalWidth": 22,
+      "logicalHeight": 17,
+      "ox": -11.0,
+      "oy": -8.5,
+      "sourceSha256": "df482f1e3a589056db74d40fe5b5160d8fe138c3118a2f988eebed910dd9b3cd",
+      "runtimeSha256": "007519604a1da8436cc6ac2906a73ca0f221ce75dac5042a2bf4430e29579031",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4044
+    },
+    {
+      "id": "sparse-leaves",
+      "kind": "ground",
+      "sourceBBox": [
+        484,
+        943,
+        278,
+        174
+      ],
+      "artWidth": 13,
+      "artHeight": 8,
+      "logicalWidth": 17,
+      "logicalHeight": 12,
+      "ox": -8.5,
+      "oy": -6.0,
+      "sourceSha256": "4e8c910d7544f1b0ac1c7c44f58eae36e731188c1f2b9b3620f3f8cb9facde60",
+      "runtimeSha256": "94291cd41553c62e426e067bdfa1478d8c51b5101328aacab81c67536a220803",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1264
+    },
+    {
+      "id": "root-shadows",
+      "kind": "ground",
+      "sourceBBox": [
+        868,
+        943,
+        330,
+        191
+      ],
+      "artWidth": 18,
+      "artHeight": 10,
+      "logicalWidth": 22,
+      "logicalHeight": 14,
+      "ox": -11.0,
+      "oy": -7.0,
+      "sourceSha256": "6ca00bb58bf34d336b455cccec39aab17ed21aa25d219bc33974e0040c921e89",
+      "runtimeSha256": "4a70cf52ce4f1f65ac22966aa43f5ad8adaea4f83b1bd2b8886d5383d7335d74",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2558
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "results": [
+    {
+      "width": 568,
+      "height": 320,
+      "trace": [
+        {
+          "tx": 300,
+          "tz": 173,
+          "samples": 191,
+          "steps": 20,
+          "end": {
+            "x": 4808,
+            "y": 2774.000000000036,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "tx": 297,
+          "tz": 174,
+          "samples": 71,
+          "steps": 8,
+          "end": {
+            "x": 4760.272357194043,
+            "y": 2789.8024639755167,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "tx": 300,
+          "tz": 175,
+          "samples": 82,
+          "steps": 8,
+          "end": {
+            "x": 4806.059925071881,
+            "y": 2807.877879458923,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "world",
+            "mode": "play",
+            "prompt": "搜刮 山贼营地",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "label": "bandit-windup",
+          "file": "568-11-bandit-windup.png",
+          "setup": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "home": [
+              4808,
+              2888
+            ],
+            "hero": [
+              4788,
+              2888
+            ],
+            "hp": 62,
+            "h": 11
+          },
+          "state": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "hp": 62,
+            "hero": 60,
+            "cast": 0,
+            "windup": 0.9,
+            "attack": 0,
+            "locked": [
+              4808,
+              2888
+            ],
+            "renderer": "webgpu"
+          }
+        },
+        {
+          "label": "bandit-windup",
+          "file": "568-23-bandit-windup.png",
+          "setup": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "home": [
+              4808,
+              2888
+            ],
+            "hero": [
+              4788,
+              2888
+            ],
+            "hp": 62,
+            "h": 23
+          },
+          "state": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "hp": 62,
+            "hero": 60,
+            "cast": 0,
+            "windup": 0.9,
+            "attack": 0,
+            "locked": [
+              4808,
+              2888
+            ],
+            "renderer": "webgpu"
+          }
+        },
+        {
+          "label": "vine-cast",
+          "file": "568-11-vine-cast.png",
+          "setup": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "home": [
+              4904,
+              2856
+            ],
+            "hero": [
+              4924,
+              2856
+            ],
+            "hp": 25,
+            "h": 11
+          },
+          "state": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "hp": 25,
+            "hero": 60,
+            "cast": 0.6666666666666665,
+            "attack": 0,
+            "locked": [
+              4924,
+              2856
+            ],
+            "renderer": "webgpu"
+          }
+        },
+        {
+          "label": "vine-cast",
+          "file": "568-23-vine-cast.png",
+          "setup": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "home": [
+              4904,
+              2856
+            ],
+            "hero": [
+              4924,
+              2856
+            ],
+            "hp": 25,
+            "h": 23
+          },
+          "state": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "hp": 25,
+            "hero": 60,
+            "cast": 0.6833333333333332,
+            "attack": 0,
+            "locked": [
+              4924,
+              2856
+            ],
+            "renderer": "webgpu"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "label": "north-approach",
+          "x": 4808,
+          "y": 2616,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "north-camp",
+          "x": 4808,
+          "y": 2774.000000000036,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "west-entry",
+          "x": 4760.272357194043,
+          "y": 2789.8024639755167,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "standing-and-fallen-tents",
+          "x": 4806.059925071881,
+          "y": 2807.877879458923,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "搜刮 山贼营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "12-river-camp",
+          "x": 2824,
+          "y": 4792,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 河畔野营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "22-river-camp",
+          "x": 2824,
+          "y": 4792,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 河畔野营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "12-creek-camp",
+          "x": 1544,
+          "y": 1304,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 溪畔旧营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "22-creek-camp",
+          "x": 1544,
+          "y": 1304,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 溪畔旧营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "trace": [
+        {
+          "tx": 300,
+          "tz": 173,
+          "samples": 193,
+          "steps": 20,
+          "end": {
+            "x": 4808,
+            "y": 2773.600000000036,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "tx": 297,
+          "tz": 174,
+          "samples": 83,
+          "steps": 8,
+          "end": {
+            "x": 4760.276904156898,
+            "y": 2789.7829366093733,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "tx": 300,
+          "tz": 175,
+          "samples": 85,
+          "steps": 8,
+          "end": {
+            "x": 4806.059792378873,
+            "y": 2807.877734140141,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "world",
+            "mode": "play",
+            "prompt": "搜刮 山贼营地",
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          }
+        },
+        {
+          "label": "bandit-windup",
+          "file": "844-11-bandit-windup.png",
+          "setup": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "home": [
+              4808,
+              2888
+            ],
+            "hero": [
+              4788,
+              2888
+            ],
+            "hp": 62,
+            "h": 11
+          },
+          "state": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "hp": 62,
+            "hero": 60,
+            "cast": 0,
+            "windup": 0.9,
+            "attack": 0,
+            "locked": [
+              4808,
+              2888
+            ],
+            "renderer": "webgpu"
+          }
+        },
+        {
+          "label": "bandit-windup",
+          "file": "844-23-bandit-windup.png",
+          "setup": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "home": [
+              4808,
+              2888
+            ],
+            "hero": [
+              4788,
+              2888
+            ],
+            "hp": 62,
+            "h": 23
+          },
+          "state": {
+            "name": "山贼头目",
+            "kind": "goblin",
+            "hp": 62,
+            "hero": 60,
+            "cast": 0,
+            "windup": 0.9,
+            "attack": 0,
+            "locked": [
+              4808,
+              2888
+            ],
+            "renderer": "webgpu"
+          }
+        },
+        {
+          "label": "vine-cast",
+          "file": "844-11-vine-cast.png",
+          "setup": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "home": [
+              4904,
+              2856
+            ],
+            "hero": [
+              4924,
+              2856
+            ],
+            "hp": 25,
+            "h": 11
+          },
+          "state": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "hp": 25,
+            "hero": 60,
+            "cast": 0.6666666666666665,
+            "attack": 0,
+            "locked": [
+              4924,
+              2856
+            ],
+            "renderer": "webgpu"
+          }
+        },
+        {
+          "label": "vine-cast",
+          "file": "844-23-vine-cast.png",
+          "setup": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "home": [
+              4904,
+              2856
+            ],
+            "hero": [
+              4924,
+              2856
+            ],
+            "hp": 25,
+            "h": 23
+          },
+          "state": {
+            "name": "荆棘藤兽",
+            "kind": "thorn_vine",
+            "hp": 25,
+            "hero": 60,
+            "cast": 0.7,
+            "attack": 0,
+            "locked": [
+              4924,
+              2856
+            ],
+            "renderer": "webgpu"
+          }
+        }
+      ],
+      "shots": [
+        {
+          "label": "north-approach",
+          "x": 4808,
+          "y": 2616,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "north-camp",
+          "x": 4808,
+          "y": 2773.600000000036,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "west-entry",
+          "x": 4760.276904156898,
+          "y": 2789.7829366093733,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": null,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "standing-and-fallen-tents",
+          "x": 4806.059792378873,
+          "y": 2807.877734140141,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "搜刮 山贼营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "12-river-camp",
+          "x": 2824,
+          "y": 4792,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 河畔野营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "22-river-camp",
+          "x": 2824,
+          "y": 4792,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 河畔野营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "12-creek-camp",
+          "x": 1544,
+          "y": 1304,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 溪畔旧营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "22-creek-camp",
+          "x": 1544,
+          "y": 1304,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "prompt": "休整 溪畔旧营地",
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "controlledNewStart": true,
+  "controlledHeroHealth": true,
+  "controlledCombatStartAndClock": true
+}

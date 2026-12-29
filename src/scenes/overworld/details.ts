@@ -6,7 +6,7 @@ import { bossChargePreview } from '../../combat';
 import { PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
-import { drawPoiSprite, paintMotion } from '../../world';
+import { drawPoiSprite, paintMotion , wildernessCampPoiArt } from '../../world';
 import { drawWarning } from '../dungeon/level';
 import type { Presentation } from './presentation';
 import type { SceneSnapshot, SnapshotProjectile } from './snapshot';
@@ -214,7 +214,7 @@ export function createWorldDetails(view: Pick<Presentation,
         const key = id + ':' + kind + ':' + opened;
         let texture = trails.get(key);
         if (!texture) {
-          texture = bake(80, 80, ctx => drawPoiSprite(ctx, kind, 40, 48, opened, time));
+          texture = bake(80, 80, ctx => drawPoiSprite(ctx, kind, 40, 48, opened, time,wildernessCampPoiArt(view.assets?.env??null,def.id)));
           trails.set(key, texture);
         }
         sprites.push({ id, x, y, sortY: y, width: 80, height: 80, texture, anchorY: 0.5 });

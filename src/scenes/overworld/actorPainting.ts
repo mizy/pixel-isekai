@@ -17,7 +17,7 @@ import { COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, PO
 import { bloom, impact, sigil } from '../../effects';
 import { ST } from '../../data';
 import * as UI from '../../ui';
-import { drawPoiSprite } from '../../world';
+import { drawPoiSprite,wildernessCampPoiArt } from '../../world';
 import { WORLD_ACTOR_SCALE } from './scene';
 function dirFromVec(dx: number, dy: number) {
   return Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
@@ -160,7 +160,7 @@ export function createActorPainting(
       list.push({
         y,
         draw: () => {
-          if (!overlay) drawPoiSprite(ctx, display.kind, x, y + 8, opened, session.time);
+          if (!overlay) drawPoiSprite(ctx, display.kind, x, y + 8, opened, session.time,wildernessCampPoiArt(session.assets?.env??null,def.id));
           const near = Math.hypot(x - session.player.x, y - session.player.y) < 56;
           if (near) drawDiscoveryName(ctx,display.name,x,y-38,monsters,camX,camY);
         },
