@@ -16,7 +16,7 @@
 | 主题 | 维护位置 | 内容边界 |
 | --- | --- | --- |
 | 玩家的实际路径 | [玩家指南](design/player-guide.md) | 操作、路线和恢复提示 |
-| 玩法约束 | [游戏规格](design/game-spec.md) | 跨系统行为及例外，不复制接口字段 |
+| 玩法约束 | [游戏系统设计 V2](design/game-spec.md) | 统一规则、习惯成长、装备养成、技能组合与冒险循环 |
 | 世界与剧情 | [世界观设定集](design/world-bible.md) | 设定、角色动机、章节因果和用语 |
 | 地图与探索 | [发现点与坐标](design/map-details-v1.4.md) · [扩图参考](design/expand-map-v2-2026-12-22.png) | 地点索引和历史坐标，实际落点以地图数据为准 |
 | 战斗与资源 | [敌人招式](design/enemy-combat.md) · [图集目录](design/monster-art-roster.md) | 前者维护招式与反制，后者维护素材、锚点和实战证据 |

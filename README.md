@@ -8,6 +8,8 @@ PixiJS 8 + WebGPU + TypeScript + Vite 的俯视角像素开放世界小游戏：
 - [在线骨骼工坊](https://mizy.github.io/pixel-isekai/tools/skeleton/studio/) · [制作与接入手册](docs/art/rig-studio.md)
 - 源码：<https://github.com/mizy/pixel-isekai>
 
+[游戏系统设计 V2](docs/design/game-spec.md) · [系统架构](docs/project/game-system-map.md) · [完成度与验收](docs/project/pixel-isekai-todo.md)
+
 ## 运行
 
 ```bash
