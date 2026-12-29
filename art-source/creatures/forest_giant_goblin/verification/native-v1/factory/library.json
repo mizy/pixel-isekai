@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "forest_giant_goblin",
+      "type": "creature",
+      "name": "森林巨哥布林",
+      "simulationType": "forest_giant",
+      "focus": "elite_attack",
+      "kind": "forest_giant_goblin",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "elite_windup",
+        "elite_attack",
+        "mallet_recover"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

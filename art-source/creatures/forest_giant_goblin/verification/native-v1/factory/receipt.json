@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "forest_giant_goblin",
+        "actions": 9,
+        "checks": 1485,
+        "hits": [
+          {
+            "tick": 57,
+            "damage": 13,
+            "clip": "elite_attack"
+          },
+          {
+            "tick": 223,
+            "damage": 13,
+            "clip": "elite_attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "forest_giant_goblin/bones-568.png": "36c29b4d4add43239c98990578fc5ab281bd55aa026ae82e503a719b2d3891ae",
+    "forest_giant_goblin/bones-844.png": "c3b33954f8c4048116469d7eb5e01410205563fde882bc50d0f686a0dd7174d4",
+    "forest_giant_goblin/creature.json": "25ef2a785d3c8c3066c4bc03c9a2fcf4da20321dd4460a6472923749ffa0d9a1",
+    "forest_giant_goblin/duel.json": "a638f9a488ac0014a853a7b628d254bae89b723302fbc6cfc0cc480a26945321",
+    "forest_giant_goblin/fight-568.png": "569143f1075e1eefbf160108698a6168538bed346b5609865571dc07155b4e55",
+    "forest_giant_goblin/fight-844.png": "aff47f390bf58583015e07f48e07cfb4a6f8dbc3bd0bd95186058e833841e42a",
+    "forest_giant_goblin/parts.png": "9c565934044bd4b8b2e2c7b8fa6169590b0f0698eaa5d950d0257e8801522bb5",
+    "forest_giant_goblin/review-568.png": "e7dde8e6add6c05ea99c6179823530fb95e27ed3b9390111a98ef84832a5ac38",
+    "forest_giant_goblin/review-844.png": "1a0855847cb8d3151940032c8573e83c1cb2ab2336cd1e4feeaf9a6cb7d51715",
+    "library.json": "14b5893706346d7c8e83076187244c79a35ca0667a7fcb21f8a21a600a0b7f55",
+    "recipe.json": "e6cc1c3161ccfefe3e15ce11de2ecc0623f0558f6ec56b75304be22947a2f102"
+  }
+}
