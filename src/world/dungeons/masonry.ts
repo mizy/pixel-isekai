@@ -27,7 +27,7 @@ export function pool(p: Paint, x: number, y: number, rx: number, ry: number, tin
 }
 
 function flagstone(p: Paint, x: number, y: number, w: number, h: number) {
-  const n = hash(x, y);
+  const n = hash(x, y),bossEdge=x>=384&&(x<416||x>462);
   const face = ['#343951', '#30364f', '#353951', '#393c56', '#33354e'][Math.floor(n * 5)];
   p(x, y, w, h, '#202339');
   p(x, y, w - 1, h - 1, '#282c45');
@@ -38,12 +38,12 @@ function flagstone(p: Paint, x: number, y: number, w: number, h: number) {
   p(x + w - 3, y + h - 3, 1, 1, '#282c45');
   if (w < 12 || h < 9) return;
   if (n < 0.09) {
-    stamp(p, x + 2, y, ['#24273e', '#50536b'], [
+    stamp(p, x + 2, y, bossEdge?['#2c3048','#41465b']:['#24273e','#50536b'], [
       '..00....', '...01...', '...001..', '.00..01.', '0....01.', '......0.', '.......0',
     ]);
   } else if (n > 0.78) {
-    p(x + 2, y + 2, Math.floor(w / 3), 1, '#848ab021');
-    p(x + 2, y + 3, 3, 1, '#848ab021');
+    p(x + 2, y + 2, Math.floor(w / 3), 1, bossEdge?'#848ab00c':'#848ab021');
+    p(x + 2, y + 3, 3, 1, bossEdge?'#848ab00c':'#848ab021');
     p(x + w - 7, y + h - 5, 3, 1, '#17182c44');
   }
 }

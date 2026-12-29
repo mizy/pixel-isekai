@@ -1,0 +1,1014 @@
+{
+  "pairs": [
+    {
+      "width": 568,
+      "label": "slam",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 32.95774647887324
+        },
+        "boss": {
+          "x": 438.2666666666663,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": "slam",
+          "cast": 0.62,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 32.95774647887324
+        },
+        "boss": {
+          "x": 438.2666666666663,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": "slam",
+          "cast": 0.62,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 568,
+      "label": "volley",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.6117218270911,
+          "y": 127.40926438845246,
+          "hp": 150,
+          "phase": 2,
+          "move": "volley",
+          "cast": 0.5,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.6117218270911,
+          "y": 127.40926438845246,
+          "hp": 150,
+          "phase": 2,
+          "move": "volley",
+          "cast": 0.5,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 568,
+      "label": "volley-emission",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.6117218270911,
+          "y": 127.40926438845246,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 8,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.6117218270911,
+          "y": 127.40926438845246,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 8,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 568,
+      "label": "phase2-adds",
+      "cameraDelta": 1.6901408450704238,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 41.40845070422535
+        },
+        "boss": {
+          "x": 451.38333333333327,
+          "y": 168,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 39.71830985915493
+        },
+        "boss": {
+          "x": 449.83333333333326,
+          "y": 168,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 568,
+      "label": "phase3",
+      "cameraDelta": 0.8450704225352084,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 39.71830985915493
+        },
+        "boss": {
+          "x": 449.4333333333333,
+          "y": 168,
+          "hp": 70,
+          "phase": 3,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 3,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": 32.112676056338024,
+          "y": 38.87323943661972
+        },
+        "boss": {
+          "x": 448.8999999999999,
+          "y": 168,
+          "hp": 70,
+          "phase": 3,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 3,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 568,
+      "label": "defeated",
+      "cameraDelta": 4.3090305748671485,
+      "sameHero": false,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "dialogue",
+        "player": [
+          429.7773333333332,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 77.74647887323944,
+          "y": 32.95774647887324
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "dialogue",
+        "player": [
+          428.3106666666665,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 73.52112676056338,
+          "y": 33.80281690140845
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 568,
+      "label": "first-story-return",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4855.774647887324,
+          "y": 2418.5915492957747
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4855.774647887324,
+          "y": 2418.5915492957747
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 568,
+      "label": "manual-stair-approach",
+      "cameraDelta": 5410.156751167927,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          68.8,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4855.774647887324,
+          "y": 2418.5915492957747
+        },
+        "boss": {
+          "x": 454.4,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          68.8,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 0,
+          "y": 32.95774647887324
+        },
+        "boss": {
+          "x": 454.4,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 568,
+      "label": "manual-stair-return",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4855.774647887324,
+          "y": 2418.5915492957747
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4855.774647887324,
+          "y": 2418.5915492957747
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 844,
+      "label": "slam",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 33.23076923076923
+        },
+        "boss": {
+          "x": 438.2666666666663,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": "slam",
+          "cast": 0.62,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 33.23076923076923
+        },
+        "boss": {
+          "x": 438.2666666666663,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": "slam",
+          "cast": 0.62,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 844,
+      "label": "volley",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.5494623813908,
+          "y": 126.73906666097056,
+          "hp": 150,
+          "phase": 2,
+          "move": "volley",
+          "cast": 0.5,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.73297970041307,
+          "y": 128.75253585853457,
+          "hp": 150,
+          "phase": 2,
+          "move": "volley",
+          "cast": 0.5,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 844,
+      "label": "volley-emission",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.5494623813908,
+          "y": 126.73906666097056,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 8,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          400,
+          56
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 0
+        },
+        "boss": {
+          "x": 433.73297970041307,
+          "y": 128.75253585853457,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 8,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 844,
+      "label": "phase2-adds",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 41.53846153846154
+        },
+        "boss": {
+          "x": 451.38333333333327,
+          "y": 168,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 41.53846153846154
+        },
+        "boss": {
+          "x": 451.38333333333327,
+          "y": 168,
+          "hp": 150,
+          "phase": 2,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 2,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 844,
+      "label": "phase3",
+      "cameraDelta": 0.6923076923076934,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 40.84615384615385
+        },
+        "boss": {
+          "x": 450.44999999999993,
+          "y": 168,
+          "hp": 70,
+          "phase": 3,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 3,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          408.4,
+          168
+        ],
+        "playerHp": 60,
+        "cam": {
+          "x": -36,
+          "y": 41.53846153846154
+        },
+        "boss": {
+          "x": 451.09999999999997,
+          "y": 168,
+          "hp": 70,
+          "phase": 3,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 3,
+        "projectiles": 0,
+        "coin": 0,
+        "ink": 0
+      }
+    },
+    {
+      "width": 844,
+      "label": "defeated",
+      "cameraDelta": 0.0,
+      "sameHero": false,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "dialogue",
+        "player": [
+          429.86066666666653,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": -36,
+          "y": 33.23076923076923
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "dialogue",
+        "player": [
+          429.57733333333323,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": -36,
+          "y": 33.23076923076923
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 844,
+      "label": "first-story-return",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4803.923076923077,
+          "y": 2418.923076923077
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4803.923076923077,
+          "y": 2418.923076923077
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 844,
+      "label": "manual-stair-approach",
+      "cameraDelta": 5395.95989398687,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          68.8,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4803.923076923077,
+          "y": 2418.923076923077
+        },
+        "boss": {
+          "x": 454.4,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "dungeon",
+        "mode": "play",
+        "player": [
+          68.8,
+          168
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": -36,
+          "y": 33.23076923076923
+        },
+        "boss": {
+          "x": 454.4,
+          "y": 168,
+          "hp": 260,
+          "phase": 1,
+          "move": null,
+          "cast": 0,
+          "charge": 0
+        },
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    },
+    {
+      "width": 844,
+      "label": "manual-stair-return",
+      "cameraDelta": 0.0,
+      "sameHero": true,
+      "before": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4803.923076923077,
+          "y": 2418.923076923077
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      },
+      "after": {
+        "renderer": "webgpu",
+        "scene": "world",
+        "mode": "play",
+        "player": [
+          5096,
+          2553.6
+        ],
+        "playerHp": 90,
+        "cam": {
+          "x": 4803.923076923077,
+          "y": 2418.923076923077
+        },
+        "boss": null,
+        "adds": 0,
+        "projectiles": 0,
+        "coin": 60,
+        "ink": 20
+      }
+    }
+  ],
+  "missingBefore": [
+    {
+      "width": 568,
+      "move": "charge",
+      "reason": "original AI did not select this move within these attempts"
+    },
+    {
+      "width": 844,
+      "move": "charge",
+      "reason": "original AI did not select this move within these attempts"
+    }
+  ],
+  "missingAfter": [
+    {
+      "width": 568,
+      "move": "charge",
+      "reason": "original AI did not select this move within these attempts"
+    },
+    {
+      "width": 844,
+      "move": "charge",
+      "reason": "original AI did not select this move within these attempts"
+    }
+  ],
+  "chargeFocusedBeforeAndAfter": "each size 5 attempts original phase3, actual slam/volley but no charge, no fabricated cue",
+  "shield": "no separate shield phase in current original boss contract"
+}
