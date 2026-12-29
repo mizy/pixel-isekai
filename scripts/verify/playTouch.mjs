@@ -60,6 +60,7 @@ export async function playTouch({
           s2: g.touchKeys('skill2'),
           s3: g.touchKeys('skill3'),
           attack: g.touchKeys('attack'),
+          jump: g.touchKeys('jump'),
           brush: g.touchKeys('brush'),
           potion: g.touchKeys('potion'),
         };
@@ -77,13 +78,14 @@ export async function playTouch({
     path: path.join(SHOTS, `v17-${String(nextShot()).padStart(2, '0')}-touch-title.png`),
   });
   check(
-    'touch controls mounted: 7 controls, one contextual primary, dedicated brush and potion',
+    'touch controls mounted: 8 controls including jump, one contextual primary, dedicated brush and potion',
     touchInfo.touchMode === true &&
       touchInfo.joystick === true &&
-      touchInfo.buttons.length === 7 &&
+      touchInfo.buttons.length === 8 &&
+      JSON.stringify(touchInfo.touchKeys.jump)===JSON.stringify(['r']) &&
       JSON.stringify(touchInfo.touchKeys.brush) === JSON.stringify(['f']) &&
       JSON.stringify(touchInfo.touchKeys.potion) === JSON.stringify(['h']) &&
-      ['attack', 'brush', 'skill1', 'skill2', 'skill3', 'potion', 'pause'].every((id) =>
+      ['attack', 'jump', 'brush', 'skill1', 'skill2', 'skill3', 'potion', 'pause'].every((id) =>
         touchInfo.buttons.includes(id),
       ) &&
       JSON.stringify(touchInfo.touchKeys.s1) === JSON.stringify(['k']) &&
@@ -201,6 +203,7 @@ export async function playTouch({
     };
     return {
       attack: rect('.tbtn.a'),
+      jump: rect('.tbtn.jump'),
       s1: rect('.tbtn.s1'),
       brush: rect('.tbtn.brush'),
       s3: rect('.tbtn.s3'),
@@ -211,6 +214,11 @@ export async function playTouch({
       canvas: rect('#game-canvas-webgpu'),
     };
   });
+  // Map right-aligns with the viewport. Allow one CSS pixel for projection rounding.
+  const besideMap=({pause,canvas})=>{
+    const left=canvas.w-102*Math.min(canvas.w/480,canvas.h/270);
+    return Math.abs(left-(pause.x+pause.w)-8)<=1;
+  };
   const L = await measure();
   touchInfo.layout = L;
   report.touch = touchInfo;
@@ -228,7 +236,7 @@ export async function playTouch({
       [L.s1, L.s2, L.brush, L.s3].every((b) => b && b.w >= 44) &&
       L.potion.x < 422 &&
       !!L.pause &&
-      L.pause.x > 422 && L.pause.x + L.pause.w < 622 &&
+      L.pause.x > 422 && besideMap(L) &&
       L.pause.y < 60 &&
       !!L.joy &&
       L.joy.x < 80 &&
@@ -255,7 +263,7 @@ export async function playTouch({
   const small = await measure();
   checkBounds(small, 568, 320);
   check('menu stays at top after resize',
-    small.pause.y < 20 && small.pause.x > 284 && small.pause.x + small.pause.w < 448 && small.pause.y + small.pause.h < small.joy.y, small);
+    small.pause.y < 20 && small.pause.x > 284 && besideMap(small) && small.pause.y + small.pause.h < small.joy.y, small);
   await tpage.locator('.tbtn.pause').tap();
   await tpage.waitForSelector('body[data-game-mode="pause"]');
   await tclick(180,59);
@@ -283,7 +291,19 @@ export async function playTouch({
   await tpage.waitForSelector('.tbtn.a[data-act="attack"]', { timeout: 4000 });
   const away = await primary.boundingBox();
   check('primary restores attack at the same position', JSON.stringify(away) === JSON.stringify(atBridge), away);
+  await tpage.locator('.tbtn.jump').tap();
+  await tpage.waitForSelector('.tbtn.jump.airborne',{timeout:2000});
+  check('touch jump without a weapon preserves all three slots',
+    await tpage.evaluate(()=>{const g=window.__pixelIsekai.game;return g.touchHudState().jump.airborne&&g.skillSlots.length===3}),null);
+  await tpage.waitForSelector('.tbtn.jump.airborne',{state:'hidden',timeout:2500});
   // v1.6 触屏紧凑 HUD + 3 技能键实按：普攻/跳斩
+  check('touch new game offers dodge before restoring legacy slots',await tpage.evaluate(()=>{
+    const g=window.__pixelIsekai.game;
+    if(g.skillSlots[2]!=='dodge'||g.touchHudState().skills[2].label!=='闪避')return false;
+    g.progression.restore({...g.progression.read(),skillSlots:['fire','starlight','jump_slash']});
+    return true;
+  }),null);
+  await tpage.waitForFunction(()=>document.querySelector('.tbtn.s3 .cd')?.textContent==='锁');
   const tHud = await tpage.evaluate(() => {
     const g = window.__pixelIsekai.game;
     const h = g.buildHud();

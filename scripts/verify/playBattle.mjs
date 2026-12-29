@@ -70,6 +70,11 @@ export async function playBattle({
     { dummyHp0, ...comboInfo },
   );
   await shot('v17-combo-3hit');
+  // Jump is independent since 571e083. Exercise the legacy attack via the normal slot command.
+  check('U starts with dodge and can equip jump slash after unlocking',await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game;
+    return g.skillSlots[2]==='dodge'&&g.assignSkillSlot(3,2)&&g.skillSlots[2]==='jump_slash';
+  }),null);
   const jumpBefore = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     g.player.mp = g.player.maxMp;
