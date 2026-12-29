@@ -1,7 +1,7 @@
 // Natural stone guardian: both original lock-distance branches, actual touch avoidance,
 // independent skin identity and per-image fallback. Controlled initial position only.
 import assert from 'node:assert/strict';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 
 const out=process.argv[2]??'.verify/dot-265',native=process.argv.includes('--native'),broken=process.argv.includes('--broken');
@@ -12,6 +12,13 @@ await withCreaturePreview(async ({browser,server})=>{
  for(const [width,height] of [[844,390],[568,320]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
   await observeCreaturePage(page,errors,broken && 'stone_guardian');
+  let materialRequests=0;
+  if(process.env.DOT_QUALITY_ATLAS){
+   assert.ok(native&&!broken,'candidate requires a healthy native atlas');
+   await page.route('**/rigs/stone_guardian-*.png',async r=>{
+    materialRequests++;await r.fulfill({contentType:'image/png',body:await readFile(process.env.DOT_QUALITY_ATLAS)});
+   });
+  }
   try{
    await page.goto(server.resolvedUrls.local[0]);await page.waitForSelector('body[data-ready="1"]');
    const cdp=await page.context().newCDPSession(page);
@@ -22,8 +29,8 @@ await withCreaturePreview(async ({browser,server})=>{
      home:[m.x,m.y],hero:[p.x,p.y],actor:a&&{creature:a.creature,lock:[a.lockX,a.lockY]}};
    });
    for(const mode of ['core','ring'])for(const avoid of [false,true]){
-    const start=await page.evaluate(mode=>{
-     const g=window.__pixelIsekai.game;g.debugNewGame(2,true);g.debugPlay();g.fadeIn=0;g.debugSetDayHour(1,11);
+    const start=await page.evaluate(({mode,night})=>{
+     const g=window.__pixelIsekai.game;g.debugNewGame(2,true);g.debugPlay();g.fadeIn=0;g.debugSetDayHour(1,night?22:11);
      const m=window.stone=g.monsters.find(m=>m.fieldBoss==='stone_guardian');
      if(!m||m.hp!==148)throw Error('original guardian absent');
      const d=mode==='core'?12:32;
@@ -34,7 +41,7 @@ await withCreaturePreview(async ({browser,server})=>{
      const s=Object.getOwnPropertySymbols(g.assets.sprites).map(s=>g.assets.sprites[s]).find(o=>o?.goblin);
      return {hp:g.player.hp,life:m.hp,dir,damage:m.dmg,skin:s?.stone_guardian?.kind??null,ordinary:s?.goblin?.kind??null,
       source:s?.stone_guardian?.image.src??null,clips:s?.stone_guardian?.rig.clips.map(x=>x.id)??[]};
-    },mode);
+    },{mode,night:process.env.DOT_MATERIAL_NIGHT==='1'});
     assert.equal(start.skin,native&&!broken?'stone_guardian':null);assert.equal(start.ordinary,'goblin');assert.equal(start.damage,15);
     if(start.skin){assert.match(start.source,/stone_guardian-/);for(const id of ['slam_windup','slam_attack','ring_windup','ring_attack'])assert.ok(start.clips.includes(id));}
     await wait(()=>window.stone.castT>0);const lock=await read();assert.equal(lock.actor.creature,'stone_guardian');
@@ -52,8 +59,9 @@ await withCreaturePreview(async ({browser,server})=>{
     await wait(()=>window.stone.attackCd>.8&&!window.stone.attackT);
     const end=await read();assert.equal(end.hp,start.hp-(avoid?0:15));assert.deepEqual(end.home,lock.home);assert.equal(end.life,start.life);
     console.log(width,mode,avoid,lock.lock,end.hp);
-    results.push({width,mode,avoid,start,lock,end});
+    results.push({width,mode,avoid,start,lock,end,materialRequests});
    }
+   if(process.env.DOT_QUALITY_ATLAS)assert.ok(materialRequests>0);
    await cdp.detach();
   }finally{await page.close()}
  }

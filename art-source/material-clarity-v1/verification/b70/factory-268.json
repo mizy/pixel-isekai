@@ -1,0 +1,58 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "faceless_puppet",
+        "actions": 21,
+        "checks": 3307,
+        "hits": [
+          {
+            "tick": 61,
+            "damage": 15,
+            "clip": "sword_attack"
+          },
+          {
+            "tick": 208,
+            "damage": 15,
+            "clip": "sword_attack"
+          }
+        ],
+        "motions": {
+          "idle": 0,
+          "sword_windup": 1,
+          "sword_attack": 43,
+          "recovery": 67,
+          "echo": 67
+        },
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "faceless_puppet/bones-568.png": "a808314b0f07f80d2f96d4acfadaeb07887cc026a3f3c63853cbb632788a3ca4",
+    "faceless_puppet/bones-844.png": "1619300bfc7db6655d03d1fdd381d8c2fbdfd49daff422677ab02db75c4e9d68",
+    "faceless_puppet/creature.json": "3b411e8186b40584e720ccfb67b25f840d85605752d93ff2ce417e659b0f29c6",
+    "faceless_puppet/duel.json": "79fdec689e9af5c0be221ec6eddf300212b1f87faf7663d59248f2f12c814766",
+    "faceless_puppet/echo-568.png": "9c58bdcbf0dee3377e5611d0ecc47dd2fd2e308d0a94e61093e3da8774e4f3a3",
+    "faceless_puppet/echo-844.png": "9ac8329c6aedd7bb5bb56fa7ce7d3e43a7810a7b0ec067d21b2e8ff199a6f462",
+    "faceless_puppet/fight-568.png": "eede66e908008bb13bab0272fa426aea3ad60e31459796a5733e7d10083e8700",
+    "faceless_puppet/fight-844.png": "b149eba9637d711cc2ad0e6b72efb984ccac33ecaf9dec5cd778444876854d46",
+    "faceless_puppet/parts.png": "2cbba29bde80eea643322150ccf17a31906d37e32714dfc160f54eb68292c93d",
+    "faceless_puppet/review-568.png": "b2597598182864ec50d319f1b1301d9c39ecbc4d1b7f9deae4c8de57c14783c8",
+    "faceless_puppet/review-844.png": "7569da77224a5289e7c48c573382d70bfc92bc80ae83c045fd0ab770d7416986",
+    "library.json": "cf1d52291d6f38f59c861bc01d65cd1768577dfccfec7717a0532948cffedeb9",
+    "recipe.json": "9400a5f858100fa8f717a88f97f5f046b0b800a3043379c075bd13b3d733580c"
+  }
+}

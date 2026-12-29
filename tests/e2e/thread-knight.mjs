@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
+import { installAtlasProbe, lateSelfWindup } from './creature-quality-probe.mjs';
 const dir=process.env.DOT_STUDIO_REVIEW_DIR??'.verify/knight-trial';
 const sceneReview=!!process.env.DOT_STUDIO_REVIEW_DIR;
 await mkdir(dir,{recursive:true});
@@ -21,6 +22,7 @@ await withCreaturePreview(async ({server,browser})=>{
   const [width,height]=i?[568,320]:[844,390];
   const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
   await observeCreaturePage(page,errors,brokenStudio);
+  const materialRequests=await installAtlasProbe(page,'faceless_puppet',studioNative,brokenStudio);
   const snap=label=>page.screenshot({path:dir+'/'+width+'-'+label+'.png'});
   const read=()=>page.evaluate(()=>{
     const g=window.__pixelIsekai.game,p=g.player;
@@ -282,7 +284,7 @@ await withCreaturePreview(async ({server,browser})=>{
      const observe=()=>page.evaluate(()=>{
       const g=window.__pixelIsekai.game,m=g.valley.monsters.find(v=>v.fieldBoss&&!v.dead),a=g.sceneSnapshot().actors;
       return {hp:g.player.hp,hero:[g.player.x,g.player.y],camera:g.sceneSnapshot().camera,room:g.valley.studio?.room.key,
-        boss:m&&{id:m.fieldBoss,hp:m.hp,cast:m.castT,attack:m.attackT,cd:m.attackCd,phase:m.bossPhase,stun:m.stunT,imitation:m.imitation,position:[m.x,m.y]},
+        boss:m&&{id:m.fieldBoss,hp:m.hp,cast:m.castT,attack:m.attackT,cd:m.attackCd,phase:m.bossPhase,stun:m.stunT,imitation:m.imitation,position:[m.x,m.y],facing:m.dir},
         actors:a.filter(x=>x.creature==='faceless_puppet'||x.fieldBoss||x.echo).map(x=>({creature:x.creature,field:x.fieldBoss,echo:x.echo,phase:x.bossPhase,imitation:x.imitation})),
         echo:g.valley.monsters.filter(x=>x.name==='纸影').map(x=>({hp:x.hp,dead:x.dead,damage:x.dmg}))};
      });
@@ -301,6 +303,7 @@ await withCreaturePreview(async ({server,browser})=>{
      if(studioNative){
       await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.castT>0));
       await record(name+'-first-lock');
+      if(name==='self')await lateSelfWindup(wait,record,1);
       if(name==='puppet'){
        await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.name==='纸影'&&!m.dead));
        const echo=await record('puppet-true-and-echo');
@@ -326,6 +329,7 @@ await withCreaturePreview(async ({server,browser})=>{
         await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
         await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.bossPhase===2&&m.castT>0));
         const phase2=await record('self-phase2-lock');assert.equal(phase2.boss.phase,2);
+        await lateSelfWindup(wait,record,2);
         await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.attackCd>0&&!m.attackT));
         await record('self-phase2-recovery');
         await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
@@ -425,8 +429,9 @@ await withCreaturePreview(async ({server,browser})=>{
    assert.deepEqual(back.gear,prior.gear);
    assert.ok(back.mark);
    if(sceneReview)await sceneSnap('studio-exterior-final');
+   if(process.env.DOT_QUALITY_ATLAS)assert.ok(materialRequests()>0);
    if(sceneReview||studioNative)receipts.push([width+'-scene-proof.json',
-     {width,choice,sceneProof,bossProof,objectives,nativeSkins,brokenStudio:brokenStudio??null,ending:mark,errors}]);
+     {width,choice,sceneProof,bossProof,objectives,nativeSkins,brokenStudio:brokenStudio??null,materialRequests:materialRequests(),ending:mark,errors}]);
    console.log('studio return',back.prompt,mark);
    // After the natural route, compare two controlled loadouts at the same progress.
    // The gloves are the actual drop. Only the bow is issued by a test fixture.
