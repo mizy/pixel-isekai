@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "slime",
+      "type": "creature",
+      "name": "史莱姆",
+      "simulationType": "slime",
+      "focus": "attack",
+      "kind": "slime",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "jump",
+        "land_spread"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

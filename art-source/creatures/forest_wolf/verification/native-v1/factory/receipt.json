@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "forest_wolf",
+        "actions": 8,
+        "checks": 1349,
+        "hits": [
+          {
+            "tick": 68,
+            "damage": 10,
+            "clip": "attack"
+          },
+          {
+            "tick": 222,
+            "damage": 10,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "forest_wolf/bones-568.png": "566bbb1c0b7258191da99bfdf50f2c3df173afcbdbf021735a876e3d68fdd190",
+    "forest_wolf/bones-844.png": "9d609d9d879b5449edd4e7d7d54165315fd31ec928e96fb94a22c1c923972dcf",
+    "forest_wolf/creature.json": "44d1d3f962046eec07138d0488a443305bb63355624c350c9cc8f4c8d868bd1f",
+    "forest_wolf/duel.json": "a184d6ce421510f3ef51c60d95cc1acc8ac5bda05e6293ef4881c5fb4ddcdfb6",
+    "forest_wolf/fight-568.png": "a610e2fcfaabb0d1274079d2d17d158a454f0619fefdce89abc2484b4e592926",
+    "forest_wolf/fight-844.png": "6ab2cef6c6d9d090c01ad3fb5dab6e3d255a1173ec52f5ca9d95d7ef72e9120f",
+    "forest_wolf/parts.png": "1211e55cf26f713e4a682d51bfb48894852b7de2a7f75b362bfc44b1b23dbaa6",
+    "forest_wolf/review-568.png": "afe9547d46831e79e14004a01c749823839f3165d21ef07662faf12f3aad4fbf",
+    "forest_wolf/review-844.png": "8537c5e576776d919cf4ece69c5da21b7deba4ca2be06be747fdc92b57afe02b",
+    "library.json": "bbe153cd11f0387467e45714732ae6f688de4e2b54827c3ba1904fbf4b7d7cb5",
+    "recipe.json": "a924923bfe7923bf042a1a1bb127b2359a0790dc419f60b3840c768f65c5a1dd"
+  }
+}
