@@ -1,0 +1,57 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "stone_guardian",
+        "actions": 12,
+        "checks": 1977,
+        "hits": [
+          {
+            "tick": 79,
+            "damage": 15,
+            "clip": "slam_attack"
+          },
+          {
+            "tick": 247,
+            "damage": 15,
+            "clip": "ring_attack"
+          }
+        ],
+        "motions": {
+          "idle": 0,
+          "slam_windup": 1,
+          "slam_attack": 61,
+          "recovery": 85,
+          "ring_windup": 169,
+          "ring_attack": 229
+        },
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "6e5c007e822b680fbb280f5df830a9033c297de99dfaf88b7115f6af5a11d86b",
+    "recipe.json": "a09514589c44169720c2727b0a05713360fe8baae3c92593c2a859cda13ce856",
+    "stone_guardian/bones-568.png": "a0e2ccdaeb503c3a58c629039435d482a89473b88a544b16089700ff4e54b110",
+    "stone_guardian/bones-844.png": "546940caa28430f0257238724bcd64e3aa3d6e28825b2ce33730f85f44a777ae",
+    "stone_guardian/creature.json": "abfd45e0d884e30396f80ffc0961553655d2ab749f29d63a89fa280970c93726",
+    "stone_guardian/duel.json": "7eb3696776cc68fbf316d62317621de3f65df2f85ff737cc66f5a1865e17ebf3",
+    "stone_guardian/fight-568.png": "c5501cb40fa610d43cc6792254b95d2bb6d52684f7e03b4336c745100d5843fb",
+    "stone_guardian/fight-844.png": "a5ef634df471f73da822fdcc195ef98265df3da4c89f96484bd19a84a02edb99",
+    "stone_guardian/parts.png": "6b66e5095345f5b002eaedd5ffbf8f7ffb294ecaeda00ba032a1a63a026f3d96",
+    "stone_guardian/review-568.png": "339edd366b1992e84ae4e2f5c7e9c28e2fea2e02618874f6ad96589360dd4b1f",
+    "stone_guardian/review-844.png": "9f4011e4cf9fa95c569e61f86b91f799050b1797003c9a98779f99907cc14af5"
+  }
+}

@@ -2,6 +2,7 @@
 // public snapshots, windup/contact and the single corrupted atlas are exercised.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
+import { installAtlasProbe } from './creature-quality-probe.mjs';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 const out=process.argv[2]??'.verify/dot-creatures-258-260';
 const native=process.argv.includes('--native');
@@ -15,8 +16,9 @@ const errors=[],results=[];
 await withCreaturePreview(async ({browser,server}) => {
  for(const [width,height] of [[844,390],[568,320]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
-  await observeCreaturePage(page, errors, broken);
   try{
+   const requests=await installAtlasProbe(page,'bandit_leader',native,broken,selected.map(([id])=>id));
+   await observeCreaturePage(page, errors, broken);
    await page.goto(server.resolvedUrls.local[0]);await page.waitForSelector('body[data-ready="1"]');
    const cdp=await page.context().newCDPSession(page);
    const wait=fn=>page.waitForFunction(fn,null,{timeout:7000});
@@ -31,10 +33,10 @@ await withCreaturePreview(async ({browser,server}) => {
     for(const scenario of ['stand','evade','brush']){
      // The original wolf enters ordinary pounce first; wait for this rather
      // than injecting eliteWindup or replacing its natural behavior.
-     const skin=await page.evaluate(({id,name,kind,scenario})=>{
+     const skin=await page.evaluate(({id,name,kind,scenario,night})=>{
       const g=window.__pixelIsekai.game;g.debugNewGame(2,true);g.debugPlay();g.fadeIn=0;
       if(scenario==='brush')g.story.unlockRewrite();
-      g.debugSetDayHour(1,11);
+      g.debugSetDayHour(1,night?22:11);
       const m=window.elite=g.monsters.find(m=>m.kind===kind&&m.elite&&m.name===name&&!m.dead); window.eliteId=id;
       if(!m)throw Error('natural elite missing '+id);
       if(kind==='forest_wolf')g.debugWarp((m.x-8)/16,(m.y-8)/16);
@@ -46,7 +48,7 @@ await withCreaturePreview(async ({browser,server}) => {
       const s=Object.getOwnPropertySymbols(g.assets.sprites).map(s=>g.assets.sprites[s]).find(o=>o?.[kind]);
       return {skin:s?.[id]?.kind??null,source:s?.[id]?.image.src??null,ordinary:s?.[kind]?.kind??null,
        clips:s?.[id]?.rig.clips.map(c=>c.id)??[]};
-     },{id,name,kind,scenario});
+     },{id,name,kind,scenario,night:process.env.DOT_MATERIAL_NIGHT==='1'});
      assert.equal(skin.skin,native&&broken!==id?id:null);assert.equal(skin.ordinary,kind);
      if(skin.skin){assert.match(skin.source,new RegExp('/rigs/'+id+'-'));assert.ok(skin.clips.includes('elite_windup')&&skin.clips.includes('elite_attack'));}
      if(kind==='forest_wolf'){
@@ -71,7 +73,7 @@ await withCreaturePreview(async ({browser,server}) => {
         strike||=!!(m.eliteWindup||m.wildReaction||a.eliteWindup||a.wildReaction);frames++;
        }return {elapsed:t-m.stunT,strike,hp:g.player.hp,frames,tried:g.flags.rewriteTried};
       });assert.ok(stopped.tried&&stopped.elapsed>=1&&!stopped.strike&&stopped.frames>0);assert.equal(stopped.hp,60);
-      await page.screenshot({path:out+'/'+width+'-'+id+'-cancel.png'});results.push({width,id,scenario,skin,start,stopped});continue;
+      await page.screenshot({path:out+'/'+width+'-'+id+'-cancel.png'});results.push({width,id,scenario,skin,start,stopped,materialRequests:requests(id)});continue;
      }
      if(scenario==='evade'){
       if(id==='bandit_leader')await wait(()=>window.elite.eliteWindup<=.48&&window.elite.eliteWindup>0);
@@ -94,10 +96,11 @@ await withCreaturePreview(async ({browser,server}) => {
      assert.equal(end.actor.creature,id);assert.equal(end.actor.reaction,'elite_attack');
      assert.equal(start.hp-end.hp,scenario==='evade'?0:start.damage);
      await page.screenshot({path:out+'/'+width+'-'+id+'-'+scenario+'.png'});
-     results.push({width,id,scenario,skin,start,end});console.log(width,id,scenario,start.hp,end.hp,start.damage);
+     results.push({width,id,scenario,skin,start,end,materialRequests:requests(id)});console.log(width,id,scenario,start.hp,end.hp,start.damage);
     }
    }
    await cdp.detach();
+   if(process.env.DOT_QUALITY_ATLAS)assert.ok(requests()>0);
   }finally{await page.close()}
  }
 });

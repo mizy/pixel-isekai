@@ -1,0 +1,629 @@
+{
+  "results": [
+    {
+      "width": 844,
+      "mode": "core",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 12,
+        "cast": 0.9166666666666664,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          980
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "end": {
+        "hp": 45,
+        "life": 148,
+        "lock": 12,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          989
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 844,
+      "mode": "core",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 12,
+        "cast": 0.9499999999999998,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          980
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "end": {
+        "hp": 60,
+        "life": 148,
+        "lock": 12,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1003.1999999999987
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 844,
+      "mode": "ring",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 32,
+        "cast": 0.9499999999999998,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1000
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "end": {
+        "hp": 45,
+        "life": 148,
+        "lock": 32,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1009
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 844,
+      "mode": "ring",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 32,
+        "cast": 0.9666666666666666,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1000
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "end": {
+        "hp": 60,
+        "life": 148,
+        "lock": 32,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          980.0000000000011
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 568,
+      "mode": "core",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 12,
+        "cast": 0.8999999999999997,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          980
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "end": {
+        "hp": 45,
+        "life": 148,
+        "lock": 12,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.3833333333333333,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          989
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 568,
+      "mode": "core",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 12,
+        "cast": 0.9666666666666666,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          980
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "end": {
+        "hp": 60,
+        "life": 148,
+        "lock": 12,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1003.1999999999987
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            12
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 568,
+      "mode": "ring",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 32,
+        "cast": 0.9499999999999998,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1000
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "end": {
+        "hp": 45,
+        "life": 148,
+        "lock": 32,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1009
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "materialRequests": 1
+    },
+    {
+      "width": 568,
+      "mode": "ring",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "life": 148,
+        "dir": [
+          0,
+          1
+        ],
+        "damage": 15,
+        "skin": "stone_guardian",
+        "ordinary": "goblin",
+        "source": "http://127.0.0.1:64705/assets/monsters/rigs/stone_guardian-690dfc7cb34b.png",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "ring_windup",
+          "attack",
+          "ring_attack",
+          "hurt",
+          "death",
+          "stone_recover",
+          "slam_windup",
+          "slam_attack",
+          "recovery"
+        ]
+      },
+      "lock": {
+        "hp": 60,
+        "life": 148,
+        "lock": 32,
+        "cast": 0.9666666666666666,
+        "attack": 0,
+        "cd": 0,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1000
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "end": {
+        "hp": 60,
+        "life": 148,
+        "lock": 32,
+        "cast": 0,
+        "attack": 0,
+        "cd": 1.4,
+        "home": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          980.8000000000011
+        ],
+        "actor": {
+          "creature": "stone_guardian",
+          "lock": [
+            0,
+            32
+          ]
+        }
+      },
+      "materialRequests": 1
+    }
+  ],
+  "errors": []
+}

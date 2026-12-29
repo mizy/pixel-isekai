@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { installAtlasProbe } from '../e2e/creature-quality-probe.mjs';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 
 function resources() {
@@ -88,6 +90,38 @@ test('a corrupted texture must be delivered to each page that tests a fallback',
   }
   assert.deepEqual(errors, ['No corrupted texture delivered for wolf_king']);
   await assert.rejects(observeCreaturePage(new EventEmitter(), [], '*'), /Invalid creature/);
+});
+
+test('only a selected native encounter gets credit for its candidate texture', async t => {
+  const previous = process.env.DOT_QUALITY_ATLAS;
+  t.after(() => {
+    if (previous === undefined) delete process.env.DOT_QUALITY_ATLAS;
+    else process.env.DOT_QUALITY_ATLAS = previous;
+  });
+  const bandit = 'bandit_leader', wolf = 'rift_claw_wolf';
+  let deliver;
+  const page = {route(pattern, handler) {
+    assert.equal(pattern, '**/rigs/bandit_leader-*.png');
+    deliver = handler;
+  }};
+  delete process.env.DOT_QUALITY_ATLAS;
+  const normal = await installAtlasProbe(page, bandit, true, false, [wolf]);
+  assert.equal(normal(), 0);
+  process.env.DOT_QUALITY_ATLAS = fileURLToPath(new URL('../../art-source/creatures/bandit_leader/parts.png', import.meta.url));
+  await assert.rejects(installAtlasProbe(page, bandit, true, false, [wolf]), /encounter selection/);
+  await assert.rejects(installAtlasProbe(page, bandit, true, wolf), /healthy native/);
+  await assert.rejects(installAtlasProbe(page, bandit, false, false), /healthy native/);
+  assert.equal(deliver, undefined);
+  const requests = await installAtlasProbe(page, bandit, true, false, [wolf, bandit]);
+  await assert.rejects(deliver({fulfill() {throw Error('interrupted')}}), /interrupted/);
+  assert.equal(requests(), 0);
+  await deliver({fulfill({contentType,body}) {
+    assert.equal(contentType, 'image/png');
+    assert.equal(body.toString('ascii', 1, 4), 'PNG');
+  }});
+  assert.equal(requests(), 1);
+  assert.equal(requests(bandit), 1);
+  assert.equal(requests(wolf), 0);
 });
 
 test('the browser trial reports page, console and network errors, ignoring successful requests', async () => {
