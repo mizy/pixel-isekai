@@ -275,6 +275,7 @@ await withCreaturePreview(async ({server,browser})=>{
    await walk(8.5,5);
    await interact();
    assert.equal((await studio()).room,'gallery');
+   assert.deepEqual(await challengeLabels(),['◆ 挑战']);
    await snap('gallery');
    const feet=(x,y)=>walk((x-8)/16,(y-8)/16);
    const fight=async(name,x,y)=>{
@@ -286,6 +287,8 @@ await withCreaturePreview(async ({server,browser})=>{
         echo:g.valley.monsters.filter(x=>x.name==='纸影').map(x=>({hp:x.hp,dead:x.dead,damage:x.dmg}))};
      });
      const record=async(label)=>{const state=await observe();await snap(label);bossProof.push({label,...state});return state;};
+     assert.match((await read()).story,/开战/);
+     assert.deepEqual(await challengeLabels(),[]);
      if(studioNative)await record(name+'-before');
      await interact();
      const enemy=()=>page.evaluate(()=>{
@@ -360,14 +363,19 @@ await withCreaturePreview(async ({server,browser})=>{
     const pre=await sceneSnap('ending-before-reload');
     assert.equal(pre.room,'finale');
     assert.match(pre.prompt,/回看结局/);
-    await page.reload();await page.waitForSelector('body[data-ready="1"]');await page.waitForTimeout(900);
-    await page.keyboard.press('Enter');await wait(()=>window.__pixelIsekai.game.mode==='play');
-    if(low)assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
+    const clearedLabels=await challengeLabels();
+    assert.deepEqual(clearedLabels,[]);
+    const continueSlot=async()=>{
+      await page.reload();await page.waitForSelector('body[data-ready="1"]');await page.waitForTimeout(900);
+      await page.keyboard.press('Enter');await wait(()=>window.__pixelIsekai.game.mode==='play');
+      if(low)assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
+    };
+    await continueSlot();
     if(sceneReview)await checkObjective('finale-reload','南门返回深厅');
     const post=await sceneSnap('ending-after-reload');
     assert.equal(post.room,'finale');assert.equal(post.choice,choice);assert.equal(post.mark,true);
     assert.match(post.prompt,/回看结局/);assert.equal(post.hp,pre.hp);
-    assert.deepEqual(await challengeLabels(),['◆ 再战']);
+    assert.deepEqual(await challengeLabels(),clearedLabels,'reloading must not add a second objective at the ending');
     assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
     assert.ok(Math.hypot(post.at[0]-pre.at[0],post.at[1]-pre.at[1])<4);
     await interact();await wait(()=>window.__pixelIsekai.game.mode==='dialogue');
@@ -382,12 +390,25 @@ await withCreaturePreview(async ({server,browser})=>{
       const g=window.__pixelIsekai.game;
       return g.pages.has(id)&&g.valley.monsters.length===0;
     },mark));
+    await interact();
+    assert.ok(await page.evaluate(id=>{
+      const g=window.__pixelIsekai.game;
+      return g.pages.has(id)&&g.valley.monsters.filter(m=>!m.dead&&m.fieldBoss==='unfinished_self').length===1;
+    },mark));
+    await snap('ending-rematch-started');
+    await continueSlot();
+    assert.equal((await studio()).monsters,0);
+    assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
+    assert.deepEqual(await challengeLabels(),[]);
+    assert.equal((await read()).choice,choice);
    }
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'deep');
+   assert.deepEqual(await challengeLabels(),[]);
    if(sceneReview)await checkObjective('deep-return','南门返回展廊');
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'gallery');
+   assert.deepEqual(await challengeLabels(),[]);
    if(sceneReview)await checkObjective('gallery-return','南门返回首厅');
    if(sceneReview)await sceneSnap('gallery-east-return');
    await feet(112,120);

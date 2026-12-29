@@ -68,6 +68,61 @@ for(const choice of ['lamp','memory'])test(choice+' · studio transitions commit
 });
 
 const {fieldZones,STUDIO,VALLEY_GUARD_MARK,VALLEY_BRIDGE_MARK}=await load('data');
+function trialLabels(g){
+  const labels=[];
+  const ctx=new Proxy({
+    canvas:{width:844,height:390},
+    fillText(text){if(/^◆ (挑战|再战)$/.test(text))labels.push(text)},
+    createRadialGradient:()=>({addColorStop(){}}),
+    createLinearGradient:()=>({addColorStop(){}}),
+    measureText:()=>({width:20}),
+  },{get:(target,key)=>target[key]??(()=>{})});
+  g.renderOverlay(ctx);
+  return labels;
+}
+
+test('only uncleared rooms have a distant challenge marker, even after restoring a cleared visit',t=>{
+  const {g,runtime,writes}=setupRoom(t);
+  g.assets.portraitsHd={};
+  const move=(x,y)=>g.motion.relocate({x,y});
+  assert.ok(g.enterValley());
+  g.quests.restore({...g.quest,valleyChoice:'lamp'},'idle');
+  g.pages.defeatKnight();
+  g.motion.relocate(VALLEY.studio);assert.ok(g.crossStudio());
+  for(const [key,doorX,doorY,x,y] of [
+    ['gallery',144,88,144,120],['deep',327,104,240,190],['finale',423,144,240,190],
+  ]){
+    move(doorX,doorY);assert.ok(g.crossStudio());
+    assert.equal(g.valley.studio.room.key,key);
+    move(x+24,y);
+    assert.deepEqual(trialLabels(g),['◆ 挑战']);
+    assert.equal(g.valleyStoryPrompt(),null);
+    move(x,y);
+    assert.deepEqual(trialLabels(g),[]);
+    assert.match(g.valleyStoryPrompt(),/开战/);
+    assert.ok(g.interactValleyStory());
+    const boss=g.valley.monsters.find(m=>m.fieldBoss===STUDIO[key].boss);
+    runtime.advance(1/60,()=>g.damageMonster(boss,999,'sword'));
+    assert.ok(g.pages.has(STUDIO[key].mark));
+    move(x+24,y);
+    const cleared=trialLabels(g);
+    assert.deepEqual(cleared,[]);
+    g.applySave(normalizeSave(writes.at(-1)));
+    assert.equal(g.valley.monsters.length,0);
+    move(x+24,y);
+    assert.deepEqual(trialLabels(g),cleared,key);
+    assert.equal(g.valleyStoryPrompt(),null);
+    move(x+23.5,y);
+    assert.deepEqual(trialLabels(g),[]);
+    assert.match(g.valleyStoryPrompt(),/再战/);
+    assert.equal(g.valley.monsters.length,0);
+    assert.ok(g.interactValleyStory());
+    const rematch=g.valley.monsters.find(m=>m.fieldBoss===STUDIO[key].boss);
+    assert.ok(rematch&&!rematch.dead);
+    runtime.advance(1/60,()=>g.damageMonster(rematch,999,'sword'));
+  }
+});
+
 test('gallery guidance distinguishes an open door and a live rematch after reload', t=>{
   const {g,runtime,writes}=setupRoom(t);
   const hint=()=>g.questView().lines[0];
