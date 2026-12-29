@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright-core';import {preview} from 'vite';
+const repo=fileURLToPath(new URL('../../',import.meta.url));
+const server=await preview({root:repo,configFile:repo+'/vite.config.ts',preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({channel:'chrome',headless:true});
+const out=path.join(repo,'.verify/outdoor-088');fs.mkdirSync(out,{recursive:true});const receipt=[];const errors=[];
+try{for(const [width,height] of [[568,320],[844,390]]){const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});await p.evaluate(()=>{const g=window.__pixelIsekai.game;g.debugNewGame(0,true);g.debugSetDayHour(1,22);g.debugWarp(160,210);});await p.waitForTimeout(500);await p.waitForFunction(()=>window.__pixelIsekai.game.bannerT<=.1,null,{timeout:10000});
+const route=await p.evaluate(()=>{
+ const w=window.__pixelIsekai.game.world,corners=[[160,210],[160,217],[169,217],[169,222]].map(([x,z])=>[x*16+8,z*16+8]),cells=[];let sampled=0;
+ for(let i=1;i<corners.length;i++){
+  const a=corners[i-1],b=corners[i],steps=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2);
+  for(let k=0;k<=steps;k++) {const x=a[0]+(b[0]-a[0])*k/steps,y=a[1]+(b[1]-a[1])*k/steps;sampled++;if(w.circleBlocked(x,y,6))throw Error('blocked original road '+x+','+y);if(k%8===0)cells.push([x,y]);}
+ }
+ return {cells,corners,sampled,path:'existing main road south, east at junction, south central lane'};
+});
+const stick=await p.locator('#joystick').boundingBox(),cdp=await p.context().newCDPSession(p);const send=(type,dx=0,dy=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:stick.x+stick.width*(1+dx)/2,y:stick.y+stick.height*(1+dy)/2}]});const trace=[];const read=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game;return [g.player.x,g.player.y,g.mode,g.activeSceneId()]});async function walk(waypoints){await send('touchStart');try{for(const [x,y] of waypoints){let ok=false;for(let i=0;i<240;i++){const s=await read();assert.deepEqual(s.slice(2),['play','world']);trace.push(s.slice(0,2));const dx=x-s[0],dy=y-s[1],d=Math.hypot(dx,dy);if(d<3){ok=true;break;}const k=(d>12?.94:.5)/d;await send('touchMove',dx*k,dy*k);await p.waitForTimeout(20);}assert.ok(ok,'path did not reach '+x+','+y);}}finally{await send('touchEnd');await p.waitForTimeout(180);}}
+await p.screenshot({path:out+'/'+width+'-sign-start.png'});await walk(route.corners.slice(1));await p.screenshot({path:out+'/'+width+'-waystation-night.png'});await walk(route.corners.slice(0,-1).reverse());await p.screenshot({path:out+'/'+width+'-sign-return.png'});const end=await read();assert.ok(Math.hypot(end[0]-route.corners[0][0],end[1]-route.corners[0][1])<4);receipt.push({width,height,route,touchSamples:trace.length,end,debugWarps:1});await cdp.detach();await p.close();}
+assert.deepEqual(errors,[]);console.log('PASS 088 night road signage, before and return: two actual touch viewports, zero browser errors');}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({receipt,errors},null,2));await browser.close();await server.close()}
