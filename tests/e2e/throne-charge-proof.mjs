@@ -7,7 +7,11 @@ const results=[],errors=[];
 try{for(const [width,height] of [[568,320],[844,390]]){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
  p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ if(process.env.DOT_KING_TEXTURE==='broken')await p.route('**/rigs/goblin_king-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
  await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
+ const kingSkin=await p.evaluate(()=>{const g=window.__pixelIsekai.game;const s=Object.getOwnPropertySymbols(g.assets.sprites).map(s=>g.assets.sprites[s]).find(o=>o?.goblin);return {skin:s?.goblin_king?.kind??null,ordinary:s?.goblin?.kind??null,source:s?.goblin_king?.image.src??null,clips:s?.goblin_king?.rig.clips.map(c=>c.id)??[]};});
+ if(process.env.DOT_KING_TEXTURE){assert.equal(kingSkin.skin,process.env.DOT_KING_TEXTURE==='native'?'goblin_king':null);assert.equal(kingSkin.ordinary,'goblin');if(kingSkin.skin){assert.match(kingSkin.source,/goblin_king-/);for(const id of ['slam_windup','slam_attack','volley_windup','volley_attack','charge_windup','charge_attack','charge_stop','summon'])assert.ok(kingSkin.clips.includes(id),id);}}
+ 
  const attempts=[];let found=false;
  const snapshot=()=>p.evaluate(()=>{
   const g=window.__pixelIsekai.game,b=g.dungeon?.boss;
@@ -49,6 +53,7 @@ try{for(const [width,height] of [[568,320],[844,390]]){
     const stop=await snapshot();
     assert.equal(stop.boss.move,null);
     assert.ok(stop.boss.charge<=0 && Math.hypot(stop.boss.x-s.boss.x,stop.boss.y-s.boss.y)>0);
+    await p.screenshot({path:out+'/'+width+'-charge-stop.png'});
     attempts.push({i,start,trace,telegraph:s,motion,stop});
     found=true;
     break;
@@ -59,7 +64,7 @@ try{for(const [width,height] of [[568,320],[844,390]]){
   if(found)break;
   attempts.push({i,start,trace});
  }
- results.push({width,height,found,attempts});await p.close();
+ results.push({width,height,found,attempts,kingSkin});await p.close();
 }
 assert.deepEqual(errors,[]);
 for(const {width,found} of results)assert.ok(found,`No actual phase 3 charge observed at ${width}px`);
