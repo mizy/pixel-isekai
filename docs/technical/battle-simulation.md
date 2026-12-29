@@ -4,6 +4,8 @@
 
 ## P2 · 队伍风格与跨地图对抗
 
+运行 `pnpm simulate stone` 后打开[主角对石像守护者](http://127.0.0.1:5192/tools/replay/?example=stone)。这组短对战固定开阔地、铁剑与双方站位，可逐帧看蓄力、重砸与收势。
+
 运行 `pnpm simulate formation` 后打开[四人编队回放](http://127.0.0.1:5192/tools/replay/?example=formation)。默认开阔地演示时限 60 秒。主角护卫，妮可绕侧，米拉持弓，薇拉沿用仿真治疗策略。红队使用相同角色与装备，主角主动追击。切换跟随对象可查看最近的动作与战术。战斗跟随每半秒取最近一秒的命中或盾反，保留交手双方及目标周围 92 像素的单位，失去有效交锋后恢复全队构图。全局、自由和单人镜头独立。
 
 拟人档位控制反应，tactic 决定选敌，style 改变走位和出手机会。示例为 `{"type":"npc:nico","team":"blue","ai":"human","tactic":"focus","style":"flanker","weapon":"boxing_gloves"}`。旧配置省略 style 沿用原行为。只允许主角和居民使用 novice、human、expert 时指定以下风格。
