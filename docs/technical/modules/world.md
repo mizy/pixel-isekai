@@ -141,6 +141,12 @@ P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新
 
 验收：`node --test tests/integration/moon-deer-art.test.mjs`；`node tests/e2e/moon-deer-native-art.mjs /tmp/moon-deer-native` 启独立 Chrome / Vite，解码已进入 public 的 28 资源、检查与源透明度逐像素一致和预乘色差≤3/255，使用真实 world export 绘制原角色图集站位，三屏两个视角与批准的 PNG 美术预览对比。PNG/WebP 浏览器解码的取整导致少数通道差 5/255，平均约 0.102/255，验收保留 max≤6、>4样本≤100、每通道平均<0.2；不要宣称实际游戏入口已通过。正式运行仍需自然旧/新档进店、实际服务复原 HP/MP、离店回镇、跨区存读、PWA 缓存与性能验证。
 
+### 四室交互焦点只读查询（201–206）
+
+`world/index.ts` 公开 `interiorTargetAt(id: InteriorId, feet: Readonly<{x:number;y:number}>): InteriorTarget | null`。它只读取同一冻结布局、原服务半径与前侧条件；保留原门槛优先，其余按原每房间目标顺序。 `createInteriorRoom(id).target(feet)` 直接委托此函数，场景画师每帧用同一玩家脚点查询，既不持有选中 ID 也不推动行为。原碰撞格、区域 ID、入口、对话和存档不变。正确：`const focus = interiorTargetAt(id, playerFeet)`，传给画师的瞬时视觉输入；错误：独立算铃、炉或门的距离，或把画师焦点写入玩法和存档。原 346548 个整数脚点（四室含外围一像素）目标及半径5碰撞哈希与 6062b37 提取前逐位一致，额外验非整数半径、侧边及空地。
+
+同一 visual focus 只装饰真实对应对象：吧台短边与原汤盅、接待铃、实际告示板页角、原锻造侧反光、露娜讲页、实际出口门槛；皮普/格伦由场景画师在原角色精灵的边缘短暂显出轮廓。静态对象、非命中服务点和空地不显示新增提示。局部材质反馈无新提示、碰撞、灯光来源、奖赏或网络资源。低级画师的旧 motion 形状仍可供原纯美术测试使用，生产场景不再独立判断距离。见 `tests/integration/interior-target-focus.test.mjs` 与实际触屏 `tests/e2e/interior-focus-201-206.mjs`。
+
 ### 醉月鹿首层可走区域
 
 `createMoonDeerRoom()` 只读返回画幅尺寸、入口、交互目标和碰撞查询。地板、门宽、角色脚点与家具全部取自同一份布局。各家具仅按底部占地阻挡，柜台、墙面和桌面上缘可遮住后方角色。室外地格和室内家具分别提供实心点查询，共用 `movementCollision` 的八点采样与分轴移动。正常行走和室内存档恢复均使用半径 5。世界层不切换场景、不结算汤和任务。

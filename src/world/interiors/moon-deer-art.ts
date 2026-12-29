@@ -4,6 +4,8 @@ import guildSource from './morningstar-guild-layout.json';
 import smithySource from './morningstar-smithy-layout.json';
 import towerSource from './star-tower-layout.json';
 import type { InteriorId } from '../../data';
+import type { InteriorTarget } from './interior-target-types';
+import { paintInteriorFocus } from './interior-focus';
 export type InteriorArtImage = Readonly<{ img: CanvasImageSource; logicalWidth: number; logicalHeight: number; artWidth: number; artHeight: number; pad:number; anchor: Readonly<{x:number;y:number}> }>;
 export type InteriorArtImages = Readonly<Record<string, InteriorArtImage>>;
 export type InteriorArtActor = Readonly<{ x:number; y:number; paint(ctx:CanvasRenderingContext2D):void }>;
@@ -12,7 +14,7 @@ type Rect = readonly [number,number,number,number];
 type Placement = Readonly<{id:string;art?:string;at:Point;scale?:number;top?:readonly Placement[]}>;
 // A visual variant never changes a physical prop ID or owner footprint.
 const visualId=(p:Placement)=>p.art??p.id;
-type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean;forgeNear?:boolean}>;
+type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean;forgeNear?:boolean;focus?:InteriorTarget|null}>;
 export type InteriorArtLayout = Readonly<{
  id:InteriorId;scope:string;logicalTileSize:number;hdScale:number;canvasSize:Point;previewOffset:Point;floor:Rect;door:Readonly<{at:Point;width:number}>;entry:Point;service:Point;actors:Readonly<Record<string,Point>>;
  walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];
@@ -77,7 +79,7 @@ function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,l
   const id=visualId(d),[x,y]=d.at,s=d.scale??1;
   if(id==='guild_compass_banner'&&motion)hangingCloth(c,asset(images,id),x,y,s,motion.time);
   else put(c,images,id,x,y,s);
-  if(motion)interiorDetail(c,id,x,y,s,motion.time);
+  if(motion){interiorDetail(c,id,x,y,s,motion.time);paintInteriorFocus(c,motion.focus,id,x,y,s,motion.time);}
  }
 }
 /** Small room-local movement derived from the existing source sprite.
@@ -165,7 +167,7 @@ function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtI
   const p=n.prop,[x,y]=p.at,s=p.scale??1,id=visualId(p),a=asset(images,id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');
   if(id==='tower_v2_armillary'&&motion)armillary(c,a,x,y,s,motion.time);
   else put(c,images,id,x,y,s);
-  if(motion){propMotion(c,id,x,y,motion);interiorDetail(c,id,x,y,s,motion.time);}
+  if(motion){propMotion(c,id,x,y,motion);interiorDetail(c,id,x,y,s,motion.time);paintInteriorFocus(c,motion.focus,id,x,y,s,motion.time);}
   for(const t of p.top??[]){
    const tid=visualId(t);
    if(tid==='guild_v2_desk_bell'&&motion?.receptionNear){
@@ -175,21 +177,22 @@ function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtI
     c.save();c.translate(tx,ty);c.rotate(pulse*.06);put(c,images,tid,0,0,t.scale??1);c.restore();
    }else if(tid==='tower_v2_open_tome'&&motion)pageEdge(c,asset(images,tid),...t.at,t.scale??1,motion.time);
    else put(c,images,tid,...t.at,t.scale??1);
-   if(motion)interiorDetail(c,tid,...t.at,t.scale??1,motion.time);
+   if(motion){interiorDetail(c,tid,...t.at,t.scale??1,motion.time);paintInteriorFocus(c,motion.focus,tid,...t.at,t.scale??1,motion.time);}
   }
  }
 }
 /** Front walls and a purely visual warm/cool light pass. */
-function paintInteriorForeground(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout):void{
+function paintInteriorForeground(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,motion?:InteriorArtMotion):void{
  const [west,north,w,h]=layout.floor,east=west+w,south=north+h,door=layout.door,[dx]=door.at;
  for(const [l,r] of [[west,dx-door.width/2],[dx+door.width/2,east]]){c.save();c.beginPath();c.rect(l,south-25,r-l,35);c.clip();for(let x=l;x<r;x+=64)put(c,images,'wall_foreground_cutaway',x+32,south+7);c.restore();}
  rect(c,dx-door.width/2,south,door.width,7,'#dbc29b');rect(c,dx-door.width/2,south,door.width,2,'#edd8b3');
+ if(motion)paintInteriorFocus(c,motion.focus,'door_threshold',dx,south,1,motion.time);
  c.save();c.globalCompositeOperation='screen';for(const light of layout.lights){const [x,y]=light.at,r=light.radius,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,light.color);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}c.restore();
 }
 /** Pixels are drawn through the caller's camera and scale. All gameplay remains
  * with the area/session owner; this function is an art-only composition. */
 export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion,facade?:HTMLImageElement|null):void{
- for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,motion,facade);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout);c.restore();
+ for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,motion,facade);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout,motion);c.restore();
 }
 export const paintMoonDeerBase=(c:CanvasRenderingContext2D,images:InteriorArtImages)=>paintInteriorBase(c,images,MOON_DEER_ART_LAYOUT);
 export const paintMoonDeerFurnishings=(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[])=>paintInteriorFurnishings(c,images,MOON_DEER_ART_LAYOUT,actors);
