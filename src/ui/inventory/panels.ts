@@ -65,9 +65,15 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
   const h = v.hero;
   if (!h) return;
 
-  portrait(c,a,p,h.actor,104,143,150);
-  tile(p,[36,230,136,23],j.header);
-  p.label(h.outfitName ?? '旅者',104,234,12,j.foil,'center');
+  portrait(c,a,p,h.actor,104,122,126);
+  tile(p,[20,190,168,63],j.header);
+  const worn = v.equips.filter(e=>e.equipped && (e.slot==='衣服'||e.slot==='裤子')).map(e=>e.name);
+  p.label(worn.join(' · ') || (h.outfitName ?? '旅者'),104,195,11,j.foil,'center');
+  if(v.attributes) {
+    const {strength,agility,intellect,vitality,luck}=v.attributes;
+    p.label('力量 '+strength+'   敏捷 '+agility+'   智力 '+intellect,104,214,10,ink,'center');
+    p.label('体质 '+vitality+'   幸运 '+luck,104,232,10,teal,'center');
+  }
   p.label('旅者  Lv.' + h.level, 219, 53, 14, accent);
   p.label('经验 ' + h.exp + ' / ' + h.expNext, 461, 56, 11, muted, 'right');
   const bar = (y: number, title: string, value: number, max: number, color: string) => {
@@ -79,22 +85,32 @@ function role(c: CanvasRenderingContext2D, a: Assets, p: Paint, v: InventoryView
   bar(80, '生命', h.hp, h.maxHp, j.loss);
   bar(101, '魔力', h.mp, h.maxMp, teal);
   p.label('攻击 ' + h.swordDmg + '     火球 ' + h.fireDmg + '     击杀 ' + h.kills, 219, 123, 11, ink);
-  p.label('可用技能点  ×' + h.skillPoints, 219, 145, 11, teal);
-  (['power', 'guard'] as const).forEach((key, i) => {
-    const rank = v[key] ?? 0;
-    const title = (v.pending === key ? '确认' : v.touch ? '' : i ? 'D ' : 'A ') + (i ? '防御' : '攻击');
-    p.button(
-      A.attribute(i),
-      title + '  ' + (rank >= 3 ? '已满' : rank + ' → ' + (rank + 1)),
-      rank < 3 && h.skillPoints > 0,
-    );
-  });
-  if (v.pending) p.button(A.cancel, '撤销', false);
-  else {
-    const gear = kitBonus(v.kit?.bag);
-    p.label('总防御 '+((v.guard??0)+gear.guard)+' · 最低受伤 1 · 衣裤回蓝 +'+gear.mana+'/秒', 219, 226, 10, muted);
-    p.label(relicLabel(v.relicSet, true), 219, 244, 11, v.relicSet?.bonus ? accent : teal);
+  const gear = kitBonus(v.kit?.bag);
+  const { guard, speed, mana } = v.worn ?? {
+    guard: (v.guard??0)+(v.growth?.guard??0)+gear.guard, speed: Math.round(gear.movement*100), mana: gear.mana,
+  };
+  p.label('防御 '+guard+'     移速 +'+speed+'%     回蓝 '+mana+'/秒',219,142,10,muted);
+  if(v.growth) {
+    const {share,weapon,spell,guard}=v.growth;
+    const top=Math.max(...share);
+    const habit=top>0.5?['武技','施法','防守'][share.indexOf(top)]:'均衡';
+    p.label('近期 · '+habit,219,164,11,accent);
+    p.label('自动成长',461,164,10,muted,'right');
+    const colors=[j.foil,j.quality.稀有,j.gain];
+    let left=0;
+    for(const [i,bonus] of [weapon,spell,guard].entries()){
+      const right=left+share[i];
+      const x=Math.round(left*242),w=Math.round(right*242)-x;
+      if(w)p.fill(219+x,181,w,5,colors[i]);
+      p.label(['武技','施法','防守'][i]+' +'+bonus,219+i*85,192,11,colors[i]);
+      left=right;
+    }
   }
+  const legacy=(v.power||v.guard)?'旧修行  攻+'+(v.power??0)+' 防+'+(v.guard??0):'技能页可强化招式';
+  p.label(legacy, 219,219,10, muted);
+  p.label('技能点 ×'+h.skillPoints,461,219,10,teal,'right');
+  p.label(relicLabel(v.relicSet, true), 219, 241, 11, v.relicSet?.bonus ? accent : teal);
+
 }
 
 export function drawInventoryPanel(c: CanvasRenderingContext2D, a: Assets, v: InventoryView, _time: number) {

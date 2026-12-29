@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
+import { clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { ST } from '../../story';
 import { CLOAK_HP_BONUS } from '../../characters';
@@ -136,7 +136,7 @@ export function createInteraction(
     const p = session.player;
     session.burst(p.x, p.y - 14, '#ffe89a', 14);
     session.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 三段连击已解锁`, COLOR.cyan);
-    session.addToast('技能槽 3（U）「跳斩」已解锁 · 更多武器可在行囊装备页点武器行购买/切换', '#ffd27a');
+    session.addToast('跳起后按普攻可接跳斩 · 在行囊的装备页切换武器', '#ffd27a');
     session.addToast(`当前：挥斩伤害 ${session.swordDamage()} · 金币 ${session.items.coin}`, COLOR.text);
     session.audio.play('trade');
     session.reconcileProgress();
@@ -157,7 +157,7 @@ export function createInteraction(
     session.gear.grantCloak();
     session.story.buyOutfit();
     const p = session.player;
-    session.vitals.equipCloak(p.level);
+    session.vitals.equipCloak(p.level,clothingBenefits(session.equipment.kit).hp);
     session.burst(p.x, p.y - 14, '#7fe7ff', 16);
     session.burst(p.x, p.y - 14, '#b9b2ff', 10);
     session.addToast(`换上了冒险者行头（-${OUTFIT_PRICE} 金币）· 生命上限 +${CLOAK_HP_BONUS}`, COLOR.cyan);

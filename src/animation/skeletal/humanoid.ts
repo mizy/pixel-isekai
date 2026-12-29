@@ -86,7 +86,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     const pt = world(j);
     layers.push({
       name,
-      part,
+      part: p.clothing && skin.dress ? skin.dress(part, p.clothing) : part,
       ...pt,
       rotation: sign * j.angle,
       scaleX: sign * unit,

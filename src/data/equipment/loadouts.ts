@@ -46,4 +46,4 @@ export function readLoadouts(raw:unknown,owned:readonly WeaponId[],bag:Bag):Load
   if(out.A||out.B)return Object.freeze(out);
 }
 
-export type KitView = Readonly<{tone?:BrushTone;loadouts?:Loadouts;bag:Kit; selected:number; gel:number; pending?:KitAction}>;
+export type KitView = Readonly<{reforge?:readonly import('./reforge').ReforgeOption[];tone?:BrushTone;loadouts?:Loadouts;bag:Kit; selected:number; gel:number; pending?:KitAction}>;

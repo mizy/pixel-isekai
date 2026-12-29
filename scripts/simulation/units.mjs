@@ -1,6 +1,6 @@
 import { styles } from './formation.mjs';
 import { readGear } from './loadout.mjs';
-import { BOOTS_SPEED_BONUS } from '../balance/runtime.mjs';
+import { equipmentSpeed } from '../balance/runtime.mjs';
 import { profiles } from './human.mjs';
 import { data as D, chars, world, builds, rank, levels } from './rules.mjs';
 export const species = ['slime', 'goblin', 'forest_wolf', 'eraser', ...Object.keys(D.WILD)];
@@ -79,13 +79,20 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       throw Error('Invalid movement input');
     const level = integer(s.level ?? 5, 1, levels, 'level'),
       gear = readGear(s.gear),
-      maxHp = chars.playerMaxHp(level, !!gear?.cloak);
+      clothing = D.clothingBenefits(gear?.kit),
+      maxHp = chars.playerMaxHp(level, !!gear?.cloak,clothing.hp);
     if (
       s.tactic !== undefined &&
       (!Object.hasOwn(profiles, policy) || !['focus', 'cover', 'duelist'].includes(s.tactic))
     )
       throw Error('Tactics require autonomous human reaction AI');
+    const practice = D.readPractice(s.practice,level);
+    if (s.practice!==undefined && !practice) throw Error('Invalid practice history');
     const stats = weapon(s);
+    const serial = s.roll ? (s.roll === 'fang' ? D.SPEAR_CAPACITY + 1 : 1)
+      : s.hunt ? D.HUNT_START : s.affix ? D.COPY_START : undefined;
+    if (s.deed !== undefined && (!serial || s.refine !== D.MAX_REFINE || !D.isWeaponDeed(stats.id, s.deed)))
+      throw Error('Invalid weapon deed');
     const ranged = stats.family === 'bow';
     const auto =
       level === 1
@@ -133,6 +140,8 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       portrait: npc?.portrait,
       level,
       weapon: stats,
+      ...(serial ? { weaponRecord: { serial, rank: s.refine ?? 0, deed: s.deed } } : {}),
+      ...(practice && {practice}),
       gear,
       tactic: s.tactic,
       style: s.style,
@@ -146,8 +155,8 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         0,
         {
           sprint: true,
-          boots: gear?.boots ? BOOTS_SPEED_BONUS : 0,
-          stepBonus: ranks.step * 0.06,
+          boots: equipmentSpeed(gear?.boots, gear?.kit),
+          stepBonus: D.footworkSpeed(ranks.step),
           attacking: false,
         },
         1,
@@ -166,6 +175,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
     if (
       [
         'gear',
+        'practice',
         'guard',
         'step',
         'tactic',
@@ -175,6 +185,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         'rewrite',
         'input',
         'weapon',
+        'deed',
         'refine',
         'hunt',
         'roll',

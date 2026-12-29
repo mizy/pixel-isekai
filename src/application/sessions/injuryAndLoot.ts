@@ -1,6 +1,6 @@
 import { receiveStrike } from './receiveStrike';
 import { sessionPort } from './ports';
-import { present, contactFeedback, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
+import { present, contactFeedback, weaponFlourish, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
 import { resolveMonsterHit, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
 import { contactSurface, armorStyle, HUNT_WEAPONS, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
@@ -10,7 +10,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['progression','actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'addShake', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
@@ -22,6 +22,7 @@ export function createInjuryAndLoot(
   session: Pick<
     PlayState,
     | 'actions'
+    | 'progression'
     | 'gear'
     | 'particles'
     | 'pages'
@@ -95,6 +96,16 @@ export function createInjuryAndLoot(
         const {arc:a}=contactFeedback(e);
         session.spawnSlashArc(a.x, a.y, a.angle, a.radius, a.sweep, a.color, a.accent, a.maxT, a.kind);
       }),
+      onDamage(e => {
+        if (!e.flourish) return;
+        for (const a of e.flourish.arcs)
+          session.spawnSlashArc(a.x, a.y, a.angle, a.radius, a.sweep, a.color, a.accent, a.maxT, a.kind, a.reverse);
+        if (e.flourish.first) {
+          const { name, serial, color } = e.flourish;
+          session.addFloater(e.x, e.y - 65, '「' + name + '」', color);
+          session.addToast('武器 #' + serial + ' 获名「' + name + '」', color);
+        }
+      }),
       onDamage(e => session.burst(e.x, e.y - 10, e.burstColor, e.particles)),
       onDamage(e => { if (e.source !== 'sword' && e.source !== 'skill' && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
       onDamage(e => { if (e.crit) session.burst(e.x, e.y - 14, '#fff3b0', 6); }),
@@ -106,7 +117,7 @@ export function createInjuryAndLoot(
     m: Readonly<Monster>,
     dmg: number,
     source: 'sword' | 'fire' | 'ice' | 'skill',
-    opts: ImpactOptions = {},
+    opts: ImpactOptions & {practice?:import('../../progression').PracticeAction} = {},
   ): number | 'queued' | null {
     const scene = listeners;
     if (!scene || m.dead || !Number.isFinite(dmg) || dmg <= 0 ||
@@ -128,15 +139,21 @@ export function createInjuryAndLoot(
     dmg = amount;
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision, ...(opts.launch && {launch:true}) })) return null;
+    if (opts.practice) session.progression?.training.credit(opts.practice);
+    const proof = source === 'sword' && opts.practice && dmg > 0
+      ? session.actions?.weaponContact?.(opts.practice, m, !!impact.defeat) : undefined;
+    const earned = proof?.first && session.gear.awardWeapon(proof.item, proof.deed);
+    const flourish = proof && (!proof.first || earned) ? weaponFlourish(proof, session.player, x, y) : undefined;
     if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
     const note = impact.defeat && !session.valley ? session.pages?.observe(m.kind) : undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     else if (session.inDungeon && m.role === 'boss' && !m.bossActive) session.engageBoss(m);
     if (impact.defeat === 'monster') session.killMonster(m);
     if (scene === listeners && scene) {
+      if (earned) session.saveNow();
       if (note) present(() => session.addToast('画册收录 · ' + note));
       const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
-      const event = Object.freeze({ x, y, dmg, source, surface:Object.freeze(contactSurface(m)), ...style });
+      const event = Object.freeze({ x, y, dmg, source, ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
       notifying = true;
       try {
         for (const [listener, token] of [...scene]) {
@@ -225,7 +242,7 @@ export function createInjuryAndLoot(
     const pool = m.fieldBoss === 'slime_king' || m.fieldBoss === 'moon_water_demon' ? 'wind'
       : m.fieldBoss === 'stone_guardian' ? 'edge'
       : m.wolfKing ? 'wolfKing' : 'elite';
-    const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot, pool) : undefined;
+    const find = m.elite && !inDungeon ? session.gear.collectSpear(session.rng.loot, pool, pool === 'elite' ? 'elite' : 'boss') : undefined;
     const full = !find && m.elite && !inDungeon && session.gear.spearFull();
     // Only these pools guarantee a duplicate-eligible ordinary spear. Never remove an owned item.
     const salvage = full && (pool === 'wind' || pool === 'edge') &&
@@ -306,6 +323,7 @@ export function createInjuryAndLoot(
     }
     if (impact.lethal) {
       session.particles?.stopCharge?.();
+      session.progression?.training.clear();
       session.mode = 'dead';
       session.deathT = 0;
       session.deathInDungeon = session.inDungeon;

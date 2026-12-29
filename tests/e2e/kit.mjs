@@ -25,7 +25,8 @@ try{
     const read=()=>page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
       return {kit:g.buildInventory().kit,atk:g.swordDamage(),fire:g.fireballDamage(),mp:g.mpRegenRate(),
-        msg:g.panelMsg,coin:g.items.coin,level:g.player.level};
+        msg:g.panelMsg,coin:g.items.coin,level:g.player.level,hp:g.player.hp,maxHp:g.player.maxHp,
+        attributes:g.buildInventory().attributes,growth:g.player.growth};
     });
     // Position the first encounter and pre-damage the real boss. Attack and settlement use live input.
     await page.evaluate(()=>{
@@ -54,6 +55,10 @@ try{
     assert.equal(base.kit.bag.items[0].style,'银鬃甲');
     assert.equal(base.kit.bag.marks,1);
     await tap(36,161);await tap(292,186);
+    const armor=await read();
+    assert.equal(armor.maxHp-base.maxHp,4);
+    assert.equal(armor.hp,base.hp);
+    assert.equal(armor.attributes.vitality,1);
     assert.equal((await read()).kit.bag.armor,1,JSON.stringify(await read()));
     await tap(126,81);await tap(207,162);await tap(300,183);await tap(305,127);
     const made=await read();
@@ -64,6 +69,8 @@ try{
     await tap(300,232);await tap(355,127);
     const up=await read();
     assert.equal(up.kit.bag.items[1].rank,1,JSON.stringify(up));
+    assert.equal(up.attributes.luck,2);
+    assert.deepEqual(up.growth,base.growth);
     const target=up.kit.bag.items.find(i=>i.traits.haste!==10);
     if(target){
       await tap(target.slot===1?80:126,81);await tap(36,162);
@@ -85,10 +92,12 @@ try{
       g.debugPlay();g.fadeIn=0;
       const m=window.king=g.monsters.find(m=>m.name.includes('银鬃狼王'));
       g.debugWarp((m.x-8)/16-1,(m.y-8)/16);
-      return {bag,atk:g.swordDamage(),hp:m.hp,player:g.player.hp};
+      return {bag,atk:g.swordDamage(),hp:m.hp,player:g.player.hp,limit:g.player.maxHp,attributes:g.buildInventory().attributes};
     });
     assert.deepEqual(result.bag,worn.kit.bag);
     assert.equal(result.atk,worn.atk);
+    assert.deepEqual(result.attributes,worn.attributes);
+    assert.equal(result.limit,worn.maxHp);
     await attack();
     await page.waitForFunction(hp=>window.king.hp<hp,result.hp,{timeout:5000});
     const damage=await page.evaluate(hp=>hp-window.king.hp,result.hp);
@@ -113,7 +122,7 @@ try{
     const stars=await read();
     const bag=stars.kit.bag;
     assert.deepEqual([bag.armor,bag.ring],[3,4]);
-    assert.equal(stars.fire,7+Math.floor((stars.level-1)/2)+3+
+    assert.equal(stars.fire,7+Math.floor((stars.level-1)/2)+stars.growth.spell+3+
       bag.items.slice(2).reduce((s,i)=>s+Math.ceil(i.traits.haste/4),0));
     await shot('ember');
     await tap(209,162);await tap(410,185);await tap(413,124);

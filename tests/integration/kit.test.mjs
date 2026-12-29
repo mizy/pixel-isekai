@@ -156,3 +156,105 @@ test('旧档衣裤按真实槽号分开穿脱，跨栏撤销分解且不改护�
   assert.equal(g.equipment.outfit,original.equipment.outfit);
   assert.deepEqual(g.equipment.kit.items,kit.items);
 });
+
+test('穿衣与强化只改变生命上限，卸衣不回血，写盘失败还原被截断的当前血量',t=>{
+  const {g,tap}=menu(t);
+  const base=g.player.maxHp;
+  tap(300,180);tap(300,125);
+  tap(288,185);
+  assert.equal(g.player.maxHp,base+4);
+  assert.equal(g.player.hp,base);
+  tap(300,230);tap(350,125);
+  tap(300,230);tap(350,125);
+  assert.equal(g.player.maxHp,base+12);
+  assert.equal(g.player.hp,base);
+  assert.equal(g.buildInventory().attributes.vitality,3);
+  g.vitals.refill();
+  g.slots={writeSlot:()=>false};
+  tap(288,185);
+  assert.match(g.panelMsg,/保存失败/);
+  assert.equal(g.equipment.kit.armor,1);
+  assert.deepEqual([g.player.hp,g.player.maxHp],[base+12,base+12]);
+  g.slots={writeSlot:()=>true};
+  tap(288,185);
+  assert.deepEqual([g.player.hp,g.player.maxHp],[base,base]);
+  for(let i=0;i<3;i++){tap(288,185);tap(288,185)}
+  assert.deepEqual([g.player.hp,g.player.maxHp],[base,base]);
+  assert.equal(g.buildInventory().attributes.vitality,0);
+});
+
+test('衣裤重铸可以取消，真实保存失败归还材料，成功仅收一次，选词与确认不重叠',t=>{
+  let click,draws=0;
+  const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false},()=>{draws++;return .999});
+  g.gear.collectKit('星火甲',()=>1.5/960); // mask 101, attack 1 and mana 0.1
+  assert.equal(g.equipment.kit.items[0].traits.attack,1);
+  g.debugPanel(2);
+  const tap=(x,y)=>{click={x,y};g.updatePanel(0)};
+  tap(80,78);tap(36,162);tap(288,185);
+  const before=g.gear.read(),funds=g.items;
+  const choose=()=>{tap(411,232);tap(327,183);tap(295,129)};
+  choose();
+  assert.equal(g.gear.pendingWork(),'reroll:attack');
+  tap(295,129);
+  assert.equal(g.gear.pendingWork(),undefined);
+  choose();tap(293,235);tap(311,235);
+  assert.equal(g.gear.pendingWork(),undefined);
+  assert.equal(draws,0);
+  assert.deepEqual(g.items,funds);
+  g.slots={writeSlot:()=>false};
+  choose();tap(415,235);
+  assert.match(g.panelMsg,/保存失败/);
+  assert.equal(draws,1);
+  assert.deepEqual(g.gear.read(),before);assert.deepEqual(g.items,funds);
+  g.slots={writeSlot:()=>true};
+  choose();tap(415,235);
+  assert.equal(draws,2);
+  assert.equal(g.items.coin,funds.coin-4);
+  assert.equal(g.items.gel,funds.gel-1);
+  assert.equal(g.equipment.kit.marks,before.equipment.kit.marks);
+  const selected=g.equipment.kit.items[0],original=before.equipment.kit.items[0];
+  assert.deepEqual(selected,{...original,traits:{...original.traits,attack:2}});
+  assert.equal(g.equipment.kit.armor,1);
+});
+
+test('收起武器后可确认整套穿戴，按目标武器判断战技，取消与写盘失败均保留空手',t=>{
+  const {g,tap}=menu(t);
+  const skills=['jump_slash','parry','dodge'];
+  assert.ok(g.gear.setLoadout('A',skills));
+  const weapon=g.equipment.weapon;
+  assert.ok(g.gear.toggleWeapon());
+  const empty=g.gear.read(),old=g.progression.read();
+  tap(304,232);tap(302,232);
+  assert.equal(g.gear.pendingWork(),'useA');
+  tap(350,234);
+  assert.equal(g.gear.pendingWork(),undefined);
+  assert.deepEqual(g.gear.read(),empty);
+  g.slots={writeSlot:()=>false};
+  tap(302,232);tap(350,126);
+  assert.match(g.panelMsg,/还原/);
+  assert.deepEqual(g.gear.read(),empty);
+  assert.deepEqual(g.progression.read(),old);
+  g.slots={writeSlot:()=>true};
+  tap(302,232);tap(350,126);
+  assert.equal(g.equipment.weapon,weapon);
+  assert.equal(g.equipment.sheathed,false);
+  assert.deepEqual(g.skillSlots,skills);
+});
+
+test('收起武器不能覆盖方案，换装不绕过等级或学习条件，提示具体缺失技能',t=>{
+  const {g,tap}=menu(t);
+  assert.ok(g.gear.setLoadout('A',['starlight','dodge','parry']));
+  assert.ok(g.gear.setLoadout('B',['parry','fire','dodge']));
+  assert.ok(g.gear.toggleWeapon());
+  const empty=g.gear.read(),prior=g.progression.read();
+  let writes=0;
+  g.slots={writeSlot(){writes++;return true}};
+  tap(304,232);
+  for(const [x,y,why] of [[302,185,/装备武器/],[302,232,/星辉护体/],[409,232,/火球术/]]){
+    tap(x,y);tap(350,126);
+    assert.match(g.panelMsg,why);
+    assert.deepEqual(g.gear.read(),empty);
+    assert.deepEqual(g.progression.read(),prior);
+    assert.equal(writes,0);
+  }
+});

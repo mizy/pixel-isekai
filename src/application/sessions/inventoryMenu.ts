@@ -3,7 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
-  BRUSH_TONES,COLOR, kitCost, armorStyle,
+  BRUSH_TONES,COLOR, clothingBenefits, isReforgeAction, reforgeText, kitCost, armorStyle,
   SPEAR_SALVAGE, COPY_START,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
@@ -16,7 +16,7 @@ import { NEXT_CANVAS_LINE } from '../../data';
 import { SKILL_KEYS, SkillKey, weaponChangeBlocked } from './rules';
 
 export const inventoryMenuPort = sessionPort(
-  ['activeMonsters','economy','rng','deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
+  ['vitals','activeMonsters','economy','rng','deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
     'input', 'addToast', 'pressed', 'saveNow', 'items', 'inventory', 'assignSkillSlot', 'tryUpgradeSkill',
     'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
@@ -27,6 +27,13 @@ export const inventoryMenuPort = sessionPort(
 export function createInventoryMenu(
   session: ReturnType<typeof inventoryMenuPort>,
 ) {
+  function saveEquipment() {
+    const undo=session.vitals.equipHealth(session.player.level,session.hasAdventurerOutfit(),clothingBenefits(session.gear.read().equipment.kit).hp);
+    if(session.saveNow())return true;
+    undo?.();
+    return false;
+  }
+
   function updatePanel(dt: number): void {
     void dt;
     const click = session.input.takeClick();
@@ -46,7 +53,7 @@ export function createInventoryMenu(
     for (const intent of intents) {
       if (intent.kind !== 'kitWork') session.gear.cancelWork();
       if (intent.kind !== 'removeConfirm') session.gear.cancelRemoval();
-      if (intent.kind !== 'upgrade' && intent.kind !== 'attribute') {
+      if (intent.kind !== 'upgrade') {
         session.progression.cancel();
         session.panelMsg = null;
       }
@@ -83,14 +90,18 @@ export function createInventoryMenu(
               }else if(saving){
                 if(!gear.setLoadout(key,prior.skillSlots))return session.setPanelMsg('请先持有并装备武器');
               }else{
-                if(set?.tone&&set.tone!=='neutral'&&!session.flags.rewriteUnlocked)
+                if(!set)return session.setPanelMsg('配装 '+key+' 为空 · 请重新保存');
+                if(set.tone&&set.tone!=='neutral'&&!session.flags.rewriteUnlocked)
                   return session.setPanelMsg('画笔未解锁 · 配装未变');
-                if(!set||set.skills.some(id=>!activeSkillUnlocked(id))||!gear.useLoadout(key))
-                  return session.setPanelMsg('缺少装备或技能未解锁');
-                session.progression.restore({...prior,skillSlots:set.skills});
+                // Confirming the saved set draws its weapon. Check skills against that hand, before committing anything.
+                const access={...skillAccess(),sword:before.ownedWeapons.includes(set.weapon)};
+                const missing=set.skills.find(id=>!isSkillUnlocked(ACTIVE_SKILL_RANK_KEY[id],access));
+                if(missing)return session.setPanelMsg(ACTIVE_SKILL_BY_ID[missing].name+'未解锁 · 配装未变');
+                if(!gear.useLoadout(key))return session.setPanelMsg('装备缺失 · 请重新保存配装 '+key);
+                session.progression.restore({skills:prior.skills,skillPoints:prior.skillPoints,skillSlots:set.skills});
               }
-              if(!session.saveNow()){
-                gear.restore(before);gear.selectKit(selected);session.progression.restore(prior);
+              if(!saveEquipment()){
+                gear.restore(before);gear.selectKit(selected);session.progression.restore({skills:prior.skills,skillPoints:prior.skillPoints,skillSlots:prior.skillSlots});
                 return session.setPanelMsg('写盘失败 · 配装已还原');
               }
               if(intent.kind==='brushTone')return session.setPanelMsg('画笔 · '+BRUSH_TONES[intent.tone].name+' · 下次施放生效');
@@ -103,14 +114,22 @@ export function createInventoryMenu(
             if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('金币不足或需预留主线费用');
             const payment=session.inventory.prepare(items);
             if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留衣裤':'金币或凝胶不足');
+            const roll=isReforgeAction(action)?gear.kitView(0).reforge.find(o=>o.action===action):undefined;
             const error=gear.workOnKit(action,session.rng.forge,intent.marked);
             if(error)return session.setPanelMsg(error);
             payment.apply();
-            if(!session.saveNow()){
+            if(!saveEquipment()){
               payment.rollback();
               gear.restore(before);
               gear.selectKit(selected);
               return session.setPanelMsg('保存失败，装备与材料已还原');
+            }
+            if(roll){
+              const next=gear.kitView(0).reforge.find(o=>o.action===action);
+              if(next){
+                const result=next.value===roll.value?'不变':reforgeText(roll)+' → '+reforgeText(next);
+                session.setPanelMsg('重铸 · '+next.label+' '+result);
+              }
             }
             session.audio.play('menu');
           };
@@ -215,19 +234,17 @@ export function createInventoryMenu(
           }
           break;
         }
-        case 'attribute':
         case 'upgrade': {
-          const key = intent.kind === 'attribute' ? intent.key : SKILL_KEYS[session.skillSel];
+          const key = SKILL_KEYS[session.skillSel];
           if (!key) break;
           const result = session.progression.allocate(key, skillAccess());
           if (result === 'preview') session.setPanelMsg('再按一次确认 · 切页撤销');
           else if (result === 'confirmed') {
-            const name = key === 'power' ? '剑攻' : key === 'guard' ? '防御' : session.skillNames()[key];
+            const name = session.skillNames()[key];
             session.setPanelMsg(`${name} · ${session.skills[key]}/${SKILL_MAX_RANK} · 剩余 ${session.skillPoints} 点`);
             session.audio.play('levelup');
             session.saveNow();
-          } else if (intent.kind === 'upgrade') session.tryUpgradeSkill(session.skillSel);
-          else session.setPanelMsg(result === 'max' ? '属性已满级' : '技能点不足');
+          } else session.tryUpgradeSkill(session.skillSel);
           break;
         }
         case 'alternate': session.weaponChoice = (session.weaponChoice + 1) % session.gear.optionCount(); break;

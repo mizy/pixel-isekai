@@ -12,7 +12,7 @@
 | 副作用与清理 | 更新槽位，不复制物品或直接改角色属性 |
 | 验收场景 | 未持有时换装失败且原装备保留 |
 
-## 武器与时装轮换
+## 武器与旧档形象
 
 每局创建一个 `gear = createEquipment()`。应用用 getter 将 `gear.read()` 的 equipment、ownedWeapons、levels 投影到原字段。快照及子对象均冻结，后续命令不会改变旧快照。重开调用 `reset()`，读档用 `restore({ equipment, ownedWeapons, levels })` 复制规范化的字段。没有全局状态或订阅。
 
@@ -20,9 +20,9 @@
 
 - `nextWeaponId(current, option)` 按同武器族原循环顺序后接其他武器族候选；数字 option 从零开始，D 循环候选，不要求买齐中间武器。预览和提交共用该顺序。
 - `planWeaponChange({ sword, current, option, owned })` 未持剑返回 `needsSword`。已持有目标时返回 `equip`，可购买的目标返回 `buy`。若持有列表缺少初始短剑，轮换到它时返回 `unchanged`，不发起购买。
-- `planOutfitChange('civil', true)` 返回 `adventurer`，再次切换回 `civil`。没有旧冒险装时返回 `null`。读档时仍用 `resolveOutfit` 处理无效或未持有的时装。
+- `planOutfitChange('civil', true)` 返回 `adventurer`，再次切换回 `civil`。没有旧冒险装时返回 `null`。读档时仍用 `resolveOutfit` 处理无效或未持有的旧形象。衣裤材质另由当前穿戴实例决定。
 
-菜单调用 `gear.cycleWeapon(option)` 或 `gear.cycleOutfit(hasAdventurerOutfit())`。领域按上述计划提交已持有的选择。返回 buy 时由应用发起交易，失败保留跳选状态。预览直接调用纯函数，不触发命令。
+武器轮换调用 `gear.cycleWeapon(option)`。`gear.cycleOutfit(hasAdventurerOutfit())` 只保留旧形象能力，不增加装备槽。领域按上述计划提交已持有的选择。返回 buy 时由应用发起交易，失败保留跳选状态。预览直接调用纯函数，不触发命令。
 
 ## 交易
 
@@ -40,7 +40,7 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 
 `gear.preview(option)`、`gear.optionSerial(option)` 和 `gear.cycleWeapon(option)` 使用相同的候选顺序。最多十个候选。存档以冻结的 instances、selectedSerial 为准，rolls 和 selected 为兼容投影。旧档按原列表去重，恢复时确定编号并保留已选词条。编号只在当前存档的实例存续期间有效，空位可复用。
 
-装备页调用 `gear.requestRemoval(serial)` 预览，`gear.pendingRemoval()` 查询。只允许未装备的普通长枪及新铸的铁剑、双刃副本，保护狼牙、当前武器和基础款。预览绑定当时的装备快照，不入档，切换面板或目标时调用 `gear.cancelRemoval()`。在模拟步结束的稳定写档阶段，应用检查选中位置并调用 `gear.confirmRemoval(serial)`，过期及重复确认无效。分解前通过 `inventory.prepare` 校验凝胶容量，确认成功才应用回收，奖励数量与确认页共用 `SPEAR_SALVAGE.gel`。写入失败时应用调用该次库存变更的 `rollback()` 与 `gear.restore(before)`，同时恢复库存和装备。此流程使用直接命令和查询，无新增订阅。
+装备页调用 `gear.requestRemoval(serial)` 预览，`gear.pendingRemoval()` 查询。允许未装备的普通长枪、再铸铁剑与双刃、编号猎装。保护锁定件、狼牙、当前武器和基础款。预览绑定当时的装备快照，不入档，切换面板或目标时调用 `gear.cancelRemoval()`。在模拟步结束的稳定写档阶段，应用检查选中位置并调用 `gear.confirmRemoval(serial)`，过期及重复确认无效。分解前通过 `inventory.prepare` 校验凝胶容量，确认成功才应用回收，奖励数量与确认页共用 `SPEAR_SALVAGE.gel`。写入失败时应用调用该次库存变更的 `rollback()` 与 `gear.restore(before)`，同时恢复库存和装备。此流程使用直接命令和查询，无新增订阅。
 
 
 ### 长枪强化与兼容
@@ -59,11 +59,11 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 
 ### 按实例防误拆
 
-装备域在普通长枪与再铸武器实例上保存可选的 `locked: true`。旧档缺省为未锁定，狼牙和基础款本身不可拆。面板通过 `gear.isLocked(serial)` 查询，应用在稳定帧核对选择和快照，再调用 `gear.setLocked(serial, true)`，保存失败恢复快照。显式传目标值可避免重复请求反转锁定状态。锁定不阻止换装和强化，分解预览由装备域拒绝，状态变更会使旧确认失效。锁随实例消失，空槽复用不继承。
+装备域在普通长枪、再铸武器与猎装实例上保存可选的 `locked: true`。旧档缺省为未锁定，狼牙和基础款本身不可拆。面板通过 `gear.isLocked(serial)` 查询，应用在稳定帧核对选择和快照，再调用 `gear.setLocked(serial, true)`，保存失败恢复快照。显式传目标值可避免重复请求反转锁定状态。锁定不阻止换装和强化，分解预览由装备域拒绝，状态变更会使旧确认失效。锁随实例消失，空槽复用不继承。
 
-### 战装与传奇
+### 衣裤与传奇
 
-`workshop.ts` 私有。每局 createEquipment 独占六格、甲戒穿戴、印记及确认状态。gear.collectKit(style, draw) 处理首领掉落。gear.selectKit(2) 后可查询 gear.kitView(gel)，确认后调用 gear.workOnKit(action, draw, marked)。返回空串表示成功。预览绑定原快照，切换、还原和换局清理确认。应用负责预算和持久化。
+`workshop.ts` 私有。每局 createEquipment 独占六格、衣裤穿戴、印记及确认状态。gear.collectKit(style, draw) 处理首领掉落。gear.selectKit(2) 后可查询 gear.kitView(gel)，确认后调用 gear.workOnKit(action, draw, marked)。返回空串表示成功。预览绑定原快照，切换、还原和换局清理确认。应用负责预算和持久化。
 
 ### P2 猎装实例
 
@@ -74,3 +74,23 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 setLoadout 和 useLoadout 按 A/B 保存或恢复武器实例、衣裤和三技能引用。readLoadouts 每次重建时验证归属，拆解清除引用。技能合法性、写盘失败回滚由应用协调，装备不直接修改技能。
 
 画笔随 A/B 的实例引用和技能一起保存。setBrushTone 调整当前画法，setLoadout 保存，useLoadout 恢复。切换不重算已存在的屏障或冷却，不消耗材料。
+
+### 实际属性和掉落
+
+`equipmentAttributes(kit, weapon)` 只读展示已结算的武器、衣裤、套装贡献。力量对应普攻加值，敏捷对应相对同型号基础出手速度的百分位差，智力对应火球加值。调用方不能把展示值再次加入攻击。衣服的体质与裤子的幸运分别为该件等级 + 1，未穿为 0。`clothingBenefits(kit)` 提供生命上限、步速和掉落修正，可与鞋和披风叠加，切装不叠加旧装备。
+
+只有获得随机猎装并入栏时，`rollHuntWeapon(source, draw, luck)` 将稀有档最高的 0–3 张品质签转给史诗档。传奇、其他奖励与直接掉落概率独立。取整后每档按百分之一为单位。`scripts/balance/kit.mjs` 按合法穿戴枚举，`tests/integration/hunt.test.mjs` 覆盖两类来源的全部 100 张签。
+
+### 指定重铸
+
+`gear.kitView(gel).reforge` 仅返回选中实例的合法选项。预览保存当前装备快照和操作，切页、换件、移除或锁定使其失效。应用先保留主线费用并准备 `kitCost` 报价，再调用 `gear.workOnKit('reroll:attack', rng.forge)`。只对有效操作抽一次，不接受客户端传入结果。写盘失败复原原件、穿戴和材料，制造流沿用原回滚边界。
+
+- 猎装按 `HUNT_LIMITS` 中已有属性的闭区间等权重掷。编号长枪保留锋锐或疾风，只取该系列的三个档次。
+- 再铸铁剑、双刃与衣裤沿用已有词条两档。固定传奇组合、狼牙、基础款和缺失项不参与。回蓝、火球用实际显示单位换算，存档仍保存原整数。
+- `tests/integration/reforge.test.mjs` 核实解码、跨武器与过期预览。`tests/e2e/reforge.mjs` 用受控库存验证双宽触屏、取消、保存和面板。
+
+### 一把武器的一次命名
+
+装备域负责实物和持久化。`wielded()` 返回带实例编号、强化级与身份标记的只读信息，`honor(serial)` 返回行囊使用的品名、来源与条件。游戏和仿真在同一个战斗动作实现中判断命中经历。应用在击杀掉落和存盘之前提交 `gear.awardWeapon(proof.item, proof.deed)`。装备端再次确认当前实物、强化级、种类与未命名状态。锁定保护财产，不妨碍战斗留名。
+
+持久化只写入封闭枚举 `deed` 和可选掉落来源 `origin`。显示文字、颜色、视觉状态以及用于区分编号复用的临时身份都不进存档。无来源历史件显示「旧藏」，再铸件来自铁砧。满强化的编号长枪可获得 `pierce` 或 `riposte`，其余五种编号武器使用 `finish`。旧档缺失、不兼容、未满级或未知事件均不显示专名。切换配装、重铸及再次保存保留战绩，分解该件则一并失效。

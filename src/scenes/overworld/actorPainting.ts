@@ -1,5 +1,5 @@
 import { paintProtection } from './protection';
-import { wildKind } from '../../data';
+import { clothingLook, wildKind } from '../../data';
 import { wildWarning } from './wildWarning';
 import { drawDiscoveryName, fieldWarning } from './fieldWarning';
 import { wolfWarning } from './wolfWarning';
@@ -296,6 +296,7 @@ export function createActorPainting(
 
   function heroPose() {
     return battlePose(session.player, {
+      clothing:clothingLook(session.equipment?.kit),
       time:session.time,weapon:session.weaponDef()?.id,castFrame,
       sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,

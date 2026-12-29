@@ -1,7 +1,9 @@
+import { weaponTitle, type Wielded, type WeaponDeed } from '../../data';
 import type { monsterImpact } from '../../combat';
 
 export type DamageEvent = Readonly<
   {
+    readonly flourish?: ReturnType<typeof weaponFlourish>;
     readonly surface: ReturnType<typeof import('../../data').contactSurface>;
     readonly x: number;
     readonly y: number;
@@ -73,4 +75,26 @@ export function hammerContact(
     reverse: false,
   } as const;
   return { shake, arc };
+}
+
+// Local to the confirmed contact. A blade crescent has no collision body or predicted target area.
+export function weaponFlourish(
+  proof: Readonly<{ item: Wielded; deed: WeaponDeed; first: boolean }>,
+  origin: Readonly<{ x: number; y: number }>, x: number, y: number,
+) {
+  const title = weaponTitle(proof.item.id, proof.deed);
+  if (!title) return;
+  const angle = Math.atan2(y - origin.y, x - origin.x);
+  const trace = (radius: number, offset: number, sweep: number, reverse: boolean) => Object.freeze({
+    x: x - radius * Math.cos(angle + offset),
+    y: y - 12 - radius * Math.sin(angle + offset) * .8,
+    radius, angle: angle + offset, sweep, reverse,
+    kind: 'arc' as const, color: title.color, accent: '#fffbef', maxT: .19,
+  });
+  const arcs = proof.deed === 'riposte'
+    ? [trace(12, -.48, 1.27, false), trace(12, .48, 1.27, true)]
+    : proof.deed === 'pierce' ? [trace(20, 1.38, 1.2, true)] : [trace(13, .2, 2.42, false)];
+  return Object.freeze({
+    name: title.name, color: title.color, serial: proof.item.serial, first: proof.first, arcs: Object.freeze(arcs),
+  });
 }

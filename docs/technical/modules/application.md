@@ -155,11 +155,13 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 
 实体小屋应保留可通行的外缘并接回主路。不要覆盖月光渡湖通道或固定上岸点。新建筑若连成大块或切断主路，需要用实际足迹重测，局部搜索不保证能救出所有历史位置。
 
-浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。只有定向打造消耗 forge 流，不推进 loot 或 combat。实例以原存档协议保存，未抽的随机序列不写档。
+### 装备随机序列
 
-### 战装与传奇
+浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。打造、再铸、随机淬炼与重铸使用 forge 流。猎装掉落走 hunt 流，预览不推进随机流。`saveSlots` 同时读取装备实例和 `rng.gearRolls()` 快照。读档在容量与目的地检查通过、新局重置完成后调用 `rng.restoreGearRolls(data.gearRolls, data.playTime)`。仅恢复这两条序列的位置，怪物行为、战斗、普通掉落与特效互不推进。
 
-野外首领击败后调用 gear.collectKit，制造随机流独立于长枪掉落。inventoryMenu 在稳定帧检查目标、主线预留和资源后执行战装交易，写档失败还原装备和材料，已取的随机数不回退。playerActions、playerCreation 和 injuryAndLoot 分别读取普攻与火球、回蓝和减伤。
+### 衣裤与传奇
+
+野外首领击败后调用 gear.collectKit，制造随机流独立于长枪掉落。inventoryMenu 在稳定帧检查目标、主线预留和资源后执行装备交易，写档失败还原装备和材料，已取的随机数不回退。playerActions、playerCreation 和 injuryAndLoot 分别读取普攻与火球、回蓝和减伤。
 
 ### 河谷狩猎
 
@@ -202,4 +204,8 @@ sessions 在每次可操作的 play 步推进 garden.advance(dt)，跨区沿用�
 
 crossStudio 在稳定步检查实际门口和解锁页，预备目标画布及安全位置，成功后替换河谷子场景。失败保留原访问，释放临时画布。断剑首胜和终战胜利分别记录，结局需读完后再次互动确认。
 
-画笔调整和配装切换经过面板稳定性、战斗状态与解锁校验，保存失败还原装备与技能。离线战士通过 gear.tone 传入同一种画法，使用共用的施放命令。
+画笔调整和配装切换经过面板稳定性、战斗状态与解锁校验。收起武器后不能覆盖原方案。确认穿戴时，`skillUnlocked` 按已拥有的目标武器、当前等级与学习记录检查整套技能。未解锁会提示具体技能名，不落盘。保存失败还原装备、生命上限与技能。离线战士通过 gear.tone 传入同一种画法，使用共用的施放命令。
+
+动作结果先提交到实体，成功后记一次有效操作，最后结经验。只读 player.growth 与菜单、技能、受伤结算共享同一快照。离场清理不提交未完成击杀。独立战士接收可选 practice，不依赖游戏存档。
+
+`buildInventory()` 将穿戴快照和 `kitSwap` 的候选快照传给同一组战斗查询。`swordDamage(weapon, kit)` 与 `fireballDamage(kit)` 允许提供只读预览，缺省取当前装备。`equipmentSpeed` 合并原靴子与裤子，步法另加一次。装备变化只在确认提交时调整生命上限。

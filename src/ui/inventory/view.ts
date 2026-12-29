@@ -20,6 +20,7 @@ export interface InventorySkillRow {
 export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: number | null }>;
 
 export type GearCard = Readonly<{
+  honor?: ReturnType<typeof import('../../data').honorPreview>;
   serial?: number;
   locked?: boolean;
   traits?: ForgeTraits;
@@ -49,7 +50,12 @@ export type BagCell = Readonly<{
   gear?: GearCard;
   equipped?: boolean;
 }>;
+type EquipmentTotals = Readonly<{
+  attack: number; spell: number; guard: number; hp: number; mana: number; speed: number; luck: number;
+}>;
 export interface InventoryView {
+  worn?: EquipmentTotals;
+  swap?: EquipmentTotals;
   grid?: readonly BagCell[];
   cursor?: number;
   filter?: number;
@@ -61,6 +67,8 @@ export interface InventoryView {
   removal?: number;
   power?: number;
   guard?: number;
+  attributes?: ReturnType<typeof import('../../data').equipmentAttributes>;
+  growth?: import('../../data').PracticeGrowth;
   kit?: KitView;
   relicSet?: Readonly<{ blade: boolean; brush: boolean; bonus: number }>;
   preview?: string;
@@ -103,7 +111,7 @@ export interface InventoryView {
     actor: number;
     /** true = 已换上旧冒险装；false = 还穿着现代冲锋衣（兼容旧字段） */
     outfit?: boolean;
-    /** v1.6：当前时装显示名 */
+    /** 未穿衣裤时显示存档保留的形象。 */
     outfitName?: string;
   };
 }
@@ -134,7 +142,6 @@ export const INV_UI = Object.freeze({
   equip: [328, 214, 76, 42],
   lock: [408, 214, 54, 42],
   cancel: [255, 214, 69, 42],
-  attribute: (i: number): Rect => [216 + i * 125, 166, 121, 42],
   gear: (i: number): Rect => [12 + i * 46, 50, 44, 40],
   option: (i: number): Rect => [12 + (i % 5) * 46, 107 + Math.floor(i / 5) * 60, 44, 58],
 } as const);

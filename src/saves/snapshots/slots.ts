@@ -97,6 +97,8 @@ export interface SaveData {
   region?: RegionSave;
   skillPoints: number;
   skills: SkillRanks;
+  practice?: import('../../data').PracticeHistory;
+  gearRolls?: Readonly<{forge: number; hunt: number}>;
   equipment: {
     sword: boolean;
     sheathed?: boolean;

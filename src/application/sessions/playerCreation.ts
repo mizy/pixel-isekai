@@ -1,4 +1,5 @@
-import { kitBonus } from '../../data';
+import { BOOTS_SPEED_BONUS } from './rules';
+import { clothingBenefits, kitBonus } from '../../data';
 import { sessionPort } from './ports';
 import { freshStrongholds } from '../../world';
 import { CAST_CELL } from '../../assets';
@@ -14,6 +15,10 @@ import { resolveOutfit } from '../../equipment';
 import { freshFlags, playerAt } from './initialActors';
 import { playerManaRate, playerMaxHp } from '../../characters';
 
+export function equipmentSpeed(boots: boolean, kit?: Parameters<typeof kitBonus>[0]) {
+  return (boots ? BOOTS_SPEED_BONUS : 0) + clothingBenefits(kit).movement;
+}
+
 export function equipmentMana(amulet: boolean, kit?: Parameters<typeof kitBonus>[0]) {
   return Math.round(10 * (playerManaRate(amulet) + kitBonus(kit).mana)) / 10;
 }
@@ -27,12 +32,12 @@ export const playerCreationPort = sessionPort(
 export function createPlayerCreation(
   session: ReturnType<typeof playerCreationPort>,
 ) {
-  /** 是否已购置旧冒险装（拥有 +10 HP 的旧装备加成；与当前穿哪套时装无关） */
+  /** 是否已购置旧冒险装（保留 +10 HP 旧档加成，与当前穿戴的衣裤无关） */
   function hasAdventurerOutfit(): boolean {
     return session.equipment.cloak || session.flags.outfitBought;
   }
 
-  /** 当前时装 id（地图小人 / 头像 / 立绘 / 装备页统一读取） */
+  /** 旧档形象 id，衣裤材质由穿戴实例派生 */
   function currentOutfit(): OutfitId {
     return resolveOutfit(session.equipment.outfit, session.hasAdventurerOutfit());
   }
@@ -59,7 +64,7 @@ export function createPlayerCreation(
   }
 
   function maxHpAt(level: number): number {
-    return playerMaxHp(level, session.hasAdventurerOutfit());
+    return playerMaxHp(level, session.hasAdventurerOutfit(), kitBonus(session.equipment.kit).hp);
   }
 
   function makePlayer() {

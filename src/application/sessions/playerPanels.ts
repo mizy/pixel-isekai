@@ -1,4 +1,6 @@
-import { KNIGHT_MARK, VALLEY } from '../../data';
+import { playerMaxHp } from '../../characters';
+import { equipmentMana, equipmentSpeed } from './playerCreation';
+import { kitSwap, kitBonus, defense, type Kit, KNIGHT_MARK, VALLEY } from '../../data';
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import { TILE, INTERIORS,interiorAtDoor, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
@@ -18,7 +20,7 @@ export const playerPanelsPort = sessionPort(
     'clockLabel', 'side', 'items', 'capturedStrongholds', 'skillRank', 'skillCooldown',
     'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'weaponDef',
     'rewriteBarrierDur', 'rewriteStunDur', 'regionName', 'mpRegenRate', 'findInteractable',
-    'fireballDamage', 'swordDamage', 'currentOutfit', 'sideGoal', 'foundPoiCount',
+    'fireballDamage', 'swordDamage', 'stepBonus', 'currentOutfit', 'sideGoal', 'foundPoiCount',
     'questTargetPos', 'questView', 'postgamePatrol', 'currentPrompt', 'buildGuide', 'nextWeapon', 'heroCell', 'economy'],
   [],
 );
@@ -175,16 +177,32 @@ export function createPlayerPanels(
       ? Array.from({length:session.gear.optionCount()}, (_, option) => {
           const def = session.gear.preview(option);
           const serial = session.gear.optionSerial(option);
-          return {...def, serial, locked:session.gear.isLocked(serial), option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
+          return {...def, serial, honor: session.gear.honor(serial), locked:session.gear.isLocked(serial), option, owned:session.ownedWeapons.includes(def.id), damage:session.swordDamage(def)};
         }) : [];
+    const kit = session.gear.kitView(session.items.gel);
+    const candidate = kit.bag.items.find(i => i.slot === kit.selected);
+    const totals = (bag: Kit) => {
+      const bonus = kitBonus(bag);
+      const { level, growth } = session.player;
+      return {
+        attack: session.swordDamage(weapon, bag),
+        spell: session.fireballDamage(bag),
+        guard: defense((session.skills.guard ?? 0) + (growth?.guard ?? 0), bonus.guard),
+        hp: playerMaxHp(level, session.hasAdventurerOutfit(), bonus.hp),
+        mana: equipmentMana(session.equipment.amulet, bag),
+        speed: Math.round((equipmentSpeed(session.equipment.boots,bag) + session.stepBonus()) * 100),
+        luck: bonus.luck,
+      };
+    };
     return playerInventory({
       ownsIronSword: session.ownedWeapons.includes('iron_sword'),
-      current:weapon ? {...weapon, serial: currentSerial, locked: session.gear.isLocked(currentSerial), owned:true, damage:session.swordDamage(weapon)} : undefined,
+      current:weapon ? {...weapon, serial: currentSerial, honor:session.gear.honor(currentSerial), locked: session.gear.isLocked(currentSerial), owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),
       removal: session.gear.pendingRemoval(),
       power: session.skills.power ?? 0,
-      kit: session.gear.kitView(session.items.gel),
+      kit, worn: totals(kit.bag), swap: candidate && totals(kitSwap(kit.bag,candidate)),
+      growth:session.player.growth,
       guard: session.skills.guard ?? 0,
       relicSet: session.pages?.relics.setProgress(),
       player: session.player,

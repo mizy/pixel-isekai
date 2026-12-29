@@ -68,7 +68,7 @@ export function createTrade(
       const payment = session.inventory.prepare(next.items);
       const before = session.gear.read();
       if (!commit([payment])) return '交易状态已变化，请重试';
-      const made = session.gear.collectSpear(session.rng.forge, action.branch);
+      const made = session.gear.collectSpear(session.rng.forge, action.branch, 'forge');
       if (!made || !session.saveNow()) {
         payment.rollback();
         if (made) session.gear.restore(before);

@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
-const { createProgression } = await load('progression');
+const { createProgression, practiceAction } = await load('progression');
 const { createInventory } = await load('inventory');
 const { parseSaveJson } = await load('saves');
 const sessionModule = async name =>
@@ -123,6 +123,22 @@ test('multi-level gains update vitals and emit rewards per level, reset detaches
   assert.deepEqual(progress(g), [1, 0, 40, 0]);
   assert.equal(g.player.maxHp, maxHp);
   assert.equal(g.player.maxMp, maxMp);
+});
+
+test('升级提示只列实际习惯增减，星辉护体为主动招式，跨级不重复记成长', t => {
+  const g = game(t);
+  g.progression.training.credit(practiceAction('spell'));
+  g.gainExp(40);
+  assert.equal(g.addToast.mock.calls[0].arguments[0], 'Lv.2 · 技能点 +1 · 施法 +1 · 解锁星辉护体');
+  for (let i=0;i<6;i++) {
+    g.progression.training.credit(practiceAction('weapon'));
+    g.gainExp(1);
+  }
+  assert.equal(g.addToast.mock.callCount(),1);
+  g.progression.training.credit(practiceAction('weapon'));
+  g.gainExp(60+84);
+  assert.equal(g.addToast.mock.calls[1].arguments[0], 'Lv.3 · 技能点 +1');
+  assert.equal(g.addToast.mock.calls[2].arguments[0], 'Lv.4 · 技能点 +1 · 武技 +2');
 });
 
 test('rejected vitals, invalid amounts and stale plans cannot partially award experience', t => {

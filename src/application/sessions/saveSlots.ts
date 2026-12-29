@@ -1,4 +1,4 @@
-import { INTERIORS,isInteriorId } from '../../data';
+import { clothingBenefits, INTERIORS,isInteriorId } from '../../data';
 import { nearbySaveLanding } from './saveLanding';
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
@@ -17,7 +17,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['rng','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -61,6 +61,8 @@ export function createSaveSlots(
       ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y,...(valley.studio?{studio:valley.studio.room.key}:{})}} : {}),
       skillPoints: session.skillPoints,
       skills: { ...session.skills },
+      practice: session.progression.read().practice,
+      gearRolls: session.rng.gearRolls(),
       equipment: { ...session.equipment, crown: session.equipment.crown || session.flags.bossDefeated },
       ownedWeapons: [...session.ownedWeapons],
       levels: { ...session.levels },
@@ -109,6 +111,7 @@ export function createSaveSlots(
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0, true) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
+    session.rng.restoreGearRolls(data.gearRolls,data.playTime);
     session.garden.restore(data.garden);
     for (const it of session.interactables) {
       const timer=data.garden?.timers[it.id];
@@ -120,6 +123,7 @@ export function createSaveSlots(
       level: data.player.level,
       exp: data.player.exp,
       skills: data.skills,
+      practice: data.practice,
       skillPoints: data.skillPoints,
       skillSlots: data.skillSlots,
     });
@@ -129,7 +133,7 @@ export function createSaveSlots(
     }
     session.story.restore(data.flags);
     const p = session.player;
-    session.vitals.restore(p.level, session.hasAdventurerOutfit(), data.player.hp, data.player.mp);
+    session.vitals.restore(p.level, session.hasAdventurerOutfit(), data.player.hp, data.player.mp, clothingBenefits(session.gear.read().equipment.kit).hp);
     if (!session.motion.face(data.player.dir as Dir)) session.motion.face('down');
     const px = Math.max(24, Math.min(WORLD - 24, data.player.x));
     const py = Math.max(24, Math.min(WORLD - 24, data.player.y));

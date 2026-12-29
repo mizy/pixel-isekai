@@ -1,11 +1,11 @@
 import { isBrushTone,type BrushTone,readLoadouts, type ActiveSkillId } from '../data';
-import { bossKit, work } from './workshop';
+import { bossKit, work, reforgeChoices } from './workshop';
 import {
-  clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
+  clothingBenefits, clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
   EMPTY_KIT, forgeQuality, type KitAction, type KitStyle, readKit, DEFAULT_OUTFIT_ID,
   DEFAULT_WEAPON_ID,
   defaultWeaponLevels, isForgeWeapon, type WeaponLevels,
-  MAX_REFINE,
+  MAX_REFINE, isWeaponDeed, honorPreview, type Wielded, type WeaponDeed, type WeaponOrigin,
   SPEAR_ROLLS, SPEAR_CAPACITY, weaponFinds, resolveWeaponStats,
   weaponCopies, COPY_START, COPY_CAPACITY, type ForgeTraits, type WeaponCopies, type Kit, type CopyId,
   type WeaponFinds, type SpearRoll,
@@ -133,6 +133,33 @@ function startingGear(): EquipmentSnapshot {
 
 export function createEquipment() {
   let state = startingGear();
+  const lives = new Map<number, symbol>();
+  function weaponItem(serial: number) {
+    const { copies, finds } = state.equipment;
+    return copies?.items.find(i => i.serial === serial) ?? finds?.instances?.find(i => i.serial === serial);
+  }
+  function wielded(): Wielded | undefined {
+    const { weapon: id, sheathed, copies, finds } = state.equipment;
+    const serial = copies?.selected ?? finds?.selectedSerial;
+    if (!id || sheathed || !serial) return;
+    const item = weaponItem(serial);
+    if (!item) return;
+    const life = lives.get(serial) ?? Symbol();
+    lives.set(serial, life);
+    return Object.freeze({ id, serial, life, rank: item.rank ?? 0, deed: item.deed });
+  }
+  function awardWeapon(origin: Wielded, deed: WeaponDeed) {
+    const current = wielded();
+    if (!current || current.life !== origin.life || current.rank !== MAX_REFINE || origin.rank !== MAX_REFINE ||
+        current.deed || !isWeaponDeed(current.id, deed)) return false;
+    const { copies, finds } = state.equipment;
+    const mark = <T extends { serial: number }>(item: T) => item.serial === current.serial ? { ...item, deed } : item;
+    if (copies?.selected === current.serial) equip({ copies: { ...copies, items: copies.items.map(mark) } });
+    else if (finds?.instances) equip({ finds: { ...finds, instances: finds.instances.map(mark) } });
+    else return false;
+    state = snapshot(state);
+    return true;
+  }
   let selected=0;
   let pending:{before:EquipmentSnapshot; action:KitAction}|undefined;
   const pendingWork=()=>pending?.before===state?pending.action:undefined;
@@ -156,10 +183,13 @@ export function createEquipment() {
     return true;
   }
   function workOnKit(action:KitAction,draw:()=>number,marked=false){
-    const {kit=EMPTY_KIT,copies}=state.equipment;
-    const update=work(kit,copies,selected,action,draw,marked);
+    const before=state,slot=selected;
+    const update=work(before.equipment,slot,action,draw,marked);
     if(typeof update==='string')return update;
-    state=snapshot({...state,equipment:{...state.equipment,kit:update.bag,copies:update.copies??copies}});
+    if(state!==before||selected!==slot)return '装备状态已变化';
+    const {copies,finds}=before.equipment;
+    state=snapshot({...before,equipment:{...before.equipment,kit:update.bag,
+      copies:update.copies??copies,finds:update.finds??finds}});
     if(update.select!==undefined)selected=update.select;
     pending=undefined;
     return '';
@@ -227,6 +257,7 @@ export function createEquipment() {
     removal = undefined;
     const { finds } = state.equipment;
     if (target === undefined || target !== serial) return false;
+    lives.delete(serial);
     const { copies } = state.equipment;
     if (copies?.items.some(i => i.serial === serial)) {
       const items = copies.items.filter(i => i.serial !== serial);
@@ -256,13 +287,13 @@ export function createEquipment() {
     let serial=HUNT_START;
     while(serial<limit && items.some(item=>item.serial===serial))serial++;
     if(serial===limit)return;
-    const hunt=rollHuntWeapon(source,draw);
+    const hunt=rollHuntWeapon(source,draw,clothingBenefits(before.equipment.kit).luck);
     if(state!==before)return;
     const {iron_sword,gale_dualblade}=before.levels;
     const ownedWeapons=before.ownedWeapons.includes(id)?before.ownedWeapons:[...before.ownedWeapons,id];
     state=snapshot({...before,ownedWeapons,equipment:{...before.equipment,copies:{
       base:copies?.base??{iron_sword,gale_dualblade},selected:copies?.selected,
-      items:[{id,serial,hunt,rank:0},...items],
+      items:[{id,serial,hunt,origin:source,rank:0},...items],
     }}});
     return state.equipment.copies?.items.find(item=>item.serial===serial);
   }
@@ -273,7 +304,10 @@ export function createEquipment() {
     return undefined;
   }
 
-  function collectSpear(random: () => number, source: 'elite' | 'wind' | 'edge' | 'wolfKing' | 'collection' = 'collection') {
+  // A wind/edge pool can come from the forge or an encounter. Only the caller knows the origin.
+  function collectSpear(random: () => number,
+    source: 'elite' | 'wind' | 'edge' | 'wolfKing' | 'collection' = 'collection', origin?: WeaponOrigin,
+  ) {
     if (!state.ownedWeapons.includes(DEFAULT_WEAPON_ID)) return;
     const { equipment, ownedWeapons } = state;
     const rolls = equipment.finds?.rolls ?? [];
@@ -293,7 +327,7 @@ export function createEquipment() {
     state = snapshot({
       ...state,
       ownedWeapons: ownedWeapons.includes('traveler_spear') ? ownedWeapons : [...ownedWeapons, 'traveler_spear'],
-      equipment: { ...equipment, finds: { baseRank: state.levels.traveler_spear, ...equipment.finds, rolls: [hit.id, ...rolls], instances: [{ serial, roll: hit.id }, ...instances] } },
+      equipment: { ...equipment, finds: { baseRank: state.levels.traveler_spear, ...equipment.finds, rolls: [hit.id, ...rolls], instances: [{ serial, roll: hit.id, ...(origin && { origin }) }, ...instances] } },
     });
     return resolveWeaponStats('traveler_spear', { ...state.levels, traveler_spear: 0 }, hit.id);
   }
@@ -397,19 +431,24 @@ export function createEquipment() {
 
   return Object.freeze({
     read: () => state,
-    reset() { state = startingGear(); selected=0; pending=undefined; },
+    wielded, awardWeapon,
+    honor(serial?: number) {
+      const item = serial && weaponItem(serial);
+      if (item) return honorPreview('id' in item ? item.id : 'traveler_spear', item.rank ?? 0, item.deed, item.origin);
+    },
+    reset() { lives.clear(); state = startingGear(); selected=0; pending=undefined; },
     collectKit, workOnKit,
     setLoadout,useLoadout,
     setBrushTone(tone:BrushTone){
       if(!isBrushTone(tone))return false;
       equip({tone});return true;
     },
-    kitView: (gel:number)=>({tone:state.equipment.tone,loadouts:state.equipment.loadouts,bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
+    kitView: (gel:number)=>({reforge:reforgeChoices(state.equipment,selected),tone:state.equipment.tone,loadouts:state.equipment.loadouts,bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
     selectKit(slot:number){selected=slot;pending=undefined;},
     previewWork(action:KitAction){ pending={before:state,action}; },
     pendingWork,
     cancelWork(){pending=undefined;},
-    restore(value: EquipmentSnapshot) { state = snapshot(value); selected=0; pending=undefined; },
+    restore(value: EquipmentSnapshot) { lives.clear(); state = snapshot(value); selected=0; pending=undefined; },
     grantWeapon,
     collectSpear, collectHunt,
     isLocked, setLocked, requestRemoval, pendingRemoval, confirmRemoval,

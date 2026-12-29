@@ -58,6 +58,14 @@ try {
     await page.addInitScript(() => {
       // Count actual Web Audio starts, independent of the state of the speaker icon.
       window.voiceCount = 0;
+      window.materialDraws = [];
+      const draw=CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function(source,...rect) {
+        if(window.watchClothes && source.height===444 && rect.length===8 && rect[1]>=156) {
+          window.materialDraws.push(rect[1]);
+        }
+        return draw.call(this,source,...rect);
+      };
       for (const ctor of [AudioBufferSourceNode, OscillatorNode]) {
         const start = ctor.prototype.start;
         ctor.prototype.start = function (...args) {
@@ -153,12 +161,17 @@ try {
       });
     await upload('{}');
     await page.waitForSelector('#status:not(:empty)');
+    const traits={attack:0,haste:0,critical:0};
+    const kit={items:[
+      {style:'银鬃甲',slot:1,rank:1,traits}, {style:'星火戒',slot:2,rank:2,traits},
+    ],marks:0,armor:1,ring:2};
+    await page.evaluate(()=>window.watchClothes=true);
     await upload(
       JSON.stringify(
         sim.run(
           {
             units: [
-              { type: 'hero', team: 'A' },
+              { type: 'hero', team: 'A', gear:{kit} },
               { type: 'goblin', team: 'B' },
             ],
           },
@@ -169,6 +182,9 @@ try {
     await page.waitForFunction(() => document.querySelector('#camera').options.length === 5);
     await page.tap('#next');
     await wait(1);
+    const draws=await page.evaluate(()=>{window.watchClothes=false;return window.materialDraws});
+    assert.ok(draws.some(y=>y>=156 && y<300) && draws.some(y=>y>=300),'live playback must draw both garment materials');
+    await page.screenshot({path:dir+'/'+width+'-mixed-kit.png'});
     await upload(
       JSON.stringify(
         sim.run(

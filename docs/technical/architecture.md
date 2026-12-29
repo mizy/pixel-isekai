@@ -218,7 +218,7 @@ src/
 | `public/assets/`、`src/assets/`、`src/data/` | 可发布文件、运行时加载与缓存、只读玩法和表现定义三者分开 |
 | `tests/` | unit、integration、architecture、visual、performance、e2e 分别验证规则、协作、边界、画面、性能和主流程 |
 
-战装沿用 data/equipment、equipment 和 ui/equipment 三个目录，分别定义纯规则、实例状态与展示。application/sessions 协调库存提交和失败回滚，无新增跨域依赖。
+衣裤沿用 data/equipment、equipment 和 ui/equipment 三个目录，分别定义纯规则、实例状态与展示。application/sessions 协调库存提交和失败回滚，无新增跨域依赖。
 
 目录树中的 sessions 负责换局和命中订阅。economy/account.ts 持有余额，loot/pickups.ts 持有领取记录，characters/behavior/scheduling 管理激活频率，scenes/overworld/details.ts 为同一 WebGPU 场景提供局部纹理。以上均沿用各域 index.ts 入口，目录和允许依赖保持不变。
 
@@ -439,8 +439,8 @@ flowchart LR
   App["application · 固定步与结算"] -->|只读事实| Quest["quests · 每局阶段、计数与目标"]
   App --> Story["story · 剧情标记、序章与结局决策"]
   App --> Dialogue["dialogue · 台词、游标与完成动作"]
-  App --> Progress["progression · 技能与成长计划"]
-  App --> Gear["equipment · 装备实例、战装和切换计划"]
+  App --> Progress["progression · 技能、有效操作与成长计划"]
+  App --> Gear["equipment · 装备实例、衣裤和切换计划"]
   App --> Trade["economy / crafting · 报价"]
   App -->|grant / spend / prepare| Stock["inventory · 每局库存快照"]
   App -->|start / advance / damage| Tide["world · 时钟与夜潮"]
@@ -475,6 +475,8 @@ flowchart LR
 主线进度与剧情标记由 createQuests 和 createStory 分开管理。世界时间由 createWorldClock 接收模拟步长，读档时由 set 同时校准日期与小时。createConversation 在取消或替换时释放旧回调。触发结局、发放奖励和更新存档均由应用按命令结果执行。场景不得从只读视图中反向修改这些状态。
 
 应用创建每局独立的菜单光标。输入意图经当前页面校验后调用 `focus.select('forge', index)`，绘制时只读 `focus.read('forge')`。选项与交易结算相互独立。离开选档、切槽或关闭页面会取消未完成的文件读取，取消后到达的结果无权写入。
+
+战斗结算由 application/sessions 把同一动作的有效结果交给 progression。经验提交时才更新最近遭遇。data/balance 为读档、运行时及仿真提供相同的边界与成长计算。菜单只读派生值，模块目录与依赖方向保持不变。
 
 生产玩家视图只读。角色坐标、朝向、步态和动作计时由 characters 的行池维护，冷却由 combat 更新，等级、经验、点数与技能由 progression 维护。新角色替换旧代次。玩家升级通过 prepareExperience 预计算，先验证生命上限调整，再提交经验计划。一级门槛为 40，旧档超出门槛的经验自动结转。首领奖励、剧情标记和任务阶段在胜利对话开始前完成同步更新，避免定时保存或切后台留下半次结算。
 

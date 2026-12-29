@@ -1,3 +1,4 @@
+import { practiceAction } from '../../progression';
 import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
@@ -13,7 +14,7 @@ import { SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../..
 import { COMBO_CANCEL_GRACE, dirFromVec } from './rules';
 
 export const skillPhasesPort = sessionPort(
-  ['down','skillSlots','lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
+  ['progression','down','skillSlots','lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
     'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing', 'sceneGeneration',
     'equipment', 'rng', 'audio', 'addToast', 'skillRank', 'burst', 'weaponDef',
     'monsterCenterY', 'addFloater', 'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop',
@@ -23,7 +24,7 @@ export const skillPhasesPort = sessionPort(
 
 export function createSkillPhases(
   session: FighterPort<
-    'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
+    'progression' | 'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
     | 'addToast' | 'aimVec' | 'applySwordHit' | 'audio' | 'burst' | 'casting'
     | 'damageMonster' | 'dash' | 'down' | 'equipment' | 'executeSkill' | 'heroCastOrigin'
     | 'jBuffered' | 'jump' | 'landJumpSlash' | 'lockTarget' | 'lowDetail' | 'monsterCenterY'
@@ -44,7 +45,7 @@ export function createSkillPhases(
     const t = liveTarget(target, session.activeMonsters()) ?? liveTarget(session.lockTarget, session.activeMonsters());
     const plan = planJumpSlash(
       { x: p.x, y: p.y }, { x: aim.x, y: aim.y }, t ? candidate(t) : null,
-      { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 },
+      { rank, level: p.level, growth:p.growth, atkBonus: def?.atkBonus ?? 0 },
     );
     return { ...plan, color: def?.color ?? '#ffd27a', accent: def?.accent ?? '#7fe7ff' };
   }
@@ -117,11 +118,13 @@ export function createSkillPhases(
     for (let i = 0; i < steps; i++) session.motion.displace(collision, stepX, stepY, 5);
     const cx = p.x;
     const cy = p.y - 10;
+    const practice=practiceAction('weapon');
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea({ kind: 'jump_slash', radius: j.radius }, { x: cx, y: cy }, candidate(m))) {
         if (!clearStrike(session.player, m, collision.isSolidAt)) continue;
         session.damageMonster(m, j.dmg, 'skill', {
+          ...(session.progression&&{practice}),
           ...jumpImpact(session.skillRank('jump_slash')),
           color: j.color,
         });
@@ -150,13 +153,15 @@ export function createSkillPhases(
   function executeStarlight(): void {
     const p = session.player;
     const rank = session.skillRank('starlight');
-    const { duration, charges, dmg, radius, impact } = planStarlight(rank, p.level);
+    const { duration, charges, dmg, radius, impact } = planStarlight(rank, p.level,p.growth);
+    const practice=practiceAction('spell');
+    session.progression?.training.begin('starlight',practice);
     session.motion.starlight(duration, charges);
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea({ kind: 'starlight', radius }, { x: p.x, y: p.y - 10 }, candidate(m))) {
         if (!clearStrike(session.player, m, session.activeCollision().isSolidAt)) continue;
-        session.damageMonster(m, dmg, 'skill', { ...impact, color: '#9be6ff' });
+        session.damageMonster(m, dmg, 'skill', { ...impact, ...(session.progression&&{practice}), color: '#9be6ff' });
         hits++;
       }
     }
@@ -175,8 +180,9 @@ export function createSkillPhases(
     const rank = session.skillRank('gust');
     const aim = direction ?? session.aimVec();
     if (direction) session.motion.face(dirFromVec(direction.x, direction.y));
+    session.progression?.training.begin('gust',practiceAction('weapon'));
     session.actions.gust({
-      ...planGust({ x: aim.x, y: aim.y }, rank, p.level),
+      ...planGust({ x: aim.x, y: aim.y }, rank, p.level,p.growth),
       color: '#a6ffd0',
     });
     session.motion.interrupt(interruptSwing('gust', p.invulnT).invulnT);
@@ -189,8 +195,9 @@ export function createSkillPhases(
     const def = session.weaponDef();
     const rank = session.skillRank('crescent');
     const aim = session.aimVec();
+    const practice=practiceAction('weapon');
     const { radius, dmg, impact } = planCrescent(
-      { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 }, def?.knockback ?? 1,
+      { rank, level: p.level, growth:p.growth, atkBonus: def?.atkBonus ?? 0 }, def?.knockback ?? 1,
     );
     const area = { kind: 'crescent', radius, aim: { x: aim.x, y: aim.y } } as const;
     const cx = p.x;
@@ -199,7 +206,7 @@ export function createSkillPhases(
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea(area, { x: cx, y: cy }, candidate(m))) {
         if (!clearStrike(session.player, m, session.activeCollision().isSolidAt)) continue;
-        session.damageMonster(m, dmg, 'skill', { ...impact, color: '#bfe9ff' });
+        session.damageMonster(m, dmg, 'skill', { ...impact, ...(session.progression&&{practice}), color: '#bfe9ff' });
         hits++;
       }
     }
@@ -217,6 +224,7 @@ export function createSkillPhases(
     const p = session.player;
     session.updateAutoLock(dt);
     const key = SKILL_SLOT_KEYS[session.skillSlots?.indexOf('parry')];
+    session.progression?.training.advance(dt);
     session.actions.advanceShield(dt, !!key && session.down(key));
     if (session.actions.shield === 'guard') {
       present(()=>session.spawnSlashArc(p.x,p.y-10,0,16,Math.PI*2,'#81cdef','#dbfaff',0.04,'ring'));
@@ -245,7 +253,8 @@ export function createSkillPhases(
         if (!d.dmg || m.dead || session.actions.hasContact(m)) continue;
         if (inSkillArea({ kind: 'gust' }, { x: p.x, y: p.y - 10 }, candidate(m))) {
           if (!clearStrike(p, m, session.activeCollision().isSolidAt) || !session.actions.contact(d, m)) continue;
-          session.damageMonster(m, d.dmg, 'skill', { kb: step.kb, color: d.color });
+          const practice=session.progression?.training.action('gust');
+          session.damageMonster(m, d.dmg, 'skill', { ...(practice&&{practice}), kb: step.kb, color: d.color });
           present(() => session.burst(p.x, p.y - 12, d.color, 8));
         }
       }

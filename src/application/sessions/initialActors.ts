@@ -20,7 +20,7 @@ export function createPlayerRuntime(arena: CpuArena, preview = false) {
     const cooldowns = timers.reset();
     const progression = createProgression();
     const player = { phase: 0 };
-    for (const key of ['level', 'exp', 'expNext'] as const) {
+    for (const key of ['level', 'exp', 'expNext','growth'] as const) {
       Object.defineProperty(player, key, { enumerable: true, get: () => progression.read()[key] });
     }
     // Keep legacy debug assignments on the application object only.

@@ -1,5 +1,6 @@
 // 晨曦三视图原画的像素选区和绑定原点。每个选区用原帧内坐标，半开区间。
 // 重叠边缘用作关节余量，遮挡下的底色在加载时补齐。运行时绝不改写纹理。
+import { bindCloth, CLOTH_ROWS } from './cloth';
 import type { WeaponId } from '../../data';
 import { residentParts } from './humanoid-residents';
 
@@ -245,7 +246,8 @@ function bindSheet(
 ) {
   const sheet = document.createElement('canvas');
   sheet.width = 48 * (15 + Object.keys(blades).length - 3);
-  sheet.height = 48 * 3 + 12;
+  const height = 48 * 3 + 12;
+  sheet.height = height + (image ? 0 : CLOTH_ROWS);
   const c = sheet.getContext('2d');
   if (!c || typeof c.clip !== 'function') return;
   c.imageSmoothingEnabled = false;
@@ -263,5 +265,7 @@ function bindSheet(
     c!.restore();
     return binding;
   }
-  return Object.freeze({ sheet, shadow, front: view(0, 'front'), back: view(1, 'back'), side: view(2, 'side') });
+  const front = view(0, 'front'), back = view(1, 'back'), side = view(2, 'side');
+  const dress = image ? undefined : bindCloth<HeroPart>(c, [front, back, side], height);
+  return Object.freeze({ sheet, shadow, front, back, side, ...(dress && { dress }) });
 }

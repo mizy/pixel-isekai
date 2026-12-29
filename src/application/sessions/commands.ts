@@ -18,7 +18,7 @@ import {
   type PoiSave,
   type StrongholdDef,
   type StrongholdId,
-  type WeaponDef,
+  type WeaponDef, type Kit,
   type WeaponId,
 } from '../../data';
 import { type Action, type Economy } from '../../economy';
@@ -223,8 +223,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   updateDungeonPlay(dt: number): void;
   dungeonExitPrompt(): boolean;
   startSwing(): void;
-  swordDamage(weapon?: WeaponDef | null): number;
-  fireballDamage(): number;
+  swordDamage(weapon?: WeaponDef | null, kit?: Kit): number;
+  fireballDamage(kit?: Kit): number;
   drinkPotion(): void;
   gainExp(amount: number): void;
   findInteractable(): Interactable | null;
@@ -250,7 +250,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
     m: Monster,
     dmg: number,
     source: 'sword' | 'fire' | 'ice' | 'skill',
-    opts?: { crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
+    opts?: { practice?:import('../../progression').PracticeAction; crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
   ): number | 'queued' | null;
   addInk(amount: number, x: number, y: number): void;
   killMonster(m: Monster): void;

@@ -20,7 +20,6 @@ export type InventoryIntent =
   | { kind: 'lockWeapon'; serial: number; locked: boolean }
   | { kind: 'removePreview' | 'removeConfirm'; serial: number }
   | { kind: 'bag' | 'filter'; index: number }
-  | { kind: 'attribute'; key: 'power' | 'guard' }
   | { kind: 'potion' | 'cancel' }
   | { kind: 'close' | 'read' | 'upgrade' }
   | { kind: 'tab'; tab: Tab; index: number }
@@ -74,6 +73,8 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
       if (hit(A.cancel)) return card.locked ? [] : [{ kind:'removePreview', serial }];
       if (hit(A.action) && !hit(A.equip)) return [];
     }
+    if (index===5 && panel?.kit && serial && !panel.sheathed && hit(A.equip))
+      return [{kind:'focus',index:1,sound:true},{kind:'kitSelect',slot:7}];
     if (index === 5 && panel?.current && hit(A.cancel)) return [{ kind: 'toggleWeapon' }];
     if (hit(A.action)) {
       if ((index === 5 || index === 0) && panel?.sheathed) return [{ kind: 'toggleWeapon' }];
@@ -86,11 +87,7 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
         return [{ kind: 'weapon' }];
     }
   }
-  if ((tab === 1 || tab === 3) && panel?.pending && hit(A.cancel)) return [{ kind: 'cancel' }];
-  if (tab === 3) {
-    for (let i = 0; i < 2; i++)
-      if (hit(A.attribute(i))) return [{ kind: 'attribute', key: i ? 'guard' : 'power' }];
-  }
+  if (tab === 1 && panel?.pending && hit(A.cancel)) return [{ kind: 'cancel' }];
   if (tab === 1) {
     for (let i = 0; i < skills; i++) if (hit(A.skill(i))) return [{ kind: 'focus', index: i, sound: true }];
     for (let i = 0; i < 3; i++)
@@ -142,9 +139,7 @@ export function inventoryIntents(view: InventoryFocus, input: PanelInput): reado
       });
     else if (view.tab === 0 && (pressed('enter') || pressed('space'))) intents.push(...activate(view.panel));
   }
-  if ((tab === 1 || tab === 3) && pressed('x')) return [{ kind: 'cancel' }];
-  if (tab === 3 && (pressed('a') || pressed('d')))
-    intents.push({ kind: 'attribute', key: pressed('a') ? 'power' : 'guard' });
+  if (tab === 1 && pressed('x')) return [{ kind: 'cancel' }];
   if (tab === 1 && view.skills > 0) {
     if (pressed('w') || pressed('arrowup')) {
       index = (index + view.skills - 1) % view.skills;

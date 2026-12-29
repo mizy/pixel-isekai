@@ -10,7 +10,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  brushTiming,moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -25,10 +25,11 @@ import {
   SlashArcFx,
   dirFromVec,
 } from './rules';
+import { practiceAction } from '../../progression';
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['areas', 'inn', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['progression','areas', 'inn', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -154,7 +155,7 @@ export function createBattleControls(
 }
 
 export function createCombatInput(session: FighterPort<
-    'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
+    'progression' | 'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
     | 'castFireball' | 'casting' | 'cooldowns' | 'dash' | 'down' | 'entities'
     | 'equipment' | 'executeCrescent' | 'executeRewrite' | 'executeStarlight' | 'faceLock' | 'flight'
     | 'heroCastOrigin' | 'input' | 'jump' | 'lockTarget' | 'lowDetail' | 'motion'
@@ -164,7 +165,7 @@ export function createCombatInput(session: FighterPort<
     | 'tryActiveSkill' | 'vitals' | 'weaponDef' | 'findInteractable'
   >) {
   function stepBonus(): number {
-    return session.skills.step * 0.06;
+    return footworkSpeed(session.skills.step);
   }
 
   function rewriteStunDur(): number {
@@ -302,12 +303,14 @@ export function createCombatInput(session: FighterPort<
       session.motion.recover(def.recover);
       if (id === 'parry') {
         session.actions.raiseShield();
+        session.progression?.training.begin('shield',practiceAction('defense'));
         present(()=>session.audio.play('shield'));
         present(()=>session.spawnSlashArc(p.x,p.y-10,0,19,Math.PI*2,'#87eaff','#ffffff',PARRY_SECONDS,'ring'));
       } else {
         const [x,y] = DIR_VEC[p.dir];
         const aim = cast.gustDirection ?? {x:-x,y:-y};
         session.actions.gust({vx:240*aim.x,vy:240*aim.y,t:DODGE_SECONDS-1e-9,dmg:0,color:def.color});
+        session.progression?.training.dodge(p.invulnT,0.3);
         session.motion.protect(0.3);
         present(()=>session.audio.play('dash'));
       }
@@ -347,6 +350,7 @@ export function createCombatInput(session: FighterPort<
   /** 像素改写（6 MP）：一格像素屏障挡下一次伤害 + 定身附近小怪 + 清除附近敌方弹道 */
   function executeRewrite(): void {
     const p = session.player;
+    session.progression?.training.begin('barrier',practiceAction('spell'));
     session.motion.barrier(session.rewriteBarrierDur());
     const stun = session.rewriteStunDur();
     let stunned = 0;

@@ -1,14 +1,14 @@
-import { strikePower, starlightCharges, crescentRadius } from '../../data';
+import { type PracticeGrowth, strikePower, starlightCharges, crescentRadius } from '../../data';
 import type { SwordCandidate } from '../attacks/sword';
 
 export type SkillPoint = Readonly<{ x: number; y: number }>;
-export type SkillPower = Readonly<{ rank: number; level: number; atkBonus: number }>;
+export type SkillPower = Readonly<{ rank: number; level: number; atkBonus: number; growth?:PracticeGrowth }>;
 
 export function planJumpSlash(
   origin: SkillPoint,
   aim: SkillPoint,
   target: SwordCandidate | null,
-  { rank, level, atkBonus }: SkillPower,
+  { rank, level, atkBonus, growth }: SkillPower,
 ) {
   const maxDist = 58 + rank * 10;
   let land = maxDist;
@@ -23,7 +23,7 @@ export function planJumpSlash(
     sy: origin.y,
     tx: origin.x + aim.x * land,
     ty: origin.y + aim.y * land,
-    dmg: strikePower('jump_slash', rank, level, atkBonus),
+    dmg: strikePower('jump_slash', rank, level, atkBonus, growth),
     radius: 36 + rank * 4,
   });
 }
@@ -41,30 +41,30 @@ export function jumpImpact(rank: number) {
 
 export const JUMP_RECOVERY = 0.16;
 
-export function planStarlight(rank: number, level: number) {
+export function planStarlight(rank: number, level: number, growth?:PracticeGrowth) {
   return Object.freeze({
     duration: 5 + rank * 0.8,
     charges: starlightCharges(rank),
-    dmg: strikePower('starlight', rank, level),
+    dmg: strikePower('starlight', rank, level, 0, growth),
     radius: 52 + rank * 5,
     impact: Object.freeze({ kb: 14, stun: 0.35 }),
   });
 }
 
-export function planGust(aim: SkillPoint, rank: number, level: number) {
+export function planGust(aim: SkillPoint, rank: number, level: number, growth?:PracticeGrowth) {
   const speed = 520 + rank * 30;
   return Object.freeze({
     t: 0.15 + rank * 0.01,
     vx: aim.x * speed,
     vy: aim.y * speed,
-    dmg: strikePower('gust', rank, level),
+    dmg: strikePower('gust', rank, level, 0, growth),
   });
 }
 
-export function planCrescent({ rank, level, atkBonus }: SkillPower, knockback: number) {
+export function planCrescent({ rank, level, atkBonus, growth }: SkillPower, knockback: number) {
   return Object.freeze({
     radius: crescentRadius(rank),
-    dmg: strikePower('crescent', rank, level, atkBonus),
+    dmg: strikePower('crescent', rank, level, atkBonus, growth),
     impact: Object.freeze({ kb: 16 * knockback, stun: 0.5, heavy: true }),
   });
 }

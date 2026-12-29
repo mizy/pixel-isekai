@@ -34,13 +34,15 @@ export function readHuntRoll(raw:unknown): HuntRoll|undefined {
 }
 
 // Conditional on receiving a weapon. Boss 0/20/45/30/5, elite 20/40/30/9/1.
-export function rollHuntWeapon(source:'boss'|'elite', draw:()=>number):HuntRoll {
+export function rollHuntWeapon(source:'boss'|'elite', draw:()=>number, luck=0):HuntRoll {
   function pick(n:number) {
     const r=draw();
     if(!(r>=0&&r<1))throw new RangeError('Invalid hunt draw');
     return Math.floor(r*n);
   }
-  const threshold=source==='boss'?[0,20,65,95]:[20,60,90,99];
+  // A worn piece can move up to three tickets from rare to epic. Keep the drop and legendary gates intact.
+  const extra=Number.isInteger(luck)&&luck>0?Math.min(3,luck):0;
+  const threshold=source==='boss'?[0,20,65-extra,95]:[20,60,90-extra,99];
   const ticket=pick(100);
   const count=threshold.filter(n=>ticket>=n).length;
   const remaining=[...keys];

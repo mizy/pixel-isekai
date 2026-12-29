@@ -103,9 +103,9 @@ wildZone 的 wings 返回两翼圆心和半径，crossbar 返回沿锁定方向�
 
 武器表的 `arcDot` 由同一武器族三段 `weaponStage` 生成。实际命中仍采用段定义，窄刺使用 `thrustWidth`。新增倍率须同步验证百分之一精度与离线装备边界，见[数值报告](../pixel-balance-engine.md)。
 
-### 战装与传奇
+### 衣裤与传奇
 
-`equipment/kit.ts` 提供只读 Kit、四种款式和费用、readKit、kitBonus、kitSwap 与 polish。复用五档 forgeTraits，输入样本由调用方注入，计算不修改实例。甲戒的攻速和暴击原始档位分别映射火球与回蓝。
+`equipment/kit.ts` 提供只读 Kit、四种款式和费用、readKit、kitBonus、kitSwap 与 polish。复用五档 forgeTraits，输入样本由调用方注入，计算不修改实例。衣裤沿用旧甲戒存档键。攻速和暴击原始档位分别映射火球与回蓝。
 
 ### 河谷狩猎
 
@@ -138,3 +138,11 @@ characters/garden 通过 data 入口导出 Gardener、GardenFact、GardenHistory
 STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局条件。creatureId 优先识别首领与已知精英。eliteZone 是判定、预警和仿真避险的只读范围查询。
 
 属性查询由公共入口导出。attackPower 与 spellPower 合计等级、技能和穿戴加成。strikePower、crescentRadius、starlightCharges 同时供面板和结算读取。incomingDamage 对正伤害保底 1。brushTiming 仅计算本次施放的屏障和普通定身时长。
+
+### 成长计算
+
+`readPractice(raw, level)` 限定起算等级、计数与最多六个有效的三元组，返回深冻结快照。`practiceGrowth(history, level)` 输出习惯占比与最终攻、法、防加成。每一场先分别除以该场有效贡献总和，再求平均。保留整数分子和共同分母以免半点边界漂移。无样本均分。预算为 min(6, 等级减起算等级)，攻、法每份 1 点，防御每份 0.5 点，最后四舍五入。各项上界依次为 6、6、3，不能同时达到。旧攻击和法术等级曲线仍适用于所有玩家。
+
+`attackPower`、`spellPower`、`strikePower` 末参可选成长快照。未传时保持旧值，战技使用武技收益，星辉使用法术收益，盾反使用防守收益。
+
+`clothingLook(kit)` 仅从已穿衣裤派生 `{coat?,trousers?}`，保留旧档 `armor/ring` 键。`footworkSpeed(rank)` 为步法的速度加成，护甲生命、裤子移速与幸运见 `clothingBenefits`。

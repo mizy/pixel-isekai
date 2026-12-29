@@ -1,4 +1,5 @@
-import type { Monster } from '../../data';
+import { weaponHistory } from './weaponHistory';
+import type { Monster, Wielded } from '../../data';
 import { stepGust } from './phases';
 import type { planGust } from './strikes';
 
@@ -25,7 +26,10 @@ export type Jump = Readonly<{
 }>;
 type Dash = ReturnType<typeof planGust> & { color: string };
 
-export function createBattleActions(enrollment: (monster: Monster) => object | null = m => m) {
+export function createBattleActions(enrollment: (monster: Monster) => object | null = m => m,
+  equipped: () => Wielded | undefined = () => undefined,
+) {
+  const history = weaponHistory(() => closed ? undefined : equipped(), enrollment);
   let locked: object | null = null;
   let target: Monster | null = null;
   let remaining = 0, freeze = 0, hits = 0;
@@ -39,6 +43,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   const contacts = new Set<Monster>();
   function clear() {
     lowerShield();
+    history.clear();
     locked = null;
     target = jump = dash = null;
     remaining = freeze = 0;
@@ -54,6 +59,9 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get buffered() { return buffered; },
     get freeze() { return freeze; },
     get hits() { return hits; },
+    recordSwing: history.start,
+    weaponContact: history.contact,
+    counterWindow: history.parried,
     get swingContactAt() { return contact?.elapsed ?? null; },
     get swingContact() { return contact; },
     get jump() { return jump; },
@@ -72,6 +80,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     },
     lowerShield,
     advanceShield(dt:number, held:boolean) {
+      history.advance(dt);
       raised = raised && held;
       shieldTime = shieldTime - dt < 1e-9 ? 0 : shieldTime - dt;
     },

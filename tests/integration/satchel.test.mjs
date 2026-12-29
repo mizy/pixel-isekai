@@ -43,7 +43,7 @@ test('横屏最小布局下的触控尺寸与热区间距', () => {
     [...list(5,a.filter),...list(15,a.cell),a.page(0),a.page(1),a.action],
     [...list(11,a.skill),...list(3,a.slot),a.cancel,a.confirm],
     [...list(5,a.gear),...list(10,a.option),a.action],
-    [a.attribute(0),a.attribute(1),a.cancel],
+    [], // role is read-only, only header controls remain active
   ]){
     const boxes=[...header,...body];
     for(const [i,[x,y,w,h]] of boxes.entries()){
@@ -53,4 +53,10 @@ test('横屏最小布局下的触控尺寸与热区间距', () => {
         assert.ok(x+w<=u || y+h<=v || u+s<=x || v+t<=y);
     }
   }
+});
+
+test('角色成长只读，点击旧加点区与按旧快捷键不消耗技能点',()=>{
+  for(const x of [275,398])assert.deepEqual(tap({skillPoints:3},x,182,3),[]);
+  for(const key of ['a','d'])assert.deepEqual(inventoryIntents(
+    {tab:3,index:0,skills:9,hasScroll:false},{pressed:k=>k===key}),[]);
 });
