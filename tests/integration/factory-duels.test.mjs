@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { createSimulator } from '../../scripts/simulation/engine.mjs';
 import { data } from '../../scripts/simulation/rules.mjs';
-import { creatureDuels, checkShardPair, checkWingPair } from '../../scripts/art-factory/duels.mjs';
+import { assemble, json } from '../../scripts/art-factory/build.mjs';
+import { creatureDuels, checkShardPair, checkWingPair, checkRingPair } from '../../scripts/art-factory/duels.mjs';
 import { decode } from '../../tools/replay/decoder.mjs';
 
 test('245 两个真实对局同锁向，静止全程安全，侧移只吃首轮一枚石片',()=>{
@@ -107,4 +110,161 @@ test('248 单纯横移、贴中线、假命中、错时或转锁不能作为侧�
   assert.doesNotThrow(() =>
     checkWingPair(JSON.parse(JSON.stringify(center)), JSON.parse(JSON.stringify(duel))),
   );
+});
+
+test('253 沙漏锁在主角脚下，静止安全，锁后走入沙环在首击扣八点', () => {
+  const sim = createSimulator(),
+    kind = 'hourglass';
+  for (const duelOffset of [undefined, [-22, 0], [0, 22], [36, 48], [0, -84]]) {
+    const { center, duel } = creatureDuels(sim, { kind, simulationType: kind, duelOffset });
+    assert.ok(center, 'missing stationary control');
+    const lock = center.events.find((e) => e.kind === 'lock');
+    const control = decode(center),
+      moved = decode(duel);
+    const [hero, sand] = control.seek(lock.tick);
+    const zone = data.wildZone(kind, sand);
+    assert.deepEqual(zone, { shape: 'ring', x: hero.x, y: hero.y, inner: 10, radius: 24 });
+    assert.equal(center.hz, 60);
+    assert.equal(center.frames.length, 301);
+    assert.equal(
+      center.events.some((e) => e.kind === 'hit'),
+      false,
+    );
+    const [move, stop] = duel.events.filter((e) => e.kind === 'move');
+    const impact = lock.tick + 72;
+    assert.ok(move.tick > lock.tick && stop.tick < impact);
+    const [feet] = moved.seek(impact - 1);
+    assert.ok(Math.abs(Math.hypot(feet.x - hero.x, feet.y - hero.y) - 16.8) < 1e-6);
+    assert.ok(data.wildContact(zone, feet));
+    assert.deepEqual(
+      duel.events.filter((e) => e.kind === 'hit'),
+      [{ tick: impact, kind: 'hit', actor: 1, target: 0, value: 8 }],
+    );
+    assert.equal(control.seek(300)[0].hp, hero.hp);
+    assert.equal(feet.hp, hero.hp);
+    assert.equal(moved.seek(impact)[0].hp, hero.hp - 8);
+    if (duelOffset?.[0] === -22) {
+      assert.equal(impact, 73);
+      assert.deepEqual(sim.run(center.spec, { replay: true }).replay, center);
+      assert.deepEqual(sim.run(duel.spec, { replay: true }).replay, duel);
+    }
+  }
+});
+
+test('253 自定义摇杆相对实际首次锁定，短停在孔内或越过外沿均拒收', () => {
+  const sim = createSimulator();
+  const kind = 'hourglass';
+  const run = (ticks, duelOffset = [-22, 0]) =>
+    creatureDuels(sim, {
+      kind,
+      simulationType: kind,
+      duelOffset,
+      duelAfterLock: [
+        [4, 0, 1],
+        [4 + ticks, 0, 0],
+      ],
+    });
+  for (const ticks of [12, 31]) {
+    assert.throws(() => run(ticks), /No hit in duel hourglass/);
+  }
+  for (const ticks of [13, 21, 30]) {
+    const { center, duel } = run(ticks, [-84, 0]);
+    const lock = center.events.find((e) => e.kind === 'lock');
+    assert.ok(lock.tick > 25);
+    assert.deepEqual(duel.spec.units[0].input, [
+      [lock.tick + 4, 0, 1],
+      [lock.tick + 4 + ticks, 0, 0],
+    ]);
+    const d = decode(duel);
+    const [hero] = d.seek(lock.tick),
+      [feet] = d.seek(lock.tick + 71);
+    assert.ok(Math.abs(feet.y - hero.y - 0.8 * ticks) < 1e-6);
+    assert.equal(feet.x, hero.x);
+    assert.equal(d.seek(lock.tick + 72)[0].hp, hero.hp - 8);
+  }
+  assert.throws(() => run(21, [120, 120]), /No hit in duel hourglass/);
+});
+
+test('253 不接收后续轮补命中、伪造事件、移走的锁点或不一致的战斗时钟', () => {
+  const sim = createSimulator(),
+    kind = 'hourglass';
+  const { center, duel } = creatureDuels(sim, { kind, simulationType: kind, duelOffset: [-22, 0] });
+  assert.throws(() => checkRingPair(center, center), /No hit in duel hourglass/);
+  assert.throws(() => checkRingPair(duel, duel), /Unsafe hourglass center/);
+  const second = center.events.filter((e) => e.kind === 'lock')[1].tick;
+  const spec = structuredClone(center.spec);
+  spec.units[0].input = [
+    [second + 4, 0, 1],
+    [second + 25, 0, 0],
+  ];
+  const later = sim.run(spec, { replay: true }).replay;
+  assert.equal(later.events.find((e) => e.kind === 'hit').tick, second + 72);
+  assert.throws(() => checkRingPair(center, later), /No hit in duel hourglass/);
+  const invalid = (edit, expected) => {
+    const bad = structuredClone(duel);
+    edit(bad);
+    assert.throws(() => checkRingPair(center, bad), expected);
+  };
+  invalid((r) => r.events.find((e) => e.kind === 'hit').value++, /No hit in duel/);
+  invalid((r) => (r.events.find((e) => e.kind === 'move').tick = 1), /post-lock/);
+  invalid((r) => r.frames[28].changes.push([1, r.keys.indexOf('targetY'), 170]), /hourglass lock/);
+  invalid((r) => r.frames.slice(56).forEach((f) => f.clock--), /hourglass clock/);
+  assert.doesNotThrow(() =>
+    checkRingPair(JSON.parse(JSON.stringify(center)), JSON.parse(JSON.stringify(duel))),
+  );
+});
+
+test('配方仅接受已支持的安全区怪物及严格递增、以松手结束的锁后输入', async (t) => {
+  const work = mkdtempSync(join(process.cwd(), '.art-test-'));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const sim = createSimulator(),
+    kind = 'hourglass',
+    input = [
+      [4, 0, -1],
+      [25, 0, 0],
+    ];
+  const row = { id: kind, type: 'creature', form: 'bat', kind, duelOffset: [-22, 0], duelAfterLock: input };
+  const file = join(work, 'spec.json');
+  json(file, { version: 1, items: [row] });
+  const [item] = await assemble(file, work);
+  assert.deepEqual(JSON.parse(readFileSync(join(work, 'library.json'))).items[0].duelAfterLock, input);
+  const { duel } = creatureDuels(sim, item);
+  assert.deepEqual(duel.spec.units[0].input, [
+    [5, 0, -1],
+    [26, 0, 0],
+  ]);
+  assert.deepEqual(item.duelAfterLock, input);
+  const stop = [2, 0, 0];
+  const start = [1, 0, 1];
+  const run = (duelAfterLock) => creatureDuels(sim, { ...item, duelAfterLock });
+  for (const bad of [
+    null, [], [start], [[1, 0, 0], stop], [start, [2, 1, 0]],
+    [[0, 1, 0], stop], [[0.5, 1, 0], stop], [[2, 0, 1], stop], [[3, 1, 0], stop],
+    [[1, 0, 1.1], stop], [[1, 0, NaN], stop], [[1, 0, 1, 'damage'], stop],
+  ]) {
+    assert.throws(() => run(bad), /Invalid duelAfterLock/);
+  }
+  assert.throws(() => run([start, [301, 0, 0]]), /outside duel clock/);
+  for (const other of ['cave_bat', undefined]) {
+    const recipe = join(work, 'bad-' + other + '.json');
+    json(recipe, { version: 1, items: [{ ...row, id: 'unsupported-' + other, kind: other }] });
+    await assert.rejects(assemble(recipe, work), /Invalid duelAfterLock/);
+  }
+});
+
+test('245 和 248 可改走相反一侧，原静止场及首次锁定保持一致', () => {
+  const sim = createSimulator();
+  for (const [kind, duelAfterLock] of [
+    ['ruin_acolyte', [[9, 0, -1], [33, 0, 0]]],
+    ['ink_moth', [[4, 1, 0], [20, 0, -1], [40, 0, 0]]],
+  ]) {
+    const item = { kind, simulationType: kind };
+    const original = creatureDuels(sim, item);
+    const { center, duel } = creatureDuels(sim, { ...item, duelAfterLock });
+    assert.deepEqual(center, original.center);
+    const first = (r) => r.events.find((e) => e.kind === 'hit');
+    assert.deepEqual(first(duel), first(original.duel));
+    const feet = (r) => decode(r).seek(first(r).tick - 1)[0];
+    assert.ok(feet(duel).y < 150 && feet(original.duel).y > 150);
+  }
 });
