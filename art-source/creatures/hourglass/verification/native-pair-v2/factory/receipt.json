@@ -1,0 +1,45 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "hourglass",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 73,
+            "damage": 8,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "hourglass/bones-568.png": "42ac1251020ce17199ffd60294b430f01c4d330806a6d90b02199f61e786ca7d",
+    "hourglass/bones-844.png": "5a3b8aa6c98229c542c4156297f919f6add56f25ab0f82ec7faece1daba14748",
+    "hourglass/creature.json": "69c8a649ded6c148fc293f177caef409d0e9d60e506f979cc51da436ad190bbf",
+    "hourglass/duel-center.json": "817d6d8208ee6ab0e2e3800234f6763c77e9464f18aa014a4603ca144d5b9099",
+    "hourglass/duel.json": "8cfd3b9d4961c5e993a5b9435630b70b57f1b07c2d014396dcf7adade7b90bfe",
+    "hourglass/fight-568.png": "893840cafa22adc37fcb777e14f7aef143537f04b2e6e880e3af9b9e8eb4214a",
+    "hourglass/fight-844.png": "d61464cf8a9b561ab2cd3b44ebb1b7766a3817069aec1ea46e9724d0d2e8582d",
+    "hourglass/parts.png": "d35fef156a79d14b03a2a18a483c852c5cf6efb3478c1558c033489bd079e8a2",
+    "hourglass/review-568.png": "138196441ad207aebf6998ff240b6c3d3d88ded78d9cfb80538d9ba3d8acb937",
+    "hourglass/review-844.png": "20fc6492587cdfd7ae688b8b8107b9b44aed440f48e98d048f25d92c2bad2573",
+    "library.json": "fca355f222564bb62d6e5aee9ae6bc3f05fbdfaffb4c7cd9e70d2c41bea5404a",
+    "recipe.json": "4c5b5308e57ce48c192887912fe7d03a1ed5a3d64f1990cfebba0876ce467401"
+  }
+}
