@@ -43,6 +43,23 @@ test('有效操作按比例入账，零经验、过期提交、群攻、多发�
   assert.throws(()=>{before.growth.share[1]=1});
 });
 
+test('读档和离场使未命中弹体脱离原动作，同一弹体可被下一场重新登记',()=>{
+  const p=createProgression(),a=p.training,projectile={};
+  for(const reset of [()=>p.restore(p.read()),a.clear,()=>p.reset()]){
+    a.group([projectile],practiceAction('spell'));
+    a.begin('shield',practiceAction('defense'));
+    a.dodge(0,.3);
+    reset();
+    assert.equal(a.shot(projectile),undefined);
+    assert.equal(a.action('shield'),undefined);
+    a.evade();
+    assert.deepEqual(a.pending(),[0,0,0]);
+    a.group([projectile],practiceAction('weapon',.2));
+    assert.ok(a.credit(a.shot(projectile)));
+    assert.deepEqual(a.pending(),[2,0,0]);
+  }
+});
+
 test('等权短窗口会改变打法，拖战有界，换槽不清除未结行动，无操作时均衡',()=>{
   const p=createProgression(),a=p.training;
   settle(p,106);

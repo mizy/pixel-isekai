@@ -9,7 +9,7 @@ export function practiceAction(channel:Channel, duration=0.6):PracticeAction {
 // Action identity is local to this player. A shared swing, volley or sustained
 // shield may contact many enemies and still counts once, even across two kills.
 export function createPractice() {
-  const shots=new WeakMap<object,PracticeAction>();
+  let shots=new WeakMap<object,PracticeAction>();
   const spent=new WeakSet<PracticeAction>();
   type Key='shield'|'barrier'|'starlight'|'gust';
   const active=new Map<Key,PracticeAction>();
@@ -49,6 +49,11 @@ export function createPractice() {
     pending:()=>Object.freeze([...current]),
     prepare,
     settle(){current=[0,0,0];},
-    clear(){current=[0,0,0];active.clear();dodge=undefined;},
+    clear(){
+      current=[0,0,0];
+      active.clear();
+      shots=new WeakMap();
+      dodge=undefined;
+    },
   });
 }

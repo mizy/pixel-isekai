@@ -66,6 +66,9 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   };
   const practice=readPractice(raw.practice,d.player.level);
   if (practice) d.practice=practice;
+  const {forge,hunt}=rec(raw.gearRolls);
+  const cursor=(n:unknown):n is number=>typeof n==='number' && Number.isInteger(n) && n>=0 && n<=0xffffffff;
+  if (cursor(forge)&&cursor(hunt)) d.gearRolls=Object.freeze({forge,hunt});
   d.skillPoints = int(raw.skillPoints, 0, 0, 999);
   const sk = rec(raw.skills);
   d.skills = {

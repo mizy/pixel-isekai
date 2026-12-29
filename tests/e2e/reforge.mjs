@@ -12,13 +12,17 @@ let browser;
 try{
   browser=await chromium.launch({channel:'chrome'});
   for(const [width,height] of [[844,390],[568,320]]){
-    const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
-    page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
-    page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
-    page.on('requestfailed',r=>errors.push(r.url()));
-    await page.goto(server.resolvedUrls.local[0]);
-    await page.waitForSelector('body[data-ready="1"]');
+    async function fresh(){
+      const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
+      page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+      page.on('requestfailed',r=>errors.push(r.url()));
+      await page.goto(server.resolvedUrls.local[0]);
+      await page.waitForSelector('body[data-ready="1"]');
+      return page;
+    }
+    let page=await fresh();
     const box=await page.locator('canvas').first().boundingBox();
     const tap=async(x,y)=>{await tapPanel(page,box,x,y);await page.waitForTimeout(155)};
     const shot=name=>page.screenshot({path:out+'/'+width+'-'+name+'.png'});
@@ -27,7 +31,7 @@ try{
       const v=g.buildInventory();
       const item=g.equipment.copies.items.find(i=>i.serial===g.equipment.copies.selected);
       const spare=g.equipment.copies.items.find(i=>i.serial!==item.serial);
-      return {coin:g.items.coin,gel:g.items.gel,weapon:item,spare,pending:v.kit.pending,kit:g.equipment.kit,
+      return {rolls:g.rng.gearRolls(),coin:g.items.coin,gel:g.items.gel,weapon:item,spare,pending:v.kit.pending,kit:g.equipment.kit,
         selected:v.kit.selected,hp:g.player.maxHp,attack:g.swordDamage(),power:v.hero.swordDmg,attributes:v.attributes};
     });
     await page.evaluate(()=>{
@@ -42,6 +46,7 @@ try{
     });
     await tap(33,78);await shot('entry');await tap(364,233);
     const base=await read();
+    const before=await page.evaluate(()=>{const g=window.__pixelIsekai.game;return g.collectSave(2)});
     assert.equal(base.selected,7);
     assert.equal(base.weapon.hunt.attack,3);
     await tap(405,126);
@@ -54,6 +59,8 @@ try{
     assert.deepEqual(await read(),base);
     await tap(405,126);await tap(295,129);await tap(411,234);
     const after=await read();
+    assert.notEqual(after.rolls.forge,base.rolls.forge);
+    assert.equal(after.rolls.hunt,base.rolls.hunt);
     assert.equal(after.coin,base.coin-4);
     assert.equal(after.gel,base.gel-1);
     assert.deepEqual(after.spare,base.spare);
@@ -83,11 +90,29 @@ try{
       g.debugPanel(3);g.fadeIn=0;
     });
     const loaded=await read();
-    for(const key of ['weapon','spare','kit','coin','gel','hp','attributes','attack','power'])
+    for(const key of ['rolls','weapon','spare','kit','coin','gel','hp','attributes','attack','power'])
       assert.deepEqual(loaded[key],clothing[key],key);
     await page.waitForTimeout(240);
     await shot('role');
-    results.push({width,base,after,clothing,loaded});
+    // Import the exact pre-roll save through the title, in a fresh browser context with a new random seed.
+    await page.close();
+    page=await fresh();
+    await page.waitForTimeout(650);
+    const mode=name=>page.waitForFunction(m=>window.__pixelIsekai.game.mode===m,name);
+    await tap(240,169);await mode('slots');
+    const [picker]=await Promise.all([page.waitForEvent('filechooser'),tap(240,194)]);
+    await picker.setFiles({name:'pre-roll.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(before))});
+    await page.waitForFunction(()=>window.__pixelIsekai.game.slotMsg.startsWith('导入成功'));
+    await tap(348,74);await mode('play');await page.waitForTimeout(1200);
+    await page.locator('.tbtn.pause').tap();await mode('pause');
+    await tap(180,59);await mode('panel');await tap(166,26);await tap(33,78);await tap(364,233);
+    assert.deepEqual((await read()).rolls,base.rolls);
+    await tap(405,126);await tap(295,129);await tap(411,234);
+    const repeated=await read();
+    for(const key of ['rolls','weapon','spare','coin','gel','attack'])
+      assert.deepEqual(repeated[key],after[key],key);
+    await shot('imported');
+    results.push({width,base,after,clothing,loaded,repeated});
     console.log('PASS',width,'weapon',3,value,'outfit',1,atk,'attack',base.attack,after.attack,loaded.attack);
     await page.close();
   }

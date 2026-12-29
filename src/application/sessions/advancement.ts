@@ -13,12 +13,22 @@ export function createAdvancement(
   function gainExp(amount: number, defer = present): void {
     const p = session.player;
     const previous = p.level;
+    const before = p.growth;
     const plan = session.progression.prepareExperience(amount);
     if (plan.levels && !session.vitals.levelUp(plan.levels)) return;
     plan.commit();
+    if (!plan.levels) return;
+    // One award can cross several levels. Its actual change in practice is shown just once.
+    const after = p.growth;
+    const changes = before && after ? (['weapon','spell','guard'] as const).map((key,i) => {
+      const delta = after[key] - before[key];
+      if (!delta) return '';
+      return ' · ' + ['武技','施法','防守'][i] + (delta > 0 ? ' +' : ' ') + delta;
+    }).join('') : '';
     for (let level = previous + 1; level <= previous + plan.levels; level++) {
-      const extra = level === 2 ? ' · 被动「星辉护体」觉醒' : '';
-      defer(() => session.addToast(`觉醒度提升！Lv.${level} · 获得 1 技能点（行囊「技能」页加点）${extra}`, COLOR.gold));
+      const growth = level === previous + plan.levels ? changes : '';
+      const extra = level === 2 ? ' · 解锁星辉护体' : '';
+      defer(() => session.addToast('Lv.' + level + ' · 技能点 +1' + growth + extra, COLOR.gold));
       defer(() => session.burst(p.x, p.y - 14, '#ffec9a', 20));
       defer(() => session.audio.play('levelup'));
     }

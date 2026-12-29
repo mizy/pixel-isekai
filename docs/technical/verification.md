@@ -168,3 +168,14 @@ pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
 ### 精英长枪掉落与换装
 
 `pnpm build` 后运行 `node tests/e2e/elite-spears.mjs`。使用隔离的 Chrome 桌面和触屏模拟上下文，以本地夹具定位普通怪和精英，核对重复结算保护、两件词条长枪比较、实际按键和触屏换装、读档与桌面攻击命中。截图保存在 `.verify/elite-spears/`。这组专项检查不衡量自然探索耗时和掉率体验。
+
+### 角色与装备
+
+先运行 `pnpm build`，依次执行下列手机横屏场景。第一个脚本从空槽跳过序章，触屏登记、买短剑与冒险装、学火球、领委托、修桥，保留这时的测试档。第二个脚本在新浏览器环境通过标题导入该档，改用火球。两条路线均实走农田，打四只史莱姆，打造银鬃衣裤，保存单件与两件配装并切换，再刷新继续。对照成长记录、预览、费用、材质、技能槽和随机位置。寻路仅观察地图，移动与战斗使用触控。
+
+```sh
+node tests/e2e/character-journey.mjs 844
+node tests/e2e/character-journey.mjs 568 .verify/journey/844-start.json --fire
+```
+
+`.verify/journey/` 保存过程截图与逐段记录。`tests/e2e/practice-growth.mjs` 单独控制目标血量与经验，检查空挥、实击和升级提示。`tests/e2e/reforge.mjs` 以受控同名装备在新环境导入原档重做同一操作。`tests/e2e/weapon-deeds.mjs` 使用受控首领血量和起手条件，覆盖两枪独立留名。`tests/e2e/clothing.mjs` 检查散件、套装、卸下及外观。`node tests/e2e/kit.mjs --phone` 检查预伤后的首领掉落和复战。静态上界与适用范围见[数值报告](pixel-balance-engine.md#角色与装备-v2)。

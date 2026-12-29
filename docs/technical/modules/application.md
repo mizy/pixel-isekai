@@ -155,7 +155,9 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 
 实体小屋应保留可通行的外缘并接回主路。不要覆盖月光渡湖通道或固定上岸点。新建筑若连成大块或切断主路，需要用实际足迹重测，局部搜索不保证能救出所有历史位置。
 
-浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。打造、再铸、随机淬炼与重铸使用 forge 流。猎装掉落走 hunt 流，预览不推进随机流。实例以原存档协议保存，未抽的随机序列不写档。
+### 装备随机序列
+
+浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。打造、再铸、随机淬炼与重铸使用 forge 流。猎装掉落走 hunt 流，预览不推进随机流。`saveSlots` 同时读取装备实例和 `rng.gearRolls()` 快照。读档在容量与目的地检查通过、新局重置完成后调用 `rng.restoreGearRolls(data.gearRolls, data.playTime)`。仅恢复这两条序列的位置，怪物行为、战斗、普通掉落与特效互不推进。
 
 ### 衣裤与传奇
 

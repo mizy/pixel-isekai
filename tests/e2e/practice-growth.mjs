@@ -57,6 +57,11 @@ try{
       assert.equal(after.attack-before.attack,Number(action==='attack'));
       assert.deepEqual(after.menu,[after.attack,after.spell]);
       assert.equal(after.points,1);
+      const promotion=await page.evaluate(()=>window.__pixelIsekai.game.toasts.find(t=>t.text.startsWith('Lv.2'))?.text);
+      assert.equal(promotion,'Lv.2 · 技能点 +1 · '+(action==='attack'?'武技':'施法')+' +1 · 解锁星辉护体');
+      await page.waitForFunction(text=>window.__pixelIsekai.game.toasts[0]?.text===text,promotion,{timeout:12000});
+      await page.waitForTimeout(120);
+      await page.screenshot({path:out+'/'+width+'-'+action+'-level.png'});
       await page.evaluate(()=>{const g=window.__pixelIsekai.game;g.debugPanel(3);g.debugSaveNow()});
       await page.waitForTimeout(340);
       await page.screenshot({path:out+'/'+width+'-'+action+'.png'});
