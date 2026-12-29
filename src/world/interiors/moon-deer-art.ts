@@ -56,12 +56,68 @@ function put(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,x:num
 function tile(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,[x,y,w,h]:Rect){const a=asset(images,id);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();for(let yy=y;yy<y+h;yy+=a.logicalHeight)for(let xx=x;xx<x+w;xx+=a.logicalWidth)c.drawImage(a.img,xx,yy,a.logicalWidth,a.logicalHeight);c.restore();}
 function rug(c:CanvasRenderingContext2D,[x,y,w,h]:Rect,co:string){rect(c,x+1,y+2,w,h,'#704c3a66');rect(c,x,y,w,h,co);rect(c,x+2,y+2,w-4,h-4,'#ddbc77');rect(c,x+5,y+5,w-10,h-10,co);for(let xx=x+14;xx<x+w-8;xx+=17){rect(c,xx,y+h/2-1,7,3,'#e5c47e');rect(c,xx+2,y+h/2-3,3,7,'#e5c47e');}}
 /** Paint room base, cabinetry on the north wall and low background details. */
-function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout):void{
+function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,motion?:InteriorArtMotion):void{
  const [west,north,w,h]=layout.floor,east=west+w,south=north+h;tile(c,images,layout.floorMaterial,layout.floor);
  let x=west;for(const [id,width] of layout.walls){if(id==='wall_window'){const a=asset(images,id);c.drawImage(a.img,a.pad*3,a.pad*3,a.artWidth*3,a.artHeight*3,x,north-64,width,64);}else put(c,images,id,x+width/2,north);x+=width;}
  for(let y=north;y<=south-16;y+=16){put(c,images,'wall_west_run',west+1,y+16);put(c,images,'wall_east_run',east-1,y+16);}
  put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
- rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs)put(c,images,visualId(d),...d.at,d.scale??1);
+ rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs){
+  const id=visualId(d),[x,y]=d.at,s=d.scale??1;
+  if(id==='guild_compass_banner'&&motion)hangingCloth(c,asset(images,id),x,y,s,motion.time);
+  else put(c,images,id,x,y,s);
+  if(motion)interiorDetail(c,id,x,y,s,motion.time);
+ }
+}
+/** Small room-local movement derived from the existing source sprite.
+ * The rod, top hem and wall attachment stay fixed; only cloth beneath moves.
+ */
+function hangingCloth(c:CanvasRenderingContext2D,a:InteriorArtImage,x:number,y:number,s:number,t:number){
+ const w=a.logicalWidth,h=a.logicalHeight,left=x-a.anchor.x*s,top=y-a.anchor.y*s;
+ const cut=Math.min(h,8),wind=Math.sin(t*Math.PI/2+x*.021);
+ c.drawImage(a.img,0,0,w*3,cut*3,left,top,w*s,cut*s);
+ for(let yy=cut;yy<h;yy++){
+  const p=(yy-cut)/Math.max(1,h-cut-1),dx=Math.round(wind*2*p*2)/2;
+  c.drawImage(a.img,0,yy*3,w*3,3,left+dx*s,top+yy*s,w*s,s);
+ }
+}
+/** Open book: the page edge rises briefly; the binding and desk do not. */
+function pageEdge(c:CanvasRenderingContext2D,a:InteriorArtImage,x:number,y:number,s:number,t:number){
+ const w=a.logicalWidth,h=a.logicalHeight,left=x-a.anchor.x*s,top=y-a.anchor.y*s,spine=Math.floor(w*.5);
+ const pulse=Math.max(0,Math.sin(t*Math.PI/2))**4;
+ c.drawImage(a.img,0,0,spine*3,h*3,left,top,spine*s,h*s);
+ for(let xx=spine;xx<w;xx++){
+  const p=(xx-spine)/Math.max(1,w-spine-1),dy=Math.round(pulse*1.7*p*2)/2;
+  c.drawImage(a.img,xx*3,0,3,h*3,left+xx*s,top-dy*s,s,h*s);
+ }
+}
+/** Existing heat/liquid/glass only; ambient effects have no gameplay state,
+ * no prompt, no collision, no extra light volume, and no rewards. */
+export function interiorDetail(c:CanvasRenderingContext2D,id:string,x:number,y:number,s:number,t:number){
+ if(id==='tavern_soup_cauldron'||id==='tavern_soup_bowl'){
+  const large=id==='tavern_soup_cauldron',surface=large?28:8,rise=large?18:8,count=large?4:2;
+  c.save();c.fillStyle='#e9e5d7';
+  for(let i=0;i<count;i++){
+   const p=(t*.5+i/count)%1,d=(i-(count-1)/2)*(large?3:2);
+   c.globalAlpha=(large?.55:.44)*Math.sin(Math.PI*p);
+   const xx=x+(d+Math.sin(p*Math.PI*2+i)*2.4*p)*s;
+   const yy=y-(surface+p*rise)*s;
+   const broad=(large?1.6:1.1)*s;
+   c.fillRect(Math.round(xx*2)/2,Math.round(yy*2)/2,broad,s*2.3);
+   c.fillRect(Math.round((xx+s)*2)/2,Math.round((yy-s)*2)/2,broad,s);
+   c.globalAlpha*=.55;c.fillRect(Math.round((xx+s*1.6)*2)/2,Math.round((yy-s*2)*2)/2,s,s*1.4);
+  }c.restore();
+ }else if(id==='wall_lantern'){
+  const pulse=(Math.sin(t*5+x*.13)+Math.sin(t*9+y*.07))*0.25+.5;
+  c.save();c.globalAlpha=.18+pulse*.25;c.fillStyle='#fff0ad';
+  c.fillRect(x+2*s,y-10*s,s,(2+pulse)*s);
+  c.fillRect(x+3*s,y-9*s,s,s);c.restore();
+ }else if(id==='smithy_water_barrel'){
+  const p=(t*.5)%1;
+  c.save();c.globalAlpha=.32*(1-p);c.fillStyle='#b9e2e5';
+  const r=(1+p*5)*s;
+  c.fillRect(x-r,y-26*s,r*2,s*.7);
+  c.globalAlpha=.23*(1-p);c.fillRect(x-r*.6,y-24*s,r*1.2,s*.7);c.restore();
+ }
 }
 /** Local material motion only; no game/interaction state, and no new light
  * sources in the world. The armillary's little brass rings pivot separately
@@ -97,7 +153,7 @@ function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtI
   const p=n.prop,[x,y]=p.at,s=p.scale??1,id=visualId(p),a=asset(images,id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');
   if(id==='tower_v2_armillary'&&motion)armillary(c,a,x,y,s,motion.time);
   else put(c,images,id,x,y,s);
-  if(motion)propMotion(c,id,x,y,motion);
+  if(motion){propMotion(c,id,x,y,motion);interiorDetail(c,id,x,y,s,motion.time);}
   for(const t of p.top??[]){
    const tid=visualId(t);
    if(tid==='guild_v2_desk_bell'&&motion?.receptionNear){
@@ -105,7 +161,9 @@ function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtI
     // No new prompt, reward, interaction state or service owner.
     const [tx,ty]=t.at,pulse=Math.sin(motion.time*Math.PI*2/1.6);
     c.save();c.translate(tx,ty);c.rotate(pulse*.06);put(c,images,tid,0,0,t.scale??1);c.restore();
-   }else put(c,images,tid,...t.at,t.scale??1);
+   }else if(tid==='tower_v2_open_tome'&&motion)pageEdge(c,asset(images,tid),...t.at,t.scale??1,motion.time);
+   else put(c,images,tid,...t.at,t.scale??1);
+   if(motion)interiorDetail(c,tid,...t.at,t.scale??1,motion.time);
   }
  }
 }
@@ -119,7 +177,7 @@ function paintInteriorForeground(c:CanvasRenderingContext2D,images:InteriorArtIm
 /** Pixels are drawn through the caller's camera and scale. All gameplay remains
  * with the area/session owner; this function is an art-only composition. */
 export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion):void{
- for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout);c.restore();
+ for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,motion);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout);c.restore();
 }
 export const paintMoonDeerBase=(c:CanvasRenderingContext2D,images:InteriorArtImages)=>paintInteriorBase(c,images,MOON_DEER_ART_LAYOUT);
 export const paintMoonDeerFurnishings=(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[])=>paintInteriorFurnishings(c,images,MOON_DEER_ART_LAYOUT,actors);
