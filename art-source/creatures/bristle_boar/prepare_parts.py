@@ -32,7 +32,10 @@ for view in ('down','right','up'):
   w,h,px,py=spec
   def scaled(tag,scale=1):
    ww,hh=round(w*D*scale),round(h*D*scale)
-   img=Image.new('RGBA',(ww+4,hh+4));img.alpha_composite(part.resize((ww,hh),Image.Resampling.LANCZOS),(2,2))
+   img=Image.new('RGBA',(ww+4,hh+4));paint=part.resize((ww,hh),Image.Resampling.LANCZOS)
+   # Lift painted midtones in real game night scenes without emissive color,
+   # artificial outline, altered alpha or another effect. Original remains.
+   r,g,b,a=paint.split();lut=[round(255*(v/255)**.82) for v in range(256)];paint=Image.merge('RGBA',(r.point(lut),g.point(lut),b.point(lut),a));img.alpha_composite(paint,(2,2))
    packed[tag]=(img,round(2+ww*px,2),round(2+hh*py,2))
    provenance[tag]={'source':str(path.relative_to(root)),'sourceRect':rect,'density':D,'paintedSizePx':[ww,hh],'pivot':[round(2+ww*px,2),round(2+hh*py,2)]}
   scaled(view+'_'+name)
@@ -195,7 +198,7 @@ clip('death',17,24,False,[(0,three('death',0)),(4,three('death',.23)),(8,three('
 clip('crash_stop',17,32,False,[(0,three('impact',.75)),(4,three('stop',1)),(8,three('stop',.6)),(12,three('stop',.2)),(16,three('stop',0))])
 rig={'version':1,'density':4,'parts':parts,'views':views,'clips':clips}
 (root/'creature.json').write_text(json.dumps(rig,ensure_ascii=False,indent=2)+'\n')
-(root/'source/part-provenance.json').write_text(json.dumps({'scope':'original authored crop, logical dimensions, and local pivots only','generatedSource':{v:f'{v}-atlas.png' for v in bounds},'parts':provenance,'sha256':{p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in [*source.glob('*-atlas.png'),*pieces.glob('*.png'),root/'parts.png',root/'creature.json']}},ensure_ascii=False,indent=2)+'\n')
+(root/'source/part-provenance.json').write_text(json.dumps({'scope':'original authored crop, logical dimensions, local pivots and body material midtone gamma .82 (alpha unchanged)','generatedSource':{v:f'{v}-atlas.png' for v in bounds},'parts':provenance,'sha256':{p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in [*source.glob('*-atlas.png'),*pieces.glob('*.png'),root/'parts.png',root/'creature.json']}},ensure_ascii=False,indent=2)+'\n')
 # Small source package audit. No native game/factory claim.
 for name,p in parts.items():
  r=canvas.crop((p['x'],p['y'],p['x']+p['width'],p['y']+p['height']))

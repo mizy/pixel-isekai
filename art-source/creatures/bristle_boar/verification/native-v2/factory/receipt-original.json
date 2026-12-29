@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "bristle_boar",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 64,
+            "damage": 11,
+            "clip": "attack"
+          },
+          {
+            "tick": 202,
+            "damage": 11,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "bristle_boar/bones-568.png": "b3eb673012c15eeb2c3dc7fe9772f25c94b9ea0e24a03f09e282e3392850c529",
+    "bristle_boar/bones-844.png": "ab379affa73b8e173e2ad2312b6dc49298e4303d3e6bcf4472ad09ad80ef6d24",
+    "bristle_boar/creature.json": "e426ac968e36a048509681a5d0906e22fbb06a355f58e16af992c161d8912241",
+    "bristle_boar/duel.json": "7de45a271cb833bd4e0bb23ec7251e6cfea1166b7e881f5853a556b5582c52f1",
+    "bristle_boar/fight-568.png": "c959c88776ad0179aaa3b0d876abf7ee24c010c903f78112dc528a6ed4921375",
+    "bristle_boar/fight-844.png": "c5d8f92055ebe809a45ce950d88f65f6077f0b89e19d1ff48d06e4e9ef0609e9",
+    "bristle_boar/parts.png": "a9924a5786fd79fd89e68ec0f5659ccf8de385762650c790888cd9a52726f90b",
+    "bristle_boar/review-568.png": "e17bc403df76503d7ef1989d545be13b387af77ac276ae107b5e9260a47332d5",
+    "bristle_boar/review-844.png": "9535ec4636874ca83dc04fb8d5de94b00adebe20451b1b9db521b90f5e1c75a5",
+    "library.json": "3db938134fc23129a8da229ea0f0a8a77d4d93e3b1fe5637aa6480f72de521e5",
+    "recipe.json": "c89a113359ae9e79905864a60b23b0464559ceb39ecd0e170214fa34d5bc7974"
+  }
+}
