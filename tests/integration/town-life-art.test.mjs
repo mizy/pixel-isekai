@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {runnerImport} from 'vite';
-const {townLifeStallId,townLifeDistrictId,townLifeJob,paintTownFountainWater}=(await runnerImport(resolve('src/world/generation/town-life-art.ts'),{configFile:false})).module;
+const {townLifeStallId,townLifeDistrictId,townLifeJob,paintTownFountainWater,localTownMotion,paintLocalTownArt}=(await runnerImport(resolve('src/world/generation/town-life-art.ts'),{configFile:false})).module;
 const source='art-source/town-life-v1',dest='public/assets/ai/env';
 const manifest=JSON.parse(fs.readFileSync(source+'/baked/manifest.json','utf8'));
 const env=JSON.parse(fs.readFileSync(dest+'/env.json','utf8'));
@@ -36,9 +36,24 @@ test('town sprites preserve their foot and stable rectangle; ambient effects mov
   assert.equal(j.y1,202);assert.equal(j.y1-j.y0,a.logicalHeight);
   const a0=ctx(),a1=ctx();j.draw(a0,0);j.draw(a1,1.5);
   assert.deepEqual(a0.calls.find(v=>v[0]==='image'),a1.calls.find(v=>v[0]==='image'));
-  if(['alchemist-stall','florist-stall','herb-trough'].includes(a.id)){assert.equal(j.motion,'town');assert.notDeepEqual(a0.calls,a1.calls);}else assert.deepEqual(a0.calls,a1.calls);
+  if(['alchemist-stall','florist-stall','herb-trough'].includes(a.id)||localTownMotion(a.id)){assert.equal(j.motion,'town');assert.notDeepEqual(a0.calls,a1.calls);}else assert.deepEqual(a0.calls,a1.calls);
  }
  assert.equal(townLifeJob(null,'guild-sign',1,2),null);
  const a=ctx(),b=ctx();paintTownFountainWater(a,100,200,1,0);paintTownFountainWater(b,100,200,1,.5);
  assert.notDeepEqual(a.calls,b.calls);
+});
+
+test('five local art motions retain every source rectangle, fixed attachment and four-second cycle',()=>{
+ const ids=['bakery-cart','guild-sign','tiered-planters','bread-barrel','apple-crate'];
+ for(const id of ids){
+  const a=manifest.assets.find(s=>s.id===id),m=localTownMotion(id),iw=a.logicalWidth*3,ih=a.logicalHeight*3;
+  const paint=t=>{const c=ctx();paintLocalTownArt(c,{naturalWidth:iw,naturalHeight:ih},-10,20,iw/3,ih/3,id,t);return c.calls.filter(v=>v[0]==='image');};
+  const a0=paint(0),a1=paint(1.5),a4=paint(4);assert.notDeepEqual(a0,a1,id);assert.deepEqual(a0,a4,id);
+  assert.deepEqual(a0.slice(0,4),a1.slice(0,4),id+' unchanged surrounding art');
+  assert.equal(a0.reduce((n,v)=>n+v[3]*v[4],0),iw*ih,id+' all source pixels retained once');
+  const attached=m.anchor==='top'?4:a0.length-1;
+  assert.deepEqual(a0[attached],a1[attached],id+' fixed attachment');
+  assert.ok(a0.slice(4).every((v,i)=>Math.abs(v[5]-a1[i+4][5])<=m.amplitude*2+.5),id+' low-amplitude wind');
+ }
+ assert.equal(localTownMotion('reading-bench'),null);
 });

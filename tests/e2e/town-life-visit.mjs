@@ -54,7 +54,7 @@ try{
     const get=t=>g.world.visibleDecorations(2390,2420,480,500,[],t,false).filter(x=>x.motion==='town').map(x=>({id:x.id,pixel:x.source.toDataURL()}));
     const a=get(0),b=get(1.5);return {assets,motions:a.map(x=>({id:x.id,changed:b.find(y=>y.id===x.id)?.pixel!==x.pixel}))};
    });
-   assert.equal(anim.assets.length,9);assert.equal(anim.motions.length,5);assert.ok(anim.motions.every(x=>x.changed));motions.push({width,...anim});
+   assert.equal(anim.assets.length,9);assert.equal(anim.motions.length,10);assert.ok(anim.motions.every(x=>x.changed));motions.push({width,...anim});
    const at=await standAt(p,'town_flower_trough','街角花槽');
    await p.evaluate(()=>window.__pixelIsekai.game.debugSetPlayerHp(27,8));const old=await view(p);
    await p.locator('[data-act="interact"]').tap();
@@ -77,5 +77,5 @@ try{
   const video=p.video();await p.close();if(video){await video.saveAs(out+'/844-after-actual.webm');await video.delete();}
  }
  assert.deepEqual(errors,[]);for(const r of records.filter(x=>x.label==='before')){const a=records.find(x=>x.id===r.id&&x.width===r.width&&x.label==='after');assert.deepEqual([a.x,a.y],[r.x,r.y]);}
- console.log('PASS 24 paired screens, 9 loaded assets, 5 animation objects, both real touch interactions x2, zero errors');
+ console.log('PASS 24 paired screens, 9 loaded assets, 10 animation objects, both real touch interactions x2, zero errors');
 }finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({records,motions,interactions,errors,controlledClockAndWarps:true},null,2)+'\n');await browser.close();await before.close();await after.close();}

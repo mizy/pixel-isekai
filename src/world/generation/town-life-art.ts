@@ -21,6 +21,45 @@ function tinyGlint(c:CanvasRenderingContext2D,x:number,y:number,pulse:number){
   c.globalAlpha=pulse*.67;
   c.fillStyle='#e6ffff';c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3);
 }
+/** Local deformation coordinates refer to the preserved 3× original sprites.
+ * Only small isolated cloth/plaque/flower areas move; no building, decoration
+ * footprint, shadows, interaction anchors or whole sprite translation.
+ * The crop's attachment edge is stationary and the motion loops every 4 s.
+ */
+type LocalMotion = Readonly<{x:number;y:number;w:number;h:number;anchor:'top'|'bottom';amplitude:number;phase:number}>;
+const localMotions:Readonly<Record<string, LocalMotion>> = Object.freeze({
+  'bakery-cart': {x:12,y:9,w:142,h:51,anchor:'top',amplitude:1.45,phase:0},
+  'guild-sign': {x:25,y:33,w:48,h:53,anchor:'top',amplitude:1.65,phase:1.1},
+  'tiered-planters': {x:14,y:5,w:80,h:39,anchor:'bottom',amplitude:1.25,phase:2.2},
+  'bread-barrel': {x:68,y:71,w:58,h:61,anchor:'top',amplitude:0.85,phase:1.8},
+  'apple-crate': {x:21,y:35,w:35,h:29,anchor:'top',amplitude:0.85,phase:.7},
+});
+export function localTownMotion(id:string) { return localMotions[id]??null; }
+export function paintLocalTownArt(c:CanvasRenderingContext2D, img:HTMLImageElement,
+  left:number,top:number,w:number,h:number,id:string,t:number) {
+  const m = localTownMotion(id);
+  if(!m){c.drawImage(img,left,top,w,h);return;}
+  const iw=img.naturalWidth,ih=img.naturalHeight;
+  // If a future source image changes resolution or crop, do not distort it.
+  if(m.x<0||m.y<0||m.x+m.w>iw||m.y+m.h>ih){c.drawImage(img,left,top,w,h);return;}
+  const calc=(x:number,y:number,sw:number,sh:number,dx=0)=>{
+    if(sw<=0||sh<=0)return;
+    c.drawImage(img,x,y,sw,sh,left+x*w/iw+dx,top+y*h/ih,sw*w/iw,sh*h/ih);
+  };
+  // Paint undeformed material as four non-overlapping rectangles, then
+  // redraw only the selected strips with a smoothly anchored shear. No
+  // ghost image is left under moving pixels; all 3× source rows are retained.
+  calc(0,0,iw,m.y);
+  calc(0,m.y,m.x,m.h);
+  calc(m.x+m.w,m.y,iw-m.x-m.w,m.h);
+  calc(0,m.y+m.h,iw,ih-m.y-m.h);
+  const wind=Math.sin(t*Math.PI/2+m.phase);
+  for(let dy=0;dy<m.h;dy+=3){
+    const ht=Math.min(3,m.h-dy);
+    const p=m.anchor==='top'?dy/Math.max(1,m.h-3):(m.h-dy-ht)/Math.max(1,m.h-3);
+    calc(m.x,m.y+dy,m.w,ht,Math.round(wind*m.amplitude*p*2)/2);
+  }
+}
 /** The original 3x art contains its own tiny transparent gutter. Foot and
  * aspect ratio remain stable; slow, local animation is a separate art pass. */
 export function townLifeJob(env:EnvAssets|null,id:string|undefined|null,x:number,y:number){
@@ -30,12 +69,12 @@ export function townLifeJob(env:EnvAssets|null,id:string|undefined|null,x:number
   const w=s.img.naturalWidth/env.hdScale,h=s.img.naturalHeight/env.hdScale;
   if(!w||!h)return null;
   const left=x+s.ox,top=y+s.oy;
-  const live=id==='alchemist-stall'||id==='florist-stall'||id==='herb-trough';
+  const live=id==='alchemist-stall'||id==='florist-stall'||id==='herb-trough'||localTownMotion(id)!==null;
   return {
     x0:left,x1:left+w,y0:top,y1:top+h,y,
     radius:w*.31, ...(live?{motion:'town' as const}:{}),
     draw(c:CanvasRenderingContext2D,t:number){
-      c.save();c.imageSmoothingEnabled=false;c.drawImage(s.img,left,top,w,h);
+      c.save();c.imageSmoothingEnabled=false;paintLocalTownArt(c,s.img,left,top,w,h,id,t);
       if(id==='alchemist-stall'){
         const p=(Math.sin(t*Math.PI/2-1.2)+1)/2,q=(Math.sin(t*Math.PI/2+1.3)+1)/2;
         tinyGlint(c,x-w*.12,y-h*.43,Math.pow(p,4));
