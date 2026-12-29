@@ -85,7 +85,8 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   if (!bag && g.serial && g.serial !== SPEAR_CAPACITY + 1 && !v.sheathed)
     p.button(A.lock, g.locked ? '解锁' : '锁定');
   if (same) {
-    p.button(bag ? A.action : A.equip, '已装备', false);
+    if(!bag&&g.serial)p.button(A.equip,'养成');
+    else p.button(bag ? A.action : A.equip, '已装备', false);
     if (!bag) p.button(A.cancel, '卸下');
   } else if (v.sheathed) p.button(A.action, '先重新装备当前武器');
   else if (!bag && g.serial && g.serial !== SPEAR_CAPACITY + 1) {
@@ -102,7 +103,8 @@ export function drawEquipment(p: Paint, v: InventoryView) {
   v.equips.forEach((item, i) => {
     const r = A.gear(i),
       [x,y] = r;
-    const active=index === (i || 5) || (!i && index===0);
+    const workshop=(index===1||index===2)&&v.kit?.selected===7;
+    const active=workshop?i===0:index === (i || 5) || (!i && index===0);
     if(active){
       p.fill(x,y,44,40,j.wash);
       p.fill(x+6,y+38,32,2,j.accent);

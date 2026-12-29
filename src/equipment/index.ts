@@ -1,5 +1,5 @@
 import { isBrushTone,type BrushTone,readLoadouts, type ActiveSkillId } from '../data';
-import { bossKit, work } from './workshop';
+import { bossKit, work, reforgeChoices } from './workshop';
 import {
   clothingBenefits, clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
   EMPTY_KIT, forgeQuality, type KitAction, type KitStyle, readKit, DEFAULT_OUTFIT_ID,
@@ -156,10 +156,13 @@ export function createEquipment() {
     return true;
   }
   function workOnKit(action:KitAction,draw:()=>number,marked=false){
-    const {kit=EMPTY_KIT,copies}=state.equipment;
-    const update=work(kit,copies,selected,action,draw,marked);
+    const before=state,slot=selected;
+    const update=work(before.equipment,slot,action,draw,marked);
     if(typeof update==='string')return update;
-    state=snapshot({...state,equipment:{...state.equipment,kit:update.bag,copies:update.copies??copies}});
+    if(state!==before||selected!==slot)return '装备状态已变化';
+    const {copies,finds}=before.equipment;
+    state=snapshot({...before,equipment:{...before.equipment,kit:update.bag,
+      copies:update.copies??copies,finds:update.finds??finds}});
     if(update.select!==undefined)selected=update.select;
     pending=undefined;
     return '';
@@ -404,7 +407,7 @@ export function createEquipment() {
       if(!isBrushTone(tone))return false;
       equip({tone});return true;
     },
-    kitView: (gel:number)=>({tone:state.equipment.tone,loadouts:state.equipment.loadouts,bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
+    kitView: (gel:number)=>({reforge:reforgeChoices(state.equipment,selected),tone:state.equipment.tone,loadouts:state.equipment.loadouts,bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
     selectKit(slot:number){selected=slot;pending=undefined;},
     previewWork(action:KitAction){ pending={before:state,action}; },
     pendingWork,

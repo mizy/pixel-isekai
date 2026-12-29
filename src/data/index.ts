@@ -10,6 +10,7 @@ export * from './equipment/outfits';
 export * from './equipment/weapons';
 export * from './equipment/hunt';
 export * from './equipment/kit';
+export * from './equipment/reforge';
 export * from './maps/discoveries';
 export * from './maps/places';
 export { createCatalog, type Definition } from './schemas/catalog';

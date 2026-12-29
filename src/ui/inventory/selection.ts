@@ -73,6 +73,8 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
       if (hit(A.cancel)) return card.locked ? [] : [{ kind:'removePreview', serial }];
       if (hit(A.action) && !hit(A.equip)) return [];
     }
+    if (index===5 && panel?.kit && serial && !panel.sheathed && hit(A.equip))
+      return [{kind:'focus',index:1,sound:true},{kind:'kitSelect',slot:7}];
     if (index === 5 && panel?.current && hit(A.cancel)) return [{ kind: 'toggleWeapon' }];
     if (hit(A.action)) {
       if ((index === 5 || index === 0) && panel?.sheathed) return [{ kind: 'toggleWeapon' }];

@@ -80,3 +80,11 @@ setLoadout 和 useLoadout 按 A/B 保存或恢复武器实例、衣裤和三技�
 `equipmentAttributes(kit, weapon)` 只读展示已结算的武器、衣裤、套装贡献。力量对应普攻加值，敏捷对应相对同型号基础出手速度的百分位差，智力对应火球加值。调用方不能把展示值再次加入攻击。衣服的体质与裤子的幸运分别为该件等级 + 1，未穿为 0。`clothingBenefits(kit)` 提供生命上限、步速和掉落修正，可与鞋和披风叠加，切装不叠加旧装备。
 
 只有获得随机猎装并入栏时，`rollHuntWeapon(source, draw, luck)` 将稀有档最高的 0–3 张品质签转给史诗档。传奇、其他奖励与直接掉落概率独立。取整后每档按百分之一为单位。`scripts/balance/kit.mjs` 按合法穿戴枚举，`tests/integration/hunt.test.mjs` 覆盖两类来源的全部 100 张签。
+
+### 指定重铸
+
+`gear.kitView(gel).reforge` 仅返回选中实例的合法选项。预览保存当前装备快照和操作，切页、换件、移除或锁定使其失效。应用先保留主线费用并准备 `kitCost` 报价，再调用 `gear.workOnKit('reroll:attack', rng.forge)`。只对有效操作抽一次，不接受客户端传入结果。写盘失败复原原件、穿戴和材料，制造流沿用原回滚边界。
+
+- 猎装按 `HUNT_LIMITS` 中已有属性的闭区间等权重掷。编号长枪保留锋锐或疾风，只取该系列的三个档次。
+- 再铸铁剑、双刃与衣裤沿用已有词条两档。固定传奇组合、狼牙、基础款和缺失项不参与。回蓝、火球用实际显示单位换算，存档仍保存原整数。
+- `tests/integration/reforge.test.mjs` 核实解码、跨武器与过期预览。`tests/e2e/reforge.mjs` 用受控库存验证双宽触屏、取消、保存和面板。

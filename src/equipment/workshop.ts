@@ -1,4 +1,4 @@
-import { tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, KIT_STYLES, forgeQuality, forgeTraits, kitSwap, polish,
+import { reforgeOptions, reforgeValue, isReforgeAction, SPEAR_ROLLS, type WeaponFinds, type WeaponCopy, type SpearInstance, type KitItem, tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, KIT_STYLES, forgeQuality, forgeTraits, kitSwap, polish,
   type Kit, type KitAction, type KitStyle, type WeaponCopies } from '../data';
 
 export function emptySlot(kit:Kit){
@@ -20,8 +20,45 @@ export function bossKit(bag:Kit=EMPTY_KIT,style:KitStyle,draw:()=>number){
   return {bag:{...bag,marks,items:item?[...bag.items,item]:bag.items},item,gain:marks-bag.marks};
 }
 
-type Update={bag:Kit;copies?:WeaponCopies;select?:number};
-export function work(bag:Kit, copies:WeaponCopies|undefined, selected:number, action:KitAction, draw:()=>number, marked:boolean):Update|string {
+type Update={bag:Kit;copies?:WeaponCopies;finds?:WeaponFinds;select?:number};
+type Source={kit?:Kit;copies?:WeaponCopies;finds?:WeaponFinds;sheathed?:boolean};
+
+function target(source:Source,slot:number):KitItem|SpearInstance|WeaponCopy|undefined{
+  const {kit,finds,copies,sheathed}=source;
+  if(slot!==7)return kit?.items.find(item=>item.slot===slot);
+  if(sheathed)return;
+  return copies?.items.find(item=>item.serial===copies.selected) ??
+    finds?.instances?.find(item=>item.serial===finds.selectedSerial);
+}
+
+export const reforgeChoices=(source:Source,slot:number)=>reforgeOptions(target(source,slot));
+
+function reforge(source:Source,slot:number,action:KitAction,draw:()=>number):Update|string{
+  const {kit:bag=EMPTY_KIT,copies,finds}=source;
+  const item=target(source,slot);
+  if(item?.locked)return '请先解锁装备';
+  const option=reforgeOptions(item).find(o=>o.action===action);
+  if(!item||!option)return '没有可重铸的词条';
+  const {key}=option;
+  const value=reforgeValue(option,draw());
+  if('slot' in item){
+    const traits={...item.traits,[key]:value};
+    return {bag:{...bag,items:bag.items.map(i=>i===item?{...item,traits}:i)}};
+  }
+  if('roll' in item && finds?.instances){
+    const info=SPEAR_ROLLS.find(r=>r.id!=='fang' && (key==='haste'?r.speed:r.attack)===value)!;
+    return {bag,finds:{...finds,instances:finds.instances.map(i=>i===item?{...item,roll:info.id}:i)}};
+  }
+  if('id' in item && copies){
+    const result=item.hunt?{...item,hunt:{...item.hunt,[key]:value}}:
+      {...item,traits:{...item.traits!,[key]:value}};
+    return {bag,copies:{...copies,items:copies.items.map(i=>i===item?result:i)}};
+  }
+  return '装备状态已变化';
+}
+export function work(source:Source,selected:number,action:KitAction,draw:()=>number,marked:boolean):Update|string {
+  if(action==='reforge'||isReforgeAction(action))return reforge(source,selected,action,draw);
+  const {kit:bag=EMPTY_KIT,copies}=source;
   const style=KIT_STYLES.find(s=>s===action);
   if(style){
     const slot=emptySlot(bag);

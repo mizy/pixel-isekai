@@ -1,3 +1,4 @@
+import { REFORGE_COST, isReforgeAction, type ReforgeAction } from './reforge';
 import { WEAPON_BY_ID, type WeaponId, forgeQuality, readTraits, type ForgeTraits } from './weapons';
 
 export const KIT_SIZE = 6;
@@ -89,8 +90,9 @@ export function polish(t:ForgeTraits,sample:number):ForgeTraits {
   return Object.freeze(options[Math.floor(sample*options.length)]??{...t,haste:10});
 }
 
-export type KitAction = 'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon'|KitStyle;
+export type KitAction = ReforgeAction|'reforge'|'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon'|KitStyle;
 export function kitCost(action:KitAction){
+  if(isReforgeAction(action))return REFORGE_COST;
   const craft=KIT_STYLES.some(s=>s===action);
   return {coin:craft?KIT_COST.craft:action==='upgrade'||action==='temper'?KIT_COST.upgrade:0,
     gel:craft?KIT_COST.gel:action==='upgrade'||action==='temper'?1:action==='salvage'?-KIT_COST.salvage:0};

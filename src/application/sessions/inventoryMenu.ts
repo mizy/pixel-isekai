@@ -3,7 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
-  BRUSH_TONES,COLOR, clothingBenefits, kitCost, armorStyle,
+  BRUSH_TONES,COLOR, clothingBenefits, isReforgeAction, reforgeText, kitCost, armorStyle,
   SPEAR_SALVAGE, COPY_START,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
@@ -110,6 +110,7 @@ export function createInventoryMenu(
             if(coin&&items.coin<session.economy().reserve)return session.setPanelMsg('金币不足或需预留主线费用');
             const payment=session.inventory.prepare(items);
             if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留衣裤':'金币或凝胶不足');
+            const roll=isReforgeAction(action)?gear.kitView(0).reforge.find(o=>o.action===action):undefined;
             const error=gear.workOnKit(action,session.rng.forge,intent.marked);
             if(error)return session.setPanelMsg(error);
             payment.apply();
@@ -118,6 +119,13 @@ export function createInventoryMenu(
               gear.restore(before);
               gear.selectKit(selected);
               return session.setPanelMsg('保存失败，装备与材料已还原');
+            }
+            if(roll){
+              const next=gear.kitView(0).reforge.find(o=>o.action===action);
+              if(next){
+                const result=next.value===roll.value?'不变':reforgeText(roll)+' → '+reforgeText(next);
+                session.setPanelMsg('重铸 · '+next.label+' '+result);
+              }
             }
             session.audio.play('menu');
           };

@@ -182,3 +182,37 @@ test('穿衣与强化只改变生命上限，卸衣不回血，写盘失败还�
   assert.deepEqual([g.player.hp,g.player.maxHp],[base,base]);
   assert.equal(g.buildInventory().attributes.vitality,0);
 });
+
+test('衣裤重铸可以取消，真实保存失败归还材料，成功仅收一次，选词与确认不重叠',t=>{
+  let click,draws=0;
+  const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false},()=>{draws++;return .999});
+  g.gear.collectKit('星火甲',()=>1.5/960); // mask 101, attack 1 and mana 0.1
+  assert.equal(g.equipment.kit.items[0].traits.attack,1);
+  g.debugPanel(2);
+  const tap=(x,y)=>{click={x,y};g.updatePanel(0)};
+  tap(80,78);tap(36,162);tap(288,185);
+  const before=g.gear.read(),funds=g.items;
+  const choose=()=>{tap(411,232);tap(327,183);tap(295,129)};
+  choose();
+  assert.equal(g.gear.pendingWork(),'reroll:attack');
+  tap(295,129);
+  assert.equal(g.gear.pendingWork(),undefined);
+  choose();tap(293,235);tap(311,235);
+  assert.equal(g.gear.pendingWork(),undefined);
+  assert.equal(draws,0);
+  assert.deepEqual(g.items,funds);
+  g.slots={writeSlot:()=>false};
+  choose();tap(415,235);
+  assert.match(g.panelMsg,/保存失败/);
+  assert.equal(draws,1);
+  assert.deepEqual(g.gear.read(),before);assert.deepEqual(g.items,funds);
+  g.slots={writeSlot:()=>true};
+  choose();tap(415,235);
+  assert.equal(draws,2);
+  assert.equal(g.items.coin,funds.coin-4);
+  assert.equal(g.items.gel,funds.gel-1);
+  assert.equal(g.equipment.kit.marks,before.equipment.kit.marks);
+  const selected=g.equipment.kit.items[0],original=before.equipment.kit.items[0];
+  assert.deepEqual(selected,{...original,traits:{...original.traits,attack:2}});
+  assert.equal(g.equipment.kit.armor,1);
+});
