@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "chroma_devourer",
+      "type": "creature",
+      "name": "吞色巨兽",
+      "focus": "stagger_expose",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "absorb_color",
+        "attack",
+        "expel_color",
+        "stagger_expose",
+        "hurt",
+        "death"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

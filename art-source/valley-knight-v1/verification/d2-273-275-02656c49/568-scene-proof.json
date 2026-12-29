@@ -1,0 +1,217 @@
+{
+  "width": 568,
+  "choice": "memory",
+  "sceneProof": [
+    {
+      "label": "door-locked-far",
+      "scene": "faded-valley",
+      "room": null,
+      "choice": "memory",
+      "mark": false,
+      "at": [
+        1208.0364445477317,
+        773.1623957345054
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 175
+    },
+    {
+      "label": "door-locked-near",
+      "scene": "faded-valley",
+      "room": null,
+      "choice": "memory",
+      "mark": false,
+      "at": [
+        1147.3120339905445,
+        775.8532354698362
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 175
+    },
+    {
+      "label": "door-unlocked-far",
+      "scene": "faded-valley",
+      "room": null,
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        1208.0427537132023,
+        772.8248817580273
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 139
+    },
+    {
+      "label": "door-unlocked-near",
+      "scene": "faded-valley",
+      "room": null,
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        1147.3333193672222,
+        775.8347384642109
+      ],
+      "blocked": false,
+      "prompt": "进入画室首厅",
+      "hp": 139
+    },
+    {
+      "label": "foyer-entry",
+      "scene": "faded-valley",
+      "room": "foyer",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        144,
+        204
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 139
+    },
+    {
+      "label": "foyer-old-table",
+      "scene": "faded-valley",
+      "room": "foyer",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        73.28273994214311,
+        200.03121804849792
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 139
+    },
+    {
+      "label": "foyer-return-door",
+      "scene": "faded-valley",
+      "room": "foyer",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        143.32889376262747,
+        211.26687876756668
+      ],
+      "blocked": false,
+      "prompt": "返回河谷",
+      "hp": 139
+    },
+    {
+      "label": "foyer-exterior-return",
+      "scene": "faded-valley",
+      "room": null,
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        1144,
+        776
+      ],
+      "blocked": false,
+      "prompt": "进入画室首厅",
+      "hp": 139
+    },
+    {
+      "label": "foyer-reentry",
+      "scene": "faded-valley",
+      "room": "foyer",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        144,
+        204
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 139
+    },
+    {
+      "label": "gallery-inner-corner",
+      "scene": "faded-valley",
+      "room": "gallery",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        112,
+        123.08800000000025
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 139
+    },
+    {
+      "label": "gallery-outer-corner",
+      "scene": "faded-valley",
+      "room": "gallery",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        143.0765210160247,
+        128.7958948339896
+      ],
+      "blocked": false,
+      "prompt": "触碰画布 · 开战",
+      "hp": 139
+    },
+    {
+      "label": "gallery-east-exit",
+      "scene": "faded-valley",
+      "room": "gallery",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        323.5493756607245,
+        104.40887828326547
+      ],
+      "blocked": false,
+      "prompt": "进入深厅",
+      "hp": 124
+    },
+    {
+      "label": "gallery-east-return",
+      "scene": "faded-valley",
+      "room": "gallery",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        312,
+        104
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 105
+    },
+    {
+      "label": "gallery-return-corner",
+      "scene": "faded-valley",
+      "room": "gallery",
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        115.42802701190543,
+        119.72575707438344
+      ],
+      "blocked": false,
+      "prompt": null,
+      "hp": 105
+    },
+    {
+      "label": "studio-exterior-final",
+      "scene": "faded-valley",
+      "room": null,
+      "choice": "memory",
+      "mark": true,
+      "at": [
+        1144,
+        776
+      ],
+      "blocked": false,
+      "prompt": "进入画室首厅",
+      "hp": 105
+    }
+  ],
+  "errors": []
+}

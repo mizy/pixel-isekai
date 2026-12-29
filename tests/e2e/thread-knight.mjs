@@ -7,7 +7,8 @@ import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
-const dir='.verify/knight-trial';
+const dir=process.env.DOT_STUDIO_REVIEW_DIR??'.verify/knight-trial';
+const sceneReview=!!process.env.DOT_STUDIO_REVIEW_DIR;
 await mkdir(dir,{recursive:true});
 const server=await preview({preview:{host:'127.0.0.1',port:0}});
 const browser=await chromium.launch({channel:'chrome'});
@@ -17,6 +18,9 @@ try{
   if(process.argv[4]&&process.argv[4]!==choice)continue;
   const [width,height]=i?[568,320]:[844,390];
   const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
+  const studioNative=!!process.env.DOT_STUDIO_NATIVE,brokenStudio=process.env.DOT_STUDIO_BROKEN;
+  if(brokenStudio)await page.route('**/rigs/'+brokenStudio+'-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
+
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
   page.on('requestfailed',r=>errors.push(r.url()));
@@ -45,6 +49,15 @@ try{
    await page.waitForTimeout(700);
    const start=await read();
    assert.equal(start.choice,choice);
+   const nativeSkins=await page.evaluate(()=>{
+    const g=window.__pixelIsekai.game,s=Object.getOwnPropertySymbols(g.assets.sprites).map(k=>g.assets.sprites[k]).find(s=>s?.goblin);
+    return Object.fromEntries(['goblin','faceless_puppet','chroma_devourer','unfinished_self'].map(id=>[id,s?.[id]?{kind:s[id].kind,source:s[id].image.src,clips:s[id].rig.clips.map(c=>c.id)}:null]));
+   });
+   if(studioNative){for(const id of ['goblin','faceless_puppet','chroma_devourer','unfinished_self']){
+    assert.equal(nativeSkins[id]?.kind??null,id===brokenStudio?null:id,id);
+    if(nativeSkins[id])assert.ok(nativeSkins[id].source.includes('/rigs/'+id+'-'),id);
+   }}
+
    assert.deepEqual(await page.evaluate(()=>{
      const image=window.__pixelIsekai.game.assets.sprites.broken_thread_knight;
      return image&&[image.naturalWidth,image.naturalHeight,new URL(image.src).pathname.split('/').pop()];
@@ -68,6 +81,19 @@ try{
      }finally{await send('touchEnd')}
    }
    await walk(78,33);await snap('ferry');
+   const sceneProof=[],bossProof=[];
+   const sceneSnap=async(label)=>{
+     const state=await page.evaluate(()=>{const g=window.__pixelIsekai.game,p=g.player,q=g.valley.studio?.room??g.valley.data.query;
+       return {scene:g.activeSceneId(),room:g.valley.studio?.room.key??null,choice:g.quest.valleyChoice,mark:g.pages.has('valley_knight_defeated'),
+         at:[p.x,p.y],blocked:q.circleBlocked(p.x,p.y,6),prompt:g.valleyStoryPrompt(),hp:p.hp};});
+     assert.equal(state.blocked,false);
+     await snap(label);sceneProof.push({label,...state});return state;
+   };
+   if(sceneReview){
+     await walk(75,33);await walk(75,48);const far=await sceneSnap('door-locked-far');assert.equal(far.mark,false);
+     await walk(71,48);const locked=await sceneSnap('door-locked-near');assert.equal(locked.mark,false);assert.ok(!locked.prompt?.includes('画室'));
+     await walk(75,48);await walk(75,33);await walk(78,33);
+   }
    await walk(80,43);await snap('banner');
    const ready=await read();
    assert.match(ready.story,/挑战/);
@@ -220,16 +246,34 @@ try{
    const interact=async()=>{await page.locator('[data-act="interact"]').tap({timeout:2500});await page.waitForTimeout(800);};
    const prior=await studio();
    assert.ok(prior.mark);
+   if(sceneReview){await walk(75,33);await walk(75,48);const far=await sceneSnap('door-unlocked-far');assert.ok(far.mark);}
    await walk(71,48);
+   if(sceneReview){const unlocked=await sceneSnap('door-unlocked-near');assert.match(unlocked.prompt,/画室/);}
    await interact();
    assert.equal((await studio()).room,'foyer');
    await snap('foyer');
+   if(sceneReview){
+     await sceneSnap('foyer-entry');
+     await walk(6.9,12.0);await walk(3.875,12.0);await sceneSnap('foyer-old-table');
+     await walk(8.5,12.0);await walk(8.5,12.875);await sceneSnap('foyer-return-door');await interact();
+     assert.equal((await studio()).room,undefined);await sceneSnap('foyer-exterior-return');
+     await walk(71,48);await interact();assert.equal((await studio()).room,'foyer');await sceneSnap('foyer-reentry');
+   }
    await walk(8.5,5);
    await interact();
    assert.equal((await studio()).room,'gallery');
    await snap('gallery');
    const feet=(x,y)=>walk((x-8)/16,(y-8)/16);
    const fight=async(name,x,y)=>{
+     const observe=()=>page.evaluate(()=>{
+      const g=window.__pixelIsekai.game,m=g.valley.monsters.find(v=>v.fieldBoss&&!v.dead),a=g.sceneSnapshot().actors;
+      return {hp:g.player.hp,hero:[g.player.x,g.player.y],camera:g.sceneSnapshot().camera,room:g.valley.studio?.room.key,
+        boss:m&&{id:m.fieldBoss,hp:m.hp,cast:m.castT,attack:m.attackT,cd:m.attackCd,phase:m.bossPhase,stun:m.stunT,imitation:m.imitation,position:[m.x,m.y]},
+        actors:a.filter(x=>x.creature==='faceless_puppet'||x.fieldBoss||x.echo).map(x=>({creature:x.creature,field:x.fieldBoss,echo:x.echo,phase:x.bossPhase,imitation:x.imitation})),
+        echo:g.valley.monsters.filter(x=>x.name==='纸影').map(x=>({hp:x.hp,dead:x.dead,damage:x.dmg}))};
+     });
+     const record=async(label)=>{const state=await observe();await snap(label);bossProof.push({label,...state});return state;};
+     if(studioNative)await record(name+'-before');
      await interact();
      const enemy=()=>page.evaluate(()=>{
        const g=window.__pixelIsekai.game;
@@ -238,20 +282,50 @@ try{
      console.log(name,'started',await enemy());
      assert.ok((await enemy()).length);
      await snap(name+'-attack');
+     if(studioNative){
+      await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.castT>0));
+      await record(name+'-first-lock');
+      if(name==='puppet'){
+       await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.name==='纸影'&&!m.dead));
+       const echo=await record('puppet-true-and-echo');
+       assert.ok(echo.echo.some(m=>m.hp===1&&m.damage===0));
+       assert.ok(echo.actors.some(a=>a.creature==='faceless_puppet'&&a.echo));
+      }
+     }
      await feet(x,y);
+     if(studioNative&&name==='color'){
+      await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.castT>0));
+      await record('color-compressed');
+      await page.locator('[data-act="brush"]').tap({timeout:2000});
+      await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.stunT>0&&!m.castT));
+      const restored=await record('color-restored-via-brush');assert.ok(restored.boss.stun>0);
+     }
      const box=await attack.boundingBox();
      assert.ok(box);
      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{
        x:box.x+box.width/2,y:box.y+box.height/2}]});
      try{
+       if(studioNative&&name==='self'){
+        await page.waitForFunction(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.hp<=114&&!m.dead),null,{timeout:12000});
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.bossPhase===2&&m.castT>0));
+        const phase2=await record('self-phase2-lock');assert.equal(phase2.boss.phase,2);
+        await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.attackCd>0&&!m.attackT));
+        await record('self-phase2-recovery');
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
+       }
        await page.waitForFunction(()=>window.__pixelIsekai.game.valley.monsters.every(m=>m.dead),null,{timeout:21000});
      }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});console.log(name,await enemy())}
      await snap(name+'-clear');
+     if(studioNative)await record(name+'-clear-proof');
      assert.ok((await read()).hp>0);
    };
-   await feet(112,120);await feet(144,120);
+   await feet(112,120);
+   if(sceneReview){await sceneSnap('gallery-inner-corner');}
+   await feet(144,120);
+   if(sceneReview){await feet(144,132);await sceneSnap('gallery-outer-corner');await feet(144,120);}
    await fight('puppet',210,120);
-   await feet(327,104);await interact();
+   await feet(327,104);if(sceneReview)await sceneSnap('gallery-east-exit');await interact();
    assert.equal((await studio()).room,'deep');
    await feet(240,190);await fight('color',240,139);
    await feet(423,144);await interact();
@@ -270,7 +344,9 @@ try{
    assert.equal((await studio()).room,'deep');
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'gallery');
+   if(sceneReview)await sceneSnap('gallery-east-return');
    await feet(112,120);
+   if(sceneReview)await sceneSnap('gallery-return-corner');
    await walk(6.5,14);
    await interact();
    assert.equal((await studio()).room,'foyer');
@@ -281,6 +357,7 @@ try{
    assert.equal(back.choice,choice);
    assert.deepEqual(back.gear,prior.gear);
    assert.ok(back.mark);
+   if(sceneReview){await sceneSnap('studio-exterior-final');await writeFile(dir+'/'+width+'-scene-proof.json',JSON.stringify({width,choice,sceneProof,bossProof,nativeSkins,brokenStudio:brokenStudio??null,ending:mark,errors},null,2)+'\n');}
    console.log('studio return',back.prompt,mark);
    // After the natural route, compare two controlled loadouts at the same progress.
    // The gloves are the actual drop. Only the bow is issued by a test fixture.

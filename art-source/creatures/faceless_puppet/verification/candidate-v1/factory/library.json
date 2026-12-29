@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "faceless_puppet",
+      "type": "creature",
+      "name": "无脸画偶",
+      "focus": "false_dissolve",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "observe",
+        "copy_prepare",
+        "copy_strike",
+        "true_pause",
+        "false_dissolve"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
