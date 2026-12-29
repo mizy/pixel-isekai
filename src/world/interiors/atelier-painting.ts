@@ -78,11 +78,16 @@ function createWalls(l:AtelierLayout):readonly WallSegment[]{
 const wallsByRoom=Object.freeze(Object.fromEntries(Object.entries(ATELIER_LAYOUTS).map(([key,l])=>[key,createWalls(l)]))) as Readonly<Record<AtelierKey,readonly WallSegment[]>>;
 /** Exact subtraction of each door's longitudinal interval from the floor-union boundary. */
 export function atelierWallSegments(room:AtelierRoom):readonly WallSegment[]{return wallsByRoom[room.key];}
-function bases(c:C,room:AtelierRoom,images:AtelierArtImages){
+function bases(c:C,room:AtelierRoom,images:AtelierArtImages,restored=false){
  const l=room.layout,m=l.material;fill(c,0,0,room.width,room.height,'#151a27');
  for(const [x,y,w,h] of l.floor)for(let yy=y;yy<y+h;yy+=16)for(let xx=x;xx<x+w;xx+=16){
   const near=!floorAt(l,xx-1,yy+8)||!floorAt(l,xx+16,yy+8)||!floorAt(l,xx+8,yy-1)||!floorAt(l,xx+8,yy+16),n=((xx/16)*13+(yy/16)*7+(xx/16)*(yy/16)*5)%29;
-  tile(c,images,near&&n<3?'paper_pigment':n<(near?11:3)?'paper_crease':'paper_floor',xx,yy);
+  const original=near&&n<3?'paper_pigment':n<(near?11:3)?'paper_crease':'paper_floor';
+  const protectedLane=l.clear.some(([x0,y0,w0,h0])=>xx<x0+w0&&xx+16>x0&&yy<y0+h0&&yy+16>y0);
+  // Recover old paper pigment only at the deep hall perimeter; the entire
+  // central reserve and extant route retain their original tile pixels.
+  if(restored&&near&&!protectedLane&&n<12){c.save();c.filter='saturate(1.55) brightness(1.10)';tile(c,images,'paper_pigment',xx,yy);c.restore();}
+  else tile(c,images,original,xx,yy);
  }
  // Boundary segments derive once from the exact floor union and portal span.
  for(const {side,edge,tileStart,start,end} of atelierWallSegments(room)){
@@ -120,7 +125,7 @@ function doorFrame(c:C,img:CanvasImageSource,d:AtelierDoor,near:boolean){
 }
 type FrameSet=Readonly<{frames:readonly HTMLCanvasElement[];frequency:number}>;
 export type AtelierCanvasFactory=(pixelWidth:number,pixelHeight:number)=>HTMLCanvasElement;
-export type AtelierPreparedArt=Readonly<{key:AtelierKey;base:HTMLCanvasElement;foreground:HTMLCanvasElement;doorTrim:HTMLCanvasElement;plain:Readonly<Record<string,FrameSet>>;restored:Readonly<Record<string,FrameSet>>}>;
+export type AtelierPreparedArt=Readonly<{key:AtelierKey;base:HTMLCanvasElement;restoredBase:HTMLCanvasElement|null;foreground:HTMLCanvasElement;doorTrim:HTMLCanvasElement;plain:Readonly<Record<string,FrameSet>>;restored:Readonly<Record<string,FrameSet>>}>;
 function bake(factory:AtelierCanvasFactory,w:number,h:number,draw:(c:C)=>void){
  const canvas=factory(w*3,h*3);if(canvas.width!==w*3||canvas.height!==h*3)throw Error('Atelier canvas size mismatch');const c=canvas.getContext('2d');if(!c)throw Error('Atelier 2D preparation failed');c.setTransform(3,0,0,3,0,0);c.imageSmoothingEnabled=false;draw(c);return canvas;
 }
@@ -131,7 +136,8 @@ export function prepareAtelierArt(room:AtelierRoom,images:AtelierArtImages,facto
  for(const id of atelierResourceIds(room))if(!images[id])throw Error('Missing atelier field art: '+id);
  const l=room.layout,trim=ATELIER_ART_SOURCES.door_trim;
  const doorTrim=bake(factory,trim.width,trim.height,c=>{c.filter='saturate(.68) brightness(.88)';c.drawImage(images.door_trim,0,0,trim.width,trim.height);});
- const base=bake(factory,room.width,room.height,c=>{bases(c,room,images);for(const d of l.doors){threshold(c,d,l.material.lip);if(d.side==='north')doorFrame(c,doorTrim,d,false);}});
+ const background=(color:boolean)=>bake(factory,room.width,room.height,c=>{bases(c,room,images,color);for(const d of l.doors){threshold(c,d,l.material.lip);if(d.side==='north')doorFrame(c,doorTrim,d,false);}});
+ const base=background(false),restoredBase=room.key==='deep'?background(true):null;
  const foreground=bake(factory,room.width,room.height,c=>southLip(c,room));
  const plain:Record<string,FrameSet>={},restored:Record<string,FrameSet>={};
  for(const id of new Set([l.wallHangs,l.decals,l.props,l.surfaceProps].flat().map(p=>p.id))){
@@ -139,7 +145,7 @@ export function prepareAtelierArt(room:AtelierRoom,images:AtelierArtImages,facto
   const frames=(color:boolean)=>Object.freeze({frequency,frames:Object.freeze(Array.from({length:n},(_,i)=>bake(factory,a.width,a.height,c=>sprite(c,images,id,a.anchor[0],a.anchor[1],frequency?i*2*Math.PI/(n*frequency):0,color))))});
   plain[id]=frames(false);if(room.key==='deep')restored[id]=frames(true);
  }
- return Object.freeze({key:room.key,base,foreground,doorTrim,plain:Object.freeze(plain),restored:Object.freeze(restored)});
+ return Object.freeze({key:room.key,base,restoredBase,foreground,doorTrim,plain:Object.freeze(plain),restored:Object.freeze(restored)});
 }
 function preparedSprite(c:C,art:AtelierPreparedArt,id:string,x:number,y:number,time:number,restored:boolean){
  const a=ATELIER_ART_SOURCES[id],l=x-a.anchor[0],t=y-a.anchor[1],b=(restored?art.restored:art.plain)[id];
@@ -152,7 +158,7 @@ function preparedSprite(c:C,art:AtelierPreparedArt,id:string,x:number,y:number,t
 export function paintAtelierRoom(c:C,room:AtelierRoom,art:AtelierPreparedArt,actors:readonly AtelierActor[],options:AtelierPaintOptions){
  if(art.key!==room.key)throw Error('Prepared atelier art belongs to another field');
  const l=room.layout,restored=room.key==='deep'&&options.restored===true,time=options.time;
- c.save();c.imageSmoothingEnabled=false;c.filter='none';c.drawImage(art.base,0,0,room.width,room.height);
+ c.save();c.imageSmoothingEnabled=false;c.filter='none';c.drawImage(restored&&art.restoredBase?art.restoredBase:art.base,0,0,room.width,room.height);
  for(const p of l.wallHangs)preparedSprite(c,art,p.id,...p.at,time,restored);
  for(const p of l.decals)preparedSprite(c,art,p.id,...p.at,time,restored);
  const nodes=[...l.props.map(p=>({y:p.at[1],prop:p})),...l.surfaceProps.map(p=>({y:p.at[1]+18,prop:p})),...actors.map(actor=>({y:actor.y,actor}))];
