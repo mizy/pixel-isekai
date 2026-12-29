@@ -1,5 +1,5 @@
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {fileURLToPath} from 'node:url';
-const here=path.dirname(fileURLToPath(import.meta.url)),repo=process.env.PIXEL_REPO??path.resolve(here,'../../../../..');
+const here=path.dirname(fileURLToPath(import.meta.url)),repo=process.env.PIXEL_REPO??path.resolve(here,'../../../..');
 const {chromium}=await import(path.join(repo,'node_modules/playwright-core/index.mjs'));
 const root=path.join(repo,'public/assets/environments/forgotten-studio'),extra=path.join(repo,'art-source/interior-isekai-v1/studies/atelier-props/baked');
 const old=JSON.parse(fs.readFileSync(path.join(root,'studio-art.json'),'utf8')).assets,added=JSON.parse(fs.readFileSync(path.join(extra,'interior-art-extension.json'),'utf8')).assets;

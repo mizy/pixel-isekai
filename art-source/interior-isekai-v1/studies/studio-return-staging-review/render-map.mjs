@@ -1,5 +1,5 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import assert from 'node:assert/strict';
-const here=path.dirname(fileURLToPath(import.meta.url)),repo=process.env.PIXEL_REPO??path.resolve(here,'../../../../..');
+const here=path.dirname(fileURLToPath(import.meta.url)),repo=process.env.PIXEL_REPO??path.resolve(here,'../../../..');
 const {chromium}=await import(path.join(repo,'node_modules/playwright-core/index.mjs'));
 const {createServer}=await import(path.join(repo,'node_modules/vite/dist/node/index.js'));
 const scan=JSON.parse(fs.readFileSync(path.join(here,'staging-scan.json'),'utf8'));
