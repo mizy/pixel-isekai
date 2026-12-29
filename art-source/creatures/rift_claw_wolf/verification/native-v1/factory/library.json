@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "rift_claw_wolf",
+      "type": "creature",
+      "name": "裂爪灰狼",
+      "simulationType": "claw_wolf",
+      "focus": "elite_attack",
+      "kind": "rift_claw_wolf",
+      "actions": [
+        "idle",
+        "walk",
+        "run",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "landing_slide",
+        "elite_windup",
+        "elite_attack",
+        "elite_interrupted"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

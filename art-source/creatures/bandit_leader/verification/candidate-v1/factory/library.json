@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "bandit_leader",
+      "type": "creature",
+      "name": "山贼头目",
+      "focus": "elite_attack",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "alert_peek",
+        "elite_windup",
+        "elite_attack",
+        "elite_interrupted",
+        "scarf_settle"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

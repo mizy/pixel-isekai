@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "bandit_leader",
+        "actions": 11,
+        "checks": 1749,
+        "hits": [
+          {
+            "tick": 57,
+            "damage": 13,
+            "clip": "elite_attack"
+          },
+          {
+            "tick": 186,
+            "damage": 13,
+            "clip": "elite_attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "bandit_leader/bones-568.png": "def2243e744e1a69bd70248fc4effb64305efbcc32435ae1d96b0c7585c6c99d",
+    "bandit_leader/bones-844.png": "e53e3c7e35aeeba5afc6cc31193643da53b74ad22b04ddd48e188a70898e61cc",
+    "bandit_leader/creature.json": "58d3dde42c4617f7fd7a76e0906537ec8d63929b53570d49371fe76d81752517",
+    "bandit_leader/duel.json": "3392cfc7f449297f0b3f2881eda42c7c8fc75203f14624c6ae8b087074018c8a",
+    "bandit_leader/fight-568.png": "65e6cc5b51c40606aacd99fe71c9da2b99a584c5e510abe0c99ddde20aa9ae74",
+    "bandit_leader/fight-844.png": "08113136ead3a3753813e84261c3b4e8269f81b65272b94e6a4b0c8e9dd6a699",
+    "bandit_leader/parts.png": "4633da879b895c405816ee031ebb4991c56fc049a6b4fabaced5795cb4e238c5",
+    "bandit_leader/review-568.png": "20021d3cff6dee54937d299f4a1ea5914b12958cdb8c91561bf16cac86222c6b",
+    "bandit_leader/review-844.png": "fea4b1288d6c438e2b2470587c042fa33a1424325a938732a95227e8812df5d5",
+    "library.json": "32d550b599c036f496ace43ef147749b9571b855c70186112bc88d5df9d352b9",
+    "recipe.json": "b645a47f34a793d264e6111bf04edad9e7a473bed0af2fdab0a12001295142cb"
+  }
+}

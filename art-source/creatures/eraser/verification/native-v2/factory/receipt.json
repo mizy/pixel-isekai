@@ -1,0 +1,59 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "eraser",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 7,
+            "damage": 6,
+            "clip": "attack"
+          },
+          {
+            "tick": 97,
+            "damage": 6,
+            "clip": "attack"
+          },
+          {
+            "tick": 187,
+            "damage": 6,
+            "clip": "attack"
+          },
+          {
+            "tick": 277,
+            "damage": 6,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "eraser/bones-568.png": "c5069943a571eb84dbd0376dc35c71995ea6e788bf8b0fa22820bcacb53f8881",
+    "eraser/bones-844.png": "a19969e4d6f4a25d4ee2616c477dbf1105a544ab0aa1c50daa22a400b4a3799a",
+    "eraser/creature.json": "60f7f7c665dbbb849b5ac4166eaf7ed8604ee06580a8ea2491a148c7ff3f4813",
+    "eraser/duel.json": "ba4a60bcea33ce33280b750ecbf965e96645a6138fead847de768bb3305f5bf9",
+    "eraser/fight-568.png": "811f69fcf967720a105d1bd2f48d949b79dbebee5e6c59760e5948a3bd89a149",
+    "eraser/fight-844.png": "db44565c0556745b77e64e6b5640d7d16b9d11b750f853db04c34610de57cfb0",
+    "eraser/parts.png": "d2f8fcabb82a15a0b9e1617374c5f3743a91ea5c2ce0a2dc0564b22ec49b04e8",
+    "eraser/review-568.png": "8b2b583a70ba760f55f0287ea2f2d9a1b5159b50e29400762b119f885dd83268",
+    "eraser/review-844.png": "df2682b76b9b403fb4e6471b477b1b324d5b38e8a4f5a4089ff46c148f1a19a0",
+    "library.json": "3bf74f1d4bf1de29edfda2c079fabe7a221fcd22f5c3bef2deeb6ca29693efac",
+    "recipe.json": "bdc563ab3c1162e9415e222583ce20b5346c845fd97ac427394a8d884828ca01"
+  }
+}

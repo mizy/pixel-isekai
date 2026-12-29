@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "valley_guard",
+        "actions": 11,
+        "checks": 1749,
+        "hits": [
+          {
+            "tick": 102,
+            "damage": 7,
+            "clip": "elite_attack"
+          },
+          {
+            "tick": 225,
+            "damage": 7,
+            "clip": "elite_attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "9a5d7c61e234993265f534fb59d59e615b6ab007990493836043a501075c6ab3",
+    "recipe.json": "715bf470f606147d648d1ee0baeaa3d3114b4d47cc235f0fb3b5ce4109bd65d1",
+    "valley_guard/bones-568.png": "295188a70b2de6df2017a7c5e4f77bcf9aa0b2544e55208b74d66ac5bf39b1db",
+    "valley_guard/bones-844.png": "aa2c9d05a1fbd1ae3253ca990a2c0b91908202b8844ff1915e97f33db11a39ea",
+    "valley_guard/creature.json": "034fe586a2f5ccd472d0a611d473d3b3665a21bd94d2c3b3a81d1d8251a1c7a0",
+    "valley_guard/duel.json": "85d63aca25dd1dec94c2a16fed109cfa6f0b8bb8f9aa1c1f828d5b377aeb92c6",
+    "valley_guard/fight-568.png": "eb2719333279aee345c33a509c6d1c4fb3e0ca8c8da087b57b4b7351d381cfb2",
+    "valley_guard/fight-844.png": "239ae00ff141795c1f3cfa0bc53200fadd2ae02ebd0e8d23ba30fb366935a466",
+    "valley_guard/parts.png": "d9f22e69c3de227a3c345ad7cf414db56b9a7062fe297077df2801cdca085b91",
+    "valley_guard/review-568.png": "452ac05b8b58f5472b7ec1c8fb4e00906134236bc6cb73c1ba92743eab895401",
+    "valley_guard/review-844.png": "8439db77a661b36919109b822d7b8ceaafbbd3ed9919bd9bbd433950a39168f6"
+  }
+}

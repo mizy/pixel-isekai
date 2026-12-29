@@ -1,0 +1,220 @@
+{
+  "batch": "dot-257-native-v1",
+  "itemId": "eraser",
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "shots": [
+        {
+          "clip": "idle",
+          "frame": 8,
+          "file": "844-idle-8.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 0,
+          "file": "844-walk-0.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "file": "844-walk-4.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "file": "844-walk-12.png"
+        },
+        {
+          "clip": "windup",
+          "frame": 16,
+          "file": "844-windup-16.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 0,
+          "file": "844-attack-0.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 11,
+          "file": "844-attack-11.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 12,
+          "file": "844-attack-12.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 16,
+          "file": "844-attack-16.png"
+        },
+        {
+          "clip": "hurt",
+          "frame": 4,
+          "file": "844-hurt-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 4,
+          "file": "844-death-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 16,
+          "file": "844-death-16.png"
+        },
+        {
+          "clip": "ink_anchor",
+          "frame": 4,
+          "file": "844-ink_anchor-4.png"
+        },
+        {
+          "clip": "ink_anchor",
+          "frame": 16,
+          "file": "844-ink_anchor-16.png"
+        }
+      ],
+      "proof": [
+        {
+          "id": "eraser",
+          "actions": 7,
+          "checks": 1221,
+          "hits": [
+            {
+              "tick": 7,
+              "damage": 6,
+              "clip": "attack"
+            },
+            {
+              "tick": 97,
+              "damage": 6,
+              "clip": "attack"
+            },
+            {
+              "tick": 187,
+              "damage": 6,
+              "clip": "attack"
+            },
+            {
+              "tick": 277,
+              "damage": 6,
+              "clip": "attack"
+            }
+          ],
+          "maxError": null
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "shots": [
+        {
+          "clip": "idle",
+          "frame": 8,
+          "file": "568-idle-8.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 0,
+          "file": "568-walk-0.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "file": "568-walk-4.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "file": "568-walk-12.png"
+        },
+        {
+          "clip": "windup",
+          "frame": 16,
+          "file": "568-windup-16.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 0,
+          "file": "568-attack-0.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 11,
+          "file": "568-attack-11.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 12,
+          "file": "568-attack-12.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 16,
+          "file": "568-attack-16.png"
+        },
+        {
+          "clip": "hurt",
+          "frame": 4,
+          "file": "568-hurt-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 4,
+          "file": "568-death-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 16,
+          "file": "568-death-16.png"
+        },
+        {
+          "clip": "ink_anchor",
+          "frame": 4,
+          "file": "568-ink_anchor-4.png"
+        },
+        {
+          "clip": "ink_anchor",
+          "frame": 16,
+          "file": "568-ink_anchor-16.png"
+        }
+      ],
+      "proof": [
+        {
+          "id": "eraser",
+          "actions": 7,
+          "checks": 1221,
+          "hits": [
+            {
+              "tick": 7,
+              "damage": 6,
+              "clip": "attack"
+            },
+            {
+              "tick": 97,
+              "damage": 6,
+              "clip": "attack"
+            },
+            {
+              "tick": 187,
+              "damage": 6,
+              "clip": "attack"
+            },
+            {
+              "tick": 277,
+              "damage": 6,
+              "clip": "attack"
+            }
+          ],
+          "maxError": null
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "actual official factory UI; extra motions may be review-only, no claim natural event"
+}

@@ -1,0 +1,823 @@
+{
+  "scope": "three original independent bandit material sheets; curved weapon attached to actual fist, secondary scarf movement, separate elite strike candidate",
+  "parts": {
+    "down_head": {
+      "source": "source/pieces/down-head.png",
+      "crop": [
+        61,
+        0,
+        320,
+        273
+      ],
+      "pivot": [
+        20.0,
+        30.49
+      ],
+      "gamma": 0.78
+    },
+    "down_ear": {
+      "source": "source/pieces/down-ear.png",
+      "crop": [
+        437,
+        34,
+        686,
+        250
+      ],
+      "pivot": [
+        6.0,
+        13.06
+      ],
+      "gamma": 0.78
+    },
+    "down_chest": {
+      "source": "source/pieces/down-chest.png",
+      "crop": [
+        764,
+        2,
+        1050,
+        269
+      ],
+      "pivot": [
+        20.5,
+        32.4
+      ],
+      "gamma": 0.78
+    },
+    "down_waist": {
+      "source": "source/pieces/down-waist.png",
+      "crop": [
+        1097,
+        14,
+        1427,
+        277
+      ],
+      "pivot": [
+        20.5,
+        8.9
+      ],
+      "gamma": 0.78
+    },
+    "down_upperArm": {
+      "source": "source/pieces/down-upperArm.png",
+      "crop": [
+        96,
+        283,
+        323,
+        535
+      ],
+      "pivot": [
+        9.2,
+        5.96
+      ],
+      "gamma": 0.78
+    },
+    "down_forearm": {
+      "source": "source/pieces/down-forearm.png",
+      "crop": [
+        440,
+        289,
+        669,
+        536
+      ],
+      "pivot": [
+        7.5,
+        4.7
+      ],
+      "gamma": 0.78
+    },
+    "down_fist": {
+      "source": "source/pieces/down-fist.png",
+      "crop": [
+        796,
+        323,
+        989,
+        512
+      ],
+      "pivot": [
+        7.5,
+        6.56
+      ],
+      "gamma": 0.78
+    },
+    "down_palm": {
+      "source": "source/pieces/down-palm.png",
+      "crop": [
+        1135,
+        289,
+        1411,
+        530
+      ],
+      "pivot": [
+        8.5,
+        5.22
+      ],
+      "gamma": 0.78
+    },
+    "down_thigh": {
+      "source": "source/pieces/down-thigh.png",
+      "crop": [
+        76,
+        547,
+        286,
+        817
+      ],
+      "pivot": [
+        8.76,
+        5.4
+      ],
+      "gamma": 0.78
+    },
+    "down_boot": {
+      "source": "source/pieces/down-boot.png",
+      "crop": [
+        445,
+        549,
+        626,
+        819
+      ],
+      "pivot": [
+        8.0,
+        5.04
+      ],
+      "gamma": 0.78
+    },
+    "down_blade": {
+      "source": "source/pieces/down-blade.png",
+      "crop": [
+        842,
+        544,
+        945,
+        823
+      ],
+      "pivot": [
+        8.75,
+        46.72
+      ],
+      "gamma": 0.78
+    },
+    "down_patch": {
+      "source": "source/pieces/down-patch.png",
+      "crop": [
+        1126,
+        566,
+        1358,
+        806
+      ],
+      "pivot": [
+        15.5,
+        8.3
+      ],
+      "gamma": 0.78
+    },
+    "down_bandana": {
+      "source": "source/pieces/down-bandana.png",
+      "crop": [
+        16,
+        839,
+        347,
+        1086
+      ],
+      "pivot": [
+        21.5,
+        15.3
+      ],
+      "gamma": 0.78
+    },
+    "down_mantle": {
+      "source": "source/pieces/down-mantle.png",
+      "crop": [
+        391,
+        831,
+        700,
+        1081
+      ],
+      "pivot": [
+        12.4,
+        11.8
+      ],
+      "gamma": 0.78
+    },
+    "down_scarf": {
+      "source": "source/pieces/down-scarf.png",
+      "crop": [
+        743,
+        876,
+        1053,
+        1054
+      ],
+      "pivot": [
+        20.9,
+        6.3
+      ],
+      "gamma": 0.78
+    },
+    "down_guard": {
+      "source": "source/pieces/down-guard.png",
+      "crop": [
+        1097,
+        886,
+        1420,
+        1006
+      ],
+      "pivot": [
+        6.0,
+        4.2
+      ],
+      "gamma": 0.78
+    },
+    "right_head": {
+      "source": "source/pieces/right-head.png",
+      "crop": [
+        92,
+        26,
+        332,
+        277
+      ],
+      "pivot": [
+        17.84,
+        29.3
+      ],
+      "gamma": 0.78
+    },
+    "right_ear": {
+      "source": "source/pieces/right-ear.png",
+      "crop": [
+        443,
+        67,
+        678,
+        264
+      ],
+      "pivot": [
+        6.0,
+        13.06
+      ],
+      "gamma": 0.78
+    },
+    "right_ear_far": {
+      "source": "source/pieces/right-ear.png",
+      "crop": [
+        443,
+        67,
+        678,
+        264
+      ],
+      "pivot": [
+        5.4,
+        11.48
+      ],
+      "gamma": 0.94
+    },
+    "right_chest": {
+      "source": "source/pieces/right-chest.png",
+      "crop": [
+        796,
+        22,
+        1010,
+        290
+      ],
+      "pivot": [
+        16.5,
+        32.4
+      ],
+      "gamma": 0.78
+    },
+    "right_waist": {
+      "source": "source/pieces/right-waist.png",
+      "crop": [
+        1112,
+        44,
+        1382,
+        293
+      ],
+      "pivot": [
+        16.0,
+        8.9
+      ],
+      "gamma": 0.78
+    },
+    "right_upperArm": {
+      "source": "source/pieces/right-upperArm.png",
+      "crop": [
+        110,
+        305,
+        287,
+        535
+      ],
+      "pivot": [
+        9.2,
+        5.96
+      ],
+      "gamma": 0.78
+    },
+    "right_upperArm_far": {
+      "source": "source/pieces/right-upperArm.png",
+      "crop": [
+        110,
+        305,
+        287,
+        535
+      ],
+      "pivot": [
+        8.24,
+        5.42
+      ],
+      "gamma": 0.94
+    },
+    "right_forearm": {
+      "source": "source/pieces/right-forearm.png",
+      "crop": [
+        451,
+        318,
+        667,
+        540
+      ],
+      "pivot": [
+        7.5,
+        4.7
+      ],
+      "gamma": 0.78
+    },
+    "right_forearm_far": {
+      "source": "source/pieces/right-forearm.png",
+      "crop": [
+        451,
+        318,
+        667,
+        540
+      ],
+      "pivot": [
+        6.5,
+        4.25
+      ],
+      "gamma": 0.94
+    },
+    "right_fist": {
+      "source": "source/pieces/right-fist.png",
+      "crop": [
+        800,
+        343,
+        988,
+        512
+      ],
+      "pivot": [
+        7.5,
+        6.56
+      ],
+      "gamma": 0.78
+    },
+    "right_palm": {
+      "source": "source/pieces/right-palm.png",
+      "crop": [
+        1137,
+        311,
+        1368,
+        524
+      ],
+      "pivot": [
+        8.5,
+        5.22
+      ],
+      "gamma": 0.78
+    },
+    "right_palm_far": {
+      "source": "source/pieces/right-palm.png",
+      "crop": [
+        1137,
+        311,
+        1368,
+        524
+      ],
+      "pivot": [
+        7.5,
+        4.53
+      ],
+      "gamma": 0.94
+    },
+    "right_thigh": {
+      "source": "source/pieces/right-thigh.png",
+      "crop": [
+        103,
+        550,
+        279,
+        810
+      ],
+      "pivot": [
+        8.76,
+        5.4
+      ],
+      "gamma": 0.78
+    },
+    "right_thigh_far": {
+      "source": "source/pieces/right-thigh.png",
+      "crop": [
+        103,
+        550,
+        279,
+        810
+      ],
+      "pivot": [
+        7.72,
+        4.89
+      ],
+      "gamma": 0.94
+    },
+    "right_boot": {
+      "source": "source/pieces/right-boot.png",
+      "crop": [
+        453,
+        551,
+        654,
+        805
+      ],
+      "pivot": [
+        7.4,
+        5.04
+      ],
+      "gamma": 0.78
+    },
+    "right_boot_far": {
+      "source": "source/pieces/right-boot.png",
+      "crop": [
+        453,
+        551,
+        654,
+        805
+      ],
+      "pivot": [
+        6.32,
+        4.56
+      ],
+      "gamma": 0.94
+    },
+    "right_blade": {
+      "source": "source/pieces/right-blade.png",
+      "crop": [
+        840,
+        546,
+        943,
+        816
+      ],
+      "pivot": [
+        8.75,
+        46.72
+      ],
+      "gamma": 0.78
+    },
+    "right_patch": {
+      "source": "source/pieces/right-patch.png",
+      "crop": [
+        1155,
+        559,
+        1342,
+        793
+      ],
+      "pivot": [
+        15.5,
+        8.3
+      ],
+      "gamma": 0.78
+    },
+    "right_bandana": {
+      "source": "source/pieces/right-bandana.png",
+      "crop": [
+        46,
+        836,
+        318,
+        1075
+      ],
+      "pivot": [
+        21.5,
+        15.3
+      ],
+      "gamma": 0.78
+    },
+    "right_mantle": {
+      "source": "source/pieces/right-mantle.png",
+      "crop": [
+        399,
+        829,
+        695,
+        1063
+      ],
+      "pivot": [
+        12.4,
+        11.8
+      ],
+      "gamma": 0.78
+    },
+    "right_scarf": {
+      "source": "source/pieces/right-scarf.png",
+      "crop": [
+        749,
+        871,
+        1036,
+        1041
+      ],
+      "pivot": [
+        20.9,
+        6.3
+      ],
+      "gamma": 0.78
+    },
+    "right_guard": {
+      "source": "source/pieces/right-guard.png",
+      "crop": [
+        1100,
+        885,
+        1401,
+        1003
+      ],
+      "pivot": [
+        6.0,
+        4.2
+      ],
+      "gamma": 0.78
+    },
+    "up_head": {
+      "source": "source/pieces/up-head.png",
+      "crop": [
+        97,
+        10,
+        303,
+        270
+      ],
+      "pivot": [
+        20.0,
+        30.49
+      ],
+      "gamma": 0.78
+    },
+    "up_ear": {
+      "source": "source/pieces/up-ear.png",
+      "crop": [
+        433,
+        33,
+        692,
+        257
+      ],
+      "pivot": [
+        6.0,
+        13.06
+      ],
+      "gamma": 0.78
+    },
+    "up_chest": {
+      "source": "source/pieces/up-chest.png",
+      "crop": [
+        769,
+        9,
+        1043,
+        271
+      ],
+      "pivot": [
+        20.5,
+        32.4
+      ],
+      "gamma": 0.78
+    },
+    "up_waist": {
+      "source": "source/pieces/up-waist.png",
+      "crop": [
+        1103,
+        16,
+        1416,
+        277
+      ],
+      "pivot": [
+        20.5,
+        8.9
+      ],
+      "gamma": 0.78
+    },
+    "up_upperArm": {
+      "source": "source/pieces/up-upperArm.png",
+      "crop": [
+        106,
+        283,
+        317,
+        539
+      ],
+      "pivot": [
+        9.2,
+        5.96
+      ],
+      "gamma": 0.78
+    },
+    "up_forearm": {
+      "source": "source/pieces/up-forearm.png",
+      "crop": [
+        452,
+        288,
+        656,
+        536
+      ],
+      "pivot": [
+        7.5,
+        4.7
+      ],
+      "gamma": 0.78
+    },
+    "up_fist": {
+      "source": "source/pieces/up-fist.png",
+      "crop": [
+        800,
+        310,
+        982,
+        521
+      ],
+      "pivot": [
+        7.5,
+        6.56
+      ],
+      "gamma": 0.78
+    },
+    "up_palm": {
+      "source": "source/pieces/up-palm.png",
+      "crop": [
+        1130,
+        288,
+        1386,
+        533
+      ],
+      "pivot": [
+        8.5,
+        5.22
+      ],
+      "gamma": 0.78
+    },
+    "up_thigh": {
+      "source": "source/pieces/up-thigh.png",
+      "crop": [
+        88,
+        545,
+        283,
+        820
+      ],
+      "pivot": [
+        8.76,
+        5.4
+      ],
+      "gamma": 0.78
+    },
+    "up_boot": {
+      "source": "source/pieces/up-boot.png",
+      "crop": [
+        457,
+        546,
+        627,
+        820
+      ],
+      "pivot": [
+        8.0,
+        5.04
+      ],
+      "gamma": 0.78
+    },
+    "up_blade": {
+      "source": "source/pieces/up-blade.png",
+      "crop": [
+        842,
+        542,
+        944,
+        825
+      ],
+      "pivot": [
+        8.75,
+        46.72
+      ],
+      "gamma": 0.78
+    },
+    "up_patch": {
+      "source": "source/pieces/up-patch.png",
+      "crop": [
+        1125,
+        563,
+        1357,
+        810
+      ],
+      "pivot": [
+        15.5,
+        8.3
+      ],
+      "gamma": 0.78
+    },
+    "up_bandana": {
+      "source": "source/pieces/up-bandana.png",
+      "crop": [
+        37,
+        841,
+        333,
+        1082
+      ],
+      "pivot": [
+        21.5,
+        15.3
+      ],
+      "gamma": 0.78
+    },
+    "up_mantle": {
+      "source": "source/pieces/up-mantle.png",
+      "crop": [
+        364,
+        837,
+        697,
+        1077
+      ],
+      "pivot": [
+        12.4,
+        11.8
+      ],
+      "gamma": 0.78
+    },
+    "up_scarf": {
+      "source": "source/pieces/up-scarf.png",
+      "crop": [
+        737,
+        868,
+        1049,
+        1060
+      ],
+      "pivot": [
+        20.9,
+        6.3
+      ],
+      "gamma": 0.78
+    },
+    "up_guard": {
+      "source": "source/pieces/up-guard.png",
+      "crop": [
+        1097,
+        890,
+        1407,
+        1007
+      ],
+      "pivot": [
+        6.0,
+        4.2
+      ],
+      "gamma": 0.78
+    },
+    "shadow": {
+      "source": "native static goblin silhouette root projection",
+      "pivot": [
+        28,
+        6
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "5d7c0698313a818a92c863297a4b81f2696f99bd1ee6c172b8df9cfca4b9833e",
+    "source/right-atlas.png": "fa6a532f0065fa50dc5c0a5ec62d2adf8371f5fec56fa0e95224064eb7f2dd53",
+    "source/down-atlas.png": "7c8db47901345d34218aa5f3c439b107214639ae52542369042a7be4ccad1cca",
+    "source/pieces/down-waist.png": "8fc028d8267c6a45c89f435edfdd24851f0a1025cabde2ed091e4900e5d8ae99",
+    "source/pieces/down-palm.png": "389946e20c4cfab2c7d299015f221bbcd013ecb8b4276fc53a7c74f171b7c4dc",
+    "source/pieces/right-thigh.png": "9199f0ae9a9d0846af1b6217eb5e06d4c58b190cfb68568adbfb236e603b6de9",
+    "source/pieces/up-patch.png": "6d0198da8ae8ae4e75bf6255d3c3de095c6ebb3ccec7b8ff40e3b981d6d7ddc5",
+    "source/pieces/up-fist.png": "b327c46d3ebe9c5b552fda9f44288b70e67cc3755f20a87b74b02724d182ffa4",
+    "source/pieces/down-ear.png": "3ee069c8205697555b98df2393aa517269a1af89d0cdbafba9d3c0820297465c",
+    "source/pieces/right-boot.png": "42c62b00cf9a85bea349f70065ef94bb4143fd09a19572f967261d360b69a8e2",
+    "source/pieces/down-scarf.png": "17fcb22c7fbe4f2076853b21cd4f4b8226c0e37d5c8a0d4e7ab1106a5fab0dee",
+    "source/pieces/down-bandana.png": "8e7d7d0320e4e75e8efd70675c2f3080002cf8a981ee6d19aa8750f0ffcc6bde",
+    "source/pieces/down-chest.png": "7c68443d4bd21011a705d40841abcc771010f32258fcc04d1d708ecfc9139855",
+    "source/pieces/right-ear.png": "7685862011f3adfbee0f1ca305a9d7625f5bb6bff1c3548542d8ca35a2341b88",
+    "source/pieces/down-guard.png": "a0dd015369e2c2fb5127baa0a8e326774dcf4d3942baf3172b65b53dfd177d04",
+    "source/pieces/down-upperArm.png": "565a8c97e93230cd48abcb881ff5d53346a1328b2759a8b5c8b74e63f0307cbf",
+    "source/pieces/right-upperArm.png": "ecb24804e7b2cf0b1bdb412c083e19adc7b0ac4693ea7a013e46b30d3d586367",
+    "source/pieces/right-forearm.png": "7daf4914d3c5d8f589255f9e4754cdbd99cc9ee61b35a4044bdad7820be5cd65",
+    "source/pieces/up-palm.png": "1b7485cf3f3b7c01b50a239509919fc8971e572eb48aee0c5738847012cde377",
+    "source/pieces/down-fist.png": "d94a90c754617c96362eeaebcb11ae8e5f283bdc0ecc69c2d742c34d1c3e006f",
+    "source/pieces/right-waist.png": "312f72e7ec264095a8c106a2dbe98a6396e90a47b4235ff6c7784d145679506e",
+    "source/pieces/right-head.png": "202b26ba02f98034dfdda96a2a8895b92d63274e65d5c2439e1b250a569a7051",
+    "source/pieces/down-thigh.png": "911dfd5639f6c8a436a88db9760a4b1cbff0baa283b713a5645137216c0b156d",
+    "source/pieces/up-upperArm.png": "91591031c38f7719791d87649372e416638524a0c0aa4e084a7f83313b4f2d80",
+    "source/pieces/right-scarf.png": "ae177c286189e043e196822ee87c48377c52b2508ba1e740193f3e700c467bf4",
+    "source/pieces/right-chest.png": "8248cdd9f2b483e50928056da9d88677d78806cbc0aef77a6f734ffcc998cf48",
+    "source/pieces/up-blade.png": "10bc240d87c40bdd84466077069fe6d51987781bc543c269679b7ff0c6fd859a",
+    "source/pieces/right-mantle.png": "1f08715ff050c1040b9c118107c5c959f48bd082abe47ba8f5327049db7ebbbd",
+    "source/pieces/up-bandana.png": "b06669350e11d35e2f7dc16fd1dcd28ef62b929cb69009081ee0d031f1b70238",
+    "source/pieces/right-guard.png": "17c4552fbff7d020cc53c4e9b9c034fec705f2a27014bd154d9f3e82256516ba",
+    "source/pieces/down-forearm.png": "073aa859ccbb27abd3dcf70fd349a801b88d58e28ee115888fd0e8af4c898f7c",
+    "source/pieces/right-palm.png": "4340be2ff29ae7cff8f8ef53ece4e08fad5207e9ae6d1ddd70126dab9a82800a",
+    "source/pieces/right-patch.png": "697dff4b3514fa4789e9b52f5e6a6884e639055cf8128b1325fdb25d23dc9531",
+    "source/pieces/up-ear.png": "0d8fd754479284bcf3f0252028670ed2c07060fe5534edad343bb3e981448337",
+    "source/pieces/up-thigh.png": "dd6fced9b84b204ce70e64b58fd1bc279c033db0572062262da988bcf5521ab5",
+    "source/pieces/right-bandana.png": "e8849ec01907503d2d6a96e65dde7cb0b89b2049bcf029248a085b473e40bbfe",
+    "source/pieces/up-head.png": "308761b1f306bdc8b2118040dc7f704c121a38bf80b1fdf6d9622f72633788da",
+    "source/pieces/up-mantle.png": "b4c24850f4eb14633b5726e112202a431155014e638dd5947601871d0471ed99",
+    "source/pieces/down-mantle.png": "64431142f07b65e3fc0346a7e6a3cdfd6aced86a94544d4807e82af3b65090d8",
+    "source/pieces/down-blade.png": "0a85d435f6d01da31a1b140625e75ca3bda81c3b725695f09dfa28348b5701f7",
+    "source/pieces/down-boot.png": "69bff8edb78f271d114d3c344f5d87bd049279bc53e401d1270cce42d8e14787",
+    "source/pieces/down-head.png": "d7c3f6083d03c06615d276f5f81aac109cbbdc0805f1411326a22fd02c7f9928",
+    "source/pieces/up-forearm.png": "1d8cb8ca91c86512160ebd6be8550d1a0bdb274cc6e41da0b0b3916224ec3aed",
+    "source/pieces/up-waist.png": "794f2276f4305b1bfed98cba3c861673309614f7f8a90ab432c8ea59dd62800c",
+    "source/pieces/right-fist.png": "baff845e9d492500440751a34d86eb183e22f7598acdc9305e6e31d1e0e899d5",
+    "source/pieces/down-patch.png": "5c2a089fa9e1e1549a37a59fa4b2a1ff4b3ff7076e032e22ef63d4de29be5d58",
+    "source/pieces/up-scarf.png": "412e12a3f2cb76b85e2e27f4ea71316bb4d2a1616b3f2bf6f29a6dd7aeb0e70c",
+    "source/pieces/up-boot.png": "445dc31dea8f85c80016d34e3c0a75d6dfb3dbd2fe69491bd44c98d3de59d636",
+    "source/pieces/up-chest.png": "5c59df412fff699131a66fcd00158f74363ef31078543d335d3f26cdd71aab8d",
+    "source/pieces/right-blade.png": "d7bce74ec1c1406a4dca21866b05464205e3aaeff9c4b0f46603d5974a9e6fb8",
+    "source/pieces/up-guard.png": "edd538a85b4788ad55d0807f6fe177ce92f3e34ddc5cddfda8ddf10753655e7e",
+    "parts.png": "4633da879b895c405816ee031ebb4991c56fc049a6b4fabaced5795cb4e238c5",
+    "creature.json": "9c4dd1aaf35ffd41b9997e49b64a981340ffda28cbfd7da388d9943b5d651004"
+  }
+}
