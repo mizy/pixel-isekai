@@ -4,6 +4,7 @@ import { TILE } from '../../data';
 import { drawBuilding } from './buildings';
 import { isForestWatchpost } from './forest-watchpost';
 import { forestWatchpostJob } from './forest-watchpost-art';
+import { forestWatchpostArt } from './forest-life-art';
 import { isHerbWorkshop } from './herb-workshop';
 import { herbWorkshopJob } from './herb-workshop-art';
 import { southWaystationKind } from './south-waystation';
@@ -52,7 +53,7 @@ export function townScenery(
   const jobs: DrawJob[] = [];
   const entries: { x: number; y: number; width: number; door: number; guild: boolean }[] = [];
   for (const b of buildings) {
-    if (isForestWatchpost(b)) {jobs.push(forestWatchpostJob(b));continue;}
+    if (isForestWatchpost(b)) {jobs.push(forestWatchpostArt(b,env)??forestWatchpostJob(b));continue;}
     if (isHerbWorkshop(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? herbWorkshopJob(b));continue;}
     if (southWaystationKind(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? southWaystationBuildingJob(b));continue;}
     const residence=townResidenceArt(b,env)??ruralCottageArt(b,env)??lakeResidenceArt(b,env)??riverResidenceArt(b,env);

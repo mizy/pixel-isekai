@@ -1,0 +1,196 @@
+{
+  "schema": "pixel-isekai.forest-life.v1",
+  "hdScale": 3,
+  "originalSha256": "a3c8345a7a24128294a2fbd9398066be574752205e5f5e41e33a547d92b901cc",
+  "assets": [
+    {
+      "id": "watchpost-cabin",
+      "kind": "building",
+      "sourceBBox": [
+        7,
+        50,
+        443,
+        371
+      ],
+      "artWidth": 70,
+      "artHeight": 59,
+      "logicalWidth": 74,
+      "logicalHeight": 63,
+      "ox": -37.0,
+      "oy": -61,
+      "sourceSha256": "a5979ad1ee5a8ca6dabb084e7eb172b9d04a05d0812123da7aa3862310656134",
+      "runtimeSha256": "e8a6cdd815420638a6ce6719a3a4ac64b4739d33d465b6d693e0f2d4f0d90517",
+      "alphaExact": true,
+      "compositePSNR": 40.59,
+      "bytes": 25010
+    },
+    {
+      "id": "worn-leather-mat",
+      "kind": "ground",
+      "sourceBBox": [
+        477,
+        145,
+        368,
+        257
+      ],
+      "artWidth": 23,
+      "artHeight": 16,
+      "logicalWidth": 27,
+      "logicalHeight": 20,
+      "ox": -13.5,
+      "oy": -10.0,
+      "sourceSha256": "8edc8d33f1912ab33871c4b590a340b009d76e011e72f80fd761e6d80d316cc1",
+      "runtimeSha256": "755e7b3289cfe1a6f6a1d690888d64916814c1edb1942173de7c45861fff22d5",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4538
+    },
+    {
+      "id": "weathered-map",
+      "kind": "ground",
+      "sourceBBox": [
+        906,
+        146,
+        359,
+        229
+      ],
+      "artWidth": 18,
+      "artHeight": 11,
+      "logicalWidth": 22,
+      "logicalHeight": 15,
+      "ox": -11.0,
+      "oy": -7.5,
+      "sourceSha256": "da1d716304b23ee1241968722f1a42cc6cecbf5bd5ddb39f03ea27d419f4e7cb",
+      "runtimeSha256": "4369a258f353a97115f8248dcfa92d702b92602fafc187e506469a0c208ba500",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 3626
+    },
+    {
+      "id": "flat-rag",
+      "kind": "ground",
+      "sourceBBox": [
+        61,
+        569,
+        296,
+        223
+      ],
+      "artWidth": 14,
+      "artHeight": 11,
+      "logicalWidth": 18,
+      "logicalHeight": 15,
+      "ox": -9.0,
+      "oy": -7.5,
+      "sourceSha256": "c4f986e4d39884b5ecef8f5ddeba9666b2600fb15f62241241491c65f60dbfee",
+      "runtimeSha256": "059ebb7d57f973a73792e579e05b594d4c2cd6d57dd3c43fdd66d34cce5f4f2c",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 2574
+    },
+    {
+      "id": "mud-footprints",
+      "kind": "ground",
+      "sourceBBox": [
+        522,
+        553,
+        235,
+        251
+      ],
+      "artWidth": 12,
+      "artHeight": 13,
+      "logicalWidth": 16,
+      "logicalHeight": 17,
+      "ox": -8.0,
+      "oy": -8.5,
+      "sourceSha256": "de8d4da10faffa47e428038d1b100e90c5743550500fc61038c7282c291d6b3a",
+      "runtimeSha256": "f55dc475d899f047967211349ea7e1a722ce33cbc7d8aa0fce34dfeaa62d8c07",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1642
+    },
+    {
+      "id": "pine-roots",
+      "kind": "ground",
+      "sourceBBox": [
+        873,
+        565,
+        389,
+        205
+      ],
+      "artWidth": 19,
+      "artHeight": 10,
+      "logicalWidth": 23,
+      "logicalHeight": 14,
+      "ox": -11.5,
+      "oy": -7.0,
+      "sourceSha256": "ec494283413aea5ed3045ccb20fcfa88057c0b46a816383105cd989679bf780f",
+      "runtimeSha256": "cda7430cbeb608987ecb4216653be1db2d953114c7abe0183b738a22a276c15b",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 3152
+    },
+    {
+      "id": "pressed-grass",
+      "kind": "ground",
+      "sourceBBox": [
+        49,
+        973,
+        300,
+        174
+      ],
+      "artWidth": 20,
+      "artHeight": 12,
+      "logicalWidth": 24,
+      "logicalHeight": 16,
+      "ox": -12.0,
+      "oy": -8.0,
+      "sourceSha256": "b513dbba19cc21d0665aed43f73f320f0d8b381593ec36bdc5d773ada8bfbb65",
+      "runtimeSha256": "3506f733f64b5ee56e952225e03c712f4556bda7d750099ee30e7f875ded2f1d",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 3302
+    },
+    {
+      "id": "frayed-straw-mat",
+      "kind": "ground",
+      "sourceBBox": [
+        429,
+        972,
+        380,
+        186
+      ],
+      "artWidth": 23,
+      "artHeight": 11,
+      "logicalWidth": 27,
+      "logicalHeight": 15,
+      "ox": -13.5,
+      "oy": -7.5,
+      "sourceSha256": "a6c4605dcd0df2300ae05809054e529987336e525f43c5fae3aff29d9a65902d",
+      "runtimeSha256": "1e0f1a2f86891eca7e5c3961b767ae39675d18ea06c43f2768cbb02bc23f8e1a",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 4600
+    },
+    {
+      "id": "trail-stones",
+      "kind": "ground",
+      "sourceBBox": [
+        888,
+        972,
+        322,
+        177
+      ],
+      "artWidth": 15,
+      "artHeight": 8,
+      "logicalWidth": 19,
+      "logicalHeight": 12,
+      "ox": -9.5,
+      "oy": -6.0,
+      "sourceSha256": "a72e2acc7d69fec458c90b9d1d0885021b255490f6afc05757936b480ca3d687",
+      "runtimeSha256": "ede0f5243d8221c08c5cf416ea28c137d43998735cc9e87d9d7e2914d5ec3c5d",
+      "alphaExact": true,
+      "compositePSNR": null,
+      "bytes": 1994
+    }
+  ]
+}
