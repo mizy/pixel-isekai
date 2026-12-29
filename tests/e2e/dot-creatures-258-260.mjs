@@ -2,22 +2,20 @@
 // public snapshots, windup/contact and the single corrupted atlas are exercised.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {chromium} from 'playwright-core';
-import {preview} from 'vite';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 const out=process.argv[2]??'.verify/dot-creatures-258-260';
 const native=process.argv.includes('--native');
 const broken=process.argv.find(s=>s.startsWith('--broken='))?.split('=')[1];
 const ids=[['rift_claw_wolf','裂爪灰狼','forest_wolf',26],['bandit_leader','山贼头目','goblin',17],['forest_giant_goblin','森林巨哥布林','goblin',34]];
 const selected=ids.filter(([id])=>!process.env.DOT_ELITE_IDS||process.env.DOT_ELITE_IDS.split(',').includes(id));
-await mkdir(out,{recursive:true});const server=await preview({preview:{host:'127.0.0.1',port:0}});
-const errors=[],results=[];let browser,verified=false;
-try{
- browser=await chromium.launch({channel:'chrome'});
+assert.ok(selected.length && (!process.env.DOT_ELITE_IDS || selected.length===process.env.DOT_ELITE_IDS.split(',').length),'unknown or duplicate elite selection');
+if(broken)assert.ok(native && selected.some(([id])=>id===broken),'unused elite texture fault');
+await mkdir(out,{recursive:true});
+const errors=[],results=[];
+await withCreaturePreview(async ({browser,server}) => {
  for(const [width,height] of [[844,390],[568,320]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
-  if(broken)await page.route('**/rigs/'+broken+'-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
-  page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
-  page.on('requestfailed',r=>errors.push(r.url()));page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+  await observeCreaturePage(page, errors, broken);
   try{
    await page.goto(server.resolvedUrls.local[0]);await page.waitForSelector('body[data-ready="1"]');
    const cdp=await page.context().newCDPSession(page);
@@ -99,7 +97,10 @@ try{
      results.push({width,id,scenario,skin,start,end});console.log(width,id,scenario,start.hp,end.hp,start.damage);
     }
    }
+   await cdp.detach();
   }finally{await page.close()}
  }
- assert.deepEqual(errors,[]);await writeFile(out+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');verified=true;
-}finally{await Promise.race([(async()=>{await browser?.close();server.httpServer?.closeAllConnections();await server.close()})(),new Promise(r=>setTimeout(r,5000))]);if(verified)process.exit(0)}
+});
+assert.deepEqual(errors, []);
+assert.equal(results.length, selected.length * 6);
+await writeFile(out+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');

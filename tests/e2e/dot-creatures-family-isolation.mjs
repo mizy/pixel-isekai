@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 const dir=process.argv[2]??'.verify/dot-creatures-family-isolation';
 const registered=new Set((process.argv[3]??'').split(',').filter(Boolean));
 const broken=process.argv[4];
@@ -11,17 +10,13 @@ const identities=[
  ['goblin','goblin',null],['bandit_leader','goblin','山贼头目'],['forest_giant_goblin','goblin','森林巨哥布林'],
  ['stone_guardian','goblin','stone_guardian']
 ];
+if(broken)assert.ok(registered.has(broken)&&identities.some(([id])=>id===broken),'unused texture fault');
 await fs.mkdir(dir,{recursive:true});
-const server=await preview({preview:{host:'127.0.0.1',port:0}});
-const browser=await chromium.launch({channel:'chrome'});
 const errors=[],results=[];
-try{
+await withCreaturePreview(async ({browser,server}) => {
  for(const [width,height] of [[844,390],[568,320]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
-  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>errors.push(r.url()));
-  page.on('response',r=>{if(r.status()>=400)errors.push(r.url());});
-  if(broken)await page.route('**/rigs/'+broken+'-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
+  await observeCreaturePage(page, errors, broken);
   await page.goto(server.resolvedUrls.local[0]);await page.waitForSelector('body[data-ready="1"]');
   for(const [id,kind,variant] of identities){
    const state=await page.evaluate(({id,kind,variant,width})=>{
@@ -49,6 +44,7 @@ try{
   }
   await page.close();
  }
- assert.deepEqual(errors,[]);
- await fs.writeFile(dir+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');
-}finally{await browser.close();server.httpServer?.closeAllConnections();await server.close();}
+});
+assert.deepEqual(errors, []);
+assert.equal(results.length, identities.length * 2);
+await fs.writeFile(dir+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');

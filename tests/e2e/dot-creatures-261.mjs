@@ -2,21 +2,18 @@
 // Controlled legal arrival by the guard; real touch actions from then on.
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
-import {chromium} from 'playwright-core';
-import {preview} from 'vite';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 const out=process.argv[4]??'.verify/dot-creatures-261';
 const native=process.argv.includes('--native'),broken=process.argv.includes('--broken');
-const results=[],errors=[];let verified=false;
-await mkdir(out,{recursive:true});const server=await preview({preview:{host:'127.0.0.1',port:0}});
-const browser=await chromium.launch({channel:'chrome'});
-try{
+if(broken)assert.ok(native,'the guard fault requires a registered texture');
+const results=[],errors=[];
+await mkdir(out,{recursive:true});
+await withCreaturePreview(async ({browser,server}) => {
  for(const [i,choice] of ['lamp','memory'].entries())for(const scenario of ['stand','evade','brush']){
   const [width,height]=i?[568,320]:[844,390];
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
-  if(broken)await page.route('**/rigs/valley_guard-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
-  page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
-  page.on('requestfailed',r=>errors.push(r.url()));page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+  await observeCreaturePage(page, errors, broken && 'valley_guard');
   try{
    await page.goto(server.resolvedUrls.local[0]);await page.waitForSelector('body[data-ready="1"]');
    const wait=fn=>page.waitForFunction(fn,null,{timeout:7000});
@@ -73,7 +70,7 @@ try{
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
     try{await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dir.dx*stick.width*.48,y:y+dir.dy*stick.height*.48}]});
       await wait(()=>{const p=window.__pixelIsekai.game.player,m=window.guard;return Math.hypot(p.x-m.targetX,p.y-m.targetY)>18});
-    }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+    }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();}
    }
    await wait(()=>window.guard.wildReaction==='elite_attack');
    const end=await read();assert.equal(end.actor.reaction,'elite_attack');assert.equal(end.life,start.life);
@@ -81,5 +78,7 @@ try{
    await snap('strike');results.push({width,choice,scenario,start,cast,end});console.log(width,scenario,start.hp,end.hp,start.damage);
   }finally{await page.close()}
  }
- assert.deepEqual(errors,[]);await writeFile(out+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');verified=true;
-}finally{await Promise.race([(async()=>{await browser.close();server.httpServer?.closeAllConnections();await server.close()})(),new Promise(r=>setTimeout(r,5000))]);if(verified)process.exit(0)}
+});
+assert.deepEqual(errors, []);
+assert.equal(results.length, 6);
+await writeFile(out+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');
