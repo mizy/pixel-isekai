@@ -13,6 +13,7 @@ import { addForestTrailScenery } from './forest-trail-art';
 import { addFarmsteadScenery } from './farmstead-art';
 import { addRiverRestScenery } from './river-rest-art';
 import { southWaystationWorkJobs } from './south-waystation-art';
+import { townLifeDistrictId,townLifeJob,townLifeStallId } from './town-life-art';
 
 export function districts(context: ReturnType<typeof townScenery>) {
   const { decor, lamps, stalls, props, getG, env, envHd, jobs, market } = context;
@@ -95,6 +96,8 @@ export function districts(context: ReturnType<typeof townScenery>) {
   ];
   if (decor) {
     for (const [cell, tx, tz, size] of districts) {
+      const originalAnchor=townLifeJob(env,townLifeDistrictId(cell,tx,tz),tileToWorld(tx),tileToWorld(tz));
+      if(originalAnchor){jobs.push(originalAnchor);continue;}
       const tree = cell === 8 || cell === 9;
       market(cell, tileToWorld(tx), tileToWorld(tz), tree ? size * 1.26 : size, tree ? size * 1.54 : size, cell===14&&tx===175&&tz===166);
     }
@@ -116,7 +119,8 @@ export function districts(context: ReturnType<typeof townScenery>) {
       y1: y + 3,
       y,
       radius: 0,
-      draw(c) {
+      motion:'town',
+      draw(c,t) {
         c.strokeStyle = '#492735';
         c.lineWidth = 1;
         c.beginPath();
@@ -126,19 +130,24 @@ export function districts(context: ReturnType<typeof townScenery>) {
         for (let i = -5; i <= 5; i++) {
           const u = x + i * 11,
             v = y - 4.5 - 13.5 * ((i * 11) / 65) ** 2;
+          // Upper seam stays attached; the free cloth tips swing with a
+          // travelling breeze. Bounded to the original string/cell silhouette.
+          const swing=Math.sin(t*Math.PI/2+i*.5)*2.6;
           c.fillStyle = ['#bc344f', '#195a89', '#eea634', '#188c87'][Math.abs(i) % 4];
           c.beginPath();
           c.moveTo(u - 4, v);
           c.lineTo(u + 4, v);
-          c.lineTo(u, v + 9);
+          c.lineTo(u+swing, v + 9);
           c.fill();
           c.fillStyle = '#ffdc8a';
-          c.fillRect(u - 1, v + 2, 2, 2);
+          c.fillRect(u - 1+swing*.22, v + 2, 2, 2);
         }
       },
     });
   }
   stalls.forEach((s, si) => {
+    const originalAnchor=townLifeJob(env,townLifeStallId(si),(s.tx+1.5)*TILE,(s.tz+2)*TILE);
+    if(originalAnchor){jobs.push(originalAnchor);return;}
     if (decor) {
       market([0, 1, 6, 14][si], (s.tx + 1.5) * TILE, (s.tz + 2) * TILE, si < 2 ? 59 : 51);
       return;
@@ -174,7 +183,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
       continue;
     }
     if (decor && p.kind === 'fountain') {
-      market(10, p.x, p.y + 13, 43);
+      market(10, p.x, p.y + 13, 43,43,false,true);
       continue;
     }
     const aiList = env?.props?.[p.kind];

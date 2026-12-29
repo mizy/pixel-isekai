@@ -303,6 +303,9 @@ export function settlement(context: ReturnType<typeof landscape>, hasStreets: bo
 
   // ---------- 11. 交互物件 ----------
   addObj('fountain', PLACES.fountain.tx, PLACES.fountain.tz, 40, '晨星喷泉');
+  // The original decorated flowerbed position now has a street trough.
+  // A small cosmetic response, no reward or new gameplay state.
+  addObj('town_flower_trough', 157, 179.4, 22, '街角花槽');
   addObj('board', 155, 158.5, 24, '委托告示板');
   addObj('guild_door', 151.2, 154.4, 20, '冒险者公会');
   addObj('anvil', 172.5, 152.9, 22, '铁匠铺熔炉');

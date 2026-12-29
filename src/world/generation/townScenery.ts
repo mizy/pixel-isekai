@@ -10,6 +10,7 @@ import { southWaystationKind } from './south-waystation';
 import { southWaystationBuildingJob } from './south-waystation-art';
 import { outdoorBuildingArtJob } from './outdoor-building-art';
 import { marketCartContact } from './town-threshold-art';
+import { paintTownFountainWater } from './town-life-art';
 import type { worldLayout } from './layout';
 import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
@@ -23,7 +24,7 @@ export type DrawJob = {
   y0: number;
   y1: number;
   y: number;
-  motion?: 'wheel' | 'laundry';
+  motion?: 'wheel' | 'laundry' | 'town';
   draw: (c: CanvasRenderingContext2D, time: number) => void;
 };
 export function townScenery(
@@ -157,7 +158,7 @@ export function townScenery(
     });
   }
   // 同一套坐标供遮挡排序、阴影和世界分块使用。装饰集中在广场边缘，给主路让行。
-  function market(cell: number, x: number, y: number, w: number, h = w, walkableCart = false) {
+  function market(cell: number, x: number, y: number, w: number, h = w, walkableCart = false, animatedFountain = false) {
     if (!decor) return;
     const img = decor;
     const sx = (cell % 4) * 160,
@@ -173,9 +174,11 @@ export function townScenery(
       y,
       radius: w * 0.34,
       ...(walkableCart ? {occludedAlpha:0.26} : {}),
-      draw(c) {
+      ...(animatedFountain ? {motion:'town' as const} : {}),
+      draw(c,t) {
         c.imageSmoothingEnabled = true;
         c.drawImage(img, sx, sy, 160, 160, x - w / 2, y - h + drop, w, h);
+        if(animatedFountain)paintTownFountainWater(c,x,y,drop,t);
       },
     });
   }
