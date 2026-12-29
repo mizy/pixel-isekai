@@ -15,6 +15,10 @@ async function capture({ project, clipId, mode, image }) {
     if (mode === 'kit') return { files: await makeKit(renderer, project) };
     return importParts(project, await renderer.imageFor(image));
   }
+  if (mode === 'rig') {
+    const { rigFiles } = await import('/tools/skeleton/studio/rig-files.mjs');
+    return { files: await rigFiles(renderer, project) };
+  }
   if (mode === 'pack') {
     const { gamePack } = await import('/tools/skeleton/studio/playback.mjs');
     return gamePack(renderer, project);

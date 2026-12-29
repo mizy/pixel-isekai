@@ -1,10 +1,13 @@
-import type { WildKind } from '../../data';
+import type { WildKind, Monster } from '../../data';
+import type {CreatureSheets} from '../loading/creatures';
 type Surface = CanvasRenderingContext2D;
 type Body = (ctx: Surface, x: number, y: number) => void;
 type Lighting = (target: Surface, x: number, y: number, filter: string, halo: number, body: Body) => void;
 // Keep Object.values(sprites) an image-only list for atlas consumers.
 export const lighting = Symbol('monster lighting');
-export type MonsterSheets = Record<'slime' | 'goblin', HTMLImageElement> & Partial<Record<WildKind, HTMLImageElement>> & { readonly forest_wolf?: HTMLImageElement; readonly wolf_king?: HTMLImageElement; readonly slime_king?: HTMLImageElement; readonly moon_water_demon?: HTMLImageElement; readonly stone_guardian?: HTMLImageElement; readonly [lighting]?: Lighting };
+export type MonsterSheets = Record<'slime' | 'goblin', HTMLImageElement> & Partial<Record<WildKind, HTMLImageElement>> &
+  Partial<Readonly<Record<NonNullable<Monster['fieldBoss']> | 'forest_wolf' | 'wolf_king', HTMLImageElement>>> &
+  CreatureSheets & { readonly [lighting]?: Lighting };
 
 export const directLight: Lighting = (ctx, x, y, filter, halo, body) => {
   ctx.save();

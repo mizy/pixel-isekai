@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "courier",
+      "name": "萤灯信使",
+      "type": "rig",
+      "project": "tools/skeleton/studio/courier.json",
+      "focus": "beacon",
+      "grip": "lamp",
+      "locks": [{ "clip": "beacon", "dir": "right", "joint": "nearFoot", "start": 0, "end": 19, "px": 0.25 }]
+    },
+    {
+      "id": "swordsman",
+      "name": "晨星剑士",
+      "type": "rig",
+      "focus": "strike3",
+      "ops": [
+        { "op": "target", "actorId": "training-knight", "cell": 17 },
+        { "op": "setKey", "clip": "strike3", "bone": "torso", "frame": 0, "angle": 0 },
+        { "op": "setKey", "clip": "strike3", "bone": "torso", "frame": 3, "angle": -9 },
+        { "op": "setKey", "clip": "strike3", "bone": "torso", "frame": 5, "angle": 7 },
+        { "op": "setKey", "clip": "strike3", "bone": "torso", "frame": 8, "angle": 4 },
+        { "op": "setKey", "clip": "strike3", "bone": "torso", "frame": 11, "angle": 0 }
+      ]
+    },
+    { "id": "dawn", "name": "晨曦长剑", "type": "sword" },
+    { "id": "forge", "name": "锻炉重锤", "type": "hammer" },
+    { "id": "wayside", "name": "驿站路灯", "type": "lantern" },
+    {
+      "id": "crossroads",
+      "name": "林道十字路",
+      "type": "district",
+      "seed": 175,
+      "rows": [
+        ".............",
+        "......#......",
+        "......#......",
+        "....+.#.+....",
+        ".###########.",
+        "......#......",
+        "......#......",
+        "......#......",
+        "............."
+      ]
+    },
+    {
+      "id": "bar",
+      "type": "texture",
+      "name": "醉月鹿吧台",
+      "source": "public/assets/ai/interiors/moon-deer/bar_counter.webp",
+      "w": 300,
+      "h": 162,
+      "anchor": [150, 156],
+      "density": 3,
+      "origin": "moon-deer/room-art.json#bar_counter"
+    },
+    { "id": "wolf", "name": "银鬃狼王", "type": "legacy", "template": "wolf_king" }
+  ]
+}

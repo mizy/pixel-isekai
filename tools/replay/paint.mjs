@@ -66,7 +66,7 @@ function ground(map) {
   };
 }
 
-export function painter(canvas, assets, data, colors, reader) {
+export function painter(canvas, assets, data, colors, reader, creatureSkin) {
   const c = canvas.getContext('2d'),
     { map, hz, events } = data;
   const floor = ground(map);
@@ -232,7 +232,7 @@ export function painter(canvas, assets, data, colors, reader) {
           height: map.height,
           time,
           night: 0,
-        });
+        }, creatureSkin);
       }
       c.restore();
     }

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 import { serviceWorkerPlugin } from "./scripts/build/offline";
@@ -7,8 +7,9 @@ import { serviceWorkerPlugin } from "./scripts/build/offline";
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
   define: {
-    __FIELD_BOSS_SHEETS__: JSON.stringify(["slime_king", "stone_guardian", "moon_water_demon"].filter(id =>
-      existsSync(new URL(`./public/assets/monsters/${id}.png`, import.meta.url)))),
+    __FIELD_BOSS_SHEETS__: JSON.stringify(
+      readdirSync(new URL("./public/assets/monsters/", import.meta.url))
+        .filter(name => name.endsWith(".png")).map(name => name.slice(0, -4))),
   },
   build: {
     rollupOptions: {

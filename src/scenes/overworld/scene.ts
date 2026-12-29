@@ -1,6 +1,6 @@
 import { wildKind,isInteriorId } from '../../data';
 import {
-  visitSkin, monsterMotion,
+  visitSkin, monsterMotion, creatureLayers, creaturePose,
   sampleActorRig,
   sampleMonsterFrame,
   sampleMonsterAtlas,
@@ -17,7 +17,7 @@ export const WORLD_ACTOR_SCALE = 0.85;
  * No runtime Game import, no screen Canvas upload, no state ownership.
  * Unsupported states return null so the host can skip world submission.
  */
-import { monsterSheetKey, residentCell, type ActorSheets, type Assets } from '../../assets';
+import { creatureSkin, monsterSheetKey, residentCell, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
 import { SPELL_EFFECTS, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 import {
@@ -318,6 +318,30 @@ function convertWorldScene(
         return null;
       continue;
     } else if (actor.kind === 'monster') {
+      if (wildKind(actor.type)) {
+        const skin = creatureSkin(assets.sprites, actor.type);
+        if (skin) {
+          const pose = creaturePose(skin.rig, {
+            ...actor.animation, kind: actor.type, dir: actor.facing, x: 0, y: 0,
+            targetX: actor.lockX ?? 0, targetY: actor.lockY ?? 0,
+          }, snapshot.time);
+          // The renderer sorts equal feet by id. Keep all body parts together in authored order.
+          for (const [order, layer] of creatureLayers(skin.rig, pose).entries()) {
+            const p = layer.part;
+            const part = {
+              id: actor.id + ':' + String(order).padStart(4, '0') + ':' + layer.id,
+              texture: { source: skin.image, frame: { x: p.x, y: p.y, width: p.width, height: p.height } },
+              x: actor.x + layer.x, y: actor.y + layer.y, rotation: layer.rotation, mirrorX: layer.mirrorX,
+              width: p.width / skin.rig.density, height: p.height / skin.rig.density,
+              anchorX: p.pivotX / p.width, anchorY: p.pivotY / p.height, sortY: actor.y,
+            };
+            sprites.push(part);
+            if (actor.animation.flashT > 0 && layer.id !== 'root')
+              sprites.push({ ...part, id: part.id + ':flash', additive: true, alpha: 0.7 });
+          }
+          continue;
+        }
+      }
       sprite =
         actor.type === 'eraser' || actor.type === 'goblin_king'
           ? proceduralMonsterSprite(actor, snapshot.time, monsterFrame)

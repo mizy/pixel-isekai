@@ -44,6 +44,8 @@ export interface SceneActorSnapshot {
   readonly animation: Readonly<SnapshotAnimation>;
   /** Boss wind-up glow (goblin_king telegraph colour/eye flash). */
   readonly telegraph?: boolean;
+  readonly lockX?:number;
+  readonly lockY?:number;
   readonly wolfKing?: boolean;
   readonly fieldBoss?: Monster['fieldBoss'];
 }
@@ -118,6 +120,7 @@ function snapshotActor(
     y: e.y - (kind==='monster'?launchHeight(e as Monster):0),
     facing: e.dir,
     animation: snapshotAnimation(e),
+    ...(kind==='monster' && {lockX:(e as Monster).targetX-e.x,lockY:(e as Monster).targetY-e.y}),
     ...(fieldBoss && { fieldBoss }),
     ...(wolfKing && { wolfKing: true }),
     ...(telegraph ? { telegraph: true } : {}),
@@ -158,6 +161,7 @@ function readActor(
   const a = prior?.animation;
   if (prior && a && !actor.customClip && !a.customClip && prior.id === id && prior.kind === kind &&
       prior.type === type && prior.x === actor.x && prior.y === actor.y - (kind==='monster'?launchHeight(actor as Monster):0) && prior.facing === actor.dir &&
+      (kind!=='monster'||(prior.lockX===(actor as Monster).targetX-actor.x && prior.lockY===(actor as Monster).targetY-actor.y)) &&
       prior.fieldBoss === fieldBoss && !!prior.wolfKing === wolfKing && !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
       a.attackT === actor.attackT && a.castT === actor.castT && a.hurtT === actor.hurtT &&
       a.flashT === actor.flashT && a.phase === actor.phase) return prior;

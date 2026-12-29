@@ -1,6 +1,7 @@
 import { loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
 import type { WildKind } from '../../data';
-declare const __FIELD_BOSS_SHEETS__: readonly string[];
+import {loadCreatureSheets,type CreatureSheets} from './creatures';
+import { loadBossSheets, type BossSheets } from './bossSheets';
 import { monsterLight, lighting } from '../atlases/monster-light';
 import { bindResidentSkin, bindHero, type HumanoidSkin } from '../atlases/hero-parts';
 import { actorClips, loadActorClips } from '../atlases/clips';
@@ -140,7 +141,7 @@ export interface Assets {
   guild: HTMLImageElement | null;
   lanes: HTMLImageElement | null;
   decor: HTMLImageElement | null;
-  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & Partial<Record<'slime_king' | 'stone_guardian' | 'moon_water_demon', HTMLImageElement>>;
+  sprites: Record<WildKind | 'slime' | 'goblin' | 'forest_wolf' | 'wolf_king', HTMLImageElement> & BossSheets & CreatureSheets;
   panel: HTMLImageElement;
   icons: HTMLImageElement;
   /** 旧版 40×40 小头像表（仅小图标 / 场景特殊头像回退；对话不得使用） */
@@ -273,10 +274,6 @@ async function loadBundle(
   report: AssetProgress,
 ): Promise<Assets> {
   const { loadImage, loadFirst, loadOptional } = images;
-  const fieldSheet = (id: string) =>
-    typeof __FIELD_BOSS_SHEETS__ !== 'undefined' && __FIELD_BOSS_SHEETS__.includes(id)
-      ? loadOptional(base + 'monsters/' + id + '.png')
-      : Promise.resolve(null);
   const base = `${import.meta.env.BASE_URL}assets/`;
   function track<T extends readonly Promise<unknown>[]>(tasks: T) {
     let done = 0;
@@ -304,9 +301,7 @@ async function loadBundle(
     thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     forest_wolf,
     wolf_king,
-    slime_king,
-    moon_water_demon,
-    stone_guardian,
+    bossSheets, creatureSheets,
     people,
     hero,
     skill,
@@ -353,9 +348,7 @@ async function loadBundle(
     loadImage(base + 'monsters/lantern_wisp.png'),
     loadImage(base + 'monsters/forest_wolf.png'),
     loadOptional(base + 'monsters/wolf_king.png'),
-    fieldSheet('slime_king'),
-    fieldSheet('moon_water_demon'),
-    fieldSheet('stone_guardian'),
+    loadBossSheets(base,loadOptional), loadCreatureSheets(base,loadOptional),
     loadOptional(base + 'web/dawn-cast.webp'),
     loadOptional(base + 'web/dawn-hero.webp'),
     loadOptional(base + 'web/dawn-skill.webp'),
@@ -378,8 +371,7 @@ async function loadBundle(
     ruin_acolyte, cave_scorpion, paper_crane, joint_puppet,
     thorn_vine, reed_serpent, shell_beetle, lantern_wisp,
     cave_bat, bristle_boar, spore_mushroom, marsh_crab, slime, goblin, forest_wolf,
-    ...(moon_water_demon && { moon_water_demon }),
-    ...(slime_king && { slime_king }), ...(stone_guardian && { stone_guardian }),
+    ...bossSheets, ...creatureSheets,
     wolf_king: wolf_king ?? forest_wolf, [lighting]: monsterLight(images.signal) };
   const royal = hero ? royalSheet(hero) : undefined;
   const skins = [hero ? bindHero(hero) : undefined, royal ? bindHero(royal) : undefined];

@@ -7,6 +7,8 @@
     "dev": "vite --port 5183",
     "studio": "vite --host 127.0.0.1 --port 5186 --strictPort",
     "studio:ai": "node tools/skeleton/studio/cli.mjs",
+    "art:factory": "node scripts/art-factory/run.mjs",
+    "art:review": "vite --host 127.0.0.1 --port 5194 --strictPort",
     "test:studio": "node tests/e2e/studio.mjs",
     "assets": "node scripts/generate-assets.mjs",
     "ai-art:generate": "node scripts/ai-art/generate.mjs",

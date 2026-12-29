@@ -1,4 +1,5 @@
-import { drawMonsterSprite } from '../../assets';
+import { creaturePose, paintCreature } from '../skeletal/creature';
+import { type CreatureSkin, creatureSkin, drawMonsterSprite } from '../../assets';
 import { FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
 import { kingAction, paintHammer } from './kingAction';
 import { wolfMotion } from './battle';
@@ -157,11 +158,17 @@ function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
 }
 
 // Pass null on the WebGPU overlay. Its depth sprite already owns the body.
-export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2], opts: Draw[3]) {
+export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2], opts: Draw[3], skin?:CreatureSkin) {
   const x = m.x - opts.camX,
     y = m.y - opts.camY - launchHeight(m);
   const body = m.kind === 'goblin_king' ? kingAction(m) : m;
-  if (sheets) {
+  skin ??= sheets && wildKind(m.kind) ? creatureSkin(sheets,m.kind) : undefined;
+  if (sheets && skin && skin.kind===m.kind && wildKind(m.kind)) {
+    c.save();
+    if(m.flashT>0)c.filter='brightness(1.7)';
+    paintCreature(c,skin,creaturePose(skin.rig,m,opts.time),x,y);
+    c.restore();
+  } else if (sheets) {
     const pose = monsterMotion(m.kind, m.dir, body, m.fieldBoss, m.wolfKing);
     if (pose) {
       c.save();

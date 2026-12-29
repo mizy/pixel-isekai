@@ -32,6 +32,8 @@
 
 资源批次持有敌人图集和居民步态条。高清图解码失败时顺序尝试兼容图，渲染方使用相同逻辑尺寸和脚底。居民步态逐格裁剪，防止邻格污染。调用方通过 `drawPickup(ctx, kind, x, y)` 传入已计算起伏的落点。资源模块只绘制，类型由 data 的 PickupKind 限定，拾取与消失时间仍由游戏控制。见 [Web 动作验收](../../art/web-animation-review.md)。
 
+loading/bossSheets.ts 根据 FIELD_BOSSES 与构建期 PNG 文件名取交集。未注册的候选素材不发请求。可选图缺失时沿用基础怪，正式验收须核对 sprites 上的实际图片。
+
 ### 主角皮肤与居民专属步态
 
 资产批次为两套主角装束分别执行一次 `bindHero(source)`，返回共享只读部件描述、纹理与脚底阴影。部件从 96 像素格提取，枢轴相对部件左上角。帧循环只读取图集，不重新拆件。14 位居民通过 clips 登记，单张图解码失败不影响其他角色。哥布林王使用同域的离散关节曲线生成绘制参数，缓存仍由 animation 持有。[部件和源文件](../../art/character-rigs.md)
@@ -79,3 +81,9 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 `INTERIOR_ART_SOURCES` 统一登记三室ID/路径/实际引用列表供浏览器初始化，晨星铁匠铺新增23图；其他房间加载策略不变。
 
 `INTERIOR_ART_SOURCES` 增加星辉魔法塔ID与23件选用资源，沿用同批次加载及缺图退回原场景策略。
+
+### 异形怪分层资源
+
+工厂审片并核对命中后执行 `pnpm art:factory stage-creatures <批次名>`。该命令核验文件摘要、实战命中和骨架协议，按野怪种类更新 [本地登记表](../../../src/assets/atlases/creatures.json)，把分件图写入 `public/assets/monsters/rigs/`。文件名含内容摘要。仅更新该批次的种类，保留旧图集。此操作不部署。首批配方为 [creatures.json](../../../scripts/art-factory/recipes/creatures.json)。
+
+`creatureSkin(assets.sprites, 'cave_bat')` 返回只读骨架和图片，查无注册、解码失败或分件超出图片边界时返回 undefined。资产批次持有图片租约，场景和回放直接复用。添加同类新蒙皮只需登记数据，战斗逻辑不依赖图片。首批采用启动时加载两张约 27 KiB 的分件图，旧图集继续作为回退。

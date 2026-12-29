@@ -24,7 +24,10 @@
 
 独立动效追加：镇上五个真实局部动效（布篷、挂牌、花枝、桶布、箱布）已实接，[真实20秒实拍](../../art-source/town-life-v1/verification/extra-motion/real-town-motion-five-details.mp4)；四室五类（汤热气、蓝旗、灯芯、水桶、书页），[实际20秒实拍](../../art-source/interior-isekai-v1/studies/extra-room-motion-1229/real-interior-motion-five-details.mp4)。每个录像左边实际游戏完整画面，右边同帧局部放大，没有合成中间帧。王房静态亮纹与原动态攻击区分的[前后真实对照](../../art-source/throne-life-v1/README.md)另列，不算新动画或新增图件。
 
-## 待办核对
+## 交付时的核对快照
+
+本页仅保留历史证据。当前状态统一见[项目唯一 TODO](pixel-isekai-todo.md#dot-current)。
+
 041–200 共160项，**106项勾选、54项未勾选**。勾选包含实际接入、实际沿用和已做真实复核，不能当成106件图或106个新场景。40项纸世界实际入口未开，余14项属于公共协议/原机制无对应项或具体可读性证据缺口（详见下表）。实际可独立执行的本轮场景任务均已完成验收、没有因为数量重画旧图。
 
 124 补验：从原后巷卷谷垫旁合法初始点，经原农田入口、草地西路、城镇边缘和东市，双尺寸实际摇杆走回中心 (160,163)。途中只在段间受控恢复角色生命，不瞬移后续路段，金币、墨、任务原样，14张实际图、错误0。[真实路径和两尺寸证据](../../art-source/final-world-art-2026-12-29/farm-return-actual-receipt.json)。

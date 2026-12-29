@@ -1,0 +1,144 @@
+import type { CreatureRig, CreatureSkin } from '../../assets';
+import { WILD, wildKind, type Monster, type Dir } from '../../data';
+import { rigView, sampleRigKey } from './tracks';
+
+type Point = Readonly<{ x: number; y: number }>;
+type Node = Point & Readonly<{ rotation: number; bone: CreatureRig['views']['down'][number] }>;
+export type CreaturePose = Readonly<{ clip: string; frame: number; dir: Dir; target?: Point }>;
+const rad = Math.PI / 180;
+
+// The root is always at the feet, including while hovering. Work in canonical
+// right-facing coordinates, then mirror the entire hierarchy exactly once.
+export function sampleCreature(rig: CreatureRig, pose: CreaturePose) {
+  const clip = rig.clips.find((c) => c.id === pose.clip);
+  if (!clip) throw Error('Missing motion ' + pose.clip);
+  const view = rigView(pose.dir),
+    sign = pose.dir === 'left' ? -1 : 1;
+  const nodes = new Map<string, Node>();
+  const reach = rig.reach;
+  let elbow = 0,
+    blend = 0;
+  for (const b of rig.views[view]) {
+    const parent = b.parent === null ? undefined : nodes.get(b.parent);
+    if (b.parent !== null && !parent) throw Error('Missing parent ' + b.parent);
+    const shared = sampleRigKey(clip, b.id, pose.frame);
+    const local = sampleRigKey(clip, b.id, pose.frame, view);
+    const a = parent?.rotation ?? 0,
+      dx = b.x + shared.x + local.x,
+      dy = b.y + shared.y + local.y;
+    const x = (parent?.x ?? 0) + dx * Math.cos(a) - dy * Math.sin(a);
+    const y = (parent?.y ?? 0) + dx * Math.sin(a) + dy * Math.cos(a);
+    let rotation = a + (b.angle + shared.angle + local.angle) * rad;
+    if (reach && pose.target && pose.clip === 'attack') {
+      // 0.3 s out, 0.1 s back. Aim at the immutable lock, never at the current hero.
+      const phase = pose.frame / (clip.frames - 1);
+      if (b.id === reach.base) {
+        const t = Math.max(0, Math.min(phase / 0.75, (1 - phase) / 0.25));
+        blend = phase <= 0.75 ? t * t * (3 - 2 * t) : t;
+        const vx = sign * pose.target.x - x,
+          vy = pose.target.y - y;
+        elbow = Math.acos(Math.min(1, Math.hypot(vx, vy) / (reach.span * 2)));
+        // Unwrap around the bind angle once. Choosing the shortest path
+        // against the changing pose can reverse the swing mid-flight.
+        const rest = b.angle * rad;
+        const direction = Math.atan2(pose.target.y, sign * pose.target.x);
+        const delta = direction - Math.PI / 4 - rest;
+        const branch = Math.round(delta / (2 * Math.PI));
+        const aim =
+          direction +
+          Math.atan2(Math.sin(Math.atan2(vy, vx) - direction), Math.cos(Math.atan2(vy, vx) - direction));
+        rotation += blend * (aim - elbow - branch * 2 * Math.PI - rotation);
+      } else if (b.id === reach.mid) {
+        const delta = a + 2 * elbow - rotation;
+        rotation += blend * Math.atan2(Math.sin(delta), Math.cos(delta));
+      }
+    }
+    nodes.set(b.id, { x, y, rotation, bone: b });
+  }
+  const layers = Array.from(nodes.values(), (n) => ({ ...n, x: n.x * sign, rotation: n.rotation * sign }));
+  return layers.sort((a, b) => a.bone.z - b.bone.z);
+}
+
+export function creatureLayers(rig: CreatureRig, pose: CreaturePose, nodes = sampleCreature(rig, pose)) {
+  return nodes.flatMap((n) => {
+    if (!n.bone.part) return [];
+    const part = rig.parts[n.bone.part];
+    return [
+      {
+        id: n.bone.id,
+        x: n.x,
+        y: n.y,
+        rotation: n.rotation,
+        part,
+        mirrorX: !!n.bone.flip !== (pose.dir === 'left'),
+      },
+    ];
+  });
+}
+
+export function paintCreature(
+  ctx: CanvasRenderingContext2D,
+  skin: CreatureSkin,
+  pose: CreaturePose,
+  x: number,
+  y: number,
+  scale = 1,
+  debug = false,
+) {
+  const { rig, image } = skin;
+  const nodes = sampleCreature(rig, pose);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.imageSmoothingEnabled = true;
+  for (const n of creatureLayers(rig, pose, nodes)) {
+    const p = n.part;
+    ctx.save();
+    ctx.translate(n.x, n.y);
+    ctx.rotate(n.rotation);
+    ctx.scale((n.mirrorX ? -1 : 1) / rig.density, 1 / rig.density);
+    ctx.drawImage(image, p.x, p.y, p.width, p.height, -p.pivotX, -p.pivotY, p.width, p.height);
+    ctx.restore();
+  }
+  if (debug) {
+    ctx.lineWidth = 0.35;
+    ctx.strokeStyle = '#83f8ff';
+    ctx.fillStyle = '#ffe280';
+    for (const n of nodes) {
+      const p = nodes.find((p) => p.bone.id === n.bone.parent);
+      if (p) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(n.x, n.y);
+        ctx.stroke();
+      }
+      ctx.fillRect(n.x - 0.52, n.y - 0.52, 1.04, 1.04);
+    }
+  }
+  ctx.restore();
+}
+
+export function creaturePose(
+  rig: CreatureRig,
+  m: Readonly<
+    Pick<
+      Monster,
+      'kind' | 'castT' | 'attackT' | 'hurtT' | 'moving' | 'animT' | 'dir' | 'targetX' | 'targetY' | 'x' | 'y'
+    >
+  >,
+  time: number,
+): CreaturePose {
+  const id =
+    m.castT > 0 ? 'windup' : m.attackT > 0 ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
+  const clip = rig.clips.find((c) => c.id === id)!;
+  const phase =
+    id === 'windup' && wildKind(m.kind)
+      ? 1 - m.castT / WILD[m.kind].windup
+      : id === 'attack'
+        ? 1 - m.attackT / 0.4
+        : 1 - m.hurtT / 0.24;
+  const frame = clip.loop
+    ? (id === 'walk' ? m.animT : time) * clip.fps
+    : Math.min(1, Math.max(0, phase)) * (clip.frames - 1);
+  return { clip: id, frame, dir: m.dir, target: { x: m.targetX - m.x, y: m.targetY - m.y } };
+}
