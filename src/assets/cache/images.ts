@@ -7,9 +7,42 @@ type Entry = {
   bytes: number;
 };
 
+// A cold start requests hundreds of textures. Start each image's timeout only
+// when it reaches the front of this library's queue, after URL deduplication.
+function queuedReader(read: ImageReader): ImageReader {
+  let free = 16;
+  const waiting = new Set<() => void>();
+  return async (url, signal) => {
+    if (free) free--;
+    else await new Promise<void>((resolve, reject) => {
+      function cancel() {
+        waiting.delete(start);
+        reject(signal.reason);
+      }
+      function start() {
+        waiting.delete(start);
+        signal.removeEventListener('abort', cancel);
+        resolve();
+      }
+      waiting.add(start);
+      signal.addEventListener('abort', cancel, { once: true });
+    });
+    try {
+      // The last lease can be released between the handoff and this continuation.
+      signal.throwIfAborted();
+      return await read(url, signal);
+    } finally {
+      const next = waiting.values().next().value;
+      if (next) next();
+      else free++;
+    }
+  };
+}
+
 /** Retain only unreferenced, decoded images within the idle budget, in LRU order. */
-export function createImageCache(read: ImageReader, idleBudget = 0) {
+export function createImageCache(reader: ImageReader, idleBudget = 0) {
   if (!Number.isSafeInteger(idleBudget) || idleBudget < 0) throw new RangeError('Invalid image budget');
+  const read = queuedReader(reader);
   const cache = new Map<string, Entry>();
   let idleBytes = 0;
   function acquire(url: string) {
