@@ -106,6 +106,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
       if (scene === 'world') pool.write(monster, 'castT', 0);
     }
+    if (monster.bossSlamT) pool.row(monster).bossSlamT = Math.max(0, monster.bossSlamT - dt);
     if (monster.launchT) pool.row(monster).launchT=Math.max(0,monster.launchT-dt);
     for (const key of ['hurtT', 'flashT'] as const) {
       pool.write(monster, key, Math.max(0, pool.read(monster, key) - dt));

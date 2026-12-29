@@ -97,3 +97,5 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 `battlePose(frame, cues)` 从参战者时钟、攻击段位、接触时刻、蓄力、跳斩和防御进度生成 `FramePose`。场景和回放传入相同单位的秒数，不由播放器重算命中。
 
 `monsterMotion(kind, dir, clock, fieldBoss, wolfKing)` 读取剩余秒数，返回以脚底为轴的宽高倍率和旋转弧度，静止时无附加姿态。WebGPU 将结果传给深度精灵。Canvas 和回放用 `paintMonsterAction(ctx, sprites, monster, view)` 完成身体与局部动作绘制。WebGPU 上层传入 `null` 代替 sprites，仅绘局部特效。无状态、无订阅，无需在换区或回放跳转时重置。详见[怪物战斗表现](../combat-presentation.md#monster-action)。
+
+`kingAction(m)` 为哥布林王返回只读绘制姿势，供场景快照与 Canvas 从原始状态各自采样一次。不要把结果写回角色或重复投影。下挥子帧参与缓存键及反向烘焙。

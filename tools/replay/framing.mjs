@@ -27,7 +27,7 @@ export function actionFrame(live, exchange, width, height) {
     ys = points.map((v) => v.y);
   const l = Math.min(...xs) - 36,
     r = Math.max(...xs) + 36;
-  const top = Math.min(...ys) - (points.some((v) => v.kind === 'goblin_king') ? 78 : 54);
+  const top = Math.min(...ys) - (points.some((v) => v.kind === 'goblin_king') ? 92 : 54);
   const bottom = Math.max(...ys) + 19;
   return {
     scale: Math.min(width / (r - l), height / (bottom - top), Math.max(2, height / 92)),

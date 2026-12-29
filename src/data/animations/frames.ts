@@ -33,3 +33,10 @@ export const MONSTER_FRAMES = Object.freeze({
     attackDuration: 0.45, castDuration: 0.45, hurtDuration: 0.24, walkRate: 8,
   }),
 });
+
+
+// Four extra downstroke poses inside the king's raised weapon frame.
+// The timer is a render sample, never written back to the actor.
+export function hammerStep(attackT: number) {
+  return attackT > 0.225 && attackT < 0.325 ? Math.min(4, Math.floor((0.325 - attackT) / 0.02)) : 0;
+}

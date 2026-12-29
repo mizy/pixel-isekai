@@ -80,6 +80,7 @@ function record() {
       'invulnT',
       'attackCd',
       'bossActT',
+      'bossSlamT',
       'barrierT',
       'attackDur',
       'hitAt',

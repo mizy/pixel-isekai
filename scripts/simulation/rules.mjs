@@ -5,7 +5,7 @@ export { data, combat, chars, builds, rank, levels } from '../balance/runtime.mj
 export const world = (await runnerImport(resolve('src/world/index.ts'), { configFile: false })).module;
 export const { createCpuArena } = (await runnerImport(resolve('src/memory/index.ts'), { configFile: false }))
   .module;
-export const { createRandomStreams, createFighter, contactFeedback, hurtFeedback } = (
+export const { createRandomStreams, createFighter, contactFeedback, hammerContact, hurtFeedback } = (
   await runnerImport(resolve('src/application/index.ts'), {
     configFile: false,
   })

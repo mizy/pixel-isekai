@@ -1,3 +1,4 @@
+import { kingAction } from '../../animation';
 import type { InteriorId } from '../../data';
 /**
  * DOM-free, read-only presentation snapshot contract for world and dungeon scenes.
@@ -171,7 +172,7 @@ function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapsho
   for (const m of source.monsters) {
     if (m.dead) continue;
     const telegraph = m.bossTelegraph !== undefined && m.bossTelegraph > 0;
-    actors.push(readActor(cached, m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph, m.kind === 'forest_wolf' && !!m.wolfKing, m.fieldBoss));
+    actors.push(readActor(cached, m.kind === 'goblin_king' ? kingAction(m) : m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph, m.kind === 'forest_wolf' && !!m.wolfKing, m.fieldBoss));
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({

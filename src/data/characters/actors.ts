@@ -132,6 +132,8 @@ export interface Monster extends AnimState {
   bossActT?: number;
   bossTelegraph?: number;
   bossMove?: BossMove;
+  /** Visual follow-through only, independent of action cooldown and AI. */
+  bossSlamT?: number;
   bossChargeT?: number;
   bossChargeX?: number;
   bossChargeY?: number;

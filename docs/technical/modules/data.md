@@ -130,3 +130,5 @@ characters/garden 通过 data 入口导出 Gardener、GardenFact、GardenHistory
 ### [战斗表现](../combat-presentation.md)
 
 `strikeFeedback` 提供表现停留秒数、镜头位移与时长，`contactSurface` 区分受击材质和重量。两者不参与判定。`BattleSound` 只描述出招或接触。
+
+`hammerStep(attackT)` 量化哥布林王绘制时钟，供像素图集与程序帧缓存复用同一组下挥姿势编号。

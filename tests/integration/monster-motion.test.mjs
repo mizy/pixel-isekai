@@ -93,3 +93,19 @@ test('击飞高度与 WebGPU 一致，日夜、闪光与上下镜头只换算一
       assert.equal(m.y - sprite.y, 18);
     }
 });
+
+test('哥布林王下挥中间姿势烘焙可复现，近战与重砸在命中帧落锤', () => {
+  const sample = (state) => animation.sampleMonsterFrame('goblin_king', state, 0);
+  const pose = (state) => animation.kingAction(monster(1, 'goblin_king', state));
+  const keys = new Set();
+  for (const bossTelegraph of [0.105, 0.07, 0.05, 0.03, 0.01]) {
+    const frame = sample(pose({ bossTelegraph, bossMove:'slam' }));
+    assert.equal(frame.column, 7);
+    assert.equal(sample(animation.monsterFrameBake(frame)).key, frame.key);
+    keys.add(frame.key);
+  }
+  assert.equal(keys.size, 5);
+  assert.equal(sample(pose({ attackT:0.4 })).column, 8);
+  assert.equal(sample(pose({ bossSlamT:0.25 })).column, 8);
+  assert.equal(sample(pose({ bossSlamT:0.1 })).column, 9);
+});

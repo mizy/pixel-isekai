@@ -20,7 +20,7 @@ type Action = Readonly<{ delta: Readonly<{ dx: number; dy: number }> } & (
 // Decisions, damage and reinforcement counts remain with combat and the encounter.
 export type BossState = Pick<Monster,
   | 'x' | 'y' | 'dir' | 'animT' | 'attackCd' | 'attackT' | 'hp' | 'moving'
-  | 'bossActT' | 'bossActive' | 'bossChargeT' | 'bossChargeX' | 'bossChargeY'
+  | 'bossSlamT' | 'bossActT' | 'bossActive' | 'bossChargeT' | 'bossChargeX' | 'bossChargeY'
   | 'bossHitPlayer' | 'bossMove' | 'bossPhase' | 'bossTelegraph'
 >;
 
@@ -120,6 +120,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
   }
   function finishMove() {
     if (!live()) return false;
+    if (m.bossMove === 'slam') m.bossSlamT = 0.25;
     m.bossMove = null;
     m.bossTelegraph = 0;
     return true;

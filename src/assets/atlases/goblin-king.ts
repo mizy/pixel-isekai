@@ -144,9 +144,9 @@ function spell(ink: Ink, x: number, y: number, stage: number) {
 
 export function drawMantle(
   ctx: CanvasRenderingContext2D, sx: number, sy: number, dir: Dir, column: number,
-  sway: number, warning: boolean,
+  sway: number, warning: boolean, step = 0,
 ) {
-  cape(pixels(ctx, sx, sy, dir === 'left'), sway, mantleJoint(column, warning), false);
+  cape(pixels(ctx, sx, sy, dir === 'left'), sway, mantleJoint(column, warning, step), false);
 }
 
 function freeHand(ink: Ink, p: KingRig) {
@@ -163,9 +163,9 @@ function freeHand(ink: Ink, p: KingRig) {
 
 export function drawRegalia(
   ctx: CanvasRenderingContext2D, sx: number, sy: number, dir: Dir, column: number,
-  sway: number, warning: boolean,
+  sway: number, warning: boolean, step = 0,
 ) {
-  const p = kingRig(dir, column, warning);
+  const p = kingRig(dir, column, warning, step);
   const { back, side, torso: { x, y } } = p;
   const ink = pixels(ctx, sx, sy, dir === 'left' || back);
   for (const [i, leg] of p.legs.entries()) {

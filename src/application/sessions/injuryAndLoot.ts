@@ -1,6 +1,6 @@
 import { receiveStrike } from './receiveStrike';
 import { sessionPort } from './ports';
-import { present, contactFeedback, hurtFeedback, type DamageListener } from './battleFeedback';
+import { present, contactFeedback, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
 import { resolveMonsterHit, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
 import { contactSurface, armorStyle, HUNT_WEAPONS, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
@@ -12,7 +12,7 @@ import type { PlayState } from './state';
 export const injuryAndLootPort = sessionPort(
   ['actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
-    'vitals', 'side', 'burst', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
+    'vitals', 'side', 'burst', 'addShake', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
     'grantReward', 'rng', 'gainExp', 'addInk'],
   ['deathT', 'deathInDungeon', 'mode'],
@@ -30,6 +30,7 @@ export function createInjuryAndLoot(
     | 'flight'
     | 'audio'
     | 'entities'
+    | 'addShake'
     | 'spawnSlashArc'
     | 'burst'
     | 'player'
@@ -92,7 +93,7 @@ export function createInjuryAndLoot(
       )),
       onDamage(e => {
         const {arc:a}=contactFeedback(e);
-        session.spawnSlashArc(a.x,a.y,a.angle,a.radius,a.sweep,a.color,a.accent,a.maxT,a.kind);
+        session.spawnSlashArc(a.x, a.y, a.angle, a.radius, a.sweep, a.color, a.accent, a.maxT, a.kind);
       }),
       onDamage(e => session.burst(e.x, e.y - 10, e.burstColor, e.particles)),
       onDamage(e => { if (e.source !== 'sword' && e.source !== 'skill' && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
@@ -297,6 +298,11 @@ export function createInjuryAndLoot(
     if (impact.displacement) {
       const { dx, dy } = impact.displacement;
       session.motion.displace(session.activeCollision(), dx, dy);
+    }
+    if (from?.kind === 'goblin_king') {
+      const { arc: a, shake } = hammerContact(from, p);
+      present(() => session.spawnSlashArc(a.x, a.y, a.angle, a.radius, a.sweep, a.color, a.accent, a.maxT, a.kind));
+      present(() => session.addShake(shake.magnitude, shake.seconds, shake.angle));
     }
     if (impact.lethal) {
       session.particles?.stopCharge?.();

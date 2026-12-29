@@ -8,4 +8,4 @@ export type { Change } from './settlements/settle';
 export { startBrowser } from './browser';
 
 export { createFighter } from './sessions/fighter';
-export { contactFeedback, hurtFeedback } from './sessions/battleFeedback';
+export { contactFeedback, hammerContact, hurtFeedback } from './sessions/battleFeedback';

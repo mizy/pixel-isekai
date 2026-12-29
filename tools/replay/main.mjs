@@ -289,7 +289,7 @@ const example = new URLSearchParams(location.search).get('example');
 const cases = ['novice', 'human', 'expert'];
 const path = cases.includes(example)
   ? '/.verify/simulation/reaction/00' + cases.indexOf(example) + '.replay.json'
-  : ['formation', 'squad', 'bosses', 'stone'].includes(example)
+  : ['formation', 'squad', 'bosses', 'stone', 'hammer'].includes(example)
     ? '/.verify/simulation/' + example + '/000.replay.json'
     : '/.verify/simulation/000.replay.json';
 open(fetch(path).then((r) => r.text()));

@@ -16,7 +16,7 @@ function record(m: Monster) {
 }
 
 const dynamic = ['launchT','eliteWindup', 'dead', 'moving', 'respawnT', 'dir', 'lastCrit', 'bossTelegraph', 'bossMove',
-  'bossActive', 'bossPhase', 'bossActT', 'bossChargeT', 'bossChargeX', 'bossChargeY', 'bossHitPlayer'] as const;
+  'bossActive', 'bossPhase', 'bossActT', 'bossSlamT', 'bossChargeT', 'bossChargeX', 'bossChargeY', 'bossHitPlayer'] as const;
 
 // Share accessors within one roster, without retaining the rows in their closures.
 type Key = keyof Monster;

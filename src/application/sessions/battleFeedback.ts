@@ -50,3 +50,27 @@ export function contactFeedback(
 export function hurtFeedback(heavy: boolean) {
   return { kind: 'contact', material: 'body', massive: false, heavy, critical: false } as const;
 }
+
+// Only project a settled receipt. Windup, armor blocks and misses have no victim impulse.
+export function hammerContact(
+  from: Readonly<{ x: number; y: number; bossMove?: string | null; bossChargeT?: number }>,
+  target: Readonly<{ x: number; y: number; kind?: string }>,
+) {
+  const slam = from.bossMove === 'slam';
+  const charge = (from.bossChargeT ?? 0) > 0;
+  const angle = Math.atan2(target.y - from.y, target.x - from.x);
+  const shake = { angle, magnitude: slam ? 3 : charge ? 2.6 : 1.95, seconds: slam ? 0.16 : 0.11 };
+  const arc = {
+    x: target.x,
+    y: target.y - (target.kind === 'goblin_king' ? 30 : 12),
+    angle,
+    radius: slam ? 19 : 14,
+    sweep: 0,
+    color: '#ff9a38',
+    accent: '#fff3a1',
+    maxT: 0.2,
+    kind: 'hit',
+    reverse: false,
+  } as const;
+  return { shake, arc };
+}

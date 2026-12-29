@@ -131,3 +131,5 @@ createGarden() 每局创建一个实例。仅 isGardener(id) 通过的 vera、ni
 
 
 无渲染战斗也通过 `createMonsterRoster` 注册和释放怪物，由登记的动作命令处理位移、控制、受击与治疗。`heal(amount)` 只供实验治疗策略恢复已登记存活单位，不改变冒险掉落或复活条件。
+
+哥布林王执行重砸后由 `finishMove` 设置只读表现余时 `bossSlamT`，随名单时钟衰减。决策、碰撞和技能冷却均不读取此值。

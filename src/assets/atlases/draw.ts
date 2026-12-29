@@ -2,7 +2,7 @@ import { directLight, lighting, type MonsterSheets } from './monster-light';
 import type { AnimState, Monster } from '../../data';
 import { drawRegalia, drawMantle } from './goblin-king';
 import { drawRift } from './eraser';
-import { WILD, wildKind, type WildKind, FIELD_BOSSES, WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
+import { hammerStep, WILD, wildKind, type WildKind, FIELD_BOSSES, WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 
 // Visual variant only. Keep forest_wolf as the combat and animation kind.
 export function monsterSheetKey(kind: WildKind | 'slime' | 'goblin' | 'forest_wolf', wolfKing = false, fieldBoss?: Monster['fieldBoss']) {
@@ -361,14 +361,14 @@ function drawGoblinKing(
     : night > 0.2 ? 'brightness(1.12) saturate(1.1)' : '';
   const light = sprites[lighting] ?? directLight;
   light(ctx, sx, sy, filter, 0, (ctx, sx, sy) => {
-    if (m.dir !== 'up') drawMantle(ctx, sx, sy, m.dir, col, sway, warning);
+    if (m.dir !== 'up') drawMantle(ctx, sx, sy, m.dir, col, sway, warning, hammerStep(m.attackT));
     ctx.save();
     ctx.beginPath();
     ctx.rect(sx - 12, sy - 31, 24, 30);
     ctx.clip();
     drawSpriteFrame(ctx, sprites.goblin, col, DIR_ROW[m.dir], sx - 24, sy - 56, SPRITE_W * 2, SPRITE_H * 2);
     ctx.restore();
-    drawRegalia(ctx, sx, sy, m.dir, col, sway, warning);
+    drawRegalia(ctx, sx, sy, m.dir, col, sway, warning, hammerStep(m.attackT));
   });
   if ((m.stunT ?? 0) > 0) drawStunStars(ctx, sx, sy - 70, time);
 }

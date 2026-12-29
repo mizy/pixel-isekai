@@ -124,7 +124,7 @@ export function painter(canvas, assets, data, colors, reader) {
           const age = (elapsed - (data.frames[i].clock ?? i)) / hz;
           if (e.kind === 'arc' && age < e.value.maxT)
             arcs.push({ ...e.value, t: e.value.maxT - age, id: e.actor });
-          if (e.kind === 'shake' && age < e.value.seconds && (follow == null || e.actor === follow))
+          if (e.kind === 'shake' && age < e.value.seconds && (follow == null || e.actor === follow || e.target === follow))
             shakes.push({ ...e.value, age });
         }
       }
@@ -259,7 +259,7 @@ export function painter(canvas, assets, data, colors, reader) {
     // Place the name and bar as a single block. Large sprites can hide the next row.
     const labels = live.map((m) => {
       const boss = m.kind === 'goblin_king';
-      const top = m.y - (boss ? 56 : m.kind === 'human' ? 39 : 32);
+      const top = m.y - (boss ? 71 : m.kind === 'human' ? 39 : 32);
       return { m, top, width: boss ? 42 : 24 };
     });
     const size = Math.max(8, 10 / s);

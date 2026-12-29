@@ -18,7 +18,7 @@ export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';
 export { STEP as NIGHT_STEP, melody as NIGHT_MELODY, bass as NIGHT_BASS } from './audio/score';
 export { TOWN_DIALOGUE } from './dialogues/town';
-export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES } from './animations/frames';
+export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep } from './animations/frames';
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL, SPELL_EFFECTS, type SpellElement } from './effects/presets';
 export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';

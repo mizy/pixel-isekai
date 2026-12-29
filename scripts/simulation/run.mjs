@@ -13,6 +13,14 @@ import { strict as assert } from 'node:assert';
 
 const sim = createSimulator();
 const presets = {
+  hammer: {
+    map: 'open',
+    seconds: 7,
+    units: [
+      { type: 'hero', team: 'A', ai: 'dummy', at: [235, 160] },
+      { type: 'goblin_king', team: 'B', at: [260, 160] },
+    ],
+  },
   stone: {
     map: 'open',
     seconds: 8,
@@ -125,7 +133,7 @@ const rules = rulesDigest();
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const out = opt(
   '--out',
-  ['formation', 'drills', 'stone'].includes(input)
+  ['formation', 'drills', 'stone', 'hammer'].includes(input)
     ? '.verify/simulation/' + input
     : input === 'squad'
       ? '.verify/simulation/squad'

@@ -1,5 +1,6 @@
 import { drawMonsterSprite } from '../../assets';
 import { FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
+import { kingAction, paintHammer } from './kingAction';
 import { wolfMotion } from './battle';
 
 type Clock = Readonly<Pick<Monster, 'attackT' | 'castT' | 'hurtT'>>;
@@ -12,6 +13,12 @@ export function monsterMotion(kind: string, dir: Monster['dir'], clock: Clock, b
   const { attackT, castT, hurtT } = clock;
   if (!(attackT > 0 || castT > 0 || hurtT > 0)) return;
   const side = dir === 'right' ? 1 : dir === 'left' ? -1 : 0;
+  if (kind === 'goblin_king' && attackT > 0) {
+    const force = attackT > 0.225
+      ? 1 - 1.4 * smooth(clamp((attackT - 0.225) / 0.11))
+      : smooth(clamp(attackT / 0.16));
+    return { width: 1 + 0.07 * force, height: 1 - 0.13 * force, rotation: 0 };
+  }
   const heavy = boss === 'stone_guardian' || kind === 'goblin_king' || king;
   const spring = kind === 'slime' && boss !== 'moon_water_demon';
   const hit = Math.sin(Math.PI * clamp(hurtT / 0.24));
@@ -153,8 +160,9 @@ function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
 export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2], opts: Draw[3]) {
   const x = m.x - opts.camX,
     y = m.y - opts.camY - launchHeight(m);
+  const body = m.kind === 'goblin_king' ? kingAction(m) : m;
   if (sheets) {
-    const pose = monsterMotion(m.kind, m.dir, m, m.fieldBoss, m.wolfKing);
+    const pose = monsterMotion(m.kind, m.dir, body, m.fieldBoss, m.wolfKing);
     if (pose) {
       c.save();
       c.translate(x, y);
@@ -162,8 +170,9 @@ export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2
       c.scale(pose.width, pose.height);
       c.translate(-x, -y);
     }
-    drawMonsterSprite(c, sheets, m, opts);
+    drawMonsterSprite(c, sheets, body, opts);
     if (pose) c.restore();
   }
-  accent(c, m, x, y);
+  if (m.kind === 'goblin_king') paintHammer(c, m, x, y);
+  else accent(c, m, x, y);
 }

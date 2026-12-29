@@ -1,5 +1,6 @@
 import {
   hurtFeedback,
+  hammerContact,
   contactFeedback,
   createFighter,
   createCpuArena,
@@ -69,6 +70,7 @@ export function battleHost(g) {
   function hit(a, b, raw, options = { kb: 0 }, source = 'sword', projectile = false) {
     if (!g.enemy(a, b)) return null;
     if (!Number.isFinite(raw) || raw <= 0) throw Error('Invalid damage');
+    let hammer = a.kind === 'goblin_king' && !projectile;
     const sword = source === 'sword' && a.human;
     if (sword) raw += a.fighter.swordBonus();
     let dmg;
@@ -90,6 +92,7 @@ export function battleHost(g) {
       }
       dmg = receipt.damage;
       if (receipt.restored) {
+        hammer = false;
         b.stats.healing += receipt.restored;
         g.event('heal', b, b, receipt.restored);
       }
@@ -101,10 +104,16 @@ export function battleHost(g) {
       const feedback = contactFeedback({ ...impact, source, surface: D.contactSurface(b), x: b.x, y: b.y });
       const receipt = monsters.damage(b, amount, { ...impact, collision, launch: options.launch });
       if (!receipt) return null;
-      g.event('arc', a, b, feedback.arc);
-      g.event(typeof feedback.audio === 'string' ? 'sound' : 'battle', a, b, feedback.audio);
+      if (!hammer) g.event('arc', a, b, feedback.arc);
+      if (hammer) g.event('battle', a, b, { ...feedback.audio, heavy: true });
+      else g.event(typeof feedback.audio === 'string' ? 'sound' : 'battle', a, b, feedback.audio);
       dmg = Math.min(receipt.damage, before);
       if (receipt.lethal) monsters.defeat(b, true);
+    }
+    if (hammer) {
+      const { arc, shake } = hammerContact(a, b);
+      g.event('arc', a, b, arc);
+      g.event('shake', a, b, shake);
     }
     if (sword && !b.dead) a.fighter.swordContact(b, dmg);
     b.stats.taken += dmg;

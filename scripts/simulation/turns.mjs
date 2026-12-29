@@ -87,15 +87,19 @@ function king(g, a, b) {
     if (s.execute) {
       const e = C.bossMoveEffect(a.bossMove, s.phase, a, b);
       if (e?.kind === 'slam') {
+        g.event('sound', a, null, 'explode');
         for (const v of g.units)
           if (g.enemy(a, v)) {
             const dmg = C.bossMoveEffect('slam', s.phase, a, v).damage;
             if (dmg && g.map.clear(a, v)) g.hit(a, v, dmg);
           }
       }
-      if (e?.kind === 'volley')
+      if (e?.kind === 'volley') {
+        g.event('sound', a, null, 'fireball');
         for (let i = 0; i < e.count; i++) g.launch(a, C.volleyOrb(a, i, e.count, g.rng.combat()));
+      }
       if (e?.kind === 'charge') {
+        g.event('sound', a, null, 'slash');
         boss.startCharge(e.duration);
         a.meta.chargeHits = new Set();
       }

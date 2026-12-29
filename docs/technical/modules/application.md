@@ -195,3 +195,5 @@ sessions 在每次可操作的 play 步推进 garden.advance(dt)，跨区沿用�
 ## 独立跳跃与空中普攻
 
 实机与离线角色共用起跳和空中普攻的动作阶段。离线 createFighter 分别接收 jump 和 jump_attack，位移经 motion.displace 提交，碰撞适配器仅修改临时坐标。
+
+`hammerContact(from, target)` 在哥布林王非弹道伤害生效后按双方位置计算火花与震动参数。地牢调用现有表现命令，仿真写入回放事件。该查询不判定伤害。

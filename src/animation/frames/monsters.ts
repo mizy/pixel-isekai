@@ -2,7 +2,7 @@
 // 运行时按朝向、动作列和受击/蓄力状态挑选小型离屏帧，供 WebGPU 深度精灵复用；
 // 离屏烘焙与正式帧选择共用打击、阴影和预警口径。
 import { drawMonsterSprite, entityFrameCol } from '../../assets';
-import { WILD, wildKind, type WildKind, FIELD_BOSSES, WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, type AnimState, type Dir, type Monster } from '../../data';
+import { hammerStep, WILD, wildKind, type WildKind, FIELD_BOSSES, WOLF_POUNCE, MONSTER_FRAMES, ACTION_FRAMES, DIR_ROW, type AnimState, type Dir, type Monster } from '../../data';
 
 export type ProceduralMonsterKind = 'eraser' | 'goblin_king';
 export type MonsterFrameVariant = 'normal' | 'flash' | 'telegraph';
@@ -37,6 +37,7 @@ export interface MonsterFrameSelection {
 // The public selection keeps its eight-step clock. Only the local baker
 // and its LRU need the gesture sampled alongside it.
 interface RasterSelection extends MonsterFrameSelection {
+  readonly hammer?: number;
   readonly eraserAction?: number;
 }
 
@@ -155,10 +156,12 @@ export function sampleMonsterFrame(
   const variant: MonsterFrameVariant =
     finite(state.flashT) > 0 ? 'flash' : state.telegraph === true ? 'telegraph' : 'normal';
   const row = DIR_ROW[dir] ?? 0;
+  const hammer = hammerStep(state.attackT);
   const sway = Math.max(-2, Math.min(2, Math.round(Math.sin(t * 4 + phase) * 2))) + 0;
   return {
     kind: 'goblin_king',
-    key: `goblin_king:${row}:${column}:${variant}:${sway}`,
+    key: `goblin_king:${row}:${column}:${variant}:${sway}` + (hammer ? ':s'+hammer : ''),
+    ...(hammer && {hammer}),
     variant,
     dir,
     row,
@@ -203,7 +206,7 @@ function gesture(column: number) {
 }
 
 /** Canonical draw state that reproduces a selection through drawMonsterSprite. */
-export function monsterFrameBake(selection: MonsterFrameSelection): MonsterFrameBake {
+export function monsterFrameBake(selection: RasterSelection): MonsterFrameBake {
   if (selection.kind === 'eraser') {
     const step = Math.max(0, Math.min(ERASER_FRAME.steps - 1, selection.column));
     return {
@@ -233,6 +236,7 @@ export function monsterFrameBake(selection: MonsterFrameSelection): MonsterFrame
     phase,
     dir: selection.dir,
     ...gesture(column),
+    ...(column === ACTION_FRAMES.attack + 1 && { attackT: selection.hammer ? 0.315 - selection.hammer * 0.02 : 0.33 }),
     flashT: selection.variant === 'flash' ? 0.1 : 0,
     bossTelegraph: selection.variant === 'telegraph' ? 0.2 : 0,
     stunT: 0,
