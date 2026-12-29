@@ -15,7 +15,7 @@ function buildWorld(
   prepared: ArrayBuffer | undefined,
   tileset: HTMLImageElement,
   env: EnvAssets | null = null,
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
   town: TownLayout = 'full',
 ): World {
   return terrain(districts(townScenery(worldLayout(town, prepared), tileset, env, art)));
@@ -24,7 +24,7 @@ function buildWorld(
 export function createWorld(
   tileset: HTMLImageElement,
   env: EnvAssets | null = null,
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
   town: TownLayout = 'full',
 ): World {
   return buildWorld(undefined, tileset, env, art, town);

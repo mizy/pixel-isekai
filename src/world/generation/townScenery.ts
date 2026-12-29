@@ -36,9 +36,9 @@ export function townScenery(
   layout: ReturnType<typeof worldLayout>,
   tileset: HTMLImageElement,
   env: EnvAssets | null,
-  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving'>,
+  art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
 ) {
-  const { decor, lanes, guild, paving } = art ?? {};
+  const { decor, lanes, guild, paving, roomArt } = art ?? {};
   const { buildings, fronts, walls, addLamp } = layout;
 
   // ---------- 13. 静态世界 HD 分块预渲染（3× 缓冲，按需渲染 + LRU 缓存） ----------
@@ -141,6 +141,18 @@ export function townScenery(
             facadeW,
             facadeH,
           );
+          // Use the already loaded original interior compass-sword crest
+          // over the existing exterior shield. No second image request,
+          // new facade, source edits, geometry or physical interactions.
+          if(b.kind==='guild'){
+            const crest=roomArt?.['morningstar-guild']?.guild_shield_crest;
+            if(crest&&crest.img.naturalWidth===crest.logicalWidth*3&&crest.img.naturalHeight===crest.logicalHeight*3){
+              const fx=atlasLeft+(168-facadeCell[0])*facadeW/facadeCell[2];
+              const fy=base-facadeH+facadeDrop+151*facadeH/facadeCell[3];
+              c.drawImage(crest.img,crest.pad*3,crest.pad*3,crest.artWidth*3,crest.artHeight*3,
+                fx,fy,60*facadeW/facadeCell[2],73*facadeH/facadeCell[3]);
+            }
+          }
         } else if (shopCell && lanes) {
           c.imageSmoothingEnabled = true;
           if (b.kind === 'tavern')

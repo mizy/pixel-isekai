@@ -56,9 +56,21 @@ function put(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,x:num
 function tile(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,[x,y,w,h]:Rect){const a=asset(images,id);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();for(let yy=y;yy<y+h;yy+=a.logicalHeight)for(let xx=x;xx<x+w;xx+=a.logicalWidth)c.drawImage(a.img,xx,yy,a.logicalWidth,a.logicalHeight);c.restore();}
 function rug(c:CanvasRenderingContext2D,[x,y,w,h]:Rect,co:string){rect(c,x+1,y+2,w,h,'#704c3a66');rect(c,x,y,w,h,co);rect(c,x+2,y+2,w-4,h-4,'#ddbc77');rect(c,x+5,y+5,w-10,h-10,co);for(let xx=x+14;xx<x+w-8;xx+=17){rect(c,xx,y+h/2-1,7,3,'#e5c47e');rect(c,xx+2,y+h/2-3,3,7,'#e5c47e');}}
 /** Paint room base, cabinetry on the north wall and low background details. */
-function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,motion?:InteriorArtMotion):void{
+function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,motion?:InteriorArtMotion,facade?:HTMLImageElement|null):void{
  const [west,north,w,h]=layout.floor,east=west+w,south=north+h;tile(c,images,layout.floorMaterial,layout.floor);
- let x=west;for(const [id,width] of layout.walls){if(id==='wall_window'){const a=asset(images,id);c.drawImage(a.img,a.pad*3,a.pad*3,a.artWidth*3,a.artHeight*3,x,north-64,width,64);}else put(c,images,id,x+width/2,north);x+=width;}
+ let x=west;for(const [id,width] of layout.walls){if(id==='wall_window'){
+  const rose=layout.id==='star-tower'&&facade&&facade.naturalWidth>=226&&facade.naturalHeight>=601;
+  if(rose){
+   // The round stained-glass rose is the same existing exterior atlas,
+   // cropped and inset in the existing north-wall bay. Keep wall and exit
+   // geometry: no new window, asset, lighting volume or network request.
+   put(c,images,'wall_north_panel',x+width/2,north);
+   const cx=x+width/2,cy=north-33,r=22;
+   oval(c,cx,cy,r+1,r+1,'#5c3f46');
+   c.save();c.beginPath();c.ellipse(cx,cy,r,r,0,0,Math.PI*2);c.clip();
+   c.drawImage(facade,168,544,58,57,cx-r,cy-r,r*2,r*2);c.restore();
+  }else{const a=asset(images,id);c.drawImage(a.img,a.pad*3,a.pad*3,a.artWidth*3,a.artHeight*3,x,north-64,width,64);}
+ }else put(c,images,id,x+width/2,north);x+=width;}
  for(let y=north;y<=south-16;y+=16){put(c,images,'wall_west_run',west+1,y+16);put(c,images,'wall_east_run',east-1,y+16);}
  put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
  rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs){
@@ -176,8 +188,8 @@ function paintInteriorForeground(c:CanvasRenderingContext2D,images:InteriorArtIm
 }
 /** Pixels are drawn through the caller's camera and scale. All gameplay remains
  * with the area/session owner; this function is an art-only composition. */
-export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion):void{
- for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,motion);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout);c.restore();
+export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion,facade?:HTMLImageElement|null):void{
+ for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,motion,facade);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout);c.restore();
 }
 export const paintMoonDeerBase=(c:CanvasRenderingContext2D,images:InteriorArtImages)=>paintInteriorBase(c,images,MOON_DEER_ART_LAYOUT);
 export const paintMoonDeerFurnishings=(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[])=>paintInteriorFurnishings(c,images,MOON_DEER_ART_LAYOUT,actors);
