@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "lantern_wisp",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 74,
+            "damage": 8,
+            "clip": "attack"
+          },
+          {
+            "tick": 233,
+            "damage": 8,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "lantern_wisp/bones-568.png": "1e2c6e11071e61bd6d513055286037d3109b42394a6cb6105751e02ce7b44c56",
+    "lantern_wisp/bones-844.png": "2d3702b1f8cfd58e5f70310efe8e34109ca66b1141298a000740d84bfc15ffe7",
+    "lantern_wisp/creature.json": "96cf7656876f75f958cc2772ae50df22e50812aeac08574514832dbeffe8d967",
+    "lantern_wisp/duel.json": "cc8455ea33392056d49f00f7ce29dababfc3087dba3ec0e692ebe33044e0b777",
+    "lantern_wisp/fight-568.png": "e7da532bce88b14de78453dab020a8e3e412ef7b65d7250ded11d49a9873cccd",
+    "lantern_wisp/fight-844.png": "d9584d89503aaac938f0cab3c6172c526534878cbb691a49b59340cd4e1a74f7",
+    "lantern_wisp/parts.png": "5aaab9ff79ee32fa146deebc0b78b4df5011cdac16702c16e561532eb8a21e5d",
+    "lantern_wisp/review-568.png": "640be08c3d679e3133401dcf714baab167fa6a48d0dd2a776727c9d4f82a6c9a",
+    "lantern_wisp/review-844.png": "223b2a79ac2740faa61e93eaba41b1f5b555962aeb3a7362411045ac8451e870",
+    "library.json": "af5770e3b01406a9e734ced15f2a5942a8877988978897479fb5911708719e09",
+    "recipe.json": "0b4a07ed5ef4599e0b33980bc949a9a4ffd18e62abc4dd7c01ab51cc771295f8"
+  }
+}
