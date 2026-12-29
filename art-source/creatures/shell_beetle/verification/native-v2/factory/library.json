@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "shell_beetle",
+      "type": "creature",
+      "name": "甲壳虫",
+      "focus": "attack",
+      "kind": "shell_beetle",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "guard_tremble"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

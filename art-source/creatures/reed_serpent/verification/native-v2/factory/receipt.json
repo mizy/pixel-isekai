@@ -1,0 +1,54 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "reed_serpent",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 49,
+            "damage": 8,
+            "clip": "attack"
+          },
+          {
+            "tick": 160,
+            "damage": 8,
+            "clip": "attack"
+          },
+          {
+            "tick": 271,
+            "damage": 8,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "21e59e72e9677103557bc0d0d51f20483d5cdbc9ca703b00526bd1f8ffa65068",
+    "recipe.json": "c58ef056f4e494e536be45eedbdff8049825f7fd1b9168c6fd76849c26499b1b",
+    "reed_serpent/bones-568.png": "e311b292e606a6d771590c009133cd21aa11ccfc59396c69b297c636d42e0bfb",
+    "reed_serpent/bones-844.png": "06b3ff92f488e32310a65399feb3bb995214416c2545a154a0f522f3a4572278",
+    "reed_serpent/creature.json": "d39766b02abb24a76718bb32db85e2055eb0b5995593322b51a198e6e029b677",
+    "reed_serpent/duel.json": "cc09fabebf874d5976339170a16024651186b9f9643246aabe989b40df46debe",
+    "reed_serpent/fight-568.png": "8c283858e0d54feb9866ef491a86760b7a09695b686f5b06456aac3daf0a7e07",
+    "reed_serpent/fight-844.png": "e10cf9e5497eb86d158faa4567e60ddb1cbedc20e79f16656ceaa8c50b59e294",
+    "reed_serpent/parts.png": "6c216f1e7aecb1c28f737253cd8445651b835d6b836a9ccd0278f0fd9ac8a62e",
+    "reed_serpent/review-568.png": "d679288ff9d24eeeaaa3a82f98c2bd8c09c993e4f1aaa9783437a032cca786e4",
+    "reed_serpent/review-844.png": "c1a5e10ef26746a3b5f452c222f5e9492c1a7945d874fb4e0514806bd79cbe16"
+  }
+}

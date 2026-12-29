@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ruin_acolyte",
+      "type": "creature",
+      "name": "遗迹石侍",
+      "simulationType": "ruin_acolyte",
+      "focus": "attack",
+      "kind": "ruin_acolyte",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "cluster_return"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

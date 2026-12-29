@@ -22,7 +22,10 @@ for v in bounds:
   raw=im.crop(rect);raw.putalpha(raw.getchannel('A').point(lambda a:0 if a<=8 else a));p=pieces/f'{v}-{name}.png';raw.save(p,optimize=True)
   variants=((1,''),(.82,'_far')) if v=='right' and name in ('stalk','eye','clawUpper','wrist','palm','jaw','legUpper','legLower') else ((1,''),)
   for scale,suffix in variants:
-   w,h,px,py=d;w=round(w*D*scale);h=round(h*D*scale);i=Image.new('RGBA',(w+4,h+4));i.alpha_composite(raw.resize((w,h),Image.Resampling.LANCZOS),(2,2));k=v+'_'+name+suffix
+   w,h,px,py=d;w=round(w*D*scale);h=round(h*D*scale);i=Image.new('RGBA',(w+4,h+4));paint=raw.resize((w,h),Image.Resampling.LANCZOS);r,g,b,a=paint.split()
+   # Material midtones for the actual night scene; keep source alpha, geometry and shadows.
+   lut=[round(255*(q/255)**0.7) for q in range(256)]
+   paint=Image.merge('RGBA',(r.point(lut),g.point(lut),b.point(lut),a));i.alpha_composite(paint,(2,2));k=v+'_'+name+suffix
    pack[k]=(i,round(2+w*px,2),round(2+h*py,2));prov[k]={'source':str(p.relative_to(root)),'crop':rect,'pivot':[round(2+w*px,2),round(2+h*py,2)],'density':D}
 legacy=Path(sys.argv[1]) if len(sys.argv)>1 else root.parents[2]/'public/assets/monsters/marsh_crab.png'
 a=Image.open(legacy).convert('RGBA').crop((0,0,72,96)).getchannel('A');a=a.crop(a.getbbox()).resize((77,11),Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(2)).point(lambda a:round(a*.24))
@@ -134,7 +137,7 @@ make('hurt',17,16/.24,False,[(0,t('hurt',0)),(4,t('hurt',1)),(8,t('hurt',-.4)),(
 make('death',17,24,False,[(0,t('death',0)),(4,t('death',.3)),(8,t('death',.55)),(12,t('death',.85)),(16,t('death',1))])
 make('side_return',17,32,False,[(0,t('return',0)),(4,t('return',.9)),(8,t('return',-.55)),(12,t('return',.2)),(16,t('return',0))])
 rig={'version':1,'density':4,'parts':parts,'views':views,'clips':clips};(root/'creature.json').write_text(json.dumps(rig,ensure_ascii=False,indent=2)+'\n')
-(src/'part-provenance.json').write_text(json.dumps({'scope':'source texture and author key data only','parts':prov,'sha256':{f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in [*src.glob('*-atlas.png'),*pieces.glob('*.png'),root/'parts.png',root/'creature.json']}},indent=2)+'\n')
+(src/'part-provenance.json').write_text(json.dumps({'scope':'source texture and author key data only; packed material midtone gamma 0.7; alpha unchanged','parts':prov,'sha256':{f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in [*src.glob('*-atlas.png'),*pieces.glob('*.png'),root/'parts.png',root/'creature.json']}},indent=2)+'\n')
 for name,p in parts.items():
  c=atlas.crop((p['x'],p['y'],p['x']+p['width'],p['y']+p['height']));bb=c.getchannel('A').getbbox();assert bb and bb[0]>=1 and bb[1]>=1 and bb[2]<c.width and bb[3]<c.height,(name,bb,c.size)
  assert 0<=p['pivotX']<=p['width'] and 0<=p['pivotY']<=p['height']

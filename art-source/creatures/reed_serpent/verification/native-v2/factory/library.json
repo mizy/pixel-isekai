@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "reed_serpent",
+      "type": "creature",
+      "name": "芦苇蛇",
+      "focus": "attack",
+      "kind": "reed_serpent",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "miss_recover"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

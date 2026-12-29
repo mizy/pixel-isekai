@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "shell_beetle",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 55,
+            "damage": 9,
+            "clip": "attack"
+          },
+          {
+            "tick": 208,
+            "damage": 9,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "06fc56462790ac8ebae43cdc0aad0acbbe7ffcfe65492ba2cd4a0f157c9ec4f2",
+    "recipe.json": "ed37ea1a5258f8b5cd4eb246a2f328e6ca8230112d54652571dca462ed4f8a15",
+    "shell_beetle/bones-568.png": "7de3393402e2f1d03abe2b70c8aa01feb65f7911c844e6b99cb0101777be0d6e",
+    "shell_beetle/bones-844.png": "20cda4d4e484ab061dcde134519e8a7633b70871b34a2bfe8b4c63aa742f53f8",
+    "shell_beetle/creature.json": "6100b10d5ac03c0ac764a0390301e1815ae7198fd4de885a706a1c553a3d7bb4",
+    "shell_beetle/duel.json": "cea8cc6b94878efc51fb4e1994188a844c2ca7c57fb0d521d463f3709aa608bf",
+    "shell_beetle/fight-568.png": "74d6ce9841698567b3cf932d010a25dfc3dfa3666e56f55ddd6a9cf50265625f",
+    "shell_beetle/fight-844.png": "bf2254d447ad75f17bca5e61d9122a279b329670d754392c4289ddc0fe46bc8b",
+    "shell_beetle/parts.png": "d3c36da03b3305abab19d3aa3474dec40c3c55075a12b6c946dc56b59048c814",
+    "shell_beetle/review-568.png": "68320105e5271251e8dc0b675f8e49245c664f3c6400c72fa1fad7a49681a0be",
+    "shell_beetle/review-844.png": "264d2a6a851bf461cb8d80787c7c1ecd9083dfa8ef7ae5561b158d0458150c02"
+  }
+}

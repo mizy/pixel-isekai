@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "marsh_crab",
+      "type": "creature",
+      "name": "沼泽蟹",
+      "focus": "attack",
+      "kind": "marsh_crab",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "side_return"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

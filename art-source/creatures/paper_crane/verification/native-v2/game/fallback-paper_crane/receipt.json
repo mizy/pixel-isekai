@@ -1,0 +1,233 @@
+{
+  "expected": [
+    "paper_crane",
+    "joint_puppet"
+  ],
+  "broken": "paper_crane",
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "id": "paper_crane",
+      "distance": -20,
+      "avoid": false,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          5288,
+          2344
+        ],
+        "start": [
+          -20,
+          0
+        ],
+        "rig": false,
+        "rigSource": null
+      },
+      "result": {
+        "cast": [
+          "left",
+          -20,
+          0
+        ],
+        "hit": [
+          "left",
+          -20,
+          -12,
+          54
+        ],
+        "rest": true,
+        "hp": 54,
+        "snapshot": "paper_crane"
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "id": "paper_crane",
+      "distance": -20,
+      "avoid": true,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          5288,
+          2344
+        ],
+        "start": [
+          -20,
+          0
+        ],
+        "rig": false,
+        "rigSource": null
+      },
+      "result": {
+        "cast": [
+          "left",
+          -20,
+          0
+        ],
+        "hit": [
+          "left",
+          -20,
+          -12,
+          60
+        ],
+        "rest": true,
+        "hp": 60,
+        "snapshot": "paper_crane"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "id": "paper_crane",
+      "distance": -20,
+      "avoid": false,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          5288,
+          2344
+        ],
+        "start": [
+          -20,
+          0
+        ],
+        "rig": false,
+        "rigSource": null
+      },
+      "result": {
+        "cast": [
+          "left",
+          -20,
+          0
+        ],
+        "hit": [
+          "left",
+          -20,
+          -12,
+          54
+        ],
+        "rest": true,
+        "hp": 54,
+        "snapshot": "paper_crane"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "id": "paper_crane",
+      "distance": -20,
+      "avoid": true,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          5288,
+          2344
+        ],
+        "start": [
+          -20,
+          0
+        ],
+        "rig": false,
+        "rigSource": null
+      },
+      "result": {
+        "cast": [
+          "left",
+          -20,
+          0
+        ],
+        "hit": [
+          "left",
+          -20,
+          -12,
+          60
+        ],
+        "rest": true,
+        "hp": 60,
+        "snapshot": "paper_crane"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "id": "paper_crane",
+      "distance": -20,
+      "avoid": false,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          5288,
+          2344
+        ],
+        "start": [
+          -20,
+          0
+        ],
+        "rig": false,
+        "rigSource": null
+      },
+      "result": {
+        "cast": [
+          "left",
+          -20,
+          0
+        ],
+        "hit": [
+          "left",
+          -20,
+          -12,
+          54
+        ],
+        "rest": true,
+        "hp": 54,
+        "snapshot": "paper_crane"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "id": "paper_crane",
+      "distance": -20,
+      "avoid": true,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          5288,
+          2344
+        ],
+        "start": [
+          -20,
+          0
+        ],
+        "rig": false,
+        "rigSource": null
+      },
+      "result": {
+        "cast": [
+          "left",
+          -20,
+          0
+        ],
+        "hit": [
+          "left",
+          -20,
+          -12,
+          60
+        ],
+        "rest": true,
+        "hp": 60,
+        "snapshot": "paper_crane"
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "actual original map, original native touch, official prior fixtures; first paired shot, not synthetic"
+}

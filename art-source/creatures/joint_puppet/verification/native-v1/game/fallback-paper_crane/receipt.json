@@ -1,0 +1,233 @@
+{
+  "expected": [
+    "paper_crane",
+    "joint_puppet"
+  ],
+  "broken": "paper_crane",
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "id": "joint_puppet",
+      "distance": 16,
+      "avoid": false,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          1416,
+          1320
+        ],
+        "start": [
+          16,
+          0
+        ],
+        "rig": true,
+        "rigSource": "http://127.0.0.1:53386/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png"
+      },
+      "result": {
+        "cast": [
+          "left",
+          20,
+          0
+        ],
+        "hit": [
+          "left",
+          0,
+          0,
+          52
+        ],
+        "rest": true,
+        "hp": 52,
+        "snapshot": "joint_puppet"
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "id": "joint_puppet",
+      "distance": 16,
+      "avoid": true,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          1416,
+          1320
+        ],
+        "start": [
+          16,
+          0
+        ],
+        "rig": true,
+        "rigSource": "http://127.0.0.1:53386/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png"
+      },
+      "result": {
+        "cast": [
+          "left",
+          20,
+          0
+        ],
+        "hit": [
+          "left",
+          0,
+          0,
+          60
+        ],
+        "rest": true,
+        "hp": 60,
+        "snapshot": "joint_puppet"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "id": "joint_puppet",
+      "distance": 16,
+      "avoid": false,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          1416,
+          1320
+        ],
+        "start": [
+          16,
+          0
+        ],
+        "rig": true,
+        "rigSource": "http://127.0.0.1:53386/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png"
+      },
+      "result": {
+        "cast": [
+          "left",
+          20,
+          0
+        ],
+        "hit": [
+          "left",
+          0,
+          0,
+          52
+        ],
+        "rest": true,
+        "hp": 52,
+        "snapshot": "joint_puppet"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "id": "joint_puppet",
+      "distance": 16,
+      "avoid": true,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          1416,
+          1320
+        ],
+        "start": [
+          16,
+          0
+        ],
+        "rig": true,
+        "rigSource": "http://127.0.0.1:53386/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png"
+      },
+      "result": {
+        "cast": [
+          "left",
+          20,
+          0
+        ],
+        "hit": [
+          "left",
+          0,
+          0,
+          60
+        ],
+        "rest": true,
+        "hp": 60,
+        "snapshot": "joint_puppet"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "id": "joint_puppet",
+      "distance": 16,
+      "avoid": false,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          1416,
+          1320
+        ],
+        "start": [
+          16,
+          0
+        ],
+        "rig": true,
+        "rigSource": "http://127.0.0.1:53386/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png"
+      },
+      "result": {
+        "cast": [
+          "left",
+          20,
+          0
+        ],
+        "hit": [
+          "left",
+          0,
+          0,
+          52
+        ],
+        "rest": true,
+        "hp": 52,
+        "snapshot": "joint_puppet"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "id": "joint_puppet",
+      "distance": 16,
+      "avoid": true,
+      "start": {
+        "hero": 60,
+        "anchor": [
+          1416,
+          1320
+        ],
+        "start": [
+          16,
+          0
+        ],
+        "rig": true,
+        "rigSource": "http://127.0.0.1:53386/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png"
+      },
+      "result": {
+        "cast": [
+          "left",
+          20,
+          0
+        ],
+        "hit": [
+          "left",
+          0,
+          0,
+          60
+        ],
+        "rest": true,
+        "hp": 60,
+        "snapshot": "joint_puppet"
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "actual original map, original native touch, official prior fixtures; first paired shot, not synthetic"
+}

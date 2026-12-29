@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "spore_mushroom",
+        "actions": 7,
+        "checks": 1221,
+        "hits": [
+          {
+            "tick": 58,
+            "damage": 7,
+            "clip": "attack"
+          },
+          {
+            "tick": 202,
+            "damage": 7,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "79f1c42f156e6388a1b6f0c774d32e9bbfd0b4973dd4ff36853d5eebd3bef08c",
+    "recipe.json": "4840872f307c1023b60b81ad796124248fcea2f3a57657302a1b3df50518f1ea",
+    "spore_mushroom/bones-568.png": "563b2d46411ac0fc061b794af2781c712d66858c7b1f257cac5294cb392420ae",
+    "spore_mushroom/bones-844.png": "28be65b1604d3be7a7ffa2641a05cffcbba2f635be3fb08bc6e4acf1323283c2",
+    "spore_mushroom/creature.json": "d3e88c189f18320429979061f885ec1049ad946db1e41fd1825a7096781e128c",
+    "spore_mushroom/duel.json": "ca52e1d6f121583110ef077f151eb8c06c3eb5a02a6379a273a4b6fbd85ab0c9",
+    "spore_mushroom/fight-568.png": "19ac0a40fecef640f3f830860de0d530daaa660bd4f64bc18828c6cf77bb017e",
+    "spore_mushroom/fight-844.png": "c562fe1f2239263119bc4c90315c29278bc24d5759908e7df7c5f157b7082c4f",
+    "spore_mushroom/parts.png": "d3588940ba02d0bedc7f171c0f3c3107a9aa542b7a5113d78910ab34e30d50c6",
+    "spore_mushroom/review-568.png": "98b02dca0e4b8a4b2a2ed142d8bc2e90397144788ad8fcbeaf3bb53975be9f9e",
+    "spore_mushroom/review-844.png": "6e673449d15018be6c0a05f94261a4a0b9c163bc25932fe1706e54b4b94fa5c5"
+  }
+}

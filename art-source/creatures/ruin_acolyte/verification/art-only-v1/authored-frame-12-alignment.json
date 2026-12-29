@@ -1,0 +1,75 @@
+{
+  "scope": "official sampleCreature (author data relative foot, not collision or extra world effect)",
+  "kind": "ruin_acolyte",
+  "frame": 12,
+  "results": [
+    {
+      "dir": "down",
+      "nodes": [
+        {
+          "id": "clusterL",
+          "x": -19,
+          "y": -10,
+          "rotation": -0.19198621771937624
+        },
+        {
+          "id": "clusterR",
+          "x": 19,
+          "y": -10,
+          "rotation": 0.19198621771937624
+        }
+      ]
+    },
+    {
+      "dir": "up",
+      "nodes": [
+        {
+          "id": "clusterL",
+          "x": -19,
+          "y": -10,
+          "rotation": -0.19198621771937624
+        },
+        {
+          "id": "clusterR",
+          "x": 19,
+          "y": -10,
+          "rotation": 0.19198621771937624
+        }
+      ]
+    },
+    {
+      "dir": "left",
+      "nodes": [
+        {
+          "id": "clusterL",
+          "x": 0,
+          "y": -29,
+          "rotation": 0.19198621771937624
+        },
+        {
+          "id": "clusterR",
+          "x": 0,
+          "y": 9,
+          "rotation": -0.19198621771937624
+        }
+      ]
+    },
+    {
+      "dir": "right",
+      "nodes": [
+        {
+          "id": "clusterL",
+          "x": 0,
+          "y": -29,
+          "rotation": -0.19198621771937624
+        },
+        {
+          "id": "clusterR",
+          "x": 0,
+          "y": 9,
+          "rotation": 0.19198621771937624
+        }
+      ]
+    }
+  ]
+}
