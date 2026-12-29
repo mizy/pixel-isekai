@@ -23,4 +23,5 @@ export { visitSkin, drawSkin } from './skeletal/layers';
 export { rigView, rigBinding, rigDrawOrder, sampleRigKey } from './skeletal/tracks';
 export { solveRigMotion, RIG_REFERENCE_SIZE } from './skeletal/motion';
 export { articulateHumanoid } from './skeletal/humanoid';
+export { monsterMotion, paintMonsterAction } from './transitions/monsterMotion';
 export { battlePose, sampleStrike, bladePath, paintBladeTrail, wolfMotion, paintPounce } from './transitions/battle';

@@ -10,9 +10,9 @@ import {
   frameAttachment,
   sampleActorRig,
   sampleActorAttachment,
-  battlePose, wolfMotion, paintPounce,
+  battlePose, paintMonsterAction, paintPounce,
 } from '../../animation';
-import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
+import { residentCell, drawPickup } from '../../assets';
 import { COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, POIS, TILE } from '../../data';
 import { createBladePainting } from './bladePainting';
 import { ST } from '../../data';
@@ -114,23 +114,14 @@ export function createActorPainting(
       list.push({
         y: m.y,
         draw: () => {
-          // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
-          if (!overlay) {
-            if (m.kind === 'forest_wolf') {
-              ctx.save();
-              const pose=wolfMotion(m),x=m.x-camX,y=m.y-camY;
-              ctx.translate(x,y);ctx.scale(pose.width,pose.height);ctx.translate(-x,-y);
-            }
-            drawMonsterSprite(ctx, session.assets.sprites, m, {
-              width: session.viewW,
-              height: session.viewH,
-              time: session.time,
-              camX,
-              camY,
-              night,
-            });
-            if (m.kind === 'forest_wolf') ctx.restore();
-          }
+          paintMonsterAction(ctx, overlay ? null : session.assets.sprites, m, {
+            width: session.viewW,
+            height: session.viewH,
+            time: session.time,
+            camX,
+            camY,
+            night,
+          });
           const eliteLocked = m.elite && m === session.lockTarget;
           // The lock overlay already owns the selected elite's name and HP bar.
           if (!eliteLocked && m.kind !== 'goblin_king' && m.hp < m.maxHp) {

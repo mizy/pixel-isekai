@@ -283,24 +283,24 @@ export function drawMonsterSprite(
   const img = sprites[monsterSheetKey(m.kind, m.wolfKing, m.fieldBoss)] ?? sprites[m.kind];
   if (!img) return;
   const frameOpts = {
-    fixedFeet: wildKind(m.kind) || m.kind === 'forest_wolf' || !!m.fieldBoss,
+    fixedFeet: true,
     time: opts.time,
     camX: opts.camX,
-    camY: opts.camY,
+    camY: opts.camY + launchHeight(m),
     attackDuration: 0.4,
     castDuration: m.fieldBoss ? FIELD_BOSSES[m.fieldBoss].windup : wildKind(m.kind) ? WILD[m.kind].windup : m.kind === 'forest_wolf' ? WOLF_POUNCE.windup : 0.4,
     hurtDuration: 0.22,
     walkRate: m.kind === 'slime' ? 6 : 9,
   };
   const halo = night > 0.2 ? night : 0;
-  const filter = m.flashT > 0 ? 'brightness(2.6) saturate(0.4)'
+  const filter = m.flashT > 0 ? (m.hurtT > 0.18 ? 'brightness(2.1) saturate(0.6)' : 'brightness(1.25)')
     : halo ? `brightness(${(1 + night * 0.3).toFixed(2)}) saturate(1.15)` : '';
   if (!filter) drawEntitySprite(ctx, img, m, frameOpts);
   else {
     const light = sprites[lighting] ?? directLight;
     light(ctx, sx, sy, filter, halo, (layer, x, y) => {
       drawEntitySprite(layer, img, m.flashT > 0 ? { ...m, flashT: 0 } : m, {
-        ...frameOpts, camX: opts.camX + sx - x, camY: opts.camY + sy - y,
+        ...frameOpts, camX: opts.camX + sx - x, camY: frameOpts.camY + sy - y,
       });
     });
   }

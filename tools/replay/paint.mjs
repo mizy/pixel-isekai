@@ -1,6 +1,6 @@
 import { paintProtection, paintBattleArc, WORLD_ACTOR_SCALE } from '../../src/scenes/index.ts';
 import { paintProjectiles } from '../../src/effects/index.ts';
-import { drawMonsterSprite, residentCell } from '../../src/assets/index.ts';
+import { residentCell } from '../../src/assets/index.ts';
 import {
   drawActor,
   sampleStrike,
@@ -9,7 +9,7 @@ import {
   sampleActorRig,
   paintBladeTrail,
   paintPounce,
-  wolfMotion,
+  paintMonsterAction,
 } from '../../src/animation/index.ts';
 import { WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
 import { cameraImpulse } from '../../src/graphics/index.ts';
@@ -225,13 +225,7 @@ export function painter(canvas, assets, data, colors, reader) {
           swingArt(c, m, motion(move, position, weapon, weaponStage(weapon, move.stage)), weapon.family, color);
         }
       } else {
-        if (m.kind === 'forest_wolf') {
-          const pose = wolfMotion(m);
-          c.translate(m.x, m.y);
-          c.scale(pose.width, pose.height);
-          c.translate(-m.x, -m.y);
-        }
-        drawMonsterSprite(c, assets.sprites, m, {
+        paintMonsterAction(c, assets.sprites, m, {
           camX: 0,
           camY: 0,
           width: map.width,

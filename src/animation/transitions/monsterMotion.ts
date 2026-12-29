@@ -1,0 +1,169 @@
+import { drawMonsterSprite } from '../../assets';
+import { FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
+import { wolfMotion } from './battle';
+
+type Clock = Readonly<Pick<Monster, 'attackT' | 'castT' | 'hurtT'>>;
+type Boss = Monster['fieldBoss'];
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const clamp = (t: number) => Math.max(0, Math.min(1, t));
+
+// Same foot pivot on both renderers. Positive lean moves the shoulders right.
+export function monsterMotion(kind: string, dir: Monster['dir'], clock: Clock, boss?: Boss, king = false) {
+  const { attackT, castT, hurtT } = clock;
+  if (!(attackT > 0 || castT > 0 || hurtT > 0)) return;
+  const side = dir === 'right' ? 1 : dir === 'left' ? -1 : 0;
+  const heavy = boss === 'stone_guardian' || kind === 'goblin_king' || king;
+  const spring = kind === 'slime' && boss !== 'moon_water_demon';
+  const hit = Math.sin(Math.PI * clamp(hurtT / 0.24));
+  if (kind === 'forest_wolf') {
+    const shape = wolfMotion({ ...clock, wolfKing: king });
+    return { ...shape, rotation: !attackT && !castT ? -side * hit * 0.09 : 0 };
+  }
+  let pressure = 0,
+    lean = 0;
+  const windup = boss ? FIELD_BOSSES[boss].windup : wildKind(kind) ? WILD[kind].windup : 0;
+  if (attackT > 0 && windup) {
+    // 6–8 carry the windup into the swing. Only 9 absorbs the landing.
+    const swing = smooth(clamp((0.4 - attackT) / 0.3));
+    const land = smooth(clamp(1 - attackT / 0.1));
+    pressure =
+      (1 - swing) * 0.07 -
+      Math.sin(swing * Math.PI) * 0.06 +
+      Math.sin(land * Math.PI) * (spring ? 0.19 : heavy ? 0.12 : 0.075);
+    lean = (swing * 0.24 - 0.09) * (1 - land);
+  } else if (castT > 0 && windup) {
+    const load = smooth(clamp(1 - castT / windup));
+    pressure = 0.07 * load;
+    lean = -0.09 * load;
+  } else if (attackT > 0) {
+    // Contact monsters have already struck when their timer starts.
+    const t = clamp(attackT / 0.4);
+    lean = 0.21 * smooth(t);
+    pressure = Math.sin(t * Math.PI * 2) * (spring ? 0.13 : 0.055);
+  } else {
+    pressure = hit * (heavy ? 0.04 : spring ? 0.15 : 0.085);
+    lean = -0.14 * hit;
+  }
+  return { width: 1 + pressure * 0.62, height: 1 - pressure, rotation: lean * side * (heavy ? 0.7 : 1) };
+}
+
+type Draw = Parameters<typeof drawMonsterSprite>;
+function fragments(c: CanvasRenderingContext2D, m: Monster, t: number) {
+  const stone = m.fieldBoss === 'stone_guardian';
+  const liquid = m.kind === 'slime';
+  const light = stone ? '#ffe098' : liquid ? '#9efaff' : '#e3dbc1';
+  const dark = stone ? '#a68b64' : liquid ? '#3cadda' : '#b59374';
+  c.globalAlpha *= 1 - t * t;
+  for (const sign of [-1, 1]) {
+    for (let i = 0; i < (stone || liquid ? 4 : 2); i++) {
+      const x = sign * (5 + i + t * (6 + 2 * i));
+      const y = -(1 - t) * (1 + (i % 2) * 2 + t * (12 + 7 * (i % 3)));
+      const size = i % 2 ? 1 : 2;
+      c.fillStyle = dark;
+      c.fillRect(x, y, size + 1, size + 1);
+      c.fillStyle = light;
+      c.fillRect(x, y, size, 1);
+    }
+  }
+}
+
+// Fragments follow the lifted arms, then accelerate back into the floor.
+// Their height is local to the body, independent of the damaging zone.
+function gather(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
+  const boss = m.fieldBoss;
+  if (!boss || !(m.castT > 0 || m.attackT > 0.1)) return;
+  const lift =
+    m.castT > 0
+      ? smooth(clamp(1 - m.castT / FIELD_BOSSES[boss].windup))
+      : 1 - clamp((0.4 - m.attackT) / 0.3) ** 3;
+  if (lift <= 0) return;
+  const stone = boss === 'stone_guardian';
+  c.save();
+  c.globalAlpha *= Math.min(1, lift * 3);
+  for (const sign of [-1, 1]) {
+    for (let i = 0; i < 3; i++) {
+      const h = lift ** (1 + i * 0.45);
+      const dx = Math.round(x + sign * (14 - (stone ? 4 : 6) * h + (i % 2) * 2));
+      const dy = Math.round(y - (21 - 6 * i) * h);
+      c.fillStyle = stone ? '#806856' : '#217ab5';
+      c.fillRect(dx, dy, 2, 2);
+      c.fillStyle = stone ? '#ffe59b' : '#aeffff';
+      c.fillRect(dx, dy, 1, 1);
+    }
+  }
+  c.restore();
+}
+
+function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
+  const { kind, attackT, fieldBoss } = m;
+  if (fieldBoss) gather(c, m, x, y);
+  if (!(attackT > 0)) return;
+  if (attackT > 0.1 && (kind === 'bristle_boar' || kind === 'cave_bat' || kind === 'paper_crane')) {
+    const dx = m.targetX - m.x,
+      dy = m.targetY - m.y;
+    if (Math.hypot(dx, dy) < 2) return;
+    c.save();
+    c.translate(x, y - (kind === 'bristle_boar' ? 8 : 14));
+    c.rotate(Math.atan2(dy, dx));
+    c.globalAlpha *= 0.65 * Math.sin(Math.PI * clamp((0.4 - attackT) / 0.3));
+    c.fillStyle = kind === 'bristle_boar' ? '#f1b67a' : '#caedff';
+    c.fillRect(-21, -4, 11, 1);
+    c.fillRect(-24, 1, 14, 1);
+    c.fillRect(-16, 4, 7, 1);
+    c.restore();
+    return;
+  }
+  const delayed = fieldBoss || wildKind(kind) || kind === 'forest_wolf';
+  const t = delayed ? 1 - attackT / 0.1 : (0.4 - attackT) / 0.15;
+  if (t < 0 || t >= 1) return;
+  const ground =
+    fieldBoss === 'stone_guardian' ||
+    fieldBoss === 'slime_king' ||
+    kind === 'bristle_boar' ||
+    kind === 'forest_wolf' ||
+    (kind === 'slime' && !fieldBoss);
+  const shot = wildKind(kind) && 'speed' in WILD[kind];
+  if (!ground && !shot && (kind !== 'goblin' || fieldBoss)) return;
+  c.save();
+  c.translate(x, y);
+  if (ground) fragments(c, m, t);
+  else {
+    // Brief local follow-through only. No secondary projectile or hit marker.
+    c.translate(0, -10);
+    c.rotate(
+      m.dir === 'right' ? 0 : m.dir === 'left' ? Math.PI : m.dir === 'up' ? -Math.PI / 2 : Math.PI / 2,
+    );
+    c.globalAlpha *= 1 - t;
+    if (shot) {
+      c.fillStyle = '#ffefae';
+      c.fillRect(6, -1, 6, 2);
+      c.fillRect(8, -3, 2, 6);
+    } else {
+      c.fillStyle = '#ffe4a4';
+      for (let i = 0; i < 8; i++) {
+        const h = i - 6 + t * 7;
+        c.fillRect(12 - h * h * 0.09, h, 1 + i / 5, 1.2);
+      }
+    }
+  }
+  c.restore();
+}
+
+// Pass null on the WebGPU overlay. Its depth sprite already owns the body.
+export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2], opts: Draw[3]) {
+  const x = m.x - opts.camX,
+    y = m.y - opts.camY - launchHeight(m);
+  if (sheets) {
+    const pose = monsterMotion(m.kind, m.dir, m, m.fieldBoss, m.wolfKing);
+    if (pose) {
+      c.save();
+      c.translate(x, y);
+      if (pose.rotation) c.rotate(pose.rotation);
+      c.scale(pose.width, pose.height);
+      c.translate(-x, -y);
+    }
+    drawMonsterSprite(c, sheets, m, opts);
+    if (pose) c.restore();
+  }
+  accent(c, m, x, y);
+}

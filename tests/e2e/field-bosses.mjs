@@ -11,6 +11,7 @@ const errors=[];
 try {
   for (const [width,height] of [[844,390],[568,320],[960,540]]) {
     const touch=width!==960;
+    if (!touch && process.argv.includes("--phone")) continue;
     const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});
     page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
     page.on('pageerror',e=>errors.push(e.message));

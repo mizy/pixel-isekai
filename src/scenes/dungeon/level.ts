@@ -1,8 +1,8 @@
 import { paintProtection } from '../overworld/protection';
-import { drawMonsterSprite } from '../../assets';
+import { paintMonsterAction } from '../../animation';
 import { bossChargePreview, bossMoveEffect, bossSlamHitRadius, volleyOrb } from '../../combat';
 
-type Monster = Readonly<Parameters<typeof drawMonsterSprite>[2]>;
+type Monster = Readonly<Parameters<typeof paintMonsterAction>[2]>;
 type Lamp = Readonly<{
   x: number;
   y: number;
@@ -27,7 +27,7 @@ export type DungeonLevelView = Readonly<{
   player: Readonly<{ x: number; y: number; barrierT: number }>;
   boss: Monster | null;
   monsters: readonly Monster[];
-  sprites: Readonly<Parameters<typeof drawMonsterSprite>[1]>;
+  sprites: Readonly<NonNullable<Parameters<typeof paintMonsterAction>[1]>>;
 }>;
 
 export function drawDungeonLevel(
@@ -134,15 +134,14 @@ export function drawDungeonLevel(
       y: m.y,
       draw: () => {
         // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
-        if (!overlay)
-          drawMonsterSprite(ctx, sprites, m, {
-            width: viewW,
-            height: viewH,
-            time,
-            camX,
-            camY,
-            night: 0.25,
-          });
+        paintMonsterAction(ctx, overlay ? null : sprites, m, {
+          width: viewW,
+          height: viewH,
+          time,
+          camX,
+          camY,
+          night: 0.25,
+        });
         if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
           const sx = Math.round(m.x - camX) - 11;
           const sy = Math.round(m.y - camY) - 38;
