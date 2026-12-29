@@ -19,3 +19,5 @@ export { createMoonDeerRoom, createMorningstarGuildRoom, createMorningstarSmithy
 
 export { interiorLabelPoint, interiorPlayerHead } from './interiors/interior-visibility';
 export { interiorFocusBounds } from './interiors/moon-deer-art';
+export { ATELIER_LAYOUTS, createAtelierRoom, type AtelierKey, type AtelierNeighbor, type AtelierFeet, type AtelierDoor, type AtelierRoom, type AtelierLayout } from './interiors/atelier-room';
+export { ATELIER_ART_SOURCES, atelierResourceIds, prepareAtelierArt, paintAtelierRoom, type AtelierArtImages, type AtelierActor, type AtelierPaintOptions, type AtelierCanvasFactory, type AtelierPreparedArt } from './interiors/atelier-painting';

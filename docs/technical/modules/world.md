@@ -151,6 +151,12 @@ P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新
 
 `interior-bases.ts` 共享原四室的静态家具脚底尺寸，画师只读取原碰撞基脚，不改变实心点查询。`interiorOcclusionWindow(sprite, baseTop, feetY, playerFeet)` 只对遮挡中的上部相交矩形返回裁剪区，原物件基座、相邻物件及玩家足点保持。前后层由原脚Y排序，只有玩家头与家具上部重叠才局部透明，非遮挡为原画素。`interiorLabelPoint` 与 `interiorFocusBounds` 只规划当帧原名字及原出口文字，避开玩家头部、实际当前材质焦点与彼此；若无任何安全位置，宁可不画重复场内文字，原HUD交互提示不变。错误：根据高亮写入服务或剧情，按玩家距离改变炉火强度，淡化整个室内家具，增加另一个互动标签。`tests/integration/interior-visibility.test.mjs` 验真实家具上部/碰撞基脚及文字反例；原服务、门和横屏遮挡通过 `FOCUS_EXTENDED=1 FOCUS_VISIBILITY=1 node tests/e2e/interior-focus-201-206.mjs` 走原触控路径验收。
 
+### 遗忘画室：真实场地层与原美术画师（213–224）
+
+`world/index.ts` 公开 `createAtelierRoom(key)` 与冻结 `ATELIER_LAYOUTS`。四个局部键仅表示场地（foyer/gallery/deep/finale），**不是 AreaId**。房间返回只读尺寸、原 `movementCollision`、`entryFrom(neighbor)` 与 `portalAt(feet)`。门查询只有真实布局中的相邻边，拒绝非相邻来源、墙外、非数和原脚底障碍；入门落脚退出触发范围，双向可达，不执行传送、存档、剧情或任务。外侧只有 foyer→valley 的候选原干地坐标，不授权创建真实区域入口。画师和走位共享同一 `layout.floor/props/doors`，L 廊采用真实地坪并集与脚基座，深厅保留中央及外围退路。正确：调用方建立一次房间、使用场地坐标和自己的移动/切区事务；错误：把临时 field key 当作区域 ID、从画师修改存档、凭图形猜入口或在动画帧反复构建场地。
+
+`ATELIER_ART_SOURCES` 是29张真实资源的静态只读映射（原18图+11既有画室/展廊图），`atelierResourceIds(room)` 返回每厅稳定资源清单。调用方拥有加载/释放、canvas factory及原角色精灵回调；`prepareAtelierArt(room,images,factory)` 只在资源生命周期开始时烘焙固定地面/门墙与实际原画动画纹理帧，返回独立只读引用对象。`paintAtelierRoom(ctx,room,prepared,actors,{time,restored})` 只合成已准备场地层、原陈列纹理和按脚Y排序的原角色，按当前时间采原纹理帧，不逐帧重绘静态底层或滤镜采样。缺图/错场地明确失败；调用方释放整个prepared与原图即可，无全局可写缓存。展廊的挂带、纸角与绒布以真实PNG纹理、固定锚点与局部作者mask变形，原木架/腿/通路不动；两档真实实绘逐相位验证每件纹理变化而mask外像素不变，拒绝手搓几何粒子凑动画。只有 deep 的外部只读 `restored` 变更画面周边色调，原地形/查询/任务不变，撤销后画面一致。该能力通过真实 Canvas 双横屏受控场地夹具验收，不等于完整自然剧情或 Boss 接入。见 `tests/integration/atelier-field.test.mjs`、`tests/e2e/atelier-field-render.mjs`。
+
 ### 醉月鹿首层可走区域
 
 `createMoonDeerRoom()` 只读返回画幅尺寸、入口、交互目标和碰撞查询。地板、门宽、角色脚点与家具全部取自同一份布局。各家具仅按底部占地阻挡，柜台、墙面和桌面上缘可遮住后方角色。室外地格和室内家具分别提供实心点查询，共用 `movementCollision` 的八点采样与分轴移动。正常行走和室内存档恢复均使用半径 5。世界层不切换场景、不结算汤和任务。

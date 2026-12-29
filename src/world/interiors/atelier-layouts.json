@@ -1,0 +1,860 @@
+{
+  "foyer": {
+    "key": "foyer",
+    "size": [
+      288,
+      240
+    ],
+    "floor": [
+      [
+        16,
+        80,
+        256,
+        144
+      ]
+    ],
+    "material": {
+      "north": 32,
+      "side": 8,
+      "lip": 10,
+      "doorWidth": 48,
+      "trimAnchor": 7
+    },
+    "doors": [
+      {
+        "to": "valley",
+        "side": "south",
+        "at": [
+          144,
+          224
+        ],
+        "arrival": [
+          144,
+          204
+        ],
+        "width": 48,
+        "depth": 14,
+        "externalCandidate": [
+          1144,
+          776
+        ]
+      },
+      {
+        "to": "gallery",
+        "side": "north",
+        "at": [
+          144,
+          80
+        ],
+        "arrival": [
+          144,
+          106
+        ],
+        "width": 48,
+        "depth": 14
+      }
+    ],
+    "props": [
+      {
+        "id": "paper_cabinet",
+        "at": [
+          45,
+          129
+        ],
+        "foot": [
+          34,
+          14
+        ]
+      },
+      {
+        "id": "drawing_table",
+        "at": [
+          70,
+          177
+        ],
+        "foot": [
+          46,
+          16
+        ]
+      },
+      {
+        "id": "stool",
+        "at": [
+          107,
+          189
+        ],
+        "foot": [
+          16,
+          10
+        ]
+      },
+      {
+        "id": "canvases",
+        "at": [
+          44,
+          213
+        ],
+        "foot": [
+          31,
+          10
+        ]
+      },
+      {
+        "id": "atelier_easel_blank",
+        "at": [
+          203,
+          143
+        ],
+        "foot": [
+          27,
+          12
+        ]
+      },
+      {
+        "id": "atelier_supply_chest",
+        "at": [
+          244,
+          163
+        ],
+        "foot": [
+          32,
+          16
+        ]
+      },
+      {
+        "id": "atelier_canvas_stack",
+        "at": [
+          230,
+          206
+        ],
+        "foot": [
+          31,
+          12
+        ]
+      },
+      {
+        "id": "paper_cabinet",
+        "at": [
+          174,
+          126
+        ],
+        "foot": [
+          34,
+          14
+        ]
+      }
+    ],
+    "wallHangs": [
+      {
+        "id": "window",
+        "at": [
+          49,
+          80
+        ]
+      },
+      {
+        "id": "pinned_studies",
+        "at": [
+          91,
+          80
+        ]
+      },
+      {
+        "id": "empty_frame",
+        "at": [
+          196,
+          80
+        ]
+      },
+      {
+        "id": "window",
+        "at": [
+          242,
+          80
+        ]
+      }
+    ],
+    "decals": [
+      {
+        "id": "paper_scraps",
+        "at": [
+          31,
+          184
+        ]
+      },
+      {
+        "id": "ink_stain",
+        "at": [
+          83,
+          155
+        ]
+      },
+      {
+        "id": "torn_folio",
+        "at": [
+          90,
+          207
+        ]
+      },
+      {
+        "id": "pigment_tray",
+        "at": [
+          212,
+          170
+        ]
+      },
+      {
+        "id": "paper_scraps",
+        "at": [
+          250,
+          187
+        ]
+      }
+    ],
+    "surfaceProps": [],
+    "clear": [
+      [
+        116,
+        106,
+        36,
+        100
+      ]
+    ]
+  },
+  "gallery": {
+    "key": "gallery",
+    "size": [
+      384,
+      270
+    ],
+    "floor": [
+      [
+        48,
+        64,
+        128,
+        176
+      ],
+      [
+        176,
+        64,
+        160,
+        80
+      ]
+    ],
+    "material": {
+      "north": 32,
+      "side": 8,
+      "lip": 10,
+      "doorWidth": 48,
+      "trimAnchor": 7
+    },
+    "doors": [
+      {
+        "to": "foyer",
+        "side": "south",
+        "at": [
+          112,
+          240
+        ],
+        "arrival": [
+          112,
+          208
+        ],
+        "width": 48,
+        "depth": 14
+      },
+      {
+        "to": "deep",
+        "side": "east",
+        "at": [
+          336,
+          104
+        ],
+        "arrival": [
+          312,
+          104
+        ],
+        "width": 48,
+        "depth": 14
+      }
+    ],
+    "props": [
+      {
+        "id": "gallery_sealed_basket",
+        "at": [
+          67,
+          187
+        ],
+        "foot": [
+          24,
+          15
+        ]
+      },
+      {
+        "id": "gallery_rail_end",
+        "at": [
+          161,
+          164
+        ],
+        "foot": [
+          26,
+          8
+        ]
+      },
+      {
+        "id": "gallery_puppet_plinth",
+        "at": [
+          195,
+          96
+        ],
+        "foot": [
+          28,
+          17
+        ]
+      },
+      {
+        "id": "gallery_velvet_stand",
+        "at": [
+          266,
+          99
+        ],
+        "foot": [
+          38,
+          16
+        ]
+      }
+    ],
+    "wallHangs": [
+      {
+        "id": "gallery_hook_strip",
+        "at": [
+          88,
+          64
+        ]
+      },
+      {
+        "id": "empty_frame",
+        "at": [
+          144,
+          64
+        ]
+      },
+      {
+        "id": "gallery_torn_sheet",
+        "at": [
+          309,
+          64
+        ]
+      }
+    ],
+    "decals": [
+      {
+        "id": "paper_scraps",
+        "at": [
+          70,
+          221
+        ]
+      },
+      {
+        "id": "ink_stain",
+        "at": [
+          155,
+          84
+        ]
+      }
+    ],
+    "surfaceProps": [],
+    "clear": [
+      [
+        88,
+        104,
+        48,
+        120
+      ],
+      [
+        88,
+        104,
+        224,
+        32
+      ]
+    ]
+  },
+  "deep": {
+    "key": "deep",
+    "size": [
+      480,
+      270
+    ],
+    "floor": [
+      [
+        48,
+        64,
+        384,
+        176
+      ]
+    ],
+    "material": {
+      "north": 32,
+      "side": 8,
+      "lip": 10,
+      "doorWidth": 48,
+      "trimAnchor": 7
+    },
+    "doors": [
+      {
+        "to": "gallery",
+        "side": "south",
+        "at": [
+          240,
+          240
+        ],
+        "arrival": [
+          240,
+          200
+        ],
+        "width": 48,
+        "depth": 14
+      },
+      {
+        "to": "finale",
+        "side": "east",
+        "at": [
+          432,
+          144
+        ],
+        "arrival": [
+          408,
+          144
+        ],
+        "width": 48,
+        "depth": 14
+      }
+    ],
+    "props": [
+      {
+        "id": "paper_cabinet",
+        "at": [
+          77,
+          116
+        ],
+        "foot": [
+          34,
+          14
+        ]
+      },
+      {
+        "id": "atelier_canvas_stack",
+        "at": [
+          122,
+          116
+        ],
+        "foot": [
+          31,
+          12
+        ]
+      },
+      {
+        "id": "atelier_easel_landscape",
+        "at": [
+          240,
+          88
+        ],
+        "foot": [
+          29,
+          12
+        ]
+      },
+      {
+        "id": "atelier_pigment_rack",
+        "at": [
+          362,
+          117
+        ],
+        "foot": [
+          34,
+          14
+        ]
+      },
+      {
+        "id": "paper_cabinet",
+        "at": [
+          400,
+          117
+        ],
+        "foot": [
+          34,
+          14
+        ]
+      },
+      {
+        "id": "drawing_table",
+        "at": [
+          92,
+          178
+        ],
+        "foot": [
+          46,
+          16
+        ]
+      },
+      {
+        "id": "stool",
+        "at": [
+          123,
+          199
+        ],
+        "foot": [
+          16,
+          10
+        ]
+      },
+      {
+        "id": "canvases",
+        "at": [
+          78,
+          224
+        ],
+        "foot": [
+          31,
+          10
+        ]
+      },
+      {
+        "id": "easel_study",
+        "at": [
+          387,
+          181
+        ],
+        "foot": [
+          28,
+          12
+        ]
+      },
+      {
+        "id": "atelier_supply_chest",
+        "at": [
+          402,
+          224
+        ],
+        "foot": [
+          32,
+          16
+        ]
+      },
+      {
+        "id": "canvases",
+        "at": [
+          350,
+          223
+        ],
+        "foot": [
+          31,
+          10
+        ]
+      }
+    ],
+    "wallHangs": [
+      {
+        "id": "window",
+        "at": [
+          87,
+          64
+        ]
+      },
+      {
+        "id": "pinned_studies",
+        "at": [
+          153,
+          64
+        ]
+      },
+      {
+        "id": "pinned_studies",
+        "at": [
+          290,
+          64
+        ]
+      },
+      {
+        "id": "empty_frame",
+        "at": [
+          333,
+          64
+        ]
+      },
+      {
+        "id": "window",
+        "at": [
+          398,
+          64
+        ]
+      }
+    ],
+    "decals": [
+      {
+        "id": "paper_scraps",
+        "at": [
+          65,
+          143
+        ]
+      },
+      {
+        "id": "torn_folio",
+        "at": [
+          104,
+          231
+        ]
+      },
+      {
+        "id": "ink_stain",
+        "at": [
+          411,
+          144
+        ]
+      },
+      {
+        "id": "paper_scraps",
+        "at": [
+          351,
+          167
+        ]
+      },
+      {
+        "id": "paper_scraps",
+        "at": [
+          343,
+          235
+        ]
+      }
+    ],
+    "surfaceProps": [
+      {
+        "id": "pigment_tray",
+        "at": [
+          105,
+          159
+        ]
+      }
+    ],
+    "clear": [
+      [
+        152,
+        96,
+        176,
+        128
+      ]
+    ]
+  },
+  "finale": {
+    "key": "finale",
+    "size": [
+      480,
+      270
+    ],
+    "floor": [
+      [
+        64,
+        64,
+        352,
+        176
+      ]
+    ],
+    "material": {
+      "north": 32,
+      "side": 8,
+      "lip": 10,
+      "doorWidth": 48,
+      "trimAnchor": 7
+    },
+    "doors": [
+      {
+        "to": "deep",
+        "side": "south",
+        "at": [
+          240,
+          240
+        ],
+        "arrival": [
+          240,
+          200
+        ],
+        "width": 48,
+        "depth": 14
+      }
+    ],
+    "props": [
+      {
+        "id": "large_canvas",
+        "at": [
+          240,
+          94
+        ],
+        "foot": [
+          56,
+          8
+        ]
+      },
+      {
+        "id": "paper_cabinet",
+        "at": [
+          94,
+          112
+        ],
+        "foot": [
+          34,
+          14
+        ]
+      },
+      {
+        "id": "drawing_table",
+        "at": [
+          110,
+          163
+        ],
+        "foot": [
+          46,
+          16
+        ]
+      },
+      {
+        "id": "stool",
+        "at": [
+          111,
+          186
+        ],
+        "foot": [
+          16,
+          10
+        ]
+      },
+      {
+        "id": "canvases",
+        "at": [
+          95,
+          224
+        ],
+        "foot": [
+          31,
+          10
+        ]
+      },
+      {
+        "id": "atelier_easel_blank",
+        "at": [
+          366,
+          135
+        ],
+        "foot": [
+          27,
+          12
+        ]
+      },
+      {
+        "id": "atelier_supply_chest",
+        "at": [
+          385,
+          213
+        ],
+        "foot": [
+          32,
+          16
+        ]
+      },
+      {
+        "id": "canvases",
+        "at": [
+          344,
+          223
+        ],
+        "foot": [
+          31,
+          10
+        ]
+      }
+    ],
+    "wallHangs": [
+      {
+        "id": "window",
+        "at": [
+          95,
+          64
+        ]
+      },
+      {
+        "id": "empty_frame",
+        "at": [
+          181,
+          64
+        ]
+      },
+      {
+        "id": "empty_frame",
+        "at": [
+          299,
+          64
+        ]
+      },
+      {
+        "id": "pinned_studies",
+        "at": [
+          344,
+          64
+        ]
+      },
+      {
+        "id": "window",
+        "at": [
+          383,
+          64
+        ]
+      }
+    ],
+    "decals": [
+      {
+        "id": "torn_folio",
+        "at": [
+          94,
+          204
+        ]
+      },
+      {
+        "id": "paper_scraps",
+        "at": [
+          76,
+          191
+        ]
+      },
+      {
+        "id": "ink_stain",
+        "at": [
+          400,
+          161
+        ]
+      },
+      {
+        "id": "paper_scraps",
+        "at": [
+          351,
+          173
+        ]
+      }
+    ],
+    "surfaceProps": [
+      {
+        "id": "pigment_tray",
+        "at": [
+          123,
+          144
+        ]
+      }
+    ],
+    "clear": [
+      [
+        160,
+        104,
+        160,
+        120
+      ]
+    ]
+  }
+}
