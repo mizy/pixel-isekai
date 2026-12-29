@@ -1,0 +1,45 @@
+{
+  "scope": "authored FK at exact impact frame12, no native gameplay check",
+  "directions": {
+    "down": {
+      "bladeDirection": [
+        1.2246467991473532e-16,
+        1.0
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "error": 1.2246467991473532e-16,
+      "bladeToHilt": 4.45,
+      "hiltToHand": 0.05
+    },
+    "right": {
+      "bladeDirection": [
+        1.0,
+        -6.123233995736766e-17
+      ],
+      "expected": [
+        1,
+        0
+      ],
+      "error": 6.123233995736766e-17,
+      "bladeToHilt": 4.45,
+      "hiltToHand": 0.05
+    },
+    "up": {
+      "bladeDirection": [
+        -4.440892098500626e-16,
+        -1.0
+      ],
+      "expected": [
+        0,
+        -1
+      ],
+      "error": 4.440892098500626e-16,
+      "bladeToHilt": 4.45,
+      "hiltToHand": 0.05
+    }
+  },
+  "mirroring": "left native canonical side sign; actual render not yet verified"
+}

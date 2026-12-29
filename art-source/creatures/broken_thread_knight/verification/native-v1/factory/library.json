@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "broken_thread_knight",
+      "type": "creature",
+      "name": "残线骑士",
+      "simulationType": "broken_thread_knight",
+      "focus": "attack",
+      "kind": "broken_thread_knight",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "miss",
+        "parried",
+        "front_guard",
+        "rear_hit"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
