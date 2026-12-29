@@ -3,19 +3,23 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {chromium} from 'playwright-core';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 import {preview} from 'vite';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 const root=process.argv[2]??fileURLToPath(new URL('../../',import.meta.url)),out=process.argv[3];assert.ok(out);fs.mkdirSync(out,{recursive:true});
-const server=await preview({root,configFile:root+'/vite.config.ts',preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({channel:'chrome',headless:true});
+if(process.env.DOT_KING_TEXTURE)assert.ok(['native','broken','before','legacy'].includes(process.env.DOT_KING_TEXTURE));
+const serve=()=>preview({root,configFile:root+'/vite.config.ts',preview:{host:'127.0.0.1',port:0,open:false}});
 const shots=[],missing=[],errors=[];
-try{
+await withCreaturePreview(async ({browser,server})=>{
  for(const [width,height] of [[568,320],[844,390]]){
   const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
-  p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
-  await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
+  await observeCreaturePage(p,errors,process.env.DOT_KING_TEXTURE==='broken' && 'goblin_king');
+ await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
+ const kingSkin=await p.evaluate(()=>{const g=window.__pixelIsekai.game;const s=Object.getOwnPropertySymbols(g.assets.sprites).map(s=>g.assets.sprites[s]).find(o=>o?.goblin);return {skin:s?.goblin_king?.kind??null,ordinary:s?.goblin?.kind??null,source:s?.goblin_king?.image.src??null,clips:s?.goblin_king?.rig.clips.map(c=>c.id)??[]};});
+ if(process.env.DOT_KING_TEXTURE){assert.equal(kingSkin.skin,process.env.DOT_KING_TEXTURE==='native'?'goblin_king':null);assert.equal(kingSkin.ordinary,'goblin');if(kingSkin.skin){assert.match(kingSkin.source,/goblin_king-/);for(const id of ['slam_windup','slam_attack','volley_windup','volley_attack','charge_windup','charge_attack','charge_stop','summon'])assert.ok(kingSkin.clips.includes(id),id);}}
+
   const state=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,b=g.dungeon?.boss;return {renderer:document.body.dataset.renderer,scene:g.activeSceneId(),mode:g.mode,player:[g.player.x,g.player.y],playerHp:g.player.hp,cam:g.sceneSnapshot().camera,boss:b?{x:b.x,y:b.y,hp:b.hp,phase:b.bossPhase,move:b.bossMove,cast:b.bossTelegraph,charge:b.bossChargeT}:null,adds:g.dungeon?.monsters.filter(m=>!m.dead&&m.role==='summon').length??0,projectiles:g.projectiles.filter(p=>p.owner==='enemy').length,coin:g.items.coin,ink:g.items.ink}});
-  async function shot(label,scenario){const st=await state(),file=width+'-'+label+'.png';await p.screenshot({path:out+'/'+file});shots.push({width,height,label,file,scenario,state:st});return st;}
+  async function shot(label,scenario){const st=await state(),file=width+'-'+label+'.png';await p.screenshot({path:out+'/'+file});shots.push({width,height,label,file,scenario,state:st,kingSkin});return st;}
   async function reset(phase,near,attempt=0){
    const setup=await p.evaluate(([phase,near,attempt])=>{
     const g=window.__pixelIsekai.game;g.debugNewGame(attempt%3,true);g.debugPlay();g.debugGiveWeapon('apprentice_sword');g.debugGiveWeapon('iron_sword');g.debugEnterDungeon();g.fadeIn=0;g.debugSetDayHour(1,23);
@@ -89,5 +93,12 @@ try{
   await p.locator('[data-act="interact"]').tap();await p.waitForFunction(()=>!window.__pixelIsekai.game.inDungeon);const back=await shot('manual-stair-return',third);assert.equal(back.scene,'world');assert.equal(back.coin,won.coin);assert.equal(back.ink,won.ink);
   await p.close();
  }
- assert.deepEqual(errors,[]);console.log('Actual throne scenarios captured; missing original actions:',JSON.stringify(missing));
-}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({shots,missing,errors,controlledOriginalEntryPhaseHealthStart:true,actualAttacksAndExit:true},null,2)+'\n');await browser.close();await server.close();}
+},{serve});
+assert.deepEqual(errors,[]);
+for(const width of [568,844]){
+ const labels=shots.filter(row=>row.width===width).map(row=>row.label);
+ for(const label of ['slam','volley','volley-emission','phase3','defeated','first-story-return','manual-stair-return'])assert.ok(labels.includes(label),width+' '+label);
+}
+assert.ok(missing.every(m=>m.move==='charge'||m.move==='charge-emission-or-motion'),'missing a mandatory action');
+console.log('Additional charge proofs needed:',JSON.stringify(missing));
+fs.writeFileSync(out+'/receipt.json',JSON.stringify({shots,missing,errors,controlledOriginalEntryPhaseHealthStart:true,actualAttacksAndExit:true},null,2)+'\n');

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "goblin_king",
+      "type": "creature",
+      "name": "哥布林王",
+      "focus": "slam",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "slam_windup",
+        "slam",
+        "charge_windup",
+        "charge",
+        "charge_stop",
+        "volley_windup",
+        "volley_release",
+        "summon",
+        "phase_roar",
+        "hammer_recover"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

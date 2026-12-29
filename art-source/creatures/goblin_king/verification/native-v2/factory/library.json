@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "goblin_king",
+      "type": "creature",
+      "name": "哥布林王",
+      "duelCase": "phases",
+      "simulationType": "goblin_king",
+      "focus": "slam_attack",
+      "kind": "goblin_king",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "slam_windup",
+        "slam",
+        "charge_windup",
+        "charge",
+        "charge_stop",
+        "volley_windup",
+        "volley_release",
+        "summon",
+        "phase_roar",
+        "hammer_recover",
+        "slam_attack",
+        "charge_attack",
+        "volley_attack",
+        "melee_attack",
+        "recovery"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "width": 568,
+  "choice": "memory",
+  "far": {
+    "before": {
+      "hp": 175,
+      "boss": 184,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -0.6373223959519692,
+        -82.91694311458843
+      ],
+      "offset": [
+        -0.6373223959519692,
+        -82.91694311458843
+      ],
+      "creature": "broken_thread_knight",
+      "stun": 0
+    },
+    "after": {
+      "hp": 175,
+      "boss": 184,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -0.6373223959519692,
+        -82.91694311458843
+      ],
+      "offset": [
+        -0.6373223959519692,
+        -82.91694311458843
+      ],
+      "creature": "broken_thread_knight",
+      "stun": 0
+    }
+  },
+  "diagonal": {
+    "hp": 175,
+    "boss": 184,
+    "weapon": "gale_dualblade",
+    "lock": [
+      -37.335699399681516,
+      -34.46156383331254
+    ],
+    "offset": [
+      -37.335699399681516,
+      -34.46156383331254
+    ],
+    "creature": "broken_thread_knight",
+    "stun": 0
+  },
+  "guarded": {
+    "hp": 168,
+    "boss": 184,
+    "weapon": "gale_dualblade",
+    "lock": [
+      -37.335699399681516,
+      -34.46156383331254
+    ],
+    "offset": [
+      -43.949120975924416,
+      -40.565878295632274
+    ],
+    "creature": "broken_thread_knight",
+    "stun": 0
+  },
+  "near": {
+    "before": {
+      "hp": 168,
+      "boss": 184,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -38.62761370320095,
+        -32.403336023377165
+      ],
+      "offset": [
+        -38.62761370320095,
+        -32.403336023377165
+      ],
+      "creature": "broken_thread_knight",
+      "stun": 0
+    },
+    "after": {
+      "hp": 168,
+      "boss": 172,
+      "weapon": "gale_dualblade",
+      "lock": [
+        0,
+        0
+      ],
+      "offset": [
+        -38.62761370320095,
+        -32.403336023377165
+      ],
+      "creature": "broken_thread_knight",
+      "result": "parried",
+      "stun": 0.35
+    }
+  },
+  "front": {
+    "before": {
+      "hp": 168,
+      "boss": 172,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -2.624721087212265,
+        -20.09715760432664
+      ],
+      "offset": [
+        -2.624721087212265,
+        -20.09715760432664
+      ],
+      "creature": "broken_thread_knight",
+      "stun": 0
+    },
+    "after": {
+      "hp": 168,
+      "boss": 163,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -2.624721087212265,
+        -20.09715760432664
+      ],
+      "offset": [
+        -2.624721087212265,
+        -16.683824270993114
+      ],
+      "creature": "broken_thread_knight",
+      "cue": "front_guard",
+      "shown": "front_guard",
+      "stun": 0
+    }
+  },
+  "back": {
+    "before": {
+      "hp": 150,
+      "boss": 163,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -0.633389100263912,
+        -8.7445021997587
+      ],
+      "offset": [
+        -0.12956443565553855,
+        4.702062294836651
+      ],
+      "creature": "broken_thread_knight",
+      "stun": 0
+    },
+    "after": {
+      "hp": 150,
+      "boss": 146,
+      "weapon": "gale_dualblade",
+      "lock": [
+        -0.633389100263912,
+        -8.7445021997587
+      ],
+      "offset": [
+        -0.12956443565553855,
+        1.288728961503125
+      ],
+      "creature": "broken_thread_knight",
+      "cue": "rear_hit",
+      "shown": "rear_hit",
+      "stun": 0
+    }
+  },
+  "guard": 42,
+  "errors": []
+}

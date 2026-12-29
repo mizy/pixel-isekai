@@ -1,13 +1,18 @@
 // Actual original phase-3 far start on the already walkable stone corridor.
 // Keep the original boss AI and randomness; no boss actions are forced.
-import assert from 'node:assert/strict';import fs from 'node:fs';import {fileURLToPath} from 'node:url';import {chromium} from 'playwright-core';import {preview} from 'vite';
+import assert from 'node:assert/strict';import fs from 'node:fs';import {fileURLToPath} from 'node:url';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';import {preview} from 'vite';
 const root=process.argv[2]??fileURLToPath(new URL('../../',import.meta.url)),out=process.argv[3]??root+'/.verify/throne-charge-proof';fs.mkdirSync(out,{recursive:true});
-const server=await preview({root,configFile:root+'/vite.config.ts',preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({channel:'chrome',headless:true});
+if(process.env.DOT_KING_TEXTURE)assert.ok(['native','broken','before','legacy'].includes(process.env.DOT_KING_TEXTURE));
+const serve=()=>preview({root,configFile:root+'/vite.config.ts',preview:{host:'127.0.0.1',port:0,open:false}});
 const results=[],errors=[];
-try{for(const [width,height] of [[568,320],[844,390]]){
+await withCreaturePreview(async ({browser,server})=>{for(const [width,height] of [[568,320],[844,390]]){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
- p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await observeCreaturePage(p,errors,process.env.DOT_KING_TEXTURE==='broken' && 'goblin_king');
  await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
+ const kingSkin=await p.evaluate(()=>{const g=window.__pixelIsekai.game;const s=Object.getOwnPropertySymbols(g.assets.sprites).map(s=>g.assets.sprites[s]).find(o=>o?.goblin);return {skin:s?.goblin_king?.kind??null,ordinary:s?.goblin?.kind??null,source:s?.goblin_king?.image.src??null,clips:s?.goblin_king?.rig.clips.map(c=>c.id)??[]};});
+ if(process.env.DOT_KING_TEXTURE){assert.equal(kingSkin.skin,process.env.DOT_KING_TEXTURE==='native'?'goblin_king':null);assert.equal(kingSkin.ordinary,'goblin');if(kingSkin.skin){assert.match(kingSkin.source,/goblin_king-/);for(const id of ['slam_windup','slam_attack','volley_windup','volley_attack','charge_windup','charge_attack','charge_stop','summon'])assert.ok(kingSkin.clips.includes(id),id);}}
+
  const attempts=[];let found=false;
  const snapshot=()=>p.evaluate(()=>{
   const g=window.__pixelIsekai.game,b=g.dungeon?.boss;
@@ -49,6 +54,7 @@ try{for(const [width,height] of [[568,320],[844,390]]){
     const stop=await snapshot();
     assert.equal(stop.boss.move,null);
     assert.ok(stop.boss.charge<=0 && Math.hypot(stop.boss.x-s.boss.x,stop.boss.y-s.boss.y)>0);
+    await p.screenshot({path:out+'/'+width+'-charge-stop.png'});
     attempts.push({i,start,trace,telegraph:s,motion,stop});
     found=true;
     break;
@@ -59,9 +65,11 @@ try{for(const [width,height] of [[568,320],[844,390]]){
   if(found)break;
   attempts.push({i,start,trace});
  }
- results.push({width,height,found,attempts});await p.close();
+ results.push({width,height,found,attempts,kingSkin});await p.close();
 }
+},{serve});
 assert.deepEqual(errors,[]);
+assert.equal(results.length,2);
 for(const {width,found} of results)assert.ok(found,`No actual phase 3 charge observed at ${width}px`);
 console.log('Actual phase3 charge proof results '+JSON.stringify(results.map(({width,found})=>({width,found}))));
-}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({results,errors,controlledEntryAndPhaseHealth:true,actualOriginalAi:true},null,2)+'\n');await browser.close();await server.close();}
+fs.writeFileSync(out+'/receipt.json',JSON.stringify({results,errors,controlledEntryAndPhaseHealth:true,actualOriginalAi:true},null,2)+'\n');

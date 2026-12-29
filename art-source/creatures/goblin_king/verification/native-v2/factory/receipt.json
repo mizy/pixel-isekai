@@ -1,0 +1,84 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "goblin_king",
+        "actions": 21,
+        "checks": 4065,
+        "hits": [
+          {
+            "tick": 242,
+            "damage": 16,
+            "clip": "melee_attack"
+          },
+          {
+            "tick": 434,
+            "damage": 16,
+            "clip": "melee_attack"
+          },
+          {
+            "tick": 853,
+            "damage": 18,
+            "clip": "slam_attack"
+          },
+          {
+            "tick": 988,
+            "damage": 8,
+            "clip": "volley_windup"
+          },
+          {
+            "tick": 1122,
+            "damage": 14,
+            "clip": "charge_attack"
+          }
+        ],
+        "motions": {
+          "idle": 0,
+          "walk": 1,
+          "hurt": 44,
+          "slam_windup": 85,
+          "slam_attack": 123,
+          "summon": 234,
+          "melee_attack": 242,
+          "volley_windup": 582,
+          "volley_attack": 613,
+          "charge_windup": 1070,
+          "charge_attack": 1098,
+          "charge_stop": 1124
+        },
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "goblin_king/bones-568.png": "b10a4dc3f9de8c900e71c6d1294bd1eb1e37478f2818e899b985c1a964e44b5c",
+    "goblin_king/bones-844.png": "e4a6e84aa372270115e98546fc50f25a8b1c3848f069ae116cebd97b109299f7",
+    "goblin_king/charge_attack-568.png": "b38d80751db01714d7cf55b47b8c74ed4549e9c5b052c26fe67ea587283778b3",
+    "goblin_king/charge_attack-844.png": "72cc32301ffe100e3d2a1f027d9ed71e04da60b94f8877939552907840957ec3",
+    "goblin_king/creature.json": "c99c4467d85591acf2fb26548163bb69b759fc9f0dee6ce3cacc65b4b3760f2c",
+    "goblin_king/duel.json": "fb0d9a82ac591ee98b7eac266ea729cd16c8aee058bfde5ee5bc74b761c1dbc5",
+    "goblin_king/fight-568.png": "6d76fe35a681824be5a97c05153f1fe2fc1c0800a334ad81c5571bf8d0a760fd",
+    "goblin_king/fight-844.png": "32c15ec76a3e47bec9c6c34831524d279b07efd33865a6b0bd55a83a683511ee",
+    "goblin_king/parts.png": "7dc268a02dee0104c6372291c9f628975f14a48c68782c1a9a8022d60391be48",
+    "goblin_king/review-568.png": "32eb85fcf213803e3b148435b845e5457b51129e9a2702720ee6fc9570d500a1",
+    "goblin_king/review-844.png": "d9303db5c180d8defbd1e50b1add6955aa2847cb577977ea9f88182b73a9393c",
+    "goblin_king/summon-568.png": "4ff908fd0028005983fbede6975574e8dd737edacdbf55f2bee1b9305b83c7a4",
+    "goblin_king/summon-844.png": "32ea63884dce49d9c425e9f436711c2e17ab46ee7692132abd1b785ab9f72cbb",
+    "goblin_king/volley_attack-568.png": "65183f5aa83890a561aa3aa066a637c6abdeda7c391e906d196c3a85905b4560",
+    "goblin_king/volley_attack-844.png": "6efc8fd1dfab280caac60adb3508aa9b82a202458a65a7a8bf185b828e560035",
+    "library.json": "e4864cb31e0d2525fc55ce278fa9e6671225a0a672467f3f67629e0a6d3470dc",
+    "recipe.json": "437ae3b98b75f65463fa47bcec73d5c2a8cca3a2aa7112771900f26ed2c29bfb"
+  }
+}
