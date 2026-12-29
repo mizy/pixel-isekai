@@ -7,7 +7,7 @@ import { WORLD_ACTOR_SCALE } from './scene';
 import type { Presentation } from './presentation';
 
 export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
-  'assets'|'viewW'|'viewH'|'player'|'drawHeroSprite'|'npcs'|'time'|'mode'>,camX:number,camY:number,id:InteriorId){
+  'assets'|'viewW'|'viewH'|'player'|'drawHeroSprite'|'npcs'|'time'|'mode'|'lowDetail'>,camX:number,camY:number,id:InteriorId){
   const art=s.assets.roomArt?.[id]??(id==='moon-deer-tavern'?s.assets.innArt:undefined);
   const room=INTERIOR_ART_LAYOUTS[id];
   if(!art)return;
@@ -33,7 +33,7 @@ export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
   }
   // Exactly the same pure foot query used by the actual interact action.
   // Only visual state is derived; there is no persistent selected-room state.
-  paintInteriorArt(ctx,art,room,actors,{time:s.time,receptionNear:focus==='mira',focus,player:s.player},s.assets.guild);
+  paintInteriorArt(ctx,art,room,actors,{time:s.time,receptionNear:focus==='mira',focus,player:s.player,animate:!s.lowDetail},s.assets.guild);
   const visible={x:camX,y:camY,w:s.viewW,h:s.viewH};
   const avoid=[interiorPlayerHead(s.player),...interiorFocusBounds(room,focus)];
   const label=(text:string,x:number,y:number)=>{

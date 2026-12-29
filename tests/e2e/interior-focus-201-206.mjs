@@ -8,22 +8,22 @@ import {chromium} from 'playwright-core';
 import {preview} from 'vite';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url)),out=process.argv[2]??root+'/.verify/interior-focus';
-const expected=process.env.FOCUS_EXPECT==='1',extended=process.env.FOCUS_EXTENDED==='1',visibility=process.env.FOCUS_VISIBILITY==='1';fs.mkdirSync(out,{recursive:true});
+const expected=process.env.FOCUS_EXPECT==='1',extended=process.env.FOCUS_EXTENDED==='1',visibility=process.env.FOCUS_VISIBILITY==='1',backup=process.env.FOCUS_BACKUP==='1',low=process.env.FOCUS_LOW==='1',backupExpect=process.env.FOCUS_BACKUP_EXPECT==='1';fs.mkdirSync(out,{recursive:true});
 const server=await preview({root,configFile:root+'/vite.config.ts',preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({channel:'chrome',headless:true});
 const results=[],errors=[];
 try{for(const [width,height] of [[844,390],[568,320]]){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
  p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
  await p.addInitScript(()=>{
-  window.focusTrace=[];window.fadeTrace=[];window.labelTrace=[];
+  window.focusTrace=[];window.fadeTrace=[];window.labelTrace=[];window.fxTextureTrace=[];
   const c=CanvasRenderingContext2D.prototype,rect=c.fillRect,draw=c.drawImage,text=c.fillText;
   c.fillText=function(t,x,y,...args){if(/^(罗莎 · 热汤|米拉 · 接待|格伦 · 铁匠|露娜 · 魔法教学|▼ 回镇)$/.test(t))window.labelTrace.push({t,x,y,w:this.measureText(t).width});return text.call(this,t,x,y,...args);};
   c.fillRect=function(x,y,w,h){if(this.fillStyle==='#ffe2a0'||this.fillStyle==='#f5dbad'||this.fillStyle==='#f4e6cf')window.focusTrace.push({type:'edge',color:this.fillStyle,x,y,w,h});return rect.call(this,x,y,w,h);};
-  c.drawImage=function(...args){if(Math.abs(this.globalAlpha-.42)<.001){const g=window.__pixelIsekai?.game,arts=g?.assets?.roomArt?.[g.activeSceneId()];const id=arts&&Object.entries(arts).find(([,v])=>v.img===args[0])?.[0];if(id)window.fadeTrace.push(id+'.png');}const shadow=this.shadowColor;if(shadow==='#fce1a0'||shadow==='rgba(252, 225, 160, 1)'||shadow==='rgb(252, 225, 160)')window.focusTrace.push({type:'person'});return draw.apply(this,args);};
+  c.drawImage=function(...args){if(Math.abs(this.globalAlpha-.42)<.001||Math.abs(this.globalAlpha-.30)<.001){const g=window.__pixelIsekai?.game,arts=g?.assets?.roomArt?.[g.activeSceneId()];const id=arts&&Object.entries(arts).find(([,v])=>v.img===args[0])?.[0];if(id)window.fadeTrace.push(id+'.png');}const g=window.__pixelIsekai?.game,art=g?.assets?.roomArt?.[g.activeSceneId()];if(art){const id=Object.entries(art).find(([,v])=>v.img===args[0])?.[0];if((id==='tavern_steam_texture'||(args.length===9&&['smithy_v2_hearth','tower_v2_crystal','guild_v2_notice_board','guild_compass_banner','tower_v2_open_tome','wall_lantern','smithy_water_barrel'].includes(id??'')))){window.fxTextureTrace.push({id,source:args.slice(1,5),dest:args.slice(-4)});if(window.fxTextureTrace.length>5000)window.fxTextureTrace.shift();}}const shadow=this.shadowColor;if(shadow==='#fce1a0'||shadow==='rgba(252, 225, 160, 1)'||shadow==='rgb(252, 225, 160)')window.focusTrace.push({type:'person'});return draw.apply(this,args);};
  });
- await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
- await p.evaluate(()=>{window.__pixelIsekai.game.debugNewGame(0,true);});
- const box=await p.locator('#game-canvas-webgpu').boundingBox(),shots=[],routes=[];
+ await p.goto(server.resolvedUrls.local[0]+(low?'?quality=low':''));await p.waitForSelector('body[data-ready="1"]',{timeout:30000});
+ await p.evaluate(()=>{window.__pixelIsekai.game.debugNewGame(0,true);});if(low)assert.equal(await p.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
+ const box=await p.locator('#game-canvas-webgpu').boundingBox(),shots=[],routes=[],backupRoutes=[],darkSeen=new Set();
  const read=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,q=g.areas.inn()?.data,b=g.player;
   return {area:g.activeSceneId(),mode:g.mode,x:b.x,y:b.y,target:q?.target(b)??null,prompt:g.currentPrompt(),hp:b.hp,maxHp:b.maxHp,mp:b.mp,maxMp:b.maxMp,coins:g.items.coin,ink:g.items.ink,stage:g.quest.stage,sword:g.equipment.sword,fire:g.flags.fireLearned,inventory:JSON.stringify(g.items)};});
  const act=()=>p.locator('[data-act="interact"]').tap();
@@ -35,7 +35,7 @@ try{for(const [width,height] of [[844,390],[568,320]]){
   await p.waitForFunction(mode=>window.__pixelIsekai.game.mode===mode,finish);return lines;
  }
  async function station(label,target){
-  await p.evaluate(()=>{window.focusTrace=[];});await p.waitForTimeout(260);
+  await p.evaluate(()=>{window.focusTrace=[];window.fxTextureTrace=[];});await p.waitForTimeout(260);
   const s=await read(),marks=await p.evaluate(()=>{const a=window.focusTrace;return [...new Map(a.map(v=>[JSON.stringify(v),v])).values()];});
   assert.equal(s.target,target,label+' '+JSON.stringify(s));
   if(expected){
@@ -53,7 +53,7 @@ try{for(const [width,height] of [[844,390],[568,320]]){
     assert.ok(hits.every(m=>m.x>=lo&&m.x<=hi&&m.y>=y0&&m.y<=y1),label+' wrong target '+JSON.stringify(hits));
    }
   }else assert.deepEqual(marks,[],label+' baseline unexpected new marker');
-  const file=width+'-'+label+'.png';await p.screenshot({path:out+'/'+file});shots.push({label,file,...s,marks});return s;
+  const fx=await p.evaluate(()=>[...new Set(window.fxTextureTrace.map(t=>t.id))]);if(backupExpect&&low)assert.deepEqual(fx,[],label+' low detail still animates source texture');if(backupExpect&&!low&&label==='tavern-entry')assert.ok(fx.includes('tavern_steam_texture'));if(backupExpect&&!low&&label==='smithy-entry')assert.ok(fx.includes('smithy_v2_hearth'));if(backupExpect&&!low&&label==='tower-entry')assert.ok(fx.includes('tower_v2_crystal'));const file=width+'-'+label+'.png';await p.screenshot({path:out+'/'+file});shots.push({label,file,...s,marks,fx});return s;
  }
  async function occlusion(label,asset){
   await p.evaluate(()=>{window.fadeTrace=[];window.labelTrace=[];});await p.waitForTimeout(260);const current=await read();
@@ -82,7 +82,12 @@ try{for(const [width,height] of [[844,390],[568,320]]){
   const home=await p.evaluate(gate=>{const g=window.__pixelIsekai.game,o=g.world.objectInteractables.find(o=>o.id===gate);for(const [dx,dy] of [[0,14],[0,9],[8,8],[0,12]]){const x=o.x+dx,y=o.y+dy;if(g.world.circleBlocked(x,y,6))continue;g.debugWarp((x-8)/16,(y-8)/16);if(g.currentPrompt()?.includes('进入'))return {x,y};}throw Error('no original exterior door '+gate);},gate);
   await act();await p.waitForFunction(id=>window.__pixelIsekai.game.activeSceneId()===id,id);return home;
  }
+ async function backupDoor(x,y){const room=(await read()).area;if(darkSeen.has(room))return;darkSeen.add(room);const dark={'moon-deer-tavern':[31,184],'morningstar-guild':[154,210],'morningstar-smithy':[89,192],'star-tower':[43,120]}[room];await walk(...dark);const foot=await read();await station('foot-near-dark-'+room,foot.target);
+  const safe=await p.evaluate(([x,y])=>{const q=window.__pixelIsekai.game.areas.inn().data;for(const dx of [32,-32,36,-36,40,-40])for(const dy of [-12,-16,-20])if(!q.circleBlocked(x+dx,y+dy,5))return [x+dx,y+dy];throw Error('no safe original door-side position');},[x,y]);await walk(...safe);const before=await read(),stick=await p.locator('#joystick').boundingBox(),cdp=await p.context().newCDPSession(p),direction=safe[0]>x?1:-1,samples=[];const send=(type,dx=0,dy=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:stick.x+stick.width*(1+dx)/2,y:stick.y+stick.height*(1+dy)/2}]});await send('touchStart');try{await send('touchMove',direction*.55,.82);for(let i=0;i<14;i++){await p.waitForTimeout(40);const v=await read(),safe=await p.evaluate(()=>{const g=window.__pixelIsekai.game,b=g.player;return !g.areas.inn().data.circleBlocked(b.x,b.y,5);});assert.ok(safe,'actual foot entered wall');samples.push({x:v.x,y:v.y,target:v.target,prompt:v.prompt});}}finally{await send('touchEnd');await cdp.detach();await p.waitForTimeout(160);}const end=await read();await station('diagonal-wall-'+room,end.target);backupRoutes.push({room,before:{x:before.x,y:before.y,target:before.target},end:{x:end.x,y:end.y,target:end.target},samples});
+ }
+ async function reloadInside(){const before=await read();await p.reload();await p.waitForSelector('body[data-ready="1"]',{timeout:30000});await p.waitForTimeout(850);await p.keyboard.press('Enter');await p.waitForFunction(()=>window.__pixelIsekai.game.mode==='play');await p.waitForTimeout(350);const after=await read();assert.equal(after.area,before.area);assert.deepEqual([after.coins,after.ink,after.stage],[before.coins,before.ink,before.stage]);await station('guild-reload-actual-focus',after.target);backupRoutes.push({reload:{before,after}});}
  async function exit(x,y,label,home){
+  if(backup)await backupDoor(x,y);
   if(extended){await walk(x-23,y-16);await station(label+'-off-door',null);}await walk(x,y);await station(label,'exit');await act();await p.waitForFunction(()=>window.__pixelIsekai.game.activeSceneId()==='world');
   assert.deepEqual([(await read()).x,(await read()).y],[home.x,home.y]);
  }
@@ -100,7 +105,7 @@ try{for(const [width,height] of [[844,390],[568,320]]){
  await walk(140,180);await station('guild-board-left',null);await exit(184,232,'guild-exit',m);
  // Re-enter through the exact existing exterior door.
  await act();await p.waitForFunction(()=>window.__pixelIsekai.game.activeSceneId()==='morningstar-guild');await station('guild-reentry',null);
- await walk(62,114);await station('board-reentry','board');await act();await dialogue(/委托告示板/);const repeat=await read();assert.deepEqual([repeat.coins,repeat.ink,repeat.stage],[reg.coins,reg.ink,reg.stage]);await exit(184,232,'guild-exit-again',m);
+ await walk(62,114);await station('board-reentry','board');await act();await dialogue(/委托告示板/);if(backup)await reloadInside();const repeat=await read();assert.deepEqual([repeat.coins,repeat.ink,repeat.stage],[reg.coins,reg.ink,reg.stage]);await exit(184,232,'guild-exit-again',m);
  if(extended){
  const s=await enter('smithy_door','morningstar-smithy');await station('smithy-entry',null);await walk(168,172);const geln=await station('geln-selected','geln');assert.match(geln.prompt,/格伦/);assert.equal(geln.sword,false);await act();await dialogue(/格伦/);const paid=await read();assert.equal(paid.coins,geln.coins-12);assert.equal(paid.sword,true);
  await act();await dialogue(/格伦/,'forge');const forgeGeln=await read();assert.equal(forgeGeln.inventory,paid.inventory);await p.keyboard.press('Escape');await p.waitForFunction(()=>window.__pixelIsekai.game.mode==='play');assert.equal((await read()).inventory,paid.inventory);
@@ -112,7 +117,7 @@ try{for(const [width,height] of [[844,390],[568,320]]){
  const s=await enter('smithy_door','morningstar-smithy');await station('smithy-entry',null);await walk(168,172);await station('geln-selected','geln');await walk(120,180);await station('smithy-clear',null);await walk(71,166);await station('anvil-selected','anvil');await exit(160,232,'smithy-exit',s);
  const u=await enter('tower_door','star-tower');await station('tower-entry',null);await walk(196,178);await station('luna-selected','luna');await walk(140,180);await station('tower-clear',null);await exit(160,232,'tower-exit',u);
  }
- assert.deepEqual(errors,[]);results.push({width,height,shots,routes,dialogs:{rosaLines,pipLines,miraLines,boardLines}});await p.close();
+ assert.deepEqual(errors,[]);results.push({width,height,shots,routes,backupRoutes,dialogs:{rosaLines,pipLines,miraLines,boardLines}});await p.close();
  }
  console.log('PASS real four-room focus, original Rosa/Pip/Mira/notice interactions, no stale target and original returns');
-}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({results,errors,expected,controlledExteriorStarts:true,actualInteriorJoystickAndInteraction:true,extended,visibility},null,2)+'\n');await browser.close();await server.close();}
+}finally{fs.writeFileSync(out+'/receipt.json',JSON.stringify({results,errors,expected,controlledExteriorStarts:true,actualInteriorJoystickAndInteraction:true,extended,visibility,backup,low,backupExpect},null,2)+'\n');await browser.close();await server.close();}

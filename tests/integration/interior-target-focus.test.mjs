@@ -42,7 +42,7 @@ test('201: exact noninteger radius and front/back boundaries, priority and empty
  assert.equal(createInteriorRoom('morningstar-smithy').target({x:71,y:166}),'anvil');
 });
 const marks=['bar_counter','tavern_serving_tray','guild_v2_desk_bell','guild_v2_notice_board','smithy_v2_hearth','tower_v2_open_tome','door_threshold','tower_v2_bookshelf','tavern_soup_bowl'];
-const frames=(focus,t)=>{const a=[];const c={fillStyle:'',globalAlpha:1,save(){},restore(){},fillRect(...r){a.push({art:this.art,color:this.fillStyle,alpha:this.globalAlpha,r});}};for(const art of marks){c.art=art;paintInteriorFocus(c,focus,art,100,100,1,t);}return a;};
+const frames=(focus,t)=>{const a=[];const texture={img:{id:'actual-steam'},logicalWidth:12,logicalHeight:24,anchor:{x:6,y:22}},source={img:{id:'actual-paper'},logicalWidth:54,logicalHeight:51,anchor:{x:27,y:49}};const c={fillStyle:'',globalAlpha:1,save(){},restore(){},fillRect(...r){a.push({art:this.art,color:this.fillStyle,alpha:this.globalAlpha,r});},drawImage(im,...r){a.push({art:this.art,texture:im.id,alpha:this.globalAlpha,r});}};for(const art of marks){c.art=art;paintInteriorFocus(c,focus,art,100,100,1,t,source,texture);}return a;};
 test('202–206: one immutable current focus, all other material marks inert; paper and serving steam genuinely change',()=>{
  const expected={rosa:['bar_counter','tavern_serving_tray'],mira:['guild_v2_desk_bell'],board:['guild_v2_notice_board'],anvil:['smithy_v2_hearth'],luna:['tower_v2_open_tome'],exit:['door_threshold'],pip:[],geln:[]};
  for(const [k,v] of Object.entries(expected))assert.deepEqual([...new Set(frames(k,.7).map(a=>a.art))],v);

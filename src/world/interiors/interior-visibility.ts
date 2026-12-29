@@ -6,11 +6,12 @@ export function artIntersection(a:ArtRect,b:ArtRect):ArtRect|null{
  return x<r&&y<d?{x,y,w:r-x,h:d-y}:null;
 }
 export const interiorPlayerHead=(p:ArtPoint):ArtRect=>({x:p.x-11,y:p.y-33,w:22,h:29});
+export const interiorPlayerSilhouette=(p:ArtPoint):ArtRect=>({x:p.x-11,y:p.y-34,w:22,h:37});
 /** Only the intersecting upper furniture pixels may fade. The base itself
  * (including the entire collision footprint) and nearby props stay opaque. */
 export function interiorOcclusionWindow(sprite:ArtRect,baseTop:number,feetY:number,p:ArtPoint):ArtRect|null{
  if(p.y>=feetY||baseTop<=sprite.y)return null;
- return artIntersection({...sprite,h:Math.min(sprite.h,baseTop-sprite.y)},interiorPlayerHead(p));
+ return artIntersection({...sprite,h:Math.min(sprite.h,baseTop-sprite.y)},interiorPlayerSilhouette(p));
 }
 /** Labels have a stable preferred location; a blocked label tries adjacent
  * positions in deterministic order without altering the actual target. */

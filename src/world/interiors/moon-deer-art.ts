@@ -6,6 +6,7 @@ import towerSource from './star-tower-layout.json';
 import type { InteriorId } from '../../data';
 import type { InteriorTarget } from './interior-target-types';
 import { paintInteriorFocus, interiorFocusMaterial } from './interior-focus';
+import { paintSteamTexture, paintInteriorMaterialTexture } from './interior-texture-effects';
 import { interiorBase } from './interior-bases';
 import { interiorOcclusionWindow, type ArtPoint, type ArtRect, interiorPlayerHead } from './interior-visibility';
 export type InteriorArtImage = Readonly<{ img: CanvasImageSource; logicalWidth: number; logicalHeight: number; artWidth: number; artHeight: number; pad:number; anchor: Readonly<{x:number;y:number}> }>;
@@ -16,10 +17,10 @@ type Rect = readonly [number,number,number,number];
 type Placement = Readonly<{id:string;art?:string;at:Point;scale?:number;top?:readonly Placement[]}>;
 // A visual variant never changes a physical prop ID or owner footprint.
 const visualId=(p:Placement)=>p.art??p.id;
-type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean;focus?:InteriorTarget|null;player?:ArtPoint}>;
+type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean;focus?:InteriorTarget|null;player?:ArtPoint;animate?:boolean}>;
 export type InteriorArtLayout = Readonly<{
  id:InteriorId;scope:string;logicalTileSize:number;hdScale:number;canvasSize:Point;previewOffset:Point;floor:Rect;door:Readonly<{at:Point;width:number}>;entry:Point;service:Point;actors:Readonly<Record<string,Point>>;
- walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];
+ walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];effectAssets?:readonly string[];
 }>;
 export type MoonDeerArtLayout = InteriorArtLayout & Readonly<{id:'moon-deer-tavern';actors:Readonly<Record<'rosa'|'pip',Point>>;kitchen:NonNullable<InteriorArtLayout['kitchen']>;exterior:Readonly<{building:readonly number[];entry:Point;rosa:Point;pip:Point;note:string}>;designNotes:readonly string[]}>;
 export type GuildArtLayout = InteriorArtLayout & Readonly<{id:'morningstar-guild';actors:Readonly<Record<'mira',Point>>;quest:Point}>;
@@ -42,7 +43,7 @@ export const MORNINGSTAR_SMITHY_ART_LAYOUT=freeze(smithySource as unknown as Smi
 export const MORNINGSTAR_SMITHY_ART_PATH='assets/ai/interiors/morningstar-smithy/';
 export const STAR_TOWER_ART_LAYOUT=freeze(towerSource as unknown as TowerArtLayout);
 export const STAR_TOWER_ART_PATH='assets/ai/interiors/star-tower/';
-export function interiorArtIds(layout:InteriorArtLayout){return Object.freeze([...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(visualId),...layout.props.flatMap(p=>[visualId(p),...(p.top??[]).map(visualId)])])].sort())}
+export function interiorArtIds(layout:InteriorArtLayout){return Object.freeze([...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...(layout.effectAssets??[]),...layout.wallHangs.map(visualId),...layout.props.flatMap(p=>[visualId(p),...(p.top??[]).map(visualId)])])].sort())}
 export const MOON_DEER_ART_IDS=interiorArtIds(MOON_DEER_ART_LAYOUT);
 export const MORNINGSTAR_GUILD_ART_IDS=interiorArtIds(MORNINGSTAR_GUILD_ART_LAYOUT);
 export const MORNINGSTAR_SMITHY_ART_IDS=interiorArtIds(MORNINGSTAR_SMITHY_ART_LAYOUT);
@@ -87,9 +88,9 @@ function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,l
  put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
  rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs){
   const id=visualId(d),[x,y]=d.at,s=d.scale??1;
-  if(id==='guild_compass_banner'&&motion)hangingCloth(c,asset(images,id),x,y,s,motion.time);
+  if(id==='guild_compass_banner'&&motion?.animate!==false&&motion)hangingCloth(c,asset(images,id),x,y,s,motion.time);
   else put(c,images,id,x,y,s);
-  if(motion){interiorDetail(c,id,x,y,s,motion.time);paintInteriorFocus(c,motion.focus,id,x,y,s,motion.time);}
+  if(motion){if(motion.animate!==false)interiorDetail(c,id,x,y,s,motion.time,images[id],images.tavern_steam_texture);paintInteriorFocus(c,motion.focus,id,x,y,s,motion.time,motion.animate===false?undefined:images[id],motion.animate===false?undefined:images.tavern_steam_texture);}
  }
 }
 /** Small room-local movement derived from the existing source sprite.
@@ -116,32 +117,10 @@ function pageEdge(c:CanvasRenderingContext2D,a:InteriorArtImage,x:number,y:numbe
 }
 /** Existing heat/liquid/glass only; ambient effects have no gameplay state,
  * no prompt, no collision, no extra light volume, and no rewards. */
-export function interiorDetail(c:CanvasRenderingContext2D,id:string,x:number,y:number,s:number,t:number){
- if(id==='tavern_soup_cauldron'||id==='tavern_soup_bowl'){
-  const large=id==='tavern_soup_cauldron',surface=large?28:8,rise=large?18:8,count=large?4:2;
-  c.save();c.fillStyle='#e9e5d7';
-  for(let i=0;i<count;i++){
-   const p=(t*.5+i/count)%1,d=(i-(count-1)/2)*(large?3:2);
-   c.globalAlpha=(large?.55:.44)*Math.sin(Math.PI*p);
-   const xx=x+(d+Math.sin(p*Math.PI*2+i)*2.4*p)*s;
-   const yy=y-(surface+p*rise)*s;
-   const broad=(large?1.6:1.1)*s;
-   c.fillRect(Math.round(xx*2)/2,Math.round(yy*2)/2,broad,s*2.3);
-   c.fillRect(Math.round((xx+s)*2)/2,Math.round((yy-s)*2)/2,broad,s);
-   c.globalAlpha*=.55;c.fillRect(Math.round((xx+s*1.6)*2)/2,Math.round((yy-s*2)*2)/2,s,s*1.4);
-  }c.restore();
- }else if(id==='wall_lantern'){
-  const pulse=(Math.sin(t*5+x*.13)+Math.sin(t*9+y*.07))*0.25+.5;
-  c.save();c.globalAlpha=.18+pulse*.25;c.fillStyle='#fff0ad';
-  c.fillRect(x+2*s,y-10*s,s,(2+pulse)*s);
-  c.fillRect(x+3*s,y-9*s,s,s);c.restore();
- }else if(id==='smithy_water_barrel'){
-  const p=(t*.5)%1;
-  c.save();c.globalAlpha=.32*(1-p);c.fillStyle='#b9e2e5';
-  const r=(1+p*5)*s;
-  c.fillRect(x-r,y-26*s,r*2,s*.7);
-  c.globalAlpha=.23*(1-p);c.fillRect(x-r*.6,y-24*s,r*1.2,s*.7);c.restore();
- }
+export function interiorDetail(c:CanvasRenderingContext2D,id:string,x:number,y:number,s:number,t:number,source?:InteriorArtImage,steam?:InteriorArtImage){
+ if(id==='tavern_soup_cauldron'||id==='tavern_soup_bowl')paintSteamTexture(c,steam,x,y-(id==='tavern_soup_cauldron'?28:8)*s,s,t,id==='tavern_soup_cauldron');
+ else if(id==='wall_lantern')paintInteriorMaterialTexture(c,source,x,y,s,[12,18,6,8],t,'glow');
+ else if(id==='smithy_water_barrel')paintInteriorMaterialTexture(c,source,x,y,s,[10,7,14,4],t,'ripple');
 }
 /** Local material motion only; no game/interaction state, and no new light
  * sources in the world. The armillary's little brass rings pivot separately
@@ -153,20 +132,9 @@ function armillary(c:CanvasRenderingContext2D,a:InteriorArtImage,x:number,y:numb
  c.save();c.translate(left+px,top+py);c.rotate(Math.sin(t*Math.PI/2)*.11);
  c.drawImage(a.img,0,0,w*3,cut*3,-px,-py,w*s,cut*s);c.restore();
 }
-function propMotion(c:CanvasRenderingContext2D,id:string,x:number,y:number,motion:InteriorArtMotion){
- if(id==='smithy_v2_hearth'){
-  c.save();
-  for(let i=0;i<3;i++){
-   const p=(motion.time*.9+i/5)%1;
-   c.globalAlpha=.57*(1-p);c.fillStyle=i%2?'#ffd18a':'#ff953e';
-   c.fillRect(Math.round(x+(i-2)*2+Math.sin(p*4+i)),Math.round(y-13-p*9),1,2);
-  }
-  c.restore();
- }else if(id==='tower_v2_crystal'){
-  const pulse=(Math.sin(motion.time*Math.PI/2)+1)/2;
-  c.save();c.globalAlpha=.24*Math.pow(pulse,3);c.fillStyle='#d7ffff';
-  c.fillRect(x-2,y-37,2,5);c.fillRect(x+4,y-31,1,3);c.restore();
- }
+function propMotion(c:CanvasRenderingContext2D,id:string,x:number,y:number,s:number,motion:InteriorArtMotion,source:InteriorArtImage){
+ if(id==='smithy_v2_hearth')paintInteriorMaterialTexture(c,source,x,y,s,[20,40,22,8],motion.time,'flame');
+ else if(id==='tower_v2_crystal')paintInteriorMaterialTexture(c,source,x,y,s,[8,6,6,12],motion.time,'glow');
 }
 /** Blend caller-supplied visual actor nodes with room props by foot Y. No actor
  * enumeration, animation, physics or game state ownership here. */
@@ -176,19 +144,19 @@ function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtI
   if('actor'in n){n.actor.paint(c);continue;}
   const p=n.prop,[x,y]=p.at,s=p.scale??1,id=visualId(p),a=asset(images,id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');
   const paintProp=()=>{
-  if(id==='tower_v2_armillary'&&motion)armillary(c,a,x,y,s,motion.time);
+  if(id==='tower_v2_armillary'&&motion?.animate!==false&&motion)armillary(c,a,x,y,s,motion.time);
   else put(c,images,id,x,y,s);
-  if(motion){propMotion(c,id,x,y,motion);interiorDetail(c,id,x,y,s,motion.time);paintInteriorFocus(c,motion.focus,id,x,y,s,motion.time);}
+  if(motion){if(motion.animate!==false){propMotion(c,id,x,y,s,motion,a);interiorDetail(c,id,x,y,s,motion.time,images[id],images.tavern_steam_texture);}paintInteriorFocus(c,motion.focus,id,x,y,s,motion.time,motion.animate===false?undefined:images[id],motion.animate===false?undefined:images.tavern_steam_texture);}
   for(const t of p.top??[]){
    const tid=visualId(t);
-   if(tid==='guild_v2_desk_bell'&&motion?.receptionNear){
+   if(tid==='guild_v2_desk_bell'&&motion?.animate!==false&&motion?.receptionNear){
     // The real Mira reception zone gets a subtle locally animated brass bell.
     // No new prompt, reward, interaction state or service owner.
     const [tx,ty]=t.at,pulse=Math.sin(motion.time*Math.PI*2/1.6);
     c.save();c.translate(tx,ty);c.rotate(pulse*.06);put(c,images,tid,0,0,t.scale??1);c.restore();
-   }else if(tid==='tower_v2_open_tome'&&motion)pageEdge(c,asset(images,tid),...t.at,t.scale??1,motion.time);
+   }else if(tid==='tower_v2_open_tome'&&motion?.animate!==false&&motion)pageEdge(c,asset(images,tid),...t.at,t.scale??1,motion.time);
    else put(c,images,tid,...t.at,t.scale??1);
-   if(motion){interiorDetail(c,tid,...t.at,t.scale??1,motion.time);paintInteriorFocus(c,motion.focus,tid,...t.at,t.scale??1,motion.time);}
+   if(motion){if(motion.animate!==false)interiorDetail(c,tid,...t.at,t.scale??1,motion.time,images[tid],images.tavern_steam_texture);paintInteriorFocus(c,motion.focus,tid,...t.at,t.scale??1,motion.time,motion.animate===false?undefined:images[tid],motion.animate===false?undefined:images.tavern_steam_texture);}
   }};
   const foot=interiorBase(layout.id,p.id),sprite={x:x-a.anchor.x*s,y:y-a.anchor.y*s,w:a.logicalWidth*s,h:a.logicalHeight*s};
   const fade=motion?.player&&foot?interiorOcclusionWindow(sprite,y-foot[1]*s,y,motion.player):null;
@@ -196,7 +164,7 @@ function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtI
   // Clip only the actual overlapping upper furniture area; the unchanged
   // physical bottom and neighboring scenery remain fully opaque.
   c.save();c.beginPath();c.rect(0,0,...layout.canvasSize);c.rect(fade.x,fade.y,fade.w,fade.h);c.clip('evenodd');paintProp();c.restore();
-  c.save();c.beginPath();c.rect(fade.x,fade.y,fade.w,fade.h);c.clip();c.globalAlpha=.42;paintProp();c.restore();
+  c.save();c.beginPath();c.rect(fade.x,fade.y,fade.w,fade.h);c.clip();c.globalAlpha=.30;paintProp();c.restore();
  }
 }
 /** Front walls and a purely visual warm/cool light pass. */
@@ -210,7 +178,7 @@ function paintInteriorForeground(c:CanvasRenderingContext2D,images:InteriorArtIm
 /** Pixels are drawn through the caller's camera and scale. All gameplay remains
  * with the area/session owner; this function is an art-only composition. */
 export function paintInteriorArt(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion,facade?:HTMLImageElement|null):void{
- for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,motion,facade);paintInteriorFurnishings(c,images,layout,actors,motion);paintInteriorForeground(c,images,layout,motion);c.restore();
+ for(const id of idsByRoom[layout.id])if(!images[id])throw Error((layout.id==='moon-deer-tavern'?'Missing Moon Deer interior art: ':'Missing '+layout.id+' interior art: ')+id);const visual=motion?.animate===false?{...motion,time:0,receptionNear:false}:motion;c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';paintInteriorBase(c,images,layout,visual,facade);paintInteriorFurnishings(c,images,layout,actors,visual);paintInteriorForeground(c,images,layout,visual);c.restore();
 }
 export const paintMoonDeerBase=(c:CanvasRenderingContext2D,images:InteriorArtImages)=>paintInteriorBase(c,images,MOON_DEER_ART_LAYOUT);
 export const paintMoonDeerFurnishings=(c:CanvasRenderingContext2D,images:InteriorArtImages,actors:readonly InteriorArtActor[]=[])=>paintInteriorFurnishings(c,images,MOON_DEER_ART_LAYOUT,actors);

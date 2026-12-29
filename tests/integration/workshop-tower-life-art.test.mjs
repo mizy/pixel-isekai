@@ -43,7 +43,7 @@ test('furnace ambient particles stay independent of actual forge focus, and armi
  const a=mock(),b=mock(),d=mock(),e=mock();
  paintInteriorArt(a.c,images('morningstar-smithy'),smithy,[],{time:.2,receptionNear:false,focus:null});
  paintInteriorArt(b.c,images('morningstar-smithy'),smithy,[],{time:.2,receptionNear:false,focus:'anvil'});
- const flame=a=>a.calls.filter(v=>v[0]==='fill'&&['#ffd18a','#ff953e'].includes(v.at(-1)));assert.deepEqual(flame(a),flame(b));assert.equal(flame(a).length,3);assert.ok(b.calls.some(v=>v[0]==='fill'&&v.at(-1)==='#ffe2a0'));assert.ok(!a.calls.some(v=>v[0]==='fill'&&v.at(-1)==='#ffe2a0'));
+ const flame=a=>a.calls.filter(v=>v[0]==='image'&&v[1]==='smithy_v2_hearth'&&v.length===10);assert.deepEqual(flame(a),flame(b));assert.equal(flame(a).length,2);assert.ok(!a.calls.some(v=>v[0]==='fill'&&['#ffd18a','#ff953e'].includes(v.at(-1))));assert.ok(b.calls.some(v=>v[0]==='fill'&&v.at(-1)==='#ffe2a0'));assert.ok(!a.calls.some(v=>v[0]==='fill'&&v.at(-1)==='#ffe2a0'));
  paintInteriorArt(d.c,images('star-tower'),tower,[],{time:.2,receptionNear:false});
  paintInteriorArt(e.c,images('star-tower'),tower,[],{time:1.2,receptionNear:false});
  const ring=a=>a.calls.filter(v=>v[0]==='image'&&v[1]==='tower_v2_armillary');
