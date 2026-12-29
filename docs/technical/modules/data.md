@@ -79,6 +79,8 @@ MonsterKind 新增 forest_wolf，monsterBase 提供灰狼属性，WOLF_POUNCE �
 
 `Monster.wildReaction` 可取 `elite_attack`，对应 `reactionAge` 为从精英重击结算起经过的模拟秒。两字段均可缺省，旧回放可继续播放。`ELITE_STRIKE.animation` 控制收招长度，范围、时点和伤害不读取表现字段。
 
+残线骑士架剑期间的 `front_guard` 与 `rear_hit` 分别记录已结算的正面挡击与侧背受创。它们沿用 `wildReaction` 和 `reactionAge`，与骑士出剑后的 `thrustResult` 分开。均不写入长期存档。
+
 MonsterSpawn 与 Monster 的 wolfKing 标志表示银鬃狼王变体，沿用森林灰狼图集。secondPounce 只属于本场战斗。狼牙词条由 fang 标识，不新建武器类别。
 
 ### 野外首领

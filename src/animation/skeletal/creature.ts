@@ -1,11 +1,20 @@
 import type { CreatureRig, CreatureSkin } from '../../assets';
-import { ELITE_STRIKE, FIELD_BOSSES, WOLF_POUNCE, WILD, wildKind, type Monster, type Dir } from '../../data';
+import { ELITE_STRIKE, FIELD_BOSSES, WOLF_POUNCE, WILD, knightThrust, wildKind, type Monster, type Dir } from '../../data';
 import { rigView, sampleRigKey } from './tracks';
 
 type Point = Readonly<{ x: number; y: number }>;
 type Node = Point & Readonly<{ rotation: number; bone: CreatureRig['views']['down'][number] }>;
-export type CreaturePose = Readonly<{ clip: string; frame: number; dir: Dir; target?: Point }>;
+export type CreaturePose = Readonly<{ clip: string; frame: number; dir: Dir; target?: Point; hiltTurn?: number }>;
 const rad = Math.PI / 180;
+
+// The right-hand grip points along the authored facing at contact. Keep the
+// shoulder and fist keys, and ease just the grip to the locked lane and back.
+const facingAngle = Object.freeze({ right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 });
+function thrustTurn(angle: number, dir: Dir, remaining: number) {
+  const delta = angle - facingAngle[dir];
+  const t = Math.max(0, Math.min((0.4 - remaining) / 0.3, remaining / 0.1, 1));
+  return Math.atan2(Math.sin(delta), Math.cos(delta)) * t * t * (3 - 2 * t);
+}
 
 // The root is always at the feet, including while hovering. Work in canonical
 // right-facing coordinates, then mirror the entire hierarchy exactly once.
@@ -29,6 +38,7 @@ export function sampleCreature(rig: CreatureRig, pose: CreaturePose) {
     const x = (parent?.x ?? 0) + dx * Math.cos(a) - dy * Math.sin(a);
     const y = (parent?.y ?? 0) + dx * Math.sin(a) + dy * Math.cos(a);
     let rotation = a + (b.angle + shared.angle + local.angle) * rad;
+    if (b.id === 'hilt' && pose.hiltTurn) rotation += sign * pose.hiltTurn;
     if (reach && pose.target && pose.clip === 'attack') {
       // 0.3 s out, 0.1 s back. Aim at the immutable lock, never at the current hero.
       const phase = pose.frame / (clip.frames - 1);
@@ -144,14 +154,18 @@ export function creaturePose(
       clip: action.id, frame: m.reactionAge / ELITE_STRIKE.animation * (action.frames - 1), dir: m.dir,
     };
   }
+  const guard = base === 'windup' && m.hurtT > 0 && (
+    m.kind === 'shell_beetle' && m.wildReaction === 'guard_tremble' ||
+    m.fieldBoss === 'broken_thread_knight' && (m.wildReaction === 'front_guard' || m.wildReaction === 'rear_hit')
+  );
   if(m.wildReaction && m.reactionAge!==undefined && (
     (m.wildReaction==='crash_stop' && m.kind==='bristle_boar' && base==='idle') ||
     (m.wildReaction==='side_return' && m.kind==='marsh_crab' && base==='walk') ||
-    (m.wildReaction==='guard_tremble' && m.kind==='shell_beetle' && base==='windup' && m.hurtT>0)
+    guard
   )){
     const reaction=rig.clips.find(c=>c.id===m.wildReaction&&!c.loop);
     if(reaction){
-      const frame=m.wildReaction==='guard_tremble'?m.reactionAge/.24*(reaction.frames-1):m.reactionAge*reaction.fps;
+      const frame=guard?m.reactionAge/.24*(reaction.frames-1):m.reactionAge*reaction.fps;
       if(frame>=0 && frame<reaction.frames)return {clip:reaction.id,frame:Math.min(frame,reaction.frames-1),dir:m.dir};
     }
   }
@@ -176,5 +190,8 @@ export function creaturePose(
   const frame = clip.loop
     ? (id === 'walk' ? m.animT : time) * clip.fps
     : Math.min(1, Math.max(0, phase)) * (clip.frames - 1);
-  return { clip: clip.id, frame, dir: m.dir, target: { x: m.targetX - m.x, y: m.targetY - m.y } };
+  const pose = { clip: clip.id, frame, dir: m.dir, target: { x: m.targetX - m.x, y: m.targetY - m.y } };
+  return m.fieldBoss === 'broken_thread_knight' && base === 'attack'
+    ? { ...pose, hiltTurn: thrustTurn(knightThrust(m).angle, m.dir, m.attackT) }
+    : pose;
 }

@@ -116,7 +116,7 @@ export interface Monster extends AnimState {
   wolfKing?: boolean;
   fieldBoss?: FieldBoss;
   /** One-shot visual cue on the simulation clock. Never a damage or AI input. */
-  wildReaction?: 'crash_stop' | 'side_return' | 'guard_tremble' | 'elite_attack';
+  wildReaction?: 'crash_stop' | 'side_return' | 'guard_tremble' | 'elite_attack' | 'front_guard' | 'rear_hit';
   reactionAge?: number;
   thrustResult?: 'miss'|'parried';
   imitation?: '拳'|'棍'|'剑'|'弓';

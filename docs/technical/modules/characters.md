@@ -140,6 +140,8 @@ createGarden() 每局创建一个实例。仅 isGardener(id) 通过的 vera、ni
 
 动作所有者在实际撞停、侧行反向或闭甲减伤后记录 wildReaction，reactionAge 由名册推进。离场清除，回放只读，不改变移动与判定。
 
+残线骑士架剑时，`roster.damage(m, amount, { ...impact, collision })` 成功后按 `impact.guarded` 记录受击动作。普攻正面为 `front_guard`，侧背为 `rear_hit`。受击计时结束、出剑、中断或离场即清除。死亡立即作废旧命令，复活时重置蓄力计时。
+
 ### 装备生命上限
 
 `playerMaxHp(level, outfit, equipmentHp = 0)` 统一供正式角色、仿真、预览与读档使用。应用从装备取得体质换算后的整数，在换装后同步调用 `vitals.equipHealth(level, outfit, equipmentHp)`。提升上限不回血，降低时只裁去超限部分。如果同一事务保存失败，立即调用返回的撤销函数恢复先前的上限和血量。角色已替换、生命已变化时不回滚。升级、购买旧冒险装和读档保持各自原有的回补规则。

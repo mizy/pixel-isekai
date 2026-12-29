@@ -17,13 +17,23 @@ function push(from: SkillPoint, to: SkillPoint, strength: number) {
   return { dx: (dx / distance) * strength, dy: (dy / distance) * strength };
 }
 
-// Facing is locked for the entire windup. Apply before lethal checks and hit feedback.
-export function shellDamage(target: SkillPoint & Readonly<{kind:string;fieldBoss?:string;castT:number;targetX:number;targetY:number}>,
-  attacker:SkillPoint, damage:number) {
-  if((target.kind!=='shell_beetle'&&target.fieldBoss!=='broken_thread_knight')||target.castT<=0)return damage;
-  const dx=target.targetX-target.x, dy=target.targetY-target.y;
-  const front=(attacker.x-target.x)*dx+(attacker.y-target.y)*dy;
-  return front>0 ? Math.ceil(damage/2) : damage;
+type ShellTarget = SkillPoint & Readonly<{
+  kind: string; fieldBoss?: string; castT: number; targetX: number; targetY: number;
+}>;
+
+// Keep the side even when rounding a one-point hit leaves its amount unchanged.
+function shellImpact(target: ShellTarget, attacker: SkillPoint, damage: number) {
+  const knight = target.fieldBoss === 'broken_thread_knight';
+  if ((target.kind !== 'shell_beetle' && !knight) || target.castT <= 0) return { amount: damage };
+  const dx = target.targetX - target.x, dy = target.targetY - target.y;
+  const guarded = (attacker.x - target.x) * dx + (attacker.y - target.y) * dy > 0;
+  const amount = guarded ? Math.ceil(damage / 2) : damage;
+  if (knight) return { amount, guarded };
+  return amount < damage ? { amount, guarded: true } : { amount };
+}
+
+export function shellDamage(target: ShellTarget, attacker: SkillPoint, damage: number) {
+  return shellImpact(target, attacker, damage).amount;
 }
 
 export function monsterImpact(
@@ -93,10 +103,10 @@ export function playerImpact(
 
 // The owner commits the receipt, then handles rewards or arena scoring.
 export function resolveMonsterHit(
-  target: Parameters<typeof shellDamage>[0] & Parameters<typeof monsterImpact>[0] & {readonly hp:number},
+  target: ShellTarget & Parameters<typeof monsterImpact>[0] & {readonly hp:number},
   attacker: SkillPoint, source: Parameters<typeof monsterImpact>[2], raw: number, options: ImpactOptions,
 ) {
-  const amount = source === 'sword' ? shellDamage(target, attacker, raw) : raw;
+  const { amount, guarded } = source === 'sword' ? shellImpact(target, attacker, raw) : { amount: raw };
   const impact = monsterImpact(target, attacker, source, options, target.hp <= amount);
-  return { amount, impact: target.kind==='shell_beetle' && amount<raw ? {...impact,guarded:true} : impact };
+  return { amount, impact: guarded === undefined ? impact : { ...impact, guarded } };
 }
