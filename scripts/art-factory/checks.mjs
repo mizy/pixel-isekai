@@ -68,6 +68,19 @@ export function inventory(dir) {
   walk('');
   return files;
 }
+
+// A free preview can show an unused author clip. In a named encounter the
+// requested clip must also have been selected by the real pose resolver.
+export function duelFocusTick(item, report) {
+  if (item.duelCase === undefined || item.focus === undefined) return;
+  const tick = report?.motions?.[item.focus];
+  if (report?.id !== item.id || !Number.isSafeInteger(tick) || tick < 0) {
+    const played = Object.keys(report?.motions ?? {}).join(', ');
+    throw Error(`Unplayed focus ${item.focus} in ${item.id}/${item.duelCase}. Observed [${played}]`);
+  }
+  return tick;
+}
+
 export function verify(dir) {
   const actual = inventory(dir);
   if (!lstatSync(dir).isDirectory() || !lstatSync(join(dir, 'receipt.json')).isFile())
@@ -75,5 +88,11 @@ export function verify(dir) {
   const saved = JSON.parse(readFileSync(join(dir, 'receipt.json')));
   if (!saved.accepted || JSON.stringify(saved.files) !== JSON.stringify(actual))
     throw Error('Content changed since review');
+  if (Object.hasOwn(actual, 'library.json')) {
+    const { items } = JSON.parse(readFileSync(join(dir, 'library.json')));
+    for (const item of items) {
+      if (item.duelCase !== undefined) duelFocusTick(item, saved.proof?.rigs?.find(r => r.id === item.id));
+    }
+  }
   return saved;
 }

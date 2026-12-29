@@ -6,6 +6,7 @@ const canvas = $('canvas'),
   ctx = canvas.getContext('2d'),
   asset = $('#asset'),
   clip = $('#clip'),
+  liveClip = $('#live-clip'),
   time = $('#time'),
   duel = $('#duel'),
   bones = $('#bones');
@@ -35,6 +36,8 @@ function setup() {
   duel.setAttribute('aria-pressed', game);
   bones.disabled = game || !source;
   clip.disabled = game || !source;
+  clip.hidden = game;
+  liveClip.hidden = !game || !item.skin;
   $('#status').textContent = game
     ? '模拟战 · 仅替换显示角色'
     : item.creature
@@ -93,7 +96,8 @@ function draw(f) {
     canvas.height = Math.round(h * dpr);
   }
   if (game) {
-    fight(item, seconds);
+    const active = fight(item, seconds);
+    if (active && active !== liveClip.textContent) liveClip.textContent = active;
     return;
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

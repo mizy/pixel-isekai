@@ -2,16 +2,26 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 import { join } from 'node:path';
+import { duelFocusTick } from './checks.mjs';
 
 // Only seek observed frames, never manufacture an action when a skin falls back.
-function fightFrames(report) {
+export function fightFrames(item, report) {
+  const focus = duelFocusTick(item, report);
   if (!report) return [['fight', 18]];
   const shots = [['fight', report.hits[0].tick]];
+  // A flying stone can arrive during a completely different motion. Capture
+  // release and preparation on entry, direct strikes on contact when possible.
+  const frame = (clip, entry) => clip !== 'volley_attack' && /(^|_)attack$/.test(clip)
+    ? report.hits.find(hit => hit.clip === clip)?.tick ?? entry : entry;
   for (const [clip, tick] of Object.entries(report.motions)) {
     if (['summon', 'volley_attack', 'charge_attack', 'echo', 'stagger'].includes(clip) ||
         /^phase2(_(sword|staff|bow|fist))?_attack$/.test(clip)) {
-      shots.push([clip, report.hits.find(hit => hit.clip === clip)?.tick ?? tick]);
+      shots.push([clip, frame(clip, tick)]);
     }
+  }
+  if (focus !== undefined) {
+    const tick = frame(item.focus, focus);
+    if (!shots.some(([, at]) => at === tick)) shots.push(['focus', tick]);
   }
   return shots;
 }
@@ -97,7 +107,8 @@ export async function review(batch, dir, items) {
           await page.tap('#duel');
           const report = item.type === 'creature' ? rigs.find((r) => r.id === item.id) : null;
           if (item.type === 'creature' && !report?.hits.length) throw Error('Missing duel receipt ' + item.id);
-          for (const [label, tick] of fightFrames(report)) {
+          let captureFocus = item.duelCase !== undefined && item.focus !== undefined;
+          for (const [label, tick] of fightFrames(item, report)) {
             await page.locator('#time').evaluate((b, tick) => {
               b.value = String(tick);
               b.dispatchEvent(new Event('input'));
@@ -107,8 +118,13 @@ export async function review(batch, dir, items) {
             } catch (error) {
               throw errors.length ? Error(errors.join('\n')) : error;
             }
+            if (captureFocus) {
+              const live = await page.locator('#live-clip').innerText();
+              if (live.split(' + ').includes(item.focus)) captureFocus = false;
+            }
             await page.screenshot({ path: join(dir, item.id, label + '-' + width + '.png') });
           }
+          if (captureFocus) throw Error(`Missing ${item.focus} in ${item.id} screenshots at ${width}px`);
         }
       }
       sizes.push([width, height]);

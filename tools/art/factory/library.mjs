@@ -1,6 +1,6 @@
 import { auditCreature } from './creatures.mjs';
 import { createAssetLibrary, loadActorRigs, residentCell } from '../../../src/assets/index.ts';
-import { sampleActorRig } from '../../../src/animation/index.ts';
+import { creaturePose, sampleActorRig } from '../../../src/animation/index.ts';
 import { decode, sampler } from '../../replay/decoder.mjs';
 import { painter } from '../../replay/paint.mjs';
 
@@ -190,5 +190,13 @@ export function replayView(canvas, { assets, replay: data }, skin) {
       scale: Math.min(canvas.clientWidth / width, canvas.clientHeight / height),
       follow: 0,
     });
+    // Read the same interpolated actors and time as the painter. A summon
+    // can be in the frame without being an instance of the reviewed skin.
+    if (skin) {
+      const motion = actor => creaturePose(skin.rig, actor, tick / data.hz).clip;
+      const double = units.find(actor => actor.echo && actor.hp > 0);
+      const body = enemy.hp > 0 ? motion(enemy) : '已退场';
+      return double ? body + ' + ' + motion(double) : body;
+    }
   };
 }

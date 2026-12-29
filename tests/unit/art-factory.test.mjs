@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { writePng } from '../../scripts/pixel-buffer.mjs';
 import { beast, templates } from '../../scripts/art-factory/actors.mjs';
 import { assemble, json } from '../../scripts/art-factory/build.mjs';
+import { fightFrames } from '../../scripts/art-factory/browser.mjs';
 import { model, turntable } from '../../scripts/art-factory/forge.mjs';
 import { paths, village } from '../../scripts/art-factory/world.mjs';
 import { atlas, id, inventory, verify } from '../../scripts/art-factory/checks.mjs';
@@ -73,6 +74,48 @@ test('batch receipt catches content mutation and extra files', (t) => {
   writeFileSync(join(dir, 'model'), 'stable');
   writeFileSync(join(dir, 'extra'), 'new');
   assert.throws(() => verify(dir), /changed/);
+});
+
+test('named boss reviews keep the first hit and capture the requested gesture on its own clock', () => {
+  const item = { id: 'king', duelCase: 'phases', focus: 'slam_attack' };
+  const report = {
+    id: item.id,
+    motions: { idle: 0, slam_attack: 123, melee_attack: 242, volley_attack: 613, charge_attack: 1098 },
+    hits: [
+      { tick: 242, clip: 'melee_attack' },
+      { tick: 853, clip: 'slam_attack' },
+      { tick: 924, clip: 'volley_attack' },
+      { tick: 1122, clip: 'charge_attack' },
+    ],
+  };
+  const evidence = [['fight', 242], ['volley_attack', 613], ['charge_attack', 1122]];
+  assert.deepEqual(fightFrames(item, report), [...evidence, ['focus', 853]]);
+  for (const focus of ['melee_attack', 'volley_attack', 'charge_attack']) {
+    assert.deepEqual(fightFrames({ ...item, focus }, report), evidence);
+  }
+  assert.deepEqual(fightFrames({ ...item, focus: 'idle' }, report).at(-1), ['focus', 0]);
+});
+
+test('a source clip and a real hit cannot stand in for an unplayed boss action', () => {
+  const item = { id: 'puppet', duelCase: 'sword', focus: 'false_dissolve' };
+  const report = { id: item.id, hits: [{ tick: 61, clip: 'sword_attack' }], motions: { sword_attack: 43, echo: 67 } };
+  assert.throws(() => fightFrames(item, report), /Unplayed focus false_dissolve.*puppet\/sword.*echo/);
+  assert.throws(() => fightFrames({ ...item, focus: 'echo' }, { ...report, id: 'other' }), /Unplayed focus/);
+  assert.deepEqual(fightFrames({ ...item, focus: 'echo' }, report), [['fight', 61], ['echo', 67]]);
+  assert.doesNotThrow(() => fightFrames({ id: 'puppet', focus: 'false_dissolve' }, report));
+});
+
+test('verify rechecks old named reviews before collection or staging, even with intact source files', (t) => {
+  const dir = sandbox(t);
+  const item = { id: 'self', duelCase: 'phase2_bow', focus: 'phase2_bow_attack' };
+  json(join(dir, 'library.json'), { items: [item] });
+  const files = inventory(dir);
+  for (const tick of [undefined, -1, 0.5, 517]) {
+    const rig = { id: item.id, motions: { bow_attack: 49, [item.focus]: tick } };
+    writeFileSync(join(dir, 'receipt.json'), JSON.stringify({ accepted: true, files, proof: { rigs: [rig] } }));
+    if (tick === 517) assert.ok(verify(dir).accepted);
+    else assert.throws(() => verify(dir), /Unplayed focus phase2_bow_attack/);
+  }
 });
 test('runtime textures retain original lossless bytes and reference density', async (t) => {
   const work = mkdtempSync(join(process.cwd(), '.art-test-'));

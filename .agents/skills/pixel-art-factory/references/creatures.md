@@ -68,6 +68,26 @@ pnpm art:review
 
 在已有 creature 项目行添加 `duelCase`。举例，使用 `"kind":"stone_guardian","duelCase":"ring"`，复用原 `project` 和 `image`。不与 `duelOffset`、`duelAfterLock` 混用。审片可以在同批用不同 id 比较同一 kind 的多场，正式 stage 仍要求每种身份仅一行。用同份源另构建登记批次，保留多场审片凭证。
 
+指定 `duelCase` 时，`focus` 填该场真实选中的片段 ID。例如 `"kind":"faceless_puppet","duelCase":"sword","focus":"echo"` 验纸影。工厂按本行 id 查 `proof.rigs[].motions`，缺片或只播放了其他动作时会列出实际片段，拒发回执。旧回执在 verify、collect 和 stage 时也复查。仅看作者单片时可省去 kind 和 duelCase，保留 project、image 和 focus。
+
+每档保留首击 `fight`。指定动作有直接命中画面时优先取该步，蓄力、纸影、失衡和弹幕发射取首次选中步。其他截图尚未覆盖时补存 `focus-568.png`、`focus-844.png`。例如王的标准对局先在第 242 步近战命中，`"focus":"slam_attack"` 另取第 853 步重砸。发射与弹体到达各自核验。
+
+实战回放顶部显示当前帧的真实动作 ID。纸影出现时同时显示真身与纸影，例如 `recovery + echo`。退出回放会恢复原先手选的单片。两档实战截图均须见到目标片段。
+
+#### 作者片段和实战 ID
+
+保留作者源。配方构建时将原轨道绑定到以下片段，运行时只读[战斗快照](../../../../docs/technical/modules/animation.md#boss-clips)。同一轨道可以供不同片段采样，单看片段名或文件存在无法确认它被选中。
+
+| 身份 | 配方如何绑定 | 需区分的状态 |
+| --- | --- | --- |
+| 265 石像 | `windup/attack` → `slam_windup/slam_attack`，`ring_*` 原名，`stone_recover` → `recovery` | 同为 1 秒预充，锁点后不随玩家换招 |
+| 267 哥布林王 | `slam/charge/volley_release/attack` 依次绑定 `slam_attack/charge_attack/volley_attack/melee_attack`。各前摇、`charge_stop`、`summon`、`phase_roar` 保留原名 | 有援军才用召唤。重砸已含收锤，`hammer_recover` 的 `recovery` 副本无独立播放事件 |
+| 268 无脸画偶 | 真身使用四种武器的 `<武器>_windup` 和 `<武器>_attack` 成对轨道。`false_dissolve` 取样生成循环 `echo`，`true_pause` 派生真身 `recovery` | `observe`、`copy_prepare`、`copy_strike` 可单独审片。纸影不攻击 |
+| 269 吞色巨兽 | `absorb_color/expel_color` 与 `windup/attack` 共用姿势，`stagger_expose` → `stagger` | 二阶段用 `phase2_windup/phase2_attack`，主动打断用 `stagger`，常规收招用 `recovery` |
+| 270 未完成的自己 | 四种武器各有前摇、攻击及 `phase2_` 两段，`restore_settle` 派生 `recovery` | 落笔并入二阶段轨道。`copy_normal`、`brush_windup`、`brush_mark`、`paper_loss` 保留单片，无独立命中 |
+
+五套均保留 `death` 原稿。击败由玩法立即结算，不为播片延迟移除。以下每行给出真实仿真条件。
+
 | 代号与身份 | 可选 duelCase | 复现条件 |
 | --- | --- | --- |
 | 265 `stone_guardian` | `slam`、`ring` | 17、18 世界像素起手，首击均为第 79 步 15 伤害。用边界专项核对跨界走位 |
