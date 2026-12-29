@@ -61,11 +61,11 @@ export function createWeaponActions(session: FighterPort<
 
   function swordDamage(def = session.weaponDef()): number {
     if (!session.equipment.sword || !def) return 0;
-    return attackPower(session.player.level, session.skills.slash, session.skills.power ?? 0, def.atkBonus, session.equipment.kit);
+    return attackPower(session.player.level, session.skills.slash, session.skills.power ?? 0, def.atkBonus, session.equipment.kit, session.player.growth);
   }
 
   function fireballDamage(): number {
-    return spellPower(session.player.level, session.skills.fire, session.equipment?.kit);
+    return spellPower(session.player.level, session.skills.fire, session.equipment?.kit, session.player.growth);
   }
 
   return { startSwing, swordDamage, fireballDamage };

@@ -160,7 +160,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.button(actionRect(3),'掉落来源');
     p.label('随身锻造 · '+(v.skillSel===1?'衣服':'裤子'),260,59,13,accent);
     p.label('每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶 · 随机五级',260,83,11,ink);
-    p.label('衣服加防御，裤子加普攻，同套激活',260,104,10,teal);
+    p.label('衣加生命防御，裤加攻击、移速与幸运',260,104,10,teal);
     p.label('普10%  精50%  稀30%  史9%  传1%',260,124,10,muted);
     p.label('野外首领掉稀有以上衣裤与印记',260,143,10,muted);
   }else if(item){
@@ -172,7 +172,9 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.label(forgeQuality(item.traits)+' · '+(worn(k)?'已穿戴':'可穿戴'),458,60,10,color,'right');
     p.label('攻+'+stats.attack+'  防+'+stats.guard+'  火+'+stats.spell+'  蓝+'+(stats.mana/10)+'/秒',302,80,10,ink);
     p.label((worn(k)?'卸下':'穿上')+'后',258,103,10,accent);
-    p.label('衣裤加成 · 含套装',458,103,10,muted,'right');
+    const extra=armorStyle(item.style)?'生命上限 +'+total.hp+' → +'+next.hp:
+      '移速、猎装史诗 +'+total.luck+'% → +'+next.luck+'%';
+    p.label(extra,458,103,10,muted,'right');
     const stat=(x:number,y:number,title:string,a:number,b:number)=>{
       p.fill(x,y,101,19,j.wash);
       p.label(title,x+4,y+3,10,muted);

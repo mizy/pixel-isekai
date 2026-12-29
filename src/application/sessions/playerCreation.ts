@@ -59,7 +59,7 @@ export function createPlayerCreation(
   }
 
   function maxHpAt(level: number): number {
-    return playerMaxHp(level, session.hasAdventurerOutfit());
+    return playerMaxHp(level, session.hasAdventurerOutfit(), kitBonus(session.equipment.kit).hp);
   }
 
   function makePlayer() {

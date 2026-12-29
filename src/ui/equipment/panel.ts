@@ -140,7 +140,7 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     }
   });
   p.label(
-    '防御 ' + ( defense(v.guard ?? 0, kitBonus(v.kit?.bag).guard) ) + '    ' + relicLabel(v.relicSet),
+    '防御 ' + ( defense((v.guard ?? 0)+(v.growth?.guard??0), kitBonus(v.kit?.bag).guard) ) + '    ' + relicLabel(v.relicSet),
     14,
     243,
     11,

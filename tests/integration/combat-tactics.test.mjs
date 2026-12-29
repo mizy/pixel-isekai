@@ -49,7 +49,11 @@ test('gear uses equipped pieces, mitigation, cloak, two-piece bonuses and per-ac
     22,
   );
   const first = (r, id) => r.events.find((e) => e.actor === id && ['hit', 'crit'].includes(e.kind)).value;
-  assert.equal(equipped.roster[0].maxHp, plain.roster[0].maxHp + 10);
+  const cloak = duel({ai:'aggressive',gear:{cloak:true}},'wolf_king',22);
+  assert.equal(cloak.roster[0].maxHp, plain.roster[0].maxHp + 10);
+  const armor=kit.items.find(item=>item.slot===kit.armor);
+  assert.equal(equipped.roster[0].maxHp-cloak.roster[0].maxHp, 4*(armor.rank+1));
+  assert.equal(decode(JSON.parse(JSON.stringify(equipped))).seek(0)[0].hp, equipped.roster[0].maxHp);
   assert.equal(D.kitBonus(kit).silver, 2);
   assert.equal(D.kitBonus({ ...kit, armor: 3, ring: 4 }).ember, 2);
   assert.ok(first(equipped, 0) > first(plain, 0));

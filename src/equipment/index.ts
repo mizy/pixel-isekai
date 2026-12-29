@@ -1,7 +1,7 @@
 import { isBrushTone,type BrushTone,readLoadouts, type ActiveSkillId } from '../data';
 import { bossKit, work } from './workshop';
 import {
-  clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
+  clothingBenefits, clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
   EMPTY_KIT, forgeQuality, type KitAction, type KitStyle, readKit, DEFAULT_OUTFIT_ID,
   DEFAULT_WEAPON_ID,
   defaultWeaponLevels, isForgeWeapon, type WeaponLevels,
@@ -256,7 +256,7 @@ export function createEquipment() {
     let serial=HUNT_START;
     while(serial<limit && items.some(item=>item.serial===serial))serial++;
     if(serial===limit)return;
-    const hunt=rollHuntWeapon(source,draw);
+    const hunt=rollHuntWeapon(source,draw,clothingBenefits(before.equipment.kit).luck);
     if(state!==before)return;
     const {iron_sword,gale_dualblade}=before.levels;
     const ownedWeapons=before.ownedWeapons.includes(id)?before.ownedWeapons:[...before.ownedWeapons,id];

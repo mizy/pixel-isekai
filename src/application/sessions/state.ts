@@ -120,8 +120,9 @@ export function initialState(
       current().flight.read().includes(shot) && entities.monsterTracked(target) && !target.dead &&
       current().activeMonsters().includes(target),
     identify: (m) => current().monsterId(m),
-    damage: (m, amount, critical, element) => {
-      const receipt = current().damageMonster(m, amount, element, { crit: critical, kb: 3 });
+    damage: (m, amount, critical, element, projectile) => {
+      const practice=currentPlayer.progression.training.shot(projectile);
+      const receipt = current().damageMonster(m, amount, element, { crit: critical, kb: 3, ...(practice&&{practice}) });
       return typeof receipt === 'number' ? receipt : null;
     },
   });

@@ -89,7 +89,7 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 
 ### 战装与传奇
 
-装备页第五格进入战装，原换装在时装栏。equipment/kit.ts 用同一组矩形绘制与判定，按 kitView 快照生成 kitSelect、kitWork 意图，穿戴比较用 kitBonus(kitSwap(bag,item))。制作、淬炼、分解和强化使用异位确认。
+装备页衣服、裤子各有独立入口，原外观和被动装备按旧档恢复。equipment/kit.ts 用同一组矩形绘制与判定，按 kitView 快照生成 kitSelect、kitWork 意图，穿戴比较用 kitBonus(kitSwap(bag,item))。制作、淬炼、分解和强化使用异位确认。
 
 ### 横屏战斗界面
 
@@ -100,3 +100,5 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 TravelerChoiceView 可带只读 garden 名称、解释与补约标记。drawTravelerChoice 使用原三行命中区，travelerChoiceIntent 的 help、direct、later 分别对应同意或解释、拒绝、稍后，未命中返回 null。无 garden 时保留旅人流程。只绘制并返回意图，不写信任或物品，不新增依赖。
 
 装备页的配装面板显示每组画法、武器实例、衣裤和技能。切换画法仅影响下次施放，技能描述读取与战斗相同的属性查询。
+
+角色页只读展示 `InventoryView.growth` 的有效行为分布、最终攻防法收益和装备五维属性。触控旧加点区、按 A 或 D 均不再消耗点数。旧攻防投资保留在结算与角色页，技能页仍可预览并消耗技能点。

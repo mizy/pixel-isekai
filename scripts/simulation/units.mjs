@@ -79,12 +79,15 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       throw Error('Invalid movement input');
     const level = integer(s.level ?? 5, 1, levels, 'level'),
       gear = readGear(s.gear),
-      maxHp = chars.playerMaxHp(level, !!gear?.cloak);
+      clothing = D.clothingBenefits(gear?.kit),
+      maxHp = chars.playerMaxHp(level, !!gear?.cloak,clothing.hp);
     if (
       s.tactic !== undefined &&
       (!Object.hasOwn(profiles, policy) || !['focus', 'cover', 'duelist'].includes(s.tactic))
     )
       throw Error('Tactics require autonomous human reaction AI');
+    const practice = D.readPractice(s.practice,level);
+    if (s.practice!==undefined && !practice) throw Error('Invalid practice history');
     const stats = weapon(s);
     const ranged = stats.family === 'bow';
     const auto =
@@ -133,6 +136,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       portrait: npc?.portrait,
       level,
       weapon: stats,
+      ...(practice && {practice}),
       gear,
       tactic: s.tactic,
       style: s.style,
@@ -146,7 +150,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         0,
         {
           sprint: true,
-          boots: gear?.boots ? BOOTS_SPEED_BONUS : 0,
+          boots: (gear?.boots ? BOOTS_SPEED_BONUS : 0) + clothing.movement,
           stepBonus: ranks.step * 0.06,
           attacking: false,
         },
@@ -166,6 +170,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
     if (
       [
         'gear',
+        'practice',
         'guard',
         'step',
         'tactic',

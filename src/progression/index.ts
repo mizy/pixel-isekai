@@ -1,4 +1,7 @@
+import { createPractice } from './practice';
+export { practiceAction, type PracticeAction } from './practice';
 import {
+  readPractice, practiceGrowth, type PracticeHistory, type PracticeGrowth,
   ACTIVE_SKILL_IDS,
   ACTIVE_SKILL_RANK_KEY,
   DEFAULT_SKILL_SLOTS,
@@ -121,14 +124,17 @@ type SkillSnapshot = Readonly<{
   skillSlots: readonly ActiveSkillId[];
 }>;
 
-export type ProgressionSnapshot = SkillSnapshot & ExperienceSnapshot;
-type SavedProgression = SkillSnapshot & Partial<Pick<ExperienceSnapshot, 'level' | 'exp'>>;
+export type ProgressionSnapshot = SkillSnapshot & ExperienceSnapshot &
+  Readonly<{practice:PracticeHistory;growth:PracticeGrowth}>;
+type SavedProgression = SkillSnapshot & Partial<Pick<ExperienceSnapshot, 'level' | 'exp'>> & Readonly<{practice?: PracticeHistory}>;
 
-function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0 }: SavedProgression): ProgressionSnapshot {
+function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0, practice }: SavedProgression): ProgressionSnapshot {
   // Earlier level-one saves could accumulate up to 47 XP before promotion.
   const next = advance({ level, exp, expNext: threshold(level) }, 0);
+  const history=readPractice(practice,level) ??
+    Object.freeze({from:next.level,encounters:0,recent:Object.freeze([])});
   return Object.freeze({
-    ...next,
+    ...next, practice:history, growth:practiceGrowth(history,next.level),
     skills: Object.freeze({ ...skills }),
     skillPoints: skillPoints + (next.level - level),
     skillSlots: Object.freeze(combatSlots(skillSlots)),
@@ -145,6 +151,8 @@ function startingProgression(): ProgressionSnapshot {
 
 export function createProgression() {
   let state = startingProgression();
+  const {prepare,settle, ...practiceControls}=createPractice();
+  const training=Object.freeze(practiceControls);
 
   let preview: { key: SkillRankKey | Attribute; before: ProgressionSnapshot } | undefined;
   function pending() {
@@ -174,7 +182,9 @@ export function createProgression() {
       levels,
       commit() {
         if (state !== before) throw new Error('Stale experience plan');
-        state = Object.freeze({ ...before, ...next, skillPoints });
+        const practice=amount>0 ? prepare(before.practice) : before.practice;
+        state = Object.freeze({ ...before, ...next, skillPoints, practice, growth:practiceGrowth(practice,next.level) });
+        if (amount>0) settle();
       },
     });
   }
@@ -231,9 +241,12 @@ export function createProgression() {
 
   return Object.freeze({
     read: () => state,
-    reset() { state = startingProgression(); },
+    training,
+    reset() { state = startingProgression(); training.clear(); },
     restore(value: SavedProgression) {
-      state = snapshot({ level: state.level, exp: state.exp, ...value });
+      const practice=value.level===undefined ? state.practice : value.practice;
+      state = snapshot({ level: state.level, exp: state.exp, ...value, practice });
+      if (value.level!==undefined) training.clear();
     },
     allocate,
     pending,

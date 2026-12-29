@@ -1,3 +1,4 @@
+import { practiceAction } from '../../progression';
 import { absorbProjectile } from './receiveStrike';
 import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
@@ -17,7 +18,7 @@ import { strikeFeedback, FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Pro
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
-  ['pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
+  ['progression','pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
     'dash','rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
@@ -93,7 +94,8 @@ export function createAttackResolution(
         } else {
           const target = indexed.get(hit.id);
           if (target && pr.kind==='arrow') {
-            session.damageMonster(target,pr.dmg!,'sword',{crit:pr.crit,kb:0});
+            const practice=session.progression?.training.shot(pr);
+            session.damageMonster(target,pr.dmg!,'sword',{crit:pr.crit,kb:0,...(practice&&{practice})});
           } else if (target)
             session.combatEvents.resolveFire(
               pr,
@@ -143,7 +145,7 @@ export function createAttackResolution(
 }
 
 export function createWeaponStrikes(session: FighterPort<
-    'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
+    'progression' | 'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
     | 'aimVec' | 'audio' | 'burst' | 'damageMonster' | 'entities' | 'fireballDamage'
     | 'flight' | 'heroCastOrigin' | 'lockTarget' | 'lowDetail' | 'monsterCenterY' | 'pages'
     | 'particles' | 'player' | 'rng' | 'spawnSlashArc' | 'swordDamage' | 'weaponDef'
@@ -165,6 +167,7 @@ export function createWeaponStrikes(session: FighterPort<
       session.rng.combat(),
       p.barrierT,
     );
+    const practice=practiceAction('weapon',base.dur/def.speed);
     if (def.family==='bow') {
       const speed=stroke?.kind==='feather'?stroke.speed:280;
       const arrows=session.entities.spawnProjectiles(split && session.entities.canSpawnProjectiles(3)?3:1,(i=0)=>{
@@ -174,6 +177,7 @@ export function createWeaponStrikes(session: FighterPort<
           owner:'player',kind:'arrow',dmg:i?Math.ceil(damage/2):damage,crit:options.crit};
       });
       if (arrows) {
+        session.progression?.training.group(arrows,practice);
         session.flight.append(...arrows);
         if(stroke)present(()=>session.addFloater(p.x,p.y-39,stroke.name,stroke.color));
       }
@@ -196,7 +200,7 @@ export function createWeaponStrikes(session: FighterPort<
       const control = def.family!=='fist' ? options : m.role==='boss'||m.fieldBoss||m.wolfKing
         ? {...options,kb:0,stun:0}
         : {...options,stun:launch?.55:stageIdx===1?.28:.22,launch};
-      if (session.damageMonster(m, damage, 'sword', { ...control, color: stroke?.color ?? def.accent }) !== null) hits++;
+      if (session.damageMonster(m, damage, 'sword', { ...control, ...(session.progression&&{practice}), color: stroke?.color ?? def.accent }) !== null) hits++;
     }
     present(() => session.spawnSlashArc(
       p.x + (stroke || spin ? 0 : fx * 8),
@@ -248,6 +252,7 @@ export function createWeaponStrikes(session: FighterPort<
       };
     });
     if (!batch) return;
+    session.progression?.training.group(batch,practiceAction('spell'));
     session.flight.append(...batch);
     present(() => {
       const origin = session.heroCastOrigin();

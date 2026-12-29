@@ -198,3 +198,31 @@ test('画笔跟随配装存读，旧方案回到均衡，越界赋彩不能冒�
   assert.equal(gear.read().equipment.tone,'neutral');
   assert.equal(gear.useLoadout('B'),false);
 });
+
+test('幸运只提高稀有转史诗的概率，100个品质签全覆盖，不改变传奇签和精良以下的材料路线',async()=>{
+  const {kitBonus,readKit,resolveWeaponStats,defaultWeaponLevels,equipmentAttributes}=await load('data');
+  for(const luck of [0,1,2,3,4,-1,Infinity,NaN,1.5]) for(const source of ['boss','elite']){
+    const move=Number.isInteger(luck)&&luck>0?Math.min(luck,3):0;
+    let changed=0;
+    for(let i=0;i<100;i++){
+      const roll=(n)=>{let first=true;return rollHuntWeapon(source,()=>first?(first=false,(i+.5)/100):0,n)};
+      const a=roll(0),b=roll(luck);
+      if(huntQuality(a)!==huntQuality(b)){
+        assert.equal(huntQuality(a),'稀有');
+        assert.equal(huntQuality(b),'史诗');
+        changed++;
+      }else assert.deepEqual(a,b);
+    }
+    assert.equal(changed,move);
+  }
+  const traits={attack:1,haste:4,critical:3};
+  const kit=readKit({items:[{slot:1,style:'星火甲',rank:1,traits},{slot:2,style:'星火戒',rank:2,traits}],armor:1,ring:2});
+  const bonus=kitBonus(kit);
+  assert.equal(bonus.hp,8);
+  assert.equal(bonus.movement,.03);
+  assert.equal(bonus.luck,3);
+  assert.equal(kitBonus({...kit,ring:undefined}).luck,0);
+  const id='oak_staff',hunt={attack:3,haste:7,critical:0,finisher:0};
+  const stats=resolveWeaponStats(id,defaultWeaponLevels(),undefined,{serial:HUNT_START,id,rank:2,hunt});
+  assert.deepEqual(equipmentAttributes(kit,stats),{strength:WEAPON_BY_ID[id].atkBonus+5+5,agility:7,intellect:5,vitality:2,luck:3});
+});

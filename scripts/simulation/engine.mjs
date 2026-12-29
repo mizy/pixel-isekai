@@ -23,6 +23,7 @@ function deploy(spec, map, rng, cat) {
             'input',
             'level',
             'gear',
+            'practice',
             'guard',
             'step',
             'tactic',
@@ -208,7 +209,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       event('capacity', a, null, 'projectiles');
       return;
     }
-    g.shots.push({ trail: 0, ...shot, source: a });
+    g.shots.push({ trail: 0, ...shot, source: a, practice:a.fighter?.shotAction(shot) });
     event('launch', a, null, shot.kind);
   }
   const sweep = C.createProjectileSweep((m) => m.id);
@@ -244,7 +245,7 @@ function round(spec, cat, recording, selectTarget, profile) {
         p.source,
         victim,
         p.dmg,
-        { crit: p.crit, kb: fire ? 3 : 0 },
+        { crit: p.crit, kb: fire ? 3 : 0, practice:p.practice },
         fire ? (p.element ?? 'fire') : 'sword',
         true,
       );
@@ -319,6 +320,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       maxHp,
       policy,
       gear,
+      practice,
       tactic,
       style,
       weapon,
@@ -343,6 +345,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       maxHp,
       policy,
       gear,
+      practice,
       tactic,
       style,
       weapon: weapon?.id,

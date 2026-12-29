@@ -1,5 +1,5 @@
 import {
-  strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
+  equipmentAttributes, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
   CONTROL_ICONS,
   OUTFIT_BY_ID,
@@ -204,7 +204,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     });
   };
   const rankOf = (id: ActiveSkillId): number => facts.skillRank(id);
-  const damage = (id: Parameters<typeof strikePower>[0]) => strikePower(id, rankOf(id), p.level, weapon?.atkBonus);
+  const damage = (id: Parameters<typeof strikePower>[0]) => strikePower(id, rankOf(id), p.level, weapon?.atkBonus,facts.growth);
   const skills: InventoryView['skills'] = [
     inventorySkillRow(
       facts.skill('slash'),
@@ -281,6 +281,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     power: facts.power,
     kit: facts.kit,
     guard: facts.guard,
+    attributes:equipmentAttributes(facts.equipment.kit,weapon),
+    growth:facts.growth,
     relicSet: facts.relicSet,
     preview: [
       `攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}`,

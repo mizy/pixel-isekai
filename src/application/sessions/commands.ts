@@ -250,7 +250,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
     m: Monster,
     dmg: number,
     source: 'sword' | 'fire' | 'ice' | 'skill',
-    opts?: { crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
+    opts?: { practice?:import('../../progression').PracticeAction; crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
   ): number | 'queued' | null;
   addInk(amount: number, x: number, y: number): void;
   killMonster(m: Monster): void;

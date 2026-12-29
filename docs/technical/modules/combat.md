@@ -166,3 +166,7 @@ swingImpact 通过武器 id 与合法传奇词条判断铁剑第三击 +4、双�
 `weaponEffects(stage, weapon, barrierT)` 读取接触时的屏障、连段和装备，返回画法及传奇效果。`swingImpact` 统一结算伤害，附伤不额外触发暴击或遗物。甲壳虫实际减伤时由 `resolveMonsterHit` 标记 guarded。
 
 命中由 createCombat 结算，伤害通知由会话的伤害结算者负责。外部只取得 onHit/offHit 或 onDamage/offDamage。先提交结果，再发送只读快照。退出时销毁订阅，旧订阅和退订函数均不能影响下个场景。
+
+### 命中与成长
+
+createCombat 的 damage 结算回调最后一项为本次弹体的只读身份，用于关联发射批次。命中事件不携带弹体。planJumpSlash 与 planCrescent 从 SkillPower.growth 读取可选加成，planStarlight 和 planGust 通过可选末参读取。

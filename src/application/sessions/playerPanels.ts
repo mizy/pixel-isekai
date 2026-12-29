@@ -185,6 +185,7 @@ export function createPlayerPanels(
       removal: session.gear.pendingRemoval(),
       power: session.skills.power ?? 0,
       kit: session.gear.kitView(session.items.gel),
+      growth:session.player.growth,
       guard: session.skills.guard ?? 0,
       relicSet: session.pages?.relics.setProgress(),
       player: session.player,

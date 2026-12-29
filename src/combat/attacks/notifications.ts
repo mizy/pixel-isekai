@@ -8,7 +8,7 @@ export function createCombat<T>(rules: {
   tick: () => number;
   identify: (target: T) => number;
   accept?: (projectile: object, target: T) => boolean;
-  damage: (target: T, amount: number, critical: boolean, element: HitEvent['element']) => number | null;
+  damage: (target: T, amount: number, critical: boolean, element: HitEvent['element'], projectile: object) => number | null;
 }) {
   const listeners = new Map<HitListener, symbol>();
   const resolved = new WeakSet<object>();
@@ -55,7 +55,7 @@ export function createCombat<T>(rules: {
       if (rules.accept?.(projectile, target) === false || destroyed || scene !== epoch) return false;
       targetId = rules.identify(target);
       if (destroyed || scene !== epoch || resolved.has(projectile)) return false;
-      const applied = rules.damage(target, damage, critical, element);
+      const applied = rules.damage(target, damage, critical, element, projectile);
       if (applied === null || !Number.isFinite(applied) || applied <= 0) return false;
       resolved.add(projectile);
       if (epoch !== scene || destroyed) return true;

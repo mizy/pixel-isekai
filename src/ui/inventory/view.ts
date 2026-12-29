@@ -61,6 +61,8 @@ export interface InventoryView {
   removal?: number;
   power?: number;
   guard?: number;
+  attributes?: ReturnType<typeof import('../../data').equipmentAttributes>;
+  growth?: import('../../data').PracticeGrowth;
   kit?: KitView;
   relicSet?: Readonly<{ blade: boolean; brush: boolean; bonus: number }>;
   preview?: string;
@@ -134,7 +136,6 @@ export const INV_UI = Object.freeze({
   equip: [328, 214, 76, 42],
   lock: [408, 214, 54, 42],
   cancel: [255, 214, 69, 42],
-  attribute: (i: number): Rect => [216 + i * 125, 166, 121, 42],
   gear: (i: number): Rect => [12 + i * 46, 50, 44, 40],
   option: (i: number): Rect => [12 + (i % 5) * 46, 107 + Math.floor(i / 5) * 60, 44, 58],
 } as const);

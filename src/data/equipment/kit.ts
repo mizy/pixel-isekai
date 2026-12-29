@@ -1,4 +1,4 @@
-import { forgeQuality, readTraits, type ForgeTraits } from './weapons';
+import { WEAPON_BY_ID, type WeaponId, forgeQuality, readTraits, type ForgeTraits } from './weapons';
 
 export const KIT_SIZE = 6;
 export const KIT_STYLES = Object.freeze(['银鬃甲','银鬃戒','星火甲','星火戒'] as const);
@@ -40,6 +40,18 @@ export function kitPiece(item:KitItem){
     spell:haste===10?3:haste/4, mana:critical/3};
 }
 
+// Clothing bonuses are derived from the two worn instances. An empty slot always contributes zero.
+function grade(kit:Kit,slot:number|undefined) {
+  if (!slot) return 0;
+  const item=kit.items.find(piece=>piece.slot===slot);
+  return item ? 1+item.rank : 0;
+}
+
+export function clothingBenefits(kit:Kit=EMPTY_KIT) {
+  const vitality=grade(kit,kit.armor),luck=grade(kit,kit.ring);
+  return {vitality,hp:vitality*4,luck,movement:luck/100};
+}
+
 // Mana uses integer tenths until the final projection. Never persist derived totals.
 export function kitBonus(kit:Kit=EMPTY_KIT){
   let attack=0,guard=0,spell=0,mana=0,silver=0,ember=0;
@@ -51,7 +63,14 @@ export function kitBonus(kit:Kit=EMPTY_KIT){
   }
   if(silver===2)attack+=2;
   if(ember===2)spell+=3;
-  return {attack,guard,spell,mana:mana/10,silver,ember};
+  return {attack,guard,spell,mana:mana/10,silver,ember,...clothingBenefits(kit)};
+}
+
+// Display the contributions already resolved in weapon stats and kitBonus. Never feed them back into damage.
+export function equipmentAttributes(kit:Kit|undefined, weapon?:Readonly<{id?:WeaponId;atkBonus:number;speed:number}>|null){
+  const {attack,spell,vitality,luck}=kitBonus(kit);
+  const haste=weapon?.id ? Math.round((weapon.speed-WEAPON_BY_ID[weapon.id].speed)*100) : 0;
+  return Object.freeze({strength:(weapon?.atkBonus??0)+attack,agility:haste,intellect:spell,vitality,luck});
 }
 
 export function kitSwap(kit:Kit,item:KitItem){

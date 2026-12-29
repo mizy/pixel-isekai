@@ -200,3 +200,7 @@ const { result, replay } = sim.run({
 `comparison.json` 按地图和对手列出胜负、平局、超时、新增胜局和丢失胜局。hpDelta 是全部配对的终局剩余生命差之和。只对双方都获胜的配对计算耗时差，总帧差 winTicksDelta 除以 pairedWins 和 hz 得到平均秒差，无共同胜局时无此指标。差值均为候选减基线。rows 保存逐对结果，exampleRow 为从零开始的样本行号。优先保留由胜转为未胜的首对，其次为新增胜局、其他结局变化、血量或时间差异。两局开启录制重跑并核对结果后输出 000.replay.json 和 001.replay.json，在播放器分别打开即可。用 `pnpm simulate verify --out .verify/simulation/lv2 --replay 1` 逐帧复核候选，基线用 0。专项用 `node --test tests/integration/matchups.test.mjs`。
 
 运行 `pnpm simulate hammer` 后打开[哥布林王固定站位回放](http://127.0.0.1:5192/tools/replay/?example=hammer)。主角不主动操作，便于比较第 122 帧重砸命中和第 194 帧受保护，以及第 226 帧近战。旧回放没有 `bossSlamT` 和受击事件扩展，需要重新仿真才能看到完整收势和冲击。
+
+### 习惯对照
+
+为人形参战单位传 `practice: {from:1,encounters:1,recent:[[6,3,1]]}`，level 取当前等级。记录沿用游戏归一化与伤害计算。非法记录或给非人形单位传记录都拒绝。显式传入时 result.units 对应该单位的 contribution 返回本场武器、法术、防守贡献，不授予冒险经验，不改原存档。

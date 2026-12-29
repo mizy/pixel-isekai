@@ -138,3 +138,9 @@ characters/garden 通过 data 入口导出 Gardener、GardenFact、GardenHistory
 STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局条件。creatureId 优先识别首领与已知精英。eliteZone 是判定、预警和仿真避险的只读范围查询。
 
 属性查询由公共入口导出。attackPower 与 spellPower 合计等级、技能和穿戴加成。strikePower、crescentRadius、starlightCharges 同时供面板和结算读取。incomingDamage 对正伤害保底 1。brushTiming 仅计算本次施放的屏障和普通定身时长。
+
+### 成长计算
+
+`readPractice(raw, level)` 限定起算等级、计数与最多六个有效的三元组，返回深冻结快照。`practiceGrowth(history, level)` 输出习惯占比与最终攻、法、防加成。每一场先分别除以该场有效贡献总和，再求平均。保留整数分子和共同分母以免半点边界漂移。无样本均分。预算为 min(6, 等级减起算等级)，攻、法每份 1 点，防御每份 0.5 点，最后四舍五入。各项上界依次为 6、6、3，不能同时达到。旧攻击和法术等级曲线仍适用于所有玩家。
+
+`attackPower`、`spellPower`、`strikePower` 末参可选成长快照。未传时保持旧值，战技使用武技收益，星辉使用法术收益，盾反使用防守收益。

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {data,builds,combat,createPlayerCreation,fire,powerOf,restoreKit,levels,rank} from './runtime.mjs';
+import {data,chars,builds,combat,createPlayerCreation,fire,powerOf,restoreKit,levels,rank} from './runtime.mjs';
 
 // Factor by the only inputs consumed by each downstream calculation.
 export function kitProof(){
@@ -38,7 +38,15 @@ export function kitProof(){
     const attack=sum(t=>t.attack)+(b?1+b.rank:0)+(silver===2?2:0);
     const spell=sum(t=>Math.ceil(t.haste/4))+(ember===2?3:0);
     const guard=a?1+a.rank:0,mana=sum(t=>t.critical)/30;
-    assert.deepEqual(data.kitBonus(kit),{attack,spell,guard,mana,silver,ember});
+    const luck=b?1+b.rank:0;
+    const hp=a?4*(a.rank+1):0;
+    const bonus=data.kitBonus(kit);
+    assert.deepEqual(bonus,{attack,spell,guard,mana,silver,ember,vitality:guard,hp,luck,movement:luck/100});
+    assert.deepEqual(data.equipmentAttributes(kit),{strength:attack,agility:0,intellect:spell,vitality:guard,luck});
+    const reference=createPlayerCreation({equipment:{kit},hasAdventurerOutfit:()=>true});
+    assert.equal(reference.maxHpAt(levels),60+15*(levels-1)+10+hp);
+    const {vx}=chars.playerStep(1,0,{sprint:true,attacking:false,boots:bonus.movement,stepBonus:0},1/60);
+    assert.ok(Math.abs(vx*60-(48+48*luck/100))<1e-9);
     for(const amulet of [true,false]){
       const regen=createPlayerCreation({equipment:{amulet,kit}}).mpRegenRate();
       assert.ok(Math.abs(regen-(amulet?2:1.6)-mana)<1e-9);

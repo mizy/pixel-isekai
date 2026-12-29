@@ -19,7 +19,7 @@
 | [交易](economy.md) | `src/economy/` | 货币余额、交易标记 |
 | [制作](crafting.md) | `src/crafting/` | 制作批次与领取标记 |
 | [掉落](loot.md) | `src/loot/` | 掉落实例与领取记录 |
-| [成长](progression.md) | `src/progression/` | 成长进度与已分配点数 |
+| [成长](progression.md) | `src/progression/` | 有效操作、成长进度与已分配点数 |
 | [任务](quests.md) | `src/quests/` | 任务阶段与领奖标记 |
 | [对话](dialogue.md) | `src/dialogue/` | 会话游标 |
 | [剧情](story.md) | `src/story/` | 剧情标记、序章与结局 |

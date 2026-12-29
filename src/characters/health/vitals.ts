@@ -3,16 +3,16 @@ export const CLOAK_HP_BONUS = 10;
 export const BASE_MP_REGEN = 1.6;
 export const AMULET_MP_REGEN = 0.4;
 
-export function playerMaxHp(level: number, outfit: boolean) {
-  return BASE_HP + (outfit ? CLOAK_HP_BONUS : 0) + Math.max(0, level - 1) * 15;
+export function playerMaxHp(level: number, outfit: boolean, equipmentHp = 0) {
+  return BASE_HP + equipmentHp + (outfit ? CLOAK_HP_BONUS : 0) + Math.max(0, level - 1) * 15;
 }
 
 export function playerManaRate(amulet: boolean) {
   return BASE_MP_REGEN + (amulet ? AMULET_MP_REGEN : 0);
 }
 
-export function restoredVitals(level: number, outfit: boolean, hp: number, mp: number) {
-  const maxHp = playerMaxHp(level, outfit);
+export function restoredVitals(level: number, outfit: boolean, hp: number, mp: number, equipmentHp = 0) {
+  const maxHp = playerMaxHp(level, outfit, equipmentHp);
   const maxMp = 30 + (level - 1) * 5;
   return { maxHp, maxMp, hp: Math.max(1, Math.min(maxHp, hp)), mp: Math.max(0, Math.min(maxMp, mp)) };
 }

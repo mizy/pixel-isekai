@@ -46,9 +46,24 @@ export function createPlayerVitals(arena: CpuArena) {
       row.mp = row.maxMp;
       return true;
     }
-    function equipCloak(level: number) {
+    // Changing gear may clamp current HP. Increasing the cap does not heal. Rollback restores the exact old pair.
+    function equipHealth(level:number,outfit:boolean,bonus:number) {
+      if (!active() || !Number.isSafeInteger(level) || level<1 || !Number.isSafeInteger(bonus) || bonus<0) return;
+      const {hp,maxHp}=row;
+      const next=playerMaxHp(level,outfit,bonus);
+      if (next===maxHp) return;
+      row.maxHp=next;
+      row.hp=Math.min(hp,row.maxHp);
+      return () => {
+        if (active() && row.maxHp===next && row.hp===Math.min(hp,row.maxHp)) {
+          row.maxHp=maxHp;
+          row.hp=hp;
+        }
+      };
+    }
+    function equipCloak(level: number, equipmentHp=0) {
       if (!active() || !Number.isSafeInteger(level) || level < 1) return false;
-      row.maxHp = playerMaxHp(level, true);
+      row.maxHp = playerMaxHp(level, true, equipmentHp);
       return heal(CLOAK_HP_BONUS);
     }
     function levelUp(levels: number) {
@@ -57,10 +72,10 @@ export function createPlayerVitals(arena: CpuArena) {
       row.maxMp += levels * 5;
       return refill();
     }
-    function restore(level: number, outfit: boolean, hp: number, mp: number) {
+    function restore(level: number, outfit: boolean, hp: number, mp: number, equipmentHp=0) {
       if (!active() || !Number.isSafeInteger(level) || level < 1 || !Number.isFinite(hp) || !Number.isFinite(mp))
         return false;
-      Object.assign(row, restoredVitals(level, outfit, hp, mp));
+      Object.assign(row, restoredVitals(level, outfit, hp, mp, equipmentHp));
       return true;
     }
     function debugSet(field: keyof PlayerVitals, value: number) {
@@ -76,7 +91,7 @@ export function createPlayerVitals(arena: CpuArena) {
       return true;
     }
     return Object.freeze({
-      active, read, damage, spendMana, regenerate, heal, refill, equipCloak, levelUp, restore, debugSet, debugHealth,
+      active, read, damage, spendMana, regenerate, heal, refill, equipHealth, equipCloak, levelUp, restore, debugSet, debugHealth,
     });
   }
   function dispose() {

@@ -10,7 +10,7 @@ import { createMonsterDrops, type DropContext } from './pickupRewards';
 import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
-  ['actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
+  ['progression','actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
     'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'addShake', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
     'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
@@ -22,6 +22,7 @@ export function createInjuryAndLoot(
   session: Pick<
     PlayState,
     | 'actions'
+    | 'progression'
     | 'gear'
     | 'particles'
     | 'pages'
@@ -106,7 +107,7 @@ export function createInjuryAndLoot(
     m: Readonly<Monster>,
     dmg: number,
     source: 'sword' | 'fire' | 'ice' | 'skill',
-    opts: ImpactOptions = {},
+    opts: ImpactOptions & {practice?:import('../../progression').PracticeAction} = {},
   ): number | 'queued' | null {
     const scene = listeners;
     if (!scene || m.dead || !Number.isFinite(dmg) || dmg <= 0 ||
@@ -128,6 +129,7 @@ export function createInjuryAndLoot(
     dmg = amount;
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision, ...(opts.launch && {launch:true}) })) return null;
+    if (opts.practice) session.progression?.training.credit(opts.practice);
     if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
     const note = impact.defeat && !session.valley ? session.pages?.observe(m.kind) : undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
@@ -306,6 +308,7 @@ export function createInjuryAndLoot(
     }
     if (impact.lethal) {
       session.particles?.stopCharge?.();
+      session.progression?.training.clear();
       session.mode = 'dead';
       session.deathT = 0;
       session.deathInDungeon = session.inDungeon;

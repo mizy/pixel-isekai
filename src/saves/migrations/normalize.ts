@@ -1,4 +1,4 @@
-import {isBrushTone,readLoadouts} from '../../data';
+import {readPractice,isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
 import { normalizeGarden } from './garden';
 import { type OutfitId } from '../../data';
@@ -64,6 +64,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     hp: num(p.hp, fromV1 ? 110 : 60, 1, 1e5),
     mp: num(p.mp, 30, 0, 1e5),
   };
+  const practice=readPractice(raw.practice,d.player.level);
+  if (practice) d.practice=practice;
   d.skillPoints = int(raw.skillPoints, 0, 0, 999);
   const sk = rec(raw.skills);
   d.skills = {

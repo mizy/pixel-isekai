@@ -156,3 +156,29 @@ test('旧档衣裤按真实槽号分开穿脱，跨栏撤销分解且不改护�
   assert.equal(g.equipment.outfit,original.equipment.outfit);
   assert.deepEqual(g.equipment.kit.items,kit.items);
 });
+
+test('穿衣与强化只改变生命上限，卸衣不回血，写盘失败还原被截断的当前血量',t=>{
+  const {g,tap}=menu(t);
+  const base=g.player.maxHp;
+  tap(300,180);tap(300,125);
+  tap(288,185);
+  assert.equal(g.player.maxHp,base+4);
+  assert.equal(g.player.hp,base);
+  tap(300,230);tap(350,125);
+  tap(300,230);tap(350,125);
+  assert.equal(g.player.maxHp,base+12);
+  assert.equal(g.player.hp,base);
+  assert.equal(g.buildInventory().attributes.vitality,3);
+  g.vitals.refill();
+  g.slots={writeSlot:()=>false};
+  tap(288,185);
+  assert.match(g.panelMsg,/保存失败/);
+  assert.equal(g.equipment.kit.armor,1);
+  assert.deepEqual([g.player.hp,g.player.maxHp],[base+12,base+12]);
+  g.slots={writeSlot:()=>true};
+  tap(288,185);
+  assert.deepEqual([g.player.hp,g.player.maxHp],[base,base]);
+  for(let i=0;i<3;i++){tap(288,185);tap(288,185)}
+  assert.deepEqual([g.player.hp,g.player.maxHp],[base,base]);
+  assert.equal(g.buildInventory().attributes.vitality,0);
+});

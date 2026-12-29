@@ -24,7 +24,7 @@
 
 每次创建玩家时独立调用 `createProgression()`。应用通过 getter 读取 `progression.read()`，玩家视图只读暴露 `ExperienceSnapshot` 的 level、exp、expNext。快照、技能等级表和技能栏均冻结。重开时重置旧实例并随玩家替换，旧命令无法写入新局。实例没有外部监听器。
 
-- 一级门槛固定为 40，二级起为 `30 + level * 18`。存档仍只保存等级和当前经验。读档调用 `restore({ level, exp, skills, skillPoints, skillSlots })`，按等级重算门槛。旧档一级 40–47 点经验转为二级 0–7 点，并补一个技能点。按新等级恢复生命、法力上限，保留存档当前值，不重放升级反馈。仅恢复技能时保留现有等级和经验。
+- 一级门槛固定为 40，二级起为 `30 + level * 18`。经验曲线只持久化等级和当前经验，习惯记录独立保存。读档调用 `restore({ level, exp, skills, skillPoints, skillSlots })`，按等级重算门槛。旧档一级 40–47 点经验转为二级 0–7 点，并补一个技能点。按新等级恢复生命、法力上限，保留存档当前值，不重放升级反馈。仅恢复技能时保留现有等级和经验。
 - `createAdvancement` 调用 `const plan = progression.prepareExperience(107)`。新局下 `plan.levels` 为 2。若有升级，应用先调用 `vitals.levelUp(plan.levels)`，失败就丢弃计划。成功后同步调用 `plan.commit()`，一次提交等级、余量、门槛与每级一点奖励，再逐级播放反馈。负数或非安全整数经验抛出 RangeError，重复或过期提交抛错，均不写入。
 
 - `progression.assign('jumpSlash', 0, access)` 和 `progression.upgrade('fire', access)` 复用上述计划。只有成功才替换快照，升级同时扣点和加级。技能上限统一取 SKILL_MAX_RANK。旧技能栏保留原值，调用方重新读取最新快照。
@@ -41,3 +41,9 @@ allocate(key, access) 对 power、guard 和技能复用等级与点数检查，�
 ### 横屏战斗界面
 
 恢复技能时用 combatSlots，画笔可升级但装槽返回 fixed。
+
+### 习惯成长
+
+每位玩家一个 `training`。动作开始时生成一个不可变的 `practiceAction`，多目标挥击、分裂弹、举盾或星辉各自复用同一个对象。只在提交伤害或确认防护成功后调用 `training.credit(action)`。本局按对象身份去重，每次实际挥击按出手秒数乘 10 取整，限 1–6。战技、法术和防守每次 6，同一方向每场至多 12。当前只计会造成真实效果的动作，不含药水、被动伤害与纯演出。护盾先于举盾结算，已经无敌时的闪避不冒领。
+
+例如先用 `training.credit(practiceAction('weapon', .3))` 记录一次有效普攻，再调用 `prepareExperience(18).commit()`。仅正经验且有样本时写入一场，跨级只记一次。读档、离场清除未结动作。换槽只恢复技能字段，不能清掉同场样本。存档、切换装备和撤销预览本身不产生贡献。已结算历史只保留最近六场。每场按贡献比例投一票，基础点数与被动等级不变。公式见[成长计算](data.md#成长计算)。

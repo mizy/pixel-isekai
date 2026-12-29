@@ -145,6 +145,7 @@ export interface Landmark {
 
 export interface PlayerState extends PlayerVitals, PlayerMotion, ExperienceSnapshot {
   phase: number;
+  readonly growth?: import('../../data').PracticeGrowth;
   readonly attackCd: number;
   readonly castCd: number;
   readonly rewriteCd: number;

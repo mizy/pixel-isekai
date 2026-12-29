@@ -80,3 +80,5 @@ SaveData.garden 可选，类型取自 data.GardenSave。normalizeSave 只接受�
 河谷存档的可选 studio 字段标识厅室，旧档无字段时仍处河谷。已过关页与唯一结局独立校验。equipment.loadouts 仅恢复仍可用的实例编号，不按同名替换。
 
 equipment.tone 和 loadouts 各项的 tone 可省略，旧档按 neutral 处理。shelter 和 bind 为另两种合法值。非法当前值回到均衡，非法方案单独剔除，防止错误替换。
+
+可选 practice 保存起算等级 from、有效遭遇计数 encounters 和最近六场 recent。缺失或整个字段非法时以恢复后的等级起算，保留技能和原余额，不追溯奖励。派生比例、伤害加成、未结动作及弹体身份不落盘。

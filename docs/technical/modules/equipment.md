@@ -61,9 +61,9 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 
 装备域在普通长枪与再铸武器实例上保存可选的 `locked: true`。旧档缺省为未锁定，狼牙和基础款本身不可拆。面板通过 `gear.isLocked(serial)` 查询，应用在稳定帧核对选择和快照，再调用 `gear.setLocked(serial, true)`，保存失败恢复快照。显式传目标值可避免重复请求反转锁定状态。锁定不阻止换装和强化，分解预览由装备域拒绝，状态变更会使旧确认失效。锁随实例消失，空槽复用不继承。
 
-### 战装与传奇
+### 衣裤与传奇
 
-`workshop.ts` 私有。每局 createEquipment 独占六格、甲戒穿戴、印记及确认状态。gear.collectKit(style, draw) 处理首领掉落。gear.selectKit(2) 后可查询 gear.kitView(gel)，确认后调用 gear.workOnKit(action, draw, marked)。返回空串表示成功。预览绑定原快照，切换、还原和换局清理确认。应用负责预算和持久化。
+`workshop.ts` 私有。每局 createEquipment 独占六格、衣裤穿戴、印记及确认状态。gear.collectKit(style, draw) 处理首领掉落。gear.selectKit(2) 后可查询 gear.kitView(gel)，确认后调用 gear.workOnKit(action, draw, marked)。返回空串表示成功。预览绑定原快照，切换、还原和换局清理确认。应用负责预算和持久化。
 
 ### P2 猎装实例
 
@@ -74,3 +74,9 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 setLoadout 和 useLoadout 按 A/B 保存或恢复武器实例、衣裤和三技能引用。readLoadouts 每次重建时验证归属，拆解清除引用。技能合法性、写盘失败回滚由应用协调，装备不直接修改技能。
 
 画笔随 A/B 的实例引用和技能一起保存。setBrushTone 调整当前画法，setLoadout 保存，useLoadout 恢复。切换不重算已存在的屏障或冷却，不消耗材料。
+
+### 实际属性和掉落
+
+`equipmentAttributes(kit, weapon)` 只读展示已结算的武器、衣裤、套装贡献。力量对应普攻加值，敏捷对应相对同型号基础出手速度的百分位差，智力对应火球加值。调用方不能把展示值再次加入攻击。衣服的体质与裤子的幸运分别为该件等级 + 1，未穿为 0。`clothingBenefits(kit)` 提供生命上限、步速和掉落修正，可与鞋和披风叠加，切装不叠加旧装备。
+
+只有获得随机猎装并入栏时，`rollHuntWeapon(source, draw, luck)` 将稀有档最高的 0–3 张品质签转给史诗档。传奇、其他奖励与直接掉落概率独立。取整后每档按百分之一为单位。`scripts/balance/kit.mjs` 按合法穿戴枚举，`tests/integration/hunt.test.mjs` 覆盖两类来源的全部 100 张签。

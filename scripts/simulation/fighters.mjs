@@ -110,6 +110,7 @@ export function battleHost(g) {
       dmg = Math.min(receipt.damage, before);
       if (receipt.lethal) monsters.defeat(b, true);
     }
+    if (dmg>0 && a.human && options.practice) a.fighter.practiceHit(options.practice);
     if (hammer) {
       const { arc, shake } = hammerContact(a, b);
       g.event('arc', a, b, arc);
@@ -148,7 +149,10 @@ export function battleHost(g) {
     if (result && result !== 'accepted') g.event('rejected', a, null, { id: action, result });
   }
   function dispose() {
-    for (const a of g.units) a.fighter?.dispose();
+    for (const a of g.units) {
+      if (a.practice) a.stats.contribution=a.fighter.contribution();
+      a.fighter?.dispose();
+    }
     reserved.clear();
     monsters.releaseAll();
   }
