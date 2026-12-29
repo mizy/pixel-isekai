@@ -12,7 +12,7 @@ type Rect = readonly [number,number,number,number];
 type Placement = Readonly<{id:string;art?:string;at:Point;scale?:number;top?:readonly Placement[]}>;
 // A visual variant never changes a physical prop ID or owner footprint.
 const visualId=(p:Placement)=>p.art??p.id;
-type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean}>;
+type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean;forgeNear?:boolean}>;
 export type InteriorArtLayout = Readonly<{
  id:InteriorId;scope:string;logicalTileSize:number;hdScale:number;canvasSize:Point;previewOffset:Point;floor:Rect;door:Readonly<{at:Point;width:number}>;entry:Point;service:Point;actors:Readonly<Record<string,Point>>;
  walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];
@@ -63,13 +63,41 @@ function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,l
  put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
  rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs)put(c,images,visualId(d),...d.at,d.scale??1);
 }
+/** Local material motion only; no game/interaction state, and no new light
+ * sources in the world. The armillary's little brass rings pivot separately
+ * while the stone pedestal and physical foot remain perfectly still. */
+function armillary(c:CanvasRenderingContext2D,a:InteriorArtImage,x:number,y:number,s:number,t:number){
+ const w=a.logicalWidth,h=a.logicalHeight,left=x-a.anchor.x*s,top=y-a.anchor.y*s;
+ const cut=a.pad+Math.round(a.artHeight*.69),px=w*s/2,py=(a.pad+a.artHeight*.30)*s;
+ c.drawImage(a.img,0,(cut-1)*3,w*3,(h-cut+1)*3,left,top+(cut-1)*s,w*s,(h-cut+1)*s);
+ c.save();c.translate(left+px,top+py);c.rotate(Math.sin(t*Math.PI/2)*.11);
+ c.drawImage(a.img,0,0,w*3,cut*3,-px,-py,w*s,cut*s);c.restore();
+}
+function propMotion(c:CanvasRenderingContext2D,id:string,x:number,y:number,motion:InteriorArtMotion){
+ if(id==='smithy_v2_hearth'){
+  c.save();
+  for(let i=0;i<(motion.forgeNear?5:3);i++){
+   const p=(motion.time*.9+i/5)%1;
+   c.globalAlpha=(motion.forgeNear?.8:.57)*(1-p);c.fillStyle=i%2?'#ffd18a':'#ff953e';
+   c.fillRect(Math.round(x+(i-2)*2+Math.sin(p*4+i)),Math.round(y-13-p*9),1,2);
+  }
+  c.restore();
+ }else if(id==='tower_v2_crystal'){
+  const pulse=(Math.sin(motion.time*Math.PI/2)+1)/2;
+  c.save();c.globalAlpha=.24*Math.pow(pulse,3);c.fillStyle='#d7ffff';
+  c.fillRect(x-2,y-37,2,5);c.fillRect(x+4,y-31,1,3);c.restore();
+ }
+}
 /** Blend caller-supplied visual actor nodes with room props by foot Y. No actor
  * enumeration, animation, physics or game state ownership here. */
 function paintInteriorFurnishings(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,actors:readonly InteriorArtActor[]=[],motion?:InteriorArtMotion):void{
  const nodes=[...layout.props.map(p=>({y:p.at[1],prop:p})),...actors.map(actor=>({y:actor.y,actor}))];
  for(const n of nodes.sort((a,b)=>a.y-b.y)){
   if('actor'in n){n.actor.paint(c);continue;}
-  const p=n.prop,[x,y]=p.at,s=p.scale??1,id=visualId(p),a=asset(images,id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');put(c,images,id,x,y,s);
+  const p=n.prop,[x,y]=p.at,s=p.scale??1,id=visualId(p),a=asset(images,id);oval(c,x,y-1,a.artWidth*.36*s,4,'#44292d4d');
+  if(id==='tower_v2_armillary'&&motion)armillary(c,a,x,y,s,motion.time);
+  else put(c,images,id,x,y,s);
+  if(motion)propMotion(c,id,x,y,motion);
   for(const t of p.top??[]){
    const tid=visualId(t);
    if(tid==='guild_v2_desk_bell'&&motion?.receptionNear){

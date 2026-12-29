@@ -4,7 +4,7 @@
   "scope": "static-art-only",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "090d425e728070f28ec58a6417cc5cc36a20533f963e7747f53325646dd1830b",
+  "layoutSha256": "52d3f089df0ad77a240dedee19f08c46fde3f00bebb26d5264da0a6611be4782",
   "assets": [
     {
       "id": "column",
@@ -41,23 +41,6 @@
       "bytes": 188
     },
     {
-      "id": "tower_armillary",
-      "file": "tower_armillary.webp",
-      "logicalWidth": 40,
-      "logicalHeight": 53,
-      "artWidth": 36,
-      "artHeight": 49,
-      "pad": 2,
-      "anchor": {
-        "x": 20,
-        "y": 51
-      },
-      "kind": "furniture",
-      "sourceSha256": "c0619dddccf7a68dc9a913dda985870725af945de2dab77b634523350ad93fb4",
-      "sha256": "66245165fa16e4f675f2e8d39fce55c970609d46fc3e55eb2f0b5386ae24143b",
-      "bytes": 21542
-    },
-    {
       "id": "tower_celestial_relief",
       "file": "tower_celestial_relief.webp",
       "logicalWidth": 32,
@@ -73,23 +56,6 @@
       "sourceSha256": "177f9ddc7f3d70950fff6772c24ccd036c2254d870921859e19373e2b1858b71",
       "sha256": "89c99832e335a8d09b647121885d53a4978959306fa806bdd45518f7e970428c",
       "bytes": 13138
-    },
-    {
-      "id": "tower_crystal_pedestal",
-      "file": "tower_crystal_pedestal.webp",
-      "logicalWidth": 28,
-      "logicalHeight": 51,
-      "artWidth": 24,
-      "artHeight": 47,
-      "pad": 2,
-      "anchor": {
-        "x": 14,
-        "y": 49
-      },
-      "kind": "furniture",
-      "sourceSha256": "f64283eb47e1dff9f372d25ac87afceddff3977cb127fb7b0afa0a83c52226b3",
-      "sha256": "32c108e9f8621e8ab6155b7f961b82d168b7ed65226fa6e3928f7ca7d46ec0be",
-      "bytes": 15596
     },
     {
       "id": "tower_crystal_tray",
@@ -126,23 +92,6 @@
       "bytes": 8078
     },
     {
-      "id": "tower_open_spellbook",
-      "file": "tower_open_spellbook.webp",
-      "logicalWidth": 28,
-      "logicalHeight": 20,
-      "artWidth": 24,
-      "artHeight": 16,
-      "pad": 2,
-      "anchor": {
-        "x": 14,
-        "y": 18
-      },
-      "kind": "prop",
-      "sourceSha256": "bec1c8d73c9863974a4f98b63a30f3b1fd6d88247c599bcf3100074cd732d776",
-      "sha256": "d52c40a25706d488e23c3d5289363f06aa559423d210edac816d4a437039ea75",
-      "bytes": 7076
-    },
-    {
       "id": "tower_quill_scroll",
       "file": "tower_quill_scroll.webp",
       "logicalWidth": 22,
@@ -177,23 +126,6 @@
       "bytes": 11892
     },
     {
-      "id": "tower_spellbook_shelf",
-      "file": "tower_spellbook_shelf.webp",
-      "logicalWidth": 49,
-      "logicalHeight": 61,
-      "artWidth": 45,
-      "artHeight": 57,
-      "pad": 2,
-      "anchor": {
-        "x": 24,
-        "y": 59
-      },
-      "kind": "furniture",
-      "sourceSha256": "0e114a77767801fea9b846d2c7b2db96f923eb27ab9742517fac9d8910c27a60",
-      "sha256": "86aeea17804d84497e9579c7884b33375458e1669987fd16e5fa0cc55e7256b2",
-      "bytes": 39264
-    },
-    {
       "id": "tower_study_table",
       "file": "tower_study_table.webp",
       "logicalWidth": 68,
@@ -226,6 +158,74 @@
       "sourceSha256": "e0cbec2693cde86ed7bfcb12d2f4ab6e64bc9e47ca1c997fd9c94c8b1a8c426d",
       "sha256": "b9f8059bf9bd534ebe59ea515f2781428b2b0be2677f03b90e8095a4085c6ba7",
       "bytes": 19634
+    },
+    {
+      "id": "tower_v2_armillary",
+      "file": "tower_v2_armillary.webp",
+      "logicalWidth": 40,
+      "logicalHeight": 52,
+      "artWidth": 36,
+      "artHeight": 48,
+      "pad": 2,
+      "anchor": {
+        "x": 20,
+        "y": 50
+      },
+      "kind": "furniture",
+      "sourceSha256": "de0a05f85e41150b3ce24218d3eb3a06f5a99c379d3bf3ce5db1e8d73ed31906",
+      "sha256": "e6b30c2fd5b077d59d102adc8a6463203bf7d12b665780b720069819ee89e9a1",
+      "bytes": 22742
+    },
+    {
+      "id": "tower_v2_bookshelf",
+      "file": "tower_v2_bookshelf.webp",
+      "logicalWidth": 49,
+      "logicalHeight": 57,
+      "artWidth": 45,
+      "artHeight": 53,
+      "pad": 2,
+      "anchor": {
+        "x": 24,
+        "y": 55
+      },
+      "kind": "furniture",
+      "sourceSha256": "ad85db105d2d3f1850b356f5590e451b57e126df39eb2e95f4994f77255886a9",
+      "sha256": "b458830811f910a6289c47b14e9a19836f54ea608108a86c5427cceb3dc155fe",
+      "bytes": 36016
+    },
+    {
+      "id": "tower_v2_crystal",
+      "file": "tower_v2_crystal.webp",
+      "logicalWidth": 24,
+      "logicalHeight": 51,
+      "artWidth": 20,
+      "artHeight": 47,
+      "pad": 2,
+      "anchor": {
+        "x": 12,
+        "y": 49
+      },
+      "kind": "furniture",
+      "sourceSha256": "a49cba8481d9d2f9e49eff896aa2f7ca99b9a4a31be0d13f831521008efe693c",
+      "sha256": "870acac7521dee316928e29934a7cba899fd6d041094c3cc1d9e241808fcce48",
+      "bytes": 13428
+    },
+    {
+      "id": "tower_v2_open_tome",
+      "file": "tower_v2_open_tome.webp",
+      "logicalWidth": 28,
+      "logicalHeight": 20,
+      "artWidth": 24,
+      "artHeight": 16,
+      "pad": 2,
+      "anchor": {
+        "x": 14,
+        "y": 18
+      },
+      "kind": "prop",
+      "sourceSha256": "6469998bf38ab633a06786bc4e743f24d52c99117dadaba157ecbe46c8b44025",
+      "sha256": "eec3a16b3330a9855b091fdd7fde82005fb8790152ba574987e6d8e723fabe76",
+      "bytes": 6642
     },
     {
       "id": "tower_vial_shelf",

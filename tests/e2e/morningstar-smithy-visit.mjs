@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 // Run against a local production preview. Pass width and optionally a previous exported game slot.
 const base=process.argv[4]??'http://localhost:5184/';
 const dir='.verify/smithy';
@@ -91,6 +92,13 @@ try{
   await act();await mode('dialogue');await dialogue();await mode('forge');const opened=await shot('geln-forge');assert.equal(opened.coin,paid.coin);await closeForge();
  }
  await walk(71,166);const forge=await shot('hearth');assert.match(forge.prompt,/铁匠铺熔炉/);
+ const artView=await page.evaluate(()=>{const g=window.__pixelIsekai.game;return {w:g.viewW,h:g.viewH}});
+ const artCanvas=await page.locator('#game-canvas-webgpu').boundingBox(),ax=(320-artView.w)/2,ay=(256-artView.h)/2;
+ const clip={x:Math.floor((53-ax)*artCanvas.width/artView.w+artCanvas.x),y:Math.floor((112-ay)*artCanvas.height/artView.h+artCanvas.y),width:Math.ceil(37*artCanvas.width/artView.w),height:Math.ceil(27*artCanvas.height/artView.h)};
+ const materialFrames=[];for(let i=0;i<4;i++){await sleep(220);const pixels=await page.screenshot({path:out+'-material-'+i+'.png',clip});materialFrames.push(createHash('sha256').update(pixels).digest('hex'));}
+ assert.ok(new Set(materialFrames).size>=2,'actual workshop/tower material animation pixels must differ');
+ trace.push({name:'material-motion',frames:materialFrames,clip});
+
  await act();await mode('forge');const forged=await shot('forge-ui');assert.equal(forged.coin,home.coin-(old?0:12));assert.equal(forged.ink,home.ink);await closeForge();
  await walk(232,194);await shot('workbench');await walk(168,172);
  const saved=await shot('save');await reload();const loaded=await shot('loaded');

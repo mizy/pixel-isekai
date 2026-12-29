@@ -27,7 +27,8 @@ export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
   // Mirrors the real reception approach; a cosmetic bell reacts to nearby
   // player feet without introducing a second service or gameplay state.
   const receptionNear=room.id==='morningstar-guild'&&s.player.y>=sy-13&&Math.hypot(s.player.x-sx,s.player.y-sy)<=27;
-  paintInteriorArt(ctx,art,room,actors,{time:s.time,receptionNear});
+  const forgeNear=room.id==='morningstar-smithy'&&Math.hypot(s.player.x-room.forge[0],s.player.y-room.forge[1])<=23;
+  paintInteriorArt(ctx,art,room,actors,{time:s.time,receptionNear,forgeNear});
   if(room.id==='moon-deer-tavern'){const [rx,ry]=room.actors.rosa;drawText(ctx,'罗莎 · 热汤',rx,ry-42,9,'#ffedbf','center',700);}
   else if(room.id==='morningstar-guild'){const [mx,my]=room.actors.mira;drawText(ctx,'米拉 · 接待',mx,my-42,9,'#ffedbf','center',700);}
   else if(room.id==='morningstar-smithy'){const [gx,gy]=room.actors.geln;drawText(ctx,'格伦 · 铁匠',gx,gy-42,9,'#ffedbf','center',700);}

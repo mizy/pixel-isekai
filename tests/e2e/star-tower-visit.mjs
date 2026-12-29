@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 // Run against a local production preview. Pass width and optionally a previous exported game slot.
 const base=process.argv[4]??'http://localhost:5184/';
 const dir='.verify/tower';
@@ -89,6 +90,13 @@ try{
  const home=await shot('door');assert.match(home.prompt,/进入星辉魔法塔/);await act();
  const start=await shot('inside');assert.equal(start.area,'star-tower');assert.equal(start.art,23);
  await walk(196,178);const before=await shot('luna');assert.match(before.prompt,/露娜/);
+ const artView=await page.evaluate(()=>{const g=window.__pixelIsekai.game;return {w:g.viewW,h:g.viewH}});
+ const artCanvas=await page.locator('#game-canvas-webgpu').boundingBox(),ax=(320-artView.w)/2,ay=(256-artView.h)/2;
+ const clip={x:Math.floor((232-ax)*artCanvas.width/artView.w+artCanvas.x),y:Math.floor((91-ay)*artCanvas.height/artView.h+artCanvas.y),width:Math.ceil(42*artCanvas.width/artView.w),height:Math.ceil(36*artCanvas.height/artView.h)};
+ const materialFrames=[];for(let i=0;i<4;i++){await sleep(220);const pixels=await page.screenshot({path:out+'-material-'+i+'.png',clip});materialFrames.push(createHash('sha256').update(pixels).digest('hex'));}
+ assert.ok(new Set(materialFrames).size>=2,'actual workshop/tower material animation pixels must differ');
+ trace.push({name:'material-motion',frames:materialFrames,clip});
+
  if(!old)assert.equal(before.fire,false);
  await act();await mode('dialogue');await shot('lesson');await dialogue();await mode('play');
  const learned=await shot('learned');assert.equal(learned.fire,true);assert.deepEqual([learned.coin,learned.ink,learned.stage],[home.coin,home.ink,home.stage]);
