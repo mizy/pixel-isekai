@@ -1,10 +1,12 @@
 // 腐朽地牢内部：小型独立区域（入口大厅 → 囚牢回廊 → 王座石室），全部运行时程序化像素绘制
 import { TILE } from '../../data';
 import type { Lamp, MonsterKind } from '../../data';
+import type { EnvAssets } from '../../assets';
 import { tileCollision } from '../collision/tiles';
 import { readonlyRecords } from '../generation/records';
 import { masonry, type Paint } from './masonry';
 import { paintDungeonInterior } from './interior-art';
+import { paintDungeonLife } from './dungeon-life-art';
 import { brazier, prison, remains, stairs } from './relics';
 import { regalia } from './regalia';
 
@@ -180,7 +182,7 @@ export function createDungeonQuery() {
   });
 }
 
-export function createDungeon(): DungeonData {
+export function createDungeon(env:EnvAssets|null=null): DungeonData {
   const { query, solid, moveWithCollision } = dungeonLayout();
   const { width: WIDTH, height: HEIGHT, bossSpawn, exit } = query;
   const lamps: Lamp[] = [];
@@ -200,6 +202,7 @@ export function createDungeon(): DungeonData {
   };
   masonry(paint, GW, GH, openAt);
   paintDungeonInterior(paint, openAt);
+  paintDungeonLife(ctx,openAt,env);
   stairs(paint, Math.round(exit.x), Math.round(exit.y));
   prison(paint);
   regalia(paint, Math.round(bossSpawn.x), Math.round(bossSpawn.y));

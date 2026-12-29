@@ -1,0 +1,842 @@
+{
+  "results": [
+    {
+      "width": 568,
+      "height": 320,
+      "assets": {
+        "renderer": "webgpu",
+        "loaded": 9,
+        "lamps": 12,
+        "rooms": [
+          {
+            "name": "入口大厅",
+            "x": 32,
+            "y": 96,
+            "w": 144,
+            "h": 144
+          },
+          {
+            "name": "囚牢回廊",
+            "x": 208,
+            "y": 48,
+            "w": 144,
+            "h": 240
+          },
+          {
+            "name": "王座石室",
+            "x": 384,
+            "y": 32,
+            "w": 112,
+            "h": 272
+          }
+        ],
+        "canvas": [
+          512,
+          320
+        ],
+        "exit": {
+          "x": 57.6,
+          "y": 168
+        },
+        "spawn": {
+          "x": 91.2,
+          "y": 168
+        }
+      },
+      "trace": [
+        {
+          "tx": 4,
+          "tz": 10,
+          "end": {
+            "x": 73.9999999999999,
+            "y": 168,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": true,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 2
+        },
+        {
+          "tx": 6,
+          "tz": 10,
+          "end": {
+            "x": 101.99999999999996,
+            "y": 168,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        },
+        {
+          "tx": 11,
+          "tz": 10,
+          "end": {
+            "x": 190.74988976823187,
+            "y": 167.47602460099398,
+            "hp": 45,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 10
+        },
+        {
+          "tx": 14,
+          "tz": 10,
+          "end": {
+            "x": 234.1468352576429,
+            "y": 167.987844993995,
+            "hp": 52,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 5
+        },
+        {
+          "tx": 15,
+          "tz": 5,
+          "end": {
+            "x": 248.0652059548474,
+            "y": 86.07820314911024,
+            "hp": 42,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 12
+        },
+        {
+          "tx": 19,
+          "tz": 15,
+          "end": {
+            "x": 311.874343298302,
+            "y": 250.16858564137218,
+            "hp": 33,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 28
+        },
+        {
+          "tx": 21,
+          "tz": 10,
+          "end": {
+            "x": 344.02799623998817,
+            "y": 170.23262775907054,
+            "hp": 44,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 14
+        },
+        {
+          "tx": 23,
+          "tz": 10,
+          "end": {
+            "x": 378.03019404941455,
+            "y": 167.04544008920084,
+            "hp": 51,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        },
+        {
+          "tx": 21,
+          "tz": 10,
+          "end": {
+            "x": 343.9530660880385,
+            "y": 166.0806745404169,
+            "hp": 51,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        },
+        {
+          "tx": 14,
+          "tz": 10,
+          "end": {
+            "x": 234.36916921856428,
+            "y": 167.95938337859232,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 14
+        },
+        {
+          "tx": 6,
+          "tz": 10,
+          "end": {
+            "x": 106.17009330498861,
+            "y": 168.0015719317606,
+            "hp": 51,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 16
+        },
+        {
+          "tx": 4,
+          "tz": 10,
+          "end": {
+            "x": 73.77009333929607,
+            "y": 168.00008095380997,
+            "hp": 51,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": true,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        }
+      ],
+      "shots": [
+        {
+          "label": "entry-stairs",
+          "x": 91.2,
+          "y": 168,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "actual-exit-indicator",
+          "x": 73.9999999999999,
+          "y": 168,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": true,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "hall-low-health",
+          "x": 101.99999999999996,
+          "y": 168,
+          "hp": 20,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "first-corridor",
+          "x": 190.74988976823187,
+          "y": 167.47602460099398,
+          "hp": 45,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-front",
+          "x": 234.1468352576429,
+          "y": 167.987844993995,
+          "hp": 52,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-bars-north",
+          "x": 248.0652059548474,
+          "y": 86.07820314911024,
+          "hp": 42,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-turn-south",
+          "x": 311.874343298302,
+          "y": 250.16858564137218,
+          "hp": 33,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-corridor",
+          "x": 344.02799623998817,
+          "y": 170.23262775907054,
+          "hp": 44,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "throne-threshold",
+          "x": 378.03019404941455,
+          "y": 167.04544008920084,
+          "hp": 51,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "threshold-retreat",
+          "x": 343.9530660880385,
+          "y": 166.0806745404169,
+          "hp": 51,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "actual-return",
+          "x": 5096,
+          "y": 2553.6,
+          "hp": 51,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "inDungeon": false,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "assets": {
+        "renderer": "webgpu",
+        "loaded": 9,
+        "lamps": 12,
+        "rooms": [
+          {
+            "name": "入口大厅",
+            "x": 32,
+            "y": 96,
+            "w": 144,
+            "h": 144
+          },
+          {
+            "name": "囚牢回廊",
+            "x": 208,
+            "y": 48,
+            "w": 144,
+            "h": 240
+          },
+          {
+            "name": "王座石室",
+            "x": 384,
+            "y": 32,
+            "w": 112,
+            "h": 272
+          }
+        ],
+        "canvas": [
+          512,
+          320
+        ],
+        "exit": {
+          "x": 57.6,
+          "y": 168
+        },
+        "spawn": {
+          "x": 91.2,
+          "y": 168
+        }
+      },
+      "trace": [
+        {
+          "tx": 4,
+          "tz": 10,
+          "end": {
+            "x": 74.39999999999992,
+            "y": 168,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": true,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 2
+        },
+        {
+          "tx": 6,
+          "tz": 10,
+          "end": {
+            "x": 101.99999999999997,
+            "y": 168,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        },
+        {
+          "tx": 11,
+          "tz": 10,
+          "end": {
+            "x": 190.73380079713783,
+            "y": 167.49452219697073,
+            "hp": 45,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 10
+        },
+        {
+          "tx": 14,
+          "tz": 10,
+          "end": {
+            "x": 234.13096415111812,
+            "y": 167.98799630832352,
+            "hp": 52,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 5
+        },
+        {
+          "tx": 15,
+          "tz": 5,
+          "end": {
+            "x": 248.23110030404538,
+            "y": 81.28523498721218,
+            "hp": 42,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 12
+        },
+        {
+          "tx": 19,
+          "tz": 15,
+          "end": {
+            "x": 311.6684312549472,
+            "y": 250.34894352322144,
+            "hp": 33,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 29
+        },
+        {
+          "tx": 21,
+          "tz": 10,
+          "end": {
+            "x": 345.2029880651529,
+            "y": 169.78780650841531,
+            "hp": 44,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 14
+        },
+        {
+          "tx": 23,
+          "tz": 10,
+          "end": {
+            "x": 377.3929648984938,
+            "y": 166.8554860756055,
+            "hp": 51,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        },
+        {
+          "tx": 21,
+          "tz": 10,
+          "end": {
+            "x": 343.4619723156374,
+            "y": 166.2467159895979,
+            "hp": 51,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        },
+        {
+          "tx": 14,
+          "tz": 10,
+          "end": {
+            "x": 233.87552892998443,
+            "y": 167.97049848261761,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 14
+        },
+        {
+          "tx": 6,
+          "tz": 10,
+          "end": {
+            "x": 106.2755322217731,
+            "y": 167.9994823180859,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": false,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 16
+        },
+        {
+          "tx": 4,
+          "tz": 10,
+          "end": {
+            "x": 74.27553222541388,
+            "y": 167.9999648478422,
+            "hp": 60,
+            "maxHp": 60,
+            "area": "dungeon",
+            "mode": "play",
+            "inDungeon": true,
+            "exit": true,
+            "stage": 0,
+            "coin": 0,
+            "ink": 0
+          },
+          "steps": 4
+        }
+      ],
+      "shots": [
+        {
+          "label": "entry-stairs",
+          "x": 91.2,
+          "y": 168,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "actual-exit-indicator",
+          "x": 74.39999999999992,
+          "y": 168,
+          "hp": 60,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": true,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "hall-low-health",
+          "x": 101.99999999999997,
+          "y": 168,
+          "hp": 20,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "first-corridor",
+          "x": 190.73380079713783,
+          "y": 167.49452219697073,
+          "hp": 45,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-front",
+          "x": 234.13096415111812,
+          "y": 167.98799630832352,
+          "hp": 52,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-bars-north",
+          "x": 248.23110030404538,
+          "y": 81.28523498721218,
+          "hp": 42,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-turn-south",
+          "x": 311.6684312549472,
+          "y": 250.34894352322144,
+          "hp": 33,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "prison-corridor",
+          "x": 345.2029880651529,
+          "y": 169.78780650841531,
+          "hp": 44,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "throne-threshold",
+          "x": 377.3929648984938,
+          "y": 166.8554860756055,
+          "hp": 51,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "threshold-retreat",
+          "x": 343.4619723156374,
+          "y": 166.2467159895979,
+          "hp": 51,
+          "maxHp": 60,
+          "area": "dungeon",
+          "mode": "play",
+          "inDungeon": true,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        },
+        {
+          "label": "actual-return",
+          "x": 5096,
+          "y": 2553.6,
+          "hp": 51,
+          "maxHp": 60,
+          "area": "world",
+          "mode": "play",
+          "inDungeon": false,
+          "exit": false,
+          "stage": 0,
+          "coin": 0,
+          "ink": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "controlledEntranceAndHealth": true
+}
