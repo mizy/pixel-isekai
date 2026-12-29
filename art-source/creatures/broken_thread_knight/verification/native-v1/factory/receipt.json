@@ -1,0 +1,49 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "broken_thread_knight",
+        "actions": 10,
+        "checks": 1713,
+        "hits": [
+          {
+            "tick": 58,
+            "damage": 18,
+            "clip": "attack"
+          },
+          {
+            "tick": 196,
+            "damage": 18,
+            "clip": "attack"
+          }
+        ],
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "broken_thread_knight/bones-568.png": "499d3be77af8e2742c9d9f2e8c40585271dda27a89654600f23cfb2bb7e95bb4",
+    "broken_thread_knight/bones-844.png": "bfc8188eadf57ca4744de3b91729262504ddad1b0b065549a3ea9034e22067e4",
+    "broken_thread_knight/creature.json": "bc87c31d8e381f6655b68e85590b2f2d5a53a39e3eae11701e95e02cc42b4284",
+    "broken_thread_knight/duel.json": "79e81356ddb0297bf50673816b9389d90e6d37b8c3bb1ff4d138ff55fc85dbff",
+    "broken_thread_knight/fight-568.png": "1ca9ca2a0ab08acd6e3b4e7cf3d4ec364f3f282c726928a779ec009b67d6ab99",
+    "broken_thread_knight/fight-844.png": "d78284ec6b923167b7c9b1b344bb2c08edd156839108889c0a22486e84b6ecaa",
+    "broken_thread_knight/parts.png": "046a24c8115ab3cecc8651f614747c48f5a93b49cc2f925bb6583e1b9dff1552",
+    "broken_thread_knight/review-568.png": "e6e3b025f0c1cd04bed900676117ac65a8d95c53c8b1254145c260ba5653909f",
+    "broken_thread_knight/review-844.png": "4fafc7acb889d2b4d50cbd9e95a2fa942f483551ff2420d9cc311ab7096b9714",
+    "library.json": "d2f71c97be816100032ae855db048b767f1b629a39c9fe1e993ed5ef38e493d3",
+    "recipe.json": "c658540dd1fc5f5c8639fb4c19919905f444f60910535220eb04c06ee079e79f"
+  }
+}

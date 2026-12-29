@@ -1,0 +1,260 @@
+{
+  "batch": "dot-262-native-v1",
+  "itemId": "broken_thread_knight",
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "shots": [
+        {
+          "clip": "idle",
+          "frame": 8,
+          "file": "844-idle-8.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 0,
+          "file": "844-walk-0.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "file": "844-walk-4.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "file": "844-walk-12.png"
+        },
+        {
+          "clip": "windup",
+          "frame": 16,
+          "file": "844-windup-16.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 0,
+          "file": "844-attack-0.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 11,
+          "file": "844-attack-11.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 12,
+          "file": "844-attack-12.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 16,
+          "file": "844-attack-16.png"
+        },
+        {
+          "clip": "hurt",
+          "frame": 4,
+          "file": "844-hurt-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 4,
+          "file": "844-death-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 16,
+          "file": "844-death-16.png"
+        },
+        {
+          "clip": "miss",
+          "frame": 4,
+          "file": "844-miss-4.png"
+        },
+        {
+          "clip": "miss",
+          "frame": 20,
+          "file": "844-miss-20.png"
+        },
+        {
+          "clip": "parried",
+          "frame": 4,
+          "file": "844-parried-4.png"
+        },
+        {
+          "clip": "parried",
+          "frame": 24,
+          "file": "844-parried-24.png"
+        },
+        {
+          "clip": "front_guard",
+          "frame": 4,
+          "file": "844-front_guard-4.png"
+        },
+        {
+          "clip": "front_guard",
+          "frame": 16,
+          "file": "844-front_guard-16.png"
+        },
+        {
+          "clip": "rear_hit",
+          "frame": 4,
+          "file": "844-rear_hit-4.png"
+        },
+        {
+          "clip": "rear_hit",
+          "frame": 16,
+          "file": "844-rear_hit-16.png"
+        }
+      ],
+      "proof": [
+        {
+          "id": "broken_thread_knight",
+          "actions": 10,
+          "checks": 1713,
+          "hits": [
+            {
+              "tick": 58,
+              "damage": 18,
+              "clip": "attack"
+            },
+            {
+              "tick": 196,
+              "damage": 18,
+              "clip": "attack"
+            }
+          ],
+          "maxError": null
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "shots": [
+        {
+          "clip": "idle",
+          "frame": 8,
+          "file": "568-idle-8.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 0,
+          "file": "568-walk-0.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 4,
+          "file": "568-walk-4.png"
+        },
+        {
+          "clip": "walk",
+          "frame": 12,
+          "file": "568-walk-12.png"
+        },
+        {
+          "clip": "windup",
+          "frame": 16,
+          "file": "568-windup-16.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 0,
+          "file": "568-attack-0.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 11,
+          "file": "568-attack-11.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 12,
+          "file": "568-attack-12.png"
+        },
+        {
+          "clip": "attack",
+          "frame": 16,
+          "file": "568-attack-16.png"
+        },
+        {
+          "clip": "hurt",
+          "frame": 4,
+          "file": "568-hurt-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 4,
+          "file": "568-death-4.png"
+        },
+        {
+          "clip": "death",
+          "frame": 16,
+          "file": "568-death-16.png"
+        },
+        {
+          "clip": "miss",
+          "frame": 4,
+          "file": "568-miss-4.png"
+        },
+        {
+          "clip": "miss",
+          "frame": 20,
+          "file": "568-miss-20.png"
+        },
+        {
+          "clip": "parried",
+          "frame": 4,
+          "file": "568-parried-4.png"
+        },
+        {
+          "clip": "parried",
+          "frame": 24,
+          "file": "568-parried-24.png"
+        },
+        {
+          "clip": "front_guard",
+          "frame": 4,
+          "file": "568-front_guard-4.png"
+        },
+        {
+          "clip": "front_guard",
+          "frame": 16,
+          "file": "568-front_guard-16.png"
+        },
+        {
+          "clip": "rear_hit",
+          "frame": 4,
+          "file": "568-rear_hit-4.png"
+        },
+        {
+          "clip": "rear_hit",
+          "frame": 16,
+          "file": "568-rear_hit-16.png"
+        }
+      ],
+      "proof": [
+        {
+          "id": "broken_thread_knight",
+          "actions": 10,
+          "checks": 1713,
+          "hits": [
+            {
+              "tick": 58,
+              "damage": 18,
+              "clip": "attack"
+            },
+            {
+              "tick": 196,
+              "damage": 18,
+              "clip": "attack"
+            }
+          ],
+          "maxError": null
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "scope": "actual official factory UI; extra motions may be review-only, no claim natural event"
+}
