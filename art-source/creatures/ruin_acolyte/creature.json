@@ -1,0 +1,3203 @@
+{
+  "version": 1,
+  "density": 4,
+  "parts": {
+    "down_core": {
+      "x": 0,
+      "y": 0,
+      "width": 52,
+      "height": 56,
+      "pivotX": 26.0,
+      "pivotY": 28.0
+    },
+    "down_keel": {
+      "x": 64,
+      "y": 0,
+      "width": 24,
+      "height": 28,
+      "pivotX": 12.0,
+      "pivotY": 6.08
+    },
+    "down_collar": {
+      "x": 128,
+      "y": 0,
+      "width": 36,
+      "height": 20,
+      "pivotX": 18.0,
+      "pivotY": 8.88
+    },
+    "down_leftStone": {
+      "x": 192,
+      "y": 0,
+      "width": 30,
+      "height": 32,
+      "pivotX": 15.0,
+      "pivotY": 16.0
+    },
+    "down_leftSatellite": {
+      "x": 256,
+      "y": 0,
+      "width": 16,
+      "height": 18,
+      "pivotX": 8.0,
+      "pivotY": 9.0
+    },
+    "down_rightStone": {
+      "x": 320,
+      "y": 0,
+      "width": 30,
+      "height": 32,
+      "pivotX": 15.0,
+      "pivotY": 16.0
+    },
+    "down_rightSatellite": {
+      "x": 0,
+      "y": 64,
+      "width": 16,
+      "height": 18,
+      "pivotX": 8.0,
+      "pivotY": 9.0
+    },
+    "down_seal": {
+      "x": 64,
+      "y": 64,
+      "width": 17,
+      "height": 28,
+      "pivotX": 8.5,
+      "pivotY": 14.0
+    },
+    "down_fragment": {
+      "x": 128,
+      "y": 64,
+      "width": 13,
+      "height": 15,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    "right_core": {
+      "x": 192,
+      "y": 64,
+      "width": 52,
+      "height": 56,
+      "pivotX": 26.0,
+      "pivotY": 28.0
+    },
+    "right_keel": {
+      "x": 256,
+      "y": 64,
+      "width": 24,
+      "height": 28,
+      "pivotX": 12.0,
+      "pivotY": 6.08
+    },
+    "right_collar": {
+      "x": 320,
+      "y": 64,
+      "width": 36,
+      "height": 20,
+      "pivotX": 18.0,
+      "pivotY": 8.88
+    },
+    "right_leftStone": {
+      "x": 0,
+      "y": 128,
+      "width": 30,
+      "height": 32,
+      "pivotX": 15.0,
+      "pivotY": 16.0
+    },
+    "right_leftSatellite": {
+      "x": 64,
+      "y": 128,
+      "width": 16,
+      "height": 18,
+      "pivotX": 8.0,
+      "pivotY": 9.0
+    },
+    "right_rightStone": {
+      "x": 128,
+      "y": 128,
+      "width": 30,
+      "height": 32,
+      "pivotX": 15.0,
+      "pivotY": 16.0
+    },
+    "right_rightSatellite": {
+      "x": 192,
+      "y": 128,
+      "width": 16,
+      "height": 18,
+      "pivotX": 8.0,
+      "pivotY": 9.0
+    },
+    "right_seal": {
+      "x": 256,
+      "y": 128,
+      "width": 17,
+      "height": 28,
+      "pivotX": 8.5,
+      "pivotY": 14.0
+    },
+    "right_fragment": {
+      "x": 320,
+      "y": 128,
+      "width": 13,
+      "height": 15,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    "up_core": {
+      "x": 0,
+      "y": 192,
+      "width": 52,
+      "height": 56,
+      "pivotX": 26.0,
+      "pivotY": 28.0
+    },
+    "up_keel": {
+      "x": 64,
+      "y": 192,
+      "width": 24,
+      "height": 28,
+      "pivotX": 12.0,
+      "pivotY": 6.08
+    },
+    "up_collar": {
+      "x": 128,
+      "y": 192,
+      "width": 36,
+      "height": 20,
+      "pivotX": 18.0,
+      "pivotY": 8.88
+    },
+    "up_leftStone": {
+      "x": 192,
+      "y": 192,
+      "width": 30,
+      "height": 32,
+      "pivotX": 15.0,
+      "pivotY": 16.0
+    },
+    "up_leftSatellite": {
+      "x": 256,
+      "y": 192,
+      "width": 16,
+      "height": 18,
+      "pivotX": 8.0,
+      "pivotY": 9.0
+    },
+    "up_rightStone": {
+      "x": 320,
+      "y": 192,
+      "width": 30,
+      "height": 32,
+      "pivotX": 15.0,
+      "pivotY": 16.0
+    },
+    "up_rightSatellite": {
+      "x": 0,
+      "y": 256,
+      "width": 16,
+      "height": 18,
+      "pivotX": 8.0,
+      "pivotY": 9.0
+    },
+    "up_seal": {
+      "x": 64,
+      "y": 256,
+      "width": 17,
+      "height": 28,
+      "pivotX": 8.5,
+      "pivotY": 14.0
+    },
+    "up_fragment": {
+      "x": 128,
+      "y": 256,
+      "width": 13,
+      "height": 15,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    "shadow": {
+      "x": 0,
+      "y": 320,
+      "width": 62,
+      "height": 12,
+      "pivotX": 31,
+      "pivotY": 6
+    }
+  },
+  "views": {
+    "down": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "flip": false,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -12,
+        "z": 0,
+        "angle": 0,
+        "flip": false
+      },
+      {
+        "id": "keel",
+        "parent": "body",
+        "x": 0,
+        "y": 5,
+        "z": 1,
+        "angle": 0,
+        "flip": false,
+        "part": "down_keel"
+      },
+      {
+        "id": "collar",
+        "parent": "body",
+        "x": 0,
+        "y": 4.5,
+        "z": 2,
+        "angle": 0,
+        "flip": false,
+        "part": "down_collar"
+      },
+      {
+        "id": "core",
+        "parent": "body",
+        "x": 0,
+        "y": -1.5,
+        "z": 5,
+        "angle": 0,
+        "flip": false,
+        "part": "down_core"
+      },
+      {
+        "id": "clusterL",
+        "parent": "root",
+        "x": -8,
+        "y": -10,
+        "z": 3,
+        "angle": 0,
+        "flip": false,
+        "part": "down_leftStone"
+      },
+      {
+        "id": "satL",
+        "parent": "clusterL",
+        "x": -3,
+        "y": 2,
+        "z": 4,
+        "angle": 0,
+        "flip": false,
+        "part": "down_leftSatellite"
+      },
+      {
+        "id": "chipL",
+        "parent": "clusterL",
+        "x": 0,
+        "y": -3,
+        "z": 4,
+        "angle": 0,
+        "flip": false,
+        "part": "down_fragment"
+      },
+      {
+        "id": "clusterR",
+        "parent": "root",
+        "x": 8,
+        "y": -10,
+        "z": 3,
+        "angle": 0,
+        "flip": false,
+        "part": "down_rightStone"
+      },
+      {
+        "id": "satR",
+        "parent": "clusterR",
+        "x": 3,
+        "y": 2,
+        "z": 4,
+        "angle": 0,
+        "flip": false,
+        "part": "down_rightSatellite"
+      },
+      {
+        "id": "chipR",
+        "parent": "clusterR",
+        "x": 0,
+        "y": -3,
+        "z": 4,
+        "angle": 0,
+        "flip": true,
+        "part": "down_fragment"
+      }
+    ],
+    "right": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "flip": false,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -12,
+        "z": 0,
+        "angle": 0,
+        "flip": false
+      },
+      {
+        "id": "keel",
+        "parent": "body",
+        "x": 0,
+        "y": 5,
+        "z": 1,
+        "angle": 0,
+        "flip": false,
+        "part": "right_keel"
+      },
+      {
+        "id": "collar",
+        "parent": "body",
+        "x": 0,
+        "y": 4.5,
+        "z": 2,
+        "angle": 0,
+        "flip": false,
+        "part": "right_collar"
+      },
+      {
+        "id": "core",
+        "parent": "body",
+        "x": 0,
+        "y": -1.5,
+        "z": 5,
+        "angle": 0,
+        "flip": false,
+        "part": "right_core"
+      },
+      {
+        "id": "clusterL",
+        "parent": "root",
+        "x": -0.6,
+        "y": -17,
+        "z": 0,
+        "angle": 0,
+        "flip": false,
+        "part": "right_leftStone"
+      },
+      {
+        "id": "satL",
+        "parent": "clusterL",
+        "x": -3,
+        "y": 1,
+        "z": 1,
+        "angle": 0,
+        "flip": false,
+        "part": "right_leftSatellite"
+      },
+      {
+        "id": "chipL",
+        "parent": "clusterL",
+        "x": 2,
+        "y": -2,
+        "z": 1,
+        "angle": 0,
+        "flip": false,
+        "part": "right_fragment"
+      },
+      {
+        "id": "clusterR",
+        "parent": "root",
+        "x": 0.4,
+        "y": -4,
+        "z": 8,
+        "angle": 0,
+        "flip": false,
+        "part": "right_rightStone"
+      },
+      {
+        "id": "satR",
+        "parent": "clusterR",
+        "x": 3,
+        "y": 1,
+        "z": 9,
+        "angle": 0,
+        "flip": false,
+        "part": "right_rightSatellite"
+      },
+      {
+        "id": "chipR",
+        "parent": "clusterR",
+        "x": -2,
+        "y": 2,
+        "z": 9,
+        "angle": 0,
+        "flip": true,
+        "part": "right_fragment"
+      }
+    ],
+    "up": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -20,
+        "angle": 0,
+        "flip": false,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -12,
+        "z": 0,
+        "angle": 0,
+        "flip": false
+      },
+      {
+        "id": "keel",
+        "parent": "body",
+        "x": 0,
+        "y": 5,
+        "z": 1,
+        "angle": 0,
+        "flip": false,
+        "part": "up_keel"
+      },
+      {
+        "id": "collar",
+        "parent": "body",
+        "x": 0,
+        "y": 4.5,
+        "z": 2,
+        "angle": 0,
+        "flip": false,
+        "part": "up_collar"
+      },
+      {
+        "id": "core",
+        "parent": "body",
+        "x": 0,
+        "y": -1.5,
+        "z": 5,
+        "angle": 0,
+        "flip": false,
+        "part": "up_core"
+      },
+      {
+        "id": "clusterL",
+        "parent": "root",
+        "x": -8,
+        "y": -10,
+        "z": 3,
+        "angle": 0,
+        "flip": false,
+        "part": "up_leftStone"
+      },
+      {
+        "id": "satL",
+        "parent": "clusterL",
+        "x": -3,
+        "y": 2,
+        "z": 4,
+        "angle": 0,
+        "flip": false,
+        "part": "up_leftSatellite"
+      },
+      {
+        "id": "chipL",
+        "parent": "clusterL",
+        "x": 0,
+        "y": -3,
+        "z": 4,
+        "angle": 0,
+        "flip": false,
+        "part": "up_fragment"
+      },
+      {
+        "id": "clusterR",
+        "parent": "root",
+        "x": 8,
+        "y": -10,
+        "z": 3,
+        "angle": 0,
+        "flip": false,
+        "part": "up_rightStone"
+      },
+      {
+        "id": "satR",
+        "parent": "clusterR",
+        "x": 3,
+        "y": 2,
+        "z": 4,
+        "angle": 0,
+        "flip": false,
+        "part": "up_rightSatellite"
+      },
+      {
+        "id": "chipR",
+        "parent": "clusterR",
+        "x": 0,
+        "y": -3,
+        "z": 4,
+        "angle": 0,
+        "flip": true,
+        "part": "up_fragment"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "id": "idle",
+      "frames": 16,
+      "fps": 20,
+      "loop": true,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": 0.646,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": -0.135,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": -0.618,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 15,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "keel",
+          "frame": 0,
+          "x": 0,
+          "y": -0.059,
+          "angle": -0.443
+        },
+        {
+          "bone": "keel",
+          "frame": 4,
+          "x": 0,
+          "y": 0.196,
+          "angle": 1.471
+        },
+        {
+          "bone": "keel",
+          "frame": 8,
+          "x": 0,
+          "y": 0.018,
+          "angle": 0.136
+        },
+        {
+          "bone": "keel",
+          "frame": 12,
+          "x": 0,
+          "y": -0.2,
+          "angle": -1.5
+        },
+        {
+          "bone": "keel",
+          "frame": 15,
+          "x": 0,
+          "y": -0.059,
+          "angle": -0.443
+        },
+        {
+          "bone": "core",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0.0
+        },
+        {
+          "bone": "core",
+          "frame": 4,
+          "x": 0,
+          "y": 0.099,
+          "angle": 1.691
+        },
+        {
+          "bone": "core",
+          "frame": 8,
+          "x": 0,
+          "y": -0.021,
+          "angle": -0.353
+        },
+        {
+          "bone": "core",
+          "frame": 12,
+          "x": 0,
+          "y": -0.095,
+          "angle": -1.617
+        },
+        {
+          "bone": "core",
+          "frame": 15,
+          "x": 0,
+          "y": -0.0,
+          "angle": -0.0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": -0.124,
+          "y": -0.502,
+          "angle": -1.976
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": 0.194,
+          "y": 0.538,
+          "angle": 3.079
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": 0.084,
+          "y": 0.39,
+          "angle": 1.332
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -0.211,
+          "y": -0.619,
+          "angle": -3.358
+        },
+        {
+          "bone": "clusterL",
+          "frame": 15,
+          "x": -0.124,
+          "y": -0.502,
+          "angle": -1.976
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.323,
+          "angle": 0.0
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": 0,
+          "y": 0.346,
+          "angle": 2.984
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": 0,
+          "y": 0.251,
+          "angle": -0.624
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.398,
+          "angle": -2.853
+        },
+        {
+          "bone": "satL",
+          "frame": 15,
+          "x": 0,
+          "y": -0.323,
+          "angle": -0.0
+        },
+        {
+          "bone": "chipL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.136,
+          "angle": -3.952
+        },
+        {
+          "bone": "chipL",
+          "frame": 4,
+          "x": 0,
+          "y": 0.335,
+          "angle": 6.159
+        },
+        {
+          "bone": "chipL",
+          "frame": 8,
+          "x": 0,
+          "y": 0.066,
+          "angle": 2.665
+        },
+        {
+          "bone": "chipL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.349,
+          "angle": -6.716
+        },
+        {
+          "bone": "chipL",
+          "frame": 15,
+          "x": 0,
+          "y": -0.136,
+          "angle": -3.952
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0.124,
+          "y": -0.69,
+          "angle": 3.449
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": -0.194,
+          "y": 0.19,
+          "angle": -0.952
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": -0.084,
+          "y": 0.65,
+          "angle": -3.25
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 0.211,
+          "y": -0.326,
+          "angle": 1.632
+        },
+        {
+          "bone": "clusterR",
+          "frame": 15,
+          "x": 0.124,
+          "y": -0.69,
+          "angle": 3.449
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.434,
+          "angle": -1.694
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": 0,
+          "y": 0.165,
+          "angle": 2.64
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": 0,
+          "y": 0.399,
+          "angle": 1.142
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.248,
+          "angle": -2.878
+        },
+        {
+          "bone": "satR",
+          "frame": 15,
+          "x": 0,
+          "y": -0.434,
+          "angle": -1.694
+        },
+        {
+          "bone": "chipR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.295,
+          "angle": -6.898
+        },
+        {
+          "bone": "chipR",
+          "frame": 4,
+          "x": 0,
+          "y": 0.219,
+          "angle": 1.904
+        },
+        {
+          "bone": "chipR",
+          "frame": 8,
+          "x": 0,
+          "y": 0.249,
+          "angle": 6.5
+        },
+        {
+          "bone": "chipR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.271,
+          "angle": -3.263
+        },
+        {
+          "bone": "chipR",
+          "frame": 15,
+          "x": 0,
+          "y": -0.295,
+          "angle": -6.898
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "frames": 16,
+      "fps": 32,
+      "loop": true,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": 0.646,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": -0.135,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": -0.618,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 15,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "keel",
+          "frame": 0,
+          "x": 0,
+          "y": -0.059,
+          "angle": -0.443
+        },
+        {
+          "bone": "keel",
+          "frame": 4,
+          "x": 0,
+          "y": 0.196,
+          "angle": 1.471
+        },
+        {
+          "bone": "keel",
+          "frame": 8,
+          "x": 0,
+          "y": 0.018,
+          "angle": 0.136
+        },
+        {
+          "bone": "keel",
+          "frame": 12,
+          "x": 0,
+          "y": -0.2,
+          "angle": -1.5
+        },
+        {
+          "bone": "keel",
+          "frame": 15,
+          "x": 0,
+          "y": -0.059,
+          "angle": -0.443
+        },
+        {
+          "bone": "core",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0.0
+        },
+        {
+          "bone": "core",
+          "frame": 4,
+          "x": 0,
+          "y": 0.099,
+          "angle": 1.691
+        },
+        {
+          "bone": "core",
+          "frame": 8,
+          "x": 0,
+          "y": -0.021,
+          "angle": -0.353
+        },
+        {
+          "bone": "core",
+          "frame": 12,
+          "x": 0,
+          "y": -0.095,
+          "angle": -1.617
+        },
+        {
+          "bone": "core",
+          "frame": 15,
+          "x": 0,
+          "y": -0.0,
+          "angle": -0.0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": -0.124,
+          "y": -0.502,
+          "angle": -1.976
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": 0.194,
+          "y": 0.538,
+          "angle": 3.079
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": 0.084,
+          "y": 0.39,
+          "angle": 1.332
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -0.211,
+          "y": -0.619,
+          "angle": -3.358
+        },
+        {
+          "bone": "clusterL",
+          "frame": 15,
+          "x": -0.124,
+          "y": -0.502,
+          "angle": -1.976
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.323,
+          "angle": 0.0
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": 0,
+          "y": 0.346,
+          "angle": 2.984
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": 0,
+          "y": 0.251,
+          "angle": -0.624
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.398,
+          "angle": -2.853
+        },
+        {
+          "bone": "satL",
+          "frame": 15,
+          "x": 0,
+          "y": -0.323,
+          "angle": -0.0
+        },
+        {
+          "bone": "chipL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.136,
+          "angle": -3.952
+        },
+        {
+          "bone": "chipL",
+          "frame": 4,
+          "x": 0,
+          "y": 0.335,
+          "angle": 6.159
+        },
+        {
+          "bone": "chipL",
+          "frame": 8,
+          "x": 0,
+          "y": 0.066,
+          "angle": 2.665
+        },
+        {
+          "bone": "chipL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.349,
+          "angle": -6.716
+        },
+        {
+          "bone": "chipL",
+          "frame": 15,
+          "x": 0,
+          "y": -0.136,
+          "angle": -3.952
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0.124,
+          "y": -0.69,
+          "angle": 3.449
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": -0.194,
+          "y": 0.19,
+          "angle": -0.952
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": -0.084,
+          "y": 0.65,
+          "angle": -3.25
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 0.211,
+          "y": -0.326,
+          "angle": 1.632
+        },
+        {
+          "bone": "clusterR",
+          "frame": 15,
+          "x": 0.124,
+          "y": -0.69,
+          "angle": 3.449
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.434,
+          "angle": -1.694
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": 0,
+          "y": 0.165,
+          "angle": 2.64
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": 0,
+          "y": 0.399,
+          "angle": 1.142
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.248,
+          "angle": -2.878
+        },
+        {
+          "bone": "satR",
+          "frame": 15,
+          "x": 0,
+          "y": -0.434,
+          "angle": -1.694
+        },
+        {
+          "bone": "chipR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.295,
+          "angle": -6.898
+        },
+        {
+          "bone": "chipR",
+          "frame": 4,
+          "x": 0,
+          "y": 0.219,
+          "angle": 1.904
+        },
+        {
+          "bone": "chipR",
+          "frame": 8,
+          "x": 0,
+          "y": 0.249,
+          "angle": 6.5
+        },
+        {
+          "bone": "chipR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.271,
+          "angle": -3.263
+        },
+        {
+          "bone": "chipR",
+          "frame": 15,
+          "x": 0,
+          "y": -0.295,
+          "angle": -6.898
+        }
+      ]
+    },
+    {
+      "id": "windup",
+      "frames": 17,
+      "fps": 24.615384615384613,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": 0.066,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": 0.15,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": 0.24,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 16,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 4,
+          "x": 0,
+          "y": -0.077,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 8,
+          "x": 0,
+          "y": -0.175,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 12,
+          "x": 0,
+          "y": -0.28,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 16,
+          "x": 0,
+          "y": -0.35,
+          "angle": 0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -2.42,
+          "y": 0.0,
+          "angle": -1.1,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -5.5,
+          "y": 0.0,
+          "angle": -2.5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -8.8,
+          "y": 0.0,
+          "angle": -4.0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0.0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": 0.132,
+          "y": -2.64,
+          "angle": -1.1,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": 0.3,
+          "y": -6.0,
+          "angle": -2.5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": 0.48,
+          "y": -9.6,
+          "angle": -4.0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": 0.6,
+          "y": -12,
+          "angle": -5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -2.42,
+          "y": 0.0,
+          "angle": -1.1,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -5.5,
+          "y": 0.0,
+          "angle": -2.5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -8.8,
+          "y": 0.0,
+          "angle": -4.0,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "up"
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": 0.22,
+          "y": -0.132,
+          "angle": -1.76
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": 0.5,
+          "y": -0.3,
+          "angle": -4.0
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": 0.8,
+          "y": -0.48,
+          "angle": -6.4
+        },
+        {
+          "bone": "satL",
+          "frame": 16,
+          "x": 1,
+          "y": -0.6,
+          "angle": -8
+        },
+        {
+          "bone": "chipL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "chipL",
+          "frame": 4,
+          "x": 0,
+          "y": -0.088,
+          "angle": 2.64
+        },
+        {
+          "bone": "chipL",
+          "frame": 8,
+          "x": 0,
+          "y": -0.2,
+          "angle": 6.0
+        },
+        {
+          "bone": "chipL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.32,
+          "angle": 9.6
+        },
+        {
+          "bone": "chipL",
+          "frame": 16,
+          "x": 0,
+          "y": -0.4,
+          "angle": 12
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 2.42,
+          "y": 0.0,
+          "angle": 1.1,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 5.5,
+          "y": 0.0,
+          "angle": 2.5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 8.8,
+          "y": 0.0,
+          "angle": 4.0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": -0.0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": -0.088,
+          "y": 2.86,
+          "angle": 1.1,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": -0.2,
+          "y": 6.5,
+          "angle": 2.5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": -0.32,
+          "y": 10.4,
+          "angle": 4.0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": -0.4,
+          "y": 13,
+          "angle": 5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 2.42,
+          "y": 0.0,
+          "angle": 1.1,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 5.5,
+          "y": 0.0,
+          "angle": 2.5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 8.8,
+          "y": 0.0,
+          "angle": 4.0,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "up"
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": -0.22,
+          "y": -0.132,
+          "angle": 1.76
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": -0.5,
+          "y": -0.3,
+          "angle": 4.0
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": -0.8,
+          "y": -0.48,
+          "angle": 6.4
+        },
+        {
+          "bone": "satR",
+          "frame": 16,
+          "x": -1,
+          "y": -0.6,
+          "angle": 8
+        },
+        {
+          "bone": "chipR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "chipR",
+          "frame": 4,
+          "x": 0,
+          "y": -0.088,
+          "angle": -2.64
+        },
+        {
+          "bone": "chipR",
+          "frame": 8,
+          "x": 0,
+          "y": -0.2,
+          "angle": -6.0
+        },
+        {
+          "bone": "chipR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.32,
+          "angle": -9.6
+        },
+        {
+          "bone": "chipR",
+          "frame": 16,
+          "x": 0,
+          "y": -0.4,
+          "angle": -12
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "frames": 17,
+      "fps": 40,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 11,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": 0.3,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 14,
+          "x": 0,
+          "y": 0.165,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 16,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 0,
+          "x": 0,
+          "y": -0.35,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 4,
+          "x": 0,
+          "y": -0.35,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 8,
+          "x": 0,
+          "y": -0.35,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 11,
+          "x": 0,
+          "y": -0.35,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 12,
+          "x": 0,
+          "y": -0.35,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 14,
+          "x": 0,
+          "y": -0.193,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 11,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -11,
+          "y": 0,
+          "angle": -11,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 14,
+          "x": -6.05,
+          "y": 0.0,
+          "angle": -6.05,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0.6,
+          "y": -12,
+          "angle": -5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": 0.6,
+          "y": -12,
+          "angle": -5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": 0.6,
+          "y": -12,
+          "angle": -5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 11,
+          "x": 0.6,
+          "y": -12,
+          "angle": -5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": 0.6,
+          "y": -12,
+          "angle": -11,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 14,
+          "x": 0.33,
+          "y": -6.6,
+          "angle": -6.05,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": 0.0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 11,
+          "x": -11,
+          "y": 0,
+          "angle": -5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -11,
+          "y": 0,
+          "angle": -11,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 14,
+          "x": -6.05,
+          "y": 0.0,
+          "angle": -6.05,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": 1,
+          "y": -0.6,
+          "angle": -8
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": 1,
+          "y": -0.6,
+          "angle": -8
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": 1,
+          "y": -0.6,
+          "angle": -8
+        },
+        {
+          "bone": "satL",
+          "frame": 11,
+          "x": 1,
+          "y": -0.6,
+          "angle": -8
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": 0,
+          "y": -1,
+          "angle": -13
+        },
+        {
+          "bone": "satL",
+          "frame": 14,
+          "x": 0,
+          "y": -0.55,
+          "angle": -7.15
+        },
+        {
+          "bone": "satL",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "chipL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.4,
+          "angle": 12
+        },
+        {
+          "bone": "chipL",
+          "frame": 4,
+          "x": 0,
+          "y": -0.4,
+          "angle": 12
+        },
+        {
+          "bone": "chipL",
+          "frame": 8,
+          "x": 0,
+          "y": -0.4,
+          "angle": 12
+        },
+        {
+          "bone": "chipL",
+          "frame": 11,
+          "x": 0,
+          "y": -0.4,
+          "angle": 12
+        },
+        {
+          "bone": "chipL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.4,
+          "angle": 12
+        },
+        {
+          "bone": "chipL",
+          "frame": 14,
+          "x": 0,
+          "y": -0.22,
+          "angle": 6.6
+        },
+        {
+          "bone": "chipL",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 11,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 11,
+          "y": 0,
+          "angle": 11,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 14,
+          "x": 6.05,
+          "y": 0.0,
+          "angle": 6.05,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": -0.4,
+          "y": 13,
+          "angle": 5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": -0.4,
+          "y": 13,
+          "angle": 5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": -0.4,
+          "y": 13,
+          "angle": 5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 11,
+          "x": -0.4,
+          "y": 13,
+          "angle": 5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": -0.4,
+          "y": 13,
+          "angle": 11,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 14,
+          "x": -0.22,
+          "y": 7.15,
+          "angle": 6.05,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": -0.0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 11,
+          "x": 11,
+          "y": 0,
+          "angle": 5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 11,
+          "y": 0,
+          "angle": 11,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 14,
+          "x": 6.05,
+          "y": 0.0,
+          "angle": 6.05,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": -1,
+          "y": -0.6,
+          "angle": 8
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": -1,
+          "y": -0.6,
+          "angle": 8
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": -1,
+          "y": -0.6,
+          "angle": 8
+        },
+        {
+          "bone": "satR",
+          "frame": 11,
+          "x": -1,
+          "y": -0.6,
+          "angle": 8
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": 0,
+          "y": -1,
+          "angle": 13
+        },
+        {
+          "bone": "satR",
+          "frame": 14,
+          "x": 0,
+          "y": -0.55,
+          "angle": 7.15
+        },
+        {
+          "bone": "satR",
+          "frame": 16,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "chipR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.4,
+          "angle": -12
+        },
+        {
+          "bone": "chipR",
+          "frame": 4,
+          "x": 0,
+          "y": -0.4,
+          "angle": -12
+        },
+        {
+          "bone": "chipR",
+          "frame": 8,
+          "x": 0,
+          "y": -0.4,
+          "angle": -12
+        },
+        {
+          "bone": "chipR",
+          "frame": 11,
+          "x": 0,
+          "y": -0.4,
+          "angle": -12
+        },
+        {
+          "bone": "chipR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.4,
+          "angle": -12
+        },
+        {
+          "bone": "chipR",
+          "frame": 14,
+          "x": 0,
+          "y": -0.22,
+          "angle": -6.6
+        },
+        {
+          "bone": "chipR",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "id": "hurt",
+      "frames": 17,
+      "fps": 66.66666666666667,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": 0.6,
+          "angle": 2
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": -0.27,
+          "angle": -0.9
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": 0.138,
+          "angle": 0.46
+        },
+        {
+          "bone": "body",
+          "frame": 16,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "core",
+          "frame": 4,
+          "x": 0,
+          "y": -0.22,
+          "angle": 6
+        },
+        {
+          "bone": "core",
+          "frame": 8,
+          "x": 0,
+          "y": 0.099,
+          "angle": -2.7
+        },
+        {
+          "bone": "core",
+          "frame": 12,
+          "x": 0,
+          "y": -0.051,
+          "angle": 1.38
+        },
+        {
+          "bone": "core",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": -0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -1.2,
+          "y": -1.4,
+          "angle": -9
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": 0.54,
+          "y": 0.63,
+          "angle": 4.05
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -0.276,
+          "y": -0.322,
+          "angle": -2.07
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": -0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": -0.8,
+          "y": -1.1,
+          "angle": -16
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": 0.36,
+          "y": 0.495,
+          "angle": 7.2
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": -0.184,
+          "y": -0.253,
+          "angle": -3.68
+        },
+        {
+          "bone": "satL",
+          "frame": 16,
+          "x": -0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "chipL",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "chipL",
+          "frame": 4,
+          "x": 0,
+          "y": -1.2,
+          "angle": -18
+        },
+        {
+          "bone": "chipL",
+          "frame": 8,
+          "x": 0,
+          "y": 0.54,
+          "angle": 8.1
+        },
+        {
+          "bone": "chipL",
+          "frame": 12,
+          "x": 0,
+          "y": -0.276,
+          "angle": -4.14
+        },
+        {
+          "bone": "chipL",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 1.2,
+          "y": -1.4,
+          "angle": 9
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": -0.54,
+          "y": 0.63,
+          "angle": -4.05
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 0.276,
+          "y": -0.322,
+          "angle": 2.07
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": 0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": 0.8,
+          "y": -1.1,
+          "angle": 16
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": -0.36,
+          "y": 0.495,
+          "angle": -7.2
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": 0.184,
+          "y": -0.253,
+          "angle": 3.68
+        },
+        {
+          "bone": "satR",
+          "frame": 16,
+          "x": 0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "chipR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "chipR",
+          "frame": 4,
+          "x": 0,
+          "y": -1.2,
+          "angle": 18
+        },
+        {
+          "bone": "chipR",
+          "frame": 8,
+          "x": 0,
+          "y": 0.54,
+          "angle": -8.1
+        },
+        {
+          "bone": "chipR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.276,
+          "angle": 4.14
+        },
+        {
+          "bone": "chipR",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "id": "death",
+      "frames": 17,
+      "fps": 24,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "body",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 4,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "body",
+          "frame": 8,
+          "x": 0,
+          "y": 2.4,
+          "angle": 3.9
+        },
+        {
+          "bone": "body",
+          "frame": 12,
+          "x": 0,
+          "y": 5.6,
+          "angle": 9.1
+        },
+        {
+          "bone": "body",
+          "frame": 16,
+          "x": 0,
+          "y": 8.0,
+          "angle": 13.0
+        },
+        {
+          "bone": "keel",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "keel",
+          "frame": 4,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "keel",
+          "frame": 8,
+          "x": 0,
+          "y": 0.15,
+          "angle": -2.7
+        },
+        {
+          "bone": "keel",
+          "frame": 12,
+          "x": 0,
+          "y": 0.35,
+          "angle": -6.3
+        },
+        {
+          "bone": "keel",
+          "frame": 16,
+          "x": 0,
+          "y": 0.5,
+          "angle": -9.0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -0.5,
+          "y": 2.0,
+          "angle": -6.5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -1.16,
+          "y": 4.64,
+          "angle": -15.08,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -1.64,
+          "y": 6.56,
+          "angle": -21.32,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -2,
+          "y": 8,
+          "angle": -26,
+          "view": "down"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -0.5,
+          "y": 1.25,
+          "angle": -6.5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -1.16,
+          "y": 2.9,
+          "angle": -15.08,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -1.64,
+          "y": 4.1,
+          "angle": -21.32,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -2,
+          "y": 5,
+          "angle": -26,
+          "view": "right"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -0.5,
+          "y": 2.0,
+          "angle": -6.5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": -1.16,
+          "y": 4.64,
+          "angle": -15.08,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -1.64,
+          "y": 6.56,
+          "angle": -21.32,
+          "view": "up"
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -2,
+          "y": 8,
+          "angle": -26,
+          "view": "up"
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": -0.25,
+          "y": 0.25,
+          "angle": -3.25
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": -0.58,
+          "y": 0.58,
+          "angle": -7.54
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": -0.82,
+          "y": 0.82,
+          "angle": -10.66
+        },
+        {
+          "bone": "satL",
+          "frame": 16,
+          "x": -1,
+          "y": 1,
+          "angle": -13
+        },
+        {
+          "bone": "chipL",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "chipL",
+          "frame": 4,
+          "x": -0.25,
+          "y": 0.25,
+          "angle": -8.0
+        },
+        {
+          "bone": "chipL",
+          "frame": 8,
+          "x": -0.58,
+          "y": 0.58,
+          "angle": -18.56
+        },
+        {
+          "bone": "chipL",
+          "frame": 12,
+          "x": -0.82,
+          "y": 0.82,
+          "angle": -26.24
+        },
+        {
+          "bone": "chipL",
+          "frame": 16,
+          "x": -1,
+          "y": 1,
+          "angle": -32
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 0.5,
+          "y": 2.0,
+          "angle": 6.5,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 1.16,
+          "y": 4.64,
+          "angle": 15.08,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 1.64,
+          "y": 6.56,
+          "angle": 21.32,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 2,
+          "y": 8,
+          "angle": 26,
+          "view": "down"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 0.5,
+          "y": 0.75,
+          "angle": 6.5,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 1.16,
+          "y": 1.74,
+          "angle": 15.08,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 1.64,
+          "y": 2.46,
+          "angle": 21.32,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 2,
+          "y": 3,
+          "angle": 26,
+          "view": "right"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 0.5,
+          "y": 2.0,
+          "angle": 6.5,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": 1.16,
+          "y": 4.64,
+          "angle": 15.08,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 1.64,
+          "y": 6.56,
+          "angle": 21.32,
+          "view": "up"
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 2,
+          "y": 8,
+          "angle": 26,
+          "view": "up"
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": 0.25,
+          "y": 0.25,
+          "angle": 3.25
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": 0.58,
+          "y": 0.58,
+          "angle": 7.54
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": 0.82,
+          "y": 0.82,
+          "angle": 10.66
+        },
+        {
+          "bone": "satR",
+          "frame": 16,
+          "x": 1,
+          "y": 1,
+          "angle": 13
+        },
+        {
+          "bone": "chipR",
+          "frame": 0,
+          "x": 0,
+          "y": 0,
+          "angle": 0
+        },
+        {
+          "bone": "chipR",
+          "frame": 4,
+          "x": 0.25,
+          "y": 0.25,
+          "angle": 8.0
+        },
+        {
+          "bone": "chipR",
+          "frame": 8,
+          "x": 0.58,
+          "y": 0.58,
+          "angle": 18.56
+        },
+        {
+          "bone": "chipR",
+          "frame": 12,
+          "x": 0.82,
+          "y": 0.82,
+          "angle": 26.24
+        },
+        {
+          "bone": "chipR",
+          "frame": 16,
+          "x": 1,
+          "y": 1,
+          "angle": 32
+        }
+      ]
+    },
+    {
+      "id": "cluster_return",
+      "frames": 17,
+      "fps": 28,
+      "loop": false,
+      "keys": [
+        {
+          "bone": "clusterL",
+          "frame": 0,
+          "x": -0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 4,
+          "x": -0.8,
+          "y": -0.7,
+          "angle": -8
+        },
+        {
+          "bone": "clusterL",
+          "frame": 8,
+          "x": 0.4,
+          "y": 0.35,
+          "angle": 4.0
+        },
+        {
+          "bone": "clusterL",
+          "frame": 12,
+          "x": -0.176,
+          "y": -0.154,
+          "angle": -1.76
+        },
+        {
+          "bone": "clusterL",
+          "frame": 16,
+          "x": -0.0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satL",
+          "frame": 0,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satL",
+          "frame": 4,
+          "x": 0,
+          "y": 0.3,
+          "angle": 9
+        },
+        {
+          "bone": "satL",
+          "frame": 8,
+          "x": 0,
+          "y": -0.15,
+          "angle": -4.5
+        },
+        {
+          "bone": "satL",
+          "frame": 12,
+          "x": 0,
+          "y": 0.066,
+          "angle": 1.98
+        },
+        {
+          "bone": "satL",
+          "frame": 16,
+          "x": 0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterR",
+          "frame": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "clusterR",
+          "frame": 4,
+          "x": 0.8,
+          "y": 0.6,
+          "angle": 8
+        },
+        {
+          "bone": "clusterR",
+          "frame": 8,
+          "x": -0.4,
+          "y": -0.3,
+          "angle": -4.0
+        },
+        {
+          "bone": "clusterR",
+          "frame": 12,
+          "x": 0.176,
+          "y": 0.132,
+          "angle": 1.76
+        },
+        {
+          "bone": "clusterR",
+          "frame": 16,
+          "x": 0.0,
+          "y": 0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satR",
+          "frame": 0,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        },
+        {
+          "bone": "satR",
+          "frame": 4,
+          "x": 0,
+          "y": -0.3,
+          "angle": -9
+        },
+        {
+          "bone": "satR",
+          "frame": 8,
+          "x": 0,
+          "y": 0.15,
+          "angle": 4.5
+        },
+        {
+          "bone": "satR",
+          "frame": 12,
+          "x": 0,
+          "y": -0.066,
+          "angle": -1.98
+        },
+        {
+          "bone": "satR",
+          "frame": 16,
+          "x": 0,
+          "y": -0.0,
+          "angle": 0
+        }
+      ]
+    }
+  ]
+}
