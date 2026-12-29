@@ -1,0 +1,289 @@
+{
+  "scope": "original gel material author crop, relative cap/wall motion, fixed root, no game timing change",
+  "parts": {
+    "down_cap": {
+      "source": "source/pieces/down-cap.png",
+      "crop": [
+        15,
+        103,
+        639,
+        480
+      ],
+      "pivot": [
+        29.0,
+        36.71
+      ],
+      "opacity": 0.55
+    },
+    "down_wallL": {
+      "source": "source/pieces/down-wallL.png",
+      "crop": [
+        674,
+        45,
+        1008,
+        507
+      ],
+      "pivot": [
+        16.2,
+        35.54
+      ],
+      "opacity": 0.66
+    },
+    "down_wallR": {
+      "source": "source/pieces/down-wallR.png",
+      "crop": [
+        1183,
+        44,
+        1517,
+        506
+      ],
+      "pivot": [
+        7.8,
+        35.54
+      ],
+      "opacity": 0.66
+    },
+    "down_skirt": {
+      "source": "source/pieces/down-skirt.png",
+      "crop": [
+        8,
+        698,
+        639,
+        876
+      ],
+      "pivot": [
+        32.0,
+        13.62
+      ],
+      "opacity": 0.87
+    },
+    "down_core": {
+      "source": "source/pieces/down-core.png",
+      "crop": [
+        682,
+        574,
+        1050,
+        945
+      ],
+      "pivot": [
+        14.0,
+        14.0
+      ],
+      "opacity": 1
+    },
+    "down_glint": {
+      "source": "source/pieces/down-glint.png",
+      "crop": [
+        1160,
+        652,
+        1428,
+        830
+      ],
+      "pivot": [
+        10.0,
+        7.0
+      ],
+      "opacity": 0.46
+    },
+    "right_cap": {
+      "source": "source/pieces/right-cap.png",
+      "crop": [
+        17,
+        123,
+        612,
+        461
+      ],
+      "pivot": [
+        30.0,
+        35.82
+      ],
+      "opacity": 0.55
+    },
+    "right_wallL": {
+      "source": "source/pieces/right-wallL.png",
+      "crop": [
+        662,
+        50,
+        1001,
+        499
+      ],
+      "pivot": [
+        16.2,
+        35.54
+      ],
+      "opacity": 0.66
+    },
+    "right_wallR": {
+      "source": "source/pieces/right-wallR.png",
+      "crop": [
+        1174,
+        50,
+        1487,
+        498
+      ],
+      "pivot": [
+        7.8,
+        35.54
+      ],
+      "opacity": 0.66
+    },
+    "right_skirt": {
+      "source": "source/pieces/right-skirt.png",
+      "crop": [
+        12,
+        727,
+        611,
+        862
+      ],
+      "pivot": [
+        33.0,
+        12.79
+      ],
+      "opacity": 0.87
+    },
+    "right_core": {
+      "source": "source/pieces/right-core.png",
+      "crop": [
+        658,
+        581,
+        1026,
+        954
+      ],
+      "pivot": [
+        14.0,
+        14.0
+      ],
+      "opacity": 1
+    },
+    "right_glint": {
+      "source": "source/pieces/right-glint.png",
+      "crop": [
+        1134,
+        661,
+        1433,
+        839
+      ],
+      "pivot": [
+        10.0,
+        7.0
+      ],
+      "opacity": 0.46
+    },
+    "up_cap": {
+      "source": "source/pieces/up-cap.png",
+      "crop": [
+        14,
+        102,
+        643,
+        484
+      ],
+      "pivot": [
+        29.0,
+        36.71
+      ],
+      "opacity": 0.55
+    },
+    "up_wallL": {
+      "source": "source/pieces/up-wallL.png",
+      "crop": [
+        670,
+        43,
+        1011,
+        512
+      ],
+      "pivot": [
+        16.2,
+        35.54
+      ],
+      "opacity": 0.66
+    },
+    "up_wallR": {
+      "source": "source/pieces/up-wallR.png",
+      "crop": [
+        1177,
+        43,
+        1521,
+        512
+      ],
+      "pivot": [
+        7.8,
+        35.54
+      ],
+      "opacity": 0.66
+    },
+    "up_skirt": {
+      "source": "source/pieces/up-skirt.png",
+      "crop": [
+        13,
+        698,
+        644,
+        878
+      ],
+      "pivot": [
+        32.0,
+        13.62
+      ],
+      "opacity": 0.87
+    },
+    "up_core": {
+      "source": "source/pieces/up-core.png",
+      "crop": [
+        678,
+        577,
+        1052,
+        949
+      ],
+      "pivot": [
+        14.0,
+        14.0
+      ],
+      "opacity": 1
+    },
+    "up_glint": {
+      "source": "source/pieces/up-glint.png",
+      "crop": [
+        1151,
+        654,
+        1425,
+        830
+      ],
+      "pivot": [
+        10.0,
+        7.0
+      ],
+      "opacity": 0.46
+    },
+    "shadow": {
+      "source": "native static slime silhouette root projection",
+      "pivot": [
+        28.5,
+        5.5
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "687c67e938744288e207e7af0024168d18baab3f43b1dfcc0d4e290e699022c0",
+    "source/right-atlas.png": "9bcb789c85fcc7ff9def3bfd4cf2b88b5ee144975a195a0d92591d7d8c2d37fc",
+    "source/down-atlas.png": "3fb8ae563f8eab8997e8559ca777e046810d52522d5dd7d65b89f7237c5c7e88",
+    "source/pieces/up-wallL.png": "c05b32539dc4cd1052ee2bc3ad22c91349e9e8db4e6a6c01d791fed897ddd925",
+    "source/pieces/down-wallR.png": "94cc942b1fc48b3514a12ad593f9da0c46589e1f91bfcfc7ff20959e52e78377",
+    "source/pieces/right-cap.png": "6619d8b2f78d81c978dd7ffc6c6ecf3b1f952e3314399990e16268b531eb6d3a",
+    "source/pieces/down-cap.png": "240a5b61fd1033cf821691845750c45858bfdbb0effaf3d81ed19274c3754a59",
+    "source/pieces/right-core.png": "0524a97d1956d6408c2751ddff79c81066dc16d69c0e1daf3f30f7955afa6da0",
+    "source/pieces/up-glint.png": "3441e5000c8b8faeada79581c4fd3dbacf9ce4de7ae3e4c9ca118d18be2daadd",
+    "source/pieces/right-wallR.png": "8efae98f7f10323aaea85af2dd412b86b65728fb83f398ec5ded0cf3928c9eb1",
+    "source/pieces/up-skirt.png": "2ae743b55df7249c85ee2cfbc1a198217ae3ec724de01a07c42143f67251ca93",
+    "source/pieces/down-core.png": "ca645ed3750c383e9f8eb298d044e367eaaaa7258a929bd0337b00e2539ec6e6",
+    "source/pieces/right-wallL.png": "4941b64a7b877d0aadb2088db409f07d3f4fa8017d94b63fd211af0f2c721aff",
+    "source/pieces/up-cap.png": "5343d50ed4f2b12c8419e6a3f32a9d15ef530a30e0a17e156b3a593372d2e0fa",
+    "source/pieces/right-glint.png": "02610d761e6604d058410a524662225b2f7907f2ae61269a81ba64e608e3b63c",
+    "source/pieces/down-skirt.png": "e69c48c69ae063f5998e05cbc8235ee07456e2d65282effafc8c1dea41f6019d",
+    "source/pieces/up-core.png": "bf6047d98a53d71abaf77eaa50de20f0fd11931e2c5a321301864195132c2ea1",
+    "source/pieces/up-wallR.png": "8847c489f8b76c750b8f1203575ad17b8369bcdf74be8dca71afbf7f02782f44",
+    "source/pieces/down-wallL.png": "24e77624457c5a55972c0de09714fd4ee3e5045312ce05e86b3e48d54b5eba82",
+    "source/pieces/down-glint.png": "df4a2a1cf46d899bd1dd77bf11e30957c60bcb53c92213e9267355dfbbc3d791",
+    "source/pieces/right-skirt.png": "587029f966b0256c9aa84c0fc1e29a5cff2dd9e01e77701a4023493c07a8c5ca",
+    "parts.png": "2ca2dd56e0334c9e5f2cfd5493b7c6ec9ad8b66773b74c820578c52e48e8712e",
+    "creature.json": "d1123bd58f977f8df5b7387d990fdd650797aa99760ec2d8f86aded40524848b"
+  }
+}
