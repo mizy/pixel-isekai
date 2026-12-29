@@ -1,6 +1,8 @@
 import type { DrawJob } from './townScenery';
 import { tileToWorld } from './tiles';
 import type { Building } from '../../data';
+import type { EnvAssets } from '../../assets';
+import { lakeLifeGroundJob } from './lake-life-art';
 import { LAKE_VILLAGE_EXTENSIONS } from './lake-village-extension';
 
 // Low woven fishing nets laid flat, rope coils and drying fish suggest an
@@ -35,28 +37,30 @@ function fry(c:CanvasRenderingContext2D,x:number,y:number):void {
   }
 }
 
-export function addLakeShoreScenery(jobs: DrawJob[]): void {
-  function groundJob(tx:number,tz:number,draw:(c:CanvasRenderingContext2D,x:number,y:number)=>void) {
+export function addLakeShoreScenery(jobs: DrawJob[],env:EnvAssets|null=null): void {
+  function groundJob(tx:number,tz:number,id:string,draw:(c:CanvasRenderingContext2D,x:number,y:number)=>void) {
     const x=tileToWorld(tx), y=tileToWorld(tz);
+    const authored=lakeLifeGroundJob(env,id,x,y);if(authored){jobs.push(authored);return;}
     jobs.push({x0:x-16,x1:x+16,y0:y-9,y1:y+9,y,radius:0,draw:c=>draw(c,x,y)});
   }
   // Set back from the walking strip and fishing interaction, on the landward
   // edge. The sprites are ground-level, so characters visibly step over them.
-  groundJob(204.0,69.7,net);
-  groundJob(203.8,70.4,coils);
-  groundJob(205.4,70.0,fry);
+  groundJob(204.0,69.7,'flat-fishing-net',net);
+  groundJob(203.8,70.4,'rope-and-floats',coils);
+  groundJob(205.4,70.0,'fish-drying-tray',fry);
 }
 
-export function addLakeVillageWorkScenery(jobs: DrawJob[], buildings: readonly Building[]): void {
+export function addLakeVillageWorkScenery(jobs: DrawJob[], buildings: readonly Building[],env:EnvAssets|null=null): void {
   // If the transactional structure placement failed, do not create a fake workyard.
   if (!LAKE_VILLAGE_EXTENSIONS.every(p => buildings.some(b=>b.kind==='house'&&b.tx===p.tx&&b.tz===p.tz)))return;
-  const place = (tx:number,tz:number,draw:(c:CanvasRenderingContext2D,x:number,y:number)=>void) => {
+  const place = (tx:number,tz:number,id:string,draw:(c:CanvasRenderingContext2D,x:number,y:number)=>void) => {
     const x=tileToWorld(tx),y=tileToWorld(tz);
+    const authored=lakeLifeGroundJob(env,id,x,y);if(authored){jobs.push(authored);return;}
     jobs.push({x0:x-16,x1:x+16,y0:y-9,y1:y+9,y,radius:0,ground:true,draw:c=>draw(c,x,y)});
   };
   // Off the through lane, flat nets and ropes suggest local fishing work.
-  place(222.0,78.6,net);
-  place(223.5,78.9,coils);
-  place(232.0,79.0,fry);
-  place(233.3,78.8,net);
+  place(222.0,78.6,'flat-fishing-net',net);
+  place(223.5,78.9,'rope-and-floats',coils);
+  place(232.0,79.0,'fish-drying-tray',fry);
+  place(233.3,78.8,'covered-fish-basket',net);
 }

@@ -9,6 +9,7 @@ import { walkableCartOverlapsActor } from './town-threshold-art';
 import { DepthLayer, T, World, drawShadow, hash2, tileToWorld } from './tiles';
 import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
+import { lakeLandingDetails } from './lake-life-art';
 import { addForestTrailScenery } from './forest-trail-art';
 import { addFarmsteadScenery } from './farmstead-art';
 import { northRoadLifeJobs } from './farm-road-life';
@@ -243,8 +244,9 @@ export function districts(context: ReturnType<typeof townScenery>) {
       },
     });
   }
-  addLakeShoreScenery(jobs);
-  addLakeVillageWorkScenery(jobs,context.buildings);
+  addLakeShoreScenery(jobs,env);
+  addLakeVillageWorkScenery(jobs,context.buildings,env);
+  jobs.push(...lakeLandingDetails(env,context));
   addForestTrailScenery(jobs);
   addFarmsteadScenery(jobs,context.buildings,env);
   jobs.push(...northRoadLifeJobs(env,context,lamps));
