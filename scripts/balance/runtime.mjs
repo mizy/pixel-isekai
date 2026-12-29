@@ -63,7 +63,7 @@ export function powerOf(build, level, slash, power, kit) {
     skills: { slash, power },
   }).swordDamage(build.stats);
 }
-export const barrier = (r) => createBattleControls({ skills: { rewrite: r } }).rewriteBarrierDur();
+export const barrier = (rank, tone) => data.brushTiming(rank, tone).barrier;
 export const enemy = (kind) =>
   chars.spawnMonster(
     rng,

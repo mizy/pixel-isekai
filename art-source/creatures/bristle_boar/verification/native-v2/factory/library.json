@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "bristle_boar",
+      "type": "creature",
+      "name": "棘背野猪",
+      "focus": "attack",
+      "kind": "bristle_boar",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "crash_stop"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}

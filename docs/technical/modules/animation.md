@@ -109,3 +109,5 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 回放传入 `paintMonsterAction(ctx, sheets, m, opts, skin)`，仅匹配同种野怪时替换身体，原特效与战斗判定保留。动作来自 `creaturePose(skin.rig, m, opts.time)`，按真实蓄力、攻击、受击和步态取样。尾刺按锁点执行双节等长逆运动学。未传皮肤继续走原图集，传入空 sheets 的 GPU 覆盖层不会重复绘制身体。图片由调用者持有，切换时释放原引用，无订阅和全局注册。本地游戏和普通回放默认使用 assets 已注册的皮肤，审片时可显式传入同种候选。Canvas 与 WebGPU 均读取 `creatureLayers(rig, pose)` 的关节顺序、朝向、贴图区域和旋转。
 
 异形骨骼按 creatureId 选取身份。二扑、突刺落空与成功盾反可选专用动作，缺少动作沿用通用姿态。动画不驱动伤害。
+
+野猪撞停、甲虫格挡、沼泽蟹折返按 wildReaction 和 reactionAge 选取非循环片段。缺片、动作结束或当前姿态不匹配时回到五态采样。

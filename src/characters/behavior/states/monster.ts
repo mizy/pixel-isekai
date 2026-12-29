@@ -20,6 +20,8 @@ export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number,
 
 type Shot = Readonly<Pick<Projectile,'x'|'y'|'vx'|'vy'|'life'>>;
 type PlannedTurn = NonNullable<ReturnType<typeof decide>> & {
+  readonly crashed?: true;
+  readonly sidestep?: true;
   readonly shot?: Shot;
   readonly shots?: readonly Shot[];
 };

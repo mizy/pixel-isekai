@@ -62,6 +62,7 @@ type Build = Readonly<{
   y: number;
   weapon: WeaponDef;
   gear?: Readonly<{
+    tone?: import('../../data').BrushTone;
     kit?: Kit;
     boots?: boolean;
     cloak?: boolean;
@@ -131,7 +132,7 @@ export function createFighter(build: Build, host: Host) {
     activeSkillUnlocked,
     skillRank,
     weaponDef: () => weapon,
-    equipment: { sword: true, boots: !!gear?.boots, kit: gear?.kit },
+    equipment: { sword: true, boots: !!gear?.boots, tone: gear?.tone, kit: gear?.kit },
     pages,
     story: { tryRewrite: noop },
     burst: noop,

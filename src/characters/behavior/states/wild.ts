@@ -37,7 +37,7 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     const body=kind==='paper_crane'?craneBody(m.targetX,m.targetY,m.dir):null;
     const vx=((body?.x??m.targetX)-m.x)*fraction,vy=((body?.y??m.targetY)-m.y)*fraction;
     if(moving&&!clearPath(m,{x:m.x+vx,y:m.y+vy},blocked,4.5))
-      return rest(kind==='bristle_boar'?1.8:spec.rest);
+      return kind==='bristle_boar'?{...rest(1.8),crashed:true as const}:rest(spec.rest);
     const zone=wildZone(kind,m);
     if(zone.shape==='aim' && attackT<=0.1){
       if(kind!=='lantern_wisp' && blockedLaunch(zone,blocked))return rest(spec.rest);
@@ -61,7 +61,7 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
       const {dx,dy,distance}=delta;
       const side={dx:0.8*dx-0.6*dy,dy:0.8*dy+0.6*dx,distance};
       const step=advance(side,m.speed,dt,1.2);
-      if(!blocked(m.x+step.vx,m.y+step.vy,4.5)) return {state:timers,step,hit:false};
+      if(!blocked(m.x+step.vx,m.y+step.vy,4.5)) return {state:timers,step,hit:false,sidestep:true as const};
     }
     return null;
   }

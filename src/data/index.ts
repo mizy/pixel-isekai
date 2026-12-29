@@ -1,6 +1,7 @@
 export * from './equipment/loadouts';
 export { imitationStance, STUDIO, ENDINGS, studioProgress, endingAvailable, type StudioKey } from './maps/studio';
 export * from './balance/display';
+export * from './balance/attributes';
 export { SIMULATION_HZ } from './balance/simulation';
 export * from './buildings/anchors';
 export * from './characters/actors';

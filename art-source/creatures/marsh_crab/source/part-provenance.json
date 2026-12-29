@@ -1,0 +1,671 @@
+{
+  "scope": "source texture and author key data only",
+  "parts": {
+    "down_shell": {
+      "source": "source/pieces/down-shell.png",
+      "crop": [
+        22,
+        70,
+        428,
+        317
+      ],
+      "pivot": [
+        33.0,
+        21.0
+      ],
+      "density": 4
+    },
+    "down_belly": {
+      "source": "source/pieces/down-belly.png",
+      "crop": [
+        481,
+        175,
+        788,
+        311
+      ],
+      "pivot": [
+        26.5,
+        11.0
+      ],
+      "density": 4
+    },
+    "down_stalk": {
+      "source": "source/pieces/down-stalk.png",
+      "crop": [
+        931,
+        133,
+        1019,
+        299
+      ],
+      "pivot": [
+        5.5,
+        13.9
+      ],
+      "density": 4
+    },
+    "down_eye": {
+      "source": "source/pieces/down-eye.png",
+      "crop": [
+        1222,
+        166,
+        1316,
+        266
+      ],
+      "pivot": [
+        6.5,
+        8.0
+      ],
+      "density": 4
+    },
+    "down_clawUpper": {
+      "source": "source/pieces/down-clawUpper.png",
+      "crop": [
+        55,
+        391,
+        368,
+        674
+      ],
+      "pivot": [
+        19.43,
+        10.55
+      ],
+      "density": 4
+    },
+    "down_wrist": {
+      "source": "source/pieces/down-wrist.png",
+      "crop": [
+        424,
+        475,
+        701,
+        623
+      ],
+      "pivot": [
+        4.34,
+        7.1
+      ],
+      "density": 4
+    },
+    "down_palm": {
+      "source": "source/pieces/down-palm.png",
+      "crop": [
+        754,
+        385,
+        1148,
+        671
+      ],
+      "pivot": [
+        5.48,
+        12.5
+      ],
+      "density": 4
+    },
+    "down_jaw": {
+      "source": "source/pieces/down-jaw.png",
+      "crop": [
+        1189,
+        463,
+        1394,
+        656
+      ],
+      "pivot": [
+        4.55,
+        5.52
+      ],
+      "density": 4
+    },
+    "down_legUpper": {
+      "source": "source/pieces/down-legUpper.png",
+      "crop": [
+        103,
+        763,
+        359,
+        974
+      ],
+      "pivot": [
+        4.4,
+        5.38
+      ],
+      "density": 4
+    },
+    "down_legLower": {
+      "source": "source/pieces/down-legLower.png",
+      "crop": [
+        481,
+        745,
+        653,
+        1031
+      ],
+      "pivot": [
+        4.4,
+        4.24
+      ],
+      "density": 4
+    },
+    "down_dorsal": {
+      "source": "source/pieces/down-dorsal.png",
+      "crop": [
+        799,
+        787,
+        1064,
+        980
+      ],
+      "pivot": [
+        13.0,
+        9.5
+      ],
+      "density": 4
+    },
+    "down_guard": {
+      "source": "source/pieces/down-guard.png",
+      "crop": [
+        1186,
+        805,
+        1358,
+        959
+      ],
+      "pivot": [
+        8.0,
+        7.5
+      ],
+      "density": 4
+    },
+    "right_shell": {
+      "source": "source/pieces/right-shell.png",
+      "crop": [
+        37,
+        100,
+        410,
+        329
+      ],
+      "pivot": [
+        32.0,
+        20.0
+      ],
+      "density": 4
+    },
+    "right_belly": {
+      "source": "source/pieces/right-belly.png",
+      "crop": [
+        454,
+        160,
+        731,
+        302
+      ],
+      "pivot": [
+        24.0,
+        10.5
+      ],
+      "density": 4
+    },
+    "right_stalk": {
+      "source": "source/pieces/right-stalk.png",
+      "crop": [
+        886,
+        124,
+        1013,
+        296
+      ],
+      "pivot": [
+        4.25,
+        14.6
+      ],
+      "density": 4
+    },
+    "right_stalk_far": {
+      "source": "source/pieces/right-stalk.png",
+      "crop": [
+        886,
+        124,
+        1013,
+        296
+      ],
+      "pivot": [
+        3.75,
+        12.08
+      ],
+      "density": 4
+    },
+    "right_eye": {
+      "source": "source/pieces/right-eye.png",
+      "crop": [
+        1228,
+        163,
+        1316,
+        254
+      ],
+      "pivot": [
+        6.5,
+        7.4
+      ],
+      "density": 4
+    },
+    "right_eye_far": {
+      "source": "source/pieces/right-eye.png",
+      "crop": [
+        1228,
+        163,
+        1316,
+        254
+      ],
+      "pivot": [
+        5.5,
+        6.2
+      ],
+      "density": 4
+    },
+    "right_clawUpper": {
+      "source": "source/pieces/right-clawUpper.png",
+      "crop": [
+        37,
+        406,
+        350,
+        659
+      ],
+      "pivot": [
+        19.43,
+        10.5
+      ],
+      "density": 4
+    },
+    "right_clawUpper_far": {
+      "source": "source/pieces/right-clawUpper.png",
+      "crop": [
+        37,
+        406,
+        350,
+        659
+      ],
+      "pivot": [
+        16.11,
+        9.0
+      ],
+      "density": 4
+    },
+    "right_wrist": {
+      "source": "source/pieces/right-wrist.png",
+      "crop": [
+        412,
+        475,
+        653,
+        617
+      ],
+      "pivot": [
+        4.34,
+        7.0
+      ],
+      "density": 4
+    },
+    "right_wrist_far": {
+      "source": "source/pieces/right-wrist.png",
+      "crop": [
+        412,
+        475,
+        653,
+        617
+      ],
+      "pivot": [
+        3.95,
+        6.0
+      ],
+      "density": 4
+    },
+    "right_palm": {
+      "source": "source/pieces/right-palm.png",
+      "crop": [
+        721,
+        406,
+        1118,
+        671
+      ],
+      "pivot": [
+        5.48,
+        12.4
+      ],
+      "density": 4
+    },
+    "right_palm_far": {
+      "source": "source/pieces/right-palm.png",
+      "crop": [
+        721,
+        406,
+        1118,
+        671
+      ],
+      "pivot": [
+        4.88,
+        10.84
+      ],
+      "density": 4
+    },
+    "right_jaw": {
+      "source": "source/pieces/right-jaw.png",
+      "crop": [
+        1147,
+        490,
+        1391,
+        641
+      ],
+      "pivot": [
+        4.7,
+        8.84
+      ],
+      "density": 4
+    },
+    "right_jaw_far": {
+      "source": "source/pieces/right-jaw.png",
+      "crop": [
+        1147,
+        490,
+        1391,
+        641
+      ],
+      "pivot": [
+        4.25,
+        7.7
+      ],
+      "density": 4
+    },
+    "right_legUpper": {
+      "source": "source/pieces/right-legUpper.png",
+      "crop": [
+        82,
+        763,
+        317,
+        971
+      ],
+      "pivot": [
+        4.25,
+        5.77
+      ],
+      "density": 4
+    },
+    "right_legUpper_far": {
+      "source": "source/pieces/right-legUpper.png",
+      "crop": [
+        82,
+        763,
+        317,
+        971
+      ],
+      "pivot": [
+        3.8,
+        4.9
+      ],
+      "density": 4
+    },
+    "right_legLower": {
+      "source": "source/pieces/right-legLower.png",
+      "crop": [
+        487,
+        751,
+        620,
+        1031
+      ],
+      "pivot": [
+        4.3,
+        4.24
+      ],
+      "density": 4
+    },
+    "right_legLower_far": {
+      "source": "source/pieces/right-legLower.png",
+      "crop": [
+        487,
+        751,
+        620,
+        1031
+      ],
+      "pivot": [
+        3.84,
+        3.82
+      ],
+      "density": 4
+    },
+    "right_dorsal": {
+      "source": "source/pieces/right-dorsal.png",
+      "crop": [
+        769,
+        790,
+        1046,
+        980
+      ],
+      "pivot": [
+        13.0,
+        9.0
+      ],
+      "density": 4
+    },
+    "right_guard": {
+      "source": "source/pieces/right-guard.png",
+      "crop": [
+        1189,
+        817,
+        1334,
+        938
+      ],
+      "pivot": [
+        8.0,
+        7.0
+      ],
+      "density": 4
+    },
+    "up_shell": {
+      "source": "source/pieces/up-shell.png",
+      "crop": [
+        25,
+        70,
+        422,
+        320
+      ],
+      "pivot": [
+        32.5,
+        21.0
+      ],
+      "density": 4
+    },
+    "up_belly": {
+      "source": "source/pieces/up-belly.png",
+      "crop": [
+        475,
+        148,
+        797,
+        314
+      ],
+      "pivot": [
+        26.0,
+        11.0
+      ],
+      "density": 4
+    },
+    "up_stalk": {
+      "source": "source/pieces/up-stalk.png",
+      "crop": [
+        907,
+        85,
+        995,
+        296
+      ],
+      "pivot": [
+        5.0,
+        14.9
+      ],
+      "density": 4
+    },
+    "up_eye": {
+      "source": "source/pieces/up-eye.png",
+      "crop": [
+        1207,
+        130,
+        1346,
+        272
+      ],
+      "pivot": [
+        6.5,
+        7.76
+      ],
+      "density": 4
+    },
+    "up_clawUpper": {
+      "source": "source/pieces/up-clawUpper.png",
+      "crop": [
+        31,
+        397,
+        365,
+        686
+      ],
+      "pivot": [
+        19.43,
+        10.1
+      ],
+      "density": 4
+    },
+    "up_wrist": {
+      "source": "source/pieces/up-wrist.png",
+      "crop": [
+        421,
+        460,
+        716,
+        635
+      ],
+      "pivot": [
+        4.38,
+        7.39
+      ],
+      "density": 4
+    },
+    "up_palm": {
+      "source": "source/pieces/up-palm.png",
+      "crop": [
+        757,
+        355,
+        1124,
+        701
+      ],
+      "pivot": [
+        6.2,
+        19.28
+      ],
+      "density": 4
+    },
+    "up_jaw": {
+      "source": "source/pieces/up-jaw.png",
+      "crop": [
+        1159,
+        430,
+        1430,
+        683
+      ],
+      "pivot": [
+        5.04,
+        16.22
+      ],
+      "density": 4
+    },
+    "up_legUpper": {
+      "source": "source/pieces/up-legUpper.png",
+      "crop": [
+        43,
+        760,
+        317,
+        1001
+      ],
+      "pivot": [
+        14.6,
+        4.6
+      ],
+      "density": 4
+    },
+    "up_legLower": {
+      "source": "source/pieces/up-legLower.png",
+      "crop": [
+        460,
+        748,
+        611,
+        1037
+      ],
+      "pivot": [
+        4.4,
+        3.92
+      ],
+      "density": 4
+    },
+    "up_dorsal": {
+      "source": "source/pieces/up-dorsal.png",
+      "crop": [
+        751,
+        775,
+        1061,
+        1010
+      ],
+      "pivot": [
+        13.0,
+        9.5
+      ],
+      "density": 4
+    },
+    "up_guard": {
+      "source": "source/pieces/up-guard.png",
+      "crop": [
+        1225,
+        817,
+        1361,
+        980
+      ],
+      "pivot": [
+        8.0,
+        8.0
+      ],
+      "density": 4
+    },
+    "shadow": {
+      "source": "original marsh_crab first frame alpha projection; fixed ground root",
+      "pivot": [
+        40.5,
+        8.5
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "14abc242e610fe7601dd04b319dfc4051d193fd6902a0f3b352fd59df3840e15",
+    "source/right-atlas.png": "3183d2ef0edccd364c138b30302af2de1563ea1a1c215c46074859ff4b950f6e",
+    "source/down-atlas.png": "2a31c3a78f7e8c17efbd761487b1b4fd3467c49db70ca0fe6426bb028adc233a",
+    "source/pieces/down-eye.png": "170b0a1183c957cf18890e0e404ac2a6ab665810126f8d154dbdd42dd6187965",
+    "source/pieces/right-eye.png": "a9ba1db941a34759318125a08afb64f705183db7fc58c2c411e47279c74e2c6c",
+    "source/pieces/down-stalk.png": "e6231fbec2434e6852c319a325fad74f3eb5213315db8b9d14868653bdd17605",
+    "source/pieces/down-palm.png": "c561e88e36817fe3e9050fb2fe051b7fb5ac803a8ab65b8d30e37fa2a04de651",
+    "source/pieces/up-wrist.png": "34d0b4c21e395c35131576271c0f79b7d55399dbae28911b4723f92198ad4c20",
+    "source/pieces/up-jaw.png": "0ffaca8de905756ce5883b84883bca0a965c8e86cef84105e5c03808cfd05489",
+    "source/pieces/down-guard.png": "2b40c46b5ba1d9235dff2a17dad51f93b02749dc9ce1cf2668bbcaf268d102d9",
+    "source/pieces/right-shell.png": "a48b4a1eb512a5db904b4d4a3abe5d840aea8fb6e51dc54bc07b1a1d395c5da5",
+    "source/pieces/up-palm.png": "2bc8be315d5f4c55c636747e885423525cf9ac3fac627af5accd4d216e250214",
+    "source/pieces/right-stalk.png": "baeafd27e232a9a8675df4203808635e11f4e9616f46c66a1a2b9f3597ae6db1",
+    "source/pieces/up-belly.png": "7bf56772844980eadaa08070af294aa385815e5dc96f3719d2a56439ba9bde0a",
+    "source/pieces/right-guard.png": "695ba9e9065c6be3fb31b7a00639611de7a017201045ff51e5e368438066a726",
+    "source/pieces/up-dorsal.png": "72f5f356689dae696b9dd4fb2939092d26ad4b7d2a4eb5d69cbe01fd7f674cec",
+    "source/pieces/down-dorsal.png": "7b48e1c44339a000aa53a3db9d3a2248adccd71f585e315688396d331bcad433",
+    "source/pieces/right-clawUpper.png": "81f7dca43e3c67b9c62bc01168bcd8dfb071f9e933f5321143877a50eb0146be",
+    "source/pieces/down-shell.png": "4ad6f16b4dac38ef5a9b5e3bfe76865cdc9e5f62ed078f3e85e09ac2ba20353b",
+    "source/pieces/right-palm.png": "7fd623783cf3512c629c2392c6758d55807287a6afa97ea187771ef6cc7bcdd2",
+    "source/pieces/up-legUpper.png": "839402b5862ffd8e429bc156da554795762f30a6b69a025ba8725ab7abf2a639",
+    "source/pieces/right-wrist.png": "698016571b700524745355343cd31e1ed31b08b6cf3cc91dde15681d3bf52b72",
+    "source/pieces/right-legLower.png": "d08f48d196f42466ee02a3f1502b9bc788dd86661f7d474a37e8e8732d1580dd",
+    "source/pieces/down-legLower.png": "8447fca5858855c70efe6a33d3970be95ca0c1a6109e7e50d67e87cc0eab358d",
+    "source/pieces/up-clawUpper.png": "c6de92b7b11a69f2cebc4c58f8793fab9a10aba097faa4bab732dcbf8adb9469",
+    "source/pieces/down-belly.png": "730f129c19776ff6d91201c4d854a676dc9e6a807cdd944ae21e924ac40548af",
+    "source/pieces/down-jaw.png": "7518e2665adee54adf2973093e76d3e120daa1be60f04c8dccf5879eb7744540",
+    "source/pieces/right-jaw.png": "4e63ba85f4bc9fa7f6bb93a80082b19f6003c7508da774eed300546106e090f5",
+    "source/pieces/up-eye.png": "7e225b667905af3790118b27f7aac720236a3c56e56fe777fbcdf242527608ac",
+    "source/pieces/up-shell.png": "aca788829943ee01b1c4edd143823ee7e9abb24dfe50b7ef8c9b4477401d26aa",
+    "source/pieces/right-dorsal.png": "bf206c2a26c482cafddf0de1507742add9844cfee44db6afb9c4651314aeaa3d",
+    "source/pieces/down-legUpper.png": "a0e60ab57f39641263f83b5fa9b53ac5f1c325d26da21cd9e71ee470074290b1",
+    "source/pieces/up-legLower.png": "ae914e0793553df66cf35391a37c381c2ccc296fb0919a24ecb78cbe34b98c62",
+    "source/pieces/right-legUpper.png": "d81e05f5d17df97ef8d09301c5ecf036b6db074a1ffbee695be38f6abb6bfd51",
+    "source/pieces/up-stalk.png": "8dfcd8fbd0599833888c8185ac2679b44b968ef465f39c7af334904b82a69c13",
+    "source/pieces/down-wrist.png": "06fe1c7300f3779245425ec553ae5d36d19d4766050f49f7f213265828b956b0",
+    "source/pieces/right-belly.png": "02435ed2972c161514380521f4c661825c31061cf201dc98507d4738aebec55c",
+    "source/pieces/up-guard.png": "172e1c9679817391b9d56d53f09086208458138718d7069a37b08575447ebc2e",
+    "source/pieces/down-clawUpper.png": "0ff249bd10a6111cabd35d7a69da3e6e0319b32de7131302bd682e4c6ae1eea3",
+    "parts.png": "1b99237dcbb578940c6c0bc56da15200f3c3b9635527d4ad072f30097eb4c7b3",
+    "creature.json": "9bcf8b2e3e91ea85f3c836807a28fd3cefc3f0b0992b740ee1f3c94fe4bf9a77"
+  }
+}

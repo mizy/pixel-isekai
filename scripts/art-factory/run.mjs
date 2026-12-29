@@ -29,19 +29,10 @@ if (op === 'build') {
   }
   for (const item of items.filter((i) => i.type === 'creature' && i.kind)) {
     const { createSimulator } = await import('../simulation/engine.mjs');
-    const { replay } = createSimulator().run(
-      {
-        seed: 13,
-        map: 'open',
-        seconds: 5,
-        units: [
-          { type: 'hero', team: 'A', ai: 'dummy', at: [236+(item.duelOffset?.[0]??-18),150+(item.duelOffset?.[1]??0)] },
-          { type: item.simulationType, team: 'B', at: [236, 150] },
-        ],
-      },
-      { replay: true },
-    );
-    json(join(dir, item.id, 'duel.json'), replay);
+    const { creatureDuels } = await import('./duels.mjs');
+    const { center, duel } = creatureDuels(createSimulator(), item);
+    if (center) json(join(dir, item.id, 'duel-center.json'), center);
+    json(join(dir, item.id, 'duel.json'), duel);
   }
   const proof = await review(batch, dir, items);
   json(join(dir, 'receipt.json'), { accepted: true, proof, files: inventory(dir) });

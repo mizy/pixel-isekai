@@ -1,4 +1,4 @@
-import {readLoadouts} from '../../data';
+import {isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
 import { normalizeGarden } from './garden';
 import { type OutfitId } from '../../data';
@@ -112,6 +112,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const kit = readKit(eq.kit);
   const loadouts=readLoadouts(eq.loadouts,ownedWeapons,{kit,copies,finds});
   d.equipment = {
+    ...(isBrushTone(eq.tone)?{tone:eq.tone}:{}),
     ...(loadouts?{loadouts}:{}),
     ...(kit ? {kit} : {}),
     ...(copies ? { copies } : {}),

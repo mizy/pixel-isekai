@@ -160,3 +160,9 @@ swingImpact 通过武器 id 与合法传奇词条判断铁剑第三击 +4、双�
 ## 独立跳跃与空中普攻
 
 独立起跳窗口 0.32 秒。单次起跳只接受一次普攻，无额外无敌和 MP 消耗。空跳落地只进入恢复。空中普攻复用 planJumpSlash 和武器攻击加成，落点受场景碰撞限制。旧 jump_slash 保留原技能入口与保护时间。
+
+### 结算与通知
+
+`weaponEffects(stage, weapon, barrierT)` 读取接触时的屏障、连段和装备，返回画法及传奇效果。`swingImpact` 统一结算伤害，附伤不额外触发暴击或遗物。甲壳虫实际减伤时由 `resolveMonsterHit` 标记 guarded。
+
+命中由 createCombat 结算，伤害通知由会话的伤害结算者负责。外部只取得 onHit/offHit 或 onDamage/offDamage。先提交结果，再发送只读快照。退出时销毁订阅，旧订阅和退订函数均不能影响下个场景。

@@ -121,7 +121,7 @@ export function paintCreature(
 export function creaturePose(
   rig: CreatureRig,
   m: Readonly<
-    Partial<Pick<Monster,'attackCd'|'stunT'|'thrustResult'|'eliteWindup'|'fieldBoss'|'secondPounce'|'wolfKing'>> & Pick<
+    Partial<Pick<Monster,'wildReaction'|'reactionAge'|'attackCd'|'stunT'|'thrustResult'|'eliteWindup'|'fieldBoss'|'secondPounce'|'wolfKing'>> & Pick<
       Monster,
       'kind' | 'castT' | 'attackT' | 'hurtT' | 'moving' | 'animT' | 'dir' | 'targetX' | 'targetY' | 'x' | 'y'
     >
@@ -133,6 +133,17 @@ export function creaturePose(
     wildKind(m.kind)?WILD[m.kind].windup:WOLF_POUNCE.windup;
   const base =
     cast > 0 ? 'windup' : m.attackT > 0 ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
+  if(m.wildReaction && m.reactionAge!==undefined && (
+    (m.wildReaction==='crash_stop' && m.kind==='bristle_boar' && base==='idle') ||
+    (m.wildReaction==='side_return' && m.kind==='marsh_crab' && base==='walk') ||
+    (m.wildReaction==='guard_tremble' && m.kind==='shell_beetle' && base==='windup' && m.hurtT>0)
+  )){
+    const reaction=rig.clips.find(c=>c.id===m.wildReaction&&!c.loop);
+    if(reaction){
+      const frame=m.wildReaction==='guard_tremble'?m.reactionAge/.24*(reaction.frames-1):m.reactionAge*reaction.fps;
+      if(frame>=0 && frame<reaction.frames)return {clip:reaction.id,frame:Math.min(frame,reaction.frames-1),dir:m.dir};
+    }
+  }
   if(m.fieldBoss==='broken_thread_knight'&&m.thrustResult&&!cast&&!m.attackT&&m.attackCd){
     const reaction=rig.clips.find(c=>c.id===m.thrustResult&&!c.loop);
     const stunElapsed=m.thrustResult==='parried'?Math.max(0,.35-(m.stunT??0)):0;

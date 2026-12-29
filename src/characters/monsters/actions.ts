@@ -12,13 +12,13 @@ type DungeonTurn = Readonly<{ attackCd: number } & (
   | { kind: 'walk'; dx: number; dy: number }
   | { kind: 'melee'; dx: number; dy: number; attack: Readonly<{ duration: number }> | null }
 )>;
-type Hit = Readonly<{ hurtT: number; flashT: number; crit: boolean }>;
+type Hit = Readonly<{ hurtT: number; flashT: number; crit: boolean; guarded?: boolean }>;
 type Offset = Readonly<{ dx: number; dy: number }>;
 const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT'>> &
-  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce' | 'thrustResult'>;
+  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce' | 'thrustResult' | 'wildReaction' | 'reactionAge'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
@@ -59,7 +59,11 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
-  function worldTurn({ state, step, hit }: WorldTurn, collision: Collision) {
+  function react(cue: Monster['wildReaction']) {
+    m.wildReaction=cue;
+    m.reactionAge=cue?0:undefined;
+  }
+  function worldTurn({ state, step, hit, crashed, sidestep }: WorldTurn, collision: Collision) {
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
@@ -67,7 +71,16 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (cast !== undefined && (typeof cast !== 'number' || !duration(cast))) return false;
     if ('eliteWindup' in state && !duration(state.eliteWindup)) return false;
     if ('secondPounce' in state && typeof state.secondPounce !== 'boolean') return false;
+    const previous=m.moving?m.dir:undefined;
     if (step && !walk(collision, step)) return false;
+    if (crashed && m.kind==='bristle_boar') react('crash_stop');
+    if (m.kind==='marsh_crab'){
+      const lateral=sidestep && m.moving;
+      if (!lateral && m.wildReaction) react(undefined);
+      if (lateral && previous && ((previous==='left' && m.dir==='right') || (previous==='right' && m.dir==='left') ||
+        (previous==='up' && m.dir==='down') || (previous==='down' && m.dir==='up'))) react('side_return');
+    }
+    if (m.wildReaction==='guard_tremble' && cast===0) react(undefined);
     write('attackCd', state.attackCd);
     write('idleT', state.idleT);
     if(m.fieldBoss==='broken_thread_knight'){
@@ -127,10 +140,12 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
-  function receiveHit({ hurtT, flashT, crit }: Hit) {
+  function receiveHit({ hurtT, flashT, crit, guarded }: Hit) {
     if (!live() || !duration(hurtT) || !duration(flashT)) return false;
     write('hurtT', hurtT);
     write('flashT', flashT);
+    if(m.kind==='shell_beetle') react(guarded && m.castT>0?'guard_tremble':undefined);
+    else if(m.wildReaction) react(undefined);
     m.lastCrit = crit;
     return true;
   }

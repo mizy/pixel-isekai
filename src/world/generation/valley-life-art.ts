@@ -1,6 +1,7 @@
 import type { EnvAssets } from '../../assets';
 import { VALLEY,TILE } from '../../data';
 import { T } from './tiles';
+import { createValleyRouteHintPainter } from './valley-route-hint-art';
 type Input={getG(x:number,z:number):number;query:{circleBlocked(x:number,y:number,r:number):boolean}};
 type Mark=Readonly<{id:string;x:number;z:number;alpha:number;bridge?:true;draft?:true}>;
 const dry=(t:number)=>t===T.GRASS||t===T.GRASS_TUFT||t===T.GRASS_FLOWER||t===T.FOREST||t===T.DIRT||t===T.DIRT_DARK||t===T.STONE||t===T.STONE_DARK||t===T.COBBLE||t===T.COBBLE_DARK||t===T.RUIN_FLOOR||t===T.SAND;
@@ -38,8 +39,10 @@ export function valleyLifeCells(input:Input,restored:boolean){
  * chunk bake. Neither the choice nor a decoration changes region state. */
 export function createValleyLifePainter(env:EnvAssets|null,input:Input,restored:boolean){
  const plan=new Map(valleyLifeCells(input,restored).map(m=>[m.z*VALLEY.size+m.x,m]));
+ const route=createValleyRouteHintPainter(env,input,restored);
  return(c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
   if(!env)return;
+  route(c,x,z,tile);
   const m=plan.get(z*VALLEY.size+x);if(!m||m.tile!==tile)return;
   const s=env.props['valley-life-'+m.id]?.[0];if(!s)return;
   const w=s.img.naturalWidth/env.hdScale,h=s.img.naturalHeight/env.hdScale;

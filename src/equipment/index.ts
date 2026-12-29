@@ -1,4 +1,4 @@
-import { readLoadouts, type ActiveSkillId } from '../data';
+import { isBrushTone,type BrushTone,readLoadouts, type ActiveSkillId } from '../data';
 import { bossKit, work } from './workshop';
 import {
   clothingName, HUNT_START, HUNT_CAPACITY, isHuntWeapon, rollHuntWeapon, type HuntWeapon,
@@ -71,6 +71,7 @@ export type EquipmentSnapshot = Readonly<{
     finds?: WeaponFinds;
     copies?: WeaponCopies;
     kit?: Kit;
+    tone?: BrushTone;
     loadouts?: import('../data').Loadouts;
     cloak: boolean;
     amulet: boolean;
@@ -91,7 +92,7 @@ function spearRank(finds: WeaponFinds, serial?: number) {
 }
 
 function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): EquipmentSnapshot {
-  const { finds: raw, copies: saved, kit: rawKit, loadouts:rawSets, ...base } = equipment;
+  const { finds: raw, copies: saved, kit: rawKit, loadouts:rawSets, tone, ...base } = equipment;
   const kit = readKit(rawKit);
   const copies = weaponCopies(saved, ownedWeapons, base.weapon);
   if (copies) {
@@ -113,7 +114,7 @@ function snapshot({ equipment, ownedWeapons, levels }: EquipmentSnapshot): Equip
   const loadouts=readLoadouts(rawSets,ownedWeapons,{kit,copies,finds});
   const sets=loadouts?{loadouts}:{};
   return Object.freeze({
-    equipment: Object.freeze({ ...base, ...sets, ...(kit ? {kit} : {}), ...(copies ? {copies} : {}), ...(finds ? { finds } : {}) }),
+    equipment: Object.freeze({ ...base, ...(isBrushTone(tone)?{tone}:{}), ...sets, ...(kit ? {kit} : {}), ...(copies ? {copies} : {}), ...(finds ? { finds } : {}) }),
     ownedWeapons: Object.freeze([...ownedWeapons]),
     levels: Object.freeze({ ...levels }),
   });
@@ -138,7 +139,7 @@ export function createEquipment() {
   function setLoadout(key:'A'|'B',skills:readonly ActiveSkillId[]){
     const e=state.equipment;
     if(!e.weapon||e.sheathed)return false;
-    const item={weapon:e.weapon,serial:e.copies?.selected??e.finds?.selectedSerial,skills,armor:e.kit?.armor,ring:e.kit?.ring};
+    const item={tone:e.tone??'neutral',weapon:e.weapon,serial:e.copies?.selected??e.finds?.selectedSerial,skills,armor:e.kit?.armor,ring:e.kit?.ring};
     const loadouts=readLoadouts({...e.loadouts,[key]:item},state.ownedWeapons,e);
     if(!loadouts?.[key])return false;
     equip({loadouts});return true;
@@ -151,7 +152,7 @@ export function createEquipment() {
     const finds=e.finds&&{...e.finds,selectedSerial:selected,selected:e.finds.instances?.find(i=>i.serial===selected)?.roll};
     const copies=e.copies&&{...e.copies,selected:weapon==='traveler_spear'?undefined:serial};
     const kit=e.kit&&{...e.kit,armor,ring};
-    state=snapshot({...state,equipment:{...e,weapon,sheathed:false,kit,finds,copies}});
+    state=snapshot({...state,equipment:{...e,tone:plan.tone??'neutral',weapon,sheathed:false,kit,finds,copies}});
     return true;
   }
   function workOnKit(action:KitAction,draw:()=>number,marked=false){
@@ -399,7 +400,11 @@ export function createEquipment() {
     reset() { state = startingGear(); selected=0; pending=undefined; },
     collectKit, workOnKit,
     setLoadout,useLoadout,
-    kitView: (gel:number)=>({loadouts:state.equipment.loadouts,bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
+    setBrushTone(tone:BrushTone){
+      if(!isBrushTone(tone))return false;
+      equip({tone});return true;
+    },
+    kitView: (gel:number)=>({tone:state.equipment.tone,loadouts:state.equipment.loadouts,bag:state.equipment.kit??EMPTY_KIT,selected,gel,pending:pendingWork()}),
     selectKit(slot:number){selected=slot;pending=undefined;},
     previewWork(action:KitAction){ pending={before:state,action}; },
     pendingWork,

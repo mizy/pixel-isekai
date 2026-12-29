@@ -1,13 +1,13 @@
 import { drawActor } from '../../animation';
 import { residentCell } from '../../assets';
-import { INTERIOR_ART_LAYOUTS, interiorTargetAt, paintInteriorArt, type InteriorArtActor } from '../../world';
+import { INTERIOR_ART_LAYOUTS, interiorTargetAt, interiorFocusBounds, interiorPlayerHead, interiorLabelPoint, paintInteriorArt, type InteriorArtActor } from '../../world';
 import type { InteriorId } from '../../data';
 import { drawText } from '../../ui';
 import { WORLD_ACTOR_SCALE } from './scene';
 import type { Presentation } from './presentation';
 
 export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
-  'assets'|'viewW'|'viewH'|'player'|'drawHeroSprite'|'npcs'|'time'|'mode'>,camX:number,camY:number,id:InteriorId){
+  'assets'|'viewW'|'viewH'|'player'|'drawHeroSprite'|'npcs'|'time'|'mode'|'lowDetail'>,camX:number,camY:number,id:InteriorId){
   const art=s.assets.roomArt?.[id]??(id==='moon-deer-tavern'?s.assets.innArt:undefined);
   const room=INTERIOR_ART_LAYOUTS[id];
   if(!art)return;
@@ -33,11 +33,19 @@ export function paintInn(ctx:CanvasRenderingContext2D,s:Pick<Presentation,
   }
   // Exactly the same pure foot query used by the actual interact action.
   // Only visual state is derived; there is no persistent selected-room state.
-  paintInteriorArt(ctx,art,room,actors,{time:s.time,receptionNear:focus==='mira',forgeNear:focus==='anvil',focus},s.assets.guild);
-  if(room.id==='moon-deer-tavern'){const [rx,ry]=room.actors.rosa;drawText(ctx,'罗莎 · 热汤',rx,ry-42,9,'#ffedbf','center',700);}
-  else if(room.id==='morningstar-guild'){const [mx,my]=room.actors.mira;drawText(ctx,'米拉 · 接待',mx,my-42,9,'#ffedbf','center',700);}
-  else if(room.id==='morningstar-smithy'){const [gx,gy]=room.actors.geln;drawText(ctx,'格伦 · 铁匠',gx,gy-42,9,'#ffedbf','center',700);}
-  else {const [lx,ly]=room.actors.luna;drawText(ctx,'露娜 · 魔法教学',lx,ly-42,9,'#ffedbf','center',700);}
-  drawText(ctx,'▼ 回镇',room.door.at[0],room.door.at[1]+7,9,'#ffedbf','center',700);
+  paintInteriorArt(ctx,art,room,actors,{time:s.time,receptionNear:focus==='mira',focus,player:s.player,animate:!s.lowDetail},s.assets.guild);
+  const visible={x:camX,y:camY,w:s.viewW,h:s.viewH};
+  const avoid=[interiorPlayerHead(s.player),...interiorFocusBounds(room,focus)];
+  const label=(text:string,x:number,y:number)=>{
+    const width=text.length*9+4,point=interiorLabelPoint({x,y},width,12,avoid,visible);
+    if(!point)return;
+    drawText(ctx,text,point.x,point.y,9,'#ffedbf','center',700);
+    avoid.push({x:point.x-width/2,y:point.y,w:width,h:12});
+  };
+  if(room.id==='moon-deer-tavern'){const [rx,ry]=room.actors.rosa;label('罗莎 · 热汤',rx,ry-42);}
+  else if(room.id==='morningstar-guild'){const [mx,my]=room.actors.mira;label('米拉 · 接待',mx,my-42);}
+  else if(room.id==='morningstar-smithy'){const [gx,gy]=room.actors.geln;label('格伦 · 铁匠',gx,gy-42);}
+  else {const [lx,ly]=room.actors.luna;label('露娜 · 魔法教学',lx,ly-42);}
+  label('▼ 回镇',room.door.at[0],room.door.at[1]+7);
   ctx.restore();
 }

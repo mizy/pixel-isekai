@@ -1,6 +1,6 @@
 import type { FighterPort } from './fighterPort';
 import { barrierImpact, playerImpact, protectionFlags } from '../../combat';
-import type { Monster } from '../../data';
+import { type Monster, incomingDamage, strikePower } from '../../data';
 import type { PlayState } from './state';
 import { present } from './battleFeedback';
 import { clearStrike } from './sight';
@@ -15,7 +15,7 @@ export function receiveStrike(
   damageMonster: PlayState['damageMonster'],
 ) {
   const p = session.player;
-  if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0) - armor);
+  dmg = incomingDamage(dmg, session.skills.guard ?? 0, armor);
   if (dmg > 0 && Number.isFinite(dmg) && p.invulnT <= 0 && session.actions?.parry()) {
     session.motion.protect(0.35);
     present(() => session.addFloater(p.x, p.y - 38, '盾反！', '#99f7ff'));
@@ -26,7 +26,7 @@ export function receiveStrike(
       clearStrike(p, from, session.activeCollision().isSolidAt)
     ){
       if(from.fieldBoss==='broken_thread_knight')session.entities.monsterActions(from)?.parried();
-      damageMonster(from, 12 + 4 * (session.skills.parry ?? 0), 'skill', { stun: 0.35, kb: 5, color: '#a9edff' });
+      damageMonster(from, strikePower('parry', session.skills.parry ?? 0, p.level), 'skill', { stun: 0.35, kb: 5, color: '#a9edff' });
     }
     return { kind: 'parry' } as const;
   }

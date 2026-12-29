@@ -302,3 +302,45 @@ test('猎色水蛭吸血有上限，死后或其它家族不可调用',()=>{
   assert.equal(actions.drain(4),0);
   assert.equal(scene('ink_moth').actions.drain(4),0);
 });
+
+test('高清动作只消费已发生的撞停、实际减伤和侧行折返，退出后不残留',async()=>{
+  const {creaturePose}=await load('animation');
+  const {resolveMonsterHit}=await load('combat');
+  const {readFileSync}=await import('node:fs');
+  const skins=JSON.parse(readFileSync('src/assets/atlases/creatures.json','utf8'));
+  const pose=m=>creaturePose(skins[m.kind].rig,m,0);
+  const boar=scene('bristle_boar');
+  for(let i=0;i<64;i++)boar.tick(x=>x>=34);
+  const first=pose(boar.m);
+  assert.equal(first.clip,'crash_stop');
+  assert.equal(creaturePose({...skins.bristle_boar.rig,clips:skins.bristle_boar.rig.clips.filter(c=>c.id!=='crash_stop')},boar.m,0).clip,'idle');
+  boar.tick();
+  assert.ok(pose(boar.m).frame>first.frame);
+  for(let i=0;i<35;i++)boar.tick();
+  assert.equal(pose(boar.m).clip,'idle');
+  const clear=scene('bristle_boar');
+  for(let i=0;i<72;i++)clear.tick();
+  assert.equal(clear.m.wildReaction,undefined);
+
+  const {m,tick,roster}=scene('shell_beetle');
+  tick();
+  for(const [x,damage,clip] of [[12,5,'guard_tremble'],[-12,9,'windup']]){
+    const {amount,impact}=resolveMonsterHit(m,{x,y:0},'sword',9,{kb:0,stun:0});
+    assert.equal(amount,damage);
+    assert.ok(roster.damage(m,amount,{...impact,collision:lane}));
+    assert.equal(pose(m).clip,clip);
+  }
+  for(let i=0;i<36;i++)tick();
+  assert.equal(pose(m).clip,'attack');
+
+  const crab=scene('marsh_crab');
+  crab.p.x=44;crab.tick();
+  assert.equal(pose(crab.m).clip,'walk');
+  crab.p.x=-44;crab.tick();
+  assert.equal(pose(crab.m).clip,'side_return');
+  crab.p.x=16;crab.tick();
+  assert.equal(pose(crab.m).clip,'windup');
+  assert.equal(crab.m.wildReaction,undefined);
+  crab.roster.defeat(crab.m,false);
+  assert.equal(crab.m.reactionAge,undefined);
+});

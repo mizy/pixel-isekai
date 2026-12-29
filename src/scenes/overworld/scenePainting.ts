@@ -245,7 +245,7 @@ export function createScenePainting(
         const x=VALLEY.studio.x-camX,y=VALLEY.studio.y-camY;
         UI.drawText(ctx,'◆ 遗忘画室',x,y-18,10,'#ffe3ae','center',800);
       }
-      if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored);
+      if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored,session.assets.env);
       if(valley&&session.quest.valleyChoice&&!session.monsters.some(m=>m.fieldBoss==='broken_thread_knight'))
         paintKnightApproach(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.assets.knightBanner,session.time,session.lowDetail);
       session.renderDepthEntities(ctx, camX, camY, overlay);

@@ -96,6 +96,8 @@ function record() {
       'bossChargeT',
       'bossChargeX',
       'bossChargeY',
+      'wildReaction',
+      'reactionAge',
       'thrustResult',
       'secondPounce',
       'launchT',

@@ -97,5 +97,6 @@ export function resolveMonsterHit(
   attacker: SkillPoint, source: Parameters<typeof monsterImpact>[2], raw: number, options: ImpactOptions,
 ) {
   const amount = source === 'sword' ? shellDamage(target, attacker, raw) : raw;
-  return { amount, impact: monsterImpact(target, attacker, source, options, target.hp <= amount) };
+  const impact = monsterImpact(target, attacker, source, options, target.hp <= amount);
+  return { amount, impact: target.kind==='shell_beetle' && amount<raw ? {...impact,guarded:true} : impact };
 }

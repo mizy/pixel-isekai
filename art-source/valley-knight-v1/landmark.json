@@ -1,0 +1,90 @@
+{
+  "id": "valley-knight-broken-sword",
+  "scope": "candidate art only; Codex owns runtime, interaction, visibility",
+  "tile": [
+    80,
+    43
+  ],
+  "sourceDensity": 4,
+  "logicalBounds": [
+    16,
+    24
+  ],
+  "frameSize": [
+    64,
+    96
+  ],
+  "tipAnchorPx": [
+    27.5,
+    93
+  ],
+  "bindingPx": [
+    44.5,
+    35.5
+  ],
+  "layers": [
+    {
+      "id": "blade",
+      "file": "baked/blade-4x.png",
+      "sizePx": [
+        64,
+        96
+      ],
+      "registration": "tipAnchorPx",
+      "rig": "fixed"
+    },
+    {
+      "id": "tassel",
+      "file": "baked/tassel-4x.png",
+      "sizePx": [
+        24,
+        36
+      ],
+      "pivotPx": [
+        5.3,
+        5.5
+      ],
+      "attachmentPx": [
+        44.5,
+        35.5
+      ],
+      "rig": "single rotary joint; parent blade"
+    }
+  ],
+  "motion": {
+    "model": "rotation only about tassel knot; positive angle clockwise in canvas",
+    "restDegrees": 0,
+    "amplitudeDegrees": 9,
+    "periodSeconds": 2.4,
+    "phaseRadians": 0,
+    "angleFormula": "lowDetail ? 0 : amplitudeDegrees * sin(2*pi*elapsed/periodSeconds + phaseRadians)",
+    "bladeAngleDegrees": 0,
+    "lowDetail": "rest pose, no motion"
+  },
+  "sourceRects": {
+    "blade": [
+      428,
+      21,
+      750,
+      705
+    ],
+    "tassel": [
+      1527,
+      195,
+      1733,
+      535
+    ]
+  },
+  "sourceFile": "source/original-atlas.png",
+  "previousArt": "source/original-atlas-v1.png",
+  "reference": "public/assets/monsters/broken_thread_knight.png",
+  "alphaThresholdForAudit": 32,
+  "sha256": {
+    "source/blade-original.png": "1799b7d1d5434232eda196d418c7866ca003706b0d78f031ca79ad13e11584f1",
+    "source/original-atlas-v1.png": "2e14d047a4bab991d69bbd6fc2dd73b9afda584192925484da21d705a86b5738",
+    "source/original-atlas.png": "3d3a875f9b48a560bb1fba1a2a40eab62f6a93726e100dba9298c85a1b14932b",
+    "source/tassel-original.png": "7790b51dcd238fdfd12f5139630835883bfd370334536f0c48f69a701064451a",
+    "baked/blade-4x.png": "c605c212c2ef66f591331108191dcfde292e0badd1244a5dc4e2440708bdc8c6",
+    "baked/tassel-4x.png": "1e63aa101a72dc2e2c232e6c2c8ba673c2f867e18160bf1d14263095d092488f"
+  }
+}

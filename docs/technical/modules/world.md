@@ -141,11 +141,25 @@ P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新
 
 验收：`node --test tests/integration/moon-deer-art.test.mjs`；`node tests/e2e/moon-deer-native-art.mjs /tmp/moon-deer-native` 启独立 Chrome / Vite，解码已进入 public 的 28 资源、检查与源透明度逐像素一致和预乘色差≤3/255，使用真实 world export 绘制原角色图集站位，三屏两个视角与批准的 PNG 美术预览对比。PNG/WebP 浏览器解码的取整导致少数通道差 5/255，平均约 0.102/255，验收保留 max≤6、>4样本≤100、每通道平均<0.2；不要宣称实际游戏入口已通过。正式运行仍需自然旧/新档进店、实际服务复原 HP/MP、离店回镇、跨区存读、PWA 缓存与性能验证。
 
+### 失色河谷真实往返的纹理依据（225–230）
+
+`valley-route-hint-art.ts` 由原 `createValleyLifePainter` 消费同一地坪/碰撞及实际 `bridgeRestored`，使用4件原创32逻辑像素的纹理路标：每件统一铺在四个已存在可走干地格，只在每个真实tile内裁剪，北桥原断片/已修完整形状从西岔与东岔同源同步，南石道、返镇纹理始终保留。原路径、河面、门、缓存选择、碰撞与剧情均不改变。`paintValleyStory` 的可选只读 `EnvAssets` 参数经既有Codex分工明确授权，仅从原 scenePainting 一处传现有 `session.assets.env`，不改公共加载器。灯/记忆真实选择只在原东岸台地接近段画对应原创纹理，真正灯和两旗的动态采真实灯火玻璃/蓝布原图像素，固定材质锚点、保留原光晕，不以手抠几何像素冒充特效。无资源保留原静态绘制，原可交互目标、状态、奖励、save与选择逻辑保持由application独立持有。见 `tests/integration/valley-route-hint-art.test.mjs`、`tests/integration/valley-ferry-visual.test.mjs`、`tests/e2e/valley-route-textures.mjs` 和 `tests/e2e/valley-route-live.mjs`。 `tests/e2e/valley-route-cache-performance.mjs` 在同设备真实terrain factory，从四场实走记录重放相同摄像锚点；两桥态使用原 `surface.clearTerrain()` 后重建同机位画素一致，未改原缓存算法。原/新三轮中位与P95、压缩资源字节、解码RGBA估算及独立JS heap采样可核对，非实际全游戏或手机FPS。
+
 ### 四室交互焦点只读查询（201–206）
 
 `world/index.ts` 公开 `interiorTargetAt(id: InteriorId, feet: Readonly<{x:number;y:number}>): InteriorTarget | null`。它只读取同一冻结布局、原服务半径与前侧条件；保留原门槛优先，其余按原每房间目标顺序。 `createInteriorRoom(id).target(feet)` 直接委托此函数，场景画师每帧用同一玩家脚点查询，既不持有选中 ID 也不推动行为。原碰撞格、区域 ID、入口、对话和存档不变。正确：`const focus = interiorTargetAt(id, playerFeet)`，传给画师的瞬时视觉输入；错误：独立算铃、炉或门的距离，或把画师焦点写入玩法和存档。原 346548 个整数脚点（四室含外围一像素）目标及半径5碰撞哈希与 6062b37 提取前逐位一致，额外验非整数半径、侧边及空地。
 
-同一 visual focus 只装饰真实对应对象：吧台短边与原汤盅、接待铃、实际告示板页角、原锻造侧反光、露娜讲页、实际出口门槛；皮普/格伦由场景画师在原角色精灵的边缘短暂显出轮廓。静态对象、非命中服务点和空地不显示新增提示。局部材质反馈无新提示、碰撞、灯光来源、奖赏或网络资源。低级画师的旧 motion 形状仍可供原纯美术测试使用，生产场景不再独立判断距离。见 `tests/integration/interior-target-focus.test.mjs` 与实际触屏 `tests/e2e/interior-focus-201-206.mjs`。
+同一 visual focus 只装饰真实对应对象：吧台短边与原汤盅、接待铃、实际告示板页角、原锻造侧反光、露娜讲页、实际出口门槛；皮普/格伦由场景画师在原角色精灵的边缘短暂显出轮廓。静态对象、非命中服务点和空地不显示新增提示。局部材质反馈无新提示、碰撞、灯光来源或奖赏；原酒馆新增1张真正引用的透明原创蒸汽纹理，炉火/灯芯/桶水/晶体/原纸角直接使用原画局部纹理。既有低细节输入只冻结本域动效，保留原静态形状和真实焦点短边。生产场景不再独立判断距离，锻造炉的环境火粒不随目标变化。见 `tests/integration/interior-target-focus.test.mjs` 与实际触屏 `tests/e2e/interior-focus-201-206.mjs`。
+
+### 四室前景与文字的局部避让（207–212）
+
+`interior-bases.ts` 共享原四室的静态家具脚底尺寸，画师只读取原碰撞基脚，不改变实心点查询。`interiorOcclusionWindow(sprite, baseTop, feetY, playerFeet)` 只对家具上部与原玩家头身/足底阴影真实相交返回裁剪区，原物件基座、相邻物件及物理脚点保持；原深色椅背与塔书架优先确保脚底与阴影可见。前后层由原脚Y排序，只有玩家头与家具上部重叠才局部透明，非遮挡为原画素。`interiorLabelPoint` 与 `interiorFocusBounds` 只规划当帧原名字及原出口文字，避开玩家头部、实际当前材质焦点与彼此；若无任何安全位置，宁可不画重复场内文字，原HUD交互提示不变。错误：根据高亮写入服务或剧情，按玩家距离改变炉火强度，淡化整个室内家具，增加另一个互动标签。`tests/integration/interior-visibility.test.mjs` 验真实家具上部/碰撞基脚及文字反例；原服务、门和横屏遮挡通过 `FOCUS_EXTENDED=1 FOCUS_VISIBILITY=1 node tests/e2e/interior-focus-201-206.mjs` 走原触控路径验收。
+
+### 遗忘画室：真实场地层与原美术画师（213–224）
+
+`world/index.ts` 公开 `createAtelierRoom(key)` 与冻结 `ATELIER_LAYOUTS`。四个局部键仅表示场地（foyer/gallery/deep/finale），**不是 AreaId**。房间返回只读尺寸、原 `movementCollision`、`entryFrom(neighbor)` 与 `portalAt(feet)`。门查询只有真实布局中的相邻边，拒绝非相邻来源、墙外、非数和原脚底障碍；入门落脚退出触发范围，双向可达，不执行传送、存档、剧情或任务。外侧只有 foyer→valley 的候选原干地坐标，不授权创建真实区域入口。画师和走位共享同一 `layout.floor/props/doors`，L 廊采用真实地坪并集与脚基座，深厅保留中央及外围退路。正确：调用方建立一次房间、使用场地坐标和自己的移动/切区事务；错误：把临时 field key 当作区域 ID、从画师修改存档、凭图形猜入口或在动画帧反复构建场地。
+
+`ATELIER_ART_SOURCES` 是29张真实资源的静态只读映射（原18图+11既有画室/展廊图），`atelierResourceIds(room)` 返回每厅稳定资源清单。调用方拥有加载/释放、canvas factory及原角色精灵回调；`prepareAtelierArt(room,images,factory)` 只在资源生命周期开始时烘焙固定地面/门墙与实际原画动画纹理帧，返回独立只读引用对象。`paintAtelierRoom(ctx,room,prepared,actors,{time,restored})` 只合成已准备场地层、原陈列纹理和按脚Y排序的原角色，按当前时间采原纹理帧，不逐帧重绘静态底层或滤镜采样。缺图/错场地明确失败；调用方释放整个prepared与原图即可，无全局可写缓存。展廊的挂带、纸角与绒布以真实PNG纹理、固定锚点与局部作者mask变形，原木架/腿/通路不动；两档真实实绘逐相位验证每件纹理变化而mask外像素不变，拒绝手搓几何粒子凑动画。只有 deep 的外部只读 `restored` 使用原纸材质恢复外围淡色纹理与原陈列，中央留白在实际 Canvas 像素级一致；原地形/查询/任务不变，撤销后画面一致。七条有向门用原布局精确差集裁剪墙沿，门宽正/反例与入门脚点实际矩阵验证；南门近处原门楣剪层，头部透明源像素与实际合成检查，无假入口。两档真实场地销毁caller准备层引用、错厅拒绝、重新加载后同图；记录每厅源PNG压缩字节、准备canvas数和RGBA像素内存估算，非实际GPU/手机内存。该能力通过真实 Canvas 双横屏受控场地夹具验收，不等于完整自然剧情或 Boss 接入。见 `tests/integration/atelier-field.test.mjs`、`tests/e2e/atelier-field-render.mjs`。
 
 ### 醉月鹿首层可走区域
 

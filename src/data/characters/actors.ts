@@ -115,6 +115,8 @@ export interface Monster extends AnimState {
   elite?: boolean;
   wolfKing?: boolean;
   fieldBoss?: FieldBoss;
+  wildReaction?: 'crash_stop' | 'side_return' | 'guard_tremble';
+  reactionAge?: number;
   thrustResult?: 'miss'|'parried';
   imitation?: '拳'|'棍'|'剑'|'弓';
   /** 普通世界精英蓄力重击的剩余模拟秒。由怪物登记/行为命令维护。 */

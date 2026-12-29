@@ -172,3 +172,29 @@ test('猎装定向强化的所有合法单项取值有界、严格提升且与�
     }
   }
 });
+
+test('画笔跟随配装存读，旧方案回到均衡，越界赋彩不能冒充已保存组合',()=>{
+  const gear=setup(),skills=['fire','parry','dodge'];
+  for(const [key,tone] of [['A','shelter'],['B','bind']]){
+    assert.ok(gear.setBrushTone(tone));
+    assert.ok(gear.setLoadout(key,skills));
+  }
+  const source={...defaultSave(1),...gear.read()};
+  const read=file=>parseSaveJson(JSON.stringify(file),1).data;
+  gear.restore(read(source));
+  assert.equal(gear.read().equipment.tone,'bind');
+  assert.ok(gear.useLoadout('A'));
+  assert.equal(gear.read().equipment.tone,'shelter');
+  assert.equal(gear.setBrushTone('constructor'),false);
+  assert.equal(gear.read().equipment.tone,'shelter');
+  const old=JSON.parse(JSON.stringify(source));
+  delete old.equipment.loadouts.A.tone;
+  old.equipment.loadouts.B.tone='__proto__';
+  old.equipment.tone='invalid';
+  gear.restore(read(old));
+  assert.equal(gear.read().equipment.tone,undefined);
+  assert.ok(gear.setBrushTone('bind'));
+  assert.ok(gear.useLoadout('A'));
+  assert.equal(gear.read().equipment.tone,'neutral');
+  assert.equal(gear.useLoadout('B'),false);
+});

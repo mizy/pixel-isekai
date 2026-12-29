@@ -1,10 +1,10 @@
 {
   "schema": "pixel-isekai.moon-deer-art.v1",
   "room": "moon-deer-tavern",
-  "scope": "static-art-only",
+  "scope": "static-art-and-authored-texture-motion",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "f27b3fcddfb1c202260c7b9e61dfcdc85313875aca1ef8b05a451509e5eb5c58",
+  "layoutSha256": "04a3ff4f4d5563f37c280ba96489e09df43297d73ba19510671d92d749c6772a",
   "assets": [
     {
       "id": "bar_counter",
@@ -311,6 +311,23 @@
       "sourceSha256": "a3e6a9e220ceadbd67ea331e530594d62b18593a5f2a0d8e587125488a499663",
       "sha256": "32683814eeec1a5003edc9d496a9507f237689904c647b5e113c29c4874f449a",
       "bytes": 19414
+    },
+    {
+      "id": "tavern_steam_texture",
+      "file": "tavern_steam_texture.webp",
+      "logicalWidth": 12,
+      "logicalHeight": 24,
+      "artWidth": 8,
+      "artHeight": 20,
+      "pad": 2,
+      "anchor": {
+        "x": 6,
+        "y": 22
+      },
+      "kind": "effect-texture",
+      "sourceSha256": "619976b023f16a6fa8e8b80fc5326e96f946089097dad06d8712944127a6d4e7",
+      "sha256": "39a8722198dacc872496cbc509e01a1adcbd74f5cf0a56096d7ccf81d606aeb1",
+      "bytes": 1592
     },
     {
       "id": "tavern_traveler_pack",

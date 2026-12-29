@@ -98,3 +98,5 @@ paintCat(ctx,x,y,t) 复用于小满头像和场景，绘制后恢复上下文。
 ## 药园居民
 
 TravelerChoiceView 可带只读 garden 名称、解释与补约标记。drawTravelerChoice 使用原三行命中区，travelerChoiceIntent 的 help、direct、later 分别对应同意或解释、拒绝、稍后，未命中返回 null。无 garden 时保留旅人流程。只绘制并返回意图，不写信任或物品，不新增依赖。
+
+装备页的配装面板显示每组画法、武器实例、衣裤和技能。切换画法仅影响下次施放，技能描述读取与战斗相同的属性查询。

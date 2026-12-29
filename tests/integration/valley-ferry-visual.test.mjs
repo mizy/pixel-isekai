@@ -10,13 +10,14 @@ const {createValleyQuery}=await load('world');
 const ferry={x:(VALLEY.destination.tx+.5)*TILE,y:(VALLEY.destination.tz+.5)*TILE};
 const view={x:240,y:180},cam={x:ferry.x-120,y:ferry.y-90};
 
-function record(choice,time=0,camera=cam,bridge=false){
-  const rects=[],labels=[],gradients=[],stack=[];
+function record(choice,time=0,camera=cam,bridge=false,env){
+  const rects=[],labels=[],gradients=[],stack=[],textures=[];
   const ctx={
     fillStyle:'original',
     save(){stack.push(this.fillStyle);},
     restore(){assert.ok(stack.length);this.fillStyle=stack.pop();},
     fillRect(x,y,w,h){rects.push({x:x+camera.x-ferry.x,y:y+camera.y-ferry.y,w,h,color:this.fillStyle});},
+    drawImage(img,...args){textures.push({id:img.id,args});},
     fillText(text){labels.push(text);},
     strokeText(){},
     createRadialGradient(...args){
@@ -24,12 +25,12 @@ function record(choice,time=0,camera=cam,bridge=false){
       gradients.push(g);return g;
     },
   };
-  paintValleyStory(ctx,camera,view,choice,time,bridge);
+  paintValleyStory(ctx,camera,view,choice,time,bridge,env);
   assert.equal(stack.length,0);assert.equal(ctx.fillStyle,'original');
   // The original ferryman's first dark foot pixel is the stable end of the
   // ground-only painting; actor and label are not covered by it.
   const actor=rects.findIndex(r=>r.color==='#273344');
-  return {rects,labels,gradients,court:rects.slice(0,actor),actor};
+  return {rects,labels,gradients,textures,court:rects.slice(0,actor),actor};
 }
 const colors={
   gray:['#777c87','#92939a','#686e7c'],lamp:['#b68d63','#ddbd87','#947361'],
@@ -95,14 +96,13 @@ test('camera translation, bridge restoration and animation leave the court ancho
   }
 });
 
-test('only the genuine restored lamp has a living wick, but the original halo and court never change',()=>{
-  const flame=['#fff9dc','#ffc878'];
-  const f=(state)=>state.rects.filter(r=>flame.includes(r.color));
-  for(const state of [undefined,'memory'])assert.equal(f(record(state,1)).length,0);
-  const a=record('lamp',0),b=record('lamp',.4);
-  assert.equal(f(a).length,2);assert.equal(f(b).length,2);assert.notDeepEqual(f(a),f(b));
-  const gradientParameters=r=>r.gradients.map(({args,stops})=>({args,stops}));
-  assert.deepEqual(gradientParameters(a),gradientParameters(b));assert.deepEqual(a.court,b.court);assert.deepEqual(a.labels,b.labels);
+const routeEnv={props:Object.fromEntries([['lamp',96,96],['memory',96,96],['lamp-glass',30,24],['memory-cloth',27,18]].map(([id,naturalWidth,naturalHeight])=>['valley-route-'+id,[{img:{id,naturalWidth,naturalHeight}}]]))};
+test('actual restored lamp glass and memory flags animate original textures; absent art uses only static fallback',()=>{
+ const r=state=>record(state,0,cam,false,routeEnv);assert.equal(r(undefined).textures.length,0);const has=(s,id)=>s.textures.filter(v=>v.id===id);
+ for(const state of [undefined,'memory'])assert.equal(has(r(state),'lamp-glass').length,0);
+ const a=record('lamp',0,cam,false,routeEnv),b=record('lamp',.4,cam,false,routeEnv);assert.equal(has(a,'lamp-glass').length,2);assert.equal(has(b,'lamp-glass').length,2);assert.notDeepEqual(has(a,'lamp-glass'),has(b,'lamp-glass'));assert.equal(has(a,'memory-cloth').length,0);
+ const c=record('memory',0,cam,false,routeEnv),d=record('memory',.5,cam,false,routeEnv);assert.equal(has(c,'memory-cloth').length,6);assert.notDeepEqual(has(c,'memory-cloth'),has(d,'memory-cloth'));assert.equal(has(c,'lamp-glass').length,0);
+ const gradientParameters=r=>r.gradients.map(({args,stops})=>({args,stops}));assert.deepEqual(gradientParameters(a),gradientParameters(b));assert.deepEqual(a.court,b.court);assert.deepEqual(a.labels,b.labels);const staticPixels=s=>s.rects.filter(r=>typeof r.color==='string');assert.deepEqual(staticPixels(record('lamp',0)),staticPixels(record('lamp',.4)));
 });
 
 test('挑战提示只保留一个完整标签，断剑在屏幕上缘时不露出半行字',async()=>{
@@ -115,3 +115,4 @@ test('挑战提示只保留一个完整标签，断剑在屏幕上缘时不露�
     assert.deepEqual(labels,label);
   }
 });
+test('229–230: only the selected original texture near the actual eastward cobble approach; no extra prompt',()=>{const near={x:67*TILE-100,y:32*TILE-70};const a=record(undefined,0,near,false,routeEnv),b=record('lamp',0,near,false,routeEnv),c=record('memory',0,near,false,routeEnv);const cue=s=>s.textures.filter(t=>t.id==='lamp'||t.id==='memory');assert.deepEqual(cue(a),[]);assert.equal(cue(b)[0].id,'lamp');assert.equal(cue(c)[0].id,'memory');assert.deepEqual(cue(b)[0].args,cue(c)[0].args);assert.deepEqual(cue(b)[0].args,[100,70,32,32]);for(const restored of [false,true])for(const x of [67,68])for(const z of [32,33]){const q=createValleyQuery(restored);assert.equal(q.tileKindAt(x,z),'cobble');assert.equal(q.circleBlocked(x*16+8,z*16+8,6),false);}});

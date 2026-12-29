@@ -103,6 +103,7 @@ export interface SaveData {
     finds?: WeaponFinds;
     copies?: WeaponCopies;
     kit?: Kit;
+    tone?: import('../../data').BrushTone;
     loadouts?: import('../../data').Loadouts;
     cloak: boolean;
     amulet: boolean;

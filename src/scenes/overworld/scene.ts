@@ -323,6 +323,7 @@ function convertWorldScene(
         if (skin) {
           const pose = creaturePose(skin.rig, {
             ...actor.animation, kind: actor.type as MonsterKind, fieldBoss:actor.fieldBoss,
+            wildReaction:actor.wildReaction, reactionAge:actor.reactionAge,
             thrustResult:actor.thrustResult, stunT:actor.stunT, attackCd:actor.attackCd, eliteWindup:actor.eliteWindup, wolfKing:actor.wolfKing, secondPounce:actor.secondPounce,
             dir: actor.facing, x: 0, y: 0,
             targetX: actor.lockX ?? 0, targetY: actor.lockY ?? 0,

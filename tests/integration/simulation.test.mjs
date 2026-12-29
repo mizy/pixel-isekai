@@ -340,3 +340,16 @@ test('画偶与终战用敌方主角的开战武器确定临摹，无英雄则�
     assert.equal(play(duel(type,{type:'goblin',ai:'native'})).roster[1].imitation,'剑');
   }
 });
+
+test('画笔在同场实战中交换屏障和定身时长，回放跳转保持结算',()=>{
+  for(const [tone,shield,stun] of [['neutral',4.4,2.6],['shelter',5.6,2],['bind',3.2,3.2]]){
+    const replay=play(duel('bristle_boar',{rewrite:1,gear:{tone}}));
+    const reader=decode(replay);
+    const [a,b]=reader.seek(9);
+    assert.ok(Math.abs(a.barrierT-(shield-4/60))<1e-6);
+    assert.ok(Math.abs(b.stunT-(stun-5/60))<1e-6);
+    reader.seek(0);
+    assert.deepEqual(reader.seek(9),[a,b]);
+  }
+  assert.throws(()=>play(duel('bristle_boar',{rewrite:1,gear:{tone:'unbounded'}})),/Invalid brush tone/);
+});

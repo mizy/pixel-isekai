@@ -72,3 +72,5 @@ toggleWeapon() 仅对已拥有的当前武器切换 sheathed。无武器返回 f
 猎装只持久化四项整数，缺项用零。品质取非零项数，传奇效果由武器类型推导。读档拒绝越界、重复编号和未拥有类型。普通再铸的 rank、traits 不参与猎装结算。
 
 setLoadout 和 useLoadout 按 A/B 保存或恢复武器实例、衣裤和三技能引用。readLoadouts 每次重建时验证归属，拆解清除引用。技能合法性、写盘失败回滚由应用协调，装备不直接修改技能。
+
+画笔随 A/B 的实例引用和技能一起保存。setBrushTone 调整当前画法，setLoadout 保存，useLoadout 恢复。切换不重算已存在的屏障或冷却，不消耗材料。

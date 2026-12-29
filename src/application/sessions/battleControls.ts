@@ -10,7 +10,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  brushTiming,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -168,11 +168,11 @@ export function createCombatInput(session: FighterPort<
   }
 
   function rewriteStunDur(): number {
-    return 2.2 + session.skills.rewrite * 0.4;
+    return brushTiming(session.skills.rewrite,session.equipment.tone).stun;
   }
 
   function rewriteBarrierDur(): number {
-    return 4 + session.skills.rewrite * 0.4;
+    return brushTiming(session.skills.rewrite,session.equipment.tone).barrier;
   }
 
   function rewriteCdDur(): number {

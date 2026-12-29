@@ -136,3 +136,5 @@ characters/garden 通过 data 入口导出 Gardener、GardenFact、GardenHistory
 `hammerStep(attackT)` 量化哥布林王绘制时钟，供像素图集与程序帧缓存复用同一组下挥姿势编号。
 
 STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局条件。creatureId 优先识别首领与已知精英。eliteZone 是判定、预警和仿真避险的只读范围查询。
+
+属性查询由公共入口导出。attackPower 与 spellPower 合计等级、技能和穿戴加成。strikePower、crescentRadius、starlightCharges 同时供面板和结算读取。incomingDamage 对正伤害保底 1。brushTiming 仅计算本次施放的屏障和普通定身时长。
