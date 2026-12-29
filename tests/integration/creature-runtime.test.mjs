@@ -92,7 +92,7 @@ test('a truncated sheet falls back locally without disabling other rigs', async 
 });
 // Higher-rank actors share a base species. A new base rig must never replace
 // their own rig or the legacy sheet they use until it becomes available.
-for (const broken of [undefined, 'forest_wolf', 'slime', 'goblin']) {
+for (const broken of [undefined, 'forest_wolf', 'slime', 'goblin', 'broken_thread_knight']) {
   test('同屏普通怪、精英与首领按独立身份选图，Canvas 与 GPU 一致 · ' + (broken ?? '完整'), async (t) => {
     const sprites = await load(t, broken && '/rigs/' + broken + '-');
     const basic = ['forest_wolf', 'slime', 'goblin'];
@@ -135,6 +135,39 @@ for (const broken of [undefined, 'forest_wolf', 'slime', 'goblin']) {
     }
   });
 }
+
+test('骑士第 57 步断刃与锁定直刺同向，左右镜像只做一次，握柄和收招不漂移', async (t) => {
+  const sprites = await load(t);
+  const skin = ports.creatureSkin(sprites, 'broken_thread_knight');
+  assert.ok(skin);
+  const rig = skin.rig;
+  const close = (a, b) => assert.ok(Math.abs(a-b)<1e-9, a+' ≠ '+b);
+  for (const [dx,dy] of [[0,80],[0,-80],[80,0],[-80,0],[37,-34],[-37,-34],[40,40],[-40,40],
+    [32,40],[-32,40],[41,40],[-41,40],[40,-40],[-40,-40],[-80,-1],[-80,1]]) {
+    const dir = Math.abs(dx)>Math.abs(dy) ? (dx<0?'left':'right') : dy<0?'up':'down';
+    const m = monster(1,'goblin',{dir,elite:true,fieldBoss:'broken_thread_knight',
+      targetX:130+dx,targetY:140+dy,attackT:.1});
+    const pose = ports.creaturePose(rig,m,0);
+    close(pose.frame,12);
+    const gpu = frame(m,sprites);
+    const layer = id => gpu.find(p => p.id.endsWith(':'+id));
+    const blade = layer('blade'), hilt = layer('hilt'), hand = layer('RHand');
+    const dist = Math.hypot(dx,dy);
+    close(Math.sin(blade.rotation),dx/dist);
+    close(-Math.cos(blade.rotation),dy/dist);
+    close(Math.hypot(hilt.x-hand.x,hilt.y-hand.y),.05);
+    close(Math.hypot(blade.x-hilt.x,blade.y-hilt.y),4.45);
+    const angles = [];
+    const ctx = { rotate: a => angles.push(a) };
+    for (const k of ['translate','scale','drawImage','fillRect','save','restore']) ctx[k]=()=>{};
+    ports.paintMonsterAction(ctx,sprites,m,{camX:0,camY:0,time:0});
+    close(angles[gpu.indexOf(blade)],blade.rotation);
+    for (const change of [{attackT:.4},{attackT:0,stunT:.35},{attackT:0,castT:.5}]) {
+      const p = ports.creaturePose(rig,{...m,...change},0);
+      assert.deepEqual(ports.creatureLayers(rig,p),ports.creatureLayers(rig,{clip:p.clip,dir,frame:p.frame}));
+    }
+  }
+});
 
 test('snapshot cache observes a new lock even at identical position and animation time', () => {
   const read = ports.createSnapshotReader(),

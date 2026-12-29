@@ -224,6 +224,8 @@ src/
 
 目录树中的 `data/skills` 和 `data/balance` 定义技能与固定操作的图标格号。`application/sessions` 将当前槽位投影给 `input/touch` 和 `ui/hud`，行囊按相同的技能 ID 取图。
 
+目录树中的 `combat/damage` 返回普攻防御结果，`characters/monsters` 在扣血成功后更新 `data/characters` 声明的动作字段。`animation/skeletal` 按只读快照采样。正式场景、仿真回放共用锁点和时钟，均无需向战斗回传姿态。
+
 文中的 Game 指 `application` 组装的一局游戏。Arena、Pool、任务和渲染通道均由目录树中对应的模块承担。图中省略 `src/` 前缀。
 
 ## 最终目标架构
@@ -359,7 +361,7 @@ sequenceDiagram
   end
   Host->>View: 提交本帧视口与模拟时间
   View->>Game: 查询相机范围内的只读实体
-  Game-->>View: 位置、方向、动作阶段与首次命中快照
+  Game-->>View: 位置、锁向、受击动作、动作时钟与首次命中快照
   View->>View: 更新精灵、骨骼挂点与遮挡顺序
   View->>FX: 消费积累的事件并采样持续效果
   FX-->>View: 可见粒子、光源和屏幕反馈

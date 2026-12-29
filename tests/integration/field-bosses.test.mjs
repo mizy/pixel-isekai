@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { load } from './load.mjs';
 import { animation, assets, scenes, FAKE_ASSETS, monster, snapshotOf, queryOf } from './visual-fixtures.mjs';
@@ -147,6 +148,71 @@ test('残线骑士普通横移安全输入的相邻固定步，直退须离开�
   assert.equal(lands(48,'y'),true);
   assert.equal(lands(29,'x'),false);
   assert.equal(lands(30,'x'),true);
+});
+
+test('骑士的挡击和侧背受创复用普攻结算，取整不误判，技能不冒充，出剑步不变',async()=>{
+  const {resolveMonsterHit}=await load('combat');
+  const {rig}=JSON.parse(readFileSync('src/assets/atlases/creatures.json')).broken_thread_knight;
+  for(const [source,x,y,raw,amount,cue] of [
+    ['sword',3,4,11,6,'front_guard'],
+    ['sword',3,4,1,1,'front_guard'],
+    ['sword',-4,3,11,11,'rear_hit'],
+    ['sword',-3,-4,11,11,'rear_hit'],
+    ['fire',3,4,11,11],['ice',-3,-4,11,11],['skill',3,4,11,11],
+  ]){
+    const {m,player,tick,roster}=setup('broken_thread_knight',30);
+    player.y=40;
+    tick();
+    const strike=resolveMonsterHit(m,{x,y},source,raw,{});
+    assert.equal(strike.amount,amount);
+    assert.ok(roster.damage(m,amount,{...strike.impact,collision:lane}));
+    const pose=(r=rig)=>animation.creaturePose(r,m,0);
+    assert.equal(m.wildReaction,cue);
+    assert.equal(pose().clip,cue??'windup');
+    assert.equal(pose({...rig,clips:rig.clips.filter(c=>c.id!==cue)}).clip,'windup');
+    for(let n=1;n<=57;n++){
+      assert.equal(tick(),n===57);
+      if(n===6&&cue)assert.ok(pose().clip===cue&&pose().frame>0);
+      if(n===15){
+        assert.equal(m.wildReaction,undefined);
+        assert.equal(m.reactionAge,undefined);
+        assert.equal(pose().clip,'windup');
+      }
+    }
+    assert.equal(pose().clip,'attack');
+    assert.ok(Math.abs(pose().frame-12)<1e-9);
+    assert.deepEqual([m.x,m.y,m.targetX,m.targetY],[0,0,30,40]);
+  }
+});
+
+test('出剑、改写、眩晕、死亡清除骑士架势受击，失败的扣血不会创建动作',async()=>{
+  const {resolveMonsterHit}=await load('combat');
+  for(const exit of ['launch','rewrite','stun','defeat']){
+    const {m,player,tick,roster,actions}=setup('broken_thread_knight');
+    tick();
+    for(let i=0;i<38;i++)tick();
+    const {amount,impact}=resolveMonsterHit(m,player,'sword',10,{});
+    assert.equal(roster.damage(m,NaN,{...impact,collision:lane}),null);
+    assert.equal(m.wildReaction,undefined);
+    assert.ok(roster.damage(m,amount,{...impact,collision:lane}));
+    assert.equal(m.wildReaction,'front_guard');
+    if(exit==='launch')tick();
+    if(exit==='rewrite')actions.rewrite(.5,true);
+    if(exit==='stun')actions.finishHit(null,.5,null);
+    if(exit==='defeat')roster.defeat(m,false);
+    assert.equal(m.wildReaction,undefined,exit);
+    assert.equal(m.reactionAge,undefined,exit);
+    if(exit==='defeat'){
+      // Defeat invalidates commands immediately. The lifecycle resets cast timers on respawn.
+      assert.equal(m.dead,true);
+      assert.equal(roster.damage(m,amount,{...impact,collision:lane}),null);
+      assert.equal(roster.advanceLife(m,17,false,true).outcome,'respawned');
+      assert.equal(actions.receiveHit({...impact,guarded:true}),false);
+      assert.equal(m.wildReaction,undefined);
+    }
+    assert.equal(m.castT,0);
+    assert.equal(resolveMonsterHit(m,player,'sword',10,{}).amount,10);
+  }
 });
 
 test('河谷两桥态下断剑往返与四向试战场，常规半径 5 与存档余量 6 均可走',async()=>{

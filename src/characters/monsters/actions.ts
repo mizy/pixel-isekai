@@ -15,6 +15,7 @@ type DungeonTurn = Readonly<{ attackCd: number } & (
 type Hit = Readonly<{ hurtT: number; flashT: number; crit: boolean; guarded?: boolean }>;
 type Offset = Readonly<{ dx: number; dy: number }>;
 const duration = (n: number) => Number.isFinite(n) && n >= 0;
+export const isKnightHit = (cue: Monster['wildReaction']) => cue === 'front_guard' || cue === 'rear_hit';
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT' | 'elite' | 'wolfKing'>> &
@@ -80,7 +81,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
       if (lateral && previous && ((previous==='left' && m.dir==='right') || (previous==='right' && m.dir==='left') ||
         (previous==='up' && m.dir==='down') || (previous==='down' && m.dir==='up'))) react('side_return');
     }
-    if (m.wildReaction==='guard_tremble' && cast===0) react(undefined);
+    if (cast === 0 && (m.wildReaction === 'guard_tremble' || isKnightHit(m.wildReaction)))
+      react(undefined);
     write('attackCd', state.attackCd);
     write('idleT', state.idleT);
     if(m.fieldBoss==='broken_thread_knight'){
@@ -153,6 +155,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     write('hurtT', hurtT);
     write('flashT', flashT);
     if(m.kind==='shell_beetle') react(guarded && m.castT>0?'guard_tremble':undefined);
+    else if (m.fieldBoss === 'broken_thread_knight' && m.castT > 0 && guarded !== undefined)
+      react(guarded ? 'front_guard' : 'rear_hit');
     else if(m.wildReaction && m.wildReaction !== 'elite_attack') react(undefined);
     m.lastCrit = crit;
     return true;
@@ -182,7 +186,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   }
 
   function interruptStrike() {
-    if (m.wildReaction === 'elite_attack') react(undefined);
+    if (m.wildReaction === 'elite_attack' || isKnightHit(m.wildReaction)) react(undefined);
     if ((m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (m.kind !== 'forest_wolf' && !m.fieldBoss && !wildKind(m.kind)) return;
     if (m.fieldBoss==='broken_thread_knight' && (m.castT>0||m.attackT>0))

@@ -132,7 +132,9 @@ createCombat 的 accept 可注入弹道与目标的所属关系检查。生产�
 
 `swingImpact(stage, base, weapon, power, roll, barrierT)` 在命中时读取剩余屏障秒数，未传按零处理。返回的 stroke 只对本次攻击有效。勾线延长前两刺，泼彩让第三击的 SwordAim.fullCircle 生效。两者继续共用距离、障碍、去重和伤害结算。屏障的消耗与计时仍由角色模块负责。
 
-shellDamage(target, attacker, damage) 只由普攻结算调用，按蓄力锁定的前半平面减伤。计算顺序为套装加成、合甲减伤、致死判定、伤害通知。敌方光弹复用现有轨迹扫掠与屏障判定。
+`shellDamage(target, attacker, damage)` 与 `resolveMonsterHit(target, attacker, 'sword', damage, options)` 共用蓄力防御查询。按套装加成、合甲减伤、致死判定、伤害通知的顺序结算。敌方光弹复用现有轨迹扫掠与屏障判定。
+
+残线骑士架剑时，普攻结算返回的 `impact.guarded` 在锁定方向的前半平面为 `true`，侧边界与背后为 `false`。正面伤害向上取整减半，原伤害 1 仍算正挡。法术或架剑以外的攻击省略该字段。甲壳虫只在实际减伤时返回 `true`。
 
 ### 武器倍率的取整
 

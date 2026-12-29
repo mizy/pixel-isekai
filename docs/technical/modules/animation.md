@@ -114,4 +114,6 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 
 野猪撞停、甲虫格挡、沼泽蟹折返按 wildReaction 和 reactionAge 选取非循环片段。缺片、动作结束或当前姿态不匹配时回到五态采样。
 
+骑士架剑受击复用以上字段。正挡和绕背仅在蓄力与受击同时有效时播放，缺片退回当前架剑相位。出剑时 `creaturePose(rig, frame, time)` 根据 `knightThrust(frame)` 的锁向与原画朝向之差，给出可选的世界弧度 `hiltTurn`。采样时只绕右手的 `hilt` 节点转动，子节点 `blade` 自然跟随，左向只镜像一次。接触时取完整偏角，收招回到原关键帧。剑芒、危险线和伤害都由原模块负责。
+
 精英重击可分别提供非循环的 `elite_windup` 和 `elite_attack`。前者读 `eliteWindup` 剩余时间，后者读角色提交的 `wildReaction` 与 `reactionAge`。例如 `creaturePose(rig, frame, time)` 在重拍结算时取第 0 帧，经过 0.20 秒取 17 帧片段的第 8 帧。拖动回放无需从前一帧推算。缺少片段时保留原姿态，包括裂爪重拍后原有的待机。狼王只使用自己的二扑动作。详见[动作契约与取样用例](../../../tests/integration/elite-pose.test.mjs)。

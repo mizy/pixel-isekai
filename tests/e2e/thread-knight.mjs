@@ -1,8 +1,9 @@
 // Arguments are ordinary exported valley saves after lamp and memory respectively.
 // Default path uses title imports only. Optional KNIGHT_FAILURE restores a captured checkpoint
 // after an actual defeat. KNIGHT_LOADOUTS uses a controlled build for explicit bow comparison.
+// KNIGHT_DEFENSE=1 uses the original level-eight dual-blade saves, menu and touch buttons only.
 import assert from 'node:assert/strict';
-import { mkdir,readFile } from 'node:fs/promises';
+import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
@@ -74,6 +75,90 @@ try{
      await page.locator('[data-act="interact"]').tap({timeout:2000});
      await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.castT>0));
    };
+   if(process.env.KNIGHT_DEFENSE==='1'){
+     const tap=async(x,y)=>{await tapPanel(page,box,x,y);await page.waitForTimeout(235)};
+     await page.locator('.tbtn.pause').tap();
+     await wait(()=>window.__pixelIsekai.game.mode==='pause');
+     await tap(180,59);await wait(()=>window.__pixelIsekai.game.mode==='panel');
+     await tap(105,26);await tap(48,230);await tap(288,181);
+     assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.skillSlots[0]),'parry');
+     await snap('shield-slot');await tap(439,26);await wait(()=>window.__pixelIsekai.game.mode==='play');
+     const center=async act=>{
+       const b=await page.locator('[data-act="'+act+'"]').boundingBox({timeout:2500});
+       return {x:b.x+b.width/2,y:b.y+b.height/2};
+     };
+     const shield=await center('skill1');
+     const down=p=>cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});
+     const up=()=>cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+     const cast=()=>wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.castT>.35));
+     const rest=()=>wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.attackCd>0));
+     const state=()=>page.evaluate(()=>{
+       const g=window.__pixelIsekai.game,p=g.player;
+       const m=g.valley.monsters.find(m=>m.fieldBoss==='broken_thread_knight');
+       const a=g.sceneSnapshot().actors.find(a=>a.fieldBoss===m.fieldBoss);
+       return {hp:p.hp,boss:m.hp,weapon:g.equipment.weapon,lock:[a.lockX,a.lockY],offset:[p.x-m.x,p.y-m.y],
+         creature:a.creature,result:a.thrustResult,cue:m.wildReaction,shown:a.wildReaction,stun:m.stunT};
+     });
+     const parry=async()=>{
+       const before=await state();
+       await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.attackT>.155&&m.attackT<.245));
+       await down(shield);await up();await rest();
+       const after=await state();
+       assert.equal(after.hp,before.hp);
+       return {before,after};
+     };
+     await engage();
+     // On the banner the main button is Interact. Its attack binding returns only after entry.
+     const attack=await center('attack');
+     const far=await parry();
+     assert.ok(Math.hypot(...far.before.lock)>60);
+     assert.equal(far.after.boss,far.before.boss);
+     await walk(i?77.55:82.45,46);await cast();
+     const diagonal=await state();
+     assert.ok(Math.min(...diagonal.lock.map(Math.abs))>25);
+     await wait(()=>window.__pixelIsekai.game.player.skillCd.parry<=0);
+     await down(shield);
+     try{
+       await wait(()=>window.__pixelIsekai.game.actions.shield==='guard');
+       await wait(()=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.attackT>0&&m.attackT<=.21));
+       await snap('diagonal-guard');await rest();
+     }finally{await up()}
+     const guarded=await state();
+     assert.equal(diagonal.hp-guarded.hp,7);
+     await walk(i?77.7:82.3,46.15);await cast();
+     const near=await parry();
+     assert.ok(Math.hypot(...near.before.lock)<60);
+     assert.equal(near.before.boss-near.after.boss,12);
+     assert.equal(near.after.result,'parried');
+     assert.ok(near.after.stun>0);
+     await snap('parried');
+     const cut=async cue=>{
+       const before=await state();
+       await down(attack);await up();
+       await page.waitForFunction(hp=>window.__pixelIsekai.game.valley.monsters.some(m=>m.fieldBoss&&m.hp<hp),
+         before.boss,{timeout:1600});
+       const after=await state();
+       assert.equal(after.creature,'broken_thread_knight');
+       assert.equal(after.cue,cue);assert.equal(after.shown,cue);
+       assert.deepEqual(after.lock,before.lock);
+       await snap(cue);await rest();
+       return {before,after};
+     };
+     await walk(80,46.8);await cast();
+     const front=await cut('front_guard');
+     await walk(80,47.65);await cast();await walk(80,48.51);
+     const back=await cut('rear_hit');
+     await walk(78,33);
+     const returned=await read();
+     assert.equal(returned.knight,undefined);assert.equal(returned.guard,start.guard);
+     assert.equal(returned.choice,choice);
+     assert.deepEqual(errors,[]);
+     const receipt={width,choice,far,diagonal,guarded,near,front,back,guard:returned.guard,errors};
+     await writeFile(dir+'/'+width+'-defense.json',JSON.stringify(receipt,null,2)+'\n');
+     console.log(width,choice,'far, guard, parry, front, rear',far.before.hp-far.after.hp,diagonal.hp-guarded.hp,
+       near.before.boss-near.after.boss,front.before.boss-front.after.boss,back.before.boss-back.after.boss,errors);
+     continue;
+   }
    if(process.env.KNIGHT_FAILURE==='1'){
      const save=await page.evaluate(()=>window.__pixelIsekai.game.collectSave(0));
      await engage();

@@ -1,5 +1,5 @@
 import { ELITE_STRIKE, wildKind } from '../../data';
-import { createMonsterActions, type MonsterActions } from './actions';
+import { createMonsterActions, isKnightHit, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
 import { createEnrollments } from './enrollment';
 import { type CpuArena } from '../../memory';
@@ -113,7 +113,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       // Allow for rounding when 24 fixed ticks of 1/60 land just below 0.4.
       const expired = monster.wildReaction === 'elite_attack'
         ? age + Number.EPSILON >= ELITE_STRIKE.animation
-        : age >= 1;
+        : isKnightHit(monster.wildReaction) ? monster.hurtT <= dt : age >= 1;
       if (expired) row.wildReaction = undefined;
       row.reactionAge=row.wildReaction?age:undefined;
     }
