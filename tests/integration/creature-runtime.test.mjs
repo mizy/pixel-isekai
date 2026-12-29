@@ -92,7 +92,7 @@ test('a truncated sheet falls back locally without disabling other rigs', async 
 });
 // Higher-rank actors share a base species. A new base rig must never replace
 // their own rig or the legacy sheet they use until it becomes available.
-for (const broken of [undefined, 'forest_wolf', 'slime', 'goblin', 'broken_thread_knight']) {
+for (const broken of [undefined, 'forest_wolf', 'slime', 'goblin', 'broken_thread_knight', 'bandit_leader']) {
   test('同屏普通怪、精英与首领按独立身份选图，Canvas 与 GPU 一致 · ' + (broken ?? '完整'), async (t) => {
     const sprites = await load(t, broken && '/rigs/' + broken + '-');
     const basic = ['forest_wolf', 'slime', 'goblin'];
