@@ -1,0 +1,162 @@
+{
+  "expected": [
+    "thread_soldier",
+    "chroma_leech",
+    "broken_mask"
+  ],
+  "broken": null,
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "kind": "chroma_leech",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "anchor": [
+          600,
+          424
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 52,
+        "x": 29,
+        "y": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "kind": "chroma_leech",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "anchor": [
+          600,
+          424
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": 20,
+        "y": -9.600000000000136
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "kind": "chroma_leech",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "anchor": [
+          600,
+          424
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 52,
+        "x": 29,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "kind": "chroma_leech",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "anchor": [
+          600,
+          424
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": 20,
+        "y": -9.600000000000136
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "kind": "chroma_leech",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "anchor": [
+          600,
+          424
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 52,
+        "x": 29,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "kind": "chroma_leech",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "anchor": [
+          600,
+          424
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": 20,
+        "y": -9.600000000000136
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "native valley actual map spawns and original touch; controlled start, no damage injection"
+}
