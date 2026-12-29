@@ -1,28 +1,24 @@
 // Actual open-world boss locks, real touch avoidance, unchanged damage, separate registered identity and bad-PNG fallback.
 import assert from 'node:assert/strict';
 import { mkdir,writeFile } from 'node:fs/promises';
-import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 
 const dir=process.argv[2]??'.verify/dot-creatures-264-266';
 const kinds=(process.argv[3]??'slime_king,moon_water_demon').split(',');
 const expected=(process.argv[4]??'').split(',');const broken=process.argv[5],results=[];
+assert.ok(kinds.length && kinds.every(id=>['slime_king','stone_guardian','moon_water_demon'].includes(id)),'unsupported boss selection');
+if(broken)assert.ok(expected.includes(broken)&&kinds.includes(broken),'corrupted texture must refer to a registered test boss');
 await mkdir(dir,{recursive:true});
-const server=await preview({preview:{host:'127.0.0.1',port:0}});
-const browser=await chromium.launch({channel:'chrome'});
 const errors=[];
-try {
+await withCreaturePreview(async ({browser,server}) => {
   for (const [width,height] of [[844,390],[568,320]]) {
     const touch=width!==960;
     if (!touch && process.argv.includes("--phone")) continue;
     const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});
-    if(broken)await page.route('**/rigs/'+broken+'-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
-    page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
-    page.on('pageerror',e=>errors.push(e.message));
-    page.on('response',r=>{if(r.status()>=400) errors.push(r.url());});
-    page.on('requestfailed',r=>errors.push(r.url()));
+    await observeCreaturePage(page, errors, broken);
     await page.goto(server.resolvedUrls.local[0]);
     await page.waitForSelector('body[data-ready="1"]');
+    const cdp=touch?await page.context().newCDPSession(page):null;
     const wait=fn=>page.waitForFunction(fn,null,{timeout:4500});
     for(const [id,dmg,life] of [['slime_king',11,84],['stone_guardian',15,148],['moon_water_demon',13,124]]) {
       if(!kinds.includes(id))continue;
@@ -55,7 +51,6 @@ try {
         if (!avoid) await page.screenshot({path:dir+'/'+width+'-'+id+'-cast.png'});
         else {
           const sign=start.direction*(id==='stone_guardian'?-1:1);
-          const cdp=touch?await page.context().newCDPSession(page):null;
           const vertical=id==='stone_guardian';
           const key=vertical?(sign===1?'s':'w'):(sign===1?'d':'a');
           if (touch) {
@@ -64,13 +59,16 @@ try {
             await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
             await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(vertical?0:sign*b.width/2),y:y+(vertical?sign*b.height/2:0)}]});
           } else await page.keyboard.down(key);
-          await wait(()=>{
-            const p=window.__pixelIsekai.game.player,m=window.field;
-            const d=Math.hypot(p.x-m.x,p.y-m.y);
-            return m.fieldBoss==='stone_guardian'?d<13:d>45;
-          });
-          if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-          else await page.keyboard.up(key);
+          try {
+            await wait(()=>{
+              const p=window.__pixelIsekai.game.player,m=window.field;
+              const d=Math.hypot(p.x-m.x,p.y-m.y);
+              return m.fieldBoss==='stone_guardian'?d<13:d>45;
+            });
+          } finally {
+            if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+            else await page.keyboard.up(key);
+          }
         }
         await wait(()=>window.field.attackT>0.1);
         assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.player.hp),start.hero);
@@ -89,8 +87,10 @@ try {
         results.push({width,id,avoid,start,result});
       }
     }
+    await cdp?.detach();
     await page.close();
   }
-  assert.deepEqual(errors,[]);
-  await writeFile(dir+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');
-} finally {await browser.close();server.httpServer?.closeAllConnections();await server.close();}
+});
+assert.deepEqual(errors, []);
+assert.equal(results.length, kinds.length * 4);
+await writeFile(dir+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');

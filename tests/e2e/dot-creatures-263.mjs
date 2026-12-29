@@ -1,31 +1,20 @@
 // Natural wolf king encounter, native second lock and single corrupted-image recovery.
 import assert from 'node:assert/strict';
 import { mkdir,writeFile } from 'node:fs/promises';
-import { chromium } from 'playwright-core';
-import { preview } from 'vite';
+import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 const dir=process.argv[2]??'.verify/dot-creatures-263';
 const native=process.argv.includes('--native'),broken=process.argv.includes('--broken'),results=[];
+if(broken)assert.ok(native,'the wolf king fault requires a registered texture');
 await mkdir(dir, { recursive: true });
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 const errors = [];
-let browser;
-try {
-  browser = await chromium.launch({ channel: 'chrome' });
+await withCreaturePreview(async ({browser,server}) => {
   for (const [width, height] of [
     [568, 320],
     [844, 390],
   ]) {
     const touch = width < 960;
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
-    if(broken)await page.route('**/rigs/wolf_king-*.png',r=>r.fulfill({contentType:'image/png',body:Buffer.from('invalid')}));
-    page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => {
-      if (['error', 'warning'].includes(m.type())) errors.push(m.text());
-    });
-    page.on('requestfailed', (r) => errors.push(r.url()));
-    page.on('response', (r) => {
-      if (r.status() >= 400) errors.push(r.url());
-    });
+    await observeCreaturePage(page, errors, broken && 'wolf_king');
     const loaded = Promise.all(['forest_wolf','wolf_king'].map(name =>
       page.waitForResponse(r => r.url().endsWith('/monsters/' + name + '.png') && r.ok())));
     await page.goto(server.resolvedUrls.local[0]);
@@ -103,8 +92,10 @@ try {
       assert.ok(Math.hypot(counter.x-second.target[0],counter.y-second.target[1])<0.1);
       results.push({width,avoid,rendered,first,second,counter});
     }
+    await cdp?.detach();
     await page.close();
   }
-  assert.deepEqual(errors,[]);
-  await writeFile(dir+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');
-}finally{await browser?.close();server.httpServer?.closeAllConnections();await server.close();}
+});
+assert.deepEqual(errors, []);
+assert.equal(results.length, 4);
+await writeFile(dir+'/receipt.json',JSON.stringify({results,errors},null,2)+'\n');
