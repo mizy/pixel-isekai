@@ -131,8 +131,19 @@ export function creaturePose(
   const cast=m.castT || m.eliteWindup || 0;
   const duration=m.eliteWindup?ELITE_STRIKE.windup:m.fieldBoss?FIELD_BOSSES[m.fieldBoss].windup:
     wildKind(m.kind)?WILD[m.kind].windup:WOLF_POUNCE.windup;
+  // Subtracting 24 ticks from 0.4 can leave ~1e-16 seconds. Sampling that
+  // remainder as a new pose would flash a normal attack after a heavy strike.
   const base =
-    cast > 0 ? 'windup' : m.attackT > 0 ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
+    cast > 0 ? 'windup' : m.attackT > Number.EPSILON ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
+  const eliteMotion = !m.wolfKing && !m.fieldBoss && !m.castT && (m.stunT ?? 0) <= 0;
+  // Contact is frame zero. A replay can seek directly here without playing the warning first.
+  if (eliteMotion && !cast && m.wildReaction === 'elite_attack' && m.reactionAge != null &&
+      m.reactionAge >= 0 && m.reactionAge < ELITE_STRIKE.animation) {
+    const action = rig.clips.find(c => c.id === 'elite_attack' && !c.loop);
+    if (action) return {
+      clip: action.id, frame: m.reactionAge / ELITE_STRIKE.animation * (action.frames - 1), dir: m.dir,
+    };
+  }
   if(m.wildReaction && m.reactionAge!==undefined && (
     (m.wildReaction==='crash_stop' && m.kind==='bristle_boar' && base==='idle') ||
     (m.wildReaction==='side_return' && m.kind==='marsh_crab' && base==='walk') ||
@@ -153,7 +164,7 @@ export function creaturePose(
   }
   const next=m.wolfKing&&m.secondPounce
     ? base==='windup'?'second_windup':base==='attack'?'second_attack':undefined
-    : undefined;
+    : eliteMotion && base === 'windup' ? 'elite_windup' : undefined;
   const clip = (next&&rig.clips.find(c=>c.id===next&&!c.loop)) || rig.clips.find(c=>c.id===base)!;
   const id=base;
   const phase =

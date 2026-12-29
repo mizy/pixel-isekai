@@ -49,6 +49,19 @@ pnpm art:review
 - 可选 reach 给 base、mid、tip 和两节等长 span。两节沿局部 +X，针尖在 tip，禁止平移中节和末节。preview 是单独审片的示例锁点距离，实战用怪物原锁点。超过可达距离时保留原骨长，命中抽检误差超过 0.1 世界像素则拒收。
 - CLI 验 JSON 和部件，Chrome 检查半帧、根锚、透明边、首个实际扣血 tick。收录前人工判断动作质感、穿插和风格。场景注册与玩法验证独立处理。
 
+## 精英蓄力与重击
+
+配方 `kind` 使用 [独立身份](../../../../src/data/monsters/identity.ts) 中的 `rift_claw_wolf`、`bandit_leader`、`forest_giant_goblin` 或 `valley_guard`。例如裂爪灰狼填 `"kind":"rift_claw_wolf","focus":"elite_attack"`，仿真自动选用 `claw_wolf`。保留五种必备片段，在同一 `clips` 数组按需增加以下非循环片段。两段可单独交付，缺片保留原姿态。
+
+| 片段 | 起止与取样 | 制作要求 |
+| --- | --- | --- |
+| `elite_windup` | 按剩余 `eliteWindup` 从 0.90 秒到 0 归一化 | 裂爪抬起单爪，末帧蓄足，打断时可直接撤销 |
+| `elite_attack` | 结算当步为第 0 帧，随后 0.40 秒按 `reactionAge` 收势 | 第 0 帧就接触，既可能命中也可能落空。17 帧片段在 0.20 秒取第 8 帧，不再等第 12 帧 |
+
+例行扑击仍走 `windup` 和 `attack`，狼王二扑只认 `second_windup` 和 `second_attack`。精英重击不从 `attackT`、扣血或墙钟猜测。单片审片可设 17 帧、蓄力每秒 16/0.9 帧、收势每秒 40 帧。实战由模拟时钟取样。
+
+固定站位可能先吃普扑并在重拍时受保护。审片中首个伤害截图只能证明该次接触。运行 `node --test tests/integration/elite-pose.test.mjs` 核验先躲扑击、重拍命中或打空、倒拖回放、旧资源与撤销。构建后用 `node tests/e2e/forest-wolf.mjs` 核验原地图触控画笔打断，重拍不得补播。
+
 ## 正式游戏接入
 
 用户要求接入且审片通过后执行 `pnpm art:factory stage-creatures <批次名>`。仅在本地登记已验收且有回放命中的野怪，更新现有同种皮肤。先查看该批次全部 kind，确保每项都在本轮范围。保留旧图集及其他种类。资源由 assets 的租约持有，使用现有 creatureSkin、creaturePose、creatureLayers 和 paintMonsterAction，无需手改角色专用渲染分支。

@@ -1,4 +1,4 @@
-import { wildKind } from '../../data';
+import { ELITE_STRIKE, wildKind } from '../../data';
 import { createMonsterActions, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
 import { createEnrollments } from './enrollment';
@@ -110,7 +110,11 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (monster.wildReaction) {
       const age=(monster.reactionAge??0)+dt;
       const row=pool.row(monster);
-      if(age>=1) row.wildReaction=undefined;
+      // Allow for rounding when 24 fixed ticks of 1/60 land just below 0.4.
+      const expired = monster.wildReaction === 'elite_attack'
+        ? age + Number.EPSILON >= ELITE_STRIKE.animation
+        : age >= 1;
+      if (expired) row.wildReaction = undefined;
       row.reactionAge=row.wildReaction?age:undefined;
     }
     if (monster.launchT) pool.row(monster).launchT=Math.max(0,monster.launchT-dt);
@@ -125,6 +129,11 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     pool.write(monster, 'stunT', Math.max(0, monster.stunT - dt));
     pool.row(monster).moving = false;
     if ((monster.eliteWindup ?? 0) > 0) pool.row(monster).eliteWindup = 0;
+    if (monster.wildReaction === 'elite_attack') {
+      const row = pool.row(monster);
+      row.wildReaction = undefined;
+      row.reactionAge = undefined;
+    }
     if (monster.role === 'boss') {
       pool.row(monster).bossTelegraph = 0;
       pool.row(monster).bossMove = null;
@@ -216,13 +225,9 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         }
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
-        if (monster.wildReaction) {
-      const age=(monster.reactionAge??0)+dt;
-      const row=pool.row(monster);
-      if(age>=1) row.wildReaction=undefined;
-      row.reactionAge=row.wildReaction?age:undefined;
-    }
-    if (monster.launchT) pool.row(monster).launchT=0;
+        pool.row(monster).wildReaction = undefined;
+        pool.row(monster).reactionAge = undefined;
+        if (monster.launchT) pool.row(monster).launchT=0;
         if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
         return snapshot('respawned', monster);
       }

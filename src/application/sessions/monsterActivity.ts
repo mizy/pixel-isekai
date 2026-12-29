@@ -50,7 +50,9 @@ export function createMonsterActivity(
       // with residents, so their decision ticks and collisions must stay exact.
       const perceive = schedule(m, p, elapsed, urgent, m.aggroR) !== null;
       const dt = elapsed;
-      if ((urgent || m.flashT || m.castT) && !session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
+      // Age presentation independently of perception, even after a claw wolf has stopped attacking.
+      if ((urgent || m.flashT || m.wildReaction === 'elite_attack') &&
+          !session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
       if (m.role === 'tide') {
         if (!m.dead) session.updateEraser(m, dt);
         continue;
