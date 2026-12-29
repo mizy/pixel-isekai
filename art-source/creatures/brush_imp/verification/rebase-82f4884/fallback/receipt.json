@@ -1,0 +1,166 @@
+{
+  "expected": [
+    "brush_imp",
+    "thread_soldier",
+    "chroma_leech",
+    "broken_mask"
+  ],
+  "broken": "brush_imp",
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "kind": "brush_imp",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": false,
+        "rigSource": null,
+        "anchor": [
+          1032,
+          280
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 52,
+        "x": 29,
+        "y": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "kind": "brush_imp",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": false,
+        "rigSource": null,
+        "anchor": [
+          1032,
+          280
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": 8.000000000000682,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "kind": "brush_imp",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": false,
+        "rigSource": null,
+        "anchor": [
+          1032,
+          280
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 52,
+        "x": 29,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "kind": "brush_imp",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": false,
+        "rigSource": null,
+        "anchor": [
+          1032,
+          280
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": 9.600000000000591,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "kind": "brush_imp",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": false,
+        "rigSource": null,
+        "anchor": [
+          1032,
+          280
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 52,
+        "x": 29,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "kind": "brush_imp",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": false,
+        "rigSource": null,
+        "anchor": [
+          1032,
+          280
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": 8.800000000000637,
+        "y": 0
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "native valley actual map spawns and original touch; controlled start, no damage injection",
+  "base": "82f48843e62cc54ebf5fc5256d46687a8e9c853a",
+  "worktreeHead": "f60f1ad256c07e27124465e335b9e1096a61b959",
+  "scopeNote": "real build with four current registered valley rigs; chroma_leech and broken_mask were still unstaged in worktree during this proof"
+}

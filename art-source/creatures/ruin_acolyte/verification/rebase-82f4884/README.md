@@ -1,0 +1,1 @@
+Original native acolyte fallback and actual 844 natural mainline Slime King combined acceptance. The natural route and previous fallback use 0f0dcd6 main and working tree with all four valley rigs; fresh fallback checked 82f4884 cache change. Not exact archived-head evidence; no human play/production deployment claim.
