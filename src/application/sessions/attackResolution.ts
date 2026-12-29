@@ -1,19 +1,19 @@
+import { absorbProjectile } from './receiveStrike';
+import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import { spawnSwingSparks } from '../../effects';
 import {
   type createProjectileForecast,
-  barrierImpact,
   createProjectileSweep,
   distinctTargets,
   liveTarget,
-  protectionFlags,
   selectSwordTargets,
   swingImpact,
   swingStage,
 } from '../../combat';
-import { FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Projectile } from '../../data';
+import { strikeFeedback, FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Projectile } from '../../data';
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
@@ -82,8 +82,7 @@ export function createAttackResolution(
       if (hit && !session.entities.contactProjectile(pr, hit.x, hit.y)) continue;
       if (hit?.kind === 'actor') {
         if (pr.owner === 'enemy') {
-          if (protectionFlags(p).barrier && session.actions?.shield!=='parry' && !(session.dash?.dmg===0 && p.invulnT>0)) {
-            session.motion.receiveHit(barrierImpact(p.invulnT));
+          if (absorbProjectile(session)) {
             present(() => session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff'));
             present(() => session.burst(pr.x, pr.y, '#c9b8ff', 10));
             present(() => session.audio.play('explode'));
@@ -133,6 +132,22 @@ export function createAttackResolution(
   }
 
   /** 3 段普攻命中判定：围绕自动锁定目标/朝向扇形，第 3 段重击带击退与踉跄 */
+  return {
+    clearCollision: sweep.clear,
+    collisionView: sweep.collisionView,
+    updateProjectiles,
+    ...createWeaponStrikes(session),
+    monsterId,
+    projectileId: (pr: Projectile) => session.entities.projectileId(pr),
+  };
+}
+
+export function createWeaponStrikes(session: FighterPort<
+    'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
+    | 'aimVec' | 'audio' | 'burst' | 'damageMonster' | 'entities' | 'fireballDamage'
+    | 'flight' | 'heroCastOrigin' | 'lockTarget' | 'lowDetail' | 'monsterCenterY' | 'pages'
+    | 'particles' | 'player' | 'rng' | 'spawnSlashArc' | 'swordDamage' | 'weaponDef'
+  >) {
   function applySwordHit(): void {
     const p = session.player;
     const def = session.weaponDef();
@@ -192,16 +207,17 @@ export function createAttackResolution(
       stroke?.color ?? def.color,
       stroke ? '#ffffff' : def.accent,
       stageIdx === 2 ? 0.3 : 0.2,
-      fullCircle ? 'ring' : 'arc',
+      fullCircle ? 'ring' : def.family === 'sword' && !stroke ? 'blade' : 'arc',
       stageIdx === 1,
     ));
     const cx = p.x + fx * (range * 0.55);
     const cy = p.y - 10 + fy * (range * 0.5);
     if (hits > 0) {
-      session.actions.hit(p.attackElapsed);
       if (stroke) present(() => session.addFloater(p.x, p.y - 39, stroke.name, stroke.color));
       present(() => session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger));
-      present(() => session.addShake(base.heavy ? 4.5 : 1.6, base.heavy ? 0.18 : 0.09));
+      session.actions.hit(p.attackElapsed, options.crit, Math.atan2(fy, fx));
+      const feedback = strikeFeedback(stageIdx, options.crit);
+      present(() => session.addShake(feedback.magnitude, feedback.seconds, Math.atan2(fy,fx)));
       present(() => session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7));
       if (stageIdx === 2) present(() => session.burst(cx, cy, '#ffffff', 6));
     } else {
@@ -240,13 +256,5 @@ export function createAttackResolution(
     present(() => session.audio.play(SPELL_EFFECTS[element].flight.sound));
   }
 
-  return {
-    clearCollision: sweep.clear,
-    collisionView: sweep.collisionView,
-    updateProjectiles,
-    applySwordHit,
-    castFireball,
-    monsterId,
-    projectileId: (pr: Projectile) => session.entities.projectileId(pr),
-  };
+  return { applySwordHit, castFireball };
 }

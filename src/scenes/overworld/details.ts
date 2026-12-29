@@ -1,3 +1,4 @@
+import { paintProtection } from './protection';
 import { paintPages, paintRelics } from './pagePainting';
 import { paintRain, street } from './town';
 import { FOREST_TRAVELER_ID, forestTravelerPresentation, moonlit, townWeather } from '../../data';
@@ -294,15 +295,7 @@ export function createWorldDetails(view: Pick<Presentation,
     }
     if (p.barrierT > 0 || p.starlightT > 0 && p.starlightCharges > 0) {
       local('shield', p.x, p.y - 20, 64, p.y + 1, (ctx, camX, camY) => {
-        drawWarning(ctx, { boss: null, player: p, time, camX, camY });
-        if (p.starlightT > 0 && p.starlightCharges > 0) {
-          ctx.strokeStyle = '#9be6ff';
-          ctx.globalAlpha = 0.55 + 0.35 * Math.sin(time * 8);
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.ellipse(32, 32, 19, 23, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
+        paintProtection(ctx,p,time,camX,camY);
       });
     }
     let i = 0;

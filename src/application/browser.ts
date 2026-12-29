@@ -74,14 +74,16 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     const tall = portrait && isTouchDevice;
     // 地图铺满设备。可交互的 480×270 面板等比放在安全区中心。
     const pad = getComputedStyle(app);
-    const width = Math.max(1, vw - 2 * Math.max(parseFloat(pad.paddingLeft), parseFloat(pad.paddingRight)));
+    const side = Math.max(parseFloat(pad.paddingLeft), parseFloat(pad.paddingRight));
+    const width = Math.max(1, vw - 2 * side);
     const height = Math.max(1, vh - 2 * Math.max(parseFloat(pad.paddingTop), parseFloat(pad.paddingBottom)));
     const raw = Math.min(width / W, height / H);
     const fit = isTouchDevice || raw < 1 ? raw : Math.floor(raw);
     const cssW = isTouchDevice ? vw : Math.max(1, Math.floor(W * fit));
     const cssH = isTouchDevice ? vh : Math.max(1, Math.floor(H * fit));
     if (isTouchDevice) document.body.style.setProperty('--hud-unit', fit + 'px');
-    if (isTouchDevice) document.body.style.setProperty('--map-clearance', (vw / 2 - (378 - W / 2) * fit + 8) + 'px');
+    if (isTouchDevice) document.body.style.setProperty('--hud-side', side + 'px');
+    if (isTouchDevice) document.body.style.setProperty('--map-clearance', (side + 102 * fit + 8) + 'px');
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;
     const panelScale = tall ? cssW / W : fit;
@@ -98,7 +100,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     ctx.setTransform(currentScale, 0, 0, currentScale, 0, 0);
     ctx.imageSmoothingEnabled = false;
     const top = tall ? parseFloat(getComputedStyle(zone).top) + 40 : parseFloat(pad.paddingTop);
-    game?.setRenderScale(currentScale, tall, top / panelScale);
+    game?.setRenderScale(currentScale, tall, top / panelScale, width / panelScale);
     if (gpuHost && gpuReady) {
       gpuHost.resize(canvas.width, canvas.height, cssW, cssH);
     }

@@ -1,10 +1,11 @@
+import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { movementVector } from '../../input';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
 import {
-  distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
+  DODGE_SECONDS, PARRY_SECONDS, distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
   skillCooldownDuration, stepLock, targetCenterY, type PendingSkill,
 } from '../../combat';
 import type { Monster } from '../../data';
@@ -35,7 +36,7 @@ export const battleControlsPort = sessionPort(
     'activeSkillUnlocked', 'weaponDef', 'cooldowns', 'monsterCenterY', 'pressAttack',
     'tryActiveSkill', 'addFloater', 'faceLock', 'castFireball', 'executeRewrite',
     'startJumpSlash', 'executeStarlight', 'startGust', 'executeCrescent', 'rewriteBarrierDur',
-    'rewriteStunDur', 'spawnSlashArc'],
+    'rewriteStunDur', 'spawnSlashArc', 'startJump', 'armJumpAttack', 'cancelJump', 'findInteractable'],
   [],
 );
 
@@ -76,30 +77,8 @@ export function createBattleControls(
     };
   }
 
-  function stepBonus(): number {
-    return session.skills.step * 0.06;
-  }
-
-  function rewriteStunDur(): number {
-    return 2.2 + session.skills.rewrite * 0.4;
-  }
-
-  function rewriteBarrierDur(): number {
-    return 4 + session.skills.rewrite * 0.4;
-  }
-
-  function rewriteCdDur(): number {
-    return skillCooldownDuration('rewrite', session.skills.rewrite);
-  }
-
-  // ---------- v1.6 战斗：自动锁定 / 3 段连击 / 3 技能槽 / 打击反馈 ----------
-
-  function addHitstop(sec: number, stagger = 0): void {
-    session.actions.stop(sec, stagger);
-  }
-
-  function addShake(mag: number, sec: number): void {
-    session.camera.shake(mag, sec);
+  function addShake(mag: number, sec: number, angle?: number): void {
+    if (!session.lowDetail) session.camera.shake(mag, sec, angle);
   }
 
   function shakeOffset(): { x: number; y: number } {
@@ -158,8 +137,56 @@ export function createBattleControls(
     if (delta) session.motion.face(dirFromVec(delta.x, delta.y));
   }
 
+  const {castSkill: _cast, ...buttons} = createCombatInput(session);
+  return {
+    ...buttons,
+    activeMonsters,
+    activeCollision,
+    addShake,
+    shakeOffset,
+    spawnSlashArc,
+    monsterCenterY,
+    updateAutoLock,
+    aimVec,
+    faceLock,
+  };
+}
+
+export function createCombatInput(session: FighterPort<
+    'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
+    | 'castFireball' | 'casting' | 'cooldowns' | 'dash' | 'down' | 'entities'
+    | 'equipment' | 'executeCrescent' | 'executeRewrite' | 'executeStarlight' | 'faceLock' | 'flight'
+    | 'heroCastOrigin' | 'input' | 'jump' | 'lockTarget' | 'lowDetail' | 'motion'
+    | 'particles' | 'pendingSkill' | 'player' | 'pressAttack' | 'pressed' | 'rewriteBarrierDur'
+    | 'rewriteStunDur' | 'skillCooldown' | 'skillSlots' | 'skills' | 'spawnSlashArc' | 'startGust'
+    | 'startJump' | 'armJumpAttack' | 'startJumpSlash' | 'startSwing' | 'story' | 'suppressImpacts'
+    | 'tryActiveSkill' | 'vitals' | 'weaponDef' | 'findInteractable'
+  >) {
+  function stepBonus(): number {
+    return session.skills.step * 0.06;
+  }
+
+  function rewriteStunDur(): number {
+    return 2.2 + session.skills.rewrite * 0.4;
+  }
+
+  function rewriteBarrierDur(): number {
+    return 4 + session.skills.rewrite * 0.4;
+  }
+
+  function rewriteCdDur(): number {
+    return skillCooldownDuration('rewrite', session.skills.rewrite);
+  }
+
+  // ---------- v1.6 战斗：自动锁定 / 3 段连击 / 3 技能槽 / 打击反馈 ----------
+
+  function addHitstop(sec: number, stagger = 0): void {
+    session.actions.stop(sec, stagger);
+  }
+
   /** J 普攻 / K·L·U 技能槽输入（主世界与地牢共用；技能键跟随当前槽位） */
   function handleCombatInputs(): void {
+    if (session.pressed('r')) session.startJump();
     if (session.pressed('j')) session.pressAttack();
     if (session.pressed('f')) {
       castSkill('rewrite');
@@ -185,7 +212,8 @@ export function createBattleControls(
       present(() => session.audio.play('menu'));
       return;
     }
-    if (p.attackT > 0 || session.pendingSkill || session.jump || session.dash || p.recoverT > 0) {
+    if (session.jump) { session.armJumpAttack(); return; }
+    if (p.attackT > 0 || session.pendingSkill || session.dash || p.recoverT > 0) {
       // 连段/收招窗口内先缓冲；轻击命中确认后才允许提前接下一段
       session.actions.buffer(true);
       return;
@@ -274,11 +302,11 @@ export function createBattleControls(
       if (id === 'parry') {
         session.actions.raiseShield();
         present(()=>session.audio.play('shield'));
-        present(()=>session.spawnSlashArc(p.x,p.y-10,0,19,Math.PI*2,'#87eaff','#ffffff',0.2,'ring'));
+        present(()=>session.spawnSlashArc(p.x,p.y-10,0,19,Math.PI*2,'#87eaff','#ffffff',PARRY_SECONDS,'ring'));
       } else {
         const [x,y] = DIR_VEC[p.dir];
         const aim = cast.gustDirection ?? {x:-x,y:-y};
-        session.actions.gust({vx:240*aim.x,vy:240*aim.y,t:0.15-1e-9,dmg:0,color:def.color});
+        session.actions.gust({vx:240*aim.x,vy:240*aim.y,t:DODGE_SECONDS-1e-9,dmg:0,color:def.color});
         session.motion.protect(0.3);
         present(()=>session.audio.play('dash'));
       }
@@ -347,25 +375,5 @@ export function createBattleControls(
     present(() => session.audio.play('scroll'));
     present(() => session.audio.play('fireball'));
   }
-  return {
-    activeMonsters,
-    activeCollision,
-    stepBonus,
-    rewriteStunDur,
-    rewriteBarrierDur,
-    rewriteCdDur,
-    addHitstop,
-    addShake,
-    shakeOffset,
-    spawnSlashArc,
-    monsterCenterY,
-    updateAutoLock,
-    aimVec,
-    faceLock,
-    handleCombatInputs,
-    pressAttack,
-    tryActiveSkill,
-    executeSkill,
-    executeRewrite,
-  };
+  return { castSkill, stepBonus, rewriteStunDur, rewriteBarrierDur, rewriteCdDur, addHitstop, handleCombatInputs, pressAttack, tryActiveSkill, executeSkill, executeRewrite };
 }

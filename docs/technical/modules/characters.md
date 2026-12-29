@@ -124,3 +124,10 @@ monsterTurn 可返回只读 shot 发射参数。提灯幽灵在攻击进入第 9
 ### 河谷狩猎
 
 monsterActions(m)?.drain(lost) 仅允许活跃猎色水蛭按玩家实际失血恢复，返回实回血量，最多 4。
+
+## 药园居民
+
+createGarden() 每局创建一个实例。仅 isGardener(id) 通过的 vera、nico 使用 step，输入居民、玩家、时段、三株草、碰撞查询、步长与移动命令。decide 更新短期意图，返回候选分数、排除原因和选择副本，回放复用同一逻辑。居民位置只由 residents.gardenWalk 更新，过期实例或受阻返回 false。picked 只记亲见，exchange 仅在相遇可见时转述亲见并返回说话内容。talk 处理到场，invite、choice、answer 处理自愿选择，无邀请时答复无效。advance 以游戏秒结算，snapshot 与 restore 交换 data 的 GardenSave，无外部存储或网络依赖。
+
+
+无渲染战斗也通过 `createMonsterRoster` 注册和释放怪物，由登记的动作命令处理位移、控制、受击与治疗。`heal(amount)` 只供实验治疗策略恢复已登记存活单位，不改变冒险掉落或复活条件。

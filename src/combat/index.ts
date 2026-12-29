@@ -1,7 +1,7 @@
 export * from './attacks/hit';
 export * from './attacks/notifications';
 export * from './attacks/sword';
-export { createProjectileSweep } from './projectiles/sweep';
+export { createProjectileSweep, projectileBody } from './projectiles/sweep';
 export { createProjectileRoster, PROJECTILE_NUMERIC_FIELDS } from './projectiles/roster';
 export type {
   ProjectileAdvanceReceipt,
@@ -22,4 +22,4 @@ export { createProjectileForecast } from './projectiles/adapter';
 export type { ProjectileCompute } from './projectiles/forecast';
 export { createCasting, type PendingSkill } from './skills/casting';
 export { createFlight } from './projectiles/membership';
-export { createBattleActions } from './skills/actions';
+export { createBattleActions, DODGE_SECONDS, PARRY_SECONDS, JUMP_SECONDS, JUMP_RECOVERY_SECONDS, type Jump } from './skills/actions';

@@ -5,7 +5,7 @@ import { createActiveArea } from './activeArea';
 import { createOccupation } from '../../world';
 import { createBattleActions, createFlight, createCasting } from '../../combat';
 import { createCamera } from '../../graphics';
-import { createResidents } from '../../characters';
+import { createGarden, createResidents } from '../../characters';
 import { createMenuFocus } from '../../ui';
 import { createSlotStore, formatPlayTime } from '../../saves';
 import { webSaveImport, type PickSaveFile, type webDevices } from '../../platform';
@@ -167,6 +167,7 @@ export function initialState(
     resetPlayer() {
       currentPlayer = actors.reset(world.playerSpawn);
     },
+    garden: createGarden(),
     residents: createResidents(arena, Math.max(1, world.npcSpawns?.length ?? 0), preview),
     npcs: [] as readonly Readonly<Npc>[],
     monsters: [] as Monster[],
@@ -309,6 +310,7 @@ export function initialState(
     viewW: W as number,
     viewH: H as number,
     hudTop: 0,
+    hudWidth: W as number,
     screenH: H as number,
     viewX: 0,
     viewY: 0,

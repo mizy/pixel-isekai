@@ -87,6 +87,7 @@ export interface SaveData {
   savedAt: number;
   slot: number;
   playTime: number;
+  garden?: import('../../data').GardenSave;
   prologueSeen: boolean;
   prologueMode: 'none' | 'watched' | 'skipped';
   day: number;

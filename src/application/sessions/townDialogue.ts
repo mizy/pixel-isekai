@@ -1,3 +1,4 @@
+import { isGardener } from '../../characters';
 import { dungeonSeal } from '../../quests';
 import { sessionPort } from './ports';
 import { residentCell } from '../../assets';
@@ -9,12 +10,12 @@ import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export const townDialoguePort = sessionPort(
-  ['pages','hours','assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
+  ['garden', 'pages','hours','assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
     'progression', 'story', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'items',
     'reconcileProgress', 'capturedStrongholds', 'burst', 'economy', 'grantReward', 'say',
     'gearStatusLine', 'openShop', 'buySwordFromGeln', 'openForge', 'sideGoal',
     'buyOutfitFromLily'],
-  ['bannerT', 'bannerTitle', 'bannerSub'],
+  ['mode', 'bannerT', 'bannerTitle', 'bannerSub'],
 );
 
 export function createTownDialogue(
@@ -69,6 +70,15 @@ export function createTownDialogue(
     if (gesture && !n.customClip) session.residents.playMotion(n, gesture.id, gesture.frames / gesture.fps);
     const { lines, after } = plan;
     if (!after) {
+      const id=n.id;
+      if(isGardener(id)) {
+        const line=session.garden.talk(id);
+        session.say(n.name,n.portrait,[...lines,line],()=>{
+          if(session.garden.invite(id)) session.mode='traveler_choice';
+          session.saveNow();
+        });
+        return;
+      }
       session.say(n.name, n.portrait, [...lines]);
       return;
     }

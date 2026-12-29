@@ -1,3 +1,5 @@
+import type { FighterPort } from './fighterPort';
+import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import { COLOR, weaponStage, kitBonus } from '../../data';
 import { COMBO_WINDOW, SWORD_BASE_DMG } from './rules';
@@ -11,33 +13,6 @@ export const playerActionsPort = sessionPort(
 export function createPlayerActions(
   session: ReturnType<typeof playerActionsPort>,
 ) {
-  /** 开始 3 段连击的当前段（第 3 段收招更重：长前摇/大范围/击退/踉跄） */
-  function startSwing(): void {
-    const p = session.player;
-    const def = session.weaponDef();
-    if (!def) return;
-    const stage = Math.max(0, Math.min(2, p.comboNext));
-    const base = weaponStage(def, stage);
-    const duration = base.dur / def.speed;
-    const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
-    if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;
-    session.actions.beginSwing();
-    session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
-    session.faceLock();
-    session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
-  }
-
-  function swordDamage(def = session.weaponDef()): number {
-    if (!session.equipment.sword || !def) return 0;
-    return (
-      SWORD_BASE_DMG + kitBonus(session.equipment.kit).attack + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
-    );
-  }
-
-  function fireballDamage(): number {
-    return 7 + kitBonus(session.equipment?.kit).spell + Math.floor((session.player.level - 1) / 2) + session.skills.fire * 2;
-  }
-
   function drinkPotion(): void {
     const p = session.player;
     if (session.items.potion <= 0) {
@@ -58,5 +33,42 @@ export function createPlayerActions(
     session.audio.play('potion');
   }
 
-  return { startSwing, swordDamage, fireballDamage, drinkPotion };
+  return { ...createWeaponActions(session), drinkPotion };
+}
+
+export function createWeaponActions(session: FighterPort<
+    'actions' | 'audio' | 'cooldowns' | 'equipment' | 'faceLock' | 'motion'
+    | 'player' | 'skills' | 'weaponDef'
+  >) {
+  /** 开始 3 段连击的当前段（第 3 段收招更重：长前摇/大范围/击退/踉跄） */
+  function startSwing(): void {
+    const p = session.player;
+    const def = session.weaponDef();
+    if (!def) return;
+    const stage = Math.max(0, Math.min(2, p.comboNext));
+    const base = weaponStage(def, stage);
+    const duration = base.dur / def.speed;
+    const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
+    if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;
+    session.actions.beginSwing();
+    session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
+    session.faceLock();
+    present(() => {
+      if (session.audio.battle) session.audio.battle({kind:'swing',family:def.family,stage,windup:base.hitAt/def.speed});
+      else session.audio.play(stage === 0 ? 'swing1' : stage === 1 ? 'swing2' : 'swing3');
+    });
+  }
+
+  function swordDamage(def = session.weaponDef()): number {
+    if (!session.equipment.sword || !def) return 0;
+    return (
+      SWORD_BASE_DMG + kitBonus(session.equipment.kit).attack + (session.skills.power ?? 0) + def.atkBonus + Math.floor((session.player.level - 1) / 2) + session.skills.slash * 2
+    );
+  }
+
+  function fireballDamage(): number {
+    return 7 + kitBonus(session.equipment?.kit).spell + Math.floor((session.player.level - 1) / 2) + session.skills.fire * 2;
+  }
+
+  return { startSwing, swordDamage, fireballDamage };
 }

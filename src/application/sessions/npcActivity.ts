@@ -1,11 +1,11 @@
 import { sessionPort } from './ports';
-import { createActivitySchedule } from '../../characters';
+import { createActivitySchedule, isGardener } from '../../characters';
 import { townWeather, townRoutes, type Interactable } from '../../data';
 import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const npcActivityPort = sessionPort(
-  ['day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
@@ -41,15 +41,35 @@ export function createNpcActivity(
   };
 
   const schedule = createActivitySchedule();
+  let objects: readonly Interactable[] | undefined;
+  let plants: Interactable[]=[];
+  let nextChat=0;
   function updateNpcs(elapsed: number): void {
     if (!Number.isFinite(elapsed) || elapsed < 0) return;
     const { rain } = townWeather(session.hours);
+    if(objects!==session.interactables) {
+      objects=session.interactables;
+      plants=objects.filter(it=>it.kind==='herb');
+      nextChat=0;
+    }
+    nextChat-=elapsed;
     for (const n of session.npcs) {
+      if(isGardener(n.id) && plants.length) {
+        session.garden.step(n.id,n,session.player,session.hours,plants,session.world.circleBlocked,elapsed,
+          target=>session.residents.gardenWalk(n,target,elapsed,navigation.move));
+        if(nextChat<=0) {
+          const other=session.npcs.find(o=>o.id!==n.id && isGardener(o.id));
+          const line=other && session.garden.exchange(n,other,session.world.circleBlocked);
+          if(line && Math.hypot(n.x-session.player.x,n.y-session.player.y)<150) session.addToast(line);
+        }
+        continue;
+      }
       // A walker can choose a new destination and consume behavior RNG this tick.
       const dt = schedule(n, session.player, elapsed, !!(n.wander || n.customClip || n.animT || n.hurtT || n.flashT));
       if (dt === null) continue;
       session.residents.advance(n, session.player, dt, rain ? (n.id === "pip" ? 20 : 10) : session.hours, navigation);
     }
+    if(nextChat<=0) nextChat=1;
   }
 
   function pickNpcTarget(n: PlayState['npcs'][number]): void {

@@ -25,4 +25,5 @@ export type { PlayerSight } from './behavior/perception/range';
 
 export { createPlayerMotion, PLAYER_MOTION_FIELDS, type PlayerMotion } from './player/motion';
 export type { MonsterActions } from './monsters/actions';
+export { createGarden, isGardener } from './npcs/garden';
 export { createResidents } from './npcs/residents';

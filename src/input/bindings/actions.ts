@@ -16,6 +16,8 @@ export function touchActions(
       ? ['e']
       : [];
   }
+  // 跳跃靠近普攻便于连按；键盘 R 与空格都保留为独立跳跃键，空格仍兼交互。
+  if (id === 'jump') return mode === 'play' ? ['r'] : [];
   if (mode === 'slots') {
     if (id === 'attack') return ['enter'];
     if (id === 'interact' || id === 'pause' || id === 'bag') return ['escape'];
@@ -52,6 +54,11 @@ export function touchActions(
       if (mode === 'panel') return panelTab === 0 ? ['r'] : ['enter'];
       if (mode === 'anchor') return ['1'];
       return ['enter'];
+    case 'bag':
+      if (mode === 'panel') return ['b'];
+      return ['escape'];
+    case 'pause':
+      return ['escape'];
     case 'skill1':
       if (mode === 'shop') return ['2'];
       if (mode === 'panel') return ['q'];
@@ -74,14 +81,10 @@ export function touchActions(
       if (mode === 'shop') return ['3'];
       if (mode === 'anchor') return ['3'];
       return [];
-    case 'bag':
-      if (mode === 'panel') return ['b'];
-      return ['escape'];
-    case 'pause':
-      return ['escape'];
   }
   return [];
 }
+
 
 /** Same explicit locomotion intent for walking and direction-sensitive skills. */
 export function movementVector(down: (key: string) => boolean, axis: Readonly<{ x: number; y: number; mag: number }>) {

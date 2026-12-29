@@ -22,7 +22,7 @@ import { ST } from '../../story';
 import { REGION_NAMES, clockText } from './rules';
 
 export const explorationPort = sessionPort(
-  ['areas','pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
+  ['garden', 'areas','pages','hours', 'player', 'inDungeon', 'heroPortrait', 'strongholds', 'poiFound', 'exploredRows',
     'seenRegions', 'audio', 'addToast', 'saveNow', 'vitals', 'markExplored', 'burst',
     'absTime', 'addFloater', 'regionName', 'grantReward', 'say', 'poiState', 'foundPoiCount',
     'discoverPoi', 'resolvePoi', 'input', 'pressed', 'motion', 'quest', 'flags', 'inventory'],
@@ -91,6 +91,8 @@ export function createExploration(
 
   function travelerChoiceView(): TravelerChoiceView | null {
     if (session.mode !== 'traveler_choice') return null;
+    const garden=session.garden?.choice();
+    if(garden) return {garden,potions:0,message:''};
     return { potions: session.inventory.read().potion, message: travelerMessage };
   }
 
@@ -102,6 +104,14 @@ export function createExploration(
 
   function updateTravelerChoice(): void {
     if (session.mode !== 'traveler_choice') return;
+    if(session.garden?.choice()) {
+      const intent=travelerChoiceIntent(key=>session.pressed(key),session.input.takeClick());
+      if(!intent) return;
+      const note=session.garden.answer(intent);
+      session.mode='play';
+      if(note) { session.addToast(note); session.saveNow(); }
+      return;
+    }
     const st = session.poiState(FOREST_TRAVELER_ID);
     if (!travelerAvailable() || !st.opened || !st.found || st.travelerOutcome) { session.mode = 'play'; return; }
     const intent = travelerChoiceIntent((key) => session.pressed(key), session.input.takeClick());

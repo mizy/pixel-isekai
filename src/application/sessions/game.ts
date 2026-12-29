@@ -219,8 +219,18 @@ export function Game(
     session.tryActiveSkill = (id, slot) =>
       !current() || session.mode !== 'play' ? 'inactive' : notifying() ? 'notifying' : commands.tryActiveSkill(id, slot);
     session.startSwing = battleCommand(commands.startSwing);
+    session.findInteractable = () => current() ? commands.findInteractable() : null;
     session.executeSkill = battleCommand(commands.executeSkill, (_, m) => m);
     session.updateCombat = scoped(commands.updateCombat);
+    session.startJump = (): boolean => !current() || session.mode !== 'play' || notifying() ? false : commands.startJump();
+    session.armJumpAttack = (): boolean => !current() || session.mode !== 'play' || notifying() ? false : commands.armJumpAttack();
+    session.cancelJump = (): void => {
+      if (!current()) return;
+      if (!notifying()) commands.cancelJump();
+      else runtime.enqueueNextStep(() => {
+        if (current()) commands.cancelJump();
+      });
+    };
     session.startJumpSlash = battleCommand(commands.startJumpSlash, m => m);
     session.landJumpSlash = battleCommand(commands.landJumpSlash);
     session.startGust = battleCommand(commands.startGust);

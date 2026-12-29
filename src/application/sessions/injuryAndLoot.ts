@@ -1,9 +1,9 @@
-import { clearStrike } from './sight';
+import { receiveStrike } from './receiveStrike';
 import { sessionPort } from './ports';
-import { present, type DamageListener } from './battleFeedback';
-import { shellDamage, monsterImpact, playerImpact, protectionFlags, type ImpactOptions } from '../../combat';
+import { present, contactFeedback, hurtFeedback, type DamageListener } from './battleFeedback';
+import { resolveMonsterHit, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { armorStyle, HUNT_WEAPONS, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { contactSurface, armorStyle, HUNT_WEAPONS, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
@@ -81,14 +81,19 @@ export function createInjuryAndLoot(
     onDamage = subscribe(scene);
     offDamage = listener => { scene?.delete(listener); };
     cleanup = active ? [
-      onDamage(e => session.audio.play(e.sound)),
+      onDamage(e => {
+        const {audio}=contactFeedback(e);
+        if (typeof audio!=='string' && session.audio.battle) session.audio.battle(audio);
+        else session.audio.play(e.sound);
+      }),
       onDamage(({ x, y, textOffset, dmg, color, crit, scale }) => session.addFloater(
         x + (session.rng.effects() - 0.5) * 8, y - textOffset,
         crit ? `-${dmg}!` : `-${dmg}`, color, { crit, scale },
       )),
-      onDamage(e => session.spawnSlashArc(
-        e.x, e.y - e.arcOffset, 0, e.radius, 0, e.arcColor, e.color, 0.22, 'hit',
-      )),
+      onDamage(e => {
+        const {arc:a}=contactFeedback(e);
+        session.spawnSlashArc(a.x,a.y,a.angle,a.radius,a.sweep,a.color,a.accent,a.maxT,a.kind);
+      }),
       onDamage(e => session.burst(e.x, e.y - 10, e.burstColor, e.particles)),
       onDamage(e => { if (e.source !== 'sword' && e.source !== 'skill' && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
       onDamage(e => { if (e.crit) session.burst(e.x, e.y - 14, '#fff3b0', 6); }),
@@ -118,8 +123,8 @@ export function createInjuryAndLoot(
     }
     if (source === 'sword') dmg += session.pages?.relics.setBonus() ?? 0;
     const { x, y } = m;
-    if (source === 'sword') dmg = shellDamage(m, session.player, dmg);
-    const impact = monsterImpact(m, session.player, source, opts, m.hp <= dmg);
+    const { amount, impact } = resolveMonsterHit(m, session.player, source, dmg, opts);
+    dmg = amount;
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision, ...(opts.launch && {launch:true}) })) return null;
     if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
@@ -130,7 +135,7 @@ export function createInjuryAndLoot(
     if (scene === listeners && scene) {
       if (note) present(() => session.addToast('画册收录 · ' + note));
       const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
-      const event = Object.freeze({ x, y, dmg, source, ...style });
+      const event = Object.freeze({ x, y, dmg, source, surface:Object.freeze(contactSurface(m)), ...style });
       notifying = true;
       try {
         for (const [listener, token] of [...scene]) {
@@ -261,20 +266,10 @@ export function createInjuryAndLoot(
   function damagePlayer(dmg: number, from: Monster | null): void {
     const p = session.player;
     if (session.mode !== 'play') return;
-    if (dmg > 0) dmg = Math.max(1, dmg - (session.skills.guard ?? 0) - kitBonus(session.gear?.read().equipment.kit).guard);
-    if (dmg > 0 && Number.isFinite(dmg) && p.invulnT <= 0 && session.actions?.parry()) {
-      session.motion.protect(0.35);
-      present(()=>session.addFloater(p.x,p.y-38,'盾反！','#99f7ff'));
-      present(()=>session.audio.play('shield'));
-      if (from && Math.hypot(from.x-p.x,from.y-p.y)<=60 && clearStrike(p,from,session.activeCollision().isSolidAt))
-        damageMonster(from,12+4*(session.skills.parry??0),'skill',{stun:0.35,kb:5,color:'#a9edff'});
-      return;
-    }
-    if (session.actions?.shield === 'guard') dmg = Math.ceil(dmg*0.35);
-    const hit = session.vitals.damage(dmg, protectionFlags(p));
-    if (!hit) return;
-    const impact = playerImpact(p, session.skills.ward, from, hit);
-    session.motion.receiveHit(impact.timers);
+    const result = receiveStrike(session, dmg, from, kitBonus(session.gear?.read().equipment.kit).guard, damageMonster);
+    if (!result || result.kind === 'parry') return;
+    const { impact } = result;
+    dmg = result.dmg;
     if (impact.kind === 'barrier') {
       present(() => session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff'));
       present(() => session.burst(p.x, p.y - 12, '#c9b8ff', 12));
@@ -311,7 +306,11 @@ export function createInjuryAndLoot(
       session.conversation.close();
       session.flight.clear();
     }
-    present(() => session.audio.play('hurt'));
+    present(() => {
+      if (!session.audio.battle) return session.audio.play('hurt');
+      const heavy = from ? contactSurface(from).massive : false;
+      session.audio.battle(hurtFeedback(heavy));
+    });
     present(() => session.addFloater(p.x, p.y - 36, `-${dmg}`, COLOR.red));
     present(() => session.burst(p.x, p.y - 12, '#ff8b92', 6));
     if (impact.lethal) {

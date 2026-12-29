@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #f5edd2;
+  background: #0b111b;
+  font:
+    15px system-ui,
+    sans-serif;
+  color-scheme: dark;
+}
+main {
+  max-width: 1440px;
+  height: 100dvh;
+  margin: auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(8px, env(safe-area-inset-left));
+}
+header,
+nav,
+#teams {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header,
+nav {
+  padding: 8px 0;
+}
+strong {
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+b {
+  color: #eab967;
+}
+#teams {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  justify-content: safe center;
+  font: bold 14px monospace;
+}
+#teams span {
+  border-bottom: 2px solid;
+  padding: 4px;
+}
+section {
+  position: relative;
+  overflow: hidden;
+  background: #101d25;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #43505a;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#status,
+output {
+  position: absolute;
+  pointer-events: none;
+  background: #101827ef;
+  border-radius: 6px;
+  padding: 7px 13px;
+  color: #ffdf99;
+}
+#status {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+output {
+  left: 8px;
+  bottom: 8px;
+  font-size: 13px;
+}
+:empty:is(#status, output) {
+  display: none;
+}
+button,
+label,
+select {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid #39495c;
+  border-radius: 8px;
+  background: #1b283a;
+  color: #f2eede;
+  font: bold 14px system-ui;
+  padding: 0 11px;
+  cursor: pointer;
+}
+label {
+  white-space: nowrap;
+}
+#file {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+button:hover,
+label:hover,
+select:hover {
+  border-color: #d1b879;
+}
+#play {
+  background: #f6cb7d;
+  color: #151c26;
+  font-size: 18px;
+}
+#back {
+  font-size: 22px;
+}
+#bar {
+  display: block;
+  width: 100%;
+  accent-color: #eec57b;
+  margin: 0;
+  height: 36px;
+  cursor: pointer;
+}
+time {
+  flex: 1;
+  font: 14px monospace;
+  color: #becee0;
+  white-space: pre;
+}
+#camera {
+  width: 160px;
+}
+@media (max-height: 500px), (max-width: 720px) {
+  header,
+  nav {
+    padding: 2px 0;
+    gap: 4px;
+  }
+  #teams {
+    gap: 4px;
+    font-size: 12px;
+  }
+  strong {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  button,
+  select,
+  label {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  #bar {
+    height: 28px;
+  }
+  time {
+    font-size: 12px;
+    text-align: center;
+  }
+  #camera {
+    width: 102px;
+  }
+  output {
+    font-size: 11px;
+    padding: 4px;
+  }
+}
+@media (max-width: 520px) {
+  #prev,
+  #back,
+  strong {
+    display: none;
+  }
+}
+main {
+  grid-template-columns: minmax(0, 1fr);
+}
+header,
+nav,
+#teams,
+section,
+footer {
+  min-width: 0;
+}
+#teams span {
+  flex: none;
+}
+@media (max-width: 720px) {
+  #teams span {
+    padding: 4px 2px;
+  }
+  #teams {
+    font-size: 11px;
+  }
+  #camera {
+    max-width: 24vw;
+  }
+}
+
+#sound[aria-pressed="true"] .off,
+#sound[aria-pressed="false"] .on { display: none; }
+#sound[aria-pressed="true"] { color: #9ee7ff; }

@@ -6,5 +6,5 @@ export type { FireflyFrame } from './particles/fireflies';
 export { groundPatch } from './terrain/patch';
 export { sceneBackground } from './lighting/colors';
 export type { OverlayDraw } from './passes/world';
-export { createCamera } from './camera/tracking';
+export { createCamera, cameraImpulse } from './camera/tracking';
 export type { ImpactStyle } from './webgpu/renderer';

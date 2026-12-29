@@ -1,4 +1,4 @@
-import { ACTION_SAMPLING } from '../../data';
+import { ACTION_SAMPLING, WEAPON_BY_ID } from '../../data';
 import { combatMotion } from './combat-motion';
 import type { HumanoidPart, HumanoidSkin } from '../../assets';
 import { sampleAction, type FramePose } from '../transitions/action';
@@ -60,7 +60,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const root: Joint = { x: 48 - slip * (side ? 8 : 11), y: 94, angle: 0 };
   const hips = child(
     root,
-    (side ? 4 * swing : beat * 1.45) - 3 * recoil,
+    (side ? 7 * swing : beat * 1.45) - 3 * recoil,
     facing.torso.v - 94 - rise + (motion?.dip ?? 0),
   );
   const torso = child(
@@ -166,7 +166,9 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
       // Project the blade toward the camera when the arc would cut through the floor.
       const length = blade.tipLength ?? blade.pivotY;
       const descent = -Math.cos(angle) * length;
-      const projection = descent > 0 ? Math.min(1, Math.max(0.08, (93 - joint.hand.y) / descent)) : 1;
+      // Preserve the silhouette during lateral cuts. The hand remains the pivot on both skins.
+      const reach = WEAPON_BY_ID[p.weapon]?.family === 'sword' ? 1.18 : 1;
+      const projection = descent > 0 ? Math.min(reach, Math.max(0.08, (93 - joint.hand.y) / descent)) : reach;
       if (closest) tip = world(child({ ...joint.hand, angle }, 0, -length * projection));
       paint(name + '-blade', blade, { ...joint.hand, angle: closest ? angle : -angle }, projection);
     }
@@ -233,7 +235,7 @@ export function articulateHumanoid(skin: HumanoidSkin, p: FramePose, origin: Poi
     sampleAction(p).action === 'strike'
   ) {
     for (const step of [3, 2, 1]) {
-      const prev = solve(skin, { ...p, strike: p.strike - step * 0.048 }, origin, size);
+      const prev = solve(skin, { ...p, strike: p.strike - step * (p.stage === 2 ? 0.082 : 0.066) }, origin, size);
       const blade = prev.layers.find((item) => item.name === 'near-blade');
       if (blade) echoes.push({ ...blade, name: 'edge-' + step, alpha: (4 - step) * 0.095 });
     }

@@ -1,0 +1,334 @@
+import { createCpuArena } from '../../memory';
+import { createParticleCloud } from '../../effects';
+import { createPages } from './pages';
+import { equipmentMana } from './playerCreation';
+import { kitBonus, type Kit } from '../../data';
+import { skillUnlocked, type ProgressionSnapshot } from '../../progression';
+import {
+  createBattleActions,
+  createCasting,
+  lockAim,
+  lockDirection,
+  targetCenterY,
+  skillCooldownDuration,
+  type PendingSkill,
+} from '../../combat';
+import {
+  ACTIVE_SKILL_RANK_KEY,
+  DIR_VEC,
+  SKILL_SLOT_KEYS,
+  combatSlots,
+  DEFAULT_SKILL_SLOTS,
+  type ActiveSkillId,
+  type Monster,
+  type WeaponDef,
+} from '../../data';
+import { createWeaponStrikes } from './attackResolution';
+import { createCombatInput } from './battleControls';
+import { createFighterMovement } from './movement';
+import { createPlayerRuntime } from './initialActors';
+import { createWeaponActions } from './playerActions';
+import { createSkillPhases } from './skillPhases';
+import { absorbProjectile, receiveStrike } from './receiveStrike';
+import { LOCK_CANCEL_RANGE, dirFromVec } from './rules';
+import type { FighterPort } from './fighterPort';
+import type { SkillResult } from './commands';
+
+type Aim = Readonly<Pick<Monster, 'x' | 'y' | 'kind'>>;
+type Intent = Readonly<{
+  aim?: Aim;
+  target?: Monster;
+  x?: number;
+  y?: number;
+  hold?: boolean;
+  action?: 'attack' | 'jump' | 'jump_attack' | ActiveSkillId;
+}>;
+type Host = FighterPort<
+  | 'activeMonsters'
+  | 'activeCollision'
+  | 'damageMonster'
+  | 'rng'
+  | 'entities'
+  | 'flight'
+  | 'audio'
+  | 'spawnSlashArc'
+  | 'addShake'
+> & {
+  onSwing(stage: number): void;
+  onRelease(id: ActiveSkillId): void;
+};
+type Build = Readonly<{
+  x: number;
+  y: number;
+  weapon: WeaponDef;
+  gear?: Readonly<{
+    kit?: Kit;
+    boots?: boolean;
+    cloak?: boolean;
+    amulet?: boolean;
+    crown?: boolean;
+    relics?: readonly string[];
+  }>;
+  level: number;
+  skillSlots: readonly ActiveSkillId[];
+  ranks: Partial<ProgressionSnapshot['skills']>;
+  brush: boolean;
+}>;
+
+// Detached combatant. The arena owns opponents, terrain, projectiles and the
+// recording. The same commands as adventure mode own all player state.
+export function createFighter(build: Build, host: Host) {
+  const { level, weapon, brush, gear } = build;
+  const pages = gear?.relics?.length ? createPages() : undefined;
+  pages?.restore(gear?.relics);
+  const armor = kitBonus(gear?.kit).guard;
+  const access = { level, sword: true, hasFireball: true, rewriteUnlocked: brush };
+  const activeSkillUnlocked = (id: ActiveSkillId) => skillUnlocked(ACTIVE_SKILL_RANK_KEY[id], access);
+  const slots = build.skillSlots.length ? combatSlots(build.skillSlots) : [];
+  if (
+    build.skillSlots.length !== slots.length ||
+    slots.some((id, i) => id !== build.skillSlots[i] || !activeSkillUnlocked(id))
+  )
+    throw Error('Invalid or locked skill slots');
+  const arena = createCpuArena(4096);
+  const runtime = createPlayerRuntime(arena);
+  const { player: p, motion, progression, vitals, cooldowns } = runtime.reset(build);
+  progression.restore({
+    level,
+    skillPoints: 0,
+    skillSlots: slots.length ? slots : DEFAULT_SKILL_SLOTS,
+    skills: { ...progression.read().skills, ...build.ranks },
+  });
+  const { skills } = progression.read();
+  const skillSlots = Object.freeze(slots);
+  vitals.restore(level, !!gear?.cloak, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
+  const skillRank = (id: ActiveSkillId) => skills[ACTIVE_SKILL_RANK_KEY[id]];
+  const particles = createParticleCloud(arena, 32);
+  const actions = createBattleActions(),
+    casting = createCasting();
+  let closed = false;
+  let input: Intent = {};
+  let aim: Aim | undefined;
+  function direction() {
+    return lockDirection(
+      p,
+      aim ? { x: aim.x, centerY: targetCenterY(aim.y, aim.kind === 'goblin_king') } : null,
+      LOCK_CANCEL_RANGE,
+    );
+  }
+  const noop = () => {};
+  const port = {
+    ...host,
+    motion,
+    cooldowns,
+    vitals,
+    actions,
+    casting,
+    particles,
+    skills,
+    skillSlots,
+    player: p,
+    activeSkillUnlocked,
+    skillRank,
+    weaponDef: () => weapon,
+    equipment: { sword: true, boots: !!gear?.boots, kit: gear?.kit },
+    pages,
+    story: { tryRewrite: noop },
+    burst: noop,
+    addFloater: noop,
+    addToast: noop,
+    lowDetail: true,
+    suppressImpacts: true,
+    mpRegenRate: () => equipmentMana(!!gear?.amulet, gear?.kit),
+    skillCooldown: (id: ActiveSkillId) => skillCooldownDuration(id, skillRank(id)),
+    mode: 'play' as const,
+    input: {
+      axis: () => ({ x: input.x ?? 0, y: input.y ?? 0, mag: Math.hypot(input.x ?? 0, input.y ?? 0) }),
+      isSprinting: () => true,
+    },
+    down: (key: string) => !!input.hold && key === SKILL_SLOT_KEYS[skillSlots.indexOf('parry')],
+    pressed: () => false,
+    sceneGeneration: () => Number(closed),
+    heroCastOrigin: () => ({ x: p.x, y: p.y - 12 }),
+    get pendingSkill() {
+      return casting.read();
+    },
+    get jBuffered() {
+      return actions.buffered;
+    },
+    get lockTarget() {
+      return actions.target;
+    },
+    get dash() {
+      return actions.dash;
+    },
+    get jump() {
+      return actions.jump;
+    },
+    monsterCenterY: (m: Monster) => targetCenterY(m.y, m.kind === 'goblin_king'),
+    // An AI can aim only at its last observation. Never auto-acquire a hidden opponent.
+    updateAutoLock: noop,
+    aimVec: () => lockAim(direction(), DIR_VEC[p.dir]),
+    faceLock() {
+      const v = direction();
+      if (v) motion.face(dirFromVec(v.x, v.y));
+    },
+    startSwing() {
+      weapons.startSwing();
+      host.onSwing(p.attackStage);
+    },
+    executeSkill(id: ActiveSkillId, target: Monster | null, dir?: PendingSkill['gustDirection']) {
+      host.onRelease(id);
+      buttons.executeSkill(id, target, dir);
+    },
+    swordDamage: () => weapons.swordDamage(),
+    fireballDamage: () => weapons.fireballDamage(),
+    castFireball: (element?: 'fire' | 'ice') => strikes.castFireball(element),
+    applySwordHit: () => strikes.applySwordHit(),
+    stepBonus: () => buttons.stepBonus(),
+    addHitstop: (sec: number, stagger?: number) => buttons.addHitstop(sec, stagger),
+    pressAttack: () => buttons.pressAttack(),
+    tryActiveSkill: (id: ActiveSkillId, slot: number) => buttons.tryActiveSkill(id, slot),
+    rewriteBarrierDur: () => buttons.rewriteBarrierDur(),
+    rewriteStunDur: () => buttons.rewriteStunDur(),
+    executeRewrite: () => buttons.executeRewrite(),
+    startJump: () => phases.startJump(),
+    armJumpAttack: () => phases.armJumpAttack(),
+    findInteractable: () => null,
+    cancelJump: () => phases.cancelJump(),
+    startGust: (dir?: PendingSkill['gustDirection']) => phases.startGust(dir),
+    startJumpSlash: (m: Monster | null) => phases.startJumpSlash(m),
+    executeCrescent: () => phases.executeCrescent(),
+    executeStarlight: () => phases.executeStarlight(),
+    landJumpSlash: () => phases.landJumpSlash(),
+  };
+  const weapons: ReturnType<typeof createWeaponActions> = createWeaponActions(port);
+  const buttons: ReturnType<typeof createCombatInput> = createCombatInput(port);
+  const strikes: ReturnType<typeof createWeaponStrikes> = createWeaponStrikes(port);
+  const phases: ReturnType<typeof createSkillPhases> = createSkillPhases(port);
+  const movement = createFighterMovement(port);
+  function step(dt: number, command: Intent): SkillResult | undefined {
+    if (closed || p.hp <= 0) return 'inactive';
+    input = command;
+    if (input.aim) {
+      aim = { x: input.aim.x, y: input.aim.y, kind: input.aim.kind };
+      actions.lock(
+        input.target && !input.target.dead && host.activeMonsters().includes(input.target)
+          ? input.target
+          : null,
+      );
+    }
+    pages?.advance(dt, p);
+    const echo = pages?.relics.tick(dt);
+    if (echo && host.activeMonsters().includes(echo.target)) {
+      host.damageMonster(echo.target, echo.damage, 'skill', { stun: echo.stun, kb: echo.kb });
+    }
+    particles.advance(dt);
+    movement.tickPlayerTimers(dt);
+    phases.updateCombat(dt);
+    const id = input.action;
+    let result: SkillResult | undefined;
+    if (id === 'jump') {
+      if (!phases.startJump()) return 'busy';
+      actions.buffer(false);
+      result = 'accepted';
+    } else if (id === 'jump_attack') {
+      if (!phases.armJumpAttack()) return 'busy';
+      actions.buffer(false);
+      result = 'accepted';
+    } else if (id === 'attack') {
+      if (actions.jump && !actions.jump.attack) {
+        result = phases.armJumpAttack() ? 'accepted' : 'busy';
+        actions.buffer(false);
+      } else buttons.pressAttack();
+    } else if (id) {
+      result = id === 'rewrite' ? buttons.castSkill(id) : buttons.tryActiveSkill(id, skillSlots.indexOf(id));
+      if (result === 'accepted' && (id === 'parry' || id === 'dodge')) host.onRelease(id);
+    }
+    movement.movePlayer(dt);
+    return result;
+  }
+  function receive(dmg: number, from: Monster | null) {
+    if (closed || p.hp <= 0) return null;
+    if (!from && absorbProjectile(port)) return { kind: 'absorbed' } as const;
+    const result = receiveStrike(port, dmg, from, armor, host.damageMonster);
+    if (!result || result.kind === 'parry') return result;
+    const { impact } = result;
+    if (impact.kind === 'hurt') {
+      const past = impact.lethal && pages?.rewind();
+      if (past) {
+        motion.respawn(past);
+        vitals.heal(past.hp);
+        return { ...result, restored: past.hp };
+      }
+      if (from) pages?.relics.queue(from, result.dmg, true);
+    }
+    if (impact.kind === 'hurt' && impact.displacement)
+      motion.displace(host.activeCollision(), impact.displacement.dx, impact.displacement.dy);
+    return result;
+  }
+  function read() {
+    const cast = casting.read(),
+      hit = actions.swingContact;
+    return Object.freeze({
+      x: p.x,
+      y: p.y,
+      hp: p.hp,
+      mp: p.mp,
+      maxMp: p.maxMp,
+      dir: p.dir,
+      moving: p.moving,
+      animT: p.animT,
+      attackT: p.attackT,
+      attackCd: p.attackCd,
+      attackStage: p.attackStage,
+      attackElapsed: p.attackElapsed,
+      attackDur: p.attackDur,
+      hitAt: p.attackHitAt,
+      combo: p.comboNext,
+      buffered: actions.buffered,
+      contactAt: hit?.elapsed,
+      critical: hit?.critical,
+      angle: hit?.angle,
+      credit: hit?.freeze,
+      hurtT: p.hurtT,
+      flashT: p.flashT,
+      castT: p.castT,
+      invulnT: p.invulnT,
+      recoverT: p.recoverT,
+      barrierT: p.barrierT,
+      starlightT: p.starlightT,
+      starlightCharges: p.starlightCharges,
+      pending: cast?.id,
+      windup: cast?.windup,
+      remaining: cast?.t,
+      shield: actions.shield,
+      leap: actions.jump ? 1 - actions.jump.t / actions.jump.total : undefined,
+      dash: actions.dash ? dirFromVec(actions.dash.vx, actions.dash.vy) : undefined,
+      defense: actions.defense?.kind,
+      defenseProgress: actions.defense?.progress,
+      freeze: actions.freeze,
+    });
+  }
+  return Object.freeze({
+    step,
+    receive,
+    read,
+    swordBonus: () => pages?.relics.setBonus() ?? 0,
+    swordContact: (target: Monster, amount: number) => {
+      if (!closed) pages?.relics.queue(target, amount);
+    },
+    resume: actions.resume,
+    cooldown: cooldowns.remaining,
+    heal: (amount: number) => !closed && p.hp > 0 && vitals.heal(amount),
+    dispose() {
+      if (closed) return;
+      closed = true;
+      pages?.clear();
+      casting.dispose();
+      actions.dispose();
+      particles.dispose();
+      runtime.dispose();
+    },
+  });
+}

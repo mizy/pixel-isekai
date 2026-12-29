@@ -6,3 +6,6 @@ export type { DamageEvent, DamageListener } from './sessions/battleFeedback';
 export type { Change } from './settlements/settle';
 
 export { startBrowser } from './browser';
+
+export { createFighter } from './sessions/fighter';
+export { contactFeedback, hurtFeedback } from './sessions/battleFeedback';

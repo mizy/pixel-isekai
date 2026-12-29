@@ -1,3 +1,4 @@
+import { paintProtection } from './protection';
 import { wildKind } from '../../data';
 import { wildWarning } from './wildWarning';
 import { drawDiscoveryName, fieldWarning } from './fieldWarning';
@@ -9,12 +10,11 @@ import {
   frameAttachment,
   sampleActorRig,
   sampleActorAttachment,
-  sampleHeroAttack,
-  sampleHeroCast,
+  battlePose, wolfMotion, paintPounce,
 } from '../../animation';
 import { residentCell, drawMonsterSprite, drawPickup } from '../../assets';
 import { COLOR, ELITE_STRIKE, FOREST_TRAVELER_ID, forestTravelerPresentation, POIS, TILE } from '../../data';
-import { bloom, impact, sigil } from '../../effects';
+import { createBladePainting } from './bladePainting';
 import { ST } from '../../data';
 import * as UI from '../../ui';
 import { drawPoiSprite } from '../../world';
@@ -52,7 +52,7 @@ export function createActorPainting(
     | 'lowDetail'
     | 'jump'
     | 'pendingSkill'
-    | 'heroCell'
+    | 'heroCell' | 'swingContact' | 'defense'
     | 'dash'
     | 'down' | 'input'
     | 'weaponDef'
@@ -115,7 +115,12 @@ export function createActorPainting(
         y: m.y,
         draw: () => {
           // WebGPU renders every monster kind as depth sprites; only the Canvas fallback draws them.
-          if (!overlay)
+          if (!overlay) {
+            if (m.kind === 'forest_wolf') {
+              ctx.save();
+              const pose=wolfMotion(m),x=m.x-camX,y=m.y-camY;
+              ctx.translate(x,y);ctx.scale(pose.width,pose.height);ctx.translate(-x,-y);
+            }
             drawMonsterSprite(ctx, session.assets.sprites, m, {
               width: session.viewW,
               height: session.viewH,
@@ -124,6 +129,8 @@ export function createActorPainting(
               camY,
               night,
             });
+            if (m.kind === 'forest_wolf') ctx.restore();
+          }
           const eliteLocked = m.elite && m === session.lockTarget;
           // The lock overlay already owns the selected elite's name and HP bar.
           if (!eliteLocked && m.kind !== 'goblin_king' && m.hp < m.maxHp) {
@@ -171,32 +178,13 @@ export function createActorPainting(
       draw: () => {
         if (overlay) return;
         session.drawHeroSprite(ctx, camX, camY);
-        // 像素屏障（主世界同样可见）
-        if (session.player.barrierT > 0) {
-          const sx = Math.round(session.player.x - camX);
-          const sy = Math.round(session.player.y - camY);
-          const blink = 0.5 + 0.35 * Math.sin(session.time * 12);
-          ctx.strokeStyle = `rgba(201,184,255,${blink.toFixed(2)})`;
-          ctx.lineWidth = 2;
-          ctx.setLineDash([5, 3]);
-          ctx.strokeRect(sx - 15.5, sy - 43.5, 31, 45);
-          ctx.setLineDash([]);
-        }
-        // 星辉护体：青色护盾环
-        if (session.player.starlightT > 0 && session.player.starlightCharges > 0) {
-          const sheets = session.assets.actors;
-          const rig = sheets && sampleActorRig(
-            sheets, session.heroCell(), heroPose(), session.player, WORLD_ACTOR_SCALE,
-          );
-          const center = rig?.live?.chest ?? (rig ? frameAttachment(rig.body) : { x: session.player.x, y: session.player.y - 14 });
-          const sx = Math.round(center.x - camX);
-          const sy = Math.round(center.y - camY);
-          const pulse = 0.55 + 0.35 * Math.sin(session.time * 8);
-          ctx.strokeStyle = `rgba(155,230,255,${pulse.toFixed(2)})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.ellipse(sx, sy, 19, 23, 0, 0, Math.PI * 2);
-          ctx.stroke();
+        const p=session.player;
+        if (p.barrierT>0 || p.starlightT>0 && p.starlightCharges>0) {
+          const sheets=session.assets.actors;
+          const rig=p.starlightT>0 && sheets ?
+            sampleActorRig(sheets,session.heroCell(),heroPose(),p,WORLD_ACTOR_SCALE) : undefined;
+          const center=rig?.live?.chest ?? (rig ? frameAttachment(rig.body) : {x:p.x,y:p.y-14});
+          paintProtection(ctx,p,session.time,camX,camY,center,false);
         }
       },
     });
@@ -214,6 +202,7 @@ export function createActorPainting(
         continue;
       }
       if (m.kind === 'forest_wolf' && !m.eliteWindup) {
+        paintPounce(ctx,m,camX,camY);
         wolfWarning(ctx,m,camX,camY);
         continue;
       }
@@ -297,79 +286,6 @@ export function createActorPainting(
     }
   }
 
-  /** 普攻/技能斩击弧光、落地环与星辉环（像素块采样，不依赖图片） */
-  function renderSlash(ctx: CanvasRenderingContext2D, camX: number, camY: number, only?: Presentation['arcFx'][number]): void {
-    if (session.suppressImpacts) return;
-    for (const a of only ? [only] : session.arcFx) {
-      const prog = Math.max(0, Math.min(1, 1 - a.t / a.maxT));
-      const alpha = 1 - prog * prog;
-      const cx = a.x - camX;
-      const cy = a.y - camY;
-      ctx.globalAlpha = alpha;
-      if (a.kind === 'hit') {
-        impact(ctx, cx, cy, a.radius, prog, a.color);
-      } else if (a.kind === 'ring' || a.kind === 'burst') {
-        const rr = a.radius * (0.45 + 0.55 * Math.min(1, prog * 2.4));
-        sigil(ctx, cx, cy, rr, prog, a.color);
-        ctx.strokeStyle = a.color;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rr, rr * 0.78, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = a.accent;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, Math.max(2, rr - 4), Math.max(2, (rr - 4) * 0.78), 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else {
-        const arc = a.reverse ? -a.sweep : a.sweep;
-        const tip = 1 - (1 - prog) ** 3;
-        const end = a.angle + arc * (tip - 0.5);
-        const length = arc * Math.min(0.85, 0.32 + tip) * (1 - prog * 0.65);
-        const tx = cx + Math.cos(end) * a.radius,
-          ty = cy + Math.sin(end) * a.radius * 0.8;
-        bloom(ctx, tx, ty, 18, a.color, 0.57);
-        if (!session.lowDetail) {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.scale(1, 0.8);
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.fillStyle = a.color;
-          ctx.globalAlpha = alpha * 0.24;
-          ctx.beginPath();
-          ctx.arc(0, 0, a.radius, end - length, end, a.reverse);
-          ctx.arc(0, 0, a.radius * 0.48, end, end - length, !a.reverse);
-          ctx.fill();
-          ctx.globalAlpha = alpha * 0.85;
-          for (let i = 0; i < 9; i++) {
-            const angle = end - (length * i) / 9,
-              dist = a.radius + Math.sin(i * 4 + prog * 6) * 6;
-            ctx.fillRect(Math.cos(angle) * dist, Math.sin(angle) * dist, 1.6, 1.6);
-          }
-          ctx.restore();
-        }
-        // 锥形拖尾，内侧剑锋和外侧亮边随挥动方向共同扫过目标。
-        for (let i = 0; i < 28; i++) {
-          const u = i / 28;
-          const theta = end - length * (1 - u),
-            next = theta + length / 28;
-          ctx.globalAlpha = alpha * u;
-          ctx.lineWidth = 1 + 5 * u;
-          ctx.strokeStyle = a.color;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, a.radius, a.radius * 0.8, 0, theta, next, a.reverse);
-          ctx.stroke();
-          ctx.strokeStyle = a.accent;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, a.radius + 1, a.radius * 0.8 + 1, 0, theta, next, a.reverse);
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-  }
-
   function drawHeroSprite(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     const p = session.player;
     drawActor(
@@ -387,31 +303,13 @@ export function createActorPainting(
   }
 
   function heroPose() {
-    const p = session.player;
-    const jump = session.jump ? 1 - session.jump.t / session.jump.total : undefined;
-    const windup = session.pendingSkill;
-    const cast = sampleHeroCast(p.castT, windup?.t, windup?.windup);
-    const { attack, strike } = p.attackT > 0
-      ? sampleHeroAttack(p.attackElapsed, p.attackHitAt, p.attackDur)
-      : { attack: 0, strike: undefined };
-    return {
-      strike,
-      castFrame,
-      dir: session.dash ? dirFromVec(session.dash.vx, session.dash.vy) : p.dir,
-      time: session.time,
-      phase: p.phase,
-      stride: p.animT,
-      moving: p.moving,
-      jump,
-      dash: !!session.dash,
-      weapon: session.weaponDef()?.id,
-      sprint: p.moving && (session.down('shift') || session.input.isSprinting()),
-      attack,
-      stage: p.attackStage,
-      cast,
-      hurt: Math.min(1, p.hurtT * 5),
-      flash: p.flashT > 0,
-    };
+    return battlePose(session.player, {
+      time:session.time,weapon:session.weaponDef()?.id,castFrame,
+      sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),
+      jump:session.jump?1-session.jump.t/session.jump.total:undefined,
+      dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,
+      pending:session.pendingSkill,hit:session.swingContact,defense:session.defense,
+    });
   }
 
   /** 自动锁定目标：金色准星 + 高亮血条 + 名称 */
@@ -480,7 +378,7 @@ export function createActorPainting(
     },
     renderDepthEntities,
     renderNpcDecor,
-    renderSlash,
+    renderSlash: createBladePainting(session,heroPose),
     drawHeroSprite,
     renderLockOn,
     renderPickups,

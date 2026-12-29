@@ -179,11 +179,15 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   // Caller supplies actual lost HP after shields, defense and immunity.
   function drain(lost:number){
     if(!live()||m.kind!=='chroma_leech'||!Number.isFinite(lost)||lost<=0||m.hp<=0)return 0;
-    const n=Math.max(0,Math.min(4,lost,m.maxHp-m.hp));
+    return heal(Math.min(4,lost));
+  }
+  function heal(amount:number){
+    if(!live()||m.hp<=0||!Number.isFinite(amount))return 0;
+    const n=Math.max(0,Math.min(amount,m.maxHp-m.hp));
     if(n)write('hp',m.hp+n);
     return n;
   }
-  return Object.freeze({ drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
+  return Object.freeze({ heal, drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }
 
 export type MonsterActions = ReturnType<typeof createMonsterActions>;

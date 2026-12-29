@@ -33,7 +33,8 @@
 ## 工程与验证
 
 - [工程架构](technical/architecture.md)维护目录、依赖和跨域约束。[领域索引](technical/modules/README.md)通往 26 份接口协议，每份只管理本域输入、输出、状态和清理。
-- [运行与故障恢复](technical/runtime.md)面向使用者。[存档协议](technical/modules/saves.md)维护版本和迁移。[数值引擎](technical/pixel-balance-engine.md)维护证明范围与分析方法。
+- [运行与故障恢复](technical/runtime.md)面向使用者。[存档协议](technical/modules/saves.md)维护版本和迁移。[数值引擎](technical/pixel-balance-engine.md)维护证明范围与分析方法。[战斗仿真与回放](technical/battle-simulation.md)说明无渲染对战、配置和回放文件。
+- [战斗表现系统](technical/combat-presentation.md)说明角色动作、武器挂点、命中反馈和声音如何在游戏与回放中复用。
 - [验证手册](technical/verification.md)说明怎么复现。[发布门禁](technical/release-gate.md)说明何时允许交付。[线上复验](technical/verification.md#网页发布复验)核对实际部署的版本和可玩路径。
 
 ## 历史与追溯

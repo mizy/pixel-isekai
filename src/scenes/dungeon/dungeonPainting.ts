@@ -40,7 +40,7 @@ export function createDungeonPainting(
     | 'weaponDef'
     | 'hudTransform'
     | 'screenH'
-    | 'hudTop'
+    | 'hudTop' | 'hudWidth'
     | 'toasts'
     | 'dialogue'
     | 'buildInventory'
@@ -99,7 +99,7 @@ export function createDungeonPainting(
       { ...hud, portraitIndex: session.heroPortrait() },
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : undefined,
-      session.portrait ? W : session.viewW,
+      session.hudWidth,
     );
     if (!session.portrait) session.panelTransform();
     UI.drawHudNotices(ctx, session.assets, {

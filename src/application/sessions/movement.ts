@@ -1,3 +1,4 @@
+import type { FighterPort } from './fighterPort';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import { moonlit,onLake,COLOR,interiorAtDoor, H, TILE, W, WORLD } from '../../data';
@@ -45,30 +46,9 @@ export function createMovement(
     present(() => session.addToast('你退了回来。……这地方连边缘都像没画完。', COLOR.textDim));
   }
 
-  function movePlayer(dt: number): void {
-    const p = session.player;
-    if (session.pendingSkill || session.jump || session.dash) {
-      session.motion.stop();
-      return;
-    }
-    const { x: mx, y: my } = movementVector(k => session.down(k), session.input.axis());
-    if (!mx && !my) {
-      session.motion.stop();
-      return;
-    }
-    session.motion.walk(session.activeCollision(), mx, my, {
-      sprint: session.down('shift') || session.input.isSprinting(),
-      boots: session.equipment.boots ? BOOTS_SPEED_BONUS : 0,
-      stepBonus: session.stepBonus(),
-      attacking: p.attackT > 0 || session.actions.shield === 'guard',
-    }, dt);
-  }
-
-  function tickPlayerTimers(dt: number): void {
-    if (!session.cooldowns.active() || !session.vitals.active() || !session.motion.advanceProtection(dt)) return;
-    session.cooldowns.advance(dt);
-    session.motion.advanceTimers(dt);
-    session.vitals.regenerate(dt, session.mpRegenRate());
+  const {movePlayer, tickPlayerTimers: advanceTimers} = createFighterMovement(session);
+  function tickPlayerTimers(dt:number):void {
+    if (!advanceTimers(dt)) return;
     if (session.bannerT > 0) session.bannerT = Math.max(0, session.bannerT - dt);
     session.hintBarT = Math.max(0, session.hintBarT - dt);
     const anyKey =
@@ -334,4 +314,38 @@ export function createMovement(
     );
   }
   return { guardWorldEdge, movePlayer, tickPlayerTimers, updatePlay, updateInnPlay, updateDungeonPlay, updateValleyPlay, dungeonExitPrompt };
+}
+
+export function createFighterMovement(session: FighterPort<
+    'actions' | 'activeCollision' | 'cooldowns' | 'dash' | 'down' | 'equipment'
+    | 'input' | 'jump' | 'motion' | 'mpRegenRate' | 'pendingSkill' | 'player'
+    | 'stepBonus' | 'vitals'
+  >) {
+  function movePlayer(dt: number): void {
+    const p = session.player;
+    if (session.pendingSkill || session.jump || session.dash) {
+      session.motion.stop();
+      return;
+    }
+    const { x: mx, y: my } = movementVector(k => session.down(k), session.input.axis());
+    if (!mx && !my) {
+      session.motion.stop();
+      return;
+    }
+    session.motion.walk(session.activeCollision(), mx, my, {
+      sprint: session.down('shift') || session.input.isSprinting(),
+      boots: session.equipment.boots ? BOOTS_SPEED_BONUS : 0,
+      stepBonus: session.stepBonus(),
+      attacking: p.attackT > 0 || session.actions.shield === 'guard',
+    }, dt);
+  }
+
+  function tickPlayerTimers(dt: number): boolean {
+    if (!session.cooldowns.active() || !session.vitals.active() || !session.motion.advanceProtection(dt)) return false;
+    session.cooldowns.advance(dt);
+    session.motion.advanceTimers(dt);
+    session.vitals.regenerate(dt, session.mpRegenRate());
+    return true;
+  }
+  return { movePlayer, tickPlayerTimers };
 }

@@ -14,6 +14,10 @@ import { resolveOutfit } from '../../equipment';
 import { freshFlags, playerAt } from './initialActors';
 import { playerManaRate, playerMaxHp } from '../../characters';
 
+export function equipmentMana(amulet: boolean, kit?: Parameters<typeof kitBonus>[0]) {
+  return Math.round(10 * (playerManaRate(amulet) + kitBonus(kit).mana)) / 10;
+}
+
 export const playerCreationPort = sessionPort(
   ['world', 'equipment', 'flags', 'hasAdventurerOutfit', 'heroPortrait', 'levels', 'skills',
     'maxHpAt'],
@@ -51,7 +55,7 @@ export function createPlayerCreation(
   }
 
   function mpRegenRate(): number {
-    return Math.round(10 * (playerManaRate(session.equipment.amulet) + kitBonus(session.equipment.kit).mana)) / 10;
+    return equipmentMana(session.equipment.amulet, session.equipment.kit);
   }
 
   function maxHpAt(level: number): number {

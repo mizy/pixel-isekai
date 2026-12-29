@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>战斗回放 · 像素尽头</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong><b>✦</b> 战斗回放</strong>
+        <div id="teams"></div>
+        <button id="sound" aria-label="战斗音效" aria-pressed="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path class="on" d="M16 9q3 3 0 6M19 6q6 6 0 12" />
+            <path class="off" d="m16 10 5 5m0-5-5 5" />
+          </svg>
+        </button>
+        <label>打开回放<input type="file" accept=".json" id="file" /></label>
+      </header>
+      <section>
+        <canvas aria-label="战场，拖动平移，双击复位"></canvas>
+        <div id="status" role="status">载入图集…</div>
+        <output id="focus"></output>
+      </section>
+      <footer>
+        <input type="range" id="bar" aria-label="跳转至指定帧" min="0" value="0" step="1" />
+        <nav>
+          <button id="back" aria-label="重新播放">↺</button>
+          <button id="play" aria-label="播放暂停">▶</button>
+          <button id="prev" aria-label="上一帧">◀│</button><button id="next" aria-label="下一帧">│▶</button>
+          <time></time>
+          <select id="rate" aria-label="倍速">
+            <option>0.25×</option>
+            <option>0.5×</option>
+            <option selected>1×</option>
+            <option>2×</option>
+            <option>4×</option>
+            <option>8×</option>
+          </select>
+          <select id="camera" aria-label="镜头"></select>
+        </nav>
+      </footer>
+    </main>
+    <script type="module" src="./main.mjs"></script>
+  </body>
+</html>

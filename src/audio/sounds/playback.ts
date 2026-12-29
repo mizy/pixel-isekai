@@ -1,3 +1,5 @@
+import type { BattleSound } from '../../data';
+import { createBattleMix } from './battle';
 import { createMusicSchedule } from '../music/schedule';
 import { createNoiseBed } from '../ambience/noise';
 // 程序化 8-bit 音频：WebAudio 合成音效 + 循环 BGM（无外部素材、无网络请求）
@@ -38,6 +40,7 @@ export interface AudioDevices {
   openAudio(): AudioContext | null;
 }
 export function AudioEngine(devices?: AudioDevices) {
+  const mix = createBattleMix();
   const music = createMusicSchedule();
   const sceneSources = new Set<AudioScheduledSourceNode>();
   function track(source: AudioScheduledSourceNode) {
@@ -45,6 +48,7 @@ export function AudioEngine(devices?: AudioDevices) {
     source.onended = () => { sceneSources.delete(source); };
   }
   function stopScene() {
+    mix.reset();
     for (const source of sceneSources) {
       source.onended = null;
       try { source.stop(); } catch { /* already ended */ }
@@ -287,6 +291,10 @@ export function AudioEngine(devices?: AudioDevices) {
     setMusic: self.setMusic.bind(self),
     updateMusic: self.updateMusic.bind(self),
     play: self.play.bind(self),
+    battle(cue: BattleSound) {
+      if (disposed || hidden || !self.enabled || self.ctx?.state !== 'running' || sceneSources.size >= 40) return;
+      mix.play(self, cue, self.ctx.currentTime);
+    },
     get isEnabled() {
       return self.isEnabled;
     },

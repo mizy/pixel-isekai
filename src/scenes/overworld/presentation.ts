@@ -20,6 +20,7 @@ interface Viewport {
   portrait: boolean;
   renderScale: number;
   hudTop: number;
+  hudWidth: number;
   screenH: number;
   viewX: number;
   viewY: number;
@@ -35,6 +36,8 @@ type Frame = Readonly<{
   audio: { readonly isEnabled: boolean };
   cam: Readonly<{x: number; y: number}>;
   player: Actor;
+  defense: import('../../animation').FramePose['defense'];
+  swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;
   npcs: readonly Readonly<Npc>[];
   monsters: readonly Readonly<Monster>[];
   lockTarget: Readonly<Monster> | null;
@@ -125,7 +128,7 @@ type Frame = Readonly<{
 }>;
 
 export interface SceneDraw {
-  setRenderScale(scale: number, portrait?: boolean, top?: number): void;
+  setRenderScale(scale: number, portrait?: boolean, top?: number, safeWidth?: number): void;
   panelTransform(): void;
   worldTransform(width?: number, height?: number): void;
   hudTransform(): void;

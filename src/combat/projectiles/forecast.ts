@@ -1,6 +1,7 @@
 import type { createScheduler, ComputeRange } from '../../compute';
 import { createCpuArena } from '../../memory';
 import type { Monster, Projectile } from '../../data';
+import { projectileBody } from './sweep';
 import { contactTime, type Point } from '../../world';
 
 
@@ -296,12 +297,12 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     if (count * actors.length < minPairs) return;
     for (const actor of actors) {
       if (actor.dead) continue;
-      const boss = actor.kind === 'goblin_king';
+      const body = projectileBody(actor.kind);
       const circle = (scratch[targets.length] ??= { id: 0, x: 0, y: 0, radius: 0 });
       circle.id = identify(actor);
       circle.x = actor.x;
-      circle.y = actor.y - (boss ? 20 : 8);
-      circle.radius = boss ? 24 : 14;
+      circle.y = actor.y - body.offset;
+      circle.radius = body.radius;
       targets.push(circle);
     }
     if (count * targets.length < minPairs) return;

@@ -88,3 +88,10 @@ FramePose 可传 `customClip: { id: 'beacon', seconds: 0.6 }`。调用者拥有�
 普通敌人用 `sampleMonsterAtlas(kind, state, time)` 选择方向和动作列。哥布林王与擦除团用 `sampleMonsterFrame` 生成有限帧描述。两条路径均从快照取样。14 位居民共用三视图骨架，具名手势优先取同名烘焙动作，其次实时求解，步态仍取距离相位。
 
 sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。离地来自原图，脚底基准保持不变。
+
+### [战斗表现](../combat-presentation.md)
+
+`sampleStrike` 按秒采样接触与收招，`FramePose.aimAngle` 用世界弧度。`bladePath` 与 `paintBladeTrail` 读取实际握点和刃尖。`wolfMotion` 和 `paintPounce` 只取当前姿态。
+
+
+`battlePose(frame, cues)` 从参战者时钟、攻击段位、接触时刻、蓄力、跳斩和防御进度生成 `FramePose`。场景和回放传入相同单位的秒数，不由播放器重算命中。

@@ -93,6 +93,14 @@ test('scene exit cancels pending tones and noise exactly once, without silencing
   }
   const a = engine(), b = engine();
   assert.equal(a.live.length, 2);
+  const hit = { kind: 'contact', material: 'fur', massive: true, heavy: true, critical: false };
+  const swing = { kind:'swing', family:'sword', stage:1, windup:.11 };
+  a.audio.battle(swing);
+  a.audio.battle(hit);
+  const voices = a.live.length;
+  assert.ok(voices > 5);
+  for (let i = 0; i < 20; i++) a.audio.battle(hit);
+  assert.equal(a.live.length, voices);
   a.audio.stopScene();
   a.audio.stopScene();
   assert.ok(a.live.every(n => n.stops === 1 && n.releases === 1 && !n.onended));
@@ -100,5 +108,10 @@ test('scene exit cancels pending tones and noise exactly once, without silencing
   b.live[0].onended();
   b.audio.dispose();
   assert.deepEqual(b.live.map(n => n.stops), [0, 1]);
+  a.audio.battle(hit);
+  assert.ok(a.live.length > voices, 'next scene starts with an independent cooldown');
   a.audio.dispose();
+  const released = a.live.length;
+  a.audio.battle(swing);
+  assert.equal(a.live.length, released);
 });

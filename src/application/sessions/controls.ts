@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -46,6 +46,7 @@ export function createControls(
       const locked = !session.activeSkillUnlocked(id);
       const st: TouchSkillState = {
         label: shield === 'guard' ? '举盾' : def.short,
+        hint: {name:def.name, text:def.desc, mp:def.mp, shield:id==='parry'},
         icon: def.icon,
         cd,
         cdMax,
@@ -61,17 +62,20 @@ export function createControls(
     }
     const p = session.player;
     const combo = p.attackT > 0 ? p.attackStage : p.comboT > 0 ? (p.comboNext + 2) % 3 : -1;
+    const brushState = skillState('rewrite');
+    const j = session.jump;
     return {
       skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
       indoor:isInteriorId(session.areas.id()),
       objective: session.inDungeon || isInteriorId(session.areas.id()) ? undefined : session.questView(),
-      canInteract: session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
+      canInteract: !j && session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
         ? session.dungeonExitPrompt() || (session.pages.canUndo() && session.items.ink > 0)
         : !!session.currentPrompt()),
       attackFamily: session.weaponDef()?.family,
       attackLocked: !session.equipment.sword || !session.weaponDef(),
       potions: session.items.potion,
-      brush: { ...skillState('rewrite'), label: '画笔' },
+      brush: { hint: brushState.hint, icon: brushState.icon, cd: brushState.cd, cdMax: brushState.cdMax, locked: brushState.locked },
+      jump: { airborne: !!j, armed: !!j?.attack },
     };
   }
 
@@ -109,6 +113,7 @@ export function createControls(
         session.updateSlots();
         break;
       case 'play': {
+        session.garden?.advance(dt);
         const area=session.areas.id();
         if(isInteriorId(area)){
           repeating=false;

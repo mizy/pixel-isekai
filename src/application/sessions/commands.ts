@@ -180,7 +180,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   rewriteBarrierDur(): number;
   rewriteCdDur(): number;
   addHitstop(sec: number, stagger?: number): void;
-  addShake(mag: number, sec: number): void;
+  addShake(mag: number, sec: number, angle?: number): void;
   shakeOffset(): { x: number; y: number };
   spawnSlashArc(
     x: number,
@@ -203,6 +203,9 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   tryActiveSkill(id: ActiveSkillId, slot: number): SkillResult;
   executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void;
   executeRewrite(): void;
+  startJump(): boolean;
+  armJumpAttack(): boolean;
+  cancelJump(): void;
   startJumpSlash(target: Monster | null): void;
   landJumpSlash(): void;
   executeStarlight(): void;
@@ -365,5 +368,9 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   debugSetSlot(slot: number, id: ActiveSkillId): void;
   debugSpawnMonster(kind?: MonsterKind, dx?: number, dy?: number, hp?: number): Monster | null;
   debugLockName(): string | null;
+  debugJumpState(): Readonly<{
+    airborne: boolean; armed: boolean; t: number; total: number; tx: number; ty: number;
+    invulnT: number; x: number; y: number; recoverT: number; attackT: number; mp: number;
+  }>;
   debugSaveNow(): void;
 };

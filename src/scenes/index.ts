@@ -13,3 +13,6 @@ export { createScenePainting } from './overworld/scenePainting';
 export { createDungeonPainting } from './dungeon/dungeonPainting';
 export { createActorPainting } from './overworld/actorPainting';
 export type { SceneDraw, Presentation } from './overworld/presentation';
+
+export { paintBattleArc } from './overworld/bladePainting';
+export { paintProtection } from './overworld/protection';

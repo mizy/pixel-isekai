@@ -7,7 +7,7 @@ const server=await preview({preview:{host:'127.0.0.1',port:0}});
 const browser=await chromium.launch({channel:'chrome'});
 const errors=[];
 try {
-  for(const [width,height] of [[568,320],[844,390]]){
+  for(const [width,height] of [[844,390],[568,320]]){
     const touch=width<960;
     const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});
     page.on('pageerror',e=>errors.push(e.message));
@@ -34,6 +34,8 @@ try {
       g.fadeIn=0;
     },id);
     await reset('boxing_gloves');
+    const original = await page.evaluate(()=>g.skillSlots);
+    assert.equal(original.includes('jump_slash'),false);
     await page.evaluate(()=>g.debugPanel(1));
     await page.waitForTimeout(300);
     const box=await page.locator('canvas').first().boundingBox();
@@ -46,7 +48,7 @@ try {
     await shot('skills');
     const slots=await page.evaluate(()=>g.skillSlots);
     console.log(width,slots);
-    assert.deepEqual(slots,['parry','dodge','jump_slash']);
+    assert.deepEqual(slots,['parry','dodge',original[1]]);
     await page.evaluate(()=>g.debugPlay());
     await page.waitForTimeout(250);
     await shot('play');
@@ -72,6 +74,11 @@ try {
       await hold(x+w/2,y+h/2);
     }else await page.keyboard.down('k');
     await wait(()=>g.actions.shield==='guard');
+    if(touch){
+      await page.waitForSelector('#skill-tip:not([hidden])',{timeout:1500});
+      assert.match(await page.innerText('#skill-tip'),/长按转为举盾/);
+      assert.equal(await page.evaluate(()=>g.actions.shield),'guard');
+    }
     await shot('guard');
     const lost=await page.evaluate(()=>{
       g.motion.interrupt(0);

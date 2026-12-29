@@ -69,7 +69,8 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
   const custom = p.customClip;
   const requested =
     custom && Number.isFinite(custom.seconds) ? sheets.clips?.find(id, 'custom:' + custom.id) : undefined;
-  const idle = !requested && id >= atlas.castCells ? sheets.clips?.find(id, 'custom:idle') : undefined;
+  const equipped = p.weapon && sheets.skins?.[id];
+  const idle = !requested && !equipped && id >= atlas.castCells ? sheets.clips?.find(id, 'custom:idle') : undefined;
   const walk = idle?.resident && action.action === 'walk' ? sheets.clips?.find(id, 'custom:walk') : undefined;
   const named = requested ?? walk ?? (idle?.resident ? idle : undefined);
   if (named) {
@@ -81,7 +82,8 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
     const rise = ((named.framing.baseline - atlas.foot) * width) / atlas.cell;
     return { ...baked, dx: 0, rise, rotation: 0, w: width, jump: 0, cast: 0, custom: true };
   }
-  const clip = sheets.clips?.find(id, action.action);
+  // Resident walk clips contain no held item. An equipped skin owns both arms and the grip.
+  const clip = equipped && (action.action === 'walk' || action.action === 'idle') ? undefined : sheets.clips?.find(id, action.action);
   if (clip) {
     const phase =
       action.action === 'walk'
@@ -129,7 +131,7 @@ export function sampleActorRig(
   const live =
     'motion' in frame && frame.motion
       ? playRig(frame.motion, pose, origin, frame.w * scale)
-      : skin && !('custom' in frame) && !sheets.clips?.find(id, action)
+      : skin && !('custom' in frame) && ((pose.weapon && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined;
   const placement = placeFrame(

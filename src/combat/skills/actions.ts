@@ -1,8 +1,28 @@
 import type { Monster } from '../../data';
 import { stepGust } from './phases';
-import type { planGust, planJumpSlash } from './strikes';
+import type { planGust } from './strikes';
 
-type Jump = Omit<ReturnType<typeof planJumpSlash>, "t"> & { t: number; color: string; accent: string };
+export const DODGE_SECONDS=0.15;
+export const PARRY_SECONDS=0.2;
+export const JUMP_SECONDS=0.32;
+export const JUMP_RECOVERY_SECONDS=0.14;
+/** 地面独立跳跃：原地起落，无位移、无全程无敌；空中按普攻才触发对应武器跳攻。 */
+export type Jump = Readonly<{
+  t: number;
+  total: number;
+  /** 跳跃中按过普攻一次：由普攻触发对应武器的跳攻 */
+  attack: boolean;
+  /** 跳攻落点（仅 attack 为 true 时有效） */
+  tx: number;
+  ty: number;
+  dmg: number;
+  radius: number;
+  color: string;
+  accent: string;
+  kind?: 'jump_slash';
+  sx?: number;
+  sy?: number;
+}>;
 type Dash = ReturnType<typeof planGust> & { color: string };
 
 export function createBattleActions(enrollment: (monster: Monster) => object | null = m => m) {
@@ -10,7 +30,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let target: Monster | null = null;
   let remaining = 0, freeze = 0, hits = 0;
   let buffered = false;
-  let contactAt: number | null = null;
+  let contact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null = null;
   let shieldTime = 0, raised = false, spent = false;
   function lowerShield() { shieldTime = 0; raised = spent = false; }
   let jumpTime = 0, dashTime = 0;
@@ -23,7 +43,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     target = jump = dash = null;
     remaining = freeze = 0;
     buffered = false;
-    contactAt = null;
+    contact = null;
     contacts.clear();
   }
   let closed = false;
@@ -34,12 +54,18 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get buffered() { return buffered; },
     get freeze() { return freeze; },
     get hits() { return hits; },
-    get swingContactAt() { return contactAt; },
+    get swingContactAt() { return contact?.elapsed ?? null; },
+    get swingContact() { return contact; },
     get jump() { return jump; },
     get shield() { return shieldTime > 0 && !spent ? 'parry' : raised && !shieldTime ? 'guard' : null; },
+    get defense(){
+      if(dash?.dmg===0)return {kind:'dodge',progress:1-dash.t/DODGE_SECONDS} as const;
+      if(shieldTime>0&&!spent || raised&&!shieldTime)return {kind:'guard',progress:1} as const;
+      return undefined;
+    },
     raiseShield() {
       if (closed) return;
-      shieldTime = 0.2;
+      shieldTime = PARRY_SECONDS;
       raised = true;
       spent = false;
       buffered = false;
@@ -62,11 +88,12 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
       remaining = next ? seconds : 0;
     },
     buffer(value: boolean) { if (!closed) buffered = value; },
-    beginSwing() { if (!closed) contactAt = null; },
-    hit(elapsed?: number) {
+    beginSwing() { if (!closed) contact = null; },
+    hit(elapsed?: number, critical = false, angle?: number) {
       if (closed) return;
       hits++;
-      if (contactAt === null && elapsed !== undefined && Number.isFinite(elapsed) && elapsed >= 0) contactAt = elapsed;
+      if (!contact && elapsed !== undefined && Number.isFinite(elapsed) && elapsed >= 0)
+        contact = Object.freeze({ elapsed, critical, angle, freeze });
     },
     resetHits() { hits = 0; },
     stop(seconds: number, stagger: number) {
@@ -75,10 +102,23 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     },
     resume(dt: number) { freeze = Math.max(0, freeze - dt); },
     leap(plan: Jump) {
-      if (closed) return;
+      if (closed || jump) return;
       jumpTime = plan.t;
       const motion: Jump = Object.freeze({ ...plan, get t(): number { return jump === motion ? jumpTime : 0; } });
       jump = motion;
+    },
+    /** 空中按普攻一次，提交当前武器跳攻；重复按压不改写已承诺的落点。 */
+    armJumpAttack(plan: Omit<Jump, 't' | 'total' | 'attack'>) {
+      if (closed || !jump || jump.attack || jumpTime <= 0) return false;
+      const current = jump;
+      const motion: Jump = Object.freeze({
+        ...plan,
+        attack: true,
+        total: current.total,
+        get t(): number { return jump === motion ? jumpTime : 0; },
+      });
+      jump = motion;
+      return true;
     },
     advanceJump(dt: number) {
       if (!jump) return false;
@@ -86,6 +126,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
       return jump.t <= 0;
     },
     land() { jump = null; },
+    cancelJump() { jump = null; jumpTime = 0; },
     gust(plan: Dash) {
       contacts.clear();
       if (closed) return;

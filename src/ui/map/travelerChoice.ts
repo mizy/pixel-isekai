@@ -2,7 +2,7 @@ import type { Assets } from '../../assets';
 import { COLOR, H, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText } from '../components/paint';
 
-export type TravelerChoiceView = Readonly<{ potions: number; message: string }>;
+export type TravelerChoiceView = Readonly<{ potions: number; message: string; garden?: Readonly<{name:string; explain:boolean; retry:boolean}> }>;
 const HELP = Object.freeze({ x: 56, y: 76, w: 368, h: 57 });
 const DIRECT = Object.freeze({ x: 56, y: 140, w: 368, h: 57 });
 const LATER = Object.freeze({ x: 56, y: 207, w: 368, h: 54 });
@@ -18,6 +18,24 @@ export function travelerChoiceIntent(pressed: (key: string) => boolean, click: {
 export function drawTravelerChoice(ctx: CanvasRenderingContext2D, a: Assets, view: TravelerChoiceView, touch: boolean) {
   ctx.fillStyle = 'rgba(5,7,18,0.68)';ctx.fillRect(0, 0, W, H);
   drawPanel(ctx, a.panel, 34, 8, 412, 258);
+  if(view.garden) {
+    const {name,explain,retry}=view.garden;
+    drawText(ctx,name+' · 月光草之约',W/2,20,16,COLOR.gold,'center',800);
+    drawText(ctx,explain?'上次我等了好久。你还好吗？':'一起观察月光草再生，好吗？',W/2,47,13,COLOR.text,'center');
+    const rows=[
+      [HELP,explain?'解释上次失约的原因':retry?'答应补约':'答应回来',explain?'「抱歉，路上耽搁了。」':'10～32 秒后回药园找我交谈，暂停时不计时',COLOR.gold],
+      [DIRECT,'这次不约','不会影响信任或任务','#a7e888'],
+      [LATER,'稍后再说','下次见面再决定',COLOR.text],
+    ] as const;
+    rows.forEach(([r,title,detail,color],i)=>{
+      drawInnerBox(ctx,r.x,r.y,r.w,r.h,0.85);
+      ctx.strokeStyle=color;
+      ctx.strokeRect(r.x,r.y,r.w,r.h);
+      drawText(ctx,(touch?'':['[1] ','[2] ','[Esc] '][i])+title,W/2,r.y+9,14,color,'center',800);
+      drawText(ctx,detail,W/2,r.y+32,11,COLOR.text,'center');
+    });
+    return;
+  }
   drawText(ctx, '林中岔路 · 旅人的请求', W/2, 18, 16, COLOR.gold, 'center', 800);
   drawText(ctx, '受伤的旅人在夜色中犹豫。你怎么做？', W/2, 41, 11, COLOR.text, 'center');
   drawText(ctx, '已有回复药水 ×' + view.potions + ' · 选择后保存，不可重选', W/2, 56, 10, COLOR.textDim, 'center');

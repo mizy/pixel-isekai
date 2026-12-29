@@ -8,7 +8,7 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const interactionPort = sessionPort(
-  ['hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
+  ['garden', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
     'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
     'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater', 'swordDamage',
     'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
@@ -51,12 +51,14 @@ export function createInteraction(
       return;
     }
     if (target.kind === 'herb') {
+      if (!target.herbActive) return;
       if (session.items.herb >= ITEM_LIMITS.herb) {
         session.addToast('月光草已满，腾出空间后再采集', COLOR.gold);
         return;
       }
       target.herbActive = false;
       target.herbTimer = 24;
+      session.garden.picked(target,session.player,session.npcs,session.world.circleBlocked);
       const gained = session.grantReward({ herb: 1 });
       session.quests.gatherHerbs(1);
       session.addToast(gained, COLOR.green);

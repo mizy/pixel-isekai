@@ -180,3 +180,18 @@ mapVisible 由游戏会话持有，默认开启，M 或菜单切换。世界和�
 晨星铁匠铺沿用同一 `innTravel`：由真实门入内，格伦仍调用原 `openNpcDialogue`、室内熔炉按原 `handleObject(anvil)` 进入原锻造界面。未登记、金币不足、已持有武器时行为保持原规则；室外原格伦和熔炉继续可用。重复对话/重载不会另发或重复购买；入门、出门、暂停储存和失败回退均只依赖已有单一会话。第三间房间未引入另一套商店或经济状态。
 
 星辉魔法塔沿用单一室内访问和稳定步持久化。原塔门进入、室内教学目标 `luna` 从原居民读取，执行原 `openNpcDialogue`；未登记不能学，登记后免费解锁既有火球，重复或读档不再产生额外奖励。室外露娜仍可交互，没有第二套技能/状态。
+
+## 药园居民
+
+sessions 在每次可操作的 play 步推进 garden.advance(dt)，跨区沿用同一实例。只有大世界移动并观察草株，采集成功才通知 picked。交谈优先执行原任务计划，普通对白结束后复用 traveler_choice 面板。答复后保存，重开与读档清空临时意图并恢复对应槽的约定与草株剩余秒数。好感仍归 pages.greet 每日结算。依赖已有 characters、saves、ui、data 和 world 入口。
+
+### [战斗表现](../combat-presentation.md)
+
+会话确认普攻命中后记录本击快照并触发一次镜头反馈。原 `onDamage` 通知附带冻结的 `surface`，离场统一退订。声音或画面失败不改变伤害结算。
+
+
+离线入口 `createFighter(build, host)` 使用独立角色资源，和冒险会话共用武器、技能、移动、受击命令。场地提供碰撞、合法目标、弹道空间和反馈接收函数。每步 `step(dt, intent)` 只提交操作，`receive` 结算来袭，`read()` 返回冻结快照。离场在 finally 调用 `dispose()`，关闭后不再受理操作。接触与受击表现由 `contactFeedback`、`hurtFeedback` 生成，使用方式见[战斗仿真](../battle-simulation.md)。
+
+## 独立跳跃与空中普攻
+
+实机与离线角色共用起跳和空中普攻的动作阶段。离线 createFighter 分别接收 jump 和 jump_attack，位移经 motion.displace 提交，碰撞适配器仅修改临时坐标。

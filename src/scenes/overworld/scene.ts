@@ -1,6 +1,6 @@
 import { wildKind,isInteriorId } from '../../data';
 import {
-  visitSkin,
+  visitSkin, wolfMotion,
   sampleActorRig,
   sampleMonsterFrame,
   sampleMonsterAtlas,
@@ -177,6 +177,7 @@ function monsterSprite(
   if (!image) return null;
   const { row, column: col } = sampleMonsterAtlas(actor.type, animStateOf(actor), time, actor.fieldBoss);
   const size = monsterFrameSize(image);
+  const pose = actor.type === 'forest_wolf' ? wolfMotion({...actor.animation,wolfKing:actor.wolfKing}) : undefined;
   return {
     id: actor.id,
     texture: {
@@ -192,6 +193,7 @@ function monsterSprite(
     y: actor.y,
     width: SPRITE_W,
     height: SPRITE_H,
+    stretch: pose,
     anchorX: 0.5,
     anchorY: SPRITE_FEET_Y / SPRITE_H,
     sortY: actor.y,

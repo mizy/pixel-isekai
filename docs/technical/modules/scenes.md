@@ -118,3 +118,10 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 晨星铁匠铺由同一个室内 painter 合成真实玩家、格伦、灰褐石板、道具及暖光，锻造仍是原会话原面板，未改变展示路径与状态协议。
 
 星辉魔法塔由已有室内合成器绘制首层，讲台和原居民脚点独立深度排序，露娜站位明确。无新HUD或技能面板。
+
+### [战斗表现](../combat-presentation.md)
+
+`Presentation.swingContact` 只提供表现所需的首次命中信息。普通剑击的 `blade` 效果读取当前姿态与真实刃尖。狼类在 Canvas 与 WebGPU 共用脚底和挤压比例。
+
+
+`paintBattleArc` 和 `paintProtection` 接收只读弧光、屏障或星辉快照及相机偏移。实战和离线回放共用绘制命令。危险区由实战场景管理，离线回放只重现攻击动作、短时特效与防御反馈。

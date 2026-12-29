@@ -24,7 +24,7 @@ export const playtestControlsPort = sessionPort(
     'activeSlot', 'saveNow', 'finishPrologue', 'vitals', 'items', 'collectSave',
     'capturedStrongholds', 'importSaveText', 'nextTideAbsTime', 'startTide',
     'captureStronghold', 'interact', 'exitDungeon', 'onBossDefeated', 'resolveTide',
-    'grantReward', 'openNpcDialogue', 'enterDungeon', 'startRun'],
+    'grantReward', 'openNpcDialogue', 'enterDungeon', 'startRun', 'jump', 'startJump', 'armJumpAttack', 'cancelJump'],
   ['nextTideAbs', 'anchorId', 'mode', 'debugCamPos'],
 );
 
@@ -247,6 +247,29 @@ export function createPlaytestControls(
   function debugSaveNow(): void {
     session.saveNow();
   }
+
+  /** 试玩验收：跳跃执行器只读快照（起跳、空中普攻、落地均走真实命令） */
+  function debugJumpState(): Readonly<{
+    airborne: boolean; armed: boolean; t: number; total: number; tx: number; ty: number;
+    invulnT: number; x: number; y: number; recoverT: number; attackT: number; mp: number;
+  }> {
+    const j = session.jump;
+    const p = session.player;
+    return Object.freeze({
+      airborne: !!j,
+      armed: !!j?.attack,
+      t: j?.t ?? 0,
+      total: j?.total ?? 0,
+      tx: j?.tx ?? 0,
+      ty: j?.ty ?? 0,
+      invulnT: p.invulnT,
+      x: p.x,
+      y: p.y,
+      recoverT: p.recoverT,
+      attackT: p.attackT,
+      mp: p.mp,
+    });
+  }
   return {
     debugStart,
     debugDropRates,
@@ -285,6 +308,7 @@ export function createPlaytestControls(
     debugSetSlot,
     debugSpawnMonster,
     debugLockName,
+    debugJumpState,
     debugSaveNow,
   };
 }

@@ -7,6 +7,8 @@ const { Input, touchActions } = (await runnerImport(resolve('src/input/index.ts'
 
 test('touch action mapping follows slot order, menu, panel and story context', () => {
   const keys = ['u', 'l', 'k'];
+  assert.deepEqual(touchActions('jump', 'play', 0, keys), ['r']);
+  assert.deepEqual(touchActions('jump', 'panel', 0, keys), []);
   assert.deepEqual(touchActions('brush', 'play', 0, keys), ['f']);
   assert.deepEqual(touchActions('potion', 'play', 0, keys), ['h']);
   assert.deepEqual(touchActions('brush', 'panel', 0, keys), []);

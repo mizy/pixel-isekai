@@ -72,3 +72,7 @@ v8 同一 `region` 支持 `morningstar-guild`。既有门外坐标、房内脚�
 同一 v8 可选 `region` 增加合法 `morningstar-smithy` ID，无新增字段；门外返回点仍在主世界坐标，武器和金币仍由原会话持久化。
 
 v8 可选 region 支持 `star-tower`；露娜教学状态仍由原 fireLearned 字段持久化。室内脚点、朝向和门外坐标使用原控制流程，未增加存档版本。
+
+## 药园居民
+
+SaveData.garden 可选，类型取自 data.GardenSave。normalizeSave 只接受两位居民和三株月光草的有限记录，丢弃未知来源、过期小事与无效计时。缺字段返回无药园经历的旧档，不用 savedAt 推进约定。存储副作用仍归原槽位入口。

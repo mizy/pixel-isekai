@@ -195,6 +195,10 @@ src/
     └── shop/
 ```
 
+[战斗表现](combat-presentation.md)复用上述目录。动作和挂点在 `animation/skeletal` 与 `animation/transitions`，反馈参数在 `data/animations`，音色在 `audio/sounds`，镜头与锚点变换在 `graphics/camera` 和 `graphics/sprites`。`scripts/simulation` 通过 `application` 的 `createFighter` 驱动 `application/sessions` 既有命令，独立工具 `tools/replay` 只消费公开入口与逐帧记录。发行游戏不加载工具脚本。
+
+药园居民沿用目录树中的 `application/sessions` 接入交互和存档，`characters/npcs` 管理行为与记忆，`data/characters` 声明快照，`saves/migrations` 校验可选字段，`ui/map` 绘制赴约选择。
+
 </details>
 
 目录内的运行时入口与所有者如下。跨域导入仍使用对应领域的 `index.ts`。
@@ -241,6 +245,14 @@ flowchart TB
     Input["input · 键鼠与触控绑定"] --> QueueIntents["application/player-intents · 按入队顺序消费"]
     QueueIntents --> Tick["application/simulation-steps · 固定步长模拟"]
     ClockStep["application/clocks"] --> Tick
+    ArenaAI["scripts/simulation · AI 意图"] --> Detached["application.createFighter · 独立参战者"]
+    Detached --> Commands["application/sessions · 武器、技能、移动、受击"]
+    Tick --> Commands
+    Commands --> World
+    Detached --> Tape["可选逐帧记录"]
+    Tape --> Replay["tools/replay · 只读回放"]
+    Replay --> CombatPose["animation / scenes / effects / audio · 战斗表现"]
+    ViewPort --> CombatPose
     Tick --> World["world、characters、quests、combat"]
     Tick --> Loadout["application/sessions 调用 progression 与 equipment"]
     Loadout --> State
@@ -250,6 +262,10 @@ flowchart TB
     Drops -->|应用注入入账命令| Account["economy · 余额"]
     Account --> Stock["inventory · 物品"]
     Tick --> Activity["characters · 按距离和事件调度"]
+    Tick --> Garden["characters/npcs · 药园决策与约定"]
+    Garden -->|只读快照| GardenSession["application/sessions · 药园交互"]
+    GardenSession -->|GardenSave| GardenSave["saves · 存档规范化"]
+    GardenSession -->|选择视图| GardenUI["ui/map · 药园赴约"]
   end
   Data["data 只读定义"] --> World
   Memory["memory · CPU 与 GPU Arena"] -->|池与切片| World
@@ -343,7 +359,7 @@ sequenceDiagram
   end
   Host->>View: 提交本帧视口与模拟时间
   View->>Game: 查询相机范围内的只读实体
-  Game-->>View: 位置、方向、动作与阶段
+  Game-->>View: 位置、方向、动作阶段与首次命中快照
   View->>View: 更新精灵、骨骼挂点与遮挡顺序
   View->>FX: 消费积累的事件并采样持续效果
   FX-->>View: 可见粒子、光源和屏幕反馈

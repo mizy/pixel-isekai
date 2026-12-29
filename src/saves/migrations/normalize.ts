@@ -1,3 +1,4 @@
+import { normalizeGarden } from './garden';
 import { type OutfitId } from '../../data';
 import {
   ACTIVE_SKILL_IDS, ACTIVE_SKILL_BY_ID,
@@ -42,6 +43,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.version = SAVE_VERSION;
   d.savedAt = int(raw.savedAt, Date.now(), 0);
   d.playTime = num(raw.playTime, 0, 0, 1e9);
+  const garden = normalizeGarden(raw.garden);
+  if (garden) d.garden = garden;
   d.prologueMode =
     raw.prologueMode === 'watched' || raw.prologueMode === 'skipped' ? raw.prologueMode : 'none';
   d.prologueSeen = bool(raw.prologueSeen, d.prologueMode !== 'none') || d.prologueMode !== 'none';

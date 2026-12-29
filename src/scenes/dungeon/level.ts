@@ -1,3 +1,4 @@
+import { paintProtection } from '../overworld/protection';
 import { drawMonsterSprite } from '../../assets';
 import { bossChargePreview, bossMoveEffect, bossSlamHitRadius, volleyOrb } from '../../combat';
 
@@ -271,18 +272,5 @@ export function drawWarning(ctx: CanvasRenderingContext2D,
       paintChargeWarning(ctx, chargePreview, camX, camY, pulse);
     }
   }
-  // 像素改写屏障（玩家周围方格）
-  if (player.barrierT > 0) {
-    const sx = Math.round(player.x - camX);
-    const sy = Math.round(player.y - camY);
-    const blink = 0.5 + 0.35 * Math.sin(time * 12);
-    ctx.strokeStyle = `rgba(201,184,255,${blink.toFixed(2)})`;
-    ctx.lineWidth = 2;
-    ctx.setLineDash([5, 3]);
-    ctx.strokeRect(sx - 15.5, sy - 43.5, 31, 45);
-    ctx.setLineDash([]);
-    ctx.fillStyle = `rgba(127,231,255,${(blink * 0.12).toFixed(2)})`;
-    ctx.fillRect(sx - 14, sy - 42, 28, 42);
-  }
-
+  paintProtection(ctx,player,time,camX,camY);
 }

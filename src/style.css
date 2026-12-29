@@ -173,7 +173,7 @@ body.touch {
   pointer-events: none;
 }
 
-.tbtn:not(.ready):is(.s1,.s2,.s3,.brush):not(.cooling),
+.tbtn:not(.ready):is(.s1,.s2,.s3):not(.cooling),
 .tbtn.locked {
   --rim: #9297b3;
   color: #d2daee;
@@ -233,12 +233,8 @@ body.touch {
   background: radial-gradient(circle at 50% 30%, #236358f5, #102c34fa 78%);
   box-shadow: inset 0 0 0 2px #12363c, 0 0 9px #73ffd55c;
 }
-.tbtn.brush {
-  --rim: #d8b5ff;
-  right: calc(var(--origin-x) - var(--outer-short));
-  bottom: calc(var(--origin-y) + var(--outer-long));
-}
-.tbtn.brush.ready { background: linear-gradient(#563e79ef, #271839f5); }
+
+
 .tbtn.h {
   --rim: #ff979b;
   left: calc(var(--sa-l) + clamp(92px, 22vmin, 128px) + 32px);
@@ -260,11 +256,46 @@ body.touch {
 #touch-controls:has(#quest-tracker[hidden]) .tbtn.pause,
 body.portrait .tbtn.pause { right: calc(var(--sa-r) + 8px); }
 body.portrait .tbtn.pause { top: var(--sa-t); }
+
+.tbtn.jump {
+  --rim: #ffe38f;
+  --icon-size: 32px;
+  width: var(--action);
+  height: var(--action);
+  right: calc(var(--origin-x) - var(--outer-short));
+  bottom: calc(var(--origin-y) + var(--outer-long));
+  background: linear-gradient(#624a2ae8, #241c14f2);
+}
+.tbtn.jump .tlabel { display: none; }
+.tbtn.jump .ico {
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff9dc' d='M8 1h3v3H8zM4 5h5V4h2V3h1V2h1V1h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h3v1h1v4h-2v-3H9v1H8v1H7v1H3v-2h3v-1h1V7H5v1H4v1H2V7h1V6h1z'/%3E%3Cpath fill='%23ffbc46' d='M2 14h5v1H2zM8 13h2v1H8zM1 10h2v1H1z'/%3E%3C/svg%3E");
+}
+#skill-tip {
+  position:absolute; pointer-events:none; z-index:5;
+  bottom:calc(var(--sa-b) + 22px); left:50%; transform:translateX(-50%);
+  width:min(250px, 36vw); box-sizing:border-box; padding:8px 11px;
+  border:1px solid #e9bc77; border-radius:7px;
+  background:#10182af5; color:#f5f0dc; font-size:14px; line-height:1.4;
+  box-shadow:0 3px 9px #080b16aa;
+}
+#skill-tip strong { display:block; color:#ffda88; margin-bottom:3px; }
+.tbtn.jump.airborne { --rim: #9cf0ff; background: linear-gradient(#2c5a6ae8, #122430f2); }
+.tbtn.jump.armed { --rim: #ffb46e; box-shadow: inset 0 3px 5px #171022, 0 0 8px #ffda78ad; }
+.tbtn.brush {
+  --rim: #9b8ab8;
+  --icon-size: 22px;
+  right: calc(var(--origin-x) + var(--inner-long) + var(--action) + 6px);
+  bottom: calc(var(--origin-y) + var(--inner-short));
+  opacity: .72;
+}
+.tbtn.brush.ready { background: linear-gradient(#3b3052d8, #1c1630e8); }
+.tbtn.brush.cooling::before { background: conic-gradient(#03041788 var(--cd, 0deg), transparent 0); }
 #quest-tracker {
   --u: var(--hud-unit);
   position: absolute;
   top: calc(var(--sa-t) + 54 * var(--u));
-  left: calc(min(50% - 240 * var(--u), 32 * var(--u)) + 6 * var(--u));
+  left: calc(var(--hud-side, 0px) + 6 * var(--u));
   width: calc(156 * var(--u));
   min-height: 44px;
   padding: 5px 20px 6px 9px;
@@ -295,6 +326,7 @@ body.portrait .tbtn.pause { top: var(--sa-t); }
 @media (max-height: 430px) {
   .tbtn { --icon-size: 24px; font-size: 11px; }
   .tbtn.a { --icon-size: 32px; }
+  .tbtn.brush { font-size: 10px; }
 }
 @media (max-height: 340px) {
   #joystick { width: 84px; height: 84px; }

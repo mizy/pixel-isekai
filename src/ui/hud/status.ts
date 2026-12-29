@@ -261,13 +261,17 @@ function drawTouchHud(
 ): void {
   // 左上：紧凑状态条
   drawTouchVitals(ctx, a, d, viewportWidth);
+  const extra = Math.max(0, (viewportWidth - W) / 2);
   if (d.mapVisible ?? d.navigation) {
     // 横屏任务追踪独立显示，地图下方保留时钟与附近地点。
+    ctx.save();
+    if (extra) ctx.translate(extra, 0);
     drawPanel(ctx, a.panel, 378, 6, 96, 112);
     drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
     const size=d.knownPoi?40:d.valleyDirection?56:80;
     drawMinimap(ctx, d, 426-size/2, 23, size, time, false);
     drawQuestTracker(ctx, a, d, true, promptY === undefined ? d.clockLabel : undefined, 80-size);
+    ctx.restore();
     drawFerryClue(ctx, d, true);
   }
   // 夜潮警示：只在夜潮时出现在顶部中央
@@ -296,7 +300,7 @@ function drawTouchHud(
   if (d.comboActive && d.comboStage !== undefined) {
     drawText(ctx, `连段 ${d.comboStage + 1}/3`, W / 2, (promptY ?? 190) + 32, 9, '#ffe89a', 'center', 700);
   }
-  if (!(d.mapVisible ?? d.navigation)) drawText(ctx, d.clockLabel, 470, 12, 10, COLOR.gold, 'right');
+  if (!(d.mapVisible ?? d.navigation)) drawText(ctx, d.clockLabel, 470 + extra, 12, 10, COLOR.gold, 'right');
 }
 
 export function drawHud(

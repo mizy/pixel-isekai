@@ -122,3 +122,11 @@ combatSlots(raw) 保留前三位有效且不重复的普通技能，空缺优先
 第三个稳定室内ID `morningstar-smithy` 绑定外部 `smithy_door`，不替换已有 `anvil`。所有ID通过单一表读取并校验。
 
 `star-tower` 是第四个室内 ID，绑定原 `tower_door`，原外部露娜不迁移。
+
+## 药园居民
+
+characters/garden 通过 data 入口导出 Gardener、GardenFact、GardenHistory 和 GardenSave。只读结构包括角色标识、六条以内的近期事实及来源、信任、最近结果、待约起点、游戏秒与草株计时。无运行时状态、副作用或外部依赖。
+
+### [战斗表现](../combat-presentation.md)
+
+`strikeFeedback` 提供表现停留秒数、镜头位移与时长，`contactSurface` 区分受击材质和重量。两者不参与判定。`BattleSound` 只描述出招或接触。

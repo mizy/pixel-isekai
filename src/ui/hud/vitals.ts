@@ -60,7 +60,7 @@ export function drawVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals, po
 }
 
 export function drawTouchVitals(c: CanvasRenderingContext2D, a: Assets, d: Vitals & { portraitIndex?: number }, viewportWidth: number) {
-  const inset = -Math.max(0, Math.floor((viewportWidth - 480) / 2) - 32);
+  const inset = -Math.max(0, (viewportWidth - 480) / 2);
   const width = 112;
   drawPanel(c, a.panel, inset + 6, 6, 156, 44);
   const face = portraitHdImage(a, d.portraitIndex ?? 0);

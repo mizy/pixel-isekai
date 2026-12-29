@@ -1,10 +1,50 @@
-export function interruptSwing(skill: 'jump_slash' | 'gust', invulnT: number) {
+export function interruptSwing(skill: 'jump_slash' | 'gust', invulnT: number, airborne = false) {
+  // 独立跳跃不增加无敌；只有空中按普攻触发的跳攻沿用原有短暂保护。
+  const protection = airborne ? 0 : skill === 'jump_slash' ? 0.45 : 0.36;
   return Object.freeze({
-    invulnT: Math.max(invulnT, skill === 'jump_slash' ? 0.45 : 0.36),
+    invulnT: Math.max(invulnT, protection),
     attackT: 0,
     attackElapsed: 0,
     attackHitDone: true,
   });
+}
+
+/** 独立起跳：无位移、无伤害、无额外无敌；落地由 actions.advanceJump 统一判定。 */
+export function independentJump(invulnT: number, total: number) {
+  return Object.freeze({
+    t: total,
+    total,
+    attack: false,
+    tx: 0,
+    ty: 0,
+    dmg: 0,
+    radius: 0,
+    color: '#ffd27a',
+    accent: '#7fe7ff',
+    invulnT,
+  });
+}
+
+/** 跳攻落点逐段验证碰撞：墙与水直接挡住位移，不会穿墙落地。 */
+export function landJumpTarget(
+  origin: Readonly<{ x: number; y: number }>,
+  destination: Readonly<{ x: number; y: number }>,
+  solidAt: (x: number, y: number) => boolean,
+) {
+  const dx = destination.x - origin.x;
+  const dy = destination.y - origin.y;
+  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 6));
+  const stepX = dx / steps;
+  const stepY = dy / steps;
+  const point = { x: origin.x, y: origin.y };
+  for (let i = 0; i < steps; i++) {
+    const nextX = point.x + stepX;
+    const nextY = point.y + stepY;
+    if (solidAt(nextX, nextY)) break;
+    point.x = nextX;
+    point.y = nextY;
+  }
+  return Object.freeze({ x: point.x, y: point.y, angle: Math.atan2(dy, dx) });
 }
 
 export function stepSkillTimer(time: number, dt: number) {

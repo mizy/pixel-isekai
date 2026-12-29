@@ -95,7 +95,10 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
   const isThrust = !!weaponStage(p.weapon ? WEAPON_BY_ID[p.weapon] : null, stage).thrustWidth;
   const channel = curve(isThrust ? thrust : cuts[stage], t);
   const weight = Math.min(1, (1 + t) * 2.4, (1 - t) * 2.4);
-  const aim = back ? 0 : side ? Math.PI / 2 : Math.PI;
+  const axis = back ? 0 : side ? Math.PI / 2 : Math.PI;
+  const facing = a.mirror ? Math.PI : axis - Math.PI / 2;
+  const delta = (p.aimAngle ?? facing) - facing;
+  const aim = axis + (a.mirror ? -1 : 1) * Math.max(-0.78, Math.min(0.78, Math.atan2(Math.sin(delta), Math.cos(delta))));
   const follow = channel(5) - Math.PI / 2;
   const direction = stage === 1 && !isThrust ? -1 : 1;
   return {
@@ -107,6 +110,6 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
     elbow: side ? channel(4) : back ? channel(4) * 0.67 : channel(4) * 0.48,
     blade: channel(5) + (aim - Math.PI / 2) * weight + (rest - 2.2) * (1 - weight),
     farArm: stage === 2 || isThrust ? channel(3) * 0.78 : 0.64 * channel(1) - 0.24 * weight,
-    advance: side ? channel(6) * (stage === 2 ? 6 : 3) : direction * Math.sin(follow) * weight * 3,
+    advance: side ? channel(6) * (stage === 2 ? 10 : 6) : direction * Math.sin(follow) * weight * 3,
   };
 }

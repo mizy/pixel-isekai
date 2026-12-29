@@ -127,7 +127,7 @@ export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
 
 export const ACTIVE_SKILL_IDS = Object.freeze(ACTIVE_SKILLS.map((s) => s.id));
 
-export const DEFAULT_SKILL_SLOTS: readonly ActiveSkillId[] = Object.freeze(['fire', 'starlight', 'jump_slash']);
+export const DEFAULT_SKILL_SLOTS: readonly ActiveSkillId[] = Object.freeze(['fire', 'starlight', 'dodge']);
 
 /** 3 个技能槽对应的键盘按键（K / L / U） */
 export const SKILL_SLOT_KEYS = Object.freeze(['k', 'l', 'u'] as const);

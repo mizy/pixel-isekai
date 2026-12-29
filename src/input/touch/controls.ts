@@ -1,9 +1,28 @@
 // 触屏虚拟摇杆 + 操作按键（DOM 覆盖层，指针事件支持多指同时操作）
 // v1.6：右下大普攻与交互共用主键，技能、画笔、药水独立；菜单统一收纳行囊与暂停；适配安全区与横屏手机。
 export type TouchButtonId =
-  'attack' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'brush' | 'bag' | 'pause';
+  'attack' | 'jump' | 'skill1' | 'skill2' | 'skill3' | 'interact' | 'potion' | 'brush' | 'bag' | 'pause';
+
+export interface TouchJumpState {
+  /** 跳跃中且尚未触发空中普攻 */
+  airborne: boolean;
+  /** 空中已按过一次普攻，防连发 */
+  armed: boolean;
+}
+
+type Hint = Readonly<{name:string; text:string; mp:number; shield:boolean}>;
+
+export interface TouchBrushState {
+  hint?: Hint | undefined;
+  icon: number;
+  /** 仅解锁与冷却，弱化实时战斗依赖 */
+  cd: number;
+  cdMax: number;
+  locked: boolean;
+}
 
 export interface TouchSkillState {
+  hint?: Hint;
   label: string;
   icon: number;
   /** 剩余冷却秒数 */
@@ -22,7 +41,8 @@ export interface TouchHudState {
   readonly attackFamily?: 'fist'|'bow'|'staff'|'sword'|'spear';
   readonly attackLocked: boolean;
   readonly potions: number;
-  readonly brush: TouchSkillState;
+  readonly brush: TouchBrushState;
+  readonly jump?: TouchJumpState;
   skills: [TouchSkillState, TouchSkillState, TouchSkillState];
   /** 当前连段（0–2，-1 表示无连段） */
   combo?: number;
@@ -47,6 +67,7 @@ const ICON_SHEET = `${import.meta.env.BASE_URL}assets/ui/icons.png`;
 const BUTTONS: readonly { id: Exclude<TouchButtonId, 'interact'>; label: string; cls: string }[] = Object.freeze([
   { id: 'pause', label: '菜单', cls: 'mini pause' },
   { id: 'attack', label: '普攻', cls: 'a' },
+  { id: 'jump', label: '跳跃', cls: 'jump' },
   { id: 'brush', label: '画笔', cls: 'brush' },
   { id: 'skill1', label: '火球', cls: 's1' },
   { id: 'skill2', label: '护体', cls: 's2' },
@@ -54,7 +75,7 @@ const BUTTONS: readonly { id: Exclude<TouchButtonId, 'interact'>; label: string;
   { id: 'potion', label: '药水', cls: 'h' },
 ]);
 
-type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'brush' | 'skill1' | 'skill2' | 'skill3'>, number>>;
+type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'brush' | 'skill1' | 'skill2' | 'skill3' | 'jump'>, number>>;
 
 function setIcon(el: HTMLElement, icon: number) {
   if (el.dataset.icon === String(icon)) return;
@@ -135,6 +156,17 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   joy.addEventListener('lostpointercapture', endJoy);
 
   // 按键
+  const tip = document.createElement('div');
+  tip.id = 'skill-tip';
+  tip.hidden = true;
+  const heading = document.createElement('strong');
+  const detail = document.createElement('span');
+  tip.append(heading,detail);
+  root.appendChild(tip);
+  let owner: number | null = null;
+  let hud: TouchHudState | undefined;
+  const info = (id: TouchButtonId) => id === 'brush' ? hud?.brush :
+    id === 'skill1' ? hud?.skills[0] : id === 'skill2' ? hud?.skills[1] : id === 'skill3' ? hud?.skills[2] : undefined;
   const pad = document.createElement('div');
   pad.id = 'touch-buttons';
   let primary: 'attack' | 'interact' = 'attack';
@@ -145,9 +177,11 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     const btn = document.createElement('div');
     btn.className = `tbtn ${def.cls}`;
     btn.dataset.act = def.id;
+    if(def.id==='jump') btn.setAttribute('aria-label',def.label);
     const ico = document.createElement('div');
     ico.className = 'ico';
-    if (def.id !== 'brush' && def.id !== 'skill1' && def.id !== 'skill2' && def.id !== 'skill3') setIcon(ico, icons[def.id]);
+    if (def.id !== 'brush' && def.id !== 'skill1' && def.id !== 'skill2' && def.id !== 'skill3' && def.id !== 'jump')
+      setIcon(ico, icons[def.id]);
     const label = document.createElement('div');
     label.className = 'tlabel';
     label.textContent = def.label;
@@ -159,18 +193,28 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     // A prompt can appear or disappear while a finger is down. Release the original action.
     let held: TouchButtonId = def.id;
     let pointer: number | null = null;
-    releases.push(() => {
+    let timer: number | undefined;
+    let preview = false;
+    let sent = false;
+    let skill: string | undefined;
+    const release = (tap = false) => {
       if (pointer === null) return;
+      window.clearTimeout(timer);
+      if (owner === pointer) { tip.hidden = true; owner = null; }
       pointer = null;
       btn.classList.remove('held');
-      h.onUp(held);
-    });
+      if (sent) h.onUp(held);
+      else if (tap && !preview && !hud?.indoor && info(held)?.hint?.name === skill) {
+        h.onDown(held);
+        h.onUp(held);
+      }
+    };
+    releases.push(() => release());
     const end = (ev: PointerEvent): void => {
       if (pointer !== ev.pointerId) return;
-      pointer = null;
-      btn.classList.remove('held');
-      h.onUp(held);
+      release(ev.type === 'pointerup');
     };
+    btn.addEventListener('contextmenu', ev => ev.preventDefault());
     btn.addEventListener('pointerdown', (ev) => {
       if (destroyed || pointer !== null) return;
       ev.preventDefault();
@@ -183,7 +227,21 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
       }
       btn.classList.add('held');
       held = def.id === 'attack' ? primary : def.id;
-      h.onDown(held);
+      const hint = info(held)?.hint;
+      skill = hint?.name;
+      sent = !hint || hint.shield;
+      preview = false;
+      if (sent) h.onDown(held);
+      if (hint) timer = window.setTimeout(() => {
+        if (pointer === null || destroyed) return;
+        preview = true;
+        const current = info(held);
+        if (!current || current.hint?.name !== skill || hud?.indoor) return;
+        owner = pointer;
+        heading.textContent = hint.name + ' · ' + hint.mp + ' MP · 冷却 ' + Number(current.cdMax.toFixed(2)) + 's';
+        detail.textContent = hint.text;
+        tip.hidden = false;
+      }, 420);
     });
     btn.addEventListener('pointerup', end);
     btn.addEventListener('pointercancel', end);
@@ -193,7 +251,7 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   }
   root.appendChild(pad);
 
-  const updateSkill = (id: 'brush' | 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
+  const updateSkill = (id: 'skill1' | 'skill2' | 'skill3', st: TouchSkillState): void => {
     const el = buttons[id];
     if (el.label.textContent !== st.label) el.label.textContent = st.label;
     const cooling = !st.locked && st.cd > 0.01;
@@ -213,10 +271,14 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   };
 
   const update = (state: TouchHudState): void => {
-    const { attack, potion } = buttons;
+    if (state.indoor && !hud?.indoor) cancel();
+    hud = state;
+    const { attack, potion, jump, brush } = buttons;
     for(const id of ['skill1','skill2','skill3','brush','potion'] as const){
       if(buttons[id].btn.hidden!==!!state.indoor)buttons[id].btn.hidden=!!state.indoor;
     }
+    const hideJump = !!state.indoor;
+    if (jump.btn.hidden !== hideJump) jump.btn.hidden = hideJump;
     const hidePrimary=!!state.indoor&&!state.canInteract;
     if(attack.btn.hidden!==hidePrimary)attack.btn.hidden=hidePrimary;
     const objective = state.objective;
@@ -244,7 +306,22 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     potion.btn.classList.toggle('locked', state.potions === 0);
     const count = String(state.potions);
     if (potion.cd.textContent !== count) potion.cd.textContent = count;
-    updateSkill('brush', state.brush);
+    const brushCooling = !state.brush.locked && state.brush.cd > 0.01;
+    brush.btn.classList.toggle('locked', state.brush.locked);
+    brush.btn.classList.toggle('cooling', brushCooling);
+    brush.btn.classList.toggle('ready', !state.brush.locked && !brushCooling);
+    setIcon(brush.ico, state.brush.icon);
+    const brushText = state.brush.locked ? '锁' : brushCooling
+      ? (state.brush.cd >= 1 ? String(Math.ceil(state.brush.cd)) : Math.max(0.1, state.brush.cd).toFixed(1)) : '';
+    if (brush.cd.textContent !== brushText) brush.cd.textContent = brushText;
+    if (brushCooling) {
+      const p = Math.max(0, Math.min(1, state.brush.cd / Math.max(0.01, state.brush.cdMax)));
+      brush.btn.style.setProperty('--cd', `${(p * 360).toFixed(0)}deg`);
+    } else {
+      brush.btn.style.removeProperty('--cd');
+    }
+    jump.btn.classList.toggle('airborne', !!state.jump?.airborne);
+    jump.btn.classList.toggle('armed', !!state.jump?.armed);
     for (const [i, id] of (['skill1', 'skill2', 'skill3'] as const).entries()) {
       const button = buttons[id].btn;
       const slot = String(i + 1);

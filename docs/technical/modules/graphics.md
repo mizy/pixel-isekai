@@ -101,3 +101,7 @@ WorldLight 的可选 occlusion 由场景提供，grid 为光源格内坐标与�
 ## 先绑定再绘制
 
 `host.enterScene(id)` 供应用在新局发布或切图后立即调用。就绪时同步清理上场精灵、波纹、火花，按标识取得只读命中源并换绑。相同标识重复调用无副作用，首次 render 沿用同一入口，保留本场先于绘制到达的命中。未就绪或已销毁时无操作，绑定失败沿用 render 失败与重试流程。再次切换或销毁会清掉旧监听，设备恢复使用当前场景，无事件重放。graphics 不依赖 combat 或 application。
+
+### [战斗表现](../combat-presentation.md)
+
+`cameraImpulse` 以秒和世界像素计算定向回弹。`WorldSprite.stretch` 只在当前帧绕原锚点改变显示比例，精灵复用时重置，原图集尺寸与排序键保持不变。

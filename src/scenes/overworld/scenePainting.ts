@@ -17,7 +17,7 @@ export function createScenePainting(
     | 'drawHeroSprite' | 'npcs'
     | 'renderScale'
     | 'portrait'
-    | 'hudTop'
+    | 'hudTop' | 'hudWidth'
     | 'screenH'
     | 'ctx'
     | 'input'
@@ -99,13 +99,14 @@ export function createScenePainting(
   }
 
   let left = 0, panelTop = 0;
-  function setRenderScale(scale: number, portrait = false, top = 0): void {
+  function setRenderScale(scale: number, portrait = false, top = 0, safeWidth?: number): void {
     session.renderScale = scale;
     session.portrait = portrait;
     session.hudTop = top;
     session.screenH = portrait ? session.ctx.canvas.height / scale : H;
     const full = !portrait && session.input.touchMode;
     left = full ? (session.ctx.canvas.width / scale - W) / 2 : 0;
+    session.hudWidth = full ? safeWidth ?? W + 2 * left : W;
     const height = full ? session.ctx.canvas.height / scale : session.screenH;
     panelTop = (height - H) / 2;
     session.input.setPanelOffset(panelTop, left);
@@ -259,7 +260,7 @@ export function createScenePainting(
       hud,
       session.time,
       session.portrait ? session.screenH * 0.6 - session.hudTop : indoor ? 5 : undefined,
-      session.portrait ? W : session.viewW,
+      session.hudWidth,
     );
     if (!session.portrait) panelTransform();
     const warning = !indoor && !session.portrait && (session.bannerT > 0 || session.thought || session.toasts.length)

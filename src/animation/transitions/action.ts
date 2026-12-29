@@ -11,6 +11,7 @@ export interface FramePose {
   defense?: Readonly<{ kind: 'guard' | 'dodge'; progress: number }>;
   // 负数为引剑，0 是实际命中，正数为收招
   strike?: number;
+  aimAngle?: number;
   dir: Dir;
   time: number;
   phase: number;

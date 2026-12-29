@@ -17,7 +17,7 @@ import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } 
 import { PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
@@ -74,6 +74,7 @@ export function createSaveSlots(
       tide: { ...session.tide },
       nextTideAbs: session.nextTideAbs,
       flags: { ...session.flags },
+      garden: session.garden.snapshot(session.interactables.filter(it=>it.kind==='herb')),
       pages: session.pages.save(),
       pageCooldowns: session.pages.timers(),
       discoveries: JSON.parse(JSON.stringify(session.poiFound)) as Record<string, PoiSave>,
@@ -108,6 +109,11 @@ export function createSaveSlots(
     if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0, true) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
+    session.garden.restore(data.garden);
+    for (const it of session.interactables) {
+      const timer=data.garden?.timers[it.id];
+      if(it.kind==='herb' && timer) { it.herbActive=false; it.herbTimer=timer; }
+    }
     session.pages.restore(data.pages,data.pageCooldowns);
     session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({

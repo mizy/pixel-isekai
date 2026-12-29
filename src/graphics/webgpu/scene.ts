@@ -42,6 +42,8 @@ export interface WorldGroundPatch {
  * the feet (0.5, 1). Sorting uses sortY, then the stable id.
  */
 export interface WorldSprite {
+  /** Transient local stretch about the anchor. Never changes the base frame or depth. */
+  readonly stretch?: Readonly<{width: number; height: number}>;
   readonly mirrorX?: boolean;
   readonly additive?: boolean;
   readonly id: string;

@@ -132,7 +132,7 @@ export interface SlashArcFx {
   accent: string;
   t: number;
   maxT: number;
-  kind: 'arc' | 'ring' | 'burst' | 'hit';
+  kind: 'arc' | 'ring' | 'burst' | 'hit' | 'blade';
   reverse: boolean;
 }
 

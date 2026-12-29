@@ -1,9 +1,10 @@
+import type { FighterPort } from './fighterPort';
 import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import {
-  canChainSwing, distinctTargets, inSkillArea, interruptSwing, jumpApproach, jumpImpact, JUMP_RECOVERY,
-  liveTarget,
+  canChainSwing, distinctTargets, inSkillArea, independentJump, interruptSwing,
+  jumpApproach, jumpImpact, JUMP_RECOVERY, JUMP_RECOVERY_SECONDS, JUMP_SECONDS, landJumpTarget, liveTarget,
   planCrescent, planGust, planJumpSlash, planStarlight, type PendingSkill,
   swordHitDue, swingLunge,
 } from '../../combat';
@@ -21,14 +22,21 @@ export const skillPhasesPort = sessionPort(
 );
 
 export function createSkillPhases(
-  session: ReturnType<typeof skillPhasesPort>,
+  session: FighterPort<
+    'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
+    | 'addToast' | 'aimVec' | 'applySwordHit' | 'audio' | 'burst' | 'casting'
+    | 'damageMonster' | 'dash' | 'down' | 'equipment' | 'executeSkill' | 'heroCastOrigin'
+    | 'jBuffered' | 'jump' | 'landJumpSlash' | 'lockTarget' | 'lowDetail' | 'monsterCenterY'
+    | 'motion' | 'particles' | 'pendingSkill' | 'player' | 'rng' | 'sceneGeneration'
+    | 'skillRank' | 'skillSlots' | 'spawnSlashArc' | 'startSwing' | 'suppressImpacts' | 'updateAutoLock'
+    | 'weaponDef'
+  >,
 ) {
   function candidate(m: Monster) {
     return { x: m.x, centerY: session.monsterCenterY(m), boss: m.kind === 'goblin_king' };
   }
 
-  /** 跳斩：短位移跃起 → 落地范围横斩（击退 + 踉跄 + 重顿帧） */
-  function startJumpSlash(target: Monster | null): void {
+  function jumpAttackPlan(target: Monster | null) {
     const p = session.player;
     const def = session.weaponDef();
     const rank = session.skillRank('jump_slash');
@@ -38,10 +46,56 @@ export function createSkillPhases(
       { x: p.x, y: p.y }, { x: aim.x, y: aim.y }, t ? candidate(t) : null,
       { rank, level: p.level, atkBonus: def?.atkBonus ?? 0 },
     );
+    return { ...plan, color: def?.color ?? '#ffd27a', accent: def?.accent ?? '#7fe7ff' };
+  }
+
+  /** 地面独立跳跃：无位移、无伤害、无额外无敌，防连发。 */
+  function startJump(): boolean {
+    if (session.pendingSkill || session.jump || session.dash) return false;
+    const p = session.player;
+    if (p.recoverT > 0 || p.attackT > 0 || session.actions.shield) return false;
+    session.actions.buffer(false);
+    session.actions.leap(independentJump(p.invulnT, JUMP_SECONDS));
+    session.motion.interrupt();
+    session.motion.stop();
+    present(() => session.audio.play('jump'));
+    return true;
+  }
+
+  /** 空中按普攻一次：按当前武器提交对应跳攻，重复按压不改写。 */
+  function armJumpAttack(): boolean {
+    const j = session.jump;
+    if (!j || j.attack || !session.equipment.sword || !session.weaponDef()) return false;
+    const p = session.player;
+    const plan = jumpAttackPlan(session.lockTarget);
+    const landing = landJumpTarget({ x: p.x, y: p.y }, { x: plan.tx, y: plan.ty }, session.activeCollision().isSolidAt);
+    const armed = session.actions.armJumpAttack({
+      sx: p.x, sy: p.y, tx: landing.x, ty: landing.y, dmg: plan.dmg, radius: plan.radius,
+      color: plan.color, accent: plan.accent, kind: 'jump_slash',
+    });
+    if (!armed) return false;
+    session.motion.interrupt(interruptSwing('jump_slash', p.invulnT, true).invulnT);
+    present(() => session.addFloater(p.x, p.y - 42, '跳斩！', plan.color));
+    return true;
+  }
+
+  function cancelJump(): void {
+    session.actions.cancelJump();
+  }
+
+  /** 旧技能槽入口：兼容旧存档与回放，仍走同一套落地结算。 */
+  function startJumpSlash(target: Monster | null): void {
+    const p = session.player;
+    const def = session.weaponDef();
+    const plan = jumpAttackPlan(target);
     session.actions.leap({
       ...plan,
-      color: def?.color ?? '#ffd27a',
-      accent: def?.accent ?? '#7fe7ff',
+      t: 0.2,
+      total: 0.2,
+      attack: true,
+      kind: 'jump_slash',
+      sx: p.x,
+      sy: p.y,
     });
     session.motion.interrupt(interruptSwing('jump_slash', p.invulnT).invulnT);
     present(() => session.audio.play('jump'));
@@ -53,14 +107,20 @@ export function createSkillPhases(
     const j = session.jump;
     if (!j) return;
     session.actions.land();
+    if (!j.attack) {
+      session.motion.recover(JUMP_RECOVERY_SECONDS);
+      present(() => session.audio.play('land'));
+      return;
+    }
     const { steps, stepX, stepY, angle } = jumpApproach({ x: p.x, y: p.y }, { x: j.tx, y: j.ty });
-    for (let i = 0; i < steps; i++) session.motion.displace(session.activeCollision(), stepX, stepY, 5);
+    const collision = session.activeCollision();
+    for (let i = 0; i < steps; i++) session.motion.displace(collision, stepX, stepY, 5);
     const cx = p.x;
     const cy = p.y - 10;
     let hits = 0;
     for (const m of distinctTargets(session.activeMonsters())) {
       if (inSkillArea({ kind: 'jump_slash', radius: j.radius }, { x: cx, y: cy }, candidate(m))) {
-        if (!clearStrike(session.player, m, session.activeCollision().isSolidAt)) continue;
+        if (!clearStrike(session.player, m, collision.isSolidAt)) continue;
         session.damageMonster(m, j.dmg, 'skill', {
           ...jumpImpact(session.skillRank('jump_slash')),
           color: j.color,
@@ -241,6 +301,7 @@ export function createSkillPhases(
       session.actions.buffer(false);
       session.startSwing();
     }
+    if (session.jump && session.jump.attack) session.actions.buffer(false);
   }
-  return { startJumpSlash, landJumpSlash, executeStarlight, startGust, executeCrescent, updateCombat };
+  return { startJump, armJumpAttack, cancelJump, startJumpSlash, landJumpSlash, executeStarlight, startGust, executeCrescent, updateCombat };
 }

@@ -90,3 +90,12 @@ export function playerImpact(
     displacement: from ? push(from, player, from.kind==='thread_soldier'?18:9) : null,
   } as const;
 }
+
+// The owner commits the receipt, then handles rewards or arena scoring.
+export function resolveMonsterHit(
+  target: Parameters<typeof shellDamage>[0] & Parameters<typeof monsterImpact>[0] & {readonly hp:number},
+  attacker: SkillPoint, source: Parameters<typeof monsterImpact>[2], raw: number, options: ImpactOptions,
+) {
+  const amount = source === 'sword' ? shellDamage(target, attacker, raw) : raw;
+  return { amount, impact: monsterImpact(target, attacker, source, options, target.hp <= amount) };
+}

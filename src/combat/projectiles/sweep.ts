@@ -1,6 +1,16 @@
 import { contactTime, createTargetGrid, type Point } from '../../world';
 import type { Monster } from '../../data';
 
+const bodies = Object.freeze({
+  player: Object.freeze({ offset: 10, radius: 13 }),
+  boss: Object.freeze({ offset: 20, radius: 24 }),
+  monster: Object.freeze({ offset: 8, radius: 14 }),
+});
+
+export function projectileBody(kind: Monster['kind'] | 'human') {
+  return kind === 'human' ? bodies.player : kind === 'goblin_king' ? bodies.boss : bodies.monster;
+}
+
 // Keep stationary targets in their cells across batches. Refresh membership before tracing.
 export function createProjectileSweep(identify: (target: Monster) => number) {
   const grid = createTargetGrid();
@@ -8,8 +18,8 @@ export function createProjectileSweep(identify: (target: Monster) => number) {
     grid.begin();
     for (const m of monsters) {
       if (m.dead) continue;
-      const boss = m.kind === 'goblin_king';
-      grid.update(identify(m), m.x, m.y - (boss ? 20 : 8), boss ? 24 : 14);
+      const {offset, radius} = projectileBody(m.kind);
+      grid.update(identify(m), m.x, m.y - offset, radius);
     }
     grid.end();
   }
@@ -22,7 +32,7 @@ export function createProjectileSweep(identify: (target: Monster) => number) {
     candidate?: Readonly<{ id: number; t: number }> | null,
   ) {
     const target = player
-      ? { id: 0, t: contactTime(start, end, { x: player.x, y: player.y - 10 }, 13) }
+      ? { id: 0, t: contactTime(start, end, { x: player.x, y: player.y - bodies.player.offset }, bodies.player.radius) }
       : candidate === undefined
         ? grid.first(start, end, valid)
         : candidate;

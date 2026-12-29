@@ -1,0 +1,22 @@
+import type { PlayState } from './state';
+import type { Monster } from '../../data';
+
+// Combat does not own a map, inventory, save file or input device. Both the
+// adventure and a detached participant supply just these capabilities.
+type Services = {
+  equipment: Pick<PlayState['equipment'], 'sword' | 'sheathed' | 'kit' | 'boots'>;
+  audio: Pick<PlayState['audio'], 'play' | 'battle'>;
+  input: Pick<PlayState['input'], 'axis' | 'isSprinting'>;
+  entities: Pick<PlayState['entities'], 'spawnProjectiles' | 'canSpawnProjectiles' | 'reserveFire'> & {
+    monsterActions(
+      m: Monster,
+    ): Pick<NonNullable<ReturnType<PlayState['entities']['monsterActions']>>, 'rewrite'> | null;
+  };
+  story: { tryRewrite(): void };
+  flight: Pick<PlayState['flight'], 'append' | 'retain'>;
+  pages?: { relics: { split(): boolean } };
+  rng: Pick<PlayState['rng'], 'combat' | 'effects'>;
+};
+export type FighterPort<K extends keyof PlayState> = Readonly<
+  Pick<PlayState, Exclude<K, keyof Services>> & Pick<Services, Extract<K, keyof Services>>
+>;

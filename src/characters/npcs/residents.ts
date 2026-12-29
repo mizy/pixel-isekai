@@ -1,4 +1,5 @@
 import { createRowPool, type CpuArena } from '../../memory';
+import { isGardener } from './garden';
 import { TILE, type Npc } from '../../data';
 import type { Position } from '../movement/step';
 import { npcDestination, npcStride, npcTurn, type NpcRoute } from './routine';
@@ -164,6 +165,24 @@ export function createResidents(arena: CpuArena, capacity: number, preview = fal
     return true;
   }
 
+  function gardenWalk(n:Readonly<Npc>, goal:Position, dt:number, move:Navigation['move']) {
+    const row=rows.get(n);
+    if(!current() || !row || !isGardener(n.id) || !Number.isFinite(dt) || dt<=0) return false;
+    const dx=goal.x-row.x, dy=goal.y-row.y;
+    const d=Math.hypot(dx,dy);
+    if(!Number.isFinite(d)) return false;
+    advanceMotion(row,dt);
+    if(d<1) { row.moving=false; return false; }
+    const point={x:row.x,y:row.y};
+    const scale=Math.min(1,dt*(n.id==='vera'?30:34)/d);
+    const step={vx:dx*scale,vy:dy*scale};
+    move(point,step.vx,step.vy,4);
+    if(!current() || !rows.has(n) || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return false;
+    const stride=npcStride(step,Math.hypot(point.x-row.x,point.y-row.y),row.animT,true);
+    Object.assign(row,point,stride.state,{targetX:goal.x,targetY:goal.y});
+    return row.moving;
+  }
+
   function advanceMotion(row: Resident, dt: number) {
     if (!row.motion) return;
     row.clipSeconds += dt;
@@ -207,5 +226,5 @@ export function createResidents(arena: CpuArena, capacity: number, preview = fal
     return true;
   }
   const capture = preview ? Object.freeze({ stage, direct }) : undefined;
-  return Object.freeze({ reset, pick, advance, playMotion, advanceMotions, clearMotions, dispose, capture });
+  return Object.freeze({ reset, pick, advance, gardenWalk, playMotion, advanceMotions, clearMotions, dispose, capture });
 }

@@ -10,7 +10,7 @@ const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 const errors = [];
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
-  for (const [width, height] of [[568, 320], [844, 390], ...(process.argv.includes("--phone") ? [] : [[960, 540]])]) {
+  for (const [width, height] of [[844, 390], [568, 320], ...(process.argv.includes("--phone") ? [] : [[960, 540]])]) {
     const touch = width !== 960;
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
     page.on('pageerror', e => errors.push(e.message));
@@ -55,7 +55,7 @@ try {
         return [r.x+r.w/2,r.y+r.h/2];
       };
       const [x,y]=center(rects.some(r=>r.id==='attack')?'attack':'interact');
-      const arc=['skill1','skill2','skill3','brush'].map(id=>center(id));
+      const arc=['skill1','skill2','skill3','jump'].map(id=>center(id));
       const radii=arc.map(([u,v])=>Math.hypot(x-u,y-v));
       assert.ok(Math.max(...radii)-Math.min(...radii)<1);
       const angles=arc.map(([u,v])=>Math.atan2(y-v,x-u)*180/Math.PI);
@@ -64,7 +64,11 @@ try {
       console.log(width, 'wheel', radii.map(Math.round), angles.map(Math.round));
       const brush = rects.find(r=>r.id==='brush');
       const scale = Math.min(width/480,height/270);
-      const mapLeft = width/2 + 138*scale, mapRight = width/2 + 234*scale;
+      const mapLeft = width-102*scale, mapRight = width-6*scale;
+      const pause=rects.find(r=>r.id==='pause');
+      assert.ok(Math.abs(mapLeft-pause.x-pause.w-8)<1);
+      const tracker=await page.locator('#quest-tracker').boundingBox();
+      if(tracker) assert.ok(Math.abs(tracker.x-6*scale)<1);
       assert.ok(brush.x+brush.w<=mapLeft || brush.x>=mapRight || brush.y>=height/2-17*scale);
       const size = rects.find(r=>r.id==='skill1').w;
       assert.ok(radii.every(r=>r<=size*1.63));
@@ -74,7 +78,7 @@ try {
       return brush;
     }
     await page.waitForTimeout(400);
-    const brush = touch && await layout(8);
+    const brush = touch && await layout(9);
     if (touch) {
       const tracker=page.locator('#quest-tracker');
       const box=await tracker.boundingBox();
@@ -89,6 +93,57 @@ try {
       assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.mode),'play');
     }
     await page.screenshot({path:dir+'/'+width+'-default.png'});
+    if (touch) {
+      const game = () => page.evaluate(()=> {
+        const g=window.__pixelIsekai.game;
+        return [!!g.jump,!!g.jump?.attack,g.player.mp,g.mode];
+      });
+      const mana=(await game())[2];
+      await page.evaluate(()=>window.__pixelIsekai.game.motion.protect(1.2));
+      await press('jump','r');
+      await wait(()=>!!window.__pixelIsekai.game.jump);
+      assert.deepEqual(await game(),[true,false,mana,'play']);
+      assert.ok(await page.evaluate(()=>window.__pixelIsekai.game.player.invulnT>0));
+      await wait(()=>!window.__pixelIsekai.game.jump&&!window.__pixelIsekai.game.player.recoverT);
+      assert.deepEqual(await game(),[false,false,mana,'play']);
+      const cdp=await page.context().newCDPSession(page);
+      const point=async (selector,id)=>{
+        const r=await page.locator(selector).boundingBox();
+        return {x:r.x+r.width/2,y:r.y+r.height/2,id};
+      };
+      const joy=await point('#joystick',1),jump=await point('[data-act="jump"]',2);
+      const send=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+      assert.equal(await page.locator('.jump .tlabel').isVisible(),false);
+      for(const id of ['skill1','skill2','skill3','brush']){
+        const pt=await point('[data-act="'+id+'"]',4);
+        await send('touchStart',pt);
+        await page.waitForSelector('#skill-tip:not([hidden])',{timeout:1500});
+        assert.match(await page.innerText('#skill-tip'),/MP.*s\n.+/);
+        if(id==='skill1') await page.screenshot({path:dir+'/'+width+'-description.png'});
+        await send('touchEnd');
+        await page.waitForSelector('#skill-tip',{state:'hidden'});
+        assert.equal((await game())[2],mana);
+        assert.deepEqual((await read()).slice(2),[false,false,false]);
+      }
+      await send('touchStart',await point('[data-act="skill1"]',5));
+      await send('touchCancel');
+      await page.waitForTimeout(460);
+      assert.ok(await page.locator('#skill-tip').isHidden());
+      assert.deepEqual((await read()).slice(2),[false,false,false]);
+      await send('touchStart',joy);
+      joy.x+=24;
+      await send('touchMove',joy);
+      await send('touchStart',joy,jump);
+      await wait(()=>!!window.__pixelIsekai.game.jump);
+      const strike=await point('[data-act="attack"]',3);
+      await send('touchStart',joy,jump,strike);
+      await wait(()=>!!window.__pixelIsekai.game.jump?.attack);
+      assert.deepEqual(await game(),[true,true,mana,'play']);
+      await send('touchEnd');
+      await wait(()=>!window.__pixelIsekai.game.jump&&!window.__pixelIsekai.game.player.recoverT);
+      assert.deepEqual(await game(),[false,false,mana,'play']);
+      await cdp.detach();
+    }
     const quick=async(x,key)=>{
       if(touch)await tapPanel(page,await page.locator('canvas').first().boundingBox(),x,59);
       else await page.keyboard.press(key);
@@ -123,7 +178,7 @@ try {
     await page.waitForTimeout(550);
     await page.evaluate(()=>window.__pixelIsekai.game.debugSetSlot(1,'gust'));
     await page.waitForTimeout(150);
-    if(touch)assert.deepEqual(await layout(8),brush);
+    if(touch)assert.deepEqual(await layout(9),brush);
     await page.screenshot({path:dir+'/'+width+'-full.png'});
     await press('brush','f');
     await wait(()=>window.__pixelIsekai.game.player.barrierT>0);
