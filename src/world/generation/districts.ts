@@ -14,6 +14,7 @@ import { addForestTrailScenery } from './forest-trail-art';
 import { addFarmsteadScenery } from './farmstead-art';
 import { northRoadLifeJobs } from './farm-road-life';
 import { addRiverRestScenery } from './river-rest-art';
+import { riverLifeDetails,riverReturnFlowJob } from './river-life-art';
 import { southWaystationWorkJobs } from './south-waystation-art';
 import { townLifeDistrictId,townLifeJob,townLifeStallId } from './town-life-art';
 
@@ -250,7 +251,9 @@ export function districts(context: ReturnType<typeof townScenery>) {
   addForestTrailScenery(jobs);
   addFarmsteadScenery(jobs,context.buildings,env);
   jobs.push(...northRoadLifeJobs(env,context,lamps));
-  addRiverRestScenery(jobs,context.buildings);
+  addRiverRestScenery(jobs,context.buildings,env);
+  jobs.push(...riverLifeDetails(env,context,context.buildings));
+  const riverFlow=riverReturnFlowJob(context);if(riverFlow)jobs.push(riverFlow);
   jobs.push(...southWaystationWorkJobs(context.buildings));
   const visibleJobs = indexScenery(jobs);
   const ids = new Map(jobs.map((job, i) => [job, 'scenery:' + i]));
