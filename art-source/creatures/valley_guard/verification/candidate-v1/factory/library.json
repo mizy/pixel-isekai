@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "valley_guard",
+      "type": "creature",
+      "name": "残线守卫",
+      "focus": "elite_attack",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "alert_peek",
+        "elite_windup",
+        "elite_attack",
+        "elite_interrupted",
+        "guard_return"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
