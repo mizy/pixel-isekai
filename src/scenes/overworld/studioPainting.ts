@@ -1,5 +1,5 @@
 import { paintMonsterAction } from '../../animation';
-import { STUDIO, ENDINGS } from '../../data';
+import { STUDIO, ENDINGS, studioChallenge } from '../../data';
 import { drawText } from '../../ui';
 import { paintAtelierRoom } from '../../world';
 import { fieldWarning } from './fieldWarning';
@@ -29,8 +29,12 @@ export function paintStudio(ctx:CanvasRenderingContext2D,s:View){
     if(boss.fieldBoss==='faceless_puppet')label('◆',boss.x,boss.y-39);
     if(boss.fieldBoss==='chroma_devourer'&&boss.stunT)label('补绘 · 反击',boss.x,boss.y-62,'#a4ffd6');
   }else if(key!=='foyer'){
-    const trial=STUDIO[key];
-    if(!s.monsters.length)label('◆ 挑战',key==='gallery'?trial.start:trial.x,(key==='gallery'?trial.y:trial.start)-8);
+    if(!s.monsters.length){
+      const {x,y,radius}=studioChallenge(key);
+      const cleared=key==='gallery'?progress.puppet:key==='deep'?progress.color:progress.cleared;
+      // Inside the interaction radius the HUD already names the action.
+      if(Math.hypot(p.x-x,p.y-y)>=radius)label(cleared?'◆ 再战':'◆ 挑战',x,y-18);
+    }
     if(key==='finale'&&progress.cleared)
       for(const e of ENDINGS)if(!progress.ending||progress.ending.id===e.id)label(e.name,e.x,e.y-9);
   }

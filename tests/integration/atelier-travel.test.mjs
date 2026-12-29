@@ -78,19 +78,27 @@ test('gallery guidance distinguishes an open door and a live rematch after reloa
   g.motion.relocate(VALLEY.studio);assert.ok(g.crossStudio());
   assert.match(hint(),/北门.*展廊/);
   move(144,88);assert.ok(g.crossStudio());
-  const challenge=()=>{
-    move(144,120);assert.ok(g.challengeStudio());
+  const challenge=expected=>{
+    move(168,120);
+    assert.equal(g.valleyStoryPrompt(),null);
+    assert.equal(g.interactValleyStory(),false);
+    move(144,120);
+    assert.match(g.valleyStoryPrompt(),expected);
+    assert.equal(g.valley.monsters.length,0);
+    assert.ok(g.interactValleyStory());
+    assert.equal(g.valleyStoryPrompt(),null);
     assert.equal(hint(),STUDIO.gallery.hint);
     const body=g.valley.monsters.find(m=>m.fieldBoss==='faceless_puppet');
     runtime.advance(1/60,()=>g.damageMonster(body,999,'sword'));
+    assert.equal(g.valleyStoryPrompt(),null);
     assert.match(hint(),/东门.*深厅/);
     assert.doesNotMatch(hint(),/击破/);
   };
-  challenge();
+  challenge(/开战/);
   g.applySave(normalizeSave(writes.at(-1)));
   assert.equal(g.valley.monsters.length,0);
   assert.doesNotMatch(hint(),/击破/);
-  challenge();
+  challenge(/再战/);
 });
 
 test('three fights lock warnings, echo cannot unlock door, endings persist only on successful write',t=>{
@@ -161,6 +169,11 @@ test('three fights lock warnings, echo cannot unlock door, endings persist only 
   g.applySave(after);
   assert.match(g.questView().progress,/画布之外/);
   assert.match(g.questView().lines[0],/南门.*深厅/);
+  move(240,190);
+  assert.match(g.valleyStoryPrompt(),/再战/);
+  assert.equal(g.valley.monsters.length,0);
+  move(240,104);
+  assert.match(g.valleyStoryPrompt(),/回看结局/);
   move(176,104);assert.equal(g.chooseEnding('studio_home'),false);
   assert.equal(g.quest.valleyChoice,'memory');
   assert.ok(g.discardValley());

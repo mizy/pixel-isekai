@@ -1,4 +1,4 @@
-import { STUDIO, ENDINGS, studioProgress, endingAvailable } from '../../data';
+import { STUDIO, ENDINGS, studioChallenge, studioProgress, endingAvailable } from '../../data';
 import { KNIGHT_MARK, COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, type ValleyChoice } from '../../data';
 import { valleyChoiceIntent } from '../../ui';
 import { present } from './battleFeedback';
@@ -21,9 +21,10 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       const p=session.player;
       if(key==='foyer')return null;
       if(session.valley.monsters.some(m=>!m.dead))return null;
-      const stage=STUDIO[key];
       if(key==='finale'&&session.pages.has('studio_self')&&ENDINGS.some(e=>Math.hypot(p.x-e.x,p.y-e.y)<22))return 'ending';
-      if(!session.valley.monsters.length&&Math.hypot(p.x-(key==='gallery'?stage.start:stage.x),p.y-(key==='gallery'?stage.y:stage.start))<24)return 'trial';
+      const {x,y,radius}=studioChallenge(key);
+      if(!session.valley.monsters.length&&Math.hypot(p.x-x,p.y-y)<radius)
+        return session.pages.has(STUDIO[key].mark)?'rematch':'trial';
       return null;
     }
     if(session.pages.has(KNIGHT_MARK)&&session.quest.valleyChoice&&
@@ -63,6 +64,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       case 'deep':return key+'进入深厅';
       case 'finale':return key+'进入终厅';
       case 'trial':return key+'触碰画布 · 开战';
+      case 'rematch':return key+'触碰画布 · 再战';
       case 'ending':return key+(studioProgress(session.pages.has).ending?'回看结局':(preview()===endingHere()?.id?'确认落笔 · ':'阅读画布 · ')+endingHere()?.name);
       case 'knight':return key+(session.pages.has(KNIGHT_MARK)?'再战残线骑士':'挑战残线骑士')+' · 星火衣与拳套';
       case 'clue':return key+'阅读雨洗残稿';
@@ -83,7 +85,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
     if(session.mode!=='play')return false;
     switch(target()){
       case 'valley':case 'foyer':case 'gallery':case 'deep':case 'finale':session.crossStudio();return true;
-      case 'trial':session.challengeStudio();return true;
+      case 'trial':case 'rematch':session.challengeStudio();return true;
       case 'ending':{
         const done=studioProgress(session.pages.has).ending,e=done??endingHere()!;
         if(!endingAvailable(e.id,session.pages.has)){

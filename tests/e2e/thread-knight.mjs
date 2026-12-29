@@ -11,6 +11,7 @@ const sceneReview=!!process.env.DOT_STUDIO_REVIEW_DIR;
 await mkdir(dir,{recursive:true});
 const errors=[],receipts=[];
 const studioNative=process.env.DOT_STUDIO_NATIVE==='1',brokenStudio=process.env.DOT_STUDIO_BROKEN;
+const low=process.env.DOT_STUDIO_LOW==='1',reload=process.env.DOT_STUDIO_RELOAD==='1';
 const studioBosses=['faceless_puppet','chroma_devourer','unfinished_self'];
 if(process.argv[4])assert.ok(['lamp','memory'].includes(process.argv[4]),'expected lamp or memory');
 if(brokenStudio)assert.ok(studioNative&&studioBosses.includes(brokenStudio),'expected one studio texture');
@@ -29,8 +30,9 @@ await withCreaturePreview(async ({server,browser})=>{
       knight:m&&[m.x,m.y,m.hp,m.castT,m.attackT,m.attackCd],view:[g.viewW,g.viewH]};
   });
   try{
-   await page.goto(server.resolvedUrls.local[0]);
+   await page.goto(server.resolvedUrls.local[0]+(low?'?quality=low':''));
    await page.waitForSelector('body[data-ready="1"]');
+   if(low)assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
    const wait=fn=>page.waitForFunction(fn,null,{timeout:5500});
    const press=k=>page.keyboard.press(k,{delay:95});
    await page.waitForTimeout(900);
@@ -83,6 +85,16 @@ await withCreaturePreview(async ({server,browser})=>{
      assert.ok(await line.isVisible(),label);
      objectives.push({label,text:await line.innerText()});
    };
+   const challengeLabels=()=>page.evaluate(()=>{
+     const ctx=document.createElement('canvas').getContext('2d');
+     const labels=[],draw=ctx.fillText.bind(ctx);
+     ctx.fillText=(text,...args)=>{
+       if(text==='◆ 再战'||text==='◆ 挑战')labels.push(text);
+       draw(text,...args);
+     };
+     window.__pixelIsekai.game.renderOverlay(ctx);
+     return labels;
+   });
    const sceneSnap=async(label)=>{
      const state=await page.evaluate(()=>{const g=window.__pixelIsekai.game,p=g.player,q=g.valley.studio?.room??g.valley.data.query;
        return {scene:g.activeSceneId(),room:g.valley.studio?.room.key??null,choice:g.quest.valleyChoice,mark:g.pages.has('valley_knight_defeated'),
@@ -344,6 +356,33 @@ await withCreaturePreview(async ({server,browser})=>{
    const mark=i?'studio_stay':'studio_home';
    assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
    if(sceneReview)await checkObjective('finale-return','南门返回深厅');
+   if(reload){
+    const pre=await sceneSnap('ending-before-reload');
+    assert.equal(pre.room,'finale');
+    assert.match(pre.prompt,/回看结局/);
+    await page.reload();await page.waitForSelector('body[data-ready="1"]');await page.waitForTimeout(900);
+    await page.keyboard.press('Enter');await wait(()=>window.__pixelIsekai.game.mode==='play');
+    if(low)assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
+    if(sceneReview)await checkObjective('finale-reload','南门返回深厅');
+    const post=await sceneSnap('ending-after-reload');
+    assert.equal(post.room,'finale');assert.equal(post.choice,choice);assert.equal(post.mark,true);
+    assert.match(post.prompt,/回看结局/);assert.equal(post.hp,pre.hp);
+    assert.deepEqual(await challengeLabels(),['◆ 再战']);
+    assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
+    assert.ok(Math.hypot(post.at[0]-pre.at[0],post.at[1]-pre.at[1])<4);
+    await interact();await wait(()=>window.__pixelIsekai.game.mode==='dialogue');
+    for(let k=0;k<8&&(await read()).mode==='dialogue';k++){await press('Enter');await page.waitForTimeout(220)}
+    await wait(()=>window.__pixelIsekai.game.mode==='play');
+    assert.match((await read()).story,/回看结局/);
+    await feet(240,190);
+    assert.match((await read()).story,/再战/);
+    assert.deepEqual(await challengeLabels(),[]);
+    await snap('ending-rematch');
+    assert.ok(await page.evaluate(id=>{
+      const g=window.__pixelIsekai.game;
+      return g.pages.has(id)&&g.valley.monsters.length===0;
+    },mark));
+   }
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'deep');
    if(sceneReview)await checkObjective('deep-return','南门返回展廊');
