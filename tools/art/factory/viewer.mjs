@@ -31,6 +31,7 @@ function setup() {
   frames = game ? replay.frames.length : (motion?.frames ?? item.sheet.cols);
   time.max = frames - 1;
   time.value = 0;
+  $('output').value = '';
   duel.setAttribute('aria-pressed', game);
   bones.disabled = game || !source;
   clip.disabled = game || !source;
@@ -83,7 +84,7 @@ function select() {
   if (item.focus) clip.value = item.focus;
   setup();
 }
-function draw() {
+function draw(f) {
   const dpr = Math.min(devicePixelRatio, 3),
     w = canvas.clientWidth,
     h = canvas.clientHeight;
@@ -91,9 +92,6 @@ function draw() {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
   }
-  const f = Math.floor(seconds * hz + 1e-7) % frames;
-  time.value = f;
-  $('output').value = f + 1 + ' / ' + frames;
   if (game) {
     fight(item, seconds);
     return;
@@ -204,7 +202,11 @@ let raf;
 function update(now) {
   if (playing) seconds = (seconds + (Math.min(80, now - last) * rate) / 1000) % (frames / hz);
   last = now;
-  draw();
+  // A counter is an acknowledgement that this frame really finished drawing.
+  const f = Math.floor(seconds * hz + 1e-7) % frames;
+  draw(f);
+  time.value = f;
+  $('output').value = f + 1 + ' / ' + frames;
   raf = requestAnimationFrame(update);
 }
 window.addEventListener('pagehide', (e) => {

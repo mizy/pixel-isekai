@@ -62,6 +62,26 @@ pnpm art:review
 
 固定站位可能先吃普扑并在重拍时受保护。审片中首个伤害截图只能证明该次接触。运行 `node --test tests/integration/elite-pose.test.mjs` 核验先躲扑击、重拍命中或打空、倒拖回放、旧资源与撤销。构建后用 `node tests/e2e/forest-wolf.mjs` 核验原地图触控画笔打断，重拍不得补播。
 
+## 首领原生对局
+
+<a id="boss-duels"></a>
+
+在已有 creature 项目行添加 `duelCase`。举例，使用 `"kind":"stone_guardian","duelCase":"ring"`，复用原 `project` 和 `image`。不与 `duelOffset`、`duelAfterLock` 混用。审片可以在同批用不同 id 比较同一 kind 的多场，正式 stage 仍要求每种身份仅一行。用同份源另构建登记批次，保留多场审片凭证。
+
+| 代号与身份 | 可选 duelCase | 复现条件 |
+| --- | --- | --- |
+| 265 `stone_guardian` | `slam`、`ring` | 17、18 世界像素起手，首击均为第 79 步 15 伤害。用边界专项核对跨界走位 |
+| 267 `goblin_king` | `phases` | 开放场地，种子 25，Lv.8 弓手 human 自动技能，20 秒。第 234、684 步实际增援，第 613、919 步发射 8、12 枚，第 1122 步冲锋命中，第 1124 步急停。记录落锤、发射和伤害分别发生的步数 |
+| 268 `faceless_puppet` | `sword`、`staff`、`bow`、`fist` | 展廊 (164,120)，棍与拳锁定后用摇杆贴近。第 61 步首击，第 67 步出现纸影。纸影没有自己的出招 |
+| 269 `chroma_devourer` | `ring`、`stagger`、`phase2` | 深厅 (240,172)。静止吃环、改写打断后重新锁定、弓手实打至半血。后二者分别在第 415、429 步打出恢复后首击与二阶段首击 |
+| 270 `unfinished_self` | `sword`、`staff`、`bow`、`fist` 及每种加 `phase2_` 前缀 | 终厅。二阶段剑和棍从 (240,190)、(260,190) 用 human 走位，弓和拳从 (240,172) 用 aggressive 交战。二阶段首次真实命中依次为第 650、612、517、573 步 |
+
+画室配方种子 13，挑战位置在原提示范围内，仿真使用房间的原碰撞。无自定义偏移时，三间默认依次为剑、环、剑。对局不跳血、不改相位、不保送命中。回放 tick 从 0 计，播放器显示帧号为 tick 加 1。动作名、接触帧和回退顺序以[动画协议](../../../../docs/technical/modules/animation.md#boss-clips)为准。
+
+`pnpm art:factory build <新批次> <配方.json>` 后运行 `pnpm art:factory verify <批次>`。检查 `receipt.json` 的 `proof.rigs[].motions`、`hits` 和两档截图。motions 为片段首次实际选中的 tick。仅首领本人的命中事件和同帧实扣血可计入 hits。弹幕要对照生成与飞抵两个时刻。回退到通用片段能通过命中检查，不能据此认定专属片段已播放。回归命令为 `node --test tests/integration/boss-poses.test.mjs tests/integration/factory-boss-duels.test.mjs tests/integration/creature-runtime.test.mjs`。审片后仍需用原地图验证正式分件与缺图回退。
+
+267 另跑 `pnpm build` 和 `node tests/e2e/throne-charge-proof.mjs`。这是受控地牢入口、血线和走廊站位的双宽检查，选招由原 AI 完成。新档首场可能始终选弹幕，可通过正常出入地牢重试。两档都要实际观测到蓄力、移动和 `charge_stop`，缺一项即失败。
+
 ## 正式游戏接入
 
 用户要求接入且审片通过后执行 `pnpm art:factory stage-creatures <批次名>`。仅在本地登记已验收且有回放命中的野怪，更新现有同种皮肤。先查看该批次全部 kind，确保每项都在本轮范围。保留旧图集及其他种类。资源由 assets 的租约持有，使用现有 creatureSkin、creaturePose、creatureLayers 和 paintMonsterAction，无需手改角色专用渲染分支。

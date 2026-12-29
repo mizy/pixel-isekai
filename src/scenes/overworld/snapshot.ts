@@ -1,4 +1,3 @@
-import { kingAction } from '../../animation';
 import type { InteriorId } from '../../data';
 /**
  * DOM-free, read-only presentation snapshot contract for world and dungeon scenes.
@@ -56,6 +55,13 @@ export interface SceneActorSnapshot {
   readonly secondPounce?:boolean;
   readonly wolfKing?: boolean;
   readonly fieldBoss?: Monster['fieldBoss'];
+  readonly imitation?: Monster['imitation'];
+  readonly echo?: true;
+  readonly bossPhase?: number;
+  readonly bossMove?: Monster['bossMove'];
+  readonly bossTelegraph?: number;
+  readonly bossSlamT?: number;
+  readonly bossChargeT?: number;
 }
 
 export interface SnapshotProjectile {
@@ -113,6 +119,33 @@ function snapshotAnimation(e: Readonly<AnimState>): Readonly<SnapshotAnimation> 
   });
 }
 
+// Enrollment views may expose their clocks through non-enumerable getters.
+// Read them here before any legacy sheet pose or object spread.
+function monsterSnapshot(m: Readonly<Monster>) {
+  return {
+    creature: creatureId(m), wildReaction: m.wildReaction, reactionAge: m.reactionAge,
+    thrustResult: m.thrustResult, eliteWindup: m.eliteWindup, secondPounce: m.secondPounce,
+    lockX: m.targetX - m.x, lockY: m.targetY - m.y,
+    ...(m.echo && { echo: m.echo }),
+    ...(m.fieldBoss && { attackCd: m.attackCd, imitation: m.imitation }),
+    ...((m.fieldBoss || m.kind === 'goblin_king') && { bossPhase: m.bossPhase, stunT: m.stunT }),
+    ...(m.kind === 'goblin_king' && {
+      bossMove: m.bossMove, bossTelegraph: m.bossTelegraph, bossChargeT: m.bossChargeT, bossSlamT: m.bossSlamT,
+    }),
+  };
+}
+
+function sameMonster(prior: SceneActorSnapshot, m: Readonly<Monster>) {
+  return prior.creature === creatureId(m) && prior.echo === m.echo &&
+    prior.wildReaction === m.wildReaction && prior.reactionAge === m.reactionAge &&
+    prior.thrustResult === m.thrustResult && prior.eliteWindup === m.eliteWindup &&
+    prior.secondPounce === m.secondPounce && prior.lockX === m.targetX - m.x && prior.lockY === m.targetY - m.y &&
+    (!m.fieldBoss || (prior.imitation === m.imitation && prior.attackCd === m.attackCd)) &&
+    (!(m.fieldBoss || m.kind === 'goblin_king') || (prior.bossPhase === m.bossPhase && prior.stunT === m.stunT)) &&
+    (m.kind !== 'goblin_king' || (prior.bossMove === m.bossMove && prior.bossTelegraph === m.bossTelegraph &&
+      prior.bossChargeT === m.bossChargeT && prior.bossSlamT === m.bossSlamT));
+}
+
 function snapshotActor(
   id: string,
   kind: SnapshotActorKind,
@@ -128,9 +161,7 @@ function snapshotActor(
     y: e.y - (kind==='monster'?launchHeight(e as Monster):0),
     facing: e.dir,
     animation: snapshotAnimation(e),
-    ...(kind==='monster' && {creature:creatureId(e as Monster),
-      wildReaction:(e as Monster).wildReaction,reactionAge:(e as Monster).reactionAge,
-      stunT:(e as Monster).thrustResult?(e as Monster).stunT:undefined,thrustResult:(e as Monster).thrustResult,attackCd:(e as Monster).thrustResult?(e as Monster).attackCd:undefined,secondPounce:(e as Monster).secondPounce,eliteWindup:(e as Monster).eliteWindup,lockX:(e as Monster).targetX-e.x,lockY:(e as Monster).targetY-e.y}),
+    ...(kind === 'monster' && monsterSnapshot(e as Monster)),
     ...(fieldBoss && { fieldBoss }),
     ...(wolfKing && { wolfKing: true }),
     ...(telegraph ? { telegraph: true } : {}),
@@ -171,9 +202,7 @@ function readActor(
   const a = prior?.animation;
   if (prior && a && !actor.customClip && !a.customClip && prior.id === id && prior.kind === kind &&
       prior.type === type && prior.x === actor.x && prior.y === actor.y - (kind==='monster'?launchHeight(actor as Monster):0) && prior.facing === actor.dir &&
-      (kind!=='monster'||(prior.creature===creatureId(actor as Monster) &&
-        prior.wildReaction===(actor as Monster).wildReaction && prior.reactionAge===(actor as Monster).reactionAge &&
-        prior.thrustResult===(actor as Monster).thrustResult && (!prior.thrustResult||(prior.attackCd===(actor as Monster).attackCd&&prior.stunT===(actor as Monster).stunT)) && prior.secondPounce===(actor as Monster).secondPounce && prior.eliteWindup===(actor as Monster).eliteWindup && prior.lockX===(actor as Monster).targetX-actor.x && prior.lockY===(actor as Monster).targetY-actor.y)) &&
+      (kind !== 'monster' || sameMonster(prior, actor as Monster)) &&
       prior.fieldBoss === fieldBoss && !!prior.wolfKing === wolfKing && !!prior.telegraph === telegraph && a.moving === actor.moving && a.animT === actor.animT &&
       a.attackT === actor.attackT && a.castT === actor.castT && a.hurtT === actor.hurtT &&
       a.flashT === actor.flashT && a.phase === actor.phase) return prior;
@@ -188,7 +217,7 @@ function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapsho
   for (const m of source.monsters) {
     if (m.dead) continue;
     const telegraph = m.bossTelegraph !== undefined && m.bossTelegraph > 0;
-    actors.push(readActor(cached, m.kind === 'goblin_king' ? kingAction(m) : m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph, m.kind === 'forest_wolf' && !!m.wolfKing, m.fieldBoss));
+    actors.push(readActor(cached, m, 'monster:' + source.monsterId(m), 'monster', m.kind, telegraph, m.kind === 'forest_wolf' && !!m.wolfKing, m.fieldBoss));
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({

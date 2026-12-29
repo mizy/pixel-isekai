@@ -84,10 +84,17 @@ test('three fights lock warnings, echo cannot unlock door, endings persist only 
   g.motion.advanceProtection(10);step();
   const m=g.valley.monsters[0];
   assert.ok(m.castT>0);
-  move(144,144);step(68);
+  move(144,144);step(65);
+  assert.equal(g.valley.monsters.length,1);
+  step();
   const echo=g.valley.monsters[1];
   assert.equal(echo.name,'纸影');
+  assert.deepEqual([echo.echo,echo.fieldBoss,echo.x,echo.y,echo.hp,echo.dmg,echo.speed],
+    [true, undefined, 180,120,1,0,0]);
   kill(echo);assert.ok(echo.dead);
+  step(150);
+  assert.equal(g.valley.monsters.length,2);
+  assert.ok(echo.dead);
   assert.ok(!g.pages.has(STUDIO.gallery.mark));
   kill(m);
   assert.ok(g.pages.has(STUDIO.gallery.mark));

@@ -1,4 +1,4 @@
-import { ELITE_STRIKE, wildKind } from '../../data';
+import { ELITE_STRIKE, KING_TIMING, isKingCue, wildKind } from '../../data';
 import { createMonsterActions, isKnightHit, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
 import { createEnrollments } from './enrollment';
@@ -111,9 +111,10 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       const age=(monster.reactionAge??0)+dt;
       const row=pool.row(monster);
       // Allow for rounding when 24 fixed ticks of 1/60 land just below 0.4.
-      const expired = monster.wildReaction === 'elite_attack'
-        ? age + Number.EPSILON >= ELITE_STRIKE.animation
-        : isKnightHit(monster.wildReaction) ? monster.hurtT <= dt : age >= 1;
+      const cue = monster.wildReaction;
+      const duration = isKingCue(cue) ? KING_TIMING.cue[cue] : cue === 'elite_attack' ? ELITE_STRIKE.animation : 1;
+      const expired = cue === 'stagger' ? !(monster.stunT && monster.stunT > 0)
+        : isKnightHit(cue) ? monster.hurtT <= dt : age + Number.EPSILON >= duration;
       if (expired) row.wildReaction = undefined;
       row.reactionAge=row.wildReaction?age:undefined;
     }
@@ -129,7 +130,8 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     pool.write(monster, 'stunT', Math.max(0, monster.stunT - dt));
     pool.row(monster).moving = false;
     if ((monster.eliteWindup ?? 0) > 0) pool.row(monster).eliteWindup = 0;
-    if (monster.wildReaction === 'elite_attack') {
+    if (monster.wildReaction === 'elite_attack' || isKingCue(monster.wildReaction) ||
+        (monster.wildReaction === 'stagger' && !monster.stunT)) {
       const row = pool.row(monster);
       row.wildReaction = undefined;
       row.reactionAge = undefined;

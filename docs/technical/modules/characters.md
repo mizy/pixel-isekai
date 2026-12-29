@@ -35,6 +35,10 @@
 
 ## 怪物行动与受击
 
+地牢与仿真在亲卫入队后调用 `boss.resetPhase(delay, joined)`。传入实际新增数才会得到召唤动作，缺省为零。弹幕成功发射后调用 `finishMove()`，冲锋最后一步用 `charge(position, hit)` 收势。正常近战、下一次前摇、打断、死亡和释放登记会撤销旧动作。名册按模拟秒更新 `wildReaction` 和 `reactionAge`，不会向外暴露写入器。
+
+吞色巨兽由真实控制触发 `stagger`，以当前 `stunT` 决定是否仍失衡。新一击锁定时记入 `bossPhase`，不在同一次攻击中重新检查血量。调用示例和降级顺序见[首领动作](animation.md#boss-clips)。
+
 - `roster.actions(m)` 只为本局已登记且未死亡的怪物返回冻结的 `MonsterActions` 命令集。会话通过 `entities.monsterActions(m)` 获取。同场景连续登记复用命令集，死亡、退场、归还、同步移除或 Arena 重置后旧命令失效。即使原对象重新登记，旧命令也不能写入新代次。保留存档和调试使用的兼容对象，应用在行动和受击路径按只读视图使用。
 - `actions.worldTurn(turn, collision)` 只提交行为函数约定的冷却、漫游、朝向与动作字段。夜潮在 `beginEraser(turn)` 后处理擦碰，在 `finishEraser(turn, collision)` 后处理墨锚伤害。`actions.dungeonTurn(turn, dt, collision)` 提交地牢普通敌人动作。像素改写用 `actions.rewrite(stun, interrupt)` 延长定身并按结算结果打断预警。
 - 生产受击调用 `roster.damage(m, amount, { ...impact, collision })`。先校验数值，在临时坐标试算击退，再核对存活、生命和登记代次。通过才提交位移、硬直、受击计时和扣血，失败返回 null。应用按原坐标通知表现。两参数和第三参为 'impact' 的分步命令保留兼容。怪物的 attackT、castT、idleT、stunT 也由列存储所有，外部只能读。

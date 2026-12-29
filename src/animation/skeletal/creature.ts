@@ -1,5 +1,8 @@
 import type { CreatureRig, CreatureSkin } from '../../assets';
-import { ELITE_STRIKE, FIELD_BOSSES, WOLF_POUNCE, WILD, knightThrust, wildKind, type Monster, type Dir } from '../../data';
+import {
+  ELITE_STRIKE, FIELD_BOSSES, KING_TIMING, WOLF_POUNCE, WILD,
+  fieldStrike, isKingCue, knightThrust, wildKind, type Monster, type Dir,
+} from '../../data';
 import { rigView, sampleRigKey } from './tracks';
 
 type Point = Readonly<{ x: number; y: number }>;
@@ -128,16 +131,77 @@ export function paintCreature(
   ctx.restore();
 }
 
-export function creaturePose(
-  rig: CreatureRig,
-  m: Readonly<
-    Partial<Pick<Monster,'wildReaction'|'reactionAge'|'attackCd'|'stunT'|'thrustResult'|'eliteWindup'|'fieldBoss'|'secondPounce'|'wolfKing'>> & Pick<
-      Monster,
-      'kind' | 'castT' | 'attackT' | 'hurtT' | 'moving' | 'animT' | 'dir' | 'targetX' | 'targetY' | 'x' | 'y'
-    >
-  >,
-  time: number,
-): CreaturePose {
+type MotionSource = Readonly<
+  Partial<Pick<Monster, 'wildReaction' | 'reactionAge' | 'attackCd' | 'stunT' | 'thrustResult' | 'eliteWindup' |
+    'fieldBoss' | 'secondPounce' | 'wolfKing' | 'bossMove' | 'bossTelegraph' | 'bossChargeT' | 'bossSlamT' |
+    'bossPhase' | 'imitation' | 'echo'>> &
+  Pick<Monster, 'kind' | 'castT' | 'attackT' | 'hurtT' | 'moving' | 'animT' | 'dir' | 'targetX' | 'targetY' | 'x' | 'y'>
+>;
+const stance = Object.freeze({ 剑:'sword', 拳:'fist', 棍:'staff', 弓:'bow' });
+
+// A seek needs only the current simulation frame. Optional motion names never
+// feed back into movement, lock, hit tests, damage or presentation events.
+function bossPose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose | undefined {
+  function stroke(ratio: number, ...ids: string[]) {
+    for (const id of ids) {
+      const clip = rig.clips.find(c => c.id === id && !c.loop);
+      if (clip) return { clip: id, frame: Math.min(1, Math.max(0, ratio)) * (clip.frames - 1), dir: m.dir };
+    }
+  }
+  if (m.echo) {
+    const clip = rig.clips.find(c => c.id === 'echo');
+    return clip && { clip: clip.id, dir: m.dir, frame: clip.loop ? time * clip.fps : clip.frames - 1 };
+  }
+  if (m.kind === 'goblin_king') {
+    if ((m.stunT ?? 0) > 0) return;
+    const t = KING_TIMING, move = m.bossMove;
+    if (move && move !== 'summon' && (m.bossTelegraph ?? 0) > 0)
+      return stroke(1 - m.bossTelegraph! / t.windup[move], move + '_windup', 'windup');
+    if ((m.bossChargeT ?? 0) > 0)
+      return stroke(1 - m.bossChargeT! / t.charge, 'charge_attack', 'attack');
+    const cue = m.wildReaction;
+    if (isKingCue(cue) && m.reactionAge != null && m.reactionAge >= 0 && m.reactionAge < t.cue[cue]) {
+      const ratio = m.reactionAge / t.cue[cue];
+      if (cue === 'volley_attack') return stroke(ratio, cue, 'attack');
+      return cue === 'summon' ? stroke(ratio, cue, 'phase_roar') : stroke(ratio, cue);
+    }
+    if ((m.bossSlamT ?? 0) > Number.EPSILON)
+      return stroke(1 - m.bossSlamT! / t.slam, 'slam_attack', 'attack');
+    if (m.attackT > Number.EPSILON) return stroke(1 - m.attackT / t.melee, 'melee_attack', 'attack');
+    return;
+  }
+  const id = m.fieldBoss;
+  if (id !== 'stone_guardian' && id !== 'faceless_puppet' && id !== 'chroma_devourer' && id !== 'unfinished_self') return;
+  if (m.stunT && m.stunT > 0) {
+    if (id !== 'chroma_devourer') return;
+    const age = m.wildReaction === 'stagger' ? m.reactionAge ?? 0 : 0;
+    return stroke(age / (age + m.stunT), 'stagger');
+  }
+  const spec = FIELD_BOSSES[id];
+  const motion = m.castT > 0 ? 'windup' : m.attackT > Number.EPSILON ? 'attack' : null;
+  if (!motion) {
+    if (m.attackCd && m.attackCd > 0 && m.attackCd <= spec.recovery && !m.moving && !m.hurtT)
+      return stroke(1 - m.attackCd / spec.recovery, 'recovery');
+    return;
+  }
+  const ratio = motion === 'windup' ? 1 - m.castT / spec.windup : 1 - m.attackT / .4;
+  if (id === 'stone_guardian') {
+    const zone = fieldStrike(id, Math.hypot(m.targetX - m.x, m.targetY - m.y));
+    return stroke(ratio, (zone.inner ? 'ring_' : 'slam_') + motion);
+  }
+  // The session snapshots stance on challenge and phase on each lock. Do
+  // not test live HP, current player equipment or the random idle phase.
+  if (id === 'chroma_devourer') return m.bossPhase === 2 ? stroke(ratio, 'phase2_' + motion) : undefined;
+  const copy = stance[m.imitation ?? '剑'] + '_' + motion;
+  return id === 'unfinished_self' && m.bossPhase === 2
+    ? stroke(ratio, 'phase2_' + copy, 'phase2_' + motion, copy) : stroke(ratio, copy);
+}
+
+export function creaturePose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose {
+  if (m.fieldBoss || m.echo || m.kind === 'goblin_king') {
+    const specific = bossPose(rig, m, time);
+    if (specific) return specific;
+  }
   const cast=m.castT || m.eliteWindup || 0;
   const duration=m.eliteWindup?ELITE_STRIKE.windup:m.fieldBoss?FIELD_BOSSES[m.fieldBoss].windup:
     wildKind(m.kind)?WILD[m.kind].windup:WOLF_POUNCE.windup;

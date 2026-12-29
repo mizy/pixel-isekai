@@ -149,7 +149,7 @@ node scripts/simulation/benchmark.mjs
 
 | 字段 | 约定 |
 | --- | --- |
-| map | open 空地、large 大场、bridge 桥头、pillars 绕柱、corridor 狭道。world、dungeon、valley、valley-broken 复用游戏城镇世界、地牢、修桥及断桥河谷的碰撞查询 |
+| map | open 空地、large 大场、bridge 桥头、pillars 绕柱、corridor 狭道。world、dungeon、valley、valley-broken 复用游戏城镇世界、地牢、修桥及断桥河谷的碰撞查询。studio-gallery、studio-deep、studio-finale 复用画室三间战斗房的碰撞和移动 |
 | units | 任意组合，按展开顺序分配从 0 开始的 ID。队名相同免友伤，至少两队。设置顶层 `"ffa":true` 将每个初始单位独立成队，召唤物仍属召唤者一方 |
 | at / count | 世界像素脚底坐标。显式首个位置必须合法，复制单位依序在附近找空位。省略坐标时围绕场地中心或实际出生区放置。总初始单位最多 1000，狭小场地可能提前放满 |
 | seconds | 1–600 整秒，默认 60。仅剩一队胜利，全部阵亡为平局，到时尚有多队记超时。录制限制为初始人数乘帧数不超过两百万 |
@@ -159,6 +159,14 @@ node scripts/simulation/benchmark.mjs
 | input | 人形固定摇杆轨迹，替代自动战斗。每项为起始帧、水平及垂直方向。例 `[[10,0,1],[37,0,0],[90,0,-1],[117,0,0]]`，每次输入保持至下一项。第 0 帧为初态 |
 
 ## 结果与扩展
+
+### 画室与地牢动作审片
+
+仿真画室只加载战斗空间，不授予剧情、存档或奖励。展廊真身收招后按本场归属登记一次 `echo`。纸影可被打破，随真身退场时记录 `dismiss`，不多算一次击杀。普通空地对战保留原行为。
+
+工厂可用 `creatureDuels(sim, { kind: 'unfinished_self', duelCase: 'phase2_staff' })` 生成标准终厅对局。仿真以 60 Hz 记录，顿帧期间战斗时钟暂停。拖动到第 N 步只读快照，不会触发新的攻击或注册监听。哥布林王的三阶段样本使用开放场地，证明原生行动和伤害归属，不证明自然地牢路线。详见[配方和实战条件](../../.agents/skills/pixel-art-factory/references/creatures.md#boss-duels)。
+
+### 对战记录
 
 `summary.json` 按场景列出阵容、总伤害、承伤、治疗、击杀、命中、移动距离、胜平负和平均时长。`000.results.json` 保存配置与逐局单位统计。伤害按实际扣血计，击杀不含过量伤害。召唤物与召唤者分开记账，同队汇总。
 

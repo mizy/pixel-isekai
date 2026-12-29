@@ -1,4 +1,4 @@
-import type { Monster } from '../../data';
+import { KING_TIMING, type KingCue, type Monster } from '../../data';
 import { facing } from '../appearance/facing';
 
 export type Collision = {
@@ -22,6 +22,7 @@ export type BossState = Pick<Monster,
   | 'x' | 'y' | 'dir' | 'animT' | 'attackCd' | 'attackT' | 'hp' | 'moving'
   | 'bossSlamT' | 'bossActT' | 'bossActive' | 'bossChargeT' | 'bossChargeX' | 'bossChargeY'
   | 'bossHitPlayer' | 'bossMove' | 'bossPhase' | 'bossTelegraph'
+  | 'wildReaction' | 'reactionAge'
 >;
 
 export function createBossActions(m: BossState, live: () => boolean, resolve: Resolve, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'attackT' | 'hp', value: number) => void) {
@@ -40,11 +41,16 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
     m.bossPhase = phase;
     return true;
   }
-  function resetPhase(delay: number) {
-    if (!live() || !Number.isFinite(delay)) return false;
+  function cue(id?: KingCue) {
+    m.wildReaction = id;
+    m.reactionAge = id ? 0 : undefined;
+  }
+  function resetPhase(delay: number, joined = 0) {
+    if (!live() || !Number.isFinite(delay) || !Number.isSafeInteger(joined) || joined < 0) return false;
     m.bossActT = delay;
     m.bossTelegraph = 0;
     m.bossMove = null;
+    cue(joined ? 'summon' : 'phase_roar');
     return true;
   }
   function timers({ attackCd, bossActT }: Timers) {
@@ -65,6 +71,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
     write('x', x);
     write('y', y);
     m.bossChargeT = bossChargeT;
+    if (bossChargeT <= 0) cue('charge_stop');
     if (hit) m.bossHitPlayer = true;
     return true;
   }
@@ -99,6 +106,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
           m.bossChargeY = bossChargeY;
         }
         m.bossMove = bossMove;
+        cue();
         m.bossTelegraph = bossTelegraph;
         m.bossActT = bossActT;
       } else if (action.attack) {
@@ -106,6 +114,7 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
         if (!Number.isFinite(cooldown) || !Number.isFinite(duration)) return false;
         write('attackCd', cooldown);
         write('attackT', duration);
+        cue();
       }
       m.moving = false;
     }
@@ -120,7 +129,8 @@ export function createBossActions(m: BossState, live: () => boolean, resolve: Re
   }
   function finishMove() {
     if (!live()) return false;
-    if (m.bossMove === 'slam') m.bossSlamT = 0.25;
+    if (m.bossMove === 'slam') m.bossSlamT = KING_TIMING.slam;
+    if (m.bossMove === 'volley') cue('volley_attack');
     m.bossMove = null;
     m.bossTelegraph = 0;
     return true;

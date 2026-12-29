@@ -1,4 +1,4 @@
-import type { Monster } from '../../data';
+import { isKingCue, type Monster } from '../../data';
 import { createRowPool, type CpuArena } from '../../memory';
 
 // A detached view can travel to a different roster. No global list holds actors,
@@ -122,7 +122,7 @@ export function createEnrollments(arena: CpuArena, capacity: number) {
     return entry.view;
   }
   function detach(entry: Enrollment) {
-    if (entry.row.wildReaction === 'elite_attack') {
+    if (entry.row.wildReaction === 'elite_attack' || entry.row.wildReaction === 'stagger' || isKingCue(entry.row.wildReaction)) {
       entry.row.wildReaction = undefined;
       entry.row.reactionAge = undefined;
     }

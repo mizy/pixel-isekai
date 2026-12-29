@@ -1,5 +1,6 @@
 import { paintProtection } from '../overworld/protection';
 import { paintMonsterAction } from '../../animation';
+import { creatureSkin } from '../../assets';
 import { bossChargePreview, bossMoveEffect, bossSlamHitRadius, volleyOrb } from '../../combat';
 
 type Monster = Readonly<Parameters<typeof paintMonsterAction>[2]>;
@@ -141,7 +142,7 @@ export function drawDungeonLevel(
           camX,
           camY,
           night: 0.25,
-        });
+        }, overlay && m.kind === 'goblin_king' ? creatureSkin(sprites, m.kind) : undefined);
         if (m.kind !== 'goblin_king' && m.hp < m.maxHp) {
           const sx = Math.round(m.x - camX) - 11;
           const sy = Math.round(m.y - camY) - 38;

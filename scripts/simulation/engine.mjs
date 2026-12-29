@@ -64,7 +64,12 @@ function deploy(spec, map, rng, cat) {
     const point = map.spot(x, y, units, !!s.at && !i);
     const imitates=s.type==='faceless_puppet'||s.type==='unfinished_self';
     const hero=imitates&&rows.find(row=>row.team!==team&&row.s.type==='hero');
-    units.push(createUnit(s, units.length, team, point, rng, cat,imitates?D.imitationStance(hero?.s?.weapon):undefined));
+    const actor = createUnit(s, units.length, team, point, rng, cat,imitates?D.imitationStance(hero?.s?.weapon):undefined);
+    if (map.studio && D.STUDIO[map.studio].boss === actor.fieldBoss) {
+      actor.aggroR = D.studioChallenge(map.studio).aggroR;
+      if (actor.imitation) actor.name += ' · ' + actor.imitation;
+    }
+    units.push(actor);
   }
   return units;
 }
@@ -164,7 +169,7 @@ function round(spec, cat, recording, selectTarget, profile) {
     history = recording ? record() : null;
   const enemy = (a, b) => !b.dead && a.team !== b.team;
   const costs = profile ? { calls: 0, ms: 0 } : null;
-  const g = { costs, map, units, rng, enemy, tick: 0, clock: 0, shots: [], event, choose, summon, launch };
+  const g = { costs, map, units, rng, enemy, tick: 0, clock: 0, shots: [], event, choose, summon, echo, launch };
   Object.assign(g, battleHost(g));
   function event(kind, a, b, value) {
     if (recording) events.push({ tick: g.tick, kind, actor: a.id, target: b?.id, value });
@@ -204,6 +209,18 @@ function round(spec, cat, recording, selectTarget, profile) {
     g.bind(add);
     units.push(add);
     event('summon', a, add);
+  }
+  // A real gallery visit keeps the dead echo in the encounter until exit.
+  // Retain it in the replay roster too, so later strokes cannot respawn it.
+  function echo(a) {
+    if (map.studio !== 'gallery' || units.some(v => v.echo && v.parent === a.id)) return;
+    if (units.length >= 1024) return event('capacity', a, null, 'units');
+    const {x, y, stats} = D.STUDIO_ECHO;
+    const add = createUnit({ type: 'goblin', ai: 'dummy' }, units.length, a.team, {x, y}, rng, cat);
+    Object.assign(add, stats, { maxHp: stats.hp, parent: a.id });
+    g.bind(add);
+    units.push(add);
+    event('echo', a, add);
   }
   function launch(a, shot) {
     if (!g.capacity(1)) {
@@ -317,6 +334,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       elite,
       wolfKing,
       fieldBoss,
+      echo,
       imitation,
       maxHp,
       policy,
@@ -342,6 +360,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       elite,
       wolfKing,
       fieldBoss,
+      ...(echo && { echo }),
       imitation,
       maxHp,
       policy,

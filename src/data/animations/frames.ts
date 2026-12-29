@@ -1,3 +1,15 @@
+/** Durations in simulation seconds. Only windup, melee and charge drive combat.
+ * The other clocks describe a committed event, never another attack. */
+export const KING_TIMING = Object.freeze({
+  windup: Object.freeze({ slam: 0.62, volley: 0.5, charge: 0.45 }),
+  melee: 0.4, charge: 0.42, slam: 0.25,
+  cue: Object.freeze({ volley_attack: 0.25, charge_stop: 0.2, summon: 0.4, phase_roar: 0.4 }),
+});
+export type KingCue = keyof typeof KING_TIMING.cue;
+export function isKingCue(name?: string): name is KingCue {
+  return !!name && Object.hasOwn(KING_TIMING.cue, name);
+}
+
 // 主角普攻侧面在装束图第 4 行，正背面在技能图前两行。
 function palms(left: number, right: number, y: number) {
   return Object.freeze({

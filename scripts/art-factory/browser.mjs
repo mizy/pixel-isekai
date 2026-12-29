@@ -3,6 +3,19 @@ import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 import { join } from 'node:path';
 
+// Only seek observed frames, never manufacture an action when a skin falls back.
+function fightFrames(report) {
+  if (!report) return [['fight', 18]];
+  const shots = [['fight', report.hits[0].tick]];
+  for (const [clip, tick] of Object.entries(report.motions)) {
+    if (['summon', 'volley_attack', 'charge_attack', 'echo', 'stagger'].includes(clip) ||
+        /^phase2(_(sword|staff|bow|fist))?_attack$/.test(clip)) {
+      shots.push([clip, report.hits.find(hit => hit.clip === clip)?.tick ?? tick]);
+    }
+  }
+  return shots;
+}
+
 export async function review(batch, dir, items) {
   const server = await createServer({
     server: { host: '127.0.0.1', port: 0, hmr: false, watch: null },
@@ -82,13 +95,20 @@ export async function review(batch, dir, items) {
           (item.type === 'rig' && (await page.isEnabled('#duel')))
         ) {
           await page.tap('#duel');
-          const tick = item.type === 'creature' ? rigs.find((r) => r.id === item.id).hits[0].tick : 18;
-          await page.locator('#time').evaluate((b, tick) => {
-            b.value = String(tick);
-            b.dispatchEvent(new Event('input'));
-          }, tick);
-          await page.waitForFunction((t) => parseInt(document.querySelector('output').value) === t + 1, tick);
-          await page.screenshot({ path: join(dir, item.id, 'fight-' + width + '.png') });
+          const report = item.type === 'creature' ? rigs.find((r) => r.id === item.id) : null;
+          if (item.type === 'creature' && !report?.hits.length) throw Error('Missing duel receipt ' + item.id);
+          for (const [label, tick] of fightFrames(report)) {
+            await page.locator('#time').evaluate((b, tick) => {
+              b.value = String(tick);
+              b.dispatchEvent(new Event('input'));
+            }, tick);
+            try {
+              await page.waitForFunction((t) => parseInt(document.querySelector('output').value) === t + 1, tick);
+            } catch (error) {
+              throw errors.length ? Error(errors.join('\n')) : error;
+            }
+            await page.screenshot({ path: join(dir, item.id, label + '-' + width + '.png') });
+          }
         }
       }
       sizes.push([width, height]);

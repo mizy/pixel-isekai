@@ -1,8 +1,9 @@
-import type { Monster } from '../../data';
+import { KING_TIMING, type Monster } from '../../data';
 
 // The king rig has its own contact key (column 8). Unlike a field boss,
 // his melee is immediate and his slam resolves when the telegraph expires.
-export function kingAction(m: Readonly<Monster>): Readonly<Monster> {
+type KingClock = Pick<Monster, 'attackT' | 'castT' | 'bossMove' | 'bossChargeT' | 'bossTelegraph' | 'bossSlamT'>;
+export function kingAction<T extends KingClock>(m: Readonly<T>) {
   const warning = m.bossTelegraph ?? 0,
     slamT = m.bossSlamT ?? 0;
   let attackT = m.attackT,
@@ -26,7 +27,7 @@ export function paintHammer(c: CanvasRenderingContext2D, m: Readonly<Monster>, x
   if ((m.bossTelegraph ?? 0) > 0) return;
   const slamT = m.bossSlamT ?? 0,
     slam = slamT > 0;
-  const t = slam ? 1 - slamT / 0.25 : (0.4 - m.attackT) / 0.16;
+  const t = slam ? 1 - slamT / KING_TIMING.slam : (KING_TIMING.melee - m.attackT) / 0.16;
   if (!(t >= 0 && t < 1) || (m.bossChargeT ?? 0) > 0) return;
   const side = m.dir === 'left' || m.dir === 'up' ? -1 : 1;
   c.save();

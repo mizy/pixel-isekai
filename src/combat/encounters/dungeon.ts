@@ -1,4 +1,4 @@
-import { SIMULATION_HZ } from '../../data';
+import { KING_TIMING, SIMULATION_HZ } from '../../data';
 import type { SkillPoint } from '../skills/strikes';
 
 type Opponent = SkillPoint & Readonly<{ speed: number; attackCd: number; dmg: number }>;
@@ -72,7 +72,7 @@ export function stepBoss(
   return { ...state, kind: 'act', needsRoll: timers.bossActT <= 0 } as const;
 }
 
-const CHARGE_DURATION = 0.42;
+const CHARGE_DURATION: number = KING_TIMING.charge;
 const CHARGE_RADIUS = 23;
 type ChargeOrigin = Pick<Boss, 'x' | 'y' | 'bossChargeX' | 'bossChargeY'>;
 
@@ -117,19 +117,20 @@ export function stepCharge(
   } as const;
 }
 
-function windup(bossMove: 'slam' | 'volley' | 'charge', bossTelegraph: number, bossActT: number) {
+function windup(bossMove: 'slam' | 'volley' | 'charge', bossActT: number) {
+  const bossTelegraph = KING_TIMING.windup[bossMove];
   return { bossMove, bossTelegraph, bossActT, moving: false } as const;
 }
 
 function chooseMove(phase: number, { dx, dy, distance }: ReturnType<typeof toward>, roll: number) {
-  if (distance < 54) return windup('slam', 0.62, 1.2);
-  if (phase >= 2 && distance >= 46 && roll < 0.45) return windup('volley', 0.5, 1.5);
+  if (distance < 54) return windup('slam', 1.2);
+  if (phase >= 2 && distance >= 46 && roll < 0.45) return windup('volley', 1.5);
   if (phase >= 3 && distance >= 64 && roll < 0.72) return {
-    ...windup('charge', 0.45, 1.6),
+    ...windup('charge', 1.6),
     bossChargeX: (dx / distance) * 190,
     bossChargeY: (dy / distance) * 190,
   };
-  if (phase === 1 && distance < 92 && roll < 0.55) return windup('slam', 0.62, 1.3);
+  if (phase === 1 && distance < 92 && roll < 0.55) return windup('slam', 1.3);
   return null;
 }
 
@@ -147,7 +148,7 @@ export function bossAction(boss: Boss, player: SkillPoint, dt: number, roll: num
   }
   return {
     kind: 'melee', delta,
-    attack: boss.attackCd <= 0 ? { cooldown: 1.25, duration: 0.4, damage: boss.dmg } : null,
+    attack: boss.attackCd <= 0 ? { cooldown: 1.25, duration: KING_TIMING.melee, damage: boss.dmg } : null,
   } as const;
 }
 

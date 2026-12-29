@@ -14,11 +14,7 @@ export function paintStudio(ctx:CanvasRenderingContext2D,s:View){
   const boss=live.find(m=>m.fieldBoss);
   const actors=[{x:p.x,y:p.y,paint:(c:CanvasRenderingContext2D)=>s.drawHeroSprite(c,0,0)},
     ...live.map(m=>({x:m.x,y:m.y,paint:(c:CanvasRenderingContext2D)=>{
-      c.save();
-      if(!m.fieldBoss)c.globalAlpha=.48;
-      const actor=m.fieldBoss?m:{...m,fieldBoss:'faceless_puppet' as const};
-      paintMonsterAction(c,s.assets.sprites,actor,{width:room.width,height:room.height,time:s.time,camX:0,camY:0,night:0});
-      c.restore();
+      paintMonsterAction(c,s.assets.sprites,m,{width:room.width,height:room.height,time:s.time,camX:0,camY:0,night:0});
     }}))];
   paintAtelierRoom(ctx,room,art,actors,{time:s.time,restored:boss?!!boss.stunT:progress.color});
   const label=(text:string,x:number,y:number,color='#ffe3ae')=>drawText(ctx,text,x,y,9,color,'center',700);

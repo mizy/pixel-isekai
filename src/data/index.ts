@@ -1,5 +1,5 @@
 export * from './equipment/loadouts';
-export { imitationStance, STUDIO, ENDINGS, studioProgress, endingAvailable, type StudioKey } from './maps/studio';
+export { imitationStance, STUDIO, STUDIO_ECHO, studioChallenge, finishedPuppetStroke, ENDINGS, studioProgress, endingAvailable, type StudioKey } from './maps/studio';
 export * from './balance/display';
 export * from './balance/attributes';
 export * from './balance/practice';
@@ -25,7 +25,7 @@ export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';
 export { STEP as NIGHT_STEP, melody as NIGHT_MELODY, bass as NIGHT_BASS } from './audio/score';
 export { TOWN_DIALOGUE } from './dialogues/town';
-export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep } from './animations/frames';
+export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep, KING_TIMING, isKingCue, type KingCue } from './animations/frames';
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL, SPELL_EFFECTS, type SpellElement } from './effects/presets';
 export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
