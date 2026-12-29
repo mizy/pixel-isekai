@@ -1,3 +1,4 @@
+import { verifyMonsterUploads } from './renderer-monsters.mjs';
 import { verifyFirstImpact } from './first-impact.mjs';
 import { verifySoftwareDungeon } from './canvas-monsters.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -8,45 +9,6 @@ import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } });
-// Inspect the actual resources passed to the browser queue. CPU frame selection
-// alone cannot establish that the active backend displayed the procedural art.
-async function verifyMonsterUploads(page) {
-  const proof = await page.evaluate(async () => {
-    const g = window.__pixelIsekai.game;
-    const resolve = g.monsterFrame;
-    const copy = GPUQueue.prototype.copyExternalImageToTexture;
-    const kinds = new WeakMap();
-    const uploads = new Set();
-    const seen = new Map();
-    let reused = 0;
-    g.monsterFrame = (selection) => {
-      const canvas = resolve(selection);
-      if (!canvas) throw Error('Missing frame ' + selection.key);
-      if (canvas.width >= 480 || canvas.height >= 270) throw Error('Unexpected full surface upload');
-      kinds.set(canvas, selection.kind);
-      if (seen.get(selection.key) === canvas) reused++;
-      seen.set(selection.key, canvas);
-      return canvas;
-    };
-    GPUQueue.prototype.copyExternalImageToTexture = function (input, ...rest) {
-      const kind = kinds.get(input.source);
-      if (kind) uploads.add(kind);
-      return copy.call(this, input, ...rest);
-    };
-    try {
-      g.debugSpawnMonster('eraser', -60, 0, 500);
-      const king = g.debugSpawnMonster('goblin_king', 70, 0, 500);
-      g.entities.monsterActions(king).receiveHit({ flashT: 0.25, hurtT: 0, crit: false });
-      for (let i = 0; i < 20; i++) await new Promise((resolveFrame) => requestAnimationFrame(resolveFrame));
-      return { kinds: [...uploads].sort(), reused: reused > 0, backend: document.body.dataset.renderer };
-    } finally {
-      g.monsterFrame = resolve;
-      GPUQueue.prototype.copyExternalImageToTexture = copy;
-      g.debugNewGame(0, true);
-    }
-  });
-  assert.deepEqual(proof, { kinds: ['eraser', 'goblin_king'], reused: true, backend: 'webgpu' });
-}
 async function verifyAnimatedScenery(page) {
   const result = await page.evaluate(() => {
     const world = window.__pixelIsekai.game.world;

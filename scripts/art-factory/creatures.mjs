@@ -246,4 +246,7 @@ export function validateCreature(rig) {
   for (const id of ['idle', 'walk', 'attack', 'windup', 'hurt']) {
     if (rig.clips.find((c) => c.id === id)?.loop !== ['idle', 'walk'].includes(id)) fail('motion ' + id);
   }
+  for (const id of ['elite_windup', 'elite_attack']) {
+    if (rig.clips.find(c => c.id === id)?.loop) fail('motion ' + id + ' must not loop');
+  }
 }

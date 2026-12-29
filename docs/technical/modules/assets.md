@@ -88,7 +88,9 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 
 工厂审片并核对命中后执行 `pnpm art:factory stage-creatures <批次名>`。该命令核验文件摘要、实战命中和骨架协议，按野怪种类更新 [本地登记表](../../../src/assets/atlases/creatures.json)，把分件图写入 `public/assets/monsters/rigs/`。文件名含内容摘要。仅更新该批次的种类，保留旧图集。此操作不部署。首批配方为 [creatures.json](../../../scripts/art-factory/recipes/creatures.json)。
 
-`creatureSkin(assets.sprites, 'cave_bat')` 返回只读骨架和图片，查无注册、解码失败或分件超出图片边界时返回 undefined。资产批次持有图片租约，场景和回放直接复用。添加同类新蒙皮只需登记数据，战斗逻辑不依赖图片。首批采用启动时加载两张约 27 KiB 的分件图，旧图集继续作为回退。
+`creatureSkin(assets.sprites, 'cave_bat')` 返回只读骨架和图片，查无注册、解码失败或分件超出图片边界时返回 undefined。资产批次持有图片租约，场景和回放直接复用。添加同类新蒙皮只需登记数据，战斗逻辑不依赖图片。以登记表为准加载分件，旧图集继续作为回退。
+
+[渲染器验证](../../../tests/e2e/renderer-monsters.mjs) 以登记表确定哥布林王、擦除团的预期上传路径，追踪实际 WebGPU 队列收到的原图或转存画布。未登记时验证程序帧及缓存复用。已有登记时追加独立页面，拦截指定图片并返回无效图像，再验证原有程序帧上传。
 
 断剑与穗带分层解码。画室图像以世界模块公布的 ATELIER_ART_SOURCES 为准，缺图时切区失败，调用方保留当前场景。
 

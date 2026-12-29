@@ -1009,8 +1009,14 @@ flowchart TD
   Sheet --> Registered["14 位居民 · 每向八步和逐帧挂点"]
   Registered --> Registry["assets/atlases · 按角色格号与动作登记"]
   Registry --> Library["assets · 资源租期内的图集与骨骼只读索引"]
+  Enemies["assets/atlases/creatures.json · 按独立战斗身份登记"] --> Library
+  Monsters["characters/monsters · 提交动作、更新与取消"] --> Frame["只读场景快照或仿真回放帧"]
+  Library --> Sampling["animation/skeletal · creaturePose"]
+  Frame --> Sampling
+  Sampling --> Display
+  Sampling --> Replay["工厂审片与回放绘制"]
   Rig --> BossNote["哥布林王 · 独立部件和关节曲线"]
-  BossNote --> Finite["animation/frames · 首领和擦除团有限帧缓存"]
+  BossNote --> Finite["animation/frames · 哥布林王与擦除团的程序帧回退"]
   Library --> Greeting["镇民对话 · greet 实时手臂曲线"]
   Library --> Atlas["animation/frames · 史莱姆和哥布林四向取帧"]
   Clock["当前场景模拟时间"] --> Atlas

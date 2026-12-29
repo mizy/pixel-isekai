@@ -129,33 +129,68 @@ try {
         console.log('drop collected', width);
       }
     }
-    await page.evaluate(() => {
-      const g = window.__pixelIsekai.game;
-      g.debugNewGame(2, true);
-      g.debugPlay();
-      g.fadeIn = 0;
-      g.debugSetDayHour(1, 11);
-      const m = window.wolf = g.monsters.find(m => m.kind === 'forest_wolf' && m.elite && !m.wolfKing);
-      if (!m || m.hp !== 73) throw Error('Missing elite wolf');
-      g.debugWarp((m.x - 8) / 16, (m.y - 8) / 16);
-    });
-    await wait(() => window.wolf.castT > 0);
-    await page.evaluate(() => {
-      const g = window.__pixelIsekai.game, m = window.wolf;
-      for (const [dx, dy] of [[20,0],[-20,0],[0,20],[0,-20]]) {
-        if (g.world.circleBlocked(m.x+dx, m.y+dy, 6)) continue;
-        g.debugWarp((m.x+dx-8)/16, (m.y+dy-8)/16);
-        return;
-      }
-      throw Error('No space beside elite');
-    });
-    await wait(() => window.wolf.eliteWindup > 0);
-    assert.equal((await read()).hp, 60);
+    async function startElite(cancel) {
+      await page.evaluate((cancel) => {
+        const g = window.__pixelIsekai.game;
+        g.debugNewGame(2, true);
+        g.debugPlay();
+        if (cancel) g.story.unlockRewrite();
+        g.fadeIn = 0;
+        g.debugSetDayHour(1, 11);
+        const m = window.wolf = g.monsters.find(m => m.kind === 'forest_wolf' && m.elite && !m.wolfKing);
+        if (!m || m.hp !== 73) throw Error('Missing elite wolf');
+        g.debugWarp((m.x - 8) / 16, (m.y - 8) / 16);
+      }, cancel);
+      await wait(() => window.wolf.castT > 0);
+      await page.evaluate(() => {
+        const g = window.__pixelIsekai.game, m = window.wolf;
+        for (const [dx, dy] of [[20,0],[-20,0],[0,20],[0,-20]]) {
+          if (g.world.circleBlocked(m.x+dx, m.y+dy, 6)) continue;
+          g.debugWarp((m.x+dx-8)/16, (m.y+dy-8)/16);
+          return;
+        }
+        throw Error('No space beside elite');
+      });
+      await wait(() => window.wolf.eliteWindup > 0);
+      assert.equal((await read()).hp, 60);
+      await wait(() => window.__pixelIsekai.game.sceneSnapshot().actors.some(
+        a => a.creature === 'rift_claw_wolf' && a.eliteWindup > 0 && !a.wildReaction));
+    }
+    await startElite(false);
     await page.screenshot({ path: dir + '/' + width + '-elite.png' });
     await wait(() => window.wolf.attackCd > 1);
+    await wait(() => window.__pixelIsekai.game.sceneSnapshot().actors.some(a =>
+      a.creature === 'rift_claw_wolf' && a.wildReaction === 'elite_attack' && a.animation.attackT === 0 &&
+      a.reactionAge >= 0 && a.reactionAge < 0.4));
     const counter = await read();
     console.log('elite', width, counter);
     assert.equal(counter.hp, 46);
+    await page.screenshot({ path: dir + '/' + width + '-elite-strike.png' });
+    await wait(() => !window.wolf.wildReaction);
+    assert.equal((await read()).hp, 46);
+    if (touch) {
+      await startElite(true);
+      await page.locator('[data-act="brush"]').tap({ timeout: 2000 });
+      await wait(() => window.wolf.stunT > 0 && !window.wolf.eliteWindup);
+      // Observe past the old deadline. A barrier could mask damage, so check
+      // the actor and the actual displayed snapshot as well as player HP.
+      const proof = await page.evaluate(async () => {
+        const g = window.__pixelIsekai.game, m = window.wolf, start = m.stunT;
+        let sawStrike = false, frames = 0;
+        while (m.stunT > start - 1 && m.stunT > 0 && frames < 300) {
+          await new Promise(resolve => requestAnimationFrame(resolve));
+          const actor = g.sceneSnapshot().actors.find(a => a.creature === 'rift_claw_wolf');
+          if (!actor) throw Error('Lost the elite during cancellation');
+          sawStrike ||= !!(m.eliteWindup || m.wildReaction || actor.eliteWindup || actor.wildReaction);
+          frames++;
+        }
+        return { elapsed: start - m.stunT, sawStrike, frames, hp: g.player.hp, tried: g.flags.rewriteTried };
+      });
+      console.log('elite cancelled', width, proof);
+      assert.ok(proof.tried && proof.elapsed >= 1 && proof.frames > 0 && !proof.sawStrike);
+      assert.equal(proof.hp, 60);
+      await page.screenshot({ path: dir + '/' + width + '-elite-cancel.png' });
+    }
     await page.close();
   }
   assert.deepEqual(errors, []);

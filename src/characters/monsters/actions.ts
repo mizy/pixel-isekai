@@ -17,7 +17,7 @@ type Offset = Readonly<{ dx: number; dy: number }>;
 const duration = (n: number) => Number.isFinite(n) && n >= 0;
 
 // Only the roster creates this scope, after verifying enrollment.
-type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT'>> &
+type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT' | 'elite' | 'wolfKing'>> &
   Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce' | 'thrustResult' | 'wildReaction' | 'reactionAge'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
@@ -98,7 +98,15 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (cast !== undefined) write('castT',cast);
     if ('secondPounce' in state) m.secondPounce = state.secondPounce === true;
     if (!step) m.moving = false;
-    if ('eliteWindup' in state) m.eliteWindup = state.eliteWindup;
+    if ('eliteWindup' in state) {
+      // Only a committed turn can resolve the warning. A miss still has a
+      // follow-through, including the claw wolf whose attackT stays at zero.
+      if ((m.eliteWindup ?? 0) > 0 && state.eliteWindup === 0 &&
+          m.elite && (m.role ?? 'normal') === 'normal' && !m.wolfKing && !m.fieldBoss) {
+        react('elite_attack');
+      }
+      m.eliteWindup = state.eliteWindup;
+    }
     return true;
   }
 
@@ -145,7 +153,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     write('hurtT', hurtT);
     write('flashT', flashT);
     if(m.kind==='shell_beetle') react(guarded && m.castT>0?'guard_tremble':undefined);
-    else if(m.wildReaction) react(undefined);
+    else if(m.wildReaction && m.wildReaction !== 'elite_attack') react(undefined);
     m.lastCrit = crit;
     return true;
   }
@@ -165,7 +173,6 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (stunT !== null) {
       write('stunT', stunT);
       if (stunT > 0) interruptStrike();
-      if (stunT > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     }
     return true;
   }
@@ -175,6 +182,8 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   }
 
   function interruptStrike() {
+    if (m.wildReaction === 'elite_attack') react(undefined);
+    if ((m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (m.kind !== 'forest_wolf' && !m.fieldBoss && !wildKind(m.kind)) return;
     if (m.fieldBoss==='broken_thread_knight' && (m.castT>0||m.attackT>0))
       write('attackCd',FIELD_BOSSES.broken_thread_knight.recovery);
@@ -190,7 +199,6 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!live() || !duration(stun)) return false;
     write('stunT', Math.max(m.stunT ?? 0, stun));
     if (stun > 0) interruptStrike();
-    if (stun > 0 && (m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (interrupt) {
       m.bossTelegraph = 0;
       m.bossMove = null;

@@ -113,3 +113,5 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 异形骨骼按 creatureId 选取身份。二扑、突刺落空与成功盾反可选专用动作，缺少动作沿用通用姿态。动画不驱动伤害。
 
 野猪撞停、甲虫格挡、沼泽蟹折返按 wildReaction 和 reactionAge 选取非循环片段。缺片、动作结束或当前姿态不匹配时回到五态采样。
+
+精英重击可分别提供非循环的 `elite_windup` 和 `elite_attack`。前者读 `eliteWindup` 剩余时间，后者读角色提交的 `wildReaction` 与 `reactionAge`。例如 `creaturePose(rig, frame, time)` 在重拍结算时取第 0 帧，经过 0.20 秒取 17 帧片段的第 8 帧。拖动回放无需从前一帧推算。缺少片段时保留原姿态，包括裂爪重拍后原有的待机。狼王只使用自己的二扑动作。详见[动作契约与取样用例](../../../tests/integration/elite-pose.test.mjs)。

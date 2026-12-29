@@ -122,6 +122,10 @@ export function createEnrollments(arena: CpuArena, capacity: number) {
     return entry.view;
   }
   function detach(entry: Enrollment) {
+    if (entry.row.wildReaction === 'elite_attack') {
+      entry.row.wildReaction = undefined;
+      entry.row.reactionAge = undefined;
+    }
     active.delete(entry.row);
     entry.id = 0;
   }
