@@ -68,6 +68,31 @@ for(const choice of ['lamp','memory'])test(choice+' · studio transitions commit
 });
 
 const {fieldZones,STUDIO,VALLEY_GUARD_MARK,VALLEY_BRIDGE_MARK}=await load('data');
+test('gallery guidance distinguishes an open door and a live rematch after reload', t=>{
+  const {g,runtime,writes}=setupRoom(t);
+  const hint=()=>g.questView().lines[0];
+  const move=(x,y)=>g.motion.relocate({x,y});
+  assert.ok(g.enterValley());
+  g.quests.restore({...g.quest,valleyChoice:'lamp'},'idle');
+  g.pages.defeatKnight();
+  g.motion.relocate(VALLEY.studio);assert.ok(g.crossStudio());
+  assert.match(hint(),/北门.*展廊/);
+  move(144,88);assert.ok(g.crossStudio());
+  const challenge=()=>{
+    move(144,120);assert.ok(g.challengeStudio());
+    assert.equal(hint(),STUDIO.gallery.hint);
+    const body=g.valley.monsters.find(m=>m.fieldBoss==='faceless_puppet');
+    runtime.advance(1/60,()=>g.damageMonster(body,999,'sword'));
+    assert.match(hint(),/东门.*深厅/);
+    assert.doesNotMatch(hint(),/击破/);
+  };
+  challenge();
+  g.applySave(normalizeSave(writes.at(-1)));
+  assert.equal(g.valley.monsters.length,0);
+  assert.doesNotMatch(hint(),/击破/);
+  challenge();
+});
+
 test('three fights lock warnings, echo cannot unlock door, endings persist only on successful write',t=>{
   const {g,runtime,allowWrite,writes,surfaces}=setupRoom(t);
   const step=(n=1)=>{for(let i=0;i<n;i++)runtime.advance(1/60,()=>g.updateValleyGuard(1/60))};
@@ -96,6 +121,7 @@ test('three fights lock warnings, echo cannot unlock door, endings persist only 
   assert.equal(g.valley.monsters.length,2);
   assert.ok(echo.dead);
   assert.ok(!g.pages.has(STUDIO.gallery.mark));
+  assert.equal(g.questView().lines[0],STUDIO.gallery.hint);
   kill(m);
   assert.ok(g.pages.has(STUDIO.gallery.mark));
   move(327,104);assert.ok(g.crossStudio());
@@ -112,6 +138,7 @@ test('three fights lock warnings, echo cannot unlock door, endings persist only 
   assert.ok(beast.stunT>0);
   assert.equal(beast.castT,0);
   kill(beast);
+  assert.equal(g.questView().lines[0],'东门通往终厅');
   move(423,144);assert.ok(g.crossStudio());
   move(240,190);assert.ok(g.challengeStudio());
   const self=g.valley.monsters[0];
@@ -121,15 +148,19 @@ test('three fights lock warnings, echo cannot unlock door, endings persist only 
   assert.equal(before.region.studio,'finale');
   g.applySave(before);
   assert.equal(g.valley.monsters.length,0);
+  assert.match(g.questView().lines[0],/北侧画布/);
   move(240,104);
   assert.equal(g.chooseEnding('studio_beyond'),false);
   g.pages.restore([...before.pages,VALLEY_GUARD_MARK,VALLEY_BRIDGE_MARK]);
   allowWrite(false);assert.equal(g.chooseEnding('studio_beyond'),false);
   assert.ok(!g.pages.has('studio_beyond'));
+  assert.match(g.questView().lines[0],/北侧画布/);
   allowWrite(true);assert.ok(g.chooseEnding('studio_beyond'));
   const after=normalizeSave(writes.at(-1));
   assert.ok(after.pages.includes('studio_beyond'));
   g.applySave(after);
+  assert.match(g.questView().progress,/画布之外/);
+  assert.match(g.questView().lines[0],/南门.*深厅/);
   move(176,104);assert.equal(g.chooseEnding('studio_home'),false);
   assert.equal(g.quest.valleyChoice,'memory');
   assert.ok(g.discardValley());

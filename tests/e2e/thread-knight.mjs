@@ -76,7 +76,13 @@ await withCreaturePreview(async ({server,browser})=>{
      }finally{await send('touchEnd')}
    }
    await walk(78,33);await snap('ferry');
-   const sceneProof=[],bossProof=[];
+   const sceneProof=[],bossProof=[],objectives=[];
+   const checkObjective=async(label,expected)=>{
+     const line=page.locator('#quest-tracker span');
+     await page.waitForFunction(text=>document.querySelector('#quest-tracker span')?.textContent===text,expected,{timeout:3000});
+     assert.ok(await line.isVisible(),label);
+     objectives.push({label,text:await line.innerText()});
+   };
    const sceneSnap=async(label)=>{
      const state=await page.evaluate(()=>{const g=window.__pixelIsekai.game,p=g.player,q=g.valley.studio?.room??g.valley.data.query;
        return {scene:g.activeSceneId(),room:g.valley.studio?.room.key??null,choice:g.quest.valleyChoice,mark:g.pages.has('valley_knight_defeated'),
@@ -311,6 +317,8 @@ await withCreaturePreview(async ({server,browser})=>{
        }
        await page.waitForFunction(()=>window.__pixelIsekai.game.valley.monsters.every(m=>m.dead),null,{timeout:21000});
      }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});console.log(name,await enemy())}
+     if(sceneReview)await checkObjective(name+'-clear',
+       {puppet:'东门通往深厅',color:'东门通往终厅',self:'前往北侧画布选择归宿'}[name]);
      await snap(name+'-clear');
      if(studioNative)await record(name+'-clear-proof');
      assert.ok((await read()).hp>0);
@@ -335,16 +343,20 @@ await withCreaturePreview(async ({server,browser})=>{
    await interact();
    const mark=i?'studio_stay':'studio_home';
    assert.ok(await page.evaluate(id=>window.__pixelIsekai.game.pages.has(id),mark));
+   if(sceneReview)await checkObjective('finale-return','南门返回深厅');
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'deep');
+   if(sceneReview)await checkObjective('deep-return','南门返回展廊');
    await feet(240,232);await interact();
    assert.equal((await studio()).room,'gallery');
+   if(sceneReview)await checkObjective('gallery-return','南门返回首厅');
    if(sceneReview)await sceneSnap('gallery-east-return');
    await feet(112,120);
    if(sceneReview)await sceneSnap('gallery-return-corner');
    await walk(6.5,14);
    await interact();
    assert.equal((await studio()).room,'foyer');
+   if(sceneReview)await checkObjective('foyer-return','南门返回失色河谷');
    await walk(8.5,12.875);
    await interact();
    const back=await studio();
@@ -354,7 +366,7 @@ await withCreaturePreview(async ({server,browser})=>{
    assert.ok(back.mark);
    if(sceneReview)await sceneSnap('studio-exterior-final');
    if(sceneReview||studioNative)receipts.push([width+'-scene-proof.json',
-     {width,choice,sceneProof,bossProof,nativeSkins,brokenStudio:brokenStudio??null,ending:mark,errors}]);
+     {width,choice,sceneProof,bossProof,objectives,nativeSkins,brokenStudio:brokenStudio??null,ending:mark,errors}]);
    console.log('studio return',back.prompt,mark);
    // After the natural route, compare two controlled loadouts at the same progress.
    // The gloves are the actual drop. Only the bow is issued by a test fixture.
