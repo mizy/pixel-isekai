@@ -1,0 +1,425 @@
+{
+  "scope": "original gel segments and real pigment bands, packed gamma .80, fixed tail, no gameplay",
+  "parts": {
+    "down_head": {
+      "source": "source/pieces/down-head.png",
+      "crop": [
+        15,
+        21,
+        402,
+        402
+      ],
+      "pivot": [
+        16.5,
+        17.0
+      ],
+      "bandAlpha": 1
+    },
+    "down_neck": {
+      "source": "source/pieces/down-neck.png",
+      "crop": [
+        488,
+        26,
+        742,
+        394
+      ],
+      "pivot": [
+        11.5,
+        8.44
+      ],
+      "bandAlpha": 1
+    },
+    "down_teal": {
+      "source": "source/pieces/down-teal.png",
+      "crop": [
+        839,
+        15,
+        1235,
+        400
+      ],
+      "pivot": [
+        15.0,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "down_ochre": {
+      "source": "source/pieces/down-ochre.png",
+      "crop": [
+        4,
+        439,
+        398,
+        826
+      ],
+      "pivot": [
+        15.0,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "down_rose": {
+      "source": "source/pieces/down-rose.png",
+      "crop": [
+        428,
+        438,
+        823,
+        826
+      ],
+      "pivot": [
+        15.0,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "down_tail": {
+      "source": "source/pieces/down-tail.png",
+      "crop": [
+        917,
+        440,
+        1177,
+        844
+      ],
+      "pivot": [
+        10.0,
+        7.72
+      ],
+      "bandAlpha": 1
+    },
+    "down_tealBand": {
+      "source": "source/pieces/down-tealBand.png",
+      "crop": [
+        20,
+        936,
+        404,
+        1168
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "down_goldBand": {
+      "source": "source/pieces/down-goldBand.png",
+      "crop": [
+        428,
+        937,
+        812,
+        1158
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "down_roseBand": {
+      "source": "source/pieces/down-roseBand.png",
+      "crop": [
+        841,
+        938,
+        1240,
+        1166
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "right_head": {
+      "source": "source/pieces/right-head.png",
+      "crop": [
+        40,
+        47,
+        383,
+        387
+      ],
+      "pivot": [
+        9.75,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "right_neck": {
+      "source": "source/pieces/right-neck.png",
+      "crop": [
+        471,
+        82,
+        758,
+        351
+      ],
+      "pivot": [
+        9.5,
+        11.0
+      ],
+      "bandAlpha": 1
+    },
+    "right_teal": {
+      "source": "source/pieces/right-teal.png",
+      "crop": [
+        831,
+        39,
+        1225,
+        395
+      ],
+      "pivot": [
+        16.5,
+        13.5
+      ],
+      "bandAlpha": 1
+    },
+    "right_ochre": {
+      "source": "source/pieces/right-ochre.png",
+      "crop": [
+        22,
+        441,
+        392,
+        822
+      ],
+      "pivot": [
+        16.5,
+        13.5
+      ],
+      "bandAlpha": 1
+    },
+    "right_rose": {
+      "source": "source/pieces/right-rose.png",
+      "crop": [
+        426,
+        440,
+        796,
+        822
+      ],
+      "pivot": [
+        16.5,
+        13.5
+      ],
+      "bandAlpha": 1
+    },
+    "right_tail": {
+      "source": "source/pieces/right-tail.png",
+      "crop": [
+        837,
+        471,
+        1235,
+        779
+      ],
+      "pivot": [
+        20.2,
+        9.5
+      ],
+      "bandAlpha": 1
+    },
+    "right_tealBand": {
+      "source": "source/pieces/right-tealBand.png",
+      "crop": [
+        17,
+        936,
+        404,
+        1156
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "right_goldBand": {
+      "source": "source/pieces/right-goldBand.png",
+      "crop": [
+        428,
+        936,
+        803,
+        1156
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "right_roseBand": {
+      "source": "source/pieces/right-roseBand.png",
+      "crop": [
+        833,
+        936,
+        1231,
+        1156
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "up_head": {
+      "source": "source/pieces/up-head.png",
+      "crop": [
+        16,
+        16,
+        403,
+        398
+      ],
+      "pivot": [
+        16.5,
+        17.0
+      ],
+      "bandAlpha": 1
+    },
+    "up_neck": {
+      "source": "source/pieces/up-neck.png",
+      "crop": [
+        484,
+        23,
+        743,
+        391
+      ],
+      "pivot": [
+        11.5,
+        23.56
+      ],
+      "bandAlpha": 1
+    },
+    "up_teal": {
+      "source": "source/pieces/up-teal.png",
+      "crop": [
+        834,
+        18,
+        1236,
+        401
+      ],
+      "pivot": [
+        15.0,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "up_ochre": {
+      "source": "source/pieces/up-ochre.png",
+      "crop": [
+        4,
+        440,
+        398,
+        828
+      ],
+      "pivot": [
+        15.0,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "up_rose": {
+      "source": "source/pieces/up-rose.png",
+      "crop": [
+        425,
+        439,
+        822,
+        828
+      ],
+      "pivot": [
+        15.0,
+        16.0
+      ],
+      "bandAlpha": 1
+    },
+    "up_tail": {
+      "source": "source/pieces/up-tail.png",
+      "crop": [
+        910,
+        441,
+        1178,
+        849
+      ],
+      "pivot": [
+        10.0,
+        8.5
+      ],
+      "bandAlpha": 1
+    },
+    "up_tealBand": {
+      "source": "source/pieces/up-tealBand.png",
+      "crop": [
+        19,
+        935,
+        402,
+        1163
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "up_goldBand": {
+      "source": "source/pieces/up-goldBand.png",
+      "crop": [
+        425,
+        931,
+        809,
+        1161
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "up_roseBand": {
+      "source": "source/pieces/up-roseBand.png",
+      "crop": [
+        837,
+        934,
+        1240,
+        1163
+      ],
+      "pivot": [
+        11.5,
+        7.0
+      ],
+      "bandAlpha": 0.55
+    },
+    "shadow": {
+      "source": "original native projection, fixed root",
+      "pivot": [
+        29,
+        5.5
+      ]
+    }
+  },
+  "sha256": {
+    "source/up-atlas.png": "e8ac2f4fa9f948e56b0c3fae7c09ad4f8e91981b8fbac7e386e11717e3593956",
+    "source/right-atlas.png": "7fe815ef5bf4b89274634e7a2dd1845f53c7f17116824e03293a51eaa5e03a1b",
+    "source/parts-v1.png": "7d183e775994361143a49920b8bceb1de27c9df6ad46347a1c57ebd7fab3e5dd",
+    "source/down-atlas.png": "4a1404ac2885df38ef268f736b7d7af61861462cdd9eb4be941fd4998a8dc31b",
+    "source/pieces/up-goldBand.png": "feb4ad05fb362b4f1bb63a77fa377764a096214f4d82723eb7a13dc24ba8b3b8",
+    "source/pieces/up-rose.png": "f718b512fe6d7d045fe46714d9e395913f6d638d9946e55772eae955cf22bd23",
+    "source/pieces/right-neck.png": "726f33c7278b1195fe5d89553c437d1442dbe19f47d428d6270e00f8a49fad47",
+    "source/pieces/up-teal.png": "a649bd30023da58e11f18d155530d6866bf027f78fd08974063e239daf8397c2",
+    "source/pieces/up-tealBand.png": "a1b496e0089aa5ae45b4133b22420f7f41a77a9ba7350358beca2bac38504c3a",
+    "source/pieces/down-rose.png": "b95e3f06fc48f7868599b2df533bea0feefb63dd8cf2306a20f7eb32927a1961",
+    "source/pieces/right-tail.png": "8cee60b55f320520421432f4b958b09e309cf9c287f26413ede62eea94686a86",
+    "source/pieces/right-head.png": "327e310e095b2eb45455f2dfbcbfd6a6259bc2b4490965605bd97fdb4fdaf763",
+    "source/pieces/down-goldBand.png": "6fa5709858ab4b57ebe6b57bf00cb74667819b78ef474293ab710f955b8d3818",
+    "source/pieces/right-goldBand.png": "ce3a7fd9b4958796e50510591c2cc2b53ac2e3c46dd8b4c25078f92f67d0620f",
+    "source/pieces/down-teal.png": "7df832800ba194f4ba93a9945fcd062cec97329df98fb7911dbf0415e0867c6a",
+    "source/pieces/right-tealBand.png": "3698b1dde674cf5d9bbf596fc1af3f4dd0b301bba31c03f46942dd9348abf45a",
+    "source/pieces/down-tealBand.png": "83bc90357db17d3954f162c997871a7e00a25834df9538adcbbed634cb8dc39c",
+    "source/pieces/up-ochre.png": "e122f47791abab6bcd77544c7418cf708e8ebd30ec878ec849c1ef376c6b11e2",
+    "source/pieces/up-tail.png": "9e55288284480585ee1d2434067f296dde7f165aa0b9a05c317e9892e2bf7925",
+    "source/pieces/down-roseBand.png": "75c54dab178ee1470387c5651ffee60bc03648d4625d7810f13c2b044bb32b37",
+    "source/pieces/right-roseBand.png": "878a7016d93935e7396a10254eb1b6cc275aaf96eae0f207c25e3a944f3ca29d",
+    "source/pieces/up-head.png": "d6b2a0fb7d1c24b179a85c8eb10965890fd0eb02eaf9842375b149ec7c842c3e",
+    "source/pieces/down-ochre.png": "07ec43a530f4e42bd39d81086d5b793ab5282decd5bf278cc16a47a31ddabb6e",
+    "source/pieces/down-neck.png": "f73e485c943090158ac973ecf95a2594b99f2475235e8e0482c87299376a374b",
+    "source/pieces/up-roseBand.png": "2c2051d8eeb3cc090703d3b861531982bb1e8778417679fb5a17c9e6a943998a",
+    "source/pieces/down-head.png": "bf98881ebc5e5da1b32f4d73e10294afbabca394535791687e13ad7710391703",
+    "source/pieces/down-tail.png": "59f407180e5f83f943fbb4a402233a743fd883f4bc8acf3e1a1cc58e6c138b9b",
+    "source/pieces/right-rose.png": "0f4e566bfe509fb0dc0b07267a63e32a3c1d8e85e4844aa7f5270d78e8398ba6",
+    "source/pieces/up-neck.png": "80122d3aea45bd3588b18ef730a3f4d59599953f2c468df0dabacce9668ebe57",
+    "source/pieces/right-ochre.png": "79c6c8f64cd173071c854c3ce585241abbb58019a579afc19959e857bc788002",
+    "source/pieces/right-teal.png": "a9f269d00bb984f75feca79c98654ff63049e425f30880b367e1ba66ba94dfa9",
+    "parts.png": "7d183e775994361143a49920b8bceb1de27c9df6ad46347a1c57ebd7fab3e5dd",
+    "creature.json": "965bac60f24e7f858eeb5da88a2c08588578f68380f4e0a52136a84b101136e9"
+  }
+}

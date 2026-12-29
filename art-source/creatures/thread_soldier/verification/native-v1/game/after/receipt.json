@@ -1,0 +1,162 @@
+{
+  "expected": [
+    "thread_soldier",
+    "chroma_leech",
+    "broken_mask"
+  ],
+  "broken": null,
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "kind": "thread_soldier",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "anchor": [
+          296,
+          232
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 51,
+        "x": 28,
+        "y": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "kind": "thread_soldier",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "anchor": [
+          296,
+          232
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": -2.800000000000182,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "kind": "thread_soldier",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "anchor": [
+          296,
+          232
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 51,
+        "x": 28,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "kind": "thread_soldier",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "anchor": [
+          296,
+          232
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": -4.400000000000205,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "kind": "thread_soldier",
+      "avoid": false,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "anchor": [
+          296,
+          232
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 51,
+        "x": 28,
+        "y": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "kind": "thread_soldier",
+      "avoid": true,
+      "start": {
+        "hp": 60,
+        "rig": true,
+        "rigSource": "http://127.0.0.1:52181/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "anchor": [
+          296,
+          232
+        ]
+      },
+      "result": {
+        "shards": 0,
+        "rest": true,
+        "actor": true,
+        "cast": true,
+        "hp": 60,
+        "x": -2.800000000000182,
+        "y": 0
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "native valley actual map spawns and original touch; controlled start, no damage injection"
+}

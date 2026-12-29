@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "chroma_leech",
+      "type": "creature",
+      "name": "猎色水蛭",
+      "simulationType": "chroma_leech",
+      "duelOffset": [
+        -20,
+        0
+      ],
+      "focus": "attack",
+      "kind": "chroma_leech",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "detach_suction"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
