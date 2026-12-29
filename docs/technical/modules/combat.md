@@ -138,7 +138,7 @@ shellDamage(target, attacker, damage) 只由普攻结算调用，按蓄力锁定
 
 `swingImpact` 对两位以内小数的段倍率与武器倍率分别转为百分之一单位，先乘整数再除以 10000，最后按原先的普通伤害、暴击顺序各取整一次。更高精度的自定义倍率仍走原浮点乘法。回归用例为铁剑第二段面板 56，准确普通伤害 81、暴击 122。详见[装备数值报告](../pixel-balance-engine.md)。
 
-### 战装与传奇
+### 衣裤与传奇
 
 swingImpact 通过武器 id 与合法传奇词条判断铁剑第三击 +4、双刃第二击 +3。先结算基础伤害和暴击，再追加一次固定值。延用单次命中和单次遗物判定，不改变时序。
 
@@ -170,3 +170,9 @@ swingImpact 通过武器 id 与合法传奇词条判断铁剑第三击 +4、双�
 ### 命中与成长
 
 createCombat 的 damage 结算回调最后一项为本次弹体的只读身份，用于关联发射批次。命中事件不携带弹体。planJumpSlash 与 planCrescent 从 SkillPower.growth 读取可选加成，planStarlight 和 planGust 通过可选末参读取。
+
+### 实战留名
+
+`createBattleActions(enrollment, equipped)` 每位战斗者各一份。实际出手先用 `recordSwing(key, stage)` 关联一次挥击或一组箭。只在有效普攻伤害落账后用 `weaponContact(key, victim, defeated)` 查询是否触发。正面窄刺按同一次实际命中的不同敌人计数。盾反成功且反击可达时，`counterWindow(from)` 记住这一次敌人登记和枪的身份，随战斗时钟推进，1 秒到期。盾反的直接反伤不能算追刺。
+
+同次群攻最多一份反馈，场景替换、销毁或读档清空临时凭据。装备端确认首次留名后通过原命中事件发布只读的 `flourish`。后续同类命中可重复出现短光痕。动作、伤害、射程、暴击、掉落流均无改动。仿真用合法满阶武器指定 `deed` 即可回放同一份效果。例见 `tests/integration/weapon-deeds.test.mjs`。

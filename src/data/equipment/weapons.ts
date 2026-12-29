@@ -203,7 +203,20 @@ export const SPEAR_ROLLS = freezeData([
 ] as const);
 export type SpearRoll = typeof SPEAR_ROLLS[number]['id'];
 export const SPEAR_CAPACITY = 6;
-export type SpearInstance = Readonly<{ serial: number; locked?: true; roll: SpearRoll; rank?: number }>;
+// Save one bounded fact. Names, requirements and visual styles are derived locally.
+export type WeaponDeed = 'pierce' | 'riposte' | 'finish';
+export function isWeaponDeed(id: WeaponId, deed: unknown): deed is WeaponDeed {
+  if (id === 'traveler_spear') return deed === 'pierce' || deed === 'riposte';
+  return (id === 'iron_sword' || id === 'gale_dualblade' || isHuntWeapon(id)) && deed === 'finish';
+}
+function readDeed(id: WeaponId, rank: number, deed: unknown) {
+  return rank === MAX_REFINE && isWeaponDeed(id, deed) ? { deed } : {};
+}
+export type WeaponOrigin = 'elite' | 'boss' | 'forge';
+function readOrigin(origin: unknown, spear = false): { origin?: WeaponOrigin } {
+  return origin === 'elite' || origin === 'boss' || (spear && origin === 'forge') ? { origin } : {};
+}
+export type SpearInstance = Readonly<{ origin?: WeaponOrigin; deed?: WeaponDeed; serial: number; locked?: true; roll: SpearRoll; rank?: number }>;
 export type WeaponFinds = Readonly<{
   rolls: readonly SpearRoll[]; selected?: SpearRoll;
   /** Absent in legacy saves where the family shared one level. */
@@ -227,7 +240,7 @@ export function weaponFinds(raw: unknown, current: WeaponId | ''): WeaponFinds |
       const { serial, roll } = item;
       if (roll === 'fang' ? serial !== SPEAR_CAPACITY + 1 : serial < 1 || serial > SPEAR_CAPACITY) continue;
       const rank = baseRank === undefined ? 0 : rankOf(item.rank);
-      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll, ...(item.locked === true ? {locked:true as const} : {}), ...(rank ? { rank } : {}) }));
+      if (!items.some(i => i.serial === serial)) items.push(Object.freeze({ serial, roll, ...readOrigin(item.origin, true), ...readDeed('traveler_spear', rank, item.deed), ...(item.locked === true ? {locked:true as const} : {}), ...(rank ? { rank } : {}) }));
     }
     if (!items.length) return;
     const worn = current === 'traveler_spear' && items.find(i => i.serial === selectedSerial);
@@ -330,7 +343,7 @@ export function forgeQuality({attack, haste, critical}: ForgeTraits) {
 }
 
 export const HUNT_START = COPY_START + COPY_CAPACITY;
-export type WeaponCopy = Readonly<{ id: CopyId | HuntWeapon; hunt?:HuntRoll; serial: number; locked?: true; rank: number; traits?: ForgeTraits }>;
+export type WeaponCopy = Readonly<{ origin?: WeaponOrigin; deed?: WeaponDeed; id: CopyId | HuntWeapon; hunt?:HuntRoll; serial: number; locked?: true; rank: number; traits?: ForgeTraits }>;
 export type WeaponCopies = Readonly<{
   items: readonly WeaponCopy[];
   base: Readonly<Record<CopyId, number>>;
@@ -350,14 +363,14 @@ export function weaponCopies(raw: unknown, owned: readonly WeaponId[], current: 
       const hunt=readHuntRoll(entry.hunt);
       if(!hunt||!owned.includes(id)||!Number.isInteger(serial)||serial<HUNT_START||
         serial>HUNT_START+HUNT_CAPACITY||valid.some(item=>item.serial===serial))continue;
-      valid.push(Object.freeze({id,serial,hunt,rank:rank(entry.rank),...(entry.locked===true?{locked:true as const}:{})}));
+      valid.push(Object.freeze({id,serial,hunt,rank:rank(entry.rank),...readOrigin(entry.origin),...readDeed(id, rank(entry.rank), entry.deed),...(entry.locked===true?{locked:true as const}:{})}));
       continue;
     }
     if ((id !== 'iron_sword' && id !== 'gale_dualblade') || !owned.includes(id) ||
         !Number.isInteger(serial) || serial < COPY_START || serial >= COPY_START + COPY_CAPACITY ||
         valid.some(item => item.serial === serial)) continue;
     const traits = readTraits(entry.traits);
-    valid.push(Object.freeze({id, serial, rank: rank(entry.rank), ...(entry.locked === true ? {locked:true as const} : {}), ...(traits ? {traits} : {})}));
+    valid.push(Object.freeze({id, serial, rank: rank(entry.rank), ...readDeed(id, rank(entry.rank), entry.deed), ...(entry.locked === true ? {locked:true as const} : {}), ...(traits ? {traits} : {})}));
   }
   if (!valid.length) return;
   return Object.freeze({

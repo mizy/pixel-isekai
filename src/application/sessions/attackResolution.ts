@@ -168,6 +168,7 @@ export function createWeaponStrikes(session: FighterPort<
       p.barrierT,
     );
     const practice=practiceAction('weapon',base.dur/def.speed);
+    session.actions?.recordSwing?.(practice, stageIdx);
     if (def.family==='bow') {
       const speed=stroke?.kind==='feather'?stroke.speed:280;
       const arrows=session.entities.spawnProjectiles(split && session.entities.canSpawnProjectiles(3)?3:1,(i=0)=>{

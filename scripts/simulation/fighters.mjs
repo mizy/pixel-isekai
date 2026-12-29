@@ -110,7 +110,11 @@ export function battleHost(g) {
       dmg = Math.min(receipt.damage, before);
       if (receipt.lethal) monsters.defeat(b, true);
     }
-    if (dmg>0 && a.human && options.practice) a.fighter.practiceHit(options.practice);
+    if (dmg > 0 && a.human && options.practice) {
+      a.fighter.practiceHit(options.practice);
+      const flourish = sword && a.fighter.weaponContact(options.practice, b, b.dead);
+      if (flourish) for (const arc of flourish.arcs) g.event('arc', a, b, arc);
+    }
     if (hammer) {
       const { arc, shake } = hammerContact(a, b);
       g.event('arc', a, b, arc);

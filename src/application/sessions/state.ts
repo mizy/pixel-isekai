@@ -126,7 +126,7 @@ export function initialState(
       return typeof receipt === 'number' ? receipt : null;
     },
   });
-  const actions = createBattleActions(entities.monsterActions);
+  const actions = createBattleActions(entities.monsterActions, gear.wielded);
   const casting = createCasting();
   const particles = createParticleCloud(arena, 512);
   const offCharge = casting.onEnd(particles.stopCharge);

@@ -21,16 +21,19 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   const old = v.current;
   const same = g === old;
   const purchase = bag || same ? null : v.weaponBudget?.purchase;
+  const title = g.honor?.title;
   p.heading(
     g.icon,
-    g.name + (g.serial ? ' #' + g.serial : ''),
+    (title ? title.name + '·' : '') + g.name + (g.serial ? ' #' + g.serial : ''),
     (g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family==='bow'?'远程直射':g.family==='fist'?'连段挑飞':g.family==='staff'?'长棍横扫':g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
       (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 12, j.loss);
-    p.lines(g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + '武器与强化将永久丢失' : '武器与强化将丢失，不返还强化材料', 126, 2, 10, muted);
+    const plans = (['A','B'] as const).filter(key => v.kit?.loadouts?.[key]?.serial === g.serial);
+    p.label('永久失去武器、强化' + (title ? '及专名「' + title.name + '」' : '与词条'), 263, 125, 10, j.loss);
+    p.label(plans.length ? '同时移除配装 ' + plans.join(' / ') : '强化材料不返还',263,138,10,muted);
     p.button(A.discard, '确认分解 #' + g.serial);
     p.button(A.action, '取消');
     return;
@@ -125,6 +128,10 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     const color=g.hunt ? qualityColors[huntQuality(g.hunt)] : g.traits ? tint(g.traits) : g.owned ? teal : accent;
     socket(p,r,index===0 && start+i===v.choice,color);
     p.icon(g.icon, x + 6, y + 7, 2, g.name);
+    if (g.honor?.title) {
+      p.fill(x+4,y+28,36,12,shade);
+      p.label(g.honor.title.name,x+22,y+28,10,g.honor.title.color,'center');
+    }
     if (g.locked) {
       p.fill(x+2,y+3,12,12,shade);
       p.label('锁',x+3,y+3,10,accent);
@@ -149,7 +156,14 @@ export function drawEquipment(p: Paint, v: InventoryView) {
     muted,
   );
   const g = index === 5 ? v.current : index === 0 ? choices[v.choice ?? 0] : null;
-  if (g) return compare(p, v, g, false);
+  if (g) {
+    if (g.honor && !v.removal) {
+      const { title, rank, hint, source } = g.honor;
+      const detail = title ? '「' + title.name + '」· ' + hint : hint;
+      p.label(source + ' +' + rank + '   ' + detail, 13, 227, detail.length > 19 ? 9 : 10, title?.color ?? accent);
+    }
+    return compare(p, v, g, false);
+  }
   const item = v.equips[index === 5 ? 0 : index];
   if (!item) return;
   p.heading(item.icon, item.name, item.slot);
@@ -182,7 +196,10 @@ export function drawBag(p: Paint, v: InventoryView) {
       p.fill(x + 2, y + 2, 13, 13, j.teal);
       p.label('✓', x + 8, y + 2, 11, j.header, 'center');
     }
-    if (item.gear?.hunt) {
+    if (item.gear?.honor?.title) {
+      p.fill(x+3,y+30,38,12,shade);
+      p.label(item.gear.honor.title.name,x+22,y+30,10,item.gear.honor.title.color,'center');
+    } else if (item.gear?.hunt) {
       const q=huntQuality(item.gear.hunt);
       p.fill(x+3,y+30,38,12,shade);
       p.label(q,x+22,y+30,10,qualityColors[q],'center');

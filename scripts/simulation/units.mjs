@@ -89,6 +89,10 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
     const practice = D.readPractice(s.practice,level);
     if (s.practice!==undefined && !practice) throw Error('Invalid practice history');
     const stats = weapon(s);
+    const serial = s.roll ? (s.roll === 'fang' ? D.SPEAR_CAPACITY + 1 : 1)
+      : s.hunt ? D.HUNT_START : s.affix ? D.COPY_START : undefined;
+    if (s.deed !== undefined && (!serial || s.refine !== D.MAX_REFINE || !D.isWeaponDeed(stats.id, s.deed)))
+      throw Error('Invalid weapon deed');
     const ranged = stats.family === 'bow';
     const auto =
       level === 1
@@ -136,6 +140,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       portrait: npc?.portrait,
       level,
       weapon: stats,
+      ...(serial ? { weaponRecord: { serial, rank: s.refine ?? 0, deed: s.deed } } : {}),
       ...(practice && {practice}),
       gear,
       tactic: s.tactic,
@@ -180,6 +185,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         'rewrite',
         'input',
         'weapon',
+        'deed',
         'refine',
         'hunt',
         'roll',

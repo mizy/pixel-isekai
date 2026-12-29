@@ -28,6 +28,7 @@ export function receiveStrike(
       Math.hypot(from.x - p.x, from.y - p.y) <= 60 &&
       clearStrike(p, from, session.activeCollision().isSolidAt)
     ){
+      session.actions.counterWindow?.(from);
       if(from.fieldBoss==='broken_thread_knight')session.entities.monsterActions(from)?.parried();
       damageMonster(from, strikePower('parry', session.skills.parry ?? 0, p.level,0,p.growth), 'skill', { stun: 0.35, kb: 5, color: '#a9edff' });
     }

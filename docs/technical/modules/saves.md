@@ -55,7 +55,7 @@ v8 增量 valley_guard_defeated 永久 mark 与固定资源奖励一并写入既
 
 v8 的可选字段 `equipment.finds` 保存已获得长枪词条的 rolls 和可选 selected。无此字段沿用基础武器。读档时仅持有长枪才保留收集记录，去重并丢弃未知档位，选中值须属于已收集列表且当前武器为长枪。保存不包含可篡改的加成数值。
 
-### 战装与传奇
+### 衣裤与传奇
 
 可选 equipment.kit 记录 items、marks、armor、ring。读档经 readKit 过滤非法词条、错槽和重复实例，无字段按空仓。派生加成及临时确认不写档，既有档无需升级。
 

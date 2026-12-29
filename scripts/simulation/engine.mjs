@@ -29,6 +29,7 @@ function deploy(spec, map, rng, cat) {
             'tactic',
             'style',
             'weapon',
+            'deed',
             'refine',
             'roll',
             'affix',

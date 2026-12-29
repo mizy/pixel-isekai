@@ -20,6 +20,7 @@ export interface InventorySkillRow {
 export type WeaponPurchasePreview = Readonly<{ error: string; remainingCoins: number | null }>;
 
 export type GearCard = Readonly<{
+  honor?: ReturnType<typeof import('../../data').honorPreview>;
   serial?: number;
   locked?: boolean;
   traits?: ForgeTraits;

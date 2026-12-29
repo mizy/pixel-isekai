@@ -157,7 +157,7 @@ P3-C：valleyEncounter 注册至同一 entities pool、activeArea 独占当前 v
 
 浏览器新会话单独提供打造种子。离线可用 `createRandomStreams(seed, forgeSeed)` 复现，省略第二参数沿用测试种子。只有定向打造消耗 forge 流，不推进 loot 或 combat。实例以原存档协议保存，未抽的随机序列不写档。
 
-### 战装与传奇
+### 衣裤与传奇
 
 野外首领击败后调用 gear.collectKit，制造随机流独立于长枪掉落。inventoryMenu 在稳定帧检查目标、主线预留和资源后执行战装交易，写档失败还原装备和材料，已取的随机数不回退。playerActions、playerCreation 和 injuryAndLoot 分别读取普攻与火球、回蓝和减伤。
 

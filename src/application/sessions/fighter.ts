@@ -1,3 +1,4 @@
+import { weaponFlourish } from './battleFeedback';
 import { createCpuArena } from '../../memory';
 import { createParticleCloud } from '../../effects';
 import { createPages } from './pages';
@@ -61,6 +62,7 @@ type Build = Readonly<{
   x: number;
   y: number;
   weapon: WeaponDef;
+  weaponRecord?: Omit<import('../../data').Wielded, 'life' | 'id'>;
   gear?: Readonly<{
     tone?: import('../../data').BrushTone;
     kit?: Kit;
@@ -107,7 +109,8 @@ export function createFighter(build: Build, host: Host) {
   vitals.restore(level, !!gear?.cloak, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, equipmentHp);
   const skillRank = (id: ActiveSkillId) => skills[ACTIVE_SKILL_RANK_KEY[id]];
   const particles = createParticleCloud(arena, 32);
-  const actions = createBattleActions(),
+  let equipped = build.weaponRecord && { ...build.weaponRecord, id: weapon.id, life: Symbol() };
+  const actions = createBattleActions(undefined, () => equipped),
     casting = createCasting();
   let closed = false;
   let input: Intent = {};
@@ -320,6 +323,12 @@ export function createFighter(build: Build, host: Host) {
     read,
     contribution: progression.training.pending,
     shotAction: progression.training.shot,
+    weaponContact(key: object, enemy: Monster, defeated: boolean) {
+      const proof = actions.weaponContact(key, enemy, defeated);
+      if (!proof || !equipped) return;
+      if (proof.first) equipped = { ...equipped, deed: proof.deed };
+      return weaponFlourish(proof, p, enemy.x, enemy.y);
+    },
     practiceHit: (action:import('../../progression').PracticeAction)=>!closed && progression.training.credit(action),
     swordBonus: () => pages?.relics.setBonus() ?? 0,
     swordContact: (target: Monster, amount: number) => {

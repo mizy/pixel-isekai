@@ -218,7 +218,7 @@ src/
 | `public/assets/`、`src/assets/`、`src/data/` | 可发布文件、运行时加载与缓存、只读玩法和表现定义三者分开 |
 | `tests/` | unit、integration、architecture、visual、performance、e2e 分别验证规则、协作、边界、画面、性能和主流程 |
 
-战装沿用 data/equipment、equipment 和 ui/equipment 三个目录，分别定义纯规则、实例状态与展示。application/sessions 协调库存提交和失败回滚，无新增跨域依赖。
+衣裤沿用 data/equipment、equipment 和 ui/equipment 三个目录，分别定义纯规则、实例状态与展示。application/sessions 协调库存提交和失败回滚，无新增跨域依赖。
 
 目录树中的 sessions 负责换局和命中订阅。economy/account.ts 持有余额，loot/pickups.ts 持有领取记录，characters/behavior/scheduling 管理激活频率，scenes/overworld/details.ts 为同一 WebGPU 场景提供局部纹理。以上均沿用各域 index.ts 入口，目录和允许依赖保持不变。
 

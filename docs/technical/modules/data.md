@@ -103,7 +103,7 @@ wildZone 的 wings 返回两翼圆心和半径，crossbar 返回沿锁定方向�
 
 武器表的 `arcDot` 由同一武器族三段 `weaponStage` 生成。实际命中仍采用段定义，窄刺使用 `thrustWidth`。新增倍率须同步验证百分之一精度与离线装备边界，见[数值报告](../pixel-balance-engine.md)。
 
-### 战装与传奇
+### 衣裤与传奇
 
 `equipment/kit.ts` 提供只读 Kit、四种款式和费用、readKit、kitBonus、kitSwap 与 polish。复用五档 forgeTraits，输入样本由调用方注入，计算不修改实例。甲戒的攻速和暴击原始档位分别映射火球与回蓝。
 
