@@ -12,6 +12,7 @@ import { outdoorBuildingArtJob } from './outdoor-building-art';
 import { marketCartContact } from './town-threshold-art';
 import { paintTownFountainWater } from './town-life-art';
 import { townResidenceArt } from './town-residence-art';
+import { ruralCottageArt } from './farm-road-life';
 import type { worldLayout } from './layout';
 import { terrainArt } from './terrainArt';
 import { solidBottomPad, tileToWorld } from './tiles';
@@ -52,7 +53,7 @@ export function townScenery(
     if (isForestWatchpost(b)) {jobs.push(forestWatchpostJob(b));continue;}
     if (isHerbWorkshop(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? herbWorkshopJob(b));continue;}
     if (southWaystationKind(b)) {jobs.push(outdoorBuildingArtJob(b,env) ?? southWaystationBuildingJob(b));continue;}
-    const residence=townResidenceArt(b,env);
+    const residence=townResidenceArt(b,env)??ruralCottageArt(b,env);
     if(residence){
       jobs.push(residence.body);
       if(residence.smoke)jobs.push(residence.smoke);

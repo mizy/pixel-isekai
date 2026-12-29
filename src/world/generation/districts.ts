@@ -11,6 +11,7 @@ import type { townScenery } from './townScenery';
 import { addLakeShoreScenery, addLakeVillageWorkScenery } from './lake-shore-art';
 import { addForestTrailScenery } from './forest-trail-art';
 import { addFarmsteadScenery } from './farmstead-art';
+import { northRoadLifeJobs } from './farm-road-life';
 import { addRiverRestScenery } from './river-rest-art';
 import { southWaystationWorkJobs } from './south-waystation-art';
 import { townLifeDistrictId,townLifeJob,townLifeStallId } from './town-life-art';
@@ -245,7 +246,8 @@ export function districts(context: ReturnType<typeof townScenery>) {
   addLakeShoreScenery(jobs);
   addLakeVillageWorkScenery(jobs,context.buildings);
   addForestTrailScenery(jobs);
-  addFarmsteadScenery(jobs,context.buildings);
+  addFarmsteadScenery(jobs,context.buildings,env);
+  jobs.push(...northRoadLifeJobs(env,context,lamps));
   addRiverRestScenery(jobs,context.buildings);
   jobs.push(...southWaystationWorkJobs(context.buildings));
   const visibleJobs = indexScenery(jobs);
