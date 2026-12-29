@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ink_moth",
+      "type": "creature",
+      "name": "墨蛾",
+      "focus": "attack",
+      "actions": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "hurt",
+        "death",
+        "glide_fold"
+      ],
+      "file": "parts.png"
+    }
+  ]
+}
