@@ -14,7 +14,7 @@ export const valleyTravelPort = sessionPort(
 
 export function createValleyTravel(session: ReturnType<typeof valleyTravelPort>) {
   function prepareValley(returnPos: Readonly<{x:number;y:number}>, bridgeRestored=session.pages.has(VALLEY_BRIDGE_MARK)): ValleyVisit {
-    const data = createValleyWorld(session.assets.tileset, bridgeRestored, session.assets.paving ?? undefined);
+    const data = createValleyWorld(session.assets.tileset, bridgeRestored, session.assets.paving ?? undefined,session.assets.env);
     // Region coordinates are never reinterpreted as first-page coordinates.
     if (data.query.circleBlocked(data.query.entry.x, data.query.entry.y, 6) ||
         data.query.circleBlocked(data.query.exit.x, data.query.exit.y, 6))

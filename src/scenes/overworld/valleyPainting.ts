@@ -86,6 +86,13 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
     art(ctx,x-7,y-27,lit?'#b47e4e':'#5d6876',14,12);
     art(ctx,x-5,y-25,lit?'#fff2b0':'#9ba5ac',10,8);
     art(ctx,x-1,y-25,lit?'#e6a65f':'#687582',2,8);
+    // Only the restored lamp's existing glass gets a small living wick.
+    // Keep the original halo, footprint, label and choice semantics fixed.
+    if(lit){
+      const sway=Math.round(Math.sin(time*5.2)),stretch=Math.round((Math.sin(time*8.3)+1)/2);
+      art(ctx,x-2+sway,y-23-stretch,'#fff9dc',2,5+stretch);
+      art(ctx,x-1+sway,y-21,'#ffc878',1,3);
+    }
     art(ctx,x-8,y-29,'#5b5364',16,3);art(ctx,x-5,y-31,'#787382',10,2);
     art(ctx,x-6,y-15,'#625965',12,2);
     if(lit)drawText(ctx,'灯下休息',x,y-40,9,'#ffe4a0','center',700);
