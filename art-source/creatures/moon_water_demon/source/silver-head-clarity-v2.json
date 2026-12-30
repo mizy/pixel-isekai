@@ -1,0 +1,59 @@
+{
+  "scope": "V1 color grade plus bounded horizontal head assembly expansion; no other part or rig state changes",
+  "input": "art-source/creatures/moon_water_demon/source/parts-silver-head-clarity-v1.png",
+  "inputSha256": "e199cec1262aa65c39210869526d5fd6d944ae34b73d171af2a1403c2f2ead58",
+  "output": "art-source/creatures/moon_water_demon/source/parts-silver-head-clarity-v2.png",
+  "outputSha256": "0f42c1239042e21f4177b63a14f8995e5fa3a99ea6d76449b8ab3dab83386d81",
+  "project": "art-source/creatures/moon_water_demon/source/creature-silver-head-clarity-v2.json",
+  "projectSha256": "2cf7600ead4a0d6ca96cb82632e9447c950d6d62b8c2831eceecea6d6e763696",
+  "parts": [
+    {
+      "part": "down_head",
+      "beforeWidth": 46,
+      "afterWidth": 53,
+      "height": 40,
+      "pivotXBefore": 23.0,
+      "pivotXAfter": 26.5
+    },
+    {
+      "part": "down_crown",
+      "beforeWidth": 46,
+      "afterWidth": 54,
+      "height": 34,
+      "pivotXBefore": 23.0,
+      "pivotXAfter": 27.0
+    },
+    {
+      "part": "right_head",
+      "beforeWidth": 39,
+      "afterWidth": 45,
+      "height": 40,
+      "pivotXBefore": 19.5,
+      "pivotXAfter": 22.5
+    },
+    {
+      "part": "right_crown",
+      "beforeWidth": 37,
+      "afterWidth": 43,
+      "height": 34,
+      "pivotXBefore": 18.5,
+      "pivotXAfter": 21.5
+    },
+    {
+      "part": "up_head",
+      "beforeWidth": 46,
+      "afterWidth": 53,
+      "height": 40,
+      "pivotXBefore": 23.0,
+      "pivotXAfter": 26.5
+    },
+    {
+      "part": "up_crown",
+      "beforeWidth": 46,
+      "afterWidth": 54,
+      "height": 34,
+      "pivotXBefore": 23.0,
+      "pivotXAfter": 27.0
+    }
+  ]
+}

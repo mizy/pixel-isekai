@@ -295,7 +295,7 @@
 | [x] 🟢 | D1 · 273 | 画室门外导向 | 已核对未解锁、灯火、记忆三态，远近皆能区分入口与装饰，未开时无误导亮光 |
 | [x] 🟢 | D2 · 274 | 首厅进出 | 从室外进门、走至旧稿桌再返回，检查门框、脚影和前后层，记录两端脚点 |
 | [x] 🟢 | D2 · 275 | 展廊转角与出口 | 沿 L 形内外角各走一次，检查高柜遮挡、转角露底和出口辨识，附往返对照 |
-| [ ] 🟡 | D2 · 276 | 无脸画偶场地 | 已更新[材质](#dot-materials-pr2)和[侧面轮廓](#dot-studio-pr3)，真身菱标和纸影透明度保持原样。[568 真身与纸影](../../art-source/creatures/faceless_puppet/verification/side-readability-v1/registered-568-puppet-true-and-echo.webp)已接入独立消散帧，仍需复核明暗背景和贴身时的轮廓辨识度 |
+| [ ] 🟡 | D2 · 276 | 无脸画偶场地 | 已更新[材质](#dot-materials-pr2)和[侧面轮廓](#dot-studio-pr3)，真身菱标和纸影透明度保持原样。[568 真身与纸影](../../art-source/creatures/faceless_puppet/verification/side-readability-v1/registered-568-puppet-true-and-echo.webp)的[击破消散](../../art-source/creatures/faceless_puppet/verification/actual-paper-exit/README.md)已通过三组实测，仍需复核明暗背景、贴身轮廓与名称遮挡 |
 | [x] 🟢 | D3 · 277 | 吞色深厅 | 两档对照入场、压缩、画笔复色和清场，压缩边界与站位可辨，打断后确认恢复和反击期 |
 | [ ] 🟡 | D3 · 278 | 终局画布 | [两阶段握剑与画像已接入](#dot-studio-pr3)，四向蓄力时剑身外展。568 贴身时敌我轮廓、名字、伤害飘字与落点预警仍有重叠。Codex 负责核心表现层的避让，保留命中边界、时机和原始姿态 |
 | [x] 🟢 | D3 · 279 | 结局后回访 | 归乡、留在画中原位续读，人物脚点、结局、渡口选择和回看入口一致。三厅通关后不再重现远处的挑战地标，靠近原试战点可主动再战。实走南门经三厅返回河谷。见[回访回归](../../tests/e2e/thread-knight.mjs) |
@@ -496,7 +496,10 @@
 - [x] 🟢 [260 森林巨哥布林](../../art-source/creatures/forest_giant_goblin/verification/small-screen-native-v2/README.md)　皮肤、护革、木槌调色，透明度和骨架不变。1,485 次姿态检查，24 组站吃 13、闪避或画笔打断 0。分支曾有一次 844 日间闪避受伤，保留失败记录，本次未复现，原因未定。
 - [x] 🟢 [264 史莱姆王](../../art-source/creatures/slime_king/verification/small-screen-native-v2/README.md)　皇冠宽度 48 → 56，横向枢轴 24 → 28，透明度变化仅限皇冠。1,385 次姿态检查，16 组站吃 11、闪避 0。小屏贴身名称与预警遮挡仍归 Codex。
 
-**接续顺序**　Dot 继续[场景实证](#dot-next)和 276 的明暗、消散帧复核。公会可使用已提供的[可选装饰接口](../technical/modules/assets.md#室内图片)，保留 28 张必需图。三张地毯待 Dot 登记并逐张断图验证，原矩形外像素须保持一致。公共规则、回放、战斗提示避让及整体验收由 Codex 负责。
+- [x] 🟢 [PR #5](https://github.com/mizy/pixel-isekai/pull/5) 公会三张地毯已按[可选装饰接口](../technical/modules/assets.md#室内图片)接入并通过逐张缺图回退，保留 28 张必需图。
+- [x] 🟢 [PR #6](https://github.com/mizy/pixel-isekai/pull/6) 核验 `2437c070` 的[263 狼王](../../art-source/creatures/wolf_king/verification/small-screen-silver-v2/README.md)与[266 月影水妖](../../art-source/creatures/moon_water_demon/verification/small-screen-silver-v2/README.md)头部材质及轮廓。两份工厂对局与原版逐字节一致。双宽昼夜、低细节夜间及单图损坏共 32 组受控实战，狼王双扑共 32 伤、水妖 13 伤，避开均为 0。
+
+**接续顺序**　Dot 继续场景画质和启动、离线与限网实测。Codex 负责公共 HUD、前景避让、回放和整体验收。276、278 的贴身辨识仍按[场景表](#dot-next)跟踪。
 
 **小屏材质复核待做**　在 568×320 原机位并排检查正常、低细节和灰度图。重点看森林巨哥布林躯干与林地、狼王贴身与玩家重叠、农田里史莱姆王的冠、湖面上水妖的头部。对照轮廓、握持端与发力方向，保留生命和预警信息。登记通过不代表最终画质通过。
 

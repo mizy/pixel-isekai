@@ -1,6 +1,7 @@
 // Actual open-world boss locks, real touch avoidance, unchanged damage, separate registered identity and bad-PNG fallback.
 import assert from 'node:assert/strict';
 import { mkdir,writeFile } from 'node:fs/promises';
+import { installAtlasProbe } from './creature-quality-probe.mjs';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 
 const dir=process.argv[2]??'.verify/dot-creatures-264-266';
@@ -15,6 +16,8 @@ await withCreaturePreview(async ({browser,server}) => {
     const touch=width!==960;
     if (!touch && process.argv.includes("--phone")) continue;
     const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});
+    const subject=process.env.DOT_MATERIAL_SUBJECT??'moon_water_demon';
+    const requests=await installAtlasProbe(page,subject,expected.includes(subject),broken,kinds);
     await observeCreaturePage(page, errors, broken);
     await page.goto(server.resolvedUrls.local[0]+(process.env.DOT_MATERIAL_LOW==='1'?'?quality=low':''));
     await page.waitForSelector('body[data-ready="1"]');
@@ -85,9 +88,10 @@ await withCreaturePreview(async ({browser,server}) => {
         assert.equal(result.hp,start.hero-(avoid?0:dmg));
         assert.equal(result.creature,id);
         await page.screenshot({path:dir+'/'+width+'-'+id+'-'+(avoid?'evade':'stand')+'.png'});
-        results.push({width,id,avoid,start,result});
+        results.push({width,id,avoid,start,result,materialRequests:requests(id)});
       }
     }
+    if(process.env.DOT_QUALITY_ATLAS)assert.ok(requests()>0);
     await cdp?.detach();
     await page.close();
   }

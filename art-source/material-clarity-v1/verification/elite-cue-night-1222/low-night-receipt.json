@@ -1,0 +1,815 @@
+{
+  "results": [
+    {
+      "width": 844,
+      "id": "forest_giant_goblin",
+      "scenario": "stand",
+      "skin": {
+        "skin": "forest_giant_goblin",
+        "source": "http://127.0.0.1:55821/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "ordinary": "goblin",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "attack",
+          "hurt",
+          "death",
+          "elite_windup",
+          "elite_attack",
+          "mallet_recover"
+        ]
+      },
+      "start": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0.7999999999999997,
+        "cast": 0,
+        "reaction": null,
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0.7999999999999997,
+          "reaction": null,
+          "attack": 0
+        },
+        "age": null,
+        "attack": 0,
+        "stun": 0,
+        "cd": 0,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5392,
+          2760
+        ]
+      },
+      "end": {
+        "hp": 47,
+        "damage": 13,
+        "life": 62,
+        "windup": 0,
+        "cast": 0,
+        "reaction": "elite_attack",
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0,
+          "reaction": "elite_attack",
+          "attack": 0.4
+        },
+        "age": 0,
+        "attack": 0.4,
+        "stun": 0,
+        "cd": 1.85,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5401,
+          2760
+        ]
+      },
+      "materialRequests": 0,
+      "cueFrames": {
+        "earlyBefore": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.7999999999999997,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.7999999999999997,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "earlyAfter": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.666666666666666,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.666666666666666,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "finalBefore": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.1499999999999989,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.1499999999999989,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "finalAfter": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.0666666666666656,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.0666666666666656,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "impact": {
+          "hp": 47,
+          "damage": 13,
+          "life": 62,
+          "windup": 0,
+          "cast": 0,
+          "reaction": "elite_attack",
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0,
+            "reaction": "elite_attack",
+            "attack": 0.4
+          },
+          "age": 0,
+          "attack": 0.4,
+          "stun": 0,
+          "cd": 1.85,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5401,
+            2760
+          ]
+        },
+        "impactAfter": {
+          "hp": 47,
+          "damage": 13,
+          "life": 62,
+          "windup": 0,
+          "cast": 0,
+          "reaction": "elite_attack",
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0,
+            "reaction": "elite_attack",
+            "attack": 0.3166666666666667
+          },
+          "age": 0.08333333333333333,
+          "attack": 0.3166666666666667,
+          "stun": 0,
+          "cd": 1.766666666666667,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5401,
+            2760
+          ]
+        }
+      }
+    },
+    {
+      "width": 844,
+      "id": "forest_giant_goblin",
+      "scenario": "evade",
+      "skin": {
+        "skin": "forest_giant_goblin",
+        "source": "http://127.0.0.1:55821/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "ordinary": "goblin",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "attack",
+          "hurt",
+          "death",
+          "elite_windup",
+          "elite_attack",
+          "mallet_recover"
+        ]
+      },
+      "start": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0.8666666666666666,
+        "cast": 0,
+        "reaction": null,
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0.8666666666666666,
+          "reaction": null,
+          "attack": 0
+        },
+        "age": null,
+        "attack": 0,
+        "stun": 0,
+        "cd": 0,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5392,
+          2760
+        ]
+      },
+      "end": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0,
+        "cast": 0,
+        "reaction": "elite_attack",
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0,
+          "reaction": "elite_attack",
+          "attack": 0.4
+        },
+        "age": 0,
+        "attack": 0.4,
+        "stun": 0,
+        "cd": 1.85,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5423.200000000007,
+          2760
+        ]
+      },
+      "materialRequests": 0
+    },
+    {
+      "width": 844,
+      "id": "forest_giant_goblin",
+      "scenario": "brush",
+      "skin": {
+        "skin": "forest_giant_goblin",
+        "source": "http://127.0.0.1:55821/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "ordinary": "goblin",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "attack",
+          "hurt",
+          "death",
+          "elite_windup",
+          "elite_attack",
+          "mallet_recover"
+        ]
+      },
+      "start": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0.8666666666666666,
+        "cast": 0,
+        "reaction": null,
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0.8666666666666666,
+          "reaction": null,
+          "attack": 0
+        },
+        "age": null,
+        "attack": 0,
+        "stun": 0,
+        "cd": 0,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5392,
+          2760
+        ]
+      },
+      "stopped": {
+        "elapsed": 1.016666666666663,
+        "strike": false,
+        "hp": 60,
+        "frames": 62,
+        "tried": true
+      },
+      "materialRequests": 0
+    },
+    {
+      "width": 568,
+      "id": "forest_giant_goblin",
+      "scenario": "stand",
+      "skin": {
+        "skin": "forest_giant_goblin",
+        "source": "http://127.0.0.1:55821/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "ordinary": "goblin",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "attack",
+          "hurt",
+          "death",
+          "elite_windup",
+          "elite_attack",
+          "mallet_recover"
+        ]
+      },
+      "start": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0.8499999999999999,
+        "cast": 0,
+        "reaction": null,
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0.8499999999999999,
+          "reaction": null,
+          "attack": 0
+        },
+        "age": null,
+        "attack": 0,
+        "stun": 0,
+        "cd": 0,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5392,
+          2760
+        ]
+      },
+      "end": {
+        "hp": 47,
+        "damage": 13,
+        "life": 62,
+        "windup": 0,
+        "cast": 0,
+        "reaction": "elite_attack",
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0,
+          "reaction": "elite_attack",
+          "attack": 0.4
+        },
+        "age": 0,
+        "attack": 0.4,
+        "stun": 0,
+        "cd": 1.85,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5401,
+          2760
+        ]
+      },
+      "materialRequests": 0,
+      "cueFrames": {
+        "earlyBefore": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.8499999999999999,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.8499999999999999,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "earlyAfter": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.7499999999999996,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.7499999999999996,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "finalBefore": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.1499999999999989,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.1499999999999989,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "finalAfter": {
+          "hp": 60,
+          "damage": 13,
+          "life": 62,
+          "windup": 0.09999999999999892,
+          "cast": 0,
+          "reaction": null,
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0.09999999999999892,
+            "reaction": null,
+            "attack": 0
+          },
+          "age": null,
+          "attack": 0,
+          "stun": 0,
+          "cd": 0,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5392,
+            2760
+          ]
+        },
+        "impact": {
+          "hp": 47,
+          "damage": 13,
+          "life": 62,
+          "windup": 0,
+          "cast": 0,
+          "reaction": "elite_attack",
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0,
+            "reaction": "elite_attack",
+            "attack": 0.4
+          },
+          "age": 0,
+          "attack": 0.4,
+          "stun": 0,
+          "cd": 1.85,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5401,
+            2760
+          ]
+        },
+        "impactAfter": {
+          "hp": 47,
+          "damage": 13,
+          "life": 62,
+          "windup": 0,
+          "cast": 0,
+          "reaction": "elite_attack",
+          "actor": {
+            "creature": "forest_giant_goblin",
+            "windup": 0,
+            "reaction": "elite_attack",
+            "attack": 0.33333333333333337
+          },
+          "age": 0.06666666666666667,
+          "attack": 0.33333333333333337,
+          "stun": 0,
+          "cd": 1.7833333333333337,
+          "target": [
+            5384,
+            2760
+          ],
+          "foe": [
+            5384,
+            2760
+          ],
+          "hero": [
+            5401,
+            2760
+          ]
+        }
+      }
+    },
+    {
+      "width": 568,
+      "id": "forest_giant_goblin",
+      "scenario": "evade",
+      "skin": {
+        "skin": "forest_giant_goblin",
+        "source": "http://127.0.0.1:55821/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "ordinary": "goblin",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "attack",
+          "hurt",
+          "death",
+          "elite_windup",
+          "elite_attack",
+          "mallet_recover"
+        ]
+      },
+      "start": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0.8666666666666666,
+        "cast": 0,
+        "reaction": null,
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0.8666666666666666,
+          "reaction": null,
+          "attack": 0
+        },
+        "age": null,
+        "attack": 0,
+        "stun": 0,
+        "cd": 0,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5392,
+          2760
+        ]
+      },
+      "end": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0,
+        "cast": 0,
+        "reaction": "elite_attack",
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0,
+          "reaction": "elite_attack",
+          "attack": 0.4
+        },
+        "age": 0,
+        "attack": 0.4,
+        "stun": 0,
+        "cd": 1.85,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5422.400000000007,
+          2760
+        ]
+      },
+      "materialRequests": 0
+    },
+    {
+      "width": 568,
+      "id": "forest_giant_goblin",
+      "scenario": "brush",
+      "skin": {
+        "skin": "forest_giant_goblin",
+        "source": "http://127.0.0.1:55821/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "ordinary": "goblin",
+        "clips": [
+          "idle",
+          "walk",
+          "windup",
+          "attack",
+          "hurt",
+          "death",
+          "elite_windup",
+          "elite_attack",
+          "mallet_recover"
+        ]
+      },
+      "start": {
+        "hp": 60,
+        "damage": 13,
+        "life": 62,
+        "windup": 0.8499999999999999,
+        "cast": 0,
+        "reaction": null,
+        "actor": {
+          "creature": "forest_giant_goblin",
+          "windup": 0.8499999999999999,
+          "reaction": null,
+          "attack": 0
+        },
+        "age": null,
+        "attack": 0,
+        "stun": 0,
+        "cd": 0,
+        "target": [
+          5384,
+          2760
+        ],
+        "foe": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5392,
+          2760
+        ]
+      },
+      "stopped": {
+        "elapsed": 1.016666666666663,
+        "strike": false,
+        "hp": 60,
+        "frames": 62,
+        "tried": true
+      },
+      "materialRequests": 0
+    }
+  ],
+  "errors": []
+}
