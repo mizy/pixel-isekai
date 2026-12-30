@@ -1,0 +1,351 @@
+{
+  "scope": "untuned design projection using existing damage rules only; same input ranks/no kit/practice/roll, stationary all-hit three-stage, not simulator battle or actual registered weapon; both bows no knockback",
+  "candidate": {
+    "id": "reed_shortbow",
+    "atkBonus": 1,
+    "speed": 1.02,
+    "comboScale": [
+      0.86,
+      0.86,
+      0.8
+    ],
+    "crit": 0.1
+  },
+  "rows": [
+    {
+      "level": 1,
+      "slash": 0,
+      "power": 0,
+      "hunting_bow": {
+        "attack": 5,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.20224719101123595,
+            "duration": 0.3820224719101124,
+            "damage": 5,
+            "critical": 8,
+            "expected": 5.36
+          },
+          {
+            "stage": 2,
+            "windup": 0.20224719101123595,
+            "duration": 0.4044943820224719,
+            "damage": 5,
+            "critical": 8,
+            "expected": 5.36
+          },
+          {
+            "stage": 3,
+            "windup": 0.20224719101123595,
+            "duration": 0.5842696629213483,
+            "damage": 8,
+            "critical": 12,
+            "expected": 8.8
+          }
+        ],
+        "cycleSeconds": 1.3707865168539326,
+        "expectedDamage": 19.520000000000003
+      },
+      "reed_shortbow": {
+        "attack": 5,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.1764705882352941,
+            "duration": 0.33333333333333337,
+            "damage": 4,
+            "critical": 6,
+            "expected": 4.2
+          },
+          {
+            "stage": 2,
+            "windup": 0.1764705882352941,
+            "duration": 0.3529411764705882,
+            "damage": 5,
+            "critical": 8,
+            "expected": 5.3
+          },
+          {
+            "stage": 3,
+            "windup": 0.1764705882352941,
+            "duration": 0.5098039215686274,
+            "damage": 7,
+            "critical": 11,
+            "expected": 7.720000000000001
+          }
+        ],
+        "cycleSeconds": 1.196078431372549,
+        "expectedDamage": 17.22
+      }
+    },
+    {
+      "level": 4,
+      "slash": 1,
+      "power": 0,
+      "hunting_bow": {
+        "attack": 8,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.20224719101123595,
+            "duration": 0.3820224719101124,
+            "damage": 8,
+            "critical": 12,
+            "expected": 8.48
+          },
+          {
+            "stage": 2,
+            "windup": 0.20224719101123595,
+            "duration": 0.4044943820224719,
+            "damage": 9,
+            "critical": 14,
+            "expected": 9.6
+          },
+          {
+            "stage": 3,
+            "windup": 0.20224719101123595,
+            "duration": 0.5842696629213483,
+            "damage": 12,
+            "critical": 18,
+            "expected": 13.200000000000001
+          }
+        ],
+        "cycleSeconds": 1.3707865168539326,
+        "expectedDamage": 31.28
+      },
+      "reed_shortbow": {
+        "attack": 8,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.1764705882352941,
+            "duration": 0.33333333333333337,
+            "damage": 7,
+            "critical": 11,
+            "expected": 7.4
+          },
+          {
+            "stage": 2,
+            "windup": 0.1764705882352941,
+            "duration": 0.3529411764705882,
+            "damage": 8,
+            "critical": 12,
+            "expected": 8.4
+          },
+          {
+            "stage": 3,
+            "windup": 0.1764705882352941,
+            "duration": 0.5098039215686274,
+            "damage": 11,
+            "critical": 17,
+            "expected": 12.080000000000002
+          }
+        ],
+        "cycleSeconds": 1.196078431372549,
+        "expectedDamage": 27.880000000000003
+      }
+    },
+    {
+      "level": 8,
+      "slash": 2,
+      "power": 0,
+      "hunting_bow": {
+        "attack": 12,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.20224719101123595,
+            "duration": 0.3820224719101124,
+            "damage": 11,
+            "critical": 17,
+            "expected": 11.719999999999999
+          },
+          {
+            "stage": 2,
+            "windup": 0.20224719101123595,
+            "duration": 0.4044943820224719,
+            "damage": 13,
+            "critical": 20,
+            "expected": 13.84
+          },
+          {
+            "stage": 3,
+            "windup": 0.20224719101123595,
+            "duration": 0.5842696629213483,
+            "damage": 18,
+            "critical": 27,
+            "expected": 19.8
+          }
+        ],
+        "cycleSeconds": 1.3707865168539326,
+        "expectedDamage": 45.36
+      },
+      "reed_shortbow": {
+        "attack": 12,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.1764705882352941,
+            "duration": 0.33333333333333337,
+            "damage": 10,
+            "critical": 15,
+            "expected": 10.5
+          },
+          {
+            "stage": 2,
+            "windup": 0.1764705882352941,
+            "duration": 0.3529411764705882,
+            "damage": 12,
+            "critical": 18,
+            "expected": 12.600000000000001
+          },
+          {
+            "stage": 3,
+            "windup": 0.1764705882352941,
+            "duration": 0.5098039215686274,
+            "damage": 16,
+            "critical": 24,
+            "expected": 17.44
+          }
+        ],
+        "cycleSeconds": 1.196078431372549,
+        "expectedDamage": 40.540000000000006
+      }
+    },
+    {
+      "level": 12,
+      "slash": 3,
+      "power": 2,
+      "hunting_bow": {
+        "attack": 18,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.20224719101123595,
+            "duration": 0.3820224719101124,
+            "damage": 17,
+            "critical": 26,
+            "expected": 18.080000000000002
+          },
+          {
+            "stage": 2,
+            "windup": 0.20224719101123595,
+            "duration": 0.4044943820224719,
+            "damage": 19,
+            "critical": 29,
+            "expected": 20.2
+          },
+          {
+            "stage": 3,
+            "windup": 0.20224719101123595,
+            "duration": 0.5842696629213483,
+            "damage": 27,
+            "critical": 41,
+            "expected": 29.800000000000004
+          }
+        ],
+        "cycleSeconds": 1.3707865168539326,
+        "expectedDamage": 68.08000000000001
+      },
+      "reed_shortbow": {
+        "attack": 18,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.1764705882352941,
+            "duration": 0.33333333333333337,
+            "damage": 15,
+            "critical": 23,
+            "expected": 15.8
+          },
+          {
+            "stage": 2,
+            "windup": 0.1764705882352941,
+            "duration": 0.3529411764705882,
+            "damage": 18,
+            "critical": 27,
+            "expected": 18.9
+          },
+          {
+            "stage": 3,
+            "windup": 0.1764705882352941,
+            "duration": 0.5098039215686274,
+            "damage": 24,
+            "critical": 36,
+            "expected": 26.16
+          }
+        ],
+        "cycleSeconds": 1.196078431372549,
+        "expectedDamage": 60.86
+      }
+    },
+    {
+      "level": 20,
+      "slash": 5,
+      "power": 4,
+      "hunting_bow": {
+        "attack": 28,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.20224719101123595,
+            "duration": 0.3820224719101124,
+            "damage": 26,
+            "critical": 39,
+            "expected": 27.56
+          },
+          {
+            "stage": 2,
+            "windup": 0.20224719101123595,
+            "duration": 0.4044943820224719,
+            "damage": 30,
+            "critical": 45,
+            "expected": 31.799999999999997
+          },
+          {
+            "stage": 3,
+            "windup": 0.20224719101123595,
+            "duration": 0.5842696629213483,
+            "damage": 42,
+            "critical": 63,
+            "expected": 46.2
+          }
+        ],
+        "cycleSeconds": 1.3707865168539326,
+        "expectedDamage": 105.56
+      },
+      "reed_shortbow": {
+        "attack": 28,
+        "stages": [
+          {
+            "stage": 1,
+            "windup": 0.1764705882352941,
+            "duration": 0.33333333333333337,
+            "damage": 24,
+            "critical": 36,
+            "expected": 25.200000000000003
+          },
+          {
+            "stage": 2,
+            "windup": 0.1764705882352941,
+            "duration": 0.3529411764705882,
+            "damage": 28,
+            "critical": 42,
+            "expected": 29.4
+          },
+          {
+            "stage": 3,
+            "windup": 0.1764705882352941,
+            "duration": 0.5098039215686274,
+            "damage": 38,
+            "critical": 57,
+            "expected": 41.42
+          }
+        ],
+        "cycleSeconds": 1.196078431372549,
+        "expectedDamage": 96.02000000000001
+      }
+    }
+  ]
+}

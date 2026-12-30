@@ -1,6 +1,7 @@
 import { TILE, VALLEY, type ValleyChoice } from '../../data';
 import { drawText, paintFerryman } from '../../ui';
 import type { EnvAssets } from '../../assets';
+import { ferryVolumeSprite, paintFerryVolumeBody, paintFerryVolumeContact } from './valley-ferry-volume-art';
 
 const center=(p:Readonly<{tx:number;tz:number}>)=>({x:(p.tx+.5)*TILE,y:(p.tz+.5)*TILE});
 type Point=Readonly<{x:number;y:number}>;
@@ -66,10 +67,10 @@ function paintOutcomeApproach(c:CanvasRenderingContext2D,cam:Point,view:Point,ch
 }
 /** Sample the original lamp-glass texture. Its top/bottom remain anchored;
  * only a small vertical ripple changes the real flame pixels. */
-function paintLampGlass(c:CanvasRenderingContext2D,env:EnvAssets|null|undefined,x:number,y:number,time:number){
+function paintLampGlass(c:CanvasRenderingContext2D,env:EnvAssets|null|undefined,x:number,y:number,time:number,w=10,h=8){
  const img=routeTexture(env,'lamp-glass');if(!img||img.naturalWidth!==30||img.naturalHeight!==24)return false;
- const split=4+Math.round(Math.sin(time*5.2));c.save();c.imageSmoothingEnabled=false;
- c.drawImage(img,0,0,30,12,x,y,10,split);c.drawImage(img,0,12,30,12,x,y+split,10,8-split);c.restore();return true;
+ const split=h*(4+Math.round(Math.sin(time*5.2)))/8;c.save();c.imageSmoothingEnabled=false;
+ c.drawImage(img,0,0,30,12,x,y,w,split);c.drawImage(img,0,12,30,12,x,y+split,w,h-split);c.restore();return true;
 }
 /** Original blue cloth sampled in small strips; cloth edge follows a phase,
  * not a rectangle height or generated fake sparkle. */
@@ -117,11 +118,20 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
   }
   if(visible(lamp)){
     const {x,y}=lamp,lit=choice==='lamp';
+    const native=ferryVolumeSprite(env,lit?'lamp-lit':'lamp-faded');
+    if(native)paintFerryVolumeContact(ctx,x,y,'lamp');
     if(lit){
-      const glow=ctx.createRadialGradient(x,y-16,1,x,y-16,39);
+      const cy=y-(native?20:16);
+      const glow=ctx.createRadialGradient(x,cy,1,x,cy,39);
       glow.addColorStop(0,'rgba(255,203,105,.72)');glow.addColorStop(1,'rgba(255,203,105,0)');
       ctx.fillStyle=glow;ctx.fillRect(x-40,y-56,80,80);
     }
+    if(native){
+      paintFerryVolumeBody(ctx,native,x,y);
+      // Original source flame texture, restricted to the actual central
+      // glass pane of the new native lantern. Never animate geometry.
+      if(lit)paintLampGlass(ctx,env,Math.round(x)-1,Math.round(y)-21.33,time,2.33,3.33);
+    }else{
     art(ctx,x-2,y-15,'#544d51',4,18);art(ctx,x-1,y-14,lit?'#b18b61':'#77808a',1,14);
     art(ctx,x-7,y+1,'#514858',14,4);art(ctx,x-5,y+1,'#85828a',10,1);
     art(ctx,x-7,y-27,lit?'#b47e4e':'#5d6876',14,12);
@@ -132,6 +142,7 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
     if(lit)paintLampGlass(ctx,env,x-5,y-25,time); // no geometric animated fallback
     art(ctx,x-8,y-29,'#5b5364',16,3);art(ctx,x-5,y-31,'#787382',10,2);
     art(ctx,x-6,y-15,'#625965',12,2);
+    }
     if(lit)drawText(ctx,'灯下休息',x,y-40,9,'#ffe4a0','center',700);
     else if(!choice)drawText(ctx,'灯的轮廓',x,y-40,9,'#aab7c2','center');
   }
@@ -140,15 +151,24 @@ export function paintValleyStory(ctx:CanvasRenderingContext2D,cam:Point,view:Poi
     const blue=restored?'#78cbd7':'#596875',hull=restored?'#b28b64':'#626979';
     const rim=restored?'#d3aa79':'#8b929a',keel=restored?'#6f594c':'#505968';
     const mast=restored?'#725c53':'#686f7b';
+    const native=ferryVolumeSprite(env,restored?'boat-restored':'boat-faded');
+    if(native){
+      paintFerryVolumeContact(ctx,x,y,'boat');
+      paintFerryVolumeBody(ctx,native,x,y);
+    }else{
     art(ctx,x-17,y-5,keel,34,4);art(ctx,x-15,y-3,hull,30,6);
     art(ctx,x-12,y+3,keel,24,3);art(ctx,x-13,y-4,rim,26,2);
     art(ctx,x-10,y,rim,19,1);art(ctx,x-5,y+1,keel,2,2);
     art(ctx,x-9,y-23,mast,2,18);art(ctx,x+8,y-23,mast,2,18);
-    const first=restored&&paintMemoryFlag(ctx,env,x-7,y-23,time),second=restored&&paintMemoryFlag(ctx,env,x+10,y-23,time+.55);
-    // Historical static fallback only; no procedural geometry pretending to
-    // animate if the authored texture is missing.
-    if(!first){art(ctx,x-7,y-23,blue,9,5);art(ctx,x-6,y-22,restored?'#c2e8e8':'#87929d',6,1);}
-    if(!second){art(ctx,x+10,y-23,blue,9,5);art(ctx,x+11,y-22,restored?'#c2e8e8':'#87929d',6,1);}
+    }
+    const flags=native?[[x-10.8,y-12.8],[x+10,y-12.8]]:[[x-7,y-23],[x+10,y-23]];
+    const faded=native?ferryVolumeSprite(env,'flag-faded'):undefined;
+    for(const [i,[fx,fy]] of flags.entries()){
+      if(restored&&paintMemoryFlag(ctx,env,fx,fy,time+i*.55))continue;
+      if(!restored&&faded){paintFerryVolumeBody(ctx,faded,fx,fy);continue;}
+      // Historical static fallback only, never a geometric animation.
+      art(ctx,fx,fy,blue,9,5);art(ctx,fx+1,fy+1,restored?'#c2e8e8':'#87929d',6,1);
+    }
     if(restored){
       for(const [dx,dy] of [[-24,8],[-16,11],[10,13],[24,10],[-25,-9],[27,-7]]){
         art(ctx,x+dx,y+dy,'#4d755c',2,4);art(ctx,x+dx-1,y+dy-2,'#83e0dd',4,3);

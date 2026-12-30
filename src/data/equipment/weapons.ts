@@ -178,6 +178,13 @@ const catalog = freezeData([
     comboScale:[.94,.94,.89],reach:1,arcDot:arcDots(bow),knockback:0,stagger:0,crit:.12,
     color:'#ffc980',accent:'#fff2b4',desc:'直射 168 像素，首个目标或墙壁挡箭',
   },
+  {
+    id:'reed_shortbow',family:'bow',name:'芦羽短弓',icon:25,price:20,atkBonus:1,speed:1.02,
+    stroke:{kind:'feather',name:'疾羽',hint:'箭速与射程提高 25%',speed:350,color:'#aaf4d6'},
+    comboScale:[.86,.86,.80],reach:1,arcDot:arcDots(bow),knockback:0,stagger:0,crit:.10,
+    honor:['归羽','#aaf4d6'],
+    color:'#debc85',accent:'#aaf4d6',desc:'短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落',
+  },
 ] as const satisfies readonly CatalogRow[]);
 export type WeaponId = typeof catalog[number]['id'];
 export interface WeaponDef extends WeaponSpec { readonly id: WeaponId }

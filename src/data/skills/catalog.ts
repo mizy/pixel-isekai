@@ -51,7 +51,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
     recover: 0.12,
     color: '#ffb066',
     unlockHint: '去星辉魔法塔前找露娜（免费）',
-    desc: '掷出追踪锁定目标的火球（每级 +2 伤害）',
+    desc: '低耗追踪火球，普攻收招后补射（每级 +2 伤害）',
   },
   {
     id: 'rewrite',
@@ -93,7 +93,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
     recover: 0.14,
     color: '#9be6ff',
     unlockHint: '觉醒度 Lv.2 解锁',
-    desc: '星辉护盾挡下一次伤害，并震退周围魔物',
+    desc: '星辉护盾挡下一次伤害、震退周围魔物，适合连段收招后保护自己。',
   },
   {
     id: 'gust',
@@ -107,7 +107,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
     recover: 0.1,
     color: '#a6ffd0',
     unlockHint: '觉醒度 Lv.2 解锁',
-    desc: '按住方向疾冲；不推方向时自动对准锁定目标。路径斩击，短暂无敌',
+    desc: '按住方向疾冲；不推方向时自动对准锁定目标。路径斩击，短暂无敌，可切入后接普攻。',
   },
   {
     id: 'crescent',
@@ -122,7 +122,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
     recover: 0.18,
     color: '#bfe9ff',
     unlockHint: 'Lv.2 · 需装备剑、双刃或长枪',
-    desc: '大范围扇形斩击，重击退与长顿帧',
+    desc: '大范围扇斩，重击退与长顿帧。适合疾风步切入后接连段。',
   },
   {
     id:'parry', name:'盾反', short:'盾反', icon:5, mp:0, cooldown:2, windup:0, recover:0.2,
@@ -132,13 +132,13 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
   {
     id:'dodge', name:'闪避', short:'闪避', icon:11, mp:0, cooldown:1.8, windup:0, recover:0.16,
     color:'#adebff', unlockHint:'通用 · 无武器限制',
-    desc:'按方向闪避，静止时后撤。无敌 0.30 秒，无伤害。',
+    desc:'按方向闪避，静止时后撤。无敌 0.30 秒，不耗魔、无伤害。',
   },
   {
     id:'frost', level:3, presentation:'ice', name:'冰环', short:'冰环', icon:2,
     mp:7, cooldown:7, windup:0.12, recover:0.16, color:'#93eaff',
     unlockHint:'角色 Lv.3 解锁',
-    desc:'寒气冻住近身敌人，首领只受伤害。无需武器。',
+    desc:'冻住近身小怪，首领只受伤害。无需武器，可接闪避脱离。',
   },
   {
     id:'stone', name:'飞石术', short:'飞石', icon:24,

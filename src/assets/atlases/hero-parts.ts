@@ -79,7 +79,60 @@ const blades = Object.freeze({
 
 // Optional authored grip pixels, relative to the same 15×46 cell as the default bow.
 type BowArt = Readonly<{rows:readonly string[]; palette:Readonly<Record<string,string>>; tipLength:number}>;
-const bowArt:Readonly<Partial<Record<WeaponId,BowArt>>> = Object.freeze({});
+const bowArt:Readonly<Partial<Record<WeaponId,BowArt>>> = Object.freeze({
+  reed_shortbow: {
+    rows: [
+      '...............',
+      '...............',
+      '...............',
+      '...............',
+      '...............',
+      '...............',
+      '...............',
+      '..oao..........',
+      '.oLbdo.........',
+      '..olBdo........',
+      '..qolbdo.......',
+      '..q...olbdo....',
+      '..q....oLbdo...',
+      '..q.....olbdo..',
+      '..q.....olBdo..',
+      '..q.....olBdo..',
+      '..q.....olBdo..',
+      '..q....olbdo...',
+      '..q....olbdo...',
+      '..q...olBdo....',
+      '..q...oabdo....',
+      '..q..oabdo.....',
+      '..q..ohTto.....',
+      '..q..ohTto.....',
+      '..q..ohhto.....',
+      '..q..ohTto.....',
+      '..q..ohTto.....',
+      '..q..oabdo.....',
+      '..q...oabdo....',
+      '..q...oLBdo....',
+      '..q....olBdo...',
+      '..q....olBdo...',
+      '..q.....olBdo..',
+      '..q.....oLBdo..',
+      '..q....olBdo...',
+      '..q....olBdo...',
+      '..q...olBdo....',
+      '..q..olBdo.....',
+      '..olBdo........',
+      '.olBdo.........',
+      '..oao..........',
+      '...............',
+      '...............',
+      '...............',
+      '...............',
+      '...............',
+    ],
+    palette: {"o": "#332535", "d": "#80533e", "b": "#b67b46", "B": "#c49253", "l": "#edbd76", "L": "#ffe0a2", "q": "#e1d6ac", "t": "#244c55", "T": "#3b8180", "h": "#80bfad", "a": "#ce9f5a"},
+    tipLength: 17,
+  },
+});
 for (const [id, art] of Object.entries(bowArt)) {
   if (weaponFamily(id)!=='bow' || art.rows.length!==46 || !(art.tipLength>0 && art.tipLength<=24) ||
       art.rows.some(row=>row.length!==15 || [...row].some(k=>k!=='.' && !Object.hasOwn(art.palette,k))) ||

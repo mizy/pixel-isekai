@@ -6,6 +6,7 @@ import { validateConfig } from '../../scripts/verify/data/config.mjs';
 import { references, validateReferences } from '../../scripts/verify/references/catalog.mjs';
 import { validateFire } from '../../scripts/verify/references/fire.mjs';
 import { validateImages } from '../../scripts/verify/assets/images.mjs';
+import { ICON_COUNT } from '../../scripts/asset-icons.mjs';
 import { validateShaders } from '../../scripts/verify/assets/shaders.mjs';
 
 const content = await loadContent();
@@ -62,7 +63,9 @@ test('技能不能与操作图标重用格位或超出图集，旧两行图集�
   await assert.rejects(icons(data.CONTROL_ICONS.attack), /duplicate action icon/);
   await assert.rejects(icons(data.ACTIVE_SKILL_BY_ID.stone.icon), /duplicate action icon/);
   // Empty cells in the last row are not available to content.
-  await assert.rejects(icons(25), /fire icon/);
+  assert.equal(data.WEAPON_BY_ID.reed_shortbow.icon,25);
+  assert.ok(![...data.ACTIVE_SKILLS,...data.WEAPONS.filter(w=>w.id!=='reed_shortbow')].some(row=>row.icon===25));
+  await assert.rejects(icons(ICON_COUNT), /fire icon/);
   await assert.rejects(icons(32), /fire icon/);
   await assert.rejects(validateImages(content, path => {
     const bytes = readFileSync(path);
