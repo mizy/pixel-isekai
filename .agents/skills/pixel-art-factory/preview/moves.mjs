@@ -16,6 +16,10 @@ const names={
 const lease=createAssetLibrary().acquire();
 const {actors}=await lease.ready;
 const query=new URLSearchParams(location.search);
+const back=new URLSearchParams(query);
+back.delete('moves');
+back.delete('weapon');
+$('header a').href='./index.html?'+back;
 weapon.replaceChildren(...WEAPONS.map(w=>new Option(w.name,w.id)),new Option('星辉法杖','relic'));
 weapon.value=Array.from(weapon.options).some(o=>o.value===query.get('weapon'))?query.get('weapon'):'iron_sword';
 let clips=[],elapsed=0,span=0,chosen=-1,playing=true,bones=false,raf,last=performance.now();
@@ -45,12 +49,51 @@ function select(stage=-1){
     span+=duration;
   });
   time.max=span;
+  $('#ticks').replaceChildren(...clips.map(c=>{
+    const marker=document.createElement('i');
+    marker.style.left=((c.start+c.contact)/span*100)+'%';
+    return marker;
+  }));
   $('#type').textContent=weapon.selectedOptions[0].text+'  /  '+(def?'普攻':'遗物施法');
   render();
 }
 function active(){return clips.find(m=>elapsed<m.start+m.duration)??clips.at(-1)}
+function poseAt({start,stage,spell,duration,contact},t){
+  return {sheets:actors,...battlePose({
+    dir:dir.value,phase:0,moving:false,animT:0,hurtT:0,flashT:0,attackStage:stage,
+    attackT:spell?0:duration-t,attackDur:duration,attackHitAt:contact,attackElapsed:t,castT:spell?duration-t:0,
+  },{time:start+t,weapon:spell?undefined:weapon.value,starStaff:spell?.presentation,
+    pending:spell && t<contact ? {t:contact-t,windup:contact}:null})};
+}
+// Tint the complete silhouette once so overlapping limbs don't accumulate opacity.
+const shadow=document.createElement('canvas').getContext('2d');
+function overlay(clip,t,origin,scale){
+  if(shadow.canvas.width!==canvas.width || shadow.canvas.height!==canvas.height){
+    shadow.canvas.width=canvas.width;
+    shadow.canvas.height=canvas.height;
+  }
+  const {width,height}=canvas;
+  shadow.setTransform(ctx.getTransform());
+  shadow.imageSmoothingEnabled=false;
+  ctx.save();
+  ctx.resetTransform();
+  ctx.globalAlpha=.38;
+  for(const [offset,color] of [[-.05,'#77edff'],[.05,'#ffb960']]){
+    const sample=t+offset;
+    if(sample<0 || sample>=clip.duration)continue;
+    shadow.clearRect(0,0,width,height);
+    drawActor(shadow,0,origin.x,origin.y,poseAt(clip,sample),scale);
+    shadow.save();
+    shadow.globalCompositeOperation='source-in';
+    shadow.fillStyle=color;
+    shadow.fillRect(0,0,width,height);
+    shadow.restore();
+    ctx.drawImage(shadow.canvas,0,0);
+  }
+  ctx.restore();
+}
 function render(){
-  const clip=active(),{start,contact,duration,stage,spell}=clip;
+  const clip=active(),{start,contact,duration}=clip;
   const t=elapsed-start;
   const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(3,devicePixelRatio);
   if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
@@ -58,11 +101,8 @@ function render(){
   }
   ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
   const origin={x:w/2,y:h*.8},scale=Math.min(h*.74,w*.36)/(ACTOR_ATLAS.heroWidth*ACTOR_ATLAS.zoomFactor);
-  const pose={sheets:actors,...battlePose({
-    dir:dir.value,phase:0,moving:false,animT:0,hurtT:0,flashT:0,attackStage:stage,
-    attackT:spell?0:duration-t,attackDur:duration,attackHitAt:contact,attackElapsed:t,castT:spell?duration-t:0,
-  },{time:elapsed,weapon:spell?undefined:weapon.value,starStaff:spell?.presentation,
-    pending:spell && t<contact ? {t:contact-t,windup:contact}:null})};
+  if(!$('#legend').hidden)overlay(clip,t,origin,scale);
+  const pose=poseAt(clip,t);
   drawActor(ctx,0,origin.x,origin.y,pose,scale);
   const live=sampleActorRig(actors,0,pose,origin,scale)?.live;
   if(bones&&live){
@@ -77,6 +117,7 @@ function render(){
     for(const pt of Object.values(j))if(pt)ctx.fillRect(pt.x-2,pt.y-2,4,4);
   }
   for(const c of clips)c.button.classList.toggle('active',c===clip);
+  clip.button.style.setProperty('--progress',Math.min(100,100*t/duration)+'%');
   const ms=x=>Math.round(x*1000);
   $('h1').textContent=clip.label;
   $('#phase').textContent=Math.abs(t-contact)<1/120?'出手':t<contact?'起势':'收势';
@@ -91,6 +132,12 @@ $('#play').onclick=()=>play(!playing);
 $('#step').onclick=()=>seek(elapsed+1/60);
 $('#prev').onclick=()=>seek(elapsed-1/60);
 $('#contact').onclick=()=>{const c=active();seek(c.start+c.contact)};
+$('#ghost').onclick=()=>{
+  const legend=$('#legend');
+  legend.hidden=!legend.hidden;
+  $('#ghost').setAttribute('aria-pressed',String(!legend.hidden));
+  render();
+};
 $('#bones').onclick=e=>{bones=!bones;e.target.setAttribute('aria-pressed',String(bones));render()};
 time.oninput=()=>seek(Number(time.value));
 dir.onchange=render;

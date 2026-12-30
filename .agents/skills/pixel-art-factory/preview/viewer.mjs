@@ -54,6 +54,11 @@ function setup() {
 }
 function select() {
   item = lib.items[asset.selectedIndex];
+  const review = new URLSearchParams(args);
+  review.set('asset', item.id);
+  review.delete('fight');
+  review.delete('audit');
+  $('header a').href = './moves.html?' + review;
   game = false;
   duel.disabled = !item.duel && !item.source?.resident;
   fight = duel.disabled ? null : replayView(canvas, { ...lib, replay: item.duel ?? lib.replay }, item.skin);
