@@ -1,3 +1,4 @@
+import { createEliteDust } from './eliteDust';
 import { paintProtection } from './protection';
 import { clothingLook, wildKind } from '../../data';
 import { wildWarning } from './wildWarning';
@@ -61,6 +62,7 @@ export function createActorPainting(
     | 'pickups'
   >,
 ) {
+  const eliteDust = createEliteDust();
   const castFrame = createCastFrames();
 
   function renderDepthEntities(
@@ -181,8 +183,8 @@ export function createActorPainting(
     });
     list.sort((a, b) => a.y - b.y);
     for (const d of list) d.draw();
-    // Draw on both Canvas and GPU overlay after depth ordering: dense
-    // foliage cannot hide the danger radius or the explicit action prompt.
+    // Draw on both Canvas and GPU overlay after depth ordering: keep the windup
+    // visible even in dense foliage.
     for (const m of monsters) {
       if (wildKind(m.kind)) {
         wildWarning(ctx,m.kind,m,camX,camY,session.world.isSolidAt);
@@ -201,21 +203,7 @@ export function createActorPainting(
       const zone=eliteZone(m);
       const x=zone.x-camX,y=zone.y-camY;
       const progress = Math.max(0, Math.min(1, 1 - m.eliteWindup / ELITE_STRIKE.windup));
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x, y, zone.radius, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(239,93,67,0.18)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#ffb675';
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x, y, zone.radius - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#ff634e';
-      ctx.stroke();
-      UI.drawText(ctx, zone.label, x, y + zone.radius + 2, 10, '#ffe4a2', 'center', 800);
-      ctx.restore();
+      eliteDust(ctx,x,y,zone.radius,progress,session.lowDetail);
     }
   }
 
@@ -305,37 +293,15 @@ export function createActorPainting(
     });
   }
 
-  /** 自动锁定目标：金色准星 + 高亮血条 + 名称 */
+  /** 高亮血条与名称标识锁定目标，保留角色周围的动作空间。 */
   function renderLockOn(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     const t = session.lockTarget;
     if (!t || t.dead) return;
     const sx = Math.round(t.x - camX);
     const sy = Math.round(session.monsterCenterY(t) - camY);
     if (sx < -48 || sx > session.viewW + 48 || sy < -48 || sy > session.viewH + 48) return;
-    const pulse = 0.5 + 0.5 * Math.sin(session.time * 7);
-    const rr = t.kind === 'goblin_king' ? 26 : 15;
-    ctx.strokeStyle = `rgba(255,212,90,${(0.7 + 0.3 * pulse).toFixed(2)})`;
-    ctx.lineWidth = 2;
-    const L = 6;
-    for (const [ox, oy, dx, dy] of [
-      [-rr, -rr, 1, 1],
-      [rr, -rr, -1, 1],
-      [-rr, rr, 1, -1],
-      [rr, rr, -1, -1],
-    ] as [number, number, number, number][]) {
-      ctx.beginPath();
-      ctx.moveTo(sx + ox + dx * L, sy + oy);
-      ctx.lineTo(sx + ox, sy + oy);
-      ctx.lineTo(sx + ox, sy + oy + dy * L);
-      ctx.stroke();
-    }
-    // 首领已有常驻阶段血条，仅保留锁定框，避免挡住王冠和重砸预警。
     if (t.kind === 'goblin_king' && t.bossActive) return;
-    ctx.fillStyle = `rgba(255,232,154,${(0.75 + 0.25 * pulse).toFixed(2)})`;
-    const ay = sy - rr - 14 - Math.round(pulse * 2);
-    ctx.fillRect(sx - 1, ay - 4, 3, 3);
-    ctx.fillRect(sx - 3, ay - 1, 7, 3);
-    ctx.fillRect(sx - 1, ay + 2, 3, 3);
+    const rr = t.kind === 'goblin_king' ? 26 : 15;
     const bw = t.kind === 'goblin_king' ? 44 : 28;
     const bx = sx - Math.floor(bw / 2);
     const by = sy - rr - 8;

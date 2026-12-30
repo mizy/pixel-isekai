@@ -293,7 +293,33 @@ test('actor overlay pass skips procedural monsters while the Canvas fallback dra
   assert.equal(heroDrawn, 1);
 });
 
-test('elite warning is painted once on both Canvas and GPU overlays at the exact hit radius', () => {
+test('elite windups follow locked feet on Canvas and GPU without reticles, progress arcs or instructions', () => {
+  const sheets=[];
+  const doc={ createElement() {
+    const sheet={getContext:()=>({
+      createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+      putImageData:img=>{sheet.pixels=img.data;},
+    })};
+    sheets.push(sheet);
+    return sheet;
+  }};
+  function capture(record) {
+    const marks=[],stack=[];
+    let offset=null;
+    const c=record.ctx;
+    const view=new Proxy(c,{get(ctx,key){
+      if(key==='canvas')return {ownerDocument:doc};
+      if(key==='save')return ()=>stack.push(offset);
+      if(key==='restore')return ()=>{offset=stack.pop();};
+      if(key==='translate')return (x,y)=>{offset=[x,y];};
+      if(key==='drawImage')return (img,...args)=>{
+        if(sheets.includes(img))marks.push({center:stack.at(-1),at:offset,bounds:args.slice(-4)});
+        ctx.drawImage(img,...args);
+      };
+      return ctx[key];
+    }});
+    return {view,marks};
+  }
   const elite = monster('goblin', { name: '山贼头目', targetX:CAM_X+231,targetY:CAM_Y+125,role: 'normal', elite: true, eliteWindup: 0.45, x: CAM_X + 220, y: CAM_Y + 120 });
   const normal = monster('goblin', { role: 'normal', elite: false, eliteWindup: 0.45, x: CAM_X + 80, y: CAM_Y + 80 });
   const dead = monster('goblin', { role: 'normal', elite: true, dead: true, eliteWindup: 0.45 });
@@ -307,19 +333,32 @@ test('elite warning is painted once on both Canvas and GPU overlays at the exact
   const painter = createActorPainting(session);
   for (const overlay of [true, false]) {
     const record = recorder();
-    painter.renderDepthEntities(record.ctx, CAM_X, CAM_Y, overlay);
+    const {view,marks}=capture(record);
+    painter.renderDepthEntities(view, CAM_X, CAM_Y, overlay);
+    assert.equal(sheets.length,1);
+    assert.ok(sheets[0].pixels.some((v,i)=>i%4===3&&v>0));
+    const centers=[...new Set(marks.map(m=>m.center))];
+    assert.deepEqual(centers,[[231,125],[190,120]]);
+    for(const center of centers){
+      const r=center[0]===231?17:26;
+      const group=marks.filter(m=>m.center===center);
+      assert.ok(group.length>10);
+      for(const {at:[x,y],bounds:[,,w,h]} of group)assert.ok(Math.hypot(x,y)+Math.hypot(w,h)/2<=r+1e-7);
+    }
+    assert.equal(record.calls.arcs.some(([x,y])=>y>=120&&[190,220,231].includes(x)),false);
+    assert.equal(record.calls.texts.some(([s])=>s==='蓄力重击 · 闪避'||s==='落刀 · 离开'),false);
+    const lines=[];
+    record.ctx.stroke=()=>lines.push(1);
     painter.renderLockOn(record.ctx, CAM_X, CAM_Y);
-    assert.equal(record.calls.texts.filter(([s]) => s === '蓄力重击 · 闪避').length, 1);
+    assert.deepEqual(lines,[]);
     assert.equal(record.calls.texts.filter(([s]) => s === '山贼头目').length, 1);
-    assert.deepEqual(record.calls.arcs.filter(([x,y,r]) => x===190 && y===120 && r===26), [[190,120,26,0,Math.PI*2]]);
-    assert.equal(record.calls.texts.filter(([s])=>s==='落刀 · 离开').length,1);
-    assert.deepEqual(record.calls.arcs.filter(([x,y,r])=>x===231&&y===125&&r===17),[[231,125,17,0,Math.PI*2]]);
-    assert.equal(record.calls.arcs.some(([x,y,r])=>x===220&&y===120&&r===26),false);
   }
   elite.eliteWindup = 0;
   session.monsters[3].eliteWindup=0;
   const after = recorder();
-  painter.renderDepthEntities(after.ctx, CAM_X, CAM_Y, true);
+  const stopped=capture(after);
+  painter.renderDepthEntities(stopped.view, CAM_X, CAM_Y, true);
+  assert.equal(stopped.marks.length,0);
   assert.equal(after.calls.texts.some(([s]) => s === '蓄力重击 · 闪避'||s==='落刀 · 离开'), false);
 });
 
