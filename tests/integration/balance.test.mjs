@@ -135,22 +135,20 @@ test('狼牙贴身上下界可由全部暴击分支独立复核，挥空时不�
   assert.ok(result.dps > measure(replay(fang, far, opts), values, king.hp).dps);
 });
 
-test('狼王重锁、落地接触与实际扣血分开计数，受击保护按等级和星辉余韵分界', async () => {
+test('狼王重锁、落地接触与实际扣血分开计数，防围攻不拦同一狼王的第二扑', async () => {
   const { wardMatrix } = await import('../../scripts/balance/ward.mjs');
   const rows = wardMatrix();
   assert.equal(rows.length, (1 + 2 + 3 + 96 * 4) * 3);
   assert.equal(new Set(rows.map(t=>[t.level,t.ward,t.dodge].join('/'))).size, rows.length);
   for (const t of rows) {
     assert.ok(t.ward <= Math.min(t.level-1,3));
-    const follow = t.dodge > 0 || t.ward < 2;
-    assert.deepEqual(t.locks,follow ? [0,73] : [0]);
+    assert.deepEqual(t.locks,[0,73]);
     assert.equal(t.decision.frame,73);
-    assert.equal(t.decision.remaining < 1.5,follow);
-    assert.deepEqual(t.impacts.map(i=>i.frame),follow ? [67,140] : [67]);
-    assert.deepEqual(t.impacts.map(i=>i.contact),follow ? [!t.dodge,t.dodge<2] : [true]);
-    assert.deepEqual(t.impacts.map(i=>i.loss),t.dodge===2 ? [0,0] : t.dodge===1 ? [0,16] :
-      !follow ? [16] : t.level===1 ? [16,16] : [16,0]);
-    assert.equal(t.rest,follow ? 146 : 73);
+    assert.equal(t.decision.remaining,0);
+    assert.deepEqual(t.impacts.map(i=>i.frame),[67,140]);
+    assert.deepEqual(t.impacts.map(i=>i.contact),[!t.dodge,t.dodge<2]);
+    assert.deepEqual(t.impacts.map(i=>i.loss),t.dodge===2 ? [0,0] : t.dodge===1 ? [0,16] : [16,16]);
+    assert.equal(t.rest,146);
     assert.equal(t.cd,1.95);
   }
 });

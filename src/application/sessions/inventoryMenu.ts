@@ -442,7 +442,7 @@ export function createInventoryMenu(
             : def
               ? `${def.name}：${def.unlockHint}`
               : key === 'ward'
-                ? '星辉余韵：觉醒度 Lv.2 后解锁（受击无敌 +0.25s / 点）'
+                ? '星辉余韵：觉醒度 Lv.2 后解锁（防围攻 +0.05s / 点）'
                 : '像素改写：在西北遗迹拜访艾拉后解锁';
       session.setPanelMsg(lockMsg);
       session.audio.play('menu');

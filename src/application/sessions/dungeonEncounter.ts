@@ -255,7 +255,7 @@ export function createDungeonEncounter(
     } else if (effect?.kind === 'volley') {
       const make = (i: number) => volleyOrb(m, i, effect.count, session.rng.combat());
       const batch = session.entities.spawnProjectiles
-        ? session.entities.spawnProjectiles(effect.count, make)
+        ? session.entities.spawnProjectiles(effect.count, make, m)
         : Array.from({ length: effect.count }, (_, i) => session.entities.projectile(make(i)));
       if (!batch) return;
       session.flight.append(...batch);

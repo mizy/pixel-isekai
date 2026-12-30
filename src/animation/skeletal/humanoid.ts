@@ -48,6 +48,10 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     dash = a.action === 'dash',
     casting = a.action === 'cast';
   const jump = a.action === 'jump' ? a.jump : 0;
+  // Load the shoulders on ascent, lead with the torso before the blade comes down.
+  // Both endpoints meet the resting grip, including a seek straight to landing.
+  const liftWeapon = jump ? Math.sin(Math.PI * a.jumpPhase ** 1.5) ** 2 : 0;
+  const pitch = jump * (a.jumpPhase - 0.4);
   const motion = combatMotion(p, a);
   const swing = motion?.load ?? 0;
   const run = active && p.sprint;
@@ -57,7 +61,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const beat = active ? Math.sin(cycle) : 0;
   const charge = casting ? Math.sin(Math.PI * a.cast) : 0;
   const recoil = Math.min(1, Math.max(0, a.hurt));
-  const lean = (dash ? 0.44 : run ? 0.17 : 0) + swing * 0.2 - recoil * 0.19 - kick * .19;
+  const lean = (dash ? 0.44 : run ? 0.17 : 0) + pitch * 0.7 + swing * 0.2 - recoil * 0.19 - kick * .19;
   const rise = jump * 43 + charge * 3 + (active ? (run ? 4 : 2) * Math.abs(beat) : breath * 0.75);
   const slip = a.action === 'dodge' ? (motion?.weight ?? 0) : 0;
   const root: Joint = { x: 48 - slip * (side ? 8 : 11), y: 94, angle: 0 };
@@ -165,7 +169,8 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     paint(name + '-sleeve', joint.upper, joint.shoulder);
     if (p.weapon && !casting && (closest || WEAPON_BY_ID[p.weapon]?.family === 'fist' || p.weapon === 'gale_dualblade')) {
       const blade = facing.weapons[p.weapon];
-      const angle = motion?.blade ?? (jump ? a.jumpPhase * 2 * Math.PI : dash ? 2.8 : side ? 2.2 : 2.35);
+      const grip = side ? 2.2 : 2.35;
+      const angle = motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
       // Project the blade toward the camera when the arc would cut through the floor.
       const length = blade.tipLength ?? blade.pivotY;
       const descent = -Math.cos(angle) * length;

@@ -46,7 +46,8 @@ export function createEntities(arena: CpuArena, generation = () => 0, sprites?: 
   }
   // Hold the full batch while its factory consumes combat RNG. No partial
   // volley is visible to the scene or to a nested spawn.
-  function spawnProjectiles(count: number, make: (index: number) => Projectile) {
+  const volleys = new WeakMap<Projectile, { source: Monster }>();
+  function spawnProjectiles(count: number, make: (index: number) => Projectile, source?: Monster) {
     if (!canSpawnProjectiles(count)) return null;
     const scene = generation();
     reserved += count;
@@ -62,7 +63,12 @@ export function createEntities(arena: CpuArena, generation = () => 0, sprites?: 
       reserved -= count;
     }
     if (disposed || generation() !== scene || !canSpawnProjectiles(count)) return null;
-    return batch.map(projectile);
+    const live = batch.map(projectile);
+    if (source) {
+      const volley = { source };
+      for (const shot of live) volleys.set(shot, volley);
+    }
+    return live;
   }
   let monsterPeak = 0,
     projectilePeak = 0;
@@ -89,6 +95,7 @@ export function createEntities(arena: CpuArena, generation = () => 0, sprites?: 
     canSpawnProjectiles,
     reserveFire,
     spawnProjectiles,
+    volleyOf: (shot: Projectile) => volleys.get(shot),
     resetRun() {
       exits.clear();
       monsters.resetRun();

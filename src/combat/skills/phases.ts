@@ -1,6 +1,5 @@
 export function interruptSwing(skill: 'jump_slash' | 'gust', invulnT: number, airborne = false) {
-  // 独立跳跃不增加无敌；只有空中按普攻触发的跳攻沿用原有短暂保护。
-  const protection = airborne ? 0 : skill === 'jump_slash' ? 0.45 : 0.36;
+  const protection = skill === 'gust' && !airborne ? 0.36 : 0;
   return Object.freeze({
     invulnT: Math.max(invulnT, protection),
     attackT: 0,

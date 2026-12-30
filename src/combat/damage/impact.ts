@@ -81,7 +81,7 @@ export function barrierImpact(invulnT: number) {
 
 export function playerImpact(
   player: Defense & SkillPoint & { readonly level: number },
-  ward: number, from: (SkillPoint & {readonly kind?:string}) | null,
+  _ward: number, from: (SkillPoint & {readonly kind?:string}) | null,
   hit: Readonly<{ blocked?: 'barrier' | 'starlight' | null; lethal: boolean }>,
 ) {
   if (hit.blocked === 'barrier')
@@ -98,7 +98,7 @@ export function playerImpact(
   }
   return {
     kind: 'hurt', lethal: hit.lethal,
-    timers: { invulnT: (player.level >= 2 ? 1.25 : 0.95) + ward * 0.25, hurtT: 0.26, flashT: 0.16 },
+    timers: { invulnT: 0, hurtT: 0.26, flashT: 0.16 },
     displacement: from ? push(from, player, from.kind==='thread_soldier'?18:9) : null,
   } as const;
 }

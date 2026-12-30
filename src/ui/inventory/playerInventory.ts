@@ -192,7 +192,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const wardUnlocked = p.level >= 2;
   const ward = facts.skill('ward');
   const step = facts.skill('step');
-  const wardBonus = (0.3 + ward.rank * 0.25).toFixed(2);
+  const wardBonus = (0.2 + ward.rank * 0.05).toFixed(2);
   const rankOf = (id: ActiveSkillId): number => facts.skillRank(id);
   // Keep text with the selected skill. Adding or moving a slot must not give
   // another technique's upgrade preview (or an undefined label).
@@ -255,7 +255,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       '星辉余韵',
       5,
       wardUnlocked ? '被动 · 已觉醒' : '觉醒 Lv.2 解锁',
-      wardUnlocked ? `受击无敌 +${wardBonus}s（每点 +0.25s）` : '觉醒度 Lv.2 解锁（受击无敌 +0.3s）',
+      wardUnlocked ? `防围攻 ${wardBonus}s（每点 +0.05s）` : '觉醒度 Lv.2 解锁（防围攻 0.20s）',
       { kind: 'passive', equippedSlot: -1, upgradeHint:'无敌 +0.25 秒' },
     ),
     inventorySkillRow(

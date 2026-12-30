@@ -235,12 +235,12 @@ function round(spec, cat, recording, selectTarget, profile, diagnose) {
     units.push(add);
     event('echo', a, add);
   }
-  function launch(a, shot) {
+  function launch(a, shot, attack = {}) {
     if (!g.capacity(1)) {
       event('capacity', a, null, 'projectiles');
       return;
     }
-    g.shots.push({ trail: 0, ...shot, source: a, practice:a.fighter?.shotAction(shot) });
+    g.shots.push({ trail: 0, ...shot, attack, source: a, practice:a.fighter?.shotAction(shot) });
     event('launch', a, null, shot.kind);
   }
   const sweep = C.createProjectileSweep((m) => m.id);
@@ -282,7 +282,7 @@ function round(spec, cat, recording, selectTarget, profile, diagnose) {
         p.dmg,
         { crit: p.crit, kb: fire ? 3 : 0, practice:p.practice },
         fire ? (p.element ?? 'fire') : 'sword',
-        true,
+        p.attack,
       );
     }
     if (contact || step.life <= 0) {

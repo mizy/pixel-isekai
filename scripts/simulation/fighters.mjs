@@ -48,7 +48,7 @@ export function battleHost(g) {
       },
       flight: {
         append(...batch) {
-          for (const shot of batch) g.launch(a, shot);
+          for (const shot of batch) g.launch(a, shot, batch);
         },
         retain(keep) {
           g.shots = g.shots.filter((p) =>
@@ -76,7 +76,7 @@ export function battleHost(g) {
     let dmg;
     if (b.human) {
       const guard = b.shield === 'guard';
-      const receipt = b.fighter.receive(raw, projectile ? null : a);
+      const receipt = b.fighter.receive(raw, projectile ? null : a, a, typeof projectile === 'object' ? projectile : undefined);
       Object.assign(b, b.fighter.read());
       if (!receipt) return null;
       if (receipt.kind === 'parry') {

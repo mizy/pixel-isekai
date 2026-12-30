@@ -103,7 +103,7 @@ test('windup clears before execution, then jump lands against a wall in the same
     session.startJumpSlash(target);
     assert.equal(session.jump.tx, 13);
     active.pop(); // The locked enemy leaves before the landing.
-    assert.equal(player.invulnT, 0.45);
+    assert.equal(player.invulnT, 0);
     session.skillRank = () => 3;
   };
   session.activeCollision = () => ({
@@ -259,4 +259,58 @@ test('冰环按落点检墙、边界外无伤、重复对象只一次、各类�
   assert.deepEqual(log.map(([,m,dmg,source,o])=>[m,dmg,source,o.stun,o.kb]),[
     [enemy,9,'ice',1.6,0], ...bosses.map(m=>[m,9,'ice',0,0]),
   ]);
+});
+
+test('跳斩分步推进，空中不结算，落地只打一次，取消后不补位', () => {
+  const target=monster(78);
+  const {session,player,names}=fixture([target,target]);
+  session.startJumpSlash(target);
+  let previous=0;
+  for(let i=0;i<16 && session.jump;i++){
+    session.updateCombat(1/60);
+    assert.ok(player.x>=previous && player.x-previous<8);
+    if(i===5) assert.ok(Math.abs(player.x-29)<1e-6);
+    if(session.jump) assert.ok(!names().includes('damage'));
+    previous=player.x;
+  }
+  assert.equal(player.x,58);
+  session.updateCombat(1/60);
+  assert.equal(names().filter(n=>n==='damage').length,1);
+  session.startJumpSlash(null);
+  session.updateCombat(0.06);
+  const mid=player.x;
+  session.cancelJump();
+  session.updateCombat(0.3);
+  assert.equal(player.x,mid);
+  assert.equal(names().filter(n=>n==='damage').length,1);
+});
+
+test('防围攻按目标独立，星辉余韵三级 21 帧到期，清场释放来源',()=>{
+  const a=combat.createBattleActions(), b=combat.createBattleActions(), source={}, other={}, token={};
+  assert.equal(a.firstContact(token),true);
+  assert.equal(a.firstContact(token),false);
+  assert.equal(b.firstContact(token),true);
+  a.injuredBy(source,3);
+  for(let i=0;i<20;i++)a.advanceProtection(1/60);
+  assert.ok(a.crowdProtected(other) && !b.crowdProtected(other));
+  a.advanceProtection(1/60);
+  assert.equal(a.crowdProtected(other),false);
+  a.injuredBy(source,3);
+  a.dispose();
+  assert.equal(a.crowdProtected(other),false);
+  assert.equal(a.firstContact({}),false);
+});
+
+test('空跳最后一帧补攻击只走剩余行程，不会瞬移整段',()=>{
+  const {session,player}=fixture();
+  session.activeCollision=()=>({
+    isSolidAt:()=>false,
+    moveWithCollision(p,dx,dy){p.x+=dx;p.y+=dy;},
+  });
+  assert.ok(session.startJump());
+  session.updateCombat(0.31);
+  assert.ok(session.armJumpAttack());
+  session.updateCombat(1/60);
+  assert.ok(player.x>0 && player.x<4);
+  assert.equal(player.invulnT,0);
 });

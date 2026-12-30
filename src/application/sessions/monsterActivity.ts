@@ -82,7 +82,7 @@ export function createMonsterActivity(
       if (shots?.length) {
         const volley = session.entities.spawnProjectiles(shots.length, index => ({
           ...shots[index]!, trail:0, owner:'enemy', kind:m.kind==='ruin_acolyte'?'shard':'orb', dmg:m.dmg,
-        }));
+        }), m);
         if (volley) { session.flight.append(...volley); actions.emitted(); }
       }
       if (turn.hit && (m.kind !== 'forest_wolf' || Math.hypot(m.x-m.targetX,m.y-m.targetY)<0.1))

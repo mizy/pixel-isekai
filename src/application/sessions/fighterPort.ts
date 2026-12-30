@@ -7,7 +7,7 @@ type Services = {
   equipment: Pick<PlayState['equipment'], 'sword' | 'sheathed' | 'kit' | 'boots' | 'tone'>;
   audio: Pick<PlayState['audio'], 'play' | 'battle'>;
   input: Pick<PlayState['input'], 'axis' | 'isSprinting'>;
-  entities: Pick<PlayState['entities'], 'spawnProjectiles' | 'canSpawnProjectiles' | 'reserveFire'> & {
+  entities: Pick<PlayState['entities'], 'volleyOf' | 'spawnProjectiles' | 'canSpawnProjectiles' | 'reserveFire'> & {
     monsterActions(
       m: Monster,
     ): Pick<NonNullable<ReturnType<PlayState['entities']['monsterActions']>>, 'rewrite'|'parried'> | null;

@@ -22,6 +22,7 @@ export type Jump = Readonly<{
   color: string;
   accent: string;
   kind?: 'jump_slash';
+  travelTime?: number;
   sx?: number;
   sy?: number;
 }>;
@@ -42,7 +43,13 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let jump: Readonly<Jump> | null = null;
   let dash: Readonly<Dash> | null = null;
   const contacts = new Set<Monster>();
+  // One defender owns its receipts. A volley shares a token even across ticks.
+  let resolved = new WeakSet<object>();
+  let initiator: object | null = null, crowdTime = 0;
   function clear() {
+    resolved = new WeakSet();
+    initiator = null;
+    crowdTime = 0;
     lowerShield();
     history.clear();
     locked = null;
@@ -55,6 +62,20 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let closed = false;
   return Object.freeze({
     dispose() { if (!closed) { closed = true; clear(); hits = 0; } },
+    firstContact(attack: object) {
+      if (closed || resolved.has(attack)) return false;
+      resolved.add(attack);
+      return true;
+    },
+    crowdProtected(source: object) { return initiator !== null && initiator !== source; },
+    injuredBy(source: object, ward: number) {
+      if (closed || initiator) return;
+      initiator = source;
+      crowdTime = 0.2 + Math.max(0, Math.min(3, ward || 0)) * 0.05;
+    },
+    advanceProtection(dt: number) {
+      if (initiator && dt > 0 && (crowdTime -= dt) <= 1e-9) initiator = null;
+    },
     get target() { return target && locked && enrollment(target) === locked ? target : null; },
     get remaining() { return remaining; },
     get buffered() { return buffered; },
@@ -128,6 +149,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
         ...plan,
         attack: true,
         total: current.total,
+        travelTime: jumpTime,
         get t(): number { return jump === motion ? jumpTime : 0; },
       });
       jump = motion;

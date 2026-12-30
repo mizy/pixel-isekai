@@ -100,12 +100,14 @@ export function createAttackResolution(
       }
       if (hit?.kind === 'actor') {
         if (pr.owner === 'enemy') {
+          const volley = session.entities.volleyOf?.(pr);
+          if (volley && !session.actions.firstContact(volley)) continue;
           if (absorbProjectile(session)) {
             present(() => session.addFloater(p.x, p.y - 38, '屏障抵消！', '#c9b8ff'));
             present(() => session.burst(pr.x, pr.y, '#c9b8ff', 10));
             present(() => session.audio.play('explode'));
           } else {
-            session.damagePlayer(pr.dmg ?? 8, null);
+            session.damagePlayer(pr.dmg ?? 8, null, volley?.source);
             present(() => session.burst(pr.x, pr.y, '#ff8b92', 8));
           }
         } else {

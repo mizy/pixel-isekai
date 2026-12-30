@@ -97,7 +97,7 @@ function king(g, a, b) {
       }
       if (e?.kind === 'volley') {
         g.event('sound', a, null, 'fireball');
-        for (let i = 0; i < e.count; i++) g.launch(a, C.volleyOrb(a, i, e.count, g.rng.combat()));
+        for (let i = 0; i < e.count; i++) g.launch(a, C.volleyOrb(a, i, e.count, g.rng.combat()), e);
       }
       if (e?.kind === 'charge') {
         g.event('sound', a, null, 'slash');
@@ -162,7 +162,7 @@ function monster(g, a, b) {
   if (D.finishedPuppetStroke(a.fieldBoss, before, a.attackT)) g.echo(a);
   if (shots?.length && g.capacity(shots.length)) {
     for (const shot of shots)
-      g.launch(a, { ...shot, owner: 'enemy', kind: a.kind === 'ruin_acolyte' ? 'shard' : 'orb', dmg: a.dmg });
+      g.launch(a, { ...shot, owner: 'enemy', kind: a.kind === 'ruin_acolyte' ? 'shard' : 'orb', dmg: a.dmg }, shots);
     actions.emitted();
   }
   if (a.kind === 'forest_wolf' && step && distance(a, { x: a.targetX, y: a.targetY }) >= 0.1) return;

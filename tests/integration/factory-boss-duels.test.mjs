@@ -48,16 +48,20 @@ test('265 the same real hit window tests both sides of the inclusive ring bounda
 test('267 one native three-phase fight proves all four moves, including actual joins and both volleys', () => {
   const {duel,seek,impacts,reject} = battle('goblin_king','phases');
   const byKind = kind => duel.events.filter(e=>e.actor===1 && e.kind===kind);
-  assert.deepEqual([...new Set(byKind('summon').map(e=>e.tick))],[234,684]);
+  assert.deepEqual([...new Set(byKind('summon').map(e=>seek(e.tick)[1].bossPhase))],[2,3]);
   const launch = byKind('launch');
-  for (const [tick,count] of [[613,8],[919,12]]) {
+  for (const [phase,count] of [[2,8],[3,12]]) {
+    const {tick} = launch.find(e=>seek(e.tick)[1].bossPhase===phase);
     assert.equal(launch.filter(e=>e.tick===tick).length,count);
     assert.equal(seek(tick-1)[1].bossMove,'volley');
     assert.equal(seek(tick)[1].wildReaction,'volley_attack');
   }
   assert.ok(impacts.some(e=>seek(e.tick)[1].bossSlamT>0));
-  assert.ok(impacts.some(e=>e.tick===1122 && e.value===14 && seek(e.tick)[1].bossChargeT>0));
-  assert.equal(seek(1124)[1].wildReaction,'charge_stop');
+  const charge = impacts.find(e=>e.value===14 && seek(e.tick)[1].bossChargeT>0);
+  assert.ok(charge);
+  let stop = charge.tick;
+  while (stop<duel.result.ticks && seek(stop)[1].bossChargeT>0) stop++;
+  assert.equal(seek(stop)[1].wildReaction,'charge_stop');
   reject(r=>r.events.forEach(e=>{ if(e.actor===1&&e.kind==='hit')e.actor=2; }), /No hit in duel/);
   for(const kind of ['launch','summon']){
     reject(r=>{r.events=r.events.filter(e=>e.kind!==kind)},/Unverified reinforcements/);

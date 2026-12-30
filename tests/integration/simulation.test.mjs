@@ -91,7 +91,7 @@ test('真实狼王锁点、落地、护体无敌阈值与移动闪避', () => {
   assert.equal(reader.seek(67)[0].hp, chars.playerMaxHp(5, false));
   assert.equal(reader.seek(68)[1].x, 240);
   assert.equal(replay.events.filter((e) => e.kind === 'lock').length, 2);
-  assert.equal(play(duel('wolf_king', { ward: 2 })).events.filter((e) => e.kind === 'lock').length, 1);
+  assert.equal(play(duel('wolf_king', { ward: 2 })).events.filter((e) => e.kind === 'lock').length, 2);
   const dodge = play(
     duel('wolf_king', {
       input: [
@@ -337,22 +337,22 @@ test('五类武器依照真实出招时间播放，挥空不产生火花，跳�
   }
 });
 
-test('哥布林王落锤保留动作，受保护目标没有命中闪光或震动', () => {
+test('哥布林王普攻与落锤独立结算，闪光和震动只跟随实伤', () => {
   const replay = play(duel('goblin_king', { at: [235, 160] }, { at: [260, 160] }, 4));
   const { seek } = decode(replay);
   const events = (kind) => replay.events.filter((e) => e.kind === kind);
   const hits = events('hit').map((e) => e.tick);
-  assert.deepEqual(hits, [1, 122, 226]);
+  assert.deepEqual(hits, [1, 76, 122, 151, 194, 226]);
   assert.deepEqual(events('shake').map((e) => e.tick), hits);
   assert.deepEqual(events('arc').map((e) => e.tick), hits);
-  assert.deepEqual(events('shake').map((e) => e.value.magnitude), [1.95, 3, 1.95]);
+  assert.deepEqual(events('shake').map((e) => e.value.magnitude), hits.map(t=>seek(t)[1].bossSlamT>0?3:1.95));
   for (const tick of [122, 194]) {
     const before = seek(tick-1);
     const after = seek(tick);
     assert.equal(before[1].bossMove, 'slam');
     assert.equal(after[1].bossMove, null);
     assert.equal(after[1].bossSlamT, 0.25);
-    assert.equal(before[0].hp-after[0].hp, tick === 122 ? 15 : 0);
+    assert.equal(before[0].hp-after[0].hp, 15);
     assert.equal(seek(tick+16)[1].bossSlamT, 0);
   }
 });

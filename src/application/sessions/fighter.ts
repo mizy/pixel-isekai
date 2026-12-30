@@ -280,10 +280,11 @@ export function createFighter(build: Build, host: Host) {
     movement.movePlayer(dt);
     return result;
   }
-  function receive(dmg: number, from: Monster | null) {
+  function receive(dmg: number, from: Monster | null, source?: object, attack?: object) {
     if (closed || p.hp <= 0) return null;
+    if (attack && !port.actions.firstContact(attack)) return null;
     if (!from && absorbProjectile(port)) return { kind: 'absorbed' } as const;
-    const result = receiveStrike(port, dmg, from, armor, host.damageMonster);
+    const result = receiveStrike(port, dmg, from, armor, host.damageMonster, source);
     if (!result || result.kind === 'parry') return result;
     const { impact } = result;
     if (impact.kind === 'hurt') {

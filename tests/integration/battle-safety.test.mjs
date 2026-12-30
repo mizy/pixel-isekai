@@ -286,7 +286,7 @@ test('skill command reports rejection without charging and accepts exactly one w
   assert.equal(g.tryActiveSkill('fire', 0), 'inactive');
 });
 
-test('防御只抵扣有效伤害，保留最低伤害，免疫期不重复结算', t=>{
+test('防御只抵扣有效伤害，保留最低伤害，连续攻击逐次结算，主动保护期间免伤', t=>{
   const g=game(t);
   const access={level:1,sword:false,hasFireball:false,rewriteUnlocked:false};
   g.progression.grantPoints(2);
@@ -295,5 +295,36 @@ test('防御只抵扣有效伤害，保留最低伤害，免疫期不重复结�
   g.damagePlayer(8,null);
   assert.equal(g.player.hp,before-6);
   g.damagePlayer(8,null);
-  assert.equal(g.player.hp,before-6);
+  assert.equal(g.player.hp,before-12);
+  g.motion.protect(0.2);
+  g.damagePlayer(8,null);
+  assert.equal(g.player.hp,before-12);
+});
+
+test('同源可追击，短窗只拦其他攻击者，追加伤害不续窗', t=>{
+  const g=game(t), a={}, b={}, hp=g.player.hp;
+  g.damagePlayer(5,null,a);
+  g.damagePlayer(5,null,b);
+  assert.equal(g.player.hp,hp-5);
+  for(let i=0;i<11;i++)g.updateCombat(1/60);
+  g.damagePlayer(5,null,a);
+  g.damagePlayer(5,null,b);
+  assert.equal(g.player.hp,hp-10);
+  g.updateCombat(1/60);
+  g.damagePlayer(5,null,b);
+  assert.equal(g.player.hp,hp-15);
+});
+
+test('同一轮弹幕只扣一次血，独立发射可连续命中', t=>{
+  const g=game(t), source={}, hp=g.player.hp;
+  const volley=()=>g.entities.spawnProjectiles(2,()=>({
+    x:g.player.x,y:g.player.y-10,vx:1,vy:0,owner:'enemy',kind:'orb',dmg:5,life:1,trail:0,
+  }),source);
+  const [first,second]=volley();
+  for(const shot of [first,second,...volley()]){
+    g.flight.append(shot);
+    g.updateProjectiles(1/60);
+    assert.equal(g.projectiles.length,0);
+  }
+  assert.equal(g.player.hp,hp-10);
 });

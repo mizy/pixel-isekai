@@ -25,7 +25,7 @@ try {
           g.debugNewGame(2,true);
           g.debugPlay();
           g.debugSetDayHour(1,11);
-          g.progression.restore({...g.progression.read(),level,skills:{...g.skills,ward}});
+          g.progression.restore({...g.progression.read(),level,practice:{from:level,encounters:0,recent:[]},skills:{...g.skills,ward}});
           g.vitals.restore(level,false,9999,0);
           const king = g.monsters.find(m=>m.wolfKing);
           g.debugWarp((king.x-8)/16-2,(king.y-8)/16);

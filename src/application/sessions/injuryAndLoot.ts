@@ -279,10 +279,10 @@ export function createInjuryAndLoot(
     effects.forEach(present);
   }
 
-  function damagePlayer(dmg: number, from: Monster | null): void {
+  function damagePlayer(dmg: number, from: Monster | null, source?: object): void {
     const p = session.player;
     if (session.mode !== 'play') return;
-    const result = receiveStrike(session, dmg, from, kitBonus(session.gear?.read().equipment.kit).guard, damageMonster);
+    const result = receiveStrike(session, dmg, from, kitBonus(session.gear?.read().equipment.kit).guard, damageMonster, source);
     if (!result || result.kind === 'parry') return;
     const { impact } = result;
     dmg = result.dmg;

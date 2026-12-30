@@ -70,7 +70,10 @@ test('gear uses equipped pieces, mitigation, cloak, two-piece bonuses and per-ac
     magic.events.filter((e) => e.actor === 0 && e.kind === 'launch' && e.tick === firstCast.tick).length,
     3,
   );
-  const rewind = duel({ ai: 'dummy', level: 1, gear: { relics: ['ring'] } }, 'goblin_king', 20, 35);
+  // The ring needs three seconds of real history. Lv1 dies before the buffer fills.
+  const early = duel({ ai: 'dummy', level: 1, gear: { relics: ['ring'] } }, 'goblin_king', 20, 35);
+  assert.ok(early.result.ticks < 180 && !early.events.some(e=>e.kind==='heal'));
+  const rewind = duel({ ai: 'dummy', level: 2, gear: { relics: ['ring'] } }, 'goblin_king', 20, 35);
   assert.equal(rewind.events.filter((e) => e.kind === 'heal').length, 1);
   for (const gear of [
     { kit: { ...kit, armor: 2 } },

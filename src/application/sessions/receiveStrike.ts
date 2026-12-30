@@ -13,6 +13,7 @@ export function receiveStrike(
   from: Monster | null,
   armor: number,
   damageMonster: PlayState['damageMonster'],
+  source: object | null = from,
 ) {
   const p = session.player;
   const practice=session.progression?.training;
@@ -34,6 +35,7 @@ export function receiveStrike(
     }
     return { kind: 'parry' } as const;
   }
+  if (source && session.actions?.crowdProtected?.(source)) return null;
   const raw=dmg;
   if (session.actions?.shield === 'guard') dmg = Math.ceil(dmg * 0.35);
   const hit = session.vitals.damage(dmg, protectionFlags(p));
@@ -41,6 +43,7 @@ export function receiveStrike(
   if(hit.blocked) practice?.credit(practice.action(hit.blocked));
   else if(dmg<raw) practice?.credit(practice.action('shield'));
   const impact = playerImpact(p, session.skills.ward, from, hit);
+  if (source && hit.damage > 0) session.actions?.injuredBy?.(source, session.skills.ward);
   session.motion.receiveHit(impact.timers);
   return { kind: 'resolved', impact, dmg, damage: hit.damage } as const;
 }

@@ -70,8 +70,10 @@ export function createSkillPhases(
     const p = session.player;
     const plan = jumpAttackPlan(session.lockTarget);
     const landing = landJumpTarget({ x: p.x, y: p.y }, { x: plan.tx, y: plan.ty }, session.activeCollision().isSolidAt);
+    // A late press has less time to travel. Never catch up a full leap in the last tick.
+    const reach = Math.min(1, j.t / 0.2);
     const armed = session.actions.armJumpAttack({
-      sx: p.x, sy: p.y, tx: landing.x, ty: landing.y, dmg: plan.dmg, radius: plan.radius,
+      sx: p.x, sy: p.y, tx: p.x + (landing.x-p.x)*reach, ty: p.y + (landing.y-p.y)*reach, dmg: plan.dmg, radius: plan.radius,
       color: plan.color, accent: plan.accent, kind: 'jump_slash',
     });
     if (!armed) return false;
@@ -113,7 +115,8 @@ export function createSkillPhases(
       present(() => session.audio.play('land'));
       return;
     }
-    const { steps, stepX, stepY, angle } = jumpApproach({ x: p.x, y: p.y }, { x: j.tx, y: j.ty });
+    const angle = Math.atan2(j.ty - (j.sy ?? p.y), j.tx - (j.sx ?? p.x));
+    const { steps, stepX, stepY } = jumpApproach(p, { x: j.tx, y: j.ty });
     const collision = session.activeCollision();
     for (let i = 0; i < steps; i++) session.motion.displace(collision, stepX, stepY, 5);
     const cx = p.x;
@@ -266,7 +269,21 @@ export function createSkillPhases(
       if (style && session.heroCastOrigin) present(() => session.particles.charge(cast, session.heroCastOrigin(), style, session.lowDetail));
     }
 
+    session.actions.advanceProtection?.(dt);
+    const leap = session.jump;
+    const timeLeft = leap?.t ?? 0;
     if (session.actions.advanceJump(dt)) session.landJumpSlash();
+    else if (leap?.attack && timeLeft > 0 && dt > 0) {
+      // Ease toward the committed landing point using the same collision steps as landing.
+      const duration = leap.travelTime ?? leap.total;
+      const remaining = (t: number) => t * t * (3 - 2 * t);
+      const fraction = 1 - remaining(leap.t / duration) / remaining(timeLeft / duration);
+      const { steps, stepX, stepY } = jumpApproach(p, {
+        x: p.x + (leap.tx - p.x) * fraction, y: p.y + (leap.ty - p.y) * fraction,
+      });
+      const collision = session.activeCollision();
+      for (let i = 0; i < steps; i++) session.motion.displace(collision, stepX, stepY, 5);
+    }
     const step = session.actions.advanceDash(dt);
     if (step && session.dash) {
       const d = session.dash;

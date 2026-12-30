@@ -38,8 +38,9 @@ export function bossDuel(sim, item) {
     player.at = [236 - (mode === 'slam' ? 17 : 18), 150];
   } else if (kind === 'goblin_king') {
     if (!mode) return;
-    spec.seed = 25;
-    spec.seconds = 20;
+    // Enough space and time for both volleys, a confirmed charge and a late slam.
+    spec.seed = 57;
+    spec.seconds = 26;
     Object.assign(player, { at: [86,150], ai: 'human', skillSlots: 'auto', weapon: weapons.bow });
   } else {
     const key = Object.keys(D.STUDIO).find(k => D.STUDIO[k].boss === kind);

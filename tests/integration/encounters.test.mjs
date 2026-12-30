@@ -101,8 +101,8 @@ test('impact preserves immunity, tide knockback cap, stun and ward thresholds', 
     origin, 'fire', { crit: true, stun: 1 }, true);
   assert.deepEqual([boss.displacement, boss.stunT, boss.defeat], [null, null, 'boss']);
   const hurt = level => combat.playerImpact({ ...origin, level }, 2, target, { lethal: false });
-  assert.equal(hurt(1).timers.invulnT, 1.45);
-  assert.equal(hurt(2).timers.invulnT, 1.75);
+  assert.equal(hurt(1).timers.invulnT, 0);
+  assert.equal(hurt(2).timers.invulnT, 0);
   assert.equal(Math.hypot(hurt(2).displacement.dx, hurt(2).displacement.dy), 9);
   assert.equal(combat.barrierImpact(1).invulnT, 1);
 });

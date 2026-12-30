@@ -115,7 +115,7 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
         const shots=turn.shots;
         const volley=session.entities.spawnProjectiles(shots.length,i=>({
           ...shots[i]!,trail:0,owner:'enemy',kind:'shard',dmg:m.dmg,
-        }));
+        }), m);
         if(volley){session.flight.append(...volley);actions.emitted();}
       }
       if(turn.hit&&sight){

@@ -260,7 +260,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   ): number | 'queued' | null;
   addInk(amount: number, x: number, y: number): void;
   killMonster(m: Monster): void;
-  damagePlayer(dmg: number, from: Monster | null): void;
+  damagePlayer(dmg: number, from: Monster | null, source?: object): void;
   interact(target: Interactable): void;
   handleAnchorInteract(target: Interactable): void;
   say(speaker: string, portrait: number, texts: readonly string[], onDone?: () => void): void;
