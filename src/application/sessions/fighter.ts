@@ -81,22 +81,28 @@ type Build = Readonly<{
   skillSlots: readonly ActiveSkillId[];
   ranks: Partial<ProgressionSnapshot['skills']>;
   brush: boolean;
+  initial?: Readonly<{
+    hp: number; mp: number; exp: number; dir: string; fireLearned: boolean;
+    cooldowns?: Partial<Record<ActiveSkillId, number>>;
+    pages?: Readonly<{ring:number;undo:number}>;
+  }>;
 }>;
 
 // Detached combatant. The arena owns opponents, terrain, projectiles and the
 // recording. The same commands as adventure mode own all player state.
 export function createFighter(build: Build, host: Host) {
   const { level, weapon, brush, gear } = build;
-  const pages = gear?.relics?.length ? createPages() : undefined;
-  pages?.restore(gear?.relics);
+  const initial = build.initial;
+  const pages = gear?.relics?.length || initial?.pages ? createPages() : undefined;
+  pages?.restore(gear?.relics, initial?.pages);
   const {guard:armor,hp:equipmentHp} = kitBonus(gear?.kit);
   if (!brushAvailable(level, gear?.tone)) throw Error('Locked brush tone');
-  const access = { level, family: weapon.family, sword: true, hasFireball: true, rewriteUnlocked: brush };
+  const access = { level, family: weapon.family, sword: true, hasFireball: initial?.fireLearned ?? true, rewriteUnlocked: brush };
   const activeSkillUnlocked = (id: ActiveSkillId) => skillUnlocked(ACTIVE_SKILL_RANK_KEY[id], access);
   const slots = build.skillSlots.length ? combatSlots(build.skillSlots) : [];
   if (
     build.skillSlots.length !== slots.length ||
-    slots.some((id, i) => id !== build.skillSlots[i] || !activeSkillUnlocked(id))
+    slots.some((id, i) => id !== build.skillSlots[i] || (!initial && !activeSkillUnlocked(id)))
   )
     throw Error('Invalid or locked skill slots');
   const arena = createCpuArena(4096);
@@ -104,6 +110,7 @@ export function createFighter(build: Build, host: Host) {
   const { player: p, motion, progression, vitals, cooldowns } = runtime.reset(build);
   progression.restore({
     level,
+    exp: initial?.exp,
     practice: build.practice,
     skillPoints: 0,
     skillSlots: slots.length ? slots : DEFAULT_SKILL_SLOTS,
@@ -111,7 +118,14 @@ export function createFighter(build: Build, host: Host) {
   });
   const { skills } = progression.read();
   const skillSlots = Object.freeze(slots);
-  vitals.restore(level, !!gear?.cloak, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, equipmentHp);
+  vitals.restore(level, !!gear?.cloak, initial?.hp ?? Number.MAX_SAFE_INTEGER, initial?.mp ?? Number.MAX_SAFE_INTEGER, equipmentHp);
+  if (initial) {
+    if (!motion.face(initial.dir as keyof typeof DIR_VEC)) motion.face('down');
+    for (const id of Object.keys(ACTIVE_SKILL_RANK_KEY) as ActiveSkillId[]) {
+      const seconds = initial.cooldowns?.[id];
+      if (seconds) cooldowns.start(id, seconds);
+    }
+  }
   const skillRank = (id: ActiveSkillId) => skills[ACTIVE_SKILL_RANK_KEY[id]];
   const particles = createParticleCloud(arena, 32);
   let equipped = build.weaponRecord && { ...build.weaponRecord, id: weapon.id, life: Symbol() };

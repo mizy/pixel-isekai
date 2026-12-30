@@ -1,3 +1,4 @@
+import { monitor } from './diagnosis.mjs';
 import { battleHost } from './fighters.mjs';
 import { profiles, newMind } from './human.mjs';
 import { combat as C, data as D, world, createRandomStreams } from './rules.mjs';
@@ -20,7 +21,7 @@ function deploy(spec, map, rng, cat) {
             'count',
             'at',
             'ai',
-            'input',
+            'input', 'saved',
             'level',
             'gear',
             'practice',
@@ -64,7 +65,7 @@ function deploy(spec, map, rng, cat) {
     const point = map.spot(x, y, units, !!s.at && !i);
     const imitates=s.type==='faceless_puppet'||s.type==='unfinished_self';
     const hero=imitates&&rows.find(row=>row.team!==team&&row.s.type==='hero');
-    const actor = createUnit(s, units.length, team, point, rng, cat,imitates?D.imitationStance(hero?.s?.weapon):undefined);
+    const actor = createUnit(s, units.length, team, point, rng, cat,imitates?D.imitationStance(hero?.s?.saved?.equipment?.weapon ?? hero?.s?.weapon):undefined);
     if (map.studio && D.STUDIO[map.studio].boss === actor.fieldBoss) {
       actor.aggroR = D.studioChallenge(map.studio).aggroR;
       if (actor.imitation) actor.name += ' · ' + actor.imitation;
@@ -157,7 +158,8 @@ function record() {
   }
   return { capture, keys, frames };
 }
-function round(spec, cat, recording, selectTarget, profile) {
+function round(spec, cat, recording, selectTarget, profile, diagnose) {
+  const observer=diagnose?monitor(hz):null;
   if (Object.keys(spec).some((k) => !['map', 'seed', 'seconds', 'ffa', 'units', 'props'].includes(k)))
     throw Error('Unknown scenario option');
   const seed = integer(spec.seed ?? 1, 0, 4294967295, 'seed');
@@ -182,6 +184,7 @@ function round(spec, cat, recording, selectTarget, profile) {
   const bodyEvents=[];
   if(recording)physics.on(fact=>bodyEvents.push({frame:g.tick,...fact}));
   function event(kind, a, b, value) {
+    observer?.event(g.tick,kind,a.id,b?.id,value);
     if (recording) events.push({ tick: g.tick, kind, actor: a.id, target: b?.id, value });
   }
   function choose(a) {
@@ -293,6 +296,7 @@ function round(spec, cat, recording, selectTarget, profile) {
   let winner = null;
   try {
     units.forEach(g.bind);
+    observer?.step(g);
     history?.capture(g);
     // Rotate initiative so that one input slot does not always act first.
     for (let tick = 1; tick <= limit; tick++) {
@@ -322,6 +326,7 @@ function round(spec, cat, recording, selectTarget, profile) {
         });
       if (g.shots.length) g.shots = g.shots.filter(fly);
       history?.capture(g);
+      observer?.step(g);
       const alive = new Set(units.filter((u) => !u.dead).map((u) => u.team));
       if (alive.size <= 1) {
         winner = [...alive][0] ?? null;
@@ -347,6 +352,7 @@ function round(spec, cat, recording, selectTarget, profile) {
     })),
   };
   const measurement = costs ? { decisionCost: costs } : {};
+  if (observer) measurement.diagnosis=observer.report(result);
   if (!history) return { result, ...measurement };
   const roster = units.map(
     ({
@@ -424,6 +430,6 @@ export function createSimulator({ selectTarget } = {}) {
   const cat = catalog();
   return Object.freeze({
     residents: cat.residents.map(({ type }) => type),
-    run: (spec, { replay = false, profile = false } = {}) => round(spec, cat, replay, selectTarget, profile),
+    run: (spec, { replay = false, profile = false, diagnose = false } = {}) => round(spec, cat, replay, selectTarget, profile, diagnose),
   });
 }

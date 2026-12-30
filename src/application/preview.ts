@@ -1,3 +1,4 @@
+import { trialPort } from './sessions/trial';
 import { sampleActorRig, drawSkin, type FramePose } from '../animation';
 import { createQuestFixture } from '../quests';
 import { createStoryFixture } from '../story';
@@ -31,6 +32,11 @@ export function exposePreview(
 ) {
   const host = window as unknown as { __pixelIsekai?: unknown };
   const preview = {
+    get trial() {
+      const { game, runtime, fixture }=current();
+      if (!fixture) throw Error('Preview closed');
+      return trialPort(game,runtime);
+    },
     drawPose(c: CanvasRenderingContext2D, cell: number, pose: FramePose) {
       const live = assets.actors && sampleActorRig(assets.actors, cell, pose, { x: 82, y: 152 }, 3.22)?.live;
       if (!live) throw Error('No realtime binding for ' + cell);

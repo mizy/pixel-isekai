@@ -189,16 +189,17 @@ function command(g, a) {
     let action;
     while (a.input[a.inputIndex]?.[0] <= g.tick) {
       a.stick = a.input[a.inputIndex++];
-      action = a.stick[3];
+      // A release or axis change during hit stop must not erase the queued press.
+      action = a.stick[3] ?? action;
       g.event('move', a, null, a.stick.slice(1,3));
     }
     if (action) {
       const target=g.choose(a);
       const aim=target && distance(a,target)<=C.LOCK_RANGE && g.map.clear(a,target) ? target : undefined;
       a.meta.target=aim?.id;
-      return {x:a.stick[1],y:a.stick[2],action,aim};
+      return {x:a.stick[1],y:a.stick[2],action,aim,hold:a.stick[4]};
     }
-    if (a.stick) return { x: a.stick[1], y: a.stick[2] };
+    if (a.stick) return { x: a.stick[1], y: a.stick[2], hold:a.stick[4] };
     return;
   }
   if (a.mind) {

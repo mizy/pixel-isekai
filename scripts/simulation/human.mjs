@@ -290,6 +290,7 @@ function plan(g, a, m, frame) {
 }
 
 function ready(a, id) {
+  if (a.locked?.includes(id)) return false;
   return (
     (id === 'rewrite' ? a.brush : a.skillSlots.includes(id)) &&
     !a.shield &&

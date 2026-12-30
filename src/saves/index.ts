@@ -3,3 +3,4 @@ export * from './slots/storage';
 export * from './snapshots/slots';
 export { normalizeSave } from './migrations/normalize';
 export { parseSaveJson } from './validation/parse';
+export { createMemorySlots } from './slots/memory';

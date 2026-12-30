@@ -16,6 +16,7 @@
     "build": "node scripts/verify/content.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --port 5183",
     "typecheck": "tsc --noEmit",
+    "arena:trial": "node scripts/simulation/trial-cli.mjs",
     "simulate": "node scripts/simulation/run.mjs",
     "replay": "vite --host 127.0.0.1 --port 5192 --strictPort --open /tools/replay/",
     "balance": "node scripts/balance/run.mjs",

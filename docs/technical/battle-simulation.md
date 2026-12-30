@@ -1,6 +1,64 @@
 # 战斗仿真与回放
 
-从项目根目录运行。示例用 Node 24，沿用项目已有的 Vite 和 Chrome。无渲染运行器不启动浏览器，不读写玩家存档，不创建游戏会话。只有回放查看器加载图集。工具保留在开发目录，不进入游戏发行入口。
+从项目根目录运行。示例用 Node 24、项目已有的 Vite 和本机 Chrome。原有 `pnpm simulate` 运行独立对战。新增 `pnpm arena:trial` 接受导出的 JSON 文件，所有写入限于内存槽、独立浏览器上下文和指定输出目录。请把报告和回放留在本地，文件中含角色状态。
+
+## 竞技场与任务回归
+
+```mermaid
+flowchart LR
+  S[本机导出档] --> V[saves 校验迁移]
+  V --> A[任务模式 原区域及角色]
+  V --> B[对战模式 提取参战配置]
+  I[条件与按键时间表] --> A
+  I --> C[本机 Chrome 游戏]
+  V --> C
+  A --> D[按固定步比较参与者与字段]
+  C --> D
+  B --> E[地图 × 种子 × 固定编队]
+  E --> F[结果 诊断 逐场回放]
+```
+
+### 跨地图对抗
+
+```sh
+pnpm arena:trial sweep - /path/to/slot.json .verify/arena/wolf
+pnpm arena:trial sweep team.json /path/to/slot.json .verify/arena/team
+```
+
+第一条使用当前 12 张场地、种子 99173、30 秒时限，存档主角对狼王。第二条读取下例。省略地图列表会遍历全部场地。各地图独立开局，按本地图的合法落点部署。运动、队伍策略和胜负仍走原竞技场。每场生成可用原播放器打开的 `地图-种子.replay.json`。汇总文件 `sweep.json` 带规则与档案摘要、编队、种子、伤害、死亡、拒绝、停滞记录和胜负。
+
+```json
+{"maps":["world","valley","valley-broken","dungeon","studio-gallery"],"seeds":[7,51,99173],"seconds":20,
+ "team":"blue","units":[{"type":"hero","team":"blue","fromSave":true,"ai":"human"},
+ {"type":"goblin_king","team":"red"},{"type":"goblin","team":"red","count":2}]}
+```
+
+仅 `fromSave:true` 主角导入实际等级、生命、法力、朝向、实战成长、武器实例、衣裤、技能、画笔、遗物及冷却。未装备武器时需先在游戏内装备。禁止叠加额外等级或装备配置。旧档锁定槽保留，使用时仍由正式规则拒绝。竞技场使用本场出生点，地图怪物和剧情按任务模式恢复。跨图结果是场地对照，不能推断自然遭遇概率。
+
+对战输入沿用 `[tick,x,y,action?,hold?]`。例如 `[1,0,0,"parry",true]` 持盾到 `[40,0,0]`。支持普攻、已装备技能、画笔、跳跃、空中攻击、踢与投掷。任务模式使用下方真实按键，含长按和上下文交互。
+
+### 按操作执行任务
+
+```sh
+pnpm arena:trial mission route.json /path/to/slot.json .verify/arena/route
+# 独立终端先运行 pnpm dev，或换成当前本机生产预览地址
+pnpm arena:trial compare route.json /path/to/slot.json .verify/arena/check http://127.0.0.1:5183/
+pnpm arena:trial diff .verify/arena/check/game.json .verify/arena/check/simulation.json
+```
+
+以下示例适用于从北桥东侧约 (882,787) 向西行进、尚未击败守卫的河谷档。
+
+```json
+{"ticks":540,"require":[["area","=","faded-valley"]],
+ "inputs":[{"tick":1,"axis":[-1,0]},{"tick":2,"when":[["hero.x","<=",655]],"down":["j"]},
+           {"tick":69,"axis":[0,0]},{"tick":291,"up":["j"]}],
+ "goal":[["pages","has","valley_guard_defeated"]]}
+```
+
+- 60 Hz，初态为第 0 步。每步可同时改变摇杆、按下及松开多键。轴与按住状态持续到改变。输入只走正式 Input 与会话逻辑，技能槽 K/L/U，画笔 F，普攻 J，跳 R，交互 E，药水 H，行囊 B，方向键、数字、确认和返回用于菜单。交互由当前模式决定。非法时间、伪指令、重复按住和未按先松直接报错。
+- `require`、`when` 和 `goal` 各自全部满足时才通过。前置在第 0 步检查。操作之前的 `when` 不满足会保持当前输入并顺延后续步骤，仍受总时限约束。字段支持 mode、area、room、dialogue、day、hours、side、quest、flags、items、hero 的标量与 pages 标记，比较用 =、>=、<=，标记用 has。未指定目标则完整执行。目标初态已满足单列 already-satisfied。
+- `report.json` 记录执行到哪一步、实际发出的输入、未满足条件和首差。超时、卡住、死亡、前置失败和对照差异返回非零。连续 120 步推动且原地无进展为卡住线索，等待或输出伤害时不据此改判胜负。独立对战另列无接触、命令被拒和时限耗尽。诊断是观测结果，无法证明所有寻路循环。
+- 对照路径在 Chrome 游戏实例和 Node 无渲染会话分别读档，按同一固定步执行，比较主角、怪物编号、弹道序号、场景、任务、背包、标记、冷却等快照。Chrome 使用正式世界种子 99173。首差含 tick、actor、field、game 与 simulation。对照覆盖记录字段，未检查渲染帧和真人触屏延迟。独立对战回放重跑只验证确定性。反应速度沿用现有模拟档位。
 
 ## P2 · 队伍风格与跨地图对抗
 

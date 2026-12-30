@@ -225,3 +225,7 @@ crossStudio 在稳定步检查实际门口和解锁页，预备目标画布及�
 动作结果先提交到实体，成功后记一次有效操作，最后结经验。只读 player.growth 与菜单、技能、受伤结算共享同一快照。离场清理不提交未完成击杀。独立战士接收可选 practice，不依赖游戏存档。
 
 `buildInventory()` 将穿戴快照和 `kitSwap` 的候选快照传给同一组战斗查询。`swordDamage(weapon, kit)` 与 `fireballDamage(kit)` 允许提供只读预览，缺省取当前装备。`equipmentSpeed` 合并原靴子与裤子，步法另加一次。装备变化只在确认提交时调整生命上限。
+
+### 竞技场固定步接口
+
+`createAdventureTrial(text, seed, assets, ctx)` 创建独立 Game、输入、时钟和内存槽。调用方用 `trial.advance({axis:[1,0],down:['j']})` 推进一步，`trial.read()` 取初态，结束必须 `trial.dispose()`。输入只经正式队列。快照与会话隔离，无可写角色、事件源或存档引用。本机预览的 `trial` 绑定当前游戏，随会话替换重新获取。独立对战的 `createFighter` 可使用存档生命、法力、朝向、习得条件及冷却。命令由原战斗所有者决定是否成功。详见[战斗仿真](../battle-simulation.md)。

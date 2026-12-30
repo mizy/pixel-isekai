@@ -90,3 +90,5 @@ equipment.tone 和 loadouts 各项的 tone 可省略，旧档按 neutral 处理�
 ## 童年画笔与技能
 
 normalizeSave 把旧 skills.rewrite 的 0–3 点返还到 skillPoints（上限 999），再清零旧级别。存档保留合法画法 ID，应用层 applySave 将超出等级的当前画法退回均衡，保留配装记录和原冷却。
+
+`createMemorySlots(data)` 复用同一槽位校验与读写流程。每次独立创建，只写本局内存，销毁试验后不保留槽位。

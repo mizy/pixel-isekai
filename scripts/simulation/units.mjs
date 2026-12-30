@@ -1,3 +1,4 @@
+import { savedBuild } from './saved.mjs';
 import { styles } from './formation.mjs';
 import { readGear } from './loadout.mjs';
 import { equipmentSpeed } from '../balance/runtime.mjs';
@@ -62,6 +63,10 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
     );
   if (s.style !== undefined && (!human || !Object.hasOwn(profiles, policy) || !styles.includes(s.style)))
     throw Error('Invalid combat style');
+  if (s.saved !== undefined && (!hero || Object.keys(s).some(key =>
+    !['type','ai','input','at','team','count','style','tactic','saved'].includes(key))))
+    throw Error('Saved hero cannot override equipment, resources or skills');
+  const saved = s.saved !== undefined ? savedBuild(s.saved) : undefined;
   let unit;
   if (human) {
     if (
@@ -70,15 +75,17 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         !s.input.every(
           (v, i) =>
             Array.isArray(v) &&
-            (v.length === 3 || (v.length===4 && (D.isActiveSkillId(v[3]) || ['kick','throw','attack'].includes(v[3])))) &&
+            (v.length === 3 || ([4, 5].includes(v.length) &&
+              (D.isActiveSkillId(v[3]) || ['kick','throw','attack','jump','jump_attack',null].includes(v[3])) &&
+              (v.length === 4 || typeof v[4] === 'boolean'))) &&
             Number.isInteger(v[0]) &&
             v[0] > (s.input[i - 1]?.[0] ?? 0) &&
             v.slice(1,3).every((n) => Number.isFinite(n) && Math.abs(n) <= 1),
         ))
     )
       throw Error('Invalid movement input');
-    const level = integer(s.level ?? 5, 1, levels, 'level'),
-      gear = readGear(s.gear),
+    const level = integer(saved?.level ?? s.level ?? 5, 1, levels, 'level'),
+      gear = saved?.gear ?? readGear(s.gear),
       clothing = D.clothingBenefits(gear?.kit),
       maxHp = chars.playerMaxHp(level, !!gear?.cloak,clothing.hp);
     if (
@@ -88,7 +95,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       throw Error('Tactics require autonomous human reaction AI');
     const practice = D.readPractice(s.practice,level);
     if (s.practice!==undefined && !practice) throw Error('Invalid practice history');
-    const stats = weapon(s);
+    const stats = saved?.weapon ?? weapon(s);
     const serial = s.roll ? (s.roll === 'fang' ? D.SPEAR_CAPACITY + 1 : 1)
       : s.hunt ? D.HUNT_START : s.affix ? D.COPY_START : undefined;
     if (s.deed !== undefined && (!serial || s.refine !== D.MAX_REFINE || !D.isWeaponDeed(stats.id, s.deed)))
@@ -148,7 +155,8 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       ranks,
       skillSlots,
       brush,
-      hp: maxHp,
+      ...(saved ?? {}),
+      hp: saved?.initial.hp ?? maxHp,
       maxHp,
       speed: chars.playerStep(
         1,
@@ -156,7 +164,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         {
           sprint: true,
           boots: equipmentSpeed(gear?.boots, gear?.kit),
-          stepBonus: D.footworkSpeed(ranks.step),
+          stepBonus: D.footworkSpeed(saved?.ranks.step ?? ranks.step),
           attacking: false,
         },
         1,
