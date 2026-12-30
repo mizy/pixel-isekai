@@ -1,4 +1,4 @@
-import { FIELD_BOSSES, isKingCue, wildKind } from '../../data';
+import { FIELD_BOSSES, MONSTER_STRIKE, wildRecovery, isKingCue, wildKind } from '../../data';
 import type { Monster } from '../../data';
 import { facing } from '../appearance/facing';
 import { monsterStride, type MonsterStep } from '../behavior/actions/travel';
@@ -19,7 +19,7 @@ export const isKnightHit = (cue: Monster['wildReaction']) => cue === 'front_guar
 
 // Only the roster creates this scope, after verifying enrollment.
 type ActionState = BossState & Readonly<Pick<Monster, 'kind' | 'role' | 'dead' | 'maxHp' | 'fieldBoss' | 'castT' | 'elite' | 'wolfKing'>> &
-  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce' | 'thrustResult' | 'wildReaction' | 'reactionAge'>;
+  Pick<Monster, 'flashT' | 'hurtT' | 'idleT' | 'lastCrit' | 'stunT' | 'targetX' | 'targetY' | 'eliteWindup' | 'secondPounce' | 'thrustResult' | 'wildReaction' | 'reactionAge' | 'eliteCancelAge'>;
 
 export function createMonsterActions(m: ActionState, current: () => boolean, write: (key: 'x' | 'y' | 'animT' | 'attackCd' | 'hp' | 'idleT' | 'attackT' | 'castT' | 'stunT' | 'hurtT' | 'flashT' | 'targetX' | 'targetY', value: number) => void) {
   const live = () => current() && !m.dead;
@@ -54,6 +54,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   function advanceIdle(dt: number) {
     if (wildKind(m.kind) || m.fieldBoss || !live() || !duration(dt) || !(m.idleT > dt) ||
         Math.hypot(m.targetX - m.x, m.targetY - m.y) > 3) return false;
+    if (m.wildReaction === 'pursuit') react(undefined);
     write('idleT', m.idleT - dt);
     if (m.attackCd !== 0) write('attackCd', Math.max(0, m.attackCd - dt));
     m.moving = false;
@@ -64,7 +65,21 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     m.wildReaction=cue;
     m.reactionAge=cue?0:undefined;
   }
-  function worldTurn({ state, step, hit, crashed, sidestep }: WorldTurn, collision: Collision) {
+  function pursue(chase: boolean) {
+    if (m.fieldBoss || (m.kind !== 'forest_wolf' && m.kind !== 'goblin')) return;
+    if (chase && m.moving && !m.attackT && !m.hurtT && !m.castT && !m.eliteWindup) {
+      if (m.wildReaction !== 'pursuit') react('pursuit');
+    } else if (m.wildReaction === 'pursuit') react(undefined);
+  }
+  // Only a successful pool reservation and launch may arm the projectile
+  // follow-through. If the arena is full, no "empty lamp" is shown.
+  function emitted() {
+    if (!live() || m.attackT !== MONSTER_STRIKE.contact || m.wildReaction !== 'held_shot' ||
+        wildRecovery(m.kind)?.after !== 'emitted') return false;
+    react('emitted');
+    return true;
+  }
+  function worldTurn({ state, step, hit, crashed, sidestep, pursuing, shots }: WorldTurn, collision: Collision) {
     if (!live() || !duration(state.attackCd) || !Number.isFinite(state.idleT)) return false;
     if ('targetX' in state && (!Number.isFinite(state.targetX) || !Number.isFinite(state.targetY))) return false;
     if ('attackT' in state && state.attackT !== undefined && !duration(state.attackT)) return false;
@@ -74,6 +89,26 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if ('secondPounce' in state && typeof state.secondPounce !== 'boolean') return false;
     const previous=m.moving?m.dir:undefined;
     if (step && !walk(collision, step)) return false;
+    pursue(!!pursuing && !!step);
+    // Arm only on a committed transition. A spawn cooldown, a blocked
+    // path, or a newly locked second pounce must not look like recovery.
+    if (cast || ('eliteWindup' in state && state.eliteWindup)) {
+      m.eliteCancelAge = undefined;
+      if (m.wildReaction === 'settle') react(undefined);
+    }
+    if (shots?.length && 'attackT' in state && state.attackT === MONSTER_STRIKE.contact)
+      react('held_shot');
+    if (m.attackT > 0 && 'attackT' in state && !cast) {
+      const condition = wildRecovery(m.kind)?.after;
+      if (condition === 'missed' && m.attackT > MONSTER_STRIKE.contact &&
+          state.attackT === MONSTER_STRIKE.contact && !hit) react('missed');
+      if (state.attackT === 0 && m.attackT <= MONSTER_STRIKE.contact && !('eliteWindup' in state && state.eliteWindup)) {
+        const eligible = condition ? condition === 'landed' || condition === m.wildReaction
+          : m.kind === 'forest_wolf' || (m.fieldBoss && m.fieldBoss !== 'broken_thread_knight');
+        if (eligible) react(m.wolfKing && !m.secondPounce ? 'first_landing' : 'settle');
+        else if (m.wildReaction === 'held_shot') react(undefined);
+      }
+    }
     if (crashed && m.kind==='bristle_boar') react('crash_stop');
     if (m.kind==='marsh_crab'){
       const lateral=sidestep && m.moving;
@@ -87,7 +122,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     write('idleT', state.idleT);
     if(m.fieldBoss==='broken_thread_knight'){
       if(cast||(!state.attackCd&&!m.attackT))m.thrustResult=undefined;
-      if('attackT' in state && m.attackT>.1 && state.attackT===.1 && !hit)m.thrustResult='miss';
+      if('attackT' in state && m.attackT > MONSTER_STRIKE.contact && state.attackT === MONSTER_STRIKE.contact && !hit)m.thrustResult='miss';
     }
     if(cast && !m.castT && (m.fieldBoss==='unfinished_self'||m.fieldBoss==='chroma_devourer'))
       m.bossPhase=m.hp*2<=m.maxHp?2:1;
@@ -126,6 +161,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (!stop) return false;
     if (stop.attackT !== undefined && stop.attackCd !== undefined) {
       if (!duration(stop.attackT) || !duration(stop.attackCd)) return false;
+      if (m.kind === 'eraser') react('anchor_hit');
       write('attackT', stop.attackT);
       write('attackCd', stop.attackCd);
     }
@@ -141,6 +177,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if (turn.kind === 'walk' &&
         !walk(collision, { vx: turn.dx, vy: turn.dy, radius: 4.5, animation: dt * 1.2 })) return false;
     write('attackCd', turn.attackCd);
+    pursue(turn.kind === 'walk');
     if (turn.kind === 'walk') return true;
     m.moving = false;
     if (turn.kind === 'melee') {
@@ -158,6 +195,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     else if (m.fieldBoss === 'broken_thread_knight' && m.castT > 0 && guarded !== undefined)
       react(guarded ? 'front_guard' : 'rear_hit');
     else if(m.wildReaction && m.wildReaction !== 'elite_attack' && m.wildReaction !== 'stagger' &&
+      m.wildReaction !== 'held_shot' && m.wildReaction !== 'emitted' &&
       !isKingCue(m.wildReaction)) react(undefined);
     m.lastCrit = crit;
     return true;
@@ -183,12 +221,26 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   }
 
   function parried(){
-    if(live()&&m.fieldBoss==='broken_thread_knight'&&m.attackT===.1)m.thrustResult='parried';
+    if(live()&&m.fieldBoss==='broken_thread_knight'&&m.attackT === MONSTER_STRIKE.contact)m.thrustResult='parried';
   }
 
   function interruptStrike() {
-    if (m.fieldBoss === 'chroma_devourer') react('stagger');
-    if (m.wildReaction === 'elite_attack' || isKnightHit(m.wildReaction) || isKingCue(m.wildReaction)) react(undefined);
+    if (m.kind === 'goblin_king') {
+      // Interrupt the pending move and the live dash in one command. A
+      // phase change uses resetPhase instead and keeps a committed dash.
+      m.bossTelegraph = 0;
+      m.bossMove = null;
+      m.bossChargeT = 0;
+      m.bossChargeX = 0;
+      m.bossChargeY = 0;
+      m.bossSlamT = 0;
+      m.moving = false;
+      write('attackT', 0);
+    }
+    const eliteCancelled = (m.eliteWindup ?? 0) > 0 && !!m.elite && !m.fieldBoss && !m.wolfKing;
+    m.eliteCancelAge = eliteCancelled && m.stunT ? 0 : undefined;
+    if (m.elite && m.kind === 'goblin' && !m.fieldBoss && m.attackT > 0) write('attackT', 0);
+    react(m.fieldBoss === 'chroma_devourer' && m.stunT ? 'stagger' : undefined);
     if ((m.eliteWindup ?? 0) > 0) m.eliteWindup = 0;
     if (m.kind !== 'forest_wolf' && !m.fieldBoss && !wildKind(m.kind)) return;
     if (m.fieldBoss==='broken_thread_knight' && (m.castT>0||m.attackT>0))
@@ -204,12 +256,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   function rewrite(stun: number, interrupt: boolean) {
     if (!live() || !duration(stun)) return false;
     write('stunT', Math.max(m.stunT ?? 0, stun));
-    if (stun > 0) interruptStrike();
-    if (interrupt) {
-      if (isKingCue(m.wildReaction)) react(undefined);
-      m.bossTelegraph = 0;
-      m.bossMove = null;
-    }
+    if (stun > 0 || interrupt) interruptStrike();
     return true;
   }
 
@@ -221,6 +268,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
   // Caller supplies actual lost HP after shields, defense and immunity.
   function drain(lost:number){
     if(!live()||m.kind!=='chroma_leech'||!Number.isFinite(lost)||lost<=0||m.hp<=0)return 0;
+    if (m.attackT === MONSTER_STRIKE.contact) react('drained');
     return heal(Math.min(4,lost));
   }
   function heal(amount:number){
@@ -229,7 +277,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if(n)write('hp',m.hp+n);
     return n;
   }
-  return Object.freeze({ parried, heal, drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
+  return Object.freeze({ emitted, parried, heal, drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }
 
 export type MonsterActions = ReturnType<typeof createMonsterActions>;

@@ -1,11 +1,11 @@
-import { isKingCue, type Monster } from '../../data';
+import type { Monster } from '../../data';
 import { createRowPool, type CpuArena } from '../../memory';
 
 // A detached view can travel to a different roster. No global list holds actors,
 // and reflecting the binding cannot reveal the private row or its owner.
 const binding = Symbol('monster');
 const access = Object.freeze({});
-type Enrollment = { input: Monster; view: Monster; row: Monster; id: number };
+type Enrollment = { input: Monster; view: Monster; row: Monster; id: number; detached?: boolean };
 type Bound = { [binding]?: WeakMap<object, Enrollment> };
 function record(m: Monster) {
   const box = (m as Bound)[binding];
@@ -15,7 +15,7 @@ function record(m: Monster) {
   return entry;
 }
 
-const dynamic = ['wildReaction','reactionAge','thrustResult','launchT','eliteWindup', 'dead', 'moving', 'respawnT', 'dir', 'lastCrit', 'bossTelegraph', 'bossMove',
+const dynamic = ['wildReaction','reactionAge','eliteCancelAge','thrustResult','launchT','eliteWindup', 'dead', 'moving', 'respawnT', 'dir', 'lastCrit', 'bossTelegraph', 'bossMove',
   'bossActive', 'bossPhase', 'bossActT', 'bossSlamT', 'bossChargeT', 'bossChargeX', 'bossChargeY', 'bossHitPlayer'] as const;
 
 // Share accessors within one roster, without retaining the rows in their closures.
@@ -99,6 +99,10 @@ export function createEnrollments(arena: CpuArena, capacity: number) {
     if (flags && !Object.isFrozen(flags)) entry.row.bossSummoned = Object.freeze({ ...flags });
     entry.id = nextId++;
     active.set(entry.row, entry);
+    if (entry.detached) {
+      entry.detached = false;
+      clearAction(entry.row);
+    }
   }
   function attach(m: Monster): Readonly<Monster> {
     const prior = record(m);
@@ -121,11 +125,39 @@ export function createEnrollments(arena: CpuArena, capacity: number) {
     enroll(entry);
     return entry.view;
   }
-  function detach(entry: Enrollment) {
-    if (entry.row.wildReaction === 'elite_attack' || entry.row.wildReaction === 'stagger' || isKingCue(entry.row.wildReaction)) {
-      entry.row.wildReaction = undefined;
-      entry.row.reactionAge = undefined;
+  function clearCues(m: Monster) {
+    const entry = find(m);
+    if (!entry) return;
+    entry.row.wildReaction = undefined;
+    entry.row.reactionAge = undefined;
+    entry.row.eliteCancelAge = undefined;
+    entry.row.thrustResult = undefined;
+  }
+  // Detached rows can be read as the last snapshot. Retire any pending
+  // action on re-entry, when the new numeric row is bound and writable.
+  function clearAction(m: Monster) {
+    const row = find(m)!.row;
+    clearCues(row);
+    if (row.hurtT) pool.write(row, 'hurtT', 0);
+    if (row.flashT) pool.write(row, 'flashT', 0);
+    const locked = row.castT || row.attackT || row.eliteWindup || row.secondPounce ||
+      row.bossTelegraph || row.bossChargeT || row.bossMove || row.bossSlamT;
+    if (!locked) return;
+    pool.write(row, 'attackT', 0);
+    pool.write(row, 'castT', 0);
+    if (row.eliteWindup) row.eliteWindup = 0;
+    if (row.secondPounce) row.secondPounce = false;
+    if (row.kind === 'goblin_king') {
+      row.bossMove = null;
+      row.bossTelegraph = row.bossChargeT = row.bossChargeX = row.bossChargeY = row.bossSlamT = 0;
     }
+    pool.write(row, 'targetX', row.x);
+    pool.write(row, 'targetY', row.y);
+    row.moving = false;
+  }
+  function detach(entry: Enrollment) {
+    clearCues(entry.row);
+    entry.detached = true;
     active.delete(entry.row);
     entry.id = 0;
   }
@@ -165,7 +197,7 @@ export function createEnrollments(arena: CpuArena, capacity: number) {
     additions?.forEach(enroll);
   }
   return {
-    attach, sync, release, size: pool.size,
+    attach, sync, release, clearCues, clearAction, size: pool.size,
     resetIds() { if (!active.size) nextId = 1; },
     id(m: Monster) {
       const entry = find(m);

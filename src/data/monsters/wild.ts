@@ -23,6 +23,33 @@ export type WildKind = keyof typeof WILD;
 export function wildKind(kind:string): kind is WildKind {
   return Object.hasOwn(WILD,kind);
 }
+type Finish = 'landed' | 'emitted' | 'missed' | 'drained';
+function recovery(clip: string, after: Finish = 'landed') {
+  return Object.freeze({ clip, after });
+}
+
+// Optional follow-through only. Does not change reach, recovery or damage.
+// Families with other triggers (e.g. boar crashes) have no generic landing.
+const recoveries: Readonly<Partial<Record<WildKind, ReturnType<typeof recovery>>>> = Object.freeze({
+  spore_mushroom: recovery('spore_deflate'),
+  thorn_vine: recovery('vine_recoil'),
+  reed_serpent: recovery('miss_recover', 'missed'),
+  lantern_wisp: recovery('empty_lamp_sway', 'emitted'),
+  paper_crane: recovery('glide_turn'),
+  joint_puppet: recovery('untwist'),
+  ruin_acolyte: recovery('cluster_return', 'emitted'),
+  brush_imp: recovery('brush_return'),
+  thread_soldier: recovery('shield_return'),
+  chroma_leech: recovery('detach_suction', 'drained'),
+  broken_mask: recovery('reassemble', 'emitted'),
+  ink_moth: recovery('glide_fold'),
+  hourglass: recovery('flip_settle'),
+});
+
+export function wildRecovery(kind: string) {
+  return wildKind(kind) ? recoveries[kind] : undefined;
+}
+
 type Point = Readonly<{x:number;y:number}>;
 type Lock = Point & Readonly<{targetX:number;targetY:number}>;
 export function wildZone(kind:WildKind,m:Lock) {

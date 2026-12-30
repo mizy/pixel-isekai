@@ -41,12 +41,15 @@ export function monsterBase<K extends MonsterKind>(kind: K): (typeof bases)[K] {
 }
 
 // Impact begins on atlas column 9, after the two airborne frames.
+// Remaining seconds at impact. The cast locks the target, a committed
+// strike releases once at this boundary, then its landing pose finishes.
+export const MONSTER_STRIKE = Object.freeze({ duration: .4, contact: .1, hurt: .24 });
 export const WOLF_POUNCE = Object.freeze({
-  kingCooldown: 1.95, windup: 0.8, animation: 0.4, landing: 0.1, reach: 58, radius: 14, recovery: 0.7, cooldown: 1.35,
+  kingCooldown: 1.95, windup: 0.8, animation: MONSTER_STRIKE.duration, landing: MONSTER_STRIKE.contact, reach: 58, radius: 14, recovery: 0.7, cooldown: 1.35,
 });
 
 // Shared physical radius and timing for overworld elite telegraphs.
-export const ELITE_STRIKE = Object.freeze({ windup: 0.9, radius: 26, cooldown: 1.15, animation: 0.4 });
+export const ELITE_STRIKE = Object.freeze({ windup: 0.9, radius: 26, cooldown: 1.15, animation: MONSTER_STRIKE.duration });
 
 // Durations are simulation seconds. Impact starts with column 9 of 6–9.
 export const FIELD_BOSSES = Object.freeze({

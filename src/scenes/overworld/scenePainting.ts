@@ -51,6 +51,7 @@ export function createScenePainting(
     | 'endingSel'
     | 'areaId'
     | 'areaBounds'
+    | 'motionTime' | 'exits'
     | 'studio' | 'studioUnlocked' | 'renderParticles' | 'renderProjectiles' | 'renderSlash'
     | 'valleyExit'
     | 'valleyBridgeRestored'

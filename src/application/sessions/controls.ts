@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['canUseProp','garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['entities','canUseProp','garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -116,6 +116,7 @@ export function createControls(
         session.updateSlots();
         break;
       case 'play': {
+        session.entities?.advanceExits?.(dt);
         session.garden?.advance(dt);
         const area=session.areas.id();
         if(isInteriorId(area)){

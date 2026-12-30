@@ -271,3 +271,70 @@ test('production snapshot and canvas share boss clocks, including unregistered o
   runtime.paintMonsterAction(canvas,null,slam,opts);
   assert.ok(ops.includes('fillRect'),'missing king layer preserves the original hammer');
 });
+
+test('登记图集按实际长度退场，缺少死亡动作时沿用原命中反馈', async t => {
+  const sprites=await load(t);
+  for(const [id,entry] of Object.entries(registry)){
+    const clip=entry.rig.clips.find(c=>c.id==='death'&&!c.loop);
+    const named={rift_claw_wolf:'裂爪灰狼',bandit_leader:'山贼头目',valley_guard:'残线守卫',forest_giant_goblin:'森林巨哥布林'};
+    const field={stone_guardian:'goblin',broken_thread_knight:'goblin',slime_king:'slime',moon_water_demon:'slime',
+      faceless_puppet:'goblin',chroma_devourer:'goblin',unfinished_self:'goblin'};
+    const actor=monster(1,field[id]??(named[id]?(id==='rift_claw_wolf'?'forest_wolf':'goblin'):id==='wolf_king'?'forest_wolf':id),{
+      ...(named[id]&&{elite:true,name:named[id]}),...(field[id]&&{fieldBoss:id}),wolfKing:id==='wolf_king',
+    });
+    const take=ports.departure(actor,ports.creatureSkin(sprites,id));
+    if(!clip){ assert.equal(take,undefined,id);continue; }
+    assert.equal(take.creature,id);
+    const end=clip.frames/clip.fps;
+    const start=ports.sampleDeparture(take,0),last=ports.sampleDeparture(take,end-1/clip.fps);
+    assert.deepEqual([start.frame,start.alpha],[0,1]);
+    assert.ok(last.frame>clip.frames-1.001&&last.alpha>0&&last.alpha<.1,id);
+    assert.equal(ports.sampleDeparture(take,end),undefined);
+    assert.equal(ports.sampleDeparture(take,-1),undefined);
+  }
+});
+
+test('同帧退场的姿态独立于来源对象，主画布与深度渲染读取同一快照', async t=>{
+  const sprites=await load(t);
+  const fox=monster(1,'forest_wolf',{dir:'left'});
+  const dead=monster(2,'goblin',{x:151,dir:'up'});
+  const takes=[fox,dead].map(m=>ports.departure(m,ports.creatureSkin(sprites,m.kind)));
+  const sample=time=>takes.map((take,id)=>({id,...ports.sampleDeparture(take,time)}));
+  const early=sample(0);
+  Object.assign(dead,{kind:'slime',dir:'right',x:111});
+  const exits=sample(.5);
+  assert.equal(early[1].frame,0);
+  const late=exits[1];
+  assert.deepEqual([late.creature,late.x,late.dir],['goblin',151,'up']);
+  assert.ok(late.frame>0&&late.alpha>0&&late.alpha<1);
+  assert.equal('hp' in late,false);
+  const snapshot={...snapshotOf([]),exits};
+  const gpu=ports.buildWorldSceneInput(queryOf(snapshot),{...FAKE_ASSETS,sprites}).sprites
+    .filter(p=>p.id.startsWith('exit:'+late.id+':')).sort((a,b)=>a.id<b.id?-1:1);
+  const drawn=[],stack=[];
+  const ctx={globalAlpha:1,save(){stack.push(this.globalAlpha)},restore(){this.globalAlpha=stack.pop()},
+    scale(){},translate(){},rotate(){},drawImage(...args){drawn.push([this.globalAlpha,...args])}};
+  ports.paintDeparture(ctx,sprites,late);
+  assert.equal(ctx.globalAlpha,1);
+  assert.ok(gpu.length>1);
+  assert.deepEqual(drawn.map(row=>row.slice(0,4)),gpu.map(p=>[p.alpha,p.texture.source,p.texture.frame.x,p.texture.frame.y]));
+  assert.ok(gpu.every(p=>p.sortY===late.y&&!p.additive));
+  assert.deepEqual(exits,sample(.5));
+});
+
+test('主画布和深度渲染按同一受击时钟逐层叠亮，退场不带亮层',async t=>{
+  const sprites=await load(t);
+  for(const flashT of [0,.08]){
+    const m=monster(1,'goblin',{hurtT:.1,flashT});
+    const parts=frame(m,sprites);
+    const drawn=[],stack=[];
+    const ctx={globalCompositeOperation:'source-over',globalAlpha:1,
+      save(){stack.push([this.globalCompositeOperation,this.globalAlpha])},
+      restore(){[this.globalCompositeOperation,this.globalAlpha]=stack.pop()},
+      scale(){},translate(){},rotate(){},fillRect(){},drawImage(){drawn.push([this.globalCompositeOperation,this.globalAlpha])}};
+    ports.paintMonsterAction(ctx,sprites,m,{time:0,camX:0,camY:0});
+    assert.ok(parts.some(p=>p.additive)===!!flashT);
+    assert.deepEqual(drawn,parts.map(p=>[p.additive?'lighter':'source-over',p.alpha??1]));
+    assert.deepEqual([ctx.globalCompositeOperation,ctx.globalAlpha],['source-over',1]);
+  }
+});

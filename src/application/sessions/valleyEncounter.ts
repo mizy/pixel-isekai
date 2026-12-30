@@ -5,7 +5,7 @@ import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 
 export const valleyEncounterPort=sessionPort(
-  ['time','quest','valley','areas','pages','entities','player','rng','mode','createMonster','damagePlayer',
+  ['quest','valley','areas','pages','entities','player','rng','mode','createMonster','damagePlayer',
     'gear','grantReward','flight','saveNow','audio','addToast','burst'],
   [],
 );
@@ -116,7 +116,7 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
         const volley=session.entities.spawnProjectiles(shots.length,i=>({
           ...shots[i]!,trail:0,owner:'enemy',kind:'shard',dmg:m.dmg,
         }));
-        if(volley)session.flight.append(...volley);
+        if(volley){session.flight.append(...volley);actions.emitted();}
       }
       if(turn.hit&&sight){
         const hp=session.player.hp;
@@ -132,14 +132,12 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
     if(visit.studio){
       const key=visit.studio.room.key;
       if(!monster.fieldBoss||key==='foyer'){
-        if (monster.echo) visit.studio.paper?.begin(monster,session.time);
         present(()=>session.burst(monster.x,monster.y,'#cfd0ef',8));
         return true;
       }
       const stage=STUDIO[key];
       for(const m of visit.monsters) {
-        if(m!==monster && !m.dead && session.entities.defeatMonster(m,true) && m.echo)
-          visit.studio.paper?.begin(m,session.time);
+        if(m!==monster && !m.dead) session.entities.defeatMonster(m,true);
       }
       const first=session.pages.recordStudio(stage.mark);
       if(first)session.saveNow();

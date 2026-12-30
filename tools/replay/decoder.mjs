@@ -52,7 +52,7 @@ export function decode(data) {
         e.tick >= 0 &&
         e.tick < frames.length &&
         validId(e.actor) &&
-        (!['hit', 'crit', 'heal'].includes(e.kind) || validId(e.target)),
+        (!['hit', 'crit', 'heal', 'death', 'dismiss'].includes(e.kind) || validId(e.target)),
     ),
   );
   for (const { kind, value: v } of events) {
@@ -125,7 +125,7 @@ export function decode(data) {
   function cursor() {
     let state = [],
       current = -1;
-    function seek(tick) {
+    function advanceTo(tick) {
       assert(Number.isInteger(tick) && tick >= 0 && tick < frames.length);
       if (tick < current || tick - current > hz || current < 0) {
         state = [];
@@ -141,12 +141,23 @@ export function decode(data) {
           }
         }
       }
-      return state.map((values, id) => ({
-        ...roster[id],
-        ...Object.fromEntries(keys.map((k, i) => [k, values[i]])),
-      }));
     }
-    return { seek, fork: cursor };
+    const actor = (values, id) => ({
+      ...roster[id],
+      ...Object.fromEntries(keys.map((k, i) => [k, values[i]])),
+    });
+    function seek(tick) {
+      advanceTo(tick);
+      return state.map(actor);
+    }
+    // A group defeat may have hundreds of events on the same tick. Copy
+    // only the actor that left, without projecting the entire group again.
+    function unitAt(tick, id) {
+      assert(validId(id));
+      advanceTo(tick);
+      return state[id] && actor(state[id], id);
+    }
+    return { seek, unitAt, fork: cursor };
   }
 }
 
@@ -178,9 +189,19 @@ export function sampler(reader) {
         next.attackElapsed >= m.attackElapsed
       )
         pose.attackElapsed = m.attackElapsed + t * (next.attackElapsed - m.attackElapsed);
-      for (const k of ['leap', 'defenseProgress', 'remaining', 'castT'])
+      for (const k of ['leap', 'defenseProgress', 'remaining'])
         if (Number.isFinite(m[k]) && Number.isFinite(next[k]) && Math.abs(next[k] - m[k]) < 0.2)
           pose[k] = m[k] + t * (next[k] - m[k]);
+      // Preserve the exact lock, release, interruption and contact ticks.
+      for (const k of ['castT', 'attackT', 'hurtT', 'eliteWindup', 'bossTelegraph', 'bossChargeT', 'bossSlamT'])
+        if (next[k] > 0 && m[k] > next[k] && m[k] - next[k] <= 1 / 60 + 1e-6)
+          pose[k] = m[k] + t * (next[k] - m[k]);
+      if (m.wildReaction && m.wildReaction === next.wildReaction &&
+          next.reactionAge > m.reactionAge && next.reactionAge - m.reactionAge <= 1 / 60 + 1e-6)
+        pose.reactionAge = m.reactionAge + t * (next.reactionAge - m.reactionAge);
+      if (m.eliteCancelAge != null && next.eliteCancelAge > m.eliteCancelAge &&
+          next.eliteCancelAge - m.eliteCancelAge <= 1 / 60 + 1e-6)
+        pose.eliteCancelAge = m.eliteCancelAge + t * (next.eliteCancelAge - m.eliteCancelAge);
       return pose;
     });
   };

@@ -243,6 +243,7 @@ export function createSkillPhases(
   /** 每帧战斗推进：技能前摇判定/后摇、3 段连击判定与输入缓冲、跳斩/疾冲位移、自动锁定 */
   function updateCombat(dt: number): void {
     const p = session.player;
+    if (p.hp <= 0) return;
     session.updateAutoLock(dt);
     const key = SKILL_SLOT_KEYS[session.skillSlots?.indexOf('parry')];
     session.progression?.training.advance(dt);
@@ -254,7 +255,7 @@ export function createSkillPhases(
     // Completion listeners may replace the entire run or revisit this scene.
     const scene = session.sceneGeneration();
     const ready = session.casting.advance(dt);
-    if (session.sceneGeneration() !== scene) return;
+    if (session.sceneGeneration() !== scene || p.hp <= 0) return;
     if (ready) {
       session.executeSkill(ready.id, ready.target, ready.gustDirection);
       if (session.sceneGeneration() !== scene || session.pendingSkill) return;

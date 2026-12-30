@@ -40,6 +40,8 @@ type Frame = Readonly<{
   defense: import('../../animation').FramePose['defense'];
   swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;
   npcs: readonly Readonly<Npc>[];
+  readonly motionTime?: number;
+  readonly exits?: SceneSnapshot['exits'];
   monsters: readonly Readonly<Monster>[];
   lockTarget: Readonly<Monster> | null;
   pickups: readonly Readonly<Pickup>[];

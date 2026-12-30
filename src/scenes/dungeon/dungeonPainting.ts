@@ -9,6 +9,8 @@ export function createDungeonPainting(
   session: Pick<
     Presentation,
     | 'dungeon'
+    | 'motionTime'
+    | 'exits'
     | 'worldTransform'
     | 'viewX'
     | 'viewY'
@@ -65,7 +67,7 @@ export function createDungeonPainting(
       camX, camY, viewW: session.viewW, viewH: session.viewH,
       portrait: session.portrait, time: session.time, overlay, hudOnly: overlay,
       width: d.data.width, height: d.data.height, staticCanvas: () => d.data.staticCanvas, lamps: d.data.lamps,
-      player: session.player, boss: d.boss, monsters: d.monsters, sprites: session.assets.sprites,
+      player: session.player, boss: d.boss, monsters: d.monsters, exits: session.exits, motionTime: session.motionTime, sprites: session.assets.sprites,
     }, () => session.drawHeroSprite(ctx, camX, camY));
     session.renderLockOn(ctx, camX, camY);
     session.renderFloaters(ctx, camX, camY);

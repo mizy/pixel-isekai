@@ -52,6 +52,7 @@ export interface SceneActorSnapshot {
   readonly eliteWindup?:number;
   readonly wildReaction?:Monster['wildReaction'];
   readonly reactionAge?:number;
+  readonly eliteCancelAge?:number;
   readonly thrustResult?:Monster['thrustResult'];
   readonly attackCd?:number;
   readonly secondPounce?:boolean;
@@ -80,6 +81,8 @@ export interface SnapshotProjectile {
 }
 
 export interface SceneSnapshot {
+  readonly motionTime?: number;
+  readonly exits?: readonly (import('../../animation').ExitFrame & { readonly id: number })[];
   readonly props?: readonly import('../../world').BodyView[];
   /** Already copied and frozen by the query owner. */
   readonly battleParticles?: BattleParticles;
@@ -94,6 +97,8 @@ export interface SceneSnapshot {
 }
 
 export interface SceneSnapshotSource {
+  readonly motionTime?: number;
+  readonly exits?: SceneSnapshot['exits'];
   readonly props?: readonly import('../../world').BodyView[];
   /** Already copied and frozen by the query owner. */
   readonly battleParticles?: BattleParticles;
@@ -129,7 +134,7 @@ function snapshotAnimation(e: Readonly<AnimState>): Readonly<SnapshotAnimation> 
 // Read them here before any legacy sheet pose or object spread.
 function monsterSnapshot(m: Readonly<Monster>) {
   return {
-    creature: creatureId(m), wildReaction: m.wildReaction, reactionAge: m.reactionAge,
+    eliteCancelAge: m.eliteCancelAge, creature: creatureId(m), wildReaction: m.wildReaction, reactionAge: m.reactionAge,
     thrustResult: m.thrustResult, eliteWindup: m.eliteWindup, secondPounce: m.secondPounce,
     lockX: m.targetX - m.x, lockY: m.targetY - m.y,
     ...(m.echo && { echo: m.echo }),
@@ -143,7 +148,7 @@ function monsterSnapshot(m: Readonly<Monster>) {
 
 function sameMonster(prior: SceneActorSnapshot, m: Readonly<Monster>) {
   return prior.creature === creatureId(m) && prior.echo === m.echo &&
-    prior.wildReaction === m.wildReaction && prior.reactionAge === m.reactionAge &&
+    prior.eliteCancelAge === m.eliteCancelAge && prior.wildReaction === m.wildReaction && prior.reactionAge === m.reactionAge &&
     prior.thrustResult === m.thrustResult && prior.eliteWindup === m.eliteWindup &&
     prior.secondPounce === m.secondPounce && prior.lockX === m.targetX - m.x && prior.lockY === m.targetY - m.y &&
     (!m.fieldBoss || (prior.imitation === m.imitation && prior.attackCd === m.attackCd)) &&
@@ -228,6 +233,8 @@ function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapsho
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({
     ...(source.props?.length && {props:Object.freeze(source.props.map(s=>Object.freeze({...s})))}),
+    ...(source.motionTime !== undefined && {motionTime:source.motionTime}),
+    ...(source.exits?.length && {exits:Object.freeze(source.exits.map(e=>Object.freeze({...e})))}),
     ...(source.paperExit && {paperExit:Object.freeze({...source.paperExit})}),
     ...(source.battleParticles && { battleParticles: source.battleParticles }),
     sceneId: source.sceneId,

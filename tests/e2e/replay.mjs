@@ -61,6 +61,9 @@ try {
       window.materialDraws = [];
       const draw=CanvasRenderingContext2D.prototype.drawImage;
       CanvasRenderingContext2D.prototype.drawImage = function(source,...rect) {
+        if (window.fall && source.src?.includes('/rigs/goblin-')) {
+          window.fall.push(this.globalAlpha);
+        }
         if(window.watchClothes && source.height===444 && rect.length===8 && rect[1]>=156) {
           window.materialDraws.push(rect[1]);
         }
@@ -274,6 +277,35 @@ try {
     await seek(hit.tick);
     await wait(hit.tick);
     assert.equal(await count(), after);
+    const finale=sim.run({seed:13,map:'open',seconds:8,units:[
+      {type:'hero',team:'A',ai:'expert',at:[218,150]},
+      {type:'goblin',team:'B',at:[236,150]},
+    ]},{replay:true}).replay;
+    const last=finale.result.ticks;
+    assert.ok(finale.events.some(e=>e.kind==='death'&&e.tick===last&&e.target===1));
+    await upload(JSON.stringify(finale));
+    await page.waitForFunction(()=>document.querySelector('#camera').textContent.includes('哥布林'));
+    await seek(last-1);
+    await wait(last-1);
+    await page.evaluate(()=>window.fall=[]);
+    await page.tap('#play');
+    await wait(last);
+    assert.equal(await page.textContent('#play'),'▶');
+    const ended=await count();
+    await page.waitForFunction(()=>window.fall.some(a=>a>0&&a<.8),null,{timeout:3000});
+    const box=await page.locator('#status').boundingBox();
+    const arena=await page.locator('canvas').boundingBox();
+    assert.match(await page.textContent('#status'),/队胜利/);
+    assert.ok(box.x>arena.x+arena.width*.58 && box.x+box.width<=arena.x+arena.width);
+    assert.ok(box.y>=arena.y && box.y+box.height<arena.y+arena.height*.34);
+    await snap('terminal');
+    await page.waitForFunction(()=>window.fall.some(a=>a>0&&a<.08),null,{timeout:3000});
+    assert.equal(await count(),ended);
+    assert.equal(+(await page.inputValue('#bar')),last);
+    await seek(0);
+    await wait(0);
+    assert.equal(await page.textContent('#status'),'');
+    await page.evaluate(()=>window.fall=undefined);
     const match = sim.run({...exercise('open',1,false,false,true,'mirror'),seconds:8},{replay:true}).replay;
     await upload(JSON.stringify(match));
     await page.waitForFunction(()=>document.querySelector('#camera').options.length===11);

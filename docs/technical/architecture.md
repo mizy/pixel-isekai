@@ -224,7 +224,7 @@ src/
 
 目录树中的 `data/skills` 和 `data/balance` 定义技能与固定操作的图标格号。`application/sessions` 将当前槽位投影给 `input/touch` 和 `ui/hud`，行囊按相同的技能 ID 取图。
 
-目录树中的 `combat/damage` 返回普攻防御结果，`characters/monsters` 在扣血成功后更新 `data/characters` 声明的动作字段。`animation/skeletal` 按只读快照采样。正式场景、仿真回放共用锁点和时钟，均无需向战斗回传姿态。
+目录树中的 `combat/damage` 返回普攻防御结果，`characters/monsters` 在扣血成功后更新 `data/characters` 声明的动作字段。`animation/skeletal` 按只读快照采样。正式场景、仿真回放共用锁点和时钟，均无需向战斗回传姿态。`application/sessions/departures` 和 `tools/replay/departures` 分别按固定步和记录游标取样，均从 animation 公开入口使用 `animation/transitions` 的[退场协议](combat-presentation.md#action-lifetime)。
 
 文中的 Game 指 `application` 组装的一局游戏。Arena、Pool、任务和渲染通道均由目录树中对应的模块承担。图中省略 `src/` 前缀。
 

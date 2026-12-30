@@ -9,7 +9,7 @@ import type { ValleyVisit } from './activeArea';
 import { valleyGateIntent } from '../../ui';
 
 export const valleyTravelPort = sessionPort(
-  ['scratchCanvas','areas','quest','quests','flags','input','pressed','enterValley','assets','pages','player','world','activeSlot','collectSave','persistSnapshot',
+  ['time','scratchCanvas','areas','quest','quests','flags','input','pressed','enterValley','assets','pages','player','world','activeSlot','collectSave','persistSnapshot',
     'motion','camToPlayer','populateValleyEncounter','resetScene','conversation','entities','audio','addToast'],
   ['mode','fadeIn','hintBarT','toasts','thought','bannerT','cutsceneFlash'],
 );
@@ -98,7 +98,9 @@ export function createValleyTravel(session: ReturnType<typeof valleyTravelPort>)
         if(!canvas)throw Error('画室画布不可用');
         return canvas;
       });
-      const paper = key === 'gallery' ? createPaperExit(session.assets.sprites) : undefined;
+      const paper = key === 'gallery' ? createPaperExit(time =>
+        session.areas.valley()?.studio?.room === room ? session.entities.paperAt(time - session.time) : undefined
+      ) : undefined;
       return Object.freeze({room,art,paper,dispose});
     }catch{dispose();return;}
   }

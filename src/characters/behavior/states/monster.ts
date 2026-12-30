@@ -20,6 +20,7 @@ export function monsterTurn(m: Wanderer, player: PlayerSight | null, dt: number,
 
 type Shot = Readonly<Pick<Projectile,'x'|'y'|'vx'|'vy'|'life'>>;
 type PlannedTurn = NonNullable<ReturnType<typeof decide>> & {
+  readonly pursuing?: true;
   readonly crashed?: true;
   readonly sidestep?: true;
   readonly shot?: Shot;
@@ -67,7 +68,7 @@ function decide(m: Wanderer, player: PlayerSight | null, dt: number, rng: Sample
   }
   const intent = candidate ?? monsterIntent(attention(perceive(m, player), m.aggroR), timers.attackCd);
   if (intent.kind === 'chase') {
-    return { state: timers, step: advance(intent.target, m.speed, dt, 1.2), hit: false } as const;
+    return { state: timers, step: advance(intent.target, m.speed, dt, 1.2), hit: false, pursuing: true } as const;
   }
   if (intent.kind === 'face') {
     const { target } = intent;

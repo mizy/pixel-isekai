@@ -1,5 +1,5 @@
 import { paintProtection } from '../overworld/protection';
-import { paintMonsterAction } from '../../animation';
+import { paintDeparture, paintMonsterAction } from '../../animation';
 import { creatureSkin } from '../../assets';
 import { bossChargePreview, bossMoveEffect, bossSlamHitRadius, volleyOrb } from '../../combat';
 
@@ -28,6 +28,8 @@ export type DungeonLevelView = Readonly<{
   player: Readonly<{ x: number; y: number; barrierT: number }>;
   boss: Monster | null;
   monsters: readonly Monster[];
+  motionTime?: number;
+  exits?: import('../overworld/snapshot').SceneSnapshot['exits'];
   sprites: Readonly<NonNullable<Parameters<typeof paintMonsterAction>[1]>>;
 }>;
 
@@ -129,6 +131,9 @@ export function drawDungeonLevel(
   // 深度排序实体
   type Drawable = { y: number; draw: () => void };
   const list: Drawable[] = [];
+  if (!view.overlay) for (const exit of view.exits ?? []) {
+    list.push({ y: exit.y, draw: () => paintDeparture(ctx, sprites, exit, camX, camY) });
+  }
   for (const m of monsters) {
     if (m.dead) continue;
     list.push({
@@ -138,7 +143,7 @@ export function drawDungeonLevel(
         paintMonsterAction(ctx, overlay ? null : sprites, m, {
           width: viewW,
           height: viewH,
-          time,
+          time: view.motionTime ?? time,
           camX,
           camY,
           night: 0.25,

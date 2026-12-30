@@ -1,5 +1,5 @@
 import { LAUNCH_TIME } from '../../data';
-import { ELITE_STRIKE, KING_TIMING, isKingCue, wildKind } from '../../data';
+import { ELITE_STRIKE, FIELD_BOSSES, KING_TIMING, isKingCue, wildKind } from '../../data';
 import { createMonsterActions, isKnightHit, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
 import { createEnrollments } from './enrollment';
@@ -102,10 +102,16 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function advanceTimers(monster: MonsterEntry, dt: number, scene: 'world' | 'dungeon') {
     if (!has(monster) || !Number.isFinite(dt) || dt < 0 || (scene === 'dungeon' && monster.dead))
       return false;
+    const landed = monster.kind === 'slime' && !monster.fieldBoss && monster.attackT > 0 && monster.attackT <= dt;
+    const slammed = monster.kind === 'goblin_king' && (monster.bossSlamT ?? 0) > 0 && monster.bossSlamT! <= dt;
     // Committed strikes sample both sides of the landing threshold before committing timers.
     if ((monster.kind !== 'forest_wolf' && !monster.fieldBoss && !wildKind(monster.kind)) || scene !== 'world') {
       pool.write(monster, 'attackT', Math.max(0, monster.attackT - dt));
       if (scene === 'world') pool.write(monster, 'castT', 0);
+    }
+    if (monster.eliteCancelAge != null) {
+      const age = monster.eliteCancelAge + dt;
+      pool.row(monster).eliteCancelAge = age < 1 && monster.stunT ? age : undefined;
     }
     if (monster.bossSlamT) pool.row(monster).bossSlamT = Math.max(0, monster.bossSlamT - dt);
     if (monster.wildReaction) {
@@ -113,11 +119,23 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       const row=pool.row(monster);
       // Allow for rounding when 24 fixed ticks of 1/60 land just below 0.4.
       const cue = monster.wildReaction;
-      const duration = isKingCue(cue) ? KING_TIMING.cue[cue] : cue === 'elite_attack' ? ELITE_STRIKE.animation : 1;
+      const duration = cue === 'pursuit' ? Infinity : isKingCue(cue) ? KING_TIMING.cue[cue]
+        : cue === 'elite_attack' ? ELITE_STRIKE.animation
+        : cue === 'settle' && monster.fieldBoss ? FIELD_BOSSES[monster.fieldBoss].recovery : 1;
       const expired = cue === 'stagger' ? !(monster.stunT && monster.stunT > 0)
         : isKnightHit(cue) ? monster.hurtT <= dt : age + Number.EPSILON >= duration;
-      if (expired) row.wildReaction = undefined;
-      row.reactionAge=row.wildReaction?age:undefined;
+      if (expired && cue === 'elite_attack' && monster.kind !== 'forest_wolf' && !monster.hurtT) {
+        row.wildReaction = 'settle';
+        row.reactionAge = 0;
+      } else {
+        if (expired) row.wildReaction = undefined;
+        row.reactionAge = row.wildReaction ? (cue === 'pursuit' ? Math.min(1, age) : age) : undefined;
+      }
+    }
+    if ((landed || slammed) && !monster.dead && !monster.stunT && !monster.hurtT && !monster.wildReaction) {
+      const row = pool.row(monster);
+      row.wildReaction = 'settle';
+      row.reactionAge = 0;
     }
     if (monster.launchT) pool.row(monster).launchT=Math.max(0,monster.launchT-dt);
     for (const key of ['hurtT', 'flashT'] as const) {
@@ -130,6 +148,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
       return false;
     pool.write(monster, 'stunT', Math.max(0, monster.stunT - dt));
     pool.row(monster).moving = false;
+    if (!monster.stunT) pool.row(monster).eliteCancelAge = undefined;
     if ((monster.eliteWindup ?? 0) > 0) pool.row(monster).eliteWindup = 0;
     if (monster.wildReaction === 'elite_attack' || isKingCue(monster.wildReaction) ||
         (monster.wildReaction === 'stagger' && !monster.stunT)) {
@@ -146,9 +165,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function defeat(monster: MonsterEntry, permanent: boolean) {
     if (!has(monster) || monster.dead) return false;
     commands.delete(pool.row(monster));
-    pool.row(monster).wildReaction=undefined;
-    pool.row(monster).reactionAge=undefined;
-    pool.row(monster).thrustResult=undefined;
+    pool.clearCues(monster);
     pool.row(monster).dead = true;
     if (monster.secondPounce) pool.row(monster).secondPounce = false;
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
@@ -165,9 +182,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (!has(monster)) return false;
     const alive = !monster.dead;
     commands.delete(pool.row(monster));
-    pool.row(monster).wildReaction=undefined;
-    pool.row(monster).reactionAge=undefined;
-    pool.row(monster).thrustResult=undefined;
+    pool.clearCues(monster);
     pool.row(monster).dead = true;
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
     pool.write(monster, 'hp', 0);
@@ -220,16 +235,12 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
         pool.write(monster, 'x', monster.homeX);
         pool.write(monster, 'y', monster.homeY);
         pool.row(monster).moving = false;
+        pool.clearAction(monster);
         pool.write(monster, 'flashT', 0.25);
-        if (monster.kind === 'forest_wolf' || monster.fieldBoss || wildKind(monster.kind)) {
-          pool.write(monster,'attackT',0);
-          pool.write(monster,'castT',0);
+        if (monster.kind === 'forest_wolf' || monster.fieldBoss || wildKind(monster.kind))
           pool.write(monster,'idleT',0);
-        }
         pool.write(monster, 'attackCd', 0.6);
         pool.write(monster, 'stunT', 0);
-        pool.row(monster).wildReaction = undefined;
-        pool.row(monster).reactionAge = undefined;
         if (monster.launchT) pool.row(monster).launchT=0;
         if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
         return snapshot('respawned', monster);
@@ -247,9 +258,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
   function retire(monster: MonsterEntry): MonsterLifeResult | null {
     if (!has(monster)) return null;
     commands.delete(pool.row(monster));
-    pool.row(monster).wildReaction=undefined;
-    pool.row(monster).reactionAge=undefined;
-    pool.row(monster).thrustResult=undefined;
+    pool.clearCues(monster);
     pool.row(monster).dead = true;
     pool.row(monster).respawnT = Infinity;
     return snapshot('retired', monster);
@@ -258,7 +267,15 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     attach,
     id: pool.id,
     resetRun() { releaseAll(); pool.resetIds(); },
-    revokeActions() { commands.clear(); },
+    revokeActions() {
+      // An area can retain its residents for the return trip. A pending
+      // strike belongs to the old scene, not to the next player visit.
+      for (const m of commands.keys()) {
+        if (!has(m) || m.dead) continue;
+        pool.clearAction(m);
+      }
+      commands.clear();
+    },
     sync,
     release,
     releaseAll,

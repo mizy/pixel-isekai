@@ -1,4 +1,4 @@
-import { WOLF_POUNCE, strikeFeedback } from '../../data';
+import { MONSTER_STRIKE, WOLF_POUNCE, strikeFeedback } from '../../data';
 import type { sampleActorRig } from '../frames/directions';
 import { sampleHeroAttack, sampleHeroCast, type FramePose } from './action';
 
@@ -78,7 +78,7 @@ export function wolfMotion(state: Pick<Wolf, 'attackT' | 'castT' | 'hurtT' | 'wo
   const land = attackT > 0 && attackT <= p.landing ? Math.sin((attackT / p.landing) * Math.PI) : 0;
   const recoil =
     hurtT > 0 && !attackT && !castT
-      ? Math.sin(Math.PI * Math.min(1, hurtT / 0.24)) * (wolfKing ? 0.045 : 0.095)
+      ? Math.sin(Math.PI * Math.min(1, hurtT / MONSTER_STRIKE.hurt)) * (wolfKing ? 0.045 : 0.095)
       : 0;
   const compress = brace * 0.08 + land * (wolfKing ? 0.14 : 0.105) + recoil;
   return { width: 1 + compress * 0.55, height: 1 - compress };

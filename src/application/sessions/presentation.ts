@@ -125,6 +125,8 @@ export function presentationFor(game: PlayState): Presentation {
     get defense(){return game.actions.defense;},
     get swingContact() { return game.actions.swingContact; },
     get npcs() { return game.valley ? empty : game.npcs; },
+    get motionTime() { return game.entities.motionTime(); },
+    get exits() { return game.entities.exits(); },
     get monsters() { return monsters(game.valley?.monsters ?? game.monsters); },
     get lockTarget() { return game.lockTarget; },
     get pickups() { return game.pickups; },

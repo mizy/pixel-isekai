@@ -34,6 +34,8 @@ export function createSceneQueries(
       viewport: { width: session.viewW, height: session.viewH },
       player: session.player,
       npcs: sceneId === 'world' ? session.npcs : [],
+      motionTime: session.entities.motionTime(),
+      exits: session.entities.exits(),
       paperExit: session.areas.valley()?.studio?.paper?.read(session.time),
       monsters: session.activeMonsters(),
       monsterId: (m) => session.monsterId(m),
@@ -112,6 +114,7 @@ export function createSceneQueries(
     resetScene() {
       if (closed) return;
       session.combatEvents.enterScene();
+      session.entities.clearExits();
       session.offCharge();
       session.casting.dispose();
       session.physics?.dispose();

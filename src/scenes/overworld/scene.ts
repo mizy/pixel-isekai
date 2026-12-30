@@ -1,6 +1,6 @@
 import { wildKind,isInteriorId,type MonsterKind } from '../../data';
 import {
-  visitSkin, monsterMotion, creatureLayers, creaturePose, kingAction,
+  visitSkin, monsterMotion, CREATURE_FLASH, creatureLayers, creaturePose, kingAction, type CreaturePose,
   sampleActorRig,
   sampleMonsterFrame,
   sampleMonsterAtlas,
@@ -17,7 +17,7 @@ export const WORLD_ACTOR_SCALE = 0.85;
  * No runtime Game import, no screen Canvas upload, no state ownership.
  * Unsupported states return null so the host can skip world submission.
  */
-import { creatureSkin, monsterSheetKey, residentCell, type ActorSheets, type Assets } from '../../assets';
+import { type CreatureSkin, creatureSkin, monsterSheetKey, residentCell, type ActorSheets, type Assets } from '../../assets';
 import type { AnimState, NpcSpawn } from '../../data';
 import { SPELL_EFFECTS, SPRITE_FEET_Y, SPRITE_H, SPRITE_W } from '../../data';
 import {
@@ -269,6 +269,27 @@ function proceduralMonsterSprite(
   };
 }
 
+function appendCreature(
+  sprites: WorldSprite[], skin: CreatureSkin, pose: CreaturePose,
+  id: string, x: number, y: number, alpha: number, flash = false,
+) {
+  // The renderer sorts equal feet by id. Keep all body parts together in authored order.
+  for (const [order, layer] of creatureLayers(skin.rig, pose).entries()) {
+    const p = layer.part;
+    const part = {
+      id: id + ':' + String(order).padStart(4, '0') + ':' + layer.id,
+      texture: { source: skin.image, frame: { x: p.x, y: p.y, width: p.width, height: p.height } },
+      x: x + layer.x, y: y + layer.y, rotation: layer.rotation, mirrorX: layer.mirrorX,
+      width: p.width / skin.rig.density, height: p.height / skin.rig.density,
+      anchorX: p.pivotX / p.width, anchorY: p.pivotY / p.height, sortY: y,
+      ...(alpha < 1 && { alpha }),
+    };
+    sprites.push(part);
+    if (flash && layer.id !== 'root')
+      sprites.push({ ...part, id: part.id + ':flash', additive: true, alpha: alpha * CREATURE_FLASH });
+  }
+}
+
 /**
  * Pure conversion of already-queried read-only data into SceneInput.
  * Returns null for invalid viewports, missing atlases,
@@ -288,6 +309,7 @@ function convertWorldScene(
   const actors = assets.actors;
   if (!actors) return null;
 
+  const motionTime = snapshot.motionTime ?? snapshot.time;
   for (const actor of snapshot.actors) {
     let sprite: WorldSprite | null;
     if (actor.kind === 'player') {
@@ -323,34 +345,24 @@ function convertWorldScene(
             ...actor, ...actor.animation, kind: actor.type as MonsterKind,
             dir: actor.facing, x: 0, y: 0,
             targetX: actor.lockX ?? 0, targetY: actor.lockY ?? 0,
-          }, snapshot.time);
-          // The renderer sorts equal feet by id. Keep all body parts together in authored order.
-          for (const [order, layer] of creatureLayers(skin.rig, pose).entries()) {
-            const p = layer.part;
-            const part = {
-              id: actor.id + ':' + String(order).padStart(4, '0') + ':' + layer.id,
-              texture: { source: skin.image, frame: { x: p.x, y: p.y, width: p.width, height: p.height } },
-              x: actor.x + layer.x, y: actor.y + layer.y, rotation: layer.rotation, mirrorX: layer.mirrorX,
-              width: p.width / skin.rig.density, height: p.height / skin.rig.density,
-              anchorX: p.pivotX / p.width, anchorY: p.pivotY / p.height, sortY: actor.y,
-              ...(actor.echo && { alpha: .48 }),
-            };
-            sprites.push(part);
-            if (actor.animation.flashT > 0 && layer.id !== 'root')
-              sprites.push({ ...part, id: part.id + ':flash', additive: true, alpha: 0.7 });
-          }
+          }, motionTime);
+          appendCreature(sprites, skin, pose, actor.id, actor.x, actor.y, actor.echo ? .48 : 1, actor.animation.flashT > 0);
           continue;
         }
       }
       sprite =
         actor.type === 'eraser' || actor.type === 'goblin_king'
-          ? proceduralMonsterSprite(actor, snapshot.time, monsterFrame)
-          : monsterSprite(actor, snapshot.time, assets);
+          ? proceduralMonsterSprite(actor, motionTime, monsterFrame)
+          : monsterSprite(actor, motionTime, assets);
     } else {
       sprite = null;
     }
     if (!sprite) return null;
     sprites.push(sprite);
+  }
+  for (const exit of snapshot.exits ?? []) {
+    const skin = creatureSkin(assets.sprites, exit.creature);
+    if (skin) appendCreature(sprites, skin, exit, 'exit:' + exit.id, exit.x, exit.y, exit.alpha);
   }
   for (const projectile of snapshot.projectiles) {
     if (projectile.type === 'arrow' || projectile.type === 'orb' || projectile.type === 'shard') continue;

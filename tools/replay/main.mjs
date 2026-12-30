@@ -36,6 +36,7 @@ let data,
   draw,
   tick = 0,
   playing = false,
+  finishing = false,
   origin = 0,
   position = 0,
   revision = 0,
@@ -46,11 +47,14 @@ function setText(element, text) {
 }
 function render(n = position, elapsed = 0) {
   if (!data) return;
-  position = Math.max(0, Math.min(data.result.ticks, n));
+  // The final fall owns only visual time. Never seek a nonexistent combat
+  // tick, emit final combat cues twice, or change the recorded duration.
+  position = Math.max(0, Math.min(data.result.ticks + draw.tail, n));
+  const step = Math.min(data.result.ticks, position);
   const previous = tick;
-  tick = Math.floor(position);
+  tick = Math.floor(step);
   const narrow = canvas.clientWidth < 700;
-  const units = sample(position),
+  const units = sample(step),
     live = units.filter((m) => m.hp > 0);
   const focus = units[Number(camera.value)];
   const { width, height } = data.map;
@@ -64,9 +68,10 @@ function render(n = position, elapsed = 0) {
         : actionFrame(points, exchange(tick), canvas.clientWidth, canvas.clientHeight);
     view = followView(view, target, elapsed);
   }
-  draw(position, units, view);
-  if (elapsed && previous === tick && tick !== data.result.ticks) return;
-  if (elapsed && playing) cues(previous, tick, sound.play, parseFloat($('rate').value));
+  draw(step, units, view, position - step);
+  const complete = position >= data.result.ticks + draw.tail;
+  if (elapsed && previous === tick && !complete) return;
+  if (elapsed && playing && previous < tick) cues(previous, tick, sound.play, parseFloat($('rate').value));
   bar.value = tick;
   const time = (i) => (i / data.hz).toFixed(2);
   clock.textContent = time(tick) + ' / ' + time(data.result.ticks) + 's\n' + tick + ' f';
@@ -151,38 +156,45 @@ function render(n = position, elapsed = 0) {
   }
 
   const end = tick === data.result.ticks;
+  status.classList.toggle('result', end);
   status.textContent = end
     ? data.result.winner
-      ? data.result.winner + ' 队胜利'
+      ? teamName(data.result.winner) + ' 队胜利'
       : data.result.reason === 'draw'
         ? '平局'
         : '时间到'
     : '';
   if (end) {
+    // The result is final. Allow an immediate replay even while the
+    // detached actors finish fading, with no second stream of cues.
+    finishing = (playing || finishing) && !complete;
     playing = false;
     play.textContent = '▶';
   }
 }
 function pause() {
+  cancelAnimationFrame(animation);
+  finishing = false;
   sound.stop();
   playing = false;
   play.textContent = '▶';
 }
 function scrub(n) {
+  if (!data) return;
   pause();
-  render(n);
+  render(Math.min(n, data.result.ticks));
 }
 function reset() {
   origin = performance.now();
 }
 function loop(now) {
-  if (!playing) return;
+  if (!playing && !finishing) return;
   const elapsed = Math.min(80, now - origin);
   if (elapsed > 0) {
     origin = now;
     render(position + (elapsed * parseFloat($('rate').value) * data.hz) / 1000, elapsed);
   }
-  if (playing) animation = requestAnimationFrame(loop);
+  if (playing || finishing) animation = requestAnimationFrame(loop);
 }
 let animation;
 function toggle() {
@@ -191,7 +203,10 @@ function toggle() {
     pause();
     return;
   }
-  if (tick === data.result.ticks) render(0);
+  if (tick === data.result.ticks) {
+    pause();
+    render(0);
+  }
   sound.resume();
   if (position === 0) cues(-1, 0, sound.play, parseFloat($('rate').value));
   playing = true;
@@ -239,7 +254,10 @@ async function open(source) {
     bar.max = data.result.ticks;
     render(0);
   } catch (e) {
-    if (id === revision) status.textContent = '请打开有效的 .replay.json 文件';
+    if (id === revision) {
+      status.classList.remove('result');
+      status.textContent = '请打开有效的 .replay.json 文件';
+    }
   }
 }
 play.onclick = toggle;

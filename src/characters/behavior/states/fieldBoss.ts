@@ -1,4 +1,4 @@
-import { FIELD_BOSSES, knightThrust, wildContact, fieldZones, type Monster, type FieldBoss } from '../../../data';
+import { MONSTER_STRIKE, FIELD_BOSSES, knightThrust, wildContact, fieldZones, type Monster, type FieldBoss } from '../../../data';
 import { clearPath, offset, type Blocked } from '../../movement/step';
 import { facing } from '../../appearance/facing';
 import type { PlayerSight } from '../perception/range';
@@ -9,7 +9,7 @@ type Actor = Readonly<Pick<Monster, 'x'|'y'|'targetX'|'targetY'|'attackT'|'castT
 function countdown(value: number, dt: number) {
   const next = value - dt;
   if (next < 1e-9) return 0;
-  return Math.abs(next - 0.1) < 1e-9 ? 0.1 : next;
+  return Math.abs(next - MONSTER_STRIKE.contact) < 1e-9 ? MONSTER_STRIKE.contact : next;
 }
 
 export function fieldBossTurn(id: FieldBoss, m: Actor, player: PlayerSight | null, dt: number,
@@ -17,12 +17,12 @@ export function fieldBossTurn(id: FieldBoss, m: Actor, player: PlayerSight | nul
   const spec = FIELD_BOSSES[id];
   if (m.castT > 0) {
     const castT = countdown(m.castT,dt);
-    return {state:{...timers,castT,attackT:castT ? 0 : 0.4},step:null,hit:false};
+    return {state:{...timers,castT,attackT:castT ? 0 : MONSTER_STRIKE.duration},step:null,hit:false};
   }
   if (m.attackT > 0) {
     const attackT = countdown(m.attackT,dt);
     let hit = false;
-    if (m.attackT > 0.1 && attackT <= 0.1 && player) {
+    if (m.attackT > MONSTER_STRIKE.contact && attackT <= MONSTER_STRIKE.contact && player) {
       hit = id==='broken_thread_knight'
         ? wildContact(knightThrust(m),player) && clearPath(m,player,blocked,0)
         : fieldZones(id,m).some(zone => {

@@ -1,12 +1,11 @@
-import { creatureSkin, drawEntitySprite } from '../../assets';
-import { paintCreature, paintMonsterAction } from '../../animation';
+import { paintDeparture, paintMonsterAction } from '../../animation';
 import { STUDIO, ENDINGS, studioChallenge } from '../../data';
 import { drawText } from '../../ui';
 import { paintAtelierRoom } from '../../world';
 import { fieldWarning } from './fieldWarning';
 import type { Presentation } from './presentation';
 
-type View=Pick<Presentation,'studio'|'monsters'|'player'|'renderSlash'|'renderProjectiles'|'renderParticles'|'renderFloaters'|'drawHeroSprite'|'time'|'assets'>;
+type View=Pick<Presentation,'studio'|'motionTime'|'exits'|'monsters'|'player'|'renderSlash'|'renderProjectiles'|'renderParticles'|'renderFloaters'|'drawHeroSprite'|'time'|'assets'>;
 export function paintStudio(ctx:CanvasRenderingContext2D,s:View){
   const studio=s.studio;
   if(!studio)return;
@@ -16,21 +15,14 @@ export function paintStudio(ctx:CanvasRenderingContext2D,s:View){
   const boss=live.find(m=>m.fieldBoss);
   const actors=[{x:p.x,y:p.y,paint:(c:CanvasRenderingContext2D)=>s.drawHeroSprite(c,0,0)},
     ...live.map(m=>({x:m.x,y:m.y,paint:(c:CanvasRenderingContext2D)=>{
-      paintMonsterAction(c,s.assets.sprites,m,{width:room.width,height:room.height,time:s.time,camX:0,camY:0,night:0});
+      paintMonsterAction(c,s.assets.sprites,m,{width:room.width,height:room.height,time:s.motionTime??s.time,camX:0,camY:0,night:0});
     }}))];
+  for (const pose of s.exits ?? []) {
+    actors.push({ x:pose.x, y:pose.y, paint(c){paintDeparture(c,s.assets.sprites,pose);} });
+  }
   if (paperExit) {
-    const {x,y,dir,clip,frame,alpha}=paperExit;
-    actors.push({x,y,paint(c){
-      const sprites=s.assets.sprites;
-      const skin=creatureSkin(sprites,'faceless_puppet');
-      c.save();
-      c.globalAlpha *= alpha;
-      if (skin?.rig.clips.some(a=>a.id===clip && !a.loop)) paintCreature(c,skin,{clip,frame,dir},x,y);
-      else drawEntitySprite(c,sprites.faceless_puppet ?? sprites.goblin,
-        {x,y,dir,moving:false,animT:0,attackT:0,castT:0,hurtT:0,flashT:0,phase:0},
-        {time:s.time,camX:0,camY:0,shadow:false});
-      c.restore();
-    }});
+    const pose = {...paperExit,creature:'faceless_puppet' as const};
+    actors.push({ x:pose.x, y:pose.y, paint(c){paintDeparture(c,s.assets.sprites,pose);} });
   }
   paintAtelierRoom(ctx,room,art,actors,{time:s.time,restored:boss?!!boss.stunT:progress.color});
   const label=(text:string,x:number,y:number,color='#ffe3ae')=>drawText(ctx,text,x,y,9,color,'center',700);

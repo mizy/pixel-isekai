@@ -1,4 +1,4 @@
-import { WILD, wildZone, wildContact, type WildKind, type Monster } from '../../../data';
+import { MONSTER_STRIKE, WILD, wildZone, wildContact, type WildKind, type Monster } from '../../../data';
 import { clearPath, offset, type Blocked } from '../../movement/step';
 import { facing } from '../../appearance/facing';
 import { advance } from '../actions/travel';
@@ -26,27 +26,27 @@ export function wildTurn(kind:WildKind,m:Actor,player:PlayerSight|null,dt:number
     step:null,hit:false});
   if(m.castT>0){
     const castT=m.castT-dt<1e-8?0:m.castT-dt;
-    return {state:{...timers,castT,attackT:castT?0:0.4},step:null,hit:false};
+    return {state:{...timers,castT,attackT:castT?0:MONSTER_STRIKE.duration},step:null,hit:false};
   }
   if(m.attackT>0){
     const next=m.attackT-dt;
-    const attackT=next<1e-8?0:Math.abs(next-0.1)<1e-8?0.1:next;
-    if(m.attackT<=0.1) return attackT?{state:{...timers,attackT},step:null,hit:false}:rest(spec.rest);
+    const attackT=next<1e-8?0:Math.abs(next-MONSTER_STRIKE.contact)<1e-8?MONSTER_STRIKE.contact:next;
+    if(m.attackT<=MONSTER_STRIKE.contact) return attackT?{state:{...timers,attackT},step:null,hit:false}:rest(spec.rest);
     const moving=kind==='paper_crane'||kind==='bristle_boar'||kind==='cave_bat';
-    const fraction=moving?Math.min(1,dt/(m.attackT-0.1)):0;
+    const fraction=moving?Math.min(1,dt/(m.attackT-MONSTER_STRIKE.contact)):0;
     const body=kind==='paper_crane'?craneBody(m.targetX,m.targetY,m.dir):null;
     const vx=((body?.x??m.targetX)-m.x)*fraction,vy=((body?.y??m.targetY)-m.y)*fraction;
     if(moving&&!clearPath(m,{x:m.x+vx,y:m.y+vy},blocked,4.5))
       return kind==='bristle_boar'?{...rest(1.8),crashed:true as const}:rest(spec.rest);
     const zone=wildZone(kind,m);
-    if(zone.shape==='aim' && attackT<=0.1){
+    if(zone.shape==='aim' && attackT<=MONSTER_STRIKE.contact){
       if(kind!=='lantern_wisp' && blockedLaunch(zone,blocked))return rest(spec.rest);
       const shots=zone.origins.map(o=>({x:o.x,y:o.y,vx:zone.speed*Math.cos(o.angle),
         vy:zone.speed*Math.sin(o.angle),life:zone.life}));
       return {state:{...timers,attackT,attackCd:attackT?0:spec.rest},hit:false,step:null,shots,
         shot:shots.length===1?shots[0]:undefined};
     }
-    const hit=attackT<=0.1 && !!player && wildContact(zone,player)
+    const hit=attackT<=MONSTER_STRIKE.contact && !!player && wildContact(zone,player)
       && clearPath(zone,player,blocked,0)
       && (!body || clearPath(body,player,blocked,0))
       && ((kind!=='thorn_vine' && kind!=='cave_scorpion' && kind!=='hourglass') || clearPath(m,zone,blocked,0));

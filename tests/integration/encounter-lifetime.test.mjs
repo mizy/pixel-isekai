@@ -156,6 +156,21 @@ test('lethal fire cancels earlier survivors and later shots, then saves only the
   assert.deepEqual(pose(data.player), pose(g.player));
 });
 
+test('lethal damage from a cast completion callback cancels the pending release', t => {
+  const { g } = encounter(t);
+  g.story.learnFire();
+  g.motion.advanceProtection(3);
+  const boss = g.dungeon.boss;
+  g.actions.lock(boss);
+  g.tryActiveSkill('fire', 0);
+  assert.equal(g.pendingSkill.target, boss);
+  const off = g.casting.onEnd(() => { off(); g.damagePlayer(999, null); });
+  g.updateCombat(1);
+  assert.equal(g.mode, 'dead');
+  assert.equal(g.pendingSkill, null);
+  assert.equal(g.entities.projectileCount(), 0);
+});
+
 test('revival cancels windup and old hit listeners only when the death delay ends', t => {
   const { g, writes } = encounter(t);
   const oldBoss = g.dungeon.boss;
@@ -170,6 +185,11 @@ test('revival cancels windup and old hit listeners only when the death delay end
   g.motion.advanceProtection(3);
   g.damagePlayer(999, null);
   assert.equal(g.mode, 'dead');
+  const cast = g.pendingSkill, hp = oldBoss.hp;
+  g.updateCombat(1);
+  assert.equal(g.pendingSkill, cast);
+  assert.equal(oldBoss.hp, hp);
+  assert.equal(g.entities.projectileCount(), 0);
   g.updateDead(2);
   assert.equal(g.sceneGeneration(), generation);
   assert.ok(g.pendingSkill);

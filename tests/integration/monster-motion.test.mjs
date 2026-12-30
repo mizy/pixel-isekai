@@ -79,6 +79,11 @@ test('普通近身立即发力，远程释放前无火花，冲刺不留静止�
   assert.equal(draws('goblin', 0.1), false);
   assert.equal(draws('ruin_acolyte', 7 / 60), false);
   assert.ok(draws('ruin_acolyte', 0.1));
+  for (const kind of ['lantern_wisp', 'ruin_acolyte', 'broken_mask']) {
+    const fire = wildReaction => record(monster(1, kind, { attackT: 0.1, wildReaction }));
+    assert.deepEqual(fire('held_shot'), []);
+    assert.ok(fire('emitted').some(([op]) => op === 'fillRect'));
+  }
   assert.equal(draws('cave_bat', 0.2), false);
   assert.ok(record(monster(1, 'cave_bat', { attackT: 0.2, targetX: 180 })).length);
 });

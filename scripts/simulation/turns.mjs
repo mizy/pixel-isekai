@@ -151,7 +151,7 @@ function monster(g, a, b) {
   if (!turn) return;
   // Resolve a committed area using the pre-move lock, once per opponent.
   const victims = turn.hit ? [b] : [];
-  if ((a.attackT > 0.1 && turn.state.attackT <= 0.1) || (a.eliteWindup > 0 && turn.state.eliteWindup === 0)) {
+  if ((a.attackT > D.MONSTER_STRIKE.contact && turn.state.attackT <= D.MONSTER_STRIKE.contact) || (a.eliteWindup > 0 && turn.state.eliteWindup === 0)) {
     for (const v of g.units) if (v !== b && g.enemy(a, v) && decide(v)?.hit) victims.push(v);
   }
   if (!a.castT && turn.state.castT > 0) g.event('lock', a, b, turn.state.castT);
@@ -160,9 +160,11 @@ function monster(g, a, b) {
   const before = a.attackT;
   if (!actions.worldTurn(turn, g.collision)) return;
   if (D.finishedPuppetStroke(a.fieldBoss, before, a.attackT)) g.echo(a);
-  if (shots?.length && g.capacity(shots.length))
+  if (shots?.length && g.capacity(shots.length)) {
     for (const shot of shots)
       g.launch(a, { ...shot, owner: 'enemy', kind: a.kind === 'ruin_acolyte' ? 'shard' : 'orb', dmg: a.dmg });
+    actions.emitted();
+  }
   if (a.kind === 'forest_wolf' && step && distance(a, { x: a.targetX, y: a.targetY }) >= 0.1) return;
   for (const v of victims)
     if (g.map.clear(a, v)) {

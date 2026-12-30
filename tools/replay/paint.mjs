@@ -1,6 +1,7 @@
 import { paintProtection, paintBattleArc, WORLD_ACTOR_SCALE } from '../../src/scenes/index.ts';
 import { paintPhysicalBodies, paintProjectiles } from '../../src/effects/index.ts';
-import { residentCell } from '../../src/assets/index.ts';
+import { exitTrack } from './departures.mjs';
+import { residentCell, creatureSkin as findSkin } from '../../src/assets/index.ts';
 import {
   drawActor,
   sampleStrike,
@@ -11,6 +12,7 @@ import {
   paintPounce,
   paintKnightThrust,
   paintMonsterAction,
+  paintDeparture,
 } from '../../src/animation/index.ts';
 import { KICK_SECONDS, clothingLook, readKit, WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
 import { cameraImpulse } from '../../src/graphics/index.ts';
@@ -71,6 +73,9 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
   const c = canvas.getContext('2d'),
     { map, hz, events } = data;
   const floor = ground(map);
+  const exits = exitTrack(data, reader, id =>
+    creatureSkin?.kind === id ? creatureSkin : findSkin(assets.sprites, id)
+  );
   const clothing = data.roster.map(m => m.npc ? undefined : clothingLook(readKit(m.gear?.kit)));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const recorded = data.keys.includes('attackElapsed');
@@ -97,7 +102,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
     c.fillStyle = color;
     c.fillText(text, x, y);
   }
-  return (position, units, view) => {
+  function draw(position, units, view, tail = 0) {
     const tick = Math.floor(position);
     const { clientWidth: w, clientHeight: h } = canvas,
       dpr = devicePixelRatio;
@@ -105,8 +110,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     }
-    const { scale: s, x, y, follow } = view,
-      time = position / hz;
+    const { scale: s, x, y, follow } = view;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.imageSmoothingEnabled = false;
     c.fillStyle = '#101c25';
@@ -116,7 +120,8 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
     const legacy = recorded ? null : track(position, units);
     const frame = data.frames[tick];
     const clock = frame.clock ?? tick;
-    const elapsed = clock + (position - tick) * ((data.frames[tick + 1]?.clock ?? clock + 1) - clock);
+    const elapsed = clock + (position - tick) * ((data.frames[tick + 1]?.clock ?? clock + 1) - clock) + tail;
+    const time = elapsed / hz;
     const kicks=new Map();
     const arcs = [],
       shakes = [],
@@ -155,8 +160,13 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
       c.translate(dx, dy);
     }
     floor(c);
-    const live = units.filter((m) => m.hp > 0).sort((a, b) => a.y - b.y);
-    for (const m of live) {
+    const live = units.filter((m) => m.hp > 0);
+    const ordered = [...live, ...exits.sample(tick, elapsed)].sort((a, b) => a.y - b.y);
+    for (const m of ordered) {
+      if (!('hp' in m)) {
+        paintDeparture(c, assets.sprites, m, 0, 0, creatureSkin);
+        continue;
+      }
       c.save();
       const offset = legacy?.recoil.get(m.id);
       if (offset) c.translate(offset.x, offset.y);
@@ -313,7 +323,8 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
       for (const e of markers.get(i) ?? []) {
         const a = units[e.kind === 'phase' ? e.actor : e.target],
           heal = e.kind === 'heal';
-        const age = position - i;
+        const age = position - i + tail;
+        if (age >= 31) { c.restore(); continue; }
         c.save();
         c.globalAlpha = Math.min(1, (31 - age) / 11);
         const sign = a.x >= units[e.actor].x ? 1 : -1;
@@ -331,5 +342,6 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
         );
         c.restore();
       }
-  };
+  }
+  return Object.assign(draw, { tail: exits.tail });
 }

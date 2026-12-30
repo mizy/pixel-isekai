@@ -1,3 +1,5 @@
+import { createDepartures } from './departures';
+import type { Assets } from '../../assets';
 import { createMonsterRoster } from '../../characters';
 import { createProjectileRoster } from '../../combat';
 import type { Monster, Projectile } from '../../data';
@@ -10,7 +12,8 @@ import type { CpuArena } from '../../memory';
 // No raw rows, columns or handles leave this module.
 const CAPACITY = 1024;
 
-export function createEntities(arena: CpuArena, generation = () => 0) {
+export function createEntities(arena: CpuArena, generation = () => 0, sprites?: Assets['sprites']) {
+  const exits = createDepartures(sprites);
   const projectileIds = new WeakMap<Projectile, number>();
   let nextProjectileId = 1;
   const issued = new WeakMap<object, number>();
@@ -87,6 +90,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
     reserveFire,
     spawnProjectiles,
     resetRun() {
+      exits.clear();
       monsters.resetRun();
       shots.releaseAll();
       nextProjectileId = 1;
@@ -105,7 +109,16 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
     retireMonster: monsters.retire,
     advanceMonsterTimers: monsters.advanceTimers,
     consumeMonsterStun: monsters.consumeStun,
-    defeatMonster: monsters.defeat,
+    defeatMonster(m: Readonly<Monster>, permanent: boolean) {
+      if (!monsters.defeat(m, permanent)) return false;
+      exits.capture(m);
+      return true;
+    },
+    motionTime: exits.time,
+    exits: exits.read,
+    paperAt: exits.paperAt,
+    clearExits: exits.clear,
+    advanceExits: exits.advance,
     suppressMonster: monsters.suppress,
     resumeMonsterRespawn: monsters.resumeRespawn,
     monsterCount: monsters.size,
@@ -137,6 +150,7 @@ export function createEntities(arena: CpuArena, generation = () => 0) {
     },
     dispose: () => {
       disposed = true;
+      exits.clear();
       pendingFire = undefined;
       monsters.releaseAll();
       shots.releaseAll();

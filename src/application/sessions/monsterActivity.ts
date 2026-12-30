@@ -51,7 +51,7 @@ export function createMonsterActivity(
       const perceive = schedule(m, p, elapsed, urgent, m.aggroR) !== null;
       const dt = elapsed;
       // Age presentation independently of perception, even after a claw wolf has stopped attacking.
-      if ((urgent || m.flashT || m.wildReaction === 'elite_attack') &&
+      if ((urgent || m.flashT || m.wildReaction || m.eliteCancelAge !== undefined) &&
           !session.entities.advanceMonsterTimers(m, dt, 'world')) continue;
       if (m.role === 'tide') {
         if (!m.dead) session.updateEraser(m, dt);
@@ -83,7 +83,7 @@ export function createMonsterActivity(
         const volley = session.entities.spawnProjectiles(shots.length, index => ({
           ...shots[index]!, trail:0, owner:'enemy', kind:m.kind==='ruin_acolyte'?'shard':'orb', dmg:m.dmg,
         }));
-        if (volley) session.flight.append(...volley);
+        if (volley) { session.flight.append(...volley); actions.emitted(); }
       }
       if (turn.hit && (m.kind !== 'forest_wolf' || Math.hypot(m.x-m.targetX,m.y-m.targetY)<0.1))
         session.damagePlayer(m.dmg, m);

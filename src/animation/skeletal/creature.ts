@@ -1,7 +1,8 @@
+import { monsterActionClock } from '../transitions/actionClock';
 import type { CreatureRig, CreatureSkin } from '../../assets';
 import {
-  ELITE_STRIKE, FIELD_BOSSES, KING_TIMING, WOLF_POUNCE, WILD,
-  fieldStrike, isKingCue, knightThrust, wildKind, type Monster, type Dir,
+  ELITE_STRIKE, FIELD_BOSSES, KING_TIMING, MONSTER_STRIKE,
+  fieldStrike, isKingCue, knightThrust, wildRecovery, type Monster, type Dir,
 } from '../../data';
 import { rigView, sampleRigKey } from './tracks';
 
@@ -89,6 +90,8 @@ export function creatureLayers(rig: CreatureRig, pose: CreaturePose, nodes = sam
   });
 }
 
+export const CREATURE_FLASH = .7;
+
 export function paintCreature(
   ctx: CanvasRenderingContext2D,
   skin: CreatureSkin,
@@ -97,6 +100,7 @@ export function paintCreature(
   y: number,
   scale = 1,
   debug = false,
+  flash = false,
 ) {
   const { rig, image } = skin;
   const nodes = sampleCreature(rig, pose);
@@ -111,6 +115,13 @@ export function paintCreature(
     ctx.rotate(n.rotation);
     ctx.scale((n.mirrorX ? -1 : 1) / rig.density, 1 / rig.density);
     ctx.drawImage(image, p.x, p.y, p.width, p.height, -p.pivotX, -p.pivotY, p.width, p.height);
+    // Match the depth renderer at the same joint transform. Filtering the
+    // main canvas would allocate a temporary surface per visible part.
+    if (flash && n.id !== 'root') {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha *= CREATURE_FLASH;
+      ctx.drawImage(image, p.x, p.y, p.width, p.height, -p.pivotX, -p.pivotY, p.width, p.height);
+    }
     ctx.restore();
   }
   if (debug) {
@@ -132,7 +143,7 @@ export function paintCreature(
 }
 
 type MotionSource = Readonly<
-  Partial<Pick<Monster, 'wildReaction' | 'reactionAge' | 'attackCd' | 'stunT' | 'thrustResult' | 'eliteWindup' |
+  Partial<Pick<Monster, 'wildReaction' | 'reactionAge' | 'eliteCancelAge' | 'attackCd' | 'stunT' | 'thrustResult' | 'eliteWindup' |
     'fieldBoss' | 'secondPounce' | 'wolfKing' | 'bossMove' | 'bossTelegraph' | 'bossChargeT' | 'bossSlamT' |
     'bossPhase' | 'imitation' | 'echo'>> &
   Pick<Monster, 'kind' | 'castT' | 'attackT' | 'hurtT' | 'moving' | 'animT' | 'dir' | 'targetX' | 'targetY' | 'x' | 'y'>
@@ -180,11 +191,11 @@ function bossPose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose
   const spec = FIELD_BOSSES[id];
   const motion = m.castT > 0 ? 'windup' : m.attackT > Number.EPSILON ? 'attack' : null;
   if (!motion) {
-    if (m.attackCd && m.attackCd > 0 && m.attackCd <= spec.recovery && !m.moving && !m.hurtT)
+    if (m.wildReaction === 'settle' && m.attackCd && m.attackCd > 0 && m.attackCd <= spec.recovery && !m.moving && !m.hurtT)
       return stroke(1 - m.attackCd / spec.recovery, 'recovery');
     return;
   }
-  const ratio = motion === 'windup' ? 1 - m.castT / spec.windup : 1 - m.attackT / .4;
+  const ratio = motion === 'windup' ? 1 - m.castT / spec.windup : 1 - m.attackT / MONSTER_STRIKE.duration;
   if (id === 'stone_guardian') {
     const zone = fieldStrike(id, Math.hypot(m.targetX - m.x, m.targetY - m.y));
     return stroke(ratio, (zone.inner ? 'ring_' : 'slam_') + motion);
@@ -197,18 +208,51 @@ function bossPose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose
     ? stroke(ratio, 'phase2_' + copy, 'phase2_' + motion, copy) : stroke(ratio, copy);
 }
 
+// The same combat fact can have a different optional take on each rig.
+// Absent, looping or expired takes fall through to the base action.
+function afterAction(rig: CreatureRig, m: MotionSource, base: string) {
+  function play(id: string | undefined, age: number) {
+    if (!id || !(age >= 0)) return;
+    const track = rig.clips.find(c => c.id === id && !c.loop);
+    if (track && age * track.fps < track.frames)
+      return { clip: id, frame: Math.min(track.frames - 1, age * track.fps), dir: m.dir };
+  }
+  if (m.eliteCancelAge != null && (m.stunT ?? 0) > 0)
+    return play('elite_interrupted', m.eliteCancelAge);
+  if (m.reactionAge == null || (m.stunT ?? 0) > 0) return;
+  const age = m.reactionAge;
+  if (m.wildReaction === 'pursuit' && base === 'walk') {
+    if (m.kind === 'goblin') return play('alert_peek', age);
+    const run = rig.clips.find(c => c.id === 'run' && c.loop);
+    if (m.kind === 'forest_wolf' && run) return { clip: run.id, frame: m.animT * run.fps, dir: m.dir };
+  }
+  if (m.wildReaction === 'first_landing' && m.wolfKing && base === 'idle')
+    return play('first_recover', age) ?? play('landing_slide', age);
+  if (m.kind === 'eraser' && m.wildReaction === 'anchor_hit' && base === 'attack')
+    return play('ink_anchor', age);
+  if (m.wildReaction !== 'settle' || base !== 'idle') return;
+  if (m.kind === 'goblin_king') return play('hammer_recover', age) ?? play('recovery', age);
+  if (m.wolfKing) return play('long_pant', age);
+  if (m.fieldBoss === 'moon_water_demon') return play('ebb_recoil', age);
+  if (m.fieldBoss === 'slime_king') return play('land_spread', age);
+  if (m.fieldBoss) return;
+  if (m.kind === 'goblin')
+    return play('scarf_settle', age) ?? play('mallet_recover', age) ?? play('guard_return', age);
+  if (m.kind === 'slime') return play('land_spread', age);
+  if (m.kind === 'forest_wolf') return play('landing_slide', age);
+  return play(wildRecovery(m.kind)?.clip, age);
+}
+
 export function creaturePose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose {
   if (m.fieldBoss || m.echo || m.kind === 'goblin_king') {
     const specific = bossPose(rig, m, time);
     if (specific) return specific;
   }
-  const cast=m.castT || m.eliteWindup || 0;
-  const duration=m.eliteWindup?ELITE_STRIKE.windup:m.fieldBoss?FIELD_BOSSES[m.fieldBoss].windup:
-    wildKind(m.kind)?WILD[m.kind].windup:WOLF_POUNCE.windup;
-  // Subtracting 24 ticks from 0.4 can leave ~1e-16 seconds. Sampling that
-  // remainder as a new pose would flash a normal attack after a heavy strike.
-  const base =
-    cast > 0 ? 'windup' : m.attackT > Number.EPSILON ? 'attack' : m.hurtT > 0 ? 'hurt' : m.moving ? 'walk' : 'idle';
+  const { phase: base, cast, progress } = monsterActionClock(m.kind, m);
+  if (m.wildReaction || m.eliteCancelAge != null) {
+    const optional = afterAction(rig, m, base);
+    if (optional) return optional;
+  }
   const eliteMotion = !m.wolfKing && !m.fieldBoss && !m.castT && (m.stunT ?? 0) <= 0;
   // Contact is frame zero. A replay can seek directly here without playing the warning first.
   if (eliteMotion && !cast && m.wildReaction === 'elite_attack' && m.reactionAge != null &&
@@ -229,7 +273,7 @@ export function creaturePose(rig: CreatureRig, m: MotionSource, time: number): C
   )){
     const reaction=rig.clips.find(c=>c.id===m.wildReaction&&!c.loop);
     if(reaction){
-      const frame=guard?m.reactionAge/.24*(reaction.frames-1):m.reactionAge*reaction.fps;
+      const frame=guard?m.reactionAge/MONSTER_STRIKE.hurt*(reaction.frames-1):m.reactionAge*reaction.fps;
       if(frame>=0 && frame<reaction.frames)return {clip:reaction.id,frame:Math.min(frame,reaction.frames-1),dir:m.dir};
     }
   }
@@ -244,16 +288,9 @@ export function creaturePose(rig: CreatureRig, m: MotionSource, time: number): C
     ? base==='windup'?'second_windup':base==='attack'?'second_attack':undefined
     : eliteMotion && base === 'windup' ? 'elite_windup' : undefined;
   const clip = (next&&rig.clips.find(c=>c.id===next&&!c.loop)) || rig.clips.find(c=>c.id===base)!;
-  const id=base;
-  const phase =
-    id === 'windup'
-      ? 1 - cast / duration
-      : id === 'attack'
-        ? 1 - m.attackT / 0.4
-        : 1 - m.hurtT / 0.24;
   const frame = clip.loop
-    ? (id === 'walk' ? m.animT : time) * clip.fps
-    : Math.min(1, Math.max(0, phase)) * (clip.frames - 1);
+    ? (base === 'walk' ? m.animT : time) * clip.fps
+    : progress * (clip.frames - 1);
   const pose = { clip: clip.id, frame, dir: m.dir, target: { x: m.targetX - m.x, y: m.targetY - m.y } };
   return m.fieldBoss === 'broken_thread_knight' && base === 'attack'
     ? { ...pose, hiltTurn: thrustTurn(knightThrust(m).angle, m.dir, m.attackT) }

@@ -35,6 +35,8 @@
 
 ## 怪物行动与受击
 
+战斗命令提交后才产生[动作事实](../combat-presentation.md#action-lifetime)。例如 `actions.worldTurn(turn, collision)` 提交石侍的发射意图，调用方确认整组弹体已入场后才调用一次 `actions.emitted()`。不在释放步、已发射、已中断或登记过期均拒绝。精英退招计时独立于眩晕时长，重置动作也会清掉旧锁点和冲锋剩余位移。死亡复活、退出后重新登记与切区共用动作清理，复活仍保留原有闪光与冷却。
+
 地牢与仿真在亲卫入队后调用 `boss.resetPhase(delay, joined)`。传入实际新增数才会得到召唤动作，缺省为零。弹幕成功发射后调用 `finishMove()`，冲锋最后一步用 `charge(position, hit)` 收势。正常近战、下一次前摇、打断、死亡和释放登记会撤销旧动作。名册按模拟秒更新 `wildReaction` 和 `reactionAge`，不会向外暴露写入器。
 
 吞色巨兽由真实控制触发 `stagger`，以当前 `stunT` 决定是否仍失衡。新一击锁定时记入 `bossPhase`，不在同一次攻击中重新检查血量。调用示例和降级顺序见[首领动作](animation.md#boss-clips)。

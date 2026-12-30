@@ -116,11 +116,16 @@ export interface Monster extends AnimState {
   elite?: boolean;
   wolfKing?: boolean;
   fieldBoss?: FieldBoss;
-  /** One-shot visual cue on the simulation clock. Never a damage or AI input. */
-  wildReaction?: 'crash_stop' | 'side_return' | 'guard_tremble' | 'elite_attack' | 'front_guard' | 'rear_hit' | 'stagger' | KingCue;
+  /** Committed presentation facts on the simulation clock. Never AI or damage input. */
+  wildReaction?:
+    | 'pursuit' | 'settle' | 'first_landing' | 'missed' | 'held_shot' | 'emitted' | 'drained' | 'anchor_hit'
+    | 'crash_stop' | 'side_return' | 'guard_tremble' | 'elite_attack'
+    | 'front_guard' | 'rear_hit' | 'stagger' | KingCue;
   /** The paper double has a puppet skin but stays a non-attacking ordinary target. */
   echo?: true;
   reactionAge?: number;
+  /** Elapsed seconds since a real interruption of an elite windup. */
+  eliteCancelAge?: number;
   thrustResult?: 'miss'|'parried';
   imitation?: '拳'|'棍'|'剑'|'弓';
   /** 普通世界精英蓄力重击的剩余模拟秒。由怪物登记/行为命令维护。 */

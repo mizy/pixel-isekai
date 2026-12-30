@@ -123,6 +123,12 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 
 除地牢王外，上表攻击段共 0.40 秒，剩 0.10 秒时结算。17 帧片段接触键在第 12 帧，编号从 0 开始。正常收招后的 `recovery` 只在静止、未受创、冷却有效时使用，缺片仍能正常作战。画室读取 `fieldBoss` 和本次锁定的 `bossPhase`，半血线含等号，绝不使用随机外观相位 `phase`。具体配方见[工厂说明](../../../.agents/skills/pixel-art-factory/references/creatures.md#boss-duels)。
 
+#### 击败动作的只读接口
+
+`const take = departure(foe, skin)` 从当步脚点与原图集复制退场所需的值。调用方保留 `take`，用 `take && sampleDeparture(take, elapsedSeconds)` 取得帧号、透明度和位置。未开始、已结束或资源不适配时可直接跳过。缺少纸影图集时保留原淡出。Canvas 调用 `paintDeparture(ctx, sprites, pose)`，深度渲染用 `creatureLayers` 拆分相同的姿态。两者只用当前资源租约，均不持有战斗实体。
+
+`transitions/actionClock` 统一蓄力、挥击和受创进度，`skeletal/creature` 对已发生的动作选择可选片段。受击叠亮跟随同一关节变换和 `CREATURE_FLASH`，退场不带叠亮。见[触发条件与反例](../combat-presentation.md#action-lifetime)。
+
 #### 通用采样
 
 `sampleCreature(rig, pose)` 从只读关节树按父子关系求解局部运动，复用人物轨道插值，最后按深度排序。脚底是原点，左向只镜像一次。`paintCreature(ctx, skin, pose, x, y, scale, debug)` 可独立预览动作与挂点。配方与部件协议见[美术工厂](../../../.agents/skills/pixel-art-factory/references/creatures.md)。

@@ -1,3 +1,4 @@
+import { paintDeparture } from '../../animation';
 import { createEliteDust } from './eliteDust';
 import { paintProtection } from './protection';
 import { clothingLook, wildKind } from '../../data';
@@ -33,6 +34,8 @@ export function createActorPainting(
     | 'viewH'
     | 'npcs'
     | 'monsters'
+    | 'motionTime'
+    | 'exits'
     | 'player'
     | 'hours'
     | 'world'
@@ -112,6 +115,9 @@ export function createActorPainting(
       });
     }
     const night = session.nightFactor();
+    if (!overlay) for (const exit of session.exits ?? []) {
+      if (onScreen(exit)) list.push({ y:exit.y, draw: () => paintDeparture(ctx, session.assets.sprites, exit, camX, camY) });
+    }
     for (const m of monsters) {
       list.push({
         y: m.y,
@@ -119,7 +125,7 @@ export function createActorPainting(
           paintMonsterAction(ctx, overlay ? null : session.assets.sprites, m, {
             width: session.viewW,
             height: session.viewH,
-            time: session.time,
+            time: session.motionTime ?? session.time,
             camX,
             camY,
             night,
@@ -285,7 +291,7 @@ export function createActorPainting(
   function heroPose() {
     return battlePose(session.player, {
       clothing:clothingLook(session.equipment?.kit),
-      time:session.time,weapon:session.weaponDef()?.id,castFrame,
+      time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,castFrame,
       sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,
       dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,

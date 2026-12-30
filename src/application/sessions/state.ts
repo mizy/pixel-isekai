@@ -113,7 +113,7 @@ export function initialState(
   const conversation = createConversation();
   const occupation = createOccupation();
   const camera = createCamera();
-  const entities = createEntities(arena, () => combatEvents.sceneGeneration());
+  const entities = createEntities(arena, () => combatEvents.sceneGeneration(), assets.sprites);
   const combatEvents = createCombat<Monster>({
     tick: () => current().simTick,
     accept: (shot, target): boolean => !current().notifying() && entities.currentShot(shot) && shot.owner !== 'enemy' &&

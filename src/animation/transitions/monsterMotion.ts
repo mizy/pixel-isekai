@@ -1,11 +1,14 @@
+import { monsterActionClock } from './actionClock';
 import { creaturePose, paintCreature } from '../skeletal/creature';
 import { type CreatureSkin, creatureSkin, drawMonsterSprite } from '../../assets';
-import { creatureId, knightThrust, FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
+import { creatureId, knightThrust, MONSTER_STRIKE, FIELD_BOSSES, WILD, wildKind, launchHeight, type Monster } from '../../data';
 import { kingAction, paintHammer } from './kingAction';
 import { wolfMotion } from './battle';
 
 type Clock = Readonly<Pick<Monster, 'attackT' | 'castT' | 'hurtT'>>;
 type Boss = Monster['fieldBoss'];
+const { duration, contact } = MONSTER_STRIKE;
+const approach = duration - contact;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
 
@@ -22,30 +25,31 @@ export function monsterMotion(kind: string, dir: Monster['dir'], clock: Clock, b
   }
   const heavy = boss === 'stone_guardian' || kind === 'goblin_king' || king;
   const spring = kind === 'slime' && boss !== 'moon_water_demon';
-  const hit = Math.sin(Math.PI * clamp(hurtT / 0.24));
+  const timing = monsterActionClock(kind, { ...clock, fieldBoss: boss });
+  const hit = Math.sin(Math.PI * timing.hit);
   if (kind === 'forest_wolf') {
     const shape = wolfMotion({ ...clock, wolfKing: king });
     return { ...shape, rotation: !attackT && !castT ? -side * hit * 0.09 : 0 };
   }
   let pressure = 0,
     lean = 0;
-  const windup = boss ? FIELD_BOSSES[boss].windup : wildKind(kind) ? WILD[kind].windup : 0;
+  const { windup } = timing;
   if (attackT > 0 && windup) {
     // 6–8 carry the windup into the swing. Only 9 absorbs the landing.
-    const swing = smooth(clamp((0.4 - attackT) / 0.3));
-    const land = smooth(clamp(1 - attackT / 0.1));
+    const swing = smooth(clamp((duration - attackT) / approach));
+    const land = smooth(clamp(1 - attackT / contact));
     pressure =
       (1 - swing) * 0.07 -
       Math.sin(swing * Math.PI) * 0.06 +
       Math.sin(land * Math.PI) * (spring ? 0.19 : heavy ? 0.12 : 0.075);
     lean = (swing * 0.24 - 0.09) * (1 - land);
   } else if (castT > 0 && windup) {
-    const load = smooth(clamp(1 - castT / windup));
+    const load = smooth(timing.progress);
     pressure = 0.07 * load;
     lean = -0.09 * load;
   } else if (attackT > 0) {
     // Contact monsters have already struck when their timer starts.
-    const t = clamp(attackT / 0.4);
+    const t = clamp(attackT / duration);
     lean = 0.21 * smooth(t);
     pressure = Math.sin(t * Math.PI * 2) * (spring ? 0.13 : 0.055);
   } else {
@@ -79,11 +83,11 @@ function fragments(c: CanvasRenderingContext2D, m: Monster, t: number) {
 // Their height is local to the body, independent of the damaging zone.
 function gather(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
   const boss = m.fieldBoss;
-  if (!boss || !(m.castT > 0 || m.attackT > 0.1)) return;
+  if (!boss || !(m.castT > 0 || m.attackT > contact)) return;
   const lift =
     m.castT > 0
       ? smooth(clamp(1 - m.castT / FIELD_BOSSES[boss].windup))
-      : 1 - clamp((0.4 - m.attackT) / 0.3) ** 3;
+      : 1 - clamp((duration - m.attackT) / approach) ** 3;
   if (lift <= 0) return;
   const stone = boss === 'stone_guardian';
   c.save();
@@ -106,14 +110,14 @@ function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
   const { kind, attackT, fieldBoss } = m;
   if (fieldBoss) gather(c, m, x, y);
   if (!(attackT > 0)) return;
-  if (attackT > 0.1 && (kind === 'bristle_boar' || kind === 'cave_bat' || kind === 'paper_crane')) {
+  if (attackT > contact && (kind === 'bristle_boar' || kind === 'cave_bat' || kind === 'paper_crane')) {
     const dx = m.targetX - m.x,
       dy = m.targetY - m.y;
     if (Math.hypot(dx, dy) < 2) return;
     c.save();
     c.translate(x, y - (kind === 'bristle_boar' ? 8 : 14));
     c.rotate(Math.atan2(dy, dx));
-    c.globalAlpha *= 0.65 * Math.sin(Math.PI * clamp((0.4 - attackT) / 0.3));
+    c.globalAlpha *= 0.65 * Math.sin(Math.PI * clamp((duration - attackT) / approach));
     c.fillStyle = kind === 'bristle_boar' ? '#f1b67a' : '#caedff';
     c.fillRect(-21, -4, 11, 1);
     c.fillRect(-24, 1, 14, 1);
@@ -122,7 +126,7 @@ function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
     return;
   }
   const delayed = fieldBoss || wildKind(kind) || kind === 'forest_wolf';
-  const t = delayed ? 1 - attackT / 0.1 : (0.4 - attackT) / 0.15;
+  const t = delayed ? 1 - attackT / contact : (duration - attackT) / 0.15;
   if (t < 0 || t >= 1) return;
   const ground =
     fieldBoss === 'stone_guardian' ||
@@ -131,6 +135,7 @@ function accent(c: CanvasRenderingContext2D, m: Monster, x: number, y: number) {
     kind === 'forest_wolf' ||
     (kind === 'slime' && !fieldBoss);
   const shot = wildKind(kind) && 'speed' in WILD[kind];
+  if (shot && m.wildReaction === 'held_shot') return;
   if (!ground && !shot && (kind !== 'goblin' || fieldBoss)) return;
   c.save();
   c.translate(x, y);
@@ -167,10 +172,7 @@ export function paintMonsterAction(c: Draw[0], sheets: Draw[1] | null, m: Draw[2
   // and the display identity apply equally to the scene and the replay.
   if (m.echo) { c.save(); c.globalAlpha *= .48; }
   if (sheets && skin && skin.kind===id) {
-    c.save();
-    if(m.flashT>0)c.filter='brightness(1.7)';
-    paintCreature(c,skin,creaturePose(skin.rig,m,opts.time),x,y);
-    c.restore();
+    paintCreature(c, skin, creaturePose(skin.rig,m,opts.time), x, y, 1, false, m.flashT > 0);
   } else if (sheets) {
     const body = m.kind === 'goblin_king' ? kingAction(m)
       : m.echo ? { ...m, fieldBoss:'faceless_puppet' as const } : m;
@@ -194,25 +196,25 @@ export function paintKnightThrust(ctx:CanvasRenderingContext2D,
   m:Readonly<Pick<Monster,'x'|'y'|'targetX'|'targetY'|'castT'|'attackT'>>,x=m.x,y=m.y){
   if(!m.castT&&!m.attackT)return;
   const {angle,length,radius:r}=knightThrust(m);
-  const progress=m.castT?0:Math.min(1,(.4-m.attackT)/.3);
+  const progress=m.castT?0:Math.min(1,(duration-m.attackT)/approach);
   ctx.save();
   ctx.translate(x,y);
   ctx.rotate(angle);
-  if(m.attackT>.1||m.castT){
+  if(m.attackT>contact||m.castT){
     ctx.fillStyle='rgba(143,36,51,.25)';
     ctx.fillRect(0,-r,length,r*2);
     ctx.fillStyle='#ffca86';
     ctx.fillRect(0,-r,length,1);
     ctx.fillRect(0,r-1,length,1);
     ctx.fillRect(length-1,-r,1,r*2);
-    const load=1-(m.castT?m.castT+.3:m.attackT-.1)/(FIELD_BOSSES.broken_thread_knight.windup+.3);
+    const load=1-(m.castT?m.castT+approach:m.attackT-contact)/(FIELD_BOSSES.broken_thread_knight.windup+approach);
     ctx.fillStyle='#f47250';
     for(const side of [-1,1])ctx.fillRect(0,side*r-(side>0?2:0),load*length,2);
   }
   const tip=length*progress**3;
   if(tip>5){
     // Draw a split gold thread and a narrow, tapering steel core within the lane.
-    ctx.globalAlpha*=Math.min(1,m.attackT/.1);
+    ctx.globalAlpha*=Math.min(1,m.attackT/contact);
     for(const side of [-1,1]){
       ctx.beginPath();
       ctx.moveTo(0,side*2);

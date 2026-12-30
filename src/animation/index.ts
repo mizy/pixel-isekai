@@ -26,4 +26,5 @@ export { articulateHumanoid } from './skeletal/humanoid';
 export { kingAction } from './transitions/kingAction';
 export { paintKnightThrust, monsterMotion, paintMonsterAction } from './transitions/monsterMotion';
 export { battlePose, sampleStrike, bladePath, paintBladeTrail, wolfMotion, paintPounce } from './transitions/battle';
-export { creatureLayers, sampleCreature, paintCreature, creaturePose, type CreaturePose } from './skeletal/creature';
+export { CREATURE_FLASH, creatureLayers, sampleCreature, paintCreature, creaturePose, type CreaturePose } from './skeletal/creature';
+export { departure, sampleDeparture, paintDeparture, type Departure, type ExitFrame } from './transitions/departure';
