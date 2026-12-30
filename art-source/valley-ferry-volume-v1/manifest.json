@@ -1,0 +1,105 @@
+{
+  "source": "original generated bitmap sprites; no baked terrain shadows",
+  "hdScale": 3,
+  "sources": {
+    "lantern": {
+      "file": "original-lantern.png",
+      "sha256": "386f8b09af532513dab228364fd881df7fdd2880f5b09cc785e29ff9d3048520",
+      "solidBBox": [
+        176,
+        40,
+        710,
+        1736
+      ],
+      "nativeOffset": [
+        4,
+        0
+      ]
+    },
+    "boat": {
+      "file": "original-boat.png",
+      "sha256": "e69dd0d0acffab3658b0d82eef105450bec9459e83fd115726a1370ce9a59503",
+      "solidBBox": [
+        51,
+        381,
+        1278,
+        981
+      ],
+      "nativeOffset": [
+        0,
+        1
+      ]
+    },
+    "flag": {
+      "file": "valley-route-hints-v1/baked/route-memory-cloth.png",
+      "sha256": "82c04d80d13ae72ff70037a736cf27bab397a003e420145f3b4f945fdb8b6539"
+    }
+  },
+  "assets": [
+    {
+      "id": "lamp-faded",
+      "file": "valley-ferry-volume/lamp-faded.webp",
+      "width": 14,
+      "height": 36,
+      "anchor": [
+        -7,
+        -31
+      ],
+      "alphaSHA256": "1add42bc690a96296fe62b3b1ce5616643171446bc5c18c89dbd1016f61f8db9",
+      "sourceSHA256": "5803ded483f11ffa0f62a99ee77377271207b57d809b7723ff27b05c003bb7b4",
+      "runtimeSHA256": "dfcf6a686b3afba18cc6424d8cc1bbd372ad9992be417cae171f7919971d60fd"
+    },
+    {
+      "id": "lamp-lit",
+      "file": "valley-ferry-volume/lamp-lit.webp",
+      "width": 14,
+      "height": 36,
+      "anchor": [
+        -7,
+        -31
+      ],
+      "alphaSHA256": "1add42bc690a96296fe62b3b1ce5616643171446bc5c18c89dbd1016f61f8db9",
+      "sourceSHA256": "9cc777815b7c6768236b3d8dfc8dcd9209d70d16a570f3dc8a4657e65b4d3c56",
+      "runtimeSHA256": "7a397a362689e477ba58338d0e3e76e7fb0baeb011f04706b283c363264cad08"
+    },
+    {
+      "id": "boat-faded",
+      "file": "valley-ferry-volume/boat-faded.webp",
+      "width": 40,
+      "height": 20,
+      "anchor": [
+        -20,
+        -14
+      ],
+      "alphaSHA256": "b17ae9a7ab5c0b220d35f8674cfc965eaa966b9d3e939c3ac3337ee286a75944",
+      "sourceSHA256": "740aa3981381265214958d155d33af1344a31200cc633142a8ea98bc7a699dfe",
+      "runtimeSHA256": "a17d6e9d0cd42050c037d4eefbab14d4fd4eedaf58d9c14be9f3a22d4d56ac6c"
+    },
+    {
+      "id": "boat-restored",
+      "file": "valley-ferry-volume/boat-restored.webp",
+      "width": 40,
+      "height": 20,
+      "anchor": [
+        -20,
+        -14
+      ],
+      "alphaSHA256": "b17ae9a7ab5c0b220d35f8674cfc965eaa966b9d3e939c3ac3337ee286a75944",
+      "sourceSHA256": "8ee731449d26b5b17de4ab56acc1febc3df7b055819fe89012b4e2b8525cfea0",
+      "runtimeSHA256": "26c9ea9a6dc5b5fe8d6c4797c812f46ffe05dafc0710adf7fd1d6fe7a35fc739"
+    },
+    {
+      "id": "flag-faded",
+      "file": "valley-ferry-volume/flag-faded.webp",
+      "width": 9,
+      "height": 6,
+      "anchor": [
+        0,
+        0
+      ],
+      "alphaSHA256": "f4b7eacd93b6c5879459a5778eb79bb4847b105b5a489b91350c2752619cd2f8",
+      "sourceSHA256": "ac7079f97716527de9d6812d568a021181d58bb76060107f72ec80d4b32ddd9b",
+      "runtimeSHA256": "abfd00e395c4a4f029a73377d7817ef53ce422449bf3f52b1b3b88f0b3c5e8ea"
+    }
+  ]
+}

@@ -1,0 +1,1538 @@
+{
+  "scope": "actual loaded prior game, normal A/B UI, same original boss and legal approach, actual touch control. No new skill or synthetic monster, no physical handset.",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "plan": "A",
+      "before": {
+        "weapon": "reed_shortbow",
+        "slots": [
+          "fire",
+          "frost",
+          "dodge"
+        ],
+        "tone": "neutral",
+        "mp": 65,
+        "maxMp": 65,
+        "level": 8,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 0,
+          "gust": 0,
+          "crescent": 0,
+          "parry": 0,
+          "dodge": 0,
+          "frost": 0
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 162,
+        "x": 2568,
+        "y": 2616,
+        "enemy": null,
+        "shield": 0
+      },
+      "original": {
+        "id": "stone_guardian",
+        "name": "古代石像守护者",
+        "hp": 148,
+        "x": 1020,
+        "y": 968,
+        "face": "right",
+        "tx": 1096,
+        "ty": 968
+      },
+      "stages": [
+        {
+          "action": "attack",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 148,
+              "dead": false,
+              "x": 1091.9999999999995,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 130,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "fire",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 130,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 61.5866666666666,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0.18333333333333335,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 108,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "frost",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 61.71999999999992,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0.10000000000000003,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 108,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 55.386666666666514,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 6.650000000000001
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 101,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "dodge",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 55.546666666666496,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 6.550000000000002
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 101,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 56.21333333333309,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 1.4500000000000013,
+              "frost": 6.133333333333336
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 984,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 101,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        }
+      ],
+      "end": {
+        "weapon": "reed_shortbow",
+        "slots": [
+          "fire",
+          "frost",
+          "dodge"
+        ],
+        "tone": "neutral",
+        "mp": 56.34666666666641,
+        "maxMp": 65,
+        "level": 8,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 0,
+          "gust": 0,
+          "crescent": 0,
+          "parry": 0,
+          "dodge": 1.3666666666666683,
+          "frost": 6.050000000000003
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 162,
+        "x": 984,
+        "y": 968,
+        "enemy": {
+          "name": "古代石像守护者",
+          "hp": 101,
+          "dead": false,
+          "x": 1067.9999999999968,
+          "y": 968
+        },
+        "shield": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "plan": "B",
+      "before": {
+        "weapon": "gale_dualblade",
+        "slots": [
+          "gust",
+          "starlight",
+          "crescent"
+        ],
+        "tone": "neutral",
+        "mp": 65,
+        "maxMp": 65,
+        "level": 8,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 0,
+          "gust": 0,
+          "crescent": 0,
+          "parry": 0,
+          "dodge": 0,
+          "frost": 0
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 162,
+        "x": 2568,
+        "y": 2616,
+        "enemy": null,
+        "shield": 0
+      },
+      "original": {
+        "id": "stone_guardian",
+        "name": "古代石像守护者",
+        "hp": 148,
+        "x": 1020,
+        "y": 968,
+        "face": "right",
+        "tx": 1096,
+        "ty": 968
+      },
+      "stages": [
+        {
+          "action": "gust",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 148,
+              "dead": false,
+              "x": 1091.9999999999995,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 61.55999999999994,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.8500000000000014,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1106.6292053869097,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 140,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "attack",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 61.69333333333326,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.7666666666666684,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1106.6292053869097,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 140,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 62.679999999999815,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.150000000000004,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 117,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "crescent",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 62.813333333333134,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.066666666666671,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 117,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 56.45333333333306,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 1.6666666666666723,
+              "crescent": 5.166666666666668,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 100,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "starlight",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 56.58666666666638,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 1.5833333333333393,
+              "crescent": 5.083333333333335,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 100,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 70,
+            "maxMp": 70,
+            "level": 9,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 11.66666666666665,
+              "gust": 1.1833333333333407,
+              "crescent": 4.683333333333336,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 190,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 91,
+              "dead": false,
+              "x": 1072.8285338945466,
+              "y": 965.8871274638318
+            },
+            "shield": 0
+          }
+        }
+      ],
+      "end": {
+        "weapon": "gale_dualblade",
+        "slots": [
+          "gust",
+          "starlight",
+          "crescent"
+        ],
+        "tone": "neutral",
+        "mp": 70,
+        "maxMp": 70,
+        "level": 9,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 11.566666666666645,
+          "gust": 1.083333333333341,
+          "crescent": 4.583333333333337,
+          "parry": 0,
+          "dodge": 0,
+          "frost": 0
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 190,
+        "x": 1103.2158720535767,
+        "y": 970.547917805498,
+        "enemy": {
+          "name": "古代石像守护者",
+          "hp": 91,
+          "dead": false,
+          "x": 1072.8285338945466,
+          "y": 965.8871274638318
+        },
+        "shield": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "plan": "A",
+      "before": {
+        "weapon": "reed_shortbow",
+        "slots": [
+          "fire",
+          "frost",
+          "dodge"
+        ],
+        "tone": "neutral",
+        "mp": 65,
+        "maxMp": 65,
+        "level": 8,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 0,
+          "gust": 0,
+          "crescent": 0,
+          "parry": 0,
+          "dodge": 0,
+          "frost": 0
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 162,
+        "x": 2568,
+        "y": 2616,
+        "enemy": null,
+        "shield": 0
+      },
+      "original": {
+        "id": "stone_guardian",
+        "name": "古代石像守护者",
+        "hp": 148,
+        "x": 1020,
+        "y": 968,
+        "face": "right",
+        "tx": 1096,
+        "ty": 968
+      },
+      "stages": [
+        {
+          "action": "attack",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 148,
+              "dead": false,
+              "x": 1091.9999999999995,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 130,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "fire",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 130,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 61.5866666666666,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0.18333333333333335,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 108,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "frost",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 61.71999999999992,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0.10000000000000003,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 108,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 55.35999999999985,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 6.650000000000001
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 101,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "dodge",
+          "before": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 55.51999999999983,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 6.550000000000002
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 101,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "reed_shortbow",
+            "slots": [
+              "fire",
+              "frost",
+              "dodge"
+            ],
+            "tone": "neutral",
+            "mp": 56.186666666666426,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 1.4333333333333347,
+              "frost": 6.133333333333336
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 984,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 101,
+              "dead": false,
+              "x": 1067.9999999999968,
+              "y": 968
+            },
+            "shield": 0
+          }
+        }
+      ],
+      "end": {
+        "weapon": "reed_shortbow",
+        "slots": [
+          "fire",
+          "frost",
+          "dodge"
+        ],
+        "tone": "neutral",
+        "mp": 56.26666666666642,
+        "maxMp": 65,
+        "level": 8,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 0,
+          "gust": 0,
+          "crescent": 0,
+          "parry": 0,
+          "dodge": 1.3833333333333349,
+          "frost": 6.083333333333337
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 162,
+        "x": 984,
+        "y": 968,
+        "enemy": {
+          "name": "古代石像守护者",
+          "hp": 101,
+          "dead": false,
+          "x": 1067.9999999999968,
+          "y": 968
+        },
+        "shield": 0
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "plan": "B",
+      "before": {
+        "weapon": "gale_dualblade",
+        "slots": [
+          "gust",
+          "starlight",
+          "crescent"
+        ],
+        "tone": "neutral",
+        "mp": 65,
+        "maxMp": 65,
+        "level": 8,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 0,
+          "gust": 0,
+          "crescent": 0,
+          "parry": 0,
+          "dodge": 0,
+          "frost": 0
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 162,
+        "x": 2568,
+        "y": 2616,
+        "enemy": null,
+        "shield": 0
+      },
+      "original": {
+        "id": "stone_guardian",
+        "name": "古代石像守护者",
+        "hp": 148,
+        "x": 1020,
+        "y": 968,
+        "face": "right",
+        "tx": 1096,
+        "ty": 968
+      },
+      "stages": [
+        {
+          "action": "gust",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 65,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 0,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1020,
+            "y": 968,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 148,
+              "dead": false,
+              "x": 1092.6666666666663,
+              "y": 968
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 61.5866666666666,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.833333333333335,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1106.6292053869097,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 140,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "attack",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 61.66666666666659,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.783333333333335,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1106.6292053869097,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 140,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 62.65333333333315,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.1666666666666705,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 117,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "crescent",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 62.73333333333314,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 2.1166666666666707,
+              "crescent": 0,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 117,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 56.37333333333307,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 1.7166666666666721,
+              "crescent": 5.1833333333333345,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 100,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          }
+        },
+        {
+          "action": "starlight",
+          "before": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 56.47999999999973,
+            "maxMp": 65,
+            "level": 8,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 0,
+              "gust": 1.6500000000000057,
+              "crescent": 5.116666666666668,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 162,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 100,
+              "dead": false,
+              "x": 1086.6667070352269,
+              "y": 968.009617541207
+            },
+            "shield": 0
+          },
+          "after": {
+            "weapon": "gale_dualblade",
+            "slots": [
+              "gust",
+              "starlight",
+              "crescent"
+            ],
+            "tone": "neutral",
+            "mp": 70,
+            "maxMp": 70,
+            "level": 9,
+            "cd": {
+              "fire": 0,
+              "rewrite": 0,
+              "jump_slash": 0,
+              "starlight": 11.649999999999983,
+              "gust": 1.216666666666674,
+              "crescent": 4.683333333333336,
+              "parry": 0,
+              "dodge": 0,
+              "frost": 0
+            },
+            "attackT": 0,
+            "recoverT": 0,
+            "health": 190,
+            "x": 1103.2158720535767,
+            "y": 970.547917805498,
+            "enemy": {
+              "name": "古代石像守护者",
+              "hp": 91,
+              "dead": false,
+              "x": 1072.8285338945466,
+              "y": 965.8871274638318
+            },
+            "shield": 0
+          }
+        }
+      ],
+      "end": {
+        "weapon": "gale_dualblade",
+        "slots": [
+          "gust",
+          "starlight",
+          "crescent"
+        ],
+        "tone": "neutral",
+        "mp": 70,
+        "maxMp": 70,
+        "level": 9,
+        "cd": {
+          "fire": 0,
+          "rewrite": 0,
+          "jump_slash": 0,
+          "starlight": 11.583333333333313,
+          "gust": 1.1500000000000075,
+          "crescent": 4.61666666666667,
+          "parry": 0,
+          "dodge": 0,
+          "frost": 0
+        },
+        "attackT": 0,
+        "recoverT": 0,
+        "health": 190,
+        "x": 1103.2158720535767,
+        "y": 970.547917805498,
+        "enemy": {
+          "name": "古代石像守护者",
+          "hp": 91,
+          "dead": false,
+          "x": 1072.8285338945466,
+          "y": 965.8871274638318
+        },
+        "shield": 0
+      }
+    }
+  ],
+  "errors": []
+}

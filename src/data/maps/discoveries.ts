@@ -268,6 +268,21 @@ export const POIS: readonly PoiDef[] = freezeData([
     oneTimeReward: { ink: 2, coin: 4 },
     doneText: '灌木丛里只剩一只空木箱。',
   },
+  {
+    id: 'stele_lake_return',
+    kind: 'stele',
+    name: '归舟记号石',
+    area: '月影湖渔村',
+    tx: 228,
+    tz: 77,
+    verb: '查看',
+    text: [
+      '晒网路口的小石牌刻了两道弯月：北向是归舟，南向是归人。渔民离家时把墨印留在这里，回来时补上最后一笔。',
+      '沿村道向西北走，就能找到湖边的旧栈桥与钓鱼点；沿南面的陆路离开村子，便可循来时的山道回镇。石缝里有一点尚未干透的墨。',
+    ],
+    oneTimeReward: { ink: 1 },
+    doneText: '墨已干了。西北面的旧栈桥仍有钓鱼点，鱼散了就过一会儿再来；归舟石不会再生出墨。',
+  },
 ]);
 
 export const POI_BY_ID: Readonly<Record<string, PoiDef>> = Object.freeze(Object.fromEntries(POIS.map((p) => [p.id, p])));

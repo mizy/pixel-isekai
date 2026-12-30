@@ -24,9 +24,9 @@ export function finishedPuppetStroke(boss: string | undefined, before: number, a
   return boss === STUDIO.gallery.boss && before > 0 && after === 0;
 }
 export const ENDINGS=Object.freeze([
-  Object.freeze({x:176,y:104,id:'studio_home',name:'归乡',text:'小满把画册递给你。晨星镇的屋檐下，从此多了一个人的影子。'}),
-  Object.freeze({x:304,y:104,id:'studio_stay',name:'留在画中',text:'你把名字写回纸上。每个清晨，被擦去的人都会在这里醒来。'}),
-  Object.freeze({x:240,y:104,id:'studio_beyond',name:'画布之外',text:'你把断桥接在纸边。小满翻开下一页，所有被遗忘的人都能自己走出画框。'}),
+  Object.freeze({x:176,y:104,id:'studio_home',name:'归乡',text:'小满把童年的画册递给你。窗台上还留着那盏灯；晨星镇的屋檐下，从此多了一个人的影子。'}),
+  Object.freeze({x:304,y:104,id:'studio_stay',name:'留在画中',text:'你把自己的名字写回纸上。小满把画册留在窗台；每个清晨，被擦去的人都会在这里醒来。'}),
+  Object.freeze({x:240,y:104,id:'studio_beyond',name:'画布之外',text:'你把北桥的残线接在纸边，把第零笔留给画册之外。小满翻开下一页，被遗忘的人都能自己走出画框。'}),
 ]);
 export function endingAvailable(id:string,has:(key:string)=>boolean){
   return has('studio_self') && (id!=='studio_beyond'||has(VALLEY_BRIDGE_MARK)&&has(VALLEY_GUARD_MARK));

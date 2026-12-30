@@ -16,6 +16,7 @@ function record(choice,time=0,camera=cam,bridge=false,env){
     fillStyle:'original',
     save(){stack.push(this.fillStyle);},
     restore(){assert.ok(stack.length);this.fillStyle=stack.pop();},
+    translate(){},scale(){},
     fillRect(x,y,w,h){rects.push({x:x+camera.x-ferry.x,y:y+camera.y-ferry.y,w,h,color:this.fillStyle});},
     drawImage(img,...args){textures.push({id:img.id,args});},
     fillText(text){labels.push(text);},
@@ -116,3 +117,24 @@ test('挑战提示只保留一个完整标签，断剑在屏幕上缘时不露�
   }
 });
 test('229–230: only the selected original texture near the actual eastward cobble approach; no extra prompt',()=>{const near={x:67*TILE-100,y:32*TILE-70};const a=record(undefined,0,near,false,routeEnv),b=record('lamp',0,near,false,routeEnv),c=record('memory',0,near,false,routeEnv);const cue=s=>s.textures.filter(t=>t.id==='lamp'||t.id==='memory');assert.deepEqual(cue(a),[]);assert.equal(cue(b)[0].id,'lamp');assert.equal(cue(c)[0].id,'memory');assert.deepEqual(cue(b)[0].args,cue(c)[0].args);assert.deepEqual(cue(b)[0].args,[100,70,32,32]);for(const restored of [false,true])for(const x of [67,68])for(const z of [32,33]){const q=createValleyQuery(restored);assert.equal(q.tileKindAt(x,z),'cobble');assert.equal(q.circleBlocked(x*16+8,z*16+8,6),false);}});
+
+const volumeEnv={props:{...routeEnv.props,...Object.fromEntries([
+ ['lamp-faded',14,36,-7,-31],['lamp-lit',14,36,-7,-31],
+ ['boat-faded',40,20,-20,-14],['boat-restored',40,20,-20,-14],['flag-faded',9,6,0,0],
+].map(([id,w,h,ox,oy])=>['valley-ferry-volume-'+id,[{img:{id:'volume-'+id,naturalWidth:w*3,naturalHeight:h*3},ox,oy}]]))}};
+test('native ferry volume uses matching faded/restored materials, short contact and original animated texture only',()=>{
+ const a=record(undefined,0,cam,false,volumeEnv),l=record('lamp',0,cam,false,volumeEnv),m=record('memory',0,cam,false,volumeEnv);
+ const has=(s,id)=>s.textures.filter(v=>v.id===id);
+ for(const [s,lamp,boat,flag,glass] of [[a,'lamp-faded','boat-faded',2,0],[l,'lamp-lit','boat-faded',2,2],[m,'lamp-faded','boat-restored',0,0]]){
+  assert.equal(has(s,'volume-'+lamp).length,1);assert.equal(has(s,'volume-'+boat).length,1);assert.equal(has(s,'volume-flag-faded').length,flag);assert.equal(has(s,'lamp-glass').length,glass);
+  assert.deepEqual(has(s,'volume-'+lamp)[0].args.slice(-2),[14,36]);assert.deepEqual(has(s,'volume-'+boat)[0].args.slice(-2),[40,20]);
+  assert.equal(s.gradients.length,s===l?3:2);
+  for(const g of s.gradients.filter(g=>g.args[0]===0&&g.args[1]===0)){assert.equal(g.stops.at(-1)[1],'rgba(22,28,44,0)');}
+ }
+ assert.equal(has(m,'memory-cloth').length,6);
+ assert.notDeepEqual(has(l,'lamp-glass'),has(record('lamp',.4,cam,false,volumeEnv),'lamp-glass'));
+ assert.notDeepEqual(has(m,'memory-cloth'),has(record('memory',.4,cam,false,volumeEnv),'memory-cloth'));
+ assert.deepEqual(has(m,'volume-boat-restored'),has(record('memory',.4,cam,false,volumeEnv),'volume-boat-restored'));
+ const bad={props:{...volumeEnv.props,'valley-ferry-volume-lamp-lit':[{img:{naturalWidth:2,naturalHeight:2},ox:-7,oy:-31}]}};
+ const fallback=record('lamp',0,cam,false,bad);assert.equal(has(fallback,'volume-lamp-lit').length,0);assert.ok(fallback.rects.some(r=>r.color==='#fff2b0'));assert.deepEqual(fallback.labels,l.labels);
+});

@@ -1,0 +1,1096 @@
+{
+  "scope": "actual purchased weapon and original elite combat; fixed hunt RNG cursor 782 fixture, no item grant or target HP modification",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "initial": {
+        "weapon": "reed_shortbow",
+        "cursor": {
+          "forge": 624890,
+          "hunt": 782
+        },
+        "pool": [
+          {
+            "kind": "forest_wolf",
+            "name": "裂爪灰狼",
+            "hp": 73,
+            "x": 4616,
+            "y": 2904
+          },
+          {
+            "kind": "goblin",
+            "name": "山贼头目",
+            "hp": 62,
+            "x": 4808,
+            "y": 2888
+          },
+          {
+            "kind": "goblin",
+            "name": "森林巨哥布林",
+            "hp": 62,
+            "x": 5384,
+            "y": 2760
+          }
+        ]
+      },
+      "kills": [
+        {
+          "start": {
+            "id": 32,
+            "kind": "goblin",
+            "name": "山贼头目",
+            "hp": 62,
+            "x": 4732,
+            "y": 2888,
+            "target": [
+              4808,
+              2888
+            ],
+            "face": "right",
+            "playerHp": 175,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 782
+            },
+            "items": 0
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 175,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 4231026881
+            },
+            "items": [
+              {
+                "id": "reed_shortbow",
+                "serial": 14,
+                "hunt": {
+                  "attack": 2,
+                  "haste": 0,
+                  "critical": 6,
+                  "finisher": 0
+                },
+                "rank": 0,
+                "origin": "elite"
+              }
+            ]
+          }
+        },
+        {
+          "start": {
+            "id": 34,
+            "kind": "goblin",
+            "name": "森林巨哥布林",
+            "hp": 62,
+            "x": 5401.82611447632,
+            "y": 2672.773509581327,
+            "target": [
+              5401.82611447632,
+              2748.773509581327
+            ],
+            "face": "down",
+            "playerHp": 175,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 4231026881
+            },
+            "items": 1
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 162,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 503954058
+            },
+            "items": [
+              {
+                "id": "reed_shortbow",
+                "serial": 15,
+                "hunt": {
+                  "attack": 3,
+                  "haste": 0,
+                  "critical": 0,
+                  "finisher": 0
+                },
+                "rank": 0,
+                "origin": "elite"
+              },
+              {
+                "id": "reed_shortbow",
+                "serial": 14,
+                "hunt": {
+                  "attack": 2,
+                  "haste": 0,
+                  "critical": 6,
+                  "finisher": 0
+                },
+                "rank": 0,
+                "origin": "elite"
+              }
+            ]
+          }
+        }
+      ],
+      "eq14": {
+        "serial": 14,
+        "current": {
+          "id": "reed_shortbow",
+          "family": "bow",
+          "name": "芦羽短弓",
+          "icon": 4,
+          "price": 20,
+          "atkBonus": 3,
+          "speed": 1.02,
+          "stroke": {
+            "kind": "feather",
+            "name": "疾羽",
+            "hint": "箭速与射程提高 25%",
+            "speed": 350,
+            "color": "#aaf4d6"
+          },
+          "comboScale": [
+            0.86,
+            0.86,
+            0.8
+          ],
+          "reach": 1,
+          "arcDot": [
+            0.05,
+            -0.15,
+            -0.5
+          ],
+          "knockback": 0,
+          "stagger": 0,
+          "crit": 0.16,
+          "honor": {
+            "rank": 0,
+            "source": "精英",
+            "hint": "+2 后 · 第三击击败精英或首领"
+          },
+          "color": "#debc85",
+          "accent": "#aaf4d6",
+          "desc": "短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落",
+          "hunt": {
+            "attack": 2,
+            "haste": 0,
+            "critical": 6,
+            "finisher": 0
+          },
+          "huntRank": 0,
+          "serial": 14,
+          "locked": true,
+          "owned": true,
+          "damage": 12
+        },
+        "locks": [
+          true,
+          false
+        ]
+      },
+      "eq15": {
+        "serial": 15,
+        "current": {
+          "id": "reed_shortbow",
+          "family": "bow",
+          "name": "芦羽短弓",
+          "icon": 4,
+          "price": 20,
+          "atkBonus": 4,
+          "speed": 1.02,
+          "stroke": {
+            "kind": "feather",
+            "name": "疾羽",
+            "hint": "箭速与射程提高 25%",
+            "speed": 350,
+            "color": "#aaf4d6"
+          },
+          "comboScale": [
+            0.86,
+            0.86,
+            0.8
+          ],
+          "reach": 1,
+          "arcDot": [
+            0.05,
+            -0.15,
+            -0.5
+          ],
+          "knockback": 0,
+          "stagger": 0,
+          "crit": 0.1,
+          "honor": {
+            "rank": 0,
+            "source": "精英",
+            "hint": "+2 后 · 第三击击败精英或首领"
+          },
+          "color": "#debc85",
+          "accent": "#aaf4d6",
+          "desc": "短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落",
+          "hunt": {
+            "attack": 3,
+            "haste": 0,
+            "critical": 0,
+            "finisher": 0
+          },
+          "huntRank": 0,
+          "serial": 15,
+          "locked": false,
+          "owned": true,
+          "damage": 13
+        }
+      },
+      "cancelled": {
+        "coin": 429,
+        "gel": 8,
+        "rank": 0
+      },
+      "ranked": {
+        "coin": 423,
+        "gel": 7,
+        "items": [
+          {
+            "id": "reed_shortbow",
+            "serial": 15,
+            "hunt": {
+              "attack": 3,
+              "haste": 0,
+              "critical": 0,
+              "finisher": 0
+            },
+            "rank": 1,
+            "origin": "elite"
+          },
+          {
+            "id": "reed_shortbow",
+            "serial": 14,
+            "hunt": {
+              "attack": 2,
+              "haste": 0,
+              "critical": 6,
+              "finisher": 0
+            },
+            "rank": 0,
+            "origin": "elite",
+            "locked": true
+          }
+        ],
+        "locks": [
+          true,
+          false
+        ]
+      },
+      "persisted": {
+        "copies": {
+          "items": [
+            {
+              "id": "reed_shortbow",
+              "serial": 15,
+              "hunt": {
+                "attack": 3,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 1,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 14,
+              "hunt": {
+                "attack": 2,
+                "haste": 0,
+                "critical": 6,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite",
+              "locked": true
+            }
+          ],
+          "base": {
+            "iron_sword": 0,
+            "gale_dualblade": 2
+          },
+          "selected": 15
+        },
+        "weapon": "reed_shortbow",
+        "coin": 423,
+        "gel": 7,
+        "rolls": {
+          "forge": 624890,
+          "hunt": 503954058
+        }
+      },
+      "restored": {
+        "serial": 15,
+        "items": [
+          {
+            "id": "reed_shortbow",
+            "serial": 15,
+            "hunt": {
+              "attack": 3,
+              "haste": 0,
+              "critical": 0,
+              "finisher": 0
+            },
+            "rank": 1,
+            "origin": "elite"
+          },
+          {
+            "id": "reed_shortbow",
+            "serial": 14,
+            "hunt": {
+              "attack": 2,
+              "haste": 0,
+              "critical": 6,
+              "finisher": 0
+            },
+            "rank": 0,
+            "origin": "elite",
+            "locked": true
+          }
+        ],
+        "locks": [
+          true,
+          false
+        ]
+      },
+      "full": {
+        "setup": {
+          "items": [
+            {
+              "id": "hunting_bow",
+              "serial": 19,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 18,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 17,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 16,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 15,
+              "hunt": {
+                "attack": 3,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 1,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 14,
+              "hunt": {
+                "attack": 2,
+                "haste": 0,
+                "critical": 6,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite",
+              "locked": true
+            }
+          ],
+          "serial": 15,
+          "cursor": {
+            "forge": 624890,
+            "hunt": 782
+          },
+          "locks": [
+            true,
+            false
+          ]
+        },
+        "refusalStart": {
+          "id": 32,
+          "name": "山贼头目",
+          "hp": 62,
+          "x": 4732,
+          "y": 2888,
+          "playerHp": 162
+        },
+        "refusal": {
+          "dead": true,
+          "items": [
+            {
+              "id": "hunting_bow",
+              "serial": 19,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 18,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 17,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 16,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 15,
+              "hunt": {
+                "attack": 3,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 1,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 14,
+              "hunt": {
+                "attack": 2,
+                "haste": 0,
+                "critical": 6,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite",
+              "locked": true
+            }
+          ],
+          "serial": 15,
+          "cursor": {
+            "forge": 624890,
+            "hunt": 3663132408
+          },
+          "locks": [
+            true,
+            false
+          ],
+          "playerHp": 190
+        }
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "initial": {
+        "weapon": "reed_shortbow",
+        "cursor": {
+          "forge": 624890,
+          "hunt": 782
+        },
+        "pool": [
+          {
+            "kind": "forest_wolf",
+            "name": "裂爪灰狼",
+            "hp": 73,
+            "x": 4616,
+            "y": 2904
+          },
+          {
+            "kind": "goblin",
+            "name": "山贼头目",
+            "hp": 62,
+            "x": 4808,
+            "y": 2888
+          },
+          {
+            "kind": "goblin",
+            "name": "森林巨哥布林",
+            "hp": 62,
+            "x": 5384,
+            "y": 2760
+          }
+        ]
+      },
+      "kills": [
+        {
+          "start": {
+            "id": 32,
+            "kind": "goblin",
+            "name": "山贼头目",
+            "hp": 62,
+            "x": 4732,
+            "y": 2888,
+            "target": [
+              4808,
+              2888
+            ],
+            "face": "right",
+            "playerHp": 175,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 782
+            },
+            "items": 0
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 175,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 4231026881
+            },
+            "items": [
+              {
+                "id": "reed_shortbow",
+                "serial": 14,
+                "hunt": {
+                  "attack": 2,
+                  "haste": 0,
+                  "critical": 6,
+                  "finisher": 0
+                },
+                "rank": 0,
+                "origin": "elite"
+              }
+            ]
+          }
+        },
+        {
+          "start": {
+            "id": 34,
+            "kind": "goblin",
+            "name": "森林巨哥布林",
+            "hp": 62,
+            "x": 5401.82611447632,
+            "y": 2672.773509581327,
+            "target": [
+              5401.82611447632,
+              2748.773509581327
+            ],
+            "face": "down",
+            "playerHp": 175,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 4231026881
+            },
+            "items": 1
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 162,
+            "cursor": {
+              "forge": 624890,
+              "hunt": 503954058
+            },
+            "items": [
+              {
+                "id": "reed_shortbow",
+                "serial": 15,
+                "hunt": {
+                  "attack": 3,
+                  "haste": 0,
+                  "critical": 0,
+                  "finisher": 0
+                },
+                "rank": 0,
+                "origin": "elite"
+              },
+              {
+                "id": "reed_shortbow",
+                "serial": 14,
+                "hunt": {
+                  "attack": 2,
+                  "haste": 0,
+                  "critical": 6,
+                  "finisher": 0
+                },
+                "rank": 0,
+                "origin": "elite"
+              }
+            ]
+          }
+        }
+      ],
+      "eq14": {
+        "serial": 14,
+        "current": {
+          "id": "reed_shortbow",
+          "family": "bow",
+          "name": "芦羽短弓",
+          "icon": 4,
+          "price": 20,
+          "atkBonus": 3,
+          "speed": 1.02,
+          "stroke": {
+            "kind": "feather",
+            "name": "疾羽",
+            "hint": "箭速与射程提高 25%",
+            "speed": 350,
+            "color": "#aaf4d6"
+          },
+          "comboScale": [
+            0.86,
+            0.86,
+            0.8
+          ],
+          "reach": 1,
+          "arcDot": [
+            0.05,
+            -0.15,
+            -0.5
+          ],
+          "knockback": 0,
+          "stagger": 0,
+          "crit": 0.16,
+          "honor": {
+            "rank": 0,
+            "source": "精英",
+            "hint": "+2 后 · 第三击击败精英或首领"
+          },
+          "color": "#debc85",
+          "accent": "#aaf4d6",
+          "desc": "短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落",
+          "hunt": {
+            "attack": 2,
+            "haste": 0,
+            "critical": 6,
+            "finisher": 0
+          },
+          "huntRank": 0,
+          "serial": 14,
+          "locked": true,
+          "owned": true,
+          "damage": 12
+        },
+        "locks": [
+          true,
+          false
+        ]
+      },
+      "eq15": {
+        "serial": 15,
+        "current": {
+          "id": "reed_shortbow",
+          "family": "bow",
+          "name": "芦羽短弓",
+          "icon": 4,
+          "price": 20,
+          "atkBonus": 4,
+          "speed": 1.02,
+          "stroke": {
+            "kind": "feather",
+            "name": "疾羽",
+            "hint": "箭速与射程提高 25%",
+            "speed": 350,
+            "color": "#aaf4d6"
+          },
+          "comboScale": [
+            0.86,
+            0.86,
+            0.8
+          ],
+          "reach": 1,
+          "arcDot": [
+            0.05,
+            -0.15,
+            -0.5
+          ],
+          "knockback": 0,
+          "stagger": 0,
+          "crit": 0.1,
+          "honor": {
+            "rank": 0,
+            "source": "精英",
+            "hint": "+2 后 · 第三击击败精英或首领"
+          },
+          "color": "#debc85",
+          "accent": "#aaf4d6",
+          "desc": "短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落",
+          "hunt": {
+            "attack": 3,
+            "haste": 0,
+            "critical": 0,
+            "finisher": 0
+          },
+          "huntRank": 0,
+          "serial": 15,
+          "locked": false,
+          "owned": true,
+          "damage": 13
+        }
+      },
+      "cancelled": {
+        "coin": 429,
+        "gel": 8,
+        "rank": 0
+      },
+      "ranked": {
+        "coin": 423,
+        "gel": 7,
+        "items": [
+          {
+            "id": "reed_shortbow",
+            "serial": 15,
+            "hunt": {
+              "attack": 3,
+              "haste": 0,
+              "critical": 0,
+              "finisher": 0
+            },
+            "rank": 1,
+            "origin": "elite"
+          },
+          {
+            "id": "reed_shortbow",
+            "serial": 14,
+            "hunt": {
+              "attack": 2,
+              "haste": 0,
+              "critical": 6,
+              "finisher": 0
+            },
+            "rank": 0,
+            "origin": "elite",
+            "locked": true
+          }
+        ],
+        "locks": [
+          true,
+          false
+        ]
+      },
+      "persisted": {
+        "copies": {
+          "items": [
+            {
+              "id": "reed_shortbow",
+              "serial": 15,
+              "hunt": {
+                "attack": 3,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 1,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 14,
+              "hunt": {
+                "attack": 2,
+                "haste": 0,
+                "critical": 6,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite",
+              "locked": true
+            }
+          ],
+          "base": {
+            "iron_sword": 0,
+            "gale_dualblade": 2
+          },
+          "selected": 15
+        },
+        "weapon": "reed_shortbow",
+        "coin": 423,
+        "gel": 7,
+        "rolls": {
+          "forge": 624890,
+          "hunt": 503954058
+        }
+      },
+      "restored": {
+        "serial": 15,
+        "items": [
+          {
+            "id": "reed_shortbow",
+            "serial": 15,
+            "hunt": {
+              "attack": 3,
+              "haste": 0,
+              "critical": 0,
+              "finisher": 0
+            },
+            "rank": 1,
+            "origin": "elite"
+          },
+          {
+            "id": "reed_shortbow",
+            "serial": 14,
+            "hunt": {
+              "attack": 2,
+              "haste": 0,
+              "critical": 6,
+              "finisher": 0
+            },
+            "rank": 0,
+            "origin": "elite",
+            "locked": true
+          }
+        ],
+        "locks": [
+          true,
+          false
+        ]
+      },
+      "full": {
+        "setup": {
+          "items": [
+            {
+              "id": "hunting_bow",
+              "serial": 19,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 18,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 17,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 16,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 15,
+              "hunt": {
+                "attack": 3,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 1,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 14,
+              "hunt": {
+                "attack": 2,
+                "haste": 0,
+                "critical": 6,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite",
+              "locked": true
+            }
+          ],
+          "serial": 15,
+          "cursor": {
+            "forge": 624890,
+            "hunt": 782
+          },
+          "locks": [
+            true,
+            false
+          ]
+        },
+        "refusalStart": {
+          "id": 32,
+          "name": "山贼头目",
+          "hp": 62,
+          "x": 4732,
+          "y": 2888,
+          "playerHp": 162
+        },
+        "refusal": {
+          "dead": true,
+          "items": [
+            {
+              "id": "hunting_bow",
+              "serial": 19,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 18,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 17,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "hunting_bow",
+              "serial": 16,
+              "hunt": {
+                "attack": 0,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 15,
+              "hunt": {
+                "attack": 3,
+                "haste": 0,
+                "critical": 0,
+                "finisher": 0
+              },
+              "rank": 1,
+              "origin": "elite"
+            },
+            {
+              "id": "reed_shortbow",
+              "serial": 14,
+              "hunt": {
+                "attack": 2,
+                "haste": 0,
+                "critical": 6,
+                "finisher": 0
+              },
+              "rank": 0,
+              "origin": "elite",
+              "locked": true
+            }
+          ],
+          "serial": 15,
+          "cursor": {
+            "forge": 624890,
+            "hunt": 3663132408
+          },
+          "locks": [
+            true,
+            false
+          ],
+          "playerHp": 190
+        }
+      }
+    }
+  ],
+  "errors": []
+}

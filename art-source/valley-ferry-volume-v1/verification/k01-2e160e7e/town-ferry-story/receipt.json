@@ -1,0 +1,3420 @@
+{
+  "scope": "real old stage9 side idle save; controlled legal segment approaches and clock; actual UI and original monster combat; interrupted reload is not explicit decline",
+  "rows": [
+    {
+      "width": 568,
+      "height": 320,
+      "branch": "light",
+      "offer": [
+        "有桩私事，不是公会委托。有空再来帮我吧。妹妹小芦在月影湖撑船；夜潮擦掉了船，今早她的名字也少了一横。",
+        "每天打烊，我都在炉边多放一碗汤。昨天还记得她最怕汤凉；我怕明早连这碗汤是留给谁的都忘了。",
+        "出镇往北，到月影池塘南岸。墨锚北边两步，去水里找名钉；调查完再去南岸草丛，击败吞下笔画的史莱姆，带回最后一横。",
+        "把名钉带回我的熔炉：只够打一盏照路的灯，或刻一块留下名字的碑。之后还得守住池岸夜潮。慢慢选；锤子落下去，就改不了了。"
+      ],
+      "clue": [
+        "水底躺着一根名钉。钉面上只剩半个「芦」字。南边草丛里，一团黏液正透出细细的墨光。",
+        "「客满了，等我再划一趟！」声音在水上打了个旋。去池南击败一只史莱姆，抢回最后一横。"
+      ],
+      "mid": [
+        "镇东北熔炉 · 灯或碑",
+        "凝胶能黏合剑胚。哥布林耳淬重刃，月光草淬双刃。瞧瞧炉子吧。"
+      ],
+      "terminal": [
+        "昨夜有三个人跟着灯火回了镇，靴底全是泥。我已经想不起她的名字了。桌上多出来的那碗汤……就分给他们吧。",
+        "凝胶能黏合剑胚。哥布林耳淬重刃，月光草淬双刃。瞧瞧炉子吧。"
+      ],
+      "initial": {
+        "mode": "play",
+        "area": "world",
+        "x": 2296,
+        "y": 2992,
+        "hp": 90,
+        "level": 5,
+        "mp": 13.520000000000035,
+        "stage": 9,
+        "side": "idle",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 1,
+          "ear": 2,
+          "coin": 65,
+          "ink": 56,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.684047619047895,
+        "tidesDefended": 1,
+        "prompt": "采集 月光草",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "accepted": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.9315522387338,
+        "y": 174.02704496133748,
+        "hp": 90,
+        "level": 5,
+        "mp": 19.333333333333503,
+        "stage": 9,
+        "side": "shore",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 1,
+          "ear": 2,
+          "coin": 65,
+          "ink": 56,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.082142857142887,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "slime": {
+        "target": {
+          "name": "史莱姆",
+          "kind": "slime",
+          "role": "normal",
+          "hp": 14,
+          "x": 3025,
+          "y": 1256,
+          "tx": 3048,
+          "ty": 1256,
+          "face": "right"
+        },
+        "end": {
+          "dead": true,
+          "hp": 0,
+          "playerHp": 90
+        },
+        "shots": 3
+      },
+      "supplyKills": [],
+      "pickups": [
+        {
+          "d": {
+            "x": 3060,
+            "y": 1256,
+            "amount": 1
+          },
+          "before": 1,
+          "after": 2
+        }
+      ],
+      "before": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.91295521485074,
+        "y": 174.04176805384722,
+        "hp": 90,
+        "level": 5,
+        "mp": 31.200000000000443,
+        "stage": 9,
+        "side": "forge",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 2,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.326190476190597,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 5,
+        "forgeMsg": ""
+      },
+      "quote": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.91295521485074,
+        "y": 174.04176805384722,
+        "hp": 90,
+        "level": 5,
+        "mp": 31.200000000000443,
+        "stage": 9,
+        "side": "forge",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 2,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.326190476190597,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 5,
+        "forgeMsg": ""
+      },
+      "crafted": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.91295521485074,
+        "y": 174.04176805384722,
+        "hp": 90,
+        "level": 5,
+        "mp": 31.653333333333787,
+        "stage": 9,
+        "side": "light",
+        "items": {
+          "herb": 1,
+          "potion": 4,
+          "gel": 0,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.326190476190597,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 5,
+        "forgeMsg": "制成引路灯 · 去池岸守夜"
+      },
+      "refused": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.91295521485074,
+        "y": 174.04176805384722,
+        "hp": 90,
+        "level": 5,
+        "mp": 31.653333333333787,
+        "stage": 9,
+        "side": "light",
+        "items": {
+          "herb": 1,
+          "potion": 4,
+          "gel": 0,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.326190476190597,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 6,
+        "forgeMsg": "需要格伦的名钉"
+      },
+      "tideStart": {
+        "mode": "play",
+        "area": "world",
+        "x": 3016,
+        "y": 1136,
+        "hp": 90,
+        "level": 5,
+        "mp": 35.70666666666672,
+        "stage": 9,
+        "side": "light",
+        "items": {
+          "herb": 1,
+          "potion": 4,
+          "gel": 0,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": true,
+          "strongholdId": "pond",
+          "timeLeft": 60,
+          "waveTotal": 2,
+          "waveLeft": 2,
+          "damaged": false
+        },
+        "hours": 21.000952380952384,
+        "tidesDefended": 1,
+        "prompt": "查看墨锚 · 月影池塘岸",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "kills": [
+        {
+          "target": {
+            "name": "擦除团",
+            "kind": "eraser",
+            "role": "tide",
+            "hp": 20,
+            "x": 3059.795953483098,
+            "y": 1170.4334582527765,
+            "tx": 3082.795953483098,
+            "ty": 1170.4334582527765,
+            "face": "right"
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 90
+          },
+          "shots": 9
+        },
+        {
+          "target": {
+            "name": "擦除团",
+            "kind": "eraser",
+            "role": "tide",
+            "hp": 20,
+            "x": 2943.9297137021067,
+            "y": 1096.827124451477,
+            "tx": 2966.9297137021067,
+            "ty": 1096.827124451477,
+            "face": "right"
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 90
+          },
+          "shots": 6
+        }
+      ],
+      "reward": {
+        "mode": "play",
+        "area": "world",
+        "x": 2958.596380368775,
+        "y": 1096.827124451477,
+        "hp": 90,
+        "level": 5,
+        "mp": 37.25333333333322,
+        "stage": 9,
+        "side": "lit",
+        "items": {
+          "herb": 1,
+          "potion": 7,
+          "gel": 0,
+          "ear": 2,
+          "coin": 73,
+          "ink": 63,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": true,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.07000000000003,
+        "tidesDefended": 2,
+        "prompt": null,
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "resumed": {
+        "mode": "play",
+        "area": "morningstar-smithy",
+        "x": 167.90196392537317,
+        "y": 174.47492777713504,
+        "hp": 90,
+        "level": 5,
+        "mp": 42.106666666666015,
+        "stage": 9,
+        "side": "lit",
+        "items": {
+          "herb": 1,
+          "potion": 7,
+          "gel": 0,
+          "ear": 2,
+          "coin": 73,
+          "ink": 63,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": true,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.155714285714346,
+        "tidesDefended": 2,
+        "prompt": "格伦 · 铁匠",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "again": {
+        "mode": "play",
+        "area": "morningstar-smithy",
+        "x": 167.90196392537317,
+        "y": 174.47492777713504,
+        "hp": 90,
+        "level": 5,
+        "mp": 43.01333333333258,
+        "stage": 9,
+        "side": "lit",
+        "items": {
+          "herb": 1,
+          "potion": 7,
+          "gel": 0,
+          "ear": 2,
+          "coin": 73,
+          "ink": 63,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": true,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.155714285714346,
+        "tidesDefended": 2,
+        "prompt": "格伦 · 铁匠",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "trace": [
+        {
+          "label": "initial",
+          "mode": "play",
+          "area": "world",
+          "x": 2296,
+          "y": 2992,
+          "hp": 90,
+          "level": 5,
+          "mp": 13.520000000000035,
+          "stage": 9,
+          "side": "idle",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.684047619047895,
+          "tidesDefended": 1,
+          "prompt": "采集 月光草",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "offer",
+          "mode": "dialogue",
+          "area": "morningstar-smithy",
+          "x": 167.9315522387338,
+          "y": 174.02704496133748,
+          "hp": 90,
+          "level": 5,
+          "mp": 18.160000000000142,
+          "stage": 9,
+          "side": "idle",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.082142857142887,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "accepted",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.9315522387338,
+          "y": 174.02704496133748,
+          "hp": 90,
+          "level": 5,
+          "mp": 19.333333333333503,
+          "stage": 9,
+          "side": "shore",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.082142857142887,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "pond-clue",
+          "mode": "dialogue",
+          "area": "world",
+          "x": 3016,
+          "y": 1107.9999999999986,
+          "hp": 90,
+          "level": 5,
+          "mp": 24.45333333333362,
+          "stage": 9,
+          "side": "shore",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.140476190476242,
+          "tidesDefended": 1,
+          "prompt": "寻找小芦的名钉",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "slime-defeated",
+          "mode": "play",
+          "area": "world",
+          "x": 3028.733333333333,
+          "y": 1256,
+          "hp": 90,
+          "level": 5,
+          "mp": 25.093333333333636,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.169047619047682,
+          "tidesDefended": 1,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "actual-material-pickup",
+          "mode": "play",
+          "area": "world",
+          "x": 3055.513333333338,
+          "y": 1256,
+          "hp": 90,
+          "level": 5,
+          "mp": 26.72000000000034,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 2,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.241666666666756,
+          "tidesDefended": 1,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "forge-ready",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.91295521485074,
+          "y": 174.04176805384722,
+          "hp": 90,
+          "level": 5,
+          "mp": 31.200000000000443,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 2,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.326190476190597,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 5,
+          "forgeMsg": ""
+        },
+        {
+          "label": "quote",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.91295521485074,
+          "y": 174.04176805384722,
+          "hp": 90,
+          "level": 5,
+          "mp": 31.200000000000443,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 2,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.326190476190597,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 5,
+          "forgeMsg": ""
+        },
+        {
+          "label": "crafted",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.91295521485074,
+          "y": 174.04176805384722,
+          "hp": 90,
+          "level": 5,
+          "mp": 31.653333333333787,
+          "stage": 9,
+          "side": "light",
+          "items": {
+            "herb": 1,
+            "potion": 4,
+            "gel": 0,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.326190476190597,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 5,
+          "forgeMsg": "制成引路灯 · 去池岸守夜"
+        },
+        {
+          "label": "opposite-refused",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.91295521485074,
+          "y": 174.04176805384722,
+          "hp": 90,
+          "level": 5,
+          "mp": 31.653333333333787,
+          "stage": 9,
+          "side": "light",
+          "items": {
+            "herb": 1,
+            "potion": 4,
+            "gel": 0,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.326190476190597,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 6,
+          "forgeMsg": "需要格伦的名钉"
+        },
+        {
+          "label": "tide-start",
+          "mode": "play",
+          "area": "world",
+          "x": 3016,
+          "y": 1136,
+          "hp": 90,
+          "level": 5,
+          "mp": 35.70666666666672,
+          "stage": 9,
+          "side": "light",
+          "items": {
+            "herb": 1,
+            "potion": 4,
+            "gel": 0,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": true,
+            "strongholdId": "pond",
+            "timeLeft": 60,
+            "waveTotal": 2,
+            "waveLeft": 2,
+            "damaged": false
+          },
+          "hours": 21.000952380952384,
+          "tidesDefended": 1,
+          "prompt": "查看墨锚 · 月影池塘岸",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "tide-kill-0",
+          "mode": "play",
+          "area": "world",
+          "x": 3069.1292868164323,
+          "y": 1170.4334582527765,
+          "hp": 90,
+          "level": 5,
+          "mp": 36.63999999999995,
+          "stage": 9,
+          "side": "light",
+          "items": {
+            "herb": 1,
+            "potion": 4,
+            "gel": 0,
+            "ear": 2,
+            "coin": 65,
+            "ink": 58,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": true,
+            "strongholdId": "pond",
+            "timeLeft": 59.4166666666667,
+            "waveTotal": 2,
+            "waveLeft": 1,
+            "damaged": false
+          },
+          "hours": 21.042619047619066,
+          "tidesDefended": 1,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "tide-kill-1",
+          "mode": "play",
+          "area": "world",
+          "x": 2958.596380368775,
+          "y": 1096.827124451477,
+          "hp": 90,
+          "level": 5,
+          "mp": 37.14666666666656,
+          "stage": 9,
+          "side": "lit",
+          "items": {
+            "herb": 1,
+            "potion": 7,
+            "gel": 0,
+            "ear": 2,
+            "coin": 73,
+            "ink": 63,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": true,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.065238095238122,
+          "tidesDefended": 2,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "reward",
+          "mode": "play",
+          "area": "world",
+          "x": 2958.596380368775,
+          "y": 1096.827124451477,
+          "hp": 90,
+          "level": 5,
+          "mp": 37.25333333333322,
+          "stage": 9,
+          "side": "lit",
+          "items": {
+            "herb": 1,
+            "potion": 7,
+            "gel": 0,
+            "ear": 2,
+            "coin": 73,
+            "ink": 63,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": true,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.07000000000003,
+          "tidesDefended": 2,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "terminal-dialogue",
+          "mode": "dialogue",
+          "area": "morningstar-smithy",
+          "x": 167.90196392537317,
+          "y": 174.47492777713504,
+          "hp": 90,
+          "level": 5,
+          "mp": 41.51999999999941,
+          "stage": 9,
+          "side": "lit",
+          "items": {
+            "herb": 1,
+            "potion": 7,
+            "gel": 0,
+            "ear": 2,
+            "coin": 73,
+            "ink": 63,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": true,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.155714285714346,
+          "tidesDefended": 2,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "resumed",
+          "mode": "play",
+          "area": "morningstar-smithy",
+          "x": 167.90196392537317,
+          "y": 174.47492777713504,
+          "hp": 90,
+          "level": 5,
+          "mp": 42.106666666666015,
+          "stage": 9,
+          "side": "lit",
+          "items": {
+            "herb": 1,
+            "potion": 7,
+            "gel": 0,
+            "ear": 2,
+            "coin": 73,
+            "ink": 63,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": true,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.155714285714346,
+          "tidesDefended": 2,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "terminal-revisit",
+          "mode": "play",
+          "area": "morningstar-smithy",
+          "x": 167.90196392537317,
+          "y": 174.47492777713504,
+          "hp": 90,
+          "level": 5,
+          "mp": 43.01333333333258,
+          "stage": 9,
+          "side": "lit",
+          "items": {
+            "herb": 1,
+            "potion": 7,
+            "gel": 0,
+            "ear": 2,
+            "coin": 73,
+            "ink": 63,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": true,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.155714285714346,
+          "tidesDefended": 2,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        }
+      ],
+      "moves": [
+        {
+          "target": [
+            2816,
+            2433.6
+          ],
+          "samples": 33,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 2815.9032152352206,
+            "y": 2435.5716076544445,
+            "hp": 90,
+            "level": 5,
+            "mp": 15.360000000000078,
+            "stage": 9,
+            "side": "idle",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.076190476190504,
+            "tidesDefended": 1,
+            "prompt": "进入晨星铁匠铺",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 70,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.9315522387338,
+            "y": 174.02704496133748,
+            "hp": 90,
+            "level": 5,
+            "mp": 18.026666666666806,
+            "stage": 9,
+            "side": "idle",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.082142857142887,
+            "tidesDefended": 1,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 2,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.9315522387338,
+            "y": 174.02704496133748,
+            "hp": 90,
+            "level": 5,
+            "mp": 19.226666666666834,
+            "stage": 9,
+            "side": "idle",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.082142857142887,
+            "tidesDefended": 1,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            202
+          ],
+          "samples": 43,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.16716970547392,
+            "y": 199.5455392754525,
+            "hp": 90,
+            "level": 5,
+            "mp": 21.466666666666885,
+            "stage": 9,
+            "side": "shore",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.082142857142887,
+            "tidesDefended": 1,
+            "prompt": null,
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            232
+          ],
+          "samples": 33,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.01264474435766,
+            "y": 229.54514130675253,
+            "hp": 90,
+            "level": 5,
+            "mp": 23.040000000000255,
+            "stage": 9,
+            "side": "shore",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.082142857142887,
+            "tidesDefended": 1,
+            "prompt": "返回晨星镇",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            3016,
+            1105
+          ],
+          "samples": 19,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 3016,
+            "y": 1107.9999999999986,
+            "hp": 90,
+            "level": 5,
+            "mp": 24.320000000000285,
+            "stage": 9,
+            "side": "shore",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.13452380952386,
+            "tidesDefended": 1,
+            "prompt": "寻找小芦的名钉",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            3060,
+            1256
+          ],
+          "samples": 45,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 3055.513333333338,
+            "y": 1256,
+            "hp": 90,
+            "level": 5,
+            "mp": 26.72000000000034,
+            "stage": 9,
+            "side": "forge",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 2,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.241666666666756,
+            "tidesDefended": 1,
+            "prompt": null,
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            2816,
+            2433.6
+          ],
+          "samples": 37,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 2815.789119912076,
+            "y": 2435.9807561965486,
+            "hp": 90,
+            "level": 5,
+            "mp": 28.506666666667048,
+            "stage": 9,
+            "side": "forge",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 2,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.32142857142869,
+            "tidesDefended": 1,
+            "prompt": "进入晨星铁匠铺",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 63,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.91295521485074,
+            "y": 174.04176805384722,
+            "hp": 90,
+            "level": 5,
+            "mp": 31.093333333333774,
+            "stage": 9,
+            "side": "forge",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 2,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.326190476190597,
+            "tidesDefended": 1,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            202
+          ],
+          "samples": 47,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.12915490988394,
+            "y": 199.5703830613538,
+            "hp": 90,
+            "level": 5,
+            "mp": 33.86666666666692,
+            "stage": 9,
+            "side": "light",
+            "items": {
+              "herb": 1,
+              "potion": 4,
+              "gel": 0,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.326190476190597,
+            "tidesDefended": 1,
+            "prompt": null,
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            232
+          ],
+          "samples": 38,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.00808426171346,
+            "y": 229.97014197319618,
+            "hp": 90,
+            "level": 5,
+            "mp": 35.44000000000008,
+            "stage": 9,
+            "side": "light",
+            "items": {
+              "herb": 1,
+              "potion": 4,
+              "gel": 0,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.326190476190597,
+            "tidesDefended": 1,
+            "prompt": "返回晨星镇",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            2816,
+            2433.6
+          ],
+          "samples": 37,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 2815.894660411413,
+            "y": 2435.2913395470746,
+            "hp": 90,
+            "level": 5,
+            "mp": 39.06666666666635,
+            "stage": 9,
+            "side": "lit",
+            "items": {
+              "herb": 1,
+              "potion": 7,
+              "gel": 0,
+              "ear": 2,
+              "coin": 73,
+              "ink": 63,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": true,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 21.15095238095244,
+            "tidesDefended": 2,
+            "prompt": "进入晨星铁匠铺",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 60,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.90196392537317,
+            "y": 174.47492777713504,
+            "hp": 90,
+            "level": 5,
+            "mp": 41.41333333333276,
+            "stage": 9,
+            "side": "lit",
+            "items": {
+              "herb": 1,
+              "potion": 7,
+              "gel": 0,
+              "ear": 2,
+              "coin": 73,
+              "ink": 63,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": true,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 21.155714285714346,
+            "tidesDefended": 2,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 2,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.90196392537317,
+            "y": 174.47492777713504,
+            "hp": 90,
+            "level": 5,
+            "mp": 42.533333333332635,
+            "stage": 9,
+            "side": "lit",
+            "items": {
+              "herb": 1,
+              "potion": 7,
+              "gel": 0,
+              "ear": 2,
+              "coin": 73,
+              "ink": 63,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": true,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 21.155714285714346,
+            "tidesDefended": 2,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        }
+      ],
+      "controlled": [
+        {
+          "id": "smithy_door",
+          "x": 2808,
+          "y": 2455.6
+        },
+        {
+          "id": "pond",
+          "x": 3016,
+          "y": 1120
+        },
+        {
+          "fight": "slime",
+          "name": "史莱姆",
+          "kind": "slime",
+          "role": "normal",
+          "hp": 14,
+          "x": 3025,
+          "y": 1256,
+          "tx": 3048,
+          "ty": 1256,
+          "face": "right"
+        },
+        {
+          "id": "smithy_door",
+          "x": 2808,
+          "y": 2455.6
+        },
+        {
+          "id": "pond",
+          "x": 3016,
+          "y": 1136
+        },
+        {
+          "fight": "tide",
+          "name": "擦除团",
+          "kind": "eraser",
+          "role": "tide",
+          "hp": 20,
+          "x": 3059.795953483098,
+          "y": 1170.4334582527765,
+          "tx": 3082.795953483098,
+          "ty": 1170.4334582527765,
+          "face": "right"
+        },
+        {
+          "fight": "tide",
+          "name": "擦除团",
+          "kind": "eraser",
+          "role": "tide",
+          "hp": 20,
+          "x": 2943.9297137021067,
+          "y": 1096.827124451477,
+          "tx": 2966.9297137021067,
+          "ty": 1096.827124451477,
+          "face": "right"
+        },
+        {
+          "id": "smithy_door",
+          "x": 2808,
+          "y": 2455.6
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "branch": "stone",
+      "offer": [
+        "有桩私事，不是公会委托。有空再来帮我吧。妹妹小芦在月影湖撑船；夜潮擦掉了船，今早她的名字也少了一横。",
+        "每天打烊，我都在炉边多放一碗汤。昨天还记得她最怕汤凉；我怕明早连这碗汤是留给谁的都忘了。",
+        "出镇往北，到月影池塘南岸。墨锚北边两步，去水里找名钉；调查完再去南岸草丛，击败吞下笔画的史莱姆，带回最后一横。",
+        "把名钉带回我的熔炉：只够打一盏照路的灯，或刻一块留下名字的碑。之后还得守住池岸夜潮。慢慢选；锤子落下去，就改不了了。"
+      ],
+      "clue": [
+        "水底躺着一根名钉。钉面上只剩半个「芦」字。南边草丛里，一团黏液正透出细细的墨光。",
+        "「客满了，等我再划一趟！」声音在水上打了个旋。去池南击败一只史莱姆，抢回最后一横。"
+      ],
+      "mid": [
+        "镇东北熔炉 · 灯或碑",
+        "凝胶能黏合剑胚。哥布林耳淬重刃，月光草淬双刃。瞧瞧炉子吧。"
+      ],
+      "terminal": [
+        "小芦。今天一睁眼，我还记得。我先把她的名字写回账簿，炉边还是两碗汤。夜里渡口黑，得提着我这盏炉灯送最后一个人回家。",
+        "凝胶能黏合剑胚。哥布林耳淬重刃，月光草淬双刃。瞧瞧炉子吧。"
+      ],
+      "initial": {
+        "mode": "play",
+        "area": "world",
+        "x": 2296,
+        "y": 2992,
+        "hp": 90,
+        "level": 5,
+        "mp": 13.493333333333368,
+        "stage": 9,
+        "side": "idle",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 1,
+          "ear": 2,
+          "coin": 65,
+          "ink": 56,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.68285714285742,
+        "tidesDefended": 1,
+        "prompt": "采集 月光草",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "accepted": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.94504920694655,
+        "y": 173.62727273386463,
+        "hp": 90,
+        "level": 5,
+        "mp": 19.54666666666684,
+        "stage": 9,
+        "side": "shore",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 1,
+          "ear": 2,
+          "coin": 65,
+          "ink": 56,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.089285714285747,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "slime": {
+        "target": {
+          "name": "史莱姆",
+          "kind": "slime",
+          "role": "normal",
+          "hp": 14,
+          "x": 3025,
+          "y": 1256,
+          "tx": 3048,
+          "ty": 1256,
+          "face": "right"
+        },
+        "end": {
+          "dead": true,
+          "hp": 0,
+          "playerHp": 90
+        },
+        "shots": 3
+      },
+      "supplyKills": [],
+      "pickups": [],
+      "before": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.9308173575357,
+        "y": 174.02688737244478,
+        "hp": 90,
+        "level": 5,
+        "mp": 29.920000000000414,
+        "stage": 9,
+        "side": "forge",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 1,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.263095238095335,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 5,
+        "forgeMsg": ""
+      },
+      "quote": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.9308173575357,
+        "y": 174.02688737244478,
+        "hp": 90,
+        "level": 5,
+        "mp": 29.920000000000414,
+        "stage": 9,
+        "side": "forge",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 1,
+          "ear": 2,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.263095238095335,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 6,
+        "forgeMsg": ""
+      },
+      "crafted": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.9308173575357,
+        "y": 174.02688737244478,
+        "hp": 90,
+        "level": 5,
+        "mp": 30.373333333333758,
+        "stage": 9,
+        "side": "stone",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 0,
+          "ear": 0,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.263095238095335,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 6,
+        "forgeMsg": "制成刻名碑 · 去池岸守夜"
+      },
+      "refused": {
+        "mode": "forge",
+        "area": "morningstar-smithy",
+        "x": 167.9308173575357,
+        "y": 174.02688737244478,
+        "hp": 90,
+        "level": 5,
+        "mp": 30.373333333333758,
+        "stage": 9,
+        "side": "stone",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 0,
+          "ear": 0,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 12.263095238095335,
+        "tidesDefended": 1,
+        "prompt": "格伦 · 铁匠",
+        "sel": 5,
+        "forgeMsg": "需要格伦的名钉"
+      },
+      "tideStart": {
+        "mode": "play",
+        "area": "world",
+        "x": 3016,
+        "y": 1136,
+        "hp": 90,
+        "level": 5,
+        "mp": 34.34666666666687,
+        "stage": 9,
+        "side": "stone",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 0,
+          "ear": 0,
+          "coin": 65,
+          "ink": 57,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": false,
+        "tide": {
+          "active": true,
+          "strongholdId": "pond",
+          "timeLeft": 60,
+          "waveTotal": 2,
+          "waveLeft": 2,
+          "damaged": false
+        },
+        "hours": 21.000952380952384,
+        "tidesDefended": 1,
+        "prompt": "查看墨锚 · 月影池塘岸",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "kills": [
+        {
+          "target": {
+            "name": "擦除团",
+            "kind": "eraser",
+            "role": "tide",
+            "hp": 20,
+            "x": 3056.75726767992,
+            "y": 1168.503072646333,
+            "tx": 3079.75726767992,
+            "ty": 1168.503072646333,
+            "face": "right"
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 90
+          },
+          "shots": 10
+        },
+        {
+          "target": {
+            "name": "擦除团",
+            "kind": "eraser",
+            "role": "tide",
+            "hp": 20,
+            "x": 2946.9683995052847,
+            "y": 1098.7575100579204,
+            "tx": 2969.9683995052847,
+            "ty": 1098.7575100579204,
+            "face": "right"
+          },
+          "end": {
+            "dead": true,
+            "hp": 0,
+            "playerHp": 90
+          },
+          "shots": 5
+        }
+      ],
+      "reward": {
+        "mode": "play",
+        "area": "world",
+        "x": 2961.635066171953,
+        "y": 1098.7575100579204,
+        "hp": 90,
+        "level": 5,
+        "mp": 36.020000000000024,
+        "stage": 9,
+        "side": "engraved",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 0,
+          "ear": 0,
+          "coin": 73,
+          "ink": 71,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": true,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.074761904761935,
+        "tidesDefended": 2,
+        "prompt": null,
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "resumed": {
+        "mode": "play",
+        "area": "morningstar-smithy",
+        "x": 167.94942678385215,
+        "y": 174.01557847403916,
+        "hp": 90,
+        "level": 5,
+        "mp": 42.719999999999644,
+        "stage": 9,
+        "side": "engraved",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 0,
+          "ear": 0,
+          "coin": 73,
+          "ink": 71,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": true,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.171190476190542,
+        "tidesDefended": 2,
+        "prompt": "格伦 · 铁匠",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "again": {
+        "mode": "play",
+        "area": "morningstar-smithy",
+        "x": 167.94942678385215,
+        "y": 174.01557847403916,
+        "hp": 90,
+        "level": 5,
+        "mp": 43.886666666666244,
+        "stage": 9,
+        "side": "engraved",
+        "items": {
+          "herb": 2,
+          "potion": 4,
+          "gel": 0,
+          "ear": 0,
+          "coin": 73,
+          "ink": 71,
+          "scroll": 1,
+          "crown": 1
+        },
+        "boots": false,
+        "amulet": true,
+        "tide": {
+          "active": false,
+          "strongholdId": null,
+          "timeLeft": 0,
+          "waveTotal": 0,
+          "waveLeft": 0,
+          "damaged": false
+        },
+        "hours": 21.171190476190542,
+        "tidesDefended": 2,
+        "prompt": "格伦 · 铁匠",
+        "sel": 0,
+        "forgeMsg": ""
+      },
+      "trace": [
+        {
+          "label": "initial",
+          "mode": "play",
+          "area": "world",
+          "x": 2296,
+          "y": 2992,
+          "hp": 90,
+          "level": 5,
+          "mp": 13.493333333333368,
+          "stage": 9,
+          "side": "idle",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.68285714285742,
+          "tidesDefended": 1,
+          "prompt": "采集 月光草",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "offer",
+          "mode": "dialogue",
+          "area": "morningstar-smithy",
+          "x": 167.94504920694655,
+          "y": 173.62727273386463,
+          "hp": 90,
+          "level": 5,
+          "mp": 18.29333333333348,
+          "stage": 9,
+          "side": "idle",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.089285714285747,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "accepted",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.94504920694655,
+          "y": 173.62727273386463,
+          "hp": 90,
+          "level": 5,
+          "mp": 19.54666666666684,
+          "stage": 9,
+          "side": "shore",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.089285714285747,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "pond-clue",
+          "mode": "dialogue",
+          "area": "world",
+          "x": 3016,
+          "y": 1107.9999999999986,
+          "hp": 90,
+          "level": 5,
+          "mp": 24.613333333333625,
+          "stage": 9,
+          "side": "shore",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 56,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.144047619047672,
+          "tidesDefended": 1,
+          "prompt": "寻找小芦的名钉",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "slime-defeated",
+          "mode": "play",
+          "area": "world",
+          "x": 3028.733333333333,
+          "y": 1256,
+          "hp": 90,
+          "level": 5,
+          "mp": 25.25333333333364,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.172619047619111,
+          "tidesDefended": 1,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "forge-ready",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.9308173575357,
+          "y": 174.02688737244478,
+          "hp": 90,
+          "level": 5,
+          "mp": 29.920000000000414,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.263095238095335,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 5,
+          "forgeMsg": ""
+        },
+        {
+          "label": "quote",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.9308173575357,
+          "y": 174.02688737244478,
+          "hp": 90,
+          "level": 5,
+          "mp": 29.920000000000414,
+          "stage": 9,
+          "side": "forge",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 1,
+            "ear": 2,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.263095238095335,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 6,
+          "forgeMsg": ""
+        },
+        {
+          "label": "crafted",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.9308173575357,
+          "y": 174.02688737244478,
+          "hp": 90,
+          "level": 5,
+          "mp": 30.373333333333758,
+          "stage": 9,
+          "side": "stone",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.263095238095335,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 6,
+          "forgeMsg": "制成刻名碑 · 去池岸守夜"
+        },
+        {
+          "label": "opposite-refused",
+          "mode": "forge",
+          "area": "morningstar-smithy",
+          "x": 167.9308173575357,
+          "y": 174.02688737244478,
+          "hp": 90,
+          "level": 5,
+          "mp": 30.373333333333758,
+          "stage": 9,
+          "side": "stone",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 12.263095238095335,
+          "tidesDefended": 1,
+          "prompt": "格伦 · 铁匠",
+          "sel": 5,
+          "forgeMsg": "需要格伦的名钉"
+        },
+        {
+          "label": "tide-start",
+          "mode": "play",
+          "area": "world",
+          "x": 3016,
+          "y": 1136,
+          "hp": 90,
+          "level": 5,
+          "mp": 34.34666666666687,
+          "stage": 9,
+          "side": "stone",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 65,
+            "ink": 57,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": true,
+            "strongholdId": "pond",
+            "timeLeft": 60,
+            "waveTotal": 2,
+            "waveLeft": 2,
+            "damaged": false
+          },
+          "hours": 21.000952380952384,
+          "tidesDefended": 1,
+          "prompt": "查看墨锚 · 月影池塘岸",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "tide-kill-0",
+          "mode": "play",
+          "area": "world",
+          "x": 3066.0906010132544,
+          "y": 1168.503072646333,
+          "hp": 90,
+          "level": 5,
+          "mp": 35.44000000000008,
+          "stage": 9,
+          "side": "stone",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 65,
+            "ink": 58,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": false,
+          "tide": {
+            "active": true,
+            "strongholdId": "pond",
+            "timeLeft": 59.316666666666706,
+            "waveTotal": 2,
+            "waveLeft": 1,
+            "damaged": false
+          },
+          "hours": 21.049761904761926,
+          "tidesDefended": 1,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "tide-kill-1",
+          "mode": "play",
+          "area": "world",
+          "x": 2961.635066171953,
+          "y": 1098.7575100579204,
+          "hp": 90,
+          "level": 5,
+          "mp": 35.92000000000003,
+          "stage": 9,
+          "side": "engraved",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 73,
+            "ink": 71,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": true,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.071190476190505,
+          "tidesDefended": 2,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "reward",
+          "mode": "play",
+          "area": "world",
+          "x": 2961.635066171953,
+          "y": 1098.7575100579204,
+          "hp": 90,
+          "level": 5,
+          "mp": 36.020000000000024,
+          "stage": 9,
+          "side": "engraved",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 73,
+            "ink": 71,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": true,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.074761904761935,
+          "tidesDefended": 2,
+          "prompt": null,
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "terminal-dialogue",
+          "mode": "dialogue",
+          "area": "morningstar-smithy",
+          "x": 167.94942678385215,
+          "y": 174.01557847403916,
+          "hp": 90,
+          "level": 5,
+          "mp": 42.01999999999968,
+          "stage": 9,
+          "side": "engraved",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 73,
+            "ink": 71,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": true,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.171190476190542,
+          "tidesDefended": 2,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "resumed",
+          "mode": "play",
+          "area": "morningstar-smithy",
+          "x": 167.94942678385215,
+          "y": 174.01557847403916,
+          "hp": 90,
+          "level": 5,
+          "mp": 42.719999999999644,
+          "stage": 9,
+          "side": "engraved",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 73,
+            "ink": 71,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": true,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.171190476190542,
+          "tidesDefended": 2,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        },
+        {
+          "label": "terminal-revisit",
+          "mode": "play",
+          "area": "morningstar-smithy",
+          "x": 167.94942678385215,
+          "y": 174.01557847403916,
+          "hp": 90,
+          "level": 5,
+          "mp": 43.886666666666244,
+          "stage": 9,
+          "side": "engraved",
+          "items": {
+            "herb": 2,
+            "potion": 4,
+            "gel": 0,
+            "ear": 0,
+            "coin": 73,
+            "ink": 71,
+            "scroll": 1,
+            "crown": 1
+          },
+          "boots": false,
+          "amulet": true,
+          "tide": {
+            "active": false,
+            "strongholdId": null,
+            "timeLeft": 0,
+            "waveTotal": 0,
+            "waveLeft": 0,
+            "damaged": false
+          },
+          "hours": 21.171190476190542,
+          "tidesDefended": 2,
+          "prompt": "格伦 · 铁匠",
+          "sel": 0,
+          "forgeMsg": ""
+        }
+      ],
+      "moves": [
+        {
+          "target": [
+            2816,
+            2433.6
+          ],
+          "samples": 34,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 2815.9662189101628,
+            "y": 2434.777616702238,
+            "hp": 90,
+            "level": 5,
+            "mp": 15.466666666666747,
+            "stage": 9,
+            "side": "idle",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.083333333333364,
+            "tidesDefended": 1,
+            "prompt": "进入晨星铁匠铺",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 64,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.94504920694655,
+            "y": 173.62727273386463,
+            "hp": 90,
+            "level": 5,
+            "mp": 18.160000000000142,
+            "stage": 9,
+            "side": "idle",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.089285714285747,
+            "tidesDefended": 1,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 2,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.94504920694655,
+            "y": 173.62727273386463,
+            "hp": 90,
+            "level": 5,
+            "mp": 19.413333333333505,
+            "stage": 9,
+            "side": "idle",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.089285714285747,
+            "tidesDefended": 1,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            202
+          ],
+          "samples": 47,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.17514683276315,
+            "y": 199.44656171198278,
+            "hp": 90,
+            "level": 5,
+            "mp": 21.70666666666689,
+            "stage": 9,
+            "side": "shore",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.089285714285747,
+            "tidesDefended": 1,
+            "prompt": null,
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            232
+          ],
+          "samples": 44,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.01374060961894,
+            "y": 229.4461275093592,
+            "hp": 90,
+            "level": 5,
+            "mp": 23.28000000000026,
+            "stage": 9,
+            "side": "shore",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.089285714285747,
+            "tidesDefended": 1,
+            "prompt": "返回晨星镇",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            3016,
+            1105
+          ],
+          "samples": 21,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 3016,
+            "y": 1107.9999999999986,
+            "hp": 90,
+            "level": 5,
+            "mp": 24.480000000000288,
+            "stage": 9,
+            "side": "shore",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 56,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.13809523809529,
+            "tidesDefended": 1,
+            "prompt": "寻找小芦的名钉",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            2816,
+            2433.6
+          ],
+          "samples": 40,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 2815.9259869649327,
+            "y": 2435.5730430207864,
+            "hp": 90,
+            "level": 5,
+            "mp": 27.146666666667016,
+            "stage": 9,
+            "side": "forge",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.257142857142952,
+            "tidesDefended": 1,
+            "prompt": "进入晨星铁匠铺",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 74,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.9308173575357,
+            "y": 174.02688737244478,
+            "hp": 90,
+            "level": 5,
+            "mp": 29.786666666667077,
+            "stage": 9,
+            "side": "forge",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 1,
+              "ear": 2,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.263095238095335,
+            "tidesDefended": 1,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            202
+          ],
+          "samples": 53,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.13993449900934,
+            "y": 199.94462191778626,
+            "hp": 90,
+            "level": 5,
+            "mp": 32.5600000000004,
+            "stage": 9,
+            "side": "stone",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 0,
+              "ear": 0,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.263095238095335,
+            "tidesDefended": 1,
+            "prompt": null,
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            160,
+            232
+          ],
+          "samples": 41,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 160.0107201063948,
+            "y": 229.54433988334688,
+            "hp": 90,
+            "level": 5,
+            "mp": 34.08000000000023,
+            "stage": 9,
+            "side": "stone",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 0,
+              "ear": 0,
+              "coin": 65,
+              "ink": 57,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": false,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 12.263095238095335,
+            "tidesDefended": 1,
+            "prompt": "返回晨星镇",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            2816,
+            2433.6
+          ],
+          "samples": 46,
+          "end": {
+            "mode": "play",
+            "area": "world",
+            "x": 2815.9519210570625,
+            "y": 2435.5788755842095,
+            "hp": 90,
+            "level": 5,
+            "mp": 38.553333333333214,
+            "stage": 9,
+            "side": "engraved",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 0,
+              "ear": 0,
+              "coin": 73,
+              "ink": 71,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": true,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 21.16523809523816,
+            "tidesDefended": 2,
+            "prompt": "进入晨星铁匠铺",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 69,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.94942678385215,
+            "y": 174.01557847403916,
+            "hp": 90,
+            "level": 5,
+            "mp": 41.853333333333026,
+            "stage": 9,
+            "side": "engraved",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 0,
+              "ear": 0,
+              "coin": 73,
+              "ink": 71,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": true,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 21.171190476190542,
+            "tidesDefended": 2,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        },
+        {
+          "target": [
+            168,
+            172
+          ],
+          "samples": 2,
+          "end": {
+            "mode": "play",
+            "area": "morningstar-smithy",
+            "x": 167.94942678385215,
+            "y": 174.01557847403916,
+            "hp": 90,
+            "level": 5,
+            "mp": 43.31999999999961,
+            "stage": 9,
+            "side": "engraved",
+            "items": {
+              "herb": 2,
+              "potion": 4,
+              "gel": 0,
+              "ear": 0,
+              "coin": 73,
+              "ink": 71,
+              "scroll": 1,
+              "crown": 1
+            },
+            "boots": false,
+            "amulet": true,
+            "tide": {
+              "active": false,
+              "strongholdId": null,
+              "timeLeft": 0,
+              "waveTotal": 0,
+              "waveLeft": 0,
+              "damaged": false
+            },
+            "hours": 21.171190476190542,
+            "tidesDefended": 2,
+            "prompt": "格伦 · 铁匠",
+            "sel": 0,
+            "forgeMsg": ""
+          }
+        }
+      ],
+      "controlled": [
+        {
+          "id": "smithy_door",
+          "x": 2808,
+          "y": 2455.6
+        },
+        {
+          "id": "pond",
+          "x": 3016,
+          "y": 1120
+        },
+        {
+          "fight": "slime",
+          "name": "史莱姆",
+          "kind": "slime",
+          "role": "normal",
+          "hp": 14,
+          "x": 3025,
+          "y": 1256,
+          "tx": 3048,
+          "ty": 1256,
+          "face": "right"
+        },
+        {
+          "id": "smithy_door",
+          "x": 2808,
+          "y": 2455.6
+        },
+        {
+          "id": "pond",
+          "x": 3016,
+          "y": 1136
+        },
+        {
+          "fight": "tide",
+          "name": "擦除团",
+          "kind": "eraser",
+          "role": "tide",
+          "hp": 20,
+          "x": 3056.75726767992,
+          "y": 1168.503072646333,
+          "tx": 3079.75726767992,
+          "ty": 1168.503072646333,
+          "face": "right"
+        },
+        {
+          "fight": "tide",
+          "name": "擦除团",
+          "kind": "eraser",
+          "role": "tide",
+          "hp": 20,
+          "x": 2946.9683995052847,
+          "y": 1098.7575100579204,
+          "tx": 2969.9683995052847,
+          "ty": 1098.7575100579204,
+          "face": "right"
+        },
+        {
+          "id": "smithy_door",
+          "x": 2808,
+          "y": 2455.6
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

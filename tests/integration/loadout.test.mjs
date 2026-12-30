@@ -72,7 +72,9 @@ test('weapon preview and plans agree on alternate and wraparound choices', () =>
   assert.equal(nextWeaponId(input.current, 2), 'traveler_spear');
   assert.deepEqual(planWeaponChange({ ...input, option: 2 }), { kind: 'buy', id: 'traveler_spear' });
   assert.equal(nextWeaponId(input.current, 3), 'boxing_gloves');
-  assert.equal(nextWeaponId(input.current, 6), 'gale_dualblade');
+  assert.equal(nextWeaponId(input.current, 6), 'reed_shortbow');
+  assert.deepEqual(planWeaponChange({ ...input, option: 6 }), { kind: 'buy', id: 'reed_shortbow' });
+  assert.equal(nextWeaponId(input.current, 7), 'gale_dualblade');
   assert.equal(nextWeaponId('apprentice_sword', 2), 'traveler_spear');
   assert.equal(nextWeaponId(input.current, 1), 'apprentice_sword');
   assert.equal(planWeaponChange({ ...input, option: 1 }).kind, 'unchanged');

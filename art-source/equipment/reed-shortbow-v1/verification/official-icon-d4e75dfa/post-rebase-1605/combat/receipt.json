@@ -1,0 +1,414 @@
+{
+  "scope": "two base bows with same actual imported save and original enemy, controlled initial position/face; actual touch attacks; observational, combat RNG not artificially aligned",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "weapon": "hunting_bow",
+      "start": {
+        "x": 4732,
+        "y": 2888,
+        "tx": 4808,
+        "ty": 2888,
+        "hp": 62,
+        "playerHp": 175,
+        "weapon": "hunting_bow",
+        "speed": 0.89
+      },
+      "card": {
+        "id": "hunting_bow",
+        "family": "bow",
+        "name": "林猎弓",
+        "icon": 4,
+        "price": 20,
+        "atkBonus": 1,
+        "speed": 0.89,
+        "stroke": {
+          "kind": "feather",
+          "name": "疾羽",
+          "hint": "箭速与射程提高 25%",
+          "speed": 350,
+          "color": "#ffef91"
+        },
+        "comboScale": [
+          0.94,
+          0.94,
+          0.89
+        ],
+        "reach": 1,
+        "arcDot": [
+          0.05,
+          -0.15,
+          -0.5
+        ],
+        "knockback": 0,
+        "stagger": 0,
+        "crit": 0.12,
+        "color": "#ffc980",
+        "accent": "#fff2b4",
+        "desc": "直射 168 像素，首个目标或墙壁挡箭",
+        "locked": false,
+        "owned": true,
+        "damage": 10
+      },
+      "trace": {
+        "arrows": [
+          {
+            "t": 0.31666666666666726,
+            "wallMs": 310.80000001192093,
+            "stage": 0,
+            "damage": 14,
+            "velocity": 280,
+            "x": 4736.664389688406,
+            "y": 2878.1457621777627
+          },
+          {
+            "t": 0.7000000000000011,
+            "wallMs": 693.6999999880791,
+            "stage": 1,
+            "damage": 17,
+            "velocity": 279.99999999999994,
+            "x": 4736.662730949338,
+            "y": 2878.19161908011
+          },
+          {
+            "t": 1.1166666666666663,
+            "wallMs": 1126.199999988079,
+            "stage": 2,
+            "damage": 23,
+            "velocity": 280,
+            "x": 4736.657578699587,
+            "y": 2878.2910986687243
+          }
+        ],
+        "hits": [
+          {
+            "t": 0.46666666666666773,
+            "damage": 14,
+            "remaining": 48
+          },
+          {
+            "t": 0.8000000000000007,
+            "damage": 17,
+            "remaining": 31
+          },
+          {
+            "t": 1.166666666666666,
+            "damage": 23,
+            "remaining": 8
+          }
+        ],
+        "dead": false,
+        "hp": 8,
+        "playerHp": 175
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "weapon": "reed_shortbow",
+      "start": {
+        "x": 4732,
+        "y": 2888,
+        "tx": 4808,
+        "ty": 2888,
+        "hp": 62,
+        "playerHp": 175,
+        "weapon": "reed_shortbow",
+        "speed": 1.02
+      },
+      "card": {
+        "id": "reed_shortbow",
+        "family": "bow",
+        "name": "芦羽短弓",
+        "icon": 25,
+        "price": 20,
+        "atkBonus": 1,
+        "speed": 1.02,
+        "stroke": {
+          "kind": "feather",
+          "name": "疾羽",
+          "hint": "箭速与射程提高 25%",
+          "speed": 350,
+          "color": "#aaf4d6"
+        },
+        "comboScale": [
+          0.86,
+          0.86,
+          0.8
+        ],
+        "reach": 1,
+        "arcDot": [
+          0.05,
+          -0.15,
+          -0.5
+        ],
+        "knockback": 0,
+        "stagger": 0,
+        "crit": 0.1,
+        "color": "#debc85",
+        "accent": "#aaf4d6",
+        "desc": "短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落",
+        "locked": false,
+        "owned": true,
+        "damage": 10
+      },
+      "trace": {
+        "arrows": [
+          {
+            "t": 0.2833333333333339,
+            "wallMs": 281,
+            "stage": 0,
+            "damage": 14,
+            "velocity": 280.00000000000006,
+            "x": 4736.664481613351,
+            "y": 2878.14279025347
+          },
+          {
+            "t": 0.6333333333333345,
+            "wallMs": 629.5,
+            "stage": 1,
+            "damage": 15,
+            "velocity": 280,
+            "x": 4736.663128781308,
+            "y": 2878.181680342129
+          },
+          {
+            "t": 0.9999999999999999,
+            "wallMs": 995.8000000119209,
+            "stage": 2,
+            "damage": 21,
+            "velocity": 280,
+            "x": 4736.659739970344,
+            "y": 2878.2541676347464
+          }
+        ],
+        "hits": [
+          {
+            "t": 0.43333333333333435,
+            "damage": 14,
+            "remaining": 48
+          },
+          {
+            "t": 0.7500000000000008,
+            "damage": 15,
+            "remaining": 33
+          },
+          {
+            "t": 1.0666666666666664,
+            "damage": 21,
+            "remaining": 12
+          }
+        ],
+        "dead": false,
+        "hp": 12,
+        "playerHp": 175
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "weapon": "hunting_bow",
+      "start": {
+        "x": 4732,
+        "y": 2888,
+        "tx": 4808,
+        "ty": 2888,
+        "hp": 62,
+        "playerHp": 175,
+        "weapon": "hunting_bow",
+        "speed": 0.89
+      },
+      "card": {
+        "id": "hunting_bow",
+        "family": "bow",
+        "name": "林猎弓",
+        "icon": 4,
+        "price": 20,
+        "atkBonus": 1,
+        "speed": 0.89,
+        "stroke": {
+          "kind": "feather",
+          "name": "疾羽",
+          "hint": "箭速与射程提高 25%",
+          "speed": 350,
+          "color": "#ffef91"
+        },
+        "comboScale": [
+          0.94,
+          0.94,
+          0.89
+        ],
+        "reach": 1,
+        "arcDot": [
+          0.05,
+          -0.15,
+          -0.5
+        ],
+        "knockback": 0,
+        "stagger": 0,
+        "crit": 0.12,
+        "color": "#ffc980",
+        "accent": "#fff2b4",
+        "desc": "直射 168 像素，首个目标或墙壁挡箭",
+        "locked": false,
+        "owned": true,
+        "damage": 10
+      },
+      "trace": {
+        "arrows": [
+          {
+            "t": 0.3000000000000006,
+            "wallMs": 314.5,
+            "stage": 0,
+            "damage": 14,
+            "velocity": 280,
+            "x": 4736.664436360934,
+            "y": 2878.1442609183796
+          },
+          {
+            "t": 0.6833333333333343,
+            "wallMs": 696.5,
+            "stage": 1,
+            "damage": 17,
+            "velocity": 280,
+            "x": 4736.66283647132,
+            "y": 2878.1890339109996
+          },
+          {
+            "t": 1.0999999999999996,
+            "wallMs": 1113.0999999940395,
+            "stage": 2,
+            "damage": 23,
+            "velocity": 280,
+            "x": 4736.657944823304,
+            "y": 2878.2851802953046
+          }
+        ],
+        "hits": [
+          {
+            "t": 0.45000000000000107,
+            "damage": 14,
+            "remaining": 48
+          },
+          {
+            "t": 0.783333333333334,
+            "damage": 17,
+            "remaining": 31
+          },
+          {
+            "t": 1.1499999999999995,
+            "damage": 23,
+            "remaining": 8
+          }
+        ],
+        "dead": false,
+        "hp": 8,
+        "playerHp": 175
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "weapon": "reed_shortbow",
+      "start": {
+        "x": 4732,
+        "y": 2888,
+        "tx": 4808,
+        "ty": 2888,
+        "hp": 62,
+        "playerHp": 175,
+        "weapon": "reed_shortbow",
+        "speed": 1.02
+      },
+      "card": {
+        "id": "reed_shortbow",
+        "family": "bow",
+        "name": "芦羽短弓",
+        "icon": 25,
+        "price": 20,
+        "atkBonus": 1,
+        "speed": 1.02,
+        "stroke": {
+          "kind": "feather",
+          "name": "疾羽",
+          "hint": "箭速与射程提高 25%",
+          "speed": 350,
+          "color": "#aaf4d6"
+        },
+        "comboScale": [
+          0.86,
+          0.86,
+          0.8
+        ],
+        "reach": 1,
+        "arcDot": [
+          0.05,
+          -0.15,
+          -0.5
+        ],
+        "knockback": 0,
+        "stagger": 0,
+        "crit": 0.1,
+        "color": "#debc85",
+        "accent": "#aaf4d6",
+        "desc": "短收势 · 出箭更快、单发和终段伤害较低；购装或普通精英猎装掉落",
+        "locked": false,
+        "owned": true,
+        "damage": 10
+      },
+      "trace": {
+        "arrows": [
+          {
+            "t": 0.2833333333333337,
+            "wallMs": 282.5,
+            "stage": 0,
+            "damage": 14,
+            "velocity": 280.00000000000006,
+            "x": 4736.664481613351,
+            "y": 2878.14279025347
+          },
+          {
+            "t": 0.6500000000000012,
+            "wallMs": 648.0999999940395,
+            "stage": 1,
+            "damage": 15,
+            "velocity": 280,
+            "x": 4741.326257562616,
+            "y": 2878.3633606842577
+          },
+          {
+            "t": 1,
+            "wallMs": 997.2000000178814,
+            "stage": 2,
+            "damage": 21,
+            "velocity": 280,
+            "x": 4736.659739970344,
+            "y": 2878.2541676347464
+          }
+        ],
+        "hits": [
+          {
+            "t": 0.4500000000000009,
+            "damage": 14,
+            "remaining": 48
+          },
+          {
+            "t": 0.7500000000000009,
+            "damage": 15,
+            "remaining": 33
+          },
+          {
+            "t": 1.0666666666666664,
+            "damage": 21,
+            "remaining": 12
+          }
+        ],
+        "dead": false,
+        "hp": 12,
+        "playerHp": 175
+      }
+    }
+  ],
+  "errors": []
+}
