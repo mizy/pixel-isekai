@@ -1,0 +1,1460 @@
+{
+  "receipts": [
+    {
+      "width": 844,
+      "height": 390,
+      "key": "foyer",
+      "bytes": 175692,
+      "metrics": {
+        "canvasCount": 17,
+        "estimatedRgbaBytes": 5814720,
+        "decodeAndPrepareMs": 23.900000005960464
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "844-foyer-0.png",
+          "pos": [
+            144,
+            204
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "7e34658465380b484a18db1a28077d5f63a940461c76b65fa7527567ed3f65b4"
+        },
+        {
+          "file": "844-foyer-1.png",
+          "pos": [
+            144,
+            106
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "e57b1cf5768a177b7a5c8a05dcc1fc580f913acdfb2cf4e4499a09c1e166c2a4"
+        },
+        {
+          "file": "844-foyer-2.png",
+          "pos": [
+            144,
+            215
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "valley"
+          },
+          "head": {
+            "body": 631,
+            "seen": 616,
+            "ratio": 0.9762282091917591
+          },
+          "sha": "e8c96cf77c8a6997507990d2c1a1008619b07a37bc95933684f07ecfb57f7c3d"
+        },
+        {
+          "file": "844-foyer-3.png",
+          "pos": [
+            144,
+            90
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "gallery"
+          },
+          "head": {
+            "body": 631,
+            "seen": 619,
+            "ratio": 0.9809825673534073
+          },
+          "sha": "de89aafe174e4dcc36eff2c0fa9014cf52d9fff74ebd879d5f51ca5d3ee93116"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "valley",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "valley",
+              "valley",
+              "valley"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 144,
+              "y": 204
+            },
+            "arrivalPortal": null,
+            "reverse": null
+          },
+          {
+            "to": "gallery",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "gallery",
+              "gallery",
+              "gallery"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 144,
+              "y": 106
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 112,
+              "y": 208
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "key": "gallery",
+      "bytes": 102237,
+      "metrics": {
+        "canvasCount": 81,
+        "estimatedRgbaBytes": 12147264,
+        "decodeAndPrepareMs": 13.200000002980232
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "844-gallery-0.png",
+          "pos": [
+            112,
+            208
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "6736ea26b58491f7666894ae8fe5f00ff42f4c65b2a5bb5be3d6fbc78c266cd2"
+        },
+        {
+          "file": "844-gallery-1.png",
+          "pos": [
+            164,
+            124
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f"
+        },
+        {
+          "file": "844-gallery-2.png",
+          "pos": [
+            312,
+            104
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "0e8f362875c8cb35188d300f8437b2170abdb1b6db539e094d897e62ce987ccf"
+        },
+        {
+          "file": "844-gallery-3.png",
+          "pos": [
+            112,
+            232
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "foyer"
+          },
+          "head": {
+            "body": 634,
+            "seen": 629,
+            "ratio": 0.9921135646687698
+          },
+          "sha": "a88201ae10d4b800c24de179c7df24e8bbeffb08657fd7898aa94ded8fb82789"
+        },
+        {
+          "file": "844-gallery-4.png",
+          "pos": [
+            328,
+            104
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "deep"
+          },
+          "head": {
+            "body": 631,
+            "seen": 619,
+            "ratio": 0.9809825673534073
+          },
+          "sha": "f7e37dfa161b8da0367766e77e74f9617eb3bc59a798b6a8a93b752b468fb50d"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "foyer",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "foyer",
+              "foyer",
+              "foyer"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 112,
+              "y": 208
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 144,
+              "y": 106
+            }
+          },
+          {
+            "to": "deep",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "deep",
+              "deep",
+              "deep"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 312,
+              "y": 104
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 240,
+              "y": 200
+            }
+          }
+        ],
+        "galleryCycle": [
+          "6736ea26b58491f7666894ae8fe5f00ff42f4c65b2a5bb5be3d6fbc78c266cd2",
+          "800ad58c63c05a3b6aa3e06bffd4491a89956ef099c465f2fcdb4f38b19b281d",
+          "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f",
+          "ddd7b645c7200d088cc5ac5e932853cc5fb31de8d6dabc89baf8c695c2ec4491",
+          "0e8f362875c8cb35188d300f8437b2170abdb1b6db539e094d897e62ce987ccf",
+          "ddd7b645c7200d088cc5ac5e932853cc5fb31de8d6dabc89baf8c695c2ec4491",
+          "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f",
+          "800ad58c63c05a3b6aa3e06bffd4491a89956ef099c465f2fcdb4f38b19b281d",
+          "6736ea26b58491f7666894ae8fe5f00ff42f4c65b2a5bb5be3d6fbc78c266cd2"
+        ],
+        "galleryMotion": [
+          "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f",
+          "d554dd8134469785909fc48d084c2a0382f5e8f022388f91b698bddd7393c7fb",
+          "913d6fc08d0bab705bfba5b414ad0a643fc069c290e322d10925df9ac672a2f3",
+          "fcc43b558e6349ca2046641825f1aa672ddb57ce85ab35ec768bac5993973b14"
+        ],
+        "textureMotion": [
+          {
+            "time": 0,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 643181210,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 752826581,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -1319915453,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 0.46,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 927948330,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 862952083,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": 2144396548,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 0.92,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 1324354598,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 862952083,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -1894365492,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 1.38,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 1740044942,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": -1011709335,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -287700756,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 1.84,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 827458526,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": -1011709335,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -1555981151,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 2.3,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 1324354598,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 862952083,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -474624214,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          }
+        ],
+        "paintTiming": {
+          "frames": 60,
+          "renderWithOnePixelReadback": {
+            "p50Ms": 2.5,
+            "p95Ms": 3.2999999970197678,
+            "maxMs": 3.4000000059604645
+          },
+          "animationFrameInterval": {
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.799999999999955,
+            "maxMs": 16.799999999999955
+          },
+          "scope": "Mac Chrome CPU Canvas controlled field; not phone or live gameplay FPS"
+        }
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "key": "deep",
+      "bytes": 236281,
+      "metrics": {
+        "canvasCount": 36,
+        "estimatedRgbaBytes": 15940224,
+        "decodeAndPrepareMs": 14.399999991059303
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "844-deep-0.png",
+          "pos": [
+            240,
+            200
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "742eb24106a74234de0db872dc79f27d719a22920f244fd4783e1a08f6713401"
+        },
+        {
+          "file": "844-deep-1.png",
+          "pos": [
+            240,
+            148
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "6d1191e022be1c8ee264ecdf1f7e21dc44dd7ca8fbd8637951d99804e6e6de83"
+        },
+        {
+          "file": "844-deep-2.png",
+          "pos": [
+            408,
+            144
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "cc439dee93c0b0bcfae9957dcf2d3eedac2623c97db2aadcfdcfe92284278db7"
+        },
+        {
+          "file": "844-deep-3.png",
+          "pos": [
+            240,
+            232
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "gallery"
+          },
+          "head": {
+            "body": 634,
+            "seen": 629,
+            "ratio": 0.9921135646687698
+          },
+          "sha": "bbc20565b505c31af851db269aaa08a4cea61a902182c4d15d43888d151f5564"
+        },
+        {
+          "file": "844-deep-4.png",
+          "pos": [
+            424,
+            144
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "finale"
+          },
+          "head": {
+            "body": 631,
+            "seen": 619,
+            "ratio": 0.9809825673534073
+          },
+          "sha": "96717428d47c49913671eca9f389be189eb4ea406331c62823b1c21851633852"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "gallery",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "gallery",
+              "gallery",
+              "gallery"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 240,
+              "y": 200
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 312,
+              "y": 104
+            }
+          },
+          {
+            "to": "finale",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "finale",
+              "finale",
+              "finale"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 408,
+              "y": 144
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 240,
+              "y": 200
+            }
+          }
+        ],
+        "restoration": {
+          "draft": "6d1191e022be1c8ee264ecdf1f7e21dc44dd7ca8fbd8637951d99804e6e6de83",
+          "restored": "efc1db3057089b7353b532681d400d089eb981e340232ec4ad4941f93f8f695d",
+          "reversed": "6d1191e022be1c8ee264ecdf1f7e21dc44dd7ca8fbd8637951d99804e6e6de83",
+          "protectedDraft": [
+            -572139865
+          ],
+          "protectedRestored": [
+            -572139865
+          ]
+        }
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "key": "finale",
+      "bytes": 196853,
+      "metrics": {
+        "canvasCount": 17,
+        "estimatedRgbaBytes": 10220688,
+        "decodeAndPrepareMs": 17.400000005960464
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "844-finale-0.png",
+          "pos": [
+            240,
+            200
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "1babb446c80bdea4febad1ec38e0a996bda041ceb3edf2733b89519397f0939e"
+        },
+        {
+          "file": "844-finale-1.png",
+          "pos": [
+            240,
+            136
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "9cbe59e1f743fd23b932c4c331aaf2ccb79373f3bd603033369c7ea6068b66c7"
+        },
+        {
+          "file": "844-finale-2.png",
+          "pos": [
+            240,
+            232
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "deep"
+          },
+          "head": {
+            "body": 634,
+            "seen": 629,
+            "ratio": 0.9921135646687698
+          },
+          "sha": "ed241a53caacb00ccf7446e277089a29e42b741849399ef9ff6cd294ae4308bc"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "deep",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "deep",
+              "deep",
+              "deep"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 240,
+              "y": 200
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 408,
+              "y": 144
+            }
+          }
+        ],
+        "portrait": {
+          "id": "large_canvas",
+          "anchor": [
+            240,
+            94
+          ],
+          "doorCount": 1,
+          "nearPortrait": null,
+          "source": "assets/environments/atelier-refinement-v2/large_canvas-v2.png"
+        }
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "key": "foyer",
+      "bytes": 175692,
+      "metrics": {
+        "canvasCount": 17,
+        "estimatedRgbaBytes": 5814720,
+        "decodeAndPrepareMs": 21.5
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "568-foyer-0.png",
+          "pos": [
+            144,
+            204
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "7e34658465380b484a18db1a28077d5f63a940461c76b65fa7527567ed3f65b4"
+        },
+        {
+          "file": "568-foyer-1.png",
+          "pos": [
+            144,
+            106
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "e57b1cf5768a177b7a5c8a05dcc1fc580f913acdfb2cf4e4499a09c1e166c2a4"
+        },
+        {
+          "file": "568-foyer-2.png",
+          "pos": [
+            144,
+            215
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "valley"
+          },
+          "head": {
+            "body": 631,
+            "seen": 616,
+            "ratio": 0.9762282091917591
+          },
+          "sha": "e8c96cf77c8a6997507990d2c1a1008619b07a37bc95933684f07ecfb57f7c3d"
+        },
+        {
+          "file": "568-foyer-3.png",
+          "pos": [
+            144,
+            90
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "gallery"
+          },
+          "head": {
+            "body": 631,
+            "seen": 619,
+            "ratio": 0.9809825673534073
+          },
+          "sha": "de89aafe174e4dcc36eff2c0fa9014cf52d9fff74ebd879d5f51ca5d3ee93116"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "valley",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "valley",
+              "valley",
+              "valley"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 144,
+              "y": 204
+            },
+            "arrivalPortal": null,
+            "reverse": null
+          },
+          {
+            "to": "gallery",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "gallery",
+              "gallery",
+              "gallery"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 144,
+              "y": 106
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 112,
+              "y": 208
+            }
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "key": "gallery",
+      "bytes": 102237,
+      "metrics": {
+        "canvasCount": 81,
+        "estimatedRgbaBytes": 12147264,
+        "decodeAndPrepareMs": 13.200000002980232
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "568-gallery-0.png",
+          "pos": [
+            112,
+            208
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "6736ea26b58491f7666894ae8fe5f00ff42f4c65b2a5bb5be3d6fbc78c266cd2"
+        },
+        {
+          "file": "568-gallery-1.png",
+          "pos": [
+            164,
+            124
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f"
+        },
+        {
+          "file": "568-gallery-2.png",
+          "pos": [
+            312,
+            104
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "0e8f362875c8cb35188d300f8437b2170abdb1b6db539e094d897e62ce987ccf"
+        },
+        {
+          "file": "568-gallery-3.png",
+          "pos": [
+            112,
+            232
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "foyer"
+          },
+          "head": {
+            "body": 634,
+            "seen": 629,
+            "ratio": 0.9921135646687698
+          },
+          "sha": "a88201ae10d4b800c24de179c7df24e8bbeffb08657fd7898aa94ded8fb82789"
+        },
+        {
+          "file": "568-gallery-4.png",
+          "pos": [
+            328,
+            104
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "deep"
+          },
+          "head": {
+            "body": 631,
+            "seen": 619,
+            "ratio": 0.9809825673534073
+          },
+          "sha": "f7e37dfa161b8da0367766e77e74f9617eb3bc59a798b6a8a93b752b468fb50d"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "foyer",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "foyer",
+              "foyer",
+              "foyer"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 112,
+              "y": 208
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 144,
+              "y": 106
+            }
+          },
+          {
+            "to": "deep",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "deep",
+              "deep",
+              "deep"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 312,
+              "y": 104
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 240,
+              "y": 200
+            }
+          }
+        ],
+        "galleryCycle": [
+          "6736ea26b58491f7666894ae8fe5f00ff42f4c65b2a5bb5be3d6fbc78c266cd2",
+          "800ad58c63c05a3b6aa3e06bffd4491a89956ef099c465f2fcdb4f38b19b281d",
+          "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f",
+          "ddd7b645c7200d088cc5ac5e932853cc5fb31de8d6dabc89baf8c695c2ec4491",
+          "0e8f362875c8cb35188d300f8437b2170abdb1b6db539e094d897e62ce987ccf",
+          "ddd7b645c7200d088cc5ac5e932853cc5fb31de8d6dabc89baf8c695c2ec4491",
+          "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f",
+          "800ad58c63c05a3b6aa3e06bffd4491a89956ef099c465f2fcdb4f38b19b281d",
+          "6736ea26b58491f7666894ae8fe5f00ff42f4c65b2a5bb5be3d6fbc78c266cd2"
+        ],
+        "galleryMotion": [
+          "e2a2c7b6243e0963f49585fbb6890fbd15042d645d17af02e38a8d6f9ed0b94f",
+          "d554dd8134469785909fc48d084c2a0382f5e8f022388f91b698bddd7393c7fb",
+          "913d6fc08d0bab705bfba5b414ad0a643fc069c290e322d10925df9ac672a2f3",
+          "fcc43b558e6349ca2046641825f1aa672ddb57ce85ab35ec768bac5993973b14"
+        ],
+        "textureMotion": [
+          {
+            "time": 0,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 643181210,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 752826581,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -1319915453,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 0.46,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 927948330,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 862952083,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": 2144396548,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 0.92,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 1324354598,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 862952083,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -1894365492,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 1.38,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 1740044942,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": -1011709335,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -287700756,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 1.84,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 827458526,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": -1011709335,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -1555981151,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          },
+          {
+            "time": 2.3,
+            "outside": 1552321002,
+            "regions": [
+              {
+                "id": "gallery_hook_strip",
+                "hash": 1324354598,
+                "x": 83,
+                "y": 48,
+                "w": 12,
+                "h": 18
+              },
+              {
+                "id": "gallery_torn_sheet",
+                "hash": 862952083,
+                "x": 300,
+                "y": 57,
+                "w": 24,
+                "h": 9
+              },
+              {
+                "id": "gallery_velvet_stand",
+                "hash": -474624214,
+                "x": 250,
+                "y": 75,
+                "w": 21,
+                "h": 13
+              }
+            ]
+          }
+        ],
+        "paintTiming": {
+          "frames": 60,
+          "renderWithOnePixelReadback": {
+            "p50Ms": 2.5999999940395355,
+            "p95Ms": 3,
+            "maxMs": 3.1000000089406967
+          },
+          "animationFrameInterval": {
+            "p50Ms": 16.700000000000045,
+            "p95Ms": 16.700000000000273,
+            "maxMs": 16.800000000000182
+          },
+          "scope": "Mac Chrome CPU Canvas controlled field; not phone or live gameplay FPS"
+        }
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "key": "deep",
+      "bytes": 236281,
+      "metrics": {
+        "canvasCount": 36,
+        "estimatedRgbaBytes": 15940224,
+        "decodeAndPrepareMs": 15.200000002980232
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "568-deep-0.png",
+          "pos": [
+            240,
+            200
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "742eb24106a74234de0db872dc79f27d719a22920f244fd4783e1a08f6713401"
+        },
+        {
+          "file": "568-deep-1.png",
+          "pos": [
+            240,
+            148
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "6d1191e022be1c8ee264ecdf1f7e21dc44dd7ca8fbd8637951d99804e6e6de83"
+        },
+        {
+          "file": "568-deep-2.png",
+          "pos": [
+            408,
+            144
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "cc439dee93c0b0bcfae9957dcf2d3eedac2623c97db2aadcfdcfe92284278db7"
+        },
+        {
+          "file": "568-deep-3.png",
+          "pos": [
+            240,
+            232
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "gallery"
+          },
+          "head": {
+            "body": 634,
+            "seen": 629,
+            "ratio": 0.9921135646687698
+          },
+          "sha": "bbc20565b505c31af851db269aaa08a4cea61a902182c4d15d43888d151f5564"
+        },
+        {
+          "file": "568-deep-4.png",
+          "pos": [
+            424,
+            144
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "finale"
+          },
+          "head": {
+            "body": 631,
+            "seen": 619,
+            "ratio": 0.9809825673534073
+          },
+          "sha": "96717428d47c49913671eca9f389be189eb4ea406331c62823b1c21851633852"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "gallery",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "gallery",
+              "gallery",
+              "gallery"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 240,
+              "y": 200
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 312,
+              "y": 104
+            }
+          },
+          {
+            "to": "finale",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "finale",
+              "finale",
+              "finale"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 408,
+              "y": 144
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 240,
+              "y": 200
+            }
+          }
+        ],
+        "restoration": {
+          "draft": "6d1191e022be1c8ee264ecdf1f7e21dc44dd7ca8fbd8637951d99804e6e6de83",
+          "restored": "efc1db3057089b7353b532681d400d089eb981e340232ec4ad4941f93f8f695d",
+          "reversed": "6d1191e022be1c8ee264ecdf1f7e21dc44dd7ca8fbd8637951d99804e6e6de83",
+          "protectedDraft": [
+            -572139865
+          ],
+          "protectedRestored": [
+            -572139865
+          ]
+        }
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "key": "finale",
+      "bytes": 196853,
+      "metrics": {
+        "canvasCount": 17,
+        "estimatedRgbaBytes": 10220688,
+        "decodeAndPrepareMs": 16.299999997019768
+      },
+      "rebuildIdentical": true,
+      "shots": [
+        {
+          "file": "568-finale-0.png",
+          "pos": [
+            240,
+            200
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "1babb446c80bdea4febad1ec38e0a996bda041ceb3edf2733b89519397f0939e"
+        },
+        {
+          "file": "568-finale-1.png",
+          "pos": [
+            240,
+            136
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": null
+          },
+          "head": null,
+          "sha": "9cbe59e1f743fd23b932c4c331aaf2ccb79373f3bd603033369c7ea6068b66c7"
+        },
+        {
+          "file": "568-finale-2.png",
+          "pos": [
+            240,
+            232
+          ],
+          "foot": {
+            "blocked": false,
+            "portal": "deep"
+          },
+          "head": {
+            "body": 634,
+            "seen": 629,
+            "ratio": 0.9921135646687698
+          },
+          "sha": "ed241a53caacb00ccf7446e277089a29e42b741849399ef9ff6cd294ae4308bc"
+        }
+      ],
+      "checks": {
+        "doorMatrix": [
+          {
+            "to": "deep",
+            "width": 48,
+            "visibleGap": 48,
+            "hit": [
+              "deep",
+              "deep",
+              "deep"
+            ],
+            "outside": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "arrival": {
+              "x": 240,
+              "y": 200
+            },
+            "arrivalPortal": null,
+            "reverse": {
+              "x": 408,
+              "y": 144
+            }
+          }
+        ],
+        "portrait": {
+          "id": "large_canvas",
+          "anchor": [
+            240,
+            94
+          ],
+          "doorCount": 1,
+          "nearPortrait": null,
+          "source": "assets/environments/atelier-refinement-v2/large_canvas-v2.png"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "controlled field, not natural game integration"
+}

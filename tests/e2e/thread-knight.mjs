@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
-import { installAtlasProbe, lateSelfWindup } from './creature-quality-probe.mjs';
+import { installAtlasProbe, lateSelfWindup, verifyAtelierTextures } from './creature-quality-probe.mjs';
 const dir=process.env.DOT_STUDIO_REVIEW_DIR??'.verify/knight-trial';
 const sceneReview=!!process.env.DOT_STUDIO_REVIEW_DIR;
 await mkdir(dir,{recursive:true});
@@ -431,7 +431,7 @@ await withCreaturePreview(async ({server,browser})=>{
    if(sceneReview)await sceneSnap('studio-exterior-final');
    if(process.env.DOT_QUALITY_ATLAS)assert.ok(materialRequests()>0);
    if(sceneReview||studioNative)receipts.push([width+'-scene-proof.json',
-     {width,choice,sceneProof,bossProof,objectives,nativeSkins,brokenStudio:brokenStudio??null,materialRequests:materialRequests(),ending:mark,errors}]);
+     {width,choice,sceneProof,bossProof,objectives,nativeSkins,atelierTextures:await verifyAtelierTextures(page),brokenStudio:brokenStudio??null,materialRequests:materialRequests(),ending:mark,errors}]);
    console.log('studio return',back.prompt,mark);
    // After the natural route, compare two controlled loadouts at the same progress.
    // The gloves are the actual drop. Only the bow is issued by a test fixture.

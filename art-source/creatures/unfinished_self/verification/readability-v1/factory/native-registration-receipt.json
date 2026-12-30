@@ -1,0 +1,55 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "unfinished_self",
+        "actions": 28,
+        "checks": 3993,
+        "hits": [
+          {
+            "tick": 67,
+            "damage": 20,
+            "clip": "sword_attack"
+          },
+          {
+            "tick": 217,
+            "damage": 20,
+            "clip": "sword_attack"
+          }
+        ],
+        "motions": {
+          "idle": 0,
+          "sword_windup": 1,
+          "sword_attack": 49,
+          "recovery": 73
+        },
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "library.json": "43c5acd4fd79a113eb88c7b232d99d9b5fe0731afb5921e8f7ca92133be6e2b5",
+    "recipe.json": "344f75d7ff7ff39bb2ffa95c645eef32e84ce0e3c78bc40952693b842bcc8f16",
+    "unfinished_self/bones-568.png": "f451099691b99305133953d04eb0a54d3b3057f1f0f0c0086c207db8eb54737a",
+    "unfinished_self/bones-844.png": "9515389d62573d8dc7fa047e1054c83a4efaeacbea257bfb5e8e8862e0418641",
+    "unfinished_self/creature.json": "afad9d7a32c549299a611ea72b33f0465181628d7f0466b180509fdb8f36c61a",
+    "unfinished_self/duel.json": "7979e19af5c6d3988de44f2882163c41e407f4611bd13178d56cb38405e4c6f1",
+    "unfinished_self/fight-568.png": "292909ea8f843bb12fd900b528bdb53096a1a63c1e0d505e3ca4f1f053b78db7",
+    "unfinished_self/fight-844.png": "04d74bcea1894bd3dd792d43d74c7aa87532e93025e5b6644c29ffaa4082803c",
+    "unfinished_self/parts.png": "e08b12e8a3a77562981c398ada2a1ccf0424c7b3b1cf4a7c58525bea9387629b",
+    "unfinished_self/review-568.png": "c414faca0161419b30cbf4c69480ca761fa8e3b1122d56eb8d5703e004104e09",
+    "unfinished_self/review-844.png": "f2bdd6963e542487530bb190e4ac3e1df236dd67dacfc2695e09c0708b6e579e"
+  }
+}

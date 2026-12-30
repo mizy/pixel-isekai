@@ -27,3 +27,17 @@ export async function lateSelfWindup(wait,record,phase){
  if(phase===2)assert.equal(release.boss.phase,2);
  assert.ok(release.boss.cast>0&&release.boss.cast<.24);
 }
+
+// A normal game route must load the new actual art source, not route-substitute
+// arbitrary bytes. The original images remain available on disk.
+export async function verifyAtelierTextures(page){
+ if(!process.env.DOT_ATELIER_TEXTURES)return null;
+ const art=await page.evaluate(()=>Object.fromEntries(['large_canvas','drawing_table'].map(id=>{
+  const img=window.__pixelIsekai.game.assets.atelier[id];
+  return [id,{src:img.src,size:[img.naturalWidth,img.naturalHeight],complete:img.complete}];
+ })));
+ for(const [id,w,h] of [['large_canvas',198,174],['drawing_table',162,102]]){
+  assert.ok(art[id].complete);assert.ok(art[id].src.endsWith('/atelier-refinement-v2/'+id+'-v2.png'));assert.deepEqual(art[id].size,[w,h]);
+ }
+ return art;
+}
