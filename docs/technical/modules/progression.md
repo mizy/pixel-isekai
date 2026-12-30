@@ -16,7 +16,7 @@
 
 应用从当前局提取 `SkillAccess`，传入持武器标记、武器家族、已学火球、改写解锁与等级。旧调用只传 sword 为真时按剑处理。安装、升级、施放、离线参战和穿戴配装都使用同一条件，穿戴时传目标家族。改写不可升级或装入普通槽，画法由角色等级开放。技能键从 data 的主动技能映射及三个固定技能得到。领域不持有会话，不读装备模块。
 
-- `skillUnlocked('crescent', access)` 同时要求持剑和等级达到 2。菜单查询、装槽与升级共用这一判断。
+- `skillUnlocked('crescent', access)` 要求至少 2 级并持剑或长枪。等级、习得标志和武器家族取自 `ACTIVE_SKILL_BY_ID`。装槽、升级、配装预览和释放复核都使用这一查询。
 - `planSkillSlot('jumpSlash', 0, slots, access)` 以零为起始下标。成功返回 `assign` 和新槽位数组，已有技能与目标槽交换。无效选择、固定技能和未解锁技能分别返回 `invalid`、`fixed`、`locked`。
 - `planSkillUpgrade('fire', access, rank, points, maxRank)` 依次检查解锁、上限和点数。只有 `upgrade` 给出新等级和剩余点数，消耗一点。
 

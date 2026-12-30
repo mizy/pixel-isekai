@@ -1,3 +1,6 @@
+import { outgoingDamage, recordContact } from './strikeRules';
+import type { PracticeAction } from '../../progression';
+import type { DamageSource } from '../../combat';
 import { weaponFlourish } from './battleFeedback';
 import { createCpuArena } from '../../memory';
 import { createParticleCloud } from '../../effects';
@@ -331,16 +334,15 @@ export function createFighter(build: Build, host: Host) {
     read,
     contribution: progression.training.pending,
     shotAction: progression.training.shot,
-    weaponContact(key: object, enemy: Monster, defeated: boolean) {
-      const proof = actions.weaponContact(key, enemy, defeated);
+    outgoingDamage(source: DamageSource, raw: number, action?: PracticeAction) {
+      return closed ? 0 : outgoingDamage(port, source, raw, action);
+    },
+    recordContact(source: DamageSource, action: PracticeAction | undefined, enemy: Monster, applied: number) {
+      if (closed) return;
+      const proof = recordContact(port, source, action, enemy, applied, enemy.dead);
       if (!proof || !equipped) return;
       if (proof.first) equipped = { ...equipped, deed: proof.deed };
       return weaponFlourish(proof, p, enemy.x, enemy.y);
-    },
-    practiceHit: (action:import('../../progression').PracticeAction)=>!closed && progression.training.credit(action),
-    swordBonus: () => pages?.relics.setBonus() ?? 0,
-    swordContact: (target: Monster, amount: number) => {
-      if (!closed) pages?.relics.queue(target, amount);
     },
     resume: actions.resume,
     cooldown: cooldowns.remaining,

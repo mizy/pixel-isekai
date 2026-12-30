@@ -14,7 +14,7 @@ type Services = {
   };
   story: { tryRewrite(): void };
   flight: Pick<PlayState['flight'], 'append' | 'retain'>;
-  pages?: { relics: { split(): boolean } };
+  pages?: { relics: Pick<PlayState['pages']['relics'], 'canSplit' | 'split' | 'capture'> };
   rng: Pick<PlayState['rng'], 'combat' | 'effects'>;
 };
 export type FighterPort<K extends keyof PlayState> = Readonly<

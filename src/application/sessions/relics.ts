@@ -6,7 +6,17 @@ type Relic = keyof typeof names;
 export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
   let pending:{target:Readonly<Monster>;damage:number;left:number;name:string;stun:number;kb:number}|undefined;
   let blade=0,brush=0,staff=0,ring=0;
-  function clear(){pending=undefined;}
+  // Each swing, including every arrow it creates, sees the same set.
+  function equipped(){
+    const blade=has('blade'),brush=has('brush');
+    return Object.freeze({blade,brush,bonus:blade&&brush?2:0});
+  }
+  let attacks=new WeakMap<object,ReturnType<typeof equipped>>();
+  function capture(action:object){
+    if(!attacks.has(action)) attacks.set(action,equipped());
+  }
+  const atRelease=(action?:object)=>(action && attacks.get(action)) ?? equipped();
+  function clear(){pending=undefined;attacks=new WeakMap();}
   function reset(seconds=0){clear();blade=brush=staff=0;ring=seconds;}
   function award(id:Relic){
     if(has(id))return;
@@ -24,17 +34,17 @@ export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
     blade-=dt;brush-=dt;staff-=dt;ring-=dt;
     if(pending && (pending.left-=dt)<=0){
       const hit=pending;
-      clear();
+      pending=undefined;
       if(!hit.target.dead)return hit;
     }
   }
-  function queue(target:Readonly<Monster>,damage:number,copy=false){
-    if(pending||target.dead)return;
+  function queue(target:Readonly<Monster>,damage:number,copy=false,action?:object){
+    if(pending||target.dead||!Number.isFinite(damage)||damage<=0)return;
     if(copy){
       if(!has('brush')||brush>0)return;
       brush=8;
     }else{
-      if(!has('blade')||blade>0)return;
+      if(!atRelease(action).blade||blade>0)return;
       blade=1.6;
     }
     const bounce=copy&&target.kind==='slime';
@@ -46,16 +56,14 @@ export function createRelics(has:(id:string)=>boolean,record:(id:string)=>void){
     ring=90;
     return true;
   }
+  const canSplit=()=>has('staff')&&staff<=0;
   function split(){
-    if(!has('staff')||staff>0)return false;
+    if(!canSplit())return false;
     staff=5;
     return true;
   }
-  const setBonus=()=>has('blade')&&has('brush')?2:0;
-  function setProgress(){
-    return Object.freeze({blade:has('blade'),brush:has('brush'),bonus:setBonus()});
-  }
+  const setBonus=(action?:object)=>atRelease(action).bonus;
   return Object.freeze({ringTime:()=>Math.max(0,ring),award,drop,tick,clear,reset,queue,rescue,split,
-    setBonus,setProgress,
+    canSplit,capture,setBonus,setProgress:equipped,
     list:()=>Object.entries(names).filter(([id])=>has(id)).map(([,name])=>name)});
 }

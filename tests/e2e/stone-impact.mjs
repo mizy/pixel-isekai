@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
-const out = '.verify/stone-impact';
+const out = process.env.PHYSICS_EVIDENCE_DIR ?? '.verify/stone-impact';
 await mkdir(out, { recursive: true });
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 const errors = [],
@@ -185,20 +185,52 @@ try {
       results.push({ width, action: 'farm', ...farm });
       console.log(width, 'farm', farm.before, '->', farm.hits[0].hp);
 
-      const cover = await page.evaluate(() => {
-        window.__pixelIsekai.game.debugNewGame(2, true);
+      const placeAtStone = () =>
+        page.evaluate(() => {
+          window.__pixelIsekai.game.debugNewGame(2, true);
+          const g = window.__pixelIsekai.game;
+          g.debugPlay();
+          g.fadeIn = 0;
+          g.debugClock(13);
+          g.debugWarp(189.5, 164.5);
+          g.motion.face('right');
+          g.story.learnFire();
+          window.bodies = [];
+          g.physics.on((e) => window.bodies.push(e));
+          return [g.player.x, g.player.y, g.skillSlots[0]];
+        });
+      assert.deepEqual(await placeAtStone(), [3040, 2640, 'fire']);
+      await tap('interact');
+      await until(() => window.bodies.some((e) => e.kind === 'rest' && e.body.appearance === 'crate'));
+      const slide = await page.evaluate(() => {
         const g = window.__pixelIsekai.game;
-        g.debugPlay();
-        g.fadeIn = 0;
-        g.debugClock(13);
-        g.debugWarp(189.5, 164.5);
-        g.motion.face('right');
-        g.story.learnFire();
-        window.bodies = [];
-        g.physics.on((e) => window.bodies.push(e));
-        return [g.player.x, g.player.y, g.skillSlots[0]];
+        return {
+          events: window.bodies,
+          mp: g.player.mp,
+          crate: g.sceneSnapshot().props.find((b) => b.appearance === 'crate'),
+        };
       });
-      assert.deepEqual(cover, [3040, 2640, 'fire']);
+      assert.equal(slide.mp, 30);
+      assert.deepEqual(
+        slide.events.map((e) => e.effect ?? e.kind),
+        ['impulse', 'impact', 'damage', 'impulse', 'rest'],
+      );
+      assert.equal(slide.crate.x, slide.events.at(-1).body.x);
+      assert.ok(slide.crate.x > 3100 && slide.crate.x < 3101);
+      assert.equal(slide.crate.integrity, 6);
+      results.push({ width, action: 'slide', ...slide });
+      console.log(
+        width,
+        'cover',
+        3100,
+        '->',
+        slide.crate.x,
+        'ticks',
+        slide.events.at(-1).tick - slide.events[1].tick,
+      );
+      await shot('slide');
+      // Start a fresh encounter so this test still needs the full four burn ticks.
+      assert.deepEqual(await placeAtStone(), [3040, 2640, 'fire']);
       await shot('cover');
       // The OS can cancel an already held interaction. Releasing it then
       // must not kick the stone, spend MP or block the next spell.
@@ -239,6 +271,54 @@ try {
         fire.map((e) => e.tick - changes[0].tick),
         'destroyed',
       );
+
+      // Keep shooter and target in place. The first glancing arrow moves
+      // the crate without breaking it. The next identical line must be open.
+      await page.evaluate(() => {
+        window.__pixelIsekai.game.debugNewGame(2, true);
+        const g = window.__pixelIsekai.game;
+        g.debugPlay();
+        g.fadeIn = 0;
+        g.debugClock(13);
+        g.debugGiveWeapon('hunting_bow');
+        g.debugWarp(191, 164.875);
+        g.motion.face('right');
+        window.goblin = g.debugSpawnMonster('goblin', 80, 0, 40);
+        g.entities.monsterActions(window.goblin).rewrite(6, false);
+        window.bodies = [];
+        window.hits = [];
+        g.physics.on((e) => window.bodies.push(e));
+        g.onDamage((e) => window.hits.push(e.applied));
+      });
+      await until(() => window.__pixelIsekai.game.lockTarget === window.goblin);
+      const sight = () =>
+        page.evaluate(() => {
+          const g = window.__pixelIsekai.game;
+          const crate = g.sceneSnapshot().props.find((b) => b.appearance === 'crate');
+          return { crate, hp: window.goblin.hp, pos: [g.player.x, g.player.y], hits: window.hits };
+        });
+      const before = await sight();
+      await shot('archer-ready');
+      await tap('attack');
+      await until(() => window.bodies.some((e) => e.kind === 'rest' && e.body.appearance === 'crate'));
+      const moved = await sight();
+      await shot('archer-open');
+      assert.deepEqual(moved.pos, before.pos);
+      assert.deepEqual(moved.hits, []);
+      assert.equal(moved.hp, 40);
+      assert.equal(moved.crate.id, before.crate.id);
+      assert.ok(moved.crate.integrity > 0 && moved.crate.integrity < before.crate.integrity);
+      assert.ok(moved.crate.x > before.crate.x && moved.crate.y < before.crate.y);
+      await tap('attack');
+      await until(() => window.hits.length > 0);
+      const through = await sight();
+      assert.deepEqual(through.crate, moved.crate);
+      assert.deepEqual(through.pos, before.pos);
+      assert.ok(through.hp < moved.hp);
+      assert.deepEqual(through.hits, [moved.hp - through.hp]);
+      results.push({ width, action: 'open-path', before, moved, through });
+      await shot('archer-hit');
+      console.log(width, 'two arrows', before.hp, moved.hp, through.hp, 'intact cover', through.crate.integrity);
 
       // Arrow hits charged copper first. A wet jar carries the pulse around
       // the corner to a second goblin, without a second arrow or damage pass.

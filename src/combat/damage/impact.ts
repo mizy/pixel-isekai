@@ -115,5 +115,5 @@ export function resolveMonsterHit(
   const { amount, guarded } = source === 'sword' || normal ? shellImpact(target, from, raw) : { amount: raw };
   const opts = normal && guarded ? {...options,kb:(options.kb ?? 0)/2} : options;
   const impact = monsterImpact(target, from, source, opts, target.hp <= amount);
-  return { amount, impact: guarded === undefined ? impact : { ...impact, guarded } };
+  return { amount, applied: Math.min(target.hp, amount), impact: guarded === undefined ? impact : { ...impact, guarded } };
 }

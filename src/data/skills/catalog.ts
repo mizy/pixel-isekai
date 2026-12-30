@@ -1,21 +1,23 @@
-/**
- * 主动技能库（v1.6）：默认普攻 + 3 个可装备主动技能槽（K / L / U）。
- * 技能本身只描述数据；MP 消耗、冷却、前摇/判定/后摇、解锁条件与等级成长在 game.ts 内实现。
- */
+// Unlock requirements belong to the same entry used by equipment, the HUD,
+// the live player and detached fighters. Spending still belongs to the actor.
+import type { WeaponFamily } from '../equipment/weapons';
+import { freezeData } from '../schemas/catalog';
 import type { SpellElement } from '../effects/presets';
 
 export const FIREBALL_LIFETIME = 1.15;
 
 export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost' | 'stone';
 
-export function fitsSkillWeapon(id: ActiveSkillId, family?: import('../equipment/weapons').WeaponFamily) {
-  if (id === 'jump_slash') return !!family && family !== 'bow';
-  if (id === 'crescent') return family === 'sword' || family === 'spear';
-  return true;
+export function fitsSkillWeapon(id: ActiveSkillId, family?: WeaponFamily) {
+  const allowed = ACTIVE_SKILL_BY_ID[id]?.families;
+  return !allowed || (!!family && allowed.includes(family));
 }
 
 export type ActiveSkillDef = Readonly<{
   id: ActiveSkillId;
+  families?: readonly WeaponFamily[];
+  level?: number;
+  learned?: 'hasFireball' | 'rewriteUnlocked';
   presentation?: SpellElement;
   name: string;
   /** 触屏按钮上的短名（2 字以内） */
@@ -35,9 +37,10 @@ export type ActiveSkillDef = Readonly<{
   desc: string;
 }>;
 
-export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
+export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
   {
     id: 'fire',
+    learned: 'hasFireball',
     presentation: 'fire',
     name: '火球术',
     short: '火球',
@@ -52,6 +55,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
   },
   {
     id: 'rewrite',
+    learned: 'rewriteUnlocked',
     name: '像素改写',
     short: '改写',
     icon: 17,
@@ -65,6 +69,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
   },
   {
     id: 'jump_slash',
+    families: ['sword','spear','staff','fist'],
     name: '跳斩',
     short: '跳斩',
     icon: 18,
@@ -78,6 +83,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
   },
   {
     id: 'starlight',
+    level: 2,
     name: '星辉护体',
     short: '护体',
     icon: 19,
@@ -91,6 +97,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
   },
   {
     id: 'gust',
+    level: 2,
     name: '疾风步',
     short: '疾风',
     icon: 20,
@@ -104,6 +111,8 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
   },
   {
     id: 'crescent',
+    level: 2,
+    families: ['sword','spear'],
     name: '月牙斩',
     short: '月斩',
     icon: 21,
@@ -126,7 +135,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     desc:'按方向闪避，静止时后撤。无敌 0.30 秒，无伤害。',
   },
   {
-    id:'frost', presentation:'ice', name:'冰环', short:'冰环', icon:2,
+    id:'frost', level:3, presentation:'ice', name:'冰环', short:'冰环', icon:2,
     mp:7, cooldown:7, windup:0.12, recover:0.16, color:'#93eaff',
     unlockHint:'角色 Lv.3 解锁',
     desc:'寒气冻住近身敌人，首领只受伤害。无需武器。',
@@ -137,7 +146,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     unlockHint:'通用 · 无武器限制',
     desc:'抛出石头，中距离能击中头部。走近落石，点按踢、长按投。升级缩短冷却。',
   },
-] satisfies ActiveSkillDef[]).map(skill => Object.freeze(skill)));
+] satisfies ActiveSkillDef[]);
 
 export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
   ACTIVE_SKILLS.map((s) => [s.id, s]),

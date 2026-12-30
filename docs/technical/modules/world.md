@@ -18,19 +18,20 @@
 
 ## 场景物理与组件
 
-`createPhysicsScene<Target, Credit>(capacity)` 通过 `src/world/index.ts` 创建。每个场景有自己的时钟、代际池、组件列、冷状态表、网格和订阅。`EntityId` 是原始只读令牌。序号仅供同场景画面和回放关联，伪造对象、已退场令牌、其他场景的同号令牌均无效。`spawn` 容量不足返回 `null`。`get` 和 `read` 返回冻结的值，不向外提供列、槽位或写权限。
+`createPhysicsScene<Target, Credit>(capacity, ground?)` 通过 `src/world/index.ts` 创建。每个场景有自己的时钟、代际池、组件列、冷状态表、网格和订阅。`EntityId` 是原始只读令牌。序号仅供同场景画面和回放关联，伪造对象、已退场令牌、其他场景的同号令牌均无效。`spawn` 容量不足返回 `null`。`get` 和 `read` 返回冻结的值，不向外提供列、槽位或写权限。
 
 ```text
 模板 → spawn → 静置 ── impulse / 质量 ──→ 飞行 ── 首次接触 → 退场
                   ↑                      │                   │
                   └──── 落地，可再施力 ───┘           受击体或物体结算
                   │
+                  ├─ slide → 水平滑动 → 阻力、冻结或受阻 → 静置
                   ├─ expose → 湿润、冻结、点燃、导电
                   └─ 耐久耗尽、落地超时、remove、dispose → 回收
 ```
 
 ```ts
-const scene = createPhysicsScene<Enemy, Credit>(32)
+const scene = createPhysicsScene<Enemy, Credit>(32, map.tileKindAt)
 const off = scene.on(event => record(event))
 const crate = scene.spawn(BODIES.crate, { x: 180, y: 100 })
 if (crate) scene.expose(crate, 'fire', credit)
@@ -43,8 +44,11 @@ scene.dispose()
 
 - `components.ts` 以 `memory.createPool` 和 `createCpuArena` 保存位置、速度、质量、半径和重力。运动、落地寿命、耐久与材质状态按需挂接。运动对象落地后保留 24 秒，再次施力会取消超时。没有施力的场景初始物体留到清场或毁坏。
 - `physics.ts` 在场景内累计秒数并按 60 Hz 调度。游戏和仿真逐步交付当前步的起止受击体。一次批量推进只适用于静态宿主或每步路径相同的情况。每步先冻结候选路径，空间网格初筛后按稳定顺序对相对运动做球体扫掠。地面和墙面优先拦截。投射物由原持有者比较地形、物体和角色中的最早接触点。物体不改地形和寻路。
+- `sliding.ts` 处理贴地掩体。`impulse(ref, { x: 240, y: 0, z: 0 }, credit)` 给质量 4 的箱子增加 60 px/s 水平速度。表面受撞后的水平冲量取法向动量在地面的投影乘 `slide`。当前步先确定滑行轨迹，后收到的冲量从下一步移动。速度上限 180 px/s。滑体按实体序号逐一确定可行距离，遇固定障碍或另一掩体停止，不做刚体反弹、寻路修改或额外角色伤害。
+- 只读 `ground(tx, ty)` 接收格坐标，返回 `TileKind`。每步取中心和四个边缘的 `GROUND_DRAG` 均值，缺省为干土。碰到可达水面会浸湿，湿物阻力取原值的 60%。墙和不可通行水域仍由 `blocked` 拦截。以 `v` 为速率、`a` 为阻力，步内积分时长为 `min(1/60, v/a)`，距离为 `vt − at²/2`。冻结消除速度，解冻后不会自行续滑。
+
 - `ballistics.ts` 在地面坐标之外保留向上为正的高度 `z`。抛物线按固定步弦段求首次交点，再在接触时刻取双方速度。默认重力 360 px/s² 时，单条抛物线每步最大弦高差 0.0125 px。墙体查询沿路径每 ≤1 px 检查中心与四个边缘点。现有二维弹道取 `y-z` 投影。
-- `trace(from, to)` 返回最早接触的只读凭据，`strike` 只接受当前场景签发且未消费的原凭据。持续突进调用 `rush`，传入实际前后位置和碰撞体，对沿途每个新进入的表面结算一次。
+- `trace(from, to)` 返回最早接触的只读凭据，`strike` 只接受当前场景、当前步签发且未消费的原凭据。箭与飞石对掩体的扫掠扣除同一步的真实位移，冲锋在滑动前读取当下速度。持续突进调用 `rush`，传入实际前后位置和碰撞体，对沿途每个新进入的表面结算一次。
 - `impact.ts` 令 `u` 为正的相对法向速度，`m` 为物体质量，`k` 为材质传递率。基础伤害为 `min(32, round(8 m k (u/180)² × 部位倍率))`，头部 1.5、其余 1。水平击退为 `min(14, 7 m k u/180) × 水平法线长度`。无正向闭合速度不造成冲击。角色护甲、免疫、地形限制在原战斗路径处理。
 - `reactions.ts` 以材质加当前状态判断响应。燃烧每 30 步损耗 2 点，共四次。水令燃烧熄灭，冻结持续 180 步，受撞时消耗冰层并使本次耐久损耗翻倍。破罐溅水及导电相邻距离为 36 px。一次放电有独立波次号和已访问集合，墙体隔断传播。`area` 交付波次，目标去重和扣血归战斗。
 - `on/off` 和退订函数只作用于当前实例。`BodyEvent` 的 `created / impulse / rest / impact / reaction / destroyed / expired` 对应已提交的物体变化，`impact` 表示飞行物接触并退场。角色是否实际扣血看战斗命中通知。重入推进无效，销毁清空订阅与临时状态。

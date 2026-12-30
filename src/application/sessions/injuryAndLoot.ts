@@ -1,3 +1,4 @@
+import { outgoingDamage, recordContact } from './strikeRules';
 import { receiveStrike } from './receiveStrike';
 import { sessionPort } from './ports';
 import { present, contactFeedback, weaponFlourish, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
@@ -133,18 +134,15 @@ export function createInjuryAndLoot(
       });
       return 'queued';
     }
-    if (source === 'sword') dmg += session.pages?.relics.setBonus() ?? 0;
+    const raw = outgoingDamage(session, source, dmg, opts.practice);
     const { x, y } = m;
-    const { amount, impact } = resolveMonsterHit(m, session.player, source, dmg, opts);
+    const { amount, applied, impact } = resolveMonsterHit(m, session.player, source, raw, opts);
     dmg = amount;
     const collision = impact.displacement ? session.activeCollision() : null;
     if (!session.entities.damageMonster(m, dmg, { ...impact, collision, ...(opts.launch && {launch:true}) })) return null;
-    if (opts.practice) session.progression?.training.credit(opts.practice);
-    const proof = source === 'sword' && opts.practice && dmg > 0
-      ? session.actions?.weaponContact?.(opts.practice, m, !!impact.defeat) : undefined;
+    const proof = recordContact(session, source, opts.practice, m, applied, !!impact.defeat);
     const earned = proof?.first && session.gear.awardWeapon(proof.item, proof.deed);
     const flourish = proof && (!proof.first || earned) ? weaponFlourish(proof, session.player, x, y) : undefined;
-    if (source === 'sword' && !impact.defeat) session.pages?.relics.queue(m, dmg);
     const note = impact.defeat && !session.valley ? session.pages?.observe(m.kind) : undefined;
     if (impact.defeat === 'boss') session.onBossDefeated(m);
     else if (session.inDungeon && m.role === 'boss' && !m.bossActive) session.engageBoss(m);
@@ -153,7 +151,7 @@ export function createInjuryAndLoot(
       if (earned) session.saveNow();
       if (note) present(() => session.addToast('画册收录 · ' + note));
       const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
-      const event = Object.freeze({ x, y, dmg, source, ...(opts.physical && {physical:opts.physical}), ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
+      const event = Object.freeze({ x, y, dmg, applied, lethal: !!defeat, source, ...(opts.physical && {physical:opts.physical}), ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
       notifying = true;
       try {
         for (const [listener, token] of [...scene]) {

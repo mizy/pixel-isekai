@@ -9,6 +9,8 @@ export type DamageEvent = Readonly<
     readonly x: number;
     readonly y: number;
     readonly dmg: number;
+    readonly applied: number;
+    readonly lethal: boolean;
     readonly source: import('../../combat').DamageSource;
   } & Omit<ReturnType<typeof monsterImpact>, 'displacement' | 'defeat' | 'stunT' | 'hurtT' | 'flashT'>
 >;

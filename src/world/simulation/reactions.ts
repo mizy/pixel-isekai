@@ -60,6 +60,16 @@ export function createReactions<A>(
       notify(ref, 'conduct');
     }
   }
+  function wet(ref: EntityId) {
+    const i = c.slot(ref);
+    if (i < 0 || c.effects.get(i)?.wet) return false;
+    const next = status(i);
+    const burning = !!next.fire;
+    next.wet = true;
+    delete next.fire;
+    notify(ref, burning ? 'extinguish' : 'wet');
+    return true;
+  }
   function expose(ref: EntityId, element: Exposure, credit: A) {
     const i = c.slot(ref);
     if (i < 0) return false;
@@ -68,14 +78,7 @@ export function createReactions<A>(
       conduct(ref, credit);
       return true;
     }
-    if (element === 'water' && !state?.wet) {
-      const next = status(i);
-      const burning = !!next.fire;
-      next.wet = true;
-      delete next.fire;
-      notify(ref, burning ? 'extinguish' : 'wet');
-      return true;
-    }
+    if (element === 'water') return wet(ref);
     if (element === 'ice' && state?.wet && !state.frozen) {
       state.frozen = 3 * SIMULATION_HZ;
       pulse(i, 'freeze', credit);
@@ -139,5 +142,5 @@ export function createReactions<A>(
       }
     }
   }
-  return { tick, impact, expose, pulses };
+  return { tick, impact, expose, wet, pulses };
 }

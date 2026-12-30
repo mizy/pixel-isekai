@@ -116,7 +116,9 @@ export function createSceneQueries(
       session.casting.dispose();
       session.physics?.dispose();
       // Transient scene entities never modify the terrain or an old save.
-      session.physics = createBattlePhysics(session.areas?.id()==='world' ? WORLD_PROPS : []);
+      session.physics = session.areas?.id() === 'world'
+        ? createBattlePhysics(WORLD_PROPS, {ground:session.world.tileKindAt})
+        : createBattlePhysics();
       session.flight.dispose();
       session.casting = createCasting();
       session.offCharge = session.casting.onEnd(session.particles.stopCharge);

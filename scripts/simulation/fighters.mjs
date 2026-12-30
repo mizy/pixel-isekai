@@ -72,8 +72,7 @@ export function battleHost(g) {
     if (!g.enemy(a, b)) return null;
     if (!Number.isFinite(raw) || raw <= 0) throw Error('Invalid damage');
     let hammer = a.kind === 'goblin_king' && !projectile;
-    const sword = source === 'sword' && a.human;
-    if (sword) raw += a.fighter.swordBonus();
+    if (a.human) raw = a.fighter.outgoingDamage(source, raw, options.practice);
     let dmg;
     if (b.human) {
       const guard = b.shield === 'guard';
@@ -100,20 +99,18 @@ export function battleHost(g) {
       if (guard) g.event('guard', b, a, dmg);
       b.dead = b.hp <= 0;
     } else {
-      const before = b.hp;
-      const { amount, impact } = C.resolveMonsterHit(b, a, source, raw, options);
+      const { amount, applied, impact } = C.resolveMonsterHit(b, a, source, raw, options);
       const feedback = contactFeedback({ ...impact, physical:options.physical, source, surface: D.contactSurface(b), x: b.x, y: b.y });
       const receipt = monsters.damage(b, amount, { ...impact, collision, launch: options.launch });
       if (!receipt) return null;
       if (!hammer) g.event('arc', a, b, feedback.arc);
       if (hammer) g.event('battle', a, b, { ...feedback.audio, heavy: true });
       else g.event(typeof feedback.audio === 'string' ? 'sound' : 'battle', a, b, feedback.audio);
-      dmg = Math.min(receipt.damage, before);
+      dmg = applied;
       if (receipt.lethal) monsters.defeat(b, true);
     }
-    if (dmg > 0 && a.human && options.practice) {
-      a.fighter.practiceHit(options.practice);
-      const flourish = sword && a.fighter.weaponContact(options.practice, b, b.dead);
+    if (a.human) {
+      const flourish = a.fighter.recordContact(source, options.practice, b, dmg);
       if (flourish) for (const arc of flourish.arcs) g.event('arc', a, b, arc);
     }
     if (hammer) {
@@ -121,7 +118,6 @@ export function battleHost(g) {
       g.event('arc', a, b, arc);
       g.event('shake', a, b, shake);
     }
-    if (sword && !b.dead) a.fighter.swordContact(b, dmg);
     b.stats.taken += dmg;
     a.stats.damage += dmg;
     a.stats.hits++;

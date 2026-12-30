@@ -45,6 +45,7 @@ export function createComponents<A>(capacity: number) {
   const ids: (EntityId | undefined)[] = [];
   const definitions: (BodyTemplate | undefined)[] = [];
   const motion = new Map<Slot, A>();
+  const sliding = new Set<Slot>();
   const expires = new Map<Slot, number>();
   const integrity = new Map<Slot, number>();
   const effects = new Map<Slot, Effects<A>>();
@@ -59,6 +60,11 @@ export function createComponents<A>(capacity: number) {
     if (
       ![px, py, pz, g, def.mass, def.radius, def.durability ?? 1].every(Number.isFinite) ||
       !Object.hasOwn(MATERIALS, def.material) ||
+      (def.slide !== undefined &&
+        (!Number.isFinite(def.slide) ||
+          !(def.slide > 0 && def.slide <= 1) ||
+          def.portable ||
+          pz !== def.radius)) ||
       def.mass <= 0 ||
       def.radius <= 0 ||
       (def.durability ?? 1) <= 0 ||
@@ -94,6 +100,7 @@ export function createComponents<A>(capacity: number) {
     const i = handle.slot;
     tokens.delete(ref);
     motion.delete(i);
+    sliding.delete(i);
     expires.delete(i);
     integrity.delete(i);
     effects.delete(i);
@@ -147,6 +154,7 @@ export function createComponents<A>(capacity: number) {
     tokens.clear();
     ids.length = definitions.length = 0;
     motion.clear();
+    sliding.clear();
     expires.clear();
     integrity.clear();
     effects.clear();
@@ -168,6 +176,7 @@ export function createComponents<A>(capacity: number) {
     ref: (i: number) => ids[i]!,
     template: (i: number) => definitions[i]!,
     motion,
+    sliding,
     expires,
     integrity,
     effects,

@@ -1,5 +1,13 @@
 import { CHARGE_RADIUS } from '../encounters/dungeon';
-import { airborneHeight, BODIES, type BodyPlacement, type BodyKind } from '../../data';
+import {
+  airborneHeight,
+  BODIES,
+  DIR_VEC,
+  hitProfile,
+  type Dir,
+  type BodyPlacement,
+  type BodyKind,
+} from '../../data';
 import {
   createPhysicsScene,
   clearBodyPath,
@@ -8,6 +16,7 @@ import {
   STEP_SECONDS,
   type ActorShape,
   type EntityId,
+  type Ground,
   type BallisticBody,
   type PhysicalHit,
   type Point,
@@ -19,6 +28,7 @@ import {
 type Target = Point &
   Readonly<{
     kind: string;
+    dir?: Dir;
     dead: boolean;
     launchT?: number;
     fieldBoss?: string;
@@ -40,16 +50,20 @@ function pose(t: Target): Position3 {
 function shapes<T extends Target>(target: T, before: Position3 | undefined): ActorShape<T>[] {
   const to = pose(target),
     from = before ?? to;
-  const sphere = (part: 'head' | 'body', z: number, radius: number) => ({
-    target,
-    part,
-    radius,
-    from: { ...from, z: from.z + z },
-    to: { ...to, z: to.z + z },
+  // Facing is discrete. Use one orientation at both ends, so turning in
+  // place never creates a false 60 Hz impulse. Translation and lift do sweep.
+  const [fx, fy] = DIR_VEC[target.dir ?? 'down'];
+  return hitProfile(target).map(({ part, radius, height, forward = 0, side = 0 }) => {
+    const x = fx * forward - fy * side,
+      y = fy * forward + fx * side;
+    return {
+      target,
+      part,
+      radius,
+      from: { x: from.x + x, y: from.y + y, z: from.z + height },
+      to: { x: to.x + x, y: to.y + y, z: to.z + height },
+    };
   });
-  if (target.kind === 'goblin_king') return [sphere('head', 33, 11), sphere('body', 13, 14)];
-  if (target.kind === 'slime') return [sphere('body', 9, 10)];
-  return [sphere('head', 19, 6), sphere('body', 8, 7)];
 }
 function areaEffect(type: AreaEffect['type'], target: Target): AreaEffect {
   const immune = target.kind === 'goblin_king' || target.wolfKing || target.fieldBoss || target.role === 'boss';
@@ -132,9 +146,10 @@ function planProp(sample: BallisticBody, t: Point & { kind: string; launchT?: nu
 // The scene owns component storage, collision, destruction and reaction clocks.
 export function createBattlePhysics<T extends Target, A>(
   placements: readonly BodyPlacement[] = [],
-  capacity = 32,
+  options: number | Readonly<{ capacity?: number; ground?: Ground }> = 32,
 ) {
-  const scene = createPhysicsScene<T, A>(capacity);
+  const { capacity = 32, ground } = typeof options === 'number' ? { capacity: options } : options;
+  const scene = createPhysicsScene<T, A>(capacity, ground);
   const starts = new Map<T, Position3>();
   const reservations = new Map<number, () => boolean>();
   let disposed = false;
@@ -171,9 +186,11 @@ export function createBattlePhysics<T extends Target, A>(
       scene.advance(dt, {
         actors,
         blocked: solid,
-        eligible,
+        eligible: (credit, target) => !disposed && !target.dead && eligible(credit, target),
         settle,
-        area: area ? (waves) => affect(waves, targets, solid, eligible, area) : undefined,
+        area: area
+          ? (waves) => affect(waves, targets, solid, (a, t) => !disposed && eligible(a, t), area)
+          : undefined,
       });
     } finally {
       starts.clear();

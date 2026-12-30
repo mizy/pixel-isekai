@@ -1,6 +1,20 @@
 import { freezeData } from '../schemas/catalog';
 // 真实比例世界坐标（单位：格；1 格 = 8m；每页 96×96 格，世界 4×4 页 = 384×384 格）
-import type { Building } from '../characters/actors';
+import type { Building, TileKind } from '../characters/actors';
+
+// Horizontal deceleration (world px/s²). Passability still belongs to the map.
+export const GROUND_DRAG = freezeData({
+  grass: 72,
+  dirt: 56,
+  forest: 84,
+  sand: 96,
+  cobble: 40,
+  stone: 36,
+  ruin: 44,
+  bridge: 48,
+  water: 80,
+  void: 72,
+} satisfies Record<TileKind, number>);
 
 // Optional physical props at the eastern fields, in world pixels. They never
 // alter the underlying map, navigation mesh, quests, or old save positions.

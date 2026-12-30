@@ -21,6 +21,7 @@ export const MATERIALS = freezeData({
   clay: { transfer: 0.75, burns: false, conducts: false },
 });
 export type Material = keyof typeof MATERIALS;
+
 export type BodyTemplate = Readonly<{
   appearance: 'stone' | 'crate' | 'jar' | 'coil';
   material: Material;
@@ -28,6 +29,8 @@ export type BodyTemplate = Readonly<{
   radius: number;
   gravity?: number;
   portable?: boolean;
+  /** Fraction of normal momentum transferred to a grounded obstacle. */
+  slide?: number;
   durability?: number;
   wet?: boolean;
   charged?: boolean;
@@ -36,7 +39,7 @@ export type BodyTemplate = Readonly<{
 
 export const BODIES = freezeData({
   stone: { appearance: 'stone', material: 'stone', radius: 3, mass: 1, portable: true },
-  crate: { appearance: 'crate', material: 'wood', radius: 9, mass: 4, durability: 8 },
+  crate: { appearance: 'crate', material: 'wood', radius: 9, mass: 4, durability: 8, slide: 0.9 },
   jar: { appearance: 'jar', material: 'clay', radius: 8, mass: 2, durability: 6, wet: true, splash: true },
   coil: { appearance: 'coil', material: 'metal', radius: 8, mass: 3, durability: 18, charged: true },
 } as const satisfies Record<string, BodyTemplate>);

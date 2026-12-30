@@ -351,6 +351,9 @@ export function createCombatInput(session: FighterPort<
   }
 
   function executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void {
+    // Changing weapons during windup cannot discharge a locked technique.
+    // Interruption never pays back the already accepted cast or restarts it.
+    if (ACTIVE_SKILL_BY_ID[id].families && !session.activeSkillUnlocked(id)) return;
     switch (id) {
       case 'stone': {
         const credit={owner:session.physicsOwner,practice:practiceAction('spell')};

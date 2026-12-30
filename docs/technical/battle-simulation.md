@@ -98,6 +98,16 @@ pnpm replay
 
 `node scripts/simulation/physics-benchmark.mjs` 单独测试世界层，包含普通密度和窄间距场景。每种配置预热一轮，再测四轮。逐一核对目标、命中步、次数和伤害，打印物理步耗时、实际候选对数及组件列字节数。它没有运行完整角色 AI、渲染、真机或网络。`pnpm build && node tests/e2e/stone-impact.mjs` 则在两档手机横屏 Chrome 验证正式触控、技能槽、命中、读档、原生史莱姆、燃烧与放电。
 
+### 生产规则的跨端对照
+
+```sh
+node --test tests/integration/{stone-impact,physics-scene,moving-cover,action-rules}.test.mjs
+```
+
+- `moving-cover` 在 `world` 东农田用相同位置、时间步和踢击输入，比对正式会话与竞技场连续 60 步的全部场景物体和事件。主世界取正式地表，其余无地表的测试场按干土计算。另用 512 个掩体在四种推进频率下核对每次停止的时刻和坐标。弓手在 (3064, 2646)，目标在 (3144, 2646)，第 1、72 步普攻。第一箭擦开未破的木箱，第二箭沿原路线命中。比对 120 步物体快照，移除物件后两次都应命中。
+- `action-rules` 用同一传奇弓在第 1、20、38 步发起普攻，分别放置一个和两个相同生命与防护的目标。比对每次命中时刻、实际扣血、存活状态与成长。死亡掉落和读档在正式会话单独检验，仿真不写入库存。
+- `stone-impact.mjs` 的双宽触控脚本还检查实际踢石后木箱耐久、停止位置以及重开后的独立燃烧。通过 `PHYSICS_EVIDENCE_DIR` 可指定截图和回执输出目录。
+
 ## 拟人操作对照
 
 运行 `pnpm simulate reaction --runs 30 --replay 0` 后在播放器查看[新手](http://127.0.0.1:5192/tools/replay/?example=novice)、[普通](http://127.0.0.1:5192/tools/replay/?example=human)、[熟练](http://127.0.0.1:5192/tools/replay/?example=expert)。三档使用同一主角、装备、出生位置和狼王，结果在 `.verify/simulation/reaction`。对照其他地图时在 hero 或 npc 单位上指定 ai。`party` 让主角和妮可使用拟人策略，薇拉负责治疗。`weapons` 保留纯武器基线。旧回放仍可播放，跨版本复算会报告差异。

@@ -2,7 +2,7 @@ import { createPractice } from './practice';
 export { practiceAction, type PracticeAction } from './practice';
 import {
   readPractice, practiceGrowth, type PracticeHistory, type PracticeGrowth,
-  ACTIVE_SKILL_IDS, fitsSkillWeapon, type WeaponFamily,
+  ACTIVE_SKILL_IDS, ACTIVE_SKILL_BY_ID, fitsSkillWeapon, type WeaponFamily,
   ACTIVE_SKILL_RANK_KEY,
   DEFAULT_SKILL_SLOTS,
   combatSlots,
@@ -49,27 +49,14 @@ export type SkillAccess = Readonly<{
 }>;
 
 export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
+  if (key === 'slash') return access.sword;
+  if (key === 'ward') return access.level >= 2;
+  if (key === 'step') return true;
+  const id = activeSkill(key);
+  if (!id) return false;
+  const { level, learned } = ACTIVE_SKILL_BY_ID[id];
   const hand = access.sword ? access.family ?? 'sword' : undefined;
-  switch (key) {
-    case 'slash': return access.sword;
-    case 'jumpSlash': return fitsSkillWeapon('jump_slash', hand);
-    case 'fire':
-      return access.hasFireball;
-    case 'rewrite':
-      return access.rewriteUnlocked;
-    case 'ward':
-    case 'starlight':
-    case 'gust':
-      return access.level >= 2;
-    case 'frost': return access.level >= 3;
-    case 'crescent':
-      return fitsSkillWeapon('crescent', hand) && access.level >= 2;
-    case 'stone':
-    case 'parry':
-    case 'dodge':
-    case 'step':
-      return true;
-  }
+  return (!level || access.level >= level) && (!learned || access[learned]) && fitsSkillWeapon(id, hand);
 }
 
 function activeSkill(key: SkillRankKey) {

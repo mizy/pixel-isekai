@@ -175,7 +175,7 @@ function round(spec, cat, recording, selectTarget, profile) {
   if (!Array.isArray(props) || props.length>32 || !props.every(p=>p && Object.hasOwn(D.BODIES,p.kind)
     && [p.x,p.y].every(Number.isFinite) && !map.blocked(p.x,p.y,D.BODIES[p.kind].radius)))
     throw Error('Invalid physical bodies');
-  const physics=C.createBattlePhysics(props);
+  const physics=C.createBattlePhysics(props, {ground: spec.map === 'world' ? cat.region.tileKindAt : undefined});
   const g = { physics, costs, map, units, rng, enemy, tick: 0, clock: 0, shots: [], event, choose, summon, echo, launch };
   Object.assign(g, battleHost(g));
   const bodyEvents=[];

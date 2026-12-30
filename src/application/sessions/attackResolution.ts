@@ -186,6 +186,7 @@ export function createWeaponStrikes(session: FighterPort<
     );
     const practice=practiceAction('weapon',base.dur/def.speed);
     session.actions?.recordSwing?.(practice, stageIdx);
+    session.pages?.relics.capture(practice);
     if (def.family==='bow') {
       const speed=stroke?.kind==='feather'?stroke.speed:280;
       const arrows=session.entities.spawnProjectiles(split && session.entities.canSpawnProjectiles(3)?3:1,(i=0)=>{
@@ -249,7 +250,7 @@ export function createWeaponStrikes(session: FighterPort<
 
   /** 火球：朝自动锁定目标（无目标按朝向）发射，并带轻微追踪 */
   function castFireball(element: NonNullable<Projectile['element']> = 'fire'): void {
-    const split=session.entities.canSpawnProjectiles?.(3) && session.pages?.relics.split();
+    const split=session.entities.canSpawnProjectiles?.(3) && session.pages?.relics.canSplit();
     const batch = session.entities.spawnProjectiles(split ? 3 : 1, (index = 0) => {
       const p = session.player;
       const { x: fx, y: fy } = session.aimVec();
@@ -270,6 +271,7 @@ export function createWeaponStrikes(session: FighterPort<
       };
     });
     if (!batch) return;
+    if (split) session.pages?.relics.split();
     session.progression?.training.group(batch,practiceAction('spell'));
     session.flight.append(...batch);
     present(() => {

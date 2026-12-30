@@ -1,4 +1,4 @@
-import { SIMULATION_HZ, type BodyTemplate, type Material } from '../../data';
+import { MATERIALS, SIMULATION_HZ, type BodyTemplate, type Material } from '../../data';
 import { contactTime, type Point } from '../collision/narrowphase/contact';
 import { createTargetGrid } from '../spatial/grid/targets';
 import {
@@ -11,6 +11,7 @@ import {
 } from './ballistics';
 import { createComponents, type BodyView, type EntityId } from './components';
 import { contactFact, physicalImpact, type PhysicalHit } from './impact';
+import { createSliding, type Ground } from './sliding';
 import { createReactions, type Exposure, type Pulse, type Reaction } from './reactions';
 
 export const STEP_SECONDS = 1 / SIMULATION_HZ;
@@ -31,7 +32,15 @@ export type PhysicsHost<T, A> = Readonly<{
   area?: (pulses: readonly Pulse<A>[]) => void;
   blocked: Solid;
 }>;
-type SurfaceHit = Readonly<{ ref: EntityId; t: number; normal: Position3 }>;
+type SurfaceHit = Readonly<{
+  ref: EntityId;
+  t: number;
+  normal: Position3;
+  point: Position3;
+  vx: number;
+  vy: number;
+  tick: number;
+}>;
 type Drive = Readonly<{ x: number; y: number; z: number }>;
 export type SurfaceDrive = Readonly<{
   material: Material;
@@ -43,7 +52,7 @@ export type SurfaceDrive = Readonly<{
 
 // Scene-local ECS. The caller supplies the fixed clock and actor collider
 // snapshots. It owns actor life; only this factory may mutate world bodies.
-export function createPhysicsScene<T, A>(capacity = 64) {
+export function createPhysicsScene<T, A>(capacity = 64, ground?: Ground) {
   const c = createComponents<A>(capacity);
   const listeners = new Map<Listener, symbol>();
   const traces = new WeakSet<SurfaceHit>();
@@ -82,12 +91,35 @@ export function createPhysicsScene<T, A>(capacity = 64) {
     c,
     (ref, effect) => {
       const i = c.slot(ref);
-      if (i >= 0) publish('reaction', c.view(i), { effect });
+      if (i < 0) return;
+      if (effect === 'freeze') sliding.stop(i);
+      if (c.slot(ref) === i) publish('reaction', c.view(i), { effect });
     },
     (ref) => retire(ref, 'destroyed'),
     (x, y) => blocked(x, y),
   );
 
+  const sliding = createSliding(
+    c,
+    STEP_SECONDS,
+    ground,
+    (ref, kind) => {
+      const i = c.slot(ref);
+      if (i >= 0) publish(kind, c.view(i));
+    },
+    reactions.wet,
+  );
+
+  function surfaceImpact(ref: EntityId, hit: PhysicalHit, credit: A) {
+    const i = c.slot(ref);
+    if (i < 0) return;
+    const slide = c.template(i).slide;
+    reactions.impact(ref, hit, credit);
+    if (slide && c.slot(ref) === i) {
+      const momentum = hit.mass * hit.normalSpeed * slide;
+      sliding.push(ref, momentum * hit.normal.x, momentum * hit.normal.y);
+    }
+  }
   function spawn(template: BodyTemplate, at: Point & { z?: number }) {
     if (disposed) return null;
     const ref = c.spawn(template, at);
@@ -96,7 +128,9 @@ export function createPhysicsScene<T, A>(capacity = 64) {
   }
   function impulse(ref: EntityId, force: Drive, credit: A, height?: number) {
     const i = c.slot(ref);
-    if (i < 0 || !c.template(i).portable || c.effects.get(i)?.frozen) return false;
+    if (i < 0 || c.effects.get(i)?.frozen) return false;
+    if (c.template(i).slide) return force.z === 0 && height === undefined && sliding.push(ref, force.x, force.y);
+    if (!c.template(i).portable) return false;
     const b = c.body(i);
     if (![force.x, force.y, force.z, height ?? b.z].every(Number.isFinite) || (height ?? b.z) < b.radius)
       return false;
@@ -145,9 +179,17 @@ export function createPhysicsScene<T, A>(capacity = 64) {
     grid.begin();
     for (const shape of actors) add(shape);
     c.each((i) => {
-      const from = c.body(i),
-        to = c.motion.has(i) ? ballisticAt(from, STEP_SECONDS) : from;
-      add({ ref: c.ref(i), from, to, radius: from.radius, gravity: from === to ? 0 : from.gravity });
+      const ref = c.ref(i);
+      const b = c.body(i);
+      const from = sliding.path(ref)?.from ?? b;
+      const flying = c.motion.has(i);
+      add({
+        ref,
+        from,
+        to: flying ? ballisticAt(b, STEP_SECONDS) : b,
+        radius: b.radius,
+        gravity: flying ? b.gravity : 0,
+      });
     });
     grid.end();
   }
@@ -205,7 +247,7 @@ export function createPhysicsScene<T, A>(capacity = 64) {
           else if (c.template(j).portable) {
             const push = hit.mass * hit.normalSpeed * 0.7;
             impulse(target.ref, { x: push * hit.normal.x, y: push * hit.normal.y, z: push * 0.45 }, credit);
-          } else reactions.impact(target.ref, hit, credit);
+          } else surfaceImpact(target.ref, hit, credit);
         } else if (damage > 0 && host.eligible(credit, target.target))
           host.settle(credit, target.target, hit, damage, kb);
       }
@@ -225,6 +267,7 @@ export function createPhysicsScene<T, A>(capacity = 64) {
         tick++;
         for (const [i, until] of c.expires) if (until <= tick) retire(c.ref(i), 'expired');
         reactions.tick();
+        sliding.step(blocked);
         integrate(host);
         if (reactions.pulses.length) {
           const wave = reactions.pulses.splice(0);
@@ -240,17 +283,41 @@ export function createPhysicsScene<T, A>(capacity = 64) {
   function surfaces(from: Point, to: Point, padding: number, ground: boolean, visit: (h: SurfaceHit) => void) {
     c.each((i) => {
       if (c.template(i).portable || c.motion.has(i)) return;
-      const b = c.body(i),
-        cy = b.y - (ground ? 0 : b.z);
-      // A continuous charge can damage each surface only when entering.
+      const ref = c.ref(i);
+      // Rush is evaluated before world movement, shots after it. Only a
+      // shot traverses the same time interval as the last cover path.
+      const path = ground ? undefined : sliding.path(ref);
+      const b = path?.from ?? c.body(i);
+      const dx = path?.dx ?? 0,
+        dy = path?.dy ?? 0;
+      const cy = b.y - (ground ? 0 : b.z);
       if (ground && Math.hypot(from.x - b.x, from.y - cy) < b.radius + padding) return;
-      const t = contactTime(from, to, { x: b.x, y: cy }, b.radius + padding);
+      const end = { x: to.x - dx, y: to.y - dy };
+      const t = contactTime(from, end, { x: b.x, y: cy }, b.radius + padding);
       if (t > 1 || (ground && t === 1)) return;
-      const dx = b.x - (from.x + (to.x - from.x) * t),
-        dy = cy - (from.y + (to.y - from.y) * t);
-      const d = Math.hypot(dx, dy) || 1;
-      const normal = Object.freeze({ x: dx / d, y: dy / d, z: 0 });
-      visit(Object.freeze({ ref: c.ref(i), t, normal }));
+      const nx = b.x - (from.x + (end.x - from.x) * t);
+      const ny = cy - (from.y + (end.y - from.y) * t);
+      const d = Math.hypot(nx, ny) || 1;
+      const normal = Object.freeze({ x: nx / d, y: ny / d, z: 0 });
+      // Capture geometry and motion together. Rush commits immediately
+      // before the ground step, so it sees the current velocity. Shots
+      // sweep the already committed path, including any wall clamp.
+      const point = Object.freeze({
+        x: b.x + dx * t - normal.x * b.radius,
+        y: b.y + dy * t - normal.y * b.radius,
+        z: b.z,
+      });
+      visit(
+        Object.freeze({
+          ref,
+          t,
+          normal,
+          point,
+          tick,
+          vx: ground ? b.vx : dx / STEP_SECONDS,
+          vy: ground ? b.vy : dy / STEP_SECONDS,
+        }),
+      );
     });
   }
   function trace(from: Point, to: Point) {
@@ -262,18 +329,24 @@ export function createPhysicsScene<T, A>(capacity = 64) {
     return first;
   }
   function strike(hit: SurfaceHit, drive: SurfaceDrive, credit: A) {
-    if (!traces.delete(hit) || ![drive.mass, drive.vx, drive.vy].every(Number.isFinite) || drive.mass <= 0)
+    if (
+      !traces.delete(hit) ||
+      hit.tick !== tick ||
+      !Object.hasOwn(MATERIALS, drive.material) ||
+      ![drive.mass, drive.vx, drive.vy].every(Number.isFinite) ||
+      drive.mass <= 0
+    )
       return false;
     const i = c.slot(hit.ref);
     if (i < 0) return false;
-    const b = c.body(i);
     if (drive.exposure) return reactions.expose(hit.ref, drive.exposure, credit);
-    const { material, mass, vx, vy } = drive,
-      { normal } = hit;
+    const { material, mass } = drive;
+    const { normal, point } = hit;
+    const vx = drive.vx - hit.vx,
+      vy = drive.vy - hit.vy;
     const normalSpeed = vx * normal.x + vy * normal.y;
     if (!(normalSpeed > 0)) return false;
-    const point = { x: b.x - b.radius * normal.x, y: b.y - b.radius * normal.y, z: b.z };
-    reactions.impact(
+    surfaceImpact(
       hit.ref,
       contactFact({ mass, material, point, velocity: { x: vx, y: vy, z: 0 }, normalSpeed, normal }, 'surface'),
       credit,
@@ -326,6 +399,7 @@ export function createPhysicsScene<T, A>(capacity = 64) {
     reactions.pulses.length = 0;
     dynamics.length = contacts.length = nearby.length = 0;
     grid.clear();
+    sliding.dispose();
     c.dispose();
     blocked = () => false;
   }
@@ -356,8 +430,9 @@ export function createPhysicsScene<T, A>(capacity = 64) {
       return () => listeners.get(listener) === token && listeners.delete(listener);
     },
     off: (listener: Listener) => listeners.delete(listener),
-    active: () => c.motion.size > 0,
+    active: () => c.motion.size > 0 || c.sliding.size > 0,
     size: c.size,
-    stats: () => Object.freeze({ tick, narrow, bytes: c.bytes, live: c.size(), moving: c.motion.size }),
+    stats: () =>
+      Object.freeze({ tick, narrow, bytes: c.bytes, live: c.size(), moving: c.motion.size + c.sliding.size }),
   });
 }

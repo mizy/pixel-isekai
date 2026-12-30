@@ -22,7 +22,9 @@ createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveF
 
 ## 场景物理适配
 
-`createBattlePhysics` 将角色、道具和[世界组件](world.md#场景物理与组件)接起来。`track` 在角色移动前取脚点和浮空高度，`advance` 在移动后交付头部与躯干轨迹。史莱姆只有躯干，哥布林王有较大的独立受击体，其余沿用通用形状。防护朝向和推力取撞入法线，施力者离开不改变该方向。
+`createBattlePhysics` 将角色、道具和[世界组件](world.md#场景物理与组件)接起来。`track` 在角色移动前取脚点和浮空高度，`advance` 在移动后交付头部与躯干轨迹。`data.hitProfile` 给出脚点相对高度、半径和可选前向、侧向偏移。狼头、蝠翼、蛇尾等随朝向放置。一次扫掠两端共用当前朝向，原地转身不会产生虚假撞击速度。首个有效部位消费一次飞行。防护朝向和推力取撞入法线，施力者离开不改变该方向。
+
+`createBattlePhysics(WORLD_PROPS, { ground: world.tileKindAt })` 复用场景地表。旧调用可继续传数字容量。只注入只读查询，切区时释放旧场景。
 
 `reserve` 在消费前确认容量，取消的前摇不占后续名额。`launch` 生成物体，`use` 对 15 px 内有通路的已有物体施力，`observe` 和 `planProp` 只查询可见物体和估算轨迹。`projectile` 分派箭的动能和弹道元素，`charge` 读取首领实际夹紧后的位移，`exposeArea` 供寒霜等区域效果使用。
 

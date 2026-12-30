@@ -22,7 +22,9 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 
 ## 物体模板与材质
 
-`balance/physics.ts` 定义 `BODIES`、`MATERIALS`、重力和动作时长，`maps/places.ts` 的 `WORLD_PROPS` 只提供模板键和脚点。`portable` 允许外力发射，`durability` 允许受损，`wet`、`charged` 和 `splash` 定义初始状态及破裂效果。相同外观可以配不同质量或材质，伤害不读取外观名。新增内容先复用组件，特殊行为再由对应所有者提供协议。
+`hitProfile({ kind, wolfKing, fieldBoss })` 按狼王、首领、基础类型顺序选择冻结的受击部位表，未配置的类型沿用直立体型。`balance/hitProfiles.ts` 中每段的 `height`、`radius`、`forward`、`side` 均为世界像素。地表、部位与材质不依赖图集。
+
+`balance/physics.ts` 定义 `BODIES`、`MATERIALS`、重力和动作时长，`maps/places.ts` 持有地表参数与地图位置，`WORLD_PROPS` 只提供模板键和脚点。`portable` 允许外力发射。`slide` 为 (0, 1] 内的贴地冲量系数，与 `portable` 互斥，生成高度须等于半径。`GROUND_DRAG` 覆盖每种地表，单位为 px/s²。`durability` 允许受损，`wet`、`charged` 和 `splash` 定义初始状态及破裂效果。相同外观可以配不同质量或材质，伤害不读取外观名。新增内容先复用组件，特殊行为再由对应所有者提供协议。
 
 ## 当前定义表
 
@@ -66,6 +68,8 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 Projectile 可带只读 element，取值 fire 或 ice，缺省按 fire 处理。该标识不持有设备、监听器或活动效果，也不改变 v6 存档结构。
 
 ## 不可变技能与表现
+
+`ACTIVE_SKILL_BY_ID[id]` 的 `level`、`learned`、`families` 分别限定最低等级、必需的习得标志和允许的武器家族。省略的限制不参与判断。例子见 `crescent` 的 2 级与剑、长枪，以及 `fire` 的 `hasFireball`。家族匹配复用 `fitsSkillWeapon`，完整查询由 [progression](progression.md#技能查询与变更计划) 提供。
 
 从 data 入口读取 ACTIVE_SKILL_BY_ID、ACTIVE_SKILLS 和 SPELL_EFFECTS。表、条目、默认槽位和效果各阶段均冻结。技能的 presentation 标识映射到蓄力、飞行和命中参数。例如 SPELL_EFFECTS.ice 使用冰弹贴图、冷色拖尾、霜花和独立波形。切换已有元素只需替换引用，命中结算和订阅共用。数据域不持有动作、设备、音源或贴图实例。
 

@@ -4,6 +4,7 @@ export * from './balance/display';
 export * from './balance/attributes';
 export * from './balance/practice';
 export * from './balance/physics';
+export { hitProfile } from './balance/hitProfiles';
 export { SIMULATION_HZ } from './balance/simulation';
 export * from './buildings/anchors';
 export * from './characters/actors';
