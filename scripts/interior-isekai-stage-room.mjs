@@ -3,12 +3,14 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 const root='art-source/interior-isekai-v1/baked',layoutPath='src/world/interiors/moon-deer-layout.json',dest='public/assets/ai/interiors/moon-deer';
 const sha=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-export function roomAssets(layout){return [...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...layout.wallHangs.map(p=>p.art??p.id),...layout.props.flatMap(p=>[p.art??p.id,...(p.top||[]).map(t=>t.art??t.id)])])].sort()}
+export function roomAssets(layout){return [...new Set([layout.floorMaterial,...(layout.kitchen?[layout.kitchen.material]:[]),...layout.walls.map(([id])=>id),...layout.staticArchitecture,...(layout.rugs??[]).flatMap(g=>g.art?[g.art]:[]),...layout.wallHangs.map(p=>p.art??p.id),...layout.props.flatMap(p=>[p.art??p.id,...(p.top||[]).map(t=>t.art??t.id)])])].sort()}
 export function stageRoom(out=dest,source=root,plan=layoutPath){
  const layout=JSON.parse(fs.readFileSync(plan,'utf8')),library=JSON.parse(fs.readFileSync(path.join(source,'interior-art.json'),'utf8'));
  if(!['moon-deer-tavern','morningstar-guild','morningstar-smithy','star-tower'].includes(layout.id)||library.hdScale!==3||layout.logicalTileSize!==16)throw Error('unrecognized source');
  fs.mkdirSync(out,{recursive:true});const assets=[];
- const extensions=['guild-life-v1','workshop-tower-life-v1'].map(name=>path.join(path.dirname(path.dirname(source)),name,'baked')).flatMap(root=>{
+ const extensionRoots=['guild-life-v1','workshop-tower-life-v1'].map(name=>path.join(path.dirname(path.dirname(source)),name,'baked'));
+ if(layout.id==='morningstar-guild')extensionRoots.push(path.join(path.dirname(source),'studies','guild-rug-textures-v1','baked'));
+ const extensions=extensionRoots.flatMap(root=>{
    const file=path.join(root,'interior-art.json');
    if(!fs.existsSync(file))return [];
    const catalog=JSON.parse(fs.readFileSync(file,'utf8'));

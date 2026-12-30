@@ -1,0 +1,6447 @@
+{
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "shots": [
+        {
+          "label": "tavern-entry",
+          "file": "844-tavern-entry.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 120,
+          "y": 205,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "rosa-selected",
+          "file": "844-rosa-selected.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 210.92483233486203,
+          "y": 181.99643560734637,
+          "target": "rosa",
+          "prompt": "罗莎 · 免费蘑菇汤",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 204,
+              "y": 156,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 204,
+              "y": 155,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "bar-rear-empty",
+          "file": "844-bar-rear-empty.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 159.6055382409181,
+          "y": 126.01249603675353,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "counter-before",
+          "file": "844-counter-before.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 140.893995694533,
+          "y": 128.12592985982022,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "罗莎 · 热汤",
+              "x": 213,
+              "y": 86,
+              "w": 46.493988037109375
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 120,
+              "y": 231,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "counter-overlap",
+          "file": "844-counter-overlap.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 173.16432181887458,
+          "y": 130.1527252034218,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [
+            "bar_counter.png",
+            "tavern_ale_mugs.png",
+            "tavern_serving_tray.png",
+            "tavern_bread_basket.png"
+          ],
+          "labels": [
+            {
+              "t": "罗莎 · 热汤",
+              "x": 255,
+              "y": 86,
+              "w": 46.493988037109375
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 120,
+              "y": 231,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "counter-after",
+          "file": "844-counter-after.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 140.2000258894209,
+          "y": 148.28278259035264,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "罗莎 · 热汤",
+              "x": 213,
+              "y": 86,
+              "w": 46.493988037109375
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 120,
+              "y": 231,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "pip-selected",
+          "file": "844-pip-selected.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 92.14628963258143,
+          "y": 180.04635426206417,
+          "target": "pip",
+          "prompt": "酒客 · 老皮",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "person"
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "tavern-clear",
+          "file": "844-tavern-clear.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 117.7462541848822,
+          "y": 180.00375237308347,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "foot-near-dark-moon-deer-tavern",
+          "file": "844-foot-near-dark-moon-deer-tavern.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 31.26334745374012,
+          "y": 181.90753796890246,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "diagonal-wall-moon-deer-tavern",
+          "file": "844-diagonal-wall-moon-deer-tavern.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 168.8064179796187,
+          "y": 218.5693500643824,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "tavern-exit-off-door",
+          "file": "844-tavern-exit-off-door.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 97.31068162095968,
+          "y": 202.17922632171513,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "tavern-exit",
+          "file": "844-tavern-exit.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 119.65765774634917,
+          "y": 213.85829453999165,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 113,
+              "y": 225,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 113,
+              "y": 226,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 125,
+              "y": 226,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "guild-entry",
+          "file": "844-guild-entry.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 184,
+          "y": 219,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ],
+          "rugs": {
+            "required": [
+              "chair_front",
+              "column",
+              "floor_honey_wood",
+              "guild_compass_banner",
+              "guild_floor_lantern",
+              "guild_map_basket",
+              "guild_reception_counter",
+              "guild_shield_crest",
+              "guild_training_display",
+              "guild_v2_book_archive",
+              "guild_v2_closed_ledger",
+              "guild_v2_desk_bell",
+              "guild_v2_dispatch_crate",
+              "guild_v2_notice_board",
+              "guild_v2_scroll_archive",
+              "guild_v2_strategy_table",
+              "guild_v2_waiting_bench",
+              "guild_v2_wax_station",
+              "round_table",
+              "wall_east_end",
+              "wall_east_run",
+              "wall_foreground_cutaway",
+              "wall_lantern",
+              "wall_north_panel",
+              "wall_north_run",
+              "wall_west_end",
+              "wall_west_run",
+              "wall_window"
+            ],
+            "otherRooms": [
+              true,
+              true,
+              true
+            ],
+            "images": {
+              "guild_rug_compass_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_compass_v1.webp",
+                "width": 201,
+                "height": 201
+              },
+              "guild_rug_map_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp",
+                "width": 300,
+                "height": 210
+              },
+              "guild_rug_waiting_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_waiting_v1.webp",
+                "width": 297,
+                "height": 165
+              }
+            },
+            "draws": [
+              {
+                "id": "guild_rug_compass_v1",
+                "dest": [
+                  165,
+                  163,
+                  67,
+                  67
+                ]
+              },
+              {
+                "id": "guild_rug_map_v1",
+                "dest": [
+                  263,
+                  149,
+                  100,
+                  70
+                ]
+              },
+              {
+                "id": "guild_rug_waiting_v1",
+                "dest": [
+                  37,
+                  161,
+                  99,
+                  55
+                ]
+              }
+            ],
+            "brokenRugRequests": 0
+          }
+        },
+        {
+          "label": "mira-selected",
+          "file": "844-mira-selected.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 197.90379842246162,
+          "y": 181.9043099395208,
+          "target": "mira",
+          "prompt": "米拉 · 公会接待",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 221,
+              "y": 123,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 224,
+              "y": 122,
+              "w": 1,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-clear",
+          "file": "844-guild-clear.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 121.66030751536398,
+          "y": 181.52193827018766,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "board-selected",
+          "file": "844-board-selected.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 62.047598563745616,
+          "y": 115.70415957545995,
+          "target": "board",
+          "prompt": "委托告示板",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 71,
+              "y": 75,
+              "w": 5,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_v2_notice_board",
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-board-left",
+          "file": "844-guild-board-left.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 139.92494516732845,
+          "y": 177.94918047369393,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "foot-near-dark-morningstar-guild",
+          "file": "844-foot-near-dark-morningstar-guild.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 153.8934267114565,
+          "y": 207.93510375875195,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "diagonal-wall-morningstar-guild",
+          "file": "844-diagonal-wall-morningstar-guild.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 235.32013964259005,
+          "y": 234.50583615369698,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-exit-off-door",
+          "file": "844-guild-exit-off-door.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 161.38501179359832,
+          "y": 218.25084926708163,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-exit",
+          "file": "844-guild-exit.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 183.73244891897016,
+          "y": 230.26980659493537,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 189,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-reentry",
+          "file": "844-guild-reentry.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 184,
+          "y": 219,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ],
+          "rugs": {
+            "required": [
+              "chair_front",
+              "column",
+              "floor_honey_wood",
+              "guild_compass_banner",
+              "guild_floor_lantern",
+              "guild_map_basket",
+              "guild_reception_counter",
+              "guild_shield_crest",
+              "guild_training_display",
+              "guild_v2_book_archive",
+              "guild_v2_closed_ledger",
+              "guild_v2_desk_bell",
+              "guild_v2_dispatch_crate",
+              "guild_v2_notice_board",
+              "guild_v2_scroll_archive",
+              "guild_v2_strategy_table",
+              "guild_v2_waiting_bench",
+              "guild_v2_wax_station",
+              "round_table",
+              "wall_east_end",
+              "wall_east_run",
+              "wall_foreground_cutaway",
+              "wall_lantern",
+              "wall_north_panel",
+              "wall_north_run",
+              "wall_west_end",
+              "wall_west_run",
+              "wall_window"
+            ],
+            "otherRooms": [
+              true,
+              true,
+              true
+            ],
+            "images": {
+              "guild_rug_compass_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_compass_v1.webp",
+                "width": 201,
+                "height": 201
+              },
+              "guild_rug_map_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp",
+                "width": 300,
+                "height": 210
+              },
+              "guild_rug_waiting_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_waiting_v1.webp",
+                "width": 297,
+                "height": 165
+              }
+            },
+            "draws": [
+              {
+                "id": "guild_rug_waiting_v1",
+                "dest": [
+                  37,
+                  161,
+                  99,
+                  55
+                ]
+              },
+              {
+                "id": "guild_rug_compass_v1",
+                "dest": [
+                  165,
+                  163,
+                  67,
+                  67
+                ]
+              },
+              {
+                "id": "guild_rug_map_v1",
+                "dest": [
+                  263,
+                  149,
+                  100,
+                  70
+                ]
+              }
+            ],
+            "brokenRugRequests": 0
+          }
+        },
+        {
+          "label": "board-reentry",
+          "file": "844-board-reentry.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 62.058966036762776,
+          "y": 116.1084946170555,
+          "target": "board",
+          "prompt": "委托告示板",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 71,
+              "y": 75,
+              "w": 5,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_v2_notice_board",
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-reload-actual-focus",
+          "file": "844-guild-reload-actual-focus.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 62.058966036762776,
+          "y": 116.1084946170555,
+          "target": "board",
+          "prompt": "委托告示板",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 71,
+              "y": 75,
+              "w": 5,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_v2_notice_board",
+            "guild_compass_banner",
+            "wall_lantern"
+          ],
+          "rugs": {
+            "required": [
+              "chair_front",
+              "column",
+              "floor_honey_wood",
+              "guild_compass_banner",
+              "guild_floor_lantern",
+              "guild_map_basket",
+              "guild_reception_counter",
+              "guild_shield_crest",
+              "guild_training_display",
+              "guild_v2_book_archive",
+              "guild_v2_closed_ledger",
+              "guild_v2_desk_bell",
+              "guild_v2_dispatch_crate",
+              "guild_v2_notice_board",
+              "guild_v2_scroll_archive",
+              "guild_v2_strategy_table",
+              "guild_v2_waiting_bench",
+              "guild_v2_wax_station",
+              "round_table",
+              "wall_east_end",
+              "wall_east_run",
+              "wall_foreground_cutaway",
+              "wall_lantern",
+              "wall_north_panel",
+              "wall_north_run",
+              "wall_west_end",
+              "wall_west_run",
+              "wall_window"
+            ],
+            "otherRooms": [
+              true,
+              true,
+              true
+            ],
+            "images": {
+              "guild_rug_compass_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_compass_v1.webp",
+                "width": 201,
+                "height": 201
+              },
+              "guild_rug_map_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp",
+                "width": 300,
+                "height": 210
+              },
+              "guild_rug_waiting_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_waiting_v1.webp",
+                "width": 297,
+                "height": 165
+              }
+            },
+            "draws": [
+              {
+                "id": "guild_rug_compass_v1",
+                "dest": [
+                  165,
+                  163,
+                  67,
+                  67
+                ]
+              },
+              {
+                "id": "guild_rug_map_v1",
+                "dest": [
+                  263,
+                  149,
+                  100,
+                  70
+                ]
+              },
+              {
+                "id": "guild_rug_waiting_v1",
+                "dest": [
+                  37,
+                  161,
+                  99,
+                  55
+                ]
+              }
+            ],
+            "brokenRugRequests": 0
+          }
+        },
+        {
+          "label": "guild-exit-again-off-door",
+          "file": "844-guild-exit-again-off-door.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 160.9601940531351,
+          "y": 214.2394421963605,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-exit-again",
+          "file": "844-guild-exit-again.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 183.74293554977177,
+          "y": 229.89940173586808,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 189,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "smithy-entry",
+          "file": "844-smithy-entry.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 160,
+          "y": 218,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "geln-selected",
+          "file": "844-geln-selected.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 167.91389999806375,
+          "y": 173.6603975749523,
+          "target": "geln",
+          "prompt": "格伦 · 铁匠",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "person"
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "smithy-clear",
+          "file": "844-smithy-clear.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 120.42234265354834,
+          "y": 178.24975169511623,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "hearth-rear-empty",
+          "file": "844-hearth-rear-empty.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 70.52742190866729,
+          "y": 112.1760832521642,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "hearth-wall-empty",
+          "file": "844-hearth-wall-empty.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 35.16627548638707,
+          "y": 152.70315156497355,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "anvil-selected",
+          "file": "844-anvil-selected.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 70.85934312409172,
+          "y": 164.00447234458346,
+          "target": "anvil",
+          "prompt": "铁匠铺熔炉",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 65,
+              "y": 137,
+              "w": 9,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 65,
+              "y": 136,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "foot-near-dark-morningstar-smithy",
+          "file": "844-foot-near-dark-morningstar-smithy.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 88.90464014870231,
+          "y": 189.97053522352266,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "diagonal-wall-morningstar-smithy",
+          "file": "844-diagonal-wall-morningstar-smithy.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 208.33051561521293,
+          "y": 234.52725617648886,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "smithy-exit-off-door",
+          "file": "844-smithy-exit-off-door.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 137.3569546245996,
+          "y": 218.22353773481726,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "smithy-exit",
+          "file": "844-smithy-exit.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 159.66619516452707,
+          "y": 229.868446284478,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 165,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "tower-entry",
+          "file": "844-tower-entry.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 160,
+          "y": 218,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "luna-selected",
+          "file": "844-luna-selected.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 195.87677825943226,
+          "y": 180.06835077006872,
+          "target": "luna",
+          "prompt": "露娜 · 魔法教学",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 150,
+              "y": 112,
+              "w": 6,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 155,
+              "y": 111,
+              "w": 1,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "shelf-before",
+          "file": "844-shelf-before.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 100.06762596258942,
+          "y": 122.0503723650093,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "露娜 · 魔法教学",
+              "x": 196,
+              "y": 100,
+              "w": 64.49398803710938
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 160,
+              "y": 247,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "shelf-overlap",
+          "file": "844-shelf-overlap.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 44.674985395832636,
+          "y": 120.06491090496624,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [
+            "tower_v2_bookshelf.png"
+          ],
+          "labels": [
+            {
+              "t": "露娜 · 魔法教学",
+              "x": 196,
+              "y": 100,
+              "w": 64.49398803710938
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 160,
+              "y": 247,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "shelf-after",
+          "file": "844-shelf-after.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 97.87494878089406,
+          "y": 120.00249433575452,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "露娜 · 魔法教学",
+              "x": 196,
+              "y": 100,
+              "w": 64.49398803710938
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 160,
+              "y": 247,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "tower-clear",
+          "file": "844-tower-clear.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 139.75964515668048,
+          "y": 177.97085914851672,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "foot-near-dark-star-tower",
+          "file": "844-foot-near-dark-star-tower.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 45.337025040780155,
+          "y": 120.12589567851849,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "diagonal-wall-star-tower",
+          "file": "844-diagonal-wall-star-tower.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 207.98288930912926,
+          "y": 234.49797189411134,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "tower-exit-off-door",
+          "file": "844-tower-exit-off-door.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 137.35269394251014,
+          "y": 217.90006528117,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "tower-exit",
+          "file": "844-tower-exit.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 159.66140181735608,
+          "y": 229.83659565379955,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 165,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "to": [
+            211,
+            180
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 210.92483233486203,
+            "y": 181.99643560734637,
+            "target": "rosa",
+            "prompt": "罗莎 · 免费蘑菇汤",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            160,
+            124
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 159.6055382409181,
+            "y": 126.01249603675353,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            140,
+            130
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 140.893995694533,
+            "y": 128.12592985982022,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            174,
+            132
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 173.16432181887458,
+            "y": 130.1527252034218,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            140,
+            150
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 140.2000258894209,
+            "y": 148.28278259035264,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            92,
+            182
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 92.14628963258143,
+            "y": 180.04635426206417,
+            "target": "pip",
+            "prompt": "酒客 · 老皮",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            120,
+            180
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 117.7462541848822,
+            "y": 180.00375237308347,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 1
+        },
+        {
+          "to": [
+            31,
+            184
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 31.26334745374012,
+            "y": 181.90753796890246,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            152,
+            204
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 151.8725463052508,
+            "y": 201.9595730937903,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 3
+        },
+        {
+          "to": [
+            97,
+            200
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 97.31068162095968,
+            "y": 202.17922632171513,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            120,
+            216
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 119.65765774634917,
+            "y": 213.85829453999165,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            198,
+            180
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 197.90379842246162,
+            "y": 181.9043099395208,
+            "target": "mira",
+            "prompt": "米拉 · 公会接待",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            120,
+            180
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 121.66030751536398,
+            "y": 181.52193827018766,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            62,
+            114
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 62.047598563745616,
+            "y": 115.70415957545995,
+            "target": "board",
+            "prompt": "委托告示板",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            140,
+            180
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 139.92494516732845,
+            "y": 177.94918047369393,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            154,
+            210
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 153.8934267114565,
+            "y": 207.93510375875195,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            216,
+            220
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 215.71249875647987,
+            "y": 217.89605918310488,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            161,
+            216
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 161.38501179359832,
+            "y": 218.25084926708163,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            184,
+            232
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 183.73244891897016,
+            "y": 230.26980659493537,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            62,
+            114
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 62.058966036762776,
+            "y": 116.1084946170555,
+            "target": "board",
+            "prompt": "委托告示板",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 8
+        },
+        {
+          "to": [
+            161,
+            216
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 160.9601940531351,
+            "y": 214.2394421963605,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            184,
+            232
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 183.74293554977177,
+            "y": 229.89940173586808,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            168,
+            172
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 167.91389999806375,
+            "y": 173.6603975749523,
+            "target": "geln",
+            "prompt": "格伦 · 铁匠",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            120,
+            180
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 120.42234265354834,
+            "y": 178.24975169511623,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            71,
+            110
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 70.52742190866729,
+            "y": 112.1760832521642,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 6
+        },
+        {
+          "to": [
+            35,
+            155
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 35.16627548638707,
+            "y": 152.70315156497355,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            71,
+            166
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 70.85934312409172,
+            "y": 164.00447234458346,
+            "target": "anvil",
+            "prompt": "铁匠铺熔炉",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            89,
+            192
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 88.90464014870231,
+            "y": 189.97053522352266,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            192,
+            220
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 191.8422721428021,
+            "y": 217.91747920589677,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            137,
+            216
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 137.3569546245996,
+            "y": 218.22353773481726,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            160,
+            232
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 159.66619516452707,
+            "y": 229.868446284478,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            196,
+            178
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 195.87677825943226,
+            "y": 180.06835077006872,
+            "target": "luna",
+            "prompt": "露娜 · 魔法教学",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            100,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 100.06762596258942,
+            "y": 122.0503723650093,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            43,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 44.674985395832636,
+            "y": 120.06491090496624,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 3
+        },
+        {
+          "to": [
+            100,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 97.87494878089406,
+            "y": 120.00249433575452,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 1
+        },
+        {
+          "to": [
+            140,
+            180
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 139.75964515668048,
+            "y": 177.97085914851672,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            43,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 45.337025040780155,
+            "y": 120.12589567851849,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 5
+        },
+        {
+          "to": [
+            192,
+            220
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 191.94027403867548,
+            "y": 217.88819492351925,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            137,
+            216
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 137.35269394251014,
+            "y": 217.90006528117,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            160,
+            232
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 159.66140181735608,
+            "y": 229.83659565379955,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        }
+      ],
+      "backupRoutes": [
+        {
+          "room": "moon-deer-tavern",
+          "before": {
+            "x": 151.8725463052508,
+            "y": 201.9595730937903,
+            "target": null
+          },
+          "end": {
+            "x": 168.8064179796187,
+            "y": 218.5693500643824,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 152.7638027091649,
+              "y": 203.28835525143768,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 154.10068731503605,
+              "y": 205.28152848790873,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 154.99194371895015,
+              "y": 206.6103106455561,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 156.3288283248213,
+              "y": 208.60348388202715,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 157.66571293069245,
+              "y": 210.5966571184982,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 158.55696933460655,
+              "y": 211.92543927614557,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 159.8938539404777,
+              "y": 213.91861251261662,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 160.7851103443918,
+              "y": 215.247394670264,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 162.12199495026294,
+              "y": 217.24056790673504,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 163.4588795561341,
+              "y": 218.5693500643824,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 164.79576416200524,
+              "y": 218.5693500643824,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 166.1326487678764,
+              "y": 218.5693500643824,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 167.0239051717905,
+              "y": 218.5693500643824,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 168.36078977766164,
+              "y": 218.5693500643824,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        },
+        {
+          "room": "morningstar-guild",
+          "before": {
+            "x": 215.71249875647987,
+            "y": 217.89605918310488,
+            "target": null
+          },
+          "end": {
+            "x": 235.32013964259005,
+            "y": 234.50583615369698,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 217.04938336235102,
+              "y": 219.88923241957593,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 217.94063976626512,
+              "y": 221.2180145772233,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 219.72315257409332,
+              "y": 223.87557889251804,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 221.06003717996447,
+              "y": 225.8687521289891,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 221.95129358387857,
+              "y": 227.19753428663645,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 223.28817818974971,
+              "y": 229.1907075231075,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 225.0706909975779,
+              "y": 231.84827183840224,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 226.40757560344906,
+              "y": 233.8414450748733,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 227.7444602093202,
+              "y": 234.50583615369698,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 229.08134481519136,
+              "y": 234.50583615369698,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 230.4182294210625,
+              "y": 234.50583615369698,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 231.75511402693365,
+              "y": 234.50583615369698,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 233.53762683476185,
+              "y": 234.50583615369698,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 234.42888323867595,
+              "y": 234.50583615369698,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        },
+        {
+          "reload": {
+            "before": {
+              "area": "morningstar-guild",
+              "mode": "play",
+              "x": 62.058966036762776,
+              "y": 116.1084946170555,
+              "target": "board",
+              "prompt": "委托告示板",
+              "hp": 60,
+              "maxHp": 60,
+              "mp": 30,
+              "maxMp": 30,
+              "coins": 20,
+              "ink": 0,
+              "stage": 1,
+              "sword": false,
+              "fire": false,
+              "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+            },
+            "after": {
+              "area": "morningstar-guild",
+              "mode": "play",
+              "x": 62.058966036762776,
+              "y": 116.1084946170555,
+              "target": "board",
+              "prompt": "委托告示板",
+              "hp": 60,
+              "maxHp": 60,
+              "mp": 30,
+              "maxMp": 30,
+              "coins": 20,
+              "ink": 0,
+              "stage": 1,
+              "sword": false,
+              "fire": false,
+              "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+            }
+          }
+        },
+        {
+          "room": "morningstar-smithy",
+          "before": {
+            "x": 191.8422721428021,
+            "y": 217.91747920589677,
+            "target": null
+          },
+          "end": {
+            "x": 208.33051561521293,
+            "y": 234.52725617648886,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 192.7335285467162,
+              "y": 219.24626136354414,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 194.07041315258735,
+              "y": 221.2394346000152,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 195.4072977584585,
+              "y": 223.23260783648624,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 196.2985541623726,
+              "y": 224.5613899941336,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 197.63543876824374,
+              "y": 226.55456323060466,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 198.52669517215784,
+              "y": 227.88334538825202,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 199.863579778029,
+              "y": 229.87651862472308,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 200.7548361819431,
+              "y": 231.20530078237044,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 202.09172078781424,
+              "y": 233.1984740188415,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 203.4286053936854,
+              "y": 234.52725617648886,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 204.3198617975995,
+              "y": 234.52725617648886,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 205.65674640347063,
+              "y": 234.52725617648886,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 206.54800280738473,
+              "y": 234.52725617648886,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 207.88488741325588,
+              "y": 234.52725617648886,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        },
+        {
+          "room": "star-tower",
+          "before": {
+            "x": 191.94027403867548,
+            "y": 217.88819492351925,
+            "target": null
+          },
+          "end": {
+            "x": 207.98288930912926,
+            "y": 234.49797189411134,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 192.83153044258958,
+              "y": 219.21697708116662,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 194.16841504846073,
+              "y": 221.21015031763767,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 195.05967145237483,
+              "y": 222.53893247528504,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 196.39655605824598,
+              "y": 224.5321057117561,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 197.28781246216008,
+              "y": 225.86088786940346,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 198.62469706803122,
+              "y": 227.8540611058745,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 199.51595347194532,
+              "y": 229.18284326352187,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 200.85283807781647,
+              "y": 231.17601649999293,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 201.74409448173057,
+              "y": 232.5047986576403,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 203.08097908760172,
+              "y": 234.49797189411134,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 204.41786369347287,
+              "y": 234.49797189411134,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 205.30912009738697,
+              "y": 234.49797189411134,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 206.64600470325811,
+              "y": 234.49797189411134,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 207.5372611071722,
+              "y": 234.49797189411134,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        }
+      ],
+      "dialogs": {
+        "rosaLines": [
+          {
+            "speaker": "老板娘·罗莎",
+            "text": "欢迎来到醉月鹿酒馆！来一碗热腾腾的蘑菇浓汤，不收钱——异乡人第一次都这样。"
+          },
+          {
+            "speaker": "老板娘·罗莎",
+            "text": "你看那盏灯，有时候会闪成整整齐齐的方格……大概是酒喝多了吧。"
+          }
+        ],
+        "pipLines": [
+          {
+            "speaker": "酒客·老皮",
+            "text": "醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。"
+          },
+          {
+            "speaker": "酒客·老皮",
+            "text": "老板娘说那是「循环动画」，我听不懂，但酒是真的好喝。"
+          }
+        ],
+        "miraLines": [
+          {
+            "speaker": "接待员·米拉",
+            "text": "欢迎来到晨星冒险者公会。……嗯？你身上这层微光，像一滴漏进画里的墨。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "我是米拉。登记就不收你钱了——可镇上不白给饭吃，想活下去得自己接委托。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "这一单是清剿镇外魔物三只。我先给你预支 20 金币委托金；完不成，这笔账会挂在你名下。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "还有，没剑没防身衣服别出镇。格伦的铁匠铺有把旧短剑，12 金币；莉莉的杂货摊有套旧冒险装，8 金币。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "正好 20 金币，花完剩 0。别嫌少——米拉大姐见惯了两手空空的新人。剑、衣服、再学个火球，齐了再来找我。"
+          }
+        ],
+        "boardLines": [
+          {
+            "speaker": "委托告示板",
+            "text": "委托告示板：「清理镇外魔物 3 只，报酬 20 金币 + 10 墨」——署名是冒险者公会。新人可在米拉处预支委托金。"
+          },
+          {
+            "speaker": "委托告示板",
+            "text": "下面还贴着一张歪歪扭扭的纸条：「世界边缘在掉色，请勿靠近。」"
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "shots": [
+        {
+          "label": "tavern-entry",
+          "file": "568-tavern-entry.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 120,
+          "y": 205,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "rosa-selected",
+          "file": "568-rosa-selected.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 210.9248324736031,
+          "y": 181.99643423014737,
+          "target": "rosa",
+          "prompt": "罗莎 · 免费蘑菇汤",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 204,
+              "y": 156,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 204,
+              "y": 155,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "bar-rear-empty",
+          "file": "568-bar-rear-empty.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 159.53633547491395,
+          "y": 125.90077827075953,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "counter-before",
+          "file": "568-counter-before.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 141.09619997576667,
+          "y": 128.0406402362171,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "罗莎 · 热汤",
+              "x": 213,
+              "y": 86,
+              "w": 46.493988037109375
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 120,
+              "y": 231,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "counter-overlap",
+          "file": "568-counter-overlap.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 173.04863396461818,
+          "y": 130.10544491717,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [
+            "bar_counter.png",
+            "tavern_ale_mugs.png",
+            "tavern_serving_tray.png",
+            "tavern_bread_basket.png"
+          ],
+          "labels": [
+            {
+              "t": "罗莎 · 热汤",
+              "x": 255,
+              "y": 86,
+              "w": 46.493988037109375
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 120,
+              "y": 231,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "counter-after",
+          "file": "568-counter-after.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 140.23310318206205,
+          "y": 147.89361982829337,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "罗莎 · 热汤",
+              "x": 213,
+              "y": 86,
+              "w": 46.493988037109375
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 120,
+              "y": 231,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "pip-selected",
+          "file": "568-pip-selected.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 92.18782343592297,
+          "y": 179.97045742054647,
+          "target": "pip",
+          "prompt": "酒客 · 老皮",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "person"
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "tavern-clear",
+          "file": "568-tavern-clear.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 117.78780899242172,
+          "y": 179.99765129736656,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "foot-near-dark-moon-deer-tavern",
+          "file": "568-foot-near-dark-moon-deer-tavern.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 31.251033307625413,
+          "y": 181.91406740277287,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "diagonal-wall-moon-deer-tavern",
+          "file": "568-diagonal-wall-moon-deer-tavern.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 167.9149825143541,
+          "y": 218.56910151653523,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "tavern-exit-off-door",
+          "file": "568-tavern-exit-off-door.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 97.35489388566182,
+          "y": 202.22252112247267,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "tavern-exit",
+          "file": "568-tavern-exit.png",
+          "area": "moon-deer-tavern",
+          "mode": "play",
+          "x": 119.66582836469625,
+          "y": 213.86809119649706,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 113,
+              "y": 225,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 113,
+              "y": 226,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 125,
+              "y": 226,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tavern_steam_texture"
+          ]
+        },
+        {
+          "label": "guild-entry",
+          "file": "568-guild-entry.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 184,
+          "y": 219,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ],
+          "rugs": {
+            "required": [
+              "chair_front",
+              "column",
+              "floor_honey_wood",
+              "guild_compass_banner",
+              "guild_floor_lantern",
+              "guild_map_basket",
+              "guild_reception_counter",
+              "guild_shield_crest",
+              "guild_training_display",
+              "guild_v2_book_archive",
+              "guild_v2_closed_ledger",
+              "guild_v2_desk_bell",
+              "guild_v2_dispatch_crate",
+              "guild_v2_notice_board",
+              "guild_v2_scroll_archive",
+              "guild_v2_strategy_table",
+              "guild_v2_waiting_bench",
+              "guild_v2_wax_station",
+              "round_table",
+              "wall_east_end",
+              "wall_east_run",
+              "wall_foreground_cutaway",
+              "wall_lantern",
+              "wall_north_panel",
+              "wall_north_run",
+              "wall_west_end",
+              "wall_west_run",
+              "wall_window"
+            ],
+            "otherRooms": [
+              true,
+              true,
+              true
+            ],
+            "images": {
+              "guild_rug_compass_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_compass_v1.webp",
+                "width": 201,
+                "height": 201
+              },
+              "guild_rug_map_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp",
+                "width": 300,
+                "height": 210
+              },
+              "guild_rug_waiting_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_waiting_v1.webp",
+                "width": 297,
+                "height": 165
+              }
+            },
+            "draws": [
+              {
+                "id": "guild_rug_compass_v1",
+                "dest": [
+                  165,
+                  163,
+                  67,
+                  67
+                ]
+              },
+              {
+                "id": "guild_rug_map_v1",
+                "dest": [
+                  263,
+                  149,
+                  100,
+                  70
+                ]
+              },
+              {
+                "id": "guild_rug_waiting_v1",
+                "dest": [
+                  37,
+                  161,
+                  99,
+                  55
+                ]
+              }
+            ],
+            "brokenRugRequests": 0
+          }
+        },
+        {
+          "label": "mira-selected",
+          "file": "568-mira-selected.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 197.90379844762566,
+          "y": 181.90431019871386,
+          "target": "mira",
+          "prompt": "米拉 · 公会接待",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 0,
+          "ink": 0,
+          "stage": 0,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 221,
+              "y": 123,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 224,
+              "y": 122,
+              "w": 1,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-clear",
+          "file": "568-guild-clear.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 121.66030712380051,
+          "y": 181.5219381283803,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "board-selected",
+          "file": "568-board-selected.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 62.07895108704984,
+          "y": 116.16480079862875,
+          "target": "board",
+          "prompt": "委托告示板",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 71,
+              "y": 75,
+              "w": 5,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_v2_notice_board",
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-board-left",
+          "file": "568-guild-board-left.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 139.9409196860492,
+          "y": 178.36386178334763,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "foot-near-dark-morningstar-guild",
+          "file": "568-foot-near-dark-morningstar-guild.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 153.90078269711086,
+          "y": 207.9975212431388,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "diagonal-wall-morningstar-guild",
+          "file": "568-diagonal-wall-morningstar-guild.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 231.6779069901463,
+          "y": 234.45718436968804,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-exit-off-door",
+          "file": "568-guild-exit-off-door.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 161.31196781400752,
+          "y": 217.8492263844052,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-exit",
+          "file": "568-guild-exit.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 183.6534911233476,
+          "y": 229.82593181901035,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 189,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-reentry",
+          "file": "568-guild-reentry.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 184,
+          "y": 219,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ],
+          "rugs": {
+            "required": [
+              "chair_front",
+              "column",
+              "floor_honey_wood",
+              "guild_compass_banner",
+              "guild_floor_lantern",
+              "guild_map_basket",
+              "guild_reception_counter",
+              "guild_shield_crest",
+              "guild_training_display",
+              "guild_v2_book_archive",
+              "guild_v2_closed_ledger",
+              "guild_v2_desk_bell",
+              "guild_v2_dispatch_crate",
+              "guild_v2_notice_board",
+              "guild_v2_scroll_archive",
+              "guild_v2_strategy_table",
+              "guild_v2_waiting_bench",
+              "guild_v2_wax_station",
+              "round_table",
+              "wall_east_end",
+              "wall_east_run",
+              "wall_foreground_cutaway",
+              "wall_lantern",
+              "wall_north_panel",
+              "wall_north_run",
+              "wall_west_end",
+              "wall_west_run",
+              "wall_window"
+            ],
+            "otherRooms": [
+              true,
+              true,
+              true
+            ],
+            "images": {
+              "guild_rug_compass_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_compass_v1.webp",
+                "width": 201,
+                "height": 201
+              },
+              "guild_rug_map_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp",
+                "width": 300,
+                "height": 210
+              },
+              "guild_rug_waiting_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_waiting_v1.webp",
+                "width": 297,
+                "height": 165
+              }
+            },
+            "draws": [
+              {
+                "id": "guild_rug_waiting_v1",
+                "dest": [
+                  37,
+                  161,
+                  99,
+                  55
+                ]
+              },
+              {
+                "id": "guild_rug_compass_v1",
+                "dest": [
+                  165,
+                  163,
+                  67,
+                  67
+                ]
+              },
+              {
+                "id": "guild_rug_map_v1",
+                "dest": [
+                  263,
+                  149,
+                  100,
+                  70
+                ]
+              }
+            ],
+            "brokenRugRequests": 0
+          }
+        },
+        {
+          "label": "board-reentry",
+          "file": "568-board-reentry.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 62.06390286502545,
+          "y": 115.75600134593532,
+          "target": "board",
+          "prompt": "委托告示板",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 71,
+              "y": 75,
+              "w": 5,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_v2_notice_board",
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-reload-actual-focus",
+          "file": "568-guild-reload-actual-focus.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 62.06390286502545,
+          "y": 115.75600134593532,
+          "target": "board",
+          "prompt": "委托告示板",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 71,
+              "y": 75,
+              "w": 5,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_v2_notice_board",
+            "guild_compass_banner",
+            "wall_lantern"
+          ],
+          "rugs": {
+            "required": [
+              "chair_front",
+              "column",
+              "floor_honey_wood",
+              "guild_compass_banner",
+              "guild_floor_lantern",
+              "guild_map_basket",
+              "guild_reception_counter",
+              "guild_shield_crest",
+              "guild_training_display",
+              "guild_v2_book_archive",
+              "guild_v2_closed_ledger",
+              "guild_v2_desk_bell",
+              "guild_v2_dispatch_crate",
+              "guild_v2_notice_board",
+              "guild_v2_scroll_archive",
+              "guild_v2_strategy_table",
+              "guild_v2_waiting_bench",
+              "guild_v2_wax_station",
+              "round_table",
+              "wall_east_end",
+              "wall_east_run",
+              "wall_foreground_cutaway",
+              "wall_lantern",
+              "wall_north_panel",
+              "wall_north_run",
+              "wall_west_end",
+              "wall_west_run",
+              "wall_window"
+            ],
+            "otherRooms": [
+              true,
+              true,
+              true
+            ],
+            "images": {
+              "guild_rug_compass_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_compass_v1.webp",
+                "width": 201,
+                "height": 201
+              },
+              "guild_rug_map_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp",
+                "width": 300,
+                "height": 210
+              },
+              "guild_rug_waiting_v1": {
+                "url": "http://127.0.0.1:57008/assets/ai/interiors/morningstar-guild/guild_rug_waiting_v1.webp",
+                "width": 297,
+                "height": 165
+              }
+            },
+            "draws": [
+              {
+                "id": "guild_rug_compass_v1",
+                "dest": [
+                  165,
+                  163,
+                  67,
+                  67
+                ]
+              },
+              {
+                "id": "guild_rug_map_v1",
+                "dest": [
+                  263,
+                  149,
+                  100,
+                  70
+                ]
+              },
+              {
+                "id": "guild_rug_waiting_v1",
+                "dest": [
+                  37,
+                  161,
+                  99,
+                  55
+                ]
+              }
+            ],
+            "brokenRugRequests": 0
+          }
+        },
+        {
+          "label": "guild-exit-again-off-door",
+          "file": "568-guild-exit-again-off-door.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 160.94650562190046,
+          "y": 213.7864248410438,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "guild-exit-again",
+          "file": "568-guild-exit-again.png",
+          "area": "morningstar-guild",
+          "mode": "play",
+          "x": 183.78841120913134,
+          "y": 229.89784089739217,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 177,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 189,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "guild_compass_banner",
+            "wall_lantern"
+          ]
+        },
+        {
+          "label": "smithy-entry",
+          "file": "568-smithy-entry.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 160,
+          "y": 218,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "geln-selected",
+          "file": "568-geln-selected.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 167.9138998979954,
+          "y": 173.66039756959142,
+          "target": "geln",
+          "prompt": "格伦 · 铁匠",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 20,
+          "ink": 0,
+          "stage": 1,
+          "sword": false,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "person"
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "smithy-clear",
+          "file": "568-smithy-clear.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 120.5782754892353,
+          "y": 178.45689217783146,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "hearth-rear-empty",
+          "file": "568-hearth-rear-empty.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 70.52758448532552,
+          "y": 112.17476032767932,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "hearth-wall-empty",
+          "file": "568-hearth-wall-empty.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 35.143417468571776,
+          "y": 152.72672880485985,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "anvil-selected",
+          "file": "568-anvil-selected.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 70.88480373253364,
+          "y": 164.4036574370618,
+          "target": "anvil",
+          "prompt": "铁匠铺熔炉",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 65,
+              "y": 137,
+              "w": 9,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 65,
+              "y": 136,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "foot-near-dark-morningstar-smithy",
+          "file": "568-foot-near-dark-morningstar-smithy.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 88.88984206905447,
+          "y": 189.6202435593198,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "diagonal-wall-morningstar-smithy",
+          "file": "568-diagonal-wall-morningstar-smithy.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 208.32879971326565,
+          "y": 234.51834347566285,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "smithy-exit-off-door",
+          "file": "568-smithy-exit-off-door.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 137.34544337053413,
+          "y": 217.89155797756774,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "smithy-exit",
+          "file": "568-smithy-exit.png",
+          "area": "morningstar-smithy",
+          "mode": "play",
+          "x": 159.72836102037942,
+          "y": 229.88553515217046,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 165,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "smithy_v2_hearth",
+            "smithy_water_barrel"
+          ]
+        },
+        {
+          "label": "tower-entry",
+          "file": "568-tower-entry.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 160,
+          "y": 218,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "luna-selected",
+          "file": "568-luna-selected.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 195.8767780378615,
+          "y": 180.0683507570529,
+          "target": "luna",
+          "prompt": "露娜 · 魔法教学",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": false,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 150,
+              "y": 112,
+              "w": 6,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 155,
+              "y": 111,
+              "w": 1,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "shelf-before",
+          "file": "568-shelf-before.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 100.05444040600082,
+          "y": 121.65058907726997,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "露娜 · 魔法教学",
+              "x": 196,
+              "y": 100,
+              "w": 64.49398803710938
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 160,
+              "y": 247,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "shelf-overlap",
+          "file": "568-shelf-overlap.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 45.05870482293204,
+          "y": 120.06941811801862,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [
+            "tower_v2_bookshelf.png"
+          ],
+          "labels": [
+            {
+              "t": "露娜 · 魔法教学",
+              "x": 196,
+              "y": 100,
+              "w": 64.49398803710938
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 160,
+              "y": 247,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "shelf-after",
+          "file": "568-shelf-after.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 98.25866235792603,
+          "y": 120.00220000619282,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "fade": [],
+          "labels": [
+            {
+              "t": "露娜 · 魔法教学",
+              "x": 196,
+              "y": 100,
+              "w": 64.49398803710938
+            },
+            {
+              "t": "▼ 回镇",
+              "x": 160,
+              "y": 247,
+              "w": 29.996994018554688
+            }
+          ]
+        },
+        {
+          "label": "tower-clear",
+          "file": "568-tower-clear.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 139.7562176459012,
+          "y": 177.96283277200615,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "foot-near-dark-star-tower",
+          "file": "568-foot-near-dark-star-tower.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 44.905141144846354,
+          "y": 120.09084755042497,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "diagonal-wall-star-tower",
+          "file": "568-diagonal-wall-star-tower.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 207.98277150728015,
+          "y": 234.49673397180385,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "tower-exit-off-door",
+          "file": "568-tower-exit-off-door.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 137.3645200241002,
+          "y": 218.2304548543272,
+          "target": null,
+          "prompt": null,
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        },
+        {
+          "label": "tower-exit",
+          "file": "568-tower-exit.png",
+          "area": "star-tower",
+          "mode": "play",
+          "x": 159.66757688998837,
+          "y": 229.8700475225484,
+          "target": "exit",
+          "prompt": "返回晨星镇",
+          "hp": 60,
+          "maxHp": 60,
+          "mp": 30,
+          "maxMp": 30,
+          "coins": 8,
+          "ink": 0,
+          "stage": 1,
+          "sword": true,
+          "fire": true,
+          "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}",
+          "marks": [
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 241,
+              "w": 14,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 153,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "type": "edge",
+              "color": "#ffe2a0",
+              "x": 165,
+              "y": 242,
+              "w": 2,
+              "h": 1
+            }
+          ],
+          "fx": [
+            "wall_lantern",
+            "tower_v2_open_tome",
+            "tower_v2_crystal"
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "to": [
+            211,
+            180
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 210.9248324736031,
+            "y": 181.99643423014737,
+            "target": "rosa",
+            "prompt": "罗莎 · 免费蘑菇汤",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            160,
+            124
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 159.53633547491395,
+            "y": 125.90077827075953,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            140,
+            130
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 141.09619997576667,
+            "y": 128.0406402362171,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            174,
+            132
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 173.04863396461818,
+            "y": 130.10544491717,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            140,
+            150
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 140.23310318206205,
+            "y": 147.89361982829337,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            92,
+            182
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 92.18782343592297,
+            "y": 179.97045742054647,
+            "target": "pip",
+            "prompt": "酒客 · 老皮",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            120,
+            180
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 117.78780899242172,
+            "y": 179.99765129736656,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 1
+        },
+        {
+          "to": [
+            31,
+            184
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 31.251033307625413,
+            "y": 181.91406740277287,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            152,
+            204
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 151.87236973573926,
+            "y": 201.95932338527868,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 3
+        },
+        {
+          "to": [
+            97,
+            200
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 97.35489388566182,
+            "y": 202.22252112247267,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            120,
+            216
+          ],
+          "end": {
+            "area": "moon-deer-tavern",
+            "mode": "play",
+            "x": 119.66582836469625,
+            "y": 213.86809119649706,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            198,
+            180
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 197.90379844762566,
+            "y": 181.90431019871386,
+            "target": "mira",
+            "prompt": "米拉 · 公会接待",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 0,
+            "ink": 0,
+            "stage": 0,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":0,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            120,
+            180
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 121.66030712380051,
+            "y": 181.5219381283803,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            62,
+            114
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 62.07895108704984,
+            "y": 116.16480079862875,
+            "target": "board",
+            "prompt": "委托告示板",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            140,
+            180
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 139.9409196860492,
+            "y": 178.36386178334763,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            154,
+            210
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 153.90078269711086,
+            "y": 207.9975212431388,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            216,
+            220
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 215.63529421153146,
+            "y": 217.8474062384315,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            161,
+            216
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 161.31196781400752,
+            "y": 217.8492263844052,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            184,
+            232
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 183.6534911233476,
+            "y": 229.82593181901035,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            62,
+            114
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 62.06390286502545,
+            "y": 115.75600134593532,
+            "target": "board",
+            "prompt": "委托告示板",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 8
+        },
+        {
+          "to": [
+            161,
+            216
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 160.94650562190046,
+            "y": 213.7864248410438,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            184,
+            232
+          ],
+          "end": {
+            "area": "morningstar-guild",
+            "mode": "play",
+            "x": 183.78841120913134,
+            "y": 229.89784089739217,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            168,
+            172
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 167.9138998979954,
+            "y": 173.66039756959142,
+            "target": "geln",
+            "prompt": "格伦 · 铁匠",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 20,
+            "ink": 0,
+            "stage": 1,
+            "sword": false,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            120,
+            180
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 120.5782754892353,
+            "y": 178.45689217783146,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            71,
+            110
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 70.52758448532552,
+            "y": 112.17476032767932,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 6
+        },
+        {
+          "to": [
+            35,
+            155
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 35.143417468571776,
+            "y": 152.72672880485985,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            71,
+            166
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 70.88480373253364,
+            "y": 164.4036574370618,
+            "target": "anvil",
+            "prompt": "铁匠铺熔炉",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            89,
+            192
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 88.88984206905447,
+            "y": 189.6202435593198,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            192,
+            220
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 191.8405588019115,
+            "y": 217.9085653444063,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            137,
+            216
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 137.34544337053413,
+            "y": 217.89155797756774,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            160,
+            232
+          ],
+          "end": {
+            "area": "morningstar-smithy",
+            "mode": "play",
+            "x": 159.72836102037942,
+            "y": 229.88553515217046,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            196,
+            178
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 195.8767780378615,
+            "y": 180.0683507570529,
+            "target": "luna",
+            "prompt": "露娜 · 魔法教学",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": false,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            100,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 100.05444040600082,
+            "y": 121.65058907726997,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            43,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 45.05870482293204,
+            "y": 120.06941811801862,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 3
+        },
+        {
+          "to": [
+            100,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 98.25866235792603,
+            "y": 120.00220000619282,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 1
+        },
+        {
+          "to": [
+            140,
+            180
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 139.7562176459012,
+            "y": 177.96283277200615,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            43,
+            120
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 44.905141144846354,
+            "y": 120.09084755042497,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 5
+        },
+        {
+          "to": [
+            192,
+            220
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 191.9401587286653,
+            "y": 217.8869558405473,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 4
+        },
+        {
+          "to": [
+            137,
+            216
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 137.3645200241002,
+            "y": 218.2304548543272,
+            "target": null,
+            "prompt": null,
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        },
+        {
+          "to": [
+            160,
+            232
+          ],
+          "end": {
+            "area": "star-tower",
+            "mode": "play",
+            "x": 159.66757688998837,
+            "y": 229.8700475225484,
+            "target": "exit",
+            "prompt": "返回晨星镇",
+            "hp": 60,
+            "maxHp": 60,
+            "mp": 30,
+            "maxMp": 30,
+            "coins": 8,
+            "ink": 0,
+            "stage": 1,
+            "sword": true,
+            "fire": true,
+            "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":8,\"ink\":0,\"scroll\":0,\"crown\":0}"
+          },
+          "corners": 2
+        }
+      ],
+      "backupRoutes": [
+        {
+          "room": "moon-deer-tavern",
+          "before": {
+            "x": 151.87236973573926,
+            "y": 201.95932338527868,
+            "target": null
+          },
+          "end": {
+            "x": 167.9149825143541,
+            "y": 218.56910151653523,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 152.76362600121786,
+              "y": 203.2881056357792,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 154.10051039943576,
+              "y": 205.28127901153,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 154.99176666491437,
+              "y": 206.6100612620305,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 156.32865106313227,
+              "y": 208.6032346377813,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 157.21990732861087,
+              "y": 209.93201688828182,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 158.55679172682878,
+              "y": 211.9251902640326,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 159.44804799230738,
+              "y": 213.25397251453313,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 160.78493239052528,
+              "y": 215.24714589028392,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 161.6761886560039,
+              "y": 216.57592814078444,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 163.0130730542218,
+              "y": 218.56910151653523,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 163.9043293197004,
+              "y": 218.56910151653523,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 165.2412137179183,
+              "y": 218.56910151653523,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 166.5780981161362,
+              "y": 218.56910151653523,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 167.4693543816148,
+              "y": 218.56910151653523,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        },
+        {
+          "room": "morningstar-guild",
+          "before": {
+            "x": 215.63529421153146,
+            "y": 217.8474062384315,
+            "target": null
+          },
+          "end": {
+            "x": 231.6779069901463,
+            "y": 234.45718436968804,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 216.52655047701006,
+              "y": 219.176188488932,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 217.86343487522797,
+              "y": 221.1693618646828,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 218.75469114070657,
+              "y": 222.49814411518332,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 220.09157553892447,
+              "y": 224.4913174909341,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 220.98283180440308,
+              "y": 225.82009974143463,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 222.31971620262098,
+              "y": 227.81327311718542,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 223.21097246809958,
+              "y": 229.14205536768594,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 224.5478568663175,
+              "y": 231.13522874343673,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 225.4391131317961,
+              "y": 232.46401099393725,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 226.775997530014,
+              "y": 234.45718436968804,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 227.6672537954926,
+              "y": 234.45718436968804,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 229.0041381937105,
+              "y": 234.45718436968804,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 229.8953944591891,
+              "y": 234.45718436968804,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 231.232278857407,
+              "y": 234.45718436968804,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        },
+        {
+          "reload": {
+            "before": {
+              "area": "morningstar-guild",
+              "mode": "play",
+              "x": 62.06390286502545,
+              "y": 115.75600134593532,
+              "target": "board",
+              "prompt": "委托告示板",
+              "hp": 60,
+              "maxHp": 60,
+              "mp": 30,
+              "maxMp": 30,
+              "coins": 20,
+              "ink": 0,
+              "stage": 1,
+              "sword": false,
+              "fire": false,
+              "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+            },
+            "after": {
+              "area": "morningstar-guild",
+              "mode": "play",
+              "x": 62.06390286502545,
+              "y": 115.75600134593532,
+              "target": "board",
+              "prompt": "委托告示板",
+              "hp": 60,
+              "maxHp": 60,
+              "mp": 30,
+              "maxMp": 30,
+              "coins": 20,
+              "ink": 0,
+              "stage": 1,
+              "sword": false,
+              "fire": false,
+              "inventory": "{\"herb\":0,\"potion\":0,\"gel\":0,\"ear\":0,\"coin\":20,\"ink\":0,\"scroll\":0,\"crown\":0}"
+            }
+          }
+        },
+        {
+          "room": "morningstar-smithy",
+          "before": {
+            "x": 191.8405588019115,
+            "y": 217.9085653444063,
+            "target": null
+          },
+          "end": {
+            "x": 208.32879971326565,
+            "y": 234.51834347566285,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 192.7318150673901,
+              "y": 219.23734759490682,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 194.068699465608,
+              "y": 221.2305209706576,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 194.9599557310866,
+              "y": 222.55930322115813,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 196.2968401293045,
+              "y": 224.55247659690892,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 197.63372452752242,
+              "y": 226.5456499726597,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 198.52498079300102,
+              "y": 227.87443222316023,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 199.86186519121893,
+              "y": 229.867605598911,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 200.75312145669753,
+              "y": 231.19638784941154,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 202.09000585491543,
+              "y": 233.18956122516232,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 202.98126212039404,
+              "y": 234.51834347566285,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 204.31814651861194,
+              "y": 234.51834347566285,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 205.20940278409054,
+              "y": 234.51834347566285,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 206.54628718230845,
+              "y": 234.51834347566285,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 207.43754344778705,
+              "y": 234.51834347566285,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        },
+        {
+          "room": "star-tower",
+          "before": {
+            "x": 191.9401587286653,
+            "y": 217.8869558405473,
+            "target": null
+          },
+          "end": {
+            "x": 207.98277150728015,
+            "y": 234.49673397180385,
+            "target": null
+          },
+          "samples": [
+            {
+              "x": 192.8314149941439,
+              "y": 219.21573809104783,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 194.1682993923618,
+              "y": 221.2089114667986,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 195.0595556578404,
+              "y": 222.53769371729913,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 196.3964400560583,
+              "y": 224.53086709304992,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 197.2876963215369,
+              "y": 225.85964934355044,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 198.62458071975482,
+              "y": 227.85282271930123,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 199.51583698523342,
+              "y": 229.18160496980175,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 200.85272138345132,
+              "y": 231.17477834555254,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 201.74397764892993,
+              "y": 232.50356059605306,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 203.08086204714783,
+              "y": 234.49673397180385,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 203.97211831262643,
+              "y": 234.49673397180385,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 205.30900271084434,
+              "y": 234.49673397180385,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 206.20025897632294,
+              "y": 234.49673397180385,
+              "target": null,
+              "prompt": null
+            },
+            {
+              "x": 207.53714337454085,
+              "y": 234.49673397180385,
+              "target": null,
+              "prompt": null
+            }
+          ]
+        }
+      ],
+      "dialogs": {
+        "rosaLines": [
+          {
+            "speaker": "老板娘·罗莎",
+            "text": "欢迎来到醉月鹿酒馆！来一碗热腾腾的蘑菇浓汤，不收钱——异乡人第一次都这样。"
+          },
+          {
+            "speaker": "老板娘·罗莎",
+            "text": "你看那盏灯，有时候会闪成整整齐齐的方格……大概是酒喝多了吧。"
+          }
+        ],
+        "pipLines": [
+          {
+            "speaker": "酒客·老皮",
+            "text": "醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。"
+          },
+          {
+            "speaker": "酒客·老皮",
+            "text": "老板娘说那是「循环动画」，我听不懂，但酒是真的好喝。"
+          }
+        ],
+        "miraLines": [
+          {
+            "speaker": "接待员·米拉",
+            "text": "欢迎来到晨星冒险者公会。……嗯？你身上这层微光，像一滴漏进画里的墨。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "我是米拉。登记就不收你钱了——可镇上不白给饭吃，想活下去得自己接委托。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "这一单是清剿镇外魔物三只。我先给你预支 20 金币委托金；完不成，这笔账会挂在你名下。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "还有，没剑没防身衣服别出镇。格伦的铁匠铺有把旧短剑，12 金币；莉莉的杂货摊有套旧冒险装，8 金币。"
+          },
+          {
+            "speaker": "接待员·米拉",
+            "text": "正好 20 金币，花完剩 0。别嫌少——米拉大姐见惯了两手空空的新人。剑、衣服、再学个火球，齐了再来找我。"
+          }
+        ],
+        "boardLines": [
+          {
+            "speaker": "委托告示板",
+            "text": "委托告示板：「清理镇外魔物 3 只，报酬 20 金币 + 10 墨」——署名是冒险者公会。新人可在米拉处预支委托金。"
+          },
+          {
+            "speaker": "委托告示板",
+            "text": "下面还贴着一张歪歪扭扭的纸条：「世界边缘在掉色，请勿靠近。」"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "expected": true,
+  "controlledExteriorStarts": true,
+  "actualInteriorJoystickAndInteraction": true,
+  "extended": true,
+  "visibility": true,
+  "backup": true,
+  "low": false,
+  "backupExpect": true
+}
