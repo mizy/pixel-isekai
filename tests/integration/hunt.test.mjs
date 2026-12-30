@@ -53,11 +53,11 @@ for(const id of HUNT_WEAPONS)test(id+' duplicate stays independent through equip
     const phase=weaponStage(def,stage);
     const impact=roll=>swingImpact(stage,phase,def,20,roll);
     const n=Math.round(20*Math.round(phase.dmg*100)*Math.round(def.comboScale[stage]*100)*(stage===2?130:100)/1e6);
-    const extra=stage===1&&id==='boxing_gloves'?4:0;
+    const extra=stage===1&&def.family==='fist'?4:0;
     assert.equal(impact(1).damage,n+extra);
     assert.equal(impact(0).damage,Math.round(n*1.5)+extra);
-    assert.equal(!!impact(1).spin,id==='oak_staff'&&stage===2);
-    assert.equal(!!impact(1).split,id==='hunting_bow'&&stage===2);
+    assert.equal(!!impact(1).spin,def.family==='staff'&&stage===2);
+    assert.equal(!!impact(1).split,def.family==='bow'&&stage===2);
     assert.equal(impact(1).split&&impact(1).spin,undefined);
   }
   const bad=JSON.parse(JSON.stringify(save));
@@ -98,8 +98,8 @@ test('brush and legendary bonuses stack only at the live strike, with no extra c
       assert.equal(on.damage,off.damage);
       assert.equal(on.spin,off.spin);
       assert.equal(on.split,off.split);
-      assert.equal(on.stroke?.kind,id==='hunting_bow'?'feather':id==='boxing_gloves'&&n===1?'lift':id==='oak_staff'&&n===2?'sweep':undefined);
-      assert.equal(on.range-off.range,id==='oak_staff'&&n===2?12:0);
+      assert.equal(on.stroke?.kind,def.family==='bow'?'feather':def.family==='fist'&&n===1?'lift':def.family==='staff'&&n===2?'sweep':undefined);
+      assert.equal(on.range-off.range,def.family==='staff'&&n===2?12:0);
     }
   }
 });
@@ -225,4 +225,24 @@ test('幸运只提高稀有转史诗的概率，100个品质签全覆盖，不�
   const id='oak_staff',hunt={attack:3,haste:7,critical:0,finisher:0};
   const stats=resolveWeaponStats(id,defaultWeaponLevels(),undefined,{serial:HUNT_START,id,rank:2,hunt});
   assert.deepEqual(equipmentAttributes(kit,stats),{strength:WEAPON_BY_ID[id].atkBonus+5+5,agility:7,intellect:5,vitality:2,luck:3});
+});
+
+test('family buckets keep legacy thirds, split only siblings and reject out-of-range draws',async()=>{
+  const {pickHuntWeapon,weaponFamily,imitationStance,huntEffect,HUNT_PERK,weaponTitle}=await load('data');
+  assert.deepEqual(HUNT_WEAPONS.slice(0,3),['boxing_gloves','oak_staff','hunting_bow']);
+  for(const [bucket,[family,mark,effect]] of [['fist','拳','follow'],['staff','棍','spin'],['bow','弓','split']].entries()){
+    const ids=HUNT_WEAPONS.filter(id=>weaponFamily(id)===family);
+    assert.equal(pickHuntWeapon(bucket/3),ids[0]);
+    for(const [index,id] of ids.entries()){
+      assert.equal(pickHuntWeapon((bucket+(index+.5)/ids.length)/3),id);
+      assert.equal(imitationStance(id),mark);
+      assert.equal(huntEffect(id),effect);
+      assert.ok(HUNT_PERK[id] && weaponTitle(id,'finish')?.name);
+    }
+  }
+  for(const roll of [-.01,1,NaN,Infinity])assert.throws(()=>pickHuntWeapon(roll),RangeError);
+  for(const id of ['constructor','__proto__','missing','traveler_spear']){
+    assert.equal(huntEffect(id),undefined);
+    assert.equal(imitationStance(id),'剑');
+  }
 });

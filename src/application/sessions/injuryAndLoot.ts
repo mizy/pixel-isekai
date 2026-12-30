@@ -3,7 +3,7 @@ import { sessionPort } from './ports';
 import { present, contactFeedback, weaponFlourish, hammerContact, hurtFeedback, type DamageListener } from './battleFeedback';
 import { resolveMonsterHit, type ImpactOptions } from '../../combat';
 import type { Monster } from '../../data';
-import { contactSurface, armorStyle, HUNT_WEAPONS, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
+import { contactSurface, armorStyle, pickHuntWeapon, WEAPON_BY_ID, huntQuality, kitBonus, SPEAR_SALVAGE, SPELL_EFFECTS, COLOR, STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type StrongholdId } from '../../data';
 import type { createAdvancement } from './advancement';
 
 import { createMonsterDrops, type DropContext } from './pickupRewards';
@@ -264,7 +264,7 @@ export function createInjuryAndLoot(
     const eligible=m.elite && !inDungeon && session.gear.read().ownedWeapons.includes('apprentice_sword');
     let collected=false;
     if(eligible && (bossKit || hunt()<.2)) {
-      const id=!bossKit ? HUNT_WEAPONS[Math.floor(hunt()*HUNT_WEAPONS.length)]!
+      const id=!bossKit ? pickHuntWeapon(hunt())
         : m.fieldBoss==='moon_water_demon'?'hunting_bow'
         : m.fieldBoss==='stone_guardian'?'oak_staff':'boxing_gloves';
       const item=session.gear.collectHunt(id,bossKit?'boss':'elite',hunt);

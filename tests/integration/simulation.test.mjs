@@ -28,7 +28,7 @@ test('同场对照只计实伤附近的活跃时间，跨边界截断，重叠�
   assert.throws(() => hitWindows(60, 60, [61], []));
 });
 
-test('五种武器用同一满血首领和有效习惯，按真实回放核实伤害、耗时与无伤输出', () => {
+test('各族武器用同一满血首领和有效习惯，按真实回放核实伤害、耗时与无伤输出', () => {
   for (const weapon of ['apprentice_sword', 'traveler_spear', ...data.HUNT_WEAPONS]) {
     const spec = weaponDuel('slime_king', weapon, 1, false);
     const replay = play(spec), [hero, boss] = decode(replay).seek(0);
@@ -44,7 +44,7 @@ test('五种武器用同一满血首领和有效习惯，按真实回放核实�
     const pauses = replay.frames.filter((f, t) => t > 0 && f.clock === replay.frames[t - 1].clock).length;
     assert.equal(row.live, (replay.result.ticks - pauses) / data.SIMULATION_HZ);
     // The bow's arrows do not trigger melee contact freeze.
-    if (weapon === 'hunting_bow') assert.equal(row.live, row.seconds);
+    if (data.weaponFamily(weapon) === 'bow') assert.equal(row.live, row.seconds);
     else assert.ok(row.live < row.seconds);
     assert.equal(row.hits, replay.result.units[0].hits);
   }

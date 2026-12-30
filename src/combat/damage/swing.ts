@@ -1,4 +1,4 @@
-import { huntQuality, type HuntRoll, forgeQuality, type ForgeTraits, type BrushStroke } from '../../data';
+import { huntEffect, huntQuality, type HuntRoll, forgeQuality, type ForgeTraits, type BrushStroke } from '../../data';
 import { swordDamage } from '../attacks/sword';
 
 type Combo = Readonly<{ dmg: number; reach: number; kb: number; heavy: boolean }>;
@@ -16,16 +16,16 @@ const strokeStages: Readonly<Record<BrushStroke['kind'], readonly number[]>> = O
 export function weaponEffects(stage: number, weapon: Weapon, barrierT: number) {
   const stroke = barrierT > 0 && weapon.stroke && strokeStages[weapon.stroke.kind].includes(stage)
     ? weapon.stroke : undefined;
-  const legendary = !!weapon.hunt && huntQuality(weapon.hunt)==='传奇';
+  const effect = weapon.hunt && huntQuality(weapon.hunt)==='传奇' ? huntEffect(weapon.id) : undefined;
   const forged = !!weapon.traits && forgeQuality(weapon.traits)==='传奇';
   const finisher = stage === 2;
-  const extra = legendary && weapon.id==='boxing_gloves' && stage===1 ? 4
+  const extra = effect==='follow' && stage===1 ? 4
     : forged && weapon.id==='gale_dualblade' && stage===1 ? 3
     : forged && weapon.id==='iron_sword' && finisher ? 4 : 0;
   return {
     stroke, extra,
-    spin: legendary && finisher && weapon.id==='oak_staff',
-    split: legendary && finisher && weapon.id==='hunting_bow',
+    spin: finisher && effect==='spin',
+    split: finisher && effect==='split',
     finishBonus: finisher ? weapon.hunt?.finisher??0 : 0,
   } as const;
 }

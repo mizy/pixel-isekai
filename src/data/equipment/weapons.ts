@@ -1,11 +1,9 @@
-import { HUNT_CAPACITY, isHuntWeapon, readHuntRoll, type HuntRoll, type HuntWeapon } from './hunt';
+import { HUNT_CAPACITY, readHuntRoll, type HuntRoll } from './hunt';
 import { freezeData } from '../schemas/catalog';
 /**
  * 武器表（v1.6）：玩家已装备/持有的武器决定普攻 3 段连击的数值、速度、范围、击退与特效颜色。
  * 只描述数据，不持有状态；持有/装备状态存于 Game（并进入存档 v5 的 ownedWeapons / equipment.weapon）。
  */
-export type WeaponId = 'apprentice_sword' | 'iron_sword' | 'gale_dualblade' | 'traveler_spear' | 'boxing_gloves' | 'oak_staff' | 'hunting_bow';
-
 export type WeaponFamily = 'sword' | 'spear' | 'fist' | 'staff' | 'bow';
 export type WeaponStage = Readonly<{
   dur: number; hitAt: number; reach: number; dmg: number; kb: number; heavy: boolean;
@@ -37,12 +35,13 @@ export type BrushStroke = Readonly<{
   color: string;
 } & ({ kind: 'line'; extension: number } | { kind: 'circle' } | { kind: 'lift' } | {kind:'sweep';extension:number} | {kind:'feather';speed:number})>;
 
-export interface WeaponDef {
+interface WeaponSpec {
+  readonly honor?:readonly [string,string];
   readonly traits?: ForgeTraits;
   readonly hunt?: HuntRoll;
   readonly huntRank?: number;
   readonly stroke?: BrushStroke;
-  readonly id: WeaponId;
+  readonly id: string;
   readonly family: WeaponFamily;
   readonly name: string;
   /** 行囊/图标表索引（assets/ui/icons.png，16×16/格） */
@@ -71,11 +70,22 @@ export interface WeaponDef {
   readonly desc: string;
 }
 
-function arcDots(stages: readonly WeaponStage[]): WeaponDef['arcDot'] {
+function arcDots(stages: readonly WeaponStage[]): WeaponSpec['arcDot'] {
   return Object.freeze([stages[0]!.dot, stages[1]!.dot, stages[2]!.dot] as const);
 }
 
-export const WEAPONS: readonly WeaponDef[] = freezeData([
+const huntFamilies = freezeData({
+  fist: { effect:'follow', label:'追拳 · 第二击追加 4 伤害', honor:['惊雷','#d6a1ff'] },
+  staff: { effect:'spin', label:'旋风 · 第三击环扫四周', honor:['回澜','#77cdff'] },
+  bow: { effect:'split', label:'分羽 · 第三击两侧各加半伤箭', honor:['落星','#ffe98b'] },
+} as const);
+type HuntFamily = keyof typeof huntFamilies;
+type CatalogRow = WeaponSpec & (
+  | {readonly family:HuntFamily}
+  | {readonly family:Exclude<WeaponFamily,HuntFamily>;readonly honor?:never}
+);
+
+const catalog = freezeData([
   {
     id: 'apprentice_sword',
     family: 'sword',
@@ -168,7 +178,11 @@ export const WEAPONS: readonly WeaponDef[] = freezeData([
     comboScale:[.94,.94,.89],reach:1,arcDot:arcDots(bow),knockback:0,stagger:0,crit:.12,
     color:'#ffc980',accent:'#fff2b4',desc:'直射 168 像素，首个目标或墙壁挡箭',
   },
-]);
+] as const satisfies readonly CatalogRow[]);
+export type WeaponId = typeof catalog[number]['id'];
+export interface WeaponDef extends WeaponSpec { readonly id: WeaponId }
+export const WEAPONS: readonly WeaponDef[] = catalog;
+if (new Set(WEAPONS.map(w=>w.id)).size !== WEAPONS.length) throw new Error('Duplicate weapon ID');
 
 export const WEAPON_BY_ID: Readonly<Record<WeaponId, WeaponDef>> = Object.freeze(Object.fromEntries(
   WEAPONS.map((w) => [w.id, w]),
@@ -178,6 +192,37 @@ export const DEFAULT_WEAPON_ID: WeaponId = 'apprentice_sword';
 
 export function isWeaponId(v: unknown): v is WeaponId {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(WEAPON_BY_ID, v);
+}
+
+export function weaponFamily(id:unknown) {
+  return isWeaponId(id) ? WEAPON_BY_ID[id].family : undefined;
+}
+
+type Hunter = Extract<typeof catalog[number],{family:HuntFamily}>;
+export type HuntWeapon = Hunter['id'];
+const hunters = catalog.filter((w):w is Hunter=>Object.hasOwn(huntFamilies,w.family));
+export const HUNT_WEAPONS = Object.freeze(hunters.map(w=>w.id));
+export function isHuntWeapon(id:unknown):id is HuntWeapon {
+  return HUNT_WEAPONS.some(key=>key===id);
+}
+const profiles = Object.freeze(Object.fromEntries(
+  hunters.map(w=>[w.id,huntFamilies[w.family]]),
+) as Record<HuntWeapon,typeof huntFamilies[HuntFamily]>);
+export const HUNT_PERK = Object.freeze(Object.fromEntries(hunters.map(w=>[w.id,profiles[w.id].label])) as Record<HuntWeapon,string>);
+export function huntEffect(id:unknown) {
+  return isHuntWeapon(id) ? profiles[id].effect : undefined;
+}
+export function huntHonor(id:HuntWeapon) {
+  return WEAPON_BY_ID[id].honor ?? profiles[id].honor;
+}
+
+// Keep the original fist/staff/bow thirds and RNG stream. Only subdivide the chosen third.
+const pools = freezeData(Object.keys(huntFamilies).map(family=>hunters.filter(w=>w.family===family).map(w=>w.id)));
+export function pickHuntWeapon(roll:number):HuntWeapon {
+  if (!(roll>=0 && roll<1)) throw new RangeError('Invalid hunt draw');
+  const scaled=roll*pools.length, bucket=Math.floor(scaled);
+  const pool=pools[bucket]!;
+  return pool[Math.floor((scaled-bucket)*pool.length)]!;
 }
 
 export type ForgeWeapon = 'iron_sword' | 'gale_dualblade' | 'traveler_spear';

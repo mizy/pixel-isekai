@@ -1,9 +1,4 @@
 // Numeric values belong to the instance. Only the quality and the perk are derived.
-export const HUNT_WEAPONS = Object.freeze(['boxing_gloves','oak_staff','hunting_bow'] as const);
-export type HuntWeapon = typeof HUNT_WEAPONS[number];
-export function isHuntWeapon(id: unknown): id is HuntWeapon {
-  return HUNT_WEAPONS.some(key => key === id);
-}
 export const HUNT_CAPACITY = 6;
 export const HUNT_LIMITS = Object.freeze({
   attack: Object.freeze([1,3] as const),
@@ -15,11 +10,6 @@ type Affix = keyof typeof HUNT_LIMITS;
 const keys = Object.freeze(Object.keys(HUNT_LIMITS) as Affix[]);
 export type HuntRoll = Readonly<Record<Affix,number>>;
 const tiers = Object.freeze(['普通','精良','稀有','史诗','传奇'] as const);
-export const HUNT_PERK = Object.freeze({
-  boxing_gloves:'追拳 · 第二击追加 4 伤害',
-  oak_staff:'旋风 · 第三击环扫四周',
-  hunting_bow:'分羽 · 第三击两侧各加半伤箭',
-});
 export function huntQuality(roll:HuntRoll) {
   return tiers[keys.filter(k=>roll[k]>0).length]!;
 }

@@ -1,4 +1,4 @@
-import { MAX_REFINE, isWeaponDeed, type WeaponId, type WeaponDeed, type WeaponOrigin } from './weapons';
+import { MAX_REFINE, isHuntWeapon, huntHonor, isWeaponDeed, type WeaponId, type WeaponDeed, type WeaponOrigin } from './weapons';
 
 /** Life identifies one physical item even if a dismantled item's number is later reused. Never persisted. */
 export type Wielded = Readonly<{
@@ -12,9 +12,6 @@ export type Wielded = Readonly<{
 const finishers = Object.freeze({
   iron_sword: Object.freeze(['断锋', '#ffc26c'] as const),
   gale_dualblade: Object.freeze(['逐风', '#6ef7db'] as const),
-  boxing_gloves: Object.freeze(['惊雷', '#d6a1ff'] as const),
-  oak_staff: Object.freeze(['回澜', '#77cdff'] as const),
-  hunting_bow: Object.freeze(['落星', '#ffe98b'] as const),
 } as const);
 
 export function weaponTitle(id: WeaponId, deed: unknown) {
@@ -22,7 +19,7 @@ export function weaponTitle(id: WeaponId, deed: unknown) {
   if (deed === 'pierce') return Object.freeze({ name: '贯月', color: '#b3eeff', trigger: '穿透两敌时留下银光' });
   if (deed === 'riposte') return Object.freeze({ name: '回牙', color: '#76fadd', trigger: '盾反后追刺时留下双牙' });
   if (id === 'apprentice_sword' || id === 'traveler_spear') return;
-  const [name, color] = finishers[id];
+  const [name, color] = isHuntWeapon(id) ? huntHonor(id) : finishers[id];
   return Object.freeze({ name, color, trigger: '第三击命中时留下锋光' });
 }
 

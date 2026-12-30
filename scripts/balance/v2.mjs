@@ -150,14 +150,14 @@ function damageProof() {
       const chance=s.crit+(i===2 ? .08 : 0);
       assert.ok(chance>0 && chance<1 && st.hitAt<st.dur && st.dur/s.speed>1/60);
       peak.chance=Math.max(peak.chance,Math.round(chance*100));
-      const extra=(!special)?0 : id==='iron_sword' && i===2?4 : id==='gale_dualblade' && i===1?3 : id==='boxing_gloves' && i===1?4:0;
+      const extra=(!special)?0 : id==='iron_sword' && i===2?4 : id==='gale_dualblade' && i===1?3 : s.family==='fist' && i===1?4:0;
       const bonus=i===2?s.hunt?.finisher??0:0;
       const hit=(p,roll,shield=0)=>combat.swingImpact(i,st,s,p,roll,shield);
       const normal=hit(hi,chance),critical=hit(hi,chance-1e-10,1);
       assert.equal(normal.options.crit,false);
       assert.equal(critical.options.crit,true);
-      assert.equal(!!critical.spin,!!special && id==='oak_staff' && i===2);
-      assert.equal(!!critical.split,!!special && id==='hunting_bow' && i===2);
+      assert.equal(!!critical.spin,!!special && s.family==='staff' && i===2);
+      assert.equal(!!critical.split,!!special && s.family==='bow' && i===2);
       assert.equal(normal.stroke,undefined);
       const key=[id,i,s.atkBonus,extra,bonus].join('/');
       if(!groups.has(key)){

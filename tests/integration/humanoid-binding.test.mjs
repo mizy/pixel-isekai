@@ -7,6 +7,7 @@ import { bakeResidentParts, description, residentCells, residentLayers } from '.
 import { load } from './load.mjs';
 
 const { bindHero, bindResidentSkin } = await load('assets');
+const {WEAPONS,HUNT_WEAPONS}=await load('data');
 const sources = readResidentSources();
 const image = { naturalWidth: 720, naturalHeight: 144 };
 const views = { front: 'down', back: 'up', side: 'right' };
@@ -60,8 +61,8 @@ for (const cell of residentCells) {
       assert.equal(weapons.traveler_spear.x, 720);
       assert.equal(weapons.traveler_spear.tipLength, 30);
       assert.ok(weapons.traveler_spear.y % 48 + weapons.traveler_spear.height <= 48);
-      assert.equal(skin.sheet.width, 19*48);
-      for(const id of ['boxing_gloves','oak_staff','hunting_bow']){
+      assert.equal(skin.sheet.width, (16+HUNT_WEAPONS.length)*48);
+      for(const id of HUNT_WEAPONS){
         const w=weapons[id];
         assert.ok(w.x>=768 && w.x+w.width<=skin.sheet.width && w.y%48+w.height<=48);
       }
@@ -109,4 +110,19 @@ test('unregistered cells, old walk sheets and failed canvas contexts fall back',
   canvas(t);
   globalThis.document.createElement = () => ({ getContext: () => null });
   assert.equal(bindResidentSkin(image, 6), undefined);
+});
+
+test('all bows share the three hand anchors and occupy independent atlas cells',t=>{
+  canvas(t);
+  const skin=bindHero({width:384,height:384});
+  for(const view of Object.keys(views)){
+    const parts=skin[view].weapons;
+    assert.equal(new Set(Object.values(parts).map(p=>p.x)).size,WEAPONS.length);
+    for(const {id,family} of WEAPONS){
+      const part=parts[id];
+      assert.equal(part.pivotX,7);
+      assert.equal(part.pivotY,family==='bow'?24:32);
+      assert.ok(part.x+part.width<=skin.sheet.width && part.tipLength>0);
+    }
+  }
 });

@@ -1,7 +1,6 @@
 import { combatSlots,type ActiveSkillId } from '../skills/catalog';
 import { armorStyle,type KitAction,type Kit } from './kit';
-import { isWeaponId,type WeaponId,type WeaponCopies,type WeaponFinds } from './weapons';
-import { isHuntWeapon } from './hunt';
+import { isHuntWeapon,isWeaponId,type WeaponId,type WeaponCopies,type WeaponFinds } from './weapons';
 
 // The combat brush changes future casts only. Exploration has no dependency on equipment.
 export const BRUSH_TONES=Object.freeze({

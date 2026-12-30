@@ -1,7 +1,7 @@
 // 晨曦三视图原画的像素选区和绑定原点。每个选区用原帧内坐标，半开区间。
 // 重叠边缘用作关节余量，遮挡下的底色在加载时补齐。运行时绝不改写纹理。
 import { bindCloth, CLOTH_ROWS } from './cloth';
-import type { WeaponId } from '../../data';
+import { WEAPONS, weaponFamily, type WeaponId } from '../../data';
 import { residentParts } from './humanoid-residents';
 
 export type HeroView = 'front' | 'back' | 'side';
@@ -75,25 +75,51 @@ const blades = Object.freeze({
   boxing_gloves: ['#432339','#e15038','#ffcf73',6],
   oak_staff: ['#3d212c','#995630','#ffd570',26],
   hunting_bow: ['#542435','#d99746','#ffedaf',18],
-} as const);
+} as const satisfies Partial<Record<WeaponId,readonly [string,string,string,number]>>);
+
+// Optional authored grip pixels, relative to the same 15×46 cell as the default bow.
+type BowArt = Readonly<{rows:readonly string[]; palette:Readonly<Record<string,string>>; tipLength:number}>;
+const bowArt:Readonly<Partial<Record<WeaponId,BowArt>>> = Object.freeze({});
+for (const [id, art] of Object.entries(bowArt)) {
+  if (weaponFamily(id)!=='bow' || art.rows.length!==46 || !(art.tipLength>0 && art.tipLength<=24) ||
+      art.rows.some(row=>row.length!==15 || [...row].some(k=>k!=='.' && !Object.hasOwn(art.palette,k))) ||
+      art.rows[24]![7]==='.') throw new Error('Invalid bow grip: '+id);
+}
+
+function grip(id:WeaponId) {
+  if (Object.hasOwn(blades,id)) return blades[id as keyof typeof blades];
+  switch (weaponFamily(id)) {
+    case 'bow': return blades.hunting_bow;
+    case 'staff': return blades.oak_staff;
+    case 'fist': return blades.boxing_gloves;
+    default: return blades.apprentice_sword;
+  }
+}
 
 function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
-  const [edge, core, light, len] = blades[id];
+  const [edge, core, light, len] = grip(id);
   const box = (color: string, x: number, y: number, w: number, h: number) => {
     c.fillStyle = color;
     c.fillRect(x, y, w, h);
   };
-  if (id==='boxing_gloves') {
+  if (weaponFamily(id)==='fist') {
     box(edge,-5,-8,11,12); box(core,-4,-7,9,8); box(light,-3,-6,6,2);
     box(light,-4,1,9,2); box(edge,0,-4,1,4);
     return;
   }
-  if (id==='oak_staff') {
+  if (weaponFamily(id)==='staff') {
     box(edge,-2,-28,4,40); box(core,-1,-27,2,38);
     for(const y of [-27,-23,8]) box(light,-2,y,4,2);
     return;
   }
-  if (id==='hunting_bow') {
+  if (weaponFamily(id)==='bow') {
+    const art=bowArt[id];
+    if (art) {
+      art.rows.forEach((line,y)=>[...line].forEach((key,x)=>{
+        if (key!=='.') box(art.palette[key]!,x-7,y-24,1,1);
+      }));
+      return;
+    }
     box(light,-5,-19,1,37);
     for(let y=-18;y<=18;y++){
       const x=3-Math.floor(y*y/43);
@@ -203,18 +229,19 @@ function buildView(c: CanvasRenderingContext2D, source: CanvasImageSource, row: 
 function buildWeapons(c: CanvasRenderingContext2D, row: number) {
   return Object.freeze(
     Object.fromEntries(
-      (Object.keys(blades) as WeaponId[]).map((id, slot) => {
+      WEAPONS.map(({id,family}, slot) => {
+        const pivotY=family==='bow'?24:32;
         // First three original weapon cells; new cells start after all 15 old atlas slots.
         const x = (slot < 3 ? slot : 15 + slot - 3) * 48;
         c.save();
-        c.translate(x + 7,id==='hunting_bow'?24:32);
+        c.translate(x + 7,pivotY);
         weapon(c, id);
         c.restore();
         return [
           id,
           Object.freeze({
-            x, y: row * 48, width: 15, height: slot>=3 ? 46 : 39, pivotX: 7, pivotY: id==='hunting_bow'?24:32, u: 0, v: 0,
-            tipLength: blades[id][3] + 2,
+            x, y: row * 48, width: 15, height: slot>=3 ? 46 : 39, pivotX: 7, pivotY, u: 0, v: 0,
+            tipLength: bowArt[id]?.tipLength ?? grip(id)[3] + 2,
           }),
         ];
       }),
@@ -245,7 +272,7 @@ function bindSheet(
   image?: HTMLImageElement,
 ) {
   const sheet = document.createElement('canvas');
-  sheet.width = 48 * (15 + Object.keys(blades).length - 3);
+  sheet.width = 48 * (15 + WEAPONS.length - 3);
   const height = 48 * 3 + 12;
   sheet.height = height + (image ? 0 : CLOTH_ROWS);
   const c = sheet.getContext('2d');

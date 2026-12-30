@@ -159,7 +159,7 @@ test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技�
   const {equipmentProof}=await import('../../scripts/balance/equipment.mjs');
   const {weapons,order,distribution,passive,relicMasks,kit,v2}=equipmentProof();
   const {damage,transitions}=v2;
-  assert.equal(damage.hunt,3*3*4*11*8*22);
+  assert.equal(damage.hunt,data.HUNT_WEAPONS.length*3*4*11*8*22);
   assert.equal(damage.other,weapons.length);
   assert.ok(damage.checks>0);
   assert.deepEqual(transitions.counts,[1,41,541,2751,4410]); // [x^k] (1+3x)(1+10x)(1+7x)(1+21x)

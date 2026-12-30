@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { load } from './load.mjs';
 
-const { WEAPON_BY_ID, weaponStage, defaultWeaponLevels } = await load('data');
+const { WEAPONS, HUNT_WEAPONS, WEAPON_BY_ID, weaponStage, defaultWeaponLevels } = await load('data');
 const { inSwordArc, swingImpact } = await load('combat');
 const { quoteAction } = await load('economy');
 const { createEquipment, weaponCandidates, nextWeaponId } = await load('equipment');
@@ -59,7 +59,7 @@ test('normal priced purchase and refinement share gear owner and preserve old sa
   assert.equal(old.data.levels.traveler_spear, 0);
   const gear = createEquipment();
   gear.grantWeapon();
-  assert.deepEqual(weaponCandidates('apprentice_sword'), ['iron_sword', 'gale_dualblade', 'traveler_spear','boxing_gloves','oak_staff','hunting_bow']);
+  assert.deepEqual(weaponCandidates('apprentice_sword'), ['iron_sword', 'gale_dualblade', 'traveler_spear', ...HUNT_WEAPONS]);
   assert.equal(nextWeaponId('apprentice_sword', 2), 'traveler_spear');
   const economy = { items: { ...save.items, coin: 20, ear: 1, gel: 2 }, levels: defaultWeaponLevels(), ownedWeapons: ['apprentice_sword'], reserve: 0, stage: 4, side: 'idle', pondUnderAttack: false };
   const purchase = quoteAction(economy, { kind: 'buy', id: 'traveler_spear' });
@@ -92,7 +92,7 @@ test('狼牙定向首掉独立于普通六词条，复战不重复，攻击距�
   assert.equal(hit(fang,1).range,90);
   assert.equal(hit(fang).range/hit(spear).range,1.25);
   for(let i=0;i<6;i++)assert.notEqual(gear.collectSpear(()=>0,'wolfKing').name,fang.name);
-  assert.equal(gear.optionCount(),7 + 6);
+  assert.equal(gear.optionCount(),7 + WEAPONS.length - 1);
   assert.equal(gear.collectSpear(()=>assert.fail('exhausted'),'wolfKing'),undefined);
   const other=createEquipment();
   other.grantWeapon();
@@ -157,7 +157,7 @@ for (const family of ['wind','edge']) {
 }
 
 test('新武器按原购买与存档规则持有，不虚构强化等级，通用技能搭配保持',()=>{
-  for(const id of ['boxing_gloves','oak_staff','hunting_bow']){
+  for(const id of HUNT_WEAPONS){
     const gear=createEquipment();
     gear.grantWeapon();
     const save=defaultSave(1);
@@ -165,7 +165,14 @@ test('新武器按原购买与存档规则持有，不虚构强化等级，通�
     const economy={...save,...gear.read(),reserve:0,stage:4,side:"idle",pondUnderAttack:false,items:{...save.items,coin:price}};
     const plan=quoteAction(economy,{kind:'buy',id});
     assert.equal(plan.next.items.coin,0);
+    const before=gear.read();
+    const abandoned=gear.prepare(plan.next);
+    assert.equal(abandoned.valid(),true);
+    assert.deepEqual(gear.read(),before);
+    assert.equal(economy.items.coin,price);
+    assert.ok(quoteAction({...economy,items:{...economy.items,coin:price-1}},{kind:'buy',id}).error);
     gear.prepare(plan.next).apply();
+    assert.equal(abandoned.valid(),false);
     const raw={...save,...gear.read(),skillSlots:['dodge','parry','fire']};
     const parsed=parseSaveJson(JSON.stringify(raw),1);
     assert.equal(parsed.data.equipment.weapon,id);

@@ -1,3 +1,4 @@
+import { weaponFamily } from '../equipment/weapons';
 import { KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK } from './valley';
 
 export const STUDIO = Object.freeze({
@@ -36,5 +37,6 @@ export function studioProgress(has:(key:string)=>boolean){
 }
 
 export function imitationStance(weapon:string){
-  return weapon==='boxing_gloves'?'拳':weapon==='hunting_bow'?'弓':weapon==='oak_staff'?'棍':'剑';
+  const family=weaponFamily(weapon);
+  return family==='fist'?'拳':family==='bow'?'弓':family==='staff'?'棍':'剑';
 }

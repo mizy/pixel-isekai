@@ -9,7 +9,7 @@ const { createEquipment } = await load('equipment');
 const { createProgression } = await load('progression');
 const { createInventory } = await load('inventory');
 const { ST } = await load('story');
-const { DEFAULT_SKILL_SLOTS } = await load('data');
+const { WEAPONS, DEFAULT_SKILL_SLOTS } = await load('data');
 const application = async (file) =>
   (await runnerImport(resolve('src/application', file + '.ts'), { configFile: false })).module;
 const { createSettlements } = await application('settlements/settle');
@@ -363,7 +363,7 @@ test('equal field rolls keep separate serials across swaps, save slots and full 
   assert.equal(g.gear.spearFull(), true);
   assert.equal(g.gear.collectSpear(() => assert.fail('full'), 'elite'), undefined);
   assert.ok(g.gear.collectSpear(() => 0, 'wolfKing'));
-  assert.equal(g.gear.optionCount(), 7 + 6);
+  assert.equal(g.gear.optionCount(), 7 + WEAPONS.length - 1);
   assert.equal(g.gear.optionSerial(0), 7);
   const second = g.collectSave(1);
   for (const [save, serial, size] of [[first, 1, 2], [second, 2, 7]]) {
