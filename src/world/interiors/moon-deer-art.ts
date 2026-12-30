@@ -20,7 +20,7 @@ const visualId=(p:Placement)=>p.art??p.id;
 type InteriorArtMotion=Readonly<{time:number;receptionNear:boolean;focus?:InteriorTarget|null;player?:ArtPoint;animate?:boolean}>;
 export type InteriorArtLayout = Readonly<{
  id:InteriorId;scope:string;logicalTileSize:number;hdScale:number;canvasSize:Point;previewOffset:Point;floor:Rect;door:Readonly<{at:Point;width:number}>;entry:Point;service:Point;actors:Readonly<Record<string,Point>>;
- walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];effectAssets?:readonly string[];
+ walls:readonly (readonly [string,number])[];floorMaterial:string;kitchen?:Readonly<{material:string;rect:Rect}>;rugs:readonly Readonly<{rect:Rect;color:string;art?:string}>[];wallHangs:readonly Placement[];props:readonly Placement[];lights:readonly Readonly<{at:Point;radius:number;color:string}>[];staticArchitecture:readonly string[];effectAssets?:readonly string[];
 }>;
 export type MoonDeerArtLayout = InteriorArtLayout & Readonly<{id:'moon-deer-tavern';actors:Readonly<Record<'rosa'|'pip',Point>>;kitchen:NonNullable<InteriorArtLayout['kitchen']>;exterior:Readonly<{building:readonly number[];entry:Point;rosa:Point;pip:Point;note:string}>;designNotes:readonly string[]}>;
 export type GuildArtLayout = InteriorArtLayout & Readonly<{id:'morningstar-guild';actors:Readonly<Record<'mira',Point>>;quest:Point}>;
@@ -50,7 +50,8 @@ export const MORNINGSTAR_SMITHY_ART_IDS=interiorArtIds(MORNINGSTAR_SMITHY_ART_LA
 export const STAR_TOWER_ART_IDS=interiorArtIds(STAR_TOWER_ART_LAYOUT);
 const idsByRoom=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_IDS,'morningstar-guild':MORNINGSTAR_GUILD_ART_IDS,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_IDS,'star-tower':STAR_TOWER_ART_IDS});
 export const INTERIOR_ART_LAYOUTS=Object.freeze({'moon-deer-tavern':MOON_DEER_ART_LAYOUT,'morningstar-guild':MORNINGSTAR_GUILD_ART_LAYOUT,'morningstar-smithy':MORNINGSTAR_SMITHY_ART_LAYOUT,'star-tower':STAR_TOWER_ART_LAYOUT});
-export const INTERIOR_ART_SOURCES=freeze({'moon-deer-tavern':{ids:MOON_DEER_ART_IDS,path:MOON_DEER_ART_PATH},'morningstar-guild':{ids:MORNINGSTAR_GUILD_ART_IDS,path:MORNINGSTAR_GUILD_ART_PATH},'morningstar-smithy':{ids:MORNINGSTAR_SMITHY_ART_IDS,path:MORNINGSTAR_SMITHY_ART_PATH},'star-tower':{ids:STAR_TOWER_ART_IDS,path:STAR_TOWER_ART_PATH}});
+export const MORNINGSTAR_GUILD_OPTIONAL_ART_IDS=Object.freeze(MORNINGSTAR_GUILD_ART_LAYOUT.rugs.flatMap(g=>g.art?[g.art]:[]));
+export const INTERIOR_ART_SOURCES=freeze({'moon-deer-tavern':{ids:MOON_DEER_ART_IDS,path:MOON_DEER_ART_PATH},'morningstar-guild':{ids:MORNINGSTAR_GUILD_ART_IDS,path:MORNINGSTAR_GUILD_ART_PATH,optionalIds:MORNINGSTAR_GUILD_OPTIONAL_ART_IDS},'morningstar-smithy':{ids:MORNINGSTAR_SMITHY_ART_IDS,path:MORNINGSTAR_SMITHY_ART_PATH},'star-tower':{ids:STAR_TOWER_ART_IDS,path:STAR_TOWER_ART_PATH}});
 
 /** Bounds of the same source material used by the actual focus renderer. */
 export function interiorFocusBounds(layout:InteriorArtLayout,focus:InteriorTarget|null):readonly ArtRect[]{
@@ -68,6 +69,13 @@ function oval(c:CanvasRenderingContext2D,x:number,y:number,rx:number,ry:number,c
 function put(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,x:number,y:number,s=1){const a=asset(images,id);c.drawImage(a.img,x-a.anchor.x*s,y-a.anchor.y*s,a.logicalWidth*s,a.logicalHeight*s);}
 function tile(c:CanvasRenderingContext2D,images:InteriorArtImages,id:string,[x,y,w,h]:Rect){const a=asset(images,id);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();for(let yy=y;yy<y+h;yy+=a.logicalHeight)for(let xx=x;xx<x+w;xx+=a.logicalWidth)c.drawImage(a.img,xx,yy,a.logicalWidth,a.logicalHeight);c.restore();}
 function rug(c:CanvasRenderingContext2D,[x,y,w,h]:Rect,co:string){rect(c,x+1,y+2,w,h,'#704c3a66');rect(c,x,y,w,h,co);rect(c,x+2,y+2,w-4,h-4,'#ddbc77');rect(c,x+5,y+5,w-10,h-10,co);for(let xx=x+14;xx<x+w-8;xx+=17){rect(c,xx,y+h/2-1,7,3,'#e5c47e');rect(c,xx+2,y+h/2-3,3,7,'#e5c47e');}}
+/** The optional texture is visual only, with the original identical rectangle
+ * and independent legacy fallback. No new obstacle, floor, target or state. */
+function paintRug(c:CanvasRenderingContext2D,images:InteriorArtImages,g:InteriorArtLayout['rugs'][number]){
+ const [x,y,w,h]=g.rect,a=g.art?images[g.art]:undefined;
+ if(!a||a.logicalWidth!==w||a.logicalHeight!==h||a.artWidth!==w||a.artHeight!==h||a.pad!==0||a.anchor.x!==0||a.anchor.y!==0){rug(c,g.rect,g.color);return;}
+ rect(c,x+1,y+2,w,h,'#704c3a66');c.drawImage(a.img,x,y,w,h);
+}
 /** Paint room base, cabinetry on the north wall and low background details. */
 function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,layout:InteriorArtLayout,motion?:InteriorArtMotion,facade?:HTMLImageElement|null):void{
  const [west,north,w,h]=layout.floor,east=west+w,south=north+h;tile(c,images,layout.floorMaterial,layout.floor);
@@ -86,7 +94,7 @@ function paintInteriorBase(c:CanvasRenderingContext2D,images:InteriorArtImages,l
  }else put(c,images,id,x+width/2,north);x+=width;}
  for(let y=north;y<=south-16;y+=16){put(c,images,'wall_west_run',west+1,y+16);put(c,images,'wall_east_run',east-1,y+16);}
  put(c,images,'wall_west_end',west+1,north+23);put(c,images,'wall_east_end',east-1,north+23);put(c,images,'column',west+1,south-3,.64);put(c,images,'column',east-1,south-3,.64);
- rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)rug(c,g.rect,g.color);for(const d of layout.wallHangs){
+ rect(c,west+7,north,w-14,3,'#532d252f');if(layout.kitchen)tile(c,images,layout.kitchen.material,layout.kitchen.rect);for(const g of layout.rugs)paintRug(c,images,g);for(const d of layout.wallHangs){
   const id=visualId(d),[x,y]=d.at,s=d.scale??1;
   if(id==='guild_compass_banner'&&motion?.animate!==false&&motion)hangingCloth(c,asset(images,id),x,y,s,motion.time);
   else put(c,images,id,x,y,s);

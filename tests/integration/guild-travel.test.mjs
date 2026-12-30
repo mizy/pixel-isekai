@@ -7,7 +7,7 @@ import {runnerImport} from 'vite';
 import {load} from './load.mjs';
 const {createSession}=await load('application');
 const {normalizeSave,summarizeSave}=await load('saves');
-const {createMorningstarGuildRoom,MORNINGSTAR_GUILD_ART_LAYOUT:room,MORNINGSTAR_GUILD_ART_IDS:ids}=await load('world');
+const {createMorningstarGuildRoom,MORNINGSTAR_GUILD_ART_LAYOUT:room,MORNINGSTAR_GUILD_ART_IDS:ids,INTERIOR_ART_SOURCES:sources}=await load('world');
 const {Game}=(await runnerImport(resolve('src/application/sessions/game.ts'),{configFile:false})).module;
 const noop=()=>{};
 const gate={id:'guild_door',kind:'object',label:'冒险者公会',x:2419.2,y:2470.4,r:20};
@@ -28,9 +28,13 @@ function setup(t,available=true){
 test('only guild layout-referenced original art is staged as lossless runtime files',()=>{
  const dir='public/assets/ai/interiors/morningstar-guild',root='art-source/interior-isekai-v1/baked',manifest=JSON.parse(readFileSync(dir+'/room-art.json'));
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
- assert.equal(manifest.room,room.id);assert.deepEqual(manifest.assets.map(a=>a.id),ids);assert.equal(manifest.layoutSha256,sha('src/world/interiors/morningstar-guild-layout.json'));
- assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...ids.map(id=>id+'.webp')].sort());
- for(const a of manifest.assets){const source=a.id.startsWith('guild_v2_')?'art-source/guild-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
+ const optional=room.rugs.flatMap(r=>r.art?[r.art]:[]),staged=[...ids,...optional].sort();
+ assert.equal(ids.length,28);assert.deepEqual(optional,['guild_rug_compass_v1','guild_rug_map_v1','guild_rug_waiting_v1']);
+ assert.deepEqual(sources[room.id].ids,ids);assert.deepEqual(sources[room.id].optionalIds,optional);
+ assert.equal(new Set(staged).size,31);
+ assert.equal(manifest.room,room.id);assert.deepEqual(manifest.assets.map(a=>a.id),staged);assert.equal(manifest.layoutSha256,sha('src/world/interiors/morningstar-guild-layout.json'));
+ assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...staged.map(id=>id+'.webp')].sort());
+ for(const a of manifest.assets){const source=optional.includes(a.id)?'art-source/interior-isekai-v1/studies/guild-rug-textures-v1/baked':a.id.startsWith('guild_v2_')?'art-source/guild-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
 });
 test('guild physical bases, safe stations and routes use one interior collision owner',()=>{
  const q=createMorningstarGuildRoom();assert.equal(ids.length,28);assert.deepEqual([q.width,q.height],[416,256]);

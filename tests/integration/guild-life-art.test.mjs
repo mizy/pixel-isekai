@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {runnerImport} from 'vite';
-const {MORNINGSTAR_GUILD_ART_LAYOUT:l,MORNINGSTAR_GUILD_ART_IDS:ids,paintInteriorArt}=(await runnerImport(resolve('src/world/interiors/moon-deer-art.ts'),{configFile:false})).module;
+const {MORNINGSTAR_GUILD_ART_LAYOUT:l,MORNINGSTAR_GUILD_ART_IDS:ids,MORNINGSTAR_GUILD_OPTIONAL_ART_IDS:optional,INTERIOR_ART_SOURCES,paintInteriorArt}=(await runnerImport(resolve('src/world/interiors/moon-deer-art.ts'),{configFile:false})).module;
 const ext='art-source/guild-life-v1',core='art-source/interior-isekai-v1/baked',runtime='public/assets/ai/interiors/morningstar-guild';
 const m=JSON.parse(fs.readFileSync(ext+'/baked/interior-art.json','utf8')),old=JSON.parse(fs.readFileSync(core+'/interior-art.json','utf8')),staged=JSON.parse(fs.readFileSync(runtime+'/room-art.json','utf8'));
 const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
@@ -12,7 +12,7 @@ test('nine original guild art variants are all actually referenced and source li
  assert.equal(m.assets.length,9);assert.equal(old.assets.length,93);
  assert.equal(sha(ext+'/original-atlas.png'),m.sources[0].sha256);
  const png=fs.readFileSync(ext+'/original-atlas.png');assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1262,1246]);
- assert.deepEqual(staged.assets.map(a=>a.id),ids);assert.equal(ids.length,28);
+ assert.deepEqual(staged.assets.map(a=>a.id),[...ids,...optional].sort());assert.equal(ids.length,28);assert.equal(optional.length,3);assert.deepEqual(INTERIOR_ART_SOURCES[l.id].optionalIds,optional);assert.equal(sha('src/world/interiors/morningstar-guild-layout.json'),staged.layoutSha256);
  for(const a of m.assets){
   const [x,y,w,h]=a.sourceBBox;assert.ok(x>=0&&y>=0&&x+w<=1262&&y+h<=1246);
   const source=ext+'/baked/'+a.file,b=staged.assets.find(b=>b.id===a.id);assert.ok(b);
@@ -56,4 +56,16 @@ test('bell acts as pure visual reception feedback, with no separate room or serv
  assert.ok(!a.calls.some(Array.isArray));assert.equal(b.calls.filter(Array.isArray).length,1);
  assert.notDeepEqual(b.calls.filter(Array.isArray),c.calls.filter(Array.isArray));
  assert.deepEqual(a.calls,b.calls.filter(v=>!Array.isArray(v)));
+});
+
+test('three optional rugs retain the original rectangles and independently fallback when a single image is missing or its dimensions are wrong',()=>{
+ const source='art-source/interior-isekai-v1/studies/guild-rug-textures-v1/baked';
+ const mats=JSON.parse(fs.readFileSync(source+'/interior-art.json','utf8'));
+ assert.deepEqual(l.rugs.map(r=>r.rect),[[165,163,67,67],[263,149,100,70],[37,161,99,55]]);
+ assert.deepEqual(optional,l.rugs.map(r=>r.art));
+ assert.deepEqual(mats.assets.map(a=>a.id),optional);
+ const images=Object.fromEntries(staged.assets.map(a=>[a.id,{...a,img:{id:a.id}}]));
+ for(const a of mats.assets){const b=staged.assets.find(v=>v.id===a.id);assert.equal(sha(source+'/'+a.file),b.sourceSha256);assert.equal(sha(runtime+'/'+b.file),b.sha256);assert.equal(b.pad,0);assert.deepEqual(b.anchor,{x:0,y:0});}
+ const full=mock();paintInteriorArt(full.c,images,l);assert.ok(optional.every(x=>full.calls.includes(x)));
+ for(const id of optional){const miss={...images};delete miss[id];const other=mock();paintInteriorArt(other.c,miss,l);assert.deepEqual(other.calls,full.calls.filter(x=>x!==id));const invalid={...images,[id]:{...images[id],logicalWidth:1}};const wrong=mock();paintInteriorArt(wrong.c,invalid,l);assert.deepEqual(wrong.calls,other.calls);}
 });

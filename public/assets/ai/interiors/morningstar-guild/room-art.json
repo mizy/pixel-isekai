@@ -4,7 +4,7 @@
   "scope": "static-art-only",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "ed3d8697b66b5dbde06c35acc1dfae91264e57989dd09c4e3765bf11c1f80f0b",
+  "layoutSha256": "b33fa1152535e90f586e39513d00af4f382a9aa7980b038645eb0312268b500d",
   "assets": [
     {
       "id": "chair_front",
@@ -124,6 +124,57 @@
       "sourceSha256": "f3958135d09a32c1a35508dc894a1060e1b790432a2a10c02291971ed07fbb1f",
       "sha256": "a1215c9d3d4382e2b78be4dde0c8d4831172b2bc6e17ecd0073c9728e1fc67ba",
       "bytes": 66924
+    },
+    {
+      "id": "guild_rug_compass_v1",
+      "file": "guild_rug_compass_v1.webp",
+      "logicalWidth": 67,
+      "logicalHeight": 67,
+      "artWidth": 67,
+      "artHeight": 67,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "774c224de651aca930a5fa8fe36998f6c9d26e505bb3695ec80ce4db2480df89",
+      "sha256": "c996808cdbf906579a1613f51d5707b6e94d54aa59d00818fe69cb719e7362a8",
+      "bytes": 17892
+    },
+    {
+      "id": "guild_rug_map_v1",
+      "file": "guild_rug_map_v1.webp",
+      "logicalWidth": 100,
+      "logicalHeight": 70,
+      "artWidth": 100,
+      "artHeight": 70,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "06fbeb0917d6f192d3cd54386e90f3b41ac6741f6c2bf84defff9ffb87935e48",
+      "sha256": "73628a8b06a8880c08879140e58621ed6acc168f7d818fd36ad25949563b2d76",
+      "bytes": 11862
+    },
+    {
+      "id": "guild_rug_waiting_v1",
+      "file": "guild_rug_waiting_v1.webp",
+      "logicalWidth": 99,
+      "logicalHeight": 55,
+      "artWidth": 99,
+      "artHeight": 55,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "c2d14026ffc736be4f5893dc6997b1ae4a41b6799d04f6b88fc2e0e8f024e309",
+      "sha256": "238deacb51feb63509ee266dd34726aff16a8f31d522f6a5464befc36cfb5d98",
+      "bytes": 10938
     },
     {
       "id": "guild_shield_crest",
