@@ -154,3 +154,7 @@ STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局
 `attackPower`、`spellPower`、`strikePower` 末参可选成长快照。未传时保持旧值，战技使用武技收益，星辉使用法术收益，盾反使用防守收益。
 
 `clothingLook(kit)` 仅从已穿衣裤派生 `{coat?,trousers?}`，保留旧档 `armor/ring` 键。`footworkSpeed(rank)` 为步法的速度加成，护甲生命、裤子移速与幸运见 `clothingBenefits`。
+
+## 童年画笔与技能
+
+通过 fitsSkillWeapon(id, family) 检查武器条件。BRUSH_SKILLS 按画法展示顺序排列，brushAvailable(level, tone) 查询等级条件，不改变角色。

@@ -86,3 +86,7 @@ SaveData.garden 可选，类型取自 data.GardenSave。normalizeSave 只接受�
 equipment.tone 和 loadouts 各项的 tone 可省略，旧档按 neutral 处理。shelter 和 bind 为另两种合法值。非法当前值回到均衡，非法方案单独剔除，防止错误替换。
 
 可选 practice 保存起算等级 from、有效遭遇计数 encounters 和最近六场 recent。缺失或整个字段非法时以恢复后的等级起算，保留技能和原余额，不追溯奖励。派生比例、伤害加成、未结动作及弹体身份不落盘。
+
+## 童年画笔与技能
+
+normalizeSave 把旧 skills.rewrite 的 0–3 点返还到 skillPoints（上限 999），再清零旧级别。存档保留合法画法 ID，应用层 applySave 将超出等级的当前画法退回均衡，保留配装记录和原冷却。

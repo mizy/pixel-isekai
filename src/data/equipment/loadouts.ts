@@ -5,11 +5,15 @@ import { isHuntWeapon } from './hunt';
 
 // The combat brush changes future casts only. Exploration has no dependency on equipment.
 export const BRUSH_TONES=Object.freeze({
-  neutral:Object.freeze({name:'均衡',barrier:0,stun:0}),
-  shelter:Object.freeze({name:'护身',barrier:1.2,stun:-0.6}),
-  bind:Object.freeze({name:'控场',barrier:-1.2,stun:0.6}),
+  neutral:Object.freeze({name:'均衡',level:1,barrier:0,stun:0}),
+  shelter:Object.freeze({name:'护身',level:2,barrier:1.2,stun:-0.6}),
+  bind:Object.freeze({name:'控场',level:4,barrier:-1.2,stun:0.6}),
 });
 export type BrushTone=keyof typeof BRUSH_TONES;
+export const BRUSH_SKILLS=Object.freeze(Object.keys(BRUSH_TONES) as BrushTone[]);
+export function brushAvailable(level:number,tone:BrushTone='neutral'){
+  return level>=BRUSH_TONES[tone].level;
+}
 export function isBrushTone(id:unknown):id is BrushTone{
   return typeof id==='string'&&Object.hasOwn(BRUSH_TONES,id);
 }

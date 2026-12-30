@@ -191,7 +191,7 @@ export function equipmentProof(){
 
 // Fix skill budget, weapon and refinement when measuring the value of rolling a tier.
 export function tierReport(result,distribution){
-  const rows=new Map(result.reference.filter(x=>x.brush===3&&x.refine===2).map(x=>[x.key,x]));
+  const rows=new Map(result.reference.filter(x=>x.brush===0&&x.refine===2).map(x=>[x.key,x]));
   const groups=[];
   for(const id of ['iron_sword','gale_dualblade']){
     let previous;

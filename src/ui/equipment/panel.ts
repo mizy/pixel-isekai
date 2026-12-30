@@ -2,7 +2,7 @@ import { journal as j, slot } from '../inventory/journal';
 import { socket } from './frame';
 import { drawKit, qualityColors } from './kit';
 import {
-  HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus, forgeQuality, type ForgeTraits,
+  fitsSkillWeapon, ACTIVE_SKILL_BY_ID, isActiveSkillId, HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus, forgeQuality, type ForgeTraits,
   HUNT_START, HUNT_CAPACITY, COPY_CAPACITY, COPY_START, SPEAR_CAPACITY, SPEAR_SALVAGE,
 } from '../../data';
 import { relicLabel } from './summary';
@@ -24,12 +24,14 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   const same = g === old;
   const purchase = bag || same ? null : v.weaponBudget?.purchase;
   const title = g.honor?.title;
+  const paused = (v.skillSlots??[]).filter(isActiveSkillId).filter(id=>!fitsSkillWeapon(id,g.family));
+  const warning=paused.length?'停用 '+paused.map(id=>ACTIVE_SKILL_BY_ID[id].short).join('、'):'';
   p.heading(
     g.icon,
     (title ? title.name + '·' : '') + g.name + (g.serial ? ' #' + g.serial : ''),
     (g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family==='bow'?'远程直射':g.family==='fist'?'连段挑飞':g.family==='staff'?'长棍横扫':g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
-      (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币'),
+      (warning || (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币')),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 12, j.loss);

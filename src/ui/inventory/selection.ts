@@ -1,10 +1,10 @@
 import { kitClick } from '../equipment/kit';
-import { SPEAR_CAPACITY, type KitAction } from '../../data';
+import { BRUSH_SKILLS, SPEAR_CAPACITY, type KitAction } from '../../data';
 import type { PanelInput } from '../components/input';
 import { equipmentIntents, type EquipmentIntent } from '../equipment/selection';
 import { INV_UI as A, weaponPage, type InventoryView, type Rect } from './view';
 
-type Tab = 0 | 1 | 2 | 3;
+type Tab = 0 | 1 | 2 | 3 | 4;
 export type InventoryFocus = Readonly<{
   tab: Tab;
   index: number;
@@ -44,7 +44,11 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
   if (!click) return [];
   const hit = ([x, y, w, h]: Rect) => click.x >= x && click.x < x + w && click.y >= y && click.y < y + h;
   if (!hit([A.px, A.py, A.pw, A.ph]) || hit(A.close)) return [{ kind: 'close' }];
-  for (let i = 0; i < 4; i++) if (hit(A.tab(i))) return [{ kind: 'tab', tab: i as Tab, index: 0 }];
+  for (let i = 0; i < A.tabCount; i++) if (hit(A.tab(i))) return [{ kind: 'tab', tab: i as Tab, index: 0 }];
+  if (tab === 4) {
+    const tone=BRUSH_SKILLS.find((_,i)=>hit(A.brush(i)));
+    return tone?[{kind:'brushTone',tone}]:[];
+  }
   if (tab === 0) {
     for (let i = 0; i < 5; i++) if (hit(A.filter(i))) return [{ kind: 'filter', index: i }];
     const count = panel?.grid?.length ?? 0;
@@ -91,7 +95,7 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
   if (tab === 1) {
     for (let i = 0; i < skills; i++) if (hit(A.skill(i))) return [{ kind: 'focus', index: i, sound: true }];
     for (let i = 0; i < 3; i++)
-      if (hit(A.slot(i)) && panel?.skills[index]?.kind === 'active' && panel.skills[index].id !== 'rewrite' && !panel.skills[index].locked)
+      if (hit(A.slot(i)) && panel?.skills[index]?.kind === 'active' && !panel.skills[index].locked)
         return [{ kind: 'slot', slot: i }];
     if (hit(panel?.pending ? A.confirm : A.action)) return [{ kind: 'upgrade' }];
   }
@@ -105,7 +109,10 @@ export function inventoryIntents(view: InventoryFocus, input: PanelInput): reado
   if (pressed('b') || pressed('tab') || pressed('escape')) return [{ kind: 'close' }];
   const intents: InventoryIntent[] = [];
   let { tab, index } = view;
-  if (tab === 1) {
+  if (tab === 4) {
+    const tone=BRUSH_SKILLS.find((_,i)=>pressed(String(i+1)));
+    if(tone)return [{kind:'brushTone',tone}];
+  } else if (tab === 1) {
     for (let i = 0; i < 3; i++) {
       if (pressed(String(i + 1))) intents.push({ kind: 'slot', slot: i });
     }
@@ -118,12 +125,12 @@ export function inventoryIntents(view: InventoryFocus, input: PanelInput): reado
     }
   }
   if (pressed('q') || pressed('arrowleft')) {
-    tab = ((tab + 3) % 4) as Tab;
+    tab = ((tab + A.tabCount - 1) % A.tabCount) as Tab;
     index = 0;
     intents.push({ kind: 'tab', tab, index });
   }
   if (pressed('e') || pressed('arrowright')) {
-    tab = ((tab + 1) % 4) as Tab;
+    tab = ((tab + 1) % A.tabCount) as Tab;
     index = 0;
     intents.push({ kind: 'tab', tab, index });
   }

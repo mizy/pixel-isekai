@@ -388,3 +388,13 @@ test('画笔在同场实战中交换屏障和定身时长，回放跳转保持�
   }
   assert.throws(()=>play(duel('bristle_boar',{rewrite:1,gear:{tone:'unbounded'}})),/Invalid brush tone/);
 });
+
+test('hero and NPC reject incompatible bow slots and underlevel brush choices',()=>{
+  for(const type of ['hero','npc:nico']){
+    const player={type,level:3,brush:true,weapon:'hunting_bow',hunt:{attack:2,haste:0,critical:0,finisher:0}};
+    for(const id of ['crescent','jump_slash'])
+      assert.throws(()=>play(duel('wolf_king',{...player,skillSlots:['parry','dodge',id]})),/locked skill slots/);
+    assert.throws(()=>play(duel('wolf_king',{...player,gear:{tone:'bind'}})),/Locked brush tone/);
+    assert.ok(play(duel('wolf_king',{...player,gear:{tone:'shelter'},skillSlots:['parry','dodge','fire']})));
+  }
+});

@@ -1,6 +1,6 @@
 import { sessionPort } from './ports';
 import { skillCooldownDuration } from '../../combat';
-import { ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, isInteriorId, type ActiveSkillId } from '../../data';
+import { BRUSH_TONES, brushTiming, ACTIVE_SKILL_BY_ID, SKILL_SLOT_KEYS, isInteriorId, type ActiveSkillId } from '../../data';
 import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillState } from '../../input';
 import { freezesWorld } from './menuEnvironment';
 
@@ -44,9 +44,12 @@ export function createControls(
       const cd = shield ? 0 : session.skillCdOf(id);
       const cdMax = session.skillCooldown(id);
       const locked = !session.activeSkillUnlocked(id);
+      const tone=session.equipment.tone??'neutral';
+      const timing=id==='rewrite'?brushTiming(0,tone):undefined;
       const st: TouchSkillState = {
         label: shield === 'guard' ? '举盾' : def.short,
-        hint: {name:def.name, text:def.desc, mp:def.mp, shield:id==='parry'},
+        hint: {name:timing?'童年画笔 · '+BRUSH_TONES[tone].name:def.name,
+          text:locked?def.unlockHint:timing?'屏障 '+timing.barrier.toFixed(1)+' 秒 · 定身 '+timing.stun.toFixed(1)+' 秒':def.desc, mp:def.mp, shield:id==='parry'},
         icon: def.icon,
         cd,
         cdMax,

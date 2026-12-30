@@ -8,6 +8,12 @@ export const FIREBALL_LIFETIME = 1.15;
 
 export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge';
 
+export function fitsSkillWeapon(id: ActiveSkillId, family?: import('../equipment/weapons').WeaponFamily) {
+  if (id === 'jump_slash') return !!family && family !== 'bow';
+  if (id === 'crescent') return family === 'sword' || family === 'spear';
+  return true;
+}
+
 export type ActiveSkillDef = Readonly<{
   id: ActiveSkillId;
   presentation?: SpellElement;
@@ -67,7 +73,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     windup: 0.12,
     recover: 0.18,
     color: '#ffd27a',
-    unlockHint: '需先持有一把武器（格伦的铁匠铺）',
+    unlockHint: '需装备剑、双刃、枪、棍或拳套',
     desc: '向锁定目标短位移跃起，落地横斩范围伤害并击退',
   },
   {
@@ -106,7 +112,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     windup: 0.1,
     recover: 0.18,
     color: '#bfe9ff',
-    unlockHint: '持武器且觉醒度 Lv.2 解锁',
+    unlockHint: 'Lv.2 · 需装备剑、双刃或长枪',
     desc: '大范围扇形斩击，重击退与长顿帧',
   },
   {

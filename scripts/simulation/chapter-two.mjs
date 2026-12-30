@@ -10,7 +10,7 @@ for(const boss of ['broken_thread_knight','faceless_puppet','chroma_devourer','u
     const hunt=data.isHuntWeapon(weapon)?{attack:2,haste:0,critical:0,finisher:0}:undefined;
     const samples=Array.from({length:runs},(_,i)=>{
       const {result}=simulator.run({seed:i+1,seconds:45,units:[
-        {type:'hero',team:'A',ai:'human',level:8,at:[180,140],skillSlots:['fire','gust','crescent'],weapon,hunt},
+        {type:'hero',team:'A',ai:'human',level:8,at:[180,140],skillSlots:['fire','gust',data.fitsSkillWeapon('crescent',data.WEAPON_BY_ID[weapon].family)?'crescent':'dodge'],weapon,hunt},
         {type:boss,team:'B',at:[260,140]},
       ]});
       const {taken,damage,hits}=result.units[0];

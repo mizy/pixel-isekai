@@ -62,8 +62,11 @@ export function search(sim, pool, seed, runs) {
             weapon.weapon,
           'Invalid weapon',
         );
+        const family = D.WEAPON_BY_ID[weapon.weapon]?.family;
+        if (Array.isArray(skillSlots) && skillSlots.some(id => !D.fitsSkillWeapon(id, family))) continue;
         builds.push({ ...base, ...weapon, gear, skillSlots });
       }
+  assert(builds.length, 'No compatible weapon and skill combinations');
   const groups = new Map();
   let battles = 0;
   for (const [index, candidate] of builds.entries()) {

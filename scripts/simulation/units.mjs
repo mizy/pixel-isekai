@@ -96,7 +96,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
     const ranged = stats.family === 'bow';
     const auto =
       level === 1
-        ? s.tactic
+        ? s.tactic || ranged
           ? ['parry', 'dodge', 'fire']
           : ['parry', 'dodge', 'jump_slash']
         : ranged

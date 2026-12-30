@@ -22,9 +22,9 @@ export type EquipmentFacts = Readonly<{
 
 export function relicLabel(set: InventoryView['relicSet'], detailed = false) {
   if (set?.bonus) return '残墨 2/2 · 普攻 +' + set.bonus + (detailed ? '（技能、法术除外）' : '');
-  if (set?.blade) return '残墨 1/2 · 缺破损画笔';
+  if (set?.blade) return '残墨 1/2 · 缺临摹残页';
   if (set?.brush) return '残墨 1/2 · 缺残墨之刃';
-  return detailed ? '残墨 0/2 · 残墨之刃、破损画笔' : '残墨 0/2 · 未激活';
+  return detailed ? '残墨 0/2 · 残墨之刃、临摹残页' : '残墨 0/2 · 未激活';
 }
 
 export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<InventoryView, 'equips' | 'stats'> {

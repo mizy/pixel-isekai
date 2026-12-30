@@ -438,3 +438,18 @@ test('discarding the last ordinary find preserves the base weapon and cannot rem
   assert.equal(gear.confirmRemoval(1),false);
   assert.equal(gear.read().equipment.finds.rolls[0],'wind3');
 });
+
+test('载入旧配装时保留记录但不得越级启用控场',t=>{
+  const g=game(t);
+  g.debugGiveWeapon('apprentice_sword');
+  g.story.unlockRewrite();
+  assert.ok(g.gear.setBrushTone('bind'));
+  assert.ok(g.gear.setLoadout('A',['parry','dodge','fire']));
+  const save=g.collectSave(0);
+  g.applySave(save);
+  assert.equal(g.equipment.tone,'neutral');
+  assert.equal(g.equipment.loadouts.A.tone,'bind');
+  assert.equal(save.equipment.tone,'bind');
+  g.applySave({...save,player:{...save.player,level:4}});
+  assert.equal(g.equipment.tone,'bind');
+});

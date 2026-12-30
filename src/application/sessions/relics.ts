@@ -1,5 +1,5 @@
 import type { Monster } from '../../data';
-const names = Object.freeze({blade:'残墨之刃 · 延迟斩',cloak:'萤火斗篷 · 夜光',brush:'破损画笔 · 临摹反击',
+const names = Object.freeze({blade:'残墨之刃 · 延迟斩',cloak:'萤火斗篷 · 夜光',brush:'临摹残页 · 临摹反击',
   ring:'回忆指环 · 濒死回溯',staff:'星辉法杖 · 火球三分'});
 type Relic = keyof typeof names;
 

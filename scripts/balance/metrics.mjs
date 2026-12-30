@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { combat, data, replay, range, rank } from './runtime.mjs';
+import { combat, data, replay, range } from './runtime.mjs';
 
 // Find the first non-critical double around the threshold of the live predicate.
 // Avoid a second table of finisher bonuses.
@@ -76,7 +76,7 @@ export function measure(trace, values, hp) {
 export function profiles(build, scene, hz = 60) {
   const traces = [],
     unique = new Map();
-  for (const brush of [-1, ...range(rank)]) {
+  for (const brush of [-1, ...data.BRUSH_SKILLS.keys()]) {
     const trace = replay(build, scene, { brush, hz });
     // An unchanged mask repeats with identical timing. Keep one shared trace for it.
     const basic = traces[0] ?? trace;

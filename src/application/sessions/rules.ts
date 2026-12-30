@@ -97,7 +97,6 @@ export type SkillKey = import('../../progression').SkillRankKey;
 export const SKILL_KEYS: readonly SkillKey[] = Object.freeze([
   'slash',
   'fire',
-  'rewrite',
   'jumpSlash',
   'starlight',
   'gust',

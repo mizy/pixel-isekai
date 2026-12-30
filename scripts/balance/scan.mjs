@@ -46,7 +46,7 @@ function stack(build) {
   const sets = [[], ['blade'], ['blade', 'brush']];
   return sets.map((relics) => {
     const runs = [0.99, 0].map((roll) =>
-      replay(build, scenes[1], { seconds: 10, relics, level: 10, slash: 3, power: 3, brush: 3, roll }),
+      replay(build, scenes[1], { seconds: 10, relics, level: 10, slash: 3, power: 3, brush: 0, roll }),
     );
     return runs.map((hits) => hits.reduce((sum, h) => sum + h.amount, 0) / 10);
   });
@@ -106,10 +106,10 @@ export function scan() {
             if (prev.dps > dps + 1e-9) regressions++;
           }
           prior.set(groupKey, here);
-          for (const brush of [-1, ...ranks]) {
-            if (slash + power + Math.max(brush, 0) > level - 1) continue;
+          for (const brush of [-1, ...data.BRUSH_SKILLS.keys()]) {
+            if (slash + power > level - 1 || (brush>=0 && !data.brushAvailable(level,data.BRUSH_SKILLS[brush]))) continue;
             loadouts++;
-            const isRef = level === 10 && slash === 3 && power === 3 && [3, -1].includes(brush);
+            const isRef = level === 10 && slash === 3 && power === 3 && [0, -1].includes(brush);
             const scores = {};
             for (const [i, scene] of scenes.entries()) {
               const v = result.scores[i][brush + 1];
@@ -153,7 +153,7 @@ export function scan() {
   for (const build of builds.filter((b) => b.refine === 2)) {
     const values = range(2).map((i) => rolls(build, i, powerOf(build, 10, 3, 3)));
     for (const scene of scenes.filter((s) => ['outside', 'far', 'long'].includes(s.key))) {
-      for (const brush of [-1, 3]) {
+      for (const brush of [-1, 0]) {
         const trace = replay(build, scene, { approach: true, brush });
         const first = trace.hits.slice(0, 3);
         approach.push({
@@ -171,8 +171,8 @@ export function scan() {
   const pairs = [],
     strict = [],
     closeStrict = [];
-  for (const a of reference.filter((r) => r.brush === 3))
-    for (const b of reference.filter((r) => r.brush === 3)) {
+  for (const a of reference.filter((r) => r.brush === 0))
+    for (const b of reference.filter((r) => r.brush === 0)) {
       if (a.key === b.key || a.refine !== b.refine) continue;
       const order = compare(vector(a), vector(b));
       if (order.pareto) pairs.push([a.key, b.key]);
@@ -224,7 +224,7 @@ export function scan() {
     regressions,
     boundary: levelBoundary(),
     fireball,
-    brush: ranks.map((r) => [barrier(r), combat.skillCooldownDuration('rewrite', r)]),
+    brush: data.BRUSH_SKILLS.map(t => [barrier(0,t), combat.skillCooldownDuration('rewrite', 0)]),
     pounce: data.WOLF_POUNCE.reach,
     wardTrials: wardMatrix(),
   };

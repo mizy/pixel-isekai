@@ -33,7 +33,7 @@ export type GearCard = Readonly<{
   speed: number;
   crit: number;
   damage: number;
-  family?: string;
+  family?: import('../../data').WeaponFamily;
   reach?: number;
   stroke?: Readonly<{ name: string; hint: string }>;
   option?: number;
@@ -81,6 +81,7 @@ export interface InventoryView {
     count: number;
     desc: string;
   }[];
+  brush?: Readonly<{ learned:boolean; mp:number; cooldown:number; stroke?:string }>;
   skills: readonly InventorySkillRow[];
   equips: readonly { slot: string; name: string; icon: number; desc: string; equipped?: boolean }[];
   stats: readonly { label: string; value: string }[];
@@ -128,7 +129,8 @@ export const INV_UI = Object.freeze({
   py: 4,
   pw: 468,
   ph: 262,
-  tabCount: 4,
+  tabCount: 5,
+  brush: (i: number): Rect => [215, 74 + i * 53, 248, 48],
   tab: (i: number): Rect => [10 + i * 65, 7, 64, 39],
   close: [405, 7, 64, 39],
   filter: (i: number): Rect => [12 + i * 46, 47, 45, 39],

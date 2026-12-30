@@ -3,7 +3,7 @@ import { createCpuArena } from '../../memory';
 import { createParticleCloud } from '../../effects';
 import { createPages } from './pages';
 import { equipmentMana } from './playerCreation';
-import { kitBonus, type Kit } from '../../data';
+import { brushAvailable, kitBonus, type Kit } from '../../data';
 import { skillUnlocked, type ProgressionSnapshot } from '../../progression';
 import {
   createBattleActions,
@@ -86,7 +86,8 @@ export function createFighter(build: Build, host: Host) {
   const pages = gear?.relics?.length ? createPages() : undefined;
   pages?.restore(gear?.relics);
   const {guard:armor,hp:equipmentHp} = kitBonus(gear?.kit);
-  const access = { level, sword: true, hasFireball: true, rewriteUnlocked: brush };
+  if (!brushAvailable(level, gear?.tone)) throw Error('Locked brush tone');
+  const access = { level, family: weapon.family, sword: true, hasFireball: true, rewriteUnlocked: brush };
   const activeSkillUnlocked = (id: ActiveSkillId) => skillUnlocked(ACTIVE_SKILL_RANK_KEY[id], access);
   const slots = build.skillSlots.length ? combatSlots(build.skillSlots) : [];
   if (

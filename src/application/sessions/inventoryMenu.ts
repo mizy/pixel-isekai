@@ -3,7 +3,7 @@ import { SKILL_MAX_RANK } from '../../progression';
 import {
   ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
-  BRUSH_TONES,COLOR, clothingBenefits, isReforgeAction, reforgeText, kitCost, armorStyle,
+  brushAvailable, WEAPON_BY_ID, BRUSH_TONES,COLOR, clothingBenefits, isReforgeAction, reforgeText, kitCost, armorStyle,
   SPEAR_SALVAGE, COPY_START,
   OUTFIT_BY_ID,
   SKILL_SLOT_LABELS,
@@ -70,13 +70,15 @@ export function createInventoryMenu(
             break;
           }
           const before=gear.read(), selected=gear.kitView(0).selected, section=session.skillSel;
-          if(section!==1&&section!==2)break;
+          const tab=session.panelTab;
+          const brushPage=tab===4 && action==='tone';
+          if(action==='tone' ? !brushPage : tab!==2 || (section!==1&&section!==2))break;
           const settle=()=>{
-            if(session.mode!=='panel'||session.panelTab!==2||session.skillSel!==section||
+            if(session.mode!=='panel'||session.panelTab!==tab||session.skillSel!==section||
               gear.read()!==before||gear.kitView(0).selected!==selected)return;
             if(weaponChangeBlocked(session))return session.setPanelMsg('请等连段结束再操作');
             if(action==='tone'||action==='saveA'||action==='saveB'||action==='useA'||action==='useB'){
-              if(selected!==8)return;
+              if(!brushPage && selected!==8)return;
               const key=action==='saveA'||action==='useA'?'A':'B';
               const saving=action==='saveA'||action==='saveB';
               const p=session.player;
@@ -86,15 +88,21 @@ export function createInventoryMenu(
               if(action==='tone'){
                 if(intent.kind!=='brushTone')return;
                 if(!session.flags.rewriteUnlocked)return session.setPanelMsg('先向艾拉学习像素改写');
+                if(!brushAvailable(p.level,intent.tone))return session.setPanelMsg('角色 Lv.'+BRUSH_TONES[intent.tone].level+' 解锁');
+                if(intent.tone===(before.equipment.tone??'neutral'))return;
                 if(!gear.setBrushTone(intent.tone))return;
               }else if(saving){
+                if(!before.equipment.weapon || before.equipment.sheathed)return session.setPanelMsg('请先持有并装备武器');
+                const access=skillAccess();
+                const blocked=prior.skillSlots.find(id=>!isSkillUnlocked(ACTIVE_SKILL_RANK_KEY[id],access));
+                if(blocked)return session.setPanelMsg(ACTIVE_SKILL_BY_ID[blocked].name+'不可用 · 请先调整技能');
                 if(!gear.setLoadout(key,prior.skillSlots))return session.setPanelMsg('请先持有并装备武器');
               }else{
                 if(!set)return session.setPanelMsg('配装 '+key+' 为空 · 请重新保存');
-                if(set.tone&&set.tone!=='neutral'&&!session.flags.rewriteUnlocked)
+                if(!brushAvailable(p.level,set.tone)||(set.tone&&set.tone!=='neutral'&&!session.flags.rewriteUnlocked))
                   return session.setPanelMsg('画笔未解锁 · 配装未变');
                 // Confirming the saved set draws its weapon. Check skills against that hand, before committing anything.
-                const access={...skillAccess(),sword:before.ownedWeapons.includes(set.weapon)};
+                const access={...skillAccess(),family:WEAPON_BY_ID[set.weapon].family,sword:before.ownedWeapons.includes(set.weapon)};
                 const missing=set.skills.find(id=>!isSkillUnlocked(ACTIVE_SKILL_RANK_KEY[id],access));
                 if(missing)return session.setPanelMsg(ACTIVE_SKILL_BY_ID[missing].name+'未解锁 · 配装未变');
                 if(!gear.useLoadout(key))return session.setPanelMsg('装备缺失 · 请重新保存配装 '+key);
@@ -305,6 +313,7 @@ export function createInventoryMenu(
   function skillAccess() {
     return {
       sword: session.equipment.sword && !session.equipment.sheathed,
+      family: session.equipment.weapon ? WEAPON_BY_ID[session.equipment.weapon]?.family : undefined,
       hasFireball: session.flags.fireLearned,
       rewriteUnlocked: session.flags.rewriteUnlocked,
       level: session.player.level,
@@ -341,7 +350,7 @@ export function createInventoryMenu(
     if (plan.kind === 'invalid') return false;
     session.focus.select('skill', index);
     if (plan.kind === 'fixed') {
-      session.setPanelMsg(SKILL_KEYS[index] === 'rewrite' ? '画笔独立使用，不占主动技能槽' : '基础斩击与被动技能固定在身上，不占主动技能槽');
+      session.setPanelMsg('基础斩击与被动技能固定在身上，不占主动技能槽');
       session.audio.play('menu');
       return false;
     }

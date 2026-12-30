@@ -342,7 +342,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   debugCameraClear(): void;
   debugTalk(id: string): void;
   debugObject(id: string): void;
-  debugPanel(tab: 0 | 1 | 2 | 3): void;
+  debugPanel(tab: 0 | 1 | 2 | 3 | 4): void;
   debugPause(sel?: number): void;
   debugClock(h: number): void;
   debugSetStage(stage: number): void;

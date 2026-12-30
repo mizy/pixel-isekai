@@ -10,7 +10,7 @@ function table(labels, rows) {
 }
 function choice(v) {
   return (
-    title(v.key) + ' · L' + v.level + ' 斩' + v.slash + ' 旧攻' + v.power + (v.brush < 0 ? ' 无盾' : ' 笔' + v.brush)
+    title(v.key) + ' · L' + v.level + ' 斩' + v.slash + ' 旧攻' + v.power + (v.brush < 0 ? ' 无盾' : ' ' + data.BRUSH_TONES[data.BRUSH_SKILLS[v.brush]].name)
   );
 }
 function characterReport({v2,kit}) {
@@ -61,7 +61,7 @@ function equipmentReport(a) {
     '常规打造花 8 金 2 凝胶。野外首领掉落及额外花 1 印记的定向打造只在末 960 桶抽取。等概率桶模型下稀有、史诗、传奇占 720、216、24 桶。每次淬炼消耗 1 印记，未达传奇时势函数 7−a−b/4−c/3 每次减少 1，满史诗再升传奇归零。全部合法分支最多 7 次，保留其余词条。强化两级共 12 金 2 凝胶，分解只返 1 凝胶，无法循环增殖。未估算自然通关耗时。',
     '### 旧档衣装、饰品、靴子和遗物（无衣裤加成）',
     '旧冒险装按持有加 10 生命，换回现代冲锋衣保留，双标记只加一次。生命上限 60+15×(等级−1)+持有加成，范围 '+range(passive.hp)+'。星辉护符令基础每秒回蓝从 '+passive.mp.join(' 提高到 ')+'。旅人靴与步法加算，速度为 (24 或 48) × (1 + 0.10×靴 + 0.06×步法) × 攻击中系数，系数为 0.55 或 1，范围 13.2–61.44 像素/秒。满步法穿靴相对增益为 0.10/1.18 ≈ 8.47%。同一支线二选一，独立核算，不假设能同时获得。星辉旅装为预留，王冠为任务凭证。',
-    '检查五件遗物的 '+relicMasks+' 种持有标记，不断言所有组合都能自然获得。残墨之刃与破损画笔共享一个延迟槽，延时 0.38 秒，分别按已结算伤害的 36% 与触发反击伤害的 75% 取整、保底 1，冷却 1.6 与 8 秒。刀与笔同时持有时每次直接普攻 +2。回忆指环回溯受可用历史帧限制，触发冷却 90 秒。星辉法杖在弹池足够时每 5 秒可将火球分三发，每发 ⌈0.52×基础火球⌉，范围 '+range(passive.staff)+'，不保证三发都命中。萤火斗篷仅提供夜光，不叠加旧冒险装生命。',
+    '检查五件遗物的 '+relicMasks+' 种持有标记，不断言所有组合都能自然获得。残墨之刃与临摹残页共享一个延迟槽，延时 0.38 秒，分别按已结算伤害的 36% 与触发反击伤害的 75% 取整、保底 1，冷却 1.6 与 8 秒。刀与笔同时持有时每次直接普攻 +2。回忆指环回溯受可用历史帧限制，触发冷却 90 秒。星辉法杖在弹池足够时每 5 秒可将火球分三发，每发 ⌈0.52×基础火球⌉，范围 '+range(passive.staff)+'，不保证三发都命中。萤火斗篷仅提供夜光，不叠加旧冒险装生命。',
     '### 基础与锻造武器明细',
     '以下每一行均经过存档规范化与装备恢复。命中帧来自贴身无盾，按三段顺序给出。results.json 的 equipment.weapons 另含逐段暴击阈值、距离、刺宽、位移、击退、硬直、顿帧、时长与上下界。',
     table(['武器','攻击加成','攻速','基础暴击','面板范围','跳斩','月牙斩','命中帧','周期帧'],weapons.map(w=>
@@ -70,7 +70,7 @@ function equipmentReport(a) {
 }
 
 export function report(a) {
-  const rows = a.reference.filter((r) => r.brush === 3 && r.refine === 2).sort((x, y) => y.dps - x.dps);
+  const rows = a.reference.filter((r) => r.brush === 0 && r.refine === 2).sort((x, y) => y.dps - x.dps);
   const fang = rows.find((r) => r.key.endsWith('/fang'));
   const bare = a.reference.find((r) => r.key === fang.key && r.brush < 0);
   const iron = rows.find((r) => r.key === 'iron_sword/2');
@@ -165,7 +165,7 @@ export function report(a) {
         fmt(bare.scores.far.ttk.mean) +
         ' 秒变为 ' +
         fmt(fang.scores.far.ttk.mean) +
-        ' 秒。固定 90 时单次预开 3 级画笔的击杀概率为 ' +
+        ' 秒。固定 90 时单次预开 均衡画法的击杀概率为 ' +
         pct(fang.scores.long.ttk.killChance) +
         '，若未打死，盾消失后无法继续命中，故无条件平均击杀时间无穷大。',
       '下面改用真实前踏与自动锁定。每一段开始前恢复指定距离，不计重整时间。命中与起手的距离不同。60 起手时，第一刺就会进入扑击范围。',
@@ -175,7 +175,7 @@ export function report(a) {
           .filter((r) => r.key === fang.key)
           .map((r) => [
             r.x,
-            r.brush < 0 ? '无' : '3',
+            r.brush < 0 ? '无' : '均衡',
             r.distances.map(fmt).join(' / '),
             r.hits.map((h, i) => (h ? i + 1 : '–')).join(' / '),
             r.safe,
@@ -183,7 +183,7 @@ export function report(a) {
             fmt(r.ttk.mean),
           ]),
       ),
-      '画笔只预开一次，假定有足够魔力且未被打破。等级 0 至 3 的屏障时间 / 冷却为 ' +
+      '画笔只预开一次，假定有足够魔力且未被打破。均衡、护身、控场的屏障时间 / 冷却为 ' +
         a.brush.map((v) => v.map(fmt).join('/')).join('、') +
         '。勾线仅延长前两刺。双刃泼彩改变第三段覆盖，固定朝前对背后 32 的次要目标，持盾双刃首 5 秒期望伤害 ' +
         fmt(rows.find((r) => r.key === 'gale_dualblade/2').scores.rear.five.mean) +
@@ -215,8 +215,7 @@ export function report(a) {
         a.groups.length +
         ' 种武器变体、斩击与旧攻点 0–' +
         a.rank +
-        '、无盾或画笔 0–' +
-        a.rank +
+        '、无盾或已达等级的三种画法' +
         '。再铸名称后的三项依次是额外攻击、攻速倍率的百分之一、暴击百分点。每把枪至多一个词条，学徒短剑不可强化。只使用等级减一的技能点预算，排除未解锁前的取得过程。共 ' +
         a.loadouts +
         ' 组，乘以 7 个场景共 ' +
@@ -291,9 +290,9 @@ export function report(a) {
       '## 回归与交叉验证',
       '离线执行 `node --test tests/integration/balance.test.mjs`。安装 Chrome 的机器可运行 `pnpm build && node tests/e2e/balance.mjs`，查看 `.verify/balance/chrome.json`。Chrome 对照使用独立上下文，按真实会话方法推进每一帧，以高血量目标保留整套连击，按实际暴击标签核对伤害。每档覆盖贴身、边界、超距、开盾、大小体型和火球。该测试验证固定输入的模型一致性，不测自然操作下的胜率。',
       '## 遗物对照与未覆盖项',
-      '下表只跑 L10 满三项、贴身、预开画笔的 10 秒木桩。每格分别是全普通与全暴击脚本的每秒输出，调用真实掉血结算和遗物延迟队列，未模拟反击。这两条轨迹不代表玩家平均输出。',
+      '下表只跑 L10 斩击与旧攻满级、贴身、预开画笔的 10 秒木桩。每格分别是全普通与全暴击脚本的每秒输出，调用真实掉血结算和遗物延迟队列，未模拟反击。这两条轨迹不代表玩家平均输出。',
       table(
-        ['配装', '无遗物', '残墨之刃', '残墨之刃与破损画笔'],
+        ['配装', '无遗物', '残墨之刃', '残墨之刃与临摹残页'],
         rows.map((r) => [r.name, ...r.stack.map((v) => v.map(fmt).join(' / '))]),
       ),
       '未知项包括完整敌方 AI 下的有效输出、吸收攻击后画笔联动的覆盖率、反复开盾与回蓝、剧情额外技能点、全部遗物和跨技能取消组合。',

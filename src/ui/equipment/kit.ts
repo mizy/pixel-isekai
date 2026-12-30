@@ -1,6 +1,6 @@
 import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
-import { isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,type BrushTone,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
+import { isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
 import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
@@ -40,8 +40,8 @@ const worn=(k:KitView)=>k.bag.armor===k.selected||k.bag.ring===k.selected;
 const current=(k:KitView)=>k.bag.items.find(i=>i.slot===k.selected);
 const visible=(k:KitView,v:InventoryView)=>k.bag.items.filter(i=>armorStyle(i.style)===(v.skillSel===1));
 const tune=(a:KitAction):a is HuntTune=>Object.hasOwn(HUNT_TUNES,a);
-const tones=Object.keys(BRUSH_TONES) as BrushTone[];
-const toneRect=(i:number):Rect=>[255+70*i,52,67,44];
+
+
 const sets={saveA:'保存 A',saveB:'保存 B',useA:'穿戴 A',useB:'穿戴 B'} as const;
 const setAction=(a:KitAction):a is keyof typeof sets=>Object.hasOwn(sets,a);
 const name=(a:KitAction)=>isReforgeAction(a)||a==='reforge'?'重铸':setAction(a)?sets[a]:tune(a)?'淬炼'+HUNT_TUNES[a]:a==='upgrade'||a==='temper'?'强化':a==='salvage'?'分解':a==='polish'||a==='weapon'?'淬炼':'打造 '+(a==='wear'||a==='lock'?'':clothingName(a));
@@ -105,10 +105,6 @@ export function kitClick(k:KitView,v:InventoryView,hit:Hit){
     return select(k.selected);
   }
   if(k.pending)return hit(confirm)?[{kind:'kitWork' as const,action:k.pending,confirm:true}]:select(k.selected);
-  if(k.selected===8){
-    const tone=tones.find((_,i)=>hit(toneRect(i)));
-    if(tone)return tone===(k.tone??'neutral')?[]:[{kind:'brushTone' as const,tone}];
-  }
   const b=buttons(k,v).find(b=>hit(b.r));
   return b&&!b.disabled?[{kind:'kitWork' as const,action:b.action,confirm:false}]:[];
 }
@@ -198,10 +194,8 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     return;
   }
   if(selected===8){
-    const tone=k.tone??'neutral',delta=BRUSH_TONES[tone];
-    tones.forEach((t,i)=>p.button(toneRect(i),(t===tone?'✓ ':'')+BRUSH_TONES[t].name));
-    const signed=(n:number)=>(n>0?'+':'')+n+'s';
-    p.label(tone==='neutral'?'画笔 · 标准屏障与定身':'画笔 · 屏障'+signed(delta.barrier)+'  定身'+signed(delta.stun),260,97,10,teal);
+    p.label('童年画笔  ·  '+BRUSH_TONES[k.tone??'neutral'].name,260,61,13,teal);
+    p.label('在顶部「画笔」页更换技能',260,83,10,muted);
     for(const [i,id] of (['A','B'] as const).entries()){
       const plan=k.loadouts?.[id];
       p.label(id+' '+(plan?BRUSH_TONES[plan.tone??'neutral'].name+' '+WEAPON_BY_ID[plan.weapon].name+(plan.serial?' #'+plan.serial:'')+' · 衣'+(plan.armor??'–')+' 裤'+(plan.ring??'–'):'未保存或装备缺失'),260,110+27*i,10,ink);

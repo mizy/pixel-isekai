@@ -71,6 +71,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   if (cursor(forge)&&cursor(hunt)) d.gearRolls=Object.freeze({forge,hunt});
   d.skillPoints = int(raw.skillPoints, 0, 0, 999);
   const sk = rec(raw.skills);
+  // Consume legacy paid ranks once. Re-reading the normalized save sees zero.
+  d.skillPoints = Math.min(999, d.skillPoints + int(sk.rewrite, 0, 0, 3));
   d.skills = {
     ...(sk.power ? {power: int(sk.power, 0, 0, 3)} : {}),
     ...(sk.guard ? {guard: int(sk.guard, 0, 0, 3)} : {}),
@@ -78,7 +80,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     fire: int(sk.fire, 0, 0, 3) satisfies number,
     ward: int(sk.ward, 0, 0, 3),
     step: int(sk.step, 0, 0, 3),
-    rewrite: int(sk.rewrite, 0, 0, 3),
+    rewrite: 0,
     jumpSlash: int(sk.jumpSlash, 0, 0, 3),
     starlight: int(sk.starlight, 0, 0, 3),
     gust: int(sk.gust, 0, 0, 3),

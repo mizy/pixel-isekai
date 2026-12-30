@@ -39,6 +39,27 @@ try{
     await page.waitForTimeout(750);
     const legacy=await read();
     assert.equal(legacy.tone,'neutral');
+    // Use real panel taps and the imported skill slots. No changes to the input save.
+    const skills=()=>page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return {points:g.skillPoints,slots:[...g.skillSlots],cd:g.player.skillCd.rewrite};
+    });
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.mode='panel';g.focus.select('panel',1);g.focus.select('skill',0);
+    });
+    const beforeSkills=await skills();
+    assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.buildInventory().skills.some(s=>s.id==='rewrite')),false);
+    await snap('skills');
+    await tap(302,26);
+    await snap('brush');
+    await tap(354,150);
+    assert.equal((await read()).tone,'shelter');
+    await tap(425,204);
+    assert.equal((await read()).tone,'bind');
+    await tap(293,96);
+    assert.equal((await read()).tone,'neutral');
+    assert.deepEqual(await skills(),beforeSkills);
     const open=async()=>{
       await page.evaluate(()=>{
         const g=window.__pixelIsekai.game;
@@ -47,10 +68,9 @@ try{
       await tap(304,233);
     };
     const confirm=async(x,y)=>{await tap(x,y);await tap(343,125)};
-    await open();
-    await tap(352,72);await confirm(303,185);
+    await tap(354,150);await open();await confirm(303,185);
     assert.equal((await read()).A,'shelter');
-    await tap(428,72);await confirm(405,185);
+    await tap(302,26);await tap(425,204);await open();await confirm(405,185);
     assert.equal((await read()).B,'bind');
     await snap('sets');
     await page.evaluate(()=>{window.writeNormally=Storage.prototype.setItem;
@@ -65,6 +85,8 @@ try{
       if(!g.debugLoadSlot(g.activeSlot))throw Error('reload');g.debugPlay()});
     await page.waitForTimeout(600);
     assert.equal((await read()).tone,'shelter');
+    // Imported saves can still have a cast on cooldown. Let the actual game clock expire it.
+    await wait(()=>!(window.__pixelIsekai.game.player.skillCd.rewrite>0));
     await page.locator('[data-act="brush"]').tap({timeout:4000});
     await wait(()=>window.__pixelIsekai.game.player.barrierT>0);
     await page.waitForTimeout(520);
@@ -80,6 +102,37 @@ try{
     await confirm(303,232);
     assert.match((await read()).msg,/脱离战斗/);
     assert.equal((await read()).tone,'bind');
+    // Controlled weapon award. The two swaps and installation use actual panel taps.
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      if(!g.debugLoadSlot(g.activeSlot))throw Error('reload');
+      g.debugPlay();g.fadeIn=0;
+      g.gear.collectHunt('hunting_bow','boss',()=>.999);
+      g.mode='panel';g.focus.select('panel',1);g.focus.select('skill',0);
+    });
+    await tap(202,120);await tap(289,185);
+    const state=()=>page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return [g.weaponDef()?.id,g.skillSlots[0],g.activeSkillUnlocked('crescent'),g.touchHudState().skills[0].locked];
+    });
+    assert.deepEqual(await state(),['apprentice_sword','crescent',true,false]);
+    for(const id of ['hunting_bow','apprentice_sword']){
+      const pos=await page.evaluate(id=>{
+        const g=window.__pixelIsekai.game;
+        g.focus.select('panel',2);g.focus.select('skill',0);
+        return g.buildInventory().choices.findIndex(c=>c.id===id);
+      },id);
+      assert.ok(pos>=0&&pos<10);
+      await tap(34+46*(pos%5),160+48*Math.floor(pos/5));
+      if(id==='hunting_bow')await snap('weapon-preview');
+      await tap(357,232);
+      assert.deepEqual(await state(),[id,'crescent',id==='apprentice_sword',id==='hunting_bow']);
+      if(id==='hunting_bow'){
+        await tap(106,26);await tap(202,120);await snap('paused');
+        await tap(356,185);
+        assert.deepEqual(await state(),[id,'crescent',false,true]);
+      }
+    }
     assert.deepEqual(errors,[]);
     console.log(width,JSON.stringify({active,changed,errors}));
   }catch(e){console.error(await read().catch(()=>null),errors);await snap('fail');throw e}

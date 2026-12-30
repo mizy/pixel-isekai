@@ -210,3 +210,45 @@ test('旧档画笔独立，保留其余位置和独立冷却，重复读写不�
     assert.equal(p.read(),before);
   }
 });
+
+test('童年画笔不占槽、不加点，旧改写等级只退一次，保留画法记录',async()=>{
+  const {normalizeSave}=await load('saves');
+  const {brushAvailable,BRUSH_SKILLS,brushTiming}=await load('data');
+  const access={...armed,level:8,rewriteUnlocked:true};
+  const p=createProgression();
+  const raw={...p.read(),version:8,player:{level:3},skills:{...p.read().skills,rewrite:2},
+    equipment:{tone:'bind'},skillPoints:3,skillCooldowns:{rewrite:3}};
+  const saved=normalizeSave(raw);
+  assert.equal(saved.skills.rewrite,0);
+  assert.equal(saved.skillPoints,5);
+  assert.equal(saved.skillCooldowns.rewrite,3);
+  assert.equal(saved.equipment.tone,'bind');
+  assert.equal(normalizeSave(saved).skillPoints,5);
+  assert.equal(normalizeSave({...raw,player:{level:4}}).equipment.tone,'bind');
+  p.restore(saved);
+  const before=p.read();
+  assert.equal(p.allocate('rewrite',access),'locked');
+  assert.equal(p.upgrade('rewrite',access).kind,'locked');
+  assert.equal(p.assign('rewrite',1,access).kind,'fixed');
+  assert.equal(p.read(),before);
+  assert.deepEqual([1,2,3,4].map(l=>BRUSH_SKILLS.filter(t=>brushAvailable(l,t)).length),[1,2,2,3]);
+  assert.ok(brushTiming(0,'bind').stun>brushTiming(0).stun);
+  assert.ok(brushTiming(0,'shelter').barrier>brushTiming(0).barrier);
+});
+
+test('换武器只暂停不兼容的槽位，通用防御与法术不受影响',()=>{
+  const p=createProgression();
+  const access={...armed,level:2,family:'spear',hasFireball:true};
+  p.assign('crescent',0,access);
+  p.assign('jumpSlash',1,access);
+  const saved=p.read();
+  for(const family of ['bow','fist','staff','spear','sword']){
+    const hand={...access,family};
+    assert.equal(skillUnlocked('crescent',hand),['sword','spear'].includes(family));
+    assert.equal(skillUnlocked('jumpSlash',hand),family!=='bow');
+    for(const key of ['parry','dodge','fire','gust','starlight'])assert.ok(skillUnlocked(key,hand));
+    if(family==='bow')assert.equal(p.assign('jumpSlash',2,hand).kind,'locked');
+  }
+  assert.equal(p.read(),saved);
+  assert.deepEqual(saved.skillSlots,['crescent','jump_slash','dodge']);
+});

@@ -73,7 +73,7 @@ export async function playBattle({
   // Jump is independent since 571e083. Exercise the legacy attack via the normal slot command.
   check('U starts with dodge and can equip jump slash after unlocking',await page.evaluate(()=>{
     const g=window.__pixelIsekai.game;
-    return g.skillSlots[2]==='dodge'&&g.assignSkillSlot(3,2)&&g.skillSlots[2]==='jump_slash';
+    return g.skillSlots[2]==='dodge'&&g.assignSkillSlot(g.buildInventory().skills.findIndex(s=>s.id==='jump_slash'),2)&&g.skillSlots[2]==='jump_slash';
   }),null);
   const jumpBefore = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
@@ -236,7 +236,8 @@ export async function playBattle({
   await shot('skills-panel-after');
   // v1.6：技能页切换 3 个技能槽 + 技能升级数值生效
   await page.evaluate(() => window.__pixelIsekai.game.debugGrantPoints(2));
-  for (let i = 0; i < 4; i++) await press('s', 140);
+  const starlightRow=await page.evaluate(()=>window.__pixelIsekai.game.buildInventory().skills.findIndex(s=>s.id==='starlight'));
+  for (let i = 0; i < starlightRow; i++) await press('s', 140);
   await press('3', 260);
   s = await state();
   check('v1.6 skill page assigns selected skill to slot 3 (U)', s.skillSlots[2] === 'starlight' && s.skillSlots.length === 3, s.skillSlots);
@@ -249,7 +250,6 @@ export async function playBattle({
     rank: window.__pixelIsekai.game.skills.fire,
     dmg: window.__pixelIsekai.game.fireballDamage(),
   }));
-  await press('w', 140);
   await press('w', 140);
   await press('Enter', 300);
   await press('Enter', 260);

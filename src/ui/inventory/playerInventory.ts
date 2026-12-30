@@ -69,7 +69,7 @@ export function inventorySkillRow(
     locked,
     rank,
     maxRank,
-    canUpgrade: !locked && points > 0 && rank < maxRank,
+    canUpgrade: extra.id !== 'rewrite' && !locked && points > 0 && rank < maxRank,
     ...extra,
   };
 }
@@ -196,10 +196,9 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const activeRow = (id: ActiveSkillId, desc: string): InventoryView['skills'][number] => {
     const def = ACTIVE_SKILL_BY_ID[id];
     const slot = facts.skillSlots.indexOf(id);
-    const cost = id === 'rewrite'
-      ? `${facts.touch ? '点画笔' : '画笔 F'} · 无需装槽 · ${def.mp} MP`
-      : slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
-    return inventorySkillRow(facts.skill(ACTIVE_SKILL_RANK_KEY[id]), def.name, def.icon, cost, desc, {
+    const cost = slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
+    return inventorySkillRow(facts.skill(ACTIVE_SKILL_RANK_KEY[id]), def.name, def.icon, cost,
+      (id==='jump_slash'||id==='crescent') ? def.unlockHint+' · '+desc : desc, {
       id,
       kind: 'active',
       equippedSlot: slot,
@@ -225,13 +224,6 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       facts.fireLearned
         ? `命中 ${facts.fireballDamage} 伤害（每级 +2）· 自动追踪锁定目标 · 冷却 ${facts.skillCooldown('fire').toFixed(1)}s`
         : '未学 · 去星辉魔法塔找露娜（免费）',
-    ),
-    activeRow(
-      'rewrite',
-      facts.rewriteUnlocked
-        ? `屏障${facts.rewriteBarrierDur.toFixed(1)}s 挡一次 · 定身${facts.rewriteStunDur.toFixed(1)}s · 冷却${facts.skillCooldown('rewrite').toFixed(1)}s` +
-          (stroke ? ` · 屏障期间${stroke.name}，${stroke.hint}` : '')
-        : '在西北遗迹拜访觉醒者·艾拉后解锁',
     ),
     activeRow(
       'jump_slash',
@@ -290,7 +282,6 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     preview: [
       `攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}`,
       `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}`,
-      '屏障、定身各 +0.4 秒',
       '落地伤害 +3',
       rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
       '路径伤害 +2',
@@ -301,6 +292,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     ][facts.skillSel],
     items: allItems.filter((it) => it.count > 0),
     skills,
+    brush:{ learned:facts.rewriteUnlocked, mp:ACTIVE_SKILL_BY_ID.rewrite.mp,
+      cooldown:facts.skillCooldown('rewrite'), stroke:stroke && stroke.name+' · '+stroke.hint },
     ...summary,
     grid,
     cursor: Math.min(facts.cursor ?? 0, Math.max(0, grid.length - 1)),

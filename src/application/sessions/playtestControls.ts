@@ -91,7 +91,7 @@ export function createPlaytestControls(
     }
   }
 
-  function debugPanel(tab: 0 | 1 | 2 | 3): void {
+  function debugPanel(tab: 0 | 1 | 2 | 3 | 4): void {
     session.focus.select('panel', tab);
     session.mode = 'panel';
   }

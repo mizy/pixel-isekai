@@ -304,12 +304,14 @@ test('装备页展示真实基础伤害和交易报价，切换持有武器不�
 });
 
 test('技能行保留装备槽和伤害文案，锁定、满级或无点数时不可升级', () => {
-  const { skills, hero } = inventory();
+  const { skills, hero, brush } = inventory();
   const fire = skills.find((row) => row.id === 'fire');
   const rewrite = skills.find((row) => row.id === 'rewrite');
   assert.deepEqual([fire.equippedSlot, fire.canUpgrade], [0, true]);
   assert.equal(fire.desc, '命中 12 伤害（每级 +2）· 自动追踪锁定目标 · 冷却 2.3s');
-  assert.deepEqual([rewrite.equippedSlot, rewrite.canUpgrade], [-1, false]);
+  assert.equal(rewrite,undefined);
+  assert.equal(brush.learned,false);
+  assert.ok(skills.every(row=>row.id!=='rewrite'));
   assert.equal(skills.find(s=>s.name==='疾风步·轻身').canUpgrade, false);
   for(const id of ['parry','dodge']) assert.equal(skills.find(s=>s.id===id).canUpgrade,true);
   assert.ok(inventory({ skillPoints: 0 }).skills.every((row) => !row.canUpgrade));

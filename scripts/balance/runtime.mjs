@@ -31,7 +31,9 @@ const cap = normalizeSave({
 });
 export const levels = cap.player.level;
 export const rank = SKILL_MAX_RANK;
-for (const k of ['slash', 'power', 'rewrite']) assert.equal(cap.skills[k], rank);
+for (const k of ['slash', 'power']) assert.equal(cap.skills[k], rank);
+assert.equal(cap.skills.rewrite, 0);
+assert.equal(cap.skillPoints, save.skillPoints + rank);
 export const range = (n) => Array.from({ length: n + 1 }, (_, i) => i);
 export const baseBuilds = data.WEAPONS.filter(w=>w.id===data.DEFAULT_WEAPON_ID||data.isForgeWeapon(w.id)).flatMap(({ id }) =>
   range(id === data.DEFAULT_WEAPON_ID ? 0 : data.MAX_REFINE).flatMap((refine) =>
@@ -108,7 +110,7 @@ export function replay(
     cooldowns = cds.reset(),
     actions = combat.createBattleActions();
   motion.face('right');
-  if (brush >= 0) motion.barrier(barrier(brush));
+  if (brush >= 0) motion.barrier(barrier(0, data.BRUSH_SKILLS[brush]));
   const target = { ...enemy(scene.kind), x: scene.x };
   const player = {
     level,
@@ -122,7 +124,7 @@ export function replay(
     actions,
     motion,
     cooldowns,
-    skills: { slash, power, rewrite: Math.max(0, brush) },
+    skills: { slash, power, rewrite: 0 },
     equipment: { sword: true },
     weaponDef: () => build.stats,
     activeMonsters: () => [target],

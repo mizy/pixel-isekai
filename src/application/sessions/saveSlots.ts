@@ -1,4 +1,4 @@
-import { clothingBenefits, INTERIORS,isInteriorId } from '../../data';
+import { brushAvailable, clothingBenefits, INTERIORS,isInteriorId } from '../../data';
 import { nearbySaveLanding } from './saveLanding';
 import { sessionPort } from './ports';
 import type { Dir, StrongholdSave } from '../../data';
@@ -118,7 +118,10 @@ export function createSaveSlots(
       if(it.kind==='herb' && timer) { it.herbActive=false; it.herbTimer=timer; }
     }
     session.pages.restore(data.pages,data.pageCooldowns);
-    session.gear.restore({ equipment: data.equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
+    // Preserve the saved A/B presets, but only activate a learned brush technique.
+    const equipment = brushAvailable(data.player.level,data.equipment.tone)
+      ? data.equipment : { ...data.equipment, tone: 'neutral' as const };
+    session.gear.restore({ equipment, ownedWeapons: data.ownedWeapons, levels: data.levels });
     session.progression.restore({
       level: data.player.level,
       exp: data.player.exp,

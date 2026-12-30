@@ -2,7 +2,7 @@ import { createPractice } from './practice';
 export { practiceAction, type PracticeAction } from './practice';
 import {
   readPractice, practiceGrowth, type PracticeHistory, type PracticeGrowth,
-  ACTIVE_SKILL_IDS,
+  ACTIVE_SKILL_IDS, fitsSkillWeapon, type WeaponFamily,
   ACTIVE_SKILL_RANK_KEY,
   DEFAULT_SKILL_SLOTS,
   combatSlots,
@@ -42,16 +42,17 @@ export function gainExperience(
 export type SkillRankKey = (typeof ACTIVE_SKILL_RANK_KEY)[ActiveSkillId] | 'slash' | 'ward' | 'step';
 export type SkillAccess = Readonly<{
   sword: boolean;
+  family?: WeaponFamily;
   hasFireball: boolean;
   rewriteUnlocked: boolean;
   level: number;
 }>;
 
 export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
+  const hand = access.sword ? access.family ?? 'sword' : undefined;
   switch (key) {
-    case 'slash':
-    case 'jumpSlash':
-      return access.sword;
+    case 'slash': return access.sword;
+    case 'jumpSlash': return fitsSkillWeapon('jump_slash', hand);
     case 'fire':
       return access.hasFireball;
     case 'rewrite':
@@ -61,7 +62,7 @@ export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
     case 'gust':
       return access.level >= 2;
     case 'crescent':
-      return access.sword && access.level >= 2;
+      return fitsSkillWeapon('crescent', hand) && access.level >= 2;
     case 'parry':
     case 'dodge':
     case 'step':
@@ -110,6 +111,7 @@ export function planSkillUpgrade(
   points: number,
   maxRank: number,
 ): SkillUpgradePlan {
+  if (key === 'rewrite') return { kind: 'locked', id: 'rewrite' };
   if (key !== 'power' && key !== 'guard' && !skillUnlocked(key, access)) return { kind: 'locked', id: activeSkill(key) };
   if (rank >= maxRank) return { kind: 'max' };
   if (points <= 0) return { kind: 'noPoints' };
