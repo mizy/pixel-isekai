@@ -1,0 +1,137 @@
+{
+  "note": "Original real game crops from four approximately 650ms-spaced snapshots; counts not exact game-frame timing or FPS. Mask invariant is separately exact in controlled painter proof. No image interpolation.",
+  "regions": {
+    "normal-844": {
+      "window-left": {
+        "box": [
+          263,
+          92,
+          308,
+          136
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          40,
+          38,
+          21
+        ],
+        "physicalPosition": [
+          73.28772442409593,
+          200.02693338397808
+        ]
+      },
+      "pinned": {
+        "box": [
+          314,
+          96,
+          381,
+          135
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          68,
+          68,
+          82
+        ],
+        "physicalPosition": [
+          73.28772442409593,
+          200.02693338397808
+        ]
+      },
+      "window-right": {
+        "box": [
+          540,
+          92,
+          590,
+          136
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          38,
+          36,
+          23
+        ],
+        "physicalPosition": [
+          73.28772442409593,
+          200.02693338397808
+        ]
+      }
+    },
+    "normal-568": {
+      "pinned": {
+        "box": [
+          193,
+          80,
+          245,
+          108
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          10,
+          0,
+          10
+        ],
+        "physicalPosition": [
+          72.8237399254502,
+          200.02313191530104
+        ]
+      },
+      "window-right": {
+        "box": [
+          384,
+          79,
+          417,
+          110
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          28,
+          32,
+          6
+        ],
+        "physicalPosition": [
+          72.8237399254502,
+          200.02313191530104
+        ]
+      }
+    },
+    "low-568": {
+      "pinned": {
+        "box": [
+          193,
+          80,
+          245,
+          108
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          20,
+          0,
+          10
+        ],
+        "physicalPosition": [
+          73.28772440920699,
+          200.0269342066405
+        ]
+      },
+      "window-right": {
+        "box": [
+          384,
+          79,
+          417,
+          110
+        ],
+        "differingPixelsComparedToFirst": [
+          0,
+          24,
+          26,
+          12
+        ],
+        "physicalPosition": [
+          73.28772440920699,
+          200.0269342066405
+        ]
+      }
+    }
+  }
+}

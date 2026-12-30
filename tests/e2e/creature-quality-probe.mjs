@@ -31,13 +31,28 @@ export async function lateSelfWindup(wait,record,phase){
 // A normal game route must load the new actual art source, not route-substitute
 // arbitrary bytes. The original images remain available on disk.
 export async function verifyAtelierTextures(page){
- if(!process.env.DOT_ATELIER_TEXTURES)return null;
- const art=await page.evaluate(()=>Object.fromEntries(['large_canvas','drawing_table'].map(id=>{
+ if(!process.env.DOT_ATELIER_TEXTURES&&!process.env.DOT_ATELIER_WALL_TEXTURES)return null;
+ const specs=[['large_canvas',198,174],['drawing_table',162,102]];
+ if(process.env.DOT_ATELIER_WALL_TEXTURES)specs.push(['window',102,105],['empty_frame',90,102],['pinned_studies',150,93],['paper_cabinet',126,144]);
+ const art=await page.evaluate(ids=>Object.fromEntries(ids.map(id=>{
   const img=window.__pixelIsekai.game.assets.atelier[id];
   return [id,{src:img.src,size:[img.naturalWidth,img.naturalHeight],complete:img.complete}];
- })));
- for(const [id,w,h] of [['large_canvas',198,174],['drawing_table',162,102]]){
+ })),specs.map(x=>x[0]));
+ for(const [id,w,h] of specs){
   assert.ok(art[id].complete);assert.ok(art[id].src.endsWith('/atelier-refinement-v2/'+id+'-v2.png'));assert.deepEqual(art[id].size,[w,h]);
  }
  return art;
+}
+// Real game route, no camera or time warp. A steady player may idle while
+// the scene's authored texture frames continue; unrelated pixels may animate.
+export async function sampleAtelierWallMotion(page,sceneSnap,key){
+ if(!process.env.DOT_ATELIER_WALL_TEXTURES)return;
+ let start;
+ for(let i=0;i<4;i++){
+  if(i)await page.waitForTimeout(650);
+  const shot=await sceneSnap(key+'-wall-motion-'+i);
+  assert.equal(shot.room,key);
+  if(!start)start=shot;
+  else assert.ok(Math.hypot(shot.at[0]-start.at[0],shot.at[1]-start.at[1])<1,'player moved during texture sample');
+ }
 }
