@@ -89,6 +89,7 @@ export interface SaveData {
   savedAt: number;
   slot: number;
   playTime: number;
+  worldProps?: readonly Readonly<{id:string} & ({gone:true}|{gone:false;x:number;y:number})>[];
   garden?: import('../../data').GardenSave;
   prologueSeen: boolean;
   prologueMode: 'none' | 'watched' | 'skipped';

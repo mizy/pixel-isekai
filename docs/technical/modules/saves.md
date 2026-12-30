@@ -92,3 +92,11 @@ equipment.tone 和 loadouts 各项的 tone 可省略，旧档按 neutral 处理�
 normalizeSave 把旧 skills.rewrite 的 0–3 点返还到 skillPoints（上限 999），再清零旧级别。存档保留合法画法 ID，应用层 applySave 将超出等级的当前画法退回均衡，保留配装记录和原冷却。
 
 `createMemorySlots(data)` 复用同一槽位校验与读写流程。每次独立创建，只写本局内存，销毁试验后不保留槽位。
+
+### 槽位恢复与主世界差异
+
+有效主档写入前尽量保留本槽上一份可读原文，键为原键加 `-previous`。主档损坏才尝试备份，读取不回写。不存在的主档和版本过新的主档不读取旧副本。删除同时清除两键。配额紧张时仅在原主档完整时允许释放备份再写，任意时点至少保留已有的一份可恢复数据。
+
+可选 `worldProps` 记录原物件破坏或木箱停稳后的坐标。旧档默认无差异。迁移只接受地图已有持久物件的标识、合法状态与界内位置。应用恢复时检查地形与其他物件重叠，非法位置退回原处。临时飞石、运动中位姿、部分耐久、元素计时和实体引用不写入。
+
+验证用 [ownership-recovery](../../../tests/e2e/ownership-recovery.mjs)。在项目根目录构建后执行 `node tests/e2e/ownership-recovery.mjs`，可追加构建输出路径。脚本使用独立 Chrome 上下文和受控角色，真实触屏保存与换装，刷新后检查锁定、技能和实例序号，再于页面启动前注入损坏主档，验证继续游戏与再次写入。结果留在 `.verify/ownership-recovery/receipt.json`，不代表自然掉落概率或物理设备性能。

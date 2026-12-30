@@ -5,30 +5,56 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const npcActivityPort = sessionPort(
-  ['garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['input','areas','mode','interact','sceneGeneration','garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
 export function createNpcActivity(
   session: ReturnType<typeof npcActivityPort>,
 ) {
-  function findInteractable(): Interactable | null {
-    const p = session.player;
-    let best: Interactable | null = null;
-    let bestD = Infinity;
-    for (const it of session.interactables) {
-      if (it.kind === 'herb' && !it.herbActive) continue;
-      const d = Math.hypot(it.x - p.x, it.y - p.y);
-      if (d <= it.r + 4 && d < bestD) {
-        best = it;
-        bestD = d;
-      }
+  type Offer=Readonly<Interactable>;
+  type Choice={target:Interactable;scene:number;epoch:number};
+  let offers=new WeakMap<Offer,Choice>();
+  const epoch=()=>session.input.cancelEpoch?.('e')??0;
+  function candidates(visit:(it:Interactable,distance:number)=>void) {
+    const p=session.player;
+    for(const it of session.interactables){
+      if(it.kind==='herb'&&!it.herbActive)continue;
+      const d=Math.hypot(it.x-p.x,it.y-p.y);
+      if(d<=it.r+4)visit(it,d);
     }
-    // A close page object should not lose to any ordinary object merely because its source is different.
-    // Preserve the old ordinary pick on exact ties and each owner's eligibility/radius.
-    const page = session.pages.nearest(p, session.capturedStrongholds().length, session.day, session.hours,
-      protectsStarterBridge(session.quest.stage, session.flags.firstKill));
-    return page && Math.hypot(page.x - p.x, page.y - p.y) < bestD ? page : best;
+    const page=session.pages.nearest(p,session.capturedStrongholds().length,session.day,session.hours,
+      protectsStarterBridge(session.quest.stage,session.flags.firstKill));
+    if(page)visit(page,Math.hypot(page.x-p.x,page.y-p.y));
+  }
+  function nearbyInteractions():readonly Offer[]{
+    offers=new WeakMap();
+    const options:{offer:Offer;distance:number}[]=[];
+    if(session.mode==='play'&&session.areas.id()==='world')candidates((target,distance)=>{
+      const offer=Object.freeze({...target});
+      offers.set(offer,{target,scene:session.sceneGeneration(),epoch:epoch()});
+      options.push({offer,distance});
+    });
+    return Object.freeze(options.sort((a,b)=>a.distance-b.distance).map(o=>o.offer));
+  }
+  function selectInteraction(offer:Offer):boolean{
+    const entry=offers.get(offer);
+    if(!entry)return false;
+    offers=new WeakMap();
+    if(entry.epoch!==epoch()||entry.scene!==session.sceneGeneration()||session.mode!=='play'||session.areas.id()!=='world')return false;
+    let valid=false;
+    candidates(it=>{
+      if((it===entry.target||it.id.startsWith('page_'))&&it.id===offer.id&&it.label===offer.label)valid=true;
+    });
+    if(!valid)return false;
+    session.interact(entry.target);
+    return true;
+  }
+  function findInteractable():Interactable|null{
+    let best:Interactable|null=null;
+    let distance=Infinity;
+    candidates((target,d)=>{if(d<distance){distance=d;best=target}});
+    return best;
   }
 
   const navigation = {
@@ -76,7 +102,7 @@ export function createNpcActivity(
     session.residents.pick(n, session.hours, navigation);
   }
   return {
-    findInteractable,
+    nearbyInteractions,selectInteraction,findInteractable,
     updateNpcs,
     pickNpcTarget,
   };

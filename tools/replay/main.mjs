@@ -307,7 +307,7 @@ canvas.ondblclick = () => {
 new ResizeObserver(() => render()).observe(canvas);
 const example = new URLSearchParams(location.search).get('example');
 const cases = ['novice', 'human', 'expert'];
-const path = cases.includes(example)
+const path = example === 'latest' ? '/.verify/arena/latest.replay.json' : cases.includes(example)
   ? '/.verify/simulation/reaction/00' + cases.indexOf(example) + '.replay.json'
   : ['formation', 'squad', 'bosses', 'physics', 'stone', 'hammer', 'knight'].includes(example)
     ? '/.verify/simulation/' + example + '/000.replay.json'

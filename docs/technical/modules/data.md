@@ -184,3 +184,7 @@ STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局
 ## 童年画笔与技能
 
 通过 fitsSkillWeapon(id, family) 检查武器条件。BRUSH_SKILLS 按画法展示顺序排列，brushAvailable(level, tone) 查询等级条件，不改变角色。
+
+### 主世界物件标识
+
+`worldPropKey` 以 `WORLD_PROPS` 中物件类型和初始地图坐标生成持久键。移动后的落点和每次场景分配的编号均不参与键生成。调整原始布置时需要保留键或提供旧键迁移。

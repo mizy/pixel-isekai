@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "crossroads",
+      "name": "林道十字路",
+      "type": "district",
+      "seed": 175,
+      "rows": [
+        ".............",
+        "......#......",
+        "......#......",
+        "....+.#.+....",
+        ".###########.",
+        "......#......",
+        "......#......",
+        "......#......",
+        "............."
+      ]
+    },
+    {
+      "id": "bar",
+      "type": "texture",
+      "name": "醉月鹿吧台",
+      "source": "public/assets/ai/interiors/moon-deer/bar_counter.webp",
+      "w": 300,
+      "h": 162,
+      "anchor": [
+        150,
+        156
+      ],
+      "density": 3,
+      "origin": "moon-deer/room-art.json#bar_counter"
+    }
+  ]
+}

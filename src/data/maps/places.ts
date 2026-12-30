@@ -25,6 +25,9 @@ export const WORLD_PROPS = freezeData([
   {kind:'jar', x:3100, y:2670},
   {kind:'coil', x:3100, y:2700},
 ] as const satisfies readonly import('../balance/physics').BodyPlacement[]);
+export function worldPropKey(origin:typeof WORLD_PROPS[number]){
+  return origin.kind+'@'+origin.x+','+origin.y;
+}
 export const TILE_METERS = 8;
 export const PAGE_TILES = 96;
 export const MAP_PAGES = 4;

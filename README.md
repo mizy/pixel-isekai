@@ -1,5 +1,7 @@
 # 像素尽头 · Pixel's End（v1.15.8 · 守住这一页）
 
+[开发接手](STATUS.md) · [长期路线](ROADMAP.md) · [执行清单](TODO.md) · [能力矩阵](benchmarks/MATRIX.md) · [架构决策](docs/decisions/README.md)
+
 本地基础版用 `pnpm dev` 启动。B 打开行囊，装备页 R 卸下或装备武器，角色页 A / D 和技能页 Enter 先预览再确认，X 撤销。详见[玩家指南](docs/design/player-guide.md)。
 
 在这款 PixiJS 8、WebGPU 和 TypeScript 制作的俯视角冒险游戏中，一位插画师掉进自己从少年时代画到今天的晨星镇。带着现代冲锋衣从零开始，在公会接委托，学习画术，探索腐朽地牢。第一章后从星界传送门前往失色河谷，找到断剑与遗忘画室，决定被擦掉的角色的命运。

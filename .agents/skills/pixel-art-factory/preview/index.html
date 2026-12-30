@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>像素尽头 · 美术工厂</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #f4efe5;
+        background: #10161e;
+        font: 14px system-ui;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 5px;
+        padding: 5px max(10px, env(safe-area-inset-left)) 5px max(10px, env(safe-area-inset-right));
+      }
+      header,
+      footer {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      b {
+        letter-spacing: 0.12em;
+        color: #efd19a;
+        margin-right: auto;
+        white-space: nowrap;
+      }
+      select,
+      button {
+        padding: 0 12px;
+        min-height: 44px;
+        max-width: 27vw;
+        font: inherit;
+        border: 1px solid #3b4d58;
+        color: inherit;
+        background: #1c2934;
+        border-radius: 8px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.35;
+      }
+      button[aria-pressed='true'] {
+        color: #203239;
+        background: #9ee5cc;
+      }
+      main {
+        min-height: 0;
+        position: relative;
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(ellipse at 50% 75%, #304852, #18252f 75%);
+        border-radius: 10px;
+      }
+      input {
+        width: 0;
+        flex: 1;
+        accent-color: #9ee5cc;
+        min-height: 42px;
+      }
+      output {
+        font: 12px monospace;
+        color: #b2d6df;
+      }
+      #live-clip {
+        width: min(28vw, 21ch);
+        color: #9ee5cc;
+        font: 12px monospace;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      small {
+        position: absolute;
+        left: 14px;
+        top: 12px;
+        color: #a8c3cc;
+        pointer-events: none;
+      }
+      @media (max-width: 690px) {
+        b {
+          font-size: 0;
+        }
+        b:after {
+          content: '工厂';
+          font-size: 13px;
+        }
+        select,
+        button {
+          padding: 0 6px;
+          font-size: 13px;
+        }
+        small {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>像素尽头 · 美术工厂</b
+      ><select aria-label="资源" id="asset"></select
+      ><select id="clip" aria-label="动作"></select
+      ><code id="live-clip" aria-label="实战动作" hidden></code
+      ><button id="duel">实战回放</button><button id="bones">关节</button>
+    </header>
+    <main><canvas></canvas><small id="status">载入纹理…</small></main>
+    <footer>
+      <button id="play">暂停</button><button id="step">逐帧</button
+      ><input id="time" type="range" aria-label="动作进度" min="0" max="1000" /><output></output
+      ><button id="speed">1×</button>
+    </footer>
+    <script type="module" src="./viewer.mjs"></script>
+  </body>
+</html>

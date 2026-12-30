@@ -96,6 +96,7 @@ function menu() {
     gear,
     progression,
     weaponChoice: 1,
+    submitTrade: run => run(),
     get equipment() {
       return gear.read().equipment;
     },

@@ -205,9 +205,18 @@ export function createBattlePhysics<T extends Target, A>(
     scene.remove(ref);
     return false;
   }
-  function use(mode: PropAction, p: Point, aim: Aim, solid: Solid, credit: A) {
+  const verbs=Object.freeze(['kick','throw'] as const);
+  function propOptions(p: Point,solid: Solid) {
+    const ref=scene.nearest(p,reach,solid);
+    if(!ref)return;
+    const body=scene.get(ref);
+    if(!body)return;
+    return Object.freeze({body,verbs});
+  }
+  function use(mode: PropAction, p: Point, aim: Aim, solid: Solid, credit: A, expected?:number) {
+    if(!verbs.includes(mode))return false;
     const ref = scene.nearest(p, reach, solid);
-    return !!ref && send(ref, aim, credit, mode);
+    return !!ref && (expected===undefined||expected===ref.id) && send(ref, aim, credit, mode);
   }
   return Object.freeze({
     reserve,
@@ -216,9 +225,9 @@ export function createBattlePhysics<T extends Target, A>(
     launch,
     use,
     planProp,
+    propOptions,
     observe(p: Point, solid: Solid) {
-      const ref = scene.nearest(p, reach, solid);
-      return ref && scene.get(ref);
+      return propOptions(p,solid)?.body;
     },
     canUse: (p: Point, solid: Solid) => !!scene.nearest(p, reach, solid),
     read: scene.read,

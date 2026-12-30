@@ -27,7 +27,7 @@ export const anchorActionsPort = sessionPort(
   ['pages','quest', 'tide', 'occupation', 'camera', 'world', 'motion', 'player', 'flags', 'worldClock',
     'inventory', 'progression', 'strongholds', 'audio', 'monsters', 'openSpawnPos', 'cam',
     'input', 'addToast', 'pressed', 'saveNow', 'vitals', 'items', 'markExplored',
-    'reconcileProgress', 'capturedStrongholds', 'transact', 'burst', 'absTime', 'supplyWait',
+    'reconcileProgress', 'capturedStrongholds','submitTrade', 'transact', 'burst', 'absTime', 'supplyWait',
     'economy', 'teleportTargets', 'waitingForPond', 'doTeleport', 'repairStronghold',
     'anchorRowAction', 'anchorPrimary', 'anchorSupply', 'anchorView', 'nextTideAbsTime',
     'startTide', 'fortifyStronghold', 'captureStronghold', 'suppressAroundStronghold'],
@@ -371,7 +371,10 @@ export function createAnchorActions(
   }
 
   function repairStronghold(id: StrongholdId, material = false): void {
-    session.anchorMsg = session.transact({ kind: 'repair', material }, id);
+    const anchor=session.anchorId;
+    session.submitTrade(()=>{
+      if(session.anchorId===anchor)session.anchorMsg=session.transact({kind:'repair',material},id);
+    });
   }
 
   function anchorSupply(id: StrongholdId): void {

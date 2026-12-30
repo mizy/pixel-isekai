@@ -125,7 +125,9 @@ try{
   const g=window.__pixelIsekai.game;
   for(const id of ['mira','luna','geln']){
     g.debugPlay();
-    g.interact(g.interactables.find(it=>it.id==='npc_'+id));
+    const target=g.interactables.find(it=>it.id==='npc_'+id);
+    g.debugWarp((target.x-8)/16,(target.y-8)/16);
+    g.interact(target);
     if(!g.pages.has('bond_'+id+'_1'))return false;
     g.debugPlay();
   }

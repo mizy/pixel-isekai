@@ -166,7 +166,9 @@ export function createEquipment() {
   function setLoadout(key:'A'|'B',skills:readonly ActiveSkillId[]){
     const e=state.equipment;
     if(!e.weapon||e.sheathed)return false;
-    const item={tone:e.tone??'neutral',weapon:e.weapon,serial:e.copies?.selected??e.finds?.selectedSerial,skills,armor:e.kit?.armor,ring:e.kit?.ring};
+    const serial=e.copies?.selected??e.finds?.selectedSerial;
+    const base=serial===undefined&&isHuntWeapon(e.weapon);
+    const item={tone:e.tone??'neutral',weapon:e.weapon,...(base?{base:true as const}:{}),serial,skills,armor:e.kit?.armor,ring:e.kit?.ring};
     const loadouts=readLoadouts({...e.loadouts,[key]:item},state.ownedWeapons,e);
     if(!loadouts?.[key])return false;
     equip({loadouts});return true;

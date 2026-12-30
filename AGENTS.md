@@ -2,6 +2,14 @@
 
 新增玩法或拆分系统前，先按[核心设计原则](docs/design/game-spec.md#核心设计原则)检查玩家获得的选择和已有规则的复用方式。能组合实现就不新增独立系统。
 
+## 新会话与交接
+
+1. 先读 [STATUS](STATUS.md)，按任务查 [长期方向](ROADMAP.md)、[唯一清单](TODO.md) 和 [能力矩阵](benchmarks/MATRIX.md)。用 `pnpm status` 核实本地状态，保护其他会话未提交成果。
+2. 用户当前指示优先。按[任务路由](docs/README.md#按任务选工具)只读相关工具和模块契约。跨域变更先查[架构决策](docs/decisions/README.md)，新决策记录取舍与验证，旧记录留存。
+3. 先复现，再小步实现，跑对应正反例。明确标注操作环境、证据路径与未知项。公共工具复用游戏公开规则，正式运行时不得反向依赖工具。
+4. `pnpm benchmark gaps` 查看快照，`pnpm benchmark regression` 对照同口径全量结果。仅用已审查的全量报告更新矩阵。失败先查证据，不降阈值。工具测试随 `pnpm test` 执行。
+5. 更新唯一执行清单与受影响的权威原文。阶段或职责变化才改 STATUS。不得因文档或工具说明自行授权发布、委派或定时任务。
+
 ## 游戏 UI
 
 - 后续所有游戏 UI 参考 Apple [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/) 和 [Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls/)，遵循[项目交互规范](docs/design/game-ui.md)。优先模拟手机横屏，保留像素美术与键鼠操作。验收检查实际触控尺寸、安全区、可读性、反馈和误触恢复。

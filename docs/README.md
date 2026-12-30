@@ -41,3 +41,23 @@
 ## 历史与追溯
 
 [归档索引](archive/README.md)收录旧方案、制作样板、测试记录与当时的决策。历史数字只适用于记录中的版本。旧稿由固定提交追溯，不在当前目录保留平行方案。
+
+## 按任务选工具
+
+从[当前状态](../STATUS.md)和[能力矩阵](../benchmarks/MATRIX.md)定位问题。只读对应入口和关联原文。跨域结论进入[架构决策](decisions/README.md)，外部资料与推导见[研究](research/README.md)和[数学](mathematics/README.md)。
+
+|入口|用途|
+|---|---|
+|[玩法设计](../.agents/skills/pixel-game-design/SKILL.md)|评审新玩法、成长、职业组合或两章范围，确定玩家选择与规则复用|
+|[技术架构](../.agents/skills/pixel-architecture/SKILL.md)|拆分模块、评审依赖与生命周期或记录架构决策|
+|[统一世界规则](../.agents/skills/pixel-world-rules/SKILL.md)|实现实体、材质反应、物理接触和来源无关的统一游戏规则|
+|[战斗与表现](../.agents/skills/pixel-combat/SKILL.md)|处理战斗命中、消耗、连段、盾反、技能取消和表现时钟|
+|[角色智能](../.agents/skills/pixel-ai/SKILL.md)|调整 NPC 感知、人格、效用决策、记忆或战斗策略|
+|[AI 仿真竞技场](../.agents/skills/pixel-ai-arena/SKILL.md)|配置单挑、队伍、混战、跨地图对战和确定性回放|
+|[数值验证](../.agents/skills/pixel-balance/SKILL.md)|评估装备收益、伤害边界、掉落期望与异常组合|
+|[世界观与剧情](../.agents/skills/pixel-worldbuilding/SKILL.md)|设计区域、两章剧情、角色动机与选择延续|
+|[横屏交互](../.agents/skills/pixel-ui/SKILL.md)|设计和验收 HUD、行囊、触控操作与移动端布局|
+|[工程交付](../.agents/skills/pixel-delivery/SKILL.md)|运行项目门禁、核验生产构建、检查版本与部署证据|
+|[美术工厂](../.agents/skills/pixel-art-factory/SKILL.md)|分件、骨骼、动作、纹理与审片|
+|[能力评测](../.agents/skills/pixel-benchmark/SKILL.md)|评测场景、反例、快照与退化|
+|[内容生产](../.agents/skills/pixel-content-production/SKILL.md)|按现有接口接入装备、怪物、任务和场景|

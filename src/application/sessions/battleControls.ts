@@ -339,8 +339,11 @@ export function createCombatInput(session: FighterPort<
   function useProp(mode: import('../../combat').PropAction,aim?:import('../../world').Point) {
     if(!canUseProp())return false;
     const credit={owner:session.physicsOwner,practice:practiceAction('weapon')};
+    const solid=session.activeCollision().isSolidAt;
+    const option=session.physics.propOptions(session.player,solid);
+    if(!option?.verbs.includes(mode))return false;
     const direction=propAim(session.lockTarget);
-    if(!session.physics.use(mode,session.player,aim ? {...direction,target:aim} : direction,session.activeCollision().isSolidAt,credit))
+    if(!session.physics.use(mode,session.player,aim ? {...direction,target:aim} : direction,solid,credit,option.body.id))
       return false;
     session.faceLock();
     if(mode==='throw')session.motion.cast(.28);

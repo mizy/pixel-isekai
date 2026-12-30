@@ -13,7 +13,7 @@ export const movementPort = sessionPort(
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
     'stepBonus', 'mpRegenRate', 'onNewDay', 'tickPlayerTimers', 'updateStrongholdEconomy',
-    'updateTides', 'drinkPotion', 'findInteractable', 'interact', 'updateCombat',
+    'updateTides', 'drinkPotion', 'nearbyInteractions', 'selectInteraction', 'updateCombat',
     'handleCombatInputs', 'movePlayer', 'guardWorldEdge', 'updateExploration', 'updateNpcs',
     'updateMonsters', 'updatePickups', 'updateProjectiles', 'debugCamPos', 'dungeonExitPrompt',
     'exitDungeon', 'updateDungeonMonsters'],
@@ -78,12 +78,14 @@ export function createMovement(
 
   // One context-sensitive action. Tap on release, or throw as soon as
   // the hold threshold is reached. Only a continuous press may complete.
-  let held: {scene:typeof session.physics; epoch:number; tick:number; seconds:number}|undefined;
+  let held: {target:number;scene:typeof session.physics; epoch:number; tick:number; seconds:number}|undefined;
   function propGesture(dt:number,pressed=false) {
     const epoch=session.input.cancelEpoch?.('e') ?? 0;
-    if(pressed)held={scene:session.physics,epoch,tick:session.simTick,seconds:0};
+    if(!pressed&&!held)return;
+    const target=session.physics?.propOptions(session.player,session.activeCollision().isSolidAt)?.body.id;
+    if(pressed)held=target===undefined?undefined:{target,scene:session.physics,epoch,tick:session.simTick,seconds:0};
     if(!held)return;
-    if(held.scene!==session.physics || held.epoch!==epoch || session.simTick-held.tick>1 || !session.canUseProp?.()) {
+    if(held.target!==target || held.scene!==session.physics || held.epoch!==epoch || session.simTick-held.tick>1 || !session.canUseProp?.()) {
       held=undefined;
       return;
     }
@@ -160,9 +162,9 @@ export function createMovement(
     if(undoWound())return;
     // 交互
     if (session.pressed('e') || session.pressed('space')) {
-      const target = session.findInteractable();
+      const target = session.nearbyInteractions()[0];
       if (target) {
-        session.interact(target);
+        if (!session.selectInteraction(target)) return;
         if(interiorAtDoor(target.id))return;
         if (session.mode !== 'play') return;
       } else propGesture(dt,true);

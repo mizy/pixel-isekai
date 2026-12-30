@@ -302,3 +302,19 @@ test('已满时拒绝预留且不花费资源，取消释放名额，销毁后�
   assert.equal(g.player.skillCd.stone, 0);
   assert.equal(g.pendingSkill, null);
 });
+
+test('薇拉和主角的踢石、投掷采用相同接触、伤害和位移规则', () => {
+  for (const action of ['kick', 'throw']) {
+    function outcome(type) {
+      const spec = scenario(action);
+      spec.units[0].type = type;
+      const { replay } = sim.run(spec, { replay: true });
+      const contacts = replay.events.filter(e => e.kind === 'physical');
+      assert.equal(contacts.length, 1);
+      const target = decode(replay).seek(hz - 1)[1];
+      assert.ok(target.x > x + 60);
+      return [contacts[0].value, replay.result.units[1].taken, target.x, target.y];
+    }
+    assert.deepEqual(outcome('npc:vera'), outcome('hero'));
+  }
+});

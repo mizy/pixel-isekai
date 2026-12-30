@@ -22,7 +22,7 @@ export function brushTiming(rank:number,tone:BrushTone='neutral'){
 }
 
 export type Loadout=Readonly<{
-  tone?:BrushTone;weapon:WeaponId;serial?:number;armor?:number;ring?:number;skills:readonly ActiveSkillId[];
+  tone?:BrushTone;weapon:WeaponId;base?:true;serial?:number;armor?:number;ring?:number;skills:readonly ActiveSkillId[];
 }>;
 export type Loadouts=Readonly<Partial<Record<'A'|'B',Loadout>>>;
 type Bag={kit?:Kit;copies?:WeaponCopies;finds?:WeaponFinds};
@@ -36,15 +36,16 @@ export function readLoadouts(raw:unknown,owned:readonly WeaponId[],bag:Bag):Load
     const {weapon,serial,armor,ring,tone}=entry;
     if(tone!==undefined&&!isBrushTone(tone))continue;
     if(!isWeaponId(weapon)||!owned.includes(weapon))continue;
+    if(entry.base!==undefined && (entry.base!==true || serial!==undefined))continue;
     if(serial!==undefined){
       if(weapon==='traveler_spear'?!bag.finds?.instances?.some(w=>w.serial===serial):
         !bag.copies?.items.some(w=>w.serial===serial&&w.id===weapon))continue;
-    }else if(isHuntWeapon(weapon))continue;
+    }else if(isHuntWeapon(weapon)&&entry.base!==true)continue;
     if(armor!==undefined&&!bag.kit?.items.some(i=>i.slot===armor&&armorStyle(i.style)))continue;
     if(ring!==undefined&&!bag.kit?.items.some(i=>i.slot===ring&&!armorStyle(i.style)))continue;
     const skills=combatSlots(entry.skills);
     if(skills.length!==entry.skills.length||skills.some((id,i)=>entry.skills[i]!==id))continue;
-    out[key]=Object.freeze({...(tone&&{tone}),weapon,serial,armor,ring,skills:Object.freeze(skills)});
+    out[key]=Object.freeze({...(tone&&{tone}),weapon,...(entry.base?{base:true as const}:{}),serial,armor,ring,skills:Object.freeze(skills)});
   }
   if(out.A||out.B)return Object.freeze(out);
 }

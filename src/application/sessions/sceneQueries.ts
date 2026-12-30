@@ -1,4 +1,3 @@
-import { WORLD_PROPS } from '../../data';
 import { present } from './battleFeedback';
 import { releaseAll } from './cleanup';
 import { createBattlePhysics, createCasting, createFlight } from '../../combat';
@@ -8,7 +7,7 @@ import { HudView } from './rules';
 import { createSnapshotReader, type SceneSnapshot, type SceneSnapshotId } from '../../scenes';
 
 export const sceneQueriesPort = sessionPort(
-  ['progression','areas', 'pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
+  ['propHistory','progression','areas', 'pages', 'audio', 'jump', 'dash', 'monsterId', 'actions', 'occupation', 'camera', 'world',
     'saveImport', 'drops', 'respawnCanvas', 'conversation', 'combatEvents', 'clearMonsterFrames',
     'entities', 'disposePlayer', 'suppressImpacts', 'particles', 'arcFx', 'floaters',
     'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'activeSceneId', 'simTick', 'time',
@@ -118,10 +117,13 @@ export function createSceneQueries(
       session.offCharge();
       session.casting.dispose();
       session.physics?.dispose();
-      // Transient scene entities never modify the terrain or an old save.
-      session.physics = session.areas?.id() === 'world'
-        ? createBattlePhysics(WORLD_PROPS, {ground:session.world.tileKindAt})
+      // The scene owns its listeners and clears them on dispose.
+      const props=session.areas?.id()==='world'
+        ? session.propHistory.placements((x,y,r)=>session.world.circleBlocked(x,y,r)):undefined;
+      session.physics = props
+        ? createBattlePhysics(props.values, {ground:session.world.tileKindAt})
         : createBattlePhysics();
+      props?.bind(session.physics);
       session.flight.dispose();
       session.casting = createCasting();
       session.offCharge = session.casting.onEnd(session.particles.stopCharge);

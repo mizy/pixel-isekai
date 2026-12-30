@@ -10,7 +10,7 @@ import {
   EXPLORE_GRID,
   isOutfitId,isInteriorId,
   isWeaponId, weaponFinds, weaponCopies, readKit,
-  MAP_TILES,
+  WORLD_PROPS, worldPropKey, MAP_TILES,
   MAX_REFINE, FORGE_WEAPON_IDS,
   POI_BY_ID, FOREST_TRAVELER_ID, forestTravelerOutcome,
   STABILITY_MAX,
@@ -45,6 +45,22 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.version = SAVE_VERSION;
   d.savedAt = int(raw.savedAt, Date.now(), 0);
   d.playTime = num(raw.playTime, 0, 0, 1e9);
+  if(Array.isArray(raw.worldProps)){
+    const entries=raw.worldProps.slice(0,WORLD_PROPS.length).map(rec);
+    const changes:NonNullable<typeof d.worldProps>[number][]=[];
+    for(const p of WORLD_PROPS){
+      if(p.kind==='stone')continue;
+      const id=worldPropKey(p);
+      const value=entries.find(e=>e.id===id);
+      if(value?.gone===true)changes.push({id,gone:true});
+      else if(value?.gone===false&&p.kind==='crate'){
+        const {x,y}=value;
+        if(typeof x==='number'&&typeof y==='number'&&x>=0&&y>=0&&x<MAP_TILES*TILE&&y<MAP_TILES*TILE)
+          changes.push({id,gone:false,x,y});
+      }
+    }
+    if(changes.length)d.worldProps=changes;
+  }
   const garden = normalizeGarden(raw.garden);
   if (garden) d.garden = garden;
   d.prologueMode =

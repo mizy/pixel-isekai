@@ -11,6 +11,8 @@ export function createSlotStore(storage: () => SlotStorage | null, active = () =
     return `${KEY_PREFIX}${i}`;
   }
 
+  function backupKey(i:number){return slotKey(i)+'-previous'}
+
   function inspectSlot(i: number):
     | { kind: 'empty' }
     | { kind: 'readable'; data: SaveData }
@@ -22,7 +24,12 @@ export function createSlotStore(storage: () => SlotStorage | null, active = () =
       const raw = ls.getItem(slotKey(i));
       if (raw === null) return { kind: 'empty' };
       const res = parseSaveJson(raw, i);
-      return res.ok ? { kind: 'readable', data: res.data } : { kind: 'unreadable' };
+      if(res.ok)return {kind:'readable',data:res.data};
+      // Never downgrade a future version just because this client is older.
+      try { if(JSON.parse(raw)?.version>SAVE_VERSION)return {kind:'unreadable'}; } catch { /* truncated */ }
+      const previous=ls.getItem(backupKey(i));
+      const backup=previous&&parseSaveJson(previous,i);
+      return backup&&backup.ok?{kind:'readable',data:backup.data}:{kind:'unreadable'};
     } catch {
       return { kind: 'unreadable' };
     }
@@ -42,7 +49,23 @@ export function createSlotStore(storage: () => SlotStorage | null, active = () =
       const copy: SaveData = { ...data, version: SAVE_VERSION, slot: i, savedAt: Date.now() };
       const text = JSON.stringify(copy);
       if (!active()) return false;
-      ls.setItem(slotKey(i), text);
+      if(!parseSaveJson(text,i).ok)return false;
+      const previous=ls.getItem(slotKey(i));
+      const validPrevious=previous!==null && parseSaveJson(previous,i).ok;
+      if(validPrevious){
+        // Storage.setItem is atomic. A full quota for the optional backup must not block a valid save.
+        try { ls.setItem(backupKey(i),previous); } catch { /* retain any older backup */ }
+      }
+      if(!active())return false;
+      try { ls.setItem(slotKey(i),text); }
+      catch(error){
+        // A successful backup may itself have exhausted the quota. Only free it
+        // while the primary is known to be intact. Never remove the last good copy.
+        if(!validPrevious||!active()||!(error instanceof Error)||error.name!=='QuotaExceededError')return false;
+        ls.removeItem(backupKey(i));
+        if(!active())return false;
+        ls.setItem(slotKey(i),text);
+      }
       return true;
     } catch {
       return false;
@@ -54,7 +77,8 @@ export function createSlotStore(storage: () => SlotStorage | null, active = () =
     try {
       const ls = storage();
       if (!ls || !active()) return;
-      ls.removeItem(slotKey(i));
+      ls.removeItem(backupKey(i));
+      if(active())ls.removeItem(slotKey(i));
     } catch {
       /* ignore */
     }

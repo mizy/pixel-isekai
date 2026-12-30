@@ -37,6 +37,7 @@ function menus() {
     get pauseSel() { return focus.read('pause'); },
     get forgeSel() { return focus.read('forge'); },
     get titleSel() { return focus.read('title'); }, pauseConfirm: null,
+    sceneGeneration: () => 1, deferUntilStable: () => false,
     saves: 0, commits: 0, canSave: true,
     saveNow() { g.saves++; return g.canSave; },
     motion: { stop() {}, protect: (t) => protection.push(t) },

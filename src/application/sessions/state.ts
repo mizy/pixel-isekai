@@ -1,3 +1,4 @@
+import { createPropHistory } from './propHistory';
 import { createAccount } from '../../economy';
 import { createDrops } from '../../loot';
 import { createPages } from './pages';
@@ -168,6 +169,7 @@ export function initialState(
     resetPlayer() {
       currentPlayer = actors.reset(world.playerSpawn);
     },
+    propHistory: createPropHistory(),
     garden: createGarden(),
     residents: createResidents(arena, Math.max(1, world.npcSpawns?.length ?? 0), preview),
     npcs: [] as readonly Readonly<Npc>[],

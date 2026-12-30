@@ -1,0 +1,4 @@
+interface:
+  display_name: "像素尽头 · 游戏能力基准"
+  short_description: "运行实体、物理、战斗和 AI 基准，复现规则缺口并比较版本退化"
+  default_prompt: "使用 $pixel-benchmark 运行《像素尽头》的游戏能力基准，报告失败回放、实体性能和最值得修复的规则缺口。"

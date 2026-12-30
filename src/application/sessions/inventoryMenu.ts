@@ -19,7 +19,7 @@ export const inventoryMenuPort = sessionPort(
   ['vitals','activeMonsters','economy','rng','deferUntilStable', 'buildInventory','drinkPotion', 'cycleWeapon', 'cycleOutfit', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'levels',
     'skills', 'skillPoints', 'gear', 'panelTab', 'focus', 'progression', 'skillSel', 'audio',
     'input', 'addToast', 'pressed', 'saveNow', 'items', 'inventory', 'assignSkillSlot', 'tryUpgradeSkill',
-    'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg', 'transact', 'burst',
+    'openScrollReader', 'openDialogue', 'skillUnlocked', 'setPanelMsg','submitTrade', 'transact', 'burst',
     'skillNames', 'pendingSkill', 'jump', 'dash'],
   ['weaponChoice', 'panelMsg', 'panelMsgT', 'mode'],
 );
@@ -394,11 +394,15 @@ export function createInventoryMenu(
       session.audio.play('trade');
       session.saveNow();
     } else if (plan.kind === 'buy') {
-      const msg = session.transact({ kind: 'buy', id: plan.id });
-      if (session.equipment.weapon !== plan.id) {
-        session.setPanelMsg(msg);
-        return;
-      }
+      const choice=session.weaponChoice;
+      session.submitTrade(()=>{
+        if(choice!==session.weaponChoice||nextWeapon().id!==plan.id)return;
+        const msg=session.transact({kind:'buy',id:plan.id});
+        if(session.equipment.weapon!==plan.id)return session.setPanelMsg(msg);
+        session.weaponChoice=0;
+        session.setPanelMsg(`已装备 ${next.name}`);
+      });
+      return;
     }
     session.weaponChoice = 0;
     session.setPanelMsg(`已装备 ${next.name}`);

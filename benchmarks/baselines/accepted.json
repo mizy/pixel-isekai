@@ -1,0 +1,472 @@
+{
+  "version": 1,
+  "suite": "1aea29ac68c99f34bd461d352b37a856819be448faaf8b25c385553d4132f526",
+  "rules": "9f9512a9516c79aa0e992bcbf8d3a3604d2db2135a10e9a4020cada897c33735",
+  "changed": false,
+  "node": "v24.22.1",
+  "platform": "darwin",
+  "arch": "arm64",
+  "baseline": null,
+  "counts": {
+    "PASS": 64,
+    "PARTIAL": 4,
+    "UNSUPPORTED": 1,
+    "UNKNOWN": 5
+  },
+  "rows": [
+    {
+      "id": "SIM-001",
+      "title": "固定输入逐帧复算",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "SIM-002",
+      "title": "不开录制时施法与踢石的实际受伤、命中次数一致",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "PHY-001",
+      "title": "施法与踢石命中头部，实伤与击退一致",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-001",
+      "title": "英雄与同伴共用武器资格，拒绝弓配剑技",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-002",
+      "title": "盾反只结算一次，强化提升反击伤害",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-003",
+      "title": "立柱拦箭，无遮挡才受伤",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-004",
+      "title": "冰环等级资格与真实前摇",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-008",
+      "title": "同一套投石输入，未装技能不得产生伤害或消耗",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-001",
+      "title": "L1 接敌造成实伤，跨武器、种子和出生侧",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-002",
+      "title": "L2 识别震地后闪出，和已出手样本对照",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-003",
+      "title": "L3 弓手保持远距并输出",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-004",
+      "title": "L4 主动战技后完成三段连击",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-005",
+      "title": "L5 障碍物后位置不泄漏，离开遮挡后接战",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-006",
+      "title": "L6 同伴自主治疗且不误伤",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "AI-007",
+      "title": "L7 根据已观察的进攻和防守改变战术",
+      "scope": "决策规则",
+      "status": "PARTIAL",
+      "reason": "决策层对照已覆盖，整场对手切换打法的效果尚未测量"
+    },
+    {
+      "id": "AI-009",
+      "title": "自由混战按独立阵营行动，统计实际命中",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-007",
+      "title": "实装首领、精英与普通怪逐一参战",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "SIM-003",
+      "title": "独立竞技场同种子一致，取消后重新开局无串扰",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "SIM-004",
+      "title": "回放序列化与真实动作复算一致，覆盖物理事件",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "SIM-005",
+      "title": "非法行动与越界出生必须显式拒绝",
+      "scope": "竞技场",
+      "status": "PASS"
+    },
+    {
+      "id": "PHY-002",
+      "title": "同重力不同初速度，冲击随速度上升",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "PHY-003",
+      "title": "偏离或撞墙不穿透，同轨无遮挡只伤一次",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "ENV-001",
+      "title": "木箱可燃，石头不燃，浇水灭火",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "ENV-002",
+      "title": "湿物冻结后不能推动，解冻后可推动",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "ENV-003",
+      "title": "放电沿湿物传播一次，干石断路",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "CBT-005",
+      "title": "三枚弹体共享一次成长，换场清理",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "NPC-001",
+      "title": "目击、遮挡、转述、遗忘分别生效",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "NPC-002",
+      "title": "守约与失约改变信任和行为，恢复后不重复计分",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "NPC-003",
+      "title": "玩家离开后两人继续日常行动",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "WRD-001",
+      "title": "昼夜周期跨日连续",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "WRD-002",
+      "title": "据点收益只结算一次，不重复补发",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "PER-007",
+      "title": "千名居民自主行为与社会模拟",
+      "scope": "居民决策压力",
+      "status": "PARTIAL",
+      "reason": "500 个隔离双人组，未测千名独立居民共享地图、关系网络与寻路"
+    },
+    {
+      "id": "PHY-005",
+      "title": "材质、质量、部位与伤害上限",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "ENV-005",
+      "title": "销毁后旧实体和订阅失效，复用位置不串扰",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "NPC-005",
+      "title": "守约记忆经历长离开与存档序列化",
+      "scope": "生产规则",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-001",
+      "title": "实体池满载拒绝，释放后可复用且不覆盖其他实体",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-002",
+      "title": "失效句柄不能控制复用后的实体",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-003",
+      "title": "跨场景同序号与伪造句柄均无效",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-004",
+      "title": "只读快照在实体移动销毁后不变",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-005",
+      "title": "同函数重复订阅、过期退订和销毁隔离",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-006",
+      "title": "非法输入被拒绝时不改变现有状态",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-007",
+      "title": "固定时钟在拆帧与合帧下结果一致",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "ECS-008",
+      "title": "物体运动只更新活动对象",
+      "scope": "实体生命周期",
+      "status": "PASS"
+    },
+    {
+      "id": "MIC-001",
+      "title": "批量创建",
+      "scope": "实体微基准",
+      "status": "PASS"
+    },
+    {
+      "id": "MIC-002",
+      "title": "顺序快照",
+      "scope": "实体微基准",
+      "status": "PASS"
+    },
+    {
+      "id": "MIC-003",
+      "title": "打散查找",
+      "scope": "实体微基准",
+      "status": "PASS"
+    },
+    {
+      "id": "MIC-004",
+      "title": "替换四分之一",
+      "scope": "实体微基准",
+      "status": "PASS"
+    },
+    {
+      "id": "MIC-005",
+      "title": "批量销毁",
+      "scope": "实体微基准",
+      "status": "PASS"
+    },
+    {
+      "id": "CCD-001",
+      "title": "高速物体一步跨越细目标仍受阻",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "CCD-002",
+      "title": "首个命中与候选顺序无关",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "CCD-003",
+      "title": "同相对速度、同入射角的冲击一致",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "GRD-001",
+      "title": "网格跨负坐标、相同距离择低 ID 和过滤目标",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "GRD-002",
+      "title": "移动跨格、移除、清空后没有幽灵碰撞",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "GRD-003",
+      "title": "广相筛选对照独立线段距离穷举，无漏选",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "FX-001",
+      "title": "重复燃烧不叠加，四次周期伤害且只销毁一次",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "FX-002",
+      "title": "冻结在固定步边界失效，重复施加不延长",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "FX-003",
+      "title": "熄灭后剩余燃烧计时不能继续扣耐久",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "FX-004",
+      "title": "冰冻碎裂的伤害倍率仅生效一次",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "FX-005",
+      "title": "范围效果受遮挡和半径限制",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "EQP-001",
+      "title": "精英与首领百格品质分布，五档独立核对",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "EQP-002",
+      "title": "猎装满栏不占首领格、不额外抽词条、不丢物品",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "EQP-003",
+      "title": "锁定与选中编号经过存档往返仍相互独立",
+      "scope": "统一规则",
+      "status": "PASS"
+    },
+    {
+      "id": "PER-001",
+      "title": "1 对 1，一秒满步、命中及复算",
+      "scope": "无渲染压力",
+      "status": "PASS"
+    },
+    {
+      "id": "PER-002",
+      "title": "4 对 8，一秒满步、命中及复算",
+      "scope": "无渲染压力",
+      "status": "PASS"
+    },
+    {
+      "id": "PER-003",
+      "title": "25 对 25，一秒满步、命中及复算",
+      "scope": "无渲染压力",
+      "status": "PASS"
+    },
+    {
+      "id": "PER-004",
+      "title": "250 对 250，一秒满步、命中及复算",
+      "scope": "无渲染压力",
+      "status": "PARTIAL",
+      "reason": "可复算，但模拟一秒的三次耗时中位数超过一秒"
+    },
+    {
+      "id": "PER-005",
+      "title": "500 对 500，一秒满步、命中及复算",
+      "scope": "无渲染压力",
+      "status": "PARTIAL",
+      "reason": "可复算，但模拟一秒的三次耗时中位数超过一秒"
+    },
+    {
+      "id": "PER-008",
+      "title": "50 对 50，一秒满步、命中及复算",
+      "scope": "无渲染压力",
+      "status": "PASS"
+    },
+    {
+      "id": "PER-006",
+      "title": "一万单位混战",
+      "scope": "竞技场上限",
+      "status": "UNSUPPORTED",
+      "reason": "Maximum 1000 units"
+    },
+    {
+      "id": "PHY-004",
+      "title": "击飞撞墙与连撞伤害",
+      "scope": "理想目标",
+      "status": "UNKNOWN",
+      "reason": "缺少角色二次冲击配对场景"
+    },
+    {
+      "id": "ENV-004",
+      "title": "雨天降低火势、冰封河流形成通路",
+      "scope": "理想目标",
+      "status": "UNKNOWN",
+      "reason": "缺少天气、地表与通行联动测量"
+    },
+    {
+      "id": "CBT-006",
+      "title": "反伤链有界、吸血排除过杀",
+      "scope": "理想目标",
+      "status": "UNKNOWN",
+      "reason": "缺少可编组的反伤和吸血对照"
+    },
+    {
+      "id": "AI-008",
+      "title": "L8 自主利用落石诱敌",
+      "scope": "理想目标",
+      "status": "UNKNOWN",
+      "reason": "缺少可观察环境决策证据"
+    },
+    {
+      "id": "NPC-004",
+      "title": "收礼后自主配装",
+      "scope": "理想目标",
+      "status": "UNKNOWN",
+      "reason": "缺少同伴选择前后对照"
+    }
+  ]
+}

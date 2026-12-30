@@ -190,3 +190,7 @@ createCombat 的 damage 结算回调最后一项为本次弹体的只读身份�
 `createBattleActions(enrollment, equipped)` 每位战斗者各一份。实际出手先用 `recordSwing(key, stage)` 关联一次挥击或一组箭。只在有效普攻伤害落账后用 `weaponContact(key, victim, defeated)` 查询是否触发。正面窄刺按同一次实际命中的不同敌人计数。盾反成功且反击可达时，`counterWindow(from)` 记住这一次敌人登记和枪的身份，随战斗时钟推进，1 秒到期。盾反的直接反伤不能算追刺。
 
 同次群攻最多一份反馈，场景替换、销毁或读档清空临时凭据。装备端确认首次留名后通过原命中事件发布只读的 `flourish`。后续同类命中可重复出现短光痕。动作、伤害、射程、暴击、掉落流均无改动。仿真用合法满阶武器指定 `deed` 即可回放同一份效果。例见 `tests/integration/weapon-deeds.test.mjs`。
+
+### 可携带物件
+
+`propOptions(position,solid)` 返回当前最近可用物件的只读快照和允许动作。玩家及仿真人形角色使用同一 `use` 入口，传入预期物件 ID 并在执行时重新检查距离、阻挡与可用性。按住期间丢失物件或更换场景时取消。AI 只能以观察结果规划，实际轨迹、命中与结算仍归原物理场景。

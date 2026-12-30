@@ -14,6 +14,9 @@ import type { PlayState } from './state';
 export function createTrade(
   session: Pick<
     PlayState,
+    | 'mode'
+    | 'sceneGeneration'
+    | 'deferUntilStable'
     | 'occupation'
     | 'quests'
     | 'quest'
@@ -56,7 +59,26 @@ export function createTrade(
     };
   }
 
+  // Menu input may arrive inside a fixed step. Only the stable boundary can save.
+  let pending:number|undefined;
+  function submitTrade(run:()=>void){
+    const scene=session.sceneGeneration(),mode=session.mode;
+    if(busy||pending===scene)return;
+    pending=scene;
+    const flush=()=>{
+      if(pending!==scene)return;
+      pending=undefined;
+      if(session.sceneGeneration()===scene&&session.mode===mode)run();
+    };
+    if(!session.deferUntilStable(flush))flush();
+  }
+  let busy=false;
   function transact(action: Action, anchorId?: StrongholdId): string {
+    if(busy)return '交易中，请稍候';
+    busy=true;
+    try{return execute(action,anchorId)}finally{busy=false}
+  }
+  function execute(action: Action, anchorId?: StrongholdId): string {
     if ((action.kind === 'temper' || action.kind === 'buy' || action.kind === 'forge' || action.kind === 'upgrade') && weaponChangeBlocked(session))
       return '连段或技能结束后再换装';
     const { next, error, result } = quoteAction(economy(anchorId), action);
@@ -64,6 +86,8 @@ export function createTrade(
       session.audio.play('menu');
       return error;
     }
+    const rolls=session.rng?.gearRolls?.();
+    const restoreRolls=()=>{if(rolls)session.rng.restoreGearRolls(rolls,0)};
     if (action.kind === 'temper') {
       const payment = session.inventory.prepare(next.items);
       const before = session.gear.read();
@@ -71,6 +95,7 @@ export function createTrade(
       const made = session.gear.collectSpear(session.rng.forge, action.branch, 'forge');
       if (!made || !session.saveNow()) {
         payment.rollback();
+        restoreRolls();
         if (made) session.gear.restore(before);
         return made ? '保存失败，已退还材料' : '打造失败，已退还材料';
       }
@@ -85,17 +110,21 @@ export function createTrade(
     if (action.kind === 'story') changes.push(session.quests.prepareSide(action.branch));
     if (anchorId && next.stability !== undefined)
       changes.push(session.occupation.prepareRepair(anchorId, next.stability));
-    if (!commit(changes)) return '交易状态已变化，请重试';
-    const saved = session.saveNow();
-    if (saved === false && (action.kind === 'upgrade' || action.kind === 'forge')) {
+    if (!commit(changes)) {
+      restoreRolls();
+      return '交易状态已变化，请重试';
+    }
+    if (session.saveNow() === false) {
       for (const change of changes.reverse()) change.rollback();
+      restoreRolls();
+      if(action.kind!=='upgrade'&&action.kind!=='forge')return '保存失败，已撤销交易';
       return action.kind === 'forge' ? '保存失败，已撤销锻造并退还材料' : '保存失败，已撤销强化并退还材料';
     }
     present(() => session.audio.play('trade'));
     return traits ? forgeQuality(traits) + ' · ' + result : result;
   }
 
-  return { economy, transact };
+  return { economy, transact, submitTrade };
 }
 
 export function createShopMenu(
@@ -103,6 +132,7 @@ export function createShopMenu(
     PlayState,
     | 'input'
     | 'pressed'
+    | 'submitTrade'
     | 'shopNpc'
     | 'shopMsg'
     | 'mode'
@@ -128,7 +158,11 @@ export function createShopMenu(
       session.mode = 'play';
       session.audio.play('menu');
     } else if (item) {
-      session.shopMsg = session.transact(item === 'potion' ? { kind: 'potion' } : { kind: 'sell', item });
+      const npc=session.shopNpc;
+      session.submitTrade(()=>{
+        if(npc===session.shopNpc)
+          session.shopMsg=session.transact(item==='potion'?{kind:'potion'}:{kind:'sell',item});
+      });
     }
   }
 
@@ -138,7 +172,7 @@ export function createShopMenu(
 export function createForgeMenu(
   session: Pick<
     PlayState,
-    | 'deferUntilStable'
+    | 'submitTrade'
     | 'input'
     | 'pressed'
     | 'focus'
@@ -250,8 +284,7 @@ export function createForgeMenu(
             !needsReselect(action))
           session.forgeMsg = session.transact(action);
       };
-      const durable = action.kind === 'temper' || action.kind === 'upgrade' || action.kind === 'forge';
-      if (!durable || !session.deferUntilStable(submit)) submit();
+      session.submitTrade(submit);
     }
   }
 

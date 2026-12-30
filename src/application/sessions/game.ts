@@ -221,6 +221,11 @@ export function Game(
     session.tryActiveSkill = (id, slot) =>
       !current() || session.mode !== 'play' ? 'inactive' : notifying() ? 'notifying' : commands.tryActiveSkill(id, slot);
     session.startSwing = battleCommand(commands.startSwing);
+    session.submitTrade = scoped(commands.submitTrade);
+    session.transact = (action,id)=>current()?commands.transact(action,id):'交易已失效';
+    session.nearbyInteractions = () => current() ? commands.nearbyInteractions() : Object.freeze([]);
+    session.selectInteraction = offer => current() && commands.selectInteraction(offer);
+    session.interact = scoped(commands.interact);
     session.findInteractable = () => current() ? commands.findInteractable() : null;
     session.executeSkill = battleCommand(commands.executeSkill, (_, m) => m);
     session.updateCombat = scoped(commands.updateCombat);

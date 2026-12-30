@@ -64,7 +64,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   makePlayer(): PlayerState;
   freshStrongholds(): Record<StrongholdId, StrongholdSave>;
   freshFlags(): SaveFlags;
-  resetRun(extraMonsters?: number, restoring?: boolean): boolean;
+  resetRun(extraMonsters?: number, restoring?: boolean, changes?:import('../../saves').SaveData['worldProps']): boolean;
   openSpawnPos(tx: number, tz: number): { x: number; y: number };
   createMonster(
     kind: MonsterKind,
@@ -134,6 +134,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   anchorSupply(id: StrongholdId): void;
   updatePause(): void;
   economy(anchorId?: StrongholdId): Economy;
+  submitTrade(run:()=>void):void;
   transact(action: Action, anchorId?: StrongholdId): string;
   updateShop(): void;
   openForge(): void;
@@ -230,6 +231,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   fireballDamage(kit?: Kit): number;
   drinkPotion(): void;
   gainExp(amount: number): void;
+  selectInteraction(offer:Readonly<Interactable>):boolean;
+  nearbyInteractions():readonly Readonly<Interactable>[];
   findInteractable(): Interactable | null;
   updateNpcs(dt: number): void;
   pickNpcTarget(n: Npc): void;

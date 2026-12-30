@@ -87,6 +87,7 @@ export function createPlaytestControls(
     const it = session.interactables.find((o) => o.id === id);
     if (it) {
       session.mode = 'play';
+      session.motion.relocate({x:it.x,y:it.y});
       session.interact(it);
     }
   }

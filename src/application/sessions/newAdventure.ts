@@ -14,7 +14,7 @@ import {
 import { spawnMonster } from '../../characters';
 
 export const newAdventurePort = sessionPort(
-  ['garden', 'areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
+  ['propHistory','garden', 'areas', 'pages', 'jump', 'dash', 'actions', 'occupation', 'casting', 'flight', 'drops', 'camera', 'world', 'saveImport',
     'conversation', 'entities', 'particles', 'lockTarget', 'pendingSkill', 'jBuffered',
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
@@ -36,13 +36,14 @@ export function createNewAdventure(
   // Restored world enemies are newly instantiated, not mid-strike actors. A
   // brief initial cooldown lets the player see and react before their first hit.
   const restoredAttackDelay = 0.6;
-  function resetRun(extraMonsters = 0, restoring = false): boolean {
+  function resetRun(extraMonsters = 0, restoring = false, changes?:import('../../saves').SaveData['worldProps']): boolean {
     const count = STRONGHOLDS.reduce((n, def) => n + def.guardCount, session.world.monsterSpawns.length);
     if (!Number.isSafeInteger(extraMonsters) || extraMonsters < 0 ||
         !session.entities.canSpawnMonsters(count + extraMonsters, 'all')) return false;
     session.saveImport.cancel();
     session.entities.resetRun();
     session.resetRandom();
+    session.propHistory.restore(changes);
     session.garden.restore();
     session.pages.restore();
     session.gear.reset();

@@ -8,7 +8,7 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const interactionPort = sessionPort(
-  ['garden', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
+  ['garden','interactables', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
     'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
     'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater', 'swordDamage',
     'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
@@ -21,6 +21,9 @@ export function createInteraction(
 ) {
   // ---------- 交互与对话内容 ----------
   function interact(target: PlayState['interactables'][number]): void {
+    if(!target.id.startsWith('page_')){
+      if(!session.interactables.includes(target)||!(Math.hypot(target.x-session.player.x,target.y-session.player.y)<=target.r+4))return;
+    }
     if(target.id.startsWith('page_')){
       const anchors=session.capturedStrongholds().length;
       const protect=protectsStarterBridge(session.quest.stage, session.flags.firstKill);
