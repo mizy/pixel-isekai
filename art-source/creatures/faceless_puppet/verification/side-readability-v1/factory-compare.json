@@ -1,0 +1,94 @@
+{
+  "accepted": true,
+  "proof": {
+    "sizes": [
+      [
+        844,
+        390
+      ],
+      [
+        568,
+        320
+      ]
+    ],
+    "rigs": [
+      {
+        "id": "original-puppet",
+        "actions": 21,
+        "checks": 3307,
+        "hits": [
+          {
+            "tick": 61,
+            "damage": 15,
+            "clip": "sword_attack"
+          },
+          {
+            "tick": 208,
+            "damage": 15,
+            "clip": "sword_attack"
+          }
+        ],
+        "motions": {
+          "idle": 0,
+          "sword_windup": 1,
+          "sword_attack": 43,
+          "recovery": 67,
+          "echo": 67
+        },
+        "maxError": null
+      },
+      {
+        "id": "candidate-puppet",
+        "actions": 21,
+        "checks": 3307,
+        "hits": [
+          {
+            "tick": 61,
+            "damage": 15,
+            "clip": "sword_attack"
+          },
+          {
+            "tick": 208,
+            "damage": 15,
+            "clip": "sword_attack"
+          }
+        ],
+        "motions": {
+          "idle": 0,
+          "sword_windup": 1,
+          "sword_attack": 43,
+          "recovery": 67,
+          "echo": 67
+        },
+        "maxError": null
+      }
+    ],
+    "errors": []
+  },
+  "files": {
+    "candidate-puppet/bones-568.png": "1d2f8e0287439832fb9fdb64182e7eb135c88d170010ecb9745a280267013694",
+    "candidate-puppet/bones-844.png": "1b32cc74adc269f5411c1147c993081d3bb5e596d4ef102ea5d4f06e21058baa",
+    "candidate-puppet/creature.json": "c2e1befa92df8455c264716de374e758fa5bae910774e826d9d6822e157e5b77",
+    "candidate-puppet/duel.json": "79fdec689e9af5c0be221ec6eddf300212b1f87faf7663d59248f2f12c814766",
+    "candidate-puppet/echo-568.png": "3b08ebdb70cf4c0194d9bcd5361b4b98111f1a91d82079d38ee1faa1d445f756",
+    "candidate-puppet/echo-844.png": "4c9157d2e9ca3f307b94605843bd1d9a72c902bfa8ae02cedecf868dd7e81eec",
+    "candidate-puppet/fight-568.png": "c636a29261c68da5606deccb2d481321dc245ba9224d08bf14ed32a6bdeb13e9",
+    "candidate-puppet/fight-844.png": "a7619c47c534854abd61c3041fc4dbf8271c99bb8757b240f1f6e5a44ab56ef1",
+    "candidate-puppet/parts.png": "e9ad670bc5624b3f66ea482ef5b0d8209a78518884ee46b8b9d57c1840a18372",
+    "candidate-puppet/review-568.png": "dfd334a564ab70fa8302adaca67ac55003709465a2171ea4a9c781622376eb29",
+    "candidate-puppet/review-844.png": "fb194896768021dc9d8af792e776c32a42790f26f7eefc2562b330fccf11fdc2",
+    "library.json": "a1ec15d0eb9d58dd30ce0581daa12978761be690bc42b4420ab5f3e9d1f3d758",
+    "original-puppet/bones-568.png": "a808314b0f07f80d2f96d4acfadaeb07887cc026a3f3c63853cbb632788a3ca4",
+    "original-puppet/bones-844.png": "1619300bfc7db6655d03d1fdd381d8c2fbdfd49daff422677ab02db75c4e9d68",
+    "original-puppet/creature.json": "3b411e8186b40584e720ccfb67b25f840d85605752d93ff2ce417e659b0f29c6",
+    "original-puppet/duel.json": "79fdec689e9af5c0be221ec6eddf300212b1f87faf7663d59248f2f12c814766",
+    "original-puppet/echo-568.png": "40e9cda519879f234a62fdf901712a6cd1a8d31d26783c178839408bc8ba2af1",
+    "original-puppet/echo-844.png": "e99db48ccdd98e15ddab807238e86f6818dc82dbd2b197b89d63ab9ab9994595",
+    "original-puppet/fight-568.png": "eede66e908008bb13bab0272fa426aea3ad60e31459796a5733e7d10083e8700",
+    "original-puppet/fight-844.png": "b149eba9637d711cc2ad0e6b72efb984ccac33ecaf9dec5cd778444876854d46",
+    "original-puppet/parts.png": "2cbba29bde80eea643322150ccf17a31906d37e32714dfc160f54eb68292c93d",
+    "original-puppet/review-568.png": "b2597598182864ec50d319f1b1301d9c39ecbc4d1b7f9deae4c8de57c14783c8",
+    "original-puppet/review-844.png": "7569da77224a5289e7c48c573382d70bfc92bc80ae83c045fd0ab770d7416986",
+    "recipe.json": "8d13b16c7a634a60615244c12a8833f3f9568d0587e73a584193ba71bf2ab5ef"
+  }
+}
