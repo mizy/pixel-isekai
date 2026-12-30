@@ -325,6 +325,7 @@ flowchart TB
     HUD --> Display
   end
   Catalog --> Assets["资源管理与缓存"]
+  RoomSource["室内清单 · 必需图与可选装饰"] --> Assets
   Assets --> Scene
   Assets --> FX
   Assets --> Sound

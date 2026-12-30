@@ -5,8 +5,19 @@ type Picture = Readonly<{
   id:string; file:string; logicalWidth:number; logicalHeight:number;
   artWidth:number; artHeight:number; pad:number; anchor:{x:number;y:number};
 }>;
-export type RoomSource = Readonly<{path:string; ids:readonly string[]}>;
+export type RoomSource = Readonly<{
+  path:string;
+  ids:readonly string[];
+  /** Only decorations whose painter has an independent fallback. Required IDs take precedence. */
+  optionalIds?:readonly string[];
+}>;
 export type RoomImages = Readonly<Record<string, Picture & {readonly img:HTMLImageElement}>>;
+
+function validDecoration(ref:Picture) {
+  return [ref.logicalWidth,ref.logicalHeight,ref.artWidth,ref.artHeight].every(n=>Number.isFinite(n)&&n>0)
+    && Number.isFinite(ref.pad) && ref.pad>=0
+    && Number.isFinite(ref.anchor?.x) && Number.isFinite(ref.anchor?.y);
+}
 
 export async function loadRoom(images:ReturnType<typeof createImageBatch>,source?:RoomSource):Promise<RoomImages|undefined> {
   if(!source)return;
@@ -15,13 +26,23 @@ export async function loadRoom(images:ReturnType<typeof createImageBatch>,source
     const response=await fetch(base+'room-art.json',{signal:images.signal});
     if(!response.ok)return;
     const {assets}:{assets:Picture[]}=await response.json();
-    const rows=await Promise.all(source.ids.map(async id=>{
-      const ref=assets.find(p=>p.id===id);
-      if(!ref || ref.file!==id+'.webp')throw new Error('Invalid interior image '+id);
-      const img=await images.loadImage(base+ref.file);
-      return [id,Object.freeze({...ref,img})] as const;
+    if(!Array.isArray(assets))return;
+    const required=new Set(source.ids);
+    const ids=new Set([...required,...(source.optionalIds??[])]);
+    const rows=await Promise.all(Array.from(ids,async id=>{
+      const ref=assets.find(p=>p?.id===id);
+      const mandatory=required.has(id);
+      if(!ref || ref.file!==id+'.webp'){
+        if(mandatory)throw new Error('Invalid interior image '+id);
+        return [];
+      }
+      if(!mandatory && !validDecoration(ref))return [];
+      const url=base+ref.file;
+      const img=mandatory?await images.loadImage(url):await images.loadOptional(url);
+      return img?[[id,Object.freeze({...ref,img})] as const]:[];
     }));
-    return Object.freeze(Object.fromEntries(rows));
+    if(images.signal.aborted)return;
+    return Object.freeze(Object.fromEntries(rows.flat()));
   } catch {
     // An unavailable room must not prevent starting the game or loading a town save.
     return;

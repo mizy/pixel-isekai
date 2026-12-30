@@ -1,4 +1,5 @@
 export * from './loading/art';
+export type { RoomSource, RoomSources } from './loading/room';
 export type {CreatureRig,CreatureSkin} from './atlases/creature-model';
 export { creatureSkin } from './loading/creatures';
 export { loadActorClips, type ActorClipSource } from './atlases/clips';
