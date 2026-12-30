@@ -229,3 +229,19 @@ test('归因到实际致命者和受害者，静止落败不能报卡死', () =>
   assert.equal(diagnosis.stalls.length, 0);
   assert.deepEqual(diagnosis.deaths, [{ tick: result.ticks, actor: 1, target: 0 }]);
 });
+
+test('法杖动作由遗物与当前法术共同决定，回放跳帧和技能结束不会串招',()=>{
+  for(const [id,magic] of [['fire','fire'],['frost','ice']]){
+    for(const equipped of [false,true]){
+      const {replay}=fight({level:5,skillSlots:['fire','frost','dodge'],gear:{relics:equipped?['staff']:[]},input:[[1,0,0,id]]});
+      const reader=decode(replay);
+      const release=replay.events.find(e=>e.kind==='release'&&e.actor===0);
+      assert.ok(release);
+      const at=t=>reader.seek(t)[0].starStaff??null;
+      assert.equal(at(release.tick),equipped?magic:null);
+      assert.equal(at(25),null);
+      assert.equal(at(2),equipped?magic:null);
+      assert.equal(at(0),null);
+    }
+  }
+});

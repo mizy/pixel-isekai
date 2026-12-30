@@ -36,6 +36,7 @@ type Frame = Readonly<{
   audio: { readonly isEnabled: boolean };
   cam: Readonly<{x: number; y: number}>;
   player: Actor;
+  starStaff?: 'fire'|'ice';
   kick?: number;
   defense: import('../../animation').FramePose['defense'];
   swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;

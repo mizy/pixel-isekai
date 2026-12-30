@@ -10,7 +10,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  ACTION_SAMPLING, KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -322,7 +322,10 @@ export function createCombatInput(session: FighterPort<
     }
     if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
     else session.faceLock();
-    if (def.presentation || id === 'rewrite' || id === 'stone') session.motion.cast(0.34);
+    if (def.presentation || id === 'rewrite' || id === 'stone') {
+      session.actions.spellPose(def.presentation);
+      session.motion.cast(ACTION_SAMPLING.castSeconds);
+    }
     if (def.presentation && session.heroCastOrigin && !session.suppressImpacts) present(() =>
       session.particles?.charge?.(cast, session.heroCastOrigin(), def.presentation!, session.lowDetail));
     return 'accepted';
@@ -346,7 +349,7 @@ export function createCombatInput(session: FighterPort<
     if(!session.physics.use(mode,session.player,aim ? {...direction,target:aim} : direction,solid,credit,option.body.id))
       return false;
     session.faceLock();
-    if(mode==='throw')session.motion.cast(.28);
+    if(mode==='throw'){session.actions.spellPose();session.motion.cast(.28);}
     else session.actions.startKick();
     session.motion.recover(KICK_SECONDS);
     present(()=>session.audio.play('dash'));

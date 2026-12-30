@@ -142,3 +142,13 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 骑士架剑受击复用以上字段。正挡和绕背仅在蓄力与受击同时有效时播放，缺片退回当前架剑相位。出剑时 `creaturePose(rig, frame, time)` 根据 `knightThrust(frame)` 的锁向与原画朝向之差，给出可选的世界弧度 `hiltTurn`。采样时只绕右手的 `hilt` 节点转动，子节点 `blade` 自然跟随，左向只镜像一次。接触时取完整偏角，收招回到原关键帧。剑芒、危险线和伤害都由原模块负责。
 
 精英重击可分别提供非循环的 `elite_windup` 和 `elite_attack`。前者读 `eliteWindup` 剩余时间，后者读角色提交的 `wildReaction` 与 `reactionAge`。例如 `creaturePose(rig, frame, time)` 在重拍结算时取第 0 帧，经过 0.20 秒取 17 帧片段的第 8 帧。拖动回放无需从前一帧推算。缺少片段时保留原姿态，包括裂爪重拍后原有的待机。狼王只使用自己的二扑动作。详见[动作契约与取样用例](../../../tests/integration/elite-pose.test.mjs)。
+
+## 武器招式与施法姿势
+
+```text
+游戏会话 ── 当前招式、遗物与动作时钟 ──┐
+竞技回放 ── 对应帧的只读快照 ─────────┼→ battlePose → sampleActorRig → 分件绘制
+美术工厂 ── 公开武器与技能配置 ────────┘
+```
+
+持械人形由武器族、段位和出手相位选择关节曲线。负相位蓄力，零相位出手，正相位收势。支撑脚与武器握点在角色局部坐标内求解，无权改变角色位移或战斗判定。青橡长棍沿用近战族。星辉法杖沿用遗物资格，在火球和冰环的动作时钟内提供 `starStaff` 提示，分别前送和落杖。无提示或旧回放使用原姿势。视觉施法挂点跟随杖头，逻辑弹道仍由战斗模块生成。工厂入口及审片边界见[动作导演](../../../.agents/skills/pixel-art-factory/references/animation.md#招式回放)。

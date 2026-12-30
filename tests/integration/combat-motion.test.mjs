@@ -121,3 +121,50 @@ test('踢石时支撑脚不滑，左右腿朝向镜像，收脚回到原站姿',
       assert.ok((start.nearFoot.x-rest.nearFoot.x)*(dir==='right'?1:-1)>0);
   }
 });
+
+test('各武器分段换步、出手、复位；后脚支撑与双手握点逐帧可逆',t=>{
+  const rig=setup(t);
+  for(const weapon of ['iron_sword','traveler_spear','oak_staff','boxing_gloves','gale_dualblade','hunting_bow','reed_shortbow']){
+    const sample=(stage,strike)=>rig(0,{weapon,stage,strike}).live;
+    const rest=rig(0,{weapon}).live;
+    const signatures=new Set();
+    for(let stage=0;stage<3;stage++){
+      const wind=sample(stage,-.43);
+      signatures.add([wind.chest.x,wind.chest.y,wind.nearHand.x,wind.farHand.y].join(','));
+      for(let i=-24;i<=24;i++){
+        const s=sample(stage,i/24);
+        close(s.farFoot.x,rest.farFoot.x);
+        close(s.farFoot.y,rest.farFoot.y);
+        for(const side of ['near','far']){
+          const layer=s.layers.find(l=>l.name===side+'-blade');
+          if(!layer) { assert.equal(side,'far'); continue; }
+          close(layer.x,s[side+'Hand'].x);
+          close(layer.y,s[side+'Hand'].y);
+        }
+        if(Math.abs(i)===24){
+          close(s.tip.x,rest.tip.x);
+          close(s.tip.y,rest.tip.y);
+        }
+      }
+    }
+    assert.equal(signatures.size,3,weapon);
+  }
+});
+
+test('法杖随近手，杖头为施法挂点；冰环落杖与火球前送不同，移除遗物回到徒手',t=>{
+  const rig=setup(t);
+  for(const dir of ['right','left','up','down']){
+    const sample=starStaff=>rig(0,{dir,starStaff,cast:.7});
+    for(const kind of ['fire','ice']){
+      const r=sample(kind);
+      const layer=r.live.layers.find(l=>l.name==='near-blade');
+      close(layer.x,r.live.nearHand.x);
+      close(layer.y,r.live.nearHand.y);
+      close(r.attachment('cast').x,r.live.tip.x);
+      close(r.attachment('cast').y,r.live.tip.y);
+      assert.ok(r.live.tip.y<=feet.y);
+    }
+    assert.notDeepEqual(sample('ice').live.tip,sample('fire').live.tip);
+    assert.equal(sample(undefined).live.tip,undefined);
+  }
+});

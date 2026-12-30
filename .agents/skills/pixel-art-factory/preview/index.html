@@ -43,7 +43,9 @@
         background: #1c2934;
         border-radius: 8px;
       }
-      button {
+      a { display:grid;place-items:center;min-height:44px;min-width:44px;color:#ffdb92;white-space:nowrap }
+      header { overflow-x:auto }
+      button { white-space:nowrap;
         cursor: pointer;
       }
       button:disabled {
@@ -113,7 +115,7 @@
       ><select aria-label="资源" id="asset"></select
       ><select id="clip" aria-label="动作"></select
       ><code id="live-clip" aria-label="实战动作" hidden></code
-      ><button id="duel">实战回放</button><button id="bones">关节</button>
+      ><a href="./moves.html">招式</a><button id="duel">实战回放</button><button id="bones">关节</button>
     </header>
     <main><canvas></canvas><small id="status">载入纹理…</small></main>
     <footer>

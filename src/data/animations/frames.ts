@@ -34,7 +34,7 @@ export const ACTION_SAMPLING = Object.freeze({
   walkCycle: 26, runCycle: 32,
   walk: Object.freeze([0, 1, 1, 2, 0, 3, 3, 2]),
   windupCut: -0.53, recoveryCut: 0.52,
-  castWindup: 0.7, castRelease: 0.3, releaseSeconds: 0.26,
+  castSeconds: 0.34, castWindup: 0.7, castRelease: 0.3, releaseSeconds: 0.26,
   ringSteps: 64, ringWidth: 48, ringHeight: 24,
 });
 

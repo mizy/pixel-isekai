@@ -6,6 +6,7 @@ export interface FramePose {
   // Baked or skeletal override. The caller owns the local playback clock.
   readonly customClip?: MotionTime;
   weapon?: WeaponId;
+  starStaff?: 'fire'|'ice';
   clothing?: import('../../data').ClothingLook;
   sprint?: boolean;
   // Caller owns guard engagement and dodge progress. Neither changes combat state.

@@ -131,7 +131,7 @@ export function sampleActorRig(
   const live =
     'motion' in frame && frame.motion
       ? playRig(frame.motion, pose, origin, frame.w * scale)
-      : skin && !('custom' in frame) && (((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
+      : skin && !('custom' in frame) && ((pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined;
   const placement = placeFrame(

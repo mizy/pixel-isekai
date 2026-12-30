@@ -327,6 +327,7 @@ export function createFighter(build: Build, host: Host) {
       hurtT: p.hurtT,
       flashT: p.flashT,
       castT: p.castT,
+      starStaff: p.castT>0 && pages?.has('staff') ? actions.spell : undefined,
       invulnT: p.invulnT,
       recoverT: p.recoverT,
       barrierT: p.barrierT,

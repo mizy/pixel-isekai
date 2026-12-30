@@ -132,6 +132,7 @@ function record() {
       'freeze',
       'defense',
       'defenseProgress',
+      'starStaff',
     ];
   let last = [];
   function capture(g) {

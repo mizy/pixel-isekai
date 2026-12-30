@@ -121,6 +121,7 @@ export function presentationFor(game: PlayState): Presentation {
     get assets() { return game.assets; },
     get cam() { return game.cam; },
     get player() { return player(); },
+    get starStaff(){return game.player.castT>0 && game.actions.spell && game.pages.has('staff') ? game.actions.spell : undefined;},
     get kick(){return game.actions.kick;},
     get defense(){return game.actions.defense;},
     get swingContact() { return game.actions.swingContact; },

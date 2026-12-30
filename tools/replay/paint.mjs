@@ -195,6 +195,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
                 {
                   time,
                   weapon: weapon?.id,
+                  starStaff: m.starStaff,
                   clothing: clothing[m.id],
                   sprint: true,
                   castFrame,

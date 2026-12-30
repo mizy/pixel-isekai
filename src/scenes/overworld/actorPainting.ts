@@ -59,7 +59,7 @@ export function createActorPainting(
     | 'heroCell' | 'swingContact' | 'kick' | 'defense'
     | 'dash'
     | 'down' | 'input'
-    | 'weaponDef'
+    | 'weaponDef' | 'starStaff'
     | 'lockTarget'
     | 'monsterCenterY'
     | 'pickups'
@@ -290,6 +290,7 @@ export function createActorPainting(
 
   function heroPose() {
     return battlePose(session.player, {
+      starStaff:session.starStaff,
       clothing:clothingLook(session.equipment?.kit),
       time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,castFrame,
       sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),

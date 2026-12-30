@@ -279,6 +279,22 @@ function buildView(c: CanvasRenderingContext2D, source: CanvasImageSource, row: 
   });
 }
 
+// Use the unused right half of the first weapon cell, keeping every existing UV stable.
+function starStaff(c: CanvasRenderingContext2D, row: number): HeroPart {
+  const crown = [
+    '.....w.....','....gwg....','...gaawg...','.g.gacag.g.','g.gacwcag.g',
+    'gg.gacag.gg','.gggaaggg..','..gggwgg...','...ggggg...','....gag....',
+  ];
+  c.fillStyle='#271d46';c.fillRect(22,11,5,34);
+  c.fillStyle='#775396';c.fillRect(23,11,3,33);
+  c.fillStyle='#ffcd72';c.fillRect(23,13,2,28);
+  const colors:Record<string,string>={w:'#fffde0',g:'#ffc66a',a:'#4b56cd',c:'#70f4ff'};
+  crown.forEach((line,y)=>[...line].forEach((id,x)=>{
+    if(id!=='.'){c.fillStyle=colors[id];c.fillRect(19+x,2+y,1,1);}
+  }));
+  return Object.freeze({x:17,y:row*48,width:15,height:46,pivotX:7.5,pivotY:32,u:0,v:0,tipLength:30});
+}
+
 function buildWeapons(c: CanvasRenderingContext2D, row: number) {
   return Object.freeze(
     Object.fromEntries(
@@ -341,7 +357,7 @@ function bindSheet(
     c!.save();
     c!.translate(0, row * 48);
     const weapons = buildWeapons(c!, row);
-    const binding = Object.freeze({ ...body(c!, row, name), weapons });
+    const binding = Object.freeze({ ...body(c!, row, name), weapons, starStaff:starStaff(c!,row) });
     c!.restore();
     return binding;
   }

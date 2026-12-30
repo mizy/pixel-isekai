@@ -122,6 +122,7 @@ type CombatFrame = Readonly<{
 type Gesture = Readonly<{
   time: number;
   weapon?: FramePose['weapon'];
+  starStaff?: 'fire'|'ice';
   clothing?: FramePose['clothing'];
   sprint: boolean;
   jump?: number;
@@ -152,6 +153,7 @@ export function battlePose(p: CombatFrame, cues: Gesture): FramePose {
     stage: p.attackStage,
     aimAngle: p.attackT > 0 ? hit?.angle : undefined,
     weapon: cues.weapon,
+    ...(cues.starStaff && {starStaff:cues.starStaff}),
     ...(cues.clothing && { clothing: cues.clothing }),
     dir: cues.dash ?? p.dir,
     time: cues.time,

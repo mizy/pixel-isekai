@@ -39,6 +39,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let contact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null = null;
   let shieldTime = 0, raised = false, spent = false;
   function lowerShield() { shieldTime = 0; raised = spent = false; }
+  let spell: 'fire' | 'ice' | undefined;
   let jumpTime = 0, dashTime = 0, kickTime = 0;
   let jump: Readonly<Jump> | null = null;
   let dash: Readonly<Dash> | null = null;
@@ -50,6 +51,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     resolved = new WeakSet();
     initiator = null;
     crowdTime = 0;
+    spell = undefined;
     lowerShield();
     history.clear();
     locked = null;
@@ -87,6 +89,8 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get swingContactAt() { return contact?.elapsed ?? null; },
     get swingContact() { return contact; },
     get jump() { return jump; },
+    spellPose(value?: 'fire'|'ice') { if (!closed) spell=value; },
+    get spell() { return spell; },
     get kick() { return kickTime>0 ? 1-kickTime/KICK_SECONDS : undefined; },
     startKick() { if (!closed) kickTime=KICK_SECONDS; },
     advanceKick(dt:number) { if (!closed && dt>0) kickTime=Math.max(0,kickTime-dt); },
