@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {runnerImport} from 'vite';
-const {MORNINGSTAR_SMITHY_ART_LAYOUT:smithy,MORNINGSTAR_SMITHY_ART_IDS:sids,STAR_TOWER_ART_LAYOUT:tower,STAR_TOWER_ART_IDS:tids,paintInteriorArt}=(await runnerImport(resolve('src/world/interiors/moon-deer-art.ts'),{configFile:false})).module;
+const {MORNINGSTAR_SMITHY_ART_LAYOUT:smithy,MORNINGSTAR_SMITHY_ART_IDS:sids,STAR_TOWER_ART_LAYOUT:tower,STAR_TOWER_ART_IDS:tids,STAR_TOWER_OPTIONAL_ART_IDS:optional,paintInteriorArt}=(await runnerImport(resolve('src/world/interiors/moon-deer-art.ts'),{configFile:false})).module;
 const ext='art-source/workshop-tower-life-v1',core='art-source/interior-isekai-v1/baked';
 const m=JSON.parse(fs.readFileSync(ext+'/baked/interior-art.json','utf8')),old=JSON.parse(fs.readFileSync(core+'/interior-art.json','utf8'));
 const staged=Object.fromEntries(['morningstar-smithy','star-tower'].map(id=>[id,JSON.parse(fs.readFileSync('public/assets/ai/interiors/'+id+'/room-art.json','utf8'))]));
@@ -14,7 +14,7 @@ test('nine original workshop and tower pieces are individually staged and old co
  assert.equal(sha(ext+'/original-atlas.png'),m.sources[0].sha256);
  assert.equal(sids.length,23);assert.equal(tids.length,23);
  assert.deepEqual(staged['morningstar-smithy'].assets.map(a=>a.id),sids);
- assert.deepEqual(staged['star-tower'].assets.map(a=>a.id),tids);
+ assert.deepEqual(staged['star-tower'].assets.map(a=>a.id),[...tids,...optional].sort());
  for(const a of m.assets){
   const [x,y,w,h]=a.sourceBBox;assert.ok(x>=0&&y>=0&&x+w<=1278&&y+h<=1230);
   const room=a.id.startsWith('smithy_')?'morningstar-smithy':'star-tower', b=staged[room].assets.find(a2=>a2.id===a.id);assert.ok(b);

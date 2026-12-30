@@ -4,7 +4,7 @@
   "scope": "static-art-only",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "52d3f089df0ad77a240dedee19f08c46fde3f00bebb26d5264da0a6611be4782",
+  "layoutSha256": "3ade6e44c443526c27324c1e47cc9a8bdd1903916b5b552371cc7f3b3eae05d4",
   "assets": [
     {
       "id": "column",
@@ -107,6 +107,40 @@
       "sourceSha256": "4ef659932dc949e8abbfa6b34935f0d2f033ed2f3a4882eec3532a05fd87ea5c",
       "sha256": "de249da60c5f1c6464dbc8cdd6301a21288eb8f365ad928974560ebbca61283a",
       "bytes": 5260
+    },
+    {
+      "id": "tower_rug_astral_v1",
+      "file": "tower_rug_astral_v1.webp",
+      "logicalWidth": 78,
+      "logicalHeight": 67,
+      "artWidth": 78,
+      "artHeight": 67,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "2011c8128f62ddf738de1d26ddb972c0103136dc53e387e2ff8f02a2fc90a2e0",
+      "sha256": "a614007c0174853e58cc86bcc00a89ab2264cdff7931d048e10ea4c2834cd4f3",
+      "bytes": 15838
+    },
+    {
+      "id": "tower_rug_study_v1",
+      "file": "tower_rug_study_v1.webp",
+      "logicalWidth": 84,
+      "logicalHeight": 55,
+      "artWidth": 84,
+      "artHeight": 55,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "9e67323464c97a1800b4afe2ab2fbde88238ca97a93cf4e09823ea5798fb6420",
+      "sha256": "90081d4939cce1d4c7631c56c8b2adedbff21b4f766eeed2e0b612659ada34e4",
+      "bytes": 12696
     },
     {
       "id": "tower_scroll_crate",

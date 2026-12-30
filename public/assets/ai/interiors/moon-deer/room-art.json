@@ -1,10 +1,10 @@
 {
   "schema": "pixel-isekai.moon-deer-art.v1",
   "room": "moon-deer-tavern",
-  "scope": "static-art-and-authored-texture-motion",
+  "scope": "static-art-only",
   "logicalTileSize": 16,
   "hdScale": 3,
-  "layoutSha256": "04a3ff4f4d5563f37c280ba96489e09df43297d73ba19510671d92d749c6772a",
+  "layoutSha256": "6315cea87a6bc8114077accded3cb9d7aa7e244d0dd266234c359f7b36e276e5",
   "assets": [
     {
       "id": "bar_counter",
@@ -260,6 +260,40 @@
       "sourceSha256": "0b5960b994e33500febd23e409dab1eb1c3e8d3a46810bab4d6e9e6114a95a51",
       "sha256": "a5a68181113b86baf33a79db716f289c0d479b0ebe66eb39cf301d3287529319",
       "bytes": 31972
+    },
+    {
+      "id": "tavern_rug_deer_v1",
+      "file": "tavern_rug_deer_v1.webp",
+      "logicalWidth": 78,
+      "logicalHeight": 90,
+      "artWidth": 78,
+      "artHeight": 90,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "f0a35a104d336538920d4ed63c6557db820abd6b98929bfeed7ed8c95d429003",
+      "sha256": "d80dca90b6aedfe61cf6142d40072d09ab8ed62993b2b0f5d7ec026b197cb4ae",
+      "bytes": 23142
+    },
+    {
+      "id": "tavern_rug_moon_v1",
+      "file": "tavern_rug_moon_v1.webp",
+      "logicalWidth": 34,
+      "logicalHeight": 23,
+      "artWidth": 34,
+      "artHeight": 23,
+      "pad": 0,
+      "anchor": {
+        "x": 0,
+        "y": 0
+      },
+      "kind": "decorative-rug",
+      "sourceSha256": "2fe806228258c88b6ef5ef3d4bfe0731c6c398d6e8882c8195505d504d461277",
+      "sha256": "2f68564fa2482e63aa6a2c97e5171e23f0e2a0b5ca4286ecbc388953795ff89c",
+      "bytes": 4264
     },
     {
       "id": "tavern_serving_tray",

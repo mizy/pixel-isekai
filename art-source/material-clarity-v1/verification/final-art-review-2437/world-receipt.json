@@ -1,0 +1,5047 @@
+{
+  "scope": "actual production player-camera original map visuals; controlled starting approach, no fake monsters, no claim combat acceptance; gaps listed",
+  "requested": [
+    "cave_bat",
+    "cave_scorpion",
+    "bristle_boar",
+    "shell_beetle",
+    "marsh_crab",
+    "spore_mushroom",
+    "thorn_vine",
+    "reed_serpent",
+    "lantern_wisp",
+    "paper_crane",
+    "joint_puppet",
+    "ruin_acolyte",
+    "forest_wolf",
+    "slime",
+    "goblin",
+    "wolf_king",
+    "rift_claw_wolf",
+    "bandit_leader",
+    "forest_giant_goblin",
+    "slime_king",
+    "moon_water_demon",
+    "stone_guardian"
+  ],
+  "results": [
+    {
+      "id": "cave_bat",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "cave_bat",
+        "actor": "monster:12",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/cave_bat-1770770b0d2e.png",
+        "skin": "cave_bat",
+        "spawn": [
+          4104,
+          2408
+        ],
+        "hero": [
+          4138,
+          2408
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-cave_bat-0.png",
+          "actor": "monster:12",
+          "type": "cave_bat",
+          "position": [
+            4104,
+            2408
+          ],
+          "hero": [
+            4138,
+            2408
+          ],
+          "camera": {
+            "x": 3845.769230769231,
+            "y": 2272.846153846154
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.33333333333333337,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-cave_bat-1.png",
+          "actor": "monster:12",
+          "type": "cave_bat",
+          "position": [
+            4113.444444444443,
+            2408
+          ],
+          "hero": [
+            4138,
+            2408
+          ],
+          "camera": {
+            "x": 3845.769230769231,
+            "y": 2272.846153846154
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0.3166666666666667,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "cave_scorpion",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "cave_scorpion",
+        "actor": "monster:29",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/cave_scorpion-4bfe0b843477.png",
+        "skin": "cave_scorpion",
+        "spawn": [
+          5256,
+          2888
+        ],
+        "hero": [
+          5256,
+          2922
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-cave_scorpion-0.png",
+          "actor": "monster:29",
+          "type": "cave_scorpion",
+          "position": [
+            5256,
+            2892.5500000000006
+          ],
+          "hero": [
+            5256,
+            2922
+          ],
+          "camera": {
+            "x": 4963.846153846154,
+            "y": 2787.230769230769
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-cave_scorpion-1.png",
+          "actor": "monster:29",
+          "type": "cave_scorpion",
+          "position": [
+            5256,
+            2898.4000000000015
+          ],
+          "hero": [
+            5256,
+            2922
+          ],
+          "camera": {
+            "x": 4963.846153846154,
+            "y": 2787.230769230769
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.3,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "bristle_boar",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "bristle_boar",
+        "actor": "monster:14",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/bristle_boar-a9924a5786fd.png",
+        "skin": "bristle_boar",
+        "spawn": [
+          4072,
+          3112
+        ],
+        "hero": [
+          4072,
+          3146
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-bristle_boar-0.png",
+          "actor": "monster:14",
+          "type": "bristle_boar",
+          "position": [
+            4072,
+            3112
+          ],
+          "hero": [
+            4072,
+            3146
+          ],
+          "camera": {
+            "x": 3780,
+            "y": 3010.846153846154
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.6499999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-bristle_boar-1.png",
+          "actor": "monster:14",
+          "type": "bristle_boar",
+          "position": [
+            4072,
+            3112
+          ],
+          "hero": [
+            4072,
+            3146
+          ],
+          "camera": {
+            "x": 3780,
+            "y": 3010.846153846154
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.23333333333333267,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "shell_beetle",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "shell_beetle",
+        "actor": "monster:27",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/shell_beetle-d3c36da03b33.png",
+        "skin": "shell_beetle",
+        "spawn": [
+          5320,
+          2600
+        ],
+        "hero": [
+          5354,
+          2600
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-shell_beetle-0.png",
+          "actor": "monster:27",
+          "type": "shell_beetle",
+          "position": [
+            5323.149999999999,
+            2600
+          ],
+          "hero": [
+            5354,
+            2600
+          ],
+          "camera": {
+            "x": 5062.153846153847,
+            "y": 2465.3076923076924
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-shell_beetle-1.png",
+          "actor": "monster:27",
+          "type": "shell_beetle",
+          "position": [
+            5332.149999999995,
+            2600
+          ],
+          "hero": [
+            5354,
+            2600
+          ],
+          "camera": {
+            "x": 5062.153846153847,
+            "y": 2465.3076923076924
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.5499999999999998,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "marsh_crab",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "marsh_crab",
+        "actor": "monster:9",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/marsh_crab-321ba7e70b8f.png",
+        "skin": "marsh_crab",
+        "spawn": [
+          3336,
+          1352
+        ],
+        "hero": [
+          3336,
+          1386
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-marsh_crab-0.png",
+          "actor": "monster:9",
+          "type": "marsh_crab",
+          "position": [
+            3334.1989307207764,
+            1354.522625414779
+          ],
+          "hero": [
+            3336,
+            1386
+          ],
+          "camera": {
+            "x": 3044.0769230769233,
+            "y": 1251
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-marsh_crab-1.png",
+          "actor": "monster:9",
+          "type": "marsh_crab",
+          "position": [
+            3329.5961663747808,
+            1363.1721572478962
+          ],
+          "hero": [
+            3336,
+            1386
+          ],
+          "camera": {
+            "x": 3044.0769230769233,
+            "y": 1251
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.38333333333333336,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "spore_mushroom",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "spore_mushroom",
+        "actor": "monster:15",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/spore_mushroom-d3588940ba02.png",
+        "skin": "spore_mushroom",
+        "spawn": [
+          4136,
+          3464
+        ],
+        "hero": [
+          4136,
+          3498
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-spore_mushroom-0.png",
+          "actor": "monster:15",
+          "type": "spore_mushroom",
+          "position": [
+            4136,
+            3466.000000000001
+          ],
+          "hero": [
+            4136,
+            3498
+          ],
+          "camera": {
+            "x": 3843.6923076923076,
+            "y": 3363.2307692307695
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-spore_mushroom-1.png",
+          "actor": "monster:15",
+          "type": "spore_mushroom",
+          "position": [
+            4136,
+            3472.0000000000036
+          ],
+          "hero": [
+            4136,
+            3498
+          ],
+          "camera": {
+            "x": 3843.6923076923076,
+            "y": 3363.2307692307695
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.5499999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "thorn_vine",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "thorn_vine",
+        "actor": "monster:28",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/thorn_vine-0162279c6066.png",
+        "skin": "thorn_vine",
+        "spawn": [
+          4904,
+          2856
+        ],
+        "hero": [
+          4938,
+          2856
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-thorn_vine-0.png",
+          "actor": "monster:28",
+          "type": "thorn_vine",
+          "position": [
+            4904,
+            2856
+          ],
+          "hero": [
+            4938,
+            2856
+          ],
+          "camera": {
+            "x": 4646.076923076923,
+            "y": 2720.769230769231
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.5999999999999996,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-thorn_vine-1.png",
+          "actor": "monster:28",
+          "type": "thorn_vine",
+          "position": [
+            4904,
+            2856
+          ],
+          "hero": [
+            4938,
+            2856
+          ],
+          "camera": {
+            "x": 4646.076923076923,
+            "y": 2720.769230769231
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.16666666666666613,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "reed_serpent",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "reed_serpent",
+        "actor": "monster:11",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/reed_serpent-6c216f1e7aec.png",
+        "skin": "reed_serpent",
+        "spawn": [
+          3176,
+          1512
+        ],
+        "hero": [
+          3176,
+          1546
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-reed_serpent-0.png",
+          "actor": "monster:11",
+          "type": "reed_serpent",
+          "position": [
+            3176,
+            1512
+          ],
+          "hero": [
+            3176,
+            1546
+          ],
+          "camera": {
+            "x": 2884.153846153846,
+            "y": 1410.923076923077
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.4166666666666667,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-reed_serpent-1.png",
+          "actor": "monster:11",
+          "type": "reed_serpent",
+          "position": [
+            3176,
+            1512
+          ],
+          "hero": [
+            3176,
+            1546
+          ],
+          "camera": {
+            "x": 2884.153846153846,
+            "y": 1410.923076923077
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0.4,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "lantern_wisp",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "lantern_wisp",
+        "actor": "monster:18",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/lantern_wisp-5aaab9ff79ee.png",
+        "skin": "lantern_wisp",
+        "spawn": [
+          968,
+          1320
+        ],
+        "hero": [
+          968,
+          1354
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-lantern_wisp-0.png",
+          "actor": "monster:18",
+          "type": "lantern_wisp",
+          "position": [
+            968,
+            1320
+          ],
+          "hero": [
+            968,
+            1354
+          ],
+          "camera": {
+            "x": 675.6923076923077,
+            "y": 1219.1538461538462
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.7499999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-lantern_wisp-1.png",
+          "actor": "monster:18",
+          "type": "lantern_wisp",
+          "position": [
+            968,
+            1320
+          ],
+          "hero": [
+            968,
+            1354
+          ],
+          "camera": {
+            "x": 675.6923076923077,
+            "y": 1219.1538461538462
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.3333333333333323,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "paper_crane",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "paper_crane",
+        "actor": "monster:26",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/paper_crane-66e33f1c077d.png",
+        "skin": "paper_crane",
+        "spawn": [
+          5288,
+          2344
+        ],
+        "hero": [
+          5288,
+          2378
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-paper_crane-0.png",
+          "actor": "monster:26",
+          "type": "paper_crane",
+          "position": [
+            5288,
+            2344
+          ],
+          "hero": [
+            5288,
+            2378
+          ],
+          "camera": {
+            "x": 4995.692307692308,
+            "y": 2243.0769230769233
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.3666666666666667,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-paper_crane-1.png",
+          "actor": "monster:26",
+          "type": "paper_crane",
+          "position": [
+            5284.666666666665,
+            2353.4444444444443
+          ],
+          "hero": [
+            5288,
+            2378
+          ],
+          "camera": {
+            "x": 4995.692307692308,
+            "y": 2243.0769230769233
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0.3166666666666667,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "joint_puppet",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "joint_puppet",
+        "actor": "monster:20",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png",
+        "skin": "joint_puppet",
+        "spawn": [
+          1416,
+          1320
+        ],
+        "hero": [
+          1416,
+          1354
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-joint_puppet-0.png",
+          "actor": "monster:20",
+          "type": "joint_puppet",
+          "position": [
+            1416,
+            1323.6166666666666
+          ],
+          "hero": [
+            1416,
+            1354
+          ],
+          "camera": {
+            "x": 1123.6153846153845,
+            "y": 1219.1538461538462
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-joint_puppet-1.png",
+          "actor": "monster:20",
+          "type": "joint_puppet",
+          "position": [
+            1416,
+            1334.4666666666662
+          ],
+          "hero": [
+            1416,
+            1354
+          ],
+          "camera": {
+            "x": 1123.6153846153845,
+            "y": 1219.1538461538462
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.7666666666666666,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "ruin_acolyte",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "ruin_acolyte",
+        "actor": "monster:19",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/ruin_acolyte-a46ac1eb4d16.png",
+        "skin": "ruin_acolyte",
+        "spawn": [
+          1192,
+          1352
+        ],
+        "hero": [
+          1192,
+          1386
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-ruin_acolyte-0.png",
+          "actor": "monster:19",
+          "type": "ruin_acolyte",
+          "position": [
+            1192,
+            1354.0000000000005
+          ],
+          "hero": [
+            1192,
+            1386
+          ],
+          "camera": {
+            "x": 900,
+            "y": 1251
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-ruin_acolyte-1.png",
+          "actor": "monster:19",
+          "type": "ruin_acolyte",
+          "position": [
+            1192,
+            1354.0000000000005
+          ],
+          "hero": [
+            1192,
+            1386
+          ],
+          "camera": {
+            "x": 900,
+            "y": 1251
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.21666666666666634,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "forest_wolf",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "forest_wolf",
+        "actor": "monster:16",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/forest_wolf-1211e55cf26f.png",
+        "skin": "forest_wolf",
+        "spawn": [
+          4456,
+          2504
+        ],
+        "hero": [
+          4490,
+          2504
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-forest_wolf-0.png",
+          "actor": "monster:16",
+          "type": "forest_wolf",
+          "position": [
+            4456,
+            2504
+          ],
+          "hero": [
+            4490,
+            2504
+          ],
+          "camera": {
+            "x": 4198.153846153847,
+            "y": 2369.0769230769233
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.7166666666666665,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-forest_wolf-1.png",
+          "actor": "monster:16",
+          "type": "forest_wolf",
+          "position": [
+            4456,
+            2504
+          ],
+          "hero": [
+            4490,
+            2504
+          ],
+          "camera": {
+            "x": 4198.153846153847,
+            "y": 2369.0769230769233
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "slime",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "slime",
+        "actor": "monster:1",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/slime-2ca2dd56e033.png",
+        "skin": "slime",
+        "spawn": [
+          3208,
+          2504
+        ],
+        "hero": [
+          3208,
+          2538
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-slime-0.png",
+          "actor": "monster:1",
+          "type": "slime",
+          "position": [
+            3208,
+            2507.266666666667
+          ],
+          "hero": [
+            3208,
+            2538
+          ],
+          "camera": {
+            "x": 2916,
+            "y": 2403
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-slime-1.png",
+          "actor": "monster:1",
+          "type": "slime",
+          "position": [
+            3208,
+            2518.9333333333343
+          ],
+          "hero": [
+            3208,
+            2538
+          ],
+          "camera": {
+            "x": 2916,
+            "y": 2403
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "goblin",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "goblin",
+        "actor": "monster:21",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/goblin-3c0c61553ec0.png",
+        "skin": "goblin",
+        "spawn": [
+          1096,
+          904
+        ],
+        "hero": [
+          1096,
+          938
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-goblin-0.png",
+          "actor": "monster:21",
+          "type": "goblin",
+          "position": [
+            1096,
+            907.9999999999998
+          ],
+          "hero": [
+            1096,
+            938
+          ],
+          "camera": {
+            "x": 803.7692307692308,
+            "y": 803.0769230769231
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-goblin-1.png",
+          "actor": "monster:21",
+          "type": "goblin",
+          "position": [
+            1096,
+            925.3333333333321
+          ],
+          "hero": [
+            1096,
+            947
+          ],
+          "camera": {
+            "x": 803.7692307692308,
+            "y": 808.6153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0.30000000000000004,
+          "dead": false,
+          "hp": 51,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "wolf_king",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "wolf_king",
+        "actor": "monster:36",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/wolf_king-0bf02ada58f2.png",
+        "skin": "wolf_king",
+        "spawn": [
+          4680,
+          2616
+        ],
+        "hero": [
+          4680,
+          2650
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-wolf_king-0.png",
+          "actor": "monster:36",
+          "type": "wolf_king",
+          "position": [
+            4680,
+            2616
+          ],
+          "hero": [
+            4680,
+            2650
+          ],
+          "camera": {
+            "x": 4387.846153846154,
+            "y": 2515.153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.7166666666666665,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-wolf_king-1.png",
+          "actor": "monster:36",
+          "type": "wolf_king",
+          "position": [
+            4680,
+            2616
+          ],
+          "hero": [
+            4680,
+            2650
+          ],
+          "camera": {
+            "x": 4387.846153846154,
+            "y": 2515.153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.2666666666666659,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "rift_claw_wolf",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "rift_claw_wolf",
+        "actor": "monster:17",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/rift_claw_wolf-56cd8a98184e.png",
+        "skin": "rift_claw_wolf",
+        "spawn": [
+          4616,
+          2904
+        ],
+        "hero": [
+          4616,
+          2938
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-rift_claw_wolf-0.png",
+          "actor": "monster:17",
+          "type": "rift_claw_wolf",
+          "position": [
+            4616,
+            2904
+          ],
+          "hero": [
+            4616,
+            2938
+          ],
+          "camera": {
+            "x": 4324.153846153847,
+            "y": 2803.153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.7166666666666665,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-rift_claw_wolf-1.png",
+          "actor": "monster:17",
+          "type": "rift_claw_wolf",
+          "position": [
+            4616,
+            2904
+          ],
+          "hero": [
+            4616,
+            2938
+          ],
+          "camera": {
+            "x": 4324.153846153847,
+            "y": 2803.153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.2666666666666659,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "bandit_leader",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "bandit_leader",
+        "actor": "monster:32",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/bandit_leader-084900e4e216.png",
+        "skin": "bandit_leader",
+        "spawn": [
+          4808,
+          2888
+        ],
+        "hero": [
+          4808,
+          2854
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-bandit_leader-0.png",
+          "actor": "monster:32",
+          "type": "bandit_leader",
+          "position": [
+            4808,
+            2883.3333333333344
+          ],
+          "hero": [
+            4808,
+            2854
+          ],
+          "camera": {
+            "x": 4515.923076923077,
+            "y": 2718.6923076923076
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-bandit_leader-1.png",
+          "actor": "monster:32",
+          "type": "bandit_leader",
+          "position": [
+            4808,
+            2870.6666666666706
+          ],
+          "hero": [
+            4808,
+            2854
+          ],
+          "camera": {
+            "x": 4515.923076923077,
+            "y": 2718.6923076923076
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "forest_giant_goblin",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "forest_giant_goblin",
+        "actor": "monster:34",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "skin": "forest_giant_goblin",
+        "spawn": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5384,
+          2794
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-forest_giant_goblin-0.png",
+          "actor": "monster:34",
+          "type": "forest_giant_goblin",
+          "position": [
+            5384,
+            2764.6666666666656
+          ],
+          "hero": [
+            5384,
+            2794
+          ],
+          "camera": {
+            "x": 5091.923076923077,
+            "y": 2659.153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-forest_giant_goblin-1.png",
+          "actor": "monster:34",
+          "type": "forest_giant_goblin",
+          "position": [
+            5384,
+            2777.3333333333294
+          ],
+          "hero": [
+            5384,
+            2794
+          ],
+          "camera": {
+            "x": 5091.923076923077,
+            "y": 2659.153846153846
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "slime_king",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "slime_king",
+        "actor": "monster:35",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/slime_king-24ca7e08a888.png",
+        "skin": "slime_king",
+        "spawn": [
+          3464,
+          3144
+        ],
+        "hero": [
+          3464,
+          3178
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-slime_king-0.png",
+          "actor": "monster:35",
+          "type": "slime_king",
+          "position": [
+            3464,
+            3147.266666666667
+          ],
+          "hero": [
+            3464,
+            3178
+          ],
+          "camera": {
+            "x": 3172.153846153846,
+            "y": 3042.6923076923076
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-slime_king-1.png",
+          "actor": "monster:35",
+          "type": "slime_king",
+          "position": [
+            3464,
+            3148.2000000000003
+          ],
+          "hero": [
+            3464,
+            3178
+          ],
+          "camera": {
+            "x": 3172.153846153846,
+            "y": 3042.6923076923076
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.4333333333333325,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "moon_water_demon",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "moon_water_demon",
+        "actor": "monster:37",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/moon_water_demon-0f42c1239042.png",
+        "skin": "moon_water_demon",
+        "spawn": [
+          2728,
+          904
+        ],
+        "hero": [
+          2728,
+          938
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-moon_water_demon-0.png",
+          "actor": "monster:37",
+          "type": "moon_water_demon",
+          "position": [
+            2728,
+            904
+          ],
+          "hero": [
+            2728,
+            938
+          ],
+          "camera": {
+            "x": 2435.5384615384614,
+            "y": 803.0769230769231
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.7999999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-moon_water_demon-1.png",
+          "actor": "monster:37",
+          "type": "moon_water_demon",
+          "position": [
+            2728,
+            904
+          ],
+          "hero": [
+            2728,
+            938
+          ],
+          "camera": {
+            "x": 2435.5384615384614,
+            "y": 803.0769230769231
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.39999999999999886,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "stone_guardian",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "stone_guardian",
+        "actor": "monster:33",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/stone_guardian-6b66e5095345.png",
+        "skin": "stone_guardian",
+        "spawn": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1002
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-stone_guardian-0.png",
+          "actor": "monster:33",
+          "type": "stone_guardian",
+          "position": [
+            1096,
+            968
+          ],
+          "hero": [
+            1096,
+            1002
+          ],
+          "camera": {
+            "x": 803.7692307692308,
+            "y": 866.7692307692308
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.9166666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-stone_guardian-1.png",
+          "actor": "monster:33",
+          "type": "stone_guardian",
+          "position": [
+            1096,
+            968
+          ],
+          "hero": [
+            1096,
+            1002
+          ],
+          "camera": {
+            "x": 803.7692307692308,
+            "y": 866.7692307692308
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.4666666666666652,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "cave_bat",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "cave_bat",
+        "actor": "monster:12",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/cave_bat-1770770b0d2e.png",
+        "skin": "cave_bat",
+        "spawn": [
+          4104,
+          2408
+        ],
+        "hero": [
+          4138,
+          2408
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-cave_bat-0.png",
+          "actor": "monster:12",
+          "type": "cave_bat",
+          "position": [
+            4104,
+            2408
+          ],
+          "hero": [
+            4138,
+            2408
+          ],
+          "camera": {
+            "x": 3898.3098591549297,
+            "y": 2272.394366197183
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.35000000000000003,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-cave_bat-1.png",
+          "actor": "monster:12",
+          "type": "cave_bat",
+          "position": [
+            4109.666666666666,
+            2408
+          ],
+          "hero": [
+            4138,
+            2408
+          ],
+          "camera": {
+            "x": 3898.3098591549297,
+            "y": 2272.394366197183
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.35000000000000003,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "cave_scorpion",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "cave_scorpion",
+        "actor": "monster:29",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/cave_scorpion-4bfe0b843477.png",
+        "skin": "cave_scorpion",
+        "spawn": [
+          5256,
+          2888
+        ],
+        "hero": [
+          5256,
+          2922
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-cave_scorpion-0.png",
+          "actor": "monster:29",
+          "type": "cave_scorpion",
+          "position": [
+            5256,
+            2892.5500000000006
+          ],
+          "hero": [
+            5256,
+            2922
+          ],
+          "camera": {
+            "x": 5016.338028169014,
+            "y": 2787.042253521127
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-cave_scorpion-1.png",
+          "actor": "monster:29",
+          "type": "cave_scorpion",
+          "position": [
+            5256,
+            2898.4000000000015
+          ],
+          "hero": [
+            5256,
+            2922
+          ],
+          "camera": {
+            "x": 5016.338028169014,
+            "y": 2787.042253521127
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.3,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "bristle_boar",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "bristle_boar",
+        "actor": "monster:14",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/bristle_boar-a9924a5786fd.png",
+        "skin": "bristle_boar",
+        "spawn": [
+          4072,
+          3112
+        ],
+        "hero": [
+          4072,
+          3146
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-bristle_boar-0.png",
+          "actor": "monster:14",
+          "type": "bristle_boar",
+          "position": [
+            4072,
+            3112
+          ],
+          "hero": [
+            4072,
+            3146
+          ],
+          "camera": {
+            "x": 3832.394366197183,
+            "y": 3010.9859154929577
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6666666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-bristle_boar-1.png",
+          "actor": "monster:14",
+          "type": "bristle_boar",
+          "position": [
+            4072,
+            3112
+          ],
+          "hero": [
+            4072,
+            3146
+          ],
+          "camera": {
+            "x": 3832.394366197183,
+            "y": 3010.9859154929577
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.266666666666666,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "shell_beetle",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "shell_beetle",
+        "actor": "monster:27",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/shell_beetle-d3c36da03b33.png",
+        "skin": "shell_beetle",
+        "spawn": [
+          5320,
+          2600
+        ],
+        "hero": [
+          5354,
+          2600
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-shell_beetle-0.png",
+          "actor": "monster:27",
+          "type": "shell_beetle",
+          "position": [
+            5323.149999999999,
+            2600
+          ],
+          "hero": [
+            5354,
+            2600
+          ],
+          "camera": {
+            "x": 5114.366197183099,
+            "y": 2465.070422535211
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-shell_beetle-1.png",
+          "actor": "monster:27",
+          "type": "shell_beetle",
+          "position": [
+            5332.149999999995,
+            2600
+          ],
+          "hero": [
+            5354,
+            2600
+          ],
+          "camera": {
+            "x": 5114.366197183099,
+            "y": 2465.070422535211
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.5666666666666665,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "marsh_crab",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "marsh_crab",
+        "actor": "monster:9",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/marsh_crab-321ba7e70b8f.png",
+        "skin": "marsh_crab",
+        "spawn": [
+          3336,
+          1352
+        ],
+        "hero": [
+          3336,
+          1386
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-marsh_crab-0.png",
+          "actor": "monster:9",
+          "type": "marsh_crab",
+          "position": [
+            3333.913048377219,
+            1354.952992386196
+          ],
+          "hero": [
+            3336,
+            1386
+          ],
+          "camera": {
+            "x": 3096.3380281690143,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-marsh_crab-1.png",
+          "actor": "monster:9",
+          "type": "marsh_crab",
+          "position": [
+            3329.5961663747808,
+            1363.1721572478962
+          ],
+          "hero": [
+            3336,
+            1386
+          ],
+          "camera": {
+            "x": 3096.3380281690143,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.43333333333333335,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "spore_mushroom",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "spore_mushroom",
+        "actor": "monster:15",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/spore_mushroom-d3588940ba02.png",
+        "skin": "spore_mushroom",
+        "spawn": [
+          4136,
+          3464
+        ],
+        "hero": [
+          4136,
+          3498
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-spore_mushroom-0.png",
+          "actor": "monster:15",
+          "type": "spore_mushroom",
+          "position": [
+            4136,
+            3466.3333333333344
+          ],
+          "hero": [
+            4136,
+            3498
+          ],
+          "camera": {
+            "x": 3895.7746478873237,
+            "y": 3362.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-spore_mushroom-1.png",
+          "actor": "monster:15",
+          "type": "spore_mushroom",
+          "position": [
+            4136,
+            3472.0000000000036
+          ],
+          "hero": [
+            4136,
+            3498
+          ],
+          "camera": {
+            "x": 3895.7746478873237,
+            "y": 3362.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.5666666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "thorn_vine",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "thorn_vine",
+        "actor": "monster:28",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/thorn_vine-0162279c6066.png",
+        "skin": "thorn_vine",
+        "spawn": [
+          4904,
+          2856
+        ],
+        "hero": [
+          4938,
+          2856
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-thorn_vine-0.png",
+          "actor": "monster:28",
+          "type": "thorn_vine",
+          "position": [
+            4904,
+            2856
+          ],
+          "hero": [
+            4938,
+            2856
+          ],
+          "camera": {
+            "x": 4697.7464788732395,
+            "y": 2721.1267605633802
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.5999999999999996,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-thorn_vine-1.png",
+          "actor": "monster:28",
+          "type": "thorn_vine",
+          "position": [
+            4904,
+            2856
+          ],
+          "hero": [
+            4938,
+            2856
+          ],
+          "camera": {
+            "x": 4697.7464788732395,
+            "y": 2721.1267605633802
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.19999999999999946,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "reed_serpent",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "reed_serpent",
+        "actor": "monster:11",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/reed_serpent-6c216f1e7aec.png",
+        "skin": "reed_serpent",
+        "spawn": [
+          3176,
+          1512
+        ],
+        "hero": [
+          3176,
+          1546
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-reed_serpent-0.png",
+          "actor": "monster:11",
+          "type": "reed_serpent",
+          "position": [
+            3176,
+            1512
+          ],
+          "hero": [
+            3176,
+            1546
+          ],
+          "camera": {
+            "x": 2935.7746478873237,
+            "y": 1410.4225352112676
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-reed_serpent-1.png",
+          "actor": "monster:11",
+          "type": "reed_serpent",
+          "position": [
+            3176,
+            1512
+          ],
+          "hero": [
+            3176,
+            1546
+          ],
+          "camera": {
+            "x": 2935.7746478873237,
+            "y": 1410.4225352112676
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.01666666666666677,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "lantern_wisp",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "lantern_wisp",
+        "actor": "monster:18",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/lantern_wisp-5aaab9ff79ee.png",
+        "skin": "lantern_wisp",
+        "spawn": [
+          968,
+          1320
+        ],
+        "hero": [
+          968,
+          1354
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-lantern_wisp-0.png",
+          "actor": "monster:18",
+          "type": "lantern_wisp",
+          "position": [
+            968,
+            1320
+          ],
+          "hero": [
+            968,
+            1354
+          ],
+          "camera": {
+            "x": 727.6056338028169,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7499999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-lantern_wisp-1.png",
+          "actor": "monster:18",
+          "type": "lantern_wisp",
+          "position": [
+            968,
+            1320
+          ],
+          "hero": [
+            968,
+            1354
+          ],
+          "camera": {
+            "x": 727.6056338028169,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.36666666666666564,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "paper_crane",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "paper_crane",
+        "actor": "monster:26",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/paper_crane-66e33f1c077d.png",
+        "skin": "paper_crane",
+        "spawn": [
+          5288,
+          2344
+        ],
+        "hero": [
+          5288,
+          2378
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-paper_crane-0.png",
+          "actor": "monster:26",
+          "type": "paper_crane",
+          "position": [
+            5288,
+            2344
+          ],
+          "hero": [
+            5288,
+            2378
+          ],
+          "camera": {
+            "x": 5047.605633802817,
+            "y": 2242.8169014084506
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.3666666666666667,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-paper_crane-1.png",
+          "actor": "monster:26",
+          "type": "paper_crane",
+          "position": [
+            5286.666666666666,
+            2347.7777777777774
+          ],
+          "hero": [
+            5288,
+            2378
+          ],
+          "camera": {
+            "x": 5047.605633802817,
+            "y": 2242.8169014084506
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.3666666666666667,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "joint_puppet",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "joint_puppet",
+        "actor": "monster:20",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png",
+        "skin": "joint_puppet",
+        "spawn": [
+          1416,
+          1320
+        ],
+        "hero": [
+          1416,
+          1354
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-joint_puppet-0.png",
+          "actor": "monster:20",
+          "type": "joint_puppet",
+          "position": [
+            1416,
+            1323.1
+          ],
+          "hero": [
+            1416,
+            1354
+          ],
+          "camera": {
+            "x": 1176.338028169014,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-joint_puppet-1.png",
+          "actor": "monster:20",
+          "type": "joint_puppet",
+          "position": [
+            1416,
+            1334.4666666666662
+          ],
+          "hero": [
+            1416,
+            1354
+          ],
+          "camera": {
+            "x": 1176.338028169014,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7833333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "ruin_acolyte",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "ruin_acolyte",
+        "actor": "monster:19",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/ruin_acolyte-a46ac1eb4d16.png",
+        "skin": "ruin_acolyte",
+        "spawn": [
+          1192,
+          1352
+        ],
+        "hero": [
+          1192,
+          1386
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-ruin_acolyte-0.png",
+          "actor": "monster:19",
+          "type": "ruin_acolyte",
+          "position": [
+            1192,
+            1354.0000000000005
+          ],
+          "hero": [
+            1192,
+            1386
+          ],
+          "camera": {
+            "x": 952.3943661971831,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6333333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-ruin_acolyte-1.png",
+          "actor": "monster:19",
+          "type": "ruin_acolyte",
+          "position": [
+            1192,
+            1354.0000000000005
+          ],
+          "hero": [
+            1192,
+            1386
+          ],
+          "camera": {
+            "x": 952.3943661971831,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.233333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "forest_wolf",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "forest_wolf",
+        "actor": "monster:16",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/forest_wolf-1211e55cf26f.png",
+        "skin": "forest_wolf",
+        "spawn": [
+          4456,
+          2504
+        ],
+        "hero": [
+          4490,
+          2504
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-forest_wolf-0.png",
+          "actor": "monster:16",
+          "type": "forest_wolf",
+          "position": [
+            4456,
+            2504
+          ],
+          "hero": [
+            4490,
+            2504
+          ],
+          "camera": {
+            "x": 4249.859154929577,
+            "y": 2368.7323943661972
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6999999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-forest_wolf-1.png",
+          "actor": "monster:16",
+          "type": "forest_wolf",
+          "position": [
+            4456,
+            2504
+          ],
+          "hero": [
+            4490,
+            2504
+          ],
+          "camera": {
+            "x": 4249.859154929577,
+            "y": 2368.7323943661972
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "slime",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "slime",
+        "actor": "monster:1",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/slime-2ca2dd56e033.png",
+        "skin": "slime",
+        "spawn": [
+          3208,
+          2504
+        ],
+        "hero": [
+          3208,
+          2538
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-slime-0.png",
+          "actor": "monster:1",
+          "type": "slime",
+          "position": [
+            3208,
+            2507.266666666667
+          ],
+          "hero": [
+            3208,
+            2538
+          ],
+          "camera": {
+            "x": 2967.887323943662,
+            "y": 2402.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-slime-1.png",
+          "actor": "monster:1",
+          "type": "slime",
+          "position": [
+            3208,
+            2518.000000000001
+          ],
+          "hero": [
+            3208,
+            2538
+          ],
+          "camera": {
+            "x": 2967.887323943662,
+            "y": 2402.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "goblin",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "goblin",
+        "actor": "monster:21",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/goblin-3c0c61553ec0.png",
+        "skin": "goblin",
+        "spawn": [
+          1096,
+          904
+        ],
+        "hero": [
+          1096,
+          938
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-goblin-0.png",
+          "actor": "monster:21",
+          "type": "goblin",
+          "position": [
+            1096,
+            908.6666666666664
+          ],
+          "hero": [
+            1096,
+            938
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 802.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-goblin-1.png",
+          "actor": "monster:21",
+          "type": "goblin",
+          "position": [
+            1096,
+            923.9999999999989
+          ],
+          "hero": [
+            1096,
+            947
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 807.0422535211268
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.33333333333333337,
+          "dead": false,
+          "hp": 51,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "wolf_king",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "wolf_king",
+        "actor": "monster:36",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/wolf_king-0bf02ada58f2.png",
+        "skin": "wolf_king",
+        "spawn": [
+          4680,
+          2616
+        ],
+        "hero": [
+          4680,
+          2650
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-wolf_king-0.png",
+          "actor": "monster:36",
+          "type": "wolf_king",
+          "position": [
+            4680,
+            2616
+          ],
+          "hero": [
+            4680,
+            2650
+          ],
+          "camera": {
+            "x": 4440,
+            "y": 2514.9295774647885
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6999999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-wolf_king-1.png",
+          "actor": "monster:36",
+          "type": "wolf_king",
+          "position": [
+            4680,
+            2616
+          ],
+          "hero": [
+            4680,
+            2650
+          ],
+          "camera": {
+            "x": 4440,
+            "y": 2514.9295774647885
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "rift_claw_wolf",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "rift_claw_wolf",
+        "actor": "monster:17",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/rift_claw_wolf-56cd8a98184e.png",
+        "skin": "rift_claw_wolf",
+        "spawn": [
+          4616,
+          2904
+        ],
+        "hero": [
+          4616,
+          2938
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-rift_claw_wolf-0.png",
+          "actor": "monster:17",
+          "type": "rift_claw_wolf",
+          "position": [
+            4616,
+            2904
+          ],
+          "hero": [
+            4616,
+            2938
+          ],
+          "camera": {
+            "x": 4375.774647887324,
+            "y": 2803.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6999999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-rift_claw_wolf-1.png",
+          "actor": "monster:17",
+          "type": "rift_claw_wolf",
+          "position": [
+            4616,
+            2904
+          ],
+          "hero": [
+            4616,
+            2938
+          ],
+          "camera": {
+            "x": 4375.774647887324,
+            "y": 2803.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "bandit_leader",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "bandit_leader",
+        "actor": "monster:32",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/bandit_leader-084900e4e216.png",
+        "skin": "bandit_leader",
+        "spawn": [
+          4808,
+          2888
+        ],
+        "hero": [
+          4808,
+          2854
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-bandit_leader-0.png",
+          "actor": "monster:32",
+          "type": "bandit_leader",
+          "position": [
+            4808,
+            2883.3333333333344
+          ],
+          "hero": [
+            4808,
+            2854
+          ],
+          "camera": {
+            "x": 4567.605633802817,
+            "y": 2718.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-bandit_leader-1.png",
+          "actor": "monster:32",
+          "type": "bandit_leader",
+          "position": [
+            4808,
+            2870.6666666666706
+          ],
+          "hero": [
+            4808,
+            2854
+          ],
+          "camera": {
+            "x": 4567.605633802817,
+            "y": 2718.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "forest_giant_goblin",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "forest_giant_goblin",
+        "actor": "monster:34",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "skin": "forest_giant_goblin",
+        "spawn": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5384,
+          2794
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-forest_giant_goblin-0.png",
+          "actor": "monster:34",
+          "type": "forest_giant_goblin",
+          "position": [
+            5384,
+            2763.999999999999
+          ],
+          "hero": [
+            5384,
+            2794
+          ],
+          "camera": {
+            "x": 5143.943661971831,
+            "y": 2658.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-forest_giant_goblin-1.png",
+          "actor": "monster:34",
+          "type": "forest_giant_goblin",
+          "position": [
+            5384,
+            2777.3333333333294
+          ],
+          "hero": [
+            5384,
+            2794
+          ],
+          "camera": {
+            "x": 5143.943661971831,
+            "y": 2658.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "slime_king",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "slime_king",
+        "actor": "monster:35",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/slime_king-24ca7e08a888.png",
+        "skin": "slime_king",
+        "spawn": [
+          3464,
+          3144
+        ],
+        "hero": [
+          3464,
+          3178
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-slime_king-0.png",
+          "actor": "monster:35",
+          "type": "slime_king",
+          "position": [
+            3464,
+            3147.266666666667
+          ],
+          "hero": [
+            3464,
+            3178
+          ],
+          "camera": {
+            "x": 3223.943661971831,
+            "y": 3043.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-slime_king-1.png",
+          "actor": "monster:35",
+          "type": "slime_king",
+          "position": [
+            3464,
+            3148.2000000000003
+          ],
+          "hero": [
+            3464,
+            3178
+          ],
+          "camera": {
+            "x": 3223.943661971831,
+            "y": 3043.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4333333333333325,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "moon_water_demon",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "moon_water_demon",
+        "actor": "monster:37",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/moon_water_demon-0f42c1239042.png",
+        "skin": "moon_water_demon",
+        "spawn": [
+          2728,
+          904
+        ],
+        "hero": [
+          2728,
+          938
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-moon_water_demon-0.png",
+          "actor": "monster:37",
+          "type": "moon_water_demon",
+          "position": [
+            2728,
+            904
+          ],
+          "hero": [
+            2728,
+            938
+          ],
+          "camera": {
+            "x": 2487.887323943662,
+            "y": 802.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7999999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-moon_water_demon-1.png",
+          "actor": "monster:37",
+          "type": "moon_water_demon",
+          "position": [
+            2728,
+            904
+          ],
+          "hero": [
+            2728,
+            938
+          ],
+          "camera": {
+            "x": 2487.887323943662,
+            "y": 802.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.39999999999999886,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "stone_guardian",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "stone_guardian",
+        "actor": "monster:33",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/stone_guardian-6b66e5095345.png",
+        "skin": "stone_guardian",
+        "spawn": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1002
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-stone_guardian-0.png",
+          "actor": "monster:33",
+          "type": "stone_guardian",
+          "position": [
+            1096,
+            968
+          ],
+          "hero": [
+            1096,
+            1002
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 867.0422535211268
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.9166666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-stone_guardian-1.png",
+          "actor": "monster:33",
+          "type": "stone_guardian",
+          "position": [
+            1096,
+            968
+          ],
+          "hero": [
+            1096,
+            1002
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 867.0422535211268
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4999999999999985,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "cave_bat",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "cave_bat",
+        "actor": "monster:12",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/cave_bat-1770770b0d2e.png",
+        "skin": "cave_bat",
+        "spawn": [
+          4104,
+          2408
+        ],
+        "hero": [
+          4138,
+          2408
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-cave_bat-0.png",
+          "actor": "monster:12",
+          "type": "cave_bat",
+          "position": [
+            4104,
+            2408
+          ],
+          "hero": [
+            4138,
+            2408
+          ],
+          "camera": {
+            "x": 3898.3098591549297,
+            "y": 2272.394366197183
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.35000000000000003,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-cave_bat-1.png",
+          "actor": "monster:12",
+          "type": "cave_bat",
+          "position": [
+            4109.666666666666,
+            2408
+          ],
+          "hero": [
+            4138,
+            2408
+          ],
+          "camera": {
+            "x": 3898.3098591549297,
+            "y": 2272.394366197183
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.35000000000000003,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "cave_scorpion",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "cave_scorpion",
+        "actor": "monster:29",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/cave_scorpion-4bfe0b843477.png",
+        "skin": "cave_scorpion",
+        "spawn": [
+          5256,
+          2888
+        ],
+        "hero": [
+          5256,
+          2922
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-cave_scorpion-0.png",
+          "actor": "monster:29",
+          "type": "cave_scorpion",
+          "position": [
+            5256,
+            2892.5500000000006
+          ],
+          "hero": [
+            5256,
+            2922
+          ],
+          "camera": {
+            "x": 5016.338028169014,
+            "y": 2787.042253521127
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-cave_scorpion-1.png",
+          "actor": "monster:29",
+          "type": "cave_scorpion",
+          "position": [
+            5256,
+            2898.4000000000015
+          ],
+          "hero": [
+            5256,
+            2922
+          ],
+          "camera": {
+            "x": 5016.338028169014,
+            "y": 2787.042253521127
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2833333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "bristle_boar",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "bristle_boar",
+        "actor": "monster:14",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/bristle_boar-a9924a5786fd.png",
+        "skin": "bristle_boar",
+        "spawn": [
+          4072,
+          3112
+        ],
+        "hero": [
+          4072,
+          3146
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-bristle_boar-0.png",
+          "actor": "monster:14",
+          "type": "bristle_boar",
+          "position": [
+            4072,
+            3112
+          ],
+          "hero": [
+            4072,
+            3146
+          ],
+          "camera": {
+            "x": 3832.394366197183,
+            "y": 3010.9859154929577
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6666666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-bristle_boar-1.png",
+          "actor": "monster:14",
+          "type": "bristle_boar",
+          "position": [
+            4072,
+            3112
+          ],
+          "hero": [
+            4072,
+            3146
+          ],
+          "camera": {
+            "x": 3832.394366197183,
+            "y": 3010.9859154929577
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.266666666666666,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "shell_beetle",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "shell_beetle",
+        "actor": "monster:27",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/shell_beetle-d3c36da03b33.png",
+        "skin": "shell_beetle",
+        "spawn": [
+          5320,
+          2600
+        ],
+        "hero": [
+          5354,
+          2600
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-shell_beetle-0.png",
+          "actor": "monster:27",
+          "type": "shell_beetle",
+          "position": [
+            5323.149999999999,
+            2600
+          ],
+          "hero": [
+            5354,
+            2600
+          ],
+          "camera": {
+            "x": 5114.366197183099,
+            "y": 2465.070422535211
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-shell_beetle-1.png",
+          "actor": "monster:27",
+          "type": "shell_beetle",
+          "position": [
+            5332.149999999995,
+            2600
+          ],
+          "hero": [
+            5354,
+            2600
+          ],
+          "camera": {
+            "x": 5114.366197183099,
+            "y": 2465.070422535211
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.5499999999999998,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "marsh_crab",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "marsh_crab",
+        "actor": "monster:9",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/marsh_crab-321ba7e70b8f.png",
+        "skin": "marsh_crab",
+        "spawn": [
+          3336,
+          1352
+        ],
+        "hero": [
+          3336,
+          1386
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-marsh_crab-0.png",
+          "actor": "monster:9",
+          "type": "marsh_crab",
+          "position": [
+            3333.913048377219,
+            1354.952992386196
+          ],
+          "hero": [
+            3336,
+            1386
+          ],
+          "camera": {
+            "x": 3096.3380281690143,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-marsh_crab-1.png",
+          "actor": "monster:9",
+          "type": "marsh_crab",
+          "position": [
+            3329.5961663747808,
+            1363.1721572478962
+          ],
+          "hero": [
+            3336,
+            1386
+          ],
+          "camera": {
+            "x": 3096.3380281690143,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4166666666666667,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "spore_mushroom",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "spore_mushroom",
+        "actor": "monster:15",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/spore_mushroom-d3588940ba02.png",
+        "skin": "spore_mushroom",
+        "spawn": [
+          4136,
+          3464
+        ],
+        "hero": [
+          4136,
+          3498
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-spore_mushroom-0.png",
+          "actor": "monster:15",
+          "type": "spore_mushroom",
+          "position": [
+            4136,
+            3466.000000000001
+          ],
+          "hero": [
+            4136,
+            3498
+          ],
+          "camera": {
+            "x": 3895.7746478873237,
+            "y": 3362.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-spore_mushroom-1.png",
+          "actor": "monster:15",
+          "type": "spore_mushroom",
+          "position": [
+            4136,
+            3472.0000000000036
+          ],
+          "hero": [
+            4136,
+            3498
+          ],
+          "camera": {
+            "x": 3895.7746478873237,
+            "y": 3362.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.5666666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "thorn_vine",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "thorn_vine",
+        "actor": "monster:28",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/thorn_vine-0162279c6066.png",
+        "skin": "thorn_vine",
+        "spawn": [
+          4904,
+          2856
+        ],
+        "hero": [
+          4938,
+          2856
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-thorn_vine-0.png",
+          "actor": "monster:28",
+          "type": "thorn_vine",
+          "position": [
+            4904,
+            2856
+          ],
+          "hero": [
+            4938,
+            2856
+          ],
+          "camera": {
+            "x": 4697.7464788732395,
+            "y": 2721.1267605633802
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6166666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-thorn_vine-1.png",
+          "actor": "monster:28",
+          "type": "thorn_vine",
+          "position": [
+            4904,
+            2856
+          ],
+          "hero": [
+            4938,
+            2856
+          ],
+          "camera": {
+            "x": 4697.7464788732395,
+            "y": 2721.1267605633802
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.19999999999999946,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "reed_serpent",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "reed_serpent",
+        "actor": "monster:11",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/reed_serpent-6c216f1e7aec.png",
+        "skin": "reed_serpent",
+        "spawn": [
+          3176,
+          1512
+        ],
+        "hero": [
+          3176,
+          1546
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-reed_serpent-0.png",
+          "actor": "monster:11",
+          "type": "reed_serpent",
+          "position": [
+            3176,
+            1512
+          ],
+          "hero": [
+            3176,
+            1546
+          ],
+          "camera": {
+            "x": 2935.7746478873237,
+            "y": 1410.4225352112676
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-reed_serpent-1.png",
+          "actor": "monster:11",
+          "type": "reed_serpent",
+          "position": [
+            3176,
+            1512
+          ],
+          "hero": [
+            3176,
+            1546
+          ],
+          "camera": {
+            "x": 2935.7746478873237,
+            "y": 1410.4225352112676
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.4,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "lantern_wisp",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "lantern_wisp",
+        "actor": "monster:18",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/lantern_wisp-5aaab9ff79ee.png",
+        "skin": "lantern_wisp",
+        "spawn": [
+          968,
+          1320
+        ],
+        "hero": [
+          968,
+          1354
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-lantern_wisp-0.png",
+          "actor": "monster:18",
+          "type": "lantern_wisp",
+          "position": [
+            968,
+            1320
+          ],
+          "hero": [
+            968,
+            1354
+          ],
+          "camera": {
+            "x": 727.6056338028169,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7499999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-lantern_wisp-1.png",
+          "actor": "monster:18",
+          "type": "lantern_wisp",
+          "position": [
+            968,
+            1320
+          ],
+          "hero": [
+            968,
+            1354
+          ],
+          "camera": {
+            "x": 727.6056338028169,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.349999999999999,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "paper_crane",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "paper_crane",
+        "actor": "monster:26",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/paper_crane-66e33f1c077d.png",
+        "skin": "paper_crane",
+        "spawn": [
+          5288,
+          2344
+        ],
+        "hero": [
+          5288,
+          2378
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-paper_crane-0.png",
+          "actor": "monster:26",
+          "type": "paper_crane",
+          "position": [
+            5288,
+            2344
+          ],
+          "hero": [
+            5288,
+            2378
+          ],
+          "camera": {
+            "x": 5047.605633802817,
+            "y": 2242.8169014084506
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.35000000000000003,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-paper_crane-1.png",
+          "actor": "monster:26",
+          "type": "paper_crane",
+          "position": [
+            5285.999999999999,
+            2349.666666666666
+          ],
+          "hero": [
+            5288,
+            2378
+          ],
+          "camera": {
+            "x": 5047.605633802817,
+            "y": 2242.8169014084506
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.35000000000000003,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "joint_puppet",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "joint_puppet",
+        "actor": "monster:20",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/joint_puppet-fc0eb405f98d.png",
+        "skin": "joint_puppet",
+        "spawn": [
+          1416,
+          1320
+        ],
+        "hero": [
+          1416,
+          1354
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-joint_puppet-0.png",
+          "actor": "monster:20",
+          "type": "joint_puppet",
+          "position": [
+            1416,
+            1323.6166666666666
+          ],
+          "hero": [
+            1416,
+            1354
+          ],
+          "camera": {
+            "x": 1176.338028169014,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-joint_puppet-1.png",
+          "actor": "monster:20",
+          "type": "joint_puppet",
+          "position": [
+            1416,
+            1334.4666666666662
+          ],
+          "hero": [
+            1416,
+            1354
+          ],
+          "camera": {
+            "x": 1176.338028169014,
+            "y": 1218.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7833333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "ruin_acolyte",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "ruin_acolyte",
+        "actor": "monster:19",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/ruin_acolyte-a46ac1eb4d16.png",
+        "skin": "ruin_acolyte",
+        "spawn": [
+          1192,
+          1352
+        ],
+        "hero": [
+          1192,
+          1386
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-ruin_acolyte-0.png",
+          "actor": "monster:19",
+          "type": "ruin_acolyte",
+          "position": [
+            1192,
+            1354.0000000000005
+          ],
+          "hero": [
+            1192,
+            1386
+          ],
+          "camera": {
+            "x": 952.3943661971831,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-ruin_acolyte-1.png",
+          "actor": "monster:19",
+          "type": "ruin_acolyte",
+          "position": [
+            1192,
+            1354.0000000000005
+          ],
+          "hero": [
+            1192,
+            1386
+          ],
+          "camera": {
+            "x": 952.3943661971831,
+            "y": 1250.7042253521126
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.24999999999999967,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "forest_wolf",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "forest_wolf",
+        "actor": "monster:16",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/forest_wolf-1211e55cf26f.png",
+        "skin": "forest_wolf",
+        "spawn": [
+          4456,
+          2504
+        ],
+        "hero": [
+          4490,
+          2504
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-forest_wolf-0.png",
+          "actor": "monster:16",
+          "type": "forest_wolf",
+          "position": [
+            4456,
+            2504
+          ],
+          "hero": [
+            4490,
+            2504
+          ],
+          "camera": {
+            "x": 4249.859154929577,
+            "y": 2368.7323943661972
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.6999999999999997,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-forest_wolf-1.png",
+          "actor": "monster:16",
+          "type": "forest_wolf",
+          "position": [
+            4456,
+            2504
+          ],
+          "hero": [
+            4490,
+            2504
+          ],
+          "camera": {
+            "x": 4249.859154929577,
+            "y": 2368.7323943661972
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "slime",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "slime",
+        "actor": "monster:1",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/slime-2ca2dd56e033.png",
+        "skin": "slime",
+        "spawn": [
+          3208,
+          2504
+        ],
+        "hero": [
+          3208,
+          2538
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-slime-0.png",
+          "actor": "monster:1",
+          "type": "slime",
+          "position": [
+            3208,
+            2506.8
+          ],
+          "hero": [
+            3208,
+            2538
+          ],
+          "camera": {
+            "x": 2967.887323943662,
+            "y": 2402.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-slime-1.png",
+          "actor": "monster:1",
+          "type": "slime",
+          "position": [
+            3208,
+            2518.4666666666676
+          ],
+          "hero": [
+            3208,
+            2538
+          ],
+          "camera": {
+            "x": 2967.887323943662,
+            "y": 2402.5352112676055
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "goblin",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "goblin",
+        "actor": "monster:21",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/goblin-3c0c61553ec0.png",
+        "skin": "goblin",
+        "spawn": [
+          1096,
+          904
+        ],
+        "hero": [
+          1096,
+          938
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-goblin-0.png",
+          "actor": "monster:21",
+          "type": "goblin",
+          "position": [
+            1096,
+            908.6666666666664
+          ],
+          "hero": [
+            1096,
+            938
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 802.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-goblin-1.png",
+          "actor": "monster:21",
+          "type": "goblin",
+          "position": [
+            1096,
+            923.9999999999989
+          ],
+          "hero": [
+            1096,
+            947
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 807.0422535211268
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0.33333333333333337,
+          "dead": false,
+          "hp": 51,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "wolf_king",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "wolf_king",
+        "actor": "monster:36",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/wolf_king-0bf02ada58f2.png",
+        "skin": "wolf_king",
+        "spawn": [
+          4680,
+          2616
+        ],
+        "hero": [
+          4680,
+          2650
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-wolf_king-0.png",
+          "actor": "monster:36",
+          "type": "wolf_king",
+          "position": [
+            4680,
+            2616
+          ],
+          "hero": [
+            4680,
+            2650
+          ],
+          "camera": {
+            "x": 4440,
+            "y": 2514.9295774647885
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7166666666666665,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-wolf_king-1.png",
+          "actor": "monster:36",
+          "type": "wolf_king",
+          "position": [
+            4680,
+            2616
+          ],
+          "hero": [
+            4680,
+            2650
+          ],
+          "camera": {
+            "x": 4440,
+            "y": 2514.9295774647885
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "rift_claw_wolf",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "rift_claw_wolf",
+        "actor": "monster:17",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/rift_claw_wolf-56cd8a98184e.png",
+        "skin": "rift_claw_wolf",
+        "spawn": [
+          4616,
+          2904
+        ],
+        "hero": [
+          4616,
+          2938
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-rift_claw_wolf-0.png",
+          "actor": "monster:17",
+          "type": "rift_claw_wolf",
+          "position": [
+            4616,
+            2904
+          ],
+          "hero": [
+            4616,
+            2938
+          ],
+          "camera": {
+            "x": 4375.774647887324,
+            "y": 2803.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7166666666666665,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-rift_claw_wolf-1.png",
+          "actor": "monster:17",
+          "type": "rift_claw_wolf",
+          "position": [
+            4616,
+            2904
+          ],
+          "hero": [
+            4616,
+            2938
+          ],
+          "camera": {
+            "x": 4375.774647887324,
+            "y": 2803.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.2999999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "bandit_leader",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "bandit_leader",
+        "actor": "monster:32",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/bandit_leader-084900e4e216.png",
+        "skin": "bandit_leader",
+        "spawn": [
+          4808,
+          2888
+        ],
+        "hero": [
+          4808,
+          2854
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-bandit_leader-0.png",
+          "actor": "monster:32",
+          "type": "bandit_leader",
+          "position": [
+            4808,
+            2883.3333333333344
+          ],
+          "hero": [
+            4808,
+            2854
+          ],
+          "camera": {
+            "x": 4567.605633802817,
+            "y": 2718.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-bandit_leader-1.png",
+          "actor": "monster:32",
+          "type": "bandit_leader",
+          "position": [
+            4808,
+            2870.6666666666706
+          ],
+          "hero": [
+            4808,
+            2854
+          ],
+          "camera": {
+            "x": 4567.605633802817,
+            "y": 2718.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "forest_giant_goblin",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "forest_giant_goblin",
+        "actor": "monster:34",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/forest_giant_goblin-c0ccdd17cae3.png",
+        "skin": "forest_giant_goblin",
+        "spawn": [
+          5384,
+          2760
+        ],
+        "hero": [
+          5384,
+          2794
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-forest_giant_goblin-0.png",
+          "actor": "monster:34",
+          "type": "forest_giant_goblin",
+          "position": [
+            5384,
+            2763.999999999999
+          ],
+          "hero": [
+            5384,
+            2794
+          ],
+          "camera": {
+            "x": 5143.943661971831,
+            "y": 2658.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-forest_giant_goblin-1.png",
+          "actor": "monster:34",
+          "type": "forest_giant_goblin",
+          "position": [
+            5384,
+            2777.3333333333294
+          ],
+          "hero": [
+            5384,
+            2794
+          ],
+          "camera": {
+            "x": 5143.943661971831,
+            "y": 2658.5915492957747
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "slime_king",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "slime_king",
+        "actor": "monster:35",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/slime_king-24ca7e08a888.png",
+        "skin": "slime_king",
+        "spawn": [
+          3464,
+          3144
+        ],
+        "hero": [
+          3464,
+          3178
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-slime_king-0.png",
+          "actor": "monster:35",
+          "type": "slime_king",
+          "position": [
+            3464,
+            3146.8
+          ],
+          "hero": [
+            3464,
+            3178
+          ],
+          "camera": {
+            "x": 3223.943661971831,
+            "y": 3043.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-slime_king-1.png",
+          "actor": "monster:35",
+          "type": "slime_king",
+          "position": [
+            3464,
+            3148.2000000000003
+          ],
+          "hero": [
+            3464,
+            3178
+          ],
+          "camera": {
+            "x": 3223.943661971831,
+            "y": 3043.0985915492956
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4499999999999992,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "moon_water_demon",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "moon_water_demon",
+        "actor": "monster:37",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/moon_water_demon-0f42c1239042.png",
+        "skin": "moon_water_demon",
+        "spawn": [
+          2728,
+          904
+        ],
+        "hero": [
+          2728,
+          938
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-moon_water_demon-0.png",
+          "actor": "monster:37",
+          "type": "moon_water_demon",
+          "position": [
+            2728,
+            904
+          ],
+          "hero": [
+            2728,
+            938
+          ],
+          "camera": {
+            "x": 2487.887323943662,
+            "y": 802.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.8166666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-moon_water_demon-1.png",
+          "actor": "monster:37",
+          "type": "moon_water_demon",
+          "position": [
+            2728,
+            904
+          ],
+          "hero": [
+            2728,
+            938
+          ],
+          "camera": {
+            "x": 2487.887323943662,
+            "y": 802.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4166666666666655,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "stone_guardian",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "stone_guardian",
+        "actor": "monster:33",
+        "source": "http://127.0.0.1:55726/pixel-isekai/assets/monsters/rigs/stone_guardian-6b66e5095345.png",
+        "skin": "stone_guardian",
+        "spawn": [
+          1096,
+          968
+        ],
+        "hero": [
+          1096,
+          1002
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-stone_guardian-0.png",
+          "actor": "monster:33",
+          "type": "stone_guardian",
+          "position": [
+            1096,
+            968
+          ],
+          "hero": [
+            1096,
+            1002
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 867.0422535211268
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.9166666666666664,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-stone_guardian-1.png",
+          "actor": "monster:33",
+          "type": "stone_guardian",
+          "position": [
+            1096,
+            968
+          ],
+          "hero": [
+            1096,
+            1002
+          ],
+          "camera": {
+            "x": 856.056338028169,
+            "y": 867.0422535211268
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.4999999999999985,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "errors": []
+}

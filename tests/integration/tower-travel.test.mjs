@@ -7,7 +7,7 @@ import {runnerImport} from 'vite';
 import {load} from './load.mjs';
 const {createSession}=await load('application');
 const {normalizeSave,summarizeSave}=await load('saves');
-const {createWorldQuery,createStarTowerRoom,STAR_TOWER_ART_LAYOUT:room,STAR_TOWER_ART_IDS:ids}=await load('world');
+const {createWorldQuery,createStarTowerRoom,STAR_TOWER_ART_LAYOUT:room,STAR_TOWER_ART_IDS:ids,INTERIOR_ART_SOURCES:sources}=await load('world');
 const {Game}=(await runnerImport(resolve('src/application/sessions/game.ts'),{configFile:false})).module;
 const noop=()=>{};
 const gate={id:'tower_door',kind:'object',label:'星辉魔法塔',x:2353.6,y:2865.6,r:20};
@@ -29,9 +29,9 @@ function setup(t,available=true){
 test('star tower stages only native layout-referenced images with original source receipts',()=>{
  const dir='public/assets/ai/interiors/star-tower',root='art-source/interior-isekai-v1/baked',manifest=JSON.parse(readFileSync(dir+'/room-art.json'));
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
- assert.equal(manifest.room,room.id);assert.deepEqual(manifest.assets.map(a=>a.id),ids);assert.equal(manifest.layoutSha256,sha('src/world/interiors/star-tower-layout.json'));
- assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...ids.map(id=>id+'.webp')].sort());
- for(const a of manifest.assets){const source=/^(smithy|tower)_v2_/.test(a.id)?'art-source/workshop-tower-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
+ assert.equal(manifest.room,room.id);const optional=sources[room.id].optionalIds;assert.equal(optional.length,2);assert.deepEqual(manifest.assets.map(a=>a.id),[...ids,...optional].sort());assert.equal(manifest.layoutSha256,sha('src/world/interiors/star-tower-layout.json'));
+ assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...[...ids,...optional].map(id=>id+'.webp')].sort());
+ for(const a of manifest.assets){const source=optional.includes(a.id)?'art-source/interior-isekai-v1/studies/tavern-tower-rug-textures-v1/star-tower/baked':/^(smithy|tower)_v2_/.test(a.id)?'art-source/workshop-tower-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
 });
 test('original outside tower door and Luna remain at original free points',()=>{
  const world=createWorldQuery(),entry=world.objectInteractables.find(o=>o.id==='tower_door');
