@@ -1,0 +1,118 @@
+{
+  "scope": "material only candidate, unchanged alpha, all rig/clip/geometry unchanged",
+  "source": "art-source/creatures/moon_water_demon/parts.png",
+  "sourceSha256": "1621dd5a550b2e46618b7510b3ab87f593d3190afa733351fa5db27e615934f9",
+  "output": "art-source/creatures/moon_water_demon/source/parts-silver-head-clarity-v1.png",
+  "outputSha256": "e199cec1262aa65c39210869526d5fd6d944ae34b73d171af2a1403c2f2ead58",
+  "rigSha256": "3a9b2931b5afdb7b69315d821c2db62fba6655f8b9f8311fa057f1f66b6315ac",
+  "parts": [
+    {
+      "part": "down_head",
+      "rect": [
+        0,
+        0,
+        46,
+        40
+      ],
+      "changed": 1074,
+      "originalVMedian": 0.7254902124404907,
+      "newVMedian": 0.8627450980392157
+    },
+    {
+      "part": "down_crown",
+      "rect": [
+        72,
+        0,
+        46,
+        34
+      ],
+      "changed": 545,
+      "originalVMedian": 0.7882353067398071,
+      "newVMedian": 0.9529411764705882
+    },
+    {
+      "part": "down_collar",
+      "rect": [
+        144,
+        0,
+        41,
+        22
+      ],
+      "changed": 465,
+      "originalVMedian": 0.7647058963775635,
+      "newVMedian": 0.8549019607843137
+    },
+    {
+      "part": "right_head",
+      "rect": [
+        0,
+        144,
+        39,
+        40
+      ],
+      "changed": 921,
+      "originalVMedian": 0.7686274647712708,
+      "newVMedian": 0.9019607843137255
+    },
+    {
+      "part": "right_crown",
+      "rect": [
+        72,
+        144,
+        37,
+        34
+      ],
+      "changed": 451,
+      "originalVMedian": 0.7921568751335144,
+      "newVMedian": 0.9568627450980393
+    },
+    {
+      "part": "right_collar",
+      "rect": [
+        144,
+        144,
+        35,
+        22
+      ],
+      "changed": 388,
+      "originalVMedian": 0.8078431487083435,
+      "newVMedian": 0.8941176470588236
+    },
+    {
+      "part": "up_head",
+      "rect": [
+        360,
+        288,
+        46,
+        40
+      ],
+      "changed": 1068,
+      "originalVMedian": 0.7921568751335144,
+      "newVMedian": 0.9254901960784314
+    },
+    {
+      "part": "up_crown",
+      "rect": [
+        432,
+        288,
+        46,
+        34
+      ],
+      "changed": 566,
+      "originalVMedian": 0.7647058963775635,
+      "newVMedian": 0.9333333333333333
+    },
+    {
+      "part": "up_collar",
+      "rect": [
+        504,
+        288,
+        41,
+        22
+      ],
+      "changed": 462,
+      "originalVMedian": 0.7960784435272217,
+      "newVMedian": 0.8823529411764706
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
-import { installAtlasProbe, lateSelfWindup, verifyAtelierTextures, sampleAtelierWallMotion } from './creature-quality-probe.mjs';
+import { installAtlasProbe, lateSelfWindup, verifyAtelierTextures, sampleAtelierWallMotion, samplePaperEcho } from './creature-quality-probe.mjs';
 const dir=process.env.DOT_STUDIO_REVIEW_DIR??'.verify/knight-trial';
 const sceneReview=!!process.env.DOT_STUDIO_REVIEW_DIR;
 await mkdir(dir,{recursive:true});
@@ -309,6 +309,7 @@ await withCreaturePreview(async ({server,browser})=>{
        const echo=await record('puppet-true-and-echo');
        assert.ok(echo.echo.some(m=>m.hp===1&&m.damage===0));
        assert.ok(echo.actors.some(a=>a.creature==='faceless_puppet'&&a.echo));
+       await samplePaperEcho(page,feet,record,attack,bossProof,dir+'/'+width+'-echo-trace.json');
       }
      }
      await feet(x,y);

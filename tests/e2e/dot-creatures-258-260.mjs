@@ -62,7 +62,16 @@ await withCreaturePreview(async ({browser,server}) => {
      }
      await wait(()=>window.elite.eliteWindup>0);const start=await read();
      assert.equal(start.hp,60);assert.equal(start.actor.creature,id);assert.ok(start.actor.windup>0);
-     if(scenario==='stand')await page.screenshot({path:out+'/'+width+'-'+id+'-windup.png'});
+     let cueFrames=null;
+     if(scenario==='stand'){
+      await page.screenshot({path:out+'/'+width+'-'+id+'-windup.png'});
+      if(process.env.DOT_ELITE_CUE_REVIEW==='1'){
+       const earlyAfter=await read();
+       await wait(()=>window.elite.eliteWindup>0&&window.elite.eliteWindup<=.15);
+       const finalBefore=await read();await page.screenshot({path:out+'/'+width+'-'+id+'-windup-final.png'});
+       cueFrames={earlyBefore:start,earlyAfter,finalBefore,finalAfter:await read()};
+      }
+     }
      if(scenario==='brush'){
       await page.locator('[data-act="brush"]').tap({timeout:2000});await wait(()=>window.elite.stunT>0&&!window.elite.eliteWindup);
       const stopped=await page.evaluate(async()=>{
@@ -104,7 +113,7 @@ await withCreaturePreview(async ({browser,server}) => {
      }
      assert.equal(start.hp-end.hp,scenario==='evade'?0:start.damage);
      await page.screenshot({path:out+'/'+width+'-'+id+'-'+scenario+'.png'});
-     results.push({width,id,scenario,skin,start,end,materialRequests:requests(id)});console.log(width,id,scenario,start.hp,end.hp,start.damage);
+     results.push({width,id,scenario,skin,start,end,materialRequests:requests(id),...(cueFrames?{cueFrames:{...cueFrames,impact:end,impactAfter:await read()}}:{})});console.log(width,id,scenario,start.hp,end.hp,start.damage);
     }
    }
    await cdp.detach();

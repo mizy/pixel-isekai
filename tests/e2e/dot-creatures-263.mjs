@@ -1,6 +1,7 @@
 // Natural wolf king encounter, native second lock and single corrupted-image recovery.
 import assert from 'node:assert/strict';
 import { mkdir,writeFile } from 'node:fs/promises';
+import { installAtlasProbe } from './creature-quality-probe.mjs';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 const dir=process.argv[2]??'.verify/dot-creatures-263';
 const native=process.argv.includes('--native'),broken=process.argv.includes('--broken'),results=[];
@@ -14,11 +15,13 @@ await withCreaturePreview(async ({browser,server}) => {
   ]) {
     const touch = width < 960;
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+    const requests=await installAtlasProbe(page,'wolf_king',native,broken&&'wolf_king');
     await observeCreaturePage(page, errors, broken && 'wolf_king');
     const loaded = Promise.all(['forest_wolf','wolf_king'].map(name =>
       page.waitForResponse(r => r.url().endsWith('/monsters/' + name + '.png') && r.ok())));
-    await page.goto(server.resolvedUrls.local[0]);
+    await page.goto(server.resolvedUrls.local[0]+(process.env.DOT_MATERIAL_LOW==='1'?'?quality=low':''));
     await page.waitForSelector('body[data-ready="1"]');
+    if(process.env.DOT_MATERIAL_LOW==='1')assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
     await loaded;
     const wait = (fn) => page.waitForFunction(fn, null, { timeout: 5000 });
     const cdp = touch ? await page.context().newCDPSession(page) : null;
@@ -41,14 +44,14 @@ await withCreaturePreview(async ({browser,server}) => {
       if(touch)await send('touchEnd');else await page.keyboard.up(key);
     }
     for(const avoid of [false,true]){
-      const pos=await page.evaluate(()=>{
+      const pos=await page.evaluate(night=>{
         const g=window.__pixelIsekai.game;
         g.debugNewGame(2,true);g.debugPlay();g.debugGiveWeapon('apprentice_sword');g.debugGiveWeapon('iron_sword');
-        g.fadeIn=0;g.debugSetDayHour(1,11);
+        g.fadeIn=0;g.debugSetDayHour(1,night?22:11);
         const m=window.king=g.monsters.find(m=>m.wolfKing);
         g.debugWarp((m.x-8)/16-2,(m.y-8)/16);
         return [m.x,m.y,m.hp,m.name];
-      });
+      },process.env.DOT_MATERIAL_NIGHT==='1');
       const rendered=await page.evaluate(()=>{
         const g=window.__pixelIsekai.game;
         const {forest_wolf,wolf_king}=g.assets.sprites;
@@ -86,12 +89,13 @@ await withCreaturePreview(async ({browser,server}) => {
       assert.equal((await read()).hp,second.hp);
       await wait(()=>window.king.attackCd>1.35);
       const counter=await read();
-      if(avoid)await shot('counter');
+      if(avoid)await shot('counter');else if(process.env.DOT_MATERIAL_REVIEW==='1')await shot('counter-stand');
       console.log('counter',counter);
       assert.equal(counter.hp,avoid?60:28);
       assert.ok(Math.hypot(counter.x-second.target[0],counter.y-second.target[1])<0.1);
-      results.push({width,avoid,rendered,first,second,counter});
+      results.push({width,avoid,rendered,first,second,counter,materialRequests:requests()});
     }
+    if(process.env.DOT_QUALITY_ATLAS)assert.ok(requests()>0);
     await cdp?.detach();
     await page.close();
   }

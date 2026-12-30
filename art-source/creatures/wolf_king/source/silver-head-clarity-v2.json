@@ -1,0 +1,59 @@
+{
+  "scope": "V1 color grade plus bounded horizontal head assembly expansion; no other part or rig state changes",
+  "input": "art-source/creatures/wolf_king/source/parts-silver-head-clarity-v1.png",
+  "inputSha256": "1051dc429f5134961b38b767eb3eea54a48a993bb355fcb76c5e9047d7d80081",
+  "output": "art-source/creatures/wolf_king/source/parts-silver-head-clarity-v2.png",
+  "outputSha256": "0bf02ada58f203523bdc72f88475dee56f5678f9c7967864e8bbc59ddfa8d472",
+  "project": "art-source/creatures/wolf_king/source/creature-silver-head-clarity-v2.json",
+  "projectSha256": "6486dd21efa3f2d3e19f637ff80a575ff0bffd78e8c9958f920bd07879ac6f1e",
+  "parts": [
+    {
+      "part": "down_head",
+      "beforeWidth": 45,
+      "afterWidth": 52,
+      "height": 46,
+      "pivotXBefore": 22.5,
+      "pivotXAfter": 26.0
+    },
+    {
+      "part": "down_maneCrest",
+      "beforeWidth": 48,
+      "afterWidth": 56,
+      "height": 27,
+      "pivotXBefore": 24.0,
+      "pivotXAfter": 28.0
+    },
+    {
+      "part": "right_head",
+      "beforeWidth": 48,
+      "afterWidth": 55,
+      "height": 39,
+      "pivotXBefore": 15.2,
+      "pivotXAfter": 17.42
+    },
+    {
+      "part": "right_maneCrest",
+      "beforeWidth": 48,
+      "afterWidth": 56,
+      "height": 27,
+      "pivotXBefore": 24.0,
+      "pivotXAfter": 28.0
+    },
+    {
+      "part": "up_head",
+      "beforeWidth": 44,
+      "afterWidth": 51,
+      "height": 44,
+      "pivotXBefore": 22.0,
+      "pivotXAfter": 25.5
+    },
+    {
+      "part": "up_maneCrest",
+      "beforeWidth": 48,
+      "afterWidth": 56,
+      "height": 27,
+      "pivotXBefore": 24.0,
+      "pivotXAfter": 28.0
+    }
+  ]
+}
