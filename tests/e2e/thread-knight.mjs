@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { observeCreaturePage, withCreaturePreview } from '../../scripts/verify/creature-preview.mjs';
 import { tapPanel } from '../../scripts/verify/panelPoint.mjs';
-import { installAtlasProbe, lateSelfWindup } from './creature-quality-probe.mjs';
+import { installAtlasProbe, lateSelfWindup, verifyAtelierTextures, sampleAtelierWallMotion } from './creature-quality-probe.mjs';
 const dir=process.env.DOT_STUDIO_REVIEW_DIR??'.verify/knight-trial';
 const sceneReview=!!process.env.DOT_STUDIO_REVIEW_DIR;
 await mkdir(dir,{recursive:true});
@@ -269,7 +269,7 @@ await withCreaturePreview(async ({server,browser})=>{
    await snap('foyer');
    if(sceneReview){
      await sceneSnap('foyer-entry');
-     await walk(6.9,12.0);await walk(3.875,12.0);await sceneSnap('foyer-old-table');
+     await walk(6.9,12.0);await walk(3.875,12.0);await sceneSnap('foyer-old-table');await sampleAtelierWallMotion(page,sceneSnap,'foyer');
      await walk(8.5,12.0);await walk(8.5,12.875);await sceneSnap('foyer-return-door');await interact();
      assert.equal((await studio()).room,undefined);await sceneSnap('foyer-exterior-return');
      await walk(71,48);await interact();assert.equal((await studio()).room,'foyer');await sceneSnap('foyer-reentry');
@@ -376,7 +376,7 @@ await withCreaturePreview(async ({server,browser})=>{
     };
     await continueSlot();
     if(sceneReview)await checkObjective('finale-reload','南门返回深厅');
-    const post=await sceneSnap('ending-after-reload');
+    const post=await sceneSnap('ending-after-reload');await sampleAtelierWallMotion(page,sceneSnap,'finale');
     assert.equal(post.room,'finale');assert.equal(post.choice,choice);assert.equal(post.mark,true);
     assert.match(post.prompt,/回看结局/);assert.equal(post.hp,pre.hp);
     assert.deepEqual(await challengeLabels(),clearedLabels,'reloading must not add a second objective at the ending');
@@ -431,7 +431,7 @@ await withCreaturePreview(async ({server,browser})=>{
    if(sceneReview)await sceneSnap('studio-exterior-final');
    if(process.env.DOT_QUALITY_ATLAS)assert.ok(materialRequests()>0);
    if(sceneReview||studioNative)receipts.push([width+'-scene-proof.json',
-     {width,choice,sceneProof,bossProof,objectives,nativeSkins,brokenStudio:brokenStudio??null,materialRequests:materialRequests(),ending:mark,errors}]);
+     {width,choice,sceneProof,bossProof,objectives,nativeSkins,atelierTextures:await verifyAtelierTextures(page),brokenStudio:brokenStudio??null,materialRequests:materialRequests(),ending:mark,errors}]);
    console.log('studio return',back.prompt,mark);
    // After the natural route, compare two controlled loadouts at the same progress.
    // The gloves are the actual drop. Only the bow is issued by a test fixture.

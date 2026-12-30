@@ -17,21 +17,43 @@ const floorAt=(l:AtelierLayout,x:number,y:number)=>l.floor.some(([l,t,w,h])=>x>=
 function tile(c:C,images:AtelierArtImages,id:string,x:number,y:number,w=16,h=16){c.drawImage(images[id],x,y,w,h);}
 // Authored texture masks in logical source pixels. The timber, mounting pins,
 // tabletop, legs and collision foot remain the original unmoving artwork.
-const GALLERY_TEXTURE_MASKS=freeze({gallery_hook_strip:[18,18,12,18],gallery_torn_sheet:[10,28,24,9],gallery_velvet_stand:[8,17,21,13]} as const);
-type MotionId=keyof typeof GALLERY_TEXTURE_MASKS;
+const ATELIER_TEXTURE_MASKS=freeze({
+ gallery_hook_strip:[18,18,12,18],gallery_torn_sheet:[10,28,24,9],gallery_velvet_stand:[8,17,21,13],
+ // Original new pane reflection and loose lower-right paper. Glass frame,
+ // mounting pins, support and all pixels outside these masks stay fixed.
+ window:[8,9,7,7],pinned_studies:[33,19,15,10],
+} as const);
+type MotionId=keyof typeof ATELIER_TEXTURE_MASKS;
+function textureFrameSpec(id:string){
+ if(id==='window')return {frequency:1.35,frames:16};
+ if(id==='pinned_studies')return {frequency:1.85,frames:16};
+ const frequency=id==='gallery_velvet_stand'?2.35:Object.hasOwn(ATELIER_TEXTURE_MASKS,id)?2.1:0;
+ return {frequency,frames:frequency?24:1};
+}
 export function atelierTextureMotionRects(room:AtelierRoom){
  return [...room.layout.wallHangs,...room.layout.props].flatMap(p=>{
-  if(!Object.hasOwn(GALLERY_TEXTURE_MASKS,p.id))return [];
-  const a=ATELIER_ART_SOURCES[p.id],[x,y,w,h]=GALLERY_TEXTURE_MASKS[p.id as MotionId];return [{id:p.id,x:p.at[0]-a.anchor[0]+x,y:p.at[1]-a.anchor[1]+y,w,h}];
+  if(!Object.hasOwn(ATELIER_TEXTURE_MASKS,p.id))return [];
+  const a=ATELIER_ART_SOURCES[p.id],[x,y,w,h]=ATELIER_TEXTURE_MASKS[p.id as MotionId];return [{id:p.id,x:p.at[0]-a.anchor[0]+x,y:p.at[1]-a.anchor[1]+y,w,h}];
  });
 }
-function texturedGalleryMotion(c:C,img:CanvasImageSource,id:MotionId,l:number,t:number,w:number,h:number,time:number){
- const [x,y,mw,mh]=GALLERY_TEXTURE_MASKS[id];
+function texturedAtelierMotion(c:C,img:CanvasImageSource,id:MotionId,l:number,t:number,w:number,h:number,time:number){
+ const [x,y,mw,mh]=ATELIER_TEXTURE_MASKS[id];
  // Render the real sprite once outside the authored moving region. The
  // foreground never has a second static ghost of the moving paper/cloth.
  c.save();c.beginPath();c.rect(l,t,w,h);c.rect(l+x,t+y,mw,mh);c.clip('evenodd');c.drawImage(img,l,t,w,h);c.restore();
  c.save();c.beginPath();c.rect(l+x,t+y,mw,mh);c.clip();
- if(id==='gallery_velvet_stand'){
+ if(id==='window'||id==='pinned_studies'){
+  // Shift sampled original high-resolution pixels by at most 2 or 3 source
+  // pixels. Fade at glass edges and keep the pinned page's upper/left edge
+  // still. Sampling a complete source cell avoids transparent seam gaps.
+  const glass=id==='window',frequency=textureFrameSpec(id).frequency;
+  for(let row=0;row<mh;row++)for(let col=0;col<mw;col+=2){
+   const sw=Math.min(2,mw-col),v=row/Math.max(1,mh-1),u=(col+sw/2)/mw;
+   const weight=glass?Math.sin(Math.PI*v)*Math.sin(Math.PI*u):v*v*Math.min(1,col/4);
+   const shift=Math.round(Math.sin(time*frequency+row*.21)*weight*(glass?2:3));
+   c.drawImage(img,(x+col)*3-shift,(y+row)*3,sw*3,3,l+x+col,t+y+row,sw,1);
+  }
+ }else if(id==='gallery_velvet_stand'){
   // Sample the actual brocade and thread texture with a slow, edge-pinned
   // ripple. No painted rectangles, replacement pixels or geometry particles.
   const mid=Math.floor(mh/2);
@@ -51,7 +73,7 @@ function texturedGalleryMotion(c:C,img:CanvasImageSource,id:MotionId,l:number,t:
 function sprite(c:C,images:AtelierArtImages,id:string,x:number,y:number,time:number,restored:boolean){
  const a=ATELIER_ART_SOURCES[id],w=a.width,h=a.height,l=x-a.anchor[0],t=y-a.anchor[1],img=images[id];
  c.save();c.filter=restored?'saturate(.94) brightness(1.04)':id.startsWith('atelier_')?'saturate(.42) brightness(.81)':'saturate(.68) brightness(.86)';
- if(Object.hasOwn(GALLERY_TEXTURE_MASKS,id))texturedGalleryMotion(c,img,id as MotionId,l,t,w,h,time);
+ if(Object.hasOwn(ATELIER_TEXTURE_MASKS,id))texturedAtelierMotion(c,img,id as MotionId,l,t,w,h,time);
  else c.drawImage(img,l,t,w,h);
  c.restore();
 }
@@ -141,7 +163,7 @@ export function prepareAtelierArt(room:AtelierRoom,images:AtelierArtImages,facto
  const foreground=bake(factory,room.width,room.height,c=>southLip(c,room));
  const plain:Record<string,FrameSet>={},restored:Record<string,FrameSet>={};
  for(const id of new Set([l.wallHangs,l.decals,l.props,l.surfaceProps].flat().map(p=>p.id))){
-  const a=ATELIER_ART_SOURCES[id],frequency=id==='gallery_velvet_stand'?2.35:Object.hasOwn(GALLERY_TEXTURE_MASKS,id)?2.1:0,n=frequency?24:1;
+  const a=ATELIER_ART_SOURCES[id],{frequency,frames:n}=textureFrameSpec(id);
   const frames=(color:boolean)=>Object.freeze({frequency,frames:Object.freeze(Array.from({length:n},(_,i)=>bake(factory,a.width,a.height,c=>sprite(c,images,id,a.anchor[0],a.anchor[1],frequency?i*2*Math.PI/(n*frequency):0,color))))});
   plain[id]=frames(false);if(room.key==='deep')restored[id]=frames(true);
  }

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "original-puppet",
+      "name": "\u65e0\u8138\u753b\u5076",
+      "type": "creature",
+      "project": "art-source/creatures/faceless_puppet/source/creature-pre-side-readability-v1.json",
+      "image": "art-source/creatures/faceless_puppet/source/parts-pre-side-readability-v1.png",
+      "focus": "sword_attack",
+      "kind": "faceless_puppet",
+      "duelCase": "sword"
+    },
+    {
+      "id": "candidate-puppet",
+      "name": "\u65e0\u8138\u753b\u5076",
+      "type": "creature",
+      "project": "art-source/creatures/faceless_puppet/source/creature-side-readability-v1.json",
+      "image": "art-source/creatures/faceless_puppet/source/parts-side-readability-v1.png",
+      "focus": "sword_attack",
+      "kind": "faceless_puppet",
+      "duelCase": "sword"
+    }
+  ]
+}

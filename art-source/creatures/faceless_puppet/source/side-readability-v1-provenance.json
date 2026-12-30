@@ -1,0 +1,76 @@
+{
+  "sourceAtlas": "2cbba29bde80eea643322150ccf17a31906d37e32714dfc160f54eb68292c93d",
+  "sourceRig": "a542e93cef82a94d27063403bc50a17f62d114320f6b57cd0f4d18b258c6cfb6",
+  "candidateAtlas": "e9ad670bc5624b3f66ea482ef5b0d8209a78518884ee46b8b9d57c1840a18372",
+  "candidateRig": "11a10ffa855e7d29e1221222fb73c500d82cb8d4fe14c19a15ed9d4e776f9145",
+  "dimensions": [
+    512,
+    527
+  ],
+  "unchangedViewsAndClips": true,
+  "unchangedFeetRoot": true,
+  "unchangedOtherTextures": true,
+  "parts": {
+    "right_mask": {
+      "before": {
+        "x": 64,
+        "y": 128,
+        "width": 24,
+        "height": 42,
+        "pivotX": 12.0,
+        "pivotY": 33.54
+      },
+      "candidate": {
+        "x": 64,
+        "y": 128,
+        "width": 30,
+        "height": 42,
+        "pivotX": 15.0,
+        "pivotY": 33.54
+      },
+      "worldWidthBefore": 6.0,
+      "worldWidthCandidate": 7.5
+    },
+    "right_chest": {
+      "before": {
+        "x": 256,
+        "y": 128,
+        "width": 31,
+        "height": 46,
+        "pivotX": 15.5,
+        "pivotY": 34.76
+      },
+      "candidate": {
+        "x": 256,
+        "y": 128,
+        "width": 38,
+        "height": 46,
+        "pivotX": 19.0,
+        "pivotY": 34.76
+      },
+      "worldWidthBefore": 7.75,
+      "worldWidthCandidate": 9.5
+    },
+    "right_waist": {
+      "before": {
+        "x": 320,
+        "y": 128,
+        "width": 30,
+        "height": 27,
+        "pivotX": 15.0,
+        "pivotY": 10.05
+      },
+      "candidate": {
+        "x": 320,
+        "y": 128,
+        "width": 36,
+        "height": 27,
+        "pivotX": 18.0,
+        "pivotY": 10.05
+      },
+      "worldWidthBefore": 7.5,
+      "worldWidthCandidate": 9.0
+    }
+  },
+  "scope": "right-facing authored visual part width and texture-frame pivot compensation only; no damage, collision, gameplay or echo alpha changes"
+}
