@@ -297,7 +297,7 @@ export function createForecast(scheduler: Scheduler, initial?: ProjectileCompute
     if (count * actors.length < minPairs) return;
     for (const actor of actors) {
       if (actor.dead) continue;
-      const body = projectileBody(actor.kind);
+      const body = projectileBody(actor.kind,actor.launchT);
       const circle = (scratch[targets.length] ??= { id: 0, x: 0, y: 0, radius: 0 });
       circle.id = identify(actor);
       circle.x = actor.x;

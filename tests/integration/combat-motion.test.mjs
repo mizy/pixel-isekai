@@ -108,3 +108,16 @@ test('spear thrusts share live rig and contact clock while retaining straight ti
   const sweepAfter = rig(0, { weapon: 'traveler_spear', dir: 'right', stage: 2, strike: 0.2 }).live;
   assert.notEqual(jabAfter.layers.find(b => b.name === 'near-blade').rotation, sweepAfter.layers.find(b => b.name === 'near-blade').rotation);
 });
+
+test('踢石时支撑脚不滑，左右腿朝向镜像，收脚回到原站姿', t=>{
+  const rig=setup(t);
+  for(const dir of ['right','left','up','down']) {
+    const sample=kick=>rig(0,{dir,kick}).live;
+    const rest=sample(undefined), start=sample(0), end=sample(1);
+    assert.deepEqual(start.farFoot,rest.farFoot);
+    assert.deepEqual(end.nearFoot,rest.nearFoot);
+    assert.ok(start.nearFoot.y<rest.nearFoot.y);
+    if(dir==='left'||dir==='right')
+      assert.ok((start.nearFoot.x-rest.nearFoot.x)*(dir==='right'?1:-1)>0);
+  }
+});

@@ -113,7 +113,9 @@ function king(g, a, b) {
     const victims = g.units.filter((v) => g.enemy(a, v) && !a.meta.chargeHits.has(v.id));
     const point = { x: a.x, y: a.y };
     g.map.move(point, position.x - a.x, position.y - a.y);
+    const origin={x:a.x,y:a.y};
     boss.charge({ ...position, ...point }, false);
+    g.physics.charge(origin,point,dt,{owner:a.id},g.collision.isSolidAt);
     for (const v of victims)
       if (g.map.clear(a, v)) {
         const dmg = C.stepCharge(
@@ -182,9 +184,17 @@ function command(g, a) {
     return { action: 'rewrite' };
   }
   if (a.input) {
+    let action;
     while (a.input[a.inputIndex]?.[0] <= g.tick) {
       a.stick = a.input[a.inputIndex++];
-      g.event('move', a, null, a.stick.slice(1));
+      action = a.stick[3];
+      g.event('move', a, null, a.stick.slice(1,3));
+    }
+    if (action) {
+      const target=g.choose(a);
+      const aim=target && distance(a,target)<=C.LOCK_RANGE && g.map.clear(a,target) ? target : undefined;
+      a.meta.target=aim?.id;
+      return {x:a.stick[1],y:a.stick[2],action,aim};
     }
     if (a.stick) return { x: a.stick[1], y: a.stick[2] };
     return;

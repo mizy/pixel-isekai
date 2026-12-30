@@ -4,6 +4,7 @@ import {
   paintNightAmbient,
   paintNightFireflies,
   paintNightGlow,
+  paintPhysicalBodies,
   paintProjectiles,
 } from '../../effects';
 import type { OverlayDraw } from '../../graphics';
@@ -65,6 +66,7 @@ function paintFireflies(ctx: NightContext, view: NightEnvironmentView, gpuOnly =
 export function createBattlePainting(
   session: Pick<
     Presentation,
+    | 'props'
     | 'projectiles'
     | 'time'
     | 'suppressImpacts'
@@ -91,6 +93,7 @@ export function createBattlePainting(
   ): void {
     if (ctx.canvas?.isConnected) return;
     const lit = overlay && ctx[nightDraw]?.hasLighting?.(session.time);
+    if(session.props)paintPhysicalBodies(ctx,session.props,camX,camY,session.time);
     paintProjectiles(ctx, session.projectiles, session.time, camX, camY, overlay, lit);
   }
 

@@ -69,7 +69,7 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
   const custom = p.customClip;
   const requested =
     custom && Number.isFinite(custom.seconds) ? sheets.clips?.find(id, 'custom:' + custom.id) : undefined;
-  const equipped = p.weapon && sheets.skins?.[id];
+  const equipped = (p.weapon || p.kick!==undefined) && sheets.skins?.[id];
   const idle = !requested && !equipped && id >= atlas.castCells ? sheets.clips?.find(id, 'custom:idle') : undefined;
   const walk = idle?.resident && action.action === 'walk' ? sheets.clips?.find(id, 'custom:walk') : undefined;
   const named = requested ?? walk ?? (idle?.resident ? idle : undefined);
@@ -131,7 +131,7 @@ export function sampleActorRig(
   const live =
     'motion' in frame && frame.motion
       ? playRig(frame.motion, pose, origin, frame.w * scale)
-      : skin && !('custom' in frame) && ((pose.weapon && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
+      : skin && !('custom' in frame) && (((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined;
   const placement = placeFrame(

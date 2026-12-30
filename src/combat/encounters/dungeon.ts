@@ -1,3 +1,4 @@
+import { integratePlanar } from '../../world';
 import { KING_TIMING, SIMULATION_HZ } from '../../data';
 import type { SkillPoint } from '../skills/strikes';
 
@@ -73,13 +74,14 @@ export function stepBoss(
 }
 
 const CHARGE_DURATION: number = KING_TIMING.charge;
-const CHARGE_RADIUS = 23;
+export const CHARGE_RADIUS = 23;
 type ChargeOrigin = Pick<Boss, 'x' | 'y' | 'bossChargeX' | 'bossChargeY'>;
 
 function chargePosition(boss: ChargeOrigin & Pick<Boss, 'bossChargeT'>, width: number, height: number, dt: number) {
   const bossChargeT = (boss.bossChargeT ?? 0) - dt;
-  const x = Math.max(34, Math.min(width - 34, boss.x + (boss.bossChargeX ?? 0) * dt));
-  const y = Math.max(34, Math.min(height - 34, boss.y + (boss.bossChargeY ?? 0) * dt));
+  const next=integratePlanar(boss,{vx:boss.bossChargeX??0,vy:boss.bossChargeY??0},dt);
+  const x = Math.max(34, Math.min(width - 34, next.x));
+  const y = Math.max(34, Math.min(height - 34, next.y));
   return { x, y, bossChargeT } as const;
 }
 

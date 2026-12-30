@@ -50,7 +50,7 @@ export interface TouchHudState {
 
 export interface TouchHandlers {
   onDown(id: TouchButtonId): void;
-  onUp(id: TouchButtonId): void;
+  onUp(id: TouchButtonId, cancelled?: boolean): void;
   onAxis(x: number, y: number): void;
 }
 
@@ -80,7 +80,7 @@ type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'brush' | 'skill1' | '
 function setIcon(el: HTMLElement, icon: number) {
   if (el.dataset.icon === String(icon)) return;
   el.dataset.icon = String(icon);
-  el.style.backgroundPosition = `${(icon % 8) * 100 / 7}% ${Math.floor(icon / 8) * 50}%`;
+  el.style.backgroundPosition = `${(icon % 8) * 100 / 7}% ${Math.floor(icon / 8) * 100 / 3}%`;
 }
 
 export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchControlHandle {
@@ -203,7 +203,7 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
       if (owner === pointer) { tip.hidden = true; owner = null; }
       pointer = null;
       btn.classList.remove('held');
-      if (sent) h.onUp(held);
+      if (sent) h.onUp(held, !tap);
       else if (tap && !preview && !hud?.indoor && info(held)?.hint?.name === skill) {
         h.onDown(held);
         h.onUp(held);

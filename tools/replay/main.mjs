@@ -74,6 +74,8 @@ function render(n = position, elapsed = 0) {
     (e) => e.kind === 'decision' && e.actor === (focus?.id ?? 0) && e.tick <= tick,
   );
   const labels = {
+    kick: '踢石头',
+    throw: '投掷',
     evade: '避险',
     wait: '观望',
     search: '搜索',
@@ -289,7 +291,7 @@ const example = new URLSearchParams(location.search).get('example');
 const cases = ['novice', 'human', 'expert'];
 const path = cases.includes(example)
   ? '/.verify/simulation/reaction/00' + cases.indexOf(example) + '.replay.json'
-  : ['formation', 'squad', 'bosses', 'stone', 'hammer', 'knight'].includes(example)
+  : ['formation', 'squad', 'bosses', 'physics', 'stone', 'hammer', 'knight'].includes(example)
     ? '/.verify/simulation/' + example + '/000.replay.json'
     : '/.verify/simulation/000.replay.json';
 open(fetch(path).then((r) => r.text()));

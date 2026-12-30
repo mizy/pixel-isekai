@@ -1,5 +1,5 @@
 import { paintProtection, paintBattleArc, WORLD_ACTOR_SCALE } from '../../src/scenes/index.ts';
-import { paintProjectiles } from '../../src/effects/index.ts';
+import { paintPhysicalBodies, paintProjectiles } from '../../src/effects/index.ts';
 import { residentCell } from '../../src/assets/index.ts';
 import {
   drawActor,
@@ -12,7 +12,7 @@ import {
   paintKnightThrust,
   paintMonsterAction,
 } from '../../src/animation/index.ts';
-import { clothingLook, readKit, WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
+import { KICK_SECONDS, clothingLook, readKit, WEAPON_BY_ID, weaponStage, strikeFeedback } from '../../src/data/index.ts';
 import { cameraImpulse } from '../../src/graphics/index.ts';
 import { targetCenterY } from '../../src/combat/index.ts';
 import { strikeTrack, motion, swingArt, impactArt } from './strikes.mjs';
@@ -78,7 +78,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
   const castFrame = createCastFrames();
   const effects = new Map();
   for (const e of events)
-    if (e.kind === 'arc' || e.kind === 'shake') {
+    if (e.kind === 'arc' || e.kind === 'shake' || e.kind === 'kick') {
       if (!effects.has(e.tick)) effects.set(e.tick, []);
       effects.get(e.tick).push(e);
     }
@@ -117,6 +117,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
     const frame = data.frames[tick];
     const clock = frame.clock ?? tick;
     const elapsed = clock + (position - tick) * ((data.frames[tick + 1]?.clock ?? clock + 1) - clock);
+    const kicks=new Map();
     const arcs = [],
       shakes = [],
       trails = new Set();
@@ -124,6 +125,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
       for (let i = Math.max(0, tick - hz); i <= tick; i++) {
         for (const e of effects.get(i) ?? []) {
           const age = (elapsed - (data.frames[i].clock ?? i)) / hz;
+          if (e.kind === 'kick' && age < KICK_SECONDS) kicks.set(e.actor,age/KICK_SECONDS);
           if (e.kind === 'arc' && age < e.value.maxT)
             arcs.push({ ...e.value, t: e.value.maxT - age, id: e.actor });
           if (e.kind === 'shake' && age < e.value.seconds && (follow == null || e.actor === follow || e.target === follow))
@@ -186,6 +188,7 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
                   clothing: clothing[m.id],
                   sprint: true,
                   castFrame,
+                  kick: kicks.get(m.id),
                   jump: m.leap ?? undefined,
                   dash: m.dash ?? undefined,
                   hit:
@@ -255,6 +258,15 @@ export function painter(canvas, assets, data, colors, reader, creatureSkin) {
         vy: vy ?? (last ? y - last[1] : 0),
       };
     });
+    if(frame.props) {
+      const next=data.frames[tick+1]?.props;
+      paintPhysicalBodies(c,frame.props.map(s=>{
+        const to=next?.find(n=>n.id===s.id);
+        if(!to)return s;
+        const f=position-tick;
+        return {...s,x:s.x+(to.x-s.x)*f,y:s.y+(to.y-s.y)*f,z:s.z+(to.z-s.z)*f};
+      }),0,0,time);
+    }
     paintProjectiles(c, shots, time, 0, 0, false);
     if (recorded) {
       for (const a of arcs) if (a.kind !== 'blade' || !trails.has(a.id)) paintBattleArc(c, a);

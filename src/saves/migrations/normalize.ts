@@ -84,6 +84,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     jumpSlash: int(sk.jumpSlash, 0, 0, 3),
     starlight: int(sk.starlight, 0, 0, 3),
     gust: int(sk.gust, 0, 0, 3),
+    stone: int(sk.stone, 0, 0, 3),
     frost: int(sk.frost, 0, 0, 3),
     crescent: int(sk.crescent, 0, 0, 3),
     parry: int(sk.parry,0,0,3), dodge: int(sk.dodge,0,0,3),

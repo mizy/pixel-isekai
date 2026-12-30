@@ -72,6 +72,32 @@ pnpm replay
 - 默认镜头框住存活者，可以切全局或跟随任意单位。拖动画布自由平移，滚轮缩放，双击恢复战斗跟随。回放按记录的帧定位，浏览器负载只影响显示采样。
 - 真实地图使用 16 像素网格阻挡示意。回放用血条颜色区分阵营，保留自然投影与蓄力动作，隐藏脚底标记和攻击区域。仿真中的 AI 仍按原技能预警规则决策。
 
+## 世界物理对照
+
+```sh
+pnpm simulate physics
+pnpm simulate verify --out .verify/simulation/physics
+node tests/e2e/physics-replay.mjs
+pnpm replay
+```
+
+在[播放器打开三路样例](http://127.0.0.1:5192/tools/replay/?example=physics)，也可导入 `.verify/simulation/physics/000.replay.json`。上、中、下三路依次施放飞石、踢石、投掷。对照者都是相同距离的静止哥布林。检查 `physical` 事件的接触位置、法线、相对速度和部位，`hit` 对应最终扣血。`bodyEvents` 的 `frame` 用于回放定位，`tick` 是物体事件实际发生的模拟时刻，暂停顿帧不推进物理步。每帧 `props` 是当前物体快照，旧回放无该字段仍可播放。
+
+```json
+{
+  "map": "open", "seed": 42, "seconds": 3,
+  "props": [{"kind": "stone", "x": 100, "y": 150}],
+  "units": [
+    {"type":"hero","team":"A","at":[100,150],"skillSlots":["stone","parry","dodge"],"input":[[1,0,0,"kick"]]},
+    {"type":"goblin","team":"B","ai":"dummy","at":[160,150]}
+  ]
+}
+```
+
+`props` 支持 `stone / crate / jar / coil`，最多 32 件，脚点必须可放置。`world` 省略时使用正式地图，显式传空数组可做无物件对照。输入最后一项改成 `throw` 或 `stone` 即可比较同一目标。也可填 `attack` 或已装槽的主动技能 ID。例如使用 `gust` 和 `dodge` 比较撞碎木箱与无伤闪避。去掉 `input` 并给人形单位配置 `"ai":"human"`，决策会从延迟观察中比较手边可用石头的两条轨迹，预测会落空时保留原战术。
+
+`node scripts/simulation/physics-benchmark.mjs` 单独测试世界层，包含普通密度和窄间距场景。每种配置预热一轮，再测四轮。逐一核对目标、命中步、次数和伤害，打印物理步耗时、实际候选对数及组件列字节数。它没有运行完整角色 AI、渲染、真机或网络。`pnpm build && node tests/e2e/stone-impact.mjs` 则在两档手机横屏 Chrome 验证正式触控、技能槽、命中、读档、原生史莱姆、燃烧与放电。
+
 ## 拟人操作对照
 
 运行 `pnpm simulate reaction --runs 30 --replay 0` 后在播放器查看[新手](http://127.0.0.1:5192/tools/replay/?example=novice)、[普通](http://127.0.0.1:5192/tools/replay/?example=human)、[熟练](http://127.0.0.1:5192/tools/replay/?example=expert)。三档使用同一主角、装备、出生位置和狼王，结果在 `.verify/simulation/reaction`。对照其他地图时在 hero 或 npc 单位上指定 ai。`party` 让主角和妮可使用拟人策略，薇拉负责治疗。`weapons` 保留纯武器基线。旧回放仍可播放，跨版本复算会报告差异。

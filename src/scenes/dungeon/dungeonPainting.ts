@@ -31,6 +31,7 @@ export function createDungeonPainting(
     | 'glitchT'
     | 'mode'
     | 'undoReady'
+    | 'canUseProp'
     | 'dungeonExitPrompt'
     | 'input'
     | 'hintBarT'
@@ -85,6 +86,7 @@ export function createDungeonPainting(
       playing: session.mode === 'play',
       touch: session.input.touchMode,
       undoReady: session.undoReady,
+      canUseProp: session.canUseProp?.(),
       dungeonExitPrompt: () => session.dungeonExitPrompt(),
       hintBarT: session.hintBarT,
       skillSlots: session.skillSlots,

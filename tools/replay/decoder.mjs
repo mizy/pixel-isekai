@@ -83,7 +83,14 @@ export function decode(data) {
       );
   }
   let length = 0;
-  frames.forEach(({ changes, shots, clock }, tick) => {
+  frames.forEach(({ changes, shots, clock, props }, tick) => {
+    if(props!==undefined) assert(Array.isArray(props) && props.length<=32 &&
+      new Set(props.map(p=>p?.id)).size===props.length &&
+      props.every(s=>s && ['stone','crate','jar','coil'].includes(s.appearance) &&
+        Number.isFinite(s.radius) && s.radius>0 && ['burning','frozen','wet','charged'].every(k=>s[k]===undefined || typeof s[k]==='boolean') &&
+        Number.isSafeInteger(s.id) && s.id>0 && typeof s.flying==='boolean' &&
+        (s.trailAngle===undefined || Number.isFinite(s.trailAngle)) &&
+        [s.x,s.y,s.z].every(Number.isFinite) && s.z>=0 && s.z<1024));
     if (clock !== undefined)
       assert(
         Number.isInteger(clock) && (tick === 0 ? clock === 0 : [0, 1].includes(clock - frames[tick - 1].clock)),

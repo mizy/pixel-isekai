@@ -21,3 +21,8 @@ export { interiorLabelPoint, interiorPlayerHead } from './interiors/interior-vis
 export { interiorFocusBounds } from './interiors/moon-deer-art';
 export { ATELIER_LAYOUTS, createAtelierRoom, type AtelierKey, type AtelierNeighbor, type AtelierFeet, type AtelierDoor, type AtelierRoom, type AtelierLayout } from './interiors/atelier-room';
 export { ATELIER_ART_SOURCES, atelierResourceIds, prepareAtelierArt, paintAtelierRoom, type AtelierArtImages, type AtelierActor, type AtelierPaintOptions, type AtelierCanvasFactory, type AtelierPreparedArt } from './interiors/atelier-painting';
+export { advanceBallistic, ballisticAt, integratePlanar, clearBodyPath, GRAVITY, type Position3, type BallisticBody, type MovingSphere, type SurfaceContact } from './simulation/ballistics';
+export { createPhysicsScene, STEP_SECONDS, type ActorShape, type PhysicsHost, type BodyEvent, type SurfaceDrive } from './simulation/physics';
+export { physicalImpact, type PhysicalHit } from './simulation/impact';
+export type { EntityId, BodyView } from './simulation/components';
+export type { Exposure, Pulse, Reaction } from './simulation/reactions';

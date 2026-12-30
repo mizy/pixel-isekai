@@ -106,8 +106,8 @@ export function createInjuryAndLoot(
           session.addToast('武器 #' + serial + ' 获名「' + name + '」', color);
         }
       }),
-      onDamage(e => session.burst(e.x, e.y - 10, e.burstColor, e.particles)),
-      onDamage(e => { if (e.source !== 'sword' && e.source !== 'skill' && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
+      onDamage(e => session.burst(e.physical?.point.x ?? e.x, e.physical ? e.physical.point.y - e.physical.point.z : e.y - 10, e.burstColor, e.particles)),
+      onDamage(e => { if ((e.source === 'fire' || e.source === 'ice') && SPELL_EFFECTS[e.source].impact.frost) session.particles?.frost(e.x, e.y - 10); }),
       onDamage(e => { if (e.crit) session.burst(e.x, e.y - 14, '#fff3b0', 6); }),
     ] : [];
   }
@@ -116,7 +116,7 @@ export function createInjuryAndLoot(
   function damageMonster(
     m: Readonly<Monster>,
     dmg: number,
-    source: 'sword' | 'fire' | 'ice' | 'skill',
+    source: import('../../combat').DamageSource,
     opts: ImpactOptions & {practice?:import('../../progression').PracticeAction} = {},
   ): number | 'queued' | null {
     const scene = listeners;
@@ -153,7 +153,7 @@ export function createInjuryAndLoot(
       if (earned) session.saveNow();
       if (note) present(() => session.addToast('画册收录 · ' + note));
       const { displacement: _, defeat, stunT, hurtT, flashT, ...style } = impact;
-      const event = Object.freeze({ x, y, dmg, source, ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
+      const event = Object.freeze({ x, y, dmg, source, ...(opts.physical && {physical:opts.physical}), ...(flourish && {flourish}), surface:Object.freeze(contactSurface(m)), ...style });
       notifying = true;
       try {
         for (const [listener, token] of [...scene]) {

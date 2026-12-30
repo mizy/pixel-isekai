@@ -13,7 +13,7 @@ import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['areas','mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['canUseProp','areas','mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
     'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
@@ -123,9 +123,10 @@ export function createPlayerPanels(
       return target?(session.input.touchMode?'':'[E] ')+({exit:'返回晨星镇',rosa:'罗莎 · 免费蘑菇汤',pip:'酒客 · 老皮',mira:'米拉 · 公会接待',board:'委托告示板',geln:'格伦 · 铁匠',anvil:'铁匠铺熔炉',luna:'露娜 · 魔法教学'})[target]:null;
     }
     if(session.pages.canUndo() && session.items.ink)return '交互 · 撤销伤势 1 墨';
-    if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : session.valleyStoryPrompt();
+    const stone=()=>session.canUseProp?.() ? (session.input.touchMode?'交互 · ':'[E] ')+'踢石头 · 长按投掷' : null;
+    if(session.valley)return session.valleyExitPrompt() ? (session.input.touchMode?'返回晨星镇':'[E] 返回晨星镇') : session.valleyStoryPrompt() ?? stone();
     const point = session.findInteractable();
-    if (!point) return null;
+    if (!point) return stone();
     const room=interiorAtDoor(point.id);if(room)return (session.input.touchMode?'':'[E] ')+'进入'+INTERIORS[room].name;
     const strongholdId = point.kind === 'anchor'
       ? STRONGHOLDS.find(({ id }) => id === point.strongholdId)?.id

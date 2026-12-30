@@ -1,14 +1,14 @@
 import type { FighterPort } from './fighterPort';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
-import { moonlit,onLake,COLOR,interiorAtDoor, H, TILE, W, WORLD } from '../../data';
+import { THROW_HOLD,moonlit,onLake,COLOR,interiorAtDoor, H, TILE, W, WORLD } from '../../data';
 import { ST } from '../../story';
 import { movementVector } from '../../input';
 import { equipmentSpeed } from './playerCreation';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['physics','canUseProp','simTick','activeMonsters','useProp','interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
@@ -74,6 +74,25 @@ export function createMovement(
       session.down('arrowright') ||
       session.down('shift');
     if (anyKey) session.hintBarT = Math.min(1,session.hintBarT);
+  }
+
+  // One context-sensitive action. Tap on release, or throw as soon as
+  // the hold threshold is reached. Only a continuous press may complete.
+  let held: {scene:typeof session.physics; epoch:number; tick:number; seconds:number}|undefined;
+  function propGesture(dt:number,pressed=false) {
+    const epoch=session.input.cancelEpoch?.('e') ?? 0;
+    if(pressed)held={scene:session.physics,epoch,tick:session.simTick,seconds:0};
+    if(!held)return;
+    if(held.scene!==session.physics || held.epoch!==epoch || session.simTick-held.tick>1 || !session.canUseProp?.()) {
+      held=undefined;
+      return;
+    }
+    held.tick=session.simTick;
+    const down=session.down('e') || session.down('space');
+    held.seconds+=dt;
+    if(down && held.seconds<THROW_HOLD)return;
+    held=undefined;
+    session.useProp(down?'throw':'kick');
   }
 
   function updatePlay(dt: number): void {
@@ -146,8 +165,8 @@ export function createMovement(
         session.interact(target);
         if(interiorAtDoor(target.id))return;
         if (session.mode !== 'play') return;
-      }
-    }
+      } else propGesture(dt,true);
+    } else propGesture(dt);
     session.updateCombat(dt);
     session.handleCombatInputs();
     session.movePlayer(dt);
@@ -166,6 +185,7 @@ export function createMovement(
     }
 
     session.updateNpcs(dt);
+    session.physics?.track(session.activeMonsters());
     session.updateMonsters(dt);
     session.updatePickups(dt);
     session.updateProjectiles(dt);
@@ -239,13 +259,14 @@ export function createMovement(
     if (session.pressed('h')) session.drinkPotion();
 
     if(undoWound())return;
-    if ((session.pressed('e') || session.pressed('space')) && session.dungeonExitPrompt()) {
-      session.exitDungeon(true);
-      return;
-    }
+    if (session.pressed('e') || session.pressed('space')) {
+      if(session.dungeonExitPrompt()) {session.exitDungeon(true);return;}
+      propGesture(dt,true);
+    } else propGesture(dt);
     session.updateCombat(dt);
     session.handleCombatInputs();
     session.movePlayer(dt);
+    session.physics?.track(session.activeMonsters());
     session.updateDungeonMonsters(dt);
     session.updatePickups(dt);
     session.updateProjectiles(dt);
@@ -293,10 +314,12 @@ export function createMovement(
     if (session.pressed('e') || session.pressed('space')) {
       if(session.valleyExitPrompt()){session.exitValley();return;}
       if(session.interactValleyStory())return;
-    }
+      propGesture(dt,true);
+    } else propGesture(dt);
     session.updateCombat(dt);
     session.handleCombatInputs();
     session.movePlayer(dt);
+    session.physics?.track(session.activeMonsters());
     session.updateValleyGuard(dt);
     if(session.mode!=='play')return;
     session.updateProjectiles(dt);
@@ -344,6 +367,7 @@ export function createFighterMovement(session: FighterPort<
     if (!session.cooldowns.active() || !session.vitals.active() || !session.motion.advanceProtection(dt)) return false;
     session.cooldowns.advance(dt);
     session.motion.advanceTimers(dt);
+    session.actions?.advanceKick?.(dt);
     session.vitals.regenerate(dt, session.mpRegenRate());
     return true;
   }

@@ -53,7 +53,7 @@ export function createActorPainting(
     | 'lowDetail'
     | 'jump'
     | 'pendingSkill'
-    | 'heroCell' | 'swingContact' | 'defense'
+    | 'heroCell' | 'swingContact' | 'kick' | 'defense'
     | 'dash'
     | 'down' | 'input'
     | 'weaponDef'
@@ -289,7 +289,7 @@ export function createActorPainting(
       sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,
       dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,
-      pending:session.pendingSkill,hit:session.swingContact,defense:session.defense,
+      pending:session.pendingSkill,hit:session.swingContact,kick:session.kick,defense:session.defense,
     });
   }
 

@@ -12,3 +12,4 @@ export {
 } from './environment/night';
 export { fireflyCount, paintNightFireflies } from './environment/fireflies';
 export { createFireflyKernel, createWeatherKernel } from './environment/fireflyKernel';
+export { paintStone, paintBody, paintStoneGrit, paintPhysicalBodies } from './combat/props';

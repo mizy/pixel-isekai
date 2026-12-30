@@ -192,3 +192,25 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
   assert.ok(input.isDown('j'));
   input.dispose();
 });
+
+test('取消长按交互会丢弃排队按下事件，同时保留另一个手指的移动和出招', () => {
+  const queue = [];
+  const input = Input(event => queue.push(event));
+  const interaction = touchActions('interact', 'play', 0, ['u', 'l', 'k']);
+  const start = input.cancelEpoch('e');
+  input.pressVirtual(...interaction);
+  input.pressVirtual('u');
+  input.setAxis(1, 0);
+  input.cancelVirtual(...interaction);
+  assert.notEqual(input.cancelEpoch('e'), start);
+  for (const event of queue.splice(0)) input.acceptPress(event);
+  assert.equal(input.isDown('e'), false);
+  assert.equal(input.wasPressed('e'), false);
+  assert.equal(input.wasPressed('enter'), false);
+  assert.equal(input.wasPressed('u'), true);
+  assert.equal(input.isDown('u'), true);
+  assert.equal(input.axis().x, 1);
+  input.pressVirtual(...interaction);
+  for (const event of queue) input.acceptPress(event);
+  assert.equal(input.wasPressed('e'), true);
+});

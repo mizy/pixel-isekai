@@ -26,6 +26,7 @@ export function battleHost(g) {
     const sync = () => Object.assign(a, a.fighter.read());
     const note = (kind, value) => g.event(kind, a, g.units[a.meta.target], value);
     a.fighter = createFighter(a, {
+      physics:g.physics,physicsOwner:a.id,
       rng: g.rng,
       activeMonsters: () => g.units.filter((b) => g.enemy(a, b)),
       activeCollision: () => collision,
@@ -101,7 +102,7 @@ export function battleHost(g) {
     } else {
       const before = b.hp;
       const { amount, impact } = C.resolveMonsterHit(b, a, source, raw, options);
-      const feedback = contactFeedback({ ...impact, source, surface: D.contactSurface(b), x: b.x, y: b.y });
+      const feedback = contactFeedback({ ...impact, physical:options.physical, source, surface: D.contactSurface(b), x: b.x, y: b.y });
       const receipt = monsters.damage(b, amount, { ...impact, collision, launch: options.launch });
       if (!receipt) return null;
       if (!hammer) g.event('arc', a, b, feedback.arc);
@@ -154,7 +155,8 @@ export function battleHost(g) {
     );
     Object.assign(a, a.fighter.read());
     a.stats.distance += distance(before, a);
-    if (action === 'jump' && result === 'accepted') g.event('jump', a, null);
+    if ((action === 'kick' || action==='throw') && result === 'accepted') g.event(action, a, g.units[a.meta.target]);
+    else if (action === 'jump' && result === 'accepted') g.event('jump', a, null);
     else if (action === 'jump_attack' && result === 'accepted')
       g.event('jump_attack', a, g.units[a.meta.target]);
     else if (result === 'accepted') g.event('skill', a, g.units[a.meta.target], action);

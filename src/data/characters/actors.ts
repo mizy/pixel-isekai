@@ -195,10 +195,15 @@ export interface Pickup {
   bob: number;
 }
 
-// Vertical display offset only. The ground point remains targetable throughout the combo.
+import { LAUNCH_GRAVITY, LAUNCH_TIME, verticalTravel } from '../balance/physics';
+
+// Continuous height for collision. The atlas rounds only at presentation time.
+export function airborneHeight(m:Readonly<{launchT?:number}>) {
+  const time=LAUNCH_TIME-Math.min(LAUNCH_TIME,Math.max(0,m.launchT??0));
+  return Math.max(0,verticalTravel(LAUNCH_GRAVITY*LAUNCH_TIME/2,LAUNCH_GRAVITY,time));
+}
 export function launchHeight(m:Readonly<{launchT?:number}>) {
-  const t=(m.launchT??0)/.55;
-  return Math.round(72*t*(1-t));
+  return Math.round(airborneHeight(m));
 }
 export type ProjectileOwner = 'player' | 'enemy';
 export type ProjectileKind = 'fireball' | 'orb' | 'shard' | 'arrow';

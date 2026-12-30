@@ -1,6 +1,7 @@
 import type { HuntRoll, ForgeTraits, KitView } from '../../data';
 
 export interface InventorySkillRow {
+  upgradeHint?: string;
   name: string;
   icon: number;
   cost: string;

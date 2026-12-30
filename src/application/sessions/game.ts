@@ -224,6 +224,7 @@ export function Game(
     session.findInteractable = () => current() ? commands.findInteractable() : null;
     session.executeSkill = battleCommand(commands.executeSkill, (_, m) => m);
     session.updateCombat = scoped(commands.updateCombat);
+    session.useProp = mode => current() && session.mode === 'play' && !notifying() && commands.useProp(mode);
     session.startJump = (): boolean => !current() || session.mode !== 'play' || notifying() ? false : commands.startJump();
     session.armJumpAttack = (): boolean => !current() || session.mode !== 'play' || notifying() ? false : commands.armJumpAttack();
     session.cancelJump = (): void => {

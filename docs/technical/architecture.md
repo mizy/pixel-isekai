@@ -435,6 +435,18 @@ flowchart TD
 
 区域数据构建独立于 createWorld 的 tileset、环境图片和装饰资源。两种绘制路径共享区域 ID、世界坐标、碰撞边界和传送落点。依赖图片像素的碰撞掩码在构建时导出。渲染层按区块加载纹理，玩法查询不触发图片下载。城镇、地牢和第二页均须在无 DOM 环境查询通行、边界和出生点。第二页 P1 的 data/VALLEY 定义稳定区域 ID 与局部坐标；world/createValleyQuery 与 createValleyWorld 从同一格网提供实体碰撞与共享 terrainSurface，96格区域按6×6分块，主世界384格按原24×24分块和原 worker 协议。区域查询本身不切换会话，不写存档。 `world/interiors` 只提供批准室内静态艺术布局、绘制与前景层次；现有区域选择、碰撞、入口和存档所有者不在美术模块内。
 
+### 场景中的物理实体
+
+```text
+application/sessions ─┐                      ┌→ data/balance 与 data/maps
+scripts/simulation ───┴→ combat/projectiles ─→ world/simulation ─→ memory
+                         战斗适配与受击体         组件、运动、接触     代际池与分列存储
+                               │                  │
+                         原角色命令与状态      碰撞查询和空间网格
+```
+
+这里的 ECS 以场景为边界。两端使用同一组系统和公开接口。宿主交付不可变的受击体路径和地图查询，战斗适配层传回结算请求。场景物体由 [world](modules/world.md#场景物理与组件) 管理，角色扣血、掉落和成长继续走现有所有者。表现只读快照。角色的权威状态不复制进第二套实体表。
+
 ### 领域调用与提交边界
 
 ```mermaid

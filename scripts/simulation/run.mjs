@@ -13,6 +13,18 @@ import { strict as assert } from 'node:assert';
 
 const sim = createSimulator();
 const presets = {
+  physics: {
+    map:'open',seconds:5,
+    // Stagger the three lanes. No teleport, forced hit or outcome override.
+    props:[{kind:'stone',x:200,y:160},{kind:'stone',x:200,y:240}],
+    units:['stone','kick','throw'].flatMap((action,i)=>{
+      const y=80+80*i;
+      return [
+        {type:'hero',team:'A',at:[200,y],skillSlots:['stone','parry','dodge'],input:[[30+80*i,0,0,action]]},
+        {type:'goblin',team:'B',ai:'dummy',at:[260,y]},
+      ];
+    }),
+  },
   knight: {
     map: 'open',
     seconds: 24,
@@ -142,7 +154,7 @@ const rules = rulesDigest();
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const out = opt(
   '--out',
-  ['formation', 'drills', 'stone', 'hammer', 'knight'].includes(input)
+  ['formation', 'drills', 'physics', 'stone', 'hammer', 'knight'].includes(input)
     ? '.verify/simulation/' + input
     : input === 'squad'
       ? '.verify/simulation/squad'

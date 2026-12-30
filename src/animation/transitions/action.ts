@@ -19,6 +19,7 @@ export interface FramePose {
   stride: number;
   moving: boolean;
   jump?: number;
+  kick?: number;
   dash?: boolean;
   attack?: number;
   stage?: number;

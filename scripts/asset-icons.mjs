@@ -381,10 +381,28 @@ CWWWCCAAUU....
 ..YGGG..YGGG..
 ..tBBB..tBBB..
 ..............`,
+  // 24 飞石术 · 右上方尖石与琥珀色碎屑
+  `
+..............
+........WWY...
+......WYYTTS..
+.....YWTTSssS.
+....GTTTSssNs.
+...GGTSsssNN..
+..GOGtssNNN...
+...Gbtbbb.....
+.OOG..OO...Y..
+..G..Gt..G....
+.G..O...O.....
+..t...G.......
+.O............
+..............`,
 ];
 
+export const ICON_COUNT = cells.length;
+
 export function buildIcons() {
-  const sheet = makeBuf(ICON * 8, ICON * 3);
+  const sheet = makeBuf(ICON * 8, ICON * Math.ceil(ICON_COUNT / 8));
   cells.forEach((sprite, index) => {
     const rows = sprite.trim().split('\n');
     if (rows.length !== 14 || rows.some(row => row.length !== 14)) throw Error('图标尺寸错误 ' + index);

@@ -64,6 +64,7 @@ export function skillUnlocked(key: SkillRankKey, access: SkillAccess): boolean {
     case 'frost': return access.level >= 3;
     case 'crescent':
       return fitsSkillWeapon('crescent', hand) && access.level >= 2;
+    case 'stone':
     case 'parry':
     case 'dodge':
     case 'step':
@@ -146,7 +147,7 @@ function snapshot({ skills, skillPoints, skillSlots, level = 1, exp = 0, practic
 
 function startingProgression(): ProgressionSnapshot {
   return snapshot({
-    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0, frost: 0, parry: 0, dodge: 0 },
+    skills: { slash: 0, fire: 0, ward: 0, step: 0, rewrite: 0, jumpSlash: 0, starlight: 0, gust: 0, crescent: 0, frost: 0, stone: 0, parry: 0, dodge: 0 },
     skillPoints: 0,
     skillSlots: DEFAULT_SKILL_SLOTS,
   });

@@ -30,6 +30,10 @@
 
 实战和反例见 [发射预算测试](../../../tests/integration/emission-budget.test.mjs)。
 
+## 场景物体
+
+`paintBody` 和 `paintPhysicalBodies` 使用同一套物体纹理、状态图层和飞石尾尘。飞行方向随投影速度变化。正式场景用绘制节点，回放直接读快照。它们都不拥有碰撞或计时。
+
 ## 弹道表现
 
 `paintProjectiles(ctx, shots, time, camX, camY, overlay)` 读取位置、速度和阵营，绘制光晕及七段拖尾，不推进弹道或持有会话。普通画布绘制双方弹体。WebGPU 叠加层跳过已由精灵层提交的火球本体，保留能量球。第七个可选参数 worldLighting 默认为 false，仅当本帧握手成功且处于叠加层时跳过火球光晕。两层都通过 data 的 projectileKind 读取类型，仅在缺少类型时根据阵营推断。调用结束恢复调用方绘制状态。新增视口可复用同一只读列表并传入不同镜头。测试见 `tests/integration/flight-visual.test.mjs`。

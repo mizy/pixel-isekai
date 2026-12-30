@@ -5,7 +5,7 @@ import { FOREST_TRAVELER_ID, forestTravelerPresentation, moonlit, townWeather } 
 import { drawPickup } from '../../assets';
 import { bossChargePreview } from '../../combat';
 import { PLACES, POIS, PROJECTILE_TRAIL, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
-import { paintProjectiles } from '../../effects';
+import { paintBody, paintStone, paintStoneGrit, paintProjectiles } from '../../effects';
 import type { WorldSprite, SceneTextureRef } from '../../graphics';
 import { drawPoiSprite, paintMotion , wildernessCampPoiArt } from '../../world';
 import { drawWarning } from '../dungeon/level';
@@ -64,6 +64,8 @@ export function createWorldDetails(view: Pick<Presentation,
   let phase = '';
   let previousTime = -1;
   let previousArea = '';
+  const propTextures=new Map<string,SceneTextureRef>();
+  let grit:SceneTextureRef|undefined, shadow:SceneTextureRef|undefined;
 
   function frame(snapshot: SceneSnapshot, generation: number, lit: boolean, blocked?: LightQuery['lightBlocked']): readonly WorldSprite[] {
     const { camera, viewport, time, sceneId } = snapshot;
@@ -313,6 +315,25 @@ export function createWorldDetails(view: Pick<Presentation,
       const size = 2 * Math.ceil(arc.radius + 24);
       local('arc:' + i++, arc.x, arc.y, size, arc.y + 16,
         (ctx, left, top) => view.renderSlash(ctx, left, top, arc));
+    }
+    for(const s of snapshot.props ?? []) {
+      if(!visible(s.x,s.y,28))continue;
+      const phase=(s.burning || s.charged) && !view.lowDetail ? Math.floor(time*8)%4 : 0;
+      const key=[s.appearance,s.wet,s.frozen,s.charged,s.burning,phase].join(':');
+      const size=s.appearance==='stone'?10:40;
+      let image=propTextures.get(key);
+      if(!image) {
+        image=bake(size,size,ctx=>paintBody(ctx,s,size/2,size/2,phase));
+        propTextures.set(key,image);
+      }
+      shadow ??= bake(10,10,ctx=>paintStone(ctx,5,5,true));
+      sprites.push({id:'stone-shadow:'+s.id,x:s.x,y:s.y,sortY:s.y-1,width:10,height:10,texture:shadow,anchorY:.5});
+      if(s.trailAngle!==undefined) {
+        grit ??= bake(28,8,ctx=>paintStoneGrit(ctx,14,4));
+        sprites.push({id:'grit:'+s.id,x:s.x,y:s.y-s.z,sortY:s.y+1,width:28,height:8,
+          texture:grit,anchorY:.5,rotation:s.trailAngle});
+      }
+      sprites.push({id:'prop:'+s.id,x:s.x,y:s.y-s.z,sortY:s.y+1,width:size,height:size,texture:image,anchorY:.5});
     }
     for (const shot of snapshot.projectiles) {
       if (!visible(shot.x, shot.y, 48)) continue;

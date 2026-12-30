@@ -6,7 +6,7 @@ import type { SpellElement } from '../effects/presets';
 
 export const FIREBALL_LIFETIME = 1.15;
 
-export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost';
+export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost' | 'stone';
 
 export function fitsSkillWeapon(id: ActiveSkillId, family?: import('../equipment/weapons').WeaponFamily) {
   if (id === 'jump_slash') return !!family && family !== 'bow';
@@ -131,6 +131,12 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     unlockHint:'角色 Lv.3 解锁',
     desc:'寒气冻住近身敌人，首领只受伤害。无需武器。',
   },
+  {
+    id:'stone', name:'飞石术', short:'飞石', icon:24,
+    mp:3, cooldown:2, windup:0.15, recover:0.18, color:'#e7c48b',
+    unlockHint:'通用 · 无武器限制',
+    desc:'抛出石头，中距离能击中头部。走近落石，点按踢、长按投。升级缩短冷却。',
+  },
 ] satisfies ActiveSkillDef[]).map(skill => Object.freeze(skill)));
 
 export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
@@ -153,7 +159,7 @@ export const ACTIVE_SKILL_RANK_KEY = Object.freeze({
   starlight: 'starlight',
   gust: 'gust',
   crescent: 'crescent',
-  frost: 'frost', parry: 'parry', dodge: 'dodge',
+  stone: 'stone', frost: 'frost', parry: 'parry', dodge: 'dodge',
 } as const);
 
 export function isActiveSkillId(v: unknown): v is ActiveSkillId {

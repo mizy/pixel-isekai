@@ -41,7 +41,10 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     back = a.view === 'back';
   const sign = a.mirror ? -1 : 1,
     unit = size / 96;
-  const active = a.action === 'walk',
+  // The stone leaves immediately. Extend through contact then return to
+  // stance without moving the collision root or the planted boot.
+  const kick = p.kick===undefined ? 0 : Math.cos(Math.min(1,p.kick)*Math.PI/2)**2;
+  const active = a.action === 'walk' && !kick,
     dash = a.action === 'dash',
     casting = a.action === 'cast';
   const jump = a.action === 'jump' ? a.jump : 0;
@@ -54,7 +57,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const beat = active ? Math.sin(cycle) : 0;
   const charge = casting ? Math.sin(Math.PI * a.cast) : 0;
   const recoil = Math.min(1, Math.max(0, a.hurt));
-  const lean = (dash ? 0.44 : run ? 0.17 : 0) + swing * 0.2 - recoil * 0.19;
+  const lean = (dash ? 0.44 : run ? 0.17 : 0) + swing * 0.2 - recoil * 0.19 - kick * .19;
   const rise = jump * 43 + charge * 3 + (active ? (run ? 4 : 2) * Math.abs(beat) : breath * 0.75);
   const slip = a.action === 'dodge' ? (motion?.weight ?? 0) : 0;
   const root: Joint = { x: 48 - slip * (side ? 8 : 11), y: 94, angle: 0 };
@@ -102,13 +105,13 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     const travel = active ? stride.travel : 0;
     const lift = active ? stride.lift * (run ? 8 : 5) : 0;
     const footX =
-      boot.u -
+      boot.u + (near ? kick * (side ? 17 : 5) : 0) -
       slip * (near ? 1 : 10) +
       (motion?.advance ?? 0) * (near ? 1 : -0.35) +
       (side ? (travel * strideDistance) / (4 * unit) + (near ? 1 : -2) : d * 2 * Math.abs(swing)) +
       (side ? (dash ? d * 10 - 6 : jump * (d * 8 - 2 + 6 * (a.jumpPhase - 0.5))) : 0);
     const footY =
-      94 - (side ? 0 : travel * (back ? -3 : 3)) - lift - jump * (near ? 53 : 46) - (dash && !near ? 5 : 0);
+      94 - (near ? kick * (side ? 9 : back ? 13 : 5) : 0) - (side ? 0 : travel * (back ? -3 : 3)) - lift - jump * (near ? 53 : 46) - (dash && !near ? 5 : 0);
     const bend = side ? 1 : -d;
     const dx = footX - hip.x,
       dy = footY - hip.y;

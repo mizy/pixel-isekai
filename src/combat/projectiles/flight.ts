@@ -1,3 +1,5 @@
+import { integratePlanar } from '../../world';
+
 export interface FlightVelocity {
   readonly vx: number;
   readonly vy: number;
@@ -70,8 +72,7 @@ export function stepFlight(state: FlightState, dt: number, steerToward: FlightPo
     vx = steered.vx;
     vy = steered.vy;
   }
-  const x = state.x + vx * dt;
-  const y = state.y + vy * dt;
+  const {x,y}=integratePlanar(state,{vx,vy},dt);
   let trail = state.trail - dt;
   const trailTick = trail <= 0;
   if (trailTick) trail = FLIGHT_TRAIL_RESET;

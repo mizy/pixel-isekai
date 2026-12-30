@@ -15,15 +15,21 @@ export function firstDifference(previous, current) {
     if (!isDeepStrictEqual(previous[field], current[field])) return { field };
   }
   const n = Math.max(previous.frames.length, current.frames.length);
-  let event = 0;
+  let event = 0, body = 0;
   for (let tick = 0; tick < n; tick++) {
     if (!isDeepStrictEqual(previous.frames[tick], current.frames[tick])) return { field: 'frame', tick };
+    while (previous.bodyEvents?.[body]?.frame === tick || current.bodyEvents?.[body]?.frame === tick) {
+      if (!isDeepStrictEqual(previous.bodyEvents?.[body], current.bodyEvents?.[body]))
+        return { field:'bodyEvent',tick,body };
+      body++;
+    }
     while (previous.events[event]?.tick === tick || current.events[event]?.tick === tick) {
       if (!isDeepStrictEqual(previous.events[event], current.events[event]))
         return { field: 'event', tick, event };
       event++;
     }
   }
+  if (body !== (previous.bodyEvents?.length??0) || body !== (current.bodyEvents?.length??0)) return { field:'bodyEvents' };
   if (event !== previous.events.length || event !== current.events.length) return { field: 'events' };
   return isDeepStrictEqual(previous.result, current.result) ? null : { field: 'result' };
 }

@@ -4,7 +4,7 @@ import { clearStrike } from './sight';
 import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 import {
-  canChainSwing, distinctTargets, inSkillArea, independentJump, interruptSwing,
+  canChainSwing, DASH_BODY, distinctTargets, inSkillArea, independentJump, interruptSwing,
   jumpApproach, jumpImpact, JUMP_RECOVERY, JUMP_RECOVERY_SECONDS, JUMP_SECONDS, landJumpTarget, liveTarget,
   planCrescent, planGust, planJumpSlash, planStarlight, type PendingSkill,
   swordHitDue, swingLunge,
@@ -14,7 +14,7 @@ import { FROST_RADIUS, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL
 import { COMBO_CANCEL_GRACE, dirFromVec } from './rules';
 
 export const skillPhasesPort = sessionPort(
-  ['progression','down','skillSlots','lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
+  ['physics','physicsOwner','progression','down','skillSlots','lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
     'pendingSkill', 'jBuffered', 'motion', 'player', 'activeMonsters', 'startSwing', 'sceneGeneration',
     'equipment', 'rng', 'audio', 'addToast', 'skillRank', 'burst', 'weaponDef',
     'monsterCenterY', 'addFloater', 'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop',
@@ -24,7 +24,7 @@ export const skillPhasesPort = sessionPort(
 
 export function createSkillPhases(
   session: FighterPort<
-    'progression' | 'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
+    'physics' | 'physicsOwner' | 'progression' | 'actions' | 'activeCollision' | 'activeMonsters' | 'addFloater' | 'addHitstop' | 'addShake'
     | 'addToast' | 'aimVec' | 'applySwordHit' | 'audio' | 'burst' | 'casting'
     | 'damageMonster' | 'dash' | 'down' | 'equipment' | 'executeSkill' | 'heroCastOrigin'
     | 'jBuffered' | 'jump' | 'landJumpSlash' | 'lockTarget' | 'lowDetail' | 'monsterCenterY'
@@ -196,6 +196,7 @@ export function createSkillPhases(
     const practice = practiceAction('spell');
     const { isSolidAt } = session.activeCollision();
     const center = { x:p.x, y:p.y };
+    session.physics?.exposeArea(center,FROST_RADIUS,'ice',{owner:session.physicsOwner,practice},isSolidAt);
     for (const m of distinctTargets(session.activeMonsters())) {
       if (Math.hypot(m.x-center.x, m.y-center.y) >= FROST_RADIUS || !clearStrike(center,m,isSolidAt)) continue;
       const boss = m.kind === 'goblin_king' || m.wolfKing || m.fieldBoss || m.role === 'boss';
@@ -268,7 +269,10 @@ export function createSkillPhases(
     const step = session.actions.advanceDash(dt);
     if (step && session.dash) {
       const d = session.dash;
-      session.motion.displace(session.activeCollision(), step.dx, step.dy, 5);
+      const from={x:p.x,y:p.y}, collision=session.activeCollision();
+      session.motion.displace(collision, step.dx, step.dy, DASH_BODY.radius);
+      if(d.dmg)session.physics?.dash(from,p,dt,
+        {owner:session.physicsOwner,practice:session.progression?.training.action('gust')},collision.isSolidAt);
       for (const m of session.activeMonsters()) {
         if (!d.dmg || m.dead || session.actions.hasContact(m)) continue;
         if (inSkillArea({ kind: 'gust' }, { x: p.x, y: p.y - 10 }, candidate(m))) {

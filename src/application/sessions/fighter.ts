@@ -42,9 +42,10 @@ type Intent = Readonly<{
   x?: number;
   y?: number;
   hold?: boolean;
-  action?: 'attack' | 'jump' | 'jump_attack' | ActiveSkillId;
+  action?: 'kick' | 'throw' | 'attack' | 'jump' | 'jump_attack' | ActiveSkillId;
 }>;
 type Host = FighterPort<
+  | 'physics' | 'physicsOwner'
   | 'activeMonsters'
   | 'activeCollision'
   | 'damageMonster'
@@ -226,6 +227,9 @@ export function createFighter(build: Build, host: Host) {
           ? input.target
           : null,
       );
+    } else if (input.action && ['kick', 'throw', 'stone'].includes(input.action)) {
+      aim = undefined;
+      actions.lock(null);
     }
     pages?.advance(dt, p);
     const echo = pages?.relics.tick(dt);
@@ -237,7 +241,9 @@ export function createFighter(build: Build, host: Host) {
     phases.updateCombat(dt);
     const id = input.action;
     let result: SkillResult | undefined;
-    if (id === 'jump') {
+    if (id === 'kick' || id==='throw') {
+      result = buttons.useProp(id,input.aim) ? 'accepted' : 'invalid';
+    } else if (id === 'jump') {
       if (!phases.startJump()) return 'busy';
       actions.buffer(false);
       result = 'accepted';

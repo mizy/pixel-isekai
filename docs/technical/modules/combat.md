@@ -20,6 +20,14 @@
 
 createCombat 接受 tick、identify 和 damage 能力。所有者持有 resolveFire 和 enterScene，对外传递 events。onHit 与 onFireHit 指向同一订阅表，返回可重复调用的清理函数。createProjectileSweep 负责当步碰撞。createCandidateKernel 接收三块独立的绑定范围，每发投射物按每 32 个目标输出一个掩码，精确判定仍在 CPU 完成。
 
+## 场景物理适配
+
+`createBattlePhysics` 将角色、道具和[世界组件](world.md#场景物理与组件)接起来。`track` 在角色移动前取脚点和浮空高度，`advance` 在移动后交付头部与躯干轨迹。史莱姆只有躯干，哥布林王有较大的独立受击体，其余沿用通用形状。防护朝向和推力取撞入法线，施力者离开不改变该方向。
+
+`reserve` 在消费前确认容量，取消的前摇不占后续名额。`launch` 生成物体，`use` 对 15 px 内有通路的已有物体施力，`observe` 和 `planProp` 只查询可见物体和估算轨迹。`projectile` 分派箭的动能和弹道元素，`charge` 读取首领实际夹紧后的位移，`exposeArea` 供寒霜等区域效果使用。
+
+保留箭、火球、玩家疾风步与首领冲锋原本对角色的武器与招式数值。疾风步与哥布林王冲锋共用 `rush`，按移动受阻后的实际位移处理表面撞击，只在进入时结算，闪避不触发。弹道、击飞和冲锋共用位移、曲线、受击高度或表面接触查询，物体破坏由世界计算。导电波对同一目标结算一次，单次 6 点。燃烧和冻结波每次 2 点。首领免疫这些波次的眩晕。
+
 ## 投射物存储与纯计算
 
 - `createProjectileRoster(arena, capacity)` 拥有投射物数值列（`PROJECTILE_NUMERIC_FIELDS`：`x`、`y`、`vx`、`vy`、`life`、`trail`）与回收，基于 `memory.createRows`。输入是调用方的普通 `Projectile` 兼容对象；`attach` 登记并接入代次校验的行，`sync` 保留在飞弹道并回收其余，`release` / `releaseAll` 立即归还，`has`、`size` 为只读查询。不暴露行、列或句柄。

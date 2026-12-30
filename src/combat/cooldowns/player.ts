@@ -6,6 +6,7 @@ export const REWRITE_CD = 6;
 export function skillCooldownDuration(id: ActiveSkillId, rank: number) {
   const base = ACTIVE_SKILL_BY_ID[id].cooldown;
   switch (id) {
+    case 'stone': return Math.max(1.4, (base * 10 - rank * 2) / 10);
     case 'dodge': return Math.max(1.2, (18 - 2 * rank) / 10);
     case 'rewrite': return Math.max(3, REWRITE_CD - rank * 0.6);
     case 'jump_slash': return Math.max(2.4, base - rank * 0.5);

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { ICON, ICON_COUNT } from '../../asset-icons.mjs';
 import { readFileSync } from 'node:fs';
 
 export function dimensions(bytes, path) {
@@ -105,12 +106,12 @@ export async function validateImages({ data: d, assets }, read = readFileSync) {
     assert(Number.isInteger(castStart) && castStart >= 0 && castStart + columns <= columns ** 2, 'cast frames');
     for (const index of Object.values(assets.CAST_CELL)) assert(index >= 0 && index < columns ** 2, 'cast cell');
     assert.deepEqual([result.fireball.width, result.fireball.height], [16, 16], 'fireball canvas');
-    assert.deepEqual([result.icons.width, result.icons.height], [128, 48], 'icons');
+    assert.deepEqual([result.icons.width, result.icons.height], [ICON*8, ICON*Math.ceil(ICON_COUNT/8)], 'icons');
     const controls = Object.entries(d.CONTROL_ICONS).map(([id, icon]) => ({ id, icon }));
     const actions = [...d.ACTIVE_SKILLS, ...controls];
     assert.equal(new Set(actions.map(a => a.icon)).size, actions.length, 'duplicate action icon');
     for (const { icon, id } of [...actions, ...d.WEAPONS]) {
-      assert(Number.isInteger(icon) && icon >= 0 && icon < 24, id + ' icon');
+      assert(Number.isInteger(icon) && icon >= 0 && icon < ICON_COUNT, id + ' icon');
     }
     for (const guardKind of new Set(['slime', 'goblin', ...d.STRONGHOLDS.map(s => s.guardKind)])) {
       const sprite = result.sprites[guardKind];

@@ -36,12 +36,14 @@ type Frame = Readonly<{
   audio: { readonly isEnabled: boolean };
   cam: Readonly<{x: number; y: number}>;
   player: Actor;
+  kick?: number;
   defense: import('../../animation').FramePose['defense'];
   swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;
   npcs: readonly Readonly<Npc>[];
   monsters: readonly Readonly<Monster>[];
   lockTarget: Readonly<Monster> | null;
   pickups: readonly Readonly<Pickup>[];
+  props?: readonly import('../../world').BodyView[];
   projectiles: readonly Readonly<Projectile>[];
   particles: Pick<ReturnType<typeof createParticleCloud>, 'visit'>;
   floaters: readonly Readonly<FloatingText>[];
@@ -108,6 +110,7 @@ type Frame = Readonly<{
   activeSkillUnlocked(id: ActiveSkillId): boolean;
   skillCooldown(id: ActiveSkillId): number;
   down(key: string): boolean;
+  canUseProp: () => boolean;
   dungeonExitPrompt(): boolean;
   hasAdventurerOutfit(): boolean;
   heroCell(): number;

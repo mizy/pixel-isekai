@@ -60,7 +60,15 @@ test('missing actual request and changed skill atlas dimensions fail without wri
 test('技能不能与操作图标重用格位或超出图集，旧两行图集无法发布', async () => {
   const icons = (icon) => validateImages({ ...content, data: changeFire({ icon }) });
   await assert.rejects(icons(data.CONTROL_ICONS.attack), /duplicate action icon/);
-  await assert.rejects(icons(24), /fire icon/);
+  await assert.rejects(icons(data.ACTIVE_SKILL_BY_ID.stone.icon), /duplicate action icon/);
+  // Empty cells in the last row are not available to content.
+  await assert.rejects(icons(25), /fire icon/);
+  await assert.rejects(icons(32), /fire icon/);
+  await assert.rejects(validateImages(content, path => {
+    const bytes = readFileSync(path);
+    if (path.endsWith('/icons.png')) bytes.writeUInt32BE(48, 20);
+    return bytes;
+  }), /icons/);
   await assert.rejects(validateImages(content, path => {
     const bytes = readFileSync(path);
     if (path.endsWith('/icons.png')) bytes.writeUInt32BE(32, 20);

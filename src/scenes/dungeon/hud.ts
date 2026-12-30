@@ -29,6 +29,7 @@ export type DungeonHudFacts = Readonly<{
   playing: boolean;
   touch: boolean;
   undoReady?: boolean;
+  canUseProp?:boolean;
   dungeonExitPrompt: () => boolean;
   hintBarT: number;
   skillSlots: readonly Skill[];
@@ -58,7 +59,7 @@ export function dungeonHud(facts: DungeonHudFacts): DungeonHudView {
         ? touch
           ? '点击「交互」离开地牢'
           : '[E] 离开地牢'
-        : null,
+        : playing && facts.canUseProp ? (touch?'交互 · 踢石头 · 长按投掷':'[E] 踢石头 · 长按投掷') : null,
     showKeybar: playing && !touch,
     keybarAlpha: Math.min(1, hintBarT / 0.5),
     boss: boss ? { name: '哥布林王', hp: boss.hp, maxHp: boss.maxHp, phase: boss.bossPhase ?? 1 } : null,

@@ -103,7 +103,7 @@ export const SKILL_KEYS: readonly SkillKey[] = Object.freeze([
   'crescent',
   'ward',
   'step',
-  'parry', 'dodge', 'frost',
+  'parry', 'dodge', 'frost', 'stone',
 ]);
 
 /** 连段窗口（秒）：上一段收招后仍可继续下一段 */
@@ -113,7 +113,6 @@ export const COMBO_WINDOW = 0.62;
 export const COMBO_CANCEL_GRACE = 0.06;
 
 /** 自动锁定参数 */
-export const LOCK_RANGE = 158;
 
 export const LOCK_CANCEL_RANGE = 238;
 

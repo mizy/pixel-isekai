@@ -9,7 +9,7 @@ import { COLOR, H, PLACES, TILE, W } from '../../data';
 import { createDungeon } from '../../world';
 
 export const dungeonEncounterPort = sessionPort(
-  ['assets', 'areas', 'inDungeon', 'dungeon', 'flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
+  ['activeCollision','physics','assets', 'areas', 'inDungeon', 'dungeon', 'flight', 'drops', 'camera', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'rng',
     'quests', 'story', 'resetScene', 'audio', 'createMonster', 'cam', 'addToast', 'activeSlot',
     'saveNow', 'leaveDungeon', 'burst', 'resetDungeonMonsters', 'camToPlayer', 'addFloater',
     'damagePlayer', 'grantReward', 'say', 'updateBoss', 'bossPhaseShift', 'execBossMove',
@@ -190,8 +190,10 @@ export function createDungeonEncounter(
       return;
     }
     if (step.kind === 'charge') {
+      const previous={x:m.x,y:m.y};
       const charge = stepCharge(m, p, d.data.width, d.data.height, dt);
       if (!boss.charge(charge.position, charge.damage !== null)) return;
+      session.physics?.charge(previous,charge.position,dt,{owner:-1},session.activeCollision().isSolidAt);
       if (charge.damage !== null) {
         session.damagePlayer(charge.damage, m);
       }

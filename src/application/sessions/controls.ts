@@ -5,7 +5,7 @@ import { touchActions, type TouchButtonId, type TouchHudState, type TouchSkillSt
 import { freezesWorld } from './menuEnvironment';
 
 export const controlsPort = sessionPort(
-  ['garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
+  ['canUseProp','garden', 'updateInnPlay','questView', 'currentPrompt', 'pages', 'dungeonExitPrompt', 'areas','updateValleyChoice','updateValleyGate','updateValleyPlay','pressAttack','pendingSkill','jump','dash','actions', 'player', 'items', 'equipment', 'weaponDef', 'residents', 'inDungeon', 'skillSlots', 'hitstopT', 'panelTab', 'audio',
     'input', 'pressed', 'saveNow', 'skillRank', 'rewriteCdDur', 'skillCdOf', 'skillCooldown',
     'activeSkillUnlocked', 'updateWorldAmbient', 'updateEffectsInMenus', 'updateTitle',
     'updatePrologue', 'updateSlots', 'updateDungeonPlay', 'updatePlay', 'updateDialogue', 'updateFishing', 'updateTravelerChoice',
@@ -72,7 +72,7 @@ export function createControls(
       indoor:isInteriorId(session.areas.id()),
       objective: session.inDungeon || isInteriorId(session.areas.id()) ? undefined : session.questView(),
       canInteract: !j && session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
-        ? session.dungeonExitPrompt() || (session.pages.canUndo() && session.items.ink > 0)
+        ? session.dungeonExitPrompt() || session.canUseProp?.() || (session.pages.canUndo() && session.items.ink > 0)
         : !!session.currentPrompt()),
       attackFamily: session.weaponDef()?.family,
       attackLocked: !session.equipment.sword || !session.weaponDef(),

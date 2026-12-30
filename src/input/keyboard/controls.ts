@@ -18,9 +18,12 @@ function normalize(e: KeyboardEvent): string {
 export type Input = ReturnType<typeof Input>;
 export type PressIntent = Readonly<{ key: string; generation: number }>;
 export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () => boolean) {
-  let generation = 0;
+  // A cancelled interaction must not flush simultaneous movement or attacks.
+  let serial = 0, generation = 0;
+  const cancelled = new Map<string, number>();
+  const cancelEpoch = (key: string) => cancelled.get(key) ?? generation;
   function press(key: string) {
-    if (enqueue) enqueue(Object.freeze({ key, generation }));
+    if (enqueue) enqueue(Object.freeze({ key, generation: cancelEpoch(key) }));
     else self.pressed.add(key);
   }
   const pointer = createPointer(() => {
@@ -47,7 +50,8 @@ export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () =>
       self.down.delete(normalize(e));
     },
     onBlur: (): void => {
-      generation++;
+      generation = ++serial;
+      cancelled.clear();
       self.pressed.clear();
       pointer.cancel();
       self.down.clear();
@@ -117,8 +121,16 @@ export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () =>
   return Object.freeze({
     attach: self.attach.bind(self),
     cancel: self.onBlur,
+    cancelEpoch,
+    cancelVirtual(...keys: string[]) {
+      self.releaseVirtual(...keys);
+      for (const key of keys) {
+        cancelled.set(key, ++serial);
+        self.pressed.delete(key);
+      }
+    },
     acceptPress(intent: PressIntent) {
-      if (intent.generation === generation) self.pressed.add(intent.key);
+      if (intent.generation === cancelEpoch(intent.key)) self.pressed.add(intent.key);
     },
     rebindPointerTarget: pointer.bindTarget,
     pressVirtual: self.pressVirtual.bind(self),

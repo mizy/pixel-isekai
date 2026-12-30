@@ -70,10 +70,10 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
         !s.input.every(
           (v, i) =>
             Array.isArray(v) &&
-            v.length === 3 &&
+            (v.length === 3 || (v.length===4 && (D.isActiveSkillId(v[3]) || ['kick','throw','attack'].includes(v[3])))) &&
             Number.isInteger(v[0]) &&
             v[0] > (s.input[i - 1]?.[0] ?? 0) &&
-            v.slice(1).every((n) => Number.isFinite(n) && Math.abs(n) <= 1),
+            v.slice(1,3).every((n) => Number.isFinite(n) && Math.abs(n) <= 1),
         ))
     )
       throw Error('Invalid movement input');

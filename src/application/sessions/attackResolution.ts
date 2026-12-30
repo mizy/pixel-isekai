@@ -18,7 +18,7 @@ import { strikeFeedback, FIREBALL_LIFETIME, SPELL_EFFECTS, weaponStage, type Pro
 import type { PlayState } from './state';
 
 export const attackResolutionPort = sessionPort(
-  ['progression','pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
+  ['physics','physicsOwner','progression','pages','lowDetail', 'monsterId', 'damageMonster', 'actions', 'flight', 'combatEvents', 'entities',
     'particles', 'lockTarget', 'motion', 'simTick', 'player', 'activeMonsters', 'projectiles',
     'dash','rng', 'comboHits', 'audio', 'burst', 'weaponDef', 'monsterCenterY', 'addFloater',
     'spawnSlashArc', 'aimVec', 'activeCollision', 'addHitstop', 'addShake', 'damagePlayer',
@@ -46,6 +46,17 @@ export function createAttackResolution(
         const m=hit.target;
         if(session.damageMonster(m,hit.damage,'skill',{color:'#b39aff',stun:hit.stun,kb:hit.kb})!==null)
           present(()=>session.addFloater(m.x,m.y-46,hit.name,'#b39aff'));
+      }
+      const physics=session.physics;
+      if(physics) {
+        physics.advance(dt,session.activeMonsters(),session.activeCollision().isSolidAt,({owner})=>owner===session.physicsOwner,
+          ({practice},m,physical,damage,kb)=>{
+            session.damageMonster(m,damage,'physical',{physical,kb,practice});
+          },({practice},m,effect)=>{
+            session.damageMonster(m,effect.damage,'skill',{kb:0,stun:effect.stun,practice,
+              color:effect.type==='burn'?'#ffac54':'#90efff'});
+          });
+        if(physics!==session.physics)return;
       }
       advanceBatch(dt);
     } finally {
@@ -79,8 +90,14 @@ export function createAttackResolution(
         continue;
       }
       const candidate = pr.owner === 'player' ? forecast?.first(pr, step.from, step.to, valid) : undefined;
-      const hit = sweep.trace(step.from, step.to, pr.owner === 'enemy' ? p : null, valid, solid, candidate);
+      const prop=session.physics?.projectileTrace(pr,step.from,step.to);
+      const hit = sweep.trace(step.from, step.to, pr.owner === 'enemy' ? p : null, valid, solid, candidate,prop?.t);
       if (hit && !session.entities.contactProjectile(pr, hit.x, hit.y)) continue;
+      if(hit?.kind==='prop' && prop) {
+        session.physics.projectile(prop,pr,step.velocity,pr.owner==='player'
+          ? {owner:session.physicsOwner,practice:session.progression?.training.shot(pr)}
+          : {owner:-1});
+      }
       if (hit?.kind === 'actor') {
         if (pr.owner === 'enemy') {
           if (absorbProjectile(session)) {

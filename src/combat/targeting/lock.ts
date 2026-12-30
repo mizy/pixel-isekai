@@ -1,6 +1,8 @@
 import type { SwordCandidate } from '../attacks/sword';
 import type { SkillPoint } from '../skills/strikes';
 
+export const LOCK_RANGE=158;
+
 type LockCandidate = SwordCandidate & { readonly elite?: boolean };
 type LockRules = Readonly<{ range: number; cancel: number; hold: number; switchWeight: number }>;
 

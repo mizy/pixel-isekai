@@ -5,12 +5,12 @@ import { movementVector } from '../../input';
 import { present } from './battleFeedback';
 import { spawnRewriteRing } from '../../effects';
 import {
-  DODGE_SECONDS, PARRY_SECONDS, distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
+  LOCK_RANGE, DODGE_SECONDS, PARRY_SECONDS, distinctTargets, liveTarget, lockAim, lockDirection, rewriteClears, rewriteImpact,
   skillCooldownDuration, stepLock, targetCenterY, type PendingSkill,
 } from '../../combat';
 import type { Monster } from '../../data';
 import {
-  brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
+  KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
   DIR_VEC,
@@ -20,7 +20,6 @@ import {
 import {
   LOCK_CANCEL_RANGE,
   LOCK_HOLD,
-  LOCK_RANGE,
   LOCK_SWITCH_WEIGHT,
   SlashArcFx,
   dirFromVec,
@@ -29,7 +28,7 @@ import { practiceAction } from '../../progression';
 import type { PlayState } from './state';
 
 export const battleControlsPort = sessionPort(
-  ['progression','areas', 'inn', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
+  ['physics','physicsOwner','activeCollision','progression','areas', 'inn', 'valley', 'day', 'hours', 'pages', 'heroCastOrigin', 'suppressImpacts', 'lowDetail', 'jump', 'dash', 'actions', 'casting', 'flight', 'camera', 'world', 'entities',
     'particles', 'arcFx', 'lockTarget', 'pendingSkill', 'jBuffered', 'motion', 'time',
     'player', 'activeMonsters', 'projectiles', 'inDungeon', 'dungeon', 'startSwing',
     'equipment', 'skills', 'skillSlots', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'story',
@@ -155,7 +154,7 @@ export function createBattleControls(
 }
 
 export function createCombatInput(session: FighterPort<
-    'progression' | 'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
+    'physics' | 'physicsOwner' | 'activeCollision' | 'progression' | 'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
     | 'castFireball' | 'casting' | 'cooldowns' | 'dash' | 'down' | 'entities'
     | 'equipment' | 'executeFrost' | 'executeCrescent' | 'executeRewrite' | 'executeStarlight' | 'faceLock' | 'flight'
     | 'heroCastOrigin' | 'input' | 'jump' | 'lockTarget' | 'lowDetail' | 'motion'
@@ -282,6 +281,11 @@ export function createCombatInput(session: FighterPort<
     };
     const cast = session.casting.begin(pending);
     if (!cast) return 'busy';
+    if (id === 'stone' && !session.physics?.reserve(session.physicsOwner, () => session.pendingSkill === cast)) {
+      session.casting.cancel(cast);
+      present(() => session.addToast('附近落石太多 · 先踢掉一块', COLOR.gold));
+      return 'capacity';
+    }
     if (id === 'fire' && !session.entities.reserveFire(() => session.pendingSkill === cast)) {
       session.casting.cancel(cast);
       return 'capacity';
@@ -318,14 +322,42 @@ export function createCombatInput(session: FighterPort<
     }
     if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
     else session.faceLock();
-    if (def.presentation || id === 'rewrite') session.motion.cast(0.34);
+    if (def.presentation || id === 'rewrite' || id === 'stone') session.motion.cast(0.34);
     if (def.presentation && session.heroCastOrigin && !session.suppressImpacts) present(() =>
       session.particles?.charge?.(cast, session.heroCastOrigin(), def.presentation!, session.lowDetail));
     return 'accepted';
   }
 
+  function propAim(target:Monster|null) {
+    return {target:liveTarget(target,session.activeMonsters()),facing:DIR_VEC[session.player.dir]};
+  }
+  function canUseProp() {
+    const p=session.player;
+    return p.hp>0 && !session.actions.shield && !session.pendingSkill && !session.jump && !session.dash
+      && p.attackT<=0 && p.recoverT<=0 && !!session.physics?.canUse(p,session.activeCollision().isSolidAt);
+  }
+  function useProp(mode: import('../../combat').PropAction,aim?:import('../../world').Point) {
+    if(!canUseProp())return false;
+    const credit={owner:session.physicsOwner,practice:practiceAction('weapon')};
+    const direction=propAim(session.lockTarget);
+    if(!session.physics.use(mode,session.player,aim ? {...direction,target:aim} : direction,session.activeCollision().isSolidAt,credit))
+      return false;
+    session.faceLock();
+    if(mode==='throw')session.motion.cast(.28);
+    else session.actions.startKick();
+    session.motion.recover(KICK_SECONDS);
+    present(()=>session.audio.play('dash'));
+    return true;
+  }
+
   function executeSkill(id: ActiveSkillId, target: Monster | null, gustDirection?: PendingSkill['gustDirection']): void {
     switch (id) {
+      case 'stone': {
+        const credit={owner:session.physicsOwner,practice:practiceAction('spell')};
+        if(session.physics.launch('stone',session.player,propAim(target),credit,session.physicsOwner))
+          present(()=>session.audio.play('scroll'));
+        break;
+      }
       case 'fire':
         session.castFireball(ACTIVE_SKILL_BY_ID[id].presentation);
         break;
@@ -383,5 +415,5 @@ export function createCombatInput(session: FighterPort<
     present(() => session.audio.play('scroll'));
     present(() => session.audio.play('fireball'));
   }
-  return { castSkill, stepBonus, rewriteStunDur, rewriteBarrierDur, rewriteCdDur, addHitstop, handleCombatInputs, pressAttack, tryActiveSkill, executeSkill, executeRewrite };
+  return { canUseProp, useProp, castSkill, stepBonus, rewriteStunDur, rewriteBarrierDur, rewriteCdDur, addHitstop, handleCombatInputs, pressAttack, tryActiveSkill, executeSkill, executeRewrite };
 }

@@ -23,3 +23,4 @@ export type { ProjectileCompute } from './projectiles/forecast';
 export { createCasting, type PendingSkill } from './skills/casting';
 export { createFlight } from './projectiles/membership';
 export { createBattleActions, DODGE_SECONDS, PARRY_SECONDS, JUMP_SECONDS, JUMP_RECOVERY_SECONDS, type Jump } from './skills/actions';
+export { createBattlePhysics, DASH_BODY, type AreaEffect, type PropAction } from './projectiles/physics';

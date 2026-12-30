@@ -1,3 +1,4 @@
+import { KICK_SECONDS } from '../../data';
 import { weaponHistory } from './weaponHistory';
 import type { Monster, Wielded } from '../../data';
 import { stepGust } from './phases';
@@ -37,7 +38,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let contact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null = null;
   let shieldTime = 0, raised = false, spent = false;
   function lowerShield() { shieldTime = 0; raised = spent = false; }
-  let jumpTime = 0, dashTime = 0;
+  let jumpTime = 0, dashTime = 0, kickTime = 0;
   let jump: Readonly<Jump> | null = null;
   let dash: Readonly<Dash> | null = null;
   const contacts = new Set<Monster>();
@@ -46,7 +47,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     history.clear();
     locked = null;
     target = jump = dash = null;
-    remaining = freeze = 0;
+    remaining = freeze = kickTime = 0;
     buffered = false;
     contact = null;
     contacts.clear();
@@ -65,6 +66,9 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     get swingContactAt() { return contact?.elapsed ?? null; },
     get swingContact() { return contact; },
     get jump() { return jump; },
+    get kick() { return kickTime>0 ? 1-kickTime/KICK_SECONDS : undefined; },
+    startKick() { if (!closed) kickTime=KICK_SECONDS; },
+    advanceKick(dt:number) { if (!closed && dt>0) kickTime=Math.max(0,kickTime-dt); },
     get shield() { return shieldTime > 0 && !spent ? 'parry' : raised && !shieldTime ? 'guard' : null; },
     get defense(){
       if(dash?.dmg===0)return {kind:'dodge',progress:1-dash.t/DODGE_SECONDS} as const;

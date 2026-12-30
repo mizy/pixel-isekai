@@ -1,6 +1,7 @@
+import { WORLD_PROPS } from '../../data';
 import { present } from './battleFeedback';
 import { releaseAll } from './cleanup';
-import { createCasting, createFlight } from '../../combat';
+import { createBattlePhysics, createCasting, createFlight } from '../../combat';
 import { sessionPort } from './ports';
 import type { HudData } from '../../ui';
 import { HudView } from './rules';
@@ -14,7 +15,7 @@ export const sceneQueriesPort = sessionPort(
     'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'residents', 'activeMonsters',
     'projectiles', 'projectileId', 'buildHud', 'hudTop', 'portrait', 'screenH', 'inDungeon',
     'dungeon'],
-  ['flight', 'casting', 'offCharge'],
+  ['physics','flight', 'casting', 'offCharge'],
 );
 
 export function createSceneQueries(
@@ -36,6 +37,7 @@ export function createSceneQueries(
       paperExit: session.areas.valley()?.studio?.paper?.read(session.time),
       monsters: session.activeMonsters(),
       monsterId: (m) => session.monsterId(m),
+      props: session.physics?.read(),
       projectiles: session.projectiles,
       projectileId: (p) => session.projectileId(p),
       battleParticles: session.suppressImpacts ? undefined : session.particles?.snapshot?.(),
@@ -79,6 +81,7 @@ export function createSceneQueries(
     releaseAll('Scene cleanup failed',
       () => session.saveImport.revoke(),
       () => session.combatEvents.destroy(),
+      () => session.physics?.dispose(),
       () => session.flight.dispose(),
       () => revokeTasks?.(),
       () => session.saveImport.dispose(),
@@ -111,6 +114,9 @@ export function createSceneQueries(
       session.combatEvents.enterScene();
       session.offCharge();
       session.casting.dispose();
+      session.physics?.dispose();
+      // Transient scene entities never modify the terrain or an old save.
+      session.physics = createBattlePhysics(session.areas?.id()==='world' ? WORLD_PROPS : []);
       session.flight.dispose();
       session.casting = createCasting();
       session.offCharge = session.casting.onEnd(session.particles.stopCharge);

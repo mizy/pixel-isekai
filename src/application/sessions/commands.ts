@@ -46,6 +46,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   offDamage(listener: import('./battleFeedback').DamageListener): void;
   onFireHit(listener: (event: Readonly<HitEvent>) => void): () => void;
   offFireHit(listener: (event: Readonly<HitEvent>) => void): void;
+  canUseProp(): boolean;
+  useProp(mode: import('../../combat').PropAction): boolean;
   resetScene(): void;
   sceneGeneration(): number;
   sceneSnapshot(): SceneSnapshot;
@@ -250,8 +252,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   damageMonster(
     m: Monster,
     dmg: number,
-    source: 'sword' | 'fire' | 'ice' | 'skill',
-    opts?: { practice?:import('../../progression').PracticeAction; crit?: boolean; kb?: number; stun?: number; heavy?: boolean; color?: string },
+    source: import('../../combat').DamageSource,
+    opts?: import('../../combat').ImpactOptions & { practice?:import('../../progression').PracticeAction },
   ): number | 'queued' | null;
   addInk(amount: number, x: number, y: number): void;
   killMonster(m: Monster): void;

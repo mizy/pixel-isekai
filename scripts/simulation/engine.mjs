@@ -146,7 +146,9 @@ function record() {
       }
       last[a.id] = values;
     }
+    const props=g.physics.read();
     frames.push({
+      ...(props.length && {props}),
       clock: g.clock,
       changes,
       shots: g.shots.map((p) => [p.x, p.y, p.kind, p.source.id, p.vx, p.vy, p.element ?? null]),
@@ -155,7 +157,7 @@ function record() {
   return { capture, keys, frames };
 }
 function round(spec, cat, recording, selectTarget, profile) {
-  if (Object.keys(spec).some((k) => !['map', 'seed', 'seconds', 'ffa', 'units'].includes(k)))
+  if (Object.keys(spec).some((k) => !['map', 'seed', 'seconds', 'ffa', 'units', 'props'].includes(k)))
     throw Error('Unknown scenario option');
   const seed = integer(spec.seed ?? 1, 0, 4294967295, 'seed');
   const rng = createRandomStreams(seed);
@@ -169,8 +171,15 @@ function round(spec, cat, recording, selectTarget, profile) {
     history = recording ? record() : null;
   const enemy = (a, b) => !b.dead && a.team !== b.team;
   const costs = profile ? { calls: 0, ms: 0 } : null;
-  const g = { costs, map, units, rng, enemy, tick: 0, clock: 0, shots: [], event, choose, summon, echo, launch };
+  const props=spec.props===undefined ? (spec.map==='world'?D.WORLD_PROPS:[]) : spec.props;
+  if (!Array.isArray(props) || props.length>32 || !props.every(p=>p && Object.hasOwn(D.BODIES,p.kind)
+    && [p.x,p.y].every(Number.isFinite) && !map.blocked(p.x,p.y,D.BODIES[p.kind].radius)))
+    throw Error('Invalid physical bodies');
+  const physics=C.createBattlePhysics(props);
+  const g = { physics, costs, map, units, rng, enemy, tick: 0, clock: 0, shots: [], event, choose, summon, echo, launch };
   Object.assign(g, battleHost(g));
+  const bodyEvents=[];
+  if(recording)physics.on(fact=>bodyEvents.push({frame:g.tick,...fact}));
   function event(kind, a, b, value) {
     if (recording) events.push({ tick: g.tick, kind, actor: a.id, target: b?.id, value });
   }
@@ -242,13 +251,14 @@ function round(spec, cat, recording, selectTarget, profile) {
       victim;
     for (const b of units) {
       if (!enemy(p.source, b)) continue;
-      const { offset, radius } = C.projectileBody(b.kind);
+      const { offset, radius } = C.projectileBody(b.kind,b.launchT);
       const t = world.contactTime(step.from, step.to, { x: b.x, y: b.y - offset }, radius);
       if (t < at) {
         victim = b;
         at = t;
       }
     }
+    const prop=physics.projectileTrace(p,step.from,step.to);
     const contact = sweep.trace(
       p,
       step.to,
@@ -256,7 +266,10 @@ function round(spec, cat, recording, selectTarget, profile) {
       () => true,
       (x, y) => map.blocked(x, y, 0),
       victim ? { id: victim.id, t: at } : null,
+      prop?.t,
     );
+    if(contact?.kind==='prop' && prop)
+      physics.projectile(prop,p,step.velocity,{owner:p.source.id,practice:p.practice});
     if (contact?.kind === 'actor') {
       const fire = p.kind === 'fireball';
       g.hit(
@@ -293,8 +306,19 @@ function round(spec, cat, recording, selectTarget, profile) {
         continue;
       }
       g.clock++;
+      physics.track(units,true);
       const n = units.length;
       for (let i = 0; i < n; i++) advance(g, units[(seed + tick + i) % n]);
+      physics.advance(dt,units,g.collision.isSolidAt,({owner},b)=>enemy(units[owner],b),
+        ({owner,practice},b,physical,damage,kb)=>{
+          const a=units[owner];
+          const dealt=g.hit(a,b,damage,{physical,practice,kb},'physical',true);
+          if(dealt!==null)event('physical',a,b,physical);
+        },({owner,practice},b,effect)=>{
+          const a=units[owner];
+          if(g.hit(a,b,effect.damage,{practice,kb:0,stun:effect.stun},'skill',true)!==null)
+            event('reaction',a,b,effect.type);
+        });
       if (g.shots.length) g.shots = g.shots.filter(fly);
       history?.capture(g);
       const alive = new Set(units.filter((u) => !u.dead).map((u) => u.team));
@@ -304,6 +328,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       }
     }
   } finally {
+    physics.dispose();
     g.dispose();
   }
   const result = {
@@ -387,6 +412,7 @@ function round(spec, cat, recording, selectTarget, profile) {
       map: map.snapshot(),
       roster,
       events,
+      ...(bodyEvents.length && {bodyEvents}),
       result,
       keys: history.keys,
       frames: history.frames,

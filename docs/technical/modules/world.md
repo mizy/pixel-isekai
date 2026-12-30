@@ -16,6 +16,39 @@
 
 `buildings/`、`chunks/`、`collision/`、`collision/broadphase/`、`collision/narrowphase/`、`dungeons/`、`exploration/`、`generation/`、`navigation/`、`regions/`、`simulation/`、`spatial/`、`spatial/grid/`、`spatial/queries/`、`spatial/visibility/`、`streaming/`、`strongholds/`、`terrain/`、`time/`、`weather/`。仅供本领域内部组织实现。
 
+## 场景物理与组件
+
+`createPhysicsScene<Target, Credit>(capacity)` 通过 `src/world/index.ts` 创建。每个场景有自己的时钟、代际池、组件列、冷状态表、网格和订阅。`EntityId` 是原始只读令牌。序号仅供同场景画面和回放关联，伪造对象、已退场令牌、其他场景的同号令牌均无效。`spawn` 容量不足返回 `null`。`get` 和 `read` 返回冻结的值，不向外提供列、槽位或写权限。
+
+```text
+模板 → spawn → 静置 ── impulse / 质量 ──→ 飞行 ── 首次接触 → 退场
+                  ↑                      │                   │
+                  └──── 落地，可再施力 ───┘           受击体或物体结算
+                  │
+                  ├─ expose → 湿润、冻结、点燃、导电
+                  └─ 耐久耗尽、落地超时、remove、dispose → 回收
+```
+
+```ts
+const scene = createPhysicsScene<Enemy, Credit>(32)
+const off = scene.on(event => record(event))
+const crate = scene.spawn(BODIES.crate, { x: 180, y: 100 })
+if (crate) scene.expose(crate, 'fire', credit)
+const stone = scene.spawn(BODIES.stone, { x: 120, y: 100 })
+if (stone) scene.impulse(stone, { x: 180, y: 0, z: 108 }, credit)
+scene.advance(STEP_SECONDS, { actors, blocked, eligible, settle, area })
+off()
+scene.dispose()
+```
+
+- `components.ts` 以 `memory.createPool` 和 `createCpuArena` 保存位置、速度、质量、半径和重力。运动、落地寿命、耐久与材质状态按需挂接。运动对象落地后保留 24 秒，再次施力会取消超时。没有施力的场景初始物体留到清场或毁坏。
+- `physics.ts` 在场景内累计秒数并按 60 Hz 调度。游戏和仿真逐步交付当前步的起止受击体。一次批量推进只适用于静态宿主或每步路径相同的情况。每步先冻结候选路径，空间网格初筛后按稳定顺序对相对运动做球体扫掠。地面和墙面优先拦截。投射物由原持有者比较地形、物体和角色中的最早接触点。物体不改地形和寻路。
+- `ballistics.ts` 在地面坐标之外保留向上为正的高度 `z`。抛物线按固定步弦段求首次交点，再在接触时刻取双方速度。默认重力 360 px/s² 时，单条抛物线每步最大弦高差 0.0125 px。墙体查询沿路径每 ≤1 px 检查中心与四个边缘点。现有二维弹道取 `y-z` 投影。
+- `trace(from, to)` 返回最早接触的只读凭据，`strike` 只接受当前场景签发且未消费的原凭据。持续突进调用 `rush`，传入实际前后位置和碰撞体，对沿途每个新进入的表面结算一次。
+- `impact.ts` 令 `u` 为正的相对法向速度，`m` 为物体质量，`k` 为材质传递率。基础伤害为 `min(32, round(8 m k (u/180)² × 部位倍率))`，头部 1.5、其余 1。水平击退为 `min(14, 7 m k u/180) × 水平法线长度`。无正向闭合速度不造成冲击。角色护甲、免疫、地形限制在原战斗路径处理。
+- `reactions.ts` 以材质加当前状态判断响应。燃烧每 30 步损耗 2 点，共四次。水令燃烧熄灭，冻结持续 180 步，受撞时消耗冰层并使本次耐久损耗翻倍。破罐溅水及导电相邻距离为 36 px。一次放电有独立波次号和已访问集合，墙体隔断传播。`area` 交付波次，目标去重和扣血归战斗。
+- `on/off` 和退订函数只作用于当前实例。`BodyEvent` 的 `created / impulse / rest / impact / reaction / destroyed / expired` 对应已提交的物体变化，`impact` 表示飞行物接触并退场。角色是否实际扣血看战斗命中通知。重入推进无效，销毁清空订阅与临时状态。
+
 ## 运行时调用
 
 createTargetGrid 建立仅含中心点的派生索引。查询按最大半径扩展扫掠范围，contactTime 复核接触时间，同一时刻按稳定 ID 排序。visibleDecorations 只生成可见景物，按脚底深度交给图形层。

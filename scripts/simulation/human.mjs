@@ -52,6 +52,7 @@ function sample(g, a, m) {
       x: b.x,
       y: b.y,
       kind: b.kind,
+      launchT:b.launchT,
       hp: b.hp,
       maxHp: b.maxHp,
       shield: b.shield,
@@ -93,6 +94,7 @@ function sample(g, a, m) {
     enemies,
     zones,
     shots,
+    prop:g.physics?.observe(a,g.collision.isSolidAt),
     allies: squadSnapshot(g, a, visible),
     parried: a.meta.parry?.until >= g.clock ? a.meta.parry.id : null,
   });
@@ -232,10 +234,19 @@ function plan(g, a, m, frame) {
   else if (!present && guard) next = { action: 'bait', dx: 0, dy: 0 };
   else if (!present && punish && canHit) next = { action: 'attack', dx: 0, dy: 0 };
   else if (!present && b) {
-    const leap = leapPlan(g, a, b, reach, risk);
-    const cast = leap ? undefined : offense(a, b, distance(a, b), reach);
-    if (leap) next = leap;
-    if (cast) next = { action: cast, dx: 0, dy: 0 };
+    // Free, reachable objects compete with closing for a melee strike.
+    // Defending, completing a combo and obeying formation have priority.
+    const sample=frame.prop;
+    const use=sample && !canHit && !a.shield && !a.buffered && a.recoverT<=1/D.SIMULATION_HZ &&
+      g.physics.observe(a,g.collision.isSolidAt)?.id===sample.id &&
+      g.physics.planProp(sample,b,g.collision.isSolidAt);
+    if(use && use.damage>=4)next={action:use.action,dx:0,dy:0};
+    else {
+      const leap = leapPlan(g, a, b, reach, risk);
+      const cast = leap ? undefined : offense(a, b, distance(a, b), reach);
+      if (leap) next = leap;
+      if (cast) next = { action: cast, dx: 0, dy: 0 };
+    }
   }
   const reason =
     move && next.action === move.reason
@@ -272,6 +283,7 @@ function plan(g, a, m, frame) {
       },
     };
   }
+  if(next.action==='kick'||next.action==='throw')return {action:next.action,aim:b};
   if (next.action === 'jump') return { action: 'jump', aim: b };
   if (next.action === 'rewrite' || a.skillSlots.includes(next.action))
     return { action: next.action, aim: b, x: m.dx, y: m.dy, hold: m.hold };
@@ -293,6 +305,7 @@ function ready(a, id) {
 export function offense(a, b, d, reach) {
   if (!b || a.attackT > 0 || a.buffered) return;
   if (a.tactic && a.combo && d <= reach) return;
+  if (ready(a, 'stone') && d>=35 && d<=80) return 'stone';
   if (ready(a, 'frost') && d < D.FROST_RADIUS) return 'frost';
   if (ready(a, 'rewrite') && !a.barrierT && d < 65) return 'rewrite';
   if (ready(a, 'jump_slash') && d > reach && d < 86) return 'jump_slash';

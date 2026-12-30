@@ -125,6 +125,7 @@ type Gesture = Readonly<{
   clothing?: FramePose['clothing'];
   sprint: boolean;
   jump?: number;
+  kick?: number;
   dash?: FramePose['dir'];
   defense?: FramePose['defense'];
   castFrame?: FramePose['castFrame'];
@@ -159,6 +160,7 @@ export function battlePose(p: CombatFrame, cues: Gesture): FramePose {
     moving: p.moving,
     sprint: p.moving && cues.sprint,
     jump: cues.jump,
+    ...(cues.kick!==undefined && {kick:cues.kick}),
     defense,
     dash: !!cues.dash && defense?.kind !== 'dodge',
     cast: sampleHeroCast(p.castT, pending?.t, pending?.windup),

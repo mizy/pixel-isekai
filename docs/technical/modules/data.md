@@ -20,6 +20,10 @@ ACTION_SAMPLING 的 walkCycle 和 runCycle 定义左右脚各迈一步的世界�
 
 `animations/`、`audio/`、`balance/`、`buildings/`、`characters/`、`dialogues/`、`effects/`、`equipment/`、`items/`、`maps/`、`monsters/`、`quests/`、`recipes/`、`schemas/`、`shops/`、`skills/`。仅供本领域内部组织实现。
 
+## 物体模板与材质
+
+`balance/physics.ts` 定义 `BODIES`、`MATERIALS`、重力和动作时长，`maps/places.ts` 的 `WORLD_PROPS` 只提供模板键和脚点。`portable` 允许外力发射，`durability` 允许受损，`wet`、`charged` 和 `splash` 定义初始状态及破裂效果。相同外观可以配不同质量或材质，伤害不读取外观名。新增内容先复用组件，特殊行为再由对应所有者提供协议。
+
 ## 当前定义表
 
 `createCatalog(rows)` 校验稳定 ID 与 references 构成的有向无环依赖。重复、空 ID、未知目标和环导致整表拒绝。输入与查询结果均复制，供初始化或低频查询。领域将热数据一次性提取到自有列。此协议尚未替换旧版全部配置表。

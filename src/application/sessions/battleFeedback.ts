@@ -3,12 +3,13 @@ import type { monsterImpact } from '../../combat';
 
 export type DamageEvent = Readonly<
   {
+    readonly physical?: import('../../world').PhysicalHit;
     readonly flourish?: ReturnType<typeof weaponFlourish>;
     readonly surface: ReturnType<typeof import('../../data').contactSurface>;
     readonly x: number;
     readonly y: number;
     readonly dmg: number;
-    readonly source: 'sword' | 'fire' | 'ice' | 'skill';
+    readonly source: import('../../combat').DamageSource;
   } & Omit<ReturnType<typeof monsterImpact>, 'displacement' | 'defeat' | 'stunT' | 'hurtT' | 'flashT'>
 >;
 export type DamageListener = (event: DamageEvent) => void;
@@ -27,16 +28,16 @@ export function present(effect: () => void): void {
 export function contactFeedback(
   e: Pick<
     DamageEvent,
-    'source' | 'surface' | 'crit' | 'sound' | 'x' | 'y' | 'arcOffset' | 'radius' | 'arcColor' | 'color'
+    'physical' | 'source' | 'surface' | 'crit' | 'sound' | 'x' | 'y' | 'arcOffset' | 'radius' | 'arcColor' | 'color'
   >,
 ) {
   const audio =
-    e.source === 'sword'
+    e.source === 'sword' || e.source === 'physical'
       ? ({ kind: 'contact', ...e.surface, heavy: e.sound === 'heavy', critical: e.crit } as const)
       : e.sound;
   const arc = {
-    x: e.x,
-    y: e.y - e.arcOffset,
+    x: e.physical?.point.x ?? e.x,
+    y: (e.physical?.point.y ?? e.y) - e.arcOffset,
     angle: 0,
     radius: e.radius,
     sweep: 0,

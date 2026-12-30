@@ -80,6 +80,7 @@ export interface SnapshotProjectile {
 }
 
 export interface SceneSnapshot {
+  readonly props?: readonly import('../../world').BodyView[];
   /** Already copied and frozen by the query owner. */
   readonly battleParticles?: BattleParticles;
   readonly paperExit?: PaperExit;
@@ -93,6 +94,7 @@ export interface SceneSnapshot {
 }
 
 export interface SceneSnapshotSource {
+  readonly props?: readonly import('../../world').BodyView[];
   /** Already copied and frozen by the query owner. */
   readonly battleParticles?: BattleParticles;
   readonly paperExit?: PaperExit;
@@ -225,6 +227,7 @@ function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapsho
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({
+    ...(source.props?.length && {props:Object.freeze(source.props.map(s=>Object.freeze({...s})))}),
     ...(source.paperExit && {paperExit:Object.freeze({...source.paperExit})}),
     ...(source.battleParticles && { battleParticles: source.battleParticles }),
     sceneId: source.sceneId,

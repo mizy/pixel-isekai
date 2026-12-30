@@ -1,7 +1,9 @@
 import { SPELL_EFFECTS } from '../../data';
 import type { SkillPoint } from '../skills/strikes';
 
+export type DamageSource = 'sword' | 'fire' | 'ice' | 'skill' | 'physical';
 export type ImpactOptions = Readonly<{
+  physical?: import('../../world').PhysicalHit;
   crit?: boolean;
   heavy?: boolean;
   color?: string;
@@ -38,20 +40,20 @@ export function shellDamage(target: ShellTarget, attacker: SkillPoint, damage: n
 
 export function monsterImpact(
   target: SkillPoint & Readonly<{ kind: string; role?: string; stunT?: number }>,
-  attacker: SkillPoint, source: 'sword' | 'fire' | 'ice' | 'skill', opts: ImpactOptions, lethal: boolean,
+  attacker: SkillPoint, source: DamageSource, opts: ImpactOptions, lethal: boolean,
 ) {
   const crit = opts.crit === true;
   const king = target.kind === 'goblin_king';
   const kb = target.role === 'tide' ? Math.min(6, opts.kb ?? 4) : (opts.kb ?? 7);
-  const element = source === 'skill' || source === 'sword' ? undefined : SPELL_EFFECTS[source].impact;
+  const element = source === 'fire' || source === 'ice' ? SPELL_EFFECTS[source].impact : undefined;
   const color = crit ? '#ffe45c' : element?.color ?? (source === 'skill' ? (opts.color ?? '#dffcff') : '#ffffff');
   return {
     hurtT: 0.24, flashT: crit ? 0.2 : 0.16, crit,
     sound: crit ? 'crit' : opts.heavy ? 'heavy' : 'hit',
     color, scale: crit ? 1.3 : opts.heavy ? 1.15 : 1,
-    textOffset: king ? 66 : 34, arcOffset: king ? 30 : 11,
+    textOffset: king ? 66 : 34, arcOffset: opts.physical?.point.z ?? (king ? 30 : 11),
     radius: crit ? 25 : opts.heavy ? 21 : 14,
-    arcColor: element?.arc ?? (crit ? '#ffdb44' : '#68dfff'),
+    arcColor: opts.physical ? '#fad595' : element?.arc ?? (crit ? '#ffdb44' : '#68dfff'),
     burstColor: element?.frost ? '#97dcff' : target.kind === 'slime' ? '#9af0a0' : target.kind === 'eraser' ? '#d9dcf0' : '#c0e08a',
     particles: crit ? 10 : opts.heavy ? 9 : 5,
     displacement: king ? null : push(attacker, target, kb),
@@ -106,7 +108,12 @@ export function resolveMonsterHit(
   target: ShellTarget & Parameters<typeof monsterImpact>[0] & {readonly hp:number},
   attacker: SkillPoint, source: Parameters<typeof monsterImpact>[2], raw: number, options: ImpactOptions,
 ) {
-  const { amount, guarded } = source === 'sword' ? shellImpact(target, attacker, raw) : { amount: raw };
-  const impact = monsterImpact(target, attacker, source, options, target.hp <= amount);
+  // Guard facing and push follow the incoming object even when its owner
+  // has moved behind the target or left the scene during flight.
+  const normal = options.physical?.normal;
+  const from = normal ? {x:target.x-normal.x,y:target.y-normal.y} : attacker;
+  const { amount, guarded } = source === 'sword' || normal ? shellImpact(target, from, raw) : { amount: raw };
+  const opts = normal && guarded ? {...options,kb:(options.kb ?? 0)/2} : options;
+  const impact = monsterImpact(target, from, source, opts, target.hp <= amount);
   return { amount, impact: guarded === undefined ? impact : { ...impact, guarded } };
 }

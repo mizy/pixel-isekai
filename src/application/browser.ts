@@ -295,7 +295,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   document.body.classList.toggle('touch', isTouchDevice);
   fitCanvas();
-
   const heldTouchKeys = new Map<TouchButtonId, string[]>();
   let touchControls: TouchControlHandle | null = null;
   function cancelInput() {
@@ -310,9 +309,10 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
         heldTouchKeys.set(id, [...keys]);
         if (keys.length) input.pressVirtual(...keys);
       },
-      onUp: (id) => {
+      onUp: (id, cancelled) => {
         const keys = heldTouchKeys.get(id) ?? [];
-        if (keys.length) input.releaseVirtual(...keys);
+        if (cancelled && id === 'interact') input.cancelVirtual(...keys);
+        else input.releaseVirtual(...keys);
       },
       onAxis: (x, y) => input.setAxis(x, y),
     }, CONTROL_ICONS);

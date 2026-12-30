@@ -1,3 +1,4 @@
+import { LAUNCH_TIME } from '../../data';
 import { ELITE_STRIKE, KING_TIMING, isKingCue, wildKind } from '../../data';
 import { createMonsterActions, isKnightHit, type MonsterActions } from './actions';
 import type { Monster } from '../../data';
@@ -88,7 +89,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
           (displacement && (!Number.isFinite(displacement.dx) || !Number.isFinite(displacement.dy)))) return null;
       const scope = actions(monster);
       if (!scope || !scope.finishHit(displacement, stunT, collision, previous)) return null;
-      if (mode.launch && stunT && previous>amount) pool.row(monster).launchT=.55;
+      if (mode.launch && stunT && previous>amount) pool.row(monster).launchT=LAUNCH_TIME;
       scope.receiveHit({ hurtT, flashT, crit, guarded:mode.guarded });
     }
     const hp = previous - amount;

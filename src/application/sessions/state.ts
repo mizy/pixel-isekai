@@ -3,7 +3,7 @@ import { createDrops } from '../../loot';
 import { createPages } from './pages';
 import { createActiveArea } from './activeArea';
 import { createOccupation } from '../../world';
-import { createBattleActions, createFlight, createCasting } from '../../combat';
+import { createBattlePhysics, createBattleActions, createFlight, createCasting } from '../../combat';
 import { createCamera } from '../../graphics';
 import { createGarden, createResidents } from '../../characters';
 import { createMenuFocus } from '../../ui';
@@ -174,6 +174,8 @@ export function initialState(
     monsters: [] as Monster[],
     drops,
     get pickups() { return drops.read(); },
+    physicsOwner: 0,
+    physics: createBattlePhysics<Monster, Readonly<{owner:number; practice?:import('../../progression').PracticeAction}>>(),
     flight: createFlight(),
     get projectiles() { return this.flight.read(); },
     disposePlayer: actors.dispose,

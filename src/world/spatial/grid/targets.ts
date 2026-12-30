@@ -91,6 +91,14 @@ export function createTargetGrid(cellSize = 64) {
     visitSweep(buckets, cell, maxRadius, start, end, visit);
     return t === Infinity ? null : { id, t };
   }
+  // Return a superset for custom narrow phases (3D, varying radii, motion).
+  // Every centre lives in exactly one cell. The caller owns the scratch list.
+  function candidates(start: Point, end: Point, extra: number, result: number[]) {
+    result.length = 0;
+    visitSweep(buckets, cell, maxRadius + extra, start, end, bucket => {
+      if (bucket) for (const item of bucket) result.push(item.id);
+    });
+  }
   function collisionView() {
     const cells = Array.from(buckets.values(), (bucket) => {
       const x = cell(bucket[0].x) * cellSize;
@@ -103,5 +111,5 @@ export function createTargetGrid(cellSize = 64) {
     });
     return Object.freeze({ cellSize, cells: Object.freeze(cells), candidates: Object.freeze(candidates) });
   }
-  return Object.freeze({ add, begin, update, end, first, clear, collisionView });
+  return Object.freeze({ add, begin, update, end, first, candidates, clear, collisionView });
 }

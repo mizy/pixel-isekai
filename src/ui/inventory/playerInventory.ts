@@ -58,7 +58,7 @@ export function inventorySkillRow(
   icon: number,
   cost: string,
   desc: string,
-  extra: { id?: string; kind?: 'basic' | 'active' | 'passive'; equippedSlot?: number } = {},
+  extra: { upgradeHint?:string; id?: string; kind?: 'basic' | 'active' | 'passive'; equippedSlot?: number } = {},
 ): InventoryView['skills'][number] {
   const { rank, locked, maxRank, points } = skill;
   return {
@@ -193,18 +193,27 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
   const ward = facts.skill('ward');
   const step = facts.skill('step');
   const wardBonus = (0.3 + ward.rank * 0.25).toFixed(2);
-  const activeRow = (id: ActiveSkillId, desc: string): InventoryView['skills'][number] => {
+  const rankOf = (id: ActiveSkillId): number => facts.skillRank(id);
+  // Keep text with the selected skill. Adding or moving a slot must not give
+  // another technique's upgrade preview (or an undefined label).
+  const hints = {
+    jump_slash: '落地伤害 +3',
+    starlight: rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
+    gust: '路径伤害 +2', crescent: '伤害 +4 · 范围 +6px',
+    parry: '盾反伤害 +4', dodge: '冷却缩短 0.2 秒',
+    frost: '伤害 +2 · 冻结 +0.2 秒', stone: '冷却缩短 0.2 秒',
+  } satisfies Record<Exclude<ActiveSkillId,'rewrite'|'fire'>,string>;
+  const activeRow = (id: Exclude<ActiveSkillId,'rewrite'>, desc: string): InventoryView['skills'][number] => {
     const def = ACTIVE_SKILL_BY_ID[id];
     const slot = facts.skillSlots.indexOf(id);
     const cost = slot >= 0 ? `槽${slot + 1} ${SKILL_SLOT_LABELS[slot]} · ${def.mp} MP` : `未装备 · ${def.mp} MP`;
     return inventorySkillRow(facts.skill(ACTIVE_SKILL_RANK_KEY[id]), def.name, def.icon, cost,
       (id==='jump_slash'||id==='crescent') ? def.unlockHint+' · '+desc : desc, {
       id,
-      kind: 'active',
+      kind: 'active', upgradeHint:id==='fire' ? `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}` : hints[id],
       equippedSlot: slot,
     });
   };
-  const rankOf = (id: ActiveSkillId): number => facts.skillRank(id);
   const damage = (id: Parameters<typeof strikePower>[0]) => strikePower(id, rankOf(id), p.level, weapon?.atkBonus,facts.growth);
   const skills: InventoryView['skills'] = [
     inventorySkillRow(
@@ -217,7 +226,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
         : facts.equipment.sheathed
           ? '武器已卸下，前往装备页重新装备'
           : '先在格伦处购置学徒短剑（12 金币）',
-      { kind: 'basic', equippedSlot: -1 },
+      { kind: 'basic', equippedSlot: -1, upgradeHint:`攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}` },
     ),
     activeRow(
       'fire',
@@ -247,7 +256,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       5,
       wardUnlocked ? '被动 · 已觉醒' : '觉醒 Lv.2 解锁',
       wardUnlocked ? `受击无敌 +${wardBonus}s（每点 +0.25s）` : '觉醒度 Lv.2 解锁（受击无敌 +0.3s）',
-      { kind: 'passive', equippedSlot: -1 },
+      { kind: 'passive', equippedSlot: -1, upgradeHint:'无敌 +0.25 秒' },
     ),
     inventorySkillRow(
       step,
@@ -255,12 +264,13 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       11,
       'Shift · 无消耗',
       `移动/疾行 +${Math.round(55 + step.rank * 6)}%（每点 +6%）`,
-      { kind: 'passive', equippedSlot: -1 },
+      { kind: 'passive', equippedSlot: -1, upgradeHint:'疾行 +6%' },
     ),
     activeRow('parry', '短按 0.2 秒挡一次，近身反击 ' + damage('parry') + ' 伤害。长按举盾减伤 65%，松开解除。冷却 2 秒。'),
     activeRow('dodge', '按方向闪避，静止后撤。无敌 0.3 秒，不攻击。冷却 ' + facts.skillCooldown('dodge').toFixed(1) + ' 秒。'),
     activeRow('frost', p.level < 3 ? '角色 Lv.3 解锁 · 冻结周围敌人' :
       `近身群体 ${damage('frost')} 伤害 · 冻结 ${frostDuration(rankOf('frost')).toFixed(1)} 秒 · 首领免冻 · 冷却 ${facts.skillCooldown('frost')} 秒`),
+    activeRow('stone', `中距打头 · 落石可踢 · 冷却 ${facts.skillCooldown('stone')}s`),
   ];
   const readHint =
     facts.panelTab === 0 && facts.items.scroll > 0
@@ -281,17 +291,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     attributes:equipmentAttributes(facts.equipment.kit,weapon),
     growth:facts.growth,
     relicSet: facts.relicSet,
-    preview: [
-      `攻击 ${facts.swordDamage} → ${facts.swordDamage + 2}`,
-      `伤害 ${facts.fireballDamage} → ${facts.fireballDamage + 2}`,
-      '落地伤害 +3',
-      rankOf('starlight') === 1 ? '伤害 +3 · 护盾 +1' : '震退伤害 +3',
-      '路径伤害 +2',
-      '伤害 +4 · 范围 +6px',
-      '无敌 +0.25 秒',
-      '疾行 +6%',
-      '盾反伤害 +4', '冷却缩短 0.2 秒', '伤害 +2 · 冻结 +0.2 秒',
-    ][facts.skillSel],
+    preview: skills[facts.skillSel]?.upgradeHint,
     items: allItems.filter((it) => it.count > 0),
     skills,
     brush:{ learned:facts.rewriteUnlocked, mp:ACTIVE_SKILL_BY_ID.rewrite.mp,

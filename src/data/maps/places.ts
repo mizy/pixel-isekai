@@ -2,6 +2,15 @@ import { freezeData } from '../schemas/catalog';
 // 真实比例世界坐标（单位：格；1 格 = 8m；每页 96×96 格，世界 4×4 页 = 384×384 格）
 import type { Building } from '../characters/actors';
 
+// Optional physical props at the eastern fields, in world pixels. They never
+// alter the underlying map, navigation mesh, quests, or old save positions.
+export const WORLD_PROPS = freezeData([
+  {kind:'stone', x:3148, y:2504},
+  {kind:'stone', x:3040, y:2640},
+  {kind:'crate', x:3100, y:2640},
+  {kind:'jar', x:3100, y:2670},
+  {kind:'coil', x:3100, y:2700},
+] as const satisfies readonly import('../balance/physics').BodyPlacement[]);
 export const TILE_METERS = 8;
 export const PAGE_TILES = 96;
 export const MAP_PAGES = 4;
