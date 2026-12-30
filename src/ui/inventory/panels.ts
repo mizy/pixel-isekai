@@ -153,16 +153,21 @@ export function drawInventoryPanel(c: CanvasRenderingContext2D, a: Assets, v: In
       p.fill(x+5,y+h-3,w-10,2,j.foil);
       p.fill(x+w/2-2,y+h-5,4,4,j.foil);
     }
-    p.icon([15, 2, 4, 14, 17][i], x + 7, 18, 1);
-    p.label(s, x + 28, 19, 12, on ? j.foil : muted);
+    p.icon([15, 2, 4, 14, 17][i], x + 5, 18, 1);
+    p.label(s, x + 25, 19, 12, on ? j.foil : muted);
   });
-  p.icon(3, 342, 7, 1);
-  p.label(String(v.weaponBudget?.coin ?? 0), 363, 8, 11, j.foil);
-  p.icon(1, 342, 26, 1);
-  p.label(String(v.hero?.ink ?? 0), 363, 27, 11, j.pale);
-  p.fill(406,12,1,26,'#ffffff44');
+  // Keep both counters on the tab centreline, including the six-digit inventory cap.
+  const counter = (x:number, icon:number, amount:number, color:string) => {
+    const text=String(amount);
+    const size=text.length>5?9:text.length===5?10:11;
+    p.icon(icon,x,18,1);
+    p.label(text,x+17,Math.round(26-size/2),size,color);
+  };
+  counter(296,3,v.weaponBudget?.coin??0,j.foil);
+  counter(350,1,v.hero?.ink??0,j.pale);
+  p.fill(405,14,1,24,'#ffffff44');
   const [x, y, w, h] = A.close;
-  p.label('×', x + w / 2, y + (h - 22) / 2, 22, j.ink, 'center');
+  p.label('×', x + w / 2, y + (h - 22) / 2 - 3, 22, j.ink, 'center');
   if (v.tab === 0) drawBag(p, v);
   if (v.tab === 1) skills(p, v);
   if (v.tab === 2) {

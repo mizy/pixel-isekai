@@ -51,7 +51,7 @@ try{
     const beforeSkills=await skills();
     assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.buildInventory().skills.some(s=>s.id==='rewrite')),false);
     await snap('skills');
-    await tap(302,26);
+    await tap(275,26);
     await snap('brush');
     await tap(354,150);
     assert.equal((await read()).tone,'shelter');
@@ -70,7 +70,7 @@ try{
     const confirm=async(x,y)=>{await tap(x,y);await tap(343,125)};
     await tap(354,150);await open();await confirm(303,185);
     assert.equal((await read()).A,'shelter');
-    await tap(302,26);await tap(425,204);await open();await confirm(405,185);
+    await tap(275,26);await tap(425,204);await open();await confirm(405,185);
     assert.equal((await read()).B,'bind');
     await snap('sets');
     await page.evaluate(()=>{window.writeNormally=Storage.prototype.setItem;
@@ -133,6 +133,18 @@ try{
         assert.deepEqual(await state(),[id,'crescent',false,true]);
       }
     }
+    await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      g.inventory.grant({coin:999999-g.items.coin,ink:999999-g.items.ink});
+    });
+    await tap(275,26);
+    await snap('caps');
+    assert.deepEqual(await page.evaluate(()=>{
+      const g=window.__pixelIsekai.game;
+      return [g.panelTab,g.items.coin,g.items.ink];
+    }),[4,999999,999999]);
+    await tap(442,26);
+    assert.equal((await read()).mode,'play');
     assert.deepEqual(errors,[]);
     console.log(width,JSON.stringify({active,changed,errors}));
   }catch(e){console.error(await read().catch(()=>null),errors);await snap('fail');throw e}

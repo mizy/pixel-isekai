@@ -63,7 +63,7 @@ test('角色成长只读，点击旧加点区与按旧快捷键不消耗技能�
 });
 
 test('独立画笔页触摸或按数字只切换画法，普通技能页只动三槽',()=>{
-  assert.deepEqual(tap({},300,25,1),[{kind:'tab',tab:4,index:0}]);
+  assert.deepEqual(tap({},267,25,1),[{kind:'tab',tab:4,index:0}]);
   const key=(tab,k)=>inventoryIntents({tab,index:0,skills:10,hasScroll:false},{pressed:id=>id===k});
   for(const [i,tone] of ['neutral','shelter','bind'].entries()){
     const [x,y]=INV_UI.brush(i);

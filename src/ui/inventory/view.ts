@@ -131,7 +131,7 @@ export const INV_UI = Object.freeze({
   ph: 262,
   tabCount: 5,
   brush: (i: number): Rect => [215, 74 + i * 53, 248, 48],
-  tab: (i: number): Rect => [10 + i * 65, 7, 64, 39],
+  tab: (i: number): Rect => [10 + i * 57, 7, 56, 39],
   close: [405, 7, 64, 39],
   filter: (i: number): Rect => [12 + i * 46, 47, 45, 39],
   cell: (i: number): Rect => [12 + (i % 5) * 46, 86 + Math.floor(i / 5) * 46, 44, 44],
