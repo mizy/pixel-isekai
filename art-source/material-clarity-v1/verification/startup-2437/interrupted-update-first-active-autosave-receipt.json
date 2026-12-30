@@ -1,0 +1,63 @@
+{
+  "scope": "local exact production build, controlled release labels and one optional HTTP fault, actual touch and save parity",
+  "stages": [
+    {
+      "label": "initial delayed optional resource",
+      "titleMs": 2897,
+      "touchReadyMs": 12014,
+      "workerControlMs": 4630.899999976158,
+      "firstMove": {
+        "before": [
+          2568,
+          2616
+        ],
+        "after": [
+          2571.2000000000007,
+          2616
+        ]
+      },
+      "cacheKeys": [
+        "pixel-isekai:http%3A%2F%2F127.0.0.1%3A65521%2Fpixel-isekai%2F:shell-one"
+      ],
+      "renderer": "webgpu"
+    },
+    {
+      "label": "single rug HTTP404 during update",
+      "worker": {
+        "states": [
+          "installing",
+          "redundant"
+        ],
+        "oldControllerSame": true
+      },
+      "cacheKeys": [
+        "pixel-isekai:http%3A%2F%2F127.0.0.1%3A65521%2Fpixel-isekai%2F:shell-one"
+      ],
+      "serverFaultCount": 1
+    }
+  ],
+  "serverProof": [
+    {
+      "release": "one",
+      "fault": false,
+      "delay": 2000,
+      "time": 1798607893307,
+      "path": "/pixel-isekai/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp"
+    },
+    {
+      "release": "one",
+      "fault": false,
+      "delay": 2000,
+      "time": 1798607895722,
+      "path": "/pixel-isekai/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp"
+    },
+    {
+      "release": "two",
+      "fault": true,
+      "delay": 0,
+      "time": 1798607905292,
+      "path": "/pixel-isekai/assets/ai/interiors/morningstar-guild/guild_rug_map_v1.webp"
+    }
+  ],
+  "errors": []
+}

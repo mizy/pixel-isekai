@@ -13,13 +13,15 @@ if(!oldRoot||!newRoot||!output)throw Error('usage: node tests/e2e/dot-startup-pa
 const old=await preview({root:oldRoot,base:'/pixel-isekai/',preview:{host:'127.0.0.1',port:0,open:false}});
 const neu=await preview({root:newRoot,base:'/pixel-isekai/',preview:{host:'127.0.0.1',port:0,open:false}});
 const rows=[];
+const profile=process.env.DOT_STARTUP_NETWORK??'local',repeats=Number(process.env.DOT_STARTUP_REPEATS??3);assert.ok(['local','10mbps-80ms'].includes(profile)&&Number.isInteger(repeats)&&repeats>=1&&repeats<=6);
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try {
- for(let repeat=0;repeat<3;repeat++)for(const [label,server] of (repeat%2?[['candidate',neu],['baseline',old]]:[['baseline',old],['candidate',neu]])){
+ for(let repeat=0;repeat<repeats;repeat++)for(const [label,server] of (repeat%2?[['candidate',neu],['baseline',old]]:[['baseline',old],['candidate',neu]])){
   const url=new URL('/pixel-isekai/',server.resolvedUrls.local[0]).href;
   const context=await browser.newContext({viewport:{width:568,height:320},hasTouch:true,isMobile:true});
   const page=await context.newPage();
-  await page.addInitScript(()=>performance.setResourceTimingBufferSize(5000));
+  let net;if(profile==='10mbps-80ms'){net=await context.newCDPSession(page);await net.send('Network.enable');await net.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:1250000,uploadThroughput:625000,connectionType:'cellular4g'});}
+  await page.addInitScript(()=>{performance.setResourceTimingBufferSize(5000);window.__dotWorkerControlledMs=null;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(navigator.serviceWorker.controller&&window.__dotWorkerControlledMs===null)window.__dotWorkerControlledMs=performance.now();});if(navigator.serviceWorker.controller)window.__dotWorkerControlledMs=performance.now();});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
   const now=()=>performance.now();
   const stats=()=>page.evaluate(()=>{
@@ -50,10 +52,12 @@ try {
   const coldMove=await move();const coldControllableMs=Math.round(now()-inputStart);
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:120000});
   const cacheNames=await page.evaluate(()=>caches.keys());
+  const workerControlMs=await page.evaluate(()=>window.__dotWorkerControlledMs);assert.ok(workerControlMs!==null);
+  if(net){await net.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});await net.detach();}
   const ts=now();await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});await ready();const warmMs=Math.round(now()-ts),warm=await stats();assert.ok(warm.serviceWorker);
   const tt=now();await page.keyboard.press('Enter');await mode('play');const warmMove=await move();const warmControllableMs=Math.round(now()-tt);
   assert.deepEqual(errors,[]);
-  const result={label,repeat,width:568,coldMs,coldControllableMs,cold,coldMove,warmOfflineMs:warmMs,warmControllableMs,warm,warmMove,cacheNames,errors};
+  const result={label,repeat,width:568,profile,coldMs,coldControllableMs,workerControlMs,cold,coldMove,warmOfflineMs:warmMs,warmControllableMs,warm,warmMove,cacheNames,errors};
   rows.push(result);console.log(label,repeat,'cold',coldMs,'warm',warmMs,'moves',coldMove.latencyMs,warmMove.latencyMs,'monsters',cold.monsters);
   writeFileSync(output,JSON.stringify(rows,null,2)+'\n');
   await context.close();

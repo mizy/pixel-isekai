@@ -6,6 +6,8 @@
 
 本图只表达系统组成和依赖。每个一级系统下列出二级模块。五色完成度、优先级和验收条件统一见[执行清单](pixel-isekai-todo.md)。普通怪和首领按真实遭遇验收，图集数量单独统计。
 
+制作新内容时，从[游戏内容生产技能](../../.agents/skills/pixel-content-production/SKILL.md)进入。[生产架构与工具选择](../../.agents/skills/pixel-content-production/references/architecture.md)说明美术工厂、共享规则、正式游戏、无渲染仿真和验收工具如何协作。
+
 ## 玩家路径
 
 ```text
