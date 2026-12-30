@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "forest_giant_goblin",
+      "name": "森林巨哥布林",
+      "type": "creature",
+      "project": "art-source/creatures/forest_giant_goblin/creature.json",
+      "image": "art-source/creatures/forest_giant_goblin/parts.png",
+      "focus": "elite_attack",
+      "kind": "forest_giant_goblin"
+    },
+    {
+      "id": "slime_king",
+      "name": "史莱姆王",
+      "type": "creature",
+      "kind": "slime_king",
+      "project": "art-source/creatures/slime_king/creature.json",
+      "image": "art-source/creatures/slime_king/parts.png",
+      "focus": "attack"
+    }
+  ]
+}

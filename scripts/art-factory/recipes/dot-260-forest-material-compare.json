@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "original-giant",
+      "name": "森林巨哥布林",
+      "type": "creature",
+      "kind": "forest_giant_goblin",
+      "project": "art-source/creatures/forest_giant_goblin/source/creature-pre-small-screen-v1.json",
+      "image": "art-source/creatures/forest_giant_goblin/source/parts-pre-small-screen-v1.png",
+      "focus": "elite_attack"
+    },
+    {
+      "id": "candidate-giant",
+      "name": "森林巨哥布林",
+      "type": "creature",
+      "kind": "forest_giant_goblin",
+      "project": "art-source/creatures/forest_giant_goblin/creature.json",
+      "image": "art-source/creatures/forest_giant_goblin/source/parts-forest-material-v1.png",
+      "focus": "elite_attack"
+    }
+  ]
+}

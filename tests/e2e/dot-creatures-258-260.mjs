@@ -17,9 +17,10 @@ await withCreaturePreview(async ({browser,server}) => {
  for(const [width,height] of [[844,390],[568,320]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
   try{
-   const requests=await installAtlasProbe(page,'bandit_leader',native,broken,selected.map(([id])=>id));
+   const requests=await installAtlasProbe(page,process.env.DOT_MATERIAL_SUBJECT??'bandit_leader',native,broken,selected.map(([id])=>id));
    await observeCreaturePage(page, errors, broken);
-   await page.goto(server.resolvedUrls.local[0]);await page.waitForSelector('body[data-ready="1"]');
+   await page.goto(server.resolvedUrls.local[0]+(process.env.DOT_MATERIAL_LOW==='1'?'?quality=low':''));await page.waitForSelector('body[data-ready="1"]');
+   if(process.env.DOT_MATERIAL_LOW==='1')assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
    const cdp=await page.context().newCDPSession(page);
    const wait=fn=>page.waitForFunction(fn,null,{timeout:7000});
    const read=()=>page.evaluate(()=>{
@@ -75,6 +76,7 @@ await withCreaturePreview(async ({browser,server}) => {
       });assert.ok(stopped.tried&&stopped.elapsed>=1&&!stopped.strike&&stopped.frames>0);assert.equal(stopped.hp,60);
       await page.screenshot({path:out+'/'+width+'-'+id+'-cancel.png'});results.push({width,id,scenario,skin,start,stopped,materialRequests:requests(id)});continue;
      }
+     let evadeGoal=null;
      if(scenario==='evade'){
       if(id==='bandit_leader')await wait(()=>window.elite.eliteWindup<=.48&&window.elite.eliteWindup>0);
       const dir=await page.evaluate(({id,radius})=>{
@@ -84,16 +86,22 @@ await withCreaturePreview(async ({browser,server}) => {
         return {dx,dy,s:Math.hypot(p.x+dx*(radius+18)-x,p.y+dy*(radius+18)-y),
         open:[6,12,18,24,30,36].every(d=>!g.world.circleBlocked(p.x+dx*d,p.y+dy*d,6))};
        }).filter(a=>a.open).sort((a,b)=>b.s-a.s)[0];
-      },{id,radius});assert.ok(dir,'no unobstructed evade direction');
+      },{id,radius});assert.ok(dir,'no unobstructed evade direction');evadeGoal=dir;
       const box=await page.locator('#joystick').boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
       try{
        await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dir.dx*box.width*.48,y:y+dir.dy*box.height*.48}]});
-       await page.waitForFunction(({id,radius})=>{const g=window.__pixelIsekai.game,m=window.elite,p=g.player;return Math.hypot(p.x-(id==='bandit_leader'?m.targetX:m.x),p.y-(id==='bandit_leader'?m.targetY:m.y))>radius+3;},{id,radius},{timeout:2500});
+       await page.waitForFunction(({id,radius})=>{const g=window.__pixelIsekai.game,m=window.elite,p=g.player;const dist=Math.hypot(p.x-(id==='bandit_leader'?m.targetX:m.x),p.y-(id==='bandit_leader'?m.targetY:m.y));if(dist>radius+3){window.dotEliteReached={distance:dist,windup:m.eliteWindup,cast:m.castT,age:m.reactionAge??null,attack:m.attackT,hp:p.hp};return true;}return false;},{id,radius},{timeout:2500});
       }finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
      }
      await wait(()=>window.elite.wildReaction==='elite_attack');const end=await read();
      assert.equal(end.actor.creature,id);assert.equal(end.actor.reaction,'elite_attack');
+     if(start.hp-end.hp!==(scenario==='evade'?0:start.damage)){
+      const reached=await page.evaluate(()=>window.dotEliteReached??null);
+      const fail={width,id,scenario,start,end,evadeGoal,reached,skin,errors};
+      await page.screenshot({path:out+'/'+width+'-'+id+'-'+scenario+'-failure.png'});
+      await writeFile(out+'/failure.json',JSON.stringify(fail,null,2)+'\n');console.log('ACTUAL_CONTACT_FAILURE',JSON.stringify(fail));
+     }
      assert.equal(start.hp-end.hp,scenario==='evade'?0:start.damage);
      await page.screenshot({path:out+'/'+width+'-'+id+'-'+scenario+'.png'});
      results.push({width,id,scenario,skin,start,end,materialRequests:requests(id)});console.log(width,id,scenario,start.hp,end.hp,start.damage);
