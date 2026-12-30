@@ -1,0 +1,304 @@
+{
+  "local": {
+    "baseline": {
+      "samples": 3,
+      "coldTitleMs": 892,
+      "titleToControllableWithScriptWaitsMs": 8950,
+      "coldTouchLatencyMs": 105,
+      "warmOfflineTitleMs": 377,
+      "coldTransferBytes": 19443983,
+      "warmTransferBytes": 0,
+      "workerControlMs": null
+    },
+    "candidate": {
+      "samples": 3,
+      "coldTitleMs": 892,
+      "titleToControllableWithScriptWaitsMs": 8985,
+      "coldTouchLatencyMs": 106,
+      "warmOfflineTitleMs": 380,
+      "coldTransferBytes": 19448869,
+      "warmTransferBytes": 0,
+      "workerControlMs": null
+    }
+  },
+  "throttled": {
+    "baseline": {
+      "samples": 3,
+      "coldTitleMs": 20072,
+      "titleToControllableWithScriptWaitsMs": 8970,
+      "coldTouchLatencyMs": 105,
+      "warmOfflineTitleMs": 393,
+      "coldTransferBytes": 19443983,
+      "warmTransferBytes": 0,
+      "workerControlMs": null
+    },
+    "candidate": {
+      "samples": 3,
+      "coldTitleMs": 20163,
+      "titleToControllableWithScriptWaitsMs": 9047,
+      "coldTouchLatencyMs": 106,
+      "warmOfflineTitleMs": 402,
+      "coldTransferBytes": 19448869,
+      "warmTransferBytes": 0,
+      "workerControlMs": null
+    }
+  },
+  "worker-control": {
+    "baseline": {
+      "samples": 1,
+      "coldTitleMs": 20112,
+      "titleToControllableWithScriptWaitsMs": 9170,
+      "coldTouchLatencyMs": 103,
+      "warmOfflineTitleMs": 375,
+      "coldTransferBytes": 19443983,
+      "warmTransferBytes": 0,
+      "workerControlMs": 19836.5
+    },
+    "candidate": {
+      "samples": 1,
+      "coldTitleMs": 20087,
+      "titleToControllableWithScriptWaitsMs": 9010,
+      "coldTouchLatencyMs": 108,
+      "warmOfflineTitleMs": 375,
+      "coldTransferBytes": 19448869,
+      "warmTransferBytes": 0,
+      "workerControlMs": 19872.899999976158
+    }
+  },
+  "town": {
+    "natural-town": [
+      {
+        "width": 568,
+        "shots": 29,
+        "actualRoutes": 20,
+        "groups": 19,
+        "rafSamples": 1710,
+        "maxGroupP95": 16.80000000000291,
+        "maxInterval": 16.80000000000291,
+        "over25": 0,
+        "initialRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "lastRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "initialResourceCount": 250,
+        "lastResourceCount": 250,
+        "initialJSHeap": 31681266,
+        "lastJSHeap": 42111484,
+        "postGcSampleMetrics": []
+      },
+      {
+        "width": 844,
+        "shots": 29,
+        "actualRoutes": 20,
+        "groups": 19,
+        "rafSamples": 1710,
+        "maxGroupP95": 16.80000000000291,
+        "maxInterval": 16.80000000000291,
+        "over25": 0,
+        "initialRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "lastRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "initialResourceCount": 250,
+        "lastResourceCount": 250,
+        "initialJSHeap": 38915001,
+        "lastJSHeap": 58610488,
+        "postGcSampleMetrics": []
+      }
+    ],
+    "natural-town-gc": [
+      {
+        "width": 568,
+        "shots": 29,
+        "actualRoutes": 20,
+        "groups": 19,
+        "rafSamples": 1710,
+        "maxGroupP95": 16.80000000000291,
+        "maxInterval": 16.80000000000291,
+        "over25": 0,
+        "initialRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "lastRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "initialResourceCount": 250,
+        "lastResourceCount": 250,
+        "initialJSHeap": 37467398,
+        "lastJSHeap": 43333155,
+        "postGcSampleMetrics": [
+          {
+            "label": "spawn-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 879,
+              "JSHeapUsedSize": 20361648,
+              "JSHeapTotalSize": 21626880
+            }
+          },
+          {
+            "label": "guild_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 894,
+              "JSHeapUsedSize": 24334764,
+              "JSHeapTotalSize": 27918336
+            }
+          },
+          {
+            "label": "smithy_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 857,
+              "JSHeapUsedSize": 23087212,
+              "JSHeapTotalSize": 24510464
+            }
+          },
+          {
+            "label": "tavern_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 896,
+              "JSHeapUsedSize": 24761816,
+              "JSHeapTotalSize": 26607616
+            }
+          },
+          {
+            "label": "tower_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 952,
+              "JSHeapUsedSize": 26051404,
+              "JSHeapTotalSize": 27656192
+            }
+          },
+          {
+            "label": "town-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 1097,
+              "JSHeapUsedSize": 28258936,
+              "JSHeapTotalSize": 29753344
+            }
+          }
+        ]
+      },
+      {
+        "width": 844,
+        "shots": 29,
+        "actualRoutes": 20,
+        "groups": 19,
+        "rafSamples": 1710,
+        "maxGroupP95": 16.80000000000291,
+        "maxInterval": 16.80000000000291,
+        "over25": 0,
+        "initialRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "lastRoomAssets": {
+          "moon-deer-tavern": 29,
+          "morningstar-guild": 31,
+          "morningstar-smithy": 23,
+          "star-tower": 23
+        },
+        "initialResourceCount": 250,
+        "lastResourceCount": 250,
+        "initialJSHeap": 31924345,
+        "lastJSHeap": 52770532,
+        "postGcSampleMetrics": [
+          {
+            "label": "spawn-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 883,
+              "JSHeapUsedSize": 20436716,
+              "JSHeapTotalSize": 21889024
+            }
+          },
+          {
+            "label": "guild_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 928,
+              "JSHeapUsedSize": 22312424,
+              "JSHeapTotalSize": 23986176
+            }
+          },
+          {
+            "label": "smithy_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 881,
+              "JSHeapUsedSize": 23160708,
+              "JSHeapTotalSize": 26083328
+            }
+          },
+          {
+            "label": "tavern_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 912,
+              "JSHeapUsedSize": 24929328,
+              "JSHeapTotalSize": 26869760
+            }
+          },
+          {
+            "label": "tower_door-revisit-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 969,
+              "JSHeapUsedSize": 26184556,
+              "JSHeapTotalSize": 28180480
+            }
+          },
+          {
+            "label": "town-return-diagnostic-gc",
+            "heapAfter": {
+              "Documents": 2,
+              "JSEventListeners": 103,
+              "Nodes": 1115,
+              "JSHeapUsedSize": 29136888,
+              "JSHeapTotalSize": 34734080
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
