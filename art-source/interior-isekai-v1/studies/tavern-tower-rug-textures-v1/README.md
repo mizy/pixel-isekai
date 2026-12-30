@@ -1,0 +1,8 @@
+# Moon Deer and Star Tower woven floor materials
+
+The final game-wide art review found the remaining old flat gold-cross rugs visually inconsistent with the new guild textiles. Four different patterns derive from the project's original cloth and room emblems. Original material files, floor rectangles, placement, furnishing/collision and service/interaction geometry are unchanged. Source PNGs and provenance are retained; runtime lossless WebPs are optional, independent fallbacks. The old 29/23 required room manifest rows and runtime WebP bytes are identical, including the authored tavern steam texture.
+
+- Generation: run `bake.py --root . --out <study-output>`, retain the per-room `baked/` source catalog. Runtime staging uses `scripts/interior-isekai-stage-room.mjs`.
+- `verification/registered-painter`: actual registered Canvas painter, both widths, full composition + each omission. All changed pixels are inside the unchanged rug rectangles; omission changes only that rug. This is controlled painter proof, not gameplay.
+- `verification/live`: actual built game, 844×390 and 568×320 horizontal simulated touch, original legal outside door starts; actual Interact → native room → reload and normal Continue → original exit by joystick. Healthy and each separately corrupted optional texture, 12 total groups, 24 screenshots (lossless archival). Cold broken-image contexts block service workers so the actual decoder receives faulty bytes on both entry and reload (request counts 1→2). Other rugs, all old required assets and steam/crystal rendering remain. Original outside foot points, stage, currency preserved. No physical handset or unconstrained new-game claim.
+- `tests/e2e/dot-tavern-tower-rugs-painter.mjs`, `tests/e2e/dot-tavern-tower-rugs-live.mjs`.

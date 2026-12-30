@@ -1,0 +1,1383 @@
+{
+  "scope": "actual production player-camera original valley map visuals; controlled starting approach, no fake monsters, no claim combat acceptance; gaps listed",
+  "requested": [
+    "ink_moth",
+    "brush_imp",
+    "hourglass",
+    "thread_soldier",
+    "chroma_leech",
+    "broken_mask"
+  ],
+  "results": [
+    {
+      "id": "ink_moth",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "ink_moth",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/ink_moth-706314a049c9.png",
+        "skin": "ink_moth",
+        "spawn": [
+          344,
+          584
+        ],
+        "hero": [
+          344,
+          618
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-ink_moth-0.png",
+          "actor": "monster:47",
+          "type": "ink_moth",
+          "position": [
+            344,
+            584
+          ],
+          "hero": [
+            344,
+            618
+          ],
+          "camera": {
+            "x": 51.92307692307693,
+            "y": 483.2307692307692
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-ink_moth-1.png",
+          "actor": "monster:47",
+          "type": "ink_moth",
+          "position": [
+            344,
+            592.5000000000002
+          ],
+          "hero": [
+            344,
+            618
+          ],
+          "camera": {
+            "x": 51.92307692307693,
+            "y": 483.2307692307692
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.5833333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "brush_imp",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "brush_imp",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/brush_imp-e5d5c0ce2e3f.png",
+        "skin": "brush_imp",
+        "spawn": [
+          1032,
+          280
+        ],
+        "hero": [
+          1032,
+          314
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-brush_imp-0.png",
+          "actor": "monster:47",
+          "type": "brush_imp",
+          "position": [
+            1032,
+            280
+          ],
+          "hero": [
+            1032,
+            314
+          ],
+          "camera": {
+            "x": 740.0769230769231,
+            "y": 179.30769230769232
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-brush_imp-1.png",
+          "actor": "monster:47",
+          "type": "brush_imp",
+          "position": [
+            1032,
+            282.5999999999999
+          ],
+          "hero": [
+            1032,
+            314
+          ],
+          "camera": {
+            "x": 740.0769230769231,
+            "y": 179.30769230769232
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "hourglass",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "hourglass",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/hourglass-d35fef156a79.png",
+        "skin": "hourglass",
+        "spawn": [
+          1320,
+          248
+        ],
+        "hero": [
+          1320,
+          282
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-hourglass-0.png",
+          "actor": "monster:47",
+          "type": "hourglass",
+          "position": [
+            1320,
+            248
+          ],
+          "hero": [
+            1320,
+            282
+          ],
+          "camera": {
+            "x": 951.9230769230769,
+            "y": 146.76923076923077
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-hourglass-1.png",
+          "actor": "monster:47",
+          "type": "hourglass",
+          "position": [
+            1320,
+            248
+          ],
+          "hero": [
+            1320,
+            282
+          ],
+          "camera": {
+            "x": 951.9230769230769,
+            "y": 146.76923076923077
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.8333333333333331,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "thread_soldier",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "thread_soldier",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "skin": "thread_soldier",
+        "spawn": [
+          296,
+          232
+        ],
+        "hero": [
+          296,
+          266
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-thread_soldier-0.png",
+          "actor": "monster:47",
+          "type": "thread_soldier",
+          "position": [
+            296,
+            232
+          ],
+          "hero": [
+            296,
+            266
+          ],
+          "camera": {
+            "x": 4.153846153846154,
+            "y": 130.84615384615384
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-thread_soldier-1.png",
+          "actor": "monster:47",
+          "type": "thread_soldier",
+          "position": [
+            296,
+            238.28333333333316
+          ],
+          "hero": [
+            296,
+            266
+          ],
+          "camera": {
+            "x": 4.153846153846154,
+            "y": 130.84615384615384
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "chroma_leech",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "chroma_leech",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "skin": "chroma_leech",
+        "spawn": [
+          600,
+          424
+        ],
+        "hero": [
+          600,
+          458
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-chroma_leech-0.png",
+          "actor": "monster:47",
+          "type": "chroma_leech",
+          "position": [
+            600,
+            424
+          ],
+          "hero": [
+            600,
+            458
+          ],
+          "camera": {
+            "x": 308.0769230769231,
+            "y": 323.3076923076923
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-chroma_leech-1.png",
+          "actor": "monster:47",
+          "type": "chroma_leech",
+          "position": [
+            600,
+            424
+          ],
+          "hero": [
+            600,
+            458
+          ],
+          "camera": {
+            "x": 308.0769230769231,
+            "y": 323.3076923076923
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.5166666666666666,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "broken_mask",
+      "width": 844,
+      "height": 390,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "broken_mask",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/broken_mask-2b8058642dd0.png",
+        "skin": "broken_mask",
+        "spawn": [
+          1240,
+          1016
+        ],
+        "hero": [
+          1240,
+          1050
+        ]
+      },
+      "shots": [
+        {
+          "file": "844-day-broken_mask-0.png",
+          "actor": "monster:47",
+          "type": "broken_mask",
+          "position": [
+            1240,
+            1016
+          ],
+          "hero": [
+            1240,
+            1050
+          ],
+          "camera": {
+            "x": 947.7692307692308,
+            "y": 915.2307692307693
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "844-day-broken_mask-1.png",
+          "actor": "monster:47",
+          "type": "broken_mask",
+          "position": [
+            1240,
+            1016
+          ],
+          "hero": [
+            1240,
+            1050
+          ],
+          "camera": {
+            "x": 947.7692307692308,
+            "y": 915.2307692307693
+          },
+          "viewport": {
+            "width": 584.3076923076923,
+            "height": 270
+          },
+          "cast": 0.633333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "ink_moth",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "ink_moth",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/ink_moth-706314a049c9.png",
+        "skin": "ink_moth",
+        "spawn": [
+          344,
+          584
+        ],
+        "hero": [
+          344,
+          618
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-ink_moth-0.png",
+          "actor": "monster:47",
+          "type": "ink_moth",
+          "position": [
+            344,
+            584
+          ],
+          "hero": [
+            344,
+            618
+          ],
+          "camera": {
+            "x": 103.94366197183099,
+            "y": 482.53521126760563
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-ink_moth-1.png",
+          "actor": "monster:47",
+          "type": "ink_moth",
+          "position": [
+            344,
+            591.6500000000002
+          ],
+          "hero": [
+            344,
+            618
+          ],
+          "camera": {
+            "x": 103.94366197183099,
+            "y": 482.53521126760563
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "brush_imp",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "brush_imp",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/brush_imp-e5d5c0ce2e3f.png",
+        "skin": "brush_imp",
+        "spawn": [
+          1032,
+          280
+        ],
+        "hero": [
+          1032,
+          314
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-brush_imp-0.png",
+          "actor": "monster:47",
+          "type": "brush_imp",
+          "position": [
+            1032,
+            280
+          ],
+          "hero": [
+            1032,
+            314
+          ],
+          "camera": {
+            "x": 791.830985915493,
+            "y": 179.1549295774648
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-brush_imp-1.png",
+          "actor": "monster:47",
+          "type": "brush_imp",
+          "position": [
+            1032,
+            281.94999999999993
+          ],
+          "hero": [
+            1032,
+            314
+          ],
+          "camera": {
+            "x": 791.830985915493,
+            "y": 179.1549295774648
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "hourglass",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "hourglass",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/hourglass-d35fef156a79.png",
+        "skin": "hourglass",
+        "spawn": [
+          1320,
+          248
+        ],
+        "hero": [
+          1320,
+          282
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-hourglass-0.png",
+          "actor": "monster:47",
+          "type": "hourglass",
+          "position": [
+            1320,
+            248
+          ],
+          "hero": [
+            1320,
+            282
+          ],
+          "camera": {
+            "x": 1056.338028169014,
+            "y": 147.04225352112675
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-hourglass-1.png",
+          "actor": "monster:47",
+          "type": "hourglass",
+          "position": [
+            1320,
+            248
+          ],
+          "hero": [
+            1320,
+            282
+          ],
+          "camera": {
+            "x": 1056.338028169014,
+            "y": 147.04225352112675
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.8666666666666666,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "thread_soldier",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "thread_soldier",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "skin": "thread_soldier",
+        "spawn": [
+          296,
+          232
+        ],
+        "hero": [
+          296,
+          266
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-thread_soldier-0.png",
+          "actor": "monster:47",
+          "type": "thread_soldier",
+          "position": [
+            296,
+            232
+          ],
+          "hero": [
+            296,
+            266
+          ],
+          "camera": {
+            "x": 55.774647887323944,
+            "y": 130.98591549295776
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-thread_soldier-1.png",
+          "actor": "monster:47",
+          "type": "thread_soldier",
+          "position": [
+            296,
+            232.96666666666664
+          ],
+          "hero": [
+            296,
+            266
+          ],
+          "camera": {
+            "x": 55.774647887323944,
+            "y": 130.98591549295776
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "chroma_leech",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "chroma_leech",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "skin": "chroma_leech",
+        "spawn": [
+          600,
+          424
+        ],
+        "hero": [
+          600,
+          458
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-chroma_leech-0.png",
+          "actor": "monster:47",
+          "type": "chroma_leech",
+          "position": [
+            600,
+            424
+          ],
+          "hero": [
+            600,
+            458
+          ],
+          "camera": {
+            "x": 360,
+            "y": 322.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-chroma_leech-1.png",
+          "actor": "monster:47",
+          "type": "chroma_leech",
+          "position": [
+            600,
+            424
+          ],
+          "hero": [
+            600,
+            458
+          ],
+          "camera": {
+            "x": 360,
+            "y": 322.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.55,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "broken_mask",
+      "width": 568,
+      "height": 320,
+      "night": false,
+      "low": false,
+      "st": {
+        "missing": false,
+        "id": "broken_mask",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/broken_mask-2b8058642dd0.png",
+        "skin": "broken_mask",
+        "spawn": [
+          1240,
+          1016
+        ],
+        "hero": [
+          1240,
+          1050
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-day-broken_mask-0.png",
+          "actor": "monster:47",
+          "type": "broken_mask",
+          "position": [
+            1240,
+            1016
+          ],
+          "hero": [
+            1240,
+            1050
+          ],
+          "camera": {
+            "x": 999.7183098591549,
+            "y": 915.2112676056338
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-day-broken_mask-1.png",
+          "actor": "monster:47",
+          "type": "broken_mask",
+          "position": [
+            1240,
+            1016
+          ],
+          "hero": [
+            1240,
+            1050
+          ],
+          "camera": {
+            "x": 999.7183098591549,
+            "y": 915.2112676056338
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.7333333333333333,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "ink_moth",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "ink_moth",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/ink_moth-706314a049c9.png",
+        "skin": "ink_moth",
+        "spawn": [
+          344,
+          584
+        ],
+        "hero": [
+          344,
+          618
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-ink_moth-0.png",
+          "actor": "monster:47",
+          "type": "ink_moth",
+          "position": [
+            344,
+            584
+          ],
+          "hero": [
+            344,
+            618
+          ],
+          "camera": {
+            "x": 103.94366197183099,
+            "y": 482.53521126760563
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-ink_moth-1.png",
+          "actor": "monster:47",
+          "type": "ink_moth",
+          "position": [
+            344,
+            589.1000000000001
+          ],
+          "hero": [
+            344,
+            618
+          ],
+          "camera": {
+            "x": 103.94366197183099,
+            "y": 482.53521126760563
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "brush_imp",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "brush_imp",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/brush_imp-e5d5c0ce2e3f.png",
+        "skin": "brush_imp",
+        "spawn": [
+          1032,
+          280
+        ],
+        "hero": [
+          1032,
+          314
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-brush_imp-0.png",
+          "actor": "monster:47",
+          "type": "brush_imp",
+          "position": [
+            1032,
+            280
+          ],
+          "hero": [
+            1032,
+            314
+          ],
+          "camera": {
+            "x": 791.830985915493,
+            "y": 179.1549295774648
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-brush_imp-1.png",
+          "actor": "monster:47",
+          "type": "brush_imp",
+          "position": [
+            1032,
+            281.29999999999995
+          ],
+          "hero": [
+            1032,
+            314
+          ],
+          "camera": {
+            "x": 791.830985915493,
+            "y": 179.1549295774648
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "hourglass",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "hourglass",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/hourglass-d35fef156a79.png",
+        "skin": "hourglass",
+        "spawn": [
+          1320,
+          248
+        ],
+        "hero": [
+          1320,
+          282
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-hourglass-0.png",
+          "actor": "monster:47",
+          "type": "hourglass",
+          "position": [
+            1320,
+            248
+          ],
+          "hero": [
+            1320,
+            282
+          ],
+          "camera": {
+            "x": 1056.338028169014,
+            "y": 147.04225352112675
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-hourglass-1.png",
+          "actor": "monster:47",
+          "type": "hourglass",
+          "position": [
+            1320,
+            248
+          ],
+          "hero": [
+            1320,
+            282
+          ],
+          "camera": {
+            "x": 1056.338028169014,
+            "y": 147.04225352112675
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.9,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "thread_soldier",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "thread_soldier",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/thread_soldier-f01aa9a78047.png",
+        "skin": "thread_soldier",
+        "spawn": [
+          296,
+          232
+        ],
+        "hero": [
+          296,
+          266
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-thread_soldier-0.png",
+          "actor": "monster:47",
+          "type": "thread_soldier",
+          "position": [
+            296,
+            232
+          ],
+          "hero": [
+            296,
+            266
+          ],
+          "camera": {
+            "x": 55.774647887323944,
+            "y": 130.98591549295776
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-thread_soldier-1.png",
+          "actor": "monster:47",
+          "type": "thread_soldier",
+          "position": [
+            296,
+            233.44999999999996
+          ],
+          "hero": [
+            296,
+            266
+          ],
+          "camera": {
+            "x": 55.774647887323944,
+            "y": 130.98591549295776
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "chroma_leech",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "chroma_leech",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/chroma_leech-7d183e775994.png",
+        "skin": "chroma_leech",
+        "spawn": [
+          600,
+          424
+        ],
+        "hero": [
+          600,
+          458
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-chroma_leech-0.png",
+          "actor": "monster:47",
+          "type": "chroma_leech",
+          "position": [
+            600,
+            424
+          ],
+          "hero": [
+            600,
+            458
+          ],
+          "camera": {
+            "x": 360,
+            "y": 322.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-chroma_leech-1.png",
+          "actor": "monster:47",
+          "type": "chroma_leech",
+          "position": [
+            600,
+            424
+          ],
+          "hero": [
+            600,
+            458
+          ],
+          "camera": {
+            "x": 360,
+            "y": 322.8169014084507
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.5166666666666666,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    },
+    {
+      "id": "broken_mask",
+      "width": 568,
+      "height": 320,
+      "night": true,
+      "low": true,
+      "st": {
+        "missing": false,
+        "id": "broken_mask",
+        "actor": "monster:47",
+        "source": "http://127.0.0.1:56827/pixel-isekai/assets/monsters/rigs/broken_mask-2b8058642dd0.png",
+        "skin": "broken_mask",
+        "spawn": [
+          1240,
+          1016
+        ],
+        "hero": [
+          1240,
+          1050
+        ]
+      },
+      "shots": [
+        {
+          "file": "568-low-night-broken_mask-0.png",
+          "actor": "monster:47",
+          "type": "broken_mask",
+          "position": [
+            1240,
+            1016
+          ],
+          "hero": [
+            1240,
+            1050
+          ],
+          "camera": {
+            "x": 999.7183098591549,
+            "y": 915.2112676056338
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        },
+        {
+          "file": "568-low-night-broken_mask-1.png",
+          "actor": "monster:47",
+          "type": "broken_mask",
+          "position": [
+            1240,
+            1016
+          ],
+          "hero": [
+            1240,
+            1050
+          ],
+          "camera": {
+            "x": 999.7183098591549,
+            "y": 915.2112676056338
+          },
+          "viewport": {
+            "width": 480,
+            "height": 270.4225352112676
+          },
+          "cast": 0.75,
+          "attack": 0,
+          "dead": false,
+          "hp": 60,
+          "renderer": "webgpu"
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "errors": []
+}

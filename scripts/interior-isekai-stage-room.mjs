@@ -10,6 +10,7 @@ export function stageRoom(out=dest,source=root,plan=layoutPath){
  fs.mkdirSync(out,{recursive:true});const assets=[];
  const extensionRoots=['guild-life-v1','workshop-tower-life-v1'].map(name=>path.join(path.dirname(path.dirname(source)),name,'baked'));
  if(layout.id==='morningstar-guild')extensionRoots.push(path.join(path.dirname(source),'studies','guild-rug-textures-v1','baked'));
+ if(layout.id==='moon-deer-tavern'||layout.id==='star-tower')extensionRoots.push(path.join(path.dirname(source),'studies','tavern-tower-rug-textures-v1',layout.id==='moon-deer-tavern'?'moon-deer':'star-tower','baked'));
  const extensions=extensionRoots.flatMap(root=>{
    const file=path.join(root,'interior-art.json');
    if(!fs.existsSync(file))return [];
@@ -25,6 +26,15 @@ export function stageRoom(out=dest,source=root,plan=layoutPath){
   execFileSync('cwebp',['-quiet','-lossless','-exact','-z','6',original,'-o',target]);
   assets.push({id,file,logicalWidth:a.logicalWidth,logicalHeight:a.logicalHeight,artWidth:a.artWidth,artHeight:a.artHeight,pad:a.pad,anchor:a.anchor,kind:a.kind,sourceSha256:sha(original),sha256:sha(target),bytes:fs.statSync(target).size});
  }
+ // Existing authored animated effect is staged losslessly from its separate source receipt.
+ for(const id of layout.effectAssets??[]){
+  const effectRoot=path.join(path.dirname(path.dirname(source)),'interior-effects-v1'),effect=JSON.parse(fs.readFileSync(path.join(effectRoot,'manifest.json'),'utf8'));
+  if(effect.id!==id||assets.some(a=>a.id===id))throw Error('unknown or duplicate interior effect '+id);
+  const {originalSha256,sourceBBox,...a}=effect,original=path.join(effectRoot,'baked',id+'.png'),runtime=path.join(effectRoot,'baked',a.file);
+  if(sha(original)!==a.sourceSha256||sha(runtime)!==a.sha256||fs.statSync(runtime).size!==a.bytes)throw Error('interior effect receipt mismatch '+id);
+  fs.copyFileSync(runtime,path.join(out,a.file));assets.push(a);
+ }
+ assets.sort((a,b)=>a.id.localeCompare(b.id));
  const receipt={schema:layout.id==='moon-deer-tavern'?'pixel-isekai.moon-deer-art.v1':'pixel-isekai.interior-art.v1',room:layout.id,scope:'static-art-only',logicalTileSize:16,hdScale:3,layoutSha256:sha(plan),assets};
  fs.writeFileSync(path.join(out,'room-art.json'),JSON.stringify(receipt,null,2)+'\n');return receipt;
 }
