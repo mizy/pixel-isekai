@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "original-slime-king",
+      "name": "史莱姆王",
+      "type": "creature",
+      "kind": "slime_king",
+      "project": "art-source/creatures/slime_king/source/creature-pre-small-screen-v1.json",
+      "image": "art-source/creatures/slime_king/source/parts-pre-small-screen-v1.png",
+      "focus": "attack"
+    },
+    {
+      "id": "candidate-slime-king",
+      "name": "史莱姆王",
+      "type": "creature",
+      "kind": "slime_king",
+      "project": "art-source/creatures/slime_king/source/creature-crown-material-v1.json",
+      "image": "art-source/creatures/slime_king/source/parts-crown-material-v1.png",
+      "focus": "attack"
+    }
+  ]
+}

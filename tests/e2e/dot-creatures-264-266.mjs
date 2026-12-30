@@ -16,17 +16,18 @@ await withCreaturePreview(async ({browser,server}) => {
     if (!touch && process.argv.includes("--phone")) continue;
     const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});
     await observeCreaturePage(page, errors, broken);
-    await page.goto(server.resolvedUrls.local[0]);
+    await page.goto(server.resolvedUrls.local[0]+(process.env.DOT_MATERIAL_LOW==='1'?'?quality=low':''));
     await page.waitForSelector('body[data-ready="1"]');
+    if(process.env.DOT_MATERIAL_LOW==='1')assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.lowDetail),true);
     const cdp=touch?await page.context().newCDPSession(page):null;
     const wait=fn=>page.waitForFunction(fn,null,{timeout:4500});
     for(const [id,dmg,life] of [['slime_king',11,84],['stone_guardian',15,148],['moon_water_demon',13,124]]) {
       if(!kinds.includes(id))continue;
       for (const avoid of [false,true]) {
-        const start=await page.evaluate(id=>{
+        const start=await page.evaluate(({id,night})=>{
           const g=window.__pixelIsekai.game;
           g.debugNewGame(2,true);g.debugPlay();g.debugGiveWeapon('apprentice_sword');g.fadeIn=0;
-          g.debugSetDayHour(1,11);
+          g.debugSetDayHour(1,night?22:11);
           const bosses=g.monsters.filter(m=>m.fieldBoss===id);
           if(bosses.length!==1) throw Error('Spawn count '+id+': '+bosses.length);
           const m=window.field=bosses[0];
@@ -41,7 +42,7 @@ await withCreaturePreview(async ({browser,server}) => {
           if(!direction)throw Error('No horizontal lane at '+m.x+','+m.y);
           g.debugWarp((m.x+(vertical?0:24*direction)-8)/16,(m.y+(vertical?32*direction:0)-8)/16);
           return {life:m.hp,hero:g.player.hp,direction,name:m.name,anchor:[m.x,m.y],rig:rig?.kind??null,source:rig?.image.src??null,normalSkin:skins?.slime?.kind??null};
-        },id);
+        },{id,night:process.env.DOT_MATERIAL_NIGHT==='1'});
         console.log(width,id,avoid,start);
         assert.equal(start.life,life);
         assert.equal(start.rig,expected.includes(id)&&id!==broken?id:null);
