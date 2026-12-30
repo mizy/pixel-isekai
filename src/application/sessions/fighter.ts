@@ -207,6 +207,7 @@ export function createFighter(build: Build, host: Host) {
     startGust: (dir?: PendingSkill['gustDirection']) => phases.startGust(dir),
     startJumpSlash: (m: Monster | null) => phases.startJumpSlash(m),
     executeCrescent: () => phases.executeCrescent(),
+    executeFrost: () => phases.executeFrost(),
     executeStarlight: () => phases.executeStarlight(),
     landJumpSlash: () => phases.landJumpSlash(),
   };

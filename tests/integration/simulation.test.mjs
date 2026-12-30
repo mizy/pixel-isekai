@@ -398,3 +398,13 @@ test('hero and NPC reject incompatible bow slots and underlevel brush choices',(
     assert.ok(play(duel('wolf_king',{...player,gear:{tone:'shelter'},skillSlots:['parry','dodge','fire']})));
   }
 });
+
+test('近敌时启发式 AI 真实施放冰环，低等级拒绝，前摇结束才有伤害', () => {
+  const fight = level => play(duel('goblin', {level, ai:'human',skillSlots:['frost','fire','dodge']}, {at:[270,160]}, 2));
+  assert.throws(()=>fight(2),/locked skill slots/);
+  const {events} = fight(3);
+  const cast = events.find(e=>e.kind==='skill' && e.value==='frost');
+  const release = events.find(e=>e.kind==='release' && e.value==='frost');
+  assert.equal(release.tick-cast.tick, Math.ceil(data.ACTIVE_SKILL_BY_ID.frost.windup * data.SIMULATION_HZ));
+  assert.ok(events.some(e=>e.kind==='hit' && e.actor===0 && e.tick===release.tick && e.value===5));
+});

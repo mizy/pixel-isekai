@@ -215,6 +215,7 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   executeStarlight(): void;
   startGust(direction?: PendingSkill['gustDirection']): void;
   executeCrescent(): void;
+  executeFrost(): void;
   updateCombat(dt: number): void;
   guardWorldEdge(): void;
   movePlayer(dt: number): void;

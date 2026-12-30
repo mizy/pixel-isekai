@@ -27,7 +27,7 @@ export function createAdvancement(
     }).join('') : '';
     for (let level = previous + 1; level <= previous + plan.levels; level++) {
       const growth = level === previous + plan.levels ? changes : '';
-      const extra = level === 2 ? ' · 解锁星辉护体' : '';
+      const extra = level === 2 ? ' · 解锁星辉护体' : level === 3 ? ' · 解锁冰环' : '';
       defer(() => session.addToast('Lv.' + level + ' · 技能点 +1' + growth + extra, COLOR.gold));
       defer(() => session.burst(p.x, p.y - 14, '#ffec9a', 20));
       defer(() => session.audio.play('levelup'));

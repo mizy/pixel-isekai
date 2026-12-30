@@ -1,7 +1,9 @@
 import type { PracticeGrowth } from './practice';
 import { kitBonus, type Kit } from '../equipment/kit';
 
-type Strike = 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry';
+export const FROST_RADIUS = 48;
+export const frostDuration = (rank: number) => (12 + 2 * rank) / 10;
+type Strike = 'frost' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry';
 const growth = (level: number) => Math.floor((level - 1) / 2);
 
 // These queries take already validated ranks and equipped items. They never roll or spend.
@@ -12,9 +14,10 @@ export function spellPower(level: number, fire: number, kit?: Kit, practice?: Pr
   return 7 + (practice?.spell ?? 0) + kitBonus(kit).spell + growth(level) + fire * 2;
 }
 export function strikePower(id: Strike, rank: number, level: number, weapon = 0, practice?: PracticeGrowth) {
-  const bonus = growth(level) + ((id==='starlight'?practice?.spell:practice?.weapon) ?? 0);
+  const bonus = growth(level) + ((id==='starlight'||id==='frost'?practice?.spell:practice?.weapon) ?? 0);
   switch (id) {
     case 'jump_slash': return Math.max(1, Math.round(10 + weapon + bonus + rank * 3));
+    case 'frost': return 4 + rank * 2 + bonus;
     case 'starlight': return 6 + rank * 3 + bonus;
     case 'gust': return 5 + rank * 2 + bonus;
     case 'crescent': return Math.max(1, Math.round(11 + weapon + bonus + rank * 4));

@@ -6,7 +6,7 @@ import type { SpellElement } from '../effects/presets';
 
 export const FIREBALL_LIFETIME = 1.15;
 
-export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge';
+export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost';
 
 export function fitsSkillWeapon(id: ActiveSkillId, family?: import('../equipment/weapons').WeaponFamily) {
   if (id === 'jump_slash') return !!family && family !== 'bow';
@@ -125,6 +125,12 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = Object.freeze(([
     color:'#adebff', unlockHint:'通用 · 无武器限制',
     desc:'按方向闪避，静止时后撤。无敌 0.30 秒，无伤害。',
   },
+  {
+    id:'frost', presentation:'ice', name:'冰环', short:'冰环', icon:2,
+    mp:7, cooldown:7, windup:0.12, recover:0.16, color:'#93eaff',
+    unlockHint:'角色 Lv.3 解锁',
+    desc:'寒气冻住近身敌人，首领只受伤害。无需武器。',
+  },
 ] satisfies ActiveSkillDef[]).map(skill => Object.freeze(skill)));
 
 export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
@@ -147,7 +153,7 @@ export const ACTIVE_SKILL_RANK_KEY = Object.freeze({
   starlight: 'starlight',
   gust: 'gust',
   crescent: 'crescent',
-  parry: 'parry', dodge: 'dodge',
+  frost: 'frost', parry: 'parry', dodge: 'dodge',
 } as const);
 
 export function isActiveSkillId(v: unknown): v is ActiveSkillId {

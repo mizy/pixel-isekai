@@ -103,7 +103,7 @@ export const SKILL_KEYS: readonly SkillKey[] = Object.freeze([
   'crescent',
   'ward',
   'step',
-  'parry', 'dodge',
+  'parry', 'dodge', 'frost',
 ]);
 
 /** 连段窗口（秒）：上一段收招后仍可继续下一段 */

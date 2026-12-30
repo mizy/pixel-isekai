@@ -237,6 +237,7 @@ export function Game(
     session.landJumpSlash = battleCommand(commands.landJumpSlash);
     session.startGust = battleCommand(commands.startGust);
     session.executeCrescent = battleCommand(commands.executeCrescent);
+    session.executeFrost = battleCommand(commands.executeFrost);
     session.executeStarlight = battleCommand(commands.executeStarlight);
     session.executeRewrite = battleCommand(commands.executeRewrite);
     session.updateProjectiles = dt => { if (current() && !notifying()) commands.updateProjectiles(dt); };

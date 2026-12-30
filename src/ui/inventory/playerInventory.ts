@@ -1,5 +1,5 @@
 import {
-  equipmentAttributes, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
+  equipmentAttributes, frostDuration, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
   CONTROL_ICONS,
   OUTFIT_BY_ID,
@@ -259,6 +259,8 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     ),
     activeRow('parry', '短按 0.2 秒挡一次，近身反击 ' + damage('parry') + ' 伤害。长按举盾减伤 65%，松开解除。冷却 2 秒。'),
     activeRow('dodge', '按方向闪避，静止后撤。无敌 0.3 秒，不攻击。冷却 ' + facts.skillCooldown('dodge').toFixed(1) + ' 秒。'),
+    activeRow('frost', p.level < 3 ? '角色 Lv.3 解锁 · 冻结周围敌人' :
+      `近身群体 ${damage('frost')} 伤害 · 冻结 ${frostDuration(rankOf('frost')).toFixed(1)} 秒 · 首领免冻 · 冷却 ${facts.skillCooldown('frost')} 秒`),
   ];
   const readHint =
     facts.panelTab === 0 && facts.items.scroll > 0
@@ -288,7 +290,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       '伤害 +4 · 范围 +6px',
       '无敌 +0.25 秒',
       '疾行 +6%',
-      '盾反伤害 +4', '冷却缩短 0.2 秒',
+      '盾反伤害 +4', '冷却缩短 0.2 秒', '伤害 +2 · 冻结 +0.2 秒',
     ][facts.skillSel],
     items: allItems.filter((it) => it.count > 0),
     skills,

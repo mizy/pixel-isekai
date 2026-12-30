@@ -10,7 +10,7 @@ import {
   swordHitDue, swingLunge,
 } from '../../combat';
 import type { Monster } from '../../data';
-import { SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
+import { FROST_RADIUS, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
 import { COMBO_CANCEL_GRACE, dirFromVec } from './rules';
 
 export const skillPhasesPort = sessionPort(
@@ -189,6 +189,26 @@ export function createSkillPhases(
     present(() => session.audio.play('dash'));
   }
 
+  function executeFrost(): void {
+    const p = session.player;
+    const rank = session.skillRank('frost');
+    const damage = strikePower('frost', rank, p.level, 0, p.growth);
+    const practice = practiceAction('spell');
+    const { isSolidAt } = session.activeCollision();
+    const center = { x:p.x, y:p.y };
+    for (const m of distinctTargets(session.activeMonsters())) {
+      if (Math.hypot(m.x-center.x, m.y-center.y) >= FROST_RADIUS || !clearStrike(center,m,isSolidAt)) continue;
+      const boss = m.kind === 'goblin_king' || m.wolfKing || m.fieldBoss || m.role === 'boss';
+      session.damageMonster(m, damage, 'ice', {
+        kb:0, stun:boss ? 0 : frostDuration(rank), ...(session.progression && {practice}),
+      });
+    }
+    if (!session.suppressImpacts) present(() => {
+      session.particles.frost(center.x, center.y - 9);
+      session.audio.play('shield');
+    });
+  }
+
   /** 月牙斩：大范围扇形斩击（范围剑技） */
   function executeCrescent(): void {
     const p = session.player;
@@ -312,5 +332,5 @@ export function createSkillPhases(
     }
     if (session.jump && session.jump.attack) session.actions.buffer(false);
   }
-  return { startJump, armJumpAttack, cancelJump, startJumpSlash, landJumpSlash, executeStarlight, startGust, executeCrescent, updateCombat };
+  return { startJump, armJumpAttack, cancelJump, startJumpSlash, landJumpSlash, executeStarlight, startGust, executeCrescent, executeFrost, updateCombat };
 }

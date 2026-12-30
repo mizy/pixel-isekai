@@ -293,6 +293,7 @@ function ready(a, id) {
 export function offense(a, b, d, reach) {
   if (!b || a.attackT > 0 || a.buffered) return;
   if (a.tactic && a.combo && d <= reach) return;
+  if (ready(a, 'frost') && d < D.FROST_RADIUS) return 'frost';
   if (ready(a, 'rewrite') && !a.barrierT && d < 65) return 'rewrite';
   if (ready(a, 'jump_slash') && d > reach && d < 86) return 'jump_slash';
   if (ready(a, 'gust') && d > reach && d < 108) return 'gust';

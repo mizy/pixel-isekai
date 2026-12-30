@@ -248,3 +248,15 @@ test('idle buffer survives cooldown, recovery, pending cast and missing sword', 
   assert.deepEqual(names(), ['lock', 'lock', 'lock', 'lock', 'lock', 'swing']);
   assert.equal(session.jBuffered, false);
 });
+
+test('冰环按落点检墙、边界外无伤、重复对象只一次、各类首领免冻', () => {
+  const enemy = { x:47.99, y:10 };
+  const bosses = [{kind:'goblin_king'}, {wolfKing:true}, {fieldBoss:'slime_king'}].map(b=>({...b,x:20,y:10}));
+  const { session, log } = fixture([enemy, enemy, {x:48,y:10}, {x:-12,y:10}, {...enemy,dead:true}, ...bosses]);
+  session.activeCollision = () => ({isSolidAt:x=>x < -5});
+  session.suppressImpacts = true;
+  session.executeFrost();
+  assert.deepEqual(log.map(([,m,dmg,source,o])=>[m,dmg,source,o.stun,o.kb]),[
+    [enemy,9,'ice',1.6,0], ...bosses.map(m=>[m,9,'ice',0,0]),
+  ]);
+});

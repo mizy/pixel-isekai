@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
-const { createProgression, practiceAction } = await load('progression');
+const { createProgression, practiceAction, skillUnlocked } = await load('progression');
 const { createInventory } = await load('inventory');
 const { parseSaveJson } = await load('saves');
 const sessionModule = async name =>
@@ -137,7 +137,9 @@ test('升级提示只列实际习惯增减，星辉护体为主动招式，跨�
   assert.equal(g.addToast.mock.callCount(),1);
   g.progression.training.credit(practiceAction('weapon'));
   g.gainExp(60+84);
-  assert.equal(g.addToast.mock.calls[1].arguments[0], 'Lv.3 · 技能点 +1');
+  assert.equal(skillUnlocked('frost', {level:2}), false);
+  assert.equal(skillUnlocked('frost', {level:g.player.level}), true);
+  assert.equal(g.addToast.mock.calls[1].arguments[0], 'Lv.3 · 技能点 +1 · 解锁冰环');
   assert.equal(g.addToast.mock.calls[2].arguments[0], 'Lv.4 · 技能点 +1 · 武技 +2');
 });
 

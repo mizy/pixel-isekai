@@ -338,6 +338,7 @@ export function createInventoryMenu(
       starlight: '星辉护体',
       gust: '疾风步',
       crescent: '月牙斩',
+      frost: '冰环',
       parry:'盾反', dodge:'闪避',
       ward: '星辉余韵（被动）',
       step: '疾风步·轻身（被动）',

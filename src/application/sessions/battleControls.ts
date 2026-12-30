@@ -36,7 +36,7 @@ export const battleControlsPort = sessionPort(
     'audio', 'monsters', 'addToast', 'pressed', 'down', 'input', 'vitals', 'skillCooldown',
     'activeSkillUnlocked', 'weaponDef', 'cooldowns', 'monsterCenterY', 'pressAttack',
     'tryActiveSkill', 'addFloater', 'faceLock', 'castFireball', 'executeRewrite',
-    'startJumpSlash', 'executeStarlight', 'startGust', 'executeCrescent', 'rewriteBarrierDur',
+    'startJumpSlash', 'executeStarlight', 'startGust', 'executeFrost', 'executeCrescent', 'rewriteBarrierDur',
     'rewriteStunDur', 'spawnSlashArc', 'startJump', 'armJumpAttack', 'cancelJump', 'findInteractable'],
   [],
 );
@@ -157,7 +157,7 @@ export function createBattleControls(
 export function createCombatInput(session: FighterPort<
     'progression' | 'actions' | 'activeMonsters' | 'activeSkillUnlocked' | 'addFloater' | 'addToast' | 'audio'
     | 'castFireball' | 'casting' | 'cooldowns' | 'dash' | 'down' | 'entities'
-    | 'equipment' | 'executeCrescent' | 'executeRewrite' | 'executeStarlight' | 'faceLock' | 'flight'
+    | 'equipment' | 'executeFrost' | 'executeCrescent' | 'executeRewrite' | 'executeStarlight' | 'faceLock' | 'flight'
     | 'heroCastOrigin' | 'input' | 'jump' | 'lockTarget' | 'lowDetail' | 'motion'
     | 'particles' | 'pendingSkill' | 'player' | 'pressAttack' | 'pressed' | 'rewriteBarrierDur'
     | 'rewriteStunDur' | 'skillCooldown' | 'skillSlots' | 'skills' | 'spawnSlashArc' | 'startGust'
@@ -318,7 +318,7 @@ export function createCombatInput(session: FighterPort<
     }
     if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
     else session.faceLock();
-    if (id === 'fire' || id === 'rewrite') session.motion.cast(0.34);
+    if (def.presentation || id === 'rewrite') session.motion.cast(0.34);
     if (def.presentation && session.heroCastOrigin && !session.suppressImpacts) present(() =>
       session.particles?.charge?.(cast, session.heroCastOrigin(), def.presentation!, session.lowDetail));
     return 'accepted';
@@ -340,6 +340,9 @@ export function createCombatInput(session: FighterPort<
         break;
       case 'gust':
         session.startGust(gustDirection);
+        break;
+      case 'frost':
+        session.executeFrost();
         break;
       case 'crescent':
         session.executeCrescent();
