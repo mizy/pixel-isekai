@@ -6,7 +6,7 @@ type InnVisit=Readonly<{id:InteriorId;data:ReturnType<typeof createInteriorRoom>
 export type AreaId = InteriorId | 'world' | 'dungeon' | typeof VALLEY.id;
 export type ValleyVisit = {
   readonly data: ValleyWorld;
-  readonly studio?:Readonly<{room:AtelierRoom;art:AtelierPreparedArt;dispose:()=>void}>;
+  readonly studio?:Readonly<{room:AtelierRoom;art:AtelierPreparedArt;paper?:ReturnType<typeof import('./paperExit').createPaperExit>;dispose:()=>void}>;
   readonly returnPos: Readonly<{ x: number; y: number }>;
   readonly monsters: readonly Monster[];
 };

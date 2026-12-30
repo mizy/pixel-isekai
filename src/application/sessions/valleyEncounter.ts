@@ -5,7 +5,7 @@ import { sessionPort } from './ports';
 import { present } from './battleFeedback';
 
 export const valleyEncounterPort=sessionPort(
-  ['quest','valley','areas','pages','entities','player','rng','mode','createMonster','damagePlayer',
+  ['time','quest','valley','areas','pages','entities','player','rng','mode','createMonster','damagePlayer',
     'gear','grantReward','flight','saveNow','audio','addToast','burst'],
   [],
 );
@@ -132,11 +132,15 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
     if(visit.studio){
       const key=visit.studio.room.key;
       if(!monster.fieldBoss||key==='foyer'){
+        if (monster.echo) visit.studio.paper?.begin(monster,session.time);
         present(()=>session.burst(monster.x,monster.y,'#cfd0ef',8));
         return true;
       }
       const stage=STUDIO[key];
-      for(const m of visit.monsters)if(m!==monster&&!m.dead)session.entities.defeatMonster(m,true);
+      for(const m of visit.monsters) {
+        if(m!==monster && !m.dead && session.entities.defeatMonster(m,true) && m.echo)
+          visit.studio.paper?.begin(m,session.time);
+      }
       const first=session.pages.recordStudio(stage.mark);
       if(first)session.saveNow();
       present(()=>session.addToast(key==='gallery'?'真迹显现 · 东门进入深厅':key==='deep'?'颜色归还 · 东门进入终厅':

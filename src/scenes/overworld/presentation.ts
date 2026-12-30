@@ -12,7 +12,7 @@ import type * as UI from '../../ui';
 import type { World, DungeonData } from '../../world';
 import type { PrologueScene } from '../prologue/story';
 import type { DungeonHudFacts } from '../dungeon/hud';
-import type { SceneSnapshotId } from './snapshot';
+import type { SceneSnapshot, SceneSnapshotId } from './snapshot';
 
 export interface Landmark { readonly x: number; readonly y: number; readonly name: string; readonly r: number }
 interface Viewport {
@@ -89,7 +89,7 @@ type Frame = Readonly<{
   suppressImpacts: boolean;
   areaId: SceneSnapshotId;
   areaBounds: Readonly<{width:number;height:number}>;
-  studio?:Readonly<{room:import('../../world').AtelierRoom;art:import('../../world').AtelierPreparedArt;progress:ReturnType<typeof import('../../data').studioProgress>}>;
+  studio?:Readonly<{paperExit?:SceneSnapshot['paperExit'];room:import('../../world').AtelierRoom;art:import('../../world').AtelierPreparedArt;progress:ReturnType<typeof import('../../data').studioProgress>}>;
   studioUnlocked?:boolean;
   valleyExit: Readonly<{x:number;y:number}> | null;
   valleyBridgeRestored: boolean;

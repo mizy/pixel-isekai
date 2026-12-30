@@ -33,6 +33,7 @@ export function createSceneQueries(
       viewport: { width: session.viewW, height: session.viewH },
       player: session.player,
       npcs: sceneId === 'world' ? session.npcs : [],
+      paperExit: session.areas.valley()?.studio?.paper?.read(session.time),
       monsters: session.activeMonsters(),
       monsterId: (m) => session.monsterId(m),
       projectiles: session.projectiles,

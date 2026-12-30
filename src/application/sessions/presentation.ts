@@ -197,7 +197,7 @@ export function presentationFor(game: PlayState): Presentation {
     get areaBounds() { return game.areas.bounds(); },
     get studio(){
       const studio=game.valley?.studio;
-      if(studio)return {room:studio.room,art:studio.art,progress:studioProgress(game.pages.has)};
+      if(studio)return {room:studio.room,art:studio.art,paperExit:studio.paper?.read(game.time),progress:studioProgress(game.pages.has)};
     },
     get studioUnlocked(){return game.pages.has(KNIGHT_MARK);},
     get valleyExit() { return game.valley?.data.query.exit ?? null; },

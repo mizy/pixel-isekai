@@ -1,4 +1,5 @@
-import { paintMonsterAction } from '../../animation';
+import { creatureSkin, drawEntitySprite } from '../../assets';
+import { paintCreature, paintMonsterAction } from '../../animation';
 import { STUDIO, ENDINGS, studioChallenge } from '../../data';
 import { drawText } from '../../ui';
 import { paintAtelierRoom } from '../../world';
@@ -7,8 +8,9 @@ import type { Presentation } from './presentation';
 
 type View=Pick<Presentation,'studio'|'monsters'|'player'|'renderSlash'|'renderProjectiles'|'renderParticles'|'renderFloaters'|'drawHeroSprite'|'time'|'assets'>;
 export function paintStudio(ctx:CanvasRenderingContext2D,s:View){
-  if(!s.studio)return;
-  const {room,art,progress}=s.studio;
+  const studio=s.studio;
+  if(!studio)return;
+  const {room,art,progress,paperExit}=studio;
   const key=room.key,p=s.player;
   const live=s.monsters.filter(m=>!m.dead);
   const boss=live.find(m=>m.fieldBoss);
@@ -16,6 +18,20 @@ export function paintStudio(ctx:CanvasRenderingContext2D,s:View){
     ...live.map(m=>({x:m.x,y:m.y,paint:(c:CanvasRenderingContext2D)=>{
       paintMonsterAction(c,s.assets.sprites,m,{width:room.width,height:room.height,time:s.time,camX:0,camY:0,night:0});
     }}))];
+  if (paperExit) {
+    const {x,y,dir,clip,frame,alpha}=paperExit;
+    actors.push({x,y,paint(c){
+      const sprites=s.assets.sprites;
+      const skin=creatureSkin(sprites,'faceless_puppet');
+      c.save();
+      c.globalAlpha *= alpha;
+      if (skin?.rig.clips.some(a=>a.id===clip && !a.loop)) paintCreature(c,skin,{clip,frame,dir},x,y);
+      else drawEntitySprite(c,sprites.faceless_puppet ?? sprites.goblin,
+        {x,y,dir,moving:false,animT:0,attackT:0,castT:0,hurtT:0,flashT:0,phase:0},
+        {time:s.time,camX:0,camY:0,shadow:false});
+      c.restore();
+    }});
+  }
   paintAtelierRoom(ctx,room,art,actors,{time:s.time,restored:boss?!!boss.stunT:progress.color});
   const label=(text:string,x:number,y:number,color='#ffe3ae')=>drawText(ctx,text,x,y,9,color,'center',700);
   for(const d of room.layout.doors){

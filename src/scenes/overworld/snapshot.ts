@@ -10,6 +10,8 @@ import type { AnimState, Dir, Monster, Npc, Projectile } from '../../data';
 export type SceneSnapshotId = 'world' | InteriorId | 'dungeon' | 'faded-valley';
 export type SnapshotActorKind = 'player' | 'npc' | 'monster';
 
+type PaperExit = Readonly<{x:number; y:number; dir:Dir; clip:'false_dissolve'; frame:number; alpha:number}>;
+
 export interface SnapshotVec2 {
   readonly x: number;
   readonly y: number;
@@ -80,6 +82,7 @@ export interface SnapshotProjectile {
 export interface SceneSnapshot {
   /** Already copied and frozen by the query owner. */
   readonly battleParticles?: BattleParticles;
+  readonly paperExit?: PaperExit;
   readonly sceneId: SceneSnapshotId;
   readonly tick: number;
   readonly time: number;
@@ -92,6 +95,7 @@ export interface SceneSnapshot {
 export interface SceneSnapshotSource {
   /** Already copied and frozen by the query owner. */
   readonly battleParticles?: BattleParticles;
+  readonly paperExit?: PaperExit;
   readonly sceneId: SceneSnapshotId;
   readonly tick: number;
   readonly time: number;
@@ -221,6 +225,7 @@ function collect(source: SceneSnapshotSource, cached?: ActorCache): SceneSnapsho
   }
   const projectiles = source.projectiles.map((p) => snapshotProjectile(source.projectileId(p), p));
   return Object.freeze({
+    ...(source.paperExit && {paperExit:Object.freeze({...source.paperExit})}),
     ...(source.battleParticles && { battleParticles: source.battleParticles }),
     sceneId: source.sceneId,
     tick: source.tick,

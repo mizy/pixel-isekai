@@ -1,3 +1,4 @@
+import { createPaperExit } from './paperExit';
 import { STUDIO } from '../../data';
 import { KNIGHT_MARK, COLOR, ST, VALLEY, VALLEY_BRIDGE_MARK } from '../../data';
 import { createAtelierRoom, prepareAtelierArt, createValleyWorld } from '../../world';
@@ -97,7 +98,8 @@ export function createValleyTravel(session: ReturnType<typeof valleyTravelPort>)
         if(!canvas)throw Error('画室画布不可用');
         return canvas;
       });
-      return Object.freeze({room,art,dispose});
+      const paper = key === 'gallery' ? createPaperExit(session.assets.sprites) : undefined;
+      return Object.freeze({room,art,paper,dispose});
     }catch{dispose();return;}
   }
   function crossStudio():boolean{
