@@ -23,6 +23,21 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
   const action = sampleAction(p);
   const { row, step, jump, cast } = action;
   const w = (hero ? atlas.heroWidth : atlas.npcWidth) * (scale > 1 ? atlas.zoomFactor : 1);
+  if (sheets.ironPreview && id===0 && p.weapon==='iron_sword' && !p.customClip && !p.swordForm && p.kick===undefined) {
+    const key = action.action==='strike' ? ['slash','lift','heavy'][p.stage??0] :
+      action.action==='walk' ? 'run' : action.action==='idle' ? 'idle' : undefined;
+    const clip=key && sheets.ironPreview.get(key);
+    if(clip){
+      const row={down:0,left:2,up:4,right:6}[p.dir];
+      const col=action.action==='strike'? Math.max(0,Math.min(11,Math.round(6+6*(p.strike??0)))) :
+        Math.floor((action.action==='walk'?action.phase:((action.time*2/3)%1+1)%1)*12);
+      const at=row*12+col;
+      const anchor=([x,y]:number[])=>({x:x/2,y:y/2});
+      const width=48;
+      return {sheet:clip.sheet,custom:true,iron:true,sourceSize:clip.size,anchors:{nearHand:anchor(clip.hands[at]),farHand:anchor(clip.off[at]),cast:anchor(clip.tips[at])},
+        sx:col*192,sy:row*192,w:width,dx:0,rise:(137/192-atlas.foot/atlas.cell)*width,rotation:0,jump:0,cast:0};
+    }
+  }
   const motion = requestedMotion(sheets, id, p);
   if (motion)
     return {
@@ -136,7 +151,7 @@ export function sampleActorRig(
         : undefined;
   const placement = placeFrame(
     live ? { ...frame, dx: 0, rise: 0, rotation: 0 } : frame,
-    pose.dir,
+    'iron' in frame ? 'down' : pose.dir,
     origin,
     scale,
   );
@@ -194,7 +209,8 @@ export function drawActorFrames(
     c.drawImage(sheet, sx, sy, atlas.cell, atlas.cell, -w / 2 - 8, (-w * atlas.foot) / atlas.cell, w, w);
     c.globalAlpha = 1;
   }
-  c.drawImage(sheet, sx, sy, atlas.cell, atlas.cell, -w / 2, (-w * atlas.foot) / atlas.cell, w, w);
+  const sourceSize=frame.sourceSize ?? atlas.cell;
+  c.drawImage(sheet, sx, sy, sourceSize, sourceSize, -w / 2, (-w * atlas.foot) / atlas.cell, w, w);
   c.restore();
   return true;
 }

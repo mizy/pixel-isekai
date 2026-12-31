@@ -18,6 +18,9 @@ importers:
       '@webgpu/types':
         specifier: 0.1.74
         version: 0.1.74
+      mz-animate:
+        specifier: link:../mz-animate
+        version: link:../mz-animate
       playwright-core:
         specifier: 1.56.1
         version: 1.56.1
@@ -27,16 +30,6 @@ importers:
       vite:
         specifier: ^6.0.3
         version: 6.4.6
-
-  tools/mz-animate:
-    dependencies:
-      '@napi-rs/canvas':
-        specifier: 1.1.0
-        version: 1.1.0
-    devDependencies:
-      playwright-core:
-        specifier: 1.56.1
-        version: 1.56.1
 
 packages:
 

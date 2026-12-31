@@ -99,3 +99,7 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 ### 同族武器持握
 
 `atlases/hero-parts.ts` 按 `WEAPONS` 顺序为主角与居民三视图生成独立格，前三旧格不动。弓默认继承家族弓形及握点 (7,24)。原创持握纹理在 `bowArt` 按武器 ID 追加 `{ rows, palette, tipLength }`。rows 为 46 行、每行 15 个单字符，点号透明，其他字符必须有调色板颜色，零基第 24 行第 7 列须不透明。tipLength 为握点到弓尖的像素距离，范围 (0,24]。未登记走家族默认，非法登记报错。背包图标仍使用武器定义的 icon 索引。纹理不参与伤害或射程计算。
+
+## 铁剑开发预览
+
+开发服带 `ironPreview` 序号时，加载同源工坊清单，校验 192 像素帧格、图片尺寸和三个挂点序列后返回可选的 `ActorSheets.ironPreview`。清单损坏或图片解码失败时整套回退。正式构建和默认地址不读取工坊产物。

@@ -62,6 +62,40 @@ const thrust = Object.freeze([
 const restKey = (phase: number) => key(phase, 0, 0, 0, 0, 2.2, 0);
 const track = (...middle: Key[]) => Object.freeze([restKey(-1), ...middle, restKey(1)]);
 const forward = Math.PI / 2;
+// The three passes meet the same attack axis. Their height, shoulder lead and
+// velocities on either side of contact distinguish the cut, lift and drop.
+const crescent = Object.freeze([
+  track(
+    key(-.64,-.73,3,.63,-1.85,-.25,.09),
+    key(-.38,-.49,4,.31,-1.75,.14,.32),
+    key(-.14,.45,2,-1.02,-.81,.85,.77),
+    key(0,1.18,1,-1.72,-.19,forward,.94),
+    key(.16,1.34,4,-1.04,-.19,2.48,1),
+    key(.41,.89,5,-.35,-.49,3.08,.93),
+    key(.78,.19,2,.03,-.39,2.74,.3),
+  ),
+  track(
+    key(-.64,-.68,7,.52,-.65,3.52,.25),
+    key(-.29,-.28,9,.12,-.54,3.12,.48),
+    key(-.12,.21,8,-.6,-.38,2.45,.75),
+    key(0,.79,4,-1.07,-.23,forward,.95),
+    key(.14,.94,-3,-2.24,-.62,-.16,1),
+    key(.35,.41,-4,-2.43,-.86,-.71,.93),
+    key(.6,-.14,-1,-1.51,-1.39,-.4,.64),
+    key(.82,-.1,0,-.45,-1.22,.88,.2),
+  ),
+  track(
+    key(-.74,-.38,3,-.83,-1.67,.29,.11),
+    key(-.5,-.93,-3,-2.17,-1.08,-1.14,.28),
+    key(-.29,-1.03,-4,-2.38,-.91,-1.25,.41),
+    key(-.12,-.17,-2,-2.48,-.46,-.14,.76),
+    key(0,1.56,4,-1.65,-.38,forward,1),
+    key(.09,1.8,8,-.88,-.13,2.74,1),
+    key(.27,1.59,9,-.65,-.21,2.92,1),
+    key(.56,.91,7,-.48,-.46,2.78,.88),
+    key(.81,.17,1,-.18,-.54,2.38,.25),
+  ),
+]);
 const spearReturn = track(
   key(-.62, -.64, 4, .16, -1.75, 2.14, .3),
   key(-.23, -.27, 3, -.46, -1.26, 1.88, .58),
@@ -163,7 +197,8 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
   const family = casting ? undefined : p.weapon && WEAPON_BY_ID[p.weapon]?.family;
   const isThrust = !casting && !!weaponStage(p.weapon ? WEAPON_BY_ID[p.weapon] : null, stage).thrustWidth;
   const keys = casting ? (p.starStaff==="ice" ? icePlant : channelSpell) : family==='fist' ? boxing[stage] : family==='staff' ? pole[stage]
-    : family==='bow' ? archery[stage] : isThrust ? (stage===1?spearReturn:thrust) : family==="spear" ? spearSweep : cuts[stage];
+    : family==='bow' ? archery[stage] : isThrust ? (stage===1?spearReturn:thrust) : family==="spear" ? spearSweep
+    : p.weapon==='iron_sword' && p.swordForm==='crescent' ? crescent[stage] : cuts[stage];
   const channel = curve(keys, t);
   const weight = Math.min(1, (1 + t) * 2.4, (1 - t) * 2.4);
   const axis = back ? 0 : side ? Math.PI / 2 : Math.PI;

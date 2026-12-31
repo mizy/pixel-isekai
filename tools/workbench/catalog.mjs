@@ -1,0 +1,30 @@
+export const catalog = [
+  [
+    'actor',
+    '角色',
+    '角色动作',
+    '角色',
+    ['hero', 'mira', 'hero-four'],
+    ['主角 · 正面', '米拉 · 正面', '主角 · 四向全动作'],
+  ],
+  ['dress', '装备', '纸娃娃试装', '上装', ['ember', 'silver', 'base'], ['赤焰', '霜银', '旅装']],
+  ['weapon', '武器', '三段剑术', '武器', ['iron_sword', 'apprentice_sword'], ['铁剑', '学徒短剑']],
+  ['skill', '技能', '星环爆发', '色调', ['ice', 'fire', 'lilac'], ['冰蓝', '烈焰', '星紫']],
+  ['scene', '场景', '镇街布景', '建筑', ['guild', 'smithy', 'house_0'], ['公会', '铁匠铺', '民居']],
+  ['map', '地图', '晨星镇巡逻', '居民', ['balo', 'tom', 'pip', 'bain'], ['Balo', 'Tom', 'Pip', 'Bain']],
+  [
+    'quest',
+    '任务',
+    '出发前的准备',
+    '首个目标',
+    ['sword', 'outfit', 'fireball'],
+    ['购剑', '换装', '学习火球'],
+  ],
+  ['balance', '数值', '同阶段武器对照', '基准', ['iron_sword', 'apprentice_sword'], ['铁剑', '学徒短剑']],
+  ['arena', '仿真', '石像守护者', '种子', ['41', '42', '43'], ['41', '42', '43']],
+].map(([id, label, title, field, values, labels]) => ({ id, label, title, field, values, labels }));
+export function resolveJob(id, value) {
+  const item = catalog.find((x) => x.id === id);
+  if (!item || !item.values.includes(value ?? item.values[0])) throw Error('未知工厂或参数');
+  return { ...item, value: value ?? item.values[0] };
+}

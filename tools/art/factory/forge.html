@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>像素尽头 · 3D 工坊</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5eef0;background:#0b121c;font:14px system-ui;color-scheme:dark;--edge:#2b4052;--mint:#8ce7c8}
+header,footer,.row,#producer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{padding:14px 3%;background:#101b29;border-bottom:1px solid var(--edge)}
+header strong{margin-right:auto;font-size:18px}a{color:var(--mint);text-decoration:none}
+button,select,.link{background:#192939;color:inherit;border:1px solid #344759;border-radius:9px;padding:9px 13px;min-height:42px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible,.link:hover{border-color:var(--mint)}button[aria-pressed=true],#producer button,#play{background:var(--mint);color:#102633;font-weight:650}
+main{display:grid;grid-template-columns:195px minmax(0,1fr) 240px;gap:16px;padding:18px 3%}
+aside,article{background:#111e2c;border:1px solid var(--edge);border-radius:16px;padding:16px;min-width:0}
+aside{display:flex;flex-direction:column;gap:10px}aside button{text-align:left}
+h2{font-size:14px;color:#a7bac8;margin:3px 0 4px;letter-spacing:.08em}small,#status{color:#a8bace;line-height:1.8}
+#clips{display:grid;gap:7px}#clips button{display:flex;justify-content:space-between}#clips span{font:12px monospace;opacity:.72}
+article{padding:0;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 60%,#30475b,#142334 75%)}
+#stage{display:block;width:100%;height:clamp(330px,54vh,680px)}
+article .row{padding:12px;justify-content:center;border-top:1px solid var(--edge)}
+#label{position:absolute;left:20px;top:16px;pointer-events:none;font-size:20px;font-weight:650}
+#label small{display:block;font:12px monospace;color:#edc788;margin-bottom:6px}
+#dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#dirs button{padding:0;text-align:center;font-size:12px}
+#dirs canvas{display:block;width:100%;height:clamp(52px,8.6vh,100px);object-fit:contain;image-rendering:pixelated}
+#tiny{width:48px;height:48px;image-rendering:pixelated}
+footer input{flex:1;accent-color:var(--mint);min-width:65px}footer output{font:14px monospace;color:#ffda8f}
+#status{padding:0 3% 12px}#library{max-width:100%}#download{margin-top:auto;text-align:center}
+@media(max-width:1000px){main{grid-template-columns:150px minmax(0,1fr) 158px;gap:7px;padding:8px}aside{padding:8px;gap:5px}
+header,footer{padding:6px 10px;gap:6px}body{font-size:13px}#stage{height:clamp(225px,54vh,420px)}button,select,.link{padding:6px 8px;min-height:36px}#label{font-size:15px;top:9px;left:10px}
+#dirs canvas{height:42px}article .row{gap:4px;padding:5px}#status{display:none}}
+@media(max-width:700px){main{grid-template-columns:1fr}article{grid-row:1}#dirs,#clips{grid-template-columns:repeat(4,1fr)}footer{position:sticky;bottom:0}#clips span{display:none}header strong{font-size:15px}}
+@media(min-width:701px) and (max-height:560px){
+main{height:calc(100dvh - 99px);grid-template-columns:155px minmax(0,1fr) 160px;grid-template-rows:minmax(0,1fr);gap:6px;padding:5px}
+header,footer{padding:4px 9px;min-height:49px}button,.link,select{min-height:36px;padding:5px 8px}
+aside{overflow:auto;gap:4px;padding:6px}#stage{height:calc(100% - 48px)}
+article .row{padding:5px;gap:5px}#dirs canvas{height:clamp(28px,calc((100dvh - 250px)/4),64px)}
+#dirs button{line-height:15px}#status{display:none}#clips{gap:4px}#clips button{min-height:34px}
+#label small{display:none}#label{font-size:14px}
+}
+</style>
+<body>
+<header><a href="./index.html">‹ 美术工厂</a><strong>3D 工坊</strong><div id="producer"></div><a id="field" class="link">游戏预览 ↗</a></header>
+<main>
+<aside><h2>角色资产</h2><select id="library" aria-label="角色"></select>
+<h2>动作序列</h2><div id="clips"></div>
+<div class="row"><canvas id="tiny" width="48" height="48"></canvas><small>游戏尺寸<br>1 ×</small></div>
+<a id="download" class="link" download>下载图集 ↓</a><a href="generated/index.json" download>配方和挂点 JSON ↓</a></aside>
+<article><div id="label"></div><canvas id="stage"></canvas>
+<div class="row"><button id="pins" aria-pressed="false">挂点</button><button id="bg">切换底色</button><select id="zoom" aria-label="缩放"><option value="0">适应画布</option><option value="1">原图 1×</option><option value="2">2×</option><option value="3">3×</option></select><button id="hit">出手帧</button></div></article>
+<aside><h2>八向同步</h2><div id="dirs"></div><small>选择朝向放大审片</small></aside>
+</main>
+<div id="status" role="status">载入资产…</div>
+<footer><button id="play">暂停</button><button id="prev" aria-label="上一帧">◀</button><button id="next" aria-label="下一帧">▶</button>
+<input type="range" id="time" aria-label="帧序号" min="0" max="11" value="0"><output></output>
+<select id="speed" aria-label="速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></footer>
+<script type="module" src="forge.mjs"></script></body></html>

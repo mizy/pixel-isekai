@@ -8,6 +8,7 @@
 
 | 想回答的问题 | 唯一维护位置 | 内容边界 |
 | --- | --- | --- |
+| 如何统一制作与 AI 验收 | [工作台入口](../tools/workbench/README.md) · [分期计划](project/factory-workbench.md) | 九类工厂、共用界面、数值实验与仿真验收规划 |
 | 游戏由哪些系统组成 | [二级架构图](project/game-system-map.md) | 系统结构、玩家路径和依赖关系 |
 | 做到哪了，下一项是什么 | [执行清单](project/pixel-isekai-todo.md) | 五色状态、优先级、里程碑、验收条件和协作进度 |
 | 两章交付到哪里，谁负责 | [阶段目标](project/next-stage-goals.md) | 产品范围、责任边界、交付判据 |
@@ -27,7 +28,7 @@
 ## 美术与制作
 
 - [室内素材库](art/interior-isekai-art-library.md)定义通用尺寸、拼装和遮挡。[遗忘画室](art/forgotten-studio-art.md)只写该场景的环境语言和专属资源。
-- [角色骨骼](art/character-rigs.md)定义绑定，[骨骼工坊](art/rig-studio.md)说明制作操作，[动画验收](art/web-animation-review.md)说明检查方法。
+- [角色骨骼](art/character-rigs.md)定义绑定，[四向骨骼动作库](../tools/art/hero-four/README.md)供新动作制作，[骨骼工坊](art/rig-studio.md)维护存量工程，[动画验收](art/web-animation-review.md)说明检查方法。
 - [AI 生产管线](art/ai-pipeline.md) · [参考图](art/style-key-v1-2026-12-22.png) · [风格参数](art/style-key-v1.json) · [晨曦提示词](art/dawn-prompts.json) · [半身像](art/cast-portraits.txt) · [背面](art/cast-back.txt)
 - [许可与署名](art/credits.md) · [逐项素材清单](art/asset-manifest.md)
 
@@ -58,7 +59,7 @@
 |[世界观与剧情](../.agents/skills/pixel-worldbuilding/SKILL.md)|设计区域、两章剧情、角色动机与选择延续|
 |[横屏交互](../.agents/skills/pixel-ui/SKILL.md)|设计和验收 HUD、行囊、触控操作与移动端布局|
 |[工程交付](../.agents/skills/pixel-delivery/SKILL.md)|运行项目门禁、核验生产构建、检查版本与部署证据|
-|[MZ Animate](../.agents/skills/mz-animate/SKILL.md)|[动画工具](../tools/mz-animate/README.md) · 分件装配、骨骼动画、网格形变、工作台与导出|
+|[MZ Animate](../.agents/skills/mz-animate/SKILL.md)|[独立工具接入](../tools/art/hero-motion/README.md) · 分件装配、骨骼动画、网格形变、工作台与导出|
 |[美术工厂](../.agents/skills/pixel-art-factory/SKILL.md)|分件、骨骼、动作、纹理与审片|
 |[能力评测](../.agents/skills/pixel-benchmark/SKILL.md)|评测场景、反例、快照与退化|
 |[内容生产](../.agents/skills/pixel-content-production/SKILL.md)|按现有接口接入装备、怪物、任务和场景|

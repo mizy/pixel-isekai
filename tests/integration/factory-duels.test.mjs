@@ -6,6 +6,7 @@ import { createSimulator } from '../../scripts/simulation/engine.mjs';
 import { data } from '../../scripts/simulation/rules.mjs';
 import { assemble, json } from '../../scripts/art-factory/build.mjs';
 import { creatureDuels, checkShardPair, checkWingPair, checkRingPair } from '../../scripts/art-factory/duels.mjs';
+import { drill } from '../../.agents/skills/pixel-art-factory/preview/cues.mjs';
 import { decode } from '../../tools/replay/decoder.mjs';
 
 test('245 两个真实对局同锁向，静止全程安全，侧移只吃首轮一枚石片',()=>{
@@ -267,4 +268,32 @@ test('245 和 248 可改走相反一侧，原静止场及首次锁定保持一�
     const feet = (r) => decode(r).seek(first(r).tick - 1)[0];
     assert.ok(feet(duel).y < 150 && feet(original.duel).y > 150);
   }
+});
+
+test('铁剑月弧只复用仿真实际命中时刻，远距离挥空没有接触', () => {
+  const sim = createSimulator();
+  function run(x) {
+    const units = [
+      { type: 'hero', team: 'blue', at: [150, 160], weapon: 'iron_sword',
+        input: [[1, 0, 0, 'attack'], [27, 0, 0, 'attack'], [56, 0, 0, 'attack']] },
+      { type: 'hero', team: 'red', level: 10, ai: 'dummy', at: [x, 160] },
+    ];
+    const { replay } = sim.run({ seconds: 2, seed: 7, map: 'open', units }, { replay: true });
+    const reader = decode(replay);
+    assert.equal(replay.events.filter(e => e.kind === 'swing').length, 3);
+    return replay.events.filter(e => e.kind === 'hit' || e.kind === 'crit').map(e => {
+      const actor = reader.seek(e.tick)[0];
+      return { tick: e.tick, stage: actor.attackStage, elapsed: actor.contactAt, critical: actor.critical };
+    });
+  }
+  const hits = run(174);
+  assert.equal(hits.length, 3);
+  assert.equal(drill.length, hits.length);
+  for (const [i, cue] of drill.entries()) {
+    assert.equal(hits[i].stage, i);
+    assert.equal(hits[i].tick, cue.tick);
+    assert.equal(hits[i].critical, cue.critical);
+    assert.ok(Math.abs(hits[i].elapsed - cue.elapsed) < 1e-8);
+  }
+  assert.deepEqual(run(320), []);
 });

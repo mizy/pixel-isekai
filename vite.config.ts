@@ -1,3 +1,4 @@
+import {ironWorkshop} from "./tools/art/factory/local.mjs";
 import { readdirSync } from "node:fs";
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
@@ -19,5 +20,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [serviceWorkerPlugin()],
+  plugins: [ironWorkshop(),serviceWorkerPlugin()],
 });

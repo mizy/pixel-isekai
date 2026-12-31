@@ -168,3 +168,35 @@ test('法杖随近手，杖头为施法挂点；冰环落杖与火球前送不�
     assert.equal(sample(undefined).live.tip,undefined);
   }
 });
+
+test('月弧只改变铁剑试演，四向接触轴、握点、落脚与始末姿势稳定', t => {
+  const rig = setup(t);
+  const sample = (dir, stage, strike, extras = {}) =>
+    rig(0, { dir, stage, strike, swordForm: 'crescent', ...extras }).live;
+  for (const [dir, x, y] of [['right', 1, 0], ['left', -1, 0], ['up', 0, -1], ['down', 0, 1]]) {
+    for (const stage of [0, 1, 2]) {
+      const base = strike => sample(dir, stage, strike, { swordForm: undefined });
+      for (const end of [-1, 1]) assert.deepEqual(sample(dir, stage, end).layers, base(end).layers);
+      const hit = sample(dir, stage, 0);
+      assert.notDeepEqual(hit.joints.chest, base(0).joints.chest);
+      const length = Math.hypot(hit.tip.x - hit.nearHand.x, hit.tip.y - hit.nearHand.y);
+      close(hit.tip.x - hit.nearHand.x, length * x);
+      close(hit.tip.y - hit.nearHand.y, length * y);
+      for (let i = -30; i <= 30; i++) {
+        const frame = sample(dir, stage, i / 30);
+        const blade = frame.layers.find(layer => layer.name === 'near-blade');
+        close(frame.nearHand.x, blade.x);
+        close(frame.nearHand.y, blade.y);
+        close(frame.farFoot.y, feet.y);
+        assert.ok(frame.tip.y <= feet.y);
+      }
+    }
+  }
+  const tipY = (stage, strike) => sample('right', stage, strike).tip.y;
+  assert.ok(tipY(1, -.15) > tipY(1, .15));
+  assert.ok(tipY(2, -.15) < tipY(2, .15));
+  for (const weapon of ['apprentice_sword', 'traveler_spear', 'boxing_gloves']) {
+    assert.deepEqual(sample('right', 2, .1, { weapon }).layers,
+      sample('right', 2, .1, { weapon, swordForm: undefined }).layers);
+  }
+});

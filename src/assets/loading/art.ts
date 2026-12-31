@@ -1,3 +1,4 @@
+import {loadIronPreview,type IronPreview} from './iron-preview';
 import { loadStudio, loadRooms, type RoomImages, type RoomSources, type RoomArtMap } from './room';
 import type { WildKind } from '../../data';
 import {loadCreatureSheets,type CreatureSheets} from './creatures';
@@ -12,10 +13,8 @@ import { createFireballTexture } from '../textures/fireball';
 import { createImageBatch, readImage } from './images';
 import { ACTOR_ATLAS, PORTRAIT_HD_SIZE } from '../../data';
 import { royalSheet, townWalk } from '../atlases/draw';
-
 export { drawEntitySprite, drawMonsterSprite, monsterSheetKey, drawSpriteFrame, entityFrameCol } from '../atlases/draw';
 export type { MonsterDrawOpts, SpriteDrawOpts } from '../atlases/draw';
-
 export interface EnvSprite {
   img: HTMLImageElement;
   /** 相对锚点的绘制偏移（世界坐标直接加） */
@@ -111,6 +110,7 @@ export interface ModernAssets {
 }
 
 export interface ActorSheets {
+  readonly ironPreview?: IronPreview;
   readonly skins?: readonly (HumanoidSkin | undefined)[];
   readonly clips?: Awaited<ReturnType<typeof loadActorClips>>;
   readonly rigs?: ActorRigLibrary;
@@ -403,6 +403,7 @@ async function loadBundle(
     actors:
       people && hero && skill
         ? {
+            ironPreview: await loadIronPreview(),
             clips,
             rigs,
             cast: people,

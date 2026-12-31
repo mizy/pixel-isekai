@@ -6,6 +6,8 @@ export interface FramePose {
   // Baked or skeletal override. The caller owns the local playback clock.
   readonly customClip?: MotionTime;
   weapon?: WeaponId;
+  /** Optional iron-sword choreography. Omit to keep the original strike tracks. */
+  readonly swordForm?: 'crescent';
   starStaff?: 'fire'|'ice';
   clothing?: import('../../data').ClothingLook;
   sprint?: boolean;

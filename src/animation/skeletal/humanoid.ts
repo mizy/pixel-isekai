@@ -82,11 +82,16 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const relative = (part: HumanoidPart, parent = torso, angle = 0) =>
     child(parent, part.u - facing.torso.u, part.v - facing.torso.v, angle);
   const head = relative(facing.head, torso, -torso.angle * 0.76);
-  const coat = relative(facing.coat, hips, (side ? 0.16 : 0.08) * beat - lean * 0.24);
+  // Cloth reverses after the blade and returns to zero at either clip boundary.
+  const phase = p.strike ?? 0;
+  const flutter = Math.abs(phase) < 1 && striking && p.weapon === 'iron_sword' && p.swordForm === 'crescent'
+    ? Math.sin(Math.PI * (phase + 1) * .5) ** 2 * Math.cos(5 * (phase - .16)) * (p.stage === 2 ? .68 : .44)
+    : 0;
+  const coat = relative(facing.coat, hips, (side ? 0.16 : 0.08) * beat - lean * 0.24 - flutter * .32);
   const scarf = relative(
     facing.scarf,
     torso,
-    (back || side ? -1 : 1) * (0.1 * breath + 0.19 * beat + lean * 0.5),
+    (back || side ? -1 : 1) * (0.1 * breath + 0.19 * beat + lean * 0.5 + flutter),
   );
   const layers: SkinLayer[] = [];
   function world(j: Joint) {

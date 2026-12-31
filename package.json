@@ -1,9 +1,10 @@
 {
   "name": "pixel-isekai",
   "private": true,
-  "version": "1.15.9",
+  "version": "1.15.11",
   "type": "module",
   "scripts": {
+    "workbench": "node tools/workbench/index.mjs",
     "benchmark:impact": "node --test .agents/skills/pixel-world-rules/scripts/impact.test.mjs tests/integration/stone-impact.test.mjs",
     "skill:check": "node .agents/skills/pixel-architecture/scripts/check.mjs",
     "handoff": "node .agents/skills/pixel-benchmark/scripts/status.mjs --handoff",
@@ -16,7 +17,8 @@
     "studio": "vite --host 127.0.0.1 --port 5186 --strictPort",
     "mza:hero": "node tools/art/hero-motion/build.mjs",
     "mza:check": "node tools/art/hero-motion/check.mjs",
-    "mza": "node tools/mz-animate/cli/mza.mjs",
+    "mza:renderer": "node tools/art/hero-motion/renderer.mjs",
+    "mza": "mz-animate",
     "studio:ai": "node tools/skeleton/studio/cli.mjs",
     "art:factory": "node scripts/art-factory/run.mjs",
     "art:review": "vite --host 127.0.0.1 --port 5194 --strictPort",
@@ -58,6 +60,7 @@
   "devDependencies": {
     "@napi-rs/canvas": "1.1.0",
     "@webgpu/types": "0.1.74",
+    "mz-animate": "link:../mz-animate",
     "playwright-core": "1.56.1",
     "typescript": "^5.6.2",
     "vite": "^6.0.3"

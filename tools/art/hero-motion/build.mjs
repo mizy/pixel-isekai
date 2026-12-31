@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import {resolve,join} from 'node:path'
 import {createCanvas,loadImage} from '@napi-rs/canvas'
 import {createServer} from 'vite'
-import {command} from '../../mz-animate/sdk/index.mjs'
+import {command} from 'mz-animate'
 import {clips} from './motion.mjs'
 import assert from 'node:assert/strict'
 

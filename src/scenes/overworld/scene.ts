@@ -141,9 +141,10 @@ function appendActor(
     });
     return true;
   }
+  const size = frame.sourceSize ?? 96;
   layers.push({
     id: actor.id,
-    texture: { source: sheet, frame: { x: sx, y: sy, width: 96, height: 96 } },
+    texture: { source: sheet, frame: { x: sx, y: sy, width: size, height: size } },
     x: body.x,
     y: body.y,
     width: body.size,

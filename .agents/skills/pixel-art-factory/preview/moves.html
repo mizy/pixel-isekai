@@ -10,6 +10,12 @@
 <body>
 <header><a href="./index.html">‹ 工厂<span>　/　招式回放</span></a>
 <select id="weapon" aria-label="武器"></select>
+<select id="form" aria-label="铁剑试演">
+<option value="duel">月弧 · 对练</option>
+<option value="air">月弧 · 挥空</option>
+<option value="rig">月弧 · 素体</option>
+<option value="base">原版 · 素体</option>
+</select>
 <select id="dir" aria-label="方向"><option value="right">向右</option><option value="left">向左</option><option value="down">正面</option><option value="up">背面</option></select>
 <button id="ghost" aria-pressed="false" title="叠加本招前后 50 毫秒的姿势">叠影</button><button id="bones" aria-pressed="false">关节</button><button id="contact">出手帧</button></header>
 <main><canvas></canvas><section><small id="type">载入游戏纹理…</small><h1></h1><small id="phase"></small></section><aside></aside><small id="legend" hidden><span>前 50 ms</span>　<span>后 50 ms</span></small></main>

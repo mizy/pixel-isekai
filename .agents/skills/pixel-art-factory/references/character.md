@@ -1,5 +1,7 @@
 # 角色与骨骼
 
+本页维护存量角色工程和 NPC 自定义动作。新高清角色制作见[四向骨骼动作库](../../../../tools/art/hero-four/README.md)。
+
 ## 角色装配
 
 `pnpm studio:ai schema` 查询实时命令。`pnpm studio:ai new .verify/base.json` 创建现有主角基础工程。需要重新切分部件时运行 `pnpm studio:ai kit .verify/base.json .verify/cut-kit`，按输出模板制作 256×576 三视图透明部件表，执行 `pnpm studio:ai bind .verify/base.json parts.png .verify/skin.json`。图片相对工程目录。单独附件可以直接在配方 ops 用 bindImage 导入项目根目录下的 PNG 或 WebP。不要改变已经确认的主角身份。
