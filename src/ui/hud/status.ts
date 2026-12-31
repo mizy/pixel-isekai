@@ -1,101 +1,13 @@
 import { drawTouchVitals, drawVitals, plaque } from './vitals';
-import type { QuestGuide } from '../quests/guide';
-import { drawQuestTracker, type KnownPoiView } from '../quests/tracker';
+import { drawMinimap } from '../map/minimap';
+import { drawQuestTracker } from '../quests/tracker';
 import type { Assets } from '../../assets';
 import { drawIcon } from '../../assets';
 import { COLOR, CONTROL_ICONS, W } from '../../data';
 import { drawInnerBox, drawPanel, drawText, textWidth } from '../components/paint';
 
-export interface UiMarker {
-  x: number;
-  y: number;
-  color: string;
-  size?: number;
-  blink?: boolean;
-  outline?: string;
-}
-
-export interface HudSkillSlot {
-  id: string;
-  key: string;
-  name: string;
-  short: string;
-  icon: number;
-  mp: number;
-  cd: number;
-  cdMax: number;
-  locked: boolean;
-  color: string;
-  /** 当前选中/已装备到该槽（用于高亮） */
-  selected?: boolean;
-}
-
-export interface HudData {
-  navigation?: boolean;
-  mapVisible?: boolean;
-  combatAlpha?: number;
-  portraitIndex?: number;
-  hp: number;
-  maxHp: number;
-  mp: number;
-  maxMp: number;
-  exp: number;
-  expNext: number;
-  level: number;
-  clockLabel: string;
-  regionName: string;
-  sideGoal: string;
-  /** 与小地图粉色支线标记同一目标的方位和直线距离，不是可通行路径。 */
-  sideHint?: string;
-  sideShared?: boolean;
-  /** Only already discovered, not yet completed POIs; no route claim or undiscovered coordinates. */
-  knownPoi?: KnownPoiView | null;
-  valleyDirection?: string;
-  questTitle: string;
-  questLines: readonly string[];
-  questProgress: string;
-  herbs: number;
-  potions: number;
-  prompt: string | null;
-  minimap: HTMLCanvasElement;
-  playerX: number;
-  playerY: number;
-  worldSize: number;
-  markers: readonly UiMarker[];
-  /** 仅探索态（play）显示底部按键条；其他界面/覆盖层不绘制（避免压住对话框） */
-  showKeybar: boolean;
-  keybarAlpha: number;
-  guide: QuestGuide | null;
-  /** 第三幕：墨 / 已占据点 / 夜潮提示 */
-  ink: number;
-  captured: number;
-  strongholdTotal: number;
-  territoryLine: string;
-  tideLine: string;
-  tideAlert: boolean;
-  /** 与受袭墨锚红标一致的方位、直线距离和当前失败后果。 */
-  tideDirection: string;
-  tideRisk: string;
-  /** 受袭的墨锚在玩家视野内，收起探索提示。 */
-  defending: boolean;
-  strongholdLine: string;
-  /** v1.4：探索雾格（24 行 × 24 位）与网格边长 */
-  exploredRows: readonly number[];
-  exploreGrid: number;
-  /** v1.4：发现点 / 区域进度 */
-  discoveryLine: string;
-  /** 是否在触屏模式（底栏 / 提示文案用） */
-  touch?: boolean;
-  /** v1.6：3 个主动技能槽（图标 + 冷却 + 键位） */
-  skillSlots?: readonly HudSkillSlot[];
-  brush?: HudSkillSlot;
-  /** v1.6：当前武器名与连段状态 */
-  weaponName?: string;
-  comboStage?: number;
-  comboActive?: boolean;
-  /** v1.6：锁定目标名（无目标为空） */
-  lockName?: string | null;
-}
+import type { HudData, HudSkillSlot } from './view';
+export type { HudData, HudSkillSlot, UiMarker } from './view';
 
 // ---------- HUD ----------
 /** 3 个主动技能槽：图标 + 键位 + MP + 冷却遮罩（桌面左下 / 触屏底部居中） */
@@ -151,103 +63,22 @@ export function drawCombatKeys(ctx: CanvasRenderingContext2D, a: Assets,
   drawSkillBar(ctx, a, [d.brush], x, 200, 38, 5, time, d.mp);
 }
 
-function drawFerryClue(ctx: CanvasRenderingContext2D, d: HudData, touch: boolean): void {
-  if (!d.sideGoal || d.tideAlert) return;
-  // 两行只占原HUD顶部安全区，粉标/方位来自同一支线目标，金色主线箭头保持不变。
-  const x = touch ? 164 : 174;
-  const w = touch ? 158 : 178;
-  const center = x + w / 2;
-  drawInnerBox(ctx, x, 7, w, 28, 0.75);
-  const title = `渡口支线 · ${d.sideShared ? '与主线同一墨锚' : d.sideHint || '可选'}`;
-  drawText(ctx, title, center, 9, 9, COLOR.sideQuest, 'center', 800);
-  drawText(ctx, d.sideGoal, center, 21, 10, COLOR.text, 'center', 600);
+export function hudTarget(x: number, y: number, touch: boolean, width: number) {
+  const right = 474 + (touch ? Math.max(0, (width-W)/2) : 0);
+  if (x >= right-96 && x <= right && y >= 6 && y < 112) return 'map';
+  if (!touch && x >= 348 && x <= 474 && y >= 116 && y <= 140) return 'quest';
+  return null;
 }
 
-function drawMinimap(
-  ctx: CanvasRenderingContext2D,
-  d: HudData,
-  mx: number,
-  my: number,
-  ms: number,
-  time: number,
-  showDiscovery: boolean,
-): void {
-  ctx.fillStyle = '#0a0b16';
-  ctx.fillRect(mx - 1, my - 1, ms + 2, ms + 2);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(d.minimap, mx, my, ms, ms);
-  if (d.exploredRows && d.exploreGrid > 0) {
-    const cell = ms / d.exploreGrid;
-    ctx.fillStyle = 'rgba(7,8,20,0.8)';
-    for (let cz = 0; cz < d.exploreGrid; cz++) {
-      const row = d.exploredRows[cz] ?? 0;
-      for (let cx = 0; cx < d.exploreGrid; cx++) {
-        if ((row & (1 << cx)) === 0) {
-          ctx.fillRect(
-            mx + Math.floor(cx * cell),
-            my + Math.floor(cz * cell),
-            Math.ceil(cell),
-            Math.ceil(cell),
-          );
-        }
-      }
-    }
-  }
-  ctx.fillStyle = 'rgba(6,7,16,0.25)';
-  for (let i = 0; i < ms; i += 10) {
-    ctx.fillRect(mx + i, my, 1, ms);
-    ctx.fillRect(mx, my + i, ms, 1);
-  }
-  const sc = ms / d.worldSize;
-  for (const m of d.markers) {
-    const base = m.size ?? 3;
-    const grow = m.blink ? Math.round((Math.sin(time * 5) * 0.5 + 0.5) * 2) : 0;
-    const sz = base + grow;
-    const cx = Math.round(mx + m.x * sc) - Math.floor(sz / 2);
-    const cy = Math.round(my + m.y * sc) - Math.floor(sz / 2);
-    ctx.fillStyle = '#070812';
-    ctx.fillRect(cx - 2, cy - 2, sz + 4, sz + 4);
-    if (m.blink) {
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
-      ctx.fillRect(cx - 1, cy - 1, sz + 2, sz + 2);
-    }
-    ctx.fillStyle = m.color;
-    ctx.fillRect(cx, cy, sz, sz);
-    // A two-pixel POI must retain its own color rather than turn entirely white.
-    if (sz >= 3) {
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.fillRect(cx, cy, Math.min(2, sz), Math.min(2, sz));
-    }
-    if (m.outline) {
-      ctx.strokeStyle = m.outline;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(cx - 1.5, cy - 1.5, sz + 3, sz + 3);
-    }
-  }
-  const ppx = Math.round(mx + d.playerX * sc);
-  const ppy = Math.round(my + d.playerY * sc);
-  ctx.fillStyle = '#070812';
-  ctx.fillRect(ppx - 4, ppy - 4, 9, 9);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(ppx - 3, ppy - 3, 7, 7);
-  ctx.fillStyle = COLOR.cyan;
-  ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
-  // 全局小地图在镇内尺度下，支线点会与玩家方框重叠。按真实坐标保留粉色轮廓，
-  // 不挪动点、不遮盖玩家中心，远处仍沿用原有方块与脉冲。
-  for (const m of d.markers) {
-    if (m.color !== COLOR.sideQuest && m.outline !== COLOR.sideQuest) continue;
-    const sx = Math.round(mx + m.x * sc);
-    const sy = Math.round(my + m.y * sc);
-    if (Math.abs(sx - ppx) > 5 || Math.abs(sy - ppy) > 5) continue;
-    ctx.strokeStyle = COLOR.sideQuest;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(sx - 4.5, sy - 4.5, 9, 9);
-    // 如果支线轮廓穿过玩家中心，重绘其原有青色定位点。
-    ctx.fillStyle = COLOR.cyan;
-    ctx.fillRect(ppx - 1, ppy - 1, 3, 3);
-  }
-  if (showDiscovery)
-    drawText(ctx, d.discoveryLine, mx + ms / 2, my + ms + 4, 8, COLOR.textDim, 'center', 600, false);
+function drawNearby(ctx: CanvasRenderingContext2D, d: HudData, time: number) {
+  plaque(ctx, 378, 6, 96, 106);
+  ctx.fillStyle = '#b29868';
+  ctx.fillRect(381, 9, 90, 88);
+  drawMinimap(ctx, d, 383, 10, 86, time, false);
+  ctx.fillStyle='#172039';
+  ctx.fillRect(384,11,10,11);
+  drawText(ctx,'N',389,12,8,'#ffe4a3','center',700,false);
+  drawText(ctx, d.clockLabel, 426, 98, 9, COLOR.textDim, 'center', 600, false);
 }
 
 /** 移动端紧凑 HUD：只保留血/魔条 + 小地图 + 任务一行 + 3 技能槽，主体画面不被遮挡 */
@@ -263,16 +94,10 @@ function drawTouchHud(
   drawTouchVitals(ctx, a, d, viewportWidth);
   const extra = Math.max(0, (viewportWidth - W) / 2);
   if (d.mapVisible ?? d.navigation) {
-    // 横屏任务追踪独立显示，地图下方保留时钟与附近地点。
     ctx.save();
     if (extra) ctx.translate(extra, 0);
-    drawPanel(ctx, a.panel, 378, 6, 96, 112);
-    drawText(ctx, d.regionName, 384, 10, 9, COLOR.gold, 'left', 700);
-    const size=d.knownPoi?40:d.valleyDirection?56:80;
-    drawMinimap(ctx, d, 426-size/2, 23, size, time, false);
-    drawQuestTracker(ctx, a, d, true, promptY === undefined ? d.clockLabel : undefined, 80-size);
+    drawNearby(ctx, d, time);
     ctx.restore();
-    drawFerryClue(ctx, d, true);
   }
   // 夜潮警示：只在夜潮时出现在顶部中央
   if (d.tideAlert) {
@@ -325,13 +150,9 @@ export function drawHud(
     if (d.tideAlert && d.tideRisk) drawText(ctx, d.tideRisk, 13, 120, 9, '#ffe4a3', 'left', 600, false);
   }
   if (d.mapVisible ?? d.navigation) {
-    plaque(ctx, 360, 6, 114, 116);
-    drawText(ctx, d.regionName, 366, 11, 9, COLOR.gold, 'left', 700, false);
-    drawText(ctx, d.clockLabel, 468, 11, 8, COLOR.textDim, 'right', 600, false);
-    drawMinimap(ctx, d, 376, 23, 82, time, true);
-    drawQuestTracker(ctx, a, d, false);
-    drawFerryClue(ctx, d, false);
+    drawNearby(ctx, d, time);
   } else drawText(ctx, d.clockLabel, 460, 12, 10, COLOR.gold, 'right');
+  drawQuestTracker(ctx, d);
   ctx.save();
   ctx.globalAlpha = d.combatAlpha ?? 1;
   // v1.6：左下武器/连段 + 3 个主动技能槽

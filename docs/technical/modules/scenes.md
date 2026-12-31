@@ -12,6 +12,8 @@
 | 副作用与清理 | 退出取消任务、退订、释放场景引用 |
 | 验收场景 | 进出地牢两次，命中只播放一次 |
 
+主角绘制、剑光与施法挂点共享 `heroPose()`。前摇与空挥取只读 `attackAim`，命中优先取 `swingContact.angle`，移动和停步取角色 `heading`。
+
 ## 内部目录
 
 `dungeon/`、`ending/`、`overworld/`、`prologue/`、`title/`。仅供本领域内部组织实现。

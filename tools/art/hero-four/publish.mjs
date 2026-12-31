@@ -2,6 +2,8 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { sample } from 'mz-animate';
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { swordBody } from '../one-hand/body.mjs';
+import { swordClip } from './sword.mjs';
 import { build } from './rig.mjs';
 import { actions, clip } from './motion.mjs';
 const read = (p) => JSON.parse(readFileSync(p));
@@ -29,9 +31,10 @@ function pack(img, divisor = 2) {
   row = Math.max(row, h);
   return rect;
 }
-for (const dir of ['down', 'up', 'right']) {
+for (const dir of ['down', 'up', 'right', 'se', 'ne']) {
   const path = root + '/' + dir;
-  await build(dir, path, dir === 'down' ? { walk: clip('walk', 'down') } : {});
+  const cuts = Object.fromEntries([0, 1, 2].map((i) => ['cut' + i, swordClip(dir, i)]));
+  await build(dir, path, { ...cuts, ...(dir === 'down' ? { walk: clip('walk', 'down') } : {}) });
   const rig = read(path + '/runtime/runtime.json');
   const ids = {};
   for (const { id } of rig.parts) {
@@ -59,7 +62,12 @@ for (const dir of ['down', 'up', 'right']) {
       }
     ids[id] = parts.push({ id, slot, variants }) - 1;
   }
-  for (const [action, [, n]] of Object.entries(actions)) {
+  for (const [action, [, n]] of Object.entries({
+    ...actions,
+    cut0: ['', 21],
+    cut1: ['', 21],
+    cut2: ['', 21],
+  })) {
     if (!rig.clips[action]) continue;
     clips[dir + '-' + action] = Array.from({ length: n }, (_, i) => {
       const pose = sample(rig, action, i * 40);
@@ -87,6 +95,6 @@ for (const name of ['hero', 'mira']) {
     return [[id, 576, 1320, 0, 352 / 141, 544 / 218, 70.5, 1041 / 5, 1]];
   });
 }
-writeFileSync('src/assets/atlases/production.json', JSON.stringify({ parts, clips }));
+writeFileSync('src/assets/atlases/production.json', JSON.stringify({ parts, clips, swordBody }));
 writeFileSync('public/assets/actors/production.webp', sheet.toBuffer('image/webp', 96));
 console.log(parts.length, y + row, Object.keys(clips).length);

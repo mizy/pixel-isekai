@@ -124,7 +124,9 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
     else delete globalThis.document;
   });
   const { CONTROL_ICONS } = (await runnerImport(resolve('src/data/index.ts'), { configFile: false })).module;
+  let opened=0;
   const controls = mountTouchControls({
+    onObjective: () => opened++,
     onDown: id => events.push('+' + id), onUp: id => events.push('-' + id),
     onAxis: x => events.push(x),
   }, CONTROL_ICONS);
@@ -138,9 +140,10 @@ test('cancelling a held attack or joystick rejects stale repeats, even with a re
   const objective={title:'第一章',lines:['前往公会'],progress:'未完成'};
   controls.update({objective,canInteract:false,attackLocked:true,potions:1,brush:skill,skills:[skill,skill,skill]});
   assert.equal(tracker.hidden,false);
-  assert.deepEqual(tracker.children.map(c=>c.textContent),['第一章','前往公会']);
+  assert.deepEqual(tracker.children.map(c=>c.textContent),['第一章']);
   tracker.onclick();
-  assert.equal(tracker.getAttribute('aria-expanded'),'false');
+  assert.equal(tracker.getAttribute('aria-haspopup'),'dialog');
+  assert.equal(opened,1);
   assert.deepEqual(events,[]);
   const refresh = canInteract => controls.update({
     canInteract, attackLocked:true, potions:1, brush:skill, skills:[skill,skill,skill],

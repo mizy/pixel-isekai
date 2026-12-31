@@ -7,9 +7,10 @@ export const load = async (domain) =>
   (await runnerImport(resolve('src', domain, 'index.ts'), { configFile: false })).module;
 export const json = (p) => JSON.parse(readFileSync(p));
 export const canvas = (w, h) => createCanvas(w, h).getContext('2d');
-export const uri = (c) => 'data:image/webp;base64,' + c.canvas.toBuffer('image/webp', 92).toString('base64');
-export function film(total, fps, paint) {
-  const frames = [];
+// Validate independent canvas samples without keeping a film strip.
+export function checkSamples(total, fps, paint) {
+  let first,
+    changed = false;
   for (let i = 0; i < total; i++) {
     const c = canvas(540, 340);
     paint(c, i);
@@ -17,8 +18,10 @@ export function film(total, fps, paint) {
     let count = 0;
     for (let j = 3; j < data.length; j += 4) if (data[j] > 50) count++;
     assert(count > 20, '空帧 ' + i);
-    frames.push(uri(c));
+    const pixels = Buffer.from(data.buffer, data.byteOffset, data.byteLength);
+    first ??= pixels;
+    changed ||= !first.equals(pixels);
   }
-  if (total > 1) assert(new Set(frames).size > 1, '静止序列');
-  return { frames, fps };
+  if (total > 1) assert(changed, '静止序列');
+  return { samples: total, fps };
 }

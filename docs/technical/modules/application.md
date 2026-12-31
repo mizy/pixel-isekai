@@ -14,6 +14,8 @@
 
 启动页根据素材任务与动作图集完成比例更新进度，资源就绪后进入世界初始化和 WebGPU 启动，首帧成功后才完成。竖屏序章由手机界面显示对白，城镇与地牢由画布显示。
 
+[八向朝向](../../decisions/012.md) 由角色持有。会话用 `aimVec()` 提供当前瞄准，场景只读查询。移动、冲刺与挥击沿用现有命令，存档写入 dir。
+
 ## 内部目录
 
 `clocks/`、`player-intents/`、`random-streams/`、`sessions/`、`settlements/`、`simulation-steps/`。仅供本领域内部组织实现。

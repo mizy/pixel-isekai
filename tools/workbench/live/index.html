@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," /><link rel="stylesheet" href="/studio.css" />
+  <title>Pixel Studio · 像素尽头</title>
+  <header>
+    <a href="/" id="logo"><i></i>Pixel Studio</a>
+    <nav></nav>
+    <small>本地工作区</small>
+  </header>
+  <main>
+    <div class="line">
+      <h1 id="title">内容工厂</h1>
+      <small id="total"></small
+      ><input type="search" id="filter" placeholder="搜索资产或版本" aria-label="搜索" class="push" />
+    </div>
+    <div id="grid"></div>
+    <div id="space" hidden>
+      <aside>
+        <div class="line"><b>资产库</b><button class="push" id="refresh">刷新</button></div>
+        <div id="library"></div>
+        <div class="line">
+          <select id="value" aria-label="生成配方"></select
+          ><button id="run">生成并检查</button>
+        </div>
+        <p id="status" role="status"></p>
+      </aside>
+      <article>
+        <div class="line" id="bar">
+          <b id="name"></b
+          ><select id="groups" aria-label="动作组" hidden></select
+          ><em id="mode">实时渲染</em>
+          <button id="practice" hidden disabled>动作试玩</button>
+          <button class="game-command" id="reset">复位</button>
+          <a class="push" id="close" href="/">工厂首页</a>
+        </div>
+        <section id="arena" hidden>
+          <div id="floor">
+            <canvas id="stageCanvas" width="1280" height="720" aria-label="动作练习区"></canvas>
+            <div id="stick" role="group" aria-label="方向摇杆"><i></i></div>
+            <div id="keys"></div>
+            <em id="motion"></em>
+          </div>
+          <div class="line" id="commands">
+            <select id="move" aria-label="试演动作"></select
+            ><button id="once">演示一次</button><small id="help"></small>
+          </div>
+        </section>
+        <section id="viewer">
+          <div id="stage">
+            <canvas width="1080" height="680" id="big"></canvas><span id="hint" role="status"></span>
+          </div>
+          <div id="transport" class="line">
+            <button id="pause">暂停</button
+            ><input id="seek" type="range" min="0" max="1000" aria-label="进度" /><small id="count"></small
+            ><select id="speed" aria-label="速度">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option selected value="1">1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div id="controls" class="line"></div>
+          <small id="tip" hidden>点选方向放大，再点返回全览。WASD 组合切换朝向。</small>
+        </section>
+      </article>
+      <aside id="versions">
+        <b>生成记录</b
+        ><select id="history" aria-label="历史版本"></select>
+        <div id="runs"></div>
+        <p id="description"></p>
+        <small id="info"></small>
+        <div class="line"><a id="save" download>下载实例</a><a id="recipe" download>配方</a></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/studio.js"></script>
+</html>

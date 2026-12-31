@@ -20,7 +20,23 @@ export function townFronts(town: TownLayout) {
         [1, 143, 165, 5, 5.7],
       ] as const)
     : [];
-  const walls = town === 'full' ? [137, 143, 149, 164, 170, 176].map((tx) => ({ tx, tz: 131, tw: 6 })) : [];
+  const walls: {tx:number; tz:number; tw:number; th:number}[] = [];
+  const towers: {tx:number; tz:number}[] = [];
+  if (town === 'full') {
+    // 南北门楼下的实体也按三格官道切开，墙画延伸到门柱下，消除透明边缘露出的草地。
+    for (const tz of [131,183]) {
+      for (const [start,end] of [[128,158],[161,189]]) {
+        for (let tx=start; tx<end; tx+=6) walls.push({tx,tz,tw:Math.min(6,end-tx),th:1});
+      }
+    }
+    // 东西侧保留横贯镇子的石板路，角楼与门柱只占墙基。
+    for (const tx of [128,188]) {
+      for (const [start,end] of [[132,160],[163,183]]) {
+        for (let tz=start;tz<end;tz+=5) walls.push({tx,tz,tw:1,th:Math.min(5,end-tz)});
+      }
+      for (const tz of [131,159,163,183]) towers.push({tx,tz});
+    }
+  }
   for (const [cell, tx, tz, tiles] of fronts) {
     const gate = cell === 6;
     const start = tx - Math.floor(tiles / 2);
@@ -29,7 +45,8 @@ export function townFronts(town: TownLayout) {
       occupy(start + 6, tz - 1, 3, 2);
     } else occupy(start, tz - 1, tiles, 2);
   }
-  for (const { tx, tz, tw } of walls) occupy(tx, tz, tw, 1);
+  for (const { tx, tz, tw, th } of walls) occupy(tx, tz, tw, th);
 
-  return { fronts, walls, footprints };
+  const gates = town === 'full' ? [[6,159,183,9,7.5] as const] : [];
+  return { fronts: [...fronts,...gates], walls, towers, footprints };
 }

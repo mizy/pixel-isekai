@@ -13,7 +13,6 @@ import {
   ACTION_SAMPLING, KICK_SECONDS,brushTiming,footworkSpeed,moonlit,onLake,ACTIVE_SKILL_BY_ID,
   COLOR,
   DEFAULT_SKILL_SLOTS,
-  DIR_VEC,
   SKILL_SLOT_KEYS,
   type ActiveSkillId,
 } from '../../data';
@@ -22,7 +21,7 @@ import {
   LOCK_HOLD,
   LOCK_SWITCH_WEIGHT,
   SlashArcFx,
-  dirFromVec,
+  facingVector,
 } from './rules';
 import { practiceAction } from '../../progression';
 import type { PlayState } from './state';
@@ -117,7 +116,7 @@ export function createBattleControls(
       Math.abs(m.x-p.x) <= LOCK_CANCEL_RANGE && Math.abs(m.y-p.y) <= LOCK_CANCEL_RANGE + 32 &&
       clearStrike(p,m,solid));
     const lock = stepLock(
-      p, DIR_VEC[p.dir], visible, lockView, session.lockTarget, session.lockT, dt,
+      p, facingVector(p), visible, lockView, session.lockTarget, session.lockT, dt,
       { range: LOCK_RANGE, cancel: LOCK_CANCEL_RANGE, hold: LOCK_HOLD, switchWeight: LOCK_SWITCH_WEIGHT },
     );
     session.actions.lock(lock.target, lock.remaining);
@@ -130,12 +129,12 @@ export function createBattleControls(
   }
 
   function aimVec(): { x: number; y: number; hasTarget: boolean } {
-    return lockAim(direction(), DIR_VEC[session.player.dir]);
+    return lockAim(direction(), facingVector(session.player));
   }
 
   function faceLock(): void {
     const delta = direction();
-    if (delta) session.motion.face(dirFromVec(delta.x, delta.y));
+    if (delta) session.motion.face(delta);
   }
 
   const {castSkill: _cast, ...buttons} = createCombatInput(session);
@@ -311,7 +310,7 @@ export function createCombatInput(session: FighterPort<
         present(()=>session.audio.play('shield'));
         present(()=>session.spawnSlashArc(p.x,p.y-10,0,19,Math.PI*2,'#87eaff','#ffffff',PARRY_SECONDS,'ring'));
       } else {
-        const [x,y] = DIR_VEC[p.dir];
+        const [x,y] = facingVector(p);
         const aim = cast.gustDirection ?? {x:-x,y:-y};
         session.actions.gust({vx:240*aim.x,vy:240*aim.y,t:DODGE_SECONDS-1e-9,dmg:0,color:def.color});
         session.progression?.training.dodge(p.invulnT,0.3);
@@ -320,7 +319,7 @@ export function createCombatInput(session: FighterPort<
       }
       return 'accepted';
     }
-    if (cast.gustDirection) session.motion.face(dirFromVec(cast.gustDirection.x, cast.gustDirection.y));
+    if (cast.gustDirection) session.motion.face(cast.gustDirection);
     else session.faceLock();
     if (def.presentation || id === 'rewrite' || id === 'stone') {
       session.actions.spellPose(def.presentation);
@@ -332,7 +331,7 @@ export function createCombatInput(session: FighterPort<
   }
 
   function propAim(target:Monster|null) {
-    return {target:liveTarget(target,session.activeMonsters()),facing:DIR_VEC[session.player.dir]};
+    return {target:liveTarget(target,session.activeMonsters()),facing:facingVector(session.player)};
   }
   function canUseProp() {
     const p=session.player;

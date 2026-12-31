@@ -1,3 +1,4 @@
+import { paintAtlas } from './atlas';
 import { H as BASE_H, W as BASE_W, TILE } from '../../data';
 import {
   CHUNK_HD,
@@ -47,6 +48,7 @@ export function paintMotion(ctx: CanvasRenderingContext2D, x: number, y: number,
 type SurfaceContext = Pick<ReturnType<typeof districts>,
   'decor' | 'walls' | 'paving' | 'ground' | 'buildings' | 'stalls' | 'getG' |
   'tileset' | 'tileSrcPx' | 'turf' | 'entries' | 'fronts' | 'districts'> & {
+  props?: ReturnType<typeof districts>['props'];
   paintGroundArt?: (ctx: CanvasRenderingContext2D, tx: number, tz: number, tile: number) => void;
   occludesGroundMotion?: (tx: number, tz: number, tile: number, x: number, y: number, w: number, h: number) => boolean;
 };
@@ -54,8 +56,8 @@ type SurfaceContext = Pick<ReturnType<typeof districts>,
 export type TerrainSurface = Pick<World, 'visitMotion' | 'clearTerrain' | 'disposeTerrain' | 'drawMotion' | 'drawStatic' | 'visibleTerrainChunks' | 'miniCanvas' | 'cachedChunks'>;
 
 export function terrainSurface(context: SurfaceContext, size = NS, regionId = 'terrain'): TerrainSurface {
-  const { decor, walls, paving, ground, buildings, stalls, getG,
-    tileset, tileSrcPx, turf, entries, fronts, districts, paintGroundArt, occludesGroundMotion } = context;
+  const { decor, paving, ground, getG,
+    tileset, tileSrcPx, turf, entries, districts, paintGroundArt, occludesGroundMotion } = context;
   if (!Number.isSafeInteger(size) || size < 1 || size % CHUNK_TILES || ground.length !== size * size)
     throw new RangeError('Invalid terrain surface grid');
 
@@ -355,63 +357,7 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
     ctx.restore();
   };
 
-  // ---------- 14. 小地图 ----------
-  const miniCanvas = document.createElement('canvas');
-  miniCanvas.width = size;
-  miniCanvas.height = size;
-  const mctx = miniCanvas.getContext('2d')!;
-  const miniColor: Record<number, string> = {
-    [T.GRASS]: '#2c5b43',
-    [T.GRASS_TUFT]: '#2c5b43',
-    [T.GRASS_FLOWER]: '#356a4c',
-    [T.FOREST]: '#214436',
-    [T.DIRT]: '#705739',
-    [T.DIRT_DARK]: '#5c4630',
-    [T.COBBLE]: '#586079',
-    [T.COBBLE_DARK]: '#434a63',
-    [T.STONE]: '#666e8e',
-    [T.STONE_DARK]: '#4c5370',
-    [T.WATER]: '#2c6aa2',
-    [T.WATER_DEEP]: '#1e4f80',
-    [T.BRIDGE]: '#9a7446',
-    [T.SAND]: '#bfa068',
-    [T.HERB_SOIL]: '#5a3f2a',
-    [T.HERB_CROP]: '#4f9f62',
-    [T.RUIN_FLOOR]: '#555070',
-    [T.WOOD]: '#7a5a3a',
-    [T.VOID_A]: '#0c0b14',
-    [T.VOID_B]: '#15131f',
-    [T.VOID_EDGE]: '#2a2540',
-    [T.CROP]: '#c9a53f',
-    [T.FLOWERS]: '#4a7d54',
-    [T.RUNE]: '#6fd8f2',
-  };
-  for (let tz = 0; tz < size; tz++) {
-    for (let tx = 0; tx < size; tx++) {
-      mctx.fillStyle = miniColor[ground[tz * size + tx]!] ?? '#2c5b43';
-      mctx.fillRect(tx, tz, 1, 1);
-    }
-  }
-  mctx.fillStyle = '#80798a';
-  for (const { tx, tz, tw } of walls) mctx.fillRect(tx, tz, tw, 1);
-  for (const b of buildings) {
-    mctx.fillStyle = b.kind === 'dungeon' ? '#b79cff' : b.roof;
-    mctx.fillRect(b.tx, b.tz, b.tw, b.th);
-    mctx.fillStyle = b.roofLight;
-    mctx.fillRect(b.tx, b.tz, b.tw, 1);
-  }
-  for (const [cell, x, z, w] of fronts) {
-    mctx.fillStyle = cell === 3 ? '#d77948' : '#957059';
-    mctx.fillRect(x - Math.floor(w / 2), z - 1, w, 2);
-    if (cell === 6) {
-      mctx.fillStyle = '#8a8896';
-      mctx.fillRect(x - 1, z - 1, 3, 2);
-    }
-  }
-  for (const s of stalls) {
-    mctx.fillStyle = s.color;
-    mctx.fillRect(s.tx, s.tz, 3, 2);
-  }
+  const miniCanvas = paintAtlas(context, size);
 
   return {
     drawStatic, visibleTerrainChunks, drawMotion,

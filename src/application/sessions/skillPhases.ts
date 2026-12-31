@@ -11,7 +11,7 @@ import {
 } from '../../combat';
 import type { Monster } from '../../data';
 import { FROST_RADIUS, frostDuration, strikePower, SKILL_SLOT_KEYS, ACTIVE_SKILL_BY_ID, DIR_VEC, weaponStage } from '../../data';
-import { COMBO_CANCEL_GRACE, dirFromVec } from './rules';
+import { COMBO_CANCEL_GRACE, facingVector } from './rules';
 
 export const skillPhasesPort = sessionPort(
   ['physics','physicsOwner','progression','down','skillSlots','lowDetail', 'heroCastOrigin', 'suppressImpacts', 'jump', 'dash', 'damageMonster', 'actions', 'casting', 'particles', 'lockTarget',
@@ -182,7 +182,7 @@ export function createSkillPhases(
     const p = session.player;
     const rank = session.skillRank('gust');
     const aim = direction ?? session.aimVec();
-    if (direction) session.motion.face(dirFromVec(direction.x, direction.y));
+    if (direction) session.motion.face(direction);
     session.progression?.training.begin('gust',practiceAction('weapon'));
     session.actions.gust({
       ...planGust({ x: aim.x, y: aim.y }, rank, p.level,p.growth),
@@ -321,7 +321,8 @@ export function createSkillPhases(
       const def = session.weaponDef();
       const base = weaponStage(def, p.attackStage);
       if (!p.attackHitDone && def) {
-        const [fx, fy] = DIR_VEC[p.dir];
+        // Free steps follow the stick. Keep locked collision steps on their established axis.
+        const [fx, fy] = session.lockTarget ? DIR_VEC[p.dir] : facingVector(p);
         const lunge = swingLunge(base.lunge, def.speed, dt);
         session.motion.displace(session.activeCollision(), fx * lunge, fy * lunge, 5);
       }

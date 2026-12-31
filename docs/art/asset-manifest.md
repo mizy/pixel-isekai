@@ -27,7 +27,7 @@
   - 像素美术 `imageSmoothingEnabled=false`（3× 资产在 3× backing 下 1:1，4×/6× 下最近邻整数/非整数放大）；对话头像与全身立绘使用 `imageSmoothingEnabled=true; imageSmoothingQuality="high"` 缩小 512/1024 插画，避免 nearest 丢笔画。
 - **角色高清重切（`scripts/ai-art/build.mjs`，HD=3）**：
   - 精灵表 **1152×384**（16 列 × 4 行，**72×96/帧**，脚底基线 y=84，水平居中 x=36），行序/列语义/镜像/动作派生规则不变；每张 ≤**32 色**；alpha 0/255；背景残留 0。
-  - 高清对话头像 `public/assets/ai/portraits-hd/<id>.png`：**512×512** 透明 PNG，9 位角色（hero/mira/balo/lily/luna/rosa/aila/roland/geln），取 4×2 表情表 `pick=1`（smile）格，**按完整人物 bbox 等比入 512 方图（留 3.5% 边距）**，不再裁脸/裁帽/裁肩（米拉/露娜已修复）；每张 ≤32 色。
+  - 高清对话头像 `public/assets/ai/portraits-hd/<id>.png`：**512×512** 透明 PNG，9 位角色（hero/mira/balo/lily/luna/rosa/aila/roland/geln），米拉与异世界主角用 [V5 分件渲染](../../scripts/ai-art/portrait-rig.mjs)，其余取 4×2 表情表 `pick=1`（smile）格，**按完整人物 bbox 等比入 512 方图（留 3.5% 边距）**，不再裁脸/裁帽/裁肩（米拉/露娜已修复）；每张 ≤32 色。
   - 场景头像 `portraits-hd/scene-12.png`（旧卷轴）与 `scene-13.png`（世界边缘）：**512×512** 程序化高清像素徽记（由 `scripts/ai-art/build-scene-portraits.mjs` 生成），对话不再回退 40×40 小表。
   - 旧 `public/assets/ai/portraits.png`（160×160 / 40×40 格）与 `ui/portraits.png` 保留作小图标/非常规索引回退，**对话不用于 9 位主要角色与旧卷轴/世界边缘**。
   - 采样方法：2048 原图 → HSV chroma key（品红/纯绿）+ 暗部阴影 catch + 2px 去溢色 + 连通域去噪 → 面积均值缩小（保细节）→ alpha 二值化 → median-cut + Lloyd k-means ≤32 色。
@@ -48,10 +48,10 @@
 - 生成日期：2026-12-21。提示词：`scripts/ai-art/characters.json` 内 `walkPromptTemplate` / `facePromptTemplate` + 各角色 `description` 与 `bg`；每角色实际 prompt、原始文件相对路径/sha256、最终文件、镜像策略、调色板与校验结果见 `scripts/ai-art/manifest.json`（生成日志 `.verify/ai-art/generation-log.json` 不入库）。
 - 切片/后处理脚本：`scripts/ai-art/build.mjs`（HD 3×，可复跑、确定性；校验失败不使用坏图覆盖已有成品）；立绘生成：`scripts/ai-art/generate-extra.mjs`；场景头像：`scripts/ai-art/build-scene-portraits.mjs`；复核脚本：`scripts/ai-art/verify-hd-shots.mjs`（当前）与 `verify-shots.mjs`（历史）。
 - 规格（HD 3×）：`1152×384`、透明底、`16 列 × 4 行`、单帧 `72×96`（逻辑 24×32 ×3）；行顺序 `0 down / 1 up / 2 left / 3 right`（`left` 由 `right` 水平镜像，保证左右一致）；列 `0–3` 行走 4 帧、`4–5` 待机（walk 0/2）、`6–9` 攻击（walk 0–3 + 水平朝向前冲位移）、`10–13` 施法（walk 0/2/0/2 + 前方光球）、`14–15` 受击（walk 0 + 红 tint）。脚底基线 `y=84`：全部 64 帧最底不透明行严格为 `y=83`（逻辑 27×3），水平居中 `x=36`。
-- 每张精灵表独立量化 ≤**32 色**，高清对话头像 ≤**32 色**、全身立绘 ≤**32 色**（median-cut + Lloyd 迭代，无抖动）；alpha 仅 0/255；量化后强背景色残留检查为 0。
+- 每张精灵表独立量化 ≤**32 色**，表情表来源的高清对话头像 ≤**32 色**、全身立绘 ≤**32 色**（median-cut + Lloyd 迭代，无抖动）；alpha 仅 0/255；量化后强背景色残留检查为 0。
 - 16 格行走网格全部通过：每格有前景、bbox 不触格边、水平居中（偏移 ≤16% 格宽）、高度占比 28%–97%；9 角色共 144/144 格通过。失败重出记录：露娜首张 walk 表法杖横向触格边（12/16 格校验失败），弃用并保留在 `.verify/ai-art/raw/rejected-luna-walk-1.png`；补充“法杖竖持、格内留白”提示重生后 16/16 通过。
 - 色键策略：按边框像素估计背景色相（品红 ≈307° / 纯绿 ≈120°）→ HSV 色相+亮度 key（含暗部地面阴影偏色）→ 连通域去噪 → 边缘 2px 去溢色/清毛边。艾拉带品红/青故障像素，用纯绿 `#00FF00` 背景；红/紫/绿系角色也分别选用不冲突的绿/品红背景（见下表）。
-- 头像（HD）：4×2 表情表（neutral / smile / grin / surprised / worried / determined / hurt / angry），取 `pick=1`（smile）格 → 完整人物 bbox 等比入 512×512 透明方图（不再 40×40 裁脸）→ `public/assets/ai/portraits-hd/<id>.png`；索引 `0,1,2,4,5,6,8,9,10` 对应 9 位角色，`12/13` 对应程序化场景徽记 `scene-12/13.png`。旧 `public/assets/ai/portraits.png`（160×160，40×40 格）仍写入并保留作小图标/非常规索引回退。
+- 表情表来源的头像（HD）：4×2 表情表（neutral / smile / grin / surprised / worried / determined / hurt / angry），取 `pick=1`（smile）格 → 完整人物 bbox 等比入 512×512 透明方图（不再 40×40 裁脸）→ `public/assets/ai/portraits-hd/<id>.png`；索引 `0,1,2,4,5,6,8,9,10` 对应 9 位角色，`12/13` 对应程序化场景徽记 `scene-12/13.png`。旧 `public/assets/ai/portraits.png`（160×160，40×40 格）仍写入并保留作小图标/非常规索引回退。
 
 | 角色 | AI 精灵表（`public/assets/ai/sprites/`） | 运行时映射 | 背景 key | 头像索引 | 备注 |
 |---|---|---|---|---|---|
@@ -264,3 +264,8 @@ a2d73cc2f4c265b5f116d6cfd81b2105b259bdc8e2c1e6bff5fd32e6b6b288cf  .verify/atlas/
 - `public/assets/web/dawn-cast-back.webp` 由 `scripts/pack-cast-back.mjs` 重打包：按正面 `dawn-cast.webp` 同格可见身高（中位 72px）与脚底行（93/94，格 96，脚底锚 94）对齐；16 格身高差最大 0px、脚底差最大 0px。产物 SHA256 `fba507741e9300842bc75c409acbc81f59a1ed70a0b518db7635b21211b17cd5`，见 `docs/art/cast-back.txt`。
 - 清理死素材：移除 `public/assets/ai/sprites/*`（12 张旧 12/21 四向表/动作表，共 968KB）；运行时自 v1.9 起改加载 `public/assets/web/dawn-*.webp`，src/scripts 无加载引用。`scripts/ai-art/*` 历史生成脚本、`src/asset-meta.json` 元数据与 `public/assets/ai/env/*` 缺图回退保留；`public/assets/ai/portraits.png` 旧 40×40 小表仍作非常规索引回退加载。
 - `royalSheet`（`src/assets.ts`）换色收窄到中低明度青蓝衣料色域（色相 183–216°、S≥0.33、V≤0.6），不再染蓝青色高光与 dawn-skill 里的青色光效。
+
+
+## 主角八向分件
+
+[斜向分件表](../../art-source/hd-pair/hero-four/diagonal.png) 由 ImageGen 基于本项目 kit.png 与高清主角头像生成。只供制作使用。[角色导出器](../../tools/art/hero-four/publish.mjs) 通过 MZ Animate 采样，运行时加载原有 production.webp 和 production.json，详见[视角及验证](../../tools/art/hero-four/README.md#主角八向)。

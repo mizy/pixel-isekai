@@ -39,6 +39,7 @@ type Frame = Readonly<{
   starStaff?: 'fire'|'ice';
   kick?: number;
   defense: import('../../animation').FramePose['defense'];
+  attackAim?: number;
   swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;
   npcs: readonly Readonly<Npc>[];
   readonly motionTime?: number;

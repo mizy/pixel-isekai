@@ -5,12 +5,13 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { load, json, canvas, film } from './frames.mjs';
-async function actor(v, out) {
+import { load, json, canvas, checkSamples } from './frames.mjs';
+async function actor(v, out, inputs, options) {
+  if (v === 'hero-sword') return swordReview();
   if (v === 'stride') return (await import('./ensemble.mjs')).stride(out);
   if (['broken_thread_knight', 'bristle_boar'].includes(v))
     return (await import('./ensemble.mjs')).monster(v);
-  if (v === 'hero-four') return (await import('../art/hero-four/build.mjs')).heroFour(out);
+  if (v === 'hero-four') return (await import('../art/hero-four/build.mjs')).heroFour(out, options);
   const root = resolve('art-source/hd-pair/front-walk-v5', v);
   const project = join(out, 'edit'),
     dest = join(out, 'atlas');
@@ -30,7 +31,7 @@ async function actor(v, out) {
   const image = await loadImage(join(dest, 'atlas.png')),
     list = json(join(dest, 'frames.json')).frames;
   return {
-    ...film(list.length, input.fps, (c, i) => c.drawImage(image, ...list[i].rect, 165, 7, 210, 325)),
+    ...checkSamples(list.length, input.fps, (c, i) => c.drawImage(image, ...list[i].rect, 165, 7, 210, 325)),
     summary: 'V5 · 20 帧 · 25 FPS',
     check: '逐帧步态与定稿图集、帧清单比对通过',
   };
@@ -49,7 +50,7 @@ async function dress(v, out) {
   sprite.scale(4, 4);
   sprite.imageSmoothingEnabled = false;
   return {
-    ...film(22, 25, (c, i) => {
+    ...checkSamples(22, 25, (c, i) => {
       const pose = sample(rig, 'walk', i * 40);
       assert(!pose.errors.length);
       c.imageSmoothingEnabled = false;
@@ -62,9 +63,8 @@ async function dress(v, out) {
     check: '共用同一姿势和头部纹理，已检查 22 帧',
   };
 }
-async function weapon(v) {
-  const { bindHero } = await load('assets'),
-    { articulateHumanoid, drawSkin } = await load('animation');
+async function heroSkin() {
+  const { bindHero } = await load('assets');
   const image = await loadImage('public/assets/web/dawn-hero.webp');
   const previous = globalThis.document;
   let skin;
@@ -75,8 +75,64 @@ async function weapon(v) {
     if (previous === undefined) delete globalThis.document;
     else globalThis.document = previous;
   }
+  return { image, skin };
+}
+
+async function swordReview() {
+  const { image, skin } = await heroSkin();
+  const { drawSkin, sampleActorRig, sampleHeroAttack } = await load('animation');
+  const { weaponStage, WEAPON_BY_ID } = await load('data');
+  const production = await loadImage('public/assets/actors/production.webp');
+  const sheets = { hero: image, skill: image, skins: [skin], production };
+  const weapon = 'iron_sword',
+    def = WEAPON_BY_ID[weapon],
+    fps = 60;
+  const clips = [];
+  let samples = 0;
+  const directions = ['下', '右下', '右', '右上', '上', '左上', '左', '左下'];
+  for (const [stage, name] of ['横斩', '反挑', '蓄力下劈'].entries()) {
+    const { dur, hitAt } = weaponStage(def, stage);
+    const count = Math.round((fps * dur) / def.speed);
+    clips.push({ id: 'cut' + stage, name, start: samples, count });
+    const validation = checkSamples(count, fps, (c, i) => {
+      const attack = sampleHeroAttack((i * def.speed) / fps, hitAt, dur);
+      for (const k of directions.keys()) {
+        const aimAngle = ((2 - k) * Math.PI) / 4;
+        const x = 67.5 + (k % 4) * 135,
+          y = Math.floor(k / 4) * 170;
+        const pose = {
+          dir: 'down',
+          aimAngle,
+          weapon,
+          ...attack,
+          stage,
+          moving: false,
+          time: 0,
+          phase: 0,
+          stride: 0,
+        };
+        const { live } = sampleActorRig(sheets, 0, pose, { x, y: y + 135 }, 2.3);
+        assert(live.tip && Number.isFinite(live.tip.x), '缺少剑尖');
+        drawSkin(c, live);
+      }
+    });
+    samples += validation.samples;
+  }
+  return {
+    directions,
+    samples,
+    clips,
+    fps,
+    summary: '高清主角 · 8 向 × 铁剑三连击',
+    check: '游戏骨骼采样 · 60 FPS · 按武器攻速采样',
+  };
+}
+
+async function weapon(v) {
+  const { skin } = await heroSkin();
+  const { articulateHumanoid, drawSkin } = await load('animation');
   const tips = [];
-  const movie = film(48, 24, (c, i) => {
+  const validation = checkSamples(48, 24, (c, i) => {
     const pose = articulateHumanoid(
       skin,
       {
@@ -103,14 +159,14 @@ async function weapon(v) {
     drawSkin(c, pose);
   });
   assert(new Set(tips.map((p) => Math.round(p.x))).size > 5);
-  return { ...movie, tips, summary: '三段连击 · 48 帧', check: '游戏持握姿势与剑尖轨迹，未判定伤害' };
+  return { ...validation, tips, summary: '三段连击 · 48 帧', check: '游戏持握姿势与剑尖轨迹，未判定伤害' };
 }
 async function skill(v, out, inputs = []) {
   if (v === 'strike') return (await import('./ensemble.mjs')).strike(out, inputs);
   const { impact, sigil } = await load('effects');
   const color = { ice: '#58deff', fire: '#ff8d42', lilac: '#ac88ff' }[v];
   return {
-    ...film(32, 24, (c, i) => {
+    ...checkSamples(32, 24, (c, i) => {
       c.translate(270, 170);
       c.scale(2, 2);
       sigil(c, 0, 0, 30 + Math.min(i, 16) * 2, i / 33, color);
@@ -134,7 +190,7 @@ async function scene(v) {
     [446, 313, 50],
   ];
   return {
-    ...film(1, 1, (c) => {
+    ...checkSamples(1, 1, (c) => {
       images.forEach((im, i) => {
         const [x, y, s] = placements[i],
           k = s / Math.max(im.width, im.height);

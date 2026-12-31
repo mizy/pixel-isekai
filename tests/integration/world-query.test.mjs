@@ -77,3 +77,21 @@ test('地牢无画布查询入口、出口、王座和石廊凹角', () => {
   assert.equal(dungeon.isSolidAt(dungeon.width, dungeon.spawn.y), true);
   assert.throws(() => { dungeon.rooms[0].name = ''; }, TypeError);
 });
+
+test('晨星镇四边逐格闭合，四扇三格城门与原道路相通，桥和水渠保留', () => {
+  const world = createWorldQuery();
+  const blocked = (x,z) => world.circleBlocked(center(x), center(z), 6);
+  for (const z of [131,183]) for (let x=128;x<=188;x++) {
+    const gate = x>=158 && x<=160;
+    assert.equal(blocked(x,z),!gate, [x,z].join(','));
+    if (gate) for (let dz=-2;dz<=2;dz++) assert.equal(blocked(x,z+dz),false);
+  }
+  for (const x of [128,188]) for (let z=131;z<=183;z++) {
+    const gate = z>=160 && z<=162;
+    assert.equal(blocked(x,z),!gate, [x,z].join(','));
+    if (gate) for (let dx=-2;dx<=2;dx++) assert.equal(blocked(x+dx,z),false);
+  }
+  assert.equal(blocked(159,174),false);
+  assert.equal(blocked(157,174),true);
+  assert.equal(blocked(184,141),false);
+});

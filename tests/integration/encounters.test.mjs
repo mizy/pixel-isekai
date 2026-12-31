@@ -7,7 +7,7 @@ import { runnerImport } from 'vite';
 const load = async path => (await runnerImport(resolve('src', path + '.ts'), { configFile: false })).module;
 const { createDrops } = await load('loot/index');
 const combat = await load('combat/index');
-const { createMonsterRoster, spawnMonster } = await load('characters/index');
+const { createMonsterRoster, spawnMonster, createPlayerMotion } = await load('characters/index');
 const { createCpuArena } = await load('memory/index');
 const { createBattleControls } = await load('application/sessions/battleControls');
 const { createInjuryAndLoot } = await load('application/sessions/injuryAndLoot');
@@ -47,7 +47,11 @@ test('controls turn toward a live lock and return to facing without replaying ac
     audio: { play: sound => sounds.push(sound) } };
   s.world = {isSolidAt: () => false};
   s.pages = {blocked: () => false};
-  s.motion = { face(dir) { s.player.dir = dir; } };
+  s.motion = createPlayerMotion(createCpuArena(512)).reset(origin);
+  Object.defineProperties(s.player, {
+    dir: { get: () => s.motion.read('dir') },
+    heading: { get: () => s.motion.read('heading') },
+  });
   Object.assign(s, createBattleControls(s));
   assert.deepEqual(s.aimVec(), { x: 0, y: 1, hasTarget: false });
   s.updateAutoLock(0);

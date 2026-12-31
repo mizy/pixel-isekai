@@ -981,7 +981,7 @@ if (app.renderer.type !== RendererType.WEBGPU || app.renderer.gpu.device !== dev
 
 ## 角色动画生产与运行时架构
 
-### 图 5 · 三视图、骨骼与 AI 局部重绘
+### 图 5 · 多视图、骨骼与 AI 局部重绘
 
 ```mermaid
 flowchart TD
@@ -1020,6 +1020,11 @@ flowchart TD
   Bake --> QA["像素对齐、脚底锚点、循环、调色板检查"]
   QA --> Sheet["图集与逐帧挂点清单"]
   Rig --> Runtime["两套主角与 14 位居民 · 三视图部件与枢轴"]
+  Diagonal["主角斜前、斜后分件"] --> HD["MZ Animate · 五视图骨骼和分件图集"]
+  Rig --> HD
+  HD --> Hero["主角八向 · 左向镜像"]
+  Heading["角色朝向、攻击瞄准与命中快照"] --> Hero
+  Hero --> Display
   Runtime --> Live["animation/skeletal · 通用人形关节链"]
   Live --> Guide["pose-guide · 实战姿势、近远肢、剑尖、保护区"]
   Guide --> Mask

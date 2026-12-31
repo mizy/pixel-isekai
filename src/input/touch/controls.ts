@@ -51,6 +51,7 @@ export interface TouchHudState {
 export interface TouchHandlers {
   onDown(id: TouchButtonId): void;
   onUp(id: TouchButtonId, cancelled?: boolean): void;
+  onObjective?(): void;
   onAxis(x: number, y: number): void;
 }
 
@@ -90,19 +91,14 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
   root.id = 'touch-controls';
   root.style.setProperty('--icons-url', `url("${ICON_SHEET}")`);
 
-  // Local disclosure only. No game action is bound to the tracker.
   const tracker = document.createElement('button');
   tracker.type = 'button';
   tracker.id = 'quest-tracker';
   tracker.hidden = true;
   const title = document.createElement('strong');
-  const goal = document.createElement('span');
-  tracker.append(title, goal);
-  tracker.setAttribute('aria-expanded','true');
-  tracker.onclick = () => {
-    if (destroyed) return;
-    tracker.setAttribute('aria-expanded', String(tracker.getAttribute('aria-expanded') !== 'true'));
-  };
+  tracker.append(title);
+  tracker.setAttribute('aria-haspopup','dialog');
+  tracker.onclick = () => { if (!destroyed) h.onObjective?.(); };
   root.appendChild(tracker);
 
   // 摇杆
@@ -284,9 +280,9 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
     const objective = state.objective;
     if (tracker.hidden === !!objective) tracker.hidden = !objective;
     if (objective) {
-      const line = objective.lines.find(Boolean)?.split('\n')[0] || objective.progress;
-      if (title.textContent !== objective.title) title.textContent = objective.title;
-      if (goal.textContent !== line) goal.textContent = line;
+      const count = objective.progress.split('主线')[0]?.match(/\d+\s*\/\s*\d+/)?.[0];
+      const label = count ? objective.title + '  ' + count : objective.title;
+      if (title.textContent !== label) title.textContent = label;
     }
     const next = state.canInteract ? 'interact' : 'attack';
     if (primary !== next) {

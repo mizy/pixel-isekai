@@ -1,4 +1,4 @@
-# 主角四向骨骼动作库
+# 主角八向骨骼动作库
 
 `pnpm -s workbench motions` 输出可编辑 JSON。motions 按动作和方向选择 rigs 中的 MZ Animate 输入，含关节层级、枢轴、部件引用、网格及时间轨道。单位为像素、毫秒和角度。左向在中心线镜像，正面行走独立使用冻结骨架并应用 offset。review 仅列出已定稿方向。此数据不含纹理，渲染需要匹配的角色分件。其他体型需重定向和验收。
 
@@ -12,7 +12,7 @@
 
 ## 输出与副作用
 
-仅写运行目录。down、right、up 各自含分件、input.json、编辑工程和运行包。down 的 walk 由冻结图集单独供应。完整集以 motion.json 为索引，按动作和帧号读取透明 WebP。左向绕中心翻转。anchor 为脚下的地面原点。离线预览降采样，正式游戏未切换。攻击为徒手演示，无武器、命中逻辑或技能特效。
+仅写运行目录。down、right、up、se、ne 各自含分件、input.json、编辑工程和运行包。down 的 walk 由冻结图集单独供应。完整集以 motion.json 为索引，按动作和帧号读取透明 WebP。左向绕中心翻转。anchor 为脚下的地面原点。基础动作中的攻击为徒手演示。铁剑三连击使用 `pnpm workbench run actor hero-sword` 按正式武器节奏采样。
 
 ## 验收
 
@@ -30,6 +30,14 @@
 
 运行 `pnpm workbench run actor stride`，随后用该回执执行 `node tools/art/hero-four/foot-test.mjs .verify/workbench/<run>`。右向每 20 帧一周期，前后各 10 帧分别锁近靴、远靴。检查两周期的支撑点和 WebGPU 截图。数值只覆盖支撑段内锚点，转向、换脚瞬间的竖直跳变、碰撞推移仍需地图内审片。
 
+## 主角八向
+
+正式导出增加 se（右下）与 ne（右上），左侧三向镜像。素材 `art-source/hd-pair/hero-four/diagonal.png` 由 ImageGen 参照原 kit 和主角正面头像生成。两行分别是斜前与斜后，每行依次为头、躯干、手臂、腿。复用侧面关节链，单独设定肩距、髋距、步幅、脚底深度和出剑角。工作台保留 hero-four 命令兼容旧配方，新候选显示八向。实操验收见[角色工厂](../../workbench/README.md#角色实操)。
+
 ## 正式资源
 
 运行 `node tools/art/hero-four/publish.mjs`，然后 `node --test tests/integration/production-actors.test.mjs`。发布包含分件与逐帧骨骼变换，网格正面步态使用定稿采样，持械或换装时切回可独立挂接的分件。左向镜像。米拉只覆盖正面行走与首帧待机，其他方向保留居民原动作。自定义动作按 id 调用，未提供的动作回退。
+
+### 单手剑
+
+[共享动作](../one-hand/body.mjs) 按腿长和弧度记录髋、胸、肩肘、反向摆臂、跨步和围巾。sword.mjs 适配高清主角的关节、靴底和层级，生成 cut0、cut1、cut2，经 publish.mjs 和 MZ Animate 导出。每段 21 个姿态，索引 10 对齐 strike=0。实际时长取 weaponStage 和武器速度。同一次导出将 swordBody 写入 production.json，居民按自身骨架解析，左向镜像右向。每段保持分件顺序，运行时插值位移和角度，剑光按各自历史时刻采握点。调试时先对照同一时刻的握点、剑尖和头部遮挡，再核对肩肘、支撑脚与衣摆。单独检查持续格挡，满进度应保持抬手。

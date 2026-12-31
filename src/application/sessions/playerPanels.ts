@@ -9,7 +9,7 @@ import { ferryMapGoal } from '../../quests';
 import { tideExpiryImpact } from '../../world';
 import { ST } from '../../story';
 import type { HudData, InventoryView } from '../../ui';
-import { inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
+import { createMapFog, inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
@@ -28,6 +28,7 @@ export const playerPanelsPort = sessionPort(
 export function createPlayerPanels(
   session: ReturnType<typeof playerPanelsPort>,
 ) {
+  const fog = createMapFog();
   function buildHud(): HudData {
     const goal = ferryMapGoal(session.side, session.quest.stage);
     const point = goal?.kind === 'npc'
@@ -40,6 +41,7 @@ export function createPlayerPanels(
     const tideExpiry = attack ? tideExpiryImpact(session.strongholds[attack].stability, session.tide.damaged) : null;
     const base = playerHud({
       combatAlpha: session.attention.combat,
+      trackTarget: session.quest.stage === ST.CLEAR,
       navigation: (session.quest.stage === ST.WAKE && session.hintBarT > 1) ||
         session.attention.idle > 12 || session.down('v'),
       portraitIndex: session.heroPortrait(),
@@ -87,12 +89,12 @@ export function createPlayerPanels(
       lockTarget: session.lockTarget,
     });
     if(session.areas.inn())return {...base,mapVisible:false,navigation:false,clockLabel:'',showKeybar:false,
-      guide:null,markers:[],questLines:[],comboActive:false,
+      guide:null,markers:[],questTitle:'',questLines:[],comboActive:false,
       defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const valley=session.valley;
-    if(!valley)return {...base, mapVisible:session.mapVisible};
+    if(!valley)return {...base, mapVisible:session.mapVisible, fog:fog(base.exploreGrid,base.exploredRows)};
     if(valley.studio)return {...base,mapVisible:false,navigation:false,clockLabel:'',showKeybar:false,
-      guide:null,markers:[],questLines:[],defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,
+      guide:null,markers:[],defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,
       knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const {query,surface}=valley.data;
     const choice=session.quest.valleyChoice;

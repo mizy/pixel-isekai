@@ -14,7 +14,8 @@ export const actions = {
   cheer: ['欢呼', 32],
 };
 export function clip(id, dir) {
-  const side = dir === 'right',
+  const diagonal = dir === 'se' ? 1 : dir === 'ne' ? -1 : 0,
+    side = dir === 'right' || !!diagonal,
     back = dir === 'up',
     n = actions[id][1],
     tracks = {};
@@ -95,7 +96,7 @@ export function clip(id, dir) {
       const near = s === 1,
         l = near ? 'near' : 'far',
         sign = s;
-      const swing = move ? s * a * speed : 0,
+      const swing = move ? s * a * speed * (diagonal ? Math.SQRT1_2 : 1) : 0,
         lift = move ? Math.max(0, -s * b) : 0;
       if (side) {
         const thigh =
@@ -120,7 +121,10 @@ export function clip(id, dir) {
           155 * Math.cos(thigh * rad) +
           181 * Math.cos(shin) +
           Math.max(79 * Math.sin(shin), -30 * Math.sin(shin));
-        reachY = Math.max(reachY, length);
+        // Feet trade depth along the diagonal; solve the root against the lower sole.
+        const depth = diagonal * swing * 23;
+        if (diagonal) key(l + '.y', depth);
+        reachY = Math.max(reachY, length + depth);
         key(
           l + 'Arm.r',
           swing * 22 +

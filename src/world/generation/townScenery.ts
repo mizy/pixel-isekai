@@ -297,7 +297,33 @@ export function townScenery(
     }
   }
   if (guild && lanes) {
-    for (const { tx, tz, tw } of walls) {
+    for (const { tx, tz, tw, th } of walls) {
+      if (th > 1) {
+        const x=tx*TILE, top=tz*TILE, len=th*TILE;
+        const tower=layout.towers.find(t=>t.tx===tx && (t.tz===tz-1 || t.tz===tz));
+        jobs.push({
+          x0:x-2, x1:x+TILE+2, y0:top-20, y1:top+len, y:top+len-1,
+          draw(c) {
+            c.imageSmoothingEnabled=true;
+            if (tower) {
+              // 首段从塔基开始，保留塔窗和实际脚点深度。
+              c.beginPath();
+              c.rect(x-2,(tower.tz+1)*TILE,TILE+4,len);
+              c.clip();
+            }
+            // 沿纵深铺石面，垛口单独绘制，花藤与正面石砖保持朝上。
+            c.fillStyle='#393141';
+            c.fillRect(x-1,top-18,TILE+2,len+1);
+            for(let i=0;i<th;i++){
+              const y=top+i*TILE-18;
+              c.drawImage(guild,510,652,61,68,x,y,TILE,TILE+1);
+              c.drawImage(guild,438,611,32,23,x+1,y,TILE-2,8);
+            }
+            c.drawImage(guild,391,642,61,96,x,top+len-18,TILE,18);
+          },
+        });
+        continue;
+      }
       const x = tx * TILE,
         y = (tz + 1) * TILE,
         width = tw * TILE;
@@ -311,7 +337,19 @@ export function townScenery(
         radius: 40,
         draw(c) {
           c.imageSmoothingEnabled = true;
-          c.drawImage(guild, 391, 606, 355, 137, x - 1, y - 36 + wallDrop, width + 2, 36);
+          c.drawImage(guild, 391, 606, Math.round(355*tw/6), 137, x - 1, y - 36 + wallDrop, width + 2, 36);
+        },
+      });
+    }
+    for (const {tx,tz} of layout.towers) {
+      const x=tileToWorld(tx), y=(tz+1)*TILE;
+      jobs.push({
+        x0:x-14,x1:x+14,y0:y-56,y1:y,y:y+1,occlude:13,
+        draw(c) {
+          c.imageSmoothingEnabled=true;
+          c.drawImage(guild,391,611,102,129,x-12,y-31,24,31);
+          c.drawImage(lanes,23,508,82,76,x-14,y-56,28,26);
+          c.drawImage(lanes,39,584,50,30,x-8.5,y-30,17,10);
         },
       });
     }

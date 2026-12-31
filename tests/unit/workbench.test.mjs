@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { catalog, resolveJob } from '../../tools/workbench/catalog.mjs';
-import { film } from '../../tools/workbench/frames.mjs';
+import { asset, catalog, resolveJob } from '../../tools/workbench/catalog.mjs';
+import { checkSamples } from '../../tools/workbench/frames.mjs';
 import { art } from '../../tools/workbench/art.mjs';
 import { labs } from '../../tools/workbench/labs.mjs';
 test('九个入口都有生成函数，参数与界面一致', () => {
@@ -15,8 +15,8 @@ test('九个入口都有生成函数，参数与界面一致', () => {
   assert.throws(() => resolveJob('unknown'), /未知/);
 });
 test('空帧与伪动画都不能通过', () => {
-  assert.throws(() => film(1, 20, () => {}), /空帧/);
-  assert.throws(() => film(2, 20, (c) => c.fillRect(0, 0, 10, 10)), /静止/);
+  assert.throws(() => checkSamples(1, 20, () => {}), /空帧/);
+  assert.throws(() => checkSamples(2, 20, (c) => c.fillRect(0, 0, 10, 10)), /静止/);
 });
 test('两种剑都能完整入镜', async () => {
   for (const v of resolveJob('weapon').values) assert.equal((await art.weapon(v)).tips.length, 48);
@@ -25,7 +25,7 @@ import { actions, clip } from '../../tools/art/hero-four/motion.mjs';
 test('高清主角动作轨迹按 25 fps 闭环，单次动作回待机', () => {
   assert.equal(resolveJob('actor', 'hero-four').value, 'hero-four');
   for (const id in actions)
-    for (const dir of ['down', 'up', 'right']) {
+    for (const dir of ['down', 'up', 'right', 'se', 'ne']) {
       if (id === 'walk' && dir === 'down') continue;
       const { duration, tracks } = clip(id, dir);
       for (const [name, keys] of Object.entries(tracks)) {
@@ -36,8 +36,8 @@ test('高清主角动作轨迹按 25 fps 闭环，单次动作回待机', () => 
     }
 });
 import { inspectTracks } from '../../tools/art/hero-four/quality.mjs';
-test('四向动作禁止刚性缩放、丢帧和姿势重叠', () => {
-  for (const dir of ['down', 'right', 'up']) {
+test('八向动作禁止刚性缩放、丢帧和姿势重叠', () => {
+  for (const dir of ['down', 'right', 'up', 'se', 'ne']) {
     const clips = Object.fromEntries(
       Object.keys(actions)
         .filter((id) => dir !== 'down' || id !== 'walk')
@@ -62,6 +62,9 @@ test('动作库提供实际骨架和关键帧，保留冻结的正面步行绑�
   assert.equal(data.motions.length, 13);
   assert(!JSON.stringify(data).includes('data:image'));
   for (const { id, directions } of data.motions) {
+    assert.equal(Object.keys(directions).length, 8);
+    assert.deepEqual(directions.sw, { rig: 'se', mirrorX: true });
+    assert.deepEqual(directions.nw, { rig: 'ne', mirrorX: true });
     assert.equal(directions.left.mirrorX, true);
     for (const { rig } of Object.values(directions)) {
       const input = data.rigs[rig];
@@ -90,4 +93,21 @@ test('批次拒绝倒置依赖，失败阻断下游，禁止激活残缺版本',
   assert.equal(d.complete, false);
   assert(d.jobs[1].blocked);
   assert.throws(() => activate(d.id), /Incomplete/);
+});
+import { sourceFile } from '../../tools/workbench/studio-server.mjs';
+test('工作台只读取实时资产和配方，不加载旧预览帧', () => {
+  assert(sourceFile('/assets/actors/production.webp'));
+  assert.equal(sourceFile('/source/run-example/output.json'), undefined);
+  assert.equal(sourceFile('/source/run-example/idle/0-0.webp'), undefined);
+  assert.equal(sourceFile('/assets/ai/env/props/../input.png'), undefined);
+  const checked = checkSamples(2, 25, (c, i) => c.fillRect(i, 0, 20, 10));
+  assert.deepEqual(checked, { samples: 2, fps: 25 });
+});
+
+test('角色库按身份合并步态、武器和动作版本，区分米拉和两类怪物', () => {
+  const rows = resolveJob('actor').values.map((value) => asset({ id: 'actor', value }));
+  assert.equal(new Set(rows.map((r) => r.key)).size, 4);
+  assert.equal(new Set(rows.filter((r) => r.key === 'hero').map((r) => r.group)).size, 4);
+  assert.equal(asset({ id: 'actor', value: 'stride' }).key, 'hero');
+  assert.equal(asset({ id: 'weapon', value: 'iron_sword' }).key, 'iron_sword');
 });

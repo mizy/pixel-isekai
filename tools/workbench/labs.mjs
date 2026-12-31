@@ -1,4 +1,4 @@
-import { load, canvas, uri } from './frames.mjs';
+import { load } from './frames.mjs';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -6,45 +6,13 @@ import assert from 'node:assert/strict';
 async function map(id) {
   const { checkTownRoutes } = await import('../maps/town-routes.mjs');
   const { townRoutes } = await load('data');
-  const { createWorldQuery } = await load('world');
   const recipe = { [id]: townRoutes[id] };
   const segments = checkTownRoutes(recipe);
   assert(segments.length > 0 && segments.every((s) => !s.blockedAt), '路线有阻断点');
   const route = segments.filter((s) => s.layout === 'full');
-  const points = [route[0].from, ...route.map((s) => s.to)];
-  const world = createWorldQuery('full');
-  const xs = points.map((p) => p.x),
-    ys = points.map((p) => p.y);
-  const scale = Math.max(
-    (Math.max(...xs) - Math.min(...xs)) / 410,
-    (Math.max(...ys) - Math.min(...ys)) / 230,
-    0.65,
-  );
-  const ox = (Math.min(...xs) + Math.max(...xs)) / 2 - 270 * scale,
-    oy = (Math.min(...ys) + Math.max(...ys)) / 2 - 170 * scale;
-  const c = canvas(540, 340);
-  for (let x = 0; x < 540; x += 5)
-    for (let y = 0; y < 340; y += 5) {
-      c.fillStyle = world.circleBlocked(ox + x * scale, oy + y * scale, 4) ? '#364461' : '#142b36';
-      c.fillRect(x, y, 4, 4);
-    }
-  const path = points.map(({ x, y }) => [(x - ox) / scale, (y - oy) / scale]);
-  c.lineWidth = 4;
-  c.strokeStyle = '#80f3cb';
-  c.beginPath();
-  for (const p of path) c.lineTo(...p);
-  c.stroke();
-  for (const [x, y] of path) {
-    c.fillStyle = '#ffd394';
-    c.beginPath();
-    c.arc(x, y, 7, 0, 7);
-    c.fill();
-  }
   return {
     recipe,
     segments,
-    path,
-    frames: [uri(c)],
     summary: route.length + ' 段 · 三套布局',
     check: '逐像素检查去程，原路折返 · 碰撞半径 4',
   };

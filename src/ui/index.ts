@@ -21,3 +21,6 @@ export { drawTravelerChoice, travelerChoiceIntent, type TravelerChoiceView } fro
 export { drawValleyGate, valleyGateIntent } from './map/valleyGate';
 export { drawValleyChoice, valleyChoiceIntent } from './map/valleyChoice';
 export { paintFerryman } from './components/ferryman';
+export { hudTarget } from './hud/status';
+export { drawMinimap, createMapFog } from './map/minimap';
+export { questDetails } from './quests/tracker';

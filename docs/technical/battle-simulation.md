@@ -182,6 +182,8 @@ node --test tests/integration/{stone-impact,physics-scene,moving-cover,action-ru
 
 ## 人形参战者的技能
 
+人形回放帧增加可选的 `heading`，单位是弧度。采样时优先采用本次命中角度，再取角色朝向。旧录像仍可从 `dir` 选择原有视图。见[八向显示与连续瞄准](../decisions/012.md)。
+
 `hero` 和 `npc:居民ID` 使用同一战斗执行器。拟人策略只发出操作意图，战斗执行器校验解锁、槽位、MP、冷却、前后摇和连段窗口。受击、击退、格挡和无敌由实际命中结算决定。首领和野怪继续使用原生招式。
 
 | 配置 | 行为 |

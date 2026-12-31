@@ -85,11 +85,12 @@ try {
       assert.ok(box.height>=44 && box.x+box.width<width/2);
       assert.ok((await tracker.innerText()).trim().length>1);
       await tracker.tap();
-      assert.equal(await tracker.getAttribute('aria-expanded'),'false');
-      assert.ok((await tracker.boundingBox()).width<box.width);
-      await page.screenshot({path:dir+'/'+width+'-collapsed.png'});
-      await tracker.tap();
-      assert.equal(await tracker.getAttribute('aria-expanded'),'true');
+      const details=page.locator('#hud-details[open]');
+      await details.waitFor();
+      assert.ok((await tracker.innerText()).startsWith(await details.locator('h2').innerText()));
+      await page.screenshot({path:dir+'/'+width+'-details.png'});
+      await details.locator('button').tap();
+      await details.waitFor({state:'hidden'});
       assert.equal(await page.evaluate(()=>window.__pixelIsekai.game.mode),'play');
     }
     await page.screenshot({path:dir+'/'+width+'-default.png'});

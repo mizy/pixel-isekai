@@ -1,3 +1,4 @@
+import { hudDetails } from './hudDetails';
 import { releaseAll } from './sessions/cleanup';
 import { updateJournal } from './journal';
 import { statusReader } from './sessions/statusReader';
@@ -41,14 +42,12 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const app = document.getElementById('app')!;
   const summary=statusReader(app.appendChild(document.createElement('output')));
   const canvas = document.createElement('canvas');
-  // Detached working surface for UI layout and asset rasterization.
   const zone = document.getElementById('zone')!;
   const journal = document.getElementById('journal')!;
 
   const ctx = canvas.getContext('2d')!;
   document.body.dataset.gameMode = 'title';
 
-  // A fresh forge sequence per run, independent of the replayable world seed.
   const newRuntime = () => createSession<PressIntent>(99173, 192 * 1024, undefined,
     crypto.getRandomValues(new Uint32Array(1))[0]);
   let runtime = newRuntime();
@@ -56,7 +55,6 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   input.attach(canvas, W, H);
   document.body.dataset.renderer = 'none';
 
-  // 触屏设备（手机/平板）：启用虚拟摇杆与按键，画布允许非整数缩放以铺满屏幕
   const isTouchDevice =
     window.matchMedia('(pointer: coarse)').matches ||
     (navigator.maxTouchPoints ?? 0) > 0 ||
@@ -302,8 +300,10 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     heldTouchKeys.clear();
     input.cancel();
   }
+  const details = hudDetails(() => game, cancelInput);
   if (isTouchDevice) {
     touchControls = mountTouchControls({
+      onObjective: details.quest,
       onDown: (id) => {
         const keys = game?.touchKeys(id) ?? [];
         heldTouchKeys.set(id, [...keys]);
@@ -441,7 +441,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
     loadedAssets = null;
     fullscreen.onclick = null;
     releaseAll('Browser cleanup failed',
-      () => summary.remove(), () => hide?.(), () => touchControls?.destroy(),
+      details.destroy, () => summary.remove(), () => hide?.(), () => touchControls?.destroy(),
       () => input.dispose(), () => previous?.dispose(), () => bundle.release(),
       () => runtime.dispose(),
     );
@@ -463,7 +463,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
       requestAnimationFrame(frame);
       return;
     }
-    runtime.advance(Math.max(0, (now - last) / 1000), simulate);
+    if (!details.paused()) runtime.advance(Math.max(0, (now - last) / 1000), simulate);
     last = now;
     if (document.body.dataset.gameMode !== game.mode) syncMode(game);
     if (touchControls && document.body.classList.contains('portrait') && now - lastJournal > 120) {

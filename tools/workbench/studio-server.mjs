@@ -1,0 +1,144 @@
+import { build } from 'vite';
+import { readFileSync, realpathSync, existsSync } from 'node:fs';
+import { join, resolve, extname, sep } from 'node:path';
+import { catalog } from './catalog.mjs';
+import { root, history } from './run.mjs';
+
+async function bundle() {
+  const result = await build({
+    configFile: false,
+    publicDir: false,
+    logLevel: 'error',
+    build: {
+      write: false,
+      lib: { entry: resolve('tools/workbench/live/main.js'), formats: ['es'], fileName: 'studio' },
+      rollupOptions: { output: { inlineDynamicImports: true } },
+    },
+  });
+  return (Array.isArray(result) ? result[0] : result).output[0].code;
+}
+const types = {
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.json': 'application/json',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.html': 'text/html',
+};
+export function sourceFile(path) {
+  if (
+    /^\/assets\/(web\/dawn-hero|actors\/production)\.webp$/.test(path) ||
+    /^\/assets\/ai\/env\/(buildings|props)\/[a-z0-9_]+\.png$/.test(path)
+  )
+    return resolve('public' + path);
+  if (/^\/art-source\/creatures\/(broken_thread_knight|bristle_boar)\/parts\.png$/.test(path))
+    return resolve(path.slice(1));
+  const match = path.match(
+    /^\/source\/(run-[a-zA-Z0-9]+)\/(recipe\.json|stride\.json|fitting\/wardrobe\.json|(?:edit|(?:side|down|right|up|ne|se|fitting)\/runtime)\/(?:runtime\.json|project\.json|textures\/[a-zA-Z0-9_-]+\.png))$/,
+  );
+  if (!match) return;
+  const file = join(root, match[1], match[2]);
+  if (existsSync(file) && realpathSync(file).startsWith(realpathSync(root) + sep)) return file;
+}
+export function studioFiles() {
+  let script;
+  return async (path, res) => {
+    let file, content;
+    if (path === '/' || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
+    else if (path === '/studio.css') file = 'studio.css';
+    else if (path === '/studio.js') {
+      file = 'studio.js';
+      script ??= bundle().catch((e) => {
+        script = null;
+        throw e;
+      });
+      content = await script;
+    } else {
+      file = sourceFile(path);
+      if (!file || !existsSync(file)) return false;
+      content = readFileSync(file);
+    }
+    content ??= readFileSync(new URL('./live/' + file, import.meta.url));
+    res.writeHead(200, {
+      'Content-Type': types[extname(file)],
+      'Cache-Control': 'no-store',
+      'X-Frame-Options': 'DENY',
+    });
+    res.end(content);
+    return true;
+  };
+}
+
+// Embed the same runtime and only the selected sources. Never include old frame strips.
+export async function offlinePage(items) {
+  const files = {};
+  function include(path) {
+    if (files[path]) return files[path];
+    const file = sourceFile(path);
+    if (!file) throw Error('缺少离线资源 ' + path);
+    const raw = readFileSync(file);
+    return (files[path] = path.endsWith('.json')
+      ? JSON.parse(raw)
+      : 'data:' + types[extname(file)] + ';base64,' + raw.toString('base64'));
+  }
+  function rig(base, project = false) {
+    const json = include(base + (project ? '/project.json' : '/runtime.json'));
+    for (const part of json.parts) include(base + '/' + part.texture);
+  }
+  files['/history'] = items.map(({ run, id, value, time, summary, check }) => ({
+    run,
+    id,
+    value,
+    time,
+    summary,
+    check,
+    ok: true,
+  }));
+  for (const { run } of items) {
+    const base = '/source/' + run;
+    const d = include(base + '/recipe.json');
+    if (d.value === 'hero-four') {
+      include('/assets/web/dawn-hero.webp');
+      include('/assets/actors/production.webp');
+    }
+    if (d.value === 'hero-four') {
+      for (const [dir, index] of Object.entries(d.views))
+        if (typeof index === 'number') rig(base + '/' + dir + '/runtime');
+      if (d.frontProject) rig(base + '/edit', true);
+      else {
+        const front = history().find((r) => r.ok && r.id === 'actor' && r.value === 'hero');
+        if (!front) throw Error('缺少主角正面工程');
+        rig('/source/' + front.run + '/edit', true);
+        d.frontRun = front.run;
+      }
+    } else if (d.value === 'stride') {
+      rig(base + '/side/runtime');
+      include(base + '/stride.json');
+    } else if (d.id === 'actor' && ['hero', 'mira'].includes(d.value)) rig(base + '/edit', true);
+    else if (d.id === 'actor' && d.rig) include('/art-source/creatures/' + d.value + '/parts.png');
+    else if (d.id === 'dress') {
+      include(base + '/fitting/wardrobe.json');
+      include(base + '/fitting/runtime/runtime.json');
+    } else if (d.id === 'scene') for (const layer of d.layers) include('/assets/ai/env/' + layer.path);
+    else if (d.id === 'weapon' || d.value === 'strike' || d.value === 'hero-sword') {
+      include('/assets/web/dawn-hero.webp');
+      include('/assets/actors/production.webp');
+    }
+  }
+  const read = (name) => readFileSync(new URL('./live/' + name, import.meta.url), 'utf8');
+  const script = await bundle();
+  return read('index.html')
+    .replace(
+      '<link rel="stylesheet" href="/studio.css" />',
+      () => '<style>' + read('studio.css') + '</style>',
+    )
+    .replace(
+      '<script type="module" src="/studio.js"></script>',
+      () =>
+        '<script>window.studioFiles=' +
+        JSON.stringify(files).replaceAll('<', '\\u003c') +
+        '</script><script type="module">' +
+        script.replaceAll('</script', '<\\/script') +
+        '</script>',
+    );
+}

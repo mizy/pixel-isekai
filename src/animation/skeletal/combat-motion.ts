@@ -204,7 +204,7 @@ export function combatMotion(p: Readonly<FramePose>, a: Action) {
   const axis = back ? 0 : side ? Math.PI / 2 : Math.PI;
   const facing = a.mirror ? Math.PI : axis - Math.PI / 2;
   const delta = (p.aimAngle ?? facing) - facing;
-  const aim = axis + (a.mirror ? -1 : 1) * Math.max(-0.78, Math.min(0.78, Math.atan2(Math.sin(delta), Math.cos(delta))));
+  const aim = axis + (a.mirror ? -1 : 1) * Math.max(-Math.PI / 2, Math.min(Math.PI / 2, Math.atan2(Math.sin(delta), Math.cos(delta))));
   const follow = channel(5) - Math.PI / 2;
   const direction = stage === 1 && !isThrust && !casting ? -1 : 1;
   const draw = family==='bow' ? Math.min(1, (t+1)*2, Math.max(0,1-t*4)) : 0;

@@ -9,6 +9,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   player: Readonly<Pick<HudData, 'hp' | 'maxHp' | 'mp' | 'maxMp' | 'level' | 'exp' | 'expNext'> & {
     x: number;
     y: number;
+    heading?: number;
     attackT: number;
     attackStage: number;
     comboT: number;
@@ -18,6 +19,7 @@ export type PlayerHudFacts = MapFacts & Readonly<{
   quest: Readonly<{ title: string; lines: readonly string[]; progress: string }>;
   playing: boolean;
   navigation?: boolean;
+  trackTarget?: boolean;
   combatAlpha?: number;
   /** Only the finalized first page may surface optional known unfinished POIs. */
   epilogue?: boolean;
@@ -148,13 +150,14 @@ export function playerHud(facts: PlayerHudFacts): HudData {
     potions: facts.potions,
     prompt,
     minimap: facts.minimap,
+    heading: p.heading,
     playerX: p.x,
     playerY: p.y,
     worldSize: WORLD,
     markers,
     showKeybar: facts.playing && !facts.touch,
     keybarAlpha: Math.min(1, facts.hintBarT / 0.5),
-    guide: (facts.navigation !== false || tideAlert) && facts.playing && !defending && facts.bannerT <= 0.1 ? facts.buildGuide() : null,
+    guide: (facts.trackTarget || facts.navigation !== false || tideAlert) && facts.playing && !defending && facts.bannerT <= 0.1 ? facts.buildGuide() : null,
     ink: facts.ink,
     captured: caps.length,
     strongholdTotal: STRONGHOLDS.length,

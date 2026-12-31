@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { build } from '../art/hero-four/rig.mjs';
 import { validateCreature } from '../../scripts/art-factory/creatures.mjs';
-import { film, load, json } from './frames.mjs';
+import { checkSamples, load, json } from './frames.mjs';
 
 export async function monster(id) {
   const dir = join('art-source/creatures', id);
@@ -13,28 +13,27 @@ export async function monster(id) {
   validateCreature(rig);
   const skin = { kind: id, rig, image: await loadImage(join(dir, 'parts.png')) };
   const { paintCreature } = await load('animation');
-  const clips = [],
-    frames = [];
+  const clips = [];
+  let samples = 0;
   for (const { id: clip, frames: count, fps } of rig.clips) {
     const n = Math.max(2, Math.round((25 * count) / fps));
-    clips.push({ id: clip, name: clip, start: frames.length, count: n });
-    frames.push(
-      ...film(n, 25, (ctx, i) => {
-        for (const [k, dir] of ['down', 'up', 'left', 'right'].entries()) {
-          paintCreature(
-            ctx,
-            skin,
-            { clip, dir, frame: Math.floor((i * count) / n) },
-            135 + 270 * (k % 2),
-            149 + 165 * Math.floor(k / 2),
-            3,
-          );
-        }
-      }).frames,
-    );
+    clips.push({ id: clip, name: clip, start: samples, count: n });
+    checkSamples(n, 25, (ctx, i) => {
+      for (const [k, dir] of ['down', 'up', 'left', 'right'].entries()) {
+        paintCreature(
+          ctx,
+          skin,
+          { clip, dir, frame: Math.floor((i * count) / n) },
+          135 + 270 * (k % 2),
+          149 + 165 * Math.floor(k / 2),
+          3,
+        );
+      }
+    });
+    samples += n;
   }
   return {
-    frames,
+    samples,
     clips,
     fps: 25,
     rig,
@@ -62,7 +61,7 @@ export async function stride(out) {
     errors = [],
     positions = [];
   const starts = [[], []];
-  const movie = film(40, 25, (c, i) => {
+  const validation = checkSamples(40, 25, (c, i) => {
     for (const [row, r] of [rig, alt].entries()) {
       const phase = i % 20,
         pose = sample(r, 'walk', phase * 40);
@@ -89,7 +88,7 @@ export async function stride(out) {
     JSON.stringify({ bones: alt.bones, walk: alt.clips.walk, positions }),
   );
   return {
-    ...movie,
+    ...validation,
     positionsByFrame: positions,
     maxSlip: Math.max(...errors),
     summary: '原体型 / 长腿 · 双周期',
@@ -193,7 +192,7 @@ export async function strike(out, inputs) {
   );
   const sheet = createCanvas(1152, 1408);
   const points = [];
-  const movie = film(78, 25, (ctx, i) => {
+  const validation = checkSamples(78, 25, (ctx, i) => {
     const k = Math.floor(i / 26),
       t = i % 26,
       f = tracks[k][t];
@@ -238,7 +237,7 @@ export async function strike(out, inputs) {
     ctx.fillText(f.phase, 397, 206);
   });
   return {
-    ...movie,
+    ...validation,
     weapon,
     coat,
     points,

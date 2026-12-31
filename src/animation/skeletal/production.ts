@@ -1,13 +1,14 @@
+import { groundAngle, usesSingleSword } from './one-hand';
 import { actorProduction, type HumanoidSkin } from '../../assets';
-import { sampleAction, type FramePose } from '../transitions/action';
-import { articulateHumanoid, type SkinLayer } from './humanoid';
+import { oblique, sampleAction, type FramePose } from '../transitions/action';
+import { sampleHumanoid, SWORD_REACH, type SkinLayer } from './humanoid';
 import type { Point } from './pose';
 
 const clips: Readonly<Record<string, number[][][]>> = actorProduction.clips;
 const loop = (n: number) => n - Math.floor(n);
 function select(cell: number, pose: FramePose) {
   const a = sampleAction(pose);
-  const dir = pose.dir === 'left' ? 'right' : pose.dir;
+  const dir = oblique(pose) ?? (pose.dir === 'left' ? 'right' : pose.dir);
   let action: string = a.action,
     t = a.phase;
   if (cell === 2) {
@@ -21,6 +22,14 @@ function select(cell: number, pose: FramePose) {
     action = 'kick';
     t = pose.kick;
   } else if (action === 'strike') {
+    if (usesSingleSword(pose)) {
+      const stage = pose.stage === 2 ? 2 : pose.stage === 1 ? 1 : 0;
+      return {
+        key: dir + '-cut' + stage,
+        t: Math.max(0, Math.min(1, ((pose.strike ?? 0) + 1) / 2)),
+        cut: true,
+      };
+    }
     action = 'attack';
     const strike = pose.strike ?? 0;
     t = 0.4 + strike * (strike < 0 ? 0.4 : 0.6);
@@ -28,7 +37,7 @@ function select(cell: number, pose: FramePose) {
   else if (action === 'cast') t = a.cast;
   else if (pose.defense) {
     action = pose.defense.kind === 'dodge' ? 'dash' : 'guard';
-    t = pose.defense.progress;
+    t = pose.defense.kind === 'guard' ? pose.defense.progress * 0.4 : pose.defense.progress;
   } else if (action === 'dash') t = 0.4;
   else if (a.hurt > 0) {
     action = 'hurt';
@@ -38,6 +47,15 @@ function select(cell: number, pose: FramePose) {
   else if (dir === 'down' && !pose.weapon && cell === 0 && !pose.clothing?.coat && !pose.clothing?.trousers)
     return { key: 'hero-front', t };
   return { key: dir + '-' + action, t };
+}
+
+// Sword tracks preserve bone order, including the contact frame.
+function sampleBone(clip: number[][][], at: number, bone: number) {
+  const index = Math.floor(at);
+  const row = clip[index][bone],
+    next = clip[index + 1]?.[bone];
+  if (!next) return row;
+  return row.map((v, k) => (k >= 1 && k <= 3 ? v + (next[k] - v) * (at - index) : v));
 }
 
 export function productionPose(
@@ -52,13 +70,31 @@ export function productionPose(
   if (!pick || !Number.isFinite(pick.t)) return;
   const clip = clips[pick.key];
   if (!clip) return;
-  const frame = clip[Math.min(clip.length - 1, Math.max(0, Math.floor(pick.t * clip.length)))];
-  const live = articulateHumanoid(skin, pose, origin, size);
+  const at = pick.t * (clip.length - (pick.cut ? 1 : 0));
+  const index = Math.min(clip.length - 1, Math.max(0, Math.floor(at)));
+  const frame = pick.cut ? clip[index].map((_, i) => sampleBone(clip, at, i)) : clip[index];
+  const live = sampleHumanoid(skin, pose, origin, size, true);
   const sign = pose.dir === 'left' ? -1 : 1,
     unit = size / 1130;
   const layers: SkinLayer[] = [];
   let nearHand = live.nearHand,
     farHand = live.farHand;
+  const rigidSword =
+    usesSingleSword(pose) && !oblique(pose) &&
+    (pose.dir === 'left' || pose.dir === 'right');
+  let swordTip: Point | undefined;
+  function attach(blade: SkinLayer, grip: Point) {
+    if (!rigidSword) return { ...blade, ...grip };
+    // Side view has no depth projection. Pivot at the HD wrist and leave a pixel of ground clearance.
+    const scaleY = Math.abs(blade.scaleX) * SWORD_REACH;
+    const length = (blade.part.tipLength ?? blade.part.pivotY) * scaleY;
+    const clearance = origin.y - grip.y - Math.abs(blade.scaleX);
+    const rotation = groundAngle(blade.rotation, clearance, length);
+    if (blade.name === 'near-blade') {
+      swordTip = { x: grip.x + length * Math.sin(rotation), y: grip.y - length * Math.cos(rotation) };
+    }
+    return { ...blade, ...grip, scaleY, rotation };
+  }
   for (const [partId, u, v, r, sx, sy, pivotX, pivotY, alpha] of frame) {
     const { id, slot, variants } = actorProduction.parts[partId];
     const tone =
@@ -89,13 +125,28 @@ export function productionPose(
       if (near) nearHand = grip;
       else farHand = grip;
       const blade = live.layers.find((l) => l.name === (near ? 'near-blade' : 'far-blade'));
-      if (blade) layers.push({ ...blade, ...grip });
+      if (blade) layers.push(attach(blade, grip));
     }
     layers.push(layer);
   }
   const delta = { x: nearHand.x - live.nearHand.x, y: nearHand.y - live.nearHand.y };
   const shift = <T extends Point>(p: T) => ({ ...p, x: p.x + delta.x, y: p.y + delta.y });
-  const tip = live.tip && shift(live.tip);
+  const handIndex = pick.cut ? frame.findIndex(([id]) => actorProduction.parts[id].id === 'nearHand') : -1;
+  const echoes = live.echoes.map((edge) => {
+    if (handIndex < 0 || edge.sampledStrike === undefined) return shift(edge);
+    const [id, x, y, r, , sy, , py] = sampleBone(
+      clip,
+      ((edge.sampledStrike + 1) / 2) * (clip.length - 1),
+      handIndex,
+    );
+    const length = (actorProduction.parts[id].variants[0][3] * 0.8 - py) * sy * 2;
+    const angle = (r * Math.PI) / 180;
+    return attach(edge, {
+      x: origin.x + sign * (x - 576 - Math.sin(angle) * length) * unit,
+      y: origin.y + (y - 1320 + Math.cos(angle) * length) * unit,
+    });
+  });
+  const tip = swordTip ?? (live.tip && shift(live.tip));
   return {
     ...live,
     layers,
@@ -103,7 +154,7 @@ export function productionPose(
     farHand,
     tip,
     cast: tip ?? { x: (nearHand.x + farHand.x) / 2, y: (nearHand.y + farHand.y) / 2 },
-    echoes: live.echoes.map(shift),
+    echoes,
     joints: { ...live.joints, nearHand, farHand, tip },
   };
 }

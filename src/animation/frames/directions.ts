@@ -4,7 +4,7 @@ import { playRig, requestedMotion } from '../skeletal/playback';
 import { drawSkin } from '../skeletal/layers';
 import { ACTOR_ATLAS as atlas } from '../../data';
 import type { ActorSheets } from '../../assets';
-import { sampleAction, type FramePose } from '../transitions/action';
+import { orientedPose, sampleAction, type FramePose } from '../transitions/action';
 import { drawCastRing, sampleCastRing } from '../attachments/cast';
 import { sampleBakedRoot, sampleSkeleton, type Point } from '../skeletal/pose';
 import { frameAttachment, placeFrame } from '../attachments/placement';
@@ -135,6 +135,7 @@ export function sampleActorRig(
   origin: Point,
   scale: number,
 ) {
+  pose = orientedPose(pose);
   const frame = sampleActorFrame(sheets, id, pose, scale);
   if (!frame.sheet) return null;
   if (id < 2 && !frame.anchors && !('motion' in frame)) {

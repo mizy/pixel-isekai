@@ -134,6 +134,7 @@ function record() {
       'defense',
       'defenseProgress',
       'starStaff',
+      'heading',
     ];
   let last = [];
   function capture(g) {

@@ -1,14 +1,18 @@
+import { groundAngle, swordBody, usesSingleSword } from './one-hand';
 import { ACTION_SAMPLING, WEAPON_BY_ID } from '../../data';
 import { combatMotion } from './combat-motion';
 import type { HumanoidPart, HumanoidSkin } from '../../assets';
-import { sampleAction, type FramePose } from '../transitions/action';
+import { oblique, sampleAction, type FramePose } from '../transitions/action';
 import type { Point } from './pose';
+
+export const SWORD_REACH = 1.18;
 
 type Joint = Readonly<{ x: number; y: number; angle: number }>;
 export type SkinLayer = Readonly<{
   name: string;
   part: HumanoidPart;
   source?: HTMLImageElement;
+  sampledStrike?: number;
   x: number;
   y: number;
   rotation: number;
@@ -35,7 +39,7 @@ function step(t: number) {
   };
 }
 
-function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
+function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, rebind: boolean) {
   const a = sampleAction(p);
   const facing = skin[a.view],
     side = a.view === 'side',
@@ -57,6 +61,11 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const liftWeapon = jump ? Math.sin(Math.PI * a.jumpPhase ** 1.5) ** 2 : 0;
   const pitch = jump * (a.jumpPhase - 0.4);
   const motion = combatMotion(p, a);
+  const body = striking && usesSingleSword(p) && Number.isFinite(p.strike) ? swordBody(p) : undefined;
+  const diagonal = oblique(p);
+  const depth = diagonal === 'se' ? 1 : diagonal === 'ne' ? -1 : 0;
+  const projection = depth ? Math.SQRT1_2 : 1;
+  const legLength = 94 - facing.near.thigh.v;
   const swing = motion?.load ?? 0;
   const run = active && p.sprint;
   const strideDistance = run ? ACTION_SAMPLING.runCycle : ACTION_SAMPLING.walkCycle;
@@ -71,28 +80,28 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
   const root: Joint = { x: 48 - slip * (side ? 8 : 11), y: 94, angle: 0 };
   const hips = child(
     root,
-    (side ? (striking ? 9 : 7) * swing : beat * 1.45) - 3 * recoil,
-    facing.torso.v - 94 - rise + (motion?.dip ?? 0),
+    body ? legLength * (side ? body.x * projection : body.shift) : (side ? (striking ? 9 : 7) * swing : beat * 1.45) - 3 * recoil,
+    facing.torso.v - 94 - rise + (body ? legLength * body.y * (side ? 1 : 0.65) : motion?.dip ?? 0),
   );
   const torso = child(
     hips,
     0,
     0,
-    side ? lean : 0.04 * beat + (p.stage === 1 && !magic ? -1 : 1) * swing * 0.16 - recoil * 0.1,
+    body ? (side ? body.pitch : body.roll) : side ? lean : 0.04 * beat + (p.stage === 1 && !magic ? -1 : 1) * swing * 0.16 - recoil * 0.1,
   );
   const relative = (part: HumanoidPart, parent = torso, angle = 0) =>
     child(parent, part.u - facing.torso.u, part.v - facing.torso.v, angle);
-  const head = relative(facing.head, torso, -torso.angle * 0.76);
+  const head = relative(facing.head, torso, -torso.angle * (body ? 0.62 : 0.76));
   // Cloth reverses after the blade and returns to zero at either clip boundary.
   const phase = p.strike ?? 0;
   const flutter = Math.abs(phase) < 1 && striking && p.weapon === 'iron_sword' && p.swordForm === 'crescent'
     ? Math.sin(Math.PI * (phase + 1) * .5) ** 2 * Math.cos(5 * (phase - .16)) * (p.stage === 2 ? .68 : .44)
     : 0;
-  const coat = relative(facing.coat, hips, (side ? 0.16 : 0.08) * beat - lean * 0.24 - flutter * .32);
+  const coat = relative(facing.coat, hips, (side ? 0.16 : 0.08) * beat - (body ? torso.angle : lean) * 0.24 - flutter * .32);
   const scarf = relative(
     facing.scarf,
     torso,
-    (back || side ? -1 : 1) * (0.1 * breath + 0.19 * beat + lean * 0.5 + flutter),
+    (back || side ? -1 : 1) * (0.1 * breath + 0.19 * beat + (body ? body.drag * (side ? -1 : 1) : lean * 0.5 + flutter)),
   );
   const layers: SkinLayer[] = [];
   function world(j: Joint) {
@@ -120,11 +129,12 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     const footX =
       boot.u + (near ? kick * (side ? 17 : 5) : 0) -
       slip * (near ? 1 : 10) +
-      (motion?.advance ?? 0) * (near ? 1 : striking ? 0 : -0.35) +
-      (side ? (travel * strideDistance) / (4 * unit) + (near ? 1 : -2) : d * 2 * Math.abs(swing)) +
+      (body ? (side ? (near ? body.stride * legLength * projection : 0) : near ? Math.sin(body.open) * legLength : 0)
+        : (motion?.advance ?? 0) * (near ? 1 : striking ? 0 : -0.35)) +
+      (side ? (travel * strideDistance) / (4 * unit) + (near ? 1 : -2) : body ? 0 : d * 2 * Math.abs(swing)) +
       (side ? (dash ? d * 10 - 6 : jump * (d * 8 - 2 + 6 * (a.jumpPhase - 0.5))) : 0);
     // Lift only the stepping foot. The rear foot stays planted through contact.
-    const stepLift = striking && near && family!=='bow'
+    const stepLift = body ? (near && side ? body.lift * legLength : 0) : striking && near && family!=='bow'
       ? Math.sin(Math.PI * Math.max(0,Math.min(1,((p.strike??0)+.94)/.86)))**2 * (p.stage===2?5:3) : 0;
     const footY =
       94 - stepLift - (near ? kick * (side ? 9 : back ? 13 : 5) : 0) - (side ? 0 : travel * (back ? -3 : 3)) - lift - jump * (near ? 53 : 46) - (dash && !near ? 5 : 0);
@@ -161,14 +171,19 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
     const shoulder = relative(upper, torso);
     const gait = active ? (side ? Math.cos(cycle) * d * (run ? 1 : 0.67) : beat * d * 0.15) : 0;
     const raise = casting ? (side ? 1 : d) * (charge * 2.5 + 0.35) : 0;
-    const turn = motion ? (near ? motion.shoulder : motion.farArm) : -gait - raise;
-    const bend = motion
+    const turn = body
+      ? side ? (near ? body.arm : body.off) : (near ? body.frontArm : body.frontOff)
+      : motion ? (near ? motion.shoulder : motion.farArm) : -gait - raise;
+    const bend = body
+      ? near ? (side ? body.elbow : body.frontElbow) : body.bend
+      : motion
       ? near
         ? motion.elbow
         : motion.farBend ?? -motion.brace * 0.86
       : -Math.abs(gait) * 0.46 - (casting ? 0.22 * d : 0);
-    const angle = shoulder.angle + turn + (dash ? (near ? 1 : 0.72) : 0) + d * (jump * 1.05 + recoil * 0.44);
-    const elbow = child({ ...shoulder, angle }, glove.u - upper.u, glove.v - upper.v, bend);
+    const follow = near && body && depth ? depth * Math.max(0, 1 - Math.abs(phase) / 0.6) : 0;
+    const angle = shoulder.angle + turn + follow * 17 * Math.PI / 180 + (dash ? (near ? 1 : 0.72) : 0) + d * (jump * 1.05 + recoil * 0.44);
+    const elbow = child({ ...shoulder, angle }, glove.u - upper.u, glove.v - upper.v, bend + follow * 10 * Math.PI / 180);
     const hand = child(elbow, 0, glove.height - glove.pivotY - 3);
     return { glove, upper, shoulder: { ...shoulder, angle }, elbow, hand };
   }
@@ -183,13 +198,16 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
       p.weapon && !casting && (closest || family==='fist' || p.weapon==='gale_dualblade') ? facing.weapons[p.weapon] : null;
     if (blade) {
       const grip = (side ? 2.2 : 2.35) - (family==='bow' && !magic ? Math.PI/2 : 0);
-      const angle = motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
+      const authored = motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
       // Project the blade toward the camera when the arc would cut through the floor.
       const length = blade.tipLength ?? blade.pivotY;
-      const descent = -Math.cos(angle) * length;
+
       // Preserve the silhouette during lateral cuts. The hand remains the pivot on both skins.
-      const reach = !magic && family === 'sword' ? 1.18 : 1;
-      const projection = descent > 0 ? Math.min(reach, Math.max(0.08, (93 - joint.hand.y) / descent)) : reach;
+      const reach = !magic && family === 'sword' ? SWORD_REACH : 1;
+      const rigid = side && !diagonal && !rebind && !magic && (usesSingleSword(p) || p.weapon === 'iron_sword');
+      const angle = rigid ? groundAngle(authored, 93 - joint.hand.y, length * reach) : authored;
+      const descent = -Math.cos(angle) * length;
+      const projection = !rigid && descent > 0 ? Math.min(reach, Math.max(0.08, (93 - joint.hand.y) / descent)) : reach;
       if (closest) tip = world(child({ ...joint.hand, angle }, 0, -length * projection));
       const offhand = p.weapon==='gale_dualblade' && striking
         ? -angle + (motion?.weight ?? 0) * (p.stage===1 ? 2.95 : 1.42) : -angle;
@@ -248,7 +266,12 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
 
 // Re-sample just inside the sweep. Nothing survives a cancellation or scene change.
 export function articulateHumanoid(skin: HumanoidSkin, p: FramePose, origin: Point, size: number) {
-  const pose = solve(skin, p, origin, size);
+  return sampleHumanoid(skin, p, origin, size, false);
+}
+
+// Production replaces the wrist, so defer the ground constraint until that grip is known.
+export function sampleHumanoid(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, rebind: boolean) {
+  const pose = solve(skin, p, origin, size, rebind);
   const echoes: SkinLayer[] = [];
   if (
     pose.tip && p.weapon && WEAPON_BY_ID[p.weapon]?.family!=='bow' &&
@@ -258,9 +281,10 @@ export function articulateHumanoid(skin: HumanoidSkin, p: FramePose, origin: Poi
     sampleAction(p).action === 'strike'
   ) {
     for (const step of [3, 2, 1]) {
-      const prev = solve(skin, { ...p, strike: p.strike - step * (p.stage === 2 ? 0.082 : 0.066) }, origin, size);
+      const sampledStrike = p.strike - step * (p.stage === 2 ? 0.082 : 0.066);
+      const prev = solve(skin, { ...p, strike: sampledStrike }, origin, size, rebind);
       const blade = prev.layers.find((item) => item.name === 'near-blade');
-      if (blade) echoes.push({ ...blade, name: 'edge-' + step, alpha: (4 - step) * 0.095 });
+      if (blade) echoes.push({ ...blade, sampledStrike, name: 'edge-' + step, alpha: (4 - step) * 0.095 });
     }
   }
   return { ...pose, echoes };

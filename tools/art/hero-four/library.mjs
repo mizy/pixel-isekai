@@ -12,7 +12,7 @@ export function library() {
     Object.entries(frozen('layout')).map(([key, [, , width, height]]) => [key, { width, height }]),
   );
   const rigs = { frontWalk: frozen('input') };
-  for (const dir of ['down', 'up', 'right']) {
+  for (const dir of ['down', 'up', 'right', 'se', 'ne']) {
     rigs[dir] = definition(dir, {
       source,
       crop: (_, x, y, w, h, width = w, height = h) => ({ width, height }),
@@ -27,6 +27,10 @@ export function library() {
       down: id === 'walk' ? { rig: 'frontWalk', offset: [224, 279] } : { rig: 'down' },
       up: { rig: 'up' },
       right: { rig: 'right' },
+      se: { rig: 'se' },
+      ne: { rig: 'ne' },
+      sw: { rig: 'se', mirrorX: true },
+      nw: { rig: 'ne', mirrorX: true },
       left: { rig: 'right', mirrorX: true },
     },
   }));

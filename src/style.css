@@ -1,3 +1,4 @@
+@import './map.css';
 * {
   box-sizing: border-box;
 }
@@ -314,14 +315,10 @@ body.portrait .tbtn.pause { top: var(--sa-t); }
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-#quest-tracker strong, #quest-tracker span { display: block; }
+#quest-tracker strong { display: block; }
 #quest-tracker strong { color: #ffda88; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-#quest-tracker span { margin-top: 3px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
-#quest-tracker::after { content:'‹'; position:absolute; top:50%; transform:translateY(-50%); right:6px; color:#9beaff; font-size:22px; }
-#quest-tracker[aria-expanded="false"] { width:68px; }
-#quest-tracker[aria-expanded="false"] > *, body.portrait #quest-tracker { display:none; }
-#quest-tracker[aria-expanded="false"]::before { content:'任务'; color:#ffda88; }
-#quest-tracker[aria-expanded="false"]::after { content:'›'; }
+body.portrait #quest-tracker { display:none; }
+#quest-tracker::after { content:'›'; position:absolute; top:50%; transform:translateY(-50%); right:6px; color:#9beaff; font-size:22px; }
 #quest-tracker:active { border-left-color:#96eeff; }
 @media (max-height: 430px) {
   .tbtn { --icon-size: 24px; font-size: 11px; }

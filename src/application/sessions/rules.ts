@@ -1,7 +1,7 @@
 import type { ExperienceSnapshot } from '../../progression';
 import type { PlayerMotion, PlayerVitals } from '../../characters';
 import type { Dir, Monster } from '../../data';
-import { WEAPON_BY_ID, type ActiveSkillId } from '../../data';
+import { DIR_VEC, WEAPON_BY_ID, type ActiveSkillId } from '../../data';
 import { RESOURCE } from '../../economy';
 import { type Inventory } from '../../inventory';
 import { ST } from '../../story';
@@ -158,6 +158,13 @@ export function weaponChangeBlocked(session: Readonly<{
   const p = session.player;
   return p.attackT > 0 || p.recoverT > 0 || p.comboT > 0 || p.castT > 0 ||
     !!(session.pendingSkill || session.jump || session.dash);
+}
+
+// Keep exact cardinal vectors for legacy snapshots and axis-aligned collision tests.
+export function facingVector(p: Readonly<{ dir: Dir; heading?: number }>): readonly [number, number] {
+  if (p.heading === undefined || !Number.isFinite(p.heading)) return DIR_VEC[p.dir];
+  const x = Math.cos(p.heading), y = Math.sin(p.heading);
+  return Math.min(Math.abs(x), Math.abs(y)) < 1e-7 ? DIR_VEC[p.dir] : [x, y];
 }
 
 export function dirFromVec(dx: number, dy: number): Dir {

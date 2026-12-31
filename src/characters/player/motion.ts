@@ -1,4 +1,5 @@
-import type { Dir } from '../../data';
+import { facing } from '../appearance/facing';
+import { DIR_VEC, type Dir } from '../../data';
 import { createRowPool, type CpuArena } from '../../memory';
 import type { WalkingModifiers } from '../attributes/speed';
 import { playerStep, playerStride, type Position } from '../movement/step';
@@ -7,7 +8,7 @@ import { playerTimers, remaining } from '../status/timers';
 const columns = [
   'x', 'y', 'animT', 'invulnT', 'barrierT', 'attackT', 'castT', 'recoverT', 'hurtT', 'flashT',
   'comboT', 'comboNext', 'starlightT', 'starlightCharges', 'attackStage', 'attackDur', 'attackHitAt',
-  'attackElapsed',
+  'attackElapsed', 'heading',
 ] as const;
 type Column = typeof columns[number];
 type Row = Record<Column, number> & { moving: boolean; dir: Dir; attackHitDone: boolean };
@@ -33,7 +34,7 @@ export function createPlayerMotion(arena: CpuArena) {
     if (disposed || !Number.isFinite(x) || !Number.isFinite(y)) throw new Error('Invalid motion reset');
     pool.releaseAll();
     const row = pool.attach({
-      x, y, dir: 'down', moving: false, animT: 0, attackT: 0, castT: 0, hurtT: 0, flashT: 0,
+      x, y, heading: Math.PI / 2, dir: 'down', moving: false, animT: 0, attackT: 0, castT: 0, hurtT: 0, flashT: 0,
       invulnT: 0, barrierT: 0, attackStage: 0, attackHitDone: true, attackDur: 0, attackHitAt: 0,
       attackElapsed: 0, comboNext: 0, comboT: 0, starlightT: 0, starlightCharges: 0, recoverT: 0,
     });
@@ -47,9 +48,16 @@ export function createPlayerMotion(arena: CpuArena) {
       row.moving = false;
       return true;
     }
-    function face(dir: Dir) {
-      if (!active() || !validDir(dir)) return false;
-      row.dir = dir;
+    function face(input: Dir | Position) {
+      if (!active()) return false;
+      if (validDir(input)) {
+        row.dir = input;
+        row.heading = Math.atan2(DIR_VEC[input][1], DIR_VEC[input][0]);
+      } else {
+        if (!input || !Number.isFinite(input.x) || !Number.isFinite(input.y) || (!input.x && !input.y)) return false;
+        row.dir = facing(input.x, input.y);
+        row.heading = Math.atan2(input.y, input.x);
+      }
       return true;
     }
     function relocate({ x, y }: Position) {
@@ -63,7 +71,7 @@ export function createPlayerMotion(arena: CpuArena) {
     }
     function respawn(to: Position, dir: Dir = 'down') {
       if (!validDir(dir) || !teleport(to)) return false;
-      row.dir = dir;
+      face(dir);
       row.invulnT = 2;
       return true;
     }
@@ -89,6 +97,7 @@ export function createPlayerMotion(arena: CpuArena) {
       row.moving = stride.moving;
       row.animT = stride.animT;
       row.dir = step.dir;
+      row.heading = Math.atan2(my, mx);
       return true;
     }
     function advanceProtection(dt: number) {

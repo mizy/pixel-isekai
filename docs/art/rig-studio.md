@@ -2,7 +2,7 @@
 
 本页维护存量角色工程和 NPC 自定义动作。新高清角色制作见[四向骨骼动作库](../../tools/art/hero-four/README.md)。
 
-[角色绑定](character-rigs.md) · [架构图 5](../technical/architecture.md#图-5--三视图骨骼与-ai-局部重绘) · [示例项目](../../tools/skeleton/studio/courier.json) · [命令示例](../../tools/skeleton/studio/courier-ops.json)
+[角色绑定](character-rigs.md) · [架构图 5](../technical/architecture.md#图-5--多视图骨骼与-ai-局部重绘) · [示例项目](../../tools/skeleton/studio/courier.json) · [命令示例](../../tools/skeleton/studio/courier-ops.json)
 
 ## 在浏览器中创作
 

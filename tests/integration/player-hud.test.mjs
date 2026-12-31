@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './load.mjs';
 
-const { playerHud, playerPrompt, playerInventory, drawHud, drawDungeonHud, drawEndingScreen } = await load('ui');
+const { playerHud, playerPrompt, playerInventory, drawMinimap, questDetails, drawHud, drawDungeonHud, drawEndingScreen } = await load('ui');
 const { STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos, POI_BY_ID, W, H, TILE, INK_CAPTURE_COST } = await load('data');
 
 const player = Object.freeze({
@@ -11,6 +11,7 @@ const player = Object.freeze({
 });
 const camp = STRONGHOLD_BY_ID.camp;
 const cam = strongholdAnchorPos(camp);
+const mapPaths={save(){},restore(){},translate(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},stroke(){},fill(){}};
 const guide = { sx: 10, sy: 12, angle: 1, distTiles: 4, label: '米拉', onScreen: true, color: 'gold' };
 const strongholds = Object.freeze(Object.fromEntries(STRONGHOLDS.map(({ id }) => [
   id, Object.freeze({ captured: false, stability: 3, anchorLevel: 1, lastTideAbs: 0 }),
@@ -39,11 +40,11 @@ test('主世界键鼠与触控 HUD 投影只读实际药水数，保留零值', 
   assert.equal(hud({ potions: 0 }).potions, 0);
 });
 
-test('键鼠主世界与地牢绘制同一药水余量，空瓶变灰，触控不重复显示', () => {
+test('主世界与地牢的血条下方不重复显示药水余量', () => {
   const rendered = (draw, view) => {
     const rows = [];
     const ctx = {
-      globalAlpha: 1, save() {}, restore() {}, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
+      ...mapPaths, globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
       createLinearGradient: () => ({ addColorStop() {} }),
       measureText: text => ({ width: text.length * 8 }),
       fillText(text, x, y) { rows.push({ text, x, y, color: this.fillStyle }); },
@@ -54,8 +55,8 @@ test('键鼠主世界与地牢绘制同一药水余量，空瓶变灰，触控�
   const map = hud({ skillSlots: [], currentPrompt: () => null });
   const dungeon = { ...map, regionName: '腐朽地牢', roomName: '入口', boss: null };
   for (const [draw, view] of [[drawHud, map], [drawDungeonHud, dungeon]]) {
-    assert.deepEqual(rendered(draw, { ...view, potions: 2 }), [{ text: 'H 药水 ×2', x: 53, y: 50, color: '#ffe4a3' }]);
-    assert.deepEqual(rendered(draw, { ...view, potions: 0 }), [{ text: 'H 药水 ×0', x: 53, y: 50, color: '#a0a4ba' }]);
+    assert.deepEqual(rendered(draw, { ...view, potions: 2 }), []);
+    assert.deepEqual(rendered(draw, { ...view, potions: 0 }), []);
     assert.deepEqual(rendered(draw, { ...view, potions: 1, touch: true }), []);
   }
 });
@@ -101,7 +102,7 @@ test('夜潮方位取同一红色墨锚标记，区分超时扣稳、已扣和�
 test('夜潮额外两行在桌面与触控绘制同一实时提示，结束不留残影', () => {
   const rows = [];
   const ctx = {
-    globalAlpha: 1, save() {}, restore() {}, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
+    ...mapPaths, globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
     createLinearGradient: () => ({ addColorStop() {} }),
     measureText: text => ({ width: text.length * 8 }),
     fillText(text, x, y) { rows.push({ text, x, y }); },
@@ -355,12 +356,16 @@ test('后日谈已发现未完成地点：只显示可选最近目标，已使�
 });
 test('桌面/触控用同一可选待访事实；2像素已知点不被白高光覆盖', () => {
   const rows=[], rects=[];
-  const ctx={globalAlpha:1,save(){},restore(){},fillRect(x,y,w,h){rects.push({x,y,w,h,color:this.fillStyle})},strokeRect(){},drawImage(){},strokeText(){},
+  const ctx={...mapPaths,globalAlpha:1,fillRect(x,y,w,h){rects.push({x,y,w,h,color:this.fillStyle})},strokeRect(){},drawImage(){},strokeText(){},
     createLinearGradient:()=>({addColorStop(){}}),measureText:text=>({width:[...text].length*8}),fillText(text){rows.push(text)}};
   for(const touch of [false,true]) {
     const data=hud({epilogue:true,touch,side:'lit',skillSlots:[],currentPrompt:()=>null,
       poiFound:{stele_west:{found:true,opened:false},camp_north:{found:true,opened:true}}});
     drawHud(ctx,{panel:{},portraitsHd:{},icons:{}},data,0);
+    assert.ok(!rows.join('').includes('可选待访'));
+    assert.ok(!rows.includes(data.regionName));
+    drawMinimap(ctx,data,0,0,320,0,true);
+    rows.push(...questDetails(data));
     assert.ok(rows.join('').includes('可选待访 1 处'));
     assert.ok(rows.join('').includes('断碑·溪畔'));
     assert.ok(rows.join('').includes('（直线）'));
@@ -418,15 +423,39 @@ test('后日谈未落笔时星门方向与巡守共存，不接管主线箭头�
   }
 });
 
-test('触控星门和待访提示同屏时仍收在原面板内',()=>{
-  const rows=[];
-  const ctx={globalAlpha:1,save(){},restore(){},fillRect(){},strokeRect(){},drawImage(){},strokeText(){},
-    createLinearGradient:()=>({addColorStop(){}}),measureText:text=>({width:[...text].length*8}),
-    fillText(text,x,y){if(x===426)rows.push([text,y])}};
+test('触控星门和待访提示同在任务详情，局部地图和大地图使用同一数据',()=>{
   const data=hud({epilogue:true,valleyPending:true,touch:true,side:'lit',skillSlots:[],currentPrompt:()=>null,
     portal:{x:3000,y:3000},poiFound:{stele_west:{found:true,opened:false}}});
-  drawHud(ctx,{panel:{},portraitsHd:{},icons:{}},data,0);
-  assert.deepEqual(rows.map(r=>r[1]),[66,76,86,96,106]);
-  assert.equal(rows[2][0],'断碑·溪畔');
-  assert.match(rows[4][0],/^第二章 星门 东南 \d{3} 格$/);
+  const rows=questDetails(data);
+  assert.ok(rows.includes('断碑·溪畔'));
+  assert.match(rows.at(-1),/^第二章 星门 东南 \d{3} 格$/);
+  const images=[];
+  const ctx={...mapPaths,fillRect(){},strokeRect(){},drawImage(...args){images.push(args.slice(1,5))}};
+  for(const full of [false,true]) drawMinimap(ctx,{...data,minimap:{width:320,height:320},
+    playerX:2560,playerY:2560,worldSize:5120},0,0,82,0,full);
+  assert.deepEqual(images,[[136,136,48,48],[0,0,320,320]]);
+});
+
+test('清剿目标独立于闲置提示，暂停和章节横幅仍抑制引导',()=>{
+  const active={navigation:false,trackTarget:true};
+  assert.equal(hud(active).guide,guide);
+  assert.equal(hud({...active,playing:false}).guide,null);
+  assert.equal(hud({...active,bannerT:1}).guide,null);
+  assert.equal(hud({navigation:false}).guide,null);
+});
+
+test('地图朝向沿用角色角度，屏外只追踪当前任务，大地图拖动不伪造玩家位置',()=>{
+  const angles=[], crops=[];
+  const ctx={...mapPaths,fillRect(){},strokeRect(){},rotate(angle){angles.push(angle)},
+    drawImage(...args){crops.push(args.slice(1,5))}};
+  const data={...hud(),heading:Math.PI/4,worldSize:6144,playerX:3072,playerY:3072,
+    minimap:{width:1536,height:1536},fog:{width:48,height:48},exploreGrid:24,
+    markers:[{x:5120,y:3072,blink:true,color:'#ffd45a'},{x:5120,y:3100,color:'#ffd45a',size:2}]};
+  drawMinimap(ctx,data,0,0,86,0,false);
+  assert.deepEqual(angles,[0,Math.PI/4]);
+  assert.deepEqual(crops,[[672,672,192,192],[21,21,6,6]]);
+  angles.length=0;crops.length=0;
+  drawMinimap(ctx,data,0,0,640,0,true,{x:0,y:0,zoom:8});
+  assert.deepEqual(angles,[]);
+  assert.deepEqual(crops,[[0,0,192,192],[0,0,6,6]]);
 });

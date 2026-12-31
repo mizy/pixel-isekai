@@ -1,16 +1,11 @@
+import { studioFiles, offlinePage } from './studio-server.mjs';
 import { catalog, resolveJob } from './catalog.mjs';
 import { run, history, result, latest, root } from './run.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
-function page(live, items = latest()) {
-  const json = JSON.stringify({ live, catalog, items }).replaceAll('<', '\\u003c');
-  return read('shell.html')
-    .replace('/*DATA*/', () => json)
-    .replace('/*APP*/', () => read('ui.js'));
-}
 function serve() {
+  const files = studioFiles();
   let active = false;
   const server = createServer(async (req, res) => {
     const reply = (obj, status = 200) => {
@@ -24,14 +19,7 @@ function serve() {
       const host = '127.0.0.1:' + server.address().port;
       if (req.headers.host !== host) return reply({ error: '本机访问' }, 403);
       if (req.method === 'GET') {
-        if (req.url === '/') {
-          res.writeHead(200, {
-            'Content-Type': 'text/html;charset=utf-8',
-            'Cache-Control': 'no-store',
-            'X-Frame-Options': 'DENY',
-          });
-          return res.end(page(true));
-        }
+        if (await files(req.url, res)) return;
         if (req.url === '/history') return reply(history());
         if (req.url.startsWith('/result/')) {
           const key = req.url.slice(8),
@@ -53,8 +41,8 @@ function serve() {
       if (active) return reply({ error: '工作台忙' }, 409);
       active = true;
       try {
-        const r = await run(id, value);
-        return reply(r.ok ? result(r.run) : r, r.ok ? 200 : 422);
+        const r = await run(id, value, [], { exportCells: false });
+        return reply(r, r.ok ? 200 : 422);
       } finally {
         active = false;
       }
@@ -77,7 +65,7 @@ else if (['batch', 'retry', 'activate', 'snapshot'].includes(op)) {
     const items = active();
     if (!items.length) throw Error('No active batch');
     const file = join(root, 'snapshot-' + Date.now() + '.html');
-    writeFileSync(file, page(false, items), { flag: 'wx' });
+    writeFileSync(file, await offlinePage(items), { flag: 'wx' });
     log({ file });
   } else {
     const record = await batch(op === 'retry' ? id : JSON.parse(readFileSync(id)));
@@ -107,6 +95,6 @@ else if (op === 'run' || op === 'all') {
 } else if (op === 'export') {
   if (latest().length !== catalog.length) throw Error('请先完成九个实例');
   const file = join(root, 'Pixel-Studio-' + Date.now() + '.html');
-  writeFileSync(file, page(false), { flag: 'wx' });
+  writeFileSync(file, await offlinePage(latest()), { flag: 'wx' });
   log({ file });
 } else throw Error('未知操作');

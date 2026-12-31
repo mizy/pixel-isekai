@@ -12,9 +12,11 @@
 | 副作用与清理 | 更新表现状态，不决定命中 |
 | 验收场景 | 骨骼和帧序列切换时挂点协议一致 |
 
+[主角八向](../../decisions/012.md) 在 `sampleActorRig` 内选择。传 `{ ...pose, dir: 'right', aimAngle: -Math.PI / 4 }` 取右上视图。斜向按最近 45° 选姿势，武器保留原角度。缺角度、自定义动作仍沿用 dir。
+
 侧面支撑脚在半个步态周期内抵消角色前移。步行、跑步分别使用 ACTION_SAMPLING 的 walkCycle、runCycle，切换时保留相位。
 
-铁剑的可选姿势输入为 `{ ...battlePose(frame, cues), swordForm: 'crescent' }`。仅铁剑主动挥击读取该字段。省略时使用原曲线，其他武器忽略。工厂对练可对比新版和原版，正式调用方无须改动。共用四向瞄准、握点、支撑脚与收招时钟。场景特效和仿真命中记录由调用方持有。
+铁剑的可选姿势输入为 `{ ...battlePose(frame, cues), swordForm: 'crescent' }`。仅铁剑主动挥击读取该字段。省略时铁剑和学徒短剑使用[共享单手剑轨道](../../art/character-rigs.md)，其他武器忽略该字段。调用方沿用 `sampleActorRig(sheets, cell, { ...pose, weapon: 'iron_sword', stage: 1, strike: 0 }, origin, scale)`，切换 cell 即可复用。角色需要提供人形分件。取消时去掉 strike，无跨帧缓存。工厂对练可对比新版和原版，正式调用方无须改动。共用四向瞄准、握点、支撑脚与收招时钟。场景特效和仿真命中记录由调用方持有。
 
 ## 内部目录
 

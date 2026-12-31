@@ -124,6 +124,11 @@ export function presentationFor(game: PlayState): Presentation {
     get starStaff(){return game.player.castT>0 && game.actions.spell && game.pages.has('staff') ? game.actions.spell : undefined;},
     get kick(){return game.actions.kick;},
     get defense(){return game.actions.defense;},
+    get attackAim() {
+      if (game.player.attackT <= 0 || game.actions.swingContact) return;
+      const aim = game.aimVec();
+      return Math.atan2(aim.y, aim.x);
+    },
     get swingContact() { return game.actions.swingContact; },
     get npcs() { return game.valley ? empty : game.npcs; },
     get motionTime() { return game.entities.motionTime(); },

@@ -82,10 +82,12 @@ await withCreaturePreview(async ({server,browser})=>{
    await walk(78,33);await snap('ferry');
    const sceneProof=[],bossProof=[],objectives=[];
    const checkObjective=async(label,expected)=>{
-     const line=page.locator('#quest-tracker span');
-     await page.waitForFunction(text=>document.querySelector('#quest-tracker span')?.textContent===text,expected,{timeout:3000});
-     assert.ok(await line.isVisible(),label);
+     await page.locator('#quest-tracker').tap();
+     const line=page.locator('#hud-details[open] p').first();
+     await line.waitFor({timeout:3000});
+     assert.equal(await line.innerText(),expected,label);
      objectives.push({label,text:await line.innerText()});
+     await page.locator('#hud-details button').tap();
    };
    const challengeLabels=()=>page.evaluate(()=>{
      const ctx=document.createElement('canvas').getContext('2d');

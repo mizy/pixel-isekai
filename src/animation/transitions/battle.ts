@@ -113,6 +113,7 @@ type CombatFrame = Readonly<{
   attackHitAt: number;
   castT: number;
   dir: FramePose['dir'];
+  heading?: number;
   phase: number;
   animT: number;
   moving: boolean;
@@ -121,6 +122,7 @@ type CombatFrame = Readonly<{
 }>;
 type Gesture = Readonly<{
   time: number;
+  aimAngle?: number;
   weapon?: FramePose['weapon'];
   starStaff?: 'fire'|'ice';
   clothing?: FramePose['clothing'];
@@ -151,7 +153,7 @@ export function battlePose(p: CombatFrame, cues: Gesture): FramePose {
     attack,
     strike,
     stage: p.attackStage,
-    aimAngle: p.attackT > 0 ? hit?.angle : undefined,
+    aimAngle: (p.attackT > 0 ? hit?.angle : undefined) ?? cues.aimAngle ?? (cues.dash ? undefined : p.heading),
     weapon: cues.weapon,
     ...(cues.starStaff && {starStaff:cues.starStaff}),
     ...(cues.clothing && { clothing: cues.clothing }),

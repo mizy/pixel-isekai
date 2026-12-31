@@ -34,7 +34,7 @@ import { createPlayerRuntime } from './initialActors';
 import { createWeaponActions } from './playerActions';
 import { createSkillPhases } from './skillPhases';
 import { absorbProjectile, receiveStrike } from './receiveStrike';
-import { LOCK_CANCEL_RANGE, dirFromVec } from './rules';
+import { LOCK_CANCEL_RANGE, dirFromVec, facingVector } from './rules';
 import type { FighterPort } from './fighterPort';
 import type { SkillResult } from './commands';
 
@@ -194,10 +194,10 @@ export function createFighter(build: Build, host: Host) {
     monsterCenterY: (m: Monster) => targetCenterY(m.y, m.kind === 'goblin_king'),
     // An AI can aim only at its last observation. Never auto-acquire a hidden opponent.
     updateAutoLock: noop,
-    aimVec: () => lockAim(direction(), DIR_VEC[p.dir]),
+    aimVec: () => lockAim(direction(), facingVector(p)),
     faceLock() {
       const v = direction();
-      if (v) motion.face(dirFromVec(v.x, v.y));
+      if (v) motion.face(v);
     },
     startSwing() {
       weapons.startSwing();
@@ -310,6 +310,7 @@ export function createFighter(build: Build, host: Host) {
       mp: p.mp,
       maxMp: p.maxMp,
       dir: p.dir,
+      heading: p.heading,
       moving: p.moving,
       animT: p.animT,
       attackT: p.attackT,

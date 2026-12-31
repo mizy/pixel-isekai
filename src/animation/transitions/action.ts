@@ -56,6 +56,26 @@ function actionColumn(progress: number) {
   return Math.min(atlas.columns - 1, Math.floor(progress * atlas.columns));
 }
 
+// Keep four-row sprite and save protocols. Eight-way rigs select the nearest view,
+// while the original continuous angle drives the weapon at contact.
+function sectorOf(angle: number) {
+  return (Math.round((angle % (2 * Math.PI)) / (Math.PI / 4)) + 8) % 8;
+}
+
+export function orientedPose(p: FramePose): FramePose {
+  if (p.customClip || p.aimAngle === undefined) return p;
+  if (!Number.isFinite(p.aimAngle)) return { ...p, aimAngle: undefined };
+  const sector = sectorOf(p.aimAngle);
+  const dir = (['right', 'right', 'down', 'left', 'left', 'left', 'up', 'right'] as const)[sector];
+  return p.dir === dir ? p : { ...p, dir };
+}
+
+export function oblique(p: Readonly<FramePose>) {
+  if (p.customClip || p.aimAngle === undefined || !Number.isFinite(p.aimAngle)) return;
+  const sector = sectorOf(p.aimAngle);
+  return sector === 1 || sector === 3 ? 'se' : sector === 5 || sector === 7 ? 'ne' : undefined;
+}
+
 export function sampleAction(p: Readonly<FramePose>) {
   const mirror = p.dir === 'left';
   const view = mirror || p.dir === 'right' ? 'side' : p.dir === 'up' ? 'back' : 'front';

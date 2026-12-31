@@ -56,7 +56,7 @@ export function createActorPainting(
     | 'lowDetail'
     | 'jump'
     | 'pendingSkill'
-    | 'heroCell' | 'swingContact' | 'kick' | 'defense'
+    | 'heroCell' | 'attackAim' | 'swingContact' | 'kick' | 'defense'
     | 'dash'
     | 'down' | 'input'
     | 'weaponDef' | 'starStaff'
@@ -295,6 +295,7 @@ export function createActorPainting(
       time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,castFrame,
       sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,
+      aimAngle: session.dash ? Math.atan2(session.dash.vy, session.dash.vx) : session.attackAim,
       dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,
       pending:session.pendingSkill,hit:session.swingContact,kick:session.kick,defense:session.defense,
     });

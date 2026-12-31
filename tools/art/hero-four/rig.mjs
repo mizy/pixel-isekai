@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 export const front = 'art-source/hd-pair/front-walk-v5/hero';
 export async function build(dir, root, extra = {}) {
   mkdirSync(root);
-  const kit = await loadImage('art-source/hd-pair/hero-four/kit.png');
+  const kit = await loadImage('art-source/hd-pair/hero-four/' + (dir === 'se' || dir === 'ne' ? 'diagonal' : 'kit') + '.png');
   const source = {};
   for (const k of ['head', 'left', 'right', 'leg', 'boot', 'body', 'coatL', 'coatR', 'scarf'])
     source[k] = await loadImage(join(front, k + '.png'));

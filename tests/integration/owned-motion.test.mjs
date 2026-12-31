@@ -329,3 +329,21 @@ test('不跨水面找落点，不搜索八格以外，不改变月光渡湖及�
   assert.deepEqual(pos(g.player),pos(spawn));
   g.dispose();
 });
+
+test('斜向移动停步后保留角度，转身、重生和无效向量不会遗留斜向', () => {
+  const m = createPlayerMotion(createCpuArena(512)).reset(spawn);
+  assert(m.walk(open, -1, 1, mod, 1 / 60));
+  m.stop();
+  assert(Math.abs(m.read('heading') - 3 * Math.PI / 4) < 1e-6);
+  assert.equal(m.read('moving'), false);
+  assert(m.face({ x: 2, y: -1 }));
+  const aim = m.read('heading');
+  assert(Math.abs(aim - Math.atan2(-1, 2)) < 1e-6);
+  assert.equal(m.face({ x: 0, y: 0 }), false);
+  assert.equal(m.face({ x: Infinity, y: 1 }), false);
+  assert.equal(m.read('heading'), aim);
+  assert(m.face('right'));
+  assert.equal(m.read('heading'), 0);
+  assert(m.respawn(spawn));
+  assert(Math.abs(m.read('heading') - Math.PI / 2) < 1e-6);
+});

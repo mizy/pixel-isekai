@@ -15,7 +15,7 @@ export function worldLayout(town: TownLayout, prepared?: ArrayBuffer) {
   const context = spawns(settlement(landscape(prepared), hasStreets));
   const { solid, markSolid, getG, towerCx, npcSpawns, monsterSpawns, objectInteractables } = context;
 
-  const { fronts, walls, footprints } = townFronts(town);
+  const { fronts, walls, towers, footprints } = townFronts(town);
   for (const { tx, tz, tw, th } of footprints) markSolid(tx, tz, tw, th);
 
   const { isSolidAt, circleBlocked, moveWithCollision } = tileCollision(solid, WORLD, WORLD);
@@ -37,7 +37,7 @@ export function worldLayout(town: TownLayout, prepared?: ArrayBuffer) {
     tileKindAt,
   };
   const { ground, lamps, buildings, stalls, props, addLamp } = context;
-  return { navigation: createNavigation(solid), query, moveWithCollision, ground, getG, lamps, buildings, stalls, props, addLamp, fronts, walls };
+  return { navigation: createNavigation(solid), query, moveWithCollision, ground, getG, lamps, buildings, stalls, props, addLamp, fronts, walls, towers };
 }
 
 export type WorldQuery = ReturnType<typeof createWorldQuery>;
