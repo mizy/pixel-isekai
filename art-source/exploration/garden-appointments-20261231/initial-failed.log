@@ -1,0 +1,21 @@
+garden actual approach 844 east herb_0 undefined
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'herb_0'
+
+    at file:///tmp/pixel-dot-20261231/.verify/garden-appointments-1558/live.mjs:22:142 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 'herb_0',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

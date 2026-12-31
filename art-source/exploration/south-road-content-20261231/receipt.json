@@ -1,0 +1,5760 @@
+{
+  "scope": "candidate content source controlled legal Lv5 stage3 start; two-width actual touch route from south station through river camp, chest & fishing in both orders, netmender and keeper return; no mid-route relocate or injected rewards",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "hour": 12,
+      "initial": {
+        "x": 2664,
+        "y": 3608,
+        "mode": "play",
+        "area": "world",
+        "hp": 110,
+        "mp": 45.026666666666664,
+        "maxHp": 130,
+        "stage": 3,
+        "prompt": "与 守驿人·诺伊 交谈",
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false,
+        "low": false
+      },
+      "legs": [
+        {
+          "label": "keeper-intro",
+          "route": {
+            "corners": [
+              [
+                2664,
+                3608
+              ]
+            ],
+            "steps": 0,
+            "requested": {
+              "x": 2664,
+              "y": 3592
+            },
+            "point": [
+              2664,
+              3608
+            ],
+            "poi": "npc_south_keeper"
+          },
+          "samples": 1,
+          "end": {
+            "x": 2664,
+            "y": 3608,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 45.746666666666584,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 守驿人·诺伊 交谈",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "road-south",
+          "route": {
+            "corners": [
+              [
+                2552,
+                3608
+              ],
+              [
+                2552,
+                3784
+              ]
+            ],
+            "steps": 36,
+            "requested": {
+              "x": 2552,
+              "y": 3784
+            },
+            "point": [
+              2552,
+              3784
+            ],
+            "poi": null
+          },
+          "samples": 177,
+          "end": {
+            "x": 2552.0051522285803,
+            "y": 3782.797988940527,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "road-mid",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4280
+              ]
+            ],
+            "steps": 62,
+            "requested": {
+              "x": 2552,
+              "y": 4280
+            },
+            "point": [
+              2552,
+              4280
+            ],
+            "poi": null
+          },
+          "samples": 194,
+          "end": {
+            "x": 2552.0000126614395,
+            "y": 4278.7979889138805,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "river-approach",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4584
+              ]
+            ],
+            "steps": 38,
+            "requested": {
+              "x": 2552,
+              "y": 4584
+            },
+            "point": [
+              2552,
+              4584
+            ],
+            "poi": null
+          },
+          "samples": 79,
+          "end": {
+            "x": 2552.00000009869,
+            "y": 4587.197988913941,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "netmender-intro",
+          "route": {
+            "corners": [
+              [
+                2568,
+                4584
+              ],
+              [
+                2568,
+                4600
+              ],
+              [
+                2680,
+                4600
+              ],
+              [
+                2680,
+                4712
+              ],
+              [
+                2728,
+                4712
+              ],
+              [
+                2728,
+                4720
+              ]
+            ],
+            "steps": 39,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2728,
+              4720
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 41,
+          "end": {
+            "x": 2724.5360789935335,
+            "y": 4724.191244828369,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "camp",
+          "route": {
+            "corners": [
+              [
+                2792,
+                4728
+              ],
+              [
+                2792,
+                4760
+              ],
+              [
+                2808,
+                4760
+              ],
+              [
+                2808,
+                4768
+              ]
+            ],
+            "steps": 15,
+            "requested": {
+              "x": 2824,
+              "y": 4776
+            },
+            "point": [
+              2808,
+              4768
+            ],
+            "poi": "poi_camp_south"
+          },
+          "samples": 173,
+          "end": {
+            "x": 2805.072648358023,
+            "y": 4765.6301943060735,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "休整 河畔野营地",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "chest-approach",
+          "route": {
+            "corners": [
+              [
+                2488,
+                4768
+              ],
+              [
+                2488,
+                4744
+              ],
+              [
+                2440,
+                4744
+              ],
+              [
+                2440,
+                4696
+              ],
+              [
+                2392,
+                4696
+              ],
+              [
+                2392,
+                4568
+              ],
+              [
+                2384,
+                4568
+              ],
+              [
+                2384,
+                4536
+              ]
+            ],
+            "steps": 82,
+            "requested": {
+              "x": 2376,
+              "y": 4520
+            },
+            "point": [
+              2384,
+              4536
+            ],
+            "poi": "poi_chest_south"
+          },
+          "samples": 162,
+          "end": {
+            "x": 2384.4267327298526,
+            "y": 4531.4588455490775,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "打开 旧木箱·南野",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 2,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "netmender-chest-only",
+          "route": {
+            "corners": [
+              [
+                2392,
+                4528
+              ],
+              [
+                2392,
+                4552
+              ],
+              [
+                2440,
+                4552
+              ],
+              [
+                2440,
+                4568
+              ],
+              [
+                2680,
+                4568
+              ],
+              [
+                2680,
+                4712
+              ],
+              [
+                2728,
+                4712
+              ],
+              [
+                2728,
+                4720
+              ]
+            ],
+            "steps": 67,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2728,
+              4720
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 160,
+          "end": {
+            "x": 2725.4608487382657,
+            "y": 4723.268576450144,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 6,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "fish-approach",
+          "route": {
+            "corners": [
+              [
+                2440,
+                4720
+              ],
+              [
+                2440,
+                4744
+              ],
+              [
+                2424,
+                4744
+              ],
+              [
+                2424,
+                4760
+              ],
+              [
+                2352,
+                4760
+              ],
+              [
+                2352,
+                4984
+              ]
+            ],
+            "steps": 80,
+            "requested": {
+              "x": 2344,
+              "y": 5000
+            },
+            "point": [
+              2352,
+              4984
+            ],
+            "poi": "poi_fishing_river"
+          },
+          "samples": 210,
+          "end": {
+            "x": 2351.9947197992296,
+            "y": 4982.803853238656,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "垂钓 月影河钓鱼点",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 6,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "netmender-both",
+          "route": {
+            "corners": [
+              [
+                2712,
+                4984
+              ],
+              [
+                2712,
+                4792
+              ],
+              [
+                2736,
+                4792
+              ],
+              [
+                2736,
+                4744
+              ]
+            ],
+            "steps": 78,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2736,
+              4744
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 161,
+          "end": {
+            "x": 2735.993307138204,
+            "y": 4743.89531621784,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "netmender-repeat",
+          "route": {
+            "corners": [
+              [
+                2736,
+                4744
+              ]
+            ],
+            "steps": 0,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2736,
+              4744
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 1,
+          "end": {
+            "x": 2735.993307138204,
+            "y": 4743.89531621784,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "road-return",
+          "route": {
+            "corners": [
+              [
+                2648,
+                4744
+              ],
+              [
+                2648,
+                4728
+              ],
+              [
+                2552,
+                4728
+              ],
+              [
+                2552,
+                4584
+              ]
+            ],
+            "steps": 43,
+            "requested": {
+              "x": 2552,
+              "y": 4584
+            },
+            "point": [
+              2552,
+              4584
+            ],
+            "poi": null
+          },
+          "samples": 111,
+          "end": {
+            "x": 2551.9994522856236,
+            "y": 4584.040620072375,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "road-mid-return",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4280
+              ]
+            ],
+            "steps": 38,
+            "requested": {
+              "x": 2552,
+              "y": 4280
+            },
+            "point": [
+              2552,
+              4280
+            ],
+            "poi": null
+          },
+          "samples": 87,
+          "end": {
+            "x": 2552.0000000854425,
+            "y": 4280.040620072988,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "road-north",
+          "route": {
+            "corners": [
+              [
+                2552,
+                3784
+              ]
+            ],
+            "steps": 62,
+            "requested": {
+              "x": 2552,
+              "y": 3784
+            },
+            "point": [
+              2552,
+              3784
+            ],
+            "poi": null
+          },
+          "samples": 339,
+          "end": {
+            "x": 2552.0000000854425,
+            "y": 3785.240620072875,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        },
+        {
+          "label": "keeper-return",
+          "route": {
+            "corners": [
+              [
+                2648,
+                3784
+              ],
+              [
+                2648,
+                3656
+              ],
+              [
+                2656,
+                3656
+              ],
+              [
+                2656,
+                3608
+              ]
+            ],
+            "steps": 35,
+            "requested": {
+              "x": 2664,
+              "y": 3592
+            },
+            "point": [
+              2656,
+              3608
+            ],
+            "poi": "npc_south_keeper"
+          },
+          "samples": 166,
+          "end": {
+            "x": 2655.996219473802,
+            "y": 3608.657047244259,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 守驿人·诺伊 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": false
+          }
+        }
+      ],
+      "dialogs": [
+        {
+          "label": "keeper-intro",
+          "lines": [
+            "我是诺伊，负责这间南方驿站。河边补网的芮娜是我姐姐；她总把最后一份干粮留给过路人。",
+            "若你愿意帮忙，有两条路：沿南面官道到河畔营地，向西北寻旧木箱，或循湿石向西南去河湾试钓。走哪条都行。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 12.033333333333346,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2664,
+              "y": 3608
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 12.115476190476233,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2664,
+              "y": 3608
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-intro",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "往西到官道，走南面的湿石岔路，就能到河湾钓鱼点。北侧还有旧木箱，打开一个就算帮上了忙。",
+            "累了就去东边河畔营地；那里不用付钱。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 14.753571428572446,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2724.5360789935335,
+              "y": 4724.191244828369
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 14.873809523810586,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2724.5360789935335,
+              "y": 4724.191244828369
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "camp-first",
+          "lines": [
+            "河边的草坡上有一处被踩平的营地，远处能听见桥板吱呀作响。",
+            "你在这里歇了歇脚，风吹过原野。",
+            "向西的岔口，顺湿石南折是河湾钓鱼点，循车辙向北则是旧木箱。两条路都可原路返回营地。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 18.134523809526076,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2805.072648358023,
+              "y": 4765.6301943060735
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 18.219047619049917,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2805.072648358023,
+              "y": 4765.6301943060735
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 2,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "chest-first",
+          "lines": [
+            "南边原野的灌木丛里露出一个箱角，锁上全是泥。",
+            "你擦干净锁眼，把箱子撬了开来。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 19.43690476190751,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2384.4267327298526,
+              "y": 4531.4588455490775
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 2,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 19.520238095240874,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2384.4267327298526,
+              "y": 4531.4588455490775
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 6,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-chest-only",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "诺伊的旧箱终于等到归人。你愿意的话，沿河湾东岸的湿石路回西边浅滩，去试试那根鱼竿。",
+            "火塘还温着，至少赶路的人有地方坐一会儿。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 20.809523809527064,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2725.4608487382657,
+              "y": 4723.268576450144
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 6,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 20.886904761908045,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2725.4608487382657,
+              "y": 4723.268576450144
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 6,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "fish-caught",
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 21.967857142860826,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2351.9947197992296,
+              "y": 4982.803853238656
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 6,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 22.005952380956078,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2351.9947197992296,
+              "y": 4982.803853238656
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-both",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "你既找到了旧箱，也用旧鱼竿钓到了东西。明天有人从北边过来，就请你告诉他：这条河还养得活人。",
+            "火塘还温着，至少赶路的人有地方坐一会儿。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 23.046428571432653,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2735.993307138204,
+              "y": 4743.89531621784
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 23.13928571428983,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2735.993307138204,
+              "y": 4743.89531621784
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-repeat",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "你既找到了旧箱，也用旧鱼竿钓到了东西。明天有人从北边过来，就请你告诉他：这条河还养得活人。",
+            "火塘还温着，至少赶路的人有地方坐一会儿。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 23.194047619051755,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2735.993307138204,
+              "y": 4743.89531621784
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 23.271428571432736,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2735.993307138204,
+              "y": 4743.89531621784
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "keeper-return",
+          "lines": [
+            "我是诺伊，负责这间南方驿站。河边补网的芮娜是我姐姐；她总把最后一份干粮留给过路人。",
+            "旧木箱里有补给，河湾也还有鱼。原来不用等镇上的商队，两条归路都能照顾赶路的人。芮娜听见准会高兴。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 1.6619047619091902,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2655.996219473802,
+              "y": 3608.657047244259
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 23.998809523813218
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 20.19642857143086
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 1.725000000004428,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2655.996219473802,
+              "y": 3608.657047244259
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        }
+      ],
+      "final": {
+        "discoveries": {
+          "camp_north": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "stele_north": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "traveler_north": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "fishing_lake": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "stele_west": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "fishing_creek": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "chest_west": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "camp_west": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "traveler_forest": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "stele_forest": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "chest_forest": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "camp_bandit": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "fishing_river": {
+            "found": true,
+            "opened": true,
+            "usedAbs": 23.998809523813218
+          },
+          "camp_south": {
+            "found": true,
+            "opened": true,
+            "usedAbs": 20.19642857143086
+          },
+          "chest_south": {
+            "found": true,
+            "opened": true,
+            "usedAbs": -999
+          },
+          "stele_lake_return": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          }
+        },
+        "day": 2,
+        "hours": 1.7273809523853805,
+        "player": {
+          "hp": 130,
+          "maxHp": 130,
+          "x": 2655.996219473802,
+          "y": 3608.657047244259
+        },
+        "items": {
+          "herb": 1,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 8,
+          "ink": 2,
+          "scroll": 0,
+          "crown": 0
+        },
+        "stage": 3
+      },
+      "passed": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "hour": 22,
+      "initial": {
+        "x": 2664,
+        "y": 3608,
+        "mode": "play",
+        "area": "world",
+        "hp": 110,
+        "mp": 45.026666666666664,
+        "maxHp": 130,
+        "stage": 3,
+        "prompt": "与 守驿人·诺伊 交谈",
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false,
+        "low": true
+      },
+      "legs": [
+        {
+          "label": "keeper-intro",
+          "route": {
+            "corners": [
+              [
+                2664,
+                3608
+              ]
+            ],
+            "steps": 0,
+            "requested": {
+              "x": 2664,
+              "y": 3592
+            },
+            "point": [
+              2664,
+              3608
+            ],
+            "poi": "npc_south_keeper"
+          },
+          "samples": 1,
+          "end": {
+            "x": 2664,
+            "y": 3608,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 45.826666666666576,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 守驿人·诺伊 交谈",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "road-south",
+          "route": {
+            "corners": [
+              [
+                2552,
+                3608
+              ],
+              [
+                2552,
+                3784
+              ]
+            ],
+            "steps": 36,
+            "requested": {
+              "x": 2552,
+              "y": 3784
+            },
+            "point": [
+              2552,
+              3784
+            ],
+            "poi": null
+          },
+          "samples": 221,
+          "end": {
+            "x": 2552.0000278659763,
+            "y": 3783.9958334800467,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "road-mid",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4280
+              ]
+            ],
+            "steps": 62,
+            "requested": {
+              "x": 2552,
+              "y": 4280
+            },
+            "point": [
+              2552,
+              4280
+            ],
+            "poi": null
+          },
+          "samples": 231,
+          "end": {
+            "x": 2551.9999999336014,
+            "y": 4281.595833480146,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "river-approach",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4584
+              ]
+            ],
+            "steps": 38,
+            "requested": {
+              "x": 2552,
+              "y": 4584
+            },
+            "point": [
+              2552,
+              4584
+            ],
+            "poi": null
+          },
+          "samples": 213,
+          "end": {
+            "x": 2551.9999999336014,
+            "y": 4583.9958334802,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "netmender-intro",
+          "route": {
+            "corners": [
+              [
+                2568,
+                4584
+              ],
+              [
+                2568,
+                4600
+              ],
+              [
+                2680,
+                4600
+              ],
+              [
+                2680,
+                4712
+              ],
+              [
+                2728,
+                4712
+              ],
+              [
+                2728,
+                4720
+              ]
+            ],
+            "steps": 39,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2728,
+              4720
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 203,
+          "end": {
+            "x": 2728.080996405408,
+            "y": 4718.749592390766,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "camp",
+          "route": {
+            "corners": [
+              [
+                2792,
+                4720
+              ],
+              [
+                2792,
+                4760
+              ],
+              [
+                2808,
+                4760
+              ],
+              [
+                2808,
+                4768
+              ]
+            ],
+            "steps": 16,
+            "requested": {
+              "x": 2824,
+              "y": 4776
+            },
+            "point": [
+              2808,
+              4768
+            ],
+            "poi": "poi_camp_south"
+          },
+          "samples": 60,
+          "end": {
+            "x": 2808.1215491042376,
+            "y": 4766.788490966797,
+            "mode": "play",
+            "area": "world",
+            "hp": 110,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "休整 河畔野营地",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "fish-approach",
+          "route": {
+            "corners": [
+              [
+                2488,
+                4768
+              ],
+              [
+                2488,
+                4792
+              ],
+              [
+                2472,
+                4792
+              ],
+              [
+                2472,
+                4808
+              ],
+              [
+                2424,
+                4808
+              ],
+              [
+                2424,
+                4824
+              ],
+              [
+                2352,
+                4824
+              ],
+              [
+                2352,
+                4984
+              ]
+            ],
+            "steps": 84,
+            "requested": {
+              "x": 2344,
+              "y": 5000
+            },
+            "point": [
+              2352,
+              4984
+            ],
+            "poi": "poi_fishing_river"
+          },
+          "samples": 429,
+          "end": {
+            "x": 2352.0001406889655,
+            "y": 4983.200690427649,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "垂钓 月影河钓鱼点",
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 2,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "netmender-fish-only",
+          "route": {
+            "corners": [
+              [
+                2712,
+                4984
+              ],
+              [
+                2712,
+                4792
+              ],
+              [
+                2736,
+                4792
+              ],
+              [
+                2736,
+                4744
+              ]
+            ],
+            "steps": 78,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2736,
+              4744
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 327,
+          "end": {
+            "x": 2735.976151394528,
+            "y": 4744.736254390263,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 4,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "chest-approach",
+          "route": {
+            "corners": [
+              [
+                2648,
+                4744
+              ],
+              [
+                2648,
+                4728
+              ],
+              [
+                2440,
+                4728
+              ],
+              [
+                2440,
+                4696
+              ],
+              [
+                2392,
+                4696
+              ],
+              [
+                2392,
+                4568
+              ],
+              [
+                2384,
+                4568
+              ],
+              [
+                2384,
+                4536
+              ]
+            ],
+            "steps": 70,
+            "requested": {
+              "x": 2376,
+              "y": 4520
+            },
+            "point": [
+              2384,
+              4536
+            ],
+            "poi": "poi_chest_south"
+          },
+          "samples": 303,
+          "end": {
+            "x": 2384.023049414473,
+            "y": 4536.931982590894,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "打开 旧木箱·南野",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 4,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "netmender-both",
+          "route": {
+            "corners": [
+              [
+                2392,
+                4536
+              ],
+              [
+                2392,
+                4552
+              ],
+              [
+                2440,
+                4552
+              ],
+              [
+                2440,
+                4568
+              ],
+              [
+                2680,
+                4568
+              ],
+              [
+                2680,
+                4712
+              ],
+              [
+                2728,
+                4712
+              ],
+              [
+                2728,
+                4720
+              ]
+            ],
+            "steps": 66,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2728,
+              4720
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 235,
+          "end": {
+            "x": 2728.007206407326,
+            "y": 4720.729666032411,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "netmender-repeat",
+          "route": {
+            "corners": [
+              [
+                2728,
+                4720
+              ]
+            ],
+            "steps": 0,
+            "requested": {
+              "x": 2744,
+              "y": 4728
+            },
+            "point": [
+              2728,
+              4720
+            ],
+            "poi": "npc_river_netmender"
+          },
+          "samples": 1,
+          "end": {
+            "x": 2728.007206407326,
+            "y": 4720.729666032411,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 补网人·芮娜 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "road-return",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4720
+              ],
+              [
+                2552,
+                4584
+              ]
+            ],
+            "steps": 39,
+            "requested": {
+              "x": 2552,
+              "y": 4584
+            },
+            "point": [
+              2552,
+              4584
+            ],
+            "poi": null
+          },
+          "samples": 126,
+          "end": {
+            "x": 2552.0000028192094,
+            "y": 4583.999167489766,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "road-mid-return",
+          "route": {
+            "corners": [
+              [
+                2552,
+                4280
+              ]
+            ],
+            "steps": 38,
+            "requested": {
+              "x": 2552,
+              "y": 4280
+            },
+            "point": [
+              2552,
+              4280
+            ],
+            "poi": null
+          },
+          "samples": 179,
+          "end": {
+            "x": 2552.000000012401,
+            "y": 4280.39916748971,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "road-north",
+          "route": {
+            "corners": [
+              [
+                2552,
+                3784
+              ]
+            ],
+            "steps": 62,
+            "requested": {
+              "x": 2552,
+              "y": 3784
+            },
+            "point": [
+              2552,
+              3784
+            ],
+            "poi": null
+          },
+          "samples": 352,
+          "end": {
+            "x": 2552.000000012401,
+            "y": 3785.199167489597,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": null,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        },
+        {
+          "label": "keeper-return",
+          "route": {
+            "corners": [
+              [
+                2648,
+                3784
+              ],
+              [
+                2648,
+                3656
+              ],
+              [
+                2656,
+                3656
+              ],
+              [
+                2656,
+                3608
+              ]
+            ],
+            "steps": 35,
+            "requested": {
+              "x": 2664,
+              "y": 3592
+            },
+            "point": [
+              2656,
+              3608
+            ],
+            "poi": "npc_south_keeper"
+          },
+          "samples": 166,
+          "end": {
+            "x": 2655.982310610742,
+            "y": 3609.14869962411,
+            "mode": "play",
+            "area": "world",
+            "hp": 130,
+            "mp": 50,
+            "maxHp": 130,
+            "stage": 3,
+            "prompt": "与 守驿人·诺伊 交谈",
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "blocked": false,
+            "low": true
+          }
+        }
+      ],
+      "dialogs": [
+        {
+          "label": "keeper-intro",
+          "lines": [
+            "我是诺伊，负责这间南方驿站。河边补网的芮娜是我姐姐；她总把最后一份干粮留给过路人。",
+            "若你愿意帮忙，有两条路：沿南面官道到河畔营地，向西北寻旧木箱，或循湿石向西南去河湾试钓。走哪条都行。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 22.038095238095252,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2664,
+              "y": 3608
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 1,
+            "hours": 22.110714285714327,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2664,
+              "y": 3608
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-intro",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "往西到官道，走南面的湿石岔路，就能到河湾钓鱼点。北侧还有旧木箱，打开一个就算帮上了忙。",
+            "累了就去东边河畔营地；那里不用付钱。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 0.45833333333407095,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2728.080996405408,
+              "y": 4718.749592390766
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 0.4964285714293089,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2728.080996405408,
+              "y": 4718.749592390766
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "camp-first",
+          "lines": [
+            "河边的草坡上有一处被踩平的营地，远处能听见桥板吱呀作响。",
+            "你在这里歇了歇脚，风吹过原野。",
+            "向西的岔口，顺湿石南折是河湾钓鱼点，循车辙向北则是旧木箱。两条路都可原路返回营地。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 0.7630952380959747,
+            "player": {
+              "hp": 110,
+              "maxHp": 130,
+              "x": 2808.1215491042376,
+              "y": 4766.788490966797
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 0,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 0.7952380952388317,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2808.1215491042376,
+              "y": 4766.788490966797
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 2,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "fish-caught",
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 1.9642857142864467,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2352.0001406889655,
+              "y": 4983.200690427649
+            },
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 2,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 1.9809523809531133,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2352.0001406889655,
+              "y": 4983.200690427649
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 4,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-fish-only",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "鱼漂动起来了？那根旧线还能用，真好。鱼留给你，别急着赶路；河畔营地能休整。",
+            "火塘还温着，至少赶路的人有地方坐一会儿。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 2.9976190476197764,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2735.976151394528,
+              "y": 4744.736254390263
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 4,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 3.0511904761912048,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2735.976151394528,
+              "y": 4744.736254390263
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 4,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "chest-first",
+          "lines": [
+            "南边原野的灌木丛里露出一个箱角，锁上全是泥。",
+            "你擦干净锁眼，把箱子撬了开来。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 4.051190476191221,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2384.023049414473,
+              "y": 4536.931982590894
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 4,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 4.098809523810286,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2384.023049414473,
+              "y": 4536.931982590894
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-both",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "你既找到了旧箱，也用旧鱼竿钓到了东西。明天有人从北边过来，就请你告诉他：这条河还养得活人。",
+            "火塘还温着，至少赶路的人有地方坐一会儿。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 5.04761904762016,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2728.007206407326,
+              "y": 4720.729666032411
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 5.100000000001132,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2728.007206407326,
+              "y": 4720.729666032411
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "netmender-repeat",
+          "lines": [
+            "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+            "你既找到了旧箱，也用旧鱼竿钓到了东西。明天有人从北边过来，就请你告诉他：这条河还养得活人。",
+            "火塘还温着，至少赶路的人有地方坐一会儿。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 5.142857142858291,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2728.007206407326,
+              "y": 4720.729666032411
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 5.198809523810692,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2728.007206407326,
+              "y": 4720.729666032411
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        },
+        {
+          "label": "keeper-return",
+          "lines": [
+            "我是诺伊，负责这间南方驿站。河边补网的芮娜是我姐姐；她总把最后一份干粮留给过路人。",
+            "旧木箱里有补给，河湾也还有鱼。原来不用等镇上的商队，两条归路都能照顾赶路的人。芮娜听见准会高兴。"
+          ],
+          "before": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 7.523809523811551,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2655.982310610742,
+              "y": 3609.14869962411
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          },
+          "after": {
+            "discoveries": {
+              "camp_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_north": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_lake": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_creek": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_west": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "traveler_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "stele_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "chest_forest": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "camp_bandit": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              },
+              "fishing_river": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 27.975000000000733
+              },
+              "camp_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": 26.782142857143594
+              },
+              "chest_south": {
+                "found": true,
+                "opened": true,
+                "usedAbs": -999
+              },
+              "stele_lake_return": {
+                "found": false,
+                "opened": false,
+                "usedAbs": -999
+              }
+            },
+            "day": 2,
+            "hours": 7.567857142859187,
+            "player": {
+              "hp": 130,
+              "maxHp": 130,
+              "x": 2655.982310610742,
+              "y": 3609.14869962411
+            },
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 8,
+              "ink": 2,
+              "scroll": 0,
+              "crown": 0
+            },
+            "stage": 3
+          }
+        }
+      ],
+      "final": {
+        "discoveries": {
+          "camp_north": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "stele_north": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "traveler_north": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "fishing_lake": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "stele_west": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "fishing_creek": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "chest_west": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "camp_west": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "traveler_forest": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "stele_forest": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "chest_forest": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "camp_bandit": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          },
+          "fishing_river": {
+            "found": true,
+            "opened": true,
+            "usedAbs": 27.975000000000733
+          },
+          "camp_south": {
+            "found": true,
+            "opened": true,
+            "usedAbs": 26.782142857143594
+          },
+          "chest_south": {
+            "found": true,
+            "opened": true,
+            "usedAbs": -999
+          },
+          "stele_lake_return": {
+            "found": false,
+            "opened": false,
+            "usedAbs": -999
+          }
+        },
+        "day": 2,
+        "hours": 7.57023809524014,
+        "player": {
+          "hp": 130,
+          "maxHp": 130,
+          "x": 2655.982310610742,
+          "y": 3609.14869962411
+        },
+        "items": {
+          "herb": 1,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 8,
+          "ink": 2,
+          "scroll": 0,
+          "crown": 0
+        },
+        "stage": 3
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

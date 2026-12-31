@@ -29,7 +29,7 @@ test('both closed wayside buildings and clear street network make the same physi
   const local=q.query.objectInteractables.filter(o=>o.x>=155*16&&o.x<180*16&&o.y>=210*16&&o.y<232*16);
   assert.deepEqual(local,[]);
   assert.deepEqual(q.query.monsterSpawns.filter(o=>o.tx>=155&&o.tx<180&&o.tz>=210&&o.tz<232),[]);
-  assert.deepEqual(q.query.npcSpawns.filter(o=>o.tx>=155&&o.tx<180&&o.tz>=210&&o.tz<232),[]);
+  assert.deepEqual(q.query.npcSpawns.filter(o=>o.tx>=155&&o.tx<180&&o.tz>=210&&o.tz<232).map(o=>[o.id,o.tx,o.tz]),[['south_keeper',166,224]]);
   const before=q.navigation.reachable(center(159),center(210),center(159),center(232));assert.equal(before,true);
   for(const [x,z] of [[162,217],[169,220],[166,222],[173,222],[176,220],[168,225],[148,281],[175,298],[146,311],[159,322]]){
    assert.ok(q.navigation.reachable(center(159),center(210),center(x),center(z)),`route to ${x},${z}`);

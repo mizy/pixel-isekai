@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: mp
++ actual - expected
+
++ 65
+- 60.026666666666664
+
+    at file:///tmp/pixel-dot-20261231/.verify/pip-story-1639/live.mjs:18:823 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 65,
+  expected: 60.026666666666664,
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

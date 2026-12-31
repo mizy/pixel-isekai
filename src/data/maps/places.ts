@@ -1,6 +1,6 @@
 import { freezeData } from '../schemas/catalog';
 // 真实比例世界坐标（单位：格；1 格 = 8m；每页 96×96 格，世界 4×4 页 = 384×384 格）
-import type { Building, TileKind } from '../characters/actors';
+import type { Building, TileKind, MonsterSpawn } from '../characters/actors';
 
 // Horizontal deceleration (world px/s²). Passability still belongs to the map.
 export const GROUND_DRAG = freezeData({
@@ -28,6 +28,28 @@ export const WORLD_PROPS = freezeData([
 export function worldPropKey(origin:typeof WORLD_PROPS[number]){
   return origin.kind+'@'+origin.x+','+origin.y;
 }
+// Optional eastern river-bank hunting pocket, outside the original travel and
+// fishing routes. Existing creature and field-boss profiles supply the rules.
+export const SOUTH_BANK_ENCOUNTER = freezeData([
+  { kind: 'reed_serpent', tx: 196, tz: 303 },
+  { kind: 'marsh_crab', tx: 203, tz: 303 },
+  { kind: 'goblin', tx: 215, tz: 300, elite: true, fieldBoss: 'stone_guardian', name: '河岸残碑守卫' },
+] as const satisfies readonly MonsterSpawn[]);
+
+// Optional western meadow mixed encounter: close-range guard, charge and ranged pressure.
+export const WEST_MIXED_ENCOUNTER = freezeData([
+  { kind: 'shell_beetle', tx: 96, tz: 140 },
+  { kind: 'bristle_boar', tx: 100, tz: 140 },
+  { kind: 'lantern_wisp', tx: 101, tz: 136 },
+] as const satisfies readonly MonsterSpawn[]);
+
+// Optional southwest meadow, well away from the old inn-road and fishing loop.
+export const SOUTH_MEADOW_ENCOUNTER = freezeData([
+  { kind: 'spore_mushroom', tx: 137, tz: 250 },
+  { kind: 'forest_wolf', tx: 140, tz: 252, elite: true, name: '风草狼' },
+  { kind: 'thorn_vine', tx: 141, tz: 247 },
+] as const satisfies readonly MonsterSpawn[]);
+
 export const TILE_METERS = 8;
 export const PAGE_TILES = 96;
 export const MAP_PAGES = 4;

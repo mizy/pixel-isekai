@@ -1,0 +1,22 @@
+garden actual approach 844 east herb_0 herb_0
+actual garden harvest 844 east 1
+appointment 844 accept {"trust":0,"pending":16.816666666666993,"facts":[{"plot":"herb_0","at":5.7666666666666515,"source":"witness"}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /准时来了|谢谢你赶来/. Input:
+
+'欢迎来药草园！东门靠土路，南门在篱笆中段。走到月光草旁按 E；白天也能采，夜里叶尖发光更好认。采完要等一会儿才会重新长出来。让空出来的苗床歇一歇，转回来再看吧。上次没等到你。我只看见一块空地。我先忙手里的活。'
+
+    at talk (file:///tmp/pixel-dot-20261231/.verify/garden-appointments-1558/live.mjs:33:305)
+    at async file:///tmp/pixel-dot-20261231/.verify/garden-appointments-1558/live.mjs:42:69 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '欢迎来药草园！东门靠土路，南门在篱笆中段。走到月光草旁按 E；白天也能采，夜里叶尖发光更好认。采完要等一会儿才会重新长出来。让空出来的苗床歇一歇，转回来再看吧。上次没等到你。我只看见一块空地。我先忙手里的活。',
+  expected: /准时来了|谢谢你赶来/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

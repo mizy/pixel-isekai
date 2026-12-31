@@ -1,0 +1,1983 @@
+{
+  "scope": "controlled legal earlier, unopened second page, late pending and locked beyond save starts; actual touch dialogue and repeat, original portal enter-return for unopened choice and gate cancel for late saves; first greeting uses original social marks once, repeated greetings on same day add nothing; no selection/defeat claims for controlled prior marks",
+  "rows": [
+    {
+      "id": "early",
+      "width": 844,
+      "height": 390,
+      "initial": {
+        "x": 2904,
+        "y": 2360,
+        "area": "world",
+        "mode": "play",
+        "prompt": null,
+        "stage": 3,
+        "portalUsed": false,
+        "choice": null,
+        "pages": [],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "walks": [
+        {
+          "label": "npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2326.7999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "away",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2360
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2360,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2327.1999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "label": "first",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "门后的纸还合着。晨星镇有不少没做完的事，先安顿好自己，从公会开始吧。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2326.7999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2326.7999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "门后的纸还合着。晨星镇有不少没做完的事，先安顿好自己，从公会开始吧。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2327.1999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2327.1999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 3,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "final": {
+        "x": 2904,
+        "y": 2327.1999999999925,
+        "area": "world",
+        "mode": "play",
+        "prompt": "与 装帧师·佑岚 交谈",
+        "stage": 3,
+        "portalUsed": false,
+        "choice": null,
+        "pages": [
+          "today_portal_bookbinder",
+          "bond_portal_bookbinder_1"
+        ],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "passed": true
+    },
+    {
+      "id": "new-page",
+      "width": 844,
+      "height": 390,
+      "initial": {
+        "x": 2904,
+        "y": 2360,
+        "area": "world",
+        "mode": "play",
+        "prompt": null,
+        "stage": 10,
+        "portalUsed": false,
+        "choice": null,
+        "pages": [],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "walks": [
+        {
+          "label": "npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2325.9999999999923,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "away",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2360
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2362.0000000000005,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2326.7999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "portal",
+          "route": {
+            "corners": [
+              [
+                2952,
+                2328
+              ],
+              [
+                2952,
+                2264
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 2951.9667019563303,
+            "y": 2263.3627410128024,
+            "area": "world",
+            "mode": "play",
+            "prompt": "调查 星界传送门",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "valley-original-exit",
+          "route": {
+            "corners": [
+              [
+                200,
+                1016
+              ]
+            ],
+            "steps": 6
+          },
+          "after": {
+            "x": 201.19999999999933,
+            "y": 1016,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": "返回晨星镇",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "return-npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2264
+              ],
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 2904.0124704863038,
+            "y": 2329.199229295362,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "label": "first",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "这一页已经收笔，身后的星界传送门能去另一页。若它也曾湿透，不妨先认清两岸。",
+            "我把一根没穿孔的线留在册子里。有人想让旅途中仍有灯火，有人宁可留下不该被忘记的名字；到了渡口，由你决定。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2325.9999999999923,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2325.9999999999923,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "这一页已经收笔，身后的星界传送门能去另一页。若它也曾湿透，不妨先认清两岸。",
+            "我把一根没穿孔的线留在册子里。有人想让旅途中仍有灯火，有人宁可留下不该被忘记的名字；到了渡口，由你决定。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2326.7999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2326.7999999999925,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": false,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "return",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "你从河谷回来啦？不用急着决定。走南边圆石路，就算没有墨也能到渡口，再沿原路回来。",
+            "我把一根没穿孔的线留在册子里。有人想让旅途中仍有灯火，有人宁可留下不该被忘记的名字；到了渡口，由你决定。"
+          ],
+          "before": {
+            "x": 2904.0124704863038,
+            "y": 2329.199229295362,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904.0124704863038,
+            "y": 2329.199229295362,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": null,
+            "pages": [
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "final": {
+        "x": 2904.0124704863038,
+        "y": 2329.199229295362,
+        "area": "world",
+        "mode": "play",
+        "prompt": "与 装帧师·佑岚 交谈",
+        "stage": 10,
+        "portalUsed": true,
+        "choice": null,
+        "pages": [
+          "today_portal_bookbinder",
+          "bond_portal_bookbinder_1"
+        ],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "passed": true
+    },
+    {
+      "id": "pending",
+      "width": 568,
+      "height": 320,
+      "initial": {
+        "x": 2904,
+        "y": 2360,
+        "area": "world",
+        "mode": "play",
+        "prompt": null,
+        "stage": 10,
+        "portalUsed": true,
+        "choice": "lamp",
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "valley_bridge"
+        ],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "walks": [
+        {
+          "label": "npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2328.799999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "away",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2360
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2359.6,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2327.9999999999927,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "portal",
+          "route": {
+            "corners": [
+              [
+                2952,
+                2328
+              ],
+              [
+                2952,
+                2264
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 2952.011718295623,
+            "y": 2265.601800343678,
+            "area": "world",
+            "mode": "play",
+            "prompt": "调查 星界传送门",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "return-npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2264
+              ],
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 2903.957418107521,
+            "y": 2330.4282307189737,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "label": "first",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "灯火是给仍在赶路的人留的。你带回来的这点暖色，让我想在每册画的背面留一条能回来的线。",
+            "听说画室最深处已经安静了。落笔前还可走回河谷，也可在终厅直接从已经开放的画布中选一种。",
+            "北岸的守卫仍待击败。 想看看边框以外的可能性，再去北岸；不做也能选择其他结局。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2328.799999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2328.799999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "灯火是给仍在赶路的人留的。你带回来的这点暖色，让我想在每册画的背面留一条能回来的线。",
+            "听说画室最深处已经安静了。落笔前还可走回河谷，也可在终厅直接从已经开放的画布中选一种。",
+            "北岸的守卫仍待击败。 想看看边框以外的可能性，再去北岸；不做也能选择其他结局。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2327.9999999999927,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2327.9999999999927,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "return",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "灯火是给仍在赶路的人留的。你带回来的这点暖色，让我想在每册画的背面留一条能回来的线。",
+            "听说画室最深处已经安静了。落笔前还可走回河谷，也可在终厅直接从已经开放的画布中选一种。",
+            "北岸的守卫仍待击败。 想看看边框以外的可能性，再去北岸；不做也能选择其他结局。"
+          ],
+          "before": {
+            "x": 2903.957418107521,
+            "y": 2330.4282307189737,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2903.957418107521,
+            "y": 2330.4282307189737,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "lamp",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "final": {
+        "x": 2903.957418107521,
+        "y": 2330.4282307189737,
+        "area": "world",
+        "mode": "play",
+        "prompt": "与 装帧师·佑岚 交谈",
+        "stage": 10,
+        "portalUsed": true,
+        "choice": "lamp",
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "valley_bridge",
+          "today_portal_bookbinder",
+          "bond_portal_bookbinder_1"
+        ],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "passed": true
+    },
+    {
+      "id": "beyond",
+      "width": 568,
+      "height": 320,
+      "initial": {
+        "x": 2904,
+        "y": 2360,
+        "area": "world",
+        "mode": "play",
+        "prompt": null,
+        "stage": 10,
+        "portalUsed": true,
+        "choice": "memory",
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "valley_bridge",
+          "valley_guard_defeated",
+          "studio_beyond"
+        ],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "walks": [
+        {
+          "label": "npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2329.199999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "away",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2360
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2358.7999999999997,
+            "area": "world",
+            "mode": "play",
+            "prompt": null,
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 4
+          },
+          "after": {
+            "x": 2904,
+            "y": 2329.199999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "portal",
+          "route": {
+            "corners": [
+              [
+                2952,
+                2328
+              ],
+              [
+                2952,
+                2264
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 2952.003022645511,
+            "y": 2262.813919867332,
+            "area": "world",
+            "mode": "play",
+            "prompt": "调查 星界传送门",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "return-npc",
+          "route": {
+            "corners": [
+              [
+                2904,
+                2264
+              ],
+              [
+                2904,
+                2328
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 2903.9895602122447,
+            "y": 2327.214023048577,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "dialogues": [
+        {
+          "label": "first",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "名字是给曾经存在过的人留的。你带回来的这段记忆，让我想把所有掉页的名字缝回书脊。",
+            "你在画布选择了画布之外。我把书脊留松一点，让每个被擦去的人都有机会越过边框，而不只是等人翻页。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2329.199999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2329.199999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "repeat",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "名字是给曾经存在过的人留的。你带回来的这段记忆，让我想把所有掉页的名字缝回书脊。",
+            "你在画布选择了画布之外。我把书脊留松一点，让每个被擦去的人都有机会越过边框，而不只是等人翻页。"
+          ],
+          "before": {
+            "x": 2904,
+            "y": 2329.199999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2904,
+            "y": 2329.199999999993,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        },
+        {
+          "label": "return",
+          "lines": [
+            "我是佑岚，在这里替旅人修补画册。每张磨破的书脊上，都有一条曾经走过的路。",
+            "名字是给曾经存在过的人留的。你带回来的这段记忆，让我想把所有掉页的名字缝回书脊。",
+            "你在画布选择了画布之外。我把书脊留松一点，让每个被擦去的人都有机会越过边框，而不只是等人翻页。"
+          ],
+          "before": {
+            "x": 2903.9895602122447,
+            "y": 2327.214023048577,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          },
+          "after": {
+            "x": 2903.9895602122447,
+            "y": 2327.214023048577,
+            "area": "world",
+            "mode": "play",
+            "prompt": "与 装帧师·佑岚 交谈",
+            "stage": 10,
+            "portalUsed": true,
+            "choice": "memory",
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "valley_bridge",
+              "valley_guard_defeated",
+              "studio_beyond",
+              "today_portal_bookbinder",
+              "bond_portal_bookbinder_1"
+            ],
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "npc": {
+              "x": 2904,
+              "y": 2328,
+              "name": "装帧师·佑岚"
+            },
+            "hp": 150
+          }
+        }
+      ],
+      "final": {
+        "x": 2903.9895602122447,
+        "y": 2327.214023048577,
+        "area": "world",
+        "mode": "play",
+        "prompt": "与 装帧师·佑岚 交谈",
+        "stage": 10,
+        "portalUsed": true,
+        "choice": "memory",
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "valley_bridge",
+          "valley_guard_defeated",
+          "studio_beyond",
+          "today_portal_bookbinder",
+          "bond_portal_bookbinder_1"
+        ],
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "npc": {
+          "x": 2904,
+          "y": 2328,
+          "name": "装帧师·佑岚"
+        },
+        "hp": 150
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

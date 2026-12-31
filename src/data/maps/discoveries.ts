@@ -82,7 +82,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     verb: '交谈',
     text: [
       '一个背着行囊的旅人蹲在路边，正对着岔路发愁。',
-      '「往北是月影湖，往西过溪是遗迹——我绕了三圈又回来了。谢谢你分的干粮钱，这地图真该画清楚些。」',
+      '「往北是月影湖，往西过溪是遗迹——我绕了三圈又回来了。这些干粮钱给你，路上也好有个照应。这地图真该画清楚些。」',
       '「回断碑，先沿来路向东绕回官道，再向南。营地在官道东边。」',
     ],
     oneTimeReward: { coin: 4 },
@@ -305,6 +305,19 @@ export const FOREST_TRAIL_POINTS = Object.freeze([
   Object.freeze({ tx: POI_BY_ID.chest_forest!.tx, tz: POI_BY_ID.chest_forest!.tz }),
 ]);
 
+/** The north traveler remembers only the player's actual opened road receipts.
+ * This is optional conversation content, not a new traveler outcome or reward. */
+export function northTravelerClue(id: string, campOpened: boolean, steleOpened: boolean): readonly string[] | null {
+  if (id !== 'traveler_north') return null;
+  const name = '「我叫岑羽，替运药人把山路画在纸上。我想让他们赶在天黑前抵达湖边。」';
+  const reply = campOpened && steleOpened
+    ? '「你既歇过火塘，又读过断碑了。火塘是歇脚的地方，碑上的水声才是湖的记号。我会把两样都标在纸上，不让赶路的人再绕圈。」'
+    : campOpened ? '「你已经在火塘歇过了？石圈旁的烟痕就是我画图休息时留下的。想核对湖的方向，可以沿旧官道去南边的断碑看看。」'
+    : steleOpened ? '「你已经读到那半句水声了？那不是遗迹的回音，是月影湖。顺着官道绕到北面，旧火塘是途中能歇脚的地方。」'
+    : '「我只记得官道边有火塘，再往南是断碑。要不要自己去看看，由你决定；我先把这条路画在纸上。」';
+  return [name, reply];
+}
+
 /** The order-independent story uses the existing opened receipts, never a new reward or quest flag. */
 export function forestTrailClue(id: string, steleOpened: boolean, chestOpened: boolean): readonly string[] | null {
   if (id === 'stele_forest') return chestOpened ? [
@@ -333,6 +346,28 @@ export function forestTravelerPresentation(outcome: ForestTravelerOutcome | unde
   if (outcome === 'directed' || outcome === 'rested') return { name: '旅人路标', verb: '查看', kind: 'stele' as const };
   if (outcome === 'helped') return { name: '受助旅人', verb: '交谈', kind: 'traveler' as const };
   return { name: '迷路旅人', verb: '交谈', kind: 'traveler' as const };
+}
+
+/** Homecoming story consumes only the original forest-traveler receipt.
+ * Legacy rescued saves without a choice keep a neutral version. */
+export function travelerHomecomingLines(outcome: ForestTravelerOutcome | undefined, side: string) {
+  const path = outcome === 'directed'
+    ? ['你还记得我吗？当时你没有把药水留给我，却把路说得很清楚。我叫梵恩，这回真的沿官道走回来了。',
+       '我把找到的旧地图抄了一份贴在林缘路标上。现在有后来的人循着它回镇，不必和我一样绕圈。']
+    : outcome === 'rested'
+      ? ['是你！上次在林边把药水分给我的那个人。我叫梵恩。你后来也回来歇了脚，那一次终于轮到我帮你了。',
+         '我把剩下的干粮交给了下一位走夜路的旅人，又留了一块路标。我们不必把所有温暖都记成欠账。']
+      : ['我是梵恩，过去总在东边林道迷路。现在我终于坐在镇上的路边，不再担心又被树影绕回原地。'];
+  const pond = side === 'lit' ? '罗莎说湖边的引路灯已经造好。我想把从林边带回来的纸地图夹在那盏灯附近，让夜归的人认得路。'
+    : side === 'engraved' ? '听说湖边刻着小芦的名字。我在自己画的路线旁也写下梵恩两个字：走到哪里，都别把回来的名字弄丢。' : null;
+  return [...path, ...(pond ? [pond] : [])];
+}
+
+export function travelerTavernLine(outcome: ForestTravelerOutcome | undefined) {
+  if(outcome === 'directed')return '酒馆西边那位归来的旅人叫梵恩，他说你替他指了路。他把旧地图留在林缘，今天我给他留了一碗热汤。';
+  if(outcome === 'rested')return '梵恩回来后说，你分给他药水，他也终于有机会给你留干粮。能互相照应，比谁多欠一枚金币重要。';
+  if(outcome === 'helped')return '林边去了个照应过路人的旅人，等他肯回镇，我会给他留一碗热汤。';
+  return null;
 }
 
 export interface PoiSave {

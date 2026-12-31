@@ -1,0 +1,14 @@
+DOT_PIP_STORY_WIDTH_PASS 844 lit
+node:fs:2490
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOSPC: no space left on device, write
+    at Object.writeFileSync (node:fs:2490:20)
+    at file:///tmp/pixel-dot-20261231/.verify/pip-story-1639/live.mjs:20:13 {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+Node.js v24.24.0

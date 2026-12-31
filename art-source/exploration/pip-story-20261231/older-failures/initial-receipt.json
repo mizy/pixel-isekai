@@ -1,0 +1,169 @@
+{
+  "scope": "controlled legal stage9 side terminal or idle state (not performed selection); actual original tavern entrance, touch walking, Pip dialogue twice, actual original return; no new rewards, no mid-route state changes",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "side": "lit",
+      "initial": {
+        "x": 2776,
+        "y": 2904,
+        "mode": "play",
+        "area": "world",
+        "prompt": "进入醉月鹿酒馆",
+        "side": "lit",
+        "stage": 9,
+        "hp": 130,
+        "mp": 60.13333333333332,
+        "items": {
+          "herb": 0,
+          "potion": 3,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 12,
+          "scroll": 0,
+          "crown": 0
+        },
+        "boots": true,
+        "amulet": false,
+        "tides": 0
+      },
+      "walks": [
+        {
+          "target": [
+            2776,
+            2889.6
+          ],
+          "after": {
+            "x": 2776,
+            "y": 2886.399999999998,
+            "mode": "play",
+            "area": "world",
+            "prompt": "进入醉月鹿酒馆",
+            "side": "lit",
+            "stage": 9,
+            "hp": 130,
+            "mp": 62.7199999999997,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": true,
+            "amulet": false,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            92,
+            182
+          ],
+          "after": {
+            "x": 91.28235367096528,
+            "y": 182.33074234757595,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": "酒客 · 老皮",
+            "side": "lit",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": true,
+            "amulet": false,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            120,
+            206
+          ],
+          "after": {
+            "x": 119.94203356329429,
+            "y": 208.8307804275029,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": null,
+            "side": "lit",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": true,
+            "amulet": false,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            92,
+            182
+          ],
+          "after": {
+            "x": 91.5631937969912,
+            "y": 182.20138468235737,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": "酒客 · 老皮",
+            "side": "lit",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": true,
+            "amulet": false,
+            "tides": 0
+          }
+        }
+      ],
+      "visits": [
+        [
+          "醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。",
+          "老板娘说那是「循环动画」，我听不懂，但酒是真的好喝。"
+        ],
+        [
+          "醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。",
+          "老板娘说那是「循环动画」，我听不懂，但酒是真的好喝。"
+        ]
+      ]
+    }
+  ],
+  "errors": [
+    "A valid external Instance reference no longer exists."
+  ]
+}

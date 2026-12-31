@@ -1,5 +1,5 @@
 export * from './equipment/loadouts';
-export { imitationStance, STUDIO, STUDIO_ECHO, studioChallenge, finishedPuppetStroke, ENDINGS, studioProgress, endingAvailable, type StudioKey } from './maps/studio';
+export { imitationStance, STUDIO, STUDIO_ECHO, studioChallenge, finishedPuppetStroke, ENDINGS, studioProgress, endingAvailable, FOYER_FOLIO, foyerFolioLines, type FoyerFolioFacts, type StudioKey } from './maps/studio';
 export * from './balance/display';
 export * from './balance/attributes';
 export * from './balance/practice';
@@ -27,13 +27,17 @@ export { SHOP } from './shops/trade';
 export { MAIN_QUEST } from './quests/main';
 export { STEP as NIGHT_STEP, melody as NIGHT_MELODY, bass as NIGHT_BASS } from './audio/score';
 export { TOWN_DIALOGUE } from './dialogues/town';
+export { CREEK_BRIDGEKEEPER, creekBridgeDialogue, type CreekBridgeFacts } from './dialogues/creek-bridgekeeper';
+export { LAKE_WATCHER, lakeWatchDialogue, type LakeWatchFacts } from './dialogues/lake-watch';
+export { PORTAL_BOOKBINDER, bookbinderDialogue, type BookbinderFacts } from './dialogues/portal-bookbinder';
+export { SOUTH_ROAD_RESIDENTS, southRoadDialogue, type SouthRoadFacts } from './dialogues/south-road';
 export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep, KING_TIMING, isKingCue, type KingCue } from './animations/frames';
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL, SPELL_EFFECTS, type SpellElement } from './effects/presets';
 export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
 
-export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, valleyClueLines, valleyFerryLines, type ValleyChoice } from './maps/valley';
+export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, valleyClueLines, valleyFerryLines, valleyWatchNoteLines, valleyPigmentLedgerLines, type ValleyChoice } from './maps/valley';
 export type { Gardener, GardenFact, GardenHistory, GardenSave } from './characters/garden';
 export { contactSurface, strikeFeedback, type BattleSound, type ContactMaterial } from './animations/battle';
 export { creatureId, isCreatureId, simulationCreature, type CreatureId } from './monsters/identity';

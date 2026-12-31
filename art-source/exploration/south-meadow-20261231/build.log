@@ -1,0 +1,35 @@
+vite v6.4.6 building for production...
+transforming...
+✓ 1299 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/decision.worker-omyVl8RH.js       0.95 kB
+dist/index.html                               4.00 kB │ gzip:   1.96 kB
+dist/tools/skeleton/studio/index.html         6.50 kB │ gzip:   2.53 kB
+dist/sw.js                                   29.96 kB
+dist/assets/landscape.worker-BnwEfQqQ.js     36.09 kB
+dist/assets/studio-D2_ZsHNW.css               5.62 kB │ gzip:   2.05 kB
+dist/assets/main-B59nUoZm.css                13.28 kB │ gzip:   4.12 kB
+dist/assets/webworkerAll-BaD-aCO3.js          0.16 kB │ gzip:   0.15 kB
+dist/assets/browserAll-6nrH3QOM.js            0.29 kB │ gzip:   0.22 kB
+dist/assets/game-Bp5BCPyM.js                  0.61 kB │ gzip:   0.39 kB
+dist/assets/arena-DDKBvteF.js                 0.97 kB │ gzip:   0.59 kB
+dist/assets/actor-pack-BdGLf7aJ.js            1.42 kB │ gzip:   0.86 kB
+dist/assets/preload-helper-B8tWKQ1F.js        1.85 kB │ gzip:   0.94 kB
+dist/assets/physics-CR6xk7_u.js               2.77 kB │ gzip:   1.40 kB
+dist/assets/preview-DvRHb5et.js               3.57 kB │ gzip:   1.91 kB
+dist/assets/bundle-CGZllzUL.js                4.32 kB │ gzip:   2.23 kB
+dist/assets/playback-CIFztrI3.js              7.78 kB │ gzip:   3.63 kB
+dist/assets/courier-krU9gpo2.js              26.18 kB │ gzip:  17.01 kB
+dist/assets/studio-UvMEVOcp.js               28.60 kB │ gzip:  12.92 kB
+dist/assets/renderer-DYse_Ek4.js             37.99 kB │ gzip:  13.31 kB
+dist/assets/fireflies-BBmCxAnF.js           185.65 kB │ gzip:  73.37 kB
+dist/assets/main-DYgILVO0.js                739.51 kB │ gzip: 286.78 kB
+dist/assets/lib-DmULBnJO.js                 987.54 kB │ gzip: 282.56 kB
+dist/assets/monsterMotion-OqEN5E_b.js     2,935.67 kB │ gzip: 325.56 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13.13s

@@ -1,0 +1,11 @@
+844 walk original-exterior-door
+844 walk skip-note-north-door
+844 walk gallery-south
+844 walk near-existing-folio
+844 walk leave-folio
+844 walk return-folio
+844 walk original-south-door
+844 exit before {"mode":"play","x":143.98893464712322,"y":215.893514857211,"slot":0,"room":"foyer","story":"返回河谷","prompt":"返回河谷","door":"valley","targetBlocked":false,"toasts":[],"region":{"id":"faded-valley","x":143.98893464712322,"y":215.893514857211,"studio":"foyer"}}
+844 exit after-first-touch {"mode":"play","x":1144,"y":776,"slot":0,"room":null,"story":"进入画室首厅","prompt":"进入画室首厅","door":null,"targetBlocked":false,"toasts":[{"text":"失色河谷 · 东岸"}],"region":{"id":"faded-valley","x":1144,"y":776}}
+DOT_OLD_FOYER_WIDTH_PASS 844
+DOT_OLD_FOYER_PASS 1

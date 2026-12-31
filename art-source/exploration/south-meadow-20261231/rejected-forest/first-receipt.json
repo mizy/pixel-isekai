@@ -1,0 +1,111 @@
+{
+  "scope": "controlled legal stage6 old save (profile recorded per row); true touch dialogue, actual ranger-to-south-forest-old-path and pocket movement, native overlapping encounters, measured optional retreat on 844, true combat and return to original road; no new AI or reward mechanism",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "hour": 11,
+      "profile": "Lv8 iron sword nine potions",
+      "initial": {
+        "x": 4360,
+        "y": 3176,
+        "hp": 150,
+        "mp": 65,
+        "mode": "play",
+        "area": "world",
+        "prompt": "与 巡林客·芬 交谈",
+        "stage": 6,
+        "totalKills": 0,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [],
+        "weapon": "iron_sword",
+        "target": [
+          null,
+          null,
+          null
+        ],
+        "blocked": false
+      },
+      "walks": [
+        {
+          "label": "forest-south-departure",
+          "route": {
+            "corners": [
+              [
+                4360,
+                3320
+              ],
+              [
+                4344,
+                3320
+              ],
+              [
+                4344,
+                3400
+              ],
+              [
+                4360,
+                3400
+              ],
+              [
+                4360,
+                3528
+              ]
+            ],
+            "steps": 50
+          },
+          "after": {
+            "x": 4360.092407815228,
+            "y": 3530.8573494048464,
+            "hp": 42,
+            "mp": 65,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 6,
+            "totalKills": 0,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_ranger",
+              "bond_ranger_1"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null,
+              null
+            ],
+            "blocked": false
+          }
+        }
+      ],
+      "pressure": [],
+      "fight": [],
+      "actions": [],
+      "lines": [
+        "东边森林尽头就是腐朽地牢，里面的哥布林被紫色符文弄得格外狂躁。",
+        "地牢上面的字？我看不懂，但每次抬头看，都像被什么东西盯着。",
+        "森林营地那枚墨锚就在我的巡林路线上。落墨之后，夜里会有擦除团过来——记得回来守。"
+      ]
+    }
+  ],
+  "errors": []
+}

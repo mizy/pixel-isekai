@@ -1,5 +1,5 @@
-import { STUDIO, ENDINGS, studioChallenge, studioProgress, endingAvailable } from '../../data';
-import { KNIGHT_MARK, COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, valleyClueLines, valleyFerryLines, type ValleyChoice } from '../../data';
+import { STUDIO, ENDINGS, studioChallenge, studioProgress, endingAvailable, FOYER_FOLIO, foyerFolioLines } from '../../data';
+import { KNIGHT_MARK, COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, valleyClueLines, valleyFerryLines, valleyWatchNoteLines, valleyPigmentLedgerLines, type ValleyChoice } from '../../data';
 import { valleyChoiceIntent } from '../../ui';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
@@ -19,7 +19,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       const to=room.portalAt(session.player)?.to;
       if(to)return to==='valley'||session.pages.has(STUDIO[to].requires)?to:null;
       const p=session.player;
-      if(key==='foyer')return null;
+      if(key==='foyer')return Math.hypot(p.x-FOYER_FOLIO.x,p.y-FOYER_FOLIO.y)<FOYER_FOLIO.radius?'foyerFolio':null;
       if(session.valley.monsters.some(m=>!m.dead))return null;
       if(key==='finale'&&session.pages.has('studio_self')&&ENDINGS.some(e=>Math.hypot(p.x-e.x,p.y-e.y)<22))return 'ending';
       const {x,y,radius}=studioChallenge(key);
@@ -36,6 +36,8 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
     if(session.quest.valleyChoice==='lamp'&&near(VALLEY.lamp,30))return 'lamp';
     if(session.quest.valleyChoice==='memory'&&near(VALLEY.memory,30))return 'memory';
     if(near(VALLEY.clue,26))return 'clue';
+    if(near(VALLEY.watchNote,25))return 'watchNote';
+    if(near(VALLEY.pigmentLedger,25))return 'pigmentLedger';
     return null;
   }
   // A skipped dialogue can only preview. A fresh interaction at that canvas commits.
@@ -61,6 +63,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       case 'valley':return key+'返回河谷';
       case 'foyer':return key+'进入画室首厅';
       case 'gallery':return key+'进入展廊';
+      case 'foyerFolio':return key+'阅读旧画桌旁的残稿';
       case 'deep':return key+'进入深厅';
       case 'finale':return key+'进入终厅';
       case 'trial':return key+'触碰画布 · 开战';
@@ -68,6 +71,8 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       case 'ending':return key+(studioProgress(session.pages.has).ending?'回看结局':(preview()===endingHere()?.id?'确认落笔 · ':'阅读画布 · ')+endingHere()?.name);
       case 'knight':return key+(session.pages.has(KNIGHT_MARK)?'再战残线骑士':'挑战残线骑士')+' · 星火衣与拳套';
       case 'clue':return key+'阅读雨洗残稿';
+      case 'watchNote':return key+'查看旧灶 · 守桥人的信';
+      case 'pigmentLedger':return key+'查看旧染坊 · 画工的账页';
       case 'bridge':return session.valley?.data.query.bridgeRestored ? key+'北桥已补绘 · 可通行' : key+'沿残线补绘北桥 · 免费';
       case 'ferry':return key+(session.quest.valleyChoice?'与摆渡人重逢':'与摆渡人交谈');
       case 'lamp':return key+'灯下休息 · 恢复生命与魔力';
@@ -102,8 +107,16 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
       case 'knight':
         if(!session.challengeKnight())present(()=>session.addToast('挑战未能开始，请稍后再试',COLOR.red));
         return true;
+      case 'foyerFolio':{
+        const progress=studioProgress(session.pages.has);
+        session.openDialogue(foyerFolioLines({choice:session.quest.valleyChoice,puppet:progress.puppet,color:progress.color,cleared:progress.cleared,ending:progress.ending?.id}).map(text=>({speaker:'画室旧稿',portrait:12,text})));return true;
+      }
       case 'clue':
         session.openDialogue(valleyClueLines(session.valley?.data.query.bridgeRestored===true).map(text=>({speaker:'雨洗残稿',portrait:12,text})));return true;
+      case 'watchNote':
+        session.openDialogue(valleyWatchNoteLines(session.valley?.data.query.bridgeRestored===true, session.pages.has(VALLEY_GUARD_MARK), session.quest.valleyChoice).map(text=>({speaker:'守桥人的信',portrait:12,text})));return true;
+      case 'pigmentLedger':
+        session.openDialogue(valleyPigmentLedgerLines(session.pages.has('seen_paper_crane'),session.pages.has('seen_lantern_wisp'),session.quest.valleyChoice).map(text=>({speaker:'画工的账页',portrait:12,text})));return true;
       case 'ferry':
         if(session.quest.valleyChoice)ferryAfter(session.quest.valleyChoice);
         else {session.motion.stop();session.mode='valley_choice';present(()=>session.audio.play('dialog'));}

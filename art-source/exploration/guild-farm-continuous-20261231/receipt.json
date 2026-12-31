@@ -1,0 +1,715 @@
+{
+  "scope": "controlled stage2 starter equipment at legal original guild desk; after setup single continuous actual touch acceptance, guild exit, page-lock-aware walking, three actual slimes, original reward, actual return to Mira, actual pause/title/reload/touch continue; no injected reward or damage, no new equipment purchase claim.",
+  "trace": [
+    {
+      "label": "guild-initial",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 198,
+        "y": 180,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 2,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 8,
+        "prompt": "米拉 · 公会接待",
+        "guide": "米拉"
+      }
+    },
+    {
+      "label": "quest-accepted",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 198,
+        "y": 180,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": "米拉 · 公会接待",
+        "guide": "哥布林"
+      }
+    },
+    {
+      "label": "walk 184,202",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 182.10848395525085,
+        "y": 204.9723790977044,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "哥布林"
+      },
+      "steps": 18,
+      "corners": 1
+    },
+    {
+      "label": "walk 184,232",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 184.03534472555964,
+        "y": 232.50503620834,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": "返回晨星镇",
+        "guide": "哥布林"
+      },
+      "steps": 15,
+      "corners": 1
+    },
+    {
+      "label": "door-before",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 184.03534472555964,
+        "y": 232.50503620834,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": "返回晨星镇",
+        "guide": "哥布林"
+      },
+      "probe": {
+        "target": "exit",
+        "returnPos": {
+          "x": 2427.2,
+          "y": 2478.4
+        },
+        "slot": 0,
+        "saveFailed": false,
+        "toast": [],
+        "top": "interact",
+        "events": [
+          {
+            "type": "pointerdown",
+            "action": "interact",
+            "t": 17199.90000000596
+          },
+          {
+            "type": "pointerup",
+            "action": "interact",
+            "t": 17203.40000000596
+          },
+          {
+            "type": "lostpointercapture",
+            "action": "interact",
+            "t": 17203.5
+          }
+        ]
+      }
+    },
+    {
+      "label": "door-first-touch",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2427.2,
+        "y": 2478.4,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": "进入晨星冒险者公会",
+        "guide": "史莱姆"
+      },
+      "probe": {
+        "slot": 0,
+        "saveFailed": false,
+        "toast": [
+          "首次踏足 · 晨星镇"
+        ],
+        "top": "interact",
+        "events": [
+          {
+            "type": "pointerdown",
+            "action": "interact",
+            "t": 17199.90000000596
+          },
+          {
+            "type": "pointerup",
+            "action": "interact",
+            "t": 17203.40000000596
+          },
+          {
+            "type": "lostpointercapture",
+            "action": "interact",
+            "t": 17203.5
+          },
+          {
+            "type": "pointerdown",
+            "action": "interact",
+            "t": 47711.90000000596
+          },
+          {
+            "type": "pointerup",
+            "action": "interact",
+            "t": 47713.70000000298
+          },
+          {
+            "type": "lostpointercapture",
+            "action": "interact",
+            "t": 47713.90000000596
+          }
+        ]
+      }
+    },
+    {
+      "label": "guild-exit",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2427.2,
+        "y": 2478.4,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": "进入晨星冒险者公会",
+        "guide": "史莱姆"
+      }
+    },
+    {
+      "label": "walk 2568,2616",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2572.560379719293,
+        "y": 2619.6976196875066,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 35,
+      "corners": 3
+    },
+    {
+      "label": "walk 2792,2664",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2791.971212885383,
+        "y": 2663.9987195743142,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 33,
+      "corners": 2
+    },
+    {
+      "label": "walk 2968,2488",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2967.9946447362954,
+        "y": 2486.3101279404464,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 44,
+      "corners": 2
+    },
+    {
+      "label": "walk 3128,2408",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3127.9661372833384,
+        "y": 2411.397251314572,
+        "hp": 130,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 30,
+      "corners": 2
+    },
+    {
+      "label": "walk 3208,2568",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3208.0086489819646,
+        "y": 2564.8890642018805,
+        "hp": 124,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 30,
+      "corners": 2
+    },
+    {
+      "label": "walk 3208,2560",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3211.0242589472564,
+        "y": 2573.3688104561757,
+        "hp": 118,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 1,
+      "corners": 1
+    },
+    {
+      "label": "walk 3384,2752",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3382.681194839876,
+        "y": 2754.767315784894,
+        "hp": 106,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 1,
+        "totalKills": 1,
+        "coin": 0,
+        "ink": 1,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 45,
+      "corners": 2
+    },
+    {
+      "label": "walk 3384,2744",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3383.362007437892,
+        "y": 2749.2088542885485,
+        "hp": 106,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 1,
+        "totalKills": 1,
+        "coin": 0,
+        "ink": 1,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 1,
+      "corners": 1
+    },
+    {
+      "label": "kill-2",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3381.9582007850945,
+        "y": 2748.7653649854296,
+        "hp": 100,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 2,
+        "totalKills": 2,
+        "coin": 0,
+        "ink": 2,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      }
+    },
+    {
+      "label": "walk 3304,2968",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3306.535328440334,
+        "y": 2973.296007243356,
+        "hp": 88,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 2,
+        "totalKills": 2,
+        "coin": 0,
+        "ink": 2,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 37,
+      "corners": 2
+    },
+    {
+      "label": "walk 3304,2968",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3306.535328440334,
+        "y": 2973.296007243356,
+        "hp": 88,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 3,
+        "kills": 2,
+        "totalKills": 2,
+        "coin": 0,
+        "ink": 2,
+        "potion": 9,
+        "prompt": null,
+        "guide": "史莱姆"
+      },
+      "steps": 1,
+      "corners": 1
+    },
+    {
+      "label": "kill-3",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3306.535328440334,
+        "y": 2963.9626739100217,
+        "hp": 88,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": null,
+        "guide": "地牢入口"
+      }
+    },
+    {
+      "label": "farm-reward",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3306.535328440334,
+        "y": 2963.9626739100217,
+        "hp": 88,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": null,
+        "guide": "地牢入口"
+      }
+    },
+    {
+      "label": "walk 3208,2568",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3208.000006512803,
+        "y": 2569.433869553863,
+        "hp": 88,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": null,
+        "guide": "地牢入口"
+      },
+      "steps": 61,
+      "corners": 3
+    },
+    {
+      "label": "walk 3128,2408",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 3127.9966446683425,
+        "y": 2409.7461415603743,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": null,
+        "guide": "地牢入口"
+      },
+      "steps": 30,
+      "corners": 2
+    },
+    {
+      "label": "walk 2968,2488",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2968.105097877634,
+        "y": 2488.5597467509288,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": null,
+        "guide": "地牢入口"
+      },
+      "steps": 30,
+      "corners": 2
+    },
+    {
+      "label": "walk 2792,2664",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2786.7721267776715,
+        "y": 2671.0611420494233,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": null,
+        "guide": "地牢入口"
+      },
+      "steps": 44,
+      "corners": 2
+    },
+    {
+      "label": "walk 2568,2616",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2571.6022926629403,
+        "y": 2606.8694801768224,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": "调查 补绘断桥 · 试笔",
+        "guide": "地牢入口"
+      },
+      "steps": 34,
+      "corners": 2
+    },
+    {
+      "label": "walk 2424,2488",
+      "state": {
+        "area": "world",
+        "mode": "play",
+        "x": 2428.4563526776865,
+        "y": 2492.3526860776888,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": "进入晨星冒险者公会",
+        "guide": "地牢入口"
+      },
+      "steps": 33,
+      "corners": 4
+    },
+    {
+      "label": "walk 198,180",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 196.97400632741068,
+        "y": 182.85812456697474,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": "米拉 · 公会接待",
+        "guide": "地牢入口"
+      },
+      "steps": 27,
+      "corners": 1
+    },
+    {
+      "label": "guild-returned",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 196.97400632741068,
+        "y": 182.85812456697474,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": "米拉 · 公会接待",
+        "guide": "地牢入口"
+      }
+    },
+    {
+      "label": "title-continue",
+      "state": {
+        "area": "world",
+        "mode": "title",
+        "x": 2568,
+        "y": 2616,
+        "hp": 60,
+        "maxHp": 60,
+        "mp": 30,
+        "stage": 0,
+        "kills": 0,
+        "totalKills": 0,
+        "coin": 0,
+        "ink": 0,
+        "potion": 0,
+        "prompt": "调查 补绘断桥 · 试笔",
+        "guide": "米拉"
+      }
+    },
+    {
+      "label": "continue",
+      "state": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 196.97400632741068,
+        "y": 182.85812456697474,
+        "hp": 82,
+        "maxHp": 130,
+        "mp": 50,
+        "stage": 4,
+        "kills": 3,
+        "totalKills": 3,
+        "coin": 20,
+        "ink": 13,
+        "potion": 9,
+        "prompt": "米拉 · 公会接待",
+        "guide": "地牢入口"
+      }
+    }
+  ],
+  "errors": [
+    "A valid external Instance reference no longer exists.",
+    "A valid external Instance reference no longer exists."
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "scope": "controlled legal stage9 side terminal or idle state (not performed selection); actual original tavern entrance, touch walking, Pip dialogue twice, actual original return; no new rewards, no mid-route state changes",
+  "rows": [
+    {
+      "width": 568,
+      "height": 320,
+      "side": "engraved",
+      "initial": {
+        "x": 2776,
+        "y": 2904,
+        "mode": "play",
+        "area": "world",
+        "prompt": "进入醉月鹿酒馆",
+        "side": "engraved",
+        "stage": 9,
+        "hp": 130,
+        "mp": 60.03333333333333,
+        "maxMp": 65,
+        "items": {
+          "herb": 0,
+          "potion": 3,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 12,
+          "scroll": 0,
+          "crown": 0
+        },
+        "boots": false,
+        "amulet": true,
+        "tides": 0
+      },
+      "walks": [
+        {
+          "target": [
+            2776,
+            2889.6
+          ],
+          "after": {
+            "x": 2776,
+            "y": 2886.399999999996,
+            "mode": "play",
+            "area": "world",
+            "prompt": "进入醉月鹿酒馆",
+            "side": "engraved",
+            "stage": 9,
+            "hp": 130,
+            "mp": 61.966666666666555,
+            "maxMp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": false,
+            "amulet": true,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            92,
+            182
+          ],
+          "after": {
+            "x": 92.312405939694,
+            "y": 183.48962472450458,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": "酒客 · 老皮",
+            "side": "engraved",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "maxMp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": false,
+            "amulet": true,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            120,
+            206
+          ],
+          "after": {
+            "x": 120.14139232259735,
+            "y": 208.7322063493194,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": null,
+            "side": "engraved",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "maxMp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": false,
+            "amulet": true,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            92,
+            182
+          ],
+          "after": {
+            "x": 92.2178321412382,
+            "y": 183.3641795342516,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": "酒客 · 老皮",
+            "side": "engraved",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "maxMp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": false,
+            "amulet": true,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            108,
+            204
+          ],
+          "after": {
+            "x": 107.94487047845035,
+            "y": 203.09416631229337,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": null,
+            "side": "engraved",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "maxMp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": false,
+            "amulet": true,
+            "tides": 0
+          }
+        },
+        {
+          "target": [
+            120,
+            214
+          ],
+          "after": {
+            "x": 119.98574906149898,
+            "y": 213.54586908430954,
+            "mode": "play",
+            "area": "moon-deer-tavern",
+            "prompt": "返回晨星镇",
+            "side": "engraved",
+            "stage": 9,
+            "hp": 130,
+            "mp": 65,
+            "maxMp": 65,
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 12,
+              "scroll": 0,
+              "crown": 0
+            },
+            "boots": false,
+            "amulet": true,
+            "tides": 0
+          }
+        }
+      ],
+      "visits": [
+        [
+          "醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。",
+          "老板娘说那是「循环动画」，我听不懂，但酒是真的好喝。",
+          "我年轻时坐过一次旧渡船，差点撞在浅滩。救我的船人叫小芦。看见刻名碑，我终于想起她叫什么了。",
+          "岸上还黑，她最怕别人摸黑回家。格伦忙完炉子回来时，我想和他一块喝这碗热汤，再讲一遍那天的事。"
+        ],
+        [
+          "醉月鹿的麦酒是全镇最好的！不过我总觉得，酒杯第二次端上来时和第一次一模一样。",
+          "老板娘说那是「循环动画」，我听不懂，但酒是真的好喝。",
+          "我年轻时坐过一次旧渡船，差点撞在浅滩。救我的船人叫小芦。看见刻名碑，我终于想起她叫什么了。",
+          "岸上还黑，她最怕别人摸黑回家。格伦忙完炉子回来时，我想和他一块喝这碗热汤，再讲一遍那天的事。"
+        ]
+      ],
+      "final": {
+        "x": 2776,
+        "y": 2886.399999999996,
+        "mode": "play",
+        "area": "world",
+        "prompt": "进入醉月鹿酒馆",
+        "side": "engraved",
+        "stage": 9,
+        "hp": 130,
+        "mp": 65,
+        "maxMp": 65,
+        "items": {
+          "herb": 0,
+          "potion": 3,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 12,
+          "scroll": 0,
+          "crown": 0
+        },
+        "boots": false,
+        "amulet": true,
+        "tides": 0
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

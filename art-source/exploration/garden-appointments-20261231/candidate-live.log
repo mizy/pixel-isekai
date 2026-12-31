@@ -1,0 +1,26 @@
+garden actual approach 568 south herb_0 herb_0
+actual garden harvest 568 south 1
+appointment 568 accept {"trust":0,"pending":10.050000000000079,"facts":[{"plot":"herb_0","at":6.016666666666651,"source":"witness"},{"plot":"herb_0","at":10.166666666666751,"source":"empty"}]}
+nearby wait timely 11.566666666666821 {
+  trust: 0,
+  pending: 10.050000000000079,
+  result: undefined,
+  settled: undefined,
+  facts: [
+    { plot: 'herb_0', at: 6.016666666666651, source: 'witness' },
+    { plot: 'herb_0', at: 10.166666666666751, source: 'empty' }
+  ]
+}
+nearby wait finished timely 20.25000000000013 {
+  trust: 0,
+  pending: 10.050000000000079,
+  result: undefined,
+  settled: undefined,
+  facts: [
+    { plot: 'herb_0', at: 6.016666666666651, source: 'witness' },
+    { plot: 'herb_0', at: 10.166666666666751, source: 'empty' }
+  ]
+}
+appointment 568 kept {"trust":2,"result":"kept","settled":22.949999999999978,"facts":[{"plot":"herb_0","at":6.016666666666651,"source":"witness"},{"plot":"herb_0","at":10.166666666666751,"source":"empty"}]}
+DOT_GARDEN_APPOINTMENT_WIDTH_PASS 568
+DOT_GARDEN_APPOINTMENT_PASS 1

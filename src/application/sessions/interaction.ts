@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, type StrongholdId } from '../../data';
+import { clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, FOREST_TRAVELER_ID, travelerHomecomingLines, type StrongholdId } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { ST } from '../../story';
 import { CLOAK_HP_BONUS } from '../../characters';
@@ -8,7 +8,7 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const interactionPort = sessionPort(
-  ['garden','interactables', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
+  ['garden','interactables', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'poiFound', 'side', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
     'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
     'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater', 'swordDamage',
     'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
@@ -37,7 +37,10 @@ export function createInteraction(
       const line=session.pages.paint(target.id.slice(5),anchors,ink=>session.inventory.spend({ink}),
         protect);
       session.burst(target.x,target.y,'#72ffe0',14);
-      session.say('童年画册 · 墨 '+session.items.ink,8,[line]);
+      if(target.id==='page_return'){
+        const outcome=session.poiFound?.[FOREST_TRAVELER_ID]?.travelerOutcome;
+        session.say('归来的旅人·梵恩',20,[...travelerHomecomingLines(outcome,session.side),line]);
+      }else session.say('童年画册 · 墨 '+session.items.ink,8,[line]);
       session.saveNow();
       return;
     }

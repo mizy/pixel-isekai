@@ -1,0 +1,30 @@
+✔ legacy first four coins are paid once before voluntary choice; leaving does not decide (2.862403ms)
+✔ help consumes precisely one real potion; future one-time rest works only when needed (0.654778ms)
+✔ old opened saves offer follow-up without duplicating gold; insufficient potion keeps choice open (2.566915ms)
+✔ normalized v6 outcomes preserve only valid opened forest traveler; sign and assisted NPC are distinct (5.757573ms)
+✔ choice click hit zones and cancellation priority freeze the world, without implicit E selection (0.190591ms)
+✔ legacy v6 traveler homecoming migrates prior departures, not a waiting helper; v7 pending choice stays pending (2.919942ms)
+✔ bridge mouth: a reachable page wins over a farther merchant; closer or tied merchant stays available (4.227871ms)
+✔ page overlap follows nearest eligible sketch; authored order breaks a true tie (0.942103ms)
+✔ time and outcome gates still exclude unavailable page objects; ordinary interaction remains unchanged (0.431438ms)
+✔ Mira distinguishes registration, exact reserve, shortfall and active commission (2.94237ms)
+✔ sales require registration and enough coins, existing gear changes the destination (0.498196ms)
+✔ Geln only offers the side quest once and respects both endings (0.375515ms)
+✔ Aila grants rewrite at one stage and reports current progress afterwards (0.574519ms)
+✔ optional lines append in story order without leaking into later calls (0.46018ms)
+✔ application opens shops immediately, defers purchases and never buys on refusal (2.755905ms)
+✔ Mira settles only after speech and uses the current balance for the top-up (0.692213ms)
+✔ Mira offers the voluntary four-anchor patrol only in epilogue, ready reward is explicit (0.333302ms)
+✔ patrol reward rechecks loss before dialogue settles, then commits two points and flag once (3.464191ms)
+✔ patrol transaction refuses a full points balance and rolls both owners back on a failed settlement (1.560607ms)
+✔ returning traveler gives distinct original decision echoes and preserves legacy ambiguity (1.692903ms)
+✔ old nearest gate still determines presence; exact original moon-route line survives, no reward, cost or state mutation (3.600532ms)
+✔ Rosa reflects returned or waiting traveler only in the existing epilogue while retaining the original soup action (1.148417ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8934.835142

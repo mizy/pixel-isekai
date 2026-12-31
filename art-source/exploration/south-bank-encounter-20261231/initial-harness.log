@@ -1,0 +1,41 @@
+844 walk netmender 150
+844 walk camp 150
+844 walk off-main-bank 150
+844 walk approach-west 150
+844 attack defeat 0 150 1
+844 walk approach-crab 150
+844 attack defeat 1 142 3
+844 walk approach-guardian 142
+844 attack defeat 2 112 8
+844 walk retreat-north 112
+844 walk back-camp 112
+844 walk return-resident 112
+DOT_SOUTH_BANK_ENCOUNTER_WIDTH_PASS 844
+568 walk netmender 150
+568 walk camp 150
+568 walk off-main-bank 150
+568 walk approach-west 150
+568 attack defeat 0 142 1
+568 walk approach-crab 134
+568 attack defeat 1 134 3
+568 walk approach-guardian 134
+568 attack defeat 2 119 8
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at walk (file:///tmp/pixel-dot-20261231/.verify/south-bank-encounter-1145/live.mjs:8:1812)
+    at async file:///tmp/pixel-dot-20261231/.verify/south-bank-encounter-1145/live.mjs:18:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

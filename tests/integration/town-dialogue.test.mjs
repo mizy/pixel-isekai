@@ -24,6 +24,17 @@ function talk(id, changes = {}) {
   }));
 }
 
+test('garden content explains touch controls and that an optional appointment need not require leaving the garden', () => {
+  const vera = talk('vera');
+  assert.equal(vera.after, null);
+  assert.match(vera.lines.join(''), /东门靠土路.*南门在篱笆中段.*点交互键.*白天也能采/);
+  assert.match(vera.lines.join(''), /留在园边等也可以.*不必特意走远/);
+  const nico = talk('nico');
+  assert.equal(nico.after, null);
+  assert.match(nico.lines.join(''), /根留点空隙.*新叶长出来/);
+  assert.doesNotMatch(nico.lines.join(''), /刷新/);
+});
+
 test('Mira distinguishes registration, exact reserve, shortfall and active commission', () => {
   const intro = talk('mira', { stage: ST.WAKE });
   assert.equal(intro.after, 'register');
@@ -169,7 +180,7 @@ test('Mira offers the voluntary four-anchor patrol only in epilogue, ready rewar
   const active = talk('mira', { stage: ST.EPILOGUE, epilogue: true, captured: 2 });
   assert.equal(active.after, null);
   assert.match(active.lines.join(''), /2\/4.*2 技能点/);
-  assert.match(active.lines.join(''), /下一页还没画出来/);
+  assert.match(active.lines.join(''), /第二页.*星界传送门/);
   assert.equal(talk('mira', { stage: ST.FINALE, captured: 4 }).after, null);
   assert.equal(talk('mira', { stage: ST.EPILOGUE, epilogue: true, captured: 4 }).after, 'claimAnchorPatrol');
   assert.equal(talk('mira', { stage: ST.EPILOGUE, epilogue: true, captured: 4, anchorPatrolRewarded: true }).after, null);
@@ -233,4 +244,15 @@ test('patrol transaction refuses a full points balance and rolls both owners bac
   assert.equal(failure.session.progression.read().skillPoints, 0);
   assert.equal(failure.session.flags.anchorPatrolRewarded, false);
   assert.equal(failure.events.filter(e => e === 'save').length, 0);
+});
+
+test('Pip remembers the old boat differently only after the actual pond outcome, with no new settlement', ()=>{
+  const before=talk('pip',{side:'idle'}),light=talk('pip',{side:'lit'}),memory=talk('pip',{side:'engraved'});
+  assert.doesNotMatch(before.lines.join(''),/旧渡船|小芦|碗热汤/);
+  for(const state of ['shore','hunt','forge','light','stone'])assert.deepEqual(talk('pip',{side:state}),before);
+  assert.deepEqual(light.lines.slice(0,before.lines.length),before.lines);assert.deepEqual(memory.lines.slice(0,before.lines.length),before.lines);
+  assert.match(light.lines.join(''),/旧渡船.*叫不出她的名字.*碗热汤/);
+  assert.doesNotMatch(light.lines.join(''),/小芦/);
+  assert.match(memory.lines.join(''),/旧渡船.*小芦.*岸上还黑.*碗热汤/);
+  assert.equal(light.after,null);assert.equal(memory.after,null);
 });

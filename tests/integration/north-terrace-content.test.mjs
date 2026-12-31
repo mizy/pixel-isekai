@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {setup,VALLEY,normalizeSave,load} from './valley-fixture.mjs';
+const {VALLEY_HUNTS,valleyFerryLines}=await load('data');const {createValleyQuery}=await load('world');
+const expected=[{kind:'ruin_acolyte',tx:71,tz:9},{kind:'joint_puppet',tx:77,tz:10}];const point=p=>({x:p.tx*16+8,y:p.tz*16+8});
+test('new terrace encounters preserve every prior published hunt and stay off original mandatory routes',()=>{
+ assert.deepEqual(VALLEY_HUNTS.slice(0,8),[{kind:'ink_moth',tx:21,tz:36},{kind:'chroma_leech',tx:37,tz:26},{kind:'thread_soldier',tx:18,tz:14},{kind:'brush_imp',tx:64,tz:17},{kind:'hourglass',tx:82,tz:15},{kind:'broken_mask',tx:77,tz:63},{kind:'paper_crane',tx:79,tz:81},{kind:'lantern_wisp',tx:88,tz:74}]);assert.deepEqual(VALLEY_HUNTS.slice(8),expected);assert.equal(new Set(VALLEY_HUNTS.map(m=>m.kind)).size,10);
+ for(const restored of [false,true]){const q=createValleyQuery(restored);for(const h of expected){const p=point(h);assert.equal(q.tileKindAt(h.tx,h.tz),'stone');assert.ok(q.reachable(q.entry.x,q.entry.y,p.x,p.y));assert.ok(!q.circleBlocked(p.x,p.y,24));for(const offset of [-64,64])assert.ok(!q.circleBlocked(p.x+offset,p.y,6));for(const landmark of [VALLEY.destination,VALLEY.bridgeEast,VALLEY.ridgeEast,VALLEY.knightBanner,VALLEY.watchNote,VALLEY.pigmentLedger]){const a=point(landmark);assert.ok(Math.hypot(a.x-p.x,a.y-p.y)>300);}}}
+});
+test('both ferry choices preserve old guidance, announce accurate optional north terrace',()=>{for(const choice of ['lamp','memory']){const lines=valleyFerryLines(choice);assert.match(lines.join(''),/旧染坊.*并非必经/);assert.match(lines.at(-1),/以北的碎石台.*遗迹石侍.*木偶.*两道石弹.*横扫.*不必靠近/);}});

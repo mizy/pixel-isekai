@@ -1,8 +1,8 @@
 import { clearanceTiles } from '../navigation/clearance';
 import type { MonsterSpawn, NpcSpawn } from '../../data';
-import { PLACES, STRONGHOLDS, TILE } from '../../data';
+import { PLACES, STRONGHOLDS, TILE, SOUTH_ROAD_RESIDENTS, SOUTH_BANK_ENCOUNTER, PORTAL_BOOKBINDER, WEST_MIXED_ENCOUNTER, SOUTH_MEADOW_ENCOUNTER, LAKE_WATCHER, CREEK_BRIDGEKEEPER } from '../../data';
 import type { settlement } from './settlement';
-import { tileToWorld } from './tiles';
+import { NS, tileToWorld } from './tiles';
 
 export function spawns(context: ReturnType<typeof settlement>) {
   const { solid, buildings, stalls, props, objectInteractables, getG, markSolid, clearSolid } = context;
@@ -271,5 +271,44 @@ export function spawns(context: ReturnType<typeof settlement>) {
   for (const s of stalls) markSolid(s.tx, s.tz, 3, 2);
   markSolid(PLACES.fountain.tx - 1, PLACES.fountain.tz - 1, 3, 3);
   markSolid(155, 158);
+  // These two forecourts are already dry and open in all three layouts. Add
+  // their inhabitants after legacy clearance: no tree, road or wall is erased.
+  for (const resident of SOUTH_ROAD_RESIDENTS) {
+    const b = resident.id === 'south_keeper' ? [163, 218] : [168, 289];
+    if (buildings.some(house => house.tx === b[0] && house.tz === b[1]) &&
+        !solid[resident.tz * NS + resident.tx]) npcSpawns.push({ ...resident });
+  }
+  // Existing portal approach is already open; never clear original geometry.
+  const {tx: bookX, tz: bookZ} = PORTAL_BOOKBINDER;
+  if (!solid[bookZ * NS + bookX]) npcSpawns.push({...PORTAL_BOOKBINDER});
+  // Existing dry west-bank clearing, no clearing of the old trail or POIs.
+  if (!solid[CREEK_BRIDGEKEEPER.tz*NS+CREEK_BRIDGEKEEPER.tx]) npcSpawns.push({...CREEK_BRIDGEKEEPER});
+  // Original lake-village forecourt, no clearance or changes to old routes.
+  if (buildings.some(b=>b.tx===219&&b.tz===70)&&!solid[LAKE_WATCHER.tz*NS+LAKE_WATCHER.tx]) npcSpawns.push({...LAKE_WATCHER});
+  // This independent pocket is added only if the existing lodge and all three
+  // open grass origins are present. Do not clear original scenery or routes.
+  const hasRiverLodge = buildings.some(house => house.tx === 168 && house.tz === 289);
+  const pocketOpen = SOUTH_BANK_ENCOUNTER.every(({ tx, tz }) => {
+    for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++)
+      if (solid[(tz + dz) * NS + tx + dx]) return false;
+    return true;
+  });
+  if (hasRiverLodge && pocketOpen) monsterSpawns.push(...SOUTH_BANK_ENCOUNTER.map(spawn => ({ ...spawn })));
+  // All origins already open, close enough to overlap their native aggro ranges.
+  // No geometry clearing, changed creature profiles, or compulsory road encounter.
+  const westOpen = WEST_MIXED_ENCOUNTER.every(({tx,tz}) => {
+    for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)
+      if(solid[(tz+dz)*NS+tx+dx])return false;
+    return true;
+  });
+  if(westOpen)monsterSpawns.push(...WEST_MIXED_ENCOUNTER.map(spawn=>({...spawn})));
+  // Optional meadow off the original southern road: no terrain/route edits.
+  const southMeadowOpen = SOUTH_MEADOW_ENCOUNTER.every(({tx,tz}) => {
+    for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)
+      if(solid[(tz+dz)*NS+tx+dx])return false;
+    return true;
+  });
+  if(southMeadowOpen && npcSpawns.some(n=>n.id==='south_keeper'))
+    monsterSpawns.push(...SOUTH_MEADOW_ENCOUNTER.map(spawn=>({...spawn})));
   return { ...context, npcSpawns, monsterSpawns };
 }

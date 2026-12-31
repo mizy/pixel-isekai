@@ -1,0 +1,24 @@
+✔ creek bridgekeeper is an optional native resident on the original dry bank, clear of old POIs (233.408076ms)
+✔ old chest and stele receipts independently unlock a narrative, not a settlement (2.314166ms)
+✔ lake watcher occupies old legal village forecourt and does not overlap existing POI or nearby enemy (177.290041ms)
+✔ dialogue distinguishes time window, real opened receipts and once-completed relic without new reward (1.15838ms)
+✔ real session uses exact opened and moon marks; no alternate state, payout or save command (1.417422ms)
+✔ north traveler reads each existing camp and stone receipt independently, does not affect other POIs (2.801917ms)
+✔ real north traveler handle preserves original settlement and reads actual opened facts upon revisit (2.80444ms)
+✔ 生产角色四向剑柄跟随手部或替换拳，未覆盖的角色动作仍使用原绑定 (3384.170912ms)
+✔ 九个入口都有生成函数，参数与界面一致 (8.676013ms)
+✔ 空帧与伪动画都不能通过 (43.773575ms)
+✔ 两种剑都能完整入镜 (7847.937171ms)
+✔ 高清主角动作轨迹按 25 fps 闭环，单次动作回待机 (16.551412ms)
+✔ 四向动作禁止刚性缩放、丢帧和姿势重叠 (16.962349ms)
+✔ 动作库提供实际骨架和关键帧，保留冻结的正面步行绑定 (26.799575ms)
+✔ 命中只触发一次，挥空和同帧取消不产生残留 (0.757478ms)
+✔ 批次拒绝倒置依赖，失败阻断下游，禁止激活残缺版本 (3.865093ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9285.049219

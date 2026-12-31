@@ -1,0 +1,1727 @@
+{
+  "scope": "controlled legal first-page Lv8 gear start at river resident; actual original monsters created by map spawn, touch dialogue, joystick natural approach, real weapon attacks/potions, actual retreat, no HP modification or mid-route teleport, no new AI, no special loot.",
+  "rows": [
+    {
+      "width": 568,
+      "height": 320,
+      "hour": 21,
+      "initial": {
+        "x": 2744,
+        "y": 4744,
+        "hp": 150,
+        "mp": 65,
+        "maxHp": 175,
+        "mode": "play",
+        "area": "world",
+        "prompt": "与 补网人·芮娜 交谈",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [],
+        "weapon": "iron_sword",
+        "drops": null,
+        "copies": null,
+        "target": [
+          {
+            "kind": "reed_serpent",
+            "name": "芦苇水蛇",
+            "fieldBoss": null,
+            "elite": false,
+            "x": 3144,
+            "y": 4856,
+            "homeX": 3144,
+            "homeY": 4856,
+            "hp": 20,
+            "maxHp": 20,
+            "dead": false,
+            "attackT": 0,
+            "castT": 0
+          },
+          {
+            "kind": "marsh_crab",
+            "name": "沼泽蟹",
+            "fieldBoss": null,
+            "elite": false,
+            "x": 3256,
+            "y": 4856,
+            "homeX": 3256,
+            "homeY": 4856,
+            "hp": 26,
+            "maxHp": 26,
+            "dead": false,
+            "attackT": 0,
+            "castT": 0
+          },
+          {
+            "kind": "goblin",
+            "name": "河岸残碑守卫",
+            "fieldBoss": "stone_guardian",
+            "elite": true,
+            "x": 3448,
+            "y": 4808,
+            "homeX": 3448,
+            "homeY": 4808,
+            "hp": 148,
+            "maxHp": 148,
+            "dead": false,
+            "attackT": 0,
+            "castT": 0
+          }
+        ],
+        "blocked": false
+      },
+      "walks": [
+        {
+          "label": "netmender",
+          "route": {
+            "corners": [
+              [
+                2744,
+                4728
+              ]
+            ],
+            "steps": 2
+          },
+          "after": {
+            "x": 2744,
+            "y": 4727.600000000004,
+            "hp": 150,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": "与 补网人·芮娜 交谈",
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3144,
+                "y": 4856,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3254.2668968750527,
+                "y": 4855.324756667344,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3448,
+                "y": 4808,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "camp",
+          "route": {
+            "corners": [
+              [
+                2824,
+                4728
+              ],
+              [
+                2824,
+                4776
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 2824.342931662836,
+            "y": 4781.461265481946,
+            "hp": 150,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": "休整 河畔野营地",
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3148.8251833558,
+                "y": 4857.345450269343,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3253.610418867336,
+                "y": 4859.00426109388,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3442.191268397491,
+                "y": 4811.14545647973,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "off-main-bank",
+          "route": {
+            "corners": [
+              [
+                3000,
+                4784
+              ],
+              [
+                3000,
+                4776
+              ]
+            ],
+            "steps": 23
+          },
+          "after": {
+            "x": 2997.6033270019943,
+            "y": 4773.719156571515,
+            "hp": 150,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3134.7775207754125,
+                "y": 4862.784266736787,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3248.345423236978,
+                "y": 4857.710749566776,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3444.343696814512,
+                "y": 4810.083829469146,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "approach-west",
+          "route": {
+            "corners": [
+              [
+                3096,
+                4776
+              ],
+              [
+                3096,
+                4824
+              ]
+            ],
+            "steps": 18
+          },
+          "after": {
+            "x": 3096.0502387815322,
+            "y": 4827.181487015129,
+            "hp": 150,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0.01666666666666677
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3265.2226476111305,
+                "y": 4852.837652481479,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3440.855581272961,
+                "y": 4804.058738941769,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "approach-crab",
+          "route": {
+            "corners": [
+              [
+                3224,
+                4832
+              ],
+              [
+                3224,
+                4856
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 3223.9732558724368,
+            "y": 4856.043962942658,
+            "hp": 134,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 1,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true,
+                "attackT": 0.16666666666666674,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3229.3770782982265,
+                "y": 4828.160317225808,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3445.279362437245,
+                "y": 4809.405747350524,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "approach-guardian",
+          "route": {
+            "corners": [
+              [
+                3384,
+                4832
+              ],
+              [
+                3384,
+                4808
+              ]
+            ],
+            "steps": 23
+          },
+          "after": {
+            "x": 3384.0276148285784,
+            "y": 4809.23148854206,
+            "hp": 134,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 3,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true,
+                "attackT": 0.16666666666666674,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3229.3770782982265,
+                "y": 4828.160317225808,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 26,
+                "dead": true,
+                "attackT": 0.13333333333333341,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3424.8508278819686,
+                "y": 4809.600035435266,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0.1833333333333319
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "retreat-north",
+          "route": {
+            "corners": [
+              [
+                3336,
+                4792
+              ],
+              [
+                3336,
+                4760
+              ]
+            ],
+            "steps": 17
+          },
+          "after": {
+            "x": 3336.031313971581,
+            "y": 4758.404805316587,
+            "hp": 104,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 2,
+              "coin": 26,
+              "ink": 8,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab",
+              "seen_goblin",
+              "ring"
+            ],
+            "weapon": "iron_sword",
+            "drops": 1,
+            "kit": {
+              "items": [
+                {
+                  "slot": 1,
+                  "style": "星火甲",
+                  "traits": {
+                    "attack": 1,
+                    "haste": 0,
+                    "critical": 6
+                  },
+                  "rank": 0
+                }
+              ],
+              "marks": 1
+            },
+            "copies": 1,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3126.1160279687538,
+                "y": 4846.720623401367,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3256,
+                "y": 4856,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3445.0897695283406,
+                "y": 4811.6755253878,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 0,
+                "maxHp": 148,
+                "dead": true,
+                "attackT": 0,
+                "castT": 0.4166666666666652
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "back-camp",
+          "route": {
+            "corners": [
+              [
+                2952,
+                4760
+              ],
+              [
+                2952,
+                4776
+              ],
+              [
+                2824,
+                4776
+              ]
+            ],
+            "steps": 66
+          },
+          "after": {
+            "x": 2823.1361902373405,
+            "y": 4775.973522735473,
+            "hp": 104,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": "休整 河畔野营地",
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 2,
+              "coin": 26,
+              "ink": 8,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab",
+              "seen_goblin",
+              "ring"
+            ],
+            "weapon": "iron_sword",
+            "drops": 1,
+            "kit": {
+              "items": [
+                {
+                  "slot": 1,
+                  "style": "星火甲",
+                  "traits": {
+                    "attack": 1,
+                    "haste": 0,
+                    "critical": 6
+                  },
+                  "rank": 0
+                }
+              ],
+              "marks": 1
+            },
+            "copies": 1,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3133.0277739827698,
+                "y": 4859.384769160887,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3262.18393704708,
+                "y": 4848.5878891556295,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3448,
+                "y": 4808,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        },
+        {
+          "label": "return-resident",
+          "route": {
+            "corners": [
+              [
+                2744,
+                4776
+              ],
+              [
+                2744,
+                4728
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 2744.227695422751,
+            "y": 4726.264893798779,
+            "hp": 104,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": "与 补网人·芮娜 交谈",
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 2,
+              "coin": 26,
+              "ink": 8,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab",
+              "seen_goblin",
+              "ring"
+            ],
+            "weapon": "iron_sword",
+            "drops": 1,
+            "kit": {
+              "items": [
+                {
+                  "slot": 1,
+                  "style": "星火甲",
+                  "traits": {
+                    "attack": 1,
+                    "haste": 0,
+                    "critical": 6
+                  },
+                  "rank": 0
+                }
+              ],
+              "marks": 1
+            },
+            "copies": 1,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3155.0857327187723,
+                "y": 4847.1442506024305,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3266.5947832435695,
+                "y": 4859.689435648051,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3438.786375382667,
+                "y": 4799.326115102483,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          }
+        }
+      ],
+      "fights": [
+        {
+          "i": 0,
+          "before": {
+            "x": 3096.0502387815322,
+            "y": 4827.181487015129,
+            "hp": 150,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0.3666666666666667,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3265.2226476111305,
+                "y": 4852.837652481479,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3441.176604896538,
+                "y": 4804.791503455855,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          },
+          "killed": {
+            "x": 3116.182639288146,
+            "y": 4835.821795102798,
+            "hp": 142,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 1,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true,
+                "attackT": 0.16666666666666674,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3249.5471014732184,
+                "y": 4842.825796845367,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3439.134067474826,
+                "y": 4817.5121217231,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          },
+          "history": [
+            {
+              "a": 0,
+              "hp": 142,
+              "enemyHp": 20,
+              "dead": false,
+              "distance": 34.505785841517586,
+              "potion": 9
+            },
+            {
+              "a": 1,
+              "hp": 142,
+              "enemyHp": 20,
+              "dead": false,
+              "distance": 28.105785841519342,
+              "potion": 9
+            },
+            {
+              "a": 2,
+              "hp": 142,
+              "enemyHp": 20,
+              "dead": false,
+              "distance": 21.705785841519017,
+              "potion": 9
+            },
+            {
+              "a": 3,
+              "hp": 142,
+              "enemyHp": 0,
+              "dead": true,
+              "distance": 10.151852147634056,
+              "potion": 9
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "before": {
+            "x": 3223.9732558724368,
+            "y": 4856.043962942658,
+            "hp": 134,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 1,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true,
+                "attackT": 0.16666666666666674,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3229.3770782982265,
+                "y": 4828.160317225808,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 26,
+                "maxHp": 26,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3445.279362437245,
+                "y": 4809.405747350524,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          },
+          "killed": {
+            "x": 3226.9345757126207,
+            "y": 4835.53268842412,
+            "hp": 134,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 3,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true,
+                "attackT": 0.16666666666666674,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3229.3770782982265,
+                "y": 4828.160317225808,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 26,
+                "dead": true,
+                "attackT": 0.13333333333333341,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3444.4376450979676,
+                "y": 4793.160872578304,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              }
+            ],
+            "blocked": false
+          },
+          "history": [
+            {
+              "a": 0,
+              "hp": 134,
+              "enemyHp": 26,
+              "dead": false,
+              "distance": 22.802446994446413,
+              "potion": 9
+            },
+            {
+              "a": 1,
+              "hp": 134,
+              "enemyHp": 6,
+              "dead": false,
+              "distance": 17.261238848869343,
+              "potion": 9
+            },
+            {
+              "a": 2,
+              "hp": 134,
+              "enemyHp": 0,
+              "dead": true,
+              "distance": 7.766445516862409,
+              "potion": 9
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "before": {
+            "x": 3375.0279815675894,
+            "y": 4809.150240971616,
+            "hp": 119,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 3,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab"
+            ],
+            "weapon": "iron_sword",
+            "drops": null,
+            "copies": null,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3124.466094289493,
+                "y": 4841.690736682682,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 20,
+                "dead": true,
+                "attackT": 0.16666666666666674,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3229.3770782982265,
+                "y": 4828.160317225808,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 26,
+                "dead": true,
+                "attackT": 0.13333333333333341,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3422.850909379526,
+                "y": 4809.581980419613,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 148,
+                "maxHp": 148,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0.3166666666666652
+              }
+            ],
+            "blocked": false
+          },
+          "killed": {
+            "x": 3443.025049318302,
+            "y": 4795.624093812043,
+            "hp": 104,
+            "mp": 65,
+            "maxHp": 175,
+            "mode": "play",
+            "area": "world",
+            "prompt": null,
+            "stage": 4,
+            "items": {
+              "herb": 1,
+              "potion": 9,
+              "gel": 0,
+              "ear": 2,
+              "coin": 26,
+              "ink": 8,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "today_river_netmender",
+              "bond_river_netmender_1",
+              "seen_reed_serpent",
+              "seen_marsh_crab",
+              "seen_goblin",
+              "ring"
+            ],
+            "weapon": "iron_sword",
+            "drops": 1,
+            "kit": {
+              "items": [
+                {
+                  "slot": 1,
+                  "style": "星火甲",
+                  "traits": {
+                    "attack": 1,
+                    "haste": 0,
+                    "critical": 6
+                  },
+                  "rank": 0
+                }
+              ],
+              "marks": 1
+            },
+            "copies": 1,
+            "target": [
+              {
+                "kind": "reed_serpent",
+                "name": "芦苇水蛇",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3122.9270743963652,
+                "y": 4862.65896437167,
+                "homeX": 3144,
+                "homeY": 4856,
+                "hp": 20,
+                "maxHp": 20,
+                "dead": false,
+                "attackT": 0,
+                "castT": 0
+              },
+              {
+                "kind": "marsh_crab",
+                "name": "沼泽蟹",
+                "fieldBoss": null,
+                "elite": false,
+                "x": 3229.3770782982265,
+                "y": 4828.160317225808,
+                "homeX": 3256,
+                "homeY": 4856,
+                "hp": 0,
+                "maxHp": 26,
+                "dead": true,
+                "attackT": 0.13333333333333341,
+                "castT": 0
+              },
+              {
+                "kind": "goblin",
+                "name": "河岸残碑守卫",
+                "fieldBoss": "stone_guardian",
+                "elite": true,
+                "x": 3445.0897695283406,
+                "y": 4811.6755253878,
+                "homeX": 3448,
+                "homeY": 4808,
+                "hp": 0,
+                "maxHp": 148,
+                "dead": true,
+                "attackT": 0,
+                "castT": 0.4166666666666652
+              }
+            ],
+            "blocked": false
+          },
+          "history": [
+            {
+              "a": 0,
+              "hp": 119,
+              "enemyHp": 148,
+              "dead": false,
+              "distance": 39.82487661726415,
+              "potion": 9
+            },
+            {
+              "a": 1,
+              "hp": 119,
+              "enemyHp": 148,
+              "dead": false,
+              "distance": 34.22487661726333,
+              "potion": 9
+            },
+            {
+              "a": 2,
+              "hp": 104,
+              "enemyHp": 148,
+              "dead": false,
+              "distance": 39.22487661726272,
+              "potion": 9
+            },
+            {
+              "a": 3,
+              "hp": 104,
+              "enemyHp": 148,
+              "dead": false,
+              "distance": 33.624876617261904,
+              "potion": 9
+            },
+            {
+              "a": 4,
+              "hp": 104,
+              "enemyHp": 148,
+              "dead": false,
+              "distance": 28.024876617261096,
+              "potion": 9
+            },
+            {
+              "a": 5,
+              "hp": 104,
+              "enemyHp": 148,
+              "dead": false,
+              "distance": 23.224876617260406,
+              "potion": 9
+            },
+            {
+              "a": 6,
+              "hp": 104,
+              "enemyHp": 135,
+              "dead": false,
+              "distance": 23.81436576026859,
+              "potion": 9
+            },
+            {
+              "a": 7,
+              "hp": 104,
+              "enemyHp": 118,
+              "dead": false,
+              "distance": 14.310806211148236,
+              "potion": 9
+            },
+            {
+              "a": 8,
+              "hp": 104,
+              "enemyHp": 105,
+              "dead": false,
+              "distance": 7.900639851971942,
+              "potion": 9
+            },
+            {
+              "a": 9,
+              "hp": 104,
+              "enemyHp": 85,
+              "dead": false,
+              "distance": 4.3816424420833515,
+              "potion": 9
+            },
+            {
+              "a": 10,
+              "hp": 104,
+              "enemyHp": 20,
+              "dead": false,
+              "distance": 4.658727891348082,
+              "potion": 9
+            },
+            {
+              "a": 11,
+              "hp": 104,
+              "enemyHp": 7,
+              "dead": false,
+              "distance": 2.0614105992254745,
+              "potion": 9
+            },
+            {
+              "a": 12,
+              "hp": 104,
+              "enemyHp": 0,
+              "dead": true,
+              "distance": 16.183680829062354,
+              "potion": 9
+            }
+          ]
+        }
+      ],
+      "lines": [
+        "我叫芮娜。过去我在月影湖替小船补网，如今在这儿照看河湾，给南行的旅人留一条干净的线。",
+        "往西到官道，走南面的湿石岔路，就能到河湾钓鱼点。北侧还有旧木箱，打开一个就算帮上了忙。",
+        "累了就去东边河畔营地；那里不用付钱。",
+        "从河畔营地往东南，草岸有芦苇水蛇和沼泽蟹。再往东的荒岗是河岸残碑守卫，和西北遗迹的石像一样会重砸。学会闪避再挑战吧，不必打它；沿原路回营地就好。"
+      ],
+      "final": {
+        "x": 2744.227695422751,
+        "y": 4726.264893798779,
+        "hp": 104,
+        "mp": 65,
+        "maxHp": 175,
+        "mode": "play",
+        "area": "world",
+        "prompt": "与 补网人·芮娜 交谈",
+        "stage": 4,
+        "items": {
+          "herb": 1,
+          "potion": 9,
+          "gel": 0,
+          "ear": 2,
+          "coin": 26,
+          "ink": 8,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [
+          "bond_river_netmender_1",
+          "seen_reed_serpent",
+          "seen_marsh_crab",
+          "seen_goblin",
+          "ring"
+        ],
+        "weapon": "iron_sword",
+        "drops": 1,
+        "kit": {
+          "items": [
+            {
+              "slot": 1,
+              "style": "星火甲",
+              "traits": {
+                "attack": 1,
+                "haste": 0,
+                "critical": 6
+              },
+              "rank": 0
+            }
+          ],
+          "marks": 1
+        },
+        "copies": 1,
+        "target": [
+          {
+            "kind": "reed_serpent",
+            "name": "芦苇水蛇",
+            "fieldBoss": null,
+            "elite": false,
+            "x": 3155.9402970948086,
+            "y": 4846.164597741868,
+            "homeX": 3144,
+            "homeY": 4856,
+            "hp": 20,
+            "maxHp": 20,
+            "dead": false,
+            "attackT": 0,
+            "castT": 0
+          },
+          {
+            "kind": "marsh_crab",
+            "name": "沼泽蟹",
+            "fieldBoss": null,
+            "elite": false,
+            "x": 3267.5733260189595,
+            "y": 4859.35742387942,
+            "homeX": 3256,
+            "homeY": 4856,
+            "hp": 26,
+            "maxHp": 26,
+            "dead": false,
+            "attackT": 0,
+            "castT": 0
+          },
+          {
+            "kind": "goblin",
+            "name": "河岸残碑守卫",
+            "fieldBoss": "stone_guardian",
+            "elite": true,
+            "x": 3438.786375382667,
+            "y": 4799.326115102483,
+            "homeX": 3448,
+            "homeY": 4808,
+            "hp": 148,
+            "maxHp": 148,
+            "dead": false,
+            "attackT": 0,
+            "castT": 0
+          }
+        ],
+        "blocked": false
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

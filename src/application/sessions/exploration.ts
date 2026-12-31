@@ -1,7 +1,7 @@
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
 import {
-  COLOR, INTERIORS,isInteriorId, FOREST_TRAVELER_ID, forestTrailClue, forestTravelerPresentation,
+  COLOR, INTERIORS,isInteriorId, FOREST_TRAVELER_ID, forestTrailClue, forestTravelerPresentation, northTravelerClue,
   POI_BY_ID,
   POI_TOTAL,
   TILE,
@@ -256,7 +256,8 @@ export function createExploration(
     const st = session.poiState(id);
     if (!st.found) session.discoverPoi(def);
     if (forestTraveler(def, st)) return;
-    const trail = forestTrailClue(id, !!session.poiFound.stele_forest?.opened, !!session.poiFound.chest_forest?.opened);
+    const trail = forestTrailClue(id, !!session.poiFound.stele_forest?.opened, !!session.poiFound.chest_forest?.opened)
+      ?? northTravelerClue(id, !!session.poiFound.camp_north?.opened, !!session.poiFound.stele_north?.opened);
     if (trail) {
       session.say(def.name, session.heroPortrait(), [...(st.opened ? [def.doneText] : def.text), ...trail],
         st.opened ? undefined : () => session.resolvePoi(def));

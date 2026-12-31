@@ -1,0 +1,39 @@
+✔ bookbinder is outside the portal activation radius on the original accessible approach in all layouts (244.37225ms)
+✔ no premature spoiler, genuine two choice echoes, missing hidden finale prerequisites and all three locked outcomes (1.059102ms)
+✔ session reads only actual original choice and ending marks; dialogue is optional and side-effect-free (1.959309ms)
+✔ both residents are reachable at the existing dry forecourts, not inside buildings or on POIs (215.227614ms)
+✔ new optional story responds to either route, both orders and two genuine pond outcomes (2.155979ms)
+✔ existing session dialogue reads opened receipts (not only discovered), never grants/spends or rewrites them (1.514563ms)
+✔ Mira distinguishes registration, exact reserve, shortfall and active commission (2.596108ms)
+✔ sales require registration and enough coins, existing gear changes the destination (0.828892ms)
+✔ Geln only offers the side quest once and respects both endings (0.374282ms)
+✔ Aila grants rewrite at one stage and reports current progress afterwards (0.49522ms)
+✔ optional lines append in story order without leaking into later calls (0.336336ms)
+✔ application opens shops immediately, defers purchases and never buys on refusal (3.117657ms)
+✔ Mira settles only after speech and uses the current balance for the top-up (0.67792ms)
+✔ Mira offers the voluntary four-anchor patrol only in epilogue, ready reward is explicit (0.419929ms)
+✔ patrol reward rechecks loss before dialogue settles, then commits two points and flag once (5.292724ms)
+✔ patrol transaction refuses a full points balance and rolls both owners back on a failed settlement (2.379499ms)
+✔ area selection is exclusive and bounds belong to the selected region (2.669483ms)
+✔ gate cancel and failed entry preserve pages and first-page location; successful visits persist and return (70.799561ms)
+✔ legacy/invalid region never relocates a first-page save into a different coordinate space (13.856728ms)
+✔ choice intent cancellation takes precedence over both confirmation inputs (1046.01967ms)
+✔ zero ink and no learned strokes: lamp choice is atomic, final and persisted across return (31.26511ms)
+✔ zero ink and no learned strokes: memory choice is atomic, final and persisted across return (22.68221ms)
+✔ a valley choice is accepted only from v8, completed first-page, actual portal-used saves (4.607633ms)
+✔ north bridge persists a local page mark before replacing actual terrain; failures preserve the visit and history (41.759405ms)
+✔ bridge mark cannot be manufactured through legacy or non-epilogue save migration (8.93316ms)
+✔ valley guard telegraphs once, can be escaped to the safe southern route, and is not re-enrolled by a bridge revision (22.123687ms)
+✔ valley guard defeat is permanent and pays only one explicit local reward; no home combat statistics (18.032164ms)
+✔ valley death releases its guard and preserves previously saved bridge and choice (13.629293ms)
+✔ valley transitions and terrain handles expire with their visit, including a return to the same gate (12.81257ms)
+✔ 八处支线在桥梁两态可达，实杀不结算守卫或一章击杀，读档再战不重复发墨 (236.493435ms)
+✔ 河谷水蛭免伤不吸血，实扣后仅回复四点，受击时序不受地牢计时器影响 (18.117721ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14681.231704

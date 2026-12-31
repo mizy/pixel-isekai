@@ -1,0 +1,73 @@
+{
+  "scope": "one original legal east gate, controlled local daytime start only, actual touch entry, real harvest and current Vera dialogue, complete original east gate return; no artificial witness knowledge; not full old side story",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "gate": "east",
+      "initial": {
+        "x": 2424,
+        "y": 3016,
+        "herb": 0,
+        "count": 0
+      },
+      "before": {
+        "x": 2296.0222648135205,
+        "y": 2975.224390916351,
+        "mode": "play",
+        "herb": 0,
+        "count": 0,
+        "target": "herb_0",
+        "prompt": "采集 月光草",
+        "garden": {
+          "clock": 5.7666666666666515,
+          "vera": {
+            "trust": 0,
+            "facts": []
+          },
+          "nico": {
+            "trust": 0,
+            "facts": []
+          },
+          "timers": {}
+        }
+      },
+      "after": {
+        "x": 2296.0222648135205,
+        "y": 2975.224390916351,
+        "mode": "play",
+        "herb": 1,
+        "count": 1,
+        "prompt": null,
+        "garden": {
+          "clock": 6.283333333333316,
+          "vera": {
+            "trust": 0,
+            "facts": [
+              {
+                "plot": "herb_0",
+                "at": 6.26666666666665,
+                "source": "witness"
+              }
+            ]
+          },
+          "nico": {
+            "trust": 0,
+            "facts": [
+              {
+                "plot": "herb_0",
+                "at": 6.26666666666665,
+                "source": "witness"
+              }
+            ]
+          },
+          "timers": {
+            "herb_0": 23.96666666666667
+          }
+        }
+      },
+      "active": false
+    }
+  ],
+  "errors": []
+}

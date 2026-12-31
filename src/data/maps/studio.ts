@@ -1,5 +1,5 @@
 import { weaponFamily } from '../equipment/weapons';
-import { KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK } from './valley';
+import { KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, type ValleyChoice } from './valley';
 
 export const STUDIO = Object.freeze({
   foyer: Object.freeze({title:'首厅',requires:KNIGHT_MARK,back:'valley'}),
@@ -11,6 +11,25 @@ export const STUDIO = Object.freeze({
     boss:'unfinished_self',x:240,y:126,start:190,hint:'看清临摹起手 · 胜利后走向北侧画布'}),
 } as const);
 export type StudioKey=keyof typeof STUDIO;
+
+// Existing torn_folio decal beside the first room drawing table. Reading it
+// is optional and does not replace either doorway or add a scene transition.
+export const FOYER_FOLIO = Object.freeze({x:90,y:207,radius:23});
+export type FoyerFolioFacts = Readonly<{choice?:ValleyChoice;puppet:boolean;color:boolean;cleared:boolean;ending?:string}>;
+export function foyerFolioLines(f:FoyerFolioFacts):readonly string[]{
+  const first='旧画桌旁的纸稿被翻到卷边，一页画船头的小灯，一页画岸边的名字。纸边的一点蓝色还没有褪尽。';
+  const echo=f.choice==='lamp'?'你认得那团灯色。旁边写着：“只要还有人在赶路，就给他留下看得见的归途。”'
+    : f.choice==='memory'?'你认得纸角的小小蓝旗。旁边写着：“就算船没有回来，那个人的名字也不该从册子里消失。”'
+    : '纸上没有写完最后一句，像是在等待后来的人把它补上。';
+  const progress=f.ending==='studio_home'?'你想起自己已经选择的归乡。合上画册，不等于忘记里面见过的人。'
+    : f.ending==='studio_stay'?'你已经选择留在画中。把纸稿摊平，这一页还可以有新的清晨。'
+    : f.ending==='studio_beyond'?'你已经选择画布之外。画稿边的那块空白，如今看起来不再像终点。'
+    : f.cleared?'你已经走到画室深处。墨迹只剩下最后一笔，要怎么留下它，你仍可以自己决定。'
+    : f.color?'你从深厅回来，才看清纸边的旧颜色：有些被遗忘的事，不是因为它们不值得画。'
+    : f.puppet?'你在展廊见过没有面孔的画偶。纸上那些没画完的脸，忽然像是曾经存在过的人。'
+    : '画稿下半页留着几张尚未完成的脸。你把折起的纸角放平；看不清的地方，留待亲眼去看。';
+  return [first,echo,progress];
+}
 export function studioChallenge(key: Exclude<StudioKey,'foyer'>) {
   const trial = STUDIO[key];
   return { x: key === 'gallery' ? trial.start : trial.x, y: key === 'gallery' ? trial.y : trial.start,

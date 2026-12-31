@@ -1,0 +1,909 @@
+{
+  "scope": "controlled legal old ferry choice starts, old brush/hourglass already known and 568 original acolyte already known; actual optional north terrace approach, candidate two familiar species defeated via touch and actual return to ferry; no new AI, reward type or gate; old baseline verifies no new target present.",
+  "rows": [
+    {
+      "width": 568,
+      "height": 320,
+      "choice": "memory",
+      "known": true,
+      "initial": {
+        "x": 1256,
+        "y": 536,
+        "hp": 150,
+        "mp": 65,
+        "area": "faded-valley",
+        "mode": "play",
+        "prompt": "与摆渡人重逢",
+        "story": "与摆渡人重逢",
+        "stage": 10,
+        "totalKills": 0,
+        "choice": "memory",
+        "bridge": false,
+        "guard": false,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [
+          "seen_brush_imp",
+          "seen_hourglass",
+          "seen_ruin_acolyte"
+        ],
+        "weapon": "iron_sword",
+        "target": [
+          null,
+          null
+        ],
+        "all": [
+          {
+            "kind": "goblin",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 600,
+            "y": 792
+          }
+        ],
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "walks": [
+        {
+          "label": "north-approach",
+          "route": {
+            "corners": [
+              [
+                1224,
+                536
+              ],
+              [
+                1224,
+                408
+              ]
+            ],
+            "steps": 20
+          },
+          "after": {
+            "x": 1223.9560153373257,
+            "y": 404.4103664556951,
+            "hp": 150,
+            "mp": 65,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "totalKills": 0,
+            "choice": "memory",
+            "bridge": false,
+            "guard": false,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "seen_brush_imp",
+              "seen_hourglass",
+              "seen_ruin_acolyte"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null
+            ],
+            "all": [
+              {
+                "kind": "goblin",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 600,
+                "y": 792
+              },
+              {
+                "kind": "hourglass",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1320.7325143797934,
+                "y": 254.31767541769813
+              }
+            ],
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "label": "terrace-south",
+          "route": {
+            "corners": [
+              [
+                1192,
+                408
+              ],
+              [
+                1192,
+                312
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 1191.9932102591915,
+            "y": 313.2307333135622,
+            "hp": 150,
+            "mp": 65,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "totalKills": 0,
+            "choice": "memory",
+            "bridge": false,
+            "guard": false,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "seen_brush_imp",
+              "seen_hourglass",
+              "seen_ruin_acolyte"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null
+            ],
+            "all": [
+              {
+                "kind": "goblin",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 600.2519985447698,
+                "y": 791.8498628031487
+              },
+              {
+                "kind": "hourglass",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1306.9912951089966,
+                "y": 259.70742512339353
+              },
+              {
+                "kind": "brush_imp",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1034.3087812586368,
+                "y": 264.57172096501347
+              }
+            ],
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "label": "terrace-entry",
+          "route": {
+            "corners": [
+              [
+                1192,
+                216
+              ]
+            ],
+            "steps": 12
+          },
+          "after": {
+            "x": 1191.9998862649754,
+            "y": 217.63073354666406,
+            "hp": 150,
+            "mp": 65,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "totalKills": 0,
+            "choice": "memory",
+            "bridge": false,
+            "guard": false,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "seen_brush_imp",
+              "seen_hourglass",
+              "seen_ruin_acolyte"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null
+            ],
+            "all": [
+              {
+                "kind": "goblin",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 588.2083509527076,
+                "y": 803.4476622788341
+              },
+              {
+                "kind": "hourglass",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1305.9063389758967,
+                "y": 256.2820608784054
+              },
+              {
+                "kind": "brush_imp",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1033.3862127981924,
+                "y": 270.4801274706456
+              }
+            ],
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "label": "retreat-south",
+          "route": {
+            "corners": [
+              [
+                1192,
+                312
+              ]
+            ],
+            "steps": 12
+          },
+          "after": {
+            "x": 1191.9999987154183,
+            "y": 311.23073354659647,
+            "hp": 150,
+            "mp": 65,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "totalKills": 0,
+            "choice": "memory",
+            "bridge": false,
+            "guard": false,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "seen_brush_imp",
+              "seen_hourglass",
+              "seen_ruin_acolyte"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null
+            ],
+            "all": [
+              {
+                "kind": "goblin",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 602.600103452114,
+                "y": 795.3365228248919
+              },
+              {
+                "kind": "hourglass",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1321.7009859183352,
+                "y": 238.0441594197792
+              },
+              {
+                "kind": "brush_imp",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1032.3371832572575,
+                "y": 276.9725683554207
+              }
+            ],
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "label": "return-road",
+          "route": {
+            "corners": [
+              [
+                1224,
+                312
+              ],
+              [
+                1224,
+                408
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 1223.9819854524549,
+            "y": 407.130861730145,
+            "hp": 150,
+            "mp": 65,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "totalKills": 0,
+            "choice": "memory",
+            "bridge": false,
+            "guard": false,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "seen_brush_imp",
+              "seen_hourglass",
+              "seen_ruin_acolyte"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null
+            ],
+            "all": [
+              {
+                "kind": "goblin",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 586.3599370352554,
+                "y": 796.4746769236932
+              },
+              {
+                "kind": "hourglass",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1314.430662879762,
+                "y": 242.78951014800387
+              },
+              {
+                "kind": "brush_imp",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1027.3089270826977,
+                "y": 275.6471854511224
+              }
+            ],
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        },
+        {
+          "label": "ferry-return",
+          "route": {
+            "corners": [
+              [
+                1256,
+                408
+              ],
+              [
+                1256,
+                536
+              ]
+            ],
+            "steps": 20
+          },
+          "after": {
+            "x": 1255.9998906435712,
+            "y": 536.3988004596879,
+            "hp": 150,
+            "mp": 65,
+            "area": "faded-valley",
+            "mode": "play",
+            "prompt": "与摆渡人重逢",
+            "story": "与摆渡人重逢",
+            "stage": 10,
+            "totalKills": 0,
+            "choice": "memory",
+            "bridge": false,
+            "guard": false,
+            "items": {
+              "herb": 0,
+              "potion": 9,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "seen_brush_imp",
+              "seen_hourglass",
+              "seen_ruin_acolyte"
+            ],
+            "weapon": "iron_sword",
+            "target": [
+              null,
+              null
+            ],
+            "all": [
+              {
+                "kind": "goblin",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 604.0475649287805,
+                "y": 790.5192879567722
+              },
+              {
+                "kind": "hourglass",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1323.5509768434304,
+                "y": 232.23311901174378
+              },
+              {
+                "kind": "brush_imp",
+                "dead": false,
+                "castT": 0,
+                "attackT": 0,
+                "x": 1025.2708004094222,
+                "y": 281.327616139359
+              }
+            ],
+            "returnPos": {
+              "x": 2952,
+              "y": 2248
+            }
+          }
+        }
+      ],
+      "fights": [],
+      "ferry-before": {
+        "lines": [
+          "原来岸上等我的人，是小时候的我自己。我们从来没有真正告别。",
+          "这张渡口的记忆不再褪色。谢谢你，让我知道这条河曾有归途。",
+          "从渡口往南偏东走，残色台下的断剑可以挑战。沿同一岸路向北就能回来找我；返镇则循石路往西接过河路。",
+          "渡口西南的旧染坊石地上还有画工的账页。想去寻纸鹤和提灯幽灵，可沿南石道东头的石路向东出草坡；并非必经。"
+        ],
+        "before": {
+          "x": 1256,
+          "y": 536,
+          "hp": 150,
+          "mp": 65,
+          "area": "faded-valley",
+          "mode": "play",
+          "prompt": "与摆渡人重逢",
+          "story": "与摆渡人重逢",
+          "stage": 10,
+          "totalKills": 0,
+          "choice": "memory",
+          "bridge": false,
+          "guard": false,
+          "items": {
+            "herb": 0,
+            "potion": 9,
+            "gel": 0,
+            "ear": 0,
+            "coin": 20,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "pages": [
+            "seen_brush_imp",
+            "seen_hourglass",
+            "seen_ruin_acolyte"
+          ],
+          "weapon": "iron_sword",
+          "target": [
+            null,
+            null
+          ],
+          "all": [
+            {
+              "kind": "goblin",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 600,
+              "y": 792
+            }
+          ],
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          }
+        },
+        "after": {
+          "x": 1256,
+          "y": 536,
+          "hp": 150,
+          "mp": 65,
+          "area": "faded-valley",
+          "mode": "play",
+          "prompt": "与摆渡人重逢",
+          "story": "与摆渡人重逢",
+          "stage": 10,
+          "totalKills": 0,
+          "choice": "memory",
+          "bridge": false,
+          "guard": false,
+          "items": {
+            "herb": 0,
+            "potion": 9,
+            "gel": 0,
+            "ear": 0,
+            "coin": 20,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "pages": [
+            "seen_brush_imp",
+            "seen_hourglass",
+            "seen_ruin_acolyte"
+          ],
+          "weapon": "iron_sword",
+          "target": [
+            null,
+            null
+          ],
+          "all": [
+            {
+              "kind": "goblin",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 600,
+              "y": 792
+            }
+          ],
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          }
+        }
+      },
+      "arrival": {
+        "x": 1191.9998862649754,
+        "y": 217.63073354666406,
+        "hp": 150,
+        "mp": 65,
+        "area": "faded-valley",
+        "mode": "play",
+        "prompt": null,
+        "story": null,
+        "stage": 10,
+        "totalKills": 0,
+        "choice": "memory",
+        "bridge": false,
+        "guard": false,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [
+          "seen_brush_imp",
+          "seen_hourglass",
+          "seen_ruin_acolyte"
+        ],
+        "weapon": "iron_sword",
+        "target": [
+          null,
+          null
+        ],
+        "all": [
+          {
+            "kind": "goblin",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 588.2083509527076,
+            "y": 803.4476622788341
+          },
+          {
+            "kind": "hourglass",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 1306.1264363948376,
+            "y": 256.1863680041901
+          },
+          {
+            "kind": "brush_imp",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 1033.3862127981924,
+            "y": 270.4801274706456
+          }
+        ],
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "ferry-after": {
+        "lines": [
+          "原来岸上等我的人，是小时候的我自己。我们从来没有真正告别。",
+          "这张渡口的记忆不再褪色。谢谢你，让我知道这条河曾有归途。",
+          "从渡口往南偏东走，残色台下的断剑可以挑战。沿同一岸路向北就能回来找我；返镇则循石路往西接过河路。",
+          "渡口西南的旧染坊石地上还有画工的账页。想去寻纸鹤和提灯幽灵，可沿南石道东头的石路向东出草坡；并非必经。"
+        ],
+        "before": {
+          "x": 1255.9998906435712,
+          "y": 536.3988004596879,
+          "hp": 150,
+          "mp": 65,
+          "area": "faded-valley",
+          "mode": "play",
+          "prompt": "与摆渡人重逢",
+          "story": "与摆渡人重逢",
+          "stage": 10,
+          "totalKills": 0,
+          "choice": "memory",
+          "bridge": false,
+          "guard": false,
+          "items": {
+            "herb": 0,
+            "potion": 9,
+            "gel": 0,
+            "ear": 0,
+            "coin": 20,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "pages": [
+            "seen_brush_imp",
+            "seen_hourglass",
+            "seen_ruin_acolyte"
+          ],
+          "weapon": "iron_sword",
+          "target": [
+            null,
+            null
+          ],
+          "all": [
+            {
+              "kind": "goblin",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 603.6078028882647,
+              "y": 790.5048191032839
+            },
+            {
+              "kind": "hourglass",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 1323.4961998071583,
+              "y": 231.8773108101839
+            },
+            {
+              "kind": "brush_imp",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 1025.2708004094222,
+              "y": 281.327616139359
+            }
+          ],
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          }
+        },
+        "after": {
+          "x": 1255.9998906435712,
+          "y": 536.3988004596879,
+          "hp": 150,
+          "mp": 65,
+          "area": "faded-valley",
+          "mode": "play",
+          "prompt": "与摆渡人重逢",
+          "story": "与摆渡人重逢",
+          "stage": 10,
+          "totalKills": 0,
+          "choice": "memory",
+          "bridge": false,
+          "guard": false,
+          "items": {
+            "herb": 0,
+            "potion": 9,
+            "gel": 0,
+            "ear": 0,
+            "coin": 20,
+            "ink": 0,
+            "scroll": 0,
+            "crown": 0
+          },
+          "pages": [
+            "seen_brush_imp",
+            "seen_hourglass",
+            "seen_ruin_acolyte"
+          ],
+          "weapon": "iron_sword",
+          "target": [
+            null,
+            null
+          ],
+          "all": [
+            {
+              "kind": "goblin",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 601.2624053388471,
+              "y": 790.4276518846792
+            },
+            {
+              "kind": "hourglass",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 1323.1675375895265,
+              "y": 229.7424616008246
+            },
+            {
+              "kind": "brush_imp",
+              "dead": false,
+              "castT": 0,
+              "attackT": 0,
+              "x": 1025.2708004094222,
+              "y": 281.327616139359
+            }
+          ],
+          "returnPos": {
+            "x": 2952,
+            "y": 2248
+          }
+        }
+      },
+      "final": {
+        "x": 1255.9998906435712,
+        "y": 536.3988004596879,
+        "hp": 150,
+        "mp": 65,
+        "area": "faded-valley",
+        "mode": "play",
+        "prompt": "与摆渡人重逢",
+        "story": "与摆渡人重逢",
+        "stage": 10,
+        "totalKills": 0,
+        "choice": "memory",
+        "bridge": false,
+        "guard": false,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [
+          "seen_brush_imp",
+          "seen_hourglass",
+          "seen_ruin_acolyte"
+        ],
+        "weapon": "iron_sword",
+        "target": [
+          null,
+          null
+        ],
+        "all": [
+          {
+            "kind": "goblin",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 601.2624053388471,
+            "y": 790.4276518846792
+          },
+          {
+            "kind": "hourglass",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 1323.094501541164,
+            "y": 229.26805066541144
+          },
+          {
+            "kind": "brush_imp",
+            "dead": false,
+            "castT": 0,
+            "attackT": 0,
+            "x": 1025.2708004094222,
+            "y": 281.327616139359
+          }
+        ],
+        "returnPos": {
+          "x": 2952,
+          "y": 2248
+        }
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+568 walk original-exterior-door
+568 walk skip-note-north-door
+568 walk gallery-south
+568 walk near-existing-folio
+568 walk leave-folio
+568 walk return-folio
+568 walk original-south-door
+568 exit before {"mode":"play","x":144.17864697209407,"y":216.3650270038411,"slot":0,"room":"foyer","story":"返回河谷","prompt":"返回河谷","door":"valley","targetBlocked":false,"toasts":[],"region":{"id":"faded-valley","x":144.17864697209407,"y":216.3650270038411,"studio":"foyer"}}
+568 exit after-first-touch {"mode":"play","x":1144,"y":776,"slot":0,"room":null,"story":"进入画室首厅","prompt":"进入画室首厅","door":null,"targetBlocked":false,"toasts":[{"text":"失色河谷 · 东岸"}],"region":{"id":"faded-valley","x":1144,"y":776}}
+DOT_OLD_FOYER_WIDTH_PASS 568
+DOT_OLD_FOYER_PASS 1

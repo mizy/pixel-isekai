@@ -2,7 +2,7 @@ import { isGardener } from '../../characters';
 import { dungeonSeal } from '../../quests';
 import { sessionPort } from './ports';
 import { residentCell } from '../../assets';
-import { townWeather, ANCHOR_PATROL_REWARD_POINTS, COLOR } from '../../data';
+import { townWeather, ANCHOR_PATROL_REWARD_POINTS, COLOR, SOUTH_BANK_ENCOUNTER, WEST_MIXED_ENCOUNTER, SOUTH_MEADOW_ENCOUNTER, FOREST_TRAVELER_ID, LAKE_WATCHER, CREEK_BRIDGEKEEPER, moonlit, PORTAL_BOOKBINDER, KNIGHT_MARK, VALLEY_BRIDGE_MARK, VALLEY_GUARD_MARK, studioProgress } from '../../data';
 import { anchorPatrolStatus, ST } from '../../story';
 import type { Change } from '../settlements/settle';
 import { planTownDialogue } from '../../dialogue';
@@ -10,7 +10,7 @@ import { OUTFIT_PRICE, SWORD_PRICE } from './rules';
 import type { PlayState } from './state';
 
 export const townDialoguePort = sessionPort(
-  ['garden', 'pages','hours','assets', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
+  ['garden', 'pages','day','hours','assets', 'poiFound', 'world', 'residents', 'quest', 'player', 'equipment', 'flags', 'hasAdventurerOutfit', 'inventory', 'quests',
     'progression', 'story', 'audio', 'addToast', 'saveNow', 'vitals', 'side', 'items',
     'reconcileProgress', 'capturedStrongholds', 'burst', 'economy', 'grantReward', 'say',
     'gearStatusLine', 'openShop', 'buySwordFromGeln', 'openForge', 'sideGoal',
@@ -56,6 +56,18 @@ export function createTownDialogue(
       outfitPrice: OUTFIT_PRICE,
       side: session.side,
       sideGoal: n.id === 'geln' ? session.sideGoal() : '',
+      bookbinder: n.id === PORTAL_BOOKBINDER.id ? {
+        opened: stage === ST.EPILOGUE && epilogue, crossed: session.quest.portalUsed, choice: session.quest.valleyChoice,
+        bridge: session.pages.has(VALLEY_BRIDGE_MARK), guard: session.pages.has(VALLEY_GUARD_MARK),
+        knight: session.pages.has(KNIGHT_MARK), self: session.pages.has('studio_self'),
+        ending: studioProgress(session.pages.has).ending?.id,
+      } : undefined,
+      creekBridge: n.id===CREEK_BRIDGEKEEPER.id ? {stone:!!session.poiFound?.stele_west?.opened,chest:!!session.poiFound?.chest_west?.opened} : undefined,
+      lakeWatch: n.id===LAKE_WATCHER.id ? {fishing:!!session.poiFound?.fishing_lake?.opened, stone:!!session.poiFound?.stele_lake_return?.opened, moon:session.pages.has('moon'), staff:session.pages.has('staff'), moonOpen:moonlit(session.day,session.hours)} : undefined,
+      forestTraveler: n.id === 'rosa' ? session.poiFound?.[FOREST_TRAVELER_ID]?.travelerOutcome : undefined,
+      westMixedEncounter: n.id === 'roland' && WEST_MIXED_ENCOUNTER.every(spawn => session.world?.monsterSpawns?.some(m => m.tx === spawn.tx && m.tz === spawn.tz && m.kind === spawn.kind)),
+      southRoad: { meadowEncounter: n.id==='south_keeper' && stage>=ST.ANCHORS && SOUTH_MEADOW_ENCOUNTER.every(spawn => session.world?.monsterSpawns?.some(m=>m.tx===spawn.tx&&m.tz===spawn.tz&&m.kind===spawn.kind)), chest: !!session.poiFound?.chest_south?.opened, fishing: !!session.poiFound?.fishing_river?.opened, camp: !!session.poiFound?.camp_south?.opened,
+        encounter: SOUTH_BANK_ENCOUNTER.every(spawn => session.world?.monsterSpawns?.some(m => m.tx === spawn.tx && m.tz === spawn.tz && m.kind === spawn.kind)) },
     });
     if (plan.kind === 'shop') {
       if (!townWeather(session.hours ?? 12).open && n.id === 'balo') {

@@ -344,7 +344,7 @@ test('valley transitions and terrain handles expire with their visit, including 
   assert.deepEqual(restored.visibleTerrainChunks(0, 0, 32, 32), []);
 });
 
-test('六处支线在桥梁两态可达，实杀不结算守卫或一章击杀，读档再战不重复发墨',async t=>{
+test('十处支线在桥梁两态可达，实杀不结算守卫或一章击杀，读档再战不重复发墨',async t=>{
   const {VALLEY_HUNTS}=await load('data');
   const {g,runtime,writes}=setup(t);
   assert.ok(g.enterValley());
@@ -360,11 +360,15 @@ test('六处支线在桥梁两态可达，实杀不结算守卫或一章击杀�
       const x=16*tx+8,y=16*tz+8;
       assert.ok(q.reachable(q.entry.x,q.entry.y,x,y));
       if(repaired)continue;
+      const prior=g.valley.monsters.find(m=>m.kind===kind);
       g.motion.relocate({x,y});
       g.updateValleyGuard(1/60);
       const m=g.valley.monsters.find(m=>m.kind===kind);
       assert.ok(m&&!m.dead,kind);
-      assert.ok(Math.hypot(m.x-x,m.y-y)>48);
+      // Neighboring hunts can already be enrolled during an earlier excursion.
+      // The safe offset is a birth guarantee, not a teleport for an existing actor.
+      if(prior)assert.equal(m,prior);
+      else assert.ok(Math.hypot(m.x-x,m.y-y)>48,kind);
       assert.ok(!q.circleBlocked(m.x,m.y,6));
       runtime.advance(1/60,()=>g.damageMonster(m,99,'sword'));
       assert.ok(m.dead);
@@ -374,17 +378,21 @@ test('六处支线在桥梁两态可达，实杀不结算守卫或一章击杀�
       encounters.push(m);
     }
   }
-  assert.equal(g.valley.monsters.length,7);
-  assert.equal(g.items.ink,ink+10);
+  // Original eight hunts and the original guard remain; two new stone-terrace actors append.
+  assert.equal(g.valley.monsters.length,1+8+2);
+  assert.equal(g.items.ink,ink+13+2+2);
   assert.equal(g.quest.totalKills,quest.totalKills);
   const saved=writes.at(-1);
   g.applySave(normalizeSave(saved));g.mode='play';
   for(const m of encounters)assert.ok(!g.entities.monsterTracked(m));
-  const {kind,tx,tz}=VALLEY_HUNTS[0];
-  g.motion.relocate({x:16*tx+28,y:16*tz+8});g.updateValleyGuard(1/60);
-  const m=g.valley.monsters.find(m=>m.kind===kind);
-  runtime.advance(1/60,()=>g.damageMonster(m,99,'sword'));
-  assert.equal(g.items.ink,ink+10);
+  for(const {kind,tx,tz} of [VALLEY_HUNTS[0],...VALLEY_HUNTS.slice(8)]){
+    g.motion.relocate({x:16*tx+28,y:16*tz+8});g.updateValleyGuard(1/60);
+    const m=g.valley.monsters.find(m=>m.kind===kind);
+    assert.ok(m&&!m.dead,kind);
+    runtime.advance(1/60,()=>g.damageMonster(m,99,'sword'));
+    assert.ok(m.dead,kind);
+    assert.equal(g.items.ink,ink+13+2+2);
+  }
   assert.ok(!g.pages.has('valley_guard_defeated'));
 });
 

@@ -1,0 +1,41 @@
+✔ faceless_puppet 锁距 24，第九列命中一次，边界、走位、穿墙与收势 (21.683102ms)
+✔ chroma_devourer 锁距 36，第九列命中一次，边界、走位、穿墙与收势 (5.967817ms)
+✔ unfinished_self 锁距 24，第九列命中一次，边界、走位、穿墙与收势 (5.215816ms)
+✔ broken_thread_knight 锁距 24，第九列命中一次，边界、走位、穿墙与收势 (11.3833ms)
+✔ moon_water_demon 锁距 24，第九列命中一次，边界、走位、穿墙与收势 (13.607264ms)
+✔ moon_water_demon 锁距 8，第九列命中一次，边界、走位、穿墙与收势 (6.041166ms)
+✔ slime_king 锁距 24，第九列命中一次，边界、走位、穿墙与收势 (5.490523ms)
+✔ stone_guardian 锁距 24，第九列命中一次，边界、走位、穿墙与收势 (4.726224ms)
+✔ stone_guardian 锁距 12，第九列命中一次，边界、走位、穿墙与收势 (4.010094ms)
+✔ 打断、改写和复活清除攻击，普通精英不会自动变成首领 (8.392901ms)
+✔ 野外首领图集独立选图，未交接时使用原图；Canvas 与 WebGPU 同一帧和脚底 (6.713168ms)
+✔ 月影水妖位于湖西，原池塘往西再向北可达，留足侧闪空间 (1137.733791ms)
+✔ 残线骑士锁斜线，架势只挡正面，侧面和背后全伤，剑路两边与剑尖闭合 (2192.064916ms)
+✔ 残线骑士普通横移安全输入的相邻固定步，直退须离开剑尖 (2.087244ms)
+✔ 骑士的挡击和侧背受创复用普攻结算，取整不误判，技能不冒充，出剑步不变 (1723.243275ms)
+✔ 出剑、改写、眩晕、死亡清除骑士架势受击，失败的扣血不会创建动作 (889.328789ms)
+✔ 河谷两桥态下断剑往返与四向试战场，常规半径 5 与存档余量 6 均可走 (1366.522825ms)
+✔ 守卫锁首次位置，山贼前段追踪后锁，巨哥布林范围和恢复独立 (156.56669ms)
+✔ river lodge is a real closed house in all map layouts, only one physical footprint (107.064668ms)
+✔ actual fishing/camp/chest endpoints and original bridge remain reachable, dry lanes connect (20.152106ms)
+✔ new footprint 30 center and six edge old save landing samples stay legal within 64px (6.560599ms)
+✔ placement transaction rejects blocked pad/lane/structure, non-dry, broken existing POI or main road without partial effects (1.915811ms)
+✔ six ground decorations are only added if the actual lodge exists, not fake collision or interaction (0.833512ms)
+✔ optional south bank pocket adds three existing profiles outside the original route and keeps original boss (309.510515ms)
+✔ new named encounter reuses existing creatures and exact guardian stats, no new behavior or loot (1.083691ms)
+✔ both residents are reachable at the existing dry forecourts, not inside buildings or on POIs (176.26545ms)
+✔ new optional story responds to either route, both orders and two genuine pond outcomes (5.565073ms)
+✔ existing session dialogue reads opened receipts (not only discovered), never grants/spends or rewrites them (2.491241ms)
+✔ both closed wayside buildings and clear street network make the same physical station in three layouts (166.413965ms)
+✔ 44 covered centers and 12 boundary save samples recover to old connected ground within 64px (8.180047ms)
+✔ station placement is transactional: protected road, original occupied dry land, building, pad or paths reject all new work (3.113871ms)
+✔ two native low silhouettes at the real house footprints, closed doors and no out-of-bounds draw jobs (1.36725ms)
+✔ four flat working-pad marks only appear when both real buildings exist, no new interactive collision (0.748055ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16615.579869

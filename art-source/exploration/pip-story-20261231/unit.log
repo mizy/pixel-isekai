@@ -1,0 +1,26 @@
+✔ both residents are reachable at the existing dry forecourts, not inside buildings or on POIs (154.666051ms)
+✔ new optional story responds to either route, both orders and two genuine pond outcomes (1.795108ms)
+✔ existing session dialogue reads opened receipts (not only discovered), never grants/spends or rewrites them (1.323867ms)
+✔ garden content explains touch controls and that an optional appointment need not require leaving the garden (1.430654ms)
+✔ Mira distinguishes registration, exact reserve, shortfall and active commission (0.719914ms)
+✔ sales require registration and enough coins, existing gear changes the destination (0.307014ms)
+✔ Geln only offers the side quest once and respects both endings (0.237341ms)
+✔ Aila grants rewrite at one stage and reports current progress afterwards (0.269689ms)
+✔ optional lines append in story order without leaking into later calls (0.382385ms)
+✔ application opens shops immediately, defers purchases and never buys on refusal (11.608831ms)
+✔ Mira settles only after speech and uses the current balance for the top-up (10.122709ms)
+✔ Mira offers the voluntary four-anchor patrol only in epilogue, ready reward is explicit (3.962597ms)
+✔ patrol reward rechecks loss before dialogue settles, then commits two points and flag once (24.908551ms)
+✔ patrol transaction refuses a full points balance and rolls both owners back on a failed settlement (94.272436ms)
+✔ Pip remembers the old boat differently only after the actual pond outcome, with no new settlement (6.369877ms)
+✔ returning traveler gives distinct original decision echoes and preserves legacy ambiguity (1.219874ms)
+✔ old nearest gate still determines presence; exact original moon-route line survives, no reward, cost or state mutation (3.099292ms)
+✔ Rosa reflects returned or waiting traveler only in the existing epilogue while retaining the original soup action (0.929434ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4108.424333

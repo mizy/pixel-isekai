@@ -1,5 +1,5 @@
 import { anchorPatrolStatus, ST } from '../story';
-import { ANCHOR_PATROL_REWARD_POINTS, STRONGHOLDS, TOWN_DIALOGUE as text } from '../data';
+import { ANCHOR_PATROL_REWARD_POINTS, STRONGHOLDS, TOWN_DIALOGUE as text, southRoadDialogue, PORTAL_BOOKBINDER, bookbinderDialogue, type BookbinderFacts, LAKE_WATCHER, lakeWatchDialogue, type LakeWatchFacts, CREEK_BRIDGEKEEPER, creekBridgeDialogue, type CreekBridgeFacts, travelerTavernLine, type ForestTravelerOutcome, type SouthRoadFacts } from '../data';
 
 export type TownDialogueFacts = Readonly<{
   stage: number;
@@ -20,6 +20,12 @@ export type TownDialogueFacts = Readonly<{
   outfitPrice: number;
   side: string;
   sideGoal: string;
+  southRoad?: Omit<SouthRoadFacts, 'side'>;
+  bookbinder?: BookbinderFacts;
+  westMixedEncounter?: boolean;
+  forestTraveler?: ForestTravelerOutcome;
+  lakeWatch?: LakeWatchFacts;
+  creekBridge?: CreekBridgeFacts;
 }>;
 
 type AfterDialogue =
@@ -45,6 +51,11 @@ function speak(lines: readonly string[], after: AfterDialogue | null = null): To
 
 export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDialoguePlan {
   const { stage, epilogue: ep } = facts;
+  if (id === CREEK_BRIDGEKEEPER.id) return speak(creekBridgeDialogue(facts.creekBridge ?? {stone:false,chest:false}));
+  if (id === LAKE_WATCHER.id) return speak(lakeWatchDialogue(facts.lakeWatch ?? {fishing:false,stone:false,moon:false,staff:false,moonOpen:false}));
+  if (id === PORTAL_BOOKBINDER.id) return speak(bookbinderDialogue(facts.bookbinder ?? {opened:false,crossed:false,bridge:false,guard:false,knight:false,self:false}));
+  const road = southRoadDialogue(id, { chest: false, fishing: false, camp: false, ...facts.southRoad, side: facts.side });
+  if (road) return speak(road);
   switch (id) {
     case 'mira': {
       if (stage === ST.WAKE) {
@@ -80,7 +91,7 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
         });
         if (patrol === 'active') lines.push(
           `还有一件可选的巡守委托：同时为四处墨锚落墨（当前 ${facts.captured}/${STRONGHOLDS.length}），让每条路都有落脚点。`,
-          `占齐后回来找我，领 ${ANCHOR_PATROL_REWARD_POINTS} 技能点。你可以自由探索，也可以不接；下一页还没画出来。`,
+          `占齐后回来找我，领 ${ANCHOR_PATROL_REWARD_POINTS} 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。`,
         );
         if (patrol === 'ready') return speak([...lines,
           `四处墨锚都亮了！这是巡守委托的报酬：${ANCHOR_PATROL_REWARD_POINTS} 技能点。`,
@@ -103,6 +114,7 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
       lines.push(text.rolandControls);
       if (stage >= ST.ANCHORS)
         lines.push(text.rolandAnchors);
+      if (stage >= ST.ANCHORS && facts.westMixedEncounter) lines.push(text.rolandWestPatrol);
       if (ep) lines.push(text.rolandEpilogue);
       return speak(lines);
     }
@@ -145,7 +157,11 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
       const lines = [...text.rosaWelcome];
       if (facts.firstPageFinalized)
         lines.push(text.rosaDone);
-      if (ep) lines.push(text.rosaEpilogue);
+      if (ep) {
+        lines.push(text.rosaEpilogue);
+        const traveler=travelerTavernLine(facts.forestTraveler);
+        if(traveler)lines.push(traveler);
+      }
       return speak(lines, 'restore');
     }
     case 'luna': {
@@ -201,6 +217,8 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
     }
     case 'pip': {
       const lines = [...text.pipWelcome];
+      if (facts.side === 'lit') lines.push(...text.pipLit);
+      if (facts.side === 'engraved') lines.push(...text.pipEngraved);
       if (ep) lines.push(text.pipEpilogue);
       return speak(lines);
     }

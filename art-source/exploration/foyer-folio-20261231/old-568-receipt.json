@@ -1,0 +1,449 @@
+{
+  "scope": "C-N05 built baseline: controlled legal old choice/knight and one old locked-ending start; true touch original studio door, gallery and return; existing folio is not interactive, then original valley exit; same items, pages, and kills.",
+  "rows": [
+    {
+      "width": 568,
+      "height": 320,
+      "choice": "memory",
+      "initial": {
+        "x": 1144,
+        "y": 808,
+        "hp": 150,
+        "mode": "play",
+        "area": "faded-valley",
+        "room": null,
+        "prompt": null,
+        "story": null,
+        "stage": 10,
+        "choice": "memory",
+        "items": {
+          "herb": 0,
+          "potion": 3,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "studio_stay"
+        ],
+        "totalKills": 0,
+        "monsters": 1
+      },
+      "walks": [
+        {
+          "label": "original-exterior-door",
+          "route": {
+            "corners": [
+              [
+                1144,
+                776
+              ]
+            ],
+            "steps": 8
+          },
+          "after": {
+            "x": 1144,
+            "y": 777.2000000000018,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": null,
+            "prompt": "进入画室首厅",
+            "story": "进入画室首厅",
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 1
+          }
+        },
+        {
+          "label": "skip-note-north-door",
+          "route": {
+            "corners": [
+              [
+                144,
+                88
+              ]
+            ],
+            "steps": 29
+          },
+          "after": {
+            "x": 144,
+            "y": 89.19999999999888,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": "foyer",
+            "prompt": "进入展廊",
+            "story": "进入展廊",
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 0
+          }
+        },
+        {
+          "label": "gallery-south",
+          "route": {
+            "corners": [
+              [
+                112,
+                232
+              ]
+            ],
+            "steps": 6
+          },
+          "after": {
+            "x": 112,
+            "y": 230.40000000000032,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": "gallery",
+            "prompt": "进入画室首厅",
+            "story": "进入画室首厅",
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 0
+          }
+        },
+        {
+          "label": "near-existing-folio",
+          "route": {
+            "corners": [
+              [
+                124,
+                108
+              ],
+              [
+                124,
+                196
+              ],
+              [
+                92,
+                196
+              ],
+              [
+                92,
+                208
+              ]
+            ],
+            "steps": 38
+          },
+          "after": {
+            "x": 92.02157549023278,
+            "y": 207.54105194688302,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": "foyer",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 0
+          }
+        },
+        {
+          "label": "leave-folio",
+          "route": {
+            "corners": [
+              [
+                144,
+                208
+              ],
+              [
+                144,
+                196
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 144.07619057737563,
+            "y": 196.52144556068342,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": "foyer",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 0
+          }
+        },
+        {
+          "label": "return-folio",
+          "route": {
+            "corners": [
+              [
+                92,
+                196
+              ],
+              [
+                92,
+                208
+              ]
+            ],
+            "steps": 16
+          },
+          "after": {
+            "x": 91.58761003075224,
+            "y": 212.32117124487615,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": "foyer",
+            "prompt": null,
+            "story": null,
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 0
+          }
+        },
+        {
+          "label": "original-south-door",
+          "route": {
+            "corners": [
+              [
+                144,
+                212
+              ],
+              [
+                144,
+                216
+              ]
+            ],
+            "steps": 14
+          },
+          "after": {
+            "x": 144.17864697209407,
+            "y": 216.3650270038411,
+            "hp": 150,
+            "mode": "play",
+            "area": "faded-valley",
+            "room": "foyer",
+            "prompt": "返回河谷",
+            "story": "返回河谷",
+            "stage": 10,
+            "choice": "memory",
+            "items": {
+              "herb": 0,
+              "potion": 3,
+              "gel": 0,
+              "ear": 0,
+              "coin": 20,
+              "ink": 0,
+              "scroll": 0,
+              "crown": 0
+            },
+            "pages": [
+              "valley_knight_defeated",
+              "studio_puppet",
+              "studio_color",
+              "studio_self",
+              "studio_stay"
+            ],
+            "totalKills": 0,
+            "monsters": 0
+          }
+        }
+      ],
+      "dialogs": [],
+      "exitDiagnostics": [
+        {
+          "label": "before",
+          "status": {
+            "mode": "play",
+            "x": 144.17864697209407,
+            "y": 216.3650270038411,
+            "slot": 0,
+            "room": "foyer",
+            "story": "返回河谷",
+            "prompt": "返回河谷",
+            "door": "valley",
+            "targetBlocked": false,
+            "toasts": [],
+            "region": {
+              "id": "faded-valley",
+              "x": 144.17864697209407,
+              "y": 216.3650270038411,
+              "studio": "foyer"
+            }
+          }
+        },
+        {
+          "label": "after-first-touch",
+          "status": {
+            "mode": "play",
+            "x": 1144,
+            "y": 776,
+            "slot": 0,
+            "room": null,
+            "story": "进入画室首厅",
+            "prompt": "进入画室首厅",
+            "door": null,
+            "targetBlocked": false,
+            "toasts": [
+              {
+                "text": "失色河谷 · 东岸"
+              }
+            ],
+            "region": {
+              "id": "faded-valley",
+              "x": 1144,
+              "y": 776
+            }
+          }
+        }
+      ],
+      "final": {
+        "x": 1144,
+        "y": 776,
+        "hp": 150,
+        "mode": "play",
+        "area": "faded-valley",
+        "room": null,
+        "prompt": "进入画室首厅",
+        "story": "进入画室首厅",
+        "stage": 10,
+        "choice": "memory",
+        "items": {
+          "herb": 0,
+          "potion": 3,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "studio_stay"
+        ],
+        "totalKills": 0,
+        "monsters": 1
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}
