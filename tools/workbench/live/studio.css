@@ -467,7 +467,7 @@ summary {
     font-size: 14px;
   }
   #bar em {
-    display: none;
+    font-size: 12px;
   }
 }
 @media (max-width: 510px) {
@@ -478,3 +478,20 @@ summary {
     max-height: 160px;
   }
 }
+
+#portrait {
+  object-fit: contain;
+  background: #243550;
+  border-radius: 8px;
+}
+#library details button {
+  overflow-wrap: anywhere;
+}
+#facts {
+  margin: 8px 0 14px;
+  line-height: 1.65;
+}
+#library details button[aria-current='true'] {
+  color: #a9ffe4;
+}
+#library button[data-pending=true]::after { content:"待审"; color:#ffcf86; margin-left:.5em; font-size:.8em }

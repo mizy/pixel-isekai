@@ -8,12 +8,15 @@ export type KitItem = Readonly<{slot:number; style:KitStyle; traits:ForgeTraits;
 export type Kit = Readonly<{items:readonly KitItem[]; marks:number; armor?:number; ring?:number}>;
 export const EMPTY_KIT: Kit = Object.freeze({items:Object.freeze([]),marks:0});
 export const KIT_COST = Object.freeze({craft:8, upgrade:6, gel:2, salvage:1, markLimit:999});
-export const armorStyle = (style:KitStyle) => style.endsWith('甲');
-
-// Save keys 甲/戒 and armor/ring predate the clothing slots. Keep old saves lossless.
-export function clothingName(style:KitStyle){
-  return style.slice(0,-1)+(armorStyle(style)?'衣':'裤');
-}
+// Stable IDs for independent clothes. The old kit style and save slots stay readable.
+export const garments = Object.freeze({
+  银鬃甲: Object.freeze({ id:'silver-coat', slot:'coat', tone:'silver', name:'银鬃衣' }),
+  银鬃戒: Object.freeze({ id:'silver-trousers', slot:'trousers', tone:'silver', name:'银鬃裤' }),
+  星火甲: Object.freeze({ id:'ember-coat', slot:'coat', tone:'ember', name:'星火衣' }),
+  星火戒: Object.freeze({ id:'ember-trousers', slot:'trousers', tone:'ember', name:'星火裤' }),
+} as const satisfies Record<KitStyle, { id:string; slot:'coat'|'trousers'; tone:GarmentTone; name:string }>);
+export const armorStyle = (style:KitStyle) => garments[style]?.slot === 'coat';
+export function clothingName(style:KitStyle){ return garments[style].name; }
 
 export function readKit(raw:unknown):Kit|undefined {
   if(!raw||typeof raw!=='object')return;
@@ -46,7 +49,7 @@ export type ClothingLook = Readonly<{ coat?: GarmentTone; trousers?: GarmentTone
 export function clothingLook(kit?: Kit): ClothingLook | undefined {
   if (!kit?.armor && !kit?.ring) return;
   function tone(item?: KitItem) {
-    if (item) return item.style.startsWith('银鬃') ? 'silver' as const : 'ember' as const;
+    if (item) return garments[item.style].tone;
   }
   return {
     coat: tone(kit.items.find(i => i.slot === kit.armor && armorStyle(i.style))),

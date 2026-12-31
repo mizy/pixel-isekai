@@ -54,3 +54,7 @@
 ## 第二页终态
 
 同一 `createQuests` 私有进度拥有可选 `valleyChoice`（lamp 或 memory），只在后日谈、已访问传送门且不存在已选值时接受一次命令。无独立完成 bool；任务、画面、对话、休息资格均派生自此事实。application 在稳定时刻先保存未来快照再通过唯一 owner 提交（同步，无中间异步业务步骤），取消/存储失败不提交，合法老档不默认已选，选择后的读取恢复同一终态。
+
+## 工厂预览调用
+
+sideRoute(config) 拷贝并验证节点，返回 step(id) 只读查询和 advance(id,event,stage) 纯计算。预览实例持有当前节点。前置失败或终点重复输入均不推进，不写存档、不发奖励。 [调用样例与反例](../../../tools/workbench/submissions.md)

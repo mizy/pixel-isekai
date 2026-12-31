@@ -10,6 +10,12 @@ export interface FramePose {
   readonly swordForm?: 'crescent';
   starStaff?: 'fire'|'ice';
   clothing?: import('../../data').ClothingLook;
+  // Render-only overrides, in production atlas pixels. Omitted parts keep their base art.
+  wardrobe?: Readonly<Record<number, Readonly<{
+    source: HTMLImageElement; x:number; y:number; width:number; height:number;
+    pivotX:number; pivotY:number;
+  }>>>;
+  heldArt?: Readonly<{ source: HTMLImageElement; density?: number; part: import('../../assets').HumanoidPart }>;
   sprint?: boolean;
   // Caller owns guard engagement and dodge progress. Neither changes combat state.
   defense?: Readonly<{ kind: 'guard' | 'dodge'; progress: number }>;

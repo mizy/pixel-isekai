@@ -1,4 +1,7 @@
-import { entries, keyOf, category, assetTitle, looks } from './library.js';
+import { joinCandidates } from './projects.js';
+import { domainPlayers } from './domains.js';
+import { entries, keyOf, category, assetTitle } from './library.js';
+import { official } from './official.js';
 import { catalog, asset } from '../catalog.mjs';
 import { data, controls } from './controls.js';
 import { visual } from './visual.js';
@@ -44,7 +47,7 @@ function actions(parent, text, detail, fn, selected) {
   parent.append(button);
 }
 const title = (f, value) => f.labels[f.values.indexOf(value)] ?? value;
-const outfit = {};
+const outfit = { cell: 0, coat: 'base', trousers: 'base', coatName: '默认上衣', trousersName: '默认长裤' };
 const folded = new Set();
 const match = (text) => text.toLowerCase().includes($('filter').value.trim().toLowerCase());
 function home() {
@@ -59,7 +62,7 @@ function home() {
       desc = document.createElement('span');
     em.textContent = records.length + ' 项资产';
     name.textContent = f.label + '工厂　↗';
-    desc.textContent = [...new Set(records.map((r) => assetTitle(f, r)))].join(' · ') || f.title;
+    desc.textContent = [...records.slice(0, 5).map((r) => assetTitle(f, r))].join(' · ') || f.title;
     a.append(em, name, desc);
   }
 }
@@ -88,20 +91,24 @@ function list() {
       groups.set(group, branch);
     }
     const leaf = document.createElement('button');
+    leaf.dataset.source = row.preview ? 'candidate' : row.builtin ? 'game' : 'archive';
     leaf.textContent = name;
+    if(records.some(r=>r.preview)){
+      leaf.dataset.pending='true';
+    }
     leaf.dataset.key = key;
     leaf.setAttribute('aria-current', String(active === key));
     leaf.onclick = () => show(row);
     groups.get(group).append(leaf);
   }
   if (!library.children.length) library.textContent = '没有匹配的资产';
-  const selected = rows.filter((r) => keyOf(r) === active);
+  const selected = rows.filter((r) => (!r.builtin || r.preview) && keyOf(r) === active);
   $('versions').hidden = !selected.length;
   $('history').replaceChildren(
     ...selected.map(
       (r) =>
         new Option(
-          (r.ok ? '' : '失败 · ') +
+          r.preview ? r.variant+' · '+r.version : (r.ok ? '' : '失败 · ') +
             (id === 'actor' ? asset(r).group : title(factory, r.value)) +
             ' · ' +
             r.run,
@@ -109,18 +116,29 @@ function list() {
         ),
     ),
   );
+  const original = rows.find((r) => r.builtin && !r.preview && keyOf(r) === active);
+  if (original) $('history').prepend(new Option('当前游戏资源', original.run));
   if (current) $('history').value = current.run;
-  if (id === 'actor' && active) {
-    const types = [...new Set(selected.filter((r) => r.ok).map((r) => r.value))];
-    $('groups').replaceChildren(...types.map((v) => new Option(asset({ id, value: v }).group, v)));
-    $('groups').value = current.value;
-    $('groups').hidden = types.length < 2;
+  $('groups').hidden = true;
+  if (active && (id === 'actor' || selected.some(r=>r.preview))) {
+    const types = new Map();
+    for (const r of rows.filter((r) => r.ok && keyOf(r) === active)) {
+      const code = r.builtin ? r.run : r.value;
+      if (!types.has(code))
+        types.set(
+          code,
+          r.preview ? r.variant+' · '+r.version : r.builtin ? (r.value === 'hero-sword' ? '铁剑三连击' : id==='actor'?'游戏动作':'游戏资源') : asset(r).group + ' · 工程',
+        );
+    }
+    $('groups').replaceChildren(...Array.from(types, ([v, name]) => new Option(name, v)));
+    $('groups').value = current.builtin ? current.run : current.value;
+    $('groups').hidden = types.size < 2;
   }
   for (const r of selected) {
-    const date = new Date(r.time).toLocaleString('zh-CN', { hour12: false });
+    const date = r.preview ? '候选' : new Date(r.time).toLocaleString('zh-CN', { hour12: false });
     actions(
       runs,
-      (r.ok ? '' : '失败 · ') + title(factory, r.value),
+      r.preview ? r.variant : (r.ok ? '' : '失败 · ') + title(factory, r.value),
       date + '　' + r.run,
       () => show(r),
       r.run === current?.run,
@@ -149,6 +167,17 @@ async function show(row) {
   $('controls').replaceChildren();
   $('hint').textContent = '正在读取资产…';
   $('name').textContent = assetTitle(factory, row);
+  const master = rows.find((r) => r.builtin && keyOf(r) === keyOf(row));
+  $('portrait').hidden = !master?.portrait;
+  if (master?.portrait) {
+    const path = '/assets/ai/portraits-hd/' + master.portrait + '.png';
+    $('portrait').src = window.studioFiles?.[path] ?? path;
+  }
+  const w = master?.weapon;
+  $('facts').textContent = w
+    ? w.desc + ' · 攻击 +' + w.atkBonus + ' · 攻速 ×' + w.speed
+    : (master?.outfit?.desc ?? '');
+  $('facts').hidden = !$('facts').textContent;
   $('practice').disabled = true;
 
   $('history').value = row.run;
@@ -173,20 +202,31 @@ async function show(row) {
     const panel = document.createDocumentFragment();
     const ui = controls(panel);
     if (request !== serial) return;
-    if (id === 'dress') {
-      if (!row.slot || row.slot === 'coat') outfit.coat = row.value;
-      if (!row.slot || row.slot === 'trousers') outfit.trousers = row.value;
-      if (row.slot) $('name').textContent = looks[outfit.coat] + '上衣 · ' + looks[outfit.trousers] + '长裤';
+    if (id === 'dress' && row.preview?.kind!=='project') {
+      if (!row.slot) {
+        delete outfit.coatArt; delete outfit.trousersArt;
+        outfit.cell = row.cell ?? 0;
+        outfit.coat = outfit.trousers = row.outfit ? 'base' : row.value;
+        outfit.coatName = '默认上衣';
+        outfit.trousersName = '默认长裤';
+        for (const piece of rows.filter((r) => r.slot && r.value === outfit.coat))
+          outfit[piece.slot + 'Name'] = piece.name;
+      } else {
+        outfit[row.slot+'Art']=row.preview;
+        outfit[row.slot] = row.preview ? 'base' : row.value;
+        outfit[row.slot + 'Name'] = row.name;
+        $('name').textContent = [outfit.coatName, outfit.trousersName].filter(Boolean).join(' · ');
+      }
     }
-    const instance = await (labs[id] ?? visual)(d, ui, rows, outfit);
+    const instance = await (row.preview && !['effect','quest'].includes(row.preview.kind) ? visual : (row.builtin ? domainPlayers[id] : labs[id]) ?? visual)(d, ui, d.room ? d.motions : rows, outfit);
     if (serial !== request) return;
     $('controls').replaceChildren(panel);
     $('hint').textContent = '';
-    $('mode').textContent = instance.source ?? '实时渲染';
+    $('mode').textContent = (row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
     $('tip').hidden = !$('direction');
     $('transport').hidden = !instance.duration;
     player = instance;
-    $('practice').disabled = false;
+    $('practice').disabled = !!row.preview && (!instance.drawClip || !instance.clips?.length);
     dirty = true;
   } catch (e) {
     if (request === serial) error(e);
@@ -240,11 +280,12 @@ $('big').onpointerdown = (e) => {
     const keys = pick.dataset.views.split(',');
     pick.value = pick.value
       ? ''
-      : (keys[(Math.floor(y * 2) * keys.length) / 2 + Math.floor((x * keys.length) / 2)] ?? '');
+      : (keys[(Math.floor(y * 2) * Math.ceil(keys.length/2)) + Math.floor(x * Math.ceil(keys.length/2))] ?? '');
   } else player.point?.(x * 540, y * 340);
   dirty = true;
 };
-$('groups').onchange = () => show(rows.find((r) => r.ok && r.value === $('groups').value));
+$('groups').onchange = () =>
+  show(rows.find((r) => r.ok && (r.builtin ? r.run : r.value) === $('groups').value));
 $('history').onchange = () => show(rows.find((r) => r.run === $('history').value));
 const held = new Set();
 window.addEventListener('blur', () => held.clear());
@@ -273,11 +314,26 @@ window.addEventListener('keydown', (e) => {
   dirty = true;
 });
 async function refresh(key) {
-  rows = (await data('/history')).filter((r) => !factory || r.id === id);
+  const base = (factory ? [factory] : factories).flatMap(f=>official(f.id));
+  const imports=offline ? {items:[],errors:[]} : await data('/submissions');
+  $('status').textContent=imports.errors.join(' · ');
+  const candidates=joinCandidates(base, imports.items.filter(r=>!factory || r.id===id));
+  for (const room of base.filter(r=>r.room))
+    room.motions=joinCandidates(room.cast, imports.items.filter(r=>r.preview.kind==='motions'));
+  rows = [
+    ...base, ...candidates,
+    ...(await data('/history')).filter((r) => !factory || r.id === id),
+  ];
   const ok = rows.filter((r) => r.ok);
   if (!factory) return home();
   const items = entries(factory, rows);
-  $('total').textContent = items.length + (id === 'actor' ? ' 个角色' : ' 项资产');
+  $('total').textContent =
+    id === 'dress'
+      ? items.filter((r) => r.outfit || r.style || r.preview).length +
+        ' 项装备 · ' +
+        items.filter((r) => r.category === '试穿组合').length +
+        ' 种组合'
+      : items.length + (id === 'actor' ? ' 个角色' : ' 项资产');
   const row =
     rows.find((r) => r.run === key) ??
     items.find((r) => r.run === key) ??
@@ -308,6 +364,10 @@ async function init() {
     }
     requestAnimationFrame(frame);
   }
+  if (!offline && factory) window.addEventListener('hashchange',()=>{
+    if (document.body.classList.contains('playing')) $('practice').click();
+    refresh(location.hash.slice(1)).catch(error);
+  });
   await refresh(hash);
   if (id === 'actor' && hash === 'practice') $('practice').click();
 }

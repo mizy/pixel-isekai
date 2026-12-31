@@ -8,7 +8,7 @@ import { rigView, sampleRigKey } from './tracks';
 
 type Point = Readonly<{ x: number; y: number }>;
 type Node = Point & Readonly<{ rotation: number; bone: CreatureRig['views']['down'][number] }>;
-export type CreaturePose = Readonly<{ clip: string; frame: number; dir: Dir; target?: Point; hiltTurn?: number }>;
+export type CreaturePose = Readonly<{ clip: string; frame: number; dir: Dir; diagonal?: 'se' | 'ne'; target?: Point; hiltTurn?: number }>;
 const rad = Math.PI / 180;
 
 // The right-hand grip points along the authored facing at contact. Keep the
@@ -20,18 +20,34 @@ function thrustTurn(angle: number, dir: Dir, remaining: number) {
   return Math.atan2(Math.sin(delta), Math.cos(delta)) * t * t * (3 - 2 * t);
 }
 
+// West-facing takes may have their own layer order and corrections.
+function creatureView(rig: CreatureRig, pose: CreaturePose) {
+  const side = rigView(pose.dir);
+  const diagonal = side==='right' && pose.diagonal;
+  if (diagonal) {
+    const west = diagonal==='se' ? 'sw' : 'nw';
+    if (pose.dir==='left' && rig.views[west]) return west;
+    if (rig.views[diagonal]) return diagonal;
+  }
+  return side;
+}
+
+function mirrorView(view: ReturnType<typeof creatureView>, pose: CreaturePose) {
+  return pose.dir==='left' && view!=='nw' && view!=='sw';
+}
+
 // The root is always at the feet, including while hovering. Work in canonical
 // right-facing coordinates, then mirror the entire hierarchy exactly once.
 export function sampleCreature(rig: CreatureRig, pose: CreaturePose) {
   const clip = rig.clips.find((c) => c.id === pose.clip);
   if (!clip) throw Error('Missing motion ' + pose.clip);
-  const view = rigView(pose.dir),
-    sign = pose.dir === 'left' ? -1 : 1;
+  const view = creatureView(rig,pose),
+    sign = mirrorView(view,pose) ? -1 : 1;
   const nodes = new Map<string, Node>();
   const reach = rig.reach;
   let elbow = 0,
     blend = 0;
-  for (const b of rig.views[view]) {
+  for (const b of rig.views[view]!) {
     const parent = b.parent === null ? undefined : nodes.get(b.parent);
     if (b.parent !== null && !parent) throw Error('Missing parent ' + b.parent);
     const shared = sampleRigKey(clip, b.id, pose.frame);
@@ -74,6 +90,7 @@ export function sampleCreature(rig: CreatureRig, pose: CreaturePose) {
 }
 
 export function creatureLayers(rig: CreatureRig, pose: CreaturePose, nodes = sampleCreature(rig, pose)) {
+  const mirror = mirrorView(creatureView(rig,pose),pose);
   return nodes.flatMap((n) => {
     if (!n.bone.part) return [];
     const part = rig.parts[n.bone.part];
@@ -84,7 +101,7 @@ export function creatureLayers(rig: CreatureRig, pose: CreaturePose, nodes = sam
         y: n.y,
         rotation: n.rotation,
         part,
-        mirrorX: !!n.bone.flip !== (pose.dir === 'left'),
+        mirrorX: !!n.bone.flip !== mirror,
       },
     ];
   });
@@ -244,6 +261,18 @@ function afterAction(rig: CreatureRig, m: MotionSource, base: string) {
 }
 
 export function creaturePose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose {
+  const pose = actionPose(rig, m, time);
+  // Only attacks own a locked target. Walking and idle may retain a stale target.
+  if ((!m.castT && !m.attackT) || pose.hiltTurn !== undefined || !(rig.views.ne || rig.views.se)) return pose;
+  const x = m.targetX - m.x, y = m.targetY - m.y;
+  const diagonal = y > 0 ? 'se' : 'ne';
+  const ratio = Math.abs(y / x);
+  return rig.views[diagonal] && ratio >= Math.SQRT2 - 1 && ratio <= Math.SQRT2 + 1
+    ? { ...pose, dir: x < 0 ? 'left' : 'right', diagonal }
+    : pose;
+}
+
+function actionPose(rig: CreatureRig, m: MotionSource, time: number): CreaturePose {
   if (m.fieldBoss || m.echo || m.kind === 'goblin_king') {
     const specific = bossPose(rig, m, time);
     if (specific) return specific;

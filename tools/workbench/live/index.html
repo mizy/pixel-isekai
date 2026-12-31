@@ -24,7 +24,7 @@
       </aside>
       <article>
         <div class="line" id="bar">
-          <b id="name"></b
+          <img hidden id="portrait" alt="角色头像" width="48" height="48" /><b id="name"></b
           ><select id="groups" aria-label="动作组" hidden></select
           ><em id="mode">实时渲染</em>
           <button id="practice" hidden disabled>动作试玩</button>
@@ -47,6 +47,7 @@
           <div id="stage">
             <canvas width="1080" height="680" id="big"></canvas><span id="hint" role="status"></span>
           </div>
+          <p id="facts" hidden></p>
           <div id="transport" class="line">
             <button id="pause">暂停</button
             ><input id="seek" type="range" min="0" max="1000" aria-label="进度" /><small id="count"></small

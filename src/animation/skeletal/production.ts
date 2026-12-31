@@ -44,7 +44,7 @@ function select(cell: number, pose: FramePose) {
     t = 1 - a.hurt;
   } else if (action === 'idle') t = loop((a.time * 25) / 40);
   else if (action === 'walk' && pose.sprint) action = 'run';
-  else if (dir === 'down' && !pose.weapon && cell === 0 && !pose.clothing?.coat && !pose.clothing?.trousers)
+  else if (!pose.wardrobe && dir === 'down' && !pose.weapon && cell === 0 && !pose.clothing?.coat && !pose.clothing?.trousers)
     return { key: 'hero-front', t };
   return { key: dir + '-' + action, t };
 }
@@ -107,10 +107,12 @@ export function productionPose(
     const rotation = (sign * r * Math.PI) / 180,
       scaleX = sign * sx * unit * 2,
       scaleY = sy * unit * 2;
+    const cut = slot ? pose.wardrobe?.[partId] : undefined;
     const layer = {
       name: id,
-      source,
-      part: { x, y, width, height, pivotX, pivotY, u, v },
+      source: cut?.source ?? source,
+      part: cut ? { x:cut.x, y:cut.y, width:cut.width, height:cut.height,
+        pivotX:cut.pivotX,pivotY:cut.pivotY,u,v } : { x, y, width, height, pivotX, pivotY, u, v },
       x: origin.x + sign * (u - 576) * unit,
       y: origin.y + (v - 1320) * unit,
       rotation,

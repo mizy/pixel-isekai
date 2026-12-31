@@ -1,18 +1,14 @@
+import { roomPlayer } from './interiors.js';
+import { projectPlayer, garmentParts, heldArt } from './projects.js';
 import { sample } from 'mz-animate/core';
 import { draw } from 'mz-animate/canvas';
-import { bindHero } from '../../../src/assets/index.ts';
-import {
-  drawSkin,
-  paintCreature,
-  sampleActorRig,
-  sampleHeroAttack,
-  paintBladeTrail,
-} from '../../../src/animation/index.ts';
+import { resident, heroSheets, officialActor, beast } from './actors.js';
+import { drawSkin, sampleActorRig, sampleHeroAttack, paintBladeTrail } from '../../../src/animation/index.ts';
 import { weaponStage, WEAPON_BY_ID } from '../../../src/data/index.ts';
 import { sigil, impact } from '../../../src/effects/index.ts';
 import { image, data, surface, label, timeline } from './controls.js';
 
-async function loadRig(root, project = false) {
+export async function loadRig(root, project = false) {
   const rig = await data(root + (project ? '/project.json' : '/runtime.json'));
   const pack = {};
   await Promise.all(
@@ -33,7 +29,7 @@ async function loadRig(root, project = false) {
 }
 const views = ['down', 'se', 'right', 'ne', 'up', 'nw', 'left', 'sw'];
 const names = ['下', '右下', '右', '右上', '上', '左上', '左', '左下'];
-function directions(ui, keys = views) {
+export function directions(ui, keys = views) {
   const pick = ui.select(
     '朝向',
     { '': '全部方向', ...Object.fromEntries(keys.map((v) => [v, names[views.indexOf(v)]])) },
@@ -43,7 +39,7 @@ function directions(ui, keys = views) {
   return (ctx, paint, solo) => {
     if (solo) return paint(solo, 1);
     const all = pick.value ? [pick.value] : keys;
-    const n = all.length === 1 ? 1 : all.length / 2;
+    const n = Math.ceil(all.length / 2);
     for (const [k, v] of all.entries()) {
       const x = (((k % n) + 0.5) * 540) / n,
         y = all.length === 1 ? 290 : Math.floor(k / n) * 170 + 135;
@@ -93,7 +89,7 @@ async function motions(d, ui, rows) {
   );
 }
 async function dress(ui, outfit) {
-  const sheets = await heroSheets();
+  const sheets = await heroSheets(outfit.cell === 1);
   const render = directions(ui);
   const clip = ui.select(
     '动作',
@@ -108,6 +104,7 @@ async function dress(ui, outfit) {
     },
     'clip',
   );
+  const wardrobe = await garmentParts(outfit);
   const clothing = {
     coat: outfit.coat === 'base' ? undefined : outfit.coat,
     trousers: outfit.trousers === 'base' ? undefined : outfit.trousers,
@@ -124,7 +121,7 @@ async function dress(ui, outfit) {
       const action = clip.value;
       const pose = {
         dir: 'down',
-        clothing,
+        clothing, wardrobe,
         phase: 0,
         time: t * this.duration,
         stride: t,
@@ -149,7 +146,7 @@ async function dress(ui, outfit) {
           ctx,
           sampleActorRig(
             sheets,
-            0,
+            outfit.cell,
             { ...pose, aimAngle },
             { x: 0, y: 0 },
             (action === 'cut' ? 2.35 : 3.4) * size,
@@ -159,23 +156,22 @@ async function dress(ui, outfit) {
     },
   };
 }
-async function heroSheets() {
-  const hero = await image('/assets/web/dawn-hero.webp');
-  return {
-    hero,
-    skill: hero,
-    skins: [bindHero(hero)],
-    production: await image('/assets/actors/production.webp'),
-  };
-}
 export async function sword(d, ui) {
   const sheets = await heroSheets();
-  const weapon = d.id === 'weapon' ? d.value : (d.weapon ?? 'iron_sword'),
+  const held = d.preview?.kind==='weapon' ? await heldArt(d.preview) : undefined;
+  const weapon = d.id === 'weapon' ? (d.base ?? d.value) : (d.weapon ?? 'iron_sword'),
     def = WEAPON_BY_ID[weapon];
+  if (!def) throw Error('基础武器未登记 '+weapon);
+  const cast = def.family==='sword' ? d.cast ?? [] : [];
+  const picker = cast.length ? ui.select('试用角色', ['主角', ...cast.map(a=>a.name)],'wielder') : null;
+  const bodies = [sheets, ...await Promise.all(cast.map(async a=>{
+    const {cast,castBack,skins} = await resident(a.cell);
+    return {cast,castBack,skins};
+  }))];
   const demo = d.value === 'strike';
   const render = directions(ui);
   const outcome = demo ? ui.select('判定', ['命中', '挥空', '中断']) : undefined;
-  const trail = ui.select('剑光', ['开启', '关闭']);
+  const trail = def.family === 'sword' ? ui.select('剑光', ['开启', '关闭']) : undefined;
   const clips = (def.family === 'sword' ? ['横斩', '反挑', '蓄力下劈'] : ['第一击', '第二击', '第三击']).map(
     (name, stage) => {
       const { dur, hitAt } = weaponStage(def, stage);
@@ -196,13 +192,14 @@ export async function sword(d, ui) {
           stride: 0,
           phase: 0,
           time: t * dur,
-          weapon,
+          weapon, heldArt:held,
           stage,
           ...attack,
           aimAngle: ((2 - views.indexOf(dir)) * Math.PI) / 4,
         };
-        const { live } = sampleActorRig(sheets, 0, pose, { x: 0, y: 0 }, 2.35 * size);
-        if (trail.value === '0') paintBladeTrail(ctx, live, '#ffd587');
+        const index = Number(picker?.value ?? 0);
+        const { live } = sampleActorRig(bodies[index], cast[index-1]?.cell ?? 0, pose, { x: 0, y: 0 }, 2.35 * size);
+        if (trail?.value === '0') paintBladeTrail(ctx, live, '#ffd587');
         drawSkin(ctx, live);
         if (event?.flash && live.tip)
           impact(ctx, live.tip.x, live.tip.y, 28 * size, (event.tick - 11) / 6, '#ffb15a');
@@ -223,9 +220,9 @@ export async function sword(d, ui) {
 }
 async function scene(d, ui) {
   const layers = await Promise.all(
-    d.layers.map(async (layer) => ({ ...layer, im: await image('/assets/ai/env/' + layer.path) })),
+    d.layers.map(async (layer) => ({ ...layer, im: await image(layer.path.startsWith('/') ? layer.path : '/assets/ai/env/' + layer.path) })),
   );
-  const select = ui.select('图层', ['建筑', '灌木', '木桶', '木箱']);
+  const select = ui.select('图层', d.builtin ? [d.name] : ['建筑', '灌木', '木桶', '木箱']);
   const scale = ui.range('尺寸', 30, 160, 100);
   const night = ui.range('夜色', 0, 80, 0);
   const initial = structuredClone(d.layers);
@@ -260,6 +257,24 @@ async function scene(d, ui) {
 }
 export async function visual(d, ui, rows, outfit) {
   const base = '/source/' + d.run;
+  if (d.preview?.kind==='project') return projectPlayer(d,ui,loadRig,directions);
+  if (['portrait','image'].includes(d.preview?.kind))
+    return scene({...d,layers:[{path:d.preview.image,anchor:[270,298,265]}]},ui);
+  if (d.id === 'actor' && d.builtin && d.value !== 'hero-sword')
+    return officialActor(
+      d,
+      ui,
+      (eight) => directions(ui, eight ? views : ['down', 'right', 'up', 'left']),
+      views,
+    );
+  if (d.outfit && !d.outfit.available)
+    return {
+      source: '暂未实装',
+      paint(ctx) {
+        label(ctx, d.outfit.name + ' · 暂无实装资源', 270, 168);
+      },
+    };
+  if (d.room) return roomPlayer(d,ui,rows);
   if (d.id === 'scene') return scene(d, ui);
   if (d.id === 'dress') return dress(ui, outfit);
   if (d.id === 'weapon' || d.value === 'hero-sword' || d.value === 'strike') return sword(d, ui);
@@ -327,26 +342,7 @@ export async function visual(d, ui, rows, outfit) {
       rig: d.rig,
       image: await image('/art-source/creatures/' + d.value + '/parts.png'),
     };
-    const render = directions(ui, ['down', 'right', 'up', 'left']);
-    const creature = timeline(
-      ui,
-      d.rig.clips.map((c) => ({ ...c, name: c.id, duration: c.frames / c.fps })),
-      (ctx, clip, t, solo) => {
-        render(
-          ctx,
-          (dir, size) =>
-            paintCreature(
-              ctx,
-              skin,
-              { clip: clip.id, dir, frame: Math.floor(clip.frames * t) },
-              0,
-              0,
-              2.6 * size,
-            ),
-          solo,
-        );
-      },
-    );
+    const creature = beast(skin, ui, directions(ui, ['down', 'right', 'up', 'left']));
     creature.source = '候选骨骼 · 当前怪物分件';
     return creature;
   }

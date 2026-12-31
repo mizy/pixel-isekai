@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { asset, catalog, resolveJob } from '../../tools/workbench/catalog.mjs';
-import { checkSamples } from '../../tools/workbench/frames.mjs';
+import { checkSamples, load } from '../../tools/workbench/frames.mjs';
 import { art } from '../../tools/workbench/art.mjs';
 import { labs } from '../../tools/workbench/labs.mjs';
 test('九个入口都有生成函数，参数与界面一致', () => {
@@ -110,4 +110,27 @@ test('角色库按身份合并步态、武器和动作版本，区分米拉和�
   assert.equal(new Set(rows.filter((r) => r.key === 'hero').map((r) => r.group)).size, 4);
   assert.equal(asset({ id: 'actor', value: 'stride' }).key, 'hero');
   assert.equal(asset({ id: 'weapon', value: 'iron_sword' }).key, 'iron_sword');
+});
+
+test('正式怪物目录按身份加载，纹理缺失或尺寸不符时不借用其他角色', async () => {
+  const { creatureIds, loadCreatureSheets, creatureSkin } = await load('assets');
+  assert(Object.isFrozen(creatureIds));
+  assert(creatureIds.includes('bristle_boar') && creatureIds.includes('stone_guardian'));
+  const paths = [];
+  const loadOne = (id, size) =>
+    loadCreatureSheets('/assets/', async (path) => {
+      paths.push(path);
+      return size ? { naturalWidth: size, naturalHeight: size } : null;
+    }, id);
+  const sheets = await loadOne('bristle_boar', 8192);
+  assert.equal(paths.length, 1);
+  assert(sourceFile(paths[0]));
+  assert.equal(creatureSkin(sheets, 'bristle_boar').kind, 'bristle_boar');
+  assert.equal(creatureSkin(sheets, 'stone_guardian'), undefined);
+  for (const size of [0, 1]) {
+    assert.equal(creatureSkin(await loadOne('stone_guardian', size), 'stone_guardian'), undefined);
+  }
+  await loadOne('unknown', 8192);
+  assert.equal(paths.length, 3);
+  assert.equal(sourceFile('/assets/monsters/rigs/../missing.png'), undefined);
 });

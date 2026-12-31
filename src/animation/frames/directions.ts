@@ -4,7 +4,7 @@ import { playRig, requestedMotion } from '../skeletal/playback';
 import { drawSkin } from '../skeletal/layers';
 import { ACTOR_ATLAS as atlas } from '../../data';
 import type { ActorSheets } from '../../assets';
-import { orientedPose, sampleAction, type FramePose } from '../transitions/action';
+import { oblique, orientedPose, sampleAction, type FramePose } from '../transitions/action';
 import { drawCastRing, sampleCastRing } from '../attachments/cast';
 import { sampleBakedRoot, sampleSkeleton, type Point } from '../skeletal/pose';
 import { frameAttachment, placeFrame } from '../attachments/placement';
@@ -144,12 +144,12 @@ export function sampleActorRig(
   }
   const action = sampleAction(pose).action;
   const skin =
-    id < 2 || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
+    id < 2 || oblique(pose) || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
   const hd = sheets.production && !('iron' in frame) && (id < 2 || (id === 2 && pose.dir === 'down'));
   const live = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
     'motion' in frame && frame.motion
       ? playRig(frame.motion, pose, origin, frame.w * scale)
-      : skin && !('custom' in frame) && ((pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
+      : skin && !('custom' in frame) && (oblique(pose) || (pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined);
   const placement = placeFrame(

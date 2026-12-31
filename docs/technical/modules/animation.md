@@ -164,3 +164,7 @@ sampleMonsterAtlas 接受 forest_wolf，蓄力 10–13 列，扑击 6–9 列。
 ### 高清生产轨道
 
 sampleActorRig 选择主角四向骨骼与米拉正面待机、行走。两套主角外观共用动作，冒险装默认银色。分件使用 SkinLayer.source，缺省时仍读骨架原图。握点随替换拳切换，武器沿用战斗时钟。无对应轨道、未加载生产资源或其他居民沿用原路径。角色图层只读玩法状态。
+
+## 工厂预览调用
+
+FramePose.wardrobe 按高清分件下标替换局部图像，heldArt 指定武器纹理、枢轴和像素密度。覆盖只在本次采样生效。CreaturePose.diagonal 按斜向关节采样，左侧镜像，缺图沿用侧面。居民沿用单手剑的共享重心与肢体轨道。 [调用样例与反例](../../../tools/workbench/submissions.md)

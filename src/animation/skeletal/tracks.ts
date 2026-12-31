@@ -2,7 +2,7 @@ import type { RigBone, RigKey, RigMotion, RigTransform, RigView } from '../../as
 import type { Dir } from '../../data';
 
 // Find neighbors without sorting or mutating the editor's key order.
-export function sampleRigKey(clip: Pick<RigMotion,'keys'|'frames'|'loop'>, boneId: string, frame: number, view?: RigView): RigTransform {
+export function sampleRigKey(clip: Pick<RigMotion,'keys'|'frames'|'loop'>, boneId: string, frame: number, view?: RigKey['view']): RigTransform {
   if (!Number.isFinite(frame)) throw RangeError('frame 需要有限数值');
   const { frames, loop } = clip;
   const time = loop ? ((frame % frames) + frames) % frames : frame;

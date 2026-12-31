@@ -64,6 +64,9 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   const body = striking && usesSingleSword(p) && Number.isFinite(p.strike) ? swordBody(p) : undefined;
   const diagonal = oblique(p);
   const depth = diagonal === 'se' ? 1 : diagonal === 'ne' ? -1 : 0;
+  // For residents without dedicated three-quarter art, project the feet and
+  // shoulders in opposite directions while retaining the authored side profile.
+  const yaw = side && !skin.dress ? depth * Math.SQRT1_2 : 0;
   const projection = depth ? Math.SQRT1_2 : 1;
   const legLength = 94 - facing.near.thigh.v;
   const swing = motion?.load ?? 0;
@@ -91,7 +94,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   );
   const relative = (part: HumanoidPart, parent = torso, angle = 0) =>
     child(parent, part.u - facing.torso.u, part.v - facing.torso.v, angle);
-  const head = relative(facing.head, torso, -torso.angle * (body ? 0.62 : 0.76));
+  const head = relative(facing.head, torso, 0.08 * yaw - torso.angle * (body ? 0.62 : 0.76));
   // Cloth reverses after the blade and returns to zero at either clip boundary.
   const phase = p.strike ?? 0;
   const flutter = Math.abs(phase) < 1 && striking && p.weapon === 'iron_sword' && p.swordForm === 'crescent'
@@ -109,13 +112,15 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   }
   function paint(name: string, part: HumanoidPart, j: Joint, stretch = 1) {
     const pt = world(j);
+    const density = part === p.heldArt?.part ? p.heldArt.density ?? 1 : 1;
     layers.push({
       name,
+      ...(p.heldArt && part===p.heldArt.part ? {source:p.heldArt.source} : {}),
       part: p.clothing && skin.dress ? skin.dress(part, p.clothing) : part,
       ...pt,
       rotation: sign * j.angle,
-      scaleX: sign * unit,
-      scaleY: unit * stretch,
+      scaleX: sign * unit / density,
+      scaleY: unit * stretch / density,
       alpha: 1,
     });
   }
@@ -127,17 +132,17 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
     const travel = active ? stride.travel : 0;
     const lift = active ? stride.lift * (run ? 8 : 5) : 0;
     const footX =
-      boot.u + (near ? kick * (side ? 17 : 5) : 0) -
+      boot.u - d * yaw * 5 + (near ? kick * (side ? 17 : 5) : 0) -
       slip * (near ? 1 : 10) +
       (body ? (side ? (near ? body.stride * legLength * projection : 0) : near ? Math.sin(body.open) * legLength : 0)
         : (motion?.advance ?? 0) * (near ? 1 : striking ? 0 : -0.35)) +
-      (side ? (travel * strideDistance) / (4 * unit) + (near ? 1 : -2) : body ? 0 : d * 2 * Math.abs(swing)) +
+      (side ? (travel * strideDistance * (yaw ? projection : 1)) / (4 * unit) + (near ? 1 : -2) : body ? 0 : d * 2 * Math.abs(swing)) +
       (side ? (dash ? d * 10 - 6 : jump * (d * 8 - 2 + 6 * (a.jumpPhase - 0.5))) : 0);
     // Lift only the stepping foot. The rear foot stays planted through contact.
     const stepLift = body ? (near && side ? body.lift * legLength : 0) : striking && near && family!=='bow'
       ? Math.sin(Math.PI * Math.max(0,Math.min(1,((p.strike??0)+.94)/.86)))**2 * (p.stage===2?5:3) : 0;
     const footY =
-      94 - stepLift - (near ? kick * (side ? 9 : back ? 13 : 5) : 0) - (side ? 0 : travel * (back ? -3 : 3)) - lift - jump * (near ? 53 : 46) - (dash && !near ? 5 : 0);
+      94 - stepLift - (near ? kick * (side ? 9 : back ? 13 : 5) : 0) - (side ? -yaw * travel * 3 + (yaw && !near ? 2 : 0) : travel * (back ? -3 : 3)) - lift - jump * (near ? 53 : 46) - (dash && !near ? 5 : 0);
     const bend = side ? 1 : -d;
     const dx = footX - hip.x,
       dy = footY - hip.y;
@@ -168,7 +173,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   function arm(near: boolean) {
     const d = near ? 1 : -1;
     const { upper, glove } = near ? facing.near : facing.far;
-    const shoulder = relative(upper, torso);
+    const shoulder = relative({ ...upper, u: upper.u - d * yaw * 10 }, torso);
     const gait = active ? (side ? Math.cos(cycle) * d * (run ? 1 : 0.67) : beat * d * 0.15) : 0;
     const raise = casting ? (side ? 1 : d) * (charge * 2.5 + 0.35) : 0;
     const turn = body
@@ -195,12 +200,12 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
     const name = closest ? 'near' : 'far';
     paint(name + '-sleeve', joint.upper, joint.shoulder);
     const blade = magic && closest ? facing.starStaff :
-      p.weapon && !casting && (closest || family==='fist' || p.weapon==='gale_dualblade') ? facing.weapons[p.weapon] : null;
+      p.weapon && !casting && (closest || family==='fist' || p.weapon==='gale_dualblade') ? (p.heldArt?.part ?? facing.weapons[p.weapon]) : null;
     if (blade) {
       const grip = (side ? 2.2 : 2.35) - (family==='bow' && !magic ? Math.PI/2 : 0);
       const authored = motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
       // Project the blade toward the camera when the arc would cut through the floor.
-      const length = blade.tipLength ?? blade.pivotY;
+      const length = (blade.tipLength ?? blade.pivotY) / (blade === p.heldArt?.part ? p.heldArt.density ?? 1 : 1);
 
       // Preserve the silhouette during lateral cuts. The hand remains the pivot on both skins.
       const reach = !magic && family === 'sword' ? SWORD_REACH : 1;

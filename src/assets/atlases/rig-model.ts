@@ -19,7 +19,7 @@ export type RigBone<T = RigRegion> = RigBinding &
     image?: T;
     views?: Readonly<Partial<Record<RigView, Partial<RigBinding>>>>;
   }>;
-export type RigKey = RigTransform & Readonly<{ bone: string; frame: number; view?: RigView }>;
+export type RigKey = RigTransform & Readonly<{ bone: string; frame: number; view?: RigView | 'se' | 'ne' | 'sw' | 'nw' }>;
 export type RigMotion = Readonly<{
   id: string;
   base:

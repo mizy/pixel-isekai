@@ -1,5 +1,7 @@
 # 《像素尽头》待办与分工
 
+[Dot 独立任务与验收](dot-todo.md) · [原稿预览](../../tools/workbench/submissions.md) · [P0 实景记录](p0-eight-review.md)
+
 **Dot 从 [287 练习拳套](#dot-current) 开始，Codex 使用[仿真竞技场](../technical/battle-simulation.md)推进 [T03–04](#codex-current)，真人采样后移。** 两条线独立推进。[共享缺口](#shared-283-286) 由 Codex 跟进，Dot 可直接做不依赖它们的内容。
 
 本页只留未完成工作。完成后删除对应行，部分完成只写剩余缺口。实测数据随提交或 PR 保存，不在这里累积交付日志。历史可查 [清理前快照](https://github.com/mizy/pixel-isekai/blob/cbeebd0d167f549f78e5b4d018454dd194ca7906/docs/project/pixel-isekai-todo.md)。

@@ -19,7 +19,7 @@ function validDecoration(ref:Picture) {
     && Number.isFinite(ref.anchor?.x) && Number.isFinite(ref.anchor?.y);
 }
 
-export async function loadRoom(images:ReturnType<typeof createImageBatch>,source?:RoomSource):Promise<RoomImages|undefined> {
+export async function loadRoom(images:Pick<ReturnType<typeof createImageBatch>,'signal'|'loadImage'|'loadOptional'>,source?:RoomSource):Promise<RoomImages|undefined> {
   if(!source)return;
   const base=import.meta.env.BASE_URL+source.path;
   try {

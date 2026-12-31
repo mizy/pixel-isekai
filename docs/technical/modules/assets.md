@@ -107,3 +107,7 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 ### 角色生产包
 
 actorProduction 提供动作轨道和分件矩形。ActorSheets.production 由同一图像批次加载和释放，缺失时允许原绑定继续绘制。运行 node tools/art/hero-four/publish.mjs 从 MZ Animate 骨骼与定稿网格步态同步生成 production.json 和 production.webp，二者一起提交。
+
+## 工厂预览调用
+
+loadRoom、loadEnvAssets 只要求各自用到的加载依赖。调用方传入取消信号和加载函数，持有返回的图像。CreatureRig.views 可补 se、ne，旧图集继续可用。 [调用样例与反例](../../../tools/workbench/submissions.md)

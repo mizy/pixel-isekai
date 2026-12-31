@@ -4,7 +4,19 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { mkdtempSync } from 'node:fs';
 import { catalog, asset } from './catalog.mjs';
+import { load } from './frames.mjs';
 import { history } from './run.mjs';
+const { WEAPONS, OUTFITS, KIT_STYLES, clothingName, ACTIVE_SKILLS, POIS, ST } = await load('data');
+const { creatureIds, actorClips } = await load('assets');
+const expected = {
+  actor: ['hero', ...actorClips.map((r) => r.actorId), ...creatureIds],
+  weapon: WEAPONS.map((w) => w.id),
+  skill: ACTIVE_SKILLS.map((s) => 'game-' + s.id),
+  map: POIS.map((p) => 'game-' + p.id),
+  quest: Object.keys(ST).map((k) => 'game-' + k),
+  balance: WEAPONS.map((w) => 'game-' + w.id),
+  arena: ['game-hero-four', ...creatureIds.map((k) => 'game-' + k)],
+};
 const out = mkdtempSync(resolve('.verify/workbench/check-'));
 console.log(out);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -53,28 +65,46 @@ try {
     await page.fill('#filter', '');
     await page.screenshot({ path: join(out, file ? 'offline.png' : 'home.png') });
     for (const f of catalog) {
-      await page.goto(base + (file ? '#' : '/') + f.id);
+      await page.goto(base + (file ? '#' : '/') + f.id + (!file && f.id==='map'?'#assets':''));
       await page.waitForFunction((s) => document.querySelector('h1').textContent === s, f.label + '工厂', {
         timeout: 8000,
       });
       await ready();
       assert.equal(await page.locator('#run, #value').count(), 0);
       assert(await page.locator('#library details button').count());
-      if (f.id === 'dress' || f.id === 'weapon') {
-        assert.equal(await page.locator('#direction option').count(), 9);
-        for (const leaf of await page.locator('#library button').all()) {
-          await leaf.click();
+      const leaves = page.locator('#library button');
+      const keys = await leaves.evaluateAll((nodes) => nodes.map((n) => n.dataset.key));
+      assert.equal(new Set(keys).size, keys.length);
+      for (const key of expected[f.id] ?? []) assert(keys.includes(key), key);
+      if (f.id === 'dress') {
+        const titles = await leaves.allTextContents();
+        for (const style of KIT_STYLES) assert(titles.includes(clothingName(style)));
+        for (const outfit of OUTFITS) assert(keys.includes(outfit.id));
+      }
+      console.log(f.id, keys.length);
+      for (const leaf of await page.locator('#library button[data-source=game]').all()) {
+        const key = await leaf.getAttribute('data-key');
+        await leaf.click();
+        try {
           await ready();
-          assert((await page.locator('#name').textContent()).includes(await leaf.textContent()));
+        } catch (e) {
+          throw Error(f.id + ' ' + key + ' ' + (await page.locator('#hint').textContent()), { cause: e });
         }
+        assert((await page.locator('#name').textContent()).includes(await leaf.textContent()));
+        if (f.id === 'actor' || f.id === 'dress' || f.id === 'weapon') {
+          const count = key === 'starlight' ? 0 : f.id === 'actor' && creatureIds.includes(key) ? 5 : 9;
+          assert.equal(await page.locator('#direction option').count(), count, key);
+        }
+      }
+      if (f.id === 'actor') {
+        await page.locator('#library button[data-key=hero]').click();
+        await ready('actor-hero-four');
+        await page.selectOption('#groups', 'actor-hero-sword');
+        await ready('actor-hero-sword');
+        assert.equal(await page.locator('#library button[data-key=hero]').count(), 1);
       }
       if (!file) {
         const candidates = history().filter((r) => r.id === f.id);
-        if (f.id === 'actor')
-          assert.equal(
-            await page.locator('#library button').count(),
-            new Set(candidates.filter((r) => r.ok).map((r) => asset(r).key)).size,
-          );
         for (const r of candidates.filter((r) => r.ok)) {
           await page.locator('#library button[data-key="' + asset(r).key + '"]').click();
           await ready();
@@ -89,7 +119,7 @@ try {
         assert.equal(await page.locator('#pause').innerText(), '继续');
       }
       const select = page.locator('#controls select').first();
-      if (await select.count()) await select.selectOption({ index: 1 });
+      if ((await select.locator('option').count()) > 1) await select.selectOption({ index: 1 });
       if (f.id === 'quest') await page.locator('#controls button').first().click();
       if (f.id === 'scene') await page.locator('#big').click();
       await page.waitForTimeout(100);

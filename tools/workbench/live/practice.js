@@ -35,7 +35,7 @@ export function practice($, selected) {
     $('practice').disabled = true;
     try {
       const blade =
-        current.value === 'hero-sword'
+        current.preview ? null : current.value === 'hero-sword'
           ? player
           : current.value === 'hero-four'
             ? await sword({ id: 'actor', value: 'hero-sword' }, controls(document.createDocumentFragment()))
@@ -76,8 +76,8 @@ function mount($, row, model, blade, close) {
   options.replaceChildren(
     ...clips.map((c) => new Option(c.id === 'attack' && blade ? '直拳' : title(c), c.id)),
   );
-  options.value = selected?.id ?? (blade ? 'cut0' : find('attack') ? 'attack' : 'walk');
-  const name = asset(row).name;
+  options.value = selected?.id ?? (blade ? 'cut0' : find('attack') ? 'attack' : find('walk') ? 'walk' : clips[0].id);
+  const name = row.name ?? asset(row).name;
   const initial = $('direction')?.value || directions[0];
   let facing, x, y, time, step, active, age, queue, combo, comboLeft, pointer, dx, dy, request, previous;
   function release() {
@@ -111,7 +111,7 @@ function mount($, row, model, blade, close) {
         queue = Math.min(2 - active.stage, queue + 1);
         return;
       }
-      play(blade ? find('cut' + combo) : (find('attack') ?? find('walk')));
+      play(blade ? find('cut' + combo) : (find('attack') ?? find(options.value) ?? find('walk')));
     } else if (key === 'k' || key === ' ') {
       queue = 0;
       play(find('jump') ?? find('windup'));
@@ -138,12 +138,12 @@ function mount($, row, model, blade, close) {
   }
   if (blade) button('格挡', 'l');
   if (find('jump') || find('windup') || blade) button(blade ? '跳跃' : '蓄力', 'k');
-  button(blade ? '挥剑' : onlyWalk ? '迈步' : '攻击', 'j');
+  button(blade ? '挥剑' : onlyWalk ? '迈步' : find('attack') ? '攻击' : '动作', 'j');
   $('help').textContent = onlyWalk
     ? 'WASD 移动 · 当前仅有' + (row.value === 'stride' ? '长腿侧向' : '正面') + '步态'
     : blade
-      ? 'WASD 移动 · Shift 跑 · J 连斩 · K 跳跃 · L 格挡'
-      : 'WASD 移动 · J 攻击 · K 蓄力';
+      ? 'WASD 跑步 · Shift 慢走 · J 连斩 · K 跳跃 · L 格挡'
+      : find('attack') ? 'WASD 移动 · J 攻击 · K 蓄力' : 'WASD 移动 · J 播放所选动作';
   on($('once'), 'click', () => {
     queue = 0;
     play(find(options.value));
@@ -204,7 +204,7 @@ function mount($, row, model, blade, close) {
     } else if ((comboLeft -= dt) <= 0) combo = 0;
     const guard = !active && blade && down('l');
     const moving = length > 0.16 && !active && !guard;
-    const run = moving && down('shift') && blade;
+    const run = moving && !down('shift') && !!(blade || find('run'));
     if (moving || (active && age === dt && length > 0.16)) {
       const oct = (Math.round((Math.atan2(vy, vx) * 4) / Math.PI) + 8) % 8;
       const dir = octants[oct];
@@ -213,8 +213,8 @@ function mount($, row, model, blade, close) {
         : directions.length === 1
           ? directions[0]
           : vx < 0
-            ? 'left'
-            : 'right';
+            ? (directions.includes('left')?'left':directions[0])
+            : (directions.includes('right')?'right':directions[0]);
     }
     if (moving) {
       const speed = ((run ? 200 : 112) * dt) / length;
@@ -224,7 +224,7 @@ function mount($, row, model, blade, close) {
     }
     time += dt;
     const id = active?.id ?? (guard ? 'guard' : run ? 'run' : moving ? 'walk' : 'idle');
-    const clip = active ?? find(id);
+    const clip = active ?? find(id) ?? (model !== blade ? find('idle') ?? clips[0] : undefined);
     const t = active
       ? age / active.duration
       : guard

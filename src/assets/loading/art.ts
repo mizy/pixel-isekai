@@ -174,9 +174,9 @@ interface EnvRuntimeManifest {
   portal?: EnvFileRef | null;
 }
 /** 读取 AI 环境清单并加载图片；缺失/失败时返回 null（世界与标题回退程序化绘制）。 */
-async function loadEnvAssets(
+export async function loadEnvAssets(
   base: string,
-  images: ReturnType<typeof createImageBatch>,
+  images: Pick<ReturnType<typeof createImageBatch>, 'signal' | 'loadImage' | 'loadOptional'>,
 ): Promise<EnvAssets | null> {
   let manifest: EnvRuntimeManifest;
   try {

@@ -39,7 +39,8 @@ try {
     const stage = page.locator('#stageCanvas');
     const ready = () => page.waitForSelector('#big[data-ready]');
     await ready();
-    assert.equal(await page.locator('#library button').count(), keys.size);
+    for (const key of keys)
+      assert.equal(await page.locator('#library button[data-key="' + key + '"]').count(), 1);
     assert.equal(await page.locator('#library button').filter({ hasText: '主角' }).count(), 1);
     assert.equal(
       await page.locator('#runs button').count(),
@@ -70,7 +71,7 @@ try {
           type: 'touchStart',
           touchPoints: [{ id: 1, x: stick.x + stick.width * 0.74, y: stick.y + stick.height * 0.74 }],
         });
-        await state('walk');
+        await state('run');
         assert.equal(await stage.getAttribute('data-direction'), 'se');
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         const j = page.locator('[data-key=j]');
@@ -80,7 +81,13 @@ try {
       } else {
         await page.keyboard.down('d');
         await page.keyboard.down('s');
-        await state('walk');
+        if (['hero-four', 'hero-sword'].includes(value)) {
+          await state('run');
+          await page.keyboard.down('Shift');
+          await state('walk');
+          await page.keyboard.up('Shift');
+          await state('run');
+        } else await state('walk');
         await page.keyboard.up('d');
         await page.keyboard.up('s');
         await state('idle');

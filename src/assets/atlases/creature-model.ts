@@ -9,7 +9,7 @@ export type CreatureRig = Readonly<{
   version: 1;
   density: number;
   parts: Readonly<Record<string, Part>>;
-  views: Readonly<Record<RigView, readonly Joint[]>>;
+  views: Readonly<Record<RigView, readonly Joint[]> & Partial<Record<'se' | 'ne' | 'sw' | 'nw', readonly Joint[]>>>;
   clips: readonly Clip[];
   // Two equal links authored along +X, with a terminal marker.
   reach?: Readonly<{ base: string; mid: string; tip: string; span: number; preview: number }>;

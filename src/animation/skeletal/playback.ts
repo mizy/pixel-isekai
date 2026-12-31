@@ -83,7 +83,7 @@ export function playRig(
   const pose = driven
     ? { ...input, weapon: input.weapon ?? (actor.weapon === 'none' ? undefined : actor.weapon) }
     : undefined;
-  const { rig, order, solved, joints: j } = solveRigMotion(actor.skin, actor, clip, frame, dir, pose);
+  const { rig, order, solved, joints: j } = solveRigMotion(actor.skin, actor, clip, frame, dir, pose, input.aimAngle);
   // One authored pixel must have the same world size in both package formats.
   // The 86px reference body is already scaled within the 96px game cell.
   const factor = width / atlas.cell;

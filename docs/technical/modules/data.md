@@ -188,3 +188,7 @@ STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局
 ### 主世界物件标识
 
 `worldPropKey` 以 `WORLD_PROPS` 中物件类型和初始地图坐标生成持久键。移动后的落点和每次场景分配的编号均不参与键生成。调整原始布置时需要保留键或提供旧键迁移。
+
+## 工厂预览调用
+
+garments 通过旧 KitStyle 查询独立衣裤 ID、槽位、配色和名称。工厂按 ID 归并，存档继续使用旧键。候选不得改写注册表。 [调用样例与反例](../../../tools/workbench/submissions.md)

@@ -1,5 +1,6 @@
+import { submissions, readCandidate } from './submissions.mjs';
 import { build } from 'vite';
-import { readFileSync, realpathSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, realpathSync, existsSync } from 'node:fs';
 import { join, resolve, extname, sep } from 'node:path';
 import { catalog } from './catalog.mjs';
 import { root, history } from './run.mjs';
@@ -7,6 +8,12 @@ import { root, history } from './run.mjs';
 async function bundle() {
   const result = await build({
     configFile: false,
+    define: {
+      __STUDIO_ENV__: JSON.stringify(
+        [...resources]
+          .filter((p) => /^\/assets\/(ai\/(env|interiors|modern)|environments)\//.test(p)),
+      ),
+    },
     publicDir: false,
     logLevel: 'error',
     build: {
@@ -25,9 +32,21 @@ const types = {
   '.js': 'text/javascript',
   '.html': 'text/html',
 };
+const resources = new Set(
+  ['actors/residents', 'monsters/rigs', 'ai/portraits-hd', 'ai/env', 'ai/interiors', 'ai/modern', 'environments'].flatMap(
+    (folder) =>
+      readdirSync('public/assets/' + folder,{recursive:true})
+        .filter((file) => /^[a-zA-Z0-9_/-]+\.(png|webp)$/.test(file))
+        .map((file) => '/assets/' + folder + '/' + file),
+  ),
+);
 export function sourceFile(path) {
+  if (/^\/assets\/ai\/interiors\/[a-z0-9-]+\/room-art\.json$/.test(path)) return resolve('public'+path);
+  if (path==='/assets/ai/env/env.json' || /^\/assets\/web\/(title|dawn-decor|guild|lanes|paving)\.webp$/.test(path))
+    return resolve('public'+path);
+  if (resources.has(path)) return resolve('public' + path);
   if (
-    /^\/assets\/(web\/dawn-hero|actors\/production)\.webp$/.test(path) ||
+    /^\/assets\/(web\/dawn-(hero|cast|cast-back)|actors\/production)\.webp$/.test(path) ||
     /^\/assets\/ai\/env\/(buildings|props)\/[a-z0-9_]+\.png$/.test(path)
   )
     return resolve('public' + path);
@@ -40,13 +59,22 @@ export function sourceFile(path) {
   const file = join(root, match[1], match[2]);
   if (existsSync(file) && realpathSync(file).startsWith(realpathSync(root) + sep)) return file;
 }
-export function studioFiles() {
-  let script;
+export function studioFiles(directory) {
+  let script, candidateFiles = new Map();
   return async (path, res) => {
     let file, content;
     if (path === '/' || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
-    else if (path === '/studio.css') file = 'studio.css';
-    else if (path === '/studio.js') {
+    else if (path === '/studio.css') file = path.slice(1);
+    else if (path === '/submissions') {
+      const {files, items, errors}=submissions(directory);
+      candidateFiles=files;
+      file='index.json';
+      content=JSON.stringify({items,errors});
+    } else if (path.startsWith('/candidate/')) {
+      file=path;
+      content=readCandidate(candidateFiles,path);
+      if (!content) return false;
+    } else if (path === '/studio.js') {
       file = 'studio.js';
       script ??= bundle().catch((e) => {
         script = null;
@@ -85,6 +113,9 @@ export async function offlinePage(items) {
     const json = include(base + (project ? '/project.json' : '/runtime.json'));
     for (const part of json.parts) include(base + '/' + part.texture);
   }
+  for (const path of resources) include(path);
+  for (const path of ['web/dawn-hero', 'web/dawn-cast', 'web/dawn-cast-back', 'actors/production'])
+    include('/assets/' + path + '.webp');
   files['/history'] = items.map(({ run, id, value, time, summary, check }) => ({
     run,
     id,

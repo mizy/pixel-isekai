@@ -6,7 +6,7 @@ type Subject = Pick<Monster, 'kind' | 'x' | 'y' | 'dir' | 'elite' | 'name' | 'ec
 type Point = Readonly<Pick<Subject, 'x' | 'y' | 'dir'>>;
 
 // Detached pose data. Never keep an enemy, image, gameplay target or pool handle.
-export function departure(foe: Readonly<Subject>, skin?: CreatureSkin) {
+export function departure(foe: Readonly<Subject>, skin?: CreatureSkin, diagonal?: 'se' | 'ne') {
   const creature = creatureId(foe);
   if (!creature) return;
   const clip = foe.echo ? 'false_dissolve' : 'death';
@@ -16,11 +16,11 @@ export function departure(foe: Readonly<Subject>, skin?: CreatureSkin) {
   if (!track && !foe.echo) return;
   const { fps, frames } = track || { fps: 28, frames: 17 };
   const { x, y, dir } = foe;
-  return Object.freeze({ x, y, dir, creature, clip, fps, frames, duration: frames / fps } as const);
+  return Object.freeze({ x, y, dir, ...(diagonal && {diagonal}), creature, clip, fps, frames, duration: frames / fps } as const);
 }
 
 export type Departure = NonNullable<ReturnType<typeof departure>>;
-export type ExitFrame = Point & Readonly<Pick<Departure, 'creature' | 'clip'> & { frame: number; alpha: number }>;
+export type ExitFrame = Point & Readonly<Pick<Departure, 'creature' | 'clip' | 'diagonal'> & { frame: number; alpha: number }>;
 
 // Both rendering paths seek by elapsed, unfrozen simulation seconds.
 // Show the fall at full strength before fading. Paper fades from frame zero.
@@ -31,7 +31,7 @@ export function sampleDeparture(take: Departure, elapsed: number): ExitFrame | u
   const paper = clip === 'false_dissolve';
   const t = paper ? cursor / frames : Math.max(0, (cursor / frames - 0.45) / 0.55);
   const alpha = (paper ? 0.48 : 1) * (1 - t * t * (3 - 2 * t));
-  return Object.freeze({ x, y, dir, creature, clip, frame: Math.min(frames - 1, cursor), alpha });
+  return Object.freeze({ x, y, dir, ...(take.diagonal && {diagonal:take.diagonal}), creature, clip, frame: Math.min(frames - 1, cursor), alpha });
 }
 
 export function paintDeparture(

@@ -134,8 +134,9 @@ export function solveRigMotion<T>(
   frame: number,
   dir: Dir,
   driven?: FramePose,
+  aimAngle?: number,
 ) {
-  const pose = driven ?? poseFor(project.weapon, clip, frame, dir);
+  const pose = driven ?? { ...poseFor(project.weapon, clip, frame, dir), aimAngle };
   const rig = articulateHumanoid(skin, pose, foot, RIG_REFERENCE_SIZE);
   const nodes = arrange(project, clip, frame, rig, dir);
   const order = rigDrawOrder(rig.layers, nodes);

@@ -18,11 +18,12 @@ function freezeRig(value: unknown) {
 export async function loadCreatureSheets(
   base: string,
   optional: (path: string) => Promise<HTMLImageElement | null>,
+  only?: CreatureId,
 ): Promise<CreatureSheets> {
   const library: Partial<Record<CreatureId, CreatureSkin>> = {};
   await Promise.all(
     Object.entries(registry).map(async ([kind, entry]) => {
-      if (!isCreatureId(kind)) return;
+      if (!isCreatureId(kind) || (only !== undefined && only !== kind)) return;
       const image = await optional(base + 'monsters/rigs/' + entry.file);
       if (!image || !(image.naturalWidth > 0 && image.naturalHeight > 0)) return;
       const rig = entry.rig as CreatureRig;
@@ -38,3 +39,6 @@ export async function loadCreatureSheets(
   );
   return { [skins]: Object.freeze(library) };
 }
+
+/** Registered game skins, independent of the images currently in memory. */
+export const creatureIds: readonly CreatureId[] = Object.freeze(Object.keys(registry).filter(isCreatureId));

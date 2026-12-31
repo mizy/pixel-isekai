@@ -1,11 +1,10 @@
 import { asset } from '../catalog.mjs';
+import { families, looks } from './official.js';
 import { WEAPONS } from '../../../src/data/index.ts';
-
-const families = { sword: '剑', spear: '长枪', staff: '长棍', fist: '拳套', bow: '弓' };
-const slots = { set: '套装', coat: '上装', trousers: '下装' };
-export const looks = { base: '旅装', silver: '霜银', ember: '赤焰' };
-export const keyOf = (row) => (row.slot ? row.slot + '-' + row.value : asset(row).key);
+const slots = { set: '试穿组合', coat: '上装', trousers: '下装' };
+export const keyOf = (row) => (row.slot ? row.pieceId ?? (row.slot + '-' + row.value) : asset(row).key);
 export function category(f, row) {
+  if (row.category) return row.category;
   switch (f.id) {
     case 'dress':
       return slots[row.slot ?? 'set'];
@@ -28,6 +27,7 @@ export function category(f, row) {
   }
 }
 export function assetTitle(f, row) {
+  if (row.name) return row.name;
   if (f.id === 'actor') return asset(row).name;
   if (f.id === 'weapon') return WEAPONS.find((w) => w.id === row.value)?.name ?? row.value;
   if (f.id === 'dress')
@@ -37,26 +37,11 @@ export function assetTitle(f, row) {
 }
 export function entries(f, rows) {
   const items = new Map();
-  function add(value, slot) {
-    const row = {
-      id: f.id,
-      value,
-      slot,
-      ok: true,
-      builtin: true,
-      run: [f.id, slot, value].filter(Boolean).join('-'),
-    };
-    items.set(keyOf(row), row);
-  }
-  if (f.id === 'dress')
-    for (const slot of [undefined, 'coat', 'trousers'])
-      for (const value of Object.keys(looks)) add(value, slot);
-  if (f.id === 'weapon') for (const w of WEAPONS) add(w.id);
   for (const r of rows) {
     if (!r.ok || r.id !== f.id) continue;
     const key = keyOf(r),
       prev = items.get(key);
-    if (!prev || prev.builtin || (r.value === 'hero-four' && prev.value !== 'hero-four')) items.set(key, r);
+    if (!prev) items.set(key, r);
   }
   return [...items.values()];
 }

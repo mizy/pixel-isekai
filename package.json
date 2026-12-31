@@ -4,6 +4,7 @@
   "version": "1.15.12",
   "type": "module",
   "scripts": {
+    "review": "node tools/review/index.mjs",
     "workbench": "node tools/workbench/index.mjs",
     "benchmark:impact": "node --test .agents/skills/pixel-world-rules/scripts/impact.test.mjs tests/integration/stone-impact.test.mjs",
     "skill:check": "node .agents/skills/pixel-architecture/scripts/check.mjs",
