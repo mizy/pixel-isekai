@@ -14,20 +14,20 @@ import {
   type StrongholdId,
 } from '../../data';
 import { SAVE_VERSION, validSlot, capturedCount, parseSaveJson, type SaveData } from '../../saves';
-import { PrologueScene } from '../../scenes';
+import { createArrival, PrologueScene } from '../../scenes';
 
 export const saveSlotsPort = sessionPort(
-  ['propHistory','rng','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots', 'tide',
+  ['propHistory','rng','garden', 'interactables', 'areas','restoreInn','valley','prepareValley','restoreValley','cooldowns','pages','snapshot', 'deferUntilStable', 'downloadJson', 'quest', 'day', 'hours', 'slots',
     'occupation', 'camera', 'world', 'saveImport', 'motion', 'player', 'inDungeon',
     'equipment', 'flags', 'hasAdventurerOutfit', 'levels', 'skills', 'ownedWeapons',
     'skillPoints', 'skillSlots', 'gear', 'worldClock', 'focus', 'inventory', 'quests',
-    'progression', 'strongholds', 'nightTide', 'story', 'endingSel', 'audio', 'openSpawnPos',
+    'progression', 'strongholds', 'story', 'endingSel', 'audio', 'openSpawnPos',
     'cam', 'addToast', 'clockLabel', 'slotMode', 'slotSel', 'slotConfirm', 'resetRun',
     'vitals', 'dungeonReturnPos', 'side', 'items', 'collectSave', 'saveNow', 'markExplored',
-    'applyStrongholdOccupation', 'spawnTideWave', 'reconcileProgress', 'applySave',
+    'applyStrongholdOccupation', 'reconcileProgress', 'applySave',
     'capturedStrongholds', 'importSaveText'],
   ['saveFailed', 'playTime', 'hintBarT', 'prologueSeen', 'prologueMode', 'prologue',
-    'nextTideAbs', 'poiFound', 'exploredRows', 'seenRegions', 'mode', 'fadeIn', 'slotMsg',
+    'poiFound', 'exploredRows', 'seenRegions', 'mode', 'fadeIn', 'slotMsg',
     'activeSlot'],
 );
 
@@ -52,6 +52,7 @@ export function createSaveSlots(
       savedAt: Date.now(),
       slot,
       playTime: session.playTime,
+      ...(session.prologue?.arrival?{arrival:session.prologue.arrival.state.checkpoint}:{}),
       prologueSeen: session.prologueSeen,
       prologueMode: session.prologueMode,
       day: session.day,
@@ -73,8 +74,6 @@ export function createSaveSlots(
       items: { ...session.items },
       quest: { ...session.quest },
       strongholds: JSON.parse(JSON.stringify(session.strongholds)) as Record<StrongholdId, StrongholdSave>,
-      tide: { ...session.tide },
-      nextTideAbs: session.nextTideAbs,
       flags: { ...session.flags },
       worldProps: session.propHistory.snapshot(),
       garden: session.garden.snapshot(session.interactables.filter(it=>it.kind==='herb')),
@@ -109,7 +108,7 @@ export function createSaveSlots(
       session.world.circleBlocked(home.x,home.y,6) ? session.world.playerSpawn : home,
       data.pages?.includes(VALLEY_BRIDGE_MARK) === true,
     ) : null;
-    if (session.resetRun(data.tide.active ? data.tide.waveLeft : 0, true, data.worldProps) === false)
+    if (session.resetRun(0, true, data.worldProps) === false)
       throw new Error('怪物容量不足，保留原进度');
     session.activeSlot = null;
     session.rng.restoreGearRolls(data.gearRolls,data.playTime);
@@ -157,8 +156,6 @@ export function createSaveSlots(
     session.inventory.restore(data.items);
     session.quests.restore(data.quest, data.side);
     session.occupation.restore(data.strongholds);
-    session.nightTide.restore(data.tide);
-    session.nextTideAbs = data.nextTideAbs;
     const forest = data.discoveries?.traveler_forest;
     if (data.discoveries?.traveler_north?.opened || (forest?.opened && (
       forest.travelerOutcome === 'directed' || forest.travelerOutcome === 'rested' || (!data.flags.epilogue && !forest.travelerOutcome))))
@@ -172,9 +169,6 @@ export function createSaveSlots(
     // Match the published game even before the first simulation step.
     session.markExplored(true);
     session.applyStrongholdOccupation();
-    if (session.tide.active && session.tide.strongholdId) {
-      session.spawnTideWave(session.tide.strongholdId, session.tide.waveLeft, false);
-    }
     session.camera.move(Math.max(0, Math.min(WORLD - W, p.x - W / 2)), Math.max(0, Math.min(WORLD - H, p.y - H / 2)));
     session.reconcileProgress(true);
     session.activeSlot = data.slot;
@@ -206,6 +200,11 @@ export function createSaveSlots(
     session.slotMsg = '';
     if (!data.prologueSeen) {
       session.prologue = PrologueScene();
+      if(data.arrival){
+        const checkpoint=session.pages.drawn('bridge')?data.arrival:
+          data.arrival==='fall'?'fall':'bridge';
+        session.prologue.arrival=createArrival(session.world,checkpoint);
+      }
       session.mode = 'prologue';
       session.audio.setMusic(false);
     } else if (data.flags.endingSeen && !data.flags.epilogue) {
@@ -222,7 +221,7 @@ export function createSaveSlots(
       const inn=session.areas.inn();if(inn)session.addToast(INTERIORS[inn.id].name+' · 南门回镇',COLOR.gold);
       else if (session.areas.id()==='faded-valley') {
         session.addToast(session.valley?.studio?'遗忘画室 · 南门可返回':'继续探索失色河谷 · 返程门仍在西岸', COLOR.cyan);
-      } else if (!session.tide.active) {
+      } else {
         session.addToast(
           `继续冒险 · 第 ${session.day} 天 ${session.clockLabel()} · 据点 ${session.capturedStrongholds().length}/${STRONGHOLDS.length}`,
           COLOR.gold,

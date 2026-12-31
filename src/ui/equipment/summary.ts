@@ -60,7 +60,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
           ? `魔力自然恢复 +0.4/秒（合计 ${facts.mpRegenRate.toFixed(1)}/秒）`
           : facts.side === 'lit'
             ? '渡灯已点亮 · 此路未获护符'
-            : '池岸支线 · 守住刻名碑',
+            : '池岸支线 · 安放刻名碑',
         equipped: facts.equipment.amulet,
       },
       {
@@ -71,7 +71,7 @@ export function equipmentSummary(facts: EquipmentFacts, level: number): Pick<Inv
           ? '移动与疾行速度 +10%'
           : facts.side === 'engraved'
             ? '石碑已刻名 · 此路未获旅人靴'
-            : '池岸支线 · 守住引路灯',
+            : '池岸支线 · 安放引路灯',
         equipped: facts.equipment.boots,
       },
     ],

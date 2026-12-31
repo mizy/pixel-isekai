@@ -18,6 +18,7 @@ type Buttons = Readonly<{
 function sample(g: Game) {
   const p = g.player;
   const w = g.gear.wielded();
+  const line = g.dialogue?.lines[g.dialogue.index] ?? g.prologue?.arrival?.caption() ?? g.prologue?.dialogueReadout;
   const actors = Object.fromEntries(
     g.activeMonsters().map((m) => [
       'monster/' + g.monsterId(m),
@@ -40,6 +41,10 @@ function sample(g: Game) {
   );
   return {
     mode: g.mode,
+    checkpoint: g.prologue?.arrival?.state.checkpoint ?? g.prologue?.phase ?? null,
+    sceneSeconds: g.prologue?.arrival?.state.t ?? g.prologue?.transT ?? null,
+    line: line?.text ?? null,
+    speaker: line?.speaker ?? null,
     area: g.areas.id(),
     room: g.valley?.studio?.room.key ?? null,
     quest: { ...g.quest },
@@ -101,14 +106,34 @@ export function trialPort(game: Game, runtime: Runtime) {
   });
 }
 
+export type TrialCue = 'canvas' | 'awaken' | 'recognize';
+
+export function restoreTrial(game: Game, text: string, cue?: TrialCue) {
+  const parsed = parseSaveJson(text);
+  if (!parsed.ok) throw Error(parsed.error);
+  const data = parsed.data;
+  game.slots = createMemorySlots(data);
+  if (!game.loadSlot(data.slot)) throw Error(game.slotMsg || 'Trial load failed');
+  if (!cue) return;
+  const scene = game.prologue;
+  if (!scene) throw Error('Expected a prologue checkpoint');
+  if (cue === 'canvas' && !scene.arrival) {
+    scene.introT = 0;
+    scene.interact('canvas');
+    scene.canvasBeat = 2;
+    scene.startTransition(false);
+  } else if (scene.arrival?.state.checkpoint === 'fall' && (cue === 'awaken' || cue === 'recognize')) {
+    scene.arrival.state.t = cue === 'awaken' ? 6 : 21;
+  } else throw Error('Invalid trial cue');
+}
+
 export function createAdventureTrial(
   text: string,
   seed: number,
   assets: Assets,
   ctx: CanvasRenderingContext2D,
+  cue?: TrialCue,
 ) {
-  const parsed = parseSaveJson(text);
-  if (!parsed.ok) throw Error(parsed.error);
   const runtime = createSession<PressIntent>(seed, 192 * 1024);
   const input = Input(runtime.enqueue);
   let game: Game | undefined;
@@ -125,9 +150,7 @@ export function createAdventureTrial(
   }
   try {
     game = Game(assets, ctx, input, runtime);
-    const data = parsed.data;
-    game.slots = createMemorySlots(data);
-    if (!game.loadSlot(data.slot)) throw Error(game.slotMsg || 'Trial load failed');
+    restoreTrial(game, text, cue);
     const port = trialPort(game, runtime);
     function check() {
       if (closed) throw Error('Closed trial');

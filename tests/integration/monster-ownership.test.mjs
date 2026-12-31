@@ -5,7 +5,7 @@ import { runnerImport } from 'vite';
 import { load } from './load.mjs';
 
 const { createCpuArena } = await load('memory');
-const { createMonsterRoster, monsterTurn, spawnMonster, eraserTurn } = await load('characters');
+const { createMonsterRoster, monsterTurn, spawnMonster } = await load('characters');
 const sessionModule = async name =>
   (await runnerImport(resolve('src/application/sessions', name + '.ts'), { configFile: false })).module;
 const { createEntities } = await sessionModule('entities');
@@ -16,7 +16,7 @@ const rng = { behavior: () => 0.5, effects: () => 0.5 };
 const noop = () => {};
 const player = { x: 40, y: 10, invulnT: 0 };
 const spawn = (role = 'normal') => spawnMonster(rng,
-  role === 'boss' ? 'goblin_king' : role === 'tide' ? 'eraser' : 'slime', 10, 10, role,
+  role === 'boss' ? 'goblin_king' : 'slime', 10, 10, role,
   { speed: 20, aggroR: 100 });
 const entitiesForGame = () => createEntities(createCpuArena(512 * 1024));
 const rosterForGame = () => createMonsterRoster(createCpuArena(1024), 1);
@@ -157,18 +157,6 @@ test('world state ignores unrelated fields and rejects invalid movement, death a
   assert.throws(() => m.stunT, /Expired row/);
 });
 
-test('eraser touch commits first, invalidation during damage prevents the following step', () => {
-  const roster = rosterForGame();
-  const m = roster.attach(spawn('tide'));
-  const turn = eraserTurn(m, { x: 11, y: 10 }, player, 0.1);
-  const actions = roster.actions(m);
-  assert.ok(turn.touch && turn.step);
-  assert.equal(actions.beginEraser(turn), true);
-  assert.deepEqual([m.attackT, m.attackCd], [0.35, 1.3]);
-  roster.releaseAll();
-  assert.equal(actions.finishEraser(turn, { moveWithCollision: () => assert.fail('expired') }), false);
-});
-
 test('dungeon walk, melee and boss blocked stride preserve their different movement rules', () => {
   const entities = entitiesForGame();
   const enemy = entities.monster(spawn('dungeon'));
@@ -235,7 +223,7 @@ test('invalid knockback coordinates do not strand a lethal hit before defeat', (
   assert.deepEqual([m.x, m.y, m.dead, m.hp, m.respawnT], [10, 10, true, 0, 17]);
 });
 
-test('a new wander destination survives a blocked step, then eraser stops before hitting its anchor', () => {
+test('a new wander destination survives a blocked step', () => {
   const roster = rosterForGame();
   const m = roster.attach({ ...spawn(), idleT: 0 });
   const turn = monsterTurn(m, null, 0.1, rng, () => false);
@@ -243,14 +231,6 @@ test('a new wander destination survives a blocked step, then eraser stops before
   assert.equal(roster.actions(m).worldTurn(turn, collision), true);
   assert.deepEqual([m.targetX, m.idleT, m.moving, m.x], [-3, 2.8, false, 10]);
   roster.release(m);
-  const eraser = roster.attach(spawn('tide'));
-  const actions = roster.actions(eraser);
-  const attack = eraserTurn(eraser, player, { x: 8, y: 10 }, 0.1);
-  assert.ok(attack.hitAnchor && !attack.touch);
-  assert.equal(actions.beginEraser(attack), true);
-  assert.equal(eraser.attackCd, 0);
-  assert.equal(actions.finishEraser(attack, collision), true);
-  assert.deepEqual([eraser.attackT, eraser.attackCd, eraser.dir, eraser.moving], [0.4, 1.25, 'left', false]);
 });
 
 test('perception cadence preserves patrol collisions and behavior samples before engagement', () => {

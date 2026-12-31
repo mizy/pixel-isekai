@@ -16,7 +16,7 @@
 
 每局创建一个 `gear = createEquipment()`。应用用 getter 将 `gear.read()` 的 equipment、ownedWeapons、levels 投影到原字段。快照及子对象均冻结，后续命令不会改变旧快照。重开调用 `reset()`，读档用 `restore({ equipment, ownedWeapons, levels })` 复制规范化的字段。没有全局状态或订阅。
 
-应用扣款后用 `gear.grantWeapon()` 获得并装备初始短剑，或用 `gear.grantCloak()` 获得并穿上冒险装。剧情、角色生命、音效和保存由应用协调。守夜奖励用 `gear.grantAccessory('boots')` 或 `gear.grantAccessory('amulet')`。调试授予武器可用 `gear.grantWeapon(id, false)` 保留当前选择。
+应用扣款后用 `gear.grantWeapon()` 获得并装备初始短剑，或用 `gear.grantCloak()` 获得并穿上冒险装。剧情、角色生命、音效和保存由应用协调。池岸安放奖励用 `gear.grantAccessory('boots')` 或 `gear.grantAccessory('amulet')`。调试授予武器可用 `gear.grantWeapon(id, false)` 保留当前选择。
 
 - `nextWeaponId(current, option)` 按同武器族原循环顺序后接其他武器族候选；数字 option 从零开始，D 循环候选，不要求买齐中间武器。预览和提交共用该顺序。
 - `planWeaponChange({ sword, current, option, owned })` 未持剑返回 `needsSword`。已持有目标时返回 `equip`，可购买的目标返回 `buy`。若持有列表缺少初始短剑，轮换到它时返回 `unchanged`，不发起购买。

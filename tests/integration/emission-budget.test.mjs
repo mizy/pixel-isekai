@@ -11,7 +11,7 @@ const { createCpuArena } = await load('memory');
 const sessionModule = async name =>
   (await runnerImport(resolve('src/application/sessions', name + '.ts'), { configFile: false })).module;
 const { createEntities } = await sessionModule('entities');
-const { createNightTides } = await sessionModule('nightTides');
+const { createStrongholds } = await sessionModule('strongholds');
 const { createAttackResolution } = await sessionModule('attackResolution');
 const { createBattleControls } = await sessionModule('battleControls');
 const { cpu } = IMPACT_SPARKS;
@@ -135,7 +135,7 @@ test('real burst classifies distant particles and exhausted budgets consume the 
     const random = () => { draws++; return 0.25; };
     const session = { particles, lowDetail, player: { x: 0, y: 0 }, viewW: 320, viewH: 180,
       rng: { effects: random } };
-    const { burst } = createNightTides(session);
+    const { burst } = createStrongholds(session);
     burst(500, 0, 'far', 100);
     const limit = lowDetail ? cpu.low : cpu.normal;
     assert.equal(particles.size(), limit.distant);
@@ -162,7 +162,7 @@ test('real sweep clips samples at contact and preserves damage, crit and RNG wit
       combatEvents: { resolveFire: (...args) => hits.push(args) }, fireballDamage: () => 12,
       audio: { play() {} }, rng: { effects: () => { draws++; return 0.75; } },
     };
-    session.burst = createNightTides(session).burst;
+    session.burst = createStrongholds(session).burst;
     if (saturated) {
       particles.setDetail(true);
       for (let i = 0; i < 70; i++) particles.spawn(particle('older'), 'impact');

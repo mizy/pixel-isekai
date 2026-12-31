@@ -1,16 +1,13 @@
-import { INK_CAPTURE_COST, STRONGHOLDS, TIDE_HOURS } from '../buildings/anchors';
+import { INK_CAPTURE_COST, STRONGHOLDS } from '../buildings/anchors';
 import { WEAPON_BY_ID } from '../equipment/weapons';
 
 const kills = 3;
 const anchors = 2;
-const watches = 1;
-const schedule = TIDE_HOURS.map((hour) => String(hour).padStart(2, '0')).join('/');
 const sites = STRONGHOLDS.length;
 const swordPrice = WEAPON_BY_ID.apprentice_sword.price;
 
 export const MAIN_QUEST = Object.freeze({
   anchors,
-  watches,
   kills,
   guide: Object.freeze({
     minDistance: 26,
@@ -31,7 +28,6 @@ export const MAIN_QUEST = Object.freeze({
     awakened: Object.freeze({ id: 'aila', label: '艾拉' }),
     pond: '月影池塘',
     entrance: '地牢入口',
-    watch: '守夜',
     dungeon: '地牢深处',
     edge: '世界边缘',
   }),
@@ -71,28 +67,17 @@ export const MAIN_QUEST = Object.freeze({
     goal: (caps: number) => `已占 ${caps}/${sites} · 需占至少 ${anchors} 处据点。`,
     progress: (caps: number) => `据点 ${caps}/${sites} · 主线 6 / 9`,
   }),
-  watch: Object.freeze({
-    schedule: `夜潮 ${schedule} 时\n守在墨锚旁清完擦除团。`,
-    defend: (name: string) => `去${name}\n清完擦除团，守住墨锚。`,
-    warning: '无人守夜时稳定度 -1。',
-    progress: (caps: number, tides: number) => `据点 ${caps}/${sites} · 守夜 ${tides}/${watches} · 7 / 9`,
-  }),
   relearn: Object.freeze({
     title: '重温画术', lines: Object.freeze(['回西北遗迹，找艾拉重温「像素改写」。']), progress: '主线 6 / 9',
   }),
   seal: Object.freeze({
-    title: '补全封条', lines: Object.freeze(['到东边森林尽头，调查地牢石门。', '用「像素改写」补上缺笔，无需守夜。']), progress: '主线 7 / 9',
+    title: '补全封条', lines: Object.freeze(['到东边森林尽头，调查地牢石门。', '用「像素改写」补上缺笔。']), progress: '主线 7 / 9',
   }),
   openDoor: Object.freeze({
     title: '地牢深处', lines: Object.freeze(['石门已开，进入腐朽地牢击败哥布林王。']), progress: '主线 8 / 9',
   }),
   dungeon: Object.freeze({
-    recapture: `地牢封印需要 ${anchors} 处已落墨据点——先去重新落墨。`,
-    count: (caps: number) => `当前据点 ${caps}/${sites}。`,
-    defend: '封印还差一次守夜——夜里清完擦除团。',
-    defended: (caps: number, tides: number) => `已占 ${caps}/${sites} · 守夜成功 ${tides}/${watches}。`,
     fight: '去森林尽头的腐朽地牢，击败哥布林王。',
-    unlocked: (tides: number) => `封印已解 · 守夜 ${tides} 次。`,
     progress: (caps: number) => `据点 ${caps}/${sites} · 主线 8 / 9`,
   }),
   finale: Object.freeze({
@@ -102,9 +87,8 @@ export const MAIN_QUEST = Object.freeze({
   }),
   epilogue: Object.freeze({
     title: '后日谈 · 把这页继续养着',
-    lines: Object.freeze(['自由占点、守夜、刷怪。夜里仍有擦除潮。', '星界传送门可前往失色河谷。']),
-    progress: (caps: number, tides: number, lost: number) =>
-      `已占 ${caps}/${sites} · 守夜成功 ${tides}\n丢失据点 ${lost}`,
+    lines: Object.freeze(['自由占点、探索和刷怪。', '星界传送门可前往失色河谷。']),
+    progress: (caps: number) => `已占 ${caps}/${sites}`,
   }),
 });
 
@@ -117,7 +101,6 @@ export const ST = Object.freeze({
   DUNGEON_DOOR: 4,
   AILA: 5,
   ANCHORS: 6,
-  WATCH: 7,
   DUNGEON: 8,
   FINALE: 9,
   EPILOGUE: 10,

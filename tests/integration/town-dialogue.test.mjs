@@ -18,7 +18,7 @@ const { createTownDialogue } = (
 function talk(id, changes = {}) {
   return planTownDialogue(id, Object.freeze({
     stage: ST.GEAR, kills: 0, epilogue: false, anchorPatrolRewarded: false, firstPageFinalized: false,
-    fireLearned: false, rewriteUnlocked: false, captured: 0, tidesDefended: 0,
+    fireLearned: false, rewriteUnlocked: false, captured: 0,
     coin: 20, reserve: 20, gearStatus: '缺短剑', hasSword: false, swordPrice: 12,
     hasOutfit: false, outfitPrice: 8, side: 'idle', sideGoal: '', ...changes,
   }));
@@ -84,11 +84,11 @@ test('Aila grants rewrite at one stage and reports current progress afterwards',
   assert.equal(meeting.after, 'unlockRewrite');
   assert.match(meeting.lines.at(-1), /点画笔或按 F/);
   assert.doesNotMatch(meeting.lines.join(''), /按 L/);
-  for (const [stage, hint] of [[ST.ANCHORS, /先占下两处/], [ST.WATCH, /擦除潮/], [ST.DUNGEON, /哥布林王/]]) {
-    const plan = talk('aila', { stage, captured: 2, tidesDefended: 1 });
+  for (const [stage, hint] of [[ST.ANCHORS, /占下两处/], [ST.DUNGEON, /哥布林王/]]) {
+    const plan = talk('aila', { stage, captured: 2 });
     assert.equal(plan.after, null);
     assert.match(plan.lines[0], hint);
-    assert.equal(plan.lines[1], '当前：已占据点 2/4 · 守夜成功 1 次。');
+    assert.equal(plan.lines[1], '当前：已占据点 2/4。');
   }
   assert.match(talk('aila', { stage: ST.FINALE }).lines[1], /第 0 笔/);
 });

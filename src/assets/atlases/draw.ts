@@ -319,7 +319,7 @@ function drawStunStars(ctx: CanvasRenderingContext2D, x: number, y: number, time
   }
 }
 
-/** 擦除团（夜潮小怪）：白灰橡皮块 + 品红/青色故障像素，盯着墨锚啃 */
+/** 擦除团：白灰橡皮块 + 品红/青色故障像素 */
 function drawEraser(
   ctx: CanvasRenderingContext2D,
   m: Monster,

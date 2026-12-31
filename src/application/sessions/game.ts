@@ -26,7 +26,7 @@ import { createLandmarkInteraction, landmarkInteractionPort } from './landmarkIn
 import { createMonsterActivity, monsterActivityPort } from './monsterActivity';
 import { createMovement, movementPort } from './movement';
 import { createNewAdventure, newAdventurePort } from './newAdventure';
-import { createNightTides, nightTidesPort } from './nightTides';
+import { createStrongholds, strongholdsPort } from './strongholds';
 import { createNpcActivity, npcActivityPort } from './npcActivity';
 import { createPlayerCreation, playerCreationPort } from './playerCreation';
 import { createPlayerPanels, playerPanelsPort } from './playerPanels';
@@ -122,7 +122,7 @@ export function Game(
     ...createInteraction(interactionPort(session)),
     ...createTownDialogue(townDialoguePort(session), runtime.commit),
     ...createLandmarkInteraction(landmarkInteractionPort(session)),
-    ...createNightTides(nightTidesPort(session)),
+    ...createStrongholds(strongholdsPort(session)),
     ...createDungeonEncounter(dungeonEncounterPort(session)),
     ...createExploration(explorationPort(session)),
     ...createQuestGuide(questGuidePort(session)),
@@ -212,7 +212,6 @@ export function Game(
       current() && member(m) ? commands.damageMonster(m, dmg, source, opts) : null;
     session.killMonster = battleCommand(commands.killMonster, m => m);
     session.damagePlayer = battleCommand(commands.damagePlayer, (_, m) => m);
-    session.damageAnchor = battleCommand(commands.damageAnchor, m => m);
     session.onBossDefeated = battleCommand(commands.onBossDefeated, m => m);
     session.execBossMove = battleCommand(commands.execBossMove, m => m);
     session.applySwordHit = battleCommand(commands.applySwordHit);

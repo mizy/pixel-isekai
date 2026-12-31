@@ -1,5 +1,4 @@
 import { FIELD_BOSSES, monsterBase, type Monster, type MonsterKind, type MonsterRole } from '../../data';
-export const TIDE_WAVE_HP = monsterBase('eraser').hp;
 export function spawnMonster(
   rng: { effects: () => number; behavior: () => number },
   kind: MonsterKind,

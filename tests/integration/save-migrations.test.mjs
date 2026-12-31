@@ -5,7 +5,7 @@ import { load } from './load.mjs';
 const { SAVE_VERSION, defaultSave, normalizeSave, parseSaveJson } = await load('saves');
 
 test('v1 stage and pre-expansion spawn migration occur exactly once', () => {
-  const stages = [0, 3, 4, 5, 6, 7, 8, 9, 10];
+  const stages = [0, 3, 4, 5, 6, 8, 8, 9, 10];
   for (const [old, stage] of stages.entries()) {
     const source = { version: 1, quest: { stage: old }, player: { x: 1, y: 1 }, savedAt: 100 };
     const migrated = normalizeSave(source, 2);

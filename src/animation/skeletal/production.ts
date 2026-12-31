@@ -1,10 +1,12 @@
 import { groundAngle, usesSingleSword } from './one-hand';
-import { actorProduction, type HumanoidSkin } from '../../assets';
+import { guildMotions, lessonMotion, arrivalMotion, actorProduction, type HumanoidSkin } from '../../assets';
 import { oblique, sampleAction, type FramePose } from '../transitions/action';
 import { sampleHumanoid, SWORD_REACH, type SkinLayer } from './humanoid';
 import type { Point } from './pose';
 
-const clips: Readonly<Record<string, number[][][]>> = actorProduction.clips;
+const clips: Readonly<Record<string, number[][][]>> = Object.freeze({
+  ...actorProduction.clips,...guildMotions,'right-stumble':lessonMotion,'right-arrival':arrivalMotion,
+});
 const loop = (n: number) => n - Math.floor(n);
 function select(cell: number, pose: FramePose) {
   const a = sampleAction(pose);
@@ -17,6 +19,13 @@ function select(cell: number, pose: FramePose) {
   }
   if (pose.customClip) {
     action = pose.customClip.id;
+    const key=dir+'-'+action;
+    if(Object.hasOwn(guildMotions,key))return {
+      key,cut:true,t:Math.max(0,Math.min(1,pose.customClip.seconds*10/(clips[key].length-1))),
+    };
+    if(action==='arrival'&&dir==='right')return {
+      key:'right-arrival',cut:true,t:Math.min(1,Math.max(0,pose.customClip.seconds/6.8)),
+    };
     t = (pose.customClip.seconds * 25) / (clips[dir + '-' + action]?.length || 1);
   } else if (pose.kick !== undefined) {
     action = 'kick';
@@ -25,7 +34,7 @@ function select(cell: number, pose: FramePose) {
     if (usesSingleSword(pose)) {
       const stage = pose.stage === 2 ? 2 : pose.stage === 1 ? 1 : 0;
       return {
-        key: dir + '-cut' + stage,
+        key: pose.swordForm==='stumble' && dir==='right' && stage===0 ? 'right-stumble' : dir + '-cut' + stage,
         t: Math.max(0, Math.min(1, ((pose.strike ?? 0) + 1) / 2)),
         cut: true,
       };

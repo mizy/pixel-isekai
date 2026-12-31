@@ -53,7 +53,7 @@ export function createWorldDetails(view: Pick<Presentation,
   'assets' | 'day' | 'world' | 'lowDetail' | 'dungeon' | 'player' | 'flags' | 'poiFound' | 'interactables' |
   'monsters' | 'pickups' | 'arcFx' | 'reviveFxT' | 'suppressImpacts' | 'hours' | 'nightFactor' |
   'renderSlash' | 'renderRespawnFx' | 'renderReviveFx' | 'renderStrongholdAnchors' | 'renderFinaleOmen'
-> & Partial<Pick<Presentation, 'drawn'>>) {
+> & Partial<Pick<Presentation, 'drawn'|'prologue'>>) {
   const pages = new Map<string, { key: string; texture: SceneTextureRef }>();
   const motion = new Map<string, WorldSprite>();
   const glyphs = new Map<number, SceneTextureRef>();
@@ -107,7 +107,15 @@ export function createWorldDetails(view: Pick<Presentation,
           sprites.push({ id, x, y, sortY, width, height, anchorY: 0.5, texture: pages.get(id)!.texture });
         };
         const page: Paint = (ctx, left, top) => paintPages(ctx, left, top, drawn, day, hours, assets, time);
-        tile('sketches', 2548, 2528, 144, pageKey(drawn, sketchFlags), page);
+        const stroke=view.prologue?.arrival?.stroke ?? 1;
+        tile('sketches',2548,2528,144,pageKey(drawn,sketchFlags)+'/'+stroke,(ctx,left,top)=>{
+          if(stroke===1)return page(ctx,left,top);
+          paintPages(ctx,left,top,id=>id!=='bridge'&&drawn(id),day,hours,assets,time);
+          if(stroke>0){
+            ctx.save();ctx.beginPath();ctx.rect(2530-left,2553-top,76*stroke,30);ctx.clip();
+            page(ctx,left,top);ctx.restore();
+          }
+        });
         tile('vine', 4200, 2652, 104, pageKey(drawn, caveFlags), page);
         if (moonlit(day, hours)) tile('moon', 3080, 996, 224, 'moon', page);
         tile('home', 2648, 2240, 80, String(drawn('pet')) + Math.floor(hours * 4), page);

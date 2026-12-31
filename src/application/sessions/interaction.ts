@@ -1,5 +1,5 @@
 import { sessionPort } from './ports';
-import { clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, FOREST_TRAVELER_ID, travelerHomecomingLines, type StrongholdId } from '../../data';
+import { TOWN_DIALOGUE, clothingBenefits, COLOR, OUTFIT_BY_ID, STRONGHOLD_BY_ID, FOREST_TRAVELER_ID, travelerHomecomingLines, type StrongholdId } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
 import { ST } from '../../story';
 import { CLOAK_HP_BONUS } from '../../characters';
@@ -10,7 +10,7 @@ import { protectsStarterBridge } from './pages';
 export const interactionPort = sessionPort(
   ['garden','interactables', 'world', 'hours','day','pages','capturedStrongholds','quest', 'player', 'npcs', 'poiFound', 'side', 'equipment', 'flags', 'hasAdventurerOutfit', 'gear', 'inventory',
     'quests', 'strongholds', 'story', 'audio', 'monsters', 'addToast', 'saveNow', 'vitals',
-    'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater', 'swordDamage',
+    'items', 'reconcileProgress', 'openDialogue', 'burst', 'addFloater',
     'grantReward', 'openNpcDialogue', 'handleAnchorInteract', 'handleObject', 'say',
     'openAnchor', 'currentOutfit'],
   [],
@@ -141,12 +141,12 @@ export function createInteraction(
     session.story.buySword();
     const p = session.player;
     session.burst(p.x, p.y - 14, '#ffe89a', 14);
-    session.addToast(`购入 学徒短剑（-${SWORD_PRICE} 金币）· 按 J 三段连击已解锁`, COLOR.cyan);
-    session.addToast('跳起后按普攻可接跳斩 · 在行囊的装备页切换武器', '#ffd27a');
-    session.addToast(`当前：挥斩伤害 ${session.swordDamage()} · 金币 ${session.items.coin}`, COLOR.text);
     session.audio.play('trade');
     session.reconcileProgress();
     session.saveNow();
+    session.openDialogue(TOWN_DIALOGUE.firstSwordLesson(heroPortrait()),()=>{
+      session.addToast('学徒短剑 · 轻按普攻挥剑，连续按下衔接三式',COLOR.cyan);
+    });
   }
 
   /** 莉莉：花 8 金币买旧冒险装（真实扣款；买后自动换上并切换行走表/头像/立绘） */

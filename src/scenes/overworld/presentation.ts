@@ -54,11 +54,10 @@ type Frame = Readonly<{
   interactables: readonly Readonly<Interactable>[];
   equipment: {readonly sword: unknown; readonly kit?: import('../../data').Kit};
   strongholds: Readonly<Record<StrongholdId, Readonly<StrongholdSave>>>;
-  tide: Readonly<{active:boolean; strongholdId: StrongholdId | null}>;
   poiFound: Readonly<Record<string, Readonly<PoiSave>>>;
   quest: Readonly<{ stage: number; totalKills: number; valleyChoice?: ValleyChoice }>;
   flags: Readonly<{ fireLearned: boolean; firstPageFinalized: boolean; endingSeen: boolean; epilogue: boolean;
-    tidesDefended: number; tidesFailed: number }>;
+    }>;
   side: string;
   time: number;
   uiTime: number;

@@ -12,8 +12,6 @@ export function freshFlags() {
     endingSeen: false,
     epilogue: false,
     anchorPatrolRewarded: false,
-    tidesDefended: 0,
-    tidesFailed: 0,
     strongholdsLost: 0,
     swordBought: false,
     outfitBought: false,
@@ -80,15 +78,6 @@ function storyCommands(flags: ReturnType<typeof freshFlags>) {
     },
     buyOutfit() {
       flags.outfitBought = true;
-    },
-    defendTide() {
-      flags.tidesDefended++;
-    },
-    failTide() {
-      flags.tidesFailed++;
-    },
-    loseStronghold() {
-      flags.strongholdsLost++;
     },
     finalizePage() {
       flags.firstPageFinalized = true;

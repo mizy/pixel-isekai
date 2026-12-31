@@ -12,9 +12,9 @@ import type { PlayState } from './state';
 
 export const injuryAndLootPort = sessionPort(
   ['progression','actions','activeMonsters', 'gear', 'pages', 'valley', 'settleValleyGuard', 'particles', 'flight', 'conversation', 'entities', 'motion', 'player', 'projectiles', 'inDungeon',
-    'skills', 'quests', 'strongholds', 'nightTide', 'story', 'audio', 'monsters', 'saveNow',
+    'skills', 'quests', 'strongholds', 'story', 'audio', 'monsters', 'saveNow',
     'vitals', 'side', 'burst', 'addShake', 'spawnSlashArc', 'activeCollision', 'engageBoss', 'onBossDefeated',
-    'killMonster', 'activeTideErasers', 'resolveTide', 'drops', 'addToast', 'addFloater',
+    'killMonster', 'drops', 'addToast', 'addFloater',
     'grantReward', 'rng', 'gainExp', 'addInk'],
   ['deathT', 'deathInDungeon', 'mode'],
 );
@@ -44,9 +44,6 @@ export function createInjuryAndLoot(
     | 'onBossDefeated'
     | 'killMonster'
     | 'inDungeon'
-    | 'nightTide'
-    | 'activeTideErasers'
-    | 'resolveTide'
     | 'side'
     | 'strongholds'
     | 'story'
@@ -180,15 +177,6 @@ export function createInjuryAndLoot(
     ));
     const inDungeon = session.inDungeon;
     const role = m.role ?? 'normal';
-
-    if (role === 'tide') {
-      const outcome = session.nightTide.advance(0, session.activeTideErasers());
-      session.gainExp(m.exp, defer);
-      session.addInk(m.inkDrop ?? 1, m.x, m.y, defer);
-      if (outcome === 'defended') session.resolveTide(true);
-      effects.forEach(present);
-      return;
-    }
 
     const shore = strongholdAnchorPos(STRONGHOLD_BY_ID.pond);
     const recovered =

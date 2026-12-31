@@ -460,7 +460,7 @@ flowchart LR
   App --> Gear["equipment · 装备实例、衣裤和切换计划"]
   App --> Trade["economy / crafting · 报价"]
   App -->|grant / spend / prepare| Stock["inventory · 每局库存快照"]
-  App -->|start / advance / damage| Tide["world · 时钟与夜潮"]
+  App -->|advance / income| Clock["world · 时钟与据点"]
   App -->|查询| Map["world · 区域布局与碰撞"]
   App -->|只读视图输入| UI["ui · HUD、背包与地图标记"]
   App --> Battle["combat · 技能阶段、弹道与命中"]
@@ -547,7 +547,7 @@ flowchart TD
   More -->|否| Draw["graphics/extraction 提取绘制数据"]
 ```
 
-- `application/sessions` 持有本局和预览实例。沿用 60 Hz 固定模拟、单帧最多追赶 5 步的上限，超额时间丢弃并计数。零模拟步仍可绘制。后台恢复重置累积，不补算离线夜潮。世界时间由 world/time 按规则换算，表现时间随暂停冻结，界面时钟可独立推进。
+- `application/sessions` 持有本局和预览实例。沿用 60 Hz 固定模拟、单帧最多追赶 5 步的上限，超额时间丢弃并计数。零模拟步仍可绘制。后台恢复重置累积，不补算离线产出。世界时间由 world/time 按规则换算，表现时间随暂停冻结，界面时钟可独立推进。
 - `application/player-intents` 区分连续按住与单次边沿，命令按模拟步和入队序号消费一次。状态剩余时间在命中前更新，过期效果不参与本步计算。依稳定顺序处理命中，死亡后拒绝新动作，已经独立发射的投射物按技能定义继续或取消。
 - `memory/handles` 管理身份校验，领域维护句柄到各自数据列的关联。一个角色可同时有关联的移动、状态、装备和技能数据。不同池的相同索引不表示相同实体。遍历中先标记失效，提交时批量增删并清理关联，禁止跨领域遍历可写列。
 - `application/random-streams` 为战斗、掉落、行为和表现分配独立序列。按稳定实体身份和命令顺序消费，不按 Worker 返回顺序抽样。跨存档精确恢复随机序列需要保存序列状态或可重建的计数；现有 v7 不保证逐步回放。
@@ -571,7 +571,7 @@ flowchart LR
   Act --> Rules["复用玩家移动与战斗命令"]
 ```
 
-`world/chunks` 记录分区身份和变化量，streaming 管装载、预取、卸载与请求代次。simulation 根据玩法距离与事件重要性选择完整、降频、规则推进或休眠。远处据点按世界时间产出，夜潮参与对象保持必要模拟。剔除、降低画质、卸载纹理不得改变收益。离开区块先保存必要状态，迟到结果不得覆盖新区域。
+`world/chunks` 记录分区身份和变化量，streaming 管装载、预取、卸载与请求代次。simulation 根据玩法距离与事件重要性选择完整、降频、规则推进或休眠。远处据点按世界时间产出。剔除、降低画质、卸载纹理不得改变收益。离开区块先保存必要状态，迟到结果不得覆盖新区域。
 
 空间网格只持有派生索引。移动后收集跨格变化，范围查询覆盖相交格并按句柄去重。高速弹以整个步长内的扫掠范围筛选，再做连续相交测试，按接触时间与稳定 ID 排序。GPU、Worker 和 CPU 候选与小规模暴力参考结果对照，允许保守多报，不允许漏报。
 
@@ -1271,7 +1271,7 @@ src/
     decision.worker.ts    隔离的批处理入口
     proximity.ts          按输入顺序生成候选
   effects/weather/shaders/
-    rain.ts               夜潮雨滴
+    rain.ts               雨滴
 ```
 
 命中通知只读本次结果，衍生攻击延到下一模拟步，取消、换代和资源复用沿用会话身份。详见 [application](modules/application.md)、[characters](modules/characters.md) 和 [compute](modules/compute.md)。以下验收条件仍须分别举证。

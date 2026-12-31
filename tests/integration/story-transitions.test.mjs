@@ -129,3 +129,62 @@ test('gap ignores clicks and right button returns to title only after a successf
     assert.deepEqual(effects, ok ? ['save', 'leave', 'silent', 'menu'] : ['save']);
   }
 });
+
+test('entering the painting waits for one free stroke, then escorts the player before registration', () => {
+  const {session, effects}=game();
+  let pressed='',held='',painted=0;
+  session.screenH=270;
+  Object.assign(session.input,{
+    wasPressed:k=>k===pressed,isDown:k=>k===held,axis:()=>({x:0,y:0,mag:0}),
+  });
+  session.pages={
+    paint(id,anchors,pay,protect){
+      assert.equal(id,'bridge');
+      assert.equal(protect,true);
+      assert.equal(pay(1),false);
+      painted++;
+    },
+    drawn:()=>painted>0,
+  };
+  session.camera={move(){}};
+  session.motion={relocate:p=>Object.assign(session.player,p)};
+  session.npcs=[{id:'mira'}];
+  session.openNpcDialogue=n=>effects.push(n.id);
+  session.startNewGame(1);
+  session.prologue.startTransition(false);
+  session.updatePrologue(3);
+  const state=session.prologue.arrival.state;
+  assert.equal(state.checkpoint,'fall');
+  held='escape';
+  session.updatePrologue(1.1);
+  held='';
+  session.updatePrologue(60);
+  assert.equal(state.checkpoint,'bridge');
+  assert.equal(painted,0);
+  pressed='e';
+  session.updatePrologue(.01);
+  session.updatePrologue(.01);
+  assert.equal(painted,1);
+  pressed='';
+  session.updatePrologue(21);
+  assert.equal(state.checkpoint,'escort');
+  for(let i=0;i<120;i++)session.updatePrologue(.05);
+  assert.equal(state.mira.moving,false);
+  assert.equal(state.checkpoint,'escort');
+  pressed='e';
+  for(let i=0;i<140&&state.checkpoint==='escort';i++)session.updatePrologue(.05);
+  assert.equal(state.checkpoint,'guild');
+  assert.equal(effects.includes('mira'),false);
+  session.updatePrologue(14);
+  assert.equal(effects.includes('mira'),false);
+  assert.match(session.prologue.arrival.caption().text,/口袋/);
+  session.updatePrologue(25);
+  assert.match(session.prologue.arrival.caption().text,/谋生/);
+  session.updatePrologue(26);
+  assert.match(session.prologue.arrival.caption().text,/登记/);
+  assert.equal(effects.includes('mira'),false);
+  session.updatePrologue(3);
+  assert.equal(session.prologueMode,'watched');
+  assert.equal(effects.at(-1),'mira');
+  assert.equal(effects.includes('toast'),false);
+});

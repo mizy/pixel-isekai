@@ -11,7 +11,7 @@ export function advanceDialogue(cursor: Cursor, dt: number, input: 'next' | 'com
   const duration = line.text.length / 36;
   const charT = cursor.charT + dt;
   if (input !== 'wait' && charT < duration) return { index, charT: duration, closed: false, sound: true };
-  if (input !== 'next') return { index, charT, closed: false, sound: false };
+  if (input !== 'next' && !(line.lesson && charT >= line.lesson.duration)) return { index, charT, closed: false, sound: false };
   if (index + 1 < lines.length) return { index: index + 1, charT: 0, closed: false, sound: true };
   return { index, charT, closed: true, sound: false };
 }

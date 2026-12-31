@@ -40,11 +40,11 @@ test('side transitions reject early events, stale branches and duplicate rewards
   assert.equal(q.readSide(), 'forge');
   assert.equal(runtime.commit([stale]), false);
   assert.equal(runtime.commit([q.prepareSide('light')]), true);
-  assert.equal(q.advanceSide('defendPond'), false);
+  assert.equal(q.advanceSide('placePond'), false);
   q.restore({ ...q.read(), stage: ST.ANCHORS });
-  assert.equal(q.advanceSide('defendPond'), true);
+  assert.equal(q.advanceSide('placePond'), true);
   assert.equal(q.readSide(), 'lit');
-  assert.equal(q.advanceSide('defendPond'), false);
+  assert.equal(q.advanceSide('placePond'), false);
 });
 
 test('渡口支线地图目标随阶段和地点切换，未解锁或先随主线时不误导导航', () => {
@@ -88,7 +88,7 @@ test('forge pays and persists one branch, restoring the detached save does not g
   g.transact({ kind: 'story', branch: 'stone' });
   assert.equal(writes.length, 1);
   assert.deepEqual([writes[0].side, writes[0].items.gel, writes[0].items.herb], ['light', 0, 0]);
-  g.quests.advanceSide('defendPond');
+  g.quests.advanceSide('placePond');
   assert.equal(writes[0].side, 'light');
   g.applySave(writes[0]);
   assert.equal(g.side, 'light');
@@ -135,41 +135,56 @@ test('failure keeps pause confirmation and dungeon until a synchronous write suc
   assert.deepEqual([g.mode, g.pauseConfirm, g.inDungeon, g.saveFailed], ['title', null, false, false]);
 });
 
-test('full pool postpones the whole tide and presentation failures cannot split rewards', (t) => {
+test('placing the lamp at the captured pond grants the reward once without advancing time', t => {
   const { g, writes } = setup(t);
-  t.mock.method(console, 'error', () => {});
-  g.occupation.capture('pond', 0);
-  g.occupation.adjust('pond', -1);
-  g.occupation.adjust('pond', -1);
+  const time = g.absTime();
   g.quests.restore({ ...g.quest, stage: ST.ANCHORS }, 'light');
-  const next = g.nextTideAbs;
-  while (g.entities.monsterCount() < 1022) assert.ok(g.debugSpawnMonster('slime'));
-  g.startTide();
-  assert.equal(g.tide.active, false);
-  assert.equal(g.nextTideAbs, next);
-  g.monsters.pop();
-  g.entities.sync(g.monsters, []);
-  g.audio = { play() { throw Error('sound'); } };
-  g.addToast = () => { throw Error('toast'); };
-  g.startTide();
-  assert.equal(g.tide.active, true);
-  assert.equal(g.entities.monsterCount(), 1024);
-  assert.equal(g.debugSpawnMonster('slime'), null);
+  g.openAnchor('pond');
+  assert.equal(g.side, 'light');
+  g.occupation.capture('pond', 0);
+  g.openAnchor('camp');
+  assert.equal(g.side, 'light');
   const coins = g.items.coin;
   const n = writes.length;
-  g.resolveTide(true);
-  g.resolveTide(true);
+  g.openAnchor('pond');
+  assert.match(g.anchorMsg, /旅人靴/);
+  g.openAnchor('pond');
   assert.equal(g.side, 'lit');
-  assert.equal(g.items.coin, coins + 5);
+  assert.equal(g.items.coin, coins);
   assert.equal(writes.length, n + 1);
   assert.ok(g.equipment.boots);
+  assert.equal(g.absTime(), time);
+});
+
+test('the first pond capture also settles an existing stone once, after paying for the anchor', t => {
+  const { g, writes } = setup(t);
+  g.quests.restore({ ...g.quest, stage: ST.ANCHORS }, 'stone');
+  g.openAnchor('pond');
+  g.anchorPrimary('pond');
+  assert.equal(g.side, 'stone');
+  assert.equal(g.strongholds.pond.captured, false);
+  assert.match(g.anchorMsg, /守卫/);
+  for (const m of g.monsters) {
+    if (m.role === 'guard' && m.strongholdId === 'pond') g.entities.retireMonster(m);
+  }
+  g.anchorPrimary('pond');
+  assert.match(g.anchorMsg, /墨不足/);
+  assert.equal(g.side, 'stone');
+  g.inventory.grant({ ink: 8 });
+  g.anchorPrimary('pond');
+  assert.equal(g.side, 'engraved');
+  assert.equal(g.strongholds.pond.captured, true);
+  assert.equal(g.equipment.amulet, true);
+  assert.equal(g.items.ink, 8);
+  assert.equal(writes.at(-1).side, 'engraved');
+  g.openAnchor('pond');
+  assert.equal(g.items.ink, 8);
 });
 
 test('oversized save fails before replacing live state', (t) => {
   const { g } = setup(t);
   const data = g.collectSave(0);
-  Object.assign(data.tide, { active: true, strongholdId: 'pond', waveLeft: 3, waveTotal: 3, timeLeft: 20 });
-  g.world.monsterSpawns = Array(1024 - g.entities.monsterCount() - 1).fill({ kind: 'slime', x: 80, y: 80 });
+  g.world.monsterSpawns = Array(1025 - g.entities.monsterCount()).fill({ kind: 'slime', x: 80, y: 80 });
   const before = g.player;
   assert.throws(() => g.applySave(data), /容量/);
   assert.equal(g.player, before);
@@ -235,41 +250,19 @@ test('real command and scene ports preserve live queries without leaking the ses
   assert.equal(g.jBuffered, false);
 });
 
-test('night tide expiry uses the same projected risk and never subtracts twice after contact', (t) => {
-  const { g, writes } = setup(t);
-  g.occupation.capture('pond', 0);
-  g.quests.restore({ ...g.quest, stage: ST.ANCHORS });
-  g.startTide();
-  assert.equal(g.tide.active, true);
-  assert.equal(g.buildHud().tideRisk, '超时稳定度 -1 · 清完可守住');
-  assert.equal(g.nightTide.damage('pond'), true);
-  g.occupation.adjust('pond', -1);
-  const n = writes.length;
-  assert.equal(g.strongholds.pond.stability, 2);
-  assert.equal(g.buildHud().tideRisk, '已受损 · 超时不再扣 · 守住恢复');
-  g.resolveTide(false);
-  assert.equal(g.strongholds.pond.stability, 2);
-  assert.equal(g.tide.active, false);
-  assert.equal(g.buildHud().tideRisk, '');
-  assert.match(g.bannerSub, /结算不再扣/);
-  assert.equal(writes.length, n + 1);
-  g.resolveTide(false);
-  assert.equal(g.strongholds.pond.stability, 2);
-  assert.equal(writes.length, n + 1);
 
-  const last = setup(t, 99).g;
-  last.occupation.capture('pond', 0);
-  last.occupation.adjust('pond', -1);
-  last.occupation.adjust('pond', -1);
-  last.quests.restore({ ...last.quest, stage: ST.ANCHORS });
-  last.startTide();
-  assert.equal(last.tide.damaged, false);
-  assert.equal(last.buildHud().tideRisk, '超时失守 · 清完可守住');
-  last.resolveTide(false);
-  assert.equal(last.strongholds.pond.captured, false);
-  assert.equal(last.flags.strongholdsLost, 1);
-  assert.equal(last.tide.active, false);
-  assert.equal(last.buildHud().tideRisk, '');
-  last.resolveTide(false);
-  assert.equal(last.flags.strongholdsLost, 1);
+test('legacy stage 7 opens the dungeon and discards a pending attack without changing the pond reward', async t => {
+  const { normalizeSave } = await load('saves');
+  const { g } = setup(t);
+  g.occupation.capture('pond', 0);
+  const raw = structuredClone(g.collectSave(0));
+  raw.quest.stage = 7;
+  raw.side = 'stone';
+  raw.tide = { active: true, strongholdId: 'pond', waveLeft: 3, timeLeft: 12 };
+  raw.nextTideAbs = 21;
+  const saved = normalizeSave(raw);
+  assert.equal(saved.quest.stage, ST.DUNGEON);
+  assert.equal(saved.side, 'stone');
+  assert.equal(saved.strongholds.pond.captured, true);
+  assert.equal('tide' in saved || 'nextTideAbs' in saved, false);
 });

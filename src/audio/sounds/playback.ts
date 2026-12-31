@@ -27,6 +27,8 @@ export type SfxName =
   | 'heavy'
   | 'crit'
   | 'jump'
+  | 'stomach'
+  | 'arrival'
   | 'land'
   | 'shield'
   | 'dash'
@@ -249,6 +251,17 @@ export function AudioEngine(devices?: AudioDevices) {
         case 'jump':
           this.tone('triangle', 300, 0.16, 0.09, t, undefined, 760);
           this.hiss(0.14, 0.1, 'highpass', 900, 2200, t);
+          break;
+        case 'stomach':
+          this.hiss(.64,.1,'lowpass',320,115,t);
+          this.tone('sine',153,.33,.11,t,undefined,81);
+          this.tone('sine',106,.35,.08,t+.26,undefined,72);
+          break;
+        case 'arrival':
+          this.hiss(3.2, 0.06, 'bandpass', 520, 1100, t);
+          this.hiss(1.35, 0.09, 'highpass', 3600, 1200, t + 0.3);
+          for (let i=0;i<5;i++)
+            this.tone('sine', 640+i*37, 0.09, 0.027, t+i*.27, undefined, 1030+i*49);
           break;
         case 'land':
           this.tone('square', 120, 0.16, 0.18, t, undefined, 48);

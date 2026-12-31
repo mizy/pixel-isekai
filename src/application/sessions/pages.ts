@@ -123,7 +123,7 @@ export function createPages() {
     spore_mushroom:'菌帽行者 · 退到孢子圈外',marsh_crab:'沼泽蟹 · 举螯时绕背',
     forest_wolf:'灰狼 · 精英重击，狼王连扑两次',
     slime:'史莱姆 · 跃起后侧闪',goblin:'哥布林 · 绕过正面挥砍',
-    eraser:'擦除团 · 在墨锚前拦截',goblin_king:'墨王 · 躲开蓄力范围',
+    eraser:'擦除团 · 注意近身攻击',goblin_king:'墨王 · 躲开蓄力范围',
   };
   function observe(kind:MonsterKind){
     if(has('seen_'+kind))return;

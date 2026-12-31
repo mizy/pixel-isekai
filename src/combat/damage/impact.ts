@@ -44,7 +44,7 @@ export function monsterImpact(
 ) {
   const crit = opts.crit === true;
   const king = target.kind === 'goblin_king';
-  const kb = target.role === 'tide' ? Math.min(6, opts.kb ?? 4) : (opts.kb ?? 7);
+  const kb = opts.kb ?? 7;
   const element = source === 'fire' || source === 'ice' ? SPELL_EFFECTS[source].impact : undefined;
   const color = crit ? '#ffe45c' : element?.color ?? (source === 'skill' ? (opts.color ?? '#dffcff') : '#ffffff');
   return {

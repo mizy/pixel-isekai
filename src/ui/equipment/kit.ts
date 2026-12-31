@@ -1,6 +1,6 @@
 import { journal as j } from '../inventory/journal';
 import { socket } from './frame';
-import { isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, KIT_STYLES, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
+import { isReforgeAction, REFORGE_COST, reforgeText, BRUSH_TONES,HUNT_CAPACITY,WEAPON_BY_ID, ACTIVE_SKILL_BY_ID, HUNT_TUNES, tuneHunt, type HuntTune, KIT_COST, clothingName, armorStyle, forgeQuality, kitBonus, kitPiece, kitSwap,
   type KitAction, type KitView, type ForgeTraits } from '../../data';
 import { teal, muted, accent, ink, type Paint } from '../inventory/paint';
 import type { InventoryView, Rect } from '../inventory/view';
@@ -30,11 +30,10 @@ function drawReforge(p:Paint,k:KitView,who:string) {
     p.button(cancel,'返回');
   }
 }
-const craft:Rect=Object.freeze([182,110,59,58] as const),weapon:Rect=Object.freeze([182,170,59,58] as const);
+const overview:Rect=Object.freeze([182,110,59,58] as const),weapon:Rect=Object.freeze([182,170,59,58] as const);
 const confirm:Rect=Object.freeze([255,106,207,43] as const),cancel:Rect=Object.freeze([255,213,207,43] as const);
-const normal:Rect=Object.freeze([255,106,101,44] as const);
-const marked:Rect=Object.freeze([360,106,102,44] as const);
-const recipe=(a:KitAction)=>KIT_STYLES.some(style=>a===style);
+const strengthen:Rect=Object.freeze([255,106,101,44] as const);
+const reroll:Rect=Object.freeze([360,106,102,44] as const);
 const actionRect=(i:number):Rect=>[255+(i%2)*105,165+Math.floor(i/2)*47,102,44];
 const worn=(k:KitView)=>k.bag.armor===k.selected||k.bag.ring===k.selected;
 const current=(k:KitView)=>k.bag.items.find(i=>i.slot===k.selected);
@@ -44,18 +43,18 @@ const tune=(a:KitAction):a is HuntTune=>Object.hasOwn(HUNT_TUNES,a);
 
 const sets={saveA:'保存 A',saveB:'保存 B',useA:'穿戴 A',useB:'穿戴 B'} as const;
 const setAction=(a:KitAction):a is keyof typeof sets=>Object.hasOwn(sets,a);
-const name=(a:KitAction)=>isReforgeAction(a)||a==='reforge'?'重铸':setAction(a)?sets[a]:tune(a)?'淬炼'+HUNT_TUNES[a]:a==='upgrade'||a==='temper'?'强化':a==='salvage'?'分解':a==='polish'||a==='weapon'?'淬炼':'打造 '+(a==='wear'||a==='lock'?'':clothingName(a));
+const name=(a:KitAction)=>isReforgeAction(a)||a==='reforge'?'重铸':setAction(a)?sets[a]:tune(a)?'淬炼'+HUNT_TUNES[a]:a==='upgrade'||a==='temper'?'强化':a==='salvage'?'分解':a==='polish'||a==='weapon'?'淬炼':'装备管理';
 const price=(a:KitAction)=>setAction(a)?(a.startsWith('save')?'覆盖本组 · 装备、三技能与画笔':'替换当前搭配 · 技能冷却保留'):tune(a)?'消耗 1 印记 · 其他词条不变':a==='upgrade'||a==='temper'?KIT_COST.upgrade+' 金 · 1 凝胶':a==='salvage'?'返还 1 凝胶，永久失去此件':
-  a==='polish'||a==='weapon'?'消耗 1 印记 · 随机提升一项':KIT_COST.craft+' 金 · '+KIT_COST.gel+' 凝胶';
+  a==='polish'||a==='weapon'?'消耗 1 印记 · 随机提升一项':'';
 const tint=(t:ForgeTraits)=>qualityColors[forgeQuality(t)];
 function buttons(k:KitView,v:InventoryView):Button[]{
   if(k.selected===8)return (['saveA','saveB','useA','useB'] as const).map((action,i)=>({
     action,r:actionRect(i),text:sets[action],disabled:i>=2&&!k.loadouts?.[i===2?'A':'B']}));
-  if(!k.selected)return KIT_STYLES.filter(style=>armorStyle(style)===(v.skillSel===1)).map((style,i)=>({action:style,r:actionRect(i),text:'铸 '+clothingName(style)}));
+  if(!k.selected)return [];
   if(k.selected===7&&v.current?.hunt){
     const w=v.current,h=w.hunt!,rank=w.huntRank??0;
-    return [{action:'temper',r:normal,text:rank>=2?'强化已满':'强化 +1',disabled:w.locked||rank>=2},
-      {action:'reforge',r:marked,text:'重铸词条',disabled:!k.reforge?.length},
+    return [{action:'temper',r:strengthen,text:rank>=2?'强化已满':'强化 +1',disabled:w.locked||rank>=2},
+      {action:'reforge',r:reroll,text:'重铸词条',disabled:!k.reforge?.length},
       ...(Object.keys(HUNT_TUNES) as HuntTune[]).map((key,i)=>{
         const next=tuneHunt(h,key);
         return {action:key,r:actionRect(i),text:HUNT_TUNES[key]+' '+(next?h[key]+' → '+next[key]:h[key]?'已满':'无'),
@@ -81,7 +80,7 @@ function buttons(k:KitView,v:InventoryView):Button[]{
 
 export function kitClick(k:KitView,v:InventoryView,hit:Hit){
   const select=(slot:number)=>[{kind:'kitSelect' as const,slot}];
-  if(hit(craft))return select(0);
+  if(hit(overview))return select(0);
   if(k.selected===0&&!k.pending&&hit(actionRect(2)))return select(8);
   if(k.selected===0&&!k.pending&&hit(actionRect(3)))return select(9);
   if(hit(weapon))return select(7);
@@ -98,11 +97,6 @@ export function kitClick(k:KitView,v:InventoryView,hit:Hit){
   }
   if(k.pending==='polish'&&k.reforge?.length&&hit(extra)){
     return [{kind:'kitWork' as const,action:'reforge' as const,confirm:false}];
-  }
-  if(k.pending&&recipe(k.pending)){
-    if(hit(normal)||hit(marked)&&k.bag.marks>0)
-      return [{kind:'kitWork' as const,action:k.pending,confirm:true,marked:hit(marked)}];
-    return select(k.selected);
   }
   if(k.pending)return hit(confirm)?[{kind:'kitWork' as const,action:k.pending,confirm:true}]:select(k.selected);
   const b=buttons(k,v).find(b=>hit(b.r));
@@ -133,7 +127,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     if(active)p.label('✓',x+4,y+3,10,teal);
     if(item.locked)p.label('锁',x+39,y+3,9,accent);
   }
-  p.button(craft,'打造');
+  p.button(overview,'总览');
   p.button(weapon,'养武');
   p.label('银鬃 '+total.silver+'/2  普攻 +2',13,244,10,total.silver===2?accent:muted);
   p.label('星火 '+total.ember+'/2  火球 +3',239,244,10,total.ember===2?accent:muted,'right');
@@ -147,33 +141,26 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     }
     p.label(name(pending)+' '+(who??''),260,61,13,accent);
     p.label(price(pending),260,84,11,ink);
-    if(recipe(pending)){
-      p.button(normal,'常规打造');
-      p.button(marked,'加 1 印记',bag.marks>0);
-      p.label('加印保底稀有 · 传奇 2.5%',260,165,11,teal);
-      p.label('野外首领掉落印记',260,185,10,muted);
-    }else{
-      p.button(confirm,'确认'+name(pending));
-      if((pending==='useA'||pending==='useB')&&v.sheathed){
-        const set=k.loadouts?.[pending==='useA'?'A':'B'];
-        if(set)p.label('将重新装备 '+WEAPON_BY_ID[set.weapon].name+(set.serial?' #'+set.serial:''),260,165,11,teal);
-      }else if(tune(pending)&&v.current?.hunt){
-        const h=v.current.hunt;
-        p.label(HUNT_TUNES[pending]+' '+h[pending]+' → '+tuneHunt(h,pending)?.[pending],260,168,11,teal);
-      }else if(pending==='temper'||pending==='upgrade'){
-        const rank=item?.rank??v.current?.huntRank??0;
-        p.label('强化 +'+rank+' → +'+(rank+1)+' / 2',260,161,11,teal);
-        const effect=pending==='temper'?'攻击 +1':item&&armorStyle(item.style)?'防御 +1 · 生命上限 +4':'攻击 +1 · 移速 +1% · 幸运 +1';
-        p.label(effect,260,181,10,ink);
-      }else if(pending==='polish'&&k.reforge?.length)p.button(extra,'改为重铸 · 选一条');
-      else if(pending==='salvage'){
-        const sets=(['A','B'] as const).filter(key=>{
-          const plan=k.loadouts?.[key];return plan?.armor===selected||plan?.ring===selected;
-        });
-        p.label('强化和词条不会返还',260,161,11,muted);
-        if(sets.length)p.label('同时移除配装 '+sets.join('、'),260,185,10,j.loss);
-      }else p.label('保存后生效',260,168,11,muted);
-    }
+    p.button(confirm,'确认'+name(pending));
+    if((pending==='useA'||pending==='useB')&&v.sheathed){
+      const set=k.loadouts?.[pending==='useA'?'A':'B'];
+      if(set)p.label('将重新装备 '+WEAPON_BY_ID[set.weapon].name+(set.serial?' #'+set.serial:''),260,165,11,teal);
+    }else if(tune(pending)&&v.current?.hunt){
+      const h=v.current.hunt;
+      p.label(HUNT_TUNES[pending]+' '+h[pending]+' → '+tuneHunt(h,pending)?.[pending],260,168,11,teal);
+    }else if(pending==='temper'||pending==='upgrade'){
+      const rank=item?.rank??v.current?.huntRank??0;
+      p.label('强化 +'+rank+' → +'+(rank+1)+' / 2',260,161,11,teal);
+      const effect=pending==='temper'?'攻击 +1':item&&armorStyle(item.style)?'防御 +1 · 生命上限 +4':'攻击 +1 · 移速 +1% · 幸运 +1';
+      p.label(effect,260,181,10,ink);
+    }else if(pending==='polish'&&k.reforge?.length)p.button(extra,'改为重铸 · 选一条');
+    else if(pending==='salvage'){
+      const sets=(['A','B'] as const).filter(key=>{
+        const plan=k.loadouts?.[key];return plan?.armor===selected||plan?.ring===selected;
+      });
+      p.label('强化和词条不会返还',260,161,11,muted);
+      if(sets.length)p.label('同时移除配装 '+sets.join('、'),260,185,10,j.loss);
+    }else p.label('保存后生效',260,168,11,muted);
     p.button(cancel,'返回');
     return;
   }
@@ -186,10 +173,10 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
       '以上首胜、复战必掉  ·  精良至传奇',
       '一章其他野外精英  ·  20% 普通至传奇',
       '史莱姆掉凝胶  ·  哥布林掉耳朵',
-      '衣裤每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶',
+      '野外首领掉落衣裤和印记',
       '猎装 '+HUNT_CAPACITY+' 格 + 1 首领专位',
       '满栏不替换  ·  先分解备用猎装再战',
-      '点左侧打造返回',
+      '点左侧总览返回',
     ].forEach((t,i)=>p.label(t,260,83+17*i,10,i<3?ink:i===7?teal:muted));
     return;
   }
@@ -222,11 +209,10 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
   }else if(!selected){
     p.button(actionRect(2),'配装 A / B');
     p.button(actionRect(3),'掉落来源');
-    p.label('随身锻造 · '+(v.skillSel===1?'衣服':'裤子'),260,59,13,accent);
-    p.label('每件 '+KIT_COST.craft+' 金 + '+KIT_COST.gel+' 凝胶 · 随机五级',260,83,11,ink);
-    p.label('衣加生命防御，裤加攻击、移速与幸运',260,104,10,teal);
-    p.label('普10%  精50%  稀30%  史9%  传1%',260,124,10,muted);
-    p.label('野外首领掉稀有以上衣裤与印记',260,143,10,muted);
+    p.label((v.skillSel===1?'衣服':'裤子')+' · 装备总览',260,59,13,accent);
+    p.label(list.length?'选择左侧装备查看属性和穿戴效果':'尚未获得'+(v.skillSel===1?'衣服':'裤子'),260,84,11,ink);
+    p.label(v.skillSel===1?'衣服提升生命与防御':'裤子提升攻击、移速与幸运',260,107,11,teal);
+    p.label('击败野外首领可获得衣裤和印记',260,132,10,muted);
   }else if(item){
     const stats=kitPiece(item),next=kitBonus(kitSwap(bag,item));
     const before=v.worn??total,after=v.swap??next;
@@ -249,6 +235,6 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     stat(360,119,'防御',before.guard,after.guard);
     stat(255,141,'火球',before.spell,after.spell);
     stat(360,141,'回蓝',before.mana,after.mana);
-  }else p.lines('空位 · 点打造选择套装，或击败野外首领。',74,4,12);
+  }else p.lines('空位 · 击败野外首领可获得衣裤。',74,4,12);
   for(const b of buttons(k,v))p.button(b.r,b.text,!b.disabled);
 }

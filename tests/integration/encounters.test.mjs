@@ -95,12 +95,12 @@ test('sword and area casts each settle duplicate live candidates once, ignoring 
   assert.equal(s.actions.swingContactAt, null);
 });
 
-test('impact preserves immunity, tide knockback cap, stun and ward thresholds', () => {
-  const target = Object.freeze({ x: 3, y: 14, role: 'tide', stunT: 1 });
-  const tide = combat.monsterImpact(target, origin, 'skill', { kb: 20, stun: 0.5 }, false);
-  assert.equal(Math.hypot(tide.displacement.dx, tide.displacement.dy), 6);
-  assert.equal(tide.stunT, 1);
-  assert.equal(tide.defeat, null);
+test('impact preserves immunity, normal knockback, stun and ward thresholds', () => {
+  const target = Object.freeze({ x: 3, y: 14, role: 'normal', stunT: 1 });
+  const impact = combat.monsterImpact(target, origin, 'skill', { kb: 20, stun: 0.5 }, false);
+  assert.equal(Math.hypot(impact.displacement.dx, impact.displacement.dy), 20);
+  assert.equal(impact.stunT, 1);
+  assert.equal(impact.defeat, null);
   const boss = combat.monsterImpact({ ...target, role: 'boss', kind: 'goblin_king' },
     origin, 'fire', { crit: true, stun: 1 }, true);
   assert.deepEqual([boss.displacement, boss.stunT, boss.defeat], [null, null, 'boss']);

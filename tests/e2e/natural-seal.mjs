@@ -85,7 +85,7 @@ await runRoute(buffer,out,async({page,press,wait,shot,walk,record,talk,keys,trac
    assert.deepEqual(await page.evaluate(()=>{
      const g=window.__pixelIsekai.game;
      return [g.quest.stage,g.flags.bossDefeated,g.flags.endingSeen,g.flags.epilogue,
-       g.items.crown,g.capturedStrongholds().length,g.flags.tidesDefended];
-   }),[10,true,true,true,1,0,0]);
+       g.items.crown,g.capturedStrongholds().length];
+   }),[10,true,true,true,1,0]);
  }
 });

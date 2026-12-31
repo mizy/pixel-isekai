@@ -30,8 +30,6 @@ async function quest(first) {
       hasFireball: !!(mask & 4),
       capturedCount: 0,
       kills: 0,
-      tidesDefended: 0,
-      activeTide: null,
       ink: 0,
       strongholdsLost: 0,
     });

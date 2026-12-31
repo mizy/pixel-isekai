@@ -63,18 +63,11 @@ export interface HudData {
   showKeybar: boolean;
   keybarAlpha: number;
   guide: QuestGuide | null;
-  /** 第三幕：墨 / 已占据点 / 夜潮提示 */
+  /** 第三幕：墨 / 已占据点 */
   ink: number;
   captured: number;
   strongholdTotal: number;
   territoryLine: string;
-  tideLine: string;
-  tideAlert: boolean;
-  /** 与受袭墨锚红标一致的方位、直线距离和当前失败后果。 */
-  tideDirection: string;
-  tideRisk: string;
-  /** 受袭的墨锚在玩家视野内，收起探索提示。 */
-  defending: boolean;
   strongholdLine: string;
   /** v1.4：探索雾格（24 行 × 24 位）与网格边长 */
   exploredRows: readonly number[];

@@ -19,12 +19,12 @@ export const newAdventurePort = sessionPort(
     'player', 'residents', 'projectiles', 'rng', 'gear', 'resetRandom', 'forgeSel',
     'resetPlayer', 'hitstopT', 'shakeT', 'shakeMag', 'lockT', 'comboHits', 'worldClock',
     'panelTab', 'focus', 'pauseSel', 'inventory', 'quests', 'progression', 'skillSel',
-    'strongholds', 'freshStrongholds', 'nightTide', 'story', 'endingSel', 'resetScene',
+    'strongholds', 'freshStrongholds', 'story', 'endingSel', 'resetScene',
     'audio', 'openSpawnPos', 'createMonster', 'createGuard', 'cam'],
   ['arcFx', 'floaters', 'npcs', 'forgeMsg', 'weaponChoice',
     'saveFailed', 'playTime', 'toasts', 'pendingIncome', 'pauseConfirm', 'shopNpc',
     'shopMsg', 'bannerT', 'bannerTitle', 'bannerSub', 'hintBarT', 'glitchT', 'deathT',
-    'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT', 'nextTideAbs',
+    'prologueSeen', 'prologueMode', 'prologue', 'panelMsg', 'panelMsgT',
     'anchorId', 'anchorMsg', 'anchorTeleport', 'poiFound', 'exploredRows', 'seenRegions',
     'exploreT', 'thought', 'reviveFxT', 'cutsceneFlash', 'deathInDungeon', 'monsters',
     'interactables'],
@@ -83,8 +83,6 @@ export function createNewAdventure(
     session.panelMsg = null;
     session.panelMsgT = 0;
     session.occupation.restore();
-    session.nightTide.reset();
-    session.nextTideAbs = 21;
     session.story.reset();
     session.anchorId = null;
     session.anchorMsg = '';

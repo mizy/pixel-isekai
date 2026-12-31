@@ -1,14 +1,14 @@
 import { clip } from './motion.mjs';
 import { swordBody } from '../one-hand/body.mjs';
 const rad = Math.PI / 180;
-export function swordClip(dir, stage) {
+export function swordClip(dir, stage, poses = swordBody[stage]) {
   const tracks = {},
     diagonal = dir === 'se' ? 1 : dir === 'ne' ? -1 : 0,
     side = dir === 'right' || diagonal !== 0,
     back = dir === 'up';
   const rest = clip('idle', side ? 'right' : dir).tracks;
   for (let i = 0; i <= 20; i++) {
-    const body = swordBody[stage][i];
+    const body = poses[i];
     const depth = diagonal ? Math.SQRT1_2 : 1;
     const x = (side ? body.x * depth : body.shift) * 336;
     const y = body.y * 336 * (side ? 1 : 0.65);

@@ -1,7 +1,7 @@
 import { present } from './battleFeedback';
 import { type Change } from '../settlements/settle';
 import { RECIPES, planCraft } from '../../crafting';
-import { FERRY_REWARDS, forgeTraits, forgeQuality, FORGE_ODDS, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
+import { FERRY_REWARDS, forgeTraits, forgeQuality, WEAPON_BY_ID, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
 import { quoteAction, type Action, type Economy } from '../../economy';
 import { AMULET_MP_REGEN } from '../../characters';
 import { getQuestView } from '../../quests';
@@ -26,7 +26,6 @@ export function createTrade(
     | 'ownedWeapons'
     | 'levels'
     | 'side'
-    | 'tide'
     | 'strongholds'
     | 'audio'
     | 'inventory'
@@ -54,7 +53,6 @@ export function createTrade(
       spearFull: session.gear.spearFull(),
       stage: session.quest.stage,
       side: session.side,
-      pondUnderAttack: session.tide.active && session.tide.strongholdId === 'pond',
       anchor: anchorId ? { ...session.strongholds[anchorId] } : undefined,
     };
   }
@@ -169,6 +167,14 @@ export function createShopMenu(
   return { openShop, updateShop };
 }
 
+// Keep the IDs of existing upgrades and ferry choices. Equipment is sold for coins.
+const services = RECIPES.map((recipe,index) => {
+  const a = recipe.action;
+  if (a.kind !== 'forge') return { ...recipe, index };
+  const action: Action = { kind: 'buy', id: a.id };
+  return { index, action, label: '购买 · ' + WEAPON_BY_ID[a.id].name, tip: recipe.tip };
+}).filter(service => service.action.kind !== 'temper');
+
 export function createForgeMenu(
   session: Pick<
     PlayState,
@@ -202,17 +208,14 @@ export function createForgeMenu(
     return getQuestView(session.side, session.quest.stage, session.strongholds.pond.captured);
   }
 
-  function needsReselect(action: Action) {
-    return !!session.forgeMsg && (action.kind === 'temper' ||
-      (action.kind === 'forge' && action.id !== 'traveler_spear' && session.economy().ownedWeapons.includes(action.id)));
-  }
-
   function forgeView(): UI.ForgeView {
     const snapshot = session.economy();
-    const { tip, action, quote: q, budget } = planCraft(snapshot, session.forgeSel);
-    const repeat = action.kind === 'forge' && action.id !== 'traveler_spear' && snapshot.ownedWeapons.includes(action.id);
+    const sel = services[session.forgeSel] ? session.forgeSel : 0;
+    const { index, action, tip } = services[sel]!;
+    const { quote: q, budget } = action.kind === 'buy'
+      ? { quote: quoteAction(snapshot, action), budget: undefined }
+      : planCraft(snapshot, index);
     let target = tip;
-    if (repeat) target = '新铸 ' + (action.copySlot ? '#' + action.copySlot : '备用款') + ' · +0 自动装备，保留原武器';
     if (action.kind === 'upgrade') {
       const serial = action.id === 'traveler_spear' ? session.equipment?.finds?.selectedSerial
         : session.equipment?.weapon === action.id ? session.equipment.copies?.selected : undefined;
@@ -222,7 +225,6 @@ export function createForgeMenu(
     let preview: UI.ForgeFacts['preview'];
     if ('id' in action) {
       const levels = { ...snapshot.levels };
-      if (repeat) levels[action.id] = 0;
       if (action.kind === 'upgrade') {
         const roll = session.equipment?.finds?.selected;
         const copies = session.equipment?.copies;
@@ -235,10 +237,7 @@ export function createForgeMenu(
           next: resolveWeaponStats(action.id, q.next?.levels ?? levels, roll, copy),
           upgrade: { before, capped, equipped: session.weaponDef()?.id === action.id },
         };
-      } else if (repeat) preview = { odds: FORGE_ODDS };
-      else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
-    } else if (action.kind === 'temper') {
-      preview = { temper: true };
+      } else preview = { next: resolveWeaponStats(action.id, q.next?.levels ?? levels) };
     } else if (action.kind === 'story') {
       preview = {
         goal: sideGoal(),
@@ -248,8 +247,8 @@ export function createForgeMenu(
       };
     } else preview = { potions: session.items.potion };
     return UI.forgePreview({
-      labels: RECIPES.map((r) => r.label),
-      sel: session.forgeSel,
+      labels: services.map((r) => r.label),
+      sel,
       cost: q.cost,
       budget,
       items: session.items,
@@ -257,7 +256,6 @@ export function createForgeMenu(
       preview,
       tip: target,
       error: q.error,
-      reselect: needsReselect(action),
       msg: session.forgeMsg,
       touch: session.input.touchMode,
     });
@@ -265,7 +263,7 @@ export function createForgeMenu(
 
   function updateForge(): void {
     if (session.mode !== 'forge') return;
-    const intent = UI.forgeIntent(session.forgeSel, RECIPES.length, panelInput(session));
+    const intent = UI.forgeIntent(session.forgeSel, services.length, panelInput(session));
     if (intent === 'close') {
       session.focus.select('forge', 0);
       session.forgeMsg = '';
@@ -275,14 +273,11 @@ export function createForgeMenu(
       session.focus.select('forge', intent);
       session.forgeMsg = '';
     } else if (intent === 'confirm') {
-      const recipe = RECIPES[session.forgeSel]!;
-      const action = recipe.action.kind === 'forge'
-        ? planCraft(session.economy(), session.forgeSel).action : recipe.action;
-      if (needsReselect(action)) return;
+      const service = services[session.forgeSel];
+      if (!service) return;
       const submit = () => {
-        if (session.mode === 'forge' && RECIPES[session.forgeSel] === recipe &&
-            !needsReselect(action))
-          session.forgeMsg = session.transact(action);
+        if (session.mode === 'forge' && services[session.forgeSel] === service)
+          session.forgeMsg = session.transact(service.action);
       };
       session.submitTrade(submit);
     }

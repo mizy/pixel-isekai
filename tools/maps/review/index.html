@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" href="data:,"/>
+<link rel="stylesheet" href="./review.css"/>
+<title>第一章地图审核</title>
+<header><h1>地图工厂</h1><span>第一章 · 晨星地区</span>
+  <select id="version" aria-label="地图版本"><option value="current">当前地图</option><option value="original">重绘前</option></select>
+  <label class="action">载入候选<input type="file" id="file" accept=".json" hidden/></label>
+  <button id="diff" aria-pressed="false">显示差异</button>
+  <a id="archive" target="_top">巡逻与工程 ↗</a>
+</header>
+<main>
+  <aside>
+    <input id="search" type="search" placeholder="搜索区域、建筑或坐标" aria-label="搜索地图"/>
+    <div id="tree"></div>
+    <details id="report"><summary>地图检查</summary><div></div></details>
+  </aside>
+  <article>
+    <div id="tools">
+      <b id="place">晨星镇</b>
+      <div id="modes">
+        <button data-mode="scene" aria-pressed="true">实景</button>
+        <button data-mode="overlay">碰撞叠加</button>
+        <button data-mode="pass">通行图</button>
+        <button data-mode="reach">可达范围</button>
+      </div>
+      <button id="home">全域</button>
+    </div>
+    <section>
+      <canvas id="map" tabindex="0" aria-label="地图，拖动平移，滚轮或双指缩放"></canvas>
+      <div id="legend" hidden></div>
+      <div id="scale"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
+      <canvas id="mini" width="180" height="180" aria-label="全域定位"></canvas>
+      <div id="busy">正在装载游戏地表…</div>
+    </section>
+    <footer><strong id="coords"></strong><span id="inspect">点击查看格子 · 双击放大</span><span id="zoom"></span></footer>
+  </article>
+</main>
+<script type="module" src="./main.js"></script>
+</html>

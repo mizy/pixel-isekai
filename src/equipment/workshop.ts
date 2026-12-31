@@ -1,4 +1,4 @@
-import { reforgeOptions, reforgeValue, isReforgeAction, SPEAR_ROLLS, type WeaponFinds, type WeaponCopy, type SpearInstance, type KitItem, tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, KIT_STYLES, forgeQuality, forgeTraits, kitSwap, polish,
+import { reforgeOptions, reforgeValue, isReforgeAction, SPEAR_ROLLS, type WeaponFinds, type WeaponCopy, type SpearInstance, type KitItem, tuneHunt, MAX_REFINE, EMPTY_KIT, KIT_COST, KIT_SIZE, forgeQuality, forgeTraits, kitSwap, polish,
   type Kit, type KitAction, type KitStyle, type WeaponCopies } from '../data';
 
 export function emptySlot(kit:Kit){
@@ -56,17 +56,9 @@ function reforge(source:Source,slot:number,action:KitAction,draw:()=>number):Upd
   }
   return '装备状态已变化';
 }
-export function work(source:Source,selected:number,action:KitAction,draw:()=>number,marked:boolean):Update|string {
+export function work(source:Source,selected:number,action:KitAction,draw:()=>number):Update|string {
   if(action==='reforge'||isReforgeAction(action))return reforge(source,selected,action,draw);
   const {kit:bag=EMPTY_KIT,copies}=source;
-  const style=KIT_STYLES.find(s=>s===action);
-  if(style){
-    const slot=emptySlot(bag);
-    if(!slot)return '衣裤已满 · 请分解备用件';
-    if(marked&&!bag.marks)return '击败野外首领获得印记';
-    const traits=marked?markedTraits(draw):forgeTraits(draw());
-    return {bag:{...bag,marks:bag.marks-Number(marked),items:[...bag.items,{slot,style,rank:0,traits}]},select:slot};
-  }
   if(action==='temper'||action==='attack'||action==='haste'||action==='critical'||action==='finisher'){
     const weapon=copies?.items.find(w=>w.serial===copies.selected);
     if(!copies||!weapon?.hunt)return '请先装备猎装';

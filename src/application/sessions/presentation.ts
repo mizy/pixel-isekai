@@ -151,7 +151,6 @@ export function presentationFor(game: PlayState): Presentation {
     },
     get equipment() { return game.equipment; },
     get strongholds() { return game.strongholds; },
-    get tide() { return game.tide; },
     get poiFound() {
       const rows = game.poiFound;
       let size = 0;
@@ -284,7 +283,7 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
       get visibleTerrainChunks() { return game.valley?.data.surface.visibleTerrainChunks ?? game.world.visibleTerrainChunks; },
       get npcSpawns() { return game.valley ? empty : game.world.npcSpawns; },
     }),
-    get mode() { return game.mode; },
+    get mode() { return game.prologue?.arrival?'play':game.mode; },
     get dungeon() { return dungeon(); },
     get lowDetail() { return game.lowDetail; },
     get flags() { return game.flags; },
@@ -301,8 +300,11 @@ export function worldSceneFor(game: PlayState, run = 0): WorldSceneQuery {
     run,
     details: createWorldDetails(presentationFor(game)),
     get sceneGeneration() { return game.sceneGeneration; },
-    get sceneSnapshot() { return game.sceneSnapshot; },
-    get heroPose() { return game.heroPose; },
+    sceneSnapshot(){
+      const base=game.sceneSnapshot();
+      return game.prologue?.arrival?.stage().project(base) ?? base;
+    },
+    heroPose(){return game.prologue?.arrival?.stage().pose ?? game.heroPose()},
     get heroCell() { return game.heroCell; },
     get monsterFrame() { return game.monsterFrame; },
   });

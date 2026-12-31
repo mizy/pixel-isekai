@@ -8,12 +8,12 @@ import { equipmentSpeed } from './playerCreation';
 import { protectsStarterBridge } from './pages';
 
 export const movementPort = sessionPort(
-  ['physics','canUseProp','simTick','activeMonsters','useProp','interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'tide', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
+  ['physics','canUseProp','simTick','activeMonsters','useProp','interactInn','actions','areas','valley','valleyExitPrompt','exitValley','interactValleyStory','updateValleyGuard','inDungeon','day','hours','pages','inventory','attention', 'questTargetPos', 'flight', 'quest', 'flags', 'jump', 'dash', 'camera', 'pendingSkill', 'motion', 'player', 'dungeon',
     'equipment', 'worldClock', 'toasts', 'pendingIncome', 'focus', 'pauseSel', 'resetScene',
     'audio', 'interactables', 'cam', 'input', 'addToast', 'pressed', 'saveNow', 'vitals',
     'updateWorldAmbient', 'burst', 'cooldowns', 'activeCollision', 'regionName', 'down',
     'stepBonus', 'mpRegenRate', 'onNewDay', 'tickPlayerTimers', 'updateStrongholdEconomy',
-    'updateTides', 'drinkPotion', 'nearbyInteractions', 'selectInteraction', 'updateCombat',
+    'drinkPotion', 'nearbyInteractions', 'selectInteraction', 'updateCombat',
     'handleCombatInputs', 'movePlayer', 'guardWorldEdge', 'updateExploration', 'updateNpcs',
     'updateMonsters', 'updatePickups', 'updateProjectiles', 'debugCamPos', 'dungeonExitPrompt',
     'exitDungeon', 'updateDungeonMonsters'],
@@ -130,10 +130,7 @@ export function createMovement(
     a.combat = Math.max(0, Math.min(1, a.combat + dt * (fighting ? 6 : -0.35)));
 
     session.updateStrongholdEconomy();
-    session.updateTides(dt);
-    // 先判定本帧是否开战。结算后逐条展示，合并同一据点相同的实际收益。
     if (
-      !session.tide.active &&
       session.bannerT <= 0 &&
       !session.toasts.length &&
       session.pendingIncome.length
@@ -301,7 +298,7 @@ export function createMovement(
     if (!session.valley) return;
     session.updateWorldAmbient(dt);
     session.input.takeClick();
-    // Home calendar, anchors, fog, NPCs and tide are frozen during a valley visit.
+    // Home calendar, anchors, fog, NPCs and NPC routines are frozen during a valley visit.
     session.pages.advance(dt,session.player);
     session.tickPlayerTimers(dt);
     if (session.pressed('b') || session.pressed('tab')) {
@@ -358,7 +355,7 @@ export function createFighterMovement(session: FighterPort<
       return;
     }
     session.motion.walk(session.activeCollision(), mx, my, {
-      sprint: session.down('shift') || session.input.isSprinting(),
+      sprint: session.input.isSprinting(),
       boots: equipmentSpeed(session.equipment.boots, session.equipment.kit),
       stepBonus: session.stepBonus(),
       attacking: p.attackT > 0 || session.actions.shield === 'guard',

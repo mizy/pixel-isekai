@@ -4,7 +4,7 @@ import { advanceToEpilogue, ST } from '../story';
 
 type QuestProgress = { stage:number; kills:number; herbsPicked:number; totalKills:number; edgeTouched:number; portalUsed:boolean; valleyChoice?:ValleyChoice };
 export function dungeonSeal(stage: number, rewriteUnlocked: boolean) {
-  if (stage === ST.ANCHORS || stage === ST.WATCH) return rewriteUnlocked ? 'paint' : 'study';
+  if (stage === ST.ANCHORS) return rewriteUnlocked ? 'paint' : 'study';
   return stage >= ST.DUNGEON ? 'open' : null;
 }
 
@@ -18,7 +18,6 @@ type ProgressFacts = Readonly<{
   outfit: boolean;
   fireLearned: boolean;
   captured: number;
-  tidesDefended: number;
   bossDefeated: boolean;
 }>;
 
@@ -65,14 +64,12 @@ function questCommands(state: ReturnType<typeof initialQuest>) {
     const reached: number[] = [];
     if (facts.sword && facts.outfit && facts.fireLearned && advance(ST.GEAR, ST.REPORT))
       reached.push(ST.REPORT);
-    if (facts.captured >= 2 && advance(ST.ANCHORS, ST.WATCH)) reached.push(ST.WATCH);
-    if (facts.tidesDefended >= 1 && advance(ST.WATCH, ST.DUNGEON)) reached.push(ST.DUNGEON);
+    if (facts.captured >= 2 && advance(ST.ANCHORS, ST.DUNGEON)) reached.push(ST.DUNGEON);
     if (facts.bossDefeated && advance(ST.DUNGEON, ST.FINALE)) reached.push(ST.FINALE);
     return reached;
   }
 
   function defeat(role: MonsterRole, inDungeon: boolean) {
-    if (role === 'tide') return null;
     state.totalKills++;
     if (inDungeon || (role !== 'normal' && role !== 'guard') || state.stage !== ST.CLEAR) return null;
     state.kills++;

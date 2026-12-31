@@ -8,8 +8,8 @@ const { createDrops } = await load('loot');
 const { createQuests, createQuestFixture } = await load('quests');
 const { createStory, createStoryFixture, ST } = await load('story');
 const { defaultSave, parseSaveJson } = await load('saves');
-const { createNightTides } = (
-  await runnerImport(resolve('src/application/sessions/nightTides.ts'), { configFile: false })
+const { createStrongholds } = (
+  await runnerImport(resolve('src/application/sessions/strongholds.ts'), { configFile: false })
 ).module;
 const { createSettlements } = (await runnerImport(resolve('src/application/settlements/settle.ts'), { configFile: false })).module;
 const { createTownDialogue } = (
@@ -72,7 +72,7 @@ test('Mira commits once per dialogue and clear rewards survive a save round trip
   finish();
   finish();
   assert.deepEqual(rewards, [{ coin: 20 }]);
-  const facts = { sword: true, outfit: true, fireLearned: false, captured: 0, tidesDefended: 0, bossDefeated: false };
+  const facts = { sword: true, outfit: true, fireLearned: false, captured: 0, bossDefeated: false };
   assert.deepEqual(quests.reconcile(facts), []);
   story.learnFire();
   assert.deepEqual(quests.reconcile({ ...facts, fireLearned: session.flags.fireLearned }), [ST.REPORT]);
@@ -81,7 +81,6 @@ test('Mira commits once per dialogue and clear rewards survive a save round trip
   finish();
   assert.deepEqual(rewards, [{ coin: 20 }, { potion: 1 }]);
   assert.equal(quests.defeat('normal', true), null);
-  assert.equal(quests.defeat('tide', false), null);
   assert.equal(quests.defeat('summon', false), null);
   assert.equal(session.quest.kills, 0);
   assert.equal(session.quest.totalKills, 2);
@@ -104,7 +103,7 @@ test('Mira commits once per dialogue and clear rewards survive a save round trip
   assert.equal(loaded.quests.investigateDoor(), false);
 });
 
-test('watch and dungeon reconcile in order, silent restore does not repeat feedback or boss rewards', () => {
+test('two anchors unlock dungeon directly, silent restore does not repeat feedback or boss rewards', () => {
   const session = run();
   const { quests, story } = session;
   const effects = [];
@@ -113,13 +112,10 @@ test('watch and dungeon reconcile in order, silent restore does not repeat feedb
     capturedStrongholds: () => Array(captured), equipment: { sword: false },
     addToast: text => effects.push(text), audio: { play: key => effects.push(key) },
   });
-  const { reconcileProgress } = createNightTides(session);
+  const { reconcileProgress } = createStrongholds(session);
   assert.equal(quests.acceptAnchors(), false);
   quests.restore({ ...session.quest, stage: ST.AILA });
   assert.equal(quests.acceptAnchors(), true);
-  story.defendTide();
-  story.failTide();
-  story.loseStronghold();
   reconcileProgress();
   assert.equal(session.quest.stage, ST.ANCHORS);
   assert.equal(quests.enterEpilogue(), null);
@@ -127,18 +123,15 @@ test('watch and dungeon reconcile in order, silent restore does not repeat feedb
   captured = 2;
   reconcileProgress();
   assert.equal(session.quest.stage, ST.DUNGEON);
-  assert.match(effects[0], /守住一次夜潮/);
-  assert.match(effects[2], /地牢封印/);
+  assert.match(effects[0], /地牢封印/);
   assert.equal(story.defeatBoss(), true);
   const loaded = createStory();
   loaded.restore(session.flags);
   assert.equal(loaded.defeatBoss(), false);
-  assert.equal(loaded.read().tidesFailed, 1);
-  assert.equal(loaded.read().strongholdsLost, 1);
   quests.restore({ ...session.quest, stage: ST.ANCHORS });
   reconcileProgress(true);
   reconcileProgress();
-  assert.equal(effects.length, 4);
+  assert.equal(effects.length, 2);
   assert.equal(session.quest.stage, ST.FINALE);
   assert.equal(quests.enterEpilogue().stage, ST.EPILOGUE);
 });
@@ -160,10 +153,10 @@ test('only separate debug fixtures expose writable fields, including invalid inp
   const { flags, story } = createStoryFixture();
   quest.stage = ST.CLEAR;
   quest.kills = NaN;
-  flags.tidesDefended = -8;
+  flags.firstKill = -8;
   assert.equal(quests.defeat('normal', false).reward, null);
   assert.ok(Number.isNaN(quests.read().kills));
-  assert.equal(story.read().tidesDefended, -8);
+  assert.equal(story.read().firstKill, -8);
   story.learnFire();
   assert.equal(flags.fireLearned, true);
   quests.reset();

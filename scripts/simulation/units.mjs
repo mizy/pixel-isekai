@@ -234,7 +234,7 @@ export function createUnit(s, id, team, point, rng, cat, imitation) {
       kind,
       point.x,
       point.y,
-      type === 'goblin_king' ? 'boss' : kind === 'eraser' ? 'tide' : 'normal',
+      type === 'goblin_king' ? 'boss' : 'normal',
       {
         ...extra,
         elite: !!(guardian || special || field || king),

@@ -1,3 +1,4 @@
+import { paintRelief, paintSpring } from './relief';
 import { paintAtlas } from './atlas';
 import { H as BASE_H, W as BASE_W, TILE } from '../../data';
 import {
@@ -48,6 +49,7 @@ export function paintMotion(ctx: CanvasRenderingContext2D, x: number, y: number,
 type SurfaceContext = Pick<ReturnType<typeof districts>,
   'decor' | 'walls' | 'paving' | 'ground' | 'buildings' | 'stalls' | 'getG' |
   'tileset' | 'tileSrcPx' | 'turf' | 'entries' | 'fronts' | 'districts'> & {
+  heights?:ReturnType<typeof districts>['heights'];
   props?: ReturnType<typeof districts>['props'];
   paintGroundArt?: (ctx: CanvasRenderingContext2D, tx: number, tz: number, tile: number) => void;
   occludesGroundMotion?: (tx: number, tz: number, tile: number, x: number, y: number, w: number, h: number) => boolean;
@@ -241,6 +243,10 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
     for (let tz = tz0; tz < tz1; tz++) {
       for (let tx = tx0; tx < tx1; tx++) {
         const t = ground[tz * size + tx]!;
+        if(context.heights?.[tz*size+tx]){
+          paintRelief(c,context.heights,tx,tz);
+          continue;
+        }
         if (surface?.tile(c, tx, tz)) continue;
         const tt = meadow(t) ? T.GRASS : t === T.COBBLE_DARK ? T.COBBLE : t === T.DIRT_DARK ? T.DIRT : t;
         const sx = (tt % 8) * tileSrcPx;
@@ -273,6 +279,7 @@ export function terrainSurface(context: SurfaceContext, size = NS, regionId = 't
           c.globalAlpha = 1;
         }
         paintDetail(c, tx, tz, t);
+        if(context.heights)paintSpring(c,context.heights,tx,tz,t);
       }
     }
     if (surface) {

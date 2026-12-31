@@ -10,7 +10,6 @@ export type TownDialogueFacts = Readonly<{
   fireLearned: boolean;
   rewriteUnlocked: boolean;
   captured: number;
-  tidesDefended: number;
   coin: number;
   reserve: number;
   gearStatus: string;
@@ -77,8 +76,6 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
         return speak(text.miraAila);
       } else if (stage === ST.ANCHORS) {
         return speak(text.miraAnchors);
-      } else if (stage === ST.WATCH) {
-        return speak(text.miraWatch);
       } else if (stage === ST.DUNGEON) {
         return speak(text.miraDungeon);
       } else if (stage === ST.FINALE) {
@@ -191,11 +188,9 @@ export function planTownDialogue(id: string, facts: TownDialogueFacts): TownDial
         const lines: string[] = [];
         if (stage === ST.ANCHORS)
           lines.push(text.ailaAnchors);
-        if (stage === ST.WATCH)
-          lines.push(text.ailaWatch);
         if (stage === ST.DUNGEON)
           lines.push(text.ailaDungeon);
-        lines.push(text.ailaProgress(facts.captured, STRONGHOLDS.length, facts.tidesDefended));
+        lines.push(text.ailaProgress(facts.captured, STRONGHOLDS.length));
         return speak(lines);
       } else if (stage === ST.FINALE) {
         return speak(text.ailaFinale);

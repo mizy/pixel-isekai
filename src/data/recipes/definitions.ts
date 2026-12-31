@@ -11,7 +11,7 @@ type RecipeAction =
   | { readonly kind: 'story'; readonly branch: 'light' | 'stone' };
 export type RecipeDefinition = Readonly<{ label: string; action: RecipeAction; tip: string }>;
 
-// 奖励由池岸守夜结算，预览与实际发放共用数量（不含常规守夜收入）。
+// 奖励由池岸安放时结算，预览与实际发放共用数量。
 export const FERRY_REWARDS = Object.freeze({
   light: Object.freeze({ potion: 3 }),
   stone: Object.freeze({ ink: 8 }),

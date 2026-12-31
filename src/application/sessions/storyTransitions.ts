@@ -1,12 +1,12 @@
 import { validSlot } from '../../saves';
 import { sessionPort } from './ports';
 import { COLOR, TILE, isInteriorId } from '../../data';
-import { endingButton, endingKeys, PrologueScene } from '../../scenes';
+import { createArrival, endingButton, endingKeys, PrologueScene } from '../../scenes';
 import { beginPrologue, completePrologue, decideEnding, type PrologueProgress } from '../../story';
 
 
 export const storyTransitionsPort = sessionPort(
-  ['resetScene','areas', 'discardValley', 'world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
+  ['npcs','openNpcDialogue','camera','pages','resetScene','areas', 'discardValley', 'world', 'motion', 'player', 'inDungeon', 'worldClock', 'focus', 'quests', 'story',
     'endingSel', 'audio', 'input', 'screenH', 'addToast', 'titleSel', 'pressed', 'resetRun', 'saveNow',
     'finishPrologue', 'leaveDungeon', 'clampPlayerToSpawn', 'enterEpilogue', 'backToTitle'],
   ['pauseConfirm', 'hintBarT', 'glitchT', 'prologueSeen', 'prologueMode', 'prologue', 'mode',
@@ -38,14 +38,23 @@ export function createStoryTransitions(
 
   function finishPrologue(skipped: boolean): void {
     const progress = completePrologue(skipped);
+    const arrived=!!session.prologue?.arrival;
     session.prologue = null;
     applyPrologue(progress);
-    session.fadeIn = 1;
-    session.hintBarT = 10;
+    session.fadeIn = arrived?0:1;
+    session.hintBarT = arrived?0:10;
     session.worldClock.set(progress.day, progress.hours);
     session.glitchT = 0;
     session.audio.unlock();
     session.audio.setMusic(true);
+    if(arrived){
+      session.motion.relocate({x:2489,y:2502});
+      session.camera.move(2489-240,2502-135);
+      session.saveNow();
+      const mira=session.npcs.find(n=>n.id==='mira');
+      if(mira)session.openNpcDialogue(mira);
+      return;
+    }
     session.addToast('童年的断桥还差一笔 · 交互补绘，再去西北公会', COLOR.gold);
     session.audio.play('reset');
     session.saveNow();
@@ -56,7 +65,27 @@ export function createStoryTransitions(
       session.finishPrologue(false);
       return;
     }
-    session.prologue.update(dt, session.input, (skipped) => session.finishPrologue(skipped), session.screenH);
+    const scene=session.prologue;
+    if(scene.arrival){
+      const event=scene.arrival.update(dt,session.input,session.screenH);
+      if(event==='finish')session.finishPrologue(false);
+      else if(event==='paint'){
+        session.pages.paint('bridge',0,()=>false,true);
+        if(session.pages.drawn('bridge')){
+          scene.arrival.state.checkpoint='after';
+          session.audio.play('scroll');
+          session.saveNow();
+        }
+      }else if(event==='save')session.saveNow();
+      else if(event)session.audio.play(event);
+      return;
+    }
+    scene.update(dt,session.input,(skipped,enterPainting)=>{
+      if(!enterPainting)return session.finishPrologue(skipped);
+      session.worldClock.set(1,20);
+      scene.arrival=createArrival(session.world);
+      session.saveNow();
+    },session.screenH);
   }
 
   function backToTitle(): void {

@@ -16,3 +16,4 @@ export type { SceneDraw, Presentation } from './overworld/presentation';
 
 export { paintBattleArc } from './overworld/bladePainting';
 export { paintProtection } from './overworld/protection';
+export { paintSwordLesson } from './overworld/swordLesson';

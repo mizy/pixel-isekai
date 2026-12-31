@@ -1,6 +1,9 @@
 // 第一幕 · 现代｜《没画完的稿》——独立可玩的现代小场景（租屋画桌 / 屏幕 / 手机 / 窗）
 // v1.2：以豆包高清 key art（public/assets/ai/modern/keyart.png）为底，叠热点描边与清晰文字；
 // 旧程序化出租屋保留为缺图回退。现代用词仅限本场景与终章裂隙闪回。
+import { createArrival } from './arrival';
+export { createArrival };
+export { guildScene } from './guild';
 import type { Assets } from '../../assets';
 import { H, W } from '../../data';
 import type { Input } from '../../input';
@@ -91,6 +94,7 @@ export function PrologueScene() {
     recapT: 0,
     recapDur: 5.2,
     time: 0,
+    arrival: null as ReturnType<typeof createArrival> | null,
     finished: false,
     open(lines: Line[], onDone?: () => void): void {
       this.dlg = { lines, index: 0, charT: 0, onDone };
@@ -175,7 +179,7 @@ export function PrologueScene() {
         },
       );
     },
-    update(dt: number, input: Input, onFinish: (skipped: boolean) => void, height: number = H): void {
+    update(dt: number, input: Input, onFinish: (skipped: boolean, enterPainting?:boolean) => void, height: number = H): void {
       this.time += dt;
       const click = input.takeClick();
       const advanceKey = input.wasPressed('e') || input.wasPressed('space') || input.wasPressed('enter');
@@ -185,7 +189,7 @@ export function PrologueScene() {
         this.transT += dt;
         if (!this.finished && this.transT >= this.transDur) {
           this.finished = true;
-          onFinish(this.transSkipped);
+          onFinish(this.transSkipped, !this.transSkipped);
         }
         return;
       }
@@ -268,6 +272,7 @@ export function PrologueScene() {
       }
     },
     render(ctx: CanvasRenderingContext2D, a: Assets, touch: boolean, height: number = H): void {
+      if(this.arrival)return this.arrival.render(ctx,a,touch,height);
       drawProloguePresentation(ctx, a, touch, height, {
         ...projection(height, this.sel, this.introT > 0 || this.phase !== 'explore'),
         selectedIndex: this.sel,
@@ -295,6 +300,13 @@ export function PrologueScene() {
   };
 
   return Object.assign(self, {
-    presentation: Object.freeze({ render: self.render.bind(self) }),
+    presentation: Object.freeze({ render: self.render.bind(self),
+      get arrival(){
+        const a=self.arrival;
+        if(!a)return null;
+        const {camera,stroke}=a.stage();
+        return {camera,stroke,effects:a.effects};
+      },
+    }),
   });
 }

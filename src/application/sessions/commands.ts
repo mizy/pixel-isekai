@@ -130,7 +130,6 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   anchorPrimary(id: StrongholdId): void;
   captureStronghold(id: StrongholdId): void;
   fortifyStronghold(id: StrongholdId): void;
-  repairStronghold(id: StrongholdId, material?: boolean): void;
   anchorSupply(id: StrongholdId): void;
   updatePause(): void;
   economy(anchorId?: StrongholdId): Economy;
@@ -238,7 +237,6 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   pickNpcTarget(n: Npc): void;
   monsterSuppressed(m: Monster): boolean;
   updateMonsters(dt: number): void;
-  updateEraser(m: Monster, dt: number): void;
   onFirstRespawn(m: Monster): void;
   updatePickups(dt: number): void;
   grantReward(reward: Partial<Inventory>): string;
@@ -280,19 +278,8 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   ): void;
   burst(x: number, y: number, color: string, count: number): void;
   capturedStrongholds(): readonly StrongholdId[];
-  activeTideErasers(): number;
-  nextTideAbsTime(): number;
   updateStrongholdEconomy(): void;
   onNewDay(): void;
-  updateTides(dt: number): void;
-  waitingForPond(): boolean;
-  startTide(): void;
-  spawnTideWave(id: StrongholdId, count: number, _banner: boolean): void;
-  openNearWorld(x: number, y: number): { x: number; y: number };
-  damageAnchor(m: Monster): void;
-  clearTideErasers(): void;
-  resolveTide(defended: boolean): void;
-  loseStronghold(id: StrongholdId): void;
   suppressAroundStronghold(id: StrongholdId): void;
   applyStrongholdOccupation(): void;
   reconcileProgress(silent?: boolean): void;
@@ -361,8 +348,6 @@ export type SessionCommands = import('../../scenes').SceneDraw & {
   debugSetDayHour(day: number, hour: number): void;
   debugGrantInk(n: number): void;
   debugGrantPoints(n: number): void;
-  debugTideNow(): boolean;
-  debugResolveTide(defended?: boolean): void;
   debugCapture(id: StrongholdId): boolean;
   debugEnterDungeon(): void;
   debugExitDungeon(): void;

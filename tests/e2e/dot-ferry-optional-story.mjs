@@ -1,7 +1,6 @@
 // 286: real old stage-nine save, no injected side state, item, enemy or reward.
 // Use actual touch UI and short original room/shore routes; long-distance
-// legs start at controlled, legal original footpoints (recorded). Clock
-// controlled before a scheduled pond tide, followed by real battle.
+// legs start at controlled, legal original footpoints (recorded).
 import {chromium} from 'playwright-core';
 import {preview} from 'vite';
 import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
@@ -18,7 +17,7 @@ try{for(const [width,height,branch] of scenarios){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
  p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
  const trace=[],moves=[],controlled=[];
- const state=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,b=g.player;return{mode:g.mode,area:g.activeSceneId(),x:b.x,y:b.y,hp:b.hp,level:b.level,mp:b.mp,stage:g.quest.stage,side:g.side,items:{...g.items},boots:!!g.equipment.boots,amulet:!!g.equipment.amulet,tide:{...g.tide},hours:g.hours,tidesDefended:g.flags.tidesDefended,prompt:g.currentPrompt(),sel:g.forgeSel,forgeMsg:g.forgeMsg};});
+ const state=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,b=g.player;return{mode:g.mode,area:g.activeSceneId(),x:b.x,y:b.y,hp:b.hp,level:b.level,mp:b.mp,stage:g.quest.stage,side:g.side,items:{...g.items},boots:!!g.equipment.boots,amulet:!!g.equipment.amulet,hours:g.hours,prompt:g.currentPrompt(),sel:g.forgeSel,forgeMsg:g.forgeMsg};});
  const ready=async()=>{await p.waitForSelector('body[data-ready="1"]',{timeout:30000});await p.waitForTimeout(750);};
  const tap=async(x,y)=>{await tapPanel(p,await p.locator('#game-canvas-webgpu').boundingBox(),x,y);await p.waitForTimeout(240);};
  const mode=m=>p.waitForFunction(m=>window.__pixelIsekai.game.mode===m,m,{timeout:8000});
@@ -64,7 +63,7 @@ try{for(const [width,height,branch] of scenarios){
  }
  async function combatNear(targetKind){
   const target=await p.evaluate(kind=>{const g=window.__pixelIsekai.game,a={x:188*16+8,y:70*16+8};
-   const candidates=g.monsters.filter(m=>!m.dead&&(kind==='slime'?m.kind==='slime'&&Math.hypot(m.x-a.x,m.y-a.y)<26*16:m.role==='tide'&&m.strongholdId==='pond'));
+   const candidates=g.monsters.filter(m=>!m.dead&&(m.kind===kind&&Math.hypot(m.x-a.x,m.y-a.y)<26*16));
    if(!candidates.length)throw Error('no original '+kind);
    const p=g.player;for(const m of candidates.sort((x,y)=>Math.hypot(x.x-p.x,x.y-p.y)-Math.hypot(y.x-p.x,y.y-p.y))){
     for(const [dx,dy,face] of [[-23,0,'right'],[23,0,'left'],[0,-23,'down'],[0,23,'up']]){
@@ -87,7 +86,7 @@ try{for(const [width,height,branch] of scenarios){
   return {target,end,shots};
  }
  // Real interior dialogue. Abandon midway via reload; no false claim that Escape is refusal.
- await smithy();await act();const offer=await dialogue();assert.match(offer[0],/不是公会委托/);assert.match(offer[2],/调查完.*南岸草丛/);assert.match(offer[3],/守住池岸夜潮/);
+ await smithy();await act();const offer=await dialogue();assert.match(offer[0],/不是公会委托/);assert.match(offer[2],/调查完.*南岸草丛/);assert.match(offer[3],/池岸墨锚安放/);
  await snap('offer');await tap(240,213);assert.equal((await state()).side,'idle');await reload();
  assert.equal((await state()).side,'idle');assert.equal((await state()).stage,initial.stage);
  if((await state()).area==='morningstar-smithy'){await walk(168,172);}else await smithy();
@@ -120,23 +119,18 @@ try{for(const [width,height,branch] of scenarios){
  await p.keyboard.press(String((index===5?6:5)+1));await tap(320,224);const refused=await snap('opposite-refused');assert.equal(refused.side,branch);for(const k of ['gel','herb','ear'])assert.equal(refused.items[k],crafted.items[k]);
  await closeForge();await exitSmithy();
  await relocateNear('pond',40);
- const hold=await p.evaluate(()=>{const g=window.__pixelIsekai.game;return {captured:g.strongholds.pond.captured,active:g.tide.active,side:g.side};});assert.ok(hold.captured&&!hold.active);
- // Controlled clock immediately before native 21h tide; never directly resolve or spawn a reward.
- await p.evaluate(()=>window.__pixelIsekai.game.debugSetDayHour(1,20.995));
- await p.waitForFunction(()=>window.__pixelIsekai.game.tide.active&&window.__pixelIsekai.game.tide.strongholdId==='pond',null,{timeout:8000});
- const tideStart=await snap('tide-start');const kills=[];
- for(let i=0;i<9&&(await state()).tide.active;i++){
-  kills.push(await combatNear('tide'));await snap('tide-kill-'+i);
- }
- const reward=await snap('reward');assert.equal(reward.tide.active,false);assert.equal(reward.side,branch==='light'?'lit':'engraved');assert.equal(reward.boots,branch==='light');assert.equal(reward.amulet,branch==='stone');assert.equal(reward.tidesDefended,tideStart.tidesDefended+1);assert.equal(reward.stage,initial.stage);
- if(branch==='light')assert.equal(reward.items.potion,tideStart.items.potion+3);else assert.ok(reward.items.ink>=tideStart.items.ink+8);
+ const anchor=await p.evaluate(()=>{const g=window.__pixelIsekai.game;return g.interactables.find(it=>it.kind==='anchor'&&it.strongholdId==='pond')});
+ await p.evaluate(({x,y})=>{const g=window.__pixelIsekai.game;g.motion.relocate({x,y:y+15});g.camToPlayer(true)},anchor);
+ const placement=await snap('placement');await act();await mode('anchor');
+ const reward=await snap('reward');await p.keyboard.press('Escape');await mode('play');assert.equal(reward.side,branch==='light'?'lit':'engraved');assert.equal(reward.boots,branch==='light');assert.equal(reward.amulet,branch==='stone');assert.equal(reward.stage,initial.stage);
+ if(branch==='light')assert.equal(reward.items.potion,placement.items.potion+3);else assert.ok(reward.items.ink>=placement.items.ink+8);
  await smithy();await act();const terminal=await dialogue();assert.match(terminal.join(''),branch==='light'?/想不起她的名字.*多出来的那碗汤/:/小芦。今天一睁眼.*写回账簿/);await snap('terminal-dialogue');await finish('forge');await closeForge();
  await p.locator('.tbtn.pause').tap();await mode('pause');await tap(240,186);await p.waitForFunction(()=>window.__pixelIsekai.game.pauseConfirm!==null);await tap(240,166);await mode('title');
  const save=()=>p.evaluate(()=>window.__pixelIsekai.game.debugExportText(0));const saved=await save();
  await p.reload();await ready();assert.equal(await save(),saved);await p.keyboard.press('Enter');await mode('play');const resumed=await snap('resumed');assert.equal(resumed.side,reward.side);assert.equal(resumed.boots,reward.boots);assert.equal(resumed.amulet,reward.amulet);assert.equal(resumed.stage,initial.stage);assert.equal(resumed.items.potion,reward.items.potion);
  // Re-read the terminal story once more after actual title Continue.
  await walk(168,172);await act();assert.deepEqual(await dialogue(),terminal);await finish('forge');await closeForge();const again=await snap('terminal-revisit');
- assert.equal(again.side,resumed.side);assert.equal(again.boots,resumed.boots);assert.equal(again.amulet,resumed.amulet);for(const r of ['gel','herb','ear','potion'])assert.equal(again.items[r],resumed.items[r]);assert.equal(again.tidesDefended,resumed.tidesDefended);assert.ok(again.items.ink-resumed.items.ink<8,'duplicate branch ink settlement');
- assert.deepEqual(errors,[]);rows.push({width,height,branch,offer,clue,mid,terminal,initial,accepted,slime,supplyKills,pickups,before,quote,crafted,refused,tideStart,kills,reward,resumed,again,trace,moves,controlled});await p.close();
+ assert.equal(again.side,resumed.side);assert.equal(again.boots,resumed.boots);assert.equal(again.amulet,resumed.amulet);for(const r of ['gel','herb','ear','potion'])assert.equal(again.items[r],resumed.items[r]);assert.ok(again.items.ink-resumed.items.ink<8,'duplicate branch ink settlement');
+ assert.deepEqual(errors,[]);rows.push({width,height,branch,offer,clue,mid,terminal,initial,accepted,slime,supplyKills,pickups,before,quote,crafted,refused,placement,reward,resumed,again,trace,moves,controlled});await p.close();
 }console.log('DOT_FERRY_OPTIONAL_STORY_ACTUAL_PASS',rows.length);
-}finally{fs.writeFileSync(join(out,'receipt.json'),JSON.stringify({scope:'real old stage9 side idle save; controlled legal segment approaches and clock; actual UI and original monster combat; interrupted reload is not explicit decline',rows,errors},null,2));await browser.close();await server.close();}
+}finally{fs.writeFileSync(join(out,'receipt.json'),JSON.stringify({scope:'real old stage9 side idle save; controlled legal segment approaches; actual UI and original monster combat; interrupted reload is not explicit decline',rows,errors},null,2));await browser.close();await server.close();}

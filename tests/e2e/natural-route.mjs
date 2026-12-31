@@ -65,7 +65,7 @@ try{
    const [dx,dy,steps]=step(x,y);
    return {mode:g.mode,x:p.x,y:p.y,hp:p.hp,t:g.playTime,dx,dy,steps,object:g.valley?g.valleyStoryPrompt():g.findInteractable()?.id,
      stage:g.quest.stage,ink:g.items.ink,scroll:g.items.scroll,learned:g.flags.rewriteUnlocked,
-     caps:g.capturedStrongholds().length,tides:g.flags.tidesDefended,dungeon:g.inDungeon};
+     caps:g.capturedStrongholds().length,dungeon:g.inDungeon};
  };
  });
  }
@@ -73,7 +73,7 @@ try{
  const observe=(x=5096,y=2536)=>page.evaluate(args=>window.observe(args),[x,y]);
  const record=async label=>{
    const s=await observe(248,1016);console.log(label,trace.length,s);
-   assert.equal(s.caps,0);assert.equal(s.tides,0);
+   assert.equal(s.caps,0);
    await shot(label);
    if(label!=='start')await writeFile(out+'-'+label+'.json',JSON.stringify(await page.evaluate(()=>{
      const g=window.__pixelIsekai.game;

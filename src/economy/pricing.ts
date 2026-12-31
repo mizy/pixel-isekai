@@ -39,7 +39,6 @@ export interface Economy {
   copySlot?: number | null;
   stage: number;
   side: QuestState;
-  pondUnderAttack: boolean;
   anchor?: Readonly<StrongholdSave>;
 }
 
@@ -132,7 +131,7 @@ export function quoteAction(s: Economy, a: Action) {
         cost = { ...forgeCosts[a.id] };
         result = '新铸并装备 ' + def.name + ' #' + s.copySlot;
       } else {
-        if (has) error = '已经持有，无需重复购买或锻造';
+        if (has) error = '已经持有，无需重复购买';
         else if (!ownedWeapons.includes('apprentice_sword')) error = '先找格伦买学徒短剑';
         cost = a.kind === 'forge' ? { ...forgeCosts[a.id] } : { coin: def.price };
         ownedWeapons.push(a.id);
@@ -144,9 +143,8 @@ export function quoteAction(s: Economy, a: Action) {
     case 'story':
       side = advanceQuest(s.side, a.branch, s.stage);
       if (s.side !== 'forge' || (side !== 'light' && side !== 'stone')) error = '需要格伦的名钉';
-      else if (s.pondUnderAttack) error = '池岸夜潮尚未结束';
       cost = { ...RECIPE_COSTS.story[a.branch === 'light' ? 'light' : 'stone'] };
-      result = `制成${a.branch === 'light' ? '引路灯' : '刻名碑'} · 去池岸守夜`;
+      result = `制成${a.branch === 'light' ? '引路灯' : '刻名碑'} · 去池岸安放`;
       break;
     default:
       error = '未知操作';

@@ -15,10 +15,8 @@ import {
   POI_BY_ID, FOREST_TRAVELER_ID, forestTravelerOutcome,
   STABILITY_MAX,
   STRONGHOLDS,
-  TIDE_DURATION,
   TILE,
   VALLEY, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, ST, isValleyChoice,
-  type StrongholdId,
   type WeaponId,
 } from '../../data';
 import { ITEM_LIMITS } from '../../inventory';
@@ -37,7 +35,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     throw new Error('缺少存档版本号');
   if (raw.version > SAVE_VERSION)
     throw new Error(`存档版本过新（v${raw.version}），当前仅支持 v${SAVE_VERSION}`);
-  /** v1.1 旧档：开局自带剑/斗篷/护符/靴与火球，且阶段为 0–8（0 登记 / 1 清剿 / 2 地牢 / 3 艾拉 / 4 落墨 / 5 守夜 / 6 Boss / 7 终章 / 8 后日谈） */
+  /** v1.1 旧档：开局自带剑/斗篷/护符/靴与火球，且阶段为 0–8（0 登记 / 1 清剿 / 2 地牢 / 3 艾拉 / 4 落墨 / 5 旧阶段 / 6 Boss / 7 终章 / 8 后日谈） */
   const fromV1 = raw.version < 2;
   /** v1/v2 旧档是 96×96 单页坐标；v3 起世界扩成 384×384 格，旧坐标统一落回新晨星广场 */
   const fromOldMap = raw.version < 3;
@@ -66,6 +64,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   d.prologueMode =
     raw.prologueMode === 'watched' || raw.prologueMode === 'skipped' ? raw.prologueMode : 'none';
   d.prologueSeen = bool(raw.prologueSeen, d.prologueMode !== 'none') || d.prologueMode !== 'none';
+  if(!d.prologueSeen && (raw.arrival==='fall'||raw.arrival==='bridge'||raw.arrival==='after'||
+    raw.arrival==='escort'||raw.arrival==='guild'))d.arrival=raw.arrival;
   if (d.prologueSeen && d.prologueMode === 'none') d.prologueMode = 'watched';
   d.day = int(raw.day, 1, 1, 99999);
   d.hours = num(raw.hours, 20, 0, 23.999);
@@ -174,7 +174,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const rawStage = int(q.stage, 0, 0, fromV1 ? 8 : 10);
   const mappedStage = fromV1 ? (V1_STAGE_MAP[rawStage] ?? 0) : rawStage;
   d.quest = {
-    stage: Math.max(0, Math.min(10, mappedStage)),
+    stage: Math.max(0, Math.min(10, mappedStage === 7 ? ST.DUNGEON : mappedStage)),
     kills: int(q.kills, 0, 0, 9999),
     herbsPicked: int(q.herbsPicked, 0, 0, 1e6),
     totalKills: int(q.totalKills, 0, 0, 1e7),
@@ -198,24 +198,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     base.captured = bool(src.captured, false);
     base.stability = base.captured ? int(src.stability, maxStab, 0, maxStab) : 0;
     base.nextYieldAbs = num(src.nextYieldAbs, 0, -1e6, 1e6);
-    base.lastTideAbs = num(src.lastTideAbs, -999, -1e6, 1e6);
     base.supplyReadyAbs = num(src.supplyReadyAbs, 0, -1e6, 1e6);
   }
-  const td = rec(raw.tide);
-  const tid =
-    typeof td.strongholdId === 'string' && STRONGHOLDS.some((s) => s.id === td.strongholdId)
-      ? (td.strongholdId as StrongholdId)
-      : null;
-  const active = bool(td.active, false) && tid !== null && !!d.strongholds[tid]?.captured;
-  d.tide = {
-    active,
-    strongholdId: active ? tid : null,
-    timeLeft: active ? num(td.timeLeft, TIDE_DURATION, 1, TIDE_DURATION) : 0,
-    waveTotal: active ? int(td.waveTotal, 3, 1, 9) : 0,
-    waveLeft: active ? int(td.waveLeft, 3, 1, 9) : 0,
-    damaged: active ? bool(td.damaged, false) : false,
-  };
-  d.nextTideAbs = num(raw.nextTideAbs, 21, 0, 1e6);
   const f = rec(raw.flags);
   const def = d.flags;
   d.flags = {
@@ -229,8 +213,6 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     endingSeen: bool(f.endingSeen, def.endingSeen),
     epilogue: bool(f.epilogue, def.epilogue),
     anchorPatrolRewarded: bool(f.anchorPatrolRewarded, def.anchorPatrolRewarded),
-    tidesDefended: int(f.tidesDefended, 0, 0, 1e6),
-    tidesFailed: int(f.tidesFailed, 0, 0, 1e6),
     strongholdsLost: int(f.strongholdsLost, 0, 0, 1e6),
     // 旧档已自带装备并会火球：迁移时直接标记已购置/已换装/已学会，不再要求重新购买
     swordBought: fromV1 ? true : bool(f.swordBought, equippedSword),

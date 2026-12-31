@@ -240,7 +240,7 @@ function monster(kind, over = {}) {
     phase: 0.25,
     stunT: 0,
     bossTelegraph: 0,
-    role: 'tide',
+    role: 'normal',
     elite: false,
     ...over,
   };

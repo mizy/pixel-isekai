@@ -10,8 +10,6 @@ type Facts = Readonly<{
   player: Point;
   captured: readonly StrongholdId[];
   mira: Point | null;
-  tidesDefended: number;
-  strongholdsLost: number;
 }>;
 
 function hint(player: Point, target: Location) {
@@ -49,6 +47,6 @@ export function anchorPatrol(facts: Facts) {
   const lines = status === 'ready'
     ? ['可选委托完成 · 回米拉领 ' + reward + ' 技能点。', target ? hint(facts.player, target) : '去晨星镇公会。']
     : ['可选 · 四锚落墨，回米拉领 ' + reward + ' 技能点。', target ? hint(facts.player, target) : '自由巡守未占墨锚。'];
-  const progress = '守夜成功 ' + facts.tidesDefended + '\n丢失据点 ' + facts.strongholdsLost;
+  const progress = '已落墨 ' + captured + '/' + STRONGHOLDS.length;
   return { status, target, view: { title, lines, progress } };
 }

@@ -1,3 +1,4 @@
+import type { MapPlan } from './map-plan';
 import { createWorkerPool, createDeadlineResult } from '../../compute';
 import { generateLandscape, validLandscape } from './landscape';
 import type { Assets, EnvAssets } from '../../assets';
@@ -17,8 +18,9 @@ function buildWorld(
   env: EnvAssets | null = null,
   art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
   town: TownLayout = 'full',
+  plan?:MapPlan,
 ): World {
-  return terrain(districts(townScenery(worldLayout(town, prepared), tileset, env, art)));
+  return terrain(districts(townScenery(worldLayout(town, prepared,plan), tileset, env, art)));
 }
 
 export function createWorld(
@@ -26,8 +28,9 @@ export function createWorld(
   env: EnvAssets | null = null,
   art?: Pick<Assets, 'decor' | 'lanes' | 'guild' | 'paving' | 'roomArt'>,
   town: TownLayout = 'full',
+  plan?:MapPlan,
 ): World {
-  return buildWorld(undefined, tileset, env, art, town);
+  return buildWorld(undefined, tileset, env, art, town,plan);
 }
 
 /** Begin terrain generation alongside asset loading. Asset readiness is the deadline. */

@@ -223,15 +223,7 @@ function command(g, a) {
     if (d < 90) return walk(g, a, b, -1);
   } else if (a.human) return human(g, a, b, d);
   else if (a.kind === 'goblin_king') king(g, a, b);
-  else if (a.kind === 'eraser') {
-    // An arena has no anchor. Close the gap from anchor reach to body contact.
-    if (d >= 15 && d <= 22) return walk(g, a, b);
-    const turn = chars.eraserTurn(a, b, b, dt),
-      actions = g.monsters.actions(a);
-    if (!actions.beginEraser(turn)) return;
-    if (turn.touch) g.hit(a, b, a.dmg);
-    if (!a.dead) actions.finishEraser(turn, g.collision);
-  } else monster(g, a, b);
+  else monster(g, a, b);
 }
 export function advance(g, a) {
   if (a.dead || a.echo) return;

@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 function serve() {
   const files = studioFiles();
+  let screen;
   const server = createServer(async (req, res) => {
     const reply = (obj, status = 200) => {
       res.writeHead(status, {
@@ -18,6 +19,10 @@ function serve() {
       const host = '127.0.0.1:' + server.address().port;
       if (req.headers.host !== host) return reply({ error: '本机访问' }, 403);
       if (req.method === 'GET') {
+        if(req.url==='/screen-host'){
+          screen??=import('./screen.mjs').then(m=>m.screenHost(server)).catch(error=>{screen=null;throw error});
+          return reply(await screen);
+        }
         if (await files(req.url, res)) return;
         if (req.url === '/history') return reply(history());
         if (req.url.startsWith('/result/')) {

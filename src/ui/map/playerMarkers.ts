@@ -1,5 +1,5 @@
 import {
-  COLOR, H, PLACES, POIS, STRONGHOLDS, STRONGHOLD_BY_ID, TILE, W, strongholdAnchorPos, type StrongholdId,
+  COLOR, PLACES, POIS, STRONGHOLDS, TILE, strongholdAnchorPos, type StrongholdId,
 } from '../../data';
 import type { UiMarker } from '../hud/status';
 
@@ -7,13 +7,8 @@ type Point = Readonly<{ x: number; y: number }>;
 
 export type MapFacts = Readonly<{
   portal: Point;
-  cam: Point;
-  attack: StrongholdId | null;
   strongholds: Readonly<Record<StrongholdId, Readonly<{
     captured: boolean;
-    stability: number;
-    anchorLevel: number;
-    lastTideAbs: number;
   }>>>;
   poiFound: Readonly<Record<string, Readonly<{ found: boolean; opened: boolean }> | undefined>>;
   side: string;
@@ -38,16 +33,6 @@ export function playerMarkers(facts: MapFacts, highlightPortal = false) {
       size: st.captured ? 3 : 2,
     });
   }
-  let defending = false;
-  if (facts.attack) {
-    const pos = strongholdAnchorPos(STRONGHOLD_BY_ID[facts.attack]);
-    defending =
-      pos.x >= facts.cam.x &&
-      pos.x < facts.cam.x + W &&
-      pos.y >= facts.cam.y &&
-      pos.y < facts.cam.y + H;
-    markers.push({ x: pos.x, y: pos.y, color: '#ff5a6e', size: 4, blink: true });
-  }
   // Gold = known and unfinished; green = visited repeatable; grey = completed once.
   for (const def of POIS) {
     const st = facts.poiFound[def.id];
@@ -70,5 +55,5 @@ export function playerMarkers(facts: MapFacts, highlightPortal = false) {
     x: target.x, y: target.y, color: '#ffd45a', size: 4, blink: true,
     ...(sharedTarget ? { outline: COLOR.sideQuest } : {}),
   });
-  return { markers, defending, sharedTarget };
+  return { markers, sharedTarget };
 }

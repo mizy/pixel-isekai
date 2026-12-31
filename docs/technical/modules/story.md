@@ -13,7 +13,7 @@ story 决定序章进度、结局选择和后日谈阶段的合法变化。序�
 `createStory()` 独占一局剧情标记。`read()` 返回冻结的 `StorySnapshot`，应用通过 `session.flags` 读取。新局调用 `reset()`，读档调用 `restore(data.flags)` 复制已解析字段，不触发提示和奖励。独立的 `freshFlags()` 返回全新初值，保留旧调用协议。工厂不依赖 saves，丢弃实例即可释放。
 
 - `recordKill()`、`recordRespawn()`、`recordDeath()` 和 `defeatBoss()` 首次生效返回 true。复活还要求已记录首次击杀。应用筛选怪物角色和场景，按结果播放首次提示或发放首领奖励。
-- `buySword()`、`buyOutfit()`、`learnFire()`、`unlockRewrite()`、`tryRewrite()` 只记录事实，不写入装备和技能状态。`defendTide()`、`failTide()`、`loseStronghold()` 分别累计守夜成功、失败与失守次数。
+- `buySword()`、`buyOutfit()`、`learnFire()`、`unlockRewrite()`、`tryRewrite()` 只记录事实，不写入装备和技能状态。
 - `finalizePage()` 记录定稿，`seeEnding()` 同时记录已看结局和定稿。应用先调用 `quests.enterEpilogue()`，成功才调用 `story.enterEpilogue()` 记录解锁并保存。
 - `createStoryFixture()` 仅创建独立调试局。测试和本地调试代理使用它的可写 `flags` 注入异常数据，游戏使用同一夹具的 `story` 命令。生产实例不提供可写字段。
 
@@ -33,4 +33,4 @@ story 决定序章进度、结局选择和后日谈阶段的合法变化。序�
 
 验收见 [序章与结局集成测试](../../../tests/integration/story-transitions.test.mjs)。
 
-阶段 10 且 epilogue 已解锁时，`anchorPatrolStatus` 按四处真实占领数与持久 `anchorPatrolRewarded` 标记计算可选巡守委托的状态。失守会回退尚未领取的进度；已经领取永久结清。米拉对话完成时重新验证并由应用事务同时提交该标记与 2 技能点，失败完整回滚。v6 旧存档缺字段默认为 false，不重复发放已持久结算的奖励。
+阶段 10 且 epilogue 已解锁时，`anchorPatrolStatus` 按四处真实占领数与持久 `anchorPatrolRewarded` 标记计算可选巡守委托的状态。已经领取永久结清。米拉对话完成时重新验证并由应用事务同时提交该标记与 2 技能点，失败完整回滚。v6 旧存档缺字段默认为 false，不重复发放已持久结算的奖励。

@@ -104,20 +104,7 @@ export async function checkGrowth(page, check, shot) {
     g.debugPlay();
     g.debugSetStage(10);
     g.flags.epilogue = true;
-    g.flags.tidesDefended = 4;
     g.debugCapture('pond');
-    unchanged('full anchor refuses repair', () => g.repairStronghold('pond', true));
-    g.occupation.adjust('pond', -1);
-    const before = { ...g.items };
-    g.repairStronghold('pond', true);
-    test('material repair costs no gold', g.strongholds.pond.stability === 3 && g.items.gel === before.gel - 1 && g.items.ear === before.ear - 1 && g.items.coin === before.coin);
-    g.occupation.restore({ ...g.strongholds, pond: { ...g.strongholds.pond, stability: 1 } });
-    const points = g.skillPoints;
-    g.debugTideNow();
-    g.debugResolveTide(false);
-    unchanged('lost anchor refuses repair', () => g.repairStronghold('pond', true));
-    g.debugCapture('pond');
-    test('recapture cannot farm first skill point', g.skillPoints === points);
     g.debugTalk('geln');
     g.closeDialogue(true);
     test('epilogue can accept ferry story', g.side === 'shore' && g.mode === 'forge');
@@ -136,7 +123,7 @@ export async function checkGrowth(page, check, shot) {
     const lightPreview = g.forgeView();
     test('ferry light preview states exact cost, delayed reward and name consequence', lightPreview.tip.includes('格伦忘记小芦的名字')
       && lightPreview.details[0].includes('移速 +10% / 药水 ×3')
-      && lightPreview.details[1].includes('守住池岸夜潮后领取')
+      && lightPreview.details[1].includes('在池岸安放后领取')
       && lightPreview.details[1].includes('不可改铸')
       && lightPreview.rows.some(r => r.name === '月光草' && r.need === 1));
     g.forgeSel = 6;
@@ -152,26 +139,22 @@ export async function checkGrowth(page, check, shot) {
       g.applySave(both);
       g.debugPlay();
       g.transact({ kind: 'story', branch });
-      test(branch + ' waits for a fresh tide', g.side === branch && !g.equipment.boots && !g.equipment.amulet);
+      test(branch + ' awaits placement', g.side === branch && !g.equipment.boots && !g.equipment.amulet);
       const anchor = g.interactables.find(it => it.kind === 'anchor' && it.strongholdId === 'pond');
       const branches = g.buildHud().markers.filter(m => m.color === '#ff9acb' || m.outline === '#ff9acb');
       test(branch + ' crafted branch points to actual pond anchor, not the earlier shore', !!anchor && !!pondPoint
         && anchor.y !== pondPoint.y && branches.length === 1
         && branches[0].x === anchor.x && branches[0].y === anchor.y);
       unchanged(branch + ' choice locked', () => g.transact({ kind: 'story', branch: branch === 'light' ? 'stone' : 'light' }));
-      g.debugTideNow();
-      g.debugResolveTide(false);
-      test(branch + ' failure keeps craft', g.side === branch && !g.tide.active);
-      g.anchorRowAction('pond', 5);
       g.debugLoadSlot(2);
-      test(branch + ' resumes active tide', g.side === branch && g.tide.active && g.tide.strongholdId === 'pond');
+      test(branch + ' resumes with crafted item', g.side === branch);
       const pending = g.collectSave(2);
       const start = { ...g.items };
-      g.debugResolveTide(true);
+      g.openAnchor('pond');
       test(branch + ' grants distinct rewards', branch === 'light'
         ? g.side === 'lit' && g.equipment.boots && !g.equipment.amulet && g.items.potion === start.potion + 3
-        : g.side === 'engraved' && g.equipment.amulet && !g.equipment.boots && g.items.ink === start.ink + 10);
-      unchanged(branch + ' reload cannot duplicate grant', () => { g.debugLoadSlot(2); g.debugResolveTide(true); });
+        : g.side === 'engraved' && g.equipment.amulet && !g.equipment.boots && g.items.ink === start.ink + 8);
+      unchanged(branch + ' reload cannot duplicate grant', () => { g.debugLoadSlot(2); g.openAnchor('pond'); });
       g.debugTalk('geln');
       test(branch + ' changes later dialogue', g.dialogue.lines[0].text.includes(branch === 'light' ? '想不起' : '小芦'));
       g.closeDialogue(true);
@@ -184,12 +167,12 @@ export async function checkGrowth(page, check, shot) {
 
       g.applySave(pending);
       g.debugPlay();
-      Object.assign(g.items, { potion: 9998, coin: 999998, ink: 999992 });
-      g.debugResolveTide(true);
+      Object.assign(g.items, { potion: 9998, coin: 999999, ink: 999992 });
+      g.openAnchor('pond');
       const lit = branch === 'light';
-      test(branch + ' caps story and tide credits before saving', g.items.coin === 999999
-        && g.items.ink === (lit ? 999994 : 999999) && g.items.potion === (lit ? 9999 : 9998)
-        && g.toasts.some(t => t.text.includes(lit ? '药水' : '墨') && t.text.includes('未收下')));
+      test(branch + ' caps story rewards before saving', g.items.coin === 999999
+        && g.items.ink === (lit ? 999992 : 999999) && g.items.potion === (lit ? 9999 : 9998)
+        && g.anchorMsg.includes('未收下'));
       const saved = JSON.parse(localStorage.getItem('pixel-isekai-save-slot-2'));
       test(branch + ' raw slot keeps capped inventory and settled quest', saved.items.potion === g.items.potion
         && saved.items.coin === g.items.coin && saved.items.ink === g.items.ink && saved.side === (lit ? 'lit' : 'engraved'));
@@ -198,11 +181,7 @@ export async function checkGrowth(page, check, shot) {
         unchanged('full potions reject brewing', () => g.transact({ kind: 'brew' }));
       }
       unchanged('full coins reject sale without losing material', () => g.transact({ kind: 'sell', item: 'gel' }));
-      g.occupation.restore({ ...g.strongholds, pond: { ...g.strongholds.pond, stability: 2 } });
-      const gel = g.items.gel;
-      g.repairStronghold('pond', true);
-      test(branch + ' full inventory permits unrelated repair', g.strongholds.pond.stability === 3 && g.items.gel === gel - 1);
-      unchanged(branch + ' capped rewards survive reload once', () => { g.debugLoadSlot(2); g.debugResolveTide(true); });
+      unchanged(branch + ' capped rewards survive reload once', () => { g.debugLoadSlot(2); g.openAnchor('pond'); });
       if (lit) window.pendingLight = pending;
     }
     g.debugNewGame(1, true);
@@ -253,7 +232,6 @@ export async function checkGrowth(page, check, shot) {
       const data = window['ferry_' + id];
       g.applySave(data);
       g.hours = 22;
-      g.nextTideAbs = g.nextTideAbsTime();
       g.occupation.schedule('pond', g.absTime() + 2);
       g.seenRegions.push('月影池塘');
       g.bannerT = 0;
@@ -279,7 +257,7 @@ async function checkSaveExit(page, check, shot) {
     Storage.prototype.setItem = () => { throw Error('quota'); };
   });
   try {
-    await page.evaluate(() => window.__pixelIsekai.game.debugResolveTide(true));
+    await page.evaluate(() => {const g=window.__pixelIsekai.game;g.openAnchor('pond');g.debugPlay()});
     for (const key of ['Escape', 'ArrowUp', 'Enter', 'ArrowDown', 'Enter']) await press(key);
     check('v1.7 failed exit preserves unsaved ending and allows retry', await page.evaluate(() => {
       const g = window.__pixelIsekai.game;
@@ -302,7 +280,7 @@ async function checkSaveExit(page, check, shot) {
   check('v1.7 retry saves before leaving and reloads the reward once', await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     return g.mode === 'title' && !g.saveFailed && g.debugLoadSlot(2) && g.side === 'lit'
-      && g.equipment.boots && g.items.potion === window.pendingLight.items.potion + 3 && !g.tide.active;
+      && g.equipment.boots && g.items.potion === window.pendingLight.items.potion + 3;
   }));
   check('v1.7 failed exit leaves dungeon intact', await page.evaluate(() => {
     const g = window.__pixelIsekai.game;

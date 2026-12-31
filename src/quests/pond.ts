@@ -4,7 +4,7 @@ import { ST, TILE } from '../data';
 export type Branch = 'light' | 'stone';
 const STATES = ['idle', 'shore', 'hunt', 'forge', 'light', 'stone', 'lit', 'engraved'] as const;
 export type QuestState = (typeof STATES)[number];
-export type QuestEvent = 'accept' | 'search' | 'slime' | Branch | 'defendPond';
+export type QuestEvent = 'accept' | 'search' | 'slime' | Branch | 'placePond';
 
 export function normalizeQuest(value: unknown, stage: number): QuestState {
   const state = STATES.find((s) => s === value);
@@ -18,7 +18,7 @@ export function advanceQuest(state: QuestState, event: QuestEvent, stage: number
   if (state === 'shore' && event === 'search') return 'hunt';
   if (state === 'hunt' && event === 'slime') return 'forge';
   if (state === 'forge' && (event === 'light' || event === 'stone')) return event;
-  if (stage >= 6 && event === 'defendPond') {
+  if (stage >= 6 && event === 'placePond') {
     if (state === 'light') return 'lit';
     if (state === 'stone') return 'engraved';
   }
@@ -39,7 +39,7 @@ export function getQuestView(state: QuestState, stage: number, captured: boolean
     case 'light':
     case 'stone':
       if (stage < 6) return '先随主线唤醒墨锚';
-      return captured ? '守住池岸下一波夜潮' : '落墨月影池塘岸';
+      return captured ? '查看月影池塘岸墨锚' : '落墨月影池塘岸';
     case 'lit':
       return '渡灯长明 · 旅人靴';
     case 'engraved':

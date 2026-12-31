@@ -17,7 +17,7 @@ const { initialState } = await application('sessions/state');
 const factories = [];
 for (const file of [
   'sceneQueries', 'playerCreation', 'newAdventure', 'saveSlots', 'inventoryMenu', 'interaction',
-  'advancement', 'playerActions', 'npcActivity', 'menus', 'playtestControls', 'townDialogue', 'pickupRewards', 'monsterActivity', 'nightTides', 'anchorActions',
+  'advancement', 'playerActions', 'npcActivity', 'menus', 'playtestControls', 'townDialogue', 'pickupRewards', 'monsterActivity', 'strongholds', 'anchorActions',
 ]) {
   const module = await application('sessions/' + file);
   const create = module['create' + file[0].toUpperCase() + file.slice(1)];
@@ -185,27 +185,25 @@ test('Aila awards the point only on the first accepted dialogue completion', (t)
 });
 
 for (const branch of ['light', 'stone']) {
-  test(branch + ' grants the correct accessory only after victory, recapture grants no extra point', (t) => {
+  test(branch + ' grants the correct accessory only after placement, recapture grants no extra point', (t) => {
     const g = game(t);
     assert.equal(g.debugCapture('pond'), false);
     g.quests.restore({ ...g.quest, stage: ST.ANCHORS });
     assert.equal(g.debugCapture('pond'), true);
     assert.equal(g.skillPoints, 1);
-    g.loseStronghold('pond');
+    g.occupation.lose('pond');
+    g.story.restore({ ...g.flags, strongholdsLost: 1 });
     assert.equal(g.debugCapture('pond'), true);
     assert.equal(g.skillPoints, 1);
     g.quests.restore(g.quest, branch);
-    assert.equal(g.debugTideNow(), true);
-    g.debugResolveTide(false);
     assert.equal(g.equipment.boots || g.equipment.amulet, false);
-    assert.equal(g.debugTideNow(), true);
     const before = g.items;
-    g.debugResolveTide(true);
-    g.debugResolveTide(true);
+    g.openAnchor('pond');
+    g.openAnchor('pond');
     assert.equal(g.equipment.boots, branch === 'light');
     assert.equal(g.equipment.amulet, branch === 'stone');
     assert.equal(g.items.potion - before.potion, branch === 'light' ? 3 : 0);
-    assert.equal(g.items.ink - before.ink, branch === 'stone' ? 10 : 2);
+    assert.equal(g.items.ink - before.ink, branch === 'stone' ? 8 : 0);
   });
 }
 

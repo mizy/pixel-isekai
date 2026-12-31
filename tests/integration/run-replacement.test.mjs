@@ -71,13 +71,13 @@ for (const entry of ['startNewGame', 'loadSlot', 'resetRun', 'applySave']) {
   });
 }
 
-test('empty, oversized and late restore failures preserve the running session and its queue', t => {
+test('empty and late restore failures preserve the running session and its queue', t => {
   const runs = setup(t);
   const { game, runtime } = runs.current();
   game.motion.relocate({ x: 111, y: 120 });
   game.onFireHit(() => {});
   runtime.enqueue(33);
-  for (const bad of [undefined, { ...defaultSave(1), tide: { active: true, waveLeft: 1025 } },
+  for (const bad of [undefined,
     { ...defaultSave(1), player: null }]) {
     runs.saves.set(1, bad);
     assert.equal(game.loadSlot(1), false);

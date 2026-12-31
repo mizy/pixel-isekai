@@ -29,13 +29,10 @@ export interface AnchorView {
   guardsLeft: number;
   guardTotal: number;
   cost: number;
-  stability: number;
-  maxStability: number;
   anchorLevel: number;
   canUpgrade: boolean;
-  canRepair: boolean;
   supplyWaitSec: number;
-  rows: readonly { key: string; label: string; cost: string; disabled: boolean; detail?: string; alert?: boolean }[];
+  rows: readonly { key: string; label: string; cost: string; disabled: boolean; detail?: string }[];
   /** Read-only resource, investment and travel decision context. */
   decision?: readonly string[];
   msg: string;
@@ -46,8 +43,6 @@ export interface EndingView {
   level: number;
   captured: number;
   totalKills: number;
-  tidesDefended: number;
-  tidesFailed: number;
   playTime: string;
   sel: number;
   touch: boolean;
@@ -112,9 +107,9 @@ export const ANCHOR_UI = Object.freeze({
   ph: 232,
   rowX: 64,
   rowY0: 90,
-  rowStep: 23,
+  rowStep: 34,
   rowW: 352,
-  rowH: 22,
+  rowH: 32,
 } as const);
 export const ENDING_UI = Object.freeze({ btnY: 228, btnH: 26, btnW: 136, btnGap: 16 } as const);
 

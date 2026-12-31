@@ -1,4 +1,5 @@
 import { joinCandidates } from './projects.js';
+import { cinema } from './cinema.js';
 import { domainPlayers } from './domains.js';
 import { entries, keyOf, category, assetTitle } from './library.js';
 import { official } from './official.js';
@@ -29,6 +30,7 @@ function link(parent, href, text) {
   return a;
 }
 for (const f of factories) link(nav, '/' + f.id, f.label).setAttribute('aria-current', String(id === f.id));
+if(!offline)link(nav,'/cinema','演出').setAttribute('aria-current',String(id==='cinema'));
 nav.querySelector('[aria-current=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 let rows = [],
   current,
@@ -52,6 +54,11 @@ const folded = new Set();
 const match = (text) => text.toLowerCase().includes($('filter').value.trim().toLowerCase());
 function home() {
   $('grid').replaceChildren();
+  if(!offline&&match('演出工厂 第一幕 落入晨星镇 格伦授剑')){
+    const tile=link($('grid'),'/cinema','');
+    tile.className='tile';
+    tile.innerHTML='<em>实机预演 · 25 fps</em><strong>演出工厂　↗</strong><span>落入晨星镇 · 格伦授剑</span>';
+  }
   for (const f of factories) {
     const records = entries(f, rows);
     if (!match([f.label, f.title, ...f.labels, ...records.map((r) => assetTitle(f, r))].join(' '))) continue;
@@ -349,6 +356,24 @@ async function refresh(key) {
 $('filter').oninput = () => (factory ? list() : home());
 $('refresh').onclick = () => refresh(current?.run);
 async function init() {
+  if(!offline && id==='map' && !hash){
+    window.addEventListener('hashchange',()=>location.reload());
+    document.title='地图工厂 · Pixel Studio';
+    const main=document.querySelector('main'),frame=document.createElement('iframe');
+    const res=await fetch('/screen-host');
+    if(!res.ok)throw Error('无法载入地图');
+    const {origin}=await res.json();
+    frame.title='第一章地图审核';
+    frame.src=origin+'/tools/maps/review/index.html';
+    frame.style.cssText='display:block;border:0;width:100%;min-height:235px';
+    const header=document.querySelector('header');
+    const fit=()=>{frame.style.height='calc(100dvh - '+(header.offsetHeight+2)+'px)'};
+    new ResizeObserver(fit).observe(header);
+    fit();
+    main.replaceChildren(frame);
+    return;
+  }
+  if(!offline&&id==='cinema')return cinema().catch(e=>{ $('shot').textContent=e.message });
   if (!offline && !factory && (hash === 'practice' || catalog.some((f) => f.id === hash))) {
     location.replace(hash === 'practice' ? '/actor#practice' : '/' + hash);
     return;
@@ -365,6 +390,7 @@ async function init() {
     requestAnimationFrame(frame);
   }
   if (!offline && factory) window.addEventListener('hashchange',()=>{
+    if(id==='map'&&!location.hash)return location.reload();
     if (document.body.classList.contains('playing')) $('practice').click();
     refresh(location.hash.slice(1)).catch(error);
   });

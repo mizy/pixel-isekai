@@ -9,7 +9,6 @@ export function freshStrongholds(): Record<StrongholdId, StrongholdSave> {
       stability: 0,
       anchorLevel: 1,
       nextYieldAbs: 0,
-      lastTideAbs: -999,
       supplyReadyAbs: 0,
     };
   }
@@ -50,7 +49,6 @@ export function createOccupation() {
     fortify(id: StrongholdId) { change(id, { anchorLevel: 2, stability: STABILITY_MAX[2] }); },
     supply(id: StrongholdId, supplyReadyAbs: number) { change(id, { supplyReadyAbs }); },
     schedule(id: StrongholdId, nextYieldAbs: number) { change(id, { nextYieldAbs }); },
-    tide(id: StrongholdId, lastTideAbs: number) { change(id, { lastTideAbs }); },
     adjust(id: StrongholdId, delta: 1 | -1) {
       const row = rows[id];
       change(id, { stability: Math.max(0, Math.min(STABILITY_MAX[row.anchorLevel as 1 | 2], row.stability + delta)) });

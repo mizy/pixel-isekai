@@ -16,7 +16,7 @@ export type InventoryIntent =
   | EquipmentIntent
   | {kind:'kitSelect';slot:number}
   | {kind:'brushTone';tone:import('../../data').BrushTone}
-  | {kind:'kitWork';action:KitAction;confirm:boolean;marked?:boolean}
+  | {kind:'kitWork';action:KitAction;confirm:boolean}
   | { kind: 'lockWeapon'; serial: number; locked: boolean }
   | { kind: 'removePreview' | 'removeConfirm'; serial: number }
   | { kind: 'bag' | 'filter'; index: number }

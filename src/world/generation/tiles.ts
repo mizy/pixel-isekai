@@ -130,6 +130,8 @@ export function drawShadow(
 }
 
 export interface World {
+  surfaceAt?: (x:number,z:number)=>number;
+  reliefAt?: (x:number,z:number)=>number;
   /** Local 8px glyph coordinates. The caller owns placement and texture lifetime. */
   visitMotion?(
     emit: (x: number, y: number, id: number) => void, camX: number, camY: number,

@@ -184,9 +184,9 @@ export function createEquipment() {
     state=snapshot({...state,equipment:{...e,tone:plan.tone??'neutral',weapon,sheathed:false,kit,finds,copies}});
     return true;
   }
-  function workOnKit(action:KitAction,draw:()=>number,marked=false){
+  function workOnKit(action:KitAction,draw:()=>number){
     const before=state,slot=selected;
-    const update=work(before.equipment,slot,action,draw,marked);
+    const update=work(before.equipment,slot,action,draw);
     if(typeof update==='string')return update;
     if(state!==before||selected!==slot)return '装备状态已变化';
     const {copies,finds}=before.equipment;

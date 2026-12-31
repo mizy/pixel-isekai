@@ -1,0 +1,27 @@
+.cinema #library summary{padding:12px 8px;min-height:44px;cursor:pointer}
+.cinema #library summary small{float:right;font-weight:400}
+.cinema #library details>div{position:relative;max-height:clamp(160px,calc(100vh - 350px),600px);overflow:auto;scrollbar-width:thin;margin:4px 0 4px 10px}
+.cinema #library details button{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 9px 7px 14px;font-size:14px}
+.cinema #library button small,.cinema output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cinema #library button[aria-current=true] small,.cinema output{color:#91f3d0}
+.cinema #screen{width:100%;max-width:1050px;aspect-ratio:16/9;overflow:hidden;background:#030512;margin:14px auto;border-radius:8px}
+.cinema iframe{display:block;border:0;width:1440px;height:810px;transform-origin:top left;pointer-events:none}
+.cinema fieldset{border:0;padding:0;margin:0;min-width:0}
+.cinema fieldset .line+.line{margin-top:10px}
+.cinema #scrub{flex:1;min-width:70px;padding:0;margin:0}
+.cinema output{font-size:14px}
+.cinema p{margin-bottom:0}
+@media(max-width:970px){
+  .cinema #library summary small{display:none}
+  .cinema #library details button{padding:6px}
+  .cinema #library details>div{margin-left:3px}
+}
+@media(min-width:511px) and (max-width:760px){
+  .cinema #library details button small{display:none}
+  .cinema #library summary{font-size:14px;padding-inline:3px}
+}
+@media(max-width:510px){
+  .cinema #library{max-height:none}
+  .cinema #library details>div{max-height:136px}
+  .cinema #library summary small{display:block}
+}

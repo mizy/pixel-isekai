@@ -1,10 +1,7 @@
 import {
   MAIN_QUEST as quest,
   PLACES,
-  STRONGHOLD_BY_ID,
   TILE,
-  strongholdAnchorPos,
-  type StrongholdId,
   type Monster,
 } from '../data';
 import { dungeonSeal } from './progress';
@@ -21,8 +18,6 @@ type Facts = Readonly<{
   hasSword: boolean;
   hasOutfit: boolean;
   hasFireball: boolean;
-  tidesDefended: number;
-  activeTide: StrongholdId | null;
 }>;
 
 export type MainQuestProgress = Facts & Readonly<{
@@ -30,14 +25,12 @@ export type MainQuestProgress = Facts & Readonly<{
   kills: number;
   coin: number;
   ink: number;
-  strongholdsLost: number;
 }>;
 
 export type MainQuestLocations = Facts & Readonly<{
   player: Point;
   npcs: readonly (Point & { readonly id: string })[];
   monsters: Iterable<Readonly<Pick<Monster, 'x' | 'y' | 'dead' | 'role' | 'name'>>>;
-  captured: readonly Readonly<{ id: StrongholdId; lastTideAbs: number }>[];
   nearestAnchor: () => MainQuestTarget | null;
 }>;
 
@@ -52,18 +45,6 @@ function missingGear(facts: Facts) {
   if (!facts.hasOutfit) missing.push(gear.outfit);
   if (!facts.hasFireball) missing.push(gear.fireball);
   return missing;
-}
-
-function watchTarget(facts: MainQuestLocations, active: StrongholdId | null) {
-  let oldest;
-  if (!active) {
-    for (const site of facts.captured) {
-      if (!oldest || site.lastTideAbs < oldest.lastTideAbs) oldest = site;
-    }
-  }
-  const id = active ?? oldest?.id;
-  if (!id) return facts.nearestAnchor();
-  return { ...strongholdAnchorPos(STRONGHOLD_BY_ID[id]), label: targets.watch };
 }
 
 export function mainQuestTarget(facts: MainQuestLocations): MainQuestTarget | null {
@@ -110,11 +91,7 @@ export function mainQuestTarget(facts: MainQuestLocations): MainQuestTarget | nu
       return npcAt(targets.awakened);
     case ST.ANCHORS:
       return facts.nearestAnchor();
-    case ST.WATCH:
-      return watchTarget(facts, facts.activeTide);
     case ST.DUNGEON: {
-      if (facts.captured.length < quest.anchors) return facts.nearestAnchor();
-      if (facts.tidesDefended < quest.watches) return watchTarget(facts, null);
       return {
         x: PLACES.dungeonDoor.tx * TILE + 8,
         y: PLACES.dungeonDoor.tz * TILE + 8,
@@ -142,7 +119,7 @@ export function mainQuestView(facts: MainQuestProgress) {
   if (seal === 'study') return page(quest.relearn);
   if (seal === 'paint') return page(quest.seal);
   if (seal === 'open' && facts.stage === ST.DUNGEON) return page(quest.openDoor);
-  const { capturedCount: caps, tidesDefended: tides } = facts;
+  const { capturedCount: caps } = facts;
   switch (facts.stage) {
     case ST.WAKE:
       return page(quest.wake);
@@ -167,25 +144,16 @@ export function mainQuestView(facts: MainQuestProgress) {
       const { title, cost, goal, progress } = quest.capture;
       return { title, lines: [cost(facts.ink), goal(caps)], progress: progress(caps) };
     }
-    case ST.WATCH: {
-      const { schedule, defend, warning, progress } = quest.watch;
-      const first = facts.activeTide ? defend(STRONGHOLD_BY_ID[facts.activeTide].name) : schedule;
-      return { title: targets.watch, lines: [first, warning], progress: progress(caps, tides) };
-    }
     case ST.DUNGEON: {
       const d = quest.dungeon;
-      let lines;
-      if (caps < quest.anchors) lines = [d.recapture, d.count(caps)];
-      else if (tides < quest.watches) lines = [d.defend, d.defended(caps, tides)];
-      else lines = [d.fight, d.unlocked(tides)];
-      return { title: targets.dungeon, lines, progress: d.progress(caps) };
+      return { title: targets.dungeon, lines: [d.fight], progress: d.progress(caps) };
     }
     case ST.FINALE:
       return page(quest.finale);
     default:
       return page({
         ...quest.epilogue,
-        progress: quest.epilogue.progress(caps, tides, facts.strongholdsLost),
+        progress: quest.epilogue.progress(caps),
       });
   }
 }

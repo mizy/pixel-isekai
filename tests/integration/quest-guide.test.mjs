@@ -19,8 +19,6 @@ function query(stage, overrides = {}) {
     hasSword: false,
     hasOutfit: false,
     hasFireball: false,
-    activeTide: null,
-    tidesDefended: 0,
     strongholdsLost: 1,
     coin: 11,
     ink: 5,
@@ -59,7 +57,7 @@ test('装备目标与清单按相同优先级消去，齐备后回公会', () =>
 test('清剿指向实际最近可计数的存活魔物并显示名字，找不到时指向池岸', () => {
   const excluded = [
     { x: 1, y: 0, name: '史莱姆', dead: true },
-    ...['tide', 'dungeon', 'summon', 'boss'].map(role => ({ x: 2, y: 0, name: '不可计数', role, dead: false })),
+    ...['dungeon', 'summon', 'boss'].map(role => ({ x: 2, y: 0, name: '不可计数', role, dead: false })),
   ];
   const monsters = [...excluded, { x: 8, y: 0, name: '哥布林', dead: false }, { x: 3, y: 4, name: '史莱姆', dead: false }];
   const clear = query(ST.CLEAR, { monsters });
@@ -73,36 +71,23 @@ test('清剿指向实际最近可计数的存活魔物并显示名字，找不�
   });
 });
 
-const captured = Object.freeze([{ id: 'camp', lastTideAbs: 8 }, { id: 'pond', lastTideAbs: 2 }]);
-const watch = (id) => ({ ...strongholdAnchorPos(STRONGHOLD_BY_ID[id]), label: '守夜' });
+const captured = Object.freeze([{ id: 'camp' }, { id: 'pond' }]);
 
-test('落墨与守夜在无据点时查询墨锚，夜潮进行中优先受袭点', () => {
+test('落墨指向最近据点', () => {
   const ink = query(ST.ANCHORS);
   assert.deepEqual(ink.target, anchor);
   assert.match(ink.view.lines[0], /墨 5\/8/);
-  assert.equal(query(ST.WATCH, { nearestAnchor: () => null }).target, null);
-  assert.deepEqual(query(ST.WATCH, { captured }).target, watch('pond'));
-  const active = query(ST.WATCH, { captured, activeTide: 'camp' });
-  assert.deepEqual(active.target, watch('camp'));
-  assert.equal(active.view.lines[0], `去${STRONGHOLD_BY_ID.camp.name}\n清完擦除团，守住墨锚。`);
-  assert.equal(active.view.progress, '据点 2/4 · 守夜 0/1 · 7 / 9');
 });
 
-test('地牢先补足据点，再按历史夜潮选点，满足两个条件才指向入口中心', () => {
-  const lost = query(ST.DUNGEON, { captured: captured.slice(1), tidesDefended: 1 });
-  assert.deepEqual(lost.target, anchor);
-  assert.match(lost.view.lines[0], /重新落墨/);
-  const pending = query(ST.DUNGEON, { captured, activeTide: 'camp' });
-  assert.deepEqual(pending.target, watch('pond'));
-  assert.match(pending.view.lines[0], /还差一次守夜/);
+test('解封后直接指向地牢入口中心', () => {
   const door = { x: PLACES.dungeonDoor.tx * TILE + 8, y: PLACES.dungeonDoor.tz * TILE + 8 };
   assert.deepEqual(query(ST.DUNGEON_DOOR).target, { ...door, label: '地牢入口' });
-  const ready = query(ST.DUNGEON, { captured, tidesDefended: 1 });
+  const ready = query(ST.DUNGEON, { captured });
   assert.deepEqual(ready.target, { ...door, label: '地牢深处' });
-  assert.match(ready.view.lines[1], /封印已解/);
+  assert.match(ready.view.lines[0], /哥布林王/);
 });
 
-test('终章选择最近裂隙，不提前声称收笔；后日谈区分丢失据点与守夜', () => {
+test('终章选择最近裂隙，不提前声称收笔；后日谈显示已占据点', () => {
   for (const place of [PLACES.edgeNorth, PLACES.edgeWest]) {
     const player = { x: place.tx * TILE, y: place.tz * TILE };
     const finale = query(ST.FINALE, { player });
@@ -111,9 +96,9 @@ test('终章选择最近裂隙，不提前声称收笔；后日谈区分丢失�
     assert.equal(finale.view.progress, '终章 · 尚未收笔');
     assert.match(finale.view.lines[0], /世界裂隙.*写下第 0 笔/);
   }
-  const end = query(ST.EPILOGUE, { captured, tidesDefended: 3 });
+  const end = query(ST.EPILOGUE, { captured });
   assert.equal(end.target, null);
-  assert.equal(end.view.progress, '已占 2/4 · 守夜成功 3\n丢失据点 1');
+  assert.equal(end.view.progress, '已占 2/4');
 });
 
 test('箭头按世界距离隐藏，屏幕坐标包含边界，竖屏仅为醒来和回报避让标记', () => {
@@ -157,7 +142,7 @@ test('optional patrol identifies the real closest uncaptured anchor, then guild,
   const gate = strongholdAnchorPos(STRONGHOLD_BY_ID.gate);
   const mira = { x: 8, y: 9 };
   const facts = { stage: ST.EPILOGUE, epilogue: true, rewarded: false,
-    captured: ['pond', 'ruins'], player: gate, mira, tidesDefended: 1, strongholdsLost: 0 };
+    captured: ['pond', 'ruins'], player: gate, mira, strongholdsLost: 0 };
   const active = anchorPatrol(facts);
   assert.equal(active.status, 'active');
   assert.deepEqual(active.target, { ...gate, label: STRONGHOLD_BY_ID.gate.name });
@@ -173,13 +158,13 @@ test('optional patrol identifies the real closest uncaptured anchor, then guild,
   assert.equal(mainQuestGuide(ST.EPILOGUE, gate, null, { viewX: 0, viewY: 0, viewW: 480, viewH: 270, portrait: false }), null);
 });
 
-test('画术以教学记录为准，补笔与已开门不依赖占点和守夜', () => {
+test('画术以教学记录为准，补笔与已开门不依赖占点', () => {
   const door = query(ST.DUNGEON_DOOR).target;
-  for (const stage of [ST.ANCHORS, ST.WATCH]) {
+  for (const stage of [ST.ANCHORS]) {
     const study = query(stage, { rewriteUnlocked: false });
     assert.equal(study.target.label, '艾拉');
     assert.equal(study.view.title, '重温画术');
-    const paint = query(stage, { rewriteUnlocked: true, activeTide: 'camp' });
+    const paint = query(stage, { rewriteUnlocked: true });
     assert.deepEqual(paint.target, { ...door, label: '补全封条' });
     assert.match(paint.view.lines.join(''), /像素改写/);
   }
@@ -195,12 +180,12 @@ test('画术以教学记录为准，补笔与已开门不依赖占点和守夜',
 test('石门命令不越过艾拉，不补发奖励，不回退通关进度', async () => {
   const { createQuests } = await load('quests');
   const owner = createQuests();
-  for (const stage of [ST.DUNGEON_DOOR, ST.AILA, ST.ANCHORS, ST.WATCH, ST.DUNGEON, ST.FINALE, ST.EPILOGUE]) {
+  for (const stage of [ST.DUNGEON_DOOR, ST.AILA, ST.ANCHORS, ST.DUNGEON, ST.FINALE, ST.EPILOGUE]) {
     const before = { ...owner.read(), stage, kills: 3, totalKills: 15 };
     owner.restore(before);
     assert.equal(owner.paintSeal(false), false);
     assert.deepEqual(owner.read(), before);
-    const ready = stage === ST.ANCHORS || stage === ST.WATCH;
+    const ready = stage === ST.ANCHORS;
     assert.equal(owner.paintSeal(true), ready);
     assert.equal(owner.paintSeal(true), false);
     assert.deepEqual(owner.read(), ready ? { ...before, stage: ST.DUNGEON } : before);

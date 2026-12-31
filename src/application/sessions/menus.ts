@@ -6,7 +6,7 @@ import { createCamera, createMenuEnvironment, createWorldAmbient } from './menuE
 import { createPauseMenu } from './pauseMenu';
 import { createRevival } from './revival';
 export const menusPort = sessionPort(
-  ['sceneGeneration','areas', 'discardValley', 'inDungeon', 'dungeon', 'quest', 'tide', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
+  ['sceneGeneration','areas', 'discardValley', 'inDungeon', 'dungeon', 'quest', 'occupation', 'equipment', 'hasAdventurerOutfit', 'levels', 'ownedWeapons',
     'rng', 'deferUntilStable', 'gear', 'inventory', 'quests', 'strongholds', 'audio', 'saveNow', 'side', 'items',
     'motion', 'input', 'pressed','submitTrade', 'transact', 'forgeSel', 'focus', 'economy', 'weaponDef', 'pendingSkill', 'jump', 'dash',
     'conversation', 'updateWorldAmbient', 'pauseSel', 'addToast', 'backToTitle', 'actions',
@@ -29,8 +29,13 @@ export function createMenus(
     Parameters<typeof createWorldAmbient>[0],
   commit: (changes: readonly Change[]) => boolean,
 ) {
+  const trade = createTrade(session, commit);
+  const transact: typeof trade.transact = (action, anchorId) => {
+    if (action.kind === 'forge' || action.kind === 'temper') return '装备仅可购买或从魔物掉落获得';
+    return trade.transact(action, anchorId);
+  };
   return {
-    ...createTrade(session, commit),
+    ...trade, transact,
     ...createShopMenu(session),
     ...createForgeMenu(session),
     ...createDialoguePlayback(session),

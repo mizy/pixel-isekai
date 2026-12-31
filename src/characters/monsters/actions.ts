@@ -2,11 +2,10 @@ import { FIELD_BOSSES, MONSTER_STRIKE, wildRecovery, isKingCue, wildKind } from 
 import type { Monster } from '../../data';
 import { facing } from '../appearance/facing';
 import { monsterStride, type MonsterStep } from '../behavior/actions/travel';
-import type { eraserTurn, monsterTurn } from '../behavior/states/monster';
+import type { monsterTurn } from '../behavior/states/monster';
 import { createBossActions, type BossState, type Collision } from './boss';
 
 type WorldTurn = NonNullable<ReturnType<typeof monsterTurn>>;
-type EraserTurn = NonNullable<ReturnType<typeof eraserTurn>>;
 type DungeonTurn = Readonly<{ attackCd: number } & (
   | { kind: 'idle' }
   | { kind: 'walk'; dx: number; dy: number }
@@ -147,29 +146,6 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     return true;
   }
 
-  function beginEraser({ state }: EraserTurn) {
-    if (!live() || m.role !== 'tide' || !duration(state.attackCd)) return false;
-    if (state.attackT !== undefined && !duration(state.attackT)) return false;
-    write('attackCd', state.attackCd);
-    if (state.attackT !== undefined) write('attackT', state.attackT);
-    return true;
-  }
-
-  function finishEraser({ step, stop }: EraserTurn, collision: Collision) {
-    if (!live() || m.role !== 'tide') return false;
-    if (step) return walk(collision, step);
-    if (!stop) return false;
-    if (stop.attackT !== undefined && stop.attackCd !== undefined) {
-      if (!duration(stop.attackT) || !duration(stop.attackCd)) return false;
-      if (m.kind === 'eraser') react('anchor_hit');
-      write('attackT', stop.attackT);
-      write('attackCd', stop.attackCd);
-    }
-    m.moving = false;
-    m.dir = stop.dir;
-    return true;
-  }
-
   function dungeonTurn(turn: DungeonTurn, dt: number, collision: Collision) {
     if (!live() || !duration(dt) || !duration(turn.attackCd)) return false;
     if (turn.kind !== 'idle' && (!Number.isFinite(turn.dx) || !Number.isFinite(turn.dy))) return false;
@@ -277,7 +253,7 @@ export function createMonsterActions(m: ActionState, current: () => boolean, wri
     if(n)write('hp',m.hp+n);
     return n;
   }
-  return Object.freeze({ emitted, parried, heal, drain, advanceIdle, worldTurn, beginEraser, finishEraser, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
+  return Object.freeze({ emitted, parried, heal, drain, advanceIdle, worldTurn, dungeonTurn, receiveHit, finishHit, rewrite, bossActions });
 }
 
 export type MonsterActions = ReturnType<typeof createMonsterActions>;

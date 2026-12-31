@@ -1,3 +1,4 @@
+import { chapterOnePlan, shapeRegion, type MapPlan } from './map-plan';
 import { createNavigation } from '../navigation/destinations';
 import { townFronts, type TownLayout } from '../buildings/fronts';
 import { PLACES, TILE, WORLD } from '../../data';
@@ -6,11 +7,11 @@ import { landscape } from './landscape';
 import { readonlyRecords } from './records';
 import { settlement } from './settlement';
 import { spawns } from './spawns';
-import { tileKind, tileToWorld } from './tiles';
+import { NS, tileKind, tileToWorld } from './tiles';
 
 export type { TownLayout } from '../buildings/fronts';
 
-export function worldLayout(town: TownLayout, prepared?: ArrayBuffer) {
+export function worldLayout(town: TownLayout, prepared?: ArrayBuffer, plan:MapPlan=chapterOnePlan) {
   const hasStreets = town !== 'base';
   const context = spawns(settlement(landscape(prepared), hasStreets));
   const { solid, markSolid, getG, towerCx, npcSpawns, monsterSpawns, objectInteractables } = context;
@@ -18,6 +19,7 @@ export function worldLayout(town: TownLayout, prepared?: ArrayBuffer) {
   const { fronts, walls, towers, footprints } = townFronts(town);
   for (const { tx, tz, tw, th } of footprints) markSolid(tx, tz, tw, th);
 
+  const heights=shapeRegion(context,plan);
   const { isSolidAt, circleBlocked, moveWithCollision } = tileCollision(solid, WORLD, WORLD);
   const tileKindAt = (tx: number, tz: number) => tileKind(getG(tx, tz));
 
@@ -35,21 +37,24 @@ export function worldLayout(town: TownLayout, prepared?: ArrayBuffer) {
     isSolidAt,
     circleBlocked,
     tileKindAt,
+    surfaceAt: getG,
+    reliefAt: (x:number,z:number)=>Number.isInteger(x)&&Number.isInteger(z)&&x>=0&&x<NS&&z>=0&&z<NS?heights[z*NS+x]!:0,
   };
   const { ground, lamps, buildings, stalls, props, addLamp } = context;
-  return { navigation: createNavigation(solid), query, moveWithCollision, ground, getG, lamps, buildings, stalls, props, addLamp, fronts, walls, towers };
+  return { navigation: createNavigation(solid), query, moveWithCollision, heights, ground, getG, lamps, buildings, stalls, props, addLamp, fronts, walls, towers };
 }
 
 export type WorldQuery = ReturnType<typeof createWorldQuery>;
 
-export function createWorldQuery(town: TownLayout = 'full') {
-  return queryLayout(town);
+export function createWorldQuery(town: TownLayout = 'full',plan?:MapPlan) {
+  return queryLayout(town,undefined,plan);
 }
 
-export function queryLayout(town: TownLayout, prepared?: ArrayBuffer) {
-  const { query } = worldLayout(town, prepared);
+export function queryLayout(town: TownLayout, prepared?: ArrayBuffer, plan:MapPlan=chapterOnePlan) {
+  const { query, buildings } = worldLayout(town, prepared,plan);
   return Object.freeze({
     ...query,
+    buildings: readonlyRecords(buildings),
     width: WORLD,
     height: WORLD,
     playerSpawn: Object.freeze(query.playerSpawn),

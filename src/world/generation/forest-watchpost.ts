@@ -2,7 +2,7 @@ import { STRONGHOLD_BY_ID, TILE, strongholdAnchorPos, type Building, type Lamp }
 import { NS,T,tileToWorld } from './tiles';
 
 // A small real forester's storehouse outside the camp's battle space.
-// Max tide search extent: 84 + 77 + 5 = 166 world pixels.
+// Max anchor search extent: 84 + 77 + 5 = 166 world pixels.
 export const FOREST_WATCHPOST=Object.freeze({
   tx:281,tz:190,tw:4,th:3,roof:'#5d6645',roofLight:'#899673',
   roofDark:'#384333',wall:'#92734d',wallDark:'#514137',accent:'#e4c491',
@@ -40,7 +40,7 @@ export function placeForestWatchpost({getG,solid,buildings,markSolid,addLamp}:Pl
   if(!safe([270,190,3,3],t=>t===T.DIRT))return false;
   if(!safe([p.tx-1,p.tz-1,p.tw+2,p.th+2],forestGround))return false;
   if([...WATCHPOST_TRAILS,...yards,[269,194,1,1] as const].some(r=>!safe(r,forestGround)))return false;
-  // No terrain writes: even the original tile kinds at the tide search
+  // No terrain writes: even the original tile kinds at the anchor search
   // boundary remain the same. The worn paths are static ground artwork.
   buildings.push({...p,kind:'house',doorX:(p.tx+p.tw/2)*TILE,doorY:(p.tz+p.th)*TILE});
   markSolid(p.tx,p.tz,p.tw,p.th);

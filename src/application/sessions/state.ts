@@ -31,7 +31,7 @@ import type { Input } from '../../input';
 import { createStory } from '../../story';
 import { createQuests } from '../../quests';
 import { PrologueScene } from '../../scenes';
-import { createNightTide, type World } from '../../world';
+import { type World } from '../../world';
 import type { createSession } from './session';
 import type { SessionCommands } from './commands';
 import { createEntities } from './entities';
@@ -131,7 +131,6 @@ export function initialState(
   const casting = createCasting();
   const particles = createParticleCloud(arena, 512);
   const offCharge = casting.onEnd(particles.stopCharge);
-  const nightTide = createNightTide();
   const areas = createActiveArea();
   return {
     assets,
@@ -266,11 +265,6 @@ export function initialState(
     panelMsgT: 0,
     occupation,
     strongholds: occupation.view,
-    nightTide,
-    get tide() {
-      return nightTide.read();
-    },
-    nextTideAbs: 21,
     story,
     get flags() {
       return story.read();

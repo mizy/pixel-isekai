@@ -63,8 +63,8 @@ export function studioFiles(directory) {
   let script, candidateFiles = new Map();
   return async (path, res) => {
     let file, content;
-    if (path === '/' || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
-    else if (path === '/studio.css') file = path.slice(1);
+    if (path === '/' || path==='/cinema' || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
+    else if (path === '/studio.css'||path==='/cinema.css') file = path.slice(1);
     else if (path === '/submissions') {
       const {files, items, errors}=submissions(directory);
       candidateFiles=files;

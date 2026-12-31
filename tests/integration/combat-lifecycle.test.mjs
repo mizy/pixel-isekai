@@ -9,7 +9,7 @@ import { createSimulator } from '../../scripts/simulation/engine.mjs';
 import { decode, sampler } from '../../tools/replay/decoder.mjs';
 
 const { exitTrack } = (await runnerImport(resolve('tools/replay/departures.mjs'), { configFile: false })).module;
-const { createMonsterRoster, spawnMonster, monsterTurn, eraserTurn } = await load('characters');
+const { createMonsterRoster, spawnMonster, monsterTurn } = await load('characters');
 const { createCpuArena } = await load('memory');
 const { stepBoss, stepCharge } = await load('combat');
 const { creaturePose, departure, sampleDeparture } = await load('animation');
@@ -339,19 +339,6 @@ test('追击只在实际迈步时触发，堵路或空闲不触发', () => {
     assert.ok(m.reactionAge > 0);
     turn({ moveWithCollision() {} });
     assert.notEqual(pose().clip, clip);
-  }
-});
-
-test('擦除团只有实际打到墨锚才出现对应动作，接触玩家先消耗冷却', () => {
-  for (const touch of [true, false]) {
-    const r = createMonsterRoster(createCpuArena(4096), 1);
-    const m = r.attach(spawnMonster(rng, 'eraser', 200, 150, 'tide'));
-    const a = r.actions(m);
-    const t = eraserTurn(m, { x: touch ? 210 : 240, y: 150 }, { x: 215, y: 150 }, dt);
-    assert.equal(t.hitAnchor, !touch);
-    assert.ok(a.beginEraser(t));
-    assert.ok(a.finishEraser(t, world));
-    assert.equal(creaturePose(atlas.eraser.rig, m, 0).clip, touch ? 'attack' : 'ink_anchor');
   }
 });
 

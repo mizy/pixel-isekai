@@ -56,7 +56,7 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
     : 'temper' in preview
     ? ['Ⅰ、Ⅱ、Ⅲ 阶各占 1/3，可重复', '新枪 +0 放入行囊 · 保留当前装备']
     : 'goal' in preview
-    ? [preview.reward, '守住池岸夜潮后领取 · 名钉唯一，不可改铸']
+    ? [preview.reward, '在池岸安放后领取 · 名钉唯一，不可改铸']
     : 'next' in preview && upgrade
       ? [upgrade.before ? '当前目标：' + compare(upgrade.before) : '当前目标：未持有',
         !upgrade.before ? '先取得该武器' : upgrade.capped ? '已满级 · 无下一等级' : '强化后：' + compare(preview.next)]
@@ -73,7 +73,8 @@ export function forgePreview({ cost, items, weapon, preview, budget, ...view }: 
     : upgrade && !upgrade.before ? '先取得目标武器 · 预览不消耗材料'
     : upgrade && !upgrade.equipped && weapon
       ? `现装备：${weapon.name} · 成功后切换至目标武器 · 预览不消耗材料`
-      : '锻造和强化后自动装备 · 离开预览不消耗材料';
+      : 'next' in preview && !upgrade ? '购买后自动装备 · 预览不扣金币'
+      : upgrade ? '强化后自动装备 · 预览不消耗材料' : '确认后才消耗材料';
   return { ...view, rows, details, footer };
 }
 
@@ -111,7 +112,7 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
   v.details.forEach((line, i) => drawText(ctx, line, 200, 69 + 15 * i, 10, i ? COLOR.cyan : COLOR.text));
   ctx.fillStyle = '#494969';
   ctx.fillRect(200, 103, 234, 1);
-  drawText(ctx, '材料', 200, 110, 10, COLOR.textDim);
+  drawText(ctx, '费用', 200, 110, 10, COLOR.textDim);
   drawText(ctx, '持有 / 本次', 295, 110, 10, COLOR.textDim, 'center');
   drawText(ctx, '来源', 356, 110, 10, COLOR.textDim);
   if (!v.rows.length) drawText(ctx, '无进一步强化材料', 200, 128, 11, COLOR.textDim);
@@ -121,12 +122,12 @@ export function drawForge(ctx: CanvasRenderingContext2D, assets: Assets, v: Forg
     drawText(ctx, `${r.have} / ${r.need}`, 295, y, 11, r.have < r.need ? '#ff9480' : COLOR.green, 'center');
     drawText(ctx, r.source, 356, y, 10, COLOR.textDim);
   });
-  drawText(ctx, v.error || '本次材料齐全', 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
+  drawText(ctx, v.error || (v.labels[v.sel]?.startsWith('购买') ? '金币足够' : '本次材料齐全'), 200, 187, 10, v.error ? '#ffb29a' : COLOR.green);
   drawInnerBox(ctx, f.okX, f.okY, f.okW, 28, 0.85);
   const disabled = v.error || v.reselect;
   ctx.strokeStyle = disabled ? '#68667e' : COLOR.gold;
   ctx.strokeRect(f.okX + 0.5, f.okY + 0.5, f.okW - 1, 27);
-  const confirm = v.reselect ? '再次打造请重选配方' : v.error ? '暂不可制作' : '确认 · ' + v.labels[v.sel];
+  const confirm = v.reselect ? '再次打造请重选配方' : v.error ? '暂不可用' : '确认 · ' + v.labels[v.sel];
   drawText(ctx, confirm, 320, 217, 12, disabled ? COLOR.textDim : COLOR.gold, 'center', 700);
   drawText(ctx, v.msg || v.footer, W / 2, 244, 10, v.msg ? COLOR.cyan : COLOR.textDim, 'center');
 }

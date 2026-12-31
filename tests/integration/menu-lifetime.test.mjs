@@ -32,7 +32,7 @@ function menus() {
     get ownedWeapons() { return gear.read().ownedWeapons; },
     get levels() { return gear.read().levels; },
     conversation: createConversation(),
-    quest: { stage: ST.CLEAR }, side: 'idle', tide: { active: false },
+    quest: { stage: ST.CLEAR }, side: 'idle',
     mode: 'play', focus,
     get pauseSel() { return focus.read('pause'); },
     get forgeSel() { return focus.read('forge'); },

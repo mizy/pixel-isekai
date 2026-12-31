@@ -1,3 +1,4 @@
+import { restoreTrial, type TrialCue } from './sessions/trial';
 import { hudDetails } from './hudDetails';
 import { releaseAll } from './sessions/cleanup';
 import { updateJournal } from './journal';
@@ -23,8 +24,7 @@ import { Game } from './sessions/game';
 import { HudOverlay, WebGpuRendererHost } from '../graphics';
 import { ownRuns } from './sessions/runs';
 import { createSession } from './sessions/session';
-
-export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSource[] }> = {}) {
+export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSource[]; trial?: { text: string; cue?: TrialCue } }> = {}) {
   const status = document.getElementById('status')!;
   const meter = document.getElementById('meter')!;
   const bar = document.getElementById('progress')!;
@@ -44,17 +44,14 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   const canvas = document.createElement('canvas');
   const zone = document.getElementById('zone')!;
   const journal = document.getElementById('journal')!;
-
   const ctx = canvas.getContext('2d')!;
   document.body.dataset.gameMode = 'title';
-
   const newRuntime = () => createSession<PressIntent>(99173, 192 * 1024, undefined,
-    crypto.getRandomValues(new Uint32Array(1))[0]);
+    options.trial ? 99173 : crypto.getRandomValues(new Uint32Array(1))[0]);
   let runtime = newRuntime();
   const input = Input(intent => runtime.enqueue(intent), () => game?.mode === 'play');
   input.attach(canvas, W, H);
   document.body.dataset.renderer = 'none';
-
   const isTouchDevice =
     window.matchMedia('(pointer: coarse)').matches ||
     (navigator.maxTouchPoints ?? 0) > 0 ||
@@ -149,7 +146,7 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
 
   let worldScene: ReturnType<typeof createWorldSceneBuilder> | null = null;
   function sceneFor(current: Game) {
-    if (['title', 'slots', 'prologue', 'ending'].includes(current.mode)) {
+    if (['title', 'slots', 'prologue', 'ending'].includes(current.mode) && !current.prologue?.arrival) {
       worldScene = null;
       return {
         sceneId: 'menu-' + runNumber, time: current.uiTime, camera: { x: 0, y: 0 },
@@ -387,9 +384,11 @@ export function startBrowser(options: Readonly<{ actorRigs?: readonly ActorRigSo
   function makeRun(next = newRuntime()) {
     try {
       const fixture = localPreview();
+      if (options.trial && !fixture) throw Error('Trial requires a local preview');
       const suppress = new URLSearchParams(window.location.search).get('impacts') === 'off';
       const instance = Game(loadedAssets!, ctx, input, next, fixture?.inventory,
         fixture?.quests, fixture?.story, !!fixture, suppress, () => bindWorld(next));
+      if (options.trial) restoreTrial(instance, options.trial.text, options.trial.cue);
       return { game: instance, runtime: next, fixture };
     } catch (error) {
       next.dispose();

@@ -54,7 +54,6 @@ function makeSession(over = {}) {
       calls.saves += 1;
     },
     damagePlayer: () => {},
-    damageAnchor: () => {},
     ...over,
   };
   Object.assign(session, createMonsterActivity(session));
@@ -223,7 +222,7 @@ test('first-respawn story requires firstKill and a normal or guard role', () => 
   );
 });
 
-test('updateMonsters suppression keeps the guard exception and the tide special case', () => {
+test('updateMonsters suppression keeps the guard exception', () => {
   const { session, bursts, calls } = makeSession();
   session.strongholds.pond.captured = true;
   const normal = session.entities.monster(
@@ -251,22 +250,6 @@ test('updateMonsters suppression keeps the guard exception and the tide special 
   assert.equal(blocked.flags.firstRespawnSeen, false);
   assert.equal(blockedCalls.saves, 0);
 
-  const { session: tide, calls: tideCalls, bursts: tideBursts } = makeSession();
-  const eraser = tide.entities.monster(
-    monster({ kind: 'eraser', role: 'tide', strongholdId: 'pond', x: 60, y: 70 }),
-  );
-  tide.monsters.push(eraser);
-  tide.updateMonsters(0.1);
-  assert.equal(tideCalls.erasers.length, 1);
-  assert.deepEqual([eraser.dead, eraser.respawnT, eraser.hp], [true, Infinity, 20]);
-  tide.updateMonsters(0.1);
-  assert.equal(tideCalls.erasers.length, 1);
-  tide.entities.releaseMonster(eraser);
-  eraser.respawnT = 5;
-  tide.entities.monster(eraser);
-  tide.updateMonsters(1);
-  assert.deepEqual([eraser.dead, eraser.respawnT], [true, 5]);
-  assert.deepEqual(tideBursts, []);
 });
 
 test('updateMonsters keeps state timing and rejects expired monsters without side effects', () => {
@@ -324,7 +307,6 @@ test('only the owning roster can defeat, suppress or resume one monster', () => 
   for (const [role, delay] of [
     ['guard', 12],
     ['normal', 17],
-    ['tide', Infinity],
     ['boss', Infinity],
   ]) {
     const target = roster.attach(monster({ role, dead: false, hp: 24 }));
@@ -362,27 +344,4 @@ test('boss stun interrupts the telegraph and dungeon timers leave casting alone'
   roster.releaseAll();
   assert.equal(roster.advanceTimers(boss, 1, 'world'), false);
   assert.equal(boss.castT, 2);
-});
-
-test('a lost anchor uses the behavior stream regardless of particle quality', async () => {
-  const { createNightTides } = await load('src/application/sessions/nightTides.ts');
-  const { STRONGHOLDS, strongholdAnchorPos } = await load('src/data/index.ts');
-  const def = STRONGHOLDS[0], pos = strongholdAnchorPos(def);
-  const noop = () => {};
-  for (const lowDetail of [true, false]) {
-    const delays = [];
-    const session = {
-      lowDetail, occupation: createOccupation(),
-      monsters: [{ dead: true, role: 'normal', homeX: pos.x, homeY: pos.y, respawnT: Infinity }],
-      story: { loseStronghold: noop }, tide: { active: false }, clearTideErasers: noop,
-      nextTideAbsTime: () => 21, openSpawnPos: () => pos, createGuard: () => ({}),
-      entities: { canSpawnMonsters: () => true, resumeMonsterRespawn: (_, delay) => delays.push(delay) },
-      rng: { behavior: () => 0.5, effects: () => lowDetail ? 0 : 1 }, audio: { play: noop },
-      burst: noop, addToast: noop, reconcileProgress: noop, saveNow: noop,
-    };
-    session.strongholds = session.occupation.view;
-    session.occupation.capture(def.id, 0);
-    createNightTides(session).loseStronghold(def.id);
-    assert.deepEqual(delays, [3.5]);
-  }
 });

@@ -16,7 +16,7 @@ const factories = [];
 for (const name of [
   'sceneQueries', 'playerCreation', 'newAdventure', 'saveSlots', 'dungeonEncounter', 'menus',
   'injuryAndLoot', 'battleControls', 'advancement', 'playerActions', 'interaction', 'pickupRewards',
-  'nightTides', 'inventoryMenu', 'skillPhases', 'controls',
+  'strongholds', 'inventoryMenu', 'skillPhases', 'controls',
 ]) {
   const module = await sessionModule(name);
   factories.push(module['create' + name[0].toUpperCase() + name.slice(1)]);

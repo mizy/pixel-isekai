@@ -201,10 +201,9 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
   ctx.fillRect(px + 18, py + 51, pw - 36, 1);
   // 状态行
   if (view.captured) {
-    const pips = view.maxStability;
     drawText(
       ctx,
-      `稳定 ${view.stability}/${view.maxStability} · 墨锚 Lv.${view.anchorLevel}/2`,
+      `墨锚 Lv.${view.anchorLevel}/2`,
       rowX + 6,
       py + 55,
       10,
@@ -213,13 +212,6 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
       700,
       false,
     );
-    for (let i = 0; i < pips; i++) {
-      const filled = i < view.stability;
-      ctx.fillStyle = filled ? (view.stability <= 1 ? '#ff8a8a' : '#7fe7ff') : 'rgba(70,78,120,0.95)';
-      ctx.fillRect(rowX + 152 + i * 10, py + 57, 8, 8);
-      ctx.fillStyle = filled ? 'rgba(255,255,255,0.55)' : 'rgba(20,24,48,0.95)';
-      ctx.fillRect(rowX + 152 + i * 10, py + 57, 8, 2);
-    }
     drawText(ctx, `墨 ×${view.ink}`, rowX + rowW - 4, py + 55, 10, '#d6d0ff', 'right', 700, false);
   } else {
     const left = view.guardsLeft;
@@ -245,10 +237,10 @@ export function drawAnchorPanel(ctx: CanvasRenderingContext2D, a: Assets, view: 
       ctx.lineWidth = 1;
       ctx.strokeRect(rowX + 0.5, ry + 0.5, rowW - 1, rowH - 1);
     }
-    drawText(ctx, view.touch ? '·' : `[${row.key}]`, rowX + 8, ry + 7, 10, row.disabled ? COLOR.textDim : COLOR.cyan, 'left', 700);
-    drawText(ctx, row.label, rowX + (view.touch ? 18 : 30), ry + 6, 11, row.disabled ? COLOR.textDim : '#fff6d8', 'left', 700);
+    drawText(ctx, view.touch ? '·' : `[${row.key}]`, rowX + 8, ry + 12, 10, row.disabled ? COLOR.textDim : COLOR.cyan, 'left', 700);
+    drawText(ctx, row.label, rowX + (view.touch ? 18 : 30), ry + 11, 11, row.disabled ? COLOR.textDim : '#fff6d8', 'left', 700);
     const receipt = row.detail ? `${row.detail} · ${row.cost}` : row.cost;
-    drawText(ctx, receipt, rowX + rowW - 8, ry + 7, 10, row.disabled ? 'rgba(170,180,210,0.9)' : row.alert ? '#ffb0ac' : COLOR.gold, 'right', 700);
+    drawText(ctx, receipt, rowX + rowW - 8, ry + 12, 10, row.disabled ? 'rgba(170,180,210,0.9)' : COLOR.gold, 'right', 700);
   });
   const msg = view.msg || (view.touch ? `点击选项 · 点面板外离开` : '按对应数字选择 · Esc / E 离开');
   wrapText(ctx, msg, pw - 20, 10, 600)
@@ -388,7 +380,6 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
     ['觉醒度', `Lv.${view.level}`],
     ['已占据点', `${view.captured} / 4`],
     ['累计击杀', String(view.totalKills)],
-    ['守夜', `成功 ${view.tidesDefended} · 失败 ${view.tidesFailed}`],
     ['游玩时间', view.playTime],
   ];
   lines.forEach(([k, v], i) => {
@@ -441,7 +432,7 @@ export function drawEndingScreen(ctx: CanvasRenderingContext2D, a: Assets, view:
   }
   drawText(
     ctx,
-    view.touch ? '点击按钮 · 再翻开这页进入后日谈（自由占点、守夜、刷怪）' : 'Enter 再翻开这页（后日谈）· Esc 合上返回标题 · 点击按钮',
+    view.touch ? '点击按钮 · 再翻开这页进入后日谈（自由占点、刷怪）' : 'Enter 再翻开这页（后日谈）· Esc 合上返回标题 · 点击按钮',
     W / 2,
     258,
     10,

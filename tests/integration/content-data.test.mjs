@@ -5,7 +5,7 @@ import { load } from './load.mjs';
 
 const data = await load('data');
 const { ITEM_LIMITS, validInventory } = await load('inventory');
-const { spawnMonster, TIDE_WAVE_HP } = await load('characters');
+const { spawnMonster } = await load('characters');
 const { RECIPES, planCraft } = await load('crafting');
 const { quoteAction, SELL_PRICES, POTION_PRICE } = await load('economy');
 const { mainQuestView } = await load('quests');
@@ -76,8 +76,7 @@ test('存档保留八个库存字段及上限，越界时 restore 不污染原�
 test('怪物复用基础表，精英加成、显式生命覆盖和首领实例彼此隔离', () => {
   const rng = { behavior: () => 0.5, effects: () => 0.25 };
   assert.equal(data.monsterBase('slime'), data.monsterBase('slime'));
-  assert.equal(TIDE_WAVE_HP, 20);
-  assert.equal(spawnMonster(rng, 'eraser', 0, 0).hp, TIDE_WAVE_HP);
+  assert.equal(spawnMonster(rng, 'eraser', 0, 0).hp, 20);
   const elite = spawnMonster(rng, 'goblin', 1, 2, 'guard', { elite: true, hp: 8, maxHp: 65 });
   assert.deepEqual([elite.hp, elite.maxHp, elite.dmg, elite.exp, elite.aggroR, elite.inkDrop],
     [8, 65, 13, 54, 94, 5]);
@@ -143,18 +142,14 @@ test('商店保持买卖差价、修补消耗和非法交易拒绝行为', () =>
   assert.equal(quoteAction(state, { kind: 'potion' }).next, null);
 });
 
-test('任务文本快照独立，守夜和封印门槛保持原有显示', () => {
+test('任务文本快照独立，地牢开启后只引导挑战首领', () => {
   const clear = { stage: ST.CLEAR, kills: 2 };
   const view = mainQuestView(clear);
   assert.equal(view.progress, '魔物 2/3 · 主线 3 / 9');
   view.lines.length = 0;
   assert.equal(mainQuestView(clear).lines.length, 2);
-  const facts = { stage: ST.WATCH, capturedCount: 2, tidesDefended: 0 };
-  assert.equal(mainQuestView(facts).lines[0], '夜潮 21/23/01/03 时\n守在墨锚旁清完擦除团。');
-  facts.stage = ST.DUNGEON;
-  assert.equal(mainQuestView(facts).lines[1], '已占 2/4 · 守夜成功 0/1。');
-  facts.tidesDefended = 1;
-  assert.equal(mainQuestView(facts).lines[1], '封印已解 · 守夜 1 次。');
+  const facts = { stage: ST.DUNGEON, capturedCount: 2 };
+  assert.match(mainQuestView(facts).lines[0], /哥布林王/);
 });
 
 test('定向打造预算按新枪 +0 逐级累计，已有强化和预留金不抵扣配方',()=>{

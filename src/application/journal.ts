@@ -2,6 +2,12 @@ import type { Game } from './sessions/game';
 
 export function updateJournal(current: Game, zone: HTMLElement, journal: HTMLElement, actions: HTMLElement): void {
   // 城镇与地牢由画布绘制对白，只有竖屏序章交给手机界面。
+  if(current.mode==='prologue'&&current.prologue?.arrival){
+    zone.textContent='晨星镇';
+    journal.hidden=true;
+    if(actions.childElementCount)actions.replaceChildren();
+    return;
+  }
   const speech = current.mode === 'prologue' ? current.prologue?.dialogueReadout : null;
   let heading = '';
   let detail = '';

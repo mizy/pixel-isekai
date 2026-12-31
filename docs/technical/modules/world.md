@@ -10,7 +10,7 @@
 | 输出 | 通行、邻域、地形、据点与天气查询 |
 | 独占状态 | 区域、空间索引、世界时间和据点进度 |
 | 副作用与清理 | 更新区块与派生索引，不修改角色坐标 |
-| 验收场景 | 越界查询安全，高速弹穿格不漏候选，离线夜潮不推进 |
+| 验收场景 | 越界查询安全，高速弹穿格不漏候选，离线不结算据点产出 |
 
 ## 内部目录
 
@@ -93,14 +93,31 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 
 - 两者的 `width`、`height`、`isSolidAt(x, y)`、`circleBlocked(x, y, r)` 使用世界像素。越界视作阻挡。碰撞沿用四角与四条边中点采样。旧绘制入口保留先 X 后 Y 的移动命令。
 - 主世界 `tileKindAt(tx, tz)` 和 NPC、怪物出生记录使用格坐标。玩家出生点、`portal`、`tower`、`objectInteractables` 使用世界像素。传送门落点与交互中心有偏移，交互使用记录的半径。地牢 `spawn`、`exit`、`bossSpawn`、房间和怪物出生记录均使用世界像素。
-- 主世界默认 `full` 包含店面、北门和城墙。`createWorld` 沿用原有布局选择，提供 lanes 和 guild 时对应 `full`，仅有 lanes 时对应 `streets`（无城墙），缺少 lanes 时对应 `base`（无附加店面、北门和城墙）。无图调用方可直接传入对应的 `TownLayout`，例如 `createWorldQuery('base')`。
-- `generation/layout.ts` 先执行地形、聚落和出生点清场，再写入店面、北门和城墙占地。绘制读取同一布局。地牢两个入口共用 `dungeons/layout.ts` 的房间和通道开凿结果。`buildings/placement.ts` 和 `buildings/fronts.ts` 分别提供清场前的建筑记录和清场后的店面、城墙占地。`navigation/clearance.ts` 只枚举可清理格，生成器负责移除道具和解除阻挡。两区共用 `navigation/passability.ts` 的像素查询和 `collision/tiles.ts` 的碰撞采样。图片透明度只用于绘制贴地和灯光偏移，碰撞没有像素掩码，无需预生成数据。
+- 主世界默认 `full` 包含店面、四门和城墙。`createWorld` 的第四个参数可选 `full`、`streets`（无完整城墙）、`base`（无附加店面、北门和城墙）。无图调用方可直接传入对应的 `TownLayout`，例如 `createWorldQuery('base')`。
+- `generation/layout.ts` 先执行地形、聚落和出生点清场，再写入店面、城门和城墙占地，应用区域配方后生成碰撞与导航。绘制读取同一布局。地牢两个入口共用 `dungeons/layout.ts` 的房间和通道开凿结果。`buildings/placement.ts` 和 `buildings/fronts.ts` 分别提供清场前的建筑记录和清场后的店面、城墙占地。`navigation/clearance.ts` 只枚举可清理格，生成器负责移除道具和解除阻挡。两区共用 `navigation/passability.ts` 的像素查询和 `collision/tiles.ts` 的碰撞采样。图片透明度只用于绘制贴地和灯光偏移，碰撞没有像素掩码，无需预生成数据。
 
 运行 `node --test tests/integration/{geography,world-query,terrain-worker}.test.mjs` 验证无 DOM 查询、布局分支、通行边界和只读约束。
 
-## 夜潮与据点
+### 第一章地表候选
 
-每局通过 `createNightTide()` 创建独立夜潮。应用传入已占领据点、稳定度、级别、上次受袭时间和支线优先条件，start 返回本次据点和敌人数。没有据点或已有夜潮时拒绝启动。advance 接收固定步长和存活敌人数，最后一击与时间耗尽同一步时优先守住。damage 只在当前据点首次受损时返回 true。会话据此提交稳定度变化、剧情、音效和存档。read 返回冻结快照，restore 接受 saves 已规范化的值，reset 清空本局状态。nextTideTime 只读游戏时间，跨午夜选下一个时段。测试见 tests/integration/night-tide.test.mjs。
+[地图工厂](../../../tools/maps/README.md)通过 world 公开入口调用，依赖方向见 [ADR-014](../../decisions/014.md)。省略配方时使用 `chapterOnePlan`。外部输入先用 `readMapPlan(input)` 校验和冻结，无效的区域、越界路径、重复 ID 或超预算操作会抛错。
+
+```ts
+const plan = readMapPlan(candidate);
+const query = createWorldQuery('full', plan);
+const surface = query.surfaceAt(tx, tz);
+const height = query.reliefAt(tx, tz);
+const preview = createWorld(assets.tileset, assets.env, assets, 'full', plan);
+// 切换候选或退出预览时
+preview.disposeTerrain();
+preview.navigation.dispose();
+```
+
+`surfaceAt` 按整数格返回地表编号，`reliefAt` 返回 0 至 255 的山体相对高度，界外返回 0。查询的 `buildings` 是冻结记录，建筑矩形以格为单位，门坐标为世界像素。`connectedTiles(blocked, columns)` 接受行优先的阻挡字节数组和列数，返回调用方持有的四邻域分区标签，0 为不可通行。每次计算使用独立编号，比较两版通行时比较实际阻挡或可达性。无画布查询仅需释放引用。预览的资源租约由创建方管理，关闭时归还。
+
+## 据点
+
+`createOccupation()` 持有每局据点状态。应用在落墨后压制附近普通魔物，按世界时钟调用 `strongholdIncome` 结算产出。
 
 ## 世界时钟
 
@@ -121,10 +138,6 @@ const entrance = dungeon.roomAt(dungeon.spawn.x, dungeon.spawn.y);
 首次查询为截止时间。Worker 被禁用、输出长度错误或没有及时完成时，使用同一 CPU 函数同步计算。交付、取消或销毁均释放工作线程，销毁后的查询返回 false。无画面地图查询无需启动 Worker。单测见 tests/integration/navigation-worker.test.mjs，真实浏览器采用情况由 test:renderer 验证。
 
 空间网格的 collisionView 仅在显式查询时复制并冻结网格占用和最近一次 CPU 扫掠候选。64 个展示上限不影响碰撞遍历和结算。跨场景先清空桶，导出的数值快照不持有目标对象。
-
-## 夜潮的容量约定
-
-应用把 `entities.canSpawnMonsters` 传给夜潮启动命令。整波放不下时保持下次触发时间，等待下一次模拟。失守重建守卫先核算可回收的夜潮实体。读档先核算世界初始实体和剩余波次，再替换当前局。容量不足时保留原进度。支线奖励由 quests 的状态迁移控制，重复结算不会再次发放。
 
 ## 会话接入与生命周期
 
@@ -148,11 +161,7 @@ createWorld 与 prepareWorld 的构造命令采用与 createWorldQuery 相同的
 
 垂钓的 Scoped Cast 由 `createFishingCast()` 创建，私有累计模拟秒；`advance(dt)` 仅接受正且有限的步长，等待1.4秒进入咬钩，2秒有效窗口结束即错过，`reel()` 只接受咬钩时一次成功。只读冻结快照供展示，终态不再被推进，不持有奖励、场景、存档或输入。应用 owns cast 生命周期、重试、取消及成功后 POI 原有结算。
 
-夜潮公开只读查询 `tideExpiryImpact(stability, damaged)` 计算当前若超时的额外稳定度损失（0/1）和是否失守；已经由接触扣过稳定度的夜潮不会在结算时重复扣。应用层实际失败结算与 HUD 预告共用该纯查询，不增加新的可写状态或存档字段。
-
 东部森林的林道断碑与藤蔓宝箱通过 data 的 `FOREST_TRAIL_POINTS` 共用实际地形路线。landscape 在树木等物件布置之前铺设两格宽的曲折旧土路；仅改草地/森林地块，保留道路、水域、据点、交互点与旧存档坐标。土路通过原有树木布置规则自然获得实际碰撞净空，并非额外导览系统；测试对每段中心与两格净宽使用同一世界碰撞查询验证。
-
-夜潮未来波次由 data 的 `TIDE_WAVE_COUNT`（Lv1 三只、Lv2 两只）与实际开始时等级共同确定，墨锚维护预览复用同一常量。已开始的波次不随加固追溯修改。稳定风险仍由 `tideExpiryImpact` 同一只读查询提供给 HUD、传送目的地以及实际失败结算。
 
 ## 第二页区域布局（P1，尚未接入正式传送）
 

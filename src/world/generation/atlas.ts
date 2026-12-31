@@ -1,9 +1,10 @@
+import { reliefColor } from './relief';
 import { TILE } from '../../data';
 import { T, hash2, NS } from './tiles';
 import type { districts } from './districts';
 
 type Layout = Pick<ReturnType<typeof districts>, 'ground'|'buildings'|'fronts'|'stalls'|'walls'|'districts'>
-  & Partial<Pick<ReturnType<typeof districts>, 'props'>>;
+  & Partial<Pick<ReturnType<typeof districts>, 'props'|'heights'>>;
 
 const palette: Readonly<Record<number,string>> = Object.freeze({
   [T.GRASS]:'#74a45d',[T.GRASS_TUFT]:'#6d9c54',[T.GRASS_FLOWER]:'#89ae5a',
@@ -31,6 +32,10 @@ export function paintAtlas(layout: Layout, size:number) {
   function road(t:number) {return t>=T.DIRT&&t<=T.STONE_DARK;}
   for(let z=0;z<size;z++) for(let x=0;x<size;x++) {
     const i=z*size+x,t=ground[i]!,u=x*k,v=z*k;
+    if(layout.heights?.[i]){
+      rect(reliefColor(layout.heights,i,(hash2(x,z)-.5)*1.4),u,v,k,k);
+      continue;
+    }
     rect(palette[t]??'#649659',u,v,k,k);
     if(k===1)continue;
     const r=hash2(x,z);

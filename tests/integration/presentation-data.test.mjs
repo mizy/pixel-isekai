@@ -22,11 +22,11 @@ test('presentation tables, nested rows and formatted dialogue cannot be overwrit
 });
 
 test('town content references keep stage, progress, optional lines and fallback separate', () => {
-  const facts = Object.freeze({ stage: ST.WATCH, captured: 2, tidesDefended: 1 });
+  const facts = Object.freeze({ stage: ST.DUNGEON, captured: 2 });
   const plan = planTownDialogue('aila', facts);
   assert.deepEqual(plan.lines, [
-    data.TOWN_DIALOGUE.ailaWatch,
-    `当前：已占据点 2/${data.STRONGHOLDS.length} · 守夜成功 1 次。`,
+    data.TOWN_DIALOGUE.ailaDungeon,
+    `当前：已占据点 2/${data.STRONGHOLDS.length}。`,
   ]);
   assert.equal(plan.after, null);
   const base = planTownDialogue('rosa', facts);

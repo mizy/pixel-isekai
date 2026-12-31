@@ -1,4 +1,4 @@
-export async function playNightTide({
+export async function playDungeon({
   sleep,
   ANCHORS,
   page,
@@ -11,64 +11,13 @@ export async function playNightTide({
   press,
   advanceDialogue,
   attackLoop,
-  eraserTarget,
   dungeonMonsterTarget,
   bossTarget,
   s,
 }) {
-  // ================= 夜潮：触发 → 真实清怪守住 → 阶段 8 =================
-  await page.evaluate(() => {
-    const g = window.__pixelIsekai.game;
-    g.debugSetDayHour(g.day, 20.94);
-  });
-  await sleep(2400);
-  s = await state();
-  check('night tide triggered at 21:00', s.tide.active === true && !!s.tide.strongholdId, s.tide);
-  const tideId = s.tide.strongholdId;
-  const tideAnchor = ANCHORS[tideId];
-  await warps(tideAnchor.tx + 0.2, tideAnchor.tz + 1.0);
-  await sleep(400);
-  await shot('tide-alert');
-  s = await state();
-  check('erasers spawned for tide', s.tideErasers >= 2, s.tideErasers);
-  const defendedBefore = s.flags.tidesDefended;
-  await attackLoop(eraserTarget, null, 26);
-  await sleep(400);
-  s = await state();
-  check(
-    'tide defended by clearing erasers',
-    s.tide.active === false && s.flags.tidesDefended === defendedBefore + 1,
-    { tide: s.tide, defended: s.flags.tidesDefended },
-  );
-  check(
-    'stability restored to max after defend',
-    s.strongholds[tideId].stability === 3,
-    s.strongholds[tideId],
-  );
-  check('tide defended → stage 8', s.quest.stage === 8, s.quest.stage);
-  await shot('tide-defended');
-  await step('tide-defended');
 
-  await page.evaluate(() => window.__pixelIsekai.game.debugTideNow());
-  await sleep(200);
-  s = await state();
-  check('debug tide started for fail path', s.tide.active === true, s.tide);
-  const failId = s.tide.strongholdId;
-  const lvBeforeFail = s.player.level;
-  await page.evaluate(() => window.__pixelIsekai.game.debugResolveTide(false));
-  await sleep(300);
-  s = await state();
-  check(
-    'unattended tide: stability -1, no level loss',
-    s.flags.tidesFailed >= 1 &&
-      s.strongholds[failId].stability === 2 &&
-      s.player.level === lvBeforeFail &&
-      s.strongholds[failId].captured === true,
-    { failed: s.flags.tidesFailed, st: s.strongholds[failId], lv: s.player.level },
-  );
-  await step('tide-fail-path');
-
-  const fort = ANCHORS[failId];
+  const anchorId = (await state()).captured[0];
+  const fort = ANCHORS[anchorId];
   await warps(fort.tx + 0.2, fort.tz + 0.9);
   await sleep(250);
   await page.evaluate(() => {
@@ -76,25 +25,17 @@ export async function playNightTide({
     g.items.coin = Math.max(g.items.coin, 30);
     g.items.ink = Math.max(g.items.ink, 8);
   });
-  const coinBeforeFort = (await state()).items.coin;
   await press('e', 400);
   s = await state();
   check('captured anchor panel open', s.mode === 'anchor', s.mode);
-  await press('2', 300);
-  s = await state();
-  check(
-    'repair stability +1 (10 coin)',
-    s.strongholds[failId].stability === 3 && s.items.coin === coinBeforeFort - 10,
-    { st: s.strongholds[failId].stability, coin: s.items.coin },
-  );
   await press('1', 360);
   s = await state();
   check(
     'fortify anchor → level 2, stability 5',
-    s.strongholds[failId].anchorLevel === 2 &&
-      s.strongholds[failId].stability === 5 &&
-      s.strongholds[failId].captured === true,
-    s.strongholds[failId],
+    s.strongholds[anchorId].anchorLevel === 2 &&
+      s.strongholds[anchorId].stability === 5 &&
+      s.strongholds[anchorId].captured === true,
+    s.strongholds[anchorId],
   );
   await shot('anchor-fortified');
   await page.evaluate(() => {
@@ -102,7 +43,7 @@ export async function playNightTide({
     g.player.hp = 20;
     g.player.mp = 2;
   });
-  await press('3', 320);
+  await press('2', 320);
   s = await state();
   const maxInfo = await page.evaluate(() => {
     const p = window.__pixelIsekai.game.player;
@@ -114,8 +55,8 @@ export async function playNightTide({
     s.player,
   );
   await shot('anchor-supply');
-  // v1.4：墨锚传送（面板第 4 行）→ 回晨星镇广场
-  await press('4', 320);
+  // v1.4：墨锚传送（面板第 3 行）→ 回晨星镇广场
+  await press('3', 320);
   const tele = await page.evaluate(() => {
     const g = window.__pixelIsekai.game;
     return { mode: g.mode, teleporting: g.anchorTeleport, rows: g.anchorView().rows.map((r) => r.label) };

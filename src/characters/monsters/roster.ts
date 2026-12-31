@@ -171,7 +171,7 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     if (monster.eliteWindup !== undefined) pool.row(monster).eliteWindup = 0;
     pool.write(monster, 'hp', 0);
     pool.row(monster).respawnT =
-      permanent || monster.role === 'tide' || monster.role === 'boss'
+      permanent || monster.role === 'boss'
         ? Infinity
         : monster.role === 'guard'
           ? 12
@@ -253,7 +253,6 @@ export function createMonsterRoster(arena: CpuArena, capacity = 1024) {
     }
     return snapshot('active', monster);
   }
-  // Permanently stops the respawn cycle (tide eraser whose stronghold is gone)
   // without touching hp, position or timers.
   function retire(monster: MonsterEntry): MonsterLifeResult | null {
     if (!has(monster)) return null;

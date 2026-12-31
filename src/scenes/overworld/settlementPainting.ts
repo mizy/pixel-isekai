@@ -1,6 +1,6 @@
 import { wildKind } from '../../data';
 import { drawSpriteFrame, monsterSheetKey } from '../../assets';
-import { PLACES, STABILITY_MAX, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
+import { PLACES, STRONGHOLDS, TILE, strongholdAnchorPos } from '../../data';
 import { ST } from '../../data';
 import * as UI from '../../ui';
 import type { Landmark } from './presentation';
@@ -13,7 +13,6 @@ export function createSettlementPainting(
     | 'viewW'
     | 'viewH'
     | 'strongholds'
-    | 'tide'
     | 'drawFerry'
     | 'time'
     | 'npcs'
@@ -32,7 +31,7 @@ export function createSettlementPainting(
   >,
 ) {
   // ---------- 主世界渲染辅助 ----------
-  /** 据点墨锚（未落墨：灰紫；已落墨：墨蓝发光；加固：金环；夜潮：红圈警示） */
+  /** 据点墨锚（未落墨：灰紫；已落墨：墨蓝发光；加固：金环） */
   function renderStrongholdAnchors(ctx: CanvasRenderingContext2D, camX: number, camY: number): void {
     const p = session.player;
     for (const def of STRONGHOLDS) {
@@ -43,7 +42,6 @@ export function createSettlementPainting(
       const st = session.strongholds[def.id]!;
       const cap = st.captured;
       const lv2 = st.anchorLevel >= 2;
-      const activeTide = session.tide.active && session.tide.strongholdId === def.id;
       if (def.id === 'pond') session.drawFerry(ctx, sx, sy);
       ctx.fillStyle = 'rgba(4,6,16,0.4)';
       ctx.fillRect(sx - 14, sy + 1, 28, 6);
@@ -107,25 +105,14 @@ export function createSettlementPainting(
         ctx.fillStyle = '#fff2b0';
         ctx.fillRect(sx - 12, sy - 28, 8, 1);
       }
-      if (activeTide) {
-        const rp = 0.5 + 0.5 * Math.sin(session.time * 7);
-        ctx.strokeStyle = `rgba(255,90,110,${(0.55 + 0.4 * rp).toFixed(2)})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.ellipse(sx, sy - 2, 26 + rp * 6, 14 + rp * 4, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        UI.drawText(ctx, '!', sx, sy - 58, 14, '#ff8a8a', 'center', 800);
-      }
       if (
-        !activeTide &&
         Math.hypot(p.x - pos.x, p.y - pos.y) < 78 &&
         !session.npcs.some((n) => Math.abs(n.x - pos.x) < 70 && Math.abs(n.y - pos.y + 40) < 24) &&
         !session.monsters.some(
           (m) => !m.dead && Math.abs(m.x - pos.x) < 70 && Math.abs(m.y - pos.y + 40) < 22,
         )
       ) {
-        const maxStab = STABILITY_MAX[st.anchorLevel as 1 | 2];
-        const label = cap ? `稳定 ${st.stability}/${maxStab}${lv2 ? ' · 加固' : ''}` : `${def.name} · 未落墨`;
+        const label = cap ? `${def.name}${lv2 ? ' · 加固' : ''}` : `${def.name} · 未落墨`;
         UI.drawText(ctx, label, sx, sy - 60, 10, cap ? '#dff6ff' : '#ffe0b0', 'center', 700);
       }
     }
@@ -319,8 +306,7 @@ export function createSettlementPainting(
       const pos = strongholdAnchorPos(def);
       const x = Math.round(pos.x - camX),
         y = Math.round(pos.y - camY);
-      const underAttack = session.tide.active && def.id === session.tide.strongholdId;
-      const hue = underAttack ? '255,46,76' : st.captured ? '64,182,255' : '142,83,188';
+      const hue = st.captured ? '64,182,255' : '142,83,188';
       glow(x, y - 28, st.captured ? 58 : 34, hue, (0.12 + night * 0.23) * (st.captured ? 1 : 0.62));
       if (def.id !== 'pond') continue;
       if (session.side === 'lit') {

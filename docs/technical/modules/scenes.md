@@ -44,6 +44,7 @@ createSceneSnapshot 复制世界、地牢或失色河谷的相机、角色与投
 
 - `title/` 的 `titleMenu(selection, timestamps, summary)` 只为最新槽位查询摘要。同一时间优先首槽。应用先取 `titleKeys(pressed)`，再把按键和点击交给 `titleNavigation`。`slotNavigation` 返回按输入顺序执行的操作，确认框打开时只处理切换和确认或取消。`slotAction` 根据模式和占用情况决定读取、新建、提示或请求确认。读写、导入导出、音效和切换仍由应用执行。
 - `prologue/` 的 `PrologueScene.dialogueReadout` 是由序章独占的只读冻结快照，提供说话人、完整文本、当前可见文本、是否可翻页。画布渲染和竖屏应用读取同一快照，不自行推进字符时间或重复持有场景状态；首次输入补全、再次翻页，回放防误触与自动继续由场景处理。验收见 [序章状态测试](../../../tests/integration/prologue-readout.test.mjs) 和 [真实入口试玩](../../../tests/e2e/prologue-onboarding.mjs)。
+- `createArrival(world, checkpoint)` 在现代幕结束后接管广场演出。`stage()` 提供相机、骨骼姿态和只读演员投影。地形、景深、灯光、居民与断桥继续通过主世界 WebGPU 渲染。叠加层仅绘制特效和提示，自动对白复用 `drawDialogue`。交互命令、试笔、读档和公会登记由应用处理。演出工厂从公开入口调用同一场景。
 - `dungeon/` 的 `sceneCamera(query)` 对主世界和地牢共用同一限位与像素对齐规则。应用写回视口并设置变换。`drawDungeonLevel(ctx, view, drawHero)` 只绘制当前帧，按背景、灯光、预警、屏障、深度排序实体的顺序执行。叠加层跳过静态画布查询和角色精灵，保留血条。应用随后绘制斩击、锁定、掉落、投射物、粒子和飘字，再用 `dungeonHud(facts)` 生成 UI 视图。暂停时不查询出口。
 - `ending/` 只适配方向键、确认、取消和按钮命中。应用调用 `decideEnding(selection, { ...endingKeys(pressed), clicked: endingButton(click) })`，由 story 处理同帧优先级。应用执行后日谈或保存后返回标题。
 
@@ -71,7 +72,7 @@ worldSceneFor 在生产接入 createWorldDetails(view)，场景转换以快照�
 
 角色、聚落、战斗、主世界和地牢绘制由本域组装。只接收表现端口与 `WorldSceneQuery`，不持有完整 Game。每次按当前快照请求怪物帧和装饰帧，切换帧解析器无需重建场景。画面使用场景时间，冻结世界时不读取墙钟推进动画。
 
-`createSnapshotReader()` 每局持有弱引用缓存，返回与 createSceneSnapshot 同形的冻结值。只共享身份、外观、坐标和全部动画字段相同且无自定义动作的怪物行。帧数组、火球元素和新动画独立快照。场景通过应用提供的 `lightBlocked(x,y)` 读取当前地图阻挡，在可见灯附近生成只读遮光数据，低档省略该通道。夜潮按帧请求雨滴，切场不延用。领域依赖不变。
+`createSnapshotReader()` 每局持有弱引用缓存，返回与 createSceneSnapshot 同形的冻结值。只共享身份、外观、坐标和全部动画字段相同且无自定义动作的怪物行。帧数组、火球元素和新动画独立快照。场景通过应用提供的 `lightBlocked(x,y)` 读取当前地图阻挡，在可见灯附近生成只读遮光数据，低档省略该通道。领域依赖不变。
 
 ## 场景内动画贴图复用
 
@@ -99,7 +100,7 @@ undoReady 由会话按三秒窗口、学习进度、冷却和剩余墨派生。�
 
 Canvas 和 GPU 叠加层在深度排序后共用 `createEliteDust`。实例首次使用时烘焙一张 192×64 的尘雾、气流与砂砾纹理，随场景绘制器释放。四种精英均由 `eliteZone` 决定中心和半径，由 `eliteWindup` 决定进度。锁定层只保留名称和高亮血条，首领沿用已有阶段血条。详见[战斗预警原则](../combat-presentation.md#immersive-tells)。
 
-第二页通过同一 scene snapshot、terrain surface、地图和 camera query 提供绘制输入；独立局部地形 1536×1536，隐藏第一页居民、地标、夜潮与笔迹叠加，只绘制本区域返程门与导航。确认面板只回传进入/取消意图，无坐标和存档写权限。
+第二页通过同一 scene snapshot、terrain surface、地图和 camera query 提供绘制输入；独立局部地形 1536×1536，隐藏第一页居民、地标与笔迹叠加，只绘制本区域返程门与导航。确认面板只回传进入/取消意图，无坐标和存档写权限。
 
 P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoice 快照绘制残稿、摆渡人、灯与渡船；灯或记忆分别生成局部暖光或蓝色复色结果，不持有存档或任务。原创像素摆渡人共享 UI painter，选择 UI 只回传键盘/触屏 intent。HUD、渲染、返程均不伪造已选标记。
 

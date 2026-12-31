@@ -1,5 +1,6 @@
-# 唯一执行清单入口
+# 执行清单入口
 
-[打开当前清单](docs/project/pixel-isekai-todo.md) · [核心与工具](docs/project/pixel-isekai-todo.md#codex-current) · [内容生产](docs/project/pixel-isekai-todo.md#dot-current)
+- [Dot 专项 TODO · 目标架构、生产顺序与任务树](docs/project/dot-todo.md) · [美术验收](docs/project/dot-todo.md#acceptance) · [交接记录](docs/project/dot-todo.md#handoff)
+- [总清单 · Codex 核心系统、工厂与接入](docs/project/pixel-isekai-todo.md#codex-current) · [共享缺口](docs/project/pixel-isekai-todo.md#shared-283-286)
 
-直接编辑链接指向的同一个文件，保留已有任务编号、依赖、负责人和验收方式。有对应评测时附用例 ID。此入口不复制任务行。
+每项只在对应清单维护一次。保留任务编号、依赖、负责人、复用依据和验收方式，有对应评测时附用例 ID。

@@ -1,6 +1,6 @@
 ---
 name: mz-animate
-description: 在游戏项目中调用独立的 MZ Animate 制作工具，为主角动作和换装生成候选产物。
+description: 在游戏项目中调用独立的 MZ Animate 制作工具，制作演出、授剑跟练和失衡变体，为主角动作和换装生成候选产物。
 ---
 
 # MZ Animate 游戏接入
@@ -14,6 +14,10 @@ RUN=$(mktemp -d)
 pnpm mza:hero "$RUN/hero"
 pnpm mza:check "$RUN/hero"
 ```
+
+## 演出与动作变体
+
+制作落地起身、多人示范、失衡和收势，或在演出工厂审片，读[演出动作接入与验收](references/cinematics.md)。通用变体参数和限制查同级仓库 `../mz-animate/.agents/skills/mz-animate/references/variation.md`。
 
 ## 高清正面步行
 

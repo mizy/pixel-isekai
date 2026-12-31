@@ -148,7 +148,6 @@ export async function playBattle({
       goblin: g.debugDropRates('goblin', 'normal', false),
       guard: g.debugDropRates('goblin', 'guard', false),
       elite: g.debugDropRates('goblin', 'normal', true),
-      eraser: g.debugDropRates('eraser', 'tide', false),
     };
   });
   check(
@@ -160,12 +159,10 @@ export async function playBattle({
     dropRates,
   );
   check(
-    'drops: guards/elites add materials & coin chance; erasers drop no coins',
+    'drops: guards/elites add materials & coin chance',
     dropRates.guard.avgMaterials > dropRates.goblin.avgMaterials &&
       dropRates.elite.coinRate > dropRates.goblin.coinRate &&
-      dropRates.elite.avgMaterials >= 2 &&
-      dropRates.eraser.avgMaterials === 0 &&
-      dropRates.eraser.coinRate === 0,
+      dropRates.elite.avgMaterials >= 2,
     dropRates,
   );
   await step('drop-rates');
@@ -176,8 +173,8 @@ export async function playBattle({
   await sleep(300);
   const doorLines = (await state()).dialogue.lines.join('');
   check(
-    'dungeon entrance whisper mentions 觉醒者/墨锚/守夜',
-    doorLines.includes('觉醒者') && doorLines.includes('两枚') && doorLines.includes('守夜'),
+    'dungeon entrance whisper mentions 觉醒者/墨锚',
+    doorLines.includes('觉醒者') && doorLines.includes('两枚'),
     doorLines.slice(0, 180),
   );
   await advanceDialogue(24, 130);
@@ -185,7 +182,7 @@ export async function playBattle({
   check('dungeon entrance investigation → stage 5', s.quest.stage === 5, s.quest);
   await step('after-dungeon-entrance');
 
-  // ================= 艾拉：落墨 / 守夜 / 墨王 / 旧卷轴来历 / 96×96 画布 =================
+  // ================= 艾拉：落墨 / 墨王 / 旧卷轴来历 / 96×96 画布 =================
   await warps(74.2, 73);
   await sleep(300);
   await shot('ruins-aila');
@@ -199,8 +196,8 @@ export async function playBattle({
     ailaLines.slice(0, 240),
   );
   check(
-    'Aila explains 守夜 + 墨王 + 卷轴封条来历 + 掉进画里的墨',
-    ailaLines.includes('守过一夜') && ailaLines.includes('墨王') && ailaLines.includes('封条') && ailaLines.includes('掉进来的墨'),
+    'Aila explains 开门 + 墨王 + 卷轴封条来历 + 掉进画里的墨',
+    ailaLines.includes('占下两处据点') && ailaLines.includes('墨王') && ailaLines.includes('封条') && ailaLines.includes('掉进来的墨'),
     ailaLines.slice(0, 360),
   );
   await advanceDialogue(48, 140);
@@ -363,7 +360,7 @@ export async function playBattle({
   check('first capture grants 1 skill point', s.skillPoints >= 1, s.skillPoints);
   await tryCapture('camp');
   s = await state();
-  check('2 strongholds captured → stage 7 (守夜)', s.captured.length === 2 && s.quest.stage === 7, {
+  check('2 strongholds captured → stage 8 (地牢)', s.captured.length === 2 && s.quest.stage === 8, {
     captured: s.captured,
     stage: s.quest.stage,
   });
@@ -475,9 +472,9 @@ export async function playBattle({
   await sleep(700);
   s = await state();
   check(
-    'continue restores run after reload (stage 7 / gear / flags / skill)',
+    'continue restores run after reload (stage 8 / gear / flags / skill)',
     s.mode === 'play' &&
-      s.quest.stage === 7 &&
+      s.quest.stage === 8 &&
       s.captured.length === 2 &&
       s.equipment.sword === true &&
       s.equipment.cloak === true &&

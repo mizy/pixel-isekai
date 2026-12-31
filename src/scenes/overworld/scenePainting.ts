@@ -1,3 +1,4 @@
+import { paintSwordLesson } from './swordLesson';
 import { createMonsterFrameCache, type MonsterFrameSelection } from '../../animation';
 import { warningBounds } from './fieldWarning';
 import { homeWindow } from './pagePainting';
@@ -122,7 +123,7 @@ export function createScenePainting(
 
   function worldTransform(width = WORLD, height = WORLD): void {
     const { viewW, viewH, viewX, viewY, zoom } = sceneCamera({
-      shake: session.suppressImpacts ? { x: 0, y: 0 } : session.shakeOffset(), cam: session.cam, player: session.player,
+      shake: session.suppressImpacts ? { x: 0, y: 0 } : session.shakeOffset(), cam: session.prologue?.arrival?.camera ?? session.cam, player: session.player,
       width, height, portrait: session.portrait, screenW: W + left * 2,
       screenH: session.portrait ? session.screenH : H + panelTop * 2, renderScale: session.renderScale,
     });
@@ -174,6 +175,10 @@ export function createScenePainting(
     }
     session.panelTransform();
     ctx.imageSmoothingEnabled = false;
+    if (session.mode === 'dialogue' && session.dialogue?.lines[session.dialogue.index]?.lesson) {
+      paintSwordLesson(ctx,session.assets,session.dialogue,session.input.touchMode);
+      return;
+    }
     if (session.mode === 'title') {
       UI.drawTitleScreen(ctx, session.assets, session.uiTime, session.input.touchMode, session.titleView());
       return;
@@ -184,7 +189,8 @@ export function createScenePainting(
       drawSlotsPanel(ctx, session.assets, session.slotsView(), session.uiTime);
       return;
     }
-    if (!session.portrait && (left > 0 || panelTop > 0)) {
+    const arrival=session.prologue?.arrival;
+    if (!arrival && !session.portrait && (left > 0 || panelTop > 0)) {
       if (session.mode === 'prologue' || session.mode === 'ending') {
         UI.drawTitleBackdrop(ctx, session.assets, session.uiTime);
         UI.drawFade(ctx, 0.64);
@@ -196,7 +202,7 @@ export function createScenePainting(
         ctx.fill('evenodd');
       }
     }
-    if (session.mode === 'prologue') {
+    if (session.mode === 'prologue' && !arrival) {
       if (session.prologue)
         session.prologue.render(ctx, session.assets, session.input.touchMode, session.screenH);
       if (session.fadeIn > 0) UI.drawFade(ctx, Math.min(1, session.fadeIn));
@@ -207,8 +213,6 @@ export function createScenePainting(
         level: session.player.level,
         captured: session.capturedStrongholds().length,
         totalKills: session.quest.totalKills,
-        tidesDefended: session.flags.tidesDefended,
-        tidesFailed: session.flags.tidesFailed,
         playTime: session.playTimeLabel(),
         sel: session.endingSel,
         touch: session.input.touchMode,
@@ -249,6 +253,13 @@ export function createScenePainting(
       if(valley)paintValleyStory(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.quest.valleyChoice,session.time,session.valleyBridgeRestored,session.assets.env);
       if(valley&&session.quest.valleyChoice&&!session.monsters.some(m=>m.fieldBoss==='broken_thread_knight'))
         paintKnightApproach(ctx,{x:camX,y:camY},{x:session.viewW,y:session.viewH},session.assets.knightBanner,session.time,session.lowDetail);
+      if(arrival){
+        session.renderNight(ctx,camX,camY,true);
+        arrival.effects(ctx,camX,camY);
+        session.panelTransform();
+        session.prologue?.render(ctx,session.assets,session.input.touchMode,session.screenH);
+        return;
+      }
       session.renderDepthEntities(ctx, camX, camY, overlay);
       session.renderLockOn(ctx, camX, camY);
       if (!valley) session.renderNight(ctx, camX, camY, true);
@@ -261,7 +272,7 @@ export function createScenePainting(
       return;
     }
     const hud = session.buildHud();
-    if (!indoor && !valley && !hud.defending) session.renderLandmarks(ctx, camX, camY);
+    if (!indoor && !valley) session.renderLandmarks(ctx, camX, camY);
     if (hud.guide && (session.portrait || session.input.touchMode))
       UI.drawQuestGuide(ctx, hud.guide, session.time, session.viewW, session.viewH);
     session.panelTransform();
@@ -292,13 +303,13 @@ export function createScenePainting(
         y: session.portrait ? (session.player.y - camY) * session.screenH / session.viewH - session.hudTop
           : session.player.y - camY - panelTop,
       },
-      banner: !hud.defending && session.bannerT > 0 && session.mode === 'play' ? {
+      banner: session.bannerT > 0 && session.mode === 'play' ? {
         title: session.bannerTitle, sub: session.bannerSub, alpha: Math.min(1, session.bannerT * 2),
       } : null,
-      thought: hud.defending ? null : session.thought,
+      thought: session.thought,
       visibleText: hud.touch
-        ? (hud.tideAlert ? [hud.tideLine, hud.strongholdLine] : [])
-        : [hud.tideLine, hud.strongholdLine, hud.discoveryLine, hud.territoryLine],
+        ? []
+        : [hud.strongholdLine, hud.discoveryLine, hud.territoryLine],
       toasts: session.thought ? [] : session.toasts.slice(0, 1),
     });
     session.panelTransform();

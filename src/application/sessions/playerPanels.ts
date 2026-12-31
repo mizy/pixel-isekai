@@ -6,16 +6,15 @@ import { SKILL_MAX_RANK } from '../../progression';
 import { TILE, INTERIORS,interiorAtDoor, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
 import { quoteAction } from '../../economy';
 import { ferryMapGoal } from '../../quests';
-import { tideExpiryImpact } from '../../world';
 import { ST } from '../../story';
 import type { HudData, InventoryView } from '../../ui';
 import { createMapFog, inventorySkillRow, playerHud, playerInventory, playerPrompt } from '../../ui';
 import { RECAPTURE_STAGE, REGION_NAMES, SkillKey } from './rules';
 
 export const playerPanelsPort = sessionPort(
-  ['canUseProp','areas','mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'tide', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
+  ['canUseProp','areas','mapVisible','focus','gear','weaponChoice','inDungeon','valley','valleyStoryPrompt','valleyExitPrompt','progression','pages','down', 'attention', 'quest', 'world', 'lockTarget', 'player', 'equipment', 'flags', 'hasAdventurerOutfit',
     'heroPortrait', 'skills', 'ownedWeapons', 'skillPoints', 'skillSlots', 'panelTab',
-    'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'nextTideAbs', 'poiFound',
+    'bannerT', 'hintBarT', 'skillSel', 'panelMsg', 'strongholds', 'poiFound',
     'exploredRows', 'seenRegions', 'monsters', 'interactables', 'npcs', 'cam', 'input', 'mode',
     'clockLabel', 'side', 'items', 'capturedStrongholds', 'skillRank', 'skillCooldown',
     'activeSkillUnlocked', 'skillUnlocked', 'absTime', 'weaponDef',
@@ -37,8 +36,6 @@ export function createPlayerPanels(
         ? strongholdAnchorPos(STRONGHOLD_BY_ID[goal.id])
         : goal ? session.interactables.find((it) => it.id === goal.id) : undefined;
     const sideTarget = goal && point ? { x: point.x, y: point.y + goal.offsetY } : null;
-    const attack = session.tide.active ? session.tide.strongholdId : null;
-    const tideExpiry = attack ? tideExpiryImpact(session.strongholds[attack].stability, session.tide.damaged) : null;
     const base = playerHud({
       combatAlpha: session.attention.combat,
       trackTarget: session.quest.stage === ST.CLEAR,
@@ -51,12 +48,7 @@ export function createPlayerPanels(
       patrolTarget: session.postgamePatrol()?.target ?? null,
       portal: session.world.portal,
       valleyPending: !session.valley && !session.inDungeon && !session.quest.valleyChoice,
-      cam: session.cam,
       strongholds: session.strongholds,
-      attack,
-      tideExpiry,
-      timeLeft: session.tide.timeLeft,
-      waveLeft: session.tide.waveLeft,
       poiFound: session.poiFound,
       side: session.side,
       sideTarget,
@@ -64,8 +56,6 @@ export function createPlayerPanels(
       epilogue: session.quest.stage === ST.EPILOGUE && session.flags.epilogue,
       currentPrompt: () => session.currentPrompt(),
       captured: session.capturedStrongholds(),
-      nextTideAbs: session.nextTideAbs,
-      now: session.absTime(),
       clockLabel: session.clockLabel(),
       regionName: session.regionName(),
       sideGoal: () => session.sideGoal(),
@@ -77,7 +67,6 @@ export function createPlayerPanels(
       hintBarT: session.hintBarT,
       bannerT: session.bannerT,
       buildGuide: () => session.buildGuide(),
-      tidesDefended: session.flags.tidesDefended,
       exploredRows: session.exploredRows,
       found: session.foundPoiCount(),
       seen: session.seenRegions.length,
@@ -90,11 +79,11 @@ export function createPlayerPanels(
     });
     if(session.areas.inn())return {...base,mapVisible:false,navigation:false,clockLabel:'',showKeybar:false,
       guide:null,markers:[],questTitle:'',questLines:[],comboActive:false,
-      defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
+      sideGoal:'',sideHint:undefined,knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const valley=session.valley;
     if(!valley)return {...base, mapVisible:session.mapVisible, fog:fog(base.exploreGrid,base.exploredRows)};
     if(valley.studio)return {...base,mapVisible:false,navigation:false,clockLabel:'',showKeybar:false,
-      guide:null,markers:[],defending:false,tideAlert:false,sideGoal:'',sideHint:undefined,
+      guide:null,markers:[],sideGoal:'',sideHint:undefined,
       knownPoi:null,prompt:session.mode==='play'?currentPrompt():null};
     const {query,surface}=valley.data;
     const choice=session.quest.valleyChoice;
@@ -113,8 +102,8 @@ export function createPlayerPanels(
         ...(danger?[{x:danger.x,y:danger.y,color:'#ff6578',size:3,blink:true}]:[]),
       ],
       discoveryLine:choice?'紫点狩猎 · 青返程 · 绿渡口':'紫点狩猎 · 青返程 · 金渡口', captured:0, strongholdTotal:0,
-      territoryLine:'墨 '+session.items.ink,tideLine:'',tideAlert:false,tideDirection:'',tideRisk:'',
-      strongholdLine:'',defending:false,prompt:currentPrompt(),
+      territoryLine:'墨 '+session.items.ink,
+      strongholdLine:'',prompt:currentPrompt(),
     };
   }
 
@@ -198,7 +187,6 @@ export function createPlayerPanels(
       };
     };
     return playerInventory({
-      ownsIronSword: session.ownedWeapons.includes('iron_sword'),
       current:weapon ? {...weapon, serial: currentSerial, honor:session.gear.honor(currentSerial), locked: session.gear.isLocked(currentSerial), owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),

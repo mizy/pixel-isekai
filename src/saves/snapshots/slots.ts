@@ -50,16 +50,6 @@ export interface SkillRanks {
   dodge: number;
 }
 
-export interface TideSave {
-  active: boolean;
-  strongholdId: StrongholdId | null;
-  timeLeft: number;
-  waveTotal: number;
-  /** 尚存的擦除团数量（读档后按此重新生成，不算离线时间） */
-  waveLeft: number;
-  damaged: boolean;
-}
-
 export interface SaveFlags {
   firstKill: boolean;
   firstRespawnSeen: boolean;
@@ -71,8 +61,6 @@ export interface SaveFlags {
   endingSeen: boolean;
   epilogue: boolean;
   anchorPatrolRewarded: boolean;
-  tidesDefended: number;
-  tidesFailed: number;
   strongholdsLost: number;
   /** v1.2 前置：是否在格伦处买了学徒短剑（12 金币） */
   swordBought: boolean;
@@ -91,6 +79,7 @@ export interface SaveData {
   playTime: number;
   worldProps?: readonly Readonly<{id:string} & ({gone:true}|{gone:false;x:number;y:number})>[];
   garden?: import('../../data').GardenSave;
+  arrival?: 'fall'|'bridge'|'after'|'escort'|'guild';
   prologueSeen: boolean;
   prologueMode: 'none' | 'watched' | 'skipped';
   day: number;
@@ -137,8 +126,6 @@ export interface SaveData {
     valleyChoice?: ValleyChoice;
   };
   strongholds: Record<StrongholdId, StrongholdSave>;
-  tide: TideSave;
-  nextTideAbs: number;
   flags: SaveFlags;
   /** v1.4：沿路发现点状态（id → found / opened / usedAbs） */
   pageCooldowns?: Readonly<{ring:number;undo:number}>;
@@ -150,7 +137,7 @@ export interface SaveData {
   seenRegions: readonly string[];
 }
 
-/** 主线阶段（v1.2 · 11 阶段）：0 醒来探索 → 1 登记+置办行头 → 2 回米拉接委托 → 3 清剿 → 4 地牢入口 → 5 艾拉 → 6 落墨 → 7 守夜 → 8 地牢 → 9 第 0 笔 → 10 后日谈 */
+/** 主线阶段（v1.2 · 11 阶段）：0 醒来探索 → 1 登记+置办行头 → 2 回米拉接委托 → 3 清剿 → 4 地牢入口 → 5 艾拉 → 6 落墨 → 7 旧阶段 → 8 地牢 → 9 第 0 笔 → 10 后日谈 */
 export const STAGE_LABELS = Object.freeze([
   '醒来 · 找米拉登记',
   '置办行头（剑 / 衣服 / 魔法）',
@@ -159,7 +146,7 @@ export const STAGE_LABELS = Object.freeze([
   '调查腐朽地牢入口',
   '拜访觉醒者·艾拉',
   '落墨定稿',
-  '守夜',
+  '地牢深处',
   '地牢深处',
   '终章 · 第 0 笔',
   '后日谈',
@@ -172,7 +159,6 @@ function defaultStrongholds(): Record<StrongholdId, StrongholdSave> {
       stability: 0,
       anchorLevel: 1,
       nextYieldAbs: 0,
-      lastTideAbs: -999,
       supplyReadyAbs: 0,
     };
   }
@@ -227,8 +213,6 @@ export function defaultSave(slot = 0): SaveData {
     items: { herb: 0, potion: 0, gel: 0, ear: 0, coin: 0, ink: 0, scroll: 0, crown: 0 },
     quest: { stage: 0, kills: 0, herbsPicked: 0, totalKills: 0, edgeTouched: 0, portalUsed: false },
     strongholds: defaultStrongholds(),
-    tide: { active: false, strongholdId: null, timeLeft: 0, waveTotal: 0, waveLeft: 0, damaged: false },
-    nextTideAbs: 21,
     flags: {
       firstKill: false,
       firstRespawnSeen: false,
@@ -240,8 +224,6 @@ export function defaultSave(slot = 0): SaveData {
       endingSeen: false,
       epilogue: false,
       anchorPatrolRewarded: false,
-      tidesDefended: 0,
-      tidesFailed: 0,
       strongholdsLost: 0,
       swordBought: false,
       outfitBought: false,

@@ -15,7 +15,7 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
   await press('Enter', 450);
   const valley = await page.evaluate(() => {
     const g=window.__pixelIsekai.game;
-    return {area:g.activeSceneId(),clock:[g.day,g.hours,g.tide.timeLeft],
+    return {area:g.activeSceneId(),clock:[g.day,g.hours],
       saved:g.slots.readSlot(g.activeSlot), point:{x:g.player.x,y:g.player.y}};
   });
   check('real portal commit updates scene and v8 persisted local coordinates',
@@ -26,9 +26,9 @@ export async function playValley({ page, warps, state, press, check, shot, sleep
   await shot('valley-entry');
   await sleep(300);
   const still = await page.evaluate(() => {
-    const g=window.__pixelIsekai.game;return [g.day,g.hours,g.tide.timeLeft];
+    const g=window.__pixelIsekai.game;return [g.day,g.hours];
   });
-  check('first-page clock and night tide freeze in second-page exploration', JSON.stringify(still)===JSON.stringify(valley.clock),still);
+  check('first-page clock freezes in second-page exploration', JSON.stringify(still)===JSON.stringify(valley.clock),still);
   // Fixture positions at the north bridge head, then ordinary E changes the
   // actual map. Independent ordinary walk-through verifies the crossing.
   await warps(42,49);

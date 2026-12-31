@@ -40,9 +40,9 @@ test('gate cancel and failed entry preserve pages and first-page location; succe
   assert.equal(g.pages.canUndo(),false);
   assert.equal(g.sceneSnapshot().sceneId,VALLEY.id);
   assert.equal(g.activeCollision().isSolidAt(47*16+8,49*16+8),true);
-  const clock=[g.day,g.hours,g.nextTideAbs];
+  const clock=[g.day,g.hours];
   g.updateValleyPlay(.1);
-  assert.deepEqual([g.day,g.hours,g.nextTideAbs],clock);
+  assert.deepEqual([g.day,g.hours],clock);
   g.motion.relocate({x:264,y:1032});
   const saved=g.collectSave(0);
   assert.deepEqual(saved.region,{id:VALLEY.id,x:264,y:1032});
@@ -59,7 +59,7 @@ test('gate cancel and failed entry preserve pages and first-page location; succe
   assert.equal(g.areas.id(),'world');assert.equal(g.pages.canUndo(),false);
   assert.deepEqual([g.player.x,g.player.y],[80,100]);
   assert.equal(writes.at(-1).region,undefined);
-  assert.deepEqual([g.day,g.hours,g.nextTideAbs],clock);
+  assert.deepEqual([g.day,g.hours],clock);
 });
 test('legacy/invalid region never relocates a first-page save into a different coordinate space',t=>{
   const {g}=setup(t);
@@ -96,7 +96,7 @@ for(const choice of ['lamp','memory'])test('zero ink and no learned strokes: '+c
   assert.ok(g.valley.data.query.reachable(g.player.x,g.player.y,p.x,p.y));
   g.motion.relocate(p);
   assert.equal(g.valleyStoryPrompt(),'[E] 与摆渡人交谈');
-  const before=g.collectSave(0),n=writes.length,clock=[g.day,g.hours,g.nextTideAbs];
+  const before=g.collectSave(0),n=writes.length,clock=[g.day,g.hours];
   assert.ok(g.interactValleyStory());assert.equal(g.mode,'valley_choice');
   g.pressed=k=>k==='escape';g.updateValleyChoice();g.pressed=()=>false;
   assert.equal(g.mode,'play');assert.equal(g.quest.valleyChoice,undefined);
@@ -113,7 +113,7 @@ for(const choice of ['lamp','memory'])test('zero ink and no learned strokes: '+c
   assert.deepEqual(writes[n].region,before.region);
   assert.equal(writes[n].quest.valleyChoice,choice);
   assert.match(summarizeSave(writes[n]),/渡口已完成/);
-  assert.deepEqual([g.day,g.hours,g.nextTideAbs],clock);
+  assert.deepEqual([g.day,g.hours],clock);
   const chosen=writes.at(-1);
   assert.equal(g.commitValleyChoice(choice==='lamp'?'memory':'lamp'),false);
   assert.equal(writes.length,n+1);

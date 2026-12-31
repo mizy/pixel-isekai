@@ -150,7 +150,7 @@ test('渡口两种配方预览明确延迟奖励，失败提示不会遮掉不�
     ui.drawForge(c.ctx, { panel: {} }, view);
     return c.labels();
   };
-  const warning = '守住池岸夜潮后领取 · 名钉唯一，不可改铸';
+  const warning = '在池岸安放后领取 · 名钉唯一，不可改铸';
   const missingText = draw(light);
   assert.ok(missingText.includes(fact.preview.reward));
   assert.ok(missingText.includes(warning));

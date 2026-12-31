@@ -1,6 +1,6 @@
 // 《像素尽头》v1.2 无头试玩脚本：现代幕（高清 key art + 共情剧情 + 跳过回放卡）→ 落镇（现代冲锋衣/无剑/无魔法/0 金币）
 // → 罗兰/米拉登记（预支 20）→ 格伦买剑 12（J 解锁）→ 莉莉买旧冒险装 8（换装、0 金币、冲锋衣入行囊）→ 露娜学火球（K 解锁）
-// → 米拉接清剿 + 试用药 → 3 杀 → 地牢入口 → 艾拉 → 加点/改写 → 2 据点 → reload → 夜潮 → 加固 → 地牢 Boss → 镇子定稿
+// → 米拉接清剿 + 试用药 → 3 杀 → 地牢入口 → 艾拉 → 加点/改写 → 2 据点 → reload → 加固 → 地牢 Boss → 镇子定稿
 // → 行囊/卷轴/商店/暂停/药水/采集回归 → 槽位导出/导入/删除/读取 + v1.1 旧档迁移 → 终章（8:47 惊醒）→ 通关画面 → 后日谈 → 触屏。
 // 运行：node scripts/playtest.mjs [baseUrl]
 import { checkGrowth, checkForgeTouch } from './playtest-v17.mjs';
@@ -115,10 +115,8 @@ const state = async () =>
       day: g.day,
       hours: Number(g.hours.toFixed(2)),
       absTime: Number(g.absTime().toFixed(2)),
-      nextTideAbs: g.nextTideAbs,
       captured: caps.map(([id]) => id),
       strongholds: JSON.parse(JSON.stringify(g.strongholds)),
-      tide: { ...g.tide },
       activeSlot: g.activeSlot,
       titleSel: g.titleSel,
       slotMode: g.slotMode,
@@ -145,7 +143,6 @@ const state = async () =>
       fireDmg: g.fireballDamage(),
       projectiles: g.projectiles.map((p) => ({ owner: p.owner, kind: p.kind })),
       monstersAlive: g.monsters.filter((m) => !m.dead).length,
-      tideErasers: g.monsters.filter((m) => !m.dead && m.role === 'tide').length,
       guards: g.monsters.filter((m) => !m.dead && m.role === 'guard').map((m) => `${m.strongholdId}`),
       prologue: g.prologue
         ? {
@@ -303,7 +300,7 @@ const nearestMonster = (kindFilter) => {
   const g = window.__pixelIsekai.game;
   const p = g.player;
   const alive = g.monsters.filter(
-    (m) => !m.dead && m.role !== 'tide' && (!kindFilter || m.kind === kindFilter),
+    (m) => !m.dead && (!kindFilter || m.kind === kindFilter),
   );
   alive.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
   const m = alive[0];
@@ -313,14 +310,6 @@ const guardOf = (id) => {
   const g = window.__pixelIsekai.game;
   const m = g.monsters.find((mm) => !mm.dead && mm.role === 'guard' && mm.strongholdId === id);
   return m ? { tx: m.x / 16, ty: m.y / 16, kind: m.kind, name: m.name } : null;
-};
-const eraserTarget = () => {
-  const g = window.__pixelIsekai.game;
-  const p = g.player;
-  const alive = g.monsters.filter((m) => !m.dead && m.role === 'tide');
-  alive.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
-  const m = alive[0];
-  return m ? { tx: m.x / 16, ty: m.y / 16, name: m.name } : null;
 };
 const dungeonMonsterTarget = () => {
   const g = window.__pixelIsekai.game;
@@ -338,7 +327,7 @@ const bossTarget = () => {
 
 import { playArrival } from './verify/playArrival.mjs';
 import { playBattle } from './verify/playBattle.mjs';
-import { playNightTide } from './verify/playNightTide.mjs';
+import { playDungeon } from './verify/playDungeon.mjs';
 import { playSaves } from './verify/playSaves.mjs';
 import { playTouch } from './verify/playTouch.mjs';
 try {
@@ -376,7 +365,7 @@ try {
     guardOf,
     s,
   });
-  await playNightTide({
+  await playDungeon({
     sleep,
     ANCHORS,
     page,
@@ -389,7 +378,6 @@ try {
     press,
     advanceDialogue,
     attackLoop,
-    eraserTarget,
     dungeonMonsterTarget,
     bossTarget,
     s,

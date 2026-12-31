@@ -247,12 +247,12 @@ test('multiple simulation hits between frames retain distinct absolute birth tim
   assert.deepEqual(Array.from(new Float32Array(writes[0].data.buffer)), [2,3,3.265625,0,4,5,3.28125,1]);
 });
 
-test('night tide rain uses the weather slice until scene exit and reconstructs on a new device', async t => {
+test('night rain uses the weather slice until scene exit and reconstructs on a new device', async t => {
   const { createWeatherKernel } = await load('src/effects/index.ts');
   const rain = { ...frame, rain: true, count: 256 };
   for (let i = 0; i < 2; i++) {
     const { particles, shaders, commands } = await harness(t, createWeatherKernel);
-    assert.ok(shaders.some(shader => shader.label === 'Night tide rain'));
+    assert.ok(shaders.some(shader => shader.label === 'Night rain'));
     particles.render(scene);
     assert.equal(particles.drawFireflies(rain), true);
     particles.render(scene);

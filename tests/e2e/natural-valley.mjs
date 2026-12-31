@@ -12,12 +12,12 @@ await runRoute(buffer,'.verify/valley-'+route,async({page,press,wait,walk,record
  const read=()=>page.evaluate(()=>{
    const g=window.__pixelIsekai.game;
    return {story:[g.quest.stage,g.flags.epilogue,g.flags.bossDefeated,g.flags.endingSeen,
-     g.capturedStrongholds().length,g.flags.tidesDefended],used:g.quest.portalUsed,
+     g.capturedStrongholds().length],used:g.quest.portalUsed,
      choice:g.quest.valleyChoice??null,valley:!!g.valley,items:{...g.items},
      x:g.player.x,y:g.player.y,hp:g.player.hp,maxHp:g.player.maxHp,mp:g.player.mp,returnPos:g.valley?.returnPos};
  });
  const start=await read();
- assert.deepEqual(start.story,[10,true,true,true,0,0]);
+ assert.deepEqual(start.story,[10,true,true,true,0]);
  assert.equal(start.choice,null);
  assert.equal(start.items.crown,1);
  await page.waitForTimeout(1000);

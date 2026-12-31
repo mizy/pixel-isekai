@@ -14,20 +14,20 @@ const cam = strongholdAnchorPos(camp);
 const mapPaths={save(){},restore(){},translate(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},stroke(){},fill(){}};
 const guide = { sx: 10, sy: 12, angle: 1, distTiles: 4, label: '米拉', onScreen: true, color: 'gold' };
 const strongholds = Object.freeze(Object.fromEntries(STRONGHOLDS.map(({ id }) => [
-  id, Object.freeze({ captured: false, stability: 3, anchorLevel: 1, lastTideAbs: 0 }),
+  id, Object.freeze({ captured: false, stability: 3, anchorLevel: 1 }),
 ])));
 const forbidden = () => assert.fail('隐藏内容不应触发查询');
 
 function hud(overrides = {}) {
   return playerHud(Object.freeze({
-    player, cam, strongholds, portal: { x: 4, y: 5 }, attack: null, poiFound: {}, side: '',
+    player, cam, strongholds, portal: { x: 4, y: 5 }, poiFound: {}, side: '',
     sideTarget: null, target: null,
     quest: { title: '启程', lines: ['出发'], progress: '1/2' },
     playing: true, navigation: true, touch: false, hintBarT: 0.25, bannerT: 0.1,
     currentPrompt: () => '调查', buildGuide: () => guide, sideGoal: () => '池岸',
-    captured: [], nextTideAbs: 26, now: 25.75, timeLeft: 4.1, waveLeft: 2, tideExpiry: null,
+    captured: [],
     clockLabel: '01:45', regionName: '镇北', herb: 2, potions: 2, ink: 3, minimap: {},
-    tidesDefended: 1, exploredRows: [], found: 0, seen: 1, regionTotal: 4,
+    exploredRows: [], found: 0, seen: 1, regionTotal: 4,
     skillSlots: ['fire', 'rewrite', 'gust', 'crescent'],
     skillCooldown: () => 3, activeSkillUnlocked: (id) => id === 'fire', lockTarget: null,
     ...overrides,
@@ -59,81 +59,6 @@ test('主世界与地牢的血条下方不重复显示药水余量', () => {
     assert.deepEqual(rendered(draw, { ...view, potions: 0 }), []);
     assert.deepEqual(rendered(draw, { ...view, potions: 1, touch: true }), []);
   }
-});
-
-test('夜潮视口含左上、排除右下，视野外仍告警并保留探索提示', () => {
-  const attack = {
-    attack: 'camp', captured: ['camp'], sideGoal: forbidden,
-    strongholds: { ...strongholds, camp: { ...strongholds.camp, captured: true } },
-  };
-  const inside = hud({ ...attack, currentPrompt: forbidden, buildGuide: forbidden });
-  assert.equal(inside.defending, true);
-  assert.equal(inside.prompt, null);
-  assert.equal(inside.guide, null);
-  assert.equal(inside.tideLine, `夜潮！${camp.name} · 5秒`);
-  assert.equal(inside.strongholdLine, '擦除团剩 2 只 · 稳定 3/3');
-  assert.deepEqual(inside.markers.at(-1), { x: cam.x, y: cam.y, color: '#ff5a6e', size: 4, blink: true });
-  for (const outside of [{ ...cam, x: cam.x - W }, { ...cam, y: cam.y - H }]) {
-    const view = hud({ ...attack, cam: outside });
-    assert.equal(view.defending, false);
-    assert.equal(view.tideAlert, true);
-    assert.equal(view.sideGoal, '');
-    assert.equal(view.prompt, '调查');
-    assert.deepEqual(view.guide, guide);
-  }
-});
-
-test('夜潮方位取同一红色墨锚标记，区分超时扣稳、已扣和失守，结束无提示', () => {
-  const near = { ...player, x: cam.x - 3 * TILE, y: cam.y + 4 * TILE };
-  const facts = { attack: 'camp', player: near };
-  const risk = (additionalLoss, lost) => hud({ ...facts, tideExpiry: { additionalLoss, lost } });
-  const pending = risk(1, false);
-  assert.equal(pending.tideDirection, '墨锚 东北 5 格（直线）');
-  assert.equal(pending.tideRisk, '超时稳定度 -1 · 清完可守住');
-  assert.deepEqual(pending.markers.at(-1), { ...cam, color: '#ff5a6e', size: 4, blink: true });
-  assert.equal(risk(0, false).tideRisk, '已受损 · 超时不再扣 · 守住恢复');
-  assert.equal(risk(1, true).tideRisk, '超时失守 · 清完可守住');
-  assert.equal(risk(0, true).tideRisk, '超时失守 · 清完可守住');
-  assert.equal(hud({ ...facts, player: { ...player, ...cam }}).tideDirection, '墨锚附近');
-  assert.equal(hud().tideDirection, '');
-  assert.equal(hud().tideRisk, '');
-});
-
-test('夜潮额外两行在桌面与触控绘制同一实时提示，结束不留残影', () => {
-  const rows = [];
-  const ctx = {
-    ...mapPaths, globalAlpha: 1, fillRect() {}, strokeRect() {}, drawImage() {}, strokeText() {},
-    createLinearGradient: () => ({ addColorStop() {} }),
-    measureText: text => ({ width: text.length * 8 }),
-    fillText(text, x, y) { rows.push({ text, x, y }); },
-  };
-  for (const touch of [false, true]) {
-    const facts = { touch, skillSlots: [], attack: 'camp', tideExpiry: { additionalLoss: 0, lost: false } };
-    const projected = hud(facts);
-    drawHud(ctx, { panel: {}, portraitsHd: {}, icons: {} }, projected, 0);
-    assert.equal(rows.filter(r => r.text === projected.tideDirection).length, 1);
-    assert.equal(rows.filter(r => r.text === projected.tideRisk).length, 1);
-    rows.length = 0;
-    drawHud(ctx, { panel: {}, portraitsHd: {}, icons: {} }, hud({ touch, skillSlots: [], currentPrompt: () => null }), 0);
-    assert.equal(rows.some(r => r.text === projected.tideDirection || r.text === projected.tideRisk), false);
-    rows.length = 0;
-  }
-});
-
-test('倒计时跨日向上取整、过期归零，据点按稳定比例再按上次夜潮时间选择', () => {
-  assert.equal(hud().tideLine, '下一夜潮 02:00 · 4秒');
-  assert.equal(hud({ now: 27 }).tideLine, '下一夜潮 02:00 · 0秒');
-  assert.equal(hud().strongholdLine, '暂无据点 · 落墨定稿可定住一方');
-  const view = (stability) => hud({
-    captured: ['camp', 'pond'],
-    strongholds: {
-      ...strongholds,
-      camp: { captured: true, stability: 3, anchorLevel: 1, lastTideAbs: 3 },
-      pond: { captured: true, stability, anchorLevel: 2, lastTideAbs: 2 },
-    },
-  });
-  assert.equal(view(4).strongholdLine, `${STRONGHOLD_BY_ID.pond.name} 稳定 4/5`);
-  assert.equal(view(5).strongholdLine, `${STRONGHOLD_BY_ID.pond.name} 稳定 5/5`);
 });
 
 test('发现点区分冷却与一次性奖励，支线缺目标时不造标记，主线最后绘制', () => {
@@ -168,7 +93,6 @@ test('渡口支线方位和粉标取同一个实际目标，金色主线保持�
   assert.equal(hud({ sideTarget: null }).sideHint, '');
   assert.equal(hud({ side: 'idle', sideTarget: goal, sideGoal: () => '' }).sideHint, '');
   assert.equal(hud({ side: 'lit', sideTarget: null, sideGoal: forbidden }).sideHint, '');
-  assert.equal(hud({ attack: 'camp', sideTarget: goal, sideGoal: forbidden, currentPrompt: forbidden, buildGuide: forbidden }).sideHint, '');
 });
 
 test('渡口落墨与主线同一锚时合并地图标记，主线不同目标仍独立', () => {
@@ -177,7 +101,7 @@ test('渡口落墨与主线同一锚时合并地图标记，主线不同目标�
   assert.equal(shared.sideShared, true);
   const tasks = shared.markers.filter(m => m.color === '#ffd45a' || m.color === '#ff9acb');
   assert.deepEqual(tasks, [{ ...pond, color: '#ffd45a', size: 4, blink: true, outline: '#ff9acb' }]);
-  const other = hud({ side: 'light', sideGoal: () => '守住池岸下一波夜潮', sideTarget: pond, target: cam });
+  const other = hud({ side: 'light', sideGoal: () => '查看月影池塘岸墨锚', sideTarget: pond, target: cam });
   assert.equal(other.sideShared, false);
   assert.deepEqual(other.markers.at(-2), { ...pond, color: '#ff9acb', size: 3, blink: true });
   assert.deepEqual(other.markers.at(-1), { ...cam, color: '#ffd45a', size: 4, blink: true });
@@ -236,7 +160,7 @@ test('两侧裂隙仅在终章可完成时标为开始终章，触屏不含键�
   }
 });
 
-test('通关统计明确标注守夜失败而非据点丢失，保留真实数值', () => {
+test('通关统计只展示现有玩法', () => {
   const texts = [];
   const noop = () => {};
   const ctx = new Proxy({
@@ -246,12 +170,10 @@ test('通关统计明确标注守夜失败而非据点丢失，保留真实数�
     globalAlpha: 1,
   }, { get: (obj, key) => key in obj ? obj[key] : noop });
   drawEndingScreen(ctx, { panel: {}, actors: { royal: { width: 4096, height: 4096 } } }, {
-    level: 7, captured: 2, totalKills: 32, tidesDefended: 1, tidesFailed: 1,
+    level: 7, captured: 2, totalKills: 32,
     playTime: '59分48秒', sel: 0, touch: false,
   }, 0);
-  assert.ok(texts.includes('守夜'));
-  assert.ok(texts.includes('成功 1 · 失败 1'));
-  assert.ok(!texts.some(text => text.includes('成功 1 · 失守 1')));
+  assert.ok(!texts.includes('守夜'));
   assert.ok(texts.includes('2 / 4'));
   assert.ok(texts.includes('再翻开这页（留下）'));
   assert.ok(texts.includes('合上这页（返回）'));
@@ -349,7 +271,7 @@ test('后日谈已发现未完成地点：只显示可选最近目标，已使�
   assert.equal(hud({...facts,poiFound:two,player:{...player,x:(pos.x+chestPos.x)/2,y:(pos.y+chestPos.y)/2}}).knownPoi.name,'断碑·溪畔');
   assert.equal(hud({...facts,poiFound:{...two,stele_west:{found:true,opened:true}}}).knownPoi.name,'藤蔓宝箱·溪畔');
   assert.equal(hud({...facts,poiFound:{...poiFound,stele_west:{found:true,opened:true}}}).knownPoi,null);
-  for (const gate of [{epilogue:false},{playing:false},{attack:'camp'},{patrolTarget:{x:1,y:1}},{target:{x:1,y:1}}]) {
+  for (const gate of [{epilogue:false},{playing:false},{patrolTarget:{x:1,y:1}},{target:{x:1,y:1}}]) {
     assert.equal(hud({...facts,...gate}).knownPoi,null);
   }
   assert.deepEqual(hud({...facts,touch:true}).knownPoi,first.knownPoi);
@@ -403,7 +325,7 @@ test('已持有铁剑或渡口已选分支时，材料提示不再重复预留',
   }
 });
 
-test('后日谈未落笔时星门方向与巡守共存，不接管主线箭头或夜潮',()=>{
+test('后日谈未落笔时星门方向与巡守共存，不接管主线箭头',()=>{
   const portal={x:player.x+TILE*3,y:player.y-TILE*3};
   const patrolTarget={x:900,y:700};
   const facts={portal,epilogue:true,valleyPending:true,patrolTarget,buildGuide:()=>null};
@@ -416,7 +338,7 @@ test('后日谈未落笔时星门方向与巡守共存，不接管主线箭头�
   }
   assert.equal(hud({...facts,player:{...player,...portal}}).valleyDirection,'附近');
   assert.equal(hud({...facts,patrolTarget:null}).valleyDirection,'东北 4 格');
-  for(const gate of [{epilogue:false},{valleyPending:false},{playing:false},{attack:'camp'},{target:portal}]){
+  for(const gate of [{epilogue:false},{valleyPending:false},{playing:false},{target:portal}]){
     const view=hud({...facts,...gate});
     assert.equal(view.valleyDirection,undefined);
     assert.equal(view.markers[0].size,2);

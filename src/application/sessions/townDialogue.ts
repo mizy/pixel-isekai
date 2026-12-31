@@ -23,9 +23,9 @@ export function createTownDialogue(
   commit: (changes: readonly Change[]) => boolean,
 ) {
   function openNpcDialogue(n: PlayState['npcs'][number]): void {
-    if(n.id==='mira' && session.pages?.drawn('bridge'))session.addToast('米拉：桥修好了！北门东边蓝顶小屋的猫一直等你。');
+    if(n.id==='mira' && session.quest.stage!==ST.WAKE && session.pages?.drawn('bridge'))session.addToast('米拉：桥修好了！北门东边蓝顶小屋的猫一直等你。');
     const { stage, kills } = session.quest;
-    const { epilogue, firstPageFinalized, fireLearned, rewriteUnlocked, tidesDefended } = session.flags;
+    const { epilogue, firstPageFinalized, fireLearned, rewriteUnlocked } = session.flags;
     if (n.id === 'aila' && dungeonSeal(stage, rewriteUnlocked) === 'study') {
       session.say(n.name, n.portrait, ['拿稳画笔。跟着我，把断开的笔画连起来。', '记起来了吗？回东边地牢，照这样补完石门的封条。'], () => {
         if (dungeonSeal(session.quest.stage, session.flags.rewriteUnlocked) !== 'study') return;
@@ -44,7 +44,6 @@ export function createTownDialogue(
       firstPageFinalized,
       fireLearned: fireLearned satisfies boolean,
       rewriteUnlocked,
-      tidesDefended,
       captured: n.id === 'aila' || (n.id === 'mira' && stage === ST.EPILOGUE && epilogue)
         ? session.capturedStrongholds().length : 0,
       coin,

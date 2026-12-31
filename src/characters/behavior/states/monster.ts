@@ -3,10 +3,10 @@ import { fieldBossTurn } from './fieldBoss';
 import { wolfTurn } from './wolf';
 import { eliteZone, wildKind, ELITE_STRIKE, type Monster, type Projectile } from '../../../data';
 import { facing } from '../../appearance/facing';
-import { offset, type Position, type Blocked } from '../../movement/step';
+import { offset, type Blocked } from '../../movement/step';
 import { remaining } from '../../status/timers';
 import { advance } from '../actions/travel';
-import { eraserIntent, monsterIntent } from '../decisions/intent';
+import { monsterIntent } from '../decisions/intent';
 import { perceive, type PlayerSight } from '../perception/range';
 import { attention } from '../scheduling/attention';
 
@@ -102,20 +102,4 @@ function decide(m: Wanderer, player: PlayerSight | null, dt: number, rng: Sample
   const step = home.distance > 3 ? advance(home, m.speed, dt, 1, 0.4) : null;
   const state = { ...timers, targetX, targetY, ...(step ? {} : { moving: false }) };
   return { state, step, hit: false } as const;
-}
-
-// 擦碰伤害先结算，随后仍可移动或转向。两次攻击共享冷却。
-export function eraserTurn(m: Actor, player: Position, anchor: Position | null, dt: number) {
-  if (m.dead || !anchor || !Number.isFinite(dt) || dt < 0) return null;
-  const target = offset(m, anchor);
-  const attackCd = remaining(m.attackCd, dt);
-  const { touch, chase, hitAnchor } = eraserIntent(target, offset(m, player), attackCd);
-  const state = touch ? { attackT: 0.35, attackCd: 1.3 } : { attackCd };
-  const step = chase ? advance(target, m.speed, dt, 1.4) : null;
-  const stop = step ? null : {
-    moving: false,
-    dir: facing(target.dx, target.dy),
-    ...(hitAnchor ? { attackT: 0.4, attackCd: 1.25 } : {}),
-  };
-  return { state, touch, step, stop, hitAnchor } as const;
 }

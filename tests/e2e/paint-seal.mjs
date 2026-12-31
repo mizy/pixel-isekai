@@ -20,7 +20,7 @@ try {
     await page.goto(server.resolvedUrls.local[0]);
     await page.waitForSelector('body[data-ready="1"]');
     // 只定位章节与人物。教学、石门交互、存档均经实际会话。
-    const stage=width===568?5:width===844?6:7;
+    const stage=width===568?5:6;
     await page.evaluate(stage=>{
       const g=window.__pixelIsekai.game;
       g.debugNewGame(2,true); g.debugPlay(); g.fadeIn=0; g.debugSetStage(stage);
@@ -28,7 +28,7 @@ try {
     const read=()=>page.evaluate(()=>{
       const g=window.__pixelIsekai.game;
       return [g.quest.stage,g.flags.rewriteUnlocked,g.capturedStrongholds().length,
-        g.flags.tidesDefended,g.items.scroll,g.inDungeon,g.questView().title];
+        g.items.scroll,g.inDungeon,g.questView().title];
     });
     async function finish(){
       await page.waitForFunction(()=>window.__pixelIsekai.game.mode==='dialogue',null,{timeout:3000});
@@ -47,20 +47,20 @@ try {
       await finish();
     }
     await door();
-    assert.deepEqual((await read()).slice(0,6),[stage,false,0,0,0,false]);
+    assert.deepEqual((await read()).slice(0,5),[stage,false,0,0,false]);
     await page.evaluate(()=>window.__pixelIsekai.game.debugTalk('aila'));
     await finish();
     const scroll=stage===5?1:0;
     const taught=await read();
-    assert.deepEqual(taught,[Math.max(stage,6),true,0,0,scroll,false,'补全封条']);
+    assert.deepEqual(taught,[Math.max(stage,6),true,0,scroll,false,'补全封条']);
     await door();
     const entered=await read();
-    assert.deepEqual(entered,[8,true,0,0,scroll,true,'地牢深处']);
+    assert.deepEqual(entered,[8,true,0,scroll,true,'地牢深处']);
     await page.reload();
     await page.waitForSelector('body[data-ready="1"]');
     assert.ok(await page.evaluate(()=>window.__pixelIsekai.game.debugLoadSlot(2)));
     const loaded=await read();
-    assert.deepEqual(loaded,[8,true,0,0,scroll,false,'地牢深处']);
+    assert.deepEqual(loaded,[8,true,0,scroll,false,'地牢深处']);
     await page.waitForTimeout(950);
     await door();
     assert.deepEqual(await read(),entered);

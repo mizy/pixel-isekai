@@ -9,11 +9,11 @@ const {FOREST_WATCHPOST:p,WATCHPOST_PROTECTION,WATCHPOST_TRAILS,placeForestWatch
 const {forestWatchpostJob}=await load('src/world/generation/forest-watchpost-art.ts');
 const {forestCampCells,createForestCampGroundPainter}=await load('src/world/generation/forest-camp-ground.ts');
 const {tileCollision}=await load('src/world/collision/tiles.ts');
-const {STRONGHOLD_BY_ID,strongholdAnchorPos,TIDE_WAVE_COUNT}=await load('src/data/index.ts');
+const {STRONGHOLD_BY_ID,strongholdAnchorPos}=await load('src/data/index.ts');
 const {nearbySaveLanding}=await load('src/application/sessions/saveLanding.ts');
 const w=worldLayout('full'),c=n=>n*16+8,free=(x,z,q=w)=>!q.query.circleBlocked(c(x),c(z),6);
 const a=strongholdAnchorPos(STRONGHOLD_BY_ID.camp);
-test('real small hut across three town layouts, outside full tide search and no new interactable',()=>{
+test('real small hut across three town layouts, outside full anchor area and no new interactable',()=>{
  for(const mode of ['full','streets','base']){
   const q=mode==='full'?w:worldLayout(mode),b=q.buildings.filter(isForestWatchpost);
   assert.equal(b.length,1);assert.equal(b[0].doorY,193*16);
@@ -28,7 +28,7 @@ test('real small hut across three town layouts, outside full tide search and no 
  const dx=Math.max(p.tx*16-a.x,0,a.x-(p.tx+p.tw)*16),dy=Math.max(p.tz*16-a.y,0,a.y-(p.tz+p.th)*16);
  assert.ok(Math.hypot(dx,dy)>WATCHPOST_PROTECTION);
 });
-test('candidate preserves exact collision at every sampled point in full tide-search footprint and direct inward lanes',()=>{
+test('candidate preserves exact collision at every sampled point in full anchor footprint and direct inward lanes',()=>{
  // Existing center samples recover the immutable original solid grid;
  // only the authored 12-cell footprint is reverted for this independent oracle.
  const solid=new Uint8Array(NS**2);
@@ -47,7 +47,7 @@ test('candidate preserves exact collision at every sampled point in full tide-se
   }
   return{x,y};
  };
- for(const count of Object.values(TIDE_WAVE_COUNT))for(let i=0;i<count;i++){
+ for(const count of [2, 3])for(let i=0;i<count;i++){
   const ang=i/count*Math.PI*2+.6,x=a.x+Math.cos(ang)*84,y=a.y+Math.sin(ang)*78;
   const pos=open(w.query,x,y);
   assert.deepEqual(pos,open(prior,x,y));

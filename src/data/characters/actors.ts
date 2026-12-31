@@ -22,8 +22,6 @@ export interface StrongholdSave {
   anchorLevel: number;
   /** 下一次产出墨/金币的绝对游戏小时 */
   nextYieldAbs: number;
-  /** 上一次夜潮的绝对游戏小时（用于轮换目标） */
-  lastTideAbs: number;
   /** 补给点可再次使用的绝对游戏小时 */
   supplyReadyAbs: number;
 }
@@ -74,7 +72,7 @@ export interface Npc extends AnimState {
 }
 
 export type MonsterKind = WildKind | 'forest_wolf' | 'slime' | 'goblin' | 'eraser' | 'goblin_king';
-export type MonsterRole = 'normal' | 'guard' | 'tide' | 'dungeon' | 'summon' | 'boss';
+export type MonsterRole = 'normal' | 'guard' | 'dungeon' | 'summon' | 'boss';
 export type BossMove = 'slam' | 'volley' | 'summon' | 'charge' | null;
 
 export type FieldBoss = 'faceless_puppet' | 'chroma_devourer' | 'unfinished_self' | 'broken_thread_knight' | 'slime_king' | 'stone_guardian' | 'moon_water_demon';
@@ -108,9 +106,9 @@ export interface Monster extends AnimState {
   idleT: number;
   targetX: number;
   targetY: number;
-  /** 角色：普通魔物 / 据点守卫 / 夜潮擦除团 / 地牢 / Boss 本体 / Boss 召唤 */
+  /** 角色：普通魔物 / 据点守卫 / 地牢 / Boss 本体 / Boss 召唤 */
   role?: MonsterRole;
-  /** 关联的据点 id（守卫 / 擦除团） */
+  /** 关联的据点 id（守卫） */
   strongholdId?: string;
   /** 精英 / 头目标记（渲染名牌与血条颜色） */
   elite?: boolean;
@@ -177,6 +175,12 @@ export interface Toast {
 }
 
 export interface DialogueLine {
+  readonly lesson?: Readonly<{
+    title: string;
+    duration: number;
+    focus: 'master' | 'pupil' | 'both';
+    cuts: readonly (readonly [who:'master'|'pupil', stage:0|1|2, start:number, duration:number, stumble?:boolean])[];
+  }>;
   speaker: string;
   portrait: number;
   text: string;

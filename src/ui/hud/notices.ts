@@ -76,7 +76,7 @@ export function bossLabels({ name, phase }: Readonly<{ name: string; phase: numb
 
 const key = (s: string) => s.replace(/\s+/gu, '');
 function priority(s: string) {
-  if (/夜潮|擦除团|首领|boss|阶段|狂暴|重砸|冲锋|弹幕/i.test(s)) return 2;
+  if (/首领|boss|阶段|狂暴|重砸|冲锋|弹幕/i.test(s)) return 2;
   return /剧情|主线|定稿|「|……/.test(s) ? 1 : 0;
 }
 

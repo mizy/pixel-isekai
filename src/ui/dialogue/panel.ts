@@ -8,7 +8,7 @@ import { COLOR } from '../../data';
 import { drawCastPortrait, drawInnerBox, drawPanel, drawText, textWidth, wrapText } from '../components/paint';
 
 // ---------- 对话框（80×80 高清头像 + 12px 正文） ----------
-export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: DialogueState, time: number, touch = false): void {
+export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: DialogueState, time: number, touch = false, playback: 'manual'|'auto'='manual'): void {
   const line = dlg.lines[dlg.index];
   if (!line) return;
   const x = 8;
@@ -80,6 +80,10 @@ export function drawDialogue(ctx: CanvasRenderingContext2D, a: Assets, dlg: Dial
     remaining -= l.length;
     drawText(ctx, show, textX, ly, fs, COLOR.text, 'left', 600);
     ly += lh;
+  }
+  if(playback==='auto'){
+    drawText(ctx,'自动播放',x+w-12,y+7,10,COLOR.textDim,'right',500);
+    return;
   }
   // 继续指示
   const done = visible.length >= line.text.length;

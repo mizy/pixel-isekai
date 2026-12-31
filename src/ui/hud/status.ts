@@ -99,19 +99,6 @@ function drawTouchHud(
     drawNearby(ctx, d, time);
     ctx.restore();
   }
-  // 夜潮警示：只在夜潮时出现在顶部中央
-  if (d.tideAlert) {
-    const blink = Math.floor(time * 4) % 2 === 0;
-    // Use the gap between the left status bars and right minimap; no extra floating panel.
-    const tideCenter = 242;
-    drawPanel(ctx, a.panel, 162, 6, 160, 65);
-    ctx.fillStyle = blink ? 'rgba(255,107,107,0.3)' : 'rgba(255,107,107,0.12)';
-    ctx.fillRect(164, 10, 156, 14);
-    drawText(ctx, d.tideLine, tideCenter, 11, 11, '#ffd0d0', 'center', 700, false);
-    drawText(ctx, d.strongholdLine, tideCenter, 26, 11, COLOR.text, 'center', 600, false);
-    if (d.tideDirection) drawText(ctx, d.tideDirection, tideCenter, 40, 10, COLOR.text, 'center', 700, false);
-    if (d.tideRisk) drawText(ctx, d.tideRisk, tideCenter, 53, 11, '#ffe4a3', 'center', 600, false);
-  }
 
   // 交互提示（紧凑）
   if (d.prompt) {
@@ -141,13 +128,10 @@ export function drawHud(
     return;
   }
   drawVitals(ctx, a, d, d.portraitIndex ?? 0);
-  if (d.navigation && (d.captured > 0 || d.tideAlert || d.ink > 0)) {
-    plaque(ctx, 6, 67, 166, d.tideAlert ? 67 : 43);
+  if (d.navigation && (d.captured > 0 || d.ink > 0)) {
+    plaque(ctx, 6, 67, 166, 31);
     drawText(ctx, d.territoryLine, 13, 72, 9, COLOR.gold, 'left', 700, false);
-    drawText(ctx, d.tideLine, 13, 84, 9, d.tideAlert ? '#ff9f92' : COLOR.text, 'left', 700, false);
-    drawText(ctx, d.strongholdLine, 13, 96, 9, COLOR.textDim, 'left', 500, false);
-    if (d.tideAlert && d.tideDirection) drawText(ctx, d.tideDirection, 13, 108, 9, COLOR.text, 'left', 700, false);
-    if (d.tideAlert && d.tideRisk) drawText(ctx, d.tideRisk, 13, 120, 9, '#ffe4a3', 'left', 600, false);
+    drawText(ctx, d.strongholdLine, 13, 84, 9, COLOR.textDim, 'left', 500, false);
   }
   if (d.mapVisible ?? d.navigation) {
     drawNearby(ctx, d, time);
@@ -182,7 +166,7 @@ export function drawHud(
     ctx.fillRect(0, 246, W, 1);
     drawText(
       ctx,
-      'WASD 移动 · Shift 疾行 · J 普攻 · K/L/U 技能 · F 画笔 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
+      'WASD 跑步 · Shift 慢走 · J 普攻 · K/L/U 技能 · F 画笔 · H 药水 · E 交互 · B 行囊 · Esc 暂停',
       8,
       253,
       10,

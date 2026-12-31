@@ -7,7 +7,7 @@ export interface FramePose {
   readonly customClip?: MotionTime;
   weapon?: WeaponId;
   /** Optional iron-sword choreography. Omit to keep the original strike tracks. */
-  readonly swordForm?: 'crescent';
+  readonly swordForm?: 'crescent' | 'stumble';
   starStaff?: 'fire'|'ice';
   clothing?: import('../../data').ClothingLook;
   // Render-only overrides, in production atlas pixels. Omitted parts keep their base art.

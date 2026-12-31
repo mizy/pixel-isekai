@@ -168,7 +168,7 @@ export function createValleyEncounter(session:ReturnType<typeof valleyEncounterP
       present(()=>session.burst(monster.x,monster.y-10,'#b4acce',10));
       return true;
     }
-    // No first-page quest, tide, XP, creature/elite drops, or repeatable income.
+    // No first-page quest, XP, creature/elite drops, or repeatable income.
     if(session.pages.defeatValleyGuard()){
       const reward=session.grantReward({coin:VALLEY_GUARD.coin,ink:VALLEY_GUARD.ink});
       session.saveNow(); // mark and actual one-time payout enter the same stable snapshot

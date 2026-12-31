@@ -16,7 +16,6 @@ type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[Active
 
 export type InventoryFacts = EquipmentFacts &
   Readonly<{
-    ownsIronSword?: boolean;
     current?: InventoryView['current'];
     choices?: InventoryView['choices'];
     choice?: number;
@@ -74,18 +73,14 @@ export function inventorySkillRow(
   };
 }
 
-function earDescription({ items, ownsIronSword, side }: InventoryFacts) {
-  const sword = ownsIronSword ? 0 : RECIPE_COSTS.forge.iron_sword.ear;
+function earDescription({ items, side }: InventoryFacts) {
   const stone = ['stone', 'light', 'engraved', 'lit'].includes(side) ? 0 : RECIPE_COSTS.story.stone.ear;
-  const short = sword + stone - items.ear;
-  const uses = [sword && `锻铁剑需 ${sword} 耳`, stone && `刻名碑需 ${stone} 耳`].filter(Boolean);
   const lines = ['东林、西北遗迹的哥布林掉落'];
-  if (uses.length) {
-    lines.push(uses.join('，'));
-    const goal = uses.length === 2 ? '两件都做' : '';
-    lines.push(short > 0 ? goal + '还差 ' + short + ' 耳' : '所需的耳已备齐');
+  if (stone) {
+    lines.push('刻名碑需 ' + stone + ' 耳');
+    lines.push(items.ear < stone ? '还差 ' + (stone-items.ear) + ' 耳' : '所需的耳已备齐');
   }
-  lines.push('强化长枪、修锚或卖 ' + SELL_PRICES.ear + ' 金');
+  lines.push('强化铁剑、长枪、修锚或卖 ' + SELL_PRICES.ear + ' 金');
   return lines.join('\n');
 }
 
@@ -105,7 +100,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       desc: p.hp >= p.maxHp ? '生命已满' : '使用 / H · 回复 40 生命',
     },
     { name: '金币', icon: 3, count: facts.items.coin, desc: '通用货币 · 置办行头 / 行商买药水' },
-    { name: '墨', icon: 1, count: facts.items.ink, desc: '落墨 / 加固 / 委托与守夜所得' },
+    { name: '墨', icon: 1, count: facts.items.ink, desc: '落墨 / 加固 / 委托与清怪所得' },
     ...(facts.hasOutfit
       ? [
           outfitId === 'civil'
@@ -131,13 +126,13 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       name: '月光草',
       icon: 7,
       count: facts.items.herb,
-      desc: `药园 · 炼药、双刃或卖${SELL_PRICES.herb}金`,
+      desc: `药园 · 炼药、强化双刃或卖${SELL_PRICES.herb}金`,
     },
     {
       name: '史莱姆凝胶',
       icon: 8,
       count: facts.items.gel,
-      desc: `史莱姆或分解长枪 · 锻造、修锚或卖${SELL_PRICES.gel}金`,
+      desc: `史莱姆或分解长枪 · 强化、修锚或卖${SELL_PRICES.gel}金`,
     },
     {
       name: '哥布林耳',

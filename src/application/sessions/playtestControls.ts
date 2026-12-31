@@ -17,15 +17,15 @@ import { SKIP_RECT } from '../../scenes';
 import { MAX_STAGE, RECAPTURE_STAGE } from './rules';
 
 export const playtestControlsPort = sessionPort(
-  ['quest', 'day', 'slots', 'tide', 'camera', 'conversation', 'entities', 'lockTarget', 'motion',
+  ['quest', 'day', 'slots', 'camera', 'conversation', 'entities', 'lockTarget', 'motion',
     'player', 'npcs', 'inDungeon', 'dungeon', 'rng', 'gear', 'worldClock', 'panelTab', 'focus',
     'pauseSel', 'inventory', 'quests', 'progression', 'strongholds', 'story', 'monsters',
     'createMonster', 'interactables', 'cam', 'startNewGame', 'loadSlot', 'openSlots',
     'activeSlot', 'saveNow', 'finishPrologue', 'vitals', 'items', 'collectSave',
-    'capturedStrongholds', 'importSaveText', 'nextTideAbsTime', 'startTide',
-    'captureStronghold', 'interact', 'exitDungeon', 'onBossDefeated', 'resolveTide',
+    'capturedStrongholds', 'importSaveText',
+    'captureStronghold', 'interact', 'exitDungeon', 'onBossDefeated',
     'grantReward', 'openNpcDialogue', 'enterDungeon', 'startRun', 'jump', 'startJump', 'armJumpAttack', 'cancelJump'],
-  ['nextTideAbs', 'anchorId', 'mode', 'debugCamPos'],
+  ['anchorId', 'mode', 'debugCamPos'],
 );
 
 export function createPlaytestControls(
@@ -139,7 +139,6 @@ export function createPlaytestControls(
 
   function debugSetDayHour(day: number, hour: number): void {
     session.worldClock.set(day,hour);
-    session.nextTideAbs = session.nextTideAbsTime();
   }
 
   function debugGrantInk(n: number): void {
@@ -148,17 +147,6 @@ export function createPlaytestControls(
 
   function debugGrantPoints(n: number): void {
     session.progression.grantPoints(n);
-  }
-
-  function debugTideNow(): boolean {
-    if (session.capturedStrongholds().length === 0) return false;
-    if (session.tide.active) session.resolveTide(false);
-    session.startTide();
-    return session.tide.active;
-  }
-
-  function debugResolveTide(defended = true): void {
-    if (session.tide.active) session.resolveTide(defended);
   }
 
   function debugCapture(id: StrongholdId): boolean {
@@ -292,8 +280,6 @@ export function createPlaytestControls(
     debugSetDayHour,
     debugGrantInk,
     debugGrantPoints,
-    debugTideNow,
-    debugResolveTide,
     debugCapture,
     debugEnterDungeon,
     debugExitDungeon,

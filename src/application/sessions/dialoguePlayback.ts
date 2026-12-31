@@ -26,10 +26,16 @@ export function createDialoguePlayback(
   function updateDialogue(dt: number): void {
     if (session.mode !== 'dialogue') return;
     session.updateWorldAmbient(dt);
-    if (!session.conversation.read()) {
+    const dialogue = session.conversation.read();
+    if (!dialogue) {
       session.mode = 'play';
       return;
     }
+    const lesson = dialogue.lines[dialogue.index]?.lesson;
+    if (lesson?.cuts.some(([, , start, duration]) => {
+      const hit = start + duration / 2;
+      return dialogue.charT < hit && dialogue.charT + dt >= hit;
+    })) present(() => session.audio.play('slash'));
     const intent = dialogueIntent((key) => session.pressed(key), () => !!session.input.takeClick());
     const next = session.conversation.advance(dt, intent);
     if (!next) return;

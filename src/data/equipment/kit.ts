@@ -7,7 +7,7 @@ export type KitStyle = typeof KIT_STYLES[number];
 export type KitItem = Readonly<{slot:number; style:KitStyle; traits:ForgeTraits; rank:number; locked?:true}>;
 export type Kit = Readonly<{items:readonly KitItem[]; marks:number; armor?:number; ring?:number}>;
 export const EMPTY_KIT: Kit = Object.freeze({items:Object.freeze([]),marks:0});
-export const KIT_COST = Object.freeze({craft:8, upgrade:6, gel:2, salvage:1, markLimit:999});
+export const KIT_COST = Object.freeze({upgrade:6, salvage:1, markLimit:999});
 // Stable IDs for independent clothes. The old kit style and save slots stay readable.
 export const garments = Object.freeze({
   银鬃甲: Object.freeze({ id:'silver-coat', slot:'coat', tone:'silver', name:'银鬃衣' }),
@@ -76,7 +76,7 @@ export function kitBonus(kit:Kit=EMPTY_KIT){
     if(item.slot!==kit.armor&&item.slot!==kit.ring)continue;
     const v=kitPiece(item);
     attack+=v.attack; guard+=v.guard; spell+=v.spell; mana+=v.mana;
-    if(item.style.startsWith('银鬃'))silver++;else ember++;
+    if(garments[item.style].tone==='silver')silver++;else if(garments[item.style].tone==='ember')ember++;
   }
   if(silver===2)attack+=2;
   if(ember===2)spell+=3;
@@ -106,10 +106,9 @@ export function polish(t:ForgeTraits,sample:number):ForgeTraits {
   return Object.freeze(options[Math.floor(sample*options.length)]??{...t,haste:10});
 }
 
-export type KitAction = ReforgeAction|'reforge'|'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon'|KitStyle;
+export type KitAction = ReforgeAction|'reforge'|'saveA'|'saveB'|'useA'|'useB'|'temper'|import('./hunt').HuntTune|'wear'|'lock'|'salvage'|'upgrade'|'polish'|'weapon';
 export function kitCost(action:KitAction){
   if(isReforgeAction(action))return REFORGE_COST;
-  const craft=KIT_STYLES.some(s=>s===action);
-  return {coin:craft?KIT_COST.craft:action==='upgrade'||action==='temper'?KIT_COST.upgrade:0,
-    gel:craft?KIT_COST.gel:action==='upgrade'||action==='temper'?1:action==='salvage'?-KIT_COST.salvage:0};
+  return {coin:action==='upgrade'||action==='temper'?KIT_COST.upgrade:0,
+    gel:action==='upgrade'||action==='temper'?1:action==='salvage'?-KIT_COST.salvage:0};
 }

@@ -293,7 +293,7 @@ export function createActorPainting(
       starStaff:session.starStaff,
       clothing:clothingLook(session.equipment?.kit),
       time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,castFrame,
-      sprint: session.player.moving && (session.down('shift') || session.input.isSprinting()),
+      sprint: session.player.moving && session.input.isSprinting(),
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,
       aimAngle: session.dash ? Math.atan2(session.dash.vy, session.dash.vx) : session.attackAim,
       dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,

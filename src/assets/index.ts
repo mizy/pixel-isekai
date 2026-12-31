@@ -1,4 +1,7 @@
+export { default as lessonMotion } from './atlases/sword-lesson.json';
 export * from './loading/art';
+export { default as guildMotions } from './atlases/guild.json';
+export { default as arrivalMotion } from './atlases/arrival.json';
 export { default as actorProduction } from './atlases/production.json';
 export { loadRoom, type RoomSource, type RoomSources } from './loading/room';
 export type {CreatureRig,CreatureSkin} from './atlases/creature-model';

@@ -129,7 +129,6 @@ export async function playSaves({
           stability: 0,
           anchorLevel: 1,
           nextYieldAbs: 0,
-          lastTideAbs: -999,
           supplyReadyAbs: 0,
         },
         pond: {
@@ -137,7 +136,6 @@ export async function playSaves({
           stability: 0,
           anchorLevel: 1,
           nextYieldAbs: 0,
-          lastTideAbs: -999,
           supplyReadyAbs: 0,
         },
         ruins: {
@@ -145,7 +143,6 @@ export async function playSaves({
           stability: 0,
           anchorLevel: 1,
           nextYieldAbs: 0,
-          lastTideAbs: -999,
           supplyReadyAbs: 0,
         },
         gate: {
@@ -153,12 +150,9 @@ export async function playSaves({
           stability: 0,
           anchorLevel: 1,
           nextYieldAbs: 0,
-          lastTideAbs: -999,
           supplyReadyAbs: 0,
         },
       },
-      tide: { active: false, strongholdId: null, timeLeft: 0, waveTotal: 0, waveLeft: 0, damaged: false },
-      nextTideAbs: 21,
       flags: {
         firstKill: true,
         firstRespawnSeen: true,
@@ -169,8 +163,6 @@ export async function playSaves({
         firstPageFinalized: false,
         endingSeen: false,
         epilogue: false,
-        tidesDefended: 0,
-        tidesFailed: 0,
         strongholdsLost: 0,
       },
     };
@@ -397,13 +389,12 @@ export async function playSaves({
     return {
       guide: g.buildGuide(),
       stage: g.quest.stage,
-      tideFn: typeof g.debugTideNow,
       captured: g.capturedStrongholds().length,
     };
   });
   check(
-    'epilogue free play: no forced guide, can trigger tide again',
-    post.guide === null && post.captured === 2 && post.tideFn === 'function',
+    'epilogue free play: no forced guide',
+    post.guide === null && post.captured === 2,
     post,
   );
 
@@ -451,8 +442,6 @@ export async function playSaves({
     anchorLevels: Object.fromEntries(
       Object.entries(finalSave.strongholds).map(([k, v]) => [k, v.anchorLevel]),
     ),
-    tide: finalSave.tide,
-    nextTideAbs: finalSave.nextTideAbs,
     day: finalSave.day,
     hours: Number(finalSave.hours.toFixed(2)),
   };

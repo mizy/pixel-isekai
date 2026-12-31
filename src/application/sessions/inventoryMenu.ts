@@ -123,7 +123,7 @@ export function createInventoryMenu(
             const payment=session.inventory.prepare(items);
             if(!payment.valid())return session.setPanelMsg(gel<0?'凝胶已满，已保留衣裤':'金币或凝胶不足');
             const roll=isReforgeAction(action)?gear.kitView(0).reforge.find(o=>o.action===action):undefined;
-            const error=gear.workOnKit(action,session.rng.forge,intent.marked);
+            const error=gear.workOnKit(action,session.rng.forge);
             if(error)return session.setPanelMsg(error);
             payment.apply();
             if(!saveEquipment()){
@@ -296,14 +296,14 @@ export function createInventoryMenu(
             {
               speaker: '旧卷轴',
               portrait: 12,
-              text: '石门的「开」字缺一竖。用「像素改写」补全它，或在两枚墨锚落墨后守夜一次。',
+              text: '石门的「开」字缺一竖。用「像素改写」补全它，或在两枚墨锚落墨。',
             },
             { speaker: '旧卷轴', portrait: 12, text: '（背面似乎还有一行字，被墨迹盖住了。）' },
           ],
       () => {
         session.audio.play('scroll');
         session.addToast(
-          ended ? '旧卷轴背面：第 0 笔 · 把它画完。' : '旧卷轴已阅毕 · 画术补笔或墨锚守夜',
+          ended ? '旧卷轴背面：第 0 笔 · 把它画完。' : '旧卷轴已阅毕 · 画术补笔或两锚落墨',
           COLOR.cyan,
         );
       },

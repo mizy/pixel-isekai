@@ -78,7 +78,7 @@ export function drawDungeonHud(
   if (!d.boss) {
     plaque(ctx, 180, 6, 120, 31);
     drawText(ctx, d.regionName + ' · ' + d.roomName, 240, 10, 10, COLOR.gold, 'center', 700, false);
-    drawText(ctx, '地牢内时间与夜潮暂停', 240, 23, 8, '#c6cde6', 'center', 500, false);
+    drawText(ctx, '地牢内时间暂停', 240, 23, 8, '#c6cde6', 'center', 500, false);
   }
 
   // v1.6：左下武器/连段 + 3 技能槽

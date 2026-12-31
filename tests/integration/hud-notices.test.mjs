@@ -47,13 +47,13 @@ test('心声和提示去重只匹配完整文本，过期项不占位，重复�
   safe(items, [rect(0, 200, 480, 28), rect(166, 94, 172, 86)]);
 });
 
-test('触屏夜潮留出顶部预警和小地图，告警先于拾取，屏幕边缘角色也受保护', () => {
-  const tide = '夜潮！镇北 · 10秒';
-  const warning = '夜潮！镇北 · 9秒';
-  const items = view({ scene: 'map', touch: true, visibleText: [tide], hero: { x: 78, y: 92 },
-    toasts: [toast(tide), toast(warning), ...Array.from({ length: 6 }, (_, i) => toast('凝胶 +' + i))] });
+test('触屏首领留出顶部预警和小地图，告警先于拾取，屏幕边缘角色也受保护', () => {
+  const warningShown = '首领！镇北 · 10秒';
+  const warning = '首领！镇北 · 9秒';
+  const items = view({ scene: 'map', touch: true, visibleText: [warningShown], hero: { x: 78, y: 92 },
+    toasts: [toast(warningShown), toast(warning), ...Array.from({ length: 6 }, (_, i) => toast('凝胶 +' + i))] });
   assert.equal(content(items[0]), warning);
-  assert.ok(!items.map(content).includes(tide));
+  assert.ok(!items.map(content).includes(warningShown));
   safe(items, [rect(0, 0, 480, 44), rect(378, 6, 96, 112), rect(46, 52, 64, 64),
     rect(166, 94, 172, 86), rect(0, 180, 480, 90)]);
 });

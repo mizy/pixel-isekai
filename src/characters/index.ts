@@ -1,5 +1,5 @@
 export { createCharacters } from './health/roster';
-export { spawnMonster, TIDE_WAVE_HP } from './monsters/spawn';
+export { spawnMonster } from './monsters/spawn';
 export { createMonsterRoster, MONSTER_NUMERIC_FIELDS } from './monsters/roster';
 export type {
   MonsterDamageReceipt,
@@ -15,7 +15,7 @@ export {
 } from './health/vitals';
 export { createActivitySchedule } from './behavior/scheduling/attention';
 export { createDecisionBatch } from './behavior/decisions/batch';
-export { monsterTurn, eraserTurn } from './behavior/states/monster';
+export { monsterTurn } from './behavior/states/monster';
 export { monsterStride, type MonsterStep } from './behavior/actions/travel';
 export { npcDestination, npcTurn, npcStride, type NpcRoute } from './npcs/routine';
 export { playerStep, playerStride } from './movement/step';

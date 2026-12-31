@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { runnerImport } from 'vite';
 
 const {
-  monsterTurn, monsterStride, eraserTurn, spawnMonster, npcDestination, npcTurn, npcStride,
+  monsterTurn, monsterStride, spawnMonster, npcDestination, npcTurn, npcStride,
   playerStep, playerStride, playerTimers,
 } = (await runnerImport(resolve('src/characters/index.ts'), { configFile: false })).module;
 
@@ -12,7 +12,7 @@ const unused = () => assert.fail('unexpected sampling or collision query');
 const quiet = { behavior: unused, effects: unused };
 function enemy(kind = 'slime', overrides = {}) {
   const rng = { behavior: () => 0, effects: () => 0 };
-  return Object.freeze(spawnMonster(rng, kind, 0, 0, kind === 'eraser' ? 'tide' : 'normal', {
+  return Object.freeze(spawnMonster(rng, kind, 0, 0, 'normal', {
     speed: 20, aggroR: 60, idleT: 1, ...overrides,
   }));
 }
@@ -64,24 +64,6 @@ test('far scene ticks every step, samples only at expiry and retains the old blo
   assert.equal(free.step.vx, 4);
 });
 
-test('night tide rejects lost anchors, shares attack cooldown and moves even after contact', () => {
-  const m = enemy('eraser');
-  const near = { x: 0, y: 14 };
-  const anchor = { x: 22, y: 0 };
-  assert.equal(eraserTurn(m, near, null, 0.5), null);
-  const touch = eraserTurn(m, near, anchor, 0.5);
-  assert.deepEqual(touch.state, { attackT: 0.35, attackCd: 1.3 });
-  assert.equal(touch.hitAnchor, false);
-  assert.equal(touch.stop.dir, 'right');
-  const chase = eraserTurn(m, near, { x: 23, y: 0 }, 0.5);
-  assert.equal(chase.touch, true);
-  assert.deepEqual(chase.step, { vx: 10, vy: 0, radius: 4.5, animation: 0.7 });
-  const strike = eraserTurn(m, player, anchor, 0.5);
-  assert.equal(strike.hitAnchor, true);
-  assert.equal(strike.stop.attackCd, 1.25);
-  assert.equal(eraserTurn({ ...m, ...strike.stop }, player, anchor, 0.5).hitAnchor, false);
-});
-
 const npc = Object.freeze({
   x: 0, y: 0, homeX: 1, homeY: 2, range: 20, targetX: 10, targetY: 0, wander: true,
   speed: 18, hurtT: 0.3, flashT: 1, waitT: 0,
@@ -122,15 +104,24 @@ test('arrival samples before route override, overnight and alternating schedules
   assert.equal(samples, 23);
 });
 
-test('stick dead zone, walking range and outer ring select stop, walk and run', async () => {
+test('stick runs beyond the dead zone and Shift walks for keyboard and virtual input', async () => {
   const { Input } = (await runnerImport(resolve('src/input/index.ts'), { configFile: false })).module;
   const input = Input();
-  for (const [tilt, speed] of [[0.1, 0], [0.22, 24], [0.5, 24], [0.89, 24], [0.9, 48], [1, 48], [0, 0]]) {
+  for (const [tilt, speed] of [[0.1, 0], [0.22, 48], [0.5, 48], [0.89, 48], [0.9, 48], [1, 48], [0, 0]]) {
     input.setAxis(tilt, 0);
     const { x, y } = input.axis();
     const mod = { sprint: input.isSprinting(), boots: 0, stepBonus: 0, attacking: false };
     assert.equal(playerStep(x, y, mod, 1)?.vx ?? 0, speed);
+    input.pressVirtual('shift');
+    assert.equal(playerStep(x, y, { ...mod, sprint: input.isSprinting() }, 1)?.vx ?? 0, speed / 2);
+    input.releaseVirtual('shift');
   }
+  input.pressVirtual('d');
+  assert.equal(input.isSprinting(), true);
+  input.pressVirtual('shift');
+  assert.equal(input.isSprinting(), false);
+  input.releaseVirtual('shift');
+  assert.equal(input.isSprinting(), true);
 });
 
 test('two speeds, diagonal normalization, collision and expiry of player effects', () => {

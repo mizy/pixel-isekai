@@ -4,8 +4,6 @@ const PREVENT = Object.freeze(['arrowup', 'arrowdown', 'arrowleft', 'arrowright'
 
 /** 触屏摇杆：小于该值的偏移视为居中 */
 const DEADZONE = 0.22;
-/** 推到底超过该值触发疾行 */
-const SPRINT_THRESHOLD = 0.9;
 
 function normalize(e: KeyboardEvent): string {
   const k = e.key.toLowerCase();
@@ -105,7 +103,8 @@ export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () =>
       return { x: this.axisX, y: this.axisY, mag: Math.hypot(this.axisX, this.axisY) };
     },
     isSprinting(): boolean {
-      return Math.hypot(this.axisX, this.axisY) >= SPRINT_THRESHOLD;
+      // Movement and animation share the same gait, including virtual input.
+      return !this.isDown('shift');
     },
     isDown(k: string): boolean {
       return (k === 'j' && pointer.attacking()) || this.down.has(k) || this.virtualDown.has(k);

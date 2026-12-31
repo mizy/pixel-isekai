@@ -97,12 +97,17 @@ test('row reuse, disposal and arena invalidation isolate commands, retained poin
   assert.throws(() => c.reset(spawn));
 });
 
-test('a second of walking then running changes cadence without resetting the phase', t => {
+test('Shift walks, releasing it resumes default running without resetting the phase', async t => {
+  const { Input } = await load('input/index');
   const g = game(t);
+  const input = Input();
+  g.input = input;
+  g.down = key => input.isDown(key);
+  input.pressVirtual('d', 'shift');
   for (let i = 0; i < 60; i++) g.movePlayer(1 / 60);
   assert.ok(Math.abs(g.player.x - spawn.x - 24) < 0.001);
   assert.ok(Math.abs(g.player.animT - 24 / 26) < 0.001);
-  g.down = key => key === 'd' || key === 'shift';
+  input.releaseVirtual('shift');
   for (let i = 0; i < 60; i++) g.movePlayer(1 / 60);
   assert.ok(Math.abs(g.player.x - spawn.x - 72) < 0.001);
   assert.ok(Math.abs(g.player.animT - 24 / 26 - 48 / 32) < 0.001);

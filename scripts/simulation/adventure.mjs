@@ -36,13 +36,13 @@ function assets() {
     ),
   };
 }
-export function withAdventure(text, seed, run) {
+export function withAdventure(text, seed, run, cue) {
   if ('document' in globalThis || 'window' in globalThis) throw Error('Use an isolated Node process');
   let trial;
   try {
     globalThis.document = { createElement: surface };
     globalThis.window = { document: globalThis.document };
-    trial = createAdventureTrial(text, seed, assets(), surface().getContext());
+    trial = createAdventureTrial(text, seed, assets(), surface().getContext(), cue);
     return run(trial);
   } finally {
     try {

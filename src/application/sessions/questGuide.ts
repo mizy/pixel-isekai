@@ -5,7 +5,7 @@ import { questGuideView, type QuestGuide } from '../../ui';
 
 
 export const questGuidePort = sessionPort(
-  ['pages','quest', 'valley', 'tide', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
+  ['pages','quest', 'valley', 'viewX', 'viewY', 'viewW', 'viewH', 'player', 'npcs', 'portrait',
     'equipment', 'flags', 'hasAdventurerOutfit', 'strongholds', 'monsters', 'items',
     'capturedStrongholds', 'nearestAnchorPos', 'questTargetPos'],
   [],
@@ -21,8 +21,6 @@ export function createQuestGuide(
       hasSword: Boolean(session.equipment.sword),
       hasOutfit: session.hasAdventurerOutfit(),
       hasFireball: session.flags.fireLearned,
-      tidesDefended: session.flags.tidesDefended,
-      activeTide: session.tide.active ? session.tide.strongholdId ?? null : null,
     };
   }
 
@@ -32,10 +30,6 @@ export function createQuestGuide(
       player: session.player,
       npcs: session.npcs,
       monsters: session.monsters,
-      captured: session.capturedStrongholds().map((id) => ({
-        id,
-        lastTideAbs: session.strongholds[id]!.lastTideAbs,
-      })),
       nearestAnchor: () => session.nearestAnchorPos(true),
     });
   }
@@ -46,7 +40,6 @@ export function createQuestGuide(
       stage: session.quest.stage, epilogue: session.flags.epilogue,
       rewarded: session.flags.anchorPatrolRewarded, player: session.player,
       captured: session.capturedStrongholds(), mira: session.npcs.find(n => n.id === 'mira') ?? null,
-      tidesDefended: session.flags.tidesDefended, strongholdsLost: session.flags.strongholdsLost,
     });
   }
 
@@ -85,7 +78,6 @@ export function createQuestGuide(
       kills: session.quest.kills,
       coin: session.items.coin,
       ink: session.items.ink,
-      strongholdsLost: session.flags.strongholdsLost,
     });
   }
 

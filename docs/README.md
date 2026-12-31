@@ -21,7 +21,7 @@
 | 玩家的实际路径 | [玩家指南](design/player-guide.md) | 操作、路线和恢复提示 |
 | 玩法约束 | [游戏系统设计 V2](design/game-spec.md) | 十章完整目标，含装备、技能、同伴、事件、远征与家园 |
 | 世界与剧情 | [世界观设定集](design/world-bible.md) | 设定、角色动机、章节因果和用语 |
-| 地图与探索 | [发现点与坐标](design/map-details-v1.4.md) · [扩图参考](design/expand-map-v2-2026-12-22.png) | 地点索引和历史坐标，实际落点以地图数据为准 |
+| 地图与探索 | [地图工厂](../tools/maps/README.md) · [发现点与坐标](design/map-details-v1.4.md) · [扩图参考](design/expand-map-v2-2026-12-22.png) | 地点索引和历史坐标，实际落点以地图数据为准 |
 | 战斗与资源 | [敌人招式](design/enemy-combat.md) · [图集目录](design/monster-art-roster.md) | 前者维护招式与反制，后者维护素材、锚点和实战证据 |
 | 手机横屏 | [界面与输入](design/game-ui.md) | 尺寸、安全区、交互与误触恢复 |
 
@@ -60,6 +60,7 @@
 |[横屏交互](../.agents/skills/pixel-ui/SKILL.md)|设计和验收 HUD、行囊、触控操作与移动端布局|
 |[工程交付](../.agents/skills/pixel-delivery/SKILL.md)|运行项目门禁、核验生产构建、检查版本与部署证据|
 |[MZ Animate](../.agents/skills/mz-animate/SKILL.md)|[独立工具接入](../tools/art/hero-motion/README.md) · 分件装配、骨骼动画、网格形变、工作台与导出|
+|[世界地图](../.agents/skills/world-map/SKILL.md)|地表候选、河网山系、街巷、野外与通行审核|
 |[美术工厂](../.agents/skills/pixel-art-factory/SKILL.md)|分件、骨骼、动作、纹理与审片|
 |[能力评测](../.agents/skills/pixel-benchmark/SKILL.md)|评测场景、反例、快照与退化|
 |[内容生产](../.agents/skills/pixel-content-production/SKILL.md)|按现有接口接入装备、怪物、任务和场景|
