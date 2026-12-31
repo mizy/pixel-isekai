@@ -5,6 +5,8 @@ description: 为《像素尽头》制作和验收高清 2D 实时骨骼动画、
 
 # 像素尽头 · 高清 2D 美术工厂
 
+主角换装先按[纸娃娃流程](../mz-animate/references/wardrobe.md)验证分件、动作和搭配。需要用透明分件制作可编辑的骨骼动画、网格形变或表情时，转到 [MZ Animate](../mz-animate/SKILL.md)，在游戏仓库根目录用 `pnpm mza` 调用[动画工具](../../../tools/mz-animate/README.md)。导出后回到工厂核对角色、装备、命中帧和滑步，审片通过后再决定入库。
+
 在项目根目录运行。先读[美术总规范](references/art-direction.md)，按资产种类选择配方。保留当前游戏身份、原始透明部件和连续骨骼动作。
 
 ```text

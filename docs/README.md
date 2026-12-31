@@ -58,6 +58,7 @@
 |[世界观与剧情](../.agents/skills/pixel-worldbuilding/SKILL.md)|设计区域、两章剧情、角色动机与选择延续|
 |[横屏交互](../.agents/skills/pixel-ui/SKILL.md)|设计和验收 HUD、行囊、触控操作与移动端布局|
 |[工程交付](../.agents/skills/pixel-delivery/SKILL.md)|运行项目门禁、核验生产构建、检查版本与部署证据|
+|[MZ Animate](../.agents/skills/mz-animate/SKILL.md)|[动画工具](../tools/mz-animate/README.md) · 分件装配、骨骼动画、网格形变、工作台与导出|
 |[美术工厂](../.agents/skills/pixel-art-factory/SKILL.md)|分件、骨骼、动作、纹理与审片|
 |[能力评测](../.agents/skills/pixel-benchmark/SKILL.md)|评测场景、反例、快照与退化|
 |[内容生产](../.agents/skills/pixel-content-production/SKILL.md)|按现有接口接入装备、怪物、任务和场景|

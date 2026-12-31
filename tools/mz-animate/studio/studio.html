@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MZ · Motion desk</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0f131c;
+      color: #dce5f3;
+      font:
+        14px/1.55 system-ui,
+        sans-serif;
+      --mint: #79ead5;
+      accent-color: var(--mint);
+    }
+    main {
+      max-width: 1440px;
+      margin: auto;
+      padding: 18px 3vw;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 16px;
+    }
+    b {
+      color: var(--mint);
+      font: 700 18px monospace;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1fr 254px;
+      border: 1px solid #334054;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    article {
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      height: 65vh;
+      background: radial-gradient(#273750, #151d2c);
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 62vh;
+    }
+    canvas.native {
+      max-width: none;
+      max-height: none;
+    }
+    aside {
+      padding: 18px;
+      background: #1b2231;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+    }
+    button,
+    select,
+    input[type='number'] {
+      background: #2d394f;
+      color: inherit;
+      border: 1px solid #43516d;
+      border-radius: 7px;
+      font: inherit;
+      padding: 7px 12px;
+      min-width: 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--mint);
+    }
+    .primary {
+      color: #0a2122;
+      background: var(--mint);
+      font-weight: 600;
+    }
+    aside select,
+    aside input[type='number'] {
+      width: 100%;
+    }
+    footer {
+      padding: 16px 0;
+    }
+    footer input {
+      flex: 1;
+      min-width: 90px;
+    }
+    output,
+    small {
+      font: 13px monospace;
+      color: #a8bddb;
+      white-space: pre-line;
+    }
+    h3 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin: 0;
+      color: var(--mint);
+    }
+    @media (max-width: 720px) {
+      section {
+        display: block;
+      }
+      article {
+        height: 46vh;
+      }
+      canvas {
+        max-height: 44vh;
+      }
+      aside {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px;
+      }
+      footer {
+        position: sticky;
+        bottom: 0;
+        background: #0f131c;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div><b>MZ / ANIMATE</b>　<span id="title"></span></div>
+      <div class="row">
+        <select id="clip" aria-label="动作"></select
+        ><select id="mode" aria-label="对照">
+          <option value="D">D · 含关键换图</option>
+          <option value="C">C · 局部 FFD</option>
+          <option value="B">B · 蒙皮</option>
+          <option value="A">A · 刚性</option></select
+        ><label><input type="checkbox" id="native" /> 原尺寸</label>
+      </div>
+    </header>
+    <section>
+      <article><canvas></canvas></article>
+      <aside>
+        <h3>当前姿势</h3>
+        <output id="status"></output>
+        <label id="slot">武器<select id="equip"></select></label>
+        <label>轨道<select id="track"></select></label>
+        <label>当前值<input type="number" id="value" step="any" /></label>
+        <button id="key">写入当前帧</button><button id="undo">撤销草稿</button>
+        <button id="save" class="primary">下载操作批次</button>
+        <small id="changes"></small>
+      </aside>
+    </section>
+    <footer>
+      <button class="primary" id="play">播放</button><button id="prev">−1</button
+      ><button id="next">+1</button>
+      <input type="range" id="time" min="0" value="0" step="40" aria-label="时间" /><output
+        id="clock"
+      ></output>
+      <select id="speed" aria-label="速度">
+        <option>1</option>
+        <option>0.5</option>
+        <option>0.25</option>
+        <option>2</option>
+      </select>
+    </footer>
+  </main>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晨曦 · 主角动作试衣间</title>
+<style>
+body{margin:0;background:#101826;color:#f2e4bf;font:16px system-ui;text-align:center}
+canvas{width:min(100%,1050px);display:block;margin:auto}
+button,select{border:1px solid #4e6179;border-radius:7px;color:inherit;background:#213148;padding:11px;font:inherit;margin:5px}
+label{display:inline-block}
+</style>
+<canvas id="stage" width="1080" height="720"></canvas>
+<label>动作<select id="action"><option value="">自动</option></select></label>
+<label>中间角色 · 上衣<select id="topwear"></select></label>
+<label>下装<select id="legs"></select></label><button id="pause">暂停</button>
+<script type="module">
+/* PLAYER */
+/* INPUT */
+const $=id=>document.getElementById(id)
+const names={idle:'待机',walk:'行走',run:'奔跑',jump:'跳跃',dodge:'闪避',guard:'防御',hurt:'受击',punch:'直拳',kick:'踢击',recover:'跪地起身',bow:'鞠躬'}
+const styles={base:'旅装',silver:'霜银',ember:'赤焰'}
+for(const [k,n] of Object.entries(names))$('action').add(new Option(n,k))
+for(const id of ['topwear','legs']){
+  for(const [k,n] of Object.entries(styles))$(id).add(new Option(n,k))
+  $(id).value='silver'
+}
+await Promise.all(Object.values(sets).flatMap(pack=>Object.keys(pack).map(async k=>{
+  const img=new Image();img.src=pack[k];await img.decode();pack[k]=img
+})))
+function surface(w,h){
+  const canvas=document.createElement('canvas')
+  canvas.width=w;canvas.height=h
+  const c=canvas.getContext('2d'); c.imageSmoothingEnabled=false;return c
+}
+const ctx=$('stage').getContext('2d'),bg=surface(270,180),sprite=surface(512,512)
+sprite.scale(4,4)
+ctx.imageSmoothingEnabled=false
+function box(x,y,w,h,color){bg.fillStyle=color;bg.fillRect(Math.floor(x),Math.floor(y),w,h)}
+let seed=177
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+const sky=bg.createLinearGradient(0,0,0,132)
+;['#101a32','#284369','#ae7789','#f2a570'].forEach((s,i)=>sky.addColorStop(i/3,s))
+box(0,0,270,180,sky)
+for(let i=0;i<115;i++)box(rand()*270,rand()*78,1,1,'#fcedba88')
+for(let i=-12;i<=12;i++){
+  const r=Math.sqrt(150-i*i);box(178-r,72+i,Math.ceil(2*r),1,'#ffe7a4')
+}
+for(let i=0;i<36;i++)box(rand()*270,58+rand()*40,rand()*37,1,'#f9c4a334')
+for(let l=0;l<3;l++){
+  const color=['#795974','#414366','#243450'][l]
+  for(let x=0;x<270;x++){
+    const y=96+13*l+Math.sin(x*.057+l*4)*10+Math.cos(x*.17)*3+rand()*2
+    box(x,y,1,50,color)
+    if(l===2&&rand()<.35){
+      const h=4+rand()*17
+      for(let j=0;j<h;j++){let w=Math.floor(j*.21);box(x-w,y-h+j,w*2+1,2,color)}
+    }
+  }
+}
+box(0,131,270,49,'#131d30')
+for(let i=0;i<270;i+=18){
+  box(i,131,18,2,'#c49981');box(i,133,17,6,'#5e5264');box(i,139,17,1,'#89717a')
+  box(i,141,17,3,'#32354d');box(i,144,18,1,'#10192c')
+}
+for(let i=0;i<180;i++)box(rand()*270,133+rand()*6,2,1,'#3d395066')
+const dress=createWardrobe(rig,sets,slots)
+const looks=Object.fromEntries(Object.keys(sets).map(coat=>[coat,
+  Object.fromEntries(Object.keys(sets).map(legs=>[legs,dress({coat,legs})]))]))
+const timeline=[]
+for(const [id,count] of Object.entries({idle:1,walk:2,jump:2,dodge:2,guard:1,punch:2,kick:2,hurt:2,recover:1,bow:1,run:5}))
+  for(let i=0;i<count;i++)timeline.push(id)
+timeline.push('run','run','run','run','run','run','run','run','run')
+const total=timeline.reduce((sum,id)=>sum+rig.clips[id].duration,0)
+function text(s,x,y,size,color='#fff0cb'){
+  ctx.fillStyle=color;ctx.textAlign='center';ctx.font='bold '+size+'px system-ui,sans-serif'
+  ctx.fillText(s,x,y)
+}
+function render(time,auto=false){
+  let t=Math.floor(time)%total,idx=0
+  while(t>=rig.clips[timeline[idx]].duration){t-=rig.clips[timeline[idx]].duration;idx++}
+  const id=$('action').value||timeline[idx]
+  if($('action').value)t=Math.floor(time)%rig.clips[id].duration
+  const change=auto&&idx>=timeline.length-9
+  const a=change?['base','ember','ember','silver','base','silver'][Math.floor((time%total-total+5040)/840)] : $('topwear').value
+  const b=change?['base','base','silver','ember','ember','silver'][Math.floor((time%total-total+5040)/840)] : $('legs').value
+  const mix=looks[a][b]
+  const pose=sample(rig,id,t)
+  ctx.drawImage(bg.canvas,0,0,1080,720)
+  text('M Z    /    A N I M A T E       +       P I X E L    I S E K A I',540,48,17,'#e5c696')
+  text(change?'奔跑中换装':names[id],540,114,43)
+  for(const [i,pack] of [looks.base.base,mix,looks.ember.ember].entries()){
+    const x=180+i*360
+    ctx.fillStyle='#11162caa';ctx.beginPath()
+    ctx.ellipse(x+pose.bones.hip[0]*4-256,548,79+Math.min(0,pose.bones.hip[1]-86),12,0,0,7);ctx.fill()
+    draw(sprite,rig,pack,pose)
+    ctx.drawImage(sprite.canvas,x-256,108,512,512)
+    text(['旅装',a===b?styles[a]:styles[a]+' / '+styles[b],'赤焰'][i],x,638,30)
+    text(['原始分件','可独立更换上衣和下装','长围巾与分叉衣摆'][i],x,678,18,'#a7bed5')
+  }
+  ctx.fillStyle='#f5bd7e';ctx.fillRect(0,714,1080*(time%total)/total,6)
+}
+// A separate review reel keeps the walk/run clock independent from wardrobe changes.
+const sequence=[
+  ['base','base','初始旅装'],
+  ['silver','base','更换上衣'],
+  ['silver','silver','更换下装'],
+  ['ember','silver','更换上衣'],
+  ['ember','ember','更换下装'],
+  ['base','ember','更换上衣'],
+  ['silver','ember','更换上衣'],
+  ['silver','silver','更换下装'],
+  ['ember','silver','更换上衣'],
+  ['ember','ember','更换下装']
+]
+function fitting(ms){
+  const i=Math.floor(ms/1440)%sequence.length
+  const [coat,legs,label]=sequence[i]
+  const id=i<5?'idle':'run'
+  const phase=(i<5?ms:ms-7200)%rig.clips[id].duration
+  const pose=sample(rig,id,phase),pack=looks[coat][legs]
+  ctx.drawImage(bg.canvas,0,0,1080,720)
+  ctx.fillStyle='#101929de';ctx.fillRect(48,68,366,421)
+  ctx.fillStyle='#dbad68';ctx.fillRect(48,68,66,5)
+  text('M Z   /   A N I M A T E',231,123,19,'#eac990')
+  text(label,231,192,44)
+  text('上 衣',231,255,19,'#98b3cf')
+  text({base:'旅行短衫',silver:'霜银板甲',ember:'赤焰长衣'}[coat],231,302,34,i%2?'#ffcf78':'#f6f3e9')
+  text('下 装',231,371,19,'#98b3cf')
+  text({base:'旅人皮靴',silver:'霜银护胫',ember:'赤焰长靴'}[legs],231,420,34,i%2||!i?'#f6f3e9':'#ffcf78')
+  ctx.fillStyle='#1c152bad';ctx.beginPath()
+  ctx.ellipse(768,548,127,17,0,0,7);ctx.fill()
+  draw(sprite,rig,pack,pose)
+  ctx.drawImage(sprite.canvas,768-384,548-660,768,768)
+  text('主角试衣间     /     '+names[id],540,635,30)
+  for(let n=0;n<sequence.length;n++){
+    ctx.fillStyle=n===i?'#ffd995':'#40536c';ctx.fillRect(343+n*40,672,34,5)
+  }
+}
+let clock=0,last=performance.now(),playing=true
+$('pause').onclick=()=>{playing=!playing;$('pause').textContent=playing?'暂停':'继续'}
+$('action').onchange=()=>{clock=0}
+function frame(now){if(playing)clock+=Math.max(0,now-last);last=now;render(clock);requestAnimationFrame(frame)}
+window.preview={render,total,rig,fitting}
+if(location.search!=='?record')requestAnimationFrame(frame)
+</script></html>
