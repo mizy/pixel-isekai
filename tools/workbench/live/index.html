@@ -20,10 +20,6 @@
       <aside>
         <div class="line"><b>资产库</b><button class="push" id="refresh">刷新</button></div>
         <div id="library"></div>
-        <div class="line">
-          <select id="value" aria-label="生成配方"></select
-          ><button id="run">生成并检查</button>
-        </div>
         <p id="status" role="status"></p>
       </aside>
       <article>
@@ -64,15 +60,15 @@
           <div id="controls" class="line"></div>
           <small id="tip" hidden>点选方向放大，再点返回全览。WASD 组合切换朝向。</small>
         </section>
+        <details id="versions">
+          <summary>版本与资料</summary>
+          <select id="history" aria-label="历史版本"></select>
+          <div id="runs"></div>
+          <p id="description"></p>
+          <small id="info"></small>
+          <div class="line"><a id="save" download>下载实例</a><a id="recipe" download>配方</a></div>
+        </details>
       </article>
-      <aside id="versions">
-        <b>生成记录</b
-        ><select id="history" aria-label="历史版本"></select>
-        <div id="runs"></div>
-        <p id="description"></p>
-        <small id="info"></small>
-        <div class="line"><a id="save" download>下载实例</a><a id="recipe" download>配方</a></div>
-      </aside>
     </div>
   </main>
   <script type="module" src="/studio.js"></script>

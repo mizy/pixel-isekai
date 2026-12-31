@@ -32,6 +32,11 @@ cd "$tmp/site"
 ln -s "$root/node_modules" node_modules
 export BASE_PATH=/pixel-isekai/ GITHUB_SHA="$sha"
 node node_modules/vite/bin/vite.js build
+# Iteration pushes only build the site. Run Chrome explicitly for release review.
+if [ "${2:-}" != "--playtest" ]; then
+  echo "Build passed. Manual Chrome review: sh scripts/architecture/push.sh $sha --playtest"
+  exit 0
+fi
 node scripts/architecture/preview-test.mjs
 cp .verify/v17-playtest-report.json "$out/"
 printf '%s\n' "$sha" > "$out/passed"

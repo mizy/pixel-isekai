@@ -14,6 +14,7 @@ body {
 body:not(.playing) .game-command,
 .playing #space > :not(article),
 .playing #viewer,
+.playing #versions,
 .playing main > .line,
 .playing #bar :is(#groups, em, a) {
   display: none !important;
@@ -115,8 +116,7 @@ button:focus-visible {
 button:disabled {
   opacity: 0.5;
 }
-#practice,
-#run {
+#practice {
   background: #8cebc7;
   color: #0e2621;
   font-weight: 700;
@@ -128,7 +128,7 @@ button:disabled {
   grid-template-columns: repeat(3, 1fr);
 }
 #space {
-  grid-template-columns: minmax(205px, 1fr) minmax(400px, 3fr) minmax(220px, 1.1fr);
+  grid-template-columns: clamp(145px, 23vw, 270px) minmax(0, 1fr);
   align-items: start;
 }
 article,
@@ -156,7 +156,7 @@ aside,
 #runs {
   display: grid;
   gap: 6px;
-  max-height: 54vh;
+  max-height: max(210px, 74vh);
   overflow: auto;
   margin: 14px 0;
 }
@@ -180,7 +180,6 @@ aside,
   color: #92f1cf;
   border-radius: 8px;
 }
-#value,
 #history {
   width: 100%;
 }
@@ -237,12 +236,6 @@ label {
   margin: 12px auto;
 }
 @media (max-width: 1100px) {
-  #space {
-    grid-template-columns: 210px 1fr;
-  }
-  #versions {
-    grid-column: 1/-1;
-  }
   #runs {
     grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
   }
@@ -259,13 +252,13 @@ label {
     gap: 12px;
     height: 58px;
   }
-  #space,
+  #space {
+    gap: 8px;
+  }
   #grid {
     grid-template-columns: 1fr;
   }
-  article {
-    grid-row: 1;
-  }
+
   h1 {
     font-size: 21px;
     margin: 12px 0;
@@ -425,5 +418,63 @@ label {
   }
   #commands select {
     max-width: 125px;
+  }
+}
+
+summary {
+  cursor: pointer;
+  color: #b4c9e5;
+  font-weight: 600;
+  padding: 10px 0;
+}
+#versions {
+  border-top: 1px solid #293751;
+  margin-top: 14px;
+}
+#library details {
+  min-width: 0;
+}
+#library details button {
+  padding-left: 22px;
+  border-left: 2px solid #31405a;
+  border-radius: 0 7px 7px 0;
+}
+#library details button:hover {
+  background: #21324b;
+}
+#library details button[aria-current='true'] {
+  border-left-color: #89f6cf;
+  background: #1a393b;
+}
+#library {
+  margin: 6px 0;
+  gap: 0;
+}
+#status:empty {
+  display: none;
+}
+#stage {
+  max-width: 1050px;
+  margin: 14px auto;
+}
+@media (max-width: 760px) {
+  #refresh {
+    padding: 4px;
+    font-size: 13px;
+  }
+  #library details button {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+  #bar em {
+    display: none;
+  }
+}
+@media (max-width: 510px) {
+  #space {
+    grid-template-columns: 1fr;
+  }
+  #library {
+    max-height: 160px;
   }
 }

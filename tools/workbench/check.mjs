@@ -20,7 +20,7 @@ try {
     if (r.status() >= 400) errors.push(r.url());
   });
   page.on('request', (r) => {
-    if (/\/result\/|\.mp4|\.webm|\/output.json/.test(r.url())) errors.push(r.url());
+    if (r.method() !== 'GET' || /\/result\/|\.mp4|\.webm|\/output.json/.test(r.url())) errors.push(r.url());
   });
   const local = 'http://127.0.0.1:' + (process.env.STUDIO_PORT || 5219);
   const offline = pathToFileURL(resolve(process.argv[2])).href;
@@ -58,27 +58,27 @@ try {
         timeout: 8000,
       });
       await ready();
-      if (file) {
-        assert(await page.locator('#run').isHidden());
-        if (f.id === 'actor') {
-          await page.click('#practice');
-          await page.waitForSelector('#stageCanvas[data-action]');
-          assert.equal(page.frames().length, 1);
-          await page.click('#practice');
+      assert.equal(await page.locator('#run, #value').count(), 0);
+      assert(await page.locator('#library details button').count());
+      if (f.id === 'dress' || f.id === 'weapon') {
+        assert.equal(await page.locator('#direction option').count(), 9);
+        for (const leaf of await page.locator('#library button').all()) {
+          await leaf.click();
+          await ready();
+          assert((await page.locator('#name').textContent()).includes(await leaf.textContent()));
         }
-      } else {
+      }
+      if (!file) {
         const candidates = history().filter((r) => r.id === f.id);
         if (f.id === 'actor')
           assert.equal(
             await page.locator('#library button').count(),
             new Set(candidates.filter((r) => r.ok).map((r) => asset(r).key)).size,
           );
-        else assert.equal(await page.locator('#runs button').count(), candidates.length);
         for (const r of candidates.filter((r) => r.ok)) {
-          if (f.id === 'actor' && !(await page.locator('#history option[value="' + r.run + '"]').count())) {
-            await page.selectOption('#value', r.value);
-            await ready();
-          }
+          await page.locator('#library button[data-key="' + asset(r).key + '"]').click();
+          await ready();
+          await page.locator('#versions').evaluate((el) => (el.open = true));
           await page.selectOption('#history', r.run);
           await ready(r.run);
         }
@@ -98,23 +98,50 @@ try {
       console.log(file ? 'offline' : 'live', f.id);
     }
   }
-  await page.goto(local + '/skill');
+  await page.goto(local + '/dress');
   await ready();
-  await page.selectOption('#value', 'fire');
-  await page.click('#run');
-  await page.waitForFunction(() => document.querySelector('#status').textContent.includes('已生成'), null, {
-    timeout: 15000,
-  });
+  await page.locator('#library button[data-key="ember"]').click();
   await ready();
-  await page.selectOption('#history', { index: 1 });
-  await ready(await page.locator('#history').inputValue());
+  for (const [width, height] of [
+    [680, 790],
+    [844, 390],
+    [568, 320],
+  ]) {
+    await page.setViewportSize({ width, height });
+    assert(
+      await page.evaluate(
+        () =>
+          document.querySelector('aside').getBoundingClientRect().right <=
+            document.querySelector('#big').getBoundingClientRect().left &&
+          document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.screenshot({ path: join(out, 'dress-' + width + '.png'), fullPage: true });
+  }
+  const snapshot = async (key) => {
+    await page.locator('#library button[data-key="' + key + '"]').click();
+    await ready();
+    await page.locator('#seek').fill('300');
+    await page.waitForFunction(
+      () =>
+        document.querySelector('#pause').textContent === '继续' &&
+        document.querySelector('#count').textContent.includes('0.26'),
+    );
+    return page.locator('#big').evaluate((el) => el.toDataURL());
+  };
+  const baseLook = await snapshot('base'),
+    coat = await snapshot('coat-ember'),
+    both = await snapshot('trousers-silver');
+  assert(baseLook !== coat && coat !== both && both !== (await snapshot('silver')));
+  await page.fill('#filter', '无此资产');
+  assert.equal(await page.locator('#library button').count(), 0);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(local + '/actor');
   await ready();
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.screenshot({ path: join(out, 'mobile.png'), fullPage: true });
   assert.deepEqual(errors, []);
-  console.log('9 factories · offline + live · all candidates · generate · mobile · clean');
+  console.log('9 factories · offline + live · all candidates · read only · mobile · clean');
 } finally {
   await browser.close();
 }

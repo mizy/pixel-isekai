@@ -6,7 +6,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 function serve() {
   const files = studioFiles();
-  let active = false;
   const server = createServer(async (req, res) => {
     const reply = (obj, status = 200) => {
       res.writeHead(status, {
@@ -27,25 +26,7 @@ function serve() {
           if (item) return reply(item.ok ? result(key) : item);
         }
       }
-      if (req.url !== '/run' || req.method !== 'POST') return reply({ error: '未知入口' }, 404);
-      if (req.headers.origin !== 'http://' + host || req.headers['content-type'] !== 'application/json')
-        return reply({ error: '来源不匹配' }, 403);
-      if (active) return reply({ error: '另一个任务正在运行' }, 409);
-      let body = '';
-      for await (const part of req) {
-        body += part;
-        if (body.length > 2048) throw Error('参数过长');
-      }
-      const { id, value } = JSON.parse(body);
-      resolveJob(id, value);
-      if (active) return reply({ error: '工作台忙' }, 409);
-      active = true;
-      try {
-        const r = await run(id, value, [], { exportCells: false });
-        return reply(r, r.ok ? 200 : 422);
-      } finally {
-        active = false;
-      }
+      return reply({ error: '未知入口' }, 404);
     } catch (e) {
       return reply({ error: e.message }, 400);
     }

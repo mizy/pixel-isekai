@@ -116,11 +116,8 @@ export async function offlinePage(items) {
       include(base + '/stride.json');
     } else if (d.id === 'actor' && ['hero', 'mira'].includes(d.value)) rig(base + '/edit', true);
     else if (d.id === 'actor' && d.rig) include('/art-source/creatures/' + d.value + '/parts.png');
-    else if (d.id === 'dress') {
-      include(base + '/fitting/wardrobe.json');
-      include(base + '/fitting/runtime/runtime.json');
-    } else if (d.id === 'scene') for (const layer of d.layers) include('/assets/ai/env/' + layer.path);
-    else if (d.id === 'weapon' || d.value === 'strike' || d.value === 'hero-sword') {
+    else if (d.id === 'scene') for (const layer of d.layers) include('/assets/ai/env/' + layer.path);
+    else if (d.id === 'dress' || d.id === 'weapon' || d.value === 'strike' || d.value === 'hero-sword') {
       include('/assets/web/dawn-hero.webp');
       include('/assets/actors/production.webp');
     }

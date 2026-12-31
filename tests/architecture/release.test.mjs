@@ -34,19 +34,21 @@ test('main push checks the exact revision in a separate directory before sending
   const hook = read('.githooks/pre-push');
   assert.match(hook, /"\$remote_ref" = refs\/heads\/main/);
   assert.match(hook, /sh scripts\/architecture\/push\.sh "\$sha" <\/dev\/null/);
+  assert.doesNotMatch(hook, /--playtest|preview-test/);
   const push = read('scripts/architecture/push.sh');
   function check(script) {
     let pos = -1;
     for (const step of ['set -eu', 'git read-tree "$sha"', 'sh scripts/architecture/gate.sh',
       'git archive -o "$tmp/site.tar" "$sha"', 'BASE_PATH=/pixel-isekai/', 'vite.js build',
+      'if [ "${2:-}" != "--playtest" ]; then', 'exit 0', 'fi',
       'node scripts/architecture/preview-test.mjs', '> "$out/passed"']) {
       pos = script.indexOf(step, pos + 1);
       assert.ok(pos >= 0, step);
     }
   }
   check(push);
-  for (const step of ['set -eu', 'git read-tree', 'gate.sh', 'vite.js build', 'preview-test.mjs']) {
-    assert.throws(() => check(push.replace(step, '')));
+  for (const step of ['set -eu', 'git read-tree', 'gate.sh', 'vite.js build', '--playtest', 'exit 0', 'preview-test.mjs']) {
+    assert.throws(() => check(push.replaceAll(step, '')));
   }
 });
 

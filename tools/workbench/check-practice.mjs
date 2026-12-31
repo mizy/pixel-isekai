@@ -52,7 +52,9 @@ try {
       });
     for (const value of touch ? ['hero-four'] : [...new Set(rows.map((r) => r.value))]) {
       const row = rows.find((r) => r.value === value);
-      await page.selectOption('#value', value);
+      await page.locator('#library button[data-key="' + asset(row).key + '"]').click();
+      await ready();
+      if (await page.locator('#groups').isVisible()) await page.selectOption('#groups', value);
       await ready();
       await page.click('#practice');
       await page.waitForFunction(

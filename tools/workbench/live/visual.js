@@ -1,4 +1,4 @@
-import { sample, createWardrobe } from 'mz-animate/core';
+import { sample } from 'mz-animate/core';
 import { draw } from 'mz-animate/canvas';
 import { bindHero } from '../../../src/assets/index.ts';
 import {
@@ -82,7 +82,7 @@ async function motions(d, ui, rows) {
           const dir = mirror ? Object.keys(d.views).find((k) => d.views[k] === index.index) : key;
           const walk = dir === 'down' && clip.id === 'walk';
           const rig = walk ? rigs.walk : rigs[dir];
-          if (!rig) throw Error('缺少正面行走工程，请生成主角正面');
+          if (!rig) throw Error('缺少正面行走工程，请检查角色资料');
           if (!cells.has(dir)) cells.set(dir, rig.render(clip.id, t));
           ctx.scale((mirror ? -1 : 1) * size * 0.099, size * 0.099);
           ctx.drawImage(cells.get(dir), walk ? -352 : -576, walk ? -1041 : -1320);
@@ -92,71 +92,96 @@ async function motions(d, ui, rows) {
     },
   );
 }
-async function dress(base, d, ui) {
-  const { slots, sets } = await data(base + '/fitting/wardrobe.json');
-  const rig = await data(base + '/fitting/runtime/runtime.json');
-  await Promise.all(
-    Object.values(sets).flatMap((set) => Object.keys(set).map(async (k) => (set[k] = await image(set[k])))),
+async function dress(ui, outfit) {
+  const sheets = await heroSheets();
+  const render = directions(ui);
+  const clip = ui.select(
+    '动作',
+    {
+      walk: '行走',
+      idle: '待机',
+      run: '奔跑',
+      guard: '格挡',
+      dodge: '闪避',
+      kick: '踢击',
+      cut: '铁剑三连击',
+    },
+    'clip',
   );
-  const equip = createWardrobe(rig, sets, slots);
-  const looks = { base: '旅装', silver: '霜银', ember: '赤焰' };
-  const coat = ui.select('上装', looks),
-    legs = ui.select('下装', looks);
-  coat.value = d.value;
-  const labels = {
-    idle: '待机',
-    walk: '走',
-    run: '跑',
-    jump: '跳跃',
-    dodge: '闪避',
-    guard: '格挡',
-    hurt: '受击',
-    punch: '直拳',
-    kick: '踢击',
-    recover: '起身',
-    bow: '鞠躬',
+  const clothing = {
+    coat: outfit.coat === 'base' ? undefined : outfit.coat,
+    trousers: outfit.trousers === 'base' ? undefined : outfit.trousers,
   };
-  const clip = ui.select('动作', Object.fromEntries(Object.keys(rig.clips).map((k) => [k, labels[k] ?? k])));
-  clip.value = 'walk';
-  const g = surface(512, 512);
-  g.scale(4, 4);
-  g.imageSmoothingEnabled = false;
+  const sword = WEAPON_BY_ID.iron_sword;
+  const cuts = [0, 1, 2].map((i) => weaponStage(sword, i));
   return {
     get duration() {
-      return rig.clips[clip.value].duration / 1000;
+      return (
+        { idle: 1.6, run: 0.55, cut: cuts.reduce((n, c) => n + c.dur, 0) / sword.speed }[clip.value] ?? 0.86
+      );
     },
     paint(ctx, t) {
-      const pose = sample(rig, clip.value, t * this.duration * 1000);
-      ctx.imageSmoothingEnabled = false;
-      for (const [i, pack] of [
-        { coat: 'base', legs: 'base' },
-        { coat: coat.value, legs: legs.value },
-      ].entries()) {
-        draw(g, rig, equip(pack), pose);
-        ctx.drawImage(g.canvas, 135 + i * 270 - 256, -158, 512, 512);
-        label(ctx, i ? '试穿' : '原装', 135 + i * 270, 313);
+      const action = clip.value;
+      const pose = {
+        dir: 'down',
+        clothing,
+        phase: 0,
+        time: t * this.duration,
+        stride: t,
+        moving: action === 'walk' || action === 'run',
+        sprint: action === 'run',
+      };
+      if (action === 'guard' || action === 'dodge') pose.defense = { kind: action, progress: t };
+      if (action === 'kick') pose.kick = t;
+      if (action === 'cut') {
+        let elapsed = pose.time * sword.speed,
+          stage = 0;
+        while (stage < 2 && elapsed >= cuts[stage].dur) elapsed -= cuts[stage++].dur;
+        Object.assign(
+          pose,
+          { weapon: sword.id, stage },
+          sampleHeroAttack(elapsed, cuts[stage].hitAt, cuts[stage].dur),
+        );
       }
+      render(ctx, (dir, size) => {
+        const aimAngle = ((2 - views.indexOf(dir)) * Math.PI) / 4;
+        drawSkin(
+          ctx,
+          sampleActorRig(
+            sheets,
+            0,
+            { ...pose, aimAngle },
+            { x: 0, y: 0 },
+            (action === 'cut' ? 2.35 : 3.4) * size,
+          ).live,
+        );
+      });
     },
   };
 }
-export async function sword(d, ui) {
+async function heroSheets() {
   const hero = await image('/assets/web/dawn-hero.webp');
-  const sheets = {
+  return {
     hero,
     skill: hero,
     skins: [bindHero(hero)],
     production: await image('/assets/actors/production.webp'),
   };
+}
+export async function sword(d, ui) {
+  const sheets = await heroSheets();
   const weapon = d.id === 'weapon' ? d.value : (d.weapon ?? 'iron_sword'),
     def = WEAPON_BY_ID[weapon];
   const demo = d.value === 'strike';
   const render = directions(ui);
   const outcome = demo ? ui.select('判定', ['命中', '挥空', '中断']) : undefined;
   const trail = ui.select('剑光', ['开启', '关闭']);
-  const clips = ['横斩', '反挑', '蓄力下劈'].map((name, stage) => {
-    const { dur, hitAt } = weaponStage(def, stage);
-    return { name, stage, id: 'cut' + stage, duration: dur / def.speed, dur, hitAt };
-  });
+  const clips = (def.family === 'sword' ? ['横斩', '反挑', '蓄力下劈'] : ['第一击', '第二击', '第三击']).map(
+    (name, stage) => {
+      const { dur, hitAt } = weaponStage(def, stage);
+      return { name, stage, id: 'cut' + stage, duration: dur / def.speed, dur, hitAt };
+    },
+  );
   const player = timeline(ui, clips, (ctx, clip, t, solo) => {
     const { stage, dur, hitAt } = clip;
     const track = demo ? d.tracks[+outcome.value] : undefined;
@@ -233,10 +258,10 @@ async function scene(d, ui) {
     },
   };
 }
-export async function visual(d, ui, rows) {
+export async function visual(d, ui, rows, outfit) {
   const base = '/source/' + d.run;
   if (d.id === 'scene') return scene(d, ui);
-  if (d.id === 'dress') return dress(base, d, ui);
+  if (d.id === 'dress') return dress(ui, outfit);
   if (d.id === 'weapon' || d.value === 'hero-sword' || d.value === 'strike') return sword(d, ui);
   if (d.id === 'skill') {
     const radius = ui.range('半径', 50, 125, 100),

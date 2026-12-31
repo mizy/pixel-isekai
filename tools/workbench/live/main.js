@@ -1,3 +1,4 @@
+import { entries, keyOf, category, assetTitle, looks } from './library.js';
 import { catalog, asset } from '../catalog.mjs';
 import { data, controls } from './controls.js';
 import { visual } from './visual.js';
@@ -9,7 +10,7 @@ const id = offline ? location.hash.slice(1) : location.pathname.slice(1);
 if (offline) {
   window.addEventListener('hashchange', () => location.reload());
   $('logo').href = $('close').href = '#';
-  $('run').parentElement.hidden = $('refresh').hidden = true;
+  $('refresh').hidden = true;
 }
 const factory = catalog.find((f) => f.id === id);
 const hash = location.hash.slice(1);
@@ -43,20 +44,20 @@ function actions(parent, text, detail, fn, selected) {
   parent.append(button);
 }
 const title = (f, value) => f.labels[f.values.indexOf(value)] ?? value;
-const assetTitle = (f, row) => (f.id === 'actor' ? asset(row).name : title(f, row.value));
+const outfit = {};
+const folded = new Set();
 const match = (text) => text.toLowerCase().includes($('filter').value.trim().toLowerCase());
 function home() {
   $('grid').replaceChildren();
   for (const f of factories) {
-    const records = rows.filter((r) => r.id === f.id && r.ok);
-    if (!match([f.label, f.title, ...f.labels, ...records.map((r) => r.run)].join(' '))) continue;
+    const records = entries(f, rows);
+    if (!match([f.label, f.title, ...f.labels, ...records.map((r) => assetTitle(f, r))].join(' '))) continue;
     const a = link($('grid'), '/' + f.id, '');
     a.className = 'tile';
     const em = document.createElement('em'),
       name = document.createElement('strong'),
       desc = document.createElement('span');
-    em.textContent =
-      new Set(records.map((r) => asset(r).key)).size + ' 项资产　' + records.length + ' 个版本';
+    em.textContent = records.length + ' 项资产';
     name.textContent = f.label + '工厂　↗';
     desc.textContent = [...new Set(records.map((r) => assetTitle(f, r)))].join(' · ') || f.title;
     a.append(em, name, desc);
@@ -67,31 +68,35 @@ function list() {
     runs = $('runs');
   library.replaceChildren();
   runs.replaceChildren();
-  const versions = rows.filter((r) =>
-    match(
-      [r.run, asset(r).name, asset(r).group, title(factory, r.value), r.value, r.summary, r.error].join(' '),
-    ),
-  );
+  const active = current && keyOf(current);
   const groups = new Map();
-  for (const row of versions.filter((r) => r.ok)) {
-    const key = asset(row).key;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(row);
-  }
-  const active = current && asset(current).key;
-  for (const [key, group] of groups) {
-    const preferred = group.find((r) => r.value === 'hero-four') ?? group[0];
-    const types = new Set(group.map((r) => r.value));
-    actions(
-      library,
-      assetTitle(factory, preferred),
-      (id === 'actor' ? types.size + ' 组动作 · ' : '') + group.length + ' 个版本',
-      () => show(preferred),
-      key === active,
-    );
+  for (const row of entries(factory, rows)) {
+    const key = keyOf(row),
+      group = category(factory, row),
+      name = assetTitle(factory, row);
+    const records = rows.filter((r) => keyOf(r) === key);
+    if (!match([group, name, key, ...records.flatMap((r) => [r.run, r.value, asset(r).group])].join(' ')))
+      continue;
+    if (!groups.has(group)) {
+      const branch = document.createElement('details'),
+        heading = document.createElement('summary');
+      heading.textContent = group;
+      branch.open = !folded.has(group) || !!$('filter').value;
+      heading.onclick = () => (branch.open ? folded.add(group) : folded.delete(group));
+      branch.append(heading);
+      library.append(branch);
+      groups.set(group, branch);
+    }
+    const leaf = document.createElement('button');
+    leaf.textContent = name;
+    leaf.dataset.key = key;
+    leaf.setAttribute('aria-current', String(active === key));
+    leaf.onclick = () => show(row);
+    groups.get(group).append(leaf);
   }
   if (!library.children.length) library.textContent = '没有匹配的资产';
-  const selected = rows.filter((r) => id !== 'actor' || asset(r).key === active);
+  const selected = rows.filter((r) => keyOf(r) === active);
+  $('versions').hidden = !selected.length;
   $('history').replaceChildren(
     ...selected.map(
       (r) =>
@@ -111,7 +116,7 @@ function list() {
     $('groups').value = current.value;
     $('groups').hidden = types.length < 2;
   }
-  for (const r of versions.filter((r) => selected.includes(r))) {
+  for (const r of selected) {
     const date = new Date(r.time).toLocaleString('zh-CN', { hour12: false });
     actions(
       runs,
@@ -145,29 +150,35 @@ async function show(row) {
   $('hint').textContent = '正在读取资产…';
   $('name').textContent = assetTitle(factory, row);
   $('practice').disabled = true;
-  $('value').value = row.value;
+
   $('history').value = row.run;
-  $('info').textContent = row.check || row.error;
-  $('description').textContent = row.summary || '生成失败';
+  $('info').textContent = row.check || row.error || '';
+  $('description').textContent = row.summary || '暂无资料';
   $('save').href = '/result/' + row.run;
   $('recipe').href = '/source/' + row.run + '/recipe.json';
-  $('recipe').hidden = $('save').hidden = !row.ok;
+  $('recipe').hidden = $('save').hidden = !row.ok || row.builtin;
   $('transport').hidden = true;
   if (!offline) history.replaceState(null, '', '#' + row.run);
   list();
   if (!row.ok) {
-    $('hint').textContent = '生成失败，请查看右侧记录';
+    $('hint').textContent = '该版本不可用，请切换版本';
     return;
   }
   try {
-    const d = await data('/source/' + row.run + '/recipe.json');
+    const d = row.builtin ? row : await data('/source/' + row.run + '/recipe.json');
     if (offline) {
       $('save').hidden = true;
       $('recipe').href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(d));
     }
     const panel = document.createDocumentFragment();
     const ui = controls(panel);
-    const instance = await (labs[id] ?? visual)(d, ui, rows);
+    if (request !== serial) return;
+    if (id === 'dress') {
+      if (!row.slot || row.slot === 'coat') outfit.coat = row.value;
+      if (!row.slot || row.slot === 'trousers') outfit.trousers = row.value;
+      if (row.slot) $('name').textContent = looks[outfit.coat] + '上衣 · ' + looks[outfit.trousers] + '长裤';
+    }
+    const instance = await (labs[id] ?? visual)(d, ui, rows, outfit);
     if (serial !== request) return;
     $('controls').replaceChildren(panel);
     $('hint').textContent = '';
@@ -235,11 +246,6 @@ $('big').onpointerdown = (e) => {
 };
 $('groups').onchange = () => show(rows.find((r) => r.ok && r.value === $('groups').value));
 $('history').onchange = () => show(rows.find((r) => r.run === $('history').value));
-$('value').onchange = () => {
-  const r = rows.find((r) => r.ok && r.value === $('value').value);
-  $('status').textContent = r ? '' : '尚未生成，当前预览保持不变';
-  if (r) show(r);
-};
 const held = new Set();
 window.addEventListener('blur', () => held.clear());
 window.addEventListener('keyup', (e) => held.delete(e.key.toLowerCase()));
@@ -269,46 +275,23 @@ window.addEventListener('keydown', (e) => {
 async function refresh(key) {
   rows = (await data('/history')).filter((r) => !factory || r.id === id);
   const ok = rows.filter((r) => r.ok);
-  $('total').textContent =
-    (id === 'actor' ? new Set(ok.map((r) => asset(r).key)).size + ' 个角色 · ' : '') +
-    ok.length +
-    ' 个版本 · ' +
-    (rows.length - ok.length) +
-    ' 条失败记录';
   if (!factory) return home();
+  const items = entries(factory, rows);
+  $('total').textContent = items.length + (id === 'actor' ? ' 个角色' : ' 项资产');
   const row =
     rows.find((r) => r.run === key) ??
+    items.find((r) => r.run === key) ??
     (key === 'practice' ? ok.find((r) => r.value === 'hero-sword') : undefined) ??
-    ok.find((r) => r.value === 'hero-four') ??
-    ok[0] ??
-    rows[0];
+    items.find((r) => r.value === 'hero-four' || (id === 'weapon' && r.value === 'iron_sword')) ??
+    items[0];
   if (row) await show(row);
   else {
-    $('hint').textContent = '选择配方生成第一项资产';
+    $('hint').textContent = '暂无可预览资产';
     list();
   }
 }
 $('filter').oninput = () => (factory ? list() : home());
 $('refresh').onclick = () => refresh(current?.run);
-$('run').onclick = async () => {
-  $('run').disabled = true;
-  $('status').textContent = '正在生成并检查…';
-  try {
-    const r = await (
-      await fetch('/run', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, value: $('value').value }),
-      })
-    ).json();
-    if (r.run) await refresh(r.run);
-    $('status').textContent = r.error ?? '已生成独立候选';
-  } catch (e) {
-    $('status').textContent = e.message;
-  } finally {
-    $('run').disabled = false;
-  }
-};
 async function init() {
   if (!offline && !factory && (hash === 'practice' || catalog.some((f) => f.id === hash))) {
     location.replace(hash === 'practice' ? '/actor#practice' : '/' + hash);
@@ -319,7 +302,6 @@ async function init() {
     $('grid').hidden = true;
     $('title').textContent = factory.label + '工厂';
     document.title = factory.label + '工厂 · Pixel Studio';
-    $('value').replaceChildren(...factory.labels.map((s, i) => new Option(s, factory.values[i])));
     $('practice').hidden = id !== 'actor';
     if (id === 'actor') {
       practice($, () => ({ player, current }));
