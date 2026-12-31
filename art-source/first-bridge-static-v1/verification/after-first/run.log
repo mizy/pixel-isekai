@@ -1,0 +1,16 @@
+actual first bridge static 844 unrepaired null 2580.399999999992 false true { here: false, world: false, page: true } []
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: original trial open {"x":2568,"y":2029.9999999998668,"hp":130,"mode":"play","area":"world","stage":3,"items":{"herb":0,"potion":9,"gel":0,"ear":0,"coin":0,"ink":0,"scroll":0,"crown":0},"low":false,"marks":["wet_bridge","learn_bridge"],"prompt":null,"target":"史莱姆","collision":{"here":false,"world":false,"page":false},"camera":{"x":2275.6153846153848,"y":1896.2307692307693},"view":{"width":584.3076923076923,"height":270}}
+    at file:///tmp/pixel-dot-20261231/.verify/fork-bridge-static-live-0614.mjs:16:171 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

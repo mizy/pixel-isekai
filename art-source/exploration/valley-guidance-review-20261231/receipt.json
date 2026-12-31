@@ -1,0 +1,310 @@
+{
+  "scope": "six independent controlled original legal current scene positions, actual touch dialogue or restored bridge inspection, zero ink and no actual full routes or new choice",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "label": "clue-unrepaired",
+      "before": {
+        "x": 312,
+        "y": 1016,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "阅读雨洗残稿",
+        "stage": 10,
+        "choice": null,
+        "bridge": false,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      },
+      "lines": [
+        "这场雨冲去了河谷的颜色。东岸有人在等一盏灯。从西岸残稿往东走，到岔路先看地面的旧纹。",
+        "破损木板纹朝北，北桥可沿残线免费补绘，但有警戒魔物。圆石纹指向南石道，即使没有墨也能绕行。",
+        "过河沿东岸旧路向北到摆渡人（金点）。回西岸可原路折返，出口就在残稿西边。真正的颜色还留在纸里，把最后一笔留给对岸的人。"
+      ],
+      "after": {
+        "x": 312,
+        "y": 1016,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "阅读雨洗残稿",
+        "stage": 10,
+        "choice": null,
+        "bridge": false,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "bridge-east-restored",
+      "before": {
+        "x": 856,
+        "y": 792,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "北桥已补绘 · 可通行",
+        "stage": 10,
+        "choice": null,
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      },
+      "lines": null,
+      "after": {
+        "x": 856,
+        "y": 792,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "北桥已补绘 · 可通行",
+        "stage": 10,
+        "choice": null,
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "ferry-lamp",
+      "before": {
+        "x": 1256,
+        "y": 536,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "与摆渡人重逢",
+        "stage": 10,
+        "choice": "lamp",
+        "bridge": false,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      },
+      "lines": [
+        "灯亮了。它不必照亮整条河，只要有人走夜路时，知道前面有温暖。",
+        "我会守着它。累了就回来，落笔的人也需要休息。",
+        "从渡口往南偏东走，残色台下的断剑可以挑战。沿同一岸路向北就能回来找我；返镇则循石路往西接过河路。"
+      ],
+      "after": {
+        "x": 1256,
+        "y": 536,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "与摆渡人重逢",
+        "stage": 10,
+        "choice": "lamp",
+        "bridge": false,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "clue-restored",
+      "before": {
+        "x": 312,
+        "y": 1016,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "阅读雨洗残稿",
+        "stage": 10,
+        "choice": null,
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      },
+      "lines": [
+        "这场雨冲去了河谷的颜色。东岸有人在等一盏灯。从西岸残稿往东走，到岔路先看地面的旧纹。",
+        "连起来的木板纹朝北，北桥已经补绘，可以直接通行。圆石纹指向南石道，可绕开北岸警戒魔物。",
+        "过河沿东岸旧路向北到摆渡人（金点）。回西岸可原路折返，出口就在残稿西边。真正的颜色还留在纸里，把最后一笔留给对岸的人。"
+      ],
+      "after": {
+        "x": 312,
+        "y": 1016,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "阅读雨洗残稿",
+        "stage": 10,
+        "choice": null,
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "bridge-west-restored",
+      "before": {
+        "x": 680,
+        "y": 792,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "北桥已补绘 · 可通行",
+        "stage": 10,
+        "choice": null,
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      },
+      "lines": null,
+      "after": {
+        "x": 680,
+        "y": 792,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "北桥已补绘 · 可通行",
+        "stage": 10,
+        "choice": null,
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "ferry-memory",
+      "before": {
+        "x": 1256,
+        "y": 536,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "与摆渡人重逢",
+        "stage": 10,
+        "choice": "memory",
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      },
+      "lines": [
+        "原来岸上等我的人，是小时候的我自己。我们从来没有真正告别。",
+        "这张渡口的记忆不再褪色。谢谢你，让我知道这条河曾有归途。",
+        "从渡口往南偏东走，残色台下的断剑可以挑战。沿同一岸路向北就能回来找我；返镇则循石路往西接过河路。"
+      ],
+      "after": {
+        "x": 1256,
+        "y": 536,
+        "mode": "play",
+        "area": "faded-valley",
+        "prompt": "与摆渡人重逢",
+        "stage": 10,
+        "choice": "memory",
+        "bridge": true,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 20,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "blocked": false
+      }
+    }
+  ],
+  "errors": []
+}

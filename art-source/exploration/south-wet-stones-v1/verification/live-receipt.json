@@ -1,0 +1,249 @@
+{
+  "scope": "controlled two original wet-stone route starts, actual WebGPU screenshots and true short touch walking; day/night using existing lighting, one missing optional texture, no full journey",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "low": false,
+      "missing": false,
+      "label": "river-fork",
+      "initial": {
+        "a": {
+          "x": 2552,
+          "y": 4776
+        },
+        "b": {
+          "x": 2552,
+          "y": 4792
+        },
+        "marker": [
+          60,
+          24
+        ],
+        "fallback": [
+          72,
+          30
+        ],
+        "lowDetail": false,
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "actual": {
+        "x": 2552,
+        "y": 4792.399999999999,
+        "mode": "play",
+        "area": "world",
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "requests": [
+        200
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "low": false,
+      "missing": false,
+      "label": "fishing-bend",
+      "initial": {
+        "a": {
+          "x": 2536,
+          "y": 4904
+        },
+        "b": {
+          "x": 2536,
+          "y": 4920
+        },
+        "marker": [
+          60,
+          24
+        ],
+        "fallback": [
+          72,
+          30
+        ],
+        "lowDetail": false,
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "actual": {
+        "x": 2536,
+        "y": 4923.200000000001,
+        "mode": "play",
+        "area": "world",
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "requests": [
+        200
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "low": true,
+      "missing": false,
+      "label": "river-fork",
+      "initial": {
+        "a": {
+          "x": 2552,
+          "y": 4776
+        },
+        "b": {
+          "x": 2552,
+          "y": 4792
+        },
+        "marker": [
+          60,
+          24
+        ],
+        "fallback": [
+          72,
+          30
+        ],
+        "lowDetail": true,
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "actual": {
+        "x": 2552,
+        "y": 4790.799999999999,
+        "mode": "play",
+        "area": "world",
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "requests": [
+        200
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "low": true,
+      "missing": false,
+      "label": "fishing-bend",
+      "initial": {
+        "a": {
+          "x": 2536,
+          "y": 4904
+        },
+        "b": {
+          "x": 2536,
+          "y": 4920
+        },
+        "marker": [
+          60,
+          24
+        ],
+        "fallback": [
+          72,
+          30
+        ],
+        "lowDetail": true,
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "actual": {
+        "x": 2536,
+        "y": 4918.7999999999965,
+        "mode": "play",
+        "area": "world",
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "requests": [
+        200
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "low": true,
+      "missing": true,
+      "label": "river-fork",
+      "initial": {
+        "a": {
+          "x": 2552,
+          "y": 4776
+        },
+        "b": {
+          "x": 2552,
+          "y": 4792
+        },
+        "marker": null,
+        "fallback": [
+          72,
+          30
+        ],
+        "lowDetail": true,
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "actual": {
+        "x": 2552,
+        "y": 4793.999999999997,
+        "mode": "play",
+        "area": "world",
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "requests": [
+        404
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "low": true,
+      "missing": true,
+      "label": "fishing-bend",
+      "initial": {
+        "a": {
+          "x": 2536,
+          "y": 4904
+        },
+        "b": {
+          "x": 2536,
+          "y": 4920
+        },
+        "marker": null,
+        "fallback": [
+          72,
+          30
+        ],
+        "lowDetail": true,
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "actual": {
+        "x": 2536,
+        "y": 4919.2,
+        "mode": "play",
+        "area": "world",
+        "coin": 0,
+        "ink": 0,
+        "stage": 3
+      },
+      "requests": [
+        404
+      ]
+    }
+  ],
+  "errors": [],
+  "expectedFailures": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

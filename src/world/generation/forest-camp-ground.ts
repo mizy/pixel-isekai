@@ -1,8 +1,9 @@
 import { TILE,type Building } from '../../data';
+import type { EnvAssets } from '../../assets';
 import { forestGround,isForestWatchpost,WATCHPOST_TRAILS,WATCHPOST_PADS } from './forest-watchpost';
 import { NS,T,hash2 } from './tiles';
 type Mark='worn'|'trail'|'board';
-type Input={getG(x:number,z:number):number;query:{circleBlocked(x:number,y:number,r:number):boolean};buildings:readonly Building[]};
+type Input={getG(x:number,z:number):number;query:{circleBlocked(x:number,y:number,r:number):boolean};buildings:readonly Building[];env?:EnvAssets|null};
 type Cell={x:number;z:number;mark:Mark;tile:number};
 function cover(x:number,z:number,rect:readonly number[]){
  return x>=rect[0]!&&x<rect[0]!+rect[2]!&&z>=rect[1]!&&z<rect[1]!+rect[3]!;
@@ -52,10 +53,32 @@ function paint(c:CanvasRenderingContext2D,cell:Cell,adjacent:(dx:number,dz:numbe
  B('rgba(74,57,38,.48)',10,11-n,3,1);B('rgba(181,155,98,.4)',6,9,1,1);
  if(l>0||t>0)B('rgba(83,98,48,.64)',l,t,2,2);
 }
+// Single optional static continuous atlas; exact old local marks remain the
+// authority for art coverage. Each tile samples its original world position,
+// never repeats one miniature tile across the clearing.
+function paintMaterial(c:CanvasRenderingContext2D,cell:Cell,adjacent:(dx:number,dz:number)=>boolean,env?:EnvAssets|null):boolean {
+ const art=env?.props['forest-camp-material-v1']?.[0]?.img;
+ if(!env||env.hdScale!==3||!art||art.naturalWidth!==624||art.naturalHeight!==672)return false;
+ const {x,z,mark}=cell,u=x*TILE,v=z*TILE;
+ if(mark==='board')return false; // existing threshold's wide boards are more legible
+ const trail=mark==='trail',originX=trail?273:268,originZ=trail?189:196;
+ const sx=(x-originX)*48,sy=(z-originZ)*48+(trail?432:0);
+ if(sx<0||sx+48>(trail?624:432)||sy<(trail?432:0)||sy+48>(trail?672:432))return false;
+ const n=Math.floor(hash2(x*13,z*11)*4);
+ const l=adjacent(-1,0)?0:2,r=adjacent(1,0)?16:14;
+ const t=adjacent(0,-1)?0:2+(n%2),b=adjacent(0,1)?16:14-(n%2);
+ // Existing inset edge unchanged. Adjacent old marks meet without a seam.
+ c.save();c.imageSmoothingEnabled=false;c.globalAlpha=.9;
+ c.beginPath();c.rect(u+l,v+t,r-l,b-t);c.clip();
+ c.drawImage(art,sx,sy,48,48,u,v,TILE,TILE);
+ c.restore();return true;
+}
 export function createForestCampGroundPainter(input:Input){
  const cells=new Map(forestCampCells(input).map(cell=>[cell.z*NS+cell.x,cell]));
  return(c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
   if(x<268||x>285||z<189||z>204)return;
-  const cell=cells.get(z*NS+x);if(cell&&cell.tile===tile&&tile!==T.WATER)paint(c,cell,(dx,dz)=>cells.get((z+dz)*NS+x+dx)?.mark===cell.mark);
+  const cell=cells.get(z*NS+x);if(!cell||cell.tile!==tile||tile===T.WATER)return;
+  const adjacent=(dx:number,dz:number)=>cells.get((z+dz)*NS+x+dx)?.mark===cell.mark;
+  if(!paintMaterial(c,cell,adjacent,input.env))paint(c,cell,adjacent);
  };
 }

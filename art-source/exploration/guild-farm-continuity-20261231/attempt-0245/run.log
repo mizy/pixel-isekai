@@ -1,0 +1,23 @@
+guild-initial {"area":"morningstar-guild","mode":"play","x":198,"y":180,"hp":130,"maxHp":130,"mp":50,"stage":2,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":8,"prompt":"米拉 · 公会接待","guide":"米拉"}
+quest-accepted {"area":"morningstar-guild","mode":"play","x":198,"y":180,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"米拉 · 公会接待","guide":"哥布林"}
+walk 184,202 {"area":"morningstar-guild","mode":"play","x":185.32973736379233,"y":199.91041046110075,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"米拉 · 公会接待","guide":"哥布林"}
+walk 184,232 {"area":"morningstar-guild","mode":"play","x":184.0048494588475,"y":231.88297169787577,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"返回晨星镇","guide":"哥布林"}
+door-before {"area":"morningstar-guild","mode":"play","x":184.0048494588475,"y":231.88297169787577,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"返回晨星镇","guide":"哥布林"}
+door-first-touch {"area":"world","mode":"play","x":2427.2,"y":2478.4,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"进入晨星冒险者公会","guide":"史莱姆"}
+guild-exit {"area":"world","mode":"play","x":2427.2,"y":2478.4,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"进入晨星冒险者公会","guide":"史莱姆"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: stuck on original route 2568,2616
+    at walk (file:///tmp/pixel-dot-20261231/.verify/guild-farm-continuous-0245.mjs:37:317)
+    at async file:///tmp/pixel-dot-20261231/.verify/guild-farm-continuous-0245.mjs:62:72 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

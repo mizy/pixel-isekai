@@ -1,5 +1,5 @@
 import { STUDIO, ENDINGS, studioChallenge, studioProgress, endingAvailable } from '../../data';
-import { KNIGHT_MARK, COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, type ValleyChoice } from '../../data';
+import { KNIGHT_MARK, COLOR, TILE, VALLEY, VALLEY_BRIDGE_MARK, valleyClueLines, valleyFerryLines, type ValleyChoice } from '../../data';
 import { valleyChoiceIntent } from '../../ui';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
@@ -76,9 +76,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
     }
   }
   function ferryAfter(choice:ValleyChoice){
-    const text=choice==='lamp'
-      ? ['灯亮了。它不必照亮整条河，只要有人走夜路时，知道前面有温暖。','我会守着它。累了就回来，落笔的人也需要休息。']
-      : ['原来岸上等我的人，是小时候的我自己。我们从来没有真正告别。','这张渡口的记忆不再褪色。谢谢你，让我知道这条河曾有归途。'];
+    const text=valleyFerryLines(choice);
     session.openDialogue(text.map(line=>({speaker:'摆渡人',portrait:12,text:line})));
   }
   function interactValleyStory():boolean{
@@ -105,9 +103,7 @@ export function createValleyStory(session:ReturnType<typeof valleyStoryPort>){
         if(!session.challengeKnight())present(()=>session.addToast('挑战未能开始，请稍后再试',COLOR.red));
         return true;
       case 'clue':
-        session.openDialogue([{speaker:'雨洗残稿',portrait:12,text:'这场雨冲去了河谷的颜色。东岸有人在等一盏灯。'},
-          {speaker:'雨洗残稿',portrait:12,text:'北桥可沿残线免费补绘，但有警戒魔物。南石道安全绕行；金点是摆渡人。'},
-          {speaker:'雨洗残稿',portrait:12,text:'桥的残线不耗旧墨。真正的颜色还留在纸里，把最后一笔留给对岸的人。'}]);return true;
+        session.openDialogue(valleyClueLines(session.valley?.data.query.bridgeRestored===true).map(text=>({speaker:'雨洗残稿',portrait:12,text})));return true;
       case 'ferry':
         if(session.quest.valleyChoice)ferryAfter(session.quest.valleyChoice);
         else {session.motion.stop();session.mode='valley_choice';present(()=>session.audio.play('dialog'));}

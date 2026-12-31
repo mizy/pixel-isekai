@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {runnerImport} from 'vite';
 const load=async p=>(await runnerImport(resolve(p),{configFile:false})).module;
-const {lakeResidenceSpec,lakeResidenceArt,lakeLifeGroundJob,lakeLaneCells,createLakeLifePainter,lakeLandingDetails}=await load('src/world/generation/lake-life-art.ts');
+const {lakeResidenceSpec,lakeResidenceArt,lakeLifeGroundJob,lakeLaneCells,lakeLandingCells,createLakeLifePainter,lakeLandingDetails}=await load('src/world/generation/lake-life-art.ts');
 const {worldLayout}=await load('src/world/generation/layout.ts');
 const {addLakeShoreScenery,addLakeVillageWorkScenery}=await load('src/world/generation/lake-shore-art.ts');
 const {T}=await load('src/world/generation/tiles.ts');
@@ -44,4 +44,24 @@ test('lake lane marks remain legal dry, short plank repair is on the original la
  assert.equal(w.getG(202,65),T.WATER);
  assert.equal(lakeLandingDetails(env,{...w,getG:(x,z)=>x===202&&z===65?T.WOOD:w.getG(x,z)}).length,1);
  const poi=w.query.objectInteractables.find(o=>o.id==='poi_fishing_lake');assert.deepEqual([poi.x,poi.y],[202*16+8,66*16+8]);
+});
+test('continuous fishing landing texture matches only the original 21 dry wooden cells; no change to shore, lamp or foam',()=>{
+ const atlas={naturalWidth:240,naturalHeight:240},localEnv={hdScale:3,props:{'lake-landing-material-v1':[{img:atlas}]}};
+ for(const mode of ['base','streets','full']){
+  const world=worldLayout(mode),cells=lakeLandingCells(world),before=Buffer.from(world.ground),pois=JSON.stringify(world.query.objectInteractables);
+  assert.equal(cells.length,21);
+  const paint=createLakeLifePainter({...world,env:localEnv}),bad=createLakeLifePainter({...world,env:{hdScale:3,props:{'lake-landing-material-v1':[{img:{naturalWidth:240,naturalHeight:0}}]}}});
+  for(const {x,z} of cells){
+   assert.equal(world.getG(x,z),T.WOOD);assert.equal(world.query.circleBlocked(x*16+8,z*16+8,6),false);
+   const calls=[],c={save(){},restore(){},drawImage(...r){calls.push(r)},fillRect(){assert.fail('old wood already under the optional texture')}};
+   paint(c,x,z,T.WOOD);assert.deepEqual(calls,[[atlas,(x-200)*48,(z-66)*48,48,48,x*16,z*16,16,16]]);
+   calls.length=0;bad(c,x,z,T.WOOD);paint(c,x,z,T.WATER);assert.deepEqual(calls,[]);
+  }
+  for(const [x,z] of [[200,66],[204,67],[202,65],[202,71],[211,76]]){
+   const c={drawImage(){assert.fail('outside original landing')},fillRect(){assert.fail('outside original landing')}};paint(c,x,z,T.WOOD);
+  }
+  assert.deepEqual(Buffer.from(world.ground),before);assert.equal(JSON.stringify(world.query.objectInteractables),pois);
+ }
+ const blocked={...w,query:{...w.query,circleBlocked:(x,y,r)=>x===202*16+8&&y===67*16+8||w.query.circleBlocked(x,y,r)}};
+ assert.equal(lakeLandingCells(blocked).length,20);
 });

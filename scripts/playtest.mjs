@@ -24,10 +24,17 @@ const ANCHORS = {
   gate: { tx: 324.6, tz: 159.6 },
 };
 
+// Default delivery always uses the installed Chrome. For a verified cloud
+// machine, an explicitly selected official Chromium executable is permitted;
+// retain every original WebGPU, gameplay and capture assertion.
+const verifyBrowser = process.env.PIXEL_VERIFY_BROWSER;
+const verifyVulkan = process.env.PIXEL_VERIFY_VULKAN === '1';
 const browser = await chromium.launch({
-  channel: 'chrome',
+  ...(verifyBrowser ? { executablePath: verifyBrowser } : { channel: 'chrome' }),
+  ...(verifyVulkan ? { args: ['--enable-unsafe-webgpu', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--enable-features=Vulkan', '--use-vulkan=swiftshader'] } : {}),
   headless: true,
 });
+const captureTimeout = Math.min(180000, Math.max(30000, Number(process.env.PIXEL_VERIFY_SCREENSHOT_TIMEOUT_MS) || 30000));
 // Keep the same logical 480×270 viewport. On Actions use an integer 2×
 // backing so a software compositor can capture the dungeon without stalling.
 const onActions = process.env.GITHUB_ACTIONS === 'true';
@@ -56,7 +63,7 @@ const shot = async (name) => {
   shotNo++;
   const file = `v17-${String(shotNo).padStart(2, '0')}-${name}.png`;
   if (onActions) console.log('Capturing', file, viewport.width, await page.getAttribute('body', 'data-renderer'));
-  await page.screenshot({ path: path.join(SHOTS, file) });
+  await page.screenshot({ path: path.join(SHOTS, file), timeout: captureTimeout });
   return file;
 };
 const check = (name, cond, info) => {

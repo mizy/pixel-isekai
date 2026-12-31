@@ -41,3 +41,27 @@ test('narrow return ripple only in true original water, separate from actual riv
  const c=()=>({a:[],save(){},restore(){},fillRect(...p){this.a.push(p);}}),a=c(),b=c();
  f.draw(a,0);f.draw(b,1);assert.notDeepEqual(a.a,b.a);
 });
+
+test('main river deck material only uses 105 existing traversable bridge cells, with original boundary margins and a missing-asset fallback',async()=>{
+ const {moonRiverBridgeCells,createMoonRiverBridgePainter}=await load('src/world/generation/river-life-art.ts');
+ const atlas={naturalWidth:624,naturalHeight:480};
+ const env={hdScale:3,props:{'river-bridge-material-v1':[{img:atlas}]}};
+ for(const mode of ['base','streets','full']){
+  const world=worldLayout(mode),before=Buffer.from(world.ground),pois=JSON.stringify(world.query.objectInteractables);
+  const deck=moonRiverBridgeCells(world);assert.equal(deck.length,105);
+  const paint=createMoonRiverBridgePainter({...world,env}),missing=createMoonRiverBridgePainter({...world,env:{hdScale:3,props:{}}}),wrongSize=createMoonRiverBridgePainter({...world,env:{hdScale:3,props:{'river-bridge-material-v1':[{img:{naturalWidth:624,naturalHeight:0}}]}}});
+  const calls=[],ctx={save(){},restore(){},drawImage(...a){calls.push(a)}};
+  for(const {x,z} of deck){
+   assert.equal(world.getG(x,z),T.BRIDGE);assert.equal(world.query.circleBlocked(x*16+8,z*16+8,6),false);
+   const l=world.getG(x-1,z)!==T.BRIDGE?2:0,r=world.getG(x+1,z)!==T.BRIDGE?2:0,t=world.getG(x,z-1)!==T.BRIDGE?2:0,b=world.getG(x,z+1)!==T.BRIDGE?2:0;
+   const a=16-l-r,h=16-t-b;paint(ctx,x,z,T.BRIDGE);assert.deepEqual(calls.pop(),[atlas,(x-153)*48+l*3,(z-311)*48+t*3,a*3,h*3,x*16+l,z*16+t,a,h]);
+   missing(ctx,x,z,T.BRIDGE);wrongSize(ctx,x,z,T.BRIDGE);paint(ctx,x,z,T.WATER);assert.deepEqual(calls,[]);
+  }
+  for(const [x,z] of [[121,70],[125,71],[159,311],[159,322],[152,316],[166,316]])paint(ctx,x,z,T.BRIDGE);
+  assert.deepEqual(calls,[]);assert.deepEqual(Buffer.from(world.ground),before);assert.equal(JSON.stringify(world.query.objectInteractables),pois);
+ }
+ assert.deepEqual(manifest.props['river-bridge-material-v1'][0],{file:'river-bridge-material-v1/deck.webp',ox:0,oy:0});
+ const source=JSON.parse(fs.readFileSync('art-source/river-bridge-material-v1/source.json','utf8'));
+ assert.equal(sha('art-source/river-bridge-material-v1/original-atlas.png'),source.originalSha256);
+ assert.equal(sha(dest+'/river-bridge-material-v1/deck.webp'),source.runtimeSha256);
+});

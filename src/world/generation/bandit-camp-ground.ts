@@ -1,11 +1,12 @@
 // The camp's second tent has collapsed. The old fabric and worn paths are
 // static ground art, never new interactables, obstacles, light or encounter data.
 import { TILE } from '../../data';
+import type { EnvAssets } from '../../assets';
 import { forestGround } from './forest-watchpost';
 import { NS, T, hash2 } from './tiles';
 
 type Mark = 'track' | 'clearing' | 'cloth-left' | 'cloth-right' | 'debris';
-type Input = { getG(x:number,z:number):number; query:{circleBlocked(x:number,y:number,r:number):boolean} };
+type Input = { getG(x:number,z:number):number; query:{circleBlocked(x:number,y:number,r:number):boolean}; env?:EnvAssets|null };
 type Cell = Readonly<{x:number;z:number;tile:number;mark:Mark}>;
 const dry=(tile:number)=>forestGround(tile)||tile===T.DIRT||tile===T.DIRT_DARK;
 const protectedCell=(x:number,z:number)=>
@@ -79,11 +80,28 @@ export function paintBanditCampCell(c:CanvasRenderingContext2D,cell:Cell,adjacen
   }
 }
 
+// One continuous original ground texture follows the pre-existing legal route
+// and clearing mask only. Old cloth/debris and protected region remain intact.
+function paintTrackMaterial(c:CanvasRenderingContext2D,cell:Cell,adjacent:(dx:number,dz:number)=>boolean,env?:EnvAssets|null):boolean{
+  if(cell.mark!=='track'&&cell.mark!=='clearing')return false;
+  const art=env?.props['bandit-track-material-v1']?.[0]?.img;
+  if(!env||env.hdScale!==3||!art||art.naturalWidth!==384||art.naturalHeight!==768)return false;
+  const {x,z}=cell,u=x*TILE,v=z*TILE,n=Math.floor(hash2(x*17,z*11)*4);
+  const l=adjacent(-1,0)?0:2,r=adjacent(1,0)?16:14;
+  const t=adjacent(0,-1)?0:2+n%2,b=adjacent(0,1)?16:14-n%2;
+  c.save();c.imageSmoothingEnabled=false;c.globalAlpha=.9;
+  c.beginPath();c.rect(u+l,v+t,r-l,b-t);c.clip();
+  c.drawImage(art,(x-297)*48,(z-163)*48,48,48,u,v,TILE,TILE);
+  c.restore();return true;
+}
+
 export function createBanditCampGroundPainter(input:Input,authoredCloth=false){
   const planned=new Map(banditCampCells(input).map(c=>[c.z*NS+c.x,c]));
   return (c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
     if(x<297||x>304||z<163||z>178)return;
     const cell=planned.get(z*NS+x);
-    if(cell&&cell.tile===tile)paintBanditCampCell(c,cell,(dx,dz)=>planned.has((z+dz)*NS+x+dx),authoredCloth);
+    if(!cell||cell.tile!==tile)return;
+    const adjacent=(dx:number,dz:number)=>planned.has((z+dz)*NS+x+dx);
+    if(!paintTrackMaterial(c,cell,adjacent,input.env))paintBanditCampCell(c,cell,adjacent,authoredCloth);
   };
 }

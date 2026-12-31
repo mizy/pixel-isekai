@@ -17,6 +17,7 @@ import { banditLifeDetails } from './bandit-life-art';
 import { ruinLifeDetails } from './ruin-life-art';
 import { addFarmsteadScenery } from './farmstead-art';
 import { northRoadLifeJobs } from './farm-road-life';
+import { explorationClueJobs } from './exploration-clue-art';
 import { addRiverRestScenery } from './river-rest-art';
 import { riverLifeDetails,riverReturnFlowJob } from './river-life-art';
 import { southWaystationWorkJobs } from './south-waystation-art';
@@ -259,6 +260,7 @@ export function districts(context: ReturnType<typeof townScenery>) {
   jobs.push(...ruinLifeDetails(env,context));
   addFarmsteadScenery(jobs,context.buildings,env);
   jobs.push(...northRoadLifeJobs(env,context,lamps));
+  jobs.push(...explorationClueJobs(env,context));
   addRiverRestScenery(jobs,context.buildings,env);
   jobs.push(...riverLifeDetails(env,context,context.buildings));
   jobs.push(...creekRailEndJobs(context));

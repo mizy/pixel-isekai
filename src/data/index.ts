@@ -33,7 +33,7 @@ export { townRoutes, townWeather } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
 
-export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, type ValleyChoice } from './maps/valley';
+export { VALLEY, VALLEY_HUNTS, VALLEY_BRIDGE_MARK, KNIGHT_MARK, VALLEY_GUARD_MARK, VALLEY_GUARD, isValleyChoice, valleyClueLines, valleyFerryLines, type ValleyChoice } from './maps/valley';
 export type { Gardener, GardenFact, GardenHistory, GardenSave } from './characters/garden';
 export { contactSurface, strikeFeedback, type BattleSound, type ContactMaterial } from './animations/battle';
 export { creatureId, isCreatureId, simulationCreature, type CreatureId } from './monsters/identity';

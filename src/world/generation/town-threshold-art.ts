@@ -1,3 +1,4 @@
+import type { EnvAssets } from '../../assets';
 import { TILE } from '../../data';
 import { NS, T, hash2 } from './tiles';
 
@@ -20,9 +21,28 @@ export function townThresholdCells(input:Input):readonly Cell[]{
     return stone(tile)&&!input.query.circleBlocked(x*TILE+8,z*TILE+8,6)?[{x,z,tile,mark}]:[];
   });
 }
-export function createTownThresholdPainter(input:Input){
+// Six original flat rune tiles immediately south of the known tower door.
+// No new magic interaction, no update to the separate rune pulse pass.
+export function towerForecourtCells(input:Input){
+  const cells:{x:number;z:number}[]=[];
+  for(let z=180;z<=181;z++)for(let x=145;x<=147;x++){
+    if(input.getG(x,z)===T.RUNE&&!input.query.circleBlocked(x*TILE+8,z*TILE+8,6))cells.push({x,z});
+  }
+  return cells;
+}
+export function createTownThresholdPainter(input:Input&{env?:EnvAssets|null}){
+  const tower=new Set(towerForecourtCells(input).map(c=>c.z*NS+c.x));
   const plan=new Map(townThresholdCells(input).map(c=>[c.z*NS+c.x,c]));
   return(c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
+    if(tile===T.RUNE&&x>=145&&x<=147&&z>=180&&z<=181&&tower.has(z*NS+x)){
+      const env=input.env,art=env?.props['tower-forecourt-mosaic-v1']?.[0]?.img;
+      if(env?.hdScale===3&&art?.naturalWidth===144&&art.naturalHeight===96){
+        c.save();c.imageSmoothingEnabled=false;
+        c.drawImage(art,(x-145)*48,(z-180)*48,48,48,x*TILE,z*TILE,TILE,TILE);
+        c.restore();
+      }
+      return; // no-op on missing/invalid atlas: original rune texture remains
+    }
     if(x<144||x>174||z<151||z>180)return;
     const cell=plan.get(z*NS+x);if(!cell||cell.tile!==tile)return;
     const u=x*TILE,v=z*TILE;

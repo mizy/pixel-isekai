@@ -1,0 +1,172 @@
+{
+  "source": "exec-339e6e74-df98-48ed-bd3a-650778cf61c4.png",
+  "sourceSha256": "c08566f63caeec2390a72ed575e87ff744f408e8552297d6a6c5b5835dee3d3e",
+  "atlasSize": [
+    240,
+    96
+  ],
+  "runtimeSha256": "afcf09667d97641b464dfbe9ed2c6deca950f22dc109156b96ef83154948eef0",
+  "recipe": "crop true alpha>=64 within respective source grid, BOX downsample, 0.88 RGB for matte floor neutral, alpha below48 removed, source/logical boxes; final RGB material palette cool slate per columns .92/.96/1, .82/.91/1, .87/.94/1, .87/.94/1, .82/.91/1 (no alpha, lighting or shape change)",
+  "cells": [
+    {
+      "mark": "approach",
+      "variant": 0,
+      "sourceBox": [
+        58,
+        168,
+        336,
+        384
+      ],
+      "logicalBox": [
+        2,
+        3,
+        12,
+        10
+      ]
+    },
+    {
+      "mark": "foundation",
+      "variant": 0,
+      "sourceBox": [
+        409,
+        131,
+        674,
+        396
+      ],
+      "logicalBox": [
+        1,
+        1,
+        14,
+        14
+      ]
+    },
+    {
+      "mark": "mosaic",
+      "variant": 0,
+      "sourceBox": [
+        746,
+        131,
+        1029,
+        398
+      ],
+      "logicalBox": [
+        1,
+        1,
+        14,
+        14
+      ]
+    },
+    {
+      "mark": "inscription",
+      "variant": 0,
+      "sourceBox": [
+        1095,
+        134,
+        1368,
+        396
+      ],
+      "logicalBox": [
+        2,
+        3,
+        12,
+        11
+      ]
+    },
+    {
+      "mark": "sanctuary",
+      "variant": 0,
+      "sourceBox": [
+        1442,
+        140,
+        1714,
+        394
+      ],
+      "logicalBox": [
+        1,
+        1,
+        14,
+        14
+      ]
+    },
+    {
+      "mark": "approach",
+      "variant": 1,
+      "sourceBox": [
+        51,
+        558,
+        335,
+        778
+      ],
+      "logicalBox": [
+        2,
+        3,
+        12,
+        10
+      ]
+    },
+    {
+      "mark": "foundation",
+      "variant": 1,
+      "sourceBox": [
+        403,
+        528,
+        673,
+        789
+      ],
+      "logicalBox": [
+        1,
+        1,
+        14,
+        14
+      ]
+    },
+    {
+      "mark": "mosaic",
+      "variant": 1,
+      "sourceBox": [
+        745,
+        534,
+        1026,
+        792
+      ],
+      "logicalBox": [
+        1,
+        1,
+        14,
+        14
+      ]
+    },
+    {
+      "mark": "inscription",
+      "variant": 1,
+      "sourceBox": [
+        1095,
+        534,
+        1365,
+        789
+      ],
+      "logicalBox": [
+        2,
+        3,
+        12,
+        11
+      ]
+    },
+    {
+      "mark": "sanctuary",
+      "variant": 1,
+      "sourceBox": [
+        1434,
+        531,
+        1714,
+        789
+      ],
+      "logicalBox": [
+        1,
+        1,
+        14,
+        14
+      ]
+    }
+  ]
+}

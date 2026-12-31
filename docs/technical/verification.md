@@ -182,3 +182,5 @@ node tests/e2e/character-journey.mjs 568 .verify/journey/844-start.json --fire -
 `--boss` 在继续游戏后从农田走到史莱姆王，短剑击败满血首领，换上掉落的拳套并重铸。还有可提高的词条时用首领印记淬炼一项。等原首领自然复活，以同一副拳套再战，然后重载核对新旧两个编号、实际穿戴、衣裤、画笔、技能与成长。两战之间不读档、不改血量。脚本只核对一次抽取的有效范围和其余词条保持不变，出装不要求特定词条或固定增幅。
 
 `.verify/journey/` 保存过程截图与逐段记录。`tests/e2e/practice-growth.mjs` 单独控制目标血量与经验，检查空挥、实击和升级提示，并在二级配置月牙斩后用触屏验证收起武器、取消、整套穿戴与读回。`tests/e2e/reforge.mjs` 以受控同名装备在新环境导入原档重做同一操作。`tests/e2e/weapon-deeds.mjs` 使用受控首领血量和起手条件，覆盖两枪独立留名。`tests/e2e/clothing.mjs` 检查散件、套装、卸下及外观。`node tests/e2e/kit.mjs --phone` 检查预伤后的首领掉落和复战。静态上界与适用范围见[数值报告](pixel-balance-engine.md#角色与装备-v2)。
+
+云端实机验证可明确提供官方 Chromium 可执行路径 `PIXEL_VERIFY_BROWSER`，仅在需要时设 `PIXEL_VERIFY_VULKAN=1` 与合理的 `PIXEL_VERIFY_SCREENSHOT_TIMEOUT_MS`（30–180 秒范围）。默认安装的 Chrome、原全部断言、游戏逻辑及默认等待不变；不得以此跳过检查或规避权限限制。

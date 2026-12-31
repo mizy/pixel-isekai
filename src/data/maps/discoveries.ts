@@ -48,6 +48,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     text: [
       '山道旁有一处背风的营地：石头围成的火塘还温着，帐篷上落着几片没画完的叶子。',
       '你在火塘边歇了歇脚。谁在这儿生过火？大概是赶路去月影湖的旅人。',
+      '离营地先向北几步，再沿西侧官道南行；绕过石纹岔口，就能找到断碑。',
     ],
     heal: true,
     cooldownHours: 2,
@@ -66,6 +67,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     text: [
       '半截石碑歪在草里，碑面被风雨磨平，只剩几个方块字还能认：「……向北，水声起。」',
       '你伸手摸了摸碑面，指尖沾到一点没干透的墨。',
+      '循磨亮的石纹沿官道北行，经过营地北面的岔路再向东北找旅人。夜间山道有魔物，带武器和药水再走。',
     ],
     oneTimeReward: { ink: 2 },
     doneText: '碑上的字迹安安静静的，墨已经干了。',
@@ -81,6 +83,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     text: [
       '一个背着行囊的旅人蹲在路边，正对着岔路发愁。',
       '「往北是月影湖，往西过溪是遗迹——我绕了三圈又回来了。谢谢你分的干粮钱，这地图真该画清楚些。」',
+      '「回断碑，先沿来路向东绕回官道，再向南。营地在官道东边。」',
     ],
     oneTimeReward: { coin: 4 },
     doneText: '「顺着这条路走就到湖了，这回我记牢了。」',
@@ -113,6 +116,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     text: [
       '溪水边的断碑只剩半边，字迹被水汽泡得发胀：「……此溪为界，过桥者——」后半句断了。',
       '你擦掉碑上的青苔，露出一小段发光的符文。',
+      '沿碑北边的旧路向西，顺着湿石折回南岸；有半截旧鱼线的地方才可下竿。',
     ],
     oneTimeReward: { ink: 2 },
     doneText: '断碑立在溪边，符文已经暗下去了。',
@@ -152,7 +156,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     tx: 96,
     tz: 80,
     verb: '休整',
-    text: ['溪边有一处旧营地，木架塌了一半，火塘里积着雨水。', '你在背风处坐下来，把鞋里的水倒干净。'],
+    text: ['溪边有一处旧营地，木架塌了一半，火塘里积着雨水。', '你在背风处坐下来，把鞋里的水倒干净。', '循北面车辙绕上旧路，顺着破木板的支路到藤蔓宝箱。'],
     heal: true,
     cooldownHours: 2,
     oneTimeReward: { coin: 2 },
@@ -172,9 +176,10 @@ export const POIS: readonly PoiDef[] = freezeData([
     text: [
       '一个戴着破草帽的旅人在林缘打转，手里攥着画歪的地图。',
       '「林子东边有个石拱门，我进去看了一眼就出来了……不对，是没敢进去。顺着官道往西走就能回镇子，别学我乱拐。」',
+      '「向东找石拱门？先绕过大藤蔓南角，到它东边再北上官道。林中魔物多，记得带药水。」',
     ],
     oneTimeReward: { coin: 4 },
-    doneText: '「顺着官道往西，别拐进林子里。」',
+    doneText: '「回镇沿官道向西；往东找林道，记得绕藤蔓南角，再从东边北上官道。」',
   },
   {
     id: 'stele_forest',
@@ -249,7 +254,7 @@ export const POIS: readonly PoiDef[] = freezeData([
     tx: 176,
     tz: 298,
     verb: '休整',
-    text: ['河边的草坡上有一处被踩平的营地，远处能听见桥板吱呀作响。', '你在这里歇了歇脚，风吹过原野。'],
+    text: ['河边的草坡上有一处被踩平的营地，远处能听见桥板吱呀作响。', '你在这里歇了歇脚，风吹过原野。', '向西的岔口，顺湿石南折是河湾钓鱼点，循车辙向北则是旧木箱。两条路都可原路返回营地。'],
     heal: true,
     cooldownHours: 2,
     oneTimeReward: { coin: 2 },

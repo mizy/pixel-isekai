@@ -53,9 +53,29 @@ export function lakeLaneCells(input:GroundQuery){
   const tile=input.getG(x,z);return (tile===T.DIRT_DARK||tile===T.DIRT)&&!input.query.circleBlocked(tileToWorld(x),tileToWorld(z),6)?[{x,z,tile}]:[];
  });
 }
-export function createLakeLifePainter(input:GroundQuery){
+/** Only the old 3×2 + 5×3 dry fishing landing, never a new water crossing.
+ * The continuous wood source is clipped by the original legal T.WOOD cells. */
+export function lakeLandingCells(input:GroundQuery){
+ const cells:{x:number;z:number}[]=[];
+ for(let z=66;z<=70;z++)for(let x=200;x<=204;x++){
+  if(z<68&&(x<201||x>203))continue;
+  if(input.getG(x,z)===T.WOOD&&!input.query.circleBlocked(tileToWorld(x),tileToWorld(z),6))cells.push({x,z});
+ }
+ return cells;
+}
+export function createLakeLifePainter(input:GroundQuery&{env?:EnvAssets|null}){
+ const landing=new Set(lakeLandingCells(input).map(c=>c.z*NS+c.x));
  const plan=new Map(lakeLaneCells(input).map(c=>[c.z*NS+c.x,c]));
  return(c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
+  if(tile===T.WOOD&&x>=200&&x<=204&&z>=66&&z<=70&&landing.has(z*NS+x)){
+   const env=input.env,art=env?.props['lake-landing-material-v1']?.[0]?.img;
+   if(env?.hdScale===3&&art?.naturalWidth===240&&art.naturalHeight===240){
+    c.save();c.imageSmoothingEnabled=false;
+    c.drawImage(art,(x-200)*48,(z-66)*48,48,48,x*TILE,z*TILE,TILE,TILE);
+    c.restore();
+   }
+   return; // original tile remains the exact missing or wrong-size fallback
+  }
   if(x<218||x>235||z<68||z>77)return;
   const cell=plan.get(z*NS+x);if(!cell||cell.tile!==tile)return;
   const u=x*TILE,v=z*TILE;
