@@ -63,3 +63,16 @@ test('static chunk painter is deterministic, only paints precomputed safe cells;
  assert.deepEqual({ground:Buffer.from(w.ground),props:JSON.stringify(w.props),lamps:JSON.stringify(w.lamps),objects:JSON.stringify(w.query.objectInteractables),monsters:JSON.stringify(w.query.monsterSpawns)},before);
  assert.deepEqual(ruinsGroundCells(w),cells);
 });
+test('optional original ruin atlas selects exactly one bounded cell; absent or wrong dimensions use exact old marks',()=>{
+ const atlas={naturalWidth:240,naturalHeight:96},env={hdScale:3,props:{'ruin-pavement-v1':[{img:atlas}]}};const columns={approach:0,foundation:1,mosaic:2,inscription:3,sanctuary:4};
+ const draw=createRuinsGroundPainter({...w,env});
+ for(const cell of cells){let calls=[],stack=0;
+  const c={imageSmoothingEnabled:true,save(){stack++},restore(){stack--},drawImage(...args){calls.push(args)},fillRect(){assert.fail('healthy atlas should not paint box')}};
+  draw(c,cell.x,cell.z,w.getG(cell.x,cell.z));assert.equal(stack,0);assert.equal(calls.length,1);
+  const [im,sx,sy,sw,sh,x,y,width,height]=calls[0];assert.equal(im,atlas);assert.equal(sx,columns[cell.mark]*48);assert.ok(sy===0||sy===48);
+  assert.deepEqual([sw,sh,x,y,width,height],[48,48,cell.x*16,cell.z*16,16,16]);assert.equal(c.imageSmoothingEnabled,false);
+  for(const damaged of [null,{hdScale:3,props:{'ruin-pavement-v1':[{img:{naturalWidth:240,naturalHeight:0}}]}},{hdScale:1,props:{'ruin-pavement-v1':[{img:atlas}]}}]){
+   const fallback=createRuinsGroundPainter({...w,env:damaged});assert.deepEqual(rects(c=>fallback(c,cell.x,cell.z,w.getG(cell.x,cell.z))),rects(c=>paintRuinsMark(c,cell)));
+  }
+ }
+});

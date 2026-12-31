@@ -44,3 +44,22 @@ export const VALLEY = Object.freeze({
   entryBasin: strip(9, 57, 20, 68),
   colorTerrace: strip(73, 28, 83, 38),
 });
+
+/** Display-only guidance from the existing bridge/choice state. Ground motif
+ * locations and gameplay conditions remain owned by their original domains. */
+export function valleyClueLines(bridgeRestored: boolean) {
+  return Object.freeze([
+    '这场雨冲去了河谷的颜色。东岸有人在等一盏灯。从西岸残稿往东走，到岔路先看地面的旧纹。',
+    bridgeRestored
+      ? '连起来的木板纹朝北，北桥已经补绘，可以直接通行。圆石纹指向南石道，可绕开北岸警戒魔物。'
+      : '破损木板纹朝北，北桥可沿残线免费补绘，但有警戒魔物。圆石纹指向南石道，即使没有墨也能绕行。',
+    '过河沿东岸旧路向北到摆渡人（金点）。回西岸可原路折返，出口就在残稿西边。真正的颜色还留在纸里，把最后一笔留给对岸的人。',
+  ]);
+}
+
+export function valleyFerryLines(choice: ValleyChoice) {
+  const shared = '从渡口往南偏东走，残色台下的断剑可以挑战。沿同一岸路向北就能回来找我；返镇则循石路往西接过河路。';
+  return Object.freeze(choice === 'lamp'
+    ? ['灯亮了。它不必照亮整条河，只要有人走夜路时，知道前面有温暖。','我会守着它。累了就回来，落笔的人也需要休息。',shared]
+    : ['原来岸上等我的人，是小时候的我自己。我们从来没有真正告别。','这张渡口的记忆不再褪色。谢谢你，让我知道这条河曾有归途。',shared]);
+}

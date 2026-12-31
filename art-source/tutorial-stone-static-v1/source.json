@@ -1,0 +1,37 @@
+{
+  "original": {
+    "sha256": "1a2fb0eaf4d629f9bc47389a2df779c3751408e96550e0c53f8defd4d505f18f",
+    "mode": "built-in ImageGen",
+    "source": "original-atlas.png"
+  },
+  "assets": [
+    {
+      "id": "tutorial-stone-static-v1",
+      "sourceBBox": [
+        52,
+        370,
+        523,
+        687
+      ],
+      "size": [
+        90,
+        69
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "file": "public/assets/ai/env/tutorial-stone-static-v1/stone-v1.webp",
+      "sha256": "abf9de4846807b6936858972bd8d746e4c549ff976ccb7c3e7fc8ece6e69b740"
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "id": "dead-tree"
+    },
+    {
+      "id": "green-tree"
+    }
+  ],
+  "excludedReason": "Actual original tree sketch at (2520,2520) overlaps existing lamp (2520,2530), so adding detailed tree would worsen shared-scene occlusion. No lighting or lamp positions changed. First atlas with white alpha matte rejected; second transparent atlas stone selected."
+}

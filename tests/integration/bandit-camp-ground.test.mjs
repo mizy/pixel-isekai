@@ -53,3 +53,17 @@ test('cached painter stays in exact cell bounds and respects tile identity and s
   rects.length=0;paint(ctx,x,z,w.getG(x,z));assert.equal(rects.length,0);
  }
 });
+test('continuous local trail texture uses only old track and clearing masks; optional failure keeps every prior cell and protected encounter intact',()=>{
+ const w=worldLayout('full'),marks=banditCampCells(w),art={naturalWidth:384,naturalHeight:768},env={hdScale:3,props:{'bandit-track-material-v1':[{img:art}]}};
+ const healthy=createBanditCampGroundPainter({...w,env},true),old=createBanditCampGroundPainter(w,true),bad=createBanditCampGroundPainter({...w,env:{hdScale:3,props:{'bandit-track-material-v1':[{img:{naturalWidth:384,naturalHeight:0}}]}}},true);
+ const record=(paint,m)=>{const out=[];paint({fillRect:(...r)=>out.push(r)},m.x,m.z,m.tile);return out};
+ for(const m of marks){
+  assert.deepEqual(record(bad,m),record(old,m));
+  if(m.mark!=='track'&&m.mark!=='clearing'){assert.deepEqual(record(healthy,m),record(old,m));continue;}
+  const draw=[],clips=[],c={save(){},restore(){},beginPath(){},rect(...v){clips.push(v)},clip(){},drawImage(...v){draw.push(v)},fillRect(){assert.fail('healthy track should use source texture only')}};
+  healthy(c,m.x,m.z,m.tile);assert.deepEqual(draw,[[art,(m.x-297)*48,(m.z-163)*48,48,48,m.x*16,m.z*16,16,16]]);
+  assert.equal(clips.length,1);const [x,y,a,b]=clips[0];assert.ok(x>=m.x*16&&y>=m.z*16&&x+a<=(m.x+1)*16&&y+b<=(m.z+1)*16);
+ }
+ assert.equal(marks.filter(m=>m.mark==='track'||m.mark==='clearing').length,47);
+ for(const [x,z] of [[300,176],[300,180],[306,178]])healthy({drawImage(){assert.fail('protected encounter')},fillRect(){assert.fail('protected encounter')}},x,z,w.getG(x,z));
+});

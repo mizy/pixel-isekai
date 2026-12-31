@@ -6,3 +6,21 @@ test('225–228: actual texture symbols select bridge state on both sides, only 
 test('actual route art from original generated source with stable alpha and exact per-tile image draw',()=>{const m=JSON.parse(fs.readFileSync('art-source/valley-route-hints-v1/manifest.json')),manifest=JSON.parse(fs.readFileSync('public/assets/ai/env/env.json')),env={hdScale:3,props:{}};const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');assert.equal(sha('art-source/valley-route-hints-v1/original-atlas.png'),m.sourceSha256);for(const a of m.assets.filter(a=>['route-bridge-draft','route-bridge-restored','route-south-stone','route-exit'].includes(a.id))){const key='valley-'+a.id,asset=manifest.props[key][0];assert.equal(sha('public/assets/ai/env/'+asset.file),a.sha256);assert.ok(a.alphaOpaque>4000);env.props[key]=[{img:{naturalWidth:96,naturalHeight:96,id:a.id}}];}const q=input(false),p=createValleyRouteHintPainter(env,q,false);for(const m of valleyRouteHintCells(q,false))for(const t of m.tiles){const calls=[],c={save(){},restore(){},beginPath(){},rect(...a){calls.push(['clipRect',...a])},clip(){},translate(...a){calls.push(['translate',...a])},rotate(...a){calls.push(['rotate',...a])},drawImage(...a){calls.push(['draw',...a])}};p(c,t.x,t.z,t.tile);assert.equal(calls.filter(a=>a[0]==='draw').length,1);const d=calls.find(a=>a[0]==='draw');assert.equal(d[1].id,m.id);assert.deepEqual(d.slice(-2),[32,32]);assert.deepEqual(calls.find(a=>a[0]==='clipRect').slice(1),[t.x*16,t.z*16,16,16]);if(m.turn)assert.equal(calls.find(a=>a[0]==='rotate')[1],-Math.PI/2);p(c,t.x,t.z,T.WATER);assert.equal(calls.filter(a=>a[0]==='draw').length,1);}});
 
 test('229–230: selected-state original image and real lamp/cloth source textures have the exact published SHA',()=>{const src='art-source/valley-route-hints-v1',manifest=JSON.parse(fs.readFileSync(src+'/manifest.json')),env=JSON.parse(fs.readFileSync('public/assets/ai/env/env.json'));const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');for(const a of manifest.assets){const entry=env.props['valley-'+a.id][0];assert.equal(hash('public/assets/ai/env/'+entry.file),a.sha256);assert.equal(hash(src+'/baked/'+a.file),a.sha256);assert.deepEqual([entry.ox,entry.oy],[-a.logicalWidth/2,-a.logicalHeight/2]);}});
+
+test('305/306: optional distinct route material v2 prefers exact dimensions and falls back per mark without changing legal cells',()=>{
+ const manifest=JSON.parse(fs.readFileSync('public/assets/ai/env/env.json')),source=JSON.parse(fs.readFileSync('art-source/valley-route-material-v2/source.json'));
+ const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+ assert.equal(hash('art-source/valley-route-material-v2/original-atlas.png'),source.original.sha256);
+ for(const a of source.assets){const e=manifest.props[a.id][0];assert.deepEqual([e.ox,e.oy],[-16,-16]);assert.equal(hash(a.file),a.sha256);}
+ for(const restored of [false,true]){
+  const q=input(restored),marks=valleyRouteHintCells(q,restored),env={hdScale:3,props:{}};
+  for(const mark of marks){const key='valley-'+mark.id;env.props[key]=[{img:{id:key,naturalWidth:96,naturalHeight:96}}];if(manifest.props[key+'-v2'])env.props[key+'-v2']=[{img:{id:key+'-v2',naturalWidth:96,naturalHeight:96}}];}
+  const painter=createValleyRouteHintPainter(env,q,restored);
+  for(const mark of marks){
+   const key='valley-'+mark.id,first=mark.tiles[0],calls=[],ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},rotate(){},drawImage(img){calls.push(img.id)}};
+   painter(ctx,first.x,first.z,first.tile);const preferred=env.props[key+'-v2'];assert.deepEqual(calls,[preferred?key+'-v2':key]);
+   if(preferred){calls.length=0;delete env.props[key+'-v2'];painter(ctx,first.x,first.z,first.tile);assert.deepEqual(calls,[key]);calls.length=0;env.props[key+'-v2']=[{img:{id:'bad-size',naturalWidth:95,naturalHeight:96}}];painter(ctx,first.x,first.z,first.tile);assert.deepEqual(calls,[key]);env.props[key+'-v2']=preferred;}
+  }
+  assert.equal(marks.length,7);
+ }
+});

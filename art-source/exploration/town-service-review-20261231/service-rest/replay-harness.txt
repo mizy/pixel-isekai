@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import {resolve,join} from 'node:path';
+import {chromium} from 'playwright-core';import {preview} from 'vite';import {tapPanel} from '../scripts/verify/panelPoint.mjs';
+const out=resolve(process.argv[2]);fs.mkdirSync(out,{recursive:true});
+const server=await preview({preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({executablePath:process.env.DOT_CHROME,args:['--enable-unsafe-webgpu','--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-features=Vulkan','--use-vulkan=swiftshader']});
+const rows=[],errors=[],exitFailures=[];
+try{for(const [width,height] of [[844,390],[568,320]]){
+ const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await p.goto(server.resolvedUrls.local[0]);await p.waitForSelector('body[data-ready="1"]',{timeout:90000});assert.equal(await p.locator('body').getAttribute('data-renderer'),'webgpu');
+ const cdp=await p.context().newCDPSession(p);
+ const read=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,p=g.player;return{area:g.activeSceneId(),mode:g.mode,x:p.x,y:p.y,hp:p.hp,mp:p.mp,maxHp:p.maxHp,maxMp:p.maxMp,coin:g.items.coin,ink:g.items.ink,stage:g.quest.stage,fire:g.flags.fireLearned,brush:g.flags.rewriteUnlocked,slots:[...g.skillSlots],prompt:g.currentPrompt()};});
+ const tap=async id=>{const b=await p.locator('[data-act="'+id+'"]').boundingBox();assert.ok(b,id);await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await p.waitForTimeout(220);};
+ async function dialogue(){await tap('interact');await p.waitForFunction(()=>window.__pixelIsekai.game.mode==='dialogue');const lines=await p.evaluate(()=>window.__pixelIsekai.game.dialogue.lines.map(l=>l.text));return lines;}
+ async function finish(){for(let i=0;i<30&&(await read()).mode==='dialogue';i++){await tapPanel(p,await p.locator('#game-canvas-webgpu').boundingBox(),240,213);await p.waitForTimeout(180);}await p.waitForFunction(()=>window.__pixelIsekai.game.mode==='play');}
+ const setup=({room,at})=>p.evaluate(({room,at})=>{const g=window.__pixelIsekai.game,s=g.debugDefaultSave(0);s.prologueSeen=true;s.prologueMode='skipped';s.quest={...s.quest,stage:1};s.player={...s.player,hp:9,mp:4};s.items={...s.items,coin:20};s.hours=12;s.region={id:room,x:at[0],y:at[1]};return{imported:g.debugImportSave(JSON.stringify(s),0),loaded:g.debugLoadSlot(0)};},{room,at});
+ async function walk(x,y){
+  const plan=await p.evaluate(([x,y])=>{const g=window.__pixelIsekai.game,b=g.player,q=g.areas.inn().data,step=2,N=2048,id=(x,y)=>Math.round(y/step)*N+Math.round(x/step),xy=i=>[(i%N)*step,Math.floor(i/N)*step],a=id(b.x,b.y),z=id(x,y),queue=[a],prev=new Map([[a,-1]]);
+   for(let i=0;i<queue.length&&i<80000&&!prev.has(z);i++)for(const j of [queue[i]+1,queue[i]-1,queue[i]+N,queue[i]-N])if(!prev.has(j)&&!q.circleBlocked(...xy(j),6)){queue.push(j);prev.set(j,queue[i]);}if(!prev.has(z))throw Error('no original route '+x+','+y);
+   const list=[];for(let j=z;j!==-1;j=prev.get(j))list.push(xy(j));list.reverse();const pts=[];for(let i=1;i<list.length-1;i++)if((list[i][0]-list[i-1][0])!==(list[i+1][0]-list[i][0]))pts.push(list[i]);pts.push([x,y]);return pts;},[x,y]);
+  const stick=await p.locator('#joystick').boundingBox(),send=(type,dx=0,dy=0)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:stick.x+stick.width*(1+dx)/2,y:stick.y+stick.height*(1+dy)/2}]});
+  await send('touchStart');try{for(const [a,b] of plan){let ok=false;for(let i=0;i<700;i++){const s=await read();assert.equal(s.mode,'play');const dx=a-s.x,dy=b-s.y,d=Math.hypot(dx,dy);if(d<2.3){ok=true;break;}const k=(d>12?.98:.45)/d;await send('touchMove',dx*k,dy*k);await p.waitForTimeout(15);}assert.ok(ok,'stuck '+a+','+b);}}finally{await send('touchEnd');await p.waitForTimeout(240);}
+ }
+ for(const [room,at,exit,regex] of [
+ ['moon-deer-tavern',[211,180],[120,216],/罗莎.*右边吧台.*蘑菇浓汤.*不收钱.*回满生命和魔力/],
+ ['star-tower',[196,178],[160,232],/火球术放进第一个技能槽/]]){
+  if(width===844&&room==='moon-deer-tavern')continue; // already actual current pass in independent previous run
+  const z=await setup({room,at});assert.ok(z.imported&&z.loaded);await p.waitForTimeout(350);const initial=await read();assert.equal(initial.area,room);
+  const lines=await dialogue();assert.match(lines.join(''),regex);
+  await p.screenshot({path:join(out,width+'-'+room+'-dialogue.png'),timeout:120000});await finish();const result=await read();assert.equal(result.coin,initial.coin);assert.equal(result.ink,initial.ink);assert.equal(result.stage,initial.stage);
+  if(room==='moon-deer-tavern'){assert.ok(initial.hp<initial.maxHp);assert.equal(result.hp,result.maxHp);assert.equal(result.mp,result.maxMp);}
+  else{assert.equal(initial.fire,false);assert.equal(result.fire,true);assert.equal(result.brush,initial.brush);}
+  const repeated=await dialogue();if(room==='star-tower')assert.match(repeated.join(''),/K\/L\/U.*童年画笔不占它们/);await finish();const afterRepeat=await read();assert.equal(afterRepeat.coin,result.coin);assert.equal(afterRepeat.ink,result.ink);assert.equal(afterRepeat.fire,result.fire);assert.equal(afterRepeat.brush,result.brush);
+  await p.screenshot({path:join(out,width+'-'+room+'-repeat.png'),timeout:120000});
+  const row={width,height,room,initial,lines,result,repeated,afterRepeat};
+  rows.push(row);fs.writeFileSync(join(out,'progress.json'),JSON.stringify({rows,errors,exitFailures},null,2));console.log('town actual service effects and repeat',width,room,result.hp,result.mp,result.fire);
+  try{
+   await walk(...exit);row.doorBefore=await read();assert.match(row.doorBefore.prompt??'',/返回晨星镇/);await p.waitForTimeout(240);await tap('interact');await p.waitForFunction(()=>window.__pixelIsekai.game.activeSceneId()==='world',null,{timeout:15000});row.left=await read();assert.equal(row.left.coin,result.coin);assert.equal(row.left.ink,result.ink);assert.equal(row.left.fire,result.fire);
+  }catch(e){const actual=await read();exitFailures.push({width,room,message:e.message,actual});console.log('exit observation failed',width,room,JSON.stringify(actual),e.message);}
+  fs.writeFileSync(join(out,'progress.json'),JSON.stringify({rows,errors,exitFailures},null,2));
+ }
+ await cdp.detach();await p.close();
+ }assert.equal(rows.length,3);assert.deepEqual(errors,[]);console.log('DOT_TOWN_RESTORED_EFFECTS_REVIEW',rows.length,'exitFailures',exitFailures.length);
+}finally{fs.writeFileSync(join(out,'receipt.json'),JSON.stringify({scope:'controlled original legal service positions, actual dialogue and game-owned effects, actual repeat and real exit, no animation modifications, not natural full chapter',rows,errors,exitFailures},null,2));await browser.close();await server.close();}

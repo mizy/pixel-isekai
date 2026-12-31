@@ -1,0 +1,788 @@
+{
+  "scope": "controlled precleared original gallery/finale starts, real local route and door interactions, no actual boss or ending replay, current two restored wall hang placements",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "label": "gallery-entry",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 112,
+        "y": 208,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "gallery-turn",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 112,
+        "y": 125.99999999999883,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "gallery-east",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 326.73910962618,
+        "y": 99.63173891903307,
+        "blocked": false,
+        "prompt": "进入深厅",
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "deep-arrival",
+      "state": {
+        "room": "deep",
+        "mode": "play",
+        "x": 240,
+        "y": 200,
+        "blocked": false,
+        "prompt": "触碰画布 · 开战",
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "window",
+            "at": [
+              87,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              153,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              290,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              333,
+              64
+            ]
+          },
+          {
+            "id": "window",
+            "at": [
+              398,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "gallery-return",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 312,
+        "y": 104,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "finale-restored",
+      "state": {
+        "room": "finale",
+        "mode": "play",
+        "x": 240,
+        "y": 200,
+        "blocked": false,
+        "prompt": "触碰画布 · 再战",
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "studio_home"
+        ],
+        "hangs": [
+          {
+            "id": "window",
+            "at": [
+              95,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              139,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              181,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              299,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              344,
+              64
+            ]
+          },
+          {
+            "id": "window",
+            "at": [
+              383,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "finale-return",
+      "state": {
+        "room": "deep",
+        "mode": "play",
+        "x": 408,
+        "y": 144,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "studio_home"
+        ],
+        "hangs": [
+          {
+            "id": "window",
+            "at": [
+              87,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              153,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              290,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              333,
+              64
+            ]
+          },
+          {
+            "id": "window",
+            "at": [
+              398,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "gallery-entry",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 112,
+        "y": 208,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "gallery-turn",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 112,
+        "y": 125.99999999999883,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "gallery-east",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 327.00054017697767,
+        "y": 105.20418983697041,
+        "blocked": false,
+        "prompt": "进入深厅",
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "deep-arrival",
+      "state": {
+        "room": "deep",
+        "mode": "play",
+        "x": 240,
+        "y": 200,
+        "blocked": false,
+        "prompt": "触碰画布 · 开战",
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "window",
+            "at": [
+              87,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              153,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              290,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              333,
+              64
+            ]
+          },
+          {
+            "id": "window",
+            "at": [
+              398,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "gallery-return",
+      "state": {
+        "room": "gallery",
+        "mode": "play",
+        "x": 312,
+        "y": 104,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet"
+        ],
+        "hangs": [
+          {
+            "id": "gallery_hook_strip",
+            "at": [
+              88,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              144,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              190,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              309,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "finale-restored",
+      "state": {
+        "room": "finale",
+        "mode": "play",
+        "x": 240,
+        "y": 200,
+        "blocked": false,
+        "prompt": "触碰画布 · 再战",
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "studio_home"
+        ],
+        "hangs": [
+          {
+            "id": "window",
+            "at": [
+              95,
+              64
+            ]
+          },
+          {
+            "id": "gallery_torn_sheet",
+            "at": [
+              139,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              181,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              299,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              344,
+              64
+            ]
+          },
+          {
+            "id": "window",
+            "at": [
+              383,
+              64
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "finale-return",
+      "state": {
+        "room": "deep",
+        "mode": "play",
+        "x": 408,
+        "y": 144,
+        "blocked": false,
+        "prompt": null,
+        "choice": "lamp",
+        "stage": 10,
+        "coin": 20,
+        "ink": 0,
+        "pages": [
+          "valley_knight_defeated",
+          "studio_puppet",
+          "studio_color",
+          "studio_self",
+          "studio_home"
+        ],
+        "hangs": [
+          {
+            "id": "window",
+            "at": [
+              87,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              153,
+              64
+            ]
+          },
+          {
+            "id": "pinned_studies",
+            "at": [
+              290,
+              64
+            ]
+          },
+          {
+            "id": "empty_frame",
+            "at": [
+              333,
+              64
+            ]
+          },
+          {
+            "id": "window",
+            "at": [
+              398,
+              64
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,385 @@
+{
+  "scope": "controlled original legal service positions, actual dialogue and game-owned effects, actual repeat and real exit, no animation modifications, not natural full chapter",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "room": "star-tower",
+      "initial": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 196,
+        "y": 178,
+        "hp": 9,
+        "mp": 4.346666666666663,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "露娜 · 魔法教学"
+      },
+      "lines": [
+        "你是米拉说的那个新人？想学火球？不是谁都能放——先看看星辉认不认你。",
+        "（露娜用粉笔在石阶上画了个小符文圈，又递来一张星辉试纸）把手放上来，别紧张。",
+        "……咦，纸亮了。你身上那一点墨，居然让星辉应了。",
+        "听好：魔力是向世界借来的一小段光。火球术放进第一个技能槽，按 K 把光扔出去，消耗 4 点魔力，命中是 7 点伤害。",
+        "别乱烧森林。还有——魔物死了 17 秒会刷新，别贪刀。魔力会自己慢慢回来。"
+      ],
+      "result": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 196,
+        "y": 178,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "露娜 · 魔法教学"
+      },
+      "repeated": [
+        "老师说，魔法是向世界借来的一小段光。K/L/U 是三个普通技能槽，童年画笔不占它们。火球耗 4 点魔力哦。",
+        "魔力会自己慢慢回来。至于世界边缘为什么是一格一格的……老师不让我说。",
+        "如果你想知道「画布」的真相，去西北遗迹找艾拉，她是觉醒了的人。"
+      ],
+      "afterRepeat": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 196,
+        "y": 178,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "露娜 · 魔法教学"
+      },
+      "doorBefore": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 160.00670714446505,
+        "y": 230.79747050625684,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "返回晨星镇"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "room": "moon-deer-tavern",
+      "initial": {
+        "area": "moon-deer-tavern",
+        "mode": "play",
+        "x": 211,
+        "y": 180,
+        "hp": 9,
+        "mp": 4.479999999999995,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "罗莎 · 免费蘑菇汤"
+      },
+      "lines": [
+        "欢迎来到醉月鹿酒馆！我是罗莎，进门右边吧台的蘑菇浓汤不收钱。喝完能回满生命和魔力，路上累了就回来歇歇。",
+        "你看那盏灯，有时候会闪成整整齐齐的方格……大概是酒喝多了吧。"
+      ],
+      "result": {
+        "area": "moon-deer-tavern",
+        "mode": "play",
+        "x": 211,
+        "y": 180,
+        "hp": 60,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "罗莎 · 免费蘑菇汤"
+      },
+      "repeated": [
+        "欢迎来到醉月鹿酒馆！我是罗莎，进门右边吧台的蘑菇浓汤不收钱。喝完能回满生命和魔力，路上累了就回来歇歇。",
+        "你看那盏灯，有时候会闪成整整齐齐的方格……大概是酒喝多了吧。"
+      ],
+      "afterRepeat": {
+        "area": "moon-deer-tavern",
+        "mode": "play",
+        "x": 211,
+        "y": 180,
+        "hp": 60,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "罗莎 · 免费蘑菇汤"
+      },
+      "doorBefore": {
+        "area": "moon-deer-tavern",
+        "mode": "play",
+        "x": 120.0316535451997,
+        "y": 214.78589137439107,
+        "hp": 60,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "返回晨星镇"
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "room": "star-tower",
+      "initial": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 196,
+        "y": 178,
+        "hp": 9,
+        "mp": 4.346666666666663,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "露娜 · 魔法教学"
+      },
+      "lines": [
+        "你是米拉说的那个新人？想学火球？不是谁都能放——先看看星辉认不认你。",
+        "（露娜用粉笔在石阶上画了个小符文圈，又递来一张星辉试纸）把手放上来，别紧张。",
+        "……咦，纸亮了。你身上那一点墨，居然让星辉应了。",
+        "听好：魔力是向世界借来的一小段光。火球术放进第一个技能槽，按 K 把光扔出去，消耗 4 点魔力，命中是 7 点伤害。",
+        "别乱烧森林。还有——魔物死了 17 秒会刷新，别贪刀。魔力会自己慢慢回来。"
+      ],
+      "result": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 196,
+        "y": 178,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "露娜 · 魔法教学"
+      },
+      "repeated": [
+        "老师说，魔法是向世界借来的一小段光。K/L/U 是三个普通技能槽，童年画笔不占它们。火球耗 4 点魔力哦。",
+        "魔力会自己慢慢回来。至于世界边缘为什么是一格一格的……老师不让我说。",
+        "如果你想知道「画布」的真相，去西北遗迹找艾拉，她是觉醒了的人。"
+      ],
+      "afterRepeat": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 196,
+        "y": 178,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "露娜 · 魔法教学"
+      },
+      "doorBefore": {
+        "area": "star-tower",
+        "mode": "play",
+        "x": 160.01670371237006,
+        "y": 230.79381676425768,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "返回晨星镇"
+      }
+    }
+  ],
+  "errors": [],
+  "exitFailures": [
+    {
+      "width": 844,
+      "room": "star-tower",
+      "message": "page.waitForFunction: Timeout 15000ms exceeded.",
+      "actual": {
+        "area": "world",
+        "mode": "play",
+        "x": 2353.6,
+        "y": 2865.6,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "进入星辉魔法塔"
+      }
+    },
+    {
+      "width": 568,
+      "room": "moon-deer-tavern",
+      "message": "page.waitForFunction: Timeout 15000ms exceeded.",
+      "actual": {
+        "area": "world",
+        "mode": "play",
+        "x": 2768,
+        "y": 2881.6,
+        "hp": 60,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": false,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "进入醉月鹿酒馆"
+      }
+    },
+    {
+      "width": 568,
+      "room": "star-tower",
+      "message": "page.waitForFunction: Timeout 15000ms exceeded.",
+      "actual": {
+        "area": "world",
+        "mode": "play",
+        "x": 2353.6,
+        "y": 2865.6,
+        "hp": 9,
+        "mp": 30,
+        "maxHp": 60,
+        "maxMp": 30,
+        "coin": 20,
+        "ink": 0,
+        "stage": 1,
+        "fire": true,
+        "brush": false,
+        "slots": [
+          "fire",
+          "starlight",
+          "dodge"
+        ],
+        "prompt": "进入星辉魔法塔"
+      }
+    }
+  ]
+}

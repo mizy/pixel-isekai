@@ -1,0 +1,126 @@
+{
+  "scope": "independent controlled stage3 exact previous legal exit coordinate; ordinary touch and only on failure held touch/keyboard; no changes to runtime or saves after initialization",
+  "rows": [
+    {
+      "width": 844,
+      "type": "ordinary-touch-tap",
+      "before": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 184.063807847016,
+        "y": 229.77335747290064,
+        "slot": 0,
+        "prompt": "返回晨星镇",
+        "target": "exit",
+        "returnPos": {
+          "x": 2427.2,
+          "y": 2478.4
+        },
+        "saveFailed": false,
+        "stage": 3,
+        "potion": 9,
+        "toast": [
+          "晨星冒险者公会 · 南门回镇"
+        ],
+        "button": "tbtn a",
+        "visible": true,
+        "top": "interact",
+        "events": []
+      },
+      "after": {
+        "area": "world",
+        "mode": "play",
+        "x": 2427.2,
+        "y": 2478.4,
+        "slot": 0,
+        "prompt": "进入晨星冒险者公会",
+        "saveFailed": false,
+        "stage": 3,
+        "potion": 9,
+        "toast": [],
+        "button": "tbtn a",
+        "visible": true,
+        "top": "interact",
+        "events": [
+          {
+            "type": "pointerdown",
+            "action": "interact",
+            "t": 12665.900000002235
+          },
+          {
+            "type": "pointerup",
+            "action": "interact",
+            "t": 12668.800000000745
+          },
+          {
+            "type": "lostpointercapture",
+            "action": "interact",
+            "t": 12669
+          }
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "type": "ordinary-touch-tap",
+      "before": {
+        "area": "morningstar-guild",
+        "mode": "play",
+        "x": 184.063807847016,
+        "y": 229.77335747290064,
+        "slot": 0,
+        "prompt": "返回晨星镇",
+        "target": "exit",
+        "returnPos": {
+          "x": 2427.2,
+          "y": 2478.4
+        },
+        "saveFailed": false,
+        "stage": 3,
+        "potion": 9,
+        "toast": [
+          "晨星冒险者公会 · 南门回镇"
+        ],
+        "button": "tbtn a",
+        "visible": true,
+        "top": "interact",
+        "events": []
+      },
+      "after": {
+        "area": "world",
+        "mode": "play",
+        "x": 2427.2,
+        "y": 2478.4,
+        "slot": 0,
+        "prompt": "进入晨星冒险者公会",
+        "saveFailed": false,
+        "stage": 3,
+        "potion": 9,
+        "toast": [
+          "首次踏足 · 晨星镇"
+        ],
+        "button": "tbtn a",
+        "visible": true,
+        "top": "interact",
+        "events": [
+          {
+            "type": "pointerdown",
+            "action": "interact",
+            "t": 13335.099999997765
+          },
+          {
+            "type": "pointerup",
+            "action": "interact",
+            "t": 13344.599999997765
+          },
+          {
+            "type": "lostpointercapture",
+            "action": "interact",
+            "t": 13345
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,10 +1,11 @@
 // The old sanctuary's pavement exists as flat visual history only. No tile,
 // solid, actor, prop, lamp, quest or encounter data is touched by this painter.
 import { TILE } from '../../data';
+import type { EnvAssets } from '../../assets';
 import { NS, T, hash2 } from './tiles';
 
 export type RuinsMark = 'approach' | 'foundation' | 'mosaic' | 'inscription' | 'sanctuary';
-type Input = { getG(x:number,z:number):number; query:{circleBlocked(x:number,y:number,r:number):boolean} };
+type Input = { getG(x:number,z:number):number; query:{circleBlocked(x:number,y:number,r:number):boolean}; env?:EnvAssets|null };
 type Cell = Readonly<{x:number;z:number;mark:RuinsMark}>;
 const inside=(v:number,lo:number,hi:number)=>v>=lo&&v<=hi;
 const grass=(t:number)=>t===T.GRASS||t===T.GRASS_TUFT||t===T.GRASS_FLOWER||t===T.FOREST||t===T.FLOWERS;
@@ -83,6 +84,22 @@ export function paintRuinsMark(c:CanvasRenderingContext2D, cell:Cell) {
   else B('#617052',11,3,3,3);
 }
 
+// An optional, matte, original texture atlas for the five existing
+// marks. Its ten 16px cells stay within each original inset footprint.
+// Keep the old procedural mark exactly as the missing / wrong-size fallback.
+const atlasColumn:Readonly<Record<RuinsMark,number>>=Object.freeze({
+  approach:0,foundation:1,mosaic:2,inscription:3,sanctuary:4,
+});
+export function paintRuinsTexture(c:CanvasRenderingContext2D,cell:Cell,env?:EnvAssets|null):boolean {
+  const art=env?.props['ruin-pavement-v1']?.[0]?.img;
+  if(!env||!art||env.hdScale!==3||art.naturalWidth!==240||art.naturalHeight!==96)return false;
+  const variant=Math.floor(hash2(cell.x*13,cell.z*19)*2);
+  c.save();c.imageSmoothingEnabled=false;
+  c.drawImage(art,atlasColumn[cell.mark]*48,variant*48,48,48,cell.x*TILE,cell.z*TILE,TILE,TILE);
+  c.restore();
+  return true;
+}
+
 // Each cell must be dry and unblocked at painter creation on the real map.
 export function ruinsGroundCells(input:Input):readonly Cell[]{
   const cells:Cell[]=[];
@@ -93,14 +110,15 @@ export function ruinsGroundCells(input:Input):readonly Cell[]{
   }
   return cells;
 }
-// Reuse the existing terrainSurface regional painting callback. No extra
-// texture, depth job, cache or per-frame draw calls. The map lives with the
+// Reuse the existing terrainSurface regional painting callback. Optional
+// static texture only; no separate depth job, cache or per-frame draw calls.
+// The map lives with the
 // world and only 125 or fewer actual cells are assigned on the present layout.
 export function createRuinsGroundPainter(input:Input) {
   const planned=new Map(ruinsGroundCells(input).map(cell=>[cell.z*NS+cell.x,cell]));
   return (c:CanvasRenderingContext2D,x:number,z:number,tile:number):void=>{
     if(x<65||x>93||z<58||z>75)return;
     const cell=planned.get(z*NS+x);
-    if(cell&&ruinsGroundMark(x,z,tile)===cell.mark)paintRuinsMark(c,cell);
+    if(cell&&ruinsGroundMark(x,z,tile)===cell.mark&&!paintRuinsTexture(c,cell,input.env))paintRuinsMark(c,cell);
   };
 }

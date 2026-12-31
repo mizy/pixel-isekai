@@ -1,0 +1,11 @@
+844 independent-post-exit-start {"area":"world","mode":"play","x":2427.2,"y":2478.4,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"进入晨星冒险者公会","guide":"史莱姆","guidePos":{"x":3208,"y":2504},"low":false}
+844 route-stuck {"area":"world","mode":"play","x":2550.2225273598624,"y":2555.7286985676656,"hp":130,"maxHp":130,"mp":50,"stage":3,"kills":0,"totalKills":0,"coin":0,"ink":0,"potion":9,"prompt":"调查 补绘断桥 · 试笔","guide":"史莱姆","guidePos":{"x":3200.3715358804347,"y":2503.170770795482},"low":false}
+file:///tmp/pixel-dot-20261231/.verify/guild-first-fork-0543.mjs:38
+ try{for(const [a,b] of plan.corners){let arrived=false;for(let i=0;i<1000;i++){const s=await read();assert.equal(s.mode,'play');const dx=a-s.x,dy=b-s.y,d=Math.hypot(dx,dy);if(d<(a===x&&b===y?stop:3.2)){arrived=true;break;}const k=(d>12?.98:.5)/d;await send('touchMove',dx*k,dy*k);await p.waitForTimeout(16);}if(!arrived){const stuck=await read(),detail=await p.evaluate(([a,b])=>{const g=window.__pixelIsekai.game;return{actual:{x:g.player.x,y:g.player.y},target:{x:a,y:b},staticBlocked:g.world.circleBlocked(a,b,7),pageBlocked:g.pages.blocked(a,b,7)}},[a,b]);record('route-stuck',stuck,{detail,plan});throw Error('stuck on original route '+JSON.stringify(detail));}}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+
+Error: stuck on original route {"actual":{"x":2550.2225273598624,"y":2555.7286985676656},"target":{"x":2544,"y":2584},"staticBlocked":false,"pageBlocked":false}
+    at walk (file:///tmp/pixel-dot-20261231/.verify/guild-first-fork-0543.mjs:38:610)
+    at async file:///tmp/pixel-dot-20261231/.verify/guild-first-fork-0543.mjs:49:3
+
+Node.js v24.24.0

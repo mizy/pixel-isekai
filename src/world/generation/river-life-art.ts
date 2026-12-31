@@ -2,7 +2,7 @@ import type { EnvAssets } from '../../assets';
 import type { Building } from '../../data';
 import { POIS,TILE } from '../../data';
 import { RIVER_LODGE } from './river-rest';
-import { T,tileToWorld } from './tiles';
+import { NS,T,tileToWorld } from './tiles';
 type GroundQuery={getG(x:number,z:number):number;query:{circleBlocked(x:number,y:number,r:number):boolean}};
 
 export function isRiverLodge(b:Readonly<Building>){
@@ -68,4 +68,32 @@ export function riverReturnFlowJob(input:GroundQuery){
    c.save();c.globalAlpha=.15+.05*Math.sin(t*2.2);c.fillStyle='#d8f2e4';
    const dy=Math.sin(t*1.3);c.fillRect(x-4,y+dy,6,1);c.fillRect(x+1,y+2+dy,3,1);c.restore();
   }};
+}
+
+/** Main Moon River crossing only; the original irregular bank outline and
+ * 105 traversable BRIDGE cells keep their existing topology and collision.
+ * The atlas is contiguous in world coordinates, not repeated per tile. */
+export function moonRiverBridgeCells(input:GroundQuery){
+ const cells:{x:number;z:number}[]=[];
+ for(let z=311;z<=320;z++)for(let x=153;x<=165;x++){
+  if(input.getG(x,z)===T.BRIDGE&&!input.query.circleBlocked(tileToWorld(x),tileToWorld(z),6))cells.push({x,z});
+ }
+ return cells;
+}
+
+export function createMoonRiverBridgePainter(input:GroundQuery&{env?:EnvAssets|null}){
+ const cells=new Set(moonRiverBridgeCells(input).map(({x,z})=>z*NS+x));
+ return(c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
+  if(tile!==T.BRIDGE||x<153||x>165||z<311||z>320||!cells.has(z*NS+x))return;
+  const env=input.env,art=env?.props['river-bridge-material-v1']?.[0]?.img;
+  if(env?.hdScale!==3||art?.naturalWidth!==624||art.naturalHeight!==480)return;
+  // Preserve original two-pixel abutment detail on land transitions. The
+  // contact with the water and any original ground fixtures remains unchanged.
+  const left=input.getG(x-1,z)!==T.BRIDGE?2:0,right=input.getG(x+1,z)!==T.BRIDGE?2:0;
+  const top=input.getG(x,z-1)!==T.BRIDGE?2:0,bottom=input.getG(x,z+1)!==T.BRIDGE?2:0;
+  const w=TILE-left-right,h=TILE-top-bottom;
+  c.save();c.imageSmoothingEnabled=false;
+  c.drawImage(art,(x-153)*48+3*left,(z-311)*48+3*top,3*w,3*h,x*TILE+left,z*TILE+top,w,h);
+  c.restore();
+ };
 }

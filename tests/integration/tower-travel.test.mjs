@@ -31,7 +31,7 @@ test('star tower stages only native layout-referenced images with original sourc
  const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
  assert.equal(manifest.room,room.id);const optional=sources[room.id].optionalIds;assert.equal(optional.length,2);assert.deepEqual(manifest.assets.map(a=>a.id),[...ids,...optional].sort());assert.equal(manifest.layoutSha256,sha('src/world/interiors/star-tower-layout.json'));
  assert.deepEqual(readdirSync(dir).sort(),['room-art.json',...[...ids,...optional].map(id=>id+'.webp')].sort());
- for(const a of manifest.assets){const source=optional.includes(a.id)?'art-source/interior-isekai-v1/studies/tavern-tower-rug-textures-v1/star-tower/baked':/^(smithy|tower)_v2_/.test(a.id)?'art-source/workshop-tower-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
+ for(const a of manifest.assets){const source=a.id.startsWith('floor_tower_')&&a.id.endsWith('_v2')?'art-source/interior-isekai-v1/studies/tower-floor-material-v2/baked':optional.includes(a.id)?'art-source/interior-isekai-v1/studies/tavern-tower-rug-textures-v1/star-tower/baked':/^(smithy|tower)_v2_/.test(a.id)?'art-source/workshop-tower-life-v1/baked':root;assert.equal(a.sourceSha256,sha(source+'/'+a.id+'.png'));assert.equal(a.sha256,sha(dir+'/'+a.file));}
 });
 test('original outside tower door and Luna remain at original free points',()=>{
  const world=createWorldQuery(),entry=world.objectInteractables.find(o=>o.id==='tower_door');

@@ -1,0 +1,106 @@
+{
+  "original": "exec-efbc2f36-68db-4319-986d-8960c04e668e.png",
+  "originalSha256": "84013e91542776ad1db06af53b87c373c6b0780a32858611e38f7a0e427c1d7d",
+  "atlasSize": [
+    624,
+    672
+  ],
+  "sourceRecipe": "gutter-isolated original continuous patches, area downsample to exact 3x world footprint; median-align color to existing brown terrain and threshold; not light or shadow",
+  "patches": [
+    {
+      "mark": "worn",
+      "sourceBox": [
+        12,
+        12,
+        754,
+        724
+      ],
+      "runtimeSize": [
+        432,
+        432
+      ],
+      "runtimeOrigin": [
+        0,
+        0
+      ],
+      "worldTileOrigin": [
+        268,
+        196
+      ],
+      "sourceMedian": [
+        121.0,
+        79.0,
+        46.0
+      ],
+      "targetMedian": [
+        115,
+        91,
+        58
+      ]
+    },
+    {
+      "mark": "trail",
+      "sourceBox": [
+        785,
+        150,
+        1522,
+        433
+      ],
+      "runtimeSize": [
+        624,
+        240
+      ],
+      "runtimeOrigin": [
+        0,
+        432
+      ],
+      "worldTileOrigin": [
+        273,
+        189
+      ],
+      "sourceMedian": [
+        108.0,
+        70.0,
+        41.0
+      ],
+      "targetMedian": [
+        116,
+        88,
+        55
+      ]
+    }
+  ],
+  "runtimeSha256": "e4910adf160e2ca67c7064738d6d935a3678b61db3315db651ce6d69c5c1f221",
+  "rejectedBoard": {
+    "mark": "board",
+    "sourceBox": [
+      12,
+      752,
+      1522,
+      1012
+    ],
+    "runtimeSize": [
+      192,
+      36
+    ],
+    "runtimeOrigin": [
+      0,
+      672
+    ],
+    "worldTileOrigin": [
+      281,
+      193
+    ],
+    "sourceMedian": [
+      101.0,
+      62.0,
+      38.0
+    ],
+    "targetMedian": [
+      125,
+      99,
+      64
+    ],
+    "reason": "Actual 844 threshold less readable than existing broad planks, so not in runtime; preserve original board."
+  }
+}

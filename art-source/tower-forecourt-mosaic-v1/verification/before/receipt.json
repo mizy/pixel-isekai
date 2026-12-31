@@ -1,0 +1,148 @@
+{
+  "scope": "controlled tower south approach to actual existing tower doorway, real short touch and true entrance prompt, no repeat of old full service route",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "start": {
+        "x": 2353.6,
+        "y": 2916.6
+      },
+      "before": {
+        "x": 2353.6,
+        "y": 2916.6,
+        "mode": "play",
+        "area": "world",
+        "stage": 0,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 60,
+        "prompt": null,
+        "blocked": false,
+        "camera": {
+          "x": 2061.6923076923076,
+          "y": 2781.6923076923076
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        },
+        "low": false
+      },
+      "target": {
+        "x": 2353.6,
+        "y": 2878.6
+      },
+      "after": {
+        "x": 2353.6,
+        "y": 2877.399999999991,
+        "mode": "play",
+        "area": "world",
+        "stage": 0,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 60,
+        "prompt": "进入星辉魔法塔",
+        "blocked": false,
+        "camera": {
+          "x": 2061.6923076923076,
+          "y": 2742.923076923077
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        },
+        "low": false
+      },
+      "samples": 25
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "start": {
+        "x": 2353.6,
+        "y": 2916.6
+      },
+      "before": {
+        "x": 2353.6,
+        "y": 2916.6,
+        "mode": "play",
+        "area": "world",
+        "stage": 0,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 60,
+        "prompt": null,
+        "blocked": false,
+        "camera": {
+          "x": 2113.521126760563,
+          "y": 2781.1267605633802
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        },
+        "low": true
+      },
+      "target": {
+        "x": 2353.6,
+        "y": 2878.6
+      },
+      "after": {
+        "x": 2353.6,
+        "y": 2879.7999999999915,
+        "mode": "play",
+        "area": "world",
+        "stage": 0,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 60,
+        "prompt": "进入星辉魔法塔",
+        "blocked": false,
+        "camera": {
+          "x": 2113.521126760563,
+          "y": 2744.788732394366
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        },
+        "low": true
+      },
+      "samples": 39
+    }
+  ],
+  "errors": []
+}

@@ -9,6 +9,7 @@ export function stageRoom(out=dest,source=root,plan=layoutPath){
  if(!['moon-deer-tavern','morningstar-guild','morningstar-smithy','star-tower'].includes(layout.id)||library.hdScale!==3||layout.logicalTileSize!==16)throw Error('unrecognized source');
  fs.mkdirSync(out,{recursive:true});const assets=[];
  const extensionRoots=['guild-life-v1','workshop-tower-life-v1'].map(name=>path.join(path.dirname(path.dirname(source)),name,'baked'));
+ if(layout.id==='morningstar-smithy'||layout.id==='star-tower')extensionRoots.push(path.join(path.dirname(source),'studies',layout.id==='star-tower'?'tower-floor-material-v2':'smithy-floor-material-v2','baked'));
  if(layout.id==='morningstar-guild')extensionRoots.push(path.join(path.dirname(source),'studies','guild-rug-textures-v1','baked'));
  if(layout.id==='moon-deer-tavern'||layout.id==='star-tower')extensionRoots.push(path.join(path.dirname(source),'studies','tavern-tower-rug-textures-v1',layout.id==='moon-deer-tavern'?'moon-deer':'star-tower','baked'));
  const extensions=extensionRoots.flatMap(root=>{

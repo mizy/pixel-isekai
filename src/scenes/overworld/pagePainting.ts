@@ -2,6 +2,9 @@ import { drawActor } from '../../animation';
 import { residentCell,type Assets } from '../../assets';
 import { paintCat } from '../../ui';
 import { moonlit, sketches } from '../../data';
+import { drawForestVineStatic } from './forest-vine-static';
+import { drawFirstBridgeStatic } from './first-bridge-static';
+import { drawTutorialStoneStatic } from './tutorial-stone-static';
 export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:(id:string)=>boolean,day:number,h:number,assets:Assets,t:number){
   c.save();
   c.translate(-Math.round(cx),-Math.round(cy));
@@ -20,33 +23,35 @@ export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:
       c.fillRect(3078,898+j*16,4,4);
     }
   }
-  c.fillStyle='#342c46';
-  c.fillRect(4158,2608,84,88);
-  c.fillStyle='#645575';
-  c.fillRect(4166,2618,68,66);
-  for(let k=0;k<28;k++){
-    const px=4167+k*31%62,py=2620+k*23%60;
-    c.fillStyle=k%2?'#817086':'#4c415e';
-    c.fillRect(px,py,4+k%3,2);
-  }
-  for(const x of [4160,4232]){
-    for(let k=0;k<7;k++){
-      c.fillStyle='#433853';c.fillRect(x,2610+12*k,7,11);
-      c.fillStyle='#756287';c.fillRect(x,2610+12*k,7,2);
+  if(!drawForestVineStatic(c,assets.env,drawn('vine'),drawn('cave'))){
+    c.fillStyle='#342c46';
+    c.fillRect(4158,2608,84,88);
+    c.fillStyle='#645575';
+    c.fillRect(4166,2618,68,66);
+    for(let k=0;k<28;k++){
+      const px=4167+k*31%62,py=2620+k*23%60;
+      c.fillStyle=k%2?'#817086':'#4c415e';
+      c.fillRect(px,py,4+k%3,2);
     }
-  }
-  if(drawn('vine')){
-    c.fillRect(4184,2684,32,12);
-    c.fillStyle=drawn('cave')?'#8f7e86':'#ffd564';
-    c.fillRect(4193,2627,14,10);
-  }else for(let j=0;j<10;j++){
-    c.fillStyle=j%2?'#34664a':'#518749';
-    c.fillRect(4158+j*8,2608,9,81+(j%3)*5);
-    for(let k=0;k<7;k++){
-      const x=4158+j*8,y=2610+k*12;
-      c.fillStyle='#214639';c.fillRect(x+3,y,2,12);
-      c.fillStyle='#8dad50';c.fillRect(x,y,4,4);c.fillRect(x+4,y+5,4,4);
-      if((k+j)%6===1){c.fillStyle='#ffda81';c.fillRect(x+2,y+4,3,3);}
+    for(const x of [4160,4232]){
+      for(let k=0;k<7;k++){
+        c.fillStyle='#433853';c.fillRect(x,2610+12*k,7,11);
+        c.fillStyle='#756287';c.fillRect(x,2610+12*k,7,2);
+      }
+    }
+    if(drawn('vine')){
+      c.fillRect(4184,2684,32,12);
+      c.fillStyle=drawn('cave')?'#8f7e86':'#ffd564';
+      c.fillRect(4193,2627,14,10);
+    }else for(let j=0;j<10;j++){
+      c.fillStyle=j%2?'#34664a':'#518749';
+      c.fillRect(4158+j*8,2608,9,81+(j%3)*5);
+      for(let k=0;k<7;k++){
+        const x=4158+j*8,y=2610+k*12;
+        c.fillStyle='#214639';c.fillRect(x+3,y,2,12);
+        c.fillStyle='#8dad50';c.fillRect(x,y,4,4);c.fillRect(x+4,y+5,4,4);
+        if((k+j)%6===1){c.fillStyle='#ffda81';c.fillRect(x+2,y+4,3,3);}
+      }
     }
   }
   for(const [x,y,show] of [[4424,3208,h>=22||h<4],[2680,2904,drawn('rescued')]] as const){
@@ -68,32 +73,36 @@ export function paintPages(c:CanvasRenderingContext2D,cx:number,cy:number,drawn:
     };
     const line='#392940',paper='#eee1bf';
     if(i===0){
-      box('#423338',-37,-9,74,18);
-      box('#397484',-35,-7,70,14);
-      for(let j=-36;j<36;j+=6){
-        for(const side of [-1,1]){
-          box('#807171',j,side*8-1,5,3);
-          box('#caa57c',j,side*8-1,4,1);
+      if(!drawFirstBridgeStatic(c,assets.env,done)){
+        box('#423338',-37,-9,74,18);
+        box('#397484',-35,-7,70,14);
+        for(let j=-36;j<36;j+=6){
+          for(const side of [-1,1]){
+            box('#807171',j,side*8-1,5,3);
+            box('#caa57c',j,side*8-1,4,1);
+          }
         }
-      }
-      for(let j=-30;j<35;j+=10)box('#71caca',j,j%4,6,1);
-      for(let j=-16;j<16;j+=8){
-        box(line,j,-10,8,20);
-        box(done?'#b86739':paper,j,-9,7,17);
-        box(done?'#ffce76':'#998d83',j,-8,6,2);
-        box('#784632',j+1,6,6,2);
-        box('#6e3a29',j+2,-6,1,12);
-        box('#ed9956',j+4,-3,1,8);
-        if(!done)box('#244364',j,-5,8,10);
-      }
-      for(const x of [-18,13]){
-        for(const y of [-14,4]){
-          box(line,x,y,5,8);box('#ac633a',x+1,y,3,6);box('#ffda89',x+1,y,3,2);
+        for(let j=-30;j<35;j+=10)box('#71caca',j,j%4,6,1);
+        for(let j=-16;j<16;j+=8){
+          box(line,j,-10,8,20);
+          box(done?'#b86739':paper,j,-9,7,17);
+          box(done?'#ffce76':'#998d83',j,-8,6,2);
+          box('#784632',j+1,6,6,2);
+          box('#6e3a29',j+2,-6,1,12);
+          box('#ed9956',j+4,-3,1,8);
+          if(!done)box('#244364',j,-5,8,10);
+        }
+        for(const x of [-18,13]){
+          for(const y of [-14,4]){
+            box(line,x,y,5,8);box('#ac633a',x+1,y,3,6);box('#ffda89',x+1,y,3,2);
+          }
         }
       }
     }else if(i===1&&!done){
-      box(line,-15,-9,30,16);box(line,-10,-15,20,8);
-      box('#877991',-13,-8,26,12);box(paper,-9,-13,16,6);
+      if(!drawTutorialStoneStatic(c,assets.env)){
+        box(line,-15,-9,30,16);box(line,-10,-15,20,8);
+        box('#877991',-13,-8,26,12);box(paper,-9,-13,16,6);
+      }
     }else if(i===2){
       box(line,-3,-26,6,29);
       for(const j of [-1,0,1]){

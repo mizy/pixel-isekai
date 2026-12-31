@@ -41,7 +41,7 @@ test('Mira distinguishes registration, exact reserve, shortfall and active commi
   assert.match(report.lines[1], /镇东农田.*史莱姆.*金箭头/);
   const active = talk('mira', { stage: ST.CLEAR, kills: 2 });
   assert.equal(active.after, null);
-  assert.equal(active.lines[0], '清剿委托还在：魔物 2/3。J 挥剑，K 火球；别硬扛。');
+  assert.equal(active.lines[0], '清剿委托还在：魔物 2/3。J 普攻，K/L/U 使用已装备技能；别硬扛。');
 });
 
 test('sales require registration and enough coins, existing gear changes the destination', () => {
@@ -62,7 +62,7 @@ test('Geln only offers the side quest once and respects both endings', () => {
     const plan = talk('geln', { ...armed, side });
     assert.equal(plan.after, 'forge');
     assert.match(plan.lines[0], text);
-    assert.match(plan.lines[1], /瞧瞧炉子吧/);
+    assert.match(plan.lines[1], /熔炉.*锻造、强化.*先看预览.*确认才会耗材料/);
   }
 });
 

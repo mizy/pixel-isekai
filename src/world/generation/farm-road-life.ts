@@ -2,6 +2,8 @@ import type { EnvAssets } from '../../assets';
 import type { Building, Lamp } from '../../data';
 import { POIS, TILE } from '../../data';
 import { NS, T, hash2, tileToWorld } from './tiles';
+import { createFarmVegetablePainter } from './farm-vegetable-ground';
+import { createFarmWheatPainter } from './farm-wheat-canopy';
 
 type GroundQuery={getG(x:number,z:number):number;query:{circleBlocked(x:number,y:number,r:number):boolean}};
 
@@ -61,9 +63,11 @@ export function farmMudCells(input:GroundQuery){
   return [{x,z,tile,mark}];
  });
 }
-export function createFarmMudPainter(input:GroundQuery){
+export function createFarmMudPainter(input:GroundQuery&{env?:EnvAssets|null}){
+ const paintCrops=createFarmVegetablePainter(input,input.env??null),paintWheat=createFarmWheatPainter(input,input.env??null);
  const plan=new Map(farmMudCells(input).map(c=>[c.z*NS+c.x,c]));
  return(c:CanvasRenderingContext2D,x:number,z:number,tile:number)=>{
+  paintCrops(c,x,z,tile);paintWheat(c,x,z,tile);
   if(x<218||x>224||z<148||z>189)return;
   const cell=plan.get(z*NS+x);if(!cell||cell.tile!==tile)return;
   const u=x*16,v=z*16,fromLeft=x===218||x===219,edge=fromLeft?11:1;

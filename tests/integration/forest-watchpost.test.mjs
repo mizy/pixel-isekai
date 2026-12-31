@@ -107,3 +107,20 @@ test('custom timber hut is drawn within its declared exact job bounds, no oversi
  assert.ok(rects.length>20);assert.equal(job.y,193*16);assert.equal(job.radius,32);
  for(const [x,y,ww,hh] of rects)assert.ok(x>=job.x0&&y>=job.y0&&x+ww<=job.x1&&y+hh<=job.y1,JSON.stringify({x,y,ww,hh,job}));
 });
+test('continuous camp atlas follows only original legal marks and precisely falls back without the optional texture',()=>{
+ const atlas={naturalWidth:624,naturalHeight:672},env={hdScale:3,props:{'forest-camp-material-v1':[{img:atlas}]}};
+ const marks=forestCampCells(w),healthy=createForestCampGroundPainter({...w,env}),original=createForestCampGroundPainter(w);
+ const fallback=createForestCampGroundPainter({...w,env:{hdScale:3,props:{'forest-camp-material-v1':[{img:{naturalWidth:624,naturalHeight:0}}]}}});
+ const recorded=(paint,m)=>{const out=[];paint({fillRect:(...r)=>out.push(r)},m.x,m.z,m.tile);return out};
+ for(const m of marks){
+  if(m.mark==='board'){assert.deepEqual(recorded(healthy,m),recorded(original,m));continue;}
+  const calls=[],clips=[];let stack=0;
+  const c={save(){stack++},restore(){stack--},imageSmoothingEnabled:true,globalAlpha:1,beginPath(){},rect(...r){clips.push(r)},clip(){},drawImage(...args){calls.push(args)},fillRect(){assert.fail('healthy atlas should skip procedural rectangles')}};
+  healthy(c,m.x,m.z,m.tile);assert.equal(stack,0);assert.equal(calls.length,1);
+  const [im,sx,sy,sw,sh,x,y,ww,hh]=calls[0];assert.equal(im,atlas);assert.equal(sw,48);
+  {const trail=m.mark==='trail';assert.deepEqual([sx,sy,sh,x,y,ww,hh],[(m.x-(trail?273:268))*48,(m.z-(trail?189:196))*48+(trail?432:0),48,m.x*16,m.z*16,16,16]);
+   assert.equal(clips.length,1);const [cx,cy,cw,ch]=clips[0];assert.ok(cx>=x&&cy>=y&&cx+cw<=x+16&&cy+ch<=y+16);}
+  assert.deepEqual(recorded(fallback,m),recorded(original,m));
+ }
+ for(const [x,z] of [[272,197],[272,200],[276,200]]){const ctx={drawImage(){assert.fail('protected tile')},fillRect(){assert.fail('protected tile')}};healthy(ctx,x,z,w.getG(x,z));}
+});

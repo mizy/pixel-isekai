@@ -1,0 +1,552 @@
+{
+  "scope": "independent original trial bridge states at legal south approach, actual WebGPU and real touch to closed edge or across already restored bridge, independent optional 404 per texture, no free-trial payment or full route replay",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "label": "trial-restored",
+      "file": "844-trial-restored.png",
+      "before": {
+        "x": 2568,
+        "y": 2616,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": false,
+        "marks": [
+          "wet_bridge",
+          "learn_bridge"
+        ],
+        "prompt": null,
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": false
+        },
+        "camera": {
+          "x": 2275.6153846153848,
+          "y": 2481.230769230769
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        }
+      },
+      "after": {
+        "x": 2568,
+        "y": 2550.399999999985,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": false,
+        "marks": [
+          "wet_bridge",
+          "learn_bridge"
+        ],
+        "prompt": "调查 草稿 · 占领墨锚后定稿",
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": false
+        },
+        "camera": {
+          "x": 2275.6153846153848,
+          "y": 2417.5384615384614
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        }
+      },
+      "goal": 2548,
+      "reached": true,
+      "stopped": false,
+      "fault": null,
+      "loaded": [
+        {
+          "name": "broken-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        },
+        {
+          "name": "restored-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/broken-v1.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/restored-v1.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "unrepaired",
+      "file": "568-unrepaired.png",
+      "before": {
+        "x": 2568,
+        "y": 2616,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [],
+        "prompt": "调查 补绘断桥 · 试笔",
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": true
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2481.1267605633802
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 2568,
+        "y": 2580.399999999992,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [],
+        "prompt": "调查 补绘断桥 · 试笔",
+        "target": "史莱姆",
+        "collision": {
+          "here": true,
+          "world": false,
+          "page": true
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2444.788732394366
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "goal": 2568,
+      "reached": false,
+      "stopped": true,
+      "fault": null,
+      "loaded": [
+        {
+          "name": "broken-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        },
+        {
+          "name": "restored-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/broken-v1.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/restored-v1.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "trial-restored",
+      "file": "568-trial-restored.png",
+      "before": {
+        "x": 2568,
+        "y": 2616,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [
+          "wet_bridge",
+          "learn_bridge"
+        ],
+        "prompt": null,
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": false
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2481.1267605633802
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 2568,
+        "y": 2547.1999999999844,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [
+          "wet_bridge",
+          "learn_bridge"
+        ],
+        "prompt": "调查 草稿 · 占领墨锚后定稿",
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": false
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2415.2112676056336
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "goal": 2548,
+      "reached": true,
+      "stopped": false,
+      "fault": null,
+      "loaded": [
+        {
+          "name": "broken-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        },
+        {
+          "name": "restored-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/broken-v1.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/restored-v1.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "unrepaired",
+      "file": "568-unrepaired-missing-broken-v1.png",
+      "before": {
+        "x": 2568,
+        "y": 2616,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [],
+        "prompt": "调查 补绘断桥 · 试笔",
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": true
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2481.1267605633802
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 2568,
+        "y": 2580.399999999992,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [],
+        "prompt": "调查 补绘断桥 · 试笔",
+        "target": "史莱姆",
+        "collision": {
+          "here": true,
+          "world": false,
+          "page": true
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2444.788732394366
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "goal": 2568,
+      "reached": false,
+      "stopped": true,
+      "fault": "broken-v1.webp",
+      "loaded": [
+        {
+          "name": "broken-v1.webp",
+          "size": null
+        },
+        {
+          "name": "restored-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/broken-v1.webp",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/restored-v1.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "trial-restored",
+      "file": "568-trial-restored-missing-restored-v1.png",
+      "before": {
+        "x": 2568,
+        "y": 2616,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [
+          "wet_bridge",
+          "learn_bridge"
+        ],
+        "prompt": null,
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": false
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2481.1267605633802
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 2568,
+        "y": 2551.9999999999854,
+        "hp": 130,
+        "mode": "play",
+        "area": "world",
+        "stage": 3,
+        "items": {
+          "herb": 0,
+          "potion": 9,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "low": true,
+        "marks": [
+          "wet_bridge",
+          "learn_bridge"
+        ],
+        "prompt": "调查 草稿 · 占领墨锚后定稿",
+        "target": "史莱姆",
+        "collision": {
+          "here": false,
+          "world": false,
+          "page": false
+        },
+        "camera": {
+          "x": 2328.169014084507,
+          "y": 2419.43661971831
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "goal": 2548,
+      "reached": true,
+      "stopped": false,
+      "fault": "restored-v1.webp",
+      "loaded": [
+        {
+          "name": "broken-v1.webp",
+          "size": [
+            222,
+            84
+          ]
+        },
+        {
+          "name": "restored-v1.webp",
+          "size": null
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/restored-v1.webp",
+          "status": 404
+        },
+        {
+          "url": "http://127.0.0.1:33611/assets/ai/env/first-bridge-static-v1/broken-v1.webp",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "expectedFailures": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

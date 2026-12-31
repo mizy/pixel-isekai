@@ -1,0 +1,95 @@
+{
+  "scope": "recovered tree only; controlled original door approach, true touch entry and current actual asset loaded, not replay of entire old pass",
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "room": "morningstar-smithy",
+      "initial": {
+        "prompt": "进入晨星铁匠铺",
+        "x": 2808,
+        "y": 2425.6,
+        "coin": 20
+      },
+      "actual": {
+        "mode": "play",
+        "area": "morningstar-smithy",
+        "coin": 20,
+        "material": [
+          96,
+          64,
+          288,
+          192
+        ]
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "room": "star-tower",
+      "initial": {
+        "prompt": "进入星辉魔法塔",
+        "x": 2353.6,
+        "y": 2865.6,
+        "coin": 20
+      },
+      "actual": {
+        "mode": "play",
+        "area": "star-tower",
+        "coin": 20,
+        "material": [
+          144,
+          96,
+          432,
+          288
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "room": "morningstar-smithy",
+      "initial": {
+        "prompt": "进入晨星铁匠铺",
+        "x": 2808,
+        "y": 2425.6,
+        "coin": 20
+      },
+      "actual": {
+        "mode": "play",
+        "area": "morningstar-smithy",
+        "coin": 20,
+        "material": [
+          96,
+          64,
+          288,
+          192
+        ]
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "room": "star-tower",
+      "initial": {
+        "prompt": "进入星辉魔法塔",
+        "x": 2353.6,
+        "y": 2865.6,
+        "coin": 20
+      },
+      "actual": {
+        "mode": "play",
+        "area": "star-tower",
+        "coin": 20,
+        "material": [
+          144,
+          96,
+          432,
+          288
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "captureErrors": []
+}

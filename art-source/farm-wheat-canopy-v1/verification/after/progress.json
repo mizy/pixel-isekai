@@ -1,0 +1,518 @@
+{
+  "rows": [
+    {
+      "width": 844,
+      "height": 390,
+      "label": "west-plot",
+      "file": "844-west-plot.png",
+      "initial": {
+        "x": 3304,
+        "y": 2952
+      },
+      "before": {
+        "x": 3304,
+        "y": 2952,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 54,
+        "low": false,
+        "blocked": false,
+        "camera": {
+          "x": 3011.5384615384614,
+          "y": 2817
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        }
+      },
+      "after": {
+        "x": 3304,
+        "y": 2918.9999999999945,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 42,
+        "low": false,
+        "blocked": false,
+        "camera": {
+          "x": 3011.5384615384614,
+          "y": 2782.3846153846152
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        }
+      },
+      "target": {
+        "x": 3304,
+        "y": 2920
+      },
+      "fault": null,
+      "loaded": [
+        {
+          "name": "canopy.webp",
+          "current": [
+            576,
+            192
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:39921/assets/ai/env/farm-wheat-canopy-v1/canopy.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "label": "east-plot",
+      "file": "844-east-plot.png",
+      "initial": {
+        "x": 3784,
+        "y": 2952
+      },
+      "before": {
+        "x": 3784,
+        "y": 2952,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 54,
+        "low": false,
+        "blocked": false,
+        "camera": {
+          "x": 3492,
+          "y": 2817
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        }
+      },
+      "after": {
+        "x": 3784,
+        "y": 2920.999999999995,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 48,
+        "low": false,
+        "blocked": false,
+        "camera": {
+          "x": 3492,
+          "y": 2788.6153846153848
+        },
+        "view": {
+          "width": 584.3076923076923,
+          "height": 270
+        }
+      },
+      "target": {
+        "x": 3784,
+        "y": 2920
+      },
+      "fault": null,
+      "loaded": [
+        {
+          "name": "canopy.webp",
+          "current": [
+            576,
+            192
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:39921/assets/ai/env/farm-wheat-canopy-v1/canopy.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "west-plot",
+      "file": "568-west-plot.png",
+      "initial": {
+        "x": 3304,
+        "y": 2952
+      },
+      "before": {
+        "x": 3304,
+        "y": 2952,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 60,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3064.225352112676,
+          "y": 2816.6197183098593
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 3304,
+        "y": 2920.999999999995,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 48,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3064.225352112676,
+          "y": 2789.5774647887324
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "target": {
+        "x": 3304,
+        "y": 2920
+      },
+      "fault": null,
+      "loaded": [
+        {
+          "name": "canopy.webp",
+          "current": [
+            576,
+            192
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:39921/assets/ai/env/farm-wheat-canopy-v1/canopy.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "east-plot",
+      "file": "568-east-plot.png",
+      "initial": {
+        "x": 3784,
+        "y": 2952
+      },
+      "before": {
+        "x": 3784,
+        "y": 2952,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 54,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3544.225352112676,
+          "y": 2816.6197183098593
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 3784,
+        "y": 2920.599999999995,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 48,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3544.225352112676,
+          "y": 2789.5774647887324
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "target": {
+        "x": 3784,
+        "y": 2920
+      },
+      "fault": null,
+      "loaded": [
+        {
+          "name": "canopy.webp",
+          "current": [
+            576,
+            192
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:39921/assets/ai/env/farm-wheat-canopy-v1/canopy.webp",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "west-plot",
+      "file": "568-west-plot-missing-canopy.png",
+      "initial": {
+        "x": 3304,
+        "y": 2952
+      },
+      "before": {
+        "x": 3304,
+        "y": 2952,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 60,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3064.225352112676,
+          "y": 2816.6197183098593
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 3304,
+        "y": 2920.999999999995,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 48,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3064.225352112676,
+          "y": 2788.7323943661972
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "target": {
+        "x": 3304,
+        "y": 2920
+      },
+      "fault": "canopy.webp",
+      "loaded": [
+        {
+          "name": "canopy.webp",
+          "current": null
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:39921/assets/ai/env/farm-wheat-canopy-v1/canopy.webp",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "label": "east-plot",
+      "file": "568-east-plot-missing-canopy.png",
+      "initial": {
+        "x": 3784,
+        "y": 2952
+      },
+      "before": {
+        "x": 3784,
+        "y": 2952,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 54,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3544.225352112676,
+          "y": 2816.6197183098593
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "after": {
+        "x": 3784,
+        "y": 2920.999999999995,
+        "mode": "play",
+        "area": "world",
+        "stage": 4,
+        "items": {
+          "herb": 0,
+          "potion": 0,
+          "gel": 0,
+          "ear": 0,
+          "coin": 0,
+          "ink": 0,
+          "scroll": 0,
+          "crown": 0
+        },
+        "hp": 48,
+        "low": true,
+        "blocked": false,
+        "camera": {
+          "x": 3544.225352112676,
+          "y": 2791.2676056338028
+        },
+        "view": {
+          "width": 480,
+          "height": 270.4225352112676
+        }
+      },
+      "target": {
+        "x": 3784,
+        "y": 2920
+      },
+      "fault": "canopy.webp",
+      "loaded": [
+        {
+          "name": "canopy.webp",
+          "current": null
+        }
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:39921/assets/ai/env/farm-wheat-canopy-v1/canopy.webp",
+          "status": 404
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "expectedFailures": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

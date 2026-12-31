@@ -1,0 +1,77 @@
+{
+  "scope": "controlled original owned weapons; actual inventory UI selection and label-free screenshot clips; no purchase or animation/weapon data changes; not human blind study",
+  "rows": [
+    {
+      "width": 568,
+      "height": 320,
+      "clips": [
+        {
+          "x": 21,
+          "y": 206,
+          "width": 38,
+          "height": 38
+        },
+        {
+          "x": 75,
+          "y": 206,
+          "width": 38,
+          "height": 38
+        }
+      ],
+      "first": 5,
+      "second": 6,
+      "actual": {
+        "tab": 2,
+        "skillSel": 0,
+        "choice": 5,
+        "choices": [
+          {
+            "id": "iron_sword",
+            "name": "铁剑",
+            "icon": 4,
+            "owned": false
+          },
+          {
+            "id": "gale_dualblade",
+            "name": "疾风双刃",
+            "icon": 4,
+            "owned": false
+          },
+          {
+            "id": "traveler_spear",
+            "name": "旅者长枪",
+            "icon": 4,
+            "owned": false
+          },
+          {
+            "id": "boxing_gloves",
+            "name": "破空拳套",
+            "icon": 4,
+            "owned": false
+          },
+          {
+            "id": "oak_staff",
+            "name": "青橡长棍",
+            "icon": 4,
+            "owned": false
+          },
+          {
+            "id": "hunting_bow",
+            "name": "林猎弓",
+            "icon": 4,
+            "owned": true
+          },
+          {
+            "id": "reed_shortbow",
+            "name": "芦羽短弓",
+            "icon": 25,
+            "owned": true
+          }
+        ],
+        "coin": 40,
+        "weapon": "apprentice_sword"
+      }
+    }
+  ],
+  "errors": []
+}

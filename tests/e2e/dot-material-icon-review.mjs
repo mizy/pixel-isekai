@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {resolve,join} from 'node:path';import {chromium} from 'playwright-core';import {preview} from 'vite';import {tapPanel} from '../../scripts/verify/panelPoint.mjs';
+const out=resolve(process.argv[2]);fs.mkdirSync(out,{recursive:true});
+const server=await preview({preview:{host:'127.0.0.1',port:0}}),browser=await chromium.launch({executablePath:process.env.DOT_CHROME,args:['--enable-unsafe-webgpu','--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-features=Vulkan','--use-vulkan=swiftshader']}),rows=[],errors=[];
+try{for(const [width,height] of [[844,390],[568,320]]){
+ const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true});p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('requestfailed',r=>errors.push(r.url()));p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await p.goto(server.resolvedUrls.local[0]+(width===568?'?quality=low':''));await p.waitForSelector('body[data-ready="1"]',{timeout:90000});assert.equal(await p.locator('body').getAttribute('data-renderer'),'webgpu');
+ // Exact same controlled legal original IDs in both pages. No acquired reward claimed.
+ const initial=await p.evaluate(()=>{const g=window.__pixelIsekai.game,s=g.debugDefaultSave(0);s.prologueSeen=true;s.prologueMode='skipped';s.quest={...s.quest,stage:4,kills:3,totalKills:3};s.flags={...s.flags,swordBought:true,outfitBought:true};s.items={...s.items,potion:2,herb:2,gel:2,ear:2};return{imported:g.debugImportSave(JSON.stringify(s),0),loaded:g.debugLoadSlot(0),items:{...g.items}};});assert.ok(initial.imported&&initial.loaded);
+ const mode=m=>p.waitForFunction(m=>window.__pixelIsekai.game.mode===m,m,{timeout:20000}),box=()=>p.locator('#game-canvas-webgpu').boundingBox(),tap=async(x,y)=>{await tapPanel(p,await box(),x,y);await p.waitForTimeout(200);};
+ const read=()=>p.evaluate(()=>{const g=window.__pixelIsekai.game,v=g.buildInventory();return{mode:g.mode,tab:v.tab,filter:v.filter,cursor:v.cursor,grid:v.grid?.map(c=>({name:c.name,icon:c.icon,count:c.count,category:c.category})),items:{...g.items},weapon:g.equipment.weapon,low:g.lowDetail};});
+ const pause=await p.locator('.tbtn.pause').boundingBox();await p.touchscreen.tap(pause.x+pause.width/2,pause.y+pause.height/2);await mode('pause');await tap(180,59);await mode('panel');
+ await tap(38,26);await tap(172,65);const material=await read();assert.equal(material.tab,0);assert.equal(material.filter,3);assert.deepEqual(material.grid.map(c=>[c.name,c.count,c.icon]),[['月光草',2,7],['史莱姆凝胶',2,8],['哥布林耳',2,9]]);assert.deepEqual(material.items,initial.items);
+ const b=await box(),scale=Math.min(b.width/480,b.height/270);const clips=material.grid.map((c,i)=>({name:c.name,x:Math.floor(b.x+b.width/2+(18+i*46-240)*scale),y:Math.floor(b.y+b.height/2+(92-135)*scale),width:Math.ceil(32*scale),height:Math.ceil(32*scale)}));
+ // Selection must not consume or sell; inspect each existing material detail.
+ const chosen=[];await p.screenshot({path:join(out,width+'-materials.png'),timeout:120000});
+ for(let i=0;i<3;i++){await tap(34+46*i,108);const q=await read();assert.equal(q.cursor,i);assert.deepEqual(q.items,material.items);chosen.push(q.grid[q.cursor].name);}
+ rows.push({width,height,material,clips,chosen,initial});console.log('actual materials',width,JSON.stringify(chosen),material.low);await p.close();
+}assert.equal(rows.length,2);assert.deepEqual(errors,[]);console.log('DOT_MATERIAL_ICON_AUDIT_PASS',rows.length);
+}finally{fs.writeFileSync(join(out,'receipt.json'),JSON.stringify({scope:'controlled original three material IDs and qty, actual bag filter, screenshots and real selection, no natural gain or human blind test claimed',rows,errors},null,2));await browser.close();await server.close();}
