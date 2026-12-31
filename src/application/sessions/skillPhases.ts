@@ -78,7 +78,7 @@ export function createSkillPhases(
     });
     if (!armed) return false;
     session.motion.interrupt(interruptSwing('jump_slash', p.invulnT, true).invulnT);
-    present(() => session.addFloater(p.x, p.y - 42, '跳斩！', plan.color));
+    present(() => session.addFloater(p.x, p.y - 42, session.weaponDef()?.family==='fist'?'跳砸！':'跳斩！', plan.color));
     return true;
   }
 
@@ -250,6 +250,12 @@ export function createSkillPhases(
     session.updateAutoLock(dt);
     const key = SKILL_SLOT_KEYS[session.skillSlots?.indexOf('parry')];
     session.progression?.training.advance(dt);
+    const hold=session.actions.charging;
+    if(hold){
+      session.actions.advanceHold(dt);
+      if(hold.elapsed<hold.profile.seconds&&hold.elapsed+dt>=hold.profile.seconds&&session.down('j'))
+        present(()=>session.addFloater(p.x,p.y-42,hold.profile.name+' · 蓄满','#ffe1a3'));
+    }
     session.actions.advanceShield(dt, !!key && session.down(key));
     if (session.actions.shield === 'guard') {
       present(()=>session.spawnSlashArc(p.x,p.y-10,0,16,Math.PI*2,'#81cdef','#dbfaff',0.04,'ring'));
@@ -323,7 +329,7 @@ export function createSkillPhases(
       if (!p.attackHitDone && def) {
         // Free steps follow the stick. Keep locked collision steps on their established axis.
         const [fx, fy] = session.lockTarget ? DIR_VEC[p.dir] : facingVector(p);
-        const lunge = swingLunge(base.lunge, def.speed, dt);
+        const lunge = swingLunge(base.lunge, def.speed, dt)*(session.actions.heavy?.profile.step??1);
         session.motion.displace(session.activeCollision(), fx * lunge, fy * lunge, 5);
       }
       const timing = () => ({ elapsed: p.attackElapsed, hitAt: p.attackHitAt, hitDone: p.attackHitDone });
@@ -332,7 +338,7 @@ export function createSkillPhases(
         session.applySwordHit();
       }
       if (
-        session.jBuffered &&
+        !session.actions.heavy && session.jBuffered &&
         session.equipment.sword &&
         canChainSwing({
           active: true, swing: timing(), stage: p.attackStage,

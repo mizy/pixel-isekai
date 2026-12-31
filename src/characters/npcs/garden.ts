@@ -1,3 +1,4 @@
+import { visible, bestAvailable } from './intent';
 import { PLACES, TILE, type GardenFact, type GardenHistory, type Gardener, type GardenSave,
   type Interactable, type Npc } from '../../data';
 
@@ -9,14 +10,6 @@ type Job = Readonly<{ action: Action; target: Point; plot?: string; since: numbe
 const distance = (a:Point,b:Point) => Math.hypot(a.x-b.x,a.y-b.y);
 const names = { vera:'薇拉', nico:'妮可' } as const;
 export function isGardener(id:string): id is Gardener { return id === 'vera' || id === 'nico'; }
-
-function visible(from:Point,to:Point,solid:Solid) {
-  const d = distance(from,to);
-  if (d > 144) return false;
-  for (let i=4;i<d;i+=4)
-    if (solid(from.x+(to.x-from.x)*i/d,from.y+(to.y-from.y)*i/d,1)) return false;
-  return true;
-}
 
 // The garden's east opening spans rows 4 and 5. Approach on the same side before crossing.
 function gardenWaypoint(n:Point, goal:Point):Point {
@@ -137,7 +130,7 @@ export function createGarden() {
       helpful?78:vera?25:65,!near?'玩家不在附近':tired?'受阻冷却':m.trust<0?'先工作':!working?'休整':'');
     add('wait',waiting && m.trust>=0?{x:patrol.x+18,y:patrol.y+16}:home,
       m.returnHome||tired?115:waiting&&m.trust>=0?90:working?18:52);
-    const best=candidates.filter(c=>!c.reason).sort((a,b)=>b.score-a.score)[0];
+    const best=bestAvailable(candidates);
     if(best) {
       const changed=old?.action!==best.action || old?.plot!==best.plot;
       if(changed) m.arrived=0;

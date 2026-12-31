@@ -206,12 +206,24 @@ export interface Pickup {
 
 import { LAUNCH_GRAVITY, LAUNCH_TIME, verticalTravel } from '../balance/physics';
 
+// Relative body mass by silhouette and armour. Keep the existing stun/landing clock.
+const launchMass:Readonly<Record<MonsterKind,number>>=Object.freeze({
+  cave_bat:.55, ink_moth:.55, lantern_wisp:.55, paper_crane:.55,
+  slime:.6, brush_imp:.65, chroma_leech:.7, broken_mask:.75,
+  reed_serpent:.8, spore_mushroom:.9, goblin:1, thread_soldier:1,
+  ruin_acolyte:1, hourglass:1.1, forest_wolf:1.2, cave_scorpion:1.3,
+  marsh_crab:1.5, thorn_vine:1.6, joint_puppet:1.8, eraser:2,
+  shell_beetle:2.25, bristle_boar:3, goblin_king:Infinity,
+});
+type Launched=Readonly<{launchT?:number;kind?:string;role?:string;fieldBoss?:string;wolfKing?:boolean}>;
 // Continuous height for collision. The atlas rounds only at presentation time.
-export function airborneHeight(m:Readonly<{launchT?:number}>) {
+export function airborneHeight(m:Launched) {
+  if (!m.launchT || m.role==='boss' || m.fieldBoss || m.wolfKing) return 0;
+  const mass=m.kind && Object.hasOwn(launchMass,m.kind) ? launchMass[m.kind as MonsterKind] : 1;
   const time=LAUNCH_TIME-Math.min(LAUNCH_TIME,Math.max(0,m.launchT??0));
-  return Math.max(0,verticalTravel(LAUNCH_GRAVITY*LAUNCH_TIME/2,LAUNCH_GRAVITY,time));
+  return Math.max(0,verticalTravel(LAUNCH_GRAVITY*LAUNCH_TIME/2,LAUNCH_GRAVITY,time))/mass;
 }
-export function launchHeight(m:Readonly<{launchT?:number}>) {
+export function launchHeight(m:Launched) {
   return Math.round(airborneHeight(m));
 }
 export type ProjectileOwner = 'player' | 'enemy';

@@ -1,4 +1,4 @@
-import { MONSTER_STRIKE, WOLF_POUNCE, strikeFeedback } from '../../data';
+import { heavyPhase, type HeavyProfile, MONSTER_STRIKE, WOLF_POUNCE, strikeFeedback } from '../../data';
 import type { sampleActorRig } from '../frames/directions';
 import { sampleHeroAttack, sampleHeroCast, type FramePose } from './action';
 
@@ -123,11 +123,15 @@ type CombatFrame = Readonly<{
 type Gesture = Readonly<{
   time: number;
   aimAngle?: number;
+  offhand?: FramePose['offhand'];
   weapon?: FramePose['weapon'];
   starStaff?: 'fire'|'ice';
   clothing?: FramePose['clothing'];
   sprint: boolean;
   jump?: number;
+  jumpAttack?: boolean;
+  charging?: Readonly<{profile:HeavyProfile;elapsed:number}>;
+  heavy?: Readonly<{profile:HeavyProfile;power:number}>;
   kick?: number;
   dash?: FramePose['dir'];
   defense?: FramePose['defense'];
@@ -151,10 +155,12 @@ export function battlePose(p: CombatFrame, cues: Gesture): FramePose {
       : { attack: 0, strike: undefined };
   return {
     attack,
-    strike,
-    stage: p.attackStage,
+    strike:cues.charging?heavyPhase(cues.charging.profile,cues.charging.elapsed):
+      cues.heavy&&strike!==undefined&&strike<0?-strike*heavyPhase(cues.heavy.profile,cues.heavy.power*cues.heavy.profile.seconds):strike,
+    stage:cues.charging?.profile.stage??p.attackStage,
+    heavyPower:cues.charging?cues.charging.elapsed/cues.charging.profile.seconds:cues.heavy?.power,
     aimAngle: (p.attackT > 0 ? hit?.angle : undefined) ?? cues.aimAngle ?? (cues.dash ? undefined : p.heading),
-    weapon: cues.weapon,
+    weapon: cues.weapon, offhand: cues.offhand,
     ...(cues.starStaff && {starStaff:cues.starStaff}),
     ...(cues.clothing && { clothing: cues.clothing }),
     dir: cues.dash ?? p.dir,
@@ -163,7 +169,7 @@ export function battlePose(p: CombatFrame, cues: Gesture): FramePose {
     stride: p.animT,
     moving: p.moving,
     sprint: p.moving && cues.sprint,
-    jump: cues.jump,
+    jump: cues.jump, jumpAttack:cues.jumpAttack,
     ...(cues.kick!==undefined && {kick:cues.kick}),
     defense,
     dash: !!cues.dash && defense?.kind !== 'dodge',

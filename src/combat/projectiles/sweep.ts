@@ -9,7 +9,7 @@ const bodies = Object.freeze({
 
 export function projectileBody(kind: Monster['kind'] | 'human',launchT?:number) {
   const shape=kind === 'human' ? bodies.player : kind === 'goblin_king' ? bodies.boss : bodies.monster;
-  return launchT ? {...shape,offset:shape.offset+airborneHeight({launchT})} : shape;
+  return launchT ? {...shape,offset:shape.offset+airborneHeight({kind,launchT})} : shape;
 }
 
 // Keep stationary targets in their cells across batches. Refresh membership before tracing.

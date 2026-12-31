@@ -1,5 +1,6 @@
 // 晨曦三视图原画的像素选区和绑定原点。每个选区用原帧内坐标，半开区间。
 // 重叠边缘用作关节余量，遮挡下的底色在加载时补齐。运行时绝不改写纹理。
+import { bindShield } from './shield';
 import { bindCloth, CLOTH_ROWS } from './cloth';
 import { WEAPONS, weaponFamily, type WeaponId } from '../../data';
 import { residentParts } from './humanoid-residents';
@@ -155,25 +156,42 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
     c.fillStyle = color;
     c.fillRect(x, y, w, h);
   };
+  if (id==='gale_dualblade') {
+    // One tapered short sword per grip. Only the final two pixels form the point.
+    box('#142237',-2,-len+2,5,len+3);
+    box(edge,-2,-len+2,5,len-6);
+    box(core,-1,-len,3,len-4);
+    box(light,0,-len-2,1,len-2);
+    box('#fffadd',1,-len+2,1,6);
+    box('#2b2837',-5,-5,11,3);
+    box('#e6b35e',-5,-5,11,1);
+    box('#ffe38c',-2,-6,5,3);
+    box(edge,-1,-6,3,2);
+    box('#71482f',-1,-2,3,6);
+    box('#eec679',-1,4,3,2);
+    return;
+  }
   if (weaponFamily(id)==='fist') {
     box(edge,-5,-8,11,12); box(core,-4,-7,9,8); box(light,-3,-6,6,2);
     box(light,-4,1,9,2); box(edge,0,-4,1,4);
     return;
   }
   if (weaponFamily(id)==='staff') {
-    box(edge,-2,-28,4,40); box(core,-1,-27,2,38);
-    for(const y of [-27,-23,8]) box(light,-2,y,4,2);
+    box(edge,-2,-28,5,41); box(core,-1,-27,3,39);
+    box('#ce9451',0,-25,1,35);
+    box('#59372c',-2,-4,5,10);
+    for(const y of [-27,-24,8,11]) box(light,-2,y,5,1);
     return;
   }
   if (weaponFamily(id)==='bow') {
     const art=bowArt[id];
     if (art) {
       art.rows.forEach((line,y)=>[...line].forEach((key,x)=>{
-        if (key!=='.') box(art.palette[key]!,x-7,y-24,1,1);
+        if (key!=='.' && key!=='q') box(art.palette[key]!,x-7,y-24,1,1);
       }));
       return;
     }
-    box(light,-5,-19,1,37);
+
     for(let y=-18;y<=18;y++){
       const x=3-Math.floor(y*y/43);
       box(edge,x-1,y,4,1); box(core,x,y,2,1);
@@ -182,15 +200,19 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
     return;
   }
   if (id === 'traveler_spear') {
-    // Procedural pixel-game art, append after the baked body atlas.
-    box('#251d2c', -2, -22, 4, 35);
-    box('#8a5f43', -1, -21, 2, 33);
-    box('#cead76', -1, -20, 1, 30);
-    box(edge, -3, -len + 3, 7, 7);
-    box(core, -2, -len + 1, 5, 8);
-    box(light, 0, -len - 2, 1, 9);
-    box('#d7b96f', -2, -17, 4, 2);
-    box('#71514b', -2, 9, 4, 3);
+    // Slender shaft and leaf-shaped steel point. The rig sets the full shaft length.
+    box('#231c29',-1,-23,3,36);
+    box('#bc8050',0,-23,1,35);
+    box('#623b34',-1,-6,3,14);
+    box('#c39758',0,-6,1,14);
+    for(const y of [-20,-7,7,11])box('#ffd87c',-1,y,3,1);
+    box(edge,-1,-len+1,3,7);
+    box(edge,-3,-len+4,7,3);
+    box(core,-2,-len+3,5,3);
+    box(light,0,-len-2,1,9);
+    box('#f7c660',-2,-len+7,5,1);
+    box('#a13931',-3,-len+8,2,3);
+    box('#ee7540',-4,-len+10,2,2);
     return;
   }
   box('#1c192e', -2, -len, 5, len + 5);
@@ -202,10 +224,6 @@ function weapon(c: CanvasRenderingContext2D, id: WeaponId) {
   box('#f7ba58', -5, -5, 11, 2);
   box(light, -1, -6, 3, 3);
   box(edge, 0, -5, 1, 1);
-  if (id === 'gale_dualblade') {
-    box(core, 3, -len, 2, 7);
-    box(light, 4, -len - 2, 1, 4);
-  }
 }
 
 function buildView(c: CanvasRenderingContext2D, source: CanvasImageSource, row: number, bind: Palette) {
@@ -305,6 +323,8 @@ function buildWeapons(c: CanvasRenderingContext2D, row: number) {
         c.save();
         c.translate(x + 7,pivotY);
         weapon(c, id);
+        // Solid texel outside the bow crop for animated string and shaft layers.
+        if(family==='bow'){c.fillStyle='#ffebba';c.fillRect(10,0,1,1);}
         c.restore();
         return [
           id,
@@ -343,7 +363,7 @@ function bindSheet(
   const sheet = document.createElement('canvas');
   sheet.width = 48 * (15 + WEAPONS.length - 3);
   const height = 48 * 3 + 12;
-  sheet.height = height + (image ? 0 : CLOTH_ROWS);
+  sheet.height = height + (image ? 0 : CLOTH_ROWS) + 48;
   const c = sheet.getContext('2d');
   if (!c || typeof c.clip !== 'function') return;
   c.imageSmoothingEnabled = false;
@@ -363,5 +383,5 @@ function bindSheet(
   }
   const front = view(0, 'front'), back = view(1, 'back'), side = view(2, 'side');
   const dress = image ? undefined : bindCloth<HeroPart>(c, [front, back, side], height);
-  return Object.freeze({ sheet, shadow, front, back, side, ...(dress && { dress }) });
+  return Object.freeze({ sheet, shield:bindShield(c,sheet.height-48), shadow, front, back, side, ...(dress && { dress }) });
 }

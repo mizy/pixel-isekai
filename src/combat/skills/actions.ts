@@ -1,4 +1,4 @@
-import { KICK_SECONDS } from '../../data';
+import { heavyProfile, heavyPower, type WeaponId, type HeavyProfile, KICK_SECONDS } from '../../data';
 import { weaponHistory } from './weaponHistory';
 import type { Monster, Wielded } from '../../data';
 import { stepGust } from './phases';
@@ -35,6 +35,9 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
   let locked: object | null = null;
   let target: Monster | null = null;
   let remaining = 0, freeze = 0, hits = 0;
+  type Hold=Readonly<{id:WeaponId;shield:boolean;epoch:number;profile:HeavyProfile;elapsed:number}>;
+  let charging:Hold|undefined;
+  let heavy:Readonly<{id:WeaponId;profile:HeavyProfile;power:number}>|undefined;
   let buffered = false;
   let contact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null = null;
   let shieldTime = 0, raised = false, spent = false;
@@ -51,6 +54,7 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
     resolved = new WeakSet();
     initiator = null;
     crowdTime = 0;
+    charging=heavy=undefined;
     spell = undefined;
     lowerShield();
     history.clear();
@@ -126,7 +130,24 @@ export function createBattleActions(enrollment: (monster: Monster) => object | n
       remaining = next ? seconds : 0;
     },
     buffer(value: boolean) { if (!closed) buffered = value; },
-    beginSwing() { if (!closed) contact = null; },
+    get charging(){return charging;},
+    get heavy(){return heavy;},
+    holdAttack(id:WeaponId,shield:boolean,epoch:number){
+      if(closed||charging)return;
+      charging=Object.freeze({id,shield,epoch,profile:heavyProfile(id,shield),elapsed:0});
+    },
+    advanceHold(dt:number){
+      if(!charging||!(dt>0)||charging.elapsed>=charging.profile.seconds)return;
+      charging=Object.freeze({...charging,elapsed:Math.min(charging.profile.seconds,charging.elapsed+dt)});
+    },
+    cancelHold(){charging=undefined;},
+    beginSwing() {
+      if(closed)return;
+      const power=charging&&heavyPower(charging.profile,charging.elapsed);
+      heavy=charging&&power?Object.freeze({id:charging.id,profile:charging.profile,power}):undefined;
+      charging=undefined;
+      contact=null;
+    },
     hit(elapsed?: number, critical = false, angle?: number) {
       if (closed) return;
       hits++;

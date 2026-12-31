@@ -1,15 +1,20 @@
 import { asset } from '../catalog.mjs';
-import { families, looks } from './official.js';
+import { weaponBranch } from './weapon-branches.js';
+import { looks } from './official.js';
 import { WEAPONS } from '../../../src/data/index.ts';
 const slots = { set: '试穿组合', coat: '上装', trousers: '下装' };
 export const keyOf = (row) => (row.slot ? row.pieceId ?? (row.slot + '-' + row.value) : asset(row).key);
 export function category(f, row) {
+  if(f.id==='weapon'&&!row.offhand&&row.preview?.kind!=='project'){
+    const branch=weaponBranch(row.base??row.value);
+    if(branch)return branch.name;
+  }
   if (row.category) return row.category;
   switch (f.id) {
     case 'dress':
       return slots[row.slot ?? 'set'];
     case 'weapon':
-      return families[WEAPONS.find((w) => w.id === row.value)?.family] ?? '其他';
+      return '其他';
     case 'actor':
       return ['hero', 'mira'].includes(keyOf(row)) ? '人物' : '怪物';
     case 'skill':

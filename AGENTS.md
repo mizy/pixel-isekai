@@ -16,6 +16,7 @@
 
 ## 游戏 UI
 
+- **未经用户明确允许，不得新建 HTML 文件或独立页面。** 游戏、工厂、资产库、预览和验收工具都遵守此规则。优先复用现有页面、导航、资产树和预览区。需要独立页面时先说明原因，获得用户明确同意后再创建。
 - 后续所有游戏 UI 参考 Apple [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games/) 和 [Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls/)，遵循[项目交互规范](docs/design/game-ui.md)。优先模拟手机横屏，保留像素美术与键鼠操作。验收检查实际触控尺寸、安全区、可读性、反馈和误触恢复。
 
 ## 模块架构与代码规模

@@ -106,10 +106,14 @@ function review(id){
   $('map').dataset.ready=id;
 }
 async function start(){
+  $('rooms').href=document.referrer?new URL('/map#layouts',document.referrer).href:'/map#layouts';
   $('archive').href=document.referrer?new URL('/map#assets',document.referrer).href:'/map#assets';
   const bundle=createAssetLibrary(0,INTERIOR_ART_SOURCES).acquire();
-  window.addEventListener('pagehide',()=>{world?.disposeTerrain();world?.navigation.dispose();bundle.release()},{once:true});
-  assets=await bundle.ready;
+  let disposed=false;
+  window.addEventListener('pagehide',()=>{disposed=true;world?.disposeTerrain();world?.navigation.dispose();bundle.release()},{once:true});
+  try { assets=await bundle.ready }
+  catch(error){if(disposed&&error.name==='AbortError')return;throw error}
+  if(disposed)return;
   review('current');view.locate(159,157,66,'晨星镇');
   $('version').onchange=e=>review(e.target.value);
   $('file').onchange=async e=>{

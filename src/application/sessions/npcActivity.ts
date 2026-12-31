@@ -1,3 +1,4 @@
+import { createResidentSense } from './residentSense';
 import { sessionPort } from './ports';
 import { createActivitySchedule, isGardener } from '../../characters';
 import { townWeather, townRoutes, type Interactable } from '../../data';
@@ -5,7 +6,7 @@ import type { PlayState } from './state';
 import { protectsStarterBridge } from './pages';
 
 export const npcActivityPort = sessionPort(
-  ['input','areas','mode','interact','sceneGeneration','garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
+  ['entities','monsters','simTick','input','areas','mode','interact','sceneGeneration','garden', 'addToast', 'day','pages','capturedStrongholds','hours','quest','flags', 'world', 'player', 'npcs', 'residents', 'rng', 'interactables'],
   [],
 );
 
@@ -66,6 +67,7 @@ export function createNpcActivity(
       session.world.moveWithCollision(point, dx, dy, radius),
   };
 
+  const sense=createResidentSense(session);
   const schedule = createActivitySchedule();
   let objects: readonly Interactable[] | undefined;
   let plants: Interactable[]=[];
@@ -79,8 +81,11 @@ export function createNpcActivity(
       nextChat=0;
     }
     nextChat-=elapsed;
+    sense.observe(elapsed);
     for (const n of session.npcs) {
-      if(isGardener(n.id) && plants.length) {
+      const intent=sense.read(n)?.chosen;
+      const emergency=intent && intent.action!=='routine' && intent.action!=='attend';
+      if(isGardener(n.id) && plants.length && !emergency) {
         session.garden.step(n.id,n,session.player,session.hours,plants,session.world.circleBlocked,elapsed,
           target=>session.residents.gardenWalk(n,target,elapsed,navigation.move));
         if(nextChat<=0) {
@@ -91,9 +96,9 @@ export function createNpcActivity(
         continue;
       }
       // A walker can choose a new destination and consume behavior RNG this tick.
-      const dt = schedule(n, session.player, elapsed, !!(n.wander || n.customClip || n.animT || n.hurtT || n.flashT));
+      const dt = schedule(n, session.player, elapsed, !!(emergency || n.wander || n.customClip || n.animT || n.hurtT || n.flashT));
       if (dt === null) continue;
-      session.residents.advance(n, session.player, dt, rain ? (n.id === "pip" ? 20 : 10) : session.hours, navigation);
+      session.residents.advance(n, session.player, dt, rain ? (n.id === "pip" ? 20 : 10) : session.hours, navigation, intent);
     }
     if(nextChat<=0) nextChat=1;
   }

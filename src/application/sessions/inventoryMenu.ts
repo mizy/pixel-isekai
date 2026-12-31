@@ -33,7 +33,6 @@ export function createInventoryMenu(
     undo?.();
     return false;
   }
-
   function updatePanel(dt: number): void {
     void dt;
     const click = session.input.takeClick();
@@ -256,6 +255,20 @@ export function createInventoryMenu(
           break;
         }
         case 'alternate': session.weaponChoice = (session.weaponChoice + 1) % session.gear.optionCount(); break;
+        case 'toggleShield': {
+          const before = session.gear.read();
+          const tab = session.panelTab;
+          const change = () => {
+            if (session.mode !== 'panel' || session.panelTab !== tab || session.gear.read() !== before) return;
+            if (weaponChangeBlocked(session)) return session.setPanelMsg('连段或技能结束后再换装');
+            if (!session.gear.toggleShield()) return session.setPanelMsg('请先装备单手剑');
+            if (session.saveNow()) return;
+            session.gear.restore(before);
+            session.setPanelMsg('保存失败，副手未变');
+          };
+          if (!session.deferUntilStable(change)) change();
+          break;
+        }
         case 'toggleWeapon':
           if (weaponChangeBlocked(session)) { session.setPanelMsg('连段或技能结束后再换装'); break; }
           if (!session.gear.toggleWeapon()) session.setPanelMsg('尚未获得武器');

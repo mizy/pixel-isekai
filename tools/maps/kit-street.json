@@ -1,0 +1,15 @@
+{
+ "schema":1,"seed":71,"width":79,"height":35,"road":25,
+ "stream":[[49,9],[49,10],[55,10],[55,28],[53,28],[53,34]],
+ "residents":[{"id":"clerk","home":"grain","work":"guild"},{"id":"vendor","home":"rosa","work":"market"}],
+ "outside":[
+  {"type":"range","at":[0,0]},{"type":"ravine","at":[28,0]},
+  {"type":"cascade","at":[43,0]},{"type":"grotto","at":[56,0]},{"type":"stone-arch","at":[68,0]},
+  {"id":"grain","type":"cottage","at":[1,15],"room":{"size":[13,11],"items":["bed","kitchen","sacks"]}},
+  {"id":"glen","type":"forge","at":[12,14],"room":{"size":[12,10],"items":["hearth","rack","anvil","tools","barrel","crate"]}},
+  {"id":"rosa","type":"lodge","at":[27,12],"room":{"size":[14,12],"items":["counter","kitchen","barrel","bed"]}},
+  {"id":"market","type":"villa","at":[38,11],"room":{"size":[17,14],"items":["alcove","bed","kitchen","books"]}},
+  {"id":"guild","type":"hall","at":[56,11],"room":{"size":[13,10],"items":["counter","table","chair","books","tools"]}},
+  {"type":"orchard","at":[69,14]},{"type":"garden","at":[0,28]},{"type":"orchard","at":[27,27]}
+ ]
+}

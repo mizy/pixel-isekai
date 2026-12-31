@@ -1,3 +1,5 @@
+import { JUMP_SECONDS } from '../../../src/combat/index.ts';
+import { practiceUnit } from './sparring.js';
 import { sword } from './visual.js';
 import { controls } from './controls.js';
 import { asset } from '../catalog.mjs';
@@ -35,7 +37,7 @@ export function practice($, selected) {
     $('practice').disabled = true;
     try {
       const blade =
-        current.preview ? null : current.value === 'hero-sword'
+        current.id==='weapon' ? player : current.preview ? null : current.value === 'hero-sword'
           ? player
           : current.value === 'hero-four'
             ? await sword({ id: 'actor', value: 'hero-sword' }, controls(document.createDocumentFragment()))
@@ -69,6 +71,7 @@ function mount($, row, model, blade, close) {
   ];
   if (blade && model !== blade) clips.push(...blade.clips);
   if (model === blade) clips.push({ id: 'jump', name: '跳跃', duration: 0.96 });
+  const chainLength = clips.filter(c=>c.stage!==undefined).length;
   const find = (id) => clips.find((c) => c.id === id);
   const title = (clip) => labels[clip.id] ?? clip.name;
   const onlyWalk = !!model.drawWalk;
@@ -78,9 +81,18 @@ function mount($, row, model, blade, close) {
   );
   options.value = selected?.id ?? (blade ? 'cut0' : find('attack') ? 'attack' : find('walk') ? 'walk' : clips[0].id);
   const name = row.name ?? asset(row).name;
-  const initial = $('direction')?.value || directions[0];
+  const opponent=model.createTarget?.();
+  const heavy=model.heavy?.();
+  let hold=null,demoHeavy=false;
+  if(heavy)options.add(new Option('重击 · '+heavy.profile.name,'heavy'));
+  if(opponent?.jumpAttack){
+    find('jump').duration=JUMP_SECONDS;
+    options.add(new Option('腾空下砸','jumpAttack'));
+  }
+  const initial = $('direction')?.value || (opponent?'right':directions[0]);
   let facing, x, y, time, step, active, age, queue, combo, comboLeft, pointer, dx, dy, request, previous;
   function release() {
+    hold=null;demoHeavy=false;
     keys.clear();
     held.clear();
     pointer = null;
@@ -93,22 +105,45 @@ function mount($, row, model, blade, close) {
     facing = initial;
     x = 320;
     y = 238;
+    if(opponent){
+      x=initial==='left'?420:220;
+      y=initial==='down'||initial.startsWith('s')?157:267;
+      opponent.reset(x,y,initial);
+    }
     time = step = age = queue = combo = comboLeft = 0;
-    active = null;
+    active = hold = null;demoHeavy=false;
   }
   reset();
   const down = (key) => keys.has(key) || [...held.values()].includes(key);
   function play(clip) {
     if (!clip) return;
-    active = clip;
+    active = opponent?.begin(clip,x,y,facing)??clip;
     age = 0;
-    combo = clip.stage === undefined ? 0 : (clip.stage + 1) % 3;
+    combo = clip.heavy || clip.stage === undefined ? 0 : (clip.stage + 1) % chainLength;
     comboLeft = 0.46;
   }
+  function unpress(key){
+    if(key!=='j'||hold===null||down('j'))return;
+    const charged=heavy.release(hold);
+    hold=null;
+    play(charged??find('cut'+combo));
+  }
   function press(key) {
+    demoHeavy=false;
+    if(['k',' ','l'].includes(key))hold=null;
+    if(key==='j'&&canGuard&&down('l'))return;
+    if(key==='j'&&heavy&&!active){
+      hold=0;
+      return;
+    }
+    if(active?.id==='jump'&&opponent?.jumpAttack){
+      if(key==='j'&&!active.armed)active=opponent.jumpAttack(x,y,facing,age);
+      return;
+    }
     if (key === 'j') {
       if (active?.stage !== undefined) {
-        queue = Math.min(2 - active.stage, queue + 1);
+        if(active.heavy)return;
+        queue = Math.min(chainLength - 1 - active.stage, queue + 1);
         return;
       }
       play(blade ? find('cut' + combo) : (find('attack') ?? find(options.value) ?? find('walk')));
@@ -130,23 +165,35 @@ function mount($, row, model, blade, close) {
       b.classList.add('held');
       press(key);
     });
+    on(b,'pointercancel',()=>{if(key==='j')hold=null});
+    on(b,'pointerup',e=>{held.delete(e.pointerId);unpress(key)});
     on(b, 'lostpointercapture', (e) => {
+      if(held.has(e.pointerId)&&key==='j')hold=null;
       held.delete(e.pointerId);
       b.classList.remove('held');
     });
     commands.append(b);
   }
-  if (blade) button('格挡', 'l');
+  const canGuard=blade&&blade.canGuard!==false;
+  if (canGuard) button('格挡', 'l');
   if (find('jump') || find('windup') || blade) button(blade ? '跳跃' : '蓄力', 'k');
-  button(blade ? '挥剑' : onlyWalk ? '迈步' : find('attack') ? '攻击' : '动作', 'j');
+  button(row.id==='weapon'?'攻击':blade ? '挥剑' : onlyWalk ? '迈步' : find('attack') ? '攻击' : '动作', 'j');
   $('help').textContent = onlyWalk
     ? 'WASD 移动 · 当前仅有' + (row.value === 'stride' ? '长腿侧向' : '正面') + '步态'
     : blade
-      ? 'WASD 跑步 · Shift 慢走 · J 连斩 · K 跳跃 · L 格挡'
+      ? 'WASD 移动 · J 连击'+(heavy?' · 长按 J 松手重击':'')+' · K 跳跃'+(opponent?.jumpAttack?' · 空中 J 下砸':'')+(canGuard?' · L 格挡':'')
       : find('attack') ? 'WASD 移动 · J 攻击 · K 蓄力' : 'WASD 移动 · J 播放所选动作';
   on($('once'), 'click', () => {
     queue = 0;
-    play(find(options.value));
+    hold=null;
+    if(options.value==='heavy'&&heavy){
+      active=null;demoHeavy=true;hold=0;
+      return;
+    }
+    if(options.value==='jumpAttack'&&opponent?.jumpAttack){
+      play(find('jump'));
+      press('j');
+    }else play(find(options.value));
   });
   on($('reset'), 'click', reset);
   on(window, 'keydown', (e) => {
@@ -158,7 +205,10 @@ function mount($, row, model, blade, close) {
     keys.add(key);
     press(key);
   });
-  on(window, 'keyup', (e) => keys.delete(e.key.toLowerCase()));
+  on(window,'keyup',e=>{
+    const key=e.key.toLowerCase();
+    keys.delete(key);unpress(key);
+  });
   on(window, 'blur', release);
   on(document, 'visibilitychange', release);
   function steer(e) {
@@ -192,7 +242,18 @@ function mount($, row, model, blade, close) {
     const vx = dx + Number(down('d')) - Number(down('a')),
       vy = dy + Number(down('s')) - Number(down('w'));
     const length = Math.hypot(vx, vy);
+    if(opponent&&(active?.motion||active?.spell)&&age===0&&length>.16){
+      facing=octants[(Math.round(Math.atan2(vy,vx)*4/Math.PI)+8)%8];
+      active=opponent.begin(active,x,y,facing);
+    }
     if (active) {
+      if(active.offset){
+        const at=a=>active.offset(active.phase(Math.min(1,a/active.duration))).x;
+        const distance=(at(age+dt)-at(age))*practiceUnit;
+        const angle=octants.indexOf(facing)*Math.PI/4;
+        x=Math.max(72,Math.min(568,x+Math.cos(angle)*distance));
+        y=Math.max(153,Math.min(329,y+Math.sin(angle)*distance));
+      }
       age += dt;
       if (age >= active.duration) {
         active = null;
@@ -202,9 +263,15 @@ function mount($, row, model, blade, close) {
         }
       }
     } else if ((comboLeft -= dt) <= 0) combo = 0;
-    const guard = !active && blade && down('l');
-    const moving = length > 0.16 && !active && !guard;
-    const run = moving && !down('shift') && !!(blade || find('run'));
+    const guard = !active && canGuard && down('l');
+    const moving = length > 0.16 && !active && !guard && !demoHeavy;
+    if(hold!==null){
+      hold=Math.min(heavy.profile.seconds,hold+dt);
+      if(demoHeavy&&hold>=heavy.profile.seconds){
+        demoHeavy=false;unpress('j');
+      }
+    }
+    const run = hold===null && moving && !down('shift') && !!(blade || find('run'));
     if (moving || (active && age === dt && length > 0.16)) {
       const oct = (Math.round((Math.atan2(vy, vx) * 4) / Math.PI) + 8) % 8;
       const dir = octants[oct];
@@ -242,21 +309,39 @@ function mount($, row, model, blade, close) {
       : guard
         ? '格挡'
         : labels[id];
-    $('motion').textContent = name + '　/　' + direction + ' · ' + action;
+    const charging=hold===null?null:heavy.prepare(hold);
+    const status=charging?heavy.profile.name+' · '+(charging.power===1?'蓄满，松手释放':Math.floor(charging.power*100)+'%'):action;
+    $('motion').textContent = name + '　/　' + direction + ' · ' + status;
     canvas.dataset.action = id;
+    if(opponent)canvas.dataset.contact=active?.armed&&active.hit===undefined?'air':active?.motion||active?.spell||active?.armed?(active.hit?'hit':'miss'):'idle';
     canvas.dataset.direction = facing;
     canvas.dataset.actor = asset(row).key;
     ctx.setTransform(2, 0, 0, 2, 0, 0);
     ctx.clearRect(0, 0, 640, 360);
     ctx.save();
+    opponent?.draw(ctx,active,t,time,x,y);
     ctx.translate(x, y);
     ctx.fillStyle = '#060d1f70';
     ctx.beginPath();
     ctx.ellipse(0, 1, 47, 10, 0, 0, Math.PI * 2);
     ctx.fill();
-    if (id === 'jump') ctx.translate(0, -32 * Math.sin(Math.PI * t));
+    const jump=active?.armed?Math.min(1,age/JUMP_SECONDS):t;
+    if(active?.armed&&age>=JUMP_SECONDS){
+      const u=(age-JUMP_SECONDS)/(active.duration-JUMP_SECONDS);
+      ctx.save();
+      ctx.globalAlpha=(1-u)**2;
+      ctx.strokeStyle=active.hit?'#ffe2a3':'#aabacb';
+      ctx.lineWidth=active.hit?3:1;
+      ctx.beginPath();
+      const r=active.radius*practiceUnit*Math.sqrt(u);
+      ctx.ellipse(0,0,r,r*.36,0,0,Math.PI*2);
+      ctx.stroke();ctx.restore();
+    }
+    if (id === 'jump') ctx.translate(0, -32 * Math.sin(Math.PI * jump));
     ctx.scale(1.27, 1.27);
-    if (onlyWalk) model.drawWalk(ctx, t);
+    if(active?.offset)ctx.translate(0,active.offset(active.phase(t)).y*2.35/2.6);
+    if(charging)blade.drawClip(ctx,charging,0,facing);
+    else if (onlyWalk) model.drawWalk(ctx, t);
     else if (clip?.stage !== undefined) blade.drawClip(ctx, clip, t, facing);
     else if (clip && model !== blade) model.drawClip(ctx, clip, t, facing);
     else
@@ -266,7 +351,8 @@ function mount($, row, model, blade, close) {
         sprint: !!run,
         stride: step,
         defense: guard ? { kind: 'guard', progress: 1 } : undefined,
-        jump: id === 'jump' ? t : undefined,
+        jump: id === 'jump' ? jump : undefined,
+        jumpAttack:active?.armed,
       });
     ctx.restore();
     request = requestAnimationFrame(update);
@@ -277,5 +363,6 @@ function mount($, row, model, blade, close) {
     cancelAnimationFrame(request);
     release();
     commands.replaceChildren();
+    delete canvas.dataset.contact;
   };
 }

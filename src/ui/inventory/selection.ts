@@ -1,5 +1,5 @@
 import { kitClick } from '../equipment/kit';
-import { BRUSH_SKILLS, SPEAR_CAPACITY, type KitAction } from '../../data';
+import { canEquipShield, BRUSH_SKILLS, SPEAR_CAPACITY, type KitAction } from '../../data';
 import type { PanelInput } from '../components/input';
 import { equipmentIntents, type EquipmentIntent } from '../equipment/selection';
 import { INV_UI as A, weaponPage, type InventoryView, type Rect } from './view';
@@ -34,7 +34,7 @@ function activate(panel?: InventoryView): InventoryIntent[] {
       ? [{ kind: 'toggleWeapon' }]
       : [{ kind: 'choose', option: gear.option }, { kind: 'weapon' }];
   if (action === 'potion' && panel.hero && panel.hero.hp >= panel.hero.maxHp) return [];
-  if (action === 'potion' || action === 'outfit' || action === 'toggleWeapon' || action === 'read')
+  if (action === 'toggleShield' || action === 'potion' || action === 'outfit' || action === 'toggleWeapon' || action === 'read')
     return [{ kind: action }];
   return [];
 }
@@ -76,6 +76,12 @@ function inventoryClick({ tab, index, skills, panel }: InventoryFocus, input: Pa
         ? [{ kind:'removeConfirm', serial }] : [{ kind:'cancel' }];
       if (hit(A.cancel)) return card.locked ? [] : [{ kind:'removePreview', serial }];
       if (hit(A.action) && !hit(A.equip)) return [];
+    }
+    if (index===5 && !panel?.sheathed && canEquipShield(card?.id) && hit(A.action)) {
+      if (hit(A.shield)) return [{kind:'toggleShield'}];
+      if (hit(A.removeMain)) return [{kind:'toggleWeapon'}];
+      if (serial && panel?.kit && hit(A.maintain)) return [{kind:'focus',index:1,sound:true},{kind:'kitSelect',slot:7}];
+      return [];
     }
     if (index===5 && panel?.kit && serial && !panel.sheathed && hit(A.equip))
       return [{kind:'focus',index:1,sound:true},{kind:'kitSelect',slot:7}];

@@ -10,3 +10,5 @@ export { startBrowser } from './browser';
 export { createFighter } from './sessions/fighter';
 export { contactFeedback, hammerContact, hurtFeedback } from './sessions/battleFeedback';
 export { createAdventureTrial } from './sessions/trial';
+export { createResidentSystem } from './simulation-steps/residents';
+export { planCompanionGift } from './simulation-steps/companions';

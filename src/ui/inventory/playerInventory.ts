@@ -1,5 +1,5 @@
 import {
-  equipmentAttributes, frostDuration, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
+  canEquipShield, equipmentAttributes, frostDuration, strikePower, crescentRadius, starlightCharges, ACTIVE_SKILL_BY_ID,
   ACTIVE_SKILL_RANK_KEY,
   CONTROL_ICONS,
   OUTFIT_BY_ID,
@@ -16,6 +16,7 @@ type RankKey = 'slash' | 'ward' | 'step' | (typeof ACTIVE_SKILL_RANK_KEY)[Active
 
 export type InventoryFacts = EquipmentFacts &
   Readonly<{
+    ownsShield?: boolean;
     current?: InventoryView['current'];
     choices?: InventoryView['choices'];
     choice?: number;
@@ -184,6 +185,11 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
       item.action === 'outfit' ? 1 : item.action === 'potion' ? 2 : item.category === 3 ? 4 : 3;
     add({ ...item, category, name: item.name.split('（')[0] });
   }
+  if (facts.ownsShield) add({
+    name:'木盾', icon:5, count:1, category:1, equipped:!!weapon && !!facts.equipment.offhand,
+    desc:'单手剑副手。装盾后切换为剑盾动作，双手武器会自动卸盾。格挡与盾反沿用原技能。',
+    action:canEquipShield(weapon?.id)?'toggleShield':'shieldUnavailable',
+  });
   const wardUnlocked = p.level >= 2;
   const ward = facts.skill('ward');
   const step = facts.skill('step');
@@ -298,6 +304,7 @@ export function playerInventory(facts: InventoryFacts): InventoryView {
     current: facts.current,
     choices: facts.choices,
     choice: facts.choice ?? 0,
+    offhand: facts.equipment.offhand,
     sheathed: facts.equipment.sheathed,
     weaponBudget: { coin: facts.items.coin, purchase: facts.nextPurchase },
     readHint,

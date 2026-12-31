@@ -24,8 +24,9 @@ export function swordClip(dir, stage, poses = swordBody[stage]) {
         s = near ? 1 : -1;
       if (side) {
         // Keep rear foot at its start; lead foot opens during the weight transfer.
-        const dx = (near ? 336 * body.stride * depth : 0) - x;
-        const dy = 336 - y - (near ? 336 * body.lift : 0),
+        const lift = 336 * (near ? body.lift : (body.rearLift ?? 0));
+        const dx = 336 * (near ? body.stride : (body.rearStride ?? 0)) * depth - x;
+        const dy = 336 - y - lift,
           knee = Math.acos(Math.min(1, (dx * dx + dy * dy - 155 ** 2 - 181 ** 2) / (2 * 155 * 181)));
         values[k + '.r'] =
           (-Math.atan2(dx, dy) - Math.atan2(181 * Math.sin(knee), 155 + 181 * Math.cos(knee))) / rad;
@@ -35,7 +36,7 @@ export function swordClip(dir, stage, poses = swordBody[stage]) {
           shin = thigh + knee;
         const sole =
           155 * Math.cos(thigh) + 174 * Math.cos(shin) + Math.max(74 * Math.sin(shin), -33 * Math.sin(shin));
-        values[k + '.y'] = 329 - y - sole - (near ? 336 * body.lift : 0);
+        values[k + '.y'] = 329 - y - sole - lift;
         values[k + 'Arm.r'] += (near ? body.arm : body.off) / rad;
         values[k + 'Hand.r'] += (near ? body.elbow : body.bend) / rad;
         if (diagonal && near) {

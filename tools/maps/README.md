@@ -127,3 +127,50 @@ node tools/maps/check-review.mjs
 ```
 
 后者在正在运行的本地工作台中检查桌面和两档横屏、叠加、起点、异常定位、版本切换和旧入口，截图留在 `.verify/maps/`。制图流程见 [world-map Skill](../../.agents/skills/world-map/SKILL.md)。
+
+## 场景资产与室内外布局
+
+[场景工厂架构与生产契约](../scenes/README.md)提供候选目录。先执行 `node tools/scenes/build.mjs`，把输出的 batch 作为 `node tools/maps/build-layout.mjs <batch> tools/maps/riverside.json` 的第一个参数。执行结果包含 layout、batch 和各空间的编号、物件数、可达格数。在地图工厂 `/map#layouts` 的室内外布局分支选择街区，或用 `/map#layout/编号/street` 定位。独立候选不能交给地表 adopt。
+
+```mermaid
+flowchart LR
+  A[资产目录与布局请求] --> B[放置指定坐标]
+  B --> C[安排住宅和预留门路]
+  C --> D[按用途及邻近意图补位]
+  D --> E[逐户独立布置房间]
+  E --> F{四邻域连通与家具可接近}
+  F -->|通过| G[街区与室内 PNG 和格网清单]
+  F -->|失败| H[返回实例或坐标 调整请求]
+```
+
+[无坐标样例](riverside.json)和[指定街区样例](street.json)使用同一 schema 1。width、height 为 5–96 格。road 是两格宽东西道路的北沿行号。原点在左上，向右和向下递增。outside 与 room.items 都可写类型字符串或对象。实例 id 在各空间内唯一，type 取批次类型，可指定 variant。at 是左上角固定格。省略 at 时按 seed 自动选址，near 优先靠近同空间已落位的目标，属于软约束。室外建筑在路北，入口向南，每户必须有独立 room，size 各边 5–32 格。屋内保留外墙和南门。每个空间最多 128 条指令。固定位置优先，随后放住宅、普通物件、带邻近目标的物件。算法按顺序贪心选址，空间不足可移动锚点或扩容，不保证搜索所有组合。
+
+读 .verify/scene-v2/layouts/编号/index.json 的 spaces。rows 中 # 表示阻挡，点表示开放，等号表示路，D 表示门前。房间 id 与街区建筑实例 id 对应，entry 和 returnTo 同格。程序逐格检查候选可达性；正式角色碰撞仍归游戏世界模块。
+
+### 原子库街区示例
+
+使用[构件批次](../scenes/library.json)与[五户街区请求](kit-street.json)。地图工厂只读取成品和地块图像，分件替换由场景工厂生产。峡谷和天然石桥使用 passage 预留纵向通道。室内先处理固定位置，在同一优先级中优先安排大型家具，再处理邻近关系。
+
+stream 是可选的正交折线，从瀑布下沿中心格开始，抵达南侧边界。逐格展开后用四邻方向选择河道原子，水面阻挡，直穿两格主路时使用桥面。地图拒绝越界、折返、分叉、断流和沿主路铺桥。当前示例只支持一条南向水路，正式地表河网仍按地图配方协议生成。
+
+## 分区包与跨区组合
+
+```mermaid
+flowchart LR
+  A[场景成品] --> B[街区和室内布局]
+  B --> C[游戏碰撞与逐户回程检查]
+  C --> D[分区目录]
+  D --> E[选中后加载房间]
+  D --> F[无渲染仿真]
+  E --> G[地图工厂原预览区]
+```
+
+`node tools/maps/build-layout.mjs 4eddd9571bf6046e tools/maps/kit-street.json` 生成布局后按原批次复算并校验。输出 district.path 在 `.verify/scene-v2/spaces/<layout>/`。manifest.json 列出空间，space-编号.json 含 plan 与 gates。ground 存地面，assets 按编号去重，根目录 PNG 是合成审片图。运行时只需读取已审核的静态数据，禁止引用工具实现。当前包只供本地工厂与仿真，未登记至正式游戏。
+
+- 可选 paths 是多条正交支路折线，如 `"paths":[[[75,25],[75,33]]]`。必须连接主路，拒绝覆盖河道。可选 ranges 是连续山体实例编号序列，如 `"ranges":[["item-0","item-1","item-2"]]`。建议长期配方显式命名，连续两块需共边，角点接触无效。
+- 新批次选择时只读分区目录和当前空间。旧批次兼容原整包数据。连通、脚点半径 5 的碰撞和门查询都来自 [world](../../docs/technical/modules/world.md)。室内外采用同一移动接口。
+- 分区整边拼接支持东西和南北两个轴，核对道路、山体阻挡、水流方向和可走格。单个街区的自动排布仍沿现有主路，山体接缝只核验占地，纹理美术仍需审片。
+
+街区可传 `"residents":[{"id":"clerk","home":"grain","work":"guild"}]`。住所和可选工作地引用建筑实例。初始脚点为家门，缺户、非房屋及重复身份会阻止打包。这个绑定为仿真输入，不会直接生成正式角色或改写剧情日程。
+
+存在工作地绑定时，打包阶段调用 `tools/maps/commute.mjs`。以每步 0.25 模拟秒在日间推进至工作门前，序列化后再按晚间规则走回住所。角色受阻或超出按可达格数计算的步数上限会阻止分区包发布。manifest 的 commute 记录人数和分段步数。到达门前与进入房间分别验证。

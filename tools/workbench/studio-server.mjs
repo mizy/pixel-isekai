@@ -1,3 +1,4 @@
+import {root as sceneRoot,list as sceneVersions} from '../scenes/store.mjs';
 import { submissions, readCandidate } from './submissions.mjs';
 import { build } from 'vite';
 import { readdirSync, readFileSync, realpathSync, existsSync } from 'node:fs';
@@ -64,7 +65,19 @@ export function studioFiles(directory) {
   return async (path, res) => {
     let file, content;
     if (path === '/' || path==='/cinema' || catalog.some((item) => path === '/' + item.id)) file = 'index.html';
-    else if (path === '/studio.css'||path==='/cinema.css') file = path.slice(1);
+    else if(path==='/scene-v2'||path==='/layout-v2'){
+      res.writeHead(302,{Location:path==='/scene-v2'?'/scene':'/map','Cache-Control':'no-store'});
+      res.end();
+      return true;
+    } else if(/^\/scene-data\/(assets|layouts)$/.test(path)){
+      file='versions.json';
+      content=JSON.stringify(sceneVersions(path.split('/').pop()));
+    } else if(/^\/scene-data\/spaces\/[a-f0-9]{16}\/(manifest|space-[a-z][a-z0-9-]{0,35})\.json$/.test(path) ||
+              /^\/scene-data\/(assets|layouts)\/[a-f0-9]{16}\/(index\.json|[a-z][a-z0-9-]{0,48}\.png)$/.test(path)){
+      file=join(sceneRoot,path.slice('/scene-data/'.length));
+      if(!existsSync(file)||!realpathSync(file).startsWith(realpathSync(sceneRoot)+sep))return false;
+      content=readFileSync(file);
+    } else if (path === '/studio.css'||path==='/cinema.css') file = path.slice(1);
     else if (path === '/submissions') {
       const {files, items, errors}=submissions(directory);
       candidateFiles=files;
@@ -87,6 +100,7 @@ export function studioFiles(directory) {
       content = readFileSync(file);
     }
     content ??= readFileSync(new URL('./live/' + file, import.meta.url));
+    if (path === '/studio.css') content=Buffer.concat([content, readFileSync(new URL('./live/scene-assets.css',import.meta.url))]);
     res.writeHead(200, {
       'Content-Type': types[extname(file)],
       'Cache-Control': 'no-store',

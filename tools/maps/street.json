@@ -1,0 +1,15 @@
+{
+  "schema":1,"seed":42,"width":49,"height":26,"road":17,
+  "outside":[
+    {"id":"west","type":"ridge","at":[0,0]},
+    {"id":"summit","type":"ridge","at":[12,0],"variant":2},
+    {"id":"east","type":"ridge","at":[24,0]},
+    {"id":"pass","type":"ridge","at":[36,0],"variant":2},
+    {"id":"glen","type":"smithy","at":[2,6],"room":{"size":[13,10],"items":[{"type":"hearth","at":[1,1]},"anvil","tools","rack","barrel","crate"]}},
+    {"id":"miller","type":"farm","at":[14,7],"room":{"size":[11,9],"items":["bed","stove",{"id":"dining","type":"table","at":[5,3]},{"type":"chair","near":"dining"},"sacks","books"]}},
+    {"id":"sage","type":"herbalist","at":[26,7],"room":{"size":[11,9],"items":["bed","herbs","books",{"id":"dining","type":"table","at":[5,3]},{"type":"chair","near":"dining"},"rack"]}},
+    {"id":"inn","type":"tavern","at":[38,6],"room":{"size":[14,11],"items":["counter","stove",{"id":"dining","type":"table","at":[5,4]},{"type":"chair","near":"dining"},{"type":"chair","near":"dining"},"barrel","sacks"]}},
+    {"type":"grain","near":"miller"},{"type":"cart","near":"miller"},{"type":"herbs","near":"sage"},{"type":"flowers","near":"sage"},
+    {"type":"produce","at":[16,20]},{"type":"well"},{"type":"tree"},{"type":"tree"},{"type":"tree"},{"type":"bench"}
+  ]
+}

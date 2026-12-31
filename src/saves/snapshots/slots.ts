@@ -70,7 +70,7 @@ export interface SaveFlags {
   fireLearned: boolean;
 }
 
-export type RegionSave = Readonly<{ id: typeof VALLEY.id | InteriorId; studio?:import('../../data').StudioKey; x: number; y: number }>;
+export type RegionSave = Readonly<{ id: typeof VALLEY.id | InteriorId; district?:string; studio?:import('../../data').StudioKey; x: number; y: number }>;
 
 export interface SaveData {
   version: number;
@@ -93,6 +93,7 @@ export interface SaveData {
   gearRolls?: Readonly<{forge: number; hunt: number}>;
   equipment: {
     sword: boolean;
+    offhand?: import('../../data').Offhand;
     sheathed?: boolean;
     finds?: WeaponFinds;
     copies?: WeaponCopies;

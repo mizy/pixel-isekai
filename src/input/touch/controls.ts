@@ -39,6 +39,7 @@ export interface TouchHudState {
   readonly indoor?:boolean;
   readonly canInteract: boolean;
   readonly attackFamily?: 'fist'|'bow'|'staff'|'sword'|'spear';
+  readonly charge?:number;
   readonly attackLocked: boolean;
   readonly potions: number;
   readonly brush: TouchBrushState;
@@ -292,7 +293,7 @@ export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchC
       setIcon(attack.ico, icons[next]);
     }
     const family = state.canInteract ? '' : state.attackFamily ?? 'sword';
-    const label = family ? ({fist:'连拳',staff:'横扫',bow:'射击',sword:'普攻',spear:'突刺'})[family] : '交互';
+    const label = family&&state.charge!==undefined?(state.charge>=1?'松手':Math.floor(state.charge*100)+'%'):family ? ({fist:'连拳',staff:'横扫',bow:'射击',sword:'普攻',spear:'突刺'})[family] : '交互';
     if (attack.ico.dataset.family !== family) attack.ico.dataset.family = family;
     if(attack.label.textContent!==label)attack.label.textContent=label;
     const locked = !state.canInteract && state.attackLocked;

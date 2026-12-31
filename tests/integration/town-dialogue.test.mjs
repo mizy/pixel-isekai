@@ -73,7 +73,8 @@ test('Geln only offers the side quest once and respects both endings', () => {
     const plan = talk('geln', { ...armed, side });
     assert.equal(plan.after, 'forge');
     assert.match(plan.lines[0], text);
-    assert.match(plan.lines[1], /熔炉.*锻造、强化.*先看预览.*确认才会耗材料/);
+    assert.match(plan.lines[1], /金币买.*魔物.*强化/);
+    assert.doesNotMatch(plan.lines[1], /锻造|打造/);
   }
 });
 

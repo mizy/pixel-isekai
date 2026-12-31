@@ -29,3 +29,9 @@ export type { Exposure, Pulse, Reaction } from './simulation/reactions';
 
 export { chapterOnePlan,readMapPlan,type MapPlan } from './generation/map-plan';
 export { connectedTiles } from './navigation/reachability';
+export { createEntityFrame, type WorldEntity } from './simulation/entities';
+export { createWorldSpace, terrainMask, type SpaceGate, type SpacePlan } from './generation/spaces';
+export { compileDistrict, createSpaceStream, type SpaceSource } from './streaming/spaces';
+export { joinSpaceEdges } from './streaming/borders';
+export {createEntitySimulation,type EntityChange,type EntityFrame,type EntitySnapshot,type EntitySystem} from './simulation/steps';
+export { districtRoom } from './generation/district';

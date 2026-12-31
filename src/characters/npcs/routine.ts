@@ -14,13 +14,17 @@ export interface NpcRoute {
 type Resident = Readonly<Pick<Npc, 'homeX' | 'homeY' | 'routeIndex' | 'range'>>;
 type Walker = Readonly<Pick<Npc, 'x' | 'y' | 'hurtT' | 'flashT' | 'wander' | 'waitT' | 'targetX' | 'targetY' | 'speed'>>;
 
+export function onDuty(hours:number,leave:number,returnAt:number) {
+  return leave === returnAt ? Math.floor(hours) % 2 === 0
+      : leave < returnAt ? hours >= leave && hours < returnAt : hours >= leave || hours < returnAt;
+}
+
 export function npcDestination(
   n: Resident, route: NpcRoute | undefined, hours: number, sample: () => number, blocked: Blocked,
 ) {
   if (route) {
     const { leave, returnAt, stops } = route;
-    const goOut = leave === returnAt ? Math.floor(hours) % 2 === 0
-      : leave < returnAt ? hours >= leave && hours < returnAt : hours >= leave || hours < returnAt;
+    const goOut=onDuty(hours,leave,returnAt);
     const current = n.routeIndex ?? 0;
     const next = Math.max(0, Math.min(stops.length, current + (goOut ? 1 : -1)));
     return {
@@ -41,10 +45,10 @@ export function npcDestination(
   return { targetX: n.homeX, targetY: n.homeY } as const;
 }
 
-export function npcTurn(n: Walker, player: Position, dt: number, sample: () => number) {
+export function npcTurn(n: Walker, player: Position, dt: number, sample: () => number, attentive=true) {
   const timers = { attackT: 0, castT: 0, ...hitTimers(n, dt) };
   const look = offset(n, player);
-  const near = npcAttention(look.distance, !!n.wander);
+  const near = attentive && npcAttention(look.distance, !!n.wander);
   if (!n.wander || near) {
     const state = { ...timers, moving: false, ...(!n.wander ? { animT: 0 } : {}),
       ...(near ? { dir: facing(look.dx, look.dy) } : {}) };

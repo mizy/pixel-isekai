@@ -39,6 +39,8 @@ type Frame = Readonly<{
   starStaff?: 'fire'|'ice';
   kick?: number;
   defense: import('../../animation').FramePose['defense'];
+  charging?: Readonly<{profile:import('../../data').HeavyProfile;elapsed:number}>;
+  heavy?: Readonly<{profile:import('../../data').HeavyProfile;power:number}>;
   attackAim?: number;
   swingContact: Readonly<{ elapsed: number; critical: boolean; angle?: number; freeze: number }> | null;
   npcs: readonly Readonly<Npc>[];
@@ -52,7 +54,7 @@ type Frame = Readonly<{
   particles: Pick<ReturnType<typeof createParticleCloud>, 'visit'>;
   floaters: readonly Readonly<FloatingText>[];
   interactables: readonly Readonly<Interactable>[];
-  equipment: {readonly sword: unknown; readonly kit?: import('../../data').Kit};
+  equipment: {readonly sword: unknown; readonly offhand?: import('../../data').Offhand; readonly kit?: import('../../data').Kit};
   strongholds: Readonly<Record<StrongholdId, Readonly<StrongholdSave>>>;
   poiFound: Readonly<Record<string, Readonly<PoiSave>>>;
   quest: Readonly<{ stage: number; totalKills: number; valleyChoice?: ValleyChoice }>;
@@ -93,6 +95,8 @@ type Frame = Readonly<{
   lowDetail: boolean;
   suppressImpacts: boolean;
   areaId: SceneSnapshotId;
+  district?:Readonly<{id:string;label:string;attack:boolean;people:readonly import('../../world').WorldEntity[];
+    enemy?:import('../../world').WorldEntity;doors:readonly Readonly<{x:number;y:number;name:string}>[]}>;
   areaBounds: Readonly<{width:number;height:number}>;
   studio?:Readonly<{paperExit?:SceneSnapshot['paperExit'];room:import('../../world').AtelierRoom;art:import('../../world').AtelierPreparedArt;progress:ReturnType<typeof import('../../data').studioProgress>}>;
   studioUnlocked?:boolean;
@@ -104,7 +108,7 @@ type Frame = Readonly<{
     boss: Readonly<Monster> | null;
     monsters: readonly Readonly<Monster>[];
   }> | null;
-  jump: Readonly<{t: number; total: number}> | null;
+  jump: Readonly<{t: number; total: number; attack: boolean}> | null;
   dash: Readonly<{vx: number; vy: number}> | null;
   pendingSkill: PendingSkill | null;
   arcFx: readonly Readonly<{x:number; y:number; angle:number; radius:number; sweep:number; color:string;

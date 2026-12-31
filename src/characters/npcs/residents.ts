@@ -1,3 +1,6 @@
+import { hitTimers } from '../status/timers';
+import type { residentIntent } from './intent';
+import { facing } from '../appearance/facing';
 import { createRowPool, type CpuArena } from '../../memory';
 import { isGardener } from './garden';
 import { TILE, type Npc } from '../../data';
@@ -141,11 +144,29 @@ export function createResidents(arena: CpuArena, capacity: number, preview = fal
     return true;
   }
 
-  function advance(n: Readonly<Npc>, player: Position, dt: number, hours: number, nav: Navigation) {
+  function advance(n: Readonly<Npc>, player: Position, dt: number, hours: number, nav: Navigation,
+    intent?:ReturnType<typeof residentIntent>['chosen']) {
     const row = rows.get(n);
     if (!current() || !row || !Number.isFinite(dt) || dt < 0) return false;
     const active = row.motion;
-    const { state, step, choose } = npcTurn(row, player, dt, nav.sample);
+    if (intent && intent.action!=='routine' && intent.action!=='attend') {
+      const goal=intent.target;
+      const dx=(goal?.x??row.x)-row.x,dy=(goal?.y??row.y)-row.y;
+      const point={x:row.x,y:row.y};
+      const distance=Math.hypot(dx,dy);
+      if((intent.action==='evade'||intent.action==='cover') && distance>0 && row.wander) {
+        const scale=Math.min(1,dt*row.speed/distance);
+        nav.move(point,dx*scale,dy*scale,4);
+      }
+      if(!current()||!rows.has(n)||![point.x,point.y].every(Number.isFinite)) return false;
+      const moved=Math.hypot(point.x-row.x,point.y-row.y);
+      Object.assign(row,{x:point.x,y:point.y,moving:moved>0,animT:row.animT+moved/18,
+        ...hitTimers(row,dt),attackT:0,castT:0});
+      if(distance>0) row.dir=facing(dx,dy);
+      if(active && row.motion===active) advanceMotion(row,dt);
+      return true;
+    }
+    const { state, step, choose } = npcTurn(row, player, dt, nav.sample,!intent||intent.action==='attend');
     if (!current() || !rows.has(n)) return false;
     if (step) {
       const point = { x: row.x, y: row.y };

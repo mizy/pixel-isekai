@@ -58,7 +58,7 @@ export function createSaveSlots(
       day: session.day,
       hours: session.hours,
       player: { x: pos.x, y: pos.y, dir: p.dir, level: p.level, exp: p.exp, hp: p.hp, mp: p.mp },
-      ...(inn ? {region:{id:inn.id,x:p.x,y:p.y}} : {}),
+      ...(inn ? {region:{id:inn.id,x:p.x,y:p.y,...(inn.district?{district:inn.district.view().id}:{})}} : {}),
       ...(valley ? {region:{id:VALLEY.id,x:p.x,y:p.y,...(valley.studio?{studio:valley.studio.room.key}:{})}} : {}),
       skillPoints: session.skillPoints,
       skills: { ...session.skills },

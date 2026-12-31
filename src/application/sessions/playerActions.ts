@@ -1,7 +1,7 @@
 import type { FighterPort } from './fighterPort';
 import { present } from './battleFeedback';
 import { sessionPort } from './ports';
-import { COLOR, weaponStage, attackPower, spellPower } from '../../data';
+import { COLOR, heavyPower, weaponStage, attackPower, spellPower } from '../../data';
 import { COMBO_WINDOW } from './rules';
 
 export const playerActionsPort = sessionPort(
@@ -45,11 +45,14 @@ export function createWeaponActions(session: FighterPort<
     const p = session.player;
     const def = session.weaponDef();
     if (!def) return;
-    const stage = Math.max(0, Math.min(2, p.comboNext));
+    const hold=session.actions.charging;
+    const charged=hold&&heavyPower(hold.profile,hold.elapsed);
+    const stage=hold&&charged?hold.profile.stage:Math.max(0,Math.min(2,p.comboNext));
     const base = weaponStage(def, stage);
-    const duration = base.dur / def.speed;
+    const hitAt=base.hitAt/def.speed;
+    const duration=(base.dur+(charged ? .1 : 0))/def.speed;
     const comboWindow = COMBO_WINDOW + (stage === 2 ? 0.08 : 0);
-    if (!session.motion.startSwing(stage, duration, base.hitAt / def.speed, comboWindow)) return;
+    if (!session.motion.startSwing(stage, duration, hitAt, comboWindow, !!charged)) return;
     session.actions.beginSwing();
     session.cooldowns.start('attack', Math.max(0.16, duration * 0.9));
     session.faceLock();

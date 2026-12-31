@@ -240,3 +240,21 @@ crossStudio 在稳定步检查实际门口和解锁页，预备目标画布及�
 ### 本地剧情验收
 
 `startBrowser({ trial: { text, cue } })` 仅在本地预览开启时接收验收起点。`createAdventureTrial(text, seed, assets, ctx, cue)` 接收同一存档和可选演出定位。两者经 `restoreTrial` 执行存档校验、内存槽位创建和正式读档。演出中间点仅影响当前场景，不扩展正式存档协议。试验观察接口返回当前检查点、场景时间、说话人及字幕。浏览器通过页面卸载结束，Node 调用方在 finally 中释放试验。验收目录、预置条件和输入序列归 tools/review，运行时不依赖工具。
+
+`sessions/residentSense.ts` 在主世界首次更新及后续约每 0.15 模拟秒投影一次玩家、居民、归属点和存活登记怪物。所有居民读同一帧后再执行。场景代际变化清除短期记忆，居民替换后旧引用不能写回。职业参数由 data 的 townDisposition 提供，与美术换装分离。仿真和实机共用 npcActivity 调用链。
+
+### 居民仿真
+
+```ts
+const commute = createResidentSystem(space, tick => tick < 400 ? 12 : 22, 0.25)
+const sim = createEntitySimulation(space.frame, [commute])
+const before = sim.read()
+const offer = planCompanionGift(before, giverId, companionId, copyId, profile)
+if (offer) sim.step(before, offer.edits)
+```
+
+角色短时记忆、避让和警戒经 sessions/residentDecisions 同时供实机与离线仿真调用。仿真使用固定步长与输入时刻。居民通过 home 和 work 引用实例，导航至门前。模拟器将目击位置、剩余时间、转述来源和当前行动写入独立帧，可中断恢复。实机剧情、药园和存档沿用原登记表与日程。
+
+赠送只在独立仿真校验。必须用产生计划时的帧提交，锁定、被引用、拒收、满包和战斗中不生成计划。所有权与技能槽同一步提交，旧档和正式背包没有新增入口。配装结果经竞技场原有武器和技能校验再出招。
+
+居民采样把朝向和短期注意状态交给同一个决策函数。独立仿真记录 faceX、faceY、glance、away、observed 和 escaping，快照恢复后沿用个人观察进度。正式冒险使用本局短期内存，读档不继承临时警报。

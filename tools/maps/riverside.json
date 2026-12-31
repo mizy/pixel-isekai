@@ -1,0 +1,8 @@
+{
+  "schema":1, "seed":91, "width":33, "height":21, "road":13,
+  "outside":[
+    {"id":"home","type":"riverside","room":{"size":[12,9],"items":["bed","stove","books",{"type":"reading","id":"desk"},{"type":"chair","near":"desk"}]}},
+    {"id":"grocer","type":"farm","room":{"size":[10,9],"items":["bed","sacks","crate","stove","table","chair"]}},
+    {"type":"produce","near":"grocer"},{"type":"flowers","near":"home"},"tree","tree","tree","well","bench"
+  ]
+}

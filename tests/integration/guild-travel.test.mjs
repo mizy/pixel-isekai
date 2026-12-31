@@ -20,7 +20,7 @@ function setup(t,available=true){
  objectInteractables:[gate,board],tileKindAt:()=> 'grass',circleBlocked:()=>false,isSolidAt:()=>false,
  moveWithCollision:noop,navigation:{start:noop,dispose:noop}};
  const input={takeClick:()=>null,axis:()=>({x:0,y:0,mag:0}),isSprinting:()=>false,isDown:()=>false,wasPressed:()=>false};
- const g=Game({roomArt:available?{'morningstar-guild':{}}:{}},{},input,{...runtime,region:{create:()=>world}});
+ const g=Game({districtArt:{street:{},grain:{},glen:{},rosa:{},market:{},guild:{}},roomArt:available?{'morningstar-guild':{}}:{}},{},input,{...runtime,region:{create:()=>world}});
  t.after(()=>{g.dispose();runtime.dispose()});g.mode='play';g.activeSlot=0;g.prologueSeen=true;g.motion.relocate(world.playerSpawn);
  const writes=[];let ok=true;g.slots={writeSlot(slot,data){if(!ok)return false;writes.push(structuredClone(data));return true}};
  return {g,writes,allow:v=>{ok=v}};
@@ -69,4 +69,29 @@ test('interior registration uses original Mira and board exactly once',t=>{
 test('unavailable guild art fails closed without writing save or stranding the player',t=>{
  const {g,writes}=setup(t,false);const save=g.collectSave(0);assert.equal(g.enterInn('morningstar-guild'),false);assert.equal(writes.length,0);
  g.applySave({...save,region:{id:room.id,x:room.entry[0],y:room.entry[1]}});assert.equal(g.activeSceneId(),'world');assert.deepEqual(pos(g),[save.player.x,save.player.y]);
+});
+
+test('guild passage, guard response, all five interiors and save return',t=>{
+ const {g}=setup(t);
+ assert.ok(g.enterInn(room.id));
+ assert.equal(g.inn.data.circleBlocked(230,214,5),false);
+ g.motion.relocate({x:230,y:214});g.interactInn();
+ assert.equal(g.inn.district.view().id,'street');
+ const d=g.inn.district;
+ d.advance(.1,{x:58,y:405},10);
+ assert.equal(d.view().enemy.traits.hp,30);
+ assert.equal(d.view().people.find(n=>n.id==='watch').links.equipped,'pike');
+ for(let i=0;i<90;i++)d.advance(.1,{x:58,y:405},10);
+ assert.ok(d.view().people.some(n=>n.traits.activity==='commute'));
+ assert.equal(d.view().enemy,undefined);
+ for(const door of d.view().doors){
+   g.motion.relocate(door);g.interactInn();
+   assert.equal(g.inn.district.view().label,door.name);
+   const saved=normalizeSave(g.collectSave(0));
+   g.applySave(saved);
+   assert.equal(g.inn.district.view().label,door.name);
+   g.interactInn();assert.equal(g.inn.district.view().id,'street');
+ }
+ g.motion.relocate({x:8,y:408});g.interactInn();
+ assert.equal(g.inn.district,undefined);assert.deepEqual(pos(g),[230,214]);
 });

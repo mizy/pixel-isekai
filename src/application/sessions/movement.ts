@@ -97,10 +97,7 @@ export function createMovement(
     session.useProp(down?'throw':'kick');
   }
 
-  function updatePlay(dt: number): void {
-    session.updateWorldAmbient(dt);
-    // 丢弃探索态里的画布点击，避免之后打开对话/交易时被误当成一次点击
-    session.input.takeClick();
+  function advanceDay(dt:number){
     // L6：14 秒 / 游戏小时（约 5.6 分钟一天）；跨过 24:00 进入下一天
     if (session.worldClock.advance(dt)) {
       const protect = protectsStarterBridge(session.quest.stage, session.flags.firstKill);
@@ -109,6 +106,12 @@ export function createMovement(
         present(() => session.addToast('初次试笔的桥仍在 · 先完成首战', COLOR.textDim));
       session.onNewDay();
     }
+  }
+  function updatePlay(dt: number): void {
+    session.updateWorldAmbient(dt);
+    // 丢弃探索态里的画布点击，避免之后打开对话/交易时被误当成一次点击
+    session.input.takeClick();
+    advanceDay(dt);
     if(onLake(session.player.x,session.player.y)&&session.player.y<1088&&!moonlit(session.day,session.hours)){
       session.motion.teleport({x:3080,y:1096});
       session.pages.clear();
@@ -279,7 +282,10 @@ export function createMovement(
   }
 
   function updateInnPlay(dt:number):void {
-    if(!session.areas.inn())return;
+    const visit=session.areas.inn();
+    if(!visit)return;
+    if(visit.district)advanceDay(dt);
+    visit.district?.advance(dt,session.player,session.hours);
     session.updateWorldAmbient(dt);
     session.input.takeClick();
     session.tickPlayerTimers(dt);
@@ -358,7 +364,7 @@ export function createFighterMovement(session: FighterPort<
       sprint: session.input.isSprinting(),
       boots: equipmentSpeed(session.equipment.boots, session.equipment.kit),
       stepBonus: session.stepBonus(),
-      attacking: p.attackT > 0 || session.actions.shield === 'guard',
+      attacking: p.attackT > 0 || !!session.actions.charging || session.actions.shield === 'guard',
     }, dt);
   }
 

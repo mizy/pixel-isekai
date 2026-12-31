@@ -1,9 +1,16 @@
+import { accentHeavy } from '../skeletal/heavy';
+import { channelStaff } from '../skeletal/star-staff';
+import { drawBow } from '../skeletal/bow';
+import { divingPunch } from '../skeletal/diving-punch';
+import { carryPolearm } from '../skeletal/polearm';
+import { pairedSwords } from '../skeletal/paired-swords';
 import { productionPose } from '../skeletal/production';
 import { articulateHumanoid } from '../skeletal/humanoid';
 import { playRig, requestedMotion } from '../skeletal/playback';
 import { drawSkin } from '../skeletal/layers';
-import { ACTOR_ATLAS as atlas } from '../../data';
+import { ACTOR_ATLAS as atlas, canEquipShield, WEAPON_BY_ID } from '../../data';
 import type { ActorSheets } from '../../assets';
+import { carryShield } from '../skeletal/shield';
 import { oblique, orientedPose, sampleAction, type FramePose } from '../transitions/action';
 import { drawCastRing, sampleCastRing } from '../attachments/cast';
 import { sampleBakedRoot, sampleSkeleton, type Point } from '../skeletal/pose';
@@ -24,7 +31,7 @@ export function sampleActorFrame(sheets: ActorSheets, id: number, p: FramePose, 
   const action = sampleAction(p);
   const { row, step, jump, cast } = action;
   const w = (hero ? atlas.heroWidth : atlas.npcWidth) * (scale > 1 ? atlas.zoomFactor : 1);
-  if (sheets.ironPreview && id===0 && p.weapon==='iron_sword' && !p.customClip && !p.swordForm && p.kick===undefined) {
+  if (sheets.ironPreview && id===0 && p.weapon==='iron_sword' && !p.offhand && !p.swordMotion && !p.customClip && !p.swordForm && p.kick===undefined) {
     const key = action.action==='strike' ? ['slash','lift','heavy'][p.stage??0] :
       action.action==='walk' ? 'run' : action.action==='idle' ? 'idle' : undefined;
     const clip=key && sheets.ironPreview.get(key);
@@ -144,14 +151,23 @@ export function sampleActorRig(
   }
   const action = sampleAction(pose).action;
   const skin =
-    id < 2 || oblique(pose) || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
+    id < 2 || oblique(pose) || pose.starStaff || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
   const hd = sheets.production && !('iron' in frame) && (id < 2 || (id === 2 && pose.dir === 'down'));
-  const live = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
+  const shield = pose.offhand==='wood_shield' && canEquipShield(pose.weapon) && !pose.customClip;
+  const base = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
+    (shield || pose.starStaff) && skin ? articulateHumanoid(skin, pose, origin, frame.w * scale) :
     'motion' in frame && frame.motion
       ? playRig(frame.motion, pose, origin, frame.w * scale)
       : skin && !('custom' in frame) && (oblique(pose) || (pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
         : undefined);
+  const posed = base && pose.starStaff ? channelStaff(base,pose,origin) :
+    base && pose.weapon && WEAPON_BY_ID[pose.weapon]?.family==='bow' ? drawBow(base,pose) :
+    base && pose.weapon==='boxing_gloves' && pose.jumpAttack && pose.jump!==undefined
+    ? divingPunch(base,pose,pose.jump) :
+    base && (pose.weapon==='traveler_spear'||pose.weapon==='oak_staff') ? carryPolearm(base,pose,origin) :
+    base && pose.weapon==='gale_dualblade' ? pairedSwords(base,pose) : shield && skin && base ? carryShield(base,skin,pose,frame.w*scale) : base;
+  const live=posed&&pose.heavyPower!==undefined?accentHeavy(posed,pose):posed;
   const placement = placeFrame(
     live ? { ...frame, dx: 0, rise: 0, rotation: 0 } : frame,
     'iron' in frame ? 'down' : pose.dir,

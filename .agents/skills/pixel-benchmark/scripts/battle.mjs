@@ -138,8 +138,10 @@ export const battle=[
 ];
 
 battle.push({
-  id:'AI-007',title:'L7 根据已观察的进攻和防守改变战术',scope:'决策规则',
-  async run({metrics}){
+  id:'AI-007',title:'L7 根据已观察的进攻和防守改变战术',scope:'决策规则与竞技场',sample:true,
+  async run({metrics,play}){
+    const {habitTrial}=await import('./resident-trials.mjs');
+    habitTrial({metrics,play});
     const {remember,formation}=await import('../../../../scripts/simulation/formation.mjs');
     for(const signal of ['striking','shield']){
       const actor={x:100,y:100,hp:10,maxHp:10,mind:{},weapon:{family:'sword'},style:'adaptive'};
@@ -159,7 +161,6 @@ battle.push({
       assert.equal(plan(250),undefined);
     }
   },
-  gap:'决策层对照已覆盖，整场对手切换打法的效果尚未测量',
 });
 
 battle.push(

@@ -71,9 +71,10 @@ export function createControls(
       skills: skills as [TouchSkillState, TouchSkillState, TouchSkillState], combo,
       indoor:isInteriorId(session.areas.id()),
       objective: session.inDungeon || isInteriorId(session.areas.id()) ? undefined : session.questView(),
-      canInteract: !j && session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
+      canInteract: !session.actions.charging && !j && session.mode === 'play' && !!session.input.touchMode && (session.inDungeon
         ? session.dungeonExitPrompt() || session.canUseProp?.() || (session.pages.canUndo() && session.items.ink > 0)
         : !!session.currentPrompt()),
+      charge:session.actions.charging?session.actions.charging.elapsed/session.actions.charging.profile.seconds:undefined,
       attackFamily: session.weaponDef()?.family,
       attackLocked: !session.equipment.sword || !session.weaponDef(),
       potions: session.items.potion,
@@ -83,12 +84,11 @@ export function createControls(
   }
 
   // ---------- 主更新 ----------
-  let repeating = false;
+
   function update(dt: number): void {
     session.simTick++;
     if (session.mode !== 'play') session.actions?.lowerShield();
-    if (session.mode !== 'play' || !session.input.isDown('j')) repeating = false;
-    else if (session.pressed('j')) repeating = true;
+    if(session.mode!=='play')session.actions?.cancelHold?.();
     session.uiTime += dt;
     if (!freezesWorld(session.mode)) session.time += dt;
     session.audio.updateMusic();
@@ -120,7 +120,7 @@ export function createControls(
         session.garden?.advance(dt);
         const area=session.areas.id();
         if(isInteriorId(area)){
-          repeating=false;
+          session.actions.cancelHold();
           session.updateInnPlay(dt);
           break;
         }
@@ -128,10 +128,7 @@ export function createControls(
         if (area==='dungeon') session.updateDungeonPlay(dt);
         else if (area==='faded-valley') session.updateValleyPlay(dt);
         else session.updatePlay(dt);
-        // Only repeat at rest. A held key never queues a hit after release.
-        if (session.mode === 'play' && repeating && !session.pressed('j') && session.weaponDef() &&
-            session.player.attackT <= 0 && session.player.attackCd <= 0 && session.player.recoverT <= 0 &&
-            !session.pendingSkill && !session.jump && !session.dash) session.pressAttack();
+        if(session.mode!=='play')session.actions.cancelHold();
         break;
       }
       case 'dialogue':

@@ -67,9 +67,14 @@ export function timeline(ui, clips, paint) {
     { '': '全部动作', ...Object.fromEntries(clips.map((c) => [c.id, c.name])) },
     'clip',
   );
-  const chosen = () => (select.value ? clips.filter((c) => c.id === select.value) : clips);
+  const chosen = () => (select.value ? clips.filter((c) => c.id === select.value) : clips.filter(c=>!c.manual));
   return {
     clips,
+    setClips(next) {
+      clips.splice(0,clips.length,...next);
+      select.replaceChildren(new Option('全部动作',''),...clips.map(c=>new Option(c.name,c.id)));
+    },
+    get single(){return !!select.value},
     drawClip: paint,
     get duration() {
       return chosen().reduce((n, c) => n + c.duration, 0);
