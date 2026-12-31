@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {resolve,join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 
 const read = name => readFileSync(name, 'utf8');
 const pages = read('.github/workflows/deploy-pages.yml');
@@ -30,10 +33,10 @@ test('Pages can only deploy the uploaded build', () => {
   assert.throws(() => checkRelease(pages.replace('needs: build', 'needs: build\n    if: always()')));
 });
 
-test('main push checks the exact revision in a separate directory before sending it', () => {
+test('main checks the outgoing range quickly and keeps isolated full verification available', () => {
   const hook = read('.githooks/pre-push');
   assert.match(hook, /"\$remote_ref" = refs\/heads\/main/);
-  assert.match(hook, /sh scripts\/architecture\/push\.sh "\$sha" <\/dev\/null/);
+  assert.match(hook, /node scripts\/architecture\/quick\.mjs "\$old" "\$sha" <\/dev\/null/);
   assert.doesNotMatch(hook, /--playtest|preview-test/);
   const push = read('scripts/architecture/push.sh');
   function check(script) {
@@ -52,12 +55,42 @@ test('main push checks the exact revision in a separate directory before sending
   }
 });
 
-test('commit verifies the complete staged suite', () => {
-  assert.match(read('.githooks/pre-commit'), /^exec sh scripts\/architecture\/gate\.sh HEAD$/m);
+test('commit checks staged objects and the manual gate retains the complete suite', () => {
+  assert.match(read('.githooks/pre-commit'), /^exec node scripts\/architecture\/quick\.mjs --cached$/m);
   assert.match(read('scripts/architecture/gate.sh'), /^node scripts\/architecture\/verify\.mjs$/m);
   const verify = read('scripts/architecture/verify.mjs');
   for (const part of ['tests/architecture','tests/unit','tests/integration','verify/content.mjs',
     'architecture/check.mjs','architecture/contracts.mjs','architecture/delivery.mjs','--noEmit']) {
     assert.ok(verify.includes(part), 'Missing verification: ' + part);
   }
+});
+
+test('quick checks use staged and outgoing blobs even with contrary worktree edits', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'pixel-quick-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  const env={...process.env};
+  for (const k of ['GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_PREFIX','GIT_COMMON_DIR']) delete env[k];
+  const options={cwd,env,stdio:'pipe',encoding:'utf8'};
+  const git=(...args)=>execFileSync('git',args,options).trim();
+  const check=(...args)=>execFileSync(process.execPath,[resolve('scripts/architecture/quick.mjs'),...args],options);
+  const file=join(cwd,'sample.ts');
+  git('init','-q');
+  writeFileSync(file,'const value=1;'+String.fromCharCode(10));
+  git('add','sample.ts');
+  const clean=git('write-tree');
+  writeFileSync(file,'const value=;');
+  check('--cached');
+  git('add','sample.ts');
+  const broken=git('write-tree');
+  writeFileSync(file,'const value=2;');
+  assert.throws(()=>check('--cached'), /sample.ts/);
+  assert.throws(()=>check(clean,broken), /sample.ts/);
+  check(broken,clean);
+  writeFileSync(file,'// test\n'.repeat(501));
+  git('add','sample.ts');
+  assert.throws(()=>check('--cached'), /500/);
+  writeFileSync(file,'const value=2;');
+  writeFileSync(join(cwd,'sample.json'),'{');
+  git('add','sample.ts','sample.json');
+  assert.throws(()=>check('--cached'), /sample.json/);
 });

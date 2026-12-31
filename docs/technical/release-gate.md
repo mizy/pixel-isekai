@@ -2,17 +2,26 @@
 
 新工作区安装锁文件依赖后，运行 `git config --local core.hooksPath .githooks`。已有自定义钩子时先合并原逻辑。依赖变更后先运行 `pnpm install --frozen-lockfile`。
 
-## 本地提交
+## 日常提交与推送
 
-`pre-commit` 调用 `scripts/architecture/gate.sh HEAD`，在临时仓库里验证暂存树的架构、夹具、行为、资源、构建产物、契约和类型。成功后记录树哈希。可用 `sh .githooks/pre-commit` 复验。
+```mermaid
+flowchart LR
+  A[提交] --> B[暂存区差异]
+  C[推送 main] --> D[远端旧提交到本地新提交]
+  B --> E[Git 对象快检]
+  D --> E
+  E --> F[空白与冲突标记、行数、脚本语法、JSON]
+  F --> G[通过后继续]
+  F --> H[失败或超时则中止并报告]
+```
 
-检查器、夹具、钩子或工作流变更时，先用上一个提交的夹具验证新规则。保留已有架构脚本、夹具与契约适配器，变更规则时补充正反例。
+本地每个钩子的检查预算为 10 秒，检查进程限时 8.5 秒。复验用 `sh .githooks/pre-commit` 或 `node scripts/architecture/quick.mjs origin/main HEAD`。只取 Git 对象，不读取未暂存修改。网络、Git 传输和 Pages 部署耗时另计。
 
-## 本地推送
+## 完整验收
 
-`pre-push` 读取 Git 提供的目标引用和本地提交号。更新 `refs/heads/main` 时，如果该树缺少本地验收记录，先用独立索引补跑提交检查。再从实际推送的提交导出干净目录，按 `/pixel-isekai/` 构建，构建成功即可推送。日常推送不启动 Chrome 试玩。
+日常钩子不跑全量测试、站点构建或试玩。另行执行 `pnpm test` 检查架构、夹具、行为、资源、契约和类型。需要验证独立的暂存树时执行 `sh scripts/architecture/gate.sh HEAD`。要验证特定提交及构建，执行 `sh scripts/architecture/push.sh HEAD`。
 
-进入质量验收时，安装 Chrome 并手动运行 `sh scripts/architecture/push.sh HEAD --playtest`。脚本在临时端口运行完整试玩，校验页面异常、控制台和网络错误。同一提交复用本地 `.git/release-checks/<提交号>/passed` 和同目录报告。未运行试玩的提交不写此标记。
+安装 Chrome 并手动运行 `sh scripts/architecture/push.sh HEAD --playtest`。脚本在临时端口运行完整试玩，校验页面异常、控制台和网络错误。同一提交复用本地 `.git/release-checks/<提交号>/passed` 和同目录报告。未运行试玩的提交不写此标记。
 
 ## Pages
 

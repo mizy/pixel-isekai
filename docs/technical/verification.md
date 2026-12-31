@@ -125,7 +125,7 @@ node tools/visualizations/cli.mjs -o .verify/diagnostics.html \
 
 沿用[提交与 Pages 发布检查](release-gate.md)。两份 HTML 都带有 `meta[name=pixel-build]`，生产构建从 GitHub Actions 取得提交 SHA。先确认本地提交检查、远端构建和部署全部成功，再用新建的 Chrome 临时上下文检查线上页面。
 
-完整试玩的游戏逻辑尺寸为 480×270。日常推送仅检查代码和构建。质量验收时手动运行 `sh scripts/architecture/push.sh HEAD --playtest`，在本地使用 3 倍桌面画面和 844×390、568×320 触屏模拟。触屏在标题、存档、序章和暂停验证画布输入，在进镇后检查按键边界、技能图标、冷却和行囊开关。需要复验 2 倍桌面画面及逐张截图日志时可运行 `GITHUB_ACTIONS=true pnpm playtest http://127.0.0.1:5184/pixel-isekai/`。此兼容选项只影响试玩工具，Pages 不再运行试玩。
+完整试玩的游戏逻辑尺寸为 480×270。日常提交和推送只做[变更文件快检](release-gate.md)，完整测试与构建单独运行。质量验收时手动运行 `sh scripts/architecture/push.sh HEAD --playtest`，在本地使用 3 倍桌面画面和 844×390、568×320 触屏模拟。触屏在标题、存档、序章和暂停验证画布输入，在进镇后检查按键边界、技能图标、冷却和行囊开关。需要复验 2 倍桌面画面及逐张截图日志时可运行 `GITHUB_ACTIONS=true pnpm playtest http://127.0.0.1:5184/pixel-isekai/`。此兼容选项只影响试玩工具，Pages 不再运行试玩。
 
 ```bash
 pnpm test:pages https://mizy.github.io/pixel-isekai/ "$(git rev-parse HEAD)"
