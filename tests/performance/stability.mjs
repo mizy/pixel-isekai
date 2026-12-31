@@ -224,14 +224,18 @@ async function loseDevice(page) {
 async function run(report, count, signal) {
   const { preview } = await import('vite');
   const { chromium } = await import('playwright-core');
-  const server = await preview({ logLevel: 'silent', preview: { host: '127.0.0.1', port: 0, open: false } });
+  const server = await preview({ build:{outDir:process.env.STABILITY_DIST || 'dist'}, logLevel: 'silent', preview: { host: '127.0.0.1', port: 0, open: false } });
   let browser;
   try {
     browser = await chromium.launch({ channel: 'chrome', headless: true });
     signal.throwIfAborted();
     signal.addEventListener('abort', () => browser.close().catch(() => {}), { once: true });
     report.chrome = browser.version();
-    const page = await browser.newPage({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
+    const mobile=process.env.STABILITY_MOBILE==='1'
+    const page = await browser.newPage({viewport: mobile?{width:844,height:390}:{width:960,height:540},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1})
+    report.viewport=page.viewportSize()
+    report.mobileEmulation=mobile
+    const started=performance.now()
     const error = message => {
       if (report.errors.length < 5) report.errors.push(message.slice(0, 300));
     };
@@ -248,10 +252,13 @@ async function run(report, count, signal) {
     await page.evaluate(() => window.__pixelIsekai.game.debugNewGame(0, true));
     await page.waitForFunction(() => document.body.dataset.renderer === 'webgpu', null, { timeout: 8000 });
     report.backend = 'webgpu';
+    report.readyMs=Math.round(performance.now()-started)
+    report.transferBytes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0))
     for (let i = -2; i < count; i++) {
       const { samples, ...metrics } = await page.evaluate(cycle);
       if (i >= 0) report.batches.push({ ...metrics, frames: samples.length, cpuP95Ms: cpuP95(samples) });
     }
+    report.elapsedMs=Math.round(performance.now()-started);
     report.recovery = await loseDevice(page);
     await page.close();
   } finally {

@@ -1,0 +1,1 @@
+[{"id":"actor","value":"hero"},{"id":"dress","value":"ember","requires":["actor"]},{"id":"weapon","value":"iron_sword","requires":["dress"]},{"id":"skill","value":"strike","requires":["dress","weapon"]},{"id":"balance","value":"iron_sword","requires":["weapon"]},{"id":"arena","value":"41","requires":["skill","balance"]}]

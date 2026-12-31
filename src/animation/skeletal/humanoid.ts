@@ -8,6 +8,7 @@ type Joint = Readonly<{ x: number; y: number; angle: number }>;
 export type SkinLayer = Readonly<{
   name: string;
   part: HumanoidPart;
+  source?: HTMLImageElement;
   x: number;
   y: number;
   rotation: number;

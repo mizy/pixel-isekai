@@ -1,3 +1,4 @@
+import { productionPose } from '../skeletal/production';
 import { articulateHumanoid } from '../skeletal/humanoid';
 import { playRig, requestedMotion } from '../skeletal/playback';
 import { drawSkin } from '../skeletal/layers';
@@ -143,12 +144,13 @@ export function sampleActorRig(
   const action = sampleAction(pose).action;
   const skin =
     id < 2 || pose.weapon || (action !== 'idle' && action !== 'walk') ? sheets.skins?.[id] : undefined;
-  const live =
+  const hd = sheets.production && !('iron' in frame) && (id < 2 || (id === 2 && pose.dir === 'down'));
+  const live = (hd && sheets.skins?.[id] ? productionPose(sheets.production!, sheets.skins[id]!, id, pose, origin, frame.w * scale) : undefined) ?? (
     'motion' in frame && frame.motion
       ? playRig(frame.motion, pose, origin, frame.w * scale)
       : skin && !('custom' in frame) && ((pose.starStaff && action==='cast') || ((pose.weapon || pose.kick!==undefined) && (action === 'walk' || action === 'idle')) || !sheets.clips?.find(id, action))
         ? articulateHumanoid(skin, pose, origin, frame.w * scale)
-        : undefined;
+        : undefined);
   const placement = placeFrame(
     live ? { ...frame, dx: 0, rise: 0, rotation: 0 } : frame,
     'iron' in frame ? 'down' : pose.dir,

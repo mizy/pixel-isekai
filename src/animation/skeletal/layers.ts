@@ -9,7 +9,7 @@ export function visitSkin(
 ) {
   if (rig.trail) for (const layer of rig.layers) paint(layer, 'trail', rig.trail, 0.28);
   for (const layer of rig.echoes) paint(layer, 'edge', 0, layer.alpha);
-  for (const layer of rig.layers) paint(layer, 'body', 0, 1);
+  for (const layer of rig.layers) paint(layer, 'body', 0, layer.alpha);
   if (rig.flash) for (const layer of rig.layers) paint(layer, 'flash', 0, 0.65);
 }
 
@@ -25,7 +25,7 @@ export function drawSkin(c: CanvasRenderingContext2D, rig: LiveRig) {
     c.globalAlpha *= alpha;
     if (pass === 'flash' || pass === 'edge') c.globalCompositeOperation = 'lighter';
     c.drawImage(
-      rig.sheet,
+      layer.source ?? rig.sheet,
       part.x,
       part.y,
       part.width,

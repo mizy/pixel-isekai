@@ -14,6 +14,12 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      output: {
+        // Stable cache key for the rig registry across changes in motion code.
+        manualChunks(id) {
+          if (id.endsWith("/src/assets/atlases/creatures.json")) return "creature-rigs";
+        },
+      },
       input: {
         game: fileURLToPath(new URL("./index.html", import.meta.url)),
         studio: fileURLToPath(new URL("./tools/skeleton/studio/index.html", import.meta.url)),

@@ -1,4 +1,4 @@
-import { load, canvas, uri } from './art.mjs';
+import { load, canvas, uri } from './frames.mjs';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';

@@ -59,10 +59,11 @@ function deploy(spec, map, rng, cat) {
   const teams = [...new Set(rows.map((r) => r.team))];
   if (teams.length < 2) throw Error('Need at least two teams');
   const units = [];
+  const placement = new Map();
   for (const { s, i, team } of rows) {
     const angle = Math.PI + (2 * Math.PI * teams.indexOf(team)) / teams.length;
     const [x, y] = s.at ?? [map.origin.x + 48 * Math.cos(angle), map.origin.y + 48 * Math.sin(angle)];
-    const point = map.spot(x, y, units, !!s.at && !i);
+    const point = map.spot(x, y, units, !!s.at && !i, placement);
     const imitates=s.type==='faceless_puppet'||s.type==='unfinished_self';
     const hero=imitates&&rows.find(row=>row.team!==team&&row.s.type==='hero');
     const actor = createUnit(s, units.length, team, point, rng, cat,imitates?D.imitationStance(hero?.s?.saved?.equipment?.weapon ?? hero?.s?.weapon):undefined);
@@ -188,6 +189,21 @@ function round(spec, cat, recording, selectTarget, profile, diagnose) {
     observer?.event(g.tick,kind,a.id,b?.id,value);
     if (recording) events.push({ tick: g.tick, kind, actor: a.id, target: b?.id, value });
   }
+  // Preserve roster order for exact ties. Summons and echoes invalidate the partition.
+  let indexedLength = 0;
+  const opponents = new Map();
+  function targets(a) {
+    if (units.length < 64 || spec.ffa) return units;
+    if (indexedLength !== units.length) {
+      opponents.clear();
+      indexedLength = units.length;
+    }
+    if (!opponents.has(a.team)) {
+      if (opponents.size >= 8) return units;
+      opponents.set(a.team, units.filter(b => b.team !== a.team));
+    }
+    return opponents.get(a.team);
+  }
   function choose(a) {
     a.meta.rethink = g.tick + 12;
     if (selectTarget) {
@@ -201,8 +217,11 @@ function round(spec, cat, recording, selectTarget, profile, diagnose) {
     }
     let best,
       min = Infinity;
-    for (const b of units) {
-      if (!enemy(a, b)) continue;
+    const candidates = targets(a);
+    const nearest = a.policy !== 'weakest';
+    for (const b of candidates) {
+      if (nearest && (Math.abs(b.x-a.x) >= min || Math.abs(b.y-a.y) >= min)) continue;
+      if (candidates === units ? !enemy(a,b) : b.dead) continue;
       const d = distance(a, b);
       const score = a.policy === 'weakest' ? b.hp + d * 0.1 : d;
       if (score < min) {

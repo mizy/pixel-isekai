@@ -4,8 +4,8 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
-function page(live) {
-  const json = JSON.stringify({ live, catalog, items: latest() }).replaceAll('<', '\\u003c');
+function page(live, items = latest()) {
+  const json = JSON.stringify({ live, catalog, items }).replaceAll('<', '\\u003c');
   return read('shell.html')
     .replace('/*DATA*/', () => json)
     .replace('/*APP*/', () => read('ui.js'));
@@ -70,7 +70,32 @@ const [op = 'serve', id, value] = process.argv.slice(2);
 const log = (x) => console.log(JSON.stringify(x));
 if (op === 'serve') serve();
 else if (op === 'motions') log((await import('../art/hero-four/library.mjs')).library());
-else if (op === 'list') log(catalog);
+else if (['batch', 'retry', 'activate', 'snapshot'].includes(op)) {
+  const { batch, activate, active } = await import('./batch.mjs');
+  if (op === 'activate') log(activate(id).map((x) => x.run));
+  else if (op === 'snapshot') {
+    const items = active();
+    if (!items.length) throw Error('No active batch');
+    const file = join(root, 'snapshot-' + Date.now() + '.html');
+    writeFileSync(file, page(false, items), { flag: 'wx' });
+    log({ file });
+  } else {
+    const record = await batch(op === 'retry' ? id : JSON.parse(readFileSync(id)));
+    log(record);
+    if (!record.complete) process.exitCode = 1;
+  }
+} else if (op === 'actors') {
+  for (const value of ['hero', 'mira', 'broken_thread_knight', 'bristle_boar', 'stride']) {
+    const receipt = await run('actor', value);
+    log(receipt);
+    if (!receipt.ok) process.exitCode = 1;
+  }
+} else if (op === 'trials') {
+  if (!id) throw Error('Missing output directory');
+  const { mkdirSync } = await import('node:fs');
+  mkdirSync(id);
+  log(await (await import('./trials.mjs')).trials(id));
+} else if (op === 'list') log(catalog);
 else if (op === 'history') log(history());
 else if (op === 'inspect') log(result(id));
 else if (op === 'run' || op === 'all') {

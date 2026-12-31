@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalog, resolveJob } from '../../tools/workbench/catalog.mjs';
-import { art, film } from '../../tools/workbench/art.mjs';
+import { film } from '../../tools/workbench/frames.mjs';
+import { art } from '../../tools/workbench/art.mjs';
 import { labs } from '../../tools/workbench/labs.mjs';
 test('九个入口都有生成函数，参数与界面一致', () => {
   assert.equal(new Set(catalog.map((i) => i.id)).size, 9);
@@ -70,4 +71,23 @@ test('动作库提供实际骨架和关键帧，保留冻结的正面步行绑�
     }
   }
   assert.equal(data.motions.find((x) => x.id === 'walk').directions.down.rig, 'frontWalk');
+});
+import { playStrike } from '../../tools/workbench/ensemble.mjs';
+import { batch, activate } from '../../tools/workbench/batch.mjs';
+test('命中只触发一次，挥空和同帧取消不产生残留', () => {
+  assert.equal(playStrike().at(-1).hits, 1);
+  for (const opts of [{ contact: false }, { cancel: 12 }, { cancel: 0 }]) {
+    const frames = playStrike(opts);
+    assert(frames.every((f) => !f.flash && !f.hits));
+    assert.equal(frames.at(-1).phase, 'clear');
+  }
+});
+test('批次拒绝倒置依赖，失败阻断下游，禁止激活残缺版本', async () => {
+  await assert.rejects(batch([{ id: 'arena', requires: ['skill'] }]), /dependency/);
+  const d = await batch([{ id: 'actor' }, { id: 'dress', requires: ['actor'] }], async () => {
+    throw Error('expected');
+  });
+  assert.equal(d.complete, false);
+  assert(d.jobs[1].blocked);
+  assert.throws(() => activate(d.id), /Incomplete/);
 });

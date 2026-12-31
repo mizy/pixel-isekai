@@ -21,7 +21,6 @@ export interface EnvSprite {
   ox: number;
   oy: number;
 }
-
 /**
  * AI 环境美术（public/assets/ai/env/，由 scripts/ai-art/env-build.mjs 从豆包部件/材质拼装）：
  * 注意：所有 env 图只换外观，不改建筑占地、碰撞、NPC 坐标、门位与交互点。
@@ -37,7 +36,6 @@ export interface EnvAssets {
   /** 环境资产存储倍率（3 = 3× 高清；运行时按 naturalWidth / hdScale 还原逻辑尺寸） */
   hdScale: number;
 }
-
 export const CAST_CELL: Record<number, number> = Object.freeze({
   16: 0,
   0: 1,
@@ -98,7 +96,6 @@ const PORTRAIT_HD_CHAR_IDS = [
   'bain',
 ] as const;
 const PORTRAIT_HD_IDS = [...PORTRAIT_HD_SCENE_IDS, ...PORTRAIT_HD_CHAR_IDS] as const;
-
 /** 第一幕 · 现代《没画完的稿》高清美术（public/assets/ai/modern/，豆包 Seedream 5.0 Flash 生成） */
 export interface ModernAssets {
   /** 1920×1080 现代画室 key art（可叠热点描边与清晰文字） */
@@ -108,8 +105,8 @@ export interface ModernAssets {
   canvas: HTMLImageElement | null;
   window: HTMLImageElement | null;
 }
-
 export interface ActorSheets {
+  readonly production?: HTMLImageElement | null;
   readonly ironPreview?: IronPreview;
   readonly skins?: readonly (HumanoidSkin | undefined)[];
   readonly clips?: Awaited<ReturnType<typeof loadActorClips>>;
@@ -124,7 +121,6 @@ export interface ActorSheets {
   castBack?: HTMLImageElement | null;
   walkBack?: HTMLCanvasElement | null;
 }
-
 /** Missing or unaudited resident packs keep the established portrait mapping. */
 export function residentCell(actors: ActorSheets | null, npc: Readonly<{ id: string; portrait: number }>) {
   return (
@@ -134,7 +130,6 @@ export function residentCell(actors: ActorSheets | null, npc: Readonly<{ id: str
     ACTOR_ATLAS.fallbackCell
   );
 }
-
 export interface Assets {
   actors: ActorSheets | null;
   paving: HTMLImageElement | null;
@@ -162,7 +157,6 @@ export interface Assets {
   icebolt: HTMLCanvasElement;
   fireball: HTMLCanvasElement;
 }
-
 interface EnvFileRef {
   file: string;
   ox?: number;
@@ -179,7 +173,6 @@ interface EnvRuntimeManifest {
   lamp?: EnvFileRef | null;
   portal?: EnvFileRef | null;
 }
-
 /** 读取 AI 环境清单并加载图片；缺失/失败时返回 null（世界与标题回退程序化绘制）。 */
 async function loadEnvAssets(
   base: string,
@@ -238,9 +231,7 @@ async function loadEnvAssets(
   const props = Object.fromEntries(propPairs.filter(([, list]) => list.length));
   return { title, buildings, houses, stalls, props, lamp, portal, hdScale: manifest.hdScale ?? 3 };
 }
-
 type AssetProgress = (stage: 'art' | 'clips', done: number, total: number) => void;
-
 type StudioSources=Readonly<Record<string,Readonly<{path:string}>>>;
 export function createAssetLibrary(idleBudget = 0, rooms?:RoomSources, studio:StudioSources={}) {
   const cache = createImageCache(readImage, idleBudget);
@@ -261,7 +252,6 @@ export function createAssetLibrary(idleBudget = 0, rooms?:RoomSources, studio:St
   }
   return Object.freeze({ acquire });
 }
-
 export async function loadAssets(rigSources: readonly ActorRigSource[] = []): Promise<Assets> {
   const bundle = createAssetLibrary().acquire(rigSources);
   try {
@@ -270,7 +260,6 @@ export async function loadAssets(rigSources: readonly ActorRigSource[] = []): Pr
     bundle.release();
   }
 }
-
 async function loadBundle(
   images: ReturnType<typeof createImageBatch>,
   rooms: RoomSources|undefined, studio:StudioSources, rigSources: readonly ActorRigSource[],
@@ -403,6 +392,7 @@ async function loadBundle(
     actors:
       people && hero && skill
         ? {
+            production: await imageForActor('actors/production.webp'),
             ironPreview: await loadIronPreview(),
             clips,
             rigs,
@@ -435,7 +425,6 @@ async function loadBundle(
     fireball: createFireballTexture(),
   };
 }
-
 /** 旧版小头像 40x40，索引 0-15，4 列 4 行（仅小图标 / 场景特殊头像回退） */
 export function drawPortrait(
   ctx: CanvasRenderingContext2D,
@@ -450,13 +439,11 @@ export function drawPortrait(
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(img, col * 40, row * 40, 40, 40, x, y, size, size);
 }
-
 /** 按对话头像索引取高清头像；特殊剧情索引（旧卷轴/行商等）返回 null 走旧表回退 */
 export function portraitHdImage(a: Assets, index: number): HTMLImageElement | null {
   const id = PORTRAIT_ID_BY_INDEX[index];
   return id ? (a.portraitsHd[id] ?? null) : null;
 }
-
 /** 高清对话头像：512 源图缩放显示，开启高质量平滑避免 nearest 丢笔画；不改动全局画布设置 */
 export function drawHdPortrait(
   ctx: CanvasRenderingContext2D,
@@ -481,7 +468,6 @@ export function drawHdPortrait(
   );
   ctx.imageSmoothingEnabled = prevSmooth;
 }
-
 /** 图标 16×16，8 列 3 行。scale 控制显示倍率 */
 export function drawIcon(
   ctx: CanvasRenderingContext2D,

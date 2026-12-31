@@ -1,0 +1,109 @@
+import { actorProduction, type HumanoidSkin } from '../../assets';
+import { sampleAction, type FramePose } from '../transitions/action';
+import { articulateHumanoid, type SkinLayer } from './humanoid';
+import type { Point } from './pose';
+
+const clips: Readonly<Record<string, number[][][]>> = actorProduction.clips;
+const loop = (n: number) => n - Math.floor(n);
+function select(cell: number, pose: FramePose) {
+  const a = sampleAction(pose);
+  const dir = pose.dir === 'left' ? 'right' : pose.dir;
+  let action: string = a.action,
+    t = a.phase;
+  if (cell === 2) {
+    if (pose.customClip || pose.weapon || dir !== 'down' || !['idle', 'walk'].includes(action)) return;
+    return { key: 'mira-front', t: pose.moving ? t : 0 };
+  }
+  if (pose.customClip) {
+    action = pose.customClip.id;
+    t = (pose.customClip.seconds * 25) / (clips[dir + '-' + action]?.length || 1);
+  } else if (pose.kick !== undefined) {
+    action = 'kick';
+    t = pose.kick;
+  } else if (action === 'strike') {
+    action = 'attack';
+    const strike = pose.strike ?? 0;
+    t = 0.4 + strike * (strike < 0 ? 0.4 : 0.6);
+  } else if (action === 'jump') t = a.jumpPhase;
+  else if (action === 'cast') t = a.cast;
+  else if (pose.defense) {
+    action = pose.defense.kind === 'dodge' ? 'dash' : 'guard';
+    t = pose.defense.progress;
+  } else if (action === 'dash') t = 0.4;
+  else if (a.hurt > 0) {
+    action = 'hurt';
+    t = 1 - a.hurt;
+  } else if (action === 'idle') t = loop((a.time * 25) / 40);
+  else if (action === 'walk' && pose.sprint) action = 'run';
+  else if (dir === 'down' && !pose.weapon && cell === 0 && !pose.clothing?.coat && !pose.clothing?.trousers)
+    return { key: 'hero-front', t };
+  return { key: dir + '-' + action, t };
+}
+
+export function productionPose(
+  source: HTMLImageElement,
+  skin: HumanoidSkin,
+  cell: number,
+  pose: FramePose,
+  origin: Point,
+  size: number,
+) {
+  const pick = select(cell, pose);
+  if (!pick || !Number.isFinite(pick.t)) return;
+  const clip = clips[pick.key];
+  if (!clip) return;
+  const frame = clip[Math.min(clip.length - 1, Math.max(0, Math.floor(pick.t * clip.length)))];
+  const live = articulateHumanoid(skin, pose, origin, size);
+  const sign = pose.dir === 'left' ? -1 : 1,
+    unit = size / 1130;
+  const layers: SkinLayer[] = [];
+  let nearHand = live.nearHand,
+    farHand = live.farHand;
+  for (const [partId, u, v, r, sx, sy, pivotX, pivotY, alpha] of frame) {
+    const { id, slot, variants } = actorProduction.parts[partId];
+    const tone =
+      slot === 'coat'
+        ? (pose.clothing?.coat ?? (cell === 1 ? 'silver' : undefined))
+        : slot === 'trousers'
+          ? pose.clothing?.trousers
+          : undefined;
+    const [x, y, width, height] = variants[tone === 'silver' ? 1 : tone === 'ember' ? 2 : 0];
+    const rotation = (sign * r * Math.PI) / 180,
+      scaleX = sign * sx * unit * 2,
+      scaleY = sy * unit * 2;
+    const layer = {
+      name: id,
+      source,
+      part: { x, y, width, height, pivotX, pivotY, u, v },
+      x: origin.x + sign * (u - 576) * unit,
+      y: origin.y + (v - 1320) * unit,
+      rotation,
+      scaleX,
+      scaleY,
+      alpha,
+    };
+    if (id === 'nearHand' || id === 'farHand' || id === 'fist') {
+      const near = id !== 'farHand',
+        offset = (height * (id === 'fist' ? 0.53 : 0.8) - pivotY) * scaleY;
+      const grip = { x: layer.x - Math.sin(rotation) * offset, y: layer.y + Math.cos(rotation) * offset };
+      if (near) nearHand = grip;
+      else farHand = grip;
+      const blade = live.layers.find((l) => l.name === (near ? 'near-blade' : 'far-blade'));
+      if (blade) layers.push({ ...blade, ...grip });
+    }
+    layers.push(layer);
+  }
+  const delta = { x: nearHand.x - live.nearHand.x, y: nearHand.y - live.nearHand.y };
+  const shift = <T extends Point>(p: T) => ({ ...p, x: p.x + delta.x, y: p.y + delta.y });
+  const tip = live.tip && shift(live.tip);
+  return {
+    ...live,
+    layers,
+    nearHand,
+    farHand,
+    tip,
+    cast: tip ?? { x: (nearHand.x + farHand.x) / 2, y: (nearHand.y + farHand.y) / 2 },
+    echoes: live.echoes.map(shift),
+    joints: { ...live.joints, nearHand, farHand, tip },
+  };
+}

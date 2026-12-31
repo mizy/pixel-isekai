@@ -25,3 +25,11 @@
 - `node tools/art/hero-four/contact.mjs <run目录>` 写 contact.json。按动作、正右背、帧保存头顶 Y、地面减轮廓底部的距离、断开的水平空带。半尺寸采样换算回源像素，正值表示离地，负值表示越过地线。最低轮廓可能来自衣角，需注视支撑脚和跪姿膝盖。
 - `node tools/art/hero-four/compare.mjs <旧目录> <新目录>` 以本轮相同帧号制作 compare.png，需保持两次动作时钟相同。
 - [调试步骤与动作准入](../../../.agents/skills/pixel-art-factory/references/standard-motion.md)
+
+## 支撑脚回归
+
+运行 `pnpm workbench run actor stride`，随后用该回执执行 `node tools/art/hero-four/foot-test.mjs .verify/workbench/<run>`。右向每 20 帧一周期，前后各 10 帧分别锁近靴、远靴。检查两周期的支撑点和 WebGPU 截图。数值只覆盖支撑段内锚点，转向、换脚瞬间的竖直跳变、碰撞推移仍需地图内审片。
+
+## 正式资源
+
+运行 `node tools/art/hero-four/publish.mjs`，然后 `node --test tests/integration/production-actors.test.mjs`。发布包含分件与逐帧骨骼变换，网格正面步态使用定稿采样，持械或换装时切回可独立挂接的分件。左向镜像。米拉只覆盖正面行走与首帧待机，其他方向保留居民原动作。自定义动作按 id 调用，未提供的动作回退。

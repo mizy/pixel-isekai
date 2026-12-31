@@ -38,3 +38,24 @@
 ## 允许依赖
 
 index.mjs 负责 CLI 和 HTTP，ui.js 负责展示。run.mjs 负责运行与回执，art.mjs、labs.mjs 调用美术工具、地图数据、独立动画包与游戏公开入口。通用渲染适配器归 MZ Animate，游戏和动画包均不依赖工作台。新增工厂需登记参数、生成函数、预览与检查。
+
+## 跨工厂候选验收
+
+```mermaid
+flowchart LR
+  A[角色] --> D[衣装] --> W[武器]
+  W --> S[近战时间轴]
+  D --> S
+  W --> B[数值]
+  S --> R[仿真]
+  B --> R
+  R --> V[完整批次]
+  V -->|activate| P[本地选中批次]
+  P -->|snapshot| H[离线审片页]
+```
+
+- `pnpm workbench actors` 复核主角、米拉，采样断线骑士和野猪的既有骨骼，再生成长腿变体步态。用最后一条回执的 run 执行 `node tools/art/hero-four/foot-test.mjs .verify/workbench/<run>`。
+- `pnpm workbench batch tools/workbench/production.json` 依次生产六个候选。每种工厂出现一次，requires 只能引用前序节点。边表示生产前置条件，技能 strike 读取衣装和武器选项。数值和对战按自己的输入执行，不自动导入新技能或改写游戏配置。
+- 失败阻断下游。修复原因后 `pnpm workbench retry <batch-id>` 生成新记录。用 `pnpm workbench activate <完整批次ID>` 选中或切回历史批次，再用 `pnpm workbench snapshot` 导出。只切换本地候选，在线历史仍按运行时间显示，游戏存档与发布不变。
+- `node tools/workbench/verify.mjs <输出目录> <完整批次ID>` 注入任务失败，检验下游阻断、重试和切回指定批次，随后执行仿真。会改变本地选中批次，使用独立输出目录。
+- `pnpm workbench trials <新目录>` 输出 trials.json 和回放。复核采药、重复拾取、漏操作首个分歧、三种策略与三个种子的逐帧复跑，并在种子 43 对比敌人转攻后的撤退行为。全流程浏览器剧本与这组局部仿真分别记录。

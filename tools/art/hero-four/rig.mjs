@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 export const front = 'art-source/hd-pair/front-walk-v5/hero';
-export async function build(dir, root) {
+export async function build(dir, root, extra = {}) {
   mkdirSync(root);
   const kit = await loadImage('art-source/hd-pair/hero-four/kit.png');
   const source = {};
@@ -36,6 +36,7 @@ export async function build(dir, root) {
       );
     },
   });
+  Object.assign(input.clips, extra);
   writeFileSync(join(root, 'input.json'), JSON.stringify(input));
   const out = join(root, 'runtime');
   for (const [op, args] of [

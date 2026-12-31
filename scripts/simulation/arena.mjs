@@ -109,16 +109,19 @@ export function createArena(name, region) {
     a.meta.route = { id: b.id, x: best.x, y: best.y, until: tick + 40 };
     return a.meta.route;
   }
-  function spot(x, y, actors, exact = false) {
+  function spot(x, y, actors, exact = false, placement) {
     const free = (x, y) =>
       !blocked(x, y, 6) && actors.every((a) => a.dead || (a.x - x) ** 2 + (a.y - y) ** 2 >= 144);
     if (free(x, y)) return { x, y };
+    // During initial deployment the roster only grows. Earlier failed candidates stay occupied.
+    const key = x + ',' + y;
+    const cursor = placement?.get(key);
     if (!exact)
-      for (let r = 14; r < 420; r += 14)
-        for (let i = 0; i < r / 2; i++) {
+      for (let r = cursor?.r ?? 14; r < 420; r += 14)
+        for (let i = cursor?.r === r ? cursor.i : 0; i < r / 2; i++) {
           const u = x + Math.round(r * Math.cos((4 * Math.PI * i) / r)),
             v = y + Math.round(r * Math.sin((4 * Math.PI * i) / r));
-          if (free(u, v)) return { x: u, y: v };
+          if (free(u, v)) { placement?.set(key, {r,i:i+1}); return { x: u, y: v }; }
         }
     throw Error('Illegal spawn ' + x + ',' + y);
   }

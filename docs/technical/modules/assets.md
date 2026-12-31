@@ -103,3 +103,7 @@ Assets.sprites.forest_wolf 加载 monsters/forest_wolf.png。使用 16×4 帧和
 ## 铁剑开发预览
 
 开发服带 `ironPreview` 序号时，加载同源工坊清单，校验 192 像素帧格、图片尺寸和三个挂点序列后返回可选的 `ActorSheets.ironPreview`。清单损坏或图片解码失败时整套回退。正式构建和默认地址不读取工坊产物。
+
+### 角色生产包
+
+actorProduction 提供动作轨道和分件矩形。ActorSheets.production 由同一图像批次加载和释放，缺失时允许原绑定继续绘制。运行 node tools/art/hero-four/publish.mjs 从 MZ Animate 骨骼与定稿网格步态同步生成 production.json 和 production.webp，二者一起提交。

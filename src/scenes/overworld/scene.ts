@@ -123,7 +123,7 @@ function appendActor(
       layers.push({
         id: actor.id + ':' + pass + ':' + bone.name,
         texture: {
-          source: skeleton.sheet,
+          source: bone.source ?? skeleton.sheet,
           frame: { x: part.x, y: part.y, width: part.width, height: part.height },
         },
         x: bone.x + dx,

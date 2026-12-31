@@ -29,19 +29,20 @@ export function result(run) {
   if (!history().some((h) => h.run === run && h.ok)) throw Error('无可用产物');
   return JSON.parse(readFileSync(join(root, run, 'output.json')));
 }
-export async function run(id, value) {
+export async function run(id, value, inputs = []) {
   const job = resolveJob(id, value);
   mkdirSync(root, { recursive: true });
   const out = mkdtempSync(join(root, 'run-'));
   const receipt = {
     id,
     value: job.value,
+    inputs,
     run: out.slice(root.length + 1),
     time: new Date().toISOString(),
     head: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   };
   try {
-    const data = await { ...art, ...labs }[id](job.value, out);
+    const data = await { ...art, ...labs }[id](job.value, out, inputs.map(result));
     const { frames, ...details } = data;
     store(join(out, 'recipe.json'), { ...receipt, ...details });
     store(join(out, 'output.json'), { ...receipt, ...data });

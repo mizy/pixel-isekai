@@ -5,27 +5,11 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { runnerImport } from 'vite';
-export const load = async (domain) =>
-  (await runnerImport(resolve('src', domain, 'index.ts'), { configFile: false })).module;
-export const json = (p) => JSON.parse(readFileSync(p));
-export const canvas = (w, h) => createCanvas(w, h).getContext('2d');
-export const uri = (c) => 'data:image/webp;base64,' + c.canvas.toBuffer('image/webp', 92).toString('base64');
-export function film(total, fps, paint) {
-  const frames = [];
-  for (let i = 0; i < total; i++) {
-    const c = canvas(540, 340);
-    paint(c, i);
-    const data = c.getImageData(0, 0, 540, 340).data;
-    let count = 0;
-    for (let j = 3; j < data.length; j += 4) if (data[j] > 50) count++;
-    assert(count > 20, '空帧 ' + i);
-    frames.push(uri(c));
-  }
-  if (total > 1) assert(new Set(frames).size > 1, '静止序列');
-  return { frames, fps };
-}
+import { load, json, canvas, film } from './frames.mjs';
 async function actor(v, out) {
+  if (v === 'stride') return (await import('./ensemble.mjs')).stride(out);
+  if (['broken_thread_knight', 'bristle_boar'].includes(v))
+    return (await import('./ensemble.mjs')).monster(v);
   if (v === 'hero-four') return (await import('../art/hero-four/build.mjs')).heroFour(out);
   const root = resolve('art-source/hd-pair/front-walk-v5', v);
   const project = join(out, 'edit'),
@@ -121,7 +105,8 @@ async function weapon(v) {
   assert(new Set(tips.map((p) => Math.round(p.x))).size > 5);
   return { ...movie, tips, summary: '三段连击 · 48 帧', check: '游戏持握姿势与剑尖轨迹，未判定伤害' };
 }
-async function skill(v) {
+async function skill(v, out, inputs = []) {
+  if (v === 'strike') return (await import('./ensemble.mjs')).strike(out, inputs);
   const { impact, sigil } = await load('effects');
   const color = { ice: '#58deff', fire: '#ff8d42', lilac: '#ac88ff' }[v];
   return {
