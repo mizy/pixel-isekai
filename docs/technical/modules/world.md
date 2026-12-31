@@ -222,3 +222,47 @@ P3-B 北桥修复使用已有 createValleyWorld(..., true) 生成同一区域新
 星辉魔法塔首层使用同一室内布局及绘制规则（画幅320×256，地板288×160，入门160,218，讲台右侧露娜196,142，教学脚点196,178）。原外部塔门146.6,178.6和露娜151,179.2保持；两点单位为地图格而非像素。23件选用原生图从原93件源库严格按清单发布，80旧源和前三室原生图不改。没有尚不可达的假楼层入口。
 
 createAtelierRoom(key) 提供冻结布局、entryFrom、portalAt 与碰撞查询。prepareAtelierArt 使用调用方的画布工厂，paintAtelierRoom 按脚点绘制角色。房间不读写剧情和存档。
+
+## 实体查询和分区
+
+```ts
+const frame = createEntityFrame(tick, observations)
+const hazards = frame.nearby('npc/tom', 80, { threat: true })
+const home = frame.related('npc/tom', 'home')
+const stream = createSpaceStream(load, 4)
+const street = await stream.open('street')
+if (street) await stream.cross(street.space, feet)
+stream.dispose()
+```
+
+- `WorldEntity` 包含帧内唯一编号、空间、像素坐标、标量特征和具名关系。查询冻结值，距离含边界，邻域只看本空间，排序按编号。显示编号不能作为写入凭证。物理组件生命周期保持原协议。
+- `generation/spaces.ts` 通过 `createWorldSpace(plan,gates)` 提供格心连通、角色碰撞、分步移动、目标门、地形邻接、脚点遮挡顺序。配置使用格，移动和门切换使用世界像素。输入只读。绘制以地面、脚点之前的物件、角色、脚点之后的物件为序。
+- `streaming/spaces.ts` 的 `compileDistrict` 按实例生成双向门。`streaming/borders.ts` 的 `joinSpaceEdges(a,b,'east')` 或 `'south'` 返回追加了双向边界门的两个数据源，整边格数须相同。四区交点保留，不自动加门。只在移动或交互命令明确要求跨区时调用 cross。
+- `load(id, signal)` 按需返回 SpaceSource。缓存按最近访问淘汰。open 返回当次激活的空间与落点，旧空间引用不可再次过门。cancel 只取消在途请求，dispose 同时清缓存。加载器响应 AbortSignal，迟到结果即使忽略取消也不会生效。
+
+### 独立仿真与恢复
+
+```mermaid
+flowchart LR
+  Before[只读帧] --> Rules[组合各条规则]
+  Before --> Cmd[外部命令]
+  Rules --> Merge{字段冲突或悬空关联}
+  Cmd --> Merge
+  Merge -->|有| Before
+  Merge -->|无| Next[提交下一帧与空间索引]
+  Next --> Save[序列化 tick 和 rows]
+  Save --> Before
+```
+
+```ts
+const sim = createEntitySimulation(space.frame, [movement, observe])
+const frame = sim.read()
+sim.step(frame, [{ id: 'tom', traits: { working: true, obsolete: null } }])
+const saved = JSON.stringify(sim.snapshot())
+sim.dispose()
+const restored = createEntitySimulation(JSON.parse(saved), [movement, observe])
+```
+
+`simulation/steps.ts` 的 EntitySystem 是只读帧到 EntityChange 数组的纯函数。例中 tom 须已在帧内，movement 和 observe 分别由调用者提供。新规则只需声明读取条件与写入字段。所有系统及外部命令在步末统一生效。新增实体下一步才可被规则观察。删除实体时同一步解除全部引用。位置整体写入，特征与关系按键写入，null 删除。重复写入同一字段、过期帧、重入、悬空关联及无效坐标拒绝提交。规则的外部副作用无法回滚，不可在其中发奖励、写档或修改实机登记表。
+
+`navigation/walking.ts` 以目的地反向建立四邻域路线，多个居民复用同一个门的结果。缓存按空间实例隔离，最多 16 个目标并按格数缩减。区域静态几何变更时重新创建空间。仿真快照保留编号、数值、关系与时刻，恢复需重新注入同版本的规则、地图和模拟时间。该机制仅面向激活分区与无渲染试验。大规模逐步复制有内存与 CPU 成本。

@@ -1,3 +1,7 @@
+import {mapLayouts,layoutPlayer} from './map-layouts.js';
+import {sceneAssets,sceneBranch,sceneLeaf,scenePlayer} from './scene-assets.js';
+import { weaponBranch } from './weapon-branches.js';
+import { formName } from './sword-templates.js';
 import { joinCandidates } from './projects.js';
 import { cinema } from './cinema.js';
 import { domainPlayers } from './domains.js';
@@ -51,6 +55,34 @@ function actions(parent, text, detail, fn, selected) {
 const title = (f, value) => f.labels[f.values.indexOf(value)] ?? value;
 const outfit = { cell: 0, coat: 'base', trousers: 'base', coatName: '默认上衣', trousersName: '默认长裤' };
 const folded = new Set();
+const selectedForms=new Map();
+function branchFor(row){
+  if(id==='weapon'&&row&&!row.offhand&&row.preview?.kind!=='project')
+    return weaponBranch(row.base??row.value);
+}
+function branchForms(parent,branch,row){
+  const box=document.createElement('div');
+  box.className='branch-forms';
+  const title=document.createElement('small');
+  title.textContent='攻击招式';
+  box.append(title);
+  for(const form of branch.forms){
+    const button=document.createElement('button');
+    button.textContent=formName(form);
+    button.dataset.form=form;button.dataset.branch=branch.key;
+    button.setAttribute('aria-pressed',String(branchFor(current)?.key===branch.key&&(selectedForms.get(branch.key)??branch.forms[0])===form));
+    button.onclick=()=>{
+      selectedForms.set(branch.key,form);
+      const pick=$('comboTemplate');
+      if(player&&branchFor(current)?.key===branch.key&&pick){
+        pick.value=form;
+        pick.dispatchEvent(new Event('input',{bubbles:true}));
+      }else show(row);
+    };
+    box.append(button);
+  }
+  parent.append(box);
+}
 const match = (text) => text.toLowerCase().includes($('filter').value.trim().toLowerCase());
 function home() {
   $('grid').replaceChildren();
@@ -80,26 +112,33 @@ function list() {
   runs.replaceChildren();
   const active = current && keyOf(current);
   const groups = new Map();
-  for (const row of entries(factory, rows)) {
+  const visible=entries(factory,rows);
+  if(id==='scene'||id==='map')visible.sort((a,b)=>Number(!!(b.sceneAsset||b.layoutSpace))-Number(!!(a.sceneAsset||a.layoutSpace)));
+  for (const row of visible) {
     const key = keyOf(row),
       group = category(factory, row),
       name = assetTitle(factory, row);
     const records = rows.filter((r) => keyOf(r) === key);
-    if (!match([group, name, key, ...records.flatMap((r) => [r.run, r.value, asset(r).group])].join(' ')))
+    const moves=branchFor(row);
+    if (!match([group, name, key, ...(moves?.forms.map(formName)??[]), ...records.flatMap((r) => [r.run, r.value, asset(r).group])].join(' ')))
       continue;
-    if (!groups.has(group)) {
+    if(row.sceneAsset)sceneBranch(library,groups,folded,row,!!$('filter').value,current);
+    else if (!groups.has(group)) {
       const branch = document.createElement('details'),
         heading = document.createElement('summary');
       heading.textContent = group;
       branch.open = !folded.has(group) || !!$('filter').value;
       heading.onclick = () => (branch.open ? folded.add(group) : folded.delete(group));
       branch.append(heading);
+      if(moves)branchForms(branch,moves,row);
       library.append(branch);
       groups.set(group, branch);
     }
     const leaf = document.createElement('button');
     leaf.dataset.source = row.preview ? 'candidate' : row.builtin ? 'game' : 'archive';
     leaf.textContent = name;
+    if(row.sceneAsset)sceneLeaf(leaf,row);
+    if(row.layoutSpace)leaf.dataset.source='layout';
     if(records.some(r=>r.preview)){
       leaf.dataset.pending='true';
     }
@@ -164,6 +203,7 @@ function error(e) {
 }
 async function show(row) {
   const request = ++serial;
+  player?.dispose?.();
   current = row;
   player = undefined;
   seconds = 0;
@@ -183,7 +223,7 @@ async function show(row) {
   const w = master?.weapon;
   $('facts').textContent = w
     ? w.desc + ' · 攻击 +' + w.atkBonus + ' · 攻速 ×' + w.speed
-    : (master?.outfit?.desc ?? '');
+    : master?.offhand ? '铁剑搭配木盾 · 切换副手可对比单手剑与剑盾动作' : (master?.outfit?.desc ?? '');
   $('facts').hidden = !$('facts').textContent;
   $('practice').disabled = true;
 
@@ -225,15 +265,37 @@ async function show(row) {
         $('name').textContent = [outfit.coatName, outfit.trousersName].filter(Boolean).join(' · ');
       }
     }
-    const instance = await (row.preview && !['effect','quest'].includes(row.preview.kind) ? visual : (row.builtin ? domainPlayers[id] : labs[id]) ?? visual)(d, ui, d.room ? d.motions : rows, outfit);
+    const instance = row.layoutSpace ? await layoutPlayer(row,ui,panel,key=>show(rows.find(v=>v.run===key))) :
+      row.sceneAsset ? await scenePlayer(row,ui,panel,()=>{if(serial===request)dirty=true}) : await (row.preview && !['effect','quest'].includes(row.preview.kind) ? visual : (row.builtin ? domainPlayers[id] : labs[id]) ?? visual)(d, ui, d.room ? d.motions : rows, outfit);
     if (serial !== request) return;
     $('controls').replaceChildren(panel);
     $('hint').textContent = '';
-    $('mode').textContent = (row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
+    const facts=$('facts').textContent;
+    const describe=()=>{
+      $('mode').textContent = (row.preview ? '待审 · ' : '')+(instance.source ?? '实时渲染');
+      $('facts').textContent=instance.summary??facts;
+      $('facts').hidden=!$('facts').textContent;
+    };
+    const pick=$('comboTemplate'),branch=branchFor(row);
+    pick?.addEventListener('input',()=>{
+      if(branch){
+        selectedForms.set(branch.key,pick.value);
+        for(const button of $('library').querySelectorAll('[data-form]')){
+          if(button.dataset.branch===branch.key)
+            button.setAttribute('aria-pressed',String(button.dataset.form===pick.value));
+        }
+      }
+      describe();
+    });
+    if(pick&&branch&&selectedForms.has(branch.key)){
+      pick.value=selectedForms.get(branch.key);
+      pick.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    describe();
     $('tip').hidden = !$('direction');
     $('transport').hidden = !instance.duration;
     player = instance;
-    $('practice').disabled = !!row.preview && (!instance.drawClip || !instance.clips?.length);
+    $('practice').disabled = (id==='weapon'&&!instance.drawBase)||!!row.preview && (!instance.drawClip || !instance.clips?.length);
     dirty = true;
   } catch (e) {
     if (request === serial) error(e);
@@ -251,6 +313,7 @@ function frame(now) {
       ctx.save();
       ctx.clearRect(0, 0, 1080, 680);
       ctx.scale(2, 2);
+      if(id==='weapon')player.playing=!paused;
       const caption = player.paint(ctx, t);
       $('count').textContent = (caption ?? '') + '　' + seconds.toFixed(2) + ' s';
       $('seek').value = Math.round(t * 1000);
@@ -321,6 +384,7 @@ window.addEventListener('keydown', (e) => {
   dirty = true;
 });
 async function refresh(key) {
+  rows.find(r=>r.releaseLayout)?.releaseLayout();
   const base = (factory ? [factory] : factories).flatMap(f=>official(f.id));
   const imports=offline ? {items:[],errors:[]} : await data('/submissions');
   $('status').textContent=imports.errors.join(' · ');
@@ -331,6 +395,14 @@ async function refresh(key) {
     ...base, ...candidates,
     ...(await data('/history')).filter((r) => !factory || r.id === id),
   ];
+  if (!offline && (id==='scene'||id==='map')){
+    try{
+      const additions=await (id==='map'?mapLayouts:sceneAssets)(key,k=>refresh(k).catch(error));
+      rows.push(...additions);
+      const target=additions.find(r=>r.openRequested);
+      if(target)key=target.run;
+    }catch(e){$('status').textContent+=' 场景批次读取失败 '+e.message}
+  }
   const ok = rows.filter((r) => r.ok);
   if (!factory) return home();
   const items = entries(factory, rows);
@@ -383,10 +455,11 @@ async function init() {
     $('grid').hidden = true;
     $('title').textContent = factory.label + '工厂';
     document.title = factory.label + '工厂 · Pixel Studio';
-    $('practice').hidden = id !== 'actor';
-    if (id === 'actor') {
+    $('practice').hidden = !['actor','weapon'].includes(id);
+    if (!$('practice').hidden) {
       practice($, () => ({ player, current }));
     }
+    if(id==='weapon')window.addEventListener('pagehide',()=>player?.dispose?.());
     requestAnimationFrame(frame);
   }
   if (!offline && factory) window.addEventListener('hashchange',()=>{

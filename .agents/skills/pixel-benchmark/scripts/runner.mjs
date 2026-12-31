@@ -74,7 +74,7 @@ export function compare(rows, previous=[]) {
 
 export async function suiteDigest(tests){
   const fingerprint=createHash('sha256');
-  for(const name of ['battle','world','scale','entities','rules','run','runner'])
+  for(const name of ['battle','resident-trials','world','scale','entities','rules','run','runner'])
     fingerprint.update(await readFile(new URL('./'+name+'.mjs',import.meta.url)));
   return fingerprint.update(JSON.stringify(tests.map(t=>t.id))).digest('hex');
 }

@@ -1,6 +1,7 @@
+import {atPassage} from './district';
 import { playerMaxHp } from '../../characters';
 import { equipmentMana, equipmentSpeed } from './playerCreation';
-import { kitSwap, kitBonus, defense, type Kit, KNIGHT_MARK, VALLEY } from '../../data';
+import { canEquipShield, kitSwap, kitBonus, defense, type Kit, KNIGHT_MARK, VALLEY } from '../../data';
 import { sessionPort } from './ports';
 import { SKILL_MAX_RANK } from '../../progression';
 import { TILE, INTERIORS,interiorAtDoor, VALLEY_HUNTS, STRONGHOLDS, STRONGHOLD_BY_ID, strongholdAnchorPos } from '../../data';
@@ -110,6 +111,12 @@ export function createPlayerPanels(
   function currentPrompt(): string | null {
     const inn=session.areas.inn();
     if(inn){
+      const prefix=session.input.touchMode?'':'[E] ';
+      if(inn.district){
+        const gate=inn.district.door(session.player);
+        return gate?prefix+gate.name:null;
+      }
+      if(inn.id==='morningstar-guild'&&atPassage(session.player))return prefix+'前往山麓街';
       const target=inn.data.target(session.player);
       return target?(session.input.touchMode?'':'[E] ')+({exit:'返回晨星镇',rosa:'罗莎 · 免费蘑菇汤',pip:'酒客 · 老皮',mira:'米拉 · 公会接待',board:'委托告示板',geln:'格伦 · 铁匠',anvil:'铁匠铺熔炉',luna:'露娜 · 魔法教学'})[target]:null;
     }
@@ -187,6 +194,7 @@ export function createPlayerPanels(
       };
     };
     return playerInventory({
+      ownsShield: session.ownedWeapons.some(canEquipShield),
       current:weapon ? {...weapon, serial: currentSerial, honor:session.gear.honor(currentSerial), locked: session.gear.isLocked(currentSerial), owned:true, damage:session.swordDamage(weapon)} : undefined,
       choices, choice:session.weaponChoice, cursor:session.focus.read('bag'), filter:session.focus.read('filter'),
       pending: session.progression.pending(),

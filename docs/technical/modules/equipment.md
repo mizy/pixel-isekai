@@ -12,6 +12,19 @@
 | 副作用与清理 | 更新槽位，不复制物品或直接改角色属性 |
 | 验收场景 | 未持有时换装失败且原装备保留 |
 
+## 主手与副手
+
+```mermaid
+stateDiagram-v2
+    单剑 --> 剑盾: toggleShield()
+    剑盾 --> 单剑: toggleShield()
+    剑盾 --> 双手占用: 换入双手武器或成对武器
+    双手占用 --> 单剑: 选择单手剑
+    双手占用 --> 剑盾: 穿戴剑盾配装
+```
+
+`gear.toggleShield()` 要求当前持有并装备可配盾的单手剑，操作失败保留原快照。基础木盾随单手剑共享，持有资格由 `ownedWeapons.some(canEquipShield)` 推导。相较单独维护盾牌数量，这避免旧档补发和重复领取。收剑保留搭配并隐藏双手装备。存档、交易、A/B 配装与换装统一用 `readOffhand` 清除不兼容值。应用在当前帧稳定后切换并存盘，失败回滚。战斗与工厂只读 `FramePose.offhand`，逐帧计算盾牌位置，不保存动画状态。
+
 ## 武器与旧档形象
 
 每局创建一个 `gear = createEquipment()`。应用用 getter 将 `gear.read()` 的 equipment、ownedWeapons、levels 投影到原字段。快照及子对象均冻结，后续命令不会改变旧快照。重开调用 `reset()`，读档用 `restore({ equipment, ownedWeapons, levels })` 复制规范化的字段。没有全局状态或订阅。

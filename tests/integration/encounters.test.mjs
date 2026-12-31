@@ -288,7 +288,7 @@ test('改写屏障按命中帧与当前武器改变范围，仍受墙体、去�
   const spear = resolveWeaponStats('traveler_spear', defaultWeaponLevels(), 'wind3');
   const blades = WEAPON_BY_ID.gale_dualblade;
   const front = { x: 24, y: 8 }, far = { x: 70, y: 8 }, rear = { x: -32, y: 8 };
-  const side = { x: 38, y: 18 }, edge = { x: 76, y: 8 }, hits = [], arcs = [];
+  const side = { x: 38, y: 18 }, edge = { x: 88, y: 8 }, hits = [], arcs = [];
   let weapon = spear;
   const s = {
     player: { ...origin, attackStage: 0, attackElapsed: 0.2, barrierT: 1 },
@@ -312,7 +312,7 @@ test('改写屏障按命中帧与当前武器改变范围，仍受墙体、去�
   const plain = hits[0].dmg;
   assert.deepEqual(strike(0,1),[front,far]);
   assert.equal(hits[0].dmg,plain);
-  assert.equal(arcs.at(-1)[3],36*1.6+18);
+  assert.equal(arcs.at(-1)[3],36*1.90+18);
   assert.deepEqual(strike(1,1),[front,far,edge]);
   assert.deepEqual(strike(2,1),[front,side]);
   assert.deepEqual(strike(0,combat.barrierImpact(0).barrierT),[front]);

@@ -55,14 +55,19 @@ test('72px 狼牙静态边界、前踏、画笔失效和墙体负例', () => {
     replay(fang, scene, opts)
       .hits.slice(0, 3)
       .map((h) => !!h.damage);
-  assert.deepEqual(mask(far), [false, true, false]);
+  const between = {...far,x:fang.stats.reach*36*1.95};
+  assert.deepEqual(mask(far), [true, true, false]);
+  assert.deepEqual(mask(between), [false, true, false]);
+  assert.deepEqual(mask(between,{brush:0}), [true, true, false]);
   assert.deepEqual(mask(far, { approach: true }), [true, true, true]);
   assert.deepEqual(mask(far, { brush: 0 }), [true, true, false]);
   assert.deepEqual(mask(far, { blocked: true, brush: 3 }), [false, false, false]);
-  const ink = replay(fang, far, { brush: 3 });
+  const ink = replay(fang, between, { brush: 3 });
   assert.equal(ink.hits[ink.prefix].damage, 0);
   assert.equal(coverage(fang, false).all, 6);
-  assert.equal(coverage(fang, true).any, 35);
+  const extended=36*2*fang.stats.reach+18;
+  const center=combat.targetCenterY(0,false);
+  assert.equal(coverage(fang,true).any,Math.floor(Math.sqrt(extended**2-center**2))-data.WOLF_POUNCE.reach);
   assert.equal(replay(fang, { ...king, x: 60 }, { approach: true }).hits[0].distance < 58, true);
 });
 
@@ -196,7 +201,7 @@ test('装备证明覆盖全部再铸分桶、被动装备、遗物与武器技�
   assert.deepEqual(bounds(stages.flatMap(s=>[s.lo-s.extra,s.hi-s.extra])),[6,354]);
   assert.deepEqual(bounds(stages.flatMap(s=>[s.lo,s.hi])),[6,358]);
   assert.deepEqual(bounds(stages.map(s=>s.chance)),[0.1,0.52]);
-  assert.equal(Math.max(...stages.map(s=>s.shield)),93.6);
+  assert.equal(Math.max(...stages.map(s=>s.shield)),45*2+18);
   for(const w of weapons) for(const s of w.stages) for(const e of s.exceptions){
     assert.ok(w.key.startsWith('iron_sword/'));
     assert.deepEqual(e,{p:56,legacy:80,exact:81});

@@ -1,3 +1,4 @@
+import { weaponBranch } from './weapon-branches.js';
 import { domainRows } from './domains.js';
 import { createWorldQuery } from '../../../src/world/index.ts';
 import { creatureIds, CAST_CELL } from '../../../src/assets/index.ts';
@@ -11,7 +12,6 @@ import {
   garments,
 } from '../../../src/data/index.ts';
 
-export const families = { sword: '剑', spear: '长枪', staff: '长棍', fist: '拳套', bow: '弓' };
 export const looks = { base: '旅装', silver: '霜银', ember: '赤焰' };
 export function item(id, value, name, category, fields = {}) {
   return { id, value, name, category, ok: true, builtin: true, run: id + '-' + value, ...fields };
@@ -80,8 +80,14 @@ export function official(id) {
       return actors();
     case 'dress':
       return wardrobe();
-    case 'weapon':
-      return WEAPONS.map((w) => item(id, w.id, w.name, families[w.family], { weapon: w, cast: actors().filter(a => a.cell >= 2) }));
+    case 'weapon': {
+      const cast = actors().filter(a => a.cell >= 2);
+      return [
+        ...WEAPONS.map(w => item(id, w.id, w.name, weaponBranch(w.id).name, { weapon: w, cast })),
+        item(id, 'star_staff', '星辉法杖', '魔杖', { cast }),
+        item(id, 'wood_shield', '木盾', '副手', { base:'iron_sword', offhand:'wood_shield', cast }),
+      ];
+    }
     default:
       return domainRows(id, item, () => actors().filter((r) => r.value !== 'hero-sword'));
   }

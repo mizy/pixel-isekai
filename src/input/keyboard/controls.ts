@@ -28,7 +28,7 @@ export function Input(enqueue?: (intent: PressIntent) => void, canAttack?: () =>
     if (!canAttack?.()) return false;
     if (!self.isDown('j')) press('j');
     return true;
-  });
+  },()=>{cancelled.set('j',++serial);self.pressed.delete('j')});
   const self = {
     down: new Set<string>(),
     pressed: new Set<string>(),

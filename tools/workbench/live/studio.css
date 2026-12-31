@@ -435,6 +435,7 @@ summary {
   min-width: 0;
 }
 #library details button {
+  overflow-wrap:anywhere;
   padding-left: 22px;
   border-left: 2px solid #31405a;
   border-radius: 0 7px 7px 0;
@@ -443,6 +444,7 @@ summary {
   background: #21324b;
 }
 #library details button[aria-current='true'] {
+  color:#a9ffe4;
   border-left-color: #89f6cf;
   background: #1a393b;
 }
@@ -484,14 +486,15 @@ summary {
   background: #243550;
   border-radius: 8px;
 }
-#library details button {
-  overflow-wrap: anywhere;
-}
 #facts {
   margin: 8px 0 14px;
   line-height: 1.65;
 }
-#library details button[aria-current='true'] {
-  color: #a9ffe4;
-}
 #library button[data-pending=true]::after { content:"待审"; color:#ffcf86; margin-left:.5em; font-size:.8em }
+#library .branch-forms { margin:3px 0 7px 10px; padding:6px; border-radius:9px; background:#0d1728 }
+#library .branch-forms small { display:block; padding:2px 9px; color:#98b3cf }
+#library .branch-forms button { padding:8px 9px; font-size:14px; min-height:40px; width:100% }
+#library .branch-forms button[aria-pressed=true] { background:#17383b; border-left-color:#7ae7c7; color:#a1f6dc }
+@media(max-width:800px) {
+  #library .branch-forms { margin-left:0; padding:3px } #library .branch-forms button { padding-inline:5px; text-wrap:balance }
+}

@@ -1,5 +1,5 @@
 /** One canvas owns the pending click. Replacing the backing surface cancels it. */
-export function createPointer(attack?: () => boolean) {
+export function createPointer(attack?: () => boolean,interrupted?:()=>void) {
   let target: HTMLCanvasElement | undefined;
   let width = 480;
   let height = 270;
@@ -7,9 +7,13 @@ export function createPointer(attack?: () => boolean) {
   let pending: { x: number; y: number } | null = null;
   let mouse: number | null = null;
   function release(event: PointerEvent) {
-    if (event.pointerId === mouse) mouse = null;
+    if (event.pointerId === mouse) {
+      mouse=null;
+      if(event.type!=='pointerup')interrupted?.();
+    }
   }
   function cancel() {
+    if(mouse!==null)interrupted?.();
     mouse = null;
     pending = null;
   }

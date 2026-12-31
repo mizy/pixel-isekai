@@ -124,8 +124,10 @@ export function presentationFor(game: PlayState): Presentation {
     get starStaff(){return game.player.castT>0 && game.actions.spell && game.pages.has('staff') ? game.actions.spell : undefined;},
     get kick(){return game.actions.kick;},
     get defense(){return game.actions.defense;},
+    get charging(){return game.actions.charging;},
+    get heavy(){return game.player.attackT>0?game.actions.heavy:undefined;},
     get attackAim() {
-      if (game.player.attackT <= 0 || game.actions.swingContact) return;
+      if (!game.actions.charging&&(game.player.attackT <= 0 || game.actions.swingContact)) return;
       const aim = game.aimVec();
       return Math.atan2(aim.y, aim.x);
     },
@@ -203,6 +205,7 @@ export function presentationFor(game: PlayState): Presentation {
     get lowDetail() { return game.lowDetail; },
     get suppressImpacts() { return game.suppressImpacts; },
     get areaId() { return game.areas.id(); },
+    get district(){return game.areas.inn()?.district?.view();},
     get areaBounds() { return game.areas.bounds(); },
     get studio(){
       const studio=game.valley?.studio;

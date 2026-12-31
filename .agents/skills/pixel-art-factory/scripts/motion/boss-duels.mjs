@@ -8,7 +8,7 @@ const weapons = Object.freeze({
 });
 const secondForm = Object.freeze({
   phase2_sword: { weapon: weapons.sword, ai: 'human', offset: [0, 0] },
-  phase2_staff: { weapon: weapons.staff, ai: 'human', offset: [20, 0] },
+  phase2_staff: { weapon: weapons.staff, ai: 'human', offset: [0, 0] },
   phase2_bow: { weapon: weapons.bow, ai: 'aggressive', offset: [0, -18] },
   phase2_fist: { weapon: weapons.fist, ai: 'aggressive', offset: [0, -18] },
 });

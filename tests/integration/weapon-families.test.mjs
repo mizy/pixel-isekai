@@ -88,8 +88,12 @@ test('狼牙定向首掉独立于普通六词条，复战不重复，攻击距�
   const hit=(weapon,shield=0)=>swingImpact(0,stage,weapon,4+weapon.atkBonus,1,shield);
   assert.equal(hit(spear).damage,6);
   assert.equal(hit(fang).damage,7);
-  assert.ok(Math.abs(hit(fang).range-72)<1e-6);
-  assert.equal(hit(fang,1).range,90);
+  // 狼牙继承基础枪的长度，再应用词条与屏障。加长前的标定同样适用。
+  const before={...stage,reach:1.6};
+  assert.equal(swingImpact(0,before,fang,4+fang.atkBonus,1,0).range,72);
+  assert.equal(swingImpact(0,before,fang,4+fang.atkBonus,1,1).range,90);
+  assert.ok(hit(fang).range>72);
+  assert.equal(hit(fang,1).range-hit(fang).range,18);
   assert.equal(hit(fang).range/hit(spear).range,1.25);
   for(let i=0;i<6;i++)assert.notEqual(gear.collectSpear(()=>0,'wolfKing').name,fang.name);
   assert.equal(gear.optionCount(),7 + WEAPONS.length - 1);
@@ -180,4 +184,16 @@ test('新武器按原购买与存档规则持有，不虚构强化等级，通�
     assert.deepEqual(parsed.data.skillSlots,raw.skillSlots);
     assert.ok(quoteAction({...economy,...gear.read()},{kind:'buy',id}).error);
   }
+});
+
+test('长棍扫及剑外目标，长枪两刺再远一档且不扩大刺宽',()=>{
+  const reach=(weapon,i)=>swingImpact(i,weaponStage(weapon,i),weapon,8,1).range;
+  const staff=WEAPON_BY_ID.oak_staff;
+  assert.ok(reach(staff,0)>reach(sword,0)&&reach(staff,0)>55);
+  assert.ok(reach(spear,0)>reach(staff,0)&&reach(spear,0)>68);
+  assert.ok(reach(spear,1)>=72);
+  assert.ok(reach(spear,2)<reach(spear,0));
+  assert.ok(reach(staff,2)>reach(staff,0));
+  assert.ok(weaponStage(staff,0).dot<0);
+  assert.ok(weaponStage(spear,0).thrustWidth===8);
 });

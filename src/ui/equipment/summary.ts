@@ -10,7 +10,7 @@ export type EquipmentFacts = Readonly<{
   nextWeapon: Weapon & Readonly<{ price: number }>;
   nextOwned: boolean;
   nextSwordDamage: number;
-  equipment: Readonly<{ kit?:Kit; sword: boolean; sheathed?: boolean; amulet: boolean; boots: boolean }>;
+  equipment: Readonly<{ kit?:Kit; offhand?:import('../../data').Offhand; sword: boolean; sheathed?: boolean; amulet: boolean; boots: boolean }>;
   mpRegenRate: number;
   side: string;
   kills: number;

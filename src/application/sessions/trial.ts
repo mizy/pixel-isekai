@@ -71,6 +71,7 @@ function sample(g: Game) {
         combo: p.comboNext,
         shield: g.actions.shield,
         weapon: g.weaponDef()?.id ?? null,
+        ...(g.weaponDef() && g.equipment.offhand && {offhand:g.equipment.offhand}),
         serial: w?.serial ?? null,
         slots: [...g.skillSlots],
         cooldowns: Object.fromEntries(ACTIVE_SKILL_IDS.map((id) => [id, g.cooldowns.remaining(id)])),

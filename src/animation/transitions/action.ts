@@ -5,7 +5,14 @@ import type { CastFrameResolver } from '../attachments/cast';
 export interface FramePose {
   // Baked or skeletal override. The caller owns the local playback clock.
   readonly customClip?: MotionTime;
+  offhand?: import('../../data').Offhand;
   weapon?: WeaponId;
+  /** Alternate swing tracks in the same units as the production sword rig. */
+  readonly swordMotion?: Readonly<{
+    frames: readonly (readonly (readonly number[])[])[];
+    body: Readonly<(typeof import('../../assets').actorProduction.swordBody)[number][number]>;
+    blade: number;
+  }>;
   /** Optional iron-sword choreography. Omit to keep the original strike tracks. */
   readonly swordForm?: 'crescent' | 'stumble';
   starStaff?: 'fire'|'ice';
@@ -21,6 +28,7 @@ export interface FramePose {
   defense?: Readonly<{ kind: 'guard' | 'dodge'; progress: number }>;
   // 负数为引剑，0 是实际命中，正数为收招
   strike?: number;
+  heavyPower?:number;
   aimAngle?: number;
   dir: Dir;
   time: number;
@@ -28,6 +36,7 @@ export interface FramePose {
   stride: number;
   moving: boolean;
   jump?: number;
+  jumpAttack?: boolean;
   kick?: number;
   dash?: boolean;
   attack?: number;

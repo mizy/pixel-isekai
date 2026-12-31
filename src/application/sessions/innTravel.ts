@@ -1,9 +1,10 @@
 import { COLOR, INTERIORS, type InteriorId } from '../../data';
 import { INTERIOR_ART_LAYOUTS, createInteriorRoom } from '../../world';
+import {createDistrict,atPassage} from './district';
 import { sessionPort } from './ports';
 
 export const innTravelPort=sessionPort([
-  'areas','player','assets','motion','conversation','resetScene','camToPlayer','world','activeSlot',
+  'hours','areas','player','assets','motion','conversation','resetScene','camToPlayer','world','activeSlot',
   'collectSave','persistSnapshot','addToast','npcs','openNpcDialogue','exitInn','handleObject',
 ],['mode','bannerT','toasts','thought','fadeIn']);
 
@@ -27,13 +28,22 @@ export function createInnTravel(s:ReturnType<typeof innTravelPort>) {
     const gate=door(id);
     return !!gate && Math.hypot(p.x-gate.x,p.y-gate.y)<=gate.r+4 && !s.world.circleBlocked(p.x,p.y,5);
   }
-  function restoreInn(local:Point,home:Point,id:InteriorId='moon-deer-tavern'):boolean {
+  function restoreInn(local:Point & {district?:string},home:Point,id:InteriorId='moon-deer-tavern'):boolean {
     if(!art(id))return false;
     const data=createInteriorRoom(id);
     const gate=door(id);
     if(!gate)return false;
     const returnPos=validHome(home,id)?{x:home.x,y:home.y}:{x:gate.x,y:gate.y};
     if(!validHome(returnPos,id) || !s.areas.enterInn({data,returnPos:Object.freeze(returnPos)},id))return false;
+    if(id==='morningstar-guild'&&local.district&&s.assets.districtArt?.street&&s.assets.districtArt[local.district]){
+      const district=createDistrict(s.hours);
+      if(district.set(local.district)){
+        s.areas.changeRoom(district.data,district);
+        switchScene(district.data.circleBlocked(local.x,local.y,5)?district.data.entry:local);
+        return true;
+      }
+      district.dispose();
+    }
     switchScene(data.circleBlocked(local.x,local.y,5)?data.entry:local);
     return true;
   }
@@ -60,7 +70,25 @@ export function createInnTravel(s:ReturnType<typeof innTravelPort>) {
     return true;
   }
   function interactInn(){
-    const target=s.areas.inn()?.data.target(s.player);
+    const visit=s.areas.inn();
+    if(!visit||s.mode!=='play')return;
+    if(visit.district){
+      const next=visit.district.door(s.player);
+      if(!next)return;
+      if(next.space==='hall')s.areas.changeRoom(createInteriorRoom(visit.id));
+      else if(!s.assets.districtArt?.[next.space]||!visit.district.set(next.space)){
+        s.addToast('街区资源未加载，请重试',COLOR.red);return;
+      }
+      switchScene(next);
+      return;
+    }
+    if(visit.id==='morningstar-guild'&&atPassage(s.player)&&s.assets.districtArt?.street){
+      const district=createDistrict(s.hours);
+      s.areas.changeRoom(district.data,district);
+      switchScene(district.data.entry);
+      return;
+    }
+    const target=visit.data.target(s.player);
     if(!target || s.mode!=='play')return;
     if(target==='exit'){s.exitInn();return;}
     if(target==='board'||target==='anvil'){const original=s.world.objectInteractables.find(o=>o.id===target);if(original)s.handleObject(original);return;}

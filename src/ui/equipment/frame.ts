@@ -40,7 +40,8 @@ export function drawTraveler(c:CanvasRenderingContext2D,a:Assets,v:InventoryView
   const weapon = v.current?.id;
   drawActor(c,v.hero.actor,x,164,{
     sheets:a.actors,dir:'down',time,phase:0,stride:0,moving:false,clothing:clothingLook(v.kit?.bag),
+    offhand: v.offhand,
     weapon: weapon && !v.sheathed && isWeaponId(weapon) ? weapon : undefined,
-  },3.6);
+  },v.offhand && !v.sheathed ? 3.2 : 3.6);
   c.restore();
 }

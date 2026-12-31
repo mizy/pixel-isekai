@@ -50,7 +50,7 @@ export function createScenePainting(
     | 'flags'
     | 'playTimeLabel'
     | 'endingSel'
-    | 'areaId'
+    | 'district' | 'areaId'
     | 'areaBounds'
     | 'motionTime' | 'exits'
     | 'studio' | 'studioUnlocked' | 'renderParticles' | 'renderProjectiles' | 'renderSlash'

@@ -15,13 +15,13 @@ const swordStages: readonly WeaponStage[] = Object.freeze([
   Object.freeze({ dur: 0.52, hitAt: 0.17, reach: 1.24, dmg: 1.7, kb: 15, heavy: true, dot: -0.5, sweep: 3.6, lunge: 10 }),
 ]);
 const spearStages: readonly WeaponStage[] = Object.freeze([
-  Object.freeze({ dur: 0.42, hitAt: 0.14, reach: 1.60, dmg: 0.92, kb: 3, heavy: false, dot: 0, sweep: 0.30, lunge: 3, thrustWidth: 8 }),
-  Object.freeze({ dur: 0.45, hitAt: 0.16, reach: 1.68, dmg: 1.06, kb: 4, heavy: false, dot: 0, sweep: 0.34, lunge: 4, thrustWidth: 9 }),
+  Object.freeze({ dur: 0.42, hitAt: 0.14, reach: 1.90, dmg: 0.92, kb: 3, heavy: false, dot: 0, sweep: 0.30, lunge: 3, thrustWidth: 8 }),
+  Object.freeze({ dur: 0.45, hitAt: 0.16, reach: 2.00, dmg: 1.06, kb: 4, heavy: false, dot: 0, sweep: 0.34, lunge: 4, thrustWidth: 9 }),
   Object.freeze({ dur: 0.64, hitAt: 0.24, reach: 1.18, dmg: 1.42, kb: 13, heavy: true, dot: -0.32, sweep: 2.7, lunge: 5 }),
 ]);
 const fists = freezeData(swordStages.map((s,i)=>({...s, reach: i===2 ? .78 : .72, kb:i===2?5:0,
   dot:.18, sweep:1.6, lunge:3, hitAt:i===2?.13:.07, dur:i===2?.54:.27})));
-const staff = freezeData(swordStages.map(s=>({...s, reach:1.35, dot:-.52, sweep:4.24, lunge:2})));
+const staff = freezeData(swordStages.map(s=>({...s, reach:1.58, dot:-.52, sweep:4.24, lunge:2})));
 const bow = freezeData(swordStages.map(s=>({...s,lunge:0,kb:0,hitAt:.18})));
 export function weaponStage(weapon: Pick<WeaponDef, 'family'> | null | undefined, index: number): WeaponStage {
   const stages = weapon?.family === 'spear' ? spearStages : weapon?.family === 'fist' ? fists :
@@ -139,7 +139,7 @@ const catalog = freezeData([
     crit: 0.22,
     color: '#dcffd4',
     accent: '#9af0a0',
-    desc: '轻双刃 · 攻速快、暴击高，适合快速接连段',
+    desc: '双持短剑 · 攻速快、暴击高，适合快速接连段',
   },
   {
     id: 'traveler_spear',
@@ -158,7 +158,7 @@ const catalog = freezeData([
     crit: 0.1,
     color: '#d7efb0',
     accent: '#8ee5d2',
-    desc: '长枪 · 两次窄刺控距，第三段横扫；贴身侧面不如剑灵活',
+    desc: '双手长枪 · 两次远距窄刺，第三段横扫；贴身侧面不如剑灵活',
   },
   {
     id:'boxing_gloves', family:'fist', name:'破空拳套', icon:4, price:16, atkBonus:1, speed:1.15,
@@ -170,7 +170,7 @@ const catalog = freezeData([
     id:'oak_staff', family:'staff', name:'青橡长棍',icon:4,price:18,atkBonus:2,speed:.87,
     stroke:{kind:'sweep',name:'长锋',hint:'第三扫延长 12 像素',extension:12,color:'#abffd5'},
     comboScale:[.9,.9,.9],reach:1,arcDot:arcDots(staff),knockback:1,stagger:0,crit:.07,
-    color:'#8ae4ac',accent:'#fff7ad',desc:'大范围横扫，适合同时击退多名敌人',
+    color:'#8ae4ac',accent:'#fff7ad',desc:'双手长棍 · 大范围横扫，适合同时击退多名敌人',
   },
   {
     id:'hunting_bow',family:'bow',name:'林猎弓',icon:4,price:20,atkBonus:1,speed:.89,
@@ -199,6 +199,15 @@ export const DEFAULT_WEAPON_ID: WeaponId = 'apprentice_sword';
 
 export function isWeaponId(v: unknown): v is WeaponId {
   return typeof v === 'string' && Object.prototype.hasOwnProperty.call(WEAPON_BY_ID, v);
+}
+
+// Only these grips leave the other hand free. Dual blades also use the sword family.
+export type Offhand = 'wood_shield';
+export function canEquipShield(id: unknown) {
+  return id === 'apprentice_sword' || id === 'iron_sword';
+}
+export function readOffhand(id: unknown, raw: unknown): { offhand?: Offhand } {
+  return canEquipShield(id) && raw === 'wood_shield' ? { offhand: raw } : {};
 }
 
 export function weaponFamily(id:unknown) {

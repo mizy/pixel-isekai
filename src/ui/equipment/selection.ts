@@ -3,11 +3,12 @@ import type { PanelInput } from '../components/input';
 export type EquipmentIntent =
   | { kind: 'focus'; index: number; sound: boolean }
   | { kind: 'choose'; option: number }
-  | { kind: 'toggleWeapon' | 'alternate' | 'weapon' | 'outfit' };
+  | { kind: 'toggleShield' | 'toggleWeapon' | 'alternate' | 'weapon' | 'outfit' };
 
 export function equipmentIntents(index: number, { pressed }: PanelInput, hasKit=false): EquipmentIntent[] {
   const initial = index;
   const intents: EquipmentIntent[] = [];
+  if (pressed('f')) return [{ kind: 'toggleShield' }];
   if (pressed('r')) return [{ kind: 'toggleWeapon' }];
   if (pressed('d')) {
     intents.push({ kind: 'alternate' });

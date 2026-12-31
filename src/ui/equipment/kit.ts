@@ -185,7 +185,7 @@ export function drawKit(p:Paint,k:KitView,v:InventoryView){
     p.label('在顶部「画笔」页更换技能',260,83,10,muted);
     for(const [i,id] of (['A','B'] as const).entries()){
       const plan=k.loadouts?.[id];
-      p.label(id+' '+(plan?BRUSH_TONES[plan.tone??'neutral'].name+' '+WEAPON_BY_ID[plan.weapon].name+(plan.serial?' #'+plan.serial:'')+' · 衣'+(plan.armor??'–')+' 裤'+(plan.ring??'–'):'未保存或装备缺失'),260,110+27*i,10,ink);
+      p.label(id+' '+(plan?BRUSH_TONES[plan.tone??'neutral'].name+' '+WEAPON_BY_ID[plan.weapon].name+(plan.offhand?'盾':'')+(plan.serial?' #'+plan.serial:'')+' · 衣'+(plan.armor??'–')+' 裤'+(plan.ring??'–'):'未保存或装备缺失'),260,110+27*i,10,ink);
       if(plan)p.label(plan.skills.map(k=>ACTIVE_SKILL_BY_ID[k].name).join(' / '),260,122+27*i,9,muted);
     }
   }else if(selected===7){

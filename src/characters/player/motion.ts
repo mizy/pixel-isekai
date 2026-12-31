@@ -150,14 +150,14 @@ export function createPlayerMotion(arena: CpuArena) {
       row.recoverT = seconds;
       return true;
     }
-    function startSwing(stage: number, seconds: number, hitAt: number, window: number) {
+    function startSwing(stage: number, seconds: number, hitAt: number, window: number, heavy=false) {
       if (!active() || ![0, 1, 2].includes(stage) || ![seconds, hitAt, window].every(duration)) return false;
       row.attackStage = stage;
       row.attackDur = row.attackT = seconds;
       row.attackHitAt = hitAt;
       row.attackElapsed = 0;
       row.attackHitDone = false;
-      row.comboNext = (stage + 1) % 3;
+      row.comboNext = heavy?0:(stage + 1) % 3;
       row.comboT = window;
       row.recoverT = 0;
       return true;

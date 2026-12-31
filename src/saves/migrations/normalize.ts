@@ -1,4 +1,4 @@
-import {readPractice,isBrushTone,readLoadouts} from '../../data';
+import {readOffhand,readPractice,isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
 import { normalizeGarden } from './garden';
 import { type OutfitId } from '../../data';
@@ -142,6 +142,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
     ...(kit ? {kit} : {}),
     ...(copies ? { copies } : {}),
     ...(finds ? { finds } : {}),
+    ...readOffhand(weapon,eq.offhand),
     ...(weapon && typeof eq.sheathed === "boolean" ? { sheathed: eq.sheathed } : {}),
     sword: equippedSword || ownedWeapons.length > 0,
     cloak: ownsAdventurer,
@@ -267,7 +268,8 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   const region = rec(raw.region);
   if(raw.version>=8 && d.prologueSeen && isInteriorId(region.id) &&
       typeof region.x==='number' && typeof region.y==='number' && Number.isFinite(region.x) && Number.isFinite(region.y))
-    d.region={id:region.id,x:region.x,y:region.y};
+    d.region={id:region.id,x:region.x,y:region.y,...(region.id==='morningstar-guild'&&typeof region.district==='string'&&
+        ['street','grain','glen','rosa','market','guild'].includes(region.district)?{district:region.district}:{})};
   if (raw.version >= 8 && d.prologueSeen && d.quest.stage === ST.EPILOGUE && d.flags.epilogue &&
       region.id === VALLEY.id && typeof region.x === 'number' && typeof region.y === 'number' &&
       Number.isFinite(region.x) && Number.isFinite(region.y) &&

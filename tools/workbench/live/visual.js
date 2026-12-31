@@ -1,10 +1,18 @@
+import { heavyStroke } from './heavy.js';
+import { wandPlayer } from './wand.js';
+import { sparring as practiceTarget } from './sparring.js';
+import { pursuitFrame,sparringPartner } from './pursuit.js';
+import { weaponBranch } from './weapon-branches.js';
+import { templateClips, templates, formName } from './sword-templates.js';
+import { weaponForm } from './weapon-moves.js';
+import { weaponSound,attackLight,afterimages,arrow } from './weapon-feedback.js';
 import { roomPlayer } from './interiors.js';
 import { projectPlayer, garmentParts, heldArt } from './projects.js';
 import { sample } from 'mz-animate/core';
 import { draw } from 'mz-animate/canvas';
 import { resident, heroSheets, officialActor, beast } from './actors.js';
 import { drawSkin, sampleActorRig, sampleHeroAttack, paintBladeTrail } from '../../../src/animation/index.ts';
-import { weaponStage, WEAPON_BY_ID } from '../../../src/data/index.ts';
+import { canEquipShield, weaponStage, WEAPON_BY_ID } from '../../../src/data/index.ts';
 import { sigil, impact } from '../../../src/effects/index.ts';
 import { image, data, surface, label, timeline } from './controls.js';
 
@@ -162,7 +170,22 @@ export async function sword(d, ui) {
   const weapon = d.id === 'weapon' ? (d.base ?? d.value) : (d.weapon ?? 'iron_sword'),
     def = WEAPON_BY_ID[weapon];
   if (!def) throw Error('基础武器未登记 '+weapon);
-  const cast = def.family==='sword' ? d.cast ?? [] : [];
+  const branch=weaponBranch(weapon);
+  const available=d.value!=='strike' && branch.forms.length>1;
+  const form=available?ui.select('攻击招式',Object.fromEntries(
+    branch.forms.map(id=>[id,formName(id)])),'comboTemplate'):null;
+  const factory=d.id==='weapon';
+  const targets={goblin:'哥布林 · 中型',slime:'史莱姆 · 轻型',bristle_boar:'野猪 · 重型'};
+  const partner=factory&&branch.key==='fist'?ui.select('对练目标',targets,'partner'):null;
+  const skins=await Promise.all((partner?Object.keys(targets):factory?['goblin']:[]).map(sparringPartner));
+  const sparring=()=>skins[partner?.selectedIndex??0];
+  const sound=factory?weaponSound(ui,def.family):null;
+  const camera=factory?ui.select('镜头',['轻震','固定'],'weaponCamera'):null;
+  const result=factory?ui.select('判定',['命中','挥空'],'pursuitHit'):null;
+  const slot = canEquipShield(weapon) ? ui.select('副手', ['空手','木盾'], 'offhand') : null;
+  if(slot && d.offhand==='wood_shield') slot.value='1';
+  const offhand=()=>slot?.value==='1'?'wood_shield':undefined;
+  const cast = d.cast ?? [];
   const picker = cast.length ? ui.select('试用角色', ['主角', ...cast.map(a=>a.name)],'wielder') : null;
   const bodies = [sheets, ...await Promise.all(cast.map(async a=>{
     const {cast,castBack,skins} = await resident(a.cell);
@@ -171,18 +194,23 @@ export async function sword(d, ui) {
   const demo = d.value === 'strike';
   const render = directions(ui);
   const outcome = demo ? ui.select('判定', ['命中', '挥空', '中断']) : undefined;
-  const trail = def.family === 'sword' ? ui.select('剑光', ['开启', '关闭']) : undefined;
+  const trail = factory||def.family==='sword' ? ui.select('特效', ['开启', '关闭']) : undefined;
   const clips = (def.family === 'sword' ? ['横斩', '反挑', '蓄力下劈'] : ['第一击', '第二击', '第三击']).map(
     (name, stage) => {
       const { dur, hitAt } = weaponStage(def, stage);
       return { name, stage, id: 'cut' + stage, duration: dur / def.speed, dur, hitAt };
     },
   );
+  if(slot && !demo) clips.push({id:'guard',name:'格挡',duration:1,dur:1});
+  const original=clips.slice();
+  const paths=new Map();
   const player = timeline(ui, clips, (ctx, clip, t, solo) => {
     const { stage, dur, hitAt } = clip;
+    const hit=solo?!!clip.hit:result?.value!=='1';
+    if(!clip.charging)sound?.update(clip,t,hit,!!solo||player.playing);
     const track = demo ? d.tracks[+outcome.value] : undefined;
     const event = track?.[Math.floor(t * track.length)];
-    const attack = event?.phase === 'clear' ? {} : sampleHeroAttack(t * dur, hitAt, dur);
+    const attack = clip.motion ? {strike:clip.phase(t)} : clip.id==='guard' ? {defense:{kind:'guard',progress:t}} : event?.phase === 'clear' ? {} : sampleHeroAttack(t * dur, hitAt, dur);
     render(
       ctx,
       (dir, size) => {
@@ -192,15 +220,46 @@ export async function sword(d, ui) {
           stride: 0,
           phase: 0,
           time: t * dur,
-          weapon, heldArt:held,
-          stage,
+          weapon, offhand:offhand(), heldArt:held,
+          stage,heavyPower:clip.power,
           ...attack,
           aimAngle: ((2 - views.indexOf(dir)) * Math.PI) / 4,
         };
+        const single=!!player.single;
+        const pursuit=clip.offset&&!solo?pursuitFrame(ctx,clip,clips,t,pose.aimAngle,size,single,sparring(),hit,camera?.value==='0'):null;
+        const zoom=pursuit?.zoom??size;
         const index = Number(picker?.value ?? 0);
-        const { live } = sampleActorRig(bodies[index], cast[index-1]?.cell ?? 0, pose, { x: 0, y: 0 }, 2.35 * size);
-        if (trail?.value === '0') paintBladeTrail(ctx, live, '#ffd587');
+        const rigAt = strike => sampleActorRig(bodies[index], cast[index-1]?.cell ?? 0,
+          clip.motion ? {...pose,strike,swordMotion:clip.motion(dir,strike)} : pose,
+          pursuit?.offset(strike)??{x:0,y:0},2.35*zoom).live;
+        const live=rigAt(attack.strike);
+        if(clip.charging){drawSkin(ctx,live);return;}
+        const reverse=clip.kind==='sword'&&stage===1;
+        let history;
+        if((trail?.value==='0'||clip.flight) && clip.motion) {
+          const key=[index,dir,size,stage,!!clip.heavy,pose.offhand,single,!!solo].join('/');
+          if(!paths.has(key)){
+            paths.set(key,Array.from({length:33},(_,i)=>{
+              const phase=(i-16)/16*(i<16 ? -clip.trait.trailStart : clip.trait.trailEnd);
+              const rig=rigAt(phase);
+              const blade=clip.kind==='sword'&&rig.layers.find(l=>l.name==='far-blade');
+              const len=blade&&(blade.part.tipLength??blade.part.pivotY)*blade.scaleY;
+              const far=blade&&{x:blade.x+Math.sin(blade.rotation)*len,y:blade.y-Math.cos(blade.rotation)*len};
+              return reverse?{phase,hand:rig.farHand,tip:far}:{phase,hand:rig.nearHand,tip:rig.tip,far};
+            }));
+          }
+          history=paths.get(key);
+          if(trail.value==='0'){
+            afterimages(ctx,clip,attack.strike,rigAt);
+            attackLight(ctx,clip,attack.strike,live,history,zoom,false);
+          }
+        } else if(trail?.value==='0') paintBladeTrail(ctx, live, '#ffd587');
         drawSkin(ctx, live);
+        if(clip.flight)arrow(ctx,history,clip,t,pose.aimAngle,zoom,hit,trail.value==='0');
+        if(history&&trail.value==='0'){
+          attackLight(ctx,clip,attack.strike,live,history,zoom,true);
+          pursuit?.flash(history[16]);
+        }
         if (event?.flash && live.tip)
           impact(ctx, live.tip.x, live.tip.y, 28 * size, (event.tick - 11) / 6, '#ffb15a');
       },
@@ -211,11 +270,37 @@ export async function sword(d, ui) {
     const aimAngle = ((2 - views.indexOf(dir)) * Math.PI) / 4;
     drawSkin(
       ctx,
-      sampleActorRig(sheets, 0, { dir: 'down', phase: 0, weapon, aimAngle, ...pose }, { x: 0, y: 0 }, 2.35)
+      sampleActorRig(bodies[Number(picker?.value??0)], cast[Number(picker?.value??0)-1]?.cell??0, { dir: 'down', phase: 0, weapon, heldArt:held, offhand:offhand(), aimAngle, ...pose }, { x: 0, y: 0 }, 2.35)
         .live,
     );
   };
-  player.source = '当前游戏骨骼 · 实时渲染';
+  const standard='当前游戏骨骼 · 实时渲染';
+  player.source=standard;
+  player.dispose=()=>sound?.dispose();
+  player.canGuard=!!slot;
+  if(factory)player.heavy=()=>heavyStroke(def,branch.key,!!offhand());
+  if(form||factory){
+    const switchForm=()=>{
+      paths.clear();
+      const id=form?.value??'base';
+      const chosen=factory?weaponForm(def,branch.key,id):templates[id];
+      const chase=!!chosen?.steps[0].offset;
+      if(result)result.parentElement.hidden=!chase;
+      const next=chosen ? templateClips(chosen,def.speed,chase&&result?.value==='1') : original;
+      if(factory)player.createTarget=()=>practiceTarget(sparring(),
+        templateClips(chosen,def.speed),templateClips(chosen,def.speed,true),
+        ()=>camera.value==='0',()=>trail.value==='0');
+      if(factory&&slot)next.push({...original.at(-1),manual:true});
+      player.setClips(next);
+      player.source=chosen ? '候选普攻 · 实时渲染' : standard;
+      player.summary=chosen ? chosen.steps.map(s=>s.name).join(' → ')+
+        (chase&&factory?' · 放大左或右查看对练':'')+' · 攻速 ×'+def.speed+(factory?' · 长按攻击蓄力，松手重击':'')+(partner?' · 试玩 K 后按 J 跳砸':'') : undefined;
+    };
+    form?.addEventListener('input',switchForm);
+    result?.addEventListener('input',switchForm);
+    if(form)form.value=d.id==='weapon'&&!d.offhand?branch.forms[0]:'base';
+    switchForm();
+  }
   return player;
 }
 async function scene(d, ui) {
@@ -277,6 +362,7 @@ export async function visual(d, ui, rows, outfit) {
   if (d.room) return roomPlayer(d,ui,rows);
   if (d.id === 'scene') return scene(d, ui);
   if (d.id === 'dress') return dress(ui, outfit);
+  if(d.id==='weapon'&&d.value==='star_staff')return wandPlayer(d,ui,directions(ui));
   if (d.id === 'weapon' || d.value === 'hero-sword' || d.value === 'strike') return sword(d, ui);
   if (d.id === 'skill') {
     const radius = ui.range('半径', 50, 125, 100),

@@ -289,6 +289,13 @@ flowchart TB
   World --> Forecast["combat/projectiles · 校验范围与接触时间"]
   Forecast -->|ProjectileCompute| Batch["设备适配器或注入实现"]
   Batch -->|候选位图或溢出| Plan
+  World --> Spaces["world/streaming · 分区激活和边界校验"]
+  Spaces --> Nav
+  World --> Entities["world/simulation · 同帧实体与关系"]
+  Entities --> TrialStep["world/simulation · 独立帧原子提交与恢复"]
+  TrialStep --> Sense
+  Entities --> Sense["application/sessions · 居民感知输入"]
+  Sense --> Choices["characters/npcs · 候选和行动"]
   World --> Nav["world/navigation · 完成城镇布局后的碰撞列"]
   Nav --> Worker
   Worker -->|四邻域可达分量| NavReady["首次游荡选点时采纳"]

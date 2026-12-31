@@ -1,7 +1,7 @@
 import { formation, remember } from './formation.mjs';
 import { squadSnapshot, selectPlan, intercept, leapPlan, airInput } from './tactics.mjs';
 // Simulation presets, not estimates of the population. Times are in 60 Hz ticks.
-import { combat as C, data as D, createRandomStreams } from './rules.mjs';
+import { chars, combat as C, data as D, createRandomStreams } from './rules.mjs';
 import { distance, direction as facing } from './arena.mjs';
 
 export const profiles = Object.freeze({
@@ -94,6 +94,7 @@ function sample(g, a, m) {
     enemies,
     zones,
     shots,
+    stones:a.style==='adaptive' ? g.physics?.read().filter(p=>p.appearance==='stone'&&!p.flying&&visible(p)) : undefined,
     prop:g.physics?.observe(a,g.collision.isSolidAt),
     allies: squadSnapshot(g, a, visible),
     parried: a.meta.parry?.until >= g.clock ? a.meta.parry.id : null,
@@ -178,7 +179,9 @@ function plan(g, a, m, frame) {
     : D.weaponStage(a.weapon, stage).reach * a.weapon.reach * (stage === 2 ? 44 : 36) - 4;
   const low = a.hp / a.maxHp < 0.32;
   const goal = b ?? (tick - m.seen < 60 ? m.last : null);
-  const move = !present && formation(a, frame, plan, g.map, risk, reach);
+  const retreat=!present && b && !plan.protect && !a.shield && !a.combo && !bow && !frame.prop &&
+    frame.stones?.length && chars.stoneRetreat(a,b,frame.stones,(from,to)=>g.map.clear(from,to,5)&&!risk(to));
+  const move = retreat ? {point:retreat,reason:'lureStone'} : !present && formation(a, frame, plan, g.map, risk, reach);
   const destination = move?.point ?? (plan?.protect ? intercept(plan) : (goal ?? searchPoint(g, a, m)));
   const direction = g.map.clear(a, destination, 5) ? destination : g.map.waypoint(a, destination, g.tick);
   const preferred = !move && goal && direction === goal ? (bow ? 98 : reach * 0.72) : 0;

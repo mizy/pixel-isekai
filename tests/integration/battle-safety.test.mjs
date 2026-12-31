@@ -328,3 +328,42 @@ test('同一轮弹幕只扣一次血，独立发射可连续命中', t=>{
   }
   assert.equal(g.player.hp,hp-10);
 });
+
+test('长按地面攻击只蓄力，释放一次，短按仍从第一段起手，失焦和换武器取消',t=>{
+  const g=game(t);
+  let pressed=false,held=false,epoch=0;
+  Object.assign(g,{pressed:k=>k==='j'&&pressed,down:k=>k==='j'&&held,faceLock:noop});
+  g.input.cancelEpoch=()=>epoch;
+  g.gear.grantWeapon('traveler_spear');
+  const tick=(edge,down,dt)=>{
+    pressed=edge;held=down;
+    g.actions.advanceHold(dt);
+    g.handleCombatInputs();
+  };
+  tick(true,true,0);
+  assert.equal(g.actions.charging.profile.name,'沉身贯刺');
+  tick(false,true,1);
+  assert.equal(g.player.attackT,0);
+  epoch++;tick(false,false,0);
+  assert.equal(g.actions.charging,undefined);
+  assert.equal(g.player.attackT,0);
+  tick(true,true,0);
+  g.gear.grantWeapon('hunting_bow');
+  tick(false,false,1);
+  assert.equal(g.player.attackT,0);
+  tick(true,true,0);
+  tick(false,true,.9);
+  tick(false,false,0);
+  assert.equal(g.actions.heavy.power,1);
+  assert.equal(g.player.attackStage,2);
+  assert.equal(g.player.comboNext,0);
+  const dur=g.player.attackT;
+  tick(false,false,.01);
+  assert.equal(g.player.attackT,dur);
+  assert.equal(g.jBuffered,false);
+  g.motion.interrupt();g.cooldowns.advance(1);
+  tick(true,true,0);
+  tick(false,false,.1);
+  assert.equal(g.player.attackStage,0);
+  assert.equal(g.actions.heavy,undefined);
+});

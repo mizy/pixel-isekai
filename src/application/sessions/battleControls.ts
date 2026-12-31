@@ -187,7 +187,26 @@ export function createCombatInput(session: FighterPort<
   /** J 普攻 / K·L·U 技能槽输入（主世界与地牢共用；技能键跟随当前槽位） */
   function handleCombatInputs(): void {
     if (session.pressed('r')) session.startJump();
-    if (session.pressed('j')) session.pressAttack();
+    const hold=session.actions.charging;
+    const p=session.player,weapon=session.weaponDef();
+    const shield=session.equipment.offhand==='wood_shield';
+    const epoch=session.input.cancelEpoch?.('j')??0;
+    const free=!!weapon&&session.equipment.sword&&!session.jump&&!session.pendingSkill&&!session.dash&&
+      !session.actions.shield&&!session.actions.kick&&p.hp>0&&p.attackT<=0&&p.attackCd<=0&&p.recoverT<=0;
+    const other=session.pressed('f')||SKILL_SLOT_KEYS.some(k=>session.pressed(k));
+    if(hold){
+      if(!free||other||p.hurtT>0||hold.id!==weapon?.id||hold.shield!==shield||epoch!==hold.epoch)
+        session.actions.cancelHold();
+      else if(!session.down('j')||session.pressed('j')){
+        session.pressAttack();
+        session.actions.cancelHold();
+      }
+    }
+    if(session.pressed('j')){
+      if(!hold&&free&&weapon&&!other&&session.down('j')&&!(p.hurtT>0))
+        session.actions.holdAttack(weapon.id,shield,epoch);
+      else session.pressAttack();
+    }
     if (session.pressed('f')) {
       castSkill('rewrite');
       return;

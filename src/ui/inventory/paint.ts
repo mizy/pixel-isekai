@@ -31,6 +31,12 @@ export function painter(c: CanvasRenderingContext2D, a: Assets, compact = false)
     label(s,x+w/2,y+h/2-7,s.length>9?10:12,!active?'#9ba7a5':danger||secondary?edge:'#162220','center');
   }
   function icon(i: number, x: number, y: number, scale = 2, name = '') {
+    const skin = name==='木盾' && a.actors?.skins?.[0];
+    if(skin && skin.shield){
+      const part=skin.shield.face;
+      c.drawImage(skin.sheet,part.x,part.y,part.width,part.height,x,y,16*scale,16*scale);
+      return;
+    }
     // Item pixels keep their original luminous palette on any journal skin.
     const white='#f2f6ff',gold='#ffdb84',cyan='#83ebef',navy='#0c1526';
     const dot = (u: number, v: number, t: string) => fill(x + u * scale, y + v * scale, scale, scale, t);

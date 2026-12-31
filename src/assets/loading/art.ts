@@ -150,6 +150,7 @@ export interface Assets {
   atelier?:Readonly<Record<string,HTMLImageElement>>;
   innArt?: RoomImages;
   roomArt?: RoomArtMap;
+  districtArt?:Readonly<Record<string,HTMLImageElement|undefined>>;
   tileset: HTMLImageElement;
   /** AI 环境美术；缺省时世界/标题回退程序化绘制 */
   env: EnvAssets | null;
@@ -278,7 +279,7 @@ async function loadBundle(
     panel,
     icons,
     portraits,
-    roomArt, atelier, tileset,
+    roomArt, districtArt, atelier, tileset,
     env,
     cast,
     modernKeyart,
@@ -311,6 +312,8 @@ async function loadBundle(
     loadFirst([`${base}ai/portraits.png`, `${base}ui/portraits.png`]),
     // AI 地形 tileset（豆包图块 48×48 HD 拼装）优先；缺失时回退程序化 tileset
     loadRooms(images,rooms),
+    Promise.all(['street','grain','glen','rosa','market','guild'].map(async id=>
+      [id,await loadOptional(base+'ai/district/'+id+'.png')??undefined] as const)).then<NonNullable<Assets['districtArt']>>(pairs=>Object.freeze(Object.fromEntries(pairs))),
     loadStudio(images,studio),
     loadFirst([`${base}ai/env/tileset.png`, `${base}tiles/tileset.png`]),
     // AI 环境清单：建筑/道具/标题全景；缺失时世界与标题回退程序化绘制
@@ -419,7 +422,7 @@ async function loadBundle(
     portraitsHd,
     cast,
     modern,
-    atelier, roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
+    atelier, districtArt, roomArt, innArt:roomArt['moon-deer-tavern'], tileset,
     env,
     icebolt: createFireballTexture(true),
     fireball: createFireballTexture(),

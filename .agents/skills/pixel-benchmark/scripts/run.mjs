@@ -8,14 +8,13 @@ const { scale }=await import('./scale.mjs');
 
 const {entities}=await import('./entities.mjs');
 const {rules}=await import('./rules.mjs');
+const {residentTrials}=await import('./resident-trials.mjs');
 const goals=[
   ['PHY-004','击飞撞墙与连撞伤害','缺少角色二次冲击配对场景'],
   ['ENV-004','雨天降低火势、冰封河流形成通路','缺少天气、地表与通行联动测量'],
   ['CBT-006','反伤链有界、吸血排除过杀','缺少可编组的反伤和吸血对照'],
-  ['AI-008','L8 自主利用落石诱敌','缺少可观察环境决策证据'],
-  ['NPC-004','收礼后自主配装','缺少同伴选择前后对照'],
 ].map(([id,title,gap])=>({id,title,gap,status:'UNKNOWN',scope:'理想目标'}));
-const all=[...battle,...systems,...entities,...rules,...scale,...goals];
+const all=[...battle,...systems,...residentTrials,...entities,...rules,...scale,...goals];
 const args=process.argv.slice(2);
 if(['matrix','gaps','status','regression','snapshot'].includes(args[0])){
   const {dashboard}=await import('./dashboard.mjs');

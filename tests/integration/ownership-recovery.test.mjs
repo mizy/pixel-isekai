@@ -7,11 +7,11 @@ const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts')
 const { createSession } = await load('application');
 const { ST } = await load('story');
 
-function setup(t) {
+function setup(t,input={}) {
   const runtime=createSession(44,1024*1024);
   const world={playerSpawn:{x:80,y:100},portal:{x:80,y:100},miniCanvas:{},
     npcSpawns:[],monsterSpawns:[],objectInteractables:[],tileKindAt:()=> 'grass',isSolidAt:()=>false,circleBlocked:()=>false,navigation:{start(){},dispose(){}}};
-  const g=Game({}, {}, {}, {...runtime,region:{create:()=>world}});
+  const g=Game({}, {}, input, {...runtime,region:{create:()=>world}});
   t.after(()=>{g.dispose();runtime.dispose()});
   g.slots={writeSlot(){return true}};g.mode='play';g.activeSlot=0;
   g.quests.restore({...g.quest,stage:ST.ANCHORS});g.gear.grantWeapon();
@@ -194,17 +194,55 @@ test('备份占满配额时优先保存，唯一恢复副本不删除，未来�
   assert.equal(store.writeSlot(0,save),false);
   assert.equal(store.inspectSlot(0).kind,'readable');
 });
-test('制作断写回滚材料、物品和锻造序列，重试不重抽',t=>{
+test('旧打造请求被拒绝，强化长枪断写还原剑盾与材料，重试成功才卸盾',t=>{
   const g=setup(t);
+  g.gear.grantWeapon('iron_sword');
+  assert.ok(g.gear.toggleShield());
   g.gear.grantWeapon('traveler_spear',false);
   const before=g.rng.gearRolls(),gear=g.gear.read(),items=g.items;
-  const make=()=>g.transact({kind:'temper',branch:'edge'});
-  g.slots={writeSlot(){throw Error('quota')}};
-  assert.match(make(),/保存失败/);
-  assert.deepEqual(g.rng.gearRolls(),before);
+  const upgrade=()=>g.transact({kind:'upgrade',id:'traveler_spear'});
+  let writes=0;
+  g.slots={writeSlot(){writes++;throw Error('quota')}};
+  assert.match(g.transact({kind:'temper',branch:'edge'}),/购买.*掉落/);
+  assert.equal(writes,0);
   assert.deepEqual(g.gear.read(),gear);
   assert.deepEqual(g.items,items);
+  assert.deepEqual(g.rng.gearRolls(),before);
+  assert.match(upgrade(),/保存失败/);
+  assert.equal(writes,1);
+  assert.deepEqual(g.gear.read(),gear);
+  assert.deepEqual(g.items,items);
+  assert.deepEqual(g.rng.gearRolls(),before);
   g.slots={writeSlot:()=>true};
-  assert.match(make(),/锋锐/);
-  assert.notDeepEqual(g.rng.gearRolls(),before);
+  assert.match(upgrade(),/已装备/);
+  assert.equal(g.equipment.weapon,'traveler_spear');
+  assert.equal(g.equipment.offhand,undefined);
+  assert.equal(g.levels.traveler_spear,gear.levels.traveler_spear+1);
+  assert.ok(g.items.coin<items.coin && g.items.gel<items.gel);
+  assert.deepEqual(g.rng.gearRolls(),before);
+});
+
+test('装盾在帧末提交，断写、连段中、关闭面板和过期请求均不影响原配装',t=>{
+  const g=setup(t,{takeClick:()=>({x:329,y:235}),wasPressed:()=>false});
+  g.gear.grantWeapon('iron_sword');
+  g.debugPanel(2);
+  g.focus.select('skill',5);
+  let writes=0,accept=false;
+  g.slots={writeSlot(){writes++;return accept}};
+  g.frameForTest(()=>g.updatePanel(0));
+  assert.equal(writes,1);
+  assert.equal(g.equipment.offhand,undefined);
+  accept=true;
+  g.motion.startSwing(0,.42,.14,.62);
+  g.frameForTest(()=>g.updatePanel(0));
+  g.motion.advanceTimers(1);
+  g.frameForTest(()=>{g.updatePanel(0);g.mode='play'});
+  assert.equal(writes,1);
+  g.mode='panel';
+  g.frameForTest(()=>{g.updatePanel(0);g.updatePanel(0);assert.equal(writes,1)});
+  assert.equal(writes,2);
+  assert.equal(g.equipment.offhand,'wood_shield');
+  g.frameForTest(()=>{g.updatePanel(0);g.gear.grantWeapon('apprentice_sword')});
+  assert.equal(writes,2);
+  assert.equal(g.equipment.offhand,'wood_shield');
 });

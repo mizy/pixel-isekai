@@ -1,27 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { resolve } from 'node:path';
-import { runnerImport } from 'vite';
 import { load } from './load.mjs';
-const { Game } = (await runnerImport(resolve('src/application/sessions/game.ts'), { configFile:false })).module;
-const { createSession } = await load('application');
-const { ST } = await load('story');
+import { setup, restoreLegacyCopies } from './equipment-fixture.mjs';
+
 const { drawForge } = await load('ui');
 
-function setup(t, both=true, input={}, forge) {
-  const runtime=createSession(44,1024*1024);
-  const world={playerSpawn:{x:80,y:100},portal:{x:80,y:100},miniCanvas:{},
-    npcSpawns:[],monsterSpawns:[],objectInteractables:[],tileKindAt:()=> 'grass',circleBlocked:()=>false,navigation:{start(){},dispose(){}}};
-  const streams=forge ? {...runtime.streams,forge} : runtime.streams;
-  const g=Game({}, {}, input, {...runtime,streams,region:{create:()=>world}});
-  t.after(()=>{g.dispose();runtime.dispose()});
-  g.slots={writeSlot(){return true}};g.mode='play';g.activeSlot=0;
-  g.quests.restore({...g.quest,stage:ST.ANCHORS});g.gear.grantWeapon();
-  if(both)g.gear.grantWeapon('iron_sword',false);
-  g.gear.grantWeapon('gale_dualblade');
-  g.inventory.grant({coin:100,herb:2,gel:12,ear:11});g.openForge();
-  return g;
-}
 test('强化非当前装备：同一目标前后数值，不把换武器显示成升级，显示成功后自动换装',t=>{
   const g=setup(t);
   g.focus.select('forge',3);
@@ -65,7 +48,10 @@ test('未持有的强化目标不展示虚假的升级收益；实际绘制保�
   const drawn=[];
   const ctx={globalAlpha:1,fillRect(){},strokeRect(){},drawImage(){},strokeText(){},measureText:text=>({width:[...text].length*5}),fillText(text){drawn.push(text)}};
   drawForge(ctx,{panel:{}},view);
-  assert.ok(drawn.includes('暂不可制作'));assert.ok(drawn.includes('先取得该武器'));
+  assert.ok(drawn.includes('暂不可用'));
+  assert.ok(drawn.includes(view.error));
+  assert.ok(!drawn.some(line=>line.startsWith('确认 ·')||line.startsWith('强化后：')));
+  assert.ok(drawn.includes('先取得该武器'));
   assert.ok(drawn.some(x=>x.includes('当前目标：未持有')));
   assert.equal(g.weaponDef().id,'gale_dualblade');
 });
@@ -139,46 +125,56 @@ test('分解两把备用长枪可支付一次强化的凝胶，满库存保留�
   assert.equal(g.gear.pendingRemoval(),undefined);
 });
 
-test('定向打造检查资格、满栏和存档，失败保留材料与原装备',t=>{
+test('格伦只按金币卖长枪，拒绝旧打造请求，断写可重试且不会重复扣款',t=>{
   const g=setup(t);
-  const action={kind:'temper',branch:'edge'};
-  const funds=g.items;
-  assert.equal(g.transact(action),'先取得旅者长枪');
-  assert.equal(g.items,funds);
-  g.gear.grantWeapon('traveler_spear',false);
-  g.focus.select('forge',10);
-  const before=g.gear.read();
-  assert.deepEqual(g.forgeView().rows.map(r=>r.need),[2,2,12]);
+  const action={kind:'buy',id:'traveler_spear'};
+  const funds=g.items,before=g.gear.read();
+  g.focus.select('forge',7);
+  const view=g.forgeView();
+  assert.equal(view.labels[7],'购买 · 旅者长枪');
+  assert.ok(!view.labels.some(label=>/锻造|打造|疾风长枪|锋锐长枪/.test(label)));
+  assert.deepEqual(view.rows.map(r=>[r.name,r.need]),[['金币',18]]);
   assert.equal(g.items,funds);
   assert.equal(g.gear.read(),before);
   g.slots={writeSlot:()=>false};
-  assert.equal(g.transact(action),'保存失败，已退还材料');
+  assert.match(g.transact(action),/保存失败/);
   assert.deepEqual(g.items,funds);
   assert.deepEqual(g.gear.read(),before);
   g.slots={writeSlot:()=>true};
-  assert.match(g.transact(action),/锋锐/);
-  assert.equal(g.weaponDef().id,'gale_dualblade');
-  assert.deepEqual([g.items.coin,g.items.ear,g.items.gel],[88,9,10]);
-  for(let i=0;i<5;i++)g.gear.collectSpear(()=>0,'wind');
+  assert.match(g.transact(action),/取得并装备/);
+  assert.equal(g.weaponDef().id,'traveler_spear');
+  assert.deepEqual(g.items,{...funds,coin:funds.coin-18});
+  assert.match(g.transact(action),/已经持有/);
+  assert.deepEqual(g.items,{...funds,coin:funds.coin-18});
+  for(let i=0;i<6;i++)assert.ok(g.gear.collectSpear(()=>0,'edge'));
   const full=g.gear.read(),items=g.items;
-  assert.match(g.forgeView().error,/已满/);
-  assert.match(g.transact(action),/已满/);
+  assert.equal(g.gear.spearFull(),true);
+  assert.equal(g.gear.collectSpear(()=>assert.fail('满栏不应抽词条'),'edge'),undefined);
   assert.equal(g.gear.read(),full);
   assert.equal(g.items,items);
 });
 
-test('定向预览与拒绝不抽品阶，打造不改变下一次战斗或掉落',t=>{
-  const g=setup(t);
-  const control=setup(t);
-  const action={kind:'temper',branch:'wind'};
-  g.focus.select('forge',9);
-  g.forgeView();
-  assert.equal(g.transact(action),'先取得旅者长枪');
-  g.gear.grantWeapon('traveler_spear',false);
-  g.forgeView();
-  g.forgeView();
-  const rank=Math.floor(control.rng.forge()*3)+1;
-  g.transact(action);
+test('预览和已停用的打造指令不扣费、不写盘、不消耗掉落与战斗随机数',t=>{
+  const g=setup(t),control=setup(t);
+  g.slots={writeSlot(){assert.fail('已停用的指令不得触发保存')}};
+  for(const hasSpear of [false,true]){
+    if(hasSpear)g.gear.grantWeapon('traveler_spear',false);
+    const before=g.gear.read(),funds=g.items;
+    for(const branch of ['wind','edge']){
+      g.focus.select('forge',7);
+      g.forgeView();
+      assert.match(g.transact({kind:'temper',branch}),/购买.*掉落/);
+    }
+    for(const id of ['iron_sword','gale_dualblade','traveler_spear']){
+      assert.match(g.transact({kind:'forge',id}),/购买.*掉落/);
+      assert.match(g.transact({kind:'forge',id,copySlot:8}),/购买.*掉落/);
+    }
+    assert.equal(g.items,funds);
+    assert.equal(g.gear.read(),before);
+    assert.deepEqual(g.rng.gearRolls(),control.rng.gearRolls());
+  }
+  const rank=Math.floor(control.rng.loot()*3)+1;
+  g.gear.collectSpear(g.rng.loot,'wind');
   assert.equal(g.equipment.finds.rolls[0],'wind'+rank);
   assert.equal(g.rng.forge(),control.rng.forge());
   assert.equal(g.rng.loot(),control.rng.loot());
@@ -239,7 +235,7 @@ test('实例档不信任伪造的投影等级和越界强化',t=>{
   }
 });
 
-for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两把新铸实例分别强化、换装、恢复',async t=>{
+for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两把同名实例分别强化、换装、恢复',async t=>{
   // Identical affixes still need independent identities and ranks.
   const g=setup(t,true,{},()=>.2);
   const {normalizeSave}=await load('saves');
@@ -249,21 +245,15 @@ for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两
   g.applySave(normalizeSave(old));
   g.inventory.grant({herb:20,gel:20,ear:20});
   const base=g.weaponDef();
-  const {planCraft}=await load('crafting');
-  const forge=()=>planCraft(g.economy(),id==='iron_sword'?1:2).action;
+  restoreLegacyCopies(g,id,2,{attack:1,haste:0,critical:0},8);
   const upgrade={kind:'upgrade',id};
   const before=g.gear.read(), funds=g.items;
   g.slots={writeSlot:()=>false};
-  assert.match(g.transact({kind:'forge',id}),/已经持有/);
-  const firstOrder=forge();
-  assert.match(g.transact(firstOrder),/已撤销锻造/);
-  assert.equal(g.gear.read(),before);
+  assert.match(g.transact(upgrade),/保存失败.*撤销强化/);
+  assert.deepEqual(g.gear.read(),before);
   assert.deepEqual(g.items,funds);
   g.slots={writeSlot:()=>true};
-  assert.match(g.transact(firstOrder),/#8/);
-  const remaining=g.items;
-  assert.match(g.transact(firstOrder),/备用格已变化/);
-  assert.deepEqual(g.items,remaining);
+  assert.equal(g.equipment.copies.selected,8);
   assert.equal(g.levels[id],0);
   const first=g.weaponDef();
   g.transact(upgrade);
@@ -271,7 +261,8 @@ for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两
   assert.equal(g.levels[id],1);
   if(id==='iron_sword')assert.equal(improved.atkBonus,first.atkBonus+2);
   else assert.equal(improved.crit,first.crit+.08);
-  assert.match(g.transact(forge()),/#9/);
+  g.gear.cycleWeapon(0);
+  assert.equal(g.equipment.copies.selected,9);
   assert.deepEqual(g.weaponDef(),first);
   const saved=g.collectSave(0);
   saved.levels[id]=2;
@@ -294,22 +285,24 @@ for(const id of ['iron_sword','gale_dualblade']) test(id+' 旧档基础款和两
   assert.deepEqual(g.weaponDef(),improved);
 });
 
-test('备用格满拒绝交易，旧确认失效，分解后复用空位，不占长枪格',t=>{
+test('旧档备用格满仍可分解，过期确认无效，腾出空位不会重启打造',t=>{
   const g=setup(t);
-  g.inventory.grant({ear:30,gel:20});
-  const make=()=>g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
-  for(let i=0;i<6;i++)assert.match(make(),/新铸/);
-  const funds=g.items;
-  assert.match(make(),/栏已满/);
-  assert.deepEqual(g.items,funds);
+  restoreLegacyCopies(g,'iron_sword',6);
+  const before=g.gear.read(),funds=g.items;
+  assert.equal(g.gear.copySlot(),undefined);
   assert.equal(g.gear.spearFull(),false);
+  assert.match(g.transact({kind:'forge',id:'iron_sword',copySlot:null}),/购买.*掉落/);
+  assert.equal(g.gear.read(),before);
   assert.ok(g.gear.requestRemoval(8));
   g.gear.cycleWeapon(0);
   assert.equal(g.gear.confirmRemoval(8),false);
   assert.ok(g.gear.requestRemoval(8));
   assert.ok(g.gear.confirmRemoval(8));
-  assert.match(make(),/#8/);
-  assert.equal(g.equipment.copies.items.length,6);
+  assert.equal(g.gear.copySlot(),8);
+  assert.match(g.transact({kind:'forge',id:'iron_sword',copySlot:8}),/购买.*掉落/);
+  assert.equal(g.equipment.copies.items.length,5);
+  assert.equal(g.gear.spearFull(),false);
+  assert.deepEqual(g.items,funds);
 });
 
 test('拒绝冲突编号、越界等级和无所有权的实例',async()=>{
@@ -328,7 +321,7 @@ test('分解备用铁剑只返一份凝胶，原铁剑、狼牙和当前武器�
   const g=setup(t,true,{takeClick:()=>click,wasPressed:()=>false});
   const tap=(x,y)=>{click={x,y};g.updatePanel(0);};
   g.transact({kind:'upgrade',id:'iron_sword'});
-  g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
+  restoreLegacyCopies(g,'iron_sword',1);
   g.gear.collectSpear(()=>0,'wolfKing');
   g.gear.cycleWeapon(0);
   g.debugPanel(2);
@@ -388,24 +381,29 @@ test('五级品质的全部区间、组合分布、极值及实战暴击阈值',
   for(const n of [-1,1,NaN])assert.throws(()=>forgeTraits(n),RangeError);
 });
 
-test('再铸单次抽取，预览与过期订单不抽，强化预览与读档保留全部词条',async t=>{
+test('旧档传奇词条可恢复，购买预览和被拒绝的重复订单不重掷，强化保留词条',async t=>{
   let draws=0;
   const g=setup(t,true,{},()=>{draws++;return .9999});
   const control=setup(t);
   const {normalizeSave}=await load('saves');
-  const order={kind:'forge',id:'iron_sword',copySlot:8};
+  restoreLegacyCopies(g,'iron_sword',1,{attack:2,haste:10,critical:6});
+  const before=g.gear.read(),funds=g.items;
   g.focus.select('forge',1);
-  assert.match(g.forgeView().details[0],/普通10% +精良50% +稀有30% +史诗9% +传奇1%/);
-  assert.equal(draws,0);
-  assert.match(g.transact(order),/传奇/);
-  g.transact(order);
+  const view=g.forgeView();
+  assert.equal(view.labels[1],'购买 · 铁剑');
+  assert.match(view.error,/已经持有/);
+  assert.doesNotMatch(view.details.join(''),/传奇|史诗/);
+  assert.match(g.transact({kind:'buy',id:'iron_sword'}),/已经持有/);
+  assert.match(g.transact({kind:'forge',id:'iron_sword',copySlot:8}),/购买.*掉落/);
+  assert.equal(g.gear.read(),before);
+  assert.equal(g.items,funds);
   g.focus.select('forge',3);
   assert.match(g.forgeView().details[1],/攻\+9.*0\.96.*18%/);
   g.transact({kind:'upgrade',id:'iron_sword'});
   const w=g.weaponDef();
   assert.deepEqual(w.traits,{attack:2,haste:10,critical:6});
   assert.equal(w.atkBonus,9);
-  assert.equal(draws,1);
+  assert.equal(draws,0);
   assert.equal(g.rng.combat(),control.rng.combat());
   assert.equal(g.rng.loot(),control.rng.loot());
   const save=g.collectSave(0);
@@ -428,7 +426,7 @@ test('五级再铸保存后保持属性，旧满值史诗不重掷或升级',asy
   const g=setup(t);
   const {normalizeSave}=await load('saves');
   const {forgeQuality}=await load('data');
-  g.transact({kind:'forge',id:'iron_sword',copySlot:8});
+  restoreLegacyCopies(g,'iron_sword',1);
   const fixture=JSON.stringify(g.collectSave(0));
   for(const [quality,attack,haste,critical] of [
     ['普通',0,0,0],['精良',0,4,0],['稀有',2,0,6],['史诗',2,8,6],['传奇',2,10,6],
@@ -446,7 +444,7 @@ test('五级再铸保存后保持属性，旧满值史诗不重掷或升级',asy
 test('锁定跟随独立实例，取消旧确认，读档、解锁与重用编号不串锁',t=>{
   const g=setup(t);
   for(let i=0;i<2;i++)g.gear.collectSpear(()=>0,'elite');
-  for(let i=0;i<2;i++)g.transact({kind:'forge',id:'iron_sword',copySlot:g.gear.copySlot()??null});
+  restoreLegacyCopies(g,'iron_sword',2);
   assert.equal(g.gear.setLocked(13,true),false);
   for(const serial of [1,8]){
     assert.ok(g.gear.requestRemoval(serial));

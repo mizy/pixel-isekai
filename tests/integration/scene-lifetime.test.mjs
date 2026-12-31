@@ -83,13 +83,15 @@ test('return, exit and save are bound both on retrieval and at tick commit', asy
   assert.equal(g.mode, 'title');
 });
 
-test('two painters only receive render, while input can still skip and replay', t => {
+test('painters only receive render and arrival projections, while input can still skip and replay', t => {
   const runs = setup(t);
   runs.current().game.startNewGame(0);
   const { game: g, runtime } = runs.current();
   const a = presentationFor(g), b = presentationFor(g), held = a.prologue;
   assert.notEqual(held, g.prologue);
-  assert.deepEqual(Reflect.ownKeys(held), ['render']);
+  assert.deepEqual(Reflect.ownKeys(held).sort(), ['arrival','render']);
+  assert.equal(held.arrival,null);
+  assert.equal(Reflect.set(held,'arrival',{}),false);
   assert.ok(Object.isFrozen(held));
   for (const [key, value] of Object.entries({ phase: 'transition', transDur: 0, transSkipped: true, render: null })) {
     assert.equal(Reflect.set(held, key, value), false);
@@ -109,6 +111,25 @@ test('two painters only receive render, while input can still skip and replay', 
   assert.equal(Reflect.set(held, 'finished', true), false);
   assert.equal(runs.current().game.prologueSeen, false);
   assert.equal(runs.saves.get(1).prologueSeen, false);
+});
+
+test('入画投影不能修改演出进度或把镜头改动传给另一绘制器',t=>{
+  const runs=setup(t);
+  runs.current().game.startNewGame(0);
+  const {game:g,runtime}=runs.current();
+  const a=presentationFor(g),b=presentationFor(g);
+  g.prologue.startTransition(false);
+  for(let step=0;step<180&&!g.prologue.arrival;step++)
+    runtime.advance(1/60,(_,dt)=>g.update(dt));
+  const view=a.prologue.arrival;
+  assert.deepEqual(Reflect.ownKeys(view).sort(),['camera','effects','stroke']);
+  assert.equal(typeof view.effects,'function');
+  assert.equal(g.prologue.arrival.state.checkpoint,'fall');
+  const x=b.prologue.arrival.camera.x;
+  Reflect.set(view.camera,'x',x+100);
+  assert.equal(b.prologue.arrival.camera.x,x);
+  assert.equal(runs.saves.get(0).arrival,'fall');
+  assert.equal(g.prologueSeen,false);
 });
 
 for (const failure of ['picker', 'reader', 'terrain', 'multiple']) {

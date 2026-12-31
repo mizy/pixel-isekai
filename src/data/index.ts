@@ -10,6 +10,7 @@ export * from './buildings/anchors';
 export * from './characters/actors';
 export * from './equipment/outfits';
 export * from './equipment/weapons';
+export * from './equipment/heavy';
 export * from './equipment/honors';
 export * from './equipment/hunt';
 export * from './equipment/kit';
@@ -33,7 +34,7 @@ export { PORTAL_BOOKBINDER, bookbinderDialogue, type BookbinderFacts } from './d
 export { SOUTH_ROAD_RESIDENTS, southRoadDialogue, type SouthRoadFacts } from './dialogues/south-road';
 export { ACTOR_ATLAS, ACTION_SAMPLING, MONSTER_FRAMES, hammerStep, KING_TIMING, isKingCue, type KingCue } from './animations/frames';
 export { FIREFLIES, IMPACT_SPARKS, PROJECTILE_TRAIL, SPELL_EFFECTS, type SpellElement } from './effects/presets';
-export { townRoutes, townWeather } from './characters/routes';
+export { townRoutes, townWeather, townDisposition } from './characters/routes';
 export { ST, NEXT_CANVAS_LINE } from './quests/main';
 export { sketches, moonlit, onLake, secrets } from './maps/pages';
 

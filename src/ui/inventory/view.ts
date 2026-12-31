@@ -63,6 +63,7 @@ export interface InventoryView {
   current?: GearCard;
   choices?: readonly GearCard[];
   choice?: number;
+  offhand?: import('../../data').Offhand;
   sheathed?: boolean;
   pending?: string;
   removal?: number;
@@ -142,6 +143,9 @@ export const INV_UI = Object.freeze({
   discard: [255, 156, 207, 44],
   action: [255, 214, 207, 42],
   confirm: [328, 214, 134, 42],
+  removeMain: [255, 214, 47, 42],
+  shield: [305, 214, 49, 42],
+  maintain: [357, 214, 48, 42],
   equip: [328, 214, 76, 42],
   lock: [408, 214, 54, 42],
   cancel: [255, 214, 69, 42],

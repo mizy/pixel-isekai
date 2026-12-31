@@ -35,7 +35,7 @@ const cuts = [
   ],
 ];
 const rad = Math.PI / 180;
-function pose(keys, t) {
+export function pose(keys, t) {
   const j = keys.findIndex((k) => k[0] >= t);
   if (j <= 0) return keys[j === 0 ? 0 : keys.length - 1];
   const a = keys[j - 1],

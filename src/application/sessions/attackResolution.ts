@@ -178,7 +178,7 @@ export function createWeaponStrikes(session: FighterPort<
     const aim = session.aimVec();
     const fx = aim.x;
     const fy = aim.y;
-    const { damage, range, options, stroke, spin, split } = swingImpact(
+    const impact = swingImpact(
       stageIdx,
       base,
       def,
@@ -186,11 +186,16 @@ export function createWeaponStrikes(session: FighterPort<
       session.rng.combat(),
       p.barrierT,
     );
+    const heavy=session.actions?.heavy;
+    if(heavy&&heavy.id!==def.id)return;
+    const {range,stroke,spin,split}=impact;
+    const damage=heavy?Math.round(impact.damage*(1+(heavy.profile.damage-1)*heavy.power)):impact.damage;
+    const options=heavy?{...impact.options,heavy:true,kb:impact.options.kb*heavy.profile.push}:impact.options;
     const practice=practiceAction('weapon',base.dur/def.speed);
     session.actions?.recordSwing?.(practice, stageIdx);
     session.pages?.relics.capture(practice);
     if (def.family==='bow') {
-      const speed=stroke?.kind==='feather'?stroke.speed:280;
+      const speed=(stroke?.kind==='feather'?stroke.speed:280)*(1+.45*(heavy?.power??0));
       const arrows=session.entities.spawnProjectiles(split && session.entities.canSpawnProjectiles(3)?3:1,(i=0)=>{
         const angle=i===0?0:i===1?.28:-.28;
         const c=Math.cos(angle),s=Math.sin(angle);
@@ -239,11 +244,11 @@ export function createWeaponStrikes(session: FighterPort<
     const cy = p.y - 10 + fy * (range * 0.5);
     if (hits > 0) {
       if (stroke) present(() => session.addFloater(p.x, p.y - 39, stroke.name, stroke.color));
-      present(() => session.addHitstop(base.heavy ? 0.075 : 0.036, def.stagger));
+      present(() => session.addHitstop(options.heavy ? 0.075 : 0.036, def.stagger));
       session.actions.hit(p.attackElapsed, options.crit, Math.atan2(fy, fx));
-      const feedback = strikeFeedback(stageIdx, options.crit);
+      const feedback = strikeFeedback(heavy?2:stageIdx, options.crit);
       present(() => session.addShake(feedback.magnitude, feedback.seconds, Math.atan2(fy,fx)));
-      present(() => session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, base.heavy ? 12 : 7));
+      present(() => session.burst(cx, cy, options.crit ? '#fff3b0' : def.accent, options.heavy ? 12 : 7));
       if (stageIdx === 2) present(() => session.burst(cx, cy, '#ffffff', 6));
     } else {
       present(() => spawnSwingSparks(session.particles, () => session.rng.effects(), cx, cy, fx, fy, def.color, session.lowDetail));

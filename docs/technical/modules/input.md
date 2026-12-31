@@ -20,7 +20,7 @@
 
 `mountTouchControls(handlers, icons)` 返回本页的 TouchControlHandle。调用 `handle.cancel()` 释放按键与摇杆并保留 DOM。重复取消没有第二次抬起通知。已排队的旧回调即使指针编号复用也无效。`destroy()` 还移除根节点。应用随后调用 `input.cancel()` 使旧键盘、点击和轴输入失效，按键自动重复不能恢复已经取消的按压。
 
-Input 返回冻结的命令和查询表。setTouchMode、setPanelOffset 修改坐标策略，rebindPointerTarget 切换当前画布。dispose 清除键鼠监听和按住状态。触摸控件的 destroy 释放对应输入。长按连击仅由模拟步推进。
+Input 返回冻结的命令和查询表。setTouchMode、setPanelOffset 修改坐标策略，rebindPointerTarget 切换当前画布。dispose 清除键鼠监听和按住状态。触摸控件的 destroy 释放对应输入。长按蓄力仅由模拟步推进，抬起释放一次，取消输入递增 cancelEpoch，失焦不触发攻击。
 
 应用把界面模式、页签和三枚技能槽的按键传给 `touchActions(id, mode, panelTab, slots)`，由 bindings 返回本次逻辑键。松开时使用按下时记住的键，防止切换菜单留下按住状态。pointer 独占画布监听、坐标变换和一次性点击，换画布、失焦或销毁时丢弃未消费的点击。键盘与触屏不读取游戏会话。
 

@@ -52,7 +52,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   const active = a.action === 'walk' && !kick,
     dash = a.action === 'dash',
     casting = a.action === 'cast';
-  const magic = casting && p.starStaff;
+  const magic = p.starStaff;
   const family = p.weapon && WEAPON_BY_ID[p.weapon]?.family;
   const striking = a.action === 'strike';
   const jump = a.action === 'jump' ? a.jump : 0;
@@ -61,7 +61,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
   const liftWeapon = jump ? Math.sin(Math.PI * a.jumpPhase ** 1.5) ** 2 : 0;
   const pitch = jump * (a.jumpPhase - 0.4);
   const motion = combatMotion(p, a);
-  const body = striking && usesSingleSword(p) && Number.isFinite(p.strike) ? swordBody(p) : undefined;
+  const body = striking && (p.swordMotion || usesSingleSword(p)) && Number.isFinite(p.strike) ? swordBody(p) : undefined;
   const diagonal = oblique(p);
   const depth = diagonal === 'se' ? 1 : diagonal === 'ne' ? -1 : 0;
   // For residents without dedicated three-quarter art, project the feet and
@@ -203,7 +203,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
       p.weapon && !casting && (closest || family==='fist' || p.weapon==='gale_dualblade') ? (p.heldArt?.part ?? facing.weapons[p.weapon]) : null;
     if (blade) {
       const grip = (side ? 2.2 : 2.35) - (family==='bow' && !magic ? Math.PI/2 : 0);
-      const authored = motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
+      const authored = (striking ? p.swordMotion?.blade : undefined) ?? motion?.blade ?? (dash ? 2.8 : grip - liftWeapon * (grip + 0.34));
       // Project the blade toward the camera when the arc would cut through the floor.
       const length = (blade.tipLength ?? blade.pivotY) / (blade === p.heldArt?.part ? p.heldArt.density ?? 1 : 1);
 
@@ -214,8 +214,7 @@ function solve(skin: HumanoidSkin, p: FramePose, origin: Point, size: number, re
       const descent = -Math.cos(angle) * length;
       const projection = !rigid && descent > 0 ? Math.min(reach, Math.max(0.08, (93 - joint.hand.y) / descent)) : reach;
       if (closest) tip = world(child({ ...joint.hand, angle }, 0, -length * projection));
-      const offhand = p.weapon==='gale_dualblade' && striking
-        ? -angle + (motion?.weight ?? 0) * (p.stage===1 ? 2.95 : 1.42) : -angle;
+      const offhand = p.weapon==='gale_dualblade' ? (side ? 1.1 : -2.35) : -angle;
       paint(name + '-blade', blade, { ...joint.hand, angle: closest ? angle : offhand }, projection);
     }
     paint(name + '-glove', joint.glove, joint.elbow);
@@ -279,7 +278,7 @@ export function sampleHumanoid(skin: HumanoidSkin, p: FramePose, origin: Point, 
   const pose = solve(skin, p, origin, size, rebind);
   const echoes: SkinLayer[] = [];
   if (
-    pose.tip && p.weapon && WEAPON_BY_ID[p.weapon]?.family!=='bow' &&
+    !p.swordMotion && pose.tip && p.weapon && WEAPON_BY_ID[p.weapon]?.family!=='bow' &&
     p.strike !== undefined &&
     p.strike > -0.24 &&
     p.strike < 0.28 &&

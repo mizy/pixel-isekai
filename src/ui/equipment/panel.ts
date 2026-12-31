@@ -2,7 +2,7 @@ import { journal as j, slot } from '../inventory/journal';
 import { socket } from './frame';
 import { drawKit, qualityColors } from './kit';
 import {
-  fitsSkillWeapon, ACTIVE_SKILL_BY_ID, isActiveSkillId, HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus, forgeQuality, type ForgeTraits,
+  canEquipShield, fitsSkillWeapon, ACTIVE_SKILL_BY_ID, isActiveSkillId, HUNT_PERK, huntQuality, isHuntWeapon, defense, kitBonus, forgeQuality, type ForgeTraits,
   HUNT_START, HUNT_CAPACITY, COPY_CAPACITY, COPY_START, SPEAR_CAPACITY, SPEAR_SALVAGE,
 } from '../../data';
 import { relicLabel } from './summary';
@@ -25,13 +25,13 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   const purchase = bag || same ? null : v.weaponBudget?.purchase;
   const title = g.honor?.title;
   const paused = (v.skillSlots??[]).filter(isActiveSkillId).filter(id=>!fitsSkillWeapon(id,g.family));
-  const warning=paused.length?'停用 '+paused.map(id=>ACTIVE_SKILL_BY_ID[id].short).join('、'):'';
+  const warning=paused.length?'停用 '+paused.map(id=>ACTIVE_SKILL_BY_ID[id].short).join('、'):!same && v.offhand && !canEquipShield(g.id) ? '换装将卸盾' : '';
   p.heading(
     g.icon,
     (title ? title.name + '·' : '') + g.name + (g.serial ? ' #' + g.serial : ''),
     (g.hunt ? huntQuality(g.hunt)+' · 猎装' : g.traits ? forgeQuality(g.traits) + ' · 近战' : g.family==='bow'?'远程直射':g.family==='fist'?'连段挑飞':g.family==='staff'?'长棍横扫':g.family === 'spear' ? '长枪' : '近战武器') +
       '  ·  ' +
-      (warning || (same ? '已装备' : g.owned ? '已持有' : g.price + ' 金币')),
+      (warning || (same ? (v.offhand?'剑盾 · 木盾':canEquipShield(g.id)?'单手 · 空副手':'双手占用') : g.owned ? '已持有' : g.price + ' 金币')),
   );
   if (!bag && !same && g.serial && v.removal === g.serial) {
     p.label('分解获得凝胶 ×' + SPEAR_SALVAGE.gel, 263, 111, 12, j.loss);
@@ -92,6 +92,13 @@ function compare(p: Paint, v: InventoryView, g: GearCard, bag: boolean) {
   if (!bag && g.serial && g.serial !== SPEAR_CAPACITY + 1 && !v.sheathed)
     p.button(A.lock, g.locked ? '解锁' : '锁定');
   if (same) {
+    if(!bag && v.skillSel===5 && canEquipShield(g.id)) {
+      p.button(A.removeMain,'卸剑');
+      p.button(A.shield,v.offhand?'卸盾':'装盾');
+      if(g.serial)p.button(A.maintain,'养成');
+      else if(!v.touch)p.label('F 切换木盾',364,230,11,teal);
+      return;
+    }
     if(!bag&&g.serial)p.button(A.equip,'养成');
     else p.button(bag ? A.action : A.equip, '已装备', false);
     if (!bag) p.button(A.cancel, '卸下');
@@ -272,6 +279,8 @@ export function drawBag(p: Paint, v: InventoryView) {
     p.button(A.action, h.hp >= h.maxHp ? '生命已满' : '使用 1 瓶', h.hp < h.maxHp);
   } else {
     p.lines(item.action === 'read' ? '第 0 笔的线索，阅读后保留。' : item.desc, 106, 6);
+    if(item.action==='shieldUnavailable')return p.button(A.action,'请先装备单手剑',false);
+    if(item.action==='toggleShield')return p.button(A.action,item.equipped?'卸下木盾':'装备木盾');
     const action =
       item.action === 'read'
         ? '阅读卷轴'

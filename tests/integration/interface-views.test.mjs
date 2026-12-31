@@ -122,14 +122,15 @@ test('熔炉预览、确认、取消互斥，空配方不确认，触摸右下�
 
 test('熔炉按报价展示库存与缺省说明，不修改材料或代为裁决', () => {
   const facts = Object.freeze({
-    labels: ['锻造'], sel: 0, tip: '', msg: '', error: '材料不足', touch: false,
-    cost: Object.freeze({ gel: 3 }), items: Object.freeze({ gel: 1 }), weapon: null,
+    labels: ['购买 · 剑'], sel: 0, tip: '', msg: '', error: '金币不足', touch: false,
+    cost: Object.freeze({ coin: 30 }), items: Object.freeze({ coin: 1 }), weapon: null,
   });
   const view = ui.forgePreview({ ...facts, preview: { next: { name: '剑', atkBonus: 1, speed: 2, crit: 0.17 } } });
   assert.deepEqual(view.details, ['无武器', '→ 剑  攻+1  速×2  暴17%']);
-  assert.equal(view.rows[0].need, 3);
+  assert.equal(view.rows[0].need, 30);
   assert.equal(view.rows[0].have, 1);
-  assert.equal(view.error, '材料不足');
+  assert.equal(view.error, '金币不足');
+  assert.match(view.footer, /购买后自动装备.*预览不扣金币/);
   assert.match(ui.forgePreview({ ...facts, preview: { goal: '', reward: '旅人靴' } }).footer, /接到清剿后，找格伦/);
   assert.equal(ui.forgePreview({ ...facts, preview: { potions: 3 } }).details[1], '药水库存 3 → 4');
 });
@@ -154,7 +155,9 @@ test('渡口两种配方预览明确延迟奖励，失败提示不会遮掉不�
   const missingText = draw(light);
   assert.ok(missingText.includes(fact.preview.reward));
   assert.ok(missingText.includes(warning));
-  assert.ok(missingText.includes('暂不可制作'));
+  assert.ok(missingText.includes('暂不可用'));
+  assert.ok(missingText.includes(fact.error));
+  assert.ok(!missingText.some(text=>text.startsWith('确认 ·')));
   assert.ok(missingText.includes(fact.msg));
   assert.ok(!missingText.includes('确认 · 引路灯'));
 
@@ -173,7 +176,8 @@ test('渡口两种配方预览明确延迟奖励，失败提示不会遮掉不�
   const brew = ui.forgePreview({ ...fact, labels: ['炼制'], msg: '', preview: { potions: 0 } });
   const normalText = draw(brew);
   assert.ok(normalText.includes('药水库存 0 → 1'));
-  assert.ok(normalText.includes('锻造和强化后自动装备 · 离开预览不消耗材料'));
+  assert.ok(normalText.includes('确认后才消耗材料'));
+  assert.ok(!normalText.some(text => /锻造|自动装备/.test(text)));
   assert.ok(!normalText.includes(warning));
 });
 

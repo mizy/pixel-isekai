@@ -56,7 +56,7 @@ export function createActorPainting(
     | 'lowDetail'
     | 'jump'
     | 'pendingSkill'
-    | 'heroCell' | 'attackAim' | 'swingContact' | 'kick' | 'defense'
+    | 'heroCell' | 'charging' | 'heavy' | 'attackAim' | 'swingContact' | 'kick' | 'defense'
     | 'dash'
     | 'down' | 'input'
     | 'weaponDef' | 'starStaff'
@@ -292,8 +292,10 @@ export function createActorPainting(
     return battlePose(session.player, {
       starStaff:session.starStaff,
       clothing:clothingLook(session.equipment?.kit),
-      time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,castFrame,
+      time:session.motionTime ?? session.time,weapon:session.weaponDef()?.id,offhand:session.equipment?.offhand,castFrame,
       sprint: session.player.moving && session.input.isSprinting(),
+      charging:session.charging,heavy:session.heavy,
+      jumpAttack:session.jump?.attack,
       jump:session.jump?1-session.jump.t/session.jump.total:undefined,
       aimAngle: session.dash ? Math.atan2(session.dash.vy, session.dash.vx) : session.attackAim,
       dash:session.dash?dirFromVec(session.dash.vx,session.dash.vy):undefined,

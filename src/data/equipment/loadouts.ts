@@ -1,6 +1,6 @@
 import { combatSlots,type ActiveSkillId } from '../skills/catalog';
 import { armorStyle,type KitAction,type Kit } from './kit';
-import { isHuntWeapon,isWeaponId,type WeaponId,type WeaponCopies,type WeaponFinds } from './weapons';
+import { readOffhand,type Offhand,isHuntWeapon,isWeaponId,type WeaponId,type WeaponCopies,type WeaponFinds } from './weapons';
 
 // The combat brush changes future casts only. Exploration has no dependency on equipment.
 export const BRUSH_TONES=Object.freeze({
@@ -22,7 +22,7 @@ export function brushTiming(rank:number,tone:BrushTone='neutral'){
 }
 
 export type Loadout=Readonly<{
-  tone?:BrushTone;weapon:WeaponId;base?:true;serial?:number;armor?:number;ring?:number;skills:readonly ActiveSkillId[];
+  offhand?:Offhand;tone?:BrushTone;weapon:WeaponId;base?:true;serial?:number;armor?:number;ring?:number;skills:readonly ActiveSkillId[];
 }>;
 export type Loadouts=Readonly<Partial<Record<'A'|'B',Loadout>>>;
 type Bag={kit?:Kit;copies?:WeaponCopies;finds?:WeaponFinds};
@@ -45,7 +45,7 @@ export function readLoadouts(raw:unknown,owned:readonly WeaponId[],bag:Bag):Load
     if(ring!==undefined&&!bag.kit?.items.some(i=>i.slot===ring&&!armorStyle(i.style)))continue;
     const skills=combatSlots(entry.skills);
     if(skills.length!==entry.skills.length||skills.some((id,i)=>entry.skills[i]!==id))continue;
-    out[key]=Object.freeze({...(tone&&{tone}),weapon,...(entry.base?{base:true as const}:{}),serial,armor,ring,skills:Object.freeze(skills)});
+    out[key]=Object.freeze({...readOffhand(weapon,entry.offhand),...(tone&&{tone}),weapon,...(entry.base?{base:true as const}:{}),serial,armor,ring,skills:Object.freeze(skills)});
   }
   if(out.A||out.B)return Object.freeze(out);
 }

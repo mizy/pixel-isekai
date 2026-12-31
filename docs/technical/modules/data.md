@@ -192,3 +192,7 @@ STUDIO 维护前置页与首领标识，ENDINGS 和 endingAvailable 维护结局
 ## 工厂预览调用
 
 garments 通过旧 KitStyle 查询独立衣裤 ID、槽位、配色和名称。工厂按 ID 归并，存档继续使用旧键。候选不得改写注册表。 [调用样例与反例](../../../tools/workbench/submissions.md)
+
+`townDisposition(id)` 从居民身份读取冻结的警戒职责、视野与谨慎参数。未指定的居民采用普通居民参数。角色贴图替换不影响判断。
+
+居民反应时间与停留时间使用模拟秒。巡逻、行商、酒客、普通居民复用同一套判断，参数通过 townDisposition 提供，独立仿真允许按实体配置。

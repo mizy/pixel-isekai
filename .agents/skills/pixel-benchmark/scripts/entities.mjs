@@ -134,3 +134,33 @@ for(const [i,[op,name]] of Object.entries([['spawn','批量创建'],['read','顺
     }
   }});
 }
+
+entities.push({
+  id:'ECS-009', title:'跨区实体组合、同时推进与快照恢复',scope:'无渲染实体仿真',
+  run({metrics}) {
+    const advance=f=>f.select({moving:true}).map(e=>({
+      id:e.id, position:{space:e.space,x:e.x+1,y:e.y},
+    }));
+    const observe=f=>f.select({watch:true}).map(e=>({
+      id:e.id,traits:{lastX:f.related(e.id,'partner').x},
+    }));
+    const rows=Array.from({length:10000},(_,i)=>({
+      id:'unit/'+i,space:i<5000?'east':'west',x:i%5000,y:0,
+      traits:{moving:true,watch:i%2===0},links:{partner:'unit/'+(i^1)},
+    }));
+    const sim=world.createEntitySimulation({tick:0,rows},[advance,observe]);
+    const start=performance.now();
+    for(let i=0;i<10;i++) sim.step(sim.read());
+    metrics.msPerTick=+( (performance.now()-start)/10 ).toFixed(2);
+    metrics.advanced=sim.read().rows.length;
+    const copy=world.createEntitySimulation(JSON.parse(JSON.stringify(sim.snapshot())),[observe,advance]);
+    try {
+      const next=sim.step(sim.read());
+      assert.deepEqual(copy.step(copy.read()).rows,next.rows);
+      assert.equal(next.get('unit/0').x,11);
+      assert.equal(next.get('unit/0').traits.lastX,11);
+      assert.deepEqual(next.nearby('unit/0',1,{}).map(e=>e.id),['unit/1']);
+      assert.equal(next.get('unit/9999').x,5010);
+    } finally {copy.dispose();sim.dispose()}
+  },
+});

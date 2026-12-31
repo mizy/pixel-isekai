@@ -31,7 +31,7 @@ function select(cell: number, pose: FramePose) {
     action = 'kick';
     t = pose.kick;
   } else if (action === 'strike') {
-    if (usesSingleSword(pose)) {
+    if (pose.swordMotion || usesSingleSword(pose)) {
       const stage = pose.stage === 2 ? 2 : pose.stage === 1 ? 1 : 0;
       return {
         key: pose.swordForm==='stumble' && dir==='right' && stage===0 ? 'right-stumble' : dir + '-cut' + stage,
@@ -59,7 +59,7 @@ function select(cell: number, pose: FramePose) {
 }
 
 // Sword tracks preserve bone order, including the contact frame.
-function sampleBone(clip: number[][][], at: number, bone: number) {
+function sampleBone(clip: NonNullable<FramePose['swordMotion']>['frames'], at: number, bone: number) {
   const index = Math.floor(at);
   const row = clip[index][bone],
     next = clip[index + 1]?.[bone];
@@ -77,7 +77,7 @@ export function productionPose(
 ) {
   const pick = select(cell, pose);
   if (!pick || !Number.isFinite(pick.t)) return;
-  const clip = clips[pick.key];
+  const clip = pick.cut && !pose.customClip && pose.swordMotion ? pose.swordMotion.frames : clips[pick.key];
   if (!clip) return;
   const at = pick.t * (clip.length - (pick.cut ? 1 : 0));
   const index = Math.min(clip.length - 1, Math.max(0, Math.floor(at)));

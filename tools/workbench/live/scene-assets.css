@@ -1,0 +1,76 @@
+#library > details > details {
+  margin-left: 12px;
+  border-left: 1px solid #34435a;
+  padding-left: 8px;
+}
+#library > details > details summary {
+  font-weight: 500;
+  padding: 7px 0;
+}
+#library button[data-source='batch'] {
+  padding: 5px 8px;
+}
+#library button[data-source='batch'] img {
+  flex: none;
+}
+#controls #sceneLayers input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: #88e3c6;
+}
+#sceneLayers button,
+#sceneLayers a {
+  margin: 0 10px 0 0;
+}
+#sceneLayers details {
+  margin-top: 4px;
+}
+#sceneLayers p {
+  font-size: 13px;
+  color: #acbfd9;
+  margin: 6px 0;
+}
+#sceneLayers label {
+  min-height: 40px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #19283e;
+}
+#sceneLayers select {
+  flex: 1;
+  min-width: 0;
+}
+#viewer:has(#scenePng, #layoutPng) #big {
+  width: min(100%, max(280px, calc((100dvh - 392px) * 1.588)));
+  margin: auto;
+}
+#viewer:has(#scenePng, #layoutPng) #facts {
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+#viewer:has(#scenePng, #layoutPng) #stage {
+  margin: 6px auto;
+}
+@media (max-height: 540px) {
+  body:has(#scenePng, #layoutPng) header {
+    height: 42px;
+  }
+  body:has(#scenePng, #layoutPng) h1 {
+    font-size: 18px;
+    margin: 5px 0;
+  }
+  body:has(#scenePng, #layoutPng) :is(aside, article) {
+    padding: 6px;
+  }
+  body:has(#scenePng, #layoutPng) #filter {
+    height: 34px;
+    padding: 4px;
+  }
+  #viewer:has(#scenePng, #layoutPng) #big {
+    width: min(100%, calc((100dvh - 145px) * 1.588));
+  }
+  #library > details > details {
+    margin-left: 4px;
+    padding-left: 2px;
+  }
+}

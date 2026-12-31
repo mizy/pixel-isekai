@@ -2,7 +2,7 @@ import { VALLEY, WORLD, type Monster, type InteriorId } from '../../data';
 import type { AtelierRoom, AtelierPreparedArt, createInteriorRoom, ValleyWorld } from '../../world';
 import type { DungeonState } from './rules';
 
-type InnVisit=Readonly<{id:InteriorId;data:ReturnType<typeof createInteriorRoom>;returnPos:Readonly<{x:number;y:number}>}>;
+type InnVisit=Readonly<{district?:ReturnType<typeof import('./district').createDistrict>;id:InteriorId;data:ReturnType<typeof createInteriorRoom>;returnPos:Readonly<{x:number;y:number}>}>;
 export type AreaId = InteriorId | 'world' | 'dungeon' | typeof VALLEY.id;
 export type ValleyVisit = {
   readonly data: ValleyWorld;
@@ -26,6 +26,12 @@ export function createActiveArea() {
     if(current.id!=='world')return false;
     current=Object.freeze({id,inn:Object.freeze({...visit,id})});
     return true;
+  }
+  function changeRoom(data:InnVisit['data'], district?:InnVisit['district']){
+    if(!('inn' in current))return;
+    const {id,inn}=current;
+    if(inn.district!==district)inn.district?.dispose();
+    current=Object.freeze({id,inn:Object.freeze({...inn,data,district})});
   }
   function enterDungeon(dungeon: DungeonState): boolean {
     if (current.id !== 'world') return false;
@@ -74,6 +80,7 @@ export function createActiveArea() {
   }
   function reset() {
     const previous = current;
+    if('inn' in previous)previous.inn.district?.dispose();
     current = first;
     if (previous.id === VALLEY.id) previous.valley.studio?.dispose();
     if (previous.id === VALLEY.id) previous.valley.data.surface?.disposeTerrain();
@@ -86,5 +93,5 @@ export function createActiveArea() {
       : current.id === VALLEY.id ? current.valley.studio?.room ?? current.valley.data.query : null;
     return Object.freeze({ width: dims?.width ?? WORLD, height: dims?.height ?? WORLD });
   }
-  return Object.freeze({ id, inn, enterInn, dungeon, valley, bounds, changeStudio, enterDungeon, enterValley, leaveKnight, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
+  return Object.freeze({ id, inn, changeRoom, enterInn, dungeon, valley, bounds, changeStudio, enterDungeon, enterValley, leaveKnight, enrollValleyMonster, canRestoreValleyBridge, restoreValleyBridge, leave, reset });
 }

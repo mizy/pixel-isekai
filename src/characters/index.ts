@@ -17,7 +17,7 @@ export { createActivitySchedule } from './behavior/scheduling/attention';
 export { createDecisionBatch } from './behavior/decisions/batch';
 export { monsterTurn } from './behavior/states/monster';
 export { monsterStride, type MonsterStep } from './behavior/actions/travel';
-export { npcDestination, npcTurn, npcStride, type NpcRoute } from './npcs/routine';
+export { onDuty, npcDestination, npcTurn, npcStride, type NpcRoute } from './npcs/routine';
 export { playerStep, playerStride } from './movement/step';
 export { remaining, playerTimers, type PlayerTimers } from './status/timers';
 export type { WalkingModifiers } from './attributes/speed';
@@ -27,3 +27,6 @@ export { createPlayerMotion, PLAYER_MOTION_FIELDS, type PlayerMotion } from './p
 export type { MonsterActions } from './monsters/actions';
 export { createGarden, isGardener } from './npcs/garden';
 export { createResidents } from './npcs/residents';
+export { residentIntent, visible as residentVisible, type ResidentMemory, type ResidentProfile } from './npcs/intent';
+export { stoneRetreat } from './npcs/tactics';
+export { companionKit,type CompanionProfile } from './npcs/kit';

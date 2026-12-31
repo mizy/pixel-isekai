@@ -50,3 +50,14 @@ export const townRoutes: Readonly<Partial<Record<string, Route>>> = Object.freez
 export function townWeather(hours: number) {
   return { rain: hours >= 14 && hours < 16, open: hours >= 7 && hours < 21 };
 }
+
+// Duty belongs to the resident, independent of clothing and sprite replacements.
+const watch = Object.freeze({vigilant:true,sight:112,caution:.1,reaction:.15,interest:.75});
+const civilian = Object.freeze({vigilant:false,sight:80,caution:.9,reaction:.3,interest:1.5});
+const merchant=Object.freeze({...civilian,caution:.7,interest:2.4});
+const visitor=Object.freeze({...civilian,caution:.65,reaction:.45,interest:1});
+export function townDisposition(id:string) {
+  if(id==='balo') return merchant;
+  if(id==='pip') return visitor;
+  return id==='bain'||id==='ranger'||id==='roland'?watch:civilian;
+}
