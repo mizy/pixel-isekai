@@ -1,0 +1,102 @@
+{
+  "scope": "asset-only",
+  "base": "06863c52719f89f3d2a28a53dfe2c805e10af88f",
+  "effects": [
+    {
+      "id": "frost-moon-cut",
+      "family": "sword",
+      "tier": "epic",
+      "duration": 480,
+      "parts": [
+        "glacial_crescent",
+        "violet_fractures"
+      ],
+      "project": "projects/frost-moon-cut/project.json",
+      "anchor": "nearHand",
+      "clip": "action_effect",
+      "loop": false,
+      "gradeEquipmentLoop": "Use compatible existing A-rarity-vfx equipment_loop separately",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "solar-silk-cut",
+      "family": "sword",
+      "tier": "legendary",
+      "duration": 560,
+      "parts": [
+        "gold_silk_arc",
+        "amber_comet_dust"
+      ],
+      "project": "projects/solar-silk-cut/project.json",
+      "anchor": "nearHand",
+      "clip": "action_effect",
+      "loop": false,
+      "gradeEquipmentLoop": "Use compatible existing A-rarity-vfx equipment_loop separately",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "wind-lilac-release",
+      "family": "bow",
+      "tier": "epic",
+      "duration": 520,
+      "parts": [
+        "windstream",
+        "lilac_star_motes"
+      ],
+      "project": "projects/wind-lilac-release/project.json",
+      "anchor": "nearHand",
+      "clip": "action_effect",
+      "loop": false,
+      "gradeEquipmentLoop": "Use compatible existing A-rarity-vfx equipment_loop separately",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "golden-echo-release",
+      "family": "bow",
+      "tier": "legendary",
+      "duration": 600,
+      "parts": [
+        "gold_feather_trail",
+        "gold_star_sparks"
+      ],
+      "project": "projects/golden-echo-release/project.json",
+      "anchor": "nearHand",
+      "clip": "action_effect",
+      "loop": false,
+      "gradeEquipmentLoop": "Use compatible existing A-rarity-vfx equipment_loop separately",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "petal-star-channel",
+      "family": "staff",
+      "tier": "epic",
+      "duration": 760,
+      "parts": [
+        "emerald_petals",
+        "purple_star_veil"
+      ],
+      "project": "projects/petal-star-channel/project.json",
+      "anchor": "tip",
+      "clip": "action_effect",
+      "loop": false,
+      "gradeEquipmentLoop": "Use compatible existing A-rarity-vfx equipment_loop separately",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "sun-bloom-channel",
+      "family": "staff",
+      "tier": "legendary",
+      "duration": 880,
+      "parts": [
+        "sun_blossom",
+        "floating_motes"
+      ],
+      "project": "projects/sun-bloom-channel/project.json",
+      "anchor": "tip",
+      "clip": "action_effect",
+      "loop": false,
+      "gradeEquipmentLoop": "Use compatible existing A-rarity-vfx equipment_loop separately",
+      "runtimeIntegrated": false
+    }
+  ]
+}

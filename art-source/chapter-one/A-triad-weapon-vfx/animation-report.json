@@ -1,0 +1,295 @@
+{
+  "frost-moon-cut": {
+    "family": "sword",
+    "tier": "epic",
+    "duration": 480,
+    "frames": 13,
+    "unique": 12,
+    "alphas": [
+      0,
+      105,
+      206,
+      256,
+      346,
+      359,
+      364,
+      358,
+      341,
+      330,
+      326,
+      53,
+      0
+    ],
+    "edge": 0,
+    "review": {
+      "frames": 12,
+      "flipped": 0,
+      "gripPx": 0,
+      "footPx": 0,
+      "eventFrames": 0
+    },
+    "expectedBlankEndpoints": [
+      {
+        "clip": "action_effect",
+        "tick": 0,
+        "code": "blank",
+        "part": "canvas"
+      }
+    ],
+    "parts": [
+      "glacial_crescent",
+      "violet_fractures"
+    ],
+    "project": "projects/frost-moon-cut/project.json",
+    "anchor": "nearHand",
+    "note": "visual attachment only; not registered or triggered in gameplay"
+  },
+  "solar-silk-cut": {
+    "family": "sword",
+    "tier": "legendary",
+    "duration": 560,
+    "frames": 15,
+    "unique": 14,
+    "alphas": [
+      0,
+      76,
+      187,
+      252,
+      314,
+      461,
+      462,
+      470,
+      472,
+      504,
+      501,
+      509,
+      477,
+      47,
+      0
+    ],
+    "edge": 0,
+    "review": {
+      "frames": 14,
+      "flipped": 0,
+      "gripPx": 0,
+      "footPx": 0,
+      "eventFrames": 0
+    },
+    "expectedBlankEndpoints": [
+      {
+        "clip": "action_effect",
+        "tick": 0,
+        "code": "blank",
+        "part": "canvas"
+      }
+    ],
+    "parts": [
+      "gold_silk_arc",
+      "amber_comet_dust"
+    ],
+    "project": "projects/solar-silk-cut/project.json",
+    "anchor": "nearHand",
+    "note": "visual attachment only; not registered or triggered in gameplay"
+  },
+  "wind-lilac-release": {
+    "family": "bow",
+    "tier": "epic",
+    "duration": 520,
+    "frames": 14,
+    "unique": 13,
+    "alphas": [
+      0,
+      17,
+      67,
+      92,
+      124,
+      217,
+      246,
+      261,
+      212,
+      207,
+      198,
+      155,
+      3,
+      0
+    ],
+    "edge": 0,
+    "review": {
+      "frames": 13,
+      "flipped": 0,
+      "gripPx": 0,
+      "footPx": 0,
+      "eventFrames": 0
+    },
+    "expectedBlankEndpoints": [
+      {
+        "clip": "action_effect",
+        "tick": 0,
+        "code": "blank",
+        "part": "canvas"
+      }
+    ],
+    "parts": [
+      "windstream",
+      "lilac_star_motes"
+    ],
+    "project": "projects/wind-lilac-release/project.json",
+    "anchor": "nearHand",
+    "note": "visual attachment only; not registered or triggered in gameplay"
+  },
+  "golden-echo-release": {
+    "family": "bow",
+    "tier": "legendary",
+    "duration": 600,
+    "frames": 16,
+    "unique": 15,
+    "alphas": [
+      0,
+      34,
+      96,
+      126,
+      150,
+      232,
+      341,
+      380,
+      386,
+      404,
+      417,
+      390,
+      375,
+      344,
+      50,
+      0
+    ],
+    "edge": 0,
+    "review": {
+      "frames": 15,
+      "flipped": 0,
+      "gripPx": 0,
+      "footPx": 0,
+      "eventFrames": 0
+    },
+    "expectedBlankEndpoints": [
+      {
+        "clip": "action_effect",
+        "tick": 0,
+        "code": "blank",
+        "part": "canvas"
+      }
+    ],
+    "parts": [
+      "gold_feather_trail",
+      "gold_star_sparks"
+    ],
+    "project": "projects/golden-echo-release/project.json",
+    "anchor": "nearHand",
+    "note": "visual attachment only; not registered or triggered in gameplay"
+  },
+  "petal-star-channel": {
+    "family": "staff",
+    "tier": "epic",
+    "duration": 760,
+    "frames": 20,
+    "unique": 19,
+    "alphas": [
+      0,
+      30,
+      143,
+      265,
+      319,
+      337,
+      370,
+      479,
+      588,
+      621,
+      649,
+      709,
+      786,
+      815,
+      829,
+      837,
+      787,
+      685,
+      0,
+      0
+    ],
+    "edge": 0,
+    "review": {
+      "frames": 19,
+      "flipped": 0,
+      "gripPx": 0,
+      "footPx": 0,
+      "eventFrames": 0
+    },
+    "expectedBlankEndpoints": [
+      {
+        "clip": "action_effect",
+        "tick": 0,
+        "code": "blank",
+        "part": "canvas"
+      }
+    ],
+    "parts": [
+      "emerald_petals",
+      "purple_star_veil"
+    ],
+    "project": "projects/petal-star-channel/project.json",
+    "anchor": "tip",
+    "note": "visual attachment only; not registered or triggered in gameplay"
+  },
+  "sun-bloom-channel": {
+    "family": "staff",
+    "tier": "legendary",
+    "duration": 880,
+    "frames": 23,
+    "unique": 22,
+    "alphas": [
+      0,
+      4,
+      77,
+      139,
+      191,
+      208,
+      258,
+      342,
+      499,
+      648,
+      696,
+      724,
+      770,
+      821,
+      842,
+      871,
+      884,
+      877,
+      865,
+      807,
+      686,
+      0,
+      0
+    ],
+    "edge": 0,
+    "review": {
+      "frames": 22,
+      "flipped": 0,
+      "gripPx": 0,
+      "footPx": 0,
+      "eventFrames": 0
+    },
+    "expectedBlankEndpoints": [
+      {
+        "clip": "action_effect",
+        "tick": 0,
+        "code": "blank",
+        "part": "canvas"
+      }
+    ],
+    "parts": [
+      "sun_blossom",
+      "floating_motes"
+    ],
+    "project": "projects/sun-bloom-channel/project.json",
+    "anchor": "tip",
+    "note": "visual attachment only; not registered or triggered in gameplay"
+  }
+}
