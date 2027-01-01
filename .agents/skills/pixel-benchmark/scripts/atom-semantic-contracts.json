@@ -418,6 +418,78 @@
           268.06033560000003
         ]
       }
+    },
+    {
+      "target": "hair/dot-lily-hair",
+      "actor": "lily",
+      "face": "dot-lily-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.3,
+          0.555,
+          0.1,
+          0.06
+        ],
+        "rightEye": [
+          0.705,
+          0.555,
+          0.1,
+          0.06
+        ],
+        "mouth": [
+          0.5,
+          0.82,
+          0.115,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Independent clear-eyed source region; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -131.67240979999997,
+          -291.17241,
+          269.3793096,
+          303.7672928
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-nico-hair",
+      "actor": "nico",
+      "face": "dot-nico-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.3,
+          0.57,
+          0.1,
+          0.065
+        ],
+        "rightEye": [
+          0.7,
+          0.57,
+          0.1,
+          0.065
+        ],
+        "mouth": [
+          0.505,
+          0.82,
+          0.115,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Independent clear-eyed source region; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -133.940381,
+          -311.24138,
+          273.915252,
+          352.56694480000004
+        ]
+      }
     }
   ]
 }

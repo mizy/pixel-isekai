@@ -1,0 +1,704 @@
+{
+  "schema": "portrait-placement-diagnostic-v1",
+  "rows": [
+    {
+      "id": "lily",
+      "sourceBlob": "31ef019650f9c55779c30bef24e7453858cb01b1",
+      "samples": [
+        {
+          "elapsed": 0.018,
+          "opening": 0.12074112000000001,
+          "status": "OBSERVED",
+          "review": [],
+          "unmeasured": [],
+          "changed": 449,
+          "faceChanged": 449,
+          "insideAllowed": 449,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 143,
+              "changed": 49,
+              "coverage": 0.3427
+            },
+            "mouthCenter": {
+              "pixels": 156,
+              "changed": 96,
+              "coverage": 0.6154
+            },
+            "rightSmileCorner": {
+              "pixels": 135,
+              "changed": 48,
+              "coverage": 0.3556
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 5440,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 720,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1365,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.3188,
+            125.7051,
+            161.694,
+            170.3852
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "elapsed": 0.075,
+          "opening": 0.5790200000000001,
+          "status": "OBSERVED",
+          "review": [],
+          "unmeasured": [],
+          "changed": 475,
+          "faceChanged": 475,
+          "insideAllowed": 475,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 143,
+              "changed": 49,
+              "coverage": 0.3427
+            },
+            "mouthCenter": {
+              "pixels": 156,
+              "changed": 108,
+              "coverage": 0.6923
+            },
+            "rightSmileCorner": {
+              "pixels": 135,
+              "changed": 48,
+              "coverage": 0.3556
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 5440,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 720,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1365,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.3188,
+            125.7051,
+            161.694,
+            170.3852
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "elapsed": 0.09,
+          "opening": 0.3659552000000001,
+          "status": "OBSERVED",
+          "review": [],
+          "unmeasured": [],
+          "changed": 459,
+          "faceChanged": 459,
+          "insideAllowed": 459,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 143,
+              "changed": 49,
+              "coverage": 0.3427
+            },
+            "mouthCenter": {
+              "pixels": 156,
+              "changed": 96,
+              "coverage": 0.6154
+            },
+            "rightSmileCorner": {
+              "pixels": 135,
+              "changed": 48,
+              "coverage": 0.3556
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 5440,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 720,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1365,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.3188,
+            125.7051,
+            161.694,
+            170.3852
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        }
+      ],
+      "negatives": [
+        {
+          "kind": "narrow",
+          "applied": true,
+          "expected": "REVIEW",
+          "matched": true,
+          "status": "REVIEW",
+          "review": [
+            "missing-mouth-coverage:leftSmileCorner",
+            "missing-mouth-coverage:rightSmileCorner"
+          ],
+          "unmeasured": [],
+          "changed": 104,
+          "faceChanged": 104,
+          "insideAllowed": 104,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 143,
+              "changed": 0,
+              "coverage": 0
+            },
+            "mouthCenter": {
+              "pixels": 156,
+              "changed": 84,
+              "coverage": 0.5385
+            },
+            "rightSmileCorner": {
+              "pixels": 135,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 5440,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 720,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1365,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            93.0671,
+            106.468,
+            162.321,
+            167.9477
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "kind": "wide",
+          "applied": true,
+          "expected": "REVIEW",
+          "matched": true,
+          "status": "REVIEW",
+          "review": [
+            "speech-changes-outside-mouth"
+          ],
+          "unmeasured": [],
+          "changed": 663,
+          "faceChanged": 663,
+          "insideAllowed": 493,
+          "outsideAllowed": 170,
+          "leakage": 0.2564,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 143,
+              "changed": 49,
+              "coverage": 0.3427
+            },
+            "mouthCenter": {
+              "pixels": 156,
+              "changed": 108,
+              "coverage": 0.6923
+            },
+            "rightSmileCorner": {
+              "pixels": 135,
+              "changed": 51,
+              "coverage": 0.3778
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 5440,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 720,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1365,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.3188,
+            125.7051,
+            161.3975,
+            170.406
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "kind": "shifted",
+          "applied": true,
+          "expected": "REVIEW",
+          "matched": true,
+          "status": "REVIEW",
+          "review": [
+            "missing-mouth-coverage:leftSmileCorner",
+            "speech-changes-outside-mouth"
+          ],
+          "unmeasured": [],
+          "changed": 327,
+          "faceChanged": 327,
+          "insideAllowed": 303,
+          "outsideAllowed": 24,
+          "leakage": 0.0734,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 143,
+              "changed": 0,
+              "coverage": 0
+            },
+            "mouthCenter": {
+              "pixels": 156,
+              "changed": 34,
+              "coverage": 0.2179
+            },
+            "rightSmileCorner": {
+              "pixels": 135,
+              "changed": 77,
+              "coverage": 0.5704
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 5440,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 720,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1365,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            99.7621,
+            132.4164,
+            161.3975,
+            169.4773
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        }
+      ],
+      "pause": 0,
+      "blinkPass": true,
+      "status": "OBSERVED"
+    },
+    {
+      "id": "nico",
+      "sourceBlob": "632422f9bb9b015c69540a76d8f8859d55382127",
+      "samples": [
+        {
+          "elapsed": 0.018,
+          "opening": 0.12074112000000001,
+          "status": "OBSERVED",
+          "review": [],
+          "unmeasured": [],
+          "changed": 385,
+          "faceChanged": 385,
+          "insideAllowed": 385,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 132,
+              "changed": 36,
+              "coverage": 0.2727
+            },
+            "mouthCenter": {
+              "pixels": 132,
+              "changed": 113,
+              "coverage": 0.8561
+            },
+            "rightSmileCorner": {
+              "pixels": 116,
+              "changed": 24,
+              "coverage": 0.2069
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 4890,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 646,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1332,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.9242,
+            123.7266,
+            157.8282,
+            170.5133
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "elapsed": 0.075,
+          "opening": 0.5790200000000001,
+          "status": "OBSERVED",
+          "review": [],
+          "unmeasured": [],
+          "changed": 437,
+          "faceChanged": 437,
+          "insideAllowed": 437,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 132,
+              "changed": 36,
+              "coverage": 0.2727
+            },
+            "mouthCenter": {
+              "pixels": 132,
+              "changed": 127,
+              "coverage": 0.9621
+            },
+            "rightSmileCorner": {
+              "pixels": 116,
+              "changed": 24,
+              "coverage": 0.2069
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 4890,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 646,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1332,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.9242,
+            123.7266,
+            157.8282,
+            170.5133
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "elapsed": 0.09,
+          "opening": 0.3659552000000001,
+          "status": "OBSERVED",
+          "review": [],
+          "unmeasured": [],
+          "changed": 412,
+          "faceChanged": 412,
+          "insideAllowed": 412,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 132,
+              "changed": 36,
+              "coverage": 0.2727
+            },
+            "mouthCenter": {
+              "pixels": 132,
+              "changed": 124,
+              "coverage": 0.9394
+            },
+            "rightSmileCorner": {
+              "pixels": 116,
+              "changed": 24,
+              "coverage": 0.2069
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 4890,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 646,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1332,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.9242,
+            123.7266,
+            157.8282,
+            170.5133
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        }
+      ],
+      "negatives": [
+        {
+          "kind": "narrow",
+          "applied": true,
+          "expected": "REVIEW",
+          "matched": true,
+          "status": "REVIEW",
+          "review": [
+            "missing-mouth-coverage:leftSmileCorner",
+            "missing-mouth-coverage:rightSmileCorner"
+          ],
+          "unmeasured": [],
+          "changed": 86,
+          "faceChanged": 86,
+          "insideAllowed": 86,
+          "outsideAllowed": 0,
+          "leakage": 0,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 132,
+              "changed": 0,
+              "coverage": 0
+            },
+            "mouthCenter": {
+              "pixels": 132,
+              "changed": 74,
+              "coverage": 0.5606
+            },
+            "rightSmileCorner": {
+              "pixels": 116,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 4890,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 646,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1332,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            95.4502,
+            106.9316,
+            162.0346,
+            167.9642
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "kind": "wide",
+          "applied": true,
+          "expected": "REVIEW",
+          "matched": true,
+          "status": "REVIEW",
+          "review": [
+            "speech-changes-outside-mouth"
+          ],
+          "unmeasured": [],
+          "changed": 662,
+          "faceChanged": 662,
+          "insideAllowed": 463,
+          "outsideAllowed": 199,
+          "leakage": 0.3006,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 132,
+              "changed": 36,
+              "coverage": 0.2727
+            },
+            "mouthCenter": {
+              "pixels": 132,
+              "changed": 127,
+              "coverage": 0.9621
+            },
+            "rightSmileCorner": {
+              "pixels": 116,
+              "changed": 24,
+              "coverage": 0.2069
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 4890,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 646,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1332,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            76.9242,
+            123.7266,
+            157.8282,
+            170.5682
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        },
+        {
+          "kind": "shifted",
+          "applied": true,
+          "expected": "REVIEW",
+          "matched": true,
+          "status": "REVIEW",
+          "review": [
+            "missing-mouth-coverage:leftSmileCorner",
+            "speech-changes-outside-mouth"
+          ],
+          "unmeasured": [],
+          "changed": 239,
+          "faceChanged": 239,
+          "insideAllowed": 215,
+          "outsideAllowed": 24,
+          "leakage": 0.1004,
+          "targets": {
+            "leftSmileCorner": {
+              "pixels": 132,
+              "changed": 0,
+              "coverage": 0
+            },
+            "mouthCenter": {
+              "pixels": 132,
+              "changed": 23,
+              "coverage": 0.1742
+            },
+            "rightSmileCorner": {
+              "pixels": 116,
+              "changed": 61,
+              "coverage": 0.5259
+            }
+          },
+          "protected": {
+            "eyes": {
+              "pixels": 4890,
+              "changed": 0,
+              "coverage": 0
+            },
+            "nose": {
+              "pixels": 646,
+              "changed": 0,
+              "coverage": 0
+            },
+            "chin": {
+              "pixels": 1332,
+              "changed": 0,
+              "coverage": 0
+            }
+          },
+          "changedSourceExtent": [
+            100.7524,
+            132.5597,
+            161.2087,
+            169.5722
+          ],
+          "pixelDelta": 6,
+          "note": "Diagnostic candidate measurement, not a formal score or release gate. OBSERVED does not certify aesthetics."
+        }
+      ],
+      "pause": 0,
+      "blinkPass": true,
+      "status": "OBSERVED"
+    }
+  ],
+  "note": "Actual native renderer; fixed source-annotated regions, neutral and multiple speaking phases, optional native anchor probes. Review only; old portrait receipt and six-axis formal score untouched."
+}

@@ -1,0 +1,462 @@
+{
+  "actors": [
+    {
+      "id": "lily",
+      "body": "female",
+      "originalSlots": {
+        "hair": "mira",
+        "coat": "dot-lily-coat",
+        "skirt": "dot-lily-skirt",
+        "socks": "navy",
+        "shoes": "dot-reuse-moon-boots"
+      },
+      "candidateSlots": {
+        "hair": "dot-lily-hair",
+        "coat": "dot-lily-coat",
+        "skirt": "dot-lily-skirt",
+        "socks": "navy",
+        "shoes": "dot-reuse-moon-boots",
+        "face": "dot-lily-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    },
+    {
+      "id": "nico",
+      "body": "female",
+      "originalSlots": {
+        "hair": "bob",
+        "coat": "dot-reuse-trail-vest",
+        "skirt": "dot-reuse-trail-skirt",
+        "socks": "navy",
+        "shoes": "dot-reuse-trail-boots"
+      },
+      "candidateSlots": {
+        "hair": "dot-nico-hair",
+        "coat": "dot-reuse-trail-vest",
+        "skirt": "dot-reuse-trail-skirt",
+        "socks": "navy",
+        "shoes": "dot-reuse-trail-boots",
+        "face": "dot-nico-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    }
+  ],
+  "frames": 480,
+  "castUnchanged": true
+}
