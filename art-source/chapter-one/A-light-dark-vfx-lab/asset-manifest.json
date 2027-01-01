@@ -1,0 +1,163 @@
+{
+  "items": [
+    {
+      "id": "holy-shaft",
+      "source": "source/light-dark-atlas.png",
+      "sourceSha": "89393f786ccf594d6f1fdf9dfda42a6fe77cc955533e949d995642b5cae6323a",
+      "sourceRect": [
+        96,
+        13,
+        420,
+        554
+      ],
+      "sourceSize": [
+        324,
+        541
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/holy-shaft-raw.png",
+      "texture": "textures/holy-shaft-4x.png",
+      "density": "direct original resample"
+    },
+    {
+      "id": "shadow-void",
+      "source": "source/light-dark-atlas.png",
+      "sourceSha": "89393f786ccf594d6f1fdf9dfda42a6fe77cc955533e949d995642b5cae6323a",
+      "sourceRect": [
+        521,
+        21,
+        1008,
+        508
+      ],
+      "sourceSize": [
+        487,
+        487
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/shadow-void-raw.png",
+      "texture": "textures/shadow-void-4x.png",
+      "density": "direct original resample"
+    },
+    {
+      "id": "prism-star",
+      "source": "source/light-dark-atlas.png",
+      "sourceSha": "89393f786ccf594d6f1fdf9dfda42a6fe77cc955533e949d995642b5cae6323a",
+      "sourceRect": [
+        96,
+        569,
+        409,
+        1026
+      ],
+      "sourceSize": [
+        313,
+        457
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/prism-star-raw.png",
+      "texture": "textures/prism-star-4x.png",
+      "density": "direct original resample"
+    },
+    {
+      "id": "shadow-strand",
+      "source": "source/light-dark-atlas.png",
+      "sourceSha": "89393f786ccf594d6f1fdf9dfda42a6fe77cc955533e949d995642b5cae6323a",
+      "sourceRect": [
+        549,
+        511,
+        963,
+        1074
+      ],
+      "sourceSize": [
+        414,
+        563
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/shadow-strand-raw.png",
+      "texture": "textures/shadow-strand-4x.png",
+      "density": "direct original resample"
+    },
+    {
+      "id": "holy-spark",
+      "source": "source/light-dark-atlas.png",
+      "sourceSha": "89393f786ccf594d6f1fdf9dfda42a6fe77cc955533e949d995642b5cae6323a",
+      "sourceRect": [
+        87,
+        1071,
+        418,
+        1486
+      ],
+      "sourceSize": [
+        331,
+        415
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/holy-spark-raw.png",
+      "texture": "textures/holy-spark-4x.png",
+      "density": "direct original resample"
+    },
+    {
+      "id": "obsidian-chip",
+      "source": "source/light-dark-atlas.png",
+      "sourceSha": "89393f786ccf594d6f1fdf9dfda42a6fe77cc955533e949d995642b5cae6323a",
+      "sourceRect": [
+        622,
+        1068,
+        895,
+        1476
+      ],
+      "sourceSize": [
+        273,
+        408
+      ],
+      "pivot": [
+        128,
+        128
+      ],
+      "raw": "textures/obsidian-chip-raw.png",
+      "texture": "textures/obsidian-chip-4x.png",
+      "density": "direct original resample"
+    }
+  ],
+  "effects": [
+    {
+      "id": "holy-descent",
+      "name": "圣辉垂临",
+      "kind": "方向光波与接触辉光",
+      "duration": 1480,
+      "anchor": [
+        192,
+        246
+      ],
+      "mode": "directional textured light pulse travelling top to bottom; contact glint delayed; phased independent spark and prism particles",
+      "usage": "光系净化、祝福、审判落点"
+    },
+    {
+      "id": "shadow-rift",
+      "name": "幽影吞蚀",
+      "kind": "真实向心输运与暗核",
+      "duration": 1480,
+      "anchor": [
+        192,
+        200
+      ],
+      "mode": "prescribed inward vortical flow and staged texture injection; dark core negative space; individual inward fragments",
+      "usage": "暗系收束、侵蚀、虚空触点"
+    }
+  ],
+  "scope": "visual assets only"
+}
