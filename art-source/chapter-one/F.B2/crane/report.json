@@ -1,0 +1,697 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "id": "paper_crane",
+  "origin": {
+    "original": "public/assets/monsters/rigs/paper_crane-66e33f1c077d.png",
+    "originalSha256": "66e33f1c077ddd195040e271c2a1e668d3f7efcde4b3ecf9c0bfc65d733f527f",
+    "originalSize": [
+      336,
+      294
+    ],
+    "source": "diagonal-original.png",
+    "sourceSha256": "d0e0dfd45a45bfcc5e551d0d6a85315d6cf857598a79bb4df771d1f324ce624e",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "originalPixelsChanged": 0,
+    "parts": [
+      {
+        "id": "se_body",
+        "sourceCrop": [
+          142,
+          106,
+          377,
+          434
+        ],
+        "threshold": 95,
+        "renderSize": [
+          38,
+          40
+        ],
+        "pivot": {
+          "x": 0,
+          "y": 294,
+          "width": 42,
+          "height": 44,
+          "pivotX": 21,
+          "pivotY": 23.2
+        },
+        "connectedPixels": 40037
+      },
+      {
+        "id": "ne_body",
+        "sourceCrop": [
+          617,
+          184,
+          945,
+          347
+        ],
+        "threshold": 95,
+        "renderSize": [
+          40,
+          32
+        ],
+        "pivot": {
+          "x": 76,
+          "y": 294,
+          "width": 44,
+          "height": 36,
+          "pivotX": 22,
+          "pivotY": 19.28
+        },
+        "connectedPixels": 32411
+      },
+      {
+        "id": "se_neck",
+        "sourceCrop": [
+          1215,
+          93,
+          1343,
+          429
+        ],
+        "threshold": 95,
+        "renderSize": [
+          20,
+          43
+        ],
+        "pivot": {
+          "x": 152,
+          "y": 294,
+          "width": 24,
+          "height": 47,
+          "pivotX": 10.4,
+          "pivotY": 39.84
+        },
+        "connectedPixels": 22113
+      },
+      {
+        "id": "ne_neck",
+        "sourceCrop": [
+          225,
+          579,
+          342,
+          924
+        ],
+        "threshold": 95,
+        "renderSize": [
+          20,
+          42
+        ],
+        "pivot": {
+          "x": 228,
+          "y": 294,
+          "width": 24,
+          "height": 46,
+          "pivotX": 10.4,
+          "pivotY": 38.96
+        },
+        "connectedPixels": 18138
+      },
+      {
+        "id": "se_tail",
+        "sourceCrop": [
+          716,
+          644,
+          819,
+          848
+        ],
+        "threshold": 95,
+        "renderSize": [
+          14,
+          21
+        ],
+        "pivot": {
+          "x": 0,
+          "y": 370,
+          "width": 18,
+          "height": 25,
+          "pivotX": 8.72,
+          "pivotY": 20.06
+        },
+        "connectedPixels": 11128
+      },
+      {
+        "id": "ne_tail",
+        "sourceCrop": [
+          1189,
+          691,
+          1359,
+          840
+        ],
+        "threshold": 95,
+        "renderSize": [
+          20,
+          18
+        ],
+        "pivot": {
+          "x": 76,
+          "y": 370,
+          "width": 24,
+          "height": 22,
+          "pivotX": 16,
+          "pivotY": 16.76
+        },
+        "connectedPixels": 10198
+      }
+    ]
+  },
+  "cardinalChanges": 0,
+  "originalHashes": {
+    "idle": "69b05821ef64cc85f35781f9c4c2a0d99400dde73bacf7eefc152de78749eed3",
+    "walk": "44dae1858209499dbba7b86fcbd6edd76f7f01cc13191d19eac8f01447248182",
+    "windup": "2553b4bbf4c4c6cd30fd4ff34118e1fd3c67cf30142205cf3244efbd4e98ca43",
+    "attack": "82dc9df756ba46c05700ef469ff13dca81f3dda4ed44e1db61f90f24466d46df",
+    "hurt": "415de19b6e20329d7d738b8a0a4ef258c28f6276aa016c988abe0055c22a63ee",
+    "death": "aafac6737c9850887375a7c2b7c9010bf717ddfa17fab3a572eda690ed20c172",
+    "glide_turn": "f8c8aec9c121d43d92ac8293c6b8b90a1c6e8c4edd2ebf812f937d60811139b8"
+  },
+  "priority": {
+    "idle": "idle",
+    "attack": "attack",
+    "hurt": "hurt"
+  },
+  "takes": {
+    "down": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          15.29021438707807,
+          15.401794393261547
+        ],
+        "turnRadians": [
+          -0.033196162372932145,
+          0.034714598822167216
+        ],
+        "start": "315d406bf02a535513d8822705d9988d6477813df0ef914651600bea4bcb62ce",
+        "middle": "896aa0b4c5f1b2de76055a2e2b1e967f81fcb8a1d3ddcbb5d4172cb5584cd49d"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          15.36583715337663,
+          15.4
+        ],
+        "turnRadians": [
+          -0.061086523819801536,
+          0.12217304763960307
+        ],
+        "start": "6b26280945d332ce499b128914e5ca2c96a651ee82475b6ec0385bcbbd1dcacd",
+        "middle": "9340d88633d4b697cbb86f7295e5517619e4328cb470da2be6a4c3d3f8abd816"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          13.985892149769004,
+          15.401901528473973
+        ],
+        "turnRadians": [
+          -0.1641670844520598,
+          0.16416708445205982
+        ],
+        "start": "6b26280945d332ce499b128914e5ca2c96a651ee82475b6ec0385bcbbd1dcacd",
+        "middle": "4c1a6a5b686a34c0bfd6256ffe0bf3256e1ecfc05470daf96aca90cc2c5ce8f0"
+      }
+    },
+    "se": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          12.631317359025063,
+          12.731571509280755
+        ],
+        "turnRadians": [
+          0.07152359274672762,
+          0.139434353941827
+        ],
+        "start": "84f979595e983f5bfbe09f68fa7029ab04eeb0602775b4f1b5e48382f8682ab6",
+        "middle": "022fcce844c9becf9ce7b4f850bf4cde8e9d87907be8077aa1f545dd9e279f74"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          12.334970682450772,
+          12.907211687381771
+        ],
+        "turnRadians": [
+          0.043633231299858244,
+          0.22689280275926285
+        ],
+        "start": "8c61d495559244bc0206a28d4edcdcfae167c2ae632704a4134851eb75b14879",
+        "middle": "bd20b91003c4444de5e06a47b60d293d91b10c6390b9dbaedabd9e3110cc847f"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          11.105261244220962,
+          12.944371582011776
+        ],
+        "turnRadians": [
+          -0.05944732933240002,
+          0.2688868395717196
+        ],
+        "start": "8c61d495559244bc0206a28d4edcdcfae167c2ae632704a4134851eb75b14879",
+        "middle": "3a5b539e24296bdf1f70f93accadbd8528d2da426180025781206fd5d27cd711"
+      }
+    },
+    "right": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          10.690059744006405,
+          11.58256529360103
+        ],
+        "turnRadians": [
+          0.03661700770684103,
+          0.10452776890194039
+        ],
+        "start": "857c5d70677ea42133361b29131b4c0925618cf7829a9b52f8179c6d5428d1a1",
+        "middle": "ccb240f1d7691df0843f95416c28a18010ecbdfc1d457c7fd5df3e602bf5518d"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          11.17843196030387,
+          11.20136861491254
+        ],
+        "turnRadians": [
+          0.008726646259971646,
+          0.19198621771937624
+        ],
+        "start": "140e82be0a6dcc56276b68cc1edde32e9bc2b4d6bf80234a77c90b5111414a7f",
+        "middle": "d8e920eb68717e468dbd42297f16199b977350ad90668dea54eeffa1410c7932"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          7.479287138035324,
+          12.6874314908942
+        ],
+        "turnRadians": [
+          -0.0943539143722866,
+          0.233980254531833
+        ],
+        "start": "140e82be0a6dcc56276b68cc1edde32e9bc2b4d6bf80234a77c90b5111414a7f",
+        "middle": "9d179ccb028fb238b73e4e6cb741b41ab5a67204970da299ce27d98e10f6b4f9"
+      }
+    },
+    "ne": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          12.728082950058681,
+          12.991514049167003
+        ],
+        "turnRadians": [
+          -0.1379159174925919,
+          -0.07000515629749256
+        ],
+        "start": "078c5be59ed61744b761178d71c800f21044cfc05128ea64eeb12b995d13da9c",
+        "middle": "0637729b64b0fa7bc03ac8ec1b0424c0f97feea3f2b2b74566719c6f327776f3"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          12.754681607109578,
+          13.247151561514215
+        ],
+        "turnRadians": [
+          -0.16580627893946132,
+          0.017453292519943292
+        ],
+        "start": "eaa65881c00d7fb287cdbdd3ce0baa23f97e1bfbd673ec347e88914f862ef77c",
+        "middle": "e37cf7c8453adb0ba2cb4904cec8cf70201a118f534a8d763f6e14c561998fd2"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          11.620351923565192,
+          13.155001541821017
+        ],
+        "turnRadians": [
+          -0.20095563221224658,
+          -0.008483878027072986
+        ],
+        "start": "eaa65881c00d7fb287cdbdd3ce0baa23f97e1bfbd673ec347e88914f862ef77c",
+        "middle": "89440a4d49718026019f3b87c2e99f3ce9f96938ba639abea606cd10b06af532"
+      }
+    },
+    "up": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          15.29021438707807,
+          15.401794393261547
+        ],
+        "turnRadians": [
+          -0.033196162372932145,
+          0.034714598822167216
+        ],
+        "start": "9d0704980a44276c38d1a86f760eb77ea90ff314cdbb7c53cf8c47b912673573",
+        "middle": "216e76091510327bae7f1e9edc11a3f98ebd236b648788944adc34ee98915ae9"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          15.36583715337663,
+          15.4
+        ],
+        "turnRadians": [
+          -0.061086523819801536,
+          0.12217304763960307
+        ],
+        "start": "aa3f23860357592d2191f59a182013ff1f17d8e32654d90d3b14a6564835a04b",
+        "middle": "08a854114cde680938348c23b94b9be8362ce367b0086d20f06e484e29362b06"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          13.985892149769004,
+          15.401901528473973
+        ],
+        "turnRadians": [
+          -0.0962358770925868,
+          0.0962358770925868
+        ],
+        "start": "aa3f23860357592d2191f59a182013ff1f17d8e32654d90d3b14a6564835a04b",
+        "middle": "bf28d695770bad1c22832e977f7d335432e48ec0485118e249522066e101f328"
+      }
+    },
+    "nw": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          12.83573029522226,
+          12.93298489391058
+        ],
+        "turnRadians": [
+          0.07152359274672762,
+          0.139434353941827
+        ],
+        "start": "cac910a60aff4318fd34b9a00888ea9f6f708b6664cdf534413ae60fe3e59b0a",
+        "middle": "3bcf717921fc72daedede8088470834684075894e0c0faf445f374745231d0fa"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          12.563350085429759,
+          13.096872959109934
+        ],
+        "turnRadians": [
+          0.043633231299858244,
+          0.22689280275926285
+        ],
+        "start": "38a8e3b791c3f4fe6ad45c617b0648b342d2c15bd92c51c4919651ec777ba191",
+        "middle": "9d101feee7f8ea2a7f8bf39a4c7e3e17b7d80737659db4d832d7ee6d7ad5db83"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          11.620351923565192,
+          13.155001541821017
+        ],
+        "turnRadians": [
+          0.008483878027072986,
+          0.20095563221224658
+        ],
+        "start": "38a8e3b791c3f4fe6ad45c617b0648b342d2c15bd92c51c4919651ec777ba191",
+        "middle": "71f5b748ef787f1b01018f4091e3d3b5347c609d2520f14ebdd318ab7c09f7d4"
+      }
+    },
+    "left": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          10.690059744006405,
+          11.58256529360103
+        ],
+        "turnRadians": [
+          -0.10452776890194039,
+          -0.03661700770684103
+        ],
+        "start": "8b6acde915b4b0eaae164085ec2eafa4e9c457493ebd2a36fc76d3dc10062265",
+        "middle": "af5ab4f496c2ffcb99121a899d12bc9a50bc3c2b73e4273d38cc8b2a316763c6"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          11.17843196030387,
+          11.20136861491254
+        ],
+        "turnRadians": [
+          -0.19198621771937624,
+          -0.008726646259971646
+        ],
+        "start": "046b7cd079d311481168e65449d1ab6bb018bed9f13003613f7bc159dcb179f1",
+        "middle": "cdac808b4d9a9e5069745dc18cda127a59fe542fb8bf38a2153bc79f49bc310c"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          7.479287138035324,
+          12.6874314908942
+        ],
+        "turnRadians": [
+          -0.233980254531833,
+          0.0943539143722866
+        ],
+        "start": "046b7cd079d311481168e65449d1ab6bb018bed9f13003613f7bc159dcb179f1",
+        "middle": "b47726a02618a01096402fe10f84734cf1b76b9e4d58b040b5ec0e58f04fbb06"
+      }
+    },
+    "sw": {
+      "idle": {
+        "count": 16,
+        "fps": 20,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10.428,
+          -9.552
+        ],
+        "wingSpan": [
+          12.473902571180172,
+          12.833907319662552
+        ],
+        "turnRadians": [
+          -0.1379159174925919,
+          -0.07000515629749256
+        ],
+        "start": "8e00718878e711b321c730070493ca9e074cba3af6ceb081967a1c4c2a73c204",
+        "middle": "9cd8f563a349a2f00bb90ad6f589bd66ec8585ae95d56d2450e5b7694360ba0f"
+      },
+      "glide_turn": {
+        "count": 17,
+        "fps": 28,
+        "unique": 15,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -10,
+          -10
+        ],
+        "wingSpan": [
+          12.53888210475881,
+          13.070996053533545
+        ],
+        "turnRadians": [
+          -0.16580627893946132,
+          0.017453292519943292
+        ],
+        "start": "01ecf2ff6c494902a0761963e937ec9e919d68fd7160ca84ced25af2d07e4159",
+        "middle": "3e3f5554dcaba61f8617997ec361389b9fbabefe85edd885a5a753fdb81f1e3e"
+      },
+      "hover_turn": {
+        "count": 60,
+        "fps": 30,
+        "unique": 59,
+        "root": 0,
+        "rootX": 0,
+        "bodyRange": [
+          -11.399295165729699,
+          -10
+        ],
+        "wingSpan": [
+          11.105261244220962,
+          12.944371582011776
+        ],
+        "turnRadians": [
+          -0.2688868395717196,
+          0.05944732933240002
+        ],
+        "start": "01ecf2ff6c494902a0761963e937ec9e919d68fd7160ca84ced25af2d07e4159",
+        "middle": "e4b658a3a0e44d2de8536de5ee36b8003bf51b78eed1e28f04766ce1059e1786"
+      }
+    }
+  },
+  "scope": "Actual eight independent projection hover-turn candidate, fixed ground and airborne body, existing flight/turn and attack unchanged. No state or AI integration."
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "checks": [
+      {
+        "clip": "idle",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "crash_stop",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "root_ground",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "hoof_scrape",
+        "directions": 8,
+        "step": true
+      }
+    ],
+    "slow": 2,
+    "full": 11,
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "checks": [
+      {
+        "clip": "idle",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "crash_stop",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "root_ground",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "hoof_scrape",
+        "directions": 8,
+        "step": true
+      }
+    ],
+    "slow": 3,
+    "full": 14,
+    "errors": []
+  }
+]

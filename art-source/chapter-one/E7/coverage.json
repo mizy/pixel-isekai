@@ -1,0 +1,136 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "coverage": [
+    {
+      "id": "camp_north",
+      "point": [
+        171,
+        99
+      ],
+      "surface": 5,
+      "originalCollision": false,
+      "material": false,
+      "hearth": false,
+      "existingReward": {
+        "coin": 2
+      },
+      "heal": true,
+      "cooldownHours": 2,
+      "visualOnly": true
+    },
+    {
+      "id": "camp_west",
+      "point": [
+        96,
+        80
+      ],
+      "surface": 4,
+      "originalCollision": false,
+      "material": true,
+      "hearth": true,
+      "existingReward": {
+        "coin": 2
+      },
+      "heal": true,
+      "cooldownHours": 2,
+      "visualOnly": true
+    },
+    {
+      "id": "camp_bandit",
+      "point": [
+        300,
+        176
+      ],
+      "surface": 0,
+      "originalCollision": false,
+      "material": true,
+      "hearth": true,
+      "existingReward": {
+        "coin": 5
+      },
+      "heal": true,
+      "cooldownHours": 2,
+      "visualOnly": true
+    },
+    {
+      "id": "camp_south",
+      "point": [
+        176,
+        298
+      ],
+      "surface": 0,
+      "originalCollision": false,
+      "material": true,
+      "hearth": true,
+      "existingReward": {
+        "coin": 2
+      },
+      "heal": true,
+      "cooldownHours": 2,
+      "visualOnly": true
+    }
+  ],
+  "cells": [
+    {
+      "id": "camp_north",
+      "fire": [
+        108,
+        108
+      ],
+      "region": [
+        81,
+        15,
+        153,
+        117
+      ],
+      "ox": 0,
+      "oy": 0
+    },
+    {
+      "id": "camp_west",
+      "fire": [
+        288,
+        108
+      ],
+      "region": [
+        261,
+        15,
+        333,
+        117
+      ],
+      "ox": 180,
+      "oy": 0
+    },
+    {
+      "id": "camp_bandit",
+      "fire": [
+        108,
+        258
+      ],
+      "region": [
+        81,
+        165,
+        153,
+        267
+      ],
+      "ox": 0,
+      "oy": 150
+    },
+    {
+      "id": "camp_south",
+      "fire": [
+        288,
+        258
+      ],
+      "region": [
+        261,
+        165,
+        333,
+        267
+      ],
+      "ox": 180,
+      "oy": 150
+    }
+  ],
+  "scope": "Existing four camp POI and actual native camp art; unchanged map/collision/interaction/timing/rewards, no new lighting. Material presets independent; no runtime state binding."
+}

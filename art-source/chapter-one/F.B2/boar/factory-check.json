@@ -1,0 +1,378 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "run": "candidate/F.B2/actor/bristle_boar/boar-life-v1-eight",
+    "checks": [
+      {
+        "name": "idle",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "1066ea45b37915c7f98ea0306bbf040ca4f9270bf95331b1d77661ef44302aa3",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "030e4482d34e8a3f7b125391ab91dc2ad5ef339ff6502784b0f3a9eab0b4acde",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "6db46a0535071210f324d4545649f753b5bf07e940120626a1d2fca2c077656d",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "857c63521ee6882c0347f345ed6beba2cf908a91f33d980cde2098ffd69a199b",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "614f019b2e406ce4a63fddd42bf635c4f915f6a6f82aaae1fa114b019941dbb4",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "c258c274725ee7731fd896d54ef76dcdc3479451e9dd9fd9fd690a4e2450f31b",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "509e27ab32e0102ddcbfb00e74c622d9d8093bf2375aa486f95dca58da0eebf7",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "cc80f03eef66304fc61b5f1570730a10f30cf4f5739fd3d2312e3d90ec49841d",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "crash_stop",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "205ffaead561df9e786fee0a3686d35566ef559ae6c745aa2ccf1c61bed4a02b",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "08e492b99f6a5c1ad66817bab55657d9265eaf1f9710e17ad1463302e7d0bd7d",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "2a2e761ad68ed46616a928223f33fc9cf63950cf9e966ad29bdffb808011ceeb",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "bd9bb72286674fcb30a40cb8de52a08872d7256d11f73bec8848e5e77f49eaa7",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "626a6243906277634daa75b0b5e1aac29e0c6d9db95c7976b761168fd6536cc9",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "0b01d742991f53a33bb1c28ee50ba3fa42bd4b311e1c193df8c3ce373e6799c3",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "58106eef7c3d861cb1dfefb4cceba4b3e41287307acd10e79b33dbcfb32522c3",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "c64c89b16c0bd2e9b26a4a05389a2895797452ee0e8af686e9bb2ddfb6c01967",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "root_ground",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "669ba8c0236749b5ade1ed5e57cb7a5a3e0becef57395f970fe68edec09e0785",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "a6898b9626c0ecf1305e1a557690abbd4eaed176d4d161ae7ae3d4bd7be9deb1",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "f9365f325e746637618f5852646598c1ee724f1cbd14880e1891a53c756781cf",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "867291ab0d23f52bf1df9bb96eab9e45ab7ab711daab22acdfc2bb98025ef215",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "4bf5b4e7c6998c29382a6679c7ea96c4eb46a88a876c57a220c85abd456dd566",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "1839952734d1a2ace847f5f87a97226963b1fbe765882904a83cbeeb4db3d59a",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "0d31adc05368270f25af4a9e0b502e54dff0c9849e0b12cb749ab5a5202d36f5",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "d4b67f63723fa89a9a2ddc777cb2bea7fbc6cbf622a394801d88b815acfc9aae",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "hoof_scrape",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "9f86fe5abb4e31bfa22e578e0684ef48e4b698eb1b56c5698e9767f46c75e62a",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "21939bce17adb46817cd7041db019884fe1ed9d27a8d73a0dfaf3adb61864fba",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "c864ca9e40f45fb7ea6a70f183be7dd894bd2f9792df3cc092ae4534aa15bd8d",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7e6f16f8e46f57719c8ff1fedfd44bbb5b6d252ebaefff202c12d695004a242a",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "90d0874ca7aaae530a141caa042fb663ec4673a235a8ab5202b7f2c6bc5bf3a6",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "eb9e410afa847a41ce84827a58098ed2bf544f4cc40f1996792f20c497b08155",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "9a1f22930a914c6831db8dd290cbdadc628d39f85e5b49f39dbbfb33b6b211e8",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "636440acea17cfe5da7545d7165d5bbd38b6c0dd8e2ef8f62b377c7b78844c6a",
+            "changed": true
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "run": "candidate/F.B2/actor/bristle_boar/boar-life-v1-eight",
+    "checks": [
+      {
+        "name": "idle",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "1066ea45b37915c7f98ea0306bbf040ca4f9270bf95331b1d77661ef44302aa3",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "030e4482d34e8a3f7b125391ab91dc2ad5ef339ff6502784b0f3a9eab0b4acde",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "6db46a0535071210f324d4545649f753b5bf07e940120626a1d2fca2c077656d",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "857c63521ee6882c0347f345ed6beba2cf908a91f33d980cde2098ffd69a199b",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "614f019b2e406ce4a63fddd42bf635c4f915f6a6f82aaae1fa114b019941dbb4",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "c258c274725ee7731fd896d54ef76dcdc3479451e9dd9fd9fd690a4e2450f31b",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "509e27ab32e0102ddcbfb00e74c622d9d8093bf2375aa486f95dca58da0eebf7",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "cc80f03eef66304fc61b5f1570730a10f30cf4f5739fd3d2312e3d90ec49841d",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "crash_stop",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "205ffaead561df9e786fee0a3686d35566ef559ae6c745aa2ccf1c61bed4a02b",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "08e492b99f6a5c1ad66817bab55657d9265eaf1f9710e17ad1463302e7d0bd7d",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "2a2e761ad68ed46616a928223f33fc9cf63950cf9e966ad29bdffb808011ceeb",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "bd9bb72286674fcb30a40cb8de52a08872d7256d11f73bec8848e5e77f49eaa7",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "626a6243906277634daa75b0b5e1aac29e0c6d9db95c7976b761168fd6536cc9",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "0b01d742991f53a33bb1c28ee50ba3fa42bd4b311e1c193df8c3ce373e6799c3",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "58106eef7c3d861cb1dfefb4cceba4b3e41287307acd10e79b33dbcfb32522c3",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "c64c89b16c0bd2e9b26a4a05389a2895797452ee0e8af686e9bb2ddfb6c01967",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "root_ground",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "669ba8c0236749b5ade1ed5e57cb7a5a3e0becef57395f970fe68edec09e0785",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "a6898b9626c0ecf1305e1a557690abbd4eaed176d4d161ae7ae3d4bd7be9deb1",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "f9365f325e746637618f5852646598c1ee724f1cbd14880e1891a53c756781cf",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "867291ab0d23f52bf1df9bb96eab9e45ab7ab711daab22acdfc2bb98025ef215",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "4bf5b4e7c6998c29382a6679c7ea96c4eb46a88a876c57a220c85abd456dd566",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "1839952734d1a2ace847f5f87a97226963b1fbe765882904a83cbeeb4db3d59a",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "0d31adc05368270f25af4a9e0b502e54dff0c9849e0b12cb749ab5a5202d36f5",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "d4b67f63723fa89a9a2ddc777cb2bea7fbc6cbf622a394801d88b815acfc9aae",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "name": "hoof_scrape",
+        "rows": [
+          {
+            "dir": "down",
+            "hash": "9f86fe5abb4e31bfa22e578e0684ef48e4b698eb1b56c5698e9767f46c75e62a",
+            "changed": true
+          },
+          {
+            "dir": "se",
+            "hash": "21939bce17adb46817cd7041db019884fe1ed9d27a8d73a0dfaf3adb61864fba",
+            "changed": true
+          },
+          {
+            "dir": "right",
+            "hash": "c864ca9e40f45fb7ea6a70f183be7dd894bd2f9792df3cc092ae4534aa15bd8d",
+            "changed": true
+          },
+          {
+            "dir": "ne",
+            "hash": "7e6f16f8e46f57719c8ff1fedfd44bbb5b6d252ebaefff202c12d695004a242a",
+            "changed": true
+          },
+          {
+            "dir": "up",
+            "hash": "90d0874ca7aaae530a141caa042fb663ec4673a235a8ab5202b7f2c6bc5bf3a6",
+            "changed": true
+          },
+          {
+            "dir": "nw",
+            "hash": "eb9e410afa847a41ce84827a58098ed2bf544f4cc40f1996792f20c497b08155",
+            "changed": true
+          },
+          {
+            "dir": "left",
+            "hash": "9a1f22930a914c6831db8dd290cbdadc628d39f85e5b49f39dbbfb33b6b211e8",
+            "changed": true
+          },
+          {
+            "dir": "sw",
+            "hash": "636440acea17cfe5da7545d7165d5bbd38b6c0dd8e2ef8f62b377c7b78844c6a",
+            "changed": true
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

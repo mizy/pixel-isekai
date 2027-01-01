@@ -1,0 +1,50 @@
+[
+  {
+    "factory": "scene",
+    "target": "northwest_ruins",
+    "name": "E8 西北遗迹 · 原场景局部浮尘与石碑微光",
+    "kind": "project",
+    "version": "native-local-texture-v1",
+    "views": {
+      "down": "ruins"
+    },
+    "feet": {
+      "down": [
+        512,
+        704
+      ]
+    }
+  },
+  {
+    "factory": "scene",
+    "target": "dungeon_gate",
+    "name": "E9 腐朽地牢 · 原入口材质与封条演出",
+    "kind": "project",
+    "version": "native-local-texture-v1",
+    "views": {
+      "down": "gate"
+    },
+    "feet": {
+      "down": [
+        256,
+        480
+      ]
+    }
+  },
+  {
+    "factory": "scene",
+    "target": "dungeon_interior",
+    "name": "E9 腐朽地牢 · 十一火把与首领激活环境",
+    "kind": "project",
+    "version": "native-local-texture-v1",
+    "views": {
+      "down": "dungeon"
+    },
+    "feet": {
+      "down": [
+        512,
+        640
+      ]
+    }
+  }
+]

@@ -1,0 +1,291 @@
+{
+  "anchors": [
+    {
+      "x": 40,
+      "y": 118,
+      "lamp": {
+        "x": 40,
+        "y": 110.4,
+        "r": 60,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 40,
+      "y": 208,
+      "lamp": {
+        "x": 40,
+        "y": 200,
+        "r": 60,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 164,
+      "y": 136,
+      "lamp": {
+        "x": 164.2,
+        "y": 128,
+        "r": 54,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 219,
+      "y": 56,
+      "lamp": {
+        "x": 218.6,
+        "y": 48,
+        "r": 62,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 347,
+      "y": 56,
+      "lamp": {
+        "x": 346.6,
+        "y": 48,
+        "r": 62,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 219,
+      "y": 275,
+      "lamp": {
+        "x": 218.6,
+        "y": 267.2,
+        "r": 62,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 347,
+      "y": 275,
+      "lamp": {
+        "x": 346.6,
+        "y": 267.2,
+        "r": 62,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 393,
+      "y": 45,
+      "lamp": {
+        "x": 393,
+        "y": 36.8,
+        "r": 66,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 393,
+      "y": 282,
+      "lamp": {
+        "x": 393,
+        "y": 273.6,
+        "r": 66,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 484,
+      "y": 83,
+      "lamp": {
+        "x": 484.2,
+        "y": 75.2,
+        "r": 64,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    },
+    {
+      "x": 484,
+      "y": 243,
+      "lamp": {
+        "x": 484.2,
+        "y": 235.2,
+        "r": 64,
+        "color": [
+          255,
+          160,
+          90
+        ],
+        "intensity": 1,
+        "kind": "torch"
+      }
+    }
+  ],
+  "count": [
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66,
+    66
+  ],
+  "originalFirePixelsChanged": 1232,
+  "nonFirePixelsChanged": 0,
+  "seals": [
+    {
+      "start": 4,
+      "flag": true,
+      "ready": null,
+      "accepted": false,
+      "after": 4,
+      "repeat": false
+    },
+    {
+      "start": 6,
+      "flag": false,
+      "ready": "study",
+      "accepted": false,
+      "after": 6,
+      "repeat": false
+    },
+    {
+      "start": 6,
+      "flag": true,
+      "ready": "paint",
+      "accepted": true,
+      "after": 8,
+      "repeat": false
+    },
+    {
+      "start": 8,
+      "flag": true,
+      "ready": "open",
+      "accepted": false,
+      "after": 8,
+      "repeat": false
+    }
+  ],
+  "activation": [
+    null,
+    null,
+    {
+      "activate": true,
+      "shifted": false,
+      "phase": 1,
+      "timers": {
+        "attackCd": 0,
+        "bossActT": 0.9833333333333333
+      },
+      "kind": "act",
+      "needsRoll": false
+    },
+    {
+      "activate": false,
+      "shifted": false,
+      "phase": 1,
+      "timers": {
+        "attackCd": 0,
+        "bossActT": 0.9833333333333333
+      },
+      "kind": "act",
+      "needsRoll": false
+    }
+  ],
+  "spawn": {
+    "x": 91.2,
+    "y": 168
+  },
+  "bossSpawn": {
+    "x": 454.4,
+    "y": 168
+  },
+  "exit": {
+    "x": 57.6,
+    "y": 168
+  },
+  "rooms": [
+    {
+      "name": "入口大厅",
+      "x": 32,
+      "y": 96,
+      "w": 144,
+      "h": 144
+    },
+    {
+      "name": "囚牢回廊",
+      "x": 208,
+      "y": 48,
+      "w": 144,
+      "h": 240
+    },
+    {
+      "name": "王座石室",
+      "x": 384,
+      "y": 32,
+      "w": 112,
+      "h": 272
+    }
+  ],
+  "source": "Native createDungeon original flame colors removed only at anchored stamp cells. Original torch glow, base, static assets, geometry unchanged. PaintSeal and boss threshold use original pure/owner receipts only, not live integration."
+}

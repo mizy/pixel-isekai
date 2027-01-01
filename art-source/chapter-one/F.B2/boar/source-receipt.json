@@ -1,0 +1,201 @@
+{
+  "original": "public/assets/monsters/rigs/bristle_boar-a9924a5786fd.png",
+  "originalSha256": "a9924a5786fd79fd89e68ec0f5659ccf8de385762650c790888cd9a52726f90b",
+  "originalSize": [
+    512,
+    408
+  ],
+  "source": "diagonal-original.png",
+  "sourceSha256": "c90572577a0069c119a244bd875f9c1f1e15606f3796c06095ed1b9876a3cba2",
+  "sourceSize": [
+    1774,
+    887
+  ],
+  "originalPixelsChanged": 0,
+  "parts": [
+    {
+      "id": "se_head",
+      "sourceCrop": [
+        104,
+        127,
+        344,
+        333
+      ],
+      "threshold": 115,
+      "renderSize": [
+        43,
+        40
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 408,
+        "width": 47,
+        "height": 44,
+        "pivotX": 15.76,
+        "pivotY": 20.0
+      },
+      "connectedPixels": 33803
+    },
+    {
+      "id": "ne_head",
+      "sourceCrop": [
+        555,
+        110,
+        798,
+        344
+      ],
+      "threshold": 115,
+      "renderSize": [
+        42,
+        40
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 408,
+        "width": 46,
+        "height": 44,
+        "pivotX": 21.74,
+        "pivotY": 25.6
+      },
+      "connectedPixels": 40617
+    },
+    {
+      "id": "se_muzzle",
+      "sourceCrop": [
+        1045,
+        165,
+        1180,
+        291
+      ],
+      "threshold": 115,
+      "renderSize": [
+        25,
+        23
+      ],
+      "pivot": {
+        "x": 152,
+        "y": 408,
+        "width": 29,
+        "height": 27,
+        "pivotX": 9.0,
+        "pivotY": 10.51
+      },
+      "connectedPixels": 10312
+    },
+    {
+      "id": "ne_muzzle",
+      "sourceCrop": [
+        1496,
+        175,
+        1609,
+        286
+      ],
+      "threshold": 115,
+      "renderSize": [
+        22,
+        22
+      ],
+      "pivot": {
+        "x": 228,
+        "y": 408,
+        "width": 26,
+        "height": 26,
+        "pivotX": 10.8,
+        "pivotY": 10.8
+      },
+      "connectedPixels": 7585
+    },
+    {
+      "id": "se_shoulder",
+      "sourceCrop": [
+        97,
+        541,
+        359,
+        791
+      ],
+      "threshold": 115,
+      "renderSize": [
+        48,
+        46
+      ],
+      "pivot": {
+        "x": 304,
+        "y": 408,
+        "width": 52,
+        "height": 50,
+        "pivotX": 25.52,
+        "pivotY": 25.92
+      },
+      "connectedPixels": 46061
+    },
+    {
+      "id": "ne_shoulder",
+      "sourceCrop": [
+        560,
+        562,
+        791,
+        789
+      ],
+      "threshold": 115,
+      "renderSize": [
+        48,
+        46
+      ],
+      "pivot": {
+        "x": 380,
+        "y": 408,
+        "width": 52,
+        "height": 50,
+        "pivotX": 26.48,
+        "pivotY": 26.84
+      },
+      "connectedPixels": 37882
+    },
+    {
+      "id": "se_pelvis",
+      "sourceCrop": [
+        984,
+        556,
+        1232,
+        783
+      ],
+      "threshold": 115,
+      "renderSize": [
+        46,
+        43
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 484,
+        "width": 50,
+        "height": 47,
+        "pivotX": 25.46,
+        "pivotY": 25.65
+      },
+      "connectedPixels": 41044
+    },
+    {
+      "id": "ne_pelvis",
+      "sourceCrop": [
+        1429,
+        556,
+        1677,
+        790
+      ],
+      "threshold": 115,
+      "renderSize": [
+        46,
+        43
+      ],
+      "pivot": {
+        "x": 76,
+        "y": 484,
+        "width": 50,
+        "height": 47,
+        "pivotX": 25.46,
+        "pivotY": 25.22
+      },
+      "connectedPixels": 42507
+    }
+  ]
+}

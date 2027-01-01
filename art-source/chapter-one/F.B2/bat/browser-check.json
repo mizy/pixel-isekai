@@ -1,0 +1,50 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "checks": [
+      {
+        "clip": "idle",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "walk",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "hover_turn",
+        "directions": 8,
+        "step": true
+      }
+    ],
+    "slow": 2,
+    "full": 11,
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "checks": [
+      {
+        "clip": "idle",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "walk",
+        "directions": 8,
+        "step": true
+      },
+      {
+        "clip": "hover_turn",
+        "directions": 8,
+        "step": true
+      }
+    ],
+    "slow": 2,
+    "full": 10,
+    "errors": []
+  }
+]

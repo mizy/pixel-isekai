@@ -1,0 +1,80 @@
+{
+  "world": {
+    "ruins": {
+      "x": 1024,
+      "y": 896,
+      "w": 512,
+      "h": 352,
+      "layers": 50
+    },
+    "gate": {
+      "x": 4976,
+      "y": 2368,
+      "w": 256,
+      "h": 240,
+      "layers": 26
+    }
+  },
+  "dungeonGate": {
+    "tx": 315,
+    "tz": 151,
+    "tw": 7,
+    "th": 6,
+    "kind": "dungeon",
+    "roof": "#4a4f66",
+    "roofLight": "#6b7190",
+    "roofDark": "#2d3145",
+    "wall": "#565b74",
+    "wallDark": "#33374a",
+    "accent": "#a06bff",
+    "doorX": 5088,
+    "doorY": 2512
+  },
+  "stele": {
+    "tx": 72,
+    "tz": 68
+  },
+  "ruinGuardian": [
+    {
+      "kind": "goblin",
+      "tx": 68,
+      "tz": 60,
+      "elite": true,
+      "fieldBoss": "stone_guardian",
+      "name": "古代石像守护者"
+    }
+  ],
+  "dustCandidates": [
+    {
+      "tx": 66,
+      "tz": 69,
+      "x": 1064,
+      "y": 1112
+    },
+    {
+      "tx": 70,
+      "tz": 69,
+      "x": 1128,
+      "y": 1112
+    },
+    {
+      "tx": 77,
+      "tz": 72,
+      "x": 1240,
+      "y": 1160
+    },
+    {
+      "tx": 89,
+      "tz": 71,
+      "x": 1432,
+      "y": 1144
+    },
+    {
+      "tx": 91,
+      "tz": 72,
+      "x": 1464,
+      "y": 1160
+    }
+  ],
+  "scope": "Original terrain and scenery compose static environment at 2x; noon existing shadow, original environmental ground movement time 0; no actor or dungeon gameplay"
+}

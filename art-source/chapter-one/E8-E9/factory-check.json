@@ -1,0 +1,368 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "id": "northwest_ruins",
+    "run": "candidate/E8-E9/scene/northwest_ruins/native-local-texture-v1",
+    "results": [
+      {
+        "clip": "ruin_original",
+        "moves": false,
+        "first": {
+          "hash": "5bb298f9cb5a1054404f97be849dc3e2896dcf3d6b4af4bb389099fe21b08117",
+          "clock": "ruin_original　0.00 s"
+        },
+        "mid": {
+          "hash": "5bb298f9cb5a1054404f97be849dc3e2896dcf3d6b4af4bb389099fe21b08117",
+          "clock": "ruin_original　0.60 s"
+        }
+      },
+      {
+        "clip": "ruin_idle",
+        "moves": true,
+        "first": {
+          "hash": "426ea0919e7f564ccad836edbdbbb9a6083b6aaddccbfa135fc7b333b8795e71",
+          "clock": "ruin_idle　0.00 s"
+        },
+        "mid": {
+          "hash": "836ab3ea582983c15f477a7e007e48f0c90b9bef8be7b8de5f5c41aefd258042",
+          "clock": "ruin_idle　1.06 s"
+        }
+      },
+      {
+        "clip": "ruin_inspect",
+        "moves": true,
+        "first": {
+          "hash": "24ddbe8c5cc23ae032c8c153ec05d3776f563c210bf42a3dea72efd301c00c88",
+          "clock": "ruin_inspect　0.00 s"
+        },
+        "mid": {
+          "hash": "cd36c6260c0f865653d51e20a42ef2ee04d1f231d9b6c8e49da6e5717cce3711",
+          "clock": "ruin_inspect　0.51 s"
+        }
+      },
+      {
+        "clip": "ruin_cancel",
+        "moves": true,
+        "first": {
+          "hash": "426ea0919e7f564ccad836edbdbbb9a6083b6aaddccbfa135fc7b333b8795e71",
+          "clock": "ruin_cancel　0.00 s"
+        },
+        "mid": {
+          "hash": "0c3cd19b9022785f3fbcf33463524fa8d10010bd7e254fc808c89d493b0af3d8",
+          "clock": "ruin_cancel　0.77 s"
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "id": "dungeon_gate",
+    "run": "candidate/E8-E9/scene/dungeon_gate/native-local-texture-v1",
+    "results": [
+      {
+        "clip": "gate_original",
+        "moves": false,
+        "first": {
+          "hash": "affd790d4dc265b5e52f4dd01f592a416c3922a0e0d963a87ac5cc20aed21c84",
+          "clock": "gate_original　0.00 s"
+        },
+        "mid": {
+          "hash": "affd790d4dc265b5e52f4dd01f592a416c3922a0e0d963a87ac5cc20aed21c84",
+          "clock": "gate_original　0.60 s"
+        }
+      },
+      {
+        "clip": "gate_refined",
+        "moves": false,
+        "first": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "gate_refined　0.00 s"
+        },
+        "mid": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "gate_refined　0.60 s"
+        }
+      },
+      {
+        "clip": "seal_confirmed",
+        "moves": true,
+        "first": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "seal_confirmed　0.00 s"
+        },
+        "mid": {
+          "hash": "990d2377c27ee0683859852cc35e2890eb53951042613913108b4fcd3a365ed3",
+          "clock": "seal_confirmed　0.48 s"
+        }
+      },
+      {
+        "clip": "seal_refused",
+        "moves": false,
+        "first": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "seal_refused　0.00 s"
+        },
+        "mid": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "seal_refused　0.60 s"
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 844,
+    "h": 390,
+    "id": "dungeon_interior",
+    "run": "candidate/E8-E9/scene/dungeon_interior/native-local-texture-v1",
+    "results": [
+      {
+        "clip": "dungeon_original",
+        "moves": false,
+        "first": {
+          "hash": "894ee692541605ec50640af0bdf21894161b0df7ea7488864618e05bbc8eab62",
+          "clock": "dungeon_original　0.00 s"
+        },
+        "mid": {
+          "hash": "894ee692541605ec50640af0bdf21894161b0df7ea7488864618e05bbc8eab62",
+          "clock": "dungeon_original　0.60 s"
+        }
+      },
+      {
+        "clip": "dungeon_torches",
+        "moves": true,
+        "first": {
+          "hash": "8cbe568e893f0430047504f2721c26ced60f77a101c4b69c9b895ef2cb19cbd4",
+          "clock": "dungeon_torches　0.00 s"
+        },
+        "mid": {
+          "hash": "3149600604788cb800d769fc5718e30bf56dc7957b4d7a1060ce344a0092a869",
+          "clock": "dungeon_torches　0.77 s"
+        }
+      },
+      {
+        "clip": "boss_dormant",
+        "moves": true,
+        "first": {
+          "hash": "a193c4be3ff8f716f764b7f7179a282516e8812d44e7081a6cdcd66e1cc6cac9",
+          "clock": "boss_dormant　0.00 s"
+        },
+        "mid": {
+          "hash": "c757a0d286cc4b62e925c683a3bc2c9cf86f02ea4a82a9cd17053d268962f34d",
+          "clock": "boss_dormant　1.06 s"
+        }
+      },
+      {
+        "clip": "boss_engaged",
+        "moves": true,
+        "first": {
+          "hash": "a193c4be3ff8f716f764b7f7179a282516e8812d44e7081a6cdcd66e1cc6cac9",
+          "clock": "boss_engaged　0.00 s"
+        },
+        "mid": {
+          "hash": "7b880fb749ff86b827a6ea5de8ff48558f9d4a97e7e69dd195f8545bac02dec3",
+          "clock": "boss_engaged　0.58 s"
+        }
+      },
+      {
+        "clip": "boss_repeat",
+        "moves": true,
+        "first": {
+          "hash": "a193c4be3ff8f716f764b7f7179a282516e8812d44e7081a6cdcd66e1cc6cac9",
+          "clock": "boss_repeat　0.00 s"
+        },
+        "mid": {
+          "hash": "c757a0d286cc4b62e925c683a3bc2c9cf86f02ea4a82a9cd17053d268962f34d",
+          "clock": "boss_repeat　1.06 s"
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "id": "northwest_ruins",
+    "run": "candidate/E8-E9/scene/northwest_ruins/native-local-texture-v1",
+    "results": [
+      {
+        "clip": "ruin_original",
+        "moves": false,
+        "first": {
+          "hash": "5bb298f9cb5a1054404f97be849dc3e2896dcf3d6b4af4bb389099fe21b08117",
+          "clock": "ruin_original　0.00 s"
+        },
+        "mid": {
+          "hash": "5bb298f9cb5a1054404f97be849dc3e2896dcf3d6b4af4bb389099fe21b08117",
+          "clock": "ruin_original　0.60 s"
+        }
+      },
+      {
+        "clip": "ruin_idle",
+        "moves": true,
+        "first": {
+          "hash": "426ea0919e7f564ccad836edbdbbb9a6083b6aaddccbfa135fc7b333b8795e71",
+          "clock": "ruin_idle　0.00 s"
+        },
+        "mid": {
+          "hash": "836ab3ea582983c15f477a7e007e48f0c90b9bef8be7b8de5f5c41aefd258042",
+          "clock": "ruin_idle　1.06 s"
+        }
+      },
+      {
+        "clip": "ruin_inspect",
+        "moves": true,
+        "first": {
+          "hash": "24ddbe8c5cc23ae032c8c153ec05d3776f563c210bf42a3dea72efd301c00c88",
+          "clock": "ruin_inspect　0.00 s"
+        },
+        "mid": {
+          "hash": "cd36c6260c0f865653d51e20a42ef2ee04d1f231d9b6c8e49da6e5717cce3711",
+          "clock": "ruin_inspect　0.51 s"
+        }
+      },
+      {
+        "clip": "ruin_cancel",
+        "moves": true,
+        "first": {
+          "hash": "426ea0919e7f564ccad836edbdbbb9a6083b6aaddccbfa135fc7b333b8795e71",
+          "clock": "ruin_cancel　0.00 s"
+        },
+        "mid": {
+          "hash": "0c3cd19b9022785f3fbcf33463524fa8d10010bd7e254fc808c89d493b0af3d8",
+          "clock": "ruin_cancel　0.77 s"
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "id": "dungeon_gate",
+    "run": "candidate/E8-E9/scene/dungeon_gate/native-local-texture-v1",
+    "results": [
+      {
+        "clip": "gate_original",
+        "moves": false,
+        "first": {
+          "hash": "affd790d4dc265b5e52f4dd01f592a416c3922a0e0d963a87ac5cc20aed21c84",
+          "clock": "gate_original　0.00 s"
+        },
+        "mid": {
+          "hash": "affd790d4dc265b5e52f4dd01f592a416c3922a0e0d963a87ac5cc20aed21c84",
+          "clock": "gate_original　0.60 s"
+        }
+      },
+      {
+        "clip": "gate_refined",
+        "moves": false,
+        "first": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "gate_refined　0.00 s"
+        },
+        "mid": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "gate_refined　0.60 s"
+        }
+      },
+      {
+        "clip": "seal_confirmed",
+        "moves": true,
+        "first": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "seal_confirmed　0.00 s"
+        },
+        "mid": {
+          "hash": "990d2377c27ee0683859852cc35e2890eb53951042613913108b4fcd3a365ed3",
+          "clock": "seal_confirmed　0.48 s"
+        }
+      },
+      {
+        "clip": "seal_refused",
+        "moves": false,
+        "first": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "seal_refused　0.00 s"
+        },
+        "mid": {
+          "hash": "74a277c2b621e80efd7d8f1b89d32a3c9cba2d81ef8ccff814e94ed9e5ba208a",
+          "clock": "seal_refused　0.60 s"
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "id": "dungeon_interior",
+    "run": "candidate/E8-E9/scene/dungeon_interior/native-local-texture-v1",
+    "results": [
+      {
+        "clip": "dungeon_original",
+        "moves": false,
+        "first": {
+          "hash": "894ee692541605ec50640af0bdf21894161b0df7ea7488864618e05bbc8eab62",
+          "clock": "dungeon_original　0.00 s"
+        },
+        "mid": {
+          "hash": "894ee692541605ec50640af0bdf21894161b0df7ea7488864618e05bbc8eab62",
+          "clock": "dungeon_original　0.60 s"
+        }
+      },
+      {
+        "clip": "dungeon_torches",
+        "moves": true,
+        "first": {
+          "hash": "8cbe568e893f0430047504f2721c26ced60f77a101c4b69c9b895ef2cb19cbd4",
+          "clock": "dungeon_torches　0.00 s"
+        },
+        "mid": {
+          "hash": "3149600604788cb800d769fc5718e30bf56dc7957b4d7a1060ce344a0092a869",
+          "clock": "dungeon_torches　0.77 s"
+        }
+      },
+      {
+        "clip": "boss_dormant",
+        "moves": true,
+        "first": {
+          "hash": "a193c4be3ff8f716f764b7f7179a282516e8812d44e7081a6cdcd66e1cc6cac9",
+          "clock": "boss_dormant　0.00 s"
+        },
+        "mid": {
+          "hash": "c757a0d286cc4b62e925c683a3bc2c9cf86f02ea4a82a9cd17053d268962f34d",
+          "clock": "boss_dormant　1.06 s"
+        }
+      },
+      {
+        "clip": "boss_engaged",
+        "moves": true,
+        "first": {
+          "hash": "a193c4be3ff8f716f764b7f7179a282516e8812d44e7081a6cdcd66e1cc6cac9",
+          "clock": "boss_engaged　0.00 s"
+        },
+        "mid": {
+          "hash": "7b880fb749ff86b827a6ea5de8ff48558f9d4a97e7e69dd195f8545bac02dec3",
+          "clock": "boss_engaged　0.58 s"
+        }
+      },
+      {
+        "clip": "boss_repeat",
+        "moves": true,
+        "first": {
+          "hash": "a193c4be3ff8f716f764b7f7179a282516e8812d44e7081a6cdcd66e1cc6cac9",
+          "clock": "boss_repeat　0.00 s"
+        },
+        "mid": {
+          "hash": "c757a0d286cc4b62e925c683a3bc2c9cf86f02ea4a82a9cd17053d268962f34d",
+          "clock": "boss_repeat　1.06 s"
+        }
+      }
+    ],
+    "errors": []
+  }
+]
