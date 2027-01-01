@@ -1,0 +1,964 @@
+{
+  "scope": "8 separate visual atoms from 4 CC0 fantasy artworks; original source preserved; supplemental not replacing original art or gameplay assets",
+  "author": "Cethiel",
+  "license": "CC0-1.0",
+  "items": [
+    {
+      "id": "auric-crest-blade",
+      "design": "auric-crest",
+      "name": "辉冠·blade",
+      "role": "blade",
+      "family": "sword",
+      "source": "source/auric-crest.png",
+      "receipt": "source/auric-crest.json",
+      "sourceSize": [
+        55,
+        166
+      ],
+      "sourceCrop": [
+        0,
+        0,
+        55,
+        136
+      ],
+      "sourceSeam": [
+        27.5,
+        132
+      ],
+      "sourceGrip": [
+        27.5,
+        150
+      ],
+      "sourcePixelsPerLogicalPixel": 5.5,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/auric-crest/blade-raw.png",
+      "art": {
+        "1": "parts/auric-crest/blade-1x.png",
+        "4": "parts/auric-crest/blade-4x.png"
+      }
+    },
+    {
+      "id": "auric-crest-hilt",
+      "design": "auric-crest",
+      "name": "辉冠·hilt",
+      "role": "hilt",
+      "family": "sword",
+      "source": "source/auric-crest.png",
+      "receipt": "source/auric-crest.json",
+      "sourceSize": [
+        55,
+        166
+      ],
+      "sourceCrop": [
+        16,
+        128,
+        38,
+        165
+      ],
+      "sourceSeam": [
+        27.5,
+        132
+      ],
+      "sourceGrip": [
+        27.5,
+        150
+      ],
+      "sourcePixelsPerLogicalPixel": 4.5,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/auric-crest/hilt-raw.png",
+      "art": {
+        "1": "parts/auric-crest/hilt-1x.png",
+        "4": "parts/auric-crest/hilt-4x.png"
+      }
+    },
+    {
+      "id": "crimson-prism-blade",
+      "design": "crimson-prism",
+      "name": "绯晶·blade",
+      "role": "blade",
+      "family": "sword",
+      "source": "source/crimson-prism.png",
+      "receipt": "source/crimson-prism.json",
+      "sourceSize": [
+        64,
+        176
+      ],
+      "sourceCrop": [
+        0,
+        0,
+        64,
+        147
+      ],
+      "sourceSeam": [
+        32.5,
+        143
+      ],
+      "sourceGrip": [
+        32.5,
+        161
+      ],
+      "sourcePixelsPerLogicalPixel": 5.958333333333333,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/crimson-prism/blade-raw.png",
+      "art": {
+        "1": "parts/crimson-prism/blade-1x.png",
+        "4": "parts/crimson-prism/blade-4x.png"
+      }
+    },
+    {
+      "id": "crimson-prism-hilt",
+      "design": "crimson-prism",
+      "name": "绯晶·hilt",
+      "role": "hilt",
+      "family": "sword",
+      "source": "source/crimson-prism.png",
+      "receipt": "source/crimson-prism.json",
+      "sourceSize": [
+        64,
+        176
+      ],
+      "sourceCrop": [
+        16,
+        139,
+        49,
+        176
+      ],
+      "sourceSeam": [
+        32.5,
+        143
+      ],
+      "sourceGrip": [
+        32.5,
+        161
+      ],
+      "sourcePixelsPerLogicalPixel": 4.5,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        34
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/crimson-prism/hilt-raw.png",
+      "art": {
+        "1": "parts/crimson-prism/hilt-1x.png",
+        "4": "parts/crimson-prism/hilt-4x.png"
+      }
+    },
+    {
+      "id": "amber-tower-crown",
+      "design": "amber-tower",
+      "name": "琥珀塔·crown",
+      "role": "crown",
+      "family": "staff",
+      "source": "source/amber-tower.png",
+      "receipt": "source/amber-tower.json",
+      "sourceSize": [
+        24,
+        224
+      ],
+      "sourceCrop": [
+        0,
+        0,
+        24,
+        71
+      ],
+      "sourceSeam": [
+        11.0,
+        67
+      ],
+      "sourceGrip": [
+        11.0,
+        145
+      ],
+      "sourcePixelsPerLogicalPixel": 5.583333333333333,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/amber-tower/crown-raw.png",
+      "art": {
+        "1": "parts/amber-tower/crown-1x.png",
+        "4": "parts/amber-tower/crown-4x.png"
+      }
+    },
+    {
+      "id": "amber-tower-shaft",
+      "design": "amber-tower",
+      "name": "琥珀塔·shaft",
+      "role": "shaft",
+      "family": "staff",
+      "source": "source/amber-tower.png",
+      "receipt": "source/amber-tower.json",
+      "sourceSize": [
+        24,
+        224
+      ],
+      "sourceCrop": [
+        1,
+        63,
+        19,
+        223
+      ],
+      "sourceSeam": [
+        11.0,
+        67
+      ],
+      "sourceGrip": [
+        11.0,
+        145
+      ],
+      "sourcePixelsPerLogicalPixel": 4.333333333333333,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/amber-tower/shaft-raw.png",
+      "art": {
+        "1": "parts/amber-tower/shaft-1x.png",
+        "4": "parts/amber-tower/shaft-4x.png"
+      }
+    },
+    {
+      "id": "solar-crest-crown",
+      "design": "solar-crest",
+      "name": "日冕·crown",
+      "role": "crown",
+      "family": "staff",
+      "source": "source/solar-crest.png",
+      "receipt": "source/solar-crest.json",
+      "sourceSize": [
+        38,
+        177
+      ],
+      "sourceCrop": [
+        0,
+        0,
+        38,
+        80
+      ],
+      "sourceSeam": [
+        21.0,
+        76
+      ],
+      "sourceGrip": [
+        21.0,
+        151
+      ],
+      "sourcePixelsPerLogicalPixel": 6.333333333333333,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/solar-crest/crown-raw.png",
+      "art": {
+        "1": "parts/solar-crest/crown-1x.png",
+        "4": "parts/solar-crest/crown-4x.png"
+      }
+    },
+    {
+      "id": "solar-crest-shaft",
+      "design": "solar-crest",
+      "name": "日冕·shaft",
+      "role": "shaft",
+      "family": "staff",
+      "source": "source/solar-crest.png",
+      "receipt": "source/solar-crest.json",
+      "sourceSize": [
+        38,
+        177
+      ],
+      "sourceCrop": [
+        16,
+        72,
+        27,
+        174
+      ],
+      "sourceSeam": [
+        21.0,
+        76
+      ],
+      "sourceGrip": [
+        21.0,
+        151
+      ],
+      "sourcePixelsPerLogicalPixel": 4.166666666666667,
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "socket": [
+        32,
+        22
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "densities": [
+        1,
+        4
+      ],
+      "raw": "parts/solar-crest/shaft-raw.png",
+      "art": {
+        "1": "parts/solar-crest/shaft-1x.png",
+        "4": "parts/solar-crest/shaft-4x.png"
+      }
+    }
+  ],
+  "labels": {
+    "auric-crest": "辉冠",
+    "crimson-prism": "绯晶",
+    "amber-tower": "琥珀塔",
+    "solar-crest": "日冕",
+    "astral-glass": "astral-glass",
+    "tidecrest": "tidecrest",
+    "lily-crescent": "lily-crescent",
+    "pearl-moon": "pearl-moon",
+    "pearl-shell": "pearl-shell",
+    "frost-bloom": "frost-bloom",
+    "brass-burgundy": "brass-burgundy",
+    "nightwood-vines": "nightwood-vines"
+  },
+  "matrix": {
+    "sword": {
+      "topIds": [
+        "auric-crest",
+        "crimson-prism",
+        "astral-glass",
+        "tidecrest"
+      ],
+      "bottomIds": [
+        "auric-crest",
+        "crimson-prism",
+        "lily-crescent",
+        "pearl-moon"
+      ],
+      "combinations": [
+        {
+          "top": "auric-crest",
+          "bottom": "auric-crest",
+          "density": 1,
+          "overlapPixels": 3,
+          "sha": "9ec8e69f098af84182a6f158912bf120bb93cd726691b8d5d672d1093c0a9d1b"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "crimson-prism",
+          "density": 1,
+          "overlapPixels": 5,
+          "sha": "e5b6fc6f33ab91f0f2232837ed2bc05fa42f4aaee36bb50985c51ef3c463af91"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "lily-crescent",
+          "density": 1,
+          "overlapPixels": 20,
+          "sha": "6b2632757f144e95ad355e2e10d1254620dbf4cd9b9fcc57f19cf87675409540"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "pearl-moon",
+          "density": 1,
+          "overlapPixels": 22,
+          "sha": "686b5282c88f85a0f770216f992eb2e95f3df9e46f4872d73524e86f61de5b36"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "auric-crest",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "7f52d2a8c912b88ffe7b15079c11cb6b9ee5bb1fbc1614495a956cebeddd0658"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "crimson-prism",
+          "density": 1,
+          "overlapPixels": 9,
+          "sha": "24194d20d581ac6f03fecc28072efd42514c6dafcfa03b215fd3b9e94b635f9c"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "lily-crescent",
+          "density": 1,
+          "overlapPixels": 18,
+          "sha": "952a9e38fe2ee6e14b6aad2136e7217b4137b6aca651c17a429e719a5c57f189"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "pearl-moon",
+          "density": 1,
+          "overlapPixels": 20,
+          "sha": "99ef516e0710934be9138e62f5bcb72bd84318e5db0393fede69bc2292ea8dc8"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "auric-crest",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "f4d2256ce260a673e74ca926931fd5fa3f11da4e4f540267e80b006c48ee0cac"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "crimson-prism",
+          "density": 1,
+          "overlapPixels": 3,
+          "sha": "950c9c2d47433c4ee30cdac81fbe3e924a150096549c9645117d286f1ce599c6"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "lily-crescent",
+          "density": 1,
+          "overlapPixels": 14,
+          "sha": "50d317feb716d7a81d45496770658b85be695b58fa775f3e14dbc18fbac79b64"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "pearl-moon",
+          "density": 1,
+          "overlapPixels": 16,
+          "sha": "bb3b2a6d3de40201314925b000dacbe6c68b08870203f28a1ccaafec9b09dadd"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "auric-crest",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "278bf942bc040c89f04b3283835084e047ebc2f363b8ce2992717cf92b866d24"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "crimson-prism",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "3a6bad371a6568fd7449905e975baf93a2991f3db225639cd5d24b02711fcf5c"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "lily-crescent",
+          "density": 1,
+          "overlapPixels": 8,
+          "sha": "c88f8e63812f44a2be1656c57a217788a0cfa9f2e28be777c3b6bf834513bcf1"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "pearl-moon",
+          "density": 1,
+          "overlapPixels": 10,
+          "sha": "e42e3f309566946bdaabd781ff1f8531521351a1634c9ce16068a9a2e7c9e511"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "auric-crest",
+          "density": 4,
+          "overlapPixels": 28,
+          "sha": "55d1af12b0577e30b27b2f6ace163df4ae60ba2aa23daa30839f49d89f1b4a3f"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "crimson-prism",
+          "density": 4,
+          "overlapPixels": 50,
+          "sha": "d39825cf991e8f41b3a571271b930d158693e6653a5cea322881a5792d4036ba"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "lily-crescent",
+          "density": 4,
+          "overlapPixels": 307,
+          "sha": "edcc9b381975e4ad6a5cc6f7ae28c311f7233d136d286de9b6ae27194d2c9f72"
+        },
+        {
+          "top": "auric-crest",
+          "bottom": "pearl-moon",
+          "density": 4,
+          "overlapPixels": 361,
+          "sha": "a5405c3cc961e17fa7389ae2c9c08e11d2e5126dcdbfa48e9ac0249bb2add0ad"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "auric-crest",
+          "density": 4,
+          "overlapPixels": 34,
+          "sha": "5efa5bd6aa52760a74fc5b75abcc1f1dfbfa0eb2aeb19a26e3cc64a9110702d3"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "crimson-prism",
+          "density": 4,
+          "overlapPixels": 101,
+          "sha": "577238db2f4855ee5f5f803ce22b1e342e00df3a8a40bbcbb5198f10e314e7bc"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "lily-crescent",
+          "density": 4,
+          "overlapPixels": 294,
+          "sha": "5f131df0548c299609224cc02c733018d839c72dcc8e038faecd02487b498bd6"
+        },
+        {
+          "top": "crimson-prism",
+          "bottom": "pearl-moon",
+          "density": 4,
+          "overlapPixels": 342,
+          "sha": "4278f3815792d6423c567483e87ef8fcefe3088a0da6c650bf63151ff5067284"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "auric-crest",
+          "density": 4,
+          "overlapPixels": 25,
+          "sha": "600ef10fbd79c1b5cd76ecec55fbd0849e62c0e5a6422efee599ddeb83037fe7"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "crimson-prism",
+          "density": 4,
+          "overlapPixels": 50,
+          "sha": "e28bbe6eede82b1fed9a8251ba30d424214804228a015b8297d5d14beb7ae7ff"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "lily-crescent",
+          "density": 4,
+          "overlapPixels": 271,
+          "sha": "73628f579267a529686e7ec9e7040fc2d1eefbfb7c02a2ac7c8630c8c0c9d941"
+        },
+        {
+          "top": "astral-glass",
+          "bottom": "pearl-moon",
+          "density": 4,
+          "overlapPixels": 320,
+          "sha": "dec52bc07bafc2ce403f467da18a628698f3b5adc9a7081581bf14056e9eb8d8"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "auric-crest",
+          "density": 4,
+          "overlapPixels": 25,
+          "sha": "4eac03e16f0b50feb695541c566dd40a7c1be153694d1e1468dea3d3bf8d54ea"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "crimson-prism",
+          "density": 4,
+          "overlapPixels": 41,
+          "sha": "700a26f70b3196496ae5f7450c7ecdf56c23e84e8f9cf6b3304f19967e95cc36"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "lily-crescent",
+          "density": 4,
+          "overlapPixels": 200,
+          "sha": "d4d0faf92a601128a976b104f246bb8b94ce2368357c92a0d3a184d2394592fa"
+        },
+        {
+          "top": "tidecrest",
+          "bottom": "pearl-moon",
+          "density": 4,
+          "overlapPixels": 212,
+          "sha": "4b4ca28bb9a4fd315125ad56dc41fd2b1b76148267699682c8b56d2d4c60b902"
+        }
+      ],
+      "roleNames": [
+        "blade",
+        "hilt"
+      ],
+      "grip": [
+        32,
+        38
+      ],
+      "tipLength": 28
+    },
+    "staff": {
+      "topIds": [
+        "amber-tower",
+        "solar-crest",
+        "pearl-shell",
+        "frost-bloom"
+      ],
+      "bottomIds": [
+        "amber-tower",
+        "solar-crest",
+        "brass-burgundy",
+        "nightwood-vines"
+      ],
+      "combinations": [
+        {
+          "top": "amber-tower",
+          "bottom": "amber-tower",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "36b77cef99f588fa30269eb9a6a3d5569b83232ed9215b0d8cea2c601f6c161a"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "solar-crest",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "0fccf0f4f128d57dfc4f5234ee8e72df640ae7c75df4c60c7acad0fac6607b74"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "brass-burgundy",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "e3bb275e68fc179544a3fb3b4f556810a18fb1a81c4a357ad5828f42dfd35c6a"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "nightwood-vines",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "dc8ef79583aa988fece3caf2674f5ae34f10d057e39c056534c6478568284cc6"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "amber-tower",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "cb833e20b3b12a14fae55c2b1e0eaa32bb2223c36e4aa5d178312c052f3797b7"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "solar-crest",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "24b8c9ad04b5d56e7c73b17d2101082566ffa428c913083161255654dd20987c"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "brass-burgundy",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "86908b00a6c10ee4959688a572398a549ed28768739b1aa2507b6760609acdde"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "nightwood-vines",
+          "density": 1,
+          "overlapPixels": 2,
+          "sha": "c90fc49a83b3105bdd8c81737100dd3e821bfc65bd71e94a1f5f8fce5496432e"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "amber-tower",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "8577f52006b3ea62a8e93c838acd4f1645feba0afc63f406d5e37658c826dcfd"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "solar-crest",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "6f37561067c591a823132394dacd3c37f0e183d28b36e66eae5373c49c559d40"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "brass-burgundy",
+          "density": 1,
+          "overlapPixels": 5,
+          "sha": "f7de1410c80270c88f6e51abf4ae5466161769fb33240ea08858937d33bac0f2"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "nightwood-vines",
+          "density": 1,
+          "overlapPixels": 5,
+          "sha": "bc3b8ee2b4ef04b05051e4914e9b4ab668b8fe62d9c452916eebffd59e16ea75"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "amber-tower",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "d1b2b72824bdba54845c624ca032cad8a220ad27d8b61a5f63a44120e45ed3b3"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "solar-crest",
+          "density": 1,
+          "overlapPixels": 4,
+          "sha": "44731a16414b8d928db22c80754db31bd4581482a12f9fd71965880ab2fc68d8"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "brass-burgundy",
+          "density": 1,
+          "overlapPixels": 6,
+          "sha": "6add5ae090d88636c13cab49f975456a020615f990a894cc599612d4bc83a033"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "nightwood-vines",
+          "density": 1,
+          "overlapPixels": 6,
+          "sha": "b1aeed0b05f73b19df73f948c8bc1e5002e82aff296c4e32ec95f7385c3e9a8e"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "amber-tower",
+          "density": 4,
+          "overlapPixels": 28,
+          "sha": "cf48bf66db0df113dc2085fc27ba841d6348d341d67c77ff731c130aed316890"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "solar-crest",
+          "density": 4,
+          "overlapPixels": 28,
+          "sha": "c4bfded49293b5c8dc94cc1aded6e6245b2408d9cd1d3eb11c0fb75a28329858"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "brass-burgundy",
+          "density": 4,
+          "overlapPixels": 28,
+          "sha": "f798a9acdfff4c898e47be96140a0a5952c6e6fb4489a0f0d47220b041c47e97"
+        },
+        {
+          "top": "amber-tower",
+          "bottom": "nightwood-vines",
+          "density": 4,
+          "overlapPixels": 28,
+          "sha": "9d65148e2b7f3fc5edc76dc2bd06a254e0909aadb251e395b3e02bac9e2311ad"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "amber-tower",
+          "density": 4,
+          "overlapPixels": 30,
+          "sha": "be36edc5ad4882f1b886d6dc74c70e80a8989402d8e71c2507b1f0e8340685d6"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "solar-crest",
+          "density": 4,
+          "overlapPixels": 30,
+          "sha": "27843b8cd83cfa5cac2fe2437613433afb86a9dd98ed8d5efd741957ac2ebbb9"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "brass-burgundy",
+          "density": 4,
+          "overlapPixels": 30,
+          "sha": "fdc33e426ad4ddf5a2d77f21b5c947c4d09a93194fe36ece905a6d13c1390f9a"
+        },
+        {
+          "top": "solar-crest",
+          "bottom": "nightwood-vines",
+          "density": 4,
+          "overlapPixels": 30,
+          "sha": "6db05e9fb5d42cd7219585ed33add72153d460a1f37ab649b1307fac6da130ae"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "amber-tower",
+          "density": 4,
+          "overlapPixels": 48,
+          "sha": "313d93bd02aa3542a1f4484b11588a2507db64d07313cda7e1f624c9b80d44be"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "solar-crest",
+          "density": 4,
+          "overlapPixels": 40,
+          "sha": "3b19666e767cfdb76a8dde36e5dbe13591cd938295925e055f8c60a171275973"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "brass-burgundy",
+          "density": 4,
+          "overlapPixels": 70,
+          "sha": "0198692016ebcf0891211b1ac0d4c1d3a8e5f22e9c12057d0af936628ac5ed7f"
+        },
+        {
+          "top": "pearl-shell",
+          "bottom": "nightwood-vines",
+          "density": 4,
+          "overlapPixels": 74,
+          "sha": "6fdd2c9fe8b6e4e651dcc7e5bc35b286eb973eac6adff9af4033c891c8d29614"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "amber-tower",
+          "density": 4,
+          "overlapPixels": 48,
+          "sha": "3f9be202bffa211bd3fa4ce15ae57bfe7191389fd93c4e7c38ee38088f66e6ee"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "solar-crest",
+          "density": 4,
+          "overlapPixels": 40,
+          "sha": "df252b5d17feacc1627c41b65dd4fcca9947ec65bb8cd80f5b3b6a5ba9d80638"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "brass-burgundy",
+          "density": 4,
+          "overlapPixels": 67,
+          "sha": "c66f84e7746e4ad7e75ec49d1196141329c307bdf0dffb06ddd5ad5ced043635"
+        },
+        {
+          "top": "frost-bloom",
+          "bottom": "nightwood-vines",
+          "density": 4,
+          "overlapPixels": 68,
+          "sha": "e6cf17906d32acbee360284fb793b9d85c6365c5c63531a9e9aa266e80f292a4"
+        }
+      ],
+      "roleNames": [
+        "crown",
+        "shaft"
+      ],
+      "grip": [
+        32,
+        40
+      ],
+      "tipLength": 30
+    }
+  },
+  "sourceReceipts": [
+    {
+      "author": "Cethiel",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://opengameart.org/content/swords-set-2",
+      "download": "https://opengameart.org/sites/default/files/Swords%20-%20Set%202.zip",
+      "archiveSha256": "0bb79103a3e3179e4d38b48c509062ebafb0e901128a390b36dcc3369293b194",
+      "member": "Sword_3/34.png",
+      "originalSha256": "3b391397d0ff39f6f4284b45e344ca959b78e960eb8034ede366d37ef2725247",
+      "sourcePageSha256": "5f173b2007176424611443342cd2b120371f3e21175e8cf69bbba6fb3788498b",
+      "verifiedDate": "2027-01-01"
+    },
+    {
+      "author": "Cethiel",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://opengameart.org/content/swords-set-3",
+      "download": "https://opengameart.org/sites/default/files/Swords%20-%20Set%203.zip",
+      "archiveSha256": "0428cf8fc2d25375d86f7727784a30fc5d94806b0e3f798cc6bb6004dcb2f68a",
+      "member": "Sword_2/76.png",
+      "originalSha256": "4af29487cc4a5535475170a9dbe558705c4cc678681a09c84957fe1a99799e87",
+      "sourcePageSha256": "567d48484d3b072f7c0e6e409c6021130543f4a4d168b7792c62799d3b142642",
+      "verifiedDate": "2027-01-01"
+    },
+    {
+      "author": "Cethiel",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://opengameart.org/content/magic-staffs-set-1",
+      "download": "https://opengameart.org/sites/default/files/Magic%20Staffs%20-%20Set%201.zip",
+      "archiveSha256": "5e11d16afad79a2bd3f19ce1393efa96abd39436ae34ae0ccb12d850e1c28abf",
+      "member": "Magic Staff 5/1.png",
+      "originalSha256": "8a4d832f04bc1f72cec5686cea4931aa24f8fc6dca78f2b98f5f5e06bdcde997",
+      "sourcePageSha256": "6fa7b2370db58f67b2c7e6f96bb369de2eafdb5b1654f2b8cbac72816c027100",
+      "verifiedDate": "2027-01-01"
+    },
+    {
+      "author": "Cethiel",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://opengameart.org/content/magic-staffs-set-1",
+      "download": "https://opengameart.org/sites/default/files/Magic%20Staffs%20-%20Set%201.zip",
+      "archiveSha256": "5e11d16afad79a2bd3f19ce1393efa96abd39436ae34ae0ccb12d850e1c28abf",
+      "member": "Magic Staff 6/1.png",
+      "originalSha256": "d1c2ff7b21f8060de97c36de83a6404134a5fc582cae4cf24cd3e91c19a0be2c",
+      "sourcePageSha256": "6fa7b2370db58f67b2c7e6f96bb369de2eafdb5b1654f2b8cbac72816c027100",
+      "verifiedDate": "2027-01-01"
+    }
+  ],
+  "runtimeIntegrated": false
+}
