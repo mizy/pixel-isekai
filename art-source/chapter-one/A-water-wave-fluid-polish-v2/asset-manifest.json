@@ -1,0 +1,104 @@
+{
+  "scope": "water V2 replacement candidate; no runtime or gameplay changes",
+  "items": [
+    {
+      "id": "crown",
+      "source": "source/water-atlas.png",
+      "sourceSha": "8688100441be595eefc71b4588f1af7ac91357cd336cab02454786c57874f007",
+      "raw": "textures/crown-raw.png",
+      "texture": "textures/crown-4x.png",
+      "logical": "textures/crown-1x.png",
+      "sourceRect": [
+        30,
+        84,
+        598,
+        534
+      ],
+      "sourceSize": [
+        568,
+        450
+      ],
+      "sourcePixelsPerLogicalPixel": 9.627118644067796,
+      "pivot": [
+        128,
+        210
+      ]
+    },
+    {
+      "id": "crest",
+      "source": "source/water-atlas.png",
+      "sourceSha": "8688100441be595eefc71b4588f1af7ac91357cd336cab02454786c57874f007",
+      "raw": "textures/crest-raw.png",
+      "texture": "textures/crest-4x.png",
+      "logical": "textures/crest-1x.png",
+      "sourceRect": [
+        608,
+        119,
+        1245,
+        528
+      ],
+      "sourceSize": [
+        637,
+        409
+      ],
+      "sourcePixelsPerLogicalPixel": 10.796610169491526,
+      "pivot": [
+        128,
+        210
+      ]
+    },
+    {
+      "id": "droplet",
+      "source": "source/water-atlas.png",
+      "sourceSha": "8688100441be595eefc71b4588f1af7ac91357cd336cab02454786c57874f007",
+      "raw": "textures/droplet-raw.png",
+      "texture": "textures/droplet-4x.png",
+      "logical": "textures/droplet-1x.png",
+      "sourceRect": [
+        160,
+        640,
+        463,
+        1167
+      ],
+      "sourceSize": [
+        303,
+        527
+      ],
+      "sourcePixelsPerLogicalPixel": 9.000973451327434,
+      "pivot": [
+        128,
+        236
+      ]
+    },
+    {
+      "id": "foam",
+      "source": "source/water-atlas.png",
+      "sourceSha": "8688100441be595eefc71b4588f1af7ac91357cd336cab02454786c57874f007",
+      "raw": "textures/foam-raw.png",
+      "texture": "textures/foam-4x.png",
+      "logical": "textures/foam-1x.png",
+      "sourceRect": [
+        567,
+        843,
+        1214,
+        1062
+      ],
+      "sourceSize": [
+        647,
+        219
+      ],
+      "sourcePixelsPerLogicalPixel": 10.966101694915254,
+      "pivot": [
+        128,
+        128
+      ]
+    }
+  ],
+  "anchor": [
+    192,
+    207
+  ],
+  "duration": 1720,
+  "textureOrigin": "original transparent painterly water generation",
+  "version": "water-fluid-v2"
+}

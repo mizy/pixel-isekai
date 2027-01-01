@@ -35,3 +35,5 @@ node art-source/chapter-one/A-elemental-vfx-lab-v1/verify.mjs /tmp/Pixel-Isekai-
 ```
 
 build.mjs 从新项目目录重建，原有 projects 先移至独立备份；不得覆盖已被审片确认的工程。真实源 atlas 与数值场源帧分别在 source/ 与 sim/。执行经过验证的固定 MZ Animate 版本 b1b7de1。
+
+> 15:38 用户退回旧潮汐震波的水体表现，V1保留为历史审片，不再列为当前工厂候选；同时间真实对照见 [水系 V2](../A-water-wave-fluid-polish-v2/README.md)。其他三系候选保留，不重复计数。
