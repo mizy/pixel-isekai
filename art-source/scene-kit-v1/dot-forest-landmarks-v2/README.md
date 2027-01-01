@@ -36,3 +36,7 @@ node "$D/aggregate.mjs"
 # 启动 STUDIO_PORT=5297 node tools/workbench/index.mjs serve
 DOT_WORKBENCH_ORIGIN=http://127.0.0.1:5297 node "$D/check-browser.mjs"
 ```
+
+### 06:12 一键复验明确语义覆盖
+
+早先4.396秒的历史一键仅重放结构/阴影及原生像素，不应冒称独立石拱负例被再次执行。现将现有开口诊断抽成单一可复用模块，由独立脚本和一键真实共用。实际重新运行3批12件/24阴影/12布局4.379秒，石拱真实原始1×/4×开口及双密度填实负例全重新测量，与旧独立结果完全相同；其余两批明确NOT_APPLICABLE，缺少/失效的声明证据显示PENDING或REVIEW，不算通过，不改变100点结构分。独立脚本重做的历史JSON/PNG哈希完全一致。 [语义一键新回执](preview/semantic-replay.json)。

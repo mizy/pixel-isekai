@@ -1,0 +1,109 @@
+{
+  "gate": {
+    "status": "CANDIDATE_COMPLETE",
+    "semanticStatus": "OBSERVED",
+    "semanticChecks": 1,
+    "count": 12,
+    "shadowSamples": 24,
+    "nativeLayouts": 12,
+    "elapsedMs": 4378.753959
+  },
+  "semantic": [
+    [
+      "dot-craft-furnishings-v2",
+      "NOT_APPLICABLE",
+      []
+    ],
+    [
+      "dot-village-supply-v2",
+      "NOT_APPLICABLE",
+      []
+    ],
+    [
+      "dot-forest-landmarks-v2",
+      "OBSERVED",
+      [
+        {
+          "id": "dot-fl-broken-arch",
+          "status": "OBSERVED",
+          "oldFactsExact": true,
+          "fresh": {
+            "scope": "independent visual transparency corridor, never a collision or navigability claim",
+            "roi": [
+              28,
+              24,
+              8,
+              33
+            ],
+            "original": [
+              {
+                "density": 1,
+                "clear": 264,
+                "total": 264,
+                "coverage": 1,
+                "status": "OBSERVED"
+              },
+              {
+                "density": 4,
+                "clear": 4224,
+                "total": 4224,
+                "coverage": 1,
+                "status": "OBSERVED"
+              }
+            ],
+            "filledNegative": [
+              {
+                "density": 1,
+                "clear": 0,
+                "total": 264,
+                "coverage": 0,
+                "status": "REVIEW"
+              },
+              {
+                "density": 4,
+                "clear": 0,
+                "total": 4224,
+                "coverage": 0,
+                "status": "REVIEW"
+              }
+            ],
+            "generalStructureOriginal": 100,
+            "generalStructureFilled": 100,
+            "generalStructureFilledStatus": "OBSERVED",
+            "notIncludedInOfficialScore": true
+          }
+        }
+      ]
+    ]
+  ],
+  "browser": [
+    {
+      "width": 1440,
+      "qualityRows": 182,
+      "diagnosticCategories": 5,
+      "propRows": 4,
+      "filter": "passed",
+      "factoryAtomsOpened": 4,
+      "factorySourcePathVerified": true,
+      "archSemanticVisible": true,
+      "layoutSwitch": "passed",
+      "shadowToggle": "passed",
+      "qualityAndReviewNoOverflow": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "qualityRows": 182,
+      "diagnosticCategories": 5,
+      "propRows": 4,
+      "filter": "passed",
+      "factoryAtomsOpened": 4,
+      "factorySourcePathVerified": true,
+      "archSemanticVisible": true,
+      "layoutSwitch": "passed",
+      "shadowToggle": "passed",
+      "qualityAndReviewNoOverflow": true,
+      "errors": []
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {auditSceneProp} from './atom-scene-prop.mjs';
+import {openingContract,evaluateOpening,openingCoverage} from './atom-scene-semantic.mjs';
 import {auditShadowAsset} from './atom-scene-shadow.mjs';
 import {buildKit} from '../../../../tools/scenes/kit.mjs';
 const ok=(v,msg)=>{if(!v)throw Error(msg);};
@@ -96,7 +97,18 @@ async function runBatch(name,root){
   const shadow={structuralScore:Math.min(...samples.map(s=>s.structuralScore)),status:samples.every(s=>s.status==='OBSERVED')?'OBSERVED':'FAIL',samples};
   rows.push({...r,shadow,status:r.status==='OBSERVED'&&shadow.status==='OBSERVED'?'OBSERVED':'FAIL'});inputs.set(item.id,{x,high,s});
  }
- const gate=gateSceneRows(rows,prior);ok(gate.status==='CANDIDATE_COMPLETE',gate.errors.join('; '));const negatives=await replayNegatives(m,read,inputs,prior),staticMs=performance.now()-start;
+ const gate=gateSceneRows(rows,prior);ok(gate.status==='CANDIDATE_COMPLETE',gate.errors.join('; '));const negatives=await replayNegatives(m,read,inputs,prior);
+ const semantic=[];
+ if(name==='dot-forest-landmarks-v2'||inputs.has(openingContract.id)){
+  const item=m.items.find(i=>i.id===openingContract.id),input=inputs.get(openingContract.id)?.x;
+  if(!item||!input||!existsSync(resolve(dir,'preview/arch-opening.json')))semantic.push({id:openingContract.id,status:'PENDING',reason:'declared opening or historical receipt missing'});
+  else {const previous=json('preview/arch-opening.json'),result=evaluateOpening(item,[input.low.canvas,input.high.canvas]);
+   const status=openingCoverage(previous)==='OBSERVED'&&openingCoverage(result)==='OBSERVED'&&exact(previous,result)?'OBSERVED':'REVIEW';
+   semantic.push({id:item.id,status,oldFactsExact:exact(previous,result),fresh:result});
+  }
+ }
+ const semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE';
+ const staticMs=performance.now()-start;
  // Source references of actual native kit, including reused real terrain, are frozen.
  const gitRoot=realpathSync(process.cwd());
  for(const s of kit.sources){const f=safeRead(gitRoot,s.source);hashes.set(f.path,sha(f.bytes));}
@@ -128,17 +140,17 @@ async function runBatch(name,root){
   rendered.push(row);
  }
  const nativeMs=performance.now()-nativeStart;ok([...hashes].every(([p,d])=>sha(readFileSync(p))===d),'source or historic evidence changed during run');
- return {name,gate,rows,negatives,atoms,layouts:rendered,staticMs,nativeMs,inputHashes:Object.fromEntries([...hashes].map(([p,d])=>[p.slice(gitRoot.length+1),d]))};
+ return {name,gate,rows,negatives,semantic,semanticStatus,atoms,layouts:rendered,staticMs,nativeMs,inputHashes:Object.fromEntries([...hashes].map(([p,d])=>[p.slice(gitRoot.length+1),d]))};
 }
 async function main(opts){
  const start=performance.now(),repo=realpathSync(process.cwd()),base=resolve(repo,'.verify/scene-production');mkdirSync(base,{recursive:true});ok(realpathSync(base)===base,'unsafe output root');const out=resolve(base,opts.run);ok(!existsSync(out),'run exists; choose new label');mkdirSync(out);ok(realpathSync(out)===out,'unsafe output');
- const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
+ const tools=['.agents/skills/pixel-benchmark/scripts/atom-scene-production.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-prop.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-shadow.mjs','.agents/skills/pixel-benchmark/scripts/atom-scene-semantic.mjs','tools/scenes/kit.mjs','tools/scenes/atoms.mjs','tools/scenes/components.mjs','tools/scenes/prefabs.mjs','tools/scenes/tiles.mjs'].map(p=>[p,sha(safeRead(repo,p).bytes)]);
  try{
   const batches=[];for(const name of opts.batches)batches.push(await runBatch(name,resolve(repo,'art-source/scene-kit-v1')));
   ok(tools.every(([p,d])=>sha(safeRead(repo,p).bytes)===d),'checker source changed');
-  const rows=batches.flatMap(x=>x.rows),gate={status:'CANDIDATE_COMPLETE',count:rows.length,shadowSamples:rows.reduce((n,r)=>n+r.shadow.samples.length,0),nativeLayouts:batches.reduce((n,r)=>n+r.layouts.length*2,0),elapsedMs:performance.now()-start};
+  const rows=batches.flatMap(x=>x.rows),semantic=batches.flatMap(x=>x.semantic),semanticStatus=semantic.length?semantic.every(x=>x.status==='OBSERVED')?'OBSERVED':semantic.some(x=>x.status==='REVIEW')?'REVIEW':'PENDING':'NOT_APPLICABLE',gate={status:['OBSERVED','NOT_APPLICABLE'].includes(semanticStatus)?'CANDIDATE_COMPLETE':'STRUCTURE_COMPLETE_SEMANTIC_'+semanticStatus,semanticStatus,semanticChecks:semantic.length,count:rows.length,shadowSamples:rows.reduce((n,r)=>n+r.shadow.samples.length,0),nativeLayouts:batches.reduce((n,r)=>n+r.layouts.length*2,0),elapsedMs:performance.now()-start};
   const report={schema:'scene-production-readonly-v1',scope:'Already-prepared, explicitly declared ground prop batches; actual native fresh build and historical facts; no formal approval or source production.',gate,batches,toolHashes:Object.fromEntries(tools)};
-  writeFileSync(resolve(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(gate);
+  writeFileSync(resolve(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(gate);if(!['OBSERVED','NOT_APPLICABLE'].includes(semanticStatus))process.exitCode=1;
  }catch(e){writeFileSync(resolve(out,'error.json'),JSON.stringify({status:'REVIEW',error:e.message},null,2)+'\n');throw e;}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await main(parseSceneProductionArgs(process.argv.slice(2)));

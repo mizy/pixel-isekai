@@ -29,3 +29,13 @@ test('source preflight independently finds all four genuine dirty source cells w
  assert(old.every(r=>r.status==='MATTE_REVIEW'&&r.clearFraction===0&&r.edgeOccupiedFraction===1));
  assert(recent.every(r=>r.status==='TRANSPARENT_CONTROL'&&r.clearFraction>.4&&r.edgeOccupiedFraction===0));
 });
+test('actual opt-in arch semantic gate replays its separate measured negative and never treats absence as success',async()=>{
+ const {evaluateOpening,openingCoverage,filledOpening,openingContract}=await import('./atom-scene-semantic.mjs');
+ const {createCanvas,loadImage}=await import('@napi-rs/canvas');
+ const folder='art-source/scene-kit-v1/dot-forest-landmarks-v2/',data=JSON.parse(readFileSync(folder+'asset-manifest.json')),item=data.items.find(x=>x.id===openingContract.id);
+ const images=[];for(const d of [1,4]){const im=await loadImage(folder+item['art'+d+'x']),c=createCanvas(im.width,im.height);c.getContext('2d').drawImage(im,0,0);images.push(c);}
+ const result=evaluateOpening(item,images);assert.deepEqual(result,JSON.parse(readFileSync(folder+'preview/arch-opening.json')));assert.equal(openingCoverage(result),'OBSERVED');assert.equal(openingCoverage(undefined),'PENDING');
+ const missing=structuredClone(result);missing.original.pop();assert.equal(openingCoverage(missing),'PENDING');
+ const duplicate=structuredClone(result);duplicate.original[1]=duplicate.original[0];assert.equal(openingCoverage(duplicate),'PENDING');
+ const filled=evaluateOpening(item,images.map((c,i)=>filledOpening(c,[1,4][i],openingContract.roi)));assert.equal(filled.generalStructureOriginal,100);assert.equal(openingCoverage(filled),'PENDING');
+});
