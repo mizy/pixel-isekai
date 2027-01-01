@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';import {tmpdir} from 'node:os';import {join,dirname} from 'node:path';
 import {diagnosticRepository,diagnosticFiles} from './quality-diagnostics.mjs';
-const path='chapter-one/A-fourth-modular-sword-atoms/preview/equipment-visual-quality.json';
+const path='chapter-one/A-sixth-modular-focus-atoms/preview/equipment-visual-quality.json';
 const data={schema:'equipment-visual-structural-v1',count:1,rows:[{id:'example',structuralScore:100,status:'OBSERVED',socket:true,pairs:4,failedPairs:0}]};
 function fixture(){const root=mkdtempSync(join(tmpdir(),'v2-diagnostics-'));const file=join(root,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,JSON.stringify(data));return {root,file,clean:()=>rmSync(root,{recursive:true,force:true})};}
 test('known reports show explicitly scoped structural scores only',()=>{const f=fixture();try{const r=diagnosticRepository(f.root);assert.equal(r.list().length,1);assert.equal(r.detail('equipment').rows[0].score,100);assert.equal(r.detail('equipment').rows[0].status,'OBSERVED');assert.equal(r.detail('terrain'),null);assert.equal(r.report('../secret'),null);}finally{f.clean()}});

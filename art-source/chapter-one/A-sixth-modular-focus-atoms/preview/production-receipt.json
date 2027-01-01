@@ -1,0 +1,46 @@
+{
+  "schema": "dot-modular-equipment-production-v2",
+  "scope": "Four independent original fantasy sprite decorative components, no runtime integration.",
+  "sourceOutput": "2027-01-01T19:43:18.720Z",
+  "imagegenWallSeconds": 33.5,
+  "normalizedSourceDensity": [
+    {
+      "id": "tide-coral-orbit",
+      "sourcePixelsPerLogicalPixel": 36.16705068920544
+    },
+    {
+      "id": "opal-cathedral",
+      "sourcePixelsPerLogicalPixel": 35.41676470574666
+    },
+    {
+      "id": "porcelain-birch-wrap",
+      "sourcePixelsPerLogicalPixel": 18.222560972461082
+    },
+    {
+      "id": "amber-walnut-wrap",
+      "sourcePixelsPerLogicalPixel": 18.611194029666034
+    }
+  ],
+  "sourceToFullCandidateSeconds": 278,
+  "fullCandidateTime": "2027-01-01T19:47:57.151Z",
+  "newAtoms": 4,
+  "cumulativeNewAtoms": 30,
+  "static": {
+    "parts": 28,
+    "pairs": 272,
+    "failedPairs": 0,
+    "observed": 28
+  },
+  "native": {
+    "frames": 23040,
+    "mzIssues": 0,
+    "maxPixelGrip": 0.7181379535588632
+  },
+  "rework": [
+    "actual 1× gaps (all4 initial failed); aligned source visual points and antialiased true 16× normalization then directly downsampled",
+    "initial factory candidate viewer used grip anchor as bottom framing, clipped bottom; kept art/grip unchanged and set inspection framing anchor",
+    "actual hidden stage canvas was not candidate view; browser checker now uses visible project canvas"
+  ],
+  "unitTests": 113,
+  "notes": "Measured from source output to complete factory/browser candidate. Image generation tool wall recorded independently. Different artwork/native group sizes and additional checks prevent comparable production-rate claims."
+}
