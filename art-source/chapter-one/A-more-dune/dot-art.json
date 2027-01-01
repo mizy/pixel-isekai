@@ -1,0 +1,25 @@
+{
+  "scope": "asset-only",
+  "base": "8f2bf45be2e652ff8db7c7ccfae92ce680971ebe",
+  "ids": [
+    "dune-coat",
+    "dune-trousers"
+  ],
+  "source": [
+    "source/upper-source.png",
+    "source/lower-source-v1.png"
+  ],
+  "atlas": [
+    "dune-coat.png",
+    "dune-trousers.png"
+  ],
+  "config": [
+    "dune-coat.json",
+    "dune-trousers.json"
+  ],
+  "candidate": true,
+  "runtimeIntegrated": false,
+  "description": "沙色轻麻布、陶红刺绣束带、青金吊坠和软旅行靴。轻装披肩区别于猎人皮衣和普通旅装。",
+  "nativeReview": "native-eight-view.png",
+  "mixReview": "native-mix.png"
+}
