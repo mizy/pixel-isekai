@@ -1,0 +1,205 @@
+{
+  "purpose": "Targeted native fit pilot; thresholds calibrated for normal forward-facing Rosa, not a global hair style rule",
+  "base": "42aee732",
+  "regions": {
+    "leftEye": [
+      0.305,
+      0.596,
+      0.13,
+      0.09
+    ],
+    "rightEye": [
+      0.714,
+      0.596,
+      0.13,
+      0.09
+    ],
+    "leftBrow": [
+      0.27,
+      0.44,
+      0.13,
+      0.035
+    ],
+    "rightBrow": [
+      0.73,
+      0.44,
+      0.13,
+      0.035
+    ],
+    "mouth": [
+      0.5,
+      0.84,
+      0.11,
+      0.035
+    ]
+  },
+  "measurements": {
+    "before": {
+      "leftEye": 0.064,
+      "rightEye": 0.236,
+      "leftBrow": 0.739,
+      "rightBrow": 0.276,
+      "mouth": 0
+    },
+    "after": {
+      "leftEye": 0,
+      "rightEye": 0.048,
+      "leftBrow": 0.228,
+      "rightBrow": 0.126,
+      "mouth": 0
+    },
+    "negative: smaller/lower": {
+      "leftEye": 0.332,
+      "rightEye": 0.472,
+      "leftBrow": 0.615,
+      "rightBrow": 0.478,
+      "mouth": 0
+    }
+  },
+  "cast": [
+    {
+      "id": "hero-four",
+      "body": "male",
+      "changed": 0,
+      "frames": 16
+    },
+    {
+      "id": "mira",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "roland",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "geln",
+      "body": "sturdy",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "luna",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "rosa",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "aila",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "balo",
+      "body": "sturdy",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "lily",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "vera",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "ranger",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "tom",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "pip",
+      "body": "sturdy",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "nico",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "bain",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "south_keeper",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "river_netmender",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "portal_bookbinder",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "creek_bridgekeeper",
+      "body": "sturdy",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "lake_watcher",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "farmer",
+      "body": "male",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "town_child",
+      "body": "child",
+      "changed": 0,
+      "frames": 16
+    },
+    {
+      "id": "forest_hunter",
+      "body": "sturdy",
+      "changed": 16,
+      "frames": 16
+    },
+    {
+      "id": "ruins_scholar",
+      "body": "female",
+      "changed": 16,
+      "frames": 16
+    }
+  ]
+}
