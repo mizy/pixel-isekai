@@ -1,0 +1,239 @@
+{
+  "dirs": [
+    "down",
+    "se",
+    "right",
+    "ne",
+    "up",
+    "nw",
+    "left",
+    "sw"
+  ],
+  "actions": [
+    "idle",
+    "run",
+    "cut0",
+    "cast"
+  ],
+  "groups": {
+    "trail-hat--trail-boots": {
+      "idle": {
+        "file": "preview/trail-hat--trail-boots-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "run": {
+        "file": "preview/trail-hat--trail-boots-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cut0": {
+        "file": "preview/trail-hat--trail-boots-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cast": {
+        "file": "preview/trail-hat--trail-boots-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/trail-hat--trail-boots-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "motion-run": {
+        "file": "preview/trail-hat--trail-boots-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "motion-cut0": {
+        "file": "preview/trail-hat--trail-boots-motion-cut0.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "eight": "preview/trail-hat--trail-boots-eight.png"
+    },
+    "trail-hat--moon-boots": {
+      "idle": {
+        "file": "preview/trail-hat--moon-boots-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "run": {
+        "file": "preview/trail-hat--moon-boots-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cut0": {
+        "file": "preview/trail-hat--moon-boots-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cast": {
+        "file": "preview/trail-hat--moon-boots-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      }
+    },
+    "moon-cap--trail-boots": {
+      "idle": {
+        "file": "preview/moon-cap--trail-boots-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "run": {
+        "file": "preview/moon-cap--trail-boots-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cut0": {
+        "file": "preview/moon-cap--trail-boots-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cast": {
+        "file": "preview/moon-cap--trail-boots-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      }
+    },
+    "moon-cap--moon-boots": {
+      "idle": {
+        "file": "preview/moon-cap--moon-boots-idle.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "run": {
+        "file": "preview/moon-cap--moon-boots-run.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cut0": {
+        "file": "preview/moon-cap--moon-boots-cut0.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "cast": {
+        "file": "preview/moon-cap--moon-boots-cast.webp",
+        "cols": 3,
+        "count": 24,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "motion-idle": {
+        "file": "preview/moon-cap--moon-boots-motion-idle.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "motion-run": {
+        "file": "preview/moon-cap--moon-boots-motion-run.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "motion-cut0": {
+        "file": "preview/moon-cap--moon-boots-motion-cut0.webp",
+        "cols": 5,
+        "count": 20,
+        "size": [
+          304,
+          501
+        ]
+      },
+      "eight": "preview/moon-cap--moon-boots-eight.png"
+    }
+  },
+  "crop": [
+    350,
+    24,
+    730,
+    650
+  ],
+  "size": [
+    304,
+    501
+  ],
+  "displayScale": "80% directly resampled from captured native canvas crop, source PNG intact"
+}
