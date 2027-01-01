@@ -1,0 +1,80 @@
+{
+  "source": {
+    "sha": "2eced938fb1505827d0cd41f93324c6666a6438ab64210af32ea5596673cbcc4",
+    "size": [
+      2048,
+      768
+    ]
+  },
+  "old": {
+    "sha": "321ba7e70b8f1ec7c4261ca7f9ff8f55a16b18ec59483a94b047b55ffbcaf483",
+    "size": [
+      576,
+      452
+    ]
+  },
+  "atlas": {
+    "sha": "76538b056b94efc46b8da3aeb7be9c3c53697276e5dc17ba51fd538441129b06",
+    "size": [
+      576,
+      580
+    ]
+  },
+  "originalPixelsPreserved": true,
+  "parts": {
+    "se_shell": {
+      "sourceCell": [
+        0,
+        0,
+        1024,
+        768
+      ],
+      "crop": [
+        172,
+        164,
+        821,
+        575
+      ],
+      "size": [
+        67,
+        43
+      ],
+      "sha": "c01266d254b7e54c54a244cde24b5152f349ce6cca1f1de33f2c266ba2e6f754",
+      "origin": {
+        "x": 0,
+        "y": 452,
+        "width": 67,
+        "height": 43,
+        "pivotX": 33.5,
+        "pivotY": 21.5
+      }
+    },
+    "ne_shell": {
+      "sourceCell": [
+        1024,
+        0,
+        2048,
+        768
+      ],
+      "crop": [
+        208,
+        173,
+        836,
+        554
+      ],
+      "size": [
+        66,
+        41
+      ],
+      "sha": "60a2dc6e0b5812d0bedd70dcc72c98998f57ef1322350ddd804f4d5cd463df09",
+      "origin": {
+        "x": 128,
+        "y": 452,
+        "width": 66,
+        "height": 41,
+        "pivotX": 33.0,
+        "pivotY": 20.5
+      }
+    }
+  }
+}

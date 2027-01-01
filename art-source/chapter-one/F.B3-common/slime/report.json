@@ -1,0 +1,1273 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "kind": "slime",
+  "title": "史莱姆",
+  "source": "public/assets/monsters/rigs/slime-2ca2dd56e033.png",
+  "texture": null,
+  "textureSHA": "2ca2dd56e0334c9e5f2cfd5493b7c6ec9ad8b66773b74c820578c52e48e8712e",
+  "reuseConfig": "F.B2/slime.json",
+  "extra": null,
+  "priorClips": [
+    {
+      "id": "observe",
+      "sha": "fa95353b9cbd6bf276f0fc143a630a865f89f3063db56abf2f9da8b98ee2fc66"
+    }
+  ],
+  "frameCount": 1456,
+  "samples": 5824,
+  "root": 0,
+  "foot": 0,
+  "anchor": 0,
+  "originalPixels": {
+    "untouched": 468,
+    "changed": 0,
+    "targetEndpoints": 8,
+    "targetEndpointMismatches": 0
+  },
+  "takes": {
+    "down": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "50e45cd0a7da21e2eb1fcefa0853d749e2edc8f7395fe763146655295f743262",
+        "bbox": [
+          82,
+          100,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "c0eee5586a3849544415302b50870bddde4483c827665e96ce56f00ff11288d9",
+        "bbox": [
+          81,
+          96,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          0
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "c80c49b8adffe1e219339cbfa0855661830d82910328fa4078516c4deefd8e57",
+        "bbox": [
+          82,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "563f60a3008673a66a9edb92dd1482797591c76484821456bb3305eda165cf2f",
+        "bbox": [
+          79,
+          101,
+          145,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "3cd7e42fc0c2e97256f5ab5328a2fdb4bd1b077fbb515138831fcc26343b4b88",
+        "bbox": [
+          81,
+          100,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "4b4e18c10f6f48af3435c278e6d6beb31aed424f4bda9113d766b208870c1c4d",
+        "bbox": [
+          80,
+          101,
+          144,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "ab3b6854d750eabb8ab28959f9c09bf86231ba7c9467080a3cc881b57eae54b2",
+        "bbox": [
+          81,
+          91,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "27b0b553f0b0f6fbbd0f1fde2265de6dacf66ccb51c8d92c4aab58e807a4bc23",
+        "bbox": [
+          80,
+          101,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "9c5d43f9daaf4eb79c2b012404d8fc66a45f4399b53c0d8012b792da5d31bdb7",
+        "bbox": [
+          82,
+          100,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "se": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "f54a25383d8159a6113c9e7bbfa28c405a959148189c855afd1f34cece8eb4ff",
+        "bbox": [
+          82,
+          99,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "90c01a3b07ce870179a88ac822e05df8039d3adec05dbd847c1419075a0ba6eb",
+        "bbox": [
+          81,
+          95,
+          145,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          0.0016496852089849844
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "760eda0a200adeaa1779bfe20433a9e6091e108bfccf964e3bfddca82d970e8b",
+        "bbox": [
+          82,
+          101,
+          145,
+          149
+        ],
+        "center": [
+          0.16659999999999997,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "12cdca44939f65d6729ab5ae7811e4b48326211a7972b1a7dfd87136fd970f1f",
+        "bbox": [
+          81,
+          101,
+          149,
+          149
+        ],
+        "center": [
+          0.3808,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "c341406bcd1d0d7d8a727ca1d0a94e92de65d0f5baca43fa303c1875a2efba8b",
+        "bbox": [
+          81,
+          99,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "66276996a4d921ad1c640c47e318f00c11911039abd8a31e312e39400b6e3924",
+        "bbox": [
+          80,
+          101,
+          147,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "07db9d11d4b5735137a69fa6ac6cf94758dd05b640ab4ee90d7584aa2cb6a180",
+        "bbox": [
+          81,
+          90,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "e186905a86345ebe372fae544ab005f8523e6206acb6690bf83c8d86ab1471bf",
+        "bbox": [
+          80,
+          101,
+          146,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "147888b96442a3e5c997bc81bf3f6a45d1712789458b92aee6903c15ea6d9f94",
+        "bbox": [
+          82,
+          99,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "right": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "b45c91d245269066fb4b428b670b61b663ae05408f590c865d025115ceb8b2f9",
+        "bbox": [
+          82,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "16431d395646a15d6a77f6847ec737eaf3da3defb67682640ec989a35e90259d",
+        "bbox": [
+          81,
+          96,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          0.0024260076602721182
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "7f9729812cf789500d5b4615a49a52aa980a51b626b207b556dce93b42f8f9cd",
+        "bbox": [
+          82,
+          102,
+          144,
+          149
+        ],
+        "center": [
+          0.245,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "d40a8dad9cd1499d509b791d265dcd6d633a6378e15d5b1af4013373a4a3f09c",
+        "bbox": [
+          81,
+          102,
+          148,
+          149
+        ],
+        "center": [
+          0.56,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "23e6b1b1c19eccc99f6a1436f064d6aba449a082d696f5e8e3f296442c166665",
+        "bbox": [
+          81,
+          101,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "8544837b6ad8ef63e8e1955bdb7a72a2fa50d21d292ed2f8546a9c564bef2f13",
+        "bbox": [
+          79,
+          102,
+          145,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "f89ff4b2e40fef728cb86b2f5de219e8e26e9f9e8fb2f76be89a2ffb7dff5756",
+        "bbox": [
+          82,
+          92,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "bb1f5d842f755eda78fadb3d8de3462e5c30f7f8e5ed5d66273752386b53e8b8",
+        "bbox": [
+          80,
+          102,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "821b0da6845393573b7981b0e42ac13e5a3761eb4e1507db195ff8a1457c019a",
+        "bbox": [
+          82,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "ne": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "9ecdad84f76f04b98ac79ce7946d8a27c0bb3d93beae7d26aa1d035484016ffb",
+        "bbox": [
+          82,
+          99,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "5dc0ea356bdd2972492445f41bbaa18eb870ce7aeee740b10ca0f0acb4d63db1",
+        "bbox": [
+          81,
+          95,
+          145,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          0.0016496852089849844
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "a5901ef015c754ae5f05369c410d2078f2bfbbb050c31f63bad4805f2352a88a",
+        "bbox": [
+          82,
+          100,
+          145,
+          149
+        ],
+        "center": [
+          0.16659999999999997,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "64b117b099ba485760b3ca93295775bd9c6d1a57a2c19cc3ba0fa158da3883a2",
+        "bbox": [
+          81,
+          100,
+          149,
+          149
+        ],
+        "center": [
+          0.3808,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "edb5c642fc9cf8d8aa23aea50748b7e45873d03e4c64174cc502e6c70a22726e",
+        "bbox": [
+          81,
+          99,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "6e3c5acf797b4ab8cd3bc17655b9e0e466d27f7caa78cc3fcc054dd2ca0d06ec",
+        "bbox": [
+          80,
+          100,
+          147,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "de7edc886c0565f95d806f3791fdfb3d5dbaeee17d84ef3ce6c5430734fb0e96",
+        "bbox": [
+          81,
+          90,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "4a28a50bc925a0bc5b13045eb04a08813efbb8a25788436478b2e91a44675d2a",
+        "bbox": [
+          80,
+          100,
+          146,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "fa6271a3234d23b8d6ad19e544f33194edcf26aa835444f28bd8e961ca043342",
+        "bbox": [
+          82,
+          99,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "up": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "9f0051dbb1b62f9e816937f4de1b2d2622173b79e1a3af5b363960ec077a7d57",
+        "bbox": [
+          82,
+          100,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "95c9fefee3cefbfb7f20e02d4a2c3e14a36ad7c2e66499c50a0f270fcb0d24a4",
+        "bbox": [
+          81,
+          95,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          0
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "64884bcb4eafe763a6ac321811694da64bd248137adddb80e50c6f85ec8b122f",
+        "bbox": [
+          82,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "12368ccc8890580ce0287713eb37c7d34a39375a28dfc407dc63bb6f8ca73591",
+        "bbox": [
+          79,
+          101,
+          145,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "5afa0b8146d650f706f9dd6e8a050649965df2c3707d1701121284f12d93929d",
+        "bbox": [
+          81,
+          100,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "f9003753631e20e783e09b8fcf0e528caf988474c446767863cecbf261e481f8",
+        "bbox": [
+          80,
+          101,
+          144,
+          156
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "97d30158aa23f311280786c72630d061cea76507c4d732910de54bed908767a2",
+        "bbox": [
+          81,
+          91,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "addc63c9c4cebebaeb781bbe50df999dbd76bac2dd2160964e6c5c13a6189a8e",
+        "bbox": [
+          80,
+          101,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "7f128368d95094e6f80f527b36abf36dda621670c532c7d5d74ae1f326f17ab6",
+        "bbox": [
+          82,
+          100,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "nw": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "f5fead772088401bc9463a6619ae095a7e296258ed94762cc71b9deaeec3014f",
+        "bbox": [
+          80,
+          99,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "6af1549d6b56c26d6d58f9822caf7d766c33784abb88e46178a7be221d00e640",
+        "bbox": [
+          79,
+          95,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          -0.0016496852089849844
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "d4bd2477972449f76385870fc44b901493253ef593178d6a51e4f0f9fa936754",
+        "bbox": [
+          79,
+          100,
+          142,
+          149
+        ],
+        "center": [
+          -0.16659999999999997,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "6732f84e3b8d474aa80026b55669d4c85e4148f17f996d17924ebe091ef3b57e",
+        "bbox": [
+          75,
+          100,
+          143,
+          149
+        ],
+        "center": [
+          -0.3808,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "1db559a24178c92a8542162a7ca2554ca78872ec96984182ef81ebb80b3c90d9",
+        "bbox": [
+          80,
+          99,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "c10eb3473461070ec54f4617178de7cd2bc25bffdf95ba2002ff3c93befdd7df",
+        "bbox": [
+          77,
+          100,
+          144,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "13fe115a54587b5253cfb4e4bd0ccfff9437a8c093550ffbd5054e69441fc4b9",
+        "bbox": [
+          80,
+          90,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "c80cb7c5a72aec53e9b43f739b4621f00ddcbcf71a31fce9f5129898eea4e6ea",
+        "bbox": [
+          78,
+          100,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "9dc6ccca3ae2f6568c2436adc289a37f54726fe424e9d9a06d8b8f977ce5f32a",
+        "bbox": [
+          80,
+          99,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "left": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "baa891dfc9c64e48cee6360ff020660a5e037a1ca583163ee5c086c915ff371e",
+        "bbox": [
+          82,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "ec67fb1c28eda981756979182c71b8d157067edbfb8de1e2c0a22f91c096eddf",
+        "bbox": [
+          80,
+          96,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          -0.0024260076602721182
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "8bd2fe8c80a0122841057e1f104ca27a16f11c327ae513e6c185c3e984f1c351",
+        "bbox": [
+          80,
+          102,
+          142,
+          149
+        ],
+        "center": [
+          -0.245,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "bbbca4921535a485998562fe72a15d3ef4acb5b67ecd3e14e1adb236c84c1f4b",
+        "bbox": [
+          76,
+          102,
+          143,
+          149
+        ],
+        "center": [
+          -0.56,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "d721099d89f826a08c65eee612120206d8dc9466edc56546ef42772ef0e78dd3",
+        "bbox": [
+          81,
+          101,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "52276b6fb74ebd0a8fe84c63dc3d1ba27f6f4e42a6ffee566f232dd154fbd23e",
+        "bbox": [
+          79,
+          102,
+          145,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "c53e58c4e48d231e070704992a20c0166c0b807086ec0c7d6825c9a993ed8877",
+        "bbox": [
+          82,
+          92,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "1c12e9ca58344705bea2886ba1b0f2317e753442f87030479b522fdf83e515e0",
+        "bbox": [
+          80,
+          102,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "c713ae6298a9da07ed3e679b5db6c053774afe8f3f1d3f7e936189d90a119df3",
+        "bbox": [
+          82,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    },
+    "sw": {
+      "idle": {
+        "frames": 16,
+        "fps": 20,
+        "unique": 15,
+        "mid": "9ecaf27c2d80ba466db3fd8b266ad457574e130d87313f3ca593e3338b4b4da0",
+        "bbox": [
+          80,
+          99,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "walk": {
+        "frames": 16,
+        "fps": 32,
+        "unique": 15,
+        "mid": "9a8a3d5d673619492c188eaafb0ec9536c5305466e1041ad8f86eee65c1c5a5a",
+        "bbox": [
+          79,
+          95,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.61125,
+          -0.0016496852089849844
+        ]
+      },
+      "windup": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "6a46b1feaaefb5aef5fec41df9450aea2e1f34402208d35fdfbc4dbda91f32c0",
+        "bbox": [
+          79,
+          101,
+          142,
+          149
+        ],
+        "center": [
+          -0.16659999999999997,
+          -2.4,
+          0
+        ]
+      },
+      "attack": {
+        "frames": 17,
+        "fps": 40,
+        "unique": 17,
+        "mid": "ba6a093f0f502fb5a84af79109e60e7b003acd2a0a4a8a316252e78a21f754f7",
+        "bbox": [
+          75,
+          101,
+          143,
+          149
+        ],
+        "center": [
+          -0.3808,
+          -2.4,
+          0
+        ]
+      },
+      "hurt": {
+        "frames": 17,
+        "fps": 66.66666666666667,
+        "unique": 16,
+        "mid": "8c515ac3ab386d781db720a6507868d54f1f1b85ea8b7db716fb659780c430a2",
+        "bbox": [
+          80,
+          99,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "death": {
+        "frames": 17,
+        "fps": 24,
+        "unique": 17,
+        "mid": "65e5dbb2c67ae453759953d987f2072d36b97e52cab4f3594e99e83e25f30060",
+        "bbox": [
+          77,
+          101,
+          144,
+          157
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "jump": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 9,
+        "mid": "2d6d0a89c4ab131be0cb7a1a769ea5a325a1638f1a00c39f3c57170fa6cc488a",
+        "bbox": [
+          80,
+          90,
+          143,
+          149
+        ],
+        "center": [
+          0,
+          -4.4,
+          0
+        ]
+      },
+      "land_spread": {
+        "frames": 17,
+        "fps": 32,
+        "unique": 16,
+        "mid": "6890c70b4ad5e6e092f5a790269e090bd235ece726a19cbcd7b702b9946099c6",
+        "bbox": [
+          78,
+          101,
+          144,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      },
+      "observe": {
+        "frames": 48,
+        "fps": 30,
+        "unique": 47,
+        "mid": "f59f0d0d2162abf9f92b7ced5f7fcbfff956dcbc98db405cddf6099fc9ac30b8",
+        "bbox": [
+          80,
+          99,
+          142,
+          149
+        ],
+        "center": [
+          0,
+          -2.4,
+          0
+        ]
+      }
+    }
+  },
+  "changed": [
+    "attack"
+  ],
+  "scope": "Reused F.B1/F.B2 authentic diagonal textures and views. Original cardinal motions exact except named visual cue envelope, ordinary instant-contact slime/goblin retain frame0, same original clock and prior tracks."
+}

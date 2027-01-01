@@ -1,0 +1,1787 @@
+{
+  "parts": {
+    "down_shell": {
+      "x": 0,
+      "y": 0,
+      "width": 66,
+      "height": 42,
+      "pivotX": 33,
+      "pivotY": 21
+    },
+    "down_belly": {
+      "x": 72,
+      "y": 0,
+      "width": 53,
+      "height": 22,
+      "pivotX": 26.5,
+      "pivotY": 11
+    },
+    "down_stalk": {
+      "x": 144,
+      "y": 0,
+      "width": 11,
+      "height": 18,
+      "pivotX": 5.5,
+      "pivotY": 13.9
+    },
+    "down_eye": {
+      "x": 216,
+      "y": 0,
+      "width": 13,
+      "height": 14,
+      "pivotX": 6.5,
+      "pivotY": 8
+    },
+    "down_clawUpper": {
+      "x": 288,
+      "y": 0,
+      "width": 25,
+      "height": 23,
+      "pivotX": 19.43,
+      "pivotY": 10.55
+    },
+    "down_wrist": {
+      "x": 360,
+      "y": 0,
+      "width": 22,
+      "height": 14,
+      "pivotX": 4.34,
+      "pivotY": 7.1
+    },
+    "down_palm": {
+      "x": 432,
+      "y": 0,
+      "width": 33,
+      "height": 25,
+      "pivotX": 5.48,
+      "pivotY": 12.5
+    },
+    "down_jaw": {
+      "x": 504,
+      "y": 0,
+      "width": 21,
+      "height": 20,
+      "pivotX": 4.55,
+      "pivotY": 5.52
+    },
+    "down_legUpper": {
+      "x": 0,
+      "y": 72,
+      "width": 19,
+      "height": 17,
+      "pivotX": 4.4,
+      "pivotY": 5.38
+    },
+    "down_legLower": {
+      "x": 72,
+      "y": 72,
+      "width": 14,
+      "height": 20,
+      "pivotX": 4.4,
+      "pivotY": 4.24
+    },
+    "down_dorsal": {
+      "x": 144,
+      "y": 72,
+      "width": 26,
+      "height": 19,
+      "pivotX": 13,
+      "pivotY": 9.5
+    },
+    "down_guard": {
+      "x": 216,
+      "y": 72,
+      "width": 16,
+      "height": 15,
+      "pivotX": 8,
+      "pivotY": 7.5
+    },
+    "right_shell": {
+      "x": 288,
+      "y": 72,
+      "width": 64,
+      "height": 40,
+      "pivotX": 32,
+      "pivotY": 20
+    },
+    "right_belly": {
+      "x": 360,
+      "y": 72,
+      "width": 48,
+      "height": 21,
+      "pivotX": 24,
+      "pivotY": 10.5
+    },
+    "right_stalk": {
+      "x": 432,
+      "y": 72,
+      "width": 13,
+      "height": 19,
+      "pivotX": 4.25,
+      "pivotY": 14.6
+    },
+    "right_stalk_far": {
+      "x": 504,
+      "y": 72,
+      "width": 11,
+      "height": 16,
+      "pivotX": 3.75,
+      "pivotY": 12.08
+    },
+    "right_eye": {
+      "x": 0,
+      "y": 144,
+      "width": 13,
+      "height": 13,
+      "pivotX": 6.5,
+      "pivotY": 7.4
+    },
+    "right_eye_far": {
+      "x": 72,
+      "y": 144,
+      "width": 11,
+      "height": 11,
+      "pivotX": 5.5,
+      "pivotY": 6.2
+    },
+    "right_clawUpper": {
+      "x": 144,
+      "y": 144,
+      "width": 25,
+      "height": 21,
+      "pivotX": 19.43,
+      "pivotY": 10.5
+    },
+    "right_clawUpper_far": {
+      "x": 216,
+      "y": 144,
+      "width": 21,
+      "height": 18,
+      "pivotX": 16.11,
+      "pivotY": 9
+    },
+    "right_wrist": {
+      "x": 288,
+      "y": 144,
+      "width": 22,
+      "height": 14,
+      "pivotX": 4.34,
+      "pivotY": 7
+    },
+    "right_wrist_far": {
+      "x": 360,
+      "y": 144,
+      "width": 19,
+      "height": 12,
+      "pivotX": 3.95,
+      "pivotY": 6
+    },
+    "right_palm": {
+      "x": 432,
+      "y": 144,
+      "width": 33,
+      "height": 24,
+      "pivotX": 5.48,
+      "pivotY": 12.4
+    },
+    "right_palm_far": {
+      "x": 504,
+      "y": 144,
+      "width": 28,
+      "height": 21,
+      "pivotX": 4.88,
+      "pivotY": 10.84
+    },
+    "right_jaw": {
+      "x": 0,
+      "y": 216,
+      "width": 22,
+      "height": 16,
+      "pivotX": 4.7,
+      "pivotY": 8.84
+    },
+    "right_jaw_far": {
+      "x": 72,
+      "y": 216,
+      "width": 19,
+      "height": 14,
+      "pivotX": 4.25,
+      "pivotY": 7.7
+    },
+    "right_legUpper": {
+      "x": 144,
+      "y": 216,
+      "width": 19,
+      "height": 17,
+      "pivotX": 4.25,
+      "pivotY": 5.77
+    },
+    "right_legUpper_far": {
+      "x": 216,
+      "y": 216,
+      "width": 16,
+      "height": 14,
+      "pivotX": 3.8,
+      "pivotY": 4.9
+    },
+    "right_legLower": {
+      "x": 288,
+      "y": 216,
+      "width": 14,
+      "height": 20,
+      "pivotX": 4.3,
+      "pivotY": 4.24
+    },
+    "right_legLower_far": {
+      "x": 360,
+      "y": 216,
+      "width": 12,
+      "height": 17,
+      "pivotX": 3.84,
+      "pivotY": 3.82
+    },
+    "right_dorsal": {
+      "x": 432,
+      "y": 216,
+      "width": 26,
+      "height": 18,
+      "pivotX": 13,
+      "pivotY": 9
+    },
+    "right_guard": {
+      "x": 504,
+      "y": 216,
+      "width": 16,
+      "height": 14,
+      "pivotX": 8,
+      "pivotY": 7
+    },
+    "up_shell": {
+      "x": 0,
+      "y": 288,
+      "width": 65,
+      "height": 42,
+      "pivotX": 32.5,
+      "pivotY": 21
+    },
+    "up_belly": {
+      "x": 72,
+      "y": 288,
+      "width": 52,
+      "height": 22,
+      "pivotX": 26,
+      "pivotY": 11
+    },
+    "up_stalk": {
+      "x": 144,
+      "y": 288,
+      "width": 10,
+      "height": 19,
+      "pivotX": 5,
+      "pivotY": 14.9
+    },
+    "up_eye": {
+      "x": 216,
+      "y": 288,
+      "width": 13,
+      "height": 13,
+      "pivotX": 6.5,
+      "pivotY": 7.76
+    },
+    "up_clawUpper": {
+      "x": 288,
+      "y": 288,
+      "width": 25,
+      "height": 22,
+      "pivotX": 19.43,
+      "pivotY": 10.1
+    },
+    "up_wrist": {
+      "x": 360,
+      "y": 288,
+      "width": 21,
+      "height": 15,
+      "pivotX": 4.38,
+      "pivotY": 7.39
+    },
+    "up_palm": {
+      "x": 432,
+      "y": 288,
+      "width": 32,
+      "height": 28,
+      "pivotX": 6.2,
+      "pivotY": 19.28
+    },
+    "up_jaw": {
+      "x": 504,
+      "y": 288,
+      "width": 23,
+      "height": 22,
+      "pivotX": 5.04,
+      "pivotY": 16.22
+    },
+    "up_legUpper": {
+      "x": 0,
+      "y": 360,
+      "width": 19,
+      "height": 17,
+      "pivotX": 14.6,
+      "pivotY": 4.6
+    },
+    "up_legLower": {
+      "x": 72,
+      "y": 360,
+      "width": 14,
+      "height": 20,
+      "pivotX": 4.4,
+      "pivotY": 3.92
+    },
+    "up_dorsal": {
+      "x": 144,
+      "y": 360,
+      "width": 26,
+      "height": 19,
+      "pivotX": 13,
+      "pivotY": 9.5
+    },
+    "up_guard": {
+      "x": 216,
+      "y": 360,
+      "width": 16,
+      "height": 16,
+      "pivotX": 8,
+      "pivotY": 8
+    },
+    "shadow": {
+      "x": 0,
+      "y": 432,
+      "width": 81,
+      "height": 17,
+      "pivotX": 40.5,
+      "pivotY": 8.5
+    },
+    "se_shell": {
+      "x": 0,
+      "y": 452,
+      "width": 67,
+      "height": 43,
+      "pivotX": 33.5,
+      "pivotY": 21.5
+    },
+    "ne_shell": {
+      "x": 128,
+      "y": 452,
+      "width": 66,
+      "height": 41,
+      "pivotX": 33.0,
+      "pivotY": 20.5
+    }
+  },
+  "views": {
+    "se": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -30,
+        "angle": 0,
+        "flip": false,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -6.75,
+        "z": 0,
+        "angle": 0,
+        "flip": false
+      },
+      {
+        "id": "belly",
+        "parent": "body",
+        "x": 0.0,
+        "y": 2.0,
+        "z": 1,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_belly"
+      },
+      {
+        "id": "L0U",
+        "parent": "body",
+        "x": -4.884,
+        "y": -0.6099999999999998,
+        "z": -7,
+        "angle": 36,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L0L",
+        "parent": "L0U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L1U",
+        "parent": "body",
+        "x": -2.156,
+        "y": 0.32000000000000006,
+        "z": -7,
+        "angle": 45,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L1L",
+        "parent": "L1U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L2U",
+        "parent": "body",
+        "x": 0.484,
+        "y": 1.2200000000000002,
+        "z": -7,
+        "angle": 51,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L2L",
+        "parent": "L2U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L3U",
+        "parent": "body",
+        "x": 3.124,
+        "y": 2.12,
+        "z": -7,
+        "angle": 58,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L3L",
+        "parent": "L3U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "R0U",
+        "parent": "body",
+        "x": -3.3000000000000003,
+        "y": 1.7999999999999998,
+        "z": 4,
+        "angle": 36,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R0L",
+        "parent": "R0U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R1U",
+        "parent": "body",
+        "x": -0.5719999999999998,
+        "y": 2.73,
+        "z": 4,
+        "angle": 45,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R1L",
+        "parent": "R1U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R2U",
+        "parent": "body",
+        "x": 2.068,
+        "y": 3.63,
+        "z": 4,
+        "angle": 51,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R2L",
+        "parent": "R2U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R3U",
+        "parent": "body",
+        "x": 4.708,
+        "y": 4.529999999999999,
+        "z": 4,
+        "angle": 58,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R3L",
+        "parent": "R3U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "shell",
+        "parent": "body",
+        "x": 0.0,
+        "y": -0.6960000000000001,
+        "z": 3,
+        "angle": 0.0,
+        "flip": false,
+        "part": "se_shell"
+      },
+      {
+        "id": "dorsal",
+        "parent": "shell",
+        "x": -0.68,
+        "y": -1.208,
+        "z": 4,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_dorsal"
+      },
+      {
+        "id": "guardL",
+        "parent": "shell",
+        "x": -0.6969999999999994,
+        "y": -1.2360000000000002,
+        "z": 2,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_guard"
+      },
+      {
+        "id": "guardR",
+        "parent": "shell",
+        "x": 3.689,
+        "y": 1.552,
+        "z": 5,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_guard"
+      },
+      {
+        "id": "clawLU",
+        "parent": "body",
+        "x": 0.5270000000000006,
+        "y": -1.2040000000000002,
+        "z": 0,
+        "angle": -12.14,
+        "flip": true,
+        "part": "right_clawUpper_far"
+      },
+      {
+        "id": "clawLW",
+        "parent": "clawLU",
+        "x": 0.6680000000000001,
+        "y": 0.21600000000000003,
+        "z": 0.2,
+        "angle": 2.0700000000000003,
+        "flip": false,
+        "part": "right_wrist_far"
+      },
+      {
+        "id": "clawLP",
+        "parent": "clawLW",
+        "x": 0.6930000000000003,
+        "y": 0.0,
+        "z": 0.4,
+        "angle": -0.62,
+        "flip": false,
+        "part": "right_palm_far"
+      },
+      {
+        "id": "clawLJ",
+        "parent": "clawLP",
+        "x": 0.8615000000000002,
+        "y": 0.588,
+        "z": 0.5,
+        "angle": 4.69,
+        "flip": false,
+        "part": "right_jaw_far"
+      },
+      {
+        "id": "eyeLSt",
+        "parent": "body",
+        "x": 1.7129999999999999,
+        "y": -1.472,
+        "z": 5,
+        "angle": 5.8,
+        "flip": false,
+        "part": "right_stalk_far"
+      },
+      {
+        "id": "eyeLBall",
+        "parent": "eyeLSt",
+        "x": 0.7140000000000001,
+        "y": -2.43,
+        "z": 5.1,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_eye_far"
+      },
+      {
+        "id": "clawRU",
+        "parent": "body",
+        "x": 4.913,
+        "y": 1.448,
+        "z": 7,
+        "angle": 8.0,
+        "flip": true,
+        "part": "right_clawUpper"
+      },
+      {
+        "id": "clawRW",
+        "parent": "clawRU",
+        "x": 2.732,
+        "y": 0.21600000000000003,
+        "z": 7.2,
+        "angle": 2.0700000000000003,
+        "flip": false,
+        "part": "right_wrist"
+      },
+      {
+        "id": "clawRP",
+        "parent": "clawRW",
+        "x": 2.843,
+        "y": 0.0,
+        "z": 7.4,
+        "angle": 0.62,
+        "flip": false,
+        "part": "right_palm"
+      },
+      {
+        "id": "clawRJ",
+        "parent": "clawRP",
+        "x": 2.5385,
+        "y": 0.588,
+        "z": 7.5,
+        "angle": 2.21,
+        "flip": false,
+        "part": "right_jaw"
+      },
+      {
+        "id": "eyeRSt",
+        "parent": "body",
+        "x": 3.8629999999999995,
+        "y": 0.6360000000000001,
+        "z": 8,
+        "angle": 10.76,
+        "flip": false,
+        "part": "right_stalk"
+      },
+      {
+        "id": "eyeRBall",
+        "parent": "eyeRSt",
+        "x": 0.7140000000000001,
+        "y": -2.43,
+        "z": 8.1,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_eye"
+      }
+    ],
+    "ne": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -30,
+        "angle": 0,
+        "flip": false,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -6.75,
+        "z": 0,
+        "angle": 0,
+        "flip": false
+      },
+      {
+        "id": "belly",
+        "parent": "body",
+        "x": 0.0,
+        "y": 2.0,
+        "z": 1,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_belly"
+      },
+      {
+        "id": "L0U",
+        "parent": "body",
+        "x": -4.884,
+        "y": 1.97,
+        "z": -7,
+        "angle": 52,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L0L",
+        "parent": "L0U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L1U",
+        "parent": "body",
+        "x": -2.156,
+        "y": 1.04,
+        "z": -7,
+        "angle": 61,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L1L",
+        "parent": "L1U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L2U",
+        "parent": "body",
+        "x": 0.484,
+        "y": 0.14,
+        "z": -7,
+        "angle": 67,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L2L",
+        "parent": "L2U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L3U",
+        "parent": "body",
+        "x": 3.124,
+        "y": -0.76,
+        "z": -7,
+        "angle": 74,
+        "flip": false,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L3L",
+        "parent": "L3U",
+        "x": 2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "R0U",
+        "parent": "body",
+        "x": -3.3000000000000003,
+        "y": 4.8,
+        "z": 4,
+        "angle": 52,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R0L",
+        "parent": "R0U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R1U",
+        "parent": "body",
+        "x": -0.5719999999999998,
+        "y": 3.8699999999999997,
+        "z": 4,
+        "angle": 61,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R1L",
+        "parent": "R1U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R2U",
+        "parent": "body",
+        "x": 2.068,
+        "y": 2.9699999999999998,
+        "z": 4,
+        "angle": 67,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R2L",
+        "parent": "R2U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R3U",
+        "parent": "body",
+        "x": 4.708,
+        "y": 2.0700000000000003,
+        "z": 4,
+        "angle": 74,
+        "flip": false,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R3L",
+        "parent": "R3U",
+        "x": 2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": 18,
+        "flip": false,
+        "part": "right_legLower"
+      },
+      {
+        "id": "shell",
+        "parent": "body",
+        "x": 0.0,
+        "y": -0.6960000000000001,
+        "z": 3,
+        "angle": 0.0,
+        "flip": false,
+        "part": "ne_shell"
+      },
+      {
+        "id": "dorsal",
+        "parent": "shell",
+        "x": -0.68,
+        "y": -1.208,
+        "z": 4,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_dorsal"
+      },
+      {
+        "id": "guardL",
+        "parent": "shell",
+        "x": -0.6969999999999994,
+        "y": -1.2360000000000002,
+        "z": 2,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_guard"
+      },
+      {
+        "id": "guardR",
+        "parent": "shell",
+        "x": 3.689,
+        "y": 1.552,
+        "z": 5,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_guard"
+      },
+      {
+        "id": "clawLU",
+        "parent": "body",
+        "x": 0.5270000000000006,
+        "y": -2.532,
+        "z": 0,
+        "angle": -5.32,
+        "flip": true,
+        "part": "right_clawUpper_far"
+      },
+      {
+        "id": "clawLW",
+        "parent": "clawLU",
+        "x": 0.6680000000000001,
+        "y": 0.21600000000000003,
+        "z": 0.2,
+        "angle": 2.0700000000000003,
+        "flip": false,
+        "part": "right_wrist_far"
+      },
+      {
+        "id": "clawLP",
+        "parent": "clawLW",
+        "x": 0.6930000000000003,
+        "y": 0.0,
+        "z": 0.4,
+        "angle": -0.62,
+        "flip": false,
+        "part": "right_palm_far"
+      },
+      {
+        "id": "clawLJ",
+        "parent": "clawLP",
+        "x": 0.8615000000000002,
+        "y": 0.588,
+        "z": 0.5,
+        "angle": 4.69,
+        "flip": false,
+        "part": "right_jaw_far"
+      },
+      {
+        "id": "eyeLSt",
+        "parent": "body",
+        "x": 1.7129999999999999,
+        "y": -3.3280000000000003,
+        "z": 2,
+        "angle": 5.8,
+        "flip": false,
+        "part": "right_stalk_far"
+      },
+      {
+        "id": "eyeLBall",
+        "parent": "eyeLSt",
+        "x": 0.7140000000000001,
+        "y": -2.43,
+        "z": 2.2,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_eye_far"
+      },
+      {
+        "id": "clawRU",
+        "parent": "body",
+        "x": 4.913,
+        "y": 0.11999999999999988,
+        "z": 7,
+        "angle": 1.1799999999999997,
+        "flip": true,
+        "part": "right_clawUpper"
+      },
+      {
+        "id": "clawRW",
+        "parent": "clawRU",
+        "x": 2.732,
+        "y": 0.21600000000000003,
+        "z": 7.2,
+        "angle": 2.0700000000000003,
+        "flip": false,
+        "part": "right_wrist"
+      },
+      {
+        "id": "clawRP",
+        "parent": "clawRW",
+        "x": 2.843,
+        "y": 0.0,
+        "z": 7.4,
+        "angle": 0.62,
+        "flip": false,
+        "part": "right_palm"
+      },
+      {
+        "id": "clawRJ",
+        "parent": "clawRP",
+        "x": 2.5385,
+        "y": 0.588,
+        "z": 7.5,
+        "angle": 2.21,
+        "flip": false,
+        "part": "right_jaw"
+      },
+      {
+        "id": "eyeRSt",
+        "parent": "body",
+        "x": 3.8629999999999995,
+        "y": -1.2200000000000002,
+        "z": 2,
+        "angle": 10.76,
+        "flip": false,
+        "part": "right_stalk"
+      },
+      {
+        "id": "eyeRBall",
+        "parent": "eyeRSt",
+        "x": 0.7140000000000001,
+        "y": -2.43,
+        "z": 2.2,
+        "angle": 0.0,
+        "flip": false,
+        "part": "right_eye"
+      }
+    ],
+    "sw": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -30,
+        "angle": 0,
+        "flip": true,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -6.75,
+        "z": 0,
+        "angle": 0,
+        "flip": true
+      },
+      {
+        "id": "belly",
+        "parent": "body",
+        "x": -0.0,
+        "y": 2.0,
+        "z": 1,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_belly"
+      },
+      {
+        "id": "L0U",
+        "parent": "body",
+        "x": 4.884,
+        "y": -0.6099999999999998,
+        "z": -7,
+        "angle": -36,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L0L",
+        "parent": "L0U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L1U",
+        "parent": "body",
+        "x": 2.156,
+        "y": 0.32000000000000006,
+        "z": -7,
+        "angle": -45,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L1L",
+        "parent": "L1U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L2U",
+        "parent": "body",
+        "x": -0.484,
+        "y": 1.2200000000000002,
+        "z": -7,
+        "angle": -51,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L2L",
+        "parent": "L2U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L3U",
+        "parent": "body",
+        "x": -3.124,
+        "y": 2.12,
+        "z": -7,
+        "angle": -58,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L3L",
+        "parent": "L3U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "R0U",
+        "parent": "body",
+        "x": 3.3000000000000003,
+        "y": 1.7999999999999998,
+        "z": 4,
+        "angle": -36,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R0L",
+        "parent": "R0U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R1U",
+        "parent": "body",
+        "x": 0.5719999999999998,
+        "y": 2.73,
+        "z": 4,
+        "angle": -45,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R1L",
+        "parent": "R1U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R2U",
+        "parent": "body",
+        "x": -2.068,
+        "y": 3.63,
+        "z": 4,
+        "angle": -51,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R2L",
+        "parent": "R2U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R3U",
+        "parent": "body",
+        "x": -4.708,
+        "y": 4.529999999999999,
+        "z": 4,
+        "angle": -58,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R3L",
+        "parent": "R3U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "shell",
+        "parent": "body",
+        "x": -0.0,
+        "y": -0.6960000000000001,
+        "z": 3,
+        "angle": -0.0,
+        "flip": true,
+        "part": "se_shell"
+      },
+      {
+        "id": "dorsal",
+        "parent": "shell",
+        "x": 0.68,
+        "y": -1.208,
+        "z": 4,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_dorsal"
+      },
+      {
+        "id": "guardL",
+        "parent": "shell",
+        "x": 0.6969999999999994,
+        "y": -1.2360000000000002,
+        "z": 2,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_guard"
+      },
+      {
+        "id": "guardR",
+        "parent": "shell",
+        "x": -3.689,
+        "y": 1.552,
+        "z": 5,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_guard"
+      },
+      {
+        "id": "clawLU",
+        "parent": "body",
+        "x": -0.5270000000000006,
+        "y": -1.2040000000000002,
+        "z": 0,
+        "angle": 12.14,
+        "flip": false,
+        "part": "right_clawUpper_far"
+      },
+      {
+        "id": "clawLW",
+        "parent": "clawLU",
+        "x": -0.6680000000000001,
+        "y": 0.21600000000000003,
+        "z": 0.2,
+        "angle": -2.0700000000000003,
+        "flip": true,
+        "part": "right_wrist_far"
+      },
+      {
+        "id": "clawLP",
+        "parent": "clawLW",
+        "x": -0.6930000000000003,
+        "y": 0.0,
+        "z": 0.4,
+        "angle": 0.62,
+        "flip": true,
+        "part": "right_palm_far"
+      },
+      {
+        "id": "clawLJ",
+        "parent": "clawLP",
+        "x": -0.8615000000000002,
+        "y": 0.588,
+        "z": 0.5,
+        "angle": -4.69,
+        "flip": true,
+        "part": "right_jaw_far"
+      },
+      {
+        "id": "eyeLSt",
+        "parent": "body",
+        "x": -1.7129999999999999,
+        "y": -1.472,
+        "z": 5,
+        "angle": -5.8,
+        "flip": true,
+        "part": "right_stalk_far"
+      },
+      {
+        "id": "eyeLBall",
+        "parent": "eyeLSt",
+        "x": -0.7140000000000001,
+        "y": -2.43,
+        "z": 5.1,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_eye_far"
+      },
+      {
+        "id": "clawRU",
+        "parent": "body",
+        "x": -4.913,
+        "y": 1.448,
+        "z": 7,
+        "angle": -8.0,
+        "flip": false,
+        "part": "right_clawUpper"
+      },
+      {
+        "id": "clawRW",
+        "parent": "clawRU",
+        "x": -2.732,
+        "y": 0.21600000000000003,
+        "z": 7.2,
+        "angle": -2.0700000000000003,
+        "flip": true,
+        "part": "right_wrist"
+      },
+      {
+        "id": "clawRP",
+        "parent": "clawRW",
+        "x": -2.843,
+        "y": 0.0,
+        "z": 7.4,
+        "angle": -0.62,
+        "flip": true,
+        "part": "right_palm"
+      },
+      {
+        "id": "clawRJ",
+        "parent": "clawRP",
+        "x": -2.5385,
+        "y": 0.588,
+        "z": 7.5,
+        "angle": -2.21,
+        "flip": true,
+        "part": "right_jaw"
+      },
+      {
+        "id": "eyeRSt",
+        "parent": "body",
+        "x": -3.8629999999999995,
+        "y": 0.6360000000000001,
+        "z": 8,
+        "angle": -10.76,
+        "flip": true,
+        "part": "right_stalk"
+      },
+      {
+        "id": "eyeRBall",
+        "parent": "eyeRSt",
+        "x": -0.7140000000000001,
+        "y": -2.43,
+        "z": 8.1,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_eye"
+      }
+    ],
+    "nw": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 0,
+        "y": 0,
+        "z": -30,
+        "angle": 0,
+        "flip": true,
+        "part": "shadow"
+      },
+      {
+        "id": "body",
+        "parent": "root",
+        "x": 0,
+        "y": -6.75,
+        "z": 0,
+        "angle": 0,
+        "flip": true
+      },
+      {
+        "id": "belly",
+        "parent": "body",
+        "x": -0.0,
+        "y": 2.0,
+        "z": 1,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_belly"
+      },
+      {
+        "id": "L0U",
+        "parent": "body",
+        "x": 4.884,
+        "y": 1.97,
+        "z": -7,
+        "angle": -52,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L0L",
+        "parent": "L0U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L1U",
+        "parent": "body",
+        "x": 2.156,
+        "y": 1.04,
+        "z": -7,
+        "angle": -61,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L1L",
+        "parent": "L1U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L2U",
+        "parent": "body",
+        "x": -0.484,
+        "y": 0.14,
+        "z": -7,
+        "angle": -67,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L2L",
+        "parent": "L2U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "L3U",
+        "parent": "body",
+        "x": -3.124,
+        "y": -0.76,
+        "z": -7,
+        "angle": -74,
+        "flip": true,
+        "part": "right_legUpper_far"
+      },
+      {
+        "id": "L3L",
+        "parent": "L3U",
+        "x": -2.1,
+        "y": 1,
+        "z": -6.9,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower_far"
+      },
+      {
+        "id": "R0U",
+        "parent": "body",
+        "x": 3.3000000000000003,
+        "y": 4.8,
+        "z": 4,
+        "angle": -52,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R0L",
+        "parent": "R0U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R1U",
+        "parent": "body",
+        "x": 0.5719999999999998,
+        "y": 3.8699999999999997,
+        "z": 4,
+        "angle": -61,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R1L",
+        "parent": "R1U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R2U",
+        "parent": "body",
+        "x": -2.068,
+        "y": 2.9699999999999998,
+        "z": 4,
+        "angle": -67,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R2L",
+        "parent": "R2U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "R3U",
+        "parent": "body",
+        "x": -4.708,
+        "y": 2.0700000000000003,
+        "z": 4,
+        "angle": -74,
+        "flip": true,
+        "part": "right_legUpper"
+      },
+      {
+        "id": "R3L",
+        "parent": "R3U",
+        "x": -2.6,
+        "y": 1,
+        "z": 4.1,
+        "angle": -18,
+        "flip": true,
+        "part": "right_legLower"
+      },
+      {
+        "id": "shell",
+        "parent": "body",
+        "x": -0.0,
+        "y": -0.6960000000000001,
+        "z": 3,
+        "angle": -0.0,
+        "flip": true,
+        "part": "ne_shell"
+      },
+      {
+        "id": "dorsal",
+        "parent": "shell",
+        "x": 0.68,
+        "y": -1.208,
+        "z": 4,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_dorsal"
+      },
+      {
+        "id": "guardL",
+        "parent": "shell",
+        "x": 0.6969999999999994,
+        "y": -1.2360000000000002,
+        "z": 2,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_guard"
+      },
+      {
+        "id": "guardR",
+        "parent": "shell",
+        "x": -3.689,
+        "y": 1.552,
+        "z": 5,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_guard"
+      },
+      {
+        "id": "clawLU",
+        "parent": "body",
+        "x": -0.5270000000000006,
+        "y": -2.532,
+        "z": 0,
+        "angle": 5.32,
+        "flip": false,
+        "part": "right_clawUpper_far"
+      },
+      {
+        "id": "clawLW",
+        "parent": "clawLU",
+        "x": -0.6680000000000001,
+        "y": 0.21600000000000003,
+        "z": 0.2,
+        "angle": -2.0700000000000003,
+        "flip": true,
+        "part": "right_wrist_far"
+      },
+      {
+        "id": "clawLP",
+        "parent": "clawLW",
+        "x": -0.6930000000000003,
+        "y": 0.0,
+        "z": 0.4,
+        "angle": 0.62,
+        "flip": true,
+        "part": "right_palm_far"
+      },
+      {
+        "id": "clawLJ",
+        "parent": "clawLP",
+        "x": -0.8615000000000002,
+        "y": 0.588,
+        "z": 0.5,
+        "angle": -4.69,
+        "flip": true,
+        "part": "right_jaw_far"
+      },
+      {
+        "id": "eyeLSt",
+        "parent": "body",
+        "x": -1.7129999999999999,
+        "y": -3.3280000000000003,
+        "z": 2,
+        "angle": -5.8,
+        "flip": true,
+        "part": "right_stalk_far"
+      },
+      {
+        "id": "eyeLBall",
+        "parent": "eyeLSt",
+        "x": -0.7140000000000001,
+        "y": -2.43,
+        "z": 2.2,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_eye_far"
+      },
+      {
+        "id": "clawRU",
+        "parent": "body",
+        "x": -4.913,
+        "y": 0.11999999999999988,
+        "z": 7,
+        "angle": -1.1799999999999997,
+        "flip": false,
+        "part": "right_clawUpper"
+      },
+      {
+        "id": "clawRW",
+        "parent": "clawRU",
+        "x": -2.732,
+        "y": 0.21600000000000003,
+        "z": 7.2,
+        "angle": -2.0700000000000003,
+        "flip": true,
+        "part": "right_wrist"
+      },
+      {
+        "id": "clawRP",
+        "parent": "clawRW",
+        "x": -2.843,
+        "y": 0.0,
+        "z": 7.4,
+        "angle": -0.62,
+        "flip": true,
+        "part": "right_palm"
+      },
+      {
+        "id": "clawRJ",
+        "parent": "clawRP",
+        "x": -2.5385,
+        "y": 0.588,
+        "z": 7.5,
+        "angle": -2.21,
+        "flip": true,
+        "part": "right_jaw"
+      },
+      {
+        "id": "eyeRSt",
+        "parent": "body",
+        "x": -3.8629999999999995,
+        "y": -1.2200000000000002,
+        "z": 2,
+        "angle": -10.76,
+        "flip": true,
+        "part": "right_stalk"
+      },
+      {
+        "id": "eyeRBall",
+        "parent": "eyeRSt",
+        "x": -0.7140000000000001,
+        "y": -2.43,
+        "z": 2.2,
+        "angle": -0.0,
+        "flip": true,
+        "part": "right_eye"
+      }
+    ]
+  },
+  "clips": []
+}
