@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "seed": 20270102,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-tg-carved-fountain",
+        "label": "雕花石泉",
+        "group": "原子 · 城镇庭园设施",
+        "slot": "fountain",
+        "material": "雕刻砂岩、青绿泉水、蔷薇",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/carved-fountain-4x.png"
+      },
+      {
+        "id": "tg-sh-carved-fountain-ca",
+        "label": "carved-fountain cast 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/carved-fountain-cast-4x.png"
+      },
+      {
+        "id": "tg-sh-carved-fountain-co",
+        "label": "carved-fountain contact 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/carved-fountain-contact-4x.png"
+      },
+      {
+        "id": "dot-tg-floral-planter",
+        "label": "雕木花箱",
+        "group": "原子 · 城镇庭园设施",
+        "slot": "planter",
+        "material": "雕花木材、黄铜、薰衣草",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/floral-planter-4x.png"
+      },
+      {
+        "id": "tg-sh-floral-planter-ca",
+        "label": "floral-planter cast 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/floral-planter-cast-4x.png"
+      },
+      {
+        "id": "tg-sh-floral-planter-co",
+        "label": "floral-planter contact 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/floral-planter-contact-4x.png"
+      },
+      {
+        "id": "dot-tg-brass-sundial",
+        "label": "黄铜日晷",
+        "group": "原子 · 城镇庭园设施",
+        "slot": "sundial",
+        "material": "黄铜、石板、雕刻基座",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/brass-sundial-4x.png"
+      },
+      {
+        "id": "tg-sh-brass-sundial-ca",
+        "label": "brass-sundial cast 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/brass-sundial-cast-4x.png"
+      },
+      {
+        "id": "tg-sh-brass-sundial-co",
+        "label": "brass-sundial contact 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/brass-sundial-contact-4x.png"
+      },
+      {
+        "id": "dot-tg-songbird-post",
+        "label": "红瓦鸟舍",
+        "group": "原子 · 城镇庭园设施",
+        "slot": "birdhouse",
+        "material": "红瓦、橡木、藤蔓、石脚",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/songbird-post-4x.png"
+      },
+      {
+        "id": "tg-sh-songbird-post-ca",
+        "label": "songbird-post cast 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/songbird-post-cast-4x.png"
+      },
+      {
+        "id": "tg-sh-songbird-post-co",
+        "label": "songbird-post contact 独立阴影",
+        "group": "原子 · 城镇庭园独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-garden-v2/shadows/songbird-post-contact-4x.png"
+      },
+      {
+        "id": "tg-ground-meadow",
+        "label": "meadow 既有无缝地表",
+        "group": "原子 · 现有地表复用",
+        "slot": "ground-meadow",
+        "material": "已有实际地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/meadow-4x.png"
+      },
+      {
+        "id": "tg-ground-earth",
+        "label": "earth 既有无缝地表",
+        "group": "原子 · 现有地表复用",
+        "slot": "ground-earth",
+        "material": "已有实际地表",
+        "source": "art-source/scene-kit-v1/dot-seamless-terrain-20270101/materials/earth-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-tg-atelier-off",
+        "label": "atelier · off",
+        "group": "原子 · 城镇庭园组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-carved-fountain",
+            "box": [
+              0.8,
+              0.8,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-floral-planter",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-brass-sundial",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-songbird-post",
+            "box": [
+              5.7,
+              3.5,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tg-atelier-on",
+        "label": "atelier · on",
+        "group": "原子 · 城镇庭园组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-meadow",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-carved-fountain-ca",
+            "box": [
+              1.0953125000000001,
+              3.1203125,
+              2.615625,
+              0.675
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-carved-fountain-co",
+            "box": [
+              0.6734375,
+              2.740625,
+              2.953125,
+              0.84375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-carved-fountain",
+            "box": [
+              0.8,
+              0.8,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-floral-planter-ca",
+            "box": [
+              6.0718749999999995,
+              3.2921875,
+              2.990625,
+              0.6796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-floral-planter-co",
+            "box": [
+              5.528125,
+              2.8843750000000004,
+              3.353125,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-floral-planter",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-brass-sundial-ca",
+            "box": [
+              2.0703125,
+              5.9921875,
+              2.265625,
+              0.725
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-brass-sundial-co",
+            "box": [
+              1.7078125,
+              5.584375,
+              2.084375,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-brass-sundial",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-songbird-post-ca",
+            "box": [
+              6.6625,
+              5.90625,
+              1.7062499999999998,
+              0.7875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-songbird-post-co",
+            "box": [
+              6.575,
+              5.512499999999999,
+              1.0062499999999999,
+              0.875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-songbird-post",
+            "box": [
+              5.7,
+              3.5,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tg-market-off",
+        "label": "market · off",
+        "group": "原子 · 城镇庭园组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-songbird-post",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-brass-sundial",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-floral-planter",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-carved-fountain",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-tg-market-on",
+        "label": "market · on",
+        "group": "原子 · 城镇庭园组合验证",
+        "slot": "room",
+        "w": 10,
+        "h": 7,
+        "parts": [
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              0.0,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              1.75,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              3.5,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              0.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              2.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              5.0,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-ground-earth",
+            "box": [
+              7.5,
+              5.25,
+              2.5,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-songbird-post-ca",
+            "box": [
+              1.7625,
+              3.20625,
+              1.7062499999999998,
+              0.7875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-songbird-post-co",
+            "box": [
+              1.675,
+              2.8125,
+              1.0062499999999999,
+              0.875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-songbird-post",
+            "box": [
+              0.8,
+              0.8,
+              2.8,
+              2.8
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-brass-sundial-ca",
+            "box": [
+              6.5703125,
+              3.2921875,
+              2.265625,
+              0.725
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-brass-sundial-co",
+            "box": [
+              6.2078125,
+              2.8843750000000004,
+              2.084375,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-brass-sundial",
+            "box": [
+              5.8,
+              0.8,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-floral-planter-ca",
+            "box": [
+              1.571875,
+              5.9921875,
+              2.990625,
+              0.6796875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-floral-planter-co",
+            "box": [
+              1.0281250000000002,
+              5.584375,
+              3.353125,
+              0.90625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-floral-planter",
+            "box": [
+              1.3,
+              3.5,
+              2.9,
+              2.9
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-carved-fountain-ca",
+            "box": [
+              5.9953125,
+              5.8203125,
+              2.615625,
+              0.675
+            ],
+            "swap": false
+          },
+          {
+            "ref": "tg-sh-carved-fountain-co",
+            "box": [
+              5.5734375,
+              5.440625,
+              2.953125,
+              0.84375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-tg-carved-fountain",
+            "box": [
+              5.7,
+              3.5,
+              2.7,
+              2.7
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}

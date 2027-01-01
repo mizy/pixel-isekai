@@ -31,7 +31,8 @@ function focusApertures(root){
 }
 const propAdditions=[
  {batch:'dot-village-supply-v2',from:28,to:32,originals:30},
- {batch:'dot-forest-landmarks-v2',from:32,to:36,originals:34}
+ {batch:'dot-forest-landmarks-v2',from:32,to:36,originals:34},
+ {batch:'dot-town-garden-v2',from:36,to:40,originals:38}
 ];
 function propAggregate(root,prior,bytes){
  let result=null;

@@ -1,0 +1,799 @@
+{
+  "schema": "scene-prop-structural-v1",
+  "scope": "Four original town garden assets; actual scene prop alpha, anchors, density consistency and separately measured physical contact-shadow structure; candidate only.",
+  "count": 4,
+  "observed": 4,
+  "rows": [
+    {
+      "id": "dot-tg-carved-fountain",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.84,
+      "anchorDelta": [
+        0.13,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.471435546875,
+        "opaque": 0.44482421875,
+        "edge": 0,
+        "bbox": [
+          6,
+          6,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.4524383544921875,
+        "opaque": 0.4452362060546875,
+        "edge": 0,
+        "bbox": [
+          5.25,
+          6,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        527,
+        506
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tg-carved-fountain",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 533,
+              "mass": 30627,
+              "centroid": [
+                38.74018023312763,
+                62.19837071864695
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 572,
+              "mass": 24955,
+              "centroid": [
+                31.74484071328391,
+                56.99160488879984
+              ]
+            },
+            "support": {
+              "count": 48,
+              "covered": 48,
+              "coverage": 1
+            },
+            "delta": [
+              6.995339519843721,
+              5.206765829847107
+            ],
+            "direction": 8.628191437519034,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tg-carved-fountain",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 8611,
+              "mass": 30638.0625,
+              "centroid": [
+                38.74059559290017,
+                62.19858851020687
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 9121,
+              "mass": 24960.1875,
+              "centroid": [
+                31.74398135280434,
+                56.986031192173535
+              ]
+            },
+            "support": {
+              "count": 192,
+              "covered": 192,
+              "coverage": 1
+            },
+            "delta": [
+              6.99661424009583,
+              5.212557318033333
+            ],
+            "direction": 8.633188001423058,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-tg-floral-planter",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.44,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.382568359375,
+        "opaque": 0.347412109375,
+        "edge": 0,
+        "bbox": [
+          5,
+          15,
+          59,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.3577117919921875,
+        "opaque": 0.346160888671875,
+        "edge": 0,
+        "bbox": [
+          5,
+          15,
+          59,
+          58
+        ]
+      },
+      "sourceSize": [
+        531,
+        423
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tg-floral-planter",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 487,
+              "mass": 26218,
+              "centroid": [
+                40.09962621100008,
+                62.70119765046914
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 604,
+              "mass": 22007,
+              "centroid": [
+                32.058685872676875,
+                56.75532785022947
+              ]
+            },
+            "support": {
+              "count": 26,
+              "covered": 26,
+              "coverage": 1
+            },
+            "delta": [
+              8.040940338323203,
+              5.94586980023967
+            ],
+            "direction": 9.89016829614656,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tg-floral-planter",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 7911,
+              "mass": 26225.5625,
+              "centroid": [
+                40.103757605294454,
+                62.69988876549359
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 9595,
+              "mass": 22008.9375,
+              "centroid": [
+                32.056490900003695,
+                56.74858473688246
+              ]
+            },
+            "support": {
+              "count": 122,
+              "covered": 122,
+              "coverage": 1
+            },
+            "delta": [
+              8.04726670529076,
+              5.951304028611133
+            ],
+            "direction": 9.898484292861573,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-tg-brass-sundial",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 100,
+      "anchorDelta": [
+        0,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.377685546875,
+        "opaque": 0.361572265625,
+        "edge": 0,
+        "bbox": [
+          12,
+          4,
+          52,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.365692138671875,
+        "opaque": 0.3611602783203125,
+        "edge": 0,
+        "bbox": [
+          12,
+          4,
+          52,
+          58
+        ]
+      },
+      "sourceSize": [
+        395,
+        532
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tg-brass-sundial",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 419,
+              "mass": 23686,
+              "centroid": [
+                40.686270370683104,
+                62.787342734104534
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 366,
+              "mass": 16134,
+              "centroid": [
+                32.00737572827569,
+                56.99442171811082
+              ]
+            },
+            "support": {
+              "count": 32,
+              "covered": 32,
+              "coverage": 1
+            },
+            "delta": [
+              8.678894642407414,
+              5.792921015993713
+            ],
+            "direction": 10.233118988137097,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tg-brass-sundial",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 84,
+              "visible": 6785,
+              "mass": 23686.75,
+              "centroid": [
+                40.690100346185105,
+                62.786674644052056
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 5926,
+              "mass": 16151.6875,
+              "centroid": [
+                32.00745133054983,
+                56.98443902920361
+              ]
+            },
+            "support": {
+              "count": 124,
+              "covered": 124,
+              "coverage": 1
+            },
+            "delta": [
+              8.682649015635278,
+              5.802235614848449
+            ],
+            "direction": 10.242360146919841,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dot-tg-songbird-post",
+      "mount": "ground",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "fields": {
+        "dimensions": true,
+        "matte": true,
+        "anchored": true,
+        "registered": true,
+        "sourceNative": true
+      },
+      "alphaIoU": 99.23,
+      "anchorDelta": [
+        -0.5,
+        0
+      ],
+      "low": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.185546875,
+        "opaque": 0.158447265625,
+        "edge": 0,
+        "bbox": [
+          18,
+          4,
+          45,
+          58
+        ]
+      },
+      "high": {
+        "shape": [
+          64,
+          64
+        ],
+        "occupied": 0.1668701171875,
+        "opaque": 0.1590728759765625,
+        "edge": 0,
+        "bbox": [
+          18,
+          4,
+          45,
+          58
+        ]
+      },
+      "sourceSize": [
+        297,
+        584
+      ],
+      "shadow": {
+        "structuralScore": 100,
+        "status": "OBSERVED",
+        "samples": [
+          {
+            "id": "dot-tg-songbird-post",
+            "density": 1,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 255,
+              "mass": 12076,
+              "centroid": [
+                41.63058959920504,
+                64.38415038092083
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 94,
+              "visible": 191,
+              "mass": 8104,
+              "centroid": [
+                31.243953603158936,
+                56.98692003948668
+              ]
+            },
+            "support": {
+              "count": 16,
+              "covered": 16,
+              "coverage": 1
+            },
+            "delta": [
+              10.386635996046103,
+              7.3972303414341525
+            ],
+            "direction": 12.575092482947458,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          },
+          {
+            "id": "dot-tg-songbird-post",
+            "density": 4,
+            "flat": false,
+            "structuralScore": 100,
+            "status": "OBSERVED",
+            "shape": true,
+            "opacity": true,
+            "coverage": true,
+            "directionAway": true,
+            "cast": {
+              "shape": true,
+              "peak": 83,
+              "visible": 4166,
+              "mass": 12072.5625,
+              "centroid": [
+                41.62678478057165,
+                64.38300756881566
+              ]
+            },
+            "contact": {
+              "shape": true,
+              "peak": 99,
+              "visible": 3025,
+              "mass": 8103.5625,
+              "centroid": [
+                31.24578599689951,
+                56.978432518105464
+              ]
+            },
+            "support": {
+              "count": 62,
+              "covered": 62,
+              "coverage": 1
+            },
+            "delta": [
+              10.380998783672137,
+              7.404575050710193
+            ],
+            "direction": 12.57629986558577,
+            "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+          }
+        ]
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "actual raw atlas control",
+      "result": {
+        "id": "dot-tg-carved-fountain",
+        "mount": "ground",
+        "structuralScore": 75,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": true,
+          "sourceNative": true
+        },
+        "alphaIoU": 99.32,
+        "anchorDelta": [
+          0.38,
+          2.25
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.473876953125,
+          "opaque": 0.467041015625,
+          "edge": 0,
+          "bbox": [
+            6,
+            4,
+            58,
+            60
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4736785888671875,
+          "opaque": 0.46600341796875,
+          "edge": 0,
+          "bbox": [
+            6.5,
+            3.75,
+            58.25,
+            60.25
+          ]
+        },
+        "sourceSize": [
+          527,
+          506
+        ]
+      }
+    },
+    {
+      "name": "actual white background retained",
+      "result": {
+        "id": "dot-tg-carved-fountain",
+        "mount": "ground",
+        "structuralScore": 30,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": false,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 44.48,
+        "anchorDelta": [
+          0,
+          6
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.471435546875,
+          "opaque": 0.44482421875,
+          "edge": 0,
+          "bbox": [
+            6,
+            6,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 1,
+          "opaque": 1,
+          "edge": 4032,
+          "bbox": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "sourceSize": [
+          527,
+          506
+        ]
+      }
+    },
+    {
+      "name": "actual high-density asset shifted 4 logical pixels",
+      "result": {
+        "id": "dot-tg-carved-fountain",
+        "mount": "ground",
+        "structuralScore": 55,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": false,
+          "registered": false,
+          "sourceNative": true
+        },
+        "alphaIoU": 79.2,
+        "anchorDelta": [
+          4.13,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.471435546875,
+          "opaque": 0.44482421875,
+          "edge": 0,
+          "bbox": [
+            6,
+            6,
+            59,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.4524383544921875,
+          "opaque": 0.4452362060546875,
+          "edge": 0,
+          "bbox": [
+            9.25,
+            6,
+            63,
+            58
+          ]
+        },
+        "sourceSize": [
+          527,
+          506
+        ]
+      }
+    },
+    {
+      "name": "insufficient native source resolution",
+      "result": {
+        "id": "dot-tg-carved-fountain",
+        "mount": "ground",
+        "structuralScore": 90,
+        "status": "FAIL",
+        "fields": {
+          "dimensions": true,
+          "matte": true,
+          "anchored": true,
+          "registered": true,
+          "sourceNative": false
+        },
+        "alphaIoU": 100,
+        "anchorDelta": [
+          0,
+          0
+        ],
+        "low": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.458984375,
+          "opaque": 0.4453125,
+          "edge": 0,
+          "bbox": [
+            6,
+            6,
+            58,
+            58
+          ]
+        },
+        "high": {
+          "shape": [
+            64,
+            64
+          ],
+          "occupied": 0.458984375,
+          "opaque": 0.4453125,
+          "edge": 0,
+          "bbox": [
+            6,
+            6,
+            58,
+            58
+          ]
+        },
+        "sourceSize": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "measuredMs": 128.892708
+}
