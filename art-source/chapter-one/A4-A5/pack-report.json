@@ -1,0 +1,156 @@
+[
+  {
+    "id": "road_cudgel",
+    "name": "守路短棍",
+    "base": "oak_staff",
+    "logicalTipLength": 23.0,
+    "density": 1,
+    "imageSha256": "a64c6121c537816a8b903b65f22406c092cf96dc2c2c9f634afd4c9e35ee80b2",
+    "sourceCommit": "873124f7",
+    "originalPivot": [
+      7,
+      32
+    ],
+    "sourceFiles": [
+      "road_cudgel-grip.png",
+      "road_cudgel-icon.png"
+    ],
+    "sourceSha256": [
+      "a64c6121c537816a8b903b65f22406c092cf96dc2c2c9f634afd4c9e35ee80b2",
+      "401d8ca7b352998e2f0eef518d6c62a965bcc0cf40ea7312b6346db9947a1e0c"
+    ]
+  },
+  {
+    "id": "reed_wraps",
+    "name": "练习拳套",
+    "base": "boxing_gloves",
+    "logicalTipLength": 10.0,
+    "density": 1,
+    "imageSha256": "f3d4572b0bcbc29dd5d702738201546899dde2c195e6f71fe6f4380966a17404",
+    "sourceCommit": "873124f7",
+    "originalPivot": [
+      7,
+      32
+    ],
+    "sourceFiles": [
+      "reed_wraps-grip.png",
+      "reed_wraps-icon.png"
+    ],
+    "sourceSha256": [
+      "f3d4572b0bcbc29dd5d702738201546899dde2c195e6f71fe6f4380966a17404",
+      "83fe21ba93517ab449096788ebcf657c6d7403666674969c4817ab8a69145080"
+    ]
+  },
+  {
+    "id": "iron_hoop_staff",
+    "name": "铁箍棍",
+    "base": "oak_staff",
+    "logicalTipLength": 26.0,
+    "density": 1,
+    "imageSha256": "6e0a9198b783db5502dafa54d50851ec49fa97cc2818c670263abb06aecd0de2",
+    "sourceCrop": [
+      0,
+      350
+    ],
+    "sourceGrip": [
+      211,
+      680
+    ],
+    "sourceTip": [
+      211,
+      14
+    ],
+    "horizontalScale": 1.55,
+    "colorGamma": 0.79,
+    "nativeOpaqueBounds": [
+      16,
+      5,
+      19,
+      43
+    ]
+  },
+  {
+    "id": "star_pattern_staff",
+    "name": "星纹长棍",
+    "base": "oak_staff",
+    "logicalTipLength": 28.0,
+    "density": 1,
+    "imageSha256": "137745cf20c1fc041ad22ada1b68cc1b99746e172a01634856b07df8d23ed08c",
+    "sourceCrop": [
+      350,
+      640
+    ],
+    "sourceGrip": [
+      500,
+      705
+    ],
+    "sourceTip": [
+      500,
+      15
+    ],
+    "horizontalScale": 1.55,
+    "colorGamma": 0.79,
+    "nativeOpaqueBounds": [
+      16,
+      5,
+      19,
+      44
+    ]
+  },
+  {
+    "id": "leather_gauntlets",
+    "name": "皮革拳套",
+    "base": "boxing_gloves",
+    "logicalTipLength": 8.0,
+    "density": 4,
+    "imageSha256": "11d64d558ace677e6d411735593429626f8125a6f4eea9c79be3299b190f25d6",
+    "sourceCrop": [
+      640,
+      1050
+    ],
+    "sourceGrip": [
+      867,
+      536
+    ],
+    "sourceTip": [
+      859,
+      275
+    ],
+    "horizontalScale": 1.0,
+    "colorGamma": 0.79,
+    "nativeOpaqueBounds": [
+      13,
+      12,
+      53,
+      73
+    ]
+  },
+  {
+    "id": "steel_gauntlets",
+    "name": "钢拳套",
+    "base": "boxing_gloves",
+    "logicalTipLength": 8.5,
+    "density": 4,
+    "imageSha256": "f426c06a26bca2803436ea5f6d8a86a9797a03ebcaebf92cb99f6f32d98f564b",
+    "sourceCrop": [
+      1050,
+      1536
+    ],
+    "sourceGrip": [
+      1268,
+      536
+    ],
+    "sourceTip": [
+      1270,
+      275
+    ],
+    "horizontalScale": 1.0,
+    "colorGamma": 0.79,
+    "nativeOpaqueBounds": [
+      11,
+      12,
+      55,
+      77
+    ]
+  }
+]

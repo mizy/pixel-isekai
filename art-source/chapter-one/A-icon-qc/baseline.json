@@ -1,0 +1,3617 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "candidateHead": "1010424647f35fb90fdadb9f01f29f97b3d4b5b7",
+  "scope": "现有39独立候选图标的实际原像素取样比较，未改正式武器、装备、UI或图集。原painter.icon使用现有/借用同族或服装栏编号。尺寸16原图集单格、22衣裤栏、30其他装备栏、32背包和详情。",
+  "groups": [
+    {
+      "hash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "ids": [
+        "road_short_sword",
+        "fine_steel_sword",
+        "silver_mane_sword",
+        "ancient_ruin_sword",
+        "hunter_twin_daggers",
+        "moonshadow_dualblade",
+        "road_cudgel",
+        "iron_hoop_staff",
+        "star_pattern_staff",
+        "reed_wraps",
+        "leather_gauntlets",
+        "steel_gauntlets"
+      ],
+      "names": [
+        "巡路短剑",
+        "精钢剑",
+        "银鬃剑",
+        "遗迹古剑",
+        "猎人双匕",
+        "月影双刃",
+        "守路短棍",
+        "铁箍棍",
+        "星纹长棍",
+        "练习拳套",
+        "皮革拳套",
+        "钢拳套"
+      ],
+      "explanation": "当前原painter.icon入口按已有名称和借用原编号回退；新候选尚未正式登记。此为实际原函数的缺少ID专用图标反例，不声称未来正式候选必然选用该编号。"
+    },
+    {
+      "hash": "42de660f3d33317b39eafa5c3c86c3bb4d30509a81da34f78491796174840868",
+      "ids": [
+        "wooden_spear",
+        "guard_long_spear",
+        "ruin_war_spear"
+      ],
+      "names": [
+        "木杆枪",
+        "卫兵长枪",
+        "遗迹战枪"
+      ],
+      "explanation": "当前原painter.icon入口按已有名称和借用原编号回退；新候选尚未正式登记。此为实际原函数的缺少ID专用图标反例，不声称未来正式候选必然选用该编号。"
+    },
+    {
+      "hash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "ids": [
+        "traveler-coat",
+        "adventurer-coat",
+        "hunter-coat",
+        "guard-coat",
+        "smith-coat",
+        "mage-coat",
+        "forest-coat",
+        "moon-coat",
+        "ruin-coat",
+        "starlight-coat"
+      ],
+      "names": [
+        "旅人短衣",
+        "冒险者外衣",
+        "猎人皮衣",
+        "卫兵链甲",
+        "铁匠围裙",
+        "学徒法袍",
+        "林地斗篷",
+        "月影外衣",
+        "遗迹胸甲",
+        "星辉旅衣"
+      ],
+      "explanation": "当前原painter.icon入口按已有名称和借用原编号回退；新候选尚未正式登记。此为实际原函数的缺少ID专用图标反例，不声称未来正式候选必然选用该编号。"
+    },
+    {
+      "hash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "ids": [
+        "traveler-trousers",
+        "adventurer-trousers",
+        "hunter-trousers",
+        "guard-trousers",
+        "smith-trousers",
+        "mage-trousers",
+        "forest-trousers",
+        "moon-trousers",
+        "ruin-trousers",
+        "starlight-trousers"
+      ],
+      "names": [
+        "旅人长裤",
+        "冒险者长裤",
+        "猎人皮裤",
+        "卫兵护腿",
+        "铁匠工裤",
+        "学徒长裤",
+        "林地长裤",
+        "月影长裤",
+        "遗迹护腿",
+        "星辉长裤"
+      ],
+      "explanation": "当前原painter.icon入口按已有名称和借用原编号回退；新候选尚未正式登记。此为实际原函数的缺少ID专用图标反例，不声称未来正式候选必然选用该编号。"
+    }
+  ],
+  "registeredOriginal": [
+    {
+      "id": "apprentice_sword",
+      "name": "学徒短剑",
+      "icon": 4,
+      "pixelHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247"
+    },
+    {
+      "id": "iron_sword",
+      "name": "铁剑",
+      "icon": 4,
+      "pixelHash": "53cf4d63621cbe2c14b1b2a97269aec9d05d8e6681d4a3c30041fa2bfdd96e99"
+    },
+    {
+      "id": "gale_dualblade",
+      "name": "疾风双刃",
+      "icon": 4,
+      "pixelHash": "768c61d5a881f23e5fad1e2c000e90063001524cbe56c6366b8301959a268d23"
+    },
+    {
+      "id": "traveler_spear",
+      "name": "旅者长枪",
+      "icon": 4,
+      "pixelHash": "42de660f3d33317b39eafa5c3c86c3bb4d30509a81da34f78491796174840868"
+    },
+    {
+      "id": "boxing_gloves",
+      "name": "破空拳套",
+      "icon": 4,
+      "pixelHash": "2e8bd52f001e108e5119b374a0fdd00e170714da3356c00032cc482b59d294af"
+    },
+    {
+      "id": "oak_staff",
+      "name": "青橡长棍",
+      "icon": 4,
+      "pixelHash": "a7364f880eb635751d2cbaaacc9b0d82a121ceefcd9cc20d23fc4a39b1c853fe"
+    },
+    {
+      "id": "hunting_bow",
+      "name": "林猎弓",
+      "icon": 4,
+      "pixelHash": "85dd1ebbdcc74e5a96acf5b35042f7d9885039062e83dacd7ddf34ea76d5fe69"
+    },
+    {
+      "id": "reed_shortbow",
+      "name": "芦羽短弓",
+      "icon": 25,
+      "pixelHash": "44ff212418a58a60d71aa2fab427607417afc817dfc3479a00d2912b553dc825"
+    },
+    {
+      "id": "silver-coat",
+      "name": "银鬃衣",
+      "icon": 12,
+      "pixelHash": "e7d2071d63d8a23944f18f6eec2bdf1512391c78470f661d18a4abda740a6bbd"
+    },
+    {
+      "id": "silver-trousers",
+      "name": "银鬃裤",
+      "icon": 14,
+      "pixelHash": "aa522e43722e19dfa5869708cedcc65277e8832a0ac7dfe7e8f0706a39853dd5"
+    },
+    {
+      "id": "ember-coat",
+      "name": "星火衣",
+      "icon": 12,
+      "pixelHash": "795f681ebcdfb23460e675c124b53b6c117ab2587ede0116979a8a51a1076a1a"
+    },
+    {
+      "id": "ember-trousers",
+      "name": "星火裤",
+      "icon": 14,
+      "pixelHash": "7aff703fed8178b90eb8dab0c96e6e9c50478ad9f2410bfeb7be37f3847bebe7"
+    }
+  ],
+  "rows": [
+    {
+      "id": "road_short_sword",
+      "name": "巡路短剑",
+      "task": "A1",
+      "asset": "art-source/chapter-one/A1/road_short_sword-icon.png",
+      "sourceHash": "af983ff2932d5f3bff520087d13dc0ad90f98934fe31aecd6691bcf8e314b4c4",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 0,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.126,
+        "strongPixels": 32,
+        "luminance": 121.62,
+        "brightPixels": 19,
+        "bbox": [
+          3,
+          3,
+          13,
+          14
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "d41de7bcadf050403d45091b3cc039704889e7ff442a2288b5aba945c7368495",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "61184282fd0c74e10beeb40a9c38dd720ad9560fd79aece07cccfd5fddcfddf6",
+          "directHighRes": "61184282fd0c74e10beeb40a9c38dd720ad9560fd79aece07cccfd5fddcfddf6"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "458918a87f3c4079c76349c99b072dac3e771fcf221ff3921ddc6eafd6aad684",
+          "directHighRes": "458918a87f3c4079c76349c99b072dac3e771fcf221ff3921ddc6eafd6aad684"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "1c369d95fa10ee396e5fef39a0f901d6b38d0e1becc96a1f5414aca08cbdf9e7",
+          "directHighRes": "8cb15e237af8e964a301bc6afdf9266f341c607e436a66f88b23628507b6cc25"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "f197755e67181fb7ab62075ca7daa2ff766b48299e729fb2d8e6b60aa52b6189",
+          "directHighRes": "bbf35d4cff17b37aa2d42804a64cfdf8f9f6d45f3e631c448c19c1cb4841141b"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "35a30fa0636552a2589ca3eddfe5ed12537f89e98f1df4d52f588eba90adabf4",
+          "directHighRes": "dc698f51050efb0b340db1801847fb28cb7293d66864f48658e4300b1f0bf4a2"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "9b005e4723ea83977d5ecc08d1a949c323384824226c0c3bd24ac27d49a33c9f",
+          "directHighRes": "b840b7152932d647d60129f8cff9656a24beb250a1b331c7cb1777f7f8c5a9cd"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "4c94b5012ec5db783e92259e7bb8ad2257a2dc6981fdc6960b42f323a55bdb53",
+          "directHighRes": "165c7e90bd7ae779c903bdfa4a6ab7d3e586eb22d6bf62566e5b6b9701e75f16"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "82341a048b46f20b923d03832653c0b838b8ec51d0b6452cc4da6bcc1ae0870d",
+          "directHighRes": "ad077af01f88b5978fdac10b54909456612705eb217252da3fe4810669cb977f"
+        }
+      ]
+    },
+    {
+      "id": "fine_steel_sword",
+      "name": "精钢剑",
+      "task": "A1",
+      "asset": "art-source/chapter-one/A1/fine_steel_sword-icon.png",
+      "sourceHash": "e40ba44138079030c2ec56ce4fa24d7f442cf514ed7f082f34a343b7f40bb22b",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 1,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.0706,
+        "strongPixels": 16,
+        "luminance": 123.69,
+        "brightPixels": 12,
+        "bbox": [
+          3,
+          3,
+          12,
+          14
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "4da6e9c4b9b25e563cbbbeb823b63e13d5265dc2003b37a974f5b825b5622b7c",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "cbd3f7dadd011c7e1e2fce2e1fd87a60810c95399ed45b741fec102ab6d9abb0",
+          "directHighRes": "cbd3f7dadd011c7e1e2fce2e1fd87a60810c95399ed45b741fec102ab6d9abb0"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "a65bf3fc33310e0b4beeb30468469692938d8ba85604177269c1bbaa862c6002",
+          "directHighRes": "a65bf3fc33310e0b4beeb30468469692938d8ba85604177269c1bbaa862c6002"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "f85f99c01a5d3adf1cb24ef8be77572d347be266fd951ed3d65204e1ab944b29",
+          "directHighRes": "4d3d63977963d73b3982ba502da7edb3e57dd4deab695d091533ed379e06e380"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "2eb2bf32c7f97c08219775a8c659969bf1bf7b151f261d19e2a46be6a5fab709",
+          "directHighRes": "cfb63164fa2aa2155beecfc522aec4046d243037450824535a86edc0ccf506fb"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "4265031304c1edca544422eadf6c5202e4d029000e4144098044ea7342200748",
+          "directHighRes": "704d57eebbecf86d948f41b9c83b93fe9d3d84a11dd9f6cbde552608a11fa879"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "440d2aa4d5f026529743d35f1d054f5b847175f34cd4efbff93245e46ab12aa8",
+          "directHighRes": "eafd13cc44462bc2b00d312c6042613ad4ae89719bec3539944fef74a7f5a1f3"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "648c5297e507bab97f3437734303df8b21b3ce37cdb0223528d63ac223ed13de",
+          "directHighRes": "633abc1e83330e875270b4c100516add2a045e6dc69d9bd274ab00774471d1da"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "0033250265707f9889f7fcbe1c028af47209177d5b88c49528e383c3f469c6bd",
+          "directHighRes": "128fbfa6a781050c5619edfd1a17f6f23bce4cbc9203114e925e303288914079"
+        }
+      ]
+    },
+    {
+      "id": "silver_mane_sword",
+      "name": "银鬃剑",
+      "task": "A1",
+      "asset": "art-source/chapter-one/A1/silver_mane_sword-icon.png",
+      "sourceHash": "6ae8113153c5554c82f01d095a3139b0edc9ff7ed91cbc93e5e45fdd80e82749",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 2,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.1044,
+        "strongPixels": 27,
+        "luminance": 150.98,
+        "brightPixels": 23,
+        "bbox": [
+          3,
+          3,
+          13,
+          13
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "8afb40aae3d36bc73c6885c44e89620b7020071699020daabbd998019b9866e0",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "14e54c2ac94cab522b2abe0e6a25fe40296361e757bea276efc17caf8457a930",
+          "directHighRes": "14e54c2ac94cab522b2abe0e6a25fe40296361e757bea276efc17caf8457a930"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "7f7a5a6712675c66dcbfcf9a0f8bcd43ee624fa6cf227ab19fc0f8f70bdf0873",
+          "directHighRes": "7f7a5a6712675c66dcbfcf9a0f8bcd43ee624fa6cf227ab19fc0f8f70bdf0873"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "6bb5bd03c9ae018e0b7d46fa2a1dd47fd7fb88ac0e405806e856a972436baa6b",
+          "directHighRes": "b8b7d51d9805f6f051d4aeb35ecefb9823f81c0350212863297f2b64adb2cb2b"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "c88794e96bad4b6633338ba124ecb8cccc0cb2ccbbd2b289960ba5490cd05bc9",
+          "directHighRes": "990fefcca65688e2056b760ac7eeda4524a5b2a5dc2a052a3ede99c24ce4d830"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "68bdfe9d8ab3d108d8b89014839adee0a8531b1ae373f6238ec8541f4e4646c3",
+          "directHighRes": "8fd9d9312de9b0015dbbedb57cad05c9cb7d3189dfcc11cfd9c7e6c5c521bc16"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "e660b2f09555cbcaa80c6f5c0846485519bc779f8d560e11b6eb32fe0c02a97b",
+          "directHighRes": "4190c0b60befaaaa3b24dde93ff57a715c97e0e397f0b0541b2717e9ec095c92"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "60dfe62b58db2461390a1273d871785350341cd75e9c80b4a4e38e69a5193ae6",
+          "directHighRes": "76f20bc0ffeff620c041a8db989e9e8796025a3b87251640f0fcf152394239a2"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "d501beaf924ab83eaea9827452505332fab8261b8730d2fde284d50afb96273b",
+          "directHighRes": "f3c7d85f8614424f9bf9a12a9601b2001e3a473c35725c7366f171176d3a5db8"
+        }
+      ]
+    },
+    {
+      "id": "ancient_ruin_sword",
+      "name": "遗迹古剑",
+      "task": "A1",
+      "asset": "art-source/chapter-one/A1/ancient_ruin_sword-icon.png",
+      "sourceHash": "7235cd331f4cd5c3297253709484496dc23cd1d8c0735b199000d3f0da3fe6da",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 3,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.1095,
+        "strongPixels": 29,
+        "luminance": 83.58,
+        "brightPixels": 5,
+        "bbox": [
+          3,
+          3,
+          12,
+          14
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "4fcff0ff82cbf02a76cbe8a00a28fa0ff354c7a07cd6321c6363f7d6f4281a95",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "e7209897131fbbb7a5ea3760a3948ed5f067553654c800b672d5d88e72184f80",
+          "directHighRes": "e7209897131fbbb7a5ea3760a3948ed5f067553654c800b672d5d88e72184f80"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "b91f1006b8232b3fc53c3ee5b57b3b866c5396189ff1374cc4967adc015cbc7c",
+          "directHighRes": "b91f1006b8232b3fc53c3ee5b57b3b866c5396189ff1374cc4967adc015cbc7c"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "2919ea77ad9a6abfd6e0efec2e05f0ac3a3d637f5ac0f15ffcd9205b5efeb39d",
+          "directHighRes": "22d2b49c2ec3e2206216aa052165d48cd3fa3812c757b1bc07b720485463a9ab"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "5a75758086e234fa7f92c18fb5d33acf347b46c83e75c3aec3e7d3c691fe6eee",
+          "directHighRes": "46f5ec23fd50de42f202003fdbce0d92a28640a496458f2a41e6ca497f1258fe"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "9c07450e11d8bbc1f79a65cacca44952c02b0487bc51c29c92e40a403dea9016",
+          "directHighRes": "4eb4769b72cc8831ab8bf327659d25c74afe6762ca0a2e12a087bf70728e2f25"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "c237fec08dfb065313e422292b256501ca42bb900c2b107bc38f1aa2ea78640a",
+          "directHighRes": "5272f12fc9f90a54096021f5befd8c0b63fe361fcd159711a07339863648e548"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "989f4c53654e36ca482e829ff040404e558fa03d43372b08acd7680b26ead0bb",
+          "directHighRes": "6354d30712a719f06a5f48bc098fb19c44a9da648cc3ad2bab6327cdb7e5c51f"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "23ffc5440818de13725ff7c70707712b78c5c4212dff95610c5a2a4ae1bc77bf",
+          "directHighRes": "d4dfdb63943545a5a8f2ba7940547a8f187a531f3d10a4ae8383ca94f44185fc"
+        }
+      ]
+    },
+    {
+      "id": "hunter_twin_daggers",
+      "name": "猎人双匕",
+      "task": "A2",
+      "asset": "art-source/chapter-one/A2-A3/hunter_twin_daggers-icon.png",
+      "sourceHash": "38914f14321a8919fc5f5fad0a4c3a73c40ed10e586cbbf4affb0d68e32d0c38",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 4,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.1533,
+        "strongPixels": 40,
+        "luminance": 113.79,
+        "brightPixels": 17,
+        "bbox": [
+          3,
+          3,
+          13,
+          14
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "af0cf8c7ea627cdc825e4fe0bc08f3fd3d1427efa8763875d7de2ed5b5408b6e",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "e1b555d5c35f53dc3a021a847567fc37224156c934c5d2f851f1759af81d965d",
+          "directHighRes": "e1b555d5c35f53dc3a021a847567fc37224156c934c5d2f851f1759af81d965d"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "e5d192996da2eeae90ebd48cdfae84216b1119e9a16efe833ab721cd28d9e20c",
+          "directHighRes": "e5d192996da2eeae90ebd48cdfae84216b1119e9a16efe833ab721cd28d9e20c"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "78699add4d3ead464ad1f73900f7634572dd1f1f4cb856061d01fbca83d6616b",
+          "directHighRes": "f9af765e752aa07a2fee22b788d4275cbd67659debac442074922887b089b6e8"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "0d727981efe99c9712d1e8d5c73d29777a9e7751c8e6e10e59a5476691a1a3a8",
+          "directHighRes": "bdcaa95915b3a933625a5c7fdb359d05e8dd4ad18083398c0e26556c315b314d"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "2f5baecda1e4c7f9df29f111973bb92943188f02e63af9813be2089ac33bf2c0",
+          "directHighRes": "abe9c9ae38dadcb7520bcbfa4bccdd276157fa70a1c5cc33f911130dacd02344"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "0e265eaeec927a5afbf7afa12a48add9dfd120962e7887564d8ac8259973aefd",
+          "directHighRes": "bef34b5a6cdc09412867609aeca9854dc684564a1d6d1ea1c3d7a08f9b367f80"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "4dd0719d552f5bece9190f5c409e7222e45ad25603b36e70f8f9ea12002b2fcb",
+          "directHighRes": "1d739113200f1628f8525d184d93afe5751af7327499d2e557bb4ee0cffd1a9d"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "a90b7351c0d26b3e1e109bdd95705574582d23fdc20163321f69e437cf19fe2b",
+          "directHighRes": "ae7bea52b6650cb22e22db88a027f22949db9039fd77fae3958619ddd297387e"
+        }
+      ]
+    },
+    {
+      "id": "moonshadow_dualblade",
+      "name": "月影双刃",
+      "task": "A2",
+      "asset": "art-source/chapter-one/A2-A3/moonshadow_dualblade-icon.png",
+      "sourceHash": "47036730dae33c4b7af91c73dce49d70d57779e2db470b7dd25cf5f97fc3b76f",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 5,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.1288,
+        "strongPixels": 33,
+        "luminance": 124.31,
+        "brightPixels": 23,
+        "bbox": [
+          2,
+          3,
+          14,
+          13
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "c8dd1988614e5c02d225ec5a01100db889bed60d34a1ae6cc68878cdd7d50abc",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "4855da0388f66da0e6e8f53ab7a683c96d92556ec7cb4f771d890f8b0ea42dbc",
+          "directHighRes": "4855da0388f66da0e6e8f53ab7a683c96d92556ec7cb4f771d890f8b0ea42dbc"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "5e16516ffb00591698a3349f0528f211c8ad1942944fdc729747f7228a267e10",
+          "directHighRes": "5e16516ffb00591698a3349f0528f211c8ad1942944fdc729747f7228a267e10"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "e56dde0ebca9012abe5895a1c065a6683b5cb0106d9744403df7cc01cd9657d0",
+          "directHighRes": "f4b183ed797a16d381af837be1e6900b1548b9c14159496193bc9161d2141968"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "de9564ee5b61b7165838cac0f52901f9c3ea300f17dfd10777e320dd4528feb7",
+          "directHighRes": "61a23248f35d136c2fbe8c3bb5204ee2980266663a7ffc1f6eb7009ede95fdb0"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "74566d559a27a65ed926d8beb9697410fcae03b0f18033be07c3c8012181d26b",
+          "directHighRes": "108fbe78b6a7c7615e69a23301840ac738f3a0d4e712cc7613c81e099a961442"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "a9990c89ea1921b95aeab85a6480b17d526a92d608c6174d50705255517e6bbd",
+          "directHighRes": "455141886c4538efc87dfeb070fd0ad35a14919e772cfc82dc0e207bf1f9ef13"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "6b885caf808b792a40c39e157f469a7d737563a608d04457a9120650409773d2",
+          "directHighRes": "bf396f28089d254f41f60fd73bf58fe3e0272e37f8e71732347ff1c33d99fd12"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "fdd3d745ebc683ed66f8560f452f2cf8f12288f2feffff5b2c45bdef7cb59ab5",
+          "directHighRes": "f92a2c5bb4504f38dc8ba725eb6ecc6d8694b37905862c073b78c88b6e19ac89"
+        }
+      ]
+    },
+    {
+      "id": "wooden_spear",
+      "name": "木杆枪",
+      "task": "A3",
+      "asset": "art-source/chapter-one/A2-A3/wooden_spear-icon.png",
+      "sourceHash": "7c6208a67a3507560034691902193af5e2c780d59603a515cfc3440536421a92",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 6,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.0471,
+        "strongPixels": 12,
+        "luminance": 115.08,
+        "brightPixels": 9,
+        "bbox": [
+          3,
+          2,
+          13,
+          13
+        ]
+      },
+      "oldFallbackHash": "42de660f3d33317b39eafa5c3c86c3bb4d30509a81da34f78491796174840868",
+      "candidateHash": "761e372855ba7a8077ab902bc95ca0f2e6235d062495b967361381ded87840ac",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "cb3bf1cc703306d6b5081d184035cfe438e0a3d012492211dffc042b35c14d06",
+          "candidate16Atlas": "3b3dc2ccb74b04180292172f9acb39add21b4a49da59f1d39aadf37e2f1ba25f",
+          "directHighRes": "3b3dc2ccb74b04180292172f9acb39add21b4a49da59f1d39aadf37e2f1ba25f"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "134c228dcaea551e1d0f7ea43e15467e6719005851b5e62851ab5d76f37c89ea",
+          "candidate16Atlas": "40b360ffa35124f1504cbfeb93082e210e89e5a0c7be897ad0cb9b9acc170473",
+          "directHighRes": "40b360ffa35124f1504cbfeb93082e210e89e5a0c7be897ad0cb9b9acc170473"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "714973405eb30bebaf1749838f189255829506fd265a59fc170d1e29480162c3",
+          "candidate16Atlas": "9548574821ac4bec969d80f2a0cdbd94111639d28f4c63efae9f4568be215404",
+          "directHighRes": "3f083a2643a624e955c0244921eee5c21c6cb91d3624778c5e7648526ce5232d"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "e9945ff8f21ce09b332e2543dd3fc75f9bc08da2911afd9b05c4eceaf12765a9",
+          "candidate16Atlas": "4914cfb94a87f0a24125ce55ee1e62a8fd9fcd29e9e877d00ca6339b23a5f850",
+          "directHighRes": "78613f70fca7eb692bb326b7cd1bc5a3c07d396d15b588c57006a1bd986adb9d"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "c422da43c690b45aedd9e1d3ef0774c1e317fefdb3a23a480aa756e109daa085",
+          "candidate16Atlas": "0eb94ee2411e61426f8a1037534c13492cbce883ac2eb0b3a0faef275f9a3004",
+          "directHighRes": "8924f10bfb6d51517d9589d34412b524e1a9393c6762a2fc298e6de7725f85b6"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "8bc5f221ad3991034070d5cf3922f2ebbd61a23f04c8305f57503c70cd431abf",
+          "candidate16Atlas": "f37802775e408e702fe37191ca80fbcc4d1cf590f77b9db41a415fa18bf967ba",
+          "directHighRes": "3fa6f48b9b866c2d990f15a8dbc44ae6584462afc227b458f29ff1afa6e5d556"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "a11dfc6f1f0f6c03062c5e6dfefe4642ac56759711523d8423219f49b6088c96",
+          "candidate16Atlas": "89cff7da0919a37960953254f4619371e4bf6a1810d507651b35a0465a6e4333",
+          "directHighRes": "1eeb73019bd59f58490c01af9dca12838a4887d115a849c431ba068c3af55f6e"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "33888b8ff2f8f2d8c7ea480f6be9eacd9a64517d540994e5bb62771ae8628945",
+          "candidate16Atlas": "12d9647cad5dbd41ba3c8a5b80b227c77107d8e28a122663600e6f063f6451b7",
+          "directHighRes": "8ce0120ba02ed259247e2432c43faf24c815a00ae373b0435b4cbccd014d6c65"
+        }
+      ]
+    },
+    {
+      "id": "guard_long_spear",
+      "name": "卫兵长枪",
+      "task": "A3",
+      "asset": "art-source/chapter-one/A2-A3/guard_long_spear-icon.png",
+      "sourceHash": "bd29983612351000e59393c30fc328e5ce1a9aee5e164489b2e2b32577a3d9a5",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 7,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.0486,
+        "strongPixels": 13,
+        "luminance": 116.84,
+        "brightPixels": 5,
+        "bbox": [
+          3,
+          2,
+          13,
+          13
+        ]
+      },
+      "oldFallbackHash": "42de660f3d33317b39eafa5c3c86c3bb4d30509a81da34f78491796174840868",
+      "candidateHash": "dfb5297339f52fef7653b09e4dc2306e7792ab15f32e8744460ceb16526f9b01",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "cb3bf1cc703306d6b5081d184035cfe438e0a3d012492211dffc042b35c14d06",
+          "candidate16Atlas": "115ac4d654a114034d4f49f0cd619c5a0cc2fb8fd2739d16a1b0a94d030f848d",
+          "directHighRes": "115ac4d654a114034d4f49f0cd619c5a0cc2fb8fd2739d16a1b0a94d030f848d"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "134c228dcaea551e1d0f7ea43e15467e6719005851b5e62851ab5d76f37c89ea",
+          "candidate16Atlas": "dad2c52d0aebbd385d9c922c7c602b39d33cc253cd7a2fd83cd3d910f6a28ef9",
+          "directHighRes": "dad2c52d0aebbd385d9c922c7c602b39d33cc253cd7a2fd83cd3d910f6a28ef9"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "714973405eb30bebaf1749838f189255829506fd265a59fc170d1e29480162c3",
+          "candidate16Atlas": "2c353897b060f82621bd15f0caa8473908a7f2fa4f35517e1790c4e91d20ef22",
+          "directHighRes": "f4522b3a2da8e86600dd98f2d0e25409a86ef3ebfe9a2399c1c04aa86d59950d"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "e9945ff8f21ce09b332e2543dd3fc75f9bc08da2911afd9b05c4eceaf12765a9",
+          "candidate16Atlas": "1831b51d6496560af6a84d7acdc7b7f4ef9880b6aa57ace6bee3ac5cce3aed5a",
+          "directHighRes": "7767ebbf4ce29c2c2540a1988a8152e6cf59879eaa4c6581de6aecd3f83ac562"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "c422da43c690b45aedd9e1d3ef0774c1e317fefdb3a23a480aa756e109daa085",
+          "candidate16Atlas": "59993a2d6c63913d77b6efa9c5aa91b66b6b6dca2ffc887b68c4029a83ee0380",
+          "directHighRes": "29b492d2cac201bd19b6ef5e0cdfd7236117a9e859a33757a82bd9e5da2f6df7"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "8bc5f221ad3991034070d5cf3922f2ebbd61a23f04c8305f57503c70cd431abf",
+          "candidate16Atlas": "5373873c540ed99b33c23e7d787040f570bcc4c3d5bec7720a8bd1f02c13e2db",
+          "directHighRes": "135f2a36a3121c44b1346b0388467dc8e4f5589efc19792fe378db41a5ec4c0b"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "a11dfc6f1f0f6c03062c5e6dfefe4642ac56759711523d8423219f49b6088c96",
+          "candidate16Atlas": "bf823ca5767c595b903129736973560d7cd897416381de6833e1c6387c98ed23",
+          "directHighRes": "a9a05358c94ff2fed544796de1aa2f667e1218957b1e8fb97cfa589ad0aa24be"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "33888b8ff2f8f2d8c7ea480f6be9eacd9a64517d540994e5bb62771ae8628945",
+          "candidate16Atlas": "734bfd4c2850e7759d47c4c6826c530c256ed033eb79daae41d6540accf39506",
+          "directHighRes": "6d3baf55bf9fe63b18a80cd08846330635304ae3ad719707b3c2f4322f692cae"
+        }
+      ]
+    },
+    {
+      "id": "ruin_war_spear",
+      "name": "遗迹战枪",
+      "task": "A3",
+      "asset": "art-source/chapter-one/A2-A3/ruin_war_spear-icon.png",
+      "sourceHash": "9e538e0c0dd3bb3f00f4de743efe68e898b48e16391a54351972e7e1ac91eec2",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 8,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.0677,
+        "strongPixels": 16,
+        "luminance": 98.91,
+        "brightPixels": 4,
+        "bbox": [
+          3,
+          3,
+          13,
+          13
+        ]
+      },
+      "oldFallbackHash": "42de660f3d33317b39eafa5c3c86c3bb4d30509a81da34f78491796174840868",
+      "candidateHash": "5aa9b3dfb11ad6a953c1e5cc5b10072186c7dbbe16803ac099ce2a0f3276116a",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "cb3bf1cc703306d6b5081d184035cfe438e0a3d012492211dffc042b35c14d06",
+          "candidate16Atlas": "1fad512af461a4ca04742600d3b06e83edaa1eac45157567e7cb508250429848",
+          "directHighRes": "1fad512af461a4ca04742600d3b06e83edaa1eac45157567e7cb508250429848"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "134c228dcaea551e1d0f7ea43e15467e6719005851b5e62851ab5d76f37c89ea",
+          "candidate16Atlas": "11bc32c303238dd985ceaebff4a10128fb448442ac3a48bf33a7ab4abf130abf",
+          "directHighRes": "11bc32c303238dd985ceaebff4a10128fb448442ac3a48bf33a7ab4abf130abf"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "714973405eb30bebaf1749838f189255829506fd265a59fc170d1e29480162c3",
+          "candidate16Atlas": "cebb9e706d14c5346c8c6441a3dc37f7b3ccd239c21ff85503b5f30897cbe422",
+          "directHighRes": "65579fde2c3c2cee3dd98a852c8dfc563312d910fcb8b73d2b99a4b026a372f5"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "e9945ff8f21ce09b332e2543dd3fc75f9bc08da2911afd9b05c4eceaf12765a9",
+          "candidate16Atlas": "b5147f119cd9b5d8c334cb6550532672e95662d1051ad5d59b8722cc4028ef34",
+          "directHighRes": "dc63e02711d19690466fdee52d2fda1c5c188dbd880c82e8e9640bcc155f3d3c"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "c422da43c690b45aedd9e1d3ef0774c1e317fefdb3a23a480aa756e109daa085",
+          "candidate16Atlas": "229510d5f5d01de3bf4aef59f8e5a53d35116bbc14291f35283f0c73b22b3be3",
+          "directHighRes": "22b33d0bebb2904830a3c52bdce991d14523fe11dcc9985c5043152f1ca1a405"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "8bc5f221ad3991034070d5cf3922f2ebbd61a23f04c8305f57503c70cd431abf",
+          "candidate16Atlas": "a504a82fd7193daf6a5ca41dc8f09c268acf6d42774af412d5c79932034b98bb",
+          "directHighRes": "4098286b912c5aac08c0cc9a9fb6ff624c398dccffdea4b39a9f181690e7ae4a"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "a11dfc6f1f0f6c03062c5e6dfefe4642ac56759711523d8423219f49b6088c96",
+          "candidate16Atlas": "631181bec9e00f2765c6afe595770f78645d3c1e4d423d8510add5d12ca159ff",
+          "directHighRes": "8422856b7212bf3cc737eb5fbb62446e6badc0173d4daeac102f6fa9092910fc"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "33888b8ff2f8f2d8c7ea480f6be9eacd9a64517d540994e5bb62771ae8628945",
+          "candidate16Atlas": "0fa3d6f4d05857c57cedd66c56f8ba73dc75fafe641caf6e6908c301601b3f85",
+          "directHighRes": "ff5e161ded0a22060e68ad164a91b9c035ae4a953a6f18687b93bb96cab789b6"
+        }
+      ]
+    },
+    {
+      "id": "road_cudgel",
+      "name": "守路短棍",
+      "task": "A4",
+      "asset": "art-source/chapter-one/A4-A5/road_cudgel-icon.png",
+      "sourceHash": "401d8ca7b352998e2f0eef518d6c62a965bcc0cf40ea7312b6346db9947a1e0c",
+      "sourceSize": [
+        16,
+        16
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 9,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.2578,
+        "strongPixels": 66,
+        "luminance": 100,
+        "brightPixels": 28,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "72b965b898126ad2e1598b283c8aa7e55daaf8507e58223f2f877d00e54dcad7",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "d886967d4a1a136d92dbda42349b1aa80a9bb8377d297288c0a9a332b15eb915",
+          "directHighRes": "d886967d4a1a136d92dbda42349b1aa80a9bb8377d297288c0a9a332b15eb915"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "f93e2ed2287fc756c00b8f2f989eb35e1da3d7c0e607e11d0a6fb9d5dbaa7cfa",
+          "directHighRes": "f93e2ed2287fc756c00b8f2f989eb35e1da3d7c0e607e11d0a6fb9d5dbaa7cfa"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "c208f1c33befb564c90850f1cbf8c0e9446c8eb9af512d1251323ab6ccb64c3e",
+          "directHighRes": "3de568d3ccef71f08a78fdd1f9d179e9f0cb668668b70b24831f14a5cbe9a635"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "d8611e05fe49dcc5a4e7d933e4b507dc37051bf7119376875ccbeb75e168125f",
+          "directHighRes": "f2332c3243c730eefa549f3ec5b6f41f92735e457029e9aa0f6365f88f3c3ea7"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "468a66a3427edfd1f685d9f26838ae350b5e1a183f052a87c6b86be9ea5e554b",
+          "directHighRes": "e63e3e42bd1f7084c463fb4b7740f9a577d9a75cb665c3c1a6397bba9a73306a"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "0a1e7cfe38aac2339a8c2e4fb7945d87a24c56c6536e6a883094cef106ded272",
+          "directHighRes": "d1de6c9cbace3401518415bfd9303d04fa2ed76df3ce38f47a6d4895e308f6bc"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "febd22462c707b727ddc4171f475fbea5a92301646735231cad501b2049d6592",
+          "directHighRes": "e29d7b66933ae2f884ed9a33d33b163de873cff8ddcc8639e221ad7e122fc918"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "d3fff7bf360ae1d1fd2f0ead19483c596de4b8e451c82f80b478f4fd5bf74c75",
+          "directHighRes": "f5b7c2c09d975006410fe5407830b13b919362398eb33495ec2894ecb8cdfd74"
+        }
+      ]
+    },
+    {
+      "id": "iron_hoop_staff",
+      "name": "铁箍棍",
+      "task": "A4",
+      "asset": "art-source/chapter-one/A4-A5/iron_hoop_staff-icon.png",
+      "sourceHash": "507f57908ba8c4d6ebe88184fa9b29592f5fc8b1e354dfbbc3f0aefd6a6b5cfa",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 10,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.1032,
+        "strongPixels": 26,
+        "luminance": 73.83,
+        "brightPixels": 1,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "4b2afab606896829a030b978dfd1f1954776b6e0f9f297af4eee69d5b20fcb41",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "0dd846318187ebe0743cac92329c416c580fcaf61e8ba637de342aa80df17b88",
+          "directHighRes": "0dd846318187ebe0743cac92329c416c580fcaf61e8ba637de342aa80df17b88"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "01854d1488dbd34113285ae6a9f53d67c5a1944583a8762f1ba9dd7711b58b72",
+          "directHighRes": "01854d1488dbd34113285ae6a9f53d67c5a1944583a8762f1ba9dd7711b58b72"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "846ff4bd67c7f840acf9a5a144297fca8b13aedc40f50ea9d77e0b603da3719c",
+          "directHighRes": "a50f70123bd520908be01297c8b1bac340683b4447725bb08251bfec5c49df8f"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "6d6bbabc5b2f864e0017d79000f2c75eba310a13fba4351ac6f7b1fb07198de8",
+          "directHighRes": "87d1f6ef548529178563e8478e93de0b1a6c409834cb53a4cdbdbbe93dd0f7bf"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "8747df7d14304538d55fb1885bdf2bf0add30a772b2d77a1c7096dd9aafa49d2",
+          "directHighRes": "a2d2336d57f66540698cd6bbaf1c2ef912a49c1015fc1f9ce812b791571539f5"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "02248d20f35e8796d438b9fce4987b26f2b1233d284378264eab197769971273",
+          "directHighRes": "1975e4d110287321a25ee2f021bbaa5482418df935a587cf400ddff41111ff70"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "d0c5c5378d3b079001cb83068a0d38942ac8c9098f027e4b30614f765c4379a0",
+          "directHighRes": "dde27c5c54a323b1bd2edf4633e3afbbcce757bd70fd98df4bab83bd9a4956c4"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "5eff55bd3876cbb48eb65fcb6a680b15696636e6fcf26ebb14079318033a8625",
+          "directHighRes": "437e5e605646ef2373ab5e259bd330c3626a534702b5b7ff1f12e0504936fe75"
+        }
+      ]
+    },
+    {
+      "id": "star_pattern_staff",
+      "name": "星纹长棍",
+      "task": "A4",
+      "asset": "art-source/chapter-one/A4-A5/star_pattern_staff-icon.png",
+      "sourceHash": "c88d85a5fdd85230a08a4983abab8f9530c205414237eedb19b28e4db02b41ed",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 11,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.0973,
+        "strongPixels": 29,
+        "luminance": 90.58,
+        "brightPixels": 6,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "ab88cf7461a8258d37165e2789c34fd2a383211df2ae2b71eb90a5ee9d46e0cc",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "ef0f9c67fa0046d4b1b37dddd892774f2ad85af06b5d5b2317c2ea3d78ab636f",
+          "directHighRes": "ef0f9c67fa0046d4b1b37dddd892774f2ad85af06b5d5b2317c2ea3d78ab636f"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "754915bf0b79153857c78bf03bf7da8846d4df630c2a056a010c0a3c13484002",
+          "directHighRes": "754915bf0b79153857c78bf03bf7da8846d4df630c2a056a010c0a3c13484002"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "7e8ecd3cc2277226334a746cbb5e36ff4245236ff709e13a39e31c62b9d3602c",
+          "directHighRes": "c1aacc9ba042bbec3b738406213a0c61e9e1581e203c2b2ea0fdfcf467113756"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "2a322824d6eecbb26fc017781756351b4e2ed4df08c82fef8e03ebd0650c8d8b",
+          "directHighRes": "c83dff7929321c16c7a27249134d09a2919ccc222e647ffaf4dfea73caaa6260"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "a1cacc89f62934a3d987e9dcb8b5ef5f04d288285e95f8e29d8b9650f2a67548",
+          "directHighRes": "0ea5ce2b37ed60f0a976b803ab2c6312842d02cc50c855cbad3f12d1eb6e3d26"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "816afb4d70cec84598e25b785edb5b55d9098e06d3e2516dbb15621901a258e4",
+          "directHighRes": "9a024a25ba661e2e12cef4e1ee63609fb396ba2a1ce607dce4139cbfd754378a"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "50ef7ca916519d6054d4c732a90e5a185ae6dce66a918dee97be352bb3a8d464",
+          "directHighRes": "b8e3cb8c35a6ac547cab82890ef921cc1e7c3e21620927afb87b92ec8420e89e"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "6872e0b446d51fb34e29e200619e80145971410de0c528b0ff873d60cb7618ba",
+          "directHighRes": "3e5e96535823cf84f1c037e093623d258bffad8b46f9f4d60e485de0b13117c8"
+        }
+      ]
+    },
+    {
+      "id": "reed_wraps",
+      "name": "练习拳套",
+      "task": "A5",
+      "asset": "art-source/chapter-one/A4-A5/reed_wraps-icon.png",
+      "sourceHash": "83fe21ba93517ab449096788ebcf657c6d7403666674969c4817ab8a69145080",
+      "sourceSize": [
+        16,
+        16
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 12,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4102,
+        "strongPixels": 105,
+        "luminance": 139.21,
+        "brightPixels": 60,
+        "bbox": [
+          2,
+          2,
+          12,
+          14
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "3350c9ffe3c5c42397e9507ffdd71ee9084588a568c5bfd429dfcf47d9a0c0bd",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "e3647dfb2a4bf56c29a6ab37a23b9c572343b84d16bfd943e0f64964e6979f8d",
+          "directHighRes": "e3647dfb2a4bf56c29a6ab37a23b9c572343b84d16bfd943e0f64964e6979f8d"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "7c6ccd2174d46c1923cf06e65259eeb7615769466ad9f99e8649f2219471348b",
+          "directHighRes": "7c6ccd2174d46c1923cf06e65259eeb7615769466ad9f99e8649f2219471348b"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "39f068c00c19a144efcef519bc64aef6014fe858e4d5516c467b9958d7f4351e",
+          "directHighRes": "31bc49e5b1e09ecff6d7ced34c011fc49066b68e55929577e653f89acdb996c3"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "5f1ff203c78a63c65ebedd53d607ef4691d5e9b230e8a39cb0e6f5e9ca54730e",
+          "directHighRes": "1ab7f2f1e7ccdedeeeb9b8dc4fcfc8f87421e0fea3c9770ee6cb904f024ed469"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "8babe4d1cc60f8cb95190b0e3945f05dc81811c0d0bdcd60dc865497c51ac2af",
+          "directHighRes": "de78fa6c41841a7d70157657652a859be0f3cf70f402b4f941cfa20ac69f24d6"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "641c96b06c787444f940cc885835241b6b7202c90a2707a1da48e828d2b3f47f",
+          "directHighRes": "624dc4c6bc675140a19a6ec63bb78d99336a0cff0fb0bbcdd13da852aaf1ed76"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "b829592346ad9336390726e48ba7027f8aab56638ad01f728f92efd2b9afb801",
+          "directHighRes": "a243246d1eebe5b30343730c84610548aaaa43af7eb2a20b695cf7a0dde3f3cf"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "2739938eb103174dca83f2e64625947dba981a8eb4a84db80dc6283174f89cc2",
+          "directHighRes": "5b50c0821477fedb9cceb02c5c90fb90504b07df81eab6157f3124e43e015150"
+        }
+      ]
+    },
+    {
+      "id": "leather_gauntlets",
+      "name": "皮革拳套",
+      "task": "A5",
+      "asset": "art-source/chapter-one/A4-A5/leather_gauntlets-icon.png",
+      "sourceHash": "f56addc680cd887287850a565af52e636eefd2a1f0192bb5ec6a783e5b66f5d8",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 13,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3183,
+        "strongPixels": 82,
+        "luminance": 80.38,
+        "brightPixels": 10,
+        "bbox": [
+          4,
+          2,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "effa964bb8d1de3ced131e53318c17439b33de5fc5f1771704750c43a2df392f",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "3e9dcdfe3e164ea2ba1c136ce85b80b475162dc32ff3a3d54ecab8ba21264e5a",
+          "directHighRes": "3e9dcdfe3e164ea2ba1c136ce85b80b475162dc32ff3a3d54ecab8ba21264e5a"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "7fcfad12f64e3d7d0b8e45c7d4092a74994babae98a39323c88adf0159d2122f",
+          "directHighRes": "7fcfad12f64e3d7d0b8e45c7d4092a74994babae98a39323c88adf0159d2122f"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "f0c7c2e7f29689c2701fed7592a99a435b607690a8640adedbc29b9a50b0d591",
+          "directHighRes": "ca366b108ceadb4c7d693ce13f977cfd5b36fdd6f299298a388456fa8b9a053a"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "1a1265ab7fc9fdcb19e39f161079d6fc4d5b4946a9bfe0ce51949209dee6a84e",
+          "directHighRes": "959c078f78f7859f1273c09cf43d69c66b87855a88e551395ec2888df8489098"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "501565486e3d97b0ba43106f553b3df00ab73ba6599623dd436d367e8cb01d8c",
+          "directHighRes": "9f2ac5c4cfab90a45566c128700e0d47bc090f8f59cc06544d5142c485d238b1"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "41d7ecf9848f66876b0edce159a5fedc5bc3244f9dac4935545890b84d1e7fc1",
+          "directHighRes": "4216a89faf209479799607b1c24371c9173f9e3b2d581153ef0c27272edb3f83"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "3a5449834f48e30bd4f6a64e93c18c67a5b1cdcab7f9defd662ea2862c22b3db",
+          "directHighRes": "6257e8e05f6450e6069d887b129480f60a5b6047f83f0105389434ba36af46b5"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "774735c40bb645ae96ea745e20540e7c838f13e5b5043f66763bfab9abb3b586",
+          "directHighRes": "39b937fd6e78c6dfdb4d58678e1456d0109ad3efd0e572c1271aaae02c71dfec"
+        }
+      ]
+    },
+    {
+      "id": "steel_gauntlets",
+      "name": "钢拳套",
+      "task": "A5",
+      "asset": "art-source/chapter-one/A4-A5/steel_gauntlets-icon.png",
+      "sourceHash": "970503b36073e9a418793e604d5d2f81738fa45bdb4a967f513d551a9214a5df",
+      "sourceSize": [
+        48,
+        48
+      ],
+      "iconIndex": 4,
+      "registered": false,
+      "originalFallbackNote": "借用同族原图标编号作为候选接入缺失反例",
+      "index": 14,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3269,
+        "strongPixels": 86,
+        "luminance": 106.64,
+        "brightPixels": 36,
+        "bbox": [
+          4,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "0f2c7d76d9643ca1baa9cded01327aa7f8c92df2d3111156a0e12929a91ff247",
+      "candidateHash": "9c1c2d65cee12788f3da8857a5195c64f97e3f817b83bdc0a29f9371c329099c",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "3334d0529fd7ae79df16d11b230c079a39a69ed4569702be17f7a33e9bbc8bfe",
+          "candidate16Atlas": "4828a0aec06aa69979b96559a006766a08cffe29bc627479b2792342e9622b2f",
+          "directHighRes": "4828a0aec06aa69979b96559a006766a08cffe29bc627479b2792342e9622b2f"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "abf1a0a8c57191dbdefc67839d62ee1554301e8c55f9b82efcd184b9e201b5b6",
+          "candidate16Atlas": "cca2c4d51a9447ec5f47f1b6f21c522faaaf851c36bbc534ca529656f9ab36b2",
+          "directHighRes": "cca2c4d51a9447ec5f47f1b6f21c522faaaf851c36bbc534ca529656f9ab36b2"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "e812e2df53009fa30545fc0861568c7e74b487879097c318690f94048dc5fc59",
+          "candidate16Atlas": "037c4cab90721cf3403c9b923347e92b86d702293350900883f518a2ffc1ce50",
+          "directHighRes": "de9f42ff24b0d69bedf6a791df5242a9ab77aafe787fae525922cacba6f574e9"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "ef1a6be1db73a92a455625c931afd1973f3e7e1cd5ebd0a7009c8b3808d26138",
+          "candidate16Atlas": "bed2ae8fb0acf00872adeb0131809c72b7dfa41fbc97ac4d941fc999f0ad0372",
+          "directHighRes": "38a5301385cbc30cfd7c94f1540eb879c87aee8f87dee13aaa83896ac8bef2e1"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "96d7c66a6dbd0bbe74f4d4bc8ce145fa91cba372684acf93d1c56297e7ea26a9",
+          "candidate16Atlas": "189b58e6cca82d81c750cb5aed3ec52aaad0a900a7285ded74e13a5b56352bf8",
+          "directHighRes": "3f3527236cc4bc720cff786ae1da3831a33e2d4a2818ac82dad12f126d1c03ec"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "347c275282a5aaf49c017165d7cc0a097916f18f16db142b0650540b54e0bd04",
+          "candidate16Atlas": "e3973a4a79dd6e4a53fd4cda246e0af0a2462bc9444d42d4c3741d4c452444c9",
+          "directHighRes": "693fee85c049f173c1d6428fc31eca3d1dd410a363ac3df1c9a9ae0f1946f175"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "08c146e596f63fa4c790f38df2816324100d99790d709c963004a8e6af19768b",
+          "candidate16Atlas": "47cdb91ae0f6af60bf998f91b5fcf60f7c3a0fb5eafbb2d8a4c0a745109e2766",
+          "directHighRes": "5ef5bab0022effeeac4c703a3c5024d374902d30fe02a4ac2aa1c5ba20e47cdb"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "3ed1aab7dbc11ea7814cc854368ec8792f961878e4b3aa46ab1dfbf4ef4be9f5",
+          "candidate16Atlas": "a3f8b0ed678ceb927c25167eb718a0e00817a4824cd945a5f6c3cc498046d7ee",
+          "directHighRes": "0f311b8b79a62d549404cf8b5738c6dcc7fd885b36b479b3799ee182424c2430"
+        }
+      ]
+    },
+    {
+      "id": "traveler-coat",
+      "name": "旅人短衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-traveler/coat-icon.png",
+      "sourceHash": "3bab8161afcfd4e4d8449ef6fe3de254b8b24efa781899adb8a20b3cb76391d8",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 15,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3941,
+        "strongPixels": 101,
+        "luminance": 136.91,
+        "brightPixels": 76,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "b2097d3d7d7fff7d36d8933a9103be2d776162b3f8bd0dadb1021bf4c8f1688a",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "13c1225ba4890d58319d3f583530c151ccc080034bd66d5b8bddffff52f8e07d",
+          "directHighRes": "13c1225ba4890d58319d3f583530c151ccc080034bd66d5b8bddffff52f8e07d"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "123e95ad1150d4294e9fd46184d557bcea8b91145362a1163505e29c74715416",
+          "directHighRes": "123e95ad1150d4294e9fd46184d557bcea8b91145362a1163505e29c74715416"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "00111ea6d1e9ad9bd6f87acd1069ccceada7ac44926b435c8751e7bbe79f1e0f",
+          "directHighRes": "048fcf9a618e8f104daa023145642b20a86c2f5a5aa3fb78e641a96fa10577cc"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "3bf86df628c3bf6438ac12b4cb768b1aa29dd8623569e991ab451755d3bfe5db",
+          "directHighRes": "f5fb8d0bce76479a3b6f0ce9f5fa0f364e51d81e0129c3759afa5029d66a9773"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "be06416aeac40a2b36a967c7ee168d3a7e2ca57c81c38169009f2854d641c304",
+          "directHighRes": "861c2c816ea7c608d18366d870826c7872ec05fae1ab01a82192b2dfaf8de4bb"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "90a82f28b876db9027b4f3c159042c395edc6800da5428e9d310395c92658c9b",
+          "directHighRes": "eee0e62263451958ed4ced14891f6dc301e836f6f55a83b9725814da5e57fc2e"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "fdada76921c5b29eee5692a0deacdd8bd2000cd355fe2b37fbfb9934b2354220",
+          "directHighRes": "e22b8d74c3a385eb518095b0c2e116c35020828419e0fb6f4181a55f3fe52725"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "ba06ac66734160c12069b526d189d1c82da82bcd0377070b44f8ec864c1f643e",
+          "directHighRes": "d5fd0c4c56c7b17a7a0faefdd7db40e882e4d64f1b4c40372f038653b5331ced"
+        }
+      ]
+    },
+    {
+      "id": "traveler-trousers",
+      "name": "旅人长裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-traveler/trousers-icon.png",
+      "sourceHash": "6685eb47f807a2cb9cecd1462d22fcd3e547623c5f7ecf6046c541ea60ce6ccd",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 16,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4027,
+        "strongPixels": 97,
+        "luminance": 114.63,
+        "brightPixels": 63,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "2fc9596ff72aa9b2e044f4311327873a7676b2ae57508d72c29d4ad12bf7228c",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "f70c5806dd9ab73a160350b95e5bbfb7c69b97e7cb0683b5161897e21be042d6",
+          "directHighRes": "f70c5806dd9ab73a160350b95e5bbfb7c69b97e7cb0683b5161897e21be042d6"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "84e617e446ac4fa29d9b798eac42034b39f99fc43c6474b44504d7a9a2ea5fb0",
+          "directHighRes": "84e617e446ac4fa29d9b798eac42034b39f99fc43c6474b44504d7a9a2ea5fb0"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "9e12254e49b8c5f0abb72a00c6763178e283cbbe52e1ca47a1341461efddef78",
+          "directHighRes": "dd569d543a645f93e7204eea46e2062471a7bd354060ae1b075eb9f243fd5d1d"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "1a2fa3fa6ecf5aa93f9de17da21d9b32178424e087f2db36ba6bf84c4a6de9c1",
+          "directHighRes": "0bd4b4a957cec41cc06632ccc6d984fe810b47540045923ad557f0a50eaa8560"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "4c2a4ea1c5ff1dc1c68a35025cfa233001d98d49c397665a1be7cd305ea5a802",
+          "directHighRes": "f6514674a47b3e54eeb9f6c23370ed0214716cfcade77d41468487e37dc50c08"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "6d000ba43a8348c6b9fc4c3732a8f0dae5adb51b186c2c96eeacb8f33eb382ce",
+          "directHighRes": "8b98bac3bfb0d9986f73ebb50627ed12a5eca152b77916665570c079941a2496"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "8d61d5f84f6ae34d991439abc09e46f2b144f94776ffd17196411d9ff3e0deaf",
+          "directHighRes": "79d31d4e3fc1111bd733d623fd0301fec3e12f65ae3692f05ddaa37d9714150a"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "f24ee7d201a6e4c7def42ced57f0bffcf5c6ed52805c3da7e0364a58f80f8466",
+          "directHighRes": "a69629e01a42af0f01200aaff0433b5d1444119a18af30b746730118aef1df76"
+        }
+      ]
+    },
+    {
+      "id": "adventurer-coat",
+      "name": "冒险者外衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-adventurer/coat-icon.png",
+      "sourceHash": "0fb4da20476a47797f2dd7dae0e2cbbf014fc373293c367389ec52fc2722a8dc",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 17,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3614,
+        "strongPixels": 90,
+        "luminance": 87.02,
+        "brightPixels": 22,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "26ce00faf17473d898bf013b0de7b55fe16808a676c93af960984a7ecbef3846",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "3ae67a305332ec4cdb2cdcb5c56a5ea1cc11059eb3057616cca892bbcdc1a1f1",
+          "directHighRes": "3ae67a305332ec4cdb2cdcb5c56a5ea1cc11059eb3057616cca892bbcdc1a1f1"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "f620a33eafa6e33a83edd4ac25bc7b29ae0e3847d40c8e88eddc2a93f63d41ba",
+          "directHighRes": "f620a33eafa6e33a83edd4ac25bc7b29ae0e3847d40c8e88eddc2a93f63d41ba"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "d17eebf550148f3e1564941ec41185c4f67edada86944c1eaf2c67a37ac865ab",
+          "directHighRes": "50f8f262607d1a8ad2c91026762bdbe3be536c6af4b02523cfec813268521895"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "9ace43d4fc19eaa54656b836395aff9b63c3d748594b252691775c2f3a83b51c",
+          "directHighRes": "a2fda194458fe8907ee089454a5404355c9bce5d3acf38543ae0ed4b30248b45"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "cc4e5feb011af9b7e055b3b89390919b6b0a3bd3f600a562fa0f1cce62ff9a78",
+          "directHighRes": "94d38c5e16fa5de71d6935e6ad284f4bc64d135d85a234f43a72d04b620219ff"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "82e598de683c42d6dd556b1cd660b21d7904fa802cabf79ebd0bc09877a4ff32",
+          "directHighRes": "7054aee7dcc398b2bc326ec5477a0fd1a130f6d236b42789ebde5dc2ef074263"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "ef7a792010afc94abb6addea85d2d90af209be3f36c6c3f13ccacbd2076a387e",
+          "directHighRes": "8ff26eab66fa13ce40ac7009b0b29dfd4d2690c0a7bb74c96b59d01ac36078b3"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "ac52877de4dd4d913e62cfcfc487bda911e6d3957b6ec66bd4c23eed269a100e",
+          "directHighRes": "a4003b97250afa5734f9e357a177dff6c9088233d67287ba4f4b511d5391a1b6"
+        }
+      ]
+    },
+    {
+      "id": "adventurer-trousers",
+      "name": "冒险者长裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-adventurer/trousers-icon.png",
+      "sourceHash": "59f53ea277d24c3146ec0b70a7c4d438313ab42eb54795fcc6f71f189996c26b",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 18,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.397,
+        "strongPixels": 98,
+        "luminance": 45.57,
+        "brightPixels": 0,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "b77862226b4eca906c166ea4551b992bcaca76b106d2573baca7a2731b54eed8",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "dcead07c9ba82758f7cf205f78ba9f8547ec570119a092a457e556577132694a",
+          "directHighRes": "dcead07c9ba82758f7cf205f78ba9f8547ec570119a092a457e556577132694a"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "c827ebf0727da12dc6f8457aecba8dad41a50d03f51f729b651288d12112237c",
+          "directHighRes": "c827ebf0727da12dc6f8457aecba8dad41a50d03f51f729b651288d12112237c"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "1086bde70e19f0f5a2228134c5ce18638c935642a96d292f23daccbcc6b6ccae",
+          "directHighRes": "c253bbd26bbb924084948144e13ffddc5a507002cb4cacf06ce43c71ad4305a1"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "7ed3b6be8253ebf98e76322c194f79d52f3d97d152d3a4b580160b9d8d62b82a",
+          "directHighRes": "0fa934b631e8ab8af56d4402d916288a3030378ff2fab5a0fb26ed327452394f"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "3bf3722dae312db98e4220dea095137efa8f6636e6d4b8d1089d58a51d9b71eb",
+          "directHighRes": "40d3bfc65bd46986bf9d5917f65933bb6e7f27d8e70a3c582a82b6b2884d5600"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "eebfd7ddb7c5374767dd8a8dbae23b4668a56ed2b79a38cea3a4fa1040560e0a",
+          "directHighRes": "792b17bec3f9562bf21e107a7c57e968b53c9f882bb76d3373bfd688bceb9292"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "8a175187a82e33a51a9effd6bb9ca172ab1a71941703a897a4ab1b0ab9bee51c",
+          "directHighRes": "6091dd4cebf4bafdf7d3b905ec0adf25e9db27d9054183a146cd32cfdfa7dcaf"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "bb18358a4e6c405e467590a678d75c3eee36a3dbe89d8622c0baae563b21c603",
+          "directHighRes": "9a407ade0beb74afd4e80566bab479c1c92f8a9153fae6f4ff9ddb2f439ee5a0"
+        }
+      ]
+    },
+    {
+      "id": "hunter-coat",
+      "name": "猎人皮衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-hunter/coat-icon.png",
+      "sourceHash": "b5e6ae5dd1b468aa79b3d80cc9448c4041050eb5183b28caa132ef9347cd1567",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 19,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3608,
+        "strongPixels": 93,
+        "luminance": 80.45,
+        "brightPixels": 2,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "2f6f0b679640f576bbd53585bf4a4e996f396f4e3e02ae2b7f27d41c22a1e9b0",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "6b171bcd844f8baf08e5873b3c66cfbd901d7fcad39edac3366151c5ae169f6a",
+          "directHighRes": "6b171bcd844f8baf08e5873b3c66cfbd901d7fcad39edac3366151c5ae169f6a"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "addbc6e16a70ee0d3838259db29d14c358e710b61b37b76e6399e8f614e5e931",
+          "directHighRes": "addbc6e16a70ee0d3838259db29d14c358e710b61b37b76e6399e8f614e5e931"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "4baa3048ddce4bec38aadcb372b1c8277fa063297792a3b80336bea272842426",
+          "directHighRes": "cb6de4c3ec6049790f0535464437b83358ee6cb36ec75bf881d464ed5c8b96b2"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "da4821f63674393db5b9fb1fc49a6ece6e788e714becabc760ca5899bd711e18",
+          "directHighRes": "b810c4a9a2bedb49fd1fcd223f12bf7dd7afddd5268a254a716bf08315af3ab7"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "d39191d6b9a33199d7af4bc6c088c2d04a3bc768da3e63248fa93ed5d381a862",
+          "directHighRes": "655fabf09e54c82fabe5278d9edca7b69ddf98761d50b9549686766a5ad94585"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "965ff77846b66f90527f609ed42f1398e2c167589f732851f3703adc04fd75a9",
+          "directHighRes": "b1cf4aa8d6725ef4a1dc6c50d2fb8b316b35c6670e55013866bea3063cb4579e"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "c1c513ee1617062c3157274c7adb7fa48ced4f32b686a4f0d5fb45d8339197cc",
+          "directHighRes": "f50065401e4238ef5db2f652e20a53fc019d90e84a8bede15c113be3c74a139a"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "91af0b5bb76c18695c10f13ca418c8b1a878bd23076698fb9a96ff34c6c6419f",
+          "directHighRes": "4ad45e63f7207a791c6cc26412a890151505e082ecfb9e5e45088f768aa3ce1d"
+        }
+      ]
+    },
+    {
+      "id": "hunter-trousers",
+      "name": "猎人皮裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-hunter/trousers-icon.png",
+      "sourceHash": "22cc4a6418eaaee8db877d9483c5fbf28efa47911021fe9c8e320462e5976e51",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 20,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4091,
+        "strongPixels": 99,
+        "luminance": 63.66,
+        "brightPixels": 0,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "71d6ba1bd47df8849f826c3f35e11a093c6f10ef5a0e78a2e7b6131ece367e74",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "6e65275907987a0dadacecd04fc7a4d63b5b70852c80cff807109ef49e5189f2",
+          "directHighRes": "6e65275907987a0dadacecd04fc7a4d63b5b70852c80cff807109ef49e5189f2"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "3270b92705f965c5c21f5b6c82a1215db8cecdababca619399fcf5919ba90f57",
+          "directHighRes": "3270b92705f965c5c21f5b6c82a1215db8cecdababca619399fcf5919ba90f57"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "8eaa8bd2ee8d4af1d00af56679175a07fa8379ac996c4abec7dd3b65afbf3839",
+          "directHighRes": "9c6c1c70ce4f49558458b1d75df7036b1d02602486993e911fdf4744405686d0"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "67282ff9c26583cd279d28c26297e9ad640cef3ece89d30b38a65de7a1dc32a6",
+          "directHighRes": "b3057273c1fc337396e01d8c6ffe4fbc8c96d64bbef210d1121577ac7e6e4820"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "578a06ea957067b606b4c539d3e3e6d12a29ade0dc4fb14bb64d82d0af987207",
+          "directHighRes": "3d23478c0bebb3568697e81a0fe29b3d8d90fce91dbe65a8c117690524ffd86f"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "2bad772d580776c130d4bc9eb015f75140a1a7c759e9e107de2e48e83034eb6b",
+          "directHighRes": "8be2e65a62163b9957a8955c472cde78c9ec4776e53fc2e3a6100ce3fb460293"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "b41dfbfbbf8297339866148f5624daa835577e8478eff8d99496db269c22f1ac",
+          "directHighRes": "c856a66c887253cd4673a3d6c1fc13aeb8baee89e6204dc7f81fa5a226dca544"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "9747cf6c42c0433884a89aeaca8480fd4cef66c52d5128ab85120438e48fbfb9",
+          "directHighRes": "66c2d405fc4c82f6207918175bd0ec992340fbee9dc45f83afea0180fbed64b2"
+        }
+      ]
+    },
+    {
+      "id": "guard-coat",
+      "name": "卫兵链甲",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-guard/coat-icon.png",
+      "sourceHash": "7ebfc6a20b2409967519311c2ba64ed1ff395f3577acd11b5d9e99751e73dbec",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 21,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3774,
+        "strongPixels": 91,
+        "luminance": 84.39,
+        "brightPixels": 25,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "102172f881584ef8858c94916c1ce6d2d3ab15f97f33fa1897996e30feb912d2",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "008f097dfed4fd5760a21cdf7bd9647046b4aad606531bc4ab78d23be9dc43a1",
+          "directHighRes": "008f097dfed4fd5760a21cdf7bd9647046b4aad606531bc4ab78d23be9dc43a1"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "bfa868e266a92e2de7c5ca80cb7223932ec7a796bff60b7a1f3511893f55d272",
+          "directHighRes": "bfa868e266a92e2de7c5ca80cb7223932ec7a796bff60b7a1f3511893f55d272"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "8bcb26d6a1fab0d9f7e801c7bf1e10814aa4c26e3fb73418d30df082f3f28cd2",
+          "directHighRes": "acdec79c7e2aafd75148fb1546e951dff59e59ea28294e250cab1de70f2a6962"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "2a19ee7ae00498cfc7f44252358aba8da75262f7661bfbb3d93e61363c6e680c",
+          "directHighRes": "155eaf786092debae922a81080af7dfcb16a29b593c63bce42210488b67d3587"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "539d5faaa819a8b517141db199b95387f0a3ace2b7257f07eaf79bec63529cca",
+          "directHighRes": "795e2209142846a21767acc898d6d9ed74d197eaa6541a0eb5d31a40cbbe4b59"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "c8011a1a67e24c97a861a9b00e0a4b74a8337a4e45e2529bc43d762f65f4c126",
+          "directHighRes": "3e9ed9247cc31f38890603637f49996bb2fb630f007ef755f55802c2bbcaf7e7"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "9d383298b1a80019705a775f040949d213b889f1ed45f39e94f5c0e4db7538eb",
+          "directHighRes": "5b904b84476d37cb0e691a677841707bb4d66ac5cc1d40ae4f0eef3472941550"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "abfd18844fc730897082d68570564de6ed67210291ed2096b27ab7b8684937dd",
+          "directHighRes": "0fcb89e040da27e190a733527350d743797108c99d59ec6d27b576c58a517c36"
+        }
+      ]
+    },
+    {
+      "id": "guard-trousers",
+      "name": "卫兵护腿",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-guard/trousers-icon.png",
+      "sourceHash": "053bc081c97409e75df9d3d0187e3aa8f0f39106a04f1342dda0336031a8c941",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 22,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4026,
+        "strongPixels": 94,
+        "luminance": 57.83,
+        "brightPixels": 4,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "ee951896dd9e73503dea8abbd949264a06ddab548c6d2eec6bd82c0594b8ec89",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "84fc76b41ff29b5c752ba2ff196e6fa83240ecec2918b0d414a7875517194595",
+          "directHighRes": "84fc76b41ff29b5c752ba2ff196e6fa83240ecec2918b0d414a7875517194595"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "b2e6c5dec4752a3d5f921a963e014cb6770eac8d6d49ee6f19dcc0b1305841bc",
+          "directHighRes": "b2e6c5dec4752a3d5f921a963e014cb6770eac8d6d49ee6f19dcc0b1305841bc"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "7888dc5c29981d29522807ee67ed42721b322e4d8237c8a650765ad43b0af342",
+          "directHighRes": "7190ef0aa696d881fcf463d0460bf8c11663c61de3c98702849792a89dc45440"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "3a5aef2c06a0d85fc439cb7da1e2f4cb5e1b134332b114994f1caa0fe3aae838",
+          "directHighRes": "7cdedb8259196dcea7e2eceaa561ca5ccdad329c7637e5dfc36db0718f64b111"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "7e1b29002d78d02871d6919a1c08e26979c41002fc53ed12259456ff490c7026",
+          "directHighRes": "25069b3740e822a8ab88571e9a38f5f2dcb168552d195887688e517d7ee6ca37"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "a2b79933bc0692db31a8f2783bae41103be2f7c89985a17fa4710327f0cec16c",
+          "directHighRes": "e6b5a21dae43a44135857ebec2c1bf54e29c3346cbb007b58526ed2b104dbb36"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "3c21ba3817362f30f20814c14d798dee584870e19d8a36bd9d94c7b19dd9a84a",
+          "directHighRes": "1ed4a240bbde8745ebcfc4fd681df069310d5caf8c52d7b353b3c116f95debbe"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "e5720ef502b27c7642b33ba8cfb7731fc4a79ce59bf55657666c35c7c626b0ee",
+          "directHighRes": "88044299340521276f2c0df505aacc496819143fd615311fb962902c09e784db"
+        }
+      ]
+    },
+    {
+      "id": "smith-coat",
+      "name": "铁匠围裙",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-smith/coat-icon.png",
+      "sourceHash": "c01c540a925698e4bf10dee41b90b481edda4bbee4302eff744972cd5084cbd7",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 23,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3802,
+        "strongPixels": 93,
+        "luminance": 77.18,
+        "brightPixels": 18,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "ddd2cafec988be0225f7912cfa3897e83bb489515feb2c9a01aaaac8b73001cf",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "9121480e328d432297ea4aee92246e8a69ffb4b259af4f4fa9db4255370ba4ca",
+          "directHighRes": "9121480e328d432297ea4aee92246e8a69ffb4b259af4f4fa9db4255370ba4ca"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "dbf9cf2e6dc3c8e1fe111ff3340313fdc9407035a8bb0c3b195b681dfca11cae",
+          "directHighRes": "dbf9cf2e6dc3c8e1fe111ff3340313fdc9407035a8bb0c3b195b681dfca11cae"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "afdce57333b877a877ef9a52ca4d44249289c15eba73ede3b3b1d74487e17f5f",
+          "directHighRes": "d541d23156bc42c9157be8d67d29ce1c6202ed49898fbb5a2b5b435117d9e8fc"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "1a1e2f54b592a197550e509de1ad851eb1c2fb6ad8a365039a0e897df80d93e6",
+          "directHighRes": "19ea9f1ed8e3a29f763bdca860b9f3edc2c8e6976be0c8c63c33a3b114f445ca"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "41ee4e49440f9b3fa595993a7f4117952be51a6cba43ed348386a186ceb185f2",
+          "directHighRes": "96dc43e3d1be8ad09e89dfb9debfdc60fcb61fd28381486773a46c2c3546f560"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "b155a65b4c90a39e5f5ece17e01f0d18deeb364ff70cf4e50b7707a109132884",
+          "directHighRes": "01bbcd77d47539c4ebd97356f08bf0f7181c4e7d7543dcc53d8dba0995855292"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "d396e3653f3199199d67354c87f72c6c4671849fa1dd2edb9e9cf6e21cc5287c",
+          "directHighRes": "11b751c4cdd7cb68c762c602d215bb03a2bd8e302811b489f1a2c22c7a1081bc"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "4fe66fd059128a9164674dacc4271eb754f0bc82f2a60d348ea1d45d8d97010f",
+          "directHighRes": "50bb40b989247736b003c99d4b5fa7f489e50a9fb7f25c94a4b33a525a7edacf"
+        }
+      ]
+    },
+    {
+      "id": "smith-trousers",
+      "name": "铁匠工裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-smith/trousers-icon.png",
+      "sourceHash": "b1db1ac797127edb01453d9b7e20eb8738869ccc24e6cb16b10ec8186a535328",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 24,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4204,
+        "strongPixels": 101,
+        "luminance": 55.51,
+        "brightPixels": 0,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "a8d933f4e22602e48c9cd34887e8e86f4f7849a949e6a5d22430895b1fe8ff65",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "4d94f2c617af8eb31a8cd4fa3bc863492a7e82ad00db1651a8ddab45d07b0d5d",
+          "directHighRes": "4d94f2c617af8eb31a8cd4fa3bc863492a7e82ad00db1651a8ddab45d07b0d5d"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "cd55ca4bb27a75caaadafbb730184c09c27ae8a6f2551a6ee2c1515266e7423f",
+          "directHighRes": "cd55ca4bb27a75caaadafbb730184c09c27ae8a6f2551a6ee2c1515266e7423f"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "ef19279aee4461718937fce4d2944cb093ce5a60f7556755572bafcb5d465418",
+          "directHighRes": "de8376b8093d75c9745d1622aeaa4cca53cf12001e1696eaaa18f840d4a3cdb5"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "d0591d1865bc88d28e7c064bbdef97f437a510e8e89b1ceb209f1a8111a4d5ef",
+          "directHighRes": "f54342dd8b9ea2ef054152c3d865055171fe29b60a8e43e7b2a62717c29d337b"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "2c81147d918a3cee085a8cdf839d6abcd1cc00e2919244cba4117f65b4e805a1",
+          "directHighRes": "8aae3c479564a76abb03436ab6f0a1f025200bd1b0edb9d27472e111cb32872a"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "a1093e9447ad474bf7bf223a1bbf2fc79ff537cf21d4e88e7dcbb44445cad8e2",
+          "directHighRes": "23a72b303c2e92c41e72cdcb89b977d9149838968aaf0fdca52c2a8614a3e4ae"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "be83a46128aeb16501f5023c1f4b849ef861b15e3a8f6b60f27e50134da64ab0",
+          "directHighRes": "50deb8c8d5008bd6a14def5e99795cd1334be045968634af488fcbe9261218b4"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "0ff3dcf5ab9035ee6798ec43dbac4111f43dc1d9f392a72079783e2fbef93ffa",
+          "directHighRes": "5266c28796ae591df8b8c2fbaa69a0bbaf6fa50dc5f732cb150f9318b136c6ed"
+        }
+      ]
+    },
+    {
+      "id": "mage-coat",
+      "name": "学徒法袍",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-mage/coat-icon.png",
+      "sourceHash": "33fda2c9c6245e74798303be52e55687b4a893a1e741b33f450b5bc167e03d4c",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 25,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3484,
+        "strongPixels": 90,
+        "luminance": 113.67,
+        "brightPixels": 40,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "dd4e14c21eec29587e3c6f981fb4948be69b573acfd3caac9bc88f1dca82d68d",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "2af330b159b38f65fda29784fb8cf476ae60575fe03630e5b124bdcf7f8642e7",
+          "directHighRes": "2af330b159b38f65fda29784fb8cf476ae60575fe03630e5b124bdcf7f8642e7"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "b86863333a36019979db6f10aa13ba34a07be72f596d4b43bb563765ad58bd77",
+          "directHighRes": "b86863333a36019979db6f10aa13ba34a07be72f596d4b43bb563765ad58bd77"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "f43229087f20c6feb59d2910bef24e851cd880aa6d9230bdc79b52d3573d9006",
+          "directHighRes": "2b0ec91d29fd091bbb75bdad769780f4bbca8e342ffac90693d11076216f5c2a"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "e4ecde23f61dff51fb77f8c5fc81e2ad5818c43ae120d5425e9b5cd053ab8ddc",
+          "directHighRes": "b6cd70cbdd8226ff905ba4e0d2b43651d5a4d77873fd10f3d985690c41e5f7b4"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "20e7f3686196d30b3866920d15fc89606eb4d1af314ca908be95c8e8cb1e3c45",
+          "directHighRes": "eaa0deacbd33db52354837bd23433df76881caf8246cdc54aee7ce4452e7c182"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "7fb2deb3eba7c00bc10c4f40395b1c9b98299bb199985285b32cfd3887ec57d8",
+          "directHighRes": "fd32d3556e445ed5a0ad167c5748e7b72b41acb6937e1dbcf272518abc71f6b6"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "daac42bd814cc4aa9e46ec40e2ce42973e8f1564fd8cde4b0eed08c3748fe0eb",
+          "directHighRes": "d7f40d933b581d93728c6395bea71a279b88625cfe10538f9b124ada0471aab9"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "7681851f9c75a5370e588f7c6feec2108c2dfd045f29a22f68a3fecbd9e66fbd",
+          "directHighRes": "082e2b3ba9d395f130fbcf3260fbc8beb9406c7e047eeb9f167511db6877549d"
+        }
+      ]
+    },
+    {
+      "id": "mage-trousers",
+      "name": "学徒长裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-mage/trousers-icon.png",
+      "sourceHash": "eaca818f94865765665c2967441eb962375a19a32dfbc0e7d502cf750a3e503b",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 26,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3918,
+        "strongPixels": 99,
+        "luminance": 63.07,
+        "brightPixels": 5,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "5ba07f1ac9613c83a4a3d3a96fc2ff38290978c7f120605182f3ce6b18ce6f87",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "d3ba541818a525406a2a2b771cc36d19542614718a6ece3b10d51fcd3c109e42",
+          "directHighRes": "d3ba541818a525406a2a2b771cc36d19542614718a6ece3b10d51fcd3c109e42"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "44a6c509deae73a0b2c1ba97912f7cf687f35fa11b32d838c637b731bf7b3557",
+          "directHighRes": "44a6c509deae73a0b2c1ba97912f7cf687f35fa11b32d838c637b731bf7b3557"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "0e77b47a42fca1edf040d84c08eb69640e0bbb849add4b6cb675b2b8528be231",
+          "directHighRes": "161ef6690de9e9b09b94c07b56d5ea7df8affb34bd0f69eaa447a97097037fe6"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "4c9870e3c0a4259c1ccce15b10715ff4690a1f5d2662f12e0963e7d860584beb",
+          "directHighRes": "acb4a31253bb0498e5285fcabb58b9c5274ce260e9e045a201615d984b7a5da2"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "599934c7be808bf717b00d4351bbd55c1e449c5e7306db24d68ce03408360800",
+          "directHighRes": "a1f57043961b4ebf1ae80c21d763551b8c0084e02a093879adc6edbb16584f14"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "745499d9b9445e0397288c962d8770d8cbfd233eb2560f2defe435195dfc9a2a",
+          "directHighRes": "e433858158a1c1e912c664237640a5616242d4e00c36821d5abd0262a3ce8a72"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "d8349a2b07d44193f854a42e8bd8277e698ffd4bdc876a15892392d0d05ed316",
+          "directHighRes": "224874137bb676e68a8a18c28fe0f03d60f126702695d5bd2f63eff852414915"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "f1eb8b9cbb4204da1702989669a6b77510229df0f51edd7483db8fc3c71acf63",
+          "directHighRes": "0bfd136aa5bb4c5b94967ca6e0cdffceaf628bbc4d01592d29649df95efb4c11"
+        }
+      ]
+    },
+    {
+      "id": "silver-coat",
+      "name": "银鬃衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8/coat-icon.png",
+      "sourceHash": "372f6e8c24c4cbaca0df8f198d55b9d0643b2f6b812de6378a21797b81e14824",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": true,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 27,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3616,
+        "strongPixels": 93,
+        "luminance": 89.39,
+        "brightPixels": 24,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "e7d2071d63d8a23944f18f6eec2bdf1512391c78470f661d18a4abda740a6bbd",
+      "candidateHash": "26668021e540ed0c62576ab9adbc78660ede04257838da06e9d44915cd2cac0a",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "04b0b160dcf65a270432c698c726c59d0add7b550b3fe2b18c606558ca9a5993",
+          "candidate16Atlas": "e2d4626dd17b50c9775be7e803013b4027b59bccb2c12af4bd52ac7bbd0c0423",
+          "directHighRes": "e2d4626dd17b50c9775be7e803013b4027b59bccb2c12af4bd52ac7bbd0c0423"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6a86f60c798dd8d2ddcb02a6e2f8f465cdc4f48e851e1b9357dfd02a3a5bb5a7",
+          "candidate16Atlas": "c0048d21592627eaed0090b9975c8b9c94cee994223993b76c6594f806aecf08",
+          "directHighRes": "c0048d21592627eaed0090b9975c8b9c94cee994223993b76c6594f806aecf08"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "fc896a3f303351b977976f85d75cc9fd7996890214ea9fe74b0ca81aa21edcb8",
+          "candidate16Atlas": "3fc64915fc46863780bded5aba2b31cbe1c76f55a95f365a320206eb09ccef1e",
+          "directHighRes": "5676f580f48e7a4c642ae17bbd256e8f375817ebc4c31103a960527257482fa0"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "9e99045f7beb835771010f22b5fc14e1bbcf6b5117de5d85e1778ff98feaacea",
+          "candidate16Atlas": "c603a0529910fd3c7bf42c026578a1218afaf41c2c905f34f3bcbb297e142c11",
+          "directHighRes": "b4782cd43e2fe8ab355813e5acbb812b75d8e3b766e023efb634e3e604f9b500"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "be990acb1d953567397c8dbe45a4fd4f04089d411453c0f5baf7416b5c0d7997",
+          "candidate16Atlas": "3968031c6cade3d11d59631630fefb4eafc030dcd4ce61ecc08fd595c466b71a",
+          "directHighRes": "ccbc176a3922e414f72f0ea9ab4ffac665fe445a5b17892a422d65737a5eff19"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "f9bcd1c7dd742aab48983cd76b842a91d4e5204f8ba8979ab79ec67004a119e1",
+          "candidate16Atlas": "215595d006c50cdab7d3f25221b86ced9ab3b3e6625f7cf119641ce7269d7d8b",
+          "directHighRes": "0f13ba53929dc92cf4111a38ad5ecfe5d7829484f0aa6ce3d4634f02407159f3"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "390af89a93d68645fd944506133cbbb92bdbb7aa46aa00cdd5eee85c9835d2f2",
+          "candidate16Atlas": "d3c5d3e319b8290925cfef21b44097c5416fa507dc481ca79d80028990873cdd",
+          "directHighRes": "53271219b6cdef4e1997ba34f9e42cdfe54079b48d334fa596cdc1b472b894d2"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "d20816906ed305836281b14640781b2339c13e963bcd7b7ac336274a2be125dc",
+          "candidate16Atlas": "f4ad528e1a956854d7da4efc2982cc44a7e125ae97580f7ae7ba0e993d29efe4",
+          "directHighRes": "c8f1263437783d726f187bb948604bbdc9783b44f81ee1a1f09a2666a740037b"
+        }
+      ]
+    },
+    {
+      "id": "silver-trousers",
+      "name": "银鬃裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8/trousers-icon.png",
+      "sourceHash": "6c39c5721f15a68f9604939ce4f8c5fa32498620797fe26e7ce42728e8375bfd",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": true,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 28,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3878,
+        "strongPixels": 94,
+        "luminance": 74.89,
+        "brightPixels": 12,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "aa522e43722e19dfa5869708cedcc65277e8832a0ac7dfe7e8f0706a39853dd5",
+      "candidateHash": "e381d4c376e2e9854652f979e4445ad98b1d1803c9cefc516029ec64a1527ba5",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "7b0972b81507f5018f82fb8e9ef0184755e4ec4059c1e54ec84c15315d36919a",
+          "candidate16Atlas": "08049ad5136e1155a4187b594db14aedb58e3eb0ffddcd6c3ad083780184a592",
+          "directHighRes": "08049ad5136e1155a4187b594db14aedb58e3eb0ffddcd6c3ad083780184a592"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "eeecde30e14438d4c65b0fceef8e26dd19d9813ce837d85cb5d29cc57dfcbebc",
+          "candidate16Atlas": "51265525248cfa208e0549ecbd4cc40caf1d3a58f759eae9a7d8d945ef1fc993",
+          "directHighRes": "51265525248cfa208e0549ecbd4cc40caf1d3a58f759eae9a7d8d945ef1fc993"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "97753294f5d3aad30d00353bd92b710d0f92ba43854378ae9435493b4be9eaa2",
+          "candidate16Atlas": "e9c228e298b49955ddd2bfe46c871fd4ceaabec61156c4275c0b79ddc97960c9",
+          "directHighRes": "9cab80e500f20157918da57e27f8f3491b15308064c738e2af9a69f466c7cba6"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "d52a4bc70336add48bc8217cbea69bb129a9b857a4bacc1ec99d3ec6f2310a90",
+          "candidate16Atlas": "91273fc9de7e45952a69ccb736f5b63200248eb2acc079c11b3b9bd59a5d6e0d",
+          "directHighRes": "d48c31470452f3a5e70f40b5643aa526a8404414b3e0be3f5baf368c65261583"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "9fffe6d5e7797685a5d2e123f1eebd6349f37e17cc822af123b81871fcbab26f",
+          "candidate16Atlas": "36018fe3082e6d63852c8e64223c3f6475f4ea848f8a717624acf75a95d2b302",
+          "directHighRes": "314dcb5d78cc08b0abb66230dd5f9994ade3b484cd442c69d526b80556039dd6"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "aba974078e1378f2da1559929834971ba2da1a668ed571f7529437bf49f803a0",
+          "candidate16Atlas": "50b28e3f065473016088a3aafe96b52ca26c762c30563d7fa091003024e2ce13",
+          "directHighRes": "557fa9233ac3073d837ed4226bffc400fc4423cb6fac9c316e0eb64a16c6925d"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "f374a39fb0995331ca870c461f37ba9a2eb2d1ccebf9b44b029b1548bcf109db",
+          "candidate16Atlas": "f3411d943bb1ebe1740c10f24d25f4c45946cd57948f89a4ef4c100e46a2ab38",
+          "directHighRes": "bc9155b7b5bb9951ca69d07bfc3d265dfb75da6e821ef5588c3e0aec3e81962e"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "d1b9206e2baa3b6cc02c24db696ee132c6ff7aaefabe2cd3e39d5f59b7f8f336",
+          "candidate16Atlas": "c69edcdb23c5c21f52119c900881b343d51b8a888cb18f5c2d0753ffd82b5233",
+          "directHighRes": "0a9f0c7ea9e15d4602e1ec4d9644ab1c9ec9ac90f00b70751f3a1ed2b334e459"
+        }
+      ]
+    },
+    {
+      "id": "ember-coat",
+      "name": "星火衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-ember/coat-icon.png",
+      "sourceHash": "fcdc6b4d3cfa0df7de0d27f84116a7c61a51ada9410726a75eef46ac70506f75",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": true,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 29,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3551,
+        "strongPixels": 90,
+        "luminance": 65.04,
+        "brightPixels": 3,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "795f681ebcdfb23460e675c124b53b6c117ab2587ede0116979a8a51a1076a1a",
+      "candidateHash": "435be0bb0ec28ee6967e8400248580d45be9b66e224b67df834bf7d111f8846f",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "2114b2f86dc66b1570f17c60b799ce3400264ec3f07ea4a50c7e0ffdb322aaf6",
+          "candidate16Atlas": "380f10d631101f57198ac78fcffbacce143679fb9d68c2966cc5174e28c38778",
+          "directHighRes": "380f10d631101f57198ac78fcffbacce143679fb9d68c2966cc5174e28c38778"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "3c3cbe59baaef88c99d8ae270c9788518566cf4d39171ce6ea124090d46faeb2",
+          "candidate16Atlas": "8c4add438ceef222ac4d3dcdd080733406ac908e24fe39a9248985a87cac8a7e",
+          "directHighRes": "8c4add438ceef222ac4d3dcdd080733406ac908e24fe39a9248985a87cac8a7e"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "3729350f8f457f9f2be5ef846934495a773266feadd4ce7a1f35574db7362efa",
+          "candidate16Atlas": "560e9dac9c81004c6c032c18f7090a55c13d0334b738a7d42f0a2815e687ec1b",
+          "directHighRes": "dc650f5b4e3699927d15cd059fbd10ea2f3d5a42577d51b31e709e9de009acfb"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "c59150bef7c1a942c3d565e16bb5654f1e1f20facc81555fa7f5823cef29f774",
+          "candidate16Atlas": "30e640d0875a104e708a8b21d54ff5f794dd61a2ad3c9c9614c6bf1799bb29ab",
+          "directHighRes": "268f349b12c9d275562468ac77499516b62ead68f80b62245bc915ba9d191858"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "99891e0de9b79958576d7cde22dde6224e68fac2471e6adac4e12355f292668d",
+          "candidate16Atlas": "b75a0c5c0718600f064777a7e7d1dab0afb52a00e2bb47dda163c1b10c122920",
+          "directHighRes": "cd88d0b9a8c6b21bbaf7e12ce63ddde66334590d3ff4a09efc27452aedb85023"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "237e009c337a148b4b79b4af1706fcce96af7be339f042fd867d63686a1abb44",
+          "candidate16Atlas": "87fd97100de13332a54c7cbb1c18b6f1e9e1a389d331eec7a8046840dbe22962",
+          "directHighRes": "d99f315eb7c1ea5e3f47ef90a93e3ec3a36bc86ab0d7c0fcc336f3a052245f61"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "aa50d381a4f637446cec7bbf17afe3a7a61665d37c097f12cc27371070de6fd5",
+          "candidate16Atlas": "5c0beec96bfeeb8998c358d2f7a36029c667fc0d4a294d3845ed710465f21165",
+          "directHighRes": "7a80587bc609270787b18c49a2791b69c2227283f7c3c2378947c46b24b476ee"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "5bdbdd67784689df31b10ef92ebe20746183059a716fd25e90490c915ad8be1e",
+          "candidate16Atlas": "cf8dfa7ea6d4b9a08d8a0555131515365cf9546fc92e609d5f4ee407ada71b47",
+          "directHighRes": "36285212a6a425a083f018d60242d0712519de458938b07367d25b444fc8886e"
+        }
+      ]
+    },
+    {
+      "id": "ember-trousers",
+      "name": "星火裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-ember/trousers-icon.png",
+      "sourceHash": "de5b393e1c26496493b44da1d3ea8d6d0b4a14f98e0b276e6d0e433a88fdf9d2",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": true,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 30,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4088,
+        "strongPixels": 101,
+        "luminance": 43.71,
+        "brightPixels": 1,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "7aff703fed8178b90eb8dab0c96e6e9c50478ad9f2410bfeb7be37f3847bebe7",
+      "candidateHash": "d017853ebe6c83d2a69b4f665b23545f378d2dbecc5886670744a68404bb5587",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "219a6b301ca00c1c5e32353746fbe32a6c9bb4707c479368e60519795070cd46",
+          "candidate16Atlas": "445d519801125a0671811493f7eee420c8027a18a92c170bda2742ec43942a87",
+          "directHighRes": "445d519801125a0671811493f7eee420c8027a18a92c170bda2742ec43942a87"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "de09c56a649834f62c855006932ee81b28ef2b5cd942014e0f4a216913488d32",
+          "candidate16Atlas": "456c96256d3086a620bf43b4389a8dd6b6f7d14989dc539215e04327dd35250c",
+          "directHighRes": "456c96256d3086a620bf43b4389a8dd6b6f7d14989dc539215e04327dd35250c"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "981a0044427d14954d61c72dc7007ca52dac0f02509a0ecbf215409a87cb9d9e",
+          "candidate16Atlas": "60dcce3dbb2abae055c7b1c4b2c855866c05ecd9cdc36976d27ed7f75eab174b",
+          "directHighRes": "dde0dc18a8a8259e709181719ee78d5b3169bbed945c658bf2ded6b2224dafff"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "22c74deee3c99c24fb0a0d0854cbe2ea4443a037bead984bf5861146ce6f43dc",
+          "candidate16Atlas": "9280aa63bd597d7c187b73e249f1c644ce364549fc70371fc76741348bfb67c7",
+          "directHighRes": "ee72a552743c8a0dd2f08fa9af6ccc33095574bfa6ff5ae58537ab7e4d7c9789"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "304b9ee8985c41a4f311ae753bf9855c1ca6ddf41b3f9fa744182f967c59795f",
+          "candidate16Atlas": "929b293e20f5622f336b0ad6408ef17f5eeb330d846c6dfab06862c772533375",
+          "directHighRes": "b8ba8ac8e4c86996fe006db35da49e9d9e336c9154fb82e9e1340d2318eacc68"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "af7922de1370db94a78f074e7df27e69e13850e74e07777eee884a43ed012d82",
+          "candidate16Atlas": "5fcf7721c0cc0be083712f5fb5f90bae435fd79736cc73fbb0c93aa531330a7f",
+          "directHighRes": "b883b459631635779751fa04ffbcd3040607982b7ced50d4eabc78a9163ea4a6"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "3e59884880e2573fb271b10f342db5df8a3ba3af652ee2f9aac6bcc713d120d7",
+          "candidate16Atlas": "7d989e4123f4f4b4545946714bea9a2aa28a2b22d5cc0c6677ddb20b8d7d2e34",
+          "directHighRes": "eff3d7e618eedb169d4fda1ebf0c0a7fcfc6ab0b3d9cdc9c17cea155055c63fc"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "2c879cb211969d46290625dcd389e533d8e1e597af7f064c32b7c6366eb8e12d",
+          "candidate16Atlas": "e20803fc9d3ed3ca4d1a0688446984c28003e984516f128b8c477284f17e014a",
+          "directHighRes": "01cb33fb19cd31067b5bccfc0d2c5bf1e8ac2b3f89e4a7c70dda75bbc9b7b340"
+        }
+      ]
+    },
+    {
+      "id": "forest-coat",
+      "name": "林地斗篷",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-forest/coat-icon.png",
+      "sourceHash": "17a04efb8e05e2ed0fb5156bf472e3e95b0aa5c8c0a156e8e869bb2c65c11743",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 31,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3659,
+        "strongPixels": 92,
+        "luminance": 123.71,
+        "brightPixels": 55,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "313f33e8fddc2c2ec53a0f42aeb0ca5ec5a495b7be0727e299ea7350058a0db3",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "cfdf14acaf9e02a7f7636db9651fbef8075ff09853148595a98ad4985f5deba3",
+          "directHighRes": "cfdf14acaf9e02a7f7636db9651fbef8075ff09853148595a98ad4985f5deba3"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "c661c78a697c25df54474e6dc816d6dae850447063601d1a66faf34938cb7d8a",
+          "directHighRes": "c661c78a697c25df54474e6dc816d6dae850447063601d1a66faf34938cb7d8a"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "e9a1f1296019215d6e365e2710ecdebc5cc92302cb9fcdcb4b9acadb38a09375",
+          "directHighRes": "3f8f945dd235b54d82d09ba8c8bfc442b269ee8a300fbde6689296c2edffaf05"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "2f4eed0e71f27310f4255dcf7e1d177ab1bd054f3ad965a5d00b07bb6c22c354",
+          "directHighRes": "4bbce79f88aac3ba222cdf9ef620180d8f42c30b8d50c0941dd8f6ecba113bc5"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "475e840f04b1824e06016fa14976950c01902614971de8f82a4ca344834336b0",
+          "directHighRes": "653fe40b14255b9f61702492054b4f715a5ef3095b9d334c7e7b4270057bc08b"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "85e160bfaef5ae502c64ca90bb9cf524913b391a8d5d3a49859cd21a56ad31ec",
+          "directHighRes": "d72e853002335498f8aeefc08c8a5c04ea01d87adef32861b7a6419d52c53d33"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "84adf5b5d28efba3ed0bedc8b617db0a3e869bf9c5a778f4924980072dd019d4",
+          "directHighRes": "a4e397563c3e29c19dcd33f9d4a5994cd88fb56fdbd7bd22b8bea5ea42bd96d1"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "50c8610e22d79fdb7602f00756a84facf0098a30825d93d8299922292194c19b",
+          "directHighRes": "99bd6765e0a49ca728130669a8c4a654f95d8eae06c2c00561014e95aca1ef23"
+        }
+      ]
+    },
+    {
+      "id": "forest-trousers",
+      "name": "林地长裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-forest/trousers-icon.png",
+      "sourceHash": "7cdd518bbbc31064aac019ca659720605e4a4d397cccf4c099d8581e442bfe39",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 32,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3884,
+        "strongPixels": 100,
+        "luminance": 124.01,
+        "brightPixels": 71,
+        "bbox": [
+          4,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "60e827c1ac01d4b471f6d9b7f241f6a6560bc1fc0b000a82117b56834efd0f37",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "22579e53f7f1152250f76b4de9f4dc4faa7c4a3c325681e9da49513984e3d0fd",
+          "directHighRes": "22579e53f7f1152250f76b4de9f4dc4faa7c4a3c325681e9da49513984e3d0fd"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "e29b42fc2cacef90da071c0c57d04943466ca16095bc05a6c28148e94f575af4",
+          "directHighRes": "e29b42fc2cacef90da071c0c57d04943466ca16095bc05a6c28148e94f575af4"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "6dbc8c012be2158e8662a34a305f642be29af3b29ed0c655340b3a70b787e650",
+          "directHighRes": "046314c0e472f8ff0d78c6677e77421be8b66e0959c394a93ef3a0efadb9c072"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "94761bd4b65f003a39a704839bedc3095040f119c934671e7e04b55703165330",
+          "directHighRes": "25c966a30443d49adad76429359aaa0daa3a34cedfcffc04c87cd308cb17b8ee"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "ea8e27bdd915672b6689d65158a5daaffaa53982c7d779247f0f1444c5ee74d2",
+          "directHighRes": "854b2a0bf175c31e5a478aad9ef2b4d3425a10fa3ac0cff8d91609403e083044"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "cdb6143ce0d9b49193749cbff48815c377e43f027fdc5e79f2c8d6716e8ecc58",
+          "directHighRes": "b2d9d36e5fb39d6c6b2fa75ba52edb7f26b0d628ebbf32945825ea96e4b48a6d"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "afe45f6dfafb30a38dd42ff9766144f416f118108f2f410d6934f2efb84cdadb",
+          "directHighRes": "dc8d4e8309a7d5d30053b4f0f83cd5fb98f21e26b6f982e75a489e94598031b6"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "e0983bc26f1c75d403eacc1f4b17a0337afabfc80da4505c2787b231cc21f446",
+          "directHighRes": "f9bbaf9ad9bb3da75da5606caee2807a3856bcce24900c9aafa144ac76867e9c"
+        }
+      ]
+    },
+    {
+      "id": "moon-coat",
+      "name": "月影外衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-moon/coat-icon.png",
+      "sourceHash": "cf525816f01a2feb4f3f3a7ebe5f132b9bffb37c6cfadc198670dc42092faa79",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 33,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3751,
+        "strongPixels": 97,
+        "luminance": 78.91,
+        "brightPixels": 15,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "8c0e30413d92738f90824910f865f665d338f88f521952e7be5782c1309b810b",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "0f68ddb3237ae3a702a1d45184443eaceab63b224c048a5dffc69289e71c5241",
+          "directHighRes": "0f68ddb3237ae3a702a1d45184443eaceab63b224c048a5dffc69289e71c5241"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "f42607e556842d92498e3a7929b3a0b5de86ecb01beaffa1234414c055480187",
+          "directHighRes": "f42607e556842d92498e3a7929b3a0b5de86ecb01beaffa1234414c055480187"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "d5a08573690d9e808a929e8a9f8e02cb3ed41995cbf41f25acf2ab890cc64e04",
+          "directHighRes": "1e388939251d9e10f3bcce9906c66843b74268b671438118ee515afaecb1dfbd"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "ada7cbffd6e94dcd67b78e9e8cdcac923f14b7868f529d7c2cab2feb32006e0e",
+          "directHighRes": "a2bc4ebede1857ff5c987b0413c14f8fd954d8b08d559e14ba4908b048ac5a4b"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "4ea5fd07d4569d6ff927f20d0203940afad59dd9ba3063e3e60833646388f1af",
+          "directHighRes": "285d79c0208558bf90b6288c83fef0c315383b651b58e87c35cf8a0e68bc3c01"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "51b20594da25560dfd209155d4203c3695f9277b1c2320469de87c681b371ba4",
+          "directHighRes": "4e72694a31090e155fea64ad947814f7509d46e545d3f893af5ca06e738e9404"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "174c9cebdad1deccb9562968d1b1cd165cf4cca98e60b16a666ff78555fbb9fe",
+          "directHighRes": "e3f3d30cc15a5905885ff5ae5e7cf1fd3d9e4898573e57b49779da20fc6130ed"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "f5aa035141ef8069fcabd9da915cbceb07c994e35fd93e532470e0940f88c976",
+          "directHighRes": "dd6df56243250c4b46a4353228b493f00d1898b9d0cecc877ffd7edd485a22c4"
+        }
+      ]
+    },
+    {
+      "id": "moon-trousers",
+      "name": "月影长裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-moon/trousers-icon.png",
+      "sourceHash": "a07fa70ce18eac027e987eb11b749290b64ab20b18be6e931fe383f1cbc5ba02",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 34,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.4091,
+        "strongPixels": 100,
+        "luminance": 61.52,
+        "brightPixels": 6,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "ccba97e2acc82020b07a9b2cd0d564ea3aa140dfd837d2b118415173556619c4",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "ce00b0d185906d73bd91789dcfd63bbdfaaa17a2fc2e3a02fd5fd6bd3538d8f2",
+          "directHighRes": "ce00b0d185906d73bd91789dcfd63bbdfaaa17a2fc2e3a02fd5fd6bd3538d8f2"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "81f156de3e7c9bcacde8e879ad7461cb0ebfa96e08904ace005309c90dfe2395",
+          "directHighRes": "81f156de3e7c9bcacde8e879ad7461cb0ebfa96e08904ace005309c90dfe2395"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "79abfbac5254ca11053b1c5d26bc1bf376cddd0f3eb3156e9b01df8ddb1d7afe",
+          "directHighRes": "1cfc4ce3d99868fd53f42f0fd8842d3a7993b08bc8b2b7724e3e93139b559d89"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "9eb221a167622c7ec5f19ad5de51c105420fbc0a0a801b6adb7aa3c4ab5b6c6d",
+          "directHighRes": "f2d76bda829bb235bb7553e1a8c02e68ee106067e43bf020775b75899b0ca9fb"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "6c6d8ff2898bdd4cd1c5d8b2ff44812d3b7cb565e9ccf67f5603bc2aa87d66c3",
+          "directHighRes": "515813311a6af5ea7a0d5548af3e8bca86ed3785c611051105fa224bcc853738"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "b3333789c4ecc17475ca06c02636b5ee4e9828e5031c8f276f7107d63c2e7158",
+          "directHighRes": "7b59e0852fd958d41e33d614471d8cd509774e3f4c3001b43481dfbb76ac0a41"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "b48bec58d91aa32106bb2b6b06e4988f0ca684a8a713343c6051e40512e16460",
+          "directHighRes": "5b5ec3d08549893619cd56a854cce884da74c4d5848c7df7705b6b569382e03d"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "47897993ea1c41dfeb8ecbc5f0a08b9ab7ed29bd9cae4bfd035f7c5bf4852e33",
+          "directHighRes": "f63846ac59e064e4ba86bc690555aec501b53b03859bd238b9afb9887fafe4e1"
+        }
+      ]
+    },
+    {
+      "id": "ruin-coat",
+      "name": "遗迹胸甲",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-ruin/coat-icon.png",
+      "sourceHash": "925acf9d3543d5e6e543ccf1b518d0ccaecafdc2d6def72bbaf90b1c299bf28d",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 35,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3585,
+        "strongPixels": 90,
+        "luminance": 73.84,
+        "brightPixels": 1,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "d4f108e91829ae7df7438827386574667b27aba0f78dec58d191f13d5a805b35",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "fd8882b0dcd12e13cb283b3c725ea79b47397e52b486d8c2326f06fd4be02a40",
+          "directHighRes": "fd8882b0dcd12e13cb283b3c725ea79b47397e52b486d8c2326f06fd4be02a40"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "e21adcbfeaeb0efc4ad05577e4a9ec87baf31b13e76980151626536e12e9f091",
+          "directHighRes": "e21adcbfeaeb0efc4ad05577e4a9ec87baf31b13e76980151626536e12e9f091"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "8d2d51d0fabee42c790b9cf8deb6d23db91a9ff4fa7fbd6708fbace76d7fff2c",
+          "directHighRes": "5d2b546aa322e1208980f0e8c5f0aae1c0b12dbae4cff07d2b0ab4e56480db92"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "3c7a864d92e0a6433344bdab1c7cf5a5ce2cce00a0358510b4e14846d12d65bc",
+          "directHighRes": "371a319223c171f77e56764fedf532dc46244668f70f24996d05be7f476906c6"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "18e6a2648070a8dfcbd3abb6cea91da2c6ca1f033db110b0619ddc55fd52db66",
+          "directHighRes": "27e067c30920072fb1359858ce0a9efcf2fb4989bed64ff8392bf9347cd6860e"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "54acd5ae0ed0977b30b5b0099c606f228758e1590ebc2050bf288c46c8be2cb7",
+          "directHighRes": "eca05f909d94fdc9512c36b17126b7e2ae8562dbb13877a5f8fbbc84f3bb8e2f"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "75222534df13c7e43b80f4f2e75ae4a751a41cb04d080fde7c0297e52c027362",
+          "directHighRes": "17ba917d0f62fccf1364e75d909afee83647666ac396e34508b618563a6d9077"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "b34d1eef1ad5e7796e857e6dcee098adfe0272c727532faa309f886f51c5e0f1",
+          "directHighRes": "781a4bb212433a0f72bf9956d5666a51e9b42e8af535c2a7fc0a1c6cf0266c0d"
+        }
+      ]
+    },
+    {
+      "id": "ruin-trousers",
+      "name": "遗迹护腿",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-ruin/trousers-icon.png",
+      "sourceHash": "360407575f0a01bc0fd75fb238bcd4ccabb8d64d20ba2f81413c6ece13d85508",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 36,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3727,
+        "strongPixels": 87,
+        "luminance": 70.69,
+        "brightPixels": 5,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "2ab3b17dbc27a5e344e191664116578ba221905bfa751959ea0f0ffa79a31774",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "6b57ec5ca4febf94e71d558288a8b9ee2c0b8a1c502bcbddade67a5986877247",
+          "directHighRes": "6b57ec5ca4febf94e71d558288a8b9ee2c0b8a1c502bcbddade67a5986877247"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "89533d7de9ec116bf77859477ff2307be08fa600a37b480ea69418b4d0460f47",
+          "directHighRes": "89533d7de9ec116bf77859477ff2307be08fa600a37b480ea69418b4d0460f47"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "6e7c5b9bebdef41731b0623089005620ce10161a76942a851ae5cc8a7ef722e2",
+          "directHighRes": "0a4ac8d3517a8d2dd3c460ba5749a360178aada19b881b70752f89cdadc9df9b"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "6ff08a84246cfc7c17b339f492ab15d51406ddd68cfd202ae5e6948fd798fd61",
+          "directHighRes": "c5fb7a6318cb740feb7b8968b7c66adedd36a783c6b31581f07619a8b4906fa7"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "acc3e497097897678e5eea667fb4047db1ac5c1f48d834d20a8761fa1b7779da",
+          "directHighRes": "1a7d7916fb07be6ecd994318c3f7ef75d05db94389a65f4ed05f4629604e99af"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "797ce9bca1bfec0bfc4cfb3c593d37d56d790fe88c391da066aa79ce548908ac",
+          "directHighRes": "cf62c1bc8a90fa1ab56a89206094ac63c5dcf062ab30d57321695dd71533daea"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "012a91244a6f72d59d0c18c852d2cf61b9f674e929567b64d478e25f85f9f125",
+          "directHighRes": "6d555ef9adaf2fe50efab0449309f04bcc0f7748c23390aae158f435825be5cc"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "de20f1f6bca3d043e12c344b75406ff89dc7821bb7ac72d6ba5d2aa45ed3c690",
+          "directHighRes": "30be0f9df0d6330cd1fecda63a4f435b8164c563e6eaaf91440c2ebcf40b5a23"
+        }
+      ]
+    },
+    {
+      "id": "starlight-coat",
+      "name": "星辉旅衣",
+      "task": "A7",
+      "asset": "art-source/chapter-one/A7-A8-starlight/coat-icon.png",
+      "sourceHash": "36f5fea96092283844c33e3d1022c17172b39042599271f3d37afde8158a046c",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 12,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 37,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3746,
+        "strongPixels": 95,
+        "luminance": 145,
+        "brightPixels": 75,
+        "bbox": [
+          2,
+          1,
+          14,
+          15
+        ]
+      },
+      "oldFallbackHash": "08614933f5c4bdfcc382d54bded4607491ed6e525ed7af278f1c1588a2598c93",
+      "candidateHash": "7864fd98a3c3086f50f89635594378020a6024d76312212bfe257a62a28e4bb9",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "1484b41c18e7ac3beed289d05f866a22888203b79585f9698a17d7a3d4143c35",
+          "candidate16Atlas": "01c1bebbf91196d14f8c733cf285a3c2b0077901a6d73160502fcb52bd28a7de",
+          "directHighRes": "01c1bebbf91196d14f8c733cf285a3c2b0077901a6d73160502fcb52bd28a7de"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "c98e630df763a003e75fc737ca288e8e865224183ba678704bb600e4466b60ba",
+          "candidate16Atlas": "b62ec318a64a1a4165436fbc8d8d864e337788d7840cbe33c5b7a6e1c2d8e86d",
+          "directHighRes": "b62ec318a64a1a4165436fbc8d8d864e337788d7840cbe33c5b7a6e1c2d8e86d"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "8187c5f81fd8f7632e5344baedf55ac9338a3e0902005df29238cdd3ac942666",
+          "candidate16Atlas": "ad9ff20cb5eb6a16037c75f784c50d28cfb5d6e1b0cd6c455b68b069a9bc539f",
+          "directHighRes": "f31872a0ef87b65f442eee9022cf4a96c97e5ef49909a8109d5dec1f57048b53"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "4c34cde71ad06a0231b2496d48541ebf69a78856a40606b5913517648c1a8995",
+          "candidate16Atlas": "16bb785db72ded3b6bec8831475a740327c6b07398c1c811facbe538c4e624da",
+          "directHighRes": "a2f9cba807faa3eb794aa92cad1ac7edcc191ce1a17b65f3908ab1b0cd5f63fb"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "0e157599207cc6c18f9045177e57ab972881ed8b1abe7619e8abd5e5fc95994d",
+          "candidate16Atlas": "1511c20dbbc4e8b0f661bc1d0fe2104959fc41a3d93591eb1919fdc486ada3d0",
+          "directHighRes": "b77d598befe2fbdf0190549316a798e042e01d349754f8c54ea93f9b9adb76c7"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "69dd74e08e94b823e8fc98c4fb0b51077f92ec2c9dc4ce6259404bae6bcca122",
+          "candidate16Atlas": "774744f89a07600513b72fc12918691e109043b578160b84e1accab0906b8f56",
+          "directHighRes": "fceb44ba29be194c2a48815b3d2073c61a95f2563fd77c612d0b2ec088640ed1"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "d1c2c9ce1b38fc284badf9c6766a4798e35987936aca70ad987f41d09a90843d",
+          "candidate16Atlas": "76da84558f3ebc05fe0c66fd5f176ba10c1d339346e6f0444788bbfaaeb02123",
+          "directHighRes": "caaeb39bbf3ed92a1be71bb2cd155369a4d6f3db16052d95b832959301cd2088"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "6af8f29b16e889667d79c2e917bca853acf7dfb11a34fecbd800e7cc8cf74311",
+          "candidate16Atlas": "9858467908d2fa92e11222ad281bfa57369e40c4a02e64679ea022935d75fedf",
+          "directHighRes": "f65c91855aebbb1a8574d38bae99cef0426043a8c90783ead67d9d5f40bd8a05"
+        }
+      ]
+    },
+    {
+      "id": "starlight-trousers",
+      "name": "星辉长裤",
+      "task": "A8",
+      "asset": "art-source/chapter-one/A7-A8-starlight/trousers-icon.png",
+      "sourceHash": "133b012e83c998e38877a5af5dd6e9bc26658d50d7ed0a1793cdadad74f16415",
+      "sourceSize": [
+        64,
+        64
+      ],
+      "iconIndex": 14,
+      "registered": false,
+      "originalFallbackNote": "旧正式服装栏12/14示例",
+      "index": 38,
+      "metrics": {
+        "size": 16,
+        "alphaCoverage": 0.3397,
+        "strongPixels": 85,
+        "luminance": 177.08,
+        "brightPixels": 84,
+        "bbox": [
+          3,
+          1,
+          13,
+          15
+        ]
+      },
+      "oldFallbackHash": "83aeff80a0dabc5bd8697413005dbffdae9d671a4e47c3acee11ac17dd3510d6",
+      "candidateHash": "0f3d555c9ccf57c07145d7792b7f206ab28ec1b028b3af79910f58e976a94745",
+      "tests": [
+        {
+          "size": 16,
+          "background": "paper",
+          "actualOriginal": "319bcc06187841b4529d30c9301718f7f5727c8dace6f9c2c5a7b77889ebf7df",
+          "candidate16Atlas": "b539c33ff970cd4a05adf32cadd724fafad7d3e79785391d7ad1d6becc161e10",
+          "directHighRes": "b539c33ff970cd4a05adf32cadd724fafad7d3e79785391d7ad1d6becc161e10"
+        },
+        {
+          "size": 16,
+          "background": "selected",
+          "actualOriginal": "6b58e560488d8508a236f6c81fa7ee65d77637a3e3b5dd3cfceaf0e7f5756afe",
+          "candidate16Atlas": "adb66b617ed367df684e850ba114b9e2da2a27c40aee6b6f4a188f77d0dd5b29",
+          "directHighRes": "adb66b617ed367df684e850ba114b9e2da2a27c40aee6b6f4a188f77d0dd5b29"
+        },
+        {
+          "size": 22,
+          "background": "paper",
+          "actualOriginal": "55f7a06cba4b5656186a2879f2660ab80024c394005733e7a37f0c4dfc5d4b46",
+          "candidate16Atlas": "6e511268ee1da0429072d4e4b6e9f93d6ae2932603add9e987acf95d43272609",
+          "directHighRes": "bdc2c4dc3ef12287847003d3963135bd3eeed30fdb38b7c9887d011c4f54e7d8"
+        },
+        {
+          "size": 22,
+          "background": "selected",
+          "actualOriginal": "2b4c53f03989758518f1e44809822484f0584e679faab591f13d547b3c64b9d7",
+          "candidate16Atlas": "dbc47ef0e144a24332b12773def17012fb1e9a37b6b79eed225729de47e1f34e",
+          "directHighRes": "28c372ef6eb37fea010d72be8a397a3294e9f4a05fec5bbc779a1e0343fc7788"
+        },
+        {
+          "size": 30,
+          "background": "paper",
+          "actualOriginal": "7d4c76cf40002dad003f5214618893ca3bd20a56954e4c1618d5097b0535cb1e",
+          "candidate16Atlas": "af638fb55da26f59f337a6811a575a37d42a966851dadc27f3e2c7fbb51e9217",
+          "directHighRes": "f730cf1ea325713dcc75b739ebe91a630187be9bf3a733bd15731b2b6d0aa335"
+        },
+        {
+          "size": 30,
+          "background": "selected",
+          "actualOriginal": "906f7e164864f857e6ac088c11f5c34ae1cd20f39c2b7b7f1fc379a1d0b52233",
+          "candidate16Atlas": "b7af3a95a903d566c38916d6d5c5e8c7ccbde57108f4bc5dc49015f01d08ce2c",
+          "directHighRes": "3047f6c0d971d76d12f451142bb5d2ada6584dec44040994ad013d6408069727"
+        },
+        {
+          "size": 32,
+          "background": "paper",
+          "actualOriginal": "88dac6f5951e82e571c16f85fcd05abb7a42679403b5115b995c7c7b82d6eeeb",
+          "candidate16Atlas": "93c27ddb4a1484d4ff0650a46c00f5094318b31f5b8966ade9c2cec53e85c91c",
+          "directHighRes": "5861a693f3b733e00d6192d777dbc884e6b24f25ff22879298d6eee5b1b8cffe"
+        },
+        {
+          "size": 32,
+          "background": "selected",
+          "actualOriginal": "914f74f98921a0617058f1d8fd32fa85ed68265b32c4dccb30112c3f81c0ccf9",
+          "candidate16Atlas": "43c539c6ccfdf2b592f04900a72f90b786b508c7f1d3ec3ed361b6268f8a8709",
+          "directHighRes": "3d2a1182e38c629475102a986e6c4a2bd8ccf5b61980ee0bb280fc4d263f3517"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1523 @@
+{
+  "scope": "独立16px图集材质转换：源图、动作、真实获取/装备、原图标均未改。实际原drawIcon取样，外轮廓由原透明像素推导；只优化薄与低亮度候选。保留既有两旧候选图标。指标为实际像素审查辅助，不证明人的辨识率。",
+  "count": 39,
+  "refined": 30,
+  "unchanged": 9,
+  "rows": [
+    {
+      "id": "road_short_sword",
+      "name": "巡路短剑",
+      "task": "A1",
+      "index": 0,
+      "source": "art-source/chapter-one/A1/road_short_sword-icon.png",
+      "sourceSha256": "af983ff2932d5f3bff520087d13dc0ad90f98934fe31aecd6691bcf8e314b4c4",
+      "icon": "icons/road_short_sword-icon16.png",
+      "newHash": "bcc9da4d1222be40336892d59841bc19855b1cca8c9b79e801c4edab2e849b7d",
+      "oldHash": "d41de7bcadf050403d45091b3cc039704889e7ff442a2288b5aba945c7368495",
+      "chosen": true,
+      "sourceBBox": [
+        9,
+        6,
+        38,
+        42
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 62,
+      "rimCount": 35,
+      "gamma": 0.84,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 32,
+        "brightPixels": 19,
+        "visiblePaper": 31,
+        "visibleSelected": 18
+      },
+      "after": {
+        "strongPixels": 97,
+        "brightPixels": 43,
+        "visiblePaper": 58,
+        "visibleSelected": 75
+      }
+    },
+    {
+      "id": "fine_steel_sword",
+      "name": "精钢剑",
+      "task": "A1",
+      "index": 1,
+      "source": "art-source/chapter-one/A1/fine_steel_sword-icon.png",
+      "sourceSha256": "e40ba44138079030c2ec56ce4fa24d7f442cf514ed7f082f34a343b7f40bb22b",
+      "icon": "icons/fine_steel_sword-icon16.png",
+      "newHash": "845ad57f1d4ab99880ac8c895a79fae1156e953959849696fc97119b56693c2b",
+      "oldHash": "4da6e9c4b9b25e563cbbbeb823b63e13d5265dc2003b37a974f5b825b5622b7c",
+      "chosen": true,
+      "sourceBBox": [
+        8,
+        5,
+        38,
+        43
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 44,
+      "rimCount": 34,
+      "gamma": 0.84,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 16,
+        "brightPixels": 12,
+        "visiblePaper": 20,
+        "visibleSelected": 13
+      },
+      "after": {
+        "strongPixels": 78,
+        "brightPixels": 33,
+        "visiblePaper": 40,
+        "visibleSelected": 67
+      }
+    },
+    {
+      "id": "silver_mane_sword",
+      "name": "银鬃剑",
+      "task": "A1",
+      "index": 2,
+      "source": "art-source/chapter-one/A1/silver_mane_sword-icon.png",
+      "sourceSha256": "6ae8113153c5554c82f01d095a3139b0edc9ff7ed91cbc93e5e45fdd80e82749",
+      "icon": "icons/silver_mane_sword-icon16.png",
+      "newHash": "05540ba1152bb84e663010d366ca7de41e604d226526f3b1d2ca93344e51b24c",
+      "oldHash": "8afb40aae3d36bc73c6885c44e89620b7020071699020daabbd998019b9866e0",
+      "chosen": true,
+      "sourceBBox": [
+        9,
+        7,
+        38,
+        41
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 64,
+      "rimCount": 38,
+      "gamma": 0.93,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 27,
+        "brightPixels": 23,
+        "visiblePaper": 30,
+        "visibleSelected": 22
+      },
+      "after": {
+        "strongPixels": 102,
+        "brightPixels": 51,
+        "visiblePaper": 63,
+        "visibleSelected": 89
+      }
+    },
+    {
+      "id": "ancient_ruin_sword",
+      "name": "遗迹古剑",
+      "task": "A1",
+      "index": 3,
+      "source": "art-source/chapter-one/A1/ancient_ruin_sword-icon.png",
+      "sourceSha256": "7235cd331f4cd5c3297253709484496dc23cd1d8c0735b199000d3f0da3fe6da",
+      "icon": "icons/ancient_ruin_sword-icon16.png",
+      "newHash": "04d76191c6fa19fd14fdb1e0f51eb7373d476f15cc5e2146d2b3294cdb7d07d0",
+      "oldHash": "4fcff0ff82cbf02a76cbe8a00a28fa0ff354c7a07cd6321c6363f7d6f4281a95",
+      "chosen": true,
+      "sourceBBox": [
+        9,
+        6,
+        38,
+        42
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 60,
+      "rimCount": 34,
+      "gamma": 0.72,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 29,
+        "brightPixels": 5,
+        "visiblePaper": 21,
+        "visibleSelected": 3
+      },
+      "after": {
+        "strongPixels": 94,
+        "brightPixels": 30,
+        "visiblePaper": 55,
+        "visibleSelected": 50
+      }
+    },
+    {
+      "id": "hunter_twin_daggers",
+      "name": "猎人双匕",
+      "task": "A2",
+      "index": 4,
+      "source": "art-source/chapter-one/A2-A3/hunter_twin_daggers-icon.png",
+      "sourceSha256": "38914f14321a8919fc5f5fad0a4c3a73c40ed10e586cbbf4affb0d68e32d0c38",
+      "icon": "icons/hunter_twin_daggers-icon16.png",
+      "newHash": "a0f3f55be6fb74eef9687fe6a067aed844757e7d12ecef0b243919b3ea13aa18",
+      "oldHash": "af0cf8c7ea627cdc825e4fe0bc08f3fd3d1427efa8763875d7de2ed5b5408b6e",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        6,
+        42,
+        42
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 66,
+      "rimCount": 42,
+      "gamma": 0.84,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 40,
+        "brightPixels": 17,
+        "visiblePaper": 44,
+        "visibleSelected": 15
+      },
+      "after": {
+        "strongPixels": 108,
+        "brightPixels": 46,
+        "visiblePaper": 66,
+        "visibleSelected": 69
+      }
+    },
+    {
+      "id": "moonshadow_dualblade",
+      "name": "月影双刃",
+      "task": "A2",
+      "index": 5,
+      "source": "art-source/chapter-one/A2-A3/moonshadow_dualblade-icon.png",
+      "sourceSha256": "47036730dae33c4b7af91c73dce49d70d57779e2db470b7dd25cf5f97fc3b76f",
+      "icon": "icons/moonshadow_dualblade-icon16.png",
+      "newHash": "7c41477255f9d475426c69eb3ac88730c2f3367e9c4b890dee6d04acc807681f",
+      "oldHash": "c8dd1988614e5c02d225ec5a01100db889bed60d34a1ae6cc68878cdd7d50abc",
+      "chosen": true,
+      "sourceBBox": [
+        5,
+        5,
+        43,
+        40
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 57,
+      "rimCount": 45,
+      "gamma": 0.84,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 33,
+        "brightPixels": 23,
+        "visiblePaper": 41,
+        "visibleSelected": 24
+      },
+      "after": {
+        "strongPixels": 102,
+        "brightPixels": 46,
+        "visiblePaper": 57,
+        "visibleSelected": 92
+      }
+    },
+    {
+      "id": "wooden_spear",
+      "name": "木杆枪",
+      "task": "A3",
+      "index": 6,
+      "source": "art-source/chapter-one/A2-A3/wooden_spear-icon.png",
+      "sourceSha256": "7c6208a67a3507560034691902193af5e2c780d59603a515cfc3440536421a92",
+      "icon": "icons/wooden_spear-icon16.png",
+      "newHash": "37df6f5a45df6213370d458123ef476ab4dfe183a0ca17af064340906e586b77",
+      "oldHash": "761e372855ba7a8077ab902bc95ca0f2e6235d062495b967361381ded87840ac",
+      "chosen": true,
+      "sourceBBox": [
+        7,
+        4,
+        42,
+        43
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 28,
+      "rimCount": 28,
+      "gamma": 0.84,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 12,
+        "brightPixels": 9,
+        "visiblePaper": 14,
+        "visibleSelected": 1
+      },
+      "after": {
+        "strongPixels": 56,
+        "brightPixels": 20,
+        "visiblePaper": 28,
+        "visibleSelected": 40
+      }
+    },
+    {
+      "id": "guard_long_spear",
+      "name": "卫兵长枪",
+      "task": "A3",
+      "index": 7,
+      "source": "art-source/chapter-one/A2-A3/guard_long_spear-icon.png",
+      "sourceSha256": "bd29983612351000e59393c30fc328e5ce1a9aee5e164489b2e2b32577a3d9a5",
+      "icon": "icons/guard_long_spear-icon16.png",
+      "newHash": "4ecd17eafdf05b282a90fcf9e92abacd6d1c2bdcbfdbd2217521ac9cc266595b",
+      "oldHash": "dfb5297339f52fef7653b09e4dc2306e7792ab15f32e8744460ceb16526f9b01",
+      "chosen": true,
+      "sourceBBox": [
+        8,
+        5,
+        40,
+        42
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 34,
+      "rimCount": 28,
+      "gamma": 0.84,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 13,
+        "brightPixels": 5,
+        "visiblePaper": 15,
+        "visibleSelected": 4
+      },
+      "after": {
+        "strongPixels": 62,
+        "brightPixels": 23,
+        "visiblePaper": 34,
+        "visibleSelected": 37
+      }
+    },
+    {
+      "id": "ruin_war_spear",
+      "name": "遗迹战枪",
+      "task": "A3",
+      "index": 8,
+      "source": "art-source/chapter-one/A2-A3/ruin_war_spear-icon.png",
+      "sourceSha256": "9e538e0c0dd3bb3f00f4de743efe68e898b48e16391a54351972e7e1ac91eec2",
+      "icon": "icons/ruin_war_spear-icon16.png",
+      "newHash": "1c773aed5e7f069a473d153e4bb6104d8016fd1a441ab32d731b20907190d8ef",
+      "oldHash": "5aa9b3dfb11ad6a953c1e5cc5b10072186c7dbbe16803ac099ce2a0f3276116a",
+      "chosen": true,
+      "sourceBBox": [
+        8,
+        6,
+        39,
+        40
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 46,
+      "rimCount": 32,
+      "gamma": 0.72,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 16,
+        "brightPixels": 4,
+        "visiblePaper": 16,
+        "visibleSelected": 1
+      },
+      "after": {
+        "strongPixels": 78,
+        "brightPixels": 39,
+        "visiblePaper": 46,
+        "visibleSelected": 49
+      }
+    },
+    {
+      "id": "road_cudgel",
+      "name": "守路短棍",
+      "task": "A4",
+      "index": 9,
+      "source": "art-source/chapter-one/A4-A5/road_cudgel-icon.png",
+      "sourceSha256": "401d8ca7b352998e2f0eef518d6c62a965bcc0cf40ea7312b6346db9947a1e0c",
+      "icon": "icons/road_cudgel-icon16.png",
+      "newHash": "72b965b898126ad2e1598b283c8aa7e55daaf8507e58223f2f877d00e54dcad7",
+      "oldHash": "72b965b898126ad2e1598b283c8aa7e55daaf8507e58223f2f877d00e54dcad7",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 66,
+        "brightPixels": 28,
+        "visiblePaper": 37,
+        "visibleSelected": 57
+      },
+      "after": {
+        "strongPixels": 66,
+        "brightPixels": 28,
+        "visiblePaper": 37,
+        "visibleSelected": 57
+      }
+    },
+    {
+      "id": "iron_hoop_staff",
+      "name": "铁箍棍",
+      "task": "A4",
+      "index": 10,
+      "source": "art-source/chapter-one/A4-A5/iron_hoop_staff-icon.png",
+      "sourceSha256": "507f57908ba8c4d6ebe88184fa9b29592f5fc8b1e354dfbbc3f0aefd6a6b5cfa",
+      "icon": "icons/iron_hoop_staff-icon16.png",
+      "newHash": "584678106e1fccf52ee0ecefa7defff4920adc449afaabaa853612cbc15574fa",
+      "oldHash": "4b2afab606896829a030b978dfd1f1954776b6e0f9f297af4eee69d5b20fcb41",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        42,
+        45
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 40,
+      "rimCount": 28,
+      "gamma": 0.72,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 26,
+        "brightPixels": 1,
+        "visiblePaper": 21,
+        "visibleSelected": 0
+      },
+      "after": {
+        "strongPixels": 68,
+        "brightPixels": 12,
+        "visiblePaper": 39,
+        "visibleSelected": 31
+      }
+    },
+    {
+      "id": "star_pattern_staff",
+      "name": "星纹长棍",
+      "task": "A4",
+      "index": 11,
+      "source": "art-source/chapter-one/A4-A5/star_pattern_staff-icon.png",
+      "sourceSha256": "c88d85a5fdd85230a08a4983abab8f9530c205414237eedb19b28e4db02b41ed",
+      "icon": "icons/star_pattern_staff-icon16.png",
+      "newHash": "4823062461091c5319845aa51145d8506b926f2791c08d634b5c2b28d5e24587",
+      "oldHash": "ab88cf7461a8258d37165e2789c34fd2a383211df2ae2b71eb90a5ee9d46e0cc",
+      "chosen": true,
+      "sourceBBox": [
+        5,
+        2,
+        43,
+        45
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 38,
+      "rimCount": 29,
+      "gamma": 0.72,
+      "alphaCut": 0.12,
+      "before": {
+        "strongPixels": 29,
+        "brightPixels": 6,
+        "visiblePaper": 23,
+        "visibleSelected": 0
+      },
+      "after": {
+        "strongPixels": 67,
+        "brightPixels": 24,
+        "visiblePaper": 38,
+        "visibleSelected": 47
+      }
+    },
+    {
+      "id": "reed_wraps",
+      "name": "练习拳套",
+      "task": "A5",
+      "index": 12,
+      "source": "art-source/chapter-one/A4-A5/reed_wraps-icon.png",
+      "sourceSha256": "83fe21ba93517ab449096788ebcf657c6d7403666674969c4817ab8a69145080",
+      "icon": "icons/reed_wraps-icon16.png",
+      "newHash": "3350c9ffe3c5c42397e9507ffdd71ee9084588a568c5bfd429dfcf47d9a0c0bd",
+      "oldHash": "3350c9ffe3c5c42397e9507ffdd71ee9084588a568c5bfd429dfcf47d9a0c0bd",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        2,
+        2,
+        12,
+        14
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 105,
+        "brightPixels": 60,
+        "visiblePaper": 67,
+        "visibleSelected": 105
+      },
+      "after": {
+        "strongPixels": 105,
+        "brightPixels": 60,
+        "visiblePaper": 67,
+        "visibleSelected": 105
+      }
+    },
+    {
+      "id": "leather_gauntlets",
+      "name": "皮革拳套",
+      "task": "A5",
+      "index": 13,
+      "source": "art-source/chapter-one/A4-A5/leather_gauntlets-icon.png",
+      "sourceSha256": "f56addc680cd887287850a565af52e636eefd2a1f0192bb5ec6a783e5b66f5d8",
+      "icon": "icons/leather_gauntlets-icon16.png",
+      "newHash": "b91067d6f6bd839106df3ea9cca24347783a6dcbe30301afe062f2f51978e914",
+      "oldHash": "effa964bb8d1de3ced131e53318c17439b33de5fc5f1771704750c43a2df392f",
+      "chosen": true,
+      "sourceBBox": [
+        11,
+        4,
+        40,
+        45
+      ],
+      "packedBBox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "coreCount": 90,
+      "rimCount": 31,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 82,
+        "brightPixels": 10,
+        "visiblePaper": 71,
+        "visibleSelected": 9
+      },
+      "after": {
+        "strongPixels": 121,
+        "brightPixels": 34,
+        "visiblePaper": 89,
+        "visibleSelected": 56
+      }
+    },
+    {
+      "id": "steel_gauntlets",
+      "name": "钢拳套",
+      "task": "A5",
+      "index": 14,
+      "source": "art-source/chapter-one/A4-A5/steel_gauntlets-icon.png",
+      "sourceSha256": "970503b36073e9a418793e604d5d2f81738fa45bdb4a967f513d551a9214a5df",
+      "icon": "icons/steel_gauntlets-icon16.png",
+      "newHash": "6e7e58e0686c42d36b9a2a31eca910d31dcdc557f8ab8343029421b12bc9af41",
+      "oldHash": "9c1c2d65cee12788f3da8857a5195c64f97e3f817b83bdc0a29f9371c329099c",
+      "chosen": true,
+      "sourceBBox": [
+        11,
+        4,
+        39,
+        45
+      ],
+      "packedBBox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "coreCount": 96,
+      "rimCount": 31,
+      "gamma": 0.84,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 86,
+        "brightPixels": 36,
+        "visiblePaper": 77,
+        "visibleSelected": 29
+      },
+      "after": {
+        "strongPixels": 127,
+        "brightPixels": 54,
+        "visiblePaper": 89,
+        "visibleSelected": 79
+      }
+    },
+    {
+      "id": "traveler-coat",
+      "name": "旅人短衣",
+      "task": "A7",
+      "index": 15,
+      "source": "art-source/chapter-one/A7-A8-traveler/coat-icon.png",
+      "sourceSha256": "3bab8161afcfd4e4d8449ef6fe3de254b8b24efa781899adb8a20b3cb76391d8",
+      "icon": "icons/traveler-coat-icon16.png",
+      "newHash": "b2097d3d7d7fff7d36d8933a9103be2d776162b3f8bd0dadb1021bf4c8f1688a",
+      "oldHash": "b2097d3d7d7fff7d36d8933a9103be2d776162b3f8bd0dadb1021bf4c8f1688a",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 101,
+        "brightPixels": 76,
+        "visiblePaper": 109,
+        "visibleSelected": 62
+      },
+      "after": {
+        "strongPixels": 101,
+        "brightPixels": 76,
+        "visiblePaper": 109,
+        "visibleSelected": 62
+      }
+    },
+    {
+      "id": "traveler-trousers",
+      "name": "旅人长裤",
+      "task": "A8",
+      "index": 16,
+      "source": "art-source/chapter-one/A7-A8-traveler/trousers-icon.png",
+      "sourceSha256": "6685eb47f807a2cb9cecd1462d22fcd3e547623c5f7ecf6046c541ea60ce6ccd",
+      "icon": "icons/traveler-trousers-icon16.png",
+      "newHash": "2fc9596ff72aa9b2e044f4311327873a7676b2ae57508d72c29d4ad12bf7228c",
+      "oldHash": "2fc9596ff72aa9b2e044f4311327873a7676b2ae57508d72c29d4ad12bf7228c",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        3,
+        0,
+        13,
+        16
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 97,
+        "brightPixels": 63,
+        "visiblePaper": 101,
+        "visibleSelected": 48
+      },
+      "after": {
+        "strongPixels": 97,
+        "brightPixels": 63,
+        "visiblePaper": 101,
+        "visibleSelected": 48
+      }
+    },
+    {
+      "id": "adventurer-coat",
+      "name": "冒险者外衣",
+      "task": "A7",
+      "index": 17,
+      "source": "art-source/chapter-one/A7-A8-adventurer/coat-icon.png",
+      "sourceSha256": "0fb4da20476a47797f2dd7dae0e2cbbf014fc373293c367389ec52fc2722a8dc",
+      "icon": "icons/adventurer-coat-icon16.png",
+      "newHash": "3e4f24bb0fa35f8feaa063cfc303319fdf240e6fb64d3e5ed5066d86150b7722",
+      "oldHash": "26ce00faf17473d898bf013b0de7b55fe16808a676c93af960984a7ecbef3846",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        58,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 103,
+      "rimCount": 44,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 90,
+        "brightPixels": 22,
+        "visiblePaper": 75,
+        "visibleSelected": 19
+      },
+      "after": {
+        "strongPixels": 147,
+        "brightPixels": 53,
+        "visiblePaper": 102,
+        "visibleSelected": 76
+      }
+    },
+    {
+      "id": "adventurer-trousers",
+      "name": "冒险者长裤",
+      "task": "A8",
+      "index": 18,
+      "source": "art-source/chapter-one/A7-A8-adventurer/trousers-icon.png",
+      "sourceSha256": "59f53ea277d24c3146ec0b70a7c4d438313ab42eb54795fcc6f71f189996c26b",
+      "icon": "icons/adventurer-trousers-icon16.png",
+      "newHash": "e6bcfbddd56bf9757940a87b62e46470651c1fc7b9dd2f0e2d0a70bdfed50f0a",
+      "oldHash": "b77862226b4eca906c166ea4551b992bcaca76b106d2573baca7a2731b54eed8",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 104,
+      "rimCount": 28,
+      "gamma": 0.48,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 98,
+        "brightPixels": 0,
+        "visiblePaper": 32,
+        "visibleSelected": 59
+      },
+      "after": {
+        "strongPixels": 132,
+        "brightPixels": 47,
+        "visiblePaper": 103,
+        "visibleSelected": 77
+      }
+    },
+    {
+      "id": "hunter-coat",
+      "name": "猎人皮衣",
+      "task": "A7",
+      "index": 19,
+      "source": "art-source/chapter-one/A7-A8-hunter/coat-icon.png",
+      "sourceSha256": "b5e6ae5dd1b468aa79b3d80cc9448c4041050eb5183b28caa132ef9347cd1567",
+      "icon": "icons/hunter-coat-icon16.png",
+      "newHash": "c74ddcbef7162eea5fa8c50c7e1949138813c073c4a737ec985d9cdc7ac17629",
+      "oldHash": "2f6f0b679640f576bbd53585bf4a4e996f396f4e3e02ae2b7f27d41c22a1e9b0",
+      "chosen": true,
+      "sourceBBox": [
+        7,
+        3,
+        57,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 101,
+      "rimCount": 44,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 93,
+        "brightPixels": 2,
+        "visiblePaper": 80,
+        "visibleSelected": 0
+      },
+      "after": {
+        "strongPixels": 145,
+        "brightPixels": 49,
+        "visiblePaper": 101,
+        "visibleSelected": 57
+      }
+    },
+    {
+      "id": "hunter-trousers",
+      "name": "猎人皮裤",
+      "task": "A8",
+      "index": 20,
+      "source": "art-source/chapter-one/A7-A8-hunter/trousers-icon.png",
+      "sourceSha256": "22cc4a6418eaaee8db877d9483c5fbf28efa47911021fe9c8e320462e5976e51",
+      "icon": "icons/hunter-trousers-icon16.png",
+      "newHash": "9d711ac768ce02a8362c97838947998d4932e19c9bafc25d21c9e005a54a9b66",
+      "oldHash": "71d6ba1bd47df8849f826c3f35e11a093c6f10ef5a0e78a2e7b6131ece367e74",
+      "chosen": true,
+      "sourceBBox": [
+        12,
+        3,
+        52,
+        61
+      ],
+      "packedBBox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "coreCount": 112,
+      "rimCount": 39,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 99,
+        "brightPixels": 0,
+        "visiblePaper": 62,
+        "visibleSelected": 5
+      },
+      "after": {
+        "strongPixels": 151,
+        "brightPixels": 41,
+        "visiblePaper": 108,
+        "visibleSelected": 62
+      }
+    },
+    {
+      "id": "guard-coat",
+      "name": "卫兵链甲",
+      "task": "A7",
+      "index": 21,
+      "source": "art-source/chapter-one/A7-A8-guard/coat-icon.png",
+      "sourceSha256": "7ebfc6a20b2409967519311c2ba64ed1ff395f3577acd11b5d9e99751e73dbec",
+      "icon": "icons/guard-coat-icon16.png",
+      "newHash": "8025465d461ecfd0671f569a7477e771b64f59c1f4beb9ebc5a6f3787feea289",
+      "oldHash": "102172f881584ef8858c94916c1ce6d2d3ab15f97f33fa1897996e30feb912d2",
+      "chosen": true,
+      "sourceBBox": [
+        7,
+        3,
+        57,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 108,
+      "rimCount": 44,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 91,
+        "brightPixels": 25,
+        "visiblePaper": 69,
+        "visibleSelected": 29
+      },
+      "after": {
+        "strongPixels": 152,
+        "brightPixels": 55,
+        "visiblePaper": 105,
+        "visibleSelected": 93
+      }
+    },
+    {
+      "id": "guard-trousers",
+      "name": "卫兵护腿",
+      "task": "A8",
+      "index": 22,
+      "source": "art-source/chapter-one/A7-A8-guard/trousers-icon.png",
+      "sourceSha256": "053bc081c97409e75df9d3d0187e3aa8f0f39106a04f1342dda0336031a8c941",
+      "icon": "icons/guard-trousers-icon16.png",
+      "newHash": "3b7d496248b7c30dab3f43a1e934abeb01c5b30414a07903b4e6ebe188816dbe",
+      "oldHash": "ee951896dd9e73503dea8abbd949264a06ddab548c6d2eec6bd82c0594b8ec89",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 104,
+      "rimCount": 36,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 94,
+        "brightPixels": 4,
+        "visiblePaper": 47,
+        "visibleSelected": 24
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 27,
+        "visiblePaper": 99,
+        "visibleSelected": 59
+      }
+    },
+    {
+      "id": "smith-coat",
+      "name": "铁匠围裙",
+      "task": "A7",
+      "index": 23,
+      "source": "art-source/chapter-one/A7-A8-smith/coat-icon.png",
+      "sourceSha256": "c01c540a925698e4bf10dee41b90b481edda4bbee4302eff744972cd5084cbd7",
+      "icon": "icons/smith-coat-icon16.png",
+      "newHash": "4b031b92922c03652046e47adba4646cd7c090f71e8471fc0542bf8cb787387f",
+      "oldHash": "ddd2cafec988be0225f7912cfa3897e83bb489515feb2c9a01aaaac8b73001cf",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        58,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 105,
+      "rimCount": 43,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 93,
+        "brightPixels": 18,
+        "visiblePaper": 67,
+        "visibleSelected": 28
+      },
+      "after": {
+        "strongPixels": 148,
+        "brightPixels": 30,
+        "visiblePaper": 101,
+        "visibleSelected": 64
+      }
+    },
+    {
+      "id": "smith-trousers",
+      "name": "铁匠工裤",
+      "task": "A8",
+      "index": 24,
+      "source": "art-source/chapter-one/A7-A8-smith/trousers-icon.png",
+      "sourceSha256": "b1db1ac797127edb01453d9b7e20eb8738869ccc24e6cb16b10ec8186a535328",
+      "icon": "icons/smith-trousers-icon16.png",
+      "newHash": "c89ac0038cfd34e71bbb9f4e5eefb43f4eca4bb219e210005bb2cafc4dc38926",
+      "oldHash": "a8d933f4e22602e48c9cd34887e8e86f4f7849a949e6a5d22430895b1fe8ff65",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 101,
+      "rimCount": 39,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 101,
+        "brightPixels": 0,
+        "visiblePaper": 47,
+        "visibleSelected": 22
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 22,
+        "visiblePaper": 98,
+        "visibleSelected": 49
+      }
+    },
+    {
+      "id": "mage-coat",
+      "name": "学徒法袍",
+      "task": "A7",
+      "index": 25,
+      "source": "art-source/chapter-one/A7-A8-mage/coat-icon.png",
+      "sourceSha256": "33fda2c9c6245e74798303be52e55687b4a893a1e741b33f450b5bc167e03d4c",
+      "icon": "icons/mage-coat-icon16.png",
+      "newHash": "dd4e14c21eec29587e3c6f981fb4948be69b573acfd3caac9bc88f1dca82d68d",
+      "oldHash": "dd4e14c21eec29587e3c6f981fb4948be69b573acfd3caac9bc88f1dca82d68d",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        1,
+        0,
+        14,
+        15
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 90,
+        "brightPixels": 40,
+        "visiblePaper": 89,
+        "visibleSelected": 42
+      },
+      "after": {
+        "strongPixels": 90,
+        "brightPixels": 40,
+        "visiblePaper": 89,
+        "visibleSelected": 42
+      }
+    },
+    {
+      "id": "mage-trousers",
+      "name": "学徒长裤",
+      "task": "A8",
+      "index": 26,
+      "source": "art-source/chapter-one/A7-A8-mage/trousers-icon.png",
+      "sourceSha256": "eaca818f94865765665c2967441eb962375a19a32dfbc0e7d502cf750a3e503b",
+      "icon": "icons/mage-trousers-icon16.png",
+      "newHash": "560c79d9237f36ffad39f7a643232aface0b9c74651fd5ede73ad4aa5ca93075",
+      "oldHash": "5ba07f1ac9613c83a4a3d3a96fc2ff38290978c7f120605182f3ce6b18ce6f87",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 102,
+      "rimCount": 38,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 99,
+        "brightPixels": 5,
+        "visiblePaper": 62,
+        "visibleSelected": 17
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 36,
+        "visiblePaper": 102,
+        "visibleSelected": 86
+      }
+    },
+    {
+      "id": "silver-coat",
+      "name": "银鬃衣",
+      "task": "A7",
+      "index": 27,
+      "source": "art-source/chapter-one/A7-A8/coat-icon.png",
+      "sourceSha256": "372f6e8c24c4cbaca0df8f198d55b9d0643b2f6b812de6378a21797b81e14824",
+      "icon": "icons/silver-coat-icon16.png",
+      "newHash": "af76f7721ccac67e5aafe9f46d339f8ebdcf918714d74f7c327f9ba7276b1497",
+      "oldHash": "26668021e540ed0c62576ab9adbc78660ede04257838da06e9d44915cd2cac0a",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        58,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 105,
+      "rimCount": 45,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 93,
+        "brightPixels": 24,
+        "visiblePaper": 72,
+        "visibleSelected": 26
+      },
+      "after": {
+        "strongPixels": 150,
+        "brightPixels": 60,
+        "visiblePaper": 104,
+        "visibleSelected": 99
+      }
+    },
+    {
+      "id": "silver-trousers",
+      "name": "银鬃裤",
+      "task": "A8",
+      "index": 28,
+      "source": "art-source/chapter-one/A7-A8/trousers-icon.png",
+      "sourceSha256": "6c39c5721f15a68f9604939ce4f8c5fa32498620797fe26e7ce42728e8375bfd",
+      "icon": "icons/silver-trousers-icon16.png",
+      "newHash": "304994e99b07d91d9e5955f83079e307eeaf8fba3464c57103898a49604ea01e",
+      "oldHash": "e381d4c376e2e9854652f979e4445ad98b1d1803c9cefc516029ec64a1527ba5",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 103,
+      "rimCount": 37,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 94,
+        "brightPixels": 12,
+        "visiblePaper": 72,
+        "visibleSelected": 18
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 39,
+        "visiblePaper": 97,
+        "visibleSelected": 64
+      }
+    },
+    {
+      "id": "ember-coat",
+      "name": "星火衣",
+      "task": "A7",
+      "index": 29,
+      "source": "art-source/chapter-one/A7-A8-ember/coat-icon.png",
+      "sourceSha256": "fcdc6b4d3cfa0df7de0d27f84116a7c61a51ada9410726a75eef46ac70506f75",
+      "icon": "icons/ember-coat-icon16.png",
+      "newHash": "21b91c862bad79756332d0496da599c53e061bb7a3fb6e48fd8bda26a9e1aaf4",
+      "oldHash": "435be0bb0ec28ee6967e8400248580d45be9b66e224b67df834bf7d111f8846f",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        58,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 103,
+      "rimCount": 42,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 90,
+        "brightPixels": 3,
+        "visiblePaper": 73,
+        "visibleSelected": 17
+      },
+      "after": {
+        "strongPixels": 145,
+        "brightPixels": 38,
+        "visiblePaper": 103,
+        "visibleSelected": 78
+      }
+    },
+    {
+      "id": "ember-trousers",
+      "name": "星火裤",
+      "task": "A8",
+      "index": 30,
+      "source": "art-source/chapter-one/A7-A8-ember/trousers-icon.png",
+      "sourceSha256": "de5b393e1c26496493b44da1d3ea8d6d0b4a14f98e0b276e6d0e433a88fdf9d2",
+      "icon": "icons/ember-trousers-icon16.png",
+      "newHash": "fbe8e69414073538e326410199c0f07b9e60072c3a85494ad4e46069e21f39ef",
+      "oldHash": "d017853ebe6c83d2a69b4f665b23545f378d2dbecc5886670744a68404bb5587",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 105,
+      "rimCount": 35,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 101,
+        "brightPixels": 1,
+        "visiblePaper": 30,
+        "visibleSelected": 34
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 6,
+        "visiblePaper": 93,
+        "visibleSelected": 40
+      }
+    },
+    {
+      "id": "forest-coat",
+      "name": "林地斗篷",
+      "task": "A7",
+      "index": 31,
+      "source": "art-source/chapter-one/A7-A8-forest/coat-icon.png",
+      "sourceSha256": "17a04efb8e05e2ed0fb5156bf472e3e95b0aa5c8c0a156e8e869bb2c65c11743",
+      "icon": "icons/forest-coat-icon16.png",
+      "newHash": "313f33e8fddc2c2ec53a0f42aeb0ca5ec5a495b7be0727e299ea7350058a0db3",
+      "oldHash": "313f33e8fddc2c2ec53a0f42aeb0ca5ec5a495b7be0727e299ea7350058a0db3",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 92,
+        "brightPixels": 55,
+        "visiblePaper": 95,
+        "visibleSelected": 36
+      },
+      "after": {
+        "strongPixels": 92,
+        "brightPixels": 55,
+        "visiblePaper": 95,
+        "visibleSelected": 36
+      }
+    },
+    {
+      "id": "forest-trousers",
+      "name": "林地长裤",
+      "task": "A8",
+      "index": 32,
+      "source": "art-source/chapter-one/A7-A8-forest/trousers-icon.png",
+      "sourceSha256": "7cdd518bbbc31064aac019ca659720605e4a4d397cccf4c099d8581e442bfe39",
+      "icon": "icons/forest-trousers-icon16.png",
+      "newHash": "60e827c1ac01d4b471f6d9b7f241f6a6560bc1fc0b000a82117b56834efd0f37",
+      "oldHash": "60e827c1ac01d4b471f6d9b7f241f6a6560bc1fc0b000a82117b56834efd0f37",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        3,
+        0,
+        13,
+        16
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 100,
+        "brightPixels": 71,
+        "visiblePaper": 102,
+        "visibleSelected": 44
+      },
+      "after": {
+        "strongPixels": 100,
+        "brightPixels": 71,
+        "visiblePaper": 102,
+        "visibleSelected": 44
+      }
+    },
+    {
+      "id": "moon-coat",
+      "name": "月影外衣",
+      "task": "A7",
+      "index": 33,
+      "source": "art-source/chapter-one/A7-A8-moon/coat-icon.png",
+      "sourceSha256": "cf525816f01a2feb4f3f3a7ebe5f132b9bffb37c6cfadc198670dc42092faa79",
+      "icon": "icons/moon-coat-icon16.png",
+      "newHash": "89e0697763241c163048551007709b3b795042c10599622b4efa59470bb8cee7",
+      "oldHash": "8c0e30413d92738f90824910f865f665d338f88f521952e7be5782c1309b810b",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        58,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 105,
+      "rimCount": 43,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 97,
+        "brightPixels": 15,
+        "visiblePaper": 76,
+        "visibleSelected": 41
+      },
+      "after": {
+        "strongPixels": 148,
+        "brightPixels": 54,
+        "visiblePaper": 104,
+        "visibleSelected": 105
+      }
+    },
+    {
+      "id": "moon-trousers",
+      "name": "月影长裤",
+      "task": "A8",
+      "index": 34,
+      "source": "art-source/chapter-one/A7-A8-moon/trousers-icon.png",
+      "sourceSha256": "a07fa70ce18eac027e987eb11b749290b64ab20b18be6e931fe383f1cbc5ba02",
+      "icon": "icons/moon-trousers-icon16.png",
+      "newHash": "c73a459d3f5eddb438fb6c83568642cba77ab114092e03323138322271b5dedb",
+      "oldHash": "ccba97e2acc82020b07a9b2cd0d564ea3aa140dfd837d2b118415173556619c4",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 106,
+      "rimCount": 34,
+      "gamma": 0.62,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 100,
+        "brightPixels": 6,
+        "visiblePaper": 56,
+        "visibleSelected": 43
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 36,
+        "visiblePaper": 104,
+        "visibleSelected": 80
+      }
+    },
+    {
+      "id": "ruin-coat",
+      "name": "遗迹胸甲",
+      "task": "A7",
+      "index": 35,
+      "source": "art-source/chapter-one/A7-A8-ruin/coat-icon.png",
+      "sourceSha256": "925acf9d3543d5e6e543ccf1b518d0ccaecafdc2d6def72bbaf90b1c299bf28d",
+      "icon": "icons/ruin-coat-icon16.png",
+      "newHash": "a9d740e767f6de655970975c3d102fd1a26885e55b7700055efc4dd1fea9df72",
+      "oldHash": "d4f108e91829ae7df7438827386574667b27aba0f78dec58d191f13d5a805b35",
+      "chosen": true,
+      "sourceBBox": [
+        6,
+        3,
+        58,
+        61
+      ],
+      "packedBBox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "coreCount": 100,
+      "rimCount": 45,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 90,
+        "brightPixels": 1,
+        "visiblePaper": 67,
+        "visibleSelected": 9
+      },
+      "after": {
+        "strongPixels": 145,
+        "brightPixels": 34,
+        "visiblePaper": 98,
+        "visibleSelected": 52
+      }
+    },
+    {
+      "id": "ruin-trousers",
+      "name": "遗迹护腿",
+      "task": "A8",
+      "index": 36,
+      "source": "art-source/chapter-one/A7-A8-ruin/trousers-icon.png",
+      "sourceSha256": "360407575f0a01bc0fd75fb238bcd4ccabb8d64d20ba2f81413c6ece13d85508",
+      "icon": "icons/ruin-trousers-icon16.png",
+      "newHash": "2fa29902fbf555866e1f7d1fab4856f465ec06d1db95044d584e25ab62a61072",
+      "oldHash": "2ab3b17dbc27a5e344e191664116578ba221905bfa751959ea0f0ffa79a31774",
+      "chosen": true,
+      "sourceBBox": [
+        13,
+        3,
+        51,
+        61
+      ],
+      "packedBBox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "coreCount": 103,
+      "rimCount": 37,
+      "gamma": 0.72,
+      "alphaCut": 0.28,
+      "before": {
+        "strongPixels": 87,
+        "brightPixels": 5,
+        "visiblePaper": 59,
+        "visibleSelected": 4
+      },
+      "after": {
+        "strongPixels": 140,
+        "brightPixels": 26,
+        "visiblePaper": 94,
+        "visibleSelected": 50
+      }
+    },
+    {
+      "id": "starlight-coat",
+      "name": "星辉旅衣",
+      "task": "A7",
+      "index": 37,
+      "source": "art-source/chapter-one/A7-A8-starlight/coat-icon.png",
+      "sourceSha256": "36f5fea96092283844c33e3d1022c17172b39042599271f3d37afde8158a046c",
+      "icon": "icons/starlight-coat-icon16.png",
+      "newHash": "7864fd98a3c3086f50f89635594378020a6024d76312212bfe257a62a28e4bb9",
+      "oldHash": "7864fd98a3c3086f50f89635594378020a6024d76312212bfe257a62a28e4bb9",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 95,
+        "brightPixels": 75,
+        "visiblePaper": 103,
+        "visibleSelected": 76
+      },
+      "after": {
+        "strongPixels": 95,
+        "brightPixels": 75,
+        "visiblePaper": 103,
+        "visibleSelected": 76
+      }
+    },
+    {
+      "id": "starlight-trousers",
+      "name": "星辉长裤",
+      "task": "A8",
+      "index": 38,
+      "source": "art-source/chapter-one/A7-A8-starlight/trousers-icon.png",
+      "sourceSha256": "133b012e83c998e38877a5af5dd6e9bc26658d50d7ed0a1793cdadad74f16415",
+      "icon": "icons/starlight-trousers-icon16.png",
+      "newHash": "0f3d555c9ccf57c07145d7792b7f206ab28ec1b028b3af79910f58e976a94745",
+      "oldHash": "0f3d555c9ccf57c07145d7792b7f206ab28ec1b028b3af79910f58e976a94745",
+      "chosen": false,
+      "sourceBBox": null,
+      "packedBBox": [
+        3,
+        0,
+        13,
+        16
+      ],
+      "coreCount": null,
+      "rimCount": null,
+      "gamma": null,
+      "alphaCut": null,
+      "before": {
+        "strongPixels": 85,
+        "brightPixels": 84,
+        "visiblePaper": 108,
+        "visibleSelected": 82
+      },
+      "after": {
+        "strongPixels": 85,
+        "brightPixels": 84,
+        "visiblePaper": 108,
+        "visibleSelected": 82
+      }
+    }
+  ]
+}
