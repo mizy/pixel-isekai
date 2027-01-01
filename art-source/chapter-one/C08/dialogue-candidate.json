@@ -1,0 +1,17 @@
+{
+  "task":"C08",
+  "npc":"roland",
+  "scope":"Existing voluntary four-anchor patrol only. Add one read-only optional guidance line. No new quest, save key, reward, branch or event.",
+  "existingOwner":"mira",
+  "existingStatus":"anchorPatrolStatus",
+  "existingGuide":"anchorPatrol",
+  "readOnlyFacts":["stage","epilogue","anchorPatrolRewarded","capturedStrongholds","anchorPatrol.target"],
+  "rules":{
+    "locked":null,
+    "active":"公会有一件可选巡守。还有{remaining}处墨锚没有同时落墨；原指引会指出最近的{target}。不必为了这件事推迟你的旅程。",
+    "ready":"四处墨锚已经同时亮了。去公会找米拉回报；路上若失守一处，就先恢复它再回来。",
+    "rewarded":"那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+  },
+  "preserve":["原ST.EPILOGUE且flags.epilogue才解锁","米拉仍是唯一回报及技能点奖励所有者","四锚必须同时被控制","对话结算前再次检查占点及库存","原一次性2技能点、flag及原存档保持","原下一页传送门独立解锁"],
+  "visual":"复用D02罗兰八向警戒、盘问及原既有指路，候选没有新实际表演触发。"
+}

@@ -1,0 +1,620 @@
+{
+  "originals": [
+    {
+      "id": "mira",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "roland",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "geln",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "luna",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "rosa",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "aila",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "balo",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "lily",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "vera",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "ranger",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "tom",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "pip",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "nico",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    },
+    {
+      "id": "bain",
+      "actions": [
+        "walk"
+      ],
+      "directions": [
+        "down",
+        "right",
+        "up"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "batch": "D01",
+      "id": "mira",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "ledger_turn",
+        "ledger_cancel"
+      ]
+    },
+    {
+      "batch": "D02",
+      "id": "roland",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "guard_question"
+      ]
+    },
+    {
+      "batch": "D04",
+      "id": "luna",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "read_explain",
+        "read_cancel"
+      ]
+    },
+    {
+      "batch": "D05-B10",
+      "id": "aila",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "teach_rewrite",
+        "rewrite_ready",
+        "rewrite_no_target",
+        "rewrite_cancel"
+      ]
+    },
+    {
+      "batch": "D06-D07",
+      "id": "lily",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "arrange_goods",
+        "offer_goods",
+        "cancel_goods"
+      ]
+    },
+    {
+      "batch": "D06-D07",
+      "id": "rosa",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "wipe_table",
+        "serve_tray",
+        "cancel_service"
+      ]
+    },
+    {
+      "batch": "D08-D13",
+      "id": "vera",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "gather",
+        "empty_bed",
+        "gather_cancel"
+      ]
+    },
+    {
+      "batch": "D08-D13",
+      "id": "nico",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "gather",
+        "empty_bed",
+        "gather_cancel"
+      ]
+    },
+    {
+      "batch": "D09-D10",
+      "id": "balo",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "count_goods",
+        "carry_goods",
+        "carry_cancel"
+      ]
+    },
+    {
+      "batch": "D09-D10",
+      "id": "bain",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "stand_guard",
+        "scan_alert"
+      ]
+    },
+    {
+      "batch": "D11-D12",
+      "id": "tom",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "walk_stroll",
+        "talk"
+      ]
+    },
+    {
+      "batch": "D11-D12",
+      "id": "pip",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "walk_stroll",
+        "sit_down",
+        "seated_drink",
+        "seated_chat",
+        "drink_cancel"
+      ]
+    },
+    {
+      "batch": "D14-D15",
+      "id": "farmer",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "idle",
+        "walk",
+        "talk",
+        "hoe_soil",
+        "harvest_crop",
+        "work_cancel"
+      ]
+    },
+    {
+      "batch": "D14-D15",
+      "id": "farmer",
+      "kind": "portrait",
+      "views": [],
+      "clips": []
+    },
+    {
+      "batch": "D14-D15",
+      "id": "town_child",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "idle",
+        "walk",
+        "talk",
+        "run_play",
+        "ball_bounce",
+        "play_cancel"
+      ]
+    },
+    {
+      "batch": "D14-D15",
+      "id": "town_child",
+      "kind": "portrait",
+      "views": [],
+      "clips": []
+    },
+    {
+      "batch": "D16",
+      "id": "ranger",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "watch",
+        "guard_ready",
+        "trail_point",
+        "point_cancel"
+      ]
+    },
+    {
+      "batch": "D17",
+      "id": "lake_watcher",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "idle",
+        "walk",
+        "talk",
+        "cast_rod",
+        "wait_line",
+        "reel_line",
+        "cast_cancel"
+      ]
+    },
+    {
+      "batch": "D17",
+      "id": "lake_watcher",
+      "kind": "portrait",
+      "views": [],
+      "clips": []
+    },
+    {
+      "batch": "D18",
+      "id": "traveler_forest",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "idle",
+        "walk",
+        "talk",
+        "rest_sit",
+        "map_read",
+        "map_cancel"
+      ]
+    },
+    {
+      "batch": "D18",
+      "id": "traveler_forest",
+      "kind": "portrait",
+      "views": [],
+      "clips": []
+    },
+    {
+      "batch": "D19",
+      "id": "forest_hunter",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "idle",
+        "walk",
+        "talk",
+        "crouch_watch",
+        "track_step",
+        "inspect_track",
+        "track_cancel"
+      ]
+    },
+    {
+      "batch": "D19",
+      "id": "forest_hunter",
+      "kind": "portrait",
+      "views": [],
+      "clips": []
+    },
+    {
+      "batch": "D20",
+      "id": "ruins_scholar",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "idle",
+        "walk",
+        "talk",
+        "inspect_shard",
+        "read_book",
+        "record",
+        "record_cancel"
+      ]
+    },
+    {
+      "batch": "D20",
+      "id": "ruins_scholar",
+      "kind": "portrait",
+      "views": [],
+      "clips": []
+    },
+    {
+      "batch": "E3-D03",
+      "id": "geln",
+      "kind": "project",
+      "views": [
+        "down",
+        "se",
+        "right",
+        "ne",
+        "up",
+        "nw",
+        "left",
+        "sw"
+      ],
+      "clips": [
+        "forge_strike",
+        "forge_cancel"
+      ]
+    }
+  ]
+}

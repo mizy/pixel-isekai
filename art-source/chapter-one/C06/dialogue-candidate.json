@@ -1,0 +1,13 @@
+{
+  "task":"C06",
+  "scope":"Existing lake_watcher and fishing_lake flow only; add optional language about old fishing rod before first catch, no duplicate quest or item.",
+  "npc":"lake_watcher",
+  "target":"fishing_lake",
+  "oldState":"poiFound.fishing_lake.opened",
+  "whenBeforeFirst":"existing lake watcher dialogue while old fishing point not opened",
+  "optionalLine":"旧栈桥边还搁着一根老鱼竿。先等鱼漂有动静再收，早了晚了就再试一次。累了也可以先离开，别为一条鱼硬撑。",
+  "returnLine":"Keep the original lakeWatchDialogue fishing branch; never add repeated payout.",
+  "preserve":["原旧栈桥实际垂钓点","准备、等待、咬钩、早收/晚收、取消、重试、原成功结算","首次2金和重复药草1、2小时各地点原独立冷却","原归舟石和月光路时段、遗物状态全部独立"],
+  "noNewProgressOrReward":true,
+  "presentation":"D17同一晒网人缇雅的原有角色动作候选，仅供美术，不用来决定玩家真实钓鱼状态或奖励"
+}

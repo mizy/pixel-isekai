@@ -1,0 +1,18 @@
+{
+  "task": "C04",
+  "scope": "Only optional ranger introduction to the existing traveler_forest event. Never create another quest, reward, save key, or trigger.",
+  "npc": "ranger",
+  "existingTarget": "traveler_forest",
+  "existingTownReturn": "page_return",
+  "readOnlyFacts": ["quest.stage", "flags.epilogue", "poiFound.traveler_forest.opened", "poiFound.traveler_forest.travelerOutcome"],
+  "rules": [
+    {"when": "original traveler未交谈, travelerOutcome未设, 原芬可对话", "line": "西北边的林缘有个戴旧草帽的人，总把地图转反。绕过挡路的藤蔓再往林缘走，别为了抄近路闯进树丛。"},
+    {"when": "原旅人已救助但 travelerOutcome=helped 且原休整尚未使用", "line": "林缘那个旅人现在有精神了。如果你顺路又受了伤，不妨听听他怎么说。"},
+    {"when": "原 travelerOutcome=directed 或 rested，原事件位置表现为路标", "line": "林缘已经立了木牌。照牌上的字走回官道，不要再绕进树林。"},
+    {"when": "旧档已交谈且 outcome 未知", "line": null}
+  ],
+  "preserve": ["原非收笔前首次普通交谈与旧4金币", "原 EPILOGUE 且 flags.epilogue 才出现的给药/指路/暂缓", "给药一次扣药、受助后只有实际休整才变 rested", "原暂缓不新增奖励/状态", "directed/rested 原路标与回镇剧情，先前旧档 neutral"],
+  "reward": "原有任务唯一奖励/回礼，候选引导无奖励",
+  "action": "D16 伸手指路；不得在已取消或原不允许时开任务",
+  "integration": "主会话确认原正式只读事实后，将条件作为原 ranger 对话的附加句；不改原 traveler_forest 流程"
+}

@@ -1,0 +1,24 @@
+{
+  "task": "C06",
+  "id": "fishing_lake",
+  "source": "original lake watcher quest facts and original C06 real day receipt, current unchanged eight tests",
+  "pose": "optional dialogue only; existing runtime unchanged",
+  "screens": {
+    "844x390": "evidence-844x390.png",
+    "568x320": "evidence-568x320.png"
+  },
+  "assets": [
+    "README.md",
+    "audit.json",
+    "browser-check.cjs",
+    "browser-check.json",
+    "dialogue-candidate.json",
+    "evidence-568x320.png",
+    "evidence-844x390.png",
+    "make-review.mjs",
+    "original-568x320.png",
+    "original-844x390.png",
+    "original-tests.log",
+    "review.html"
+  ]
+}

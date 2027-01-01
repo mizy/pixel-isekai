@@ -1,0 +1,16 @@
+✔ cast timing uses simulation seconds, clear readiness and an exclusive end (3.013554ms)
+✔ all three real fishing spots require a successful pull before original reward and cooldown (2.589419ms)
+✔ leave is free, does not settle and saved POI state restores without an active attempt (0.489372ms)
+✔ fishing touch controls share real hit zones, cancel takes priority, world is frozen (0.204661ms)
+✔ each fishing location keeps its own legacy cooldown and a catch does not unlock a duplicate (0.417786ms)
+✔ lake watcher occupies old legal village forecourt and does not overlap existing POI or nearby enemy (859.959734ms)
+✔ dialogue distinguishes time window, real opened receipts and once-completed relic without new reward (1.540421ms)
+✔ real session uses exact opened and moon marks; no alternate state, payout or save command (1.923947ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8659.54283

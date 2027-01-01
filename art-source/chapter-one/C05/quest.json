@@ -1,0 +1,56 @@
+{
+  "start": "offer",
+  "minStage": 6,
+  "labels": {
+    "accept": "接下旧事",
+    "inspect_target": "确认已完整查看指定原地点（审样）",
+    "report": "返回本人报告",
+    "revisit": "回访"
+  },
+  "steps": [
+    {
+      "id": "offer",
+      "actor": "aila",
+      "motion": "talk",
+      "text": "听完艾拉讲画术后，她指向不远处的古代石碑：“碑脚还有一角我从前临摹的线。别动旧卷轴，也不必再学画术。能帮我辨认那段笔迹吗？”",
+      "next": {
+        "accept": "inspect"
+      }
+    },
+    {
+      "id": "inspect",
+      "actor": "aila",
+      "motion": "talk",
+      "text": "去遗迹西北的古代石碑。读完原碑文，观察碑脚错开的墨线；这是旧临摹的补充痕迹，不是墨锚，也不需要落墨。",
+      "next": {
+        "inspect_target": "report_ready"
+      }
+    },
+    {
+      "id": "report_ready",
+      "actor": "aila",
+      "motion": "talk",
+      "text": "辨认到两条笔触，一条止在折角，另一条向上接着石纹。回到艾拉身边，让她看看你记住的形状。",
+      "next": {
+        "report": "returned"
+      }
+    },
+    {
+      "id": "returned",
+      "actor": "aila",
+      "motion": "talk",
+      "text": "“这是我年轻时描过的第一段石纹。总想把每一格画满，后来才知道，留白也能让人记住路。”她把旧稿收好。谢谢你，没有去碰供主线用的卷轴。",
+      "next": {
+        "revisit": "closed"
+      }
+    },
+    {
+      "id": "closed",
+      "actor": "aila",
+      "motion": "talk",
+      "text": "“下次看见一块没画完的石头，可以先看它留了什么地方。我的旧稿已经找回来了，画术和墨锚的事仍照原本走。”",
+      "next": {},
+      "complete": true
+    }
+  ]
+}

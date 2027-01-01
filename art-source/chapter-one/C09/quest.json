@@ -1,0 +1,56 @@
+{
+  "start": "offer",
+  "minStage": 4,
+  "labels": {
+    "accept": "接下旧事",
+    "inspect_target": "确认已完整查看指定原地点（审样）",
+    "report": "返回本人报告",
+    "revisit": "回访"
+  },
+  "steps": [
+    {
+      "id": "offer",
+      "actor": "mira",
+      "motion": "talk",
+      "text": "“清剿委托的尾款已经结清啦。还有一页不算佣金的旧记录：我当冒险新人时，在溪畔旧营地留下过第一次巡路记号。你若刚好路过，替我看看木炭旁那道浅刻还在不在吧。”",
+      "next": {
+        "accept": "inspect"
+      }
+    },
+    {
+      "id": "inspect",
+      "actor": "mira",
+      "motion": "talk",
+      "text": "到西北溪畔的旧营地，按原营地交互休整或查看旧火塘。旧营地已去过也可以回访，不需要重复领取原物资；仅辨认浅刻。",
+      "next": {
+        "inspect_target": "report_ready"
+      }
+    },
+    {
+      "id": "report_ready",
+      "actor": "mira",
+      "motion": "talk",
+      "text": "旧火塘旁的浅刻依然模糊，不过那个歪斜的小星形还在。记下线条的样子，回公会告诉米拉。",
+      "next": {
+        "report": "returned"
+      }
+    },
+    {
+      "id": "returned",
+      "actor": "mira",
+      "motion": "talk",
+      "text": "“那是我第一次带队，明明拿着地图还是让大家绕了远路。后来我改做登记，把每个人的出发点写得更清楚。”她笑着翻过这页旧账。“谢谢你。这个不是新清剿委托，没有尾款，也不欠谁一笔。”",
+      "next": {
+        "revisit": "closed"
+      }
+    },
+    {
+      "id": "closed",
+      "actor": "mira",
+      "motion": "talk",
+      "text": "“你回来就好。那条记号还在的话，我就放心了。公会照常接待新人，旧记录已经合上。”",
+      "next": {},
+      "complete": true
+    }
+  ]
+}

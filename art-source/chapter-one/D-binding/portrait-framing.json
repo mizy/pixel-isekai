@@ -1,0 +1,185 @@
+{
+  "scope": "现有原始候选图仅做原生裁剪构图；原始透明件未改，禁止新建重复身份。实际80逻辑像素裁切后帽饰发梢保留，肩部接底。独立drawDialogue例使用测试内存槽17，不是正式slot登记。",
+  "receipt": [
+    {
+      "id": "farmer",
+      "name": "农夫·赫克",
+      "source": "art-source/chapter-one/D14-D15/source/farmer-portrait.png",
+      "sourceSha256": "eccc67248334d20cbb5da84240b317a328bff1b1d8395091fb51cb76ba968692",
+      "framing": {
+        "x": 63,
+        "y": 0,
+        "width": 386,
+        "height": 386
+      },
+      "packed": "portraits/farmer-headshoulder.png",
+      "packedSha256": "a69209f169e2f9f3cd49a6070dfd6ccaf16769da89a3479054cd838e8bacae0b",
+      "sourceBBox": [
+        69,
+        17,
+        442,
+        481
+      ],
+      "packedBBox": [
+        7,
+        22,
+        503,
+        512
+      ],
+      "oldNative80": "aa7da83b2f2bfbbcac8405ca02a344003128a6c42409ba0a48e155e9890d7ea0",
+      "newNative80": "6b5acc971454e974765fddef4021bcbf6cec4f9b0a98f3e35f9573dcefddd748",
+      "logicalDialogueProof": "farmer-native.png",
+      "registryChanged": false
+    },
+    {
+      "id": "town_child",
+      "name": "镇中儿童·小洛",
+      "source": "art-source/chapter-one/D14-D15/source/child-portrait.png",
+      "sourceSha256": "b8eeaed33a1f7635ec185414617d2f01e363d2cff22e27188f243284fc684624",
+      "framing": {
+        "x": 74,
+        "y": 0,
+        "width": 364,
+        "height": 364
+      },
+      "packed": "portraits/town_child-headshoulder.png",
+      "packedSha256": "6d7698305c64245aed92cb3d4f998eab73db6193a07a185a6fc77d973fb599ed",
+      "sourceBBox": [
+        113,
+        17,
+        398,
+        512
+      ],
+      "packedBBox": [
+        55,
+        23,
+        456,
+        512
+      ],
+      "oldNative80": "524f5e420e5e95838e9a033552089816c782237955b38862b44ee5b749918463",
+      "newNative80": "951fae24b27669684d5105b41af82f865c6a2a6957970f504f1813cfbe4f25b1",
+      "logicalDialogueProof": "town_child-native.png",
+      "registryChanged": false
+    },
+    {
+      "id": "lake_watcher",
+      "name": "晒网人·缇雅",
+      "source": "art-source/chapter-one/D17/source/tia-portrait.png",
+      "sourceSha256": "abc025c83a719774ad797b97444210789b6d66984c3ed5851ded30104ee94a22",
+      "framing": {
+        "x": 82,
+        "y": 0,
+        "width": 348,
+        "height": 348
+      },
+      "packed": "portraits/lake_watcher-headshoulder.png",
+      "packedSha256": "498402108d9109ee8c3c4c27ec092948e4e8d3e0091671e2782dd25879c7f039",
+      "sourceBBox": [
+        122,
+        11,
+        391,
+        503
+      ],
+      "packedBBox": [
+        58,
+        16,
+        455,
+        512
+      ],
+      "oldNative80": "bb38c6cfa1a1fdf3995c0264a2af8d3caffd9871d0e0b35261745613c175754c",
+      "newNative80": "51fc0409316c236ece0bc3727ce1174ecc6c3799167e3d140b9ab23f2e7df2fc",
+      "logicalDialogueProof": "lake_watcher-native.png",
+      "registryChanged": false
+    },
+    {
+      "id": "traveler_forest",
+      "name": "旅人·梵恩",
+      "source": "art-source/chapter-one/D18/source/vann-portrait.png",
+      "sourceSha256": "8424abbc2d4c1e76c4ee43614f93bff3e6591150f19895c3dec03b11a88ffbf2",
+      "framing": {
+        "x": 57,
+        "y": 0,
+        "width": 398,
+        "height": 398
+      },
+      "packed": "portraits/traveler_forest-headshoulder.png",
+      "packedSha256": "94999a55e5c0b34c3544a4116236db8417cc1bad4034ae2c8eca247fd06a4e9a",
+      "sourceBBox": [
+        75,
+        13,
+        436,
+        505
+      ],
+      "packedBBox": [
+        23,
+        16,
+        488,
+        512
+      ],
+      "oldNative80": "2b7929d8906eded6dcb2ab897b4f5f381a4b1269b023adec7aef38b3cb1daad1",
+      "newNative80": "5a26f81c4e0ca7203e5891231dac16f7625dae5884448e293faf14ca4a7735b2",
+      "logicalDialogueProof": "traveler_forest-native.png",
+      "registryChanged": false
+    },
+    {
+      "id": "forest_hunter",
+      "name": "猎人·洛奎",
+      "source": "art-source/chapter-one/D19/source/hunter-portrait.png",
+      "sourceSha256": "1d205cebe71546428b55fdae459f1c4ac604d6aa1f56a4d76ba1389cfc6ccfc6",
+      "framing": {
+        "x": 87,
+        "y": 0,
+        "width": 338,
+        "height": 338
+      },
+      "packed": "portraits/forest_hunter-headshoulder.png",
+      "packedSha256": "4678fb9a56decba6608a9ce550d165e6396018be149b7fd66d22bda73afd67fe",
+      "sourceBBox": [
+        135,
+        13,
+        377,
+        500
+      ],
+      "packedBBox": [
+        73,
+        20,
+        440,
+        512
+      ],
+      "oldNative80": "a248fc51585fa99ab9515ca79dd0cb0c6fc78fe0aa70a3ecd431a66fd5d84fea",
+      "newNative80": "9af15dec0013e21fbdd35acfa0604a1dc9764c213d975694cd00c04275b23511",
+      "logicalDialogueProof": "forest_hunter-native.png",
+      "registryChanged": false
+    },
+    {
+      "id": "ruins_scholar",
+      "name": "遗迹调查员·伊芙琳",
+      "source": "art-source/chapter-one/D20/source/scholar-portrait.png",
+      "sourceSha256": "49e413a24e66bbbd70696c929c60549b70c8067a7a2f2943ab4527ee39b1a4af",
+      "framing": {
+        "x": 68,
+        "y": 0,
+        "width": 376,
+        "height": 376
+      },
+      "packed": "portraits/ruins_scholar-headshoulder.png",
+      "packedSha256": "904795a4d3f1f7b11c491a97804665ba1bb5e9cd5ad519dbf88c8c43454564a4",
+      "sourceBBox": [
+        107,
+        12,
+        404,
+        499
+      ],
+      "packedBBox": [
+        53,
+        16,
+        458,
+        512
+      ],
+      "oldNative80": "26852b4acd782a0d83f24b9473afa78c41dac4f4db999096131f0171fce3a052",
+      "newNative80": "49bb9df5b8d55b6c784b975f4727f85d7c9bdbb1fa099524de6d57526a50a1d8",
+      "logicalDialogueProof": "ruins_scholar-native.png",
+      "registryChanged": false
+    }
+  ]
+}

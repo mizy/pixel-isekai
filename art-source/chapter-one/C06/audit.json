@@ -1,0 +1,63 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "originalReceipt": "art-source/exploration/lake-moon-watch-20261231/receipt.json",
+  "day": {
+    "width": 844,
+    "height": 390,
+    "hour": 8,
+    "stage": 4,
+    "initial": {
+      "herb": 0,
+      "potion": 3,
+      "gel": 0,
+      "ear": 0,
+      "coin": 20,
+      "ink": 0,
+      "scroll": 0,
+      "crown": 0
+    },
+    "final": {
+      "herb": 1,
+      "potion": 2,
+      "gel": 0,
+      "ear": 0,
+      "coin": 22,
+      "ink": 1,
+      "scroll": 0,
+      "crown": 0
+    },
+    "actualFishingOpened": true,
+    "passed": true,
+    "minHp": 44
+  },
+  "originalData": {
+    "id": "fishing_lake",
+    "tx": 202,
+    "tz": 66,
+    "reward": {
+      "coin": 2
+    },
+    "repeatReward": {
+      "herb": 1
+    },
+    "cooldownHours": 2,
+    "before": [
+      "我是缇雅。村里的人常把晾好的鱼分成两份，自己留一份，另一份给还没回岸的船。",
+      "村东的归舟石留着船的记号，西北旧栈桥还可以钓鱼。如果不想赶路，就在那里坐一会儿。",
+      "村外草地和湖岸都有魔物巡游。去旧栈桥前备好药，受追击就先回村口；不必把所有发现一次做完。",
+      "那条月光路不是普通的木桥。第一夜起，每三夜月圆，二十点后直到次日五点才出现。现在水上没路，别踩进去。"
+    ],
+    "after": [
+      "我是缇雅。村里的人常把晾好的鱼分成两份，自己留一份，另一份给还没回岸的船。",
+      "你在西北旧栈桥试过那根鱼竿。村东的归舟石还记着船回来时该补的那道墨。",
+      "村外草地和湖岸都有魔物巡游。去旧栈桥前备好药，受追击就先回村口；不必把所有发现一次做完。",
+      "那条月光路不是普通的木桥。第一夜起，每三夜月圆，二十点后直到次日五点才出现。现在水上没路，别踩进去。"
+    ]
+  },
+  "routeSamples": 33,
+  "originalTests": {
+    "pass": 8,
+    "fail": 0
+  },
+  "scope": "preserved original actual day evidence plus unchanged current targeted test suite; new line only, not integrated"
+}

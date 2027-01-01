@@ -1,0 +1,17 @@
+{
+  "start": "offer",
+  "minStage": 3,
+  "labels": {
+    "accept": "接下巴洛的委托",
+    "target_defeated": "确认已击败指定原野猪（审样）",
+    "report": "回到巴洛处确认报告",
+    "revisit": "回访巴洛"
+  },
+  "steps": [
+    {"id":"offer","actor":"balo","motion":"talk","text":"进货车经过东南商路时，一头棘背野猪从林边猛冲过来，撞歪了车轮。我不敢再把货往那边送。你愿意帮忙清理那头吗？我的货摊照常开着。","next":{"accept":"hunt"}},
+    {"id":"hunt","actor":"balo","text":"去东南商路的林边找那头棘背野猪。别追进别的林地，也别让其他野猪的击败记录混进来。没遇到它就先回来，或等它按照原规则重新出现。","next":{"target_defeated":"report_ready"}},
+    {"id":"report_ready","actor":"balo","motion":"talk","text":"原商路那头野猪已经被击败。回到巴洛的货摊，向他报告这一次委托的结果。原本的主线清剿与掉落仍按原规则。","next":{"report":"returned"}},
+    {"id":"returned","actor":"balo","motion":"talk","text":"谢啦！这回我能把货车修好再上路。下次路过记得进摊看看，旧账就别再结一次了。","next":{"revisit":"closed"}},
+    {"id":"closed","actor":"balo","motion":"talk","text":"车轮修好了。商路仍有魔物，出门别忘了带药。不过这次委托已经结清，我们还是照常交易。","next":{},"complete":true}
+  ]
+}

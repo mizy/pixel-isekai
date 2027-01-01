@@ -1,0 +1,542 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "actor": {
+    "id": "aila",
+    "name": "觉醒者·艾拉",
+    "sprite": "awakened",
+    "portrait": 6,
+    "tx": 74,
+    "tz": 71.7,
+    "wander": false,
+    "range": 0,
+    "speed": 0
+  },
+  "target": {
+    "id": "stele",
+    "tx": 72,
+    "tz": 68
+  },
+  "interactionContract": {
+    "id": "stele",
+    "completedInteraction": true,
+    "afterAccepted": true,
+    "area": "world",
+    "rewriteUnlocked": true
+  },
+  "collisionRadius": 5,
+  "staticRoute": {
+    "start": [
+      74,
+      72
+    ],
+    "goal": [
+      72,
+      69
+    ],
+    "pos": [
+      72,
+      68
+    ],
+    "cells": [
+      [
+        74,
+        72
+      ],
+      [
+        73,
+        72
+      ],
+      [
+        72,
+        72
+      ],
+      [
+        72,
+        71
+      ],
+      [
+        72,
+        70
+      ],
+      [
+        72,
+        69
+      ]
+    ],
+    "bounds": {
+      "x": 70,
+      "z": 66,
+      "w": 7,
+      "h": 9
+    },
+    "terrain": [
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": true
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 3,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        },
+        {
+          "t": 4,
+          "b": false
+        }
+      ],
+      [
+        {
+          "t": 0,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        },
+        {
+          "t": 16,
+          "b": false
+        }
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "from": "offer",
+      "event": "accept",
+      "to": "offer",
+      "accepted": false,
+      "completed": false,
+      "stage": 5
+    },
+    {
+      "from": "offer",
+      "event": "inspect_target",
+      "to": "offer",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "offer",
+      "event": "report",
+      "to": "offer",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "offer",
+      "event": "accept",
+      "to": "inspect",
+      "accepted": true,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "report",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "unmatched",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "unmatched",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "unmatched",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "unmatched",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "unmatched",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "cancel",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "player_died",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "inspect",
+      "event": "inspect_target",
+      "to": "inspect",
+      "accepted": false,
+      "completed": false,
+      "stage": 5
+    },
+    {
+      "from": "inspect",
+      "event": "inspect_target",
+      "to": "report_ready",
+      "accepted": true,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "report_ready",
+      "event": "inspect_target",
+      "to": "report_ready",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "report_ready",
+      "event": "report",
+      "to": "report_ready",
+      "accepted": false,
+      "completed": false,
+      "stage": 5
+    },
+    {
+      "from": "report_ready",
+      "event": "report",
+      "to": "returned",
+      "accepted": true,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "returned",
+      "event": "report",
+      "to": "returned",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "returned",
+      "event": "revisit",
+      "to": "closed",
+      "accepted": true,
+      "completed": true,
+      "stage": 6
+    },
+    {
+      "from": "closed",
+      "event": "accept",
+      "to": "closed",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "closed",
+      "event": "inspect_target",
+      "to": "closed",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "closed",
+      "event": "report",
+      "to": "closed",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    },
+    {
+      "from": "closed",
+      "event": "revisit",
+      "to": "closed",
+      "accepted": false,
+      "completed": false,
+      "stage": 6
+    }
+  ],
+  "sourceHashes": {
+    "src/quests/steps.ts": "c7c8681877288faf1e426c373442d588580d788a6187e71076a9fe45d9f42c16",
+    "src/world/generation/spawns.ts": "a97db67081bdb24aa911032cffb39aa0a28cae7c37487d7e93306b2e19a4cd0a",
+    "src/data/maps/places.ts": "c0f57b8d5004c4ec6d91b1d6b7c759cbd965b9299e0ce0557cf7be9ec0a0f823",
+    "src/data/maps/discoveries.ts": "cc702fafc52ab906f1941c2991ca1d561f6242eda7c38c35bde0e5cca4389797",
+    "src/dialogue/town.ts": "5d821ffac27fd20789faa7b2bf81f84cff5928d6ad30f8c5a92a75c62a95c43a",
+    "src/application/sessions/townDialogue.ts": "5022030b481cb428572e43c0afc2fd051fb4dcea907f547e4df52a5a4f6e0914",
+    "src/application/sessions/landmarkInteraction.ts": "b7b74bcf49fa21864d521947b51918e8275a154fad227ec9966ed73d2dfb963b",
+    "src/application/sessions/exploration.ts": "5042cdbd35e9439f1b2e1e38d9ef640f82cfc78d6a9d4cd4c12d53a20b8ab9c6"
+  },
+  "scope": "Static original world + real sideRoute graph; no live gameplay, no game state changes. Binding only from completed original interaction after acceptance. Prior POI reward, main quest, shop and healing unchanged."
+}

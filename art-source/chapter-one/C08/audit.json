@@ -1,0 +1,2563 @@
+{
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "sourceHashes": {
+    "src/story/patrol.ts": "7c286f75516f20abef38097331c0af3fc86252a3d51c8d63cecc3c2933e98b72",
+    "src/quests/patrol.ts": "a9152b25067a31c08c798bc89d149f407614535a20b6c7d0aeb9a9fdcb7159e3",
+    "src/dialogue/town.ts": "5d821ffac27fd20789faa7b2bf81f84cff5928d6ad30f8c5a92a75c62a95c43a",
+    "src/application/sessions/townDialogue.ts": "5022030b481cb428572e43c0afc2fd051fb4dcea907f547e4df52a5a4f6e0914",
+    "src/data/buildings/anchors.ts": "6ad1ce57705593adef9e3568be32eb18e286924f475747e5ef2d4c123657ff12"
+  },
+  "roland": {
+    "id": "roland",
+    "name": "卫兵·罗兰",
+    "sprite": "guard",
+    "portrait": 2,
+    "tx": 161,
+    "tz": 155.5,
+    "wander": false,
+    "range": 0,
+    "speed": 0,
+    "x": 2584,
+    "y": 2496
+  },
+  "mira": {
+    "id": "mira",
+    "name": "接待员·米拉",
+    "sprite": "mira",
+    "portrait": 8,
+    "tx": 154,
+    "tz": 155.2,
+    "wander": false,
+    "range": 0,
+    "speed": 0,
+    "x": 2472,
+    "y": 2491.2
+  },
+  "anchors": [
+    {
+      "id": "camp",
+      "name": "森林营地",
+      "tx": 272,
+      "tz": 200,
+      "x": 4360,
+      "y": 3208
+    },
+    {
+      "id": "pond",
+      "name": "月影池塘岸",
+      "tx": 188,
+      "tz": 70,
+      "x": 3016,
+      "y": 1128
+    },
+    {
+      "id": "ruins",
+      "name": "西北遗迹",
+      "tx": 82,
+      "tz": 76,
+      "x": 1320,
+      "y": 1224
+    },
+    {
+      "id": "gate",
+      "name": "腐朽地牢门前",
+      "tx": 324.6,
+      "tz": 159.6,
+      "x": 5201.6,
+      "y": 2561.6
+    }
+  ],
+  "reward": 2,
+  "rows": [
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 0,
+      "captured": [],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 1,
+      "captured": [
+        "camp"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 2,
+      "captured": [
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 3,
+      "captured": [
+        "camp",
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 4,
+      "captured": [
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 5,
+      "captured": [
+        "camp",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 6,
+      "captured": [
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 7,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 8,
+      "captured": [
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 9,
+      "captured": [
+        "camp",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 10,
+      "captured": [
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 11,
+      "captured": [
+        "camp",
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 12,
+      "captured": [
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 13,
+      "captured": [
+        "camp",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 14,
+      "captured": [
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": false,
+      "mask": 15,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 0,
+      "captured": [],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 1,
+      "captured": [
+        "camp"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 2,
+      "captured": [
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 3,
+      "captured": [
+        "camp",
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 4,
+      "captured": [
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 5,
+      "captured": [
+        "camp",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 6,
+      "captured": [
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 7,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 8,
+      "captured": [
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 9,
+      "captured": [
+        "camp",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 10,
+      "captured": [
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 11,
+      "captured": [
+        "camp",
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 12,
+      "captured": [
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 13,
+      "captured": [
+        "camp",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 14,
+      "captured": [
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 9,
+      "ep": false,
+      "rewarded": true,
+      "mask": 15,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "地牢里的震动传遍了全镇。昨晚大家好像都没被「重置」……去西/北世界边缘的裂隙，把最后一笔落下吧。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 0,
+      "captured": [],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 1,
+      "captured": [
+        "camp"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 2,
+      "captured": [
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 3,
+      "captured": [
+        "camp",
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 4,
+      "captured": [
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 5,
+      "captured": [
+        "camp",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 6,
+      "captured": [
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 7,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 8,
+      "captured": [
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 9,
+      "captured": [
+        "camp",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 10,
+      "captured": [
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 11,
+      "captured": [
+        "camp",
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 12,
+      "captured": [
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 13,
+      "captured": [
+        "camp",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 14,
+      "captured": [
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": false,
+      "mask": 15,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 0,
+      "captured": [],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 1,
+      "captured": [
+        "camp"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 2,
+      "captured": [
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 3,
+      "captured": [
+        "camp",
+        "pond"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 4,
+      "captured": [
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 5,
+      "captured": [
+        "camp",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 6,
+      "captured": [
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 7,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 8,
+      "captured": [
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 9,
+      "captured": [
+        "camp",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 10,
+      "captured": [
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 11,
+      "captured": [
+        "camp",
+        "pond",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 12,
+      "captured": [
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 13,
+      "captured": [
+        "camp",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 14,
+      "captured": [
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": false,
+      "rewarded": true,
+      "mask": 15,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "locked",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": null
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 0,
+      "captured": [],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 0/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 0/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 0/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有4处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 1,
+      "captured": [
+        "camp"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 1/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 1/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 1/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有3处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 2,
+      "captured": [
+        "pond"
+      ],
+      "status": "active",
+      "target": {
+        "x": 1320,
+        "y": 1224,
+        "label": "西北遗迹"
+      },
+      "guide": {
+        "title": "巡守委托 · 1/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "西北遗迹 · 西北112格"
+        ],
+        "progress": "已落墨 1/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 1/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有3处墨锚没有同时落墨；原指引会指出最近的西北遗迹。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 3,
+      "captured": [
+        "camp",
+        "pond"
+      ],
+      "status": "active",
+      "target": {
+        "x": 1320,
+        "y": 1224,
+        "label": "西北遗迹"
+      },
+      "guide": {
+        "title": "巡守委托 · 2/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "西北遗迹 · 西北112格"
+        ],
+        "progress": "已落墨 2/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 2/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有2处墨锚没有同时落墨；原指引会指出最近的西北遗迹。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 4,
+      "captured": [
+        "ruins"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 1/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 1/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 1/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有3处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 5,
+      "captured": [
+        "camp",
+        "ruins"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 2/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 2/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 2/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有2处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 6,
+      "captured": [
+        "pond",
+        "ruins"
+      ],
+      "status": "active",
+      "target": {
+        "x": 4360,
+        "y": 3208,
+        "label": "森林营地"
+      },
+      "guide": {
+        "title": "巡守委托 · 2/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "森林营地 · 东120格"
+        ],
+        "progress": "已落墨 2/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 2/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有2处墨锚没有同时落墨；原指引会指出最近的森林营地。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 7,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins"
+      ],
+      "status": "active",
+      "target": {
+        "x": 5201.6,
+        "y": 2561.6,
+        "label": "腐朽地牢门前"
+      },
+      "guide": {
+        "title": "巡守委托 · 3/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "腐朽地牢门前 · 东164格"
+        ],
+        "progress": "已落墨 3/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 3/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有1处墨锚没有同时落墨；原指引会指出最近的腐朽地牢门前。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 8,
+      "captured": [
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 1/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 1/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 1/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有3处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 9,
+      "captured": [
+        "camp",
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 2/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 2/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 2/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有2处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 10,
+      "captured": [
+        "pond",
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 1320,
+        "y": 1224,
+        "label": "西北遗迹"
+      },
+      "guide": {
+        "title": "巡守委托 · 2/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "西北遗迹 · 西北112格"
+        ],
+        "progress": "已落墨 2/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 2/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有2处墨锚没有同时落墨；原指引会指出最近的西北遗迹。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 11,
+      "captured": [
+        "camp",
+        "pond",
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 1320,
+        "y": 1224,
+        "label": "西北遗迹"
+      },
+      "guide": {
+        "title": "巡守委托 · 3/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "西北遗迹 · 西北112格"
+        ],
+        "progress": "已落墨 3/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 3/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有1处墨锚没有同时落墨；原指引会指出最近的西北遗迹。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 12,
+      "captured": [
+        "ruins",
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 2/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 2/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 2/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有2处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 13,
+      "captured": [
+        "camp",
+        "ruins",
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 3016,
+        "y": 1128,
+        "label": "月影池塘岸"
+      },
+      "guide": {
+        "title": "巡守委托 · 3/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "月影池塘岸 · 北90格"
+        ],
+        "progress": "已落墨 3/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 3/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有1处墨锚没有同时落墨；原指引会指出最近的月影池塘岸。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 14,
+      "captured": [
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "active",
+      "target": {
+        "x": 4360,
+        "y": 3208,
+        "label": "森林营地"
+      },
+      "guide": {
+        "title": "巡守委托 · 3/4",
+        "lines": [
+          "可选 · 四锚落墨，回米拉领 2 技能点。",
+          "森林营地 · 东120格"
+        ],
+        "progress": "已落墨 3/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "还有一件可选的巡守委托：同时为四处墨锚落墨（当前 3/4），让每条路都有落脚点。",
+        "占齐后回来找我，领 2 技能点。你可以自由探索，也可以不接；想翻阅第二页，也可独立从镇东北星界传送门出发。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "公会有一件可选巡守。还有1处墨锚没有同时落墨；原指引会指出最近的森林营地。不必为了这件事推迟你的旅程。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": false,
+      "mask": 15,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "ready",
+      "target": {
+        "x": 2472,
+        "y": 2491.2,
+        "label": "公会米拉"
+      },
+      "guide": {
+        "title": "巡守委托 · 4/4",
+        "lines": [
+          "可选委托完成 · 回米拉领 2 技能点。",
+          "公会米拉 · 西7格"
+        ],
+        "progress": "已落墨 4/4"
+      },
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四处墨锚都亮了！这是巡守委托的报酬：2 技能点。"
+      ],
+      "originalMiraAfter": "claimAnchorPatrol",
+      "candidateLine": "四处墨锚已经同时亮了。去公会找米拉回报；路上若失守一处，就先恢复它再回来。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 0,
+      "captured": [],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 1,
+      "captured": [
+        "camp"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 2,
+      "captured": [
+        "pond"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 3,
+      "captured": [
+        "camp",
+        "pond"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 4,
+      "captured": [
+        "ruins"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 5,
+      "captured": [
+        "camp",
+        "ruins"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 6,
+      "captured": [
+        "pond",
+        "ruins"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 7,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 8,
+      "captured": [
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 9,
+      "captured": [
+        "camp",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 10,
+      "captured": [
+        "pond",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 11,
+      "captured": [
+        "camp",
+        "pond",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 12,
+      "captured": [
+        "ruins",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 13,
+      "captured": [
+        "camp",
+        "ruins",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 14,
+      "captured": [
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    },
+    {
+      "stage": 10,
+      "ep": true,
+      "rewarded": true,
+      "mask": 15,
+      "captured": [
+        "camp",
+        "pond",
+        "ruins",
+        "gate"
+      ],
+      "status": "rewarded",
+      "target": null,
+      "guide": null,
+      "originalRoland": [
+        "夜里魔法灯会亮起来，萤火从森林飘进来。可别在没准备好时走太远，世界边缘是还没加载的空白。",
+        "平时直接跑，按住 Shift 可以慢走。受伤后按 H 喝回复药水。镇上的喷泉也能让你恢复精神。",
+        "墨锚的守卫我见过，块头不大但成群。清完再落墨。",
+        "昨晚我巡夜走了一条从没走过的路，居然没被什么拉回原地。……奇怪，但不坏。"
+      ],
+      "originalMira": [
+        "第一页收笔了，画布还在长——镇子不再重置，可你在镇上走动时它仍在慢慢铺开。",
+        "……你把这页继续养着了。镇上的钟，今天第一次走到了新的刻度。",
+        "四锚巡守委托已结清。就算日后有墨锚被擦除，也不用再领一次报酬。"
+      ],
+      "originalMiraAfter": null,
+      "candidateLine": "那项巡守已经结清。即使日后墨锚失守，也不用重复领取；路上仍要留心魔物。"
+    }
+  ],
+  "scope": "Actual original status+guide+dialogue functions; optional candidate line only, not integrated, not real gameplay walkthrough."
+}

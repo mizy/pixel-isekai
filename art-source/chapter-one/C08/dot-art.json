@@ -1,0 +1,29 @@
+{
+  "task": "C08",
+  "id": "anchor_patrol",
+  "source": "existing anchorPatrolStatus, anchorPatrol, planTownDialogue, 4 real world anchors and original Mira reward @044b3a3",
+  "pose": "optional read-only Roland guidance; original quest intact, no new implementation",
+  "screens": {
+    "844x390": "evidence-ready-844x390.png",
+    "568x320": "evidence-active-568x320.png"
+  },
+  "assets": [
+    "README.md",
+    "audit.json",
+    "audit.mjs",
+    "browser-check.cjs",
+    "browser-check.json",
+    "dialogue-candidate.json",
+    "evidence-active-568x320.png",
+    "evidence-active-844x390.png",
+    "evidence-locked-568x320.png",
+    "evidence-locked-844x390.png",
+    "evidence-ready-568x320.png",
+    "evidence-ready-844x390.png",
+    "evidence-rewarded-568x320.png",
+    "evidence-rewarded-844x390.png",
+    "make-review.mjs",
+    "original-tests.log",
+    "review.html"
+  ]
+}
