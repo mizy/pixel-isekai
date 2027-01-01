@@ -1,0 +1,50 @@
+{
+  "factory": [
+    {
+      "run": "candidate/A-arpg-loot-vfx-atoms/skill/flame-impact/arpg-loot-v1",
+      "animation": true,
+      "combination": true
+    },
+    {
+      "run": "candidate/A-arpg-loot-vfx-atoms/skill/arcane-charge/arpg-loot-v1",
+      "animation": true,
+      "combination": true
+    },
+    {
+      "run": "candidate/A-arpg-loot-vfx-atoms/skill/frost-boundary/arpg-loot-v1",
+      "animation": true,
+      "combination": true
+    },
+    {
+      "run": "candidate/A-arpg-loot-vfx-atoms/skill/legend-loot/arpg-loot-v1",
+      "animation": true,
+      "combination": true
+    }
+  ],
+  "offline": [
+    {
+      "width": 1100,
+      "items": 4,
+      "combination": true,
+      "zoom": true,
+      "playback": true,
+      "slow": true,
+      "contextBackground": true,
+      "anchor": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 390,
+      "items": 4,
+      "combination": true,
+      "zoom": true,
+      "playback": true,
+      "slow": true,
+      "contextBackground": true,
+      "anchor": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}
