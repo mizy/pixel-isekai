@@ -2,20 +2,238 @@
   "schema": "atom-semantic-contracts-v1",
   "source": "Existing native body and expression anchors; no reference art library",
   "state": "candidate: standard approval and directional landmarks still required",
-  "referenceHosts": ["male", "female"],
+  "referenceHosts": [
+    "male",
+    "female"
+  ],
   "regions": {
-    "front": { "source": "face-expressions.parts", "normalized": 200, "supportMinPercent": 80 },
-    "otherDirections": { "status": "pending", "reason": "front landmark coordinates must not be mirrored onto an unrelated authored side view" }
+    "front": {
+      "source": "face-expressions.parts",
+      "normalized": 200,
+      "supportMinPercent": 80
+    },
+    "otherDirections": {
+      "status": "pending",
+      "reason": "front landmark coordinates must not be mirrored onto an unrelated authored side view"
+    }
   },
   "pairedFront": [
     {
       "target": "hair/dot-rosa-hair",
       "actor": "rosa",
       "face": "dot-rosa-face",
-      "regions": { "leftEye": [0.305, 0.596, 0.13, 0.09], "rightEye": [0.714, 0.596, 0.13, 0.09], "mouth": [0.5, 0.84, 0.11, 0.035] },
+      "regions": {
+        "leftEye": [
+          0.305,
+          0.596,
+          0.13,
+          0.09
+        ],
+        "rightEye": [
+          0.714,
+          0.596,
+          0.13,
+          0.09
+        ],
+        "mouth": [
+          0.5,
+          0.84,
+          0.11,
+          0.035
+        ]
+      },
       "visibilityMaxOccludedPercent": 10,
       "rule": "The owner explicitly asked to clear this normal forward-facing hair from the eyes. Threshold is the targeted before/after pilot, not approval of the complete asset or other styles.",
-      "negative": { "hairBox": [-146.625, -319, 293.25, 276.25] }
+      "negative": {
+        "hairBox": [
+          -146.625,
+          -319,
+          293.25,
+          276.25
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-farmer-hair",
+      "actor": "farmer",
+      "face": "dot-farmer-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.325,
+          0.53,
+          0.105,
+          0.065
+        ],
+        "rightEye": [
+          0.675,
+          0.53,
+          0.105,
+          0.065
+        ],
+        "mouth": [
+          0.5,
+          0.765,
+          0.155,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Tom hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -114.64539179999998,
+          -255.17241,
+          235.32525359999997,
+          272.055914
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-forest_hunter-hair",
+      "actor": "forest_hunter",
+      "face": "dot-forest_hunter-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.325,
+          0.545,
+          0.11,
+          0.05
+        ],
+        "rightEye": [
+          0.685,
+          0.545,
+          0.11,
+          0.05
+        ],
+        "mouth": [
+          0.495,
+          0.79,
+          0.12,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Tom hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -113.047349,
+          -255.17241,
+          232.129188,
+          300.3404584
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-ranger-hair",
+      "actor": "ranger",
+      "face": "dot-ranger-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.325,
+          0.59,
+          0.11,
+          0.07
+        ],
+        "rightEye": [
+          0.675,
+          0.59,
+          0.11,
+          0.07
+        ],
+        "mouth": [
+          0.5,
+          0.825,
+          0.105,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Tom hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -113.1353632,
+          -255.17241,
+          232.30520639999997,
+          285.5622408
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-tom-hair",
+      "actor": "tom",
+      "face": "dot-tom-face",
+      "omitSlots": [
+        "hat"
+      ],
+      "regions": {
+        "leftEye": [
+          0.325,
+          0.6,
+          0.11,
+          0.075
+        ],
+        "rightEye": [
+          0.68,
+          0.6,
+          0.11,
+          0.075
+        ],
+        "mouth": [
+          0.5,
+          0.81,
+          0.115,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Tom hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -124.4154578,
+          -255.17241,
+          254.8654056,
+          301.9251032
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-bain-hair",
+      "actor": "bain",
+      "face": "dot-bain-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.335,
+          0.59,
+          0.105,
+          0.065
+        ],
+        "rightEye": [
+          0.675,
+          0.59,
+          0.105,
+          0.065
+        ],
+        "mouth": [
+          0.505,
+          0.815,
+          0.115,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Tom hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -109.32758419999999,
+          -255.17241,
+          224.68965839999998,
+          240.343928
+        ]
+      }
     }
   ]
 }

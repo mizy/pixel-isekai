@@ -247,7 +247,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
         for (const item of semantic.pairedFront.filter(x=>x.target===target)) {
           const cell=+Object.keys(lib.cells).find(k=>lib.cells[k].id===item.actor);
           if(!Number.isFinite(cell)) { pending.push({sample:item.actor,reason:'host missing'}); continue; }
-          const paired={...lib.cells[cell].slots,face:item.face,[slot]:id};
+          const paired={...lib.cells[cell].slots,face:item.face,[slot]:id};for(const k of item.omitSlots??[])delete paired[k];
           await lib.prepare(paired);
           const result=visibility(sample(cell,paired,0,null,zoom),item.regions,[slot]);
           const score=visibilityMeasures(result,item.actor+'/paired/down',{enforce:true,eyeLimit:item.visibilityMaxOccludedPercent});

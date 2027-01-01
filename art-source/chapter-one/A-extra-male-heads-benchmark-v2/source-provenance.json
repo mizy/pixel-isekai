@@ -1,0 +1,762 @@
+[
+  {
+    "actor": "farmer",
+    "source": "source/farmer.png",
+    "sourceHash": "40b1816018e562417b0a1f478f5d9fd667a411f29aa0e587902b3a9f137865d6",
+    "sourcePixels": [
+      2172,
+      724
+    ],
+    "rowSplit": 345,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            296,
+            314
+          ],
+          "cropCell": [
+            0,
+            0,
+            434,
+            345
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            336,
+            304
+          ],
+          "cropCell": [
+            0,
+            345,
+            434,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            270,
+            314
+          ],
+          "cropCell": [
+            434,
+            0,
+            869,
+            345
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            320,
+            305
+          ],
+          "cropCell": [
+            434,
+            345,
+            869,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            292,
+            315
+          ],
+          "cropCell": [
+            869,
+            0,
+            1303,
+            345
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            316,
+            299
+          ],
+          "cropCell": [
+            869,
+            345,
+            1303,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            280,
+            312
+          ],
+          "cropCell": [
+            1303,
+            0,
+            1738,
+            345
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            318,
+            305
+          ],
+          "cropCell": [
+            1303,
+            345,
+            1738,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            299,
+            310
+          ],
+          "cropCell": [
+            1738,
+            0,
+            2172,
+            345
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            328,
+            305
+          ],
+          "cropCell": [
+            1738,
+            345,
+            2172,
+            724
+          ],
+          "upscaled": false
+        }
+      }
+    }
+  },
+  {
+    "actor": "forest_hunter",
+    "source": "source/forest_hunter.png",
+    "sourceHash": "885d70884053b0671445b2de714c5229f086304ff394438a20962034865e8f99",
+    "sourcePixels": [
+      2166,
+      726
+    ],
+    "rowSplit": 354,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            284,
+            332
+          ],
+          "cropCell": [
+            0,
+            0,
+            433,
+            354
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            318,
+            322
+          ],
+          "cropCell": [
+            0,
+            354,
+            433,
+            726
+          ],
+          "upscaled": false
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            284,
+            332
+          ],
+          "cropCell": [
+            433,
+            0,
+            866,
+            354
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            340,
+            325
+          ],
+          "cropCell": [
+            433,
+            354,
+            866,
+            726
+          ],
+          "upscaled": false
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            298,
+            332
+          ],
+          "cropCell": [
+            866,
+            0,
+            1300,
+            354
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            336,
+            324
+          ],
+          "cropCell": [
+            866,
+            354,
+            1300,
+            726
+          ],
+          "upscaled": false
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            284,
+            327
+          ],
+          "cropCell": [
+            1300,
+            0,
+            1733,
+            354
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            329,
+            322
+          ],
+          "cropCell": [
+            1300,
+            354,
+            1733,
+            726
+          ],
+          "upscaled": false
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            284,
+            327
+          ],
+          "cropCell": [
+            1733,
+            0,
+            2166,
+            354
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            327,
+            334
+          ],
+          "cropCell": [
+            1733,
+            354,
+            2166,
+            726
+          ],
+          "upscaled": false
+        }
+      }
+    }
+  },
+  {
+    "actor": "ranger",
+    "source": "source/ranger.png",
+    "sourceHash": "96238e1a28c57cdc336c36a80a4a55106d73808fa0ce4a533d451f87765cc4c0",
+    "sourcePixels": [
+      2172,
+      724
+    ],
+    "rowSplit": 341,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            282,
+            315
+          ],
+          "cropCell": [
+            0,
+            0,
+            434,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            316,
+            304
+          ],
+          "cropCell": [
+            0,
+            341,
+            434,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            272,
+            314
+          ],
+          "cropCell": [
+            434,
+            0,
+            869,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            313,
+            296
+          ],
+          "cropCell": [
+            434,
+            341,
+            869,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            288,
+            314
+          ],
+          "cropCell": [
+            869,
+            0,
+            1303,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            311,
+            297
+          ],
+          "cropCell": [
+            869,
+            341,
+            1303,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            271,
+            314
+          ],
+          "cropCell": [
+            1303,
+            0,
+            1738,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            304,
+            298
+          ],
+          "cropCell": [
+            1303,
+            341,
+            1738,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            285,
+            314
+          ],
+          "cropCell": [
+            1738,
+            0,
+            2172,
+            341
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            316,
+            303
+          ],
+          "cropCell": [
+            1738,
+            341,
+            2172,
+            724
+          ],
+          "upscaled": false
+        }
+      }
+    }
+  },
+  {
+    "actor": "tom",
+    "source": "source/tom.png",
+    "sourceHash": "8fc8a31f889a7fc47384914291912f8998ca3d71a85873252cf9c22f5ccf6f67",
+    "sourcePixels": [
+      2172,
+      724
+    ],
+    "rowSplit": 334,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            279,
+            303
+          ],
+          "cropCell": [
+            0,
+            0,
+            434,
+            334
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            343,
+            318
+          ],
+          "cropCell": [
+            0,
+            334,
+            434,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            269,
+            303
+          ],
+          "cropCell": [
+            434,
+            0,
+            869,
+            334
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            341,
+            317
+          ],
+          "cropCell": [
+            434,
+            334,
+            869,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            284,
+            303
+          ],
+          "cropCell": [
+            869,
+            0,
+            1303,
+            334
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            336,
+            315
+          ],
+          "cropCell": [
+            869,
+            334,
+            1303,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            274,
+            303
+          ],
+          "cropCell": [
+            1303,
+            0,
+            1738,
+            334
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            339,
+            316
+          ],
+          "cropCell": [
+            1303,
+            334,
+            1738,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            285,
+            303
+          ],
+          "cropCell": [
+            1738,
+            0,
+            2172,
+            334
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            343,
+            320
+          ],
+          "cropCell": [
+            1738,
+            334,
+            2172,
+            724
+          ],
+          "upscaled": false
+        }
+      }
+    }
+  },
+  {
+    "actor": "bain",
+    "source": "source/bain.png",
+    "sourceHash": "ac80bc2e508331a039fd6e438fc20c74f1d1d8b57f744cfe6fb8547586d5f31c",
+    "sourcePixels": [
+      2172,
+      724
+    ],
+    "rowSplit": 348,
+    "directions": {
+      "down": {
+        "face": {
+          "sourcePixels": [
+            290,
+            320
+          ],
+          "cropCell": [
+            0,
+            0,
+            434,
+            348
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            307,
+            257
+          ],
+          "cropCell": [
+            0,
+            348,
+            434,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "se": {
+        "face": {
+          "sourcePixels": [
+            276,
+            320
+          ],
+          "cropCell": [
+            434,
+            0,
+            869,
+            348
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            303,
+            282
+          ],
+          "cropCell": [
+            434,
+            348,
+            869,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "right": {
+        "face": {
+          "sourcePixels": [
+            299,
+            320
+          ],
+          "cropCell": [
+            869,
+            0,
+            1303,
+            348
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            298,
+            287
+          ],
+          "cropCell": [
+            869,
+            348,
+            1303,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "ne": {
+        "face": {
+          "sourcePixels": [
+            285,
+            317
+          ],
+          "cropCell": [
+            1303,
+            0,
+            1738,
+            348
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            302,
+            286
+          ],
+          "cropCell": [
+            1303,
+            348,
+            1738,
+            724
+          ],
+          "upscaled": false
+        }
+      },
+      "up": {
+        "face": {
+          "sourcePixels": [
+            291,
+            319
+          ],
+          "cropCell": [
+            1738,
+            0,
+            2172,
+            348
+          ],
+          "upscaled": false
+        },
+        "hair": {
+          "sourcePixels": [
+            305,
+            295
+          ],
+          "cropCell": [
+            1738,
+            348,
+            2172,
+            724
+          ],
+          "upscaled": false
+        }
+      }
+    }
+  }
+]

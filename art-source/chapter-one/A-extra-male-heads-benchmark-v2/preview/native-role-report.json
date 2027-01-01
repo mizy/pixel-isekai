@@ -1,0 +1,1148 @@
+{
+  "actors": [
+    {
+      "id": "farmer",
+      "body": "male",
+      "originalSlots": {
+        "hair": "umber",
+        "coat": "dot-farmer-coat",
+        "skirt": "dot-farmer-skirt",
+        "socks": "dot-farmer-socks",
+        "shoes": "dot-farmer-shoes"
+      },
+      "candidateSlots": {
+        "hair": "dot-farmer-hair",
+        "coat": "dot-farmer-coat",
+        "skirt": "dot-farmer-skirt",
+        "socks": "dot-farmer-socks",
+        "shoes": "dot-farmer-shoes",
+        "face": "dot-farmer-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    },
+    {
+      "id": "forest_hunter",
+      "body": "sturdy",
+      "originalSlots": {
+        "hair": "forest",
+        "coat": "dot-forest_hunter-coat",
+        "skirt": "dot-forest_hunter-skirt",
+        "socks": "dot-forest_hunter-socks",
+        "shoes": "dot-forest_hunter-shoes"
+      },
+      "candidateSlots": {
+        "hair": "dot-forest_hunter-hair",
+        "coat": "dot-forest_hunter-coat",
+        "skirt": "dot-forest_hunter-skirt",
+        "socks": "dot-forest_hunter-socks",
+        "shoes": "dot-forest_hunter-shoes",
+        "face": "dot-forest_hunter-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "body": "male",
+      "originalSlots": {
+        "hair": "navy",
+        "coat": "dot-ranger-coat",
+        "skirt": "dot-ranger-skirt",
+        "socks": "dot-ranger-socks",
+        "shoes": "dot-ranger-shoes"
+      },
+      "candidateSlots": {
+        "hair": "dot-ranger-hair",
+        "coat": "dot-ranger-coat",
+        "skirt": "dot-ranger-skirt",
+        "socks": "dot-ranger-socks",
+        "shoes": "dot-ranger-shoes",
+        "face": "dot-ranger-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    },
+    {
+      "id": "tom",
+      "body": "male",
+      "originalSlots": {
+        "hair": "umber",
+        "coat": "shirt-forest",
+        "hat": "guild",
+        "skirt": "dot-pip-skirt",
+        "socks": "dot-pip-socks",
+        "shoes": "dot-pip-shoes"
+      },
+      "candidateSlots": {
+        "hair": "dot-tom-hair",
+        "coat": "shirt-forest",
+        "hat": "guild",
+        "skirt": "dot-pip-skirt",
+        "socks": "dot-pip-socks",
+        "shoes": "dot-pip-shoes",
+        "face": "dot-tom-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 120,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    },
+    {
+      "id": "bain",
+      "body": "male",
+      "originalSlots": {
+        "hair": "umber",
+        "coat": "roland",
+        "skirt": "roland",
+        "socks": "roland",
+        "shoes": "roland"
+      },
+      "candidateSlots": {
+        "hair": "dot-bain-hair",
+        "coat": "roland",
+        "skirt": "roland",
+        "socks": "roland",
+        "shoes": "roland",
+        "face": "dot-bain-face"
+      },
+      "frames": 240,
+      "compared": 120,
+      "changed": 120,
+      "faceVisible": 120,
+      "hairVisible": 120,
+      "bodyStable": 120,
+      "hatPresent": 0,
+      "actionRows": [
+        {
+          "dir": "down",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "down",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "se",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "right",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "ne",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "up",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "nw",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "left",
+          "action": "cast",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "idle",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "walk",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "run",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "attack",
+          "unique": 3
+        },
+        {
+          "dir": "sw",
+          "action": "cast",
+          "unique": 3
+        }
+      ]
+    }
+  ],
+  "frames": 1200,
+  "castUnchanged": true
+}
