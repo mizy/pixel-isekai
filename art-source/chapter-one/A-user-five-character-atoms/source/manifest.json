@@ -1,0 +1,409 @@
+{
+  "tavern_singer": {
+    "id": "tavern_singer",
+    "name": "酒馆歌女·蕾娜",
+    "body": "female",
+    "identity": "Lena, a 26-year-old adult female tavern singer at the Moon-Deer Tavern in Dawnstar Town. Tall slender figure with narrow shoulders, cinched waist and pronounced hourglass curves; warm ivory skin, amber upturned eyes, soft red lips. Long wavy burgundy hair falling to her waist, a small gold crescent earring on her LEFT ear as her single-side mark. She wears a burgundy velvet off-shoulder corset bodice with thin straps, a sweetheart neckline exposing her collarbones and shoulders, and side laces that shape the waist; a deep violet satin floor-length skirt with a high slit on her RIGHT side to mid-thigh, hugging the hips, a slim black satin belt with a brass buckle; elbow-length black lace gloves and dark brown low-heeled ankle boots. From the back: crisscross thin straps across an open back, corset laces tied at the left rear waist, loose wavy hair down her back. Fully clothed, stylized Japanese anime cel-shaded art, warm key light from upper left, cool violet bounce light on shadow side, clean crisp outlines, large readable colour blocks.",
+    "files": {
+      "concept": "tavern_singer/concept-28/concept-28.png"
+    },
+    "atoms": {
+      "hair": {
+        "template": "hair",
+        "design": "酒红色大波浪长发，披至腰际，中分偏侧刘海，发尾柔和外卷，蓬松有层次；左侧留出月牙耳坠位置。只画完整发型图层，留空面部与耳朵区域。",
+        "sheet": "tavern_singer/atoms/hair/hair.png",
+        "zip": "tavern_singer/atoms/hair/hair.zip",
+        "directions": [
+          "tavern_singer/atoms/hair/directions/down.png",
+          "tavern_singer/atoms/hair/directions/se.png",
+          "tavern_singer/atoms/hair/directions/right.png",
+          "tavern_singer/atoms/hair/directions/ne.png",
+          "tavern_singer/atoms/hair/directions/up.png"
+        ]
+      },
+      "face": {
+        "template": "face",
+        "design": "26岁成年女性脸，暖象牙肤色，琥珀色微微上挑的杏眼，纤细弯眉，淡红唇，成熟温柔的妆容；左耳垂一枚金色月牙耳坠。只画无发头部与耳朵。",
+        "sheet": "tavern_singer/atoms/face/face.png",
+        "zip": "tavern_singer/atoms/face/face.zip",
+        "directions": [
+          "tavern_singer/atoms/face/directions/down.png",
+          "tavern_singer/atoms/face/directions/se.png",
+          "tavern_singer/atoms/face/directions/right.png",
+          "tavern_singer/atoms/face/directions/ne.png",
+          "tavern_singer/atoms/face/directions/up.png"
+        ]
+      },
+      "coat": {
+        "template": "gear",
+        "design": "酒红丝绒露肩束身胸衣，细双肩带、心形领口、露出锁骨与肩线，侧边系带勒出纤细腰线，短款止于腰际；仅衣身，不含袖子。",
+        "sheet": "tavern_singer/atoms/coat/3104/coat.png",
+        "zip": "tavern_singer/atoms/coat/3104/coat.zip",
+        "directions": [
+          "tavern_singer/atoms/coat/3104/directions/down.png",
+          "tavern_singer/atoms/coat/3104/directions/se.png",
+          "tavern_singer/atoms/coat/3104/directions/right.png",
+          "tavern_singer/atoms/coat/3104/directions/ne.png",
+          "tavern_singer/atoms/coat/3104/directions/up.png"
+        ]
+      },
+      "skirt": {
+        "template": "gear",
+        "design": "深紫罗兰缎面贴臀长裙，裙身顺滑垂坠，人物右侧高开衩至大腿中段，腰头配黑缎细腰带与黄铜方扣。",
+        "sheet": "tavern_singer/atoms/skirt/3105/skirt.png",
+        "zip": "tavern_singer/atoms/skirt/3105/skirt.zip",
+        "directions": [
+          "tavern_singer/atoms/skirt/3105/directions/down.png",
+          "tavern_singer/atoms/skirt/3105/directions/se.png",
+          "tavern_singer/atoms/skirt/3105/directions/right.png",
+          "tavern_singer/atoms/skirt/3105/directions/ne.png",
+          "tavern_singer/atoms/skirt/3105/directions/up.png"
+        ]
+      },
+      "shoes": {
+        "template": "gear",
+        "design": "深棕色低跟踝靴，圆头，粗低跟，简洁皮面无甲片。",
+        "sheet": "tavern_singer/atoms/shoes/3106/shoes.png",
+        "zip": "tavern_singer/atoms/shoes/3106/shoes.zip",
+        "directions": [
+          "tavern_singer/atoms/shoes/3106/directions/down.png",
+          "tavern_singer/atoms/shoes/3106/directions/se.png",
+          "tavern_singer/atoms/shoes/3106/directions/right.png",
+          "tavern_singer/atoms/shoes/3106/directions/ne.png",
+          "tavern_singer/atoms/shoes/3106/directions/up.png"
+        ]
+      }
+    }
+  },
+  "tower_scribe": {
+    "id": "tower_scribe",
+    "name": "星辉塔抄录员·瑟琳",
+    "body": "female",
+    "identity": "Serin, a 24-year-old adult female scribe at the Starlight Magic Tower who copies star-chart scrolls. Medium height with a distinctly shaped bust, narrow waist and full hips, poised posture; pale cool skin, light violet eyes. Long silver-white straight hair tied into a high half-ponytail, a silver star hairpin on her LEFT forehead as her single-side mark. She wears an indigo silk halter-neck open-back top with a deep U neckline exposing her collarbones and shoulder line, a small star clasp at the throat, shaped darts at the waist; a pale grey-blue pencil skirt below the knee with a side slit and a fitted waist-and-hip cut, matching slim belt; semi-sheer dark blue knee-high stockings and black patent leather low-heeled buckle shoes. From the back: an open back held by two crossed thin straps, the ponytail bound with an indigo ribbon. Fully clothed, stylized Japanese anime cel-shaded art, warm key light from upper left, cool violet bounce light on shadow side, clean crisp outlines, large readable colour blocks.",
+    "atoms": {
+      "face": {
+        "template": "face",
+        "design": "24岁成年女性脸，冷白肤色，浅紫色杏眼，细直浅眉，淡色唇，安静端雅表情；不画发饰。只画无发头部与耳朵。",
+        "sheet": "tower_scribe/atoms/face/3107/face.png",
+        "zip": "tower_scribe/atoms/face/3107/face.zip",
+        "directions": [
+          "tower_scribe/atoms/face/3107/directions/down.png",
+          "tower_scribe/atoms/face/3107/directions/se.png",
+          "tower_scribe/atoms/face/3107/directions/right.png",
+          "tower_scribe/atoms/face/3107/directions/ne.png",
+          "tower_scribe/atoms/face/3107/directions/up.png"
+        ]
+      },
+      "hair": {
+        "template": "hair",
+        "design": "银白色长直发，半扎高马尾，额前柔和碎刘海，左额别一枚银色星形发针；马尾用靛蓝发带束起。只画完整发型图层，留空面部与耳朵区域。",
+        "sheet": "tower_scribe/atoms/hair/3108/hair.png",
+        "zip": "tower_scribe/atoms/hair/3108/hair.zip",
+        "directions": [
+          "tower_scribe/atoms/hair/3108/directions/down.png",
+          "tower_scribe/atoms/hair/3108/directions/se.png",
+          "tower_scribe/atoms/hair/3108/directions/right.png",
+          "tower_scribe/atoms/hair/3108/directions/ne.png",
+          "tower_scribe/atoms/hair/3108/directions/up.png"
+        ]
+      },
+      "coat": {
+        "template": "gear",
+        "design": "靛蓝色丝质挂脖露背上衣，深U领露出锁骨与肩线，喉口一颗小星形扣，腰侧收省合身，细肩带绕颈；仅衣身，不含袖子。",
+        "sheet": "tower_scribe/atoms/coat/3109/coat.png",
+        "zip": "tower_scribe/atoms/coat/3109/coat.zip",
+        "directions": [
+          "tower_scribe/atoms/coat/3109/directions/down.png",
+          "tower_scribe/atoms/coat/3109/directions/se.png",
+          "tower_scribe/atoms/coat/3109/directions/right.png",
+          "tower_scribe/atoms/coat/3109/directions/ne.png",
+          "tower_scribe/atoms/coat/3109/directions/up.png"
+        ]
+      },
+      "skirt": {
+        "template": "gear",
+        "design": "浅灰蓝铅笔长裙，过膝，贴腰臀剪裁，人物右侧开衩，配同色细腰带。",
+        "sheet": "tower_scribe/atoms/skirt/3110/skirt.png",
+        "zip": "tower_scribe/atoms/skirt/3110/skirt.zip",
+        "directions": [
+          "tower_scribe/atoms/skirt/3110/directions/down.png",
+          "tower_scribe/atoms/skirt/3110/directions/se.png",
+          "tower_scribe/atoms/skirt/3110/directions/right.png",
+          "tower_scribe/atoms/skirt/3110/directions/ne.png",
+          "tower_scribe/atoms/skirt/3110/directions/up.png"
+        ]
+      },
+      "socks": {
+        "template": "gear",
+        "design": "半透深蓝色及膝长筒袜，袜口细罗纹。",
+        "sheet": "tower_scribe/atoms/socks/3111/socks.png",
+        "zip": "tower_scribe/atoms/socks/3111/socks.zip",
+        "directions": [
+          "tower_scribe/atoms/socks/3111/directions/down.png",
+          "tower_scribe/atoms/socks/3111/directions/se.png",
+          "tower_scribe/atoms/socks/3111/directions/right.png",
+          "tower_scribe/atoms/socks/3111/directions/ne.png",
+          "tower_scribe/atoms/socks/3111/directions/up.png"
+        ]
+      },
+      "shoes": {
+        "template": "gear",
+        "design": "黑色漆皮低跟鞋，圆头，脚背一条细扣带与小铜扣。",
+        "sheet": "tower_scribe/atoms/shoes/3112/shoes.png",
+        "zip": "tower_scribe/atoms/shoes/3112/shoes.zip",
+        "directions": [
+          "tower_scribe/atoms/shoes/3112/directions/down.png",
+          "tower_scribe/atoms/shoes/3112/directions/se.png",
+          "tower_scribe/atoms/shoes/3112/directions/right.png",
+          "tower_scribe/atoms/shoes/3112/directions/ne.png",
+          "tower_scribe/atoms/shoes/3112/directions/up.png"
+        ]
+      }
+    }
+  },
+  "market_perfumer": {
+    "id": "market_perfumer",
+    "name": "集市调香师·薇尔",
+    "body": "female",
+    "identity": "Vire, a 28-year-old adult female perfumer selling balms and herb oils at the Dawnstar Square market. Mature curvy figure with rounded feminine silhouette; light tan skin, emerald green eyes, a tiny beauty mark at the outer corner of her RIGHT eye. Shoulder-length caramel-brown voluminous curly hair, three small copper hoops on her RIGHT ear as her single-side mark. She wears a cream-white square-neck off-shoulder cropped blouse with a low square neckline and short puff sleeves showing shoulders and upper arms, cinched at the waist; a wide amber leather waist cincher with brass buckle accentuating the waist; an olive-green hip-hugging short skirt with a layered front panel and a slight rear slit; cream knee-high stockings showing a band of leg above dark brown lace-up knee-high leather boots. From the back: waist cincher laced in a bow, curls ending at the shoulder blades. Fully clothed, stylized Japanese anime cel-shaded art, warm key light from upper left, cool violet bounce light on shadow side, clean crisp outlines, large readable colour blocks.",
+    "atoms": {
+      "face": {
+        "template": "face",
+        "design": "28岁成年女性脸，浅棕肤色，翠绿色杏眼，柔和弯眉，微笑红唇，右眼外角一颗小痣；右耳三枚小铜环。只画无发头部与耳朵。",
+        "sheet": "market_perfumer/atoms/face/3113/face.png",
+        "zip": "market_perfumer/atoms/face/3113/face.zip",
+        "directions": [
+          "market_perfumer/atoms/face/3113/directions/down.png",
+          "market_perfumer/atoms/face/3113/directions/se.png",
+          "market_perfumer/atoms/face/3113/directions/right.png",
+          "market_perfumer/atoms/face/3113/directions/ne.png",
+          "market_perfumer/atoms/face/3113/directions/up.png"
+        ]
+      },
+      "hair": {
+        "template": "hair",
+        "design": "焦糖棕色蓬松卷发，及肩长度，大卷层次饱满，发尾外翻；右侧留出三枚铜环位置。只画完整发型图层，留空面部与耳朵区域。",
+        "sheet": "market_perfumer/atoms/hair/3114/hair.png",
+        "zip": "market_perfumer/atoms/hair/3114/hair.zip",
+        "directions": [
+          "market_perfumer/atoms/hair/3114/directions/down.png",
+          "market_perfumer/atoms/hair/3114/directions/se.png",
+          "market_perfumer/atoms/hair/3114/directions/right.png",
+          "market_perfumer/atoms/hair/3114/directions/ne.png",
+          "market_perfumer/atoms/hair/3114/directions/up.png"
+        ]
+      },
+      "coat": {
+        "template": "gear",
+        "design": "奶油白方领露肩短上衣，低方领、短泡泡袖露出肩与上臂，短款收腰；外束一条琥珀色宽皮腰封配黄铜扣；仅衣身，不含袖子。",
+        "sheet": "market_perfumer/atoms/coat/3115/coat.png",
+        "zip": "market_perfumer/atoms/coat/3115/coat.zip",
+        "directions": [
+          "market_perfumer/atoms/coat/3115/directions/down.png",
+          "market_perfumer/atoms/coat/3115/directions/se.png",
+          "market_perfumer/atoms/coat/3115/directions/right.png",
+          "market_perfumer/atoms/coat/3115/directions/ne.png",
+          "market_perfumer/atoms/coat/3115/directions/up.png"
+        ]
+      },
+      "skirt": {
+        "template": "gear",
+        "design": "橄榄绿色贴臀短裙，前片叠层，人物右侧微开衩，腰头平整。",
+        "sheet": "market_perfumer/atoms/skirt/3116/skirt.png",
+        "zip": "market_perfumer/atoms/skirt/3116/skirt.zip",
+        "directions": [
+          "market_perfumer/atoms/skirt/3116/directions/down.png",
+          "market_perfumer/atoms/skirt/3116/directions/se.png",
+          "market_perfumer/atoms/skirt/3116/directions/right.png",
+          "market_perfumer/atoms/skirt/3116/directions/ne.png",
+          "market_perfumer/atoms/skirt/3116/directions/up.png"
+        ]
+      },
+      "socks": {
+        "template": "gear",
+        "design": "米白色及膝长袜，袜口二道细横纹。",
+        "sheet": "market_perfumer/atoms/socks/3117/socks.png",
+        "zip": "market_perfumer/atoms/socks/3117/socks.zip",
+        "directions": [
+          "market_perfumer/atoms/socks/3117/directions/down.png",
+          "market_perfumer/atoms/socks/3117/directions/se.png",
+          "market_perfumer/atoms/socks/3117/directions/right.png",
+          "market_perfumer/atoms/socks/3117/directions/ne.png",
+          "market_perfumer/atoms/socks/3117/directions/up.png"
+        ]
+      },
+      "shoes": {
+        "template": "gear",
+        "design": "深棕色系带及膝皮靴，软皮，侧边细扣带，平底低跟。",
+        "sheet": "market_perfumer/atoms/shoes/3118/shoes.png",
+        "zip": "market_perfumer/atoms/shoes/3118/shoes.zip",
+        "directions": [
+          "market_perfumer/atoms/shoes/3118/directions/down.png",
+          "market_perfumer/atoms/shoes/3118/directions/se.png",
+          "market_perfumer/atoms/shoes/3118/directions/right.png",
+          "market_perfumer/atoms/shoes/3118/directions/ne.png",
+          "market_perfumer/atoms/shoes/3118/directions/up.png"
+        ]
+      }
+    }
+  },
+  "forest_scout": {
+    "id": "forest_scout",
+    "name": "森林营地斥候·卡蜜",
+    "body": "female",
+    "identity": "Kami, a 25-year-old adult female scout guiding travellers at the Eastern Forest Camp. Athletic lithe figure with a tight waist, toned midriff and defined curves; honey-tan skin, golden-brown eyes. Deep chestnut high side ponytail, with the LEFT temple shaved short and braided into a thin braid strung with a small bone bead as her single-side mark. She wears a moss-green fitted deerskin vest with a deep V neckline, exposed shoulders and waist sides, and a front leather lace that cinches the waist (soft leather, no armour plates); high-waisted dark brown suede fitted short shorts with side ties and raw fringed hems, a narrow leather belt carrying a small herb pouch; dark grey knee-high socks and soft-soled brown leather strapped ankle boots. From the back: a Y-shaped open-back lace on the vest, two brass buttons on the rear short pockets. Fully clothed, stylized Japanese anime cel-shaded art, warm key light from upper left, cool violet bounce light on shadow side, clean crisp outlines, large readable colour blocks.",
+    "atoms": {
+      "face": {
+        "template": "face",
+        "design": "25岁成年女性脸，蜜色小麦肤色，金棕色杏眼，浓淡适中的眉，自然唇色，利落自信表情；不画耳饰。只画无发头部与耳朵。",
+        "sheet": "forest_scout/atoms/face/3119/face.png",
+        "zip": "forest_scout/atoms/face/3119/face.zip",
+        "directions": [
+          "forest_scout/atoms/face/3119/directions/down.png",
+          "forest_scout/atoms/face/3119/directions/se.png",
+          "forest_scout/atoms/face/3119/directions/right.png",
+          "forest_scout/atoms/face/3119/directions/ne.png",
+          "forest_scout/atoms/face/3119/directions/up.png"
+        ]
+      },
+      "hair": {
+        "template": "hair",
+        "design": "深栗色高侧马尾，发顶蓬松，左侧鬓角剃短并编一条细辫，缀一枚小骨珠。只画完整发型图层，留空面部与耳朵区域。",
+        "sheet": "forest_scout/atoms/hair/3120/hair.png",
+        "zip": "forest_scout/atoms/hair/3120/hair.zip",
+        "directions": [
+          "forest_scout/atoms/hair/3120/directions/down.png",
+          "forest_scout/atoms/hair/3120/directions/se.png",
+          "forest_scout/atoms/hair/3120/directions/right.png",
+          "forest_scout/atoms/hair/3120/directions/ne.png",
+          "forest_scout/atoms/hair/3120/directions/up.png"
+        ]
+      },
+      "coat": {
+        "template": "gear",
+        "design": "苔绿色修身鹿皮背心，深V领，露出肩部与腰侧，前襟皮绳交叉系带收腰，柔软皮革无甲片；仅衣身，不含袖子。",
+        "sheet": "forest_scout/atoms/coat/3121/coat.png",
+        "zip": "forest_scout/atoms/coat/3121/coat.zip",
+        "directions": [
+          "forest_scout/atoms/coat/3121/directions/down.png",
+          "forest_scout/atoms/coat/3121/directions/se.png",
+          "forest_scout/atoms/coat/3121/directions/right.png",
+          "forest_scout/atoms/coat/3121/directions/ne.png",
+          "forest_scout/atoms/coat/3121/directions/up.png"
+        ]
+      },
+      "skirt": {
+        "template": "gear",
+        "design": "高腰深棕麂皮贴身短裤，人物右侧系带，裤脚毛边，窄皮带挂一只小药草囊。",
+        "sheet": "forest_scout/atoms/skirt/3122/skirt.png",
+        "zip": "forest_scout/atoms/skirt/3122/skirt.zip",
+        "directions": [
+          "forest_scout/atoms/skirt/3122/directions/down.png",
+          "forest_scout/atoms/skirt/3122/directions/se.png",
+          "forest_scout/atoms/skirt/3122/directions/right.png",
+          "forest_scout/atoms/skirt/3122/directions/ne.png",
+          "forest_scout/atoms/skirt/3122/directions/up.png"
+        ]
+      },
+      "socks": {
+        "template": "gear",
+        "design": "深灰色及膝针织袜，袜口罗纹。",
+        "sheet": "forest_scout/atoms/socks/3123/socks.png",
+        "zip": "forest_scout/atoms/socks/3123/socks.zip",
+        "directions": [
+          "forest_scout/atoms/socks/3123/directions/down.png",
+          "forest_scout/atoms/socks/3123/directions/se.png",
+          "forest_scout/atoms/socks/3123/directions/right.png",
+          "forest_scout/atoms/socks/3123/directions/ne.png",
+          "forest_scout/atoms/socks/3123/directions/up.png"
+        ]
+      },
+      "shoes": {
+        "template": "gear",
+        "design": "软底棕色绑腿短靴，脚踝交叉皮绳，平底。",
+        "sheet": "forest_scout/atoms/shoes/3124/shoes.png",
+        "zip": "forest_scout/atoms/shoes/3124/shoes.zip",
+        "directions": [
+          "forest_scout/atoms/shoes/3124/directions/down.png",
+          "forest_scout/atoms/shoes/3124/directions/se.png",
+          "forest_scout/atoms/shoes/3124/directions/right.png",
+          "forest_scout/atoms/shoes/3124/directions/ne.png",
+          "forest_scout/atoms/shoes/3124/directions/up.png"
+        ]
+      }
+    }
+  },
+  "portal_keeper": {
+    "id": "portal_keeper",
+    "name": "传送门守望人·诺兰",
+    "body": "male",
+    "identity": "Nolan, a 30-year-old adult male keeper at the Astral Portal stone platform. Tall lean build with broad shoulders and narrow waist; pale skin, grey-blue eyes. Black hair of medium length tied back at the nape, a faint scar at the outer end of his LEFT eyebrow as his single-side mark. He wears a charcoal-grey open-collar long coat showing his collarbones, with tapered cuffs; a violet satin waist-cinching waistcoat underneath; deep grey fitted trousers and a narrow black leather belt; dark brown high-laced boots. From the back: a pale gold star embroidery on the coat back, hair bound with a black cord. Fully clothed, stylized Japanese anime cel-shaded art, warm key light from upper left, cool violet bounce light on shadow side, clean crisp outlines, large readable colour blocks.",
+    "atoms": {
+      "face": {
+        "template": "face",
+        "design": "30岁成年男性脸，苍白肤色，灰蓝色眼，挺直鼻梁，左眉尾一道浅疤，沉静表情；不画发饰。只画无发头部与耳朵。",
+        "sheet": "portal_keeper/atoms/face/3125/face.png",
+        "zip": "portal_keeper/atoms/face/3125/face.zip",
+        "directions": [
+          "portal_keeper/atoms/face/3125/directions/down.png",
+          "portal_keeper/atoms/face/3125/directions/se.png",
+          "portal_keeper/atoms/face/3125/directions/right.png",
+          "portal_keeper/atoms/face/3125/directions/ne.png",
+          "portal_keeper/atoms/face/3125/directions/up.png"
+        ]
+      },
+      "hair": {
+        "template": "hair",
+        "design": "黑色中长发，向后束在脑后，额前几缕碎发，束发处用黑绳。只画完整发型图层，留空面部与耳朵区域。",
+        "sheet": "portal_keeper/atoms/hair/3126/hair.png",
+        "zip": "portal_keeper/atoms/hair/3126/hair.zip",
+        "directions": [
+          "portal_keeper/atoms/hair/3126/directions/down.png",
+          "portal_keeper/atoms/hair/3126/directions/se.png",
+          "portal_keeper/atoms/hair/3126/directions/right.png",
+          "portal_keeper/atoms/hair/3126/directions/ne.png",
+          "portal_keeper/atoms/hair/3126/directions/up.png"
+        ]
+      },
+      "coat": {
+        "template": "gear",
+        "design": "深炭灰开领长外衣，领口敞开露出锁骨，袖口束紧，内搭紫罗兰缎面收腰马甲，单排暗扣；仅衣身，不含袖子。",
+        "sheet": "portal_keeper/atoms/coat/3127/coat.png",
+        "zip": "portal_keeper/atoms/coat/3127/coat.zip",
+        "directions": [
+          "portal_keeper/atoms/coat/3127/directions/down.png",
+          "portal_keeper/atoms/coat/3127/directions/se.png",
+          "portal_keeper/atoms/coat/3127/directions/right.png",
+          "portal_keeper/atoms/coat/3127/directions/ne.png",
+          "portal_keeper/atoms/coat/3127/directions/up.png"
+        ]
+      },
+      "skirt": {
+        "template": "gear",
+        "design": "深灰色修身长裤，裤线清晰，腰头配窄黑皮腰带与铜扣。",
+        "sheet": "portal_keeper/atoms/skirt/3128/skirt.png",
+        "zip": "portal_keeper/atoms/skirt/3128/skirt.zip",
+        "directions": [
+          "portal_keeper/atoms/skirt/3128/directions/down.png",
+          "portal_keeper/atoms/skirt/3128/directions/se.png",
+          "portal_keeper/atoms/skirt/3128/directions/right.png",
+          "portal_keeper/atoms/skirt/3128/directions/ne.png",
+          "portal_keeper/atoms/skirt/3128/directions/up.png"
+        ]
+      },
+      "shoes": {
+        "template": "gear",
+        "design": "黑棕色高筒扣带靴，靴筒三道横扣带，厚底。",
+        "sheet": "portal_keeper/atoms/shoes/3129/shoes.png",
+        "zip": "portal_keeper/atoms/shoes/3129/shoes.zip",
+        "directions": [
+          "portal_keeper/atoms/shoes/3129/directions/down.png",
+          "portal_keeper/atoms/shoes/3129/directions/se.png",
+          "portal_keeper/atoms/shoes/3129/directions/right.png",
+          "portal_keeper/atoms/shoes/3129/directions/ne.png",
+          "portal_keeper/atoms/shoes/3129/directions/up.png"
+        ]
+      }
+    }
+  }
+}
