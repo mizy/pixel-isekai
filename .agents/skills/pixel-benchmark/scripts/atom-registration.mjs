@@ -3,10 +3,10 @@ import { bounds } from './atom-layers.mjs';
 import { armReview } from './atom-arms.mjs';
 import { lowerScore, measure } from './atom-quality.mjs';
 
-export function sourceMatch(layer, piece) {
+export function sourceMatch(layer, piece, bone) {
   // The sampled renderer may split a source (e.g. skirt bands) but cannot borrow a different rect.
   const [x,y,w,h]=piece.uv, a=layer.part;
-  return layer.source===piece.source && a.x>=x-.01 && a.y>=y-.01 &&
+  return (!bone||bone==='head'&&['head','nod','hair','hat'].includes(layer.name)||typeof layer.name==='string'&&norm(layer.name)===norm(bone)) && layer.source===piece.source && a.x>=x-.01 && a.y>=y-.01 &&
     a.x+a.width<=x+w+.01 && a.y+a.height<=y+h+.01;
 }
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -18,7 +18,7 @@ function controlAnchors(control,bone){
 export function registrationFacts(rig,control,pieces,sample){
   const measures=[],pending=[];
   for(const [bone,p] of Object.entries(pieces)){
-    const targets=rig.layers.filter(l=>sourceMatch(l,p));
+    const targets=rig.layers.filter(l=>sourceMatch(l,p,bone));
     const anchors=controlAnchors(control,bone);
     if(!targets.length||!anchors.length){
       pending.push({sample:sample+'/'+bone,reason:!targets.length?'native target layer absent':'control bone anchor unavailable'});

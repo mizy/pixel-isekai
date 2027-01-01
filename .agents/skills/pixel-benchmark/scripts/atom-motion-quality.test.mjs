@@ -37,3 +37,11 @@ test('actual game action request uses matching channel, full samples do not dupl
  assert.deepEqual(phaseList('run','full',4),[0,.25,.5,.75]);
  assert.deepEqual(phaseList('attack','full',3),[0,.5,1]);
 });
+
+test('two shoes sharing the exact atlas rectangle remain independently bound to near/far bones',()=>{
+ const parts={near:piece,far:piece},control={layers:[layer('near',10,20),layer('far',30,25)]};
+ const candidate={layers:[layer('farShoe',30,25),layer('nearShoe',10,20)]};
+ const result=capturedResidual(candidate,control,parts);
+ assert.deepEqual(result.bones,{'near/0':[0,0,0],'far/0':[0,0,0]});
+ assert.equal(result.pending.length,0);
+});

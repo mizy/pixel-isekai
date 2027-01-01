@@ -23,15 +23,15 @@ function roi(mask,band,resolution=size){
   return x>=x0&&x<=x1&&y>=y0&&y<=y1;
  });
 }
-function targetMask(frame,part){
+function targetMask(frame,part,bone){
  const set=new Set();
- for(const row of frame.layers)if(sourceMatch(row.layer,part))for(const px of row.mask)set.add(px);
+ for(const row of frame.layers)if(sourceMatch(row.layer,part,bone))for(const px of row.mask)set.add(px);
  return set;
 }
 export function materialFacts(slot,frame,control,pieces,sample,{highResolution}={}){
  const measurements=[],pending=[],high=new Map();
  for(const [bone,part] of Object.entries(pieces)){
-  const rows=frame.layers.filter(row=>sourceMatch(row.layer,part));
+  const rows=frame.layers.filter(row=>sourceMatch(row.layer,part,bone));
   for(const [i,row] of rows.entries()){
    // 192 canvas uses 3x normal-scale raster. Measure source per drawn pixel to detect actual upsampling.
    const density=1/Math.max(Math.abs(row.layer.scaleX),Math.abs(row.layer.scaleY));
@@ -42,14 +42,14 @@ export function materialFacts(slot,frame,control,pieces,sample,{highResolution}=
    }));
   }
   const band=interfaceBands[slot]?.[bone];if(!band)continue;
-  let standard=union(control,bone),points=roi(standard,band),actual=targetMask(frame,part),factor=1,resolution=size;
+  let standard=union(control,bone),points=roi(standard,band),actual=targetMask(frame,part,bone),factor=1,resolution=size;
   const tag=sample+'/'+bone;
   // Small projected interfaces are re-rendered by the same native sampler at 2x.
   // This is not dilation, resampling the low-resolution mask, or shifting the ROI.
   if(highResolution)for(const f of [2,4]){
     if(points.length>=8)break;
     if(!high.has(f))high.set(f,highResolution(f));const up=high.get(f);factor=f;resolution=size*f;
-    standard=union(up.control,bone);points=roi(standard,band,resolution);actual=targetMask(up.frame,part);
+    standard=union(up.control,bone);points=roi(standard,band,resolution);actual=targetMask(up.frame,part,bone);
   }
   if(points.length<8||!actual.size){pending.push({sample:tag,reason:'insufficient reference or candidate alpha support',standard:points.length,actual:actual.size,sampling:factor});continue;}
   const missing=points.filter(p=>!actual.has(p)).length/points.length*100;

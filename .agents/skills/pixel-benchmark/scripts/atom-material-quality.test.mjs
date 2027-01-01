@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {materialFacts,readabilityLoss} from './atom-material-quality.mjs';
 const source={},part={source,uv:[0,0,20,20]};
-const layer={source,scaleX:.5,scaleY:.5,part:{x:0,y:0,width:20,height:20}};
+const layer={name:'head',source,scaleX:.5,scaleY:.5,part:{x:0,y:0,width:20,height:20}};
 const mask=new Set();for(let y=20;y<40;y++)for(let x=20;x<40;x++)mask.add(y*192+x);
 test('standard ROI remains fixed when a tested texture shifts, coverage and interface error grow',()=>{
  const control={groups:{head:mask}};

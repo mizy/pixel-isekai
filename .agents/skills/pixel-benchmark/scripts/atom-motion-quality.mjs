@@ -33,7 +33,7 @@ export function phaseList(action,profile,n){
 export function capturedResidual(rig,control,pieces){
   const bones={},pending=[];
   for(const [bone,p] of Object.entries(pieces)){
-    const targets=rig.layers.filter(l=>sourceMatch(l,p));
+    const targets=rig.layers.filter(l=>sourceMatch(l,p,bone));
     if(!targets.length){pending.push(bone+'/absent');continue;}
     for(const [i,l] of targets.entries()){
       const id=bone+'/'+i,a=anchor(control,bone,l);

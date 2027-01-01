@@ -341,7 +341,7 @@ export async function benchmarkAtoms(name = 'latest', profile='quick', {targets=
           const frames=phases.map(phase=>{
             const rig=motionPose(cell,slots,i,action,phase,n),control=controlAt(cell,i,action,phase,n);
             const residual=capturedResidual(rig,control,pieces);
-            const observedPieces=Object.values(pieces).filter(p=>rig.layers.some(l=>l.alpha>0&&sourceMatch(l,p))).length;
+            const observedPieces=Object.entries(pieces).filter(([bone,p])=>rig.layers.some(l=>l.alpha>0&&sourceMatch(l,p,bone))).length;
             return {residual,totalPieces:Object.keys(pieces).length,observedPieces,tick:Math.round(phase*n/25*1000)};
           });
           motionFrames+=frames.length;

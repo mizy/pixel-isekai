@@ -12,7 +12,7 @@ function notice(text){$('notice').textContent=text;$('notice').hidden=!text;}
 function stat(label,value){const d=el('div',undefined,'stat');d.append(el('strong',value),el('span',label));return d;}
 function summary(q){
  const counts=q.counts??{},full=q.assets.filter(a=>a.candidateScore!=null||a.score!=null).length;
- $('summary').replaceChildren(stat('原子总数',q.assetCount),stat('正式通过',counts.PASS??0),stat('完整候选评分',full),stat('待定标',counts.PENDING??0),stat('失败 / 审查',(counts.FAIL??0)+' / '+(counts.REVIEW??0)));
+ $('summary').replaceChildren(stat('原子总数',q.assetCount),stat('正式通过',counts.PASS??0),stat('完整候选评分',full),stat('候选达标',q.assets.filter(a=>a.candidateEligible===true).length),stat('待定标',counts.PENDING??0),stat('失败 / 审查',(counts.FAIL??0)+' / '+(counts.REVIEW??0)));
  notice(q.approvedReferences?'候选分与正式分分别标记；只在门禁 PASS 后入库。':'本批未批准标准参考：候选与暂测分只用于诊断、排序和返工，不能直接入库。');
 }
 async function reference(run,serial){
@@ -26,13 +26,13 @@ async function reference(run,serial){
 }
 function matches(a){
  const term=$('search').value.toLowerCase().trim();
- return (!term||(a.id+' '+a.slot+' '+(slots[a.slot]??'')).toLowerCase().includes(term))&&(!$('slot').value||a.slot===$('slot').value)&&(!$('status').value||a.status===$('status').value);
+ return (!term||(a.id+' '+a.slot+' '+(slots[a.slot]??'')).toLowerCase().includes(term))&&(!$('slot').value||a.slot===$('slot').value)&&(!$('status').value||($('status').value==='CANDIDATE_READY'?a.candidateEligible===true:$('status').value==='CANDIDATE_FIX'?a.candidateScore!=null&&a.candidateEligible===false:a.status===$('status').value));
 }
 function visibleRows(){
  if(!report)return [];
  const priority={FAIL:0,REVIEW:1,PENDING:2,PASS:3};
  return report.assets.filter(matches).sort((a,b)=>{
-  switch($('sort').value){case 'score':return (score(b)??-1)-(score(a)??-1);case 'low':return (score(a)??101)-(score(b)??101);case 'name':return a.id.localeCompare(b.id);default:return priority[a.status]-priority[b.status]||a.coverage-b.coverage||(score(a)??0)-(score(b)??0);}
+  switch($('sort').value){case 'score':return (score(b)??-1)-(score(a)??-1);case 'low':return (score(a)??101)-(score(b)??101);case 'name':return a.id.localeCompare(b.id);default:return priority[a.status]-priority[b.status]||Number(!!a.candidateEligible)-Number(!!b.candidateEligible)||a.coverage-b.coverage||(score(a)??0)-(score(b)??0);}
  });
 }
 function drawRows(){
@@ -41,7 +41,7 @@ function drawRows(){
  for(const a of items){
   const key=a.slot+'/'+a.id,b=el('button',undefined,'asset');b.type='button';b.setAttribute('aria-pressed',String(current===key));
   const name=el('div');name.append(el('span',a.id,'name'),el('small',(slots[a.slot]??a.slot)+' · 覆盖 '+num(a.coverage)+'%'));
-  const s=el('div',num(score(a)),'score');s.append(el('small',form(a)));
+  const s=el('div',num(score(a)),'score');s.append(el('small',form(a)+(a.candidateScore==null?'':a.candidateEligible?' · 达标':' · 待修')));
   b.append(name,el('span',statusLabels[a.status]??a.status,'tag '+a.status),s);b.onclick=()=>select(a);const row=el('div');row.setAttribute('role','listitem');row.append(b);frag.append(row);
  }
  $('rows').replaceChildren(frag);if(!items.length)$('rows').append(el('p','没有符合筛选条件的原子。','empty'));
@@ -74,7 +74,8 @@ function details(data,myToken){
  const a=data.asset,d=$('detail');d.replaceChildren();
  const top=el('div',undefined,'detail-top'),left=el('div');left.append(el('p',(slots[a.slot]??a.slot)+' · '+statusLabels[a.status],'eyebrow'),el('h2',a.id,'detail-title'),el('p','覆盖 '+num(a.coverage)+'% · 硬失败 '+a.hardFailures.length,'muted'));
  const right=el('div');right.append(el('div',num(score(a)),'score-large'),el('small',form(a),'small'));top.append(left,right);d.append(top);
- evidence(d,a,data,myToken);d.append(el('h3','六维成绩'));
+ evidence(d,a,data,myToken);if(a.candidateScore!=null)d.append(el('p',a.candidateEligible?'候选达标 · 不等同正式PASS':'候选未达入库分数或存在维度底线/硬门禁问题',a.candidateEligible?'small':'notice'));
+ if(a.belowFloor?.length)d.append(el('p','维度底线未达：'+a.belowFloor.map(x=>labels[x.dimension]+' '+num(x.score)+' / '+x.required).join('；'),'notice'));d.append(el('h3','六维成绩'));
  for(const [k,label] of Object.entries(labels)){
   const dim=a.dimensions[k],value=dim.score??dim.observed,axis=el('div',undefined,'axis'),bar=el('div',undefined,'bar'),i=el('i');i.style.width=Math.max(0,Math.min(100,value??0))+'%';bar.append(i);
   axis.append(el('span',label+' '+dim.weight+'%'),bar,el('strong',num(value)));d.append(axis);

@@ -25,3 +25,9 @@ test('mirrored shape delta flags source mask deformation; does not count raw bas
  assert(bad.measurements.every(m=>m.score===0));
  assert(mirrorFacts(a,null,'east/west').pending);
 });
+
+test('shared UV on opposite limbs does not contaminate per-bone registration',()=>{
+ const near={...layer,name:'near',x:20},far={...layer,name:'far',x:60};
+ const r=registrationFacts({layers:[{...far,name:'farShoe'},{...near,name:'nearShoe'}]},{layers:[near,far]},{near:part,far:part},'shared');
+ assert.equal(r.measurements.length,2);assert(r.measurements.every(m=>m.value===0));
+});

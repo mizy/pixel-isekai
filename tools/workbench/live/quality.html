@@ -15,7 +15,7 @@
       <div class="toolbar">
         <label>检索原子<input id="search" type="search" placeholder="ID / 槽位"></label>
         <label>槽位<select id="slot"><option value="">全部</option></select></label>
-        <label>状态<select id="status"><option value="">全部</option><option>PASS</option><option>REVIEW</option><option>FAIL</option><option>PENDING</option></select></label>
+        <label>状态<select id="status"><option value="">全部</option><option value="CANDIDATE_READY">候选达标</option><option value="CANDIDATE_FIX">候选待修</option><option>PASS</option><option>REVIEW</option><option>FAIL</option><option>PENDING</option></select></label>
         <label>排序<select id="sort"><option value="risk">问题优先</option><option value="score">高分优先</option><option value="low">低分优先</option><option value="name">名称</option></select></label>
       </div>
       <div class="list-head"><b>检测资产</b><span id="count" aria-live="polite"></span></div>
