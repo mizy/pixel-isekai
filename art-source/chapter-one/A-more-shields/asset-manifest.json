@@ -1,0 +1,100 @@
+{
+  "scope": "asset-only",
+  "base": "97669827547b375b4d0e5a655064c15e413ab7f4",
+  "items": [
+    {
+      "id": "iron-buckler",
+      "displayName": "锻铁圆盾",
+      "slot": "offhand",
+      "base": "wood_shield",
+      "views": [
+        "face",
+        "reverse",
+        "side",
+        "frontAngle",
+        "backAngle"
+      ],
+      "atlas1x": "iron-buckler/shield-1x.png",
+      "atlas4x": "iron-buckler/shield-4x.png",
+      "config1x": "iron-buckler/shield-1x.json",
+      "config4x": "iron-buckler/shield-4x.json",
+      "ornament": "iron-buckler/ornament.png",
+      "icon": "iron-buckler/icon.png",
+      "source": "source/iron-buckler.png",
+      "rarityEffectAnchor": "farHand",
+      "description": "紧凑圆形、锻铁叠层与黄铜中央凸饰",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "oath-kite",
+      "displayName": "誓约鸢盾",
+      "slot": "offhand",
+      "base": "wood_shield",
+      "views": [
+        "face",
+        "reverse",
+        "side",
+        "frontAngle",
+        "backAngle"
+      ],
+      "atlas1x": "oath-kite/shield-1x.png",
+      "atlas4x": "oath-kite/shield-4x.png",
+      "config1x": "oath-kite/shield-1x.json",
+      "config4x": "oath-kite/shield-4x.json",
+      "ornament": "oath-kite/ornament.png",
+      "icon": "oath-kite/icon.png",
+      "source": "source/oath-kite.png",
+      "rarityEffectAnchor": "farHand",
+      "description": "木芯、深蓝白鹰纹、铜边与尖底",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "prism-ward",
+      "displayName": "晶棱护盾",
+      "slot": "offhand",
+      "base": "wood_shield",
+      "views": [
+        "face",
+        "reverse",
+        "side",
+        "frontAngle",
+        "backAngle"
+      ],
+      "atlas1x": "prism-ward/shield-1x.png",
+      "atlas4x": "prism-ward/shield-4x.png",
+      "config1x": "prism-ward/shield-1x.json",
+      "config4x": "prism-ward/shield-4x.json",
+      "ornament": "prism-ward/ornament.png",
+      "icon": "prism-ward/icon.png",
+      "source": "source/prism-ward.png",
+      "rarityEffectAnchor": "farHand",
+      "description": "角状金属框、青色多面晶体与木背",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "sun-pavise",
+      "displayName": "日铸塔盾",
+      "slot": "offhand",
+      "base": "wood_shield",
+      "views": [
+        "face",
+        "reverse",
+        "side",
+        "frontAngle",
+        "backAngle"
+      ],
+      "atlas1x": "sun-pavise/shield-1x.png",
+      "atlas4x": "sun-pavise/shield-4x.png",
+      "config1x": "sun-pavise/shield-1x.json",
+      "config4x": "sun-pavise/shield-4x.json",
+      "ornament": "sun-pavise/ornament.png",
+      "icon": "sun-pavise/icon.png",
+      "source": "source/sun-pavise.png",
+      "rarityEffectAnchor": "farHand",
+      "description": "红色矩形弧顶、金属太阳浮饰、厚重背带",
+      "runtimeIntegrated": false
+    }
+  ],
+  "registration": "current shared renderer only registers wood_shield; main session owns official new offhand ID/atlas loading",
+  "visualVariants": "4 rigid shield shapes, 20 authored views, 4 standalone ornaments (not extra shields); 8 directional mapping via five actual views and existing mirror. No new rules or stat balance. Reuse existing six epic/legendary animation projects at actual farHand."
+}
