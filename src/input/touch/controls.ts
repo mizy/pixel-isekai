@@ -82,7 +82,7 @@ type StaticIcons = Readonly<Record<Exclude<TouchButtonId, 'brush' | 'skill1' | '
 function setIcon(el: HTMLElement, icon: number) {
   if (el.dataset.icon === String(icon)) return;
   el.dataset.icon = String(icon);
-  el.style.backgroundPosition = `${(icon % 8) * 100 / 7}% ${Math.floor(icon / 8) * 100 / 3}%`;
+  el.style.backgroundPosition = `${(icon % 8) * 100 / 7}% ${Math.floor(icon / 8) * 100 / 4}%`;
 }
 
 export function mountTouchControls(h: TouchHandlers, icons: StaticIcons): TouchControlHandle {

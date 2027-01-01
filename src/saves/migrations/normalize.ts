@@ -1,3 +1,4 @@
+import { patternMap } from '../../data';
 import {readOffhand,readPractice,isBrushTone,readLoadouts} from '../../data';
 import { STUDIO, ENDINGS, endingAvailable, type StudioKey } from '../../data';
 import { normalizeGarden } from './garden';
@@ -90,6 +91,7 @@ export function normalizeSave(raw: unknown, slot = 0): SaveData {
   // Consume legacy paid ranks once. Re-reading the normalized save sees zero.
   d.skillPoints = Math.min(999, d.skillPoints + int(sk.rewrite, 0, 0, 3));
   d.skills = {
+    ...patternMap(id=>int(sk[id],0,0,3)),
     ...(sk.power ? {power: int(sk.power, 0, 0, 3)} : {}),
     ...(sk.guard ? {guard: int(sk.guard, 0, 0, 3)} : {}),
     slash: int(sk.slash, 0, 0, 3),

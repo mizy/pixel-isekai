@@ -1,10 +1,11 @@
-import { ACTIVE_SKILL_IDS, ACTIVE_SKILL_BY_ID, type ActiveSkillId } from '../../data';
+import { isPattern, ACTIVE_SKILL_IDS, ACTIVE_SKILL_BY_ID, type ActiveSkillId } from '../../data';
 import { createRowPool, type CpuArena } from '../../memory';
 
 export const REWRITE_CD = 6;
 
 export function skillCooldownDuration(id: ActiveSkillId, rank: number) {
   const base = ACTIVE_SKILL_BY_ID[id].cooldown;
+  if(isPattern(id))return base-rank*.2;
   switch (id) {
     case 'stone': return Math.max(1.4, (base * 10 - rank * 2) / 10);
     case 'dodge': return Math.max(1.2, (18 - 2 * rank) / 10);

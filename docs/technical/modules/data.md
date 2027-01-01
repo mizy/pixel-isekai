@@ -196,3 +196,7 @@ garments 通过旧 KitStyle 查询独立衣裤 ID、槽位、配色和名称。�
 `townDisposition(id)` 从居民身份读取冻结的警戒职责、视野与谨慎参数。未指定的居民采用普通居民参数。角色贴图替换不影响判断。
 
 居民反应时间与停留时间使用模拟秒。巡逻、行商、酒客、普通居民复用同一套判断，参数通过 townDisposition 提供，独立仿真允许按实体配置。
+
+## [技能与衣裤共鸣](../../decisions/017.md)
+
+公开 patterns、patternIds、weaves、isPattern、isWeave 和 patternMap。Pattern 是技能 ID，Weave 由技能 ID 与 coat 或 trousers 后缀组成。每行对应两件固定特性的独立款式。garments 给出部位与套装色系，调用方不能根据字符串尾字推断部位。技能和衣裤复用旧表的等级、槽位和词条协议。

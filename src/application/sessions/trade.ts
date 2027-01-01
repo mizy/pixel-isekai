@@ -1,7 +1,7 @@
 import { present } from './battleFeedback';
 import { type Change } from '../settlements/settle';
-import { RECIPES, planCraft } from '../../crafting';
-import { FERRY_REWARDS, forgeTraits, forgeQuality, WEAPON_BY_ID, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
+import { planWeave, RECIPES, planCraft } from '../../crafting';
+import { weaves, type Weave, FERRY_REWARDS, forgeTraits, forgeQuality, WEAPON_BY_ID, MAX_REFINE, resolveWeaponStats, type StrongholdId } from '../../data';
 import { quoteAction, type Action, type Economy } from '../../economy';
 import { AMULET_MP_REGEN } from '../../characters';
 import { getQuestView } from '../../quests';
@@ -175,9 +175,12 @@ const services = RECIPES.map((recipe,index) => {
   return { index, action, label: '购买 · ' + WEAPON_BY_ID[a.id].name, tip: recipe.tip };
 }).filter(service => service.action.kind !== 'temper');
 
+const pieces=Object.freeze(Object.values(weaves));
+const labels=Object.freeze([...services.map(s=>s.label),...pieces.map(p=>'共鸣 · '+p.name)]);
 export function createForgeMenu(
   session: Pick<
     PlayState,
+    | 'gear' | 'inventory' | 'saveNow' | 'rng'
     | 'submitTrade'
     | 'input'
     | 'pressed'
@@ -210,6 +213,13 @@ export function createForgeMenu(
 
   function forgeView(): UI.ForgeView {
     const snapshot = session.economy();
+    const piece=pieces[session.forgeSel-services.length];
+    if(piece){
+      const {cost,error}=planWeave(piece.id,session.items.gel,session.equipment.kit);
+      return UI.forgePreview({labels,sel:session.forgeSel,cost,error,items:session.items,weapon:null,
+        preview:{weave:piece.id},tip:piece.name+' · '+(piece.tone==='silver'?'银鬃':'星火')+'套装',
+        msg:session.forgeMsg,touch:session.input.touchMode});
+    }
     const sel = services[session.forgeSel] ? session.forgeSel : 0;
     const { index, action, tip } = services[sel]!;
     const { quote: q, budget } = action.kind === 'buy'
@@ -247,7 +257,7 @@ export function createForgeMenu(
       };
     } else preview = { potions: session.items.potion };
     return UI.forgePreview({
-      labels: services.map((r) => r.label),
+      labels,
       sel,
       cost: q.cost,
       budget,
@@ -261,9 +271,29 @@ export function createForgeMenu(
     });
   }
 
+  function weave(id:Weave){
+    const {gear,inventory,rng}=session;
+    const {cost,error}=planWeave(id,session.items.gel,session.equipment.kit);
+    if(error)return error;
+    const payment=inventory.prepare({...session.items,gel:session.items.gel-cost.gel});
+    if(!payment.valid())return '材料已变化';
+    const before=gear.read(),rolls=rng.gearRolls();
+    const failed=gear.workOnKit(id,rng.forge);
+    if(failed)return failed;
+    payment.apply();
+    if(!session.saveNow()){
+      payment.rollback();
+      gear.restore(before);
+      rng.restoreGearRolls(rolls,0);
+      return '保存失败，已退还材料';
+    }
+    present(()=>session.audio.play('trade'));
+    return '已入行囊 · '+weaves[id].name;
+  }
+
   function updateForge(): void {
     if (session.mode !== 'forge') return;
-    const intent = UI.forgeIntent(session.forgeSel, services.length, panelInput(session));
+    const intent = UI.forgeIntent(session.forgeSel, labels.length, panelInput(session));
     if (intent === 'close') {
       session.focus.select('forge', 0);
       session.forgeMsg = '';
@@ -273,6 +303,11 @@ export function createForgeMenu(
       session.focus.select('forge', intent);
       session.forgeMsg = '';
     } else if (intent === 'confirm') {
+      const piece=pieces[session.forgeSel-services.length];
+      if(piece)return session.submitTrade(()=>{
+        if(session.mode==='forge'&&pieces[session.forgeSel-services.length]===piece)
+          session.forgeMsg=weave(piece.id);
+      });
       const service = services[session.forgeSel];
       if (!service) return;
       const submit = () => {

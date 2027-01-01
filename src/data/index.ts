@@ -19,6 +19,7 @@ export * from './maps/discoveries';
 export * from './maps/places';
 export { createCatalog, type Definition } from './schemas/catalog';
 export * from './skills/catalog';
+export * from './skills/resonance';
 export { itemLimits, type ItemId } from './items/limits';
 export { WILD, wildKind, wildRecovery, wildZone, wildContact, type WildKind } from './monsters/wild';
 export { knightThrust } from './monsters/base';

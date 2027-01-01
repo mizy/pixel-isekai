@@ -1,3 +1,4 @@
+import { patternIds } from '../../data';
 import type { ExperienceSnapshot } from '../../progression';
 import type { PlayerMotion, PlayerVitals } from '../../characters';
 import type { Dir, Monster } from '../../data';
@@ -103,7 +104,7 @@ export const SKILL_KEYS: readonly SkillKey[] = Object.freeze([
   'crescent',
   'ward',
   'step',
-  'parry', 'dodge', 'frost', 'stone',
+  'parry', 'dodge', 'frost', 'stone', ...patternIds,
 ]);
 
 /** 连段窗口（秒）：上一段收招后仍可继续下一段 */
@@ -130,7 +131,7 @@ export interface SlashArcFx {
   accent: string;
   t: number;
   maxT: number;
-  kind: 'arc' | 'ring' | 'burst' | 'hit' | 'blade';
+  kind: 'arc' | 'ring' | 'burst' | 'hit' | 'blade' | 'bolt' | 'orbit' | 'return' | 'crystal' | 'meteor' | 'hive' | 'dial' | 'flame' | 'needle';
   reverse: boolean;
 }
 

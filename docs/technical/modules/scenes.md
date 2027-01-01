@@ -152,3 +152,7 @@ P3-A：`overworld/valleyPainting` 用本页 data 中的坐标和只读 questChoi
 画室远处的“◆ 挑战”只引导首次挑战。展廊、深厅和终厅分别读取 `progress.puppet`、`progress.color` 和 `progress.cleared`。房间已通关时，读档清空临时敌人也不会恢复地标。进入试战点范围后由[交互提示](application.md)说明开战或再战，场景不重复绘字。
 
 玩家姿态从会话当前衣裤取得 `clothing`，不从面板光标、背包副本或居民状态推断。旧档无穿戴信息时仍绘制原形象。
+
+## [技能与衣裤共鸣](../../decisions/017.md)
+
+overworld 复用 arcFx 的只读坐标。bolt、needle、return 按射线绘制，orbit、meteor、hive、crystal、dial 和 flame 按命中半径绘制。轨迹与衣裤光效共用 18 条上限，低细节减少采样，suppressImpacts 不绘制。没有新计时器或判定回调。

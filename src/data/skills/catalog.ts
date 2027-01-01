@@ -6,7 +6,8 @@ import type { SpellElement } from '../effects/presets';
 
 export const FIREBALL_LIFETIME = 1.15;
 
-export type ActiveSkillId = 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost' | 'stone';
+import { type Pattern, patterns, patternIds, patternMap } from './resonance';
+export type ActiveSkillId = Pattern | 'fire' | 'rewrite' | 'jump_slash' | 'starlight' | 'gust' | 'crescent' | 'parry' | 'dodge' | 'frost' | 'stone';
 
 export function fitsSkillWeapon(id: ActiveSkillId, family?: WeaponFamily) {
   const allowed = ACTIVE_SKILL_BY_ID[id]?.families;
@@ -146,6 +147,7 @@ export const ACTIVE_SKILLS: readonly ActiveSkillDef[] = freezeData([
     unlockHint:'通用 · 无武器限制',
     desc:'抛出石头，中距离能击中头部。走近落石，点按踢、长按投。升级缩短冷却。',
   },
+  ...patternIds.map(id=>({...patterns[id],id,recover:.18,presentation:patterns[id].tone==='silver'?'ice' as const:'fire' as const,unlockHint:'通用 · 无武器限制'})),
 ] satisfies ActiveSkillDef[]);
 
 export const ACTIVE_SKILL_BY_ID = Object.freeze(Object.fromEntries(
@@ -162,6 +164,7 @@ export const SKILL_SLOT_LABELS = Object.freeze(['K', 'L', 'U'] as const);
 
 /** 主动技能 → 存档 skills 字段 */
 export const ACTIVE_SKILL_RANK_KEY = Object.freeze({
+  ...patternMap(id=>id),
   fire: 'fire',
   rewrite: 'rewrite',
   jump_slash: 'jumpSlash',

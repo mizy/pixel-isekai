@@ -1328,3 +1328,18 @@ flowchart LR
 ### 1.14 童年画册
 
 `data/maps/pages.ts → application/sessions/pages.ts + relics.ts → scenes/overworld/pagePainting.ts` 表示数据流。场景通过 Presentation 查询 day 和 drawn(id)，不依赖 application。会话通过 saves 公开入口写入 v7 pages，旧档无标记。命令在模拟步内同步结算，场景更换清理受伤历史与延迟命中，未添加全局监听器。
+
+### 装备共鸣
+
+[数据流与取舍](../decisions/017.md) · [玩家获得表](../design/player-guide.md#共鸣技能与衣裤)
+
+```text
+src/
+  data/skills/resonance.ts       款式、技能和效果说明
+  crafting/index.ts             熔炉材料和容量检查
+  equipment/workshop.ts         生成独立实例
+  combat/skills/resonance.ts     命中、控制和图形坐标
+  application/sessions/trade.ts   熔炉结算与存档回滚
+  application/sessions/battleControls.ts  技能释放与命中提交
+  scenes/overworld/bladePainting.ts      像素轨迹
+```

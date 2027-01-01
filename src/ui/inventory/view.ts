@@ -138,6 +138,7 @@ export const INV_UI = Object.freeze({
   filter: (i: number): Rect => [12 + i * 46, 47, 45, 39],
   cell: (i: number): Rect => [12 + (i % 5) * 46, 86 + Math.floor(i / 5) * 46, 44, 44],
   page: (i: number): Rect => [150 + i * 47, 224, 44, 39],
+  skillPage: [12,208,228,46] as Rect,
   skill: (i: number): Rect => [12 + (i % 3) * 77, 50 + Math.floor(i / 3) * 52, 74, 49],
   slot: (i: number): Rect => [255 + i * 70, 164, 67, 41],
   discard: [255, 156, 207, 44],

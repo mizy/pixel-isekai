@@ -11,8 +11,11 @@ export { INV_UI } from './view';
 export type { InventoryView, InventorySkillRow } from './view';
 
 function skills(p: Paint, v: InventoryView) {
+  const page=Math.floor(v.skillSel/9);
+  p.button(A.skillPage,'下一页 · '+(page+1)+' / '+Math.ceil(v.skills.length/9));
   v.skills.forEach((s, i) => {
-    const r = A.skill(i),
+    if(Math.floor(i/9)!==page)return;
+    const r = A.skill(i%9),
       [x, y] = r;
     p.box(r, v.skillSel === i, s.locked ? j.shade : j.paper);
     p.icon(s.icon, x + 26, y + 1, 1.3, s.name);
