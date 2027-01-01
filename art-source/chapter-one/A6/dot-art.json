@@ -1,0 +1,24 @@
+{
+  "task": "A6",
+  "id": "bow-held-art-interface-audit",
+  "status": "blocked",
+  "source": "Existing original reed_shortbow and hunting_bow plus heldArt probe of the same old reed sprite only; no new weapon",
+  "pose": "384 actual shared frames / 384 independent input probes; arrows and strings missing solely in heldArt path; not new weapon, not integrated",
+  "screens": {
+    "844x390": "review-844x390.png",
+    "568x320": "review-568x320.png"
+  },
+  "assets": [
+    "README.md",
+    "audit.json",
+    "audit.mjs",
+    "browser-check.cjs",
+    "browser-check.json",
+    "make-review.mjs",
+    "native-audit.png",
+    "review-568x320.png",
+    "review-844x390.png",
+    "review.html",
+    "dot-art.json"
+  ]
+}

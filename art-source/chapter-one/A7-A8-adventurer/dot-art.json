@@ -1,0 +1,40 @@
+{
+  "task": "A7-A8",
+  "id": "adventurer-coat-and-trousers",
+  "source": "exact existing official adventurer variant0, extract only",
+  "pose": "38 native garment slots; eight directions, 5 mixes; not integrated",
+  "screens": {
+    "844x390": "evidence-844x390.png",
+    "568x320": "evidence-568x320.png"
+  },
+  "assets": [
+    "README.md",
+    "adventurer-coat.json",
+    "adventurer-coat.png",
+    "adventurer-trousers.json",
+    "adventurer-trousers.png",
+    "browser-check.cjs",
+    "browser-check.json",
+    "coat-icon.png",
+    "evidence-568x320.png",
+    "evidence-844x390.png",
+    "factory-568x320.png",
+    "factory-844x390.png",
+    "factory-check.json",
+    "factory-check.mjs",
+    "factory-cut-568x320.png",
+    "factory-run-844x390.png",
+    "make-review.mjs",
+    "native-hd-idle-comparison.png",
+    "native-report-hd.json",
+    "native-report.json",
+    "pack-report.json",
+    "pack-review.py",
+    "pack.py",
+    "render.mjs",
+    "review.html",
+    "studio.json",
+    "trousers-icon.png",
+    "dot-art.json"
+  ]
+}
