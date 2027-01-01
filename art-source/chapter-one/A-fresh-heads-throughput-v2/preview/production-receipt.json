@@ -1,0 +1,432 @@
+{
+  "scope": "genuinely new original production, 2 sheets, 4 atoms, 20 source-direction components; no existing texture reused as output. Timing starts before image generation, includes environment retry, native screen review and mouth-anchor rework.",
+  "times": {
+    "start": "2027-01-01T16:20:32Z",
+    "generated": "2027-01-01T16:21:28Z",
+    "generated2": "2027-01-01T16:22:42Z",
+    "prep": "2027-01-01T16:23:12Z",
+    "pack": "2027-01-01T16:23:25Z",
+    "import": "2027-01-01T16:23:37Z",
+    "initial": "2027-01-01T16:23:55Z",
+    "rework": "2027-01-01T16:24:48Z",
+    "final": "2027-01-01T16:25:17Z"
+  },
+  "seconds": {
+    "generationAndSourceReady": 130,
+    "firstCandidate": 203,
+    "visualReworkAndFinalCandidate": 82,
+    "endToEndCandidate": 285,
+    "formalApproval": null
+  },
+  "firstPass": 4,
+  "finalCandidate": 4,
+  "formalAccepted": 0,
+  "observedCandidateRatePerHour": 50.53,
+  "oldProductionThroughput": "not measured; do not claim twofold end-to-end gain",
+  "benchmarks": [
+    {
+      "name": "dot-v2-fresh-initial",
+      "provenance": {
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "semanticSchema": "atom-semantic-contracts-v1",
+        "semanticReport": "semantic-visibility.json",
+        "structuralReport": "structural-registration.json",
+        "motionReport": "motion-quality.json",
+        "compatibilityReport": "compatibility-quality.json",
+        "materialReport": "material-quality.json",
+        "referenceDigest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+        "referenceReport": "quality-reference.json",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "pairs": 108,
+        "pairMs": 1317.597959,
+        "profile": "batch",
+        "suiteMeasurementMs": 2900.882584
+      },
+      "timings": {
+        "count": 4,
+        "scope": "per-atom native quality measurements and image preparation, not art generation",
+        "totalMs": 339.30608200000006,
+        "medianMs": 60.55316600000015,
+        "p95Ms": 137.5318749999999,
+        "maxMs": 137.5318749999999
+      },
+      "assets": [
+        {
+          "id": "dot-creek_bridgekeeper-face",
+          "slot": "face",
+          "score": 96.86,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 87.45,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-south_keeper-face",
+          "slot": "face",
+          "score": 96.67,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 86.67,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-creek_bridgekeeper-hair",
+          "slot": "hair",
+          "score": 97.86,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 94.77,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-south_keeper-hair",
+          "slot": "hair",
+          "score": 97.91,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 94.95,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "dot-v2-fresh-final",
+      "provenance": {
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "semanticSchema": "atom-semantic-contracts-v1",
+        "semanticReport": "semantic-visibility.json",
+        "structuralReport": "structural-registration.json",
+        "motionReport": "motion-quality.json",
+        "compatibilityReport": "compatibility-quality.json",
+        "materialReport": "material-quality.json",
+        "referenceDigest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+        "referenceReport": "quality-reference.json",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "pairs": 108,
+        "pairMs": 1291.3575830000002,
+        "profile": "batch",
+        "suiteMeasurementMs": 2868.6399579999998
+      },
+      "timings": {
+        "count": 4,
+        "scope": "per-atom native quality measurements and image preparation, not art generation",
+        "totalMs": 332.532876,
+        "medianMs": 57.406083999999964,
+        "p95Ms": 135.88987500000007,
+        "maxMs": 135.88987500000007
+      },
+      "assets": [
+        {
+          "id": "dot-creek_bridgekeeper-face",
+          "slot": "face",
+          "score": 96.86,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 87.45,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-south_keeper-face",
+          "slot": "face",
+          "score": 96.67,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 86.67,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-creek_bridgekeeper-hair",
+          "slot": "hair",
+          "score": 97.86,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 94.77,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-south_keeper-hair",
+          "slot": "hair",
+          "score": 97.91,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 94.95,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "dot-v2-fresh-final-full",
+      "provenance": {
+        "animationRevision": "c4a0f0995a954800e2d40f3dd26da1d70c0acf02",
+        "semanticSchema": "atom-semantic-contracts-v1",
+        "semanticReport": "semantic-visibility.json",
+        "structuralReport": "structural-registration.json",
+        "motionReport": "motion-quality.json",
+        "compatibilityReport": "compatibility-quality.json",
+        "materialReport": "material-quality.json",
+        "referenceDigest": "99e6d512ad9692ca989d15c9ef7d4a2fbd284b01cdc637146273bfcde63d3eed",
+        "referenceReport": "quality-reference.json",
+        "bodyScope": [
+          "male",
+          "female",
+          "sturdy"
+        ],
+        "pairs": 108,
+        "pairMs": 1313.8667500000001,
+        "profile": "full",
+        "suiteMeasurementMs": 3496.1403330000003
+      },
+      "timings": {
+        "count": 4,
+        "scope": "per-atom native quality measurements and image preparation, not art generation",
+        "totalMs": 526.3122510000003,
+        "medianMs": 89.7562089999999,
+        "p95Ms": 205.34266700000012,
+        "maxMs": 205.34266700000012
+      },
+      "assets": [
+        {
+          "id": "dot-creek_bridgekeeper-face",
+          "slot": "face",
+          "score": 96.86,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 87.45,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-south_keeper-face",
+          "slot": "face",
+          "score": 96.67,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 100,
+            "A": 86.67,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-creek_bridgekeeper-hair",
+          "slot": "hair",
+          "score": 97.86,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 94.77,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        },
+        {
+          "id": "dot-south_keeper-hair",
+          "slot": "hair",
+          "score": 97.91,
+          "grade": "S",
+          "eligible": true,
+          "status": "PENDING",
+          "coverage": 100,
+          "hard": 0,
+          "dimensions": {
+            "T": 100,
+            "G": 96.67,
+            "A": 94.95,
+            "D": 100,
+            "M": 100,
+            "V": 100
+          }
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "target": "hair/dot-south_keeper-hair",
+      "detected": true,
+      "occluded": {
+        "leftEye": 52.2673031026253,
+        "rightEye": 34.44709626093874,
+        "mouth": 0
+      }
+    },
+    {
+      "target": "hair/dot-creek_bridgekeeper-hair",
+      "detected": true,
+      "occluded": {
+        "leftEye": 23.46857597454256,
+        "rightEye": 28.878281622911693,
+        "mouth": 0
+      }
+    }
+  ],
+  "measuredWallSeconds": {
+    "oldV1WholeCatalog": 11.6,
+    "newV2WholeCatalogQuick": 17.29,
+    "newV2FourCandidateQuick": 2.02,
+    "newV2FourCandidateFull": 4.16
+  },
+  "comparison": {
+    "oldV1ExactRevision": "42aee732ff216ca5f003adbeb1cd2d1235bdd597",
+    "v1TargetRows": [
+      {
+        "id": "ATM-009",
+        "target": "face/dot-south_keeper-face",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-003",
+        "target": "face/dot-south_keeper-face",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-009",
+        "target": "face/dot-creek_bridgekeeper-face",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-003",
+        "target": "face/dot-creek_bridgekeeper-face",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-009",
+        "target": "hair/dot-south_keeper-hair",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-003",
+        "target": "hair/dot-south_keeper-hair",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-009",
+        "target": "hair/dot-creek_bridgekeeper-hair",
+        "status": "PASS"
+      },
+      {
+        "id": "ATM-003",
+        "target": "hair/dot-creek_bridgekeeper-hair",
+        "status": "PASS"
+      }
+    ],
+    "v2Catalog": {
+      "assets": 178,
+      "candidateEligible": 167,
+      "formal": {
+        "PASS": 0,
+        "REVIEW": 0,
+        "FAIL": 0,
+        "PENDING": 178
+      }
+    },
+    "caveat": "Old V1 only whole-catalog command, new targeted command checks selected assets against all adjacency candidates; wall screening latency for four new candidates down 64.14% vs V1 whole-catalog, but same-scope full catalogue V2 is slower and evaluates more. No clean matched end-to-end production comparison or formal yield."
+  },
+  "review": {
+    "nativeFrames": 480,
+    "matchedNonHeadTransforms": 240,
+    "portraits": 14,
+    "voiceAndBlink": "2/2",
+    "actualPortraitRework": "broadened Noi mouth ROI to cover original smile corners; narrowed carpenter mouth patch around goatee; manually reviewed actual renderer output; geometry and textures unchanged"
+  }
+}

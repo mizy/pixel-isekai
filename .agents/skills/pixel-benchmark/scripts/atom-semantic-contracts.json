@@ -272,6 +272,80 @@
           300
         ]
       }
+    },
+    {
+      "target": "hair/dot-south_keeper-hair",
+      "actor": "south_keeper",
+      "face": "dot-south_keeper-face",
+      "omitSlots": [
+        "hat"
+      ],
+      "regions": {
+        "leftEye": [
+          0.335,
+          0.54,
+          0.1,
+          0.065
+        ],
+        "rightEye": [
+          0.685,
+          0.54,
+          0.1,
+          0.065
+        ],
+        "mouth": [
+          0.515,
+          0.77,
+          0.16,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Noi hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -117.19396719999999,
+          -255.17241,
+          240.4224144,
+          296.1690588
+        ]
+      }
+    },
+    {
+      "target": "hair/dot-creek_bridgekeeper-hair",
+      "actor": "creek_bridgekeeper",
+      "face": "dot-creek_bridgekeeper-face",
+      "omitSlots": [],
+      "regions": {
+        "leftEye": [
+          0.34,
+          0.52,
+          0.1,
+          0.06
+        ],
+        "rightEye": [
+          0.675,
+          0.52,
+          0.1,
+          0.06
+        ],
+        "mouth": [
+          0.51,
+          0.775,
+          0.045,
+          0.035
+        ]
+      },
+      "visibilityMaxOccludedPercent": 10,
+      "rule": "Normal clear-eyed original candidate hair, explicit front face ROI; no deliberate eye遮挡. Noi hat omitted in pure head pairing; original cast unchanged.",
+      "negative": {
+        "hairBox": [
+          -109.32758419999999,
+          -255.17241,
+          224.68965839999998,
+          240.7389208
+        ]
+      }
     }
   ]
 }
