@@ -1,0 +1,19 @@
+{
+  "id": "goblin_king",
+  "sampleCount": 11240,
+  "heldSamples": 21440,
+  "heldError": 2.237726045655905e-15,
+  "foreGap": 0.4488588699108399,
+  "originalGap": 0.4540731064119176,
+  "cardinalBoot": 0,
+  "rigidLengthDelta": 0,
+  "deathOriginal": 12.19919554724819,
+  "deathCandidate": 12.19919554724819,
+  "maxNonDeathAngleStep": 17.883069653396078,
+  "maxAxis": {
+    "clip": "slam",
+    "dir": "sw",
+    "bone": "LFore"
+  },
+  "notes": "Non-death fists remain exactly on original shaft anchors. Death retains original independent hand release. Forearm material endpoint versus fist center: diagnostic, with real fist texture overlap; no reauthoring untouched cardinal frames."
+}

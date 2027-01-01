@@ -1,0 +1,1950 @@
+[
+  {
+    "w": 844,
+    "h": 390,
+    "run": "candidate/F.B4-goblin-king/actor/goblin_king/goblin-king-eight-v1",
+    "checks": [
+      {
+        "name": "idle",
+        "t": 350,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "56c19ddc5419c338b9695f1a3280728045e0d0b030e68c1454d3b333892fb42c",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "d7def84d5e45fedfe3622d5e78b001515d81e50431023150c81a7111098e1ef8",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "677ad9b2a6870a156e4f30caf81be5080061bf4d4a96363f436959acb6c9abae",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "ef209fd690d39658c3baef9e9c76690d4e6ec2f9f7e78a6da4fc5476c9b8cb0f",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "b49f86aa3d75fcfefc51e164c724b16c6ec289aa937b737924b7af646baa7b2f",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "848142887b37259de2c7e697d01d5d0c6f359326c0d5e0473943747c99246923",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "4cb0a35c802fdf8aea7953515c1a7ec9e3fd8c873ed132e6cfb1db7d3e7c38ef",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "259a2c82a356964d2237b01db8cd9fab30090e5ee63d90fda96cfb92939b31bc",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "t": 292,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "4df71d6d9c584b7f24bed655365fe46c1716d7c33dd9db19a1dfeb9cbbd91312",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "a1e44368db7efef99c6b6a0d19ed282f2a39f952695bd1339791135d20fe9946",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "4206c1f6d73b0f1fea19ae763d9e421bdc2723c56093df179a7f0e71a4788ae7",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "d70472d7cb184f08d4391b7d4ee0fac38e822fb8740db8155f9832a11d3e3c4c",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "71cccbb0ff6351d7632901cb84137f364c18c0c8c1f2a4b2bd8056da7feda0bb",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "55c8e12f612d7a6718d2cf6f2a884e22b10627d1d740bc900a34d258c3a78be9",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "a92ea25d04661f650c70d4fcba0a985593ea2e9fb0aed2ab1b091c8fd8beba44",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "9624e516acefe561fdf84eb4de5517087cd09dc5ed1bef957496fb50241f49e3",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "windup",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "77ae75b33c7deaf323e610626e65807fa3579a93a8690a1e8522ef7926ed7bc1",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "f126feaf0c5d0fbcd1623961fe9bb12754efd199a52c6dec6615e1fc6e878162",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "e1b33f820efeac9059a76b86849d97a225eaec83bf6bf465936749c06b7485d2",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "a13fe6eeeef9cb5ce4091b80eed7e6255d891ed2711552c00c8b60e3b455464a",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "3adf5bb35f039160a77ca450af7716d3ed26e759baeafc403be9355e5697c9c5",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "33f02e8f225f27ee5151e5f85c027397db6e67ad8c5b891909cb361883992e04",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "7eaecd95d0cb0e348865ed7343770e1da6681c10a19d6e5f9e8c7acce492d070",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "9a66a0942df47340784ca70f4e0171fbeb89faa7edd50f21a07e27f83f518037",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "36cd86a33a29857b9d463024a2d4258dc8eec61907b62fb0a405ce69ced0e8ad",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "23c2c8203c0cf87b4eb52907bd6008bd3e0a180bac058efb0b52992e4a7b9f4b",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "989cf2e5a282685b5e523a4cff4da4d9959b55e00701dd371ad87205ee7e6574",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "d17e59c8b7c69ce25a3e5363ff5f8c0a1306d0871aeb2a7539256b7689b229ab",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "d113594f99a3b5073f668a8e78f8a8b37efacd9b9b351b80dc77c0874957496f",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "fae8c01ea026f539252409bc66683131839845c65b5b351d277ad4ae60844329",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "3bc1fd31d50ae094757251a09dfdddbcdebff58e945f009f391ba328636bb53c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "60c1d93a8bfe46d47131ef86242509de0e8758e74078f69d83f9c06d04580e54",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "hurt",
+        "t": 120,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "8254e8a5c6e1cdaca530a6257efc76d7ff92c95e293bde6a1e98cf8e8b9ce0eb",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "9f0f75ed642d6661dc61e259e9b8874a302ea959d3169f7f2a5f7927e21dc7b7",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "b82d49732640e5d7d3c1b08a2e78ae4beb3c98e4e7f2b5fbd2269bbbe50a864f",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "c004a867561e3b639be8f27d03efa8b76373149bf4b86a2c345c95d2b07a35a2",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "33cce1b15b44139501c6e599f72df25d2ed51cbf62d49eea5c990d8ac8a91d87",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "ce402f32df9323bf50ae110e513b264a140f2201434720999f7a6fa7a16e5b04",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "51e6a1bc2baabad8a2bccfb45b5638ceec14e2c30d1376267a20544fbae14fbf",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "1de6e3274f68e9f8ea1193bb147ed8e7a96cdedb1064577c9a1f640e485cd41c",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "death",
+        "t": 333,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "d12a25e2a54cf5884793bfcc93fa24a4238ed6aa64f92260db6448226b9bc06f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "5a6a0bf56409263b385f4134a082b47825e4a32eb07bb470a864b233b50eed6c",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "56b42a2810388e04affe98f3821e3535ff95cc381980e88a78c21d5a9e699e65",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "46be92564cf2c118ffbdb9f827007d98bd1ff623171a5f86d78d381496b222b1",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "91b770fe28a8dbb6f8c5778f1abd42563158cc4ce5882fd4a5c10fd5970a9d48",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "18355d09b06d2b6fa9b00b71387cae793fc77c3de83acee2349c73d7a507b07b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "37ba509aaac362d23c9e43648bec1e2b00fa6703d67f232b0f0591bbff637001",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "140176e884a45225d01a23211ee7679686656b00d7f68bc17b8d01027e89e2c8",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "slam_windup",
+        "t": 310,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "fa8ddcd5df3ebf31e3d4c22343491c978f641d2a01f6fd2338c46f26f3cb2035",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "cd32df5bf357d30fa6dfcf2565225a110c214eee6d50b904a669b9d4073fb419",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "b145ffa0b44963f852e6ca978caff668fd17d6f3f7cd6a434b26846fdc93c7de",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "0d8cb662f1dfeefc2ca7b8d2ecbf69dd701ef170a56b0325865318e6e7dd739e",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "8d70af54068afa6a99667d14104e1b2ab3c95846e8ed7de54fff8a038ce88568",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "2ff1be344fd9d46c1955a11bdc0b682c2307a2678b630c01be705f43b0d126e1",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e9499789f3172d7e20131ffddbbabfca6abd5a4421e57d1d69c6b42fad3e1ce7",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "2f62d8e87a067dc1069f06ea27df0c80cd184ab69cd6a43a46bca002b3b3a848",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "slam",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "28874cb37ede62c6b7660f24de91f84c1768e25ddbac018dc2a3fcae8279ac52",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "a6ed503d6d84b3aeed884a917ec9fdce5fcb6e3778ecf18024feb017c00ad017",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "628174b458a130addef71758d8d0fcc5449c94706254c1dfe9917b0ca237cc9a",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "113326d9f69edd22fb8a87751279a11da26429fd3e286e88f1f58458d31a2d12",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "e49c2239c42fad80e3e055079c3194d272e75c37506fd03a48f9c5940df803fc",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "f016556d200862a5420e6770ddb9f88d829886a90c5f068a37e9522dd271066b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e1300b977f1215ad6521b4f4990e5fc627edf3054aa5fd3e9c866051ba48659c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "12007a28428c3c4b80aa99cc0fea7d96f13b3c7492b033e457b73c11141819a2",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge_windup",
+        "t": 225,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "a4986a107b5afe257d530362929cf2206d0b9efb77552551286dfe6fb1bcd67f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "dca7db6f23e95506c279697b34c3a0f3ed812c3b6cfa12ec1b413cb9fd1ce58a",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "acc456aa5e8f7efbbcfba6dfa4dd9e1cb2bd8b1dc6b0915e8335b190c8e0df8b",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "fca362cbc5c848947cc8e332cd6371e32736de92c615f235e7f06b5207331656",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "861e3a58bfb31cd356208aad05e6cd3028a4a8a5fa44e898e7cbf9a7f105351e",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "2d611ee960da7e2a495b6124a0ae58670c68f5cdb4b14953e451a27af7d7e4bf",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ca8fe40234ebbe4b9421c4aeba95f8c88906f9776fbd8587311b09566a4a2c71",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "7347aa63a487fc10dd50ecee6315639733c7a270eff5b9094acb8e3dc16f01be",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge",
+        "t": 210,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "63fe2bfb4aadd08bb7d476e2076b9d20e6d21465a22db8d08b84e2651ec46260",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "e61d0f3f5c22548ade5d2c95a0573d04b449425c0e8c114217904400bc5a5e04",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "7e4de519d133871fcc4f08f5491076e9891bab2d8c5fca629d6edc1bdcfa49ca",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "925752c0f44e4a9a8bad2e9c703473163c8e9add5438d6ddea29f30abecacbfb",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "10f82f889c4dfc099b4c28b8e0288d6bcfeefb6546b459b0ec375cadced4adb3",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "68473461d7a0315f0e87f7d9a24d63d3fe452f7b837d4ca897d7771903fb83c7",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "d67a1aa478cf5ee486482cf1a6944eba4eb6fed5d83eae31b49b5117f24e2627",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "1720e8863bf729d0a8b28af0670573907366d9e3ff5c6f176ef08427dad86ada",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge_stop",
+        "t": 250,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "83d2c54aba8ce94965ab5b107c76e83418f5b76fa14ea994a2a124d0b7c67df8",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "c1c44e7725091f911d253ac1486933c3efbc3c1bb81e7fa4bf14999ab31627ff",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "dcd42d74c953c7a0c63bdca06f75fcdb98890721d38ac83feecfb90f2589b53f",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "887216f067fffcf6034b7ee568dc73cdddc6390d6a06e4bb906523faeb4ccbd6",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "b8c2cef3b55ea3b912a057325f22257ce78a3ef9e3233f0217b91253555d68c2",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "e44b40ecfa384ea3a3c340494f74ecbd8a0fb648b54e097596172c1d839ec3bb",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "1cb14dff22a5046efc71d9f3ff7605e01c2e6937ab5f07b17131a92ff53a2968",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "62efb1d62328557168f26976403322fa01944795152862d3d21c1225895d2fc9",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "volley_windup",
+        "t": 250,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "d72e1bc0f9464064a038d7ac40d00fb686194c792b3819f46a7d204a8fdd95f6",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "83ea71379e919e576ed97b7aa4a00c455db21d5bdae366235870946d0e776819",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "09ef2f32864e60ae65ffac7821474b4634f6aa1c250912c2d77126268eec162b",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "9dfef0a12d3254f267ae9ee991253c65a3aba71217c4e615bf130a359857e88e",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "30e3f562e6b896cd63030fe49771104b692629c8e6ea039bb13e5b4b7024f40c",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "e3dcddf351b7d9bc52f8584ab1761e19d8a6ce9313f8bd35ddfeae8abef2531e",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "9182986259af88f72ac574e8c9750dd2bbb210d43b2672a42354c1d02cd3de9d",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "c8eff0394515e6860d021fc70c38d7821681d2ebff5700b2bcb294268aa79e15",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "volley_release",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "095600cc737cf06794bb8f67c6665ea043997426d39dc4d03d31845a3876ab3d",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "2c0295bd0df55d6cff3ffa5d57ac0625167ca37fe764297e55f37be162327d62",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "76ae5c8dbeb4a99820ae1b1d87fb93ced3557f66e2f05f5402d8962d777560e9",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f5d9c7899bf41a450e86579a48b07e8e0734881eee135ab69251bb568202cbd5",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "af61e847017b898fb33551ee59a861002b6a14fc536cadc4f1c5e68dae5662e0",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "c9d02161c5c163ac2fe5ef8e27feebd4fc79ef3f5d0136b895a0cab6d4ceccf6",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ee6af907ab4c11aa3cbf24580bb92bf75d948a2c74cfa3a914bc2ce348ecf1f8",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "e1df371be384dd09b3c36baa423583eded22842c3b8e27561dcefd564e74ff68",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "summon",
+        "t": 417,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bdec280c41c75abb530c7d475448f1b2f1592bb7cc86f9fb8c3d46c4b3cf1a72",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "cea1d4d465a4c18f70ddd1327e36956b8511a856deddb1cc713b4f1d6ad1e157",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "97642ba31079df1a3188d9ba84c3bc69076fe85bd9bdb2e0cd68683846023f9b",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f95651faf3321dfd51333113279b5ade2e4cd3942cec6b54846813cacdf8bfd3",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "617531255cd598793de41da879a20362e85f91985f85c77edd3fa25deff3da00",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "caec5766bff95ce2ab5397e4b06f62e12dd6fb11ddfec567e419e9e965f3a7b9",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "1963b3c66e87dff797cb1b5665899caecf9c4245fee60af4b35f6ab97b3f60ab",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "061e65931c8c16c0fd12c3de2dfe4fd962960f4617490cfea3bb3f1d08b3b26c",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "phase_roar",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "978755ddbbd2877b7d1ed5789c5efcc869f78655b9a5a2cac7c5cd7da9a0aac5",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "e2254b6d4776f094a6a9151c1cec07b1bdac13a1c8363f39e6a6ba3115f9fc73",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "67377cbaff1ea7bccb63f4d4b23196258575e88aa20c4bd371d41c693ee602ec",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "ffb643c3b7281ccca54aff34016e3298a8d85e5329ba5169a3001d8b5ac6b7c5",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "a740826280c438ef409c11a920a92c7eec300c34424fcedcb8b9e9419d12b7d8",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "1cf842049e564abee1f2c915e12317c3f633eb1901593158e0f2250480dd5b0a",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e97cbab649de1223724ea51816b5a8514ae07b2e0992306dd5e4c334fc5bb1aa",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "00c6443f05ab44e4f5767b0dd7b70269132ccc0d899cb9c7f7e48cb8ebf5c8fd",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "hammer_recover",
+        "t": 286,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "1d53cfb748641e3ecbf57c36d845fcea50cd41ff47ac65949c67a1bb018eeb7f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "d8bb35f207663bb38fe1cb26773c452c57a7741c95d218526f59eb9e9244a411",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "276e283d5a02bd6d58f80b13dd1d73ac92c83fd5aed9df59a3d63a3c513218b9",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f95415bf6f777a32b544ef2955a36d12ee64697ac72fbea96f700b78394e2109",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "3157b5a1df83fa61dea835c1b54c835a2978e87a668c4b75ad36d51f4315de92",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "0c7b83cbf8ee195f977b9daa7a4b7075d0758ba3ca320b19c3f2004a929a221b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ffd08a6291242c1182bf2012de453eafd867b254d3a0ea11bbc065f1aa9e2628",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "684edd18da1c5021675cb7e8149663174e8f79aac883c77e487581d4045db2be",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "slam_attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "28874cb37ede62c6b7660f24de91f84c1768e25ddbac018dc2a3fcae8279ac52",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "a6ed503d6d84b3aeed884a917ec9fdce5fcb6e3778ecf18024feb017c00ad017",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "628174b458a130addef71758d8d0fcc5449c94706254c1dfe9917b0ca237cc9a",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "113326d9f69edd22fb8a87751279a11da26429fd3e286e88f1f58458d31a2d12",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "e49c2239c42fad80e3e055079c3194d272e75c37506fd03a48f9c5940df803fc",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "f016556d200862a5420e6770ddb9f88d829886a90c5f068a37e9522dd271066b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e1300b977f1215ad6521b4f4990e5fc627edf3054aa5fd3e9c866051ba48659c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "12007a28428c3c4b80aa99cc0fea7d96f13b3c7492b033e457b73c11141819a2",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge_attack",
+        "t": 210,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "63fe2bfb4aadd08bb7d476e2076b9d20e6d21465a22db8d08b84e2651ec46260",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "e61d0f3f5c22548ade5d2c95a0573d04b449425c0e8c114217904400bc5a5e04",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "7e4de519d133871fcc4f08f5491076e9891bab2d8c5fca629d6edc1bdcfa49ca",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "925752c0f44e4a9a8bad2e9c703473163c8e9add5438d6ddea29f30abecacbfb",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "10f82f889c4dfc099b4c28b8e0288d6bcfeefb6546b459b0ec375cadced4adb3",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "68473461d7a0315f0e87f7d9a24d63d3fe452f7b837d4ca897d7771903fb83c7",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "d67a1aa478cf5ee486482cf1a6944eba4eb6fed5d83eae31b49b5117f24e2627",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "1720e8863bf729d0a8b28af0670573907366d9e3ff5c6f176ef08427dad86ada",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "volley_attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "97c3d66f4369d5df17a78b5a785c720395db604c1cb6147f55545790a02d8903",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "3ec0add2f0db80720738070b82ddcab83327bafeec104bdf28529aedf6fe20b9",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "862fe703510b9ede6cb60f8c664fe62b800f30962a7b409123f71b3669221650",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "fc0f90930a53ad1f74be9dad200b1e05a063e5a0493bd24bdc66f040a3453b48",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "fdc9ea96064df3340745b98f3a85991b0f40586117b9c7ef0ddc8e2df24eecd1",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "43e36af2288c9e40aa4d114ddddf3225f2309408a2ae37bab0be2a48dba3e7e8",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "d78cc60625e08a2ceb5425e213b1faae0bf504592a07e798f7ef1ee40cdab662",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "5ce7e20bfaf77a35156a33ddb980236ae7012890389427dade8225c88d6680ad",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "melee_attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "36cd86a33a29857b9d463024a2d4258dc8eec61907b62fb0a405ce69ced0e8ad",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "23c2c8203c0cf87b4eb52907bd6008bd3e0a180bac058efb0b52992e4a7b9f4b",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "989cf2e5a282685b5e523a4cff4da4d9959b55e00701dd371ad87205ee7e6574",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "d17e59c8b7c69ce25a3e5363ff5f8c0a1306d0871aeb2a7539256b7689b229ab",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "d113594f99a3b5073f668a8e78f8a8b37efacd9b9b351b80dc77c0874957496f",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "fae8c01ea026f539252409bc66683131839845c65b5b351d277ad4ae60844329",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "3bc1fd31d50ae094757251a09dfdddbcdebff58e945f009f391ba328636bb53c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "60c1d93a8bfe46d47131ef86242509de0e8758e74078f69d83f9c06d04580e54",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "recovery",
+        "t": 286,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "1d53cfb748641e3ecbf57c36d845fcea50cd41ff47ac65949c67a1bb018eeb7f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "d8bb35f207663bb38fe1cb26773c452c57a7741c95d218526f59eb9e9244a411",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "276e283d5a02bd6d58f80b13dd1d73ac92c83fd5aed9df59a3d63a3c513218b9",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f95415bf6f777a32b544ef2955a36d12ee64697ac72fbea96f700b78394e2109",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "3157b5a1df83fa61dea835c1b54c835a2978e87a668c4b75ad36d51f4315de92",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "0c7b83cbf8ee195f977b9daa7a4b7075d0758ba3ca320b19c3f2004a929a221b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ffd08a6291242c1182bf2012de453eafd867b254d3a0ea11bbc065f1aa9e2628",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "684edd18da1c5021675cb7e8149663174e8f79aac883c77e487581d4045db2be",
+            "dynamic": true
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "w": 568,
+    "h": 320,
+    "run": "candidate/F.B4-goblin-king/actor/goblin_king/goblin-king-eight-v1",
+    "checks": [
+      {
+        "name": "idle",
+        "t": 350,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "56c19ddc5419c338b9695f1a3280728045e0d0b030e68c1454d3b333892fb42c",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "d7def84d5e45fedfe3622d5e78b001515d81e50431023150c81a7111098e1ef8",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "677ad9b2a6870a156e4f30caf81be5080061bf4d4a96363f436959acb6c9abae",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "ef209fd690d39658c3baef9e9c76690d4e6ec2f9f7e78a6da4fc5476c9b8cb0f",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "b49f86aa3d75fcfefc51e164c724b16c6ec289aa937b737924b7af646baa7b2f",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "848142887b37259de2c7e697d01d5d0c6f359326c0d5e0473943747c99246923",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "4cb0a35c802fdf8aea7953515c1a7ec9e3fd8c873ed132e6cfb1db7d3e7c38ef",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "259a2c82a356964d2237b01db8cd9fab30090e5ee63d90fda96cfb92939b31bc",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "walk",
+        "t": 292,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "4df71d6d9c584b7f24bed655365fe46c1716d7c33dd9db19a1dfeb9cbbd91312",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "a1e44368db7efef99c6b6a0d19ed282f2a39f952695bd1339791135d20fe9946",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "4206c1f6d73b0f1fea19ae763d9e421bdc2723c56093df179a7f0e71a4788ae7",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "d70472d7cb184f08d4391b7d4ee0fac38e822fb8740db8155f9832a11d3e3c4c",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "71cccbb0ff6351d7632901cb84137f364c18c0c8c1f2a4b2bd8056da7feda0bb",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "55c8e12f612d7a6718d2cf6f2a884e22b10627d1d740bc900a34d258c3a78be9",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "a92ea25d04661f650c70d4fcba0a985593ea2e9fb0aed2ab1b091c8fd8beba44",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "9624e516acefe561fdf84eb4de5517087cd09dc5ed1bef957496fb50241f49e3",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "windup",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "77ae75b33c7deaf323e610626e65807fa3579a93a8690a1e8522ef7926ed7bc1",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "f126feaf0c5d0fbcd1623961fe9bb12754efd199a52c6dec6615e1fc6e878162",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "e1b33f820efeac9059a76b86849d97a225eaec83bf6bf465936749c06b7485d2",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "a13fe6eeeef9cb5ce4091b80eed7e6255d891ed2711552c00c8b60e3b455464a",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "3adf5bb35f039160a77ca450af7716d3ed26e759baeafc403be9355e5697c9c5",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "33f02e8f225f27ee5151e5f85c027397db6e67ad8c5b891909cb361883992e04",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "7eaecd95d0cb0e348865ed7343770e1da6681c10a19d6e5f9e8c7acce492d070",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "9a66a0942df47340784ca70f4e0171fbeb89faa7edd50f21a07e27f83f518037",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "36cd86a33a29857b9d463024a2d4258dc8eec61907b62fb0a405ce69ced0e8ad",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "23c2c8203c0cf87b4eb52907bd6008bd3e0a180bac058efb0b52992e4a7b9f4b",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "989cf2e5a282685b5e523a4cff4da4d9959b55e00701dd371ad87205ee7e6574",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "d17e59c8b7c69ce25a3e5363ff5f8c0a1306d0871aeb2a7539256b7689b229ab",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "d113594f99a3b5073f668a8e78f8a8b37efacd9b9b351b80dc77c0874957496f",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "fae8c01ea026f539252409bc66683131839845c65b5b351d277ad4ae60844329",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "3bc1fd31d50ae094757251a09dfdddbcdebff58e945f009f391ba328636bb53c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "60c1d93a8bfe46d47131ef86242509de0e8758e74078f69d83f9c06d04580e54",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "hurt",
+        "t": 120,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "8254e8a5c6e1cdaca530a6257efc76d7ff92c95e293bde6a1e98cf8e8b9ce0eb",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "9f0f75ed642d6661dc61e259e9b8874a302ea959d3169f7f2a5f7927e21dc7b7",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "b82d49732640e5d7d3c1b08a2e78ae4beb3c98e4e7f2b5fbd2269bbbe50a864f",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "c004a867561e3b639be8f27d03efa8b76373149bf4b86a2c345c95d2b07a35a2",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "33cce1b15b44139501c6e599f72df25d2ed51cbf62d49eea5c990d8ac8a91d87",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "ce402f32df9323bf50ae110e513b264a140f2201434720999f7a6fa7a16e5b04",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "51e6a1bc2baabad8a2bccfb45b5638ceec14e2c30d1376267a20544fbae14fbf",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "1de6e3274f68e9f8ea1193bb147ed8e7a96cdedb1064577c9a1f640e485cd41c",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "death",
+        "t": 333,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "d12a25e2a54cf5884793bfcc93fa24a4238ed6aa64f92260db6448226b9bc06f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "5a6a0bf56409263b385f4134a082b47825e4a32eb07bb470a864b233b50eed6c",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "56b42a2810388e04affe98f3821e3535ff95cc381980e88a78c21d5a9e699e65",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "46be92564cf2c118ffbdb9f827007d98bd1ff623171a5f86d78d381496b222b1",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "91b770fe28a8dbb6f8c5778f1abd42563158cc4ce5882fd4a5c10fd5970a9d48",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "18355d09b06d2b6fa9b00b71387cae793fc77c3de83acee2349c73d7a507b07b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "37ba509aaac362d23c9e43648bec1e2b00fa6703d67f232b0f0591bbff637001",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "140176e884a45225d01a23211ee7679686656b00d7f68bc17b8d01027e89e2c8",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "slam_windup",
+        "t": 310,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "fa8ddcd5df3ebf31e3d4c22343491c978f641d2a01f6fd2338c46f26f3cb2035",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "cd32df5bf357d30fa6dfcf2565225a110c214eee6d50b904a669b9d4073fb419",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "b145ffa0b44963f852e6ca978caff668fd17d6f3f7cd6a434b26846fdc93c7de",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "0d8cb662f1dfeefc2ca7b8d2ecbf69dd701ef170a56b0325865318e6e7dd739e",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "8d70af54068afa6a99667d14104e1b2ab3c95846e8ed7de54fff8a038ce88568",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "2ff1be344fd9d46c1955a11bdc0b682c2307a2678b630c01be705f43b0d126e1",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e9499789f3172d7e20131ffddbbabfca6abd5a4421e57d1d69c6b42fad3e1ce7",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "2f62d8e87a067dc1069f06ea27df0c80cd184ab69cd6a43a46bca002b3b3a848",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "slam",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "28874cb37ede62c6b7660f24de91f84c1768e25ddbac018dc2a3fcae8279ac52",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "a6ed503d6d84b3aeed884a917ec9fdce5fcb6e3778ecf18024feb017c00ad017",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "628174b458a130addef71758d8d0fcc5449c94706254c1dfe9917b0ca237cc9a",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "113326d9f69edd22fb8a87751279a11da26429fd3e286e88f1f58458d31a2d12",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "e49c2239c42fad80e3e055079c3194d272e75c37506fd03a48f9c5940df803fc",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "f016556d200862a5420e6770ddb9f88d829886a90c5f068a37e9522dd271066b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e1300b977f1215ad6521b4f4990e5fc627edf3054aa5fd3e9c866051ba48659c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "12007a28428c3c4b80aa99cc0fea7d96f13b3c7492b033e457b73c11141819a2",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge_windup",
+        "t": 225,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "a4986a107b5afe257d530362929cf2206d0b9efb77552551286dfe6fb1bcd67f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "dca7db6f23e95506c279697b34c3a0f3ed812c3b6cfa12ec1b413cb9fd1ce58a",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "acc456aa5e8f7efbbcfba6dfa4dd9e1cb2bd8b1dc6b0915e8335b190c8e0df8b",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "fca362cbc5c848947cc8e332cd6371e32736de92c615f235e7f06b5207331656",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "861e3a58bfb31cd356208aad05e6cd3028a4a8a5fa44e898e7cbf9a7f105351e",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "2d611ee960da7e2a495b6124a0ae58670c68f5cdb4b14953e451a27af7d7e4bf",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ca8fe40234ebbe4b9421c4aeba95f8c88906f9776fbd8587311b09566a4a2c71",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "7347aa63a487fc10dd50ecee6315639733c7a270eff5b9094acb8e3dc16f01be",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge",
+        "t": 210,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "63fe2bfb4aadd08bb7d476e2076b9d20e6d21465a22db8d08b84e2651ec46260",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "e61d0f3f5c22548ade5d2c95a0573d04b449425c0e8c114217904400bc5a5e04",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "7e4de519d133871fcc4f08f5491076e9891bab2d8c5fca629d6edc1bdcfa49ca",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "925752c0f44e4a9a8bad2e9c703473163c8e9add5438d6ddea29f30abecacbfb",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "10f82f889c4dfc099b4c28b8e0288d6bcfeefb6546b459b0ec375cadced4adb3",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "68473461d7a0315f0e87f7d9a24d63d3fe452f7b837d4ca897d7771903fb83c7",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "d67a1aa478cf5ee486482cf1a6944eba4eb6fed5d83eae31b49b5117f24e2627",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "1720e8863bf729d0a8b28af0670573907366d9e3ff5c6f176ef08427dad86ada",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge_stop",
+        "t": 250,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "83d2c54aba8ce94965ab5b107c76e83418f5b76fa14ea994a2a124d0b7c67df8",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "c1c44e7725091f911d253ac1486933c3efbc3c1bb81e7fa4bf14999ab31627ff",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "dcd42d74c953c7a0c63bdca06f75fcdb98890721d38ac83feecfb90f2589b53f",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "887216f067fffcf6034b7ee568dc73cdddc6390d6a06e4bb906523faeb4ccbd6",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "b8c2cef3b55ea3b912a057325f22257ce78a3ef9e3233f0217b91253555d68c2",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "e44b40ecfa384ea3a3c340494f74ecbd8a0fb648b54e097596172c1d839ec3bb",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "1cb14dff22a5046efc71d9f3ff7605e01c2e6937ab5f07b17131a92ff53a2968",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "62efb1d62328557168f26976403322fa01944795152862d3d21c1225895d2fc9",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "volley_windup",
+        "t": 250,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "d72e1bc0f9464064a038d7ac40d00fb686194c792b3819f46a7d204a8fdd95f6",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "83ea71379e919e576ed97b7aa4a00c455db21d5bdae366235870946d0e776819",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "09ef2f32864e60ae65ffac7821474b4634f6aa1c250912c2d77126268eec162b",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "9dfef0a12d3254f267ae9ee991253c65a3aba71217c4e615bf130a359857e88e",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "30e3f562e6b896cd63030fe49771104b692629c8e6ea039bb13e5b4b7024f40c",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "e3dcddf351b7d9bc52f8584ab1761e19d8a6ce9313f8bd35ddfeae8abef2531e",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "9182986259af88f72ac574e8c9750dd2bbb210d43b2672a42354c1d02cd3de9d",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "c8eff0394515e6860d021fc70c38d7821681d2ebff5700b2bcb294268aa79e15",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "volley_release",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "095600cc737cf06794bb8f67c6665ea043997426d39dc4d03d31845a3876ab3d",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "2c0295bd0df55d6cff3ffa5d57ac0625167ca37fe764297e55f37be162327d62",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "76ae5c8dbeb4a99820ae1b1d87fb93ced3557f66e2f05f5402d8962d777560e9",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f5d9c7899bf41a450e86579a48b07e8e0734881eee135ab69251bb568202cbd5",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "af61e847017b898fb33551ee59a861002b6a14fc536cadc4f1c5e68dae5662e0",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "c9d02161c5c163ac2fe5ef8e27feebd4fc79ef3f5d0136b895a0cab6d4ceccf6",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ee6af907ab4c11aa3cbf24580bb92bf75d948a2c74cfa3a914bc2ce348ecf1f8",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "e1df371be384dd09b3c36baa423583eded22842c3b8e27561dcefd564e74ff68",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "summon",
+        "t": 417,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "bdec280c41c75abb530c7d475448f1b2f1592bb7cc86f9fb8c3d46c4b3cf1a72",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "cea1d4d465a4c18f70ddd1327e36956b8511a856deddb1cc713b4f1d6ad1e157",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "97642ba31079df1a3188d9ba84c3bc69076fe85bd9bdb2e0cd68683846023f9b",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f95651faf3321dfd51333113279b5ade2e4cd3942cec6b54846813cacdf8bfd3",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "617531255cd598793de41da879a20362e85f91985f85c77edd3fa25deff3da00",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "caec5766bff95ce2ab5397e4b06f62e12dd6fb11ddfec567e419e9e965f3a7b9",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "1963b3c66e87dff797cb1b5665899caecf9c4245fee60af4b35f6ab97b3f60ab",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "061e65931c8c16c0fd12c3de2dfe4fd962960f4617490cfea3bb3f1d08b3b26c",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "phase_roar",
+        "t": 500,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "978755ddbbd2877b7d1ed5789c5efcc869f78655b9a5a2cac7c5cd7da9a0aac5",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "e2254b6d4776f094a6a9151c1cec07b1bdac13a1c8363f39e6a6ba3115f9fc73",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "67377cbaff1ea7bccb63f4d4b23196258575e88aa20c4bd371d41c693ee602ec",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "ffb643c3b7281ccca54aff34016e3298a8d85e5329ba5169a3001d8b5ac6b7c5",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "a740826280c438ef409c11a920a92c7eec300c34424fcedcb8b9e9419d12b7d8",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "1cf842049e564abee1f2c915e12317c3f633eb1901593158e0f2250480dd5b0a",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e97cbab649de1223724ea51816b5a8514ae07b2e0992306dd5e4c334fc5bb1aa",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "00c6443f05ab44e4f5767b0dd7b70269132ccc0d899cb9c7f7e48cb8ebf5c8fd",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "hammer_recover",
+        "t": 286,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "1d53cfb748641e3ecbf57c36d845fcea50cd41ff47ac65949c67a1bb018eeb7f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "d8bb35f207663bb38fe1cb26773c452c57a7741c95d218526f59eb9e9244a411",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "276e283d5a02bd6d58f80b13dd1d73ac92c83fd5aed9df59a3d63a3c513218b9",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f95415bf6f777a32b544ef2955a36d12ee64697ac72fbea96f700b78394e2109",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "3157b5a1df83fa61dea835c1b54c835a2978e87a668c4b75ad36d51f4315de92",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "0c7b83cbf8ee195f977b9daa7a4b7075d0758ba3ca320b19c3f2004a929a221b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ffd08a6291242c1182bf2012de453eafd867b254d3a0ea11bbc065f1aa9e2628",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "684edd18da1c5021675cb7e8149663174e8f79aac883c77e487581d4045db2be",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "slam_attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "28874cb37ede62c6b7660f24de91f84c1768e25ddbac018dc2a3fcae8279ac52",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "a6ed503d6d84b3aeed884a917ec9fdce5fcb6e3778ecf18024feb017c00ad017",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "628174b458a130addef71758d8d0fcc5449c94706254c1dfe9917b0ca237cc9a",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "113326d9f69edd22fb8a87751279a11da26429fd3e286e88f1f58458d31a2d12",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "e49c2239c42fad80e3e055079c3194d272e75c37506fd03a48f9c5940df803fc",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "f016556d200862a5420e6770ddb9f88d829886a90c5f068a37e9522dd271066b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "e1300b977f1215ad6521b4f4990e5fc627edf3054aa5fd3e9c866051ba48659c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "12007a28428c3c4b80aa99cc0fea7d96f13b3c7492b033e457b73c11141819a2",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "charge_attack",
+        "t": 210,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "63fe2bfb4aadd08bb7d476e2076b9d20e6d21465a22db8d08b84e2651ec46260",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "e61d0f3f5c22548ade5d2c95a0573d04b449425c0e8c114217904400bc5a5e04",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "7e4de519d133871fcc4f08f5491076e9891bab2d8c5fca629d6edc1bdcfa49ca",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "925752c0f44e4a9a8bad2e9c703473163c8e9add5438d6ddea29f30abecacbfb",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "10f82f889c4dfc099b4c28b8e0288d6bcfeefb6546b459b0ec375cadced4adb3",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "68473461d7a0315f0e87f7d9a24d63d3fe452f7b837d4ca897d7771903fb83c7",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "d67a1aa478cf5ee486482cf1a6944eba4eb6fed5d83eae31b49b5117f24e2627",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "1720e8863bf729d0a8b28af0670573907366d9e3ff5c6f176ef08427dad86ada",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "volley_attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "97c3d66f4369d5df17a78b5a785c720395db604c1cb6147f55545790a02d8903",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "3ec0add2f0db80720738070b82ddcab83327bafeec104bdf28529aedf6fe20b9",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "862fe703510b9ede6cb60f8c664fe62b800f30962a7b409123f71b3669221650",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "fc0f90930a53ad1f74be9dad200b1e05a063e5a0493bd24bdc66f040a3453b48",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "fdc9ea96064df3340745b98f3a85991b0f40586117b9c7ef0ddc8e2df24eecd1",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "43e36af2288c9e40aa4d114ddddf3225f2309408a2ae37bab0be2a48dba3e7e8",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "d78cc60625e08a2ceb5425e213b1faae0bf504592a07e798f7ef1ee40cdab662",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "5ce7e20bfaf77a35156a33ddb980236ae7012890389427dade8225c88d6680ad",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "melee_attack",
+        "t": 200,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "36cd86a33a29857b9d463024a2d4258dc8eec61907b62fb0a405ce69ced0e8ad",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "23c2c8203c0cf87b4eb52907bd6008bd3e0a180bac058efb0b52992e4a7b9f4b",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "989cf2e5a282685b5e523a4cff4da4d9959b55e00701dd371ad87205ee7e6574",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "d17e59c8b7c69ce25a3e5363ff5f8c0a1306d0871aeb2a7539256b7689b229ab",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "d113594f99a3b5073f668a8e78f8a8b37efacd9b9b351b80dc77c0874957496f",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "fae8c01ea026f539252409bc66683131839845c65b5b351d277ad4ae60844329",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "3bc1fd31d50ae094757251a09dfdddbcdebff58e945f009f391ba328636bb53c",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "60c1d93a8bfe46d47131ef86242509de0e8758e74078f69d83f9c06d04580e54",
+            "dynamic": true
+          }
+        ]
+      },
+      {
+        "name": "recovery",
+        "t": 286,
+        "rows": [
+          {
+            "dir": "down",
+            "active": "1d53cfb748641e3ecbf57c36d845fcea50cd41ff47ac65949c67a1bb018eeb7f",
+            "dynamic": true
+          },
+          {
+            "dir": "se",
+            "active": "d8bb35f207663bb38fe1cb26773c452c57a7741c95d218526f59eb9e9244a411",
+            "dynamic": true
+          },
+          {
+            "dir": "right",
+            "active": "276e283d5a02bd6d58f80b13dd1d73ac92c83fd5aed9df59a3d63a3c513218b9",
+            "dynamic": true
+          },
+          {
+            "dir": "ne",
+            "active": "f95415bf6f777a32b544ef2955a36d12ee64697ac72fbea96f700b78394e2109",
+            "dynamic": true
+          },
+          {
+            "dir": "up",
+            "active": "3157b5a1df83fa61dea835c1b54c835a2978e87a668c4b75ad36d51f4315de92",
+            "dynamic": true
+          },
+          {
+            "dir": "nw",
+            "active": "0c7b83cbf8ee195f977b9daa7a4b7075d0758ba3ca320b19c3f2004a929a221b",
+            "dynamic": true
+          },
+          {
+            "dir": "left",
+            "active": "ffd08a6291242c1182bf2012de453eafd867b254d3a0ea11bbc065f1aa9e2628",
+            "dynamic": true
+          },
+          {
+            "dir": "sw",
+            "active": "684edd18da1c5021675cb7e8149663174e8f79aac883c77e487581d4045db2be",
+            "dynamic": true
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+]
