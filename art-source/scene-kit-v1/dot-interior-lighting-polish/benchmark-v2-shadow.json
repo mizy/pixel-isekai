@@ -1,0 +1,910 @@
+{
+  "schema": "scene-shadow-structural-v1",
+  "scope": "Existing source furniture and actual shadow layer PNG pixel readback at 1x/4x; no new assets, no light engine or runtime changes.",
+  "assets": [
+    {
+      "id": "dot-writing-desk",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-writing-desk",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 76,
+            "visible": 445,
+            "mass": 23698,
+            "centroid": [
+              38.93429825301713,
+              62.278420119841336
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 84,
+            "visible": 503,
+            "mass": 18380,
+            "centroid": [
+              31.851033732317738,
+              57.03650707290533
+            ]
+          },
+          "support": {
+            "count": 34,
+            "covered": 34,
+            "coverage": 1
+          },
+          "delta": [
+            7.0832645206993945,
+            5.241913046936006
+          ],
+          "direction": 8.715216637403309,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-writing-desk",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 76,
+            "visible": 7515,
+            "mass": 23717.4375,
+            "centroid": [
+              38.93478262301735,
+              62.281355160628124
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 88,
+            "visible": 8071,
+            "mass": 18399.75,
+            "centroid": [
+              31.87278274840691,
+              57.02859244011468
+            ]
+          },
+          "support": {
+            "count": 134,
+            "covered": 134,
+            "coverage": 1
+          },
+          "delta": [
+            7.061999874610439,
+            5.252762720513445
+          ],
+          "direction": 8.707852139714545,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-spindle-chair",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-spindle-chair",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 65,
+            "visible": 265,
+            "mass": 10368,
+            "centroid": [
+              39.55179398148148,
+              62.48514660493827
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 72,
+            "visible": 192,
+            "mass": 5715,
+            "centroid": [
+              32.13954505686789,
+              57.242607174103235
+            ]
+          },
+          "support": {
+            "count": 8,
+            "covered": 8,
+            "coverage": 1
+          },
+          "delta": [
+            7.412248924613593,
+            5.242539430835038
+          ],
+          "direction": 8.948286660618283,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-spindle-chair",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 66,
+            "visible": 4247,
+            "mass": 10377.125,
+            "centroid": [
+              39.556259561294674,
+              62.483522953130084
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 76,
+            "visible": 3024,
+            "mass": 5733.3125,
+            "centroid": [
+              32.12698129353668,
+              57.25232331876206
+            ]
+          },
+          "support": {
+            "count": 34,
+            "covered": 34,
+            "coverage": 1
+          },
+          "delta": [
+            7.429278267757994,
+            5.231199634368025
+          ],
+          "direction": 8.952309777655742,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-cream-sideboard",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-cream-sideboard",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 73,
+            "visible": 601,
+            "mass": 31084,
+            "centroid": [
+              39.453448719598505,
+              62.50904002058937
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 80,
+            "visible": 513,
+            "mass": 21577,
+            "centroid": [
+              31.891342633359596,
+              57.216781758353804
+            ]
+          },
+          "support": {
+            "count": 54,
+            "covered": 54,
+            "coverage": 1
+          },
+          "delta": [
+            7.562106086238909,
+            5.292258262235563
+          ],
+          "direction": 9.089408198648895,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-cream-sideboard",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 73,
+            "visible": 9445,
+            "mass": 31129,
+            "centroid": [
+              39.46172781008063,
+              62.51441481416043
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 84,
+            "visible": 8236,
+            "mass": 21586.5,
+            "centroid": [
+              31.900852384592223,
+              57.219384076853586
+            ]
+          },
+          "support": {
+            "count": 217,
+            "covered": 217,
+            "coverage": 1
+          },
+          "delta": [
+            7.560875425488408,
+            5.2950307373068455
+          ],
+          "direction": 9.09049842601045,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-arch-bookcase",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-arch-bookcase",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 73,
+            "visible": 554,
+            "mass": 30472,
+            "centroid": [
+              40.803885534260964,
+              63.5320622210554
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 82,
+            "visible": 422,
+            "mass": 17395,
+            "centroid": [
+              31.490054613394655,
+              57.21807990801955
+            ]
+          },
+          "support": {
+            "count": 43,
+            "covered": 43,
+            "coverage": 1
+          },
+          "delta": [
+            9.313830920866309,
+            6.313982313035851
+          ],
+          "direction": 11.050532712809085,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-arch-bookcase",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 73,
+            "visible": 8933,
+            "mass": 30476.375,
+            "centroid": [
+              40.80033407024293,
+              63.531179889340514
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 86,
+            "visible": 6605,
+            "mass": 17417.4375,
+            "centroid": [
+              31.490743382170884,
+              57.21248865181804
+            ]
+          },
+          "support": {
+            "count": 170,
+            "covered": 170,
+            "coverage": 1
+          },
+          "delta": [
+            9.30959068807205,
+            6.318691237522472
+          ],
+          "direction": 11.05086412788304,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-ivory-fern",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-ivory-fern",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 68,
+            "visible": 435,
+            "mass": 19709,
+            "centroid": [
+              39.830610381044195,
+              62.91508955299609
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 95,
+            "visible": 346,
+            "mass": 13248,
+            "centroid": [
+              33.26358695652174,
+              57.2223731884058
+            ]
+          },
+          "support": {
+            "count": 24,
+            "covered": 24,
+            "coverage": 1
+          },
+          "delta": [
+            6.5670234245224535,
+            5.6927163645902965
+          ],
+          "direction": 8.668945140464158,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-ivory-fern",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 68,
+            "visible": 6940,
+            "mass": 19715.875,
+            "centroid": [
+              39.823667634583806,
+              62.916303169400294
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 99,
+            "visible": 5308,
+            "mass": 13263.8125,
+            "centroid": [
+              33.27109063193558,
+              57.225336441728196
+            ]
+          },
+          "support": {
+            "count": 93,
+            "covered": 93,
+            "coverage": 1
+          },
+          "delta": [
+            6.552577002648228,
+            5.690966727672098
+          ],
+          "direction": 8.65749279746354,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-wildflower-vase",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-wildflower-vase",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 62,
+            "visible": 288,
+            "mass": 9613,
+            "centroid": [
+              37.753614896494334,
+              62.203942577759285
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 92,
+            "visible": 116,
+            "mass": 5956,
+            "centroid": [
+              32.105271994627266,
+              57.86870382807253
+            ]
+          },
+          "support": {
+            "count": 18,
+            "covered": 18,
+            "coverage": 1
+          },
+          "delta": [
+            5.648342901867068,
+            4.335238749686752
+          ],
+          "direction": 7.059458286343297,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-wildflower-vase",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 62,
+            "visible": 4560,
+            "mass": 9618,
+            "centroid": [
+              37.75510436161364,
+              62.2034547852984
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 96,
+            "visible": 1846,
+            "mass": 5963.0625,
+            "centroid": [
+              32.10159025878062,
+              57.86557478854196
+            ]
+          },
+          "support": {
+            "count": 73,
+            "covered": 73,
+            "coverage": 1
+          },
+          "delta": [
+            5.653514102833022,
+            4.337879996756435
+          ],
+          "direction": 7.0649825213269635,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-glazed-jars",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-glazed-jars",
+          "density": 1,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 60,
+            "visible": 410,
+            "mass": 18123,
+            "centroid": [
+              36.450173812282735,
+              62.32878110688076
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 87,
+            "visible": 286,
+            "mass": 13494,
+            "centroid": [
+              34.21898621609604,
+              57.584037349933304
+            ]
+          },
+          "support": {
+            "count": 36,
+            "covered": 36,
+            "coverage": 1
+          },
+          "delta": [
+            2.231187596186693,
+            4.744743756947457
+          ],
+          "direction": 4.932728364893006,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-glazed-jars",
+          "density": 4,
+          "flat": false,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 60,
+            "visible": 6480,
+            "mass": 18131.125,
+            "centroid": [
+              36.45156378189439,
+              62.32599759391654
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 91,
+            "visible": 4593,
+            "mass": 13497.6875,
+            "centroid": [
+              34.20234774012215,
+              57.574023675351796
+            ]
+          },
+          "support": {
+            "count": 146,
+            "covered": 146,
+            "coverage": 1
+          },
+          "delta": [
+            2.249216041772243,
+            4.751973918564744
+          ],
+          "direction": 4.9505888973294585,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    },
+    {
+      "id": "dot-embroidered-runner",
+      "structuralScore": 100,
+      "status": "OBSERVED",
+      "samples": [
+        {
+          "id": "dot-embroidered-runner",
+          "density": 1,
+          "flat": true,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 44,
+            "visible": 1624,
+            "mass": 64982,
+            "centroid": [
+              34.07488227509156,
+              44.5349635283617
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 57,
+            "visible": 1568,
+            "mass": 83853,
+            "centroid": [
+              32.07083228984055,
+              44.04351066747761
+            ]
+          },
+          "support": {
+            "count": 1519,
+            "covered": 1516,
+            "coverage": 0.9980250164581962
+          },
+          "delta": [
+            2.004049985251008,
+            0.49145286088408824
+          ],
+          "direction": 1.764586984972456,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        },
+        {
+          "id": "dot-embroidered-runner",
+          "density": 4,
+          "flat": true,
+          "structuralScore": 100,
+          "status": "OBSERVED",
+          "shape": true,
+          "opacity": true,
+          "coverage": true,
+          "directionAway": true,
+          "cast": {
+            "shape": true,
+            "peak": 43,
+            "visible": 25556,
+            "mass": 64995.8125,
+            "centroid": [
+              34.07315387145133,
+              44.539469730261466
+            ]
+          },
+          "contact": {
+            "shape": true,
+            "peak": 56,
+            "visible": 25670,
+            "mass": 83741.1875,
+            "centroid": [
+              32.07139715820844,
+              44.04449358104099
+            ]
+          },
+          "support": {
+            "count": 24440,
+            "covered": 24434,
+            "coverage": 0.9997545008183306
+          },
+          "delta": [
+            2.001756713242891,
+            0.49497614922047717
+          ],
+          "direction": 1.765456737859147,
+          "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+        }
+      ]
+    }
+  ],
+  "observed": 8,
+  "count": 8,
+  "measuredMs": 22.317000000000007,
+  "baseline": {
+    "id": "dot-writing-desk",
+    "density": 4,
+    "flat": false,
+    "structuralScore": 100,
+    "status": "OBSERVED",
+    "shape": true,
+    "opacity": true,
+    "coverage": true,
+    "directionAway": true,
+    "cast": {
+      "shape": true,
+      "peak": 76,
+      "visible": 7515,
+      "mass": 23717.4375,
+      "centroid": [
+        38.93478262301735,
+        62.281355160628124
+      ]
+    },
+    "contact": {
+      "shape": true,
+      "peak": 88,
+      "visible": 8071,
+      "mass": 18399.75,
+      "centroid": [
+        31.87278274840691,
+        57.02859244011468
+      ]
+    },
+    "support": {
+      "count": 134,
+      "covered": 134,
+      "coverage": 1
+    },
+    "delta": [
+      7.061999874610439,
+      5.252762720513445
+    ],
+    "direction": 8.707852139714545,
+    "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+  },
+  "negatives": [
+    {
+      "kind": "contact layer displaced laterally",
+      "result": {
+        "id": "dot-writing-desk",
+        "density": 4,
+        "flat": false,
+        "structuralScore": 40,
+        "status": "FAIL",
+        "shape": true,
+        "opacity": true,
+        "coverage": false,
+        "directionAway": false,
+        "cast": {
+          "shape": true,
+          "peak": 76,
+          "visible": 7515,
+          "mass": 23717.4375,
+          "centroid": [
+            38.93478262301735,
+            62.281355160628124
+          ]
+        },
+        "contact": {
+          "shape": true,
+          "peak": 88,
+          "visible": 8071,
+          "mass": 18399.75,
+          "centroid": [
+            81.8727827484069,
+            57.02859244011468
+          ]
+        },
+        "support": {
+          "count": 134,
+          "covered": 14,
+          "coverage": 0.1044776119402985
+        },
+        "delta": [
+          -42.93800012538956,
+          5.252762720513445
+        ],
+        "direction": -26.647486919612827,
+        "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+      }
+    },
+    {
+      "kind": "projected layer on wrong light side",
+      "result": {
+        "id": "dot-writing-desk",
+        "density": 4,
+        "flat": false,
+        "structuralScore": 75,
+        "status": "FAIL",
+        "shape": true,
+        "opacity": true,
+        "coverage": true,
+        "directionAway": false,
+        "cast": {
+          "shape": true,
+          "peak": 76,
+          "visible": 7515,
+          "mass": 23717.4375,
+          "centroid": [
+            8.934782623017348,
+            42.281355160628124
+          ]
+        },
+        "contact": {
+          "shape": true,
+          "peak": 88,
+          "visible": 8071,
+          "mass": 18399.75,
+          "centroid": [
+            31.87278274840691,
+            57.02859244011468
+          ]
+        },
+        "support": {
+          "count": 134,
+          "covered": 134,
+          "coverage": 1
+        },
+        "delta": [
+          -22.93800012538956,
+          -14.747237279486555
+        ],
+        "direction": -26.64748691961283,
+        "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+      }
+    },
+    {
+      "kind": "contact layer alpha removed",
+      "result": {
+        "id": "dot-writing-desk",
+        "density": 4,
+        "flat": false,
+        "structuralScore": 20,
+        "status": "FAIL",
+        "shape": true,
+        "opacity": false,
+        "coverage": false,
+        "directionAway": false,
+        "cast": {
+          "shape": true,
+          "peak": 76,
+          "visible": 7515,
+          "mass": 23717.4375,
+          "centroid": [
+            38.93478262301735,
+            62.281355160628124
+          ]
+        },
+        "contact": {
+          "shape": true,
+          "peak": 0,
+          "visible": 0,
+          "mass": 0,
+          "centroid": null
+        },
+        "support": {
+          "count": 134,
+          "covered": 0,
+          "coverage": 0
+        },
+        "delta": null,
+        "direction": null,
+        "note": "Proposed screen-space receiver structural checks only; no judgement of aesthetic light, physical lighting, runtime map or official asset approval."
+      }
+    }
+  ]
+}
