@@ -6,6 +6,7 @@ const defs={
  equipment:{name:'装备原子',score:'装备结构候选分',scope:'实际高清装备像素、连接点、下部握点、兼容搭配；原生动作另经MZ复验，不是正式登记。',path:'chapter-one/A-fourth-modular-sword-atoms/preview/equipment-visual-quality.json',preview:'chapter-one/A-fourth-modular-sword-atoms/preview/equipment-native-new-combos.png',schema:'equipment-visual-structural-v1',rows:'rows',scoreKey:'structuralScore',summary:r=>'连接点 '+(r.socket?'正常':'异常')+' · 搭配 '+r.pairs+' · 失败 '+r.failedPairs},
  terrain:{name:'地表构件',score:'地表结构候选分',scope:'现有1×/4×实际像素尺寸、透明孔、精确接边；内侧梯度诊断，不是美术或正式地图验收。',path:'scene-kit-v1/dot-seamless-terrain-20270101/benchmark-v2-terrain.json',preview:'scene-kit-v1/dot-seamless-terrain-20270101/benchmark-v2-terrain-negative.png',schema:'terrain-structural-diagnostic-v1',rows:'rows',scoreKey:'structuralScore',summary:r=>'兼容边 '+r.compatibilityEdges+' · 异常 '+r.badEdges},
  shadow:{name:'家具阴影',score:'阴影结构候选分',scope:'真实接触支撑、实际alpha、尺寸及声明的屏幕光向；不宣称艺术或物理照明认证。',path:'scene-kit-v1/dot-interior-lighting-polish/benchmark-v2-shadow.json',preview:'scene-kit-v1/dot-interior-lighting-polish/benchmark-v2-shadow-negatives.png',schema:'scene-shadow-structural-v1',rows:'assets',scoreKey:'structuralScore',summary:r=>'双密度最低接触覆盖 '+(100*Math.min(...r.samples.map(s=>s.support.coverage??0))).toFixed(2)+'%'},
+ props:{name:'场景道具',score:'道具结构候选分',scope:'实测透明边界、底部支撑锚、双密度像素和原生源尺寸；阴影分独立，不是正式美术审批或地图。',path:'scene-kit-v1/dot-craft-furnishings-v2/preview/prop-quality.json',preview:'scene-kit-v1/dot-craft-furnishings-v2/preview/prop-negatives.png',schema:'scene-prop-structural-v1',rows:'rows',scoreKey:'structuralScore',summary:r=>'双密度轮廓 '+r.alphaIoU.toFixed(2)+'% · 阴影 '+r.shadow.structuralScore.toFixed(0)},
  vfx:{name:'动态特效',score:'动态结构候选分',scope:'实际MZ帧、声明锚点、首尾、边界及独立序列纹理；不等同流体真实性、美学或正式技能接入。',path:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-quality.json',preview:'chapter-one/A-vfx-benchmark-v2/preview/native-vfx-phases.png',schema:'vfx-native-candidate-structural-v1',rows:'effects',scoreKey:'score',summary:r=>'真实帧 '+r.groups.reduce((n,g)=>n+g.count,0)+' · '+r.groups.length+' 条动画'}
 };
 const limit=16*1024*1024;
@@ -34,7 +35,7 @@ export function diagnosticRepository(root=resolve('art-source')){
 export function diagnosticFiles(repository=diagnosticRepository()){
  return (path,res)=>{
   let data,type='application/json;charset=utf-8';if(path==='/quality-diagnostics')data=JSON.stringify({categories:repository.list()});
-  else{const m=path.match(/^\/quality-diagnostics\/(equipment|terrain|shadow|vfx)\/(summary|report|preview)$/);if(!m)return false;
+  else{const m=path.match(/^\/quality-diagnostics\/(equipment|terrain|shadow|props|vfx)\/(summary|report|preview)$/);if(!m)return false;
    const value=m[2]==='summary'?repository.detail(m[1]):m[2]==='report'?repository.report(m[1]):repository.preview(m[1]);
    if(value){if(m[2]==='preview'){data=value;type='image/png';}else data=JSON.stringify(value);}}
   res.writeHead(data?200:404,{'Content-Type':type,'Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff'});res.end(data??JSON.stringify({error:'没有可验证的专项报告'}));return true;

@@ -1,0 +1,437 @@
+{
+  "scope": "4 new original craft atoms, standalone shadow layers; no formal map",
+  "items": [
+    {
+      "id": "dot-craft-weaver-loom",
+      "name": "织布工坊木织机",
+      "slot": "loom",
+      "material": "蜂蜜木、青织物、金属",
+      "source": "source/craft-furnishings.png",
+      "sourceSha256": "f99798a4aa64f93f85a6a755c6933a08156423dd081d8839affd686029bf2c8b",
+      "sourceRect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "crop": [
+        87,
+        47,
+        550,
+        590
+      ],
+      "sourceSize": [
+        463,
+        543
+      ],
+      "logicalSize": [
+        47,
+        55
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "weaver-loom-raw.png",
+      "art1x": "weaver-loom-1x.png",
+      "art4x": "weaver-loom-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          75,
+          252
+        ]
+      }
+    },
+    {
+      "id": "dot-craft-merchant-scale-counter",
+      "name": "商贩黄铜秤台",
+      "slot": "counter",
+      "material": "深橡木、黄铜、织物",
+      "source": "source/craft-furnishings.png",
+      "sourceSha256": "f99798a4aa64f93f85a6a755c6933a08156423dd081d8839affd686029bf2c8b",
+      "sourceRect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "crop": [
+        31,
+        89,
+        569,
+        570
+      ],
+      "sourceSize": [
+        538,
+        481
+      ],
+      "logicalSize": [
+        58,
+        52
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "merchant-scale-counter-raw.png",
+      "art1x": "merchant-scale-counter-1x.png",
+      "art4x": "merchant-scale-counter-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          12,
+          252
+        ]
+      }
+    },
+    {
+      "id": "dot-craft-ceramic-workbench",
+      "name": "陶工转轮工作台",
+      "slot": "workbench",
+      "material": "蓝灰石、蜂蜜木、陶土",
+      "source": "source/craft-furnishings.png",
+      "sourceSha256": "f99798a4aa64f93f85a6a755c6933a08156423dd081d8839affd686029bf2c8b",
+      "sourceRect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "crop": [
+        51,
+        82,
+        582,
+        549
+      ],
+      "sourceSize": [
+        531,
+        467
+      ],
+      "logicalSize": [
+        58,
+        51
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "ceramic-workbench-raw.png",
+      "art1x": "ceramic-workbench-1x.png",
+      "art4x": "ceramic-workbench-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          107,
+          252
+        ]
+      }
+    },
+    {
+      "id": "dot-craft-reagent-cabinet",
+      "name": "药剂陈列柜",
+      "slot": "cabinet",
+      "material": "橡木、玻璃、布帘",
+      "source": "source/craft-furnishings.png",
+      "sourceSha256": "f99798a4aa64f93f85a6a755c6933a08156423dd081d8839affd686029bf2c8b",
+      "sourceRect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "crop": [
+        34,
+        22,
+        569,
+        549
+      ],
+      "sourceSize": [
+        535,
+        527
+      ],
+      "logicalSize": [
+        58,
+        57
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "reagent-cabinet-raw.png",
+      "art1x": "reagent-cabinet-1x.png",
+      "art4x": "reagent-cabinet-4x.png",
+      "counted": true,
+      "matteProcessing": {
+        "coreThreshold": 237,
+        "edgeLow": 215,
+        "edgeHigh": 242,
+        "dilationPixels": 2,
+        "originalAlphaRange": [
+          86,
+          252
+        ]
+      }
+    }
+  ],
+  "shadow": {
+    "dot-craft-weaver-loom": {
+      "cast": {
+        "ref": "dc-sh-weaver-loom-ca",
+        "rect": [
+          7,
+          55,
+          63,
+          17
+        ],
+        "art4x": "shadows/weaver-loom-cast-4x.png",
+        "art1x": "shadows/weaver-loom-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.69767867306285,
+          63.32833970241483
+        ]
+      },
+      "contact": {
+        "ref": "dc-sh-weaver-loom-co",
+        "rect": [
+          -2,
+          46,
+          67,
+          20
+        ],
+        "art4x": "shadows/weaver-loom-contact-4x.png",
+        "art1x": "shadows/weaver-loom-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.5,
+          56.04944930810505
+        ]
+      },
+      "projectedOffset": [
+        0.32,
+        0.2
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "55d3418334e98668c3261a084a01231c2097d0e5ddc03f37e7239c65714d9c67"
+    },
+    "dot-craft-merchant-scale-counter": {
+      "cast": {
+        "ref": "dc-sh-merchant-scale-counter-ca",
+        "rect": [
+          3,
+          55,
+          72,
+          17
+        ],
+        "art4x": "shadows/merchant-scale-counter-cast-4x.png",
+        "art1x": "shadows/merchant-scale-counter-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          39.17569400960134,
+          62.73618938287066
+        ]
+      },
+      "contact": {
+        "ref": "dc-sh-merchant-scale-counter-co",
+        "rect": [
+          -8,
+          46,
+          80,
+          20
+        ],
+        "art4x": "shadows/merchant-scale-counter-contact-4x.png",
+        "art1x": "shadows/merchant-scale-counter-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          31.875,
+          56.0512271957871
+        ]
+      },
+      "projectedOffset": [
+        0.37,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "ce8981da4f0fb93410575ee6d4cc04e251475da12399f3052b09709069ce8330"
+    },
+    "dot-craft-ceramic-workbench": {
+      "cast": {
+        "ref": "dc-sh-ceramic-workbench-ca",
+        "rect": [
+          3,
+          55,
+          70,
+          16
+        ],
+        "art4x": "shadows/ceramic-workbench-cast-4x.png",
+        "art1x": "shadows/ceramic-workbench-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          38.596650192202084,
+          62.13507099709736
+        ]
+      },
+      "contact": {
+        "ref": "dc-sh-ceramic-workbench-co",
+        "rect": [
+          -7,
+          46,
+          79,
+          20
+        ],
+        "art4x": "shadows/ceramic-workbench-contact-4x.png",
+        "art1x": "shadows/ceramic-workbench-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          32.125,
+          56.05160463349791
+        ]
+      },
+      "projectedOffset": [
+        0.34,
+        0.19
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "1bb18362f80bd2579f7a93079bb0b42c3d417ccdfa3665f70bef096e8c6d86a5"
+    },
+    "dot-craft-reagent-cabinet": {
+      "cast": {
+        "ref": "dc-sh-reagent-cabinet-ca",
+        "rect": [
+          1,
+          55,
+          76,
+          18
+        ],
+        "art4x": "shadows/reagent-cabinet-cast-4x.png",
+        "art1x": "shadows/reagent-cabinet-cast-1x.png",
+        "peakAlpha": 84,
+        "centroid": [
+          41.04821428571429,
+          63.86362545018007
+        ]
+      },
+      "contact": {
+        "ref": "dc-sh-reagent-cabinet-co",
+        "rect": [
+          -8,
+          46,
+          82,
+          20
+        ],
+        "art4x": "shadows/reagent-cabinet-contact-4x.png",
+        "art1x": "shadows/reagent-cabinet-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          32.09914547167272,
+          56.05488269860494
+        ]
+      },
+      "projectedOffset": [
+        0.36,
+        0.22
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "aae9207c78b29e3f92acf681e94a14a125d2343d22ad63e4a26418ccf34f8fbd"
+    }
+  },
+  "layoutSpots": {
+    "atelier": {
+      "weaver-loom": [
+        0.8,
+        0.8,
+        2.7,
+        2.7
+      ],
+      "merchant-scale-counter": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "ceramic-workbench": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "reagent-cabinet": [
+        5.7,
+        3.5,
+        2.8,
+        2.8
+      ]
+    },
+    "market": {
+      "reagent-cabinet": [
+        0.8,
+        0.8,
+        2.8,
+        2.8
+      ],
+      "ceramic-workbench": [
+        5.8,
+        0.8,
+        2.9,
+        2.9
+      ],
+      "merchant-scale-counter": [
+        1.3,
+        3.5,
+        2.9,
+        2.9
+      ],
+      "weaver-loom": [
+        5.7,
+        3.5,
+        2.7,
+        2.7
+      ]
+    }
+  }
+}
