@@ -1,0 +1,103 @@
+{
+  "batch": "e3d449e099f2c8e9",
+  "shadows": [
+    "dot-town-slate-well",
+    "dot-t-sh-slate-well-ca",
+    "dot-t-sh-slate-well-co",
+    "dot-town-market-stall",
+    "dot-t-sh-market-stall-ca",
+    "dot-t-sh-market-stall-co",
+    "dot-town-ironwood-bench",
+    "dot-t-sh-ironwood-bench-ca",
+    "dot-t-sh-ironwood-bench-co",
+    "dot-town-wayfinder",
+    "dot-t-sh-wayfinder-ca",
+    "dot-t-sh-wayfinder-co",
+    "dot-town-lavender-planter",
+    "dot-t-sh-lavender-planter-ca",
+    "dot-t-sh-lavender-planter-co",
+    "dot-town-sun-pennant"
+  ],
+  "modules": [
+    {
+      "id": "dot-town-market-off",
+      "hash": "5b3173faf0679e09b1520ad4352d038aa9c0c05aa9e9ceb0d004a7e5044cabab"
+    },
+    {
+      "id": "dot-town-market-on",
+      "hash": "6ffc2a8b1d84002f2c1b38e0be3e32870092f411a8c98dae4150b48bb11c26b2"
+    },
+    {
+      "id": "dot-town-market-motion",
+      "hash": "f26025dba878caff95e396cc34ed412e0ea8ce17ee79953050af2bfba83b62f2"
+    },
+    {
+      "id": "dot-town-garden-off",
+      "hash": "96b558ee28951827ce033d8e9923850dfbebc712bebd5abf0f4fee9951713c71"
+    },
+    {
+      "id": "dot-town-garden-on",
+      "hash": "189d8e9923a732e971e2477bd2ab1dd3c950f0904462833e0e103022a5164a51"
+    },
+    {
+      "id": "dot-town-garden-motion",
+      "hash": "53c847e8103fe07eb3558ac6ab34b0a8887af1e176e300093949e44dd81a6fd4"
+    }
+  ],
+  "plantFactory": [
+    {
+      "candidate": "candidate/A-town-ambient-atoms/scene/dot-town-lavender-planter/town-ambient-v1",
+      "static": true,
+      "animated": true
+    },
+    {
+      "candidate": "candidate/A-town-ambient-atoms/scene/dot-town-sun-pennant/town-ambient-v1",
+      "static": true,
+      "animated": true
+    }
+  ],
+  "offline": [
+    {
+      "width": 1120,
+      "rooms": [
+        {
+          "id": "market",
+          "staticRestore": true,
+          "motion": true,
+          "initialMAE": 0.15577867296006945
+        },
+        {
+          "id": "garden",
+          "staticRestore": true,
+          "motion": true,
+          "initialMAE": 0.15617766203703703
+        }
+      ],
+      "shadowToggles": true,
+      "zoom": true,
+      "errors": [],
+      "net": []
+    },
+    {
+      "width": 390,
+      "rooms": [
+        {
+          "id": "market",
+          "staticRestore": true,
+          "motion": true,
+          "initialMAE": 0.15577867296006945
+        },
+        {
+          "id": "garden",
+          "staticRestore": true,
+          "motion": true,
+          "initialMAE": 0.15617766203703703
+        }
+      ],
+      "shadowToggles": true,
+      "zoom": true,
+      "errors": [],
+      "net": []
+    }
+  ]
+}

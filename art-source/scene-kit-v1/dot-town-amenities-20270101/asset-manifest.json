@@ -1,0 +1,629 @@
+{
+  "scope": "5 new scene atom groups plus a hanging cloth accent (not included in count); no formal map",
+  "items": [
+    {
+      "id": "dot-town-slate-well",
+      "name": "蓝瓦汲水井",
+      "slot": "well",
+      "material": "灰石、板岩、木",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "sourceRect": [
+        125,
+        4,
+        505,
+        480
+      ],
+      "crop": [
+        20,
+        13,
+        365,
+        456
+      ],
+      "sourceSize": [
+        345,
+        443
+      ],
+      "logicalSize": [
+        44,
+        56
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "slate-well-raw.png",
+      "art1x": "slate-well-1x.png",
+      "art4x": "slate-well-4x.png",
+      "counted": true
+    },
+    {
+      "id": "dot-town-market-stall",
+      "name": "青篷手作摊",
+      "slot": "stall",
+      "material": "蜂蜜木、青布、陶",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "sourceRect": [
+        680,
+        0,
+        1155,
+        446
+      ],
+      "crop": [
+        16,
+        12,
+        448,
+        441
+      ],
+      "sourceSize": [
+        432,
+        429
+      ],
+      "logicalSize": [
+        58,
+        58
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "market-stall-raw.png",
+      "art1x": "market-stall-1x.png",
+      "art4x": "market-stall-4x.png",
+      "counted": true
+    },
+    {
+      "id": "dot-town-ironwood-bench",
+      "name": "卷铁木长椅",
+      "slot": "bench",
+      "material": "橡木、锻铁",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "sourceRect": [
+        40,
+        487,
+        578,
+        875
+      ],
+      "crop": [
+        18,
+        15,
+        518,
+        366
+      ],
+      "sourceSize": [
+        500,
+        351
+      ],
+      "logicalSize": [
+        54,
+        38
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "ironwood-bench-raw.png",
+      "art1x": "ironwood-bench-1x.png",
+      "art4x": "ironwood-bench-4x.png",
+      "counted": true
+    },
+    {
+      "id": "dot-town-wayfinder",
+      "name": "晨星方向牌",
+      "slot": "signpost",
+      "material": "橡木、蓝釉",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "sourceRect": [
+        725,
+        442,
+        1102,
+        888
+      ],
+      "crop": [
+        18,
+        9,
+        358,
+        427
+      ],
+      "sourceSize": [
+        340,
+        418
+      ],
+      "logicalSize": [
+        46,
+        57
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "wayfinder-raw.png",
+      "art1x": "wayfinder-1x.png",
+      "art4x": "wayfinder-4x.png",
+      "counted": true
+    },
+    {
+      "id": "dot-town-lavender-planter",
+      "name": "薰衣草石花圃",
+      "slot": "planter",
+      "material": "石灰石、花叶",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "sourceRect": [
+        30,
+        885,
+        615,
+        1271
+      ],
+      "crop": [
+        18,
+        15,
+        568,
+        367
+      ],
+      "sourceSize": [
+        550,
+        352
+      ],
+      "logicalSize": [
+        57,
+        36
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        58
+      ],
+      "raw": "lavender-planter-raw.png",
+      "art1x": "lavender-planter-1x.png",
+      "art4x": "lavender-planter-4x.png",
+      "counted": true
+    },
+    {
+      "id": "dot-town-sun-pennant",
+      "name": "日纹青布挂旗",
+      "slot": "banner",
+      "material": "织物、金线",
+      "source": "source/town-amenities.png",
+      "sourceSha256": "7e624db429084fa6906fdb8cba9ea1bcfc7ac56d45d91bc09bf2d280bc2f3817",
+      "sourceRect": [
+        725,
+        885,
+        1105,
+        1305
+      ],
+      "crop": [
+        17,
+        17,
+        362,
+        407
+      ],
+      "sourceSize": [
+        345,
+        390
+      ],
+      "logicalSize": [
+        48,
+        54
+      ],
+      "logicalCanvas": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        7
+      ],
+      "raw": "sun-pennant-raw.png",
+      "art1x": "sun-pennant-1x.png",
+      "art4x": "sun-pennant-4x.png",
+      "counted": false
+    }
+  ],
+  "shadow": {
+    "dot-town-slate-well": {
+      "cast": {
+        "ref": "dot-t-sh-slate-well-ca",
+        "rect": [
+          15,
+          55,
+          53,
+          17
+        ],
+        "art4x": "shadows/slate-well-cast-4x.png",
+        "art1x": "shadows/slate-well-cast-1x.png",
+        "peakAlpha": 83,
+        "centroid": [
+          41.21068194418777,
+          63.714170208833856
+        ]
+      },
+      "contact": {
+        "ref": "dot-t-sh-slate-well-co",
+        "rect": [
+          7,
+          46,
+          47,
+          20
+        ],
+        "art4x": "shadows/slate-well-contact-4x.png",
+        "art1x": "shadows/slate-well-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          30.5,
+          56.05503693481614
+        ]
+      },
+      "projectedOffset": [
+        0.34,
+        0.2
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "982f3564e106f7f160022f8eb77e279d8b741c60a2a12e79d3723a01a01bcc91"
+    },
+    "dot-town-market-stall": {
+      "cast": {
+        "ref": "dot-t-sh-market-stall-ca",
+        "rect": [
+          4,
+          55,
+          76,
+          19
+        ],
+        "art4x": "shadows/market-stall-cast-4x.png",
+        "art1x": "shadows/market-stall-cast-1x.png",
+        "peakAlpha": 83,
+        "centroid": [
+          42.64666626585703,
+          64.20369145674262
+        ]
+      },
+      "contact": {
+        "ref": "dot-t-sh-market-stall-co",
+        "rect": [
+          -5,
+          43,
+          73,
+          25
+        ],
+        "art4x": "shadows/market-stall-contact-4x.png",
+        "art1x": "shadows/market-stall-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          31.5,
+          55.597170819968746
+        ]
+      },
+      "projectedOffset": [
+        0.38,
+        0.22
+      ],
+      "groundDepth": 10,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "0709ad5c4fd63986774cc4d958828727e56f8de3283e2bf133aaf184d45a1806"
+    },
+    "dot-town-ironwood-bench": {
+      "cast": {
+        "ref": "dot-t-sh-ironwood-bench-ca",
+        "rect": [
+          5,
+          55,
+          61,
+          12
+        ],
+        "art4x": "shadows/ironwood-bench-cast-4x.png",
+        "art1x": "shadows/ironwood-bench-cast-1x.png",
+        "peakAlpha": 78,
+        "centroid": [
+          36.66464848342346,
+          60.944245238655064
+        ]
+      },
+      "contact": {
+        "ref": "dot-t-sh-ironwood-bench-co",
+        "rect": [
+          -4,
+          50,
+          72,
+          14
+        ],
+        "art4x": "shadows/ironwood-bench-contact-4x.png",
+        "art1x": "shadows/ironwood-bench-contact-1x.png",
+        "peakAlpha": 89,
+        "centroid": [
+          31.875,
+          56.820954057947816
+        ]
+      },
+      "projectedOffset": [
+        0.29,
+        0.16
+      ],
+      "groundDepth": 5,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "14fd379a69f3ce7ff825abe065820cbf49bdde797e48424f852a8abffba4698d"
+    },
+    "dot-town-wayfinder": {
+      "cast": {
+        "ref": "dot-t-sh-wayfinder-ca",
+        "rect": [
+          17,
+          55,
+          53,
+          17
+        ],
+        "art4x": "shadows/wayfinder-cast-4x.png",
+        "art1x": "shadows/wayfinder-cast-1x.png",
+        "peakAlpha": 80,
+        "centroid": [
+          41.83002986695629,
+          64.09930762964974
+        ]
+      },
+      "contact": {
+        "ref": "dot-t-sh-wayfinder-co",
+        "rect": [
+          23,
+          53,
+          13,
+          10
+        ],
+        "art4x": "shadows/wayfinder-contact-4x.png",
+        "art1x": "shadows/wayfinder-contact-1x.png",
+        "peakAlpha": 98,
+        "centroid": [
+          29.131725721784775,
+          57.57759186351706
+        ]
+      },
+      "projectedOffset": [
+        0.32,
+        0.19
+      ],
+      "groundDepth": 3,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "e97c8e117cb8ac76a44342b21178b8afe5d3f59d161ec5e956b48f4c560db340"
+    },
+    "dot-town-lavender-planter": {
+      "cast": {
+        "ref": "dot-t-sh-lavender-planter-ca",
+        "rect": [
+          3,
+          55,
+          63,
+          11
+        ],
+        "art4x": "shadows/lavender-planter-cast-4x.png",
+        "art1x": "shadows/lavender-planter-cast-1x.png",
+        "peakAlpha": 81,
+        "centroid": [
+          34.592323433728616,
+          60.143089516213664
+        ]
+      },
+      "contact": {
+        "ref": "dot-t-sh-lavender-planter-co",
+        "rect": [
+          -7,
+          46,
+          79,
+          20
+        ],
+        "art4x": "shadows/lavender-planter-contact-4x.png",
+        "art1x": "shadows/lavender-planter-contact-1x.png",
+        "peakAlpha": 99,
+        "centroid": [
+          32.0,
+          56.05089070547654
+        ]
+      },
+      "projectedOffset": [
+        0.2,
+        0.15
+      ],
+      "groundDepth": 8,
+      "lightDirection": [
+        -1,
+        -1
+      ],
+      "casterSha256": "6772a83500dfc770ba1d079052c9e1f64d0747507a9d771a96bb4dbb794fc694"
+    }
+  },
+  "layoutSpots": {
+    "market": {
+      "market-stall": {
+        "box": [
+          2.6,
+          0.7,
+          3.6,
+          3.6
+        ],
+        "shadow": [
+          4,
+          55,
+          76,
+          19
+        ]
+      },
+      "slate-well": {
+        "box": [
+          7.4,
+          0.8,
+          2.65,
+          2.65
+        ],
+        "shadow": [
+          15,
+          55,
+          53,
+          17
+        ]
+      },
+      "wayfinder": {
+        "box": [
+          0.7,
+          3.0,
+          1.65,
+          1.65
+        ],
+        "shadow": [
+          17,
+          55,
+          53,
+          17
+        ]
+      },
+      "lavender-planter": {
+        "box": [
+          9.0,
+          4.3,
+          2.0,
+          2.0
+        ],
+        "shadow": [
+          3,
+          55,
+          63,
+          11
+        ]
+      },
+      "ironwood-bench": {
+        "box": [
+          4.2,
+          4.25,
+          2.15,
+          2.15
+        ],
+        "shadow": [
+          5,
+          55,
+          61,
+          12
+        ]
+      },
+      "sun-pennant": {
+        "box": [
+          4.976000000000001,
+          1.492,
+          1.4400000000000002,
+          1.4400000000000002
+        ]
+      }
+    },
+    "garden": {
+      "slate-well": {
+        "box": [
+          4.7,
+          0.7,
+          2.75,
+          2.75
+        ],
+        "shadow": [
+          15,
+          55,
+          53,
+          17
+        ]
+      },
+      "market-stall": {
+        "box": [
+          0.8,
+          1.65,
+          3.5,
+          3.5
+        ],
+        "shadow": [
+          4,
+          55,
+          76,
+          19
+        ]
+      },
+      "wayfinder": {
+        "box": [
+          8.65,
+          1.0,
+          1.75,
+          1.75
+        ],
+        "shadow": [
+          17,
+          55,
+          53,
+          17
+        ]
+      },
+      "ironwood-bench": {
+        "box": [
+          8.5,
+          4.15,
+          2.2,
+          2.2
+        ],
+        "shadow": [
+          5,
+          55,
+          61,
+          12
+        ]
+      },
+      "lavender-planter": {
+        "box": [
+          1.4,
+          4.4,
+          2.1,
+          2.1
+        ],
+        "shadow": [
+          3,
+          55,
+          63,
+          11
+        ]
+      },
+      "sun-pennant": {
+        "box": [
+          3.1100000000000003,
+          2.42,
+          1.4000000000000001,
+          1.4000000000000001
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,6659 @@
+{
+  "schema": 1,
+  "seed": 20270105,
+  "groups": [],
+  "kit": {
+    "sources": [
+      {
+        "id": "dot-town-slate-well",
+        "label": "蓝瓦汲水井",
+        "group": "原子 · 城镇设施",
+        "slot": "well",
+        "material": "灰石、板岩、木",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/slate-well-4x.png"
+      },
+      {
+        "id": "dot-t-sh-slate-well-ca",
+        "label": "slate-well cast 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/slate-well-cast-4x.png"
+      },
+      {
+        "id": "dot-t-sh-slate-well-co",
+        "label": "slate-well contact 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/slate-well-contact-4x.png"
+      },
+      {
+        "id": "dot-town-market-stall",
+        "label": "青篷手作摊",
+        "group": "原子 · 城镇设施",
+        "slot": "stall",
+        "material": "蜂蜜木、青布、陶",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/market-stall-4x.png"
+      },
+      {
+        "id": "dot-t-sh-market-stall-ca",
+        "label": "market-stall cast 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/market-stall-cast-4x.png"
+      },
+      {
+        "id": "dot-t-sh-market-stall-co",
+        "label": "market-stall contact 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/market-stall-contact-4x.png"
+      },
+      {
+        "id": "dot-town-ironwood-bench",
+        "label": "卷铁木长椅",
+        "group": "原子 · 城镇设施",
+        "slot": "bench",
+        "material": "橡木、锻铁",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/ironwood-bench-4x.png"
+      },
+      {
+        "id": "dot-t-sh-ironwood-bench-ca",
+        "label": "ironwood-bench cast 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/ironwood-bench-cast-4x.png"
+      },
+      {
+        "id": "dot-t-sh-ironwood-bench-co",
+        "label": "ironwood-bench contact 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/ironwood-bench-contact-4x.png"
+      },
+      {
+        "id": "dot-town-wayfinder",
+        "label": "晨星方向牌",
+        "group": "原子 · 城镇设施",
+        "slot": "signpost",
+        "material": "橡木、蓝釉",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/wayfinder-4x.png"
+      },
+      {
+        "id": "dot-t-sh-wayfinder-ca",
+        "label": "wayfinder cast 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/wayfinder-cast-4x.png"
+      },
+      {
+        "id": "dot-t-sh-wayfinder-co",
+        "label": "wayfinder contact 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/wayfinder-contact-4x.png"
+      },
+      {
+        "id": "dot-town-lavender-planter",
+        "label": "薰衣草石花圃",
+        "group": "原子 · 城镇设施",
+        "slot": "planter",
+        "material": "石灰石、花叶",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/lavender-planter-4x.png"
+      },
+      {
+        "id": "dot-t-sh-lavender-planter-ca",
+        "label": "lavender-planter cast 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-cast",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/lavender-planter-cast-4x.png"
+      },
+      {
+        "id": "dot-t-sh-lavender-planter-co",
+        "label": "lavender-planter contact 独立阴影",
+        "group": "原子 · 城镇独立阴影",
+        "slot": "shadow-contact",
+        "material": "透明光照遮蔽",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/shadows/lavender-planter-contact-4x.png"
+      },
+      {
+        "id": "dot-town-sun-pennant",
+        "label": "日纹青布挂旗",
+        "group": "原子 · 城镇设施",
+        "slot": "banner",
+        "material": "织物、金线",
+        "source": "art-source/scene-kit-v1/dot-town-amenities-20270101/sun-pennant-4x.png"
+      }
+    ],
+    "modules": [
+      {
+        "id": "dot-town-market-off",
+        "label": "手作市集 · 无投影",
+        "group": "原子 · 城镇组合验证",
+        "slot": "plaza",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall",
+            "box": [
+              2.6,
+              0.7,
+              3.6,
+              3.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-slate-well",
+            "box": [
+              7.4,
+              0.8,
+              2.65,
+              2.65
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-wayfinder",
+            "box": [
+              0.7,
+              3.0,
+              1.65,
+              1.65
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-lavender-planter",
+            "box": [
+              9.0,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-ironwood-bench",
+            "box": [
+              4.2,
+              4.25,
+              2.15,
+              2.15
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-sun-pennant",
+            "box": [
+              4.976000000000001,
+              1.492,
+              1.4400000000000002,
+              1.4400000000000002
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-town-market-on",
+        "label": "手作市集 · 独立投影",
+        "group": "原子 · 城镇组合验证",
+        "slot": "plaza",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-ca",
+            "box": [
+              2.825,
+              3.79375,
+              4.275,
+              1.06875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-co",
+            "box": [
+              2.31875,
+              3.1187500000000004,
+              4.10625,
+              1.40625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall",
+            "box": [
+              2.6,
+              0.7,
+              3.6,
+              3.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-ca",
+            "box": [
+              8.02109375,
+              3.07734375,
+              2.19453125,
+              0.70390625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-co",
+            "box": [
+              7.6898437500000005,
+              2.7046875,
+              1.94609375,
+              0.828125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-slate-well",
+            "box": [
+              7.4,
+              0.8,
+              2.65,
+              2.65
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-ca",
+            "box": [
+              1.13828125,
+              4.41796875,
+              1.3664062499999998,
+              0.43828124999999996
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-co",
+            "box": [
+              1.29296875,
+              4.36640625,
+              0.33515625,
+              0.2578125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-wayfinder",
+            "box": [
+              0.7,
+              3.0,
+              1.65,
+              1.65
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-lavender-planter-ca",
+            "box": [
+              9.09375,
+              6.01875,
+              1.96875,
+              0.34375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-lavender-planter-co",
+            "box": [
+              8.78125,
+              5.7375,
+              2.46875,
+              0.625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-lavender-planter",
+            "box": [
+              9.0,
+              4.3,
+              2.0,
+              2.0
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-ca",
+            "box": [
+              4.36796875,
+              6.09765625,
+              2.04921875,
+              0.40312499999999996
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-co",
+            "box": [
+              4.065625,
+              5.9296875,
+              2.4187499999999997,
+              0.47031249999999997
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-ironwood-bench",
+            "box": [
+              4.2,
+              4.25,
+              2.15,
+              2.15
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-sun-pennant",
+            "box": [
+              4.976000000000001,
+              1.492,
+              1.4400000000000002,
+              1.4400000000000002
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-town-market-motion",
+        "label": "手作市集 · 动态基底",
+        "group": "原子 · 城镇组合验证",
+        "slot": "plaza",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-ca",
+            "box": [
+              2.825,
+              3.79375,
+              4.275,
+              1.06875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-co",
+            "box": [
+              2.31875,
+              3.1187500000000004,
+              4.10625,
+              1.40625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall",
+            "box": [
+              2.6,
+              0.7,
+              3.6,
+              3.6
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-ca",
+            "box": [
+              8.02109375,
+              3.07734375,
+              2.19453125,
+              0.70390625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-co",
+            "box": [
+              7.6898437500000005,
+              2.7046875,
+              1.94609375,
+              0.828125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-slate-well",
+            "box": [
+              7.4,
+              0.8,
+              2.65,
+              2.65
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-ca",
+            "box": [
+              1.13828125,
+              4.41796875,
+              1.3664062499999998,
+              0.43828124999999996
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-co",
+            "box": [
+              1.29296875,
+              4.36640625,
+              0.33515625,
+              0.2578125
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-wayfinder",
+            "box": [
+              0.7,
+              3.0,
+              1.65,
+              1.65
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-lavender-planter-co",
+            "box": [
+              8.78125,
+              5.7375,
+              2.46875,
+              0.625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-ca",
+            "box": [
+              4.36796875,
+              6.09765625,
+              2.04921875,
+              0.40312499999999996
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-co",
+            "box": [
+              4.065625,
+              5.9296875,
+              2.4187499999999997,
+              0.47031249999999997
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-ironwood-bench",
+            "box": [
+              4.2,
+              4.25,
+              2.15,
+              2.15
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-town-garden-off",
+        "label": "花圃小广场 · 无投影",
+        "group": "原子 · 城镇组合验证",
+        "slot": "plaza",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-slate-well",
+            "box": [
+              4.7,
+              0.7,
+              2.75,
+              2.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall",
+            "box": [
+              0.8,
+              1.65,
+              3.5,
+              3.5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-wayfinder",
+            "box": [
+              8.65,
+              1.0,
+              1.75,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-ironwood-bench",
+            "box": [
+              8.5,
+              4.15,
+              2.2,
+              2.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-lavender-planter",
+            "box": [
+              1.4,
+              4.4,
+              2.1,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-sun-pennant",
+            "box": [
+              3.1100000000000003,
+              2.42,
+              1.4000000000000001,
+              1.4000000000000001
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-town-garden-on",
+        "label": "花圃小广场 · 独立投影",
+        "group": "原子 · 城镇组合验证",
+        "slot": "plaza",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-ca",
+            "box": [
+              5.34453125,
+              3.06328125,
+              2.27734375,
+              0.73046875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-co",
+            "box": [
+              5.00078125,
+              2.6765625,
+              2.01953125,
+              0.859375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-slate-well",
+            "box": [
+              4.7,
+              0.7,
+              2.75,
+              2.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-ca",
+            "box": [
+              1.01875,
+              4.6578125,
+              4.15625,
+              1.0390625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-co",
+            "box": [
+              0.5265625,
+              4.0015625,
+              3.9921875,
+              1.3671875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall",
+            "box": [
+              0.8,
+              1.65,
+              3.5,
+              3.5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-ca",
+            "box": [
+              9.11484375,
+              2.50390625,
+              1.44921875,
+              0.46484375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-co",
+            "box": [
+              9.27890625,
+              2.44921875,
+              0.35546875,
+              0.2734375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-wayfinder",
+            "box": [
+              8.65,
+              1.0,
+              1.75,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-ca",
+            "box": [
+              8.671875,
+              6.040625,
+              2.0968750000000003,
+              0.41250000000000003
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-co",
+            "box": [
+              8.3625,
+              5.86875,
+              2.475,
+              0.48125000000000007
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-ironwood-bench",
+            "box": [
+              8.5,
+              4.15,
+              2.2,
+              2.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-lavender-planter-ca",
+            "box": [
+              1.4984374999999999,
+              6.2046875,
+              2.0671875,
+              0.3609375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-lavender-planter-co",
+            "box": [
+              1.1703124999999999,
+              5.909375000000001,
+              2.5921875,
+              0.65625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-lavender-planter",
+            "box": [
+              1.4,
+              4.4,
+              2.1,
+              2.1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-sun-pennant",
+            "box": [
+              3.1100000000000003,
+              2.42,
+              1.4000000000000001,
+              1.4000000000000001
+            ],
+            "swap": false
+          }
+        ]
+      },
+      {
+        "id": "dot-town-garden-motion",
+        "label": "花圃小广场 · 动态基底",
+        "group": "原子 · 城镇组合验证",
+        "slot": "plaza",
+        "w": 12,
+        "h": 8,
+        "parts": [
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              0,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              1,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              2,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              3,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              4,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              5,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              6,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              0,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              1,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              2,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              3,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              4,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              5,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              6,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "brick",
+            "box": [
+              7,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              8,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              9,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              10,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "grass",
+            "box": [
+              11,
+              7,
+              1,
+              1
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-ca",
+            "box": [
+              5.34453125,
+              3.06328125,
+              2.27734375,
+              0.73046875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-slate-well-co",
+            "box": [
+              5.00078125,
+              2.6765625,
+              2.01953125,
+              0.859375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-slate-well",
+            "box": [
+              4.7,
+              0.7,
+              2.75,
+              2.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-ca",
+            "box": [
+              1.01875,
+              4.6578125,
+              4.15625,
+              1.0390625
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-market-stall-co",
+            "box": [
+              0.5265625,
+              4.0015625,
+              3.9921875,
+              1.3671875
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-market-stall",
+            "box": [
+              0.8,
+              1.65,
+              3.5,
+              3.5
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-ca",
+            "box": [
+              9.11484375,
+              2.50390625,
+              1.44921875,
+              0.46484375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-wayfinder-co",
+            "box": [
+              9.27890625,
+              2.44921875,
+              0.35546875,
+              0.2734375
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-wayfinder",
+            "box": [
+              8.65,
+              1.0,
+              1.75,
+              1.75
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-ca",
+            "box": [
+              8.671875,
+              6.040625,
+              2.0968750000000003,
+              0.41250000000000003
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-ironwood-bench-co",
+            "box": [
+              8.3625,
+              5.86875,
+              2.475,
+              0.48125000000000007
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-town-ironwood-bench",
+            "box": [
+              8.5,
+              4.15,
+              2.2,
+              2.2
+            ],
+            "swap": false
+          },
+          {
+            "ref": "dot-t-sh-lavender-planter-co",
+            "box": [
+              1.1703124999999999,
+              5.909375000000001,
+              2.5921875,
+              0.65625
+            ],
+            "swap": false
+          }
+        ]
+      }
+    ]
+  }
+}
