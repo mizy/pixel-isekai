@@ -1,0 +1,197 @@
+{
+  "kind": "broken_mask",
+  "base": "044b3a342ed512b6daf0f3629c3009b348b70e58",
+  "receipts": [
+    {
+      "mode": "actual projectile release",
+      "releaseTick": 63,
+      "count": 3,
+      "shots": [
+        {
+          "x": 0,
+          "y": -10,
+          "vx": 62.353829072479584,
+          "vy": -35.99999999999999,
+          "life": 1.5
+        },
+        {
+          "x": 0,
+          "y": -10,
+          "vx": 72,
+          "vy": 0,
+          "life": 1.5
+        },
+        {
+          "x": 0,
+          "y": -10,
+          "vx": 62.353829072479584,
+          "vy": 35.99999999999999,
+          "life": 1.5
+        }
+      ],
+      "emittedOnce": true,
+      "interruptShots": 0,
+      "source": "original native owner and wild-monsters original lock/launch fixture"
+    },
+    {
+      "mode": "native positive replay",
+      "source": "fixed-step engine",
+      "hits": [
+        {
+          "tick": 74,
+          "damage": 7,
+          "hpDelta": 7
+        },
+        {
+          "tick": 240,
+          "damage": 7,
+          "hpDelta": 7
+        }
+      ],
+      "replay": "original-replay.json"
+    },
+    {
+      "mode": "actual original replay projectile visuals",
+      "launchTick": 64,
+      "counts": [
+        3,
+        3
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "label": "real projectile emission",
+      "tick": 23,
+      "hit": false,
+      "clip": "windup",
+      "frame": 8.177777777777791,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "d5eef0cdecbe8f357fe84fc9ca58569a30e04b02ea3ac714431b07d71e0a8378",
+      "hero": {
+        "x": 20,
+        "y": 45,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 23
+      },
+      "shots": 0
+    },
+    {
+      "label": "real projectile emission",
+      "tick": 59,
+      "hit": false,
+      "clip": "attack",
+      "frame": 9.33333333333333,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "d5eef0cdecbe8f357fe84fc9ca58569a30e04b02ea3ac714431b07d71e0a8378",
+      "hero": {
+        "x": 20,
+        "y": 45,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 23
+      },
+      "shots": 0
+    },
+    {
+      "label": "real projectile emission",
+      "tick": 63,
+      "hit": false,
+      "clip": "attack",
+      "frame": 12,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 20,
+        "y": 45,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 23
+      },
+      "shots": 0
+    },
+    {
+      "label": "real projectile emission",
+      "tick": 80,
+      "hit": false,
+      "clip": "reassemble",
+      "frame": 5.133333333333333,
+      "originalDirection": "right",
+      "candidateDirection": "right",
+      "candidateDiagonal": null,
+      "warningSha": "98d23e70fbfb69d7124eb15a0dc71205944c381c4000027ed715f964670a2363",
+      "hero": {
+        "x": 20,
+        "y": 45,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 0,
+        "y": 0,
+        "hp": 23
+      },
+      "shots": 0
+    },
+    {
+      "label": "actual replay flying projectiles",
+      "tick": 64,
+      "hit": null,
+      "clip": "attack",
+      "frame": 12,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 210,
+        "y": 150,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 236,
+        "y": 150,
+        "hp": 23
+      },
+      "shots": 3
+    },
+    {
+      "label": "actual replay flying projectiles",
+      "tick": 68,
+      "hit": null,
+      "clip": "attack",
+      "frame": 14.666666666666666,
+      "originalDirection": "left",
+      "candidateDirection": "left",
+      "candidateDiagonal": null,
+      "warningSha": "9d89eb5ab70f489d5a6ee007224373bb86f8ca9b9b7191a3a498eb52c246ef41",
+      "hero": {
+        "x": 210,
+        "y": 150,
+        "hp": "not a damage fixture"
+      },
+      "boss": {
+        "x": 236,
+        "y": 150,
+        "hp": 23
+      },
+      "shots": 3
+    }
+  ],
+  "scope": "Original owner contact/miss fixtures and one original fixed-step HP replay; real native warning overlay, same camera and bytes, not full game."
+}

@@ -1,0 +1,188 @@
+{
+  "source": {
+    "sha": "8332c5f92904273a53c8af3bb9d45d55dd6e30cf7d64a6ce9bdee7ce4bdf9b19",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "old": {
+    "sha": "2b8058642dd023eed63cd2cf93ee5925c2d36a71320913b72e3c8f85793f7769",
+    "size": [
+      408,
+      355
+    ]
+  },
+  "atlas": {
+    "sha": "2f0c503e083735f54cda710de4a15e89e91bc50cba6f126a187471e09c5875bb",
+    "size": [
+      408,
+      611
+    ]
+  },
+  "originalPixelsPreserved": true,
+  "parts": {
+    "se_plateL": {
+      "sourceCell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        184,
+        39,
+        384,
+        463
+      ],
+      "size": [
+        25,
+        50
+      ],
+      "sha": "a0b4807d41e61302b1f2792f33522e801fc69842e05e1c251438ab5f99cca8b7",
+      "origin": {
+        "x": 0,
+        "y": 355,
+        "width": 25,
+        "height": 50,
+        "pivotX": 18.190857142857144,
+        "pivotY": 22.792380952380952
+      }
+    },
+    "se_center": {
+      "sourceCell": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "crop": [
+        179,
+        36,
+        328,
+        460
+      ],
+      "size": [
+        22,
+        58
+      ],
+      "sha": "677d66d4cd89967cbd6daf29ed03cac77891fdcef3859a002bc81991ec616ad8",
+      "origin": {
+        "x": 128,
+        "y": 355,
+        "width": 22,
+        "height": 58,
+        "pivotX": 11.0,
+        "pivotY": 25.88
+      }
+    },
+    "se_plateR": {
+      "sourceCell": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "crop": [
+        114,
+        36,
+        329,
+        457
+      ],
+      "size": [
+        27,
+        51
+      ],
+      "sha": "6ab88c409b795783739e7d5d5e2c92366ed8f1cafde4d1564d18cd5b19de9b8c",
+      "origin": {
+        "x": 256,
+        "y": 355,
+        "width": 27,
+        "height": 51,
+        "pivotX": 7.2,
+        "pivotY": 23.225
+      }
+    },
+    "ne_plateL": {
+      "sourceCell": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "crop": [
+        226,
+        21,
+        423,
+        447
+      ],
+      "size": [
+        25,
+        51
+      ],
+      "sha": "7ed489f2e3d0fd75e8e38456f77ddf1d28ea5e5742fd7407e33dff64d381eaec",
+      "origin": {
+        "x": 0,
+        "y": 483,
+        "width": 25,
+        "height": 51,
+        "pivotX": 18.190857142857144,
+        "pivotY": 23.246388888888887
+      }
+    },
+    "ne_center": {
+      "sourceCell": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "crop": [
+        176,
+        24,
+        328,
+        453
+      ],
+      "size": [
+        22,
+        58
+      ],
+      "sha": "e33d6718ca2325183447af1c3143cc301152731ec9a25e23bb6d36ae4a664019",
+      "origin": {
+        "x": 128,
+        "y": 483,
+        "width": 22,
+        "height": 58,
+        "pivotX": 11.0,
+        "pivotY": 25.88
+      }
+    },
+    "ne_plateR": {
+      "sourceCell": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "crop": [
+        87,
+        34,
+        276,
+        448
+      ],
+      "size": [
+        27,
+        56
+      ],
+      "sha": "e07b06be4bfe811e909c0f1d5e5a8cdb0822389dfacf3f6be42d505216e8a127",
+      "origin": {
+        "x": 256,
+        "y": 483,
+        "width": 27,
+        "height": 56,
+        "pivotX": 7.2,
+        "pivotY": 25.492857142857144
+      }
+    }
+  }
+}
